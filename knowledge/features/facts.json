@@ -1219,7 +1219,7 @@
     "reference": "https://doi.org/10.1186/s40798-026-00993-3",
     "area": "recovery",
     "tags": ["tart-cherry", "supplements", "inflammation", "muscle-damage"],
-    "content": "Tart cherry juice improved maximal voluntary contraction recovery and reduced C-reactive protein up to 48 hours after muscle-damaging exercise in trained athletes, but showed no consistent effect on muscle soreness or creatine kinase. Evidence certainty is low-to-moderate."
+    "content": "Tart cherry juice improved maximal voluntary contraction recovery and reduced C-reactive protein up to 48 hours after muscle-damaging exercise in trained athletes, but showed no consistent effect on muscle soreness or creatine kinase. Evidence certainty is very low to moderate."
   },
   {
     "reference": "https://pubmed.ncbi.nlm.nih.gov/17762369/",
@@ -1315,13 +1315,13 @@
       "plyometrics",
       "endurance"
     ],
-    "content": "Heavy weight training and explosive or plyometric training both improve running economy in endurance athletes. Benefits grow with program length: small after 6-8 weeks, moderate-to-large after 12-14 weeks of combined training."
+    "content": "Heavy weight training and explosive or plyometric training both improve running economy in endurance athletes. Benefits grow with program length: improvement is already measurable after 6-8 weeks and larger after longer programs."
   },
   {
-    "reference": "https://doi.org/10.2165/00007256-200939020-00004",
+    "reference": "https://doi.org/10.2165/00007256-200939020-00002",
     "area": "conditioning",
     "tags": ["altitude", "live-high-train-low", "hypoxia", "endurance"],
-    "content": "Live-high train-low altitude exposure clearly improves sea-level endurance power output by about 1-4% in subelite athletes. In elite athletes the benefit is clearest for natural live-high train-low compared with other hypoxic protocols."
+    "content": "Live-high train-low altitude exposure likely improves sea-level endurance power output by about 1-4% in subelite athletes. In elite athletes the benefit is possible with natural live-high train-low, but unclear with other hypoxic protocols."
   },
   {
     "reference": "https://doi.org/10.1007/s40279-016-0538-5",
@@ -1378,7 +1378,7 @@
     "reference": "https://doi.org/10.1177/0363546515584760",
     "area": "injury",
     "tags": ["tendinopathy", "Achilles", "heavy-slow-resistance", "eccentric"],
-    "content": "For chronic Achilles tendinopathy, heavy slow resistance training matched eccentric training for pain and function at 12 weeks and one year, with higher compliance (92% versus 78%) and patient satisfaction. Progressive loading matters more than the loading type."
+    "content": "For chronic Achilles tendinopathy, heavy slow resistance training matched eccentric training for pain and function at 12 weeks and one year, with higher compliance (92% versus 78%) and a non-significant trend toward greater satisfaction at 12 weeks (100% versus 80%)."
   },
   {
     "reference": "https://doi.org/10.1136/bjsports-2014-094386",
@@ -1432,7 +1432,7 @@
     "reference": "https://doi.org/10.3390/ijerph17134626",
     "area": "biomechanics",
     "tags": ["leg press", "foot placement", "muscle activation"],
-    "content": "Systematic review of leg-press EMG: vastus medialis and lateralis dominate in all variants; foot width and rotation do not change quadriceps activation. A high foot position increases gluteus maximus activity, especially at loads near 80% 1RM."
+    "content": "Systematic review of leg-press EMG: vastus medialis and lateralis dominate in all variants; foot width and rotation showed no clear effect on quadriceps activation. A high foot position increased gluteus maximus activity at loads near 80% 1RM."
   },
   {
     "reference": "https://doi.org/10.1016/j.jsams.2016.08.011",
@@ -2137,5 +2137,137 @@
     "area": "conditioning",
     "tags": ["repeated-sprint-training", "change-of-direction", "team-sports"],
     "content": "For team-sport athletes, non-linear repeated sprints with changes of direction show a moderate edge over straight-line sprints for repeated-sprint ability (SMDC 1.21), with favourable but non-significant trends for sprint times and change of direction."
+  },
+  {
+    "area": "programming",
+    "reference": "https://doi.org/10.3389/fphys.2026.1823323",
+    "tags": [
+      "autoregulation",
+      "variable resistance",
+      "APRE",
+      "velocity-based training",
+      "lower-body strength"
+    ],
+    "content": "Autoregulated and variable-load methods beat percentage-based training for lower-body strength and power: variable resistance ranked first for squat 1RM, autoregulatory progressive resistance first for countermovement jump, across 27 trials."
+  },
+  {
+    "area": "performance",
+    "reference": "https://doi.org/10.3389/fphys.2026.1820331",
+    "tags": [
+      "plyometric training",
+      "unilateral training",
+      "single-leg",
+      "change of direction",
+      "adolescents"
+    ],
+    "content": "Unilateral and bilateral plyometric training improve bilateral jump, sprint and change of direction equally in adolescent team-sport athletes, but unilateral work adds more to single-leg jump and single-leg change of direction."
+  },
+  {
+    "area": "recovery",
+    "reference": "https://doi.org/10.1123/ijsnem.2026-0111",
+    "tags": [
+      "pre-sleep nutrition",
+      "sleep",
+      "sleep onset latency",
+      "total sleep time"
+    ],
+    "content": "Pre-sleep nutrition does not reliably improve objective sleep in athletes: a meta-analysis found no significant gain in total sleep time or sleep-onset latency, so do not expect a pre-sleep snack to lengthen or deepen sleep."
+  },
+  {
+    "area": "nutrition",
+    "reference": "https://doi.org/10.1080/15502783.2025.2467909",
+    "tags": [
+      "combat sports",
+      "weight cutting",
+      "weight management",
+      "position stand"
+    ],
+    "content": "Combat-sport athletes should stay 12–15% above their weight division between camps, then cut slowly, keeping carbohydrate above 3–4 g/kg, protein 1.2–2.0 g/kg and fat 0.5–1.0 g/kg daily."
+  },
+  {
+    "area": "injury",
+    "reference": "https://doi.org/10.1080/02640414.2025.2534224",
+    "tags": ["ACL", "return to sport", "psychological readiness", "ACL-RSI"],
+    "content": "After ACL reconstruction, psychological readiness predicts return to sport better than physical tests: the ACL-RSI scale was the strongest predictor of successful return, ahead of hop tests and limb-symmetry indices, so assess confidence alongside strength."
+  },
+  {
+    "area": "injury",
+    "reference": "https://doi.org/10.1136/bjsports-2025-111452",
+    "tags": [
+      "blood flow restriction",
+      "rehabilitation",
+      "musculoskeletal",
+      "strength"
+    ],
+    "content": "In musculoskeletal rehabilitation, low-load exercise with blood flow restriction builds strength better than low-load exercise alone and matches heavy-load training for strength, making it a joint-friendly option when heavy loading is not tolerated."
+  },
+  {
+    "area": "injury",
+    "reference": "https://doi.org/10.1186/s13102-026-01743-4",
+    "tags": [
+      "patellar tendinopathy",
+      "heavy slow resistance",
+      "eccentric",
+      "network meta-analysis"
+    ],
+    "content": "For patellar tendinopathy, no exercise beats heavy slow resistance training: across 17 trials, eccentric overload, blood flow restriction and moderate slow resistance matched it, while flywheel, eccentric step and concentric-only work performed worse."
+  },
+  {
+    "area": "mobility",
+    "reference": "https://doi.org/10.1016/j.jshs.2024.01.006",
+    "tags": [
+      "foam rolling",
+      "stretching",
+      "warm-up",
+      "range of motion",
+      "stiffness"
+    ],
+    "content": "Foam rolling and stretching are no better than other warm-up activities for acute flexibility: across 38 studies, range of motion, stiffness and passive torque changed no more than after walking, cycling, vibration or calisthenics warm-ups."
+  },
+  {
+    "area": "conditioning",
+    "reference": "https://doi.org/10.1007/s40279-026-02528-y",
+    "tags": ["HIIT", "VO2max", "dose-response", "time-efficient training"],
+    "content": "Interval training reaches 80% of its maximal VO2max gain in about 11 minutes per session, while moderate continuous training needs about 52 minutes per session for the same relative gain."
+  },
+  {
+    "area": "conditioning",
+    "reference": "https://doi.org/10.1111/sms.70347",
+    "tags": [
+      "sprint interval training",
+      "VO2max",
+      "sprint repetitions",
+      "dose"
+    ],
+    "content": "Adding more sprints to a sprint-interval session does not raise VO2max further: across 93 trials, sprint interval training raised VO2max by about 8%, and each extra sprint per session changed the gain by a trivial −0.04%."
+  },
+  {
+    "area": "psychology",
+    "reference": "https://doi.org/10.3389/fphys.2026.1746298",
+    "tags": [
+      "brain endurance training",
+      "mental fatigue",
+      "endurance",
+      "cognitive training"
+    ],
+    "content": "Brain endurance training — pairing cognitive tasks with physical training — improves endurance most when athletes are mentally fatigued: pooled effect SMD 0.87 under fatigue versus 0.21 when fresh, across 11 studies."
+  },
+  {
+    "area": "nutrition",
+    "reference": "https://doi.org/10.1080/15502783.2026.2668435",
+    "tags": [
+      "creatine",
+      "postmenopausal women",
+      "lean mass",
+      "resistance training",
+      "dose"
+    ],
+    "content": "In postmenopausal women, creatine works only at 5 g or more per day combined with resistance training: seven trials showed about +0.37 kg lean mass and +7.5 kg leg-press strength, with no effect at 3 g or less without training."
+  },
+  {
+    "area": "nutrition",
+    "reference": "https://doi.org/10.3389/fnut.2026.1921827",
+    "tags": ["creatine", "women", "performance", "strength", "power"],
+    "content": "In women who train, creatine gives only small, low-certainty performance gains: a multilevel meta-analysis of 21 studies found an overall effect of g = 0.23 and a performance effect of g = 0.30, so expect modest benefit at best."
   }
 ]
