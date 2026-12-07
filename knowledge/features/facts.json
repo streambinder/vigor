@@ -1499,13 +1499,13 @@
     "content": "Muscle memory model: myonuclei gained during hypertrophy may persist through subsequent atrophy in animal data, potentially speeding regrowth on retraining. Human evidence for permanent myonuclear retention is still contested — treat as plausible, not settled."
   },
   {
-    "reference": "https://doi.org/10.1113/jphysiol.2007.143834",
+    "reference": "https://doi.org/10.1113/jphysiol.2007.141879",
     "area": "physiology",
     "tags": ["masters", "aging", "VO2max", "endurance"],
-    "content": "VO2max falls about 10% per decade after age 25-30. Masters endurance performance declines modestly until about age 60, then accelerates, driven mainly by falling maximal heart rate, stroke volume, and maximal oxygen uptake."
+    "content": "VO2max falls about 10% per decade after age 25-30. Masters endurance performance holds until about 35, declines modestly until about 60, then accelerates, driven mainly by falling maximal heart rate, stroke volume and maximal oxygen uptake."
   },
   {
-    "reference": "https://doi.org/10.1139/H08-075",
+    "reference": "https://doi.org/10.1152/jappl.1990.68.1.302",
     "area": "physiology",
     "tags": ["sex-differences", "fat-oxidation", "substrate-use", "endurance"],
     "content": "During submaximal endurance exercise, women oxidize proportionally more fat and less glycogen and protein than men at the same relative intensity. Fuel selection differs by sex, so carbohydrate needs during long sessions are not identical."
@@ -1603,13 +1603,13 @@
     "reference": "https://doi.org/10.1007/s40279-015-0384-x",
     "area": "equipment",
     "tags": ["unstable surfaces", "stability", "force output", "balance"],
-    "content": "Unstable-surface resistance training cuts acute force output by roughly 30% and, versus stable training, adds no clear strength, power or balance advantage in healthy young adults. Reserve instability work for balance and rehabilitation goals."
+    "content": "Unstable-surface resistance training shows no clear strength, power or balance advantage over stable-surface training in healthy young adults, with inconsistent results across trials. Reserve instability work for balance and rehabilitation goals."
   },
   {
     "reference": "https://doi.org/10.1080/14763141.2018.1472293",
     "area": "equipment",
     "tags": ["suspension training", "TRX", "core activation", "bodyweight"],
-    "content": "Suspension exercises raise trunk and core muscle activation versus traditional equivalents in push-ups, inverted rows, bridges and hamstring curls. Progress load by steepening body angle and lengthening levers, not by adding external weight."
+    "content": "Suspension exercises raise trunk and core muscle activation versus traditional equivalents in push-ups, bridges and hamstring curls. Progress load by steepening body angle and lengthening levers, not by adding external weight."
   },
   {
     "reference": "https://doi.org/10.1186/s13102-019-0130-z",
@@ -2269,5 +2269,41 @@
     "reference": "https://doi.org/10.3389/fnut.2026.1921827",
     "tags": ["creatine", "women", "performance", "strength", "power"],
     "content": "In women who train, creatine gives only small, low-certainty performance gains: a multilevel meta-analysis of 21 studies found an overall effect of g = 0.23 and a performance effect of g = 0.30, so expect modest benefit at best."
+  },
+  {
+    "reference": "https://doi.org/10.1007/s40279-025-02344-w",
+    "area": "programming",
+    "tags": ["volume", "hypertrophy", "strength", "dose-response"],
+    "content": "Hypertrophy and strength both rise with weekly training volume, but with diminishing returns — markedly sharper for strength. Each added set at about 12 sets per week adds roughly 0.24% muscle volume. Spend extra sets where recovery allows."
+  },
+  {
+    "reference": "https://doi.org/10.1007/s11332-026-01809-3",
+    "area": "injury",
+    "tags": ["sleep", "training load", "injury risk", "adolescents"],
+    "content": "In adolescent athletes, a rising training load combined with falling sleep raises injury hazard 2.25-fold, while sleeping under eight hours alone raises it 1.7-fold. Guard sleep first when load spikes."
+  },
+  {
+    "reference": "https://doi.org/10.1186/s40798-026-01116-8",
+    "area": "recovery",
+    "tags": ["cold water immersion", "recovery", "power", "timing"],
+    "content": "Cold-water immersion is timing-dependent: it briefly impairs jump and power right after the bath, then improves them at 24-48 hours, while endurance gains appear only within about an hour. Do not ice before power work."
+  },
+  {
+    "reference": "https://doi.org/10.3390/nu17162579",
+    "area": "nutrition",
+    "tags": ["whey protein", "protein timing", "muscle protein synthesis"],
+    "content": "Taking 20-40 g of whey about 45 minutes before multi-set resistance exercise raises muscle protein synthesis up to 2.5-fold, more than the 1.3-1.6-fold rise after training. This is acute synthesis, not proven long-term muscle gain."
+  },
+  {
+    "reference": "https://doi.org/10.3390/nu17233792",
+    "area": "nutrition",
+    "tags": ["caffeine", "time trial", "dose", "endurance"],
+    "content": "For time-trial performance, low-dose caffeine capsules of about 3 mg/kg rank best, ahead of moderate-dose capsules and gum. A low dose is enough; test individually before racing."
+  },
+  {
+    "reference": "https://doi.org/10.1002/cph4.70017",
+    "area": "conditioning",
+    "tags": ["heat acclimation", "endurance", "time trial", "plasma volume"],
+    "content": "Heat acclimation over about eight 90-minute exposures improves time-trial performance by about 3% and time to exhaustion by about 49%, while expanding plasma volume and lowering core temperature. Adapt in heat before hot competition."
   }
 ]
