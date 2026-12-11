@@ -17,7 +17,7 @@ import (
 // The service test binary runs the full generation stack (training DAG,
 // flow, refine) against two local stubs: an embeddings provider on the
 // shared INFINITY_TIERS port and an OpenAI-compatible chat provider on
-// the LLAMACPP tiers ports. The CI workflow exports the matching
+// the OPENAI tiers ports. The CI workflow exports the matching
 // environment variables for the whole go-test step, so llm provider
 // registration picks the stubs up at process start. All stub responses
 // close their connections when the suite ends.
@@ -109,7 +109,7 @@ func startHandlerChatStub() net.Listener {
 		return nil
 	}
 	mux := http.NewServeMux()
-	mux.HandleFunc("/api/v1/chat/completions", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/v1/chat/completions", func(w http.ResponseWriter, r *http.Request) {
 		body, _ := io.ReadAll(r.Body)
 		var req struct {
 			Messages []struct {

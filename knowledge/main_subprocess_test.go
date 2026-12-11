@@ -23,8 +23,9 @@ func runKnowledgeChild(t *testing.T, run, dir string, env map[string]string) (in
 	cmd := exec.Command(self, "-test.run", "^"+run+"$")
 	controlled := map[string]bool{
 		"DATABASE_URL": true, "INFINITY_TIERS": true,
-		"OPENROUTER_API_KEY": true, "LLAMACPP_REASONING_TIERS": true,
-		"LLAMACPP_STRUCTURING_TIERS": true,
+		"OPENROUTER_API_KEY": true, "OPENAI_REASONING_ENDPOINT": true,
+		"OPENAI_REASONING_MODEL": true, "OPENAI_STRUCTURING_ENDPOINT": true,
+		"OPENAI_STRUCTURING_MODEL": true,
 	}
 	for _, kv := range os.Environ() {
 		key, _, _ := strings.Cut(kv, "=")

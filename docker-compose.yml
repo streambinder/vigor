@@ -83,8 +83,10 @@ services:
       KNOWLEDGE_URL: ${KNOWLEDGE_URL:?set in .env}
       JWT_SECRET: ${JWT_SECRET:?set in .env}
       # uncomment with the llm service above — pools round-robin, not fallback
-      # LLAMACPP_REASONING_TIERS: http://llm:8080
-      # LLAMACPP_STRUCTURING_TIERS: http://llm:8080
+      # OPENAI_REASONING_ENDPOINT: http://llm:8080
+      # OPENAI_REASONING_MODEL: <model-name>
+      # OPENAI_STRUCTURING_ENDPOINT: http://llm:8080
+      # OPENAI_STRUCTURING_MODEL: <model-name>
       INFINITY_TIERS: http://embedding:7997
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       OPENROUTER_PROVIDER_ORDER: google-ai-studio

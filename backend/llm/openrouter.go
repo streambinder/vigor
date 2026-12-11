@@ -11,7 +11,9 @@ func init() {
 		return
 	}
 
-	client := openAIClient("https://openrouter.ai", apiKey)
+	// openAIClient appends /v1 to the host, so the host carries the
+	// /api prefix: the final base URL stays https://openrouter.ai/api/v1.
+	client := openAIClient("https://openrouter.ai/api", apiKey)
 
 	// upstream endpoints to route to, in order. worth setting: gemini's implicit cache is
 	// per-endpoint, so letting openrouter load-balance means never getting a cache hit.

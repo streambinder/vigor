@@ -3,6 +3,7 @@ package llm
 import (
 	"context"
 	"fmt"
+	"os"
 	"strconv"
 	"time"
 
@@ -20,10 +21,32 @@ type OpenAI struct {
 	providerOrder []string
 }
 
+func init() {
+	// reasoning endpoint: one OpenAI-compatible host and one model.
+	// an empty endpoint registers no provider for this stage.
+	if endpoint := os.Getenv("OPENAI_REASONING_ENDPOINT"); endpoint != "" {
+		reasoningProviders = append(reasoningProviders, &OpenAI{
+			provider: "openai",
+			model:    os.Getenv("OPENAI_REASONING_MODEL"),
+			client:   openAIClient(endpoint, "NO_KEY"),
+		})
+	}
+
+	// structuring endpoint: one OpenAI-compatible host and one model.
+	// an empty endpoint registers no provider for this stage.
+	if endpoint := os.Getenv("OPENAI_STRUCTURING_ENDPOINT"); endpoint != "" {
+		structuringProviders = append(structuringProviders, &OpenAI{
+			provider: "openai",
+			model:    os.Getenv("OPENAI_STRUCTURING_MODEL"),
+			client:   openAIClient(endpoint, "NO_KEY"),
+		})
+	}
+}
+
 func openAIClient(host, apiKey string) openai.Client {
 	return openai.NewClient(
 		option.WithAPIKey(apiKey),
-		option.WithBaseURL(fmt.Sprintf("%s/api/v1", host)),
+		option.WithBaseURL(fmt.Sprintf("%s/v1", host)),
 		option.WithHeader("HTTP-Referer", "https://github.com/streambinder/vigor"),
 		option.WithHeader("X-Title", "Vigor"),
 	)
@@ -52,7 +75,7 @@ func (llm *OpenAI) query(prompt model.LLMPrompt, opts queryOpts) (model.LLMStep,
 	}
 
 	// openrouter extensions, absent from the openai schema, so they ride along as extra
-	// body fields. llama.cpp ignores them. require_parameters keeps routing away from
+	// body fields. a plain OpenAI-compatible endpoint ignores them. require_parameters keeps routing away from
 	// endpoints that would silently drop temperature/top_p.
 	extra := map[string]any{}
 	if opts.effort != "" {
@@ -95,7 +118,7 @@ func (llm *OpenAI) query(prompt model.LLMPrompt, opts queryOpts) (model.LLMStep,
 	// effort level is starving a node. cost is an openrouter extension, absent from the
 	// openai schema, so it only exists in the raw json.
 	rawCost := completion.Usage.JSON.ExtraFields["cost"].Raw()
-	cost, _ := strconv.ParseFloat(rawCost, 64) // absent on llama.cpp, zero is the right fallback
+	cost, _ := strconv.ParseFloat(rawCost, 64) // absent on a plain OpenAI-compatible endpoint, zero is the right fallback
 	step.Usage = model.LLMUsage{
 		PromptTokens:     completion.Usage.PromptTokens,
 		CachedTokens:     completion.Usage.PromptTokensDetails.CachedTokens,

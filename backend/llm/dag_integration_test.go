@@ -33,7 +33,8 @@ import (
 //	  go test -tags=integration -run TestGenTrainingDAGTrajectories \
 //	  -timeout 30m -v ./llm/
 //
-// A llama.cpp pool works too (LLAMACPP_REASONING_TIERS). Without any
+// A local OpenAI-compatible pool works too (OPENAI_REASONING_ENDPOINT
+// with OPENAI_REASONING_MODEL). Without any
 // reasoning provider the test skips instead of failing. Each scenario
 // costs real tokens and takes minutes: run the suite deliberately, not
 // on every save.
@@ -86,7 +87,7 @@ func requireReasoningProvider(t *testing.T) {
 	t.Helper()
 	if len(reasoningProviders) == 0 {
 		t.Skip("no reasoning LLM provider configured: set OPENROUTER_API_KEY and " +
-			"OPENROUTER_REASONING_MODELS (or LLAMACPP_REASONING_TIERS) to run integration trajectories")
+			"OPENROUTER_REASONING_MODELS (or OPENAI_REASONING_ENDPOINT) to run integration trajectories")
 	}
 }
 
