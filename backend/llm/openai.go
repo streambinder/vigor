@@ -30,6 +30,10 @@ func openAIClient(host, apiKey string) openai.Client {
 }
 
 func (llm *OpenAI) query(prompt model.LLMPrompt, opts queryOpts) (model.LLMStep, error) {
+	if inferenceStrategy == InferenceStrategySerial {
+		inferenceMu.Lock()
+		defer inferenceMu.Unlock()
+	}
 	step := model.LLMStep{Model: llm.model, Prompt: prompt}
 	start := time.Now()
 	parent := opts.ctx
