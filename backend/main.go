@@ -27,6 +27,10 @@ func main() {
 		log.Fatal().Err(err).Msg("Failed to initialize database")
 	}
 
+	if err := llm.ValidateInferenceStrategy(); err != nil {
+		log.Fatal().Err(err).Msg("Failed to validate inference strategy")
+	}
+
 	if err := llm.ValidateProviders(); err != nil {
 		log.Fatal().Err(err).Msg("Failed to validate LLM providers")
 	}
