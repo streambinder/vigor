@@ -154,8 +154,10 @@ jobs:
         working-directory: backend
         env:
           INFINITY_TIERS: http://127.0.0.1:18741
-          LLAMACPP_REASONING_TIERS: http://127.0.0.1:18745
-          LLAMACPP_STRUCTURING_TIERS: http://127.0.0.1:18745
+          OPENAI_REASONING_ENDPOINT: http://127.0.0.1:18745
+          OPENAI_REASONING_MODEL: stub
+          OPENAI_STRUCTURING_ENDPOINT: http://127.0.0.1:18745
+          OPENAI_STRUCTURING_MODEL: stub
           OPENROUTER_API_KEY: stub-key
           DM_BASE_URL: http://127.0.0.1:18746
       - run: go test -race -timeout 300s ./...
@@ -166,8 +168,10 @@ jobs:
         working-directory: backend
         env:
           INFINITY_TIERS: http://127.0.0.1:18741
-          LLAMACPP_REASONING_TIERS: http://127.0.0.1:18745
-          LLAMACPP_STRUCTURING_TIERS: http://127.0.0.1:18745
+          OPENAI_REASONING_ENDPOINT: http://127.0.0.1:18745
+          OPENAI_REASONING_MODEL: stub
+          OPENAI_STRUCTURING_ENDPOINT: http://127.0.0.1:18745
+          OPENAI_STRUCTURING_MODEL: stub
           OPENROUTER_API_KEY: stub-key
           DM_BASE_URL: http://127.0.0.1:18746
         # The gate reads the coverprofile of the same run: the
