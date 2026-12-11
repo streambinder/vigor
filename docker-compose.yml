@@ -87,6 +87,8 @@ services:
       # OPENAI_REASONING_MODEL: <model-name>
       # OPENAI_STRUCTURING_ENDPOINT: http://llm:8080
       # OPENAI_STRUCTURING_MODEL: <model-name>
+      # optional: token for both OpenAI tiers when the server requires one
+      # OPENAI_TOKEN: <token>
       INFINITY_TIERS: http://embedding:7997
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       OPENROUTER_PROVIDER_ORDER: google-ai-studio

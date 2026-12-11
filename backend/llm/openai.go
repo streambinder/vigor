@@ -28,7 +28,7 @@ func init() {
 		reasoningProviders = append(reasoningProviders, &OpenAI{
 			provider: "openai",
 			model:    os.Getenv("OPENAI_REASONING_MODEL"),
-			client:   openAIClient(endpoint, "NO_KEY"),
+			client:   openAIClient(endpoint, openAIAPIKey()),
 		})
 	}
 
@@ -38,9 +38,19 @@ func init() {
 		structuringProviders = append(structuringProviders, &OpenAI{
 			provider: "openai",
 			model:    os.Getenv("OPENAI_STRUCTURING_MODEL"),
-			client:   openAIClient(endpoint, "NO_KEY"),
+			client:   openAIClient(endpoint, openAIAPIKey()),
 		})
 	}
+}
+
+// openAIAPIKey returns the token for the generic OpenAI tiers, or the
+// placeholder the client expects when no token is set. The value is a
+// secret: it is never logged.
+func openAIAPIKey() string {
+	if token := os.Getenv("OPENAI_TOKEN"); token != "" {
+		return token
+	}
+	return "NO_KEY"
 }
 
 func openAIClient(host, apiKey string) openai.Client {
