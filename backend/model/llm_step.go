@@ -21,6 +21,10 @@ type LLMStep struct {
 	Prompt LLMPrompt `json:"prompt"`
 	Output string    `json:"output,omitempty"`
 	Usage  LLMUsage  `json:"usage" dart:"Map<String, dynamic>"`
+	// LatencyMs is the wall time of the call in milliseconds,
+	// measured client-side from before the serial inference lock,
+	// so it includes queue wait. Never read from the LLM response.
+	LatencyMs int64 `json:"latency_ms"`
 }
 
 // LegacyPrompt folds an owner's ordered steps into the deprecated two-stage

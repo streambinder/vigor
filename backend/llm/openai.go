@@ -62,13 +62,20 @@ func openAIClient(host, apiKey string) openai.Client {
 	)
 }
 
-func (llm *OpenAI) query(prompt model.LLMPrompt, opts queryOpts) (model.LLMStep, error) {
+func (llm *OpenAI) query(prompt model.LLMPrompt, opts queryOpts) (step model.LLMStep, err error) {
+	// latency is measured client-side from before the serial lock,
+	// so it includes queue wait: it is what the generation actually
+	// waited, not just the upstream call. it is never read from the
+	// response: no provider is trusted to report it.
+	start := time.Now()
 	if inferenceStrategy == InferenceStrategySerial {
 		inferenceMu.Lock()
 		defer inferenceMu.Unlock()
 	}
-	step := model.LLMStep{Model: llm.model, Prompt: prompt}
-	start := time.Now()
+	// registered after the unlock defer, so it runs first and the
+	// recorded latency spans lock wait plus call, not the unlock.
+	defer func() { step.LatencyMs = time.Since(start).Milliseconds() }()
+	step = model.LLMStep{Model: llm.model, Prompt: prompt}
 	parent := opts.ctx
 	if parent == nil {
 		parent = context.Background()
@@ -119,7 +126,7 @@ func (llm *OpenAI) query(prompt model.LLMPrompt, opts queryOpts) (model.LLMStep,
 	log.Debug().Str("provider", llm.provider).Str("model", llm.model).Msg("Sending request to LLM")
 	completion, err := llm.client.Chat.Completions.New(ctx, params)
 	if err != nil {
-		log.Warn().Str("provider", llm.provider).Str("model", llm.model).Dur("elapsed", time.Since(start)).Err(err).Msg("LLM request failed")
+		log.Warn().Str("provider", llm.provider).Str("model", llm.model).Dur("latency", time.Since(start)).Err(err).Msg("LLM request failed")
 		return step, fmt.Errorf("unable to send request to %s: %s", llm.provider, err)
 	} else if len(completion.Choices) == 0 {
 		return step, fmt.Errorf("no choices in %s response", llm.provider)
@@ -130,9 +137,11 @@ func (llm *OpenAI) query(prompt model.LLMPrompt, opts queryOpts) (model.LLMStep,
 	// openrouter reports usage on every response. reasoning tokens are drawn from the same
 	// max_tokens budget as the answer, so recording both together is what tells us whether an
 	// effort level is starving a node. cost is an openrouter extension, absent from the
-	// openai schema, so it only exists in the raw json.
+	// openai schema, so it only exists in the raw json. a plain OpenAI-compatible endpoint
+	// such as Limen bills nothing per call, so an absent cost is 0 by decision, not by
+	// missing data: no price table, no config flag.
 	rawCost := completion.Usage.JSON.ExtraFields["cost"].Raw()
-	cost, _ := strconv.ParseFloat(rawCost, 64) // absent on a plain OpenAI-compatible endpoint, zero is the right fallback
+	cost, _ := strconv.ParseFloat(rawCost, 64)
 	step.Usage = model.LLMUsage{
 		PromptTokens:     completion.Usage.PromptTokens,
 		CachedTokens:     completion.Usage.PromptTokensDetails.CachedTokens,
