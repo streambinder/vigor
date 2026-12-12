@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/google/uuid"
 	"github.com/streambinder/vigor/model"
@@ -178,7 +179,7 @@ func TestHealthSyncErrorAndLimitCoverage(t *testing.T) {
 		t.Fatal(err)
 	}
 	status, body := doReq(t, app, http.MethodPost, "/health/sync",
-		[]byte(`{"metrics":[{"date":"2026-10-09","sleep_hours":7}]}`), auth)
+		[]byte(`{"metrics":[{"date":"`+time.Now().UTC().AddDate(0, 0, -1).Format("2006-01-02")+`","sleep_hours":7}]}`), auth)
 	expectStatus(t, status, http.StatusInternalServerError, body)
 }
 
