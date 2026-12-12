@@ -2,12 +2,16 @@ package llm
 
 import (
 	"context"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"sync"
 	"testing"
+	"time"
 
 	"github.com/openai/openai-go"
+	"github.com/streambinder/vigor/model"
 )
 
 // testToken is a fixed fake string. It never matches a real key.
@@ -34,6 +38,128 @@ func TestOpenAIAPIKey(t *testing.T) {
 		}
 		if got := openAIAPIKey(); got != "NO_KEY" {
 			t.Fatalf("openAIAPIKey() = %q, want %q", got, "NO_KEY")
+		}
+	})
+}
+
+// TestOpenAIQueryRecordsLatencyAndCost pins cycle 014: latency is
+// measured client-side on every path, and an absent cost is 0 by
+// decision, not by missing data.
+func TestOpenAIQueryRecordsLatencyAndCost(t *testing.T) {
+	// completionBody renders a stub chat.completion; cost is omitted
+	// unless given, so the no-cost case exercises the fallback.
+	completionBody := func(finishReason, cost string) string {
+		usage := `"usage":{"prompt_tokens":10,"completion_tokens":20,"total_tokens":30`
+		if cost != "" {
+			usage += `,"cost":` + cost
+		}
+		usage += `}`
+		return `{"id":"stub","object":"chat.completion","created":0,"model":"stub",` +
+			`"choices":[{"index":0,"message":{"role":"assistant","content":"hi"},"finish_reason":"` + finishReason + `"}],` +
+			usage + `}`
+	}
+	newStub := func(t *testing.T, status int, body string) *httptest.Server {
+		t.Helper()
+		// the sleep makes LatencyMs > 0 deterministic: without it a
+		// sub-millisecond local round trip could truncate to 0 ms.
+		return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			time.Sleep(5 * time.Millisecond)
+			w.Header().Set("Content-Type", "application/json")
+			w.WriteHeader(status)
+			_, _ = w.Write([]byte(body))
+		}))
+	}
+	newLLM := func(server *httptest.Server) *OpenAI {
+		return &OpenAI{provider: "openai", model: "stub", client: openAIClient(server.URL, testToken)}
+	}
+	opts := queryOpts{temperature: 0.3, maxTokens: 100, timeout: 10 * time.Second}
+	prompt := model.LLMPrompt{System: "s", User: "u"}
+
+	t.Run("no cost records zero cost and latency", func(t *testing.T) {
+		server := newStub(t, http.StatusOK, completionBody("stop", ""))
+		defer server.Close()
+		step, err := newLLM(server).query(prompt, opts)
+		if err != nil {
+			t.Fatalf("query: %v", err)
+		}
+		if step.Usage.Cost != 0 {
+			t.Fatalf("Cost = %v, want 0", step.Usage.Cost)
+		}
+		if step.LatencyMs <= 0 {
+			t.Fatalf("LatencyMs = %d, want > 0", step.LatencyMs)
+		}
+	})
+
+	t.Run("present cost is recorded", func(t *testing.T) {
+		server := newStub(t, http.StatusOK, completionBody("stop", "0.002"))
+		defer server.Close()
+		step, err := newLLM(server).query(prompt, opts)
+		if err != nil {
+			t.Fatalf("query: %v", err)
+		}
+		if step.Usage.Cost != 0.002 {
+			t.Fatalf("Cost = %v, want 0.002", step.Usage.Cost)
+		}
+		if step.LatencyMs <= 0 {
+			t.Fatalf("LatencyMs = %d, want > 0", step.LatencyMs)
+		}
+	})
+
+	t.Run("request error still records latency", func(t *testing.T) {
+		server := newStub(t, http.StatusInternalServerError, `{"error":{"message":"boom"}}`)
+		defer server.Close()
+		step, err := newLLM(server).query(prompt, opts)
+		if err == nil {
+			t.Fatalf("query: want error, got nil")
+		}
+		if step.LatencyMs <= 0 {
+			t.Fatalf("LatencyMs = %d, want > 0", step.LatencyMs)
+		}
+	})
+
+	t.Run("truncation still records latency", func(t *testing.T) {
+		server := newStub(t, http.StatusOK, completionBody("length", ""))
+		defer server.Close()
+		step, err := newLLM(server).query(prompt, opts)
+		if !errors.Is(err, ErrLLMTruncated) {
+			t.Fatalf("query error = %v, want ErrLLMTruncated", err)
+		}
+		if step.LatencyMs <= 0 {
+			t.Fatalf("LatencyMs = %d, want > 0", step.LatencyMs)
+		}
+	})
+
+	t.Run("latency includes serial queue wait", func(t *testing.T) {
+		prev := inferenceStrategy
+		inferenceStrategy = InferenceStrategySerial
+		t.Cleanup(func() { inferenceStrategy = prev })
+
+		server := newStub(t, http.StatusOK, completionBody("stop", ""))
+		defer server.Close()
+		llm := newLLM(server)
+
+		inferenceMu.Lock()
+		type result struct {
+			step model.LLMStep
+			err  error
+		}
+		done := make(chan result, 1)
+		var wg sync.WaitGroup
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			step, err := llm.query(prompt, opts)
+			done <- result{step, err}
+		}()
+		time.Sleep(20 * time.Millisecond)
+		inferenceMu.Unlock()
+		res := <-done
+		wg.Wait()
+		if res.err != nil {
+			t.Fatalf("query: %v", res.err)
+		}
+		if res.step.LatencyMs < 15 {
+			t.Fatalf("LatencyMs = %d, want >= 15 (20 ms queue wait)", res.step.LatencyMs)
 		}
 	})
 }
