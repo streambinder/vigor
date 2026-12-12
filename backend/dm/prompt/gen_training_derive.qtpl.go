@@ -144,6 +144,90 @@ func DeriveProgramInstructions() string {
 	return qs422016
 }
 
+// {# Why-questions: one KindChoice per decided choice, asked in the
+//    same battery and on the same state. Options are the candidate
+//    deciding factors, as "factor: description" lines; code parses
+//    them and keeps only the factors present in the state (the
+//    article factor only when articles are linked). #}
+//
+
+func StreamDeriveMethodologyWhyInstructions(qw422016 *qt422016.Writer) {
+	qw422016.N().S(`Which factor drove the methodology choice most? Pick the factor that weighed most in the request itself.`)
+}
+
+func WriteDeriveMethodologyWhyInstructions(qq422016 qtio422016.Writer) {
+	qw422016 := qt422016.AcquireWriter(qq422016)
+	StreamDeriveMethodologyWhyInstructions(qw422016)
+	qt422016.ReleaseWriter(qw422016)
+}
+
+func DeriveMethodologyWhyInstructions() string {
+	qb422016 := qt422016.AcquireByteBuffer()
+	WriteDeriveMethodologyWhyInstructions(qb422016)
+	qs422016 := string(qb422016.B)
+	qt422016.ReleaseByteBuffer(qb422016)
+	return qs422016
+}
+
+func StreamDeriveMethodologyWhyOptions(qw422016 *qt422016.Writer) {
+	qw422016.N().S(`explicit_request: The request names a methodology explicitly
+goal: The goal expressed in the request
+article: A linked article prescribes the methodology`)
+}
+
+func WriteDeriveMethodologyWhyOptions(qq422016 qtio422016.Writer) {
+	qw422016 := qt422016.AcquireWriter(qq422016)
+	StreamDeriveMethodologyWhyOptions(qw422016)
+	qt422016.ReleaseWriter(qw422016)
+}
+
+func DeriveMethodologyWhyOptions() string {
+	qb422016 := qt422016.AcquireByteBuffer()
+	WriteDeriveMethodologyWhyOptions(qb422016)
+	qs422016 := string(qb422016.B)
+	qt422016.ReleaseByteBuffer(qb422016)
+	return qs422016
+}
+
+func StreamDeriveTypeWhyInstructions(qw422016 *qt422016.Writer) {
+	qw422016.N().S(`Which factor drove the training type choice most? Pick the factor that weighed most in the request itself.`)
+}
+
+func WriteDeriveTypeWhyInstructions(qq422016 qtio422016.Writer) {
+	qw422016 := qt422016.AcquireWriter(qq422016)
+	StreamDeriveTypeWhyInstructions(qw422016)
+	qt422016.ReleaseWriter(qw422016)
+}
+
+func DeriveTypeWhyInstructions() string {
+	qb422016 := qt422016.AcquireByteBuffer()
+	WriteDeriveTypeWhyInstructions(qb422016)
+	qs422016 := string(qb422016.B)
+	qt422016.ReleaseByteBuffer(qb422016)
+	return qs422016
+}
+
+func StreamDeriveTypeWhyOptions(qw422016 *qt422016.Writer) {
+	qw422016.N().S(`explicit_request: The request names a training type explicitly
+goal: The goal expressed in the request
+equipment: The equipment named in the request
+article: A linked article prescribes the training type`)
+}
+
+func WriteDeriveTypeWhyOptions(qq422016 qtio422016.Writer) {
+	qw422016 := qt422016.AcquireWriter(qq422016)
+	StreamDeriveTypeWhyOptions(qw422016)
+	qt422016.ReleaseWriter(qw422016)
+}
+
+func DeriveTypeWhyOptions() string {
+	qb422016 := qt422016.AcquireByteBuffer()
+	WriteDeriveTypeWhyOptions(qb422016)
+	qs422016 := string(qb422016.B)
+	qt422016.ReleaseByteBuffer(qb422016)
+	return qs422016
+}
+
 func StreamDeriveGoalInstructions(qw422016 *qt422016.Writer, goalID string, description string) {
 	qw422016.N().S(`The request pursues the goal `)
 	qw422016.N().Q(goalID)

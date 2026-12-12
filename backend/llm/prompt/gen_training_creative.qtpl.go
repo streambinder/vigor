@@ -42,6 +42,11 @@ Description rules:
 	qw422016.N().S(`summary`)
 	qw422016.N().S("`")
 	qw422016.N().S(` field from each pipeline step below and weave them into a cohesive 3-5 sentence narrative
+- Read the `)
+	qw422016.N().S("`")
+	qw422016.N().S(`Why these choices`)
+	qw422016.N().S("`")
+	qw422016.N().S(` lines below and weave each one into the description: every line names a decision and the factor that drove it. Reuse the factor as given — do not choose a different factor and do not reinterpret it — and render it in the description language. Never show probabilities or confidence scores
 - When a requested program schema is provided below, open by describing the requested session itself — its structure and focus — before covering how the pipeline shaped it
 - Every sentence should map to a pipeline step — cover all 7 steps: recovery/health assessment, history-based progression, movement constraints, methodology choice, muscle targeting, exercise selection, and programming approach
 - Always name the session's muscle targets explicitly — never leave them implied by the exercise list alone
@@ -91,6 +96,7 @@ func StreamNodeCreativeUser(qw422016 *qt422016.Writer,
 	uncoveredMuscles []string,
 	cautionMovements []string,
 	conditions string,
+	whyTrail []pipeline.DecisionReason,
 ) {
 	if derivedSummary != "" {
 		qw422016.N().S(`Requested program: `)
@@ -319,6 +325,19 @@ Do not reuse these names: `)
 	}
 	qw422016.N().S(`
 `)
+	if len(whyTrail) > 0 {
+		qw422016.N().S(`
+Why these choices — weave each line into the description as given; do not choose or reinterpret the factor, and render it in the description language; never show probabilities or confidence:
+`)
+		for _, line := range whyTrail {
+			qw422016.N().S(`- `)
+			qw422016.E().S(WhyReasonLine(line))
+			qw422016.N().S(`
+`)
+		}
+	}
+	qw422016.N().S(`
+`)
 }
 
 func WriteNodeCreativeUser(qq422016 qtio422016.Writer,
@@ -335,9 +354,10 @@ func WriteNodeCreativeUser(qq422016 qtio422016.Writer,
 	uncoveredMuscles []string,
 	cautionMovements []string,
 	conditions string,
+	whyTrail []pipeline.DecisionReason,
 ) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamNodeCreativeUser(qw422016, strategy, targeting, exercises, history, constraints, loadResult, health, recentNames, derivedSummary, calibrationCoverage, uncoveredMuscles, cautionMovements, conditions)
+	StreamNodeCreativeUser(qw422016, strategy, targeting, exercises, history, constraints, loadResult, health, recentNames, derivedSummary, calibrationCoverage, uncoveredMuscles, cautionMovements, conditions, whyTrail)
 	qt422016.ReleaseWriter(qw422016)
 }
 
@@ -355,9 +375,126 @@ func NodeCreativeUser(
 	uncoveredMuscles []string,
 	cautionMovements []string,
 	conditions string,
+	whyTrail []pipeline.DecisionReason,
 ) string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WriteNodeCreativeUser(qb422016, strategy, targeting, exercises, history, constraints, loadResult, health, recentNames, derivedSummary, calibrationCoverage, uncoveredMuscles, cautionMovements, conditions)
+	WriteNodeCreativeUser(qb422016, strategy, targeting, exercises, history, constraints, loadResult, health, recentNames, derivedSummary, calibrationCoverage, uncoveredMuscles, cautionMovements, conditions, whyTrail)
+	qs422016 := string(qb422016.B)
+	qt422016.ReleaseByteBuffer(qb422016)
+	return qs422016
+}
+
+// {# WhyReasonLine renders one reason line through the fixed template
+//    for its (decision, factor) pair, filled only with text already
+//    present in the state (the Detail). A code fact renders through
+//    its own fixed template. An unknown pair renders nothing: the
+//    builder only emits known pairs. #}
+//
+
+func StreamWhyReasonLine(qw422016 *qt422016.Writer, reason pipeline.DecisionReason) {
+	line := ""
+
+	switch reason.Decision {
+	case "methodology":
+		switch reason.Factor {
+		case "explicit_request":
+			line = "Methodology " + reason.Subject + " was explicitly requested"
+		case "goal":
+			line = "Methodology " + reason.Subject + " was chosen for the goal " + reason.Detail
+		case "article":
+			line = "Methodology " + reason.Subject + " was prescribed by a linked article"
+		case "preselected":
+			line = "Methodology " + reason.Subject + " was preselected by the user"
+		case "derived":
+			line = "Methodology " + reason.Subject + " was derived from the request"
+		}
+	case "type":
+		switch reason.Factor {
+		case "explicit_request":
+			line = "Training type " + reason.Subject + " was explicitly requested"
+		case "goal":
+			line = "Training type " + reason.Subject + " was chosen for the goal " + reason.Detail
+		case "equipment":
+			line = "Training type " + reason.Subject + " was chosen for the available equipment (" + reason.Detail + ")"
+		case "article":
+			line = "Training type " + reason.Subject + " was prescribed by a linked article"
+		case "duration":
+			line = "Training type " + reason.Subject + " was chosen for the requested duration (" + reason.Detail + ")"
+		case "favorites":
+			line = "Training type " + reason.Subject + " was chosen for affinity with the favorites (" + reason.Detail + ")"
+		case "recovery":
+			line = "Training type " + reason.Subject + " was chosen for the recovery status (" + reason.Detail + ")"
+		case "methodology":
+			line = "Training type " + reason.Subject + " was chosen to fit the " + reason.Detail + " methodology"
+		case "preselected":
+			line = "Training type " + reason.Subject + " was preselected by the user"
+		case "only-servable":
+			line = "Training type " + reason.Subject + " was the only type the exercise pool could serve"
+		case "derived":
+			line = "Training type " + reason.Subject + " was derived from the request"
+		}
+	case "recovery":
+		switch reason.Factor {
+		case "sleep":
+			line = "Recovery shaped this session because of sleep (" + reason.Detail + ")"
+		case "hrv":
+			line = "Recovery shaped this session because of heart rate variability (" + reason.Detail + ")"
+		case "resting_hr":
+			line = "Recovery shaped this session because of resting heart rate (" + reason.Detail + ")"
+		case "recent_load":
+			line = "Recovery shaped this session because of recent training load (" + reason.Detail + ")"
+		}
+	case "pattern":
+		switch reason.Factor {
+		case "injury":
+			line = "The " + reason.Subject + " exclusion follows the reported injury (" + reason.Detail + ")"
+		case "limitation":
+			line = "The " + reason.Subject + " exclusion follows the reported limitation (" + reason.Detail + ")"
+		case "condition":
+			line = "The " + reason.Subject + " exclusion follows the reported condition (" + reason.Detail + ")"
+		}
+	case "targeting":
+		switch reason.Factor {
+		case "muscles":
+			line = "Muscle focus follows the user-requested muscles (" + reason.Detail + ")"
+		case "goals":
+			line = "Muscle focus follows the goals (" + reason.Detail + ")"
+		case "recovery":
+			line = "Muscle focus follows the recovery status (" + reason.Detail + ")"
+		case "history":
+			line = "Muscle focus follows the recent training history (" + reason.Detail + ")"
+		case "constraints":
+			line = "Muscle focus follows the movement constraints (" + reason.Detail + ")"
+		}
+	case "strategy":
+		switch reason.Factor {
+		case "explicit_request":
+			line = "Volume and intensity targets follow the " + reason.Subject + " methodology, explicitly requested"
+		case "goal":
+			line = "Volume and intensity targets follow the " + reason.Subject + " methodology, chosen for the goal " + reason.Detail
+		case "article":
+			line = "Volume and intensity targets follow the " + reason.Subject + " methodology, prescribed by a linked article"
+		case "preselected":
+			line = "Volume and intensity targets follow the " + reason.Subject + " methodology, preselected by the user"
+		case "derived":
+			line = "Volume and intensity targets follow the " + reason.Subject + " methodology, derived from the request"
+		case "strategy-choice":
+			line = "Volume and intensity targets follow the " + reason.Subject + " methodology, chosen by the strategy step"
+		}
+	}
+
+	qw422016.E().S(line)
+}
+
+func WriteWhyReasonLine(qq422016 qtio422016.Writer, reason pipeline.DecisionReason) {
+	qw422016 := qt422016.AcquireWriter(qq422016)
+	StreamWhyReasonLine(qw422016, reason)
+	qt422016.ReleaseWriter(qw422016)
+}
+
+func WhyReasonLine(reason pipeline.DecisionReason) string {
+	qb422016 := qt422016.AcquireByteBuffer()
+	WriteWhyReasonLine(qb422016, reason)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016

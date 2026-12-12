@@ -35,3 +35,11 @@ How much should the muscle {%q= muscle %} be trained in this session, given the 
 rest
 maintenance
 emphasis{% endfunc %}
+
+{# Targeting why-question: one overall KindChoice in the same call
+   as the per-muscle scores, choosing the factor that drove the
+   primary set most. Options are the factors present in the
+   targeting state, built in code. #}
+
+{% func MuscleTargetingWhyInstructions() -%}
+Which factor drove the muscle emphasis most? Pick the factor that weighed most in choosing which muscles this session emphasizes.{% endfunc %}

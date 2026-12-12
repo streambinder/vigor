@@ -26,6 +26,7 @@ func TestNodeCreativeUserRoutineStructure(t *testing.T) {
 		nil,
 		nil,
 		"",
+		nil,
 	)
 	if strings.Contains(out, "blocks}") {
 		t.Fatalf("routine structure line carries stray brace: %q", out)
@@ -54,6 +55,7 @@ func TestNodeCreativeUserBlockRestBeatsRoutineRest(t *testing.T) {
 		nil,
 		nil,
 		"",
+		nil,
 	)
 	if !strings.Contains(out, "- work: 2 block(s), 60s rest between blocks") {
 		t.Fatalf("between-blocks rest not read from blocks: %q", out)
@@ -104,6 +106,7 @@ func TestNodeCreativeUserCalibrationCoverage(t *testing.T) {
 		nil,
 		nil,
 		"",
+		nil,
 	)
 	if !strings.Contains(out, "Calibration coverage (required, already in the program):") {
 		t.Fatalf("calibration coverage section missing:\n%s", out)
@@ -131,6 +134,7 @@ func TestNodeCreativeUserNoCalibrationCoverage(t *testing.T) {
 		nil,
 		nil,
 		"",
+		nil,
 	)
 	if strings.Contains(out, "Calibration coverage") {
 		t.Fatalf("empty coverage must not render the section:\n%s", out)
@@ -194,6 +198,7 @@ func TestNodeCreativeUserWorkStructureFacts(t *testing.T) {
 		nil,
 		nil,
 		"",
+		nil,
 	)
 	if !strings.Contains(out, "19 work block(s), 19 round(s) counting block repeats, 5 distinct work movement(s)") {
 		t.Fatalf("work structure facts do not distinguish blocks from movements: %q", out)
@@ -229,6 +234,7 @@ func TestNodeCreativeUserWorkStructureCountsRepeats(t *testing.T) {
 		nil,
 		nil,
 		"",
+		nil,
 	)
 	if !strings.Contains(out, "2 work block(s), 5 round(s) counting block repeats, 2 distinct work movement(s)") {
 		t.Fatalf("repeats not counted as rounds or movements double-counted: %q", out)
@@ -253,6 +259,7 @@ func TestNodeCreativeUserExplicitProgramCautions(t *testing.T) {
 		nil,
 		[]string{"Pull-Up", "3/4 Sit-Up"},
 		"Pubalgia (2021), Lussazione della spalla sinistra (2020)",
+		nil,
 	)
 	if !strings.Contains(out, "Requested-program cautions") {
 		t.Fatalf("cautions block missing: %q", out)
@@ -283,6 +290,7 @@ func TestNodeCreativeUserUncoveredMuscles(t *testing.T) {
 		[]string{"core"},
 		nil,
 		"",
+		nil,
 	)
 	if !strings.Contains(out, "Targeted muscles with no exercise in the final program: core") {
 		t.Fatalf("uncovered muscles section missing: %q", out)
@@ -293,5 +301,193 @@ func TestNodeCreativeSystemUncoveredMuscles(t *testing.T) {
 	out := NodeCreativeSystem("English")
 	if !strings.Contains(out, "never describe them as trained or as a focus of the session") {
 		t.Fatalf("uncovered muscles rule missing from system prompt: %q", out)
+	}
+}
+
+// fullWhyTrail is the fixed trail of a generation where every
+// influencing step ran: methodology and Type from the derivation,
+// recovery, one applied pattern, the strategy reuse, and the
+// overall targeting reason.
+func fullWhyTrail() []pipeline.DecisionReason {
+	return []pipeline.DecisionReason{
+		{Decision: "methodology", Subject: "circuit", Factor: "goal", Detail: "hypertrophy: muscle mass"},
+		{Decision: "type", Subject: "bodyweight", Factor: "goal", Detail: "hypertrophy: muscle mass"},
+		{Decision: "recovery", Subject: "fatigued", Factor: "sleep", Detail: "sleep last night: 5.5h (baseline 7.5h)"},
+		{Decision: "pattern", Subject: "deep knee flexion", Factor: "injury", Detail: "torn ACL (2023)"},
+		{Decision: "strategy", Subject: "circuit", Factor: "goal", Detail: "hypertrophy: muscle mass"},
+		{Decision: "targeting", Factor: "goals", Detail: "hypertrophy: muscle mass"},
+	}
+}
+
+func creativeFullInputs() (pipeline.Strategy, pipeline.MuscleTargeting, pipeline.ExerciseSelection, pipeline.HistoryAnalysis, pipeline.ConstraintExtraction, pipeline.LoadProgramming, pipeline.HealthAssessment) {
+	return pipeline.Strategy{Methodology: "circuit"},
+		pipeline.MuscleTargeting{PrimaryMuscles: []string{"chest"}, AvoidMuscles: []string{"legs"}},
+		pipeline.ExerciseSelection{Exercises: []pipeline.SelectedExercise{
+			{ExerciseID: "push-up", Phase: "work", Rationale: "main press"},
+		}},
+		pipeline.HistoryAnalysis{Progressions: []pipeline.ProgressionSignal{
+			{ExerciseID: "push-up", Action: "increase_reps", Signal: "too_easy"},
+		}},
+		pipeline.ConstraintExtraction{ContraindicatedPatterns: []string{"deep knee flexion"}},
+		pipeline.LoadProgramming{Routines: []pipeline.ProgrammedRoutine{
+			{Type: "work", Blocks: []pipeline.ProgrammedBlock{{Repeats: 3, Activities: []pipeline.ProgrammedActivity{{ExerciseID: "push-up", Reps: 10}}}}},
+		}},
+		pipeline.HealthAssessment{VolumeModifier: 0.85, IntensityModifier: 0.9}
+}
+
+// the full trail reaches the creative prompt completely: every
+// influencing step contributes its reason line, and WriteCopy and
+// Structure contribute none.
+func TestNodeCreativeUserWhyTrailFull(t *testing.T) {
+	strategy, targeting, selection, history, constraints, load, health := creativeFullInputs()
+	out := NodeCreativeUser(strategy, targeting, selection, history, constraints, load, health,
+		[]string{"Leg Day"}, "derived summary", nil, nil, nil, "", fullWhyTrail())
+	if !strings.Contains(out, "Why these choices") {
+		t.Fatalf("why section missing:\n%s", out)
+	}
+	for _, line := range []string{
+		"Methodology circuit was chosen for the goal hypertrophy: muscle mass",
+		"Training type bodyweight was chosen for the goal hypertrophy: muscle mass",
+		"Recovery shaped this session because of sleep (sleep last night: 5.5h (baseline 7.5h))",
+		"The deep knee flexion exclusion follows the reported injury (torn ACL (2023))",
+		"Volume and intensity targets follow the circuit methodology, chosen for the goal hypertrophy: muscle mass",
+		"Muscle focus follows the goals (hypertrophy: muscle mass)",
+	} {
+		if !strings.Contains(out, line) {
+			t.Errorf("why line missing: %q\n%s", line, out)
+		}
+	}
+	// the history signal and the exercise rationale stay the
+	// reasons for their steps, rendered by their own sections.
+	if !strings.Contains(out, "push-up: increase_reps (too_easy)") {
+		t.Errorf("progression signal missing from the creative inputs:\n%s", out)
+	}
+	if !strings.Contains(out, "push-up: main press") {
+		t.Errorf("exercise rationale missing from the creative inputs:\n%s", out)
+	}
+	for _, step := range []string{"WriteCopy", "WRITE_COPY", "Structure", "STRUCTURE", "ProgramLoad", "PROGRAM_LOAD"} {
+		if strings.Contains(out, step) {
+			t.Errorf("non-influencing step %q leaks into the creative inputs:\n%s", step, out)
+		}
+	}
+}
+
+// the partial trail — pick-type skipped for a single servable Type,
+// no recovery snapshot — contributes no why-line for the skipped
+// steps, and the code facts render as facts instead.
+func TestNodeCreativeUserWhyTrailPartial(t *testing.T) {
+	strategy, targeting, selection, history, _, load, _ := creativeFullInputs()
+	trail := []pipeline.DecisionReason{
+		{Decision: "methodology", Subject: "strength", Factor: "preselected"},
+		{Decision: "type", Subject: "free_weights", Factor: "only-servable"},
+		{Decision: "strategy", Subject: "strength", Factor: "preselected"},
+		{Decision: "targeting", Factor: "muscles", Detail: "chest"},
+	}
+	out := NodeCreativeUser(strategy, targeting, selection, history,
+		pipeline.ConstraintExtraction{}, load,
+		pipeline.HealthAssessment{VolumeModifier: 1.0, IntensityModifier: 1.0},
+		nil, "", nil, nil, nil, "", trail)
+	for _, line := range []string{
+		"Methodology strength was preselected by the user",
+		"Training type free_weights was the only type the exercise pool could serve",
+		"Volume and intensity targets follow the strength methodology, preselected by the user",
+		"Muscle focus follows the user-requested muscles (chest)",
+	} {
+		if !strings.Contains(out, line) {
+			t.Errorf("code-fact line missing: %q\n%s", line, out)
+		}
+	}
+	if strings.Contains(out, "Recovery shaped this session") {
+		t.Errorf("skipped recovery must contribute no why-line:\n%s", out)
+	}
+	if !strings.Contains(out, "No recovery adjustment was applied.") {
+		t.Errorf("no-snapshot fact missing:\n%s", out)
+	}
+	if strings.Contains(out, "exclusion follows") {
+		t.Errorf("no applied pattern must contribute no why-line:\n%s", out)
+	}
+}
+
+// an empty trail renders no Why section at all.
+func TestNodeCreativeUserWhyTrailEmpty(t *testing.T) {
+	strategy, targeting, selection, history, constraints, load, health := creativeFullInputs()
+	out := NodeCreativeUser(strategy, targeting, selection, history, constraints, load, health,
+		nil, "", nil, nil, nil, "", nil)
+	if strings.Contains(out, "Why these choices") {
+		t.Fatalf("empty trail must not render the section:\n%s", out)
+	}
+}
+
+// every (decision, factor) pair the builder can emit renders a
+// literal line through its fixed template, filled with the state
+// text; an unknown pair renders nothing.
+func TestWhyReasonLinePairs(t *testing.T) {
+	withDetail := map[string][]string{
+		"methodology": {"goal"},
+		"type":        {"goal", "equipment", "duration", "favorites", "recovery", "methodology"},
+		"recovery":    {"sleep", "hrv", "resting_hr", "recent_load"},
+		"pattern":     {"injury", "limitation", "condition"},
+		"targeting":   {"muscles", "goals", "recovery", "history", "constraints"},
+		"strategy":    {"goal"},
+	}
+	pairs := map[string][]string{
+		"methodology": {"explicit_request", "goal", "article", "preselected", "derived"},
+		"type":        {"explicit_request", "goal", "equipment", "article", "duration", "favorites", "recovery", "methodology", "preselected", "only-servable", "derived"},
+		"recovery":    {"sleep", "hrv", "resting_hr", "recent_load"},
+		"pattern":     {"injury", "limitation", "condition"},
+		"targeting":   {"muscles", "goals", "recovery", "history", "constraints"},
+		"strategy":    {"explicit_request", "goal", "article", "preselected", "derived", "strategy-choice"},
+	}
+	for decision, factors := range pairs {
+		for _, factor := range factors {
+			subject := "SUBJECT"
+			if decision == "pattern" {
+				subject = "deep knee flexion"
+			}
+			out := WhyReasonLine(pipeline.DecisionReason{Decision: decision, Subject: subject, Factor: factor, Detail: "DETAIL"})
+			if out == "" {
+				t.Errorf("(%s, %s) renders nothing", decision, factor)
+				continue
+			}
+			// recovery and targeting lines carry no subject: the
+			// level label and the muscle set need no naming.
+			if decision != "recovery" && decision != "targeting" && !strings.Contains(out, subject) {
+				t.Errorf("(%s, %s) = %q, missing the subject", decision, factor, out)
+			}
+			usesDetail := false
+			for _, f := range withDetail[decision] {
+				if f == factor {
+					usesDetail = true
+				}
+			}
+			if usesDetail && !strings.Contains(out, "DETAIL") {
+				t.Errorf("(%s, %s) = %q, missing the state text", decision, factor, out)
+			}
+			if strings.Contains(out, "confidence") || strings.Contains(out, "probability") {
+				t.Errorf("(%s, %s) = %q, leaks decisiveness into the prompt", decision, factor, out)
+			}
+		}
+	}
+	if got := WhyReasonLine(pipeline.DecisionReason{Decision: "methodology", Subject: "circuit", Factor: "nope"}); got != "" {
+		t.Errorf("unknown factor renders %q, want nothing", got)
+	}
+	if got := WhyReasonLine(pipeline.DecisionReason{Decision: "load", Subject: "x", Factor: "sleep"}); got != "" {
+		t.Errorf("unknown decision renders %q, want nothing", got)
+	}
+}
+
+// the copywriter weaves the why lines as given, in the description
+// language, and never shows decisiveness.
+func TestNodeCreativeSystemWhyWeaving(t *testing.T) {
+	out := NodeCreativeSystem("italian")
+	for _, want := range []string{
+		"Why these choices",
+		"do not choose a different factor and do not reinterpret it",
+		"render it in the description language",
+		"Never show probabilities or confidence scores",
+	} {
+		if !strings.Contains(out, want) {
+			t.Fatalf("copy prompt missing why-weaving rule %q:\n%s", want, out)
+		}
 	}
 }

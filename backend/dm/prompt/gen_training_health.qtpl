@@ -36,3 +36,11 @@ severely compromised{% endfunc %}
 
 {% func HealthExtendWarmupInstructions() -%}
 An extended warmup is advisable today (stiffness or significant fatigue).{% endfunc %}
+
+{# Recovery why-question: one KindChoice in the same call as the
+   recovery score, choosing the reported metric that drove the
+   judgment most. Options are built in code, only from the metrics
+   actually reported in the snapshot. #}
+
+{% func HealthRecoveryWhyInstructions() -%}
+Which reported metric drove the recovery judgment most? Pick the metric that weighed most; judge only the metrics present in the state.{% endfunc %}

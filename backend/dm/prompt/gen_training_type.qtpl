@@ -44,3 +44,10 @@ User-requested muscles (explicit session target): {%s= strings.Join(muscles, ", 
 
 {% func PickTypeInstructions() -%}
 Which training type best fits this request? The type is the exercise modality: the resistance source the session trains with. Judge by goal fit, equipment fit, recovery status, available time, affinity with the favorite exercises and equipment, constraints, and flags.{% endfunc %}
+
+{# Pick-type why-question: one KindChoice in the same call as the
+   type choice, choosing the factor that drove it most. Options
+   are the factors present in the pick-type state, built in code. #}
+
+{% func PickTypeWhyInstructions() -%}
+Which factor drove the training type choice most? Pick the factor that weighed most in the request and the session state.{% endfunc %}

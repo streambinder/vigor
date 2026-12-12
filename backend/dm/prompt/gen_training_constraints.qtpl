@@ -44,3 +44,11 @@ supported-variations | use supported variations | Supported or assisted exercise
 keep-spine-neutral | keep spine neutral | The spine should be kept in a neutral position under load for this user
 low-impact | prefer low-impact work | Low-impact exercise variations should be preferred for this user
 limit-overhead-range | limit overhead range | Overhead movements should use a limited range of motion for this user{% endfunc %}
+
+{# Pattern why-question: one KindChoice per pattern, in the same
+   battery as the pattern claims, choosing the reported condition
+   that drove the exclusion. Options are the condition categories
+   present in the profile state, built in code. #}
+
+{% func ConstraintPatternWhyInstructions(phrase string) -%}
+Which reported condition drove the exclusion of {%s= phrase %}? Pick the condition that weighed most.{% endfunc %}
