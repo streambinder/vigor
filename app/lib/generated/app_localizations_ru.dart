@@ -402,7 +402,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get trainingTypeOptional => 'Тип тренировки (необязательно)';
 
   @override
-  String get trainingTypeMixed => 'Смешанный';
+  String get trainingTypeAuto => 'Авто';
 
   @override
   String get trainingTypeFreeWeights => 'Свободные веса';
@@ -840,6 +840,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get generationStepCheckConstraints => 'Проверка ограничений...';
+
+  @override
+  String get generationStepPickType => 'Выбор типа тренировки...';
 
   @override
   String get generationStepPickStrategy => 'Выбор стратегии...';

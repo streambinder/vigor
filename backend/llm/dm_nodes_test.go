@@ -2,6 +2,7 @@ package llm
 
 import (
 	"context"
+	"errors"
 	"strings"
 	"testing"
 
@@ -400,6 +401,197 @@ func TestMuscleTargetingNodeDecision(t *testing.T) {
 	}
 	if len(result.AvoidMuscles) != 1 || result.AvoidMuscles[0] != "legs" {
 		t.Errorf("avoid = %v, want [legs]", result.AvoidMuscles)
+	}
+}
+
+// pickTypeRequest builds an auto request whose work pool serves two
+// Types: two free-weights exercises and one bodyweight exercise.
+func pickTypeRequest() *TrainingGenerationRequest {
+	return &TrainingGenerationRequest{
+		Goals: []model.Goal{{ID: "hypertrophy", Description: "muscle mass"}},
+		WorkExercises: []model.Exercise{
+			{ID: "squat", Name: "Squat", Type: "free_weights"},
+			{ID: "deadlift", Name: "Deadlift", Type: "free_weights"},
+			{ID: "push-up", Name: "Push-Up", Type: "bodyweight"},
+		},
+		EquipmentIDs:         []string{"dumbbell"},
+		FavoriteExercises:    []model.Exercise{{ID: "squat", Name: "Squat", Type: "free_weights"}},
+		FavoriteEquipmentIDs: []string{"dumbbell"},
+		Methodology:          &model.Methodology{ID: "strength", Name: "Strength"},
+		Duration:             45,
+		UserPrompt:           "build strength at home",
+		Flags:                []string{"plyometric"},
+		Muscles:              []string{"chest"},
+		ValidTypes: []model.ExerciseType{
+			{ID: "free_weights", Aliases: []string{"free weights", "pesi liberi"}},
+			{ID: "bodyweight", Aliases: []string{"bodyweight", "corpo libero"}},
+		},
+	}
+}
+
+func pickTypeLayer0() (pipeline.HealthAssessment, pipeline.HistoryAnalysis, pipeline.ConstraintExtraction) {
+	return pipeline.HealthAssessment{VolumeModifier: 0.8, IntensityModifier: 0.9, Rationale: "tired"},
+		pipeline.HistoryAnalysis{AvoidExercises: []string{"squat"}, RecentIssue: `session "Leg Day" was rated bad`, RecentNames: []string{"Leg Day"}},
+		pipeline.ConstraintExtraction{ContraindicatedPatterns: []string{"overhead press"}, Accommodations: []string{"reduce range"}}
+}
+
+func TestPickTypeNodeDecision(t *testing.T) {
+	fake := &fakeDecisionClient{answers: map[string]dm.Answer{
+		"type": {Choice: "bodyweight"},
+	}}
+	installFakeDecisionClient(t, fake)
+
+	req := pickTypeRequest()
+	health, history, constraints := pickTypeLayer0()
+	step, err := runPickTypeNode(context.Background(), req, health, history, constraints, false)
+	if err != nil {
+		t.Fatalf("runPickTypeNode: %v", err)
+	}
+	if req.Type != "bodyweight" {
+		t.Errorf("type = %q, want bodyweight", req.Type)
+	}
+	if len(req.WorkExercises) != 1 || req.WorkExercises[0].ID != "push-up" {
+		t.Errorf("work pool = %v, want only push-up", req.WorkExercises)
+	}
+	if len(fake.calls) != 1 {
+		t.Fatalf("decision calls = %d, want 1", len(fake.calls))
+	}
+	if len(fake.calls[0]) != 1 || fake.calls[0][0].ID != "type" || fake.calls[0][0].Kind != dm.KindChoice {
+		t.Errorf("question = %+v, want one KindChoice question id type", fake.calls[0])
+	}
+	if len(fake.calls[0][0].Options) != 2 {
+		t.Errorf("options = %v, want the two servable types", fake.calls[0][0].Options)
+	}
+	if step.Kind != model.StepKindDM {
+		t.Errorf("step kind = %q, want dm", step.Kind)
+	}
+	payload := step.DM.Data()
+	for _, want := range []string{
+		"build strength at home", "hypertrophy: muscle mass", "45 minutes",
+		"dumbbell", "free_weights: 2", "bodyweight: 1",
+		"Squat (free_weights)", "strength (Strength)", "tired",
+		"exercises to avoid: squat", "Leg Day", "overhead press",
+		"plyometric", "chest",
+	} {
+		if !strings.Contains(payload.State, want) {
+			t.Errorf("state missing %q:\n%s", want, payload.State)
+		}
+	}
+	if len(payload.Answers) != 1 || payload.Answers[0].Choice != "bodyweight" {
+		t.Errorf("answers = %+v, want the bodyweight choice recorded", payload.Answers)
+	}
+}
+
+func TestPickTypeNodeSingleTypeNoCall(t *testing.T) {
+	fake := &fakeDecisionClient{}
+	installFakeDecisionClient(t, fake)
+
+	req := pickTypeRequest()
+	req.WorkExercises = req.WorkExercises[:2] // free weights only
+	health, history, constraints := pickTypeLayer0()
+	step, err := runPickTypeNode(context.Background(), req, health, history, constraints, false)
+	if err != nil {
+		t.Fatalf("runPickTypeNode: %v", err)
+	}
+	if len(fake.calls) != 0 {
+		t.Errorf("decision calls = %d, want none", len(fake.calls))
+	}
+	if req.Type != "free_weights" {
+		t.Errorf("type = %q, want free_weights", req.Type)
+	}
+	if len(req.WorkExercises) != 2 {
+		t.Errorf("work pool = %d exercises, want 2", len(req.WorkExercises))
+	}
+	if step.DM.Data().State == "" {
+		t.Error("step should still record the state")
+	}
+}
+
+func TestPickTypeNodeSkips(t *testing.T) {
+	cases := map[string]struct {
+		mutate   func(*TrainingGenerationRequest)
+		explicit bool
+		wantType string
+		wantPool int
+	}{
+		"type already set": {
+			mutate:   func(req *TrainingGenerationRequest) { req.Type = "bands" },
+			wantType: "bands", wantPool: 3,
+		},
+		"explicit program": {
+			mutate:   func(*TrainingGenerationRequest) {},
+			explicit: true, wantPool: 3,
+		},
+		"empty pool": {
+			mutate:   func(req *TrainingGenerationRequest) { req.WorkExercises = nil },
+			wantPool: 0,
+		},
+	}
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			fake := &fakeDecisionClient{}
+			installFakeDecisionClient(t, fake)
+
+			req := pickTypeRequest()
+			tc.mutate(req)
+			health, history, constraints := pickTypeLayer0()
+			step, err := runPickTypeNode(context.Background(), req, health, history, constraints, tc.explicit)
+			if err != nil {
+				t.Fatalf("runPickTypeNode: %v", err)
+			}
+			if len(fake.calls) != 0 {
+				t.Errorf("decision calls = %d, want none", len(fake.calls))
+			}
+			if req.Type != tc.wantType {
+				t.Errorf("type = %q, want %q", req.Type, tc.wantType)
+			}
+			if len(req.WorkExercises) != tc.wantPool {
+				t.Errorf("work pool = %d exercises, want %d", len(req.WorkExercises), tc.wantPool)
+			}
+			if step.Kind != model.StepKindDM {
+				t.Errorf("step kind = %q, want dm", step.Kind)
+			}
+		})
+	}
+}
+
+func TestPickTypeNodeDecisionError(t *testing.T) {
+	fake := &fakeDecisionClient{err: errors.New("decision model unreachable")}
+	installFakeDecisionClient(t, fake)
+
+	req := pickTypeRequest()
+	health, history, constraints := pickTypeLayer0()
+	_, err := runPickTypeNode(context.Background(), req, health, history, constraints, false)
+	if err == nil {
+		t.Fatal("runPickTypeNode with a failing decision client must fail")
+	}
+	if req.Type != "" {
+		t.Errorf("type = %q, want empty after failure", req.Type)
+	}
+	if len(req.WorkExercises) != 3 {
+		t.Errorf("work pool = %d exercises, want the unfiltered 3", len(req.WorkExercises))
+	}
+}
+
+// the auto answer to the derivation Type question leaves the Type
+// empty: the pick-type step decides it downstream.
+func TestDeriveNodeAutoType(t *testing.T) {
+	fake := &fakeDecisionClient{answers: map[string]dm.Answer{
+		"methodology": {Choice: "auto"},
+		"type":        {Choice: "auto"},
+	}, noul: 0.1}
+	installFakeDecisionClient(t, fake)
+
+	derived, _, err := DeriveFreeTextParams(context.Background(), DeriveRequest{
+		FreeText:      "allenamento a corpo libero in casa",
+		Methodologies: []model.Methodology{{ID: "circuit", Name: "Circuit", Description: "rounds"}},
+		ValidTypes:    []model.ExerciseType{{ID: "free_weights", Aliases: []string{"free weights", "pesi liberi"}}, {ID: "bodyweight", Aliases: []string{"bodyweight", "corpo libero"}}},
+	})
+	if err != nil {
+		t.Fatalf("DeriveFreeTextParams: %v", err)
+	}
+	if derived.Type != "" {
+		t.Errorf("type = %q, want empty for the auto answer", derived.Type)
 	}
 }
 

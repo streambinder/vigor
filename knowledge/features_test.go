@@ -130,14 +130,13 @@ func TestExercisePatternVocabulary(t *testing.T) {
 
 // TestExerciseTypeVocabulary guards the Type and Flags tags the
 // retrieval filter and the derivation rely on: every exercise
-// carries exactly one Type from the vocabulary in types.json (never
-// the request-only value mixed) and only Flags from the vocabulary
-// in flags.json. It also guards the split decision: the special
-// bucket stays small enough that no split is needed.
+// carries exactly one Type from the vocabulary in types.json and
+// only Flags from the vocabulary in flags.json. It also guards
+// the split decision: the special bucket stays small enough that
+// no split is needed.
 func TestExerciseTypeVocabulary(t *testing.T) {
 	type vocabEntry struct {
-		ID          string `json:"id"`
-		RequestOnly bool   `json:"request_only"`
+		ID string `json:"id"`
 	}
 	loadVocab := func(path string) map[string]vocabEntry {
 		t.Helper()
@@ -176,11 +175,8 @@ func TestExerciseTypeVocabulary(t *testing.T) {
 	}
 	special := 0
 	for _, exercise := range exercises {
-		entry, ok := types[exercise.Type]
-		if !ok {
+		if _, ok := types[exercise.Type]; !ok {
 			t.Errorf("exercise %s carries unknown type %q", exercise.ID, exercise.Type)
-		} else if entry.RequestOnly {
-			t.Errorf("exercise %s carries the request-only type %q", exercise.ID, exercise.Type)
 		}
 		if exercise.Type == "special" {
 			special++

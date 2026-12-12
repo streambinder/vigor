@@ -846,11 +846,11 @@ abstract class AppLocalizations {
   /// **'Training type (optional)'**
   String get trainingTypeOptional;
 
-  /// No description provided for @trainingTypeMixed.
+  /// No description provided for @trainingTypeAuto.
   ///
   /// In en, this message translates to:
-  /// **'Mixed'**
-  String get trainingTypeMixed;
+  /// **'Auto'**
+  String get trainingTypeAuto;
 
   /// No description provided for @trainingTypeFreeWeights.
   ///
@@ -1649,6 +1649,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Checking constraints...'**
   String get generationStepCheckConstraints;
+
+  /// No description provided for @generationStepPickType.
+  ///
+  /// In en, this message translates to:
+  /// **'Choosing training type...'**
+  String get generationStepPickType;
 
   /// No description provided for @generationStepPickStrategy.
   ///

@@ -14,10 +14,6 @@ type ExerciseType struct {
 	ID      string         `gorm:"type:varchar(255);primaryKey" json:"id"`
 	Aliases pq.StringArray `gorm:"type:text[]" json:"aliases,omitempty"`
 
-	// RequestOnly marks values that exist for requests only, never
-	// on an exercise: mixed names the absence of a Type choice.
-	RequestOnly bool `gorm:"default:false" json:"request_only,omitempty"`
-
 	CreatedAt time.Time `json:"-"`
 	UpdatedAt time.Time `json:"-"`
 }

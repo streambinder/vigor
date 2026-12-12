@@ -193,7 +193,7 @@ func TestBootstrapExercisesTypeRejection(t *testing.T) {
 		"unknown type": strings.Replace(catalog, `"type": "bodyweight"`, `"type": "nope"`, 1),
 		"missing type": strings.Replace(catalog, `    "type": "bodyweight",`+"\n", "", 1),
 		"unknown flag": strings.Replace(catalog, `"flags": []`, `"flags": ["nope"]`, 1),
-		"request-only": strings.Replace(catalog, `"type": "bodyweight"`, `"type": "mixed"`, 1),
+		"removed type": strings.Replace(catalog, `"type": "bodyweight"`, `"type": "mixed"`, 1),
 	}
 	for name, content := range cases {
 		t.Run(name, func(t *testing.T) {

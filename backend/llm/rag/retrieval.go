@@ -666,8 +666,8 @@ func retrieveBySimilarity(exerciseEmbedding []float32, keywordQuery string, equi
 		// filter by requested training Type and Flags: the Type
 		// narrows the pool to one modality, every requested Flag
 		// must be present on the exercise. An empty Type means
-		// mixed: no Type filter.
-		if exerciseType != "" && exerciseType != "mixed" {
+		// no preference: no Type filter.
+		if exerciseType != "" {
 			query = query.Where(`"exercises"."type" = ?`, exerciseType)
 		}
 		if len(flags) > 0 {

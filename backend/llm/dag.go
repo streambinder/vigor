@@ -35,6 +35,7 @@ var dagStepOrder = []pipeline.GenerationStep{
 	pipeline.StepAnalyzeRecovery,
 	pipeline.StepReviewHistory,
 	pipeline.StepCheckConstraints,
+	pipeline.StepPickType,
 	pipeline.StepPickStrategy,
 	pipeline.StepTargetMuscles,
 	pipeline.StepSelectExercises,
@@ -171,11 +172,25 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		return nil, orderedSteps(nodes), err
 	}
 
+	// pick-type step: an auto request (no Type set, no explicit
+	// program) gets one Type for the whole session, chosen from
+	// the retrieved pool, before layer 1 computes its coverages
+	// from the filtered pool.
+	explicitProgram := req.Derived != nil && req.Derived.ExplicitProgram
+	pickStep, err := runPickTypeNode(ctx, &req, healthResult, historyResult, constraintResult, explicitProgram)
+	nodes[pipeline.StepPickType] = pickStep
+	if err != nil {
+		return nil, orderedSteps(nodes), fmt.Errorf("pick-type node: %w", err)
+	}
+	progress(pipeline.StepPickType)
+	if err := ctx.Err(); err != nil {
+		return nil, orderedSteps(nodes), err
+	}
+
 	// layer 1: strategy and muscle targeting in parallel — both depend on layer 0 only
 	// explicit program mode engages when the derivation marks the request as a
 	// fully specified session: downstream nodes follow its schema faithfully
 	// instead of redesigning it
-	explicitProgram := req.Derived != nil && req.Derived.ExplicitProgram
 	derivedSummary := ""
 	if req.Derived != nil {
 		derivedSummary = req.Derived.Summary
@@ -481,7 +496,7 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 	for _, t := range req.ValidTypes {
 		typeOptions[t.ID] = vocabLabel(t.Aliases)
 	}
-	typeOptions["mixed"] = dmprompt.DeriveTypeMixedOption()
+	typeOptions["auto"] = dmprompt.DeriveTypeAutoOption()
 
 	questions := make([]dm.Question, 0, 3+len(req.AllGoals)+len(req.ValidMuscles)+len(req.ValidEquipment))
 	questions = append(questions, dm.Question{
@@ -491,7 +506,7 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 		Options:      methodologyOptions,
 	})
 	// a choice question needs at least two options: with an empty
-	// vocabulary (only the mixed fallback) the request says nothing
+	// vocabulary (only the auto fallback) the request says nothing
 	// about the Type and the question is skipped.
 	if len(typeOptions) > 1 {
 		questions = append(questions, dm.Question{
@@ -567,7 +582,7 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 	if choice := answers["methodology"].Choice; choice != "" && choice != "auto" {
 		result.Methodology = choice
 	}
-	if choice := answers["type"].Choice; choice != "" && choice != "mixed" {
+	if choice := answers["type"].Choice; choice != "" && choice != "auto" {
 		result.Type = choice
 	}
 	for _, flag := range req.ValidFlags {
@@ -1232,7 +1247,7 @@ func applyDerivedParams(req *TrainingGenerationRequest) {
 	if len(derived.Equipment) > 0 && len(req.EquipmentIDs) == 0 {
 		req.EquipmentIDs = derived.Equipment
 	}
-	if derived.Type != "" && derived.Type != "mixed" && req.Type == "" {
+	if derived.Type != "" && derived.Type != "auto" && req.Type == "" {
 		req.Type = derived.Type
 	}
 	if len(derived.Flags) > 0 && len(req.Flags) == 0 {
@@ -2151,6 +2166,113 @@ func fallbackMuscles(coverage map[string]int, n int) []string {
 		n = len(muscles)
 	}
 	return muscles[:n]
+}
+
+// typeVocabularyOrder is the canonical Type vocabulary order from
+// knowledge/features/types.json.
+var typeVocabularyOrder = []string{"free_weights", "machines_cables", "bodyweight", "bands", "special"}
+
+// runPickTypeNode executes the pick-type node: for an auto request it
+// chooses the one training Type the session trains with, from the
+// Types the retrieved work pool can serve. A set Type (user choice
+// or derived from text) or an explicit program skips it. With
+// exactly one servable Type the pick is deterministic and costs no
+// decision call; with none the step skips and leaves the Type empty,
+// so the downstream selection fails as it does today. A decision
+// error fails the node, and with it the generation: decision nodes
+// own no fallback.
+func runPickTypeNode(
+	ctx context.Context,
+	req *TrainingGenerationRequest,
+	health pipeline.HealthAssessment,
+	history pipeline.HistoryAnalysis,
+	constraints pipeline.ConstraintExtraction,
+	explicitProgram bool,
+) (model.ModelStep, error) {
+	if req.Type != "" || explicitProgram {
+		return model.NewDMStep(model.DMStep{}), nil
+	}
+
+	// per-Type servable counts from the retrieved work pool, in
+	// vocabulary order; an exercise with no Type counts for none.
+	labels := make(map[string]string, len(req.ValidTypes))
+	for _, t := range req.ValidTypes {
+		labels[t.ID] = vocabLabel(t.Aliases)
+	}
+	counts := make(map[string]int, len(typeVocabularyOrder))
+	var servable []string
+	for _, typ := range typeVocabularyOrder {
+		for _, ex := range req.WorkExercises {
+			if ex.Type == typ {
+				counts[typ]++
+			}
+		}
+		if counts[typ] > 0 {
+			servable = append(servable, typ)
+			if labels[typ] == "" {
+				labels[typ] = typ
+			}
+		}
+	}
+	if len(servable) == 0 {
+		return model.NewDMStep(model.DMStep{}), nil
+	}
+
+	state := dmprompt.PickTypeState(
+		req.UserPrompt, req.Goals, req.Duration, req.EquipmentIDs,
+		servable, counts, req.FavoriteExercises, req.FavoriteEquipmentIDs,
+		req.Methodology, health, history, constraints,
+		req.Flags, req.Muscles,
+	)
+
+	if len(servable) == 1 {
+		// a choice question needs at least two options: the only
+		// servable Type is picked in code, and the state is still
+		// recorded in the trajectory step.
+		_, step, err := decide(ctx, state, nil)
+		if err != nil {
+			return step, err
+		}
+		req.Type = servable[0]
+		req.WorkExercises = filterWorkExercisesByType(req.WorkExercises, servable[0])
+		return step, nil
+	}
+
+	options := make(map[string]string, len(servable))
+	for _, typ := range servable {
+		options[typ] = labels[typ]
+	}
+	pickCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
+	defer cancel()
+	answers, step, err := decide(pickCtx, state, []dm.Question{{
+		ID:           "type",
+		Kind:         dm.KindChoice,
+		Instructions: dmprompt.PickTypeInstructions(),
+		Options:      options,
+	}})
+	if err != nil {
+		return step, err
+	}
+	chosen := answers["type"].Choice
+	if _, ok := options[chosen]; !ok {
+		return step, fmt.Errorf("pick-type decision returned unknown type %q", chosen)
+	}
+	req.Type = chosen
+	req.WorkExercises = filterWorkExercisesByType(req.WorkExercises, chosen)
+	return step, nil
+}
+
+// filterWorkExercisesByType keeps only the work exercises of the
+// given Type. Warmup and cooldown pools are untouched: the Type
+// filter applies to work only, as in retrieval.
+func filterWorkExercisesByType(pool []model.Exercise, typ string) []model.Exercise {
+	filtered := make([]model.Exercise, 0, len(pool))
+	for _, ex := range pool {
+		if ex.Type == typ {
+			filtered = append(filtered, ex)
+		}
+	}
+	return filtered
 }
 
 // exerciseCountBand derives the work-exercise selection range from the methodology's

@@ -43,7 +43,7 @@ type Exercise struct {
 	// Type is the exercise modality: the resistance source the
 	// exercise trains with (free_weights, machines_cables,
 	// bodyweight, bands, special). Every catalog exercise carries
-	// exactly one; the request-only value mixed never appears here.
+	// exactly one of the five Types.
 	Type string `gorm:"type:varchar(32);not null" json:"type"`
 
 	// Flags are the transversal traits of the exercise (plyometric,

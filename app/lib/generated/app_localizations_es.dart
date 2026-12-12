@@ -405,7 +405,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get trainingTypeOptional => 'Tipo de entrenamiento (opcional)';
 
   @override
-  String get trainingTypeMixed => 'Mixto';
+  String get trainingTypeAuto => 'Auto';
 
   @override
   String get trainingTypeFreeWeights => 'Pesos libres';
@@ -851,6 +851,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get generationStepCheckConstraints => 'Comprobando restricciones...';
+
+  @override
+  String get generationStepPickType => 'Eligiendo tipo de entrenamiento...';
 
   @override
   String get generationStepPickStrategy => 'Eligiendo estrategia...';

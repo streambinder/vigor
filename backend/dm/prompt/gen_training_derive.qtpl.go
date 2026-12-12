@@ -50,7 +50,7 @@ func NodeDeriveParamsUser(freeText string, articles []string) string {
 // {# Derive question instructions: the Jev battery that deduces the
 //    tuning parameters from the raw request. Options built from data
 //    (methodology descriptions, article titles) stay in code; only the
-//    fixed instruction text and the auto/mixed fallback options live
+//    fixed instruction text and the auto fallback options live
 //    here. #}
 //
 
@@ -108,19 +108,19 @@ func DeriveTypeInstructions() string {
 	return qs422016
 }
 
-func StreamDeriveTypeMixedOption(qw422016 *qt422016.Writer) {
+func StreamDeriveTypeAutoOption(qw422016 *qt422016.Writer) {
 	qw422016.N().S(`No specific training type: the request does not point at one in particular`)
 }
 
-func WriteDeriveTypeMixedOption(qq422016 qtio422016.Writer) {
+func WriteDeriveTypeAutoOption(qq422016 qtio422016.Writer) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamDeriveTypeMixedOption(qw422016)
+	StreamDeriveTypeAutoOption(qw422016)
 	qt422016.ReleaseWriter(qw422016)
 }
 
-func DeriveTypeMixedOption() string {
+func DeriveTypeAutoOption() string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WriteDeriveTypeMixedOption(qb422016)
+	WriteDeriveTypeAutoOption(qb422016)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016

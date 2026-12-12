@@ -17,8 +17,9 @@ type PostTrainingRequest struct {
 	Goals              []string `json:"goals"`
 	Muscles            []string `json:"muscles"`
 	// Type is the requested training Type (free_weights,
-	// machines_cables, bodyweight, bands, special, or mixed for no
-	// preference). Empty means mixed. An unknown value is a 400.
+	// machines_cables, bodyweight, bands, special). Empty means
+	// no Type is set and the generation picks one automatically.
+	// An unknown value is a 400.
 	Type string `json:"type"`
 	// Flags are the requested transversal traits (plyometric,
 	// ballistic, ...). Every requested flag must be present on the
