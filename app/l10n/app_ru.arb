@@ -247,6 +247,7 @@
   "generationFailedRetrying": "Генерация не удалась, попытка #{attempt}...",
   "trainingGeneratedSuccessfully": "Тренировка успешно создана!",
   "failedToGenerateTraining": "Не удалось создать тренировку",
+  "generationAlreadyInProgress": "Тренировка уже создаётся. Дождитесь её завершения.",
   "generate": "Создать",
   "generationStepAnalyzeRecovery": "Анализ данных восстановления...",
   "generationStepReviewHistory": "Обзор истории тренировок...",

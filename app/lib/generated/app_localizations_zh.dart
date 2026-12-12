@@ -817,6 +817,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get failedToGenerateTraining => '生成训练失败';
 
   @override
+  String get generationAlreadyInProgress => '已有训练正在生成中，请等待其完成。';
+
+  @override
   String get generate => '生成';
 
   @override

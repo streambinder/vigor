@@ -247,6 +247,7 @@
   "generationFailedRetrying": "Generación fallida, reintentando #{attempt}...",
   "trainingGeneratedSuccessfully": "¡Entrenamiento generado exitosamente!",
   "failedToGenerateTraining": "Error al generar el entrenamiento",
+  "generationAlreadyInProgress": "Ya se está generando un entrenamiento. Espera a que termine.",
   "generate": "Generar",
   "generationStepAnalyzeRecovery": "Analizando datos de recuperación...",
   "generationStepReviewHistory": "Revisando historial de entrenamientos...",

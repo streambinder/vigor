@@ -222,10 +222,28 @@ class ApiService {
         .send(request)
         .asStream()
         .asyncExpand(
-          (response) => response.stream
-              .transform(utf8.decoder)
-              .transform(const LineSplitter())
-              .transform(parser),
+          (response) {
+            if (response.statusCode != 200) {
+              // a non-200 has no SSE body: drain it (never read it)
+              // and surface a single error event instead of an empty
+              // stream, so callers can tell a 409 from a dropped
+              // connection. The 200 path below is untouched.
+              return Stream.fromFuture(response.stream.drain()).map(
+                (_) => SSEEvent('error', {
+                  'error': response.statusCode == 409
+                      ? 'generation_in_progress'
+                      : 'HTTP ${response.statusCode}',
+                  'code': response.statusCode == 409
+                      ? 'generation_in_progress'
+                      : 'http_error',
+                }),
+              );
+            }
+            return response.stream
+                .transform(utf8.decoder)
+                .transform(const LineSplitter())
+                .transform(parser);
+          },
         );
   }
 

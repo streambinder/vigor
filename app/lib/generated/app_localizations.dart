@@ -1626,6 +1626,12 @@ abstract class AppLocalizations {
   /// **'Failed to generate training'**
   String get failedToGenerateTraining;
 
+  /// No description provided for @generationAlreadyInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'A training is already being generated. Please wait for it to finish.'**
+  String get generationAlreadyInProgress;
+
   /// No description provided for @generate.
   ///
   /// In en, this message translates to:

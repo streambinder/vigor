@@ -21,6 +21,19 @@ class _ControlledClient extends http.BaseClient {
   }
 }
 
+/// An http client answering with a fixed non-200 status and a JSON body.
+class _StatusClient extends http.BaseClient {
+  final int status;
+  final StreamController<List<int>> body = StreamController<List<int>>();
+
+  _StatusClient(this.status);
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    return http.StreamedResponse(body.stream, status);
+  }
+}
+
 void main() {
   test('postSSE parses step and done events', () async {
     final client = _ControlledClient();
@@ -59,5 +72,39 @@ void main() {
     expect(client.body.hasListener, isFalse);
 
     await client.body.close();
+  });
+
+  test('a 409 response surfaces as a generation_in_progress error event',
+      () async {
+    final client = _StatusClient(409);
+    final api = ApiService(client: client);
+
+    final eventsFuture = api.postSSE('/training').toList();
+    await Future<void>.delayed(Duration.zero);
+    client.body.add(utf8.encode('{"error": "generation_in_progress"}'));
+    await client.body.close();
+
+    final events = await eventsFuture;
+    expect(events, hasLength(1));
+    expect(events[0].event, 'error');
+    expect(events[0].data['code'], 'generation_in_progress');
+    expect(events[0].data['error'], 'generation_in_progress');
+  });
+
+  test('any other non-200 response surfaces as an http_error event',
+      () async {
+    final client = _StatusClient(500);
+    final api = ApiService(client: client);
+
+    final eventsFuture = api.postSSE('/training').toList();
+    await Future<void>.delayed(Duration.zero);
+    client.body.add(utf8.encode('{"error": "boom"}'));
+    await client.body.close();
+
+    final events = await eventsFuture;
+    expect(events, hasLength(1));
+    expect(events[0].event, 'error');
+    expect(events[0].data['code'], 'http_error');
+    expect(events[0].data['error'], 'HTTP 500');
   });
 }

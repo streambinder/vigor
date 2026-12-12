@@ -247,6 +247,7 @@
   "generationFailedRetrying": "生成に失敗しました、リトライ #{attempt}...",
   "trainingGeneratedSuccessfully": "トレーニングが正常に生成されました！",
   "failedToGenerateTraining": "トレーニングの生成に失敗しました",
+  "generationAlreadyInProgress": "トレーニングはすでに生成中です。完了するまでお待ちください。",
   "generate": "生成",
   "generationStepAnalyzeRecovery": "回復データを分析中...",
   "generationStepReviewHistory": "トレーニング履歴を確認中...",

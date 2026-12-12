@@ -55,21 +55,51 @@ class TrainingService {
   Completer<Training?>? _activeGenerationCompleter;
   bool _generationCancelled = false;
 
+  /// True while [generateTraining] is in its poll phase (the stream
+  /// dropped and the client is waiting for the training to land):
+  /// there is no subscription then, but the generation is still
+  /// running server-side, so a cancel must still hit the endpoint.
+  bool _isPolling = false;
+
   /// Status code reported for a user-cancelled generation, mirroring
   /// the backend's 499 so callers can tell a cancel from a failure.
   static const int cancelledStatusCode = 499;
 
-  /// Cancels the in-flight generation, if any: the SSE connection is
-  /// closed (the server abandons the request) and the pending
-  /// [generateTraining] call returns a cancelled response instead of
-  /// retrying. Safe to call when nothing is generating.
+  /// Status code of a generation refused because one is already in
+  /// flight for the user (backend 409 `generation_in_progress`).
+  static const int generationInProgressStatusCode = 409;
+
+  /// Poll cadence and timeout for the reattach phase (ratified A-005):
+  /// measured generations land in 13-18 s, worst 64 s.
+  static const Duration pollInterval = Duration(seconds: 2);
+  static const Duration pollTimeout = Duration(seconds: 120);
+
+  /// Cancels the in-flight generation, if any: the backend is told
+  /// explicitly via POST /training/cancel (the only path that aborts
+  /// a generation server-side since cycle 012), the SSE connection
+  /// is closed, and the pending [generateTraining] call returns a
+  /// cancelled response instead of retrying. Safe to call when
+  /// nothing is generating: no endpoint call is fired then.
   void cancelGeneration() {
     _generationCancelled = true;
+    if (_activeGenerationCompleter != null || _isPolling) {
+      // fire-and-forget: the endpoint is idempotent (204 with
+      // nothing in flight), so a failed call needs no handling
+      unawaited(_cancelOnBackend());
+    }
     final completer = _activeGenerationCompleter;
     if (completer != null && !completer.isCompleted) {
       completer.completeError(const GenerationCancelledException());
     }
     _activeGenerationSub?.cancel();
+  }
+
+  Future<void> _cancelOnBackend() async {
+    try {
+      await _apiService.post('/training/cancel');
+    } catch (_) {
+      // the generation already finished, or never started: nothing to do
+    }
   }
 
   TrainingService({
@@ -92,6 +122,10 @@ class TrainingService {
     String? type,
     void Function(int attempt)? onRetry,
     void Function(String step)? onStep,
+    // reattach poll timing, injectable for tests; production uses the
+    // ratified defaults (A-005) via [pollInterval]/[pollTimeout]
+    Duration? pollIntervalOverride,
+    Duration? pollTimeoutOverride,
   }) async {
     // a non-empty prompt runs through the backend analyzer, which fills only
     // the tuning parameters left unset: everything rides in one body
@@ -111,18 +145,45 @@ class TrainingService {
     const maxRetries = 2;
     _generationCancelled = false;
 
+    // snapshot of the trainings known before this generation started:
+    // a training UUID does not exist yet mid-generation, so the poll
+    // detects the new one by exclusion (A-004). The request start
+    // time is the fallback when the snapshot fetch itself fails.
+    final requestStartedAt = DateTime.now();
+    final knownIds = await _snapshotTrainingIds();
+    final interval = pollIntervalOverride ?? pollInterval;
+    final timeout = pollTimeoutOverride ?? pollTimeout;
+
     for (var attempt = 0; attempt <= maxRetries; attempt++) {
       if (_generationCancelled) {
         return ApiResponse.error('Generation cancelled', cancelledStatusCode);
       }
+      // whether the attempt delivered any step event: a transport
+      // failure after a step means the generation is running
+      // server-side (poll); before any step it may never have arrived
+      // (retry, the 409 guard makes a duplicate POST safe)
+      var sawStep = false;
       try {
-        final result = await _generateViaSSE(body, onStep: onStep);
+        final result = await _generateViaSSE(
+          body,
+          onStep: (step) {
+            sawStep = true;
+            onStep?.call(step);
+          },
+        );
         if (result != null) {
           emitEvent?.call(TrainingListChanged());
           return ApiResponse.success(result, 200);
         }
-        // stream ended without a result — treat as transient
-        AppLogger.warning('[TrainingService] SSE stream ended without result');
+        // stream ended without a result: the generation may still be
+        // running server-side — poll for the training, never a new POST
+        AppLogger.warning('[TrainingService] SSE stream ended without result, polling for the training');
+        return await _pollForTraining(
+          knownIds,
+          requestStartedAt,
+          interval: interval,
+          timeout: timeout,
+        );
       } on GenerationCancelledException {
         // the user cancelled: never retry, never surface as a failure
         return ApiResponse.error('Generation cancelled', cancelledStatusCode);
@@ -130,6 +191,12 @@ class TrainingService {
         if (e.code == 'cancelled') {
           // the backend abandoned the generation (connection dropped)
           return ApiResponse.error('Generation cancelled', cancelledStatusCode);
+        }
+        if (e.code == 'generation_in_progress') {
+          // another generation is already running for this user:
+          // deterministic, never retry
+          AppLogger.error('[TrainingService] Generation already in progress');
+          return ApiResponse.error('generation_in_progress', generationInProgressStatusCode);
         }
         if (!e.retryable) {
           // deterministic rejection (e.g. calibration gate): fail fast
@@ -139,6 +206,16 @@ class TrainingService {
         }
         AppLogger.warning('[TrainingService] Retryable SSE error: ${e.message}');
       } catch (e) {
+        if (sawStep) {
+          // the stream broke mid-generation: same as a clean drop, poll
+          AppLogger.warning('[TrainingService] SSE stream broke mid-generation, polling for the training');
+          return await _pollForTraining(
+            knownIds,
+            requestStartedAt,
+            interval: interval,
+            timeout: timeout,
+          );
+        }
         AppLogger.warning('[TrainingService] SSE attempt failed: $e');
       }
 
@@ -150,6 +227,74 @@ class TrainingService {
     }
 
     return ApiResponse.error('Failed to generate training after retries', 500);
+  }
+
+  /// IDs of the trainings known before the generation started, for the
+  /// reattach poll. Null when the snapshot fetch failed: the poll then
+  /// matches on creation time instead. A failed snapshot must never
+  /// fail the generation itself.
+  Future<Set<String>?> _snapshotTrainingIds() async {
+    try {
+      final response = await getTrainings();
+      if (!response.isSuccess || response.data == null) return null;
+      return response.data!.map((t) => t.id).toSet();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Polls GET /training until a training this generation produced
+  /// appears: one whose id was not in [knownIds] (or, when the
+  /// snapshot failed, created after [requestStartedAt]). A 401 ends
+  /// the poll at once; any other fetch failure just keeps polling
+  /// until [timeout]: the generation may still land. On timeout the
+  /// service errors with no new POST.
+  Future<ApiResponse<Training>> _pollForTraining(
+    Set<String>? knownIds,
+    DateTime requestStartedAt, {
+    required Duration interval,
+    required Duration timeout,
+  }) async {
+    _isPolling = true;
+    try {
+      final deadline = DateTime.now().add(timeout);
+      while (true) {
+        if (_generationCancelled) {
+          return ApiResponse.error('Generation cancelled', cancelledStatusCode);
+        }
+        ApiResponse<List<Training>>? list;
+        try {
+          list = await getTrainings();
+        } catch (_) {
+          // fetch failure: keep polling, the training may still land
+          list = null;
+        }
+        if (list != null) {
+          if (list.statusCode == 401) {
+            return ApiResponse.error(list.error ?? 'Not authenticated', 401);
+          }
+          if (list.isSuccess && list.data != null) {
+            for (final training in list.data!) {
+              final isNew = knownIds != null
+                  ? !knownIds.contains(training.id)
+                  : training.createdAt.isAfter(requestStartedAt);
+              if (isNew) {
+                AppLogger.info('[TrainingService] Reattached to training ${training.id}');
+                emitEvent?.call(TrainingListChanged());
+                return ApiResponse.success(training, 200);
+              }
+            }
+          }
+        }
+        if (DateTime.now().isAfter(deadline)) {
+          AppLogger.warning('[TrainingService] Poll timed out waiting for the training');
+          return ApiResponse.error('Failed to generate training after retries', 500);
+        }
+        await Future.delayed(interval);
+      }
+    } finally {
+      _isPolling = false;
+    }
   }
 
   /// streams SSE events from POST /training, calls onStep for each step event,

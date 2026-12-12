@@ -839,6 +839,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get failedToGenerateTraining => 'Error al generar el entrenamiento';
 
   @override
+  String get generationAlreadyInProgress =>
+      'Ya se está generando un entrenamiento. Espera a que termine.';
+
+  @override
   String get generate => 'Generar';
 
   @override

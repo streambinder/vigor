@@ -2,7 +2,6 @@ package handler
 
 import (
 	"bufio"
-	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -20,6 +19,7 @@ import (
 
 func initTraining(app *fiber.App) {
 	app.Post("/training", middleware.Authorized(), postTraining)
+	app.Post("/training/cancel", middleware.Authorized(), postTrainingCancel)
 	app.Post("/training/complete/:id", middleware.Authorized(), postTrainingCompleteById)
 	app.Put("/training/feedback/:id", middleware.Authorized(), putTrainingFeedbackById)
 	app.Get("/training/feedback/:id", middleware.Authorized(), getTrainingFeedbackById)
@@ -76,9 +76,9 @@ func postTrainingJSON(c *fiber.Ctx) error {
 // retry is worthwhile.
 // sseHeartbeatInterval is the period of the SSE heartbeat written during
 // a streamed generation. The heartbeat bounds the delay between a client
-// disconnect and its detection: without it, the failed write that cancels
-// the generation context can surface only at the next step event, and a
-// fast generation completes before the cancellation lands.
+// disconnect and its detection: without it, a disconnect surfaces only
+// at the next step event, and a fast generation completes before the
+// writer notices the client is gone.
 const sseHeartbeatInterval = time.Second
 
 // heartbeatWrites calls write on every tick until stop is closed. The
@@ -111,6 +111,15 @@ func postTrainingSSE(c *fiber.Ctx) error {
 
 	userID := c.Locals("userID").(uuid.UUID)
 
+	// one generation per user: a second POST while one is in flight
+	// is a conflict, not a second generation. The check and the
+	// registration are one atomic registry operation, so two
+	// concurrent POSTs cannot both start.
+	ctx, _, ok := trainingGenerations.start(userID)
+	if !ok {
+		return c.Status(http.StatusConflict).JSON(fiber.Map{"error": "generation_in_progress"})
+	}
+
 	// the request as the client sent it, kept verbatim for the trajectory
 	rawRequest := append([]byte(nil), c.Body()...)
 
@@ -124,30 +133,38 @@ func postTrainingSSE(c *fiber.Ctx) error {
 	// failed write, so a cancelled generation runs to completion.
 	c.Set("X-Accel-Buffering", "no")
 
-	// the stream is also the cancellation channel: the generation runs
-	// under a context that a failed stream write cancels, so a client
-	// that cancels (or goes away) abandons the in-flight generation
-	// server-side instead of letting it run to completion. The context
-	// is created here, not inside the stream writer: the fiber context
-	// is pooled and must not be touched from the writer goroutine.
-	ctx, cancel := context.WithCancel(context.Background())
-
+	// the stream reports progress, it does not own the generation:
+	// the generation runs under a context held by the registry, and
+	// only the explicit cancel endpoint cancels it. A failed stream
+	// write — a client that cancels, or goes away, e.g. the app going
+	// to the background — stops the writer only, and the generation
+	// continues detached until it completes or is cancelled. The
+	// context is created here, not inside the stream writer: the
+	// fiber context is pooled and must not be touched from the
+	// writer goroutine.
 	c.Context().SetBodyStreamWriter(func(w *bufio.Writer) {
-		defer cancel()
+		// safety net: the explicit finish after GenerateTraining
+		// runs first; this one only matters if the generation
+		// panics, so a leaked entry can never 409 later POSTs.
+		defer trainingGenerations.finish(userID)
 
 		// the DAG reports progress from parallel node goroutines:
 		// every write to the response stream is serialized on mu, so
 		// a step event can never interleave with another write
 		var mu sync.Mutex
+		dead := false
 		writeEvent := func(format string, args ...any) {
 			mu.Lock()
 			defer mu.Unlock()
+			if dead {
+				return
+			}
 			if _, err := fmt.Fprintf(w, format, args...); err != nil {
-				cancel()
+				dead = true
 				return
 			}
 			if err := w.Flush(); err != nil {
-				cancel()
+				dead = true
 			}
 		}
 
@@ -171,6 +188,10 @@ func postTrainingSSE(c *fiber.Ctx) error {
 			req.Type, req.Flags,
 			rawRequest, loc, onProgress,
 		)
+		// the generation ended: drop the registry entry before the
+		// terminal event, so a second POST arriving while the done
+		// event is written is not refused for a finished generation.
+		trainingGenerations.finish(userID)
 		stopHeartbeat()
 
 		if genErr != nil {
@@ -184,6 +205,19 @@ func postTrainingSSE(c *fiber.Ctx) error {
 	})
 
 	return nil
+}
+
+// postTrainingCancel aborts the caller's in-flight training
+// generation, if any: it is the only path that produces a
+// generation_cancelled trajectory. With nothing in flight it is an
+// idempotent no-op (204), so a stale cancel — the generation just
+// finished — is not an error.
+func postTrainingCancel(c *fiber.Ctx) error {
+	userID := c.Locals("userID").(uuid.UUID)
+	if trainingGenerations.cancel(userID) {
+		return c.SendStatus(http.StatusOK)
+	}
+	return c.SendStatus(http.StatusNoContent)
 }
 
 // trainingError returns the appropriate HTTP error for a generation failure.

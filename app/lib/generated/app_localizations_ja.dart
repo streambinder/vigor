@@ -817,6 +817,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get failedToGenerateTraining => 'トレーニングの生成に失敗しました';
 
   @override
+  String get generationAlreadyInProgress => 'トレーニングはすでに生成中です。完了するまでお待ちください。';
+
+  @override
   String get generate => '生成';
 
   @override

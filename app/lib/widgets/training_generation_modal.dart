@@ -13,6 +13,7 @@ import '../models/profile_data.dart' as profile_models;
 import '../models/training.dart';
 import '../providers/auth_provider.dart';
 import '../services/service_locator.dart';
+import '../services/training_service.dart';
 import '../services/progress_service.dart';
 import '../services/preferences_service.dart';
 import '../services/user_service.dart';
@@ -1372,6 +1373,15 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
           message: AppLocalizations.of(context).trainingGeneratedSuccessfully,
         );
         widget.onSuccess?.call(response.data!);
+      } else if (response.statusCode ==
+          TrainingService.generationInProgressStatusCode) {
+        // a generation is already running for this user (409): say so
+        // in plain words instead of the generic failure message
+        AdaptiveNotification.showError(
+          context: context,
+          message: AppLocalizations.of(context).generationAlreadyInProgress,
+          rawError: response.error,
+        );
       } else {
         AdaptiveNotification.showError(
           context: context,
