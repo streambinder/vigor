@@ -180,3 +180,27 @@ func HealthExtendWarmupInstructions() string {
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016
 }
+
+// {# Recovery why-question: one KindChoice in the same call as the
+//    recovery score, choosing the reported metric that drove the
+//    judgment most. Options are built in code, only from the metrics
+//    actually reported in the snapshot. #}
+//
+
+func StreamHealthRecoveryWhyInstructions(qw422016 *qt422016.Writer) {
+	qw422016.N().S(`Which reported metric drove the recovery judgment most? Pick the metric that weighed most; judge only the metrics present in the state.`)
+}
+
+func WriteHealthRecoveryWhyInstructions(qq422016 qtio422016.Writer) {
+	qw422016 := qt422016.AcquireWriter(qq422016)
+	StreamHealthRecoveryWhyInstructions(qw422016)
+	qt422016.ReleaseWriter(qw422016)
+}
+
+func HealthRecoveryWhyInstructions() string {
+	qb422016 := qt422016.AcquireByteBuffer()
+	WriteHealthRecoveryWhyInstructions(qb422016)
+	qs422016 := string(qb422016.B)
+	qt422016.ReleaseByteBuffer(qb422016)
+	return qs422016
+}

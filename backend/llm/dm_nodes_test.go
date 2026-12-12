@@ -3,6 +3,7 @@ package llm
 import (
 	"context"
 	"errors"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -437,7 +438,8 @@ func pickTypeLayer0() (pipeline.HealthAssessment, pipeline.HistoryAnalysis, pipe
 
 func TestPickTypeNodeDecision(t *testing.T) {
 	fake := &fakeDecisionClient{answers: map[string]dm.Answer{
-		"type": {Choice: "bodyweight"},
+		"type":     {Choice: "bodyweight"},
+		"type:why": {Choice: "goal"},
 	}}
 	installFakeDecisionClient(t, fake)
 
@@ -456,11 +458,25 @@ func TestPickTypeNodeDecision(t *testing.T) {
 	if len(fake.calls) != 1 {
 		t.Fatalf("decision calls = %d, want 1", len(fake.calls))
 	}
-	if len(fake.calls[0]) != 1 || fake.calls[0][0].ID != "type" || fake.calls[0][0].Kind != dm.KindChoice {
-		t.Errorf("question = %+v, want one KindChoice question id type", fake.calls[0])
+	if len(fake.calls[0]) != 2 || fake.calls[0][0].ID != "type" || fake.calls[0][1].ID != "type:why" {
+		t.Fatalf("questions = %+v, want the type choice plus its why", fake.calls[0])
 	}
 	if len(fake.calls[0][0].Options) != 2 {
-		t.Errorf("options = %v, want the two servable types", fake.calls[0][0].Options)
+		t.Errorf("type options = %v, want the two servable types", fake.calls[0][0].Options)
+	}
+	why := fake.calls[0][1]
+	if why.Kind != dm.KindChoice {
+		t.Errorf("why kind = %q, want choice", why.Kind)
+	}
+	for _, factor := range []string{"goal", "equipment", "duration", "favorites", "recovery", "methodology"} {
+		if _, ok := why.Options[factor]; !ok {
+			t.Errorf("why options = %v, missing factor %q", why.Options, factor)
+		}
+	}
+	if !strings.Contains(why.Options["goal"], "hypertrophy: muscle mass") ||
+		!strings.Contains(why.Options["duration"], "45 minutes") ||
+		!strings.Contains(why.Options["recovery"], "tired") {
+		t.Errorf("why options carry no state text: %v", why.Options)
 	}
 	if step.Kind != model.StepKindDM {
 		t.Errorf("step kind = %q, want dm", step.Kind)
@@ -477,8 +493,8 @@ func TestPickTypeNodeDecision(t *testing.T) {
 			t.Errorf("state missing %q:\n%s", want, payload.State)
 		}
 	}
-	if len(payload.Answers) != 1 || payload.Answers[0].Choice != "bodyweight" {
-		t.Errorf("answers = %+v, want the bodyweight choice recorded", payload.Answers)
+	if len(payload.Answers) != 2 || payload.Answers[0].Choice != "bodyweight" || payload.Answers[1].Choice != "goal" {
+		t.Errorf("answers = %+v, want the bodyweight choice plus the goal why recorded", payload.Answers)
 	}
 }
 
@@ -859,4 +875,369 @@ func TestDeriveProgramChoice(t *testing.T) {
 	if step.Kind != model.StepKindDM {
 		t.Errorf("step kind = %q, want dm", step.Kind)
 	}
+}
+
+// whyQuestionsOf collects the questions of every recorded decision call
+// by id, for the why tests below.
+func whyQuestionsOf(t *testing.T, fake *fakeDecisionClient) map[string]dm.Question {
+	t.Helper()
+	byID := make(map[string]dm.Question)
+	for _, call := range fake.calls {
+		for _, q := range call {
+			byID[q.ID] = q
+		}
+	}
+	return byID
+}
+
+// the derive why-questions ride the same battery as the choices they
+// explain, and their options name only factors visible in the request:
+// the article factor exists only when articles are linked.
+func TestDeriveNodeWhyQuestions(t *testing.T) {
+	deriveReq := func(articles []string) DeriveRequest {
+		return DeriveRequest{
+			FreeText:       "allenamento a circuito per l'ipertrofia con manubri",
+			Articles:       articles,
+			Methodologies:  []model.Methodology{{ID: "circuit", Name: "Circuit", Description: "rounds"}, {ID: "strength", Name: "Strength", Description: "heavy"}},
+			AllGoals:       []model.Goal{{ID: "hypertrophy", Description: "muscle mass"}},
+			ValidMuscles:   []string{"chest"},
+			ValidEquipment: []string{"dumbbell"},
+			ValidTypes:     []model.ExerciseType{{ID: "free_weights", Aliases: []string{"free weights", "pesi liberi"}}, {ID: "bodyweight", Aliases: []string{"bodyweight", "corpo libero"}}},
+			ValidFlags:     []model.ExerciseFlag{{ID: "plyometric", Aliases: []string{"plyometric", "pliometrico"}}},
+		}
+	}
+
+	t.Run("with articles", func(t *testing.T) {
+		fake := &fakeDecisionClient{answers: map[string]dm.Answer{
+			"methodology":      {Choice: "circuit"},
+			"methodology:why":  {Choice: "goal"},
+			"type":             {Choice: "free_weights"},
+			"type:why":         {Choice: "equipment"},
+			"goal:hypertrophy": {Noul: 0.9},
+		}, noul: 0.1}
+		installFakeDecisionClient(t, fake)
+
+		derived, step, err := DeriveFreeTextParams(context.Background(), deriveReq([]string{"a linked article prescribes the circuit method"}))
+		if err != nil {
+			t.Fatalf("DeriveFreeTextParams: %v", err)
+		}
+		if derived.Methodology != "circuit" || derived.Type != "free_weights" {
+			t.Errorf("derived = %+v, want circuit/free_weights", derived)
+		}
+		byID := whyQuestionsOf(t, fake)
+		for _, id := range []string{"methodology:why", "type:why"} {
+			q, ok := byID[id]
+			if !ok {
+				t.Fatalf("why question %q was not asked", id)
+			}
+			if q.Kind != dm.KindChoice {
+				t.Errorf("%s kind = %q, want choice", id, q.Kind)
+			}
+			if _, ok := q.Options["article"]; !ok {
+				t.Errorf("%s options = %v, want the article factor with a linked article", id, q.Options)
+			}
+		}
+		if got := byID["methodology:why"].Options["goal"]; got != "The goal expressed in the request" {
+			t.Errorf("methodology why goal option = %q", got)
+		}
+		payload := step.DM.Data()
+		answers := map[string]string{}
+		for _, a := range payload.Answers {
+			answers[a.ID] = a.Choice
+		}
+		if answers["methodology:why"] != "goal" || answers["type:why"] != "equipment" {
+			t.Errorf("why answers = %v, want goal/equipment recorded next to the choices", answers)
+		}
+	})
+
+	t.Run("without articles", func(t *testing.T) {
+		fake := &fakeDecisionClient{noul: 0.1}
+		installFakeDecisionClient(t, fake)
+
+		if _, _, err := DeriveFreeTextParams(context.Background(), deriveReq(nil)); err != nil {
+			t.Fatalf("DeriveFreeTextParams: %v", err)
+		}
+		byID := whyQuestionsOf(t, fake)
+		for _, id := range []string{"methodology:why", "type:why"} {
+			q, ok := byID[id]
+			if !ok {
+				t.Fatalf("why question %q was not asked", id)
+			}
+			if _, ok := q.Options["article"]; ok {
+				t.Errorf("%s options = %v, the article factor must not be offered without articles", id, q.Options)
+			}
+		}
+	})
+}
+
+// a battery past the 32-question chunk cap still carries its
+// why-questions: they ride the chunks with the choices (A-005).
+func TestDeriveBatteryChunkSpill(t *testing.T) {
+	fake := &fakeDecisionClient{noul: 0.1}
+	installFakeDecisionClient(t, fake)
+
+	goals := make([]model.Goal, 0, 10)
+	for i := range 10 {
+		goals = append(goals, model.Goal{ID: "goal" + strconv.Itoa(i), Description: "goal " + strconv.Itoa(i)})
+	}
+	muscles := make([]string, 0, 10)
+	equipment := make([]string, 0, 10)
+	for i := range 10 {
+		muscles = append(muscles, "muscle"+strconv.Itoa(i))
+		equipment = append(equipment, "equipment"+strconv.Itoa(i))
+	}
+	_, step, err := DeriveFreeTextParams(context.Background(), DeriveRequest{
+		FreeText:       "a long request",
+		Methodologies:  []model.Methodology{{ID: "circuit", Name: "Circuit", Description: "rounds"}},
+		AllGoals:       goals,
+		ValidMuscles:   muscles,
+		ValidEquipment: equipment,
+		ValidTypes:     []model.ExerciseType{{ID: "free_weights", Aliases: []string{"free weights", "pesi liberi"}}, {ID: "bodyweight", Aliases: []string{"bodyweight", "corpo libero"}}},
+		ValidFlags:     []model.ExerciseFlag{{ID: "plyometric", Aliases: []string{"plyometric", "pliometrico"}}, {ID: "ballistic", Aliases: []string{"ballistic", "balistico"}}},
+	})
+	if err != nil {
+		t.Fatalf("DeriveFreeTextParams: %v", err)
+	}
+	// methodology + why + type + why + 10 goals + 10 muscles + 10
+	// equipment + 2 flags + skip + explicit = 38 questions.
+	if len(fake.calls) != 2 {
+		t.Fatalf("decision calls = %d, want 2 chunks", len(fake.calls))
+	}
+	byID := whyQuestionsOf(t, fake)
+	for _, id := range []string{"methodology:why", "type:why"} {
+		if _, ok := byID[id]; !ok {
+			t.Errorf("why question %q missing from the chunked battery", id)
+		}
+	}
+	if got := len(step.DM.Data().Questions); got != 38 {
+		t.Errorf("recorded questions = %d, want 38", got)
+	}
+}
+
+// the recovery why-question offers only the metrics actually
+// reported in the snapshot, and is skipped when a single metric
+// leaves nothing to choose between.
+func TestHealthNodeWhyQuestions(t *testing.T) {
+	t.Run("full snapshot", func(t *testing.T) {
+		fake := &fakeDecisionClient{answers: map[string]dm.Answer{
+			"recovery":      {Score: 2.0},
+			"recovery:why":  {Choice: "sleep"},
+			"extend_warmup": {Noul: 0.1},
+		}}
+		installFakeDecisionClient(t, fake)
+
+		snapshot := &model.HealthSnapshot{
+			SleepHours: 5.5, SleepBaseline: 7.5, SleepDeviation: -26, SleepPresent: true,
+			HRVRMSSD: 42, HRVRecentAvg: 45, HRVPresent: true,
+			RestingHR: 58, RHRBaseline: 55, RHRPresent: true,
+			BaselineDays: 14,
+			ExternalWorkouts: []model.ExternalWorkoutSummary{
+				{DaysAgo: 1, ExerciseType: "run", DurationMins: 40},
+			},
+		}
+		_, step, err := runHealthNode(context.Background(), snapshot)
+		if err != nil {
+			t.Fatalf("runHealthNode: %v", err)
+		}
+		byID := whyQuestionsOf(t, fake)
+		q, ok := byID["recovery:why"]
+		if !ok {
+			t.Fatal("recovery:why was not asked")
+		}
+		for _, factor := range []string{"sleep", "hrv", "resting_hr", "recent_load"} {
+			if _, ok := q.Options[factor]; !ok {
+				t.Errorf("recovery why options = %v, missing factor %q", q.Options, factor)
+			}
+		}
+		if !strings.Contains(q.Options["sleep"], "5.5h") || !strings.Contains(q.Options["hrv"], "42ms") ||
+			!strings.Contains(q.Options["resting_hr"], "58bpm") || !strings.Contains(q.Options["recent_load"], "run 40min") {
+			t.Errorf("recovery why options carry no reported values: %v", q.Options)
+		}
+		answers := map[string]string{}
+		for _, a := range step.DM.Data().Answers {
+			answers[a.ID] = a.Choice
+		}
+		if answers["recovery:why"] != "sleep" {
+			t.Errorf("recovery why answer = %q, want sleep recorded next to the score", answers["recovery:why"])
+		}
+	})
+
+	t.Run("single metric asks no why", func(t *testing.T) {
+		fake := &fakeDecisionClient{answers: map[string]dm.Answer{
+			"recovery":      {Score: 2.0},
+			"extend_warmup": {Noul: 0.1},
+		}}
+		installFakeDecisionClient(t, fake)
+
+		snapshot := &model.HealthSnapshot{
+			SleepHours: 5.5, SleepBaseline: 7.5, SleepDeviation: -26, SleepPresent: true,
+			BaselineDays: 14,
+		}
+		result, _, err := runHealthNode(context.Background(), snapshot)
+		if err != nil {
+			t.Fatalf("runHealthNode: %v", err)
+		}
+		if result.VolumeModifier >= 1.0 {
+			t.Errorf("modifiers = %v, want a reduction from the score", result.VolumeModifier)
+		}
+		if _, ok := whyQuestionsOf(t, fake)["recovery:why"]; ok {
+			t.Error("recovery:why must not be asked with a single reported metric")
+		}
+	})
+}
+
+// one pattern why-question rides the battery per pattern, with
+// options from the condition categories in the profile state; the
+// trail consumes only the applied patterns, and a single category
+// leaves nothing to choose between.
+func TestConstraintsNodeWhyQuestions(t *testing.T) {
+	profile := model.Profile{
+		Data: datatypes.JSON(`{"injuries":[{"description":"torn ACL","year":2023}],"limitations":["knee instability"],"conditions":["asthma"]}`),
+	}
+
+	t.Run("applied pattern carries its why", func(t *testing.T) {
+		fake := &fakeDecisionClient{answers: map[string]dm.Answer{
+			"pattern:deep-knee-flexion":        {Noul: 0.92},
+			"pattern:deep-knee-flexion:why":    {Choice: "injury"},
+			"pattern:overhead-pressing":        {Noul: 0.2},
+			"pattern:overhead-pressing:why":    {Choice: "limitation"},
+			"accommodation:reduce-squat-depth": {Noul: 0.8},
+		}, noul: 0.1}
+		installFakeDecisionClient(t, fake)
+
+		result, step, err := runConstraintsNode(context.Background(), []model.Profile{profile})
+		if err != nil {
+			t.Fatalf("runConstraintsNode: %v", err)
+		}
+		if len(result.ContraindicatedPatterns) != 1 || result.ContraindicatedPatterns[0] != "deep knee flexion" {
+			t.Fatalf("patterns = %v, want [deep knee flexion]", result.ContraindicatedPatterns)
+		}
+		byID := whyQuestionsOf(t, fake)
+		whyCount := 0
+		for id, q := range byID {
+			if !strings.HasSuffix(id, ":why") {
+				continue
+			}
+			whyCount++
+			for _, factor := range []string{"injury", "limitation", "condition"} {
+				if _, ok := q.Options[factor]; !ok {
+					t.Errorf("%s options = %v, missing factor %q", id, q.Options, factor)
+				}
+			}
+			if !strings.Contains(q.Options["injury"], "torn ACL (2023)") ||
+				!strings.Contains(q.Options["limitation"], "knee instability") ||
+				!strings.Contains(q.Options["condition"], "asthma") {
+				t.Errorf("%s options carry no reported conditions: %v", id, q.Options)
+			}
+		}
+		if whyCount != len(contraindicatedVocabulary) {
+			t.Errorf("pattern why questions = %d, want one per pattern of the vocabulary", whyCount)
+		}
+		answers := map[string]string{}
+		for _, a := range step.DM.Data().Answers {
+			answers[a.ID] = a.Choice
+		}
+		if answers["pattern:deep-knee-flexion:why"] != "injury" {
+			t.Errorf("applied pattern why = %q, want injury recorded", answers["pattern:deep-knee-flexion:why"])
+		}
+	})
+
+	t.Run("single category asks no why", func(t *testing.T) {
+		fake := &fakeDecisionClient{answers: map[string]dm.Answer{
+			"pattern:deep-knee-flexion": {Noul: 0.92},
+		}, noul: 0.1}
+		installFakeDecisionClient(t, fake)
+
+		single := model.Profile{
+			Data: datatypes.JSON(`{"injuries":[{"description":"torn ACL","year":2023}]}`),
+		}
+		result, _, err := runConstraintsNode(context.Background(), []model.Profile{single})
+		if err != nil {
+			t.Fatalf("runConstraintsNode: %v", err)
+		}
+		if len(result.ContraindicatedPatterns) != 1 {
+			t.Fatalf("patterns = %v, want the applied pattern", result.ContraindicatedPatterns)
+		}
+		for id := range whyQuestionsOf(t, fake) {
+			if strings.HasSuffix(id, ":why") {
+				t.Errorf("why question %q must not be asked with a single condition category", id)
+			}
+		}
+	})
+}
+
+// the targeting why-question is one overall choice over the factors
+// present in the targeting state, and is skipped when a single
+// factor leaves nothing to choose between.
+func TestMuscleTargetingNodeWhyQuestions(t *testing.T) {
+	t.Run("full state", func(t *testing.T) {
+		fake := &fakeDecisionClient{answers: map[string]dm.Answer{
+			"muscle:back":   {Score: 1.9},
+			"muscle:chest":  {Score: 1.0},
+			"muscle:legs":   {Score: 0.1},
+			"targeting:why": {Choice: "muscles"},
+		}}
+		installFakeDecisionClient(t, fake)
+
+		_, step, err := runMuscleTargetingNode(context.Background(),
+			[]string{"back"}, []model.Goal{{ID: "hypertrophy", Description: "muscle mass"}},
+			map[string]int{"back": 12, "chest": 10, "legs": 14},
+			pipeline.ConstraintExtraction{ContraindicatedPatterns: []string{"overhead press"}},
+			pipeline.HealthAssessment{VolumeModifier: 0.8, IntensityModifier: 0.9, Rationale: "tired"},
+			pipeline.HistoryAnalysis{AvoidExercises: []string{"squat"}, RecentIssue: `session "Leg Day" was rated bad`},
+			"build strength", false,
+		)
+		if err != nil {
+			t.Fatalf("runMuscleTargetingNode: %v", err)
+		}
+		byID := whyQuestionsOf(t, fake)
+		q, ok := byID["targeting:why"]
+		if !ok {
+			t.Fatal("targeting:why was not asked")
+		}
+		if len(byID) != 4 {
+			t.Errorf("questions = %d, want 3 muscle scores plus one overall why", len(byID))
+		}
+		for _, factor := range []string{"muscles", "goals", "recovery", "history", "constraints"} {
+			if _, ok := q.Options[factor]; !ok {
+				t.Errorf("targeting why options = %v, missing factor %q", q.Options, factor)
+			}
+		}
+		if !strings.Contains(q.Options["muscles"], "back") ||
+			!strings.Contains(q.Options["goals"], "hypertrophy: muscle mass") ||
+			!strings.Contains(q.Options["recovery"], "tired") ||
+			!strings.Contains(q.Options["history"], "squat") ||
+			!strings.Contains(q.Options["constraints"], "overhead press") {
+			t.Errorf("targeting why options carry no state text: %v", q.Options)
+		}
+		answers := map[string]string{}
+		for _, a := range step.DM.Data().Answers {
+			answers[a.ID] = a.Choice
+		}
+		if answers["targeting:why"] != "muscles" {
+			t.Errorf("targeting why answer = %q, want muscles recorded", answers["targeting:why"])
+		}
+	})
+
+	t.Run("one factor asks no why", func(t *testing.T) {
+		fake := &fakeDecisionClient{answers: map[string]dm.Answer{
+			"muscle:back":  {Score: 1.9},
+			"muscle:chest": {Score: 1.0},
+			"muscle:legs":  {Score: 0.1},
+		}}
+		installFakeDecisionClient(t, fake)
+
+		_, _, err := runMuscleTargetingNode(context.Background(),
+			nil, nil,
+			map[string]int{"back": 12, "chest": 10, "legs": 14},
+			pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{VolumeModifier: 1, IntensityModifier: 1},
+			pipeline.HistoryAnalysis{}, "", false,
+		)
+		if err != nil {
+			t.Fatalf("runMuscleTargetingNode: %v", err)
+		}
+		if _, ok := whyQuestionsOf(t, fake)["targeting:why"]; ok {
+			t.Error("targeting:why must not be asked with a single factor in the state")
+		}
+	})
 }

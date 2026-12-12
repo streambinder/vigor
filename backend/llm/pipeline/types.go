@@ -212,6 +212,36 @@ type LoadProgramming struct {
 	FactIndices []int               `json:"fact_indices,omitempty"` // references to [FACTS] used
 }
 
+// DecisionReason is one reason line for the creative copy node: the
+// decision that ran, the factor Jev chose for it (or the code fact
+// behind a decision no model judged), and the state text filling the
+// fixed template the creative prompt renders it through. Factor ""
+// means a code fact, not a Jev judgment. The trail is built from the
+// recorded trajectory steps, never recomputed.
+type DecisionReason struct {
+	Decision string `json:"decision"` // methodology, type, recovery, pattern, targeting, strategy
+	Subject  string `json:"subject"`  // what was decided: methodology ID, Type ID, pattern phrase
+	Factor   string `json:"factor"`   // why factor ID, or "" for a code fact
+	Detail   string `json:"detail"`   // state text filling the fixed template
+}
+
+// code-fact factors: a decision no model judged, stated as a fact.
+const (
+	// WhyFactorPreselected marks a choice the user made: methodology
+	// or Type set on the request before generation.
+	WhyFactorPreselected = "preselected"
+	// WhyFactorDerived marks a choice the derivation made but whose
+	// why-answer was not recorded (a derivation done upfront without
+	// its step): the derivation itself is the fact.
+	WhyFactorDerived = "derived"
+	// WhyFactorOnlyServable marks a Type picked in code because it
+	// was the only Type the exercise pool could serve.
+	WhyFactorOnlyServable = "only-servable"
+	// WhyFactorStrategyChoice marks a methodology the strategy step
+	// itself chose: no derivation ran and the user preselected none.
+	WhyFactorStrategyChoice = "strategy-choice"
+)
+
 // CreativeCopy is the output of the creative copy node.
 type CreativeCopy struct {
 	Name        string `json:"name"`

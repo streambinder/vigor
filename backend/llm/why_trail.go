@@ -1,0 +1,369 @@
+package llm
+
+import (
+	"strings"
+
+	"github.com/streambinder/vigor/dm"
+	"github.com/streambinder/vigor/llm/pipeline"
+	"github.com/streambinder/vigor/model"
+)
+
+// whyTrailInput gathers everything buildWhyTrail reads: the request
+// as it stands after the DAG ran, the node results, and the recorded
+// trajectory steps the why-answers live in.
+type whyTrailInput struct {
+	req                    *TrainingGenerationRequest
+	derived                *pipeline.DerivedParams
+	deriveStep             model.ModelStep
+	methodologyPreselected string // methodology ID set by the user, "" when none
+	typePreselected        string // Type ID set by the user, "" when none
+	health                 pipeline.HealthAssessment
+	healthStep             model.ModelStep
+	history                pipeline.HistoryAnalysis
+	constraints            pipeline.ConstraintExtraction
+	constraintStep         model.ModelStep
+	pickStep               model.ModelStep
+	strategy               pipeline.Strategy
+	targetingStep          model.ModelStep
+}
+
+// buildWhyTrail collects the reason lines for the creative copy node,
+// in DAG order, from the why-answers recorded in the trajectory
+// steps. A step that did not run, or that asked no why-question,
+// contributes no Jev line; where exactly one deciding factor was
+// present, that factor is the line's code fact instead. History,
+// exercises and load contribute no line of their own: the
+// progression signal, the exercise rationales and the compositional
+// load motive already reach the creative node through their own
+// channels. WriteCopy and Structure contribute nothing.
+func buildWhyTrail(in whyTrailInput) []pipeline.DecisionReason {
+	var trail []pipeline.DecisionReason
+	trail = append(trail, methodologyWhyLine(in)...)
+	trail = append(trail, typeWhyLine(in)...)
+	trail = append(trail, recoveryWhyLine(in)...)
+	trail = append(trail, constraintWhyLines(in)...)
+	trail = append(trail, strategyWhyLine(in)...)
+	trail = append(trail, targetingWhyLine(in)...)
+	return trail
+}
+
+// methodologyWhyLine renders the methodology decision: the derive
+// why-answer when the methodology came from the derivation, the
+// preselection fact when the user set it, the derivation fact when
+// the why-answer was not recorded. No line when no methodology was
+// decided by either path.
+func methodologyWhyLine(in whyTrailInput) []pipeline.DecisionReason {
+	if in.methodologyPreselected != "" {
+		return []pipeline.DecisionReason{{
+			Decision: "methodology",
+			Subject:  in.methodologyPreselected,
+			Factor:   pipeline.WhyFactorPreselected,
+		}}
+	}
+	if in.derived == nil || in.derived.Methodology == "" {
+		return nil
+	}
+	if factor, ok := dmChoiceOf(in.deriveStep, "methodology:why"); ok {
+		return []pipeline.DecisionReason{{
+			Decision: "methodology",
+			Subject:  in.derived.Methodology,
+			Factor:   factor,
+			Detail:   deriveWhyDetail(in, factor),
+		}}
+	}
+	return []pipeline.DecisionReason{{
+		Decision: "methodology",
+		Subject:  in.derived.Methodology,
+		Factor:   pipeline.WhyFactorDerived,
+	}}
+}
+
+// typeWhyLine renders the session Type decision, exactly once: the
+// preselection fact, the derive why-answer, the pick-type
+// why-answer, the single deciding factor as a code fact when Jev
+// chose the Type but no why could be asked, or the only-servable
+// fact when code picked the Type. No line when no Type was decided.
+func typeWhyLine(in whyTrailInput) []pipeline.DecisionReason {
+	if in.typePreselected != "" {
+		return []pipeline.DecisionReason{{
+			Decision: "type",
+			Subject:  in.typePreselected,
+			Factor:   pipeline.WhyFactorPreselected,
+		}}
+	}
+	if in.derived != nil && in.derived.Type != "" {
+		if factor, ok := dmChoiceOf(in.deriveStep, "type:why"); ok {
+			return []pipeline.DecisionReason{{
+				Decision: "type",
+				Subject:  in.derived.Type,
+				Factor:   factor,
+				Detail:   deriveWhyDetail(in, factor),
+			}}
+		}
+		return []pipeline.DecisionReason{{
+			Decision: "type",
+			Subject:  in.derived.Type,
+			Factor:   pipeline.WhyFactorDerived,
+		}}
+	}
+	if factor, ok := dmChoiceOf(in.pickStep, "type:why"); ok {
+		detail, _ := dmOptionOf(in.pickStep, "type:why", factor)
+		return []pipeline.DecisionReason{{
+			Decision: "type",
+			Subject:  in.req.Type,
+			Factor:   factor,
+			Detail:   detail,
+		}}
+	}
+	if _, chose := dmChoiceOf(in.pickStep, "type"); chose {
+		if factor, detail, ok := singleFactor(pickTypeWhyOptions(in.req, in.health)); ok {
+			return []pipeline.DecisionReason{{
+				Decision: "type",
+				Subject:  in.req.Type,
+				Factor:   factor,
+				Detail:   detail,
+			}}
+		}
+		return nil
+	}
+	if in.req.Type != "" && dmStepHasState(in.pickStep) {
+		return []pipeline.DecisionReason{{
+			Decision: "type",
+			Subject:  in.req.Type,
+			Factor:   pipeline.WhyFactorOnlyServable,
+		}}
+	}
+	return nil
+}
+
+// recoveryWhyLine renders the recovery decision, only when an
+// adjustment was applied: the why-answer when Jev was asked, the
+// single reported metric as a code fact when only one metric was
+// reported. No line when no adjustment was applied.
+func recoveryWhyLine(in whyTrailInput) []pipeline.DecisionReason {
+	health := in.health
+	if health.VolumeModifier >= 1.0 && health.IntensityModifier >= 1.0 && !health.ExtendWarmup {
+		return nil
+	}
+	if factor, ok := dmChoiceOf(in.healthStep, "recovery:why"); ok {
+		detail, _ := dmOptionOf(in.healthStep, "recovery:why", factor)
+		return []pipeline.DecisionReason{{
+			Decision: "recovery",
+			Subject:  recoveryLevelLabel(in.healthStep),
+			Factor:   factor,
+			Detail:   detail,
+		}}
+	}
+	if in.req.HealthSnapshot != nil {
+		if factor, detail, ok := singleFactor(recoveryWhyOptions(in.req.HealthSnapshot)); ok {
+			return []pipeline.DecisionReason{{
+				Decision: "recovery",
+				Subject:  recoveryLevelLabel(in.healthStep),
+				Factor:   factor,
+				Detail:   detail,
+			}}
+		}
+	}
+	return nil
+}
+
+// constraintWhyLines renders one line per pattern actually applied:
+// the why-answer when the pattern questions were asked, the single
+// condition category as a code fact when only one was present.
+func constraintWhyLines(in whyTrailInput) []pipeline.DecisionReason {
+	var lines []pipeline.DecisionReason
+	for _, item := range contraindicatedVocabulary {
+		answer, ok := dmAnswerOf(in.constraintStep, "pattern:"+item.id)
+		if !ok || !decided(answer) {
+			continue
+		}
+		line := pipeline.DecisionReason{Decision: "pattern", Subject: item.phrase}
+		if factor, ok := dmChoiceOf(in.constraintStep, "pattern:"+item.id+":why"); ok {
+			line.Factor = factor
+			line.Detail, _ = dmOptionOf(in.constraintStep, "pattern:"+item.id+":why", factor)
+		} else if factor, detail, ok := singleFactor(constraintWhyOptions(in.req.Profiles)); ok {
+			line.Factor = factor
+			line.Detail = detail
+		} else {
+			continue
+		}
+		lines = append(lines, line)
+	}
+	return lines
+}
+
+// strategyWhyLine renders the strategy decision: the methodology
+// reason is the derive why-answer when the methodology came from
+// the derivation, the preselection fact when the user set it, and
+// the strategy-choice fact when the strategy step chose the
+// methodology itself.
+func strategyWhyLine(in whyTrailInput) []pipeline.DecisionReason {
+	if in.strategy.Methodology == "" {
+		return nil
+	}
+	line := pipeline.DecisionReason{Decision: "strategy", Subject: in.strategy.Methodology}
+	switch {
+	case in.methodologyPreselected != "":
+		line.Factor = pipeline.WhyFactorPreselected
+	case in.derived != nil && in.derived.Methodology != "":
+		if factor, ok := dmChoiceOf(in.deriveStep, "methodology:why"); ok {
+			line.Factor = factor
+			line.Detail = deriveWhyDetail(in, factor)
+		} else {
+			line.Factor = pipeline.WhyFactorDerived
+		}
+	default:
+		line.Factor = pipeline.WhyFactorStrategyChoice
+	}
+	return []pipeline.DecisionReason{line}
+}
+
+// targetingWhyLine renders the muscle targeting decision: the
+// overall why-answer when Jev was asked, the single deciding
+// factor as a code fact when only one was present. No line when no
+// factor was present at all.
+func targetingWhyLine(in whyTrailInput) []pipeline.DecisionReason {
+	if factor, ok := dmChoiceOf(in.targetingStep, "targeting:why"); ok {
+		detail, _ := dmOptionOf(in.targetingStep, "targeting:why", factor)
+		return []pipeline.DecisionReason{{
+			Decision: "targeting",
+			Factor:   factor,
+			Detail:   detail,
+		}}
+	}
+	if factor, detail, ok := singleFactor(targetingWhyOptions(in.req.Muscles, in.req.Goals, in.health, in.history, in.constraints)); ok {
+		return []pipeline.DecisionReason{{
+			Decision: "targeting",
+			Factor:   factor,
+			Detail:   detail,
+		}}
+	}
+	return nil
+}
+
+// deriveWhyDetail fills a derive why-line with state text: the
+// accepted goal descriptions for the goal factor, the accepted
+// equipment names for the equipment factor. The other factors need
+// no fill: the request names the methodology or Type itself, and
+// the article has no title to quote.
+func deriveWhyDetail(in whyTrailInput, factor string) string {
+	if in.derived == nil {
+		return ""
+	}
+	switch factor {
+	case "goal":
+		byID := make(map[string]string, len(in.req.AllGoals))
+		for _, g := range in.req.AllGoals {
+			byID[g.ID] = g.Description
+		}
+		var descriptions []string
+		for _, id := range in.derived.Goals {
+			if desc, ok := byID[id]; ok && desc != "" {
+				descriptions = append(descriptions, id+": "+desc)
+			} else {
+				descriptions = append(descriptions, id)
+			}
+		}
+		return joinNonEmpty(descriptions, ", ")
+	case "equipment":
+		return joinNonEmpty(in.derived.Equipment, ", ")
+	default:
+		return ""
+	}
+}
+
+// recoveryLevelLabel reads the recovery score answer back out of
+// the health step and names its rubric level, for the recovery
+// line's subject. Empty when the step carries no score.
+func recoveryLevelLabel(step model.ModelStep) string {
+	answer, ok := dmAnswerOf(step, "recovery")
+	if !ok {
+		return ""
+	}
+	idx := int(answer.Score + 0.5)
+	if idx < 0 {
+		idx = 0
+	}
+	if idx >= len(recoveryLevels) {
+		idx = len(recoveryLevels) - 1
+	}
+	return recoveryLevels[idx]
+}
+
+// singleFactor returns the only entry of an option map: the deciding
+// factor when exactly one was present in the state.
+func singleFactor(options map[string]string) (factor, detail string, ok bool) {
+	if len(options) != 1 {
+		return "", "", false
+	}
+	for factor, detail = range options {
+		return factor, detail, true
+	}
+	return "", "", false
+}
+
+// dmChoiceOf returns the recorded choice answer to a question in a
+// DM step, or false when the step carries no choice for it.
+func dmChoiceOf(step model.ModelStep, id string) (string, bool) {
+	answer, ok := dmAnswerOf(step, id)
+	if !ok || answer.Choice == "" {
+		return "", false
+	}
+	return answer.Choice, true
+}
+
+// dmAnswerOf returns the recorded answer to a question in a DM step,
+// or false when the step carries no such answer.
+func dmAnswerOf(step model.ModelStep, id string) (dm.Answer, bool) {
+	if step.Kind != model.StepKindDM {
+		return dm.Answer{}, false
+	}
+	for _, a := range step.DM.Data().Answers {
+		if a.ID == id {
+			return dm.Answer{
+				Kind:          dm.Kind(a.Kind),
+				Noul:          a.Noul,
+				Choice:        a.Choice,
+				Score:         a.Score,
+				Probabilities: a.Probabilities,
+				Confidence:    a.Confidence,
+			}, true
+		}
+	}
+	return dm.Answer{}, false
+}
+
+// dmOptionOf returns the recorded description of one option of a
+// question in a DM step, or false when the step carries no such
+// option.
+func dmOptionOf(step model.ModelStep, questionID, optionID string) (string, bool) {
+	if step.Kind != model.StepKindDM {
+		return "", false
+	}
+	for _, q := range step.DM.Data().Questions {
+		if q.ID != questionID {
+			continue
+		}
+		desc, ok := q.Options[optionID]
+		return desc, ok
+	}
+	return "", false
+}
+
+// dmStepHasState reports whether a DM step recorded a state: the
+// single-Type code pick records the state with no questions, while
+// a skipped step records an empty payload.
+func dmStepHasState(step model.ModelStep) bool {
+	return step.Kind == model.StepKindDM && step.DM.Data().State != ""
+}
+
+// joinNonEmpty joins the non-empty strings, dropping empties.
+func joinNonEmpty(parts []string, sep string) string {
+	var kept []string
+	for _, p := range parts {
+		if p != "" {
+			kept = append(kept, p)
+		}
+	}
+	return strings.Join(kept, sep)
+}

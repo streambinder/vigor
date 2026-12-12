@@ -151,3 +151,27 @@ func MuscleEmphasisLevels() string {
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016
 }
+
+// {# Targeting why-question: one overall KindChoice in the same call
+//    as the per-muscle scores, choosing the factor that drove the
+//    primary set most. Options are the factors present in the
+//    targeting state, built in code. #}
+//
+
+func StreamMuscleTargetingWhyInstructions(qw422016 *qt422016.Writer) {
+	qw422016.N().S(`Which factor drove the muscle emphasis most? Pick the factor that weighed most in choosing which muscles this session emphasizes.`)
+}
+
+func WriteMuscleTargetingWhyInstructions(qq422016 qtio422016.Writer) {
+	qw422016 := qt422016.AcquireWriter(qq422016)
+	StreamMuscleTargetingWhyInstructions(qw422016)
+	qt422016.ReleaseWriter(qw422016)
+}
+
+func MuscleTargetingWhyInstructions() string {
+	qb422016 := qt422016.AcquireByteBuffer()
+	WriteMuscleTargetingWhyInstructions(qb422016)
+	qs422016 := string(qb422016.B)
+	qt422016.ReleaseByteBuffer(qb422016)
+	return qs422016
+}

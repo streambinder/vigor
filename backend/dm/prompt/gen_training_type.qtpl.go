@@ -192,3 +192,26 @@ func PickTypeInstructions() string {
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016
 }
+
+// {# Pick-type why-question: one KindChoice in the same call as the
+//    type choice, choosing the factor that drove it most. Options
+//    are the factors present in the pick-type state, built in code. #}
+//
+
+func StreamPickTypeWhyInstructions(qw422016 *qt422016.Writer) {
+	qw422016.N().S(`Which factor drove the training type choice most? Pick the factor that weighed most in the request and the session state.`)
+}
+
+func WritePickTypeWhyInstructions(qq422016 qtio422016.Writer) {
+	qw422016 := qt422016.AcquireWriter(qq422016)
+	StreamPickTypeWhyInstructions(qw422016)
+	qt422016.ReleaseWriter(qw422016)
+}
+
+func PickTypeWhyInstructions() string {
+	qb422016 := qt422016.AcquireByteBuffer()
+	WritePickTypeWhyInstructions(qb422016)
+	qs422016 := string(qb422016.B)
+	qt422016.ReleaseByteBuffer(qb422016)
+	return qs422016
+}

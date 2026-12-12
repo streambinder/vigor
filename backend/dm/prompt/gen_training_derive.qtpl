@@ -30,6 +30,29 @@ No specific training type: the request does not point at one in particular{% end
 {% func DeriveProgramInstructions() -%}
 The linked text contains more than one distinct training program. Which single program should this session follow and reproduce exactly?{% endfunc %}
 
+{# Why-questions: one KindChoice per decided choice, asked in the
+   same battery and on the same state. Options are the candidate
+   deciding factors, as "factor: description" lines; code parses
+   them and keeps only the factors present in the state (the
+   article factor only when articles are linked). #}
+
+{% func DeriveMethodologyWhyInstructions() -%}
+Which factor drove the methodology choice most? Pick the factor that weighed most in the request itself.{% endfunc %}
+
+{% func DeriveMethodologyWhyOptions() -%}
+explicit_request: The request names a methodology explicitly
+goal: The goal expressed in the request
+article: A linked article prescribes the methodology{% endfunc %}
+
+{% func DeriveTypeWhyInstructions() -%}
+Which factor drove the training type choice most? Pick the factor that weighed most in the request itself.{% endfunc %}
+
+{% func DeriveTypeWhyOptions() -%}
+explicit_request: The request names a training type explicitly
+goal: The goal expressed in the request
+equipment: The equipment named in the request
+article: A linked article prescribes the training type{% endfunc %}
+
 {% func DeriveGoalInstructions(goalID string, description string) -%}
 The request pursues the goal {%q= goalID %} ({%s description %}).{% endfunc %}
 

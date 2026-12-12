@@ -155,3 +155,29 @@ func ConstraintAccommodationVocabulary() string {
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016
 }
+
+// {# Pattern why-question: one KindChoice per pattern, in the same
+//    battery as the pattern claims, choosing the reported condition
+//    that drove the exclusion. Options are the condition categories
+//    present in the profile state, built in code. #}
+//
+
+func StreamConstraintPatternWhyInstructions(qw422016 *qt422016.Writer, phrase string) {
+	qw422016.N().S(`Which reported condition drove the exclusion of `)
+	qw422016.N().S(phrase)
+	qw422016.N().S(`? Pick the condition that weighed most.`)
+}
+
+func WriteConstraintPatternWhyInstructions(qq422016 qtio422016.Writer, phrase string) {
+	qw422016 := qt422016.AcquireWriter(qq422016)
+	StreamConstraintPatternWhyInstructions(qw422016, phrase)
+	qt422016.ReleaseWriter(qw422016)
+}
+
+func ConstraintPatternWhyInstructions(phrase string) string {
+	qb422016 := qt422016.AcquireByteBuffer()
+	WriteConstraintPatternWhyInstructions(qb422016, phrase)
+	qs422016 := string(qb422016.B)
+	qt422016.ReleaseByteBuffer(qb422016)
+	return qs422016
+}

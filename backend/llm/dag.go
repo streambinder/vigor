@@ -93,6 +93,16 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		goalIDs[i] = g.ID
 	}
 
+	// the why-trail needs to know which choices the user made before
+	// generation: the derivation and the pick-type step may set the
+	// same fields afterwards, so the preselected values are captured
+	// here, before any node runs.
+	methodologyPreselected := ""
+	if req.Methodology != nil {
+		methodologyPreselected = req.Methodology.ID
+	}
+	typePreselected := req.Type
+
 	nodes := make(map[pipeline.GenerationStep]model.ModelStep)
 
 	// pre-conditional step, prompted requests only: the tuning parameters a
@@ -407,10 +417,29 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		cautionMovements = requestedMovementNames(exerciseResult, req, workByID)
 	}
 
+	// the why-trail carries every influencing step's reason to the
+	// creative node: it is read out of the recorded trajectory steps,
+	// never recomputed.
+	whyTrail := buildWhyTrail(whyTrailInput{
+		req:                    &req,
+		derived:                req.Derived,
+		deriveStep:             nodes[pipeline.StepDeriveParams],
+		methodologyPreselected: methodologyPreselected,
+		typePreselected:        typePreselected,
+		health:                 healthResult,
+		healthStep:             nodes[pipeline.StepAnalyzeRecovery],
+		history:                historyResult,
+		constraints:            constraintResult,
+		constraintStep:         nodes[pipeline.StepCheckConstraints],
+		pickStep:               nodes[pipeline.StepPickType],
+		strategy:               strategyResult,
+		targetingStep:          nodes[pipeline.StepTargetMuscles],
+	})
+
 	creativeResult, creativeStep, err := runCreativeNode(
 		ctx, language, strategyResult, copyTargeting, exerciseResult, historyResult, constraintResult,
 		loadResult, healthResult, derivedSummary, calibrationCoverage, uncoveredMuscles,
-		cautionMovements, userConditionsText(req.Profiles),
+		cautionMovements, userConditionsText(req.Profiles), whyTrail,
 	)
 	nodes[pipeline.StepWriteCopy] = creativeStep
 	if err != nil {
@@ -505,6 +534,16 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 		Instructions: dmprompt.DeriveMethodologyInstructions(),
 		Options:      methodologyOptions,
 	})
+	// the why-question rides the same call and the same state as
+	// the choice: its options are the factors visible in the
+	// request, and the article factor only when articles are
+	// linked.
+	questions = append(questions, dm.Question{
+		ID:           "methodology:why",
+		Kind:         dm.KindChoice,
+		Instructions: dmprompt.DeriveMethodologyWhyInstructions(),
+		Options:      deriveWhyOptions(dmprompt.DeriveMethodologyWhyOptions(), len(req.Articles) > 0),
+	})
 	// a choice question needs at least two options: with an empty
 	// vocabulary (only the auto fallback) the request says nothing
 	// about the Type and the question is skipped.
@@ -514,6 +553,12 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 			Kind:         dm.KindChoice,
 			Instructions: dmprompt.DeriveTypeInstructions(),
 			Options:      typeOptions,
+		})
+		questions = append(questions, dm.Question{
+			ID:           "type:why",
+			Kind:         dm.KindChoice,
+			Instructions: dmprompt.DeriveTypeWhyInstructions(),
+			Options:      deriveWhyOptions(dmprompt.DeriveTypeWhyOptions(), len(req.Articles) > 0),
 		})
 	}
 	if len(programs) > 1 {
@@ -1402,6 +1447,18 @@ func parseKeyedLines(text string) map[string]string {
 	return out
 }
 
+// deriveWhyOptions parses the "factor: description" lines of a derive
+// why-question into its option map, dropping the article factor when
+// no article is linked: a factor absent from the state is never an
+// option.
+func deriveWhyOptions(text string, hasArticles bool) map[string]string {
+	options := parseKeyedLines(text)
+	if !hasArticles {
+		delete(options, "article")
+	}
+	return options
+}
+
 // exerciseSignal aggregates one exercise's feedback across the recent
 // sessions: the latest rating, the rating counts, and the most recent
 // performed load.
@@ -1761,6 +1818,36 @@ func parseConstraintVocabulary(text string) []constraintItem {
 	return items
 }
 
+// constraintWhyOptions builds the pattern why-question options from
+// the condition categories present in the profile state: injury,
+// limitation, condition. Each description lists the reported items,
+// so a category absent from the state is never an option.
+func constraintWhyOptions(profiles []model.Profile) map[string]string {
+	var injuries, limitations, conditions []string
+	for _, p := range profiles {
+		for _, injury := range p.Injuries() {
+			if injury.Year > 0 {
+				injuries = append(injuries, fmt.Sprintf("%s (%d)", injury.Description, injury.Year))
+			} else {
+				injuries = append(injuries, injury.Description)
+			}
+		}
+		limitations = append(limitations, p.Limitations()...)
+		conditions = append(conditions, p.Conditions()...)
+	}
+	options := make(map[string]string)
+	if len(injuries) > 0 {
+		options["injury"] = strings.Join(injuries, ", ")
+	}
+	if len(limitations) > 0 {
+		options["limitation"] = strings.Join(limitations, ", ")
+	}
+	if len(conditions) > 0 {
+		options["condition"] = strings.Join(conditions, ", ")
+	}
+	return options
+}
+
 // runConstraintsNode executes the constraint extraction node: each
 // pattern and accommodation of the closed vocabulary is a noul claim
 // the decision model judges against the profile state.
@@ -1792,6 +1879,22 @@ func runConstraintsNode(ctx context.Context, profiles []model.Profile) (pipeline
 			Kind:         dm.KindNoul,
 			Instructions: item.claim + ".",
 		})
+	}
+	// one why-question per pattern rides the same battery as the
+	// claims: a single call cannot know which patterns apply until
+	// the answers return, so the trail consumes a why-answer only
+	// for a pattern the noul answers actually applied. A choice
+	// question needs at least two options: with a single condition
+	// category in the state there is nothing to choose between.
+	if whyOptions := constraintWhyOptions(profiles); len(whyOptions) >= 2 {
+		for _, item := range contraindicatedVocabulary {
+			questions = append(questions, dm.Question{
+				ID:           "pattern:" + item.id + ":why",
+				Kind:         dm.KindChoice,
+				Instructions: dmprompt.ConstraintPatternWhyInstructions(item.phrase),
+				Options:      whyOptions,
+			})
+		}
 	}
 
 	answers, step, err := decide(ctx, state, questions)
@@ -1872,6 +1975,35 @@ func recoverySummary(score float64) string {
 	}
 }
 
+// recoveryWhyOptions builds the recovery why-question options from
+// the metrics actually reported in the snapshot: a metric that was
+// not reported can never be chosen. Each description names the
+// reported value, so the factor is a real factor of the state.
+func recoveryWhyOptions(snapshot *model.HealthSnapshot) map[string]string {
+	options := make(map[string]string)
+	if snapshot.SleepPresent {
+		options["sleep"] = fmt.Sprintf("sleep last night: %.1fh (baseline %.1fh)", snapshot.SleepHours, snapshot.SleepBaseline)
+	}
+	if snapshot.HRVPresent {
+		options["hrv"] = fmt.Sprintf("HRV %.0fms RMSSD today; 7-day average %.0fms", snapshot.HRVRMSSD, snapshot.HRVRecentAvg)
+	}
+	if snapshot.RHRPresent {
+		options["resting_hr"] = fmt.Sprintf("resting HR %dbpm (baseline %.0fbpm)", snapshot.RestingHR, snapshot.RHRBaseline)
+	}
+	if len(snapshot.ExternalWorkouts) > 0 {
+		parts := make([]string, 0, len(snapshot.ExternalWorkouts))
+		for _, w := range snapshot.ExternalWorkouts {
+			ago := fmt.Sprintf("%d days ago", w.DaysAgo)
+			if w.DaysAgo == 1 {
+				ago = "1 day ago"
+			}
+			parts = append(parts, fmt.Sprintf("%s %dmin %s", w.ExerciseType, w.DurationMins, ago))
+		}
+		options["recent_load"] = "external workouts in the last 7 days: " + strings.Join(parts, ", ")
+	}
+	return options
+}
+
 // runHealthNode executes the health assessment node: the decision model
 // scores the recovery state against the snapshot, code maps the score
 // to volume and intensity multipliers.
@@ -1886,19 +2018,34 @@ func runHealthNode(ctx context.Context, healthSnapshot *model.HealthSnapshot) (p
 	}
 
 	state := dmprompt.NodeHealthUser(healthSnapshot)
-	answers, step, err := decide(ctx, state, []dm.Question{
+	questions := []dm.Question{
 		{
 			ID:           "recovery",
 			Kind:         dm.KindScore,
 			Instructions: dmprompt.HealthRecoveryInstructions(),
 			Levels:       recoveryLevels,
 		},
-		{
-			ID:           "extend_warmup",
-			Kind:         dm.KindNoul,
-			Instructions: dmprompt.HealthExtendWarmupInstructions(),
-		},
+	}
+	// the why-question rides the same call and the same state as the
+	// score: its options are the metrics actually reported, so a
+	// metric that was not reported can never be chosen. A choice
+	// question needs at least two options: with a single reported
+	// metric there is nothing to choose between, and the metric
+	// itself is the trail's code fact.
+	if whyOptions := recoveryWhyOptions(healthSnapshot); len(whyOptions) >= 2 {
+		questions = append(questions, dm.Question{
+			ID:           "recovery:why",
+			Kind:         dm.KindChoice,
+			Instructions: dmprompt.HealthRecoveryWhyInstructions(),
+			Options:      whyOptions,
+		})
+	}
+	questions = append(questions, dm.Question{
+		ID:           "extend_warmup",
+		Kind:         dm.KindNoul,
+		Instructions: dmprompt.HealthExtendWarmupInstructions(),
 	})
+	answers, step, err := decide(ctx, state, questions)
 	if err != nil {
 		return pipeline.HealthAssessment{}, step, err
 	}
@@ -2000,13 +2147,25 @@ func runMuscleTargetingNode(
 	})
 
 	state := muscleTargetingState(userMuscles, goals, muscles, coverage, constraints, health, history, userPrompt)
-	questions := make([]dm.Question, 0, len(muscles))
+	questions := make([]dm.Question, 0, len(muscles)+1)
 	for _, muscle := range muscles {
 		questions = append(questions, dm.Question{
 			ID:           "muscle:" + muscle,
 			Kind:         dm.KindScore,
 			Instructions: dmprompt.MuscleTargetingInstructions(muscle),
 			Levels:       muscleEmphasisLevels,
+		})
+	}
+	// one overall why-question rides the same call and the same
+	// state as the scores: it asks which factor drove the primary
+	// set most. With fewer than two factors present in the state
+	// there is nothing to choose between.
+	if whyOptions := targetingWhyOptions(userMuscles, goals, health, history, constraints); len(whyOptions) >= 2 {
+		questions = append(questions, dm.Question{
+			ID:           "targeting:why",
+			Kind:         dm.KindChoice,
+			Instructions: dmprompt.MuscleTargetingWhyInstructions(),
+			Options:      whyOptions,
 		})
 	}
 
@@ -2084,6 +2243,34 @@ func runMuscleTargetingNode(
 	result.Rationale = targetingRationale(result)
 	result.Summary = targetingSummary(result)
 	return result, step, nil
+}
+
+// targetingWhyOptions builds the targeting why-question options from
+// the factors present in the targeting state. Each description names
+// the state text behind the factor.
+func targetingWhyOptions(userMuscles []string, goals []model.Goal, health pipeline.HealthAssessment, history pipeline.HistoryAnalysis, constraints pipeline.ConstraintExtraction) map[string]string {
+	options := make(map[string]string)
+	if len(userMuscles) > 0 {
+		options["muscles"] = strings.Join(userMuscles, ", ")
+	}
+	if len(goals) > 0 {
+		descriptions := make([]string, 0, len(goals))
+		for _, g := range goals {
+			descriptions = append(descriptions, g.ID+": "+g.Description)
+		}
+		options["goals"] = strings.Join(descriptions, ", ")
+	}
+	if health.VolumeModifier < 1.0 || health.IntensityModifier < 1.0 {
+		options["recovery"] = recoveryWhyDetail(health)
+	}
+	if facts := historyFacts(history); facts != "" {
+		options["history"] = facts
+	}
+	if len(constraints.ContraindicatedPatterns) > 0 || len(constraints.Accommodations) > 0 {
+		parts := append(append([]string{}, constraints.ContraindicatedPatterns...), constraints.Accommodations...)
+		options["constraints"] = strings.Join(parts, ", ")
+	}
+	return options
 }
 
 // muscleTargetingState renders the session facts the targeting scores
@@ -2244,12 +2431,26 @@ func runPickTypeNode(
 	}
 	pickCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
 	defer cancel()
-	answers, step, err := decide(pickCtx, state, []dm.Question{{
+	questions := []dm.Question{{
 		ID:           "type",
 		Kind:         dm.KindChoice,
 		Instructions: dmprompt.PickTypeInstructions(),
 		Options:      options,
-	}})
+	}}
+	// the why-question rides the same call and the same state as
+	// the choice: its options are the factors present in the
+	// pick-type state. With fewer than two factors present there
+	// is nothing to choose between, and the choice itself is the
+	// trail's code fact.
+	if whyOptions := pickTypeWhyOptions(req, health); len(whyOptions) >= 2 {
+		questions = append(questions, dm.Question{
+			ID:           "type:why",
+			Kind:         dm.KindChoice,
+			Instructions: dmprompt.PickTypeWhyInstructions(),
+			Options:      whyOptions,
+		})
+	}
+	answers, step, err := decide(pickCtx, state, questions)
 	if err != nil {
 		return step, err
 	}
@@ -2260,6 +2461,55 @@ func runPickTypeNode(
 	req.Type = chosen
 	req.WorkExercises = filterWorkExercisesByType(req.WorkExercises, chosen)
 	return step, nil
+}
+
+// pickTypeWhyOptions builds the pick-type why-question options from
+// the factors present in the pick-type state. Each description names
+// the state text behind the factor.
+func pickTypeWhyOptions(req *TrainingGenerationRequest, health pipeline.HealthAssessment) map[string]string {
+	options := make(map[string]string)
+	if len(req.Goals) > 0 {
+		descriptions := make([]string, 0, len(req.Goals))
+		for _, g := range req.Goals {
+			descriptions = append(descriptions, g.ID+": "+g.Description)
+		}
+		options["goal"] = strings.Join(descriptions, ", ")
+	}
+	if len(req.EquipmentIDs) > 0 {
+		options["equipment"] = strings.Join(req.EquipmentIDs, ", ")
+	}
+	if req.Duration > 0 {
+		options["duration"] = fmt.Sprintf("%d minutes", req.Duration)
+	}
+	if len(req.FavoriteExercises) > 0 || len(req.FavoriteEquipmentIDs) > 0 {
+		var names []string
+		for _, ex := range req.FavoriteExercises {
+			names = append(names, ex.Name)
+		}
+		names = append(names, req.FavoriteEquipmentIDs...)
+		options["favorites"] = strings.Join(names, ", ")
+	}
+	if health.Rationale != "" {
+		options["recovery"] = health.Rationale
+	}
+	if req.Methodology != nil {
+		name := req.Methodology.Name
+		if name == "" {
+			name = req.Methodology.ID
+		}
+		options["methodology"] = name
+	}
+	return options
+}
+
+// recoveryWhyDetail renders the recovery status for a why option
+// description: the health rationale when the node computed one, the
+// modifiers otherwise.
+func recoveryWhyDetail(health pipeline.HealthAssessment) string {
+	if health.Rationale != "" {
+		return health.Rationale
+	}
+	return fmt.Sprintf("volume at %.0f%%, intensity at %.0f%%", health.VolumeModifier*100, health.IntensityModifier*100)
 }
 
 // filterWorkExercisesByType keeps only the work exercises of the
@@ -2793,11 +3043,12 @@ func runCreativeNode(
 	uncoveredMuscles []string,
 	cautionMovements []string,
 	conditions string,
+	whyTrail []pipeline.DecisionReason,
 ) (pipeline.CreativeCopy, model.ModelStep, error) {
 	p := model.LLMPrompt{
 		System: prompt.NodeCreativeSystem(language),
 		User: prompt.NodeCreativeUser(
-			strategy, targeting, exercises, history, constraints, loadResult, health, history.RecentNames, derivedSummary, calibrationCoverage, uncoveredMuscles, cautionMovements, conditions,
+			strategy, targeting, exercises, history, constraints, loadResult, health, history.RecentNames, derivedSummary, calibrationCoverage, uncoveredMuscles, cautionMovements, conditions, whyTrail,
 		),
 	}
 

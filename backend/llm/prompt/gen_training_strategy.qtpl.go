@@ -23,10 +23,8 @@ func StreamNodeStrategySystem(qw422016 *qt422016.Writer, methodology *model.Meth
 
 Output a JSON object with:
 - methodology: string (methodology ID)
-- methodology_reason: one sentence
 - volume_target: "low" | "moderate" | "high"
 - intensity_target: "low" | "moderate" | "high"
-- summary: one-sentence plain-language description of why this methodology was chosen (e.g. "chosen for its focus on controlled, progressive compound work"), written conversationally
 
 `)
 	if methodology != nil {
