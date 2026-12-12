@@ -18,6 +18,7 @@ import (
 type fakeDecisionClient struct {
 	answers    map[string]dm.Answer
 	noul       float64 // default probability for noul questions without a canned answer
+	err        error   // returned by Decide instead of answers, when set
 	calls      [][]dm.Question
 	lastStates []string
 }
@@ -25,6 +26,9 @@ type fakeDecisionClient struct {
 func (f *fakeDecisionClient) Decide(_ context.Context, state string, questions []dm.Question) (*dm.Result, error) {
 	f.calls = append(f.calls, questions)
 	f.lastStates = append(f.lastStates, state)
+	if f.err != nil {
+		return nil, f.err
+	}
 	out := make(map[string]dm.Answer, len(questions))
 	for _, q := range questions {
 		if a, ok := f.answers[q.ID]; ok {

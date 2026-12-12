@@ -1,0 +1,20 @@
+{% package prompt %}
+
+{# ReadinessInstructions is the V3 question text from the post-gate tuning
+   (cycle 010, benchmark.md): a single negative signal with the other
+   signals good is a moderate reduction, never a severe one, and sleep
+   under 6 hours alone is a moderate reduction, strong only when combined
+   with another negative signal. #}
+
+{% func ReadinessInstructions() -%}
+Rate the user's overall readiness to train today. Sleep under 7 hours implies caution; sleep under 6 hours implies a moderate reduction when the other signals are good and strong fatigue only when combined with another negative signal; sleep under 5 hours implies severe fatigue; sleep deviation at or below -15% from baseline also implies fatigue; HRV 7-day average more than 0.5 SD below the 28-day reference implies fatigue, more than 1 SD is severe — never judge HRV by an absolute ms value; resting heart rate 3-day average +3 to +5 bpm above baseline implies strain, stronger when sustained or combined with poor sleep or low HRV; a demanding session in the last 24-48 hours (Vigor or external) implies a moderate reduction, 48-72 hours light, beyond that context only; multiple negative deviations compound; when baselines are not established, only extreme values count and extreme scores are avoided; solid recovery with recent rest or light activity means fully recovered. Judge only the metrics present in the state: an absent metric was not measured. A single negative signal with all other signals good is a moderate reduction, never a severe one: one bad metric alone never pushes the rating below the middle of the scale when sleep, HRV and resting heart rate are otherwise good.{% endfunc %}
+
+{# ReadinessLevels is the rubric of the readiness score, from worst to
+   best, one level per line. #}
+
+{% func ReadinessLevels() -%}
+severely compromised
+significantly fatigued
+fatigued
+slightly fatigued
+fully recovered{% endfunc %}

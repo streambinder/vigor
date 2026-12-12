@@ -1,0 +1,13 @@
+{% package prompt %}
+
+{% import "github.com/streambinder/vigor/model" %}
+
+{% func ReadinessUser(healthSnapshot *model.HealthSnapshot, recentTrainings []model.Training) -%}
+Recovery snapshot:
+{%= NodeHealthUser(healthSnapshot) %}
+
+{% if len(recentTrainings) > 0 %}Recent Vigor sessions (most recent first):
+{% for _, t := range recentTrainings %}  - {%s t.CreatedAt.Format("2006-01-02") %}: {%s t.Name %}, {%d t.Duration/60 %}min
+{% endfor %}{% else %}No Vigor sessions in the last days.
+{% endif %}
+{% endfunc %}

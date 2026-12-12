@@ -1716,6 +1716,55 @@ class AppLocalizationsZh extends AppLocalizations {
   String get readinessLast7Days => '最近7天';
 
   @override
+  String get readinessSummaryGreen =>
+      'You\'re ready to train today — recovery looks solid.';
+
+  @override
+  String readinessSummaryGreenDriver(String driver) {
+    return 'You\'re ready to train today, even though $driver.';
+  }
+
+  @override
+  String get readinessSummaryYellow =>
+      'Take it easy today: recovery is not complete.';
+
+  @override
+  String readinessSummaryYellowDriver(String driver) {
+    return 'Take it easy today: $driver.';
+  }
+
+  @override
+  String get readinessSummaryRed =>
+      'Better to rest today: recovery is not enough.';
+
+  @override
+  String readinessSummaryRedDriver(String driver) {
+    return 'Better to rest today: $driver.';
+  }
+
+  @override
+  String get readinessDriverSleepMild => 'sleep was a little short';
+
+  @override
+  String get readinessDriverSleepStrong => 'you slept poorly';
+
+  @override
+  String get readinessDriverHrvMild => 'heart rate variability is a little low';
+
+  @override
+  String get readinessDriverHrvStrong => 'heart rate variability is low';
+
+  @override
+  String get readinessDriverRhrMild => 'resting heart rate is a little high';
+
+  @override
+  String get readinessDriverRhrStrong => 'resting heart rate is high';
+
+  @override
+  String get readinessDriverLoad =>
+      'the load of the last few days was demanding';
+
+  @override
   String get healthInstallHcTitle => '需要Health Connect';
 
   @override

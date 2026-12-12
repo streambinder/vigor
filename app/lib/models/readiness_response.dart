@@ -10,17 +10,11 @@ part 'readiness_response.g.dart';
 class ReadinessResponse {
   @JsonKey(name: 'score')
   final int score;
-  @JsonKey(name: 'level', defaultValue: '')
-  final String level;
-  @JsonKey(name: 'summary', defaultValue: '')
-  final String summary;
   @JsonKey(name: 'metrics')
   final ReadinessMetrics? metrics;
 
   ReadinessResponse({
     required this.score,
-    required this.level,
-    required this.summary,
     this.metrics,
   });
 

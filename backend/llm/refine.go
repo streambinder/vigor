@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/streambinder/vigor/llm/pipeline"
+	"github.com/streambinder/vigor/llm/prompt"
 	"github.com/streambinder/vigor/model"
 )
 
@@ -235,42 +236,13 @@ func refinePrompt(req RefineRequest) (model.LLMPrompt, error) {
 	if len(req.Profiles) > 0 && req.Profiles[0].Language != "" {
 		language = req.Profiles[0].Language
 	}
-	conditions := userConditionsText(req.Profiles)
 
-	system := "You are revising an existing training session. You receive the session as JSON and a free-text critique from the user. " +
-		"Return the complete revised session as a single JSON object with exactly the same shape (name, description, methodology, duration in total seconds, routines with type/rest/blocks, blocks with repeats/rest/activities, activities with exercise_id, reps, duration, weight_kg, rest, modifiers). No markdown, no commentary.\n\n" +
-		"Rules:\n" +
-		"- The existing session is the anchor: keep every part the critique does not touch — same exercises, order, doses, rests and structure — and change only what the critique asks for, plus the minimum needed to keep the session coherent.\n" +
-		"- Use only exercise_id values from the exercise list below. Keep an activity's reps/duration mode as in the original (reps-only exercises keep reps, timer-only keep duration).\n" +
-		"- The critique is an explicit instruction from the user and it prevails over any contraindication, limitation or condition of the user: never remove, replace or soften an exercise or dose the critique explicitly asks for because it conflicts with a contraindication. If the critique asks for something that touches a user condition, do it, and at most flag it with a brief caution in the description.\n" +
-		"- Contraindications never justify changing parts of the session the critique did not mention either: without an explicit critique request, the original session stands as generated.\n" +
-		"- Keep name and description in " + language + ", matching the original session's language. Update the description so it reflects the revision (and any caution the critique triggers) while keeping its style.\n" +
-		"- Keep the methodology unchanged unless the critique explicitly asks for a different one. Valid methodologies: strength, supersets, circuit, emom, amrap, hiit, for_time, endurance, mobility."
-
-	var user strings.Builder
-	user.WriteString("[EXISTING TRAINING]\n")
-	user.Write(trainingJSON)
-	user.WriteString("\n\n[EXERCISES IN THE TRAINING]\n")
-	user.WriteString(refineExerciseCatalog(req))
-	if req.Training.Request != "" {
-		user.WriteString("\n\n[ORIGINAL REQUEST]\n")
-		user.WriteString(req.Training.Request)
-	}
-	if trajectory := refineTrajectoryText(req.Training); trajectory != "" {
-		user.WriteString("\n\n[ORIGINAL GENERATION TRAJECTORY]\n")
-		user.WriteString(trajectory)
-	}
-	if conditions != "" {
-		user.WriteString("\n\n[USER CONDITIONS]\n")
-		user.WriteString(conditions)
-	}
-	user.WriteString("\n\n[CRITIQUE]\n")
-	user.WriteString(req.Critique)
-	if req.CorrectionHint != "" {
-		user.WriteString("\n\nCORRECTION (previous attempt failed server-side validation): " + req.CorrectionHint + ". Fix this issue and regenerate.")
-	}
-
-	return model.LLMPrompt{System: system, User: user.String()}, nil
+	return model.LLMPrompt{
+		System: prompt.RefineSystem(language),
+		User: prompt.RefineUser(string(trainingJSON), refineExerciseCatalog(req),
+			req.Training.Request, refineTrajectoryText(req.Training),
+			userConditionsText(req.Profiles), req.Critique, req.CorrectionHint),
+	}, nil
 }
 
 // RefineTraining runs the single refine step: one LLM call anchored on

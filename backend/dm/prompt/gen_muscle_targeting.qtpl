@@ -1,0 +1,37 @@
+{% package prompt %}
+
+{% import "strings" %}
+
+{% import "github.com/streambinder/vigor/llm/pipeline" %}
+{% import "github.com/streambinder/vigor/model" %}
+
+{% func MuscleTargetingState(userMuscles []string, goals []model.Goal, muscles []string, coverage map[string]int, constraints pipeline.ConstraintExtraction, health pipeline.HealthAssessment, historyFacts string, userPrompt string) -%}
+Trainable muscles with the available equipment (muscle: exercise count):
+{% for _, muscle := range muscles %}{%s= muscle %}: {%d coverage[muscle] %}
+{% endfor %}{% if len(userMuscles) > 0 %}
+User-requested muscles (explicit session target): {%s= strings.Join(userMuscles, ", ") %}
+{% endif %}{% if len(goals) > 0 %}
+Goals:
+{% for _, goal := range goals %}- {%s= goal.ID %}: {%s= goal.Description %}
+{% endfor %}{% endif %}{% if len(constraints.ContraindicatedPatterns) > 0 || len(constraints.Accommodations) > 0 %}
+Constraints:
+{% if len(constraints.ContraindicatedPatterns) > 0 %}- patterns to avoid: {%s= strings.Join(constraints.ContraindicatedPatterns, "; ") %}
+{% endif %}{% if len(constraints.Accommodations) > 0 %}- accommodations: {%s= strings.Join(constraints.Accommodations, "; ") %}
+{% endif %}{% endif %}{% if health.VolumeModifier < 1.0 || health.IntensityModifier < 1.0 %}
+Recovery status: volume at {%f.0 health.VolumeModifier*100 %}%, intensity at {%f.0 health.IntensityModifier*100 %}%. {%s= health.Rationale %}
+{% endif %}{% if historyFacts != "" %}
+History: {%s= historyFacts %}
+{% endif %}{% if userPrompt != "" %}
+User request: {%s= userPrompt %}
+{% endif %}{% endfunc %}
+
+{% func MuscleTargetingInstructions(muscle string) -%}
+How much should the muscle {%q= muscle %} be trained in this session, given the user's goals and request, the recovery status, the constraints, and the recent training history? Rest means deliberately leaving it out to recover, maintenance means a light touch, emphasis means it is a focus of the session.{% endfunc %}
+
+{# MuscleEmphasisLevels is the rubric of the muscle targeting score,
+   from deliberate rest to session emphasis, one level per line. #}
+
+{% func MuscleEmphasisLevels() -%}
+rest
+maintenance
+emphasis{% endfunc %}

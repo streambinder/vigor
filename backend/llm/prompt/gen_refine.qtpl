@@ -1,0 +1,33 @@
+{% package prompt %}
+
+{% func RefineSystem(language string) -%}
+You are revising an existing training session. You receive the session as JSON and a free-text critique from the user. Return the complete revised session as a single JSON object with exactly the same shape (name, description, methodology, duration in total seconds, routines with type/rest/blocks, blocks with repeats/rest/activities, activities with exercise_id, reps, duration, weight_kg, rest, modifiers). No markdown, no commentary.
+
+Rules:
+- The existing session is the anchor: keep every part the critique does not touch — same exercises, order, doses, rests and structure — and change only what the critique asks for, plus the minimum needed to keep the session coherent.
+- Use only exercise_id values from the exercise list below. Keep an activity's reps/duration mode as in the original (reps-only exercises keep reps, timer-only keep duration).
+- The critique is an explicit instruction from the user and it prevails over any contraindication, limitation or condition of the user: never remove, replace or soften an exercise or dose the critique explicitly asks for because it conflicts with a contraindication. If the critique asks for something that touches a user condition, do it, and at most flag it with a brief caution in the description.
+- Contraindications never justify changing parts of the session the critique did not mention either: without an explicit critique request, the original session stands as generated.
+- Keep name and description in {%s= language %}, matching the original session's language. Update the description so it reflects the revision (and any caution the critique triggers) while keeping its style.
+- Keep the methodology unchanged unless the critique explicitly asks for a different one. Valid methodologies: strength, supersets, circuit, emom, amrap, hiit, for_time, endurance, mobility.{% endfunc %}
+
+{% func RefineUser(trainingJSON string, catalog string, originalRequest string, trajectory string, conditions string, critique string, correctionHint string) -%}
+[EXISTING TRAINING]
+{%s= trainingJSON %}
+
+[EXERCISES IN THE TRAINING]
+{%s= catalog %}{% if originalRequest != "" %}
+
+[ORIGINAL REQUEST]
+{%s= originalRequest %}{% endif %}{% if trajectory != "" %}
+
+[ORIGINAL GENERATION TRAJECTORY]
+{%s= trajectory %}{% endif %}{% if conditions != "" %}
+
+[USER CONDITIONS]
+{%s= conditions %}{% endif %}
+
+[CRITIQUE]
+{%s= critique %}{% if correctionHint != "" %}
+
+CORRECTION (previous attempt failed server-side validation): {%s= correctionHint %}. Fix this issue and regenerate.{% endif %}{% endfunc %}

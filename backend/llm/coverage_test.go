@@ -262,43 +262,6 @@ func TestGenFlowFailures(t *testing.T) {
 	})
 }
 
-func TestGenReadiness(t *testing.T) {
-	installProviders(t, staticLLM(`{"score": 150, "level": "red", "summary": "  ready  "}`), nil)
-	resp, _, err := GenReadiness(nil, nil, "english")
-	if err != nil || resp.Score != 100 || resp.Level != "green" || resp.Summary != "ready" {
-		t.Errorf("GenReadiness clamp high = %+v, %v", resp, err)
-	}
-
-	installProviders(t, staticLLM("```json\n{\"score\": -3, \"summary\": \"rest\"}\n```"), nil)
-	resp, _, err = GenReadiness(nil, nil, "")
-	if err != nil || resp.Score != 0 || resp.Level != "red" {
-		t.Errorf("GenReadiness clamp low = %+v, %v", resp, err)
-	}
-
-	installProviders(t, staticLLM(`{"score": 50, "summary": "easy day"}`), nil)
-	resp, _, err = GenReadiness(&model.HealthSnapshot{SleepPresent: true}, []model.Training{{Name: "x"}}, "italian")
-	if err != nil || resp.Level != "yellow" {
-		t.Errorf("GenReadiness mid = %+v, %v", resp, err)
-	}
-
-	installProviders(t, staticLLM("nope"), nil)
-	if _, _, err := GenReadiness(nil, nil, ""); err == nil {
-		t.Error("bad JSON must fail GenReadiness")
-	}
-
-	boom := &fakeLLM{model: "m", handler: func(model.LLMPrompt) (string, error) {
-		return "", errors.New("down")
-	}}
-	installProviders(t, boom, nil)
-	if _, _, err := GenReadiness(nil, nil, ""); err == nil {
-		t.Error("query error must fail GenReadiness")
-	}
-
-	if levelForScore(67) != "green" || levelForScore(66) != "yellow" || levelForScore(34) != "yellow" || levelForScore(33) != "red" {
-		t.Error("levelForScore boundaries are wrong")
-	}
-}
-
 func TestRefineTraining(t *testing.T) {
 	if _, _, err := RefineTraining(RefineRequest{}); err == nil {
 		t.Error("a nil training must fail")

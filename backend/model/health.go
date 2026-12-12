@@ -131,11 +131,10 @@ type HealthDailyResponse struct {
 }
 
 // ReadinessResponse is the response for GET /health/readiness/today.
-// score runs 0-100; level is the user-facing severity bucket derived from it.
+// the backend returns the score and the metric states as data; the
+// level mapping and the summary live in the app (cycle 010, A-006).
 type ReadinessResponse struct {
 	Score   int               `json:"score"`
-	Level   string            `json:"level"`
-	Summary string            `json:"summary"`
 	Metrics *ReadinessMetrics `json:"metrics,omitempty"`
 }
 

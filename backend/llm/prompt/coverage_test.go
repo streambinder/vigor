@@ -2,11 +2,9 @@ package prompt
 
 import (
 	"bytes"
-	"strings"
 	"testing"
 	"time"
 
-	"github.com/google/uuid"
 	qt "github.com/valyala/quicktemplate"
 	"gorm.io/datatypes"
 
@@ -35,48 +33,11 @@ func coverageExercises() []model.Exercise {
 	}
 }
 
-func coverageSnapshot() *model.HealthSnapshot {
-	return &model.HealthSnapshot{
-		SleepPresent: true, SleepHours: 6.5, SleepBaseline: 7.5, SleepDeviation: -13.3,
-		HRVPresent: true, HRVRMSSD: 42, HRVRecentAvg: 45, HRVBaseline: 50, HRVHasZScore: true, HRVZScore: -1.2, HRVDeviation: -10,
-		RHRPresent: true, RestingHR: 58, RHRBaseline: 55, RHRDeviationBpm: 2.5,
-		BaselineDays: 28, RecoveryDays: 55,
-		ExternalWorkouts: []model.ExternalWorkoutSummary{
-			{DaysAgo: 1, ExerciseType: "run", DurationMins: 40},
-			{DaysAgo: 3, ExerciseType: "swim", DurationMins: 30},
-		},
-	}
-}
-
-func coverageTraining() model.Training {
-	completedIn := 3600
-	id := uuid.New()
-	return model.Training{
-		ID:          id,
-		Name:        "Leg Day",
-		Methodology: "strength",
-		Duration:    3600,
-		CompletedIn: &completedIn,
-		CreatedAt:   time.Now().AddDate(0, 0, -2),
-		Routines: []model.Routine{
-			{Type: "work", Blocks: []model.Block{
-				{Activities: []model.Activity{
-					{ExerciseID: "squat", WeightKg: 60, Reps: 8},
-					{ExerciseID: "plank", WeightKg: 0, Reps: 1},
-				}},
-			}},
-		},
-	}
-}
-
 func TestPromptTemplatesCoverage(t *testing.T) {
 	profile := coverageProfile()
 	plainProfile := model.Profile{Gender: "male"}
 	exercises := coverageExercises()
 	facts := []model.Fact{{Content: "fact one"}, {Content: "fact two"}}
-	snapshot := coverageSnapshot()
-	training := coverageTraining()
-
 	outputs := map[string]string{}
 	outputs["flowReasoningFull"] = GenFlowReasoning(profile, []string{"quads", "core"}, true, exercises, facts, "gentle please", 30)
 	outputs["flowReasoningBare"] = GenFlowReasoning(plainProfile, nil, false, nil, nil, "", 20)
@@ -86,43 +47,6 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	outputs["flowStructuring"] = GenFlowStructuring("reasoning text")
 	outputs["flowReasoningSystem"] = FlowReasoningSystem()
 	outputs["flowSystem"] = FlowSystem()
-
-	outputs["constraintsMulti"] = NodeConstraintsUser([]model.Profile{profile, plainProfile})
-	outputs["constraintsSingle"] = NodeConstraintsUser([]model.Profile{plainProfile})
-	outputs["constraintsNone"] = NodeConstraintsUser(nil)
-
-	outputs["healthNil"] = NodeHealthUser(nil)
-	outputs["healthEmpty"] = NodeHealthUser(&model.HealthSnapshot{})
-	outputs["healthFull"] = NodeHealthUser(snapshot)
-	noZ := coverageSnapshot()
-	noZ.HRVHasZScore = false
-	outputs["healthNoZ"] = NodeHealthUser(noZ)
-
-	quality := false
-	avg, max := 120, 150
-	fb := map[uuid.UUID]model.TrainingFeedback{
-		training.ID: {
-			Quality:          &quality,
-			QualityReason:    "too hard",
-			Message:          "brutal",
-			ActivityFeedback: datatypes.JSON(`{"squat":"too_easy","row":"too_hard"}`),
-		},
-	}
-	hr := map[uuid.UUID]*model.HealthExerciseSession{
-		training.ID: {AvgHR: &avg, MaxHR: &max},
-	}
-	outputs["historyFull"] = NodeHistoryUser([]model.Training{training}, fb, hr)
-	outputs["historyEmpty"] = NodeHistoryUser(nil, nil, nil)
-	good := true
-	fb[training.ID] = model.TrainingFeedback{Quality: &good, ActivityFeedback: datatypes.JSON(`{"squat":"ok"}`)}
-	hr[training.ID] = &model.HealthExerciseSession{AvgHR: &avg}
-	outputs["historyGood"] = NodeHistoryUser([]model.Training{training}, fb, hr)
-	noCompleted := training
-	noCompleted.CompletedIn = nil
-	outputs["historyBare"] = NodeHistoryUser([]model.Training{noCompleted}, nil, nil)
-
-	outputs["derive"] = NodeDeriveParamsUser("free text request", []string{"article a", "article b"})
-	outputs["deriveBare"] = NodeDeriveParamsUser("", nil)
 
 	methodology := &model.Methodology{ID: "strength", Description: "progressive overload"}
 	methodologies := []model.Methodology{{ID: "strength", Description: "d1"}, {ID: "circuit", Description: "d2"}}
@@ -206,11 +130,8 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	outputs["creativeUserAccommodationsOnly"] = NodeCreativeUser(strategy, targeting, selection, history,
 		pipeline.ConstraintExtraction{Accommodations: []string{"use a chair"}},
 		load, health, nil, "", nil, nil, nil, "")
-
-	outputs["readinessSystemLang"] = ReadinessSystem("italian")
-	outputs["readinessSystemDefault"] = ReadinessSystem("")
-	outputs["readinessUser"] = ReadinessUser(snapshot, []model.Training{training})
-	outputs["readinessUserEmpty"] = ReadinessUser(nil, nil)
+	outputs["refineSystem"] = RefineSystem("italian")
+	outputs["refineUser"] = RefineUser("{}", "- push-up", "request", "trajectory", "conditions", "critique", "hint")
 
 	for name, out := range outputs {
 		if out == "" {
@@ -226,20 +147,16 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	StreamFlowSystem(w)
 	StreamGenFlowReasoning(w, profile, []string{"quads"}, true, exercises, facts, "ask", 30)
 	StreamGenFlowStructuring(w, "reasoning")
-	StreamNodeConstraintsUser(w, []model.Profile{profile, plainProfile})
 	StreamNodeCreativeSystem(w, "italian")
 	StreamNodeCreativeUser(w, strategy, targeting, selection, history, constraints, load, health, []string{"Leg Day"}, "derived", []pipeline.CalibrationCoverage{{Muscle: "shoulders", ExerciseID: "press"}}, []string{"chest"}, []string{"overhead press"}, "knee")
-	StreamNodeDeriveParamsUser(w, "text", []string{"a"})
 	StreamNodeExercisesSystem(w, false, 4, 8, true, "schema", "", nil)
 	StreamNodeExercisesUser(w, "strength", []string{"quads"}, []string{"core"}, []string{"shoulders"}, []string{"overhead"}, []string{"burpee"}, exercises, exercises, exercises, exercises, []string{"squat"}, facts, false)
-	StreamNodeHealthUser(w, snapshot)
-	StreamNodeHistoryUser(w, []model.Training{training}, fb, hr)
 	StreamNodeLoadSystem(w, methodology, true, true, false)
 	StreamNodeLoadUser(w, selected, map[string]string{"squat": "reps"}, map[string]bool{"squat": true}, progressions, "high", "moderate", modifiers, map[string][]float64{"band": {2.5}}, facts, []string{"barbell"}, nil, false, 45, "program")
 	StreamNodeStrategySystem(w, nil, methodologies, map[string]int{"circuit": 3}, false)
 	StreamNodeStrategyUser(w, []model.Goal{{ID: "g"}}, 0.5, 1, "why", "facts", "prompt", 40, true)
-	StreamReadinessSystem(w, "")
-	StreamReadinessUser(w, snapshot, nil)
+	StreamRefineSystem(w, "italian")
+	StreamRefineUser(w, "{}", "", "", "", "", "critique", "")
 	if buf.Len() == 0 {
 		t.Fatal("stream variants wrote nothing")
 	}
@@ -249,20 +166,16 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	WriteFlowSystem(&buf)
 	WriteGenFlowReasoning(&buf, profile, []string{"quads"}, false, exercises, facts, "", 25)
 	WriteGenFlowStructuring(&buf, "reasoning")
-	WriteNodeConstraintsUser(&buf, []model.Profile{profile})
 	WriteNodeCreativeSystem(&buf, "english")
 	WriteNodeCreativeUser(&buf, strategy, targeting, selection, history, constraints, load, health, nil, "", nil, nil, nil, "")
-	WriteNodeDeriveParamsUser(&buf, "", nil)
 	WriteNodeExercisesSystem(&buf, true, 1, 2, false, "", "", nil)
 	WriteNodeExercisesUser(&buf, "mobility", []string{"core"}, nil, nil, nil, nil, exercises, nil, nil, nil, nil, nil, true)
-	WriteNodeHealthUser(&buf, nil)
-	WriteNodeHistoryUser(&buf, nil, nil, nil)
 	WriteNodeLoadSystem(&buf, methodology, false, false, true)
 	WriteNodeLoadUser(&buf, nil, nil, nil, nil, "", "", nil, nil, nil, nil, nil, true, 20, "")
 	WriteNodeStrategySystem(&buf, methodology, nil, nil, true)
 	WriteNodeStrategyUser(&buf, nil, 1, 1, "", "", "", 30, false)
-	WriteReadinessSystem(&buf, "italian")
-	WriteReadinessUser(&buf, nil, []model.Training{training})
+	WriteRefineSystem(&buf, "italian")
+	WriteRefineUser(&buf, "{}", "", "", "", "", "critique", "")
 	if buf.Len() == 0 {
 		t.Fatal("write variants wrote nothing")
 	}
@@ -277,18 +190,6 @@ func TestPromptUtilsCoverage(t *testing.T) {
 	}
 	if hasLoadableEquipment(model.Exercise{Equipment: []string{"bench"}}) {
 		t.Error("hasLoadableEquipment must reject bench-only")
-	}
-	if got := formatWeight(60); got != "60kg" {
-		t.Errorf("formatWeight(60) = %q", got)
-	}
-	if got := formatWeight(60.5); got != "60.5kg" {
-		t.Errorf("formatWeight(60.5) = %q", got)
-	}
-	if formatDeviation(10) != "+10%" || formatDeviation(-16.4) != "-16%" {
-		t.Error("formatDeviation mismatch")
-	}
-	if formatSD(1.26) != "+1.3" || formatSD(-1.24) != "-1.2" {
-		t.Error("formatSD mismatch")
 	}
 	if formatNumber(999) != "999" || formatNumber(1000) != "1,000" || formatNumber(1234567) != "1,234,567" || formatNumber(-12345) != "-12,345" {
 		t.Error("formatNumber mismatch")
@@ -310,12 +211,5 @@ func TestPromptUtilsCoverage(t *testing.T) {
 	recent := exerciseAnnotations(model.Exercise{ID: "squat"}, map[string]bool{"squat": true})
 	if recent != "recent" {
 		t.Errorf("exerciseAnnotations recent = %q", recent)
-	}
-	weights := activityWeights(coverageTraining())
-	if len(weights) != 1 || weights["squat"].WeightKg != 60 {
-		t.Errorf("activityWeights = %v", weights)
-	}
-	if !strings.Contains(NodeHealthUser(coverageSnapshot()), "Sleep last night") {
-		t.Error("health prompt must render the snapshot")
 	}
 }

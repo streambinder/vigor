@@ -17,6 +17,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/rs/zerolog/log"
 	"github.com/streambinder/vigor/dm"
+	dmprompt "github.com/streambinder/vigor/dm/prompt"
 	"github.com/streambinder/vigor/llm/pipeline"
 	"github.com/streambinder/vigor/llm/prompt"
 	"github.com/streambinder/vigor/model"
@@ -458,7 +459,7 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 		validGoals[i] = g.ID
 	}
 
-	state := prompt.NodeDeriveParamsUser(req.FreeText, req.Articles)
+	state := dmprompt.NodeDeriveParamsUser(req.FreeText, req.Articles)
 
 	// a linked article can carry several distinct programs; when it
 	// does, the session must follow exactly one of them instead of a
@@ -467,7 +468,7 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 	programs := segmentPrograms(req.Articles, req.MovementCandidates)
 
 	methodologyOptions := map[string]string{
-		"auto": "No specific methodology: the request does not point at one in particular",
+		"auto": dmprompt.DeriveMethodologyAutoOption(),
 	}
 	for _, m := range req.Methodologies {
 		methodologyOptions[m.ID] = m.Name + ": " + truncateText(m.Description, 160)
@@ -480,13 +481,13 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 	for _, t := range req.ValidTypes {
 		typeOptions[t.ID] = vocabLabel(t.Aliases)
 	}
-	typeOptions["mixed"] = "No specific training type: the request does not point at one in particular"
+	typeOptions["mixed"] = dmprompt.DeriveTypeMixedOption()
 
 	questions := make([]dm.Question, 0, 3+len(req.AllGoals)+len(req.ValidMuscles)+len(req.ValidEquipment))
 	questions = append(questions, dm.Question{
 		ID:           "methodology",
 		Kind:         dm.KindChoice,
-		Instructions: "Which training methodology does the request best fit?",
+		Instructions: dmprompt.DeriveMethodologyInstructions(),
 		Options:      methodologyOptions,
 	})
 	// a choice question needs at least two options: with an empty
@@ -496,7 +497,7 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 		questions = append(questions, dm.Question{
 			ID:           "type",
 			Kind:         dm.KindChoice,
-			Instructions: "Which training type does the request best fit? The type is the exercise modality: the resistance source the session trains with.",
+			Instructions: dmprompt.DeriveTypeInstructions(),
 			Options:      typeOptions,
 		})
 	}
@@ -512,7 +513,7 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 		questions = append(questions, dm.Question{
 			ID:           "program",
 			Kind:         dm.KindChoice,
-			Instructions: "The linked text contains more than one distinct training program. Which single program should this session follow and reproduce exactly?",
+			Instructions: dmprompt.DeriveProgramInstructions(),
 			Options:      options,
 		})
 	}
@@ -520,40 +521,40 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 		questions = append(questions, dm.Question{
 			ID:           "goal:" + g.ID,
 			Kind:         dm.KindNoul,
-			Instructions: fmt.Sprintf("The request pursues the goal %q (%s).", g.ID, g.Description),
+			Instructions: dmprompt.DeriveGoalInstructions(g.ID, g.Description),
 		})
 	}
 	for _, muscle := range req.ValidMuscles {
 		questions = append(questions, dm.Question{
 			ID:           "muscle:" + muscle,
 			Kind:         dm.KindNoul,
-			Instructions: fmt.Sprintf("The session should emphasize the muscle %q.", muscle),
+			Instructions: dmprompt.DeriveMuscleInstructions(muscle),
 		})
 	}
 	for _, equipment := range req.ValidEquipment {
 		questions = append(questions, dm.Question{
 			ID:           "equipment:" + equipment,
 			Kind:         dm.KindNoul,
-			Instructions: fmt.Sprintf("The program calls for the equipment %q.", equipment),
+			Instructions: dmprompt.DeriveEquipmentInstructions(equipment),
 		})
 	}
 	for _, flag := range req.ValidFlags {
 		questions = append(questions, dm.Question{
 			ID:           "flag:" + flag.ID,
 			Kind:         dm.KindNoul,
-			Instructions: fmt.Sprintf("The request calls for %s exercises.", vocabLabel(flag.Aliases)),
+			Instructions: dmprompt.DeriveFlagInstructions(vocabLabel(flag.Aliases)),
 		})
 	}
 	questions = append(questions,
 		dm.Question{
 			ID:           "skip_warmup_cooldown",
 			Kind:         dm.KindNoul,
-			Instructions: "The request clearly implies a work-only session, with no warmup or cooldown.",
+			Instructions: dmprompt.DeriveSkipWarmupCooldownInstructions(),
 		},
 		dm.Question{
 			ID:           "explicit_program",
 			Kind:         dm.KindNoul,
-			Instructions: "The request (or a linked article) fully specifies the session: concrete movements with their sets, reps or durations scheme.",
+			Instructions: dmprompt.DeriveExplicitProgramInstructions(),
 		},
 	)
 
@@ -1363,26 +1364,27 @@ func sanitizeMovements(movements []string) []string {
 // progressionOptions maps each documented feedback signal to the
 // progression calls the history node may pick for it, plus the standing
 // "maintain" outcome. The signal vocabulary mirrors the rules the
-// free-text analyst used to apply.
+// free-text analyst used to apply. The option tables live in the
+// prompt templates, as "action: description" lines.
 var progressionOptions = map[string]map[string]string{
-	"too_easy": {
-		"increase_weight": "The load was too easy: increase the weight",
-		"increase_reps":   "The load was too easy: increase the repetitions at the same weight",
-		"add_modifier":    "The load was too easy: keep load and reps, add a difficulty modifier",
-		"maintain":        "Keep the current load: no progression is warranted",
-	},
-	"too_hard": {
-		"decrease_weight": "The load was too hard: decrease the weight",
-		"decrease_reps":   "The load was too hard: decrease the repetitions at the same weight",
-		"replace":         "The exercise itself is the problem: replace it",
-		"maintain":        "Keep the current load: no progression is warranted",
-	},
-	"quality_bad": {
-		"decrease_weight": "Execution quality was bad: decrease the weight to restore form",
-		"decrease_reps":   "Execution quality was bad: decrease the repetitions at the same weight",
-		"add_modifier":    "Execution quality was bad: add a form or tempo modifier",
-		"maintain":        "Keep the current load: no progression is warranted",
-	},
+	"too_easy":    parseKeyedLines(dmprompt.ProgressionOptionsTooEasy()),
+	"too_hard":    parseKeyedLines(dmprompt.ProgressionOptionsTooHard()),
+	"quality_bad": parseKeyedLines(dmprompt.ProgressionOptionsQualityBad()),
+}
+
+// parseKeyedLines parses "key: value" lines (one per line) into a map,
+// splitting on the first ": ". It reads the option tables the prompt
+// templates render.
+func parseKeyedLines(text string) map[string]string {
+	out := make(map[string]string)
+	for _, line := range strings.Split(text, "\n") {
+		key, value, ok := strings.Cut(line, ": ")
+		if !ok || key == "" {
+			continue
+		}
+		out[key] = value
+	}
+	return out
 }
 
 // exerciseSignal aggregates one exercise's feedback across the recent
@@ -1596,7 +1598,7 @@ func runHistoryNode(
 		}
 	}
 
-	state := prompt.NodeHistoryUser(performed, recentFeedback, recentHR)
+	state := dmprompt.NodeHistoryUser(performed, recentFeedback, recentHR)
 	if len(candidates) == 0 {
 		_, step, err := decide(ctx, state, nil)
 		result.Summary = historySummary(result)
@@ -1605,15 +1607,10 @@ func runHistoryNode(
 
 	questions := make([]dm.Question, 0, len(candidates))
 	for _, c := range candidates {
-		instructions := fmt.Sprintf("In a recent session the user rated the exercise %q as %q.", c.exerciseID, c.signal)
-		if c.performed {
-			instructions += fmt.Sprintf(" It was last performed at %s for %d reps.", formatWeightText(c.weight), c.reps)
-		}
-		instructions += " What is the right progression call for the next session?"
 		questions = append(questions, dm.Question{
 			ID:           "progression:" + c.exerciseID,
 			Kind:         dm.KindChoice,
-			Instructions: instructions,
+			Instructions: dmprompt.ProgressionInstructions(c.exerciseID, c.signal, c.performed, formatWeightText(c.weight), c.reps),
 			Options:      progressionOptions[c.signal],
 		})
 	}
@@ -1721,7 +1718,8 @@ func dropProgressionsWithoutSignal(result *pipeline.HistoryAnalysis) {
 }
 
 // constraintVocabulary is the closed set of movement patterns and
-// accommodations the constraint node can report. Phrases land verbatim in
+// accommodations the constraint node can report, as rendered by the
+// prompt templates ("id | phrase | claim" lines). Phrases land verbatim in
 // ConstraintExtraction: downstream prompts read them, and the
 // deterministic exercise filter matches them against exercise names.
 type constraintItem struct {
@@ -1730,30 +1728,22 @@ type constraintItem struct {
 	claim  string
 }
 
-var contraindicatedVocabulary = []constraintItem{
-	{"overhead-pressing", "overhead pressing", "Pressing weight overhead (shoulder press, overhead press, military press) is contraindicated for this user"},
-	{"overhead-hanging", "overhead hanging", "Hanging from a bar or other overhead traction (dead hang, pull-up bar hangs) is contraindicated for this user"},
-	{"high-impact-jumping", "high-impact jumping", "Jumping, plyometrics and landing impact are contraindicated for this user"},
-	{"deep-spinal-flexion", "deep spinal flexion", "Deep or loaded spinal flexion (crunches, sit-ups, toe touches) is contraindicated for this user"},
-	{"spinal-extension", "spinal extension", "Deep spinal extension (back hyperextension, prone press-ups) is contraindicated for this user"},
-	{"loaded-rotation", "loaded rotation", "Loaded trunk rotation (russian twists, woodchoppers) is contraindicated for this user"},
-	{"deep-knee-flexion", "deep knee flexion", "Deep knee flexion under load (deep squats, deep lunges) is contraindicated for this user"},
-	{"kneeling-pressure", "kneeling pressure", "Kneeling or direct pressure on the knees is contraindicated for this user"},
-	{"wrist-weight-bearing", "wrist weight bearing", "Bearing weight through extended wrists (push-ups, planks, handstands) is contraindicated for this user"},
-	{"running-impact", "running impact", "Running or jogging impact is contraindicated for this user"},
-	{"neck-loading", "neck loading", "Direct loading of the neck is contraindicated for this user"},
-	{"single-leg-balance", "single-leg balance", "Single-leg balance work is contraindicated for this user"},
-}
+var contraindicatedVocabulary = parseConstraintVocabulary(dmprompt.ConstraintContraindicatedVocabulary())
 
-var accommodationVocabulary = []constraintItem{
-	{"reduce-squat-depth", "reduce squat depth", "Squats should be performed with reduced depth for this user"},
-	{"reduce-range-of-motion", "reduce range of motion", "Exercises should be performed with a reduced range of motion for this user"},
-	{"reduce-load", "reduce load", "Training loads should be kept reduced for this user"},
-	{"avoid-end-range", "avoid end-range positions", "End-range joint positions should be avoided for this user"},
-	{"supported-variations", "use supported variations", "Supported or assisted exercise variations should be preferred for this user"},
-	{"keep-spine-neutral", "keep spine neutral", "The spine should be kept in a neutral position under load for this user"},
-	{"low-impact", "prefer low-impact work", "Low-impact exercise variations should be preferred for this user"},
-	{"limit-overhead-range", "limit overhead range", "Overhead movements should use a limited range of motion for this user"},
+var accommodationVocabulary = parseConstraintVocabulary(dmprompt.ConstraintAccommodationVocabulary())
+
+// parseConstraintVocabulary parses the "id | phrase | claim" lines the
+// constraint vocabulary templates render into constraint items.
+func parseConstraintVocabulary(text string) []constraintItem {
+	var items []constraintItem
+	for _, line := range strings.Split(text, "\n") {
+		parts := strings.Split(line, " | ")
+		if len(parts) != 3 {
+			continue
+		}
+		items = append(items, constraintItem{id: parts[0], phrase: parts[1], claim: parts[2]})
+	}
+	return items
 }
 
 // runConstraintsNode executes the constraint extraction node: each
@@ -1772,7 +1762,7 @@ func runConstraintsNode(ctx context.Context, profiles []model.Profile) (pipeline
 		return pipeline.ConstraintExtraction{}, model.NewDMStep(model.DMStep{}), nil
 	}
 
-	state := prompt.NodeConstraintsUser(profiles)
+	state := dmprompt.NodeConstraintsUser(profiles)
 	questions := make([]dm.Question, 0, len(contraindicatedVocabulary)+len(accommodationVocabulary))
 	for _, item := range contraindicatedVocabulary {
 		questions = append(questions, dm.Question{
@@ -1826,14 +1816,9 @@ func constraintSummary(result pipeline.ConstraintExtraction) string {
 }
 
 // recoveryLevels is the rubric of the health node's recovery score,
-// from fully recovered to severely compromised.
-var recoveryLevels = []string{
-	"fully recovered",
-	"slightly fatigued",
-	"fatigued",
-	"significantly fatigued",
-	"severely compromised",
-}
+// from fully recovered to severely compromised, as rendered by
+// dmprompt.HealthRecoveryLevels (one level per line).
+var recoveryLevels = strings.Split(dmprompt.HealthRecoveryLevels(), "\n")
 
 // volume and intensity multipliers per recovery level: the decision
 // model judges the state, the arithmetic stays in code.
@@ -1885,24 +1870,18 @@ func runHealthNode(ctx context.Context, healthSnapshot *model.HealthSnapshot) (p
 		}, model.NewDMStep(model.DMStep{}), nil
 	}
 
-	state := prompt.NodeHealthUser(healthSnapshot)
+	state := dmprompt.NodeHealthUser(healthSnapshot)
 	answers, step, err := decide(ctx, state, []dm.Question{
 		{
-			ID:   "recovery",
-			Kind: dm.KindScore,
-			Instructions: "Rate the user's overall recovery state for today's training. " +
-				"Sleep under 7 hours implies caution, under 6 strong fatigue, under 5 severe fatigue; sleep deviation at or below -15% from baseline also implies fatigue; " +
-				"HRV 7-day average more than 0.5 SD below the 28-day reference implies fatigue affecting both volume and intensity, more than 1 SD is severe — never judge HRV by an absolute ms value; " +
-				"resting heart rate 3-day average +3 to +5 bpm above baseline implies strain; external workouts in the last 48 hours (especially football, running, cycling) add strong leg fatigue, moderate at 48-72 hours, light at 72-96 hours; " +
-				"multiple negative deviations compound; " +
-				"when baselines are not established, only extreme values count; negligible deviations mean fully recovered. " +
-				"Judge only the metrics present in the state: an absent metric was not measured.",
-			Levels: recoveryLevels,
+			ID:           "recovery",
+			Kind:         dm.KindScore,
+			Instructions: dmprompt.HealthRecoveryInstructions(),
+			Levels:       recoveryLevels,
 		},
 		{
 			ID:           "extend_warmup",
 			Kind:         dm.KindNoul,
-			Instructions: "An extended warmup is advisable today (stiffness or significant fatigue).",
+			Instructions: dmprompt.HealthExtendWarmupInstructions(),
 		},
 	})
 	if err != nil {
@@ -1970,8 +1949,9 @@ func runStrategyNode(
 }
 
 // muscleEmphasisLevels is the rubric of the muscle targeting score,
-// from deliberate rest to session emphasis.
-var muscleEmphasisLevels = []string{"rest", "maintenance", "emphasis"}
+// from deliberate rest to session emphasis, as rendered by
+// dmprompt.MuscleEmphasisLevels (one level per line).
+var muscleEmphasisLevels = strings.Split(dmprompt.MuscleEmphasisLevels(), "\n")
 
 // runMuscleTargetingNode executes the muscle targeting node: the
 // decision model scores every trainable muscle's emphasis against the
@@ -2008,11 +1988,10 @@ func runMuscleTargetingNode(
 	questions := make([]dm.Question, 0, len(muscles))
 	for _, muscle := range muscles {
 		questions = append(questions, dm.Question{
-			ID:   "muscle:" + muscle,
-			Kind: dm.KindScore,
-			Instructions: fmt.Sprintf("How much should the muscle %q be trained in this session, given the user's goals and request, the recovery status, the constraints, and the recent training history? "+
-				"Rest means deliberately leaving it out to recover, maintenance means a light touch, emphasis means it is a focus of the session.", muscle),
-			Levels: muscleEmphasisLevels,
+			ID:           "muscle:" + muscle,
+			Kind:         dm.KindScore,
+			Instructions: dmprompt.MuscleTargetingInstructions(muscle),
+			Levels:       muscleEmphasisLevels,
 		})
 	}
 
@@ -2104,40 +2083,8 @@ func muscleTargetingState(
 	history pipeline.HistoryAnalysis,
 	userPrompt string,
 ) string {
-	var b strings.Builder
-	b.WriteString("Trainable muscles with the available equipment (muscle: exercise count):\n")
-	for _, muscle := range muscles {
-		fmt.Fprintf(&b, "%s: %d\n", muscle, coverage[muscle])
-	}
-	if len(userMuscles) > 0 {
-		fmt.Fprintf(&b, "\nUser-requested muscles (explicit session target): %s\n", strings.Join(userMuscles, ", "))
-	}
-	if len(goals) > 0 {
-		b.WriteString("\nGoals:\n")
-		for _, goal := range goals {
-			fmt.Fprintf(&b, "- %s: %s\n", goal.ID, goal.Description)
-		}
-	}
-	if len(constraints.ContraindicatedPatterns) > 0 || len(constraints.Accommodations) > 0 {
-		b.WriteString("\nConstraints:\n")
-		if len(constraints.ContraindicatedPatterns) > 0 {
-			fmt.Fprintf(&b, "- patterns to avoid: %s\n", strings.Join(constraints.ContraindicatedPatterns, "; "))
-		}
-		if len(constraints.Accommodations) > 0 {
-			fmt.Fprintf(&b, "- accommodations: %s\n", strings.Join(constraints.Accommodations, "; "))
-		}
-	}
-	if health.VolumeModifier < 1.0 || health.IntensityModifier < 1.0 {
-		fmt.Fprintf(&b, "\nRecovery status: volume at %.0f%%, intensity at %.0f%%. %s\n",
-			health.VolumeModifier*100, health.IntensityModifier*100, health.Rationale)
-	}
-	if facts := historyFacts(history); facts != "" {
-		fmt.Fprintf(&b, "\nHistory: %s\n", facts)
-	}
-	if userPrompt != "" {
-		fmt.Fprintf(&b, "\nUser request: %s\n", userPrompt)
-	}
-	return b.String()
+	return dmprompt.MuscleTargetingState(userMuscles, goals, muscles, coverage,
+		constraints, health, historyFacts(history), userPrompt)
 }
 
 // targetingRationale renders the targeting outcome as the internal
