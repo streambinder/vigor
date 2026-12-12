@@ -28,7 +28,7 @@ void main() {
   test("serveCachedReadiness serves today's cached hint without a backend call", () async {
     final locator = await _locatorWithPrefs({
       'readiness_date': ServiceLocator.readinessDayKey(),
-      'readiness_json': jsonEncode({'score': 80, 'level': 'green', 'summary': 'ready to go'}),
+      'readiness_json': jsonEncode({'score': 80}),
     });
 
     locator.serveCachedReadiness();
@@ -36,7 +36,6 @@ void main() {
     final hint = locator.readinessNotifier.value;
     expect(hint, isNotNull);
     expect(hint!['score'], 80);
-    expect(hint['level'], 'green');
     locator.dispose();
   });
 
@@ -79,7 +78,7 @@ void main() {
     final fake = _FakeTrainingService();
     final locator = await _fakeLocatorWithPrefs({
       'readiness_date': ServiceLocator.readinessDayKey(),
-      'readiness_json': jsonEncode({'score': 80, 'level': 'green', 'summary': 'ready to go'}),
+      'readiness_json': jsonEncode({'score': 80}),
     }, fake);
 
     final ready = await locator.refreshReadiness();
@@ -114,7 +113,7 @@ class _FakeTrainingService extends TrainingService {
   @override
   Future<ApiResponse<Map<String, dynamic>?>> getReadinessToday({bool force = false}) async {
     readinessCalls++;
-    return ApiResponse.success({'score': 55, 'level': 'yellow', 'summary': 'take it steady'}, 200);
+    return ApiResponse.success({'score': 55}, 200);
   }
 }
 

@@ -1,0 +1,46 @@
+{% package prompt %}
+
+{% import "github.com/streambinder/vigor/model" %}
+
+{% func NodeConstraintsUser(profiles []model.Profile) -%}
+{% for i, profile := range profiles %}
+{% if len(profiles) > 1 %}Participant {%d i+1 %}:
+{% endif %}Age:{%d profile.Age() %} Gender:{%s profile.Gender %}
+{% if len(profile.Injuries()) > 0 %}Injuries: {% for j, injury := range profile.Injuries() %}{%s injury.Description %} ({%d injury.Year %}){% if j < len(profile.Injuries())-1 %}, {% endif %}{% endfor %}
+{% endif %}{% if len(profile.Limitations()) > 0 %}Limitations: {% for j, limitation := range profile.Limitations() %}{%s limitation %}{% if j < len(profile.Limitations())-1 %}, {% endif %}{% endfor %}
+{% endif %}{% if len(profile.Conditions()) > 0 %}Conditions: {% for j, condition := range profile.Conditions() %}{%s condition %}{% if j < len(profile.Conditions())-1 %}, {% endif %}{% endfor %}
+{% endif %}
+{% endfor %}
+{% if len(profiles) > 1 %}Use the most restrictive constraints across all participants.{% endif %}
+{% endfunc %}
+
+{# Constraint vocabulary: the closed set of movement patterns and
+   accommodations the constraint node can report, as "id | phrase |
+   claim" lines. Phrases land verbatim in ConstraintExtraction:
+   downstream prompts read them, and the deterministic exercise
+   filter matches them against exercise names. Claims are the Jev
+   instructions, asked with a trailing period. #}
+
+{% func ConstraintContraindicatedVocabulary() -%}
+overhead-pressing | overhead pressing | Pressing weight overhead (shoulder press, overhead press, military press) is contraindicated for this user
+overhead-hanging | overhead hanging | Hanging from a bar or other overhead traction (dead hang, pull-up bar hangs) is contraindicated for this user
+high-impact-jumping | high-impact jumping | Jumping, plyometrics and landing impact are contraindicated for this user
+deep-spinal-flexion | deep spinal flexion | Deep or loaded spinal flexion (crunches, sit-ups, toe touches) is contraindicated for this user
+spinal-extension | spinal extension | Deep spinal extension (back hyperextension, prone press-ups) is contraindicated for this user
+loaded-rotation | loaded rotation | Loaded trunk rotation (russian twists, woodchoppers) is contraindicated for this user
+deep-knee-flexion | deep knee flexion | Deep knee flexion under load (deep squats, deep lunges) is contraindicated for this user
+kneeling-pressure | kneeling pressure | Kneeling or direct pressure on the knees is contraindicated for this user
+wrist-weight-bearing | wrist weight bearing | Bearing weight through extended wrists (push-ups, planks, handstands) is contraindicated for this user
+running-impact | running impact | Running or jogging impact is contraindicated for this user
+neck-loading | neck loading | Direct loading of the neck is contraindicated for this user
+single-leg-balance | single-leg balance | Single-leg balance work is contraindicated for this user{% endfunc %}
+
+{% func ConstraintAccommodationVocabulary() -%}
+reduce-squat-depth | reduce squat depth | Squats should be performed with reduced depth for this user
+reduce-range-of-motion | reduce range of motion | Exercises should be performed with a reduced range of motion for this user
+reduce-load | reduce load | Training loads should be kept reduced for this user
+avoid-end-range | avoid end-range positions | End-range joint positions should be avoided for this user
+supported-variations | use supported variations | Supported or assisted exercise variations should be preferred for this user
+keep-spine-neutral | keep spine neutral | The spine should be kept in a neutral position under load for this user
+low-impact | prefer low-impact work | Low-impact exercise variations should be preferred for this user
+limit-overhead-range | limit overhead range | Overhead movements should use a limited range of motion for this user{% endfunc %}

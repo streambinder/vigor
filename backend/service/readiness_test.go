@@ -81,9 +81,9 @@ func stubReadinessProbe(t *testing.T, resp *model.ReadinessResponse, err error) 
 	t.Helper()
 	calls := &atomic.Int32{}
 	prev := genReadiness
-	genReadiness = func(_ *model.HealthSnapshot, _ []model.Training, _ string) (*model.ReadinessResponse, model.LLMStep, error) {
+	genReadiness = func(_ *model.HealthSnapshot, _ []model.Training) (*model.ReadinessResponse, model.ModelStep, error) {
 		calls.Add(1)
-		return resp, model.LLMStep{}, err
+		return resp, model.ModelStep{}, err
 	}
 	t.Cleanup(func() { genReadiness = prev })
 	return calls
@@ -109,7 +109,7 @@ func insertHealthMetric(t *testing.T, userID uuid.UUID, date time.Time) {
 
 func TestGetReadinessToday_NoHealthData(t *testing.T) {
 	setupReadinessDB(t)
-	calls := stubReadinessProbe(t, &model.ReadinessResponse{Score: 80, Level: "green"}, nil)
+	calls := stubReadinessProbe(t, &model.ReadinessResponse{Score: 80}, nil)
 
 	resp, err := GetReadinessToday(uuid.New(), time.UTC, false)
 	if err != nil {
@@ -127,7 +127,7 @@ func TestGetReadinessToday_StaleHealthData(t *testing.T) {
 	setupReadinessDB(t)
 	userID := uuid.New()
 	insertHealthMetric(t, userID, time.Now().UTC().AddDate(0, 0, -10))
-	calls := stubReadinessProbe(t, &model.ReadinessResponse{Score: 80, Level: "green"}, nil)
+	calls := stubReadinessProbe(t, &model.ReadinessResponse{Score: 80}, nil)
 
 	resp, err := GetReadinessToday(userID, time.UTC, false)
 	if err != nil {
@@ -147,7 +147,7 @@ func TestGetReadinessToday_SleepNotSyncedToday(t *testing.T) {
 	// yesterday's row: wearable has data, but this morning's sync has not
 	// landed yet — the hint must stay hidden (nil) without probing the LLM
 	insertHealthMetric(t, userID, time.Now().UTC().AddDate(0, 0, -1))
-	calls := stubReadinessProbe(t, &model.ReadinessResponse{Score: 80, Level: "green"}, nil)
+	calls := stubReadinessProbe(t, &model.ReadinessResponse{Score: 80}, nil)
 
 	resp, err := GetReadinessToday(userID, time.UTC, false)
 	if err != nil {
@@ -180,7 +180,7 @@ func TestGetReadinessToday_TodayRowWithoutSleep(t *testing.T) {
 	).Error; err != nil {
 		t.Fatalf("insert recovery metric: %v", err)
 	}
-	calls := stubReadinessProbe(t, &model.ReadinessResponse{Score: 80, Level: "green"}, nil)
+	calls := stubReadinessProbe(t, &model.ReadinessResponse{Score: 80}, nil)
 
 	resp, err := GetReadinessToday(userID, time.UTC, false)
 	if err != nil {
@@ -206,7 +206,7 @@ func TestGetReadinessToday_WestOfUTC(t *testing.T) {
 		t.Fatalf("load location: %v", err)
 	}
 	insertHealthMetric(t, userID, time.Now().In(loc))
-	calls := stubReadinessProbe(t, &model.ReadinessResponse{Score: 80, Level: "green"}, nil)
+	calls := stubReadinessProbe(t, &model.ReadinessResponse{Score: 80}, nil)
 
 	resp, err := GetReadinessToday(userID, loc, false)
 	if err != nil {
@@ -224,7 +224,7 @@ func TestGetReadinessToday_CacheHitAndForce(t *testing.T) {
 	setupReadinessDB(t)
 	userID := uuid.New()
 	insertHealthMetric(t, userID, time.Now().UTC())
-	calls := stubReadinessProbe(t, &model.ReadinessResponse{Score: 80, Level: "green", Summary: "go"}, nil)
+	calls := stubReadinessProbe(t, &model.ReadinessResponse{Score: 80}, nil)
 
 	first, err := GetReadinessToday(userID, time.UTC, false)
 	if err != nil {
@@ -277,7 +277,7 @@ func TestGetReadinessToday_StoredSurvivesRestarts(t *testing.T) {
 	setupReadinessDB(t)
 	userID := uuid.New()
 	insertHealthMetric(t, userID, time.Now().UTC())
-	calls := stubReadinessProbe(t, &model.ReadinessResponse{Score: 72, Level: "yellow", Summary: "steady"}, nil)
+	calls := stubReadinessProbe(t, &model.ReadinessResponse{Score: 72}, nil)
 
 	first, err := GetReadinessToday(userID, time.UTC, false)
 	if err != nil {
@@ -293,7 +293,7 @@ func TestGetReadinessToday_StoredSurvivesRestarts(t *testing.T) {
 	if err != nil {
 		t.Fatalf("post-restart call: %v", err)
 	}
-	if second == nil || second.Score != 72 || second.Summary != "steady" {
+	if second == nil || second.Score != 72 {
 		t.Fatalf("unexpected stored response: %+v", second)
 	}
 	if calls.Load() != 1 {
@@ -309,10 +309,10 @@ func TestGetReadinessToday_DayRolloverReprobes(t *testing.T) {
 	// seed yesterday's snapshot directly: it must not serve today
 	yesterday := time.Now().UTC().AddDate(0, 0, -1)
 	if err := database.DailySave(database.TableReadiness, userID, yesterday, time.UTC,
-		&model.ReadinessResponse{Score: 10, Level: "red"}); err != nil {
+		&model.ReadinessResponse{Score: 10}); err != nil {
 		t.Fatalf("seed yesterday snapshot: %v", err)
 	}
-	calls := stubReadinessProbe(t, &model.ReadinessResponse{Score: 80, Level: "green"}, nil)
+	calls := stubReadinessProbe(t, &model.ReadinessResponse{Score: 80}, nil)
 
 	resp, err := GetReadinessToday(userID, time.UTC, false)
 	if err != nil {
@@ -355,9 +355,9 @@ func TestGetReadinessToday_OnlyCompletedTrainingsReachProbe(t *testing.T) {
 
 	var seen []model.Training
 	prev := genReadiness
-	genReadiness = func(_ *model.HealthSnapshot, trainings []model.Training, _ string) (*model.ReadinessResponse, model.LLMStep, error) {
+	genReadiness = func(_ *model.HealthSnapshot, trainings []model.Training) (*model.ReadinessResponse, model.ModelStep, error) {
 		seen = trainings
-		return &model.ReadinessResponse{Score: 80, Level: "green"}, model.LLMStep{}, nil
+		return &model.ReadinessResponse{Score: 80}, model.ModelStep{}, nil
 	}
 	t.Cleanup(func() { genReadiness = prev })
 
@@ -373,14 +373,14 @@ func TestGetReadinessToday_ForceOverwritesStored(t *testing.T) {
 	setupReadinessDB(t)
 	userID := uuid.New()
 	insertHealthMetric(t, userID, time.Now().UTC())
-	callsFirst := stubReadinessProbe(t, &model.ReadinessResponse{Score: 80, Level: "green"}, nil)
+	callsFirst := stubReadinessProbe(t, &model.ReadinessResponse{Score: 80}, nil)
 
 	if _, err := GetReadinessToday(userID, time.UTC, false); err != nil {
 		t.Fatalf("first call: %v", err)
 	}
 
 	// forced recompute overwrites the stored snapshot for the day
-	callsSecond := stubReadinessProbe(t, &model.ReadinessResponse{Score: 42, Level: "yellow"}, nil)
+	callsSecond := stubReadinessProbe(t, &model.ReadinessResponse{Score: 42}, nil)
 	if _, err := GetReadinessToday(userID, time.UTC, true); err != nil {
 		t.Fatalf("forced call: %v", err)
 	}
@@ -402,7 +402,7 @@ func TestGetReadinessToday_ResponseCarriesProbeMetrics(t *testing.T) {
 	setupReadinessDB(t)
 	userID := uuid.New()
 	insertHealthMetric(t, userID, time.Now().UTC())
-	stubReadinessProbe(t, &model.ReadinessResponse{Score: 80, Level: "green", Summary: "go"}, nil)
+	stubReadinessProbe(t, &model.ReadinessResponse{Score: 80}, nil)
 
 	resp, err := GetReadinessToday(userID, time.UTC, false)
 	if err != nil {

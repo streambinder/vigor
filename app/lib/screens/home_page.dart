@@ -22,6 +22,7 @@ import '../widgets/animated_number_text.dart';
 import '../widgets/progress/progress.dart';
 import '../models/progress.dart';
 import '../models/readiness_metrics.dart';
+import '../models/readiness_summary.dart';
 import '../services/progress_service.dart';
 import '../services/service_locator.dart';
 import '../services/readiness_retry.dart';
@@ -628,11 +629,13 @@ class _HomePageState extends State<HomePage> with AppEventSubscriber<HomePage>, 
           return ValueListenableBuilder<Map<String, dynamic>?>(
             valueListenable: context.read<ServiceLocator>().readinessNotifier,
             builder: (context, readiness, _) {
-              final level = readiness?['level'] as String? ?? 'red';
               final score = (readiness?['score'] as num?)?.toInt() ?? 0;
-              final summary = readiness?['summary'] as String? ?? '';
               final metricsJson = readiness?['metrics'] as Map<String, dynamic>?;
               final metrics = metricsJson != null ? ReadinessMetrics.fromJson(metricsJson) : null;
+              // the backend returns the score and the metric states as
+              // data; the level and the summary are built here (A-006)
+              final level = readinessLevelForScore(score);
+              final summary = readinessSummary(l10n, score, metrics);
               // before readiness lands the effect runs in grey instead of hiding
               final glowColor =
                   readiness == null ? VigorColors.stone : _readinessStyle(l10n, level).$1;

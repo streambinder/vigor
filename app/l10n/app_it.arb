@@ -557,6 +557,40 @@
   "readinessLoadExternal": "Attività esterne",
   "readinessLast3Days": "Ultimi 3 giorni",
   "readinessLast7Days": "Ultimi 7 giorni",
+  "readinessSummaryGreen": "Sei pronto per allenarti oggi: il recupero è solido.",
+  "readinessSummaryGreenDriver": "Sei pronto per allenarti oggi, anche se {driver}.",
+  "@readinessSummaryGreenDriver": {
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "readinessSummaryYellow": "Oggi allenati con calma: il recupero non è completo.",
+  "readinessSummaryYellowDriver": "Oggi allenati con calma: {driver}.",
+  "@readinessSummaryYellowDriver": {
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "readinessSummaryRed": "Oggi meglio riposare: il recupero non è sufficiente.",
+  "readinessSummaryRedDriver": "Oggi meglio riposare: {driver}.",
+  "@readinessSummaryRedDriver": {
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "readinessDriverSleepMild": "il sonno è stato un po' corto",
+  "readinessDriverSleepStrong": "hai dormito poco",
+  "readinessDriverHrvMild": "la variabilità cardiaca è un po' bassa",
+  "readinessDriverHrvStrong": "la variabilità cardiaca è bassa",
+  "readinessDriverRhrMild": "la frequenza cardiaca a riposo è un po' alta",
+  "readinessDriverRhrStrong": "la frequenza cardiaca a riposo è alta",
+  "readinessDriverLoad": "il carico degli ultimi giorni è stato impegnativo",
   "healthOnboardingTitle": "Connetti il tuo wearable",
   "healthPermissionsDenied": "I permessi non sono stati concessi",
   "healthPermissionsDescription": "Vigor legge i tuoi dati salute per personalizzare gli allenamenti. Migliori dati su sonno, recupero e attività significano raccomandazioni più intelligenti.",

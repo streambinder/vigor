@@ -861,6 +861,40 @@
   "readinessLoadExternal": "External activities",
   "readinessLast3Days": "Last 3 days",
   "readinessLast7Days": "Last 7 days",
+  "readinessSummaryGreen": "You're ready to train today — recovery looks solid.",
+  "readinessSummaryGreenDriver": "You're ready to train today, even though {driver}.",
+  "@readinessSummaryGreenDriver": {
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "readinessSummaryYellow": "Take it easy today: recovery is not complete.",
+  "readinessSummaryYellowDriver": "Take it easy today: {driver}.",
+  "@readinessSummaryYellowDriver": {
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "readinessSummaryRed": "Better to rest today: recovery is not enough.",
+  "readinessSummaryRedDriver": "Better to rest today: {driver}.",
+  "@readinessSummaryRedDriver": {
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "readinessDriverSleepMild": "sleep was a little short",
+  "readinessDriverSleepStrong": "you slept poorly",
+  "readinessDriverHrvMild": "heart rate variability is a little low",
+  "readinessDriverHrvStrong": "heart rate variability is low",
+  "readinessDriverRhrMild": "resting heart rate is a little high",
+  "readinessDriverRhrStrong": "resting heart rate is high",
+  "readinessDriverLoad": "the load of the last few days was demanding",
   "healthInstallHcTitle": "Health Connect Required",
   "healthInstallHcDescription": "Health Connect is needed to sync your wearable data. Install it from the Play Store to continue.",
   "healthInstallHc": "Install Health Connect",

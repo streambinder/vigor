@@ -115,13 +115,7 @@ func GetReadinessToday(userID uuid.UUID, loc *time.Location, force bool) (*model
 		return nil, fmt.Errorf("readiness trainings: %w", err)
 	}
 
-	language := "english"
-	var profile model.Profile
-	if err := database.DB.Select("language").Where("user_id = ?", userID).First(&profile).Error; err == nil && profile.Language != "" {
-		language = profile.Language
-	}
-
-	resp, _, err := genReadiness(snapshot, trainings, language)
+	resp, _, err := genReadiness(snapshot, trainings)
 	if err != nil {
 		// failed probes are not stored: the next homepage open retries once
 		log.Warn().Err(err).Str("user", userID.String()).Msg("readiness probe failed")

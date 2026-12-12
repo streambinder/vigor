@@ -22,3 +22,31 @@
 {% endfor %}
 {% endif %}
 {% endfunc %}
+
+{# Progression question: one choice per exercise the user rated in a
+   recent session. The performed-load clause is present only when the
+   exercise was actually performed. #}
+
+{% func ProgressionInstructions(exerciseID string, signal string, performed bool, weight string, reps int) -%}
+In a recent session the user rated the exercise {%q= exerciseID %} as {%q= signal %}.{% if performed %} It was last performed at {%s= weight %} for {%d reps %} reps.{% endif %} What is the right progression call for the next session?{% endfunc %}
+
+{# Progression options: the calls the history node may pick for each
+   documented feedback signal, as "action: description" lines. #}
+
+{% func ProgressionOptionsTooEasy() -%}
+increase_weight: The load was too easy: increase the weight
+increase_reps: The load was too easy: increase the repetitions at the same weight
+add_modifier: The load was too easy: keep load and reps, add a difficulty modifier
+maintain: Keep the current load: no progression is warranted{% endfunc %}
+
+{% func ProgressionOptionsTooHard() -%}
+decrease_weight: The load was too hard: decrease the weight
+decrease_reps: The load was too hard: decrease the repetitions at the same weight
+replace: The exercise itself is the problem: replace it
+maintain: Keep the current load: no progression is warranted{% endfunc %}
+
+{% func ProgressionOptionsQualityBad() -%}
+decrease_weight: Execution quality was bad: decrease the weight to restore form
+decrease_reps: Execution quality was bad: decrease the repetitions at the same weight
+add_modifier: Execution quality was bad: add a form or tempo modifier
+maintain: Keep the current load: no progression is warranted{% endfunc %}

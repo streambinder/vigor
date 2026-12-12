@@ -1,0 +1,49 @@
+{% package prompt %}
+
+
+{% func NodeDeriveParamsUser(freeText string, articles []string) -%}
+REQUEST: {%s freeText %}
+{% for i, article := range articles %}
+[ARTICLE {%d i+1 %}]
+{%s article %}
+{% endfor %}
+{% endfunc %}
+
+{# Derive question instructions: the Jev battery that deduces the
+   tuning parameters from the raw request. Options built from data
+   (methodology descriptions, article titles) stay in code; only the
+   fixed instruction text and the auto/mixed fallback options live
+   here. #}
+
+{% func DeriveMethodologyInstructions() -%}
+Which training methodology does the request best fit?{% endfunc %}
+
+{% func DeriveMethodologyAutoOption() -%}
+No specific methodology: the request does not point at one in particular{% endfunc %}
+
+{% func DeriveTypeInstructions() -%}
+Which training type does the request best fit? The type is the exercise modality: the resistance source the session trains with.{% endfunc %}
+
+{% func DeriveTypeMixedOption() -%}
+No specific training type: the request does not point at one in particular{% endfunc %}
+
+{% func DeriveProgramInstructions() -%}
+The linked text contains more than one distinct training program. Which single program should this session follow and reproduce exactly?{% endfunc %}
+
+{% func DeriveGoalInstructions(goalID string, description string) -%}
+The request pursues the goal {%q= goalID %} ({%s description %}).{% endfunc %}
+
+{% func DeriveMuscleInstructions(muscle string) -%}
+The session should emphasize the muscle {%q= muscle %}.{% endfunc %}
+
+{% func DeriveEquipmentInstructions(equipment string) -%}
+The program calls for the equipment {%q= equipment %}.{% endfunc %}
+
+{% func DeriveFlagInstructions(label string) -%}
+The request calls for {%s= label %} exercises.{% endfunc %}
+
+{% func DeriveSkipWarmupCooldownInstructions() -%}
+The request clearly implies a work-only session, with no warmup or cooldown.{% endfunc %}
+
+{% func DeriveExplicitProgramInstructions() -%}
+The request (or a linked article) fully specifies the session: concrete movements with their sets, reps or durations scheme.{% endfunc %}

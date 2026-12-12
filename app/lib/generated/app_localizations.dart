@@ -3354,6 +3354,84 @@ abstract class AppLocalizations {
   /// **'Last 7 days'**
   String get readinessLast7Days;
 
+  /// No description provided for @readinessSummaryGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re ready to train today — recovery looks solid.'**
+  String get readinessSummaryGreen;
+
+  /// No description provided for @readinessSummaryGreenDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re ready to train today, even though {driver}.'**
+  String readinessSummaryGreenDriver(String driver);
+
+  /// No description provided for @readinessSummaryYellow.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it easy today: recovery is not complete.'**
+  String get readinessSummaryYellow;
+
+  /// No description provided for @readinessSummaryYellowDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it easy today: {driver}.'**
+  String readinessSummaryYellowDriver(String driver);
+
+  /// No description provided for @readinessSummaryRed.
+  ///
+  /// In en, this message translates to:
+  /// **'Better to rest today: recovery is not enough.'**
+  String get readinessSummaryRed;
+
+  /// No description provided for @readinessSummaryRedDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Better to rest today: {driver}.'**
+  String readinessSummaryRedDriver(String driver);
+
+  /// No description provided for @readinessDriverSleepMild.
+  ///
+  /// In en, this message translates to:
+  /// **'sleep was a little short'**
+  String get readinessDriverSleepMild;
+
+  /// No description provided for @readinessDriverSleepStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'you slept poorly'**
+  String get readinessDriverSleepStrong;
+
+  /// No description provided for @readinessDriverHrvMild.
+  ///
+  /// In en, this message translates to:
+  /// **'heart rate variability is a little low'**
+  String get readinessDriverHrvMild;
+
+  /// No description provided for @readinessDriverHrvStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'heart rate variability is low'**
+  String get readinessDriverHrvStrong;
+
+  /// No description provided for @readinessDriverRhrMild.
+  ///
+  /// In en, this message translates to:
+  /// **'resting heart rate is a little high'**
+  String get readinessDriverRhrMild;
+
+  /// No description provided for @readinessDriverRhrStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'resting heart rate is high'**
+  String get readinessDriverRhrStrong;
+
+  /// No description provided for @readinessDriverLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'the load of the last few days was demanding'**
+  String get readinessDriverLoad;
+
   /// No description provided for @healthInstallHcTitle.
   ///
   /// In en, this message translates to:

@@ -1765,6 +1765,58 @@ class AppLocalizationsIt extends AppLocalizations {
   String get readinessLast7Days => 'Ultimi 7 giorni';
 
   @override
+  String get readinessSummaryGreen =>
+      'Sei pronto per allenarti oggi: il recupero è solido.';
+
+  @override
+  String readinessSummaryGreenDriver(String driver) {
+    return 'Sei pronto per allenarti oggi, anche se $driver.';
+  }
+
+  @override
+  String get readinessSummaryYellow =>
+      'Oggi allenati con calma: il recupero non è completo.';
+
+  @override
+  String readinessSummaryYellowDriver(String driver) {
+    return 'Oggi allenati con calma: $driver.';
+  }
+
+  @override
+  String get readinessSummaryRed =>
+      'Oggi meglio riposare: il recupero non è sufficiente.';
+
+  @override
+  String readinessSummaryRedDriver(String driver) {
+    return 'Oggi meglio riposare: $driver.';
+  }
+
+  @override
+  String get readinessDriverSleepMild => 'il sonno è stato un po\' corto';
+
+  @override
+  String get readinessDriverSleepStrong => 'hai dormito poco';
+
+  @override
+  String get readinessDriverHrvMild =>
+      'la variabilità cardiaca è un po\' bassa';
+
+  @override
+  String get readinessDriverHrvStrong => 'la variabilità cardiaca è bassa';
+
+  @override
+  String get readinessDriverRhrMild =>
+      'la frequenza cardiaca a riposo è un po\' alta';
+
+  @override
+  String get readinessDriverRhrStrong =>
+      'la frequenza cardiaca a riposo è alta';
+
+  @override
+  String get readinessDriverLoad =>
+      'il carico degli ultimi giorni è stato impegnativo';
+
+  @override
   String get healthInstallHcTitle => 'Health Connect richiesto';
 
   @override
