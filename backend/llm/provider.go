@@ -100,7 +100,8 @@ type TrainingGenerationRequest struct {
 	AllGoals       []model.Goal // full goal catalog, to resolve derived goal IDs
 	ValidMuscles   []string     // muscle IDs the derivation may output
 	ValidEquipment []string     // equipment IDs the derivation may output
-	// Type is the requested training Type; empty means mixed.
+	// Type is the requested training Type; empty means no Type
+	// is set and the pick-type step chooses one.
 	Type string
 	// Flags are the requested transversal traits.
 	Flags []string

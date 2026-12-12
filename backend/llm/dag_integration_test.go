@@ -422,9 +422,9 @@ func hasFlag(ex model.Exercise, flag string) bool {
 }
 
 // filterTypePool applies the production retrieval filter to the typed
-// pool: keep only exercises of the requested Type (empty or mixed
-// means no type constraint) carrying every requested flag. The DAG
-// in production only ever sees this filtered pool, so the Type
+// pool: keep only exercises of the requested Type (empty means no
+// type constraint) carrying every requested flag. The DAG in
+// production only ever sees this filtered pool, so the Type
 // trajectories hand it the same pool instead of the full one: the
 // SQL filter is the enforcement, and it is covered by the rag and
 // service unit tests. What these trajectories prove is that the
@@ -435,7 +435,7 @@ func hasFlag(ex model.Exercise, flag string) bool {
 func filterTypePool(pool []model.Exercise, typ string, flags []string) []model.Exercise {
 	filtered := make([]model.Exercise, 0, len(pool))
 	for _, ex := range pool {
-		if typ != "" && typ != "mixed" && ex.Type != typ {
+		if typ != "" && ex.Type != typ {
 			continue
 		}
 		matched := true
@@ -1148,7 +1148,7 @@ func TestGenTrainingDAGTrajectories(t *testing.T) {
 	typeTrajectory("training type special limits the work pool to partner-assisted work",
 		"special", []string{"core", "arms", "legs"}, 30)
 
-	t.Run("default mixed type imposes no type constraint", func(t *testing.T) {
+	t.Run("default auto type picks a single type for the session", func(t *testing.T) {
 		req := baseRequest()
 		req.WorkExercises = integrationTypePool(t)
 		req.Methodology = &strength
@@ -1158,17 +1158,16 @@ func TestGenTrainingDAGTrajectories(t *testing.T) {
 
 		training, _ := run(t, req)
 
-		// unconstrained means the session may mix types, as the
-		// pre-Type baseline did: bodyweight and free weights in one
-		// session. A single-type result would mean the default path
-		// silently constrains the pool.
+		// auto means the pick-type step chooses one Type and the
+		// work pool holds exercises of that Type only: the session
+		// never mixes modalities.
 		byID := poolByID(req.WorkExercises)
 		types := map[string]bool{}
 		for id := range workExerciseIDs(training) {
 			types[byID[id].Type] = true
 		}
-		if len(types) < 2 {
-			t.Errorf("unconstrained training uses a single training type %v, want the default to mix types", types)
+		if len(types) != 1 {
+			t.Errorf("auto training uses types %v, want exactly one training type", types)
 		}
 	})
 

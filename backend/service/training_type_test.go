@@ -14,15 +14,14 @@ import (
 )
 
 // seedTypeVocabulary migrates the Type and Flag vocabularies into the
-// knowledge DB and seeds every Type (mixed as request-only) and three
-// flags.
+// knowledge DB and seeds every Type and three flags.
 func seedTypeVocabulary(t *testing.T, knowledge *gorm.DB) {
 	t.Helper()
 	if err := knowledge.AutoMigrate(&model.ExerciseType{}, &model.ExerciseFlag{}); err != nil {
 		t.Fatalf("migrate vocab: %v", err)
 	}
 	for _, typ := range []model.ExerciseType{
-		{ID: "free_weights"}, {ID: "machines_cables"}, {ID: "bodyweight"}, {ID: "bands"}, {ID: "special"}, {ID: "mixed", RequestOnly: true},
+		{ID: "free_weights"}, {ID: "machines_cables"}, {ID: "bodyweight"}, {ID: "bands"}, {ID: "special"},
 	} {
 		if err := knowledge.Create(&typ).Error; err != nil {
 			t.Fatalf("seed type %s: %v", typ.ID, err)
@@ -54,7 +53,7 @@ func seedTypedExercises(t *testing.T, knowledge *gorm.DB) {
 
 // TestValidateExerciseTypeAndFlags exercises the request validation
 // against a seeded vocabulary: known values pass, unknown ones fail,
-// and the request-only mixed Type never reaches the catalog check.
+// and the removed mixed Type fails like any unknown value.
 func TestValidateExerciseTypeAndFlags(t *testing.T) {
 	knowledge := setupCoverageKnowledge(t)
 	seedTypeVocabulary(t, knowledge)
@@ -67,10 +66,13 @@ func TestValidateExerciseTypeAndFlags(t *testing.T) {
 		}
 	})
 
-	for _, typ := range []string{"", "mixed", "free_weights", "machines_cables", "bodyweight", "bands", "special"} {
+	for _, typ := range []string{"", "free_weights", "machines_cables", "bodyweight", "bands", "special"} {
 		if err := validateExerciseType(typ); err != nil {
 			t.Errorf("validateExerciseType(%q) = %v, want nil", typ, err)
 		}
+	}
+	if err := validateExerciseType("mixed"); !errors.Is(err, ErrInvalidExerciseType) {
+		t.Errorf("validateExerciseType(mixed) = %v, want ErrInvalidExerciseType", err)
 	}
 	if err := validateExerciseType("nope"); !errors.Is(err, ErrInvalidExerciseType) {
 		t.Errorf("validateExerciseType(nope) = %v, want ErrInvalidExerciseType", err)
@@ -178,18 +180,37 @@ func TestGenerateTrainingTypeUnavailableWithMethodology(t *testing.T) {
 	}
 }
 
-// TestGenerateTrainingDerivedTypeFillsGap runs a prompted generation
+// TestGenerateTrainingDerivedTypeAuto runs a prompted generation
 // with no explicit Type: the derivation answers the Type question
-// (the decision stub picks the first option, bands), the gap-fill
-// adopts it, and the same availability check rejects it.
-func TestGenerateTrainingDerivedTypeFillsGap(t *testing.T) {
-	userID := setupTypeGeneration(t)
-	_, err := GenerateTraining(context.Background(), userID, 30, nil, "", "a bands-only strength session", nil, false, "", nil, nil, "", nil, []byte("req"), time.UTC, nil)
-	var unavailable *TypeUnavailableError
-	if !errors.As(err, &unavailable) {
-		t.Fatalf("GenerateTraining(prompt) = %v, want TypeUnavailableError", err)
+// with the auto option (the decision stub picks the first option,
+// auto), so no Type is derived, the availability check does not
+// fire, and the pick-type step chooses one Type from the pool
+// instead. The generation succeeds and the trajectory carries a
+// PICK_TYPE step. The fake knowledge DB serves the pool (the
+// sqlite fixture cannot run a prompted generation: the fact
+// search is Postgres-only SQL).
+func TestGenerateTrainingDerivedTypeAuto(t *testing.T) {
+	db := setupCoverageDB(t)
+	// an empty muscle catalog reads as fully calibrated, so the
+	// prompted request passes the calibration gate (proficiency
+	// rows cannot seed it: sqlite cannot scan MAX(created_at)
+	// back into time.Time, see TestProficiencyCoverage)
+	useFakeKnowledgeMode(t, true)
+	userID := seedCoverageUser(t, db, "derive-auto@example.com", "")
+	training, err := GenerateTraining(context.Background(), userID, 30, nil, "", "a bands-only strength session", nil, false, "", nil, []string{"quads"}, "", nil, []byte("req"), time.UTC, nil)
+	if err != nil {
+		t.Fatalf("GenerateTraining(prompt) = %v, want success through the pick-type step", err)
 	}
-	if unavailable.Requested != "bands" {
-		t.Errorf("Requested = %q, want the derived bands type", unavailable.Requested)
+	if training.Trajectory == nil || len(training.Trajectory.Steps) == 0 {
+		t.Fatal("trajectory with steps must be persisted")
+	}
+	found := false
+	for _, step := range training.Trajectory.Steps {
+		if step.Step == "PICK_TYPE" {
+			found = true
+		}
+	}
+	if !found {
+		t.Errorf("trajectory steps = %v, want a PICK_TYPE step", training.Trajectory.Steps)
 	}
 }

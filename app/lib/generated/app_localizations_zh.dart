@@ -389,7 +389,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get trainingTypeOptional => '训练类型（可选）';
 
   @override
-  String get trainingTypeMixed => '混合';
+  String get trainingTypeAuto => '自动';
 
   @override
   String get trainingTypeFreeWeights => '自由重量';
@@ -827,6 +827,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get generationStepCheckConstraints => '正在检查限制条件...';
+
+  @override
+  String get generationStepPickType => '正在选择训练类型...';
 
   @override
   String get generationStepPickStrategy => '正在选择策略...';

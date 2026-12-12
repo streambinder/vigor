@@ -105,7 +105,7 @@ class TrainingService {
     if (methodology != null && methodology.isNotEmpty) body['methodology'] = methodology;
     if (goals != null && goals.isNotEmpty) body['goals'] = goals;
     if (muscles != null && muscles.isNotEmpty) body['muscles'] = muscles;
-    if (type != null && type.isNotEmpty && type != 'mixed') body['type'] = type;
+    if (type != null && type.isNotEmpty) body['type'] = type;
     AppLogger.debug('[TrainingService] Generating training: ${body.keys.join(', ')}');
 
     const maxRetries = 2;

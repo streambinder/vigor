@@ -189,7 +189,7 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
   }
 
   Future<void> _loadAvailableTypes() async {
-    // flush the list and reset the Type to mixed before the fresh
+    // flush the list and reset the Type to auto before the fresh
     // lookup: no stale availability stays visible while the
     // equipment context changes
     setState(() {
@@ -374,6 +374,7 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
       'ANALYZE_RECOVERY' => l10n.generationStepAnalyzeRecovery,
       'REVIEW_HISTORY' => l10n.generationStepReviewHistory,
       'CHECK_CONSTRAINTS' => l10n.generationStepCheckConstraints,
+      'PICK_TYPE' => l10n.generationStepPickType,
       'PICK_STRATEGY' => l10n.generationStepPickStrategy,
       'TARGET_MUSCLES' => l10n.generationStepTargetMuscles,
       'SELECT_EXERCISES' => l10n.generationStepSelectExercises,
@@ -735,7 +736,7 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
           spacing: VigorSpacing.sm,
           runSpacing: VigorSpacing.sm,
           children: [
-            _typeChip('mixed', _type == null, true, l10n),
+            _typeChip('auto', _type == null, true, l10n),
             // every Type stays visible: the ones the current
             // equipment cannot serve are disabled, not hidden
             for (final type in KnowledgeLabels.trainingTypes)
@@ -768,7 +769,7 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
       selectedColor: VigorColors.indigo,
       onSelected: isEnabled
           ? (_) => setState(() {
-                _type = (type == 'mixed' || isSelected) ? null : type;
+                _type = (type == 'auto' || isSelected) ? null : type;
               })
           : null,
       showCheckmark: false,

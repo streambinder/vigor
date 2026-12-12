@@ -389,7 +389,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get trainingTypeOptional => '운동 유형 (선택 사항)';
 
   @override
-  String get trainingTypeMixed => '혼합';
+  String get trainingTypeAuto => '자동';
 
   @override
   String get trainingTypeFreeWeights => '프리 웨이트';
@@ -827,6 +827,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get generationStepCheckConstraints => '제약 조건 확인 중...';
+
+  @override
+  String get generationStepPickType => '훈련 유형 선택 중...';
 
   @override
   String get generationStepPickStrategy => '전략 선택 중...';

@@ -389,7 +389,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get trainingTypeOptional => 'トレーニングタイプ（任意）';
 
   @override
-  String get trainingTypeMixed => 'ミックス';
+  String get trainingTypeAuto => '自動';
 
   @override
   String get trainingTypeFreeWeights => 'フリーウェイト';
@@ -827,6 +827,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get generationStepCheckConstraints => '制約を確認中...';
+
+  @override
+  String get generationStepPickType => 'トレーニングタイプを選択中...';
 
   @override
   String get generationStepPickStrategy => '戦略を選択中...';

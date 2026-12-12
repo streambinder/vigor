@@ -31,7 +31,7 @@ Rules:
 - Annotations in parentheses are metadata, not part of the ID: weighted, timer-only, reps-only, recent, type and flags, a d-prefixed difficulty (d0 easiest, d100 hardest), equipment, and form cues where present
 - Difficulty bounds and equipment availability are already enforced before the pool reaches you — use the metadata to judge fit between near-equal options
 `)
-	if exerciseType != "" && exerciseType != "mixed" {
+	if exerciseType != "" {
 		qw422016.N().S(`- The requested training type is `)
 		qw422016.E().S(exerciseType)
 		qw422016.N().S(`: the work pool already contains only `)

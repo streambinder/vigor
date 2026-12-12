@@ -32,9 +32,9 @@ func TestNodeExercisesSystemTypeRule(t *testing.T) {
 		}
 	}
 
-	out = NodeExercisesSystem(false, 5, 8, false, "", "mixed", nil)
+	out = NodeExercisesSystem(false, 5, 8, false, "", "", nil)
 	if strings.Contains(out, "The requested training type is") {
-		t.Errorf("mixed type leaked a reinforcement line:\n%s", out)
+		t.Errorf("empty type leaked a reinforcement line:\n%s", out)
 	}
 	if strings.Contains(out, "The requested flags are") {
 		t.Errorf("empty flags leaked a reinforcement line:\n%s", out)

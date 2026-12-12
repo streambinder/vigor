@@ -12,7 +12,7 @@ REQUEST: {%s freeText %}
 {# Derive question instructions: the Jev battery that deduces the
    tuning parameters from the raw request. Options built from data
    (methodology descriptions, article titles) stay in code; only the
-   fixed instruction text and the auto/mixed fallback options live
+   fixed instruction text and the auto fallback options live
    here. #}
 
 {% func DeriveMethodologyInstructions() -%}
@@ -24,7 +24,7 @@ No specific methodology: the request does not point at one in particular{% endfu
 {% func DeriveTypeInstructions() -%}
 Which training type does the request best fit? The type is the exercise modality: the resistance source the session trains with.{% endfunc %}
 
-{% func DeriveTypeMixedOption() -%}
+{% func DeriveTypeAutoOption() -%}
 No specific training type: the request does not point at one in particular{% endfunc %}
 
 {% func DeriveProgramInstructions() -%}

@@ -123,13 +123,11 @@ func boostrapExercises(gormDB *gorm.DB) error {
 	// The Type and Flags vocabularies are files, like the catalog:
 	// a row carrying an unknown or missing Type, or an unknown
 	// Flag, fails the bootstrap instead of shipping an
-	// unclassifiable exercise. The request-only value mixed is not
-	// a valid exercise Type. The database seed of the same files
+	// unclassifiable exercise. The database seed of the same files
 	// runs before this step in main; the check here guards the
 	// catalog at its source.
 	type vocabEntry struct {
-		ID          string `json:"id"`
-		RequestOnly bool   `json:"request_only"`
+		ID string `json:"id"`
 	}
 	loadVocab := func(name string) (map[string]vocabEntry, error) {
 		raw, err := os.ReadFile(filepath.Join("features", name))
@@ -156,9 +154,7 @@ func boostrapExercises(gormDB *gorm.DB) error {
 	}
 	validTypes := make(map[string]bool, len(types))
 	for _, t := range types {
-		if !t.RequestOnly {
-			validTypes[t.ID] = true
-		}
+		validTypes[t.ID] = true
 	}
 	validFlags := make(map[string]bool, len(flags))
 	for _, f := range flags {

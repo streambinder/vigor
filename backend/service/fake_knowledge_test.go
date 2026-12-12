@@ -120,20 +120,22 @@ func (c *serviceFakeKnowledgeConn) ExecContext(context.Context, string, []driver
 var serviceExerciseColumns = []string{
 	"exercise_id", "text", "distance", "has_equipment",
 	"id", "name", "aliases", "equipment", "muscles", "reference",
-	"instructions", "cues", "difficulty", "is_mobility", "mode",
+	"instructions", "cues", "difficulty", "is_mobility", "mode", "type",
 	"created_at", "updated_at",
 }
 
 func serviceExerciseRow(id, name, muscles string, difficulty int64, mobility bool) []driver.Value {
 	now := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
 	mode := "reps"
+	typ := "free_weights"
 	if mobility {
 		mode = "duration"
+		typ = ""
 	}
 	return []driver.Value{
 		id, "text for " + id, 0.05, false,
 		id, name, "{}", "{}", muscles, "",
-		"{}", "{}", difficulty, mobility, mode,
+		"{}", "{}", difficulty, mobility, mode, typ,
 		now, now,
 	}
 }
@@ -186,7 +188,7 @@ func (c *serviceFakeKnowledgeConn) QueryContext(_ context.Context, query string,
 	case strings.Contains(lower, "exercises"):
 		columns := []string{
 			"id", "name", "aliases", "equipment", "muscles", "reference",
-			"instructions", "cues", "difficulty", "is_mobility", "mode", "created_at", "updated_at",
+			"instructions", "cues", "difficulty", "is_mobility", "mode", "type", "created_at", "updated_at",
 		}
 		trim := func(row []driver.Value) []driver.Value { return row[4:] }
 		return &serviceFakeKnowledgeRows{columns: columns, values: [][]driver.Value{

@@ -209,10 +209,10 @@ func calibrationGenerationAllowed(analyze bool, equipment []string, gymID, promp
 		len(flags) == 0
 }
 
-// validateExerciseType rejects an unknown training Type. Empty and
-// mixed mean no preference and always pass.
+// validateExerciseType rejects an unknown training Type. Only the
+// empty string means no preference.
 func validateExerciseType(exerciseType string) error {
-	if exerciseType == "" || exerciseType == "mixed" {
+	if exerciseType == "" {
 		return nil
 	}
 	var count int64
@@ -323,7 +323,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		if methodology == "" && derivation.derived.Methodology != "" {
 			methodology = derivation.derived.Methodology
 		}
-		if exerciseType == "" && derivation.derived.Type != "" && derivation.derived.Type != "mixed" {
+		if exerciseType == "" && derivation.derived.Type != "" {
 			exerciseType = derivation.derived.Type
 		}
 		if len(flags) == 0 && len(derivation.derived.Flags) > 0 {
@@ -503,7 +503,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		// RetrieveMethodology returns nil with no error when no
 		// methodology was given or derived, so the mobility-only
 		// flag reads through a nil guard.
-		if exerciseType != "" && exerciseType != "mixed" {
+		if exerciseType != "" {
 			mobilityOnly := false
 			if methodologyData != nil {
 				mobilityOnly = methodologyData.GetWork().MobilityOnly

@@ -112,7 +112,7 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	outputs["deriveMethodologyInstructions"] = DeriveMethodologyInstructions()
 	outputs["deriveMethodologyAutoOption"] = DeriveMethodologyAutoOption()
 	outputs["deriveTypeInstructions"] = DeriveTypeInstructions()
-	outputs["deriveTypeMixedOption"] = DeriveTypeMixedOption()
+	outputs["deriveTypeAutoOption"] = DeriveTypeAutoOption()
 	outputs["deriveProgramInstructions"] = DeriveProgramInstructions()
 	outputs["deriveGoalInstructions"] = DeriveGoalInstructions("hypertrophy", "muscle mass")
 	outputs["deriveMuscleInstructions"] = DeriveMuscleInstructions("chest")
@@ -132,6 +132,8 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	outputs["muscleTargetingState"] = MuscleTargetingState(nil, nil, []string{"chest"}, map[string]int{"chest": 10}, pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{VolumeModifier: 1, IntensityModifier: 1}, "", "")
 	outputs["muscleTargetingInstructions"] = MuscleTargetingInstructions("chest")
 	outputs["muscleEmphasisLevels"] = MuscleEmphasisLevels()
+	outputs["pickTypeState"] = PickTypeState("build strength at home", []model.Goal{{ID: "hypertrophy", Description: "muscle mass"}}, 45, []string{"dumbbell"}, []string{"free_weights", "bodyweight"}, map[string]int{"free_weights": 3, "bodyweight": 2}, []model.Exercise{{ID: "squat", Name: "Squat", Type: "free_weights"}}, []string{"dumbbell"}, &model.Methodology{ID: "strength", Name: "Strength"}, pipeline.HealthAssessment{VolumeModifier: 0.8, IntensityModifier: 0.9, Rationale: "tired"}, pipeline.HistoryAnalysis{AvoidExercises: []string{"squat"}, RecentIssue: "session \"Leg Day\" was rated bad", RecentNames: []string{"Leg Day"}}, pipeline.ConstraintExtraction{ContraindicatedPatterns: []string{"overhead press"}}, []string{"plyometric"}, []string{"chest"})
+	outputs["pickTypeInstructions"] = PickTypeInstructions()
 
 	for name, out := range outputs {
 		if out == "" {
@@ -151,7 +153,7 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	StreamDeriveMethodologyInstructions(w)
 	StreamDeriveMethodologyAutoOption(w)
 	StreamDeriveTypeInstructions(w)
-	StreamDeriveTypeMixedOption(w)
+	StreamDeriveTypeAutoOption(w)
 	StreamDeriveProgramInstructions(w)
 	StreamDeriveGoalInstructions(w, "hypertrophy", "muscle mass")
 	StreamDeriveMuscleInstructions(w, "chest")
@@ -171,6 +173,8 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	StreamMuscleTargetingState(w, nil, nil, []string{"chest"}, map[string]int{"chest": 10}, pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{VolumeModifier: 1, IntensityModifier: 1}, "", "")
 	StreamMuscleTargetingInstructions(w, "chest")
 	StreamMuscleEmphasisLevels(w)
+	StreamPickTypeState(w, "build strength at home", []model.Goal{{ID: "hypertrophy", Description: "muscle mass"}}, 45, []string{"dumbbell"}, []string{"free_weights", "bodyweight"}, map[string]int{"free_weights": 3, "bodyweight": 2}, []model.Exercise{{ID: "squat", Name: "Squat", Type: "free_weights"}}, []string{"dumbbell"}, &model.Methodology{ID: "strength", Name: "Strength"}, pipeline.HealthAssessment{VolumeModifier: 0.8, IntensityModifier: 0.9, Rationale: "tired"}, pipeline.HistoryAnalysis{AvoidExercises: []string{"squat"}, RecentIssue: "session \"Leg Day\" was rated bad", RecentNames: []string{"Leg Day"}}, pipeline.ConstraintExtraction{ContraindicatedPatterns: []string{"overhead press"}}, []string{"plyometric"}, []string{"chest"})
+	StreamPickTypeInstructions(w)
 	StreamReadinessInstructions(w)
 	StreamReadinessLevels(w)
 	if buf.Len() == 0 {
@@ -186,7 +190,7 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	WriteDeriveMethodologyInstructions(&buf)
 	WriteDeriveMethodologyAutoOption(&buf)
 	WriteDeriveTypeInstructions(&buf)
-	WriteDeriveTypeMixedOption(&buf)
+	WriteDeriveTypeAutoOption(&buf)
 	WriteDeriveProgramInstructions(&buf)
 	WriteDeriveGoalInstructions(&buf, "hypertrophy", "muscle mass")
 	WriteDeriveMuscleInstructions(&buf, "chest")
@@ -206,6 +210,8 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	WriteMuscleTargetingState(&buf, nil, nil, []string{"chest"}, map[string]int{"chest": 10}, pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{VolumeModifier: 1, IntensityModifier: 1}, "", "")
 	WriteMuscleTargetingInstructions(&buf, "chest")
 	WriteMuscleEmphasisLevels(&buf)
+	WritePickTypeState(&buf, "build strength at home", []model.Goal{{ID: "hypertrophy", Description: "muscle mass"}}, 45, []string{"dumbbell"}, []string{"free_weights", "bodyweight"}, map[string]int{"free_weights": 3, "bodyweight": 2}, []model.Exercise{{ID: "squat", Name: "Squat", Type: "free_weights"}}, []string{"dumbbell"}, &model.Methodology{ID: "strength", Name: "Strength"}, pipeline.HealthAssessment{VolumeModifier: 0.8, IntensityModifier: 0.9, Rationale: "tired"}, pipeline.HistoryAnalysis{AvoidExercises: []string{"squat"}, RecentIssue: "session \"Leg Day\" was rated bad", RecentNames: []string{"Leg Day"}}, pipeline.ConstraintExtraction{ContraindicatedPatterns: []string{"overhead press"}}, []string{"plyometric"}, []string{"chest"})
+	WritePickTypeInstructions(&buf)
 	WriteReadinessInstructions(&buf)
 	WriteReadinessLevels(&buf)
 	if buf.Len() == 0 {

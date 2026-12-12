@@ -1,0 +1,46 @@
+{% package prompt %}
+
+{% import "strings" %}
+
+{% import "github.com/streambinder/vigor/llm/pipeline" %}
+{% import "github.com/streambinder/vigor/model" %}
+
+{% func PickTypeState(userPrompt string, goals []model.Goal, duration int, equipment []string, typeOrder []string, typeCounts map[string]int, favoriteExercises []model.Exercise, favoriteEquipment []string, methodology *model.Methodology, health pipeline.HealthAssessment, history pipeline.HistoryAnalysis, constraints pipeline.ConstraintExtraction, flags []string, muscles []string) -%}
+{% if userPrompt != "" %}
+User request: {%s= userPrompt %}
+{% endif %}{% if len(goals) > 0 %}
+Goals:
+{% for _, goal := range goals %}- {%s= goal.ID %}: {%s= goal.Description %}
+{% endfor %}{% endif %}{% if duration > 0 %}
+Requested duration: {%d duration %} minutes
+{% endif %}{% if len(equipment) > 0 %}
+Available equipment: {%s= strings.Join(equipment, ", ") %}
+{% endif %}
+Servable exercises per training type (type: exercise count):
+{% for _, typ := range typeOrder %}{%s= typ %}: {%d typeCounts[typ] %}
+{% endfor %}{% if len(favoriteExercises) > 0 %}
+Favorite exercises:
+{% for _, ex := range favoriteExercises %}- {%s= ex.Name %} ({%s= ex.Type %})
+{% endfor %}{% endif %}{% if len(favoriteEquipment) > 0 %}
+Favorite equipment: {%s= strings.Join(favoriteEquipment, ", ") %}
+{% endif %}{% if methodology != nil %}
+Methodology: {%s= methodology.ID %} ({%s= methodology.Name %})
+{% endif %}{% if health.Rationale != "" %}
+Recovery status: volume at {%f.0 health.VolumeModifier*100 %}%, intensity at {%f.0 health.IntensityModifier*100 %}%. {%s= health.Rationale %}
+{% endif %}{% if len(history.AvoidExercises) > 0 || history.RecentIssue != "" || len(history.RecentNames) > 0 %}
+History:
+{% if len(history.AvoidExercises) > 0 %}- exercises to avoid: {%s= strings.Join(history.AvoidExercises, ", ") %}
+{% endif %}{% if history.RecentIssue != "" %}- {%s= history.RecentIssue %}
+{% endif %}{% if len(history.RecentNames) > 0 %}- recent sessions: {%s= strings.Join(history.RecentNames, ", ") %}
+{% endif %}{% endif %}{% if len(constraints.ContraindicatedPatterns) > 0 || len(constraints.Accommodations) > 0 %}
+Constraints:
+{% if len(constraints.ContraindicatedPatterns) > 0 %}- patterns to avoid: {%s= strings.Join(constraints.ContraindicatedPatterns, "; ") %}
+{% endif %}{% if len(constraints.Accommodations) > 0 %}- accommodations: {%s= strings.Join(constraints.Accommodations, "; ") %}
+{% endif %}{% endif %}{% if len(flags) > 0 %}
+Flags: {%s= strings.Join(flags, ", ") %}
+{% endif %}{% if len(muscles) > 0 %}
+User-requested muscles (explicit session target): {%s= strings.Join(muscles, ", ") %}
+{% endif %}{% endfunc %}
+
+{% func PickTypeInstructions() -%}
+Which training type best fits this request? The type is the exercise modality: the resistance source the session trains with. Judge by goal fit, equipment fit, recovery status, available time, affinity with the favorite exercises and equipment, constraints, and flags.{% endfunc %}

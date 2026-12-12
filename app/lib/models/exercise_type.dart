@@ -11,13 +11,10 @@ class ExerciseType {
   final String id;
   @JsonKey(name: 'aliases')
   final List<String>? aliases;
-  @JsonKey(name: 'request_only')
-  final bool? requestOnly;
 
   ExerciseType({
     required this.id,
     this.aliases,
-    this.requestOnly,
   });
 
   factory ExerciseType.fromJson(Map<String, dynamic> json) => _$ExerciseTypeFromJson(json);

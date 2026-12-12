@@ -19,6 +19,7 @@ const (
 	StepAnalyzeRecovery  GenerationStep = "ANALYZE_RECOVERY"
 	StepReviewHistory    GenerationStep = "REVIEW_HISTORY"
 	StepCheckConstraints GenerationStep = "CHECK_CONSTRAINTS"
+	StepPickType         GenerationStep = "PICK_TYPE"
 	StepPickStrategy     GenerationStep = "PICK_STRATEGY"
 	StepTargetMuscles    GenerationStep = "TARGET_MUSCLES"
 	StepSelectExercises  GenerationStep = "SELECT_EXERCISES"
@@ -42,8 +43,8 @@ type DerivedParams struct {
 	Equipment          []string `json:"equipment"`
 	SkipWarmupCooldown bool     `json:"skip_warmup_cooldown"`
 	// Type is the deduced training Type, one of the vocabulary IDs
-	// in knowledge/features/types.json, or mixed for no preference.
-	// Empty means the request says nothing about the Type.
+	// in knowledge/features/types.json. Empty means the request
+	// says nothing about the Type.
 	Type string `json:"type"`
 	// Flags are the deduced transversal traits, vocabulary IDs from
 	// knowledge/features/flags.json.
