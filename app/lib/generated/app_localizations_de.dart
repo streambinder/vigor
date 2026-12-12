@@ -841,6 +841,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Training konnte nicht erstellt werden';
 
   @override
+  String get generationAlreadyInProgress =>
+      'Ein Training wird bereits generiert. Bitte warte, bis es fertig ist.';
+
+  @override
   String get generate => 'Erstellen';
 
   @override

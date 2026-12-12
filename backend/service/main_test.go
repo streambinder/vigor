@@ -12,6 +12,7 @@ import (
 	"strings"
 	"syscall"
 	"testing"
+	"time"
 
 	"go.uber.org/goleak"
 )
@@ -132,6 +133,9 @@ func startServiceChatStub() net.Listener {
 			}
 			all.WriteString(msg.Content)
 			all.WriteByte('\n')
+		}
+		if strings.Contains(all.String(), "STUBSLOW") {
+			time.Sleep(500 * time.Millisecond)
 		}
 		content := serviceStubResponse(system, all.String())
 		resp, _ := json.Marshal(map[string]any{

@@ -247,6 +247,7 @@
   "generationFailedRetrying": "Génération échouée, nouvel essai #{attempt}...",
   "trainingGeneratedSuccessfully": "Entraînement généré avec succès !",
   "failedToGenerateTraining": "Échec de la génération de l'entraînement",
+  "generationAlreadyInProgress": "Un entraînement est déjà en cours de génération. Veuillez attendre qu'il se termine.",
   "generate": "Générer",
   "generationStepAnalyzeRecovery": "Analyse des données de récupération...",
   "generationStepReviewHistory": "Examen de l'historique d'entraînement...",

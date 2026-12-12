@@ -830,6 +830,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get failedToGenerateTraining => 'Не удалось создать тренировку';
 
   @override
+  String get generationAlreadyInProgress =>
+      'Тренировка уже создаётся. Дождитесь её завершения.';
+
+  @override
   String get generate => 'Создать';
 
   @override

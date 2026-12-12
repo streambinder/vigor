@@ -449,6 +449,7 @@
   },
   "trainingGeneratedSuccessfully": "Training generated successfully!",
   "failedToGenerateTraining": "Failed to generate training",
+  "generationAlreadyInProgress": "A training is already being generated. Please wait for it to finish.",
   "generate": "Generate",
   "generationStepAnalyzeRecovery": "Analyzing recovery data...",
   "generationStepReviewHistory": "Reviewing training history...",

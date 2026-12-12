@@ -247,6 +247,7 @@
   "generationFailedRetrying": "生成失败，重试 #{attempt}...",
   "trainingGeneratedSuccessfully": "训练生成成功！",
   "failedToGenerateTraining": "生成训练失败",
+  "generationAlreadyInProgress": "已有训练正在生成中，请等待其完成。",
   "generate": "生成",
   "generationStepAnalyzeRecovery": "正在分析恢复数据...",
   "generationStepReviewHistory": "正在查看训练记录...",

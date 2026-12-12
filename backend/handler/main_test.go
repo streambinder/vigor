@@ -12,6 +12,7 @@ import (
 	"strings"
 	"syscall"
 	"testing"
+	"time"
 )
 
 // The service test binary runs the full generation stack (training DAG,
@@ -103,6 +104,9 @@ func startHandlerEmbeddingStub() net.Listener {
 
 // startHandlerChatStub answers chat completions for every generation
 // stage the service layer can reach, routing on the system prompt.
+// A prompt carrying STUBSLOW makes the stub sleep 500 ms before
+// answering: the disconnect test uses it to hold a generation open
+// long enough to close the stream mid-generation deterministically.
 func startHandlerChatStub() net.Listener {
 	listener, err := listenStubPort(handlerChatStubAddr)
 	if err != nil {
@@ -126,6 +130,9 @@ func startHandlerChatStub() net.Listener {
 			}
 			all.WriteString(msg.Content)
 			all.WriteByte('\n')
+		}
+		if strings.Contains(all.String(), "STUBSLOW") {
+			time.Sleep(500 * time.Millisecond)
 		}
 		content := handlerStubResponse(system, all.String())
 		resp, _ := json.Marshal(map[string]any{

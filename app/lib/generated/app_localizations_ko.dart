@@ -817,6 +817,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get failedToGenerateTraining => '트레이닝 생성 실패';
 
   @override
+  String get generationAlreadyInProgress =>
+      '이미 운동이 생성되고 있습니다. 완료될 때까지 기다려 주세요.';
+
+  @override
   String get generate => '생성';
 
   @override

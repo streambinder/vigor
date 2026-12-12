@@ -19,6 +19,13 @@ void main() {
     expect(TrainingService.isRetryableErrorCode('some_future_code'), isFalse);
   });
 
+  test('generation_in_progress is not retryable', () {
+    expect(
+      TrainingService.isRetryableErrorCode('generation_in_progress'),
+      isFalse,
+    );
+  });
+
   test('non-retryable exception carries its message', () {
     const e = TrainingGenerationException(
       'non-Auto training generation is blocked during calibration',
