@@ -314,9 +314,13 @@ driven by `Springs` tokens.
   change.
 - OQ-4 (spec Q-007): Who bumps the exact `1.13.0`
   pin on the next `material_ui` release — **resolved
-  2026-12-13 by Davide: Tiro bumps it with a dedicated
-  PR (changelog verified, CI green); Davide merges, no
-  SDD cycle for a bump.**
+  2026-12-13 by Davide, amended the same day after the
+  deploy: Dependabot bumps it, minor and patch grouped
+  weekly with automerge on green, major releases as
+  separate PRs. Tiro checks each bump (changelog, exact
+  pin, analyze and tests, CI green) and flags any official
+  component replacing a native-alternative composition or
+  any change to the Expressive defaults.**
 
 ## Phase 1 — Dependency and mechanical migration
 
