@@ -9,6 +9,7 @@ import '../services/service_locator.dart';
 import '../theme/liquid_glass_theme.dart';
 import '../utils/platform_helper.dart';
 import '../widgets/adaptive/adaptive.dart';
+import '../widgets/button_group.dart';
 import '../widgets/exercise_player_view.dart';
 
 enum _ExerciseTab { cues, instructions }
@@ -131,9 +132,9 @@ class _ExerciseModalContentState extends State<_ExerciseModalContent> {
                       if (showTabs) ...[
                         SizedBox(
                           width: double.infinity,
-                          child: SegmentedButton<_ExerciseTab>(
-                            segments: [
-                              ButtonSegment(
+                          child: ExpressiveButtonGroup<_ExerciseTab>(
+                            items: [
+                              ExpressiveButtonGroupItem(
                                 value: _ExerciseTab.cues,
                                 label: Text(
                                   l10n.cues,
@@ -141,7 +142,7 @@ class _ExerciseModalContentState extends State<_ExerciseModalContent> {
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),
-                              ButtonSegment(
+                              ExpressiveButtonGroupItem(
                                 value: _ExerciseTab.instructions,
                                 label: Text(
                                   l10n.instructions,
@@ -150,11 +151,8 @@ class _ExerciseModalContentState extends State<_ExerciseModalContent> {
                                 ),
                               ),
                             ],
-                            selected: {_selectedTab},
-                            onSelectionChanged: (selected) {
-                              setState(() => _selectedTab = selected.first);
-                            },
-                            showSelectedIcon: false,
+                            selected: _selectedTab,
+                            onSelected: (tab) => setState(() => _selectedTab = tab),
                           ),
                         ),
                         const SizedBox(height: 16),

@@ -11,6 +11,7 @@ import '../../timer/timer_mode.dart';
 import '../../timer/training_interval.dart';
 import '../../utils/knowledge_labels.dart';
 import '../cached_exercise_image.dart';
+import '../progress/expressive_linear_progress.dart';
 
 /// Inline timer section for embedding in TrainingDetailsScreen.
 /// Bordered card with progress bar, background exercise image, and attached control buttons.
@@ -68,11 +69,11 @@ class InlineTimerSection extends StatelessWidget {
               TweenAnimationBuilder<Color?>(
                 tween: ColorTween(end: notifier.phaseColor(Theme.of(context).brightness)),
                 duration: VigorAnimation.medium,
-                builder: (context, color, _) => LinearProgressIndicator(
+                builder: (context, color, _) => ExpressiveLinearProgress(
                   value: notifier.progress,
                   minHeight: 5,
                   backgroundColor: VigorColors.stone.withValues(alpha: 0.15),
-                  valueColor: AlwaysStoppedAnimation(color),
+                  color: color,
                 ),
               ),
               _buildContent(context),
