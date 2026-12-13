@@ -24,6 +24,7 @@ class VigorTheme {
       filledButtonTheme: _filledButtonTheme(),
       textButtonTheme: _textButtonTheme(),
       outlinedButtonTheme: _outlinedButtonTheme(Brightness.light),
+      iconButtonTheme: _iconButtonTheme(),
       dialogTheme: _dialogTheme(),
       bottomSheetTheme: _bottomSheetTheme(),
       appBarTheme: _appBarTheme(Brightness.light),
@@ -52,6 +53,7 @@ class VigorTheme {
       filledButtonTheme: _filledButtonTheme(),
       textButtonTheme: _textButtonTheme(),
       outlinedButtonTheme: _outlinedButtonTheme(Brightness.dark),
+      iconButtonTheme: _iconButtonTheme(),
       dialogTheme: _dialogTheme(),
       bottomSheetTheme: _bottomSheetTheme(),
       appBarTheme: _appBarTheme(Brightness.dark),
@@ -182,25 +184,29 @@ class VigorTheme {
 
   static ElevatedButtonThemeData _elevatedButtonTheme() {
     return ElevatedButtonThemeData(
+      variant: StyleVariant.material3Expressive,
       style: ElevatedButton.styleFrom(
         backgroundColor: VigorColors.persimmon,
         foregroundColor: VigorColors.washi,
-        shape: const RoundedRectangleBorder(borderRadius: VigorRadius.button),
         padding: VigorSpacing.buttonPadding,
         elevation: 0,
         textStyle: VigorTypography.label,
+        sizeVariant: ButtonSizeVariant.medium,
+        shapeVariant: ButtonShapeVariant.round,
       ),
     );
   }
 
   static FilledButtonThemeData _filledButtonTheme() {
     return FilledButtonThemeData(
+      variant: StyleVariant.material3Expressive,
       style: FilledButton.styleFrom(
         backgroundColor: VigorColors.persimmon,
         foregroundColor: VigorColors.washi,
-        shape: const RoundedRectangleBorder(borderRadius: VigorRadius.button),
         padding: VigorSpacing.buttonPadding,
         textStyle: VigorTypography.label,
+        sizeVariant: ButtonSizeVariant.medium,
+        shapeVariant: ButtonShapeVariant.round,
       ),
     );
   }
@@ -209,12 +215,30 @@ class VigorTheme {
     return TextButtonThemeData(
       style: TextButton.styleFrom(
         foregroundColor: VigorColors.indigo,
-        shape: const RoundedRectangleBorder(borderRadius: VigorRadius.button),
         padding: const EdgeInsets.symmetric(
           horizontal: VigorSpacing.md,
           vertical: VigorSpacing.sm,
         ),
         textStyle: VigorTypography.label,
+      ).copyWith(
+        foregroundColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.pressed)) {
+            return VigorColors.persimmon;
+          }
+          return VigorColors.indigo;
+        }),
+        shape: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.pressed)) {
+            return MaterialShapeBorder(
+              shape: MaterialShapes.square,
+              squash: 1,
+            );
+          }
+          return MaterialShapeBorder(
+            shape: MaterialShapes.pill,
+            squash: 1,
+          );
+        }),
       ),
     );
   }
@@ -225,12 +249,23 @@ class VigorTheme {
         : VigorColors.lightBorder;
 
     return OutlinedButtonThemeData(
+      variant: StyleVariant.material3Expressive,
       style: OutlinedButton.styleFrom(
         foregroundColor: VigorColors.indigo,
         side: BorderSide(color: borderColor),
-        shape: const RoundedRectangleBorder(borderRadius: VigorRadius.button),
         padding: VigorSpacing.buttonPadding,
         textStyle: VigorTypography.label,
+        sizeVariant: ButtonSizeVariant.medium,
+        shapeVariant: ButtonShapeVariant.round,
+      ),
+    );
+  }
+
+  static IconButtonThemeData _iconButtonTheme() {
+    return const IconButtonThemeData(
+      variant: StyleVariant.material3Expressive,
+      style: ButtonStyle(
+        shapeVariant: ButtonShapeVariant.round,
       ),
     );
   }
