@@ -190,7 +190,7 @@ class VigorTheme {
         foregroundColor: VigorColors.washi,
         padding: VigorSpacing.buttonPadding,
         elevation: 0,
-        textStyle: VigorTypography.label,
+        textStyle: VigorTypography.labelLargeEmphasized,
         sizeVariant: ButtonSizeVariant.medium,
         shapeVariant: ButtonShapeVariant.round,
       ),
@@ -204,7 +204,7 @@ class VigorTheme {
         backgroundColor: VigorColors.persimmon,
         foregroundColor: VigorColors.washi,
         padding: VigorSpacing.buttonPadding,
-        textStyle: VigorTypography.label,
+        textStyle: VigorTypography.labelLargeEmphasized,
         sizeVariant: ButtonSizeVariant.medium,
         shapeVariant: ButtonShapeVariant.round,
       ),
@@ -219,7 +219,7 @@ class VigorTheme {
           horizontal: VigorSpacing.md,
           vertical: VigorSpacing.sm,
         ),
-        textStyle: VigorTypography.label,
+        textStyle: VigorTypography.labelLargeEmphasized,
       ).copyWith(
         foregroundColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.pressed)) {
@@ -254,7 +254,7 @@ class VigorTheme {
         foregroundColor: VigorColors.indigo,
         side: BorderSide(color: borderColor),
         padding: VigorSpacing.buttonPadding,
-        textStyle: VigorTypography.label,
+        textStyle: VigorTypography.labelLargeEmphasized,
         sizeVariant: ButtonSizeVariant.medium,
         shapeVariant: ButtonShapeVariant.round,
       ),
@@ -321,9 +321,8 @@ class VigorTheme {
       indicatorColor: indicatorColor,
       labelTextStyle: WidgetStateProperty.resolveWith((states) {
         if (states.contains(WidgetState.selected)) {
-          return VigorTypography.label.copyWith(
+          return VigorTypography.labelLargeEmphasized.copyWith(
             color: accentColor,
-            fontWeight: FontWeight.w600,
           );
         }
         return VigorTypography.label.copyWith(

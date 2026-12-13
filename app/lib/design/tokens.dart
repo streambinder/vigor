@@ -261,6 +261,133 @@ class VigorTypography {
     height: 1.1,
   );
 
+  // Emphasized type scale (Material 3 Expressive, plan V-3).
+  // Same sizes and line heights as the M3 baseline roles, weight
+  // raised (400 becomes 500, 500 becomes 700) and tracking from
+  // the official tokens. No role requires weight 800, so the
+  // brand fonts (400/500/600/700) cover every role. Display and
+  // title/headline roles use SpaceGrotesk; body and label roles
+  // use Inter.
+  static const TextStyle displayLargeEmphasized = TextStyle(
+    fontFamily: fontFamilyDisplay,
+    fontSize: 57,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0,
+    height: 64 / 57,
+  );
+
+  static const TextStyle displayMediumEmphasized = TextStyle(
+    fontFamily: fontFamilyDisplay,
+    fontSize: 45,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0,
+    height: 52 / 45,
+  );
+
+  static const TextStyle displaySmallEmphasized = TextStyle(
+    fontFamily: fontFamilyDisplay,
+    fontSize: 36,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0,
+    height: 44 / 36,
+  );
+
+  static const TextStyle headlineLargeEmphasized = TextStyle(
+    fontFamily: fontFamilyDisplay,
+    fontSize: 32,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0,
+    height: 40 / 32,
+  );
+
+  static const TextStyle headlineMediumEmphasized = TextStyle(
+    fontFamily: fontFamilyDisplay,
+    fontSize: 28,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0,
+    height: 36 / 28,
+  );
+
+  static const TextStyle headlineSmallEmphasized = TextStyle(
+    fontFamily: fontFamilyDisplay,
+    fontSize: 24,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0,
+    height: 32 / 24,
+  );
+
+  static const TextStyle titleLargeEmphasized = TextStyle(
+    fontFamily: fontFamilyDisplay,
+    fontSize: 22,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0,
+    height: 28 / 22,
+  );
+
+  static const TextStyle titleMediumEmphasized = TextStyle(
+    fontFamily: fontFamilyDisplay,
+    fontSize: 16,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0.15,
+    height: 24 / 16,
+  );
+
+  static const TextStyle titleSmallEmphasized = TextStyle(
+    fontFamily: fontFamilyDisplay,
+    fontSize: 14,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0.1,
+    height: 20 / 14,
+  );
+
+  static const TextStyle bodyLargeEmphasized = TextStyle(
+    fontFamily: fontFamilyBody,
+    fontSize: 16,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0.15,
+    height: 24 / 16,
+  );
+
+  static const TextStyle bodyMediumEmphasized = TextStyle(
+    fontFamily: fontFamilyBody,
+    fontSize: 14,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0.25,
+    height: 20 / 14,
+  );
+
+  static const TextStyle bodySmallEmphasized = TextStyle(
+    fontFamily: fontFamilyBody,
+    fontSize: 12,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0.4,
+    height: 16 / 12,
+  );
+
+  static const TextStyle labelLargeEmphasized = TextStyle(
+    fontFamily: fontFamilyBody,
+    fontSize: 14,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0.1,
+    height: 20 / 14,
+  );
+
+  static const TextStyle labelMediumEmphasized = TextStyle(
+    fontFamily: fontFamilyBody,
+    fontSize: 12,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0.5,
+    height: 16 / 12,
+  );
+
+  static const TextStyle labelSmallEmphasized = TextStyle(
+    fontFamily: fontFamilyBody,
+    fontSize: 11,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0.5,
+    height: 16 / 11,
+  );
+
   static TextStyle withColor(TextStyle style, Color color) => style.copyWith(color: color);
 
   static TextStyle displayColored(BuildContext context) =>
