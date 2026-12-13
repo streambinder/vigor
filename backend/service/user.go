@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"time"
+	"unicode/utf8"
 
 	"github.com/google/uuid"
 	"github.com/streambinder/vigor/database"
@@ -56,10 +57,14 @@ type UpdateProfileParams struct {
 	Language  string
 	Height    float64
 	Weight    float64
+	Prompt    *string
 	Data      map[string]any
 }
 
 const MaxGoals = 2
+
+// MaxProfilePromptLength caps the stored default prompt.
+const MaxProfilePromptLength = 500
 
 // UpdateProfile updates a user's profile.
 func UpdateProfile(userID uuid.UUID, params UpdateProfileParams) (model.Profile, error) {
@@ -72,6 +77,10 @@ func UpdateProfile(userID uuid.UUID, params UpdateProfileParams) (model.Profile,
 		if goals, ok := params.Data["goals"].([]any); ok && len(goals) > MaxGoals {
 			return profile, fmt.Errorf("maximum of %d goals allowed", MaxGoals)
 		}
+	}
+
+	if params.Prompt != nil && utf8.RuneCountInString(*params.Prompt) > MaxProfilePromptLength {
+		return profile, fmt.Errorf("prompt exceeds maximum length of %d characters", MaxProfilePromptLength)
 	}
 
 	if params.FirstName != "" {
@@ -98,6 +107,9 @@ func UpdateProfile(userID uuid.UUID, params UpdateProfileParams) (model.Profile,
 	}
 	if params.Weight > 0 {
 		profile.Weight = params.Weight
+	}
+	if params.Prompt != nil {
+		profile.Prompt = *params.Prompt
 	}
 	if params.Data != nil {
 		jsonData, err := json.Marshal(params.Data)

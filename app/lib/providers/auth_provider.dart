@@ -175,6 +175,7 @@ class AuthProvider with ChangeNotifier {
     String? language,
     double? height,
     double? weight,
+    String? prompt,
     Map<String, dynamic>? data,
   }) async {
     if (_state != AuthState.authenticated) {
@@ -195,6 +196,7 @@ class AuthProvider with ChangeNotifier {
         language: language,
         height: height,
         weight: weight,
+        prompt: prompt,
         data: data,
       );
 

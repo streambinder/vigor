@@ -39,6 +39,7 @@ func setupTestDB(t *testing.T) *gorm.DB {
 			language TEXT DEFAULT 'english',
 			height REAL,
 			weight REAL,
+			prompt TEXT,
 			data TEXT,
 			created_at DATETIME,
 			updated_at DATETIME,

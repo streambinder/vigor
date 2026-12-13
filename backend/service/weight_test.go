@@ -90,6 +90,7 @@ func setupWeightTestDB(t *testing.T) *gorm.DB {
 			language TEXT NOT NULL,
 			height REAL NOT NULL,
 			weight REAL NOT NULL,
+			prompt TEXT,
 			health_disconnected BOOLEAN NOT NULL DEFAULT 0,
 			data TEXT,
 			created_at DATETIME,

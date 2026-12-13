@@ -397,6 +397,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ],
           ),
         ],
+        if (user.profile.prompt.isNotEmpty) ...[
+          const SizedBox(height: VigorSpacing.md),
+          _buildCollapsibleSection(
+            icon: Icons.edit_note,
+            title: l10n.defaultPrompt,
+            children: [
+              Text(user.profile.prompt, style: VigorTypography.body.copyWith(color: VigorColors.textPrimary(context))),
+            ],
+          ),
+        ],
       ],
     );
   }

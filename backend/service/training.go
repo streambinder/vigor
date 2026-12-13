@@ -29,7 +29,7 @@ const (
 	maxGenerationRetries     = 2
 )
 
-const maxPromptLength = 500
+const maxPromptLength = 1000
 
 var (
 	ErrTrainingNotFound         = errors.New("training not found")

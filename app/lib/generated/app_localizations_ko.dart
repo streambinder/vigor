@@ -794,6 +794,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get customPromptOptional => '사용자 정의 프롬프트 (선택사항)';
 
   @override
+  String get defaultPrompt => 'Default Prompt';
+
+  @override
+  String get defaultPromptHint =>
+      'Standing guidance added to every generated training, e.g. avoid high-impact jumps';
+
+  @override
+  String get useDefaultPrompt => 'Use default prompt';
+
+  @override
   String get focusOnUpperBody => '예: 상체에 집중';
 
   @override

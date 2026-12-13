@@ -812,6 +812,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get customPromptOptional => 'Prompt Personalizado (opcional)';
 
   @override
+  String get defaultPrompt => 'Default Prompt';
+
+  @override
+  String get defaultPromptHint =>
+      'Standing guidance added to every generated training, e.g. avoid high-impact jumps';
+
+  @override
+  String get useDefaultPrompt => 'Use default prompt';
+
+  @override
   String get focusOnUpperBody => 'ex. Focar na parte superior do corpo';
 
   @override

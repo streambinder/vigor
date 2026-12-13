@@ -794,6 +794,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get customPromptOptional => '自定义提示（可选）';
 
   @override
+  String get defaultPrompt => 'Default Prompt';
+
+  @override
+  String get defaultPromptHint =>
+      'Standing guidance added to every generated training, e.g. avoid high-impact jumps';
+
+  @override
+  String get useDefaultPrompt => 'Use default prompt';
+
+  @override
   String get focusOnUpperBody => '例如：专注于上半身';
 
   @override

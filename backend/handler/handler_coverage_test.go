@@ -6,6 +6,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	"github.com/glebarez/sqlite"
@@ -139,6 +140,28 @@ func TestUserRoutesCoverage(t *testing.T) {
 	status, body = doReq(t, app, http.MethodPost, "/user/update",
 		[]byte(`{"birthdate":"not-a-date"}`), auth)
 	expectStatus(t, status, http.StatusBadRequest, body)
+
+	// prompt round-trip: set, read back, clear, over-long rejected
+	status, body = doReq(t, app, http.MethodPost, "/user/update",
+		[]byte(`{"prompt":"avoid high-impact jumps"}`), auth)
+	expectStatus(t, status, http.StatusOK, body)
+	if !strings.Contains(string(body), `"prompt":"avoid high-impact jumps"`) {
+		t.Fatalf("update response must carry the stored prompt: %s", body)
+	}
+	status, body = doReq(t, app, http.MethodGet, "/user", nil, auth)
+	expectStatus(t, status, http.StatusOK, body)
+	if !strings.Contains(string(body), `"prompt":"avoid high-impact jumps"`) {
+		t.Fatalf("GET /user must return the stored prompt: %s", body)
+	}
+	status, body = doReq(t, app, http.MethodPost, "/user/update",
+		[]byte(`{"prompt":"`+strings.Repeat("x", 501)+`"}`), auth)
+	expectStatus(t, status, http.StatusBadRequest, body)
+	status, body = doReq(t, app, http.MethodPost, "/user/update",
+		[]byte(`{"prompt":""}`), auth)
+	expectStatus(t, status, http.StatusOK, body)
+	if !strings.Contains(string(body), `"prompt":""`) {
+		t.Fatalf("cleared prompt must read back empty: %s", body)
+	}
 
 	// unregister removes the account
 	otherAuth := authHeader(t, db, otherID)

@@ -807,6 +807,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get customPromptOptional => 'Пользовательский Запрос (необязательно)';
 
   @override
+  String get defaultPrompt => 'Default Prompt';
+
+  @override
+  String get defaultPromptHint =>
+      'Standing guidance added to every generated training, e.g. avoid high-impact jumps';
+
+  @override
+  String get useDefaultPrompt => 'Use default prompt';
+
+  @override
   String get focusOnUpperBody => 'напр. Сосредоточиться на верхней части тела';
 
   @override

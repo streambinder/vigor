@@ -16,6 +16,7 @@ PostUserUpdateRequest _$PostUserUpdateRequestFromJson(
   language: json['language'] as String? ?? '',
   height: (json['height'] as num).toDouble(),
   weight: (json['weight'] as num).toDouble(),
+  prompt: json['prompt'] as String?,
   data: json['data'] as Map<String, dynamic>? ?? {},
 );
 
@@ -29,5 +30,6 @@ Map<String, dynamic> _$PostUserUpdateRequestToJson(
   'language': instance.language,
   'height': instance.height,
   'weight': instance.weight,
+  'prompt': instance.prompt,
   'data': instance.data,
 };

@@ -234,6 +234,7 @@ class AuthService {
     String? language,
     double? height,
     double? weight,
+    String? prompt,
     Map<String, dynamic>? data,
   }) async {
     final accessToken = await _storageService.getAccessToken();
@@ -254,6 +255,7 @@ class AuthService {
     if (language != null) body['language'] = language;
     if (height != null) body['height'] = height;
     if (weight != null) body['weight'] = weight;
+    if (prompt != null) body['prompt'] = prompt;
     if (data != null) body['data'] = data;
 
     final response = await _apiService.post(
@@ -278,6 +280,7 @@ class AuthService {
           language: language,
           height: height,
           weight: weight,
+          prompt: prompt,
           data: data,
         );
       } else {
