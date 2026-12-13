@@ -305,16 +305,18 @@ driven by `Springs` tokens.
   not open for one. Story 2 scenario 4 in the spec is
   updated to match: the morph is tweened, and the spring
   press morph is an accepted loss.
-- OQ-3: Bridge placement. Phase 1 wraps the two
-  theme-reading subtrees only (V-4). If a legacy
-  widget outside them renders with the fallback
-  theme, the fallback is the app-wide
-  `MaterialApp.builder` placement. Confirm the
-  subtree-first rule and its fallback.
+- OQ-3: Bridge placement. **Resolved 2026-12-13 by Davide.**
+  Subtree-first is confirmed as implemented (the `Markdown`
+  site and the four image sites). The app-wide
+  `MaterialApp.builder` fallback applies only if a legacy
+  widget outside those subtrees renders with the fallback
+  theme, and that case opens a bugfix, not a silent rule
+  change.
 - OQ-4 (spec Q-007): Who bumps the exact `1.13.0`
-  pin on the next `material_ui` release — this cycle
-  tracks it, or a later cycle does? Still undecided
-  after ratification.
+  pin on the next `material_ui` release — **resolved
+  2026-12-13 by Davide: Tiro bumps it with a dedicated
+  PR (changelog verified, CI green); Davide merges, no
+  SDD cycle for a bump.**
 
 ## Phase 1 — Dependency and mechanical migration
 

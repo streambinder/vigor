@@ -132,3 +132,12 @@ StyleVariant.material3Expressive` on the filled,
 - [x] T008 PR: one pull request, one commit per phase,
       opened from `feat/material-ui-expressive` against
       master, CI green. Merge is reserved to Davide.
+- [x] T009 Close OQ-3 and OQ-4 (2026-12-13, Davide):
+      OQ-3 resolved — subtree-first bridge confirmed as
+      implemented; the app-wide `MaterialApp.builder`
+      fallback applies only if a legacy widget outside
+      those subtrees renders with the fallback theme, and
+      that case opens a bugfix. OQ-4 resolved — Tiro bumps
+      the `1.13.0` pin with a dedicated PR on the next
+      `material_ui` release; Davide merges, no SDD cycle
+      for a bump. Recorded in spec.md, plan.md, and here.
