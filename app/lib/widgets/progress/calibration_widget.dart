@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../design/tokens.dart';
 import '../../generated/app_localizations.dart';
 import '../../models/muscle_progress.dart';

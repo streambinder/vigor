@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../config/api_config.dart';
 import '../design/tokens.dart';
 
@@ -44,7 +44,11 @@ class CachedExerciseImage extends StatelessWidget {
     // skip mem cache resizing for GIFs - resizing strips animation frames
     final isAnimated = _isGif(imageUrl!);
 
-    final image = CachedNetworkImage(
+    // Temporary bridge for octo_image (via CachedNetworkImage), which
+    // still reads the legacy Theme (plan V-4). Remove when it migrates.
+    // ignore: deprecated_member_use
+    final image = MaterialUiCompatibilityBridge(
+      child: CachedNetworkImage(
       imageUrl: proxyUrl(imageUrl!),
       width: width,
       height: height,
@@ -55,6 +59,7 @@ class CachedExerciseImage extends StatelessWidget {
       fadeOutDuration: VigorAnimation.fast,
       placeholder: (_, _) => _buildPlaceholder(),
       errorWidget: (_, _, _) => _buildPlaceholder(),
+      ),
     );
 
     if (isCircular) {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Text that tweens between numeric values with an ease-in-out curve,
 /// counting from the previously shown value whenever the input changes.

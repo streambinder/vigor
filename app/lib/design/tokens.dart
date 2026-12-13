@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Vigor design system tokens
 /// Based on IDENTITY.md: Japanese Aesthetics × Data Science

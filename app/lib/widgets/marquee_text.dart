@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A text widget that scrolls horizontally when content overflows.
 /// Uses a marquee animation with pause at edges for readability.

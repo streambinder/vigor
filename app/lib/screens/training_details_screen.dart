@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
@@ -647,7 +647,11 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
               color: VigorColors.stone.withValues(alpha: 0.08),
               borderRadius: VigorRadius.radiusMd,
             ),
-            child: Markdown(
+            // Temporary bridge for flutter_markdown, which still reads
+            // the legacy Theme (plan V-4). Remove when it migrates.
+            // ignore: deprecated_member_use
+            child: MaterialUiCompatibilityBridge(
+              child: Markdown(
               data: buffer.toString(),
               selectable: true,
               shrinkWrap: true,
@@ -676,6 +680,7 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
                 listBullet: VigorTypography.body.copyWith(
                   color: VigorColors.stone,
                 ),
+              ),
               ),
             ),
           ),

@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../config/api_config.dart';
 import '../design/tokens.dart';
@@ -86,7 +86,11 @@ class MainNavigationState extends State<MainNavigation> {
   /// wraps with a sync spinner when health data is syncing.
   Widget _buildProfileTabAvatar(String userId, bool isSelected) {
     final borderColor = isSelected ? VigorColors.indigo : VigorColors.stone;
-    final avatar = CachedNetworkImage(
+    // Temporary bridge for octo_image (via CachedNetworkImage), which
+    // still reads the legacy Theme (plan V-4). Remove when it migrates.
+    // ignore: deprecated_member_use
+    final avatar = MaterialUiCompatibilityBridge(
+      child: CachedNetworkImage(
       imageUrl: ApiConfig.avatarUrl(userId),
       imageBuilder: (context, imageProvider) => Container(
         width: 24,
@@ -106,6 +110,7 @@ class MainNavigationState extends State<MainNavigation> {
         Icons.person_rounded,
         color: isSelected ? VigorColors.indigo : VigorColors.stone,
         size: 24,
+      ),
       ),
     );
 
