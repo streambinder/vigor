@@ -93,7 +93,15 @@ class ExpressiveButtonGroup<T> extends StatelessWidget {
         : isSelected
             ? () {}
             : () => onSelected(item.value);
-    final style = ButtonStyle(shape: WidgetStateProperty.all<OutlinedBorder>(shape));
+    // Reduced-motion gate: the selection morph rides the button's own
+    // AnimatedTheme, which has no platform gate of its own, so the
+    // transition is made instant by zeroing its animation duration.
+    final style = ButtonStyle(
+      shape: WidgetStateProperty.all<OutlinedBorder>(shape),
+      animationDuration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : null,
+    );
 
     if (item.icon != null) {
       return isSelected

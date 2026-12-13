@@ -1,3 +1,4 @@
+import 'package:flutter/physics.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Vigor design system tokens
@@ -487,5 +488,57 @@ class VigorAnimation {
   static const Curve defaultCurve = Curves.easeOut;
   static const Curve entranceCurve = Curves.easeOutCubic;
   static const Curve exitCurve = Curves.easeInCubic;
-  // no bounce curve — violates Seijaku
+  // Amended rule (spec 015, FR-015): overshoot is allowed on every Material
+  // surface, never on color or opacity, never under reduced motion. The
+  // calm curves above stay for the standard-scheme fallback and for iOS
+  // Liquid Glass, where Expressive does not apply.
+
+  /// Expressive spatial springs, as [SpringSimulation] builders, so call
+  /// sites name a token instead of hand-rolling stiffness and damping.
+  /// Spatial springs may overshoot: they move shape and position, never
+  /// color or opacity.
+  static SpringSimulation expressiveSpatial({
+    required double start,
+    required double end,
+    double velocity = 0,
+  }) =>
+      SpringSimulation(Springs.expressiveDefaultSpatial, start, end, velocity);
+
+  static SpringSimulation expressiveFastSpatial({
+    required double start,
+    required double end,
+    double velocity = 0,
+  }) =>
+      SpringSimulation(Springs.expressiveFastSpatial, start, end, velocity);
+
+  static SpringSimulation expressiveSlowSpatial({
+    required double start,
+    required double end,
+    double velocity = 0,
+  }) =>
+      SpringSimulation(Springs.expressiveSlowSpatial, start, end, velocity);
+
+  /// Expressive effect springs, as [SpringSimulation] builders. These are
+  /// critically damped (damping ratio 1.0), so color and opacity never
+  /// overshoot, in either scheme.
+  static SpringSimulation expressiveEffects({
+    required double start,
+    required double end,
+    double velocity = 0,
+  }) =>
+      SpringSimulation(Springs.expressiveDefaultEffects, start, end, velocity);
+
+  static SpringSimulation expressiveFastEffects({
+    required double start,
+    required double end,
+    double velocity = 0,
+  }) =>
+      SpringSimulation(Springs.expressiveFastEffects, start, end, velocity);
+
+  static SpringSimulation expressiveSlowEffects({
+    required double start,
+    required double end,
+    double velocity = 0,
+  }) =>
+      SpringSimulation(Springs.expressiveSlowEffects, start, end, velocity);
 }
