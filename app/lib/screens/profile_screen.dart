@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import '../config/api_config.dart';
@@ -220,7 +220,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     shape: BoxShape.circle,
                     border: Border.all(color: VigorColors.stone, width: 2),
                   ),
-                  child: CachedNetworkImage(
+                  // Temporary bridge for octo_image (via
+                  // CachedNetworkImage), which still reads the legacy
+                  // Theme (plan V-4). Remove when it migrates.
+                  // ignore: deprecated_member_use
+                  child: MaterialUiCompatibilityBridge(
+                    child: CachedNetworkImage(
                     imageUrl: '${ApiConfig.avatarUrl(user.id)}?v=$_avatarVersion',
                     imageBuilder: (context, imageProvider) => CircleAvatar(
                       radius: 36,
@@ -235,6 +240,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       name: '${user.profile.firstName} ${user.profile.lastName}',
                       email: user.email,
                       radius: 36,
+                    ),
                     ),
                   ),
                 ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../config/api_config.dart';
@@ -292,7 +292,11 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
       child: Row(
         children: [
           if (_ownerUserId != null)
-            CachedNetworkImage(
+            // Temporary bridge for octo_image (via CachedNetworkImage),
+            // which still reads the legacy Theme (plan V-4).
+            // ignore: deprecated_member_use
+            MaterialUiCompatibilityBridge(
+              child: CachedNetworkImage(
               imageUrl: ApiConfig.avatarUrl(_ownerUserId!),
               imageBuilder: (context, imageProvider) => CircleAvatar(
                 radius: 18,
@@ -305,6 +309,7 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
               errorWidget: (context, url, error) => DefaultAvatar(
                 name: _ownerName,
                 radius: 18,
+              ),
               ),
             ),
           const SizedBox(width: VigorSpacing.sm),
