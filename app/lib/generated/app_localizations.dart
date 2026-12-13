@@ -1584,6 +1584,24 @@ abstract class AppLocalizations {
   /// **'Custom Prompt (optional)'**
   String get customPromptOptional;
 
+  /// No description provided for @defaultPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Default Prompt'**
+  String get defaultPrompt;
+
+  /// No description provided for @defaultPromptHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Standing guidance added to every generated training, e.g. avoid high-impact jumps'**
+  String get defaultPromptHint;
+
+  /// No description provided for @useDefaultPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Use default prompt'**
+  String get useDefaultPrompt;
+
   /// No description provided for @focusOnUpperBody.
   ///
   /// In en, this message translates to:

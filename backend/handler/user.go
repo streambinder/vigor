@@ -73,6 +73,7 @@ func postUserUpdate(c *fiber.Ctx) error {
 		Language:  req.Language,
 		Height:    req.Height,
 		Weight:    req.Weight,
+		Prompt:    req.Prompt,
 		Data:      req.Data,
 	})
 	if err != nil {

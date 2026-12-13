@@ -21,6 +21,8 @@ class PostUserUpdateRequest {
   final double height;
   @JsonKey(name: 'weight')
   final double weight;
+  @JsonKey(name: 'prompt')
+  final String? prompt;
   @JsonKey(name: 'data', defaultValue: {})
   final Map<String, dynamic> data;
 
@@ -32,6 +34,7 @@ class PostUserUpdateRequest {
     required this.language,
     required this.height,
     required this.weight,
+    this.prompt,
     required this.data,
   });
 

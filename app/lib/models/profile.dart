@@ -31,6 +31,8 @@ class Profile {
   final double height;
   @JsonKey(name: 'weight')
   final double weight;
+  @JsonKey(name: 'prompt', defaultValue: '')
+  final String prompt;
   @JsonKey(name: 'health_disconnected')
   final bool healthDisconnected;
   @JsonKey(name: 'data', defaultValue: {})
@@ -46,6 +48,7 @@ class Profile {
     required this.language,
     required this.height,
     required this.weight,
+    required this.prompt,
     required this.healthDisconnected,
     required this.data,
     required this.userId,

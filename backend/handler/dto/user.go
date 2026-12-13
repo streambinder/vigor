@@ -42,6 +42,7 @@ type PostUserUpdateRequest struct {
 	Language  string         `json:"language"`
 	Height    float64        `json:"height"`
 	Weight    float64        `json:"weight"`
+	Prompt    *string        `json:"prompt"`
 	Data      map[string]any `json:"data"`
 }
 

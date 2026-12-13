@@ -794,6 +794,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get customPromptOptional => 'カスタムプロンプト（任意）';
 
   @override
+  String get defaultPrompt => 'Default Prompt';
+
+  @override
+  String get defaultPromptHint =>
+      'Standing guidance added to every generated training, e.g. avoid high-impact jumps';
+
+  @override
+  String get useDefaultPrompt => 'Use default prompt';
+
+  @override
   String get focusOnUpperBody => '例：上半身に集中';
 
   @override

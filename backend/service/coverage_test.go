@@ -82,7 +82,7 @@ func setupCoverageDB(t *testing.T) *gorm.DB {
 		`CREATE TABLE profiles (
 			user_id TEXT PRIMARY KEY, first_name TEXT, last_name TEXT,
 			birthdate DATETIME, gender TEXT, language TEXT,
-			height REAL, weight REAL, health_disconnected BOOLEAN, data TEXT,
+			height REAL, weight REAL, prompt TEXT, health_disconnected BOOLEAN, data TEXT,
 			created_at DATETIME, updated_at DATETIME
 		)`,
 		`CREATE TABLE reports (

@@ -50,6 +50,12 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
   final _promptController = TextEditingController();
   final _random = Random();
 
+  // the stored default prompt, when set: pre-filled into the prompt field
+  // on open (training only, never during calibration) and removable
+  // per generation with the toggle below
+  String? _storedPrompt;
+  bool _useDefaultPrompt = false;
+
   late int _duration; // minutes, range: 10-180
 
   EquipmentMode _equipmentMode = EquipmentMode.bodyweight;
@@ -108,7 +114,54 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
     _isCalibrating =
         context.read<ServiceLocator>().isCalibratingNotifier.value;
     if (_isCalibrating) _applyCalibrationLocks();
+    _applyDefaultPrompt();
     _refreshCalibrationState();
+  }
+
+  /// pre-fills the prompt field with the stored default prompt, so the
+  /// user types the request after it in the same editable field.
+  /// Never during calibration: the prompt must stay empty there.
+  void _applyDefaultPrompt() {
+    if (_isCalibrating) return;
+    final stored = context
+        .read<AuthProvider>()
+        .currentUser
+        ?.profile
+        .prompt
+        .trim();
+    if (stored == null || stored.isEmpty) return;
+    _storedPrompt = stored;
+    _useDefaultPrompt = true;
+    // trailing blank line separates the standing guidance from the
+    // request the user types after it; the send path trims the text
+    _promptController.text = '$stored\n\n';
+  }
+
+  /// removes the stored default prompt from the field when present
+  /// verbatim; user-edited text stays as edited
+  void _removeStoredPromptFromField() {
+    final stored = _storedPrompt;
+    if (stored == null || stored.isEmpty) return;
+    final text = _promptController.text;
+    if (text == stored) {
+      _promptController.text = '';
+    } else if (text.startsWith(stored)) {
+      _promptController.text =
+          text.substring(stored.length).replaceFirst(RegExp(r'^\n+'), '');
+    } else if (text.contains(stored)) {
+      _promptController.text = text.replaceFirst(stored, '').trim();
+    }
+  }
+
+  /// appends the stored default prompt to the field, once, when the
+  /// field does not already contain it verbatim
+  void _appendStoredPromptToField() {
+    final stored = _storedPrompt;
+    if (stored == null || stored.isEmpty) return;
+    final text = _promptController.text;
+    if (text.contains(stored)) return;
+    _promptController.text =
+        text.trim().isEmpty ? stored : '${text.trim()}\n\n$stored';
   }
 
   /// locks generation to Auto-only: training mode and every tuning
@@ -1017,9 +1070,19 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
           placeholder: l10n.focusOnUpperBody,
           maxLines: 2,
           minLines: 1,
-          maxLength: 500,
+          maxLength: 1000,
         ),
         const SizedBox(height: VigorSpacing.md),
+
+        // Default prompt toggle: shown only with a stored prompt,
+        // in training mode, never during calibration
+        if (_storedPrompt != null &&
+            _storedPrompt!.isNotEmpty &&
+            !_isCalibrating &&
+            _sessionMode == _SessionMode.training) ...[
+          _buildDefaultPromptToggle(),
+          const SizedBox(height: VigorSpacing.md),
+        ],
 
         if (_sessionMode == _SessionMode.training) ...[
           // Warmup/cooldown toggle
@@ -1045,6 +1108,31 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
           // Goals selection
           _buildGoalsSection(),
         ],
+      ],
+    );
+  }
+
+  Widget _buildDefaultPromptToggle() {
+    final l10n = AppLocalizations.of(context);
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            l10n.useDefaultPrompt,
+            style: VigorTypography.body,
+          ),
+        ),
+        AdaptiveSwitch(
+          value: _useDefaultPrompt,
+          onChanged: (value) => setState(() {
+            _useDefaultPrompt = value;
+            if (value) {
+              _appendStoredPromptToField();
+            } else {
+              _removeStoredPromptFromField();
+            }
+          }),
+        ),
       ],
     );
   }
@@ -1707,9 +1795,15 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
                         selected: {_sessionMode},
                         onSelectionChanged: (selected) => setState(() {
                           _sessionMode = selected.first;
-                          if (_sessionMode == _SessionMode.flow &&
-                              _duration > 60) {
-                            _duration = 60;
+                          if (_sessionMode == _SessionMode.flow) {
+                            if (_duration > 60) {
+                              _duration = 60;
+                            }
+                            // flow generation is out of scope for the
+                            // default prompt: strip the stored block so
+                            // a flow never carries it unless typed by hand
+                            _removeStoredPromptFromField();
+                            _useDefaultPrompt = false;
                           }
                         }),
                         showSelectedIcon: false,

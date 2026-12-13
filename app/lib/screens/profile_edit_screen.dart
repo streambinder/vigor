@@ -61,6 +61,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
   final _limitationController = TextEditingController();
   final _conditionController = TextEditingController();
   final _favoriteExerciseController = TextEditingController();
+  final _promptController = TextEditingController();
 
   @override
   void initState() {
@@ -83,6 +84,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
     _originalLanguage = _language;
     _height = p.height > 0 ? p.height : 170;
     _weight = p.weight > 0 ? p.weight : 70;
+    _promptController.text = p.prompt;
 
     try {
       if (p.data.isNotEmpty) {
@@ -125,6 +127,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
     _limitationController.dispose();
     _conditionController.dispose();
     _favoriteExerciseController.dispose();
+    _promptController.dispose();
     super.dispose();
   }
 
@@ -191,6 +194,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
         language: _language,
         height: _height,
         weight: _weight,
+        prompt: _promptController.text.trim(),
         data: data,
       );
 
@@ -249,7 +253,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
           key: _formKey,
           child: ListView.builder(
             padding: VigorSpacing.paddingLg,
-            itemCount: isCompletion ? 5 : 4,
+            itemCount: isCompletion ? 6 : 5,
             itemBuilder: (context, index) {
               final adjustedIndex = isCompletion ? index : index + 1;
               switch (adjustedIndex) {
@@ -284,11 +288,20 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                   );
                 case 3:
                   return Padding(
-                    padding: const EdgeInsets.only(bottom: VigorSpacing.lg),
+                    padding: const EdgeInsets.only(bottom: VigorSpacing.xl),
                     child: _buildSection(
                       title: l10n.favorites,
                       icon: Icons.favorite,
                       children: [_buildPreferencesContent(l10n)],
+                    ),
+                  );
+                case 4:
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: VigorSpacing.lg),
+                    child: _buildSection(
+                      title: l10n.defaultPrompt,
+                      icon: Icons.edit_note,
+                      children: [_buildDefaultPromptContent(l10n)],
                     ),
                   );
                 default:
@@ -546,6 +559,33 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
         EquipmentSelector(
           selected: _favoriteEquipment,
           onChanged: (updated) => setState(() => _favoriteEquipment = updated),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildDefaultPromptContent(AppLocalizations l10n) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildFieldLabel(l10n.defaultPrompt, hint: l10n.optionalLeaveEmpty),
+        const SizedBox(height: VigorSpacing.sm),
+        TextFormField(
+          controller: _promptController,
+          decoration: InputDecoration(
+            border: const OutlineInputBorder(),
+            hintText: l10n.defaultPromptHint,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: VigorSpacing.md,
+              vertical: VigorSpacing.md,
+            ),
+          ),
+          style: VigorTypography.body,
+          keyboardType: TextInputType.multiline,
+          textCapitalization: TextCapitalization.sentences,
+          minLines: 3,
+          maxLines: 6,
+          maxLength: 500,
         ),
       ],
     );
