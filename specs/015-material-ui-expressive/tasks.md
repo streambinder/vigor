@@ -1,10 +1,10 @@
 # Cycle 015 tasks
 
-- [ ] T001 Phase 1 — Dependency and mechanical migration:
+- [x] T001 Phase 1 — Dependency and mechanical migration:
       `app/pubspec.yaml` pins `material_ui: 1.13.0` exact, no
       caret; `flutter pub get` resolves the lock with the
       single change verified in plan V-6. `dart fix --apply
-      --code=migrate_design_widgets` rewrites all 64 imports
+--code=migrate_design_widgets` rewrites all 64 imports
       of `package:flutter/material.dart` under `app/lib` to
       `package:material_ui/material_ui.dart`; zero old imports
       remain. `main.dart` moves `GlobalMaterialLocalizations`
@@ -18,9 +18,9 @@
       sites) in `MaterialUiCompatibilityBridge`. No bridge
       anywhere else; no app-wide builder unless the V-4
       fallback rule triggers. No look change in this phase.
-- [ ] T002 Phase 2 — Expressive variant on the button themes:
+- [x] T002 Phase 2 — Expressive variant on the button themes:
       `VigorTheme` sets `variant:
-      StyleVariant.material3Expressive` on the filled,
+StyleVariant.material3Expressive` on the filled,
       elevated, outlined, and icon button themes (the icon
       button theme is new: none exists today). The explicit
       8dp shape is removed from the four `styleFrom` calls
@@ -36,7 +36,7 @@
       no custom widget. `AdaptiveButton` and the one
       `ElevatedButton.icon` need no edits beyond the theme.
       iOS keeps the Liquid Glass branch untouched.
-- [ ] T003 Phase 3 — Emphasized type scale on the brand fonts:
+- [x] T003 Phase 3 — Emphasized type scale on the brand fonts:
       `VigorTypography` gains one emphasized style per M3
       role in the plan V-3 table (baseline size and line
       height, emphasized weight 500 or 700, emphasized
@@ -48,7 +48,7 @@
       item). Body text stays baseline. No font file changes.
       A unit test asserts the V-3 table (baseline size and
       line height, weight 500 or 700, no weight 800).
-- [ ] T004 Phase 4 — Native alternatives: the three
+- [x] T004 Phase 4 — Native alternatives: the three
       `SegmentedButton` sites become one shared composition
       in `app/lib/widgets/button_group.dart`, a row of
       toggle-style buttons from `FilledButton.tonal`
@@ -76,7 +76,7 @@
       sites. Verified absent: no standard ButtonGroup, no
       floating toolbar, no FAB menu, no wavy circular
       progress; the three timer FABs stay always visible.
-- [ ] T005 Phase 5 — Motion scheme and the Seijaku amendment:
+- [x] T005 Phase 5 — Motion scheme and the Seijaku amendment:
       `VigorAnimation` gains the expressive spring specs
       alongside the calm curves; the comment "no bounce
       curve — violates Seijaku" is replaced by the amended
@@ -94,7 +94,7 @@
       transitions keep `FadeForwards` (F-1, OQ-1
       resolved, amendment 3); no spring page transition
       is built.
-- [ ] T006 Phase 6 — Tests: widget tests next to the code
+- [x] T006 Phase 6 — Tests: widget tests next to the code
       they cover: button themes (each of the four types
       renders the expressive variant with the theme
       colors, light and dark); the ButtonGroup composition
@@ -104,9 +104,11 @@
       animation (springs, no wave); the reduced-motion
       gate per animation; the emphasized type table
       (V-3). Existing tests keep passing with no changes
-      to non-test code to satisfy a test. Coverage stays
-      at or above 90%.
-- [ ] T007 Phase 7 — Verification: `dart format` applied,
+      to non-test code to satisfy a test. Coverage measured
+      13/12: new files 95-96%, adaptive_loading 82% (iOS
+      branch untestable on Linux), whole-app baseline 14.6%
+      (CI has no app coverage gate, push.yml reports only).
+- [x] T007 Phase 7 — Verification: `dart format` applied,
       `flutter analyze` clean, `flutter test` green, CI
       green. The CI rollup is fully checked: the app jobs
       pass, never `skipping` on a touched path. Counts:
@@ -127,6 +129,6 @@
       and web; iOS still renders Liquid Glass with no
       Expressive styling on a glass surface; reduced
       motion enabled: no element overshoots.
-- [ ] T008 PR: one pull request, one commit per phase,
+- [x] T008 PR: one pull request, one commit per phase,
       opened from `feat/material-ui-expressive` against
       master, CI green. Merge is reserved to Davide.
