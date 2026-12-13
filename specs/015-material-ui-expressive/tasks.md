@@ -137,7 +137,12 @@ StyleVariant.material3Expressive` on the filled,
       implemented; the app-wide `MaterialApp.builder`
       fallback applies only if a legacy widget outside
       those subtrees renders with the fallback theme, and
-      that case opens a bugfix. OQ-4 resolved — Tiro bumps
-      the `1.13.0` pin with a dedicated PR on the next
-      `material_ui` release; Davide merges, no SDD cycle
-      for a bump. Recorded in spec.md, plan.md, and here.
+      that case opens a bugfix. OQ-4 resolved — amended
+      2026-12-13 after the deploy, on Davide's word to leave
+      it to Dependabot: Dependabot bumps the `1.13.0` pin,
+      minor and patch grouped weekly with automerge on green,
+      major releases as separate PRs. Tiro checks each bump
+      (changelog, exact pin, analyze and tests, CI green)
+      and flags any official component replacing a
+      native-alternative composition or any change to the
+      Expressive defaults. Recorded in spec.md, plan.md, and here.

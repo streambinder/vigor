@@ -14,10 +14,14 @@ components in this cycle; the Seijaku no-bounce rule amended for
 Material surfaces; the emphasized type scale on the brand fonts;
 iOS Liquid Glass out of scope (the Q-001 assumption is confirmed
 by this ratification as-is); the exact pin `material_ui 1.13.0`.
-Q-007 closed 2026-12-13 by Davide: Tiro bumps the pin on the
-next `material_ui` release, with a dedicated PR (changelog
-verified, CI green); Davide merges, no SDD cycle for a bump.
-OQ-3 closed the same day: subtree-first bridge placement is
+Q-007 closed 2026-12-13 by Davide, amended the same day after
+the deploy: Dependabot bumps the pin, minor and patch grouped
+weekly with automerge on green, major releases as separate PRs.
+Tiro's checks on each `material_ui` bump: the changelog, the
+exact pin in `pubspec.yaml` and the lock, analyze and tests, CI
+green. He flags it if a release adds an official component that
+replaces one of this cycle's native-alternative compositions, or
+changes the Expressive defaults. OQ-3 closed the same day: subtree-first bridge placement is
 confirmed as implemented, and the app-wide `MaterialApp.builder`
 fallback applies only if a legacy widget outside those subtrees
 renders with the fallback theme, in which case a bugfix opens.
@@ -1174,7 +1178,11 @@ ratification. Nothing here is decided until ratified.
   expressive, by Story 3.**
 - Q-007: The pin is exact `1.13.0`. Confirm. Who bumps the
   pin on the next `material_ui` release: this cycle tracks
-  it, or a later cycle does? **Closed 2026-12-13 by Davide:
-  Tiro bumps the pin with a dedicated PR (changelog
-  verified, CI green); Davide merges, no SDD cycle for a
-  bump.**
+  it, or a later cycle does? **Closed 2026-12-13 by Davide,
+  amended the same day after the deploy: Dependabot bumps
+  the pin, minor and patch grouped weekly with automerge on
+  green, major releases as separate PRs. Tiro checks each
+  bump: the changelog, the exact pin in `pubspec.yaml` and
+  the lock, analyze and tests, CI green, and flags any
+  official component that replaces a native-alternative
+  composition or any change to the Expressive defaults.**
