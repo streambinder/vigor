@@ -792,15 +792,13 @@ class _HomePageState extends State<HomePage> with AppEventSubscriber<HomePage>, 
               const SizedBox(height: VigorSpacing.sm),
               ClipRRect(
                 borderRadius: BorderRadius.circular(4),
-                child: LinearProgressIndicator(
+                child: ExpressiveLinearProgress(
                   value: fraction,
                   minHeight: 8,
                   backgroundColor: Theme.of(context).brightness == Brightness.dark
                       ? Colors.white.withValues(alpha: 0.1)
                       : VigorColors.stone.withValues(alpha: 0.2),
-                  valueColor: AlwaysStoppedAnimation<Color>(
-                    VigorColors.indigoAdaptive(context),
-                  ),
+                  color: VigorColors.indigoAdaptive(context),
                 ),
               ),
             ],

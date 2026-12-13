@@ -18,6 +18,7 @@ import '../services/progress_service.dart';
 import '../services/preferences_service.dart';
 import '../services/user_service.dart';
 import '../widgets/adaptive/adaptive.dart';
+import '../widgets/button_group.dart';
 import '../widgets/equipment_selector.dart';
 import '../widgets/user_select_dialog.dart';
 import '../theme/liquid_glass_theme.dart';
@@ -502,44 +503,43 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
             }
             return SizedBox(
               width: double.infinity,
-              child: SegmentedButton<EquipmentMode>(
-                segments: [
-                  ButtonSegment(
+              child: ExpressiveButtonGroup<EquipmentMode>(
+                items: [
+                  ExpressiveButtonGroupItem(
                     value: EquipmentMode.bodyweight,
                     label: Text(
                       l10n.bodyweight,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    icon: const Icon(Icons.accessibility_new, size: 16),
+                    icon: Icons.accessibility_new,
                   ),
-                  ButtonSegment(
+                  ExpressiveButtonGroupItem(
                     value: EquipmentMode.gym,
                     label: Text(
                       l10n.gym,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    icon: const Icon(Icons.fitness_center, size: 16),
+                    icon: Icons.fitness_center,
                   ),
-                  ButtonSegment(
+                  ExpressiveButtonGroupItem(
                     value: EquipmentMode.custom,
                     label: Text(
                       l10n.custom,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    icon: const Icon(Icons.build, size: 16),
+                    icon: Icons.build,
                   ),
                 ],
-                selected: {_equipmentMode},
-                onSelectionChanged: (Set<EquipmentMode> selected) {
+                selected: _equipmentMode,
+                onSelected: (mode) {
                   setState(() {
-                    _equipmentMode = selected.first;
+                    _equipmentMode = mode;
                   });
                   _loadAvailableTypes();
                 },
-                showSelectedIcon: false,
               ),
             );
           },
@@ -1772,9 +1772,9 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
                               : VigorColors.persimmon,
                         ),
                       ),
-                      child: SegmentedButton<_SessionMode>(
-                        segments: [
-                          ButtonSegment(
+                      child: ExpressiveButtonGroup<_SessionMode>(
+                        items: [
+                          ExpressiveButtonGroupItem(
                             value: _SessionMode.training,
                             label: Text(
                               l10n.trainingRoutines,
@@ -1782,7 +1782,7 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          ButtonSegment(
+                          ExpressiveButtonGroupItem(
                             value: _SessionMode.flow,
                             enabled: !_isCalibrating,
                             label: const Text(
@@ -1792,9 +1792,9 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
                             ),
                           ),
                         ],
-                        selected: {_sessionMode},
-                        onSelectionChanged: (selected) => setState(() {
-                          _sessionMode = selected.first;
+                        selected: _sessionMode,
+                        onSelected: (mode) => setState(() {
+                          _sessionMode = mode;
                           if (_sessionMode == _SessionMode.flow) {
                             if (_duration > 60) {
                               _duration = 60;
@@ -1806,7 +1806,6 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
                             _useDefaultPrompt = false;
                           }
                         }),
-                        showSelectedIcon: false,
                       ),
                     ),
                   ),
