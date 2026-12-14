@@ -1756,7 +1756,7 @@
     "reference": "https://doi.org/10.1249/MSS.0000000000001682",
     "area": "nutrition",
     "tags": ["hydration", "dehydration", "cognition", "attention"],
-    "content": "Dehydration impairs cognition even at low body-mass losses: across 33 studies the overall effect was -0.21, largest for attention (-0.52) and motor coordination (-0.40). Protect fluid status when skill, tactics and decision-making matter, not only for physical output."
+    "content": "Dehydration impairs cognition mainly once body-mass loss exceeds 2%: across 33 studies the overall effect was -0.21, largest for attention (-0.52) and motor coordination (-0.40). Protect fluid status when skill, tactics and decision-making matter, not only for physical output."
   },
   {
     "reference": "https://doi.org/10.3389/fphys.2025.1455055",
@@ -1845,7 +1845,7 @@
     "reference": "https://doi.org/10.1519/jsc.0000000000002369",
     "area": "assessment",
     "tags": ["load-velocity", "1RM", "deadlift"],
-    "content": "Submaximal load-velocity profiling predicts deadlift one-repetition maximum reliably, with the 20-90% load range giving the most reliable prediction model in resistance-trained athletes."
+    "content": "Submaximal load-velocity profiling gives highly repeatable deadlift 1RM estimates, with the 20-90% load range the most reliable model, but all models substantially overestimate the actual 1RM, so do not use them to set daily loads."
   },
   {
     "reference": "https://doi.org/10.1123/ijspp.2019-0918",
@@ -2305,5 +2305,71 @@
     "area": "conditioning",
     "tags": ["heat acclimation", "endurance", "time trial", "plasma volume"],
     "content": "Heat acclimation over about eight 90-minute exposures improves time-trial performance by about 3% and time to exhaustion by about 49%, while expanding plasma volume and lowering core temperature. Adapt in heat before hot competition."
+  },
+  {
+    "reference": "https://doi.org/10.1519/JSC.0000000000005374",
+    "area": "conditioning",
+    "tags": ["hiit", "sprint-interval-training", "vo2max", "endurance"],
+    "content": "Use 3-6 intervals of 4-5 minutes at 80-95% of maximal aerobic velocity, 2-3 times weekly, to raise VO2max more than sprint intervals do, though most outcomes are low-quality evidence."
+  },
+  {
+    "reference": "https://doi.org/10.1249/MSS.0000000000003795",
+    "area": "physiology",
+    "tags": [
+      "intensity",
+      "terminology",
+      "acsm",
+      "consensus",
+      "perceived-exertion"
+    ],
+    "content": "Use five standard intensity levels — very low, low, moderate, high, very high — with matching effort descriptors from very easy to very hard, and drop vague terms like light or heavy."
+  },
+  {
+    "reference": "https://doi.org/10.1038/s41598-025-10652-4",
+    "area": "conditioning",
+    "tags": ["plyometrics", "jump", "sprint", "agility", "body-composition"],
+    "content": "In trained adults, plyometric training improves jump, sprint, agility and squat strength across 70 trials, with the largest gains in standing long jump (SMD 1.34) and reactive strength (0.80), plus lower body fat."
+  },
+  {
+    "reference": "https://doi.org/10.7759/cureus.90322",
+    "area": "biomechanics",
+    "tags": ["running", "cadence", "loading-rate", "injury-prevention"],
+    "content": "Raise running cadence by 5-10% to cut vertical loading rates and joint stress, which may lower overuse injury risk without hurting running economy."
+  },
+  {
+    "reference": "https://doi.org/10.3390/jfmk10020230",
+    "area": "assessment",
+    "tags": ["force-plates", "vertical-jump", "recovery", "monitoring"],
+    "content": "Track vertical jump height on force plates after hard training: expect a dip on days 1-2 and full recovery by day 3 before loading hard again."
+  },
+  {
+    "reference": "https://doi.org/10.3390/nu18060909",
+    "area": "nutrition",
+    "tags": ["supplements", "creatine", "protein", "omega-3", "recovery"],
+    "content": "In trained athletes, creatine best supports strength (SMD 0.46), protein best supports endurance (SMD 0.28), and omega-3 best supports recovery (SMD 0.40); match the supplement to the training goal."
+  },
+  {
+    "reference": "https://doi.org/10.3389/fnut.2026.1742464",
+    "area": "nutrition",
+    "tags": ["melatonin", "endurance", "recovery", "muscle-damage"],
+    "content": "Evening melatonin (6-10 mg) taken more than six hours before exercise moderately improves endurance (SMD 0.58) and lowers creatine kinase (SMD 0.59), aiding recovery during intense training blocks."
+  },
+  {
+    "reference": "https://doi.org/10.3389/fnut.2026.1868555",
+    "area": "nutrition",
+    "tags": ["nitrate", "beetroot", "doms", "soreness", "recovery"],
+    "content": "Beetroot nitrate reduces muscle soreness at 24 hours (SMD -0.67) and 48 hours (SMD -1.18), while watermelon plus citrulline helps only at 24 hours (SMD -0.97); neither works by 72 hours."
+  },
+  {
+    "reference": "https://doi.org/10.3389/fnut.2026.1860234",
+    "area": "nutrition",
+    "tags": [
+      "protein",
+      "whey",
+      "lean-mass",
+      "resistance-training",
+      "dose-response"
+    ],
+    "content": "With resistance training, whey protein adds the most lean mass (+1.24 kg vs placebo), with gains plateauing near 30-35 g per day; milk and casein rank next."
   }
 ]
