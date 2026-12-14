@@ -114,11 +114,11 @@ historical record: later changes never rewrite its prescription.
 
 Every feature change and every domain change follows the
 specification cycle: specify, plan, tasks, implement, verify,
-converge. The artifacts live in `specs/NNN-<short-name>/` at the
-repository root. A completed feature directory is an immutable
+converge. The artifacts live in `.github/specs/NNN-<short-name>/`.
+A completed feature directory is an immutable
 historical record. A bugfix and a small change skip the cycle; the
 pull request body states the rationale. A significant decision goes
-to the decision register under `.specify/memory/decisions/`, in
+to the decision register under `.github/.specify/memory/decisions/`, in
 MADR format, one file per decision. A decision is a draft until
 the owner ratifies it. An accepted decision is reused; a superseded
 decision stays in the register and names its successor.
@@ -153,9 +153,29 @@ without further sources.
   authored file before the push.
 - Codespell checks every text file in CI. Authored text passes
   codespell before the push.
-- Spec Kit manages the files under `.specify/`, except
-  `.specify/memory/`. Nobody edits a managed file by hand. The lint
+- Spec Kit manages the files under `.github/.specify/`, except
+  `.github/.specify/memory/`. Nobody edits a managed file by hand. The lint
   pipeline excludes the managed subtrees through one targeted rule.
+
+### Spec Kit project root
+
+- The Spec Kit project root is `.github/`. The decision
+  register lives at `.github/.specify/memory/decisions/`.
+- Run CLI commands from inside `.github`, or export
+  `SPECIFY_INIT_DIR=.github`. Run the scripts as
+  `.github/.specify/scripts/bash/...` from the repository
+  root.
+- Set `SPECIFY_FEATURE_DIRECTORY` to a project-root-relative
+  value such as `specs/016-x`, or to an absolute path. Never
+  set it to a repository-root-relative value.
+- The scripts return `.github` as `REPO_ROOT`. The code, the
+  tests, and the Git operations use the repository root.
+  Never run a `go test`, `flutter test`, `go generate`,
+  `flutter pub get`, or Git command with `.github` as its
+  working directory on the strength of `REPO_ROOT` alone.
+- Never run `specify init --here` from the repository root:
+  it recreates a blank root `.specify/`. Refresh the
+  scaffolding only from inside `.github`.
 
 ## Governance
 
@@ -165,4 +185,4 @@ review checks compliance with this constitution. A rule that proves
 wrong is amended through a recorded decision; the rule is never
 silently ignored.
 
-**Version**: 1.0.0 | **Ratified**: pending | **Last Amended**: —
+**Version**: 1.1.0 | **Ratified**: pending | **Last Amended**: 2026-12-14
