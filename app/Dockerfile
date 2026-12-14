@@ -1,5 +1,5 @@
 # hadolint ignore=DL3006
-FROM ghcr.io/adrianjagielak/flutter:3.50.2 AS builder
+FROM ghcr.io/adrianjagielak/flutter:3.50.3 AS builder
 
 WORKDIR /app
 
