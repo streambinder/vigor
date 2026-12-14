@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-14
 
-**Status**: Ratified by Davide on 2026-12-14.
+**Status**: Complete
 
 **Input**: User description: «FASE 3 — vigor: spec in bozza + PR di spec per lo spostamento Spec Kit in .github».
 
