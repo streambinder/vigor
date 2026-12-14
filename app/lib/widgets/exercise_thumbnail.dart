@@ -1,20 +1,23 @@
+import 'dart:typed_data';
+
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../design/tokens.dart';
 import '../models/exercise.dart';
 import '../services/exercise_player_service.dart';
-import 'cached_exercise_image.dart';
 
-/// Row thumbnail for an exercise: the still for animated exercises, the
-/// GIF otherwise, the no-image placeholder when neither exists.
+/// Row thumbnail for an exercise: the still by default, the no-image
+/// placeholder when the exercise has no still.
 ///
 /// The stills are fetched once per app run through the player service and
-/// shared by every row. While they load, or when the fetch fails, the
-/// thumbnail falls back to the GIF behavior so rows never break.
+/// shared by every row. The variant matches the profile gender; any
+/// gender other than female defaults to male (Q-006, decided
+/// 2026-12-14).
 class ExerciseThumbnail extends StatelessWidget {
   final Exercise? exercise;
   final ExercisePlayerService playerService;
+  final String gender;
+  final bool showPlayBadge;
   final double width;
   final double height;
   final BorderRadius? borderRadius;
@@ -23,6 +26,8 @@ class ExerciseThumbnail extends StatelessWidget {
     super.key,
     required this.exercise,
     required this.playerService,
+    this.gender = 'male',
+    this.showPlayBadge = true,
     required this.width,
     required this.height,
     this.borderRadius,
@@ -36,20 +41,12 @@ class ExerciseThumbnail extends StatelessWidget {
       height: height,
       child: ex == null
           ? _placeholder()
-          : FutureBuilder<Map<String, String>>(
-              future: playerService.animatedExercises(),
+          : FutureBuilder<Map<String, ExerciseStillVariants>>(
+              future: playerService.stills(),
               builder: (context, snapshot) {
-                final still = snapshot.data?[ex.id];
-                if (still != null) {
-                  return _still(still);
-                }
-                if (CachedExerciseImage.isValidUrl(ex.reference)) {
-                  return CachedExerciseImage(
-                    imageUrl: ex.reference,
-                    width: width,
-                    height: height,
-                    borderRadius: borderRadius,
-                  );
+                final bytes = snapshot.data?[ex.id]?.bytesFor(gender);
+                if (bytes != null) {
+                  return _still(bytes, ex.id);
                 }
                 return _placeholder();
               },
@@ -57,7 +54,7 @@ class ExerciseThumbnail extends StatelessWidget {
     );
   }
 
-  Widget _still(String svg) {
+  Widget _still(Uint8List bytes, String exerciseId) {
     return ClipRRect(
       borderRadius: borderRadius ?? BorderRadius.zero,
       child: Container(
@@ -67,29 +64,39 @@ class ExerciseThumbnail extends StatelessWidget {
             Center(
               child: Padding(
                 padding: const EdgeInsets.all(6),
-                child: SvgPicture.string(
-                  svg,
+                child: Image.memory(
+                  bytes,
                   width: width,
                   height: height,
                   fit: BoxFit.contain,
                 ),
               ),
             ),
-            Positioned(
-              right: 2,
-              bottom: 2,
-              child: Container(
-                decoration: const BoxDecoration(
-                  color: Colors.black54,
-                  shape: BoxShape.circle,
-                ),
-                padding: const EdgeInsets.all(2),
-                child: const Icon(
-                  Icons.play_arrow,
-                  size: 14,
-                  color: Colors.white,
-                ),
-              ),
+            FutureBuilder<bool>(
+              future: showPlayBadge
+                  ? playerService.isAnimated(exerciseId)
+                  : Future.value(false),
+              builder: (context, snapshot) {
+                if (snapshot.data != true) {
+                  return const SizedBox.shrink();
+                }
+                return Positioned(
+                  right: 2,
+                  bottom: 2,
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      color: Colors.black54,
+                      shape: BoxShape.circle,
+                    ),
+                    padding: const EdgeInsets.all(2),
+                    child: const Icon(
+                      Icons.play_arrow,
+                      size: 14,
+                      color: Colors.white,
+                    ),
+                  ),
+                );
+              },
             ),
           ],
         ),

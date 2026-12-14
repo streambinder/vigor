@@ -243,26 +243,6 @@ func TestHealthRoutesCoverage(t *testing.T) {
 	expectStatus(t, status, http.StatusOK, body)
 }
 
-func TestProxyRouteCoverage(t *testing.T) {
-	app := Init()
-	setupHandlerDB(t)
-	setupHandlerKnowledge(t)
-
-	status, body := doReq(t, app, http.MethodGet, "/proxy/image", nil, nil)
-	expectStatus(t, status, http.StatusBadRequest, body)
-	status, body = doReq(t, app, http.MethodGet, "/proxy/image?url=://broken", nil, nil)
-	expectStatus(t, status, http.StatusBadRequest, body)
-	status, body = doReq(t, app, http.MethodGet,
-		"/proxy/image?url=https%3A%2F%2Fexample.com%2Fx.png", nil, nil)
-	expectStatus(t, status, http.StatusForbidden, body)
-	status, body = doReq(t, app, http.MethodGet,
-		"/proxy/image?url=ftp%3A%2F%2Fraw.githubusercontent.com%2Fx.png", nil, nil)
-	expectStatus(t, status, http.StatusBadRequest, body)
-	// the upstream branches (upstream status, bad content type, too
-	// large, fetch failure) need a reachable allow-listed origin and
-	// are not exercised: the suite stays hermetic
-}
-
 func TestOAuthRouteCoverage(t *testing.T) {
 	app := Init()
 	db := setupHandlerDB(t)

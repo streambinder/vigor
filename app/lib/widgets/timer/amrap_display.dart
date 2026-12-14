@@ -1,12 +1,15 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import '../../design/tokens.dart';
 import '../../models/activity.dart';
 import '../../models/activity_ext.dart';
+import '../../providers/auth_provider.dart';
+import '../../services/service_locator.dart';
 import '../../theme/liquid_glass_theme.dart';
 import '../../timer/training_interval.dart';
 import '../../utils/exercise_modal.dart';
 import '../../utils/platform_helper.dart';
-import '../cached_exercise_image.dart';
+import '../exercise_thumbnail.dart';
 
 /// Display widget for AMRAP timer mode
 /// Shows global countdown, round counter, and current activity
@@ -39,6 +42,9 @@ class AmrapDisplay extends StatelessWidget {
     final screenWidth = MediaQuery.of(context).size.width;
     final imageSize = screenWidth * 0.4;
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final playerService = context.read<ServiceLocator>().exercisePlayerService;
+    final gender =
+        context.read<AuthProvider>().currentUser?.profile.gender ?? '';
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -61,7 +67,7 @@ class AmrapDisplay extends StatelessWidget {
           ),
         ),
         const SizedBox(height: VigorSpacing.lg),
-        if (exercise != null && CachedExerciseImage.isValidUrl(exercise.reference)) ...[
+        if (exercise != null) ...[
           GestureDetector(
             onTap: () => ExerciseModal.show(context, exercise),
             child: Container(
@@ -72,12 +78,13 @@ class AmrapDisplay extends StatelessWidget {
                 border: Border.all(color: VigorColors.persimmon, width: 3),
               ),
               child: ClipOval(
-                child: Image.network(
-                  CachedExerciseImage.proxyUrl(exercise.reference),
+                child: ExerciseThumbnail(
+                  exercise: exercise,
+                  playerService: playerService,
+                  gender: gender,
+                  showPlayBadge: false,
                   width: imageSize,
                   height: imageSize,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) => _buildPlaceholder(imageSize),
                 ),
               ),
             ),
@@ -92,15 +99,6 @@ class AmrapDisplay extends StatelessWidget {
         const SizedBox(height: VigorSpacing.sm),
         if (activity != null && (activity.reps > 0 || activity.modifiers.isNotEmpty)) _buildRepsChip(context, activity, isDark),
       ],
-    );
-  }
-
-  Widget _buildPlaceholder(double size) {
-    return Container(
-      width: size,
-      height: size,
-      color: VigorColors.stone.withValues(alpha: 0.1),
-      child: Icon(Icons.fitness_center, size: size * 0.4, color: VigorColors.stone.withValues(alpha: 0.5)),
     );
   }
 

@@ -1,7 +1,13 @@
+import 'dart:typed_data';
+
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import '../../design/tokens.dart';
 import '../../generated/app_localizations.dart';
 import '../../models/activity_ext.dart';
+import '../../providers/auth_provider.dart';
+import '../../services/exercise_player_service.dart';
+import '../../services/service_locator.dart';
 import '../../timer/base_timer_notifier.dart';
 import '../../timer/amrap_controller.dart';
 import '../../timer/emom_controller.dart';
@@ -10,7 +16,6 @@ import '../../timer/timer_controller.dart';
 import '../../timer/timer_mode.dart';
 import '../../timer/training_interval.dart';
 import '../../utils/knowledge_labels.dart';
-import '../cached_exercise_image.dart';
 import '../progress/expressive_linear_progress.dart';
 
 /// Inline timer section for embedding in TrainingDetailsScreen.
@@ -114,10 +119,12 @@ class InlineTimerSection extends StatelessWidget {
 
     final mode = notifier.currentMode ?? TimerMode.interval;
     final brightness = Theme.of(context).brightness;
-    final imageUrl = interval.exercise?.reference;
-    final hasImage = imageUrl != null && CachedExerciseImage.isValidUrl(imageUrl);
     final isRest = interval.type == IntervalType.rest;
     final l10n = AppLocalizations.of(context);
+    final playerService =
+        context.read<ServiceLocator>().exercisePlayerService;
+    final gender =
+        context.read<AuthProvider>().currentUser?.profile.gender ?? '';
 
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -127,7 +134,14 @@ class InlineTimerSection extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _buildMainDisplay(context, controller, interval, mode, hasImage, imageUrl, isRest, l10n),
+          FutureBuilder<Map<String, ExerciseStillVariants>>(
+            future: playerService.stills(),
+            builder: (context, snapshot) {
+              final bytes = snapshot.data?[interval.exercise?.id]
+                  ?.bytesFor(gender);
+              return _buildMainDisplay(context, controller, interval, mode, bytes, isRest, l10n);
+            },
+          ),
           _buildControlButtons(context, controller, mode, brightness),
         ],
       ),
@@ -177,22 +191,14 @@ class InlineTimerSection extends StatelessWidget {
     TimerController controller,
     TrainingInterval interval,
     TimerMode mode,
-    bool hasImage,
-    String? imageUrl,
+    Uint8List? bytes,
     bool isRest,
     AppLocalizations l10n,
   ) {
     // always use 220px fixed height — image or fallback background
     final exerciseFallbackIcon = isRest ? Icons.local_drink : fallbackIcon;
-    final background = hasImage && !isRest
-        ? Image.network(
-            CachedExerciseImage.proxyUrl(imageUrl!),
-            fit: BoxFit.cover,
-            errorBuilder: (_, _, _) => Container(
-              color: VigorColors.stone.withValues(alpha: 0.1),
-              child: Center(child: Icon(exerciseFallbackIcon, size: 120, color: VigorColors.stone.withValues(alpha: 0.3))),
-            ),
-          )
+    final background = bytes != null && !isRest
+        ? Image.memory(bytes, fit: BoxFit.cover)
         : Container(
             color: VigorColors.stone.withValues(alpha: 0.1),
             child: Center(child: Icon(exerciseFallbackIcon, size: 120, color: VigorColors.stone.withValues(alpha: 0.3))),

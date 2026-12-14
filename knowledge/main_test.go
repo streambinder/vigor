@@ -602,12 +602,74 @@ func TestGLBNodeNamesCoverage(t *testing.T) {
 	}
 }
 
+// testWebP builds a minimal valid WebP file with the given canvas
+// dimensions, VP8X chunk only: RIFF size + WEBP magic + VP8X
+// header. The bytes carry a decodable header, not a viewable image.
+func testWebP(width, height int) []byte {
+	data := make([]byte, 30)
+	copy(data[0:4], "RIFF")
+	binary.LittleEndian.PutUint32(data[4:8], uint32(len(data)-8))
+	copy(data[8:12], "WEBP")
+	copy(data[12:16], "VP8X")
+	binary.LittleEndian.PutUint32(data[16:20], 10)
+	data[24] = byte(width - 1)
+	data[25] = byte((width - 1) >> 8)
+	data[26] = byte((width - 1) >> 16)
+	data[27] = byte(height - 1)
+	data[28] = byte((height - 1) >> 8)
+	data[29] = byte((height - 1) >> 16)
+	return data
+}
+
+func TestWebPDimensionsCoverage(t *testing.T) {
+	vp8 := testWebP(256, 256)
+	copy(vp8[12:16], "VP8 ")
+	vp8[20], vp8[21], vp8[22] = 0, 0, 0
+	vp8[23], vp8[24], vp8[25] = 0x9d, 0x01, 0x2a
+	binary.LittleEndian.PutUint16(vp8[26:28], 256)
+	binary.LittleEndian.PutUint16(vp8[28:30], 128)
+	vp8l := testWebP(256, 256)[:25]
+	binary.LittleEndian.PutUint32(vp8l[4:8], uint32(len(vp8l)-8))
+	copy(vp8l[12:16], "VP8L")
+	vp8l[20] = 0x2f
+	binary.LittleEndian.PutUint32(vp8l[21:25], 255|(127<<14))
+	if width, height, err := webpDimensions(testWebP(256, 256)); err != nil || width != 256 || height != 256 {
+		t.Fatalf("webpDimensions VP8X = %dx%d, %v", width, height, err)
+	}
+	if width, height, err := webpDimensions(vp8); err != nil || width != 256 || height != 128 {
+		t.Fatalf("webpDimensions VP8 = %dx%d, %v", width, height, err)
+	}
+	if width, height, err := webpDimensions(vp8l); err != nil || width != 256 || height != 128 {
+		t.Fatalf("webpDimensions VP8L = %dx%d, %v", width, height, err)
+	}
+	for name, data := range map[string][]byte{
+		"short":        []byte("RIFF"),
+		"bad magic":    append([]byte("XXXX"), testWebP(256, 256)[4:]...),
+		"truncated":    append(testWebP(256, 256)[:20], 0xff, 0xff, 0xff, 0xff),
+		"unknown":      func() []byte { d := testWebP(256, 256); copy(d[12:16], "ABCD"); return d }(),
+		"VP8X short":   testWebP(256, 256)[:24],
+		"VP8 bad code": func() []byte { d := testWebP(256, 256); copy(d[12:16], "VP8 "); return d }(),
+		"VP8 zero": func() []byte {
+			d := testWebP(256, 256)
+			copy(d[12:16], "VP8 ")
+			d[23], d[24], d[25] = 0x9d, 0x01, 0x2a
+			return d
+		}(),
+		"VP8L bad signature": func() []byte { d := testWebP(256, 256)[:25]; copy(d[12:16], "VP8L"); return d }(),
+	} {
+		if _, _, err := webpDimensions(data); err == nil {
+			t.Fatalf("webpDimensions must fail on %s", name)
+		}
+	}
+}
+
 func TestBootstrapStillsCoverage(t *testing.T) {
 	db, server := openKnowledgeDB(t)
 	dir := chdirFeatures(t, map[string]string{})
 	writeStills(t, dir, map[string]string{
-		"barbell-full-squat.svg": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"></svg>`,
-		"notes.txt":              "not a still",
+		"barbell-full-squat-female.webp": string(testWebP(256, 256)),
+		"barbell-full-squat-male.webp":   string(testWebP(256, 256)),
+		"notes.txt":                      "not a still",
 	})
 	if err := os.MkdirAll(filepath.Join(dir, "stills", "sub"), 0o755); err != nil {
 		t.Fatal(err)
@@ -631,21 +693,21 @@ func TestBootstrapStillsMissingDirCoverage(t *testing.T) {
 	}
 }
 
-func TestBootstrapStillsBadXMLCoverage(t *testing.T) {
+func TestBootstrapStillsBadWebP(t *testing.T) {
 	db, _ := openKnowledgeDB(t)
 	dir := chdirFeatures(t, map[string]string{})
-	writeStills(t, dir, map[string]string{"burpee.svg": "not xml at all"})
+	writeStills(t, dir, map[string]string{"burpee-female.webp": "not a webp at all"})
 	if err := bootstrapStills(db); err == nil {
-		t.Fatal("bootstrapStills must fail on a malformed SVG")
+		t.Fatal("bootstrapStills must fail on a malformed WebP")
 	}
 }
 
-func TestBootstrapStillsWrongRootCoverage(t *testing.T) {
+func TestBootstrapStillsBadName(t *testing.T) {
 	db, _ := openKnowledgeDB(t)
 	dir := chdirFeatures(t, map[string]string{})
-	writeStills(t, dir, map[string]string{"burpee.svg": "<html></html>"})
+	writeStills(t, dir, map[string]string{"burpee.webp": string(testWebP(256, 256))})
 	if err := bootstrapStills(db); err == nil {
-		t.Fatal("bootstrapStills must fail on a non-SVG root element")
+		t.Fatal("bootstrapStills must fail on a file without a variant suffix")
 	}
 }
 
@@ -653,7 +715,7 @@ func TestBootstrapStillsStoreErrorCoverage(t *testing.T) {
 	db, server := openKnowledgeDB(t)
 	dir := chdirFeatures(t, map[string]string{})
 	writeStills(t, dir, map[string]string{
-		"burpee.svg": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"></svg>`,
+		"burpee-female.webp": string(testWebP(256, 256)),
 	})
 	server.failOn = "INSERT INTO"
 	if err := bootstrapStills(db); err == nil {

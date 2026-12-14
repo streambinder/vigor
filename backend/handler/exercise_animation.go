@@ -1,8 +1,10 @@
 package handler
 
 import (
+	"encoding/base64"
 	"errors"
 	"net/http"
+	"sort"
 	"strconv"
 	"strings"
 
@@ -24,12 +26,15 @@ type knowledgeExerciseAnimation struct {
 // TableName pins the image-owned table name.
 func (knowledgeExerciseAnimation) TableName() string { return "exercise_animations" }
 
-// knowledgeExerciseStill is one generated exercise still in the knowledge
-// database, keyed by the catalog exercise it illustrates. The table is
-// image-owned: the backend reads it and never migrates it.
+// knowledgeExerciseStill is one WebP still blob in the knowledge
+// database, keyed by the catalog file stem
+// (<exercise-id>-female or <exercise-id>-male). The exercise id
+// is the reference: the backend loads both variants from it. The
+// table is image-owned: the backend reads it and never migrates it.
 type knowledgeExerciseStill struct {
-	ExerciseID string `gorm:"primaryKey;column:exercise_id"`
-	Still      string `gorm:"column:still"`
+	BlobID string `gorm:"primaryKey;column:blob_id"`
+	Bytes  []byte `gorm:"column:bytes"`
+	Hash   string `gorm:"column:hash"`
 }
 
 // TableName pins the image-owned table name.
@@ -51,10 +56,20 @@ type knowledgeExerciseModel struct {
 func (knowledgeExerciseModel) TableName() string { return "exercise_models" }
 
 // animatedExerciseStill is one animated exercise with its still, as the
-// app thumbnails consume it.
+// app thumbnails consume it. The still is the male variant, base64
+// encoded WebP: the default variant (Q-006, decided 2026-12-14).
 type animatedExerciseStill struct {
 	ExerciseID string `gorm:"column:exercise_id" json:"exercise_id"`
 	Still      string `gorm:"column:still" json:"still"`
+}
+
+// exerciseStillVariants is one exercise with its still variants, as the
+// app stills fetch consumes it. Each variant is the base64 encoded
+// WebP bytes, or null when the catalog has no still for that variant.
+type exerciseStillVariants struct {
+	ExerciseID string  `json:"exercise_id"`
+	Female     *string `json:"female"`
+	Male       *string `json:"male"`
 }
 
 // exerciseModelMeta is one model without its bytes, as the model list
@@ -70,6 +85,7 @@ type exerciseModelMeta struct {
 func initExerciseAnimations(app *fiber.App) {
 	app.Get("/exercises/:id/animation", middleware.Authorized(), getExerciseAnimation)
 	app.Get("/exercises/animated", middleware.Authorized(), getAnimatedExercises)
+	app.Get("/exercises/stills", middleware.Authorized(), getExerciseStills)
 	app.Get("/exercises/available-types", getAvailableExerciseTypes)
 	app.Get("/exercises/models", middleware.Authorized(), getExerciseModels)
 	app.Get("/exercises/models/:id", middleware.Authorized(), getExerciseModel)
@@ -113,19 +129,78 @@ func getExerciseAnimation(c *fiber.Ctx) error {
 }
 
 func getAnimatedExercises(c *fiber.Ctx) error {
-	var rows []animatedExerciseStill
+	var blobRows []struct {
+		ExerciseID string `gorm:"column:exercise_id"`
+		Still      []byte `gorm:"column:still"`
+	}
 	err := database.Knowledge.Table("exercise_animations").
-		Select("exercise_animations.exercise_id, exercise_stills.still").
-		Joins("JOIN exercise_stills ON exercise_stills.exercise_id = exercise_animations.exercise_id").
+		Select("exercise_animations.exercise_id, exercise_stills.bytes AS still").
+		Joins("JOIN exercise_stills ON exercise_stills.blob_id = exercise_animations.exercise_id || '-male'").
 		Order("exercise_animations.exercise_id").
-		Scan(&rows).Error
+		Scan(&blobRows).Error
 	if err != nil {
 		return c.Status(http.StatusInternalServerError).JSON(fiber.Map{"error": err.Error()})
 	}
-	if rows == nil {
-		rows = []animatedExerciseStill{}
+	rows := make([]animatedExerciseStill, 0, len(blobRows))
+	for _, blob := range blobRows {
+		rows = append(rows, animatedExerciseStill{
+			ExerciseID: blob.ExerciseID,
+			Still:      base64.StdEncoding.EncodeToString(blob.Still),
+		})
 	}
 	return c.JSON(rows)
+}
+
+// getExerciseStills returns every exercise with at least one still:
+// the exercise id and the two variant stills. It does not join to
+// exercise_animations: stills exist for every exercise, animations
+// for 36. An exercise with no still is absent, never an error; a
+// missing variant is null.
+func getExerciseStills(c *fiber.Ctx) error {
+	var blobs []knowledgeExerciseStill
+	if err := database.Knowledge.Order("blob_id").Find(&blobs).Error; err != nil {
+		return c.Status(http.StatusInternalServerError).JSON(fiber.Map{"error": err.Error()})
+	}
+	byExercise := make(map[string]*exerciseStillVariants)
+	ids := make([]string, 0, len(blobs))
+	for _, blob := range blobs {
+		exerciseID, variant, ok := stillVariant(blob.BlobID)
+		if !ok {
+			continue
+		}
+		row, found := byExercise[exerciseID]
+		if !found {
+			row = &exerciseStillVariants{ExerciseID: exerciseID}
+			byExercise[exerciseID] = row
+			ids = append(ids, exerciseID)
+		}
+		encoded := base64.StdEncoding.EncodeToString(blob.Bytes)
+		switch variant {
+		case "female":
+			row.Female = &encoded
+		case "male":
+			row.Male = &encoded
+		}
+	}
+	sort.Strings(ids)
+	rows := make([]exerciseStillVariants, 0, len(ids))
+	for _, id := range ids {
+		rows = append(rows, *byExercise[id])
+	}
+	return c.JSON(rows)
+}
+
+// stillVariant splits a blob id into the exercise id and the variant
+// ("female" or "male"). It reports false for a blob id with no
+// variant suffix, which the bootstrap never writes.
+func stillVariant(blobID string) (string, string, bool) {
+	if id, ok := strings.CutSuffix(blobID, "-female"); ok {
+		return id, "female", id != ""
+	}
+	if id, ok := strings.CutSuffix(blobID, "-male"); ok {
+		return id, "male", id != ""
+	}
+	return "", "", false
 }
 
 func getExerciseModels(c *fiber.Ctx) error {

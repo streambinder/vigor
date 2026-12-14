@@ -27,7 +27,6 @@ func Init() *fiber.App {
 	app.Use(middleware.CORS())
 
 	// Register route handlers with CORS
-	initProxy(app)
 
 	// Register logging middleware
 	app.Use(middleware.Logging())

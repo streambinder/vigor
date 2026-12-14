@@ -17,8 +17,6 @@ class Exercise {
   final List<String> equipment;
   @JsonKey(name: 'muscles', defaultValue: [])
   final List<String> muscles;
-  @JsonKey(name: 'reference', defaultValue: '')
-  final String reference;
   @JsonKey(name: 'instructions', defaultValue: [])
   final List<String> instructions;
   @JsonKey(name: 'cues', defaultValue: [])
@@ -42,7 +40,6 @@ class Exercise {
     this.aliases,
     required this.equipment,
     required this.muscles,
-    required this.reference,
     required this.instructions,
     required this.cues,
     this.patterns,

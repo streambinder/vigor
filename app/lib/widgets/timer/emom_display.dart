@@ -1,13 +1,16 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import '../../design/tokens.dart';
 import '../../generated/app_localizations.dart';
 import '../../models/activity.dart';
 import '../../models/activity_ext.dart';
+import '../../providers/auth_provider.dart';
+import '../../services/service_locator.dart';
 import '../../theme/liquid_glass_theme.dart';
 import '../../timer/training_interval.dart';
 import '../../utils/exercise_modal.dart';
 import '../../utils/platform_helper.dart';
-import '../cached_exercise_image.dart';
+import '../exercise_thumbnail.dart';
 
 /// Display widget for EMOM timer mode
 /// Shows current minute, activity progress within minute, and time remaining
@@ -51,6 +54,9 @@ class EmomDisplay extends StatelessWidget {
     final screenWidth = MediaQuery.of(context).size.width;
     final imageSize = screenWidth * 0.4;
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final playerService = context.read<ServiceLocator>().exercisePlayerService;
+    final gender =
+        context.read<AuthProvider>().currentUser?.profile.gender ?? '';
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -106,7 +112,7 @@ class EmomDisplay extends StatelessWidget {
           const SizedBox(height: VigorSpacing.md),
           Text(l10n.rest.toUpperCase(), style: VigorTypography.title.copyWith(color: VigorColors.indigo)),
         ] else ...[
-          if (exercise != null && CachedExerciseImage.isValidUrl(exercise.reference)) ...[
+          if (exercise != null) ...[
             GestureDetector(
               onTap: () => ExerciseModal.show(context, exercise),
               child: Container(
@@ -117,12 +123,13 @@ class EmomDisplay extends StatelessWidget {
                   border: Border.all(color: VigorColors.persimmon, width: 3),
                 ),
                 child: ClipOval(
-                  child: Image.network(
-                    CachedExerciseImage.proxyUrl(exercise.reference),
+                  child: ExerciseThumbnail(
+                    exercise: exercise,
+                    playerService: playerService,
+                    gender: gender,
+                    showPlayBadge: false,
                     width: imageSize,
                     height: imageSize,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) => _buildPlaceholder(imageSize),
                   ),
                 ),
               ),
@@ -144,15 +151,6 @@ class EmomDisplay extends StatelessWidget {
           style: VigorTypography.dataDisplay.copyWith(color: isResting ? VigorColors.indigo : VigorColors.persimmon),
         ),
       ],
-    );
-  }
-
-  Widget _buildPlaceholder(double size) {
-    return Container(
-      width: size,
-      height: size,
-      color: VigorColors.stone.withValues(alpha: 0.1),
-      child: Icon(Icons.fitness_center, size: size * 0.4, color: VigorColors.stone.withValues(alpha: 0.5)),
     );
   }
 

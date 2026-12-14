@@ -52,6 +52,21 @@ _FakeAuthenticatedApi _api() {
       ]),
       200,
     ),
+    '/exercises/stills': http.Response(
+      jsonEncode([
+        {
+          'exercise_id': 'squat',
+          'female': base64Encode(utf8.encode('webp-female')),
+          'male': base64Encode(utf8.encode('webp-male')),
+        },
+        {
+          'exercise_id': 'lunge',
+          'female': base64Encode(utf8.encode('webp-female')),
+          'male': null,
+        },
+      ]),
+      200,
+    ),
     '/exercises/squat/animation': http.Response('{"displayName":"Squat"}', 200),
     '/exercises/models': http.Response(
       jsonEncode([
@@ -65,8 +80,12 @@ _FakeAuthenticatedApi _api() {
       ]),
       200,
     ),
-    '/exercises/models/quaternius-mannequin':
-        http.Response.bytes([1, 2, 3, 4], 200),
+    '/exercises/models/quaternius-mannequin': http.Response.bytes([
+      1,
+      2,
+      3,
+      4,
+    ], 200),
   });
 }
 
@@ -99,6 +118,59 @@ void main() {
     expect(api.counts['/exercises/animated'], 2);
   });
 
+  test('stills maps ids to variants and memoizes', () async {
+    final api = _api();
+    final service = ExercisePlayerService(
+      api: api,
+      prefs: await _prefsWith({}),
+    );
+    final first = await service.stills();
+    final second = await service.stills();
+    expect(first.keys, {'squat', 'lunge'});
+    expect(first['squat']!.female, utf8.encode('webp-female'));
+    expect(first['squat']!.male, utf8.encode('webp-male'));
+    expect(first['lunge']!.female, utf8.encode('webp-female'));
+    expect(first['lunge']!.male, isNull);
+    expect(identical(first, second), isTrue);
+    expect(api.counts['/exercises/stills'], 1);
+  });
+
+  test('stills failure clears the memo for retry', () async {
+    final api = _api();
+    api.failingPaths.add('/exercises/stills');
+    final service = ExercisePlayerService(
+      api: api,
+      prefs: await _prefsWith({}),
+    );
+    await expectLater(service.stills(), throwsException);
+    api.failingPaths.remove('/exercises/stills');
+    expect((await service.stills()).keys, {'squat', 'lunge'});
+    expect(api.counts['/exercises/stills'], 2);
+  });
+
+  test('bytesFor follows the profile gender, defaults to male', () {
+    const variants = ExerciseStillVariants(
+      exerciseId: 'squat',
+      female: null,
+      male: null,
+    );
+    final both = ExerciseStillVariants(
+      exerciseId: 'squat',
+      female: Uint8List.fromList([1]),
+      male: Uint8List.fromList([2]),
+    );
+    final femaleOnly = ExerciseStillVariants(
+      exerciseId: 'lunge',
+      female: Uint8List.fromList([1]),
+    );
+    expect(both.bytesFor('female'), [1]);
+    expect(both.bytesFor('male'), [2]);
+    expect(both.bytesFor(''), [2]);
+    expect(femaleOnly.bytesFor('male'), [1]);
+    expect(variants.bytesFor('female'), isNull);
+    expect(variants.bytesFor('male'), isNull);
+  });
+
   test('animation returns the document and null on 404', () async {
     final service = ExercisePlayerService(
       api: _api(),
@@ -108,37 +180,35 @@ void main() {
     expect(await service.animation('nope'), isNull);
   });
 
-  test('models parses metadata and selection honors the stored choice',
-      () async {
-    final service = ExercisePlayerService(
-      api: _api(),
-      prefs: await _prefsWith(
-        {'exercise_player_model_id': 'quaternius-mannequin'},
-      ),
-    );
-    final models = await service.models();
-    expect(models.length, 1);
-    expect(models.first.id, 'quaternius-mannequin');
-    expect(models.first.licence, 'CC0 1.0 Universal');
-    expect(
-      await service.selectedModelId(),
-      'quaternius-mannequin',
-    );
-    await service.setSelectedModelId('quaternius-mannequin');
-    expect(
-      service.selectedModelId(),
-      completion('quaternius-mannequin'),
-    );
-  });
+  test(
+    'models parses metadata and selection honors the stored choice',
+    () async {
+      final service = ExercisePlayerService(
+        api: _api(),
+        prefs: await _prefsWith({
+          'exercise_player_model_id': 'quaternius-mannequin',
+        }),
+      );
+      final models = await service.models();
+      expect(models.length, 1);
+      expect(models.first.id, 'quaternius-mannequin');
+      expect(models.first.licence, 'CC0 1.0 Universal');
+      expect(await service.selectedModelId(), 'quaternius-mannequin');
+      await service.setSelectedModelId('quaternius-mannequin');
+      expect(service.selectedModelId(), completion('quaternius-mannequin'));
+    },
+  );
 
-  test('selectedModelId falls back to the first model when stored is stale',
-      () async {
-    final service = ExercisePlayerService(
-      api: _api(),
-      prefs: await _prefsWith({'exercise_player_model_id': 'gone'}),
-    );
-    expect(await service.selectedModelId(), 'quaternius-mannequin');
-  });
+  test(
+    'selectedModelId falls back to the first model when stored is stale',
+    () async {
+      final service = ExercisePlayerService(
+        api: _api(),
+        prefs: await _prefsWith({'exercise_player_model_id': 'gone'}),
+      );
+      expect(await service.selectedModelId(), 'quaternius-mannequin');
+    },
+  );
 
   test('selectedModelId is null for an empty catalog', () async {
     final api = _FakeAuthenticatedApi({

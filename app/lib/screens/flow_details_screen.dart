@@ -5,8 +5,9 @@ import '../design/tokens.dart';
 import '../models/exercise.dart';
 import '../models/flow_session.dart';
 import '../models/flow_pose.dart';
+import '../providers/auth_provider.dart';
 import '../utils/exercise_modal.dart';
-import '../widgets/cached_exercise_image.dart';
+import '../widgets/exercise_thumbnail.dart';
 import '../services/service_locator.dart';
 import '../timer/flow_timer_notifier.dart';
 import '../utils/knowledge_labels.dart';
@@ -409,7 +410,6 @@ class _FlowDetailsScreenState extends State<FlowDetailsScreen> {
   }
 
   Widget _buildPoseRow(FlowPose pose) {
-    final imageUrl = pose.detail['reference'] as String?;
     Exercise? exercise;
     try {
       if (pose.detail.isNotEmpty) exercise = Exercise.fromJson(pose.detail);
@@ -421,12 +421,16 @@ class _FlowDetailsScreenState extends State<FlowDetailsScreen> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          CachedExerciseImage(
-            imageUrl: imageUrl,
+          ExerciseThumbnail(
+            exercise: exercise,
+            playerService:
+                context.read<ServiceLocator>().exercisePlayerService,
+            gender:
+                context.read<AuthProvider>().currentUser?.profile.gender ?? '',
+            showPlayBadge: false,
             width: 72,
             height: 72,
             borderRadius: VigorRadius.radiusMd,
-            placeholderIcon: Icons.self_improvement,
           ),
           const SizedBox(width: VigorSpacing.md),
           Expanded(

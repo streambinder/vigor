@@ -13,7 +13,6 @@ type Exercise struct {
 	Aliases      pq.StringArray `gorm:"type:text[]" json:"aliases,omitempty"`
 	Equipment    pq.StringArray `gorm:"type:text[]" json:"equipment"`
 	Muscles      pq.StringArray `gorm:"type:text[]" json:"muscles"`
-	Reference    string         `json:"reference"`
 	Instructions pq.StringArray `gorm:"type:text[]" json:"instructions"`
 	Cues         pq.StringArray `gorm:"type:text[]" json:"cues"`
 
