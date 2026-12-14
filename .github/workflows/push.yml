@@ -54,10 +54,10 @@ jobs:
           VALIDATE_CPP: false
           # editorconfig-checker conflicts with Xcode/Android-managed files
           VALIDATE_EDITORCONFIG: false
-          # The .specify/ subtrees and manifests are Spec Kit managed files:
+          # The .github/.specify/ subtrees and manifests are Spec Kit managed files:
           # the CLI tracks them by hash, so linting them fights every refresh.
-          # .specify/memory/ stays linted: the constitution and the decision
-          # register are authored content.
+          # .github/.specify/memory/ stays linted: the constitution and the decision
+          # register are authored content. Spec files live in .github/specs/.
           FILTER_REGEX_EXCLUDE: "\\.specify/(commands|templates|scripts|workflows|integrations)/.*|\\.specify/[^/]+\\.json|app/assets/player/(three\\.min\\.js|GLTFLoader\\.js)"
           SAVE_SUPER_LINTER_OUTPUT: false
           MULTI_STATUS: false
