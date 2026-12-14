@@ -1,12 +1,15 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import '../../design/tokens.dart';
 import '../../generated/app_localizations.dart';
 import '../../models/activity_ext.dart';
 import '../../models/exercise.dart';
+import '../../providers/auth_provider.dart';
+import '../../services/service_locator.dart';
 import '../../timer/timer_mode.dart';
 import '../../timer/training_interval.dart';
 import '../../utils/exercise_modal.dart';
-import '../cached_exercise_image.dart';
+import '../exercise_thumbnail.dart';
 
 /// Displays remaining exercises in a methodology-aware format
 /// - EMOM: groups by minute with minute headers
@@ -272,18 +275,23 @@ class _ExerciseItem extends StatelessWidget {
   }
 
   Widget _buildThumbnail(BuildContext context, Exercise? exercise, bool isRest) {
-    if (!isRest && exercise != null && CachedExerciseImage.isValidUrl(exercise.reference)) {
+    if (!isRest && exercise != null) {
       return GestureDetector(
         onTap: () => ExerciseModal.show(context, exercise),
         child: Container(
           width: 32,
           height: 32,
           decoration: const BoxDecoration(shape: BoxShape.circle),
-          child: CachedExerciseImage(
-            imageUrl: exercise.reference,
+          child: ExerciseThumbnail(
+            exercise: exercise,
+            playerService:
+                context.read<ServiceLocator>().exercisePlayerService,
+            gender:
+                context.read<AuthProvider>().currentUser?.profile.gender ?? '',
+            showPlayBadge: false,
             width: 32,
             height: 32,
-            isCircular: true,
+            borderRadius: BorderRadius.circular(16),
           ),
         ),
       );

@@ -2,9 +2,9 @@ package main
 
 import (
 	"crypto/md5"
+	"crypto/sha256"
 	"encoding/binary"
 	"encoding/json"
-	"encoding/xml"
 	"fmt"
 	"log"
 	"os"
@@ -396,21 +396,74 @@ func bootstrapModels(gormDB *gorm.DB) error {
 	return nil
 }
 
-// exerciseStill is one generated exercise still, keyed by the
-// catalog exercise it illustrates. The payload is the SVG
-// silhouette the image build generates from the animation
-// document's peak frame.
+// exerciseStill is one WebP still blob, keyed by the catalog file
+// stem: <exercise-id>-female or <exercise-id>-male. The bytes are
+// the catalog WebP file; the hash is its SHA-256, so a
+// re-injection that changes the bytes is visible in the row. The
+// exercise id is the reference: the backend loads both variants
+// from it, no separate reference table or column.
 type exerciseStill struct {
-	ExerciseID string `gorm:"primaryKey;column:exercise_id"`
-	Still      string `gorm:"column:still;type:text;not null"`
+	BlobID string `gorm:"primaryKey;column:blob_id"`
+	Bytes  []byte `gorm:"column:bytes;type:bytea;not null"`
+	Hash   string `gorm:"column:hash;type:text;not null"`
 }
 
-// bootstrapStills injects the generated stills held in the stills
-// directory, one SVG per animated exercise, named after the
-// exercise identifier. The directory is a build artifact: when it
-// is absent the catalog ships without stills and the step is
-// skipped. A document that is not a well-formed SVG fails the
-// bootstrap instead of shipping a broken thumbnail.
+func (exerciseStill) TableName() string { return "exercise_stills" }
+
+// webpDimensions checks the RIFF/WEBP magic and reads the canvas
+// dimensions from the first chunk header: VP8X (extended), VP8
+// (lossy) or VP8L (lossless). It fails on a short file, wrong
+// magic, a truncated chunk, an unknown chunk, or dimensions that
+// do not decode.
+func webpDimensions(data []byte) (int, int, error) {
+	if len(data) < 20 || string(data[0:4]) != "RIFF" || string(data[8:12]) != "WEBP" {
+		return 0, 0, fmt.Errorf("not a WebP file: bad RIFF/WEBP magic")
+	}
+	if riffSize := int(binary.LittleEndian.Uint32(data[4:8])) + 8; riffSize > len(data) {
+		return 0, 0, fmt.Errorf("not a WebP file: truncated RIFF chunk")
+	}
+	switch chunk := string(data[12:16]); chunk {
+	case "VP8X":
+		if len(data) < 30 {
+			return 0, 0, fmt.Errorf("not a WebP file: truncated VP8X header")
+		}
+		width := int(data[24]) | int(data[25])<<8 | int(data[26])<<16
+		height := int(data[27]) | int(data[28])<<8 | int(data[29])<<16
+		return width + 1, height + 1, nil
+	case "VP8 ":
+		if len(data) < 30 || data[23] != 0x9d || data[24] != 0x01 || data[25] != 0x2a {
+			return 0, 0, fmt.Errorf("not a WebP file: bad VP8 frame header")
+		}
+		width := int(binary.LittleEndian.Uint16(data[26:28])) & 0x3fff
+		height := int(binary.LittleEndian.Uint16(data[28:30])) & 0x3fff
+		if width == 0 || height == 0 {
+			return 0, 0, fmt.Errorf("not a WebP file: zero VP8 dimensions")
+		}
+		return width, height, nil
+	case "VP8L":
+		if len(data) < 25 || data[20] != 0x2f {
+			return 0, 0, fmt.Errorf("not a WebP file: bad VP8L header")
+		}
+		packed := binary.LittleEndian.Uint32(data[21:25])
+		width := int(packed&0x3fff) + 1
+		height := int((packed>>14)&0x3fff) + 1
+		return width, height, nil
+	default:
+		return 0, 0, fmt.Errorf("not a WebP file: unknown chunk %q", chunk)
+	}
+}
+
+// bootstrapStills injects the catalog stills held in the stills
+// directory, one WebP blob per catalog file, named
+// <exercise-id>-female.webp or <exercise-id>-male.webp. The
+// directory is a build artifact: when it is absent the catalog
+// ships without stills and the step is skipped. A file that is
+// not a valid WebP, or not named after a catalog variant, fails
+// the bootstrap instead of shipping a broken thumbnail. The
+// re-injection upserts the rows, so the SVG stills it replaces
+// are discarded, not converted. An exercise with only one
+// catalog variant gets one blob; the missing variant simply has
+// no row.
 func bootstrapStills(gormDB *gorm.DB) error {
 	entries, err := os.ReadDir("stills")
 	if err != nil {
@@ -421,27 +474,30 @@ func bootstrapStills(gormDB *gorm.DB) error {
 		return err
 	}
 	for _, entry := range entries {
-		if entry.IsDir() || filepath.Ext(entry.Name()) != ".svg" {
+		if entry.IsDir() || filepath.Ext(entry.Name()) != ".webp" {
 			continue
 		}
 		bytes, err := os.ReadFile(filepath.Join("stills", entry.Name()))
 		if err != nil {
 			return err
 		}
-		var root struct {
-			XMLName xml.Name
+		if _, _, err := webpDimensions(bytes); err != nil {
+			return fmt.Errorf("stills/%s: %w", entry.Name(), err)
 		}
-		if err := xml.Unmarshal(bytes, &root); err != nil {
-			return fmt.Errorf("stills/%s is not valid XML: %w", entry.Name(), err)
+		stem := strings.TrimSuffix(entry.Name(), ".webp")
+		exerciseID, ok := strings.CutSuffix(stem, "-female")
+		if !ok {
+			exerciseID, ok = strings.CutSuffix(stem, "-male")
 		}
-		if root.XMLName.Local != "svg" {
-			return fmt.Errorf("stills/%s root element is %s, not svg", entry.Name(), root.XMLName.Local)
+		if !ok || exerciseID == "" {
+			return fmt.Errorf("stills/%s is not named <exercise-id>-female.webp or <exercise-id>-male.webp", entry.Name())
 		}
-		row := exerciseStill{
-			ExerciseID: strings.TrimSuffix(entry.Name(), ".svg"),
-			Still:      string(bytes),
+		blob := exerciseStill{
+			BlobID: stem,
+			Bytes:  bytes,
+			Hash:   fmt.Sprintf("%x", sha256.Sum256(bytes)),
 		}
-		if err := gormDB.Save(&row).Error; err != nil {
+		if err := gormDB.Save(&blob).Error; err != nil {
 			return err
 		}
 	}

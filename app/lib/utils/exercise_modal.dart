@@ -1,9 +1,11 @@
+import 'dart:typed_data';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import '../config/api_config.dart';
 import '../design/tokens.dart';
 import '../generated/app_localizations.dart';
 import '../models/exercise.dart';
+import '../providers/auth_provider.dart';
 import '../services/exercise_player_service.dart';
 import '../services/service_locator.dart';
 import '../theme/liquid_glass_theme.dart';
@@ -18,6 +20,8 @@ class ExerciseModal {
   static void show(BuildContext context, Exercise exercise) {
     final playerService =
         context.read<ServiceLocator>().exercisePlayerService;
+    final gender =
+        context.read<AuthProvider>().currentUser?.profile.gender ?? '';
     showDialog(
       context: context,
       barrierDismissible: true,
@@ -26,6 +30,7 @@ class ExerciseModal {
         child: _ExerciseModalContent(
           exercise: exercise,
           playerService: playerService,
+          gender: gender,
         ),
       ),
     );
@@ -35,9 +40,11 @@ class ExerciseModal {
 class _ExerciseModalContent extends StatefulWidget {
   final Exercise exercise;
   final ExercisePlayerService playerService;
+  final String gender;
   const _ExerciseModalContent({
     required this.exercise,
     required this.playerService,
+    required this.gender,
   });
 
   @override
@@ -46,7 +53,9 @@ class _ExerciseModalContent extends StatefulWidget {
 
 class _ExerciseModalContentState extends State<_ExerciseModalContent> {
   late _ExerciseTab _selectedTab;
+  late final Future<Map<String, ExerciseStillVariants>> _stillsFuture;
   late final Future<Map<String, String>> _animatedFuture;
+  bool _showPlayer = false;
 
   @override
   void initState() {
@@ -55,19 +64,8 @@ class _ExerciseModalContentState extends State<_ExerciseModalContent> {
     _selectedTab = widget.exercise.cues.isNotEmpty
         ? _ExerciseTab.cues
         : _ExerciseTab.instructions;
+    _stillsFuture = widget.playerService.stills();
     _animatedFuture = widget.playerService.animatedExercises();
-  }
-
-  static bool _isValidImageUrl(String? url) {
-    if (url == null || url.isEmpty) return false;
-    final uri = Uri.tryParse(url);
-    if (uri == null) return false;
-    return uri.hasScheme && (uri.scheme == 'http' || uri.scheme == 'https');
-  }
-
-  // proxy external image URLs through backend to avoid CORS issues on web
-  static String _proxyImageUrl(String url) {
-    return '${ApiConfig.baseUrl}/proxy/image?url=${Uri.encodeComponent(url)}';
   }
 
   @override
@@ -99,21 +97,61 @@ class _ExerciseModalContentState extends State<_ExerciseModalContent> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              FutureBuilder<Map<String, String>>(
-                future: _animatedFuture,
+              FutureBuilder<Map<String, ExerciseStillVariants>>(
+                future: _stillsFuture,
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return _placeholderBox();
                   }
-                  final still = snapshot.data?[exercise.id];
-                  if (still != null) {
-                    return ExercisePlayerView(
-                      exercise: exercise,
-                      playerService: widget.playerService,
-                      fallback: _buildGifImage(exercise),
-                    );
+                  final bytes = snapshot.data?[exercise.id]
+                      ?.bytesFor(widget.gender);
+                  if (bytes == null) {
+                    return _placeholderBox();
                   }
-                  return _buildGifImage(exercise);
+                  final still = _buildStillImage(bytes);
+                  return FutureBuilder<Map<String, String>>(
+                    future: _animatedFuture,
+                    builder: (context, animatedSnapshot) {
+                      final isAnimated =
+                          animatedSnapshot.data?.containsKey(exercise.id) ??
+                              false;
+                      if (!isAnimated) {
+                        return still;
+                      }
+                      return Stack(
+                        children: [
+                          _showPlayer
+                              ? ExercisePlayerView(
+                                  exercise: exercise,
+                                  playerService: widget.playerService,
+                                  fallback: still,
+                                )
+                              : still,
+                          Positioned(
+                            right: 8,
+                            top: 8,
+                            child: Container(
+                              decoration: const BoxDecoration(
+                                color: Colors.black54,
+                                shape: BoxShape.circle,
+                              ),
+                              child: IconButton(
+                                icon: Icon(
+                                  _showPlayer
+                                      ? Icons.image
+                                      : Icons.view_in_ar,
+                                  color: Colors.white,
+                                ),
+                                onPressed: () => setState(
+                                  () => _showPlayer = !_showPlayer,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  );
                 },
               ),
               Padding(
@@ -198,22 +236,19 @@ class _ExerciseModalContentState extends State<_ExerciseModalContent> {
     );
   }
 
-  Widget _buildGifImage(Exercise exercise) {
-    if (!_isValidImageUrl(exercise.reference)) {
-      return const SizedBox.shrink();
-    }
-    return Image.network(
-      _proxyImageUrl(exercise.reference),
-      fit: BoxFit.contain,
-      // frameBuilder works reliably on all platforms (unlike
-      // loadingBuilder which may not fire on android for proxied GIFs)
-      frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
-        if (wasSynchronouslyLoaded || frame != null) return child;
-        return _placeholderBox();
-      },
-      errorBuilder: (context, error, stackTrace) {
-        return _placeholderBox();
-      },
+  Widget _buildStillImage(Uint8List bytes) {
+    return Container(
+      height: 300,
+      color: VigorColors.stone.withValues(alpha: 0.1),
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(6),
+          child: Image.memory(
+            bytes,
+            fit: BoxFit.contain,
+          ),
+        ),
+      ),
     );
   }
 

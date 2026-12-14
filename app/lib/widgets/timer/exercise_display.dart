@@ -1,13 +1,16 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import '../../design/tokens.dart';
 import '../../models/activity.dart';
 import '../../models/activity_ext.dart';
 import '../../models/exercise.dart';
+import '../../providers/auth_provider.dart';
+import '../../services/service_locator.dart';
 import '../../theme/liquid_glass_theme.dart';
 import '../../timer/training_interval.dart';
 import '../../utils/exercise_modal.dart';
 import '../../utils/platform_helper.dart';
-import '../cached_exercise_image.dart';
+import '../exercise_thumbnail.dart';
 
 class ExerciseDisplay extends StatelessWidget {
   final TrainingInterval interval;
@@ -40,7 +43,7 @@ class ExerciseDisplay extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          if (exercise != null && CachedExerciseImage.isValidUrl(exercise.reference)) ...[
+          if (exercise != null) ...[
             _buildExerciseImage(context, exercise, imageSize),
             const SizedBox(height: VigorSpacing.lg),
           ],
@@ -69,31 +72,17 @@ class ExerciseDisplay extends StatelessWidget {
           border: Border.all(color: phaseColor, width: 3),
         ),
         child: ClipOval(
-          child: Image.network(
-            CachedExerciseImage.proxyUrl(exercise.reference),
+          child: ExerciseThumbnail(
+            exercise: exercise,
+            playerService:
+                context.read<ServiceLocator>().exercisePlayerService,
+            gender: context.read<AuthProvider>().currentUser?.profile.gender ??
+                '',
+            showPlayBadge: false,
             width: size,
             height: size,
-            fit: BoxFit.cover,
-            loadingBuilder: (context, child, loadingProgress) {
-              if (loadingProgress == null) return child;
-              return _buildPlaceholder(size);
-            },
-            errorBuilder: (_, _, _) => _buildPlaceholder(size),
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildPlaceholder(double size) {
-    return Container(
-      width: size,
-      height: size,
-      color: VigorColors.stone.withValues(alpha: 0.1),
-      child: Icon(
-        Icons.fitness_center,
-        size: size * 0.4,
-        color: VigorColors.stone.withValues(alpha: 0.5),
       ),
     );
   }

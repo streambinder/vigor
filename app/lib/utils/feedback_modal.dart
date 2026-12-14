@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import '../design/tokens.dart';
 import '../generated/app_localizations.dart';
 import '../models/activity.dart';
@@ -10,11 +11,13 @@ import '../models/exercise.dart';
 import '../models/training.dart';
 import '../models/training_feedback.dart';
 import '../models/training_feedback_ext.dart';
+import '../providers/auth_provider.dart';
+import '../services/service_locator.dart';
 import '../theme/liquid_glass_theme.dart';
 import '../utils/exercise_modal.dart';
 import '../utils/platform_helper.dart';
 import '../widgets/adaptive/adaptive.dart';
-import '../widgets/cached_exercise_image.dart';
+import '../widgets/exercise_thumbnail.dart';
 
 // matches backend model.Feedback* constants, maps to -2..+2 slider
 enum ExerciseFeedback { none, impossible, tooHard, ok, easy, tooEasy }
@@ -472,7 +475,6 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
   Widget build(BuildContext context) {
     final useLiquidGlass = PlatformHelper.useLiquidGlass;
     final l10n = AppLocalizations.of(context);
-
     return Dialog(
       backgroundColor: Colors.transparent,
       child: Container(
@@ -754,11 +756,21 @@ class _ExerciseFeedbackRow extends StatelessWidget {
                   padding: const EdgeInsets.only(right: VigorSpacing.sm),
                   child: GestureDetector(
                     onTap: () => ExerciseModal.show(context, exercise!),
-                    child: CachedExerciseImage(
-                      imageUrl: exercise!.reference,
+                    child: ExerciseThumbnail(
+                      exercise: exercise,
+                      playerService: context
+                          .read<ServiceLocator>()
+                          .exercisePlayerService,
+                      gender: context
+                              .read<AuthProvider>()
+                              .currentUser
+                              ?.profile
+                              .gender ??
+                          '',
+                      showPlayBadge: false,
                       width: 28,
                       height: 28,
-                      isCircular: true,
+                      borderRadius: BorderRadius.circular(14),
                     ),
                   ),
                 ),

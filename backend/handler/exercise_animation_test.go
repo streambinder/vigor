@@ -2,9 +2,9 @@ package handler
 
 import (
 	"crypto/md5"
+	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
-	"encoding/xml"
 	"fmt"
 	"io"
 	"net/http"
@@ -16,15 +16,17 @@ import (
 )
 
 const (
-	exercisePlayerDoc  = `{"version":"vigor-exercise-animation/1","displayName":"Squat"}`
-	exercisePlayerSVG  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72"></svg>`
-	exercisePlayerGLB  = "fake-glb-bytes"
-	exercisePlayerName = "Quaternius Mannequin"
+	exercisePlayerDoc         = `{"version":"vigor-exercise-animation/1","displayName":"Squat"}`
+	exercisePlayerStillFemale = "fake-webp-female"
+	exercisePlayerStillMale   = "fake-webp-male"
+	exercisePlayerGLB         = "fake-glb-bytes"
+	exercisePlayerName        = "Quaternius Mannequin"
 )
 
 // seedExercisePlayerData migrates the image-owned player tables into the
-// test knowledge database and seeds one animation with a still, one
-// animation without a still, and one model.
+// test knowledge database and seeds two animations (one with both still
+// variants, one without a still), one still-only exercise with a female
+// variant, and one model.
 func seedExercisePlayerData(t *testing.T) string {
 	t.Helper()
 	if err := database.Knowledge.AutoMigrate(&knowledgeExerciseAnimation{}, &knowledgeExerciseStill{}, &knowledgeExerciseModel{}); err != nil {
@@ -38,8 +40,14 @@ func seedExercisePlayerData(t *testing.T) string {
 			t.Fatalf("seed animation %s: %v", row.ExerciseID, err)
 		}
 	}
-	if err := database.Knowledge.Create(&knowledgeExerciseStill{ExerciseID: "squat", Still: exercisePlayerSVG}).Error; err != nil {
-		t.Fatalf("seed still: %v", err)
+	for _, row := range []knowledgeExerciseStill{
+		{BlobID: "squat-female", Bytes: []byte(exercisePlayerStillFemale), Hash: "female-hash"},
+		{BlobID: "squat-male", Bytes: []byte(exercisePlayerStillMale), Hash: "male-hash"},
+		{BlobID: "lunge-female", Bytes: []byte(exercisePlayerStillFemale), Hash: "female-hash"},
+	} {
+		if err := database.Knowledge.Create(&row).Error; err != nil {
+			t.Fatalf("seed still %s: %v", row.BlobID, err)
+		}
 	}
 	sum := md5.Sum([]byte(exercisePlayerGLB))
 	md5sum := hex.EncodeToString(sum[:])
@@ -106,15 +114,72 @@ func TestGetAnimatedExercises(t *testing.T) {
 	if len(rows) != 1 {
 		t.Fatalf("animated count = %d, want 1 (only the exercise with a still)", len(rows))
 	}
-	if rows[0].ExerciseID != "squat" || rows[0].Still != exercisePlayerSVG {
-		t.Fatalf("animated row = %+v, want squat with the seeded still", rows[0])
+	wantStill := base64.StdEncoding.EncodeToString([]byte(exercisePlayerStillMale))
+	if rows[0].ExerciseID != "squat" || rows[0].Still != wantStill {
+		t.Fatalf("animated row = %+v, want squat with the male still", rows[0])
 	}
-	var svg struct{ XMLName xml.Name }
-	if err := xml.Unmarshal([]byte(rows[0].Still), &svg); err != nil {
-		t.Fatalf("still is not well-formed XML: %v", err)
+	decoded, err := base64.StdEncoding.DecodeString(rows[0].Still)
+	if err != nil {
+		t.Fatalf("still is not base64: %v", err)
+	}
+	if string(decoded) != exercisePlayerStillMale {
+		t.Fatalf("still decodes to %q, want %q", decoded, exercisePlayerStillMale)
 	}
 
 	status, body = doReq(t, app, http.MethodGet, "/exercises/animated", nil, nil)
+	expectStatus(t, status, http.StatusUnauthorized, body)
+}
+
+func TestStillVariant(t *testing.T) {
+	for _, tc := range []struct {
+		blobID   string
+		wantID   string
+		wantKind string
+		wantOK   bool
+	}{
+		{"squat-female", "squat", "female", true},
+		{"squat-male", "squat", "male", true},
+		{"squat", "", "", false},
+		{"-female", "", "female", false},
+		{"-male", "", "male", false},
+		{"", "", "", false},
+	} {
+		id, kind, ok := stillVariant(tc.blobID)
+		if id != tc.wantID || kind != tc.wantKind || ok != tc.wantOK {
+			t.Fatalf("stillVariant(%q) = (%q, %q, %v), want (%q, %q, %v)", tc.blobID, id, kind, ok, tc.wantID, tc.wantKind, tc.wantOK)
+		}
+	}
+}
+
+func TestGetExerciseStills(t *testing.T) {
+	app := Init()
+	db := setupHandlerDB(t)
+	seedExercisePlayerData(t)
+	userID := seedHandlerUser(t, db, "player@example.com", "")
+	auth := authHeader(t, db, userID)
+
+	status, body := doReq(t, app, http.MethodGet, "/exercises/stills", nil, auth)
+	expectStatus(t, status, http.StatusOK, body)
+	var rows []exerciseStillVariants
+	if err := json.Unmarshal(body, &rows); err != nil {
+		t.Fatalf("decode stills: %v", err)
+	}
+	if len(rows) != 2 {
+		t.Fatalf("stills count = %d, want 2 (squat and lunge; deadlift has no still)", len(rows))
+	}
+	if rows[0].ExerciseID != "lunge" || rows[1].ExerciseID != "squat" {
+		t.Fatalf("stills order = %v, want [lunge squat]", []string{rows[0].ExerciseID, rows[1].ExerciseID})
+	}
+	wantFemale := base64.StdEncoding.EncodeToString([]byte(exercisePlayerStillFemale))
+	wantMale := base64.StdEncoding.EncodeToString([]byte(exercisePlayerStillMale))
+	if rows[0].Female == nil || *rows[0].Female != wantFemale || rows[0].Male != nil {
+		t.Fatalf("lunge row = %+v, want female only", rows[0])
+	}
+	if rows[1].Female == nil || *rows[1].Female != wantFemale || rows[1].Male == nil || *rows[1].Male != wantMale {
+		t.Fatalf("squat row = %+v, want both variants", rows[1])
+	}
+
+	status, body = doReq(t, app, http.MethodGet, "/exercises/stills", nil, nil)
 	expectStatus(t, status, http.StatusUnauthorized, body)
 }
 

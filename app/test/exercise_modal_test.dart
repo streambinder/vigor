@@ -1,0 +1,203 @@
+import 'dart:convert';
+
+import 'package:flutter_localizations/flutter_localizations.dart'
+    hide GlobalMaterialLocalizations, GlobalCupertinoLocalizations;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vigor/generated/app_localizations.dart';
+import 'package:vigor/models/exercise.dart';
+import 'package:vigor/models/profile.dart';
+import 'package:vigor/models/user.dart';
+import 'package:vigor/providers/auth_provider.dart';
+import 'package:vigor/services/auth_service.dart';
+import 'package:vigor/services/exercise_player_service.dart';
+import 'package:vigor/services/preferences_service.dart';
+import 'package:vigor/services/secure_storage_service.dart';
+import 'package:vigor/services/service_locator.dart';
+import 'package:vigor/utils/exercise_modal.dart';
+
+// One transparent pixel and one red pixel, so Image.memory decodes in
+// tests and the two variants stay distinguishable by bytes.
+final _pixel = base64Decode(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=',
+);
+final _redPixel = base64Decode(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+);
+
+class _FakePlayerService extends ExercisePlayerService {
+  final Map<String, ExerciseStillVariants> stillsMap;
+  final Set<String> animated;
+
+  _FakePlayerService(this.stillsMap, this.animated, PreferencesService prefs)
+    : super(prefs: prefs);
+
+  @override
+  Future<Map<String, ExerciseStillVariants>> stills() async => stillsMap;
+
+  @override
+  Future<Map<String, String>> animatedExercises() async => {
+    for (final id in animated) id: '',
+  };
+
+  @override
+  Future<bool> isAnimated(String exerciseId) async =>
+      animated.contains(exerciseId);
+}
+
+class _TestLocator extends ServiceLocator {
+  final ExercisePlayerService _playerService;
+
+  _TestLocator(
+    this._playerService,
+    SecureStorageService storage,
+    PreferencesService prefs,
+  ) : super(storage, prefs);
+
+  @override
+  ExercisePlayerService get exercisePlayerService => _playerService;
+}
+
+class _TestAuthProvider extends AuthProvider {
+  final User _user;
+
+  _TestAuthProvider(this._user)
+    : super(authService: AuthService(storageService: SecureStorageService()));
+
+  @override
+  User? get currentUser => _user;
+}
+
+User _testUser(String gender) => User(
+  id: 'user-1',
+  email: 'user@example.com',
+  profile: Profile(
+    firstName: 'Test',
+    lastName: 'User',
+    birthdate: DateTime(1990, 5, 17),
+    gender: gender,
+    language: 'english',
+    height: 180,
+    weight: 80,
+    prompt: '',
+    healthDisconnected: false,
+    data: const {},
+    userId: 'user-1',
+  ),
+);
+
+Exercise _exercise({required String id}) {
+  return Exercise(
+    id: id,
+    name: 'Squat',
+    equipment: [],
+    muscles: [],
+    instructions: ['Stand tall', 'Squat down'],
+    cues: ['Keep the chest up'],
+    difficulty: 50,
+    isMobility: false,
+    mode: 'reps',
+    type: 'bodyweight',
+    flags: [],
+  );
+}
+
+Future<void> _openModal(
+  WidgetTester tester,
+  Exercise exercise,
+  Map<String, ExerciseStillVariants> stills, {
+  Set<String> animated = const {},
+  String gender = 'male',
+}) async {
+  SharedPreferences.setMockInitialValues({});
+  final prefs = PreferencesService();
+  await prefs.initialize();
+  final playerService = _FakePlayerService(stills, animated, prefs);
+  final locator = _TestLocator(playerService, SecureStorageService(), prefs);
+  final authProvider = _TestAuthProvider(_testUser(gender));
+
+  await tester.pumpWidget(
+    MaterialApp(
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: MultiProvider(
+        providers: [
+          ChangeNotifierProvider<ServiceLocator>.value(value: locator),
+          ChangeNotifierProvider<AuthProvider>.value(value: authProvider),
+        ],
+        child: Scaffold(
+          body: Builder(
+            builder: (context) => TextButton(
+              onPressed: () => ExerciseModal.show(context, exercise),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+  await tester.tap(find.text('open'));
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  testWidgets(
+    'shows the male still by default, with the 3D toggle when animated',
+    (tester) async {
+      await _openModal(
+        tester,
+        _exercise(id: 'squat'),
+        {
+          'squat': ExerciseStillVariants(
+            exerciseId: 'squat',
+            female: _pixel,
+            male: _redPixel,
+          ),
+        },
+        animated: {'squat'},
+      );
+      final image = tester.widget<Image>(find.byType(Image));
+      expect((image.image as MemoryImage).bytes, _redPixel);
+      expect(find.byIcon(Icons.view_in_ar), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'shows the female still for a female profile, no toggle when not animated',
+    (tester) async {
+      await _openModal(tester, _exercise(id: 'squat'), {
+        'squat': ExerciseStillVariants(
+          exerciseId: 'squat',
+          female: _pixel,
+          male: _redPixel,
+        ),
+      }, gender: 'female');
+      final image = tester.widget<Image>(find.byType(Image));
+      expect((image.image as MemoryImage).bytes, _pixel);
+      expect(find.byIcon(Icons.view_in_ar), findsNothing);
+      expect(find.byIcon(Icons.image), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'falls back to the other variant when the preferred one is missing',
+    (tester) async {
+      await _openModal(tester, _exercise(id: 'lunge'), {
+        'lunge': ExerciseStillVariants(exerciseId: 'lunge', female: _pixel),
+      });
+      expect(find.byType(Image), findsOneWidget);
+    },
+  );
+
+  testWidgets('shows the placeholder when there is no still', (tester) async {
+    await _openModal(tester, _exercise(id: 'squat'), {});
+    expect(find.byIcon(Icons.fitness_center), findsOneWidget);
+    expect(find.byIcon(Icons.view_in_ar), findsNothing);
+  });
+}

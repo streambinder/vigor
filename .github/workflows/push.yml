@@ -66,9 +66,7 @@ jobs:
   changes:
     runs-on: ubuntu-latest
     outputs:
-      # Master pushes always run the full pipeline. The HEAD~1 diff misses
-      # multi-commit stacks topped by a docs-only commit, which produced a
-      # vacuous master run with all build and deploy jobs skipped.
+      # Master pushes always run the full pipeline.
       go: ${{ steps.filter.outputs.go == 'true' || github.ref == 'refs/heads/master' }}
       app: ${{ steps.filter.outputs.app == 'true' || github.ref == 'refs/heads/master' }}
       knowledge: ${{ steps.filter.outputs.knowledge == 'true' || github.ref == 'refs/heads/master' }}
@@ -76,11 +74,14 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          fetch-depth: 2
+          fetch-depth: 0
           persist-credentials: false
-      # workaround: dorny/paths-filter#240 — force pushes break paths-filter
+      # workaround: dorny/paths-filter#240 — force pushes break paths-filter.
+      # The base is the merge-base with master: a HEAD~1 diff misses
+      # multi-commit stacks topped by a docs-only commit, which produced
+      # a vacuous run with all build and deploy jobs skipped.
       - id: parent
-        run: echo "sha=$(git rev-parse HEAD~1)" >> "$GITHUB_OUTPUT"
+        run: echo "sha=$(git merge-base HEAD origin/master)" >> "$GITHUB_OUTPUT"
       - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d
         id: filter
         with:

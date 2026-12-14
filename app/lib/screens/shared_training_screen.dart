@@ -477,6 +477,8 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
             exercise: exercise,
             playerService:
                 context.read<ServiceLocator>().exercisePlayerService,
+            gender: context.read<AuthProvider>().currentUser?.profile.gender ??
+                '',
             width: 72,
             height: 72,
             borderRadius: VigorRadius.radiusMd,

@@ -31,6 +31,39 @@ class ExercisePlayerModel {
   }
 }
 
+/// One exercise with its still variants, decoded from the base64 WebP
+/// the backend serves. A null variant means the catalog has no still
+/// for it.
+class ExerciseStillVariants {
+  final String exerciseId;
+  final Uint8List? female;
+  final Uint8List? male;
+
+  const ExerciseStillVariants({
+    required this.exerciseId,
+    this.female,
+    this.male,
+  });
+
+  factory ExerciseStillVariants.fromJson(Map<String, dynamic> json) {
+    return ExerciseStillVariants(
+      exerciseId: json['exercise_id'] as String,
+      female: json['female'] == null
+          ? null
+          : base64Decode(json['female'] as String),
+      male: json['male'] == null ? null : base64Decode(json['male'] as String),
+    );
+  }
+
+  /// The still for the profile gender, falling back to the other
+  /// variant when the catalog has no still for it. Any gender other
+  /// than female defaults to male (Q-006, decided 2026-12-14).
+  Uint8List? bytesFor(String gender) {
+    final preferred = gender == 'female' ? female : male;
+    return preferred ?? (gender == 'female' ? male : female);
+  }
+}
+
 /// Serves the exercise player data: animated exercises with their stills,
 /// animation documents, and model bytes, all from the backend API.
 ///
@@ -44,6 +77,7 @@ class ExercisePlayerService {
   final PreferencesService _prefs;
 
   Future<Map<String, String>>? _animatedFuture;
+  Future<Map<String, ExerciseStillVariants>>? _stillsFuture;
   Future<List<ExercisePlayerModel>>? _modelsFuture;
   final Map<String, Uint8List> _modelBytes = {};
 
@@ -53,7 +87,7 @@ class ExercisePlayerService {
   })  : _api = api ?? AuthenticatedApiService(),
         _prefs = prefs;
 
-  /// Animated exercise ids mapped to their still SVGs.
+  /// Animated exercise ids mapped to their stills (base64 WebP).
   Future<Map<String, String>> animatedExercises() {
     return _animatedFuture ??= _fetchAnimatedExercises();
   }
@@ -72,6 +106,30 @@ class ExercisePlayerService {
       };
     } catch (_) {
       _animatedFuture = null;
+      rethrow;
+    }
+  }
+
+  /// Still variants for every exercise with a still, fetched once per
+  /// app run and shared by every row.
+  Future<Map<String, ExerciseStillVariants>> stills() {
+    return _stillsFuture ??= _fetchStills();
+  }
+
+  Future<Map<String, ExerciseStillVariants>> _fetchStills() async {
+    try {
+      final response = await _api.getBytes('/exercises/stills');
+      if (!response.isSuccess || response.data == null) {
+        return {};
+      }
+      final decoded = jsonDecode(utf8.decode(response.data!)) as List<dynamic>;
+      return {
+        for (final row in decoded)
+          (row as Map<String, dynamic>)['exercise_id'] as String:
+              ExerciseStillVariants.fromJson(row),
+      };
+    } catch (_) {
+      _stillsFuture = null;
       rethrow;
     }
   }
