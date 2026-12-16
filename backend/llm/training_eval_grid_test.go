@@ -60,19 +60,50 @@ func evalGridLabel() string {
 	return "grid"
 }
 
+// evalGridCardioMachines are the cardio-machine exercises the
+// opener conflicts need in the pool: the treadmill for C1, the
+// stationary bike for C7 (and the C2 alternative). They carry the
+// corrected equipment (treadmill, stationary bike): the real catalog
+// still lists both under leverage machine, a P1a gap, and the grid
+// must measure the filter conflict, not the catalog bug. They are
+// added only to the conflict cells that ask for them, never to the
+// core pool: a treadmill as a work exercise would pollute the core
+// measurements.
+func evalGridCardioMachines() []model.Exercise {
+	return []model.Exercise{
+		{ID: "walking-on-incline-treadmill", Name: "Walking On Incline Treadmill", Muscles: []string{"legs"}, Equipment: []string{"treadmill"}, Mode: "either", Difficulty: 30, Type: "machines_cables"},
+		{ID: "stationary-bike-walk", Name: "Stationary Bike Walk", Muscles: []string{"legs"}, Equipment: []string{"stationary bike"}, Mode: "duration", Difficulty: 35, Type: "machines_cables"},
+	}
+}
+
+// evalGridTypePool is the grid's work pool: the integration type
+// pool plus the cable crossover, the chest machine the C8 conflict
+// is about. The cable fly must exist as a pool exercise for the
+// other cells, and be excluded from C8's pool by the variant.
+func evalGridTypePool(t *testing.T) []model.Exercise {
+	t.Helper()
+	pool := integrationTypePool(t)
+	return append(pool, model.Exercise{ID: "cable-crossover", Name: "Cable Crossover", Muscles: []string{"chest"}, Equipment: []string{"cable"}, Mode: "either", Difficulty: 35, Type: "machines_cables"})
+}
+
 // evalGridPoolForCell selects the work pool one cell runs on (D10):
 // the equipment axis maps to the production Type filter on the
 // synthetic type pool (T013). C8's gym has no cables: its pool is
 // the type pool with the machines_cables Type excluded, so the DAG
 // can substitute the cable fly instead of having no chest work.
-// The cardio-machine additions for the opener conflicts arrive in
-// T014.
+// C1, C2 and C7 also get the cardio machines their opener asks for.
 func evalGridPoolForCell(t *testing.T, cell evalCell, typePool []model.Exercise) []model.Exercise {
 	t.Helper()
 	if cell.ConflictID == "C8" {
 		return evalPoolWithoutType(typePool, "machines_cables")
 	}
-	return evalEquipmentPool(cell.Equipment, typePool)
+	pool := evalEquipmentPool(cell.Equipment, typePool)
+	switch cell.ConflictID {
+	case "C1", "C2", "C7":
+		return append(append([]model.Exercise{}, pool...), evalGridCardioMachines()...)
+	default:
+		return pool
+	}
 }
 
 // evalGridTargetingPrompt is the free-text prompt of a
@@ -217,7 +248,7 @@ func TestTrainingEvalGrid(t *testing.T) {
 		t.Fatalf("grid run shape = %d generations, want 380 (106 cells x 3 + 31 critical x 2)", wantRuns)
 	}
 
-	typePool := integrationTypePool(t)
+	typePool := evalGridTypePool(t)
 	_, warmup, cooldown := integrationPool()
 
 	// Phase one: run every cell in builder order, serial, and keep
@@ -263,4 +294,17 @@ func TestTrainingEvalGrid(t *testing.T) {
 	t.Setenv("VIGOR_EVAL_OUT", out)
 	path := evalWriteResults(t, label, results, week)
 	t.Logf("grid %s: %d repetitions scored, JSONL at %s", label, len(results), path)
+
+	// The hierarchy table (model x case x repetition, who won) is
+	// written alongside the JSONL: one row per conflict repetition.
+	modelName := evalRunModel(os.Getenv("OPENROUTER_REASONING_MODELS"), os.Getenv("OPENAI_REASONING_MODEL"))
+	var hierarchy []evalHierarchyRow
+	for i, raw := range raws {
+		if raw.cell.ConflictID == "" {
+			continue
+		}
+		hierarchy = append(hierarchy, evalConflictVerdict(label, modelName, raw.cell, results[i], raw.training, raw.steps))
+	}
+	hierarchyPath := evalWriteHierarchy(t, label, hierarchy)
+	t.Logf("grid %s: %d conflict rows, hierarchy table at %s", label, len(hierarchy), hierarchyPath)
 }

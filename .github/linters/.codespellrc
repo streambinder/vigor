@@ -1,3 +1,3 @@
 [codespell]
 skip = *.css,*.svg,*.json,*.lock,*.sum,*.arb,*.pem,*/l10n/*,*/build/*,*/generated/*,*/features/*,*/.dart_tool/*,*/Pods/*
-ignore-words-list = vai,fase
+ignore-words-list = vai,fase,serie
