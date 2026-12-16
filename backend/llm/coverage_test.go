@@ -297,6 +297,54 @@ func TestGenFlowFailures(t *testing.T) {
 			t.Errorf("emit failure ran %d Jev calls, want %d (one pass)", failed, happy)
 		}
 	})
+
+	t.Run("correction hint goes to the failed node only", func(t *testing.T) {
+		// a retry addressed at the emit node must not leak the hint
+		// into the selection prompt, and vice versa.
+		script := base()
+		installFlowScript(t, script)
+		req := flowTestRequest()
+		req.CorrectionHint = "total duration is too short"
+		req.CorrectionNode = pipeline.StepProgramFlow
+		if _, _, err := GenFlowDAG(context.Background(), req, nil); err != nil {
+			t.Fatalf("GenFlowDAG = %v", err)
+		}
+		for _, p := range script.seen["select"] {
+			if strings.Contains(p.User, "too short") {
+				t.Error("selection prompt carries a hint addressed to the program node")
+			}
+		}
+		found := false
+		for _, p := range script.seen["program"] {
+			found = found || strings.Contains(p.User, "too short")
+		}
+		if !found {
+			t.Error("program prompt misses the hint addressed to it")
+		}
+	})
+}
+
+func TestFailedFlowNode(t *testing.T) {
+	cases := map[string]pipeline.GenerationStep{
+		"select poses node: bad json":         pipeline.StepSelectPoses,
+		"program flow node: provider down":    pipeline.StepProgramFlow,
+		"copy node: provider down":            pipeline.StepWriteCopy,
+		"assemble flow: too few poses":        pipeline.StepProgramFlow,
+		"health node: no snapshot":            pipeline.StepAnalyzeRecovery,
+		"history node: decide failed":         pipeline.StepReviewHistory,
+		"constraints node: decide failed":     pipeline.StepCheckConstraints,
+		"muscle targeting node: no trainable": pipeline.StepTargetMuscles,
+		"context canceled":                    "",
+		"something entirely different":        "",
+	}
+	for msg, want := range cases {
+		if got := FailedFlowNode(errors.New(msg)); got != want {
+			t.Errorf("FailedFlowNode(%q) = %q, want %q", msg, got, want)
+		}
+	}
+	if got := FailedFlowNode(nil); got != "" {
+		t.Errorf("FailedFlowNode(nil) = %q, want empty", got)
+	}
 }
 
 func TestRefineTraining(t *testing.T) {

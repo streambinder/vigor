@@ -101,7 +101,7 @@ func TestGenerateFlowSuccessCoverage(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	session, err := GenerateFlow(userID, 20, nil, "gentle mobility", []byte("req"))
+	session, err := GenerateFlow(context.Background(), userID, 20, nil, "gentle mobility", []byte("req"))
 	if err != nil {
 		t.Fatalf("GenerateFlow: %v", err)
 	}
@@ -109,7 +109,9 @@ func TestGenerateFlowSuccessCoverage(t *testing.T) {
 		t.Fatalf("session = %+v", session)
 	}
 	poses, err := session.GetPoses()
-	if err != nil || len(poses) != 4 {
+	// the stub programs 16 poses at 60s/15s: 4 poses could never reach
+	// a 20 min target under the DAG's 60s hold cap.
+	if err != nil || len(poses) != 16 {
 		t.Fatalf("poses = %v, %v", poses, err)
 	}
 	if session.Trajectory == nil {
@@ -151,29 +153,29 @@ func TestGenerateFlowValidationCoverage(t *testing.T) {
 	db := setupCoverageDB(t)
 	userID := seedCoverageUser(t, db, "flowval@example.com", "")
 
-	if _, err := GenerateFlow(userID, 0, nil, "", nil); !errors.Is(err, ErrDurationRequired) {
+	if _, err := GenerateFlow(context.Background(), userID, 0, nil, "", nil); !errors.Is(err, ErrDurationRequired) {
 		t.Fatalf("duration err = %v", err)
 	}
-	if _, err := GenerateFlow(userID, 5, nil, "", nil); !errors.Is(err, ErrDurationOutOfRange) {
+	if _, err := GenerateFlow(context.Background(), userID, 5, nil, "", nil); !errors.Is(err, ErrDurationOutOfRange) {
 		t.Fatalf("range low err = %v", err)
 	}
-	if _, err := GenerateFlow(userID, 31, nil, "", nil); !errors.Is(err, ErrDurationOutOfRange) {
+	if _, err := GenerateFlow(context.Background(), userID, 31, nil, "", nil); !errors.Is(err, ErrDurationOutOfRange) {
 		t.Fatalf("range 31 err = %v", err)
 	}
-	if _, err := GenerateFlow(userID, 60, nil, "", nil); !errors.Is(err, ErrDurationOutOfRange) {
+	if _, err := GenerateFlow(context.Background(), userID, 60, nil, "", nil); !errors.Is(err, ErrDurationOutOfRange) {
 		t.Fatalf("range 60 err = %v", err)
 	}
-	if _, err := GenerateFlow(userID, 90, nil, "", nil); !errors.Is(err, ErrDurationOutOfRange) {
+	if _, err := GenerateFlow(context.Background(), userID, 90, nil, "", nil); !errors.Is(err, ErrDurationOutOfRange) {
 		t.Fatalf("range high err = %v", err)
 	}
 	longPrompt := make([]byte, maxPromptLength+1)
 	for i := range longPrompt {
 		longPrompt[i] = 'x'
 	}
-	if _, err := GenerateFlow(userID, 20, nil, string(longPrompt), nil); !errors.Is(err, ErrPromptTooLong) {
+	if _, err := GenerateFlow(context.Background(), userID, 20, nil, string(longPrompt), nil); !errors.Is(err, ErrPromptTooLong) {
 		t.Fatalf("prompt err = %v", err)
 	}
-	if _, err := GenerateFlow(uuid.New(), 20, nil, "", nil); !errors.Is(err, ErrUserNotFound) {
+	if _, err := GenerateFlow(context.Background(), uuid.New(), 20, nil, "", nil); !errors.Is(err, ErrUserNotFound) {
 		t.Fatalf("unknown user err = %v", err)
 	}
 	// explicit muscles skip auto-resolution; retrieval on the fake
@@ -181,13 +183,13 @@ func TestGenerateFlowValidationCoverage(t *testing.T) {
 	useFakeKnowledge(t)
 	// 10 and 30 minutes pass the range check (unknown user fails later,
 	// on lookup, not on duration)
-	if _, err := GenerateFlow(uuid.New(), 10, nil, "", nil); !errors.Is(err, ErrUserNotFound) {
+	if _, err := GenerateFlow(context.Background(), uuid.New(), 10, nil, "", nil); !errors.Is(err, ErrUserNotFound) {
 		t.Fatalf("duration 10 err = %v", err)
 	}
-	if _, err := GenerateFlow(uuid.New(), 30, nil, "", nil); !errors.Is(err, ErrUserNotFound) {
+	if _, err := GenerateFlow(context.Background(), uuid.New(), 30, nil, "", nil); !errors.Is(err, ErrUserNotFound) {
 		t.Fatalf("duration 30 err = %v", err)
 	}
-	session, err := GenerateFlow(userID, 20, []string{"quads"}, "", nil)
+	session, err := GenerateFlow(context.Background(), userID, 20, []string{"quads"}, "", nil)
 	if err != nil || session == nil {
 		t.Fatalf("GenerateFlow explicit muscles = %v, %v", session, err)
 	}
@@ -261,12 +263,12 @@ func TestGenerateFlowFailureModesCoverage(t *testing.T) {
 	userID := seedCoverageUser(t, db, "flowfail@example.com", "")
 
 	for _, marker := range []string{"STUBFAIL:flow-few", "STUBFAIL:flow-under", "STUBFAIL:flow-unknown"} {
-		if _, err := GenerateFlow(userID, 20, []string{"quads"}, marker, nil); !errors.Is(err, ErrMalformedFlow) {
+		if _, err := GenerateFlow(context.Background(), userID, 20, []string{"quads"}, marker, nil); !errors.Is(err, ErrMalformedFlow) {
 			t.Fatalf("%s err = %v", marker, err)
 		}
 	}
 	// an over-long flow is trimmed into the tolerance band and succeeds
-	session, err := GenerateFlow(userID, 20, []string{"quads"}, "STUBFAIL:flow-over", nil)
+	session, err := GenerateFlow(context.Background(), userID, 20, []string{"quads"}, "STUBFAIL:flow-over", nil)
 	if err != nil || session == nil {
 		t.Fatalf("flow-over = %v, %v", session, err)
 	}

@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -11,6 +12,7 @@ import (
 	"github.com/rs/zerolog/log"
 	"github.com/streambinder/vigor/database"
 	"github.com/streambinder/vigor/llm"
+	"github.com/streambinder/vigor/llm/pipeline"
 	"github.com/streambinder/vigor/llm/rag"
 	"github.com/streambinder/vigor/model"
 	"github.com/streambinder/vigor/util"
@@ -39,7 +41,7 @@ var (
 )
 
 // GenerateFlow creates a new AI-generated flow/yoga session.
-func GenerateFlow(userID uuid.UUID, duration int, muscles []string, prompt string, request []byte) (*model.FlowSession, error) {
+func GenerateFlow(ctx context.Context, userID uuid.UUID, duration int, muscles []string, prompt string, request []byte) (*model.FlowSession, error) {
 	if duration <= 0 {
 		return nil, ErrDurationRequired
 	}
@@ -115,41 +117,57 @@ func GenerateFlow(userID uuid.UUID, duration int, muscles []string, prompt strin
 		exerciseMuscles[ex.ID] = ex.Muscles
 	}
 
+	// Jev-node inputs for the flow DAG: recent trainings with their
+	// feedback and HR aggregates, recent flows, and the health
+	// snapshot. A missing snapshot reads as no health adjustment.
+	recentTrainings, recentFeedback, recentHR := loadFlowHistory(userID)
+	var recentFlows []model.FlowSession
+	database.DB.
+		Where("user_id = ?", userID).
+		Order("created_at desc").
+		Limit(recentTrainingMaxResults).
+		Find(&recentFlows)
+	healthSnapshot, _ := GetHealthSnapshot(userID, time.UTC)
+
 	var (
-		session         *model.FlowSession
-		steps           []model.ModelStep
-		correctionHint  string
-		lastReasoning   string
-		lastStructuring string
-		llmErr          error
-		muscleSet       = make(map[string]bool)
+		session        *model.FlowSession
+		steps          []model.ModelStep
+		correctionHint string
+		correctionNode pipeline.GenerationStep
+		lastReasoning  string
+		llmErr         error
+		muscleSet      = make(map[string]bool)
 	)
 
 	for attempt := 0; attempt <= maxFlowRetries; attempt++ {
-		session, steps, llmErr = llm.GenFlow(llm.FlowGenerationRequest{
-			Profile:              profile,
-			Muscles:              targetMuscles,
-			MusclesFromRecent:    musclesFromRecent,
-			Exercises:            exercises,
-			Facts:                facts,
-			UserPrompt:           prompt,
-			Duration:             duration,
-			CorrectionHint:       correctionHint,
-			LastReasoningModel:   lastReasoning,
-			LastStructuringModel: lastStructuring,
-		})
+		session, steps, llmErr = llm.GenFlowDAG(ctx, llm.FlowGenerationRequest{
+			Profile:            profile,
+			Muscles:            targetMuscles,
+			MusclesFromRecent:  musclesFromRecent,
+			Exercises:          exercises,
+			Facts:              facts,
+			UserPrompt:         prompt,
+			Duration:           duration,
+			CorrectionHint:     correctionHint,
+			CorrectionNode:     correctionNode,
+			LastReasoningModel: lastReasoning,
+			HealthSnapshot:     healthSnapshot,
+			RecentTrainings:    recentTrainings,
+			RecentFeedback:     recentFeedback,
+			RecentHR:           recentHR,
+			RecentFlows:        recentFlows,
+		}, nil)
 		if llmErr != nil {
-			legacy := model.LegacyPrompt(steps)
-			lastReasoning = legacy.Reasoning.Model
-			lastStructuring = legacy.Structuring.Model
+			// a single model serves every node: pin the retry to the
+			// model the first node of the failed attempt used.
+			lastReasoning = model.LegacyPrompt(steps).Reasoning.Model
 			correctionHint = "LLM query failed: " + llmErr.Error()
+			correctionNode = llm.FailedFlowNode(llmErr)
 			log.Warn().Int("attempt", attempt).Err(llmErr).Msg("flow generation LLM error, retrying")
 			continue
 		}
 
-		legacy := model.LegacyPrompt(steps)
-		lastReasoning = legacy.Reasoning.Model
-		lastStructuring = legacy.Structuring.Model
+		lastReasoning = model.LegacyPrompt(steps).Reasoning.Model
 
 		// unmarshal poses to validate and hydrate
 		poses, parseErr := session.GetPoses()
@@ -158,6 +176,7 @@ func GenerateFlow(userID uuid.UUID, duration int, muscles []string, prompt strin
 			if parseErr != nil {
 				correctionHint = "Poses JSON is malformed: " + parseErr.Error()
 			}
+			correctionNode = pipeline.StepSelectPoses
 			log.Warn().Int("attempt", attempt).Str("reason", correctionHint).Msg("flow generation invalid pose count, retrying")
 			session = nil
 			continue
@@ -168,12 +187,14 @@ func GenerateFlow(userID uuid.UUID, duration int, muscles []string, prompt strin
 		for i, pose := range poses {
 			if pose.Duration <= 0 {
 				correctionHint = "Each pose must have duration > 0 seconds."
+				correctionNode = pipeline.StepProgramFlow
 				allValid = false
 				break
 			}
 			canonical, ok := canonicalID[util.NormalizeExerciseID(pose.ExerciseID)]
 			if !ok {
 				correctionHint = "Exercise ID '" + pose.ExerciseID + "' is not in the provided [EXERCISES] list. Use only exercise IDs from that list."
+				correctionNode = pipeline.StepSelectPoses
 				allValid = false
 				break
 			}
@@ -208,6 +229,7 @@ func GenerateFlow(userID uuid.UUID, duration int, muscles []string, prompt strin
 				"Total session duration is %ds but target is %ds. Add more poses or increase hold durations so the total is between %ds and %ds.",
 				totalSec, targetSec, low, high,
 			)
+			correctionNode = pipeline.StepProgramFlow
 			log.Warn().Int("attempt", attempt).Str("reason", correctionHint).Msg("flow generation under duration, retrying")
 			session = nil
 			continue
@@ -238,6 +260,7 @@ func GenerateFlow(userID uuid.UUID, duration int, muscles []string, prompt strin
 					"Total session duration is still %ds after trimming. Use fewer poses or shorter holds so the total is between %ds and %ds.",
 					totalSec, low, high,
 				)
+				correctionNode = pipeline.StepProgramFlow
 				log.Warn().Int("attempt", attempt).Str("reason", correctionHint).Msg("flow generation over duration after trim, retrying")
 				session = nil
 				continue
@@ -373,6 +396,60 @@ func CompleteFlowSession(userID uuid.UUID, sessionID string) (*model.FlowSession
 	}
 
 	return &session, nil
+}
+
+// loadFlowHistory loads the Jev-node inputs for the flow DAG: recent
+// trainings with their feedback and HR aggregates, mirroring the
+// training service's window and batch loads.
+func loadFlowHistory(userID uuid.UUID) (
+	recentTrainings []model.Training,
+	recentFeedback map[uuid.UUID]model.TrainingFeedback,
+	recentHR map[uuid.UUID]*model.HealthExerciseSession,
+) {
+	if err := database.DB.
+		Preload("Routines", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
+		Preload("Routines.Blocks", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
+		Preload("Routines.Blocks.Activities", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
+		Where("user_id = ? and completed_at > ?", userID, time.Now().Add(-time.Hour*24*recentTrainingDays)).
+		Order("completed_at desc").
+		Limit(recentTrainingMaxResults).
+		Find(&recentTrainings).Error; err != nil {
+		return nil, nil, nil
+	}
+
+	// batch-load user's feedback for recent trainings
+	recentFeedback = make(map[uuid.UUID]model.TrainingFeedback)
+	if len(recentTrainings) > 0 {
+		trainingIDs := make([]uuid.UUID, len(recentTrainings))
+		for i, t := range recentTrainings {
+			trainingIDs[i] = t.ID
+		}
+		var feedbacks []model.TrainingFeedback
+		database.DB.Where("user_id = ? AND training_id IN ?", userID, trainingIDs).Find(&feedbacks)
+		for _, fb := range feedbacks {
+			recentFeedback[fb.TrainingID] = fb
+		}
+	}
+
+	// HR aggregates for recent trainings: batch query for [HISTORY] section enrichment
+	recentHR = make(map[uuid.UUID]*model.HealthExerciseSession)
+	if len(recentTrainings) > 0 {
+		trainingIDs := make([]uuid.UUID, len(recentTrainings))
+		for i, t := range recentTrainings {
+			trainingIDs[i] = t.ID
+		}
+		var sessions []model.HealthExerciseSession
+		database.DB.Select("training_id, avg_hr, max_hr").
+			Where("user_id = ? AND training_id IN ?", userID, trainingIDs).
+			Find(&sessions)
+		for i := range sessions {
+			if sessions[i].TrainingID != nil {
+				recentHR[*sessions[i].TrainingID] = &sessions[i]
+			}
+		}
+	}
+
+	return recentTrainings, recentFeedback, recentHR
 }
 
 // mergeDeduplicateExercises merges two exercise slices, deduplicating by ID.
