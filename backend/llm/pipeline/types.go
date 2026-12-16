@@ -24,6 +24,8 @@ const (
 	StepTargetMuscles    GenerationStep = "TARGET_MUSCLES"
 	StepSelectExercises  GenerationStep = "SELECT_EXERCISES"
 	StepProgramLoad      GenerationStep = "PROGRAM_LOAD"
+	StepSelectPoses      GenerationStep = "SELECT_POSES"
+	StepProgramFlow      GenerationStep = "PROGRAM_FLOW"
 	StepWriteCopy        GenerationStep = "WRITE_COPY"
 	StepStructure        GenerationStep = "STRUCTURE"
 	StepRefineTraining   GenerationStep = "REFINE_TRAINING"
@@ -247,6 +249,21 @@ const (
 	// itself chose: no derivation ran and the user preselected none.
 	WhyFactorStrategyChoice = "strategy-choice"
 )
+
+// SelectedPose is a single pose picked by the flow pose selection node.
+// the array order is the flow sequence order: a flow is one continuous
+// sequence, so there is no phase split like the training selection has.
+type SelectedPose struct {
+	ExerciseID string `json:"exercise_id"`
+	Rationale  string `json:"rationale"` // brief reason for selection
+}
+
+// PoseSelection is the output of the flow pose selection node.
+type PoseSelection struct {
+	Summarizable
+	Poses    []SelectedPose     `json:"poses"`
+	Excluded []ExcludedExercise `json:"excluded,omitempty"`
+}
 
 // CreativeCopy is the output of the creative copy node.
 type CreativeCopy struct {
