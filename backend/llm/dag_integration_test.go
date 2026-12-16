@@ -503,6 +503,47 @@ func workBlockCount(training *model.Training) int {
 	return count
 }
 
+func integrationStrengthMethodology(t *testing.T) model.Methodology {
+	t.Helper()
+	return integrationMethodology(t, "strength",
+		"Traditional strength training: compound movements in straight sets with progressive overload, multiple blocks of 3-4 sets of 6-12 reps and full recovery between sets.",
+		model.ExerciseDensity{Min: 5, Max: 8})
+}
+
+func integrationCircuitMethodology(t *testing.T) model.Methodology {
+	t.Helper()
+	return integrationMethodology(t, "circuit",
+		"Circuit training: rotate through the stations with minimal rest between exercises, one block of repeated rounds covering the whole body.",
+		model.ExerciseDensity{Min: 12, Max: 20})
+}
+
+func integrationGoals() []model.Goal {
+	return []model.Goal{
+		{ID: "hypertrophy", Description: "Build muscle mass and strength"},
+		{ID: "toning", Description: "Improve muscle definition and endurance"},
+	}
+}
+
+// integrationBaseRequest is the shared starting request of the DAG
+// trajectories and the eval grid: the integration athlete, the two
+// goals, the synthetic pools, both methodologies, 60 minutes.
+// Scenario and grid builders specialize it; they never rebuild it,
+// so the grid measures the same athlete and methodologies as the
+// 23-scenario suite.
+func integrationBaseRequest(t *testing.T) TrainingGenerationRequest {
+	t.Helper()
+	work, warmup, cooldown := integrationPool()
+	return TrainingGenerationRequest{
+		Profiles:          []model.Profile{integrationProfile(t, nil, nil)},
+		Goals:             integrationGoals(),
+		WorkExercises:     work,
+		WarmupExercises:   warmup,
+		CooldownExercises: cooldown,
+		Methodologies:     []model.Methodology{integrationStrengthMethodology(t), integrationCircuitMethodology(t)},
+		Duration:          60,
+	}
+}
+
 func TestGenTrainingDAGTrajectories(t *testing.T) {
 	requireReasoningProvider(t)
 	// release pooled provider connections so goleak in TestMain does
@@ -514,29 +555,13 @@ func TestGenTrainingDAGTrajectories(t *testing.T) {
 	}()
 
 	work, warmup, cooldown := integrationPool()
-	strength := integrationMethodology(t, "strength",
-		"Traditional strength training: compound movements in straight sets with progressive overload, multiple blocks of 3-4 sets of 6-12 reps and full recovery between sets.",
-		model.ExerciseDensity{Min: 5, Max: 8})
-	circuit := integrationMethodology(t, "circuit",
-		"Circuit training: rotate through the stations with minimal rest between exercises, one block of repeated rounds covering the whole body.",
-		model.ExerciseDensity{Min: 12, Max: 20})
+	strength := integrationStrengthMethodology(t)
+	circuit := integrationCircuitMethodology(t)
 	methodologies := []model.Methodology{strength, circuit}
-	goals := []model.Goal{
-		{ID: "hypertrophy", Description: "Build muscle mass and strength"},
-		{ID: "toning", Description: "Improve muscle definition and endurance"},
-	}
-	athlete := integrationProfile(t, nil, nil)
+	goals := integrationGoals()
 
 	baseRequest := func() TrainingGenerationRequest {
-		return TrainingGenerationRequest{
-			Profiles:          []model.Profile{athlete},
-			Goals:             goals,
-			WorkExercises:     work,
-			WarmupExercises:   warmup,
-			CooldownExercises: cooldown,
-			Methodologies:     methodologies,
-			Duration:          60,
-		}
+		return integrationBaseRequest(t)
 	}
 
 	run := func(t *testing.T, req TrainingGenerationRequest) (*model.Training, []model.ModelStep) {
