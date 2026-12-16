@@ -191,20 +191,20 @@ runs.
 **Story**: US4 (flow "before" measured), US6 (test rule, with
 numbers)
 
-- [ ] T025 [US6] New `backend/llm/flow_integration_test.go`
+- [x] T025 [US6] New `backend/llm/flow_integration_test.go`
       (build tag `integration`): eval grid durations 10/20/30/45/60 ×
       muscles (none / 1 / 2) × prompt (none / free / conflict),
       ~15–20 cells × 3 repetitions, against a real model (road B
       OpenRouter Gemini per Q-001; road A Limen only local); records
       M1–M10 per cell with deterministic asserts (4–40 poses, IDs in
       pool, duration, muscle coverage, valid JSON)
-- [ ] T026 [US6] Scorer for the grid is deterministic (same
+- [x] T026 [US6] Scorer for the grid is deterministic (same
       trajectories scored twice give identical numbers) with no LLM
       call inside the scorer
-- [ ] T027 [US6] Confirm the grid runs deliberately or overnight,
+- [x] T027 [US6] Confirm the grid runs deliberately or overnight,
       never on every push; CI runs unit tests only
       (`workflow_dispatch`, as spec 017 Q-002)
-- [ ] T028 [US6] Confirm unit coverage stays ≥ 90% on `llm`,
+- [x] T028 [US6] Confirm unit coverage stays ≥ 90% on `llm`,
       `service`, `model`, and every new DAG node has a fake-LLM unit
       test (Phase 2, T007)
 
