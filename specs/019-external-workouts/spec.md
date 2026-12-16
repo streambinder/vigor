@@ -216,107 +216,107 @@ Ratification postilla (16/12/2026): the table is the content decision,
 but the implementation is a denylist of the 19 `No` types only —
 everything else, including future types, counts by default.
 
-| Type | Counted? | Why, in one line |
-|---|---|---|
-| AMERICAN_FOOTBALL | Yes (?) | Team sport, intense, recorded as a workout |
-| ARCHERY | No (?) | Precision skill, marginal exertion |
-| AUSTRALIAN_FOOTBALL | Yes (?) | Team sport, intense, recorded as a workout |
-| BADMINTON | Yes (?) | Racket sport, structured exertion |
-| BARRE | Yes | Structured fitness class |
-| BASEBALL | Yes (?) | Team sport, recorded as a workout |
-| BASKETBALL | Yes (?) | Team sport, intense, recorded as a workout |
-| BIKING | Yes (?) | Cycling effort; commute vs training is invisible from the type alone |
-| BIKING_STATIONARY | Yes | Structured cardio |
-| BOWLING | No (?) | Skill game, marginal exertion |
-| BOXING | Yes | Combat training |
-| CALISTHENICS | Yes | Bodyweight strength training |
-| CARDIO_DANCE | Yes (?) | Structured cardio class |
-| CLIMBING | Yes | Full-body structured training |
-| COOLDOWN | No | Cool-down marker, not a session |
-| CORE_TRAINING | Yes | Structured strength training |
-| CRICKET | Yes (?) | Team sport, recorded as a workout |
-| CROSS_COUNTRY_SKIING | Yes | Endurance sport |
-| CROSS_TRAINING | Yes | Structured mixed training |
-| CURLING | No (?) | Precision skill, marginal exertion |
-| DANCING | Yes (?) | Structured physical activity, recorded as a workout |
-| DISC_SPORTS | Yes | Active field sport |
-| DOWNHILL_SKIING | Yes | Alpine sport, real exertion |
-| ELLIPTICAL | Yes | Structured cardio |
-| EQUESTRIAN_SPORTS | No (?) | Most of the effort is the horse's |
-| FENCING | Yes | Combat sport |
-| FISHING | No | Not physical exercise |
-| FITNESS_GAMING | Yes (?) | Deliberate exergaming session |
-| FLEXIBILITY | Yes (?) | Structured mobility session, like Vigor mobility |
-| FRISBEE_DISC | Yes | Active field sport |
-| FUNCTIONAL_STRENGTH_TRAINING | Yes | Strength training |
-| GOLF | No (?) | Mostly walking with swings; walking is excluded |
-| GUIDED_BREATHING | No | Breathing, not physical exercise |
-| GYMNASTICS | Yes | Structured bodyweight training |
-| HANDBALL | Yes (?) | Team sport, intense |
-| HAND_CYCLING | Yes | Adaptive cycling |
-| HIGH_INTENSITY_INTERVAL_TRAINING | Yes | Structured interval training |
-| HIKING | Yes (?) | Climbing with elevation gain is more than a flat walk |
-| HOCKEY | Yes (?) | Team sport, intense |
-| HUNTING | No | Not physical exercise |
-| ICE_SKATING | Yes | Skating sport |
-| JUMP_ROPE | Yes | Structured cardio |
-| KICKBOXING | Yes | Combat training |
-| LACROSSE | Yes (?) | Team sport, intense |
-| MARTIAL_ARTS | Yes | Combat training |
-| MIND_AND_BODY | Yes (?) | Structured mind-body class with a physical part |
-| MIXED_CARDIO | Yes | Structured cardio |
-| OTHER | No (?) | Unclassifiable: counting the unknown pollutes the metric |
-| PADDLE_SPORTS | Yes | Paddling sport |
-| PARAGLIDING | No (?) | Mostly passive flight, marginal exertion |
-| PICKLEBALL | Yes (?) | Racket sport |
-| PILATES | Yes | Structured class |
-| PLAY | No | Free play, not a structured session |
-| PREPARATION_AND_RECOVERY | No | Preparation marker, not a session |
-| RACQUETBALL | Yes (?) | Racket sport |
-| ROCK_CLIMBING | Yes | Full-body structured training |
-| ROWING | Yes | Endurance sport |
-| ROWING_MACHINE | Yes | Structured cardio |
-| RUGBY | Yes (?) | Team sport, intense |
-| RUNNING | Yes | Running |
-| RUNNING_TREADMILL | Yes | Running, indoor |
-| SAILING | Yes (?) | Sailing sport with real physical effort, recorded as a workout |
-| SCUBA_DIVING | No (?) | Recreational diving, exertion is not training-like |
-| SKATING | Yes | Skating sport |
-| SKIING | Yes | Alpine sport |
-| SNOWBOARDING | Yes | Snow sport |
-| SNOWSHOEING | Yes | Like hiking in snow |
-| SNOW_SPORTS | Yes (?) | Generic winter sports category |
-| SOCCER | Yes (?) | Team sport, intense |
-| SOCIAL_DANCE | Yes (?) | Structured dance activity |
-| SOFTBALL | Yes (?) | Team sport, recorded as a workout |
-| SQUASH | Yes (?) | Racket sport, intense |
-| STAIRS | No (?) | Stairs are vertical walking, not a structured session |
-| STAIR_CLIMBING | Yes (?) | Deliberate stair training, unlike generic STAIRS |
-| STAIR_CLIMBING_MACHINE | Yes | Structured cardio |
-| STEP_TRAINING | Yes | Structured class |
-| STRENGTH_TRAINING | Yes | Strength training |
-| SURFING | Yes | Board sport |
-| SWIMMING | Yes | Swimming |
-| SWIMMING_OPEN_WATER | Yes | Swimming |
-| SWIMMING_POOL | Yes | Swimming |
-| TABLE_TENNIS | Yes (?) | Racket sport |
-| TAI_CHI | Yes (?) | Structured mind-body session, like yoga |
-| TENNIS | Yes (?) | Racket sport |
-| TRACK_AND_FIELD | Yes | Athletics |
-| TRADITIONAL_STRENGTH_TRAINING | Yes | Strength training |
-| UNDERWATER_DIVING | No (?) | Recreational diving, exertion is not training-like |
-| VOLLEYBALL | Yes (?) | Team sport |
-| WALKING | No | Decided: walking is excluded (Davide, 16/12/2026) |
-| WALKING_TREADMILL | No | Walking is excluded, treadmill or not |
-| WATER_FITNESS | Yes | Aqua fitness class |
-| WATER_POLO | Yes (?) | Team sport, intense |
-| WATER_SPORTS | Yes (?) | Generic water sports category |
-| WEIGHTLIFTING | Yes | Strength training |
-| WHEELCHAIR | Yes (?) | Wheelchair physical activity, recorded as a workout |
-| WHEELCHAIR_RUN_PACE | Yes (?) | Wheelchair running pace |
-| WHEELCHAIR_WALK_PACE | No (?) | Wheelchair walking pace is walking |
-| WRESTLING | Yes | Combat sport |
-| YOGA | Yes (?) | Structured session, like Vigor mobility |
+| Type                             | Counted? | Why, in one line                                                     |
+| -------------------------------- | -------- | -------------------------------------------------------------------- |
+| AMERICAN_FOOTBALL                | Yes (?)  | Team sport, intense, recorded as a workout                           |
+| ARCHERY                          | No (?)   | Precision skill, marginal exertion                                   |
+| AUSTRALIAN_FOOTBALL              | Yes (?)  | Team sport, intense, recorded as a workout                           |
+| BADMINTON                        | Yes (?)  | Racket sport, structured exertion                                    |
+| BARRE                            | Yes      | Structured fitness class                                             |
+| BASEBALL                         | Yes (?)  | Team sport, recorded as a workout                                    |
+| BASKETBALL                       | Yes (?)  | Team sport, intense, recorded as a workout                           |
+| BIKING                           | Yes (?)  | Cycling effort; commute vs training is invisible from the type alone |
+| BIKING_STATIONARY                | Yes      | Structured cardio                                                    |
+| BOWLING                          | No (?)   | Skill game, marginal exertion                                        |
+| BOXING                           | Yes      | Combat training                                                      |
+| CALISTHENICS                     | Yes      | Bodyweight strength training                                         |
+| CARDIO_DANCE                     | Yes (?)  | Structured cardio class                                              |
+| CLIMBING                         | Yes      | Full-body structured training                                        |
+| COOLDOWN                         | No       | Cool-down marker, not a session                                      |
+| CORE_TRAINING                    | Yes      | Structured strength training                                         |
+| CRICKET                          | Yes (?)  | Team sport, recorded as a workout                                    |
+| CROSS_COUNTRY_SKIING             | Yes      | Endurance sport                                                      |
+| CROSS_TRAINING                   | Yes      | Structured mixed training                                            |
+| CURLING                          | No (?)   | Precision skill, marginal exertion                                   |
+| DANCING                          | Yes (?)  | Structured physical activity, recorded as a workout                  |
+| DISC_SPORTS                      | Yes      | Active field sport                                                   |
+| DOWNHILL_SKIING                  | Yes      | Alpine sport, real exertion                                          |
+| ELLIPTICAL                       | Yes      | Structured cardio                                                    |
+| EQUESTRIAN_SPORTS                | No (?)   | Most of the effort is the horse's                                    |
+| FENCING                          | Yes      | Combat sport                                                         |
+| FISHING                          | No       | Not physical exercise                                                |
+| FITNESS_GAMING                   | Yes (?)  | Deliberate exergaming session                                        |
+| FLEXIBILITY                      | Yes (?)  | Structured mobility session, like Vigor mobility                     |
+| FRISBEE_DISC                     | Yes      | Active field sport                                                   |
+| FUNCTIONAL_STRENGTH_TRAINING     | Yes      | Strength training                                                    |
+| GOLF                             | No (?)   | Mostly walking with swings; walking is excluded                      |
+| GUIDED_BREATHING                 | No       | Breathing, not physical exercise                                     |
+| GYMNASTICS                       | Yes      | Structured bodyweight training                                       |
+| HANDBALL                         | Yes (?)  | Team sport, intense                                                  |
+| HAND_CYCLING                     | Yes      | Adaptive cycling                                                     |
+| HIGH_INTENSITY_INTERVAL_TRAINING | Yes      | Structured interval training                                         |
+| HIKING                           | Yes (?)  | Climbing with elevation gain is more than a flat walk                |
+| HOCKEY                           | Yes (?)  | Team sport, intense                                                  |
+| HUNTING                          | No       | Not physical exercise                                                |
+| ICE_SKATING                      | Yes      | Skating sport                                                        |
+| JUMP_ROPE                        | Yes      | Structured cardio                                                    |
+| KICKBOXING                       | Yes      | Combat training                                                      |
+| LACROSSE                         | Yes (?)  | Team sport, intense                                                  |
+| MARTIAL_ARTS                     | Yes      | Combat training                                                      |
+| MIND_AND_BODY                    | Yes (?)  | Structured mind-body class with a physical part                      |
+| MIXED_CARDIO                     | Yes      | Structured cardio                                                    |
+| OTHER                            | No (?)   | Unclassifiable: counting the unknown pollutes the metric             |
+| PADDLE_SPORTS                    | Yes      | Paddling sport                                                       |
+| PARAGLIDING                      | No (?)   | Mostly passive flight, marginal exertion                             |
+| PICKLEBALL                       | Yes (?)  | Racket sport                                                         |
+| PILATES                          | Yes      | Structured class                                                     |
+| PLAY                             | No       | Free play, not a structured session                                  |
+| PREPARATION_AND_RECOVERY         | No       | Preparation marker, not a session                                    |
+| RACQUETBALL                      | Yes (?)  | Racket sport                                                         |
+| ROCK_CLIMBING                    | Yes      | Full-body structured training                                        |
+| ROWING                           | Yes      | Endurance sport                                                      |
+| ROWING_MACHINE                   | Yes      | Structured cardio                                                    |
+| RUGBY                            | Yes (?)  | Team sport, intense                                                  |
+| RUNNING                          | Yes      | Running                                                              |
+| RUNNING_TREADMILL                | Yes      | Running, indoor                                                      |
+| SAILING                          | Yes (?)  | Sailing sport with real physical effort, recorded as a workout       |
+| SCUBA_DIVING                     | No (?)   | Recreational diving, exertion is not training-like                   |
+| SKATING                          | Yes      | Skating sport                                                        |
+| SKIING                           | Yes      | Alpine sport                                                         |
+| SNOWBOARDING                     | Yes      | Snow sport                                                           |
+| SNOWSHOEING                      | Yes      | Like hiking in snow                                                  |
+| SNOW_SPORTS                      | Yes (?)  | Generic winter sports category                                       |
+| SOCCER                           | Yes (?)  | Team sport, intense                                                  |
+| SOCIAL_DANCE                     | Yes (?)  | Structured dance activity                                            |
+| SOFTBALL                         | Yes (?)  | Team sport, recorded as a workout                                    |
+| SQUASH                           | Yes (?)  | Racket sport, intense                                                |
+| STAIRS                           | No (?)   | Stairs are vertical walking, not a structured session                |
+| STAIR_CLIMBING                   | Yes (?)  | Deliberate stair training, unlike generic STAIRS                     |
+| STAIR_CLIMBING_MACHINE           | Yes      | Structured cardio                                                    |
+| STEP_TRAINING                    | Yes      | Structured class                                                     |
+| STRENGTH_TRAINING                | Yes      | Strength training                                                    |
+| SURFING                          | Yes      | Board sport                                                          |
+| SWIMMING                         | Yes      | Swimming                                                             |
+| SWIMMING_OPEN_WATER              | Yes      | Swimming                                                             |
+| SWIMMING_POOL                    | Yes      | Swimming                                                             |
+| TABLE_TENNIS                     | Yes (?)  | Racket sport                                                         |
+| TAI_CHI                          | Yes (?)  | Structured mind-body session, like yoga                              |
+| TENNIS                           | Yes (?)  | Racket sport                                                         |
+| TRACK_AND_FIELD                  | Yes      | Athletics                                                            |
+| TRADITIONAL_STRENGTH_TRAINING    | Yes      | Strength training                                                    |
+| UNDERWATER_DIVING                | No (?)   | Recreational diving, exertion is not training-like                   |
+| VOLLEYBALL                       | Yes (?)  | Team sport                                                           |
+| WALKING                          | No       | Decided: walking is excluded (Davide, 16/12/2026)                    |
+| WALKING_TREADMILL                | No       | Walking is excluded, treadmill or not                                |
+| WATER_FITNESS                    | Yes      | Aqua fitness class                                                   |
+| WATER_POLO                       | Yes (?)  | Team sport, intense                                                  |
+| WATER_SPORTS                     | Yes (?)  | Generic water sports category                                        |
+| WEIGHTLIFTING                    | Yes      | Strength training                                                    |
+| WHEELCHAIR                       | Yes (?)  | Wheelchair physical activity, recorded as a workout                  |
+| WHEELCHAIR_RUN_PACE              | Yes (?)  | Wheelchair running pace                                              |
+| WHEELCHAIR_WALK_PACE             | No (?)   | Wheelchair walking pace is walking                                   |
+| WRESTLING                        | Yes      | Combat sport                                                         |
+| YOGA                             | Yes (?)  | Structured session, like Vigor mobility                              |
 
 Count: 80 counted, 19 excluded (proposal). Doubtful cases are decided
 in the open questions below; until ratified, the table above is the
