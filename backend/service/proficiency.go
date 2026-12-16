@@ -114,6 +114,8 @@ func GetProficiencyCalibration(userID uuid.UUID) (map[string]int, error) {
 
 // GetTrainingsCompleteCount returns the number of completed trainings for a user,
 // including trainings they own and trainings where they participated as a partner.
+// Valid unlinked external sessions count too (cycle 019), so the total matches
+// the weekly counts.
 func GetTrainingsCompleteCount(userID uuid.UUID) (int, error) {
 	var ownedCount, partneredCount int64
 	if err := database.DB.Model(&model.Training{}).
@@ -127,7 +129,18 @@ func GetTrainingsCompleteCount(userID uuid.UUID) (int, error) {
 		Count(&partneredCount).Error; err != nil {
 		return 0, err
 	}
-	return int(ownedCount + partneredCount), nil
+	var external []model.HealthExerciseSession
+	if err := database.DB.Where("user_id = ? AND training_id IS NULL", userID).
+		Find(&external).Error; err != nil {
+		return 0, err
+	}
+	externalCount := 0
+	for _, s := range external {
+		if !IsExcludedWorkoutType(s.ExerciseType) {
+			externalCount++
+		}
+	}
+	return int(ownedCount+partneredCount) + externalCount, nil
 }
 
 // GetPartneredTrainingsCount returns the number of completed partnered trainings,
