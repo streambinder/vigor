@@ -266,7 +266,7 @@ func SyncHealthData(userID uuid.UUID, req model.HealthSyncRequest, loc *time.Loc
 		}
 
 		// 5. training enrichment
-		return enrichTrainings(tx, userID, loc)
+		return enrichTrainings(tx, userID)
 	}); err != nil {
 		return nil, err
 	}
@@ -386,12 +386,128 @@ func countHealthDays(userID uuid.UUID) int {
 	return int(sleepCount)
 }
 
+// workoutFamily groups the counted workout types (cycle 019) by the kind
+// of training they are: strength, cardio, mobility, or general (plausible
+// for any methodology, e.g. team sports). Excluded types have no family
+// and never link; unknown types count by default and link as general.
+var workoutFamily = func() map[string]string {
+	families := map[string][]string{
+		"strength": {
+			"BARRE", "BOXING", "CALISTHENICS", "CLIMBING", "CORE_TRAINING",
+			"FENCING", "FUNCTIONAL_STRENGTH_TRAINING", "GYMNASTICS", "KICKBOXING",
+			"MARTIAL_ARTS", "PILATES", "ROCK_CLIMBING", "STEP_TRAINING",
+			"STRENGTH_TRAINING", "TRADITIONAL_STRENGTH_TRAINING", "WEIGHTLIFTING",
+			"WRESTLING",
+		},
+		"cardio": {
+			"BIKING", "BIKING_STATIONARY", "CROSS_COUNTRY_SKIING",
+			"DOWNHILL_SKIING", "ELLIPTICAL", "HAND_CYCLING", "HIKING",
+			"ICE_SKATING", "JUMP_ROPE", "PADDLE_SPORTS", "ROWING", "ROWING_MACHINE",
+			"RUNNING", "RUNNING_TREADMILL", "SAILING", "SKATING", "SKIING",
+			"SNOWBOARDING", "SNOWSHOEING", "STAIR_CLIMBING", "STAIR_CLIMBING_MACHINE",
+			"SURFING", "SWIMMING", "SWIMMING_OPEN_WATER", "SWIMMING_POOL",
+			"WATER_FITNESS",
+		},
+		"mobility": {
+			"CARDIO_DANCE", "DANCING", "FLEXIBILITY", "MIND_AND_BODY",
+			"SOCIAL_DANCE", "TAI_CHI", "YOGA",
+		},
+		"general": {
+			"AMERICAN_FOOTBALL", "AUSTRALIAN_FOOTBALL", "BADMINTON",
+			"BASEBALL", "BASKETBALL", "CRICKET", "CROSS_TRAINING", "DISC_SPORTS",
+			"FITNESS_GAMING", "FRISBEE_DISC", "HANDBALL",
+			"HIGH_INTENSITY_INTERVAL_TRAINING", "HOCKEY", "LACROSSE", "MIXED_CARDIO",
+			"PICKLEBALL", "RACQUETBALL", "RUGBY", "SNOW_SPORTS", "SOCCER",
+			"SOFTBALL", "SQUASH", "TABLE_TENNIS", "TENNIS", "TRACK_AND_FIELD",
+			"VOLLEYBALL", "WATER_POLO", "WATER_SPORTS", "WHEELCHAIR",
+			"WHEELCHAIR_RUN_PACE",
+		},
+	}
+	out := make(map[string]string, 80)
+	for family, types := range families {
+		for _, typ := range types {
+			out[typ] = family
+		}
+	}
+	return out
+}()
+
+// methodologyFamilies lists the workout families plausible for each Vigor
+// methodology (cycle 019, R5). An empty or unknown methodology only
+// accepts general types.
+var methodologyFamilies = map[string][]string{
+	"strength":  {"strength", "general"},
+	"supersets": {"strength", "general"},
+	"endurance": {"cardio", "general"},
+	"circuit":   {"strength", "cardio", "general"},
+	"hiit":      {"strength", "cardio", "general"},
+	"emom":      {"strength", "cardio", "general"},
+	"amrap":     {"strength", "cardio", "general"},
+	"for_time":  {"strength", "cardio", "general"},
+	"mobility":  {"mobility", "general"},
+}
+
+// isPlausibleForMethodology reports whether an external session of the
+// given type could be the same session as a Vigor training of the given
+// methodology. Excluded types (e.g. walking) are never plausible.
+func isPlausibleForMethodology(exerciseType, methodology string) bool {
+	if IsExcludedWorkoutType(exerciseType) {
+		return false
+	}
+	family, ok := workoutFamily[exerciseType]
+	if !ok {
+		family = "general" // unknown type counts by default, links as general
+	}
+	for _, allowed := range methodologyFamilies[methodology] {
+		if family == allowed {
+			return true
+		}
+	}
+	// empty or unknown methodology: general only
+	return family == "general"
+}
+
+// windowsLinkable reports whether a Vigor training window and an external
+// session window are the same session (cycle 019, R5): time overlap of at
+// least 50% of the shorter window, or — when the windows do not overlap —
+// a gap of at most 30 minutes (midnight crossover, watch starting late).
+// A zero-duration training window is a point and can only link by the gap.
+func windowsLinkable(trainStart, trainEnd, sessStart, sessEnd time.Time) bool {
+	overlapStart := trainStart
+	if sessStart.After(overlapStart) {
+		overlapStart = sessStart
+	}
+	overlapEnd := trainEnd
+	if sessEnd.Before(overlapEnd) {
+		overlapEnd = sessEnd
+	}
+	if overlap := overlapEnd.Sub(overlapStart); overlap > 0 {
+		shorter := trainEnd.Sub(trainStart)
+		if sessDur := sessEnd.Sub(sessStart); sessDur < shorter {
+			shorter = sessDur
+		}
+		if shorter <= 0 {
+			return false
+		}
+		return overlap*2 >= shorter
+	}
+	var gap time.Duration
+	if !sessEnd.After(trainStart) {
+		gap = trainStart.Sub(sessEnd)
+	} else {
+		gap = sessStart.Sub(trainEnd)
+	}
+	return gap <= 30*time.Minute
+}
+
 // enrichTrainings matches unlinked exercise sessions to completed Vigor trainings.
-// uses a same-calendar-day approach: the session and training must fall on the same
-// date in the user's timezone, and the session exercise type must be plausible for
-// the training methodology. this is resilient to timezone mismatches between the
-// health data source (e.g. Fitbit) and the Vigor completion timestamp.
-func enrichTrainings(tx *gorm.DB, userID uuid.UUID, loc *time.Location) error {
+// a session links to a training when their time windows link (overlap of at
+// least 50% of the shorter window, or a gap of at most 30 minutes) and the
+// session type is plausible for the training methodology. Matching is
+// one-to-one; among candidates the closest duration wins. The link is
+// timezone-free by construction: it compares absolute windows, so a
+// midnight crossover links instead of falling on two different days.
+func enrichTrainings(tx *gorm.DB, userID uuid.UUID) error {
 	enrichmentCutoff := time.Now().UTC().AddDate(0, 0, -enrichmentMaxDays)
 
 	var unlinkedSessions []model.HealthExerciseSession
@@ -416,38 +532,43 @@ func enrichTrainings(tx *gorm.DB, userID uuid.UUID, loc *time.Location) error {
 		return nil
 	}
 
-	// index trainings by calendar date in user's timezone
-	type trainingWithDate struct {
+	type trainingWindow struct {
 		training model.Training
-		date     string
+		start    time.Time
+		end      time.Time
+		dur      time.Duration
 	}
-	trainingsByDate := map[string][]trainingWithDate{}
+	windows := make([]trainingWindow, 0, len(trainings))
 	for _, t := range trainings {
-		d := t.CompletedAt.In(loc).Format("2006-01-02")
-		trainingsByDate[d] = append(trainingsByDate[d], trainingWithDate{t, d})
+		dur := time.Duration(t.Duration) * time.Second
+		if t.CompletedIn != nil && *t.CompletedIn > 0 {
+			dur = time.Duration(*t.CompletedIn) * time.Second
+		}
+		if dur < 0 {
+			dur = 0
+		}
+		end := *t.CompletedAt
+		windows = append(windows, trainingWindow{t, end.Add(-dur), end, dur})
 	}
 
 	matched := map[uuid.UUID]bool{}
 	for _, session := range unlinkedSessions {
-		sessionDate := session.StartedAt.In(loc).Format("2006-01-02")
-		candidates, ok := trainingsByDate[sessionDate]
-		if !ok {
-			continue
-		}
+		sessionDur := session.EndedAt.Sub(session.StartedAt)
 
-		// among same-day candidates, pick the one with closest duration match
+		// among linkable candidates, pick the one with closest duration match
 		bestIdx := -1
 		bestDiff := time.Duration(1<<63 - 1)
-		sessionDur := session.EndedAt.Sub(session.StartedAt)
-		for i, c := range candidates {
-			if matched[c.training.ID] {
+		for i, w := range windows {
+			if matched[w.training.ID] {
 				continue
 			}
-			trainingDur := time.Duration(c.training.Duration) * time.Second
-			if c.training.CompletedIn != nil {
-				trainingDur = time.Duration(*c.training.CompletedIn) * time.Second
+			if !isPlausibleForMethodology(session.ExerciseType, w.training.Methodology) {
+				continue
 			}
-			diff := sessionDur - trainingDur
+			if !windowsLinkable(w.start, w.end, session.StartedAt, session.EndedAt) {
+				continue
+			}
+			diff := sessionDur - w.dur
 			if diff < 0 {
 				diff = -diff
 			}
@@ -460,8 +581,8 @@ func enrichTrainings(tx *gorm.DB, userID uuid.UUID, loc *time.Location) error {
 		if bestIdx >= 0 {
 			tx.Model(&model.HealthExerciseSession{}).
 				Where("id = ?", session.ID).
-				Update("training_id", candidates[bestIdx].training.ID)
-			matched[candidates[bestIdx].training.ID] = true
+				Update("training_id", windows[bestIdx].training.ID)
+			matched[windows[bestIdx].training.ID] = true
 		}
 	}
 
