@@ -35,18 +35,32 @@ func coverageExercises() []model.Exercise {
 
 func TestPromptTemplatesCoverage(t *testing.T) {
 	profile := coverageProfile()
-	plainProfile := model.Profile{Gender: "male"}
 	exercises := coverageExercises()
 	facts := []model.Fact{{Content: "fact one"}, {Content: "fact two"}}
 	outputs := map[string]string{}
-	outputs["flowReasoningFull"] = GenFlowReasoning(profile, []string{"quads", "core"}, true, exercises, facts, "gentle please", 30)
-	outputs["flowReasoningBare"] = GenFlowReasoning(plainProfile, nil, false, nil, nil, "", 20)
-	if outputs["flowReasoningFull"] == outputs["flowReasoningBare"] {
-		t.Error("flow reasoning outputs must differ between rich and bare inputs")
+	flowSelection := pipeline.PoseSelection{Poses: []pipeline.SelectedPose{
+		{ExerciseID: "squat", Rationale: "primary lift"},
+		{ExerciseID: "plank", Rationale: "prep"},
+	}}
+	flowPoses := []model.FlowPose{
+		{ExerciseID: "squat", Duration: 30, Rest: 10},
+		{ExerciseID: "plank", Duration: 30, Rest: 10},
 	}
-	outputs["flowStructuring"] = GenFlowStructuring("reasoning text")
+	outputs["flowSelectPosesSystem"] = FlowSelectPosesSystem(
+		pipeline.MuscleTargeting{PrimaryMuscles: []string{"quads"}, SecondaryMuscles: []string{"core"}},
+		pipeline.ConstraintExtraction{ContraindicatedPatterns: []string{"overhead press"}},
+		pipeline.HistoryAnalysis{}, 30)
+	outputs["flowSelectPosesUser"] = GenFlowSelectPoses(profile, []string{"quads", "core"}, true, exercises, facts, "gentle please", 30)
+	outputs["flowProgramFlowSystem"] = FlowProgramFlowSystem()
+	outputs["flowProgramFlowUser"] = GenFlowProgramFlow(flowSelection,
+		pipeline.MuscleTargeting{PrimaryMuscles: []string{"quads"}},
+		pipeline.ConstraintExtraction{}, profile, facts, "gentle please", 30)
+	outputs["flowWriteCopySystem"] = FlowWriteCopySystem("italian")
+	outputs["flowWriteCopyUser"] = GenFlowWriteCopy(
+		pipeline.MuscleTargeting{PrimaryMuscles: []string{"quads"}}, flowSelection, flowPoses,
+		pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{},
+		pipeline.HealthAssessment{VolumeModifier: 1, IntensityModifier: 1}, []string{"Leg Day"})
 	outputs["flowReasoningSystem"] = FlowReasoningSystem()
-	outputs["flowSystem"] = FlowSystem()
 
 	methodology := &model.Methodology{ID: "strength", Description: "progressive overload"}
 	methodologies := []model.Methodology{{ID: "strength", Description: "d1"}, {ID: "circuit", Description: "d2"}}
@@ -144,9 +158,12 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	w := qt.AcquireWriter(&buf)
 	defer qt.ReleaseWriter(w)
 	StreamFlowReasoningSystem(w)
-	StreamFlowSystem(w)
-	StreamGenFlowReasoning(w, profile, []string{"quads"}, true, exercises, facts, "ask", 30)
-	StreamGenFlowStructuring(w, "reasoning")
+	StreamFlowSelectPosesSystem(w, pipeline.MuscleTargeting{}, pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{}, 20)
+	StreamGenFlowSelectPoses(w, profile, []string{"quads"}, true, exercises, facts, "ask", 30)
+	StreamFlowProgramFlowSystem(w)
+	StreamGenFlowProgramFlow(w, flowSelection, pipeline.MuscleTargeting{}, pipeline.ConstraintExtraction{}, profile, facts, "ask", 30)
+	StreamFlowWriteCopySystem(w, "italian")
+	StreamGenFlowWriteCopy(w, pipeline.MuscleTargeting{}, flowSelection, flowPoses, pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{}, pipeline.HealthAssessment{}, nil)
 	StreamNodeCreativeSystem(w, "italian")
 	StreamNodeCreativeUser(w, strategy, targeting, selection, history, constraints, load, health, []string{"Leg Day"}, "derived", []pipeline.CalibrationCoverage{{Muscle: "shoulders", ExerciseID: "press"}}, []string{"chest"}, []string{"overhead press"}, "knee", []pipeline.DecisionReason{{Decision: "methodology", Subject: "strength", Factor: "preselected"}})
 	StreamNodeExercisesSystem(w, false, 4, 8, true, "schema", "", nil)
@@ -163,9 +180,12 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 
 	buf.Reset()
 	WriteFlowReasoningSystem(&buf)
-	WriteFlowSystem(&buf)
-	WriteGenFlowReasoning(&buf, profile, []string{"quads"}, false, exercises, facts, "", 25)
-	WriteGenFlowStructuring(&buf, "reasoning")
+	WriteFlowSelectPosesSystem(&buf, pipeline.MuscleTargeting{}, pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{}, 20)
+	WriteGenFlowSelectPoses(&buf, profile, []string{"quads"}, false, exercises, facts, "", 25)
+	WriteFlowProgramFlowSystem(&buf)
+	WriteGenFlowProgramFlow(&buf, flowSelection, pipeline.MuscleTargeting{}, pipeline.ConstraintExtraction{}, profile, facts, "", 25)
+	WriteFlowWriteCopySystem(&buf, "italian")
+	WriteGenFlowWriteCopy(&buf, pipeline.MuscleTargeting{}, flowSelection, flowPoses, pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{}, pipeline.HealthAssessment{}, nil)
 	WriteNodeCreativeSystem(&buf, "english")
 	WriteNodeCreativeUser(&buf, strategy, targeting, selection, history, constraints, load, health, nil, "", nil, nil, nil, "", nil)
 	WriteNodeExercisesSystem(&buf, true, 1, 2, false, "", "", nil)
