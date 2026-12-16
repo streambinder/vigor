@@ -150,6 +150,12 @@ type MuscleTargeting struct {
 	SecondaryMuscles []string `json:"secondary_muscles,omitempty"` // maintenance volume
 	AvoidMuscles     []string `json:"avoid_muscles,omitempty"`     // muscles to rest for the session
 	Rationale        string   `json:"rationale"`                   // internal, not user-facing
+	// Scores carries the Jev emphasis score per muscle the node judged
+	// on: a muscle is a primary at 1.5 and above. It is in-memory only
+	// (json:"-"): the persisted TARGET_MUSCLES step already records the
+	// scores, and the selection node needs them to guarantee that every
+	// Jev primary leaves the selection with a primary exercise.
+	Scores map[string]float64 `json:"-"`
 }
 
 // CalibrationCoverage is a deterministically injected gap-muscle exercise.

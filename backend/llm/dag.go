@@ -2263,6 +2263,7 @@ func runMuscleTargetingNode(
 	byScore(result.AvoidMuscles)
 	result.Rationale = targetingRationale(result)
 	result.Summary = targetingSummary(result)
+	result.Scores = scores
 	return result, step, nil
 }
 
@@ -2669,6 +2670,27 @@ func runExercisesNode(
 			}
 		}
 		result.Exercises = workOnly
+	}
+
+	// deterministic primary guarantee: a Jev primary with no primary
+	// exercise in the selection must not leave this node — the
+	// trajectories assert on this step's output (M1), and no
+	// post-selection mechanism can repair a step already persisted.
+	// The compensation runs here, before the step is built, so the
+	// persisted step shows the selection the node actually produced,
+	// injected exercises marked as deterministic in their rationale.
+	// The post-node targeted injection sees the muscle covered and
+	// stays out, so nothing is injected twice.
+	result, injected := ensureJevPrimaryCoverage(result, targeting.Scores,
+		workExercises, recentExerciseIDs, explicitProgram,
+		constraints.ContraindicatedPatterns, history.AvoidExercises,
+		maxExercises)
+	if len(injected) > 0 {
+		if out, err := json.Marshal(result); err == nil {
+			step.Output = string(out)
+		} else {
+			log.Warn().Err(err).Msg("exercises node: cannot re-marshal compensated selection into step output")
+		}
 	}
 	return result, model.NewLLMStep(step), nil
 }
