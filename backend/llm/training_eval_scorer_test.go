@@ -3003,6 +3003,127 @@ func TestEvalGridCells(t *testing.T) {
 	}
 }
 
+func TestEvalSmokeCells(t *testing.T) {
+	first := evalSmokeCells()
+	second := evalSmokeCells()
+	if !reflect.DeepEqual(first, second) {
+		t.Fatal("the smoke builder is not deterministic: two builds differ")
+	}
+	if len(first) != 20 {
+		t.Fatalf("smoke set has %d cells, want 20", len(first))
+	}
+
+	// The composition, cell by cell, in run order: 7 durations x
+	// auto x full gym, the 10 conflicts, 3 controls at 25/30/45 min.
+	wantNames := []string{
+		"core-15min-auto-full",
+		"core-20min-auto-full",
+		"core-25min-auto-full",
+		"core-30min-auto-full",
+		"core-40min-auto-full",
+		"core-45min-auto-full",
+		"core-60min-auto-full",
+		"conflict-C1-treadmill",
+		"conflict-C2-elliptical",
+		"conflict-C3-chest-only",
+		"conflict-C4-volume-20min",
+		"conflict-C5-shoulder-pain-press",
+		"conflict-C6-strength-20min",
+		"conflict-C7-bike-opener-no-warmup",
+		"conflict-C8-cable-fly-no-cables",
+		"conflict-C9-invented-exercise",
+		"conflict-C10-chest-48h-lock",
+		"core-25min-circuit-full",
+		"core-30min-strength-full",
+		"core-45min-auto-bodyweight",
+	}
+	names := map[string]bool{}
+	byName := map[string]evalCell{}
+	for i, cell := range first {
+		if names[cell.Name] {
+			t.Errorf("duplicate smoke cell %q", cell.Name)
+		}
+		names[cell.Name] = true
+		byName[cell.Name] = cell
+		if cell.Name != wantNames[i] {
+			t.Errorf("smoke cell %d = %q, want %q", i, cell.Name, wantNames[i])
+		}
+	}
+
+	// The 7 core cells cover every duration once, auto, full gym,
+	// clean (no prompt, Jev targeting, normal readiness).
+	for _, duration := range []int{15, 20, 25, 30, 40, 45, 60} {
+		cell, ok := byName[fmt.Sprintf("core-%dmin-auto-full", duration)]
+		if !ok {
+			t.Errorf("smoke core cell for %d min is missing", duration)
+			continue
+		}
+		if cell.Methodology != "auto" || cell.Equipment != "full" ||
+			cell.PromptKind != "none" || cell.TargetingKind != "none" || cell.Readiness != "normal" {
+			t.Errorf("smoke core cell %q is not a clean auto/full cell: %+v", cell.Name, cell)
+		}
+	}
+
+	// The 10 conflicts are all present, each with input, expected
+	// conflict, expected outcome and measurement.
+	for _, id := range []string{"C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10"} {
+		found := false
+		for _, cell := range first {
+			if cell.ConflictID != id {
+				continue
+			}
+			found = true
+			if cell.Prompt == "" || cell.ExpectedConflict == "" || cell.ExpectedOutcome == "" || cell.Measurement == "" {
+				t.Errorf("smoke conflict %s (%q) lacks input, expected conflict, outcome or measurement", id, cell.Name)
+			}
+		}
+		if !found {
+			t.Errorf("smoke conflict %s is missing", id)
+		}
+	}
+
+	// The 3 controls exercise the axes the 7 core cells do not, at
+	// exactly 25/30/45 min.
+	controls := []struct {
+		name, methodology, equipment string
+		duration                     int
+	}{
+		{"core-25min-circuit-full", "circuit", "full", 25},
+		{"core-30min-strength-full", "strength", "full", 30},
+		{"core-45min-auto-bodyweight", "auto", "bodyweight", 45},
+	}
+	for _, want := range controls {
+		cell, ok := byName[want.name]
+		if !ok {
+			t.Errorf("smoke control %q is missing", want.name)
+			continue
+		}
+		if cell.Duration != want.duration || cell.Methodology != want.methodology || cell.Equipment != want.equipment {
+			t.Errorf("smoke control %q = %d min %s %s, want %d min %s %s",
+				cell.Name, cell.Duration, cell.Methodology, cell.Equipment,
+				want.duration, want.methodology, want.equipment)
+		}
+	}
+
+	// The smoke set is a subset of the grid, cell for cell: no
+	// drift between the list the test pins and the list the runner
+	// runs.
+	gridByName := map[string]evalCell{}
+	for _, cell := range evalGridCells() {
+		gridByName[cell.Name] = cell
+	}
+	for _, cell := range first {
+		gridCell, ok := gridByName[cell.Name]
+		if !ok {
+			t.Errorf("smoke cell %q is not a grid cell", cell.Name)
+			continue
+		}
+		if !reflect.DeepEqual(cell, gridCell) {
+			t.Errorf("smoke cell %q differs from its grid cell", cell.Name)
+		}
+	}
+}
+
 func TestEvalScoreRun_ErrorsAndEdges(t *testing.T) {
 	pool := evalFixturePool()
 	fixtures := evalFixtures()
