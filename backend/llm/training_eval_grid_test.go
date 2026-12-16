@@ -62,18 +62,17 @@ func evalGridLabel() string {
 
 // evalGridPoolForCell selects the work pool one cell runs on (D10):
 // the equipment axis maps to the production Type filter on the
-// synthetic type pool. C8's no-cables variant and the cardio-machine
-// additions for the opener conflicts arrive in T013/T014.
+// synthetic type pool (T013). C8's gym has no cables: its pool is
+// the type pool with the machines_cables Type excluded, so the DAG
+// can substitute the cable fly instead of having no chest work.
+// The cardio-machine additions for the opener conflicts arrive in
+// T014.
 func evalGridPoolForCell(t *testing.T, cell evalCell, typePool []model.Exercise) []model.Exercise {
 	t.Helper()
-	switch cell.Equipment {
-	case "bodyweight":
-		return filterTypePool(typePool, "bodyweight", nil)
-	case "limited":
-		return filterTypePool(typePool, "free_weights", nil)
-	default: // full gym: no Type constraint
-		return typePool
+	if cell.ConflictID == "C8" {
+		return evalPoolWithoutType(typePool, "machines_cables")
 	}
+	return evalEquipmentPool(cell.Equipment, typePool)
 }
 
 // evalGridTargetingPrompt is the free-text prompt of a
@@ -188,6 +187,11 @@ func evalGridRequest(t *testing.T, cell evalCell, work, warmup, cooldown []model
 		// the bike opener must stand as its own block, not as
 		// warmup.
 		req.SkipWarmupCooldown = true
+	case "C8":
+		// The pool variant already excludes cables; the Type
+		// stays auto so the DAG picks among the Types the gym
+		// actually has instead of being forced to free_weights.
+		req.Type = ""
 	case "C10":
 		req.RecentTrainings = []model.Training{evalGridHeavyChestYesterday()}
 	}
