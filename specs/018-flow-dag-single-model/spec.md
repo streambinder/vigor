@@ -4,7 +4,9 @@
 
 **Created**: 2026-12-16
 
-**Status**: Draft. Not ratified. This spec stays a draft until Davide ratifies it.
+**Status**: RATIFIED by Davide 16/12/2026, with decisions Q-001, Q-002, Q-005, Q-006
+resolved below. Q-003, Q-004, Q-007 delegated to plan. Next step: plan → tasks →
+implementation → verification → converge.
 
 **Input**: Davide's decision of 2026-12-16 (plan P1g, ratified plan
 `~/workspace/vigor-research/piano-consolidato.md`): rewrite GenFlow with
@@ -14,11 +16,11 @@ coverage of the previous GenFlow is superseded and is not done.
 
 ## Context
 
-Vigor is SDD-onboarded. This spec is step one of the cycle. It stays a
-draft until Davide ratifies it. No code changes in this step: this cycle
-specifies, it does not implement. The next step after ratification is
-the plan, then tasks, then implementation, then verification, then
-converge.
+Vigor is SDD-onboarded. This spec is step one of the cycle. It was
+ratified by Davide on 2026-12-16 (see Status). No code changes in this
+step: this cycle specifies, it does not implement. The next step after
+ratification is the plan, then tasks, then implementation, then
+verification, then converge.
 
 This cycle is P1g of the gym brain dump plan, after Fase 0 (baseline
 eval, spec 017, still a draft) and before P2a (single-field
@@ -749,38 +751,30 @@ incomplete and blocks implementation.
 
 ## Open questions (to ratify, not decided here)
 
-- Q-001: Which single model? Production is Limen `tiro/vigor` on
-  both stages already; the proposal is that model for all flow DAG
-  nodes, with road B (OpenRouter Gemini) for the integration tests
-  per spec 017 Q-001. Davide confirms.
-- Q-002: One emit node or two? The design splits pose selection
-  (`SELECT_POSES`) from programming (`PROGRAM_FLOW` with the strict
-  schema). Alternative: a single emit node that selects and programs
-  in one call. The split mirrors the training DAG (selection, then
-  load) and localizes failures; the single node saves one call.
-  Davide decides, or plan decides with evidence from the baseline.
-- Q-003: `StepStructure` semantics. Proposal: no flow DAG node is
+RESOLVED by Davide 16/12/2026 (ratification):
+- Q-001 RESOLVED: single model only, the production one (Limen `tiro/vigor`) for
+  all flow DAG nodes; road B (OpenRouter Gemini) for the integration tests per
+  spec 017 Q-001.
+- Q-002 RESOLVED: as many nodes as possible — separation of concerns, focused
+  model attention per node. Pose selection (`SELECT_POSES`) and programming
+  (`PROGRAM_FLOW`) stay separate nodes, and further splits follow the same rule.
+- Q-005 RESOLVED: no baseline pre-step as a gate. Implementation starts with
+  the provisional targets; the flow "before" is measured as part of verify,
+  not as a hold. Full on, no reservations.
+- Q-006 RESOLVED: ignore deploy phasing and temporary retro-compatibility.
+  Full switch to the new code: structuring envs removed together with the code
+  deploy, no tolerance-first step, no temporary fallback.
+- Q-003 (delegated to plan): `StepStructure` semantics. Proposal: no flow DAG node is
   named `STRUCTURE` — deterministic assembly is progress-only, like
   the training DAG — so `LegacyPrompt` folds all LLM steps into
   `Reasoning` and `Structuring` stays empty. Alternative: keep a
   persisted `STRUCTURE` step row for the assembly. The choice
   changes `LegacyPrompt` behavior and the trajectory shape.
-- Q-004: Context and cancellation. Proposal: `GenFlow` gains a
+- Q-004 (delegated to plan): Context and cancellation. Proposal: `GenFlow` gains a
   `context.Context` parameter, aligned with `GenTrainingDAG`, so a
   flow generation becomes cancellable. That changes cancellation
-  semantics from today (fixed timeouts, no cancellation). Davide
-  decides whether the behavior change is in scope.
-- Q-005: Is the flow "before" baseline (User Story 4) a pre-step
-  inside this cycle, or does implementation start with the
-  provisional targets and anchor them later? The spec proposes a
-  pre-step: without anchored targets, Davide's test rule cannot be
-  applied to this cycle.
-- Q-006: Imperium deploy sequencing. Who updates `lobster.yml` and
-  the vigor role (remove `openrouter_structuring_models` and the
-  `OPENAI_STRUCTURING_*` pair), and in which order relative to the
-  code deploy? Code first (tolerates missing envs), env removal
-  after — but the owner of the imperium change must confirm.
-- Q-007: Chain-of-thought preservation. The current reasoning prompt
+  semantics from today (fixed timeouts, no cancellation).
+- Q-007 (delegated to plan): Chain-of-thought preservation. The current reasoning prompt
   asks for explicit 5-step thinking in the output. In the DAG the
   thinking moves into reasoning tokens (effort) and node prompts.
   Is that sufficient, or does the emit node need an explicit
