@@ -220,5 +220,5 @@ type HealthSyncWeight struct {
 type HealthManifestResponse struct {
 	SleepDates    []string `json:"sleep_dates"`    // YYYY-MM-DD, 30-day window
 	RecoveryDates []string `json:"recovery_dates"` // YYYY-MM-DD, 60-day window
-	SessionDates  []string `json:"session_dates"`  // YYYY-MM-DD, 10-day window
+	SessionDates  []string `json:"session_dates"`  // YYYY-MM-DD, 35-day window
 }
