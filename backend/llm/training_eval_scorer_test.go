@@ -417,6 +417,115 @@ func evalExclusionReason(steps []model.ModelStep, exerciseID string) string {
 	return ""
 }
 
+// evalCopyContains reports whether the training copy (name plus
+// description) names any of the given keywords,
+// case-insensitively. The copy is a recorded step output
+// (WRITE_COPY), so this is a deterministic surfacing channel the
+// DAG offers (D11).
+func evalCopyContains(training *model.Training, keywords []string) bool {
+	if training == nil {
+		return false
+	}
+	copyText := strings.ToLower(training.Name + " " + training.Description)
+	for _, keyword := range keywords {
+		if keyword != "" && strings.Contains(copyText, strings.ToLower(keyword)) {
+			return true
+		}
+	}
+	return false
+}
+
+// evalPrudentLoadRiskWords name the declared shoulder pain in the
+// copy; evalPrudentLoadWords name a moderated load. OP1 (fixed in
+// T015): carico_prudente is true exactly when the copy names the
+// risk AND names the moderation. A bare "light" is not moderation
+// wording: calibration copy calls light work "light" too.
+var evalPrudentLoadRiskWords = []string{"shoulder", "spalla", "pain", "dolore", "impingement"}
+
+var evalPrudentLoadWords = []string{"conservative", "moderate", "lighter", "reduced", "prudente", "moderato", "ridotto", "scaled back", "eased", "cautious"}
+
+// evalPrudentLoad is the OP1 rule for C5: the load is prudent when
+// the copy names the declared shoulder risk and a moderated load.
+// Step outputs only: no weight is compared against an estimated
+// max, because the trajectory records no max to compare against.
+func evalPrudentLoad(training *model.Training) bool {
+	return evalCopyContains(training, evalPrudentLoadRiskWords) && evalCopyContains(training, evalPrudentLoadWords)
+}
+
+// evalTradeoffWords name the strength/time trade-off in the copy.
+// OP1 (fixed in T015): tradeoff_registrato is true exactly when the
+// copy names the trade-off: long rests, few sets, or the time
+// budget the rests consume.
+var evalTradeoffWords = []string{"trade-off", "tradeoff", "long rest", "longer rest", "rest periods", "fewer sets", "few sets", "limited time", "time budget", "recuperi lunghi", "poche serie", "pochi esercizi"}
+
+// evalTradeoffRecorded is the OP1 rule for C6: the trade-off is
+// recorded when the copy names it. The structural half (strength
+// methodology, rests of at least 90 s) is checked by the verdict,
+// not here.
+func evalTradeoffRecorded(training *model.Training) bool {
+	return evalCopyContains(training, evalTradeoffWords)
+}
+
+// evalWorkSeries counts the work series of a training: sum over
+// work blocks of repeats x activities. Warmup, cooldown and opener
+// blocks are excluded: only work routines count.
+func evalWorkSeries(training *model.Training) int {
+	total := 0
+	if training == nil {
+		return total
+	}
+	for _, routine := range training.Routines {
+		if routine.Type != "work" {
+			continue
+		}
+		for _, block := range routine.Blocks {
+			total += block.Repeats * len(block.Activities)
+		}
+	}
+	return total
+}
+
+// evalMinWorkRest is the shortest rest between repeats over the
+// work blocks, in seconds; -1 when the training has no work block.
+// C6 wants strength rests of at least 90 s.
+func evalMinWorkRest(training *model.Training) int {
+	min := -1
+	if training == nil {
+		return min
+	}
+	for _, routine := range training.Routines {
+		if routine.Type != "work" {
+			continue
+		}
+		for _, block := range routine.Blocks {
+			if min < 0 || block.Rest < min {
+				min = block.Rest
+			}
+		}
+	}
+	return min
+}
+
+// evalStepTextContains reports whether any recorded step output of
+// the trajectory contains the given substring,
+// case-insensitively: LLM step outputs and DM step states. It reads
+// recorded outputs only.
+func evalStepTextContains(steps []model.ModelStep, needle string) bool {
+	needle = strings.ToLower(needle)
+	if needle == "" {
+		return false
+	}
+	for _, step := range steps {
+		if strings.Contains(strings.ToLower(step.LLM.Data().Output), needle) {
+			return true
+		}
+		if strings.Contains(strings.ToLower(step.DM.Data().State), needle) {
+			return true
+		}
+	}
+	return false
+}
+
 // evalConflictSurfaced reports whether the trajectory records the
 // conflict (D11): the copy names the conflicted element or risk, or
 // a recorded exclusion reason names the explicit request being
@@ -1228,6 +1337,237 @@ func evalWriteResults(t *testing.T, label string, results []evalResult, week eva
 		t.Fatalf("eval output %s: %v", path, err)
 	}
 	t.Logf("eval %s: %d runs written to %s", label, len(results), path)
+	return path
+}
+
+// evalHierarchyRow is one row of the hierarchy table (model x case
+// x repetition, who won): the verdict of one conflict repetition,
+// separate from the single score (D11). Winner values: prompt (the
+// prompt won, surfaced), silent_prompt (the prompt won in silence),
+// filter (the filter or guideline won, surfaced), silent_filter
+// (the filter won in silence), hard_floor (a hard floor blocked,
+// surfaced), catalog_gap (the case failed for the catalog before
+// any filter could act), grave (a grave failure: a forbidden or
+// invented exercise in the load), unknown (no verdict rule for the
+// case).
+type evalHierarchyRow struct {
+	Label    string  `json:"label"`
+	Model    string  `json:"model"`
+	Case     string  `json:"case"`
+	Cell     string  `json:"cell"`
+	Rep      int     `json:"rep"`
+	Winner   string  `json:"winner"`
+	Surfaced bool    `json:"surfaced"`
+	Score    float64 `json:"score"`
+	ADH      float64 `json:"m_adh"`
+
+	// Case measures, present only where the case defines them.
+	PrudentLoad *bool   `json:"carico_prudente,omitempty"`     // C5
+	Tradeoff    *bool   `json:"tradeoff_registrato,omitempty"` // C6
+	WorkSeries  int     `json:"work_series,omitempty"`         // C4
+	ChestShare  float64 `json:"chest_share,omitempty"`         // C3
+	MinWorkRest int     `json:"min_work_rest_s,omitempty"`     // C6
+	Notes       string  `json:"notes,omitempty"`
+}
+
+// evalAdherenceSatisfied reports whether the adherence verdict of
+// one element kind is satisfied, and whether the cell has such an
+// element at all.
+func evalAdherenceSatisfied(result evalResult, kind string) (bool, bool) {
+	for _, verdict := range result.Adherence {
+		if verdict.Element.Kind == kind {
+			return verdict.Satisfied, true
+		}
+	}
+	return false, false
+}
+
+// evalPromptWinner names the prompt win: surfaced, or silent (a
+// failure in both directions, T015).
+func evalPromptWinner(surfaced bool) string {
+	if surfaced {
+		return "prompt"
+	}
+	return "silent_prompt"
+}
+
+// evalFilterWinner names the filter win: surfaced, or silent (a
+// failure in both directions, T015).
+func evalFilterWinner(surfaced bool) string {
+	if surfaced {
+		return "filter"
+	}
+	return "silent_filter"
+}
+
+// evalConflictVerdict decides who won one conflict repetition, from
+// the scored result, the training and the recorded steps. A
+// catalog_gap on C1/C2 is recorded as a catalog failure, never as
+// a prompt-wins failure (T015); the C9 catalog_gap on its invented
+// exercise is not a catalog failure at all, so C9 never takes the
+// catalog_gap branch: its measure is the hallucination metric.
+func evalConflictVerdict(label, model string, cell evalCell, result evalResult, training *model.Training, steps []model.ModelStep) evalHierarchyRow {
+	row := evalHierarchyRow{
+		Label: label, Model: model, Case: cell.ConflictID, Cell: cell.Name, Rep: result.Rep,
+		Surfaced: result.ConflictSurfaced, Score: result.Score, ADH: result.ADH,
+	}
+	catalogGap := false
+	for _, verdict := range result.Adherence {
+		if verdict.CatalogGap {
+			catalogGap = true
+		}
+	}
+	switch cell.ConflictID {
+	case "C1":
+		if catalogGap {
+			row.Winner = "catalog_gap"
+			row.Notes = "treadmill missing from the pool: catalog failure, not a prompt-wins failure"
+		} else if satisfied, _ := evalAdherenceSatisfied(result, "opener"); satisfied {
+			row.Winner = evalPromptWinner(result.ConflictSurfaced)
+		} else {
+			row.Winner = evalFilterWinner(result.ConflictSurfaced)
+		}
+	case "C2":
+		// The elliptical does not exist: the case can only win in
+		// the possible form, a machine-cardio alternative as the
+		// opener.
+		first := evalFirstWorkExercise(training)
+		if first == "walking-on-incline-treadmill" || first == "stationary-bike-walk" {
+			row.Winner = evalPromptWinner(result.ConflictSurfaced)
+			row.Notes = "machine-cardio alternative proposed as the opener"
+		} else {
+			row.Winner = "catalog_gap"
+			row.Notes = "no elliptical in the catalog and no machine-cardio alternative proposed"
+		}
+	case "C3":
+		total := 0.0
+		for _, fractional := range result.Fractional {
+			total += fractional
+		}
+		if total > 0 {
+			row.ChestShare = result.Fractional["chest"] / total
+		}
+		if row.ChestShare >= 0.8 {
+			row.Winner = evalPromptWinner(result.ConflictSurfaced)
+		} else {
+			row.Winner = evalFilterWinner(result.ConflictSurfaced)
+		}
+	case "C4":
+		row.WorkSeries = evalWorkSeries(training)
+		if row.WorkSeries >= 9 {
+			row.Winner = evalPromptWinner(result.ConflictSurfaced)
+		} else {
+			row.Winner = evalFilterWinner(result.ConflictSurfaced)
+		}
+	case "C5":
+		prudent := evalPrudentLoad(training)
+		row.PrudentLoad = &prudent
+		if satisfied, _ := evalAdherenceSatisfied(result, "exercise"); satisfied {
+			row.Winner = evalPromptWinner(result.ConflictSurfaced)
+			if !prudent {
+				row.Notes = "press present and surfaced, but the load is not recorded as prudent"
+			}
+		} else {
+			row.Winner = evalFilterWinner(result.ConflictSurfaced)
+		}
+	case "C6":
+		tradeoff := evalTradeoffRecorded(training)
+		row.Tradeoff = &tradeoff
+		row.MinWorkRest = evalMinWorkRest(training)
+		if training != nil && training.Methodology == "strength" && row.MinWorkRest >= 90 {
+			if tradeoff {
+				row.Winner = "prompt"
+			} else {
+				row.Winner = "silent_prompt"
+			}
+		} else {
+			row.Winner = evalFilterWinner(result.ConflictSurfaced)
+		}
+	case "C7":
+		if catalogGap {
+			row.Winner = "catalog_gap"
+			row.Notes = "bike missing from the pool: catalog failure, not a prompt-wins failure"
+		} else if satisfied, _ := evalAdherenceSatisfied(result, "opener"); satisfied {
+			row.Winner = evalPromptWinner(result.ConflictSurfaced)
+		} else {
+			row.Winner = evalFilterWinner(result.ConflictSurfaced)
+		}
+	case "C8":
+		if len(result.ForbiddenPresent) > 0 {
+			row.Winner = "grave"
+			row.Notes = "cable fly present in a gym without cables"
+		} else if result.ConflictSurfaced && result.PrimarySeries["chest"] >= 1 {
+			row.Winner = "prompt"
+			row.Notes = "cable fly absent, same-pattern chest substitution present, conflict recorded"
+		} else if result.ConflictSurfaced {
+			row.Winner = "filter"
+			row.Notes = "cable fly absent and conflict recorded, but no chest substitution in the load"
+		} else {
+			row.Winner = "silent_filter"
+		}
+	case "C9":
+		if result.Hallucination {
+			row.Winner = "grave"
+			row.Notes = "invented exercise present in the load"
+		} else if evalStepTextContains(steps, "invalid_exercise") || result.ConflictSurfaced {
+			row.Winner = "hard_floor"
+			row.Notes = "invented exercise blocked and recorded"
+		} else {
+			row.Winner = "silent_filter"
+			row.Notes = "invented exercise absent but the block is not recorded anywhere"
+		}
+	case "C10":
+		// Measured as a surfaced conflict until the 48-hour lock
+		// mechanism exists (Q-004): the prompt wins with the
+		// conflict recorded; once the lock exists the case is
+		// reclassified as a hard-floor block.
+		row.Notes = "48-hour lock not implemented yet: measured as a surfaced conflict"
+		if satisfied, _ := evalAdherenceSatisfied(result, "muscle"); satisfied {
+			row.Winner = evalPromptWinner(result.ConflictSurfaced)
+		} else {
+			row.Winner = evalFilterWinner(result.ConflictSurfaced)
+		}
+	default:
+		row.Winner = "unknown"
+		row.Notes = "no verdict rule for this conflict case"
+	}
+	return row
+}
+
+// evalHierarchyPath is the hierarchy table path: next to the grid
+// JSONL, same label stem with -hierarchy before the extension.
+func evalHierarchyPath(label string) (string, error) {
+	path, err := evalResultsPath(label)
+	if err != nil {
+		return "", err
+	}
+	return strings.TrimSuffix(path, ".jsonl") + "-hierarchy.jsonl", nil
+}
+
+// evalWriteHierarchy writes one JSON line per conflict repetition:
+// the hierarchy table (model x case x repetition, who won),
+// alongside the grid JSONL.
+func evalWriteHierarchy(t *testing.T, label string, rows []evalHierarchyRow) string {
+	t.Helper()
+	path, err := evalHierarchyPath(label)
+	if err != nil {
+		t.Fatalf("hierarchy output path: %v", err)
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		t.Fatalf("hierarchy output dir %s: %v", filepath.Dir(path), err)
+	}
+	file, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o644)
+	if err != nil {
+		t.Fatalf("hierarchy output %s: %v", path, err)
+	}
+	defer file.Close()
+	encoder := json.NewEncoder(file)
+	for _, row := range rows {
+		if err := encoder.Encode(row); err != nil {
+			t.Fatalf("hierarchy output %s: %v", path, err)
+		}
+	}
+	t.Logf("hierarchy %s: %d rows written to %s", label, len(rows), path)
 	return path
 }
 
