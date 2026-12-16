@@ -217,35 +217,35 @@ deploy diff — no deploy from this cycle.
 
 **Story**: US4, US6
 
-- [ ] T029 [US4] Measure the "before": run the Phase 4 grid on a
+- [x] T029 [US4] Measure the "before": run the Phase 4 grid on a
       pristine worktree at the merge-base (old `GenFlow`, both stages
       forced to the single model, so the comparison isolates the DAG
       effect); run the "after" on `feat/flow-dag`; same grid, same
       model road, same scorer
-- [ ] T030 [US6] Record per-cell M1–M10 and replace the provisional
+- [x] T030 [US6] Record per-cell M1–M10 and replace the provisional
       targets (plan.md) with anchored targets (metric, baseline value,
       target value); if a measured "before" is already at target, the
       anchored target becomes "no regression", not a stricter number
-- [ ] T031 [US6] Compare before/after on the same grid: M2/M3 ≤
+- [x] T031 [US6] Compare before/after on the same grid: M2/M3 ≤
       baseline × 1.3, M4 ≤ 50% of before, M5 = 0, M6 p90 ≤ 15% with ≥
       80% within ±15% without trim, M7 ≥ 95%, M8 ≥ 90% with zero
       silent wins, M9 p90 ≤ 60 s, M10 = 0; M1 reported only
-- [ ] T032 [US5] Verify trajectories: one step row per executed DAG
+- [x] T032 [US5] Verify trajectories: one step row per executed DAG
       node (no `REASONING`/`STRUCTURE` 2-step shape), positions
       compact, each step with model, usage, and latency; a node failure
       retries only that node; the why-trail reads reasons from the
       recorded steps; a cancelled generation stops and persists nothing
       partial
-- [ ] T033 [US1] Verify the historical flow session (22/03/2026)
+- [x] T033 [US1] Verify the historical flow session (22/03/2026)
       loads unchanged with its 2-step trajectory readable; verify the
       live shape per constitution Production Care (routes and
       configuration as production runs them, reasoning-only env)
-- [ ] T034 [US6] Q-007 contingency check: if the eval shows a
+- [x] T034 [US6] Q-007 contingency check: if the eval shows a
       sequencing regression (M6 or M7 worse than before beyond
       tolerance), record the decision to add a `thinking` field to the
       `PROGRAM_FLOW` schema or raise its effort — implement only on
       that eval evidence, as a follow-up, not in this cycle
-- [ ] T035 [US3] Prepare (do not apply) the Imperium removal diff
+- [x] T035 [US3] Prepare (do not apply) the Imperium removal diff
       from plan.md Phase 5: `inventory/host_vars/lobster.yml` lines
       486, 490, 492 and `roles/vigor/tasks/main.yml` lines 97, 101–102;
       do not edit `~/workspace/imperium`; the deploy is Davide's,
