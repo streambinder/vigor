@@ -11,7 +11,8 @@ import (
 const weeklyTargetHistoryWeeks = 4
 
 // GetWeeklyTarget computes the weekly target for a user based on their goals and history.
-func GetWeeklyTarget(userID uuid.UUID) (model.WeeklyTarget, error) {
+// loc is the user's timezone: the week and the session days are computed in it.
+func GetWeeklyTarget(userID uuid.UUID, loc *time.Location) (model.WeeklyTarget, error) {
 	var profile model.Profile
 	if err := database.DB.Where("user_id = ?", userID).First(&profile).Error; err != nil {
 		return model.WeeklyTarget{}, err
@@ -28,8 +29,9 @@ func GetWeeklyTarget(userID uuid.UUID) (model.WeeklyTarget, error) {
 	}
 
 	recommendation := SynthesizeRecommendations(goals)
-	currentWeek := computeCurrentWeek(userID)
-	history := computeHistory(userID, recommendation.SessionsPerWeek[0])
+	now := time.Now().In(loc)
+	currentWeek := computeCurrentWeek(userID, loc, now)
+	history := computeHistory(userID, recommendation.SessionsPerWeek[0], loc, now)
 
 	return model.WeeklyTarget{
 		Goals:          goalIDs,
@@ -144,15 +146,18 @@ func parseMethodologyWeights(weights map[string]any) map[string]float64 {
 	return result
 }
 
-func computeCurrentWeek(userID uuid.UUID) model.WeekProgress {
-	now := time.Now()
+func computeCurrentWeek(userID uuid.UUID, loc *time.Location, now time.Time) model.WeekProgress {
 	weekStart := startOfWeek(now)
 	weekEnd := weekStart.AddDate(0, 0, 7)
+	// the window bounds go to the database as UTC instants: the stored
+	// timestamps are UTC, and comparing across representations (e.g. a
+	// +01:00 bound against a UTC value) is not chronological.
+	weekStartUTC, weekEndUTC := weekStart.UTC(), weekEnd.UTC()
 
 	var trainings []model.Training
 	database.DB.
 		Where("(user_id = ? OR id IN (SELECT training_id FROM partners WHERE user_id = ?)) AND completed_at >= ? AND completed_at < ? AND completed_at IS NOT NULL",
-			userID, userID, weekStart, weekEnd).
+			userID, userID, weekStartUTC, weekEndUTC).
 		Find(&trainings)
 
 	methodologies := make(map[string]bool)
@@ -164,21 +169,21 @@ func computeCurrentWeek(userID uuid.UUID) model.WeekProgress {
 		if t.CompletedAt != nil {
 			methodologies[t.Methodology] = true
 			totalDuration += t.Duration
-			completedDays[mondayBasedWeekday(*t.CompletedAt)] = true
+			completedDays[mondayBasedWeekday(t.CompletedAt.In(loc))] = true
 		}
 	}
 
 	// valid unlinked external sessions count as real sessions (cycle 019):
 	// they add to the count, the completed days, and the average duration,
 	// but never to the methodologies, which stay Vigor-only.
-	externalSessions := validExternalSessions(userID, weekStart, weekEnd)
+	externalSessions := validExternalSessions(userID, weekStartUTC, weekEndUTC)
 	for _, s := range externalSessions {
 		dur := int(s.EndedAt.Sub(s.StartedAt).Seconds())
 		if dur < 0 {
 			dur = 0
 		}
 		totalDuration += dur
-		day := mondayBasedWeekday(s.StartedAt)
+		day := mondayBasedWeekday(s.StartedAt.In(loc))
 		completedDays[day] = true
 		externalDays[day] = true
 	}
@@ -247,8 +252,7 @@ func mondayBasedWeekday(t time.Time) int {
 	return dayOfWeek - 1
 }
 
-func computeHistory(userID uuid.UUID, minTarget int) []model.WeekSummary {
-	now := time.Now()
+func computeHistory(userID uuid.UUID, minTarget int, loc *time.Location, now time.Time) []model.WeekSummary {
 	currentWeekStart := startOfWeek(now)
 
 	var history []model.WeekSummary
@@ -256,15 +260,16 @@ func computeHistory(userID uuid.UUID, minTarget int) []model.WeekSummary {
 	for i := 1; i <= weeklyTargetHistoryWeeks; i++ {
 		weekStart := currentWeekStart.AddDate(0, 0, -7*i)
 		weekEnd := weekStart.AddDate(0, 0, 7)
+		weekStartUTC, weekEndUTC := weekStart.UTC(), weekEnd.UTC()
 
 		var count int64
 		database.DB.Model(&model.Training{}).
 			Where("(user_id = ? OR id IN (SELECT training_id FROM partners WHERE user_id = ?)) AND completed_at >= ? AND completed_at < ? AND completed_at IS NOT NULL",
-				userID, userID, weekStart, weekEnd).
+				userID, userID, weekStartUTC, weekEndUTC).
 			Count(&count)
 
 		// valid unlinked external sessions count in history too (cycle 019)
-		total := int(count) + len(validExternalSessions(userID, weekStart, weekEnd))
+		total := int(count) + len(validExternalSessions(userID, weekStartUTC, weekEndUTC))
 
 		history = append(history, model.WeekSummary{
 			WeekStart:         weekStart,

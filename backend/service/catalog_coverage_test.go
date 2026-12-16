@@ -378,7 +378,7 @@ func TestProgressAndWeeklyTargetCoverage(t *testing.T) {
 		t.Fatal("empty user still gets catalog muscles")
 	}
 
-	target, err := GetWeeklyTarget(userID)
+	target, err := GetWeeklyTarget(userID, time.UTC)
 	if err != nil {
 		t.Fatalf("GetWeeklyTarget: %v", err)
 	}
@@ -389,11 +389,11 @@ func TestProgressAndWeeklyTargetCoverage(t *testing.T) {
 		t.Fatalf("history weeks = %d", len(target.History))
 	}
 	noGoals := seedCoverageUser(t, db, "nogoals@example.com", "")
-	target2, err := GetWeeklyTarget(noGoals)
+	target2, err := GetWeeklyTarget(noGoals, time.UTC)
 	if err != nil || len(target2.Goals) != 0 {
 		t.Fatalf("GetWeeklyTarget no goals = %+v, %v", target2, err)
 	}
-	if _, err := GetWeeklyTarget(uuid.New()); err == nil {
+	if _, err := GetWeeklyTarget(uuid.New(), time.UTC); err == nil {
 		t.Fatal("GetWeeklyTarget unknown user must error")
 	}
 
