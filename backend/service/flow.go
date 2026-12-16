@@ -22,6 +22,15 @@ const (
 	maxFlowRetries          = 2
 	flowDurationTolerance   = 0.25
 	recentTrainingForFlowHr = 72 // hours window to check for recently trained muscles
+	// Flow sessions are short guided app sessions (stretching, yoga,
+	// pilates), not studio classes: 10-30 minutes. Product decision by
+	// Davide 16/12/2026, informed by the literature (see
+	// vigor-research/flow-duration-cap.md): studio classes run 45-60
+	// minutes, but a Vigor flow is a short guided session and its
+	// structure (at most 40 poses, holds of at most 60 s) caps it
+	// around 40 minutes anyway.
+	minFlowDurationMinutes = 10
+	maxFlowDurationMinutes = 30
 )
 
 var (
@@ -34,7 +43,7 @@ func GenerateFlow(userID uuid.UUID, duration int, muscles []string, prompt strin
 	if duration <= 0 {
 		return nil, ErrDurationRequired
 	}
-	if duration < 10 || duration > 60 {
+	if duration < minFlowDurationMinutes || duration > maxFlowDurationMinutes {
 		return nil, ErrDurationOutOfRange
 	}
 	if len(prompt) > maxPromptLength {

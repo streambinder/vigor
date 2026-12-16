@@ -37,7 +37,7 @@ func postFlow(c *fiber.Ctx) error {
 		case errors.Is(err, service.ErrDurationRequired):
 			return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "duration is required"})
 		case errors.Is(err, service.ErrDurationOutOfRange):
-			return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "duration must be between 10 and 60 minutes"})
+			return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "duration must be between 10 and 30 minutes"})
 		case errors.Is(err, service.ErrPromptTooLong):
 			return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "prompt exceeds maximum length"})
 		case errors.Is(err, service.ErrUserNotFound):

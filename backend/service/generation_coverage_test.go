@@ -157,6 +157,12 @@ func TestGenerateFlowValidationCoverage(t *testing.T) {
 	if _, err := GenerateFlow(userID, 5, nil, "", nil); !errors.Is(err, ErrDurationOutOfRange) {
 		t.Fatalf("range low err = %v", err)
 	}
+	if _, err := GenerateFlow(userID, 31, nil, "", nil); !errors.Is(err, ErrDurationOutOfRange) {
+		t.Fatalf("range 31 err = %v", err)
+	}
+	if _, err := GenerateFlow(userID, 60, nil, "", nil); !errors.Is(err, ErrDurationOutOfRange) {
+		t.Fatalf("range 60 err = %v", err)
+	}
 	if _, err := GenerateFlow(userID, 90, nil, "", nil); !errors.Is(err, ErrDurationOutOfRange) {
 		t.Fatalf("range high err = %v", err)
 	}
@@ -173,6 +179,14 @@ func TestGenerateFlowValidationCoverage(t *testing.T) {
 	// explicit muscles skip auto-resolution; retrieval on the fake
 	// knowledge succeeds and generation completes
 	useFakeKnowledge(t)
+	// 10 and 30 minutes pass the range check (unknown user fails later,
+	// on lookup, not on duration)
+	if _, err := GenerateFlow(uuid.New(), 10, nil, "", nil); !errors.Is(err, ErrUserNotFound) {
+		t.Fatalf("duration 10 err = %v", err)
+	}
+	if _, err := GenerateFlow(uuid.New(), 30, nil, "", nil); !errors.Is(err, ErrUserNotFound) {
+		t.Fatalf("duration 30 err = %v", err)
+	}
 	session, err := GenerateFlow(userID, 20, []string{"quads"}, "", nil)
 	if err != nil || session == nil {
 		t.Fatalf("GenerateFlow explicit muscles = %v, %v", session, err)
