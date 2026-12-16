@@ -564,27 +564,21 @@ func (t *Training) workBudget(userRequestedMinutes int) int {
 	return userRequestedMinutes*60 - t.calcIntervalDuration("warmup") - t.calcIntervalDuration("cooldown")
 }
 
-// scaleWorkRepeats iteratively adjusts work block repeats ±1 to get
+// scaleRepeats iteratively adjusts the given blocks' repeats ±1 to get
 // CalculateDuration() as close as possible to targetDuration seconds.
 // preserves the proportional ratio between blocks as set by the LLM:
 // when scaling up, prefers the block with the lowest current/original ratio;
 // when scaling down, prefers the block with the highest ratio.
-func (t *Training) scaleWorkRepeats(targetDuration int) {
+// Each block stays within [1, 2x its original repeats]: if the
+// structure can't reach the target within that, ValidateDuration will
+// reject it and trigger a retry with a better structure — or, for the
+// finer knobs below, scalePhaseRepeats/scaleFine take over.
+func (t *Training) scaleRepeats(blocks []*Block, targetDuration int) {
 	abs := func(x int) int {
 		if x < 0 {
 			return -x
 		}
 		return x
-	}
-
-	var blocks []*Block
-	for i := range t.Routines {
-		if t.Routines[i].Type != "work" {
-			continue
-		}
-		for j := range t.Routines[i].Blocks {
-			blocks = append(blocks, &t.Routines[i].Blocks[j])
-		}
 	}
 	if len(blocks) == 0 {
 		return
@@ -668,6 +662,210 @@ func (t *Training) scaleWorkRepeats(targetDuration int) {
 	}
 }
 
+// scaleWorkRepeats iteratively adjusts work block repeats ±1 to get
+// CalculateDuration() as close as possible to targetDuration seconds.
+func (t *Training) scaleWorkRepeats(targetDuration int) {
+	var blocks []*Block
+	for i := range t.Routines {
+		if t.Routines[i].Type != "work" {
+			continue
+		}
+		for j := range t.Routines[i].Blocks {
+			blocks = append(blocks, &t.Routines[i].Blocks[j])
+		}
+	}
+	t.scaleRepeats(blocks, targetDuration)
+}
+
+// scalePhaseRepeats is the same greedy repeat scaling over the
+// warmup/cooldown blocks, which scaleWorkRepeats never touches. A
+// warmup emitted with repeats=2 costs a whole extra round of
+// warmup against the duration budget (observed 5/25 quantified runs,
+// up to 4m30 warmup on a 25-minute request); scaling it to 1 is the
+// cheapest sub-repeat correction available. Like work repeats, each
+// block stays within [1, 2x its original repeats].
+func (t *Training) scalePhaseRepeats(targetDuration int) {
+	var blocks []*Block
+	for i := range t.Routines {
+		if t.Routines[i].Type == "work" {
+			continue
+		}
+		for j := range t.Routines[i].Blocks {
+			blocks = append(blocks, &t.Routines[i].Blocks[j])
+		}
+	}
+	t.scaleRepeats(blocks, targetDuration)
+}
+
+// withinDurationBand reports whether the computed duration falls in
+// the same ±durationTolerancePct band ValidateDuration enforces.
+func (t *Training) withinDurationBand(targetDuration int) bool {
+	actual := float64(t.CalculateDuration())
+	low := float64(targetDuration) * (1 - durationTolerancePct)
+	high := float64(targetDuration) * (1 + durationTolerancePct)
+	return actual >= low && actual <= high
+}
+
+// cloneRoutines deep-copies a routine slice through JSON, so a scaler
+// can restore a pristine state while evaluating candidate steps.
+func cloneRoutines(routines []Routine) []Routine {
+	data, _ := json.Marshal(routines)
+	var out []Routine
+	_ = json.Unmarshal(data, &out)
+	return out
+}
+
+// scaleFine adjusts the duration with sub-repeat granularity, for the
+// structures no repeat count can land in band: one repeat costs
+// 6-10 minutes while the tolerance band is 4.5-7.5 minutes wide, so
+// two adjacent repeat counts can straddle it (quantified run 4, 20
+// min real catalog: repeats=1 -> 16.0 min, repeats=2 -> 25.1 min,
+// band 17-23). Each pass applies one uniform step to every work
+// activity or block — rests, then reps/durations — and keeps the step
+// that lands closest to the target; it stops in band or when no step
+// improves the distance. Uniform steps preserve the program's
+// internal balance (no single station loses all its rest or reps).
+// Bounds keep the program recognizable: activity rest never below 0
+// (work block rest never below 30 s), reps never below 6 or half the
+// original, durations never below 20 s or half the original, and
+// nothing above twice the original (reps/durations) or the observed
+// sane caps (activity rest 30 s, block rest 90 s). Activities with
+// both reps and duration set are left to PurgeRepsDuration
+// downstream; for emom the work knobs are no-ops by construction
+// (work is repeats x 60 s) and only the phase repeats move the total.
+func (t *Training) scaleFine(targetDuration int) {
+	abs := func(x int) int {
+		if x < 0 {
+			return -x
+		}
+		return x
+	}
+	if t.withinDurationBand(targetDuration) {
+		return
+	}
+
+	// immutable reference for the original values the bounds derive
+	// from. Evaluation restores from a per-pass snapshot instead:
+	// restoring to the entry state would replay the first applied
+	// step forever and stall the loop.
+	original := cloneRoutines(t.Routines)
+
+	// one uniform step of a knob; over=false scales the session up.
+	// Reports whether any field actually moved.
+	apply := func(kind string, over bool) bool {
+		moved := false
+		for ri := range t.Routines {
+			if t.Routines[ri].Type != "work" {
+				continue
+			}
+			for bi := range t.Routines[ri].Blocks {
+				blk := &t.Routines[ri].Blocks[bi]
+				origBlk := original[ri].Blocks[bi]
+				switch kind {
+				case "blockRest":
+					if over {
+						if blk.Rest > 30 {
+							blk.Rest = max(blk.Rest-15, 30)
+							moved = true
+						}
+					} else if blk.Rest < 90 {
+						blk.Rest = min(blk.Rest+15, 90)
+						moved = true
+					}
+				case "rest":
+					for ai := range blk.Activities {
+						a := &blk.Activities[ai]
+						if over {
+							if a.Rest > 0 {
+								a.Rest = max(a.Rest-5, 0)
+								moved = true
+							}
+						} else if a.Rest < 30 {
+							a.Rest = min(a.Rest+5, 30)
+							moved = true
+						}
+					}
+				case "reps":
+					for ai := range blk.Activities {
+						a := &blk.Activities[ai]
+						orig := origBlk.Activities[ai]
+						if a.Duration > 0 || a.Reps == 0 {
+							continue
+						}
+						if over {
+							floor := max(6, orig.Reps/2)
+							if a.Reps > floor {
+								a.Reps--
+								moved = true
+							}
+						} else if a.Reps < 2*orig.Reps {
+							a.Reps++
+							moved = true
+						}
+					}
+				case "duration":
+					for ai := range blk.Activities {
+						a := &blk.Activities[ai]
+						orig := origBlk.Activities[ai]
+						if a.Reps > 0 || a.Duration == 0 {
+							continue
+						}
+						if over {
+							floor := max(20, orig.Duration/2)
+							if a.Duration > floor {
+								a.Duration = max(a.Duration-5, floor)
+								moved = true
+							}
+						} else if a.Duration < 2*orig.Duration {
+							a.Duration += 5
+							moved = true
+						}
+					}
+				}
+			}
+		}
+		return moved
+	}
+
+	// knob order is the tiebreaker: rest first, the least invasive
+	// change to the prescribed work.
+	knobs := []string{"rest", "blockRest", "reps", "duration"}
+	current := t.CalculateDuration()
+	for range 100 {
+		if t.withinDurationBand(targetDuration) {
+			break
+		}
+		over := current > targetDuration
+		// the pass base: candidate steps are evaluated from the
+		// state this pass starts from, then reverted to it.
+		base := cloneRoutines(t.Routines)
+		restore := func() {
+			t.Routines = cloneRoutines(base)
+		}
+		bestKnob := ""
+		bestDist := abs(targetDuration - current)
+		for _, knob := range knobs {
+			if !apply(knob, over) {
+				continue
+			}
+			if d := abs(targetDuration - t.CalculateDuration()); d < bestDist {
+				bestDist = d
+				bestKnob = knob
+			}
+			restore()
+		}
+		if bestKnob == "" {
+			break
+		}
+		apply(bestKnob, over)
+		current = t.CalculateDuration()
+		log.Debug().
+			Str("knob", bestKnob).Int("duration", current).Int("target", targetDuration).
+			Bool("over", over).
+			Msg("scaled training volume")
+	}
+}
+
 // SetDuration computes and sets t.Duration based on methodology.
 // userRequestedMinutes is the user's requested total duration in minutes.
 // for non-amrap methodologies, it scales block repeats to match the target duration.
@@ -678,8 +876,18 @@ func (t *Training) SetDuration(userRequestedMinutes int) {
 		t.Duration = work
 
 	default:
-		// interval-based + emom: iteratively adjust work block repeats
-		t.scaleWorkRepeats(userRequestedMinutes * 60)
+		// interval-based + emom: iteratively adjust work block repeats,
+		// then warmup/cooldown repeats, then sub-repeat volume, so a
+		// structure no repeat count can land in band still gets there
+		// instead of failing ValidateDuration and retrying from scratch.
+		target := userRequestedMinutes * 60
+		t.scaleWorkRepeats(target)
+		if !t.withinDurationBand(target) {
+			t.scalePhaseRepeats(target)
+		}
+		if !t.withinDurationBand(target) {
+			t.scaleFine(target)
+		}
 		t.Duration = t.CalculateDuration()
 	}
 }
