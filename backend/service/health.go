@@ -779,6 +779,12 @@ func GetHealthSnapshot(userID uuid.UUID, loc *time.Location) (*model.HealthSnaps
 	}
 
 	for _, sess := range externalSessions {
+		// excluded types (e.g. recorded walks) never count anywhere
+		// (cycle 019, R4/R6/R7); the readiness load follows from this
+		// list, so it drops the walk load too.
+		if IsExcludedWorkoutType(sess.ExerciseType) {
+			continue
+		}
 		daysAgo := int(time.Since(sess.StartedAt).Hours() / 24)
 		durationMins := int(sess.EndedAt.Sub(sess.StartedAt).Minutes())
 		snapshot.ExternalWorkouts = append(snapshot.ExternalWorkouts, model.ExternalWorkoutSummary{
