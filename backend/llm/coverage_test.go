@@ -375,6 +375,72 @@ func TestNodeRunners(t *testing.T) {
 			t.Errorf("excluded = %+v", result.Excluded)
 		}
 	})
+	t.Run("exercises jev primary compensation rewrites the step", func(t *testing.T) {
+		// the 15-minute shape from the final runs: 5 work exercises
+		// at the circuit band cap, legs a Jev primary (1.55) trained
+		// only secondarily by the deadlift. The node must swap in a
+		// legs-primary exercise and persist the compensated selection
+		// in the step, so the M1 assertion reads it.
+		out := `{"exercises":[
+			{"exercise_id":"pull-up","phase":"work","rationale":"back"},
+			{"exercise_id":"push-up","phase":"work","rationale":"chest"},
+			{"exercise_id":"barbell-deadlift","phase":"work","rationale":"legs and glutes"},
+			{"exercise_id":"barbell-standing-overhead-press","phase":"work","rationale":"shoulders"},
+			{"exercise_id":"bicycle-crunch","phase":"work","rationale":"core"}],
+			"summary":"s"}`
+		installProviders(t, staticLLM(out), nil)
+		circuit := &model.Methodology{ID: "circuit"}
+		if err := circuit.SetExercisesPerHour(model.ExerciseDensity{Min: 12, Max: 20}); err != nil {
+			t.Fatal(err)
+		}
+		work := []model.Exercise{
+			{ID: "pull-up", Muscles: []string{"back", "arms"}},
+			{ID: "push-up", Muscles: []string{"chest", "arms"}},
+			{ID: "air-squat", Muscles: []string{"legs", "glutes"}},
+			{ID: "barbell-deadlift", Muscles: []string{"back", "glutes", "legs"}},
+			{ID: "barbell-standing-overhead-press", Muscles: []string{"shoulders"}},
+			{ID: "bicycle-crunch", Muscles: []string{"core"}},
+		}
+		targeting := pipeline.MuscleTargeting{
+			PrimaryMuscles: []string{"chest", "legs"},
+			Scores:         map[string]float64{"chest": 1.63, "legs": 1.55},
+		}
+		result, step, err := runExercisesNode(context.Background(),
+			pipeline.Strategy{Methodology: "circuit"}, targeting,
+			pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{},
+			work, nil, nil, nil, nil, nil, circuit, false, 15, false, "", nil, "", "",
+		)
+		if err != nil {
+			t.Fatalf("runExercisesNode: %v", err)
+		}
+		workIDs := map[string]bool{}
+		for _, s := range result.Exercises {
+			if s.Phase == "work" {
+				workIDs[s.ExerciseID] = true
+			}
+		}
+		if len(workIDs) != 5 || !workIDs["air-squat"] || workIDs["pull-up"] {
+			t.Errorf("work selection = %v, want 5 with air-squat swapped in for pull-up", workIDs)
+		}
+		// the persisted step carries the compensated selection, not
+		// the raw LLM output: parse it exactly as the trajectories do.
+		var persisted pipeline.ExerciseSelection
+		if err := json.Unmarshal(extractJSON([]byte(step.LLM.Data().Output)), &persisted); err != nil {
+			t.Fatalf("step output unmarshal: %v", err)
+		}
+		found := false
+		for _, s := range persisted.Exercises {
+			if s.ExerciseID == "air-squat" && s.Phase == "work" {
+				found = true
+				if !strings.Contains(s.Rationale, "deterministic primary coverage for legs") {
+					t.Errorf("swapped rationale = %q", s.Rationale)
+				}
+			}
+		}
+		if !found {
+			t.Errorf("persisted step has no air-squat work exercise: %s", step.LLM.Data().Output)
+		}
+	})
 	t.Run("exercises bad json", func(t *testing.T) {
 		installProviders(t, staticLLM("junk"), nil)
 		if _, _, err := runExercisesNode(context.Background(), pipeline.Strategy{}, pipeline.MuscleTargeting{}, pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{}, nil, nil, nil, nil, nil, nil, methodology, false, 45, false, "", nil, "", ""); err == nil {

@@ -8,6 +8,250 @@ import (
 	"github.com/streambinder/vigor/model"
 )
 
+// jevPrimaryThreshold is the Jev emphasis score at or above which a muscle
+// is a primary of the session: the same threshold runMuscleTargetingNode
+// applies and the integration trajectories assert on (M1).
+const jevPrimaryThreshold = 1.5
+
+// ensureJevPrimaryCoverage deterministically guarantees that every Jev
+// primary muscle (score >= 1.5) leaves the selection with a primary work
+// exercise. The selection LLM judges exercises by name and rationale —
+// "primary vertical pulling for back" for an exercise the catalog files
+// under arms — so a primary can end up trained only secondarily: 8 M1
+// failures in 70 scenario-runs before this fix, always one muscle, back
+// in 7 cases (real catalog), legs in 1. A muscle trained only secondarily
+// is trained for coverage, but it records no proficiency (proficiency
+// reads primary work alone), so the targeting emphasis is not honored.
+//
+// For each missing primary, in score order (highest first, muscle name
+// breaking ties): when the work selection is below the density-band cap,
+// append the first pool candidate with that primary muscle that is not
+// already selected, not recently used, not on the avoid-list and not
+// contraindicated — the same filters that guard the selection itself.
+// At the cap, swap instead of appending: the cap exists to keep the
+// load's single work block inside the duration budget, so growing past
+// it would trade the M1 fix for the duration overshoot the cap closed.
+// The swap replaces the first selected work exercise whose removal loses
+// no any-position coverage (every muscle it lists stays covered by the
+// remaining selection or by the replacement) and no Jev-primary coverage
+// (its primary muscle, when itself a Jev primary, stays primary-covered
+// by another selected exercise). A non-Jev primary muscle may drop to
+// secondary coverage in the swap: the Jev primary outranks it by the
+// targeting node's own scores, and it stays trained. The selection's own
+// exclusion list is an LLM opinion and cannot veto the compensation,
+// exactly as for calibration coverage. Explicit programs are left
+// untouched: they must transcribe their source schema faithfully. When
+// no candidate passes the filters, or no exercise can be swapped, the
+// muscle stays unserved.
+//
+// It returns the updated selection plus the injected muscle -> exercise
+// ID map. The map is for the selection node only: unlike calibration
+// coverage it must not reach the copy node as calibration work, and it
+// needs no load-time enforcement — the selection-to-load drop stays its
+// own metric.
+func ensureJevPrimaryCoverage(
+	selection pipeline.ExerciseSelection,
+	scores map[string]float64,
+	candidates []model.Exercise,
+	recentExerciseIDs []string,
+	explicitProgram bool,
+	contraindicatedPatterns []string,
+	avoidExercises []string,
+	maxWorkExercises int,
+) (pipeline.ExerciseSelection, map[string]string) {
+	injected := make(map[string]string)
+	if explicitProgram || len(scores) == 0 || len(candidates) == 0 {
+		return selection, injected
+	}
+
+	var primaries []string
+	for muscle, score := range scores {
+		if score >= jevPrimaryThreshold {
+			primaries = append(primaries, muscle)
+		}
+	}
+	if len(primaries) == 0 {
+		return selection, injected
+	}
+	sort.Slice(primaries, func(i, j int) bool {
+		if scores[primaries[i]] != scores[primaries[j]] {
+			return scores[primaries[i]] > scores[primaries[j]]
+		}
+		return primaries[i] < primaries[j]
+	})
+	primarySet := make(map[string]bool, len(primaries))
+	for _, muscle := range primaries {
+		primarySet[muscle] = true
+	}
+
+	byID := make(map[string]model.Exercise, len(candidates))
+	for _, ex := range candidates {
+		byID[ex.ID] = ex
+	}
+	excluded := make(map[string]bool, len(avoidExercises))
+	for _, id := range avoidExercises {
+		excluded[id] = true
+	}
+	recent := make(map[string]bool, len(recentExerciseIDs))
+	for _, id := range recentExerciseIDs {
+		recent[id] = true
+	}
+
+	// coverage state, recomputed from the selection after every swap:
+	// selections are tiny, and a recompute cannot drift from the
+	// swap's own bookkeeping.
+	var selected map[string]bool
+	var primaryCovered, coveredAny map[string]bool
+	var workCount int
+	recompute := func() {
+		selected = make(map[string]bool)
+		primaryCovered = make(map[string]bool)
+		coveredAny = make(map[string]bool)
+		workCount = 0
+		for _, s := range selection.Exercises {
+			selected[s.ExerciseID] = true
+			if s.Phase != "work" {
+				continue
+			}
+			workCount++
+			if ex, ok := byID[s.ExerciseID]; ok {
+				for _, muscle := range ex.Muscles {
+					coveredAny[muscle] = true
+				}
+				if len(ex.Muscles) > 0 {
+					primaryCovered[ex.Muscles[0]] = true
+				}
+			}
+		}
+	}
+	recompute()
+
+	pick := func(muscle string) (model.Exercise, bool) {
+		for _, ex := range candidates {
+			if len(ex.Muscles) == 0 || ex.Muscles[0] != muscle {
+				continue
+			}
+			if selected[ex.ID] || excluded[ex.ID] || recent[ex.ID] {
+				continue
+			}
+			if matchesContraindicatedPattern(ex, contraindicatedPatterns) {
+				continue
+			}
+			return ex, true
+		}
+		return model.Exercise{}, false
+	}
+
+	for _, muscle := range primaries {
+		if primaryCovered[muscle] {
+			continue
+		}
+		replacement, ok := pick(muscle)
+		if !ok {
+			log.Debug().Str("muscle", muscle).Msg("jev primary has no safe primary candidate")
+			continue
+		}
+		if maxWorkExercises <= 0 || workCount < maxWorkExercises {
+			selection.Exercises = append(selection.Exercises, pipeline.SelectedExercise{
+				ExerciseID: replacement.ID,
+				Rationale:  "deterministic primary coverage for " + muscle,
+				Phase:      "work",
+			})
+			injected[muscle] = replacement.ID
+			log.Debug().Str("muscle", muscle).Str("exercise_id", replacement.ID).Msg("injected jev primary coverage exercise")
+			recompute()
+			continue
+		}
+		idx := swappableWorkIndex(selection, byID, primarySet, replacement)
+		if idx < 0 {
+			log.Debug().Str("muscle", muscle).Msg("jev primary cannot be served within the density band")
+			continue
+		}
+		replaced := selection.Exercises[idx]
+		selection.Exercises[idx] = pipeline.SelectedExercise{
+			ExerciseID: replacement.ID,
+			Rationale:  "deterministic primary coverage for " + muscle + " (replaces " + replaced.ExerciseID + ")",
+			Phase:      "work",
+		}
+		injected[muscle] = replacement.ID
+		log.Debug().Str("muscle", muscle).Str("exercise_id", replacement.ID).Str("replaces", replaced.ExerciseID).Msg("swapped in jev primary coverage exercise")
+		recompute()
+	}
+	return selection, injected
+}
+
+// swappableWorkIndex returns the index of the first selected work exercise
+// whose replacement by replacement loses no coverage the session needs:
+// every muscle the exercise lists stays covered in any position by the
+// remaining work selection or by the replacement, and its primary muscle,
+// when itself a Jev primary, stays primary-covered by another selected
+// work exercise. -1 when no exercise can be swapped.
+func swappableWorkIndex(
+	selection pipeline.ExerciseSelection,
+	byID map[string]model.Exercise,
+	jevPrimaries map[string]bool,
+	replacement model.Exercise,
+) int {
+	for i, s := range selection.Exercises {
+		if s.Phase != "work" {
+			continue
+		}
+		ex, ok := byID[s.ExerciseID]
+		if !ok || len(ex.Muscles) == 0 {
+			continue
+		}
+		anyCovered, primaryCovered := coverageWithout(selection, byID, replacement, i)
+		if jevPrimaries[ex.Muscles[0]] && !primaryCovered[ex.Muscles[0]] {
+			continue
+		}
+		kept := true
+		for _, muscle := range ex.Muscles {
+			if !anyCovered[muscle] {
+				kept = false
+				break
+			}
+		}
+		if !kept {
+			continue
+		}
+		return i
+	}
+	return -1
+}
+
+// coverageWithout reports the work-selection coverage with the exercise at
+// skip removed and replacement added: any-position coverage and primary
+// coverage over the remaining work exercises plus the replacement.
+func coverageWithout(
+	selection pipeline.ExerciseSelection,
+	byID map[string]model.Exercise,
+	replacement model.Exercise,
+	skip int,
+) (anyCovered, primaryCovered map[string]bool) {
+	anyCovered = make(map[string]bool)
+	primaryCovered = make(map[string]bool)
+	for j, s := range selection.Exercises {
+		if j == skip || s.Phase != "work" {
+			continue
+		}
+		if ex, ok := byID[s.ExerciseID]; ok {
+			for _, muscle := range ex.Muscles {
+				anyCovered[muscle] = true
+			}
+			if len(ex.Muscles) > 0 {
+				primaryCovered[ex.Muscles[0]] = true
+			}
+		}
+	}
+	for _, muscle := range replacement.Muscles {
+		anyCovered[muscle] = true
+	}
+	if len(replacement.Muscles) > 0 {
+		primaryCovered[replacement.Muscles[0]] = true
+	}
+	return anyCovered, primaryCovered
+}
+
 // ensureMuscleCoverage deterministically appends one pool exercise per
 // calibration-gap muscle the LLM's work selection does not already cover. It
 // picks the first pool candidate with that primary muscle, skipping

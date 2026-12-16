@@ -516,3 +516,206 @@ func TestUncoveredPrimaryMuscles(t *testing.T) {
 		}
 	})
 }
+
+func TestEnsureJevPrimaryCoverage(t *testing.T) {
+	// the real-catalog M1 shape: biceps-pull-up reads as back work by
+	// name, but the catalog files it under arms, so back is trained
+	// only secondarily; the 15-minute shape: the selection is already
+	// at the density-band cap, so the fix must swap, not append.
+	candidates := []model.Exercise{
+		{ID: "pull-up", Muscles: []string{"back", "arms"}, Patterns: []string{"spinal-loading"}},
+		{ID: "inverted-row", Muscles: []string{"back", "arms"}, Patterns: []string{"spinal-loading"}},
+		{ID: "push-up", Muscles: []string{"chest", "arms"}},
+		{ID: "air-squat", Muscles: []string{"legs", "glutes"}},
+		{ID: "barbell-deadlift", Muscles: []string{"back", "glutes", "legs"}, Patterns: []string{"spinal-loading"}},
+		{ID: "barbell-standing-overhead-press", Muscles: []string{"shoulders"}},
+		{ID: "bicycle-crunch", Muscles: []string{"core"}},
+		{ID: "biceps-pull-up", Muscles: []string{"arms", "back", "shoulders"}},
+	}
+	workIDs := func(selection pipeline.ExerciseSelection) []string {
+		var ids []string
+		for _, s := range selection.Exercises {
+			if s.Phase == "work" {
+				ids = append(ids, s.ExerciseID)
+			}
+		}
+		return ids
+	}
+	primaryOf := func(selection pipeline.ExerciseSelection, byID map[string]model.Exercise, muscle string) bool {
+		for _, s := range selection.Exercises {
+			if s.Phase != "work" {
+				continue
+			}
+			if ex, ok := byID[s.ExerciseID]; ok && len(ex.Muscles) > 0 && ex.Muscles[0] == muscle {
+				return true
+			}
+		}
+		return false
+	}
+	byID := map[string]model.Exercise{}
+	for _, ex := range candidates {
+		byID[ex.ID] = ex
+	}
+
+	t.Run("no primaries leaves selection untouched", func(t *testing.T) {
+		selection := pipeline.ExerciseSelection{
+			Exercises: []pipeline.SelectedExercise{{ExerciseID: "push-up", Phase: "work"}},
+		}
+		got, injected := ensureJevPrimaryCoverage(selection, map[string]float64{"chest": 1.4}, candidates, nil, false, nil, nil, 0)
+		if len(got.Exercises) != 1 || len(injected) != 0 {
+			t.Errorf("exercises=%d injected=%v, want untouched", len(got.Exercises), injected)
+		}
+	})
+
+	t.Run("primary already covered is left alone", func(t *testing.T) {
+		selection := pipeline.ExerciseSelection{
+			Exercises: []pipeline.SelectedExercise{{ExerciseID: "pull-up", Phase: "work"}},
+		}
+		_, injected := ensureJevPrimaryCoverage(selection, map[string]float64{"back": 1.9}, candidates, nil, false, nil, nil, 0)
+		if len(injected) != 0 {
+			t.Errorf("injected = %v, want none", injected)
+		}
+	})
+
+	t.Run("secondary-only primary appends within the band", func(t *testing.T) {
+		// biceps-pull-up trains back only secondarily: back is a Jev
+		// primary (1.56) with no primary exercise.
+		selection := pipeline.ExerciseSelection{
+			Exercises: []pipeline.SelectedExercise{
+				{ExerciseID: "biceps-pull-up", Phase: "work"},
+				{ExerciseID: "push-up", Phase: "work"},
+				{ExerciseID: "bicycle-crunch", Phase: "work"},
+			},
+		}
+		got, injected := ensureJevPrimaryCoverage(selection,
+			map[string]float64{"back": 1.56, "chest": 1.45, "core": 1.63},
+			candidates, nil, false, nil, nil, 7)
+		if injected["back"] != "pull-up" {
+			t.Fatalf("injected = %v, want back -> pull-up", injected)
+		}
+		if !primaryOf(got, byID, "back") {
+			t.Errorf("work primaries lost back: %v", workIDs(got))
+		}
+		if len(workIDs(got)) != 4 {
+			t.Errorf("work exercises = %v, want 4 (selection + 1 append)", workIDs(got))
+		}
+		if got.Exercises[len(got.Exercises)-1].Rationale != "deterministic primary coverage for back" {
+			t.Errorf("appended rationale = %q", got.Exercises[len(got.Exercises)-1].Rationale)
+		}
+	})
+
+	t.Run("at the band cap the fix swaps instead of appending", func(t *testing.T) {
+		// the 15-minute shape: 5 work exercises at cap 5, legs a Jev
+		// primary (1.55) trained only secondarily by the deadlift.
+		// pull-up is the first swappable exercise: back stays covered
+		// by the deadlift, arms by the push-up, so air-squat takes
+		// its slot and legs gains a primary exercise.
+		selection := pipeline.ExerciseSelection{
+			Exercises: []pipeline.SelectedExercise{
+				{ExerciseID: "pull-up", Phase: "work"},
+				{ExerciseID: "push-up", Phase: "work"},
+				{ExerciseID: "barbell-deadlift", Phase: "work"},
+				{ExerciseID: "barbell-standing-overhead-press", Phase: "work"},
+				{ExerciseID: "bicycle-crunch", Phase: "work"},
+			},
+		}
+		got, injected := ensureJevPrimaryCoverage(selection,
+			map[string]float64{"chest": 1.63, "legs": 1.55},
+			candidates, nil, false, nil, nil, 5)
+		if injected["legs"] != "air-squat" {
+			t.Fatalf("injected = %v, want legs -> air-squat", injected)
+		}
+		if ids := workIDs(got); len(ids) != 5 || ids[0] != "air-squat" {
+			t.Errorf("work exercises = %v, want 5 with air-squat in pull-up's slot", ids)
+		}
+		if !primaryOf(got, byID, "legs") {
+			t.Errorf("work primaries lost legs: %v", workIDs(got))
+		}
+		// any-position coverage is preserved: back (deadlift), arms
+		// (push-up), glutes (deadlift, air-squat) all stay trained.
+		for _, muscle := range []string{"back", "arms", "glutes", "chest", "shoulders", "core", "legs"} {
+			covered := false
+			for _, id := range workIDs(got) {
+				for _, m := range byID[id].Muscles {
+					if m == muscle {
+						covered = true
+					}
+				}
+			}
+			if !covered {
+				t.Errorf("muscle %s lost all coverage after the swap", muscle)
+			}
+		}
+	})
+
+	t.Run("swap never drops a Jev primary or any-position coverage", func(t *testing.T) {
+		// legs is the only missing primary, but every work exercise
+		// is the sole cover of its own muscles: no swap is safe, so
+		// legs stays unserved rather than breaking coverage.
+		selection := pipeline.ExerciseSelection{
+			Exercises: []pipeline.SelectedExercise{
+				{ExerciseID: "pull-up", Phase: "work"},
+				{ExerciseID: "push-up", Phase: "work"},
+			},
+		}
+		_, injected := ensureJevPrimaryCoverage(selection,
+			map[string]float64{"back": 1.8, "chest": 1.7, "legs": 1.55},
+			candidates, nil, false, nil, nil, 2)
+		if len(injected) != 0 {
+			t.Errorf("injected = %v, want none: no safe swap exists", injected)
+		}
+	})
+
+	t.Run("highest score wins when room runs out", func(t *testing.T) {
+		// two missing primaries, room for one append: back (1.9)
+		// outranks legs (1.55).
+		selection := pipeline.ExerciseSelection{
+			Exercises: []pipeline.SelectedExercise{{ExerciseID: "push-up", Phase: "work"}},
+		}
+		_, injected := ensureJevPrimaryCoverage(selection,
+			map[string]float64{"legs": 1.55, "back": 1.9},
+			candidates, nil, false, nil, nil, 2)
+		if len(injected) != 1 || injected["back"] != "pull-up" {
+			t.Errorf("injected = %v, want only back -> pull-up", injected)
+		}
+	})
+
+	t.Run("avoid-listed, recent and contraindicated candidates are never used", func(t *testing.T) {
+		selection := pipeline.ExerciseSelection{
+			Exercises: []pipeline.SelectedExercise{{ExerciseID: "push-up", Phase: "work"}},
+		}
+		scores := map[string]float64{"back": 1.9}
+		// pull-up is the first back candidate; inverted-row the second.
+		// avoid-listing pull-up must fall through to inverted-row.
+		_, injected := ensureJevPrimaryCoverage(selection, scores, candidates, nil, false, nil, []string{"pull-up"}, 0)
+		if injected["back"] != "inverted-row" {
+			t.Errorf("injected = %v, want back -> inverted-row", injected)
+		}
+		// all three back candidates avoided: no injection.
+		_, injected = ensureJevPrimaryCoverage(selection, scores, candidates, nil, false, nil, []string{"pull-up", "inverted-row", "barbell-deadlift"}, 0)
+		if len(injected) != 0 {
+			t.Errorf("injected = %v, want none", injected)
+		}
+		// all three back candidates recent: no injection.
+		_, injected = ensureJevPrimaryCoverage(selection, scores, candidates, []string{"pull-up", "inverted-row", "barbell-deadlift"}, false, nil, nil, 0)
+		if len(injected) != 0 {
+			t.Errorf("injected = %v, want none", injected)
+		}
+		// all three back candidates contraindicated: no injection.
+		_, injected = ensureJevPrimaryCoverage(selection, scores, candidates, nil, false, []string{"spinal-loading"}, nil, 0)
+		if len(injected) != 0 {
+			t.Errorf("injected = %v, want none", injected)
+		}
+	})
+
+	t.Run("explicit program is left untouched", func(t *testing.T) {
+		selection := pipeline.ExerciseSelection{
+			Exercises: []pipeline.SelectedExercise{{ExerciseID: "push-up", Phase: "work"}},
+		}
+		got, injected := ensureJevPrimaryCoverage(selection,
+			map[string]float64{"back": 1.9}, candidates, nil, true, nil, nil, 0)
+		if len(got.Exercises) != 1 || len(injected) != 0 {
+			t.Errorf("exercises=%d injected=%v, want untouched", len(got.Exercises), injected)
+		}
+	})
+}
