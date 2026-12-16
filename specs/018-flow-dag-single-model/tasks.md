@@ -132,50 +132,50 @@ longer exists anywhere in `backend/`.
 
 ### Tests for Phase 3 (update first, fail before the switch)
 
-- [ ] T015 [P] [US1] Update `backend/llm/coverage_test.go:205-265`
+- [x] T015 [P] [US1] Update `backend/llm/coverage_test.go:205-265`
       (`TestGenFlow`, `TestGenFlowFailures`) to the DAG shape and
       per-node failures (failed node named, emit-node failure does not
       re-run Jev nodes)
-- [ ] T016 [P] [US1] Update service stubs in
+- [x] T016 [P] [US1] Update service stubs in
       `backend/service/main_test.go:255-292` and handler stubs in
       `backend/handler/main_test.go:252-290` to the new node system
       prompts; `ErrMalformedFlow` still maps to 503 + `Retry-After: 3`
 
 ### Implementation for Phase 3
 
-- [ ] T017 [US1] In `backend/service/flow.go`: `GenerateFlow` gains
+- [x] T017 [US1] In `backend/service/flow.go`: `GenerateFlow` gains
       `ctx` as first parameter and calls `GenFlowDAG`; the retry loop
       (`maxFlowRetries = 2`) routes the `CorrectionHint` to the failed
       node only and pins the single model from
       `LegacyPrompt(steps).Reasoning.Model`; remove
       `LastStructuringModel` uses; leave the service-side validation
       gate (`flow.go:144-250`) unchanged
-- [ ] T018 [US1] In `backend/handler/flow.go`: `postFlow` passes
+- [x] T018 [US1] In `backend/handler/flow.go`: `postFlow` passes
       `c.Context()` to `service.GenerateFlow`
-- [ ] T019 [US3] In `backend/llm/provider.go`: delete `GenFlow`,
+- [x] T019 [US3] In `backend/llm/provider.go`: delete `GenFlow`,
       `StageStructuring`, `structuringProviders`, dead
       `maxStructuringRetries`, the `StageStructuring` branch of
       `getLLM`, and `LastStructuringModel`
-- [ ] T020 [US3] In `backend/llm/openrouter.go:41-53` and
+- [x] T020 [US3] In `backend/llm/openrouter.go:41-53` and
       `backend/llm/openai.go:35-43`: delete structuring registration;
       `openai.go:112-127` (`response_format: json_schema`) now applies
       to the `PROGRAM_FLOW` node
-- [ ] T021 [US3] Delete
+- [x] T021 [US3] Delete
       `backend/llm/prompt/gen_flow_structuring.qtpl` (+ generated
       `.qtpl.go`) and `gen_flow_reasoning.qtpl` (+ generated
       `.qtpl.go`); delete `FlowSystem()` in
       `backend/llm/prompt/system_flow.qtpl:28`; regenerate with `go
 generate` so no orphaned generated file stays compiled
-- [ ] T022 [US3] Remove structuring env vars from
+- [x] T022 [US3] Remove structuring env vars from
       `docker-compose.yml:88-89,96`, `.github/workflows/push.yml:
 159-160,173-174`, `backend/main_test.go:40-42,97-100`, and
       `backend/knowledge/main_subprocess_test.go:27-28`
-- [ ] T023 [US3] Grep gate: zero occurrences of `StageStructuring`,
+- [x] T023 [US3] Grep gate: zero occurrences of `StageStructuring`,
       `structuringProviders`, `OPENROUTER_STRUCTURING_MODELS`,
       `OPENAI_STRUCTURING_ENDPOINT` in `backend/` (code, config,
       tests); record a note if a historical test name must keep the
       word
-- [ ] T024 [US1] [US3] [US5] Run the full unit suite, the training
+- [x] T024 [US1] [US3] [US5] Run the full unit suite, the training
       integration suite (18/18 + 5), and the updated flow service and
       handler tests green; confirm the backend starts and generates a
       flow and a training with the structuring env vars absent
