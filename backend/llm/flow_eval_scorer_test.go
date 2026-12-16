@@ -343,7 +343,7 @@ func deviation(got, target int) float64 {
 // total: the old code performs no trim.
 func flowProgramRawTotal(steps []model.ModelStep, emittedSec int) (rawSec int, fromSession bool) {
 	for _, step := range steps {
-		if step.Step != string(pipeline.StepProgramFlow) {
+		if step.Step != "PROGRAM_FLOW" {
 			continue
 		}
 		var program flowLLMOutput
@@ -568,8 +568,8 @@ func flowEvalTestSteps(t *testing.T, programPoses []model.FlowPose) []model.Mode
 		model.NewLLMStep(model.LLMStep{Model: "fake", Output: string(program), Usage: model.LLMUsage{PromptTokens: 200, CompletionTokens: 100, ReasoningTokens: 20, Cost: 0.002}}),
 		model.NewLLMStep(model.LLMStep{Model: "fake", Output: `{"name":"Test Flow","description":"A gentle flow."}`, Usage: model.LLMUsage{PromptTokens: 50, CompletionTokens: 25, ReasoningTokens: 0, Cost: 0.0005}}),
 	}
-	steps[0].Step, steps[0].Position = string(pipeline.StepSelectPoses), 0
-	steps[1].Step, steps[1].Position = string(pipeline.StepProgramFlow), 1
+	steps[0].Step, steps[0].Position = "SELECT_POSES", 0
+	steps[1].Step, steps[1].Position = "PROGRAM_FLOW", 1
 	steps[2].Step, steps[2].Position = string(pipeline.StepWriteCopy), 2
 	return steps
 }
