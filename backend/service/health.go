@@ -23,6 +23,39 @@ const (
 	enrichmentMaxDays   = 10
 )
 
+// excludedWorkoutTypes is the denylist of Health Connect workout types that
+// never count as training (cycle 019): walking, rest or recovery markers,
+// non-physical activities, and precision skills with marginal exertion.
+// Every other type counts by default, including future enum values.
+var excludedWorkoutTypes = map[string]bool{
+	"ARCHERY":                  true,
+	"BOWLING":                  true,
+	"COOLDOWN":                 true,
+	"CURLING":                  true,
+	"EQUESTRIAN_SPORTS":        true,
+	"FISHING":                  true,
+	"GUIDED_BREATHING":         true,
+	"GOLF":                     true,
+	"HUNTING":                  true,
+	"OTHER":                    true,
+	"PARAGLIDING":              true,
+	"PLAY":                     true,
+	"PREPARATION_AND_RECOVERY": true,
+	"SCUBA_DIVING":             true,
+	"STAIRS":                   true,
+	"UNDERWATER_DIVING":        true,
+	"WALKING":                  true,
+	"WALKING_TREADMILL":        true,
+	"WHEELCHAIR_WALK_PACE":     true,
+}
+
+// IsExcludedWorkoutType reports whether a Health Connect workout type never
+// counts as training (cycle 019). A type not in the exclusion list counts
+// by default, including future enum values.
+func IsExcludedWorkoutType(exerciseType string) bool {
+	return excludedWorkoutTypes[exerciseType]
+}
+
 // ParseTimezone parses an IANA timezone string into a *time.Location.
 // returns error if timezone is empty or invalid - callers should reject requests
 // rather than silently defaulting to UTC (which causes data attribution bugs).
