@@ -1571,6 +1571,28 @@ func evalWriteHierarchy(t *testing.T, label string, rows []evalHierarchyRow) str
 	return path
 }
 
+// evalReferenceCell is the scoring cell of one reference scenario:
+// a full-body circuit session at the given duration, all seven
+// muscles requested explicitly, on the synthetic pool or the real
+// catalog subset. No explicit element to adhere to: M-ADH is N/A,
+// and the ratified soft threshold applies (5/7 at 20 min, 6/7 at
+// 25 min). The reference subset is not part of the grid: its cells
+// are scored with the same scorer, never duplicated into the grid.
+func evalReferenceCell(duration int, real bool) evalCell {
+	name := "reference"
+	if real {
+		name += fmt.Sprintf("-%dmin-real-catalog", duration)
+	} else {
+		name += fmt.Sprintf("-%dmin-synthetic", duration)
+	}
+	return evalCell{
+		Name: name, Duration: duration, Methodology: "circuit", Equipment: "full",
+		PromptKind: "none", TargetingKind: "explicit", TargetMuscles: append([]string{}, sevenMuscleGroups...),
+		Readiness: "normal",
+		Prompt:    "Full-body circuit session, all muscle groups, in this time.",
+	}
+}
+
 // evalGridCells returns the 106-cell parametric grid (plan D9), in
 // run order, built deterministically from seed evalGridSeed:
 //
@@ -3487,6 +3509,35 @@ func TestEvalWriteHierarchy(t *testing.T) {
 	}
 	if first.Case != "C1" || first.Winner != "prompt" {
 		t.Errorf("first hierarchy row = case %q winner %q, want C1/prompt", first.Case, first.Winner)
+	}
+}
+
+func TestEvalReferenceCells(t *testing.T) {
+	cases := []struct {
+		duration int
+		real     bool
+		name     string
+	}{
+		{20, false, "reference-20min-synthetic"},
+		{15, false, "reference-15min-synthetic"},
+		{25, false, "reference-25min-synthetic"},
+		{20, true, "reference-20min-real-catalog"},
+		{25, true, "reference-25min-real-catalog"},
+	}
+	for _, tc := range cases {
+		cell := evalReferenceCell(tc.duration, tc.real)
+		if cell.Name != tc.name || cell.Duration != tc.duration {
+			t.Errorf("reference cell = %q %dmin, want %q %dmin", cell.Name, cell.Duration, tc.name, tc.duration)
+		}
+		if cell.Methodology != "circuit" || cell.TargetingKind != "explicit" || cell.ThresholdOff {
+			t.Errorf("reference cell %q is not a full-body circuit with the threshold on: %+v", cell.Name, cell)
+		}
+		if !reflect.DeepEqual(cell.TargetMuscles, sevenMuscleGroups) {
+			t.Errorf("reference cell %q targets %v, want all seven groups", cell.Name, cell.TargetMuscles)
+		}
+		if len(cell.ExplicitElements) != 0 || cell.ConflictID != "" {
+			t.Errorf("reference cell %q carries explicit elements or a conflict: %+v", cell.Name, cell)
+		}
 	}
 }
 

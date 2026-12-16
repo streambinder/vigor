@@ -544,6 +544,37 @@ func integrationBaseRequest(t *testing.T) TrainingGenerationRequest {
 	}
 }
 
+// integrationFullBodyRequest builds the short-duration full-body
+// circuit request of the 017 baseline scenarios: the synthetic pool,
+// circuit methodology, all seven muscles requested, the given
+// duration. The 5-scenario suite and the eval reference subset share
+// it, so the reference measures the same request the suite asserts
+// on.
+func integrationFullBodyRequest(t *testing.T, duration int) TrainingGenerationRequest {
+	t.Helper()
+	circuit := integrationCircuitMethodology(t)
+	req := integrationBaseRequest(t)
+	req.Methodology = &circuit
+	req.Muscles = sevenMuscleGroups
+	req.Duration = duration
+	req.UserPrompt = "Full-body circuit session, all muscle groups, in this time."
+	return req
+}
+
+// integrationRealCatalogFullBodyRequest builds the same full-body
+// circuit request on the real catalog subset: a deterministic
+// 60-exercise work pool from the production catalog, with the same
+// warmup and cooldown mobility slices the suite uses.
+func integrationRealCatalogFullBodyRequest(t *testing.T, duration int) TrainingGenerationRequest {
+	t.Helper()
+	work, warmup, cooldown := realCatalogSubset(t)
+	req := integrationFullBodyRequest(t, duration)
+	req.WorkExercises = work
+	req.WarmupExercises = warmup
+	req.CooldownExercises = cooldown
+	return req
+}
+
 func TestGenTrainingDAGTrajectories(t *testing.T) {
 	requireReasoningProvider(t)
 	// release pooled provider connections so goleak in TestMain does
@@ -1226,11 +1257,7 @@ func TestGenTrainingDAGTrajectories(t *testing.T) {
 	// threshold to soften.
 	fullBody := func(t *testing.T, duration, minCoverage int) (*model.Training, []model.ModelStep, TrainingGenerationRequest) {
 		t.Helper()
-		req := baseRequest()
-		req.Methodology = &circuit
-		req.Muscles = sevenMuscleGroups
-		req.Duration = duration
-		req.UserPrompt = "Full-body circuit session, all muscle groups, in this time."
+		req := integrationFullBodyRequest(t, duration)
 		training, steps := run(t, req)
 		assertFullBodySelection(t, training, steps, req, minCoverage)
 		return training, steps, req
@@ -1272,22 +1299,14 @@ func TestGenTrainingDAGTrajectories(t *testing.T) {
 	// already grounds every programmed activity in the handed pool.
 	realCatalogFullBody := func(t *testing.T, duration, minCoverage int) {
 		t.Helper()
-		work, warmup, cooldown := realCatalogSubset(t)
-		req := baseRequest()
-		req.WorkExercises = work
-		req.WarmupExercises = warmup
-		req.CooldownExercises = cooldown
-		req.Methodology = &circuit
-		req.Muscles = sevenMuscleGroups
-		req.Duration = duration
-		req.UserPrompt = "Full-body circuit session, all muscle groups, in this time."
+		req := integrationRealCatalogFullBodyRequest(t, duration)
 
 		training, steps := run(t, req)
 		assertFullBodySelection(t, training, steps, req, minCoverage)
 
 		// grounding in the real pool, beyond the pool the request was
 		// built from: no exercise outside the catalog subset.
-		byID := poolByID(work, warmup, cooldown)
+		byID := poolByID(req.WorkExercises, req.WarmupExercises, req.CooldownExercises)
 		for id := range workExerciseIDs(training) {
 			if _, ok := byID[id]; !ok {
 				t.Errorf("work exercise %q is not in the real catalog subset", id)
