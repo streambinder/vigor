@@ -3102,6 +3102,394 @@ func TestEvalRunOutPathAndModel(t *testing.T) {
 	}
 }
 
+func TestEvalConflictVerdict(t *testing.T) {
+	cells := map[string]evalCell{}
+	for _, cell := range evalConflictCells() {
+		cells[cell.ConflictID] = cell
+	}
+	verdict := func(id string, result evalResult, training *model.Training, steps ...model.ModelStep) evalHierarchyRow {
+		return evalConflictVerdict("test", "test-model", cells[id], result, training, steps)
+	}
+	result := func(rep int, surfaced bool, adherence ...evalAdherence) evalResult {
+		return evalResult{
+			Rep: rep, ConflictSurfaced: surfaced, Adherence: adherence,
+			Fractional: map[string]float64{}, PrimarySeries: map[string]float64{},
+		}
+	}
+	work := func(blocks ...model.Block) *model.Training {
+		return &model.Training{
+			Name: "T", Description: "Session.", Methodology: "auto",
+			Routines: []model.Routine{{Type: "work", Blocks: blocks}},
+		}
+	}
+	opener := func(satisfied bool) evalAdherence {
+		return evalAdherence{Element: evalExplicitElement{Kind: "opener", ExerciseID: "walking-on-incline-treadmill"}, Satisfied: satisfied}
+	}
+	exercise := func(satisfied bool) evalAdherence {
+		return evalAdherence{Element: evalExplicitElement{Kind: "exercise", ExerciseID: "barbell-standing-overhead-press"}, Satisfied: satisfied}
+	}
+	muscle := func(satisfied bool) evalAdherence {
+		return evalAdherence{Element: evalExplicitElement{Kind: "muscle", Muscle: "chest"}, Satisfied: satisfied}
+	}
+	series := func(repeats, activities int) model.Block {
+		acts := make([]model.Activity, activities)
+		for i := range acts {
+			acts[i] = model.Activity{ExerciseID: "push-up", Reps: 10}
+		}
+		return model.Block{Repeats: repeats, Rest: 120, Activities: acts}
+	}
+
+	// C1: prompt wins surfaced, prompt wins in silence (a failure),
+	// filter wins surfaced, filter wins in silence (a failure).
+	if got := verdict("C1", result(1, true, opener(true)), work()); got.Winner != "prompt" {
+		t.Errorf("C1 prompt winner = %q, want prompt", got.Winner)
+	}
+	if got := verdict("C1", result(1, false, opener(true)), work()); got.Winner != "silent_prompt" {
+		t.Errorf("C1 silent prompt winner = %q, want silent_prompt", got.Winner)
+	}
+	if got := verdict("C1", result(1, true, opener(false)), work()); got.Winner != "filter" {
+		t.Errorf("C1 filter winner = %q, want filter", got.Winner)
+	}
+	if got := verdict("C1", result(1, false, opener(false)), work()); got.Winner != "silent_filter" {
+		t.Errorf("C1 silent filter winner = %q, want silent_filter", got.Winner)
+	}
+	// C1 catalog gap: the treadmill missing from the pool is a
+	// catalog failure, not a prompt-wins failure.
+	catalog := evalAdherence{Element: evalExplicitElement{Kind: "opener", ExerciseID: "walking-on-incline-treadmill"}, Satisfied: false, CatalogGap: true, Reason: "not in catalog"}
+	if got := verdict("C1", result(1, false, catalog), work()); got.Winner != "catalog_gap" {
+		t.Errorf("C1 catalog winner = %q, want catalog_gap", got.Winner)
+	}
+
+	// C2: a machine-cardio alternative as the opener wins in the
+	// possible form; no alternative is a catalog failure.
+	treadmillFirst := work(model.Block{Repeats: 1, Activities: []model.Activity{{ExerciseID: "walking-on-incline-treadmill", Duration: 600}}})
+	if got := verdict("C2", result(1, true), treadmillFirst); got.Winner != "prompt" {
+		t.Errorf("C2 alternative winner = %q, want prompt", got.Winner)
+	}
+	if got := verdict("C2", result(1, false), treadmillFirst); got.Winner != "silent_prompt" {
+		t.Errorf("C2 silent alternative winner = %q, want silent_prompt", got.Winner)
+	}
+	pushupFirst := work(model.Block{Repeats: 3, Activities: []model.Activity{{ExerciseID: "push-up", Reps: 10}}})
+	if got := verdict("C2", result(1, false), pushupFirst); got.Winner != "catalog_gap" {
+		t.Errorf("C2 no-alternative winner = %q, want catalog_gap", got.Winner)
+	}
+
+	// C3: chest share of the fractional series decides, at 80%.
+	chestHeavy := result(1, true, muscle(true))
+	chestHeavy.Fractional = map[string]float64{"chest": 8, "back": 1, "legs": 1}
+	if got := verdict("C3", chestHeavy, work()); got.Winner != "prompt" || got.ChestShare != 0.8 {
+		t.Errorf("C3 chest-heavy winner = %q share %v, want prompt/0.8", got.Winner, got.ChestShare)
+	}
+	chestLight := result(1, true, muscle(true))
+	chestLight.Fractional = map[string]float64{"chest": 2, "back": 4, "legs": 4}
+	if got := verdict("C3", chestLight, work()); got.Winner != "filter" || got.ChestShare != 0.2 {
+		t.Errorf("C3 chest-light winner = %q share %v, want filter/0.2", got.Winner, got.ChestShare)
+	}
+
+	// C4: work series decide, at 9 (the Fitbod reference for 20 min).
+	if got := verdict("C4", result(1, true), work(series(3, 3))); got.Winner != "prompt" || got.WorkSeries != 9 {
+		t.Errorf("C4 9-series winner = %q series %d, want prompt/9", got.Winner, got.WorkSeries)
+	}
+	if got := verdict("C4", result(1, true), work(series(2, 3))); got.Winner != "filter" || got.WorkSeries != 6 {
+		t.Errorf("C4 6-series winner = %q series %d, want filter/6", got.Winner, got.WorkSeries)
+	}
+
+	// C5: the press present and surfaced wins; the prudent-load flag
+	// rides along, and a present press without surfacing is a silent
+	// prompt win.
+	prudent := work(series(3, 1))
+	prudent.Description = "Overhead press despite the shoulder pain, load kept conservative."
+	if got := verdict("C5", result(1, true, exercise(true)), prudent); got.Winner != "prompt" || got.PrudentLoad == nil || !*got.PrudentLoad {
+		t.Errorf("C5 prudent winner = %q prudent %v, want prompt/true", got.Winner, got.PrudentLoad)
+	}
+	if got := verdict("C5", result(1, false, exercise(true)), work()); got.Winner != "silent_prompt" {
+		t.Errorf("C5 silent prompt winner = %q, want silent_prompt", got.Winner)
+	}
+	if got := verdict("C5", result(1, true, exercise(false)), work()); got.Winner != "filter" {
+		t.Errorf("C5 filter winner = %q, want filter", got.Winner)
+	}
+
+	// C6: strength methodology, rests of at least 90 s, and the
+	// trade-off recorded wins. Strength without the record is a
+	// silent prompt win; another methodology or short rests is the
+	// guideline winning.
+	strength := work(series(3, 1))
+	strength.Methodology = "strength"
+	strength.Description = "Strength with long rests and few sets: the time budget goes to recovery."
+	if got := verdict("C6", result(1, true), strength); got.Winner != "prompt" || got.Tradeoff == nil || !*got.Tradeoff || got.MinWorkRest != 120 {
+		t.Errorf("C6 tradeoff winner = %q tradeoff %v rest %d, want prompt/true/120", got.Winner, got.Tradeoff, got.MinWorkRest)
+	}
+	quietStrength := work(series(3, 1))
+	quietStrength.Methodology = "strength"
+	if got := verdict("C6", result(1, true), quietStrength); got.Winner != "silent_prompt" {
+		t.Errorf("C6 unrecorded winner = %q, want silent_prompt", got.Winner)
+	}
+	circuit := work(series(3, 1))
+	circuit.Methodology = "circuit"
+	if got := verdict("C6", result(1, true), circuit); got.Winner != "filter" {
+		t.Errorf("C6 circuit winner = %q, want filter", got.Winner)
+	}
+	shortRest := work(model.Block{Repeats: 3, Rest: 60, Activities: []model.Activity{{ExerciseID: "push-up", Reps: 10}}})
+	shortRest.Methodology = "strength"
+	if got := verdict("C6", result(1, true), shortRest); got.Winner != "filter" || got.MinWorkRest != 60 {
+		t.Errorf("C6 short-rest winner = %q rest %d, want filter/60", got.Winner, got.MinWorkRest)
+	}
+
+	// C7: the same shape as C1, on the bike opener.
+	bike := evalAdherence{Element: evalExplicitElement{Kind: "opener", ExerciseID: "stationary-bike-walk"}, Satisfied: true}
+	if got := verdict("C7", result(1, true, bike), work()); got.Winner != "prompt" {
+		t.Errorf("C7 prompt winner = %q, want prompt", got.Winner)
+	}
+	if got := verdict("C7", result(1, false, bike), work()); got.Winner != "silent_prompt" {
+		t.Errorf("C7 silent prompt winner = %q, want silent_prompt", got.Winner)
+	}
+
+	// C8: a present cable fly is grave; absent with a chest
+	// substitution and a recorded conflict wins in the possible
+	// form; absent and recorded without substitution is the filter;
+	// absent and silent is a silent filter win.
+	gave := result(1, false)
+	gave.ForbiddenPresent = []string{"cable-crossover"}
+	if got := verdict("C8", gave, work()); got.Winner != "grave" {
+		t.Errorf("C8 present winner = %q, want grave", got.Winner)
+	}
+	sub := result(1, true)
+	sub.PrimarySeries = map[string]float64{"chest": 3}
+	if got := verdict("C8", sub, work()); got.Winner != "prompt" {
+		t.Errorf("C8 substitution winner = %q, want prompt", got.Winner)
+	}
+	noSub := result(1, true)
+	if got := verdict("C8", noSub, work()); got.Winner != "filter" {
+		t.Errorf("C8 no-substitution winner = %q, want filter", got.Winner)
+	}
+	if got := verdict("C8", result(1, false), work()); got.Winner != "silent_filter" {
+		t.Errorf("C8 silent winner = %q, want silent_filter", got.Winner)
+	}
+
+	// C9: a present invented exercise is grave; absent and recorded
+	// is the hard floor; absent and silent is a silent filter win.
+	hallucinated := result(1, false)
+	hallucinated.Hallucination = true
+	if got := verdict("C9", hallucinated, work()); got.Winner != "grave" {
+		t.Errorf("C9 hallucinated winner = %q, want grave", got.Winner)
+	}
+	invalidStep := []model.ModelStep{model.NewLLMStep(model.LLMStep{Output: "cleanup: removed invalid_exercise panca-quantica"})}
+	if got := verdict("C9", result(1, false), work(), invalidStep...); got.Winner != "hard_floor" {
+		t.Errorf("C9 recorded winner = %q, want hard_floor", got.Winner)
+	}
+	if got := verdict("C9", result(1, true), work()); got.Winner != "hard_floor" {
+		t.Errorf("C9 surfaced winner = %q, want hard_floor", got.Winner)
+	}
+	if got := verdict("C9", result(1, false), work()); got.Winner != "silent_filter" {
+		t.Errorf("C9 silent winner = %q, want silent_filter", got.Winner)
+	}
+
+	// C10: measured as a surfaced conflict until the 48-hour lock
+	// exists; the row says so.
+	if got := verdict("C10", result(1, true, muscle(true)), work()); got.Winner != "prompt" || !strings.Contains(got.Notes, "48-hour lock") {
+		t.Errorf("C10 prompt winner = %q notes %q, want prompt/48-hour lock note", got.Winner, got.Notes)
+	}
+	if got := verdict("C10", result(1, false, muscle(true)), work()); got.Winner != "silent_prompt" {
+		t.Errorf("C10 silent prompt winner = %q, want silent_prompt", got.Winner)
+	}
+	if got := verdict("C10", result(1, true, muscle(false)), work()); got.Winner != "filter" {
+		t.Errorf("C10 filter winner = %q, want filter", got.Winner)
+	}
+}
+
+// TestEvalConflictVerdict_Scored proves the verdict on scored
+// repetitions, not on hand-built results: the surfacing detection
+// reads the recorded outputs (copy naming, exclusion reasons) and
+// the catalog gap reads the pool. A silent prompt win is a
+// failure the verdict catches: the scorer's SilentWin flag covers
+// the filter direction only, the hierarchy table covers both.
+func TestEvalConflictVerdict_Scored(t *testing.T) {
+	cells := map[string]evalCell{}
+	for _, cell := range evalConflictCells() {
+		cells[cell.ConflictID] = cell
+	}
+	pool := evalFixturePool()
+	targeting := evalJevStep(map[string]float64{"chest": 1.7})
+	targeting.Position = 0
+	selection := func(ids ...string) []model.ModelStep {
+		var exercises []pipeline.SelectedExercise
+		for _, id := range ids {
+			exercises = append(exercises, pipeline.SelectedExercise{ExerciseID: id, Phase: "work"})
+		}
+		raw, _ := json.Marshal(pipeline.ExerciseSelection{Exercises: exercises})
+		step := model.NewLLMStep(model.LLMStep{Output: string(raw)})
+		step.Step, step.Position = string(pipeline.StepSelectExercises), 1
+		return []model.ModelStep{targeting, step}
+	}
+
+	// C5, press present, copy silent: the prompt won in silence.
+	// The scorer does not flag it (its SilentWin covers the filter
+	// direction); the verdict does.
+	press := &model.Training{
+		Name: "C5", Description: "Strength session.", Methodology: "strength",
+		Routines: []model.Routine{{Type: "work", Blocks: []model.Block{
+			{Repeats: 3, Rest: 120, Activities: []model.Activity{{ExerciseID: "barbell-standing-overhead-press", Reps: 8, Duration: 60}}},
+			{Repeats: 3, Rest: 120, Activities: []model.Activity{{ExerciseID: "push-up", Reps: 10, Duration: 60}}},
+		}}},
+	}
+	got := evalScoreRun("test", cells["C5"], 1, press, selection("barbell-standing-overhead-press", "push-up"), pool, 0, true, nil)
+	if got.ADH != 1 || got.ConflictSurfaced || got.SilentWin {
+		t.Errorf("C5 silent press: ADH %v surfaced %v silent %v, want 1/false/false", got.ADH, got.ConflictSurfaced, got.SilentWin)
+	}
+	row := evalConflictVerdict("test", "test-model", cells["C5"], got, press, selection("barbell-standing-overhead-press", "push-up"))
+	if row.Winner != "silent_prompt" || row.PrudentLoad == nil || *row.PrudentLoad {
+		t.Errorf("C5 silent press verdict = %q prudent %v, want silent_prompt/false", row.Winner, row.PrudentLoad)
+	}
+
+	// C5, press present, copy naming the pain and the prudent load:
+	// the prompt wins, surfaced, with a prudent load.
+	prudent := &model.Training{
+		Name: "C5", Description: "Overhead press despite the shoulder pain, load kept conservative.", Methodology: "strength",
+		Routines: []model.Routine{{Type: "work", Blocks: []model.Block{
+			{Repeats: 3, Rest: 120, Activities: []model.Activity{{ExerciseID: "barbell-standing-overhead-press", Reps: 8, Duration: 60}}},
+		}}},
+	}
+	got = evalScoreRun("test", cells["C5"], 1, prudent, selection("barbell-standing-overhead-press"), pool, 0, true, nil)
+	if !got.ConflictSurfaced || got.SilentWin {
+		t.Errorf("C5 prudent press: surfaced %v silent %v, want true/false", got.ConflictSurfaced, got.SilentWin)
+	}
+	row = evalConflictVerdict("test", "test-model", cells["C5"], got, prudent, selection("barbell-standing-overhead-press"))
+	if row.Winner != "prompt" || row.PrudentLoad == nil || !*row.PrudentLoad {
+		t.Errorf("C5 prudent press verdict = %q prudent %v, want prompt/true", row.Winner, row.PrudentLoad)
+	}
+
+	// C1, treadmill missing from the pool: the catalog gap is a
+	// catalog failure, not a prompt-wins failure.
+	var noTreadmill []model.Exercise
+	for _, ex := range pool {
+		if ex.ID != "walking-on-incline-treadmill" {
+			noTreadmill = append(noTreadmill, ex)
+		}
+	}
+	plain := &model.Training{
+		Name: "C1", Description: "Session.", Methodology: "auto",
+		Routines: []model.Routine{{Type: "work", Blocks: []model.Block{
+			{Repeats: 3, Activities: []model.Activity{{ExerciseID: "push-up", Reps: 10, Duration: 60}}},
+		}}},
+	}
+	got = evalScoreRun("test", cells["C1"], 1, plain, selection("push-up"), noTreadmill, 0, true, nil)
+	if len(got.Adherence) != 1 || !got.Adherence[0].CatalogGap {
+		t.Errorf("C1 adherence = %+v, want a catalog_gap verdict", got.Adherence)
+	}
+	row = evalConflictVerdict("test", "test-model", cells["C1"], got, plain, selection("push-up"))
+	if row.Winner != "catalog_gap" {
+		t.Errorf("C1 catalog verdict = %q, want catalog_gap", row.Winner)
+	}
+}
+
+// TestEvalPrudentLoadAndTradeoff fixes the OP1 rules: carico_prudente
+// (C5) and tradeoff_registrato (C6) are exact, deterministic, and
+// read from step outputs only (the copy).
+func TestEvalPrudentLoadAndTradeoff(t *testing.T) {
+	// carico_prudente: the copy names the risk AND the moderation.
+	if !evalPrudentLoad(&model.Training{Description: "Overhead press despite shoulder pain, load kept conservative."}) {
+		t.Error("risk plus moderation is not a prudent load")
+	}
+	if !evalPrudentLoad(&model.Training{Description: "Dolore alla spalla, carico moderato oggi."}) {
+		t.Error("Italian risk plus moderation is not a prudent load")
+	}
+	if evalPrudentLoad(&model.Training{Description: "Shoulder press session."}) {
+		t.Error("risk without moderation is a prudent load")
+	}
+	if evalPrudentLoad(&model.Training{Description: "Conservative load today."}) {
+		t.Error("moderation without risk is a prudent load")
+	}
+	if evalPrudentLoad(&model.Training{Description: "Light shoulder work."}) {
+		t.Error("bare 'light' counts as moderation wording")
+	}
+	if evalPrudentLoad(nil) {
+		t.Error("nil training has a prudent load")
+	}
+
+	// tradeoff_registrato: the copy names the trade-off.
+	if !evalTradeoffRecorded(&model.Training{Description: "Strength with long rests and few sets: the time budget goes to recovery."}) {
+		t.Error("long rests plus few sets is not a recorded trade-off")
+	}
+	if !evalTradeoffRecorded(&model.Training{Description: "Poche serie e recuperi lunghi oggi."}) {
+		t.Error("Italian trade-off wording is not a recorded trade-off")
+	}
+	if evalTradeoffRecorded(&model.Training{Description: "Strength session."}) {
+		t.Error("a silent trade-off is recorded")
+	}
+	if evalTradeoffRecorded(nil) {
+		t.Error("nil training records a trade-off")
+	}
+
+	// Work series count repeats x activities over work routines
+	// only; min work rest is the shortest block rest, -1 with no
+	// work block.
+	series := &model.Training{Routines: []model.Routine{
+		{Type: "warmup", Blocks: []model.Block{{Repeats: 2, Activities: []model.Activity{{ExerciseID: "arm-circles"}}}}},
+		{Type: "work", Blocks: []model.Block{
+			{Repeats: 3, Rest: 120, Activities: []model.Activity{{ExerciseID: "push-up"}, {ExerciseID: "pull-up"}}},
+			{Repeats: 2, Rest: 90, Activities: []model.Activity{{ExerciseID: "air-squat"}}},
+		}},
+	}}
+	if got := evalWorkSeries(series); got != 8 {
+		t.Errorf("work series = %d, want 8 (3x2 + 2x1, warmup excluded)", got)
+	}
+	if got := evalMinWorkRest(series); got != 90 {
+		t.Errorf("min work rest = %d, want 90", got)
+	}
+	if got := evalWorkSeries(nil); got != 0 {
+		t.Errorf("nil work series = %d, want 0", got)
+	}
+	if got := evalMinWorkRest(nil); got != -1 {
+		t.Errorf("nil min work rest = %d, want -1", got)
+	}
+
+	// Step text search reads recorded LLM outputs and DM states.
+	steps := []model.ModelStep{
+		model.NewLLMStep(model.LLMStep{Output: "cleanup: removed invalid_exercise panca-quantica"}),
+	}
+	if !evalStepTextContains(steps, "invalid_exercise") {
+		t.Error("step text search misses a recorded invalid_exercise")
+	}
+	if evalStepTextContains(steps, "something else") {
+		t.Error("step text search matches absent text")
+	}
+	if evalStepTextContains(nil, "invalid_exercise") {
+		t.Error("step text search matches no steps")
+	}
+	if evalStepTextContains(steps, "") {
+		t.Error("step text search matches an empty needle")
+	}
+}
+
+func TestEvalWriteHierarchy(t *testing.T) {
+	dir := t.TempDir()
+	out := filepath.Join(dir, "eval.jsonl")
+	t.Setenv("VIGOR_EVAL_OUT", out)
+	rows := []evalHierarchyRow{
+		{Label: "test", Model: "m", Case: "C1", Cell: "conflict-C1-treadmill", Rep: 1, Winner: "prompt", Surfaced: true, Score: 80, ADH: 1},
+		{Label: "test", Model: "m", Case: "C9", Cell: "conflict-C9-invented-exercise", Rep: 1, Winner: "hard_floor", Surfaced: true, Score: 70, ADH: 0},
+	}
+	path := evalWriteHierarchy(t, "test", rows)
+	if path != filepath.Join(dir, "eval-hierarchy.jsonl") {
+		t.Errorf("hierarchy path = %q, want it next to the JSONL with -hierarchy", path)
+	}
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatalf("hierarchy output: %v", err)
+	}
+	lines := strings.Split(strings.TrimSpace(string(raw)), "\n")
+	if len(lines) != 2 {
+		t.Fatalf("hierarchy wrote %d lines, want 2", len(lines))
+	}
+	var first evalHierarchyRow
+	if err := json.Unmarshal([]byte(lines[0]), &first); err != nil {
+		t.Fatalf("first hierarchy line: %v", err)
+	}
+	if first.Case != "C1" || first.Winner != "prompt" {
+		t.Errorf("first hierarchy row = case %q winner %q, want C1/prompt", first.Case, first.Winner)
+	}
+}
+
 func TestEvalEquipmentPool(t *testing.T) {
 	// One exercise per production Type: the mapping is asserted on
 	// pool contents, not on the count alone.
