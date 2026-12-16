@@ -719,3 +719,79 @@ func TestEnsureJevPrimaryCoverage(t *testing.T) {
 		}
 	})
 }
+
+func TestReconcileSelectionForCopy(t *testing.T) {
+	byID := map[string]model.Exercise{
+		"pull-up":          {ID: "pull-up", Muscles: []string{"back", "arms"}},
+		"inverted-row":     {ID: "inverted-row", Muscles: []string{"back", "arms"}},
+		"barbell-deadlift": {ID: "barbell-deadlift", Muscles: []string{"back", "glutes", "legs"}},
+		"air-squat":        {ID: "air-squat", Muscles: []string{"legs", "glutes"}},
+		"active-hang":      {ID: "active-hang", Muscles: []string{"shoulders", "back"}},
+		"push-up":          {ID: "push-up", Muscles: []string{"chest", "arms"}},
+	}
+	// the calibration scenario: back is injected as pull-up, but the
+	// selection excluded the back movements with a stale rest claim.
+	selection := pipeline.ExerciseSelection{
+		Exercises: []pipeline.SelectedExercise{
+			{ExerciseID: "push-up", Phase: "work"},
+			{ExerciseID: "pull-up", Phase: "work", Rationale: "deterministic calibration coverage for back"},
+		},
+		Excluded: []pipeline.ExcludedExercise{
+			{ExerciseID: "pull-up", Reason: "Back muscles must rest."},
+			{ExerciseID: "inverted-row", Reason: "Back muscles must rest."},
+			{ExerciseID: "barbell-deadlift", Reason: "Back and legs must rest."},
+			{ExerciseID: "active-hang", Reason: "Uses back, which is resting."},
+			{ExerciseID: "air-squat", Reason: "Leg muscles must rest."},
+		},
+	}
+	injected := map[string]string{"back": "pull-up"}
+
+	t.Run("injected exercise and stale rest claims are dropped, true rests kept", func(t *testing.T) {
+		// active-hang is shoulders-primary but trains back
+		// secondarily: the any-position rule must drop it too, or the
+		// copy quotes its rest reason verbatim.
+		got := reconcileSelectionForCopy(selection, injected, byID)
+		if len(got.Excluded) != 1 || got.Excluded[0].ExerciseID != "air-squat" {
+			t.Errorf("excluded = %v, want only [air-squat]", got.Excluded)
+		}
+		// the persisted selection is untouched: reconciliation is
+		// copy-facing only.
+		if len(selection.Excluded) != 5 {
+			t.Errorf("original excluded = %d, want 5", len(selection.Excluded))
+		}
+	})
+
+	t.Run("no injection leaves exclusions untouched", func(t *testing.T) {
+		// pull-up is not selected here, so no rule fires: all five
+		// exclusions stay, stale rest claim included.
+		sel := pipeline.ExerciseSelection{
+			Exercises: []pipeline.SelectedExercise{
+				{ExerciseID: "push-up", Phase: "work"},
+			},
+			Excluded: selection.Excluded,
+		}
+		got := reconcileSelectionForCopy(sel, nil, byID)
+		if len(got.Excluded) != 5 {
+			t.Errorf("excluded = %d, want 5", len(got.Excluded))
+		}
+	})
+
+	t.Run("unknown exercise keeps its exclusion", func(t *testing.T) {
+		sel := pipeline.ExerciseSelection{
+			Excluded: []pipeline.ExcludedExercise{{ExerciseID: "mystery-move", Reason: "Back muscles must rest."}},
+		}
+		got := reconcileSelectionForCopy(sel, injected, byID)
+		if len(got.Excluded) != 1 {
+			t.Errorf("excluded = %v, want the unknown exercise kept", got.Excluded)
+		}
+	})
+
+	t.Run("no exclusions returns the selection as-is", func(t *testing.T) {
+		sel := pipeline.ExerciseSelection{
+			Exercises: []pipeline.SelectedExercise{{ExerciseID: "push-up", Phase: "work"}},
+		}
+		if got := reconcileSelectionForCopy(sel, injected, byID); len(got.Exercises) != 1 {
+			t.Errorf("exercises = %d, want 1", len(got.Exercises))
+		}
+	})
+}

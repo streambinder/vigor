@@ -347,9 +347,11 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	exerciseModes := make(map[string]string)
 	weightedExercises := make(map[string]bool)
 	workByID := make(map[string]model.Exercise, len(req.WorkExercises))
+	exercisesByID := make(map[string]model.Exercise, len(req.WorkExercises)+len(req.WarmupExercises)+len(req.CooldownExercises))
 	for _, ex := range req.WorkExercises {
 		exerciseModes[ex.ID] = ex.Mode
 		workByID[ex.ID] = ex
+		exercisesByID[ex.ID] = ex
 		for _, eq := range ex.Equipment {
 			if prompt.IsLoadableEquipment(eq) {
 				weightedExercises[ex.ID] = true
@@ -359,9 +361,11 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	}
 	for _, ex := range req.WarmupExercises {
 		exerciseModes[ex.ID] = ex.Mode
+		exercisesByID[ex.ID] = ex
 	}
 	for _, ex := range req.CooldownExercises {
 		exerciseModes[ex.ID] = ex.Mode
+		exercisesByID[ex.ID] = ex
 	}
 
 	// layer 3: load programming
@@ -408,6 +412,19 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// trained by construction, so it must not reach the copy node as a
 	// muscle to rest. The persisted targeting step keeps the original.
 	copyTargeting := reconcileTargetingForCopy(targetingResult, injectedCoverage)
+	// copy-facing selection: the same staleness reaches the copy node
+	// through the selection's excluded list — an injected exercise
+	// listed as set aside, or an exclusion blaming a muscle the
+	// program trains by construction. The persisted selection keeps
+	// the original; only the creative node sees the reconciled view.
+	injectedAll := make(map[string]string, len(injectedCoverage)+len(injectedTargeted))
+	for muscle, exerciseID := range injectedCoverage {
+		injectedAll[muscle] = exerciseID
+	}
+	for muscle, exerciseID := range injectedTargeted {
+		injectedAll[muscle] = exerciseID
+	}
+	copyExercises := reconcileSelectionForCopy(exerciseResult, injectedAll, exercisesByID)
 	calibrationCoverage := sortedCalibrationCoverage(injectedCoverage)
 	uncoveredMuscles := uncoveredPrimaryMuscles(targetingResult, loadResult, workByID)
 
@@ -443,7 +460,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	})
 
 	creativeResult, creativeStep, err := runCreativeNode(
-		ctx, language, strategyResult, copyTargeting, exerciseResult, historyResult, constraintResult,
+		ctx, language, strategyResult, copyTargeting, copyExercises, historyResult, constraintResult,
 		loadResult, healthResult, derivedSummary, calibrationCoverage, uncoveredMuscles,
 		cautionMovements, userConditionsText(req.Profiles), whyTrail,
 	)
