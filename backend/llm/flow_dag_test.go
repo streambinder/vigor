@@ -135,7 +135,7 @@ func flowProgramPoses(ids ...string) []model.FlowPose {
 
 func installFlowScript(t *testing.T, script *flowScript) {
 	t.Helper()
-	installProviders(t, script, nil)
+	installProviders(t, script)
 	installFakeDecisionClient(t, &fakeDecisionClient{})
 }
 
@@ -308,7 +308,7 @@ func TestGenFlowDAG_ContraindicatedPoseFiltered(t *testing.T) {
 		programOut: flowProgramJSON(flowProgramPoses(safe...)...),
 		copyOut:    flowCopyJSON,
 	}
-	installProviders(t, script, nil)
+	installProviders(t, script)
 	installFakeDecisionClient(t, &fakeDecisionClient{
 		answers: map[string]dm.Answer{
 			"pattern:overhead-pressing": {Noul: 0.9},
@@ -353,7 +353,7 @@ func TestGenFlowDAG_AllCandidatesContraindicated(t *testing.T) {
 	script := &flowScript{
 		selectOut: flowSelectJSON("overhead-press", "dumbbell-overhead-press", "barbell-overhead-press", "kettlebell-overhead-press"),
 	}
-	installProviders(t, script, nil)
+	installProviders(t, script)
 	installFakeDecisionClient(t, &fakeDecisionClient{
 		answers: map[string]dm.Answer{
 			"pattern:overhead-pressing": {Noul: 0.9},

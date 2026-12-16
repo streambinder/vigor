@@ -2,19 +2,15 @@ package llm
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"math/rand"
-	"strings"
 	"time"
 
 	"github.com/google/uuid"
 	"github.com/rs/zerolog/log"
 	"github.com/streambinder/vigor/llm/pipeline"
-	"github.com/streambinder/vigor/llm/prompt"
 	"github.com/streambinder/vigor/model"
-	"gorm.io/datatypes"
 )
 
 var (
@@ -54,16 +50,10 @@ func muscleCoverage(exercises []model.Exercise) map[string]int {
 type Stage string
 
 const (
-	StageReasoning   Stage = "reasoning"
-	StageStructuring Stage = "structuring"
-
-	maxStructuringRetries = 1
+	StageReasoning Stage = "reasoning"
 )
 
-var (
-	reasoningProviders   = []LLM{}
-	structuringProviders = []LLM{}
-)
+var reasoningProviders = []LLM{}
 
 type TrainingGenerationRequest struct {
 	Profiles             []model.Profile
@@ -163,14 +153,11 @@ func ValidateProviders() error {
 	return nil
 }
 
-// getLLM selects a provider from the specified stage pool.
+// getLLM selects a provider from the reasoning pool.
 // if modelName is non-empty, returns that specific provider (for retry consistency).
-// otherwise picks randomly from the stage's pool.
+// otherwise picks randomly from the pool.
 func getLLM(stage Stage, modelName string) LLM {
 	pool := reasoningProviders
-	if stage == StageStructuring {
-		pool = structuringProviders
-	}
 	if len(pool) == 0 {
 		log.Fatal().Str("stage", string(stage)).Msg("no LLMs available for stage")
 	}
@@ -186,16 +173,15 @@ func getLLM(stage Stage, modelName string) LLM {
 }
 
 type FlowGenerationRequest struct {
-	Profile              model.Profile
-	Muscles              []string
-	MusclesFromRecent    bool
-	Exercises            []model.Exercise
-	Facts                []model.Fact
-	UserPrompt           string
-	Duration             int // minutes
-	CorrectionHint       string
-	LastReasoningModel   string
-	LastStructuringModel string // GenFlow only; dies with it
+	Profile            model.Profile
+	Muscles            []string
+	MusclesFromRecent  bool
+	Exercises          []model.Exercise
+	Facts              []model.Fact
+	UserPrompt         string
+	Duration           int // minutes
+	CorrectionHint     string
+	LastReasoningModel string
 	// CorrectionNode names the single node the CorrectionHint is
 	// addressed to on a retry; empty means the hint goes to the nodes
 	// that can act on it (selection and programming), the training
@@ -211,90 +197,11 @@ type FlowGenerationRequest struct {
 	RecentFlows     []model.FlowSession
 }
 
-// flowLLMOutput mirrors the LLM-facing schema: flat poses slice for unmarshaling structuring output.
+// flowLLMOutput mirrors the LLM-facing schema: the flat poses slice
+// the PROGRAM_FLOW node emits under the strict FlowSessionSchema.
 type flowLLMOutput struct {
 	Name        string           `json:"name"`
 	Description string           `json:"description"`
 	FactIndices []int            `json:"fact_indices"`
 	Poses       []model.FlowPose `json:"poses"`
-}
-
-// GenFlow generates a personalized flow/yoga/stretching session using the same two-stage approach
-// as GenTraining: reasoning at high temp, then deterministic schema extraction.
-func GenFlow(req FlowGenerationRequest) (*model.FlowSession, []model.ModelStep, error) {
-	var steps []model.ModelStep
-	pushStep := func(name string, step model.ModelStep) {
-		step.Step = name
-		step.Position = len(steps)
-		steps = append(steps, step)
-	}
-
-	// stage 1: reasoning — creative flow design
-	reasoningUserMessage := prompt.GenFlowReasoning(
-		req.Profile,
-		req.Muscles,
-		req.MusclesFromRecent,
-		req.Exercises,
-		req.Facts,
-		req.UserPrompt,
-		req.Duration,
-	)
-	if req.CorrectionHint != "" {
-		reasoningUserMessage += "\n\nCORRECTION (previous attempt failed server-side validation): " + req.CorrectionHint + ". Fix this issue and regenerate."
-	}
-
-	reasoningPrompt := model.LLMPrompt{
-		System: prompt.FlowReasoningSystem(),
-		User:   reasoningUserMessage,
-	}
-
-	reasoningStep, err := getLLM(StageReasoning, req.LastReasoningModel).query(
-		reasoningPrompt,
-		queryOpts{temperature: 0.8, maxTokens: 10000, topP: 0.9, effort: effortLow, timeout: 120 * time.Second},
-	)
-	pushStep(model.StepReasoning, model.NewLLMStep(reasoningStep))
-	if err != nil {
-		return nil, steps, fmt.Errorf("%w (reasoning stage): %w", ErrLLMQuery, err)
-	}
-	if strings.TrimSpace(reasoningStep.Output) == "" {
-		return nil, steps, fmt.Errorf("%w (reasoning stage): empty response", ErrLLMQuery)
-	}
-
-	// stage 2: structuring — extract JSON from reasoning
-	structuringPrompt := model.LLMPrompt{
-		System: prompt.FlowSystem(),
-		User:   prompt.GenFlowStructuring(reasoningStep.Output),
-	}
-
-	structuringStep, err := getLLM(StageStructuring, req.LastStructuringModel).query(
-		structuringPrompt,
-		// no effort: 2.5-flash-lite has thinking off by default and this stage only
-		// transcribes the reasoning output into the schema — keep it deterministic
-		queryOpts{temperature: 0.0, maxTokens: 3000, schema: &model.FlowSessionSchema, timeout: 90 * time.Second},
-	)
-	pushStep(model.StepStructure, model.NewLLMStep(structuringStep))
-	if err != nil {
-		return nil, steps, fmt.Errorf("%w (structuring stage): %w", ErrLLMQuery, err)
-	}
-
-	var output flowLLMOutput
-	if err := json.Unmarshal([]byte(structuringStep.Output), &output); err != nil {
-		return nil, steps, fmt.Errorf("%w: %s", ErrLLMUnmarshal, err)
-	}
-
-	// marshal poses to JSONB right away — service will hydrate names/details from knowledge DB
-	posesJSON, err := json.Marshal(output.Poses)
-	if err != nil {
-		return nil, steps, fmt.Errorf("%w: marshaling poses: %s", ErrLLMUnmarshal, err)
-	}
-
-	// map LLM output → FlowSession; caller populates UserID, Muscles, Request, etc.
-	session := &model.FlowSession{
-		Name:        output.Name,
-		Description: output.Description,
-		FactIndices: output.FactIndices,
-		Poses:       datatypes.JSON(posesJSON),
-	}
-
-	return session, steps, nil
 }
