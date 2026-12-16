@@ -344,7 +344,7 @@ func assertTrajectory(t *testing.T, req TrainingGenerationRequest, training *mod
 
 	wantSteps := []pipeline.GenerationStep{
 		pipeline.StepAnalyzeRecovery, pipeline.StepReviewHistory, pipeline.StepCheckConstraints,
-		pipeline.StepPickStrategy, pipeline.StepTargetMuscles, pipeline.StepSelectExercises,
+		pipeline.StepPickType, pipeline.StepPickStrategy, pipeline.StepTargetMuscles, pipeline.StepSelectExercises,
 		pipeline.StepProgramLoad, pipeline.StepWriteCopy,
 	}
 	if req.FreeText != "" {
@@ -369,6 +369,7 @@ func assertTrajectory(t *testing.T, req TrainingGenerationRequest, training *mod
 		pipeline.StepAnalyzeRecovery:  true,
 		pipeline.StepReviewHistory:    true,
 		pipeline.StepCheckConstraints: true,
+		pipeline.StepPickType:         true,
 		pipeline.StepTargetMuscles:    true,
 	}
 	for i, want := range wantSteps {
