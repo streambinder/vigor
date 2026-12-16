@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"strings"
 	"sync"
 	"time"
 
@@ -46,6 +47,39 @@ var flowStepOrder = []pipeline.GenerationStep{
 	pipeline.StepProgramFlow,
 	pipeline.StepWriteCopy,
 	pipeline.StepStructure,
+}
+
+// FailedFlowNode names the DAG node a GenFlowDAG error came from, from
+// the node prefix the error carries, so the service retry can address
+// its CorrectionHint to that node only. Assembly failures map to the
+// emit node, whose output they reject; errors without a node prefix
+// (context cancellation) map to no node, so the hint goes to the
+// nodes that can act on it.
+func FailedFlowNode(err error) pipeline.GenerationStep {
+	if err == nil {
+		return ""
+	}
+	msg := err.Error()
+	switch {
+	case strings.Contains(msg, "select poses node"):
+		return pipeline.StepSelectPoses
+	case strings.Contains(msg, "program flow node"):
+		return pipeline.StepProgramFlow
+	case strings.Contains(msg, "copy node"):
+		return pipeline.StepWriteCopy
+	case strings.Contains(msg, "assemble flow"):
+		return pipeline.StepProgramFlow
+	case strings.Contains(msg, "health node"):
+		return pipeline.StepAnalyzeRecovery
+	case strings.Contains(msg, "history node"):
+		return pipeline.StepReviewHistory
+	case strings.Contains(msg, "constraints node"):
+		return pipeline.StepCheckConstraints
+	case strings.Contains(msg, "muscle targeting node"):
+		return pipeline.StepTargetMuscles
+	default:
+		return ""
+	}
 }
 
 // GenFlowDAG generates a flow/yoga session using a multi-node DAG in the
@@ -224,7 +258,12 @@ func runSelectPosesNode(
 			req.Exercises, req.Facts, req.UserPrompt, req.Duration,
 		),
 	}
-	p.User += retryFeedbackNote(req.CorrectionHint)
+	// the correction hint goes to this node only when the service
+	// retry addresses it here (or to no node in particular); a hint
+	// for another node never reaches the selection prompt.
+	if req.CorrectionNode == "" || req.CorrectionNode == pipeline.StepSelectPoses {
+		p.User += retryFeedbackNote(req.CorrectionHint)
+	}
 
 	// the hard one: satisfy muscle coverage, sequence order and avoid-lists at once
 	step, err := getLLM(StageReasoning, req.LastReasoningModel).query(p,
@@ -316,7 +355,12 @@ func runProgramFlowNode(
 			req.Profile, req.Facts, req.UserPrompt, req.Duration,
 		),
 	}
-	p.User += retryFeedbackNote(req.CorrectionHint)
+	// the correction hint goes to this node only when the service
+	// retry addresses it here (or to no node in particular); a hint
+	// for another node never reaches the programming prompt.
+	if req.CorrectionNode == "" || req.CorrectionNode == pipeline.StepProgramFlow {
+		p.User += retryFeedbackNote(req.CorrectionHint)
+	}
 
 	step, err := getLLM(StageReasoning, req.LastReasoningModel).query(p,
 		queryOpts{ctx: ctx, temperature: 0.2, maxTokens: 6000, effort: effortMedium, schema: &model.FlowSessionSchema, timeout: 90 * time.Second})

@@ -195,11 +195,15 @@ type FlowGenerationRequest struct {
 	Duration             int // minutes
 	CorrectionHint       string
 	LastReasoningModel   string
-	LastStructuringModel string
+	LastStructuringModel string // GenFlow only; dies with it
+	// CorrectionNode names the single node the CorrectionHint is
+	// addressed to on a retry; empty means the hint goes to the nodes
+	// that can act on it (selection and programming), the training
+	// pattern for RetryFeedback. The service sets it from the failed
+	// node named in the previous attempt's error.
+	CorrectionNode pipeline.GenerationStep
 
-	// Jev-node inputs for the flow DAG (GenFlowDAG only; GenFlow ignores them).
-	// The service fills them in Phase 3; until then they stay at their zero
-	// values and the Jev nodes short-circuit deterministically.
+	// Jev-node inputs for the flow DAG, filled by the service.
 	HealthSnapshot  *model.HealthSnapshot
 	RecentTrainings []model.Training
 	RecentFeedback  map[uuid.UUID]model.TrainingFeedback

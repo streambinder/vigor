@@ -39,14 +39,14 @@ func TestGenerateFlowFailureBranches(t *testing.T) {
 	if err := db.Exec(`UPDATE trainings SET muscles = '{quads,glutes}' WHERE id = ?`, trainingID.String()).Error; err != nil {
 		t.Fatal(err)
 	}
-	if _, err := GenerateFlow(userID, 20, nil, "STUBFAIL:flow-badjson", []byte("req")); err == nil {
+	if _, err := GenerateFlow(context.Background(), userID, 20, nil, "STUBFAIL:flow-badjson", []byte("req")); err == nil {
 		t.Fatal("GenerateFlow must fail when the LLM output never parses")
 	}
 
 	db = setupCoverageDB(t)
 	useFakeKnowledgeFailing(t, `from "exercises"`)
 	userID = seedCoverageUser(t, db, "flowfail2@example.com", "")
-	if _, err := GenerateFlow(userID, 20, nil, "gentle", []byte("req")); err == nil {
+	if _, err := GenerateFlow(context.Background(), userID, 20, nil, "gentle", []byte("req")); err == nil {
 		t.Fatal("GenerateFlow must fail when the exercise pool cannot load")
 	}
 }

@@ -165,7 +165,7 @@ func TestGenerateFlowFallbackMusclesCoverage(t *testing.T) {
 	// no completed training and no explicit muscles: the flow targets
 	// the whole catalog
 	userID := seedCoverageUser(t, db, "flowfallback@example.com", "")
-	session, err := GenerateFlow(userID, 20, nil, "gentle evening flow", nil)
+	session, err := GenerateFlow(context.Background(), userID, 20, nil, "gentle evening flow", nil)
 	if err != nil || session == nil {
 		t.Fatalf("GenerateFlow fallback = %v, %v", session, err)
 	}
