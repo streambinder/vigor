@@ -326,6 +326,11 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// can only drop; this appends the first pool exercise for the muscle
 	// that passes the same filters, so the session still trains what was
 	// asked for instead of silently collapsing onto the surviving muscles.
+	// The injection respects the selection density band: the band caps
+	// the work-exercise count for this duration, so an injection that
+	// would push past it is skipped instead of inflating the work block
+	// the load then multiplies by repeats.
+	_, maxExercises := exerciseCountBand(resolvedMethodology, req.Duration)
 	exerciseResult, injectedTargeted := ensureTargetedMuscleCoverage(
 		exerciseResult,
 		targetingResult,
@@ -335,6 +340,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		explicitProgram,
 		effectivePatterns,
 		historyResult.AvoidExercises,
+		maxExercises,
 	)
 
 	// build exercise metadata maps for the load node (mode tags, weighted flags)
