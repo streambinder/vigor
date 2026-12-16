@@ -546,6 +546,58 @@ func reconcileTargetingForCopy(
 	return reconciled
 }
 
+// reconcileSelectionForCopy returns the copy-facing view of the exercise
+// selection: exclusions that contradict what the program actually does
+// are dropped, so the creative node cannot weave them into the copy.
+// An exercise the deterministic coverage injected is in the program, so
+// it was not set aside — the same contradiction enforceExplicitPins
+// already removes for restored pins. An exclusion whose exercise trains
+// a coverage-injected muscle in ANY position necessarily repeats the
+// stale rest claim the targeting node made before the injection ("back
+// muscles must rest"): the primary-only version of this rule still let
+// the active-hang through — shoulders-primary, back-secondary — and the
+// copy narrated leaving it out "because it utilizes the back muscles
+// currently resting". Exclusions for genuinely resting muscles, and for
+// exercises outside the pools (whose muscles cannot be proven), are
+// kept. The persisted selection is left untouched; only the creative
+// node sees the reconciled view — the same split
+// reconcileTargetingForCopy makes for AvoidMuscles.
+func reconcileSelectionForCopy(
+	selection pipeline.ExerciseSelection,
+	injected map[string]string,
+	byID map[string]model.Exercise,
+) pipeline.ExerciseSelection {
+	if len(selection.Excluded) == 0 {
+		return selection
+	}
+	selected := make(map[string]bool, len(selection.Exercises))
+	for _, s := range selection.Exercises {
+		selected[s.ExerciseID] = true
+	}
+	kept := make([]pipeline.ExcludedExercise, 0, len(selection.Excluded))
+	for _, ex := range selection.Excluded {
+		if selected[ex.ExerciseID] {
+			continue
+		}
+		if poolEx, ok := byID[ex.ExerciseID]; ok {
+			contradicts := false
+			for _, muscle := range poolEx.Muscles {
+				if _, forced := injected[muscle]; forced {
+					contradicts = true
+					break
+				}
+			}
+			if contradicts {
+				continue
+			}
+		}
+		kept = append(kept, ex)
+	}
+	reconciled := selection
+	reconciled.Excluded = kept
+	return reconciled
+}
+
 // enforceMuscleCoverage deterministically guarantees that every gap muscle
 // injected by ensureMuscleCoverage survives program load. The load node is an
 // LLM and may drop exercises when building routines; any injected muscle left
