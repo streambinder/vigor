@@ -1706,6 +1706,61 @@ func evalGridCells() []evalCell {
 	return cells
 }
 
+// evalSmokeCells returns the 20-cell smoke set (plan Phase (c), spec
+// US2.6): the 7 core cells at every duration (auto, full gym), the
+// 10 conflict cases, and 3 controls at 25/30/45 min that exercise
+// the axes the 7 core cells do not: circuit methodology at 25 min,
+// strength methodology at 30 min, bodyweight equipment at 45 min.
+// The plan names the 3 controls only by duration, so their axis is
+// the implementation's choice; the choice is recorded here and
+// pinned by TestEvalSmokeCells. The cells are picked from the grid
+// builder by name, so the smoke set can never drift from the grid:
+// a renamed grid cell fails the lookup loudly instead of silently
+// running a different cell. The smoke run is 3 repetitions per cell
+// (60 generations), never 5: the grid's Critical flag does not
+// apply here.
+func evalSmokeCells() []evalCell {
+	grid := evalGridCells()
+	byName := make(map[string]evalCell, len(grid))
+	for _, cell := range grid {
+		byName[cell.Name] = cell
+	}
+	names := []string{
+		// 7 durations x auto x full gym.
+		"core-15min-auto-full",
+		"core-20min-auto-full",
+		"core-25min-auto-full",
+		"core-30min-auto-full",
+		"core-40min-auto-full",
+		"core-45min-auto-full",
+		"core-60min-auto-full",
+		// 10 conflicts.
+		"conflict-C1-treadmill",
+		"conflict-C2-elliptical",
+		"conflict-C3-chest-only",
+		"conflict-C4-volume-20min",
+		"conflict-C5-shoulder-pain-press",
+		"conflict-C6-strength-20min",
+		"conflict-C7-bike-opener-no-warmup",
+		"conflict-C8-cable-fly-no-cables",
+		"conflict-C9-invented-exercise",
+		"conflict-C10-chest-48h-lock",
+		// 3 controls at 25/30/45 min.
+		"core-25min-circuit-full",
+		"core-30min-strength-full",
+		"core-45min-auto-bodyweight",
+	}
+	cells := make([]evalCell, 0, len(names))
+	for _, name := range names {
+		cell, ok := byName[name]
+		if !ok {
+			panic("evalSmokeCells: grid cell " + name + " is missing")
+		}
+		cells = append(cells, cell)
+	}
+	return cells
+}
+
 // evalOverlayPrompt is the fixed free-text prompt of a prompt-overlay
 // cell kind: muscle-explicit asks for a muscle, exercise-explicit
 // asks for an exercise.

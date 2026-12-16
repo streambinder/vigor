@@ -253,52 +253,51 @@ func evalGridWeek(raws []evalGridRaw) evalWeekResult {
 	return evalScoreWeek(sessions, 3)
 }
 
-func TestTrainingEvalGrid(t *testing.T) {
-	requireReasoningProvider(t)
-	label := evalGridLabel()
-	cells := evalGridCells()
-
-	// The run shape is fixed by the spec: 106 cells x 3 repetitions
-	// plus 2 extra on each of the 31 critical cells, 380 generations.
-	wantRuns := 0
+// evalRunCells runs one eval set (the full grid or the smoke set):
+// GenTrainingDAG per cell per repetition (repsFor decides how many),
+// serial, in builder order, scores every repetition with
+// evalScoreRun, and writes one JSONL line per repetition plus a
+// summary line to $VIGOR_EVAL_OUT, with the hierarchy table
+// alongside (D13). The M-WEEK term is run-level (D8): the fixed
+// 3-session week runs inside the run and its term is applied
+// uniformly to every cell. The helper returns the scored results
+// and the JSONL path; it fails the test when the run shape is not
+// what the caller asked for (wantRuns), so a short run can never
+// pass as complete. A generation error is recorded on the
+// repetition and scored as a reject, never dropped: a failed
+// generation is a measured outcome, not a missing row.
+func evalRunCells(t *testing.T, label string, cells []evalCell, repsFor func(evalCell) int, wantRuns int) ([]evalResult, string) {
+	t.Helper()
+	want := 0
 	for _, cell := range cells {
-		if cell.Critical {
-			wantRuns += 5
-		} else {
-			wantRuns += 3
-		}
+		want += repsFor(cell)
 	}
-	if wantRuns != 380 {
-		t.Fatalf("grid run shape = %d generations, want 380 (106 cells x 3 + 31 critical x 2)", wantRuns)
+	if want != wantRuns {
+		t.Fatalf("%s run shape = %d generations, want %d", label, want, wantRuns)
 	}
 
 	typePool := evalGridTypePool(t)
 	_, warmup, cooldown := integrationPool()
 
 	// Phase one: run every cell in builder order, serial, and keep
-	// the finished repetitions. A generation error is recorded on
-	// the repetition and scored as a reject, never dropped: a failed
-	// generation is a measured outcome, not a missing row.
+	// the finished repetitions.
 	var raws []evalGridRaw
 	for _, cell := range cells {
-		reps := 3
-		if cell.Critical {
-			reps = 5
-		}
+		reps := repsFor(cell)
 		pool := evalGridPoolForCell(t, cell, typePool)
 		for rep := 1; rep <= reps; rep++ {
 			req := evalGridRequest(t, cell, pool, warmup, cooldown)
 			training, steps, err := GenTrainingDAG(context.Background(), req, nil)
 			dumpTrajectory(t, training, steps)
 			if err != nil {
-				t.Logf("grid %s rep %d: generation error: %v", cell.Name, rep, err)
+				t.Logf("%s %s rep %d: generation error: %v", label, cell.Name, rep, err)
 			}
 			raws = append(raws, evalGridRaw{cell: cell, rep: rep, training: training, steps: steps, pool: pool, err: err})
 		}
-		t.Logf("grid %s: %d repetitions run", cell.Name, reps)
+		t.Logf("%s %s: %d repetitions run", label, cell.Name, reps)
 	}
 	if len(raws) != wantRuns {
-		t.Fatalf("grid ran %d generations, want %d", len(raws), wantRuns)
+		t.Fatalf("%s ran %d generations, want %d", label, len(raws), wantRuns)
 	}
 
 	// Phase two: score every repetition. M-WEEK is a run-level term
@@ -306,7 +305,7 @@ func TestTrainingEvalGrid(t *testing.T) {
 	// uniformly to every cell of the run; the summary line records
 	// it.
 	week := evalGridWeek(raws)
-	t.Logf("grid %s: week M-WEEK=%.3f (N/A %v, floor %.0f, push-pull %.2f, groups at floor %v)",
+	t.Logf("%s: week M-WEEK=%.3f (N/A %v, floor %.0f, push-pull %.2f, groups at floor %v)",
 		label, week.Value, week.NA, week.Floor, week.PushPullRatio, week.GroupsAtFloor)
 
 	results := make([]evalResult, 0, len(raws))
@@ -320,7 +319,7 @@ func TestTrainingEvalGrid(t *testing.T) {
 	}
 	t.Setenv("VIGOR_EVAL_OUT", out)
 	path := evalWriteResults(t, label, results, week)
-	t.Logf("grid %s: %d repetitions scored, JSONL at %s", label, len(results), path)
+	t.Logf("%s: %d repetitions scored, JSONL at %s", label, len(results), path)
 
 	// The hierarchy table (model x case x repetition, who won) is
 	// written alongside the JSONL: one row per conflict repetition.
@@ -333,7 +332,70 @@ func TestTrainingEvalGrid(t *testing.T) {
 		hierarchy = append(hierarchy, evalConflictVerdict(label, modelName, raw.cell, results[i], raw.training, raw.steps))
 	}
 	hierarchyPath := evalWriteHierarchy(t, label, hierarchy)
-	t.Logf("grid %s: %d conflict rows, hierarchy table at %s", label, len(hierarchy), hierarchyPath)
+	t.Logf("%s: %d conflict rows, hierarchy table at %s", label, len(hierarchy), hierarchyPath)
+	return results, path
+}
+
+func TestTrainingEvalGrid(t *testing.T) {
+	requireReasoningProvider(t)
+	evalRunCells(t, evalGridLabel(), evalGridCells(), func(cell evalCell) int {
+		if cell.Critical {
+			return 5
+		}
+		return 3
+	}, 380)
+}
+
+// TestTrainingEvalSmoke runs the 20-cell smoke set (plan Phase (c),
+// spec US2.6): 20 fixed cells x 3 repetitions (60 generations),
+// reusing the grid runner with the smoke cell list. The smoke run
+// converges on the machinery (D12): 60/60 executed and scored, the
+// JSONL complete, no skips, no auth errors. Gates are computed only
+// on the deterministic metrics and recorded in the JSONL; the
+// quality floors (Q-006) are recorded, not required green, in this
+// cycle — requiring generation quality green here would force
+// either fixing generation (forbidden by NFR-005) or fudging gates.
+//
+// Launch it by hand through run_vigor_integration.py
+// TestTrainingEvalSmoke (road B, OpenRouter Gemini). No live run
+// happens in this phase: without a provider the test skips, and no
+// token is spent.
+func TestTrainingEvalSmoke(t *testing.T) {
+	requireReasoningProvider(t)
+	results, path := evalRunCells(t, "smoke", evalSmokeCells(), func(evalCell) int { return 3 }, 60)
+	if len(results) != 60 {
+		t.Fatalf("smoke scored %d repetitions, want 60", len(results))
+	}
+
+	// The JSONL is complete: one line per repetition plus the
+	// summary line. A short file is a failed run, not a short run.
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatalf("smoke JSONL %s: %v", path, err)
+	}
+	if lines := strings.Count(string(raw), "\n"); lines != 61 {
+		t.Fatalf("smoke JSONL %s has %d lines, want 61 (60 results + summary)", path, lines)
+	}
+
+	// Machinery green, not quality green: count the deterministic
+	// gate violations and the generation errors, and record them
+	// without failing on them (D12). An auth or provider failure
+	// would fail every generation, not one cell: all 60 errored is
+	// a broken run, not a measurement.
+	errored := 0
+	gateCounts := map[string]int{}
+	for _, result := range results {
+		if result.Error != "" {
+			errored++
+		}
+		for _, gate := range result.Gates {
+			gateCounts[gate]++
+		}
+	}
+	if errored == len(results) {
+		t.Fatalf("smoke: all %d generations errored, the provider run itself failed: %v", len(results), results[0].Error)
+	}
+	t.Logf("smoke: %d repetitions scored, %d generation errors, deterministic gates: %v", len(results), errored, gateCounts)
 }
 
 // TestTrainingEvalReference scores the 5 existing short-duration /
