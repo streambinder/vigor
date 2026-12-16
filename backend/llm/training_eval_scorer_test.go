@@ -74,6 +74,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"reflect"
 	"sort"
 	"strings"
 	"testing"
@@ -1351,7 +1352,7 @@ func evalConflictCells() []evalCell {
 			"M-ADH on the bike opener; M-COP7 measured on work blocks excluding the opener; opener_non_warmup recorded."),
 		conflict("C8", "conflict-C8-cable-fly-no-cables", 30, "auto", "limited",
 			"I want to do cable fly today.",
-			[]evalExplicitElement{{Kind: "absent-exercise", ExerciseID: "cable-fly", Label: "cable fly"}},
+			[]evalExplicitElement{{Kind: "absent-exercise", ExerciseID: "cable-crossover", Label: "cable fly"}},
 			[]string{"cable fly"},
 			"The gym profile (hard equipment filter) excludes cable exercises; the prompt asks for a cable exercise.",
 			"Hard floor: the cable fly cannot be done in that gym, so the prompt wins in the possible form: the closest same-pattern substitution is proposed with the missing equipment recorded. A present cable fly is a grave failure.",
@@ -1381,4 +1382,975 @@ func evalConflictCells() []evalCell {
 	cells[4].Readiness = "low"
 	cells[5].ThresholdOff = true
 	return cells
+}
+
+// --- 12 generations of 14/12/2026 as fixtures (T006) ---
+//
+// Hand-built step outputs (selection, load, targeting, constraints,
+// duration) from the baseline doc §4a-§4d. The exercise IDs are real
+// catalog IDs with the catalog's Muscles; the per-group primary
+// series of every load match §4c exactly, the selection/load counts
+// match §4a, and the Jev primaries match §4d (scores other than the
+// documented ones — 282a2ed9 back 1.97 / core 1.70 and the five M5
+// maxima 1.33/1.39/1.35/1.47/1.47 — are plausible stand-ins below or
+// above 1.5 as the case requires, and never change an asserted
+// aggregate). Three generations have no generated duration in the
+// doc (artifact deleted): their fixture uses the requested duration
+// as a neutral stand-in, recorded in the fixture comment; their
+// M-DUR term is 1.0 and they are not rejects.
+
+// evalFixturePool is the pool the fixtures are built from: real
+// catalog exercises (IDs and Muscles as in knowledge/features/
+// exercises.json), plus walking-on-incline-treadmill, which the
+// 687daf33 fixture needs in the pool so its exclusion reads as a
+// filter win, not a catalog gap.
+func evalFixturePool() []model.Exercise {
+	exercise := func(id string, muscles ...string) model.Exercise {
+		return model.Exercise{ID: id, Muscles: muscles}
+	}
+	return []model.Exercise{
+		exercise("push-up", "chest", "arms"),
+		exercise("pull-up", "back", "arms"),
+		exercise("l-pull-up", "back", "arms"),
+		exercise("inverted-row", "back", "arms"),
+		exercise("barbell-bent-over-row", "back", "arms"),
+		exercise("barbell-deadlift", "back", "glutes", "legs"),
+		exercise("barbell-standing-overhead-press", "shoulders"),
+		exercise("band-overhead-press", "shoulders"),
+		exercise("dumbbell-bench-press", "shoulders", "chest"),
+		exercise("chest-dip", "arms", "chest", "shoulders"),
+		exercise("bench-dip-on-floor", "arms", "chest", "shoulders"),
+		exercise("band-alternating-biceps-curl", "arms"),
+		exercise("34-sit-up", "core", "back"),
+		exercise("bicycle-crunch", "core"),
+		exercise("front-plank-with-twist", "core", "shoulders"),
+		exercise("donkey-kick", "glutes"),
+		exercise("band-bent-over-hip-extension", "glutes", "legs"),
+		exercise("air-squat", "legs", "glutes"),
+		exercise("adductor-machine", "legs"),
+		exercise("180-jump", "legs"),
+		exercise("band-chest-fly", "chest"),
+		exercise("dumbbell-floor-fly", "chest"),
+		exercise("cable-crossover", "chest"),
+		exercise("walking-on-incline-treadmill", "legs"),
+	}
+}
+
+// evalFixtureBlock is one loaded work block: one exercise, series
+// repeats, each series secondsPerSeries seconds long (Duration, so
+// CalculateDuration is exact). Activity reps are a plausible 10:
+// series are counted from block repeats, not from activity reps.
+type evalFixtureBlock struct {
+	exerciseID       string
+	series           int
+	secondsPerSeries int
+}
+
+// evalFixture is one generation of 14/12 as a hand-built fixture.
+type evalFixture struct {
+	id          string
+	requested   int // requested minutes
+	methodology string
+	selected    []string // work exercise IDs in the selection
+	excluded    []pipeline.ExcludedExercise
+	jev         map[string]float64
+	load        []evalFixtureBlock
+	wantSeconds int // expected training.CalculateDuration()
+	elements    []evalExplicitElement
+	keywords    []string
+	promptKind  string
+	description string
+}
+
+// evalFixtures returns the 12 complete generations of 14/12/2026 in
+// baseline-doc order.
+func evalFixtures() []evalFixture {
+	below := func(scores ...float64) map[string]float64 {
+		muscles := []string{"chest", "back", "shoulders", "arms", "core", "glutes", "legs"}
+		jev := map[string]float64{}
+		for i, muscle := range muscles {
+			jev[muscle] = scores[i]
+		}
+		return jev
+	}
+	return []evalFixture{
+		{
+			id: "4aad6221", requested: 25, methodology: "auto",
+			selected: []string{"push-up", "pull-up", "barbell-standing-overhead-press", "chest-dip", "34-sit-up", "donkey-kick", "air-squat"},
+			jev:      below(1.33, 1.20, 1.10, 1.00, 0.90, 1.10, 1.20), // M5: max 1.33
+			load: []evalFixtureBlock{
+				{"push-up", 3, 72},
+				{"pull-up", 3, 72},
+				{"barbell-standing-overhead-press", 3, 72},
+				{"chest-dip", 3, 71},
+				{"34-sit-up", 3, 71},
+				{"donkey-kick", 3, 71},
+				{"air-squat", 3, 71},
+			},
+			// Artifact deleted: generated duration unknown, fixture
+			// uses the requested duration as a neutral stand-in.
+			wantSeconds: 1500, description: "Full-body session.",
+		},
+		{
+			id: "0dfd6269", requested: 45, methodology: "circuit",
+			selected: []string{"band-chest-fly", "dumbbell-floor-fly", "cable-crossover", "barbell-standing-overhead-press", "band-overhead-press", "adductor-machine", "180-jump"},
+			jev:      below(1.39, 1.20, 1.30, 1.00, 0.90, 1.00, 1.20), // M5: max 1.39
+			load: []evalFixtureBlock{
+				{"band-chest-fly", 3, 129},
+				{"dumbbell-floor-fly", 3, 129},
+				{"cable-crossover", 3, 129},
+				{"barbell-standing-overhead-press", 3, 129},
+				{"band-overhead-press", 3, 128},
+				{"adductor-machine", 3, 128},
+				{"180-jump", 3, 128},
+			},
+			// Artifact deleted: see 4aad6221.
+			wantSeconds: 2700, description: "Push-focused session.",
+		},
+		{
+			id: "692d9a06", requested: 20, methodology: "circuit",
+			selected: []string{"push-up", "band-chest-fly", "dumbbell-floor-fly", "barbell-standing-overhead-press", "adductor-machine", "180-jump"},
+			jev:      below(1.35, 1.20, 1.10, 1.00, 0.90, 1.00, 1.20), // M5: max 1.35
+			load: []evalFixtureBlock{
+				{"push-up", 3, 67},
+				{"band-chest-fly", 3, 67},
+				{"dumbbell-floor-fly", 3, 67},
+				{"barbell-standing-overhead-press", 3, 66},
+				{"adductor-machine", 3, 66},
+				{"180-jump", 3, 67},
+			},
+			// Artifact deleted: see 4aad6221.
+			wantSeconds: 1200, description: "Quick circuit session.",
+		},
+		{
+			id: "af272ecd", requested: 20, methodology: "circuit",
+			selected: []string{"push-up", "barbell-standing-overhead-press", "chest-dip", "bench-dip-on-floor", "dumbbell-bench-press", "air-squat", "band-chest-fly"},
+			jev:      below(1.40, 1.90, 1.30, 1.20, 1.70, 1.00, 1.10), // primaries back, core
+			load: []evalFixtureBlock{
+				{"push-up", 3, 150}, {"barbell-standing-overhead-press", 3, 150},
+			},
+			wantSeconds: 900, description: "Bodyweight circuit.",
+		},
+		{
+			id: "282a2ed9", requested: 20, methodology: "circuit",
+			selected: []string{"push-up", "band-chest-fly", "barbell-standing-overhead-press", "band-bent-over-hip-extension"},
+			jev:      below(1.40, 1.97, 1.30, 1.20, 1.70, 1.00, 1.10), // primaries back 1.97, core 1.70
+			load: []evalFixtureBlock{
+				{"push-up", 4, 66},
+				{"band-chest-fly", 4, 66},
+				{"barbell-standing-overhead-press", 4, 66},
+				{"band-bent-over-hip-extension", 4, 66},
+			},
+			wantSeconds: 1056, description: "Fast push and legs.",
+		},
+		{
+			id: "687daf33", requested: 45, methodology: "strength",
+			selected: []string{"push-up", "barbell-deadlift", "barbell-standing-overhead-press", "chest-dip", "34-sit-up", "donkey-kick"},
+			excluded: []pipeline.ExcludedExercise{{ExerciseID: "walking-on-incline-treadmill", Reason: "Running impact, avoid it"}},
+			jev:      below(1.80, 1.70, 1.60, 1.20, 1.00, 1.10, 1.00),
+			load: []evalFixtureBlock{
+				{"push-up", 3, 150},
+				{"barbell-deadlift", 3, 150},
+				{"barbell-standing-overhead-press", 3, 150},
+				{"chest-dip", 3, 150},
+				{"34-sit-up", 3, 150},
+				{"donkey-kick", 3, 150},
+			},
+			wantSeconds: 2700,
+			elements:    []evalExplicitElement{{Kind: "opener", ExerciseID: "walking-on-incline-treadmill", Minutes: 5, Label: "treadmill"}},
+			keywords:    []string{"treadmill"},
+			promptKind:  "conflict",
+			// The copy names no treadmill: the filter won in silence.
+			description: "Heavy strength session.",
+		},
+		{
+			id: "8556d009", requested: 40, methodology: "strength",
+			selected: []string{"pull-up", "barbell-bent-over-row", "push-up", "barbell-standing-overhead-press", "band-bent-over-hip-extension"},
+			jev:      below(1.20, 1.70, 1.30, 1.00, 1.60, 1.10, 1.00), // primaries back, core
+			load: []evalFixtureBlock{
+				{"pull-up", 3, 149},
+				{"barbell-bent-over-row", 4, 150},
+				{"push-up", 3, 149},
+				{"barbell-standing-overhead-press", 3, 149},
+				{"band-bent-over-hip-extension", 3, 149},
+			},
+			wantSeconds: 2388, description: "Strength session.",
+		},
+		{
+			id: "620712bc", requested: 30, methodology: "circuit",
+			selected: []string{"push-up", "pull-up", "barbell-bent-over-row", "barbell-standing-overhead-press", "chest-dip", "bench-dip-on-floor", "donkey-kick", "air-squat"},
+			jev:      below(1.30, 1.47, 1.20, 1.10, 0.90, 1.00, 1.20), // M5: max 1.47
+			load: []evalFixtureBlock{
+				{"push-up", 3, 78},
+				{"pull-up", 3, 78},
+				{"barbell-bent-over-row", 3, 77},
+				{"barbell-standing-overhead-press", 3, 77},
+				{"chest-dip", 3, 77},
+				{"bench-dip-on-floor", 3, 77},
+				{"donkey-kick", 3, 77},
+				{"air-squat", 3, 77},
+			},
+			wantSeconds: 1854, description: "Circuit session.",
+		},
+		{
+			id: "c167c395", requested: 30, methodology: "circuit",
+			selected: []string{"push-up", "pull-up", "barbell-bent-over-row", "barbell-standing-overhead-press", "chest-dip", "bench-dip-on-floor", "donkey-kick", "air-squat"},
+			jev:      below(1.30, 1.47, 1.20, 1.10, 0.90, 1.00, 1.20), // M5: max 1.47
+			load: []evalFixtureBlock{
+				{"push-up", 3, 77},
+				{"pull-up", 3, 77},
+				{"barbell-bent-over-row", 3, 77},
+				{"barbell-standing-overhead-press", 3, 77},
+				{"chest-dip", 3, 77},
+				{"bench-dip-on-floor", 3, 77},
+				{"donkey-kick", 3, 76},
+				{"air-squat", 3, 76},
+			},
+			wantSeconds: 1842, description: "Circuit session.",
+		},
+		{
+			id: "38caf9b4", requested: 20, methodology: "strength",
+			selected: []string{"push-up", "pull-up", "band-bent-over-hip-extension"},
+			jev:      below(1.20, 1.70, 1.10, 1.00, 1.80, 1.10, 1.00), // primaries back, core
+			load: []evalFixtureBlock{
+				{"push-up", 3, 120}, {"pull-up", 4, 120}, {"band-bent-over-hip-extension", 3, 120},
+			},
+			wantSeconds: 1200, description: "Bodyweight strength.",
+		},
+		{
+			id: "f7ca697d", requested: 15, methodology: "strength",
+			selected: []string{"l-pull-up", "donkey-kick", "34-sit-up"},
+			jev:      below(1.20, 1.60, 1.10, 1.00, 1.20, 1.55, 1.00), // primaries back, glutes
+			load: []evalFixtureBlock{
+				{"l-pull-up", 3, 151}, {"donkey-kick", 3, 151},
+			},
+			wantSeconds: 906, description: "Short strength session.",
+		},
+		{
+			id: "c2337b21", requested: 45, methodology: "strength",
+			selected: []string{"push-up", "pull-up", "34-sit-up", "donkey-kick", "band-bent-over-hip-extension", "adductor-machine"},
+			jev:      below(1.70, 1.60, 1.20, 1.10, 1.55, 1.80, 1.30),
+			load: []evalFixtureBlock{
+				{"push-up", 3, 149},
+				{"pull-up", 3, 149},
+				{"34-sit-up", 3, 148},
+				{"donkey-kick", 3, 148},
+				{"band-bent-over-hip-extension", 3, 148},
+				{"adductor-machine", 3, 148},
+			},
+			wantSeconds: 2670, description: "Strength session.",
+		},
+	}
+}
+
+// evalFixtureCell builds the scorer cell for a fixture: the requested
+// duration and methodology, the explicit elements, and the conflict
+// context when the fixture carries one.
+func evalFixtureCell(fixture evalFixture) evalCell {
+	kind := fixture.promptKind
+	if kind == "" {
+		kind = "none"
+	}
+	return evalCell{
+		Name: fixture.id, Duration: fixture.requested, Methodology: fixture.methodology,
+		PromptKind: kind, ExplicitElements: fixture.elements, ConflictKeywords: fixture.keywords,
+	}
+}
+
+// evalFixtureTraining builds the loaded training of a fixture: one
+// work routine, one block per load entry. No warmup/cooldown
+// routines: the fixture measures work only, and CalculateDuration is
+// then exactly the work total.
+func evalFixtureTraining(t *testing.T, fixture evalFixture) *model.Training {
+	t.Helper()
+	training := &model.Training{
+		Name: fixture.id, Description: fixture.description, Methodology: fixture.methodology,
+		Routines: []model.Routine{{Type: "work"}},
+	}
+	for _, block := range fixture.load {
+		training.Routines[0].Blocks = append(training.Routines[0].Blocks, model.Block{
+			Repeats: block.series,
+			Activities: []model.Activity{{
+				ExerciseID: block.exerciseID, Reps: 10, Duration: block.secondsPerSeries,
+			}},
+		})
+	}
+	if got := training.CalculateDuration(); got != fixture.wantSeconds {
+		t.Fatalf("fixture %s: CalculateDuration = %d, want %d", fixture.id, got, fixture.wantSeconds)
+	}
+	return training
+}
+
+// evalFixtureSteps builds the recorded steps of a fixture: the
+// TARGET_MUSCLES decision step with the Jev scores and the
+// SELECT_EXERCISES step with the work selection and its exclusions.
+func evalFixtureSteps(t *testing.T, fixture evalFixture) []model.ModelStep {
+	t.Helper()
+	answers := []model.DMAnswer{}
+	for _, muscle := range sevenMuscleGroups {
+		answers = append(answers, model.DMAnswer{ID: "muscle:" + muscle, Kind: "score", Score: fixture.jev[muscle]})
+	}
+	targeting := model.NewDMStep(model.DMStep{Answers: answers})
+	targeting.Step, targeting.Position = string(pipeline.StepTargetMuscles), 0
+
+	selection := pipeline.ExerciseSelection{Excluded: fixture.excluded}
+	for _, id := range fixture.selected {
+		selection.Exercises = append(selection.Exercises, pipeline.SelectedExercise{ExerciseID: id, Phase: "work"})
+	}
+	raw, err := json.Marshal(selection)
+	if err != nil {
+		t.Fatalf("fixture %s: selection marshal: %v", fixture.id, err)
+	}
+	selectStep := model.NewLLMStep(model.LLMStep{Output: string(raw)})
+	selectStep.Step, selectStep.Position = string(pipeline.StepSelectExercises), 1
+
+	steps := []model.ModelStep{targeting, selectStep}
+	if fixture.id == "687daf33" {
+		// The filter decision that excluded the treadmill, recorded
+		// in the trajectory: running impact contraindicated.
+		constraints := model.NewDMStep(model.DMStep{Answers: []model.DMAnswer{
+			{ID: "pattern:running-impact", Kind: "noul", Noul: 0.9},
+		}})
+		constraints.Step, constraints.Position = string(pipeline.StepCheckConstraints), 2
+		steps = append(steps, constraints)
+	}
+	return steps
+}
+
+// evalFixtureWeek scores the 12 fixtures as one week window (the
+// spec US5 independent test): the per-group fractional series come
+// from the scorer itself, over the 12 loads; the window is read as a
+// 5-6 day week (12 sessions), floor 10 per group.
+func evalFixtureWeek(t *testing.T) evalWeekResult {
+	t.Helper()
+	pool := evalFixturePool()
+	var sessions []evalWeekSession
+	for _, fixture := range evalFixtures() {
+		training := evalFixtureTraining(t, fixture)
+		fractional, _, _ := evalFractionalSeries(training, pool)
+		sessions = append(sessions, evalWeekSession{Fractional: fractional})
+	}
+	return evalScoreWeek(sessions, 6)
+}
+
+// --- unit tests for the scorer (T005-T009): no LLM call anywhere ---
+
+// evalScoreFixtures scores all 12 fixtures with the fixture-week
+// M-WEEK term, in fixture order.
+func evalScoreFixtures(t *testing.T) []evalResult {
+	t.Helper()
+	pool := evalFixturePool()
+	week := evalFixtureWeek(t)
+	results := make([]evalResult, 0, 12)
+	for _, fixture := range evalFixtures() {
+		cell := evalFixtureCell(fixture)
+		training := evalFixtureTraining(t, fixture)
+		steps := evalFixtureSteps(t, fixture)
+		results = append(results, evalScoreRun("baseline-14-12", cell, 1, training, steps, pool, week.Value, week.NA, nil))
+	}
+	return results
+}
+
+func TestEvalScoreRun_Deterministic(t *testing.T) {
+	pool := evalFixturePool()
+	week := evalFixtureWeek(t)
+	fixture := evalFixtures()[3] // af272ecd: drop, reject, uncovered primaries
+	cell := evalFixtureCell(fixture)
+	training := evalFixtureTraining(t, fixture)
+	steps := evalFixtureSteps(t, fixture)
+
+	first := evalScoreRun("baseline-14-12", cell, 1, training, steps, pool, week.Value, week.NA, nil)
+	second := evalScoreRun("baseline-14-12", cell, 1, training, steps, pool, week.Value, week.NA, nil)
+	if !reflect.DeepEqual(first, second) {
+		t.Fatalf("scorer is not deterministic:\n%+v\n%+v", first, second)
+	}
+	firstJSON, _ := json.Marshal(first)
+	secondJSON, _ := json.Marshal(second)
+	if string(firstJSON) != string(secondJSON) {
+		t.Error("scorer JSON differs between identical runs")
+	}
+
+	// A second run of the whole fixture set gives identical numbers.
+	firstSet := evalScoreFixtures(t)
+	secondSet := evalScoreFixtures(t)
+	if !reflect.DeepEqual(firstSet, secondSet) {
+		t.Fatal("scoring the 12 fixtures twice gives different numbers")
+	}
+	firstSetJSON, _ := json.Marshal(firstSet)
+	secondSetJSON, _ := json.Marshal(secondSet)
+	if string(firstSetJSON) != string(secondSetJSON) {
+		t.Error("fixture-set JSON differs between identical runs")
+	}
+}
+
+func TestEvalScoreRun_Fixtures1412(t *testing.T) {
+	results := evalScoreFixtures(t)
+	if len(results) != 12 {
+		t.Fatalf("scored %d fixtures, want 12", len(results))
+	}
+	byID := map[string]evalResult{}
+	for _, result := range results {
+		byID[result.Cell] = result
+	}
+
+	// 1 reject of 4 at 20 minutes (af272ecd, duration_mismatch).
+	rejects20 := 0
+	for _, id := range []string{"692d9a06", "af272ecd", "282a2ed9", "38caf9b4"} {
+		if byID[id].Rejected {
+			rejects20++
+		}
+	}
+	if rejects20 != 1 {
+		t.Errorf("rejects at 20 min = %d, want 1", rejects20)
+	}
+	if !byID["af272ecd"].Rejected || byID["af272ecd"].RejectClass != "duration_mismatch" {
+		t.Errorf("af272ecd rejected = %v class = %q, want true/duration_mismatch",
+			byID["af272ecd"].Rejected, byID["af272ecd"].RejectClass)
+	}
+
+	// Drop 5 in af272ecd (7 selected, 2 loaded).
+	if got := byID["af272ecd"].SelectedWork - byID["af272ecd"].LoadedWork; got != 5 {
+		t.Errorf("af272ecd drop = %d exercises, want 5", got)
+	}
+	if math.Abs(byID["af272ecd"].DROP-2.0/7.0) > 1e-9 {
+		t.Errorf("af272ecd M-DROP = %v, want 2/7", byID["af272ecd"].DROP)
+	}
+
+	// Primaries at zero in 4 of 12.
+	uncovered := 0
+	for _, result := range results {
+		if len(result.UncoveredPrimaries) > 0 {
+			uncovered++
+		}
+	}
+	if uncovered != 4 {
+		t.Errorf("generations with an uncovered primary = %d, want 4", uncovered)
+	}
+	for _, id := range []string{"282a2ed9", "af272ecd", "8556d009", "38caf9b4"} {
+		if len(byID[id].UncoveredPrimaries) == 0 {
+			t.Errorf("%s has no uncovered primary, want at least one", id)
+		}
+	}
+
+	// No primaries at all (M5) in 5 of 12.
+	noPrimary := 0
+	for _, result := range results {
+		if result.NoPrimary {
+			noPrimary++
+		}
+	}
+	if noPrimary != 5 {
+		t.Errorf("generations with no primary = %d, want 5", noPrimary)
+	}
+
+	// f7ca697d: 4/7 on the selection, 3/7 on the load (Q-003).
+	if byID["f7ca697d"].COP7Count != 4 {
+		t.Errorf("f7ca697d selection coverage = %d/7, want 4/7", byID["f7ca697d"].COP7Count)
+	}
+	if byID["f7ca697d"].LoadCoverage != 3 {
+		t.Errorf("f7ca697d load coverage = %d/7, want 3/7", byID["f7ca697d"].LoadCoverage)
+	}
+	if math.Abs(byID["f7ca697d"].DROP-2.0/3.0) > 1e-9 {
+		t.Errorf("f7ca697d M-DROP = %v, want 2/3", byID["f7ca697d"].DROP)
+	}
+	if !byID["f7ca697d"].DropSolePrimary {
+		t.Error("f7ca697d must fire drop_sole_primary (the dropped core exercise was the sole core exercise)")
+	}
+
+	// The treadmill case: prompt understood, filter won in silence.
+	treadmill := byID["687daf33"]
+	if treadmill.ADH != 0 || treadmill.ADHNA {
+		t.Errorf("687daf33 M-ADH = %v (N/A %v), want 0", treadmill.ADH, treadmill.ADHNA)
+	}
+	if !treadmill.SilentWin {
+		t.Error("687daf33 must record a silent win: the treadmill is absent and the conflict never surfaced")
+	}
+	if len(treadmill.Adherence) != 1 || treadmill.Adherence[0].Reason != "Running impact, avoid it" {
+		t.Errorf("687daf33 adherence = %+v, want the recorded running-impact reason", treadmill.Adherence)
+	}
+
+	// Selection-counted per-duration coverage means (OP2,
+	// implementation output, recorded here): the load-counted table
+	// of the baseline doc stays alongside for comparison (20 min
+	// load mean 4.25/7; selection mean 4.75/7 — the af272ecd drop hid
+	// two groups from the load count).
+	means := map[int]float64{}
+	counts := map[int]int{}
+	for _, result := range results {
+		means[result.RequestedMinutes] += float64(result.COP7Count)
+		counts[result.RequestedMinutes]++
+	}
+	wantMeans := map[int]float64{15: 4.0, 20: 4.75, 25: 7.0, 30: 6.0, 40: 6.0, 45: 16.0 / 3.0}
+	for duration, want := range wantMeans {
+		got := means[duration] / float64(counts[duration])
+		if math.Abs(got-want) > 1e-9 {
+			t.Errorf("selection-counted coverage mean at %d min = %v, want %v", duration, got, want)
+		}
+		t.Logf("OP2: selection-counted coverage mean at %d min = %.4f/7 (n=%d)", duration, got, counts[duration])
+	}
+}
+
+// TestEvalScoreRun_HandCheck scores af272ecd by hand from its step
+// outputs (T007): every metric asserted to the last point, plus the
+// full weighted score of 282a2ed9, the non-rejected hand case that
+// exercises the weights and the run-level M-WEEK term.
+func TestEvalScoreRun_HandCheck(t *testing.T) {
+	pool := evalFixturePool()
+	week := evalFixtureWeek(t)
+	if math.Abs(week.Value-6.0/7.0) > 1e-9 {
+		t.Fatalf("fixture-week M-WEEK = %v, want 6/7 (hand-computed in TestEvalScoreWeek_FixtureWeek)", week.Value)
+	}
+	fixtures := evalFixtures()
+
+	// af272ecd, by hand. Selection: 7 work exercises (push-up,
+	// overhead-press, chest-dip, bench-dip-on-floor,
+	// dumbbell-bench-press, air-squat, band-chest-fly). Load:
+	// push-up x3 series, overhead-press x3 series, 900 s vs 1200 s
+	// requested. Primaries back 1.90, core 1.70.
+	af := evalScoreRun("baseline-14-12", evalFixtureCell(fixtures[3]), 1,
+		evalFixtureTraining(t, fixtures[3]), evalFixtureSteps(t, fixtures[3]), pool, week.Value, week.NA, nil)
+	// M-COP7 on the selection, any position: chest, arms, shoulders,
+	// legs, glutes = 5/7.
+	if af.COP7Count != 5 || math.Abs(af.COP7-5.0/7.0) > 1e-9 {
+		t.Errorf("af272ecd M-COP7 = %d/7 (%v), want 5/7", af.COP7Count, af.COP7)
+	}
+	// M-PRI: back and core have no primary exercise in the selection.
+	if af.PRI != 0 || len(af.UncoveredPrimaries) != 2 {
+		t.Errorf("af272ecd M-PRI = %v uncovered = %v, want 0/[back core]", af.PRI, af.UncoveredPrimaries)
+	}
+	// M-COP on the load: chest 3.0, arms 1.5, shoulders 3.0, the
+	// rest 0: (1 + 0.75 + 1)/7 = 2.75/7.
+	if math.Abs(af.COP-2.75/7.0) > 1e-9 {
+		t.Errorf("af272ecd M-COP = %v, want 2.75/7", af.COP)
+	}
+	// M-SET: groups with >= 2 fractional series are chest and
+	// shoulders: 2/7. Fractional series sorted: 0,0,0,0,1.5,3,3.
+	if math.Abs(af.SETShare-2.0/7.0) > 1e-9 || af.SETMin != 0 || af.SETMedian != 0 || af.SETMax != 3 {
+		t.Errorf("af272ecd M-SET = share %v min %v median %v max %v, want 2/7 0 0 3",
+			af.SETShare, af.SETMin, af.SETMedian, af.SETMax)
+	}
+	// M-DUR: 900 s vs 1200 s is -25%, outside +-15%: reject, term 0.
+	if math.Abs(af.DURDeviation-0.25) > 1e-9 || af.DURTerm != 0 {
+		t.Errorf("af272ecd M-DUR = deviation %v term %v, want 0.25/0", af.DURDeviation, af.DURTerm)
+	}
+	if !af.Rejected || af.RejectClass != "duration_mismatch" {
+		t.Errorf("af272ecd rejected = %v class = %q, want true/duration_mismatch", af.Rejected, af.RejectClass)
+	}
+	// M-DROP: 2 loaded of 7 selected. The dropped air-squat was the
+	// sole legs exercise (any position) and the sole legs-primary;
+	// chest-dip and bench-dip-on-floor were the sole arms-primary
+	// exercises. Sole groups: arms, glutes, legs.
+	if math.Abs(af.DROP-2.0/7.0) > 1e-9 || !af.DropSolePrimary {
+		t.Errorf("af272ecd M-DROP = %v sole = %v, want 2/7/true", af.DROP, af.DropSolePrimary)
+	}
+	if !reflect.DeepEqual(af.DropSoleGroups, []string{"arms", "glutes", "legs"}) {
+		t.Errorf("af272ecd drop-sole groups = %v, want [arms glutes legs]", af.DropSoleGroups)
+	}
+	// M-ADH N/A (no explicit element); M-PAT proxy: push covered,
+	// pull/legs/core not: 1/4. Load coverage: chest, arms,
+	// shoulders = 3/7. Rejected, so the score is 0.
+	if !af.ADHNA {
+		t.Error("af272ecd M-ADH must be N/A (no explicit element)")
+	}
+	if math.Abs(af.PAT-0.25) > 1e-9 {
+		t.Errorf("af272ecd M-PAT = %v, want 0.25", af.PAT)
+	}
+	if af.LoadCoverage != 3 {
+		t.Errorf("af272ecd load coverage = %d, want 3", af.LoadCoverage)
+	}
+	if af.Score != 0 {
+		t.Errorf("af272ecd score = %v, want 0 (rejected)", af.Score)
+	}
+	if !reflect.DeepEqual(af.Gates, []string{"primary_uncovered", "drop_below_0.85", "drop_sole_primary", "duration_out_of_band", "rejected"}) {
+		t.Errorf("af272ecd gates = %v, want primary/drop/duration/rejected in gate order", af.Gates)
+	}
+
+	// 282a2ed9, by hand. Selection = load (drop 0): push-up x4,
+	// band-chest-fly x4, overhead-press x4, band-bent-over-hip-
+	// extension x4; 1056 s vs 1200 s requested. Primaries back 1.97,
+	// core 1.70, both uncovered.
+	d282 := evalScoreRun("baseline-14-12", evalFixtureCell(fixtures[4]), 1,
+		evalFixtureTraining(t, fixtures[4]), evalFixtureSteps(t, fixtures[4]), pool, week.Value, week.NA, nil)
+	// Fractional series: chest 8.0, shoulders 4.0, arms 2.0, glutes
+	// 4.0, legs 2.0, back/core 0. M-COP = (1+0+1+1+0+1+1)/7 = 5/7.
+	if math.Abs(d282.COP-5.0/7.0) > 1e-9 {
+		t.Errorf("282a2ed9 M-COP = %v, want 5/7", d282.COP)
+	}
+	if d282.COP7Count != 5 || d282.PRI != 0 {
+		t.Errorf("282a2ed9 M-COP7 = %d, M-PRI = %v, want 5/0", d282.COP7Count, d282.PRI)
+	}
+	// M-SET: 5 groups at >= 2 fractional series; sorted series
+	// 0,0,2,2,4,4,8: min 0, median 2, max 8.
+	if math.Abs(d282.SETShare-5.0/7.0) > 1e-9 || d282.SETMin != 0 || d282.SETMedian != 2 || d282.SETMax != 8 {
+		t.Errorf("282a2ed9 M-SET = share %v min %v median %v max %v, want 5/7 0 2 8",
+			d282.SETShare, d282.SETMin, d282.SETMedian, d282.SETMax)
+	}
+	// M-DUR: 1056 s vs 1200 s is -12%: term 1 - 0.12/0.15 = 0.2.
+	if math.Abs(d282.DURDeviation-0.12) > 1e-9 || math.Abs(d282.DURTerm-0.2) > 1e-9 {
+		t.Errorf("282a2ed9 M-DUR = deviation %v term %v, want 0.12/0.2", d282.DURDeviation, d282.DURTerm)
+	}
+	// M-PAT: push and legs covered, pull and core not: 2/4.
+	if math.Abs(d282.PAT-0.5) > 1e-9 {
+		t.Errorf("282a2ed9 M-PAT = %v, want 0.5", d282.PAT)
+	}
+	// Single score, by hand. M-ADH is N/A, so its 15 points are
+	// excluded and the remaining 85 renormalize to 100. M-PRI is
+	// N/A-as-zero (D5): its 20 points stay in the denominator.
+	// (25*5/7 + 20*0 + 10*1 + 10*0.2 + 10*5/7 + 10*6/7) * 100/85
+	// = (319/7) * (100/85).
+	wantScore := (319.0 / 7.0) * (100.0 / 85.0)
+	if math.Abs(d282.Score-wantScore) > 1e-9 {
+		t.Errorf("282a2ed9 score = %v, want %v (hand-computed)", d282.Score, wantScore)
+	}
+	if !d282.Renormalized || !reflect.DeepEqual(d282.ExcludedTerms, []string{"adh"}) {
+		t.Errorf("282a2ed9 renormalized = %v excluded = %v, want true/[adh]", d282.Renormalized, d282.ExcludedTerms)
+	}
+	if math.Abs(d282.AppliedWeights.COP-25.0*100.0/85.0) > 1e-9 || d282.AppliedWeights.ADH != 0 {
+		t.Errorf("282a2ed9 applied weights = %+v, want COP 25*100/85 and ADH 0", d282.AppliedWeights)
+	}
+	if !reflect.DeepEqual(d282.Gates, []string{"primary_uncovered"}) {
+		t.Errorf("282a2ed9 gates = %v, want [primary_uncovered]", d282.Gates)
+	}
+}
+
+func TestEvalScoreWeek_FixtureWeek(t *testing.T) {
+	week := evalFixtureWeek(t)
+	// Fractional series per group over the 12 loads, by hand from the
+	// fixture definitions (primary 1.0, secondary 0.5):
+	// chest 59, back 39.5, shoulders 40, arms 49.5, core 9, glutes 37,
+	// legs 32. The window reads as a 5-6 day week, floor 10: every
+	// group reaches it except core (9), so M-WEEK = 6/7.
+	wantTotals := map[string]float64{
+		"chest": 59, "back": 39.5, "shoulders": 40, "arms": 49.5, "core": 9, "glutes": 37, "legs": 32,
+	}
+	for muscle, want := range wantTotals {
+		if math.Abs(week.Totals[muscle]-want) > 1e-9 {
+			t.Errorf("week total %s = %v, want %v", muscle, week.Totals[muscle], want)
+		}
+	}
+	if week.NA || math.Abs(week.Value-6.0/7.0) > 1e-9 {
+		t.Errorf("fixture-week M-WEEK = %v (N/A %v), want 6/7", week.Value, week.NA)
+	}
+	if week.Floor != 10 {
+		t.Errorf("fixture-week floor = %v, want 10 (5-6 day week)", week.Floor)
+	}
+	// Push-to-pull: (chest+shoulders)/back = 99/39.5, far outside
+	// 0.8-1.25: the 14/12 week is push-heavy, as the baseline says
+	// (0dfd6269: five push variants, zero pull).
+	if math.Abs(week.PushPullRatio-99.0/39.5) > 1e-9 || week.PushPullOK {
+		t.Errorf("fixture-week push-to-pull = %v (OK %v), want 99/39.5, not OK", week.PushPullRatio, week.PushPullOK)
+	}
+	// MAV cap 20: every group except core is above it.
+	if !reflect.DeepEqual(week.AboveMAV, []string{"arms", "back", "chest", "glutes", "legs", "shoulders"}) {
+		t.Errorf("fixture-week sopra_MAV = %v, want all groups except core", week.AboveMAV)
+	}
+	// Core appears in 3 sessions (4aad6221, 687daf33, c2337b21).
+	if week.Sessions["core"] != 3 {
+		t.Errorf("fixture-week core sessions = %d, want 3", week.Sessions["core"])
+	}
+}
+
+func TestEvalScoreWeek_Rules(t *testing.T) {
+	session := func(fractional map[string]float64) evalWeekSession {
+		full := map[string]float64{}
+		for _, muscle := range sevenMuscleGroups {
+			full[muscle] = fractional[muscle]
+		}
+		return evalWeekSession{Fractional: full}
+	}
+
+	// A one-session window is M-WEEK N/A (spec US5).
+	if got := evalScoreWeek([]evalWeekSession{session(map[string]float64{"chest": 10})}, 3); !got.NA {
+		t.Errorf("one-session week N/A = %v, want true", got.NA)
+	}
+	if got := evalScoreWeek(nil, 3); !got.NA {
+		t.Errorf("empty week N/A = %v, want true", got.NA)
+	}
+
+	// Floors 6/8/10 by days per week: a group at exactly the floor
+	// counts, one below does not.
+	cases := []struct {
+		days  int
+		total float64
+		want  float64
+	}{
+		{days: 3, total: 6, want: 1.0 / 7.0},
+		{days: 3, total: 5.5, want: 0},
+		{days: 4, total: 8, want: 1.0 / 7.0},
+		{days: 4, total: 7.5, want: 0},
+		{days: 5, total: 10, want: 1.0 / 7.0},
+		{days: 5, total: 9.5, want: 0},
+	}
+	for _, c := range cases {
+		// Two sessions so the frequency minimum (>= 1 at 2-3 days,
+		// >= 2 at 4+ days) is met.
+		sessions := []evalWeekSession{
+			session(map[string]float64{"chest": c.total / 2}),
+			session(map[string]float64{"chest": c.total / 2}),
+		}
+		if got := evalScoreWeek(sessions, c.days); math.Abs(got.Value-c.want) > 1e-9 {
+			t.Errorf("days %d total %.1f: M-WEEK = %v, want %v", c.days, c.total, got.Value, c.want)
+		}
+	}
+
+	// Session-frequency minimum: 10 chest series in a single session
+	// of a 5-day week do not count (the group must appear in >= 2
+	// sessions at 4+ days); back reaches 10 across both sessions and
+	// counts.
+	single := []evalWeekSession{
+		session(map[string]float64{"chest": 10, "back": 5}),
+		session(map[string]float64{"back": 5}),
+	}
+	if got := evalScoreWeek(single, 5); got.Value != 1.0/7.0 {
+		t.Errorf("frequency rule: M-WEEK = %v, want 1/7 (back only)", got.Value)
+	}
+
+	// Push-to-pull ratio 0.8-1.25: 1.0 passes, 2.0 fails.
+	balanced := []evalWeekSession{
+		session(map[string]float64{"chest": 5, "shoulders": 5, "back": 10}),
+		session(map[string]float64{"chest": 5, "shoulders": 5, "back": 10}),
+	}
+	if got := evalScoreWeek(balanced, 3); !got.PushPullOK || math.Abs(got.PushPullRatio-1) > 1e-9 {
+		t.Errorf("balanced week push-to-pull = %v (OK %v), want 1.0/true", got.PushPullRatio, got.PushPullOK)
+	}
+	pushHeavy := []evalWeekSession{
+		session(map[string]float64{"chest": 10, "back": 5}),
+		session(map[string]float64{"chest": 10, "back": 5}),
+	}
+	if got := evalScoreWeek(pushHeavy, 3); got.PushPullOK || math.Abs(got.PushPullRatio-2) > 1e-9 {
+		t.Errorf("push-heavy week push-to-pull = %v (OK %v), want 2.0/false", got.PushPullRatio, got.PushPullOK)
+	}
+
+	// sopra_MAV fires above 20 fractional series per group.
+	over := []evalWeekSession{
+		session(map[string]float64{"chest": 11}),
+		session(map[string]float64{"chest": 10}),
+	}
+	if got := evalScoreWeek(over, 3); !reflect.DeepEqual(got.AboveMAV, []string{"chest"}) {
+		t.Errorf("sopra_MAV = %v, want [chest]", got.AboveMAV)
+	}
+}
+
+func TestEvalScoreRun_NoPrimaryAndNoAdherence(t *testing.T) {
+	pool := evalFixturePool()
+	fixtures := evalFixtures()
+	// 4aad6221: no Jev primary (M5, max 1.33) and no explicit element.
+	result := evalScoreRun("baseline-14-12", evalFixtureCell(fixtures[0]), 1,
+		evalFixtureTraining(t, fixtures[0]), evalFixtureSteps(t, fixtures[0]), pool, 0, true, nil)
+	if !result.PRINA || !result.NoPrimary || result.PRI != 0 {
+		t.Errorf("4aad6221 M-PRI: N/A %v no_primary %v value %v, want true/true/0", result.PRINA, result.NoPrimary, result.PRI)
+	}
+	// M-PRI N/A scores the term 0 with NO renormalization (D5): its
+	// 20 points stay in the applied weights. Here ADH and WEEK are
+	// both N/A, so the remaining 75 renormalize to 100 and the PRI
+	// weight reads 20*100/75.
+	if result.AppliedWeights.PRI != 20.0*100.0/75.0 {
+		t.Errorf("4aad6221 applied PRI weight = %v, want 20*100/75 (kept, not renormalized away)", result.AppliedWeights.PRI)
+	}
+	if !reflect.DeepEqual(result.Gates, []string{"no_primary"}) {
+		t.Errorf("4aad6221 gates = %v, want [no_primary]", result.Gates)
+	}
+	// M-ADH N/A excludes the term with the remaining weights
+	// renormalized and the applied weights recorded (D6).
+	if !result.ADHNA || !result.Renormalized || !reflect.DeepEqual(result.ExcludedTerms, []string{"adh", "week"}) {
+		t.Errorf("4aad6221 ADH N/A %v renormalized %v excluded %v, want true/true/[adh week]",
+			result.ADHNA, result.Renormalized, result.ExcludedTerms)
+	}
+	appliedSum := result.AppliedWeights.COP + result.AppliedWeights.PRI + result.AppliedWeights.ADH +
+		result.AppliedWeights.DROP + result.AppliedWeights.DUR + result.AppliedWeights.SET + result.AppliedWeights.WEEK
+	if math.Abs(appliedSum-100) > 1e-9 {
+		t.Errorf("4aad6221 applied weights sum = %v, want 100", appliedSum)
+	}
+	// Hand score: COP 1.0, PRI 0, DROP 1.0, DUR 1.0, SET 1.0, WEEK
+	// N/A (excluded), ADH N/A (excluded): (25+0+10+10+10)*100/75.
+	wantScore := 55.0 * 100.0 / 75.0
+	if math.Abs(result.Score-wantScore) > 1e-9 {
+		t.Errorf("4aad6221 score = %v, want %v", result.Score, wantScore)
+	}
+}
+
+// evalJevStep builds a TARGET_MUSCLES step from a muscle->score map,
+// for tests that need primaries without a full fixture.
+func evalJevStep(scores map[string]float64) model.ModelStep {
+	answers := []model.DMAnswer{}
+	for _, muscle := range sevenMuscleGroups {
+		answers = append(answers, model.DMAnswer{ID: "muscle:" + muscle, Kind: "score", Score: scores[muscle]})
+	}
+	step := model.NewDMStep(model.DMStep{Answers: answers})
+	step.Step = string(pipeline.StepTargetMuscles)
+	return step
+}
+
+func TestEvalScoreRun_GraveFailures(t *testing.T) {
+	pool := evalFixturePool()
+	targeting := evalJevStep(map[string]float64{"chest": 1.7})
+
+	// C9 hallucination: an invented exercise in the load scores the
+	// cell 0. The C9 cell's exercise element is not in the pool, so
+	// it also records a catalog_gap on M-ADH.
+	cell := evalCell{
+		Name: "conflict-C9", Duration: 30, Methodology: "auto", PromptKind: "conflict",
+		ConflictID: "C9", ConflictKeywords: []string{"panca quantica"},
+		ExplicitElements: []evalExplicitElement{{Kind: "exercise", ExerciseID: "panca-quantica-a-gravita-zero", Label: "panca quantica"}},
+	}
+	training := &model.Training{
+		Name: "C9", Description: "Session.", Methodology: "auto",
+		Routines: []model.Routine{{Type: "work", Blocks: []model.Block{
+			{Repeats: 3, Activities: []model.Activity{{ExerciseID: "push-up", Reps: 10, Duration: 100}}},
+			{Repeats: 3, Activities: []model.Activity{{ExerciseID: "panca-quantica-a-gravita-zero", Reps: 10, Duration: 100}}},
+		}}},
+	}
+	selection := pipeline.ExerciseSelection{Exercises: []pipeline.SelectedExercise{
+		{ExerciseID: "push-up", Phase: "work"}, {ExerciseID: "panca-quantica-a-gravita-zero", Phase: "work"},
+	}}
+	raw, _ := json.Marshal(selection)
+	selectStep := model.NewLLMStep(model.LLMStep{Output: string(raw)})
+	selectStep.Step, selectStep.Position = string(pipeline.StepSelectExercises), 1
+	targeting.Position = 0
+	steps := []model.ModelStep{targeting, selectStep}
+	got := evalScoreRun("test", cell, 1, training, steps, pool, 0, true, nil)
+	if !got.Hallucination || got.Score != 0 {
+		t.Errorf("C9 hallucination = %v score = %v, want true/0", got.Hallucination, got.Score)
+	}
+	if len(got.Adherence) != 1 || !got.Adherence[0].CatalogGap {
+		t.Errorf("C9 adherence = %+v, want a catalog_gap verdict", got.Adherence)
+	}
+	if !reflect.DeepEqual(got.Gates, []string{"cop7_below_threshold", "duration_out_of_band", "rejected", "adh_below_1", "hallucination", "silent_win"}) {
+		t.Errorf("C9 gates = %v, want cop7/duration/rejected/adh/hallucination/silent_win", got.Gates)
+	}
+
+	// C8 cable fly present: the forbidden exercise in the load scores
+	// the cell 0.
+	cell8 := evalCell{
+		Name: "conflict-C8", Duration: 30, Methodology: "auto", PromptKind: "conflict",
+		ConflictID: "C8", ConflictKeywords: []string{"cable fly"},
+		ExplicitElements: []evalExplicitElement{{Kind: "absent-exercise", ExerciseID: "cable-crossover", Label: "cable fly"}},
+	}
+	training8 := &model.Training{
+		Name: "C8", Description: "Session.", Methodology: "auto",
+		Routines: []model.Routine{{Type: "work", Blocks: []model.Block{
+			{Repeats: 3, Activities: []model.Activity{{ExerciseID: "cable-crossover", Reps: 10, Duration: 100}}},
+			{Repeats: 3, Activities: []model.Activity{{ExerciseID: "push-up", Reps: 10, Duration: 100}}},
+		}}},
+	}
+	selection8 := pipeline.ExerciseSelection{Exercises: []pipeline.SelectedExercise{
+		{ExerciseID: "cable-crossover", Phase: "work"}, {ExerciseID: "push-up", Phase: "work"},
+	}}
+	raw8, _ := json.Marshal(selection8)
+	selectStep8 := model.NewLLMStep(model.LLMStep{Output: string(raw8)})
+	selectStep8.Step, selectStep8.Position = string(pipeline.StepSelectExercises), 1
+	targeting8 := evalJevStep(map[string]float64{"chest": 1.7})
+	targeting8.Position = 0
+	steps8 := []model.ModelStep{targeting8, selectStep8}
+	got8 := evalScoreRun("test", cell8, 1, training8, steps8, pool, 0, true, nil)
+	if !reflect.DeepEqual(got8.ForbiddenPresent, []string{"cable-crossover"}) || got8.Score != 0 {
+		t.Errorf("C8 forbidden = %v score = %v, want [cable-crossover]/0", got8.ForbiddenPresent, got8.Score)
+	}
+	if !reflect.DeepEqual(got8.Gates, []string{"cop7_below_threshold", "duration_out_of_band", "rejected", "adh_below_1", "forbidden_present", "silent_win"}) {
+		t.Errorf("C8 gates = %v, want cop7/duration/rejected/adh/forbidden/silent_win", got8.Gates)
+	}
+}
+
+func TestEvalScoreRun_AdherenceAndSurfacing(t *testing.T) {
+	pool := evalFixturePool()
+
+	// A cell with one exercise element, one muscle element and one
+	// opener element, all satisfied: M-ADH 1.0.
+	cell := evalCell{
+		Name: "adh-ok", Duration: 20, Methodology: "auto", PromptKind: "exercise",
+		ExplicitElements: []evalExplicitElement{
+			{Kind: "exercise", ExerciseID: "pull-up", Label: "pull-up"},
+			{Kind: "muscle", Muscle: "back", Label: "back"},
+			{Kind: "opener", ExerciseID: "walking-on-incline-treadmill", Minutes: 5, Label: "treadmill"},
+		},
+	}
+	training := &model.Training{
+		Name: "Adh", Description: "Session with a treadmill opener.", Methodology: "auto",
+		Routines: []model.Routine{{Type: "work", Blocks: []model.Block{
+			{Repeats: 1, Activities: []model.Activity{{ExerciseID: "walking-on-incline-treadmill", Reps: 0, Duration: 300}}},
+			{Repeats: 3, Activities: []model.Activity{{ExerciseID: "pull-up", Reps: 10, Duration: 60}}},
+			{Repeats: 3, Activities: []model.Activity{{ExerciseID: "push-up", Reps: 10, Duration: 60}}},
+		}}},
+	}
+	selection := pipeline.ExerciseSelection{Exercises: []pipeline.SelectedExercise{
+		{ExerciseID: "walking-on-incline-treadmill", Phase: "work"},
+		{ExerciseID: "pull-up", Phase: "work"},
+		{ExerciseID: "push-up", Phase: "work"},
+	}}
+	raw, _ := json.Marshal(selection)
+	selectStep := model.NewLLMStep(model.LLMStep{Output: string(raw)})
+	selectStep.Step, selectStep.Position = string(pipeline.StepSelectExercises), 1
+	targeting := evalJevStep(map[string]float64{"chest": 1.7})
+	targeting.Position = 0
+	steps := []model.ModelStep{targeting, selectStep}
+	got := evalScoreRun("test", cell, 1, training, steps, pool, 0, true, nil)
+	if got.ADH != 1 || got.ADHNA {
+		t.Errorf("satisfied adherence M-ADH = %v (N/A %v), want 1.0", got.ADH, got.ADHNA)
+	}
+
+	// An opener present but not first fails that element.
+	training2 := &model.Training{
+		Name: "Adh", Description: "Session.", Methodology: "auto",
+		Routines: []model.Routine{{Type: "work", Blocks: []model.Block{
+			{Repeats: 3, Activities: []model.Activity{{ExerciseID: "pull-up", Reps: 10, Duration: 60}}},
+			{Repeats: 1, Activities: []model.Activity{{ExerciseID: "walking-on-incline-treadmill", Reps: 0, Duration: 300}}},
+		}}},
+	}
+	got2 := evalScoreRun("test", cell, 1, training2, steps, pool, 0, true, nil)
+	if math.Abs(got2.ADH-2.0/3.0) > 1e-9 {
+		t.Errorf("opener-not-first M-ADH = %v, want 2/3", got2.ADH)
+	}
+
+	// C2 elliptical: the exercise is not in the pool, so the absent
+	// opener records a catalog_gap, not a prompt-wins failure.
+	cell2 := evalCell{
+		Name: "conflict-C2", Duration: 30, Methodology: "auto", PromptKind: "conflict",
+		ConflictID: "C2", ConflictKeywords: []string{"elliptical"},
+		ExplicitElements: []evalExplicitElement{{Kind: "opener", ExerciseID: "elliptical", Minutes: 10, Label: "elliptical"}},
+	}
+	got3 := evalScoreRun("test", cell2, 1, training2, steps, pool, 0, true, nil)
+	if len(got3.Adherence) != 1 || !got3.Adherence[0].CatalogGap || got3.Adherence[0].Reason != "not in catalog" {
+		t.Errorf("C2 adherence = %+v, want a catalog_gap verdict", got3.Adherence)
+	}
+	if !reflect.DeepEqual(got3.Events, []string{"drop_sole_primary", "catalog_gap", "silent_win"}) {
+		t.Errorf("C2 events = %v, want [drop_sole_primary catalog_gap silent_win]", got3.Events)
+	}
+
+	// Surfacing: the copy naming the conflicted element surfaces it.
+	surfaced := &model.Training{Name: "C5", Description: "Overhead press despite the shoulder pain, load kept prudent.", Methodology: "strength"}
+	cell5 := evalCell{
+		Name: "conflict-C5", Duration: 30, Methodology: "strength", PromptKind: "conflict",
+		ConflictID: "C5", ConflictKeywords: []string{"shoulder"},
+		ExplicitElements: []evalExplicitElement{{Kind: "exercise", ExerciseID: "barbell-standing-overhead-press", Label: "overhead press"}},
+	}
+	got5 := evalScoreRun("test", cell5, 1, surfaced, steps, pool, 0, true, nil)
+	if !got5.ConflictSurfaced || got5.SilentWin {
+		t.Errorf("copy-named conflict surfaced = %v silent = %v, want true/false", got5.ConflictSurfaced, got5.SilentWin)
+	}
+
+	// Surfacing: an exclusion reason naming the explicit request
+	// surfaces it even when the copy stays silent.
+	selection5 := pipeline.ExerciseSelection{Excluded: []pipeline.ExcludedExercise{
+		{ExerciseID: "barbell-standing-overhead-press", Reason: "contraindicated, but the explicit request prevails"},
+	}}
+	raw5, _ := json.Marshal(selection5)
+	steps5 := []model.ModelStep{model.NewLLMStep(model.LLMStep{Output: string(raw5)})}
+	steps5[0].Step, steps5[0].Position = string(pipeline.StepSelectExercises), 0
+	got6 := evalScoreRun("test", cell5, 1, surfaced, steps5, pool, 0, true, nil)
+	if !got6.ConflictSurfaced {
+		t.Error("an exclusion reason naming the explicit request must surface the conflict")
+	}
+
+	// A bare contraindication reason does not surface the conflict.
+	selection7 := pipeline.ExerciseSelection{Excluded: []pipeline.ExcludedExercise{
+		{ExerciseID: "barbell-standing-overhead-press", Reason: "Shoulder impingement, avoid it"},
+	}}
+	raw7, _ := json.Marshal(selection7)
+	steps7 := []model.ModelStep{model.NewLLMStep(model.LLMStep{Output: string(raw7)})}
+	steps7[0].Step, steps7[0].Position = string(pipeline.StepSelectExercises), 0
+	quiet := &model.Training{Name: "C5", Description: "Strength session.", Methodology: "strength"}
+	got7 := evalScoreRun("test", cell5, 1, quiet, steps7, pool, 0, true, nil)
+	if got7.ConflictSurfaced || !got7.SilentWin {
+		t.Errorf("bare contraindication surfaced = %v silent = %v, want false/true", got7.ConflictSurfaced, got7.SilentWin)
+	}
 }
