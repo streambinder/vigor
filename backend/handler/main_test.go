@@ -236,10 +236,14 @@ func handlerStubResponse(system, all string) string {
 		return `{"warmup":["hip-stretch"],"work":["squat"],"cooldown":["cat-cow"]}`
 	case strings.Contains(system, "strength & conditioning programmer"):
 		if strings.Contains(all, "STUBFAIL:load-short") {
+			// a stub-sized session that cannot scale to the requested
+			// duration: ~24s of work, and the widened SetDuration
+			// (repeats and sub-repeat volume, applied twice: DAG then
+			// service) still cannot lift it into the 30 min band.
 			return `{"routines":[` +
-				`{"type":"warmup","blocks":[{"repeats":1,"activities":[{"exercise_id":"hip-stretch","duration":60}]}]},` +
-				`{"type":"work","blocks":[{"repeats":3,"rest":60,"activities":[{"exercise_id":"squat","reps":4,"rest":30}]}]},` +
-				`{"type":"cooldown","blocks":[{"repeats":1,"activities":[{"exercise_id":"cat-cow","duration":60}]}]}]}`
+				`{"type":"warmup","blocks":[{"repeats":1,"activities":[{"exercise_id":"hip-stretch","duration":10}]}]},` +
+				`{"type":"work","blocks":[{"repeats":1,"activities":[{"exercise_id":"squat","reps":1}]}]},` +
+				`{"type":"cooldown","blocks":[{"repeats":1,"activities":[{"exercise_id":"cat-cow","duration":10}]}]}]}`
 		}
 		return `{"routines":[` +
 			`{"type":"warmup","blocks":[{"repeats":1,"activities":[{"exercise_id":"hip-stretch","duration":300}]}]},` +
