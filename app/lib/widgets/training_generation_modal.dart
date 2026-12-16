@@ -1529,8 +1529,8 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
         ? (isSingleValue ? '${rec[0]} min' : '${rec[0]}-${rec[1]} min')
         : '';
 
-    final maxDuration = _sessionMode == _SessionMode.flow ? 60.0 : 180.0;
-    final divisions = _sessionMode == _SessionMode.flow ? 10 : 34;
+    final maxDuration = _sessionMode == _SessionMode.flow ? 30.0 : 180.0;
+    final divisions = _sessionMode == _SessionMode.flow ? 4 : 34;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1796,8 +1796,8 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
                         onSelected: (mode) => setState(() {
                           _sessionMode = mode;
                           if (_sessionMode == _SessionMode.flow) {
-                            if (_duration > 60) {
-                              _duration = 60;
+                            if (_duration > 30) {
+                              _duration = 30;
                             }
                             // flow generation is out of scope for the
                             // default prompt: strip the stored block so
