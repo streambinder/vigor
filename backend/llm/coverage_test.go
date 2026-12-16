@@ -67,8 +67,8 @@ func TestProviderPools(t *testing.T) {
 		t.Error("empty pools must fail validation")
 	}
 	reasoningProviders = []LLM{staticLLM("x")}
-	if err := ValidateProviders(); err == nil {
-		t.Error("a missing structuring pool must fail validation")
+	if err := ValidateProviders(); err != nil {
+		t.Errorf("a reasoning pool with no structuring pool must validate: %v", err)
 	}
 	structuringProviders = []LLM{staticLLM("y")}
 	if err := ValidateProviders(); err != nil {
