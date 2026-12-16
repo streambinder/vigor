@@ -203,61 +203,98 @@ func TestOpenAIQueryFailures(t *testing.T) {
 }
 
 func TestGenFlow(t *testing.T) {
-	structuring := staticLLM(`{"name":"Morning Flow","description":"gentle","fact_indices":[0],"poses":[{"exercise_id":"cat-cow","duration":30,"rest":10}]}`)
-	installProviders(t,
-		staticLLM("reasoning about the flow"),
-		structuring,
-	)
-	req := FlowGenerationRequest{
-		Profile:        model.Profile{Gender: "female"},
-		Muscles:        []string{"core"},
-		Exercises:      []model.Exercise{{ID: "cat-cow", Name: "Cat Cow"}},
-		Duration:       20,
-		CorrectionHint: "too few poses",
+	ids := flowTestPoseIDs()
+	script := &flowScript{
+		selectOut:  flowSelectJSON(ids...),
+		programOut: flowProgramJSON(flowProgramPoses(ids...)...),
+		copyOut:    flowCopyJSON,
 	}
-	session, steps, err := GenFlow(req)
-	if err != nil || session == nil || session.Name != "Morning Flow" {
-		t.Fatalf("GenFlow = %v, %v", session, err)
-	}
-	if len(steps) != 2 {
-		t.Errorf("steps = %d", len(steps))
+	installFlowScript(t, script)
+
+	session, steps, err := GenFlowDAG(context.Background(), flowTestRequest(), nil)
+	if err != nil || session == nil || session.Name != "Morning Spine Release" {
+		t.Fatalf("GenFlowDAG = %v, %v", session, err)
 	}
 	var poses []model.FlowPose
-	if err := json.Unmarshal(session.Poses, &poses); err != nil || len(poses) != 1 {
+	if err := json.Unmarshal(session.Poses, &poses); err != nil || len(poses) != len(ids) {
 		t.Errorf("poses = %v, %v", poses, err)
+	}
+
+	// one step row per executed DAG node, compact positions, no
+	// REASONING/STRUCTURE 2-step shape
+	wantSteps := []string{"ANALYZE_RECOVERY", "REVIEW_HISTORY", "CHECK_CONSTRAINTS", "TARGET_MUSCLES", "SELECT_POSES", "PROGRAM_FLOW", "WRITE_COPY"}
+	if len(steps) != len(wantSteps) {
+		t.Fatalf("steps = %d, want %d: %v", len(steps), len(wantSteps), steps)
+	}
+	for i, want := range wantSteps {
+		if steps[i].Step != want {
+			t.Errorf("steps[%d] = %q, want %q", i, steps[i].Step, want)
+		}
+		if steps[i].Position != i {
+			t.Errorf("steps[%d].Position = %d, want %d", i, steps[i].Position, i)
+		}
 	}
 }
 
 func TestGenFlowFailures(t *testing.T) {
-	boom := &fakeLLM{model: "m", handler: func(model.LLMPrompt) (string, error) {
-		return "", errors.New("provider down")
-	}}
-	empty := staticLLM("   ")
-	good := staticLLM("reasoning")
-	goodStructuring := staticLLM(`{"name":"x","poses":[]}`)
+	base := func() *flowScript {
+		ids := flowTestPoseIDs()
+		return &flowScript{
+			selectOut:  flowSelectJSON(ids...),
+			programOut: flowProgramJSON(flowProgramPoses(ids...)...),
+			copyOut:    flowCopyJSON,
+		}
+	}
 
-	t.Run("reasoning error", func(t *testing.T) {
-		installProviders(t, boom, goodStructuring)
-		if _, _, err := GenFlow(FlowGenerationRequest{}); err == nil {
-			t.Error("reasoning error must fail GenFlow")
+	cases := []struct {
+		name    string
+		fail    string
+		badJSON string
+		want    string
+	}{
+		{"select provider error", "select", "", "select poses node"},
+		{"select bad json", "", "select", "select poses node"},
+		{"program provider error", "program", "", "program flow node"},
+		{"program bad json", "", "program", "program flow node"},
+		{"copy provider error", "copy", "", "copy node"},
+		{"copy bad json", "", "copy", "copy node"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			script := base()
+			script.failNode, script.badJSONNode = tc.fail, tc.badJSON
+			installFlowScript(t, script)
+			_, _, err := GenFlowDAG(context.Background(), flowTestRequest(), nil)
+			if err == nil {
+				t.Fatal("GenFlowDAG must fail")
+			}
+			if !strings.Contains(err.Error(), tc.want) {
+				t.Errorf("error = %q, want it to name %q", err.Error(), tc.want)
+			}
+		})
+	}
+
+	t.Run("emit failure does not re-run Jev nodes", func(t *testing.T) {
+		// one GenFlowDAG pass runs each Jev node once; a failure at
+		// the emit node must fail fast instead of re-running them, so
+		// the decision-model call count matches the happy path exactly.
+		countCalls := func(failProgram bool) int {
+			script := base()
+			if failProgram {
+				script.failNode = "program"
+			}
+			dmClient := &fakeDecisionClient{}
+			installProviders(t, script, nil)
+			installFakeDecisionClient(t, dmClient)
+			_, _, _ = GenFlowDAG(context.Background(), flowTestRequest(), nil)
+			return len(dmClient.calls)
 		}
-	})
-	t.Run("reasoning empty", func(t *testing.T) {
-		installProviders(t, empty, goodStructuring)
-		if _, _, err := GenFlow(FlowGenerationRequest{}); err == nil {
-			t.Error("empty reasoning must fail GenFlow")
+		happy, failed := countCalls(false), countCalls(true)
+		if happy == 0 {
+			t.Fatal("happy path made no decision-model calls")
 		}
-	})
-	t.Run("structuring error", func(t *testing.T) {
-		installProviders(t, good, boom)
-		if _, _, err := GenFlow(FlowGenerationRequest{}); err == nil {
-			t.Error("structuring error must fail GenFlow")
-		}
-	})
-	t.Run("structuring bad json", func(t *testing.T) {
-		installProviders(t, good, staticLLM("not json at all"))
-		if _, _, err := GenFlow(FlowGenerationRequest{}); err == nil {
-			t.Error("invalid structuring JSON must fail GenFlow")
+		if failed != happy {
+			t.Errorf("emit failure ran %d Jev calls, want %d (one pass)", failed, happy)
 		}
 	})
 }
