@@ -100,6 +100,20 @@ func TestGenerateFlowSuccessCoverage(t *testing.T) {
 	if err := db.Exec(`UPDATE trainings SET muscles = '{quads,glutes}' WHERE id = ?`, trainingID.String()).Error; err != nil {
 		t.Fatal(err)
 	}
+	// feedback and an HR session for that training exercise the
+	// history load the flow DAG receives (REVIEW_HISTORY input)
+	if err := db.Exec(`INSERT INTO training_feedbacks (id, training_id, user_id) VALUES (?, ?, ?)`,
+		uuid.NewString(), trainingID.String(), userID.String()).Error; err != nil {
+		t.Fatal(err)
+	}
+	now := time.Now().UTC()
+	if err := db.Exec(`INSERT INTO health_exercise_sessions
+		(id, user_id, training_id, source_app, exercise_type, started_at, ended_at, avg_hr, max_hr, hc_record_id)
+		VALUES (?, ?, ?, 'watch', 'strength', ?, ?, 120, 150, 'rec-1')`,
+		uuid.NewString(), userID.String(), trainingID.String(),
+		now.Add(-2*time.Hour), now.Add(-1*time.Hour)).Error; err != nil {
+		t.Fatal(err)
+	}
 
 	session, err := GenerateFlow(context.Background(), userID, 20, nil, "gentle mobility", []byte("req"))
 	if err != nil {

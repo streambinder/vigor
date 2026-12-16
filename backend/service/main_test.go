@@ -327,5 +327,5 @@ func stubFlowProgram(n, seconds, rest int) string {
 		}
 		poses = append(poses, fmt.Sprintf(`{"exercise_id":"%s","duration":%d,"rest":%d}`, id, seconds, r))
 	}
-	return `{"name":"Stub Flow","poses":[` + strings.Join(poses, ",") + `],"fact_indices":[]}`
+	return `{"name":"Stub Flow","poses":[` + strings.Join(poses, ",") + `],"fact_indices":[0]}`
 }

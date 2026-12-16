@@ -16,11 +16,38 @@ import (
 func TestGenerateTrainingDeriveErrors(t *testing.T) {
 	for _, failOn := range []string{
 		`from "methodologies"`, `from "goals"`, `from "muscles"`,
-		`from "exercises"`,
+		`from "exercises"`, `from "equipment"`, `from "exercise_types"`,
+		`from "exercise_flags"`,
 	} {
 		db := setupCoverageDB(t)
 		useFakeKnowledgeFailing(t, failOn)
 		userID := seedCoverageUser(t, db, "derive@example.com", `{"goals":["build-strength"]}`)
+		// a prompted generation reaches derivation only for a fully
+		// calibrated user, so seed the fake muscle catalog
+		for _, muscle := range []string{"quads", "glutes", "back"} {
+			for i := 0; i < CalibrationThreshold; i++ {
+				insertProficiency(t, db, userID, uuid.New(), muscle, 10, time.Now())
+			}
+		}
+		if _, err := GenerateTraining(context.Background(), userID, 30, nil, "", "a gentle strength session",
+			nil, false, "", nil, nil, "", nil, []byte("req"), time.UTC, nil); err == nil {
+			t.Fatalf("failOn %s: GenerateTraining must fail", failOn)
+		}
+	}
+}
+
+// The pool retrieval stage of GenerateTraining returns one error per
+// knowledge catalog it cannot read, before any LLM work happens.
+// This keeps the unprompted path of the derive-errors test: a
+// calibrated, prompted request fails earlier, inside derivation.
+func TestGenerateTrainingPoolRetrievalErrors(t *testing.T) {
+	for _, failOn := range []string{
+		`from "methodologies"`, `from "goals"`, `from "muscles"`,
+		`from "exercises"`,
+	} {
+		db := setupCoverageDB(t)
+		useFakeKnowledgeFailing(t, failOn)
+		userID := seedCoverageUser(t, db, "pool@example.com", `{"goals":["build-strength"]}`)
 		if _, err := GenerateTraining(context.Background(), userID, 30, nil, "", "",
 			nil, false, "", nil, nil, "", nil, []byte("req"), time.UTC, nil); err == nil {
 			t.Fatalf("failOn %s: GenerateTraining must fail", failOn)
@@ -29,7 +56,7 @@ func TestGenerateTrainingDeriveErrors(t *testing.T) {
 }
 
 // GenerateFlow surfaces knowledge failures and LLM failures: the
-// bad-JSON marker makes every structuring attempt fail, so the
+// bad-JSON marker makes every program-flow attempt fail, so the
 // retry loop runs to exhaustion and returns the error.
 func TestGenerateFlowFailureBranches(t *testing.T) {
 	db := setupCoverageDB(t)
@@ -48,6 +75,62 @@ func TestGenerateFlowFailureBranches(t *testing.T) {
 	userID = seedCoverageUser(t, db, "flowfail2@example.com", "")
 	if _, err := GenerateFlow(context.Background(), userID, 20, nil, "gentle", []byte("req")); err == nil {
 		t.Fatal("GenerateFlow must fail when the exercise pool cannot load")
+	}
+
+	// the cooldown catalog read fails before the warmup read: the
+	// muscle listing itself is down, so the pool cannot even start
+	db = setupCoverageDB(t)
+	useFakeKnowledgeFailing(t, `from "muscles"`)
+	userID = seedCoverageUser(t, db, "flowfail3@example.com", "")
+	if _, err := GenerateFlow(context.Background(), userID, 20, nil, "gentle", []byte("req")); err == nil {
+		t.Fatal("GenerateFlow must fail when the muscle catalog cannot load")
+	}
+
+	// the facts catalog read fails after the pool loaded
+	db = setupCoverageDB(t)
+	useFakeKnowledgeFailing(t, `fact_embeddings`)
+	userID = seedCoverageUser(t, db, "flowfail4@example.com", "")
+	if _, err := GenerateFlow(context.Background(), userID, 20, nil, "gentle", []byte("req")); err == nil {
+		t.Fatal("GenerateFlow must fail when the facts catalog cannot load")
+	}
+}
+
+// The flow history load is best effort: when the recent-training
+// query itself fails, generation still succeeds with no history.
+func TestGenerateFlowHistoryLoadFailure(t *testing.T) {
+	db := setupCoverageDB(t)
+	useFakeKnowledge(t)
+	userID := seedCoverageUser(t, db, "flowhist@example.com", "")
+	if err := db.Migrator().DropTable(&model.Training{}); err != nil {
+		t.Fatal(err)
+	}
+	session, err := GenerateFlow(context.Background(), userID, 20, nil, "gentle mobility", []byte("req"))
+	if err != nil {
+		t.Fatalf("GenerateFlow must tolerate history load failure: %v", err)
+	}
+	poses, err := session.GetPoses()
+	if err != nil || len(poses) != 16 {
+		t.Fatalf("poses = %v, %v", poses, err)
+	}
+}
+
+// The catalog getters surface a knowledge failure instead of an
+// empty list.
+func TestGetCatalogErrorBranches(t *testing.T) {
+	for _, tc := range []struct {
+		failOn string
+		call   func() error
+	}{
+		{`from "goals"`, func() error { _, err := GetGoals(); return err }},
+		{`from "methodologies"`, func() error { _, err := GetMethodologies(); return err }},
+		{`from "muscles"`, func() error { _, err := GetMuscles(); return err }},
+		{`from "equipment"`, func() error { _, err := GetEquipment(); return err }},
+		{`from "modifiers"`, func() error { _, err := GetEquipment(); return err }},
+	} {
+		useFakeKnowledgeFailing(t, tc.failOn)
+		if err := tc.call(); err == nil {
+			t.Fatalf("failOn %s: catalog getter must fail", tc.failOn)
+		}
 	}
 }
 
