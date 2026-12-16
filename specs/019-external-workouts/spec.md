@@ -4,7 +4,28 @@
 
 **Created**: 2026-12-16
 
-**Status**: Draft. Not ratified. This spec stays a draft until Davide ratifies it.
+**Status**: Ratified 2026-12-16, as proposed (Q-001–Q-015 with the
+proposals as written), with the denylist postilla below. Implementation
+may start.
+
+## Ratification (16/12/2026)
+
+Davide ratified the spec as proposed, with one postilla that changes
+the filter design and wins over anything in this spec that contradicts
+it:
+
+- **No allowlist/mapper of what counts as training. Only an exclusion
+  list**: the 19 types that do not count (including `OTHER`). Everything
+  else counts as training by default — including future enum values
+  that do not exist yet. When Davide or Tiro spot a new type that
+  should not count, it is added to the exclusion list.
+- The type table below stays valid as content (80 count, 19 do not),
+  but the implementation is a denylist, not a mapper: the default for
+  a type not in the list is "counts".
+- R4, the test plan, and Q-010 are rewritten below to match: an
+  unknown type counts by default, so it can be added to the exclusion
+  list if it turns out not to be training.
+  `OTHER` stays in the exclusion list, as proposed.
 
 **Input**: Davide's decision of 2026-12-16 on the investigation
 `~/workspace/vigor-research/allenamenti-esterni-google-health.md`
@@ -36,7 +57,9 @@ Decisions of Davide that bind this spec (16/12/2026):
   to week, history, readiness load, and the generation snapshot), and
   overlap-based deduplication.
 - Walking is excluded. Every Health session type was checked to decide
-  what else to exclude (see the full table below).
+  what else to exclude (see the full table below). The filter is a
+  denylist: only the listed types are excluded; everything else counts
+  by default, including future types (ratification postilla, 16/12/2026).
 - External sessions count as sessions (how many, when, how long), not
   as content. They carry no exercises, no muscles, no methodology.
 
@@ -127,11 +150,15 @@ that bind this spec:
   decision (see Q-004). Sessions already deleted stay deleted: no
   backfill is possible.
 - **R4 — One filter point in the backend.** A single function owns the
-  valid-type list (for example `IsCountedWorkoutType` in
-  `backend/service/health.go`). Week, history, readiness load, and the
-  generation snapshot all call it. No second copy of the list exists
-  in the app or in another backend package. An unknown type (not in
-  the enum, or a future enum value) is excluded by default and logged.
+  exclusion list (for example `IsExcludedWorkoutType` in
+  `backend/service/health.go`, returning true only for the 19 listed
+  types). Week, history, readiness load, and the generation snapshot
+  all call it (counted = not excluded). No second copy of the list
+  exists in the app or in another backend package. An unknown type
+  (not in the enum, or a future enum value) counts by default and is
+  logged for review, so it can be added to the exclusion list if it
+  turns out not to be training. This is the ratification postilla
+  (16/12/2026) and wins over the earlier allowlist wording.
 - **R5 — Overlap-based deduplication.** The Vigor-to-external link
   uses time overlap between the external session
   (`started_at`/`ended_at`) and the Vigor training completion, not
@@ -185,6 +212,9 @@ A type does not count when it is walking (Davide's decision), a rest
 or recovery marker, a non-physical activity, or a precision skill with
 marginal exertion. `Yes (?)` and `No (?)` mark the doubtful cases:
 the proposal is in the table, the decision is in the open questions.
+Ratification postilla (16/12/2026): the table is the content decision,
+but the implementation is a denylist of the 19 `No` types only —
+everything else, including future types, counts by default.
 
 | Type | Counted? | Why, in one line |
 |---|---|---|
@@ -323,7 +353,8 @@ linked to an evening Vigor strength training by closest duration:
 after the type-plausibility check (R5), the two must NOT link. An
 external session overlapping a Vigor training by a few minutes only
 must NOT link (tolerance is a plan decision, see below). An unknown
-type (not in the enum) is excluded and logged, never counted.
+type (not in the enum, or a future enum value) counts by default and
+is logged for review (ratification postilla), never silently dropped.
 
 **Regression.** The training integration suite (18 + 5 scenarios,
 23/23 green on `feat/flow-dag`) stays green: the change touches
@@ -337,7 +368,11 @@ and history; 0% of excluded types counted anywhere; 0 double counts
 in the dedup scenarios; 100% of unlinked sessions aged 11–28 days
 still stored.
 
-## Open questions (to ratify, not decided here)
+## Open questions — ratified 16/12/2026
+
+All questions below are ratified as proposed, except Q-010, which the
+denylist postilla resolves (see the Ratification section). The answers
+below are decisions, not proposals.
 
 - **Q-001 — Team sports: count or not?** Proposal: yes (they are
   intense, recorded as workouts). Types: `AMERICAN_FOOTBALL`,
@@ -375,9 +410,11 @@ still stored.
 - **Q-009 — Generic categories?** Proposal: `SNOW_SPORTS` and
   `WATER_SPORTS` yes (they group real sports). `FITNESS_GAMING` yes
   (deliberate exergaming).
-- **Q-010 — `OTHER` and future types?** Proposal: excluded by
-  default, logged. Alternative: counted when the session lasts at
-  least 20 minutes. A duration threshold needs a number from Davide.
+- **Q-010 — `OTHER` and future types?** RESOLVED by the ratification
+  postilla (16/12/2026): `OTHER` is in the exclusion list; future
+  types count by default and are logged for review. The earlier
+  proposal (excluded by default, or counted when lasting at least
+  20 minutes) is superseded.
 - **Q-011 — Does the list stay a complete register?** Today the list
   shows everything, walking included. With the filter, does the list
   show only valid types, or does it show everything and count only
