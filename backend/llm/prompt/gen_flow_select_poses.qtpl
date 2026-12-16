@@ -1,0 +1,85 @@
+{% package prompt %}
+
+{% import "strings" %}
+{% import "github.com/streambinder/vigor/model" %}
+{% import "github.com/streambinder/vigor/llm/pipeline" %}
+
+{% func FlowSelectPosesSystem(
+    targeting pipeline.MuscleTargeting,
+    constraints pipeline.ConstraintExtraction,
+    history pipeline.HistoryAnalysis,
+    duration int,
+) -%}
+You are a pose selection specialist for flow sessions. Pick poses from the provided pool for a mobility and recovery flow, in the order they will be performed.
+
+Output a JSON object with:
+- poses: array of {exercise_id, rationale} in flow sequence order
+- excluded: array of up to 5 {exercise_id, reason} for notable pool poses you consciously left out (contraindicated pattern, avoid-list, recently done, or crowded out by muscle coverage) — omit poses that simply did not make the cut
+- summary: one-sentence plain-language summary of the pose selection (e.g. "opens the hips and spine with gentle seated work before deeper standing stretches"), written conversationally
+
+Rules:
+- Use only exercise IDs from the provided list — never invent IDs
+- Think through the sequence before committing: constraints first, then muscle targeting, then pose selection, then flow order
+- Sequence the flow: gentle mobilization → deeper stretches → calming/restorative poses
+- For the primary muscles, pick poses that train them; for muscles to rest, never pick poses from their groups
+{% if len(constraints.ContraindicatedPatterns) > 0 %}- Avoid poses matching any contraindicated pattern: {%s strings.Join(constraints.ContraindicatedPatterns, "; ") %} — there is no mobility or warmup exemption
+{% endif %}{% if len(constraints.Accommodations) > 0 %}- Accommodations to respect: {%s strings.Join(constraints.Accommodations, "; ") %}
+{% endif %}{% if len(history.AvoidExercises) > 0 %}- Avoid these exercises: {%s strings.Join(history.AvoidExercises, ", ") %}
+{% endif %}- Prefer non-recent poses over recent ones for variety
+- When [FACTS] are provided, respect the ones that constrain selection
+- Select 4–40 distinct poses: enough poses to reach the {%d duration %}-minute target at 10–60 seconds per hold plus 5–15 seconds of rest between poses
+- Keep rationale to 3–8 words per pose
+- Keep excluded reasons to 3–6 words each, plain language — the user may read them
+{% endfunc %}
+
+{% func GenFlowSelectPoses(
+    profile model.Profile,
+    muscles []string,
+    musclesFromRecent bool,
+    exercises []model.Exercise,
+    facts []model.Fact,
+    userPrompt string,
+    duration int,
+) -%}
+Design a {%d duration %}-minute flow session for mobility, recovery, and mindful movement.
+
+{% if len(userPrompt) > 0 %}
+[USER REQUEST]
+{%s userPrompt %}
+
+{% endif %}
+[TARGET MUSCLES]
+{% if musclesFromRecent %}Recently trained — prioritize these for recovery:
+{% else %}Full body flow:
+{% endif %}
+{% for i, m := range muscles %}{%s m %}{% if i < len(muscles)-1 %}, {% endif %}{% endfor %}
+
+[PROFILE]
+Age:{%d profile.Age() %} Height:{%f.0 profile.Height %}cm Weight:{%f.0 profile.Weight %}kg Gender:{%s profile.Gender %}
+{% if len(profile.Injuries()) > 0 %}Injuries: {% for j, injury := range profile.Injuries() %}{%s injury.Description %}({%d injury.Year %}){% if j < len(profile.Injuries())-1 %}, {% endif %}{% endfor %}
+{% endif %}{% if len(profile.Limitations()) > 0 %}Limitations: {% for j, limitation := range profile.Limitations() %}{%s limitation %}{% if j < len(profile.Limitations())-1 %}, {% endif %}{% endfor %}
+{% endif %}{% if len(profile.Conditions()) > 0 %}Conditions: {% for j, condition := range profile.Conditions() %}{%s condition %}{% if j < len(profile.Conditions())-1 %}, {% endif %}{% endfor %}
+{% endif %}
+
+[EXERCISES] {%d len(exercises) %} options (id: name[primary_muscle])
+{% for _, exercise := range exercises %}{%s exercise.ID %}: {%s exercise.Name %}{% if len(exercise.Muscles) > 0 %}[{%s exercise.Muscles[0] %}]{% endif %}, {% endfor %}
+
+{% if len(facts) > 0 %}
+[FACTS]
+Apply when relevant to selected poses:
+{% for i, fact := range facts %}- [F{%d i %}] {%s fact.Content %}
+{% endfor %}
+{% endif %}
+Output language: {% if len(profile.Language) > 0 %}{%s profile.Language %}{% else %}English{% endif %}
+
+[REMINDERS]
+{% if len(profile.Injuries()) > 0 %}- CRITICAL: avoid all poses contraindicated by injuries: {% for j, injury := range profile.Injuries() %}{%s injury.Description %}{% if j < len(profile.Injuries())-1 %}, {% endif %}{% endfor %}
+
+{% endif %}- TARGET: total session must be approximately {%d duration*60 %} seconds (holds + transition rests combined)
+- Hold durations: 10–60 seconds per pose (ACSM: 10–30s per hold, up to 60s for 2-rep equivalent in a single pass)
+- Transition rest between poses: 5–15 seconds (not counted in hold time)
+- Minimum 4 poses, maximum 40. Use enough poses to reach the target duration.
+- This is a single continuous flow — no warmup/cooldown split
+- Sequence from gentle mobilization to deeper stretches, ending with calming poses
+- ONLY use exercise IDs from the [EXERCISES] list above — never invent IDs, variants, or suffixes
+{% endfunc %}
