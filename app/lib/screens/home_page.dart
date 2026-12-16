@@ -1763,6 +1763,10 @@ class _WeeklyTargetModal extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: List.generate(7, (i) {
         final isCompleted = week.completedDays.contains(i);
+        // days with a counted external session (cycle 019): always
+        // completed days too, marked with a dot so the user can tell a
+        // Vigor session from an external one.
+        final isExternal = week.externalDays.contains(i);
         final isToday = i == today;
 
         return Column(
@@ -1775,21 +1779,38 @@ class _WeeklyTargetModal extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 4),
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                color: isCompleted
-                    ? VigorColors.persimmon
-                    : VigorColors.surfaceElevated(context),
-                borderRadius: VigorRadius.radiusSm,
-                border: isToday && !isCompleted
-                    ? Border.all(color: VigorColors.persimmon, width: 2)
-                    : null,
-              ),
-              child: isCompleted
-                  ? const Icon(Icons.check, size: 18, color: Colors.white)
-                  : null,
+            Stack(
+              children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: isCompleted
+                        ? VigorColors.persimmon
+                        : VigorColors.surfaceElevated(context),
+                    borderRadius: VigorRadius.radiusSm,
+                    border: isToday && !isCompleted
+                        ? Border.all(color: VigorColors.persimmon, width: 2)
+                        : null,
+                  ),
+                  child: isCompleted
+                      ? const Icon(Icons.check, size: 18, color: Colors.white)
+                      : null,
+                ),
+                if (isExternal)
+                  Positioned(
+                    right: 2,
+                    bottom: 2,
+                    child: Container(
+                      width: 8,
+                      height: 8,
+                      decoration: const BoxDecoration(
+                        color: Colors.white,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+              ],
             ),
           ],
         );

@@ -19,6 +19,8 @@ class WeekProgress {
   final int avgDurationMins;
   @JsonKey(name: 'completed_days', defaultValue: [])
   final List<int> completedDays;
+  @JsonKey(name: 'external_days', defaultValue: [])
+  final List<int> externalDays;
 
   WeekProgress({
     required this.weekStart,
@@ -27,6 +29,7 @@ class WeekProgress {
     required this.methodologiesUsed,
     required this.avgDurationMins,
     required this.completedDays,
+    required this.externalDays,
   });
 
   factory WeekProgress.fromJson(Map<String, dynamic> json) => _$WeekProgressFromJson(json);
