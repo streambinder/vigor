@@ -154,14 +154,11 @@ type LLM interface {
 	query(prompt model.LLMPrompt, opts queryOpts) (model.LLMStep, error)
 }
 
-// ValidateProviders checks that both reasoning and structuring pools have at least one provider.
+// ValidateProviders checks that the reasoning pool has at least one provider.
 // call at startup to fail fast instead of on first request.
 func ValidateProviders() error {
 	if len(reasoningProviders) == 0 {
 		return fmt.Errorf("no LLM providers configured for reasoning stage")
-	}
-	if len(structuringProviders) == 0 {
-		return fmt.Errorf("no LLM providers configured for structuring stage")
 	}
 	return nil
 }
