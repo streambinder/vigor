@@ -252,51 +252,80 @@ func serviceStubResponse(system, all string) string {
 			`{"type":"warmup","blocks":[{"repeats":1,"activities":[{"exercise_id":"hip-stretch","duration":300}]}]},` +
 			`{"type":"work","blocks":[{"repeats":3,"rest":60,"activities":[{"exercise_id":"squat","reps":30,"rest":30}]}]},` +
 			`{"type":"cooldown","blocks":[{"repeats":1,"activities":[{"exercise_id":"cat-cow","duration":300}]}]}]}`
+	case strings.Contains(system, "flow copywriter"):
+		// before the training copywriter: the flow copy prompt
+		// contains "copywriter for a fitness app" too.
+		return `{"name":"Stub Flow","description":"A stub generated flow."}`
 	case strings.Contains(system, "copywriter for a fitness app"):
 		return `{"name":"Stub Session","description":"A stub generated session."}`
-	case strings.Contains(system, "expert yoga and mobility coach"):
-		text := "A gentle full-body mobility flow that opens the hips and spine."
-		for _, marker := range []string{"STUBFAIL:flow-few", "STUBFAIL:flow-under", "STUBFAIL:flow-over", "STUBFAIL:flow-unknown", "STUBFAIL:flow-badjson"} {
-			if strings.Contains(all, marker) {
-				return text + " " + marker
-			}
+	case strings.Contains(system, "pose selection specialist"):
+		// the selection node picks from the fake pool; the markers
+		// shrink it or poison it so the DAG or the service gate
+		// rejects the attempt, otherwise 16 alternating poses.
+		switch {
+		case strings.Contains(all, "STUBFAIL:flow-few"):
+			return `{"poses":[{"exercise_id":"cat-cow","rationale":"core"},{"exercise_id":"hip-stretch","rationale":"glutes"}]}`
+		case strings.Contains(all, "STUBFAIL:flow-unknown"):
+			return `{"poses":[{"exercise_id":"bogus-one","rationale":"none"},{"exercise_id":"bogus-two","rationale":"none"},{"exercise_id":"bogus-three","rationale":"none"},{"exercise_id":"bogus-four","rationale":"none"}]}`
 		}
-		return text
-	case strings.Contains(system, "mobility data extraction assistant"):
+		return stubFlowSelection(16)
+	case strings.Contains(system, "flow programming specialist"):
+		// the program node assigns holds and rests; the markers make
+		// it emit a flow the service gate rejects, otherwise 16 poses
+		// at 60s/15s = 1185s, inside the 20 min band.
 		switch {
 		case strings.Contains(all, "STUBFAIL:flow-badjson"):
 			return `not json at all`
 		case strings.Contains(all, "STUBFAIL:flow-few"):
-			return `{"name":"Stub Flow","poses":[` +
-				`{"exercise_id":"cat-cow","duration":290,"rest":10},` +
-				`{"exercise_id":"hip-stretch","duration":290,"rest":10}],"factIndices":[]}`
+			return stubFlowProgram(2, 290, 10)
 		case strings.Contains(all, "STUBFAIL:flow-under"):
-			return `{"name":"Stub Flow","poses":[` +
-				`{"exercise_id":"cat-cow","duration":30,"rest":10},` +
-				`{"exercise_id":"hip-stretch","duration":30,"rest":10},` +
-				`{"exercise_id":"cat-cow","duration":30,"rest":10},` +
-				`{"exercise_id":"hip-stretch","duration":30,"rest":10}],"factIndices":[]}`
+			return stubFlowProgram(4, 30, 10)
 		case strings.Contains(all, "STUBFAIL:flow-over"):
-			return `{"name":"Stub Flow","poses":[` +
-				`{"exercise_id":"cat-cow","duration":5000,"rest":10},` +
-				`{"exercise_id":"hip-stretch","duration":5000,"rest":10},` +
-				`{"exercise_id":"cat-cow","duration":5000,"rest":10},` +
-				`{"exercise_id":"hip-stretch","duration":5000,"rest":10}],"factIndices":[]}`
+			return stubFlowProgram(40, 60, 15)
 		case strings.Contains(all, "STUBFAIL:flow-unknown"):
 			return `{"name":"Stub Flow","poses":[` +
 				`{"exercise_id":"bogus-one","duration":290,"rest":10},` +
 				`{"exercise_id":"bogus-two","duration":290,"rest":10},` +
 				`{"exercise_id":"bogus-three","duration":290,"rest":10},` +
-				`{"exercise_id":"bogus-four","duration":290,"rest":10}],"factIndices":[]}`
+				`{"exercise_id":"bogus-four","duration":290,"rest":10}],"fact_indices":[]}`
 		}
-		return `{"name":"Stub Flow","poses":[` +
-			`{"exercise_id":"cat-cow","duration":290,"rest":10},` +
-			`{"exercise_id":"hip-stretch","duration":290,"rest":10},` +
-			`{"exercise_id":"cat-cow","duration":290,"rest":10},` +
-			`{"exercise_id":"hip-stretch","duration":290,"rest":10}],"factIndices":[]}`
+		return stubFlowProgram(16, 60, 15)
 	case strings.Contains(system, "readiness"):
 		return `{"score":82,"summary":"Fresh and ready"}`
 	default:
 		return `{"methodology":"strength","summary":"Base strength day"}`
 	}
+}
+
+// stubFlowSelection builds a pose selection of n poses alternating
+// the fake pool IDs, the shape the SELECT_POSES node emits.
+func stubFlowSelection(n int) string {
+	poses := make([]string, 0, n)
+	for i := 0; i < n; i++ {
+		id := "cat-cow"
+		if i%2 == 1 {
+			id = "hip-stretch"
+		}
+		poses = append(poses, `{"exercise_id":"`+id+`","rationale":"stub pose"}`)
+	}
+	return `{"poses":[` + strings.Join(poses, ",") + `]}`
+}
+
+// stubFlowProgram builds a programmed flow of n poses alternating the
+// fake pool IDs at the given hold/rest seconds, the shape the
+// PROGRAM_FLOW node emits.
+func stubFlowProgram(n, seconds, rest int) string {
+	poses := make([]string, 0, n)
+	for i := 0; i < n; i++ {
+		id := "cat-cow"
+		if i%2 == 1 {
+			id = "hip-stretch"
+		}
+		r := rest
+		if i == n-1 {
+			r = 0
+		}
+		poses = append(poses, fmt.Sprintf(`{"exercise_id":"%s","duration":%d,"rest":%d}`, id, seconds, r))
+	}
+	return `{"name":"Stub Flow","poses":[` + strings.Join(poses, ",") + `],"fact_indices":[]}`
 }
