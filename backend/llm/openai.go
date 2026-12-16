@@ -31,16 +31,6 @@ func init() {
 			client:   openAIClient(endpoint, openAIAPIKey()),
 		})
 	}
-
-	// structuring endpoint: one OpenAI-compatible host and one model.
-	// an empty endpoint registers no provider for this stage.
-	if endpoint := os.Getenv("OPENAI_STRUCTURING_ENDPOINT"); endpoint != "" {
-		structuringProviders = append(structuringProviders, &OpenAI{
-			provider: "openai",
-			model:    os.Getenv("OPENAI_STRUCTURING_MODEL"),
-			client:   openAIClient(endpoint, openAIAPIKey()),
-		})
-	}
 }
 
 // openAIAPIKey returns the token for the generic OpenAI tiers, or the
@@ -117,7 +107,8 @@ func (llm *OpenAI) query(prompt model.LLMPrompt, opts queryOpts) (step model.LLM
 		params.SetExtraFields(extra)
 	}
 
-	// only apply schema if provided (structuring stage)
+	// only apply schema if provided (the PROGRAM_FLOW node emits under
+	// the strict FlowSessionSchema)
 	if opts.schema != nil {
 		params.ResponseFormat = openai.ChatCompletionNewParamsResponseFormatUnion{
 			OfJSONSchema: &shared.ResponseFormatJSONSchemaParam{
