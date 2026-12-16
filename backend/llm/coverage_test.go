@@ -40,16 +40,13 @@ func (f *fakeLLM) query(p model.LLMPrompt, _ queryOpts) (model.LLMStep, error) {
 	return step, nil
 }
 
-func installProviders(t *testing.T, reasoning, structuring LLM) {
+func installProviders(t *testing.T, reasoning LLM) {
 	t.Helper()
-	savedR, savedS := reasoningProviders, structuringProviders
+	savedR := reasoningProviders
 	if reasoning != nil {
 		reasoningProviders = []LLM{reasoning}
 	}
-	if structuring != nil {
-		structuringProviders = []LLM{structuring}
-	}
-	t.Cleanup(func() { reasoningProviders, structuringProviders = savedR, savedS })
+	t.Cleanup(func() { reasoningProviders = savedR })
 }
 
 func staticLLM(output string) *fakeLLM {
@@ -59,20 +56,16 @@ func staticLLM(output string) *fakeLLM {
 }
 
 func TestProviderPools(t *testing.T) {
-	savedR, savedS := reasoningProviders, structuringProviders
-	t.Cleanup(func() { reasoningProviders, structuringProviders = savedR, savedS })
+	savedR := reasoningProviders
+	t.Cleanup(func() { reasoningProviders = savedR })
 
-	reasoningProviders, structuringProviders = nil, nil
+	reasoningProviders = nil
 	if err := ValidateProviders(); err == nil {
 		t.Error("empty pools must fail validation")
 	}
 	reasoningProviders = []LLM{staticLLM("x")}
 	if err := ValidateProviders(); err != nil {
-		t.Errorf("a reasoning pool with no structuring pool must validate: %v", err)
-	}
-	structuringProviders = []LLM{staticLLM("y")}
-	if err := ValidateProviders(); err != nil {
-		t.Errorf("full pools must validate: %v", err)
+		t.Errorf("a reasoning pool must validate: %v", err)
 	}
 
 	other := &fakeLLM{model: "other"}
@@ -88,10 +81,6 @@ func TestProviderPools(t *testing.T) {
 	}
 	if got := getLLM(StageReasoning, ""); got == nil {
 		t.Error("getLLM random must return a provider")
-	}
-	structuringProviders = []LLM{realNamed}
-	if got := getLLM(StageStructuring, "wanted"); got != LLM(realNamed) {
-		t.Errorf("getLLM structuring = %v", got)
 	}
 	// a non-OpenAI provider never matches a model name.
 	reasoningProviders = []LLM{staticLLM("z")}
@@ -284,7 +273,7 @@ func TestGenFlowFailures(t *testing.T) {
 				script.failNode = "program"
 			}
 			dmClient := &fakeDecisionClient{}
-			installProviders(t, script, nil)
+			installProviders(t, script)
 			installFakeDecisionClient(t, dmClient)
 			_, _, _ = GenFlowDAG(context.Background(), flowTestRequest(), nil)
 			return len(dmClient.calls)
@@ -356,7 +345,7 @@ func TestRefineTraining(t *testing.T) {
 		`"routines":[{"type":"work","rest":60,"blocks":[{"repeats":3,"rest":90,"activities":[` +
 		`{"exercise_id":"squat","reps":10,"weight_kg":65,"rest":90},` +
 		`{"exercise_id":"barbell-overhead-press","reps":8}]}]}]}`
-	installProviders(t, staticLLM(view), nil)
+	installProviders(t, staticLLM(view))
 
 	llmStep := model.NewLLMStep(model.LLMStep{Model: "m", Output: "original reasoning output"})
 	dmStep := model.NewDMStep(model.DMStep{Model: "dm"})
@@ -383,18 +372,18 @@ func TestRefineTraining(t *testing.T) {
 	}
 
 	emptyOut := staticLLM("  ")
-	installProviders(t, emptyOut, nil)
+	installProviders(t, emptyOut)
 	if _, _, err := RefineTraining(req); err == nil {
 		t.Error("empty output must fail refine")
 	}
-	installProviders(t, staticLLM("junk"), nil)
+	installProviders(t, staticLLM("junk"))
 	if _, _, err := RefineTraining(req); err == nil {
 		t.Error("invalid JSON must fail refine")
 	}
 	boom := &fakeLLM{model: "m", handler: func(model.LLMPrompt) (string, error) {
 		return "", errors.New("down")
 	}}
-	installProviders(t, boom, nil)
+	installProviders(t, boom)
 	if _, _, err := RefineTraining(req); err == nil {
 		t.Error("query error must fail refine")
 	}
@@ -422,21 +411,21 @@ func TestNodeRunners(t *testing.T) {
 	methodology := &model.Methodology{ID: "strength"}
 
 	t.Run("strategy preselected", func(t *testing.T) {
-		installProviders(t, staticLLM(`{"methodology":"other","volume_target":"high","intensity_target":"low","summary":"s"}`), nil)
+		installProviders(t, staticLLM(`{"methodology":"other","volume_target":"high","intensity_target":"low","summary":"s"}`))
 		result, _, err := runStrategyNode(context.Background(), nil, methodology, nil, nil, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{}, "", 45, false, false)
 		if err != nil || result.Methodology != "strength" {
 			t.Errorf("runStrategyNode = %+v, %v", result, err)
 		}
 	})
 	t.Run("strategy bad json", func(t *testing.T) {
-		installProviders(t, staticLLM("junk"), nil)
+		installProviders(t, staticLLM("junk"))
 		if _, _, err := runStrategyNode(context.Background(), nil, nil, nil, nil, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{}, "", 45, false, false); err == nil {
 			t.Error("bad JSON must fail the strategy node")
 		}
 	})
 	t.Run("strategy error", func(t *testing.T) {
 		boom := &fakeLLM{model: "m", handler: func(model.LLMPrompt) (string, error) { return "", errors.New("x") }}
-		installProviders(t, boom, nil)
+		installProviders(t, boom)
 		if _, _, err := runStrategyNode(context.Background(), nil, nil, nil, nil, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{}, "", 45, false, false); err == nil {
 			t.Error("query error must fail the strategy node")
 		}
@@ -447,7 +436,7 @@ func TestNodeRunners(t *testing.T) {
 			{"exercise_id":"squat (weighted)","phase":"work","rationale":"main"},
 			{"exercise_id":"hip-stretch","phase":"warmup","rationale":"prep"}],
 			"excluded":[{"exercise_id":"burpee (recent)","reason":"recent"}], "summary":"s"}`
-		installProviders(t, staticLLM(out), nil)
+		installProviders(t, staticLLM(out))
 		result, _, err := runExercisesNode(context.Background(),
 			pipeline.Strategy{Methodology: "strength"}, pipeline.MuscleTargeting{},
 			pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{},
@@ -473,7 +462,7 @@ func TestNodeRunners(t *testing.T) {
 			{"exercise_id":"barbell-standing-overhead-press","phase":"work","rationale":"shoulders"},
 			{"exercise_id":"bicycle-crunch","phase":"work","rationale":"core"}],
 			"summary":"s"}`
-		installProviders(t, staticLLM(out), nil)
+		installProviders(t, staticLLM(out))
 		circuit := &model.Methodology{ID: "circuit"}
 		if err := circuit.SetExercisesPerHour(model.ExerciseDensity{Min: 12, Max: 20}); err != nil {
 			t.Fatal(err)
@@ -527,7 +516,7 @@ func TestNodeRunners(t *testing.T) {
 		}
 	})
 	t.Run("exercises bad json", func(t *testing.T) {
-		installProviders(t, staticLLM("junk"), nil)
+		installProviders(t, staticLLM("junk"))
 		if _, _, err := runExercisesNode(context.Background(), pipeline.Strategy{}, pipeline.MuscleTargeting{}, pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{}, nil, nil, nil, nil, nil, nil, methodology, false, 45, false, "", nil, "", ""); err == nil {
 			t.Error("bad JSON must fail the exercises node")
 		}
@@ -535,7 +524,7 @@ func TestNodeRunners(t *testing.T) {
 
 	loadJSON := `{"routines":[{"type":"work","blocks":[{"repeats":2,"activities":[{"exercise_id":"squat","reps":8}]}]}],"fact_indices":[1],"summary":"s"}`
 	t.Run("load", func(t *testing.T) {
-		installProviders(t, staticLLM(loadJSON), nil)
+		installProviders(t, staticLLM(loadJSON))
 		result, _, err := runLoadNode(context.Background(),
 			pipeline.Strategy{VolumeTarget: "high"}, pipeline.ExerciseSelection{},
 			pipeline.HistoryAnalysis{}, pipeline.HealthAssessment{},
@@ -546,14 +535,14 @@ func TestNodeRunners(t *testing.T) {
 		}
 	})
 	t.Run("load bad json", func(t *testing.T) {
-		installProviders(t, staticLLM("junk"), nil)
+		installProviders(t, staticLLM("junk"))
 		if _, _, err := runLoadNode(context.Background(), pipeline.Strategy{}, pipeline.ExerciseSelection{}, pipeline.HistoryAnalysis{}, pipeline.HealthAssessment{}, nil, nil, methodology, nil, nil, nil, nil, nil, false, 45, false, "", ""); err == nil {
 			t.Error("bad JSON must fail the load node")
 		}
 	})
 
 	t.Run("creative", func(t *testing.T) {
-		installProviders(t, staticLLM(`{"name":"Iron Dawn","description":"desc"}`), nil)
+		installProviders(t, staticLLM(`{"name":"Iron Dawn","description":"desc"}`))
 		result, _, err := runCreativeNode(context.Background(), "English", pipeline.Strategy{}, pipeline.MuscleTargeting{},
 			pipeline.ExerciseSelection{}, pipeline.HistoryAnalysis{}, pipeline.ConstraintExtraction{},
 			pipeline.LoadProgramming{}, pipeline.HealthAssessment{}, "", nil, nil, nil, "", nil)
@@ -562,7 +551,7 @@ func TestNodeRunners(t *testing.T) {
 		}
 	})
 	t.Run("creative bad json", func(t *testing.T) {
-		installProviders(t, staticLLM("junk"), nil)
+		installProviders(t, staticLLM("junk"))
 		if _, _, err := runCreativeNode(context.Background(), "English", pipeline.Strategy{}, pipeline.MuscleTargeting{}, pipeline.ExerciseSelection{}, pipeline.HistoryAnalysis{}, pipeline.ConstraintExtraction{}, pipeline.LoadProgramming{}, pipeline.HealthAssessment{}, "", nil, nil, nil, "", nil); err == nil {
 			t.Error("bad JSON must fail the creative node")
 		}
@@ -818,7 +807,7 @@ func TestGenTrainingDAGEndToEnd(t *testing.T) {
 		"muscle:back":  {Score: 1.0},
 		"muscle:core":  {Score: 0.1},
 	}})
-	installProviders(t, dagLLM(), nil)
+	installProviders(t, dagLLM())
 
 	// the DAG reports progress from its parallel node goroutines:
 	// the recorder is mutex-guarded
@@ -862,7 +851,7 @@ func TestGenTrainingDAGRetryFeedback(t *testing.T) {
 		"muscle:back":  {Score: 1.0},
 		"muscle:core":  {Score: 0.1},
 	}})
-	installProviders(t, dagLLM(), nil)
+	installProviders(t, dagLLM())
 
 	const feedback = "validation_error:invalid_exercise: activity 3 has invalid exercise: pull-up"
 	req := dagFixtures(t)
@@ -909,7 +898,7 @@ func TestGenTrainingDAGCancelledContext(t *testing.T) {
 		"muscle:back":  {Score: 1.0},
 		"muscle:core":  {Score: 0.1},
 	}})
-	installProviders(t, dagLLM(), nil)
+	installProviders(t, dagLLM())
 
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
@@ -927,7 +916,7 @@ func TestGenTrainingDAGExplicitProgram(t *testing.T) {
 			"muscle:core":  {Score: 0.1},
 		},
 	})
-	installProviders(t, dagLLM(), nil)
+	installProviders(t, dagLLM())
 
 	req := dagFixtures(t)
 	req.FreeText = "do squats today"
@@ -958,7 +947,7 @@ func TestGenTrainingDAGFreeTextDerive(t *testing.T) {
 			"muscle:core":  {Score: 0.1},
 		},
 	})
-	installProviders(t, dagLLM(), nil)
+	installProviders(t, dagLLM())
 
 	req := dagFixtures(t)
 	req.FreeText = "I want a squat session"
@@ -977,7 +966,7 @@ func TestGenTrainingDAGFailures(t *testing.T) {
 		boom := &fakeLLM{model: "m", handler: func(model.LLMPrompt) (string, error) {
 			return "", errors.New("down")
 		}}
-		installProviders(t, boom, nil)
+		installProviders(t, boom)
 		if _, _, err := GenTrainingDAG(context.Background(), dagFixtures(t), nil); err == nil {
 			t.Error("a failing strategy node must fail the DAG")
 		}
@@ -990,7 +979,7 @@ func TestGenTrainingDAGFailures(t *testing.T) {
 			}
 			return "", errors.New("unexpected prompt")
 		}}
-		installProviders(t, llm, nil)
+		installProviders(t, llm)
 		req := dagFixtures(t)
 		req.Methodologies = nil
 		if _, _, err := GenTrainingDAG(context.Background(), req, nil); err == nil || !strings.Contains(err.Error(), "unknown methodology") {
