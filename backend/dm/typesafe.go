@@ -35,11 +35,14 @@ type TypeSafeConfig struct {
 	PricePerMInput float64
 	// Timeout bounds each attempt. Zero means 5s.
 	Timeout time.Duration
-	// Retry overrides the retry policy. Nil disables retries: a
-	// decision call sits inside a generation pipeline, and a slow
-	// retry stalls it while an immediate failure surfaces in the
-	// trajectory. Opt into the SDK default with
-	// typesafe.DefaultRetryPolicy().
+	// Retry overrides the retry policy. Nil selects the SDK default:
+	// two retries of transient failures (timeouts, connection
+	// errors, 408/429/5xx) with exponential backoff from 500ms to
+	// 5s and 25% jitter. Every individual decision call is retried:
+	// a decision sits inside a generation pipeline, and a single
+	// transient failure must not fail the whole generation. Set an
+	// explicit policy only to change the default; use
+	// typesafe.RetryPolicy{MaxRetries: 0} to disable retries.
 	Retry *typesafe.RetryPolicy
 }
 
@@ -69,8 +72,8 @@ func NewTypeSafe(cfg TypeSafeConfig) (*TypeSafeClient, error) {
 	}
 	retry := cfg.Retry
 	if retry == nil {
-		noRetry := typesafe.RetryPolicy{MaxRetries: 0}
-		retry = &noRetry
+		defaultRetry := typesafe.DefaultRetryPolicy()
+		retry = &defaultRetry
 	}
 	sdk, err := typesafe.NewClient(&typesafe.ClientOptions{
 		APIKey:       cfg.APIKey,

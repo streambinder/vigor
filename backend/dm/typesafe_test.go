@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync/atomic"
 	"testing"
 )
 
@@ -178,6 +179,75 @@ func TestDecideErrors(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestDecideRetriesTransientFailures(t *testing.T) {
+	// The default policy retries transient failures twice: a call
+	// that fails twice and then succeeds costs three attempts, a
+	// call that never succeeds fails after three attempts, and a
+	// non-retryable 4xx is never retried.
+	newClient := func(t *testing.T, srv *httptest.Server) *TypeSafeClient {
+		t.Helper()
+		client, err := NewTypeSafe(TypeSafeConfig{BaseURL: srv.URL, APIKey: "k"})
+		if err != nil {
+			t.Fatalf("NewTypeSafe: %v", err)
+		}
+		return client
+	}
+
+	t.Run("two failures then success", func(t *testing.T) {
+		var attempts atomic.Int32
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if attempts.Add(1) < 3 {
+				w.WriteHeader(http.StatusInternalServerError)
+				_, _ = w.Write([]byte(`{"error":"boom"}`))
+				return
+			}
+			w.Header().Set("Content-Type", "application/json")
+			_, _ = w.Write([]byte(testResponse))
+		}))
+		defer srv.Close()
+		if _, err := newClient(t, srv).Decide(context.Background(), "state", testQuestions()); err != nil {
+			t.Fatalf("Decide: %v", err)
+		}
+		if attempts.Load() != 3 {
+			t.Errorf("attempts = %d, want 3", attempts.Load())
+		}
+	})
+
+	t.Run("exhaustion returns error after three attempts", func(t *testing.T) {
+		var attempts atomic.Int32
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			attempts.Add(1)
+			w.WriteHeader(http.StatusInternalServerError)
+			_, _ = w.Write([]byte(`{"error":"boom"}`))
+		}))
+		defer srv.Close()
+		_, err := newClient(t, srv).Decide(context.Background(), "state", testQuestions())
+		if !errors.Is(err, ErrUnavailable) {
+			t.Fatalf("error = %v, want ErrUnavailable", err)
+		}
+		if attempts.Load() != 3 {
+			t.Errorf("attempts = %d, want 3", attempts.Load())
+		}
+	})
+
+	t.Run("non-retryable status is not retried", func(t *testing.T) {
+		var attempts atomic.Int32
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			attempts.Add(1)
+			w.WriteHeader(http.StatusBadRequest)
+			_, _ = w.Write([]byte(`{"error":"bad request"}`))
+		}))
+		defer srv.Close()
+		_, err := newClient(t, srv).Decide(context.Background(), "state", testQuestions())
+		if err == nil {
+			t.Fatal("Decide: want error, got nil")
+		}
+		if attempts.Load() != 1 {
+			t.Errorf("attempts = %d, want 1", attempts.Load())
+		}
+	})
 }
 
 func TestDecideInvalidQuestions(t *testing.T) {
