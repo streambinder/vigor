@@ -170,12 +170,12 @@ Mechanisms, measured on the same 12 generations:
 - Latency of complete generations on 14/12: 8.3–47.7 s, median about 19 s
   (Limen, serial).
 
-Discrepancy to resolve (Q-003): f7ca697d coverage is 3/7 recomputed on the
-load, against 4/7 in the harness report. The two working exercises are
-`l-pull-up` (back, arms) and `donkey-kick` (glutes): 3 groups. The 4/7
-probably also counts the core exercise dropped by the load (the third
-selected). This spec measures coverage on the load; the official
-definition is Q-003.
+Discrepancy resolved by Davide 16/12 (Q-003): coverage is measured on the
+selection (SELECT_EXERCISES output), at the first useful moment, without
+spending further tokens on a generation whose coverage is already known.
+The M2 drop metric captures what PROGRAM_LOAD loses afterwards. So for
+f7ca697d the official coverage is 4/7 at selection; 3/7 on the load is the
+drop, not the coverage.
 
 #### What the research adds (16/12/2026)
 
@@ -615,23 +615,23 @@ three is incomplete.
 
 ## Open questions (to ratify, not decided here)
 
-- Q-001: Who sets the test credentials, and with which models? Road A
-  (Limen, faithful to production) needs `OPENAI_TOKEN` from the vault
-  plus the Limen endpoint and model; road B (OpenRouter) needs
-  `OPENROUTER_API_KEY` plus the model lists, and the model choice is
-  Davide's (historical: `google/gemini-3.1-flash-lite`). Road B
-  measures Gemini, not Limen, so its numbers are not comparable 1:1
-  with the 14/12 baseline. The plan proposes road A for the baseline
-  runs and road B for CI, and Davide decides.
+- Q-001: Who sets the test credentials, and with which models? RESOLVED
+  16/12 for the integration-test runs: road B (OpenRouter) — Davide
+  confirmed the stored `custom.openrouter` credential is to be used
+  (`bin/run_vigor_integration.py` in the connector), models
+  `google/gemini-3.1-flash-lite` / `google/gemini-2.5-flash-lite`.
+  Road B measures Gemini, not Limen, so its numbers are not comparable
+  1:1 with the 14/12 baseline. Road A (Limen) stays open for a
+  production-faithful baseline run.
 - Q-002: Does CI run the smoke set on OpenRouter (Gemini), or does the
   baseline stay local and production-only? Limen is not reachable from
   GitHub runners. The plan proposes a `workflow_dispatch` workflow
   with an `OPENROUTER_API_KEY` secret, never on every push.
 - Q-003: Coverage is measured on the load (PROGRAM_LOAD output) or on
-  the selection (SELECT_EXERCISES output)? The f7ca697d discrepancy
-  (3/7 on the load, 4/7 in the harness report) turns on this. This
-  spec uses the load; the M2 drop metric captures the lost exercise.
-  Davide decides the official definition.
+  the selection (SELECT_EXERCISES output)? RESOLVED by Davide 16/12:
+  on the selection, at the first useful moment, without spending
+  further tokens. The M2 drop metric captures what the load loses
+  (f7ca697d: 4/7 official at selection, 3/7 on the load is the drop).
 - Q-004: C5 (declared shoulder pain plus overhead press) vs C10
   (48-hour recovery lock): is declared pain a surfaced conflict
   (prompt wins, risk named, prudent load) or a hard floor (blocked)?
