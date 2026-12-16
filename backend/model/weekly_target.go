@@ -26,6 +26,7 @@ type WeekProgress struct {
 	MethodologiesUsed []string  `json:"methodologies_used"`
 	AvgDurationMins   int       `json:"avg_duration_mins"`
 	CompletedDays     []int     `json:"completed_days"` // 0=Mon, 6=Sun
+	ExternalDays      []int     `json:"external_days"`  // 0=Mon, 6=Sun, days with a counted external session
 }
 
 // WeekSummary provides a historical snapshot of a past week's training.

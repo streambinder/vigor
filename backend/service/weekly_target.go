@@ -157,21 +157,30 @@ func computeCurrentWeek(userID uuid.UUID) model.WeekProgress {
 
 	methodologies := make(map[string]bool)
 	completedDays := make(map[int]bool)
+	externalDays := make(map[int]bool)
 	var totalDuration int
 
 	for _, t := range trainings {
 		if t.CompletedAt != nil {
 			methodologies[t.Methodology] = true
 			totalDuration += t.Duration
-			dayOfWeek := int(t.CompletedAt.Weekday())
-			// convert Sunday=0 to Sunday=6, Monday=1 to Monday=0
-			if dayOfWeek == 0 {
-				dayOfWeek = 6
-			} else {
-				dayOfWeek--
-			}
-			completedDays[dayOfWeek] = true
+			completedDays[mondayBasedWeekday(*t.CompletedAt)] = true
 		}
+	}
+
+	// valid unlinked external sessions count as real sessions (cycle 019):
+	// they add to the count, the completed days, and the average duration,
+	// but never to the methodologies, which stay Vigor-only.
+	externalSessions := validExternalSessions(userID, weekStart, weekEnd)
+	for _, s := range externalSessions {
+		dur := int(s.EndedAt.Sub(s.StartedAt).Seconds())
+		if dur < 0 {
+			dur = 0
+		}
+		totalDuration += dur
+		day := mondayBasedWeekday(s.StartedAt)
+		completedDays[day] = true
+		externalDays[day] = true
 	}
 
 	var methodList []string
@@ -184,21 +193,58 @@ func computeCurrentWeek(userID uuid.UUID) model.WeekProgress {
 		dayList = append(dayList, d)
 	}
 
+	var externalDayList []int
+	for d := range externalDays {
+		externalDayList = append(externalDayList, d)
+	}
+
+	totalSessions := len(trainings) + len(externalSessions)
 	avgDuration := 0
-	if len(trainings) > 0 {
-		avgDuration = (totalDuration / len(trainings)) / 60
+	if totalSessions > 0 {
+		avgDuration = (totalDuration / totalSessions) / 60
 	}
 
 	daysRemaining := max(int(weekEnd.Sub(now).Hours()/24), 0)
 
 	return model.WeekProgress{
 		WeekStart:         weekStart,
-		SessionsCompleted: len(trainings),
+		SessionsCompleted: totalSessions,
 		DaysRemaining:     daysRemaining,
 		MethodologiesUsed: methodList,
 		AvgDurationMins:   avgDuration,
 		CompletedDays:     dayList,
+		ExternalDays:      externalDayList,
 	}
+}
+
+// validExternalSessions returns the unlinked external sessions of counted
+// types (cycle 019: not excluded by IsExcludedWorkoutType) starting in
+// [start, end). Linked sessions never count: they are the same session as
+// the Vigor training they link to.
+func validExternalSessions(userID uuid.UUID, start, end time.Time) []model.HealthExerciseSession {
+	var sessions []model.HealthExerciseSession
+	if err := database.DB.
+		Where("user_id = ? AND training_id IS NULL AND started_at >= ? AND started_at < ?",
+			userID, start, end).
+		Find(&sessions).Error; err != nil {
+		return nil
+	}
+	valid := make([]model.HealthExerciseSession, 0, len(sessions))
+	for _, s := range sessions {
+		if !IsExcludedWorkoutType(s.ExerciseType) {
+			valid = append(valid, s)
+		}
+	}
+	return valid
+}
+
+// mondayBasedWeekday converts a timestamp to the 0=Mon, 6=Sun day index.
+func mondayBasedWeekday(t time.Time) int {
+	dayOfWeek := int(t.Weekday())
+	if dayOfWeek == 0 {
+		return 6
+	}
+	return dayOfWeek - 1
 }
 
 func computeHistory(userID uuid.UUID, minTarget int) []model.WeekSummary {
@@ -217,10 +263,13 @@ func computeHistory(userID uuid.UUID, minTarget int) []model.WeekSummary {
 				userID, userID, weekStart, weekEnd).
 			Count(&count)
 
+		// valid unlinked external sessions count in history too (cycle 019)
+		total := int(count) + len(validExternalSessions(userID, weekStart, weekEnd))
+
 		history = append(history, model.WeekSummary{
 			WeekStart:         weekStart,
-			SessionsCompleted: int(count),
-			OnTarget:          int(count) >= minTarget,
+			SessionsCompleted: total,
+			OnTarget:          total >= minTarget,
 		})
 	}
 
