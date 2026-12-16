@@ -161,8 +161,11 @@ func TestEnrichTrainings_LinksPartnerTraining(t *testing.T) {
 
 	day := time.Now().In(loc).AddDate(0, 0, -1)
 	completedAt := time.Date(day.Year(), day.Month(), day.Day(), 11, 48, 55, 0, loc).UTC()
-	startedAt := time.Date(day.Year(), day.Month(), day.Day(), 20, 24, 27, 0, loc).UTC()
-	endedAt := time.Date(day.Year(), day.Month(), day.Day(), 20, 48, 33, 0, loc).UTC()
+	// the session overlaps the training window ([11:25:55, 11:48:55] from
+	// duration 1380s): 11:30:00-11:48:55 is ~82% of the shorter window,
+	// so it links under the overlap rule (cycle 019).
+	startedAt := time.Date(day.Year(), day.Month(), day.Day(), 11, 30, 0, 0, loc).UTC()
+	endedAt := time.Date(day.Year(), day.Month(), day.Day(), 11, 54, 0, 0, loc).UTC()
 
 	if err := db.Exec(
 		`INSERT INTO trainings (id, user_id, duration, completed_at) VALUES (?, ?, ?, ?)`,
@@ -185,7 +188,7 @@ func TestEnrichTrainings_LinksPartnerTraining(t *testing.T) {
 		t.Fatalf("create health session: %v", err)
 	}
 
-	if err := enrichTrainings(db, partnerID, loc); err != nil {
+	if err := enrichTrainings(db, partnerID); err != nil {
 		t.Fatalf("enrich trainings: %v", err)
 	}
 
