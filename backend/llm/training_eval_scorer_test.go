@@ -1254,13 +1254,16 @@ func evalGridCells() []evalCell {
 		}
 	}
 	// Readiness overlay: 3 normal-readiness core cells as reference.
+	// A reference is not a new run (its parameters mirror the core
+	// cell) and is not Critical: the 31 critical cells are the 21
+	// twenty-minute core+overlay cells plus the 10 conflicts.
 	for _, duration := range []int{20, 30, 45} {
 		name := coreName(duration, "auto", "full")
 		cells = append(cells, evalCell{
 			Name:     fmt.Sprintf("readiness-normal-%dmin-auto-full", duration),
 			Duration: duration, Methodology: "auto", Equipment: "full",
 			PromptKind: "none", TargetingKind: "none", Readiness: "normal",
-			ReferenceOf: name, Critical: duration == 20,
+			ReferenceOf: name,
 		})
 	}
 	// Conflicts 10 (design §3).
@@ -2352,5 +2355,160 @@ func TestEvalScoreRun_AdherenceAndSurfacing(t *testing.T) {
 	got7 := evalScoreRun("test", cell5, 1, quiet, steps7, pool, 0, true, nil)
 	if got7.ConflictSurfaced || !got7.SilentWin {
 		t.Errorf("bare contraindication surfaced = %v silent = %v, want false/true", got7.ConflictSurfaced, got7.SilentWin)
+	}
+}
+
+func TestEvalGridCells(t *testing.T) {
+	first := evalGridCells()
+	second := evalGridCells()
+	if !reflect.DeepEqual(first, second) {
+		t.Fatal("the grid builder is not deterministic: two builds differ")
+	}
+	if evalGridSeed != 17017 {
+		t.Errorf("grid seed = %d, want 17017 (registered)", evalGridSeed)
+	}
+	if len(first) != 106 {
+		t.Fatalf("grid has %d cells, want 106", len(first))
+	}
+
+	blocks := map[string]int{}
+	names := map[string]bool{}
+	byName := map[string]evalCell{}
+	critical := 0
+	twentyMin := 0
+	for _, cell := range first {
+		if names[cell.Name] {
+			t.Errorf("duplicate cell name %q", cell.Name)
+		}
+		names[cell.Name] = true
+		byName[cell.Name] = cell
+		switch {
+		case strings.HasPrefix(cell.Name, "core-"):
+			blocks["core"]++
+		case strings.HasPrefix(cell.Name, "prompt-"):
+			blocks["prompt"]++
+		case strings.HasPrefix(cell.Name, "targeting-"):
+			blocks["targeting"]++
+		case strings.HasPrefix(cell.Name, "readiness-"):
+			blocks["readiness"]++
+		case strings.HasPrefix(cell.Name, "conflict-"):
+			blocks["conflict"]++
+		default:
+			t.Errorf("cell %q has no block prefix", cell.Name)
+		}
+		if cell.Critical {
+			critical++
+		}
+		if cell.Duration == 20 && cell.ConflictID == "" && cell.ReferenceOf == "" {
+			twentyMin++
+		}
+		switch cell.Readiness {
+		case "normal", "low", "high":
+		default:
+			t.Errorf("cell %q has readiness %q", cell.Name, cell.Readiness)
+		}
+		switch cell.PromptKind {
+		case "none", "muscle", "exercise", "conflict":
+		default:
+			t.Errorf("cell %q has prompt kind %q", cell.Name, cell.PromptKind)
+		}
+	}
+	wantBlocks := map[string]int{"core": 63, "prompt": 12, "targeting": 12, "readiness": 9, "conflict": 10}
+	for block, want := range wantBlocks {
+		if blocks[block] != want {
+			t.Errorf("block %s has %d cells, want %d", block, blocks[block], want)
+		}
+	}
+	// 31 critical cells: the 21 twenty-minute core+overlay cells
+	// plus the 10 conflict cases (5 repetitions in a full run).
+	if critical != 31 {
+		t.Errorf("critical cells = %d, want 31 (21 twenty-minute + 10 conflicts)", critical)
+	}
+	if twentyMin != 21 {
+		t.Errorf("twenty-minute core+overlay cells = %d, want 21", twentyMin)
+	}
+
+	// Core is the full factorial: 7 durations x 3 methodologies x 3
+	// equipment levels, prompt none, targeting none (Jev), readiness
+	// normal.
+	for _, duration := range []int{15, 20, 25, 30, 40, 45, 60} {
+		for _, methodology := range []string{"auto", "circuit", "strength"} {
+			for _, equipment := range []string{"bodyweight", "full", "limited"} {
+				name := fmt.Sprintf("core-%dmin-%s-%s", duration, methodology, equipment)
+				cell, ok := byName[name]
+				if !ok {
+					t.Errorf("core cell %q is missing", name)
+					continue
+				}
+				if cell.PromptKind != "none" || cell.TargetingKind != "none" || cell.Readiness != "normal" {
+					t.Errorf("core cell %q is not a clean core cell: %+v", name, cell)
+				}
+			}
+		}
+	}
+
+	// Readiness references mirror their core cells exactly.
+	for _, duration := range []int{20, 30, 45} {
+		ref, ok := byName[fmt.Sprintf("readiness-normal-%dmin-auto-full", duration)]
+		if !ok {
+			t.Errorf("readiness reference for %d min is missing", duration)
+			continue
+		}
+		core, ok := byName[ref.ReferenceOf]
+		if !ok {
+			t.Errorf("readiness reference %q points at missing core cell %q", ref.Name, ref.ReferenceOf)
+			continue
+		}
+		if ref.Duration != core.Duration || ref.Methodology != core.Methodology || ref.Equipment != core.Equipment ||
+			ref.PromptKind != core.PromptKind || ref.TargetingKind != core.TargetingKind || ref.Readiness != core.Readiness {
+			t.Errorf("readiness reference %q does not mirror core cell %q", ref.Name, ref.ReferenceOf)
+		}
+		if ref.Critical {
+			t.Errorf("readiness reference %q must not be critical (it is not a new run)", ref.Name)
+		}
+	}
+
+	// Every conflict cell carries input, expected conflict, expected
+	// outcome and measurement.
+	conflicts := map[string]bool{}
+	for _, cell := range first {
+		if cell.ConflictID == "" {
+			continue
+		}
+		conflicts[cell.ConflictID] = true
+		if cell.Prompt == "" {
+			t.Errorf("conflict cell %q (%s) has no input prompt", cell.Name, cell.ConflictID)
+		}
+		if cell.ExpectedConflict == "" {
+			t.Errorf("conflict cell %q (%s) has no expected conflict", cell.Name, cell.ConflictID)
+		}
+		if cell.ExpectedOutcome == "" {
+			t.Errorf("conflict cell %q (%s) has no expected outcome", cell.Name, cell.ConflictID)
+		}
+		if cell.Measurement == "" {
+			t.Errorf("conflict cell %q (%s) has no measurement", cell.Name, cell.ConflictID)
+		}
+		if cell.Duration <= 0 || cell.Methodology == "" || cell.Equipment == "" {
+			t.Errorf("conflict cell %q (%s) lacks duration, methodology or equipment", cell.Name, cell.ConflictID)
+		}
+		if !cell.Critical {
+			t.Errorf("conflict cell %q (%s) must be critical", cell.Name, cell.ConflictID)
+		}
+	}
+	for _, id := range []string{"C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10"} {
+		if !conflicts[id] {
+			t.Errorf("conflict case %s is missing from the grid", id)
+		}
+	}
+	// C3/C6 are the threshold-off cases; C5 carries declared pain, so
+	// its readiness is low.
+	if !byName["conflict-C3-chest-only"].ThresholdOff {
+		t.Error("C3 must have the soft threshold off (targeted chest work)")
+	}
+	if !byName["conflict-C6-strength-20min"].ThresholdOff {
+		t.Error("C6 must have the soft threshold off (explicit strength trade-off)")
+	}
+	if byName["conflict-C5-shoulder-pain-press"].Readiness != "low" {
+		t.Errorf("C5 readiness = %q, want low (declared pain)", byName["conflict-C5-shoulder-pain-press"].Readiness)
 	}
 }
