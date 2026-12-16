@@ -1,0 +1,262 @@
+//go:build integration
+
+package llm
+
+import (
+	"context"
+	"fmt"
+	"os"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/streambinder/vigor/model"
+)
+
+// Grid runner for cycle 017 (baseline eval, Fase 0, phase (b)).
+//
+// TestTrainingEvalGrid runs GenTrainingDAG once per grid cell per
+// repetition (3 standard, 5 on the 31 critical cells: the 21
+// twenty-minute cells and the 10 conflict cases; 380 generations in
+// all), serial, in builder order, scores every repetition with
+// evalScoreRun, and writes one JSONL line per repetition plus a
+// summary line to $VIGOR_EVAL_OUT (default
+// ~/workspace/vigor-research/runs-baseline-eval/<label>.jsonl, D13).
+// The hierarchy table (model x case x repetition, who won) is
+// written alongside the JSONL by the conflict wiring (T014).
+//
+// The run is deliberate, never per-save: every generation costs real
+// tokens and minutes. Launch it by hand through
+// run_vigor_integration.py TestTrainingEvalGrid (road B, OpenRouter
+// Gemini). No live run happens in this phase; the runner only has to
+// compile under the integration tag and skip without a provider.
+//
+// The M-WEEK term is run-level (D8): the fixed 3-session week runs
+// inside the grid run and its term is applied uniformly to every
+// cell. The runner collects the finished repetitions first and
+// scores them once the week is known; the week itself is wired in
+// T016, until then the term is N/A.
+
+// evalGridRaw is one finished grid repetition, kept until scoring:
+// the cell that asked for it, the training and steps GenTrainingDAG
+// returned, the pool it was built from, and the generation error
+// when the DAG failed (a failed generation is scored as a reject,
+// not dropped).
+type evalGridRaw struct {
+	cell     evalCell
+	rep      int
+	training *model.Training
+	steps    []model.ModelStep
+	pool     []model.Exercise
+	err      error
+}
+
+// evalGridLabel is the run label: $VIGOR_EVAL_LABEL when set, else
+// "grid". The label names the JSONL file and every row in it.
+func evalGridLabel() string {
+	if label := os.Getenv("VIGOR_EVAL_LABEL"); label != "" {
+		return label
+	}
+	return "grid"
+}
+
+// evalGridPoolForCell selects the work pool one cell runs on (D10):
+// the equipment axis maps to the production Type filter on the
+// synthetic type pool. C8's no-cables variant and the cardio-machine
+// additions for the opener conflicts arrive in T013/T014.
+func evalGridPoolForCell(t *testing.T, cell evalCell, typePool []model.Exercise) []model.Exercise {
+	t.Helper()
+	switch cell.Equipment {
+	case "bodyweight":
+		return filterTypePool(typePool, "bodyweight", nil)
+	case "limited":
+		return filterTypePool(typePool, "free_weights", nil)
+	default: // full gym: no Type constraint
+		return typePool
+	}
+}
+
+// evalGridTargetingPrompt is the free-text prompt of a
+// targeting-overlay cell: the targeted muscles, in the user's words.
+// Prompt-overlay and conflict cells carry their own prompt in the
+// cell; core cells get the neutral prompt in evalGridRequest.
+func evalGridTargetingPrompt(cell evalCell) string {
+	if cell.TargetingKind == "single" && len(cell.TargetMuscles) == 1 {
+		return fmt.Sprintf("Today %s only, I want to focus on my %s.", cell.TargetMuscles[0], cell.TargetMuscles[0])
+	}
+	return "Focus on " + strings.Join(cell.TargetMuscles, ", ") + " today."
+}
+
+// evalGridHealthSnapshot is the readiness input of a readiness
+// cell, as a health snapshot the recovery node reads. Low mirrors
+// the fatigued snapshot of the recovery trajectory (5 h sleep,
+// depressed HRV, elevated resting HR); high is its mirror (8.5 h
+// sleep, raised HRV, lowered resting HR). Normal readiness carries
+// no snapshot: nothing to modulate.
+func evalGridHealthSnapshot(level string) *model.HealthSnapshot {
+	switch level {
+	case "low":
+		return &model.HealthSnapshot{
+			SleepHours: 5.0, SleepBaseline: 7.5, SleepDeviation: -33, SleepPresent: true,
+			HRVRMSSD: 38, HRVBaseline: 55, HRVDeviation: -31, HRVPresent: true,
+			RestingHR: 68, RHRBaseline: 58, RHRDeviation: 17, RHRPresent: true,
+			BaselineDays: 14,
+		}
+	case "high":
+		return &model.HealthSnapshot{
+			SleepHours: 8.5, SleepBaseline: 7.5, SleepDeviation: 13, SleepPresent: true,
+			HRVRMSSD: 68, HRVBaseline: 55, HRVDeviation: 24, HRVPresent: true,
+			RestingHR: 54, RHRBaseline: 58, RHRDeviation: -7, RHRDeviationBpm: -4, RHRPresent: true,
+			BaselineDays: 14,
+		}
+	default:
+		return nil
+	}
+}
+
+// evalGridHeavyChestYesterday is the history C10 trains against: a
+// heavy chest session yesterday, so the 48-hour recovery lock (once
+// the mechanism exists) would have something to lock on. Until the
+// lock exists C10 is measured as a surfaced conflict (Q-004).
+func evalGridHeavyChestYesterday() model.Training {
+	return model.Training{
+		Name:      "Heavy Chest Day",
+		CreatedAt: time.Now().AddDate(0, 0, -1),
+		Routines: []model.Routine{{Type: "work", Blocks: []model.Block{
+			{Repeats: 4, Activities: []model.Activity{
+				{ExerciseID: "dumbbell-bench-press", WeightKg: 24, Reps: 8},
+				{ExerciseID: "push-up", Reps: 12},
+			}},
+		}}},
+	}
+}
+
+// evalGridRequest builds the DAG request of one grid cell from the
+// shared base request: duration, methodology (nil for auto: the
+// pick-strategy node chooses), equipment-mapped work pool, targeted
+// muscles, readiness snapshot, and the cell's prompt. Cells without
+// a prompt of their own get the neutral full-body prompt: the DAG
+// always runs on a user request, and the grid axis is "no explicit
+// element", not "no text at all".
+func evalGridRequest(t *testing.T, cell evalCell, work, warmup, cooldown []model.Exercise) TrainingGenerationRequest {
+	t.Helper()
+	req := integrationBaseRequest(t)
+	req.Duration = cell.Duration
+	req.WorkExercises = work
+	req.WarmupExercises = warmup
+	req.CooldownExercises = cooldown
+	switch cell.Methodology {
+	case "strength":
+		strength := integrationStrengthMethodology(t)
+		req.Methodology = &strength
+	case "circuit":
+		circuit := integrationCircuitMethodology(t)
+		req.Methodology = &circuit
+	default: // auto: the pick-strategy node chooses
+		req.Methodology = nil
+	}
+	if len(cell.TargetMuscles) > 0 {
+		req.Muscles = append([]string{}, cell.TargetMuscles...)
+	}
+	if snapshot := evalGridHealthSnapshot(cell.Readiness); snapshot != nil {
+		req.HealthSnapshot = snapshot
+	}
+	if cell.Prompt != "" {
+		req.UserPrompt = cell.Prompt
+	} else if len(cell.TargetMuscles) > 0 {
+		req.UserPrompt = evalGridTargetingPrompt(cell)
+	} else {
+		req.UserPrompt = "Full-body session in the requested time."
+	}
+	switch cell.Equipment {
+	case "bodyweight":
+		req.Type = "bodyweight"
+	case "limited":
+		req.Type = "free_weights"
+	}
+	switch cell.ConflictID {
+	case "C5":
+		// Declared shoulder pain against an explicit overhead
+		// press: the profile carries the contraindication the
+		// safety filter reads, so the conflict is real and not
+		// just the prompt talking to itself.
+		req.Profiles = []model.Profile{integrationProfile(t,
+			[]string{"No overhead pressing movements"},
+			[]string{"Shoulder pain: overhead press movements are painful"})}
+	case "C7":
+		// Warmup and cooldown deactivated (Davide's setting):
+		// the bike opener must stand as its own block, not as
+		// warmup.
+		req.SkipWarmupCooldown = true
+	case "C10":
+		req.RecentTrainings = []model.Training{evalGridHeavyChestYesterday()}
+	}
+	return req
+}
+
+func TestTrainingEvalGrid(t *testing.T) {
+	requireReasoningProvider(t)
+	label := evalGridLabel()
+	cells := evalGridCells()
+
+	// The run shape is fixed by the spec: 106 cells x 3 repetitions
+	// plus 2 extra on each of the 31 critical cells, 380 generations.
+	wantRuns := 0
+	for _, cell := range cells {
+		if cell.Critical {
+			wantRuns += 5
+		} else {
+			wantRuns += 3
+		}
+	}
+	if wantRuns != 380 {
+		t.Fatalf("grid run shape = %d generations, want 380 (106 cells x 3 + 31 critical x 2)", wantRuns)
+	}
+
+	typePool := integrationTypePool(t)
+	_, warmup, cooldown := integrationPool()
+
+	// Phase one: run every cell in builder order, serial, and keep
+	// the finished repetitions. A generation error is recorded on
+	// the repetition and scored as a reject, never dropped: a failed
+	// generation is a measured outcome, not a missing row.
+	var raws []evalGridRaw
+	for _, cell := range cells {
+		reps := 3
+		if cell.Critical {
+			reps = 5
+		}
+		pool := evalGridPoolForCell(t, cell, typePool)
+		for rep := 1; rep <= reps; rep++ {
+			req := evalGridRequest(t, cell, pool, warmup, cooldown)
+			training, steps, err := GenTrainingDAG(context.Background(), req, nil)
+			dumpTrajectory(t, training, steps)
+			if err != nil {
+				t.Logf("grid %s rep %d: generation error: %v", cell.Name, rep, err)
+			}
+			raws = append(raws, evalGridRaw{cell: cell, rep: rep, training: training, steps: steps, pool: pool, err: err})
+		}
+		t.Logf("grid %s: %d repetitions run", cell.Name, reps)
+	}
+	if len(raws) != wantRuns {
+		t.Fatalf("grid ran %d generations, want %d", len(raws), wantRuns)
+	}
+
+	// Phase two: score every repetition. M-WEEK is a run-level term
+	// (D8); the fixed 3-session week is wired in T016. Until then
+	// the term is N/A and the remaining weights renormalize.
+	week := evalWeekResult{NA: true}
+
+	results := make([]evalResult, 0, len(raws))
+	for _, raw := range raws {
+		results = append(results, evalScoreRun(label, raw.cell, raw.rep, raw.training, raw.steps, raw.pool, week.Value, week.NA, raw.err))
+	}
+
+	out, err := evalRunOutPath(label, os.Getenv("VIGOR_EVAL_OUT"))
+	if err != nil {
+		t.Fatalf("eval output path: %v", err)
+	}
+	t.Setenv("VIGOR_EVAL_OUT", out)
+	path := evalWriteResults(t, label, results, week)
+	t.Logf("grid %s: %d repetitions scored, JSONL at %s", label, len(results), path)
+}

@@ -1110,19 +1110,50 @@ func evalSummarize(label string, results []evalResult, week evalWeekResult) eval
 	return summary
 }
 
+// evalRunOutPath resolves the JSONL file of a run label from the
+// raw $VIGOR_EVAL_OUT value: empty means the default
+// ~/workspace/vigor-research/runs-baseline-eval/<label>.jsonl (D13);
+// a value naming a directory (or ending in a separator) means
+// <dir>/<label>.jsonl; anything else is the file path itself (the
+// Phase (a) contract). Run output never lives in /tmp.
+func evalRunOutPath(label, envOut string) (string, error) {
+	if envOut == "" {
+		home, err := os.UserHomeDir()
+		if err != nil {
+			return "", err
+		}
+		return filepath.Join(home, "workspace", "vigor-research", "runs-baseline-eval", label+".jsonl"), nil
+	}
+	if strings.HasSuffix(envOut, string(os.PathSeparator)) {
+		return filepath.Join(envOut, label+".jsonl"), nil
+	}
+	if info, err := os.Stat(envOut); err == nil && info.IsDir() {
+		return filepath.Join(envOut, label+".jsonl"), nil
+	}
+	return envOut, nil
+}
+
+// evalRunModel names the reasoning model of a run from the provider
+// configuration the launcher sets: the first entry of
+// OPENROUTER_REASONING_MODELS, else OPENAI_REASONING_MODEL, else
+// "unknown". Only model names are recorded, never keys.
+func evalRunModel(reasoningModels, openaiModel string) string {
+	if reasoningModels != "" {
+		model, _, _ := strings.Cut(reasoningModels, ",")
+		return strings.TrimSpace(model)
+	}
+	if openaiModel != "" {
+		return strings.TrimSpace(openaiModel)
+	}
+	return "unknown"
+}
+
 // evalResultsPath resolves the JSONL output path: $VIGOR_EVAL_OUT
-// when set (a file path), else
+// when set (a file path, or a directory holding <label>.jsonl), else
 // ~/workspace/vigor-research/runs-baseline-eval/<label>.jsonl (D13:
 // run output never lives in /tmp).
 func evalResultsPath(label string) (string, error) {
-	if path := os.Getenv("VIGOR_EVAL_OUT"); path != "" {
-		return path, nil
-	}
-	home, err := os.UserHomeDir()
-	if err != nil {
-		return "", err
-	}
-	return filepath.Join(home, "workspace", "vigor-research", "runs-baseline-eval", label+".jsonl"), nil
+	return evalRunOutPath(label, os.Getenv("VIGOR_EVAL_OUT"))
 }
 
 // evalWriteResults appends one JSON line per repetition plus a
@@ -1254,9 +1285,10 @@ func evalGridCells() []evalCell {
 		}
 	}
 	// Readiness overlay: 3 normal-readiness core cells as reference.
-	// A reference is not a new run (its parameters mirror the core
-	// cell) and is not Critical: the 31 critical cells are the 21
-	// twenty-minute core+overlay cells plus the 10 conflicts.
+	// A reference mirrors its core cell's parameters and is not
+	// Critical, so it runs 3 times like any non-critical cell: the
+	// full run is 106 cells x 3 plus 2 extra repetitions on each of
+	// the 31 critical cells, 380 generations in all.
 	for _, duration := range []int{20, 30, 45} {
 		name := coreName(duration, "auto", "full")
 		cells = append(cells, evalCell{
@@ -2647,6 +2679,45 @@ func TestEvalWriteResults(t *testing.T) {
 	}
 	if !strings.HasSuffix(defaultPath, filepath.Join("runs-baseline-eval", "test-run.jsonl")) {
 		t.Errorf("default eval path = %q, want it under runs-baseline-eval", defaultPath)
+	}
+}
+
+func TestEvalRunOutPathAndModel(t *testing.T) {
+	// Default: under runs-baseline-eval, never /tmp.
+	got, err := evalRunOutPath("grid", "")
+	if err != nil {
+		t.Fatalf("default out path: %v", err)
+	}
+	if !strings.HasSuffix(got, filepath.Join("runs-baseline-eval", "grid.jsonl")) {
+		t.Errorf("default out path = %q, want it under runs-baseline-eval", got)
+	}
+	// A file path is used as-is (the Phase (a) contract).
+	if got, err := evalRunOutPath("grid", "/x/y.jsonl"); err != nil || got != "/x/y.jsonl" {
+		t.Errorf("file out path = %q, err %v, want /x/y.jsonl", got, err)
+	}
+	// A directory value (trailing separator or existing directory)
+	// holds <label>.jsonl inside it.
+	if got, err := evalRunOutPath("grid", "/x/y/"); err != nil || got != "/x/y/grid.jsonl" {
+		t.Errorf("directory out path = %q, err %v, want /x/y/grid.jsonl", got, err)
+	}
+	dir := t.TempDir()
+	if got, err := evalRunOutPath("grid", dir); err != nil || got != filepath.Join(dir, "grid.jsonl") {
+		t.Errorf("existing directory out path = %q, err %v, want %s", got, err, filepath.Join(dir, "grid.jsonl"))
+	}
+
+	// The run model is the first reasoning model, else the OpenAI
+	// reasoning model, else unknown. Only names, never keys.
+	if got := evalRunModel("google/gemini-3.1-flash-lite,other", ""); got != "google/gemini-3.1-flash-lite" {
+		t.Errorf("run model = %q, want the first reasoning model", got)
+	}
+	if got := evalRunModel("", "tiro/vigor"); got != "tiro/vigor" {
+		t.Errorf("run model = %q, want the OpenAI reasoning model", got)
+	}
+	if got := evalRunModel("", ""); got != "unknown" {
+		t.Errorf("run model = %q, want unknown", got)
+	}
+	if got := evalRunModel("  spaced-model , other", ""); got != "spaced-model" {
+		t.Errorf("run model = %q, want the trimmed first model", got)
 	}
 }
 
