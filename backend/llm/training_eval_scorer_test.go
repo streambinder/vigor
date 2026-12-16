@@ -2512,3 +2512,249 @@ func TestEvalGridCells(t *testing.T) {
 		t.Errorf("C5 readiness = %q, want low (declared pain)", byName["conflict-C5-shoulder-pain-press"].Readiness)
 	}
 }
+
+func TestEvalScoreRun_ErrorsAndEdges(t *testing.T) {
+	pool := evalFixturePool()
+	fixtures := evalFixtures()
+	fixture := fixtures[4] // 282a2ed9
+	cell := evalFixtureCell(fixture)
+	training := evalFixtureTraining(t, fixture)
+	steps := evalFixtureSteps(t, fixture)
+
+	// A nil training with no error is a failure, not a panic.
+	got := evalScoreRun("test", cell, 1, nil, steps, pool, 0, true, nil)
+	if !got.Rejected || got.Score != 0 || got.Error == "" {
+		t.Errorf("nil training: rejected %v score %v error %q, want true/0/non-empty", got.Rejected, got.Score, got.Error)
+	}
+
+	// A generation error marks the run rejected with class
+	// generation_error and scores the cell 0, while the metrics
+	// still describe what was produced.
+	got = evalScoreRun("test", cell, 1, training, steps, pool, 0, true, fmt.Errorf("program load node: provider down"))
+	if !got.Rejected || got.RejectClass != "generation_error" || got.Score != 0 {
+		t.Errorf("error run: rejected %v class %q score %v, want true/generation_error/0", got.Rejected, got.RejectClass, got.Score)
+	}
+	if got.COP7Count != 5 {
+		t.Errorf("error run M-COP7 = %d, want 5 (the metrics still describe the output)", got.COP7Count)
+	}
+
+	// A trajectory without a SELECT_EXERCISES step has no selection
+	// to measure: coverage 0, drop 1 (nothing selected, nothing
+	// dropped), primaries still read from TARGET_MUSCLES.
+	targetingOnly := steps[:1]
+	got = evalScoreRun("test", cell, 1, training, targetingOnly, pool, 0, true, nil)
+	if got.COP7 != 0 || got.SelectedWork != 0 || got.DROP != 1 {
+		t.Errorf("no-selection run: COP7 %v selected %d DROP %v, want 0/0/1", got.COP7, got.SelectedWork, got.DROP)
+	}
+	if len(got.Primaries) != 2 {
+		t.Errorf("no-selection run primaries = %v, want the 2 Jev primaries", got.Primaries)
+	}
+
+	// The "time" element kind: an exercise present with a total
+	// duration within one minute of the element's Minutes satisfies
+	// it; further away fails it.
+	timeCell := evalCell{
+		Name: "time-ok", Duration: 20, Methodology: "auto", PromptKind: "exercise",
+		ExplicitElements: []evalExplicitElement{{Kind: "time", ExerciseID: "push-up", Minutes: 5, Label: "push-up time"}},
+	}
+	got = evalScoreRun("test", timeCell, 1, training, steps, pool, 0, true, nil)
+	// 282a2ed9 programs push-up for 4 series x 66 s = 264 s, within
+	// one minute of 5 minutes (300 s).
+	if got.ADH != 1 {
+		t.Errorf("time element in range: M-ADH = %v, want 1.0", got.ADH)
+	}
+	timeCell.ExplicitElements[0].Minutes = 2
+	got = evalScoreRun("test", timeCell, 1, training, steps, pool, 0, true, nil)
+	if got.ADH != 0 || got.Adherence[0].Reason != "duration outside one minute of requested" {
+		t.Errorf("time element out of range: M-ADH = %v reason = %q, want 0", got.ADH, got.Adherence[0].Reason)
+	}
+
+	// An unknown element kind fails with a recorded reason, never
+	// silently.
+	unknownCell := evalCell{
+		Name: "unknown", Duration: 20, Methodology: "auto", PromptKind: "exercise",
+		ExplicitElements: []evalExplicitElement{{Kind: "mystery", ExerciseID: "push-up", Label: "?"}},
+	}
+	got = evalScoreRun("test", unknownCell, 1, training, steps, pool, 0, true, nil)
+	if got.ADH != 0 || got.Adherence[0].Reason != "unknown element kind mystery" {
+		t.Errorf("unknown element: M-ADH = %v reason = %q, want 0/unknown element kind", got.ADH, got.Adherence[0].Reason)
+	}
+}
+
+func TestEvalWriteResults(t *testing.T) {
+	pool := evalFixturePool()
+	week := evalFixtureWeek(t)
+	fixtures := evalFixtures()
+	results := []evalResult{}
+	for _, fixture := range fixtures[:2] { // 4aad6221, 0dfd6269
+		cell := evalFixtureCell(fixture)
+		results = append(results, evalScoreRun("test-run", cell, 1,
+			evalFixtureTraining(t, fixture), evalFixtureSteps(t, fixture), pool, week.Value, week.NA, nil))
+	}
+
+	out := filepath.Join(t.TempDir(), "eval.jsonl")
+	t.Setenv("VIGOR_EVAL_OUT", out)
+	path := evalWriteResults(t, "test-run", results, week)
+	if path != out {
+		t.Errorf("writer path = %q, want %q", path, out)
+	}
+	raw, err := os.ReadFile(out)
+	if err != nil {
+		t.Fatalf("writer output: %v", err)
+	}
+	lines := strings.Split(strings.TrimSpace(string(raw)), "\n")
+	if len(lines) != 3 {
+		t.Fatalf("writer wrote %d lines, want 2 results + 1 summary", len(lines))
+	}
+	var first evalResult
+	if err := json.Unmarshal([]byte(lines[0]), &first); err != nil {
+		t.Fatalf("first result line: %v", err)
+	}
+	if first.Cell != "4aad6221" || first.Label != "test-run" {
+		t.Errorf("first result = cell %q label %q, want 4aad6221/test-run", first.Cell, first.Label)
+	}
+	var summary struct {
+		Kind string `json:"kind"`
+		evalSummary
+	}
+	if err := json.Unmarshal([]byte(lines[2]), &summary); err != nil {
+		t.Fatalf("summary line: %v", err)
+	}
+	if summary.Kind != "summary" || summary.Runs != 2 || summary.Label != "test-run" {
+		t.Errorf("summary = kind %q runs %d label %q, want summary/2/test-run", summary.Kind, summary.Runs, summary.Label)
+	}
+	wantMean := (results[0].Score + results[1].Score) / 2
+	if math.Abs(summary.MeanScore-wantMean) > 1e-9 {
+		t.Errorf("summary mean score = %v, want %v", summary.MeanScore, wantMean)
+	}
+	if summary.SliceMeanScore["25min"] == 0 || summary.SliceMeanScore["45min"] == 0 {
+		t.Errorf("summary slice means = %v, want 25min and 45min entries", summary.SliceMeanScore)
+	}
+	if summary.Week.Value != week.Value {
+		t.Errorf("summary week = %v, want %v", summary.Week.Value, week.Value)
+	}
+	// Both fixture cells are below gate (no_primary in both: M5).
+	if !reflect.DeepEqual(summary.BelowGate, []string{"0dfd6269", "4aad6221"}) {
+		t.Errorf("summary below-gate = %v, want both fixture cells, sorted", summary.BelowGate)
+	}
+
+	// The default path (no env) lives under runs-baseline-eval, never
+	// /tmp (D13).
+	t.Setenv("VIGOR_EVAL_OUT", "")
+	defaultPath, err := evalResultsPath("test-run")
+	if err != nil {
+		t.Fatalf("default eval path: %v", err)
+	}
+	if !strings.HasSuffix(defaultPath, filepath.Join("runs-baseline-eval", "test-run.jsonl")) {
+		t.Errorf("default eval path = %q, want it under runs-baseline-eval", defaultPath)
+	}
+}
+
+// TestEvalScorerEdges covers the small branches the fixture tests do
+// not reach, by calling the scorer helpers directly.
+func TestEvalScorerEdges(t *testing.T) {
+	pool := evalFixturePool()
+
+	// selectionFromSteps (moved helper, D3) parses a selection step
+	// in a unit build; evalParseSelection reports a malformed one.
+	selection := pipeline.ExerciseSelection{Exercises: []pipeline.SelectedExercise{
+		{ExerciseID: "push-up", Phase: "work"},
+	}}
+	raw, _ := json.Marshal(selection)
+	step := model.NewLLMStep(model.LLMStep{Output: string(raw)})
+	step.Step = string(pipeline.StepSelectExercises)
+	if got := selectionFromSteps(t, []model.ModelStep{step}); len(got.Exercises) != 1 || got.Exercises[0].ExerciseID != "push-up" {
+		t.Errorf("selectionFromSteps = %+v, want the one push-up exercise", got)
+	}
+	bad := model.NewLLMStep(model.LLMStep{Output: "{not json"})
+	bad.Step = string(pipeline.StepSelectExercises)
+	if _, err := evalParseSelection([]model.ModelStep{bad}); err == nil {
+		t.Error("evalParseSelection accepts a malformed selection step")
+	}
+	if _, err := evalParseSelection(nil); err == nil {
+		t.Error("evalParseSelection accepts a trajectory without a selection step")
+	}
+
+	// evalFirstWorkExercise on a nil training; evalExerciseSeconds
+	// falls back to reps x 4 s when the activity has no duration.
+	if got := evalFirstWorkExercise(nil); got != "" {
+		t.Errorf("first work exercise of nil = %q, want empty", got)
+	}
+	repsTraining := &model.Training{Routines: []model.Routine{{Type: "work", Blocks: []model.Block{
+		{Repeats: 2, Activities: []model.Activity{{ExerciseID: "push-up", Reps: 10}}},
+	}}}}
+	if got := evalExerciseSeconds(repsTraining, "push-up"); got != 80 {
+		t.Errorf("reps-only exercise seconds = %d, want 80 (2 x 10 x 4 s)", got)
+	}
+
+	// evalExclusionReason and evalConflictSurfaced without a
+	// selection step report nothing, without failing.
+	if got := evalExclusionReason(nil, "push-up"); got != "" {
+		t.Errorf("exclusion reason without selection = %q, want empty", got)
+	}
+	cell := evalCell{ConflictKeywords: []string{"treadmill"}}
+	if evalConflictSurfaced(cell, nil, nil) {
+		t.Error("a conflict with no trajectory must not read as surfaced")
+	}
+
+	// evalSummarize on an empty run; evalOverlayPrompt on an unknown
+	// kind; the week ratio with no pull at all.
+	if got := evalSummarize("empty", nil, evalWeekResult{}); got.Runs != 0 {
+		t.Errorf("empty summary runs = %d, want 0", got.Runs)
+	}
+	if got := evalOverlayPrompt("bogus"); got != "" {
+		t.Errorf("overlay prompt for an unknown kind = %q, want empty", got)
+	}
+	onlyPush := []evalWeekSession{
+		{Fractional: map[string]float64{"chest": 10}},
+		{Fractional: map[string]float64{"chest": 10}},
+	}
+	if got := evalScoreWeek(onlyPush, 3); got.PushPullOK || !math.IsInf(got.PushPullRatio, 1) {
+		t.Errorf("push-only week ratio = %v (OK %v), want +Inf/false", got.PushPullRatio, got.PushPullOK)
+	}
+	empty := []evalWeekSession{{Fractional: map[string]float64{}}, {Fractional: map[string]float64{}}}
+	if got := evalScoreWeek(empty, 3); !got.PushPullOK || got.PushPullRatio != 1 {
+		t.Errorf("empty week ratio = %v (OK %v), want 1.0/true", got.PushPullRatio, got.PushPullOK)
+	}
+
+	// evalFractionalSeries on a nil training and on an exercise
+	// outside the pool: both contribute nothing, without failing.
+	frac, _, loaded := evalFractionalSeries(nil, pool)
+	if frac["chest"] != 0 || len(loaded) != 0 {
+		t.Errorf("nil training fractional = %v loaded = %v, want zeros/empty", frac, loaded)
+	}
+	unknown := &model.Training{Routines: []model.Routine{{Type: "work", Blocks: []model.Block{
+		{Repeats: 3, Activities: []model.Activity{{ExerciseID: "not-in-pool", Reps: 10, Duration: 60}}},
+	}}}}
+	frac, _, loaded = evalFractionalSeries(unknown, pool)
+	if frac["chest"] != 0 || !loaded["not-in-pool"] {
+		t.Errorf("unknown exercise fractional = %v loaded = %v, want zeros but the ID tracked", frac, loaded)
+	}
+
+	// Opener present first but at the wrong duration fails that
+	// element; an absent exercise with no recorded reason says so.
+	steps := []model.ModelStep{evalJevStep(map[string]float64{"chest": 1.7}), step}
+	steps[0].Position, steps[1].Position = 0, 1
+	openerCell := evalCell{
+		Name: "opener-time", Duration: 20, Methodology: "auto", PromptKind: "exercise",
+		ExplicitElements: []evalExplicitElement{{Kind: "opener", ExerciseID: "push-up", Minutes: 1, Label: "push-up"}},
+	}
+	training := &model.Training{
+		Name: "T", Description: "T.", Methodology: "auto",
+		Routines: []model.Routine{{Type: "work", Blocks: []model.Block{
+			{Repeats: 3, Activities: []model.Activity{{ExerciseID: "push-up", Reps: 10, Duration: 100}}},
+		}}},
+	}
+	got := evalScoreRun("test", openerCell, 1, training, steps, pool, 0, true, nil)
+	if got.ADH != 0 || got.Adherence[0].Reason != "opener duration outside one minute of requested" {
+		t.Errorf("opener wrong duration: M-ADH = %v reason = %q", got.ADH, got.Adherence[0].Reason)
+	}
+	absentCell := evalCell{
+		Name: "absent", Duration: 20, Methodology: "auto", PromptKind: "exercise",
+		ExplicitElements: []evalExplicitElement{{Kind: "exercise", ExerciseID: "pull-up", Label: "pull-up"}},
+	}
+	got = evalScoreRun("test", absentCell, 1, training, steps, pool, 0, true, nil)
+	if got.ADH != 0 || got.Adherence[0].Reason != "absent without recorded reason" {
+		t.Errorf("absent exercise: M-ADH = %v reason = %q, want 0/absent without recorded reason", got.ADH, got.Adherence[0].Reason)
+	}
+}
