@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -160,6 +161,77 @@ func TestOpenAIQueryRecordsLatencyAndCost(t *testing.T) {
 		}
 		if res.step.LatencyMs < 15 {
 			t.Fatalf("LatencyMs = %d, want >= 15 (20 ms queue wait)", res.step.LatencyMs)
+		}
+	})
+}
+
+// TestOpenAIQueryRetriesTransientFailures pins the pinned client
+// retry: a call that fails twice with a transient status and then
+// succeeds costs three attempts, a call that never succeeds fails
+// after three attempts, and a non-retryable 4xx is never retried.
+func TestOpenAIQueryRetriesTransientFailures(t *testing.T) {
+	completionBody := `{"id":"stub","object":"chat.completion","created":0,"model":"stub",` +
+		`"choices":[{"index":0,"message":{"role":"assistant","content":"hi"},"finish_reason":"stop"}],` +
+		`"usage":{"prompt_tokens":10,"completion_tokens":20,"total_tokens":30}}`
+	opts := queryOpts{temperature: 0.3, maxTokens: 100, timeout: 10 * time.Second}
+	prompt := model.LLMPrompt{System: "s", User: "u"}
+
+	t.Run("two failures then success", func(t *testing.T) {
+		var attempts atomic.Int32
+		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if attempts.Add(1) < 3 {
+				w.WriteHeader(http.StatusInternalServerError)
+				_, _ = w.Write([]byte(`{"error":{"message":"boom"}}`))
+				return
+			}
+			w.Header().Set("Content-Type", "application/json")
+			_, _ = w.Write([]byte(completionBody))
+		}))
+		defer server.Close()
+		llm := &OpenAI{provider: "openai", model: "stub", client: openAIClient(server.URL, testToken)}
+		step, err := llm.query(prompt, opts)
+		if err != nil {
+			t.Fatalf("query: %v", err)
+		}
+		if step.Output != "hi" {
+			t.Fatalf("Output = %q, want hi", step.Output)
+		}
+		if attempts.Load() != 3 {
+			t.Errorf("attempts = %d, want 3", attempts.Load())
+		}
+	})
+
+	t.Run("exhaustion returns error after three attempts", func(t *testing.T) {
+		var attempts atomic.Int32
+		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			attempts.Add(1)
+			w.WriteHeader(http.StatusInternalServerError)
+			_, _ = w.Write([]byte(`{"error":{"message":"boom"}}`))
+		}))
+		defer server.Close()
+		llm := &OpenAI{provider: "openai", model: "stub", client: openAIClient(server.URL, testToken)}
+		if _, err := llm.query(prompt, opts); err == nil {
+			t.Fatal("query: want error, got nil")
+		}
+		if attempts.Load() != 3 {
+			t.Errorf("attempts = %d, want 3", attempts.Load())
+		}
+	})
+
+	t.Run("non-retryable status is not retried", func(t *testing.T) {
+		var attempts atomic.Int32
+		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			attempts.Add(1)
+			w.WriteHeader(http.StatusBadRequest)
+			_, _ = w.Write([]byte(`{"error":{"message":"bad request"}}`))
+		}))
+		defer server.Close()
+		llm := &OpenAI{provider: "openai", model: "stub", client: openAIClient(server.URL, testToken)}
+		if _, err := llm.query(prompt, opts); err == nil {
+			t.Fatal("query: want error, got nil")
+		}
+		if attempts.Load() != 1 {
+			t.Errorf("attempts = %d, want 1", attempts.Load())
 		}
 	})
 }

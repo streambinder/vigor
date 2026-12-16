@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync/atomic"
 	"testing"
 
 	"github.com/openai/openai-go"
@@ -167,6 +168,70 @@ func TestOpenRouterVectorize(t *testing.T) {
 	if _, err := provider.vectorizeBatch([]string{"a"}); err == nil {
 		t.Error("API error must surface")
 	}
+}
+
+// TestOpenRouterVectorizeRetriesTransientFailures pins the pinned
+// client retry for embeddings: two transient failures then success
+// costs three attempts, and a persistent failure surfaces after
+// three attempts. The production client sets MaxRetries(2); the
+// helper above disables retries, so this test builds its client
+// the way production does.
+func TestOpenRouterVectorizeRetriesTransientFailures(t *testing.T) {
+	retryClient := func(t *testing.T, srv *httptest.Server) *OpenRouter {
+		t.Helper()
+		client := openai.NewClient(
+			option.WithAPIKey("test-key"),
+			option.WithBaseURL(srv.URL),
+			option.WithMaxRetries(2),
+		)
+		return &OpenRouter{model: "test-model", client: client}
+	}
+	reply := func(w http.ResponseWriter) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"data": []map[string]any{
+				{"index": 1, "embedding": []float64{9, 8}},
+				{"index": 0, "embedding": []float64{1, 2}},
+			},
+		})
+	}
+
+	t.Run("two failures then success", func(t *testing.T) {
+		var attempts atomic.Int32
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if attempts.Add(1) < 3 {
+				http.Error(w, `{"error":{"message":"boom"}}`, http.StatusBadGateway)
+				return
+			}
+			reply(w)
+		}))
+		defer srv.Close()
+		vectors, err := retryClient(t, srv).vectorizeBatch([]string{"a", "b"})
+		if err != nil {
+			t.Fatalf("vectorizeBatch: %v", err)
+		}
+		if len(vectors) != 2 || vectors[0][0] != 1 || vectors[1][0] != 9 {
+			t.Fatalf("vectors = %v", vectors)
+		}
+		if attempts.Load() != 3 {
+			t.Errorf("attempts = %d, want 3", attempts.Load())
+		}
+	})
+
+	t.Run("exhaustion returns error after three attempts", func(t *testing.T) {
+		var attempts atomic.Int32
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			attempts.Add(1)
+			http.Error(w, `{"error":{"message":"boom"}}`, http.StatusBadGateway)
+		}))
+		defer srv.Close()
+		if _, err := retryClient(t, srv).vectorizeBatch([]string{"a"}); err == nil {
+			t.Fatal("vectorizeBatch: want error, got nil")
+		}
+		if attempts.Load() != 3 {
+			t.Errorf("attempts = %d, want 3", attempts.Load())
+		}
+	})
 }
 
 func TestGenVectors(t *testing.T) {
