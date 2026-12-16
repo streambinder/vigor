@@ -1,6 +1,9 @@
 package model
 
-import "testing"
+import (
+	"encoding/json"
+	"testing"
+)
 
 // helper to build a minimal training with given methodology and routines
 func makeTraining(methodology string, routines []Routine) Training {
@@ -471,6 +474,88 @@ func TestSetDuration_StopsWhenNoImprovement(t *testing.T) {
 
 	if tr.Routines[0].Blocks[0].Repeats != 1 {
 		t.Errorf("expected 1 repeat (closer to target), got %d", tr.Routines[0].Blocks[0].Repeats)
+	}
+}
+
+// TestSetDuration_Idempotent proves the double application the
+// generation pipeline performs is stable: GenTrainingDAG scales the
+// program to the requested duration, and the service validation
+// applies SetDuration a second time before ValidateDuration. A
+// second call must leave the training byte-identical, whether the
+// first call landed in band or ran out of scaling room.
+func TestSetDuration_Idempotent(t *testing.T) {
+	snapshot := func(tr *Training) string {
+		data, err := json.Marshal(tr)
+		if err != nil {
+			t.Fatalf("marshal training: %v", err)
+		}
+		return string(data)
+	}
+
+	cases := []struct {
+		name     string
+		training Training
+		minutes  int
+	}{
+		{
+			// circuit shape from the quantified runs: 7 work
+			// activities at 3 repeats, warmup+cooldown present
+			name: "circuit 20m lands in band",
+			training: makeTraining("circuit", []Routine{
+				routine("warmup", 0, []Block{
+					block(1, 0, []Activity{act(60, 0, 0), act(60, 0, 0)}),
+				}),
+				routine("work", 0, []Block{
+					block(3, 60, []Activity{
+						act(0, 10, 15), act(0, 10, 15), act(0, 10, 15), act(0, 10, 15),
+						act(0, 10, 15), act(0, 10, 15), act(0, 10, 15),
+					}),
+				}),
+				routine("cooldown", 0, []Block{
+					block(1, 0, []Activity{act(60, 0, 0), act(60, 0, 0)}),
+				}),
+			}),
+			minutes: 20,
+		},
+		{
+			// unreachable target: no repeat count lands in band,
+			// the scaler must still settle instead of oscillating
+			name: "strength 11m unreachable stays put",
+			training: makeTraining("strength", []Routine{
+				routine("work", 0, []Block{
+					block(1, 0, []Activity{act(600, 0, 0)}),
+				}),
+			}),
+			minutes: 11,
+		},
+		{
+			name: "amrap 30m cap",
+			training: makeTraining("amrap", []Routine{
+				routine("warmup", 0, []Block{
+					block(1, 0, []Activity{act(120, 0, 0)}),
+				}),
+				routine("work", 0, []Block{
+					block(1, 0, []Activity{act(0, 10, 0)}),
+				}),
+				routine("cooldown", 0, []Block{
+					block(1, 0, []Activity{act(60, 0, 0)}),
+				}),
+			}),
+			minutes: 30,
+		},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			tr := tc.training
+			tr.SetDuration(tc.minutes)
+			afterFirst := snapshot(&tr)
+			tr.SetDuration(tc.minutes)
+			if afterSecond := snapshot(&tr); afterSecond != afterFirst {
+				t.Errorf("second SetDuration(%d) changed the training:\nfirst:  %s\nsecond: %s",
+					tc.minutes, afterFirst, afterSecond)
+			}
+		})
 	}
 }
 

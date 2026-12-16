@@ -450,6 +450,21 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// assemble training from load programming + creative copy
 	training := assembleTraining(loadResult, creativeResult, strategyResult)
 
+	// the duration policy lives in one place: the DAG scales the
+	// program to the requested duration, exactly as the service
+	// validation does downstream. Without this the test measured the
+	// raw load while production measured the scaled load, and the
+	// two never agreed. Explicit programs keep their own length:
+	// production never enforces duration on them either
+	// (service/training.go, enforceDuration: !explicitProgram).
+	// The service applies SetDuration a second time; that is stable
+	// — the scaler only moves when a step gets closer to the target,
+	// and a scaled program has no such step left
+	// (model.TestSetDuration_Idempotent).
+	if req.Duration > 0 && !explicitProgram {
+		training.SetDuration(req.Duration)
+	}
+
 	// structure is a progress-only stage: the load node already emits structured
 	// output, so no dedicated step row is persisted for it
 	progress(pipeline.StepStructure)
