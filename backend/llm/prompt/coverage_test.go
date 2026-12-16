@@ -89,8 +89,8 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 		progressions, "high", "moderate",
 		modifiers, map[string][]float64{"weighted-vest": {5, 10}},
 		facts, []string{"barbell"}, []string{"cable"},
-		false, 45, "requested program text")
-	outputs["loadUserBare"] = NodeLoadUser(nil, nil, nil, nil, "", "", nil, nil, nil, nil, nil, true, 30, "")
+		false, 45, "requested program text", 2)
+	outputs["loadUserBare"] = NodeLoadUser(nil, nil, nil, nil, "", "", nil, nil, nil, nil, nil, true, 30, "", 0)
 
 	strategy := pipeline.Strategy{Methodology: "strength"}
 	targeting := pipeline.MuscleTargeting{PrimaryMuscles: []string{"quads"}, SecondaryMuscles: []string{"core"}, AvoidMuscles: []string{"shoulders"}}
@@ -152,7 +152,7 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	StreamNodeExercisesSystem(w, false, 4, 8, true, "schema", "", nil)
 	StreamNodeExercisesUser(w, "strength", []string{"quads"}, []string{"core"}, []string{"shoulders"}, []string{"overhead"}, []string{"burpee"}, exercises, exercises, exercises, exercises, []string{"squat"}, facts, false)
 	StreamNodeLoadSystem(w, methodology, true, true, false)
-	StreamNodeLoadUser(w, selected, map[string]string{"squat": "reps"}, map[string]bool{"squat": true}, progressions, "high", "moderate", modifiers, map[string][]float64{"band": {2.5}}, facts, []string{"barbell"}, nil, false, 45, "program")
+	StreamNodeLoadUser(w, selected, map[string]string{"squat": "reps"}, map[string]bool{"squat": true}, progressions, "high", "moderate", modifiers, map[string][]float64{"band": {2.5}}, facts, []string{"barbell"}, nil, false, 45, "program", 2)
 	StreamNodeStrategySystem(w, nil, methodologies, map[string]int{"circuit": 3}, false)
 	StreamNodeStrategyUser(w, []model.Goal{{ID: "g"}}, 0.5, 1, "why", "facts", "prompt", 40, true)
 	StreamRefineSystem(w, "italian")
@@ -171,7 +171,7 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	WriteNodeExercisesSystem(&buf, true, 1, 2, false, "", "", nil)
 	WriteNodeExercisesUser(&buf, "mobility", []string{"core"}, nil, nil, nil, nil, exercises, nil, nil, nil, nil, nil, true)
 	WriteNodeLoadSystem(&buf, methodology, false, false, true)
-	WriteNodeLoadUser(&buf, nil, nil, nil, nil, "", "", nil, nil, nil, nil, nil, true, 20, "")
+	WriteNodeLoadUser(&buf, nil, nil, nil, nil, "", "", nil, nil, nil, nil, nil, true, 20, "", 0)
 	WriteNodeStrategySystem(&buf, methodology, nil, nil, true)
 	WriteNodeStrategyUser(&buf, nil, 1, 1, "", "", "", 30, false)
 	WriteRefineSystem(&buf, "italian")

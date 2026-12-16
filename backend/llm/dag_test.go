@@ -59,6 +59,46 @@ func TestExerciseCountBand_MissingDensityFallsBack(t *testing.T) {
 	}
 }
 
+func TestLoadRepeatGuide(t *testing.T) {
+	tests := []struct {
+		name          string
+		methodology   string
+		duration      int
+		workExercises int
+		explicit      bool
+		want          int
+	}{
+		// the quantified short durations: the guide must pull the load
+		// off the standard 3-round circuit and onto 2 rounds
+		{"circuit 20m 7 work", "circuit", 20, 7, false, 2},
+		{"circuit 15m 5 work", "circuit", 15, 5, false, 2},
+		{"circuit 25m 7 work", "circuit", 25, 7, false, 2},
+		// longer sessions keep 3 rounds: the 30m production shape
+		// (8 exercises x 3 rounds) and the 60m cap
+		{"circuit 30m 8 work", "circuit", 30, 8, false, 3},
+		{"circuit 60m 8 work", "circuit", 60, 8, false, 3},
+		{"strength 45m 6 work", "strength", 45, 6, false, 3},
+		// a very short session still programs one round, never zero
+		{"circuit 10m 3 work", "circuit", 10, 3, false, 1},
+		// no guidance where repeats do not set the duration or the
+		// source schema is the spec
+		{"explicit program", "circuit", 20, 7, true, 0},
+		{"amrap", "amrap", 20, 7, false, 0},
+		{"emom", "emom", 20, 7, false, 0},
+		{"zero duration", "circuit", 0, 7, false, 0},
+		{"zero work exercises", "circuit", 20, 0, false, 0},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := loadRepeatGuide(tt.methodology, tt.duration, tt.workExercises, tt.explicit); got != tt.want {
+				t.Errorf("loadRepeatGuide(%q, %d, %d, %v) = %d, want %d",
+					tt.methodology, tt.duration, tt.workExercises, tt.explicit, got, tt.want)
+			}
+		})
+	}
+}
+
 func TestResolvePrimaryMuscles(t *testing.T) {
 	coverage := map[string]int{"chest": 8, "back": 6, "legs": 4}
 
