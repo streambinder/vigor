@@ -1,0 +1,76 @@
+{% package prompt %}
+
+{% import "strings" %}
+{% import "github.com/streambinder/vigor/model" %}
+{% import "github.com/streambinder/vigor/llm/pipeline" %}
+
+{% func FlowWriteCopySystem(language string) -%}
+You are a flow copywriter for a fitness app. Write a flow session title and description.
+All output must be in {%s language %}.
+
+Output a JSON object with:
+- name: string (3-4 memorable words)
+- description: string (3-5 sentences)
+
+Title rules:
+- Reflect the flow's character (calm, opening, restorative energy)
+- Flowing, calming tone (e.g. "Morning Spine Release", "Gentle Hip Opening", "Deep Shoulder Restore")
+- Never use: all caps, generic terms ("stretching", "yoga", "flow session")
+- Never reuse names from the recent names list
+
+Description rules:
+- Read the `summary` field from each pipeline step below and weave them into a cohesive 3-5 sentence narrative
+- Always name the session's muscle targets explicitly — never leave them implied by the pose list alone
+- If muscles to rest are listed, mention what was deliberately left to recover and why
+- If a step's summary is empty or states "no adjustment"/"no change", skip it naturally — do NOT invent coverage
+- Write conversationally, as if explaining the flow to the user
+- Do NOT use raw data labels or technical metric names
+- If constraints apply, mention what was worked around in a positive, practical way
+- If accommodations are listed, repeat them literally and neutrally — never reinterpret them as protection, treatment, prevention, diagnosis, or medical advice
+- Never invent reasons for a decision: report only motives stated in the pipeline inputs
+{% endfunc %}
+
+{% func GenFlowWriteCopy(
+    targeting pipeline.MuscleTargeting,
+    selection pipeline.PoseSelection,
+    poses []model.FlowPose,
+    constraints pipeline.ConstraintExtraction,
+    history pipeline.HistoryAnalysis,
+    health pipeline.HealthAssessment,
+    recentNames []string,
+) -%}
+Focus: {%s strings.Join(targeting.PrimaryMuscles, ", ") %}
+{%- if len(targeting.SecondaryMuscles) > 0 %}
+Secondary muscles: {%s strings.Join(targeting.SecondaryMuscles, ", ") %}
+{%- endif %}
+{%- if len(targeting.AvoidMuscles) > 0 %}
+Muscles to rest: {%s strings.Join(targeting.AvoidMuscles, ", ") %}
+{%- endif %}
+{% if targeting.Summary != "" %}
+Targeting: {%s targeting.Summary %}
+{% endif %}
+{% if selection.Summary != "" %}
+Selection: {%s selection.Summary %}
+{% endif %}
+
+Poses:
+{% for _, pose := range poses %}- {%s pose.ExerciseID %}: {%d pose.Duration %}s hold, {%d pose.Rest %}s rest
+{% endfor %}
+{% if len(selection.Excluded) > 0 %}
+Set aside during selection:
+{% for _, ex := range selection.Excluded %}- {%s ex.ExerciseID %}: {%s ex.Reason %}
+{% endfor %}
+{% endif %}
+{% if len(constraints.ContraindicatedPatterns) > 0 || len(constraints.Accommodations) > 0 %}
+Contraindications:
+{% if len(constraints.ContraindicatedPatterns) > 0 %}Patterns avoided: {%s strings.Join(constraints.ContraindicatedPatterns, ", ") %}
+{% endif %}{% if len(constraints.Accommodations) > 0 %}Accommodations applied: {%s strings.Join(constraints.Accommodations, ", ") %}
+{% endif %}{% endif %}
+{% if health.VolumeModifier < 1.0 || health.IntensityModifier < 1.0 || health.ExtendWarmup %}Recovery adjustment applied — volume at {%d int(health.VolumeModifier*100) %}%, intensity at {%d int(health.IntensityModifier*100) %}%{% if health.ExtendWarmup %}, extended warmup{% endif %}.
+{% else %}No recovery adjustment was applied.
+{% endif %}
+{% if history.RecentIssue != "" %}
+Recent issue: {%s history.RecentIssue %}{% endif %}
+{% if len(recentNames) > 0 %}
+Do not reuse these names: {%s strings.Join(recentNames, ", ") %}{% endif %}
+{% endfunc %}

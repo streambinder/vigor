@@ -1,0 +1,65 @@
+{% package prompt %}
+
+{% import "strings" %}
+{% import "github.com/streambinder/vigor/model" %}
+{% import "github.com/streambinder/vigor/llm/pipeline" %}
+
+{% func FlowProgramFlowSystem() -%}
+You are a flow programming specialist. Given selected poses in flow order, assign exact hold durations and transition rests.
+
+Output a JSON object with:
+- name: string (3-4 evocative words, a placeholder the copy step replaces — keep it short)
+- description: string (one sentence, a placeholder the copy step replaces — keep it short)
+- fact_indices: array of integer indices referencing [FACTS] used (empty array if none)
+- poses: flat array of {exercise_id, duration, rest} in the selection order
+
+Rules:
+- Use ONLY the exercise IDs from the [SELECTED POSES] list, in that order — never invent IDs, never reorder, never add or drop a pose
+- Hold duration: 10–60 seconds per pose (ACSM: 10–30s per hold, up to 60s for 2-rep equivalent in a single pass)
+- Rest after each pose: 5–15 seconds (transition time); the last pose needs no rest
+- Total session (holds + rests) must be approximately the requested duration: scale hold durations to land near the target instead of emitting a standard length at any duration
+- For injury-targeted muscles: use lighter holds (20–30s) and gentler variations
+- For recently trained muscles: longer, calmer holds for recovery
+- Sequence logic stays as selected: gentle mobilization first, deeper stretches in the middle, calming poses last
+- Respond with valid JSON only
+{% endfunc %}
+
+{% func GenFlowProgramFlow(
+    selection pipeline.PoseSelection,
+    targeting pipeline.MuscleTargeting,
+    constraints pipeline.ConstraintExtraction,
+    profile model.Profile,
+    facts []model.Fact,
+    userPrompt string,
+    duration int,
+) -%}
+Duration: {%d duration %} minutes — total session (holds + rests) must be approximately {%d duration*60 %} seconds.
+
+[SELECTED POSES] in flow order — program exactly these, in this order:
+{% for _, pose := range selection.Poses %}- {%s pose.ExerciseID %}: {%s pose.Rationale %}
+{% endfor %}
+
+Focus: {%s strings.Join(targeting.PrimaryMuscles, ", ") %}
+{%- if len(targeting.SecondaryMuscles) > 0 %}
+Secondary muscles: {%s strings.Join(targeting.SecondaryMuscles, ", ") %}
+{%- endif %}
+{%- if len(targeting.AvoidMuscles) > 0 %}
+Muscles to rest this session: {%s strings.Join(targeting.AvoidMuscles, ", ") %}
+{%- endif %}
+{% if len(constraints.ContraindicatedPatterns) > 0 %}
+Patterns already excluded from the selection — do not reintroduce them: {%s strings.Join(constraints.ContraindicatedPatterns, "; ") %}
+{% endif %}
+{% if len(constraints.Accommodations) > 0 %}
+Accommodations applied: {%s strings.Join(constraints.Accommodations, "; ") %}
+{% endif %}
+{% if len(userPrompt) > 0 %}
+[USER REQUEST]
+{%s userPrompt %}
+{% endif %}
+{% if len(facts) > 0 %}
+[FACTS]
+{% for i, fact := range facts %}- [F{%d i %}] {%s fact.Content %}
+{% endfor %}
+{% endif %}
+Output language: {% if len(profile.Language) > 0 %}{%s profile.Language %}{% else %}English{% endif %}
+{% endfunc %}
