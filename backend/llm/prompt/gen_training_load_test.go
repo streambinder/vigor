@@ -35,6 +35,7 @@ func TestNodeLoadRequestedProgramSection(t *testing.T) {
 		nil, nil,
 		false, 35,
 		"1 pull-up, then 2 pull-ups, up to 10 and back down",
+		0,
 	)
 	if !strings.Contains(user, "[REQUESTED PROGRAM]\n1 pull-up, then 2 pull-ups, up to 10 and back down") {
 		t.Fatalf("explicit load user prompt misses the requested program section: %q", user)
@@ -48,9 +49,40 @@ func TestNodeLoadRequestedProgramSection(t *testing.T) {
 		nil, nil,
 		false, 35,
 		"",
+		0,
 	)
 	if strings.Contains(plain, "[REQUESTED PROGRAM]") {
 		t.Fatal("non-explicit load user prompt carries the requested program section")
+	}
+}
+
+func TestNodeLoadTargetRoundsLine(t *testing.T) {
+	guided := NodeLoadUser(
+		[]pipeline.SelectedExercise{}, map[string]string{}, map[string]bool{},
+		nil,
+		"medium", "high",
+		nil, nil, nil,
+		nil, nil,
+		false, 20,
+		"",
+		2,
+	)
+	if !strings.Contains(guided, "Target rounds: 2 for the work block(s) — the session must total about 20 minutes. Warmup and cooldown: one round each.") {
+		t.Fatalf("guided load user prompt misses the target rounds line: %q", guided)
+	}
+
+	unguided := NodeLoadUser(
+		[]pipeline.SelectedExercise{}, map[string]string{}, map[string]bool{},
+		nil,
+		"medium", "high",
+		nil, nil, nil,
+		nil, nil,
+		false, 20,
+		"",
+		0,
+	)
+	if strings.Contains(unguided, "Target rounds:") {
+		t.Fatal("unguided load user prompt carries a target rounds line")
 	}
 }
 

@@ -2540,6 +2540,54 @@ func exerciseCountBand(methodology *model.Methodology, durationMinutes int) (int
 	return minCount, maxCount
 }
 
+// loadRepeatGuide computes the deterministic round target the load node
+// should aim at: the work budget (requested minutes minus the warmup and
+// cooldown allowance) divided by the estimated cost of one round of the
+// selected work exercises. It is the load-side equivalent of
+// exerciseCountBand: the selection is scaled to the duration, so the
+// load must be too — before this guide the load prompt told the model
+// the duration was adjusted server-side, and it emitted a standard
+// 3-round circuit at any duration (repeats 2-5, never 1, in 25/25
+// quantified runs; median overshoot +36-84%).
+//
+// Calibration from those 25 runs (16/12/2026, 15/20/25 min, synthetic
+// pool and real catalog): one round costs a median 61 s per work
+// activity (range 51-85 s); warmup+cooldown cost a median 420 s
+// (range 240-570 s). The estimate rounds down unless it clears the
+// next integer by 0.6: the server scaler can double repeats but the
+// observed failure is overshoot, so the guide errs low. The result is
+// clamped to [1, 3] — a 60-minute session still programs 3 rounds.
+//
+// No guidance (0) for explicit programs (the source schema is the
+// spec), for amrap (duration is a time cap, repeats do not set it),
+// for emom (one repeat is exactly 60 s, so the repeat grid is already
+// finer than the tolerance band), and when the inputs cannot support
+// an estimate.
+func loadRepeatGuide(methodologyID string, durationMinutes, workExercises int, explicitProgram bool) int {
+	if explicitProgram || durationMinutes <= 0 || workExercises <= 0 {
+		return 0
+	}
+	switch methodologyID {
+	case "amrap", "emom":
+		return 0
+	}
+	const (
+		warmupCooldownAllowanceSecs = 420 // median warmup+cooldown, 25 quantified runs
+		secsPerActivityPerRound     = 60  // median one-round cost per work activity
+		maxRounds                   = 3
+	)
+	workBudget := durationMinutes*60 - warmupCooldownAllowanceSecs
+	estimate := float64(workBudget)/float64(workExercises*secsPerActivityPerRound) + 0.4
+	rounds := int(estimate)
+	if rounds < 1 {
+		rounds = 1
+	}
+	if rounds > maxRounds {
+		rounds = maxRounds
+	}
+	return rounds
+}
+
 // runExercisesNode executes the exercise selection node.
 func runExercisesNode(
 	ctx context.Context,
@@ -2976,6 +3024,17 @@ func runLoadNode(
 	requestedProgram string,
 	retryFeedback string,
 ) (pipeline.LoadProgramming, model.ModelStep, error) {
+	// the load-side duration guide: the server scaler only moves
+	// repeats within [1, 2x] of what the model emits, so the model
+	// must start near the target instead of emitting a standard
+	// 3-round circuit at any duration (see loadRepeatGuide).
+	workExercises := 0
+	for _, ex := range exercises.Exercises {
+		if ex.Phase == "work" {
+			workExercises++
+		}
+	}
+	targetRounds := loadRepeatGuide(methodology.ID, duration, workExercises, explicitProgram)
 	p := model.LLMPrompt{
 		System: prompt.NodeLoadSystem(methodology, len(modifiers) > 0, len(modifierVariants) > 0, explicitProgram),
 		User: prompt.NodeLoadUser(
@@ -2984,7 +3043,7 @@ func runLoadNode(
 			strategy.VolumeTarget, strategy.IntensityTarget,
 			modifiers, modifierVariants, facts,
 			equipmentIDs, favoriteEquipmentIDs,
-			skipWarmupCooldown, duration, requestedProgram,
+			skipWarmupCooldown, duration, requestedProgram, targetRounds,
 		),
 	}
 	p.User += retryFeedbackNote(retryFeedback)

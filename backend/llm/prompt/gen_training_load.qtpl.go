@@ -49,7 +49,7 @@ Rules:
 	}
 	qw422016.N().S(`
 - modifiers: only IDs from the [MODIFIERS] list — never invent modifiers or use instructions like "per side", "each side", "slow tempo" as modifier IDs
-- Duration is adjusted server-side by scaling block repeats — focus on structure quality
+- Duration is adjusted server-side only by scaling block repeats within [1, 2×] of what you emit — emit repeats already close to the target rounds in the request, then focus on structure quality
 `)
 	if explicitProgram {
 		qw422016.N().S(`- The [REQUESTED PROGRAM] section is this session's spec, not inspiration: reproduce its rep schemes, progressions and round structure verbatim
@@ -117,6 +117,7 @@ func StreamNodeLoadUser(qw422016 *qt422016.Writer,
 	skipWarmupCooldown bool,
 	duration int,
 	requestedProgram string,
+	targetRounds int,
 ) {
 	qw422016.N().S(`Duration: `)
 	qw422016.N().D(duration)
@@ -125,6 +126,16 @@ func StreamNodeLoadUser(qw422016 *qt422016.Writer,
 	qw422016.N().S(`. Intensity: `)
 	qw422016.E().S(intensityTarget)
 	qw422016.N().S(`.
+`)
+	if targetRounds > 0 {
+		qw422016.N().S(`Target rounds: `)
+		qw422016.N().D(targetRounds)
+		qw422016.N().S(` for the work block(s) — the session must total about `)
+		qw422016.N().D(duration)
+		qw422016.N().S(` minutes. Warmup and cooldown: one round each.
+`)
+	}
+	qw422016.N().S(`
 `)
 	if requestedProgram != "" {
 		qw422016.N().S(`
@@ -272,9 +283,10 @@ func WriteNodeLoadUser(qq422016 qtio422016.Writer,
 	skipWarmupCooldown bool,
 	duration int,
 	requestedProgram string,
+	targetRounds int,
 ) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamNodeLoadUser(qw422016, exercises, exerciseModes, weightedExercises, progressions, volumeTarget, intensityTarget, modifiers, modifierVariants, facts, equipmentIDs, favoriteEquipmentIDs, skipWarmupCooldown, duration, requestedProgram)
+	StreamNodeLoadUser(qw422016, exercises, exerciseModes, weightedExercises, progressions, volumeTarget, intensityTarget, modifiers, modifierVariants, facts, equipmentIDs, favoriteEquipmentIDs, skipWarmupCooldown, duration, requestedProgram, targetRounds)
 	qt422016.ReleaseWriter(qw422016)
 }
 
@@ -293,9 +305,10 @@ func NodeLoadUser(
 	skipWarmupCooldown bool,
 	duration int,
 	requestedProgram string,
+	targetRounds int,
 ) string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WriteNodeLoadUser(qb422016, exercises, exerciseModes, weightedExercises, progressions, volumeTarget, intensityTarget, modifiers, modifierVariants, facts, equipmentIDs, favoriteEquipmentIDs, skipWarmupCooldown, duration, requestedProgram)
+	WriteNodeLoadUser(qb422016, exercises, exerciseModes, weightedExercises, progressions, volumeTarget, intensityTarget, modifiers, modifierVariants, facts, equipmentIDs, favoriteEquipmentIDs, skipWarmupCooldown, duration, requestedProgram, targetRounds)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016
