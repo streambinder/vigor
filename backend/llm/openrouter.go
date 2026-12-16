@@ -37,18 +37,4 @@ func init() {
 			providerOrder: order,
 		})
 	}
-
-	// structuring models: deterministic JSON extraction
-	structuringModels := os.Getenv("OPENROUTER_STRUCTURING_MODELS")
-	for m := range strings.SplitSeq(structuringModels, ",") {
-		if m == "" {
-			continue
-		}
-		structuringProviders = append(structuringProviders, &OpenAI{
-			provider:      "openrouter",
-			model:         m,
-			client:        client,
-			providerOrder: order,
-		})
-	}
 }
