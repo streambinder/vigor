@@ -53,31 +53,3 @@ func FlowReasoningSystem() string {
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016
 }
-
-func StreamFlowSystem(qw422016 *qt422016.Writer) {
-	qw422016.N().S(`You are a mobility data extraction assistant. Parse the flow session reasoning into strict JSON format.
-
-CONSTRAINTS:
-- Use ONLY exercise IDs from the [EXERCISES] list provided in the reasoning. Never invent IDs.
-- Never include poses contraindicated by injuries.
-- Respond with valid JSON only.
-- fact_indices: array of 0-based indices referencing [FN] markers used from [FACTS].
-- poses: flat list of objects with exercise_id, duration (seconds, 10–60), rest (seconds, 5–15).
-- Minimum 4 poses, maximum 40.
-- The name and description fields MUST be written in the same language as the reasoning output — never translate them to English.
-`)
-}
-
-func WriteFlowSystem(qq422016 qtio422016.Writer) {
-	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamFlowSystem(qw422016)
-	qt422016.ReleaseWriter(qw422016)
-}
-
-func FlowSystem() string {
-	qb422016 := qt422016.AcquireByteBuffer()
-	WriteFlowSystem(qb422016)
-	qs422016 := string(qb422016.B)
-	qt422016.ReleaseByteBuffer(qb422016)
-	return qs422016
-}
