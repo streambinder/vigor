@@ -160,7 +160,7 @@ func TestEnsureTargetedMuscleCoverage(t *testing.T) {
 		}
 		got, injected := ensureTargetedMuscleCoverage(
 			selection, targeting, []string{"chest", "back", "core"},
-			candidates, nil, false, []string{"overhead-hanging"}, nil,
+			candidates, nil, false, []string{"overhead-hanging"}, nil, 0,
 		)
 		if injected["back"] != "bodyweight-row" {
 			t.Fatalf("injected = %v, want back -> bodyweight-row", injected)
@@ -186,7 +186,7 @@ func TestEnsureTargetedMuscleCoverage(t *testing.T) {
 		}
 		_, injected := ensureTargetedMuscleCoverage(
 			selection, targeting, []string{"chest", "back"},
-			candidates, nil, false, []string{"overhead-hanging"}, nil,
+			candidates, nil, false, []string{"overhead-hanging"}, nil, 0,
 		)
 		if len(injected) != 0 {
 			t.Errorf("injected = %v, want none", injected)
@@ -199,7 +199,7 @@ func TestEnsureTargetedMuscleCoverage(t *testing.T) {
 		}
 		_, injected := ensureTargetedMuscleCoverage(
 			selection, targeting, []string{"chest"},
-			candidates, nil, false, []string{"overhead-hanging"}, nil,
+			candidates, nil, false, []string{"overhead-hanging"}, nil, 0,
 		)
 		if len(injected) != 0 {
 			t.Errorf("injected = %v, want none", injected)
@@ -212,7 +212,7 @@ func TestEnsureTargetedMuscleCoverage(t *testing.T) {
 		}
 		_, injected := ensureTargetedMuscleCoverage(
 			selection, targeting, []string{"chest", "back"},
-			candidates, nil, false, []string{"overhead-hanging"}, []string{"bodyweight-row"},
+			candidates, nil, false, []string{"overhead-hanging"}, []string{"bodyweight-row"}, 0,
 		)
 		if len(injected) != 0 {
 			t.Errorf("injected = %v, want none", injected)
@@ -225,15 +225,65 @@ func TestEnsureTargetedMuscleCoverage(t *testing.T) {
 		}
 		if _, injected := ensureTargetedMuscleCoverage(
 			selection, targeting, []string{"chest", "back"},
-			candidates, nil, true, []string{"overhead-hanging"}, nil,
+			candidates, nil, true, []string{"overhead-hanging"}, nil, 0,
 		); len(injected) != 0 {
 			t.Errorf("explicit program injected = %v, want none", injected)
 		}
 		if _, injected := ensureTargetedMuscleCoverage(
 			selection, targeting, nil,
-			candidates, nil, false, []string{"overhead-hanging"}, nil,
+			candidates, nil, false, []string{"overhead-hanging"}, nil, 0,
 		); len(injected) != 0 {
 			t.Errorf("no-request injected = %v, want none", injected)
+		}
+	})
+
+	t.Run("muscle covered only as secondary needs no substitute", func(t *testing.T) {
+		// coverage counts any muscle position, like the trajectory
+		// metric: arms is trained secondarily by the push-up, so no
+		// arms-primary substitute is injected even though no selected
+		// exercise has arms as its primary muscle.
+		multi := []model.Exercise{
+			{ID: "push-up", Muscles: []string{"chest", "arms"}},
+			{ID: "curl", Muscles: []string{"arms"}},
+			{ID: "bodyweight-row", Muscles: []string{"back"}},
+		}
+		selection := pipeline.ExerciseSelection{
+			Exercises: []pipeline.SelectedExercise{{ExerciseID: "push-up", Phase: "work"}},
+		}
+		_, injected := ensureTargetedMuscleCoverage(
+			selection, targeting, []string{"chest", "arms", "back"},
+			multi, nil, false, nil, nil, 0,
+		)
+		if len(injected) != 1 || injected["back"] != "bodyweight-row" {
+			t.Errorf("injected = %v, want only back -> bodyweight-row", injected)
+		}
+	})
+
+	t.Run("density band caps injections in targeting order", func(t *testing.T) {
+		// selection holds 1 work exercise, band cap 2: room for one
+		// injection only, and the first gap in targeting order (back)
+		// wins over the later one (core).
+		selection := pipeline.ExerciseSelection{
+			Exercises: []pipeline.SelectedExercise{{ExerciseID: "push-up", Phase: "work"}},
+		}
+		got, injected := ensureTargetedMuscleCoverage(
+			selection, targeting, []string{"chest", "back", "core"},
+			candidates, nil, false, []string{"overhead-hanging"}, nil, 2,
+		)
+		if len(injected) != 1 || injected["back"] != "bodyweight-row" {
+			t.Errorf("injected = %v, want only back -> bodyweight-row", injected)
+		}
+		if len(got.Exercises) != 2 {
+			t.Errorf("got %d exercises, want 2 (selection + 1 injection)", len(got.Exercises))
+		}
+
+		// cap at the current work count: no room, no injection.
+		_, injected = ensureTargetedMuscleCoverage(
+			selection, targeting, []string{"chest", "back", "core"},
+			candidates, nil, false, []string{"overhead-hanging"}, nil, 1,
+		)
+		if len(injected) != 0 {
+			t.Errorf("injected = %v, want none at a full band", injected)
 		}
 	})
 }

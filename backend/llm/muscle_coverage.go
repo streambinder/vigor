@@ -119,9 +119,24 @@ func ensureMuscleCoverage(
 // copy node, as before. Explicit programs are left untouched: they must
 // transcribe their source schema faithfully.
 //
-// It returns the updated selection plus the injected muscle -> exercise
-// ID map, used downstream to enforce that the substitutes survive
-// program load.
+// Coverage here counts a muscle in ANY position of a selected work
+// exercise, aligned with the coverage metric the trajectories assert
+// (analyzeSelection counts any position): a muscle trained secondarily
+// is trained, so it needs no substitute. The injection is a safety net
+// against total loss after the contraindication filter, not a
+// primary-service guarantee — serving a Jev primary with a primary
+// exercise (M1) stays the selection node's responsibility. Calibration
+// coverage keeps its primary-only definition: proficiency is recorded
+// from primary work alone.
+//
+// The injection also respects the duration budget: maxWorkExercises is
+// the selection density band's cap for this duration (<= 0: uncapped),
+// and injections stop once the work selection reaches it. Before this
+// cap the injection pushed 15-minute selections from 5 to 6-7 work
+// exercises — above the band max of 5 — and each injected exercise
+// added ~2-4 minutes to the single work block the load multiplies by
+// repeats. A muscle the cap blocks stays uncovered and is reported
+// downstream, as a muscle with no safe candidate is.
 func ensureTargetedMuscleCoverage(
 	selection pipeline.ExerciseSelection,
 	targeting pipeline.MuscleTargeting,
@@ -131,10 +146,32 @@ func ensureTargetedMuscleCoverage(
 	explicitProgram bool,
 	contraindicatedPatterns []string,
 	avoidExercises []string,
+	maxWorkExercises int,
 ) (pipeline.ExerciseSelection, map[string]string) {
 	injected := make(map[string]string)
 	if explicitProgram || len(requestedMuscles) == 0 || len(candidates) == 0 {
 		return selection, injected
+	}
+
+	byID := make(map[string]model.Exercise, len(candidates))
+	for _, ex := range candidates {
+		byID[ex.ID] = ex
+	}
+
+	// any-position coverage over the work selection: the muscle is
+	// trained unless no selected work exercise lists it at all.
+	coveredAny := make(map[string]bool)
+	workCount := 0
+	for _, s := range selection.Exercises {
+		if s.Phase != "work" {
+			continue
+		}
+		workCount++
+		if ex, ok := byID[s.ExerciseID]; ok {
+			for _, muscle := range ex.Muscles {
+				coveredAny[muscle] = true
+			}
+		}
 	}
 
 	requested := make(map[string]bool, len(requestedMuscles))
@@ -145,12 +182,31 @@ func ensureTargetedMuscleCoverage(
 	// injection exactly like calibration gap counts do.
 	gaps := make(map[string]int)
 	for i, muscle := range targeting.PrimaryMuscles {
-		if requested[muscle] {
+		if requested[muscle] && !coveredAny[muscle] {
 			gaps[muscle] = i
 		}
 	}
 	if len(gaps) == 0 {
 		return selection, injected
+	}
+
+	// duration budget: keep the work selection within the density
+	// band, dropping the lowest-priority gaps first.
+	if maxWorkExercises > 0 {
+		room := maxWorkExercises - workCount
+		if room <= 0 {
+			return selection, injected
+		}
+		if len(gaps) > room {
+			ordered := make([]string, 0, len(gaps))
+			for muscle := range gaps {
+				ordered = append(ordered, muscle)
+			}
+			sort.Slice(ordered, func(i, j int) bool { return gaps[ordered[i]] < gaps[ordered[j]] })
+			for _, muscle := range ordered[room:] {
+				delete(gaps, muscle)
+			}
+		}
 	}
 
 	selection, injected = ensureMuscleCoverage(
