@@ -46,8 +46,14 @@ var dagStepOrder = []pipeline.GenerationStep{
 
 // orderedSteps flattens executed DAG nodes into steps ordered by round.
 func orderedSteps(nodes map[pipeline.GenerationStep]model.ModelStep) []model.ModelStep {
+	return orderedStepsIn(dagStepOrder, nodes)
+}
+
+// orderedStepsIn flattens executed nodes into steps ordered by the given
+// round order. The flow DAG shares it with its own order (flowStepOrder).
+func orderedStepsIn(order []pipeline.GenerationStep, nodes map[pipeline.GenerationStep]model.ModelStep) []model.ModelStep {
 	steps := make([]model.ModelStep, 0, len(nodes))
-	for _, genStep := range dagStepOrder {
+	for _, genStep := range order {
 		node, ok := nodes[genStep]
 		if !ok {
 			continue

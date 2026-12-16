@@ -196,6 +196,15 @@ type FlowGenerationRequest struct {
 	CorrectionHint       string
 	LastReasoningModel   string
 	LastStructuringModel string
+
+	// Jev-node inputs for the flow DAG (GenFlowDAG only; GenFlow ignores them).
+	// The service fills them in Phase 3; until then they stay at their zero
+	// values and the Jev nodes short-circuit deterministically.
+	HealthSnapshot  *model.HealthSnapshot
+	RecentTrainings []model.Training
+	RecentFeedback  map[uuid.UUID]model.TrainingFeedback
+	RecentHR        map[uuid.UUID]*model.HealthExerciseSession
+	RecentFlows     []model.FlowSession
 }
 
 // flowLLMOutput mirrors the LLM-facing schema: flat poses slice for unmarshaling structuring output.
