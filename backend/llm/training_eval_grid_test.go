@@ -335,3 +335,55 @@ func TestTrainingEvalGrid(t *testing.T) {
 	hierarchyPath := evalWriteHierarchy(t, label, hierarchy)
 	t.Logf("grid %s: %d conflict rows, hierarchy table at %s", label, len(hierarchy), hierarchyPath)
 }
+
+// TestTrainingEvalReference scores the 5 existing short-duration /
+// real-catalog scenarios with the same scorer as the grid, in a
+// dedicated integration subtest that reuses their setup (the
+// full-body request builders of the 23-scenario suite). The 5
+// scenarios are not duplicated as grid cells: they are the reference
+// subset, measured with the same instrument. The table shape matches
+// the grid JSONL: same rows, same summary line, label "reference".
+// M-WEEK is N/A here: the subset is not a grid run with a week.
+//
+// Run the grid and the reference with $VIGOR_EVAL_OUT as a directory
+// (or unset): the grid writes <dir>/grid.jsonl and the reference
+// <dir>/reference.jsonl. A file value is taken literally for both,
+// so a shared file value would make the reference overwrite the
+// grid output.
+func TestTrainingEvalReference(t *testing.T) {
+	requireReasoningProvider(t)
+	label := "reference"
+	cases := []struct {
+		duration int
+		real     bool
+	}{
+		{20, false}, {15, false}, {25, false}, {20, true}, {25, true},
+	}
+	var results []evalResult
+	for _, tc := range cases {
+		var req TrainingGenerationRequest
+		if tc.real {
+			req = integrationRealCatalogFullBodyRequest(t, tc.duration)
+		} else {
+			req = integrationFullBodyRequest(t, tc.duration)
+		}
+		cell := evalReferenceCell(tc.duration, tc.real)
+		pool := append(append([]model.Exercise{}, req.WorkExercises...), append(req.WarmupExercises, req.CooldownExercises...)...)
+		training, steps, err := GenTrainingDAG(context.Background(), req, nil)
+		dumpTrajectory(t, training, steps)
+		if err != nil {
+			t.Logf("reference %s: generation error: %v", cell.Name, err)
+		}
+		results = append(results, evalScoreRun(label, cell, 1, training, steps, pool, 0, true, err))
+		t.Logf("reference %s: score %.1f", cell.Name, results[len(results)-1].Score)
+	}
+
+	week := evalWeekResult{NA: true}
+	out, err := evalRunOutPath(label, os.Getenv("VIGOR_EVAL_OUT"))
+	if err != nil {
+		t.Fatalf("eval output path: %v", err)
+	}
+	t.Setenv("VIGOR_EVAL_OUT", out)
+	path := evalWriteResults(t, label, results, week)
+	t.Logf("reference %s: %d scenarios scored, JSONL at %s", label, len(results), path)
+}
