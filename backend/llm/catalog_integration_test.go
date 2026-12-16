@@ -6,10 +6,8 @@ import (
 	"encoding/json"
 	"os"
 	"sort"
-	"strings"
 	"testing"
 
-	"github.com/streambinder/vigor/llm/pipeline"
 	"github.com/streambinder/vigor/model"
 )
 
@@ -19,10 +17,10 @@ import (
 // instead of on the loaded training, so a coverage failure points at
 // the selection itself and the selection-to-load drop stays a separate
 // metric (Q-003, ratified by Davide).
-
-// sevenMuscleGroups is the canonical muscle vocabulary the coverage
-// metrics count over.
-var sevenMuscleGroups = []string{"chest", "back", "shoulders", "arms", "core", "glutes", "legs"}
+//
+// sevenMuscleGroups, selectionFromSteps and jevPrimaryMuscles live in
+// training_eval_scorer_test.go (plan D3): the scorer needs the same
+// parsing, and one definition must not drift. This file calls them.
 
 // catalogEquipment is the equipment slice a real-catalog subset may
 // draw from: bodyweight (no equipment) plus dumbbell, bench and
@@ -149,50 +147,6 @@ func realCatalogSubset(t *testing.T) (work, warmup, cooldown []model.Exercise) {
 		t.Fatalf("real catalog subset: %d mobility exercises, want at least %d", len(mobility), 2*phaseCount)
 	}
 	return work, mobility[:phaseCount], mobility[phaseCount : 2*phaseCount]
-}
-
-// selectionFromSteps parses the SELECT_EXERCISES step output back into
-// the structured selection, with the same extractJSON parsing the node
-// itself uses.
-func selectionFromSteps(t *testing.T, steps []model.ModelStep) pipeline.ExerciseSelection {
-	t.Helper()
-	for _, step := range steps {
-		if step.Step != string(pipeline.StepSelectExercises) {
-			continue
-		}
-		var selection pipeline.ExerciseSelection
-		if err := json.Unmarshal(extractJSON([]byte(step.LLM.Data().Output)), &selection); err != nil {
-			t.Fatalf("selection step unmarshal: %v", err)
-		}
-		return selection
-	}
-	t.Fatal("no SELECT_EXERCISES step in the trajectory")
-	return pipeline.ExerciseSelection{}
-}
-
-// jevPrimaryMuscles reads the Jev scores out of the TARGET_MUSCLES
-// decision step: a muscle is primary at score >= 1.5, the same
-// threshold runMuscleTargetingNode applies. The map carries every
-// scored muscle for logging; the slice carries the primaries only.
-func jevPrimaryMuscles(steps []model.ModelStep) (primaries []string, scores map[string]float64) {
-	scores = map[string]float64{}
-	for _, step := range steps {
-		if step.Step != string(pipeline.StepTargetMuscles) {
-			continue
-		}
-		for _, answer := range step.DM.Data().Answers {
-			muscle, ok := strings.CutPrefix(answer.ID, "muscle:")
-			if !ok {
-				continue
-			}
-			scores[muscle] = answer.Score
-			if answer.Score >= 1.5 {
-				primaries = append(primaries, muscle)
-			}
-		}
-	}
-	sort.Strings(primaries)
-	return primaries, scores
 }
 
 // selectionAnalysis is the selection-side measurement of one finished
