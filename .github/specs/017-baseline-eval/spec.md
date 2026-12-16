@@ -4,7 +4,9 @@
 
 **Created**: 2026-12-16
 
-**Status**: Draft. Not ratified. This spec stays a draft until Davide ratifies it.
+**Status**: Ratified by Davide 2026-12-16. Open questions Q-002, Q-004,
+Q-005, Q-006 resolved at ratification (see below); Q-001 and Q-003 were
+already resolved 16/12.
 
 **Input**: Davide's go-ahead of 2026-12-16 ("procediamo") on the final plan
 (`~/workspace/vigor-research/piano-consolidato.md`, ratified 16/12/2026), plus
@@ -339,8 +341,9 @@ parameters recorded for the cell are the same in all three runs.
    repetitions per cell (318 generations), 5 on critical cells (all
    20-minute cells and the 10 conflict cases). Gates use thresholds
    and trends, never a single score.
-6. **Given** CI, **When** the smoke set runs, **Then** it runs 20 fixed
-   cells × 3 repetitions (60 generations) with gates only on the
+6. **Given** the smoke set, **When** it runs, launched manually by Tiro
+   behind the scenes, never automated in CI (Q-002), **Then** it runs 20
+   fixed cells × 3 repetitions (60 generations) with gates only on the
    deterministic metrics.
 
 ### User Story 3 - Deterministic scorer at zero cost (Priority: P1)
@@ -470,8 +473,8 @@ scorer agrees.
 
 ### User Story 6 - Make the integration test runnable (Priority: P1)
 
-The test that is supposed to catch regressions can actually run, here
-and in CI, with the credentials question decided and recorded.
+The test that is supposed to catch regressions can actually run, here,
+launched by hand, with the credentials question decided and recorded.
 
 **Why this priority**: A regression net that cannot run catches
 nothing. The credentials block is the only reason the test skips
@@ -494,9 +497,10 @@ credentials and confirm it skips with the same message as today.
    pool stays synthetic for the regression scenarios, and a note in
    the test records that the pool is not the real catalog: pool
    effects and catalog effects are never confused.
-4. **Given** CI, **When** the smoke set is defined (Q-002), **Then**
-   the workflow that runs it is `workflow_dispatch` only, never on
-   every push: it costs real tokens and minutes.
+4. **Given** the smoke set is defined (Q-002), **When** it runs,
+   **Then** it runs only when Tiro launches it by hand, behind the
+   scenes: no CI workflow, no secret, no automation. It costs real
+   tokens and minutes.
 
 ### User Story 7 - The test rule, per phase (Priority: P1)
 
@@ -602,14 +606,15 @@ three is incomplete.
 - NFR-002: The grid is reproducible: the same seed gives the same
   requests. No unseeded randomness anywhere in the grid or the runs.
 - NFR-003: The full run (318 generations, 5 repetitions on critical
-  cells) runs deliberately or overnight, never on every save. The CI
+  cells) runs deliberately or overnight, never on every save. The
   smoke set is 20 cells × 3 repetitions (60 generations) with gates
-  only on deterministic metrics.
+  only on deterministic metrics, run manually by Tiro, never
+  automated in CI (Q-002).
 - NFR-004: The baseline never moves silently. A change to the grid, the
   weights, or a metric definition is recorded with date and reason.
 - NFR-005: No generation code changes in this cycle. No production data
   is written. Trajectories are read read-only.
-- NFR-006: The credentials for the test are never stored in the repo
+- NFR-006: The credentials for the test are never stored in the repository
   and never appear in any report. Only their presence or absence and
   their source (imperium vault) are recorded.
 
@@ -624,9 +629,11 @@ three is incomplete.
   1:1 with the 14/12 baseline. Road A (Limen) stays open for a
   production-faithful baseline run.
 - Q-002: Does CI run the smoke set on OpenRouter (Gemini), or does the
-  baseline stay local and production-only? Limen is not reachable from
-  GitHub runners. The plan proposes a `workflow_dispatch` workflow
-  with an `OPENROUTER_API_KEY` secret, never on every push.
+  baseline stay local and production-only? RESOLVED 16/12, differently
+  from the proposal: no CI workflow, no secret, no automation. Only
+  the code is prepared (smoke set plus runner); Tiro launches the
+  checks by hand, behind the scenes, when needed. Limen is not
+  reachable from GitHub runners.
 - Q-003: Coverage is measured on the load (PROGRAM_LOAD output) or on
   the selection (SELECT_EXERCISES output)? RESOLVED by Davide 16/12:
   on the selection, at the first useful moment, without spending
@@ -635,19 +642,20 @@ three is incomplete.
 - Q-004: C5 (declared shoulder pain plus overhead press) vs C10
   (48-hour recovery lock): is declared pain a surfaced conflict
   (prompt wins, risk named, prudent load) or a hard floor (blocked)?
-  And is the 48-hour lock a hard floor once the mechanism exists? The
-  plan proposes pain as a surfaced conflict and the lock as a hard
-  floor, but it is a product decision, not a datum.
-- Q-005: The secondary-muscle factor in fractional counting is 0.5 as
-  a Fase 0 proposal. It is calibrated in P1b against real data. The
-  weekly MAV cap (proposed 20 fractional series per group per week)
-  and the 7-day window shape (rolling 7 days vs calendar week) are
-  fixed in the P1b/P1f phase specs.
+  And is the 48-hour lock a hard floor once the mechanism exists?
+  RESOLVED 16/12 as proposed: declared pain is a surfaced conflict
+  (prompt wins, risk named, prudent load, never in silence); the
+  48-hour lock is a hard floor once the mechanism exists.
+- Q-005: The secondary-muscle factor in fractional counting is 0.5.
+  RESOLVED 16/12 as proposed: 0.5 as a Fase 0 starting point, to
+  calibrate in P1b against real data. The weekly MAV cap (20
+  fractional series per group per week) is likewise a starting point,
+  fixed here and calibrated in P1b. The 7-day window shape (rolling
+  7 days vs calendar week) is fixed in the P1b/P1f phase specs.
 - Q-006: The single-score gate floors of Fase 0 (≥ 60/100 at 20 min,
   ≥ 70/100 at 30–45 min) are non-regression floors anchored to the
-  baseline, not targets. The target values per phase are in User
-  Story 7. If Davide wants different floors, he sets them at
-  ratification.
+  baseline, not targets. RESOLVED 16/12 as proposed. The target
+  values per phase are in User Story 7.
 
 ## Conflicts and decisions to open in plan
 
@@ -663,7 +671,7 @@ three is incomplete.
    places the scorer's unit tests next to it and the grid runner under
    the integration build tag. The 90% unit coverage minimum still
    applies to the new code.
-3. **Credentials.** No credential is stored in the repo and no secret
+3. **Credentials.** No credential is stored in the repository and no secret
    value appears in any report. The test credentials live in the
    imperium vault and Davide sets them. The plan records only the
    variable names, the roads, and the decision.
