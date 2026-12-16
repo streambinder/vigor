@@ -25,6 +25,7 @@ func postFlow(c *fiber.Ctx) error {
 	}
 
 	session, err := service.GenerateFlow(
+		c.Context(),
 		c.Locals("userID").(uuid.UUID),
 		req.Duration,
 		req.Muscles,
