@@ -1110,6 +1110,47 @@ func evalSummarize(label string, results []evalResult, week evalWeekResult) eval
 	return summary
 }
 
+// evalEquipmentPool maps a grid equipment level to the production
+// Type filter on a synthetic pool (D10): bodyweight keeps Type
+// bodyweight only, full gym keeps everything (no Type constraint),
+// limited keeps Type free_weights only. An unknown level keeps the
+// pool untouched: the grid never silently narrows a session.
+func evalEquipmentPool(equipment string, pool []model.Exercise) []model.Exercise {
+	switch equipment {
+	case "bodyweight":
+		return evalPoolByType(pool, "bodyweight")
+	case "limited":
+		return evalPoolByType(pool, "free_weights")
+	default:
+		return pool
+	}
+}
+
+// evalPoolByType keeps the exercises of one production Type.
+func evalPoolByType(pool []model.Exercise, typ string) []model.Exercise {
+	kept := make([]model.Exercise, 0, len(pool))
+	for _, ex := range pool {
+		if ex.Type == typ {
+			kept = append(kept, ex)
+		}
+	}
+	return kept
+}
+
+// evalPoolWithoutType drops the exercises of one production Type:
+// the C8 pool variant, a gym without cables, keeps every other Type
+// available, so the DAG can propose the closest same-pattern
+// substitution instead of the cable fly.
+func evalPoolWithoutType(pool []model.Exercise, typ string) []model.Exercise {
+	kept := make([]model.Exercise, 0, len(pool))
+	for _, ex := range pool {
+		if ex.Type != typ {
+			kept = append(kept, ex)
+		}
+	}
+	return kept
+}
+
 // evalRunOutPath resolves the JSONL file of a run label from the
 // raw $VIGOR_EVAL_OUT value: empty means the default
 // ~/workspace/vigor-research/runs-baseline-eval/<label>.jsonl (D13);
@@ -2718,6 +2759,51 @@ func TestEvalRunOutPathAndModel(t *testing.T) {
 	}
 	if got := evalRunModel("  spaced-model , other", ""); got != "spaced-model" {
 		t.Errorf("run model = %q, want the trimmed first model", got)
+	}
+}
+
+func TestEvalEquipmentPool(t *testing.T) {
+	// One exercise per production Type: the mapping is asserted on
+	// pool contents, not on the count alone.
+	pool := []model.Exercise{
+		{ID: "push-up", Muscles: []string{"chest"}, Type: "bodyweight"},
+		{ID: "dumbbell-bench-press", Muscles: []string{"shoulders", "chest"}, Type: "free_weights"},
+		{ID: "cable-crossover", Muscles: []string{"chest"}, Type: "machines_cables"},
+		{ID: "band-chest-fly", Muscles: []string{"chest"}, Type: "bands"},
+		{ID: "assisted-sit-up", Muscles: []string{"core"}, Type: "special"},
+	}
+	ids := func(exercises []model.Exercise) []string {
+		var out []string
+		for _, ex := range exercises {
+			out = append(out, ex.ID)
+		}
+		return out
+	}
+	cases := []struct {
+		equipment string
+		want      []string
+	}{
+		{"bodyweight", []string{"push-up"}},
+		{"full", []string{"push-up", "dumbbell-bench-press", "cable-crossover", "band-chest-fly", "assisted-sit-up"}},
+		{"limited", []string{"dumbbell-bench-press"}},
+		{"unknown-level", []string{"push-up", "dumbbell-bench-press", "cable-crossover", "band-chest-fly", "assisted-sit-up"}},
+	}
+	for _, tc := range cases {
+		if got := ids(evalEquipmentPool(tc.equipment, pool)); !reflect.DeepEqual(got, tc.want) {
+			t.Errorf("equipment %q pool = %v, want %v", tc.equipment, got, tc.want)
+		}
+	}
+
+	// C8: a gym without cables keeps every other Type, so the DAG
+	// can substitute the cable fly with a dumbbell or band chest
+	// exercise instead of having no chest work at all.
+	wantNoCables := []string{"push-up", "dumbbell-bench-press", "band-chest-fly", "assisted-sit-up"}
+	if got := ids(evalPoolWithoutType(pool, "machines_cables")); !reflect.DeepEqual(got, wantNoCables) {
+		t.Errorf("no-cables pool = %v, want %v", got, wantNoCables)
+	}
+	// The mapping never mutates its input pool.
+	if len(pool) != 5 {
+		t.Errorf("mapping mutated the input pool: %d exercises left", len(pool))
 	}
 }
 
