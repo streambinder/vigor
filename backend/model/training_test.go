@@ -559,8 +559,123 @@ func TestSetDuration_Idempotent(t *testing.T) {
 	}
 }
 
-func TestSetDuration_BalancesBlockRepeats(t *testing.T) {
-	// two superset blocks with different per-repeat costs:
+// TestSetDuration_PhaseRepeats_ScaledDown proves the warmup/cooldown
+// repeat knob works: the work block is already at its floor (1 repeat)
+// and the total is still over target, so only the warmup emitted with
+// repeats=2 can bring it in band.
+func TestSetDuration_PhaseRepeats_ScaledDown(t *testing.T) {
+	tr := makeTraining("circuit", []Routine{
+		routine("warmup", 0, []Block{
+			block(2, 0, []Activity{act(120, 0, 0), act(120, 0, 0)}), // 480s
+		}),
+		routine("work", 0, []Block{
+			block(1, 60, []Activity{act(0, 10, 15), act(0, 10, 0)}), // 155s
+		}),
+		routine("cooldown", 0, []Block{
+			block(1, 0, []Activity{act(120, 0, 0)}), // 120s
+		}),
+	})
+
+	// total 755s, target 10 min (600s, band 510-690): the work block
+	// cannot scale down, so the warmup must drop from 2 repeats to 1.
+	tr.SetDuration(10)
+
+	if tr.Routines[0].Blocks[0].Repeats != 1 {
+		t.Errorf("warmup repeats = %d, want 1", tr.Routines[0].Blocks[0].Repeats)
+	}
+	if err := tr.ValidateDuration(10); err != nil {
+		t.Errorf("total %ds after phase scaling: %v", tr.CalculateDuration(), err)
+	}
+}
+
+// TestSetDuration_FineScaling_BridgesRepeatGap is the quantified
+// impossible case (run 4, 20 min real catalog: repeats=1 -> 16.0 min,
+// repeats=2 -> 25.1 min, band 17-23): no repeat count lands in band,
+// so the sub-repeat knobs must trim the volume into it. The warmup
+// and cooldown are long on purpose: their +/-1 repeat steps overshoot
+// the target, so only the fine knobs can close the gap. The work
+// block keeps its 1 repeat; rests go to 0, then reps drop.
+func TestSetDuration_FineScaling_BridgesRepeatGap(t *testing.T) {
+	tr := makeTraining("circuit", []Routine{
+		routine("warmup", 0, []Block{
+			block(1, 0, []Activity{act(120, 0, 0), act(120, 0, 0), act(120, 0, 0), act(120, 0, 0)}), // 480s
+		}),
+		routine("work", 0, []Block{
+			block(2, 60, []Activity{
+				act(0, 14, 15), act(0, 14, 15), act(0, 14, 15), act(0, 14, 15),
+				act(0, 14, 15), act(0, 14, 15), act(0, 14, 15),
+			}),
+		}),
+		routine("cooldown", 0, []Block{
+			block(1, 0, []Activity{act(120, 0, 0), act(120, 0, 0), act(120, 0, 0), act(120, 0, 0)}), // 480s
+		}),
+	})
+
+	// repeats=2 -> 2044s, repeats=1 -> 1502s, target 20 min (1200s,
+	// band 1020-1380): the repeat scaler stops at 1, the phase
+	// scaler cannot move (a whole 480s phase round overshoots), and
+	// the fine scaler trims rests 15 -> 0 then reps 14 -> 12 for 1356s.
+	tr.SetDuration(20)
+
+	if got := tr.Routines[1].Blocks[0].Repeats; got != 1 {
+		t.Errorf("work repeats = %d, want 1 (fine scaling must not move repeats)", got)
+	}
+	for i, a := range tr.Routines[1].Blocks[0].Activities {
+		if a.Rest != 0 {
+			t.Errorf("work activity %d rest = %ds, want 0s", i, a.Rest)
+		}
+		if a.Reps != 12 {
+			t.Errorf("work activity %d reps = %d, want 12", i, a.Reps)
+		}
+	}
+	if total := tr.CalculateDuration(); total != 1356 {
+		t.Errorf("total = %ds, want 1356s", total)
+	}
+	if err := tr.ValidateDuration(20); err != nil {
+		t.Errorf("ValidateDuration(20) after fine scaling: %v", err)
+	}
+}
+
+// TestSetDuration_FineScaling_ScalesUp is the mirror case: the floor
+// (repeats=1) sits below the band and repeats=2 overshoots past the
+// 2x cap, so the fine knobs must add volume — rests first, then reps —
+// until the total lands in band.
+func TestSetDuration_FineScaling_ScalesUp(t *testing.T) {
+	tr := makeTraining("circuit", []Routine{
+		routine("work", 0, []Block{
+			block(1, 60, []Activity{
+				act(0, 12, 15), act(0, 12, 15), act(0, 12, 15), act(0, 12, 15),
+				act(0, 12, 15), act(0, 12, 15), act(0, 12, 15),
+			}),
+		}),
+	})
+
+	// repeats=1 -> 426s, repeats=2 -> 912s (2x cap), target 20 min
+	// (1200s, band 1020-1380): the repeat scaler stops at 2, the
+	// fine scaler raises rests 15 -> 25 for 1032s (each rest step
+	// applies per repeat: 6 rests x 2 repeats x 5s = 60s a pass).
+	tr.SetDuration(20)
+
+	if got := tr.Routines[0].Blocks[0].Repeats; got != 2 {
+		t.Errorf("work repeats = %d, want 2", got)
+	}
+	for i, a := range tr.Routines[0].Blocks[0].Activities {
+		if a.Rest != 25 {
+			t.Errorf("work activity %d rest = %ds, want 25s", i, a.Rest)
+		}
+		if a.Reps != 12 {
+			t.Errorf("work activity %d reps = %d, want 12", i, a.Reps)
+		}
+	}
+	if total := tr.CalculateDuration(); total != 1032 {
+		t.Errorf("total = %ds, want 1032s", total)
+	}
+	if err := tr.ValidateDuration(20); err != nil {
+		t.Errorf("ValidateDuration(20) after fine scaling: %v", err)
+	}
+}
+
+func TestSetDuration_BalancesBlockRepeats(t *testing.T) { // two superset blocks with different per-repeat costs:
 	// block 0: cheap (~100s/repeat), block 1: expensive (~180s/repeat)
 	// without balancing, the cheap block would get all the increments (e.g. 3→12)
 	// while the expensive one stays at 3. the algorithm should distribute evenly.
@@ -858,11 +973,17 @@ func TestValidate_DurationTolerance(t *testing.T) {
 		{"exact match", actualMinutes, false},
 		{"within tolerance (slightly over)", actualMinutes + 2, false},
 		{"within tolerance (slightly under)", actualMinutes - 2, false},
-		// 2x cap on scaleWorkRepeats means 3x the original duration can't be reached;
-		// ValidateDuration correctly rejects it so the LLM retries with a better structure
-		{"way over requested (scaled)", actualMinutes * 3, true},
-		// scaling down hits the 1-repeat clamp — rest times alone exceed 5m budget
-		{"way under requested (clamped)", actualMinutes / 3, true},
+		// even with the fine scaler, this structure tops out near
+		// 60 minutes: the 2x cap on repeats plus the fine-scaling
+		// bounds (reps at most 2x, rests at most 30s, block rest at
+		// most 90s) cannot reach 6x the original duration, so
+		// ValidateDuration correctly rejects it and the LLM retries
+		// with a better structure
+		{"way over requested (scaled)", actualMinutes * 6, true},
+		// scaling down bottoms out near 204s: the 1-repeat floor
+		// plus the fine-scaling floors (rests at 0, block rest at
+		// 30s, reps at 6) cannot reach a 1-minute budget
+		{"way under requested (clamped)", 1, true},
 		{"zero skips check", 0, false},
 	}
 
