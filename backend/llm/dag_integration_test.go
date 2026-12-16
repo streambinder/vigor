@@ -1187,4 +1187,94 @@ func TestGenTrainingDAGTrajectories(t *testing.T) {
 			return hasFlag(ex, "plyometric")
 		}, "flag plyometric")
 	})
+
+	// Short durations and the real catalog (spec 017 baseline): the
+	// 14/12 production generations collapse at 20 minutes (coverage
+	// 3-5/7, mean 4.25; Jev primaries at zero in 4/12; one
+	// duration_mismatch rejection), but the launcher only ran 30-60
+	// minute scenarios on a synthetic pool. These trajectories run
+	// the complained-about durations and measure coverage on the
+	// selection, where the ratified soft threshold applies. The
+	// assertions are deliberately able to fail on the known
+	// mechanisms M1 (primary at zero) and M5 (no primary at all):
+	// a failure here is the test catching the known problem, not a
+	// threshold to soften.
+	fullBody := func(t *testing.T, duration, minCoverage int) (*model.Training, []model.ModelStep, TrainingGenerationRequest) {
+		t.Helper()
+		req := baseRequest()
+		req.Methodology = &circuit
+		req.Muscles = sevenMuscleGroups
+		req.Duration = duration
+		req.UserPrompt = "Full-body circuit session, all muscle groups, in this time."
+		training, steps := run(t, req)
+		assertFullBodySelection(t, training, steps, req, minCoverage)
+		return training, steps, req
+	}
+
+	t.Run("20 minute circuit full-body covers at least 5 of 7 groups in selection", func(t *testing.T) {
+		training, _, req := fullBody(t, 20, 5)
+
+		minExercises, maxExercises := exerciseCountBand(&circuit, req.Duration)
+		if got := len(workExerciseIDs(training)); got < minExercises-2 || got > maxExercises+2 {
+			t.Errorf("distinct work exercises = %d, want within [%d, %d] of the methodology density band",
+				got, minExercises-2, maxExercises+2)
+		}
+	})
+
+	t.Run("15 minute circuit keeps at least 3 of 7 groups and 3 distinct exercises", func(t *testing.T) {
+		training, _, _ := fullBody(t, 15, 3)
+
+		if got := len(workExerciseIDs(training)); got < 3 {
+			t.Errorf("distinct work exercises = %d, want at least 3", got)
+		}
+	})
+
+	t.Run("25 minute circuit covers at least 6 of 7 groups in selection", func(t *testing.T) {
+		training, _, req := fullBody(t, 25, 6)
+
+		minExercises, maxExercises := exerciseCountBand(&circuit, req.Duration)
+		if got := len(workExerciseIDs(training)); got < minExercises-2 || got > maxExercises+2 {
+			t.Errorf("distinct work exercises = %d, want within [%d, %d] of the methodology density band",
+				got, minExercises-2, maxExercises+2)
+		}
+	})
+
+	// Same durations on the real catalog: a deterministic 60-exercise
+	// subset (bodyweight + dumbbell/bench/pull-up bar) covering all
+	// seven groups under either Type the auto pick-type node can
+	// choose. The request leaves the Type unset, so the pick-type
+	// filtering runs exactly as in production; assertTrajectory
+	// already grounds every programmed activity in the handed pool.
+	realCatalogFullBody := func(t *testing.T, duration, minCoverage int) {
+		t.Helper()
+		work, warmup, cooldown := realCatalogSubset(t)
+		req := baseRequest()
+		req.WorkExercises = work
+		req.WarmupExercises = warmup
+		req.CooldownExercises = cooldown
+		req.Methodology = &circuit
+		req.Muscles = sevenMuscleGroups
+		req.Duration = duration
+		req.UserPrompt = "Full-body circuit session, all muscle groups, in this time."
+
+		training, steps := run(t, req)
+		assertFullBodySelection(t, training, steps, req, minCoverage)
+
+		// grounding in the real pool, beyond the pool the request was
+		// built from: no exercise outside the catalog subset.
+		byID := poolByID(work, warmup, cooldown)
+		for id := range workExerciseIDs(training) {
+			if _, ok := byID[id]; !ok {
+				t.Errorf("work exercise %q is not in the real catalog subset", id)
+			}
+		}
+	}
+
+	t.Run("real catalog 20 minute circuit covers at least 5 of 7 groups in selection", func(t *testing.T) {
+		realCatalogFullBody(t, 20, 5)
+	})
+
+	t.Run("real catalog 25 minute circuit covers at least 6 of 7 groups in selection", func(t *testing.T) {
+		realCatalogFullBody(t, 25, 6)
+	})
 }
