@@ -15,12 +15,13 @@ import (
 )
 
 const (
-	sleepWindowDays     = 30
-	recoveryWindowDays  = 60
-	sessionWindowDays   = 10
-	dataRecencyMaxDays  = 3
-	externalWorkoutDays = 7
-	enrichmentMaxDays   = 10
+	sleepWindowDays      = 30
+	recoveryWindowDays   = 60
+	sessionWindowDays    = 10
+	sessionRetentionDays = 35
+	dataRecencyMaxDays   = 3
+	externalWorkoutDays  = 7
+	enrichmentMaxDays    = 35
 )
 
 // excludedWorkoutTypes is the denylist of Health Connect workout types that
@@ -124,7 +125,11 @@ func SyncHealthData(userID uuid.UUID, req model.HealthSyncRequest, loc *time.Loc
 	now := time.Now().UTC()
 	sleepCutoff := now.AddDate(0, 0, -sleepWindowDays)
 	recoveryCutoff := now.AddDate(0, 0, -recoveryWindowDays)
-	sessionCutoff := now.AddDate(0, 0, -sessionWindowDays)
+	// unlinked external sessions are retained 35 days (cycle 019): the
+	// 4-week history needs at least 28 days, plus 7 days of late-sync
+	// margin. Sessions already deleted under the old 10-day rule stay
+	// deleted; no schema migration is needed, only this constant.
+	sessionCutoff := now.AddDate(0, 0, -sessionRetentionDays)
 
 	database.MaintainHealth(database.DB)
 
@@ -253,7 +258,7 @@ func SyncHealthData(userID uuid.UUID, req model.HealthSyncRequest, loc *time.Loc
 			}
 		}
 
-		// unlinked external workouts age out after the session window;
+		// unlinked external workouts age out after the retention window;
 		// sessions linked to a Vigor training stay with the training
 		if err := tx.Where("user_id = ? AND training_id IS NULL AND started_at < ?", userID, sessionCutoff).
 			Delete(&model.HealthExerciseSession{}).Error; err != nil {
@@ -322,7 +327,7 @@ func GetHealthManifest(userID uuid.UUID) (*model.HealthManifestResponse, error) 
 	}
 	sessionSet := make([]string, 0)
 	if err := database.DB.Model(&model.HealthExerciseSession{}).
-		Where("user_id = ? AND started_at > ?", userID, now.AddDate(0, 0, -sessionWindowDays)).
+		Where("user_id = ? AND started_at > ?", userID, now.AddDate(0, 0, -sessionRetentionDays)).
 		Select("started_at").Scan(&sessionDates).Error; err == nil {
 		seen := make(map[string]struct{})
 		for _, sd := range sessionDates {
@@ -350,7 +355,12 @@ func populateDateRanges(userID uuid.UUID, metricsFrom, metricsTo, sessionsFrom, 
 		Scan(&mRange)
 	if mRange.MinDate != nil {
 		*metricsFrom = mRange.MinDate.Format("2006-01-02")
-		*metricsTo = mRange.MaxDate.Format("2006-01-02")
+		// MaxDate can be nil while MinDate is set when the driver
+		// cannot scan the aggregate back (sqlite returns MIN/MAX time
+		// aggregates as strings); never dereference it unchecked.
+		if mRange.MaxDate != nil {
+			*metricsTo = mRange.MaxDate.Format("2006-01-02")
+		}
 	}
 
 	var sRange struct{ MinDate, MaxDate *time.Time }
@@ -360,7 +370,9 @@ func populateDateRanges(userID uuid.UUID, metricsFrom, metricsTo, sessionsFrom, 
 		Scan(&sRange)
 	if sRange.MinDate != nil {
 		*sessionsFrom = sRange.MinDate.Format(time.RFC3339)
-		*sessionsTo = sRange.MaxDate.Format(time.RFC3339)
+		if sRange.MaxDate != nil {
+			*sessionsTo = sRange.MaxDate.Format(time.RFC3339)
+		}
 	}
 }
 
