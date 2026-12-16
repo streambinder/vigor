@@ -29,9 +29,13 @@ func init() {
 		return
 	}
 
+	// WithMaxRetries pins the SDK default explicitly: every
+	// individual call retries transient failures (connection
+	// errors, 408/409/429/5xx) twice, with the SDK backoff.
 	client := openai.NewClient(
 		option.WithAPIKey(apiKey),
 		option.WithBaseURL("https://openrouter.ai/api/v1"),
+		option.WithMaxRetries(2),
 		option.WithHeader("HTTP-Referer", "https://github.com/streambinder/vigor"),
 		option.WithHeader("X-Title", "Vigor"),
 	)

@@ -54,9 +54,17 @@ func openAIAPIKey() string {
 }
 
 func openAIClient(host, apiKey string) openai.Client {
+	// WithMaxRetries pins the SDK default explicitly: every
+	// individual call retries transient failures (connection
+	// errors, 408/409/429/5xx) twice, with the SDK backoff (0.5s,
+	// then 1s, Retry-After honored when the server sends one).
+	// Pinning it keeps the behavior deliberate instead of inherited
+	// silently from the SDK default. The same client serves the
+	// reasoning and structuring pools, so the retry covers both.
 	return openai.NewClient(
 		option.WithAPIKey(apiKey),
 		option.WithBaseURL(fmt.Sprintf("%s/v1", host)),
+		option.WithMaxRetries(2),
 		option.WithHeader("HTTP-Referer", "https://github.com/streambinder/vigor"),
 		option.WithHeader("X-Title", "Vigor"),
 	)
