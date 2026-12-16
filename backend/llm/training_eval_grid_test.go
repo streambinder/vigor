@@ -34,8 +34,7 @@ import (
 // The M-WEEK term is run-level (D8): the fixed 3-session week runs
 // inside the grid run and its term is applied uniformly to every
 // cell. The runner collects the finished repetitions first and
-// scores them once the week is known; the week itself is wired in
-// T016, until then the term is N/A.
+// scores them once the week is known (T016).
 
 // evalGridRaw is one finished grid repetition, kept until scoring:
 // the cell that asked for it, the training and steps GenTrainingDAG
@@ -229,6 +228,31 @@ func evalGridRequest(t *testing.T, cell evalCell, work, warmup, cooldown []model
 	return req
 }
 
+// evalGridWeek computes the run-level M-WEEK term (D8) over the
+// fixed 3-session week: rep 1 of the core cells at 20 min Tuesday,
+// 30 min Thursday and 45 min Saturday (auto, full gym, no prompt,
+// Jev targeting, normal readiness), the 2-3 days floor of 6
+// fractional series per group. The week sessions are the grid's own
+// generations, not extra runs: the week runs inside the grid run. A
+// session whose generation failed drops out of the window; with
+// fewer than 2 sessions M-WEEK is N/A (spec US5).
+func evalGridWeek(raws []evalGridRaw) evalWeekResult {
+	weekCells := map[string]bool{
+		"core-20min-auto-full": true,
+		"core-30min-auto-full": true,
+		"core-45min-auto-full": true,
+	}
+	var sessions []evalWeekSession
+	for _, raw := range raws {
+		if raw.rep != 1 || !weekCells[raw.cell.Name] || raw.training == nil {
+			continue
+		}
+		fractional, _, _ := evalFractionalSeries(raw.training, raw.pool)
+		sessions = append(sessions, evalWeekSession{Fractional: fractional})
+	}
+	return evalScoreWeek(sessions, 3)
+}
+
 func TestTrainingEvalGrid(t *testing.T) {
 	requireReasoningProvider(t)
 	label := evalGridLabel()
@@ -278,9 +302,12 @@ func TestTrainingEvalGrid(t *testing.T) {
 	}
 
 	// Phase two: score every repetition. M-WEEK is a run-level term
-	// (D8); the fixed 3-session week is wired in T016. Until then
-	// the term is N/A and the remaining weights renormalize.
-	week := evalWeekResult{NA: true}
+	// (D8), computed once over the fixed 3-session week and applied
+	// uniformly to every cell of the run; the summary line records
+	// it.
+	week := evalGridWeek(raws)
+	t.Logf("grid %s: week M-WEEK=%.3f (N/A %v, floor %.0f, push-pull %.2f, groups at floor %v)",
+		label, week.Value, week.NA, week.Floor, week.PushPullRatio, week.GroupsAtFloor)
 
 	results := make([]evalResult, 0, len(raws))
 	for _, raw := range raws {
