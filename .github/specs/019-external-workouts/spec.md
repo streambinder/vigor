@@ -27,6 +27,13 @@ it:
   list if it turns out not to be training.
   `OTHER` stays in the exclusion list, as proposed.
 
+## Amendment (17/12/2026)
+
+Davide reversed the `OTHER` exclusion: a real workout recorded by Google
+Health as unclassifiable still counts as training. `OTHER` moves out of
+the exclusion list (18 excluded, 81 counted). Everything else in the
+ratification above stands.
+
 **Input**: Davide's decision of 2026-12-16 on the investigation
 `~/workspace/vigor-research/allenamenti-esterni-google-health.md`
 (option C, walking excluded, full type check), plus his test rule of
@@ -265,7 +272,7 @@ everything else, including future types, counts by default.
 | MARTIAL_ARTS                     | Yes      | Combat training                                                      |
 | MIND_AND_BODY                    | Yes (?)  | Structured mind-body class with a physical part                      |
 | MIXED_CARDIO                     | Yes      | Structured cardio                                                    |
-| OTHER                            | No (?)   | Unclassifiable: counting the unknown pollutes the metric             |
+| OTHER                            | Yes      | Amended 17/12: an unclassifiable real workout still counts           |
 | PADDLE_SPORTS                    | Yes      | Paddling sport                                                       |
 | PARAGLIDING                      | No (?)   | Mostly passive flight, marginal exertion                             |
 | PICKLEBALL                       | Yes (?)  | Racket sport                                                         |
@@ -318,7 +325,8 @@ everything else, including future types, counts by default.
 | WRESTLING                        | Yes      | Combat sport                                                         |
 | YOGA                             | Yes (?)  | Structured session, like Vigor mobility                              |
 
-Count: 80 counted, 19 excluded (proposal). Doubtful cases are decided
+Count: 81 counted, 18 excluded (amended 17/12/2026; the proposal was
+80 counted, 19 excluded). Doubtful cases are decided
 in the open questions below; until ratified, the table above is the
 proposal, not the decision.
 
@@ -414,7 +422,8 @@ below are decisions, not proposals.
   postilla (16/12/2026): `OTHER` is in the exclusion list; future
   types count by default and are logged for review. The earlier
   proposal (excluded by default, or counted when lasting at least
-  20 minutes) is superseded.
+  20 minutes) is superseded. Amended 17/12/2026: `OTHER` counts now —
+  a real workout recorded as unclassifiable is still a workout.
 - **Q-011 — Does the list stay a complete register?** Today the list
   shows everything, walking included. With the filter, does the list
   show only valid types, or does it show everything and count only

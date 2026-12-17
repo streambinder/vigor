@@ -38,7 +38,6 @@ var excludedWorkoutTypes = map[string]bool{
 	"GUIDED_BREATHING":         true,
 	"GOLF":                     true,
 	"HUNTING":                  true,
-	"OTHER":                    true,
 	"PARAGLIDING":              true,
 	"PLAY":                     true,
 	"PREPARATION_AND_RECOVERY": true,

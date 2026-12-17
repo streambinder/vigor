@@ -14,8 +14,8 @@ no imperium change, no live-DB work. Merges are Davide's.
 
 - **Denylist (ratification postilla).** One function,
   `IsExcludedWorkoutType(exerciseType string) bool`, in
-  `backend/service/health.go`, returning true only for the 19 excluded
-  types. Counted = not excluded. No second set: a type not in the
+  `backend/service/health.go`, returning true only for the 18 excluded
+  types (amended 17/12/2026: `OTHER` counts now). Counted = not excluded. No second set: a type not in the
   exclusion list counts by default, including future enum values.
 - **Overlap tolerance (Q-015, fixed here).** A link needs time overlap
   of at least 50% of the shorter window, OR a gap between the windows
@@ -38,7 +38,7 @@ no imperium change, no live-DB work. Merges are Davide's.
   - circuit, hiit, emom, amrap, for_time → strength + cardio + general
   - mobility → mobility + general
   - empty or unknown methodology → general only
-  - Families (80 counted types, from the spec table):
+  - Families (81 counted types, from the spec table as amended 17/12/2026):
     - strength (17): BARRE, BOXING, CALISTHENICS, CLIMBING,
       CORE_TRAINING, FENCING, FUNCTIONAL_STRENGTH_TRAINING,
       GYMNASTICS, KICKBOXING, MARTIAL_ARTS, PILATES, ROCK_CLIMBING,
@@ -97,8 +97,9 @@ no imperium change, no live-DB work. Merges are Davide's.
   duration) as the "before". The integration suite must stay 23/23
   after every phase.
 - **Phase 1 — Denylist filter point.** `IsExcludedWorkoutType`,
-  with unit tests: all 19 excluded types excluded, all 80 counted
-  types counted, an unknown type counts by default, `OTHER` excluded.
+  with unit tests: all 18 excluded types excluded, all 81 counted
+  types counted, an unknown type counts by default, `OTHER` counted
+  (amended 17/12/2026).
   No caller yet, no behavior change.
 - **Phase 2 — Week, history, total counts.** `computeCurrentWeek`
   and `computeHistory` add valid unlinked external sessions (count,
