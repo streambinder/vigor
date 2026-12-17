@@ -13,8 +13,8 @@ Conventional Commits, body lines ≤100 chars.
 
 ## Phase 1 — Denylist filter point
 
-- [ ] T010 Add `IsExcludedWorkoutType` in `backend/service/health.go` (19 types).
-- [ ] T011 Unit tests: 19 excluded → true; 80 counted → false; unknown → false; `OTHER` → true.
+- [ ] T010 Add `IsExcludedWorkoutType` in `backend/service/health.go` (18 types, amended 17/12/2026).
+- [ ] T011 Unit tests: 18 excluded → true; 81 counted → false; unknown → false; `OTHER` → false.
 - [ ] T012 `go vet`, gofumpt, unit suite green on touched packages.
 
 ## Phase 2 — Week, history, total counts

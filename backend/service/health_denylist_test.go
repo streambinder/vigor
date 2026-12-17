@@ -4,15 +4,16 @@ import (
 	"testing"
 )
 
-// The 19 types the ratified spec excludes from training counts.
+// The 18 types the ratified spec excludes from training counts
+// (amended 17/12/2026: OTHER counts now, see below).
 var excludedWorkoutTypeList = []string{
 	"ARCHERY", "BOWLING", "COOLDOWN", "CURLING", "EQUESTRIAN_SPORTS",
-	"FISHING", "GUIDED_BREATHING", "GOLF", "HUNTING", "OTHER", "PARAGLIDING",
+	"FISHING", "GUIDED_BREATHING", "GOLF", "HUNTING", "PARAGLIDING",
 	"PLAY", "PREPARATION_AND_RECOVERY", "SCUBA_DIVING", "STAIRS",
 	"UNDERWATER_DIVING", "WALKING", "WALKING_TREADMILL", "WHEELCHAIR_WALK_PACE",
 }
 
-// The 80 types the ratified spec counts as training.
+// The 81 types the ratified spec counts as training.
 var countedWorkoutTypeList = []string{
 	"AMERICAN_FOOTBALL", "AUSTRALIAN_FOOTBALL", "BADMINTON", "BARRE",
 	"BASEBALL", "BASKETBALL", "BIKING", "BIKING_STATIONARY", "BOXING",
@@ -23,7 +24,7 @@ var countedWorkoutTypeList = []string{
 	"GYMNASTICS", "HANDBALL", "HAND_CYCLING",
 	"HIGH_INTENSITY_INTERVAL_TRAINING", "HIKING", "HOCKEY", "ICE_SKATING",
 	"JUMP_ROPE", "KICKBOXING", "LACROSSE", "MARTIAL_ARTS", "MIND_AND_BODY",
-	"MIXED_CARDIO", "PADDLE_SPORTS", "PICKLEBALL", "PILATES", "RACQUETBALL",
+	"MIXED_CARDIO", "OTHER", "PADDLE_SPORTS", "PICKLEBALL", "PILATES", "RACQUETBALL",
 	"ROCK_CLIMBING", "ROWING", "ROWING_MACHINE", "RUGBY", "RUNNING",
 	"RUNNING_TREADMILL", "SAILING", "SKATING", "SKIING", "SNOWBOARDING",
 	"SNOWSHOEING", "SNOW_SPORTS", "SOCCER", "SOCIAL_DANCE", "SOFTBALL",
@@ -36,11 +37,11 @@ var countedWorkoutTypeList = []string{
 }
 
 func TestIsExcludedWorkoutType(t *testing.T) {
-	if len(excludedWorkoutTypes) != 19 {
-		t.Fatalf("excludedWorkoutTypes = %d entries, want 19", len(excludedWorkoutTypes))
+	if len(excludedWorkoutTypes) != 18 {
+		t.Fatalf("excludedWorkoutTypes = %d entries, want 18", len(excludedWorkoutTypes))
 	}
-	if len(countedWorkoutTypeList) != 80 {
-		t.Fatalf("countedWorkoutTypeList = %d entries, want 80", len(countedWorkoutTypeList))
+	if len(countedWorkoutTypeList) != 81 {
+		t.Fatalf("countedWorkoutTypeList = %d entries, want 81", len(countedWorkoutTypeList))
 	}
 	// every known type is either excluded or counted, never both, never neither
 	seen := make(map[string]bool)
@@ -70,9 +71,10 @@ func TestIsExcludedWorkoutType(t *testing.T) {
 			t.Errorf("IsExcludedWorkoutType(%q) = true, want false", typ)
 		}
 	}
-	// OTHER is excluded, explicitly (ratification postilla)
-	if !IsExcludedWorkoutType("OTHER") {
-		t.Error("IsExcludedWorkoutType(OTHER) = false, want true")
+	// OTHER counts (amendment 17/12/2026: a real workout recorded by
+	// Google Health as unclassifiable is still a workout).
+	if IsExcludedWorkoutType("OTHER") {
+		t.Error("IsExcludedWorkoutType(OTHER) = true, want false")
 	}
 }
 

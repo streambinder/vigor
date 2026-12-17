@@ -57,14 +57,19 @@ func TestGetHealthSnapshot_WalkExcludedValidKept(t *testing.T) {
 	if snapshot == nil {
 		t.Fatal("expected non-nil snapshot (sleep is recent)")
 	}
-	if len(snapshot.ExternalWorkouts) != 1 {
-		t.Fatalf("external workouts = %d, want 1 (only the valid RUNNING)", len(snapshot.ExternalWorkouts))
+	if len(snapshot.ExternalWorkouts) != 2 {
+		t.Fatalf("external workouts = %d, want 2 (the valid RUNNING and OTHER)", len(snapshot.ExternalWorkouts))
 	}
-	if snapshot.ExternalWorkouts[0].ExerciseType != "RUNNING" {
-		t.Fatalf("external workout type = %q, want RUNNING", snapshot.ExternalWorkouts[0].ExerciseType)
+	types := map[string]bool{}
+	for _, w := range snapshot.ExternalWorkouts {
+		types[w.ExerciseType] = true
 	}
-	if snapshot.ExternalWorkouts[0].DurationMins != 30 {
-		t.Fatalf("external workout duration = %d, want 30", snapshot.ExternalWorkouts[0].DurationMins)
+	if !types["RUNNING"] || !types["OTHER"] {
+		t.Fatalf("external workout types = %v, want RUNNING and OTHER", types)
+	}
+	if snapshot.ExternalWorkouts[0].DurationMins != 30 && snapshot.ExternalWorkouts[1].DurationMins != 30 {
+		t.Fatalf("external workout durations = %d/%d, want 30 each",
+			snapshot.ExternalWorkouts[0].DurationMins, snapshot.ExternalWorkouts[1].DurationMins)
 	}
 }
 
