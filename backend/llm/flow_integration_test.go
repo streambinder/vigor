@@ -5,6 +5,7 @@ package llm
 import (
 	"context"
 	"encoding/json"
+	"net/http"
 	"os"
 	"sort"
 	"strings"
@@ -95,6 +96,13 @@ func flowEvalRequest(t *testing.T, cell flowEvalCell, pool []model.Exercise) Flo
 
 func TestGenFlowDAGGrid(t *testing.T) {
 	requireReasoningProvider(t)
+	// release pooled provider connections so goleak in TestMain does
+	// not flag the idle HTTP/2 read loops as leaked goroutines
+	defer func() {
+		if transport, ok := http.DefaultTransport.(*http.Transport); ok {
+			transport.CloseIdleConnections()
+		}
+	}()
 	pool := flowEvalPool(t)
 	label := "after"
 	if env := os.Getenv("FLOW_EVAL_LABEL"); env != "" {
