@@ -886,3 +886,26 @@ principle as exercises and load in training. The trail reaches the
 flow copy node through `GenFlowWriteCopy`, rendered with the same
 `WhyReasonLine` templates as training, so the description can only
 report motives stated in the pipeline inputs.
+
+## Follow-up: model env rename (17/12/2026)
+
+With the structuring stage gone there is no reason to qualify the
+model variables: the "reasoning" qualifier is dropped and the
+structuring variable is removed. `OPENAI_REASONING_ENDPOINT` is
+`OPENAI_ENDPOINT`, `OPENAI_REASONING_MODEL` is `OPENAI_MODEL`,
+`OPENROUTER_REASONING_MODELS` is `OPENROUTER_MODELS`;
+`OPENAI_TOKEN`, `OPENROUTER_API_KEY`,
+`OPENROUTER_PROVIDER_ORDER` and `OPENROUTER_EMBEDDING_MODELS`
+are unchanged. The rename covers code, tests, comments, the CI
+stub env and the local compose file. Internal identifiers are
+untouched: `StageReasoning`, `StepReasoning` and the reasoning
+pool stay, the rename is about env and config keys only.
+
+Deploy order matters: the new code reads only the new names, and
+`init()` registers no provider when the endpoint is empty, so a
+Vigor deploy before Imperium sets the new names breaks
+generation. The Imperium change ships in two stages, both
+prepared and neither applied here. Stage 1 adds the new names
+while keeping the old ones and applies before the Vigor merge and
+deploy. Stage 2 removes the old names, reasoning and structuring
+alike, and applies after the deploy.
