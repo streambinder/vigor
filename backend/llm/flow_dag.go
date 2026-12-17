@@ -108,6 +108,52 @@ func FailedFlowNode(err error) pipeline.GenerationStep {
 	}
 }
 
+// FlowDAGResume carries the completed node results of a GenFlowDAG
+// attempt, so the next attempt resumes instead of restarting
+// (FR-006). Selection is the pose selection after the deterministic
+// contraindication filter, which re-runs idempotently on resume;
+// the copy result is never resumed, since the copy node only runs
+// after the program node and its inputs change on any resume that
+// reaches it. Steps is the recorded trajectory of the completed
+// nodes, the source of truth for which nodes completed.
+type FlowDAGResume struct {
+	Health      pipeline.HealthAssessment
+	History     pipeline.HistoryAnalysis
+	Constraints pipeline.ConstraintExtraction
+	Targeting   pipeline.MuscleTargeting
+	Selection   pipeline.PoseSelection
+	Program     flowLLMOutput
+	Steps       []model.ModelStep
+}
+
+// flowResumeFrom is the position in flowStepOrder from which an
+// attempt with a resume re-runs: the addressed node and everything
+// downstream of it. -1 means no resume: no CorrectionNode (first
+// attempt, or a failure with no named node), an unknown node, or a
+// nil resume all re-run the whole DAG.
+func flowResumeFrom(req FlowGenerationRequest) int {
+	if req.Resume == nil || req.CorrectionNode == "" {
+		return -1
+	}
+	for i, step := range flowStepOrder {
+		if step == req.CorrectionNode {
+			return i
+		}
+	}
+	return -1
+}
+
+// flowStepIndex is the position of a node in flowStepOrder, or -1
+// when the node is not part of the flow DAG.
+func flowStepIndex(step pipeline.GenerationStep) int {
+	for i, s := range flowStepOrder {
+		if s == step {
+			return i
+		}
+	}
+	return -1
+}
+
 // GenFlowDAG generates a flow/yoga session using a multi-node DAG in the
 // shape of the training DAG: Jev nodes for recovery, history,
 // constraints and muscle targeting, then three LLM nodes (pose
@@ -129,6 +175,35 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 
 	nodes := make(map[pipeline.GenerationStep]model.ModelStep)
 
+	// targeted retry (FR-006): a resume reuses the completed nodes
+	// of the previous attempt. A node re-runs when it sits at or
+	// after the resume point (the failed node and everything
+	// downstream, whose inputs changed) or when it never completed;
+	// nodes before the resume point are reused, so Jev nodes and
+	// completed LLM nodes never re-execute on an LLM-node failure.
+	resume := req.Resume
+	resumeFrom := flowResumeFrom(req)
+	completed := make(map[pipeline.GenerationStep]bool)
+	if resume != nil {
+		for _, s := range resume.Steps {
+			nodes[pipeline.GenerationStep(s.Step)] = s
+			completed[pipeline.GenerationStep(s.Step)] = true
+		}
+	}
+	runNode := func(step pipeline.GenerationStep) bool {
+		if resumeFrom < 0 {
+			return true
+		}
+		return flowStepIndex(step) >= resumeFrom || !completed[step]
+	}
+	// snapshot records the trajectory so far into the resume, so a
+	// later attempt resumes from exactly the nodes completed here.
+	snapshot := func() {
+		if resume != nil {
+			resume.Steps = orderedStepsIn(flowStepOrder, nodes)
+		}
+	}
+
 	// layer 0: parallel fan-out — health, history, constraints are independent
 	var (
 		healthResult                            pipeline.HealthAssessment
@@ -137,33 +212,54 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 		healthErr, historyErr, constraintErr    error
 		healthStep, historyStep, constraintStep model.ModelStep
 	)
+	if resume != nil {
+		healthResult, historyResult, constraintResult = resume.Health, resume.History, resume.Constraints
+	}
 
 	var wg sync.WaitGroup
-	wg.Add(3)
 
-	go func() {
-		defer wg.Done()
-		healthResult, healthStep, healthErr = runHealthNode(ctx, req.HealthSnapshot)
-		progress(pipeline.StepAnalyzeRecovery)
-	}()
+	if runNode(pipeline.StepAnalyzeRecovery) {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			healthResult, healthStep, healthErr = runHealthNode(ctx, req.HealthSnapshot)
+			progress(pipeline.StepAnalyzeRecovery)
+		}()
+	} else {
+		healthStep = nodes[pipeline.StepAnalyzeRecovery]
+	}
 
-	go func() {
-		defer wg.Done()
-		historyResult, historyStep, historyErr = runHistoryNode(ctx, req.RecentTrainings, req.RecentFeedback, req.RecentHR)
-		progress(pipeline.StepReviewHistory)
-	}()
+	if runNode(pipeline.StepReviewHistory) {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			historyResult, historyStep, historyErr = runHistoryNode(ctx, req.RecentTrainings, req.RecentFeedback, req.RecentHR)
+			progress(pipeline.StepReviewHistory)
+		}()
+	} else {
+		historyStep = nodes[pipeline.StepReviewHistory]
+	}
 
-	go func() {
-		defer wg.Done()
-		constraintResult, constraintStep, constraintErr = runConstraintsNode(ctx, []model.Profile{req.Profile})
-		progress(pipeline.StepCheckConstraints)
-	}()
+	if runNode(pipeline.StepCheckConstraints) {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			constraintResult, constraintStep, constraintErr = runConstraintsNode(ctx, []model.Profile{req.Profile})
+			progress(pipeline.StepCheckConstraints)
+		}()
+	} else {
+		constraintStep = nodes[pipeline.StepCheckConstraints]
+	}
 
 	wg.Wait()
 
 	nodes[pipeline.StepAnalyzeRecovery] = healthStep
 	nodes[pipeline.StepReviewHistory] = historyStep
 	nodes[pipeline.StepCheckConstraints] = constraintStep
+	if resume != nil {
+		resume.Health, resume.History, resume.Constraints = healthResult, historyResult, constraintResult
+	}
+	snapshot()
 
 	if healthErr != nil {
 		return nil, orderedStepsIn(flowStepOrder, nodes), fmt.Errorf("health node: %w", healthErr)
@@ -180,26 +276,54 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 
 	// muscle targeting: the user-selected muscles keep their deterministic
 	// priority (resolvePrimaryMuscles), the Jev scores shape the rest.
-	targetingResult, targetingStep, err := runMuscleTargetingNode(
-		ctx, req.Muscles, nil, muscleCoverage(req.Exercises),
-		constraintResult, healthResult, historyResult, req.UserPrompt, false,
+	var (
+		targetingResult pipeline.MuscleTargeting
+		targetingStep   model.ModelStep
+		err             error
 	)
+	runTargeting := runNode(pipeline.StepTargetMuscles)
+	if runTargeting {
+		targetingResult, targetingStep, err = runMuscleTargetingNode(
+			ctx, req.Muscles, nil, muscleCoverage(req.Exercises),
+			constraintResult, healthResult, historyResult, req.UserPrompt, false,
+		)
+	} else {
+		targetingResult, targetingStep = resume.Targeting, nodes[pipeline.StepTargetMuscles]
+	}
 	nodes[pipeline.StepTargetMuscles] = targetingStep
+	if resume != nil {
+		resume.Targeting = targetingResult
+	}
+	snapshot()
 	if err != nil {
 		return nil, orderedStepsIn(flowStepOrder, nodes), fmt.Errorf("muscle targeting node: %w", err)
 	}
-	progress(pipeline.StepTargetMuscles)
+	if runTargeting {
+		progress(pipeline.StepTargetMuscles)
+	}
 	if err := ctx.Err(); err != nil {
 		return nil, orderedStepsIn(flowStepOrder, nodes), err
 	}
 
 	// pose selection, in flow sequence order
-	selectionResult, selectionStep, err := runSelectPosesNode(ctx, req, targetingResult, constraintResult, historyResult)
+	var (
+		selectionResult pipeline.PoseSelection
+		selectionStep   model.ModelStep
+	)
+	runSelection := runNode(pipeline.StepSelectPoses)
+	if runSelection {
+		selectionResult, selectionStep, err = runSelectPosesNode(ctx, req, targetingResult, constraintResult, historyResult)
+	} else {
+		selectionResult, selectionStep = resume.Selection, nodes[pipeline.StepSelectPoses]
+	}
 	nodes[pipeline.StepSelectPoses] = selectionStep
+	snapshot()
 	if err != nil {
 		return nil, orderedStepsIn(flowStepOrder, nodes), fmt.Errorf("select poses node: %w", err)
 	}
-	progress(pipeline.StepSelectPoses)
+	if runSelection {
+		progress(pipeline.StepSelectPoses)
+	}
 
 	// deterministic safety net: the selection LLM can still leak a
 	// contraindicated or avoided pose into the flow, so drop any such
@@ -214,18 +338,39 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 		log.Info().Int("poses", len(selectionResult.Poses)).Msg("select poses node: truncated selection to the 40-pose maximum")
 		selectionResult.Poses = selectionResult.Poses[:maxFlowPoses]
 	}
+	// the resume keeps the filtered selection: the filter compacts
+	// in place, so storing the raw selection would alias a slice the
+	// filter rewrites, and the filter is idempotent on resume.
+	if resume != nil {
+		resume.Selection = selectionResult
+	}
 	if err := ctx.Err(); err != nil {
 		return nil, orderedStepsIn(flowStepOrder, nodes), err
 	}
 
 	// flow programming: durations and rest per pose, plus fact indices.
 	// this is the call that emits the final JSON, under the strict schema.
-	programResult, programStep, err := runProgramFlowNode(ctx, req, selectionResult, targetingResult, constraintResult)
+	var (
+		programResult flowLLMOutput
+		programStep   model.ModelStep
+	)
+	runProgram := runNode(pipeline.StepProgramFlow)
+	if runProgram {
+		programResult, programStep, err = runProgramFlowNode(ctx, req, selectionResult, targetingResult, constraintResult)
+	} else {
+		programResult, programStep = resume.Program, nodes[pipeline.StepProgramFlow]
+	}
 	nodes[pipeline.StepProgramFlow] = programStep
+	if resume != nil {
+		resume.Program = programResult
+	}
+	snapshot()
 	if err != nil {
 		return nil, orderedStepsIn(flowStepOrder, nodes), fmt.Errorf("program flow node: %w", err)
 	}
-	progress(pipeline.StepProgramFlow)
+	if runProgram {
+		progress(pipeline.StepProgramFlow)
+	}
 	if err := ctx.Err(); err != nil {
 		return nil, orderedStepsIn(flowStepOrder, nodes), err
 	}
@@ -242,11 +387,16 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 	for _, flow := range req.RecentFlows {
 		recentNames = append(recentNames, flow.Name)
 	}
+	// the copy node never resumes: it runs only after the program
+	// node, and any resume that reaches it changed the program
+	// input, so a stored copy would be stale by construction.
 	copyResult, copyStep, err := runFlowCopyNode(
 		ctx, language, targetingResult, selectionResult, programResult,
 		constraintResult, historyResult, healthResult, recentNames,
+		req.CorrectionHint, req.CorrectionNode,
 	)
 	nodes[pipeline.StepWriteCopy] = copyStep
+	snapshot()
 	if err != nil {
 		return nil, orderedStepsIn(flowStepOrder, nodes), fmt.Errorf("copy node: %w", err)
 	}
@@ -413,12 +563,20 @@ func runFlowCopyNode(
 	history pipeline.HistoryAnalysis,
 	health pipeline.HealthAssessment,
 	recentNames []string,
+	correctionHint string,
+	correctionNode pipeline.GenerationStep,
 ) (pipeline.CreativeCopy, model.ModelStep, error) {
 	p := model.LLMPrompt{
 		System: prompt.FlowWriteCopySystem(language),
 		User: prompt.GenFlowWriteCopy(
 			targeting, selection, program.Poses, constraints, history, health, recentNames,
 		),
+	}
+	// the correction hint goes to this node only when the service
+	// retry addresses it here (or to no node in particular); a hint
+	// for another node never reaches the copy prompt.
+	if correctionNode == "" || correctionNode == pipeline.StepWriteCopy {
+		p.User += retryFeedbackNote(correctionHint)
 	}
 
 	// title + description: deliberation buys nothing here and eats the token budget

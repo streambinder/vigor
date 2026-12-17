@@ -137,6 +137,10 @@ func GenerateFlow(ctx context.Context, userID uuid.UUID, duration int, muscles [
 		lastReasoning  string
 		llmErr         error
 		muscleSet      = make(map[string]bool)
+		// one resume per generation: the DAG fills it as nodes
+		// complete, so each retry re-runs only the failed node and
+		// the nodes downstream of it (FR-006) instead of the whole DAG.
+		resume = &llm.FlowDAGResume{}
 	)
 
 	for attempt := 0; attempt <= maxFlowRetries; attempt++ {
@@ -150,6 +154,7 @@ func GenerateFlow(ctx context.Context, userID uuid.UUID, duration int, muscles [
 			Duration:           duration,
 			CorrectionHint:     correctionHint,
 			CorrectionNode:     correctionNode,
+			Resume:             resume,
 			LastReasoningModel: lastReasoning,
 			HealthSnapshot:     healthSnapshot,
 			RecentTrainings:    recentTrainings,
