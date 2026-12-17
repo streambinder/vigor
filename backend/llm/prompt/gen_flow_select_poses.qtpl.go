@@ -25,6 +25,7 @@ func StreamFlowSelectPosesSystem(qw422016 *qt422016.Writer,
 	constraints pipeline.ConstraintExtraction,
 	history pipeline.HistoryAnalysis,
 	duration int,
+	targetPoses int,
 ) {
 	qw422016.N().S(`You are a pose selection specialist for flow sessions. Pick poses from the provided pool for a mobility and recovery flow, in the order they will be performed.
 
@@ -59,9 +60,11 @@ Rules:
 	}
 	qw422016.N().S(`- Prefer non-recent poses over recent ones for variety
 - When [FACTS] are provided, respect the ones that constrain selection
-- Select 4–40 distinct poses: enough poses to reach the `)
+- Select exactly `)
+	qw422016.N().D(targetPoses)
+	qw422016.N().S(` distinct poses: at 10–60 seconds per hold plus 5–15 seconds of rest between poses, that fills the `)
 	qw422016.N().D(duration)
-	qw422016.N().S(`-minute target at 10–60 seconds per hold plus 5–15 seconds of rest between poses
+	qw422016.N().S(`-minute target
 - Keep rationale to 3–8 words per pose
 - Keep excluded reasons to 3–6 words each, plain language — the user may read them
 `)
@@ -72,9 +75,10 @@ func WriteFlowSelectPosesSystem(qq422016 qtio422016.Writer,
 	constraints pipeline.ConstraintExtraction,
 	history pipeline.HistoryAnalysis,
 	duration int,
+	targetPoses int,
 ) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamFlowSelectPosesSystem(qw422016, targeting, constraints, history, duration)
+	StreamFlowSelectPosesSystem(qw422016, targeting, constraints, history, duration, targetPoses)
 	qt422016.ReleaseWriter(qw422016)
 }
 
@@ -83,9 +87,10 @@ func FlowSelectPosesSystem(
 	constraints pipeline.ConstraintExtraction,
 	history pipeline.HistoryAnalysis,
 	duration int,
+	targetPoses int,
 ) string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WriteFlowSelectPosesSystem(qb422016, targeting, constraints, history, duration)
+	WriteFlowSelectPosesSystem(qb422016, targeting, constraints, history, duration, targetPoses)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016
@@ -99,6 +104,7 @@ func StreamGenFlowSelectPoses(qw422016 *qt422016.Writer,
 	facts []model.Fact,
 	userPrompt string,
 	duration int,
+	targetPoses int,
 ) {
 	qw422016.N().S(`Design a `)
 	qw422016.N().D(duration)
@@ -245,7 +251,9 @@ Output language: `)
 	qw422016.N().S(` seconds (holds + transition rests combined)
 - Hold durations: 10–60 seconds per pose (ACSM: 10–30s per hold, up to 60s for 2-rep equivalent in a single pass)
 - Transition rest between poses: 5–15 seconds (not counted in hold time)
-- Minimum 4 poses, maximum 40. Use enough poses to reach the target duration.
+- Select exactly `)
+	qw422016.N().D(targetPoses)
+	qw422016.N().S(` poses (minimum 4, maximum 40) — the count is what fills the target duration, not longer holds.
 - This is a single continuous flow — no warmup/cooldown split
 - Sequence from gentle mobilization to deeper stretches, ending with calming poses
 - ONLY use exercise IDs from the [EXERCISES] list above — never invent IDs, variants, or suffixes
@@ -260,9 +268,10 @@ func WriteGenFlowSelectPoses(qq422016 qtio422016.Writer,
 	facts []model.Fact,
 	userPrompt string,
 	duration int,
+	targetPoses int,
 ) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamGenFlowSelectPoses(qw422016, profile, muscles, musclesFromRecent, exercises, facts, userPrompt, duration)
+	StreamGenFlowSelectPoses(qw422016, profile, muscles, musclesFromRecent, exercises, facts, userPrompt, duration, targetPoses)
 	qt422016.ReleaseWriter(qw422016)
 }
 
@@ -274,9 +283,10 @@ func GenFlowSelectPoses(
 	facts []model.Fact,
 	userPrompt string,
 	duration int,
+	targetPoses int,
 ) string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WriteGenFlowSelectPoses(qb422016, profile, muscles, musclesFromRecent, exercises, facts, userPrompt, duration)
+	WriteGenFlowSelectPoses(qb422016, profile, muscles, musclesFromRecent, exercises, facts, userPrompt, duration, targetPoses)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016

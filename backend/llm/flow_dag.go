@@ -32,6 +32,32 @@ const (
 // (service/flow.go): a generated flow totals within ±25% of the target.
 const flowDurationTolerance = 0.25
 
+// flowSecondsPerPose is the nominal seconds one pose fills (hold plus
+// its transition rest), measured on the 018 eval grid: the program node
+// emits about 74s per pose at any duration, so the pose count — not the
+// hold length — decides whether the total reaches the target. The
+// nominal 70s sits slightly below the measured 74s, so the count comes
+// out slightly high and an under-duration program, the failure mode of
+// the 018 eval, is the rarer miss: the assembly trim handles the
+// over-duration side.
+const flowSecondsPerPose = 70
+
+// flowTargetPoses returns how many poses a flow of durationMinutes
+// needs at the nominal per-pose budget, clamped to the enforced
+// 4–40 range. With fewer poses the target is unreachable by
+// construction: 18 poses max out at 18×60s holds + 17×15s rests =
+// 1335s, below even the low band of a 30-minute target.
+func flowTargetPoses(durationMinutes int) int {
+	n := (durationMinutes*60 + flowSecondsPerPose - 1) / flowSecondsPerPose
+	if n < minFlowPoses {
+		return minFlowPoses
+	}
+	if n > maxFlowPoses {
+		return maxFlowPoses
+	}
+	return n
+}
+
 // flowStepOrder is the canonical flow DAG round order used to flatten
 // node results into steps: position is assigned compactly across the
 // executed nodes only, so the first executed node always sits at
@@ -252,10 +278,10 @@ func runSelectPosesNode(
 	history pipeline.HistoryAnalysis,
 ) (pipeline.PoseSelection, model.ModelStep, error) {
 	p := model.LLMPrompt{
-		System: prompt.FlowSelectPosesSystem(targeting, constraints, history, req.Duration),
+		System: prompt.FlowSelectPosesSystem(targeting, constraints, history, req.Duration, flowTargetPoses(req.Duration)),
 		User: prompt.GenFlowSelectPoses(
 			req.Profile, req.Muscles, req.MusclesFromRecent,
-			req.Exercises, req.Facts, req.UserPrompt, req.Duration,
+			req.Exercises, req.Facts, req.UserPrompt, req.Duration, flowTargetPoses(req.Duration),
 		),
 	}
 	// the correction hint goes to this node only when the service
@@ -494,6 +520,46 @@ func assembleFlow(
 			}
 			if totalSec = flowTotalSeconds(poses); totalSec > high {
 				return nil, fmt.Errorf("flow duration still %ds after trimming, target %ds", totalSec, targetSec)
+			}
+		}
+
+		// duration stretch, the mirror of the trim: a program that
+		// lands short is not saved by the pose count alone when the
+		// model emits short holds, so lengthen the holds toward the
+		// 60s maximum first, then the rests toward 15s; fail only if
+		// the target stays unreachable even maxed out.
+		low := int(float64(targetSec) * (1 - flowDurationTolerance))
+		if totalSec < low {
+			holdSec, restSec := flowHoldRestSeconds(poses)
+			targetHoldSec := targetSec - restSec
+			if targetHoldSec > len(poses)*maxFlowHoldSeconds {
+				targetHoldSec = len(poses) * maxFlowHoldSeconds
+			}
+			scale := float64(targetHoldSec) / float64(max(holdSec, 1))
+			for i := range poses {
+				tuned := int(float64(poses[i].Duration) * scale)
+				if tuned > maxFlowHoldSeconds {
+					tuned = maxFlowHoldSeconds
+				}
+				poses[i].Duration = tuned
+			}
+			if totalSec = flowTotalSeconds(poses); totalSec < low {
+				holdSec, restSec = flowHoldRestSeconds(poses)
+				targetRestSec := targetSec - holdSec
+				if targetRestSec > (len(poses)-1)*maxFlowRestSeconds {
+					targetRestSec = (len(poses) - 1) * maxFlowRestSeconds
+				}
+				restScale := float64(targetRestSec) / float64(max(restSec, 1))
+				for i := range poses[:max(len(poses)-1, 0)] {
+					tuned := int(float64(poses[i].Rest) * restScale)
+					if tuned > maxFlowRestSeconds {
+						tuned = maxFlowRestSeconds
+					}
+					poses[i].Rest = tuned
+				}
+			}
+			if totalSec = flowTotalSeconds(poses); totalSec < low {
+				return nil, fmt.Errorf("flow duration still %ds after stretching, target %ds", totalSec, targetSec)
 			}
 		}
 	}

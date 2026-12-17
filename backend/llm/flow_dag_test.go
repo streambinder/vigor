@@ -377,6 +377,14 @@ func TestGenFlowDAG_AllCandidatesContraindicated(t *testing.T) {
 	}
 }
 
+func TestFlowTargetPoses(t *testing.T) {
+	for duration, want := range map[int]int{0: 4, 5: 5, 10: 9, 20: 18, 30: 26, 60: 40} {
+		if got := flowTargetPoses(duration); got != want {
+			t.Errorf("flowTargetPoses(%d) = %d, want %d", duration, got, want)
+		}
+	}
+}
+
 func TestAssembleFlow(t *testing.T) {
 	pool := flowTestPool()
 	copy := pipeline.CreativeCopy{Name: "Morning Spine Release", Description: "A gentle flow."}
@@ -435,14 +443,101 @@ func TestAssembleFlow(t *testing.T) {
 		}
 	})
 
+	t.Run("under-duration program is stretched into band", func(t *testing.T) {
+		// 26 poses at 10s holds + 5s rests = 385s against a 30 min
+		// target: the stretch must lengthen the holds into the
+		// 1350-2250s band without touching the rests.
+		var short []model.FlowPose
+		for i := 0; i < 26; i++ {
+			rest := 5
+			if i == 25 {
+				rest = 0
+			}
+			short = append(short, model.FlowPose{ExerciseID: "cat-cow", Duration: 10, Rest: rest})
+		}
+		session, err := assembleFlow(flowLLMOutput{Poses: short}, copy, nil, nil, pool, 30)
+		if err != nil {
+			t.Fatalf("assembleFlow = %v", err)
+		}
+		poses, _ := session.GetPoses()
+		total := 0
+		for i, p := range poses {
+			if p.Duration < 10 || p.Duration > 60 {
+				t.Errorf("poses[%d].Duration = %d, want clamped to 10-60", i, p.Duration)
+			}
+			if p.Rest < 0 || p.Rest > 15 {
+				t.Errorf("poses[%d].Rest = %d, want clamped to 0-15", i, p.Rest)
+			}
+			total += p.Duration
+			if i < len(poses)-1 {
+				total += p.Rest
+			}
+		}
+		// 30 min target, ±25% band is 1350-2250s
+		if total < 1350 || total > 2250 {
+			t.Errorf("total duration = %ds, want within 1350-2250s", total)
+		}
+	})
+
+	t.Run("stretch lengthens rests once holds are maxed out", func(t *testing.T) {
+		// 13 poses at 30s holds + 5s rests = 450s against a 20 min
+		// target: holds stretch to 60s first (780s), then rests to
+		// 15s (960s) to reach the 900-1500s band.
+		var short []model.FlowPose
+		for i := 0; i < 13; i++ {
+			rest := 5
+			if i == 12 {
+				rest = 0
+			}
+			short = append(short, model.FlowPose{ExerciseID: "cat-cow", Duration: 30, Rest: rest})
+		}
+		session, err := assembleFlow(flowLLMOutput{Poses: short}, copy, nil, nil, pool, 20)
+		if err != nil {
+			t.Fatalf("assembleFlow = %v", err)
+		}
+		poses, _ := session.GetPoses()
+		total := 0
+		for i, p := range poses {
+			total += p.Duration
+			if i < len(poses)-1 {
+				total += p.Rest
+			}
+		}
+		if poses[0].Duration != 60 || poses[0].Rest != 15 {
+			t.Errorf("poses[0] = %d/%d, want 60/15", poses[0].Duration, poses[0].Rest)
+		}
+		if total < 900 || total > 1500 {
+			t.Errorf("total duration = %ds, want within 900-1500s", total)
+		}
+	})
+
+	t.Run("unreachable under-duration program fails loudly", func(t *testing.T) {
+		// 4 poses max out at 4x60s + 3x15s = 285s, far below the
+		// 1350s low band of a 30 min target: no stretch can save it.
+		var short []model.FlowPose
+		for i := 0; i < 4; i++ {
+			rest := 5
+			if i == 3 {
+				rest = 0
+			}
+			short = append(short, model.FlowPose{ExerciseID: "cat-cow", Duration: 10, Rest: rest})
+		}
+		if _, err := assembleFlow(flowLLMOutput{Poses: short}, copy, nil, nil, pool, 30); err == nil {
+			t.Error("assembleFlow must fail when the target is unreachable even stretched")
+		}
+	})
+
 	t.Run("hold and rest values are clamped to the allowed range", func(t *testing.T) {
+		// 3 minutes, not 20: the clamped total (155s) sits inside
+		// the 135-225s band, so neither the trim nor the stretch
+		// interferes with the clamping assertions.
 		program := flowLLMOutput{Poses: []model.FlowPose{
 			{ExerciseID: "cat-cow", Duration: 5, Rest: 2},
 			{ExerciseID: "child-pose", Duration: 90, Rest: 30},
 			{ExerciseID: "seated-twist", Duration: 30, Rest: 10},
 			{ExerciseID: "standing-forward-fold", Duration: 30, Rest: 10},
 		}}
-		session, err := assembleFlow(program, copy, nil, nil, pool, 20)
+		session, err := assembleFlow(program, copy, nil, nil, pool, 3)
 		if err != nil {
 			t.Fatalf("assembleFlow = %v", err)
 		}
