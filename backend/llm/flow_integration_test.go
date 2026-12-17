@@ -17,24 +17,25 @@ import (
 // Flow eval grid for GenFlowDAG, run against a real model (cycle 018,
 // Phase 4).
 //
-// The grid is 18 cells × 3 repetitions (see flowEvalCells in
-// flow_eval_scorer_test.go): durations 10/20/30/45/60 × muscles none /
+// The grid is 12 cells × 3 repetitions (see flowEvalCells in
+// flow_eval_scorer_test.go): durations 10/20/30 × muscles none /
 // 1 / 2 × prompt none / free / conflict. Each repetition calls
-// GenFlowDAG once against the configured reasoning provider (road B,
-// OpenRouter Gemini, per Q-001) and scores the finished generation
-// with the deterministic scorer — no LLM call inside the scorer.
-// Results land as JSONL in $FLOW_EVAL_OUT (default
-// <tmp>/flow-eval.jsonl) plus a summary line, so the before/after
-// comparison reads the same shape from both runs.
+// GenFlowDAG once against the Limen reasoning provider
+// (https://ai.davidepucci.it, model tiro/vigor) and scores the
+// finished generation with the deterministic scorer — no LLM call
+// inside the scorer. Results land as JSONL in $FLOW_EVAL_OUT
+// (default <tmp>/flow-eval.jsonl) plus a summary line, so the
+// before/after comparison reads the same shape from both runs.
 //
 // Run it deliberately or overnight, never on every push: it costs
 // real tokens and minutes, and CI runs unit tests only (T027).
 // Set FLOW_EVAL_LABEL to tag the run ("before" / "after").
+// Reasoning goes through Limen, never OpenRouter (cost rule 17/12);
+// Jev still uses the stored OpenRouter credential, it exists only
+// there. The token is transient, per run, never stored.
 //
-//	OPENROUTER_API_KEY=... OPENROUTER_REASONING_MODELS=... \
-//	  FLOW_EVAL_LABEL=after FLOW_EVAL_OUT=/tmp/flow-eval-after.jsonl \
-//	  go test -tags=integration -run TestGenFlowDAGGrid \
-//	  -timeout 60m -v ./llm/
+//	LIMEN_TOKEN=... FLOW_EVAL_LABEL=after FLOW_EVAL_OUT=/tmp/flow-eval-after.jsonl \
+//	  ~/workspace/custom-connectors/custom.legacy-openrouter/bin/run_vigor_integration_limen.py TestGenFlowDAGGrid
 
 // flowEvalPool is the deterministic pose pool for the grid: the
 // no-equipment mobility exercises of the real catalog, plus

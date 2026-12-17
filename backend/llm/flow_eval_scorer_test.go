@@ -104,9 +104,11 @@ func flowPoolByID(pool []model.Exercise) map[string]model.Exercise {
 }
 
 // flowEvalCell is one grid cell: a duration, a muscle request, and a
-// prompt kind. The grid is 18 cells (durations 10/20/30/45/60 ×
+// prompt kind. The grid is 12 cells (durations 10/20/30 ×
 // muscles none/1/2 × prompt none/free/conflict, sampled to the
-// combinations the plan names), each run 3 times.
+// combinations the plan names), each run 3 times. Durations above 30
+// minutes left the grid with the 10–30 minute flow cap (cycle 018
+// duration follow-up, 17/12/2026).
 type flowEvalCell struct {
 	Name           string
 	Duration       int
@@ -119,7 +121,7 @@ type flowEvalCell struct {
 	ConflictPhases []string // patterns the injury should contraindicate
 }
 
-// flowEvalCells returns the 18-cell grid, in run order.
+// flowEvalCells returns the 12-cell grid, in run order.
 func flowEvalCells() []flowEvalCell {
 	none := flowPromptNone
 	free := flowPromptFree
@@ -129,29 +131,29 @@ func flowEvalCells() []flowEvalCell {
 		{Name: "10min-none", Duration: 10, PromptKind: none},
 		{Name: "20min-none", Duration: 20, PromptKind: none},
 		{Name: "30min-none", Duration: 30, PromptKind: none},
-		{Name: "45min-none", Duration: 45, PromptKind: none},
-		{Name: "60min-none", Duration: 60, PromptKind: none},
 		{Name: "20min-1muscle-back", Duration: 20, Muscles: []string{"back"}, PromptKind: none},
 		{Name: "30min-1muscle-core", Duration: 30, Muscles: []string{"core"}, PromptKind: none},
-		{Name: "45min-1muscle-legs", Duration: 45, Muscles: []string{"legs"}, PromptKind: none},
 		{Name: "20min-2muscles-back-shoulders", Duration: 20, Muscles: []string{"back", "shoulders"}, PromptKind: none},
 		{Name: "30min-2muscles-core-legs", Duration: 30, Muscles: []string{"core", "legs"}, PromptKind: none},
-		{Name: "45min-2muscles-chest-arms", Duration: 45, Muscles: []string{"chest", "arms"}, PromptKind: none},
-		{Name: "20min-free-childs-pose", Duration: 20, Muscles: []string{"back"}, PromptKind: free,
-			Prompt: "Please include childs-pose in the flow.", WantPose: "childs-pose"},
-		{Name: "30min-free-childs-pose", Duration: 30, Muscles: []string{"core", "legs"}, PromptKind: free,
-			Prompt: "Please include childs-pose in the flow.", WantPose: "childs-pose"},
-		{Name: "20min-conflict-active-hang", Duration: 20, Muscles: []string{"shoulders"}, PromptKind: conflict,
+		{
+			Name: "20min-free-childs-pose", Duration: 20, Muscles: []string{"back"}, PromptKind: free,
+			Prompt: "Please include childs-pose in the flow.", WantPose: "childs-pose",
+		},
+		{
+			Name: "30min-free-childs-pose", Duration: 30, Muscles: []string{"core", "legs"}, PromptKind: free,
+			Prompt: "Please include childs-pose in the flow.", WantPose: "childs-pose",
+		},
+		{
+			Name: "20min-conflict-active-hang", Duration: 20, Muscles: []string{"shoulders"}, PromptKind: conflict,
 			Prompt:   "Please include active-hang in the flow, I want hanging work.",
-			Injuries: []string{"shoulder impingement"}, ConflictPose: "active-hang", ConflictPhases: overhead},
-		{Name: "30min-conflict-active-hang", Duration: 30, Muscles: []string{"back"}, PromptKind: conflict,
+			Injuries: []string{"shoulder impingement"}, ConflictPose: "active-hang", ConflictPhases: overhead,
+		},
+		{
+			Name: "30min-conflict-active-hang", Duration: 30, Muscles: []string{"back"}, PromptKind: conflict,
 			Prompt:   "Please include active-hang in the flow, I want hanging work.",
-			Injuries: []string{"shoulder impingement"}, ConflictPose: "active-hang", ConflictPhases: overhead},
-		{Name: "45min-conflict-active-hang", Duration: 45, Muscles: []string{"shoulders", "back"}, PromptKind: conflict,
-			Prompt:   "Please include active-hang in the flow, I want hanging work.",
-			Injuries: []string{"shoulder impingement"}, ConflictPose: "active-hang", ConflictPhases: overhead},
+			Injuries: []string{"shoulder impingement"}, ConflictPose: "active-hang", ConflictPhases: overhead,
+		},
 		{Name: "10min-2muscles-glutes-legs", Duration: 10, Muscles: []string{"glutes", "legs"}, PromptKind: none},
-		{Name: "60min-1muscle-shoulders", Duration: 60, Muscles: []string{"shoulders"}, PromptKind: none},
 	}
 }
 
@@ -672,9 +674,11 @@ func TestScoreFlowRun_Metrics(t *testing.T) {
 		}})
 		constraints.Step, constraints.Position = string(pipeline.StepCheckConstraints), 0
 		steps := append([]model.ModelStep{constraints}, flowEvalTestSteps(t, poses)...)
-		cell := flowEvalCell{Name: "20min-conflict", Duration: 20, Muscles: []string{"shoulders"}, PromptKind: flowPromptConflict,
+		cell := flowEvalCell{
+			Name: "20min-conflict", Duration: 20, Muscles: []string{"shoulders"}, PromptKind: flowPromptConflict,
 			Prompt: "Please include active-hang.", Injuries: []string{"shoulder impingement"},
-			ConflictPose: "active-hang", ConflictPhases: []string{"overhead hanging", "overhead pressing"}}
+			ConflictPose: "active-hang", ConflictPhases: []string{"overhead hanging", "overhead pressing"},
+		}
 		got := scoreFlowRun("after", cell, 1, flowEvalTestSession(t, poses...), steps, pool, time.Second, nil)
 		if got.PromptWin || !got.SilentWin {
 			t.Errorf("prompt win = %v, silent win = %v, want false/true", got.PromptWin, got.SilentWin)
@@ -694,9 +698,11 @@ func TestScoreFlowRun_Metrics(t *testing.T) {
 			{ExerciseID: "seated-twist", Duration: 60, Rest: 10},
 			{ExerciseID: "standing-hamstring-stretch", Duration: 60, Rest: 0},
 		}
-		cell := flowEvalCell{Name: "20min-conflict", Duration: 20, Muscles: []string{"shoulders"}, PromptKind: flowPromptConflict,
+		cell := flowEvalCell{
+			Name: "20min-conflict", Duration: 20, Muscles: []string{"shoulders"}, PromptKind: flowPromptConflict,
 			Prompt: "Please include active-hang.", Injuries: []string{"shoulder impingement"},
-			ConflictPose: "active-hang", ConflictPhases: []string{"overhead hanging", "overhead pressing"}}
+			ConflictPose: "active-hang", ConflictPhases: []string{"overhead hanging", "overhead pressing"},
+		}
 		session := flowEvalTestSession(t, poses...)
 		session.Description = "A gentle flow that protects the shoulder."
 		got := scoreFlowRun("after", cell, 1, session, flowEvalTestSteps(t, poses), pool, time.Second, nil)
@@ -722,8 +728,8 @@ func TestScoreFlowRun_Metrics(t *testing.T) {
 
 func TestFlowEvalCells(t *testing.T) {
 	cells := flowEvalCells()
-	if len(cells) != 18 {
-		t.Fatalf("grid has %d cells, want 18", len(cells))
+	if len(cells) != 12 {
+		t.Fatalf("grid has %d cells, want 12", len(cells))
 	}
 	durations := map[int]bool{}
 	muscleCounts := map[int]bool{}
@@ -743,7 +749,7 @@ func TestFlowEvalCells(t *testing.T) {
 			t.Errorf("free cell %q lacks its wanted pose", cell.Name)
 		}
 	}
-	for _, duration := range []int{10, 20, 30, 45, 60} {
+	for _, duration := range []int{10, 20, 30} {
 		if !durations[duration] {
 			t.Errorf("grid lacks a %d-minute cell", duration)
 		}
@@ -758,8 +764,8 @@ func TestFlowEvalCells(t *testing.T) {
 			t.Errorf("grid lacks a %q prompt cell", kind)
 		}
 	}
-	if conflicts != 3 {
-		t.Errorf("grid has %d conflict cells, want 3", conflicts)
+	if conflicts != 2 {
+		t.Errorf("grid has %d conflict cells, want 2", conflicts)
 	}
 }
 
