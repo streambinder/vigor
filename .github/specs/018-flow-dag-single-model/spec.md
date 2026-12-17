@@ -82,7 +82,7 @@ structuring). The structuring input is the whole reasoning output (up
 to ~10,000 tokens) plus its system prompt: the second stage re-pays
 in input almost everything the first stage generated.
 
-Retry: none *inside* `GenFlow`. A reasoning failure (error/empty), a
+Retry: none _inside_ `GenFlow`. A reasoning failure (error/empty), a
 structuring failure (error), or invalid JSON fails the whole `GenFlow`
 (`provider.go:247-278`, errors `ErrLLMQuery` / `ErrLLMUnmarshal`).
 The retry is at service level (`backend/service/flow.go:119-141`,
@@ -99,7 +99,7 @@ No context: `GenFlow` takes no `context.Context` (unlike
 `GenTrainingDAG`): a flow generation cannot be cancelled by the user;
 `queryOpts.ctx` is nil.
 
-Validation happens service-side, *after* both LLM calls
+Validation happens service-side, _after_ both LLM calls
 (`service/flow.go:144-250`): 4–40 poses; `duration > 0`; every
 `exercise_id` in the retrieved pool (with canonical hyphen/underscore
 normalization); total duration within ±25% of the target — if under,
@@ -138,19 +138,19 @@ structured output, so no dedicated step row is persisted for it"
 (`dag.go:3070-3102`), a pure mapping of load + creative + strategy →
 `model.Training`.
 
-| Node (step) | Type | Calls | Output |
-|---|---|---|---|
-| `DERIVE_PARAMS` (free prompt only) | **Jev** (`dag.go:621`) + deterministic | 1 Jev | `DerivedParams` |
-| `ANALYZE_RECOVERY` | **Jev** (`dag.go:2048`) or deterministic short-circuit | 0–1 Jev | `HealthAssessment` |
-| `REVIEW_HISTORY` | **Jev** (`dag.go:1690`) + deterministic signal extraction | 1 Jev | `HistoryAnalysis` |
-| `CHECK_CONSTRAINTS` | **Jev** (`dag.go:1900`) over fixed vocabularies | 1 Jev | `ConstraintExtraction` |
-| `PICK_TYPE` | **Jev** (`dag.go:2453`) or deterministic | 0–1 Jev | sets `req.Type`, filters the pool |
-| `PICK_STRATEGY` | **LLM reasoning** (`dag.go:2093`: temp 0.3, maxTokens 3000, effort low, 60 s) | 1 LLM | `Strategy` |
-| `TARGET_MUSCLES` | **Jev** (`dag.go:2172`) + deterministic mapping | 1 Jev | `MuscleTargeting` |
-| `SELECT_EXERCISES` | **LLM reasoning** (`dag.go:2578`: temp 0.5, maxTokens 4000, topP 0.9, effort low, 90 s) | 1 LLM | `ExerciseSelection` |
-| `PROGRAM_LOAD` | **LLM reasoning** (`dag.go:2999`: temp 0.2, maxTokens 6000 / 12000, effort medium, 90 s) | 1 LLM | `LoadProgramming` |
-| `WRITE_COPY` | **LLM reasoning** (`dag.go:3056`: temp 0.8, maxTokens 1500, topP 0.9, effort minimal, 30 s) | 1 LLM | `CreativeCopy` |
-| `STRUCTURE` | **Deterministic** | 0 | `assembleTraining` |
+| Node (step)                        | Type                                                                                        | Calls   | Output                            |
+| ---------------------------------- | ------------------------------------------------------------------------------------------- | ------- | --------------------------------- |
+| `DERIVE_PARAMS` (free prompt only) | **Jev** (`dag.go:621`) + deterministic                                                      | 1 Jev   | `DerivedParams`                   |
+| `ANALYZE_RECOVERY`                 | **Jev** (`dag.go:2048`) or deterministic short-circuit                                      | 0–1 Jev | `HealthAssessment`                |
+| `REVIEW_HISTORY`                   | **Jev** (`dag.go:1690`) + deterministic signal extraction                                   | 1 Jev   | `HistoryAnalysis`                 |
+| `CHECK_CONSTRAINTS`                | **Jev** (`dag.go:1900`) over fixed vocabularies                                             | 1 Jev   | `ConstraintExtraction`            |
+| `PICK_TYPE`                        | **Jev** (`dag.go:2453`) or deterministic                                                    | 0–1 Jev | sets `req.Type`, filters the pool |
+| `PICK_STRATEGY`                    | **LLM reasoning** (`dag.go:2093`: temp 0.3, maxTokens 3000, effort low, 60 s)               | 1 LLM   | `Strategy`                        |
+| `TARGET_MUSCLES`                   | **Jev** (`dag.go:2172`) + deterministic mapping                                             | 1 Jev   | `MuscleTargeting`                 |
+| `SELECT_EXERCISES`                 | **LLM reasoning** (`dag.go:2578`: temp 0.5, maxTokens 4000, topP 0.9, effort low, 90 s)     | 1 LLM   | `ExerciseSelection`               |
+| `PROGRAM_LOAD`                     | **LLM reasoning** (`dag.go:2999`: temp 0.2, maxTokens 6000 / 12000, effort medium, 90 s)    | 1 LLM   | `LoadProgramming`                 |
+| `WRITE_COPY`                       | **LLM reasoning** (`dag.go:3056`: temp 0.8, maxTokens 1500, topP 0.9, effort minimal, 30 s) | 1 LLM   | `CreativeCopy`                    |
+| `STRUCTURE`                        | **Deterministic**                                                                           | 0       | `assembleTraining`                |
 
 Per training generation (auto, no free text): **4 LLM + up to 5 Jev**
 (+1 Jev with derivation). Jev nodes have no fallback: "an
@@ -199,7 +199,7 @@ Production trajectories, queried read-only 16/12/2026:
 - In production today **the two pools are already the same model**:
   `inventory/host_vars/lobster.yml:485-492` —
   `openrouter_reasoning_models: []`, `openrouter_structuring_models:
-  []`, `openai_reasoning_model: tiro/vigor`,
+[]`, `openai_reasoning_model: tiro/vigor`,
   `openai_structuring_model: tiro/vigor` (Limen). The "model
   variation" P1g drops is already zero in production: only the extra
   call remains.
@@ -294,16 +294,16 @@ The flow DAG reuses the training DAG's Jev nodes where the input
 exists, and adds flow-specific LLM nodes. Proposed order (final order
 is plan's, not spec's):
 
-| # | Node (step) | Type | Reuse / new |
-|---|---|---|---|
-| 1 | `ANALYZE_RECOVERY` | **Jev** | Reuse from training; skipped (deterministic short-circuit, modifier 1.0) when no health snapshot |
-| 2 | `REVIEW_HISTORY` | **Jev** | Reuse; reads recent flows and trainings (today the flow resolves recent muscles with a raw 72h query, `service/flow.go:52-72`) |
-| 3 | `CHECK_CONSTRAINTS` | **Jev** | Reuse; contraindicated patterns over the fixed vocabularies — the safety input the flow lacks today |
-| 4 | `TARGET_MUSCLES` | **Jev** | Reuse; target muscles from the request + history |
-| 5 | `SELECT_POSES` | **LLM reasoning** | New; pose IDs + order, from the filtered pool, low temperature |
-| 6 | `PROGRAM_FLOW` | **LLM reasoning, `FlowSessionSchema` strict** | New; durations and rest per pose + `fact_indices`; this is the call that emits the final JSON — the strict schema moves here from the deleted structuring stage |
-| 7 | `WRITE_COPY` | **LLM reasoning, temp 0.8** | Reuse of the training pattern (`dag.go:3056`); name (3–4 words) + description — the creative high-temperature node is preserved, not flattened into the low-temperature emit |
-| 8 | `STRUCTURE` | **Deterministic** | Same semantics as training: progress-only, no persisted step row; `assembleFlow` maps program + copy → `FlowSession`, applies the deterministic contraindication filter and the duration trim |
+| #   | Node (step)         | Type                                          | Reuse / new                                                                                                                                                                                   |
+| --- | ------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `ANALYZE_RECOVERY`  | **Jev**                                       | Reuse from training; skipped (deterministic short-circuit, modifier 1.0) when no health snapshot                                                                                              |
+| 2   | `REVIEW_HISTORY`    | **Jev**                                       | Reuse; reads recent flows and trainings (today the flow resolves recent muscles with a raw 72h query, `service/flow.go:52-72`)                                                                |
+| 3   | `CHECK_CONSTRAINTS` | **Jev**                                       | Reuse; contraindicated patterns over the fixed vocabularies — the safety input the flow lacks today                                                                                           |
+| 4   | `TARGET_MUSCLES`    | **Jev**                                       | Reuse; target muscles from the request + history                                                                                                                                              |
+| 5   | `SELECT_POSES`      | **LLM reasoning**                             | New; pose IDs + order, from the filtered pool, low temperature                                                                                                                                |
+| 6   | `PROGRAM_FLOW`      | **LLM reasoning, `FlowSessionSchema` strict** | New; durations and rest per pose + `fact_indices`; this is the call that emits the final JSON — the strict schema moves here from the deleted structuring stage                               |
+| 7   | `WRITE_COPY`        | **LLM reasoning, temp 0.8**                   | Reuse of the training pattern (`dag.go:3056`); name (3–4 words) + description — the creative high-temperature node is preserved, not flattened into the low-temperature emit                  |
+| 8   | `STRUCTURE`         | **Deterministic**                             | Same semantics as training: progress-only, no persisted step row; `assembleFlow` maps program + copy → `FlowSession`, applies the deterministic contraindication filter and the duration trim |
 
 Deterministic safety nets, applied between nodes (training pattern,
 `dag.go:271-460`): filter contraindicated poses out of the selection
@@ -314,7 +314,7 @@ pool, total duration ±25%, proportional trim when over) **stays as
 the rejection gate** after the DAG, unchanged.
 
 Chain-of-thought: the current reasoning prompt asks for explicit
-5-step thinking *in the output*. In the DAG that thinking moves into
+5-step thinking _in the output_. In the DAG that thinking moves into
 the reasoning tokens (effort) of the SELECT_POSES / PROGRAM_FLOW
 calls and into the node prompts — not into a free-text field the
 emitting call must also produce. If a node must emit JSON, its
@@ -379,7 +379,7 @@ timeouts, no cancellation); the change is explicit, not incidental.
 - HTTP/app: **nothing changes**. `POST /flow` returns the whole
   `FlowSession` and exposes neither steps nor models
   (`handler/flow.go`, `handler/dto/flow.go`, `app/lib/services/
-  flow_service.dart`). No app code branches on step names (verified:
+flow_service.dart`). No app code branches on step names (verified:
   no `"REASONING"` / `"STRUCTURE"` branch in `app/lib`).
 - Trajectories: 2 fixed steps → N variable steps (training pattern:
   compact positions over executed nodes only). Anyone asserting
@@ -595,8 +595,10 @@ incomplete and blocks implementation.
    modes, fallback muscles, failure branches; `ErrMalformedFlow`
    still maps to 503 + `Retry-After: 3`.
 3. **Given** the flow integration grid (new, build tag
-   `integration`, durations 10/20/30/45/60 × muscles × prompt,
-   ~15–20 cells × 3 repetitions), **When** it runs after the
+   `integration`, durations 10/20/30 × muscles × prompt,
+   12 cells × 3 repetitions — recalibrated from 10/20/30/45/60 by
+   the duration follow-up of 17/12/2026, the 45/60 cells are unreal
+   under the 10–30 minute flow cap), **When** it runs after the
    rewrite, **Then** it records M1–M9 below per cell, with
    deterministic asserts (4–40 poses, IDs in pool, duration,
    muscle coverage, valid JSON).
@@ -743,8 +745,7 @@ incomplete and blocks implementation.
 - The service-side validation (4–40 poses, ±25% duration, ID in
   pool) is the correct rejection gate and does not change.
 - The flow eval grid (~15–20 cells × 3 repetitions) is small enough
-  to run deliberately; it is not the 106-cell training grid of spec
-  017.
+  to run deliberately; it is not the 106-cell training grid of spec 017.
 - Imperium-side env removal (lobster.yml, vigor role) is a separate
   deploy step after the code tolerates missing structuring envs;
   Davide or the deployer confirms the sequencing (Q-006).
@@ -752,6 +753,7 @@ incomplete and blocks implementation.
 ## Open questions (to ratify, not decided here)
 
 RESOLVED by Davide 16/12/2026 (ratification):
+
 - Q-001 RESOLVED: single model only, the production one (Limen `tiro/vigor`) for
   all flow DAG nodes; road B (OpenRouter Gemini) for the integration tests per
   spec 017 Q-001.
@@ -815,3 +817,31 @@ RESOLVED by Davide 16/12/2026 (ratification):
    adherence) with non-regression caps on cost and latency — not on
    call count. If Davide wants call count as a goal, the design
    (Q-002, single emit node) must change.
+
+## Follow-up: duration-scaled pose selection (17/12/2026)
+
+Davide's decision on the non-converging eval: fix the duration
+first, then decide whether to merge. The eval showed the new DAG
+rejects 61% of flows (35% before), all for duration emitted short:
+`SELECT_POSES` picks 12–24 poses almost regardless of duration,
+the program node emits about 74s per pose, and with 18 poses the
+30-minute target is unreachable by construction (18×60s holds +
+17×15s rests = 1335s, below even the low band).
+
+The fix, on this branch, in two parts. First, the pose count scales
+with the duration: `flowTargetPoses` computes ceil(duration / 70s)
+per pose, clamped to the enforced 4–40, and both selection prompts
+tell the model the exact count instead of "enough poses to reach the
+target". Second, `assembleFlow` gains a deterministic stretch, the
+mirror of the existing trim: when the programmed total lands below
+the low band it lengthens holds toward 60s first, then rests toward
+15s, and fails loudly only if the target stays unreachable even
+maxed out. Targeted retry (FR-006) and the why-trail stay out of
+scope and open.
+
+The eval grid is recalibrated from 10/20/30/45/60 to 10/20/30: the
+flow cap (10–30 minutes, merged as #365) makes the 45 and 60 minute
+cells unreal. The grid is now 12 cells × 3 repetitions, same scorer.
+Local eval runs use Limen, never OpenRouter (cost rule 17/12/2026);
+Jev still uses the stored OpenRouter credential, it exists only
+there.
