@@ -390,10 +390,24 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 	// the copy node never resumes: it runs only after the program
 	// node, and any resume that reaches it changed the program
 	// input, so a stored copy would be stale by construction.
+	// the why-trail carries every influencing step's reason to the
+	// creative node: it is read out of the recorded trajectory steps,
+	// never recomputed.
+	whyTrail := buildFlowWhyTrail(flowWhyTrailInput{
+		profile:        req.Profile,
+		muscles:        req.Muscles,
+		health:         healthResult,
+		healthStep:     nodes[pipeline.StepAnalyzeRecovery],
+		healthSnapshot: req.HealthSnapshot,
+		history:        historyResult,
+		constraints:    constraintResult,
+		constraintStep: nodes[pipeline.StepCheckConstraints],
+		targetingStep:  nodes[pipeline.StepTargetMuscles],
+	})
 	copyResult, copyStep, err := runFlowCopyNode(
 		ctx, language, targetingResult, selectionResult, programResult,
 		constraintResult, historyResult, healthResult, recentNames,
-		req.CorrectionHint, req.CorrectionNode,
+		req.CorrectionHint, req.CorrectionNode, whyTrail,
 	)
 	nodes[pipeline.StepWriteCopy] = copyStep
 	snapshot()
@@ -565,11 +579,12 @@ func runFlowCopyNode(
 	recentNames []string,
 	correctionHint string,
 	correctionNode pipeline.GenerationStep,
+	whyTrail []pipeline.DecisionReason,
 ) (pipeline.CreativeCopy, model.ModelStep, error) {
 	p := model.LLMPrompt{
 		System: prompt.FlowWriteCopySystem(language),
 		User: prompt.GenFlowWriteCopy(
-			targeting, selection, program.Poses, constraints, history, health, recentNames,
+			targeting, selection, program.Poses, constraints, history, health, recentNames, whyTrail,
 		),
 	}
 	// the correction hint goes to this node only when the service

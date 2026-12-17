@@ -205,6 +205,7 @@ func TestGenFlowWriteCopyUser(t *testing.T) {
 		pipeline.HistoryAnalysis{RecentIssue: "last flow felt too intense"},
 		pipeline.HealthAssessment{VolumeModifier: 1.0, IntensityModifier: 1.0},
 		[]string{"Old Flow"},
+		[]pipeline.DecisionReason{{Decision: "targeting", Factor: "muscles", Detail: "core"}},
 	)
 	for _, want := range []string{
 		"Focus: core",
@@ -219,6 +220,7 @@ func TestGenFlowWriteCopyUser(t *testing.T) {
 		"No recovery adjustment was applied.",
 		"Recent issue: last flow felt too intense",
 		"Do not reuse these names: Old Flow",
+		"Muscle focus follows the user-requested muscles (core)",
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("copy user missing %q in:\n%s", want, out)
@@ -232,6 +234,7 @@ func TestGenFlowWriteCopyUser(t *testing.T) {
 		pipeline.ConstraintExtraction{},
 		pipeline.HistoryAnalysis{},
 		pipeline.HealthAssessment{VolumeModifier: 0.8, IntensityModifier: 1.0, ExtendWarmup: true},
+		nil,
 		nil,
 	)
 	if !strings.Contains(out, "Recovery adjustment applied — volume at 80%, intensity at 100%, extended warmup.") {

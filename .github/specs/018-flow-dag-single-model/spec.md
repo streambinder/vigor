@@ -874,3 +874,15 @@ on failure. The copy node never resumes: it runs only after the
 program node, so any resume that reaches it changed its input, and
 a stored copy would be stale by construction. A failure with no
 named node (context cancellation) still re-runs the whole DAG.
+
+## Follow-up: flow why-trail (US5.3) (17/12/2026)
+
+`buildWhyTrail` was called only by the training DAG. The flow now
+builds its own trail from the same shared lines — recovery,
+pattern, targeting — read out of the recorded trajectory steps,
+never recomputed; methodology, type and strategy never apply to a
+flow, and pose selection contributes no line of its own, the same
+principle as exercises and load in training. The trail reaches the
+flow copy node through `GenFlowWriteCopy`, rendered with the same
+`WhyReasonLine` templates as training, so the description can only
+report motives stated in the pipeline inputs.

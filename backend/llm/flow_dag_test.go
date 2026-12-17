@@ -698,3 +698,42 @@ func TestGenFlowDAG_TargetedRetry_SelectPoses(t *testing.T) {
 		t.Errorf("Jev ran %d times total, want %d (no Jev re-execution on retry)", got, jevCalls)
 	}
 }
+
+func TestGenFlowDAG_WhyTrailInCopyPrompt(t *testing.T) {
+	ids := flowTestPoseIDs()
+	script := &flowScript{
+		selectOut:  flowSelectJSON(ids...),
+		programOut: flowProgramJSON(flowProgramPoses(ids...)...),
+		copyOut:    flowCopyJSON,
+	}
+	// canned Jev answers: a recovery adjustment driven by sleep,
+	// and muscle targeting driven by the requested muscles.
+	fake := &fakeDecisionClient{answers: map[string]dm.Answer{
+		"recovery":      {Kind: dm.KindScore, Score: 2.0},
+		"recovery:why":  {Kind: dm.KindChoice, Choice: "sleep"},
+		"targeting:why": {Kind: dm.KindChoice, Choice: "muscles"},
+	}}
+	installProviders(t, script)
+	installFakeDecisionClient(t, fake)
+
+	req := flowTestRequest()
+	req.HealthSnapshot = &model.HealthSnapshot{
+		SleepHours: 5.5, SleepBaseline: 7.5, SleepPresent: true,
+		HRVRMSSD: 42, HRVRecentAvg: 45, HRVPresent: true,
+	}
+	if _, _, err := GenFlowDAG(context.Background(), req, nil); err != nil {
+		t.Fatalf("GenFlowDAG = %v", err)
+	}
+	if got := len(script.seen["copy"]); got != 1 {
+		t.Fatalf("copy ran %d times, want 1", got)
+	}
+	prompt := script.seen["copy"][0].User
+	for _, want := range []string{
+		"Recovery shaped this session because of sleep (sleep last night: 5.5h (baseline 7.5h))",
+		"Muscle focus follows the user-requested muscles (core)",
+	} {
+		if !strings.Contains(prompt, want) {
+			t.Errorf("copy prompt lacks the trail line %q:\n%s", want, prompt)
+		}
+	}
+}

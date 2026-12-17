@@ -40,10 +40,40 @@ func buildWhyTrail(in whyTrailInput) []pipeline.DecisionReason {
 	var trail []pipeline.DecisionReason
 	trail = append(trail, methodologyWhyLine(in)...)
 	trail = append(trail, typeWhyLine(in)...)
-	trail = append(trail, recoveryWhyLine(in)...)
-	trail = append(trail, constraintWhyLines(in)...)
+	trail = append(trail, recoveryWhyLine(in.health, in.healthStep, in.req.HealthSnapshot)...)
+	trail = append(trail, constraintWhyLines(in.constraintStep, in.req.Profiles)...)
 	trail = append(trail, strategyWhyLine(in)...)
-	trail = append(trail, targetingWhyLine(in)...)
+	trail = append(trail, targetingWhyLine(in.targetingStep, in.req.Muscles, in.req.Goals, in.health, in.history, in.constraints)...)
+	return trail
+}
+
+// flowWhyTrailInput gathers everything buildFlowWhyTrail reads: the
+// flow request pieces the fallbacks need, the node results, and the
+// recorded trajectory steps the why-answers live in.
+type flowWhyTrailInput struct {
+	profile        model.Profile
+	muscles        []string
+	health         pipeline.HealthAssessment
+	healthStep     model.ModelStep
+	healthSnapshot *model.HealthSnapshot
+	history        pipeline.HistoryAnalysis
+	constraints    pipeline.ConstraintExtraction
+	constraintStep model.ModelStep
+	targetingStep  model.ModelStep
+}
+
+// buildFlowWhyTrail collects the reason lines for the flow copy
+// node, in DAG order, from the why-answers recorded in the
+// trajectory steps — the same shared lines as the training trail,
+// minus methodology, type and strategy, which a flow never decides.
+// Pose selection contributes no line of its own: the selection
+// rationales already reach the copy node through the selection
+// itself, the same principle as exercises and load in training.
+func buildFlowWhyTrail(in flowWhyTrailInput) []pipeline.DecisionReason {
+	var trail []pipeline.DecisionReason
+	trail = append(trail, recoveryWhyLine(in.health, in.healthStep, in.healthSnapshot)...)
+	trail = append(trail, constraintWhyLines(in.constraintStep, []model.Profile{in.profile})...)
+	trail = append(trail, targetingWhyLine(in.targetingStep, in.muscles, nil, in.health, in.history, in.constraints)...)
 	return trail
 }
 
@@ -140,25 +170,24 @@ func typeWhyLine(in whyTrailInput) []pipeline.DecisionReason {
 // adjustment was applied: the why-answer when Jev was asked, the
 // single reported metric as a code fact when only one metric was
 // reported. No line when no adjustment was applied.
-func recoveryWhyLine(in whyTrailInput) []pipeline.DecisionReason {
-	health := in.health
+func recoveryWhyLine(health pipeline.HealthAssessment, healthStep model.ModelStep, healthSnapshot *model.HealthSnapshot) []pipeline.DecisionReason {
 	if health.VolumeModifier >= 1.0 && health.IntensityModifier >= 1.0 && !health.ExtendWarmup {
 		return nil
 	}
-	if factor, ok := dmChoiceOf(in.healthStep, "recovery:why"); ok {
-		detail, _ := dmOptionOf(in.healthStep, "recovery:why", factor)
+	if factor, ok := dmChoiceOf(healthStep, "recovery:why"); ok {
+		detail, _ := dmOptionOf(healthStep, "recovery:why", factor)
 		return []pipeline.DecisionReason{{
 			Decision: "recovery",
-			Subject:  recoveryLevelLabel(in.healthStep),
+			Subject:  recoveryLevelLabel(healthStep),
 			Factor:   factor,
 			Detail:   detail,
 		}}
 	}
-	if in.req.HealthSnapshot != nil {
-		if factor, detail, ok := singleFactor(recoveryWhyOptions(in.req.HealthSnapshot)); ok {
+	if healthSnapshot != nil {
+		if factor, detail, ok := singleFactor(recoveryWhyOptions(healthSnapshot)); ok {
 			return []pipeline.DecisionReason{{
 				Decision: "recovery",
-				Subject:  recoveryLevelLabel(in.healthStep),
+				Subject:  recoveryLevelLabel(healthStep),
 				Factor:   factor,
 				Detail:   detail,
 			}}
@@ -170,18 +199,18 @@ func recoveryWhyLine(in whyTrailInput) []pipeline.DecisionReason {
 // constraintWhyLines renders one line per pattern actually applied:
 // the why-answer when the pattern questions were asked, the single
 // condition category as a code fact when only one was present.
-func constraintWhyLines(in whyTrailInput) []pipeline.DecisionReason {
+func constraintWhyLines(constraintStep model.ModelStep, profiles []model.Profile) []pipeline.DecisionReason {
 	var lines []pipeline.DecisionReason
 	for _, item := range contraindicatedVocabulary {
-		answer, ok := dmAnswerOf(in.constraintStep, "pattern:"+item.id)
+		answer, ok := dmAnswerOf(constraintStep, "pattern:"+item.id)
 		if !ok || !decided(answer) {
 			continue
 		}
 		line := pipeline.DecisionReason{Decision: "pattern", Subject: item.phrase}
-		if factor, ok := dmChoiceOf(in.constraintStep, "pattern:"+item.id+":why"); ok {
+		if factor, ok := dmChoiceOf(constraintStep, "pattern:"+item.id+":why"); ok {
 			line.Factor = factor
-			line.Detail, _ = dmOptionOf(in.constraintStep, "pattern:"+item.id+":why", factor)
-		} else if factor, detail, ok := singleFactor(constraintWhyOptions(in.req.Profiles)); ok {
+			line.Detail, _ = dmOptionOf(constraintStep, "pattern:"+item.id+":why", factor)
+		} else if factor, detail, ok := singleFactor(constraintWhyOptions(profiles)); ok {
 			line.Factor = factor
 			line.Detail = detail
 		} else {
@@ -222,16 +251,16 @@ func strategyWhyLine(in whyTrailInput) []pipeline.DecisionReason {
 // overall why-answer when Jev was asked, the single deciding
 // factor as a code fact when only one was present. No line when no
 // factor was present at all.
-func targetingWhyLine(in whyTrailInput) []pipeline.DecisionReason {
-	if factor, ok := dmChoiceOf(in.targetingStep, "targeting:why"); ok {
-		detail, _ := dmOptionOf(in.targetingStep, "targeting:why", factor)
+func targetingWhyLine(targetingStep model.ModelStep, muscles []string, goals []model.Goal, health pipeline.HealthAssessment, history pipeline.HistoryAnalysis, constraints pipeline.ConstraintExtraction) []pipeline.DecisionReason {
+	if factor, ok := dmChoiceOf(targetingStep, "targeting:why"); ok {
+		detail, _ := dmOptionOf(targetingStep, "targeting:why", factor)
 		return []pipeline.DecisionReason{{
 			Decision: "targeting",
 			Factor:   factor,
 			Detail:   detail,
 		}}
 	}
-	if factor, detail, ok := singleFactor(targetingWhyOptions(in.req.Muscles, in.req.Goals, in.health, in.history, in.constraints)); ok {
+	if factor, detail, ok := singleFactor(targetingWhyOptions(muscles, goals, health, history, constraints)); ok {
 		return []pipeline.DecisionReason{{
 			Decision: "targeting",
 			Factor:   factor,
