@@ -21,7 +21,7 @@ import (
 //
 // Run with a reasoning provider configured, for example:
 //
-//	OPENROUTER_API_KEY=... OPENROUTER_REASONING_MODELS=... \
+//	OPENROUTER_API_KEY=... OPENROUTER_MODELS=... \
 //	  go test -tags=integration -run TestRefineTrainingTrajectories \
 //	  -timeout 30m -v ./llm/
 

@@ -37,7 +37,7 @@ func runMainChild(t *testing.T, env map[string]string) (int, string) {
 	cmd := exec.Command(self, "-test.run", "^TestMainHelperProcess$")
 	controlled := map[string]bool{
 		"METRICS_URL": true, "DATABASE_URL": true, "KNOWLEDGE_URL": true,
-		"OPENAI_REASONING_ENDPOINT": true, "OPENAI_REASONING_MODEL": true,
+		"OPENAI_ENDPOINT": true, "OPENAI_MODEL": true,
 		"INFINITY_TIERS": true, "OPENROUTER_API_KEY": true, "PORT": true,
 	}
 	for _, kv := range os.Environ() {
@@ -91,11 +91,11 @@ func TestMainFailureStages(t *testing.T) {
 
 	// stage 4: with tiers configured, an unparsable port fails Listen
 	tierEnv := map[string]string{
-		"DATABASE_URL":              server.dsn("app"),
-		"KNOWLEDGE_URL":             server.dsn("knowledge"),
-		"OPENAI_REASONING_ENDPOINT": "http://127.0.0.1:18745",
-		"OPENAI_REASONING_MODEL":    "stub",
-		"PORT":                      "not-a-port",
+		"DATABASE_URL":    server.dsn("app"),
+		"KNOWLEDGE_URL":   server.dsn("knowledge"),
+		"OPENAI_ENDPOINT": "http://127.0.0.1:18745",
+		"OPENAI_MODEL":    "stub",
+		"PORT":            "not-a-port",
 	}
 	code, out = runMainChild(t, tierEnv)
 	if code != 1 || !strings.Contains(out, "Failed to start server") {

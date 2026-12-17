@@ -83,14 +83,14 @@ services:
       KNOWLEDGE_URL: ${KNOWLEDGE_URL:?set in .env}
       JWT_SECRET: ${JWT_SECRET:?set in .env}
       # uncomment with the llm service above — pools round-robin, not fallback
-      # OPENAI_REASONING_ENDPOINT: http://llm:8080
-      # OPENAI_REASONING_MODEL: <model-name>
+      # OPENAI_ENDPOINT: http://llm:8080
+      # OPENAI_MODEL: <model-name>
       # optional: token for the OpenAI tier when the server requires one
       # OPENAI_TOKEN: <token>
       INFINITY_TIERS: http://embedding:7997
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       OPENROUTER_PROVIDER_ORDER: google-ai-studio
-      OPENROUTER_REASONING_MODELS: google/gemini-3.1-flash-lite
+      OPENROUTER_MODELS: google/gemini-3.1-flash-lite
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       METRICS_URL: /data/metrics.db
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost:8080}
