@@ -780,3 +780,43 @@ func TestFlowEvalPercentiles(t *testing.T) {
 		t.Errorf("p90 of empty = %d, want 0", got)
 	}
 }
+
+// flowEvalUsageReported reports whether any LLM step in the run
+// carries token usage. A provider that reports usage on no step at
+// all does not report it, and the per-step usage assert in
+// assertFlowEvalRun is skipped for the whole run; a provider that
+// reports it on any step must report it on every LLM step.
+func flowEvalUsageReported(steps []model.ModelStep) bool {
+	for _, step := range steps {
+		if step.Kind != model.StepKindLLM {
+			continue
+		}
+		usage := step.LLM.Data().Usage
+		if usage.PromptTokens+usage.CompletionTokens > 0 {
+			return true
+		}
+	}
+	return false
+}
+
+func TestFlowEvalUsageReported(t *testing.T) {
+	stepsWith := func(usage model.LLMUsage) []model.ModelStep {
+		return []model.ModelStep{
+			model.NewDMStep(model.DMStep{}),
+			model.NewLLMStep(model.LLMStep{Model: "fake", Usage: usage}),
+			model.NewLLMStep(model.LLMStep{Model: "fake", Usage: usage}),
+		}
+	}
+	if flowEvalUsageReported(stepsWith(model.LLMUsage{})) {
+		t.Error("all-zero usage must read as unreported")
+	}
+	if !flowEvalUsageReported(stepsWith(model.LLMUsage{PromptTokens: 100, CompletionTokens: 50})) {
+		t.Error("a step with usage must read as reported")
+	}
+	// one reporting step among silent ones still counts as reported.
+	mixed := stepsWith(model.LLMUsage{})
+	mixed[2] = model.NewLLMStep(model.LLMStep{Model: "fake", Usage: model.LLMUsage{PromptTokens: 10}})
+	if !flowEvalUsageReported(mixed) {
+		t.Error("one reporting step must read as reported")
+	}
+}
