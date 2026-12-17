@@ -49,8 +49,8 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	outputs["flowSelectPosesSystem"] = FlowSelectPosesSystem(
 		pipeline.MuscleTargeting{PrimaryMuscles: []string{"quads"}, SecondaryMuscles: []string{"core"}},
 		pipeline.ConstraintExtraction{ContraindicatedPatterns: []string{"overhead press"}},
-		pipeline.HistoryAnalysis{}, 30)
-	outputs["flowSelectPosesUser"] = GenFlowSelectPoses(profile, []string{"quads", "core"}, true, exercises, facts, "gentle please", 30)
+		pipeline.HistoryAnalysis{}, 30, 26)
+	outputs["flowSelectPosesUser"] = GenFlowSelectPoses(profile, []string{"quads", "core"}, true, exercises, facts, "gentle please", 30, 26)
 	outputs["flowProgramFlowSystem"] = FlowProgramFlowSystem()
 	outputs["flowProgramFlowUser"] = GenFlowProgramFlow(flowSelection,
 		pipeline.MuscleTargeting{PrimaryMuscles: []string{"quads"}},
@@ -158,8 +158,8 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	w := qt.AcquireWriter(&buf)
 	defer qt.ReleaseWriter(w)
 	StreamFlowReasoningSystem(w)
-	StreamFlowSelectPosesSystem(w, pipeline.MuscleTargeting{}, pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{}, 20)
-	StreamGenFlowSelectPoses(w, profile, []string{"quads"}, true, exercises, facts, "ask", 30)
+	StreamFlowSelectPosesSystem(w, pipeline.MuscleTargeting{}, pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{}, 20, 18)
+	StreamGenFlowSelectPoses(w, profile, []string{"quads"}, true, exercises, facts, "ask", 30, 26)
 	StreamFlowProgramFlowSystem(w)
 	StreamGenFlowProgramFlow(w, flowSelection, pipeline.MuscleTargeting{}, pipeline.ConstraintExtraction{}, profile, facts, "ask", 30)
 	StreamFlowWriteCopySystem(w, "italian")
@@ -180,8 +180,8 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 
 	buf.Reset()
 	WriteFlowReasoningSystem(&buf)
-	WriteFlowSelectPosesSystem(&buf, pipeline.MuscleTargeting{}, pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{}, 20)
-	WriteGenFlowSelectPoses(&buf, profile, []string{"quads"}, false, exercises, facts, "", 25)
+	WriteFlowSelectPosesSystem(&buf, pipeline.MuscleTargeting{}, pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{}, 20, 18)
+	WriteGenFlowSelectPoses(&buf, profile, []string{"quads"}, false, exercises, facts, "", 25, 22)
 	WriteFlowProgramFlowSystem(&buf)
 	WriteGenFlowProgramFlow(&buf, flowSelection, pipeline.MuscleTargeting{}, pipeline.ConstraintExtraction{}, profile, facts, "", 25)
 	WriteFlowWriteCopySystem(&buf, "italian")

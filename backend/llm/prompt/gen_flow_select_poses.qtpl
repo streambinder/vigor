@@ -9,6 +9,7 @@
     constraints pipeline.ConstraintExtraction,
     history pipeline.HistoryAnalysis,
     duration int,
+    targetPoses int,
 ) -%}
 You are a pose selection specialist for flow sessions. Pick poses from the provided pool for a mobility and recovery flow, in the order they will be performed.
 
@@ -27,7 +28,7 @@ Rules:
 {% endif %}{% if len(history.AvoidExercises) > 0 %}- Avoid these exercises: {%s strings.Join(history.AvoidExercises, ", ") %}
 {% endif %}- Prefer non-recent poses over recent ones for variety
 - When [FACTS] are provided, respect the ones that constrain selection
-- Select 4–40 distinct poses: enough poses to reach the {%d duration %}-minute target at 10–60 seconds per hold plus 5–15 seconds of rest between poses
+- Select exactly {%d targetPoses %} distinct poses: at 10–60 seconds per hold plus 5–15 seconds of rest between poses, that fills the {%d duration %}-minute target
 - Keep rationale to 3–8 words per pose
 - Keep excluded reasons to 3–6 words each, plain language — the user may read them
 {% endfunc %}
@@ -40,6 +41,7 @@ Rules:
     facts []model.Fact,
     userPrompt string,
     duration int,
+    targetPoses int,
 ) -%}
 Design a {%d duration %}-minute flow session for mobility, recovery, and mindful movement.
 
@@ -78,7 +80,7 @@ Output language: {% if len(profile.Language) > 0 %}{%s profile.Language %}{% els
 {% endif %}- TARGET: total session must be approximately {%d duration*60 %} seconds (holds + transition rests combined)
 - Hold durations: 10–60 seconds per pose (ACSM: 10–30s per hold, up to 60s for 2-rep equivalent in a single pass)
 - Transition rest between poses: 5–15 seconds (not counted in hold time)
-- Minimum 4 poses, maximum 40. Use enough poses to reach the target duration.
+- Select exactly {%d targetPoses %} poses (minimum 4, maximum 40) — the count is what fills the target duration, not longer holds.
 - This is a single continuous flow — no warmup/cooldown split
 - Sequence from gentle mobilization to deeper stretches, ending with calming poses
 - ONLY use exercise IDs from the [EXERCISES] list above — never invent IDs, variants, or suffixes

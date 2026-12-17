@@ -25,21 +25,21 @@ func flowTestConstraints() pipeline.ConstraintExtraction {
 
 func TestFlowSelectPosesSystemConstraints(t *testing.T) {
 	out := FlowSelectPosesSystem(flowTestTargeting(), flowTestConstraints(),
-		pipeline.HistoryAnalysis{AvoidExercises: []string{"child-pose"}}, 20)
+		pipeline.HistoryAnalysis{AvoidExercises: []string{"child-pose"}}, 20, 18)
 	for _, want := range []string{
 		"pose selection specialist",
 		"gentle mobilization → deeper stretches → calming/restorative poses",
 		"Avoid poses matching any contraindicated pattern: overhead pressing",
 		"Accommodations to respect: limit overhead range",
 		"Avoid these exercises: child-pose",
-		"Select 4–40 distinct poses",
+		"Select exactly 18 distinct poses",
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("select system missing %q in:\n%s", want, out)
 		}
 	}
 
-	out = FlowSelectPosesSystem(flowTestTargeting(), pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{}, 20)
+	out = FlowSelectPosesSystem(flowTestTargeting(), pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{}, 20, 18)
 	for _, leak := range []string{
 		"Avoid poses matching any contraindicated pattern",
 		"Accommodations to respect",
@@ -65,6 +65,7 @@ func TestGenFlowSelectPosesUser(t *testing.T) {
 		[]model.Fact{{Content: "Hold each stretch at least 20 seconds."}},
 		"gentle morning flow",
 		20,
+		18,
 	)
 	for _, want := range []string{
 		"Design a 20-minute flow session",
@@ -79,6 +80,7 @@ func TestGenFlowSelectPosesUser(t *testing.T) {
 		"Output language: Italian",
 		"CRITICAL: avoid all poses contraindicated by injuries: shoulder impingement",
 		"TARGET: total session must be approximately 1200 seconds",
+		"Select exactly 18 poses",
 		"ONLY use exercise IDs from the [EXERCISES] list above",
 	} {
 		if !strings.Contains(out, want) {
@@ -94,6 +96,7 @@ func TestGenFlowSelectPosesUser(t *testing.T) {
 		nil,
 		"",
 		10,
+		9,
 	)
 	for _, leak := range []string{"[USER REQUEST]", "[FACTS]", "CRITICAL: avoid", "Recently trained"} {
 		if strings.Contains(out, leak) {
