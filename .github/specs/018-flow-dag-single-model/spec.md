@@ -705,7 +705,7 @@ incomplete and blocks implementation.
 - **NFR-003**: The full flow eval grid runs deliberately or
   overnight, never on every push; CI runs unit tests only (the
   integration grid is `workflow_dispatch`, as spec 017 Q-002).
-- **NFR-004**: No credential is stored in the repo and no secret
+- **NFR-004**: No credential is stored in the repository and no secret
   value appears in any report. Test credentials follow spec 017
   Q-001 (road B OpenRouter for CI, road A Limen only local).
 - **NFR-005**: The single model is one model for all flow nodes; no
@@ -810,7 +810,7 @@ RESOLVED by Davide 16/12/2026 (ratification):
    This cycle measures its own "before" (User Story 4) instead of
    borrowing the training baseline: flow numbers and training numbers
    are different instruments and are never compared with each other.
-5. **Credentials.** No credential is stored in the repo and no secret
+5. **Credentials.** No credential is stored in the repository and no secret
    value appears in any report. Test credentials follow spec 017
    Q-001 (road B OpenRouter, road A Limen only local with the vault
    token).
