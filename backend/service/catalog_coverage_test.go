@@ -438,4 +438,30 @@ func TestProgressAndWeeklyTargetCoverage(t *testing.T) {
 	if impact["quads"].Heat <= 0 {
 		t.Fatalf("quads heat = %v", impact["quads"].Heat)
 	}
+
+	// an activity whose exercise is not in the map is skipped
+	impact = CalculateMuscleImpact(userID, map[string]*model.Exercise{}, map[string]bool{"quads": true})
+	if impact["quads"].Heat != 0 {
+		t.Fatalf("unknown exercise heat = %v", impact["quads"].Heat)
+	}
+	// a malformed detail falls back to the catalog muscles
+	if err := db.Exec(`UPDATE activities SET detail = 'not json'`).Error; err != nil {
+		t.Fatal(err)
+	}
+	impact = CalculateMuscleImpact(userID, map[string]*model.Exercise{
+		"squat": {ID: "squat", Muscles: []string{"quads"}},
+	}, map[string]bool{"quads": true})
+	if impact["quads"].Heat <= 0 {
+		t.Fatalf("bad detail fallback heat = %v", impact["quads"].Heat)
+	}
+	// six more completed squat sessions push the heat past the clamp
+	for i := 0; i < 6; i++ {
+		_ = seedCoverageTraining(t, db, userID, true)
+	}
+	impact = CalculateMuscleImpact(userID, map[string]*model.Exercise{
+		"squat": {ID: "squat", Muscles: []string{"quads"}},
+	}, map[string]bool{"quads": true})
+	if impact["quads"].Heat != 100 {
+		t.Fatalf("clamped heat = %v", impact["quads"].Heat)
+	}
 }

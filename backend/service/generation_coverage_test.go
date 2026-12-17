@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/lib/pq"
 	"github.com/streambinder/vigor/database"
 	"github.com/streambinder/vigor/llm/pipeline"
 	"github.com/streambinder/vigor/model"
@@ -271,12 +272,137 @@ func TestShuffleActivityCoverage(t *testing.T) {
 	_ = trainingID
 }
 
+// TestShuffleActivityErrorBranchesCoverage covers the ShuffleActivity
+// branches the happy-path test never reaches: orphaned activity, block
+// and routine rows, a partner shuffling, invalid exercise detail, and
+// the partner-equipment and equipment-filter query branches.
+func TestShuffleActivityErrorBranchesCoverage(t *testing.T) {
+	db := setupCoverageDB(t)
+	ownerID := seedCoverageUser(t, db, "shuffle-branches@example.com", "")
+	partnerID := seedCoverageUser(t, db, "shuffle-branches-partner@example.com", "")
+	trainingID := seedCoverageTraining(t, db, ownerID, false)
+
+	var activity model.Activity
+	if err := db.First(&activity).Error; err != nil {
+		t.Fatal(err)
+	}
+	activityID := activity.ID
+
+	// activity whose block row is missing
+	orphanActivityID := uuid.NewString()
+	if err := db.Exec(`INSERT INTO activities (id, block_id, position, exercise_id, name, duration, reps, weight_kg, rest, detail)
+		VALUES (?, ?, 0, 'squat', 'Squat', 0, 8, 0, 0, '{"id":"squat","muscles":["quads"]}')`,
+		orphanActivityID, uuid.NewString()).Error; err != nil {
+		t.Fatal(err)
+	}
+	if _, err := ShuffleActivity(ownerID, orphanActivityID); !errors.Is(err, ErrActivityNotFound) {
+		t.Fatalf("missing block err = %v", err)
+	}
+
+	// block whose routine row is missing
+	blockID := uuid.NewString()
+	if err := db.Exec(`INSERT INTO blocks (id, routine_id, position, repeats, rest) VALUES (?, ?, 0, 1, 0)`,
+		blockID, uuid.NewString()).Error; err != nil {
+		t.Fatal(err)
+	}
+	orphanRoutineActivityID := uuid.NewString()
+	if err := db.Exec(`INSERT INTO activities (id, block_id, position, exercise_id, name, duration, reps, weight_kg, rest, detail)
+		VALUES (?, ?, 0, 'squat', 'Squat', 0, 8, 0, 0, '{"id":"squat","muscles":["quads"]}')`,
+		orphanRoutineActivityID, blockID).Error; err != nil {
+		t.Fatal(err)
+	}
+	if _, err := ShuffleActivity(ownerID, orphanRoutineActivityID); !errors.Is(err, ErrActivityNotFound) {
+		t.Fatalf("missing routine err = %v", err)
+	}
+
+	// routine whose training row is missing
+	routineID := uuid.NewString()
+	if err := db.Exec(`INSERT INTO routines (id, training_id, position, type, rest) VALUES (?, ?, 0, 'work', 0)`,
+		routineID, uuid.NewString()).Error; err != nil {
+		t.Fatal(err)
+	}
+	blockID2 := uuid.NewString()
+	if err := db.Exec(`INSERT INTO blocks (id, routine_id, position, repeats, rest) VALUES (?, ?, 0, 1, 0)`,
+		blockID2, routineID).Error; err != nil {
+		t.Fatal(err)
+	}
+	orphanTrainingActivityID := uuid.NewString()
+	if err := db.Exec(`INSERT INTO activities (id, block_id, position, exercise_id, name, duration, reps, weight_kg, rest, detail)
+		VALUES (?, ?, 0, 'squat', 'Squat', 0, 8, 0, 0, '{"id":"squat","muscles":["quads"]}')`,
+		orphanTrainingActivityID, blockID2).Error; err != nil {
+		t.Fatal(err)
+	}
+	if _, err := ShuffleActivity(ownerID, orphanTrainingActivityID); !errors.Is(err, ErrActivityNotFound) {
+		t.Fatalf("missing training err = %v", err)
+	}
+
+	// a partner may shuffle: the partner loop marks them a participant
+	// and the still-uncalibrated owner stops the shuffle
+	if err := db.Exec(`INSERT INTO partners (id, training_id, user_id) VALUES (?, ?, ?)`,
+		uuid.NewString(), trainingID.String(), partnerID.String()).Error; err != nil {
+		t.Fatal(err)
+	}
+	if _, err := ShuffleActivity(partnerID, activityID); !errors.Is(err, ErrCalibrating) {
+		t.Fatalf("partner calibrating err = %v", err)
+	}
+
+	// calibrate both participants, then corrupt the exercise detail
+	calibrate := func(userID uuid.UUID) {
+		for _, muscle := range []string{"quads", "glutes", "chest", "back", "core", "shoulders", "arms"} {
+			for i := 0; i < CalibrationThreshold; i++ {
+				insertProficiency(t, db, userID, uuid.New(), muscle, 10, time.Now())
+			}
+		}
+	}
+	calibrate(ownerID)
+	calibrate(partnerID)
+	if err := db.Exec(`UPDATE activities SET detail = 'not json' WHERE id = ?`, activityID).Error; err != nil {
+		t.Fatal(err)
+	}
+	if _, err := ShuffleActivity(ownerID, activityID); !errors.Is(err, ErrInvalidExercise) {
+		t.Fatalf("bad detail err = %v", err)
+	}
+	if err := db.Exec(`UPDATE activities SET detail = '{"id":"squat","muscles":[]}' WHERE id = ?`, activityID).Error; err != nil {
+		t.Fatal(err)
+	}
+	if _, err := ShuffleActivity(ownerID, activityID); !errors.Is(err, ErrInvalidExercise) {
+		t.Fatalf("no muscles err = %v", err)
+	}
+
+	// partner equipment and the equipment filter: a second training with
+	// equipment and a partner reaches the alternatives query, which
+	// fails on sqlite for the postgres-only array indexing
+	trainingID2 := seedCoverageTraining(t, db, ownerID, false)
+	if err := db.Exec(`INSERT INTO partners (id, training_id, user_id) VALUES (?, ?, ?)`,
+		uuid.NewString(), trainingID2.String(), partnerID.String()).Error; err != nil {
+		t.Fatal(err)
+	}
+	var training2 model.Training
+	if err := db.First(&training2, "id = ?", trainingID2).Error; err != nil {
+		t.Fatal(err)
+	}
+	training2.Equipment = pq.StringArray{"dumbbell"}
+	if err := db.Save(&training2).Error; err != nil {
+		t.Fatal(err)
+	}
+	var activity2 model.Activity
+	if err := db.Joins("JOIN blocks ON blocks.id = activities.block_id").
+		Joins("JOIN routines ON routines.id = blocks.routine_id").
+		Where("routines.training_id = ?", trainingID2).First(&activity2).Error; err != nil {
+		t.Fatal(err)
+	}
+	if _, err := ShuffleActivity(ownerID, activity2.ID); err == nil {
+		t.Fatal("equipment query must fail on sqlite")
+	}
+	_ = trainingID
+}
+
 func TestGenerateFlowFailureModesCoverage(t *testing.T) {
 	db := setupCoverageDB(t)
 	useFakeKnowledge(t)
 	userID := seedCoverageUser(t, db, "flowfail@example.com", "")
 
-	for _, marker := range []string{"STUBFAIL:flow-few", "STUBFAIL:flow-under", "STUBFAIL:flow-unknown"} {
+	for _, marker := range []string{"STUBFAIL:flow-few", "STUBFAIL:flow-under", "STUBFAIL:flow-unknown", "STUBFAIL:flow-bogus"} {
 		if _, err := GenerateFlow(context.Background(), userID, 20, []string{"quads"}, marker, nil); !errors.Is(err, ErrMalformedFlow) {
 			t.Fatalf("%s err = %v", marker, err)
 		}
