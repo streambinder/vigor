@@ -859,3 +859,18 @@ The assert is relaxed: usage is required per step only when the run
 reports any usage at all; when no step reports usage the check is
 skipped and M2/M3 stay 0 by construction. The M2/M3 caps in US6
 apply only on a provider that reports usage.
+
+## Follow-up: targeted retry (FR-006) (17/12/2026)
+
+The service retry loop re-ran the whole DAG on every attempt, Jev
+nodes included. `GenFlowDAG` now takes a `Resume` carrying the
+completed node results of the previous attempt: a retry re-runs
+only the failed node and the nodes downstream of it, whose inputs
+changed, and reuses everything upstream, so Jev nodes and
+completed LLM nodes never re-execute on an LLM-node failure. The
+service owns one resume per generation and passes the same pointer
+on every attempt; the DAG fills it in as nodes complete, including
+on failure. The copy node never resumes: it runs only after the
+program node, so any resume that reaches it changed its input, and
+a stored copy would be stale by construction. A failure with no
+named node (context cancellation) still re-runs the whole DAG.

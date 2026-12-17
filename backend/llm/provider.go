@@ -189,6 +189,15 @@ type FlowGenerationRequest struct {
 	// node named in the previous attempt's error.
 	CorrectionNode pipeline.GenerationStep
 
+	// Resume carries the completed node results of a previous
+	// attempt, so a retry re-runs only the failed node and the nodes
+	// downstream of it (FR-006). The service owns one resume per
+	// generation and passes the same pointer on every attempt;
+	// GenFlowDAG fills it in as nodes complete, including on
+	// failure, and reads it back on the next attempt. Nil means a
+	// fresh generation: every node runs.
+	Resume *FlowDAGResume
+
 	// Jev-node inputs for the flow DAG, filled by the service.
 	HealthSnapshot  *model.HealthSnapshot
 	RecentTrainings []model.Training

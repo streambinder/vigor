@@ -575,3 +575,126 @@ func TestAssembleFlow(t *testing.T) {
 		}
 	})
 }
+
+func TestGenFlowDAG_TargetedRetry(t *testing.T) {
+	ids := flowTestPoseIDs()
+	script := &flowScript{
+		selectOut:   flowSelectJSON(ids...),
+		programOut:  flowProgramJSON(flowProgramPoses(ids...)...),
+		copyOut:     flowCopyJSON,
+		badJSONNode: "program",
+	}
+	fake := &fakeDecisionClient{}
+	installProviders(t, script)
+	installFakeDecisionClient(t, fake)
+
+	resume := &FlowDAGResume{}
+	req := flowTestRequest()
+	req.Resume = resume
+	_, _, err := GenFlowDAG(context.Background(), req, nil)
+	if err == nil || !strings.Contains(err.Error(), "program flow node") {
+		t.Fatalf("attempt 1 err = %v, want a program flow node failure", err)
+	}
+	if got := len(script.seen["select"]); got != 1 {
+		t.Fatalf("select ran %d times on attempt 1, want 1", got)
+	}
+	if got := len(script.seen["program"]); got != 1 {
+		t.Fatalf("program ran %d times on attempt 1, want 1", got)
+	}
+	if got := len(script.seen["copy"]); got != 0 {
+		t.Fatalf("copy ran %d times on attempt 1, want 0", got)
+	}
+	jevCalls := len(fake.calls)
+
+	// attempt 2: only the failed program node re-runs, with the
+	// correction hint routed to it; Jev nodes and the completed
+	// selection node do not re-execute.
+	script.badJSONNode = ""
+	req.CorrectionNode = pipeline.StepProgramFlow
+	req.CorrectionHint = "program flow unmarshal: invalid JSON"
+	session, steps, err := GenFlowDAG(context.Background(), req, nil)
+	if err != nil {
+		t.Fatalf("attempt 2 err = %v", err)
+	}
+	if session == nil || session.Name != "Morning Spine Release" {
+		t.Fatalf("attempt 2 session = %v", session)
+	}
+	if got := len(script.seen["select"]); got != 1 {
+		t.Errorf("select ran %d times total, want 1 (resumed, not re-run)", got)
+	}
+	if got := len(script.seen["program"]); got != 2 {
+		t.Errorf("program ran %d times total, want 2 (failed once, retried once)", got)
+	}
+	if got := len(script.seen["copy"]); got != 1 {
+		t.Errorf("copy ran %d times total, want 1", got)
+	}
+	if got := len(fake.calls); got != jevCalls {
+		t.Errorf("Jev ran %d times total, want %d (no Jev re-execution on retry)", got, jevCalls)
+	}
+	if got := script.seen["program"][1].User; !strings.Contains(got, "Previous attempt rejected") {
+		t.Errorf("retried program prompt lacks the correction hint: %q", got)
+	}
+	if len(steps) != 7 {
+		t.Fatalf("attempt 2 steps = %d, want 7", len(steps))
+	}
+	for i, step := range steps {
+		if step.Position != i {
+			t.Errorf("steps[%d].Position = %d, want %d", i, step.Position, i)
+		}
+	}
+}
+
+func TestGenFlowDAG_TargetedRetry_SelectPoses(t *testing.T) {
+	ids := flowTestPoseIDs()
+	script := &flowScript{
+		selectOut:  flowSelectJSON(ids...),
+		programOut: flowProgramJSON(flowProgramPoses(ids...)...),
+		copyOut:    flowCopyJSON,
+	}
+	fake := &fakeDecisionClient{}
+	installProviders(t, script)
+	installFakeDecisionClient(t, fake)
+
+	resume := &FlowDAGResume{}
+	req := flowTestRequest()
+	req.Resume = resume
+	if _, _, err := GenFlowDAG(context.Background(), req, nil); err != nil {
+		t.Fatalf("attempt 1 err = %v", err)
+	}
+	jevCalls := len(fake.calls)
+
+	// attempt 2: the service validation rejected the selection, so
+	// only selection and its downstream nodes re-run; the Jev nodes
+	// and targeting do not. The new selection rotates the pose order,
+	// and the program answers for the new selection, as a real model
+	// would: if the program node had not re-run, the session would
+	// keep the old order.
+	rotated := append(append([]string{}, ids[1:]...), ids[0])
+	script.selectOut = flowSelectJSON(rotated...)
+	script.programOut = flowProgramJSON(flowProgramPoses(rotated...)...)
+	req.CorrectionNode = pipeline.StepSelectPoses
+	req.CorrectionHint = "Exercise ID 'bogus' is not in the provided [EXERCISES] list."
+	session, _, err := GenFlowDAG(context.Background(), req, nil)
+	if err != nil {
+		t.Fatalf("attempt 2 err = %v", err)
+	}
+	poses, err := session.GetPoses()
+	if err != nil {
+		t.Fatalf("attempt 2 poses: %v", err)
+	}
+	if len(poses) != len(ids) || poses[0].ExerciseID != ids[1] || poses[len(poses)-1].ExerciseID != ids[0] {
+		t.Errorf("attempt 2 poses do not follow the rotated selection: first=%q last=%q", poses[0].ExerciseID, poses[len(poses)-1].ExerciseID)
+	}
+	if got := len(script.seen["select"]); got != 2 {
+		t.Errorf("select ran %d times total, want 2", got)
+	}
+	if got := len(script.seen["program"]); got != 2 {
+		t.Errorf("program ran %d times total, want 2 (downstream of the new selection)", got)
+	}
+	if got := len(script.seen["copy"]); got != 2 {
+		t.Errorf("copy ran %d times total, want 2 (downstream of the new program)", got)
+	}
+	if got := len(fake.calls); got != jevCalls {
+		t.Errorf("Jev ran %d times total, want %d (no Jev re-execution on retry)", got, jevCalls)
+	}
+}
