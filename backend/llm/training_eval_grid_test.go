@@ -61,17 +61,16 @@ func evalGridLabel() string {
 
 // evalGridCardioMachines are the cardio-machine exercises the
 // opener conflicts need in the pool: the treadmill for C1, the
-// stationary bike for C7 (and the C2 alternative). They carry the
-// corrected equipment (treadmill, stationary bike): the real catalog
-// still lists both under leverage machine, a P1a gap, and the grid
-// must measure the filter conflict, not the catalog bug. They are
-// added only to the conflict cells that ask for them, never to the
-// core pool: a treadmill as a work exercise would pollute the core
-// measurements.
+// stationary bike for C7 (and the C2 alternative). They pin the
+// fixture values (equipment, pattern, mechanic, force) the real
+// catalog carries after the cycle 020 cardio fix, so the grid
+// measures the filter conflict, not the catalog. They are added only
+// to the conflict cells that ask for them, never to the core pool: a
+// treadmill as a work exercise would pollute the core measurements.
 func evalGridCardioMachines() []model.Exercise {
 	return []model.Exercise{
-		{ID: "walking-on-incline-treadmill", Name: "Walking On Incline Treadmill", Muscles: []string{"legs"}, Equipment: []string{"treadmill"}, Mode: "either", Difficulty: 30, Type: "machines_cables"},
-		{ID: "stationary-bike-walk", Name: "Stationary Bike Walk", Muscles: []string{"legs"}, Equipment: []string{"stationary bike"}, Mode: "duration", Difficulty: 35, Type: "machines_cables"},
+		{ID: "walking-on-incline-treadmill", Name: "Walking On Incline Treadmill", Muscles: []string{"legs"}, Equipment: []string{"treadmill"}, Mode: "either", Difficulty: 30, Type: "machines_cables", MovementPattern: []string{"Cardio"}, Mechanic: "compound", Force: "push", PrimaryMuscles: []string{"legs"}, SecondaryMuscles: []string{"glutes"}},
+		{ID: "stationary-bike-walk", Name: "Stationary Bike Walk", Muscles: []string{"legs"}, Equipment: []string{"stationary bike"}, Mode: "duration", Difficulty: 35, Type: "machines_cables", MovementPattern: []string{"Cardio"}, Mechanic: "compound", Force: "push", PrimaryMuscles: []string{"legs"}, SecondaryMuscles: []string{"glutes"}},
 	}
 }
 
@@ -82,7 +81,7 @@ func evalGridCardioMachines() []model.Exercise {
 func evalGridTypePool(t *testing.T) []model.Exercise {
 	t.Helper()
 	pool := integrationTypePool(t)
-	return append(pool, model.Exercise{ID: "cable-crossover", Name: "Cable Crossover", Muscles: []string{"chest"}, Equipment: []string{"cable"}, Mode: "either", Difficulty: 35, Type: "machines_cables"})
+	return append(pool, model.Exercise{ID: "cable-crossover", Name: "Cable Crossover", Muscles: []string{"chest"}, Equipment: []string{"cable"}, Mode: "either", Difficulty: 35, Type: "machines_cables", MovementPattern: []string{"Isolation"}, Mechanic: "isolation", Force: "push", PrimaryMuscles: []string{"chest"}})
 }
 
 // evalGridPoolForCell selects the work pool one cell runs on (D10):

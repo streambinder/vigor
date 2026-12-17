@@ -190,10 +190,15 @@ func TestBootstrapExercisesTypeRejection(t *testing.T) {
 	}
 	catalog := string(raw)
 	cases := map[string]string{
-		"unknown type": strings.Replace(catalog, `"type": "bodyweight"`, `"type": "nope"`, 1),
-		"missing type": strings.Replace(catalog, `    "type": "bodyweight",`+"\n", "", 1),
-		"unknown flag": strings.Replace(catalog, `"flags": []`, `"flags": ["nope"]`, 1),
-		"removed type": strings.Replace(catalog, `"type": "bodyweight"`, `"type": "mixed"`, 1),
+		"unknown type":            strings.Replace(catalog, `"type": "bodyweight"`, `"type": "nope"`, 1),
+		"missing type":            strings.Replace(catalog, `    "type": "bodyweight",`+"\n", "", 1),
+		"unknown flag":            strings.Replace(catalog, `"flags": []`, `"flags": ["nope"]`, 1),
+		"removed type":            strings.Replace(catalog, `"type": "bodyweight"`, `"type": "mixed"`, 1),
+		"unknown pattern":         strings.Replace(catalog, `"movementPattern": ["Squat"]`, `"movementPattern": ["Nope"]`, 1),
+		"unknown mechanic":        strings.Replace(catalog, `"mechanic": "compound"`, `"mechanic": "nope"`, 1),
+		"missing force":           strings.Replace(catalog, `    "force": "push",`+"\n", "", 1),
+		"missing primary muscles": strings.Replace(catalog, `    "primaryMuscles": ["legs"],`+"\n", "", 1),
+		"overlapping muscles":     strings.Replace(catalog, `    "primaryMuscles": ["legs"],`+"\n"+`    "secondaryMuscles": ["glutes"],`, `    "primaryMuscles": ["legs", "glutes"],`+"\n"+`    "secondaryMuscles": ["glutes"],`, 1),
 	}
 	for name, content := range cases {
 		t.Run(name, func(t *testing.T) {

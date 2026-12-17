@@ -61,6 +61,13 @@
 //	       push = chest/shoulders, pull = back, legs = legs/glutes,
 //	       core separate, arms excluded. Reported, never in the
 //	       score, never a gate.
+//	M-PATTERN Real movement-pattern coverage (cycle 020, P1a): the
+//	       share of the 9 true movement patterns present in the
+//	       SELECT_EXERCISES work selection, read from the
+//	       movementPattern field. Reported, never in the score,
+//	       never a gate (no threshold changes in this cycle; that
+//	       is P1b). The M-PAT proxy stays alongside it so the
+//	       before/after comparison keeps its anchor.
 //
 // Single score (D8): 25*COP + 20*PRI + 15*ADH + 10*DROP + 10*DUR +
 // 10*SET + 10*WEEK_run, 0-100. A rejected generation scores 0; a
@@ -238,6 +245,14 @@ type evalResult struct {
 	// M-PAT proxy: reported, never in the score, never a gate.
 	PAT float64 `json:"m_pat_proxy"`
 
+	// M-PATTERN (cycle 020): real movement-pattern coverage on the
+	// SELECT_EXERCISES work selection, from the movementPattern
+	// field. Covered counts only the 9 true movement patterns;
+	// Isolation, Cardio, Core, Mobility and Stretch stay stored
+	// but do not count. Reported, never in the score, never a gate.
+	PatternCoverage float64  `json:"m_pattern_coverage"`
+	PatternsCovered []string `json:"patterns_covered,omitempty"`
+
 	// Grave failures: cell scores 0.
 	Hallucination    bool     `json:"hallucination,omitempty"`
 	ForbiddenPresent []string `json:"forbidden_present,omitempty"`
@@ -400,6 +415,41 @@ func evalPatternCoverage(primary map[string]float64) float64 {
 		}
 	}
 	return float64(covered) / float64(len(patterns))
+}
+
+// evalRealPatternCoverage is the M-PATTERN metric (cycle 020): the
+// share of the 9 true movement patterns present in the work
+// selection, read from the movementPattern field of the selected
+// pool exercises. Bucket labels (Isolation, Cardio, Core, Mobility,
+// Stretch) stay stored but do not count, and an exercise with no
+// field contributes nothing, so a pool without the field reports
+// zero rather than failing. The covered list is sorted.
+func evalRealPatternCoverage(pool []model.Exercise, selectedWork map[string]bool) (covered []string, coverage float64) {
+	byID := evalPoolByID(pool)
+	truePatterns := make(map[string]bool, len(model.TrueMovementPatterns))
+	for _, pattern := range model.TrueMovementPatterns {
+		truePatterns[pattern] = true
+	}
+	seen := make(map[string]bool)
+	for id := range selectedWork {
+		ex, ok := byID[id]
+		if !ok {
+			continue
+		}
+		for _, pattern := range ex.MovementPattern {
+			if truePatterns[pattern] {
+				seen[pattern] = true
+			}
+		}
+	}
+	for pattern := range seen {
+		covered = append(covered, pattern)
+	}
+	sort.Strings(covered)
+	if len(model.TrueMovementPatterns) == 0 {
+		return covered, 0
+	}
+	return covered, float64(len(covered)) / float64(len(model.TrueMovementPatterns))
 }
 
 // evalExclusionReason finds the recorded reason an exercise was left
@@ -754,6 +804,11 @@ func evalScoreRun(label string, cell evalCell, rep int, training *model.Training
 		}
 	}
 	result.COP7 = float64(result.COP7Count) / float64(len(sevenMuscleGroups))
+
+	// M-PATTERN (cycle 020): real movement-pattern coverage on the
+	// same work selection, from the movementPattern field. Metric
+	// only: it never enters the score and never gates.
+	result.PatternsCovered, result.PatternCoverage = evalRealPatternCoverage(pool, selectionWork)
 
 	// M-PRI: Jev primaries covered by a primary exercise in the
 	// selection. N/A (M5) when TARGET_MUSCLES yields no primary.
@@ -3868,5 +3923,86 @@ func TestEvalScorerEdges(t *testing.T) {
 	got = evalScoreRun("test", absentCell, 1, training, steps, pool, 0, true, nil)
 	if got.ADH != 0 || got.Adherence[0].Reason != "absent without recorded reason" {
 		t.Errorf("absent exercise: M-ADH = %v reason = %q, want 0/absent without recorded reason", got.ADH, got.Adherence[0].Reason)
+	}
+}
+
+// TestEvalRealPatternCoverage guards the cycle 020 M-PATTERN metric:
+// real movement-pattern coverage on the work selection, counting
+// only the 9 true movement patterns. Bucket labels (Isolation,
+// Cardio, Core, Mobility, Stretch) stay stored but do not count, an
+// exercise with no field contributes nothing, and the metric never
+// enters the score.
+func TestEvalRealPatternCoverage(t *testing.T) {
+	pool := []model.Exercise{
+		{ID: "push-up", MovementPattern: []string{"Push"}},
+		{ID: "pull-up", MovementPattern: []string{"Pull"}},
+		{ID: "air-squat", MovementPattern: []string{"Squat"}},
+		{ID: "curl", MovementPattern: []string{"Isolation"}},
+		{ID: "treadmill-run", MovementPattern: []string{"Cardio"}},
+		{ID: "hybrid", MovementPattern: []string{"Push", "Plyometric"}},
+		{ID: "unfielded"},
+	}
+	cases := []struct {
+		name     string
+		selected map[string]bool
+		want     []string
+		coverage float64
+	}{
+		{"empty selection", map[string]bool{}, nil, 0},
+		{"one true pattern", map[string]bool{"push-up": true}, []string{"Push"}, 1.0 / 9.0},
+		{"bucket labels do not count", map[string]bool{"curl": true, "treadmill-run": true}, nil, 0},
+		{"hybrid counts both", map[string]bool{"hybrid": true}, []string{"Plyometric", "Push"}, 2.0 / 9.0},
+		{"unknown ids ignored", map[string]bool{"push-up": true, "nope": true}, []string{"Push"}, 1.0 / 9.0},
+		{"unfielded contributes nothing", map[string]bool{"unfielded": true}, nil, 0},
+		{"three patterns", map[string]bool{"push-up": true, "pull-up": true, "air-squat": true}, []string{"Pull", "Push", "Squat"}, 3.0 / 9.0},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			covered, coverage := evalRealPatternCoverage(pool, tc.selected)
+			if !reflect.DeepEqual(covered, tc.want) {
+				t.Errorf("covered = %v, want %v", covered, tc.want)
+			}
+			if math.Abs(coverage-tc.coverage) > 1e-9 {
+				t.Errorf("coverage = %v, want %v", coverage, tc.coverage)
+			}
+		})
+	}
+
+	// End to end on the 282a2ed9 fixture: selection push-up,
+	// band-chest-fly, barbell-standing-overhead-press,
+	// band-bent-over-hip-extension. With the pool carrying the
+	// mapped patterns (Push, Isolation, Push, Hinge) the metric
+	// reports 2/9 (Hinge, Push); the Isolation label does not
+	// count. The M-PAT proxy is untouched at 0.5.
+	fixtures := evalFixtures()
+	week := evalFixtureWeek(t)
+	patterned := evalFixturePool()
+	patterns := map[string][]string{
+		"push-up": {"Push"}, "band-chest-fly": {"Isolation"},
+		"barbell-standing-overhead-press": {"Push"},
+		"band-bent-over-hip-extension":    {"Hinge"},
+	}
+	for i := range patterned {
+		patterned[i].MovementPattern = patterns[patterned[i].ID]
+	}
+	d282 := evalScoreRun("baseline-14-12", evalFixtureCell(fixtures[4]), 1,
+		evalFixtureTraining(t, fixtures[4]), evalFixtureSteps(t, fixtures[4]), patterned, week.Value, week.NA, nil)
+	if math.Abs(d282.PatternCoverage-2.0/9.0) > 1e-9 {
+		t.Errorf("282a2ed9 M-PATTERN = %v, want 2/9", d282.PatternCoverage)
+	}
+	if !reflect.DeepEqual(d282.PatternsCovered, []string{"Hinge", "Push"}) {
+		t.Errorf("282a2ed9 patterns covered = %v, want [Hinge Push]", d282.PatternsCovered)
+	}
+	if math.Abs(d282.PAT-0.5) > 1e-9 {
+		t.Errorf("282a2ed9 M-PAT proxy = %v, want 0.5 (unchanged)", d282.PAT)
+	}
+
+	// Before state: the same fixture on the unpatterned pool reports
+	// zero, not an error: a pool without the field is measurable as
+	// uncovered, which is what the Fase 0 baseline was.
+	plain := evalScoreRun("baseline-14-12", evalFixtureCell(fixtures[4]), 1,
+		evalFixtureTraining(t, fixtures[4]), evalFixtureSteps(t, fixtures[4]), evalFixturePool(), week.Value, week.NA, nil)
+	if plain.PatternCoverage != 0 || len(plain.PatternsCovered) != 0 {
+		t.Errorf("282a2ed9 unpatterned M-PATTERN = %v %v, want 0 []", plain.PatternCoverage, plain.PatternsCovered)
 	}
 }

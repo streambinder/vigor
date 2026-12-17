@@ -23,6 +23,16 @@ class Exercise {
   final List<String> cues;
   @JsonKey(name: 'patterns')
   final List<String>? patterns;
+  @JsonKey(name: 'movementPattern', defaultValue: [])
+  final List<String> movementPattern;
+  @JsonKey(name: 'mechanic', defaultValue: '')
+  final String mechanic;
+  @JsonKey(name: 'force', defaultValue: '')
+  final String force;
+  @JsonKey(name: 'primaryMuscles', defaultValue: [])
+  final List<String> primaryMuscles;
+  @JsonKey(name: 'secondaryMuscles', defaultValue: [])
+  final List<String> secondaryMuscles;
   @JsonKey(name: 'difficulty')
   final int difficulty;
   @JsonKey(name: 'is_mobility')
@@ -43,6 +53,11 @@ class Exercise {
     required this.instructions,
     required this.cues,
     this.patterns,
+    required this.movementPattern,
+    required this.mechanic,
+    required this.force,
+    required this.primaryMuscles,
+    required this.secondaryMuscles,
     required this.difficulty,
     required this.isMobility,
     required this.mode,
