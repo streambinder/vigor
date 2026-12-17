@@ -75,6 +75,7 @@ func StreamGenFlowWriteCopy(qw422016 *qt422016.Writer,
 	history pipeline.HistoryAnalysis,
 	health pipeline.HealthAssessment,
 	recentNames []string,
+	whyTrail []pipeline.DecisionReason,
 ) {
 	qw422016.N().S(`Focus: `)
 	qw422016.E().S(strings.Join(targeting.PrimaryMuscles, ", "))
@@ -197,6 +198,19 @@ Do not reuse these names: `)
 	}
 	qw422016.N().S(`
 `)
+	if len(whyTrail) > 0 {
+		qw422016.N().S(`
+Why these choices — weave each line into the description as given; do not choose or reinterpret the factor, and render it in the description language; never show probabilities or confidence:
+`)
+		for _, line := range whyTrail {
+			qw422016.N().S(`- `)
+			qw422016.E().S(WhyReasonLine(line))
+			qw422016.N().S(`
+`)
+		}
+	}
+	qw422016.N().S(`
+`)
 }
 
 func WriteGenFlowWriteCopy(qq422016 qtio422016.Writer,
@@ -207,9 +221,10 @@ func WriteGenFlowWriteCopy(qq422016 qtio422016.Writer,
 	history pipeline.HistoryAnalysis,
 	health pipeline.HealthAssessment,
 	recentNames []string,
+	whyTrail []pipeline.DecisionReason,
 ) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamGenFlowWriteCopy(qw422016, targeting, selection, poses, constraints, history, health, recentNames)
+	StreamGenFlowWriteCopy(qw422016, targeting, selection, poses, constraints, history, health, recentNames, whyTrail)
 	qt422016.ReleaseWriter(qw422016)
 }
 
@@ -221,9 +236,10 @@ func GenFlowWriteCopy(
 	history pipeline.HistoryAnalysis,
 	health pipeline.HealthAssessment,
 	recentNames []string,
+	whyTrail []pipeline.DecisionReason,
 ) string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WriteGenFlowWriteCopy(qb422016, targeting, selection, poses, constraints, history, health, recentNames)
+	WriteGenFlowWriteCopy(qb422016, targeting, selection, poses, constraints, history, health, recentNames, whyTrail)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016

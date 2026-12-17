@@ -320,3 +320,48 @@ func TestBuildWhyTrailSingleFactorFacts(t *testing.T) {
 		}
 	})
 }
+
+// the flow trail carries the same shared lines as the training
+// trail, minus methodology, type and strategy, which a flow never
+// decides; pose selection contributes no line of its own.
+func TestBuildFlowWhyTrail(t *testing.T) {
+	full := fullTrailInput()
+	in := flowWhyTrailInput{
+		profile:        full.req.Profiles[0],
+		muscles:        full.req.Muscles,
+		health:         full.health,
+		healthStep:     full.healthStep,
+		healthSnapshot: full.req.HealthSnapshot,
+		history:        full.history,
+		constraints:    full.constraints,
+		constraintStep: full.constraintStep,
+		targetingStep:  full.targetingStep,
+	}
+	trail := buildFlowWhyTrail(in)
+	if len(trail) != 3 {
+		t.Fatalf("flow trail = %d lines, want 3: %+v", len(trail), trail)
+	}
+	if trail[0].Decision != "recovery" || trail[0].Factor != "sleep" {
+		t.Errorf("trail[0] = %+v, want the recovery/sleep line", trail[0])
+	}
+	if trail[1].Decision != "pattern" || trail[1].Factor != "injury" {
+		t.Errorf("trail[1] = %+v, want the pattern/injury line", trail[1])
+	}
+	if trail[2].Decision != "targeting" || trail[2].Factor != "goals" {
+		t.Errorf("trail[2] = %+v, want the targeting/goals line", trail[2])
+	}
+}
+
+func TestBuildFlowWhyTrail_Empty(t *testing.T) {
+	// no adjustment, no pattern decided, no targeting factor: the
+	// trail is empty instead of inventing a reason.
+	trail := buildFlowWhyTrail(flowWhyTrailInput{
+		health:         pipeline.HealthAssessment{VolumeModifier: 1.0, IntensityModifier: 1.0},
+		healthStep:     dmStepWith("", nil, nil),
+		constraintStep: dmStepWith("", nil, nil),
+		targetingStep:  dmStepWith("", nil, nil),
+	})
+	if len(trail) != 0 {
+		t.Errorf("flow trail = %+v, want empty", trail)
+	}
+}

@@ -59,7 +59,8 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	outputs["flowWriteCopyUser"] = GenFlowWriteCopy(
 		pipeline.MuscleTargeting{PrimaryMuscles: []string{"quads"}}, flowSelection, flowPoses,
 		pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{},
-		pipeline.HealthAssessment{VolumeModifier: 1, IntensityModifier: 1}, []string{"Leg Day"})
+		pipeline.HealthAssessment{VolumeModifier: 1, IntensityModifier: 1}, []string{"Leg Day"},
+		[]pipeline.DecisionReason{{Decision: "targeting", Factor: "muscles", Detail: "quads"}})
 	outputs["flowReasoningSystem"] = FlowReasoningSystem()
 
 	methodology := &model.Methodology{ID: "strength", Description: "progressive overload"}
@@ -163,7 +164,7 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	StreamFlowProgramFlowSystem(w)
 	StreamGenFlowProgramFlow(w, flowSelection, pipeline.MuscleTargeting{}, pipeline.ConstraintExtraction{}, profile, facts, "ask", 30)
 	StreamFlowWriteCopySystem(w, "italian")
-	StreamGenFlowWriteCopy(w, pipeline.MuscleTargeting{}, flowSelection, flowPoses, pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{}, pipeline.HealthAssessment{}, nil)
+	StreamGenFlowWriteCopy(w, pipeline.MuscleTargeting{}, flowSelection, flowPoses, pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{}, pipeline.HealthAssessment{}, nil, nil)
 	StreamNodeCreativeSystem(w, "italian")
 	StreamNodeCreativeUser(w, strategy, targeting, selection, history, constraints, load, health, []string{"Leg Day"}, "derived", []pipeline.CalibrationCoverage{{Muscle: "shoulders", ExerciseID: "press"}}, []string{"chest"}, []string{"overhead press"}, "knee", []pipeline.DecisionReason{{Decision: "methodology", Subject: "strength", Factor: "preselected"}})
 	StreamNodeExercisesSystem(w, false, 4, 8, true, "schema", "", nil)
@@ -185,7 +186,7 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	WriteFlowProgramFlowSystem(&buf)
 	WriteGenFlowProgramFlow(&buf, flowSelection, pipeline.MuscleTargeting{}, pipeline.ConstraintExtraction{}, profile, facts, "", 25)
 	WriteFlowWriteCopySystem(&buf, "italian")
-	WriteGenFlowWriteCopy(&buf, pipeline.MuscleTargeting{}, flowSelection, flowPoses, pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{}, pipeline.HealthAssessment{}, nil)
+	WriteGenFlowWriteCopy(&buf, pipeline.MuscleTargeting{}, flowSelection, flowPoses, pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{}, pipeline.HealthAssessment{}, nil, nil)
 	WriteNodeCreativeSystem(&buf, "english")
 	WriteNodeCreativeUser(&buf, strategy, targeting, selection, history, constraints, load, health, nil, "", nil, nil, nil, "", nil)
 	WriteNodeExercisesSystem(&buf, true, 1, 2, false, "", "", nil)
