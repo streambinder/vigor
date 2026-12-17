@@ -22,12 +22,12 @@ type OpenAI struct {
 }
 
 func init() {
-	// reasoning endpoint: one OpenAI-compatible host and one model.
+	// model endpoint: one OpenAI-compatible host and one model.
 	// an empty endpoint registers no provider for this stage.
-	if endpoint := os.Getenv("OPENAI_REASONING_ENDPOINT"); endpoint != "" {
+	if endpoint := os.Getenv("OPENAI_ENDPOINT"); endpoint != "" {
 		reasoningProviders = append(reasoningProviders, &OpenAI{
 			provider: "openai",
-			model:    os.Getenv("OPENAI_REASONING_MODEL"),
+			model:    os.Getenv("OPENAI_MODEL"),
 			client:   openAIClient(endpoint, openAIAPIKey()),
 		})
 	}
@@ -50,7 +50,7 @@ func openAIClient(host, apiKey string) openai.Client {
 	// then 1s, Retry-After honored when the server sends one).
 	// Pinning it keeps the behavior deliberate instead of inherited
 	// silently from the SDK default. The same client serves the
-	// reasoning and structuring pools, so the retry covers both.
+	// model pool, so the retry covers it.
 	return openai.NewClient(
 		option.WithAPIKey(apiKey),
 		option.WithBaseURL(fmt.Sprintf("%s/v1", host)),

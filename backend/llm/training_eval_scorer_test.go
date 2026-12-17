@@ -1283,13 +1283,13 @@ func evalRunOutPath(label, envOut string) (string, error) {
 	return envOut, nil
 }
 
-// evalRunModel names the reasoning model of a run from the provider
+// evalRunModel names the model of a run from the provider
 // configuration the launcher sets: the first entry of
-// OPENROUTER_REASONING_MODELS, else OPENAI_REASONING_MODEL, else
+// OPENROUTER_MODELS, else OPENAI_MODEL, else
 // "unknown". Only model names are recorded, never keys.
-func evalRunModel(reasoningModels, openaiModel string) string {
-	if reasoningModels != "" {
-		model, _, _ := strings.Cut(reasoningModels, ",")
+func evalRunModel(openRouterModels, openaiModel string) string {
+	if openRouterModels != "" {
+		model, _, _ := strings.Cut(openRouterModels, ",")
 		return strings.TrimSpace(model)
 	}
 	if openaiModel != "" {

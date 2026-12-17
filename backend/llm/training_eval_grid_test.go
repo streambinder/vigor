@@ -323,7 +323,7 @@ func evalRunCells(t *testing.T, label string, cells []evalCell, repsFor func(eva
 
 	// The hierarchy table (model x case x repetition, who won) is
 	// written alongside the JSONL: one row per conflict repetition.
-	modelName := evalRunModel(os.Getenv("OPENROUTER_REASONING_MODELS"), os.Getenv("OPENAI_REASONING_MODEL"))
+	modelName := evalRunModel(os.Getenv("OPENROUTER_MODELS"), os.Getenv("OPENAI_MODEL"))
 	var hierarchy []evalHierarchyRow
 	for i, raw := range raws {
 		if raw.cell.ConflictID == "" {

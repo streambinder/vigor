@@ -24,9 +24,9 @@ func init() {
 		}
 	}
 
-	// reasoning models: creative thinking at high temperature
-	reasoningModels := os.Getenv("OPENROUTER_REASONING_MODELS")
-	for m := range strings.SplitSeq(reasoningModels, ",") {
+	// models: creative thinking at high temperature
+	models := os.Getenv("OPENROUTER_MODELS")
+	for m := range strings.SplitSeq(models, ",") {
 		if m == "" {
 			continue
 		}
