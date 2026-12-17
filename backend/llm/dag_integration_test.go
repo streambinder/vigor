@@ -193,6 +193,28 @@ func integrationTypePool(t *testing.T) []model.Exercise {
 		"dumbbell-bench-press":            "free_weights",
 		"dumbbell-lunge":                  "free_weights",
 	}
+	// Movement patterns (cycle 020): the grid scorer reports real
+	// pattern coverage on selections, so the synthetic pool carries
+	// the field the real catalog carries after the mapping. The
+	// labels follow the same vocabulary (MoveKit's 14); single-joint
+	// work reads Isolation, core work reads Core.
+	patterns := map[string][]string{
+		"pull-up":                         {"Pull"},
+		"inverted-row":                    {"Pull"},
+		"push-up":                         {"Push"},
+		"chest-dip":                       {"Push"},
+		"bench-dip-on-floor":              {"Push"},
+		"34-sit-up":                       {"Core"},
+		"bicycle-crunch":                  {"Core"},
+		"air-squat":                       {"Squat"},
+		"burpee":                          {"Plyometric"},
+		"front-plank-with-twist":          {"Rotation"},
+		"barbell-standing-overhead-press": {"Push"},
+		"barbell-bent-over-row":           {"Pull"},
+		"barbell-deadlift":                {"Hinge"},
+		"dumbbell-bench-press":            {"Push"},
+		"dumbbell-lunge":                  {"Lunge"},
+	}
 	flags := map[string][]string{
 		"dumbbell-lunge": {"unilateral"},
 	}
@@ -203,33 +225,38 @@ func integrationTypePool(t *testing.T) []model.Exercise {
 		}
 		work[i].Type = typ
 		work[i].Flags = flags[work[i].ID]
+		pattern, ok := patterns[work[i].ID]
+		if !ok {
+			t.Fatalf("integration type pool: no movement pattern for %q", work[i].ID)
+		}
+		work[i].MovementPattern = pattern
 	}
 	return append(work,
 		// machines and cables
-		model.Exercise{ID: "alternate-lateral-pulldown", Name: "Alternate Lateral Pulldown", Muscles: []string{"back", "arms"}, Equipment: []string{"cable"}, Mode: "reps", Difficulty: 45, Type: "machines_cables"},
-		model.Exercise{ID: "assisted-dip-machine", Name: "Assisted Dip Machine", Muscles: []string{"chest", "arms"}, Equipment: []string{"leverage machine"}, Mode: "reps", Difficulty: 35, Type: "machines_cables"},
-		model.Exercise{ID: "ab-crunch-machine", Name: "Ab Crunch Machine", Muscles: []string{"core"}, Equipment: []string{"leverage machine"}, Mode: "reps", Difficulty: 30, Type: "machines_cables"},
-		model.Exercise{ID: "adductor-machine", Name: "Adductor Machine", Muscles: []string{"legs"}, Equipment: []string{"leverage machine"}, Mode: "either", Difficulty: 25, Type: "machines_cables"},
-		model.Exercise{ID: "assisted-pull-up-machine", Name: "Assisted Pull Up Machine", Muscles: []string{"back"}, Equipment: []string{"leverage machine"}, Mode: "reps", Difficulty: 35, Type: "machines_cables"},
+		model.Exercise{ID: "alternate-lateral-pulldown", Name: "Alternate Lateral Pulldown", Muscles: []string{"back", "arms"}, Equipment: []string{"cable"}, Mode: "reps", Difficulty: 45, Type: "machines_cables", MovementPattern: []string{"Pull"}},
+		model.Exercise{ID: "assisted-dip-machine", Name: "Assisted Dip Machine", Muscles: []string{"chest", "arms"}, Equipment: []string{"leverage machine"}, Mode: "reps", Difficulty: 35, Type: "machines_cables", MovementPattern: []string{"Push"}},
+		model.Exercise{ID: "ab-crunch-machine", Name: "Ab Crunch Machine", Muscles: []string{"core"}, Equipment: []string{"leverage machine"}, Mode: "reps", Difficulty: 30, Type: "machines_cables", MovementPattern: []string{"Core"}},
+		model.Exercise{ID: "adductor-machine", Name: "Adductor Machine", Muscles: []string{"legs"}, Equipment: []string{"leverage machine"}, Mode: "either", Difficulty: 25, Type: "machines_cables", MovementPattern: []string{"Hip Abduction"}},
+		model.Exercise{ID: "assisted-pull-up-machine", Name: "Assisted Pull Up Machine", Muscles: []string{"back"}, Equipment: []string{"leverage machine"}, Mode: "reps", Difficulty: 35, Type: "machines_cables", MovementPattern: []string{"Pull"}},
 		// bands
-		model.Exercise{ID: "band-bench-press", Name: "Band Bench Press", Muscles: []string{"shoulders", "chest"}, Equipment: []string{"band"}, Mode: "reps", Difficulty: 45, Type: "bands"},
-		model.Exercise{ID: "band-bent-over-row", Name: "Band Bent Over Row", Muscles: []string{"back"}, Equipment: []string{"band"}, Mode: "reps", Difficulty: 35, Type: "bands"},
-		model.Exercise{ID: "band-chest-fly", Name: "Band Chest Fly", Muscles: []string{"chest"}, Equipment: []string{"band"}, Mode: "reps", Difficulty: 35, Type: "bands"},
-		model.Exercise{ID: "band-bent-over-hip-extension", Name: "Band Bent-Over Hip Extension", Muscles: []string{"glutes", "legs"}, Equipment: []string{"band"}, Mode: "reps", Difficulty: 45, Type: "bands"},
-		model.Exercise{ID: "band-alternating-biceps-curl", Name: "Band Alternating Biceps Curl", Muscles: []string{"arms"}, Equipment: []string{"band"}, Mode: "reps", Difficulty: 35, Type: "bands"},
+		model.Exercise{ID: "band-bench-press", Name: "Band Bench Press", Muscles: []string{"shoulders", "chest"}, Equipment: []string{"band"}, Mode: "reps", Difficulty: 45, Type: "bands", MovementPattern: []string{"Push"}},
+		model.Exercise{ID: "band-bent-over-row", Name: "Band Bent Over Row", Muscles: []string{"back"}, Equipment: []string{"band"}, Mode: "reps", Difficulty: 35, Type: "bands", MovementPattern: []string{"Pull"}},
+		model.Exercise{ID: "band-chest-fly", Name: "Band Chest Fly", Muscles: []string{"chest"}, Equipment: []string{"band"}, Mode: "reps", Difficulty: 35, Type: "bands", MovementPattern: []string{"Isolation"}},
+		model.Exercise{ID: "band-bent-over-hip-extension", Name: "Band Bent-Over Hip Extension", Muscles: []string{"glutes", "legs"}, Equipment: []string{"band"}, Mode: "reps", Difficulty: 45, Type: "bands", MovementPattern: []string{"Hinge"}},
+		model.Exercise{ID: "band-alternating-biceps-curl", Name: "Band Alternating Biceps Curl", Muscles: []string{"arms"}, Equipment: []string{"band"}, Mode: "reps", Difficulty: 35, Type: "bands", MovementPattern: []string{"Isolation"}},
 		// partner-assisted (special)
-		model.Exercise{ID: "assisted-sit-up", Name: "Assisted Sit-Up", Muscles: []string{"core"}, Equipment: []string{"partner"}, Mode: "reps", Difficulty: 25, Type: "special"},
-		model.Exercise{ID: "assisted-standing-triceps-extension-with-towel", Name: "Assisted Standing Triceps Extension (With Towel)", Muscles: []string{"arms"}, Equipment: []string{"partner"}, Mode: "reps", Difficulty: 25, Type: "special"},
-		model.Exercise{ID: "behind-head-chest-stretch", Name: "Behind Head Chest Stretch", Muscles: []string{"shoulders", "chest"}, Equipment: []string{"partner"}, Mode: "duration", Difficulty: 30, Type: "special"},
-		model.Exercise{ID: "assisted-lying-calf-stretch", Name: "Assisted Lying Calf Stretch", Muscles: []string{"legs"}, Equipment: []string{"partner"}, Mode: "duration", Difficulty: 5, Type: "special"},
-		model.Exercise{ID: "assisted-prone-hamstring", Name: "Assisted Prone Hamstring", Muscles: []string{"glutes", "legs"}, Equipment: []string{"partner"}, Mode: "either", Difficulty: 40, Type: "special"},
-		model.Exercise{ID: "assisted-lying-glutes-stretch", Name: "Assisted Lying Glutes Stretch", Muscles: []string{"glutes", "legs"}, Equipment: []string{"partner"}, Mode: "duration", Difficulty: 5, Type: "special"},
+		model.Exercise{ID: "assisted-sit-up", Name: "Assisted Sit-Up", Muscles: []string{"core"}, Equipment: []string{"partner"}, Mode: "reps", Difficulty: 25, Type: "special", MovementPattern: []string{"Core"}},
+		model.Exercise{ID: "assisted-standing-triceps-extension-with-towel", Name: "Assisted Standing Triceps Extension (With Towel)", Muscles: []string{"arms"}, Equipment: []string{"partner"}, Mode: "reps", Difficulty: 25, Type: "special", MovementPattern: []string{"Isolation"}},
+		model.Exercise{ID: "behind-head-chest-stretch", Name: "Behind Head Chest Stretch", Muscles: []string{"shoulders", "chest"}, Equipment: []string{"partner"}, Mode: "duration", Difficulty: 30, Type: "special", MovementPattern: []string{"Stretch"}},
+		model.Exercise{ID: "assisted-lying-calf-stretch", Name: "Assisted Lying Calf Stretch", Muscles: []string{"legs"}, Equipment: []string{"partner"}, Mode: "duration", Difficulty: 5, Type: "special", MovementPattern: []string{"Stretch"}},
+		model.Exercise{ID: "assisted-prone-hamstring", Name: "Assisted Prone Hamstring", Muscles: []string{"glutes", "legs"}, Equipment: []string{"partner"}, Mode: "either", Difficulty: 40, Type: "special", MovementPattern: []string{"Stretch"}},
+		model.Exercise{ID: "assisted-lying-glutes-stretch", Name: "Assisted Lying Glutes Stretch", Muscles: []string{"glutes", "legs"}, Equipment: []string{"partner"}, Mode: "duration", Difficulty: 5, Type: "special", MovementPattern: []string{"Stretch"}},
 		// plyometric (bodyweight)
-		model.Exercise{ID: "180-jump", Name: "180 Jump", Muscles: []string{"legs"}, Mode: "reps", Difficulty: 50, Type: "bodyweight", Flags: []string{"plyometric"}},
-		model.Exercise{ID: "360-jump", Name: "360 Jump", Muscles: []string{"legs", "core"}, Mode: "reps", Difficulty: 55, Type: "bodyweight", Flags: []string{"plyometric"}},
-		model.Exercise{ID: "broad-jump", Name: "Broad Jump", Muscles: []string{"legs", "glutes"}, Mode: "reps", Difficulty: 55, Type: "bodyweight", Flags: []string{"plyometric"}},
-		model.Exercise{ID: "bodyweight-drop-jump-squat", Name: "Bodyweight Drop Jump Squat", Muscles: []string{"legs", "glutes"}, Mode: "reps", Difficulty: 45, Type: "bodyweight", Flags: []string{"plyometric"}},
-		model.Exercise{ID: "a-skip", Name: "A-Skip", Muscles: []string{"legs", "core"}, Mode: "either", Difficulty: 45, Type: "bodyweight", Flags: []string{"plyometric"}},
+		model.Exercise{ID: "180-jump", Name: "180 Jump", Muscles: []string{"legs"}, Mode: "reps", Difficulty: 50, Type: "bodyweight", Flags: []string{"plyometric"}, MovementPattern: []string{"Plyometric"}},
+		model.Exercise{ID: "360-jump", Name: "360 Jump", Muscles: []string{"legs", "core"}, Mode: "reps", Difficulty: 55, Type: "bodyweight", Flags: []string{"plyometric"}, MovementPattern: []string{"Plyometric"}},
+		model.Exercise{ID: "broad-jump", Name: "Broad Jump", Muscles: []string{"legs", "glutes"}, Mode: "reps", Difficulty: 55, Type: "bodyweight", Flags: []string{"plyometric"}, MovementPattern: []string{"Plyometric"}},
+		model.Exercise{ID: "bodyweight-drop-jump-squat", Name: "Bodyweight Drop Jump Squat", Muscles: []string{"legs", "glutes"}, Mode: "reps", Difficulty: 45, Type: "bodyweight", Flags: []string{"plyometric"}, MovementPattern: []string{"Plyometric"}},
+		model.Exercise{ID: "a-skip", Name: "A-Skip", Muscles: []string{"legs", "core"}, Mode: "either", Difficulty: 45, Type: "bodyweight", Flags: []string{"plyometric"}, MovementPattern: []string{"Plyometric"}},
 	)
 }
 

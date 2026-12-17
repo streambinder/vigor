@@ -152,6 +152,10 @@ func boostrapExercises(gormDB *gorm.DB) error {
 	if err != nil {
 		return err
 	}
+	muscles, err := loadVocab("muscles.json")
+	if err != nil {
+		return err
+	}
 	validTypes := make(map[string]bool, len(types))
 	for _, t := range types {
 		validTypes[t.ID] = true
@@ -159,6 +163,22 @@ func boostrapExercises(gormDB *gorm.DB) error {
 	validFlags := make(map[string]bool, len(flags))
 	for _, f := range flags {
 		validFlags[f.ID] = true
+	}
+	validMuscles := make(map[string]bool, len(muscles))
+	for _, m := range muscles {
+		validMuscles[m.ID] = true
+	}
+	validPatterns := make(map[string]bool, len(model.MovementPatternLabels))
+	for _, p := range model.MovementPatternLabels {
+		validPatterns[p] = true
+	}
+	validMechanics := make(map[string]bool, len(model.Mechanics))
+	for _, m := range model.Mechanics {
+		validMechanics[m] = true
+	}
+	validForces := make(map[string]bool, len(model.Forces))
+	for _, f := range model.Forces {
+		validForces[f] = true
 	}
 
 	// first pass: insert all rows, collect texts for embedding
@@ -176,6 +196,43 @@ func boostrapExercises(gormDB *gorm.DB) error {
 		for _, flag := range row.Flags {
 			if !validFlags[flag] {
 				return fmt.Errorf("exercise %s carries unknown flag %q", row.ID, flag)
+			}
+		}
+		// Cycle 020: the catalog fields fail the bootstrap when
+		// missing or out of vocabulary, so the catalog cannot
+		// regress silently. MovementPattern is a list of MoveKit's
+		// 14 labels; mechanic and force are single values; the
+		// muscle split uses the 7 groups and never overlaps.
+		if len(row.MovementPattern) == 0 {
+			return fmt.Errorf("exercise %s carries no movementPattern", row.ID)
+		}
+		for _, pattern := range row.MovementPattern {
+			if !validPatterns[pattern] {
+				return fmt.Errorf("exercise %s carries unknown movement pattern %q", row.ID, pattern)
+			}
+		}
+		if !validMechanics[row.Mechanic] {
+			return fmt.Errorf("exercise %s carries unknown or missing mechanic %q", row.ID, row.Mechanic)
+		}
+		if !validForces[row.Force] {
+			return fmt.Errorf("exercise %s carries unknown or missing force %q", row.ID, row.Force)
+		}
+		if len(row.PrimaryMuscles) == 0 {
+			return fmt.Errorf("exercise %s carries no primaryMuscles", row.ID)
+		}
+		primary := make(map[string]bool, len(row.PrimaryMuscles))
+		for _, muscle := range row.PrimaryMuscles {
+			if !validMuscles[muscle] {
+				return fmt.Errorf("exercise %s carries unknown primary muscle %q", row.ID, muscle)
+			}
+			primary[muscle] = true
+		}
+		for _, muscle := range row.SecondaryMuscles {
+			if !validMuscles[muscle] {
+				return fmt.Errorf("exercise %s carries unknown secondary muscle %q", row.ID, muscle)
+			}
+			if primary[muscle] {
+				return fmt.Errorf("exercise %s lists muscle %q as both primary and secondary", row.ID, muscle)
 			}
 		}
 		if err := gormDB.Save(&row).Error; err != nil {

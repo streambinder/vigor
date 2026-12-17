@@ -24,6 +24,29 @@ type Exercise struct {
 	// and the name.
 	Patterns pq.StringArray `gorm:"type:text[]" json:"patterns,omitempty"`
 
+	// MovementPattern lists the movement-pattern labels of the
+	// exercise (MoveKit's 14 labels verbatim, see
+	// MovementPatternLabels). An exercise may carry more than one.
+	// This is NOT Patterns above: that field holds contraindication
+	// slugs, this one holds movement patterns. The eval scorer
+	// counts only TrueMovementPatterns (the 9 true movement
+	// patterns) in its coverage metric; the other 5 labels stay
+	// stored but do not count.
+	MovementPattern pq.StringArray `gorm:"type:text[]" json:"movementPattern"`
+
+	// Mechanic is compound (multi-joint) or isolation (single-joint).
+	Mechanic string `gorm:"type:varchar(16);not null;default:''" json:"mechanic"`
+
+	// Force is push, pull or static.
+	Force string `gorm:"type:varchar(16);not null;default:''" json:"force"`
+
+	// PrimaryMuscles and SecondaryMuscles split Muscles into the
+	// groups that do the main work and the groups that assist.
+	// Values are Vigor's 7 muscle groups; the two lists never
+	// overlap.
+	PrimaryMuscles   pq.StringArray `gorm:"type:text[]" json:"primaryMuscles"`
+	SecondaryMuscles pq.StringArray `gorm:"type:text[]" json:"secondaryMuscles"`
+
 	// Difficulty is the exercise difficulty on a 0-100 scale.
 	// Higher values indicate more advanced exercises.
 	Difficulty int `gorm:"not null;default:0" json:"difficulty"`
@@ -55,6 +78,30 @@ type Exercise struct {
 
 	EquipmentList []Equipment `gorm:"many2many:exercise_equipment;" json:"-"`
 }
+
+// MovementPatternLabels is the movement-pattern vocabulary: MoveKit's
+// 14 labels verbatim (cycle 020, Q-002 ratified). The knowledge
+// loader rejects any other label.
+var MovementPatternLabels = []string{
+	"Cardio", "Carry", "Core", "Hinge", "Hip Abduction", "Isolation",
+	"Lunge", "Mobility", "Plyometric", "Pull", "Push", "Rotation",
+	"Squat", "Stretch",
+}
+
+// TrueMovementPatterns are the 9 labels of MovementPatternLabels
+// that count as movement patterns in the eval coverage metric:
+// Isolation is a mechanic, Cardio, Core, Mobility and Stretch are
+// buckets, not movement patterns.
+var TrueMovementPatterns = []string{
+	"Squat", "Hinge", "Push", "Pull", "Lunge", "Carry", "Rotation",
+	"Hip Abduction", "Plyometric",
+}
+
+// Mechanics is the mechanic vocabulary (Free Exercise DB vocabulary).
+var Mechanics = []string{"compound", "isolation"}
+
+// Forces is the force vocabulary (Free Exercise DB vocabulary).
+var Forces = []string{"push", "pull", "static"}
 
 type ExerciseEmbedding struct {
 	ID        uint            `gorm:"primaryKey" json:"id"`

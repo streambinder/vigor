@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/streambinder/vigor/model"
 	"github.com/streambinder/vigor/util"
 )
 
@@ -44,6 +45,9 @@ func TestFeatureIdentifiersUnique(t *testing.T) {
 		t.Fatal("no feature files found")
 	}
 	for _, file := range files {
+		if filepath.Base(file) == "exercises-provenance.json" {
+			continue // audit trail keyed by exercise id, not a feature catalog
+		}
 		entries := loadFeatureEntries(t, file)
 		applicable := false
 		for _, entry := range entries {
@@ -189,6 +193,147 @@ func TestExerciseTypeVocabulary(t *testing.T) {
 	}
 	if share := float64(special) / float64(len(exercises)); share >= 0.10 {
 		t.Errorf("special exercises are %.0f%% of the catalog, want under 10%%", share*100)
+	}
+}
+
+// TestMachineCardioAtAnytimeGym guards the cycle 020 cardio fix:
+// the six machine-cardio exercises the Anytime Fitness Terni gym has
+// (treadmill walk and run, stationary bike, elliptical, rowing
+// machine, stepmill) are all servable with that gym's equipment, and
+// the two corrected exercises no longer claim leverage machine. The
+// gym list is the equipment of
+// ~/workspace/anytime-gym/gym-anytime-fitness-terni.json, copied here
+// because the repo cannot read it. Servable means the production
+// predicate in llm/rag servableWith: no equipment, or every piece
+// in the gym list.
+func TestMachineCardioAtAnytimeGym(t *testing.T) {
+	anytimeEquipment := map[string]bool{
+		"treadmill": true, "stationary bike": true,
+		"elliptical machine": true, "stepmill machine": true,
+		"rowing machine": true, "cable": true,
+		"leverage machine": true, "smith machine": true,
+		"dip station": true, "pull-up bar": true, "dumbbell": true,
+		"bench": true, "barbell": true, "ez barbell": true,
+		"olympic barbell": true, "power rack": true,
+		"stability ball": true, "roller": true, "kettlebell": true,
+		"bosu ball": true, "rope": true, "box": true,
+		"medicine ball": true,
+	}
+	raw, err := os.ReadFile("features/exercises.json")
+	if err != nil {
+		t.Fatalf("read features/exercises.json: %v", err)
+	}
+	var exercises []model.Exercise
+	if err := json.Unmarshal(raw, &exercises); err != nil {
+		t.Fatalf("unmarshal features/exercises.json: %v", err)
+	}
+	byID := make(map[string]model.Exercise, len(exercises))
+	for _, exercise := range exercises {
+		byID[exercise.ID] = exercise
+	}
+	servable := func(exercise model.Exercise) bool {
+		for _, equipment := range exercise.Equipment {
+			if !anytimeEquipment[equipment] {
+				return false
+			}
+		}
+		return true
+	}
+	cardio := []string{
+		"walking-on-incline-treadmill", "running-on-treadmill",
+		"stationary-bike-walk", "elliptical-trainer",
+		"rowing-machine", "stepmill",
+	}
+	for _, id := range cardio {
+		exercise, ok := byID[id]
+		if !ok {
+			t.Errorf("machine-cardio exercise %s is missing from the catalog", id)
+			continue
+		}
+		if !servable(exercise) {
+			t.Errorf("machine-cardio exercise %s needs equipment %v, not all in the Anytime gym list", id, exercise.Equipment)
+		}
+		if exercise.Type == "" || exercise.Mode == "" || len(exercise.Muscles) == 0 || len(exercise.Instructions) == 0 {
+			t.Errorf("machine-cardio exercise %s is incomplete (type/mode/muscles/instructions)", id)
+		}
+	}
+	for _, id := range []string{"walking-on-incline-treadmill", "stationary-bike-walk"} {
+		for _, equipment := range byID[id].Equipment {
+			if equipment == "leverage machine" {
+				t.Errorf("exercise %s still claims leverage machine", id)
+			}
+		}
+	}
+	// air-bike is a floor abdominal exercise (bicycle crunch), not
+	// the Assault Bike machine: it correctly carries no equipment.
+	// See the ratification record in the cycle 020 plan.
+	if len(byID["air-bike"].Equipment) != 0 {
+		t.Errorf("air-bike carries equipment %v, want none (floor exercise)", byID["air-bike"].Equipment)
+	}
+}
+
+// TestExerciseCatalogFields guards the cycle 020 catalog fields:
+// every exercise carries movementPattern (a non-empty list of
+// MoveKit's 14 labels), mechanic (compound or isolation), force
+// (push, pull or static), and the primary/secondary muscle split
+// over Vigor's 7 groups with no overlap. A future catalog addition
+// without the fields fails this test, so the catalog cannot regress
+// silently; the loader enforces the same rules at reseed time.
+func TestExerciseCatalogFields(t *testing.T) {
+	patterns := make(map[string]bool, len(model.MovementPatternLabels))
+	for _, pattern := range model.MovementPatternLabels {
+		patterns[pattern] = true
+	}
+	mechanics := map[string]bool{"compound": true, "isolation": true}
+	forces := map[string]bool{"push": true, "pull": true, "static": true}
+	groups := map[string]bool{
+		"chest": true, "back": true, "shoulders": true, "arms": true,
+		"core": true, "glutes": true, "legs": true,
+	}
+	raw, err := os.ReadFile("features/exercises.json")
+	if err != nil {
+		t.Fatalf("read features/exercises.json: %v", err)
+	}
+	var exercises []model.Exercise
+	if err := json.Unmarshal(raw, &exercises); err != nil {
+		t.Fatalf("unmarshal features/exercises.json: %v", err)
+	}
+	if len(exercises) == 0 {
+		t.Fatal("exercises catalog is empty")
+	}
+	for _, exercise := range exercises {
+		if len(exercise.MovementPattern) == 0 {
+			t.Errorf("exercise %s carries no movementPattern", exercise.ID)
+		}
+		for _, pattern := range exercise.MovementPattern {
+			if !patterns[pattern] {
+				t.Errorf("exercise %s carries unknown movement pattern %q", exercise.ID, pattern)
+			}
+		}
+		if !mechanics[exercise.Mechanic] {
+			t.Errorf("exercise %s carries unknown or missing mechanic %q", exercise.ID, exercise.Mechanic)
+		}
+		if !forces[exercise.Force] {
+			t.Errorf("exercise %s carries unknown or missing force %q", exercise.ID, exercise.Force)
+		}
+		if len(exercise.PrimaryMuscles) == 0 {
+			t.Errorf("exercise %s carries no primaryMuscles", exercise.ID)
+		}
+		primary := make(map[string]bool, len(exercise.PrimaryMuscles))
+		for _, muscle := range exercise.PrimaryMuscles {
+			if !groups[muscle] {
+				t.Errorf("exercise %s carries unknown primary muscle %q", exercise.ID, muscle)
+			}
+			primary[muscle] = true
+		}
+		for _, muscle := range exercise.SecondaryMuscles {
+			if !groups[muscle] {
+				t.Errorf("exercise %s carries unknown secondary muscle %q", exercise.ID, muscle)
+			}
+			if primary[muscle] {
+				t.Errorf("exercise %s lists muscle %q as both primary and secondary", exercise.ID, muscle)
+			}
+		}
 	}
 }
 
