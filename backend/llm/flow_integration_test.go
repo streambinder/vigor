@@ -32,9 +32,10 @@ import (
 // Set FLOW_EVAL_LABEL to tag the run ("before" / "after").
 // Reasoning goes through Limen, never OpenRouter (cost rule 17/12);
 // Jev still uses the stored OpenRouter credential, it exists only
-// there. The token is transient, per run, never stored.
+// there. The Limen token comes from the stored custom.limen
+// credential, fetched by the runner; never paste it in chat.
 //
-//	LIMEN_TOKEN=... FLOW_EVAL_LABEL=after FLOW_EVAL_OUT=/tmp/flow-eval-after.jsonl \
+//	FLOW_EVAL_LABEL=after FLOW_EVAL_OUT=/tmp/flow-eval-after.jsonl \
 //	  ~/workspace/custom-connectors/custom.legacy-openrouter/bin/run_vigor_integration_limen.py TestGenFlowDAGGrid
 
 // flowEvalPool is the deterministic pose pool for the grid: the
