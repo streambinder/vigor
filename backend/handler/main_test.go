@@ -264,6 +264,11 @@ func handlerStubResponse(system, all string) string {
 			return `{"poses":[{"exercise_id":"cat-cow","rationale":"core"},{"exercise_id":"hip-stretch","rationale":"glutes"}]}`
 		case strings.Contains(all, "STUBFAIL:flow-unknown"):
 			return `{"poses":[{"exercise_id":"bogus-one","rationale":"none"},{"exercise_id":"bogus-two","rationale":"none"},{"exercise_id":"bogus-three","rationale":"none"},{"exercise_id":"bogus-four","rationale":"none"}]}`
+		case strings.Contains(all, "STUBFAIL:flow-bogus"):
+			// 16 invented IDs: the DAG keeps them (no patterns to
+			// filter on) and the program fits the band, so the
+			// service gate is the one that rejects the attempt.
+			return stubFlowBogusSelection(16)
 		}
 		return stubFlowSelection(16)
 	case strings.Contains(system, "flow programming specialist"):
@@ -285,6 +290,10 @@ func handlerStubResponse(system, all string) string {
 				`{"exercise_id":"bogus-two","duration":290,"rest":10},` +
 				`{"exercise_id":"bogus-three","duration":290,"rest":10},` +
 				`{"exercise_id":"bogus-four","duration":290,"rest":10}],"fact_indices":[]}`
+		case strings.Contains(all, "STUBFAIL:flow-bogus"):
+			// 16 invented IDs at 60s/15s = 1185s, inside the 20 min
+			// band: the DAG succeeds and the service gate rejects.
+			return stubFlowBogusProgram(16, 60, 15)
 		}
 		return stubFlowProgram(16, 60, 15)
 	case strings.Contains(system, "readiness"):
@@ -292,6 +301,31 @@ func handlerStubResponse(system, all string) string {
 	default:
 		return `{"methodology":"strength","summary":"Base strength day"}`
 	}
+}
+
+// stubFlowBogusSelection builds a pose selection of n poses with IDs
+// outside the provided pool, the shape the SELECT_POSES node emits
+// when the model invents exercise IDs.
+func stubFlowBogusSelection(n int) string {
+	poses := make([]string, 0, n)
+	for i := 0; i < n; i++ {
+		poses = append(poses, fmt.Sprintf(`{"exercise_id":"bogus-%d","rationale":"stub pose"}`, i+1))
+	}
+	return `{"poses":[` + strings.Join(poses, ",") + `]}`
+}
+
+// stubFlowBogusProgram builds a programmed flow of n poses with IDs
+// outside the provided pool at the given hold/rest seconds.
+func stubFlowBogusProgram(n, seconds, rest int) string {
+	poses := make([]string, 0, n)
+	for i := 0; i < n; i++ {
+		r := rest
+		if i == n-1 {
+			r = 0
+		}
+		poses = append(poses, fmt.Sprintf(`{"exercise_id":"bogus-%d","duration":%d,"rest":%d}`, i+1, seconds, r))
+	}
+	return `{"name":"Stub Flow","poses":[` + strings.Join(poses, ",") + `],"fact_indices":[0]}`
 }
 
 // stubFlowSelection builds a pose selection of n poses alternating
