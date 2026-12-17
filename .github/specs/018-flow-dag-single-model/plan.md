@@ -35,7 +35,7 @@ Q-001)
 **Storage**: PostgreSQL via GORM (`FlowSession`, `Trajectory` steps);
 no schema change, no migration
 
-**Testing**: `go test` (unit, co-located); integration tests carry
+**Testing**: `go test` (unit tests next to the code); integration tests carry
 build tag `integration` and never run on push; minimum unit coverage
 90% per touched package
 
@@ -49,7 +49,7 @@ cost ≤ baseline × 1.3 (provisional, anchored in Phase 5)
 
 **Constraints**: The flow stays synchronous (`POST /flow` waits);
 `FlowSession` is unchanged; historical sessions load with no
-migration; no credential is stored in the repo
+migration; no credential is stored in the repository
 
 **Scale/Scope**: ~15–20 eval cells × 3 repetitions; one new DAG file,
 three new prompts, one new integration test file
@@ -548,14 +548,14 @@ backend/
 ├── handler/flow.go          # Phase 3: c.Context()
 └── model/                   # Unchanged
 
-imperium/ (NOT in this repo; prepared only, Phase 5)
+imperium/ (NOT in this repository; prepared only, Phase 5)
 ├── inventory/host_vars/lobster.yml
 └── roles/vigor/tasks/main.yml
 ```
 
 **Structure Decision**: the flow DAG lives in `backend/llm/` next
 to `dag.go`, reusing its Jev nodes and helpers; no new package, no
-new service layer. Unit tests are co-located; the eval grid is a
+new service layer. Unit tests live next to the code; the eval grid is a
 separate integration-test file with its build tag.
 
 ## Risks and open points for verify
