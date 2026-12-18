@@ -61,6 +61,47 @@ type DerivedParams struct {
 	// segment downstream nodes should treat as the requested program,
 	// instead of the whole article. Empty when no choice was made.
 	ProgramText string `json:"program_text,omitempty"`
+	// Elements are the explicit elements the composed prompt parts
+	// name (cycle 022, R3): opener and named exercises, muscle
+	// focus, methodology asks, each with its source part and rank.
+	// Exercise elements become soft pins downstream.
+	Elements []ExplicitElement `json:"elements,omitempty"`
+}
+
+// ExplicitElement is one explicit ask extracted from a prompt part
+// (cycle 022, R3). Kind is opener, exercise, muscle, methodology or
+// exclusion (a negated ask: "no cardio today"). Source is the part
+// it came from: request (rank 2, the sticky prompt lives inside it)
+// or gym (rank 1). An explicit program outranks both (rank 3) and
+// never produces elements: its movements are already literal pins.
+// Name carries the catalog name for a matched exercise element, the
+// user's own words for an unmatched one; Matched says which.
+type ExplicitElement struct {
+	Kind        string `json:"kind"`
+	Name        string `json:"name,omitempty"`
+	ExerciseID  string `json:"exercise_id,omitempty"`
+	Muscle      string `json:"muscle,omitempty"`
+	Methodology string `json:"methodology,omitempty"`
+	Source      string `json:"source"`
+	Rank        int    `json:"rank"`
+	Minutes     int    `json:"minutes,omitempty"`
+	Matched     bool   `json:"matched,omitempty"`
+}
+
+// ConflictRecord is one explicit element meeting an opponent
+// mechanism (cycle 022, R5): the Type filter, the contraindication
+// filter, the reservation, a hard floor, or a higher-rank element.
+// Winner is prompt, filter or hard_floor. A win or loss without a
+// record is a defect, measured as a silent win.
+type ConflictRecord struct {
+	Element    string `json:"element"`
+	Kind       string `json:"kind"`
+	Source     string `json:"source"`
+	Rank       int    `json:"rank"`
+	Opponent   string `json:"opponent"`
+	Winner     string `json:"winner"`
+	Reason     string `json:"reason"`
+	ExerciseID string `json:"exercise_id,omitempty"`
 }
 
 // Summarizable is the embedded base for all pipeline node outputs.
@@ -208,6 +249,12 @@ type ExerciseSelection struct {
 	Reservations  []ReservationRecord  `json:"reservations,omitempty"`
 	Compensations []CompensationRecord `json:"compensations,omitempty"`
 	Cleanup       []string             `json:"cleanup,omitempty"`
+	// Elements and Conflicts are the explicit-element extraction
+	// and its conflict records (cycle 022, R3/R5), recorded in the
+	// selection step so the trajectory shows what the prompt asked
+	// for, what opposed it, and who won.
+	Elements  []ExplicitElement `json:"elements,omitempty"`
+	Conflicts []ConflictRecord  `json:"conflicts,omitempty"`
 }
 
 // ReservationRecord is one coverage slot booked before selection

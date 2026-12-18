@@ -13,11 +13,14 @@ class PutGymRequest {
   final List<String>? equipment;
   @JsonKey(name: 'modifier_variants')
   final Map<String, dynamic>? modifierVariants;
+  @JsonKey(name: 'prompt')
+  final String? prompt;
 
   PutGymRequest({
     this.name,
     this.equipment,
     this.modifierVariants,
+    this.prompt,
   });
 
   factory PutGymRequest.fromJson(Map<String, dynamic> json) => _$PutGymRequestFromJson(json);

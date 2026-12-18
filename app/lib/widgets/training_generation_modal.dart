@@ -57,6 +57,10 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
   String? _storedPrompt;
   bool _useDefaultPrompt = false;
 
+  // the selected gym's prompt composes server-side (cycle 022);
+  // the toggle opts out for one generation, default on (Q-004)
+  bool _useGymPrompt = true;
+
   late int _duration; // minutes, range: 10-180
 
   EquipmentMode _equipmentMode = EquipmentMode.bodyweight;
@@ -1084,6 +1088,13 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
           const SizedBox(height: VigorSpacing.md),
         ],
 
+        // Gym prompt toggle: shown with a selected gym carrying a
+        // prompt, in training mode, never during calibration
+        if (_gymPromptVisible) ...[
+          _buildGymPromptToggle(),
+          const SizedBox(height: VigorSpacing.md),
+        ],
+
         if (_sessionMode == _SessionMode.training) ...[
           // Warmup/cooldown toggle
           _buildWarmupToggle(),
@@ -1132,6 +1143,41 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
               _removeStoredPromptFromField();
             }
           }),
+        ),
+      ],
+    );
+  }
+
+  bool get _gymPromptVisible =>
+      !_isCalibrating &&
+      _sessionMode == _SessionMode.training &&
+      _equipmentMode == EquipmentMode.gym &&
+      (_selectedGym?.prompt.trim().isNotEmpty ?? false);
+
+  Widget _buildGymPromptToggle() {
+    final l10n = AppLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.useGymPrompt,
+                style: VigorTypography.body,
+              ),
+            ),
+            AdaptiveSwitch(
+              value: _useGymPrompt,
+              onChanged: (value) => setState(() => _useGymPrompt = value),
+            ),
+          ],
+        ),
+        Text(
+          _selectedGym!.prompt.trim(),
+          style: VigorTypography.caption.copyWith(
+            color: VigorColors.textSecondary(context),
+          ),
         ),
       ],
     );
@@ -1433,6 +1479,9 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
       skipWarmupCooldown: _isCalibrating
           ? null
           : (!_includeWarmupCooldown ? true : null),
+      // the gym prompt is suppressed server-side in calibration;
+      // the toggle only opts out of a visible gym prompt
+      disableGymPrompt: _gymPromptVisible && !_useGymPrompt,
       methodology: _isCalibrating ? null : _methodology,
       goals: _isCalibrating
           ? null

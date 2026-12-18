@@ -33,21 +33,21 @@ func TestGymCRUDCoverage(t *testing.T) {
 		t.Fatalf("seed gym: %v", err)
 	}
 
-	if _, err := CreateGym(userID, "Seed Gym", nil, nil); !errors.Is(err, ErrGymAlreadyExists) {
+	if _, err := CreateGym(userID, "Seed Gym", nil, nil, ""); !errors.Is(err, ErrGymAlreadyExists) {
 		t.Fatalf("duplicate CreateGym err = %v", err)
 	}
-	gym, err := CreateGym(userID, "Home", []string{"dumbbell", "partner"}, nil)
+	gym, err := CreateGym(userID, "Home", []string{"dumbbell", "partner"}, nil, "")
 	if err != nil {
 		t.Fatalf("CreateGym: %v", err)
 	}
 	if len(gym.Equipment) != 1 || gym.Equipment[0] != "dumbbell" {
 		t.Fatalf("gym equipment = %v, partner must be stripped", gym.Equipment)
 	}
-	if _, err := CreateGym(userID, "Home", nil, nil); !errors.Is(err, ErrGymAlreadyExists) {
+	if _, err := CreateGym(userID, "Home", nil, nil, ""); !errors.Is(err, ErrGymAlreadyExists) {
 		t.Fatalf("duplicate CreateGym err = %v", err)
 	}
 	variants := map[string][]float64{"weight": {2.5}}
-	gym2, err := CreateGym(userID, "Office", nil, variants)
+	gym2, err := CreateGym(userID, "Office", nil, variants, "")
 	if err != nil {
 		t.Fatalf("CreateGym variants: %v", err)
 	}

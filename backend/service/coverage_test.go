@@ -67,7 +67,7 @@ func setupCoverageDB(t *testing.T) *gorm.DB {
 			training_id TEXT NOT NULL, user_id TEXT NOT NULL, created_at DATETIME,
 			UNIQUE (training_id, user_id)
 		)`,
-		`CREATE TABLE gyms (id TEXT PRIMARY KEY, user_id TEXT, name TEXT, equipment TEXT, modifier_variants TEXT, created_at DATETIME, updated_at DATETIME)`,
+		`CREATE TABLE gyms (id TEXT PRIMARY KEY, user_id TEXT, name TEXT, equipment TEXT, modifier_variants TEXT, prompt TEXT, created_at DATETIME, updated_at DATETIME)`,
 		`CREATE TABLE trajectories (
 			id TEXT PRIMARY KEY DEFAULT (substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12)),
 			training_id TEXT, flow_session_id TEXT, request TEXT, error TEXT,

@@ -29,6 +29,8 @@ class PostTrainingRequest {
   final String type;
   @JsonKey(name: 'flags', defaultValue: [])
   final List<String> flags;
+  @JsonKey(name: 'disableGymPrompt')
+  final bool disableGymPrompt;
 
   PostTrainingRequest({
     required this.duration,
@@ -42,6 +44,7 @@ class PostTrainingRequest {
     required this.muscles,
     required this.type,
     required this.flags,
+    required this.disableGymPrompt,
   });
 
   factory PostTrainingRequest.fromJson(Map<String, dynamic> json) => _$PostTrainingRequestFromJson(json);

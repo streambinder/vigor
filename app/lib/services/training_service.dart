@@ -116,6 +116,7 @@ class TrainingService {
     List<String>? equipment,
     List<String>? partners,
     bool? skipWarmupCooldown,
+    bool disableGymPrompt = false,
     String? methodology,
     List<String>? goals,
     List<String>? muscles,
@@ -136,6 +137,7 @@ class TrainingService {
     if (equipment != null && equipment.isNotEmpty) body['equipment'] = equipment;
     if (partners != null && partners.isNotEmpty) body['partners'] = partners;
     if (skipWarmupCooldown == true) body['skipWarmupCooldown'] = true;
+    if (disableGymPrompt) body['disableGymPrompt'] = true;
     if (methodology != null && methodology.isNotEmpty) body['methodology'] = methodology;
     if (goals != null && goals.isNotEmpty) body['goals'] = goals;
     if (muscles != null && muscles.isNotEmpty) body['muscles'] = muscles;

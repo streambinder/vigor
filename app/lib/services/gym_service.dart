@@ -182,12 +182,14 @@ class GymService {
     required String name,
     required List<String> equipment,
     Map<String, List<double>>? modifierVariants,
+    String prompt = '',
   }) async {
     AppLogger.debug('[GymService] Creating gym: $name');
 
     final body = <String, dynamic>{
       'name': name,
       'equipment': equipment,
+      'prompt': prompt,
     };
     if (modifierVariants != null && modifierVariants.isNotEmpty) {
       body['modifier_variants'] = modifierVariants;
@@ -219,6 +221,7 @@ class GymService {
     String? name,
     List<String>? equipment,
     Map<String, List<double>>? modifierVariants,
+    String? prompt,
   }) async {
     AppLogger.debug('[GymService] Updating gym: $id');
 
@@ -226,6 +229,8 @@ class GymService {
     if (name != null) body['name'] = name;
     if (equipment != null) body['equipment'] = equipment;
     if (modifierVariants != null) body['modifier_variants'] = modifierVariants;
+    // an empty prompt deletes the stored one (cycle 022)
+    if (prompt != null) body['prompt'] = prompt;
 
     final response = await _apiService.put('/gym/$id', body: body);
 

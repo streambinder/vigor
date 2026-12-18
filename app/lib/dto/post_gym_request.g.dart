@@ -15,6 +15,7 @@ PostGymRequest _$PostGymRequestFromJson(Map<String, dynamic> json) =>
               .toList() ??
           [],
       modifierVariants: json['modifier_variants'] as Map<String, dynamic>?,
+      prompt: json['prompt'] as String? ?? '',
     );
 
 Map<String, dynamic> _$PostGymRequestToJson(PostGymRequest instance) =>
@@ -22,4 +23,5 @@ Map<String, dynamic> _$PostGymRequestToJson(PostGymRequest instance) =>
       'name': instance.name,
       'equipment': instance.equipment,
       'modifier_variants': instance.modifierVariants,
+      'prompt': instance.prompt,
     };

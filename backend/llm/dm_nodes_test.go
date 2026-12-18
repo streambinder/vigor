@@ -445,7 +445,7 @@ func TestPickTypeNodeDecision(t *testing.T) {
 
 	req := pickTypeRequest()
 	health, history, constraints := pickTypeLayer0()
-	step, err := runPickTypeNode(context.Background(), req, health, history, constraints, false)
+	step, err := runPickTypeNode(context.Background(), req, health, history, constraints, false, nil)
 	if err != nil {
 		t.Fatalf("runPickTypeNode: %v", err)
 	}
@@ -505,7 +505,7 @@ func TestPickTypeNodeSingleTypeNoCall(t *testing.T) {
 	req := pickTypeRequest()
 	req.WorkExercises = req.WorkExercises[:2] // free weights only
 	health, history, constraints := pickTypeLayer0()
-	step, err := runPickTypeNode(context.Background(), req, health, history, constraints, false)
+	step, err := runPickTypeNode(context.Background(), req, health, history, constraints, false, nil)
 	if err != nil {
 		t.Fatalf("runPickTypeNode: %v", err)
 	}
@@ -551,7 +551,7 @@ func TestPickTypeNodeSkips(t *testing.T) {
 			req := pickTypeRequest()
 			tc.mutate(req)
 			health, history, constraints := pickTypeLayer0()
-			step, err := runPickTypeNode(context.Background(), req, health, history, constraints, tc.explicit)
+			step, err := runPickTypeNode(context.Background(), req, health, history, constraints, tc.explicit, nil)
 			if err != nil {
 				t.Fatalf("runPickTypeNode: %v", err)
 			}
@@ -577,7 +577,7 @@ func TestPickTypeNodeDecisionError(t *testing.T) {
 
 	req := pickTypeRequest()
 	health, history, constraints := pickTypeLayer0()
-	_, err := runPickTypeNode(context.Background(), req, health, history, constraints, false)
+	_, err := runPickTypeNode(context.Background(), req, health, history, constraints, false, nil)
 	if err == nil {
 		t.Fatal("runPickTypeNode with a failing decision client must fail")
 	}

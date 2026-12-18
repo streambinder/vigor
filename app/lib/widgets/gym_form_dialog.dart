@@ -20,6 +20,7 @@ class GymFormDialog extends StatefulWidget {
 
 class _GymFormDialogState extends State<GymFormDialog> {
   late TextEditingController _nameController;
+  late TextEditingController _promptController;
   List<String> _equipment = [];
   Set<String> _weightedModifiers = {};
   final Map<String, List<double>> _modifierVariants = {};
@@ -28,6 +29,7 @@ class _GymFormDialogState extends State<GymFormDialog> {
   void initState() {
     super.initState();
     _nameController = TextEditingController(text: widget.gym?.name ?? '');
+    _promptController = TextEditingController(text: widget.gym?.prompt ?? '');
     _equipment = List.from(widget.gym?.equipment ?? []);
     // parse existing modifier variants from gym
     final existingVariants = widget.gym?.modifierVariants;
@@ -46,6 +48,7 @@ class _GymFormDialogState extends State<GymFormDialog> {
   @override
   void dispose() {
     _nameController.dispose();
+    _promptController.dispose();
     super.dispose();
   }
 
@@ -137,6 +140,8 @@ class _GymFormDialogState extends State<GymFormDialog> {
       'name': name,
       'equipment': _equipment,
       'modifier_variants': cleanedVariants.isEmpty ? null : cleanedVariants,
+      // empty clears the stored prompt (cycle 022)
+      'prompt': _promptController.text.trim(),
     });
   }
 
@@ -185,6 +190,17 @@ class _GymFormDialogState extends State<GymFormDialog> {
                 controller: _nameController,
                 labelText: l10n.gymName,
                 placeholder: l10n.gymNamePlaceholder,
+              ),
+              const SizedBox(height: VigorSpacing.lg),
+              // per-gym prompt: standing guidance composed into
+              // every generation in this gym (cycle 022)
+              AdaptiveTextField(
+                controller: _promptController,
+                labelText: l10n.gymPrompt,
+                placeholder: l10n.gymPromptHint,
+                maxLines: 3,
+                minLines: 1,
+                maxLength: 500,
               ),
               const SizedBox(height: VigorSpacing.lg),
               Text(

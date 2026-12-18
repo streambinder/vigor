@@ -72,6 +72,7 @@ func (e *TypeUnavailableError) Error() string {
 type promptDerivation struct {
 	derived        pipeline.DerivedParams
 	step           model.ModelStep
+	candidates     []llm.MovementCandidate
 	allGoals       []model.Goal
 	validMuscles   []string
 	validEquipment []string
@@ -81,7 +82,7 @@ type promptDerivation struct {
 
 // derivePromptParams runs the DAG derive params node before pool retrieval,
 // so the derivation drives the exercise search rather than following it.
-func derivePromptParams(ctx context.Context, promptText string, articles []string, onProgress llm.DAGProgressFunc) (*promptDerivation, error) {
+func derivePromptParams(ctx context.Context, promptText, gymPrompt string, articles []string, onProgress llm.DAGProgressFunc) (*promptDerivation, error) {
 	methodologies, err := rag.RetrieveAllMethodologies()
 	if err != nil {
 		return nil, err
@@ -116,6 +117,7 @@ func derivePromptParams(ctx context.Context, promptText string, articles []strin
 	}
 
 	derivation := &promptDerivation{
+		candidates:     movementCandidates,
 		allGoals:       allGoals,
 		validMuscles:   make([]string, len(allMuscles)),
 		validEquipment: make([]string, len(allEquipment)),
@@ -131,6 +133,7 @@ func derivePromptParams(ctx context.Context, promptText string, articles []strin
 
 	derivation.derived, derivation.step, err = llm.DeriveFreeTextParams(ctx, llm.DeriveRequest{
 		FreeText:           promptText,
+		GymPrompt:          gymPrompt,
 		Articles:           articles,
 		Methodologies:      methodologies,
 		AllGoals:           allGoals,
@@ -249,7 +252,7 @@ func validateExerciseFlags(flags []string) error {
 	return nil
 }
 
-func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equipment []string, gymID, prompt string, partners []string, skipWarmupCooldown bool, methodology string, goals []string, muscles []string, exerciseType string, flags []string, request []byte, loc *time.Location, onProgress llm.DAGProgressFunc) (*model.Training, error) {
+func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equipment []string, gymID, prompt string, partners []string, skipWarmupCooldown bool, methodology string, goals []string, muscles []string, exerciseType string, flags []string, disableGymPrompt bool, request []byte, loc *time.Location, onProgress llm.DAGProgressFunc) (*model.Training, error) {
 	// a non-empty prompt runs through the analyzer, which fills only the
 	// tuning parameters the user left unset; explicit choices stay
 	// authoritative
@@ -258,10 +261,35 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 	// during calibration only Auto generation is allowed, restricted to
 	// partner, duration and gym/equipment tuning: reject anything else before
 	// any expensive work (article fetch, LLM derivation, retrieval) happens.
-	if calibrating, err := isUserCalibrating(userID); err != nil {
+	calibrating, err := isUserCalibrating(userID)
+	if err != nil {
 		return nil, err
-	} else if calibrating && !calibrationGenerationAllowed(analyze, equipment, gymID, prompt, methodology, goals, muscles, skipWarmupCooldown, exerciseType, flags) {
+	}
+	if calibrating && !calibrationGenerationAllowed(analyze, equipment, gymID, prompt, methodology, goals, muscles, skipWarmupCooldown, exerciseType, flags) {
 		return nil, ErrCalibrationAutoOnly
+	}
+
+	// the selected gym loads before derivation: its stored prompt
+	// composes server-side after the request part (cycle 022,
+	// Q-001), ranked below it. The per-generation opt-out (Q-004)
+	// and calibration (Q-008) suppress the gym part; partner
+	// generation composes the owner's gym prompt once.
+	var gym *model.Gym
+	if gymID != "" {
+		gymUUID, err := uuid.Parse(gymID)
+		if err != nil {
+			return nil, err
+		}
+		if err := database.DB.First(&gym, "id = ? AND user_id = ?", gymUUID, userID).Error; err != nil {
+			return nil, ErrInvalidGym
+		}
+	}
+	gymPrompt := ""
+	if gym != nil && !disableGymPrompt && !calibrating {
+		gymPrompt = strings.TrimSpace(gym.Prompt)
+	}
+	if gymPrompt != "" {
+		analyze = true
 	}
 
 	if duration <= 0 {
@@ -307,7 +335,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		}
 
 		var err error
-		derivation, err = derivePromptParams(ctx, prompt, articles, onProgress)
+		derivation, err = derivePromptParams(ctx, prompt, gymPrompt, articles, onProgress)
 		if err != nil {
 			return nil, err
 		}
@@ -373,17 +401,6 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 					effectiveGoals = append(effectiveGoals, goal)
 				}
 			}
-		}
-	}
-
-	var gym *model.Gym
-	if gymID != "" {
-		gymUUID, err := uuid.Parse(gymID)
-		if err != nil {
-			return nil, err
-		}
-		if err := database.DB.First(&gym, "id = ? AND user_id = ?", gymUUID, userID).Error; err != nil {
-			return nil, ErrInvalidGym
 		}
 	}
 
@@ -532,6 +549,49 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 	if err != nil {
 		return nil, err
 	}
+	// explicit-element exercises (cycle 022, R4): a matched element
+	// the retrieval pool missed joins the pool when the equipment
+	// can serve it, so the soft pin has something to pin. When the
+	// equipment cannot serve it, the exercise stays out and the DAG
+	// records the hard floor with a same-muscle substitution.
+	var elementCatalog []model.Exercise
+	if derivation != nil && !explicitProgram {
+		var names []string
+		for _, element := range derivation.derived.Elements {
+			if element.Matched && (element.Kind == "opener" || element.Kind == "exercise") {
+				names = append(names, element.Name)
+			}
+		}
+		if len(names) > 0 {
+			if err := database.Knowledge.Where("name IN ?", names).Find(&elementCatalog).Error; err != nil {
+				return nil, err
+			}
+			inPool := make(map[string]bool, len(workExercises))
+			for _, ex := range workExercises {
+				inPool[ex.ID] = true
+			}
+			servable := make(map[string]bool, len(equipmentIDs))
+			for _, id := range equipmentIDs {
+				servable[id] = true
+			}
+			for _, ex := range elementCatalog {
+				if inPool[ex.ID] || ex.IsMobility {
+					continue
+				}
+				equipmentOK := true
+				for _, eq := range ex.Equipment {
+					if len(equipmentIDs) > 0 && !servable[eq] {
+						equipmentOK = false
+					}
+				}
+				if equipmentOK {
+					workExercises = append(workExercises, ex)
+					inPool[ex.ID] = true
+				}
+			}
+		}
+	}
+
 	warmupExercises, err := rag.RetrieveWarmupExercises()
 	if err != nil {
 		return nil, err
@@ -718,6 +778,8 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		HealthSnapshot:       healthSnapshot,
 		RecentHR:             recentHR,
 		RecentExerciseIDs:    recentExerciseIDs,
+		GymPrompt:            gymPrompt,
+		ElementCatalog:       elementCatalog,
 	}
 	if analyze {
 		// the params were derived upfront (before pool retrieval), filling
@@ -732,6 +794,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		dagRequest.ValidFlags = derivation.validFlags
 		dagRequest.Derived = &derivation.derived
 		dagRequest.DerivedStep = &derivation.step
+		dagRequest.ElementCandidates = derivation.candidates
 	}
 
 	llmStart := time.Now()

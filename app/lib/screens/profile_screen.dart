@@ -64,17 +64,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     if (result != null) {
       final modifierVariants = result['modifier_variants'] as Map<String, List<double>>?;
+      final prompt = result['prompt'] as String? ?? '';
       if (gym == null) {
-        await _addGym(result['name'], result['equipment'], modifierVariants);
+        await _addGym(result['name'], result['equipment'], modifierVariants, prompt);
       } else {
-        await _updateGym(gym.id, result['name'], result['equipment'], modifierVariants);
+        await _updateGym(gym.id, result['name'], result['equipment'], modifierVariants, prompt);
       }
     }
   }
 
-  Future<void> _addGym(String name, List<String> equipment, Map<String, List<double>>? modifierVariants) async {
+  Future<void> _addGym(String name, List<String> equipment, Map<String, List<double>>? modifierVariants, String prompt) async {
     final l10n = AppLocalizations.of(context);
-    final response = await context.read<ServiceLocator>().gymService.createGym(name: name, equipment: equipment, modifierVariants: modifierVariants);
+    final response = await context.read<ServiceLocator>().gymService.createGym(name: name, equipment: equipment, modifierVariants: modifierVariants, prompt: prompt);
     if (mounted) {
       if (response.isSuccess) {
         AdaptiveNotification.show(context: context, message: l10n.gymAddedSuccessfully);
@@ -84,9 +85,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
-  Future<void> _updateGym(String id, String name, List<String> equipment, Map<String, List<double>>? modifierVariants) async {
+  Future<void> _updateGym(String id, String name, List<String> equipment, Map<String, List<double>>? modifierVariants, String prompt) async {
     final l10n = AppLocalizations.of(context);
-    final response = await context.read<ServiceLocator>().gymService.updateGym(id: id, name: name, equipment: equipment, modifierVariants: modifierVariants);
+    final response = await context.read<ServiceLocator>().gymService.updateGym(id: id, name: name, equipment: equipment, modifierVariants: modifierVariants, prompt: prompt);
     if (mounted) {
       if (response.isSuccess) {
         AdaptiveNotification.show(context: context, message: l10n.gymUpdatedSuccessfully);
@@ -600,6 +601,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ],
             ),
           ),
+          if (gym.prompt.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(left: VigorSpacing.md, right: VigorSpacing.md, bottom: VigorSpacing.md),
+              child: Text(
+                gym.prompt,
+                style: VigorTypography.caption.copyWith(color: VigorColors.textSecondary(context)),
+              ),
+            ),
           if (gym.equipment.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(left: VigorSpacing.md, right: VigorSpacing.md, bottom: VigorSpacing.md),

@@ -117,16 +117,19 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// linked articles) before every other layer. the derivation is cached on
 	// the request so generator retries — and a service layer that derived
 	// upfront — reuse it instead of paying for it again.
-	if req.FreeText != "" {
+	if req.FreeText != "" || req.GymPrompt != "" {
 		if req.Derived == nil {
 			derived, deriveStep, err := DeriveFreeTextParams(ctx, DeriveRequest{
 				FreeText:           req.FreeText,
+				GymPrompt:          req.GymPrompt,
 				Articles:           req.Articles,
 				Methodologies:      req.Methodologies,
 				AllGoals:           req.AllGoals,
 				ValidMuscles:       req.ValidMuscles,
 				ValidEquipment:     req.ValidEquipment,
-				MovementCandidates: exerciseCandidates(req.WorkExercises, req.WarmupExercises, req.CooldownExercises),
+				ValidTypes:         req.ValidTypes,
+				ValidFlags:         req.ValidFlags,
+				MovementCandidates: elementCandidates(req),
 			})
 			if err != nil {
 				return nil, orderedSteps(nodes), fmt.Errorf("derive params node: %w", err)
@@ -194,7 +197,33 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// the retrieved pool, before layer 1 computes its coverages
 	// from the filtered pool.
 	explicitProgram := req.Derived != nil && req.Derived.ExplicitProgram
-	pickStep, err := runPickTypeNode(ctx, &req, healthResult, historyResult, constraintResult, explicitProgram)
+
+	// explicit elements (cycle 022, R3-R5): the composed parts are
+	// extracted with provenance and rank, exercise elements resolve
+	// to soft pins against the servable pool, and the gym part joins
+	// the user prompt labeled, ranked below today's request.
+	if req.GymPrompt != "" && !strings.Contains(req.UserPrompt, req.GymPrompt) {
+		if req.UserPrompt != "" {
+			req.UserPrompt += "\n\n"
+		}
+		req.UserPrompt += "Gym prompt (standing instruction for this gym, lower rank than today's request): " + req.GymPrompt
+	}
+	elements := extractExplicitElements(req)
+	resolution := resolveElements(elements, req, explicitProgram)
+	conflicts := append([]pipeline.ConflictRecord{}, resolution.conflicts...)
+	conflicts = append(conflicts, elementContextConflicts(req, resolution)...)
+	if req.Derived != nil {
+		req.Derived.Elements = resolution.elements
+	}
+	openerMinutes := resolution.openerMinutes()
+	workDuration := req.Duration
+	if openerMinutes > 0 && workDuration > openerMinutes {
+		// opener minutes count toward the session duration but sit
+		// outside the coverage budget and the priced slots (Q-005).
+		workDuration -= openerMinutes
+	}
+
+	pickStep, err := runPickTypeNode(ctx, &req, healthResult, historyResult, constraintResult, explicitProgram, resolution.pinIDs())
 	nodes[pipeline.StepPickType] = pickStep
 	if err != nil {
 		return nil, orderedSteps(nodes), fmt.Errorf("pick-type node: %w", err)
@@ -225,7 +254,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// picks the methodology against the slots, not free minutes.
 	// The pace follows the preselected methodology when there is
 	// one; the selection budget is recomputed on the chosen one.
-	strategyBudget := pricedSlotBudget(req.Duration, methodologyPreselected)
+	strategyBudget := pricedSlotBudget(workDuration, methodologyPreselected)
 
 	wg.Add(2)
 
@@ -284,10 +313,10 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// Jev primaries, user muscles, calibration gaps, coverage to the
 	// soft threshold, pattern slots. Explicit programs transcribe
 	// their source and book nothing.
-	selectionBudget := pricedSlotBudget(req.Duration, resolvedMethodology.ID)
+	selectionBudget := pricedSlotBudget(workDuration, resolvedMethodology.ID)
 	slotCount := selectionBudget.count()
 	if slotCount == 0 {
-		_, slotCount = exerciseCountBand(resolvedMethodology, req.Duration)
+		_, slotCount = exerciseCountBand(resolvedMethodology, workDuration)
 	}
 	targeted := len(req.Muscles) > 0 && len(req.Muscles) < len(sevenGroups)
 	var reservationPlan []pipeline.ReservationRecord
@@ -296,7 +325,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 			targeting:       targetingResult,
 			userMuscles:     req.Muscles,
 			calibrationGaps: req.CalibrationGaps,
-			durationMinutes: req.Duration,
+			durationMinutes: workDuration,
 			targeted:        targeted,
 			slotCount:       slotCount,
 			weeklySeries:    weeklyFractionalSeries(req.RecentTrainings, req.WorkExercises, time.Now()),
@@ -319,9 +348,10 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		ctx, strategyResult, targetingResult, selectionConstraints, historyResult,
 		req.WorkExercises, req.WarmupExercises, req.CooldownExercises,
 		req.FavoriteExercises, req.RecentExerciseIDs, req.Facts,
-		resolvedMethodology, req.SkipWarmupCooldown, req.Duration,
+		resolvedMethodology, req.SkipWarmupCooldown, workDuration,
 		explicitProgram, req.Type, req.Flags, derivedSummary, req.RetryFeedback,
-		reservationPlan, slotCount,
+		reservationPlan, slotCount+openerSlot(resolution),
+		elementPromptNote(resolution, effectivePatterns),
 	)
 	nodes[pipeline.StepSelectExercises] = exerciseStep
 	if err != nil {
@@ -335,9 +365,13 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// Explicit programs run without patterns (see above): only the
 	// history avoid-list still drops selections there.
 	selectionBeforeFilter := exerciseResult
-	exerciseResult = filterContraindicatedExercises(exerciseResult,
-		effectivePatterns, historyResult.AvoidExercises,
+	// soft pins survive the filter (cycle 022, R4): the explicit
+	// element wins over the contraindication, recorded below.
+	exerciseResult = filterContraindicatedExercisesKeep(exerciseResult,
+		effectivePatterns, historyResult.AvoidExercises, resolution.pinIDs(),
 		req.WorkExercises, req.WarmupExercises, req.CooldownExercises)
+	conflicts = append(conflicts, typeFilterConflicts(resolution, req.Type)...)
+	conflicts = append(conflicts, contraindicationConflicts(resolution, effectivePatterns, historyResult.AvoidExercises)...)
 
 	// deterministic compensation (cycle 021, R3): the filter can only
 	// remove; what it removed is repaired here — a same-pattern
@@ -356,6 +390,10 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		)
 		exerciseResult.Compensations = compensations
 	}
+
+	// soft-pin enforcement (cycle 022, R4): a pin the selection
+	// dropped takes its slot back, recorded.
+	conflicts = append(conflicts, enforceSoftPinSelection(&exerciseResult, resolution, slotCount+openerSlot(resolution))...)
 
 	if explicitProgram {
 		// the selection node may still swap a pinned movement for a pool
@@ -399,8 +437,13 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		explicitProgram,
 		effectivePatterns,
 		historyResult.AvoidExercises,
-		slotCount,
+		slotCount+openerSlot(resolution),
 	)
+
+	// the element extraction and its conflict records ride the
+	// selection step (cycle 022, R5).
+	exerciseResult.Elements = resolution.elements
+	exerciseResult.Conflicts = conflicts
 
 	// loud failure (cycle 021, R6): a selection with no usable work
 	// exercise fails here instead of flowing into the load node and
@@ -458,6 +501,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		req.EquipmentIDs, req.FavoriteEquipmentIDs,
 		req.SkipWarmupCooldown, req.Duration,
 		explicitProgram, derivedSummary, req.RetryFeedback,
+		elementPromptNote(resolution, effectivePatterns),
 	)
 	nodes[pipeline.StepProgramLoad] = loadStep
 	if err != nil {
@@ -507,13 +551,29 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	}
 	loadResult = enforceMuscleCoverage(loadResult, injectedBooked, workByID, exerciseModes)
 
+	// soft-pin survival in the load (cycle 022, R4): the opener
+	// opens the work routine at the asked minutes, a dropped named
+	// exercise returns, an excluded exercise leaves. Repairs
+	// record the load as the opponent the prompt beat, and the
+	// selection step is re-recorded with the final records.
+	if records := enforceSoftPinLoad(&loadResult, resolution); len(records) > 0 {
+		conflicts = append(conflicts, records...)
+		exerciseResult.Conflicts = conflicts
+		if out, err := json.Marshal(exerciseResult); err == nil {
+			payload := exerciseStep.LLM.Data()
+			payload.Output = string(out)
+			exerciseStep.LLM = datatypes.NewJSONType(payload)
+			nodes[pipeline.StepSelectExercises] = exerciseStep
+		}
+	}
+
 	// last safety net: the load node output is what gets persisted, so
 	// re-check its activities against the same patterns and avoid-list
 	// that guarded the selection, before the copy node sees the program.
 	// Explicit programs run without patterns (see above): only the
 	// history avoid-list still drops activities there.
-	loadResult = filterContraindicatedActivities(loadResult,
-		effectivePatterns, historyResult.AvoidExercises,
+	loadResult = filterContraindicatedActivitiesKeep(loadResult,
+		effectivePatterns, historyResult.AvoidExercises, resolution.pinIDs(),
 		req.WorkExercises, req.WarmupExercises, req.CooldownExercises)
 
 	// single-exercise deload (cycle 021, R5): a stalled exercise is
@@ -576,6 +636,14 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	if explicitProgram && len(constraintResult.ContraindicatedPatterns) > 0 {
 		cautionMovements = requestedMovementNames(exerciseResult, req, workByID)
 	}
+	// soft-pin cautions (cycle 022, R4): a pin that beat the
+	// contraindication filter is flagged in the copy with the same
+	// care instruction as an explicit-program movement.
+	for _, pin := range resolution.pins {
+		if matchesContraindicatedPattern(pin.exercise, constraintResult.ContraindicatedPatterns) {
+			cautionMovements = append(cautionMovements, pin.exercise.Name)
+		}
+	}
 
 	// the why-trail carries every influencing step's reason to the
 	// creative node: it is read out of the recorded trajectory steps,
@@ -595,6 +663,17 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		strategy:               strategyResult,
 		targetingStep:          nodes[pipeline.StepTargetMuscles],
 	})
+	// one why-trail line carries the conflict records to the copy
+	// (cycle 022, R5): every element that met an opponent is named
+	// with who won, so no win is silent.
+	conflictLine := conflictCopyLine(conflicts, language)
+	if conflictLine != "" {
+		whyTrail = append(whyTrail, pipeline.DecisionReason{
+			Decision: "explicit-element",
+			Subject:  "explicit elements",
+			Detail:   conflictLine,
+		})
+	}
 
 	creativeResult, creativeStep, err := runCreativeNode(
 		ctx, language, strategyResult, copyTargeting, copyExercises, historyResult, constraintResult,
@@ -606,6 +685,23 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		return nil, orderedSteps(nodes), fmt.Errorf("creative node: %w", err)
 	}
 	progress(pipeline.StepWriteCopy)
+
+	// the conflict line is guaranteed in the copy, not left to the
+	// model's discretion: when the description omitted an element
+	// that met an opponent, the line is appended verbatim.
+	if conflictLine != "" {
+		namesAll := true
+		description := strings.ToLower(creativeResult.Description)
+		for _, record := range conflicts {
+			if !strings.Contains(description, strings.ToLower(record.Element)) {
+				namesAll = false
+				break
+			}
+		}
+		if !namesAll {
+			creativeResult.Description = strings.TrimSpace(creativeResult.Description + " " + conflictLine)
+		}
+	}
 
 	// assemble training from load programming + creative copy
 	training := assembleTraining(loadResult, creativeResult, strategyResult)
@@ -623,6 +719,9 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// (model.TestSetDuration_Idempotent).
 	if req.Duration > 0 && !explicitProgram {
 		training.SetDuration(req.Duration)
+		// the opener minutes are the user's explicit ask: the
+		// scaler moves the work around them, never the opener.
+		restoreOpenerDuration(training, resolution, req.Duration)
 	}
 
 	// structure is a progress-only stage: the load node already emits structured
@@ -651,7 +750,11 @@ type MovementCandidate struct {
 // the derived filters drive exercise retrieval).
 type DeriveRequest struct {
 	FreeText string
-	Articles []string
+	// GymPrompt is the per-gym prompt part (cycle 022, Q-001),
+	// labeled and ranked below the request part in the derivation
+	// state. Empty when no gym prompt applies.
+	GymPrompt string
+	Articles  []string
 	// MovementCandidates are the catalog movements the request
 	// text is matched against for explicit programs
 	MovementCandidates []MovementCandidate
@@ -678,7 +781,15 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 		validGoals[i] = g.ID
 	}
 
-	state := dmprompt.NodeDeriveParamsUser(req.FreeText, req.Articles)
+	// the derivation state carries both parts labeled with their
+	// rank (cycle 022, Q-001/Q-002), so provenance survives to the
+	// decision battery instead of dissolving into one string.
+	deriveText := req.FreeText
+	if req.GymPrompt != "" {
+		deriveText = "Today's request (higher rank): " + req.FreeText +
+			"\n\nGym prompt (standing instruction for this gym, lower rank): " + req.GymPrompt
+	}
+	state := dmprompt.NodeDeriveParamsUser(deriveText, req.Articles)
 
 	// a linked article can carry several distinct programs; when it
 	// does, the session must follow exactly one of them instead of a
@@ -845,7 +956,19 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 		result.Movements = matchMovements(req.FreeText, req.Articles, req.MovementCandidates)
 	}
 	result.ExplicitProgram = decided(answers["explicit_program"]) && len(result.Movements) > 0
+	// explicit elements with provenance and rank (cycle 022, R3):
+	// extracted deterministically from both parts, like the
+	// program movements.
+	result.Elements = extractPartElements(req.FreeText, "request", rankRequest, req.MovementCandidates, req.Methodologies)
+	result.Elements = append(result.Elements,
+		extractPartElements(req.GymPrompt, "gym", rankGym, req.MovementCandidates, req.Methodologies)...)
 	result.Summary = deriveSummary(result, req.FreeText, articles)
+	if req.GymPrompt != "" {
+		result.Summary += "\n\nGym prompt (lower rank than today's request): " + req.GymPrompt
+		if len(result.Summary) > maxDerivedSummaryLen {
+			result.Summary = result.Summary[:maxDerivedSummaryLen]
+		}
+	}
 	return normalizeDerivedParams(result, req.Methodologies, req.ValidMuscles, validGoals, req.ValidEquipment, req.ValidTypes, req.ValidFlags), step, nil
 }
 
@@ -2614,6 +2737,7 @@ func runPickTypeNode(
 	history pipeline.HistoryAnalysis,
 	constraints pipeline.ConstraintExtraction,
 	explicitProgram bool,
+	keepIDs map[string]bool,
 ) (model.ModelStep, error) {
 	if req.Type != "" || explicitProgram {
 		return model.NewDMStep(model.DMStep{}), nil
@@ -2660,7 +2784,7 @@ func runPickTypeNode(
 			return step, err
 		}
 		req.Type = servable[0]
-		req.WorkExercises = filterWorkExercisesByType(req.WorkExercises, servable[0])
+		req.WorkExercises = filterWorkExercisesByTypeKeep(req.WorkExercises, servable[0], keepIDs)
 		return step, nil
 	}
 
@@ -2698,7 +2822,7 @@ func runPickTypeNode(
 		return step, fmt.Errorf("pick-type decision returned unknown type %q", chosen)
 	}
 	req.Type = chosen
-	req.WorkExercises = filterWorkExercisesByType(req.WorkExercises, chosen)
+	req.WorkExercises = filterWorkExercisesByTypeKeep(req.WorkExercises, chosen, keepIDs)
 	return step, nil
 }
 
@@ -2755,9 +2879,16 @@ func recoveryWhyDetail(health pipeline.HealthAssessment) string {
 // given Type. Warmup and cooldown pools are untouched: the Type
 // filter applies to work only, as in retrieval.
 func filterWorkExercisesByType(pool []model.Exercise, typ string) []model.Exercise {
+	return filterWorkExercisesByTypeKeep(pool, typ, nil)
+}
+
+// filterWorkExercisesByTypeKeep is the Type pool filter with the
+// soft-pin exemption (cycle 022, R4): an explicit element survives
+// the filter whatever Type the session picked.
+func filterWorkExercisesByTypeKeep(pool []model.Exercise, typ string, keepIDs map[string]bool) []model.Exercise {
 	filtered := make([]model.Exercise, 0, len(pool))
 	for _, ex := range pool {
-		if ex.Type == typ {
+		if ex.Type == typ || keepIDs[ex.ID] {
 			filtered = append(filtered, ex)
 		}
 	}
@@ -2855,6 +2986,7 @@ func runExercisesNode(
 	retryFeedback string,
 	reservationPlan []pipeline.ReservationRecord,
 	slotCount int,
+	elementNote string,
 ) (pipeline.ExerciseSelection, model.ModelStep, error) {
 	// the priced-slot budget is the selection count (cycle 021,
 	// R1): the density band is only the sanity floor inside the
@@ -2888,6 +3020,7 @@ func runExercisesNode(
 				". Cover each reserved muscle with a primary work exercise.\n"
 		}
 	}
+	p.User += elementNote
 	p.User += retryFeedbackNote(retryFeedback)
 
 	// the hard one: satisfy family coverage, muscles, equipment and avoid-lists at once
@@ -3151,6 +3284,19 @@ func filterContraindicatedExercises(
 	avoidExercises []string,
 	pools ...[]model.Exercise,
 ) pipeline.ExerciseSelection {
+	return filterContraindicatedExercisesKeep(selection, contraindicatedPatterns, avoidExercises, nil, pools...)
+}
+
+// filterContraindicatedExercisesKeep is the contraindication filter
+// with the soft-pin exemption (cycle 022, R4): the filter yields to
+// an explicit element, and the yield is recorded as a conflict.
+func filterContraindicatedExercisesKeep(
+	selection pipeline.ExerciseSelection,
+	contraindicatedPatterns []string,
+	avoidExercises []string,
+	keepIDs map[string]bool,
+	pools ...[]model.Exercise,
+) pipeline.ExerciseSelection {
 	if len(contraindicatedPatterns) == 0 && len(avoidExercises) == 0 {
 		return selection
 	}
@@ -3166,6 +3312,10 @@ func filterContraindicatedExercises(
 	}
 	kept := selection.Exercises[:0]
 	for _, sel := range selection.Exercises {
+		if keepIDs[sel.ExerciseID] {
+			kept = append(kept, sel)
+			continue
+		}
 		if avoid[sel.ExerciseID] {
 			log.Debug().Str("exercise", sel.ExerciseID).Str("phase", sel.Phase).
 				Msg("exercises node: dropped avoid-listed exercise")
@@ -3200,6 +3350,18 @@ func filterContraindicatedActivities(
 	avoidExercises []string,
 	pools ...[]model.Exercise,
 ) pipeline.LoadProgramming {
+	return filterContraindicatedActivitiesKeep(load, contraindicatedPatterns, avoidExercises, nil, pools...)
+}
+
+// filterContraindicatedActivitiesKeep is the load filter with the
+// soft-pin exemption (cycle 022, R4).
+func filterContraindicatedActivitiesKeep(
+	load pipeline.LoadProgramming,
+	contraindicatedPatterns []string,
+	avoidExercises []string,
+	keepIDs map[string]bool,
+	pools ...[]model.Exercise,
+) pipeline.LoadProgramming {
 	if len(contraindicatedPatterns) == 0 && len(avoidExercises) == 0 {
 		return load
 	}
@@ -3218,6 +3380,10 @@ func filterContraindicatedActivities(
 			acts := load.Routines[i].Blocks[j].Activities
 			kept := acts[:0]
 			for _, act := range acts {
+				if keepIDs[act.ExerciseID] {
+					kept = append(kept, act)
+					continue
+				}
 				if avoid[act.ExerciseID] {
 					log.Info().Str("exercise", act.ExerciseID).
 						Msg("program node: dropped avoid-listed activity")
@@ -3332,6 +3498,7 @@ func runLoadNode(
 	explicitProgram bool,
 	requestedProgram string,
 	retryFeedback string,
+	elementNote string,
 ) (pipeline.LoadProgramming, model.ModelStep, error) {
 	// the load-side duration guide: the server scaler only moves
 	// repeats within [1, 2x] of what the model emits, so the model
@@ -3355,6 +3522,7 @@ func runLoadNode(
 			skipWarmupCooldown, duration, requestedProgram, targetRounds,
 		),
 	}
+	p.User += elementNote
 	p.User += retryFeedbackNote(retryFeedback)
 
 	// sets/reps/load per exercise under methodology rules — arithmetic, and wrong answers show.

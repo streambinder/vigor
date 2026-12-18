@@ -4331,6 +4331,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Child training'**
   String get childTraining;
+
+  /// No description provided for @gymPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Gym Prompt'**
+  String get gymPrompt;
+
+  /// No description provided for @gymPromptHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Standing guidance for this gym, e.g. start with 5 minutes on the treadmill'**
+  String get gymPromptHint;
+
+  /// No description provided for @useGymPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Use gym prompt'**
+  String get useGymPrompt;
 }
 
 class _AppLocalizationsDelegate

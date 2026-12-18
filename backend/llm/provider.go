@@ -105,6 +105,18 @@ type TrainingGenerationRequest struct {
 	// DerivedStep carries the derivation step when the service layer derived
 	// upfront (so the generated execution still reports the pre-step)
 	DerivedStep *model.ModelStep
+	// GymPrompt is the per-gym prompt part (cycle 022, Q-001),
+	// composed server-side after the request part and ranked below
+	// it. Empty when no gym prompt applies (none stored, opt-out,
+	// calibration).
+	GymPrompt string
+	// ElementCandidates are the catalog movements explicit-element
+	// extraction matches the prompt parts against; empty falls back
+	// to the pools. ElementCatalog carries the catalog exercises
+	// behind matched elements the pool may not serve, so a hard
+	// floor can substitute same-muscle work.
+	ElementCandidates []MovementCandidate
+	ElementCatalog    []model.Exercise
 	// RetryFeedback describes why the previous generation attempt for
 	// this same request failed, in the words of the stage that rejected
 	// it. The selection and load nodes receive it as an explicit

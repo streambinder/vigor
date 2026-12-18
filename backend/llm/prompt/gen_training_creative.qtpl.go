@@ -481,6 +481,8 @@ func StreamWhyReasonLine(qw422016 *qt422016.Writer, reason pipeline.DecisionReas
 		case "strategy-choice":
 			line = "Volume and intensity targets follow the " + reason.Subject + " methodology, chosen by the strategy step"
 		}
+	case "explicit-element":
+		line = reason.Detail
 	}
 
 	qw422016.E().S(line)

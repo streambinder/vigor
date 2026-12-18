@@ -59,7 +59,7 @@ func postTrainingJSON(c *fiber.Ctx) error {
 		c.Locals("userID").(uuid.UUID),
 		req.Duration, req.Equipment, req.Gym, req.Prompt, req.Partners,
 		req.SkipWarmupCooldown, req.Methodology, req.Goals, req.Muscles,
-		req.Type, req.Flags,
+		req.Type, req.Flags, req.DisableGymPrompt,
 		rawRequest, loc, nil,
 	)
 	if err != nil {
@@ -185,7 +185,7 @@ func postTrainingSSE(c *fiber.Ctx) error {
 			ctx, userID,
 			req.Duration, req.Equipment, req.Gym, req.Prompt, req.Partners,
 			req.SkipWarmupCooldown, req.Methodology, req.Goals, req.Muscles,
-			req.Type, req.Flags,
+			req.Type, req.Flags, req.DisableGymPrompt,
 			rawRequest, loc, onProgress,
 		)
 		// the generation ended: drop the registry entry before the
