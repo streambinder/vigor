@@ -15,6 +15,10 @@ type DMStep struct {
 	Usage     DMUsage      `json:"usage"`
 	LatencyMs int64        `json:"latency_ms"`
 	RequestID string       `json:"request_id,omitempty"`
+	// Notes records deterministic code decisions taken on this
+	// step's answers (cycle 021): a targeting fallback rule, for
+	// example. A fallback is recorded, never silent.
+	Notes []string `json:"notes,omitempty"`
 }
 
 // DMQuestion is one typed question of a decision step, as asked.

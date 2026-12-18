@@ -31,14 +31,24 @@ func IsLoadableEquipment(eq string) bool {
 	return loadableEquipment[eq]
 }
 
+// primaryMuscleOf returns the exercise's primary muscle group: the
+// catalog field from cycle 020 when present, the legacy first
+// muscle otherwise. Muscles[0] is not primary-first in the catalog.
+func primaryMuscleOf(ex model.Exercise) string {
+	if len(ex.PrimaryMuscles) > 0 {
+		return ex.PrimaryMuscles[0]
+	}
+	if len(ex.Muscles) > 0 {
+		return ex.Muscles[0]
+	}
+	return "other"
+}
+
 // groupExercisesByMuscle groups exercises by their primary muscle for structured [WORK] prompt output.
 func groupExercisesByMuscle(exercises []model.Exercise) map[string][]model.Exercise {
 	groups := make(map[string][]model.Exercise)
 	for _, ex := range exercises {
-		muscle := "other"
-		if len(ex.Muscles) > 0 {
-			muscle = ex.Muscles[0]
-		}
+		muscle := primaryMuscleOf(ex)
 		groups[muscle] = append(groups[muscle], ex)
 	}
 	return groups
@@ -50,10 +60,7 @@ func workExerciseMuscleOrder(exercises []model.Exercise) []string {
 	seen := make(map[string]bool)
 	var order []string
 	for _, ex := range exercises {
-		muscle := "other"
-		if len(ex.Muscles) > 0 {
-			muscle = ex.Muscles[0]
-		}
+		muscle := primaryMuscleOf(ex)
 		if !seen[muscle] {
 			seen[muscle] = true
 			order = append(order, muscle)
