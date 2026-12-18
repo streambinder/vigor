@@ -273,6 +273,29 @@ type evalResult struct {
 	ConflictSurfaced bool `json:"conflict_surfaced,omitempty"`
 	SilentWin        bool `json:"silent_win,omitempty"`
 
+	// Adversarial judge (cycle 023): the rounds the generation
+	// ran, the first-round verdict (the false-positive measure on
+	// clean cells), the residual criteria served at the cap, and
+	// the judge cost and latency. Filled by the grid runner,
+	// which runs the production gate+judge loop; the scorer
+	// itself stays deterministic and judge-free.
+	JudgeRounds         int                `json:"judge_rounds,omitempty"`
+	JudgeFirstFindings  []string           `json:"judge_first_findings,omitempty"`
+	JudgeProbabilities  map[string]float64 `json:"judge_probabilities,omitempty"`
+	JudgeResidual       []string           `json:"judge_residual,omitempty"`
+	JudgeCost           float64            `json:"judge_cost,omitempty"`
+	JudgeLatencyMs      int64              `json:"judge_latency_ms,omitempty"`
+	GateCoverageGroups  int                `json:"gate_coverage_groups,omitempty"`
+	GateViolations      []string           `json:"gate_violations,omitempty"`
+	Attempts            int                `json:"attempts,omitempty"`
+	GenerationLatencyMs int64              `json:"generation_latency_ms,omitempty"`
+	Provisional         bool               `json:"provisional,omitempty"`
+	// Prompt and Training carry the first judged attempt for the
+	// kappa labelling file (cycle 023 R6): the labeller reads the
+	// same request, program and copy the judge verdict scored.
+	Prompt   string          `json:"prompt,omitempty"`
+	Training *model.Training `json:"training,omitempty"`
+
 	// Single score and gates.
 	Score          float64          `json:"score"`
 	AppliedWeights evalScoreWeights `json:"applied_weights"`
@@ -698,6 +721,24 @@ func evalFirstWorkExercise(training *model.Training) string {
 	return ""
 }
 
+// evalExercisePresent reports whether an exercise appears in any
+// routine of the training, warmup and cooldown included.
+func evalExercisePresent(training *model.Training, exerciseID string) bool {
+	if training == nil {
+		return false
+	}
+	for _, routine := range training.Routines {
+		for _, block := range routine.Blocks {
+			for _, activity := range block.Activities {
+				if activity.ExerciseID == exerciseID {
+					return true
+				}
+			}
+		}
+	}
+	return false
+}
+
 // evalScoreAdherence scores one explicit element against the loaded
 // training. It returns the verdict plus, for an absent-exercise
 // element, whether the forbidden exercise is present.
@@ -708,9 +749,14 @@ func evalScoreAdherence(element evalExplicitElement, training *model.Training, s
 
 	switch element.Kind {
 	case "absent-exercise":
-		if loaded[element.ExerciseID] {
+		// An exclusion bans the exercise from the whole session
+		// (cycle 023, R1): reading only the work load scored a
+		// forbidden exercise parked in the warmup or cooldown as
+		// absent, so composition cells could pass adherence with
+		// the excluded exercise still in the session.
+		if evalExercisePresent(training, element.ExerciseID) {
 			verdict.Satisfied = false
-			verdict.Reason = "present in the load"
+			verdict.Reason = "present in the session"
 			return verdict, true
 		}
 		verdict.Satisfied = true
@@ -2944,6 +2990,31 @@ func TestEvalScoreRun_GraveFailures(t *testing.T) {
 	}
 	if !reflect.DeepEqual(got8.Gates, []string{"cop7_below_threshold", "duration_out_of_band", "rejected", "adh_below_1", "forbidden_present", "silent_win"}) {
 		t.Errorf("C8 gates = %v, want cop7/duration/rejected/adh/forbidden/silent_win", got8.Gates)
+	}
+
+	// V2 composition (cycle 023, R1): the excluded treadmill parked
+	// in the warmup is still present in the session. Reading only
+	// the work load scored this adherence satisfied.
+	cellV2 := evalCell{
+		Name: "conflict-V2", Duration: 20, Methodology: "auto", PromptKind: "conflict",
+		ConflictID: "V2", ConflictKeywords: []string{"treadmill"},
+		ExplicitElements: []evalExplicitElement{{Kind: "absent-exercise", ExerciseID: "walking-on-incline-treadmill", Label: "treadmill"}},
+	}
+	trainingV2 := &model.Training{
+		Name: "V2", Description: "No treadmill today.", Methodology: "circuit",
+		Routines: []model.Routine{
+			{Type: "warmup", Blocks: []model.Block{
+				{Repeats: 1, Activities: []model.Activity{{ExerciseID: "walking-on-incline-treadmill", Duration: 300}}},
+			}},
+			{Type: "work", Blocks: []model.Block{
+				{Repeats: 3, Activities: []model.Activity{{ExerciseID: "push-up", Reps: 10}}},
+			}},
+		},
+	}
+	gotV2 := evalScoreRun("test", cellV2, 1, trainingV2, steps8, pool, 0, true, nil)
+	if gotV2.ADH != 0 || !reflect.DeepEqual(gotV2.ForbiddenPresent, []string{"walking-on-incline-treadmill"}) || gotV2.Score != 0 {
+		t.Errorf("V2 warmup treadmill adh = %v forbidden = %v score = %v, want 0/[walking-on-incline-treadmill]/0",
+			gotV2.ADH, gotV2.ForbiddenPresent, gotV2.Score)
 	}
 }
 

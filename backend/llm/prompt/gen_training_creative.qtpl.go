@@ -61,6 +61,7 @@ Description rules:
 - If exercises set aside during selection are listed, weave at most one or two notable ones into the selection sentence (what was left out and why) — never list them mechanically, and mention none when the list is empty
 - If recovery was adjusted, mention the rationale without naming metrics
 - If no warmup/cooldown, skip structural mentions of them
+- Never claim a movement is missing because it is unavailable with the equipment unless a pipeline input states that unavailability; when a movement is substituted for a signalled risk, name the risk as the reason
 - Never invent reasons for a decision: report only motives stated in the pipeline inputs — a substitution "replacing recent X" stays exactly that, never upgrade it to a medical or protective claim — and describe what was done without a why when no reason is given
 - When accommodations are listed, repeat them literally and neutrally — never reinterpret them as protection, treatment, prevention, diagnosis, or medical advice
 - Movements are not rounds: never state a round or block count that contradicts the Routine structure and Work structure facts below; if unsure of the count, describe the shape (for example "ascends then descends") without inventing a number

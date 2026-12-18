@@ -45,7 +45,27 @@ func useFakeKnowledgeMode(t *testing.T, emptyMuscles bool) {
 type serviceFakeKnowledgeConnector struct {
 	emptyMuscles bool
 	quadsOnly    bool
+	barbellOnly  bool
 	failOn       string
+}
+
+// useFakeKnowledgeBarbellOnly swaps in the fake knowledge DB where
+// every work exercise needs a barbell, so a generation restricted
+// to other equipment trips the deterministic gate (cycle 023).
+func useFakeKnowledgeBarbellOnly(t *testing.T) {
+	t.Helper()
+	connector := &serviceFakeKnowledgeConnector{barbellOnly: true}
+	sqlDB := sql.OpenDB(connector)
+	db, err := gorm.Open(postgres.New(postgres.Config{Conn: sqlDB}), &gorm.Config{})
+	if err != nil {
+		t.Fatalf("open fake knowledge: %v", err)
+	}
+	saved := database.Knowledge
+	database.Knowledge = db
+	t.Cleanup(func() {
+		database.Knowledge = saved
+		_ = sqlDB.Close()
+	})
 }
 
 // useFakeKnowledgeFailing swaps in the fake knowledge DB with a
@@ -156,12 +176,18 @@ func (c *serviceFakeKnowledgeConn) QueryContext(_ context.Context, query string,
 		}
 		return &serviceFakeKnowledgeRows{columns: columns, values: [][]driver.Value{row}}, nil
 	case strings.Contains(lower, "exercise_embeddings"):
-		return &serviceFakeKnowledgeRows{columns: serviceExerciseColumns, values: [][]driver.Value{
+		rows := [][]driver.Value{
 			serviceExerciseRow("squat", "Squat", "{quads,glutes}", 50, false),
 			serviceExerciseRow("deadlift", "Deadlift", "{glutes,back}", 60, false),
 			serviceExerciseRow("hip-stretch", "Hip Stretch", "{glutes}", 10, true),
 			serviceExerciseRow("cat-cow", "Cat Cow", "{back}", 5, true),
-		}}, nil
+		}
+		if c.connector != nil && c.connector.barbellOnly {
+			for _, row := range rows[:2] {
+				row[7] = "{barbell}"
+			}
+		}
+		return &serviceFakeKnowledgeRows{columns: serviceExerciseColumns, values: rows}, nil
 	case strings.Contains(lower, `from "methodologies"`):
 		columns := []string{"id", "name", "description", "work", "duration_based", "exercises_per_hour", "created_at", "updated_at"}
 		row := []driver.Value{"strength", "Strength", "progressive overload", `{"minDifficulty":20,"maxDifficulty":90}`, false, `{"min":4,"max":8}`, now, now}
@@ -191,12 +217,18 @@ func (c *serviceFakeKnowledgeConn) QueryContext(_ context.Context, query string,
 			"instructions", "cues", "difficulty", "is_mobility", "mode", "type", "created_at", "updated_at",
 		}
 		trim := func(row []driver.Value) []driver.Value { return row[4:] }
-		return &serviceFakeKnowledgeRows{columns: columns, values: [][]driver.Value{
+		rows := [][]driver.Value{
 			trim(serviceExerciseRow("squat", "Squat", "{quads,glutes}", 50, false)),
 			trim(serviceExerciseRow("deadlift", "Deadlift", "{glutes,back}", 60, false)),
 			trim(serviceExerciseRow("hip-stretch", "Hip Stretch", "{glutes}", 10, true)),
 			trim(serviceExerciseRow("cat-cow", "Cat Cow", "{back}", 5, true)),
-		}}, nil
+		}
+		if c.connector != nil && c.connector.barbellOnly {
+			for _, row := range rows[:2] {
+				row[3] = "{barbell}"
+			}
+		}
+		return &serviceFakeKnowledgeRows{columns: columns, values: rows}, nil
 	default:
 		return &serviceFakeKnowledgeRows{}, nil
 	}

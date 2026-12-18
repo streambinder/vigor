@@ -29,7 +29,53 @@ const (
 	StepWriteCopy        GenerationStep = "WRITE_COPY"
 	StepStructure        GenerationStep = "STRUCTURE"
 	StepRefineTraining   GenerationStep = "REFINE_TRAINING"
+	// StepDeterministicGate and StepAdversarialJudge are the final
+	// adversarial step (cycle 023): the deterministic post-checks
+	// and the cross-family judge that runs behind them. They run
+	// in the service layer, after the DAG, once per attempt.
+	StepDeterministicGate GenerationStep = "DETERMINISTIC_GATE"
+	StepAdversarialJudge  GenerationStep = "ADVERSARIAL_JUDGE"
 )
+
+// JudgeCriterion identifies one binary criterion of the adversarial
+// judge (cycle 023, Q-002). The judge answers each criterion with
+// the probability that the generation violates it; code turns the
+// probability into a finding at the criterion threshold.
+type JudgeCriterion string
+
+const (
+	// CriterionConflictMitigation: a surfaced or recorded conflict
+	// is mitigated in the program itself, not only mentioned in
+	// the copy.
+	CriterionConflictMitigation JudgeCriterion = "conflict_mitigation"
+	// CriterionExplicitAdherence: every explicit element of the
+	// request is present, or its absence is recorded with a
+	// reason, paraphrased elements included.
+	CriterionExplicitAdherence JudgeCriterion = "explicit_adherence"
+	// CriterionCopyTruth: the copy claims match the program.
+	CriterionCopyTruth JudgeCriterion = "copy_truth"
+	// CriterionSessionCoherence: the work phase contains training
+	// work in a sensible order.
+	CriterionSessionCoherence JudgeCriterion = "session_coherence"
+)
+
+// JudgeFinding is one failed judge criterion (cycle 023, R4): the
+// criterion, the violation probability the judge returned, the
+// threshold it crossed, the severity, the step responsible for the
+// fix, and the actionable fix the loop-back hands to that step.
+// Residual marks a finding that survives to the served training:
+// the cap was reached, or a soft pin outranked the finding. A
+// residual is recorded, never silent.
+type JudgeFinding struct {
+	Criterion       JudgeCriterion `json:"criterion"`
+	Probability     float64        `json:"probability"`
+	Threshold       float64        `json:"threshold"`
+	Severity        string         `json:"severity"` // blocker, major, minor
+	ResponsibleStep string         `json:"responsible_step"`
+	Fix             string         `json:"fix"`
+	Residual        bool           `json:"residual,omitempty"`
+	ResidualReason  string         `json:"residual_reason,omitempty"`
+}
 
 // DerivedParams is the output of the free text param derivation node.
 // deduced from the user's free text (and any linked articles), these stand in

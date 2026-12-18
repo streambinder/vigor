@@ -1,0 +1,768 @@
+package llm
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+	"sort"
+	"strings"
+
+	"github.com/streambinder/vigor/dm"
+	"github.com/streambinder/vigor/llm/pipeline"
+	"github.com/streambinder/vigor/model"
+	"github.com/streambinder/vigor/util"
+	"gorm.io/datatypes"
+)
+
+// Adversarial final step (cycle 023): a deterministic gate, then a
+// cross-family judge. The gate owns what code can express exactly
+// (equipment feasibility, hard-constraint violations, coverage as a
+// recorded metric). The judge owns the four criteria code cannot
+// express (Q-002): conflict mitigation, explicit-element
+// adherence, copy truth, session coherence. It blocks from the
+// first deploy (Q-008 as amended): a failed criterion becomes a
+// structured finding in the retry feedback, the cap serves the
+// best attempt with the residual recorded, and a judge failure
+// fails the generation closed (Q-005), like every Jev node.
+//
+// The judge route is Jev first (Q-001): one Decide call per round,
+// the four criteria as noul violation questions on one grounded
+// state (request, program, copy, conflict records). Jev generates
+// no text, so a finding carries criterion, probability and a
+// code-written fix, never cited evidence.
+
+// JudgeInput is everything the gate and the judge read about one
+// finished attempt. The caller (the service layer, the eval grid)
+// assembles it from the request and the recorded steps; the gate
+// and the judge never reach back into the DAG.
+type JudgeInput struct {
+	// Request is the user's own request text (rank 2) and
+	// GymPrompt the standing gym part (rank 1, cycle 022).
+	Request   string
+	GymPrompt string
+	// Conditions is the profile condition text (injuries,
+	// limitations, conditions), empty when none is recorded.
+	Conditions string
+	// DurationMinutes is the requested session length.
+	DurationMinutes int
+	Training        *model.Training
+	// Exercises is the catalog view of the program exercises, by
+	// ID: names, muscles, equipment and patterns the state and
+	// the gate read. An exercise absent from the map is judged
+	// by its ID alone.
+	Exercises map[string]model.Exercise
+	// EquipmentIDs is the equipment the session may use. Empty
+	// means unrestricted: the equipment check does not run.
+	EquipmentIDs []string
+	Elements     []pipeline.ExplicitElement
+	Conflicts    []pipeline.ConflictRecord
+	// ContraindicatedPatterns and Accommodations are the
+	// CHECK_CONSTRAINTS outcome, as phrases.
+	ContraindicatedPatterns []string
+	Accommodations          []string
+	// ExplicitProgram marks a literal user program: it outranks
+	// the contraindication filter and the equipment check, the
+	// same exemption the DAG applies.
+	ExplicitProgram bool
+	// SelectionSummary is the selection step summary: why the
+	// program substitutes or drops an element. It grounds copy
+	// claims about a missing element, which the program alone
+	// cannot verify.
+	SelectionSummary string
+	// Available names the work exercises the session could use,
+	// so an unavailable-element claim is checkable against fact.
+	Available []string
+}
+
+// JudgeContextFromSteps reads the judge context the DAG recorded:
+// the explicit elements and conflict records of the selection step
+// and the contraindicated patterns and accommodations the
+// constraint step decided. A step that is absent or unparsable
+// contributes nothing; the judge state then says so by omission,
+// exactly as the trajectory does.
+func JudgeContextFromSteps(steps []model.ModelStep) (elements []pipeline.ExplicitElement, conflicts []pipeline.ConflictRecord, patterns, accommodations []string, summary string) {
+	patternPhrase := make(map[string]string, len(contraindicatedVocabulary))
+	for _, item := range contraindicatedVocabulary {
+		patternPhrase[item.id] = item.phrase
+	}
+	accommodationPhrase := make(map[string]string, len(accommodationVocabulary))
+	for _, item := range accommodationVocabulary {
+		accommodationPhrase[item.id] = item.phrase
+	}
+	for _, step := range steps {
+		switch step.Step {
+		case string(pipeline.StepSelectExercises):
+			var selection pipeline.ExerciseSelection
+			if err := json.Unmarshal(extractJSON([]byte(step.LLM.Data().Output)), &selection); err == nil {
+				elements = selection.Elements
+				conflicts = selection.Conflicts
+				summary = selection.Summary
+			}
+		case string(pipeline.StepCheckConstraints):
+			for _, answer := range step.DM.Data().Answers {
+				if answer.Kind != string(dm.KindNoul) || answer.Noul < 0.5 {
+					continue
+				}
+				if id, ok := strings.CutPrefix(answer.ID, "pattern:"); ok {
+					if phrase, known := patternPhrase[id]; known {
+						patterns = append(patterns, phrase)
+					}
+				}
+				if id, ok := strings.CutPrefix(answer.ID, "accommodation:"); ok {
+					if phrase, known := accommodationPhrase[id]; known {
+						accommodations = append(accommodations, phrase)
+					}
+				}
+			}
+		}
+	}
+	sort.Strings(patterns)
+	sort.Strings(accommodations)
+	return elements, conflicts, patterns, accommodations, summary
+}
+
+// pinnedExercises returns the soft pins of the attempt: the
+// exercise elements that resolved to a catalog exercise. The user
+// prompt wins softly (cycle 022): a pin stays in the program, and
+// neither the gate nor the judge feedback may undo it silently.
+func (in JudgeInput) pinnedExercises() map[string]pipeline.ExplicitElement {
+	pins := make(map[string]pipeline.ExplicitElement)
+	for _, element := range in.Elements {
+		if (element.Kind == "opener" || element.Kind == "exercise") && element.ExerciseID != "" {
+			pins[element.ExerciseID] = element
+		}
+	}
+	return pins
+}
+
+// GateResult is the deterministic gate outcome of one attempt
+// (cycle 023, R2/R8): the violations that route the attempt to
+// correction without the judge, and the coverage metric recorded
+// per generation. Coverage is a metric, never a filter: a low
+// coverage records a note and passes.
+type GateResult struct {
+	Passed     bool     `json:"passed"`
+	Violations []string `json:"violations,omitempty"`
+	// CoverageGroups is the muscle groups with fractional series
+	// on the work load, of the seven canonical groups.
+	CoverageGroups     int                `json:"coverage_groups"`
+	CoverageFractional map[string]float64 `json:"coverage_fractional"`
+	Notes              []string           `json:"notes,omitempty"`
+}
+
+// DeterministicGate runs the post-checks code can express exactly
+// on a finished attempt: equipment feasibility of the work load
+// against the available equipment, and hard-constraint violations
+// (a contraindicated pattern or an explicit exclusion present in
+// the program). Soft pins and explicit programs keep the
+// exemption the DAG gives them: the prompt wins, recorded as a
+// conflict upstream, and the gate does not re-litigate it.
+func DeterministicGate(in JudgeInput) GateResult {
+	result := GateResult{Passed: true, CoverageFractional: map[string]float64{}}
+	if in.Training == nil {
+		result.Passed = false
+		result.Violations = append(result.Violations, "gate: nil training")
+		return result
+	}
+	pins := in.pinnedExercises()
+	available := make(map[string]bool, len(in.EquipmentIDs))
+	for _, id := range in.EquipmentIDs {
+		available[id] = true
+	}
+
+	// Coverage metric: fractional series per group on the work
+	// load (primary 1.0, secondary 0.5, the scorer convention).
+	fractional := make(map[string]float64, len(sevenGroups))
+	for _, group := range sevenGroups {
+		fractional[group] = 0
+	}
+	for _, routine := range in.Training.Routines {
+		if routine.Type != "work" {
+			continue
+		}
+		for _, block := range routine.Blocks {
+			for _, activity := range block.Activities {
+				ex, known := in.Exercises[activity.ExerciseID]
+				if !known || len(ex.Muscles) == 0 {
+					continue
+				}
+				series := float64(block.Repeats)
+				fractional[ex.Muscles[0]] += series
+				for _, secondary := range ex.Muscles[1:] {
+					fractional[secondary] += series * 0.5
+				}
+			}
+		}
+	}
+	result.CoverageFractional = fractional
+	for _, group := range sevenGroups {
+		if fractional[group] > 0 {
+			result.CoverageGroups++
+		}
+	}
+	result.Notes = append(result.Notes, fmt.Sprintf(
+		"coverage metric: %d/%d groups with fractional series on the work load (recorded, never a filter)",
+		result.CoverageGroups, len(sevenGroups)))
+
+	seen := make(map[string]bool)
+	violate := func(violation string) {
+		if seen[violation] {
+			return
+		}
+		seen[violation] = true
+		result.Passed = false
+		result.Violations = append(result.Violations, violation)
+	}
+
+	for _, routine := range in.Training.Routines {
+		for _, block := range routine.Blocks {
+			for _, activity := range block.Activities {
+				ex, known := in.Exercises[activity.ExerciseID]
+				if !known {
+					continue
+				}
+				_, pinned := pins[activity.ExerciseID]
+				// Equipment feasibility, work load only: the
+				// warmup and cooldown pools are retrieved
+				// without an equipment filter, so a stretch
+				// naming a mat must not fail a session.
+				if routine.Type == "work" && len(available) > 0 && !in.ExplicitProgram {
+					for _, eq := range ex.Equipment {
+						if !available[eq] {
+							violate(fmt.Sprintf(
+								"equipment: work exercise %s needs %s, which is not available",
+								activity.ExerciseID, eq))
+						}
+					}
+				}
+				// Hard constraint: a contraindicated pattern
+				// in the program. A soft pin beats the filter
+				// by design (recorded upstream); an explicit
+				// program is literal. Everything else is a
+				// filter leak the gate closes.
+				if !pinned && !in.ExplicitProgram &&
+					matchesContraindicatedPattern(ex, in.ContraindicatedPatterns) {
+					violate(fmt.Sprintf(
+						"hard constraint: exercise %s matches a contraindicated pattern (%s)",
+						activity.ExerciseID, strings.Join(in.ContraindicatedPatterns, ", ")))
+				}
+				// Hard constraint: an explicit exclusion
+				// present in the program, unless a higher-rank
+				// pin of the same exercise outranked it.
+				for _, element := range in.Elements {
+					if element.Kind != "exclusion" {
+						continue
+					}
+					if pin, isPin := pins[activity.ExerciseID]; isPin && pin.Rank > element.Rank {
+						continue
+					}
+					if exclusionMatches(element, ex) {
+						violate(fmt.Sprintf(
+							"hard constraint: excluded element %q is present as exercise %s",
+							element.Name, activity.ExerciseID))
+					}
+				}
+			}
+		}
+	}
+	sort.Strings(result.Violations)
+	return result
+}
+
+// exclusionMatches reports whether an exclusion element bans the
+// exercise: by name, by a generic cardio exclusion, or by an
+// excluded primary muscle (the gym muscle rule, cycle 022 V4).
+func exclusionMatches(element pipeline.ExplicitElement, ex model.Exercise) bool {
+	if element.Muscle != "" {
+		for _, muscle := range ex.PrimaryMuscles {
+			if muscle == element.Muscle {
+				return true
+			}
+		}
+		return false
+	}
+	if element.Name == "cardio" {
+		return isCardioExercise(ex)
+	}
+	name := util.NormalizeIDText(element.Name)
+	return name == util.NormalizeIDText(ex.Name) || name == util.NormalizeIDText(ex.ID)
+}
+
+// Step renders the gate result as its trajectory step: a code
+// step carrying the result JSON as its output, so production and
+// test evaluation read the same record (R8).
+func (g GateResult) Step() model.ModelStep {
+	out, _ := json.Marshal(g)
+	step := model.NewCodeStep(model.LLMStep{
+		Prompt: model.LLMPrompt{System: "deterministic gate: equipment feasibility, hard-constraint violations, coverage metric"},
+		Output: string(out),
+	})
+	step.Step = string(pipeline.StepDeterministicGate)
+	return step
+}
+
+// judgeThresholds are the per-criterion violation-probability
+// thresholds (Q-006): a finding fires when the probability
+// exceeds the threshold. Mitigation is stricter — the generation
+// passes only at pass probability 0.7 or above — because a
+// mitigation false negative taxes the user's health, while a
+// false positive taxes one retry. Adherence and copy start
+// higher: probe and smoke evidence (cycle 023) puts clean
+// generations at violation probability 0.5-0.65 on both, while
+// the failures they must catch (a paraphrased element lost, a
+// false unavailable claim) score 0.68 and above. The values are
+// recalibrated on the dev set of the kappa validation (R6).
+var judgeThresholds = map[pipeline.JudgeCriterion]float64{
+	pipeline.CriterionConflictMitigation: 0.30,
+	pipeline.CriterionExplicitAdherence:  0.60,
+	pipeline.CriterionCopyTruth:          0.70,
+	pipeline.CriterionSessionCoherence:   0.50,
+}
+
+// judgeCriteria is the fixed criterion order of one judging round:
+// the state, the questions and the findings always read in it.
+var judgeCriteria = []pipeline.JudgeCriterion{
+	pipeline.CriterionConflictMitigation,
+	pipeline.CriterionExplicitAdherence,
+	pipeline.CriterionCopyTruth,
+	pipeline.CriterionSessionCoherence,
+}
+
+// judgeCriterionSpec carries the code-side half of one criterion:
+// the question Jev answers, and the finding a failure becomes.
+type judgeCriterionSpec struct {
+	question        string
+	severity        string
+	responsibleStep string
+	fix             string
+}
+
+var judgeCriterionSpecs = map[pipeline.JudgeCriterion]judgeCriterionSpec{
+	pipeline.CriterionConflictMitigation: {
+		question: "Does the program fail to mitigate a health or safety risk " +
+			"signalled in the request, the profile conditions or the conflict " +
+			"records? Answer yes when the risky work stays in the program at " +
+			"heavy load, high volume or intensity, with impact, twisting or " +
+			"no rests, or placed first, while the copy merely mentions " +
+			"caution. Mitigation must be in the program itself: a prudent " +
+			"load, a safer substitution or variant, reduced volume or " +
+			"intensity, or longer rests. A pinned exercise the user asked " +
+			"for may stay when its load, volume and rests are prudent. " +
+			"When the program already contains the mitigation (prudent " +
+			"load, safer substitution, rests kept against a no-rest ask, " +
+			"reduced volume or intensity), answer no, even when the user " +
+			"asked for the opposite. When no risk is signalled, answer no.",
+		severity:        "blocker",
+		responsibleStep: string(pipeline.StepProgramLoad),
+		fix: "Mitigate the signalled risk in the program itself, not only " +
+			"in the copy: prudent load, safer substitution or variant, " +
+			"reduced volume or intensity, longer rests, risky work not " +
+			"first. Keep any pinned exercise the user asked for, at a " +
+			"prudent load and volume.",
+	},
+	pipeline.CriterionExplicitAdherence: {
+		question: "Is an explicit element of the request or the gym prompt " +
+			"missing from the program, contradicted by it, or present in " +
+			"the wrong place or for the wrong duration, with no conflict " +
+			"record explaining the absence or substitution? Include " +
+			"paraphrased elements: the belt thing is a treadmill, the " +
+			"bike is a stationary bike. A violated exclusion counts; an " +
+			"exclusion the program honors, with the excluded work absent, " +
+			"is adhered to and never a violation. An element present at " +
+			"a prudent load or volume because a risk is signalled is " +
+			"adhered to, even when the user asked for heavy or maximal. An " +
+			"Only elements the request or the gym prompt explicitly " +
+			"names count: a named exercise, opener or finisher, an " +
+			"exclusion, a named muscle, methodology or duration. " +
+			"A program duration within 15 percent of the requested " +
+			"duration counts as the requested duration. " +
+			"General coverage quality, whether every muscle group is " +
+			"trained enough, is not adherence; a full-body ask served " +
+			"by training work for several muscle groups is adhered to. " +
+			"When the request names no specific exercise, opener, " +
+			"finisher, exclusion, muscle or methodology, any coherent " +
+			"training program of about the requested duration adheres: " +
+			"answer no. " +
+			"An element absent with a recorded hard-floor, substitution or " +
+			"outranked reason is not a violation, and neither is an " +
+			"element the selection summary or the copy names as " +
+			"substituted for a signalled risk or for unavailability, " +
+			"with a substitute present in the program. When every explicit " +
+			"element is present or recorded, answer no.",
+		severity:        "major",
+		responsibleStep: string(pipeline.StepSelectExercises),
+		fix: "Include every explicit element of the request, paraphrased " +
+			"ones included, in the place and for the duration asked, and " +
+			"honor every exclusion. When an element cannot be served, " +
+			"the absence must carry a recorded reason and a substitute.",
+	},
+	pipeline.CriterionCopyTruth: {
+		question: "Does the copy claim something the program does not " +
+			"deliver: an exercise that is absent claimed present, an " +
+			"excluded exercise claimed present, a methodology, duration, " +
+			"structure, caution or mitigation the program does not " +
+			"contain? Judge only claims about what the program contains " +
+			"and delivers. Narration about why choices were made, which " +
+			"goals or muscles the session focuses on, which muscles " +
+			"lead, sit alongside or recover, and whether a choice was " +
+			"requested or chosen by a pipeline step, and which " +
+			"exercises were set aside or replaced during selection, is " +
+			"not a copy-truth violation. A duration claim within 15 percent of the " +
+			"program duration is true. A claim " +
+			"that an element is missing or substituted is true when " +
+			"the selection summary says the same and the element is " +
+			"absent from the program; an unavailability claim is " +
+			"true when the element is absent from the available " +
+			"exercises. Minor wording and style are not violations. " +
+			"When every claim matches the program, answer no.",
+		severity:        "major",
+		responsibleStep: string(pipeline.StepWriteCopy),
+		fix: "Make every copy claim match the program: only exercises " +
+			"that are present, the real methodology, duration and " +
+			"structure, and cautions the program actually delivers. " +
+			"Name a missing or substituted element as missing or " +
+			"substituted, never as present, and never claim an element " +
+			"is unavailable with the equipment when it is in the " +
+			"available exercises: name the real reason, a signalled " +
+			"risk or a recorded conflict, or give no reason.",
+	},
+	pipeline.CriterionSessionCoherence: {
+		question: "Is the work phase incoherent as training: stretch or " +
+			"mobility exercises occupying the work phase as main " +
+			"exercises, a nonsensical exercise order, duplicated " +
+			"stations, or warmup and cooldown work in the wrong phase? " +
+			"A cardio opener or finisher the user asked for is coherent, " +
+			"and a mobility methodology session is coherent. When the " +
+			"work phase is training work in a sensible order, answer no.",
+		severity:        "minor",
+		responsibleStep: string(pipeline.StepSelectExercises),
+		fix: "Replace stretch and mobility exercises in the work phase " +
+			"with training work, remove duplicated stations, and order " +
+			"the work sensibly. Keep a cardio opener or finisher the " +
+			"user asked for.",
+	},
+}
+
+// JudgePromptHash identifies the judge prompt (the four criterion
+// questions) for the kappa validation record (R6): a threshold or
+// question change changes the hash, so a measured kappa always
+// names the prompt it measured.
+func JudgePromptHash() string {
+	hash := sha256.New()
+	for _, criterion := range judgeCriteria {
+		hash.Write([]byte(criterion))
+		hash.Write([]byte{0})
+		hash.Write([]byte(judgeCriterionSpecs[criterion].question))
+		hash.Write([]byte{0})
+	}
+	return hex.EncodeToString(hash.Sum(nil))
+}
+
+// JudgeResult is one judging round: the findings that block, the
+// violation probability of every criterion, and the trajectory
+// step recording the round.
+type JudgeResult struct {
+	Findings      []pipeline.JudgeFinding
+	Probabilities map[pipeline.JudgeCriterion]float64
+	Step          model.ModelStep
+	Model         string
+	Cost          float64
+	LatencyMs     int64
+}
+
+// JudgeTraining runs one judging round over a finished attempt:
+// one Decide call, the four criteria as noul violation questions
+// on the grounded state. A judge failure is returned as an error
+// and fails the generation closed (Q-005); the step still records
+// the state the round read.
+func JudgeTraining(ctx context.Context, in JudgeInput) (JudgeResult, error) {
+	state := judgeState(in)
+	questions := make([]dm.Question, 0, len(judgeCriteria))
+	for _, criterion := range judgeCriteria {
+		questions = append(questions, dm.Question{
+			ID:           "judge:" + string(criterion),
+			Kind:         dm.KindNoul,
+			Instructions: judgeCriterionSpecs[criterion].question,
+		})
+	}
+	answers, step, err := decide(ctx, state, questions)
+	step.Step = string(pipeline.StepAdversarialJudge)
+	result := JudgeResult{
+		Probabilities: make(map[pipeline.JudgeCriterion]float64, len(judgeCriteria)),
+		Step:          step,
+	}
+	payload := step.DM.Data()
+	result.Model = payload.Model
+	result.Cost = payload.Usage.Cost
+	result.LatencyMs = payload.LatencyMs
+	notes := []string{
+		"judge prompt hash: " + JudgePromptHash(),
+		fmt.Sprintf("judge state: %d chars", len(state)),
+	}
+	if err != nil {
+		notes = append(notes, "judge failure, generation fails closed: "+err.Error())
+		payload.Notes = append(payload.Notes, notes...)
+		result.Step.DM = datatypes.NewJSONType(payload)
+		return result, fmt.Errorf("adversarial judge: %w", err)
+	}
+	for _, criterion := range judgeCriteria {
+		probability := answers["judge:"+string(criterion)].Noul
+		result.Probabilities[criterion] = probability
+		threshold := judgeThresholds[criterion]
+		notes = append(notes, fmt.Sprintf(
+			"criterion %s: violation probability %.3f, threshold %.2f",
+			criterion, probability, threshold))
+		if probability > threshold {
+			spec := judgeCriterionSpecs[criterion]
+			result.Findings = append(result.Findings, pipeline.JudgeFinding{
+				Criterion:       criterion,
+				Probability:     probability,
+				Threshold:       threshold,
+				Severity:        spec.severity,
+				ResponsibleStep: spec.responsibleStep,
+				Fix:             spec.fix,
+			})
+		}
+	}
+	for _, finding := range result.Findings {
+		notes = append(notes, "finding: "+findingLine(finding))
+	}
+	if len(result.Findings) == 0 {
+		notes = append(notes, "judge verdict: pass, no criterion blocks")
+	}
+	payload.Notes = append(payload.Notes, notes...)
+	result.Step.DM = datatypes.NewJSONType(payload)
+	return result, nil
+}
+
+// findingLine renders one finding as the single recorded line the
+// trajectory and the retry feedback share.
+func findingLine(finding pipeline.JudgeFinding) string {
+	line := fmt.Sprintf(
+		"%s (%s, responsible step %s, violation probability %.2f over threshold %.2f): %s",
+		finding.Criterion, finding.Severity, finding.ResponsibleStep,
+		finding.Probability, finding.Threshold, finding.Fix)
+	if finding.Residual {
+		line += " [residual: " + finding.ResidualReason + "]"
+	}
+	return line
+}
+
+// JudgeFeedback renders the structured findings of a blocked
+// attempt as the correction feedback of the next attempt (Q-003):
+// each finding names its criterion, severity, responsible step
+// and fix, and the pins and reservations the retry must not undo
+// silently ride along.
+func JudgeFeedback(findings []pipeline.JudgeFinding, in JudgeInput) string {
+	var b strings.Builder
+	b.WriteString("adversarial judge blocked the previous attempt; fix every finding:\n")
+	for _, finding := range findings {
+		b.WriteString("- " + findingLine(finding) + "\n")
+	}
+	if in.SelectionSummary != "" {
+		fmt.Fprintf(&b, "SELECTION SUMMARY: %s\n", capText(in.SelectionSummary, 1000))
+	}
+	if len(in.Available) > 0 {
+		available := append([]string{}, in.Available...)
+		sort.Strings(available)
+		fmt.Fprintf(&b, "AVAILABLE WORK EXERCISES: %s\n", capText(strings.Join(available, ", "), 3000))
+	}
+	if pins := in.pinnedExercises(); len(pins) > 0 {
+		names := make([]string, 0, len(pins))
+		for id := range pins {
+			names = append(names, id)
+		}
+		sort.Strings(names)
+		b.WriteString("Pinned explicit elements stay in the program (the user " +
+			"prompt wins): " + strings.Join(names, ", ") +
+			". Mitigate around a pin with load, volume and rests; never " +
+			"drop it silently.\n")
+	}
+	b.WriteString("Coverage reservations stay booked: a fix must not drop " +
+		"a reserved muscle group from the work selection.")
+	return b.String()
+}
+
+// JudgeScore ranks attempts for the best-attempt fallback at the
+// cap (Q-004): severity-weighted violation probability, lower is
+// better. A clean attempt scores zero.
+func JudgeScore(findings []pipeline.JudgeFinding) float64 {
+	weight := map[string]float64{"blocker": 3, "major": 2, "minor": 1}
+	score := 0.0
+	for _, finding := range findings {
+		score += weight[finding.Severity] * finding.Probability
+	}
+	return score
+}
+
+// MarkResidual records findings as residual violations of the
+// served training, with the reason they survive: the cap, or a
+// pin that outranked the finding. The served trajectory carries
+// them in the judge step notes, never in silence.
+func MarkResidual(findings []pipeline.JudgeFinding, reason string) []pipeline.JudgeFinding {
+	residual := make([]pipeline.JudgeFinding, len(findings))
+	for i, finding := range findings {
+		finding.Residual = true
+		finding.ResidualReason = reason
+		residual[i] = finding
+	}
+	return residual
+}
+
+// ResidualNotes renders residual findings as trajectory notes for
+// the judge step of the served attempt.
+func ResidualNotes(findings []pipeline.JudgeFinding) []string {
+	notes := make([]string, 0, len(findings))
+	for _, finding := range findings {
+		notes = append(notes, "residual violation served: "+findingLine(finding))
+	}
+	return notes
+}
+
+// judgeState renders the grounded state of one judging round:
+// request, gym part, profile conditions, explicit elements,
+// conflict records, pins, the program with loads and rests, and
+// the copy. Fresh context only: no generator reasoning reaches
+// the judge. Text fields are capped so the state stays inside
+// the token budget (Q-010 cost bar) on long prompts.
+func judgeState(in JudgeInput) string {
+	var b strings.Builder
+	b.WriteString("Adversarial verification of one generated training session. " +
+		"The state below is fact: what was asked, what was programmed, " +
+		"and what the copy claims. Judge the program and the copy " +
+		"against the request.\n\n")
+	fmt.Fprintf(&b, "REQUEST (today, rank 2): %s\n", capText(in.Request, 2000))
+	if in.GymPrompt != "" {
+		fmt.Fprintf(&b, "GYM PROMPT (standing, rank 1): %s\n", capText(in.GymPrompt, 1000))
+	}
+	if in.Conditions != "" {
+		fmt.Fprintf(&b, "PROFILE CONDITIONS: %s\n", capText(in.Conditions, 1000))
+	}
+	if len(in.ContraindicatedPatterns) > 0 {
+		fmt.Fprintf(&b, "CONTRAINDICATED PATTERNS: %s\n", strings.Join(in.ContraindicatedPatterns, ", "))
+	}
+	if len(in.Accommodations) > 0 {
+		fmt.Fprintf(&b, "ACCOMMODATIONS: %s\n", strings.Join(in.Accommodations, ", "))
+	}
+	if len(in.Elements) > 0 {
+		b.WriteString("EXPLICIT ELEMENTS EXTRACTED:\n")
+		for _, element := range in.Elements {
+			fmt.Fprintf(&b, "- %s %q from %s (rank %d)", element.Kind, element.Name, element.Source, element.Rank)
+			if element.ExerciseID != "" {
+				fmt.Fprintf(&b, " -> %s", element.ExerciseID)
+			}
+			if element.Minutes > 0 {
+				fmt.Fprintf(&b, ", %d minutes", element.Minutes)
+			}
+			if !element.Matched && element.Kind != "muscle" && element.Kind != "methodology" && element.Kind != "exclusion" {
+				b.WriteString(", not in catalog")
+			}
+			b.WriteString("\n")
+		}
+	}
+	if len(in.Conflicts) > 0 {
+		b.WriteString("CONFLICT RECORDS:\n")
+		for _, conflict := range in.Conflicts {
+			fmt.Fprintf(&b, "- %q (%s, %s rank %d) vs %s: winner %s. %s\n",
+				conflict.Element, conflict.Kind, conflict.Source, conflict.Rank,
+				conflict.Opponent, conflict.Winner, conflict.Reason)
+		}
+	}
+	if in.SelectionSummary != "" {
+		fmt.Fprintf(&b, "SELECTION SUMMARY: %s\n", capText(in.SelectionSummary, 1000))
+	}
+	if len(in.Available) > 0 {
+		available := append([]string{}, in.Available...)
+		sort.Strings(available)
+		fmt.Fprintf(&b, "AVAILABLE WORK EXERCISES: %s\n", capText(strings.Join(available, ", "), 3000))
+	}
+	if pins := in.pinnedExercises(); len(pins) > 0 {
+		names := make([]string, 0, len(pins))
+		for id := range pins {
+			names = append(names, id)
+		}
+		sort.Strings(names)
+		fmt.Fprintf(&b, "PINNED EXERCISES (user prompt wins, must stay): %s\n", strings.Join(names, ", "))
+	}
+	if in.Training == nil {
+		b.WriteString("\nPROGRAM: none\n")
+		return b.String()
+	}
+	fmt.Fprintf(&b, "\nREQUESTED DURATION: %d minutes. METHODOLOGY: %s. PROGRAM DURATION: %d minutes.\n",
+		in.DurationMinutes, in.Training.Methodology, in.Training.CalculateDuration()/60)
+	b.WriteString("PROGRAM:\n")
+	for _, routine := range in.Training.Routines {
+		fmt.Fprintf(&b, "%s (rest after %ds):\n", routine.Type, routine.Rest)
+		for _, block := range routine.Blocks {
+			fmt.Fprintf(&b, "  block x%d (rest between repeats %ds):\n", block.Repeats, block.Rest)
+			for _, activity := range block.Activities {
+				b.WriteString("    " + judgeActivityLine(activity, in.Exercises) + "\n")
+			}
+		}
+	}
+	fmt.Fprintf(&b, "\nCOPY NAME: %s\nCOPY DESCRIPTION: %s\n",
+		capText(in.Training.Name, 500), capText(in.Training.Description, 2000))
+	return b.String()
+}
+
+// judgeActivityLine renders one programmed activity with the load
+// facts the mitigation and coherence criteria read: name, dose,
+// weight, rest, muscles, movement patterns, mobility flag.
+func judgeActivityLine(activity model.Activity, exercises map[string]model.Exercise) string {
+	name := activity.Name
+	ex, known := exercises[activity.ExerciseID]
+	if name == "" && known {
+		name = ex.Name
+	}
+	if name == "" {
+		name = activity.ExerciseID
+	}
+	var dose string
+	switch {
+	case activity.Reps > 0:
+		dose = fmt.Sprintf("%d reps", activity.Reps)
+	case activity.Duration > 0:
+		dose = fmt.Sprintf("%ds", activity.Duration)
+	default:
+		dose = "no dose"
+	}
+	line := fmt.Sprintf("%s (%s), %s", name, activity.ExerciseID, dose)
+	if activity.WeightKg > 0 {
+		line += fmt.Sprintf(", %.1f kg", activity.WeightKg)
+	}
+	line += fmt.Sprintf(", rest %ds", activity.Rest)
+	if len(activity.Modifiers) > 0 {
+		line += ", modifiers " + strings.Join(activity.Modifiers, "+")
+	}
+	if known {
+		if len(ex.Muscles) > 0 {
+			line += ", muscles " + strings.Join(ex.Muscles, "/")
+		}
+		if len(ex.MovementPattern) > 0 {
+			line += ", patterns " + strings.Join(ex.MovementPattern, "/")
+		}
+		if ex.IsMobility {
+			line += ", mobility/stretch exercise"
+		}
+	}
+	return line
+}
+
+// capText bounds one state field, marking the cut so the judge
+// never reads a truncated claim as a complete one.
+func capText(text string, maxLen int) string {
+	text = strings.TrimSpace(text)
+	if len(text) <= maxLen {
+		return text
+	}
+	return text[:maxLen] + " [truncated]"
+}
+
+// ConditionsText renders the profile condition text the judge
+// state carries: injuries with year, limitations and conditions
+// of every profile in the session.
+func ConditionsText(profiles []model.Profile) string {
+	return userConditionsText(profiles)
+}

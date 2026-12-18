@@ -8,11 +8,15 @@ import (
 	"gorm.io/datatypes"
 )
 
-// step kinds: a model step is produced either by a language model or by a
-// decision model, and carries the matching payload.
+// step kinds: a model step is produced by a language model, by a
+// decision model, or by deterministic code (the gate of cycle 023),
+// and carries the matching payload. A code step reuses the language
+// payload shape: the gate input as the prompt, the gate result as
+// the output, no model and no usage.
 const (
-	StepKindLLM = "llm"
-	StepKindDM  = "dm"
+	StepKindLLM  = "llm"
+	StepKindDM   = "dm"
+	StepKindCode = "code"
 )
 
 // ModelStep is one round of a generation pipeline, persisted as its own
@@ -58,6 +62,11 @@ func NewLLMStep(payload LLMStep) ModelStep {
 // NewDMStep wraps a decision model payload as a model step.
 func NewDMStep(payload DMStep) ModelStep {
 	return ModelStep{Kind: StepKindDM, DM: datatypes.NewJSONType(payload)}
+}
+
+// NewCodeStep wraps a deterministic-code payload as a model step.
+func NewCodeStep(payload LLMStep) ModelStep {
+	return ModelStep{Kind: StepKindCode, LLM: datatypes.NewJSONType(payload)}
 }
 
 // stepsByPosition returns a copy of steps ordered by Position.

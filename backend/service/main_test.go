@@ -166,6 +166,7 @@ func startServiceDecisionStub() net.Listener {
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		body, _ := io.ReadAll(r.Body)
 		var req struct {
+			State     string `json:"state"`
 			Questions map[string]struct {
 				Type     string          `json:"type"`
 				Criteria json.RawMessage `json:"criteria"`
@@ -176,7 +177,21 @@ func startServiceDecisionStub() net.Listener {
 		for id, q := range req.Questions {
 			switch q.Type {
 			case "noul":
-				answers[id] = map[string]any{"type": "noul", "noul": 0.1}
+				// adversarial judge markers (cycle 023): a request
+				// carrying STUBJUDGE:block fails every judge
+				// criterion, STUBJUDGE:fail answers out of range
+				// so the judge call itself fails closed. Every
+				// other noul answer stays decisive-low. The
+				// marker logic lives in both decision stubs:
+				// SO_REUSEPORT lets either binary answer.
+				noul := 0.1
+				if strings.HasPrefix(id, "judge:") && strings.Contains(req.State, "STUBJUDGE:block") {
+					noul = 0.9
+				}
+				if strings.HasPrefix(id, "judge:") && strings.Contains(req.State, "STUBJUDGE:fail") {
+					noul = 2.0
+				}
+				answers[id] = map[string]any{"type": "noul", "noul": noul}
 			case "choice":
 				var criteria map[string]any
 				_ = json.Unmarshal(q.Criteria, &criteria)
