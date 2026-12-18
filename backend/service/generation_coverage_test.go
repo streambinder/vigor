@@ -566,3 +566,83 @@ func TestRefineWrapperCoverage(t *testing.T) {
 	}
 	_ = database.DB
 }
+
+// TestGenerateTrainingJudgeBlocksAndServesBestAtCap verifies the
+// adversarial final step (cycle 023): the judge blocks every
+// attempt, the loop-back retries to the cap, and the best attempt
+// is served with its residual violations recorded in the judge
+// step of its trajectory.
+func TestGenerateTrainingJudgeBlocksAndServesBestAtCap(t *testing.T) {
+	// both stores fake: the user reads as fully calibrated, so a
+	// prompted generation reaches the DAG and the judge
+	useFakeDB(t)
+	useFakeKnowledge(t)
+	userID := fakeDBOwnerID
+
+	training, err := GenerateTraining(context.Background(), userID, 30, nil, "",
+		"STUBJUDGE:block a gentle strength session", nil, false, "", nil, nil, "", nil, false,
+		[]byte("raw request"), time.UTC, nil)
+	if err != nil {
+		t.Fatalf("GenerateTraining judge-blocked: %v", err)
+	}
+	if training == nil || training.Trajectory == nil {
+		t.Fatal("best attempt must be served at the cap")
+	}
+	var gateSteps, judgeSteps int
+	var residual bool
+	for _, step := range training.Trajectory.Steps {
+		switch step.Step {
+		case string(pipeline.StepDeterministicGate):
+			gateSteps++
+			if step.Kind != model.StepKindCode {
+				t.Errorf("gate step kind = %s, want code", step.Kind)
+			}
+		case string(pipeline.StepAdversarialJudge):
+			judgeSteps++
+			for _, note := range step.DM.Data().Notes {
+				if strings.Contains(note, "residual violation served") {
+					residual = true
+				}
+			}
+		}
+	}
+	if gateSteps != 1 || judgeSteps != 1 {
+		t.Errorf("gate/judge steps = %d/%d, want 1/1 on the served trajectory", gateSteps, judgeSteps)
+	}
+	if !residual {
+		t.Error("served judge step must record the residual violations")
+	}
+}
+
+// TestGenerateTrainingJudgeFailureFailsClosed verifies Q-005: a
+// judge failure fails the generation after the retry cap, with no
+// unjudged serve.
+func TestGenerateTrainingJudgeFailureFailsClosed(t *testing.T) {
+	useFakeDB(t)
+	useFakeKnowledge(t)
+	userID := fakeDBOwnerID
+
+	training, err := GenerateTraining(context.Background(), userID, 30, nil, "",
+		"STUBJUDGE:fail a gentle strength session", nil, false, "", nil, nil, "", nil, false,
+		nil, time.UTC, nil)
+	if err == nil || training != nil {
+		t.Fatalf("GenerateTraining judge failure = %v, %v; want fail-closed error", training, err)
+	}
+	if !strings.Contains(err.Error(), "adversarial judge") {
+		t.Errorf("err = %v, want the judge failure", err)
+	}
+}
+
+// TestGenerateTrainingGateFailureFailsClosed verifies R2: a
+// deterministic gate violation retries to the cap and then fails
+// the generation; no ungated training is served.
+func TestGenerateTrainingGateFailureFailsClosed(t *testing.T) {
+	useFakeDB(t)
+	useFakeKnowledgeBarbellOnly(t)
+	training, err := GenerateTraining(context.Background(), fakeDBOwnerID, 30,
+		[]string{"dumbbell"}, "", "a gentle strength session",
+		nil, false, "", nil, nil, "", nil, false, nil, time.UTC, nil)
+	if err == nil || training != nil {
+		t.Fatalf("GenerateTraining gate failure = %v, %v; want fail-closed error", training, err)
+	}
+}

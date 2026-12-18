@@ -81,6 +81,7 @@ Rules:
 		qw422016.N().S(`- Emit work exercises only: every exercise must have phase "work"`)
 	}
 	qw422016.N().S(`
+- In the summary and excluded reasons, never claim an exercise is unavailable or missing due to equipment when a matching exercise is in the pools; when a requested movement is left out for a signalled risk or a contraindicated pattern, name that reason instead
 - Keep rationale to 3-8 words per exercise
 - Keep excluded reasons to 3-6 words each, plain language — the user may read them
 `)

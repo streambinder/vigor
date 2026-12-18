@@ -797,6 +797,30 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		dagRequest.ElementCandidates = derivation.candidates
 	}
 
+	// the catalog view the deterministic gate and the adversarial
+	// judge read (cycle 023): every pool the DAG could pick from,
+	// plus the explicit-element catalog behind the soft pins.
+	judgeAvailable := make([]string, 0, len(workExercises))
+	for _, ex := range workExercises {
+		judgeAvailable = append(judgeAvailable, ex.Name)
+	}
+	judgeExercises := make(map[string]model.Exercise)
+	for _, pool := range [][]model.Exercise{workExercises, warmupExercises, cooldownExercises, elementCatalog, pinnedExercises} {
+		for _, ex := range pool {
+			judgeExercises[ex.ID] = ex
+		}
+	}
+	// a guided request carries no free text: the judge still needs
+	// the ask in words, so the tuning parameters render as the
+	// request the adherence criterion judges against.
+	judgeRequest := originalPrompt
+	if strings.TrimSpace(judgeRequest) == "" {
+		judgeRequest = fmt.Sprintf(
+			"Guided request: %d minutes, methodology %q, muscles %s, goals %s, type %q, flags %s.",
+			duration, methodology, strings.Join(muscles, ", "),
+			strings.Join(effectiveGoals, ", "), exerciseType, strings.Join(flags, ", "))
+	}
+
 	llmStart := time.Now()
 	var training *model.Training
 	var steps []model.ModelStep
@@ -806,6 +830,23 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 	// the failure the previous attempt ended with, fed back into the
 	// next attempt's prompts (empty on the first attempt)
 	var retryFeedback string
+	// the best judge-blocked attempt so far (cycle 023, Q-004): at
+	// the cap it is served with its residual violations recorded,
+	// instead of looping or failing a generation the judge only
+	// found wanting.
+	type judgedAttempt struct {
+		training      *model.Training
+		steps         []model.ModelStep
+		actualMuscles []string
+		findings      []pipeline.JudgeFinding
+		score         float64
+	}
+	var best *judgedAttempt
+	serveBest := func() {
+		training, steps, actualMuscles = best.training, best.steps, best.actualMuscles
+		appendResidualNotes(steps, llm.MarkResidual(best.findings,
+			"loop-back cap reached; best attempt served, pin and reservation wins stand"))
+	}
 
 	for attempt := 0; attempt <= maxGenerationRetries; attempt++ {
 		if ctx.Err() != nil {
@@ -842,6 +883,13 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 					Int("max_attempts", maxGenerationRetries+1).
 					Err(err).Msg("DAG generation failed, retrying")
 				continue
+			}
+			if best != nil {
+				// a judge-blocked but valid attempt beats a
+				// failed generation at the cap (Q-004)
+				log.Warn().Err(err).Msg("DAG failed at the cap; serving the best judged attempt with its residual recorded")
+				serveBest()
+				break
 			}
 			log.Error().
 				Interface("event", failureEvent).
@@ -887,35 +935,142 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			actualMuscles = append(actualMuscles, muscle)
 		}
 
-		if validationErr == nil {
+		if validationErr != nil {
+			ve := validationErr.(*model.ValidationError)
+			legacy := model.LegacyPrompt(steps)
+			failureEvent := event.TrainingGenerationFailureEvent{
+				Event:            event.Event{Time: time.Now()},
+				ReasoningModel:   legacy.Reasoning.Model,
+				StructuringModel: legacy.Structuring.Model,
+				Reason:           ve.Reason(),
+				Message:          ve.Error(),
+			}
+			persistFailedTrajectory(request, steps, ve.Reason()+": "+ve.Error())
+			retryFeedback = ve.Reason() + ": " + ve.Error()
+
+			if attempt < maxGenerationRetries {
+				log.Warn().
+					Interface("event", failureEvent).
+					Int("attempt", attempt+1).
+					Int("max_attempts", maxGenerationRetries+1).
+					Err(validationErr).Msg("generated training validation failed, retrying")
+				continue
+			}
+			if best != nil {
+				log.Warn().Err(validationErr).Msg("validation failed at the cap; serving the best judged attempt with its residual recorded")
+				serveBest()
+				break
+			}
+			log.Error().
+				Interface("event", failureEvent).
+				Err(validationErr).Msg("generated training validation failed after all retries")
+			return nil, ErrMalformedTraining
+		}
+
+		// adversarial final step (cycle 023): the deterministic
+		// gate first, then the cross-family judge, blocking from
+		// the first deploy (Q-008 as amended). Gate and judge
+		// steps ride the attempt trajectory (R8).
+		elements, conflicts, patterns, accommodations, summary := llm.JudgeContextFromSteps(steps)
+		judgeInput := llm.JudgeInput{
+			Request:                 judgeRequest,
+			GymPrompt:               gymPrompt,
+			Conditions:              llm.ConditionsText(profiles),
+			DurationMinutes:         duration,
+			Training:                training,
+			Exercises:               judgeExercises,
+			EquipmentIDs:            equipmentIDs,
+			Elements:                elements,
+			Conflicts:               conflicts,
+			ContraindicatedPatterns: patterns,
+			Accommodations:          accommodations,
+			ExplicitProgram:         explicitProgram,
+			SelectionSummary:        summary,
+			Available:               judgeAvailable,
+		}
+		gate := llm.DeterministicGate(judgeInput)
+		gateStep := gate.Step()
+		gateStep.Position = len(steps)
+		steps = append(steps, gateStep)
+		if !gate.Passed {
+			// gate failure routes to correction without the
+			// judge, as validation failure does (R2)
+			gateFailure := "deterministic_gate: " + strings.Join(gate.Violations, "; ")
+			persistFailedTrajectory(request, steps, gateFailure)
+			retryFeedback = gateFailure
+			if attempt < maxGenerationRetries {
+				log.Warn().Int("attempt", attempt+1).
+					Int("max_attempts", maxGenerationRetries+1).
+					Str("gate_failure", gateFailure).
+					Msg("deterministic gate failed, retrying")
+				continue
+			}
+			if best != nil {
+				serveBest()
+				break
+			}
+			log.Error().Str("gate_failure", gateFailure).
+				Msg("deterministic gate failed after all retries")
+			return nil, ErrMalformedTraining
+		}
+
+		judge, judgeErr := llm.JudgeTraining(ctx, judgeInput)
+		judge.Step.Position = len(steps)
+		steps = append(steps, judge.Step)
+		usage.Cost += judge.Cost
+		if judgeErr != nil {
+			// judge failure fails closed (Q-005): no unjudged
+			// serve, the same rule every Jev node follows. A
+			// previously judged attempt at the cap is judged,
+			// so serving it with its residual stands.
+			if ctx.Err() != nil {
+				persistFailedTrajectory(request, steps, ErrGenerationCancelled.Error())
+				return nil, ErrGenerationCancelled
+			}
+			persistFailedTrajectory(request, steps, judgeErr.Error())
+			retryFeedback = judgeErr.Error()
+			if attempt < maxGenerationRetries {
+				log.Warn().Int("attempt", attempt+1).
+					Int("max_attempts", maxGenerationRetries+1).
+					Err(judgeErr).Msg("adversarial judge failed, retrying")
+				continue
+			}
+			if best != nil {
+				serveBest()
+				break
+			}
+			log.Error().Err(judgeErr).Msg("adversarial judge failed after all retries; generation fails closed")
+			return nil, judgeErr
+		}
+		if len(judge.Findings) == 0 {
 			break
 		}
 
-		ve := validationErr.(*model.ValidationError)
-		legacy := model.LegacyPrompt(steps)
-		failureEvent := event.TrainingGenerationFailureEvent{
-			Event:            event.Event{Time: time.Now()},
-			ReasoningModel:   legacy.Reasoning.Model,
-			StructuringModel: legacy.Structuring.Model,
-			Reason:           ve.Reason(),
-			Message:          ve.Error(),
+		// blocked: structured findings loop back to the
+		// responsible steps (Q-003), cap 2 loop-backs (Q-004)
+		if score := llm.JudgeScore(judge.Findings); best == nil || score < best.score {
+			best = &judgedAttempt{
+				training:      training,
+				steps:         steps,
+				actualMuscles: append([]string{}, actualMuscles...),
+				findings:      judge.Findings,
+				score:         score,
+			}
 		}
-		persistFailedTrajectory(request, steps, ve.Reason()+": "+ve.Error())
-		retryFeedback = ve.Reason() + ": " + ve.Error()
-
+		persistFailedTrajectory(request, steps,
+			"adversarial_judge: "+llm.JudgeFeedback(judge.Findings, judgeInput))
+		retryFeedback = llm.JudgeFeedback(judge.Findings, judgeInput)
 		if attempt < maxGenerationRetries {
-			log.Warn().
-				Interface("event", failureEvent).
-				Int("attempt", attempt+1).
+			log.Warn().Int("attempt", attempt+1).
 				Int("max_attempts", maxGenerationRetries+1).
-				Err(validationErr).Msg("generated training validation failed, retrying")
+				Int("findings", len(judge.Findings)).
+				Msg("adversarial judge blocked the attempt, looping back")
 			continue
 		}
-
-		log.Error().
-			Interface("event", failureEvent).
-			Err(validationErr).Msg("generated training validation failed after all retries")
-		return nil, ErrMalformedTraining
+		log.Warn().Int("findings", len(best.findings)).
+			Msg("adversarial judge cap reached; serving the best attempt with its residual recorded")
+		serveBest()
+		break
 	}
 
 	// a cancellation that landed during the final attempt must not
@@ -1024,6 +1179,22 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 	}
 
 	return training, nil
+}
+
+// appendResidualNotes records the residual judge violations on
+// the served attempt's judge step (cycle 023, Q-004): the cap
+// serves the best attempt, and the criterion it still violates is
+// in its trajectory, never in silence.
+func appendResidualNotes(steps []model.ModelStep, findings []pipeline.JudgeFinding) {
+	for i := len(steps) - 1; i >= 0; i-- {
+		if steps[i].Step != string(pipeline.StepAdversarialJudge) {
+			continue
+		}
+		payload := steps[i].DM.Data()
+		payload.Notes = append(payload.Notes, llm.ResidualNotes(findings)...)
+		steps[i].DM = datatypes.NewJSONType(payload)
+		return
+	}
 }
 
 // persistFailedTrajectory keeps the record of a generation attempt that

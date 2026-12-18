@@ -77,7 +77,8 @@ func retryFeedbackNote(feedback string) string {
 	return "\n\n## Previous attempt rejected\n" +
 		"A previous generation attempt for this same request failed: " + feedback + "\n" +
 		"Do not repeat that failure. Use only exercise IDs from the provided pool, " +
-		"exactly as written. Give rep-based exercises reps and duration-based exercises a duration, never the other way round."
+		"exactly as written. Give rep-based exercises reps and duration-based exercises a duration, never the other way round. " +
+		"If the failure names the copy, make every copy claim match the program."
 }
 
 // GenTrainingDAG generates a training using a multi-node DAG instead of a single monolith.
@@ -678,7 +679,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	creativeResult, creativeStep, err := runCreativeNode(
 		ctx, language, strategyResult, copyTargeting, copyExercises, historyResult, constraintResult,
 		loadResult, healthResult, derivedSummary, calibrationCoverage, uncoveredMuscles,
-		cautionMovements, userConditionsText(req.Profiles), whyTrail,
+		cautionMovements, userConditionsText(req.Profiles), whyTrail, req.RetryFeedback,
 	)
 	nodes[pipeline.StepWriteCopy] = creativeStep
 	if err != nil {
@@ -3580,6 +3581,7 @@ func runCreativeNode(
 	cautionMovements []string,
 	conditions string,
 	whyTrail []pipeline.DecisionReason,
+	retryFeedback string,
 ) (pipeline.CreativeCopy, model.ModelStep, error) {
 	p := model.LLMPrompt{
 		System: prompt.NodeCreativeSystem(language),
@@ -3587,6 +3589,11 @@ func runCreativeNode(
 			strategy, targeting, exercises, history, constraints, loadResult, health, history.RecentNames, derivedSummary, calibrationCoverage, uncoveredMuscles, cautionMovements, conditions, whyTrail,
 		),
 	}
+
+	// the copy node reads the retry feedback too (cycle 023): a
+	// copy-truth finding names WRITE_COPY as the responsible step,
+	// and the fix must reach the node that writes the copy.
+	p.User += retryFeedbackNote(retryFeedback)
 
 	// title + description: deliberation buys nothing here and eats the token budget
 	step, err := getLLM(StageReasoning, "").query(p,

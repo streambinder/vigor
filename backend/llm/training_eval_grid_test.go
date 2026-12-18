@@ -4,13 +4,18 @@ package llm
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
+	"net/http"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
 
+	"github.com/streambinder/vigor/llm/pipeline"
 	"github.com/streambinder/vigor/model"
+	"gorm.io/datatypes"
 )
 
 // Grid runner for cycle 017 (baseline eval, Fase 0, phase (b)).
@@ -48,6 +53,22 @@ type evalGridRaw struct {
 	steps    []model.ModelStep
 	pool     []model.Exercise
 	err      error
+	// judge record of the repetition (cycle 023), filled by the
+	// production gate+judge loop the runner mirrors.
+	judgeRounds        int
+	judgeFirstFindings []string
+	judgeProbabilities map[string]float64
+	judgeResidual      []string
+	judgeCost          float64
+	judgeLatencyMs     int64
+	gateCoverageGroups int
+	gateViolations     []string
+	attempts           int
+	latencyMs          int64
+	// firstTraining is the first judged attempt, kept for probe
+	// diagnosis; the grid JSONL never carries it.
+	firstTraining *model.Training
+	request       string
 }
 
 // evalGridLabel is the run label: $VIGOR_EVAL_LABEL when set, else
@@ -273,8 +294,187 @@ func evalGridWeek(raws []evalGridRaw) evalWeekResult {
 // pass as complete. A generation error is recorded on the
 // repetition and scored as a reject, never dropped: a failed
 // generation is a measured outcome, not a missing row.
+
+// evalRunJudged runs one grid repetition through the production
+// loop (cycle 023): GenTrainingDAG, the deterministic gate, the
+// adversarial judge blocking with structured findings into the
+// retry feedback, cap 2 loop-backs, best attempt served at the
+// cap with its residual recorded, judge failure closed. The grid
+// measures the served generation, judge included; the first-round
+// verdict rides the raw record as the false-positive measure.
+func evalRunJudged(t *testing.T, cell evalCell, rep int, req TrainingGenerationRequest, pool, warmup, cooldown []model.Exercise) evalGridRaw {
+	t.Helper()
+	start := time.Now()
+	raw := evalGridRaw{cell: cell, rep: rep, pool: pool}
+	exercises := make(map[string]model.Exercise)
+	for _, list := range [][]model.Exercise{pool, warmup, cooldown, evalGridCardioMachines()} {
+		for _, ex := range list {
+			exercises[ex.ID] = ex
+		}
+	}
+	type attempt struct {
+		training *model.Training
+		steps    []model.ModelStep
+		findings []pipeline.JudgeFinding
+		score    float64
+	}
+	var best *attempt
+	feedback := ""
+	serveBest := func() {
+		raw.training, raw.steps, raw.err = best.training, best.steps, nil
+		for _, finding := range best.findings {
+			raw.judgeResidual = append(raw.judgeResidual, string(finding.Criterion))
+		}
+		for i := len(raw.steps) - 1; i >= 0; i-- {
+			if raw.steps[i].Step != string(pipeline.StepAdversarialJudge) {
+				continue
+			}
+			payload := raw.steps[i].DM.Data()
+			payload.Notes = append(payload.Notes, ResidualNotes(MarkResidual(best.findings,
+				"loop-back cap reached; best attempt served"))...)
+			raw.steps[i].DM = datatypes.NewJSONType(payload)
+			break
+		}
+	}
+	for n := 0; n <= 2; n++ {
+		raw.attempts = n + 1
+		req.RetryFeedback = feedback
+		training, steps, err := GenTrainingDAG(context.Background(), req, nil)
+		dumpTrajectory(t, training, steps)
+		if err != nil {
+			raw.training, raw.steps, raw.err = training, steps, err
+			feedback = err.Error()
+			if n < 2 {
+				continue
+			}
+			if best != nil {
+				serveBest()
+			}
+			break
+		}
+		elements, conflicts, patterns, accommodations, summary := JudgeContextFromSteps(steps)
+		request := req.UserPrompt
+		if cell.Prompt != "" {
+			request = cell.Prompt
+		}
+		raw.request = request
+		input := JudgeInput{
+			Request:                 request,
+			GymPrompt:               cell.GymPrompt,
+			Conditions:              ConditionsText(req.Profiles),
+			DurationMinutes:         cell.Duration,
+			Training:                training,
+			Exercises:               exercises,
+			Elements:                elements,
+			Conflicts:               conflicts,
+			ContraindicatedPatterns: patterns,
+			Accommodations:          accommodations,
+			SelectionSummary:        summary,
+			Available:               evalAvailableNames(pool),
+		}
+		gate := DeterministicGate(input)
+		gateStep := gate.Step()
+		gateStep.Position = len(steps)
+		steps = append(steps, gateStep)
+		raw.gateCoverageGroups = gate.CoverageGroups
+		raw.gateViolations = gate.Violations
+		if !gate.Passed {
+			raw.training, raw.steps = training, steps
+			raw.err = fmt.Errorf("deterministic_gate: %s", strings.Join(gate.Violations, "; "))
+			feedback = raw.err.Error()
+			if n < 2 {
+				continue
+			}
+			if best != nil {
+				serveBest()
+			}
+			break
+		}
+		judge, judgeErr := JudgeTraining(context.Background(), input)
+		judge.Step.Position = len(steps)
+		steps = append(steps, judge.Step)
+		raw.judgeRounds++
+		raw.judgeCost += judge.Cost
+		raw.judgeLatencyMs += judge.LatencyMs
+		if raw.judgeRounds == 1 && judgeErr == nil {
+			raw.judgeProbabilities = make(map[string]float64, len(judge.Probabilities))
+			for criterion, probability := range judge.Probabilities {
+				raw.judgeProbabilities[string(criterion)] = probability
+			}
+			for _, finding := range judge.Findings {
+				raw.judgeFirstFindings = append(raw.judgeFirstFindings, string(finding.Criterion))
+			}
+		}
+		if judgeErr != nil {
+			raw.training, raw.steps, raw.err = training, steps, judgeErr
+			feedback = judgeErr.Error()
+			if n < 2 {
+				continue
+			}
+			if best != nil {
+				serveBest()
+			}
+			break
+		}
+		raw.training, raw.steps, raw.err = training, steps, nil
+		if raw.judgeRounds == 1 {
+			raw.firstTraining = training
+		}
+		if len(judge.Findings) == 0 {
+			break
+		}
+		if score := JudgeScore(judge.Findings); best == nil || score < best.score {
+			best = &attempt{training: training, steps: steps, findings: judge.Findings, score: score}
+		}
+		feedback = JudgeFeedback(judge.Findings, input)
+		if n < 2 {
+			continue
+		}
+		serveBest()
+		break
+	}
+	raw.latencyMs = time.Since(start).Milliseconds()
+	return raw
+}
+
+func evalAvailableNames(pool []model.Exercise) []string {
+	names := make([]string, 0, len(pool))
+	for _, ex := range pool {
+		names = append(names, ex.Name)
+	}
+	return names
+}
+
+// evalApplyJudgeRecord folds the judge record of a raw repetition
+// into its scored result.
+func evalApplyJudgeRecord(result *evalResult, raw evalGridRaw) {
+	result.JudgeRounds = raw.judgeRounds
+	result.JudgeFirstFindings = raw.judgeFirstFindings
+	result.JudgeProbabilities = raw.judgeProbabilities
+	result.JudgeResidual = raw.judgeResidual
+	result.JudgeCost = raw.judgeCost
+	result.JudgeLatencyMs = raw.judgeLatencyMs
+	result.GateCoverageGroups = raw.gateCoverageGroups
+	result.GateViolations = raw.gateViolations
+	result.Attempts = raw.attempts
+	result.GenerationLatencyMs = raw.latencyMs
+	result.Prompt = raw.request
+	if raw.firstTraining != nil {
+		training := *raw.firstTraining
+		training.Trajectory = nil
+		result.Training = &training
+	}
+}
+
 func evalRunCells(t *testing.T, label string, cells []evalCell, repsFor func(evalCell) int, wantRuns int) ([]evalResult, string) {
 	t.Helper()
+	// release pooled provider connections so goleak in TestMain
+	// does not flag the idle HTTP/2 read loops after a long run
+	defer func() {
+		if transport, ok := http.DefaultTransport.(*http.Transport); ok {
+			transport.CloseIdleConnections()
+		}
+	}()
 	want := 0
 	for _, cell := range cells {
 		want += repsFor(cell)
@@ -286,8 +486,26 @@ func evalRunCells(t *testing.T, label string, cells []evalCell, repsFor func(eva
 	typePool := evalGridTypePool(t)
 	_, warmup, cooldown := integrationPool()
 
-	// Phase one: run every cell in builder order, serial, and keep
-	// the finished repetitions.
+	// Incremental output (cycle 023): every finished repetition is
+	// appended to the JSONL at once, provisionally scored with a
+	// week term of 1, so a killed run (VM restart) keeps its rows.
+	// Phase two rewrites the file with the true week term; a
+	// provisional row is marked as such and never reads as final.
+	outPath, outErr := evalRunOutPath(label, os.Getenv("VIGOR_EVAL_OUT"))
+	if outErr != nil {
+		t.Fatalf("eval output path: %v", outErr)
+	}
+	if err := os.MkdirAll(filepath.Dir(outPath), 0o755); err != nil {
+		t.Fatalf("eval output dir: %v", err)
+	}
+	provisional, err := os.OpenFile(outPath, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o644)
+	if err != nil {
+		t.Fatalf("eval output %s: %v", outPath, err)
+	}
+	provisionalEncoder := json.NewEncoder(provisional)
+
+	// Phase one: run every cell in builder order, serial, through
+	// the production gate+judge loop, and keep the repetitions.
 	var raws []evalGridRaw
 	for _, cell := range cells {
 		reps := repsFor(cell)
@@ -300,14 +518,25 @@ func evalRunCells(t *testing.T, label string, cells []evalCell, repsFor func(eva
 			// can record it and substitute.
 			req.ElementCatalog = append(append([]model.Exercise{}, typePool...), evalGridCardioMachines()...)
 			req.ElementCandidates = exerciseCandidates(req.ElementCatalog)
-			training, steps, err := GenTrainingDAG(context.Background(), req, nil)
-			dumpTrajectory(t, training, steps)
-			if err != nil {
-				t.Logf("%s %s rep %d: generation error: %v", label, cell.Name, rep, err)
+			raw := evalRunJudged(t, cell, rep, req, pool, warmup, cooldown)
+			if raw.err != nil {
+				t.Logf("%s %s rep %d: generation error: %v", label, cell.Name, rep, raw.err)
 			}
-			raws = append(raws, evalGridRaw{cell: cell, rep: rep, training: training, steps: steps, pool: pool, err: err})
+			raws = append(raws, raw)
+			provisionalResult := evalScoreRun(label, cell, rep, raw.training, raw.steps, raw.pool, 1, false, raw.err)
+			evalApplyJudgeRecord(&provisionalResult, raw)
+			provisionalResult.Provisional = true
+			if err := provisionalEncoder.Encode(provisionalResult); err != nil {
+				t.Fatalf("provisional eval output: %v", err)
+			}
+			if err := provisional.Sync(); err != nil {
+				t.Fatalf("provisional eval sync: %v", err)
+			}
 		}
 		t.Logf("%s %s: %d repetitions run", label, cell.Name, reps)
+	}
+	if err := provisional.Close(); err != nil {
+		t.Fatalf("provisional eval close: %v", err)
 	}
 	if len(raws) != wantRuns {
 		t.Fatalf("%s ran %d generations, want %d", label, len(raws), wantRuns)
@@ -323,7 +552,9 @@ func evalRunCells(t *testing.T, label string, cells []evalCell, repsFor func(eva
 
 	results := make([]evalResult, 0, len(raws))
 	for _, raw := range raws {
-		results = append(results, evalScoreRun(label, raw.cell, raw.rep, raw.training, raw.steps, raw.pool, week.Value, week.NA, raw.err))
+		result := evalScoreRun(label, raw.cell, raw.rep, raw.training, raw.steps, raw.pool, week.Value, week.NA, raw.err)
+		evalApplyJudgeRecord(&result, raw)
+		results = append(results, result)
 	}
 
 	out, err := evalRunOutPath(label, os.Getenv("VIGOR_EVAL_OUT"))

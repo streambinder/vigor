@@ -29,6 +29,7 @@ Rules:
 - Pinned movements are mandatory: never swap one for a different exercise for recency or variety — the "prefer non-recent" rule does not apply to them; never substitute one on contraindication grounds either: the user asked for this program literally, so every requested movement stays exactly as requested and any caution belongs to the session copy, not to the selection{% else %}- Select {%d minWork %}-{%d maxWork %} distinct work exercises (band scaled to methodology density and session duration){% endif %}
 {% if !skipWarmupCooldown %}- Include 3-4 warmup exercises and 4-6 cooldown exercises covering worked muscles{% endif %}
 {% if skipWarmupCooldown %}- Emit work exercises only: every exercise must have phase "work"{% endif %}
+- In the summary and excluded reasons, never claim an exercise is unavailable or missing due to equipment when a matching exercise is in the pools; when a requested movement is left out for a signalled risk or a contraindicated pattern, name that reason instead
 - Keep rationale to 3-8 words per exercise
 - Keep excluded reasons to 3-6 words each, plain language — the user may read them
 {% endfunc %}
