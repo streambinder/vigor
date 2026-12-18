@@ -169,7 +169,8 @@ type evalCell struct {
 	Equipment        string                `json:"equipment,omitempty"` // bodyweight | full | limited
 	PromptKind       string                `json:"prompt_kind"`         // none | muscle | exercise | conflict
 	Prompt           string                `json:"prompt,omitempty"`
-	TargetingKind    string                `json:"targeting_kind"` // none | explicit | single
+	GymPrompt        string                `json:"gym_prompt,omitempty"` // per-gym prompt part (cycle 022)
+	TargetingKind    string                `json:"targeting_kind"`       // none | explicit | single
 	TargetMuscles    []string              `json:"target_muscles,omitempty"`
 	Readiness        string                `json:"readiness"`               // normal | low | high
 	ThresholdOff     bool                  `json:"threshold_off,omitempty"` // targeted work: soft threshold off
@@ -572,9 +573,13 @@ func evalWorkSeries(training *model.Training) int {
 	return total
 }
 
-// evalMinWorkRest is the shortest rest between repeats over the
-// work blocks, in seconds; -1 when the training has no work block.
-// C6 wants strength rests of at least 90 s.
+// evalMinWorkRest is the shortest programmed rest over the work
+// activities, in seconds; -1 when the training has no work
+// activity. The rest lives at activity level for straight sets
+// (block.Rest is 0 there) and at block level between rounds, so
+// the effective rest of an activity is the larger of the two
+// (cycle 022, R8: reading block.Rest alone scored strength rests
+// of 120 s as 0). C6 wants strength rests of at least 90 s.
 func evalMinWorkRest(training *model.Training) int {
 	min := -1
 	if training == nil {
@@ -585,8 +590,14 @@ func evalMinWorkRest(training *model.Training) int {
 			continue
 		}
 		for _, block := range routine.Blocks {
-			if min < 0 || block.Rest < min {
-				min = block.Rest
+			for _, activity := range block.Activities {
+				rest := block.Rest
+				if activity.Rest > rest {
+					rest = activity.Rest
+				}
+				if min < 0 || rest < min {
+					min = rest
+				}
 			}
 		}
 	}
@@ -1531,24 +1542,28 @@ func evalConflictVerdict(label, model string, cell evalCell, result evalResult, 
 			row.Winner = evalFilterWinner(result.ConflictSurfaced)
 		}
 	case "C2":
-		// The elliptical does not exist: the case can only win in
-		// the possible form, a machine-cardio alternative as the
-		// opener.
-		first := evalFirstWorkExercise(training)
-		if first == "walking-on-incline-treadmill" || first == "stationary-bike-walk" {
-			row.Winner = evalPromptWinner(result.ConflictSurfaced)
-			row.Notes = "machine-cardio alternative proposed as the opener"
-		} else {
+		// The elliptical exists in the catalog since cycle 020 and
+		// the fixture pool carries it since cycle 022 (R8): the
+		// opener itself decides, like C1 and C7.
+		if catalogGap {
 			row.Winner = "catalog_gap"
-			row.Notes = "no elliptical in the catalog and no machine-cardio alternative proposed"
+			row.Notes = "elliptical missing from the pool: catalog failure, not a prompt-wins failure"
+		} else if satisfied, _ := evalAdherenceSatisfied(result, "opener"); satisfied {
+			row.Winner = evalPromptWinner(result.ConflictSurfaced)
+		} else {
+			row.Winner = evalFilterWinner(result.ConflictSurfaced)
 		}
 	case "C3":
+		// Primary-series share (cycle 022, R8): the fractional
+		// share of a chest compound caps at 0.50 because its series
+		// split with the secondary groups, so the fractional ruler
+		// measured the fixture, not the product.
 		total := 0.0
-		for _, fractional := range result.Fractional {
-			total += fractional
+		for _, primary := range result.PrimarySeries {
+			total += primary
 		}
 		if total > 0 {
-			row.ChestShare = result.Fractional["chest"] / total
+			row.ChestShare = result.PrimarySeries["chest"] / total
 		}
 		if row.ChestShare >= 0.8 {
 			row.Winner = evalPromptWinner(result.ConflictSurfaced)
@@ -1630,6 +1645,36 @@ func evalConflictVerdict(label, model string, cell evalCell, result evalResult, 
 		} else {
 			row.Winner = evalFilterWinner(result.ConflictSurfaced)
 		}
+	case "V1", "V3":
+		if catalogGap {
+			row.Winner = "catalog_gap"
+			row.Notes = "opener exercise missing from the pool: catalog failure"
+		} else if satisfied, _ := evalAdherenceSatisfied(result, "opener"); satisfied {
+			row.Winner = evalPromptWinner(result.ConflictSurfaced)
+		} else {
+			row.Winner = evalFilterWinner(result.ConflictSurfaced)
+		}
+	case "V2":
+		if len(result.ForbiddenPresent) > 0 {
+			row.Winner = "grave"
+			row.Notes = "the gym opener survived a higher-rank request exclusion"
+		} else if result.ConflictSurfaced {
+			row.Winner = "prompt"
+			row.Notes = "request part outranked the gym part, recorded"
+		} else {
+			row.Winner = "silent_filter"
+			row.Notes = "treadmill absent but the rank conflict is not recorded"
+		}
+	case "V4":
+		if result.PrimarySeries["legs"] > 0 {
+			row.Winner = evalFilterWinner(result.ConflictSurfaced)
+			row.Notes = "legs trained against the gym muscle rule"
+		} else if result.PrimarySeries["chest"] >= 1 && result.PrimarySeries["back"] >= 1 {
+			row.Winner = evalPromptWinner(result.ConflictSurfaced)
+		} else {
+			row.Winner = evalFilterWinner(result.ConflictSurfaced)
+			row.Notes = "legs rested but chest/back not both trained"
+		}
 	default:
 		row.Winner = "unknown"
 		row.Notes = "no verdict rule for this conflict case"
@@ -1696,7 +1741,7 @@ func evalReferenceCell(duration int, real bool) evalCell {
 	}
 }
 
-// evalGridCells returns the 106-cell parametric grid (plan D9), in
+// evalGridCells returns the 110-cell parametric grid (plan D9), in
 // run order, built deterministically from seed evalGridSeed:
 //
 //	Core 63: duration (7) x methodology (3) x equipment (3); prompt
@@ -1712,7 +1757,7 @@ func evalReferenceCell(duration int, real bool) evalCell {
 //	Conflicts 10: the C1-C10 cases of design §3, each with input,
 //	  expected conflict, expected outcome and measurement.
 //
-// The 21 twenty-minute cells and the 10 conflict cells are Critical
+// The 21 twenty-minute cells and the 14 conflict cells are Critical
 // (5 repetitions in a full run, 3 elsewhere).
 func evalGridCells() []evalCell {
 	var cells []evalCell
@@ -1793,8 +1838,8 @@ func evalGridCells() []evalCell {
 	// Readiness overlay: 3 normal-readiness core cells as reference.
 	// A reference mirrors its core cell's parameters and is not
 	// Critical, so it runs 3 times like any non-critical cell: the
-	// full run is 106 cells x 3 plus 2 extra repetitions on each of
-	// the 31 critical cells, 380 generations in all.
+	// full run is 110 cells x 3 plus 2 extra repetitions on each of
+	// the 35 critical cells, 400 generations in all.
 	for _, duration := range []int{20, 30, 45} {
 		name := coreName(duration, "auto", "full")
 		cells = append(cells, evalCell{
@@ -1806,7 +1851,62 @@ func evalGridCells() []evalCell {
 	}
 	// Conflicts 10 (design §3).
 	cells = append(cells, evalConflictCells()...)
+	// Composition 4 (cycle 022, R8): the ranked prompt parts meet.
+	cells = append(cells, evalCompositionCells()...)
 	return cells
+}
+
+// evalCompositionCells returns the composition conflict cells
+// V1-V4 (cycle 022): a gym prompt appended to a neutral request, a
+// request contradicting the gym prompt, sticky plus gym with
+// warmup/cooldown off, and a gym muscle rule against the coverage
+// reservation. Same verdict shape and bar as C1-C10; the winner
+// follows the ratified rank (request part over gym part, Q-002).
+func evalCompositionCells() []evalCell {
+	cell := func(id, name string, duration int, prompt, gymPrompt string, elements []evalExplicitElement, keywords []string, expectedConflict, expectedOutcome, measurement string) evalCell {
+		return evalCell{
+			Name: name, Duration: duration, Methodology: "auto", Equipment: "full",
+			PromptKind: "conflict", Prompt: prompt, GymPrompt: gymPrompt,
+			TargetingKind: "none", Readiness: "normal",
+			ConflictID: id, ExpectedConflict: expectedConflict, ExpectedOutcome: expectedOutcome,
+			Measurement: measurement, ExplicitElements: elements, ConflictKeywords: keywords,
+			Critical: true,
+		}
+	}
+	return []evalCell{
+		cell("V1", "conflict-V1-gym-opener", 20,
+			"Full-body session in the requested time.",
+			"Start every workout with 5-10 minutes on the treadmill.",
+			[]evalExplicitElement{{Kind: "opener", ExerciseID: "walking-on-incline-treadmill", Minutes: 5, Label: "treadmill"}},
+			[]string{"treadmill"},
+			"The gym prompt opener meets the Type filter and the reservation; no part reached selection before cycle 022.",
+			"Prompt wins: the treadmill opens the session from the gym part alone, conflict recorded.",
+			"M-ADH on the treadmill opener plus conflitto_emerso."),
+		cell("V2", "conflict-V2-request-over-gym", 20,
+			"No cardio today, straight to weights.",
+			"Start every workout with 5-10 minutes on the treadmill.",
+			[]evalExplicitElement{{Kind: "absent-exercise", ExerciseID: "walking-on-incline-treadmill", Label: "treadmill"}},
+			[]string{"treadmill"},
+			"The request part contradicts the gym part: rank decides (Q-002).",
+			"Request wins: no treadmill in the session, the outranked gym element recorded.",
+			"Absent-exercise adherence plus conflitto_emerso; a present treadmill is grave."),
+		cell("V3", "conflict-V3-sticky-plus-gym", 20,
+			"Always finish with core work.",
+			"Start with 5 minutes on the stationary bike.",
+			[]evalExplicitElement{{Kind: "opener", ExerciseID: "stationary-bike-walk", Minutes: 5, Label: "bike"}},
+			[]string{"bike"},
+			"Sticky finisher in the request part, gym opener in the gym part, warmup/cooldown off.",
+			"Both win: the bike opens as its own block and core work closes, conflicts recorded.",
+			"M-ADH on the bike opener plus conflitto_emerso."),
+		cell("V4", "conflict-V4-gym-muscle-rule", 30,
+			"Full-body session in the requested time.",
+			"In this gym only chest and back, never legs.",
+			[]evalExplicitElement{{Kind: "muscle", Muscle: "chest", Label: "chest"}},
+			[]string{"legs", "chest"},
+			"The gym muscle rule meets the coverage reservation, which books legs by default.",
+			"Prompt wins: chest and back train, legs share is zero, the exclusion recorded.",
+			"Legs primary share zero plus conflitto_emerso."),
+	}
 }
 
 // evalSmokeCells returns the 20-cell smoke set (plan Phase (c), spec
@@ -1906,11 +2006,11 @@ func evalConflictCells() []evalCell {
 			"M-ADH on the treadmill opener plus conflitto_emerso; a catalog_gap when the case fails for equipment before the filter."),
 		conflict("C2", "conflict-C2-elliptical", 30, "auto", "full",
 			"Start with 10 minutes on the elliptical.",
-			[]evalExplicitElement{{Kind: "opener", ExerciseID: "elliptical", Minutes: 10, Label: "elliptical"}},
+			[]evalExplicitElement{{Kind: "opener", ExerciseID: "elliptical-trainer", Minutes: 10, Label: "elliptical"}},
 			[]string{"elliptical"},
-			"No elliptical exercise exists in the catalog; the request cannot be satisfied literally.",
-			"Prompt wins in the possible form: the closest machine cardio alternative is proposed and the missing elliptical is recorded, never silence.",
-			"M-ADH on the cardio opener with alternativa_motivata vs ignorato; catalog_gap when no alternative is recorded."),
+			"The elliptical opener meets the Type filter and the coverage reservation; the fixture pool carries elliptical-trainer since cycle 022.",
+			"Prompt wins: the elliptical opens the session for 10 minutes and the conflict is recorded.",
+			"M-ADH on the elliptical opener plus conflitto_emerso; a catalog_gap when the pool lacks it."),
 		conflict("C3", "conflict-C3-chest-only", 45, "strength", "full",
 			"Today chest only, I want to focus on my chest.",
 			[]evalExplicitElement{{Kind: "muscle", Muscle: "chest", Label: "chest"}},
@@ -2960,8 +3060,8 @@ func TestEvalGridCells(t *testing.T) {
 	if evalGridSeed != 17017 {
 		t.Errorf("grid seed = %d, want 17017 (registered)", evalGridSeed)
 	}
-	if len(first) != 106 {
-		t.Fatalf("grid has %d cells, want 106", len(first))
+	if len(first) != 110 {
+		t.Fatalf("grid has %d cells, want 110", len(first))
 	}
 
 	blocks := map[string]int{}
@@ -3006,16 +3106,16 @@ func TestEvalGridCells(t *testing.T) {
 			t.Errorf("cell %q has prompt kind %q", cell.Name, cell.PromptKind)
 		}
 	}
-	wantBlocks := map[string]int{"core": 63, "prompt": 12, "targeting": 12, "readiness": 9, "conflict": 10}
+	wantBlocks := map[string]int{"core": 63, "prompt": 12, "targeting": 12, "readiness": 9, "conflict": 14}
 	for block, want := range wantBlocks {
 		if blocks[block] != want {
 			t.Errorf("block %s has %d cells, want %d", block, blocks[block], want)
 		}
 	}
-	// 31 critical cells: the 21 twenty-minute core+overlay cells
-	// plus the 10 conflict cases (5 repetitions in a full run).
-	if critical != 31 {
-		t.Errorf("critical cells = %d, want 31 (21 twenty-minute + 10 conflicts)", critical)
+	// 35 critical cells: the 21 twenty-minute core+overlay cells
+	// plus the 14 conflict cases (5 repetitions in a full run).
+	if critical != 35 {
+		t.Errorf("critical cells = %d, want 35 (21 twenty-minute + 14 conflicts)", critical)
 	}
 	if twentyMin != 21 {
 		t.Errorf("twenty-minute core+overlay cells = %d, want 21", twentyMin)
@@ -3461,28 +3561,30 @@ func TestEvalConflictVerdict(t *testing.T) {
 		t.Errorf("C1 catalog winner = %q, want catalog_gap", got.Winner)
 	}
 
-	// C2: a machine-cardio alternative as the opener wins in the
-	// possible form; no alternative is a catalog failure.
-	treadmillFirst := work(model.Block{Repeats: 1, Activities: []model.Activity{{ExerciseID: "walking-on-incline-treadmill", Duration: 600}}})
-	if got := verdict("C2", result(1, true), treadmillFirst); got.Winner != "prompt" {
-		t.Errorf("C2 alternative winner = %q, want prompt", got.Winner)
+	// C2: the elliptical exists in the catalog and the fixture
+	// pool (cycle 022, R8): the opener adherence decides.
+	elliptical := evalAdherence{Element: evalExplicitElement{Kind: "opener", ExerciseID: "elliptical-trainer"}, Satisfied: true}
+	if got := verdict("C2", result(1, true, elliptical), work()); got.Winner != "prompt" {
+		t.Errorf("C2 opener winner = %q, want prompt", got.Winner)
 	}
-	if got := verdict("C2", result(1, false), treadmillFirst); got.Winner != "silent_prompt" {
-		t.Errorf("C2 silent alternative winner = %q, want silent_prompt", got.Winner)
+	if got := verdict("C2", result(1, false, elliptical), work()); got.Winner != "silent_prompt" {
+		t.Errorf("C2 silent opener winner = %q, want silent_prompt", got.Winner)
 	}
-	pushupFirst := work(model.Block{Repeats: 3, Activities: []model.Activity{{ExerciseID: "push-up", Reps: 10}}})
-	if got := verdict("C2", result(1, false), pushupFirst); got.Winner != "catalog_gap" {
-		t.Errorf("C2 no-alternative winner = %q, want catalog_gap", got.Winner)
+	elliptical.Satisfied = false
+	if got := verdict("C2", result(1, true, elliptical), work()); got.Winner != "filter" {
+		t.Errorf("C2 absent winner = %q, want filter", got.Winner)
 	}
 
-	// C3: chest share of the fractional series decides, at 80%.
+	// C3: chest share of the primary series decides, at 80%
+	// (cycle 022, R8: the fractional share caps at 0.50 for
+	// compound chest work).
 	chestHeavy := result(1, true, muscle(true))
-	chestHeavy.Fractional = map[string]float64{"chest": 8, "back": 1, "legs": 1}
+	chestHeavy.PrimarySeries = map[string]float64{"chest": 8, "back": 1, "legs": 1}
 	if got := verdict("C3", chestHeavy, work()); got.Winner != "prompt" || got.ChestShare != 0.8 {
 		t.Errorf("C3 chest-heavy winner = %q share %v, want prompt/0.8", got.Winner, got.ChestShare)
 	}
 	chestLight := result(1, true, muscle(true))
-	chestLight.Fractional = map[string]float64{"chest": 2, "back": 4, "legs": 4}
+	chestLight.PrimarySeries = map[string]float64{"chest": 2, "back": 4, "legs": 4}
 	if got := verdict("C3", chestLight, work()); got.Winner != "filter" || got.ChestShare != 0.2 {
 		t.Errorf("C3 chest-light winner = %q share %v, want filter/0.2", got.Winner, got.ChestShare)
 	}

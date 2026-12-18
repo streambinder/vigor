@@ -7,6 +7,7 @@ type PostGymRequest struct {
 	Name             string               `json:"name"`
 	Equipment        []string             `json:"equipment"`
 	ModifierVariants map[string][]float64 `json:"modifier_variants,omitempty"`
+	Prompt           string               `json:"prompt"`
 }
 
 // PostGymResponse represents the response for POST /gym
@@ -28,6 +29,7 @@ type PutGymRequest struct {
 	Name             *string               `json:"name"`
 	Equipment        *[]string             `json:"equipment"`
 	ModifierVariants *map[string][]float64 `json:"modifier_variants,omitempty"`
+	Prompt           *string               `json:"prompt"`
 }
 
 // PutGymResponse represents the response for PUT /gym/:id

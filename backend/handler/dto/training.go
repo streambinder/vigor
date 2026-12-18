@@ -25,6 +25,10 @@ type PostTrainingRequest struct {
 	// ballistic, ...). Every requested flag must be present on the
 	// work exercises. An unknown value is a 400.
 	Flags []string `json:"flags"`
+	// DisableGymPrompt opts this generation out of the selected
+	// gym's stored prompt (cycle 022, Q-004). Default false: the
+	// gym prompt applies.
+	DisableGymPrompt bool `json:"disableGymPrompt"`
 }
 
 // PostTrainingResponse represents the response for POST /training

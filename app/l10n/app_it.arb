@@ -758,5 +758,8 @@
   "failedToRefineTraining": "Impossibile raffinare l'allenamento",
   "stack": "Stack",
   "parentTraining": "Allenamento padre",
-  "childTraining": "Allenamento figlio"
+  "childTraining": "Allenamento figlio",
+  "gymPrompt": "Prompt Palestra",
+  "gymPromptHint": "Indicazioni fisse per questa palestra, es. inizia con 5 minuti sul tapis roulant",
+  "useGymPrompt": "Usa prompt palestra"
 }

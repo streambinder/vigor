@@ -25,10 +25,13 @@ func postGym(c *fiber.Ctx) error {
 		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "cannot parse JSON"})
 	}
 
-	gym, err := service.CreateGym(c.Locals("userID").(uuid.UUID), req.Name, req.Equipment, req.ModifierVariants)
+	gym, err := service.CreateGym(c.Locals("userID").(uuid.UUID), req.Name, req.Equipment, req.ModifierVariants, req.Prompt)
 	if err != nil {
 		if errors.Is(err, service.ErrGymAlreadyExists) {
 			return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "gym already exists"})
+		}
+		if errors.Is(err, service.ErrGymPromptTooLong) {
+			return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "gym prompt exceeds maximum length"})
 		}
 		return c.Status(http.StatusInternalServerError).JSON(fiber.Map{"error": "failed to create gym"})
 	}
@@ -75,6 +78,7 @@ func putGym(c *fiber.Ctx) error {
 		Name:             req.Name,
 		Equipment:        req.Equipment,
 		ModifierVariants: req.ModifierVariants,
+		Prompt:           req.Prompt,
 	})
 	if err != nil {
 		if errors.Is(err, service.ErrGymNotFound) {
@@ -82,6 +86,9 @@ func putGym(c *fiber.Ctx) error {
 		}
 		if errors.Is(err, service.ErrGymAlreadyExists) {
 			return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "gym name already exists"})
+		}
+		if errors.Is(err, service.ErrGymPromptTooLong) {
+			return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "gym prompt exceeds maximum length"})
 		}
 		return c.Status(http.StatusInternalServerError).JSON(fiber.Map{"error": "failed to update gym"})
 	}

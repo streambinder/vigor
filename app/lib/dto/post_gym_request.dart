@@ -13,11 +13,14 @@ class PostGymRequest {
   final List<String> equipment;
   @JsonKey(name: 'modifier_variants')
   final Map<String, dynamic>? modifierVariants;
+  @JsonKey(name: 'prompt', defaultValue: '')
+  final String prompt;
 
   PostGymRequest({
     required this.name,
     required this.equipment,
     this.modifierVariants,
+    required this.prompt,
   });
 
   factory PostGymRequest.fromJson(Map<String, dynamic> json) => _$PostGymRequestFromJson(json);

@@ -2255,4 +2255,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get childTraining => 'Child training';
+
+  @override
+  String get gymPrompt => 'Gym Prompt';
+
+  @override
+  String get gymPromptHint =>
+      'Standing guidance for this gym, e.g. start with 5 minutes on the treadmill';
+
+  @override
+  String get useGymPrompt => 'Use gym prompt';
 }

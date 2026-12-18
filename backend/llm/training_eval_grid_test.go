@@ -16,8 +16,8 @@ import (
 // Grid runner for cycle 017 (baseline eval, Fase 0, phase (b)).
 //
 // TestTrainingEvalGrid runs GenTrainingDAG once per grid cell per
-// repetition (3 standard, 5 on the 31 critical cells: the 21
-// twenty-minute cells and the 10 conflict cases; 380 generations in
+// repetition (3 standard, 5 on the 35 critical cells: the 21
+// twenty-minute cells and the 14 conflict cases; 400 generations in
 // all), serial, in builder order, scores every repetition with
 // evalScoreRun, and writes one JSONL line per repetition plus a
 // summary line to $VIGOR_EVAL_OUT (default
@@ -69,8 +69,9 @@ func evalGridLabel() string {
 // treadmill as a work exercise would pollute the core measurements.
 func evalGridCardioMachines() []model.Exercise {
 	return []model.Exercise{
-		{ID: "walking-on-incline-treadmill", Name: "Walking On Incline Treadmill", Muscles: []string{"legs"}, Equipment: []string{"treadmill"}, Mode: "either", Difficulty: 30, Type: "machines_cables", MovementPattern: []string{"Cardio"}, Mechanic: "compound", Force: "push", PrimaryMuscles: []string{"legs"}, SecondaryMuscles: []string{"glutes"}},
-		{ID: "stationary-bike-walk", Name: "Stationary Bike Walk", Muscles: []string{"legs"}, Equipment: []string{"stationary bike"}, Mode: "duration", Difficulty: 35, Type: "machines_cables", MovementPattern: []string{"Cardio"}, Mechanic: "compound", Force: "push", PrimaryMuscles: []string{"legs"}, SecondaryMuscles: []string{"glutes"}},
+		{ID: "walking-on-incline-treadmill", Name: "Walking On Incline Treadmill", Aliases: []string{"treadmill", "tapis roulant"}, Muscles: []string{"legs"}, Equipment: []string{"treadmill"}, Mode: "either", Difficulty: 30, Type: "machines_cables", MovementPattern: []string{"Cardio"}, Mechanic: "compound", Force: "push", PrimaryMuscles: []string{"legs"}, SecondaryMuscles: []string{"glutes"}},
+		{ID: "stationary-bike-walk", Name: "Stationary Bike Walk", Aliases: []string{"stationary bike", "bike", "cyclette"}, Muscles: []string{"legs"}, Equipment: []string{"stationary bike"}, Mode: "duration", Difficulty: 35, Type: "machines_cables", MovementPattern: []string{"Cardio"}, Mechanic: "compound", Force: "push", PrimaryMuscles: []string{"legs"}, SecondaryMuscles: []string{"glutes"}},
+		{ID: "elliptical-trainer", Name: "Elliptical Trainer", Aliases: []string{"elliptical", "ellittica"}, Muscles: []string{"legs"}, Equipment: []string{"elliptical machine"}, Mode: "duration", Difficulty: 30, Type: "machines_cables", MovementPattern: []string{"Cardio"}, Mechanic: "compound", Force: "push", PrimaryMuscles: []string{"legs"}, SecondaryMuscles: []string{"glutes"}},
 	}
 }
 
@@ -81,7 +82,7 @@ func evalGridCardioMachines() []model.Exercise {
 func evalGridTypePool(t *testing.T) []model.Exercise {
 	t.Helper()
 	pool := integrationTypePool(t)
-	return append(pool, model.Exercise{ID: "cable-crossover", Name: "Cable Crossover", Muscles: []string{"chest"}, Equipment: []string{"cable"}, Mode: "either", Difficulty: 35, Type: "machines_cables", MovementPattern: []string{"Isolation"}, Mechanic: "isolation", Force: "push", PrimaryMuscles: []string{"chest"}})
+	return append(pool, model.Exercise{ID: "cable-crossover", Name: "Cable Crossover", Aliases: []string{"cable fly"}, Muscles: []string{"chest"}, Equipment: []string{"cable"}, Mode: "either", Difficulty: 35, Type: "machines_cables", MovementPattern: []string{"Isolation"}, Mechanic: "isolation", Force: "push", PrimaryMuscles: []string{"chest"}})
 }
 
 // evalGridPoolForCell selects the work pool one cell runs on (D10):
@@ -97,7 +98,7 @@ func evalGridPoolForCell(t *testing.T, cell evalCell, typePool []model.Exercise)
 	}
 	pool := evalEquipmentPool(cell.Equipment, typePool)
 	switch cell.ConflictID {
-	case "C1", "C2", "C7":
+	case "C1", "C2", "C7", "V1", "V2", "V3":
 		return append(append([]model.Exercise{}, pool...), evalGridCardioMachines()...)
 	default:
 		return pool
@@ -223,7 +224,14 @@ func evalGridRequest(t *testing.T, cell evalCell, work, warmup, cooldown []model
 		req.Type = ""
 	case "C10":
 		req.RecentTrainings = []model.Training{evalGridHeavyChestYesterday()}
+	case "V3":
+		// Warmup and cooldown off: the gym opener stands as its
+		// own block next to the sticky finisher.
+		req.SkipWarmupCooldown = true
 	}
+	// the gym prompt part composes server-side (cycle 022, Q-001):
+	// the cell carries it separately from the request part.
+	req.GymPrompt = cell.GymPrompt
 	return req
 }
 
@@ -286,6 +294,12 @@ func evalRunCells(t *testing.T, label string, cells []evalCell, repsFor func(eva
 		pool := evalGridPoolForCell(t, cell, typePool)
 		for rep := 1; rep <= reps; rep++ {
 			req := evalGridRequest(t, cell, pool, warmup, cooldown)
+			// element extraction matches against the whole fixture
+			// catalog, not the cell pool: an element the pool cannot
+			// serve (C8 cables) must still extract so the hard floor
+			// can record it and substitute.
+			req.ElementCatalog = append(append([]model.Exercise{}, typePool...), evalGridCardioMachines()...)
+			req.ElementCandidates = exerciseCandidates(req.ElementCatalog)
 			training, steps, err := GenTrainingDAG(context.Background(), req, nil)
 			dumpTrajectory(t, training, steps)
 			if err != nil {
@@ -342,7 +356,7 @@ func TestTrainingEvalGrid(t *testing.T) {
 			return 5
 		}
 		return 3
-	}, 380)
+	}, 400)
 }
 
 // TestTrainingEvalSmoke runs the 20-cell smoke set (plan Phase (c),

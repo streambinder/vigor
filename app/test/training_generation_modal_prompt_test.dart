@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vigor/generated/app_localizations.dart';
 import 'package:vigor/models/api_response.dart';
 import 'package:vigor/models/available_exercise_type.dart';
+import 'package:vigor/models/gym.dart';
 import 'package:vigor/models/profile.dart';
 import 'package:vigor/models/progress.dart';
 import 'package:vigor/models/training.dart';
@@ -56,6 +57,7 @@ class _FakeProgressService extends ProgressService {
 
 class _FakeTrainingService extends TrainingService {
   String? capturedPrompt;
+  bool? capturedDisableGymPrompt;
 
   @override
   Future<ApiResponse<Training>> generateTraining({
@@ -65,6 +67,7 @@ class _FakeTrainingService extends TrainingService {
     List<String>? equipment,
     List<String>? partners,
     bool? skipWarmupCooldown,
+    bool disableGymPrompt = false,
     String? methodology,
     List<String>? goals,
     List<String>? muscles,
@@ -75,6 +78,7 @@ class _FakeTrainingService extends TrainingService {
     Duration? pollTimeoutOverride,
   }) async {
     capturedPrompt = prompt;
+    capturedDisableGymPrompt = disableGymPrompt;
     return ApiResponse.error('no backend', 500);
   }
 }
@@ -163,6 +167,7 @@ void main() {
     WidgetTester tester, {
     required String storedPrompt,
     bool calibrating = false,
+    List<Gym> gyms = const [],
   }) async {
     locator.isCalibratingNotifier.value = calibrating;
     await tester.pumpWidget(
@@ -174,16 +179,16 @@ void main() {
           ChangeNotifierProvider<ServiceLocator>.value(value: locator),
           Provider<PreferencesService>.value(value: prefs),
         ],
-        child: const MaterialApp(
-          locale: Locale('en'),
-          localizationsDelegates: [
+        child: MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: const [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
-          home: Scaffold(body: TrainingGenerationModal(gyms: [])),
+          home: Scaffold(body: TrainingGenerationModal(gyms: gyms)),
         ),
       ),
     );
@@ -282,6 +287,43 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(trainingService.capturedPrompt, isNull);
+  });
+
+  testWidgets('gym prompt toggle defaults on and opts out per generation', (
+    tester,
+  ) async {
+    await prefs.setDefaultGymId('gym-1');
+    await pumpModal(
+      tester,
+      storedPrompt: '',
+      gyms: [
+        Gym(
+          id: 'gym-1',
+          name: 'Home',
+          equipment: const ['dumbbell'],
+          prompt: 'start with 5 minutes on the treadmill',
+        ),
+      ],
+    );
+    await expandAdvanced(tester);
+
+    expect(find.text(l10n.useGymPrompt), findsOneWidget);
+    expect(find.text('start with 5 minutes on the treadmill'), findsOneWidget);
+
+    await tester.tap(find.text(l10n.generate));
+    await tester.pump(const Duration(seconds: 10));
+    await tester.pumpAndSettle();
+    expect(trainingService.capturedDisableGymPrompt, isFalse);
+
+    final gymToggle = find.byType(AdaptiveSwitch).first;
+    await tester.ensureVisible(gymToggle);
+    await tester.tap(gymToggle);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text(l10n.generate));
+    await tester.pump(const Duration(seconds: 10));
+    await tester.pumpAndSettle();
+    expect(trainingService.capturedDisableGymPrompt, isTrue);
   });
 
   testWidgets('no stored prompt leaves the field empty and hides the toggle', (

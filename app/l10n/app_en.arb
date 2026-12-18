@@ -1051,5 +1051,8 @@
   "failedToRefineTraining": "Failed to refine training",
   "stack": "Stack",
   "parentTraining": "Parent training",
-  "childTraining": "Child training"
+  "childTraining": "Child training",
+  "gymPrompt": "Gym Prompt",
+  "gymPromptHint": "Standing guidance for this gym, e.g. start with 5 minutes on the treadmill",
+  "useGymPrompt": "Use gym prompt"
 }

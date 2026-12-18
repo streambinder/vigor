@@ -2,6 +2,7 @@ package service
 
 import (
 	"errors"
+	"unicode/utf8"
 
 	"github.com/google/uuid"
 	"github.com/streambinder/vigor/database"
@@ -12,7 +13,22 @@ import (
 var (
 	ErrGymAlreadyExists = errors.New("gym already exists")
 	ErrGymNotFound      = errors.New("gym not found")
+	ErrGymPromptTooLong = errors.New("gym prompt exceeds maximum length")
 )
+
+// MaxGymPromptLength caps the stored per-gym prompt in runes
+// (cycle 022, Q-003), like the sticky profile prompt. With the
+// request part capped at 1000, the composed total stays at or
+// below 1500 by construction; nothing truncates silently.
+const MaxGymPromptLength = 500
+
+// validateGymPrompt rejects a gym prompt over the cap on save.
+func validateGymPrompt(prompt string) error {
+	if utf8.RuneCountInString(prompt) > MaxGymPromptLength {
+		return ErrGymPromptTooLong
+	}
+	return nil
+}
 
 // PartnerEquipment is dynamically added for trainings with 2+ participants and should not be user-registered
 const PartnerEquipment = "partner"
@@ -29,7 +45,10 @@ func stripPartnerEquipment(equipment []string) []string {
 }
 
 // CreateGym creates a new gym for a user.
-func CreateGym(userID uuid.UUID, name string, equipment []string, modifierVariants map[string][]float64) (model.Gym, error) {
+func CreateGym(userID uuid.UUID, name string, equipment []string, modifierVariants map[string][]float64, prompt string) (model.Gym, error) {
+	if err := validateGymPrompt(prompt); err != nil {
+		return model.Gym{}, err
+	}
 	if err := database.DB.First(&model.Gym{}, "user_id = ? AND name = ?", userID, name).Error; err == nil {
 		return model.Gym{}, ErrGymAlreadyExists
 	}
@@ -37,6 +56,7 @@ func CreateGym(userID uuid.UUID, name string, equipment []string, modifierVarian
 	gym := model.Gym{
 		Name:      name,
 		Equipment: stripPartnerEquipment(equipment),
+		Prompt:    prompt,
 		UserID:    userID,
 	}
 	if modifierVariants != nil {
@@ -69,6 +89,7 @@ type UpdateGymParams struct {
 	Name             *string
 	Equipment        *[]string
 	ModifierVariants *map[string][]float64
+	Prompt           *string
 }
 
 // UpdateGym updates a gym's details.
@@ -92,6 +113,12 @@ func UpdateGym(userID, gymID uuid.UUID, params UpdateGymParams) (model.Gym, erro
 	}
 	if params.ModifierVariants != nil {
 		gym.ModifierVariants = datatypes.NewJSONType(*params.ModifierVariants)
+	}
+	if params.Prompt != nil {
+		if err := validateGymPrompt(*params.Prompt); err != nil {
+			return model.Gym{}, err
+		}
+		gym.Prompt = *params.Prompt
 	}
 
 	if err := database.DB.Save(&gym).Error; err != nil {
