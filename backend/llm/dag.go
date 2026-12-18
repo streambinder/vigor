@@ -22,6 +22,7 @@ import (
 	"github.com/streambinder/vigor/llm/prompt"
 	"github.com/streambinder/vigor/model"
 	"github.com/streambinder/vigor/util"
+	"gorm.io/datatypes"
 )
 
 // DAGProgressFunc is called after each node completes.
@@ -219,6 +220,13 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		strategyStep, targetingStep model.ModelStep
 	)
 
+	// the priced-slot budget (cycle 021, R1): the duration becomes
+	// slots before any exercise is chosen, and the strategy node
+	// picks the methodology against the slots, not free minutes.
+	// The pace follows the preselected methodology when there is
+	// one; the selection budget is recomputed on the chosen one.
+	strategyBudget := pricedSlotBudget(req.Duration, methodologyPreselected)
+
 	wg.Add(2)
 
 	go func() {
@@ -228,7 +236,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 			methodologyCoverage(req.WorkExercises, req.Methodologies),
 			healthResult, historyResult,
 			req.UserPrompt, req.Duration, req.SkipWarmupCooldown,
-			explicitProgram,
+			explicitProgram, strategyBudget,
 		)
 		progress(pipeline.StepPickStrategy)
 	}()
@@ -271,6 +279,30 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		return nil, orderedSteps(nodes), fmt.Errorf("strategy picked unknown methodology: %s", strategyResult.Methodology)
 	}
 
+	// the selection budget on the chosen methodology's pace, and the
+	// coverage reservation booked against it (cycle 021, R2/R9):
+	// Jev primaries, user muscles, calibration gaps, coverage to the
+	// soft threshold, pattern slots. Explicit programs transcribe
+	// their source and book nothing.
+	selectionBudget := pricedSlotBudget(req.Duration, resolvedMethodology.ID)
+	slotCount := selectionBudget.count()
+	if slotCount == 0 {
+		_, slotCount = exerciseCountBand(resolvedMethodology, req.Duration)
+	}
+	targeted := len(req.Muscles) > 0 && len(req.Muscles) < len(sevenGroups)
+	var reservationPlan []pipeline.ReservationRecord
+	if !explicitProgram {
+		reservationPlan = planReservation(reservationInput{
+			targeting:       targetingResult,
+			userMuscles:     req.Muscles,
+			calibrationGaps: req.CalibrationGaps,
+			durationMinutes: req.Duration,
+			targeted:        targeted,
+			slotCount:       slotCount,
+			weeklySeries:    weeklyFractionalSeries(req.RecentTrainings, req.WorkExercises, time.Now()),
+		})
+	}
+
 	// an explicit program is the user's own literal request: contraindicated
 	// patterns never filter or reshape it. The selection, the deterministic
 	// filter and pin enforcement all run without them, and the patterns
@@ -289,6 +321,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		req.FavoriteExercises, req.RecentExerciseIDs, req.Facts,
 		resolvedMethodology, req.SkipWarmupCooldown, req.Duration,
 		explicitProgram, req.Type, req.Flags, derivedSummary, req.RetryFeedback,
+		reservationPlan, slotCount,
 	)
 	nodes[pipeline.StepSelectExercises] = exerciseStep
 	if err != nil {
@@ -301,9 +334,28 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// drop any such selection across all phases before pin enforcement.
 	// Explicit programs run without patterns (see above): only the
 	// history avoid-list still drops selections there.
+	selectionBeforeFilter := exerciseResult
 	exerciseResult = filterContraindicatedExercises(exerciseResult,
 		effectivePatterns, historyResult.AvoidExercises,
 		req.WorkExercises, req.WarmupExercises, req.CooldownExercises)
+
+	// deterministic compensation (cycle 021, R3): the filter can only
+	// remove; what it removed is repaired here — a same-pattern
+	// substitute when the muscle may train, a reallocation to the
+	// surviving groups when it must rest — instead of the session
+	// collapsing onto whatever survived (M4).
+	var injectedCompensation map[string]string
+	if !explicitProgram {
+		var compensations []pipeline.CompensationRecord
+		exerciseResult, compensations, injectedCompensation = compensateConstraints(
+			exerciseResult,
+			removedWorkExercises(selectionBeforeFilter, exerciseResult, req.WorkExercises),
+			targetingResult, req.WorkExercises,
+			req.RecentExerciseIDs, historyResult.AvoidExercises,
+			effectivePatterns, slotCount,
+		)
+		exerciseResult.Compensations = compensations
+	}
 
 	if explicitProgram {
 		// the selection node may still swap a pinned movement for a pool
@@ -336,7 +388,8 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// the work-exercise count for this duration, so an injection that
 	// would push past it is skipped instead of inflating the work block
 	// the load then multiplies by repeats.
-	_, maxExercises := exerciseCountBand(resolvedMethodology, req.Duration)
+	// the slot budget caps the injection: a reserved slot is never
+	// blocked by it, an unreserved one is.
 	exerciseResult, injectedTargeted := ensureTargetedMuscleCoverage(
 		exerciseResult,
 		targetingResult,
@@ -346,8 +399,31 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		explicitProgram,
 		effectivePatterns,
 		historyResult.AvoidExercises,
-		maxExercises,
+		slotCount,
 	)
+
+	// loud failure (cycle 021, R6): a selection with no usable work
+	// exercise fails here instead of flowing into the load node and
+	// returning an empty session in silence.
+	workSelected := 0
+	for _, s := range exerciseResult.Exercises {
+		if s.Phase == "work" {
+			workSelected++
+		}
+	}
+	if workSelected == 0 {
+		return nil, orderedSteps(nodes), fmt.Errorf("exercises node: %w", ErrDegenerateGeneration)
+	}
+
+	// the persisted selection step shows the selection the session
+	// actually trains from: reservation, compensation and cleanup
+	// records included.
+	if out, err := json.Marshal(exerciseResult); err == nil {
+		payload := exerciseStep.LLM.Data()
+		payload.Output = string(out)
+		exerciseStep.LLM = datatypes.NewJSONType(payload)
+		nodes[pipeline.StepSelectExercises] = exerciseStep
+	}
 
 	// build exercise metadata maps for the load node (mode tags, weighted flags)
 	exerciseModes := make(map[string]string)
@@ -389,6 +465,18 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	}
 	progress(pipeline.StepProgramLoad)
 
+	// deterministic cleanup + loud failure on the raw load output
+	// (cycle 021, R6): invented, duplicated and unusable activities
+	// go first. Zero usable work fails the generation here, before
+	// the coverage enforcement below: enforcement recovers a dropped
+	// booked exercise, it never resurrects an empty program.
+	var rawUsableWork int
+	loadResult, _, rawUsableWork = cleanupLoad(loadResult,
+		req.WorkExercises, req.WarmupExercises, req.CooldownExercises)
+	if rawUsableWork == 0 {
+		return nil, orderedSteps(nodes), fmt.Errorf("program load node: %w", ErrDegenerateGeneration)
+	}
+
 	if explicitProgram {
 		// the load node occasionally rotates exercises between rounds of an
 		// explicit program; pin every work block to the selection's own order.
@@ -405,6 +493,20 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// exercise that trains a requested primary muscle.
 	loadResult = enforceMuscleCoverage(loadResult, injectedTargeted, workByID, exerciseModes)
 
+	// and for the reservation fills and compensation substitutes
+	// (cycle 021, R2/R3): a booked slot the load drops is re-added,
+	// so the coverage the reservation promised survives programming.
+	injectedBooked := make(map[string]string)
+	for _, record := range exerciseResult.Reservations {
+		if record.Filled && record.Muscle != "" && record.ExerciseID != "" {
+			injectedBooked[record.Muscle] = record.ExerciseID
+		}
+	}
+	for muscle, exerciseID := range injectedCompensation {
+		injectedBooked[muscle] = exerciseID
+	}
+	loadResult = enforceMuscleCoverage(loadResult, injectedBooked, workByID, exerciseModes)
+
 	// last safety net: the load node output is what gets persisted, so
 	// re-check its activities against the same patterns and avoid-list
 	// that guarded the selection, before the copy node sees the program.
@@ -413,6 +515,35 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	loadResult = filterContraindicatedActivities(loadResult,
 		effectivePatterns, historyResult.AvoidExercises,
 		req.WorkExercises, req.WarmupExercises, req.CooldownExercises)
+
+	// single-exercise deload (cycle 021, R5): a stalled exercise is
+	// lightened alone; the rest of the session keeps progressing.
+	deloaded := make(map[string]bool)
+	for _, progression := range historyResult.Progressions {
+		if progression.Action == "deload" {
+			deloaded[progression.ExerciseID] = true
+		}
+	}
+	var deloadNotes []string
+	loadResult, deloadNotes = applyDeload(loadResult, deloaded)
+	for _, note := range deloadNotes {
+		log.Debug().Str("note", note).Msg("deload applied")
+	}
+
+	// deterministic cleanup + loud failure (cycle 021, R6): invented,
+	// duplicated and unusable activities go; zero usable work
+	// exercises fails the generation instead of returning a degraded
+	// session in silence.
+	var cleanupNotes []string
+	var usableWork int
+	loadResult, cleanupNotes, usableWork = cleanupLoad(loadResult,
+		req.WorkExercises, req.WarmupExercises, req.CooldownExercises)
+	for _, note := range cleanupNotes {
+		log.Debug().Str("note", note).Msg("load cleanup")
+	}
+	if usableWork == 0 {
+		return nil, orderedSteps(nodes), fmt.Errorf("program load node: %w", ErrDegenerateGeneration)
+	}
 
 	// copy-facing targeting: a muscle with forced calibration coverage is
 	// trained by construction, so it must not reach the copy node as a
@@ -1512,6 +1643,9 @@ type exerciseSignal struct {
 	lastWeight float64
 	lastReps   int
 	performed  bool
+	// sessions is the per-session top load, most recent first: the
+	// deload trigger (cycle 021, R5) reads the last two.
+	sessions []performedLoad
 }
 
 // applyActuals folds recorded actuals into copies of the recent
@@ -1590,6 +1724,7 @@ func collectExerciseSignals(
 		return sig
 	}
 	for _, training := range recentTrainings {
+		sessionTop := make(map[string]performedLoad)
 		if fb, ok := recentFeedback[training.ID]; ok {
 			var activityFeedback map[string]string
 			if err := json.Unmarshal(fb.ActivityFeedback, &activityFeedback); err == nil {
@@ -1611,8 +1746,21 @@ func collectExerciseSignals(
 						sig.lastReps = activity.Reps
 						sig.performed = true
 					}
+					// per-session top load for the deload trigger:
+					// one entry per training, the heaviest set.
+					if activity.WeightKg > 0 || activity.Reps > 0 {
+						load := performedLoad{weight: activity.WeightKg, reps: activity.Reps}
+						if top, ok := sessionTop[activity.ExerciseID]; !ok ||
+							estimated1RM(load) > estimated1RM(top) {
+							sessionTop[activity.ExerciseID] = load
+						}
+					}
 				}
 			}
+		}
+		for exerciseID, load := range sessionTop {
+			sig := get(exerciseID)
+			sig.sessions = append(sig.sessions, load)
 		}
 	}
 	return signals
@@ -1703,6 +1851,21 @@ func runHistoryNode(
 		case sig.counts["too_hard"] >= 2:
 			// consistently too hard: the exercise leaves the pool.
 			result.AvoidExercises = append(result.AvoidExercises, exerciseID)
+		case sig.latest != "too_easy" && deloadSignal(sig.sessions):
+			// stalled (cycle 021, R5): no progression in the last
+			// two sessions. The deload is deterministic arithmetic,
+			// not a judgment call: -50% sets, -10% load, this
+			// exercise alone.
+			progression := pipeline.ProgressionSignal{
+				ExerciseID: exerciseID,
+				Action:     "deload",
+				Signal:     "stalled",
+			}
+			if sig.performed {
+				progression.FromWeight = pipeline.FlexFloat64(sig.lastWeight)
+				progression.ToWeight = pipeline.FlexFloat64(math.Round(sig.lastWeight*0.9*2) / 2)
+			}
+			result.Progressions = append(result.Progressions, progression)
 		case sig.latest == "too_easy" || sig.latest == "too_hard" || sig.latest == "quality_bad":
 			candidates = append(candidates, candidate{
 				exerciseID: exerciseID,
@@ -2122,6 +2285,7 @@ func runStrategyNode(
 	duration int,
 	skipWarmupCooldown bool,
 	explicitProgram bool,
+	budget slotBudget,
 ) (pipeline.Strategy, model.ModelStep, error) {
 	p := model.LLMPrompt{
 		System: prompt.NodeStrategySystem(methodology, methodologies, coverage, explicitProgram),
@@ -2131,6 +2295,11 @@ func runStrategyNode(
 			historyFacts(history),
 			userPrompt, duration, skipWarmupCooldown,
 		),
+	}
+	if !explicitProgram {
+		if text := budget.describe(duration); text != "" {
+			p.User += "\n" + text + "\n"
+		}
 	}
 
 	// picks a methodology against goals, coverage counts and recovery — real trade-off
@@ -2150,6 +2319,13 @@ func runStrategyNode(
 	// if methodology was preselected, enforce it regardless of LLM output
 	if methodology != nil {
 		result.Methodology = methodology.ID
+	}
+	// record the priced-slot budget the methodology was chosen
+	// against (cycle 021, R1) in the result and the step.
+	result.Slots = budget.Slots
+	result.SlotMargin = budget.Margin
+	if out, err := json.Marshal(result); err == nil {
+		step.Output = string(out)
 	}
 	return result, model.NewLLMStep(step), nil
 }
@@ -2280,7 +2456,42 @@ func runMuscleTargetingNode(
 	}
 	result.AvoidMuscles = resting
 
-	result.PrimaryMuscles = resolvePrimaryMuscles(userMuscles, result.PrimaryMuscles, coverage)
+	// explicit targeting fallback (cycle 021, R4): when Jev returns
+	// no primary, a deterministic rule fixes the emphasis and the
+	// rule is recorded in the step. This covers Jev answering
+	// without primaries; a Jev failure still fails the generation.
+	if len(result.PrimaryMuscles) == 0 {
+		primaries, rule := targetingFallback(userMuscles, scores)
+		result.PrimaryMuscles = primaries
+		result.Fallback = rule
+		if rule != "" {
+			recordStepNote(&step, "targeting fallback: "+rule+
+				" (primaries: "+strings.Join(primaries, ", ")+")")
+			log.Debug().Str("rule", rule).Strs("primaries", primaries).
+				Msg("targeting fallback applied")
+		}
+		// a fallback primary is emphasized, not maintained or rested.
+		primarySet := make(map[string]bool, len(primaries))
+		for _, muscle := range primaries {
+			primarySet[muscle] = true
+		}
+		secondary := result.SecondaryMuscles[:0]
+		for _, muscle := range result.SecondaryMuscles {
+			if !primarySet[muscle] {
+				secondary = append(secondary, muscle)
+			}
+		}
+		result.SecondaryMuscles = secondary
+		resting := result.AvoidMuscles[:0]
+		for _, muscle := range result.AvoidMuscles {
+			if !primarySet[muscle] {
+				resting = append(resting, muscle)
+			}
+		}
+		result.AvoidMuscles = resting
+	} else {
+		result.PrimaryMuscles = resolvePrimaryMuscles(userMuscles, result.PrimaryMuscles, coverage)
+	}
 	byScore(result.PrimaryMuscles)
 	byScore(result.SecondaryMuscles)
 	byScore(result.AvoidMuscles)
@@ -2370,8 +2581,9 @@ func targetingSummary(result pipeline.MuscleTargeting) string {
 }
 
 // resolvePrimaryMuscles settles the session's primary emphasis. user-selected muscles are an
-// explicit request, like a preselected methodology: they win over the LLM output. when the
-// model returns nothing usable, fall back to the best-covered muscle.
+// explicit request, like a preselected methodology: they win over the LLM output. When the
+// model returns nothing usable, the targeting fallback (cycle 021, R4) decides instead:
+// this helper returns nil and the caller records the rule applied.
 func resolvePrimaryMuscles(userMuscles, llmMuscles []string, coverage map[string]int) []string {
 	if len(userMuscles) > 0 {
 		return userMuscles
@@ -2379,25 +2591,7 @@ func resolvePrimaryMuscles(userMuscles, llmMuscles []string, coverage map[string
 	if len(llmMuscles) > 0 {
 		return llmMuscles
 	}
-	return fallbackMuscles(coverage, 1)
-}
-
-// fallbackMuscles returns the n best-covered muscle names, ordered by exercise count.
-func fallbackMuscles(coverage map[string]int, n int) []string {
-	muscles := make([]string, 0, len(coverage))
-	for m := range coverage {
-		muscles = append(muscles, m)
-	}
-	sort.Slice(muscles, func(i, j int) bool {
-		if coverage[muscles[i]] != coverage[muscles[j]] {
-			return coverage[muscles[i]] > coverage[muscles[j]]
-		}
-		return muscles[i] < muscles[j]
-	})
-	if n > len(muscles) {
-		n = len(muscles)
-	}
-	return muscles[:n]
+	return nil
 }
 
 // typeVocabularyOrder is the canonical Type vocabulary order from
@@ -2619,8 +2813,15 @@ func loadRepeatGuide(methodologyID string, durationMinutes, workExercises int, e
 	const (
 		warmupCooldownAllowanceSecs = 420 // median warmup+cooldown, 25 quantified runs
 		secsPerActivityPerRound     = 60  // median one-round cost per work activity
-		maxRounds                   = 3
 	)
+	// a targeted session with few exercises spends its slot budget
+	// in rounds, not in more exercises (cycle 021, R1): the round
+	// cap rises so a 45-minute single-muscle session can fill its
+	// duration instead of undershooting it.
+	maxRounds := 3
+	if workExercises <= 3 {
+		maxRounds = 6
+	}
 	workBudget := durationMinutes*60 - warmupCooldownAllowanceSecs
 	estimate := float64(workBudget)/float64(workExercises*secsPerActivityPerRound) + 0.4
 	rounds := int(estimate)
@@ -2652,8 +2853,17 @@ func runExercisesNode(
 	flags []string,
 	derivedSummary string,
 	retryFeedback string,
+	reservationPlan []pipeline.ReservationRecord,
+	slotCount int,
 ) (pipeline.ExerciseSelection, model.ModelStep, error) {
+	// the priced-slot budget is the selection count (cycle 021,
+	// R1): the density band is only the sanity floor inside the
+	// budget, not a second budget. Without a budget (no duration)
+	// the band still governs.
 	minExercises, maxExercises := exerciseCountBand(methodology, duration)
+	if slotCount > 0 && !explicitProgram {
+		minExercises, maxExercises = slotCount, slotCount
+	}
 	p := model.LLMPrompt{
 		System: prompt.NodeExercisesSystem(skipWarmupCooldown, minExercises, maxExercises, explicitProgram, derivedSummary, exerciseType, flags),
 		User: prompt.NodeExercisesUser(
@@ -2664,6 +2874,19 @@ func runExercisesNode(
 			favoriteExercises, recentExerciseIDs, facts,
 			skipWarmupCooldown,
 		),
+	}
+	if len(reservationPlan) > 0 {
+		var booked []string
+		for _, slot := range reservationPlan {
+			if slot.Muscle != "" {
+				booked = append(booked, slot.Muscle+" ("+slot.Reason+")")
+			}
+		}
+		if len(booked) > 0 {
+			p.User += "\nReserved coverage slots, in priority order: " +
+				strings.Join(booked, ", ") +
+				". Cover each reserved muscle with a primary work exercise.\n"
+		}
 	}
 	p.User += retryFeedbackNote(retryFeedback)
 
@@ -2695,6 +2918,26 @@ func runExercisesNode(
 		result.Exercises = workOnly
 	}
 
+	// deterministic cleanup (cycle 021, R6): invented and duplicated
+	// selections go before anything builds on them, recorded in the
+	// selection itself.
+	var cleanupNotes []string
+	result, cleanupNotes = cleanupSelection(result, workExercises, warmupExercises, cooldownExercises)
+	result.Cleanup = cleanupNotes
+
+	// coverage reservation (cycle 021, R2/R9): the booked slots are
+	// filled deterministically — appended while the slot budget has
+	// room, swapped in at the cap, reported unfilled when neither
+	// works. The guarantee runs here, before the step is built, so
+	// the persisted step shows the selection actually produced.
+	if !explicitProgram && len(reservationPlan) > 0 {
+		var records []pipeline.ReservationRecord
+		result, records, _ = applyReservation(result, reservationPlan,
+			workExercises, recentExerciseIDs, history.AvoidExercises,
+			constraints.ContraindicatedPatterns, slotCount)
+		result.Reservations = records
+	}
+
 	// deterministic primary guarantee: a Jev primary with no primary
 	// exercise in the selection must not leave this node — the
 	// trajectories assert on this step's output (M1), and no
@@ -2704,16 +2947,16 @@ func runExercisesNode(
 	// injected exercises marked as deterministic in their rationale.
 	// The post-node targeted injection sees the muscle covered and
 	// stays out, so nothing is injected twice.
-	result, injected := ensureJevPrimaryCoverage(result, targeting.Scores,
+	result, _ = ensureJevPrimaryCoverage(result, targeting.Scores,
 		workExercises, recentExerciseIDs, explicitProgram,
 		constraints.ContraindicatedPatterns, history.AvoidExercises,
 		maxExercises)
-	if len(injected) > 0 {
-		if out, err := json.Marshal(result); err == nil {
-			step.Output = string(out)
-		} else {
-			log.Warn().Err(err).Msg("exercises node: cannot re-marshal compensated selection into step output")
-		}
+	// the step output is the deterministic final selection, records
+	// included, not the model's raw answer.
+	if out, err := json.Marshal(result); err == nil {
+		step.Output = string(out)
+	} else {
+		log.Warn().Err(err).Msg("exercises node: cannot re-marshal compensated selection into step output")
 	}
 	return result, model.NewLLMStep(step), nil
 }

@@ -116,31 +116,13 @@ func TestResolvePrimaryMuscles(t *testing.T) {
 		}
 	})
 
-	t.Run("falls back to best-covered muscle", func(t *testing.T) {
-		got := resolvePrimaryMuscles(nil, nil, coverage)
-		if len(got) != 1 || got[0] != "chest" {
-			t.Errorf("resolvePrimaryMuscles() = %v, want [chest]", got)
+	t.Run("empty model output defers to the targeting fallback", func(t *testing.T) {
+		// cycle 021, R4: the best-covered fallback is gone; the
+		// caller applies targetingFallback and records the rule.
+		if got := resolvePrimaryMuscles(nil, nil, coverage); got != nil {
+			t.Errorf("resolvePrimaryMuscles() = %v, want nil", got)
 		}
 	})
-}
-
-func TestFallbackMuscles(t *testing.T) {
-	coverage := map[string]int{"legs": 4, "chest": 8, "back": 6, "arms": 6}
-
-	got := fallbackMuscles(coverage, 3)
-	want := []string{"chest", "arms", "back"} // ties on count break alphabetically
-	if len(got) != len(want) {
-		t.Fatalf("fallbackMuscles() = %v, want %v", got, want)
-	}
-	for i := range want {
-		if got[i] != want[i] {
-			t.Fatalf("fallbackMuscles() = %v, want %v", got, want)
-		}
-	}
-
-	if got := fallbackMuscles(coverage, 10); len(got) != len(coverage) {
-		t.Errorf("fallbackMuscles() over-clamped = %v, want all %d muscles", got, len(coverage))
-	}
 }
 
 // TestProgressionsForSelected is the regression guard for the description hallucinating

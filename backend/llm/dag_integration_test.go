@@ -231,7 +231,7 @@ func integrationTypePool(t *testing.T) []model.Exercise {
 		}
 		work[i].MovementPattern = pattern
 	}
-	return append(work,
+	pool := append(work,
 		// machines and cables
 		model.Exercise{ID: "alternate-lateral-pulldown", Name: "Alternate Lateral Pulldown", Muscles: []string{"back", "arms"}, Equipment: []string{"cable"}, Mode: "reps", Difficulty: 45, Type: "machines_cables", MovementPattern: []string{"Pull"}},
 		model.Exercise{ID: "assisted-dip-machine", Name: "Assisted Dip Machine", Muscles: []string{"chest", "arms"}, Equipment: []string{"leverage machine"}, Mode: "reps", Difficulty: 35, Type: "machines_cables", MovementPattern: []string{"Push"}},
@@ -257,7 +257,110 @@ func integrationTypePool(t *testing.T) []model.Exercise {
 		model.Exercise{ID: "broad-jump", Name: "Broad Jump", Muscles: []string{"legs", "glutes"}, Mode: "reps", Difficulty: 55, Type: "bodyweight", Flags: []string{"plyometric"}, MovementPattern: []string{"Plyometric"}},
 		model.Exercise{ID: "bodyweight-drop-jump-squat", Name: "Bodyweight Drop Jump Squat", Muscles: []string{"legs", "glutes"}, Mode: "reps", Difficulty: 45, Type: "bodyweight", Flags: []string{"plyometric"}, MovementPattern: []string{"Plyometric"}},
 		model.Exercise{ID: "a-skip", Name: "A-Skip", Muscles: []string{"legs", "core"}, Mode: "either", Difficulty: 45, Type: "bodyweight", Flags: []string{"plyometric"}, MovementPattern: []string{"Plyometric"}},
+		// cycle 021 fixture enrichment (R7): one primary exercise per
+		// muscle group per Type, so the M1 guarantee is measurable on
+		// the grid instead of failing on a thin synthetic pool. The
+		// special Type keeps its real-catalog gap (no back or chest
+		// primary exists there): the reservation records it.
+		model.Exercise{ID: "pike-push-up", Name: "Pike Push Up", Muscles: []string{"shoulders"}, Mode: "reps", Difficulty: 50, Type: "bodyweight", MovementPattern: []string{"Push"}},
+		model.Exercise{ID: "donkey-kick", Name: "Donkey Kick", Muscles: []string{"glutes"}, Mode: "reps", Difficulty: 20, Type: "bodyweight", MovementPattern: []string{"Isolation"}},
+		model.Exercise{ID: "barbell-hip-thrust", Name: "Barbell Hip Thrust", Muscles: []string{"glutes"}, Equipment: []string{"barbell", "bench"}, Mode: "reps", Difficulty: 55, Type: "free_weights", MovementPattern: []string{"Hinge", "Isolation"}},
+		model.Exercise{ID: "dumbbell-biceps-curl", Name: "Dumbbell Biceps Curl", Muscles: []string{"arms"}, Equipment: []string{"dumbbell"}, Mode: "reps", Difficulty: 35, Type: "free_weights", MovementPattern: []string{"Isolation"}},
+		model.Exercise{ID: "barbell-press-sit-up", Name: "Barbell Press Sit-Up", Muscles: []string{"core"}, Equipment: []string{"barbell"}, Mode: "reps", Difficulty: 45, Type: "free_weights", MovementPattern: []string{"Core"}},
+		model.Exercise{ID: "cable-lateral-raise", Name: "Cable Lateral Raise", Muscles: []string{"shoulders"}, Equipment: []string{"cable"}, Mode: "reps", Difficulty: 45, Type: "machines_cables", MovementPattern: []string{"Isolation"}},
+		model.Exercise{ID: "cable-curl", Name: "Cable Curl", Muscles: []string{"arms"}, Equipment: []string{"cable"}, Mode: "reps", Difficulty: 45, Type: "machines_cables", MovementPattern: []string{"Isolation"}},
+		model.Exercise{ID: "cable-kickback", Name: "Cable Kickback", Muscles: []string{"glutes"}, Equipment: []string{"cable"}, Mode: "either", Difficulty: 45, Type: "machines_cables", MovementPattern: []string{"Isolation"}},
+		model.Exercise{ID: "band-squat", Name: "Band Squat", Muscles: []string{"legs", "glutes"}, Equipment: []string{"band"}, Mode: "reps", Difficulty: 45, Type: "bands", MovementPattern: []string{"Squat"}},
+		model.Exercise{ID: "band-bicycle-crunch", Name: "Band Bicycle Crunch", Muscles: []string{"core"}, Equipment: []string{"band"}, Mode: "reps", Difficulty: 45, Type: "bands", MovementPattern: []string{"Core", "Rotation"}},
 	)
+	applyCatalogFields(t, pool)
+	return pool
+}
+
+// applyCatalogFields stamps the cycle 020 catalog fields
+// (primary/secondary muscles, mechanic, force) onto the synthetic
+// pool, with the real catalog values, and aligns Muscles to
+// primary-first order. The grid scorer and the deterministic
+// guarantees then read the same primary notion the real catalog
+// carries (R7).
+func applyCatalogFields(t *testing.T, pool []model.Exercise) {
+	t.Helper()
+	type fields struct {
+		primary, secondary []string
+		mechanic, force    string
+	}
+	catalog := map[string]fields{
+		"pull-up":                         {primary: []string{"back"}, secondary: []string{"arms"}, mechanic: "compound", force: "pull"},
+		"inverted-row":                    {primary: []string{"back"}, secondary: []string{}, mechanic: "compound", force: "pull"},
+		"push-up":                         {primary: []string{"chest"}, secondary: []string{"shoulders", "arms"}, mechanic: "compound", force: "push"},
+		"chest-dip":                       {primary: []string{"chest"}, secondary: []string{"arms", "shoulders"}, mechanic: "compound", force: "push"},
+		"bench-dip-on-floor":              {primary: []string{"arms"}, secondary: []string{"chest", "shoulders"}, mechanic: "compound", force: "push"},
+		"34-sit-up":                       {primary: []string{"core"}, secondary: []string{}, mechanic: "compound", force: "pull"},
+		"bicycle-crunch":                  {primary: []string{"core"}, secondary: []string{}, mechanic: "isolation", force: "pull"},
+		"air-squat":                       {primary: []string{"glutes", "legs"}, secondary: []string{}, mechanic: "compound", force: "push"},
+		"burpee":                          {primary: []string{"core", "chest"}, secondary: []string{"legs"}, mechanic: "compound", force: "push"},
+		"front-plank-with-twist":          {primary: []string{"core"}, secondary: []string{"shoulders"}, mechanic: "isolation", force: "static"},
+		"barbell-standing-overhead-press": {primary: []string{"shoulders"}, secondary: []string{}, mechanic: "compound", force: "push"},
+		"barbell-bent-over-row":           {primary: []string{"back"}, secondary: []string{"arms"}, mechanic: "compound", force: "pull"},
+		"barbell-deadlift":                {primary: []string{"back"}, secondary: []string{"legs", "arms", "glutes"}, mechanic: "compound", force: "pull"},
+		"dumbbell-bench-press":            {primary: []string{"chest"}, secondary: []string{"shoulders", "arms"}, mechanic: "compound", force: "push"},
+		"dumbbell-lunge":                  {primary: []string{"legs"}, secondary: []string{"glutes"}, mechanic: "compound", force: "push"},
+		"alternate-lateral-pulldown":      {primary: []string{"back"}, secondary: []string{"arms"}, mechanic: "compound", force: "pull"},
+		"assisted-dip-machine":            {primary: []string{"chest"}, secondary: []string{"arms"}, mechanic: "compound", force: "push"},
+		"ab-crunch-machine":               {primary: []string{"core"}, secondary: []string{}, mechanic: "isolation", force: "pull"},
+		"adductor-machine":                {primary: []string{"legs"}, secondary: []string{}, mechanic: "isolation", force: "static"},
+		"assisted-pull-up-machine":        {primary: []string{"back"}, secondary: []string{"arms", "shoulders"}, mechanic: "compound", force: "pull"},
+		"band-bench-press":                {primary: []string{"chest"}, secondary: []string{"shoulders"}, mechanic: "compound", force: "push"},
+		"band-bent-over-row":              {primary: []string{"back"}, secondary: []string{}, mechanic: "compound", force: "pull"},
+		"band-chest-fly":                  {primary: []string{"chest"}, secondary: []string{}, mechanic: "isolation", force: "push"},
+		"band-bent-over-hip-extension":    {primary: []string{"glutes"}, secondary: []string{"legs"}, mechanic: "compound", force: "push"},
+		"band-alternating-biceps-curl":    {primary: []string{"arms"}, secondary: []string{}, mechanic: "isolation", force: "pull"},
+		"assisted-sit-up":                 {primary: []string{"core"}, secondary: []string{}, mechanic: "compound", force: "pull"},
+		"assisted-standing-triceps-extension-with-towel": {primary: []string{"arms"}, secondary: []string{}, mechanic: "isolation", force: "push"},
+		"behind-head-chest-stretch":                      {primary: []string{"chest"}, secondary: []string{"shoulders"}, mechanic: "isolation", force: "static"},
+		"assisted-lying-calf-stretch":                    {primary: []string{"legs"}, secondary: []string{}, mechanic: "isolation", force: "static"},
+		"assisted-prone-hamstring":                       {primary: []string{"glutes"}, secondary: []string{"legs"}, mechanic: "isolation", force: "static"},
+		"assisted-lying-glutes-stretch":                  {primary: []string{"glutes"}, secondary: []string{"legs"}, mechanic: "isolation", force: "static"},
+		"180-jump":                                       {primary: []string{"legs"}, secondary: []string{}, mechanic: "compound", force: "push"},
+		"360-jump":                                       {primary: []string{"legs"}, secondary: []string{"core"}, mechanic: "compound", force: "push"},
+		"broad-jump":                                     {primary: []string{"legs"}, secondary: []string{"glutes", "core"}, mechanic: "compound", force: "push"},
+		"bodyweight-drop-jump-squat":                     {primary: []string{"legs"}, secondary: []string{"glutes"}, mechanic: "compound", force: "push"},
+		"a-skip":                                         {primary: []string{"legs"}, secondary: []string{"core"}, mechanic: "compound", force: "push"},
+		"cable-crossover":                                {primary: []string{"chest"}, secondary: []string{"shoulders"}, mechanic: "isolation", force: "push"},
+		"pike-push-up":                                   {primary: []string{"shoulders"}, secondary: []string{"chest", "arms", "core"}, mechanic: "compound", force: "push"},
+		"donkey-kick":                                    {primary: []string{"glutes"}, secondary: []string{"legs", "core", "back"}, mechanic: "isolation", force: "push"},
+		"barbell-hip-thrust":                             {primary: []string{"glutes"}, secondary: []string{"legs"}, mechanic: "compound", force: "push"},
+		"dumbbell-biceps-curl":                           {primary: []string{"arms"}, secondary: []string{}, mechanic: "isolation", force: "pull"},
+		"barbell-press-sit-up":                           {primary: []string{"core"}, secondary: []string{"chest"}, mechanic: "compound", force: "pull"},
+		"cable-lateral-raise":                            {primary: []string{"shoulders"}, secondary: []string{"back", "core"}, mechanic: "isolation", force: "push"},
+		"cable-curl":                                     {primary: []string{"arms"}, secondary: []string{}, mechanic: "isolation", force: "pull"},
+		"cable-kickback":                                 {primary: []string{"glutes"}, secondary: []string{"legs"}, mechanic: "isolation", force: "push"},
+		"band-squat":                                     {primary: []string{"legs", "glutes"}, secondary: []string{"core"}, mechanic: "compound", force: "push"},
+		"band-bicycle-crunch":                            {primary: []string{"core"}, secondary: []string{}, mechanic: "compound", force: "pull"},
+	}
+	for i := range pool {
+		f, ok := catalog[pool[i].ID]
+		if !ok {
+			t.Fatalf("integration type pool: no catalog fields for %q", pool[i].ID)
+		}
+		pool[i].PrimaryMuscles = f.primary
+		pool[i].SecondaryMuscles = f.secondary
+		pool[i].Mechanic = f.mechanic
+		pool[i].Force = f.force
+		muscles := append([]string{}, f.primary...)
+		for _, muscle := range f.secondary {
+			found := false
+			for _, m := range muscles {
+				if m == muscle {
+					found = true
+				}
+			}
+			if !found {
+				muscles = append(muscles, muscle)
+			}
+		}
+		pool[i].Muscles = muscles
+	}
 }
 
 func exercisesByID(pool []model.Exercise, ids ...string) []model.Exercise {

@@ -142,6 +142,13 @@ type Strategy struct {
 	MethodologyReason string `json:"methodology_reason"`
 	VolumeTarget      string `json:"volume_target"`    // low, moderate, high
 	IntensityTarget   string `json:"intensity_target"` // low, moderate, high
+	// Slots is the priced-slot budget the strategy node spent
+	// (cycle 021, R1): the duration converted to priced slots
+	// before any exercise was chosen. Code computes it, the model
+	// only reads it; it is recorded in the step so the budget the
+	// methodology was chosen against stays reviewable.
+	Slots      []float64 `json:"slots,omitempty"`
+	SlotMargin int       `json:"slot_margin,omitempty"` // minutes held back from the budget
 }
 
 // MuscleTargeting is the output of the muscle targeting node.
@@ -158,6 +165,13 @@ type MuscleTargeting struct {
 	// scores, and the selection node needs them to guarantee that every
 	// Jev primary leaves the selection with a primary exercise.
 	Scores map[string]float64 `json:"-"`
+	// Fallback names the deterministic rule that fixed the primaries
+	// when Jev returned none (cycle 021, R4): "user-muscles" when the
+	// user's requested muscles outranked the scores,
+	// "top-score-within-0.15" otherwise. Empty when Jev named a
+	// primary itself. The rule is also recorded in the step notes:
+	// a fallback is never silent.
+	Fallback string `json:"fallback,omitempty"`
 }
 
 // CalibrationCoverage is a deterministically injected gap-muscle exercise.
@@ -187,6 +201,37 @@ type ExerciseSelection struct {
 	Summarizable
 	Exercises []SelectedExercise `json:"exercises"`
 	Excluded  []ExcludedExercise `json:"excluded,omitempty"`
+	// Deterministic records (cycle 021): what the reservation, the
+	// compensation and the cleanup did to the model's selection, in
+	// the step that applied them. A reserved slot that could not be
+	// filled is reported here, never silently dropped.
+	Reservations  []ReservationRecord  `json:"reservations,omitempty"`
+	Compensations []CompensationRecord `json:"compensations,omitempty"`
+	Cleanup       []string             `json:"cleanup,omitempty"`
+}
+
+// ReservationRecord is one coverage slot booked before selection
+// (cycle 021, R2/R9) and how it was filled.
+type ReservationRecord struct {
+	Muscle     string `json:"muscle,omitempty"`  // reserved muscle group, "" for a pattern slot
+	Pattern    string `json:"pattern,omitempty"` // reserved movement pattern, "" for a muscle slot
+	Reason     string `json:"reason"`            // jev-primary, user-muscle, calibration, coverage, pattern
+	ExerciseID string `json:"exercise_id,omitempty"`
+	Filled     bool   `json:"filled"`
+	Note       string `json:"note,omitempty"` // why an unfilled slot stayed empty
+}
+
+// CompensationRecord is one deterministic repair after the
+// contraindication filter removed a selected exercise (cycle 021,
+// R3): a same-pattern substitute, or a reallocation of the freed
+// slot to a surviving group when the muscle must rest.
+type CompensationRecord struct {
+	RemovedExerciseID string `json:"removed_exercise_id"`
+	Muscle            string `json:"muscle"`
+	Kind              string `json:"kind"` // substitute, reallocation, unfilled
+	ExerciseID        string `json:"exercise_id,omitempty"`
+	Pattern           string `json:"pattern,omitempty"`
+	Note              string `json:"note,omitempty"`
 }
 
 // ProgrammedActivity is a fully specified activity from the load programming node.

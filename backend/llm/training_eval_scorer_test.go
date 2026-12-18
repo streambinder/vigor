@@ -200,6 +200,17 @@ type evalResult struct {
 	RequestedMinutes int `json:"requested_min"`
 	GeneratedSeconds int `json:"generated_s"`
 
+	// ChosenMethodology is the methodology the strategy node
+	// actually chose (cycle 021, R8), read from the PICK_STRATEGY
+	// step. The cell's requested methodology is a different thing:
+	// M3 cannot be verified without the chosen one.
+	ChosenMethodology string `json:"chosen_methodology,omitempty"`
+
+	// TargetingFallback records that the deterministic targeting
+	// fallback fixed the primaries (cycle 021, R4), read from the
+	// TARGET_MUSCLES step notes.
+	TargetingFallback bool `json:"targeting_fallback,omitempty"`
+
 	// M-COP / M-COP7 / M-PRI / M-NOPRI.
 	COP                float64            `json:"m_cop"`
 	COP7               float64            `json:"m_cop7"`
@@ -301,6 +312,26 @@ func evalPoolByID(pool []model.Exercise) map[string]model.Exercise {
 	return byID
 }
 
+// evalChosenMethodology reads the methodology the strategy node
+// chose from the PICK_STRATEGY step output (cycle 021, R8),
+// falling back to the assembled training's methodology.
+func evalChosenMethodology(steps []model.ModelStep, training *model.Training) string {
+	for _, step := range steps {
+		if step.Step != string(pipeline.StepPickStrategy) {
+			continue
+		}
+		var strategy pipeline.Strategy
+		if err := json.Unmarshal(extractJSON([]byte(step.LLM.Data().Output)), &strategy); err == nil &&
+			strategy.Methodology != "" {
+			return strategy.Methodology
+		}
+	}
+	if training != nil {
+		return training.Methodology
+	}
+	return ""
+}
+
 // evalParseSelection parses the SELECT_EXERCISES step output back
 // into the structured selection, with the same extractJSON parsing
 // the node itself uses. It is the pure core under
@@ -387,7 +418,13 @@ func evalFractionalSeries(training *model.Training, pool []model.Exercise) (frac
 					continue
 				}
 				series := float64(block.Repeats)
-				primary[ex.Muscles[0]] += series
+				// primary series read the catalog field (cycle
+				// 020) when present: Muscles[0] is not
+				// primary-first, and the generation side covers
+				// primaries by the catalog (cycle 021).
+				for _, muscle := range primaryMusclesOf(ex) {
+					primary[muscle] += series
+				}
 				fractional[ex.Muscles[0]] += series
 				for _, secondary := range ex.Muscles[1:] {
 					fractional[secondary] += series * evalSecondaryFactor
@@ -740,6 +777,17 @@ func evalScoreRun(label string, cell evalCell, rep int, training *model.Training
 		WeekNA:           weekNA,
 	}
 	byID := evalPoolByID(pool)
+	result.ChosenMethodology = evalChosenMethodology(steps, training)
+	for _, step := range steps {
+		if step.Step != string(pipeline.StepTargetMuscles) {
+			continue
+		}
+		for _, note := range step.DM.Data().Notes {
+			if strings.HasPrefix(note, "targeting fallback:") {
+				result.TargetingFallback = true
+			}
+		}
+	}
 
 	if err != nil {
 		result.Rejected = true
@@ -793,8 +841,8 @@ func evalScoreRun(label string, cell evalCell, rep int, training *model.Training
 			for _, muscle := range ex.Muscles {
 				coveredSelection[muscle] = true
 			}
-			if len(ex.Muscles) > 0 {
-				primaryCoveredSelection[ex.Muscles[0]] = true
+			for _, muscle := range primaryMusclesOf(ex) {
+				primaryCoveredSelection[muscle] = true
 			}
 		}
 	}

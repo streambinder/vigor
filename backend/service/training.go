@@ -783,6 +783,9 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			log.Error().
 				Interface("event", failureEvent).
 				Err(err).Msg("training generation failed")
+			if errors.Is(err, llm.ErrDegenerateGeneration) {
+				return nil, ErrMalformedTraining
+			}
 			return nil, err
 		}
 

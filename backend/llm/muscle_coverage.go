@@ -115,11 +115,11 @@ func ensureJevPrimaryCoverage(
 			}
 			workCount++
 			if ex, ok := byID[s.ExerciseID]; ok {
-				for _, muscle := range ex.Muscles {
+				for _, muscle := range anyMusclesOf(ex) {
 					coveredAny[muscle] = true
 				}
-				if len(ex.Muscles) > 0 {
-					primaryCovered[ex.Muscles[0]] = true
+				for _, muscle := range primaryMusclesOf(ex) {
+					primaryCovered[muscle] = true
 				}
 			}
 		}
@@ -128,7 +128,7 @@ func ensureJevPrimaryCoverage(
 
 	pick := func(muscle string) (model.Exercise, bool) {
 		for _, ex := range candidates {
-			if len(ex.Muscles) == 0 || ex.Muscles[0] != muscle {
+			if !hasPrimaryMuscle(ex, muscle) {
 				continue
 			}
 			if selected[ex.ID] || excluded[ex.ID] || recent[ex.ID] {
@@ -197,15 +197,21 @@ func swappableWorkIndex(
 			continue
 		}
 		ex, ok := byID[s.ExerciseID]
-		if !ok || len(ex.Muscles) == 0 {
+		if !ok || len(anyMusclesOf(ex)) == 0 {
 			continue
 		}
 		anyCovered, primaryCovered := coverageWithout(selection, byID, replacement, i)
-		if jevPrimaries[ex.Muscles[0]] && !primaryCovered[ex.Muscles[0]] {
+		losesPrimary := false
+		for _, muscle := range primaryMusclesOf(ex) {
+			if jevPrimaries[muscle] && !primaryCovered[muscle] {
+				losesPrimary = true
+			}
+		}
+		if losesPrimary {
 			continue
 		}
 		kept := true
-		for _, muscle := range ex.Muscles {
+		for _, muscle := range anyMusclesOf(ex) {
 			if !anyCovered[muscle] {
 				kept = false
 				break
@@ -235,19 +241,19 @@ func coverageWithout(
 			continue
 		}
 		if ex, ok := byID[s.ExerciseID]; ok {
-			for _, muscle := range ex.Muscles {
+			for _, muscle := range anyMusclesOf(ex) {
 				anyCovered[muscle] = true
 			}
-			if len(ex.Muscles) > 0 {
-				primaryCovered[ex.Muscles[0]] = true
+			for _, muscle := range primaryMusclesOf(ex) {
+				primaryCovered[muscle] = true
 			}
 		}
 	}
-	for _, muscle := range replacement.Muscles {
+	for _, muscle := range anyMusclesOf(replacement) {
 		anyCovered[muscle] = true
 	}
-	if len(replacement.Muscles) > 0 {
-		primaryCovered[replacement.Muscles[0]] = true
+	for _, muscle := range primaryMusclesOf(replacement) {
+		primaryCovered[muscle] = true
 	}
 	return anyCovered, primaryCovered
 }
@@ -294,8 +300,10 @@ func ensureMuscleCoverage(
 		if s.Phase != "work" {
 			continue
 		}
-		if ex, ok := byID[s.ExerciseID]; ok && len(ex.Muscles) > 0 {
-			covered[ex.Muscles[0]] = true
+		if ex, ok := byID[s.ExerciseID]; ok {
+			for _, muscle := range primaryMusclesOf(ex) {
+				covered[muscle] = true
+			}
 		}
 	}
 
@@ -325,7 +333,7 @@ func ensureMuscleCoverage(
 
 	for _, muscle := range uncovered {
 		for _, ex := range candidates {
-			if len(ex.Muscles) == 0 || ex.Muscles[0] != muscle {
+			if !hasPrimaryMuscle(ex, muscle) {
 				continue
 			}
 			if selected[ex.ID] || excluded[ex.ID] || recent[ex.ID] {
@@ -412,7 +420,7 @@ func ensureTargetedMuscleCoverage(
 		}
 		workCount++
 		if ex, ok := byID[s.ExerciseID]; ok {
-			for _, muscle := range ex.Muscles {
+			for _, muscle := range anyMusclesOf(ex) {
 				coveredAny[muscle] = true
 			}
 		}
@@ -485,8 +493,10 @@ func uncoveredPrimaryMuscles(
 		}
 		for _, b := range r.Blocks {
 			for _, a := range b.Activities {
-				if ex, ok := workByID[a.ExerciseID]; ok && len(ex.Muscles) > 0 {
-					covered[ex.Muscles[0]] = true
+				if ex, ok := workByID[a.ExerciseID]; ok {
+					for _, muscle := range primaryMusclesOf(ex) {
+						covered[muscle] = true
+					}
 				}
 			}
 		}
@@ -581,7 +591,7 @@ func reconcileSelectionForCopy(
 		}
 		if poolEx, ok := byID[ex.ExerciseID]; ok {
 			contradicts := false
-			for _, muscle := range poolEx.Muscles {
+			for _, muscle := range anyMusclesOf(poolEx) {
 				if _, forced := injected[muscle]; forced {
 					contradicts = true
 					break
@@ -624,8 +634,10 @@ func enforceMuscleCoverage(
 		}
 		for _, b := range r.Blocks {
 			for _, a := range b.Activities {
-				if ex, ok := byID[a.ExerciseID]; ok && len(ex.Muscles) > 0 {
-					covered[ex.Muscles[0]] = true
+				if ex, ok := byID[a.ExerciseID]; ok {
+					for _, muscle := range primaryMusclesOf(ex) {
+						covered[muscle] = true
+					}
 				}
 			}
 		}

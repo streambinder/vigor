@@ -412,21 +412,21 @@ func TestNodeRunners(t *testing.T) {
 
 	t.Run("strategy preselected", func(t *testing.T) {
 		installProviders(t, staticLLM(`{"methodology":"other","volume_target":"high","intensity_target":"low","summary":"s"}`))
-		result, _, err := runStrategyNode(context.Background(), nil, methodology, nil, nil, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{}, "", 45, false, false)
+		result, _, err := runStrategyNode(context.Background(), nil, methodology, nil, nil, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{}, "", 45, false, false, pricedSlotBudget(45, "strength"))
 		if err != nil || result.Methodology != "strength" {
 			t.Errorf("runStrategyNode = %+v, %v", result, err)
 		}
 	})
 	t.Run("strategy bad json", func(t *testing.T) {
 		installProviders(t, staticLLM("junk"))
-		if _, _, err := runStrategyNode(context.Background(), nil, nil, nil, nil, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{}, "", 45, false, false); err == nil {
+		if _, _, err := runStrategyNode(context.Background(), nil, nil, nil, nil, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{}, "", 45, false, false, slotBudget{}); err == nil {
 			t.Error("bad JSON must fail the strategy node")
 		}
 	})
 	t.Run("strategy error", func(t *testing.T) {
 		boom := &fakeLLM{model: "m", handler: func(model.LLMPrompt) (string, error) { return "", errors.New("x") }}
 		installProviders(t, boom)
-		if _, _, err := runStrategyNode(context.Background(), nil, nil, nil, nil, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{}, "", 45, false, false); err == nil {
+		if _, _, err := runStrategyNode(context.Background(), nil, nil, nil, nil, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{}, "", 45, false, false, slotBudget{}); err == nil {
 			t.Error("query error must fail the strategy node")
 		}
 	})
@@ -440,7 +440,7 @@ func TestNodeRunners(t *testing.T) {
 		result, _, err := runExercisesNode(context.Background(),
 			pipeline.Strategy{Methodology: "strength"}, pipeline.MuscleTargeting{},
 			pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{},
-			nil, nil, nil, nil, nil, nil, methodology, true, 45, false, "", nil, "", "",
+			nil, nil, nil, nil, nil, nil, methodology, true, 45, false, "", nil, "", "", nil, 0,
 		)
 		if err != nil || len(result.Exercises) != 1 || result.Exercises[0].ExerciseID != "squat" {
 			t.Errorf("runExercisesNode = %+v, %v", result, err)
@@ -482,7 +482,7 @@ func TestNodeRunners(t *testing.T) {
 		result, step, err := runExercisesNode(context.Background(),
 			pipeline.Strategy{Methodology: "circuit"}, targeting,
 			pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{},
-			work, nil, nil, nil, nil, nil, circuit, false, 15, false, "", nil, "", "",
+			work, nil, nil, nil, nil, nil, circuit, false, 15, false, "", nil, "", "", nil, 5,
 		)
 		if err != nil {
 			t.Fatalf("runExercisesNode: %v", err)
@@ -517,7 +517,7 @@ func TestNodeRunners(t *testing.T) {
 	})
 	t.Run("exercises bad json", func(t *testing.T) {
 		installProviders(t, staticLLM("junk"))
-		if _, _, err := runExercisesNode(context.Background(), pipeline.Strategy{}, pipeline.MuscleTargeting{}, pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{}, nil, nil, nil, nil, nil, nil, methodology, false, 45, false, "", nil, "", ""); err == nil {
+		if _, _, err := runExercisesNode(context.Background(), pipeline.Strategy{}, pipeline.MuscleTargeting{}, pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{}, nil, nil, nil, nil, nil, nil, methodology, false, 45, false, "", nil, "", "", nil, 0); err == nil {
 			t.Error("bad JSON must fail the exercises node")
 		}
 	})
