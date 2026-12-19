@@ -14,6 +14,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/pgvector/pgvector-go"
 	"github.com/streambinder/vigor/llm/embedding"
+	"github.com/streambinder/vigor/llm/pipeline"
 	"github.com/streambinder/vigor/llm/rag"
 	"github.com/streambinder/vigor/model"
 	"gorm.io/driver/postgres"
@@ -62,6 +63,10 @@ func main() {
 		&model.Muscle{},
 	); err != nil {
 		log.Fatalf("Failed to migrate database: %s", err)
+	}
+
+	if err := validateKnowledgeFiles(); err != nil {
+		log.Fatalf("Knowledge validation failed: %s", err)
 	}
 
 	if err := createVectorIndexes(gormDB); err != nil {
@@ -758,7 +763,22 @@ func boostrapFacts(gormDB *gorm.DB) error {
 
 	for i := range rows {
 		row := &rows[i]
-		if err := gormDB.Where("content = ?", row.Content).FirstOrCreate(row).Error; err != nil {
+		// upsert by stable slug: the shipped JSON is canonical
+		// for the pre-bootstrapped image database; removed facts
+		// are never deleted here (no live purge, Q-011).
+		var existing model.Fact
+		err := gormDB.Where("slug = ?", row.Slug).First(&existing).Error
+		switch {
+		case err == nil:
+			row.ID = existing.ID
+			if err := gormDB.Save(row).Error; err != nil {
+				return err
+			}
+		case err == gorm.ErrRecordNotFound:
+			if err := gormDB.Create(row).Error; err != nil {
+				return err
+			}
+		default:
 			return err
 		}
 
@@ -790,12 +810,13 @@ func boostrapFacts(gormDB *gorm.DB) error {
 
 // methodologyJSON mirrors the JSON structure for unmarshaling work constraints directly.
 type methodologyJSON struct {
-	ID               string                `json:"id"`
-	Name             string                `json:"name"`
-	Description      string                `json:"description"`
-	DurationBased    bool                  `json:"duration_based"`
-	ExercisesPerHour model.ExerciseDensity `json:"exercises_per_hour"`
-	Work             model.MethodologyWork `json:"work"`
+	ID               string                 `json:"id"`
+	Name             string                 `json:"name"`
+	Description      string                 `json:"description"`
+	DurationBased    bool                   `json:"duration_based"`
+	ExercisesPerHour model.ExerciseDensity  `json:"exercises_per_hour"`
+	Work             model.MethodologyWork  `json:"work"`
+	Context          model.KnowledgeContext `json:"context"`
 }
 
 func bootstrapMethodologies(gormDB *gorm.DB) error {
@@ -820,6 +841,9 @@ func bootstrapMethodologies(gormDB *gorm.DB) error {
 			return err
 		}
 		if err := methodology.SetExercisesPerHour(row.ExercisesPerHour); err != nil {
+			return err
+		}
+		if err := methodology.SetContext(row.Context); err != nil {
 			return err
 		}
 		if err := gormDB.Save(&methodology).Error; err != nil {
@@ -907,5 +931,129 @@ func createVectorIndexes(gormDB *gorm.DB) error {
 		}
 	}
 
+	return nil
+}
+
+// nutritionAdviceTerms are supplement and nutrition advice markers
+// that must not appear in the mapped core in any area (Q-004).
+var nutritionAdviceTerms = []string{
+	"creatine", "caffeine", "whey", "supplementation", "supplements", "beta-alanine",
+	"citrulline", "collagen peptide", "protein intake",
+	"grams of protein", "hydration strategy", "sodium intake",
+	"vitamin d", "omega-3", "nitrate supplementation",
+}
+
+// validateKnowledgeFiles checks the mapped core and the authored
+// context before any row ships (cycle 024): fact shape and
+// vocabularies, unique slugs and claims, no nutrition or
+// supplement advice, context word caps, evidence fact IDs that
+// resolve, and pairs_with naming an element or a movement
+// relation. A failure fails the image build, never production.
+func validateKnowledgeFiles() error {
+	factsRaw, err := os.ReadFile(filepath.Join("features", "facts.json"))
+	if err != nil {
+		return err
+	}
+	var facts []model.Fact
+	if err := json.Unmarshal(factsRaw, &facts); err != nil {
+		return err
+	}
+	if len(facts) < 100 || len(facts) > 180 {
+		return fmt.Errorf("mapped fact core has %d facts, want about 120-160", len(facts))
+	}
+	factIDs := make(map[string]bool, len(facts))
+	claims := make(map[string]string, len(facts))
+	pinnedByNode := make(map[string]int)
+	for _, fact := range facts {
+		if err := fact.Validate(); err != nil {
+			return err
+		}
+		if factIDs[fact.Slug] {
+			return fmt.Errorf("duplicate fact id %s", fact.Slug)
+		}
+		factIDs[fact.Slug] = true
+		normalized := strings.ToLower(strings.Join(strings.Fields(fact.Content), " "))
+		if other, dup := claims[normalized]; dup {
+			return fmt.Errorf("facts %s and %s carry the same claim", other, fact.Slug)
+		}
+		claims[normalized] = fact.Slug
+		if fact.Pinned {
+			pinnedByNode[fact.PrimaryNode]++
+		}
+		haystack := strings.ToLower(fact.Content + " " + strings.Join(fact.Tags, " "))
+		for _, term := range nutritionAdviceTerms {
+			if strings.Contains(haystack, term) {
+				return fmt.Errorf("fact %s carries nutrition or supplement advice (%s)", fact.Slug, term)
+			}
+		}
+	}
+
+	for node, pinned := range pinnedByNode {
+		cap := pipeline.NodeFactCaps[pipeline.GenerationStep(node)]
+		if pinned >= cap {
+			return fmt.Errorf("node %s pins %d facts at cap %d, leaving no semantic slot", node, pinned, cap)
+		}
+	}
+
+	type vocabFile struct {
+		name     string
+		kind     string
+		maxWords int
+	}
+	files := []vocabFile{
+		{"methodologies.json", "methodology", model.ContextMethodologyMaxWords},
+		{"goals.json", "goal", model.ContextGoalMaxWords},
+		{"types.json", "type", model.ContextSmallMaxWords},
+		{"flags.json", "flag", model.ContextSmallMaxWords},
+		{"muscles.json", "muscle", model.ContextSmallMaxWords},
+	}
+	elementIDs := make(map[string]bool)
+	type pendingContext struct {
+		kind string
+		id   string
+		ctx  model.KnowledgeContext
+	}
+	var pending []pendingContext
+	for _, file := range files {
+		raw, err := os.ReadFile(filepath.Join("features", file.name))
+		if err != nil {
+			return err
+		}
+		var rows []struct {
+			ID      string                 `json:"id"`
+			Context model.KnowledgeContext `json:"context"`
+		}
+		if err := json.Unmarshal(raw, &rows); err != nil {
+			return err
+		}
+		for _, row := range rows {
+			elementIDs[row.ID] = true
+			if row.Context.IsEmpty() {
+				return fmt.Errorf("%s %s carries no context", file.kind, row.ID)
+			}
+			if err := row.Context.Validate(file.maxWords); err != nil {
+				return fmt.Errorf("%s %s: %w", file.kind, row.ID, err)
+			}
+			pending = append(pending, pendingContext{file.kind, row.ID, row.Context})
+		}
+	}
+	if len(pending) != 38 {
+		return fmt.Errorf("authored context covers %d elements, want 38", len(pending))
+	}
+	for _, item := range pending {
+		for _, evidence := range item.ctx.Evidence {
+			if evidence.FactID != "" && !factIDs[evidence.FactID] {
+				return fmt.Errorf("%s %s evidence fact_id %s does not resolve",
+					item.kind, item.id, evidence.FactID)
+			}
+		}
+		for _, pair := range item.ctx.PairsWith {
+			if elementIDs[pair] || len(strings.Fields(pair)) >= 2 {
+				continue
+			}
+			return fmt.Errorf("%s %s pairs_with %q is neither an element nor a movement relation",
+				item.kind, item.id, pair)
+		}
+	}
 	return nil
 }

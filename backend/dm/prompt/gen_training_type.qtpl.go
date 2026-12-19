@@ -20,7 +20,7 @@ var (
 	_ = qt422016.AcquireByteBuffer
 )
 
-func StreamPickTypeState(qw422016 *qt422016.Writer, userPrompt string, goals []model.Goal, duration int, equipment []string, typeOrder []string, typeCounts map[string]int, favoriteExercises []model.Exercise, favoriteEquipment []string, methodology *model.Methodology, health pipeline.HealthAssessment, history pipeline.HistoryAnalysis, constraints pipeline.ConstraintExtraction, flags []string, muscles []string) {
+func StreamPickTypeState(qw422016 *qt422016.Writer, userPrompt string, goals []model.Goal, duration int, equipment []string, typeOrder []string, typeCounts map[string]int, favoriteExercises []model.Exercise, favoriteEquipment []string, methodology *model.Methodology, health pipeline.HealthAssessment, history pipeline.HistoryAnalysis, constraints pipeline.ConstraintExtraction, flags []string, muscles []string, typeContext string, facts string) {
 	if userPrompt != "" {
 		qw422016.N().S(`
 User request: `)
@@ -37,6 +37,12 @@ Goals:
 			qw422016.N().S(goal.ID)
 			qw422016.N().S(`: `)
 			qw422016.N().S(goal.Description)
+			ctx := goal.GetContext().Compact()
+
+			if ctx != "" {
+				qw422016.N().S(` Context: `)
+				qw422016.N().S(ctx)
+			}
 			qw422016.N().S(`
 `)
 		}
@@ -159,17 +165,32 @@ User-requested muscles (explicit session target): `)
 		qw422016.N().S(`
 `)
 	}
+	if typeContext != "" {
+		qw422016.N().S(`
+Type context (decision knowledge, never a hard ban):
+`)
+		qw422016.N().S(typeContext)
+		qw422016.N().S(`
+`)
+	}
+	if facts != "" {
+		qw422016.N().S(`
+`)
+		qw422016.N().S(facts)
+		qw422016.N().S(`
+`)
+	}
 }
 
-func WritePickTypeState(qq422016 qtio422016.Writer, userPrompt string, goals []model.Goal, duration int, equipment []string, typeOrder []string, typeCounts map[string]int, favoriteExercises []model.Exercise, favoriteEquipment []string, methodology *model.Methodology, health pipeline.HealthAssessment, history pipeline.HistoryAnalysis, constraints pipeline.ConstraintExtraction, flags []string, muscles []string) {
+func WritePickTypeState(qq422016 qtio422016.Writer, userPrompt string, goals []model.Goal, duration int, equipment []string, typeOrder []string, typeCounts map[string]int, favoriteExercises []model.Exercise, favoriteEquipment []string, methodology *model.Methodology, health pipeline.HealthAssessment, history pipeline.HistoryAnalysis, constraints pipeline.ConstraintExtraction, flags []string, muscles []string, typeContext string, facts string) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamPickTypeState(qw422016, userPrompt, goals, duration, equipment, typeOrder, typeCounts, favoriteExercises, favoriteEquipment, methodology, health, history, constraints, flags, muscles)
+	StreamPickTypeState(qw422016, userPrompt, goals, duration, equipment, typeOrder, typeCounts, favoriteExercises, favoriteEquipment, methodology, health, history, constraints, flags, muscles, typeContext, facts)
 	qt422016.ReleaseWriter(qw422016)
 }
 
-func PickTypeState(userPrompt string, goals []model.Goal, duration int, equipment []string, typeOrder []string, typeCounts map[string]int, favoriteExercises []model.Exercise, favoriteEquipment []string, methodology *model.Methodology, health pipeline.HealthAssessment, history pipeline.HistoryAnalysis, constraints pipeline.ConstraintExtraction, flags []string, muscles []string) string {
+func PickTypeState(userPrompt string, goals []model.Goal, duration int, equipment []string, typeOrder []string, typeCounts map[string]int, favoriteExercises []model.Exercise, favoriteEquipment []string, methodology *model.Methodology, health pipeline.HealthAssessment, history pipeline.HistoryAnalysis, constraints pipeline.ConstraintExtraction, flags []string, muscles []string, typeContext string, facts string) string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WritePickTypeState(qb422016, userPrompt, goals, duration, equipment, typeOrder, typeCounts, favoriteExercises, favoriteEquipment, methodology, health, history, constraints, flags, muscles)
+	WritePickTypeState(qb422016, userPrompt, goals, duration, equipment, typeOrder, typeCounts, favoriteExercises, favoriteEquipment, methodology, health, history, constraints, flags, muscles, typeContext, facts)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016

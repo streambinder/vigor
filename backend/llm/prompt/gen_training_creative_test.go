@@ -27,6 +27,7 @@ func TestNodeCreativeUserRoutineStructure(t *testing.T) {
 		nil,
 		"",
 		nil,
+		"[USED KNOWLEDGE] fixture claim",
 	)
 	if strings.Contains(out, "blocks}") {
 		t.Fatalf("routine structure line carries stray brace: %q", out)
@@ -56,6 +57,7 @@ func TestNodeCreativeUserBlockRestBeatsRoutineRest(t *testing.T) {
 		nil,
 		"",
 		nil,
+		"[USED KNOWLEDGE] fixture claim",
 	)
 	if !strings.Contains(out, "- work: 2 block(s), 60s rest between blocks") {
 		t.Fatalf("between-blocks rest not read from blocks: %q", out)
@@ -107,6 +109,7 @@ func TestNodeCreativeUserCalibrationCoverage(t *testing.T) {
 		nil,
 		"",
 		nil,
+		"[USED KNOWLEDGE] fixture claim",
 	)
 	if !strings.Contains(out, "Calibration coverage (required, already in the program):") {
 		t.Fatalf("calibration coverage section missing:\n%s", out)
@@ -135,6 +138,7 @@ func TestNodeCreativeUserNoCalibrationCoverage(t *testing.T) {
 		nil,
 		"",
 		nil,
+		"[USED KNOWLEDGE] fixture claim",
 	)
 	if strings.Contains(out, "Calibration coverage") {
 		t.Fatalf("empty coverage must not render the section:\n%s", out)
@@ -153,14 +157,11 @@ func TestNodeCreativeSystemCalibrationCoverageRule(t *testing.T) {
 
 func TestNodeCreativeSystemMovementsNotRounds(t *testing.T) {
 	out := NodeCreativeSystem("en")
-	if !strings.Contains(out, "Movements are not rounds") {
-		t.Fatalf("copy prompt missing movements-are-not-rounds rule:\n%s", out)
+	if !strings.Contains(out, "Never state a round, block, or repeat count") {
+		t.Fatalf("copy prompt missing no-round-count rule:\n%s", out)
 	}
-	if !strings.Contains(out, "ascends then descends") {
+	if !strings.Contains(out, "rotates through the stations") {
 		t.Fatalf("copy prompt missing shape-without-count fallback:\n%s", out)
-	}
-	if !strings.Contains(out, "never state a round or block count that contradicts") {
-		t.Fatalf("copy prompt missing ground-truth count rule:\n%s", out)
 	}
 }
 
@@ -199,6 +200,7 @@ func TestNodeCreativeUserWorkStructureFacts(t *testing.T) {
 		nil,
 		"",
 		nil,
+		"[USED KNOWLEDGE] fixture claim",
 	)
 	if !strings.Contains(out, "19 work block(s), 19 round(s) counting block repeats, 5 distinct work movement(s)") {
 		t.Fatalf("work structure facts do not distinguish blocks from movements: %q", out)
@@ -235,6 +237,7 @@ func TestNodeCreativeUserWorkStructureCountsRepeats(t *testing.T) {
 		nil,
 		"",
 		nil,
+		"[USED KNOWLEDGE] fixture claim",
 	)
 	if !strings.Contains(out, "2 work block(s), 5 round(s) counting block repeats, 2 distinct work movement(s)") {
 		t.Fatalf("repeats not counted as rounds or movements double-counted: %q", out)
@@ -260,6 +263,7 @@ func TestNodeCreativeUserExplicitProgramCautions(t *testing.T) {
 		[]string{"Pull-Up", "3/4 Sit-Up"},
 		"Pubalgia (2021), Lussazione della spalla sinistra (2020)",
 		nil,
+		"[USED KNOWLEDGE] fixture claim",
 	)
 	if !strings.Contains(out, "Requested-program cautions") {
 		t.Fatalf("cautions block missing: %q", out)
@@ -291,6 +295,7 @@ func TestNodeCreativeUserUncoveredMuscles(t *testing.T) {
 		nil,
 		"",
 		nil,
+		"[USED KNOWLEDGE] fixture claim",
 	)
 	if !strings.Contains(out, "Targeted muscles with no exercise in the final program: core") {
 		t.Fatalf("uncovered muscles section missing: %q", out)
@@ -341,7 +346,7 @@ func creativeFullInputs() (pipeline.Strategy, pipeline.MuscleTargeting, pipeline
 func TestNodeCreativeUserWhyTrailFull(t *testing.T) {
 	strategy, targeting, selection, history, constraints, load, health := creativeFullInputs()
 	out := NodeCreativeUser(strategy, targeting, selection, history, constraints, load, health,
-		[]string{"Leg Day"}, "derived summary", nil, nil, nil, "", fullWhyTrail())
+		[]string{"Leg Day"}, "derived summary", nil, nil, nil, "", fullWhyTrail(), "[USED KNOWLEDGE] fixture claim")
 	if !strings.Contains(out, "Why these choices") {
 		t.Fatalf("why section missing:\n%s", out)
 	}
@@ -386,7 +391,7 @@ func TestNodeCreativeUserWhyTrailPartial(t *testing.T) {
 	out := NodeCreativeUser(strategy, targeting, selection, history,
 		pipeline.ConstraintExtraction{}, load,
 		pipeline.HealthAssessment{VolumeModifier: 1.0, IntensityModifier: 1.0},
-		nil, "", nil, nil, nil, "", trail)
+		nil, "", nil, nil, nil, "", trail, "[USED KNOWLEDGE] fixture claim")
 	for _, line := range []string{
 		"Methodology strength was preselected by the user",
 		"Training type free_weights was the only type the exercise pool could serve",
@@ -412,7 +417,7 @@ func TestNodeCreativeUserWhyTrailPartial(t *testing.T) {
 func TestNodeCreativeUserWhyTrailEmpty(t *testing.T) {
 	strategy, targeting, selection, history, constraints, load, health := creativeFullInputs()
 	out := NodeCreativeUser(strategy, targeting, selection, history, constraints, load, health,
-		nil, "", nil, nil, nil, "", nil)
+		nil, "", nil, nil, nil, "", nil, "[USED KNOWLEDGE] fixture claim")
 	if strings.Contains(out, "Why these choices") {
 		t.Fatalf("empty trail must not render the section:\n%s", out)
 	}

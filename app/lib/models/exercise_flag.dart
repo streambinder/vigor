@@ -11,10 +11,13 @@ class ExerciseFlag {
   final String id;
   @JsonKey(name: 'aliases')
   final List<String>? aliases;
+  @JsonKey(name: 'context')
+  final Map<String, dynamic>? context;
 
   ExerciseFlag({
     required this.id,
     this.aliases,
+    this.context,
   });
 
   factory ExerciseFlag.fromJson(Map<String, dynamic> json) => _$ExerciseFlagFromJson(json);

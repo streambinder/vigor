@@ -24,6 +24,7 @@ func StreamNodeExercisesSystem(qw422016 *qt422016.Writer, skipWarmupCooldown boo
 Output a JSON object with:
 - exercises: array of {exercise_id, rationale, phase} where phase is "warmup", "work", or "cooldown"
 - excluded: array of up to 5 {exercise_id, reason} for notable pool exercises you consciously left out (contraindicated pattern, avoid-list, recently done, or crowded out by muscle coverage) — omit exercises that simply did not make the cut
+- fact_ids: array of [FACTS] IDs you used (empty array if none)
 - summary: one-sentence plain-language summary of the exercise selection (e.g. "focuses on compound pushing and pulling with a few isolation finishers"), written conversationally
 
 Rules:
@@ -113,7 +114,8 @@ func StreamNodeExercisesUser(qw422016 *qt422016.Writer,
 	cooldownExercises []model.Exercise,
 	favoriteExercises []model.Exercise,
 	recentExerciseIDs []string,
-	facts []model.Fact,
+	facts string,
+	knowledgeNote string,
 	skipWarmupCooldown bool,
 ) {
 	qw422016.N().S(`Methodology: `)
@@ -171,18 +173,17 @@ Favorites: `)
 	qw422016.N().S(`
 
 `)
-	if len(facts) > 0 {
+	if knowledgeNote != "" {
 		qw422016.N().S(`
-[FACTS]
 `)
-		for i, fact := range facts {
-			qw422016.N().S(`- [F`)
-			qw422016.N().D(i)
-			qw422016.N().S(`] `)
-			qw422016.E().S(fact.Content)
-			qw422016.N().S(`
+		qw422016.E().S(knowledgeNote)
+		qw422016.N().S(`
 `)
-		}
+	}
+	if facts != "" {
+		qw422016.N().S(`
+`)
+		qw422016.E().S(facts)
 		qw422016.N().S(`
 `)
 	}
@@ -296,11 +297,12 @@ func WriteNodeExercisesUser(qq422016 qtio422016.Writer,
 	cooldownExercises []model.Exercise,
 	favoriteExercises []model.Exercise,
 	recentExerciseIDs []string,
-	facts []model.Fact,
+	facts string,
+	knowledgeNote string,
 	skipWarmupCooldown bool,
 ) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamNodeExercisesUser(qw422016, methodology, primaryMuscles, secondaryMuscles, avoidMuscles, contraindicatedPatterns, avoidExercises, workExercises, warmupExercises, cooldownExercises, favoriteExercises, recentExerciseIDs, facts, skipWarmupCooldown)
+	StreamNodeExercisesUser(qw422016, methodology, primaryMuscles, secondaryMuscles, avoidMuscles, contraindicatedPatterns, avoidExercises, workExercises, warmupExercises, cooldownExercises, favoriteExercises, recentExerciseIDs, facts, knowledgeNote, skipWarmupCooldown)
 	qt422016.ReleaseWriter(qw422016)
 }
 
@@ -316,11 +318,12 @@ func NodeExercisesUser(
 	cooldownExercises []model.Exercise,
 	favoriteExercises []model.Exercise,
 	recentExerciseIDs []string,
-	facts []model.Fact,
+	facts string,
+	knowledgeNote string,
 	skipWarmupCooldown bool,
 ) string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WriteNodeExercisesUser(qb422016, methodology, primaryMuscles, secondaryMuscles, avoidMuscles, contraindicatedPatterns, avoidExercises, workExercises, warmupExercises, cooldownExercises, favoriteExercises, recentExerciseIDs, facts, skipWarmupCooldown)
+	WriteNodeExercisesUser(qb422016, methodology, primaryMuscles, secondaryMuscles, avoidMuscles, contraindicatedPatterns, avoidExercises, workExercises, warmupExercises, cooldownExercises, favoriteExercises, recentExerciseIDs, facts, knowledgeNote, skipWarmupCooldown)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016

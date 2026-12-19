@@ -97,7 +97,7 @@ func fullTrailInput() whyTrailInput {
 		[]model.DMQuestion{
 			{ID: "type", Kind: "choice", Options: map[string]string{"free_weights": "free weights", "bodyweight": "bodyweight"}},
 			{ID: "type:why", Kind: "choice", Options: map[string]string{
-				"goal":        "hypertrophy: muscle mass",
+				"goal":        "hypertrophy",
 				"equipment":   "dumbbell",
 				"duration":    "45 minutes",
 				"favorites":   "Squat",
@@ -115,7 +115,7 @@ func fullTrailInput() whyTrailInput {
 			{ID: "muscle:chest", Kind: "score"},
 			{ID: "targeting:why", Kind: "choice", Options: map[string]string{
 				"muscles":     "chest",
-				"goals":       "hypertrophy: muscle mass",
+				"goals":       "hypertrophy",
 				"recovery":    "tired",
 				"history":     "avoiding squat",
 				"constraints": "deep knee flexion",
@@ -149,12 +149,12 @@ func fullTrailInput() whyTrailInput {
 func TestBuildWhyTrailFull(t *testing.T) {
 	trail := buildWhyTrail(fullTrailInput())
 	want := []pipeline.DecisionReason{
-		{Decision: "methodology", Subject: "circuit", Factor: "goal", Detail: "hypertrophy: muscle mass"},
-		{Decision: "type", Subject: "bodyweight", Factor: "goal", Detail: "hypertrophy: muscle mass"},
+		{Decision: "methodology", Subject: "circuit", Factor: "goal", Detail: "hypertrophy"},
+		{Decision: "type", Subject: "bodyweight", Factor: "goal", Detail: "hypertrophy"},
 		{Decision: "recovery", Subject: "fatigued", Factor: "sleep", Detail: "sleep last night: 5.5h (baseline 7.5h)"},
 		{Decision: "pattern", Subject: "deep knee flexion", Factor: "injury", Detail: "torn ACL (2023)"},
-		{Decision: "strategy", Subject: "circuit", Factor: "goal", Detail: "hypertrophy: muscle mass"},
-		{Decision: "targeting", Factor: "goals", Detail: "hypertrophy: muscle mass"},
+		{Decision: "strategy", Subject: "circuit", Factor: "goal", Detail: "hypertrophy"},
+		{Decision: "targeting", Factor: "goals", Detail: "hypertrophy"},
 	}
 	if len(trail) != len(want) {
 		t.Fatalf("trail = %+v, want %d lines", trail, len(want))

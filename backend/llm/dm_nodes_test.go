@@ -133,7 +133,7 @@ func TestModifierAt(t *testing.T) {
 }
 
 func TestHealthNodeShortCircuit(t *testing.T) {
-	result, step, err := runHealthNode(context.Background(), nil)
+	result, step, err := runHealthNode(context.Background(), nil, nil, NewKnowledgeTracker())
 	if err != nil {
 		t.Fatalf("runHealthNode: %v", err)
 	}
@@ -156,7 +156,7 @@ func TestHealthNodeDecision(t *testing.T) {
 		SleepHours: 5.5, SleepBaseline: 7.5, SleepDeviation: -26, SleepPresent: true,
 		BaselineDays: 14,
 	}
-	result, step, err := runHealthNode(context.Background(), snapshot)
+	result, step, err := runHealthNode(context.Background(), snapshot, nil, NewKnowledgeTracker())
 	if err != nil {
 		t.Fatalf("runHealthNode: %v", err)
 	}
@@ -175,7 +175,7 @@ func TestHealthNodeDecision(t *testing.T) {
 }
 
 func TestConstraintsNodeShortCircuit(t *testing.T) {
-	result, _, err := runConstraintsNode(context.Background(), []model.Profile{{FirstName: "A"}})
+	result, _, err := runConstraintsNode(context.Background(), []model.Profile{{FirstName: "A"}}, nil, NewKnowledgeTracker())
 	if err != nil {
 		t.Fatalf("runConstraintsNode: %v", err)
 	}
@@ -195,7 +195,7 @@ func TestConstraintsNodeDecision(t *testing.T) {
 	profile := model.Profile{
 		Data: datatypes.JSON(`{"injuries":[{"description":"torn ACL","year":2023}],"limitations":["knee instability"]}`),
 	}
-	result, _, err := runConstraintsNode(context.Background(), []model.Profile{profile})
+	result, _, err := runConstraintsNode(context.Background(), []model.Profile{profile}, nil, NewKnowledgeTracker())
 	if err != nil {
 		t.Fatalf("runConstraintsNode: %v", err)
 	}
@@ -389,7 +389,7 @@ func TestMuscleTargetingNodeDecision(t *testing.T) {
 		nil, nil,
 		map[string]int{"back": 12, "chest": 10, "legs": 14},
 		pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{VolumeModifier: 1, IntensityModifier: 1},
-		pipeline.HistoryAnalysis{}, "", false,
+		pipeline.HistoryAnalysis{}, "", false, NodeKnowledge{}, NewKnowledgeTracker(),
 	)
 	if err != nil {
 		t.Fatalf("runMuscleTargetingNode: %v", err)
@@ -445,7 +445,7 @@ func TestPickTypeNodeDecision(t *testing.T) {
 
 	req := pickTypeRequest()
 	health, history, constraints := pickTypeLayer0()
-	step, err := runPickTypeNode(context.Background(), req, health, history, constraints, false, nil)
+	step, err := runPickTypeNode(context.Background(), req, health, history, constraints, false, nil, NewKnowledgeTracker())
 	if err != nil {
 		t.Fatalf("runPickTypeNode: %v", err)
 	}
@@ -473,7 +473,7 @@ func TestPickTypeNodeDecision(t *testing.T) {
 			t.Errorf("why options = %v, missing factor %q", why.Options, factor)
 		}
 	}
-	if !strings.Contains(why.Options["goal"], "hypertrophy: muscle mass") ||
+	if !strings.Contains(why.Options["goal"], "hypertrophy") ||
 		!strings.Contains(why.Options["duration"], "45 minutes") ||
 		!strings.Contains(why.Options["recovery"], "tired") {
 		t.Errorf("why options carry no state text: %v", why.Options)
@@ -483,7 +483,7 @@ func TestPickTypeNodeDecision(t *testing.T) {
 	}
 	payload := step.DM.Data()
 	for _, want := range []string{
-		"build strength at home", "hypertrophy: muscle mass", "45 minutes",
+		"build strength at home", "hypertrophy", "45 minutes",
 		"dumbbell", "free_weights: 2", "bodyweight: 1",
 		"Squat (free_weights)", "strength (Strength)", "tired",
 		"exercises to avoid: squat", "Leg Day", "overhead press",
@@ -505,7 +505,7 @@ func TestPickTypeNodeSingleTypeNoCall(t *testing.T) {
 	req := pickTypeRequest()
 	req.WorkExercises = req.WorkExercises[:2] // free weights only
 	health, history, constraints := pickTypeLayer0()
-	step, err := runPickTypeNode(context.Background(), req, health, history, constraints, false, nil)
+	step, err := runPickTypeNode(context.Background(), req, health, history, constraints, false, nil, NewKnowledgeTracker())
 	if err != nil {
 		t.Fatalf("runPickTypeNode: %v", err)
 	}
@@ -551,7 +551,7 @@ func TestPickTypeNodeSkips(t *testing.T) {
 			req := pickTypeRequest()
 			tc.mutate(req)
 			health, history, constraints := pickTypeLayer0()
-			step, err := runPickTypeNode(context.Background(), req, health, history, constraints, tc.explicit, nil)
+			step, err := runPickTypeNode(context.Background(), req, health, history, constraints, tc.explicit, nil, NewKnowledgeTracker())
 			if err != nil {
 				t.Fatalf("runPickTypeNode: %v", err)
 			}
@@ -577,7 +577,7 @@ func TestPickTypeNodeDecisionError(t *testing.T) {
 
 	req := pickTypeRequest()
 	health, history, constraints := pickTypeLayer0()
-	_, err := runPickTypeNode(context.Background(), req, health, history, constraints, false, nil)
+	_, err := runPickTypeNode(context.Background(), req, health, history, constraints, false, nil, NewKnowledgeTracker())
 	if err == nil {
 		t.Fatal("runPickTypeNode with a failing decision client must fail")
 	}
@@ -638,7 +638,7 @@ func TestHistoryNodeProgressions(t *testing.T) {
 		ActivityFeedback: datatypes.JSON(`{"bench-press":"too_easy","squat":"impossible","deadlift":"too_hard"}`),
 	}
 
-	result, step, err := runHistoryNode(context.Background(), trainings, feedback, nil)
+	result, step, err := runHistoryNode(context.Background(), trainings, feedback, nil, nil, NewKnowledgeTracker())
 	if err != nil {
 		t.Fatalf("runHistoryNode: %v", err)
 	}
@@ -669,7 +669,7 @@ func TestHistoryNodeProgressions(t *testing.T) {
 }
 
 func TestHistoryNodeEmpty(t *testing.T) {
-	result, step, err := runHistoryNode(context.Background(), nil, nil, nil)
+	result, step, err := runHistoryNode(context.Background(), nil, nil, nil, nil, NewKnowledgeTracker())
 	if err != nil {
 		t.Fatalf("runHistoryNode: %v", err)
 	}
@@ -1035,7 +1035,7 @@ func TestHealthNodeWhyQuestions(t *testing.T) {
 				{DaysAgo: 1, ExerciseType: "run", DurationMins: 40},
 			},
 		}
-		_, step, err := runHealthNode(context.Background(), snapshot)
+		_, step, err := runHealthNode(context.Background(), snapshot, nil, NewKnowledgeTracker())
 		if err != nil {
 			t.Fatalf("runHealthNode: %v", err)
 		}
@@ -1073,7 +1073,7 @@ func TestHealthNodeWhyQuestions(t *testing.T) {
 			SleepHours: 5.5, SleepBaseline: 7.5, SleepDeviation: -26, SleepPresent: true,
 			BaselineDays: 14,
 		}
-		result, _, err := runHealthNode(context.Background(), snapshot)
+		result, _, err := runHealthNode(context.Background(), snapshot, nil, NewKnowledgeTracker())
 		if err != nil {
 			t.Fatalf("runHealthNode: %v", err)
 		}
@@ -1105,7 +1105,7 @@ func TestConstraintsNodeWhyQuestions(t *testing.T) {
 		}, noul: 0.1}
 		installFakeDecisionClient(t, fake)
 
-		result, step, err := runConstraintsNode(context.Background(), []model.Profile{profile})
+		result, step, err := runConstraintsNode(context.Background(), []model.Profile{profile}, nil, NewKnowledgeTracker())
 		if err != nil {
 			t.Fatalf("runConstraintsNode: %v", err)
 		}
@@ -1151,7 +1151,7 @@ func TestConstraintsNodeWhyQuestions(t *testing.T) {
 		single := model.Profile{
 			Data: datatypes.JSON(`{"injuries":[{"description":"torn ACL","year":2023}]}`),
 		}
-		result, _, err := runConstraintsNode(context.Background(), []model.Profile{single})
+		result, _, err := runConstraintsNode(context.Background(), []model.Profile{single}, nil, NewKnowledgeTracker())
 		if err != nil {
 			t.Fatalf("runConstraintsNode: %v", err)
 		}
@@ -1185,7 +1185,7 @@ func TestMuscleTargetingNodeWhyQuestions(t *testing.T) {
 			pipeline.ConstraintExtraction{ContraindicatedPatterns: []string{"overhead press"}},
 			pipeline.HealthAssessment{VolumeModifier: 0.8, IntensityModifier: 0.9, Rationale: "tired"},
 			pipeline.HistoryAnalysis{AvoidExercises: []string{"squat"}, RecentIssue: `session "Leg Day" was rated bad`},
-			"build strength", false,
+			"build strength", false, NodeKnowledge{}, NewKnowledgeTracker(),
 		)
 		if err != nil {
 			t.Fatalf("runMuscleTargetingNode: %v", err)
@@ -1204,7 +1204,7 @@ func TestMuscleTargetingNodeWhyQuestions(t *testing.T) {
 			}
 		}
 		if !strings.Contains(q.Options["muscles"], "back") ||
-			!strings.Contains(q.Options["goals"], "hypertrophy: muscle mass") ||
+			!strings.Contains(q.Options["goals"], "hypertrophy") ||
 			!strings.Contains(q.Options["recovery"], "tired") ||
 			!strings.Contains(q.Options["history"], "squat") ||
 			!strings.Contains(q.Options["constraints"], "overhead press") {
@@ -1231,7 +1231,7 @@ func TestMuscleTargetingNodeWhyQuestions(t *testing.T) {
 			nil, nil,
 			map[string]int{"back": 12, "chest": 10, "legs": 14},
 			pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{VolumeModifier: 1, IntensityModifier: 1},
-			pipeline.HistoryAnalysis{}, "", false,
+			pipeline.HistoryAnalysis{}, "", false, NodeKnowledge{}, NewKnowledgeTracker(),
 		)
 		if err != nil {
 			t.Fatalf("runMuscleTargetingNode: %v", err)

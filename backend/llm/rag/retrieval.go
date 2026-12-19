@@ -17,10 +17,8 @@ import (
 )
 
 const (
-	MaxWarmupExercises     = 6 // random selection for warmup
-	CooldownPerMuscle      = 2 // cooldown exercises per muscle group
-	MaxPromptFacts         = 5
-	MaxFactDistance        = 0.7 // Maximum cosine distance for facts (0=identical, 2=opposite)
+	MaxWarmupExercises     = 6   // random selection for warmup
+	CooldownPerMuscle      = 2   // cooldown exercises per muscle group
 	MaxExerciseDistance    = 0.2 // Maximum cosine distance for exercise matching
 	WarmupCooldownMaxScore = 30  // max progression score for warmup/cooldown exercises
 	MinPerMuscleExercises  = 2   // minimum exercises per muscle group after proficiency filtering
@@ -719,72 +717,6 @@ func retrieveBySimilarity(exerciseEmbedding []float32, keywordQuery string, equi
 		exercises = append(exercises, result.Exercise)
 	}
 	return exercises, nil
-}
-
-// RetrieveUserFacts retrieves facts relevant to the users' profiles and prompt.
-// Uses hybrid search combining vector similarity with keyword relevance.
-func RetrieveUserFacts(profiles []model.Profile, goals []string, prompt string) ([]model.Fact, error) {
-	embeddingText := GenProfile(profiles, goals, nil, nil, prompt)
-	embedding, err := embedding.GenVector(embeddingText)
-	if err != nil {
-		return nil, err
-	}
-
-	keywordQuery := buildKeywordQuery(goals, nil, nil, prompt)
-	vector := pgvector.NewVector(embedding)
-
-	var results []struct {
-		FactID   string
-		Text     string
-		Distance float64
-		Fact     model.Fact `gorm:"embedded"`
-	}
-
-	if keywordQuery != "" {
-		// hybrid: wrap pure-vector results with keyword re-ranking
-		innerQuery := database.Knowledge.
-			Table("fact_embeddings").
-			Select(`fact_embeddings.fact_id, fact_embeddings.text,
-				fact_embeddings.embedding <=> ? as distance,
-				ts_rank(to_tsvector('simple', fact_embeddings.text), plainto_tsquery('simple', ?)) as keyword_rank,
-				facts.*`, vector, keywordQuery).
-			Joins("JOIN facts ON facts.id = fact_embeddings.fact_id").
-			Where("fact_embeddings.embedding <=> ? < ?", vector, MaxFactDistance).
-			Order("distance ASC").
-			Limit(MaxPromptFacts * 3) // over-fetch for re-ranking
-
-		orderClause := fmt.Sprintf(
-			"(%f * (1 - distance) + %f * keyword_rank / NULLIF(MAX(keyword_rank) OVER (), 0)) DESC",
-			vectorWeight, keywordWeight,
-		)
-		if err := database.Knowledge.
-			Table("(?) AS pool", innerQuery).
-			Order(orderClause).
-			Limit(MaxPromptFacts).
-			Scan(&results).
-			Error; err != nil {
-			return nil, fmt.Errorf("failed to execute hybrid fact search: %w", err)
-		}
-	} else {
-		// pure vector search fallback when no keyword terms available
-		if err := database.Knowledge.
-			Table("fact_embeddings").
-			Select("fact_embeddings.fact_id, fact_embeddings.text, fact_embeddings.embedding <=> ? as distance, facts.*", vector).
-			Joins("JOIN facts ON facts.id = fact_embeddings.fact_id").
-			Where("fact_embeddings.embedding <=> ? < ?", vector, MaxFactDistance).
-			Order("distance ASC").
-			Limit(MaxPromptFacts).
-			Scan(&results).
-			Error; err != nil {
-			return nil, fmt.Errorf("failed to execute similarity search: %w", err)
-		}
-	}
-
-	facts := make([]model.Fact, 0, len(results))
-	for _, result := range results {
-		facts = append(facts, result.Fact)
-	}
-	return facts, nil
 }
 
 // RetrieveUserModifiers retrieves modifiers by direct ID match.

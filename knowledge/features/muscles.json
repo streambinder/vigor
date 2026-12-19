@@ -17,7 +17,34 @@
       "peitorais",
       "грудь",
       "грудные"
-    ]
+    ],
+    "context": {
+      "applies_when": [
+        "pushing strength or size wanted",
+        "pressing pattern available"
+      ],
+      "best_for": [
+        "horizontal and incline pressing volume",
+        "push-day anchor muscle"
+      ],
+      "avoid_when": [
+        "shoulder pain limits pressing",
+        "push volume already high"
+      ],
+      "tradeoffs": [
+        "pressing also loads triceps fractionally",
+        "heavy pressing costs shoulder recovery"
+      ],
+      "pairs_with": ["back", "shoulders", "arms"],
+      "evidence": [
+        {
+          "fact_id": "weekly-volume-dose-response-fractional"
+        },
+        {
+          "product_rule": "count indirect triceps sets fractionally"
+        }
+      ]
+    }
   },
   {
     "id": "back",
@@ -40,7 +67,34 @@
       "dorsais",
       "спина",
       "широчайшие"
-    ]
+    ],
+    "context": {
+      "applies_when": [
+        "pulling strength or posture goal",
+        "row or pull-down available"
+      ],
+      "best_for": [
+        "posterior-chain and posture support",
+        "vertical and horizontal pulling"
+      ],
+      "avoid_when": [
+        "grip fatigue limits pulling",
+        "lower-back fatigue already high"
+      ],
+      "tradeoffs": [
+        "pulling also loads biceps fractionally",
+        "heavy rows cost spinal fatigue"
+      ],
+      "pairs_with": ["chest", "arms", "posture"],
+      "evidence": [
+        {
+          "fact_id": "lat-pulldown-grip-width"
+        },
+        {
+          "fact_id": "weekly-volume-dose-response-fractional"
+        }
+      ]
+    }
   },
   {
     "id": "shoulders",
@@ -59,7 +113,34 @@
       "ombros",
       "плечи",
       "дельты"
-    ]
+    ],
+    "context": {
+      "applies_when": [
+        "overhead strength wanted",
+        "deltoid size or health goal"
+      ],
+      "best_for": [
+        "pressing and lateral-raise volume",
+        "overhead sport preparation"
+      ],
+      "avoid_when": [
+        "shoulder pain during overhead work",
+        "pressing volume already high"
+      ],
+      "tradeoffs": [
+        "small muscles fatigue fast under load",
+        "overhead work stresses shoulder joint"
+      ],
+      "pairs_with": ["chest", "back", "arms"],
+      "evidence": [
+        {
+          "fact_id": "shoulder-prevention-programme-elements"
+        },
+        {
+          "product_rule": "balance pressing with external-rotation work"
+        }
+      ]
+    }
   },
   {
     "id": "arms",
@@ -82,7 +163,34 @@
       "руки",
       "бицепс",
       "трицепс"
-    ]
+    ],
+    "context": {
+      "applies_when": [
+        "biceps or triceps emphasis wanted",
+        "weak-point isolation needed"
+      ],
+      "best_for": [
+        "direct elbow flexion and extension",
+        "finishing volume after compounds"
+      ],
+      "avoid_when": [
+        "compound volume already covers arms",
+        "session time is very short"
+      ],
+      "tradeoffs": [
+        "isolation trades total load for targeting",
+        "indirect compound sets already count"
+      ],
+      "pairs_with": ["chest", "back", "supersets"],
+      "evidence": [
+        {
+          "fact_id": "single-joint-vs-multi-joint-hypertrophy"
+        },
+        {
+          "fact_id": "weekly-volume-dose-response-fractional"
+        }
+      ]
+    }
   },
   {
     "id": "core",
@@ -104,7 +212,31 @@
       "пресс",
       "кор",
       "косые"
-    ]
+    ],
+    "context": {
+      "applies_when": [
+        "trunk stability or posture goal",
+        "sport bracing demands"
+      ],
+      "best_for": [
+        "anti-extension and anti-rotation work",
+        "endurance and stiffness qualities"
+      ],
+      "avoid_when": [
+        "maximal trunk hypertrophy priority",
+        "back pain needs assessment first"
+      ],
+      "tradeoffs": [
+        "stability work trades loaded flexion stimulus",
+        "frequent core work adds fatigue"
+      ],
+      "pairs_with": ["glutes", "posture", "isometric"],
+      "evidence": [
+        {
+          "fact_id": "core-anti-movement-training"
+        }
+      ]
+    }
   },
   {
     "id": "glutes",
@@ -125,7 +257,25 @@
       "quadril",
       "ягодицы",
       "бёдра"
-    ]
+    ],
+    "context": {
+      "applies_when": ["hip extension strength wanted", "glute size emphasis"],
+      "best_for": ["hip thrust and hinge volume", "sprint and jump support"],
+      "avoid_when": [
+        "lower-back fatigue limits hinging",
+        "knee-dominant work already high"
+      ],
+      "tradeoffs": [
+        "hinging also loads hamstrings fractionally",
+        "heavy hip work costs posterior fatigue"
+      ],
+      "pairs_with": ["legs", "core", "unilateral"],
+      "evidence": [
+        {
+          "fact_id": "hip-thrust-vs-squat-glute-growth"
+        }
+      ]
+    }
   },
   {
     "id": "legs",
@@ -160,6 +310,33 @@
       "квадрицепс",
       "бицепс бедра",
       "икры"
-    ]
+    ],
+    "context": {
+      "applies_when": [
+        "lower-body strength or size wanted",
+        "squat or hinge pattern available"
+      ],
+      "best_for": [
+        "quadriceps, hamstring and calf volume",
+        "athletic lower-body power"
+      ],
+      "avoid_when": [
+        "knee or hip pain limits loading",
+        "recovery from running is poor"
+      ],
+      "tradeoffs": [
+        "large muscle mass trades systemic fatigue",
+        "leg volume competes with conditioning"
+      ],
+      "pairs_with": ["glutes", "core", "unilateral"],
+      "evidence": [
+        {
+          "fact_id": "standing-calf-raise-gastrocnemius"
+        },
+        {
+          "fact_id": "seated-leg-curl-hamstrings"
+        }
+      ]
+    }
   }
 ]

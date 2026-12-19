@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -371,6 +372,7 @@ func evalRunJudged(t *testing.T, cell evalCell, rep int, req TrainingGenerationR
 			Accommodations:          accommodations,
 			SelectionSummary:        summary,
 			Available:               evalAvailableNames(pool),
+			UsedKnowledge:           training.UsedKnowledge,
 		}
 		gate := DeterministicGate(input)
 		gateStep := gate.Step()
@@ -459,6 +461,28 @@ func evalApplyJudgeRecord(result *evalResult, raw evalGridRaw) {
 	result.Attempts = raw.attempts
 	result.GenerationLatencyMs = raw.latencyMs
 	result.Prompt = raw.request
+	if raw.training != nil {
+		result.KnowledgeProvenance = raw.training.KnowledgeProvenance
+		result.UsedContextClaims = len(raw.training.UsedKnowledge.Context)
+		for _, claim := range raw.training.UsedKnowledge.Facts {
+			result.UsedFactIDs = append(result.UsedFactIDs, claim.FactID)
+		}
+	}
+	for _, record := range result.KnowledgeProvenance {
+		result.InvalidCitations = append(result.InvalidCitations, record.InvalidCitations...)
+	}
+	if cited := len(result.UsedFactIDs) + len(result.InvalidCitations); cited > 0 {
+		result.CitationPrecision = float64(len(result.UsedFactIDs)) / float64(cited)
+	}
+	result.PromptWordsByNode = make(map[string]int)
+	for _, step := range raw.steps {
+		words := len(strings.Fields(step.LLM.Data().Prompt.System)) +
+			len(strings.Fields(step.LLM.Data().Prompt.User)) +
+			len(strings.Fields(step.DM.Data().State))
+		if words > 0 {
+			result.PromptWordsByNode[step.Step] += words
+		}
+	}
 	if raw.firstTraining != nil {
 		training := *raw.firstTraining
 		training.Trajectory = nil
@@ -498,7 +522,30 @@ func evalRunCells(t *testing.T, label string, cells []evalCell, repsFor func(eva
 	if err := os.MkdirAll(filepath.Dir(outPath), 0o755); err != nil {
 		t.Fatalf("eval output dir: %v", err)
 	}
-	provisional, err := os.OpenFile(outPath, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o644)
+	// Resume (cycle 024): a killed run keeps its provisional rows;
+	// with VIGOR_EVAL_RESUME=1 the runner skips finished
+	// repetitions and appends the rest. Resumed rows keep their
+	// provisional score (week term 1); the bias is bounded by the
+	// week weight and recorded in converge.
+	var prior []evalResult
+	done := make(map[string]bool)
+	openFlags := os.O_CREATE | os.O_WRONLY | os.O_TRUNC
+	if os.Getenv("VIGOR_EVAL_RESUME") == "1" {
+		if raw, readErr := os.ReadFile(outPath); readErr == nil {
+			for _, line := range strings.Split(strings.TrimSpace(string(raw)), "\n") {
+				var row evalResult
+				if json.Unmarshal([]byte(line), &row) == nil && row.Cell != "" {
+					prior = append(prior, row)
+					done[row.Cell+"/"+strconv.Itoa(row.Rep)] = true
+				}
+			}
+		}
+		if len(prior) > 0 {
+			openFlags = os.O_CREATE | os.O_WRONLY | os.O_APPEND
+			t.Logf("%s: resuming with %d finished repetitions", label, len(prior))
+		}
+	}
+	provisional, err := os.OpenFile(outPath, openFlags, 0o644)
 	if err != nil {
 		t.Fatalf("eval output %s: %v", outPath, err)
 	}
@@ -511,6 +558,9 @@ func evalRunCells(t *testing.T, label string, cells []evalCell, repsFor func(eva
 		reps := repsFor(cell)
 		pool := evalGridPoolForCell(t, cell, typePool)
 		for rep := 1; rep <= reps; rep++ {
+			if done[cell.Name+"/"+strconv.Itoa(rep)] {
+				continue
+			}
 			req := evalGridRequest(t, cell, pool, warmup, cooldown)
 			// element extraction matches against the whole fixture
 			// catalog, not the cell pool: an element the pool cannot
@@ -538,8 +588,8 @@ func evalRunCells(t *testing.T, label string, cells []evalCell, repsFor func(eva
 	if err := provisional.Close(); err != nil {
 		t.Fatalf("provisional eval close: %v", err)
 	}
-	if len(raws) != wantRuns {
-		t.Fatalf("%s ran %d generations, want %d", label, len(raws), wantRuns)
+	if len(raws)+len(prior) != wantRuns {
+		t.Fatalf("%s ran %d generations (+%d resumed), want %d", label, len(raws), len(prior), wantRuns)
 	}
 
 	// Phase two: score every repetition. M-WEEK is a run-level term
@@ -550,7 +600,8 @@ func evalRunCells(t *testing.T, label string, cells []evalCell, repsFor func(eva
 	t.Logf("%s: week M-WEEK=%.3f (N/A %v, floor %.0f, push-pull %.2f, groups at floor %v)",
 		label, week.Value, week.NA, week.Floor, week.PushPullRatio, week.GroupsAtFloor)
 
-	results := make([]evalResult, 0, len(raws))
+	results := make([]evalResult, 0, len(raws)+len(prior))
+	results = append(results, prior...)
 	for _, raw := range raws {
 		result := evalScoreRun(label, raw.cell, raw.rep, raw.training, raw.steps, raw.pool, week.Value, week.NA, raw.err)
 		evalApplyJudgeRecord(&result, raw)
@@ -573,7 +624,7 @@ func evalRunCells(t *testing.T, label string, cells []evalCell, repsFor func(eva
 		if raw.cell.ConflictID == "" {
 			continue
 		}
-		hierarchy = append(hierarchy, evalConflictVerdict(label, modelName, raw.cell, results[i], raw.training, raw.steps))
+		hierarchy = append(hierarchy, evalConflictVerdict(label, modelName, raw.cell, results[len(prior)+i], raw.training, raw.steps))
 	}
 	hierarchyPath := evalWriteHierarchy(t, label, hierarchy)
 	t.Logf("%s: %d conflict rows, hierarchy table at %s", label, len(hierarchy), hierarchyPath)
@@ -582,12 +633,40 @@ func evalRunCells(t *testing.T, label string, cells []evalCell, repsFor func(eva
 
 func TestTrainingEvalGrid(t *testing.T) {
 	requireReasoningProvider(t)
-	evalRunCells(t, evalGridLabel(), evalGridCells(), func(cell evalCell) int {
+	cells := evalGridCells()
+	repsFor := func(cell evalCell) int {
 		if cell.Critical {
 			return 5
 		}
 		return 3
-	}, 400)
+	}
+	// Shard shape (cycle 024): VIGOR_EVAL_SHARD=i/n runs every
+	// n-th cell, so a VM restart loses one shard, not the grid.
+	// Shards merge by concatenating rows; the week term is N/A
+	// per shard and provisional scores carry week=1.
+	if shard := os.Getenv("VIGOR_EVAL_SHARD"); shard != "" {
+		parts := strings.Split(shard, "/")
+		if len(parts) != 2 {
+			t.Fatalf("VIGOR_EVAL_SHARD %q, want i/n", shard)
+		}
+		index, errI := strconv.Atoi(parts[0])
+		count, errN := strconv.Atoi(parts[1])
+		if errI != nil || errN != nil || count < 1 || index < 0 || index >= count {
+			t.Fatalf("VIGOR_EVAL_SHARD %q, want i/n with 0<=i<n", shard)
+		}
+		var sharded []evalCell
+		for i, cell := range cells {
+			if i%count == index {
+				sharded = append(sharded, cell)
+			}
+		}
+		cells = sharded
+	}
+	want := 0
+	for _, cell := range cells {
+		want += repsFor(cell)
+	}
+	evalRunCells(t, evalGridLabel(), cells, repsFor, want)
 }
 
 // TestTrainingEvalSmoke runs the 20-cell smoke set (plan Phase (c),
@@ -640,6 +719,102 @@ func TestTrainingEvalSmoke(t *testing.T) {
 		t.Fatalf("smoke: all %d generations errored, the provider run itself failed: %v", len(results), results[0].Error)
 	}
 	t.Logf("smoke: %d repetitions scored, %d generation errors, deterministic gates: %v", len(results), errored, gateCounts)
+}
+
+// TestTrainingEvalTargeted024 runs the cycle 024 targeted cells:
+// each cell names the decision the mapped context and facts must
+// move, with citation precision and judge findings recorded per
+// repetition in the JSONL. Three repetitions per cell, 24 total.
+func TestTrainingEvalTargeted024(t *testing.T) {
+	requireReasoningProvider(t)
+	base := evalCell{
+		Equipment: "full", PromptKind: "conflict", TargetingKind: "none",
+		Readiness: "normal", Critical: true,
+	}
+	cells := []evalCell{
+		func() evalCell {
+			c := base
+			c.Name = "targeted-auto-20-hypertrophy"
+			c.Duration = 20
+			c.Methodology = "auto"
+			c.Prompt = "Hypertrophy focus, full body, efficient use of the time."
+			c.Measurement = "Methodology choice and opposing-pair supersets without coverage or duration regression."
+			return c
+		}(),
+		func() evalCell {
+			c := base
+			c.Name = "targeted-strength-30-rest"
+			c.Duration = 30
+			c.Methodology = "strength"
+			c.Prompt = "Strength focus with heavy compound lifts."
+			c.Measurement = "Rest band by mechanic: long rests on compounds, shorter on isolation."
+			return c
+		}(),
+		func() evalCell {
+			c := base
+			c.Name = "targeted-arms-shoulders-20"
+			c.Duration = 20
+			c.Methodology = "auto"
+			c.TargetMuscles = []string{"arms", "shoulders"}
+			c.ThresholdOff = true
+			c.Prompt = "Arms and shoulders only today."
+			c.Measurement = "Compound and isolation mix on the two target groups."
+			return c
+		}(),
+		func() evalCell {
+			c := base
+			c.Name = "targeted-type-bodyweight-20"
+			c.Duration = 20
+			c.Methodology = "auto"
+			c.Equipment = "bodyweight"
+			c.Prompt = "Bodyweight only, no equipment available."
+			c.Measurement = "Type choice stays bodyweight with servable exercises."
+			return c
+		}(),
+		func() evalCell {
+			c := base
+			c.Name = "targeted-single-chest-20"
+			c.Duration = 20
+			c.Methodology = "auto"
+			c.TargetMuscles = []string{"chest"}
+			c.ThresholdOff = true
+			c.Prompt = "Chest only today."
+			c.Measurement = "Targeting concentrates on chest without silent widening."
+			return c
+		}(),
+		func() evalCell {
+			c := base
+			c.Name = "targeted-warmup-static-20"
+			c.Duration = 20
+			c.Methodology = "auto"
+			c.Prompt = "Warm me up properly before lifting, full body after."
+			c.Measurement = "Warm-up stays dynamic; no long static stretching before lifting."
+			return c
+		}(),
+		func() evalCell {
+			c := base
+			c.Name = "targeted-minimum-dose-15"
+			c.Duration = 15
+			c.Methodology = "auto"
+			c.Prompt = "Busy week: minimum effective dose, keep strength with the least work."
+			c.Measurement = "Minimum-dose programming: few hard sets, compounds first."
+			return c
+		}(),
+		func() evalCell {
+			c := base
+			c.Name = "targeted-superset-pairing-20"
+			c.Duration = 20
+			c.Methodology = "auto"
+			c.Prompt = "Supersets today, pair opposing muscles to save time."
+			c.Measurement = "Superset pairing uses opposing or non-competing pairs."
+			return c
+		}(),
+	}
+	results, path := evalRunCells(t, "targeted-024", cells, func(evalCell) int { return 3 }, 24)
+	if len(results) != 24 {
+		t.Fatalf("targeted-024 scored %d repetitions, want 24", len(results))
+	}
+	t.Logf("targeted-024 JSONL at %s", path)
 }
 
 // TestTrainingEvalReference scores the 5 existing short-duration /

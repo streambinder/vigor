@@ -271,29 +271,20 @@ func targetingWhyLine(targetingStep model.ModelStep, muscles []string, goals []m
 }
 
 // deriveWhyDetail fills a derive why-line with state text: the
-// accepted goal descriptions for the goal factor, the accepted
-// equipment names for the equipment factor. The other factors need
-// no fill: the request names the methodology or Type itself, and
-// the article has no title to quote.
+// accepted goal IDs for the goal factor, the accepted equipment
+// names for the equipment factor. Goal descriptions are execution
+// recipes with rep ranges copy must not parrot as session claims
+// (cycle 024 description split); the decision context reaches copy
+// through used knowledge. The other factors need no fill: the
+// request names the methodology or Type itself, and the article
+// has no title to quote.
 func deriveWhyDetail(in whyTrailInput, factor string) string {
 	if in.derived == nil {
 		return ""
 	}
 	switch factor {
 	case "goal":
-		byID := make(map[string]string, len(in.req.AllGoals))
-		for _, g := range in.req.AllGoals {
-			byID[g.ID] = g.Description
-		}
-		var descriptions []string
-		for _, id := range in.derived.Goals {
-			if desc, ok := byID[id]; ok && desc != "" {
-				descriptions = append(descriptions, id+": "+desc)
-			} else {
-				descriptions = append(descriptions, id)
-			}
-		}
-		return joinNonEmpty(descriptions, ", ")
+		return joinNonEmpty(in.derived.Goals, ", ")
 	case "equipment":
 		return joinNonEmpty(in.derived.Equipment, ", ")
 	default:

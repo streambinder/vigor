@@ -11,10 +11,16 @@ class TrainingReference {
   final String excerpt;
   @JsonKey(name: 'url', defaultValue: '')
   final String url;
+  @JsonKey(name: 'fact_id')
+  final String? factId;
+  @JsonKey(name: 'node')
+  final String? node;
 
   TrainingReference({
     required this.excerpt,
     required this.url,
+    this.factId,
+    this.node,
   });
 
   factory TrainingReference.fromJson(Map<String, dynamic> json) => _$TrainingReferenceFromJson(json);

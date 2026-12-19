@@ -236,6 +236,9 @@ type Strategy struct {
 	// methodology was chosen against stays reviewable.
 	Slots      []float64 `json:"slots,omitempty"`
 	SlotMargin int       `json:"slot_margin,omitempty"` // minutes held back from the budget
+	// FactIDs are the mapped facts this node cited as used
+	// (cycle 024); code resolves them against the injected set.
+	FactIDs []string `json:"fact_ids,omitempty"`
 }
 
 // MuscleTargeting is the output of the muscle targeting node.
@@ -301,6 +304,7 @@ type ExerciseSelection struct {
 	// for, what opposed it, and who won.
 	Elements  []ExplicitElement `json:"elements,omitempty"`
 	Conflicts []ConflictRecord  `json:"conflicts,omitempty"`
+	FactIDs   []string          `json:"fact_ids,omitempty"`
 }
 
 // ReservationRecord is one coverage slot booked before selection
@@ -355,7 +359,8 @@ type ProgrammedRoutine struct {
 type LoadProgramming struct {
 	Summarizable
 	Routines    []ProgrammedRoutine `json:"routines"`
-	FactIndices []int               `json:"fact_indices,omitempty"` // references to [FACTS] used
+	FactIDs     []string            `json:"fact_ids,omitempty"`     // mapped facts cited as used
+	FactIndices []int               `json:"fact_indices,omitempty"` // legacy index citations, resolved then dropped
 }
 
 // DecisionReason is one reason line for the creative copy node: the
@@ -401,10 +406,32 @@ type PoseSelection struct {
 	Summarizable
 	Poses    []SelectedPose     `json:"poses"`
 	Excluded []ExcludedExercise `json:"excluded,omitempty"`
+	FactIDs  []string           `json:"fact_ids,omitempty"`
 }
 
 // CreativeCopy is the output of the creative copy node.
 type CreativeCopy struct {
 	Name        string `json:"name"`
 	Description string `json:"description"`
+}
+
+// NodeFactCaps is the per-node mapped-fact cap (cycle 024,
+// Q-006): pinned core plus semantic ranking inside the node,
+// never past the cap. Structure is deterministic and receives
+// none; copy and judge receive used claims only.
+var NodeFactCaps = map[GenerationStep]int{
+	StepDeriveParams:     2,
+	StepAnalyzeRecovery:  2,
+	StepReviewHistory:    2,
+	StepCheckConstraints: 2,
+	StepPickType:         2,
+	StepPickStrategy:     3,
+	StepTargetMuscles:    3,
+	StepSelectExercises:  4,
+	StepProgramLoad:      4,
+	StepSelectPoses:      4,
+	StepProgramFlow:      4,
+	StepWriteCopy:        3,
+	StepStructure:        0,
+	StepRefineTraining:   3,
 }

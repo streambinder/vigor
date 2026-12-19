@@ -11,10 +11,13 @@ class ExerciseType {
   final String id;
   @JsonKey(name: 'aliases')
   final List<String>? aliases;
+  @JsonKey(name: 'context')
+  final Map<String, dynamic>? context;
 
   ExerciseType({
     required this.id,
     this.aliases,
+    this.context,
   });
 
   factory ExerciseType.fromJson(Map<String, dynamic> json) => _$ExerciseTypeFromJson(json);

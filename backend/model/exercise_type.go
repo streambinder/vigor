@@ -4,6 +4,7 @@ import (
 	"time"
 
 	"github.com/lib/pq"
+	"gorm.io/datatypes"
 )
 
 // ExerciseType is one entry of the Type vocabulary: the exercise
@@ -13,6 +14,7 @@ import (
 type ExerciseType struct {
 	ID      string         `gorm:"type:varchar(255);primaryKey" json:"id"`
 	Aliases pq.StringArray `gorm:"type:text[]" json:"aliases,omitempty"`
+	Context datatypes.JSON `gorm:"type:jsonb;column:context" json:"context,omitempty"`
 
 	CreatedAt time.Time `json:"-"`
 	UpdatedAt time.Time `json:"-"`
@@ -25,7 +27,38 @@ type ExerciseType struct {
 type ExerciseFlag struct {
 	ID      string         `gorm:"type:varchar(255);primaryKey" json:"id"`
 	Aliases pq.StringArray `gorm:"type:text[]" json:"aliases,omitempty"`
+	Context datatypes.JSON `gorm:"type:jsonb;column:context" json:"context,omitempty"`
 
 	CreatedAt time.Time `json:"-"`
 	UpdatedAt time.Time `json:"-"`
+}
+
+// GetContext decodes the structured decision context.
+func (t ExerciseType) GetContext() KnowledgeContext {
+	return ParseKnowledgeContext(t.Context)
+}
+
+// SetContext encodes the structured decision context.
+func (t *ExerciseType) SetContext(ctx KnowledgeContext) error {
+	data, err := MarshalKnowledgeContext(ctx)
+	if err != nil {
+		return err
+	}
+	t.Context = data
+	return nil
+}
+
+// GetContext decodes the structured decision context.
+func (f ExerciseFlag) GetContext() KnowledgeContext {
+	return ParseKnowledgeContext(f.Context)
+}
+
+// SetContext encodes the structured decision context.
+func (f *ExerciseFlag) SetContext(ctx KnowledgeContext) error {
+	data, err := MarshalKnowledgeContext(ctx)
+	if err != nil {
+		return err
+	}
+	f.Context = data
+	return nil
 }

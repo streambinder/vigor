@@ -27,7 +27,7 @@ func StreamNodeLoadSystem(qw422016 *qt422016.Writer, methodology *model.Methodol
 
 Output a JSON object with:
 - routines: array of {type, blocks: [{activities: [{exercise_id, reps, duration, weight_kg, rest, modifiers}], repeats, rest}], rest}
-- fact_indices: array of integer indices referencing [FACTS] used (empty array if none)
+- fact_ids: array of [FACTS] IDs you used (empty array if none)
 - summary: one-sentence plain-language description of the programming approach (e.g. "emphasizes weighted pushing movements with moderate volume and longer rest periods for strength"), written conversationally without technical jargon
 
 Produce one routine per phase present in the exercise list (warmup, work, cooldown). Routine type must be one of "warmup", "work", "cooldown" — never the methodology name.
@@ -111,7 +111,8 @@ func StreamNodeLoadUser(qw422016 *qt422016.Writer,
 	intensityTarget string,
 	modifiers []model.Modifier,
 	modifierVariants map[string][]float64,
-	facts []model.Fact,
+	facts string,
+	knowledgeNote string,
 	equipmentIDs []string,
 	favoriteEquipmentIDs []string,
 	skipWarmupCooldown bool,
@@ -244,18 +245,17 @@ Equipment: `)
 	}
 	qw422016.N().S(`
 `)
-	if len(facts) > 0 {
+	if knowledgeNote != "" {
 		qw422016.N().S(`
-[FACTS]
 `)
-		for i, fact := range facts {
-			qw422016.N().S(`- [F`)
-			qw422016.N().D(i)
-			qw422016.N().S(`] `)
-			qw422016.E().S(fact.Content)
-			qw422016.N().S(`
+		qw422016.E().S(knowledgeNote)
+		qw422016.N().S(`
 `)
-		}
+	}
+	if facts != "" {
+		qw422016.N().S(`
+`)
+		qw422016.E().S(facts)
 		qw422016.N().S(`
 `)
 	}
@@ -277,7 +277,8 @@ func WriteNodeLoadUser(qq422016 qtio422016.Writer,
 	intensityTarget string,
 	modifiers []model.Modifier,
 	modifierVariants map[string][]float64,
-	facts []model.Fact,
+	facts string,
+	knowledgeNote string,
 	equipmentIDs []string,
 	favoriteEquipmentIDs []string,
 	skipWarmupCooldown bool,
@@ -286,7 +287,7 @@ func WriteNodeLoadUser(qq422016 qtio422016.Writer,
 	targetRounds int,
 ) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamNodeLoadUser(qw422016, exercises, exerciseModes, weightedExercises, progressions, volumeTarget, intensityTarget, modifiers, modifierVariants, facts, equipmentIDs, favoriteEquipmentIDs, skipWarmupCooldown, duration, requestedProgram, targetRounds)
+	StreamNodeLoadUser(qw422016, exercises, exerciseModes, weightedExercises, progressions, volumeTarget, intensityTarget, modifiers, modifierVariants, facts, knowledgeNote, equipmentIDs, favoriteEquipmentIDs, skipWarmupCooldown, duration, requestedProgram, targetRounds)
 	qt422016.ReleaseWriter(qw422016)
 }
 
@@ -299,7 +300,8 @@ func NodeLoadUser(
 	intensityTarget string,
 	modifiers []model.Modifier,
 	modifierVariants map[string][]float64,
-	facts []model.Fact,
+	facts string,
+	knowledgeNote string,
 	equipmentIDs []string,
 	favoriteEquipmentIDs []string,
 	skipWarmupCooldown bool,
@@ -308,7 +310,7 @@ func NodeLoadUser(
 	targetRounds int,
 ) string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WriteNodeLoadUser(qb422016, exercises, exerciseModes, weightedExercises, progressions, volumeTarget, intensityTarget, modifiers, modifierVariants, facts, equipmentIDs, favoriteEquipmentIDs, skipWarmupCooldown, duration, requestedProgram, targetRounds)
+	WriteNodeLoadUser(qb422016, exercises, exerciseModes, weightedExercises, progressions, volumeTarget, intensityTarget, modifiers, modifierVariants, facts, knowledgeNote, equipmentIDs, favoriteEquipmentIDs, skipWarmupCooldown, duration, requestedProgram, targetRounds)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016

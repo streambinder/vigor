@@ -74,12 +74,17 @@ type TrainingGenerationRequest struct {
 	Duration             int
 	RecentTrainings      []model.Training
 	RecentFeedback       map[uuid.UUID]model.TrainingFeedback
-	Facts                []model.Fact
-	SkipWarmupCooldown   bool
-	CalibrationGaps      map[string]int
-	HealthSnapshot       *model.HealthSnapshot
-	RecentHR             map[uuid.UUID]*model.HealthExerciseSession
-	RecentExerciseIDs    []string
+	// Knowledge is the mapped context/facts pipeline (cycle 024):
+	// facts filtered and capped per node, small-vocabulary context.
+	Knowledge NodeKnowledge
+	// Tracker accumulates knowledge provenance across the derive
+	// pre-step and the DAG; nil creates a fresh one in the DAG.
+	Tracker            *KnowledgeTracker
+	SkipWarmupCooldown bool
+	CalibrationGaps    map[string]int
+	HealthSnapshot     *model.HealthSnapshot
+	RecentHR           map[uuid.UUID]*model.HealthExerciseSession
+	RecentExerciseIDs  []string
 
 	// FreeText, when non-empty, marks the request as prompt-analyzed: the derive
 	// params pre-step deduces the tuning parameters from the raw prompt
@@ -185,11 +190,14 @@ func getLLM(stage Stage, modelName string) LLM {
 }
 
 type FlowGenerationRequest struct {
-	Profile            model.Profile
-	Muscles            []string
-	MusclesFromRecent  bool
-	Exercises          []model.Exercise
-	Facts              []model.Fact
+	Profile           model.Profile
+	Muscles           []string
+	MusclesFromRecent bool
+	Exercises         []model.Exercise
+	Knowledge         NodeKnowledge
+	// MobilityContext is the shared mobility methodology context
+	// the flow nodes may read (Q-010); nil when unavailable.
+	MobilityContext    *model.KnowledgeContext
 	UserPrompt         string
 	Duration           int // minutes
 	CorrectionHint     string
@@ -223,6 +231,7 @@ type FlowGenerationRequest struct {
 type flowLLMOutput struct {
 	Name        string           `json:"name"`
 	Description string           `json:"description"`
+	FactIDs     []string         `json:"fact_ids"`
 	FactIndices []int            `json:"fact_indices"`
 	Poses       []model.FlowPose `json:"poses"`
 }

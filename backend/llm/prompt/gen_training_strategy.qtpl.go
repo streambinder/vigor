@@ -25,6 +25,7 @@ Output a JSON object with:
 - methodology: string (methodology ID)
 - volume_target: "low" | "moderate" | "high"
 - intensity_target: "low" | "moderate" | "high"
+- fact_ids: array of [FACTS] IDs you used (empty array if none)
 
 `)
 	if methodology != nil {
@@ -56,6 +57,12 @@ Available methodologies (pick one):
 			qw422016.N().D(count)
 			qw422016.N().S(` compatible exercises]: `)
 			qw422016.E().S(m.Description)
+			ctx := m.GetContext().Compact()
+
+			if ctx != "" {
+				qw422016.N().S(` Context: `)
+				qw422016.E().S(ctx)
+			}
 			qw422016.N().S(`
 `)
 		}
@@ -90,6 +97,7 @@ func StreamNodeStrategyUser(qw422016 *qt422016.Writer,
 	userPrompt string,
 	duration int,
 	skipWarmupCooldown bool,
+	facts string,
 ) {
 	qw422016.N().S(`Duration: `)
 	qw422016.N().D(duration)
@@ -109,6 +117,12 @@ Goals:
 			qw422016.E().S(goal.ID)
 			qw422016.N().S(`: `)
 			qw422016.E().S(goal.Description)
+			ctx := goal.GetContext().Compact()
+
+			if ctx != "" {
+				qw422016.N().S(` Context: `)
+				qw422016.E().S(ctx)
+			}
 			qw422016.N().S(`
 `)
 		}
@@ -143,6 +157,13 @@ User request: `)
 		qw422016.N().S(`
 `)
 	}
+	if facts != "" {
+		qw422016.N().S(`
+`)
+		qw422016.E().S(facts)
+		qw422016.N().S(`
+`)
+	}
 	qw422016.N().S(`
 `)
 }
@@ -156,9 +177,10 @@ func WriteNodeStrategyUser(qq422016 qtio422016.Writer,
 	userPrompt string,
 	duration int,
 	skipWarmupCooldown bool,
+	facts string,
 ) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamNodeStrategyUser(qw422016, goals, healthVolumeModifier, healthIntensityModifier, healthRationale, historyFacts, userPrompt, duration, skipWarmupCooldown)
+	StreamNodeStrategyUser(qw422016, goals, healthVolumeModifier, healthIntensityModifier, healthRationale, historyFacts, userPrompt, duration, skipWarmupCooldown, facts)
 	qt422016.ReleaseWriter(qw422016)
 }
 
@@ -171,9 +193,10 @@ func NodeStrategyUser(
 	userPrompt string,
 	duration int,
 	skipWarmupCooldown bool,
+	facts string,
 ) string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WriteNodeStrategyUser(qb422016, goals, healthVolumeModifier, healthIntensityModifier, healthRationale, historyFacts, userPrompt, duration, skipWarmupCooldown)
+	WriteNodeStrategyUser(qb422016, goals, healthVolumeModifier, healthIntensityModifier, healthRationale, historyFacts, userPrompt, duration, skipWarmupCooldown, facts)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016

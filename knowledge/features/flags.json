@@ -12,7 +12,31 @@
       "plyo",
       "jumps",
       "salti"
-    ]
+    ],
+    "context": {
+      "applies_when": ["jump or power goal", "landing technique is sound"],
+      "best_for": [
+        "countermovement jump and explosiveness",
+        "sports power development"
+      ],
+      "avoid_when": [
+        "joint pain or poor landing control",
+        "fatigue is already high"
+      ],
+      "tradeoffs": [
+        "impact trades recovery and joint stress",
+        "quality drops fast with fatigue"
+      ],
+      "pairs_with": ["sports", "unilateral"],
+      "evidence": [
+        {
+          "fact_id": "plyometric-jump-performance"
+        },
+        {
+          "fact_id": "neuromuscular-training-acl-risk"
+        }
+      ]
+    }
   },
   {
     "id": "ballistic",
@@ -25,7 +49,22 @@
       "баллистический",
       "throws",
       "lanci"
-    ]
+    ],
+    "context": {
+      "applies_when": ["throwing power wanted", "safe release space available"],
+      "best_for": ["rate of force development", "upper-body power expression"],
+      "avoid_when": ["no safe throwing area", "shoulder pain reported"],
+      "tradeoffs": [
+        "release trades load control for velocity",
+        "equipment and space constrain use"
+      ],
+      "pairs_with": ["sports", "plyometric"],
+      "evidence": [
+        {
+          "product_rule": "throws and jumps with full acceleration intent"
+        }
+      ]
+    }
   },
   {
     "id": "isometric",
@@ -38,7 +77,37 @@
       "изометрический",
       "holds",
       "tenute"
-    ]
+    ],
+    "context": {
+      "applies_when": [
+        "pain limits dynamic loading",
+        "specific joint angle targeted"
+      ],
+      "best_for": [
+        "tendon pain relief and rehab loading",
+        "blood-pressure-friendly strength work"
+      ],
+      "avoid_when": [
+        "full-range hypertrophy priority",
+        "angle transfer is needed broadly"
+      ],
+      "tradeoffs": [
+        "angle specificity trades general transfer",
+        "no movement skill stimulus"
+      ],
+      "pairs_with": ["rehabilitation", "eccentric_emphasis"],
+      "evidence": [
+        {
+          "fact_id": "isometric-angle-specificity"
+        },
+        {
+          "fact_id": "patellar-isometric-pain-relief"
+        },
+        {
+          "fact_id": "isometric-training-blood-pressure"
+        }
+      ]
+    }
   },
   {
     "id": "eccentric_emphasis",
@@ -52,7 +121,34 @@
       "эксцентрический",
       "negatives",
       "negative"
-    ]
+    ],
+    "context": {
+      "applies_when": [
+        "tendon loading or deceleration goal",
+        "controlled lowering wanted"
+      ],
+      "best_for": [
+        "hamstring injury prevention",
+        "lengthened-position strength"
+      ],
+      "avoid_when": [
+        "soreness would disrupt the week",
+        "novice technique not established"
+      ],
+      "tradeoffs": [
+        "eccentric load trades soreness for stimulus",
+        "slow lowering lengthens sets"
+      ],
+      "pairs_with": ["unilateral", "rehabilitation"],
+      "evidence": [
+        {
+          "fact_id": "nordic-hamstring-injury-prevention"
+        },
+        {
+          "fact_id": "eccentric-vs-concentric-hypertrophy"
+        }
+      ]
+    }
   },
   {
     "id": "olympic_weightlifting",
@@ -68,7 +164,31 @@
       "snatch",
       "strappo",
       "slancio"
-    ]
+    ],
+    "context": {
+      "applies_when": [
+        "explosive full-body power wanted",
+        "technique coaching available"
+      ],
+      "best_for": [
+        "power and athletic coordination",
+        "high force at high velocity"
+      ],
+      "avoid_when": [
+        "technique not yet learned",
+        "shoulder or wrist limits overhead"
+      ],
+      "tradeoffs": [
+        "skill demand trades loading simplicity",
+        "fatigue quickly degrades technique"
+      ],
+      "pairs_with": ["sports", "plyometric"],
+      "evidence": [
+        {
+          "product_rule": "technical lifts need coaching and fresh state"
+        }
+      ]
+    }
   },
   {
     "id": "bfr",
@@ -83,7 +203,34 @@
       "restrição de fluxo sanguíneo",
       "окклюзия",
       "occlusion"
-    ]
+    ],
+    "context": {
+      "applies_when": [
+        "heavy loading not possible",
+        "rehabilitation context present"
+      ],
+      "best_for": [
+        "low-load strength and size stimulus",
+        "joint-sparing hypertrophy work"
+      ],
+      "avoid_when": [
+        "cuff screening or setup unavailable",
+        "user has vascular contraindications"
+      ],
+      "tradeoffs": [
+        "discomfort trades against light external load",
+        "setup and screening add friction"
+      ],
+      "pairs_with": ["rehabilitation", "machines_cables"],
+      "evidence": [
+        {
+          "fact_id": "bfr-low-load-strength-size"
+        },
+        {
+          "fact_id": "bfr-rehabilitation-strength"
+        }
+      ]
+    }
   },
   {
     "id": "variable_resistance",
@@ -98,7 +245,28 @@
       "chains",
       "catene",
       "accommodating resistance"
-    ]
+    ],
+    "context": {
+      "applies_when": [
+        "bands or chains available",
+        "lockout strength targeted"
+      ],
+      "best_for": [
+        "strength and power beyond constant load",
+        "squat and press sticking points"
+      ],
+      "avoid_when": ["setup time is scarce", "precise load tracking matters"],
+      "tradeoffs": [
+        "setup trades simplicity for overload profile",
+        "tension varies through range"
+      ],
+      "pairs_with": ["bands", "strength"],
+      "evidence": [
+        {
+          "fact_id": "accommodating-resistance-strength-power"
+        }
+      ]
+    }
   },
   {
     "id": "unstable_surface",
@@ -113,7 +281,28 @@
       "bosu",
       "stability ball",
       "palla di stabilità"
-    ]
+    ],
+    "context": {
+      "applies_when": [
+        "balance challenge explicitly wanted",
+        "rehab proprioception context"
+      ],
+      "best_for": ["balance practice at low load", "variety in core work"],
+      "avoid_when": ["strength or power is the goal", "fall risk is present"],
+      "tradeoffs": [
+        "instability trades force output",
+        "no clear advantage for healthy adults"
+      ],
+      "pairs_with": ["rehabilitation", "core"],
+      "evidence": [
+        {
+          "fact_id": "unstable-surface-no-advantage"
+        },
+        {
+          "fact_id": "balance-training-ankle-sprain"
+        }
+      ]
+    }
   },
   {
     "id": "unilateral",
@@ -129,6 +318,27 @@
       "un braccio",
       "one arm",
       "one leg"
-    ]
+    ],
+    "context": {
+      "applies_when": [
+        "side-to-side asymmetry present",
+        "single-limb sport demands"
+      ],
+      "best_for": [
+        "reducing inter-limb asymmetry",
+        "hip and knee control work"
+      ],
+      "avoid_when": [
+        "session time is very short",
+        "maximal bilateral load priority"
+      ],
+      "tradeoffs": ["two sides trade session time", "absolute load is lower"],
+      "pairs_with": ["legs", "glutes", "bodyweight"],
+      "evidence": [
+        {
+          "fact_id": "unilateral-training-reduces-asymmetry"
+        }
+      ]
+    }
   }
 ]

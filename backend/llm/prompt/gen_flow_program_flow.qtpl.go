@@ -26,7 +26,7 @@ func StreamFlowProgramFlowSystem(qw422016 *qt422016.Writer) {
 Output a JSON object with:
 - name: string (3-4 evocative words, a placeholder the copy step replaces — keep it short)
 - description: string (one sentence, a placeholder the copy step replaces — keep it short)
-- fact_indices: array of integer indices referencing [FACTS] used (empty array if none)
+- fact_ids: array of [FACTS] IDs you used (empty array if none)
 - poses: flat array of {exercise_id, duration, rest} in the selection order
 
 Rules:
@@ -60,7 +60,8 @@ func StreamGenFlowProgramFlow(qw422016 *qt422016.Writer,
 	targeting pipeline.MuscleTargeting,
 	constraints pipeline.ConstraintExtraction,
 	profile model.Profile,
-	facts []model.Fact,
+	facts string,
+	knowledgeNote string,
 	userPrompt string,
 	duration int,
 ) {
@@ -132,18 +133,17 @@ Accommodations applied: `)
 	}
 	qw422016.N().S(`
 `)
-	if len(facts) > 0 {
+	if knowledgeNote != "" {
 		qw422016.N().S(`
-[FACTS]
 `)
-		for i, fact := range facts {
-			qw422016.N().S(`- [F`)
-			qw422016.N().D(i)
-			qw422016.N().S(`] `)
-			qw422016.E().S(fact.Content)
-			qw422016.N().S(`
+		qw422016.E().S(knowledgeNote)
+		qw422016.N().S(`
 `)
-		}
+	}
+	if facts != "" {
+		qw422016.N().S(`
+`)
+		qw422016.E().S(facts)
 		qw422016.N().S(`
 `)
 	}
@@ -163,12 +163,13 @@ func WriteGenFlowProgramFlow(qq422016 qtio422016.Writer,
 	targeting pipeline.MuscleTargeting,
 	constraints pipeline.ConstraintExtraction,
 	profile model.Profile,
-	facts []model.Fact,
+	facts string,
+	knowledgeNote string,
 	userPrompt string,
 	duration int,
 ) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamGenFlowProgramFlow(qw422016, selection, targeting, constraints, profile, facts, userPrompt, duration)
+	StreamGenFlowProgramFlow(qw422016, selection, targeting, constraints, profile, facts, knowledgeNote, userPrompt, duration)
 	qt422016.ReleaseWriter(qw422016)
 }
 
@@ -177,12 +178,13 @@ func GenFlowProgramFlow(
 	targeting pipeline.MuscleTargeting,
 	constraints pipeline.ConstraintExtraction,
 	profile model.Profile,
-	facts []model.Fact,
+	facts string,
+	knowledgeNote string,
 	userPrompt string,
 	duration int,
 ) string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WriteGenFlowProgramFlow(qb422016, selection, targeting, constraints, profile, facts, userPrompt, duration)
+	WriteGenFlowProgramFlow(qb422016, selection, targeting, constraints, profile, facts, knowledgeNote, userPrompt, duration)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016

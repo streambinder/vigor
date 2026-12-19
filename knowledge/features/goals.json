@@ -1,7 +1,7 @@
 [
   {
     "id": "hypertrophy",
-    "description": "Hypertrophy occurs across 6-30 reps when taken near failure; prioritize 6-12 for compounds, 12-20 for isolation. Rest 2-3 min for compounds (allows more volume), 60-90s for isolation. Emphasize compound movements as primary exercises with isolation finishers. High training volume (3-4 sets per exercise). Progressive overload is key—increase weight when feedback shows too_easy.",
+    "description": "Prioritize 6-12 reps for compounds, 12-20 for isolation. Rest 2-3 min for compounds, 60-90s for isolation. Emphasize compound movements as primary exercises with isolation finishers. High training volume (3-4 sets per exercise). Increase weight when feedback shows too_easy.",
     "aliases": [
       "hypertrophy",
       "muscle building",
@@ -42,11 +42,38 @@
       "supersets": 0.3,
       "circuit": 0.2
     },
-    "preferred_hours": [17, 21]
+    "preferred_hours": [17, 21],
+    "context": {
+      "applies_when": [
+        "muscle size is the stated goal",
+        "weekly volume can accumulate"
+      ],
+      "best_for": [
+        "building muscle across muscle groups",
+        "progressive volume over weeks"
+      ],
+      "avoid_when": [
+        "maximal strength or peaking priority",
+        "recovery cannot support volume"
+      ],
+      "tradeoffs": [
+        "volume trades session length and fatigue",
+        "near-failure sets cost recovery"
+      ],
+      "pairs_with": ["strength", "supersets"],
+      "evidence": [
+        {
+          "fact_id": "weekly-volume-dose-response-fractional"
+        },
+        {
+          "fact_id": "proximity-to-failure-hypertrophy"
+        }
+      ]
+    }
   },
   {
     "id": "fat loss",
-    "description": "Favor high-energy-expenditure circuits and supersets. Rest 30-45s for circuits/HIIT, 60-90s for supersets between pairs. Include compound movements and metabolic finishers. Higher rep ranges (12-15+) with moderate weights. Balance resistance training with cardio elements for sustained caloric burn.",
+    "description": "Rest 30-45s for circuits/HIIT, 60-90s for supersets between pairs. Include compound movements and metabolic finishers. Higher rep ranges (12-15+) with moderate weights. Balance resistance training with cardio elements.",
     "aliases": [
       "fat loss",
       "lose weight",
@@ -93,11 +120,38 @@
       "emom": 0.2,
       "strength": 0.1
     },
-    "preferred_hours": [6, 10]
+    "preferred_hours": [6, 10],
+    "context": {
+      "applies_when": [
+        "body-fat reduction is the goal",
+        "adherence needs engaging sessions"
+      ],
+      "best_for": [
+        "energy expenditure with muscle retention",
+        "dense full-body training"
+      ],
+      "avoid_when": [
+        "maximal strength performance priority",
+        "recovery already compromised"
+      ],
+      "tradeoffs": [
+        "density trades load quality for expenditure",
+        "deficit context limits recovery capacity"
+      ],
+      "pairs_with": ["circuit", "hiit", "supersets"],
+      "evidence": [
+        {
+          "fact_id": "interval-training-time-efficiency-vo2max"
+        },
+        {
+          "product_rule": "resistance work retained to protect muscle"
+        }
+      ]
+    }
   },
   {
     "id": "toning",
-    "description": "Moderate resistance with higher reps (12-15) for muscular endurance and definition. Include both compound and isolation exercises for balanced muscle development. Rest 60-90s for compounds, 30-45s for isolation and supersets. Emphasize controlled movement quality and mind-muscle connection over heavy loads.",
+    "description": "Moderate resistance with higher reps (12-15). Include both compound and isolation exercises. Rest 60-90s for compounds, 30-45s for isolation and supersets. Emphasize controlled movement quality over heavy loads.",
     "aliases": [
       "toning",
       "muscle tone",
@@ -137,11 +191,38 @@
       "supersets": 0.3,
       "strength": 0.3
     },
-    "preferred_hours": [0, 24]
+    "preferred_hours": [0, 24],
+    "context": {
+      "applies_when": [
+        "definition and endurance wanted",
+        "moderate loads preferred"
+      ],
+      "best_for": [
+        "muscular endurance with balanced development",
+        "approachable moderate-intensity sessions"
+      ],
+      "avoid_when": [
+        "maximal size or strength priority",
+        "user wants heavy loading"
+      ],
+      "tradeoffs": [
+        "higher reps trade maximal load stimulus",
+        "moderate intensity slows strength gains"
+      ],
+      "pairs_with": ["circuit", "supersets", "strength"],
+      "evidence": [
+        {
+          "fact_id": "acsm-muscular-endurance-loading"
+        },
+        {
+          "product_rule": "toning is endurance and definition, not spot reduction"
+        }
+      ]
+    }
   },
   {
     "id": "posture",
-    "description": "Prioritize posterior chain strengthening and core stabilization. Address anterior-posterior imbalances: strengthen back, rear delts, external rotators while stretching tight anterior muscles. Include thoracic spine mobility work. Low-moderate intensity with controlled movements. Focus on proper alignment and body awareness throughout.",
+    "description": "Prioritize posterior chain strengthening and core stabilization. Strengthen back, rear delts, external rotators while stretching tight anterior muscles. Include thoracic spine mobility work. Low-moderate intensity with controlled movements.",
     "aliases": [
       "posture",
       "posture correction",
@@ -201,11 +282,38 @@
       "mobility": 0.4,
       "supersets": 0.2
     },
-    "preferred_hours": [0, 24]
+    "preferred_hours": [0, 24],
+    "context": {
+      "applies_when": [
+        "desk work or rounded shoulders",
+        "back and rear-delt weakness"
+      ],
+      "best_for": [
+        "posterior-chain and core strengthening",
+        "thoracic mobility with strength"
+      ],
+      "avoid_when": [
+        "acute pain needs clinical assessment",
+        "maximal performance is the goal"
+      ],
+      "tradeoffs": [
+        "corrective focus trades total training load",
+        "mobility work displaces heavier training"
+      ],
+      "pairs_with": ["mobility", "strength", "back", "core"],
+      "evidence": [
+        {
+          "fact_id": "core-anti-movement-training"
+        },
+        {
+          "fact_id": "shoulder-prevention-programme-elements"
+        }
+      ]
+    }
   },
   {
     "id": "rehabilitation",
-    "description": "Conservative intensity with high movement quality. Favor controlled range-of-motion exercises. CRITICAL: avoid exercises that aggravate injured areas listed in user profile. Progressive loading only after pain-free movement is established. Include proprioceptive and stabilization work. Longer rest periods (90-120s) for adequate recovery between sets.",
+    "description": "Conservative intensity with high movement quality. Favor controlled range-of-motion exercises. CRITICAL: avoid exercises that aggravate injured areas listed in user profile. Progressive loading only after pain-free movement is established. Include proprioceptive and stabilization work. Longer rest periods (90-120s) between sets.",
     "aliases": [
       "rehabilitation",
       "injury recovery",
@@ -250,11 +358,38 @@
       "mobility": 0.6,
       "strength": 0.4
     },
-    "preferred_hours": [0, 24]
+    "preferred_hours": [0, 24],
+    "context": {
+      "applies_when": [
+        "returning from injury or pain",
+        "pain-free movement not yet established"
+      ],
+      "best_for": [
+        "graded loading and movement quality",
+        "proprioception and stabilization work"
+      ],
+      "avoid_when": [
+        "pain escalates during loading",
+        "diagnosis requires clinical care first"
+      ],
+      "tradeoffs": [
+        "conservative load trades speed of progress",
+        "caution can underload healthy tissues"
+      ],
+      "pairs_with": ["mobility", "strength", "isometric"],
+      "evidence": [
+        {
+          "fact_id": "achilles-pain-monitoring-loading"
+        },
+        {
+          "fact_id": "patellar-isometric-pain-relief"
+        }
+      ]
+    }
   },
   {
     "id": "wellness",
-    "description": "Balanced full-body approach with moderate intensity suitable for sustainable long-term practice. Include stress-reducing elements: controlled breathing cues, mindful movement. Prioritize exercise variety to maintain engagement. Select accessible exercises with low injury risk. Rest periods 45-60s.",
+    "description": "Balanced full-body approach with moderate intensity. Include controlled breathing cues and mindful movement. Select accessible exercises with low injury risk. Rest periods 45-60s.",
     "aliases": [
       "wellness",
       "general fitness",
@@ -308,11 +443,38 @@
       "mobility": 0.2,
       "hiit": 0.2
     },
-    "preferred_hours": [6, 10]
+    "preferred_hours": [6, 10],
+    "context": {
+      "applies_when": [
+        "general health and stress relief",
+        "sustainable long-term practice wanted"
+      ],
+      "best_for": [
+        "balanced full-body moderate training",
+        "adherence through variety and enjoyment"
+      ],
+      "avoid_when": [
+        "specific performance target dominates",
+        "user wants maximal intensity"
+      ],
+      "tradeoffs": [
+        "balance trades peak adaptation in one quality",
+        "moderate dose slows visible progress"
+      ],
+      "pairs_with": ["circuit", "mobility", "endurance"],
+      "evidence": [
+        {
+          "fact_id": "positive-affect-predicts-adherence"
+        },
+        {
+          "product_rule": "accessible exercises with low injury risk"
+        }
+      ]
+    }
   },
   {
     "id": "flexibility",
-    "description": "Extended hold durations (30-60s per stretch). Progress from dynamic warm-up movements to static stretches. Focus on full range of motion work. Target common restriction areas: hip flexors, hamstrings, thoracic spine, shoulders. Minimal or no resistance—pure mobility and flexibility focus. Use duration field for all activities.",
+    "description": "Extended hold durations (30-60s per stretch). Progress from dynamic warm-up movements to static stretches. Focus on full range of motion work. Target common restriction areas: hip flexors, hamstrings, thoracic spine, shoulders. Minimal or no resistance. Use duration field for all activities.",
     "aliases": [
       "mobility",
       "flexibility",
@@ -354,11 +516,38 @@
     "methodology_weights": {
       "mobility": 1.0
     },
-    "preferred_hours": [18, 22]
+    "preferred_hours": [18, 22],
+    "context": {
+      "applies_when": [
+        "stiffness or restricted range reported",
+        "positions limited by mobility"
+      ],
+      "best_for": [
+        "range-of-motion gains over weeks",
+        "hip, hamstring, thoracic, shoulder range"
+      ],
+      "avoid_when": [
+        "maximal effort follows immediately",
+        "strength is the main goal"
+      ],
+      "tradeoffs": [
+        "long holds trade acute performance",
+        "range work adds little conditioning"
+      ],
+      "pairs_with": ["mobility", "posture"],
+      "evidence": [
+        {
+          "fact_id": "weekly-stretching-volume-rom"
+        },
+        {
+          "fact_id": "long-static-holds-flexibility-tradeoff"
+        }
+      ]
+    }
   },
   {
     "id": "sports",
-    "description": "Emphasize power and explosiveness: include plyometrics and speed work. Incorporate sport-specific movement patterns when identifiable from user prompt. Balance strength development with conditioning. Include agility, coordination, and reactive elements. Higher intensity with adequate rest (60-90s) to maintain movement quality.",
+    "description": "Include plyometrics and speed work. Incorporate sport-specific movement patterns when identifiable from user prompt. Balance strength development with conditioning. Include agility, coordination, and reactive elements. Rest 60-90s to maintain movement quality.",
     "aliases": [
       "sports",
       "athletic performance",
@@ -397,6 +586,33 @@
       "circuit": 0.2,
       "emom": 0.1
     },
-    "preferred_hours": [0, 24]
+    "preferred_hours": [0, 24],
+    "context": {
+      "applies_when": [
+        "athletic performance is the goal",
+        "power and speed qualities wanted"
+      ],
+      "best_for": [
+        "explosiveness, agility and conditioning",
+        "sport-pattern strength transfer"
+      ],
+      "avoid_when": [
+        "general health or rehab priority",
+        "fatigue already high from sport"
+      ],
+      "tradeoffs": [
+        "power work trades hypertrophy volume",
+        "high intensity raises recovery cost"
+      ],
+      "pairs_with": ["strength", "hiit", "plyometric"],
+      "evidence": [
+        {
+          "fact_id": "strength-specificity-transfer"
+        },
+        {
+          "fact_id": "plyometric-jump-performance"
+        }
+      ]
+    }
   }
 ]

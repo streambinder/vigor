@@ -9,8 +9,10 @@ import (
 	"github.com/rs/zerolog/log"
 	"github.com/streambinder/vigor/database"
 	"github.com/streambinder/vigor/llm"
+	"github.com/streambinder/vigor/llm/pipeline"
 	"github.com/streambinder/vigor/model"
 	"github.com/streambinder/vigor/util"
+	"gorm.io/datatypes"
 	"gorm.io/gorm"
 )
 
@@ -70,6 +72,10 @@ func refineTraining(userID uuid.UUID, trainingID string, critique string, reques
 		exerciseMuscles[ex.ID] = ex.Muscles
 	}
 
+	knowledge, err := loadNodeKnowledge([]model.Profile{ownerProfile}, nil, critique)
+	if err != nil {
+		return nil, err
+	}
 	var refined *model.Training
 	var refineStep model.ModelStep
 	var correctionHint string
@@ -81,6 +87,8 @@ func refineTraining(userID uuid.UUID, trainingID string, critique string, reques
 			Profiles:       []model.Profile{ownerProfile},
 			Candidates:     exercises,
 			CorrectionHint: correctionHint,
+			OriginalUsed:   usedFromReferences(&original),
+			Facts:          knowledge.FactsByNode[pipeline.StepRefineTraining],
 		})
 		if stepErr != nil {
 			return nil, stepErr
@@ -122,7 +130,7 @@ func refineTraining(userID uuid.UUID, trainingID string, critique string, reques
 	refined.UpdatedAt = time.Time{}
 	refined.GymID = original.GymID
 	refined.Gym = original.Gym
-	refined.References = original.References
+	refined.References = datatypes.NewJSONType(refined.UsedKnowledge.References())
 	refined.FactIndices = nil
 	refined.Goals = original.Goals
 	// the refined session's own request is the critique that produced it;

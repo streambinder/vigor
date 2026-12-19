@@ -89,19 +89,15 @@ func GenerateFlow(ctx context.Context, userID uuid.UUID, duration int, muscles [
 	}
 	exercises := mergeDeduplicateExercises(cooldownExercises, warmupExercises)
 
-	facts, err := rag.RetrieveUserFacts([]model.Profile{profile}, nil, prompt)
+	knowledge, err := loadNodeKnowledge([]model.Profile{profile}, nil, prompt)
 	if err != nil {
 		return nil, err
 	}
-	// filter to mobility/recovery/injury facts — strength programming facts are irrelevant for flow
-	filtered := facts[:0]
-	for _, f := range facts {
-		switch f.Area {
-		case model.AreaMobility, model.AreaRecovery, model.AreaInjury:
-			filtered = append(filtered, f)
-		}
+	var mobilityContext *model.KnowledgeContext
+	if methodology, err := rag.RetrieveMethodology("mobility"); err == nil && methodology != nil {
+		ctx := methodology.GetContext()
+		mobilityContext = &ctx
 	}
-	facts = filtered
 
 	// canonical lookup: normalize any incoming ID (lowercase, spaces/underscores→dashes)
 	// and resolve to the exact exercise ID from the retrieved pool — no DB round-trip needed
@@ -149,7 +145,8 @@ func GenerateFlow(ctx context.Context, userID uuid.UUID, duration int, muscles [
 			Muscles:            targetMuscles,
 			MusclesFromRecent:  musclesFromRecent,
 			Exercises:          exercises,
-			Facts:              facts,
+			Knowledge:          knowledge,
+			MobilityContext:    mobilityContext,
 			UserPrompt:         prompt,
 			Duration:           duration,
 			CorrectionHint:     correctionHint,
@@ -304,17 +301,7 @@ func GenerateFlow(ctx context.Context, userID uuid.UUID, duration int, muscles [
 		return nil, ErrMalformedFlow
 	}
 
-	// resolve fact indices → references
-	var refs []model.TrainingReference
-	for _, idx := range session.FactIndices {
-		if idx >= 0 && idx < len(facts) {
-			refs = append(refs, model.TrainingReference{
-				Excerpt: facts[idx].Content,
-				URL:     facts[idx].Reference,
-			})
-		}
-	}
-	session.References = datatypes.NewJSONType(refs)
+	session.References = datatypes.NewJSONType(session.UsedKnowledge.References())
 	session.FactIndices = nil
 	session.Trajectory = &model.Trajectory{Steps: steps}
 	if len(request) > 0 {
