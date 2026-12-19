@@ -130,10 +130,14 @@ func (f TrainingFeedback) Actuals() map[string]ActivityActual {
 	return actuals
 }
 
-// TrainingReference holds a resolved fact excerpt with its source URL.
+// TrainingReference holds a resolved used-fact claim with its
+// source URL and the node that cited it (cycle 024). Only used
+// facts become references; injected-but-uncited facts never do.
 type TrainingReference struct {
 	Excerpt string `json:"excerpt"`
 	URL     string `json:"url"`
+	FactID  string `json:"fact_id,omitempty"`
+	Node    string `json:"node,omitempty"`
 }
 
 // Training represents the entire training session with a UUID ID
@@ -149,9 +153,15 @@ type Training struct {
 	Muscles     pq.StringArray                          `gorm:"type:text[]" json:"muscles" prompt:"-"`
 	Request     string                                  `json:"request" prompt:"-"`
 	References  datatypes.JSONType[[]TrainingReference] `gorm:"type:jsonb" json:"references" prompt:"-"`
-	FactIndices []int                                   `gorm:"-" json:"fact_indices" prompt:"Indices of [FACTS] used (e.g. [0,2]), empty if none"`
-	Routines    []Routine                               `gorm:"foreignKey:TrainingID;constraint:OnDelete:CASCADE" json:"routines" prompt:"Training routines"`
-	Trajectory  *Trajectory                             `gorm:"foreignKey:TrainingID;constraint:OnDelete:SET NULL" json:"trajectory" prompt:"-"`
+	FactIndices []int                                   `gorm:"-" json:"fact_indices" prompt:"-"`
+	// KnowledgeProvenance and UsedKnowledge are the transient
+	// bubble-up of the generation that produced this training:
+	// per-node injected vs used, and the used claims copy and
+	// judge read. The trajectory steps carry the durable record.
+	KnowledgeProvenance []NodeKnowledgeProvenance `gorm:"-" json:"-" prompt:"-"`
+	UsedKnowledge       UsedKnowledge             `gorm:"-" json:"-" prompt:"-"`
+	Routines            []Routine                 `gorm:"foreignKey:TrainingID;constraint:OnDelete:CASCADE" json:"routines" prompt:"Training routines"`
+	Trajectory          *Trajectory               `gorm:"foreignKey:TrainingID;constraint:OnDelete:SET NULL" json:"trajectory" prompt:"-"`
 
 	CompletedAt      *time.Time `gorm:"type:timestamptz" json:"completed_at" prompt:"-"`
 	CompletedIn      *int       `json:"completed_in" prompt:"-"`

@@ -86,7 +86,9 @@ func TestTrainingErrorMappingsFakeCoverage(t *testing.T) {
 func TestFlowErrorRoutesCoverage(t *testing.T) {
 	app := Init()
 	db := setupHandlerDB(t)
-	setupHandlerKnowledge(t)
+	if err := database.Knowledge.Exec(`DROP TABLE fact_embeddings`).Error; err != nil {
+		t.Fatal(err)
+	}
 	userID := seedHandlerUser(t, db, "flowerr@example.com", "")
 	auth := authHeader(t, db, userID)
 
@@ -95,7 +97,7 @@ func TestFlowErrorRoutesCoverage(t *testing.T) {
 	status, body := doReq(t, app, http.MethodPost, "/flow", []byte(`{"duration":20}`), ghostAuth)
 	expectStatus(t, status, http.StatusUnauthorized, body)
 
-	// the sqlite knowledge store cannot serve the similarity query:
+	// the mapped-fact store cannot load:
 	// the failure maps to the default 500 branch
 	status, body = doReq(t, app, http.MethodPost, "/flow",
 		[]byte(`{"duration":20,"muscles":["quads"]}`), auth)

@@ -19,6 +19,7 @@ import (
 	"gorm.io/gorm"
 
 	"github.com/streambinder/vigor/database"
+	"github.com/streambinder/vigor/llm/pipeline"
 	"github.com/streambinder/vigor/model"
 )
 
@@ -148,13 +149,11 @@ func (c *fakeKnowledgeConn) QueryContext(_ context.Context, query string, _ []dr
 	lower := strings.ToLower(query)
 	switch {
 	case strings.Contains(lower, "fact_embeddings"):
-		columns := []string{"fact_id", "text", "distance", "id", "reference", "area", "tags", "content", "created_at", "updated_at"}
-		if strings.Contains(lower, "keyword_rank") {
-			columns = []string{"fact_id", "text", "distance", "keyword_rank", "id", "reference", "area", "tags", "content", "created_at", "updated_at"}
-			row := []driver.Value{"f1", "fact text", 0.1, 0.9, "00000000-0000-0000-0000-0000000000f1", "ref-1", "recovery", "{sleep}", "sleep well", time.Now(), time.Now()}
-			return &fakeKnowledgeRows{columns: columns, values: [][]driver.Value{row}}, nil
-		}
-		row := []driver.Value{"f1", "fact text", 0.1, "00000000-0000-0000-0000-0000000000f1", "ref-1", "recovery", "{sleep}", "sleep well", time.Now(), time.Now()}
+		columns := []string{"id", "text", "embedding", "created_at", "updated_at", "fact_id"}
+		return &fakeKnowledgeRows{columns: columns}, nil
+	case strings.Contains(lower, "\"facts\""):
+		columns := []string{"id", "slug", "reference", "area", "tags", "content", "primary_node", "secondary_nodes", "applicability", "evidence_level", "population", "limits", "pinned", "created_at", "updated_at"}
+		row := []driver.Value{"00000000-0000-0000-0000-0000000000f1", "sleep-well", "ref-1", "recovery", "{sleep}", "sleep well", "ANALYZE_RECOVERY", "{WRITE_COPY}", "{poor sleep}", "review", "adults", "observational", false, time.Now(), time.Now()}
 		return &fakeKnowledgeRows{columns: columns, values: [][]driver.Value{row}}, nil
 	case strings.Contains(lower, "exercise_embeddings"):
 		columns := exerciseColumns
@@ -363,13 +362,15 @@ func TestSimilarityRetrievalOnFakePostgres(t *testing.T) {
 		t.Errorf("RetrieveWorkExercises = %d exercises, %v", len(work), err)
 	}
 
-	facts, err := RetrieveUserFacts(profiles, []string{"build-muscle"}, "sleep")
-	if err != nil || len(facts) != 1 {
-		t.Errorf("RetrieveUserFacts hybrid = %v, %v", facts, err)
+	byNode, err := RetrieveNodeFacts(profiles, []string{"build-muscle"}, "sleep")
+	if err != nil || len(byNode[pipeline.StepAnalyzeRecovery]) != 1 ||
+		len(byNode[pipeline.StepWriteCopy]) != 1 ||
+		len(byNode[pipeline.StepSelectExercises]) != 0 {
+		t.Errorf("RetrieveNodeFacts mapped = %v, %v", byNode, err)
 	}
-	facts, err = RetrieveUserFacts(profiles, nil, "")
-	if err != nil || len(facts) != 1 {
-		t.Errorf("RetrieveUserFacts pure vector = %v, %v", facts, err)
+	byNode, err = RetrieveNodeFacts(profiles, nil, "")
+	if err != nil || len(byNode[pipeline.StepAnalyzeRecovery]) != 1 {
+		t.Errorf("RetrieveNodeFacts pure vector = %v, %v", byNode, err)
 	}
 
 	favorites, err := RetrieveFavoriteExercises([]string{"squat"})
@@ -402,8 +403,8 @@ func TestSimilarityRetrievalErrors(t *testing.T) {
 	if _, err := retrieveBySimilarity([]float32{1, 2}, "squat quads", []string{"barbell"}, nil, "", nil, model.MethodologyWork{MobilityOnly: true}, []string{"x"}, 10, false); err == nil {
 		t.Error("retrieveBySimilarity with keywords must surface query errors")
 	}
-	if _, err := RetrieveUserFacts([]model.Profile{{}}, []string{"g"}, ""); err == nil {
-		t.Error("RetrieveUserFacts must surface query errors")
+	if _, err := RetrieveNodeFacts([]model.Profile{{}}, []string{"g"}, ""); err == nil {
+		t.Error("RetrieveNodeFacts must surface query errors")
 	}
 	if _, err := RetrieveFavoriteExercises([]string{"squat"}); err == nil {
 		t.Error("RetrieveFavoriteExercises must surface query errors")
@@ -490,8 +491,8 @@ func TestGenTemplates(t *testing.T) {
 		t.Errorf("GenExercise bare = %q", got)
 	}
 
-	fact := model.Fact{Area: "recovery", Content: "sleep matters", Tags: []string{"sleep"}}
-	if got := GenFact(fact); !strings.Contains(got, "recovery: sleep matters") || !strings.Contains(got, "Tags: sleep") {
+	fact := model.Fact{Area: "recovery", Content: "sleep matters", Tags: []string{"sleep"}, Applicability: []string{"poor sleep"}, Population: "adults", Limits: "observational"}
+	if got := GenFact(fact); !strings.Contains(got, "recovery: sleep matters") || !strings.Contains(got, "Tags: sleep") || !strings.Contains(got, "Applies: poor sleep") || !strings.Contains(got, "Population: adults") || !strings.Contains(got, "Limits: observational") {
 		t.Errorf("GenFact = %q", got)
 	}
 	if got := GenFact(model.Fact{Area: "form", Content: "brace hard"}); strings.Contains(got, "Tags") {

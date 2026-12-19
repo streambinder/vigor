@@ -66,10 +66,11 @@ func TestNodeExercisesUserFacts(t *testing.T) {
 		nil,
 		nil,
 		nil,
-		[]model.Fact{{Content: "Maintain 1:1 push-to-pull ratio or favor pulling."}},
+		"[FACTS]\n- [push-pull] Maintain 1:1 push-to-pull ratio or favor pulling.",
+		"[CHOSEN METHODOLOGY CONTEXT] hiit: tradeoffs: dense",
 		true,
 	)
-	if !strings.Contains(out, "[FACTS]\n- [F0] Maintain 1:1 push-to-pull ratio or favor pulling.") {
+	if !strings.Contains(out, "[FACTS]\n- [push-pull] Maintain 1:1 push-to-pull ratio or favor pulling.") {
 		t.Fatalf("facts block missing from exercises user prompt: %q", out)
 	}
 }
@@ -80,6 +81,8 @@ func TestNodeExercisesUserCandidateMetadata(t *testing.T) {
 		Equipment: []string{"barbell", "bench"}, Difficulty: 55,
 		Cues: []string{"touch chest", "pause briefly"}, Mode: "reps",
 		Type: "free_weights", Flags: []string{"unilateral"},
+		Mechanic: "compound", Force: "push", MovementPattern: []string{"Push"},
+		PrimaryMuscles: []string{"chest"}, SecondaryMuscles: []string{"arms"},
 	}
 	partial := model.Exercise{ID: "push-up", Muscles: []string{"chest"}, Difficulty: 30}
 	bare := model.Exercise{ID: "burpee", Muscles: []string{"full body"}}
@@ -96,12 +99,12 @@ func TestNodeExercisesUserCandidateMetadata(t *testing.T) {
 		[]model.Exercise{full, partial, bare},
 		[]model.Exercise{warmup},
 		[]model.Exercise{cooldown},
-		nil, nil, nil,
+		nil, nil, "", "",
 		false,
 	)
 
 	for _, want := range []string{
-		"barbell-bench-press (weighted, reps-only, type:free_weights, unilateral · d55 · barbell, bench · cues: touch chest; pause briefly)",
+		"barbell-bench-press (weighted, reps-only, type:free_weights, compound, push, Push, primary chest, secondary arms, unilateral · d55 · barbell, bench · cues: touch chest; pause briefly)",
 		"push-up (d30)",
 		"arm-circles (shoulders · d10 · cues: small circles)",
 		"chest-stretch (chest · d5)",

@@ -727,3 +727,90 @@ func TestBootstrapStillsStoreErrorCoverage(t *testing.T) {
 		t.Fatal("bootstrapStills must fail when inserts fail")
 	}
 }
+
+// TestValidateKnowledgeFiles guards the shipped mapped core and
+// authored context (cycle 024): the real files validate, and each
+// mutation class fails the image build instead of shipping.
+func TestValidateKnowledgeFiles(t *testing.T) {
+	if err := validateKnowledgeFiles(); err != nil {
+		t.Fatalf("validateKnowledgeFiles on shipped files: %v", err)
+	}
+
+	files := []string{"facts.json", "methodologies.json", "goals.json", "types.json", "flags.json", "muscles.json"}
+	load := func(t *testing.T) map[string][]map[string]any {
+		t.Helper()
+		loaded := make(map[string][]map[string]any, len(files))
+		for _, name := range files {
+			raw, err := os.ReadFile(filepath.Join(packageDir, "features", name))
+			if err != nil {
+				t.Fatal(err)
+			}
+			var rows []map[string]any
+			if err := json.Unmarshal(raw, &rows); err != nil {
+				t.Fatal(err)
+			}
+			loaded[name] = rows
+		}
+		return loaded
+	}
+	run := func(t *testing.T, mutate func(map[string][]map[string]any)) {
+		t.Helper()
+		loaded := load(t)
+		mutate(loaded)
+		contents := make(map[string]string, len(files))
+		for _, name := range files {
+			raw, err := json.Marshal(loaded[name])
+			if err != nil {
+				t.Fatal(err)
+			}
+			contents[name] = string(raw)
+		}
+		chdirFeatures(t, contents)
+		if err := validateKnowledgeFiles(); err == nil {
+			t.Fatal("validateKnowledgeFiles must fail on the mutation")
+		}
+	}
+
+	cases := map[string]func(map[string][]map[string]any){
+		"duplicate slug": func(loaded map[string][]map[string]any) {
+			loaded["facts.json"][1]["id"] = loaded["facts.json"][0]["id"]
+		},
+		"duplicate claim": func(loaded map[string][]map[string]any) {
+			loaded["facts.json"][1]["content"] = loaded["facts.json"][0]["content"]
+		},
+		"nutrition area": func(loaded map[string][]map[string]any) {
+			loaded["facts.json"][0]["area"] = "nutrition"
+		},
+		"supplement advice": func(loaded map[string][]map[string]any) {
+			loaded["facts.json"][0]["content"] = "Take creatine before training."
+		},
+		"unknown node": func(loaded map[string][]map[string]any) {
+			loaded["facts.json"][0]["primary_node"] = "NOWHERE"
+		},
+		"pinned fills cap": func(loaded map[string][]map[string]any) {
+			for _, fact := range loaded["facts.json"] {
+				if fact["primary_node"] == "TARGET_MUSCLES" {
+					fact["pinned"] = true
+				}
+			}
+		},
+		"missing context": func(loaded map[string][]map[string]any) {
+			delete(loaded["muscles.json"][0], "context")
+		},
+		"context item over cap": func(loaded map[string][]map[string]any) {
+			ctx := loaded["muscles.json"][0]["context"].(map[string]any)
+			ctx["applies_when"] = []any{"one two three four five six seven eight nine ten eleven twelve thirteen"}
+		},
+		"unresolved evidence": func(loaded map[string][]map[string]any) {
+			ctx := loaded["methodologies.json"][0]["context"].(map[string]any)
+			ctx["evidence"] = []any{map[string]any{"fact_id": "missing-fact"}}
+		},
+		"unknown pair": func(loaded map[string][]map[string]any) {
+			ctx := loaded["methodologies.json"][0]["context"].(map[string]any)
+			ctx["pairs_with"] = []any{"missingelement"}
+		},
+	}
+	for name, mutate := range cases {
+		t.Run(name, func(t *testing.T) { run(t, mutate) })
+	}
+}

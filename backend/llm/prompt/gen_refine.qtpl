@@ -11,7 +11,7 @@ Rules:
 - Keep name and description in {%s= language %}, matching the original session's language. Update the description so it reflects the revision (and any caution the critique triggers) while keeping its style.
 - Keep the methodology unchanged unless the critique explicitly asks for a different one. Valid methodologies: strength, supersets, circuit, emom, amrap, hiit, for_time, endurance, mobility.{% endfunc %}
 
-{% func RefineUser(trainingJSON string, catalog string, originalRequest string, trajectory string, conditions string, critique string, correctionHint string) -%}
+{% func RefineUser(trainingJSON string, catalog string, originalRequest string, trajectory string, conditions string, critique string, correctionHint string, knowledge string) -%}
 [EXISTING TRAINING]
 {%s= trainingJSON %}
 
@@ -27,6 +27,10 @@ Rules:
 [USER CONDITIONS]
 {%s= conditions %}{% endif %}
 
+{% if knowledge != "" %}[KNOWLEDGE]
+{%s= knowledge %}
+The critique outranks this knowledge: apply it only where the critique leaves the choice open.
+{% endif %}
 [CRITIQUE]
 {%s= critique %}{% if correctionHint != "" %}
 

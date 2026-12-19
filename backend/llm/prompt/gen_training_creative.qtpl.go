@@ -64,7 +64,7 @@ Description rules:
 - Never claim a movement is missing because it is unavailable with the equipment unless a pipeline input states that unavailability; when a movement is substituted for a signalled risk, name the risk as the reason
 - Never invent reasons for a decision: report only motives stated in the pipeline inputs — a substitution "replacing recent X" stays exactly that, never upgrade it to a medical or protective claim — and describe what was done without a why when no reason is given
 - When accommodations are listed, repeat them literally and neutrally — never reinterpret them as protection, treatment, prevention, diagnosis, or medical advice
-- Movements are not rounds: never state a round or block count that contradicts the Routine structure and Work structure facts below; if unsure of the count, describe the shape (for example "ascends then descends") without inventing a number
+- Never state a round, block, or repeat count in the description: describe the shape (for example "rotates through the stations") without any number of rounds
 
 `)
 }
@@ -98,6 +98,7 @@ func StreamNodeCreativeUser(qw422016 *qt422016.Writer,
 	cautionMovements []string,
 	conditions string,
 	whyTrail []pipeline.DecisionReason,
+	usedKnowledge string,
 ) {
 	if derivedSummary != "" {
 		qw422016.N().S(`Requested program: `)
@@ -326,6 +327,14 @@ Do not reuse these names: `)
 	}
 	qw422016.N().S(`
 `)
+	if usedKnowledge != "" {
+		qw422016.N().S(`
+`)
+		qw422016.E().S(usedKnowledge)
+		qw422016.N().S(`
+Only these used claims may ground a knowledge claim in the copy: never cite knowledge that is not listed here, and never let it outrank the request or a recorded conflict.
+`)
+	}
 	if len(whyTrail) > 0 {
 		qw422016.N().S(`
 Why these choices — weave each line into the description as given; do not choose or reinterpret the factor, and render it in the description language; never show probabilities or confidence:
@@ -356,9 +365,10 @@ func WriteNodeCreativeUser(qq422016 qtio422016.Writer,
 	cautionMovements []string,
 	conditions string,
 	whyTrail []pipeline.DecisionReason,
+	usedKnowledge string,
 ) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamNodeCreativeUser(qw422016, strategy, targeting, exercises, history, constraints, loadResult, health, recentNames, derivedSummary, calibrationCoverage, uncoveredMuscles, cautionMovements, conditions, whyTrail)
+	StreamNodeCreativeUser(qw422016, strategy, targeting, exercises, history, constraints, loadResult, health, recentNames, derivedSummary, calibrationCoverage, uncoveredMuscles, cautionMovements, conditions, whyTrail, usedKnowledge)
 	qt422016.ReleaseWriter(qw422016)
 }
 
@@ -377,9 +387,10 @@ func NodeCreativeUser(
 	cautionMovements []string,
 	conditions string,
 	whyTrail []pipeline.DecisionReason,
+	usedKnowledge string,
 ) string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WriteNodeCreativeUser(qb422016, strategy, targeting, exercises, history, constraints, loadResult, health, recentNames, derivedSummary, calibrationCoverage, uncoveredMuscles, cautionMovements, conditions, whyTrail)
+	WriteNodeCreativeUser(qb422016, strategy, targeting, exercises, history, constraints, loadResult, health, recentNames, derivedSummary, calibrationCoverage, uncoveredMuscles, cautionMovements, conditions, whyTrail, usedKnowledge)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016

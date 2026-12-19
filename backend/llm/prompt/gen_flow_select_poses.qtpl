@@ -16,6 +16,7 @@ You are a pose selection specialist for flow sessions. Pick poses from the provi
 Output a JSON object with:
 - poses: array of {exercise_id, rationale} in flow sequence order
 - excluded: array of up to 5 {exercise_id, reason} for notable pool poses you consciously left out (contraindicated pattern, avoid-list, recently done, or crowded out by muscle coverage) — omit poses that simply did not make the cut
+- fact_ids: array of [FACTS] IDs you used (empty array if none)
 - summary: one-sentence plain-language summary of the pose selection (e.g. "opens the hips and spine with gentle seated work before deeper standing stretches"), written conversationally
 
 Rules:
@@ -38,7 +39,8 @@ Rules:
     muscles []string,
     musclesFromRecent bool,
     exercises []model.Exercise,
-    facts []model.Fact,
+    facts string,
+    knowledgeNote string,
     userPrompt string,
     duration int,
     targetPoses int,
@@ -66,11 +68,10 @@ Age:{%d profile.Age() %} Height:{%f.0 profile.Height %}cm Weight:{%f.0 profile.W
 [EXERCISES] {%d len(exercises) %} options (id: name[primary_muscle])
 {% for _, exercise := range exercises %}{%s exercise.ID %}: {%s exercise.Name %}{% if len(exercise.Muscles) > 0 %}[{%s exercise.Muscles[0] %}]{% endif %}, {% endfor %}
 
-{% if len(facts) > 0 %}
-[FACTS]
-Apply when relevant to selected poses:
-{% for i, fact := range facts %}- [F{%d i %}] {%s fact.Content %}
-{% endfor %}
+{% if knowledgeNote != "" %}
+{%s knowledgeNote %}
+{% endif %}{% if facts != "" %}
+{%s facts %}
 {% endif %}
 Output language: {% if len(profile.Language) > 0 %}{%s profile.Language %}{% else %}English{% endif %}
 

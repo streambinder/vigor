@@ -16,7 +16,31 @@
       "Gewichte",
       "pesos",
       "веса"
-    ]
+    ],
+    "context": {
+      "applies_when": [
+        "barbells or dumbbells available",
+        "load progression matters"
+      ],
+      "best_for": [
+        "maximal strength and compound loading",
+        "skill-based free movement"
+      ],
+      "avoid_when": [
+        "balance or safety limits loading",
+        "equipment access is minimal"
+      ],
+      "tradeoffs": [
+        "freedom trades stability and setup time",
+        "technique demand is higher"
+      ],
+      "pairs_with": ["strength", "compound movement"],
+      "evidence": [
+        {
+          "fact_id": "free-weights-vs-machines"
+        }
+      ]
+    }
   },
   {
     "id": "machines_cables",
@@ -33,7 +57,34 @@
       "máquinas",
       "cables",
       "cavi"
-    ]
+    ],
+    "context": {
+      "applies_when": [
+        "guided path preferred",
+        "target muscle isolation wanted"
+      ],
+      "best_for": [
+        "hypertrophy with stable loading",
+        "training near failure safely"
+      ],
+      "avoid_when": [
+        "free-weight strength specificity wanted",
+        "machine unavailable for pattern"
+      ],
+      "tradeoffs": [
+        "stability trades movement skill transfer",
+        "fixed path may not fit anatomy"
+      ],
+      "pairs_with": ["hypertrophy", "isolation movement"],
+      "evidence": [
+        {
+          "fact_id": "free-weights-vs-machines"
+        },
+        {
+          "fact_id": "single-joint-vs-multi-joint-hypertrophy"
+        }
+      ]
+    }
   },
   {
     "id": "bodyweight",
@@ -48,7 +99,31 @@
       "вес тела",
       "body weight",
       "a corpo libero"
-    ]
+    ],
+    "context": {
+      "applies_when": ["no equipment available", "travel or home training"],
+      "best_for": [
+        "accessible strength and control",
+        "daily minimum-dose work"
+      ],
+      "avoid_when": [
+        "heavy progressive loading needed",
+        "body mass exceeds current strength"
+      ],
+      "tradeoffs": [
+        "load steps are coarse and skill-based",
+        "lower-body overload is harder"
+      ],
+      "pairs_with": ["circuit", "unilateral"],
+      "evidence": [
+        {
+          "fact_id": "daily-bodyweight-eccentric-minimum"
+        },
+        {
+          "product_rule": "progress by leverage, range, tempo"
+        }
+      ]
+    }
   },
   {
     "id": "bands",
@@ -63,7 +138,34 @@
       "эспандеры",
       "elastic",
       "elastici"
-    ]
+    ],
+    "context": {
+      "applies_when": [
+        "portable resistance needed",
+        "joint-friendly loading wanted"
+      ],
+      "best_for": [
+        "home and travel strength work",
+        "accommodating resistance at lockout"
+      ],
+      "avoid_when": [
+        "precise load quantification matters",
+        "maximal strength is the goal"
+      ],
+      "tradeoffs": [
+        "tension varies through the range",
+        "band steps limit fine progression"
+      ],
+      "pairs_with": ["variable_resistance", "rehabilitation"],
+      "evidence": [
+        {
+          "fact_id": "elastic-bands-strength-gains"
+        },
+        {
+          "fact_id": "accommodating-resistance-strength-power"
+        }
+      ]
+    }
   },
   {
     "id": "special",
@@ -76,6 +178,33 @@
       "speziell",
       "специальное",
       "other"
-    ]
+    ],
+    "context": {
+      "applies_when": [
+        "equipment outside standard types",
+        "user requests a specific tool"
+      ],
+      "best_for": [
+        "niche tools like suspension or kettlebells",
+        "variety when standard types unavailable"
+      ],
+      "avoid_when": [
+        "proven progressive loading matters",
+        "tool evidence is weak"
+      ],
+      "tradeoffs": [
+        "novelty trades evidence and progression clarity",
+        "setup and skill costs vary"
+      ],
+      "pairs_with": ["bodyweight", "circuit"],
+      "evidence": [
+        {
+          "fact_id": "suspension-training-core-activation"
+        },
+        {
+          "fact_id": "kettlebell-evidence-quality"
+        }
+      ]
+    }
   }
 ]

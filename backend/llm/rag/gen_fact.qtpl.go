@@ -24,6 +24,24 @@ func StreamGenFact(qw422016 *qt422016.Writer, fact model.Fact) {
 	qw422016.N().S(`: `)
 	qw422016.E().S(fact.Content)
 	qw422016.N().S(` `)
+	if len(fact.Applicability) > 0 {
+		qw422016.N().S(`Applies: `)
+		qw422016.E().S(strings.Join(fact.Applicability, "; "))
+		qw422016.N().S(`.`)
+	}
+	qw422016.N().S(` `)
+	if fact.Population != "" {
+		qw422016.N().S(`Population: `)
+		qw422016.E().S(fact.Population)
+		qw422016.N().S(`.`)
+	}
+	qw422016.N().S(` `)
+	if fact.Limits != "" {
+		qw422016.N().S(`Limits: `)
+		qw422016.E().S(fact.Limits)
+		qw422016.N().S(`.`)
+	}
+	qw422016.N().S(` `)
 	if len(fact.Tags) > 0 {
 		qw422016.N().S(`Tags: `)
 		qw422016.E().S(strings.Join(fact.Tags, ", "))

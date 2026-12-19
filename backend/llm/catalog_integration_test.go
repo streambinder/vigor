@@ -84,6 +84,9 @@ func realCatalogSubset(t *testing.T) (work, warmup, cooldown []model.Exercise) {
 		return true
 	}
 	primary := func(ex model.Exercise) string {
+		if len(ex.PrimaryMuscles) > 0 {
+			return ex.PrimaryMuscles[0]
+		}
 		if len(ex.Muscles) == 0 {
 			return ""
 		}
@@ -155,7 +158,7 @@ func realCatalogSubset(t *testing.T) (work, warmup, cooldown []model.Exercise) {
 type selectionAnalysis struct {
 	selectedWork   []string
 	covered        map[string]bool // any muscle position in the selection
-	primaryCovered map[string]bool // Muscles[0] in the selection
+	primaryCovered map[string]bool // PrimaryMuscles in the selection
 	primaries      []string
 	scores         map[string]float64
 	loadedWork     map[string]bool
@@ -185,8 +188,12 @@ func analyzeSelection(t *testing.T, training *model.Training, steps []model.Mode
 		for _, muscle := range ex.Muscles {
 			analysis.covered[muscle] = true
 		}
-		if len(ex.Muscles) > 0 {
-			analysis.primaryCovered[ex.Muscles[0]] = true
+		primaries := ex.PrimaryMuscles
+		if len(primaries) == 0 && len(ex.Muscles) > 0 {
+			primaries = ex.Muscles[:1]
+		}
+		for _, muscle := range primaries {
+			analysis.primaryCovered[muscle] = true
 		}
 		if !analysis.loadedWork[selected.ExerciseID] {
 			analysis.dropped = append(analysis.dropped, selected.ExerciseID)

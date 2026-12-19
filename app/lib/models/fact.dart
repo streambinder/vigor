@@ -8,7 +8,7 @@ part 'fact.g.dart';
 @JsonSerializable(explicitToJson: true)
 class Fact {
   @JsonKey(name: 'id', defaultValue: '')
-  final String id;
+  final String slug;
   @JsonKey(name: 'reference', defaultValue: '')
   final String reference;
   @JsonKey(name: 'area', defaultValue: '')
@@ -17,13 +17,34 @@ class Fact {
   final List<String> tags;
   @JsonKey(name: 'content', defaultValue: '')
   final String content;
+  @JsonKey(name: 'primary_node', defaultValue: '')
+  final String primaryNode;
+  @JsonKey(name: 'secondary_nodes')
+  final List<String>? secondaryNodes;
+  @JsonKey(name: 'applicability')
+  final List<String>? applicability;
+  @JsonKey(name: 'evidence_level', defaultValue: '')
+  final String evidenceLevel;
+  @JsonKey(name: 'population', defaultValue: '')
+  final String population;
+  @JsonKey(name: 'limits', defaultValue: '')
+  final String limits;
+  @JsonKey(name: 'pinned')
+  final bool? pinned;
 
   Fact({
-    required this.id,
+    required this.slug,
     required this.reference,
     required this.area,
     required this.tags,
     required this.content,
+    required this.primaryNode,
+    this.secondaryNodes,
+    this.applicability,
+    required this.evidenceLevel,
+    required this.population,
+    required this.limits,
+    this.pinned,
   });
 
   factory Fact.fromJson(Map<String, dynamic> json) => _$FactFromJson(json);

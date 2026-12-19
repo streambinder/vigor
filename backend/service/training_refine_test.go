@@ -95,8 +95,16 @@ func setupRefineDB(t *testing.T) *gorm.DB {
 	if err != nil {
 		t.Fatalf("open knowledge db: %v", err)
 	}
-	if err := knowledge.AutoMigrate(&model.Exercise{}, &model.Modifier{}, &model.Methodology{}); err != nil {
+	if err := knowledge.AutoMigrate(&model.Exercise{}, &model.Modifier{}, &model.Methodology{}, &model.ExerciseType{}, &model.ExerciseFlag{}, &model.Muscle{}); err != nil {
 		t.Fatalf("migrate knowledge: %v", err)
+	}
+	for _, ddl := range []string{
+		`CREATE TABLE facts (id text PRIMARY KEY, slug text, reference text, area text, tags text, content text, primary_node text, secondary_nodes text, applicability text, evidence_level text, population text, limits text, pinned boolean, created_at datetime, updated_at datetime)`,
+		`CREATE TABLE fact_embeddings (id text PRIMARY KEY, text text, embedding text, created_at datetime, updated_at datetime, fact_id text)`,
+	} {
+		if err := knowledge.Exec(ddl).Error; err != nil {
+			t.Fatalf("create fact fixture table: %v", err)
+		}
 	}
 	for _, ex := range []model.Exercise{
 		{ID: "arm-circles", Name: "Arm Circles", Muscles: []string{"shoulders"}, Mode: "duration"},

@@ -355,3 +355,116 @@ func TestExerciseAliasCoverage(t *testing.T) {
 		t.Errorf("only %.0f%% of exercises carry aliases, want at least 80%%", covered*100)
 	}
 }
+
+// TestMappedKnowledgeCore guards the cycle 024 audit outcome: the
+// mapped core size, no nutrition area, the ratified additions, the
+// 38 authored contexts, and the 353-entry audit ledger.
+func TestMappedKnowledgeCore(t *testing.T) {
+	raw, err := os.ReadFile("features/facts.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var facts []model.Fact
+	if err := json.Unmarshal(raw, &facts); err != nil {
+		t.Fatal(err)
+	}
+	if len(facts) < 120 || len(facts) > 160 {
+		t.Errorf("mapped core has %d facts, want 120-160", len(facts))
+	}
+	byID := make(map[string]model.Fact, len(facts))
+	for _, fact := range facts {
+		if string(fact.Area) == "nutrition" {
+			t.Errorf("fact %s carries the removed nutrition area", fact.Slug)
+		}
+		if err := fact.Validate(); err != nil {
+			t.Error(err)
+		}
+		byID[fact.Slug] = fact
+	}
+	for _, id := range []string{
+		"rest-over-sixty-seconds-hypertrophy",
+		"minimum-effective-dose-strength",
+		"exercise-order-priority-first",
+		"per-session-volume-detectable-ceiling",
+		"weekly-volume-dose-response-fractional",
+		"superset-pairing-subgroup-effects",
+		"static-stretching-acute-performance",
+	} {
+		if _, ok := byID[id]; !ok {
+			t.Errorf("ratified fact %s missing from the mapped core", id)
+		}
+	}
+	if got := byID["static-stretching-acute-performance"].Reference; got != "https://doi.org/10.1111/j.1600-0838.2012.01444.x" {
+		t.Errorf("Simic reference = %q", got)
+	}
+
+	contexts := 0
+	for _, file := range []string{"methodologies.json", "goals.json", "types.json", "flags.json", "muscles.json"} {
+		raw, err := os.ReadFile(filepath.Join("features", file))
+		if err != nil {
+			t.Fatal(err)
+		}
+		var rows []struct {
+			ID      string                 `json:"id"`
+			Context model.KnowledgeContext `json:"context"`
+		}
+		if err := json.Unmarshal(raw, &rows); err != nil {
+			t.Fatal(err)
+		}
+		for _, row := range rows {
+			if row.Context.IsEmpty() {
+				t.Errorf("%s %s carries no context", file, row.ID)
+			}
+			contexts++
+		}
+	}
+	if contexts != 38 {
+		t.Errorf("authored contexts = %d, want 38", contexts)
+	}
+
+	raw, err = os.ReadFile(filepath.Join("..", ".github", "specs",
+		"024-p1e-context-facts", "facts-audit-ledger.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var ledger struct {
+		OriginalFactCount int `json:"original_fact_count"`
+		Entries           []struct {
+			OriginalIndex int    `json:"original_index"`
+			Disposition   string `json:"disposition"`
+			FactID        string `json:"fact_id"`
+		} `json:"entries"`
+		AddedFacts []struct {
+			FactID string `json:"fact_id"`
+		} `json:"added_facts"`
+	}
+	if err := json.Unmarshal(raw, &ledger); err != nil {
+		t.Fatal(err)
+	}
+	if ledger.OriginalFactCount != 353 || len(ledger.Entries) != 353 {
+		t.Fatalf("ledger covers %d/%d original facts, want 353/353",
+			len(ledger.Entries), ledger.OriginalFactCount)
+	}
+	seen := make(map[int]bool, len(ledger.Entries))
+	accounted := make(map[string]bool)
+	for _, entry := range ledger.Entries {
+		if seen[entry.OriginalIndex] {
+			t.Errorf("ledger repeats original index %d", entry.OriginalIndex)
+		}
+		seen[entry.OriginalIndex] = true
+		if entry.FactID != "" {
+			accounted[entry.FactID] = true
+			if _, ok := byID[entry.FactID]; !ok {
+				t.Errorf("ledger fact_id %s does not resolve", entry.FactID)
+			}
+		}
+	}
+	for _, added := range ledger.AddedFacts {
+		accounted[added.FactID] = true
+	}
+	for id := range byID {
+		if !accounted[id] {
+			t.Errorf("mapped fact %s is not accounted in the ledger", id)
+		}
+	}
+}

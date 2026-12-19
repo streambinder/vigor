@@ -32,6 +32,7 @@ func StreamFlowSelectPosesSystem(qw422016 *qt422016.Writer,
 Output a JSON object with:
 - poses: array of {exercise_id, rationale} in flow sequence order
 - excluded: array of up to 5 {exercise_id, reason} for notable pool poses you consciously left out (contraindicated pattern, avoid-list, recently done, or crowded out by muscle coverage) — omit poses that simply did not make the cut
+- fact_ids: array of [FACTS] IDs you used (empty array if none)
 - summary: one-sentence plain-language summary of the pose selection (e.g. "opens the hips and spine with gentle seated work before deeper standing stretches"), written conversationally
 
 Rules:
@@ -101,7 +102,8 @@ func StreamGenFlowSelectPoses(qw422016 *qt422016.Writer,
 	muscles []string,
 	musclesFromRecent bool,
 	exercises []model.Exercise,
-	facts []model.Fact,
+	facts string,
+	knowledgeNote string,
 	userPrompt string,
 	duration int,
 	targetPoses int,
@@ -207,19 +209,17 @@ Age:`)
 	qw422016.N().S(`
 
 `)
-	if len(facts) > 0 {
+	if knowledgeNote != "" {
 		qw422016.N().S(`
-[FACTS]
-Apply when relevant to selected poses:
 `)
-		for i, fact := range facts {
-			qw422016.N().S(`- [F`)
-			qw422016.N().D(i)
-			qw422016.N().S(`] `)
-			qw422016.E().S(fact.Content)
-			qw422016.N().S(`
+		qw422016.E().S(knowledgeNote)
+		qw422016.N().S(`
 `)
-		}
+	}
+	if facts != "" {
+		qw422016.N().S(`
+`)
+		qw422016.E().S(facts)
 		qw422016.N().S(`
 `)
 	}
@@ -265,13 +265,14 @@ func WriteGenFlowSelectPoses(qq422016 qtio422016.Writer,
 	muscles []string,
 	musclesFromRecent bool,
 	exercises []model.Exercise,
-	facts []model.Fact,
+	facts string,
+	knowledgeNote string,
 	userPrompt string,
 	duration int,
 	targetPoses int,
 ) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamGenFlowSelectPoses(qw422016, profile, muscles, musclesFromRecent, exercises, facts, userPrompt, duration, targetPoses)
+	StreamGenFlowSelectPoses(qw422016, profile, muscles, musclesFromRecent, exercises, facts, knowledgeNote, userPrompt, duration, targetPoses)
 	qt422016.ReleaseWriter(qw422016)
 }
 
@@ -280,13 +281,14 @@ func GenFlowSelectPoses(
 	muscles []string,
 	musclesFromRecent bool,
 	exercises []model.Exercise,
-	facts []model.Fact,
+	facts string,
+	knowledgeNote string,
 	userPrompt string,
 	duration int,
 	targetPoses int,
 ) string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WriteGenFlowSelectPoses(qb422016, profile, muscles, musclesFromRecent, exercises, facts, userPrompt, duration, targetPoses)
+	WriteGenFlowSelectPoses(qb422016, profile, muscles, musclesFromRecent, exercises, facts, knowledgeNote, userPrompt, duration, targetPoses)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016

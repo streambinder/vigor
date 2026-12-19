@@ -78,8 +78,9 @@ func TestKnowledgeMainStages(t *testing.T) {
 	}
 
 	// against the fake wire server the run proceeds through every
-	// bootstrap; a catalog without facts.json fails at the last one
+	// bootstrap; failing the facts insert fails at the last one
 	server := startFakePGServer(t)
+	server.failOn = `INSERT INTO "facts"`
 	dir := chdirFeatures(t, map[string]string{
 		"methodologies.json": "",
 		"goals.json":         "",
@@ -89,6 +90,7 @@ func TestKnowledgeMainStages(t *testing.T) {
 		"flags.json":         "",
 		"exercises.json":     "",
 		"modifiers.json":     "",
+		"facts.json":         "",
 	})
 	code, out = runKnowledgeChild(t, "TestKnowledgeMainHelper", dir, map[string]string{
 		"KNOWLEDGE_MAIN_HELPER": "1",
@@ -130,12 +132,12 @@ func TestKnowledgeMainStages(t *testing.T) {
 	}{
 		{"migrate", "", "CREATE TABLE", "Failed to migrate database"},
 		{"indexes", "", "USING hnsw", "Failed to create vector indexes"},
-		{"methodologies", "methodologies.json", "", "Failed to inject methodologies"},
-		{"goals", "goals.json", "", "Failed to inject goals"},
-		{"muscles", "muscles.json", "", "Failed to inject muscles"},
+		{"methodologies", "", `INSERT INTO "methodologies"`, "Failed to inject methodologies"},
+		{"goals", "", `INSERT INTO "goals"`, "Failed to inject goals"},
+		{"muscles", "", `INSERT INTO "muscles"`, "Failed to inject muscles"},
 		{"equipment", "equipment.json", "", "Failed to inject equipment"},
-		{"exercise types", "types.json", "", "Failed to inject exercise types"},
-		{"exercise flags", "flags.json", "", "Failed to inject exercise flags"},
+		{"exercise types", "", `INSERT INTO "exercise_types"`, "Failed to inject exercise types"},
+		{"exercise flags", "", `INSERT INTO "exercise_flags"`, "Failed to inject exercise flags"},
 		{"exercises", "exercises.json", "", "Failed to inject exercises"},
 		{"modifiers", "modifiers.json", "", "Failed to inject modifiers"},
 	}
@@ -160,6 +162,7 @@ func TestKnowledgeMainStages(t *testing.T) {
 	}
 
 	// with the full catalog the run completes
+	server.failOn = ""
 	dir = chdirFeatures(t, map[string]string{
 		"methodologies.json": "",
 		"goals.json":         "",

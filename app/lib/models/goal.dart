@@ -21,6 +21,8 @@ class Goal {
   final Map<String, dynamic>? methodologyWeights;
   @JsonKey(name: 'preferred_hours')
   final List<int>? preferredHours;
+  @JsonKey(name: 'context')
+  final Map<String, dynamic>? context;
 
   Goal({
     required this.id,
@@ -30,6 +32,7 @@ class Goal {
     this.sessionDurationMins,
     this.methodologyWeights,
     this.preferredHours,
+    this.context,
   });
 
   factory Goal.fromJson(Map<String, dynamic> json) => _$GoalFromJson(json);

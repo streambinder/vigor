@@ -39,6 +39,7 @@ Description rules:
     health pipeline.HealthAssessment,
     recentNames []string,
     whyTrail []pipeline.DecisionReason,
+    usedKnowledge string,
 ) -%}
 Focus: {%s strings.Join(targeting.PrimaryMuscles, ", ") %}
 {%- if len(targeting.SecondaryMuscles) > 0 %}
@@ -74,7 +75,10 @@ Contraindications:
 Recent issue: {%s history.RecentIssue %}{% endif %}
 {% if len(recentNames) > 0 %}
 Do not reuse these names: {%s strings.Join(recentNames, ", ") %}{% endif %}
-{% if len(whyTrail) > 0 %}
+{% if usedKnowledge != "" %}
+{%s usedKnowledge %}
+Only these used claims may ground a knowledge claim in the copy.
+{% endif %}{% if len(whyTrail) > 0 %}
 Why these choices — weave each line into the description as given; do not choose or reinterpret the factor, and render it in the description language; never show probabilities or confidence:
 {% for _, line := range whyTrail %}- {%s WhyReasonLine(line) %}
 {% endfor %}{% endif %}

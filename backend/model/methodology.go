@@ -36,6 +36,9 @@ type Methodology struct {
 	DurationBased bool `gorm:"column:duration_based;not null;default:false" json:"-"`
 	// ExercisesPerHour is the target distinct-exercise density (JSONB {min,max}).
 	ExercisesPerHour datatypes.JSON `gorm:"type:jsonb;column:exercises_per_hour" json:"-"`
+	// Context is the structured decision context (cycle 024),
+	// injected only at the selecting node.
+	Context datatypes.JSON `gorm:"type:jsonb;column:context" json:"-"`
 
 	CreatedAt time.Time `json:"-"`
 	UpdatedAt time.Time `json:"-"`
@@ -78,5 +81,20 @@ func (m *Methodology) SetExercisesPerHour(density ExerciseDensity) error {
 		return err
 	}
 	m.ExercisesPerHour = datatypes.JSON(data)
+	return nil
+}
+
+// GetContext decodes the structured decision context.
+func (m Methodology) GetContext() KnowledgeContext {
+	return ParseKnowledgeContext(m.Context)
+}
+
+// SetContext encodes the structured decision context.
+func (m *Methodology) SetContext(ctx KnowledgeContext) error {
+	data, err := MarshalKnowledgeContext(ctx)
+	if err != nil {
+		return err
+	}
+	m.Context = data
 	return nil
 }

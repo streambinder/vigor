@@ -10,6 +10,7 @@ Output a JSON object with:
 - methodology: string (methodology ID)
 - volume_target: "low" | "moderate" | "high"
 - intensity_target: "low" | "moderate" | "high"
+- fact_ids: array of [FACTS] IDs you used (empty array if none)
 
 {% if methodology != nil %}
 Methodology is preselected: {%s methodology.ID %}
@@ -18,7 +19,7 @@ Methodology is preselected: {%s methodology.ID %}
 {% else %}Use this methodology. Focus on volume/intensity targets.
 {% endif %}{% else %}
 Available methodologies (pick one):
-{% for _, m := range methodologies %}{% code count := methodologyCoverage[m.ID] %}- {%s m.ID %} [{%d count %} compatible exercises]: {%s m.Description %}
+{% for _, m := range methodologies %}{% code count := methodologyCoverage[m.ID] %}- {%s m.ID %} [{%d count %} compatible exercises]: {%s m.Description %}{% code ctx := m.GetContext().Compact() %}{% if ctx != "" %} Context: {%s ctx %}{% endif %}
 {% endfor %}
 Prefer methodologies with higher compatible exercise counts unless goals require otherwise.
 {% endif %}
@@ -33,12 +34,13 @@ Prefer methodologies with higher compatible exercise counts unless goals require
     userPrompt string,
     duration int,
     skipWarmupCooldown bool,
+    facts string,
 ) -%}
 Duration: {%d duration %} minutes{% if skipWarmupCooldown %} (work only, no warmup/cooldown){% endif %}
 
 {% if len(goals) > 0 %}
 Goals:
-{% for _, goal := range goals %}- {%s goal.ID %}: {%s goal.Description %}
+{% for _, goal := range goals %}- {%s goal.ID %}: {%s goal.Description %}{% code ctx := goal.GetContext().Compact() %}{% if ctx != "" %} Context: {%s ctx %}{% endif %}
 {% endfor %}
 {% endif %}
 {% if healthVolumeModifier < 1.0 || healthIntensityModifier < 1.0 %}
@@ -47,5 +49,7 @@ Recovery status: volume at {%s fmt.Sprintf("%.0f%%", healthVolumeModifier*100) %
 {% if historyFacts != "" %}History: {%s historyFacts %}{% endif %}
 {% if userPrompt != "" %}
 User request: {%s userPrompt %}
+{% endif %}{% if facts != "" %}
+{%s facts %}
 {% endif %}
 {% endfunc %}
