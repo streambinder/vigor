@@ -42,7 +42,7 @@ func RefineSystem(language string) string {
 	return qs422016
 }
 
-func StreamRefineUser(qw422016 *qt422016.Writer, trainingJSON string, catalog string, originalRequest string, trajectory string, conditions string, critique string, correctionHint string) {
+func StreamRefineUser(qw422016 *qt422016.Writer, trainingJSON string, catalog string, originalRequest string, trajectory string, conditions string, critique string, correctionHint string, knowledge string) {
 	qw422016.N().S(`[EXISTING TRAINING]
 `)
 	qw422016.N().S(trainingJSON)
@@ -74,6 +74,16 @@ func StreamRefineUser(qw422016 *qt422016.Writer, trainingJSON string, catalog st
 	}
 	qw422016.N().S(`
 
+`)
+	if knowledge != "" {
+		qw422016.N().S(`[KNOWLEDGE]
+`)
+		qw422016.N().S(knowledge)
+		qw422016.N().S(`
+The critique outranks this knowledge: apply it only where the critique leaves the choice open.
+`)
+	}
+	qw422016.N().S(`
 [CRITIQUE]
 `)
 	qw422016.N().S(critique)
@@ -86,15 +96,15 @@ CORRECTION (previous attempt failed server-side validation): `)
 	}
 }
 
-func WriteRefineUser(qq422016 qtio422016.Writer, trainingJSON string, catalog string, originalRequest string, trajectory string, conditions string, critique string, correctionHint string) {
+func WriteRefineUser(qq422016 qtio422016.Writer, trainingJSON string, catalog string, originalRequest string, trajectory string, conditions string, critique string, correctionHint string, knowledge string) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamRefineUser(qw422016, trainingJSON, catalog, originalRequest, trajectory, conditions, critique, correctionHint)
+	StreamRefineUser(qw422016, trainingJSON, catalog, originalRequest, trajectory, conditions, critique, correctionHint, knowledge)
 	qt422016.ReleaseWriter(qw422016)
 }
 
-func RefineUser(trainingJSON string, catalog string, originalRequest string, trajectory string, conditions string, critique string, correctionHint string) string {
+func RefineUser(trainingJSON string, catalog string, originalRequest string, trajectory string, conditions string, critique string, correctionHint string, knowledge string) string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WriteRefineUser(qb422016, trainingJSON, catalog, originalRequest, trajectory, conditions, critique, correctionHint)
+	WriteRefineUser(qb422016, trainingJSON, catalog, originalRequest, trajectory, conditions, critique, correctionHint, knowledge)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016

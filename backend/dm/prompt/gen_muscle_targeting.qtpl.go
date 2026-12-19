@@ -20,7 +20,7 @@ var (
 	_ = qt422016.AcquireByteBuffer
 )
 
-func StreamMuscleTargetingState(qw422016 *qt422016.Writer, userMuscles []string, goals []model.Goal, muscles []string, coverage map[string]int, constraints pipeline.ConstraintExtraction, health pipeline.HealthAssessment, historyFacts string, userPrompt string) {
+func StreamMuscleTargetingState(qw422016 *qt422016.Writer, userMuscles []string, goals []model.Goal, muscles []string, coverage map[string]int, constraints pipeline.ConstraintExtraction, health pipeline.HealthAssessment, historyFacts string, userPrompt string, muscleContext string, facts string) {
 	qw422016.N().S(`Trainable muscles with the available equipment (muscle: exercise count):
 `)
 	for _, muscle := range muscles {
@@ -46,6 +46,12 @@ Goals:
 			qw422016.N().S(goal.ID)
 			qw422016.N().S(`: `)
 			qw422016.N().S(goal.Description)
+			ctx := goal.GetContext().Compact()
+
+			if ctx != "" {
+				qw422016.N().S(` Context: `)
+				qw422016.N().S(ctx)
+			}
 			qw422016.N().S(`
 `)
 		}
@@ -92,17 +98,32 @@ User request: `)
 		qw422016.N().S(`
 `)
 	}
+	if muscleContext != "" {
+		qw422016.N().S(`
+Muscle context (decision knowledge, never a hard ban):
+`)
+		qw422016.N().S(muscleContext)
+		qw422016.N().S(`
+`)
+	}
+	if facts != "" {
+		qw422016.N().S(`
+`)
+		qw422016.N().S(facts)
+		qw422016.N().S(`
+`)
+	}
 }
 
-func WriteMuscleTargetingState(qq422016 qtio422016.Writer, userMuscles []string, goals []model.Goal, muscles []string, coverage map[string]int, constraints pipeline.ConstraintExtraction, health pipeline.HealthAssessment, historyFacts string, userPrompt string) {
+func WriteMuscleTargetingState(qq422016 qtio422016.Writer, userMuscles []string, goals []model.Goal, muscles []string, coverage map[string]int, constraints pipeline.ConstraintExtraction, health pipeline.HealthAssessment, historyFacts string, userPrompt string, muscleContext string, facts string) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamMuscleTargetingState(qw422016, userMuscles, goals, muscles, coverage, constraints, health, historyFacts, userPrompt)
+	StreamMuscleTargetingState(qw422016, userMuscles, goals, muscles, coverage, constraints, health, historyFacts, userPrompt, muscleContext, facts)
 	qt422016.ReleaseWriter(qw422016)
 }
 
-func MuscleTargetingState(userMuscles []string, goals []model.Goal, muscles []string, coverage map[string]int, constraints pipeline.ConstraintExtraction, health pipeline.HealthAssessment, historyFacts string, userPrompt string) string {
+func MuscleTargetingState(userMuscles []string, goals []model.Goal, muscles []string, coverage map[string]int, constraints pipeline.ConstraintExtraction, health pipeline.HealthAssessment, historyFacts string, userPrompt string, muscleContext string, facts string) string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WriteMuscleTargetingState(qb422016, userMuscles, goals, muscles, coverage, constraints, health, historyFacts, userPrompt)
+	WriteMuscleTargetingState(qb422016, userMuscles, goals, muscles, coverage, constraints, health, historyFacts, userPrompt, muscleContext, facts)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016
@@ -111,7 +132,7 @@ func MuscleTargetingState(userMuscles []string, goals []model.Goal, muscles []st
 func StreamMuscleTargetingInstructions(qw422016 *qt422016.Writer, muscle string) {
 	qw422016.N().S(`How much should the muscle `)
 	qw422016.N().Q(muscle)
-	qw422016.N().S(` be trained in this session, given the user's goals and request, the recovery status, the constraints, and the recent training history? Rest means deliberately leaving it out to recover, maintenance means a light touch, emphasis means it is a focus of the session.`)
+	qw422016.N().S(` be trained in this session, given the user's goals and request, the recovery status, the constraints, and the recent training history? Rest means deliberately leaving it out to recover, maintenance means a light touch, emphasis means it is a focus of the session. In a full-body session the two or three muscles that lead are emphasis, not maintenance: score emphasis for the session focus even when every trainable muscle receives some work.`)
 }
 
 func WriteMuscleTargetingInstructions(qq422016 qtio422016.Writer, muscle string) {

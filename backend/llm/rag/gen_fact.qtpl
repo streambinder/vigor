@@ -7,6 +7,9 @@
 {% collapsespace %}
 
 {%s string(fact.Area) %}: {%s fact.Content %}
+{% if len(fact.Applicability) > 0 %}Applies: {%s strings.Join(fact.Applicability, "; ") %}.{% endif %}
+{% if fact.Population != "" %}Population: {%s fact.Population %}.{% endif %}
+{% if fact.Limits != "" %}Limits: {%s fact.Limits %}.{% endif %}
 {% if len(fact.Tags) > 0 %}Tags: {%s strings.Join(fact.Tags, ", ") %}.{% endif %}
 
 {% endcollapsespace -%}

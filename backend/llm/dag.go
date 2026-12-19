@@ -112,6 +112,11 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	typePreselected := req.Type
 
 	nodes := make(map[pipeline.GenerationStep]model.ModelStep)
+	tracker := req.Tracker
+	if tracker == nil {
+		tracker = NewKnowledgeTracker()
+	}
+	tracker.resetExcept(pipeline.StepDeriveParams)
 
 	// pre-conditional step, prompted requests only: the tuning parameters a
 	// guided request would carry are deduced from the raw prompt (and any
@@ -131,6 +136,8 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 				ValidTypes:         req.ValidTypes,
 				ValidFlags:         req.ValidFlags,
 				MovementCandidates: elementCandidates(req),
+				Knowledge:          req.Knowledge,
+				Tracker:            tracker,
 			})
 			if err != nil {
 				return nil, orderedSteps(nodes), fmt.Errorf("derive params node: %w", err)
@@ -158,19 +165,19 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 
 	go func() {
 		defer wg.Done()
-		healthResult, healthStep, healthErr = runHealthNode(ctx, req.HealthSnapshot)
+		healthResult, healthStep, healthErr = runHealthNode(ctx, req.HealthSnapshot, req.Knowledge.FactsFor(pipeline.StepAnalyzeRecovery), tracker)
 		progress(pipeline.StepAnalyzeRecovery)
 	}()
 
 	go func() {
 		defer wg.Done()
-		historyResult, historyStep, historyErr = runHistoryNode(ctx, req.RecentTrainings, req.RecentFeedback, req.RecentHR)
+		historyResult, historyStep, historyErr = runHistoryNode(ctx, req.RecentTrainings, req.RecentFeedback, req.RecentHR, req.Knowledge.FactsFor(pipeline.StepReviewHistory), tracker)
 		progress(pipeline.StepReviewHistory)
 	}()
 
 	go func() {
 		defer wg.Done()
-		constraintResult, constraintStep, constraintErr = runConstraintsNode(ctx, req.Profiles)
+		constraintResult, constraintStep, constraintErr = runConstraintsNode(ctx, req.Profiles, req.Knowledge.FactsFor(pipeline.StepCheckConstraints), tracker)
 		progress(pipeline.StepCheckConstraints)
 	}()
 
@@ -224,7 +231,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		workDuration -= openerMinutes
 	}
 
-	pickStep, err := runPickTypeNode(ctx, &req, healthResult, historyResult, constraintResult, explicitProgram, resolution.pinIDs())
+	pickStep, err := runPickTypeNode(ctx, &req, healthResult, historyResult, constraintResult, explicitProgram, resolution.pinIDs(), tracker)
 	nodes[pipeline.StepPickType] = pickStep
 	if err != nil {
 		return nil, orderedSteps(nodes), fmt.Errorf("pick-type node: %w", err)
@@ -267,6 +274,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 			healthResult, historyResult,
 			req.UserPrompt, req.Duration, req.SkipWarmupCooldown,
 			explicitProgram, strategyBudget,
+			req.Knowledge.FactsFor(pipeline.StepPickStrategy), tracker,
 		)
 		progress(pipeline.StepPickStrategy)
 	}()
@@ -276,7 +284,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		targetingResult, targetingStep, targetingErr = runMuscleTargetingNode(
 			ctx, req.Muscles, req.Goals, muscleCoverage(req.WorkExercises),
 			constraintResult, healthResult, historyResult, req.UserPrompt,
-			explicitProgram,
+			explicitProgram, req.Knowledge, tracker,
 		)
 		progress(pipeline.StepTargetMuscles)
 	}()
@@ -348,7 +356,9 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	exerciseResult, exerciseStep, err := runExercisesNode(
 		ctx, strategyResult, targetingResult, selectionConstraints, historyResult,
 		req.WorkExercises, req.WarmupExercises, req.CooldownExercises,
-		req.FavoriteExercises, req.RecentExerciseIDs, req.Facts,
+		req.FavoriteExercises, req.RecentExerciseIDs,
+		req.Knowledge.FactsFor(pipeline.StepSelectExercises),
+		chosenKnowledgeNote(resolvedMethodology, req.Knowledge, req.Flags), tracker,
 		resolvedMethodology, req.SkipWarmupCooldown, workDuration,
 		explicitProgram, req.Type, req.Flags, derivedSummary, req.RetryFeedback,
 		reservationPlan, slotCount+openerSlot(resolution),
@@ -498,7 +508,9 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	loadResult, loadStep, err := runLoadNode(
 		ctx, strategyResult, exerciseResult, historyResult, healthResult,
 		exerciseModes, weightedExercises, resolvedMethodology,
-		req.Modifiers, req.ModifierVariants, req.Facts,
+		req.Modifiers, req.ModifierVariants,
+		req.Knowledge.FactsFor(pipeline.StepProgramLoad),
+		chosenKnowledgeNote(resolvedMethodology, req.Knowledge, nil), tracker,
 		req.EquipmentIDs, req.FavoriteEquipmentIDs,
 		req.SkipWarmupCooldown, req.Duration,
 		explicitProgram, derivedSummary, req.RetryFeedback,
@@ -680,6 +692,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		ctx, language, strategyResult, copyTargeting, copyExercises, historyResult, constraintResult,
 		loadResult, healthResult, derivedSummary, calibrationCoverage, uncoveredMuscles,
 		cautionMovements, userConditionsText(req.Profiles), whyTrail, req.RetryFeedback,
+		tracker.usedKnowledge().Render(NodeFactCaps[pipeline.StepWriteCopy]),
 	)
 	nodes[pipeline.StepWriteCopy] = creativeStep
 	if err != nil {
@@ -729,6 +742,18 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// output, so no dedicated step row is persisted for it
 	progress(pipeline.StepStructure)
 
+	// knowledge provenance (cycle 024): annotate every node step
+	// with its injected vs used record and bubble the used claims
+	// up on the training for copy/judge parity and references.
+	for node, step := range nodes {
+		if rec, ok := tracker.RecordFor(node); ok {
+			nodes[node] = annotateStepKnowledge(step, rec)
+		}
+	}
+	training.KnowledgeProvenance = tracker.provenance()
+	training.UsedKnowledge = tracker.usedKnowledge()
+	training.FactIndices = nil
+
 	return training, orderedSteps(nodes), nil
 }
 
@@ -767,6 +792,11 @@ type DeriveRequest struct {
 	// the derivation may output.
 	ValidTypes []model.ExerciseType
 	ValidFlags []model.ExerciseFlag
+	// Knowledge carries the derive node's mapped facts and the
+	// small vocabularies whose context the battery injects;
+	// Tracker accumulates provenance into the DAG.
+	Knowledge NodeKnowledge
+	Tracker   *KnowledgeTracker
 }
 
 // DeriveFreeTextParams executes the prompt param derivation node: from
@@ -791,6 +821,15 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 			"\n\nGym prompt (standing instruction for this gym, lower rank): " + req.GymPrompt
 	}
 	state := dmprompt.NodeDeriveParamsUser(deriveText, req.Articles)
+	tracker := req.Tracker
+	if tracker == nil {
+		tracker = NewKnowledgeTracker()
+	}
+	deriveFacts := req.Knowledge.FactsFor(pipeline.StepDeriveParams)
+	tracker.injectFacts(pipeline.StepDeriveParams, deriveFacts)
+	if rendered := RenderFacts(deriveFacts); rendered != "" {
+		state += "\n\n" + rendered
+	}
 
 	// a linked article can carry several distinct programs; when it
 	// does, the session must follow exactly one of them instead of a
@@ -802,7 +841,12 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 		"auto": dmprompt.DeriveMethodologyAutoOption(),
 	}
 	for _, m := range req.Methodologies {
-		methodologyOptions[m.ID] = m.Name + ": " + truncateText(m.Description, 160)
+		option := m.Name + ": " + truncateText(m.Description, 160)
+		if ctx := m.GetContext(); !ctx.IsEmpty() {
+			option += " Context: " + ctx.Compact()
+			tracker.injectContext(pipeline.StepDeriveParams, "methodology", m.ID, ctx)
+		}
+		methodologyOptions[m.ID] = option
 	}
 
 	// the Type options carry the formal vocabulary: the English
@@ -810,7 +854,12 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 	// both "only weights" and "solo pesi" to the same ID.
 	typeOptions := make(map[string]string, len(req.ValidTypes)+1)
 	for _, t := range req.ValidTypes {
-		typeOptions[t.ID] = vocabLabel(t.Aliases)
+		option := vocabLabel(t.Aliases)
+		if ctx := t.GetContext(); !ctx.IsEmpty() {
+			option += " Context: " + ctx.Compact()
+			tracker.injectContext(pipeline.StepDeriveParams, "type", t.ID, ctx)
+		}
+		typeOptions[t.ID] = option
 	}
 	typeOptions["auto"] = dmprompt.DeriveTypeAutoOption()
 
@@ -865,17 +914,27 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 		})
 	}
 	for _, g := range req.AllGoals {
+		description := g.Description
+		if ctx := g.GetContext(); !ctx.IsEmpty() {
+			description += " Context: " + ctx.Compact()
+			tracker.injectContext(pipeline.StepDeriveParams, "goal", g.ID, ctx)
+		}
 		questions = append(questions, dm.Question{
 			ID:           "goal:" + g.ID,
 			Kind:         dm.KindNoul,
-			Instructions: dmprompt.DeriveGoalInstructions(g.ID, g.Description),
+			Instructions: dmprompt.DeriveGoalInstructions(g.ID, description),
 		})
 	}
 	for _, muscle := range req.ValidMuscles {
+		label := muscle
+		if ctx, ok := req.Knowledge.MuscleContext(muscle); ok && !ctx.IsEmpty() {
+			label = muscle + " (context: " + ctx.Compact() + ")"
+			tracker.injectContext(pipeline.StepDeriveParams, "muscle", muscle, ctx)
+		}
 		questions = append(questions, dm.Question{
 			ID:           "muscle:" + muscle,
 			Kind:         dm.KindNoul,
-			Instructions: dmprompt.DeriveMuscleInstructions(muscle),
+			Instructions: dmprompt.DeriveMuscleInstructions(label),
 		})
 	}
 	for _, equipment := range req.ValidEquipment {
@@ -886,10 +945,15 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 		})
 	}
 	for _, flag := range req.ValidFlags {
+		label := vocabLabel(flag.Aliases)
+		if ctx := flag.GetContext(); !ctx.IsEmpty() {
+			label += " Context: " + ctx.Compact()
+			tracker.injectContext(pipeline.StepDeriveParams, "flag", flag.ID, ctx)
+		}
 		questions = append(questions, dm.Question{
 			ID:           "flag:" + flag.ID,
 			Kind:         dm.KindNoul,
-			Instructions: dmprompt.DeriveFlagInstructions(vocabLabel(flag.Aliases)),
+			Instructions: dmprompt.DeriveFlagInstructions(label),
 		})
 	}
 	questions = append(questions,
@@ -970,7 +1034,37 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 			result.Summary = result.Summary[:maxDerivedSummaryLen]
 		}
 	}
-	return normalizeDerivedParams(result, req.Methodologies, req.ValidMuscles, validGoals, req.ValidEquipment, req.ValidTypes, req.ValidFlags), step, nil
+	normalized := normalizeDerivedParams(result, req.Methodologies, req.ValidMuscles, validGoals, req.ValidEquipment, req.ValidTypes, req.ValidFlags)
+	// used by choice (Q-008): the elements the derivation chose.
+	for _, m := range req.Methodologies {
+		if m.ID == normalized.Methodology {
+			tracker.useContext(pipeline.StepDeriveParams, "methodology", m.ID, m.GetContext())
+		}
+	}
+	for _, t := range req.ValidTypes {
+		if t.ID == normalized.Type {
+			tracker.useContext(pipeline.StepDeriveParams, "type", t.ID, t.GetContext())
+		}
+	}
+	for _, g := range req.AllGoals {
+		if containsString(normalized.Goals, g.ID) {
+			tracker.useContext(pipeline.StepDeriveParams, "goal", g.ID, g.GetContext())
+		}
+	}
+	for _, muscle := range normalized.Muscles {
+		if ctx, ok := req.Knowledge.MuscleContext(muscle); ok {
+			tracker.useContext(pipeline.StepDeriveParams, "muscle", muscle, ctx)
+		}
+	}
+	for _, flag := range req.ValidFlags {
+		if containsString(normalized.Flags, flag.ID) {
+			tracker.useContext(pipeline.StepDeriveParams, "flag", flag.ID, flag.GetContext())
+		}
+	}
+	if rec, ok := tracker.RecordFor(pipeline.StepDeriveParams); ok {
+		step = annotateStepKnowledge(step, rec)
+	}
+	return normalized, step, nil
 }
 
 // vocabLabel renders a vocabulary entry's aliases as a derivation
@@ -1929,6 +2023,8 @@ func runHistoryNode(
 	recentTrainings []model.Training,
 	recentFeedback map[uuid.UUID]model.TrainingFeedback,
 	recentHR map[uuid.UUID]*model.HealthExerciseSession,
+	facts []model.Fact,
+	tracker *KnowledgeTracker,
 ) (pipeline.HistoryAnalysis, model.ModelStep, error) {
 	if len(recentTrainings) == 0 {
 		return pipeline.HistoryAnalysis{}, model.NewDMStep(model.DMStep{}), nil
@@ -2002,6 +2098,10 @@ func runHistoryNode(
 	}
 
 	state := dmprompt.NodeHistoryUser(performed, recentFeedback, recentHR)
+	tracker.injectFacts(pipeline.StepReviewHistory, facts)
+	if rendered := RenderFacts(facts); rendered != "" {
+		state += "\n\n" + rendered
+	}
 	if len(candidates) == 0 {
 		_, step, err := decide(ctx, state, nil)
 		result.Summary = historySummary(result)
@@ -2182,7 +2282,7 @@ func constraintWhyOptions(profiles []model.Profile) map[string]string {
 // runConstraintsNode executes the constraint extraction node: each
 // pattern and accommodation of the closed vocabulary is a noul claim
 // the decision model judges against the profile state.
-func runConstraintsNode(ctx context.Context, profiles []model.Profile) (pipeline.ConstraintExtraction, model.ModelStep, error) {
+func runConstraintsNode(ctx context.Context, profiles []model.Profile, facts []model.Fact, tracker *KnowledgeTracker) (pipeline.ConstraintExtraction, model.ModelStep, error) {
 	// short-circuit: no injuries/limitations/conditions → empty constraints
 	hasConstraints := false
 	for _, p := range profiles {
@@ -2196,6 +2296,10 @@ func runConstraintsNode(ctx context.Context, profiles []model.Profile) (pipeline
 	}
 
 	state := dmprompt.NodeConstraintsUser(profiles)
+	tracker.injectFacts(pipeline.StepCheckConstraints, facts)
+	if rendered := RenderFacts(facts); rendered != "" {
+		state += "\n\n" + rendered
+	}
 	questions := make([]dm.Question, 0, len(contraindicatedVocabulary)+len(accommodationVocabulary))
 	for _, item := range contraindicatedVocabulary {
 		questions = append(questions, dm.Question{
@@ -2338,7 +2442,7 @@ func recoveryWhyOptions(snapshot *model.HealthSnapshot) map[string]string {
 // runHealthNode executes the health assessment node: the decision model
 // scores the recovery state against the snapshot, code maps the score
 // to volume and intensity multipliers.
-func runHealthNode(ctx context.Context, healthSnapshot *model.HealthSnapshot) (pipeline.HealthAssessment, model.ModelStep, error) {
+func runHealthNode(ctx context.Context, healthSnapshot *model.HealthSnapshot, facts []model.Fact, tracker *KnowledgeTracker) (pipeline.HealthAssessment, model.ModelStep, error) {
 	// short-circuit: no snapshot, or a snapshot with no actually-reported recovery metric
 	// (e.g. device synced only steps=0/sleep=0 rows) → no adjustment. this prevents a missing
 	// metric rendered as "0" from being read as an extreme value.
@@ -2349,6 +2453,10 @@ func runHealthNode(ctx context.Context, healthSnapshot *model.HealthSnapshot) (p
 	}
 
 	state := dmprompt.NodeHealthUser(healthSnapshot)
+	tracker.injectFacts(pipeline.StepAnalyzeRecovery, facts)
+	if rendered := RenderFacts(facts); rendered != "" {
+		state += "\n\n" + rendered
+	}
 	questions := []dm.Question{
 		{
 			ID:           "recovery",
@@ -2410,6 +2518,8 @@ func runStrategyNode(
 	skipWarmupCooldown bool,
 	explicitProgram bool,
 	budget slotBudget,
+	facts []model.Fact,
+	tracker *KnowledgeTracker,
 ) (pipeline.Strategy, model.ModelStep, error) {
 	p := model.LLMPrompt{
 		System: prompt.NodeStrategySystem(methodology, methodologies, coverage, explicitProgram),
@@ -2418,6 +2528,7 @@ func runStrategyNode(
 			health.VolumeModifier, health.IntensityModifier, health.Rationale,
 			historyFacts(history),
 			userPrompt, duration, skipWarmupCooldown,
+			RenderFacts(facts),
 		),
 	}
 	if !explicitProgram {
@@ -2444,6 +2555,19 @@ func runStrategyNode(
 	if methodology != nil {
 		result.Methodology = methodology.ID
 	}
+	for _, m := range methodologies {
+		tracker.injectContext(pipeline.StepPickStrategy, "methodology", m.ID, m.GetContext())
+		if m.ID == result.Methodology {
+			tracker.useContext(pipeline.StepPickStrategy, "methodology", m.ID, m.GetContext())
+		}
+	}
+	if methodology != nil {
+		tracker.useContext(pipeline.StepPickStrategy, "methodology", methodology.ID, methodology.GetContext())
+	}
+	for _, goal := range goals {
+		tracker.useContext(pipeline.StepPickStrategy, "goal", goal.ID, goal.GetContext())
+	}
+	result.FactIDs = tracker.citeFacts(pipeline.StepPickStrategy, facts, result.FactIDs)
 	// record the priced-slot budget the methodology was chosen
 	// against (cycle 021, R1) in the result and the step.
 	result.Slots = budget.Slots
@@ -2474,6 +2598,8 @@ func runMuscleTargetingNode(
 	history pipeline.HistoryAnalysis,
 	userPrompt string,
 	explicitProgram bool,
+	knowledge NodeKnowledge,
+	tracker *KnowledgeTracker,
 ) (pipeline.MuscleTargeting, model.ModelStep, error) {
 	if len(coverage) == 0 {
 		return pipeline.MuscleTargeting{}, model.NewDMStep(model.DMStep{}), fmt.Errorf("no trainable muscles in the exercise pool")
@@ -2490,7 +2616,20 @@ func runMuscleTargetingNode(
 		return muscles[i] < muscles[j]
 	})
 
-	state := muscleTargetingState(userMuscles, goals, muscles, coverage, constraints, health, history, userPrompt)
+	facts := knowledge.FactsFor(pipeline.StepTargetMuscles)
+	tracker.injectFacts(pipeline.StepTargetMuscles, facts)
+	var muscleContextLines []string
+	for _, muscle := range muscles {
+		if ctx, ok := knowledge.MuscleContext(muscle); ok && !ctx.IsEmpty() {
+			muscleContextLines = append(muscleContextLines, "- "+muscle+": "+ctx.Render("best_for"))
+			tracker.injectContext(pipeline.StepTargetMuscles, "muscle", muscle, ctx)
+		}
+	}
+	for _, goal := range goals {
+		tracker.injectContext(pipeline.StepTargetMuscles, "goal", goal.ID, goal.GetContext())
+	}
+	state := muscleTargetingState(userMuscles, goals, muscles, coverage, constraints, health, history, userPrompt,
+		strings.Join(muscleContextLines, "\n"), RenderFacts(facts))
 	questions := make([]dm.Question, 0, len(muscles)+1)
 	for _, muscle := range muscles {
 		questions = append(questions, dm.Question{
@@ -2619,6 +2758,14 @@ func runMuscleTargetingNode(
 	byScore(result.PrimaryMuscles)
 	byScore(result.SecondaryMuscles)
 	byScore(result.AvoidMuscles)
+	for _, muscle := range append(append([]string{}, result.PrimaryMuscles...), result.SecondaryMuscles...) {
+		if ctx, ok := knowledge.MuscleContext(muscle); ok {
+			tracker.useContext(pipeline.StepTargetMuscles, "muscle", muscle, ctx)
+		}
+	}
+	for _, goal := range goals {
+		tracker.useContext(pipeline.StepTargetMuscles, "goal", goal.ID, goal.GetContext())
+	}
 	result.Rationale = targetingRationale(result)
 	result.Summary = targetingSummary(result)
 	result.Scores = scores
@@ -2634,11 +2781,11 @@ func targetingWhyOptions(userMuscles []string, goals []model.Goal, health pipeli
 		options["muscles"] = strings.Join(userMuscles, ", ")
 	}
 	if len(goals) > 0 {
-		descriptions := make([]string, 0, len(goals))
+		ids := make([]string, 0, len(goals))
 		for _, g := range goals {
-			descriptions = append(descriptions, g.ID+": "+g.Description)
+			ids = append(ids, g.ID)
 		}
-		options["goals"] = strings.Join(descriptions, ", ")
+		options["goals"] = strings.Join(ids, ", ")
 	}
 	if health.VolumeModifier < 1.0 || health.IntensityModifier < 1.0 {
 		options["recovery"] = recoveryWhyDetail(health)
@@ -2664,9 +2811,11 @@ func muscleTargetingState(
 	health pipeline.HealthAssessment,
 	history pipeline.HistoryAnalysis,
 	userPrompt string,
+	muscleContext string,
+	facts string,
 ) string {
 	return dmprompt.MuscleTargetingState(userMuscles, goals, muscles, coverage,
-		constraints, health, historyFacts(history), userPrompt)
+		constraints, health, historyFacts(history), userPrompt, muscleContext, facts)
 }
 
 // targetingRationale renders the targeting outcome as the internal
@@ -2739,6 +2888,7 @@ func runPickTypeNode(
 	constraints pipeline.ConstraintExtraction,
 	explicitProgram bool,
 	keepIDs map[string]bool,
+	tracker *KnowledgeTracker,
 ) (model.ModelStep, error) {
 	if req.Type != "" || explicitProgram {
 		return model.NewDMStep(model.DMStep{}), nil
@@ -2769,11 +2919,24 @@ func runPickTypeNode(
 		return model.NewDMStep(model.DMStep{}), nil
 	}
 
+	facts := req.Knowledge.FactsFor(pipeline.StepPickType)
+	tracker.injectFacts(pipeline.StepPickType, facts)
+	var typeContextLines []string
+	for _, typ := range servable {
+		if ctx, ok := req.Knowledge.TypeContext(typ); ok && !ctx.IsEmpty() {
+			typeContextLines = append(typeContextLines, "- "+typ+": "+ctx.Compact())
+			tracker.injectContext(pipeline.StepPickType, "type", typ, ctx)
+		}
+	}
+	for _, goal := range req.Goals {
+		tracker.injectContext(pipeline.StepPickType, "goal", goal.ID, goal.GetContext())
+	}
 	state := dmprompt.PickTypeState(
 		req.UserPrompt, req.Goals, req.Duration, req.EquipmentIDs,
 		servable, counts, req.FavoriteExercises, req.FavoriteEquipmentIDs,
 		req.Methodology, health, history, constraints,
 		req.Flags, req.Muscles,
+		strings.Join(typeContextLines, "\n"), RenderFacts(facts),
 	)
 
 	if len(servable) == 1 {
@@ -2785,13 +2948,20 @@ func runPickTypeNode(
 			return step, err
 		}
 		req.Type = servable[0]
+		if ctx, ok := req.Knowledge.TypeContext(servable[0]); ok {
+			tracker.useContext(pipeline.StepPickType, "type", servable[0], ctx)
+		}
 		req.WorkExercises = filterWorkExercisesByTypeKeep(req.WorkExercises, servable[0], keepIDs)
 		return step, nil
 	}
 
 	options := make(map[string]string, len(servable))
 	for _, typ := range servable {
-		options[typ] = labels[typ]
+		option := labels[typ]
+		if ctx, ok := req.Knowledge.TypeContext(typ); ok && !ctx.IsEmpty() {
+			option += " Context: " + ctx.Compact()
+		}
+		options[typ] = option
 	}
 	pickCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
 	defer cancel()
@@ -2823,6 +2993,9 @@ func runPickTypeNode(
 		return step, fmt.Errorf("pick-type decision returned unknown type %q", chosen)
 	}
 	req.Type = chosen
+	if ctx, ok := req.Knowledge.TypeContext(chosen); ok {
+		tracker.useContext(pipeline.StepPickType, "type", chosen, ctx)
+	}
 	req.WorkExercises = filterWorkExercisesByTypeKeep(req.WorkExercises, chosen, keepIDs)
 	return step, nil
 }
@@ -2833,11 +3006,11 @@ func runPickTypeNode(
 func pickTypeWhyOptions(req *TrainingGenerationRequest, health pipeline.HealthAssessment) map[string]string {
 	options := make(map[string]string)
 	if len(req.Goals) > 0 {
-		descriptions := make([]string, 0, len(req.Goals))
+		ids := make([]string, 0, len(req.Goals))
 		for _, g := range req.Goals {
-			descriptions = append(descriptions, g.ID+": "+g.Description)
+			ids = append(ids, g.ID)
 		}
-		options["goal"] = strings.Join(descriptions, ", ")
+		options["goal"] = strings.Join(ids, ", ")
 	}
 	if len(req.EquipmentIDs) > 0 {
 		options["equipment"] = strings.Join(req.EquipmentIDs, ", ")
@@ -2977,6 +3150,8 @@ func runExercisesNode(
 	favoriteExercises []model.Exercise,
 	recentExerciseIDs []string,
 	facts []model.Fact,
+	knowledgeNote string,
+	tracker *KnowledgeTracker,
 	methodology *model.Methodology,
 	skipWarmupCooldown bool,
 	duration int,
@@ -3004,7 +3179,7 @@ func runExercisesNode(
 			targeting.PrimaryMuscles, targeting.SecondaryMuscles, targeting.AvoidMuscles,
 			constraints.ContraindicatedPatterns, history.AvoidExercises,
 			workExercises, warmupExercises, cooldownExercises,
-			favoriteExercises, recentExerciseIDs, facts,
+			favoriteExercises, recentExerciseIDs, RenderFacts(facts), knowledgeNote,
 			skipWarmupCooldown,
 		),
 	}
@@ -3037,6 +3212,7 @@ func runExercisesNode(
 	}
 
 	sanitizeSelection(&result)
+	result.FactIDs = tracker.citeFacts(pipeline.StepSelectExercises, facts, result.FactIDs)
 	if skipWarmupCooldown {
 		// the node occasionally emits warmup/cooldown phases anyway; the
 		// request asked for work only, so drop them here instead of burning
@@ -3493,6 +3669,8 @@ func runLoadNode(
 	modifiers []model.Modifier,
 	modifierVariants map[string][]float64,
 	facts []model.Fact,
+	knowledgeNote string,
+	tracker *KnowledgeTracker,
 	equipmentIDs, favoriteEquipmentIDs []string,
 	skipWarmupCooldown bool,
 	duration int,
@@ -3518,7 +3696,7 @@ func runLoadNode(
 			exercises.Exercises, exerciseModes, weightedExercises,
 			history.Progressions,
 			strategy.VolumeTarget, strategy.IntensityTarget,
-			modifiers, modifierVariants, facts,
+			modifiers, modifierVariants, RenderFacts(facts), knowledgeNote,
 			equipmentIDs, favoriteEquipmentIDs,
 			skipWarmupCooldown, duration, requestedProgram, targetRounds,
 		),
@@ -3542,6 +3720,19 @@ func runLoadNode(
 	var result pipeline.LoadProgramming
 	if err := json.Unmarshal(extractJSON([]byte(step.Output)), &result); err != nil {
 		return pipeline.LoadProgramming{}, model.NewLLMStep(step), fmt.Errorf("load unmarshal: %w", err)
+	}
+	cited := result.FactIDs
+	for _, idx := range result.FactIndices {
+		if idx >= 0 && idx < len(facts) {
+			cited = append(cited, facts[idx].Slug)
+		} else {
+			cited = append(cited, fmt.Sprintf("index:%d", idx))
+		}
+	}
+	result.FactIDs = tracker.citeFacts(pipeline.StepProgramLoad, facts, cited)
+	result.FactIndices = nil
+	if out, err := json.Marshal(result); err == nil {
+		step.Output = string(out)
 	}
 	return result, model.NewLLMStep(step), nil
 }
@@ -3582,11 +3773,12 @@ func runCreativeNode(
 	conditions string,
 	whyTrail []pipeline.DecisionReason,
 	retryFeedback string,
+	usedKnowledge string,
 ) (pipeline.CreativeCopy, model.ModelStep, error) {
 	p := model.LLMPrompt{
 		System: prompt.NodeCreativeSystem(language),
 		User: prompt.NodeCreativeUser(
-			strategy, targeting, exercises, history, constraints, loadResult, health, history.RecentNames, derivedSummary, calibrationCoverage, uncoveredMuscles, cautionMovements, conditions, whyTrail,
+			strategy, targeting, exercises, history, constraints, loadResult, health, history.RecentNames, derivedSummary, calibrationCoverage, uncoveredMuscles, cautionMovements, conditions, whyTrail, usedKnowledge,
 		),
 	}
 

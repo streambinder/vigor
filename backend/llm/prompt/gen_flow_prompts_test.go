@@ -62,7 +62,8 @@ func TestGenFlowSelectPosesUser(t *testing.T) {
 			{ID: "cat-cow", Name: "Cat Cow", Muscles: []string{"core"}},
 			{ID: "child-pose", Name: "Child Pose", Muscles: []string{"back"}},
 		},
-		[]model.Fact{{Content: "Hold each stretch at least 20 seconds."}},
+		"[FACTS]\n- [hold-stretch] Hold each stretch at least 20 seconds.",
+		"[MOBILITY CONTEXT] applies_when: recovery days",
 		"gentle morning flow",
 		20,
 		18,
@@ -76,7 +77,7 @@ func TestGenFlowSelectPosesUser(t *testing.T) {
 		"Limitations: no deep squats",
 		"Conditions: asthma",
 		"cat-cow: Cat Cow[core], child-pose: Child Pose[back]",
-		"[FACTS]\nApply when relevant to selected poses:\n- [F0] Hold each stretch at least 20 seconds.",
+		"[FACTS]\n- [hold-stretch] Hold each stretch at least 20 seconds.",
 		"Output language: Italian",
 		"CRITICAL: avoid all poses contraindicated by injuries: shoulder impingement",
 		"TARGET: total session must be approximately 1200 seconds",
@@ -93,7 +94,8 @@ func TestGenFlowSelectPosesUser(t *testing.T) {
 		[]string{"core"},
 		false,
 		[]model.Exercise{{ID: "cat-cow", Name: "Cat Cow", Muscles: []string{"core"}}},
-		nil,
+		"",
+		"",
 		"",
 		10,
 		9,
@@ -133,7 +135,8 @@ func TestGenFlowProgramFlowUser(t *testing.T) {
 		flowTestTargeting(),
 		flowTestConstraints(),
 		model.Profile{Gender: "female", Language: "Italian"},
-		[]model.Fact{{Content: "Hold each stretch at least 20 seconds."}},
+		"[FACTS]\n- [hold-stretch] Hold each stretch at least 20 seconds.",
+		"[MOBILITY CONTEXT] applies_when: recovery days",
 		"gentle morning flow",
 		20,
 	)
@@ -146,7 +149,7 @@ func TestGenFlowProgramFlowUser(t *testing.T) {
 		"Patterns already excluded from the selection — do not reintroduce them: overhead pressing",
 		"Accommodations applied: limit overhead range",
 		"[USER REQUEST]\ngentle morning flow",
-		"[FACTS]\n- [F0] Hold each stretch at least 20 seconds.",
+		"[FACTS]\n- [hold-stretch] Hold each stretch at least 20 seconds.",
 		"Output language: Italian",
 	} {
 		if !strings.Contains(out, want) {
@@ -159,7 +162,8 @@ func TestGenFlowProgramFlowUser(t *testing.T) {
 		pipeline.MuscleTargeting{PrimaryMuscles: []string{"core"}},
 		pipeline.ConstraintExtraction{},
 		model.Profile{},
-		nil,
+		"",
+		"",
 		"",
 		10,
 	)
@@ -206,6 +210,7 @@ func TestGenFlowWriteCopyUser(t *testing.T) {
 		pipeline.HealthAssessment{VolumeModifier: 1.0, IntensityModifier: 1.0},
 		[]string{"Old Flow"},
 		[]pipeline.DecisionReason{{Decision: "targeting", Factor: "muscles", Detail: "core"}},
+		"[USED KNOWLEDGE] claim",
 	)
 	for _, want := range []string{
 		"Focus: core",
@@ -236,6 +241,7 @@ func TestGenFlowWriteCopyUser(t *testing.T) {
 		pipeline.HealthAssessment{VolumeModifier: 0.8, IntensityModifier: 1.0, ExtendWarmup: true},
 		nil,
 		nil,
+		"",
 	)
 	if !strings.Contains(out, "Recovery adjustment applied — volume at 80%, intensity at 100%, extended warmup.") {
 		t.Errorf("copy user missing recovery line in:\n%s", out)

@@ -10,7 +10,7 @@ You are a flow programming specialist. Given selected poses in flow order, assig
 Output a JSON object with:
 - name: string (3-4 evocative words, a placeholder the copy step replaces — keep it short)
 - description: string (one sentence, a placeholder the copy step replaces — keep it short)
-- fact_indices: array of integer indices referencing [FACTS] used (empty array if none)
+- fact_ids: array of [FACTS] IDs you used (empty array if none)
 - poses: flat array of {exercise_id, duration, rest} in the selection order
 
 Rules:
@@ -29,7 +29,8 @@ Rules:
     targeting pipeline.MuscleTargeting,
     constraints pipeline.ConstraintExtraction,
     profile model.Profile,
-    facts []model.Fact,
+    facts string,
+    knowledgeNote string,
     userPrompt string,
     duration int,
 ) -%}
@@ -56,10 +57,10 @@ Accommodations applied: {%s strings.Join(constraints.Accommodations, "; ") %}
 [USER REQUEST]
 {%s userPrompt %}
 {% endif %}
-{% if len(facts) > 0 %}
-[FACTS]
-{% for i, fact := range facts %}- [F{%d i %}] {%s fact.Content %}
-{% endfor %}
+{% if knowledgeNote != "" %}
+{%s knowledgeNote %}
+{% endif %}{% if facts != "" %}
+{%s facts %}
 {% endif %}
 Output language: {% if len(profile.Language) > 0 %}{%s profile.Language %}{% else %}English{% endif %}
 {% endfunc %}

@@ -25,6 +25,9 @@ type LLMStep struct {
 	// measured client-side from before the serial inference lock,
 	// so it includes queue wait. Never read from the LLM response.
 	LatencyMs int64 `json:"latency_ms"`
+	// Notes records deterministic provenance on this step
+	// (cycle 024): knowledge injected vs used at the node.
+	Notes []string `json:"notes,omitempty"`
 }
 
 // LegacyPrompt folds an owner's ordered steps into the deprecated two-stage

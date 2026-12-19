@@ -1,0 +1,2859 @@
+{
+  "original_fact_count": 353,
+  "entries": [
+    {
+      "original_index": 0,
+      "disposition": "merge",
+      "reason": "Duplicate volume dose-response claim; Pelland fractional model supersedes the older threshold claim.",
+      "primary_node": "TARGET_MUSCLES",
+      "secondary_nodes": ["PICK_STRATEGY", "PROGRAM_LOAD"],
+      "fact_id": "weekly-volume-dose-response-fractional"
+    },
+    {
+      "original_index": 1,
+      "disposition": "merge",
+      "reason": "Duplicate frequency claim; volume-equated synthesis states the decision rule.",
+      "primary_node": "TARGET_MUSCLES",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "frequency-volume-equated-hypertrophy"
+    },
+    {
+      "original_index": 2,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability. Pinned: structural core claim the node should always see.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "rest-three-minutes-compound-strength"
+    },
+    {
+      "original_index": 3,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "load-range-hypertrophy-vs-strength"
+    },
+    {
+      "original_index": 4,
+      "disposition": "merge",
+      "reason": "Athlete deload practice merged into deload prescription claim.",
+      "primary_node": "ANALYZE_RECOVERY",
+      "secondary_nodes": ["REVIEW_HISTORY", "PROGRAM_LOAD"],
+      "fact_id": "deload-keep-intensity-cut-volume"
+    },
+    {
+      "original_index": 5,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability. Pinned: structural core claim the node should always see.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["TARGET_MUSCLES"],
+      "fact_id": "single-joint-vs-multi-joint-hypertrophy"
+    },
+    {
+      "original_index": 6,
+      "disposition": "merge",
+      "reason": "Asymmetry consequence merged into the actionable unilateral-training claim.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["TARGET_MUSCLES"],
+      "fact_id": "unilateral-training-reduces-asymmetry"
+    },
+    {
+      "original_index": 7,
+      "disposition": "merge",
+      "reason": "Novice prescription merged into ACSM loading and frequency claims.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "acsm-strength-loading-zones"
+    },
+    {
+      "original_index": 8,
+      "disposition": "merge",
+      "reason": "Set-count dose claim merged into fractional weekly-volume model.",
+      "primary_node": "TARGET_MUSCLES",
+      "secondary_nodes": ["PICK_STRATEGY", "PROGRAM_LOAD"],
+      "fact_id": "weekly-volume-dose-response-fractional"
+    },
+    {
+      "original_index": 9,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "CHECK_CONSTRAINTS",
+      "secondary_nodes": ["DERIVE_PARAMS", "PICK_STRATEGY"],
+      "fact_id": "older-adults-resistance-training-prescription"
+    },
+    {
+      "original_index": 10,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "DERIVE_PARAMS",
+      "secondary_nodes": ["PROGRAM_LOAD"],
+      "fact_id": "women-relative-gains-similar"
+    },
+    {
+      "original_index": 11,
+      "disposition": "merge",
+      "reason": "Selection and order guidance merged into ACSM sequence claim.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["PROGRAM_FLOW"],
+      "fact_id": "exercise-order-acsm-sequence"
+    },
+    {
+      "original_index": 12,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["TARGET_MUSCLES"],
+      "fact_id": "unilateral-training-reduces-asymmetry"
+    },
+    {
+      "original_index": 13,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["TARGET_MUSCLES"],
+      "fact_id": "core-anti-movement-training"
+    },
+    {
+      "original_index": 14,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "power-load-force-velocity-spectrum"
+    },
+    {
+      "original_index": 15,
+      "disposition": "archive",
+      "reason": "Health-marker association with no session decision.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 16,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability. Pinned: structural core claim the node should always see.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["REFINE_TRAINING"],
+      "fact_id": "proximity-to-failure-hypertrophy"
+    },
+    {
+      "original_index": 17,
+      "disposition": "complete",
+      "reason": "Completed in place after source check; see limits. Pinned: structural core claim the node should always see.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["PICK_STRATEGY", "PROGRAM_LOAD"],
+      "fact_id": "superset-pairing-subgroup-effects"
+    },
+    {
+      "original_index": 18,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["SELECT_EXERCISES"],
+      "fact_id": "cluster-sets-preserve-velocity"
+    },
+    {
+      "original_index": 19,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "drop-sets-time-efficient-hypertrophy"
+    },
+    {
+      "original_index": 20,
+      "disposition": "archive",
+      "reason": "Competition taper; no competition decision represented.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 21,
+      "disposition": "merge",
+      "reason": "Velocity zones require profiling Vigor does not run; autoregulation claim retained.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["REVIEW_HISTORY"],
+      "fact_id": "autoregulated-vs-percentage-loading"
+    },
+    {
+      "original_index": 22,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "CHECK_CONSTRAINTS",
+      "secondary_nodes": ["DERIVE_PARAMS", "PROGRAM_LOAD"],
+      "fact_id": "youth-resistance-training-safety"
+    },
+    {
+      "original_index": 23,
+      "disposition": "merge",
+      "reason": "Protein-synthesis rationale dropped; frequency decision retained in volume-equated claim.",
+      "primary_node": "TARGET_MUSCLES",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "frequency-volume-equated-hypertrophy"
+    },
+    {
+      "original_index": 24,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["ANALYZE_RECOVERY"],
+      "fact_id": "rir-based-rpe-scale"
+    },
+    {
+      "original_index": 25,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["WRITE_COPY"],
+      "fact_id": "eccentric-tempo-hypertrophy"
+    },
+    {
+      "original_index": 26,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["PROGRAM_LOAD"],
+      "fact_id": "full-rom-default"
+    },
+    {
+      "original_index": 27,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PICK_STRATEGY",
+      "secondary_nodes": ["CHECK_CONSTRAINTS"],
+      "fact_id": "strength-training-injury-prevention"
+    },
+    {
+      "original_index": 28,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["WRITE_COPY"],
+      "fact_id": "rep-duration-hypertrophy-range"
+    },
+    {
+      "original_index": 29,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["PROGRAM_LOAD"],
+      "fact_id": "lengthened-partials-hypertrophy"
+    },
+    {
+      "original_index": 30,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["PROGRAM_LOAD"],
+      "fact_id": "isometric-angle-specificity"
+    },
+    {
+      "original_index": 31,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "CHECK_CONSTRAINTS",
+      "secondary_nodes": ["WRITE_COPY"],
+      "fact_id": "valsalva-bracing-heavy-lifts"
+    },
+    {
+      "original_index": 32,
+      "disposition": "keep",
+      "reason": "Kept; reference corrected to Simic 2013 after source check confirmed equivalent content. Pinned: structural core claim the node should always see.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["PROGRAM_FLOW", "PROGRAM_LOAD"],
+      "fact_id": "static-stretching-acute-performance"
+    },
+    {
+      "original_index": 33,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["PROGRAM_FLOW"],
+      "fact_id": "warm-up-improves-performance"
+    },
+    {
+      "original_index": 34,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "ANALYZE_RECOVERY",
+      "secondary_nodes": ["REVIEW_HISTORY"],
+      "fact_id": "overtraining-warning-signs"
+    },
+    {
+      "original_index": 35,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "CHECK_CONSTRAINTS",
+      "secondary_nodes": ["PROGRAM_LOAD"],
+      "fact_id": "achilles-pain-monitoring-loading"
+    },
+    {
+      "original_index": 36,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_POSES",
+      "secondary_nodes": ["PROGRAM_FLOW", "TARGET_MUSCLES"],
+      "fact_id": "weekly-stretching-volume-rom"
+    },
+    {
+      "original_index": 37,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PICK_STRATEGY",
+      "secondary_nodes": ["DERIVE_PARAMS"],
+      "fact_id": "concurrent-training-hypertrophy-strength"
+    },
+    {
+      "original_index": 38,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PICK_STRATEGY",
+      "secondary_nodes": ["PROGRAM_LOAD"],
+      "fact_id": "interval-format-selection"
+    },
+    {
+      "original_index": 39,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PICK_STRATEGY",
+      "secondary_nodes": ["SELECT_EXERCISES"],
+      "fact_id": "concurrent-interference-modality"
+    },
+    {
+      "original_index": 40,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "WRITE_COPY",
+      "secondary_nodes": ["SELECT_EXERCISES"],
+      "fact_id": "internal-focus-isolation-activation"
+    },
+    {
+      "original_index": 41,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["TARGET_MUSCLES"],
+      "fact_id": "squat-bar-position-demand"
+    },
+    {
+      "original_index": 42,
+      "disposition": "archive",
+      "reason": "Velocity-loss rule needs measurement Vigor does not run.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 43,
+      "disposition": "merge",
+      "reason": "External-cue claim merged into distal external-focus synthesis.",
+      "primary_node": "WRITE_COPY",
+      "secondary_nodes": ["SELECT_EXERCISES"],
+      "fact_id": "distal-external-focus-cueing"
+    },
+    {
+      "original_index": 44,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["TARGET_MUSCLES"],
+      "fact_id": "deadlift-variant-muscle-emphasis"
+    },
+    {
+      "original_index": 45,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["CHECK_CONSTRAINTS"],
+      "fact_id": "bench-grip-width-shoulder-stress"
+    },
+    {
+      "original_index": 46,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["PROGRAM_LOAD"],
+      "fact_id": "accommodating-resistance-strength-power"
+    },
+    {
+      "original_index": 47,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["TARGET_MUSCLES"],
+      "fact_id": "lat-pulldown-grip-width"
+    },
+    {
+      "original_index": 48,
+      "disposition": "archive",
+      "reason": "Test protocol Vigor does not run.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 49,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "ANALYZE_RECOVERY",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "hrv-guided-endurance-prescription"
+    },
+    {
+      "original_index": 50,
+      "disposition": "archive",
+      "reason": "Assessment protocol Vigor does not run.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 51,
+      "disposition": "merge",
+      "reason": "Velocity profiling protocol not run; autoregulation claim retained.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["REVIEW_HISTORY"],
+      "fact_id": "autoregulated-vs-percentage-loading"
+    },
+    {
+      "original_index": 52,
+      "disposition": "archive",
+      "reason": "Test-validity background; Vigor runs no such protocol.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 53,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["ANALYZE_RECOVERY"],
+      "fact_id": "rir-prediction-accuracy"
+    },
+    {
+      "original_index": 54,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability. Pinned: structural core claim the node should always see.",
+      "primary_node": "PICK_TYPE",
+      "secondary_nodes": ["SELECT_EXERCISES"],
+      "fact_id": "free-weights-vs-machines"
+    },
+    {
+      "original_index": 55,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PICK_TYPE",
+      "secondary_nodes": ["SELECT_EXERCISES"],
+      "fact_id": "elastic-bands-strength-gains"
+    },
+    {
+      "original_index": 56,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 57,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 58,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 59,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 60,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 61,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 62,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 63,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 64,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 65,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 66,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 67,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 68,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 69,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 70,
+      "disposition": "archive",
+      "reason": "Post-activation potentiation rest windows are impractical and sport-specific.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 71,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "CHECK_CONSTRAINTS",
+      "secondary_nodes": ["SELECT_EXERCISES", "PROGRAM_LOAD"],
+      "fact_id": "bfr-low-load-strength-size"
+    },
+    {
+      "original_index": 72,
+      "disposition": "archive",
+      "reason": "Fibre-type background with no decision threshold.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 73,
+      "disposition": "archive",
+      "reason": "Tendon adaptation mechanism without a loading rule.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 74,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "CHECK_CONSTRAINTS",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "resistance-training-bone-density"
+    },
+    {
+      "original_index": 75,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "CHECK_CONSTRAINTS",
+      "secondary_nodes": ["DERIVE_PARAMS"],
+      "fact_id": "menstrual-cycle-phase-performance"
+    },
+    {
+      "original_index": 76,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "acsm-strength-loading-zones"
+    },
+    {
+      "original_index": 77,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "acsm-muscular-endurance-loading"
+    },
+    {
+      "original_index": 78,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "DERIVE_PARAMS",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "acsm-frequency-by-experience"
+    },
+    {
+      "original_index": 79,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["REVIEW_HISTORY"],
+      "fact_id": "load-progression-increment-rule"
+    },
+    {
+      "original_index": 80,
+      "disposition": "merge",
+      "reason": "Older weekly-volume range superseded by fractional dose-response model.",
+      "primary_node": "TARGET_MUSCLES",
+      "secondary_nodes": ["PICK_STRATEGY", "PROGRAM_LOAD"],
+      "fact_id": "weekly-volume-dose-response-fractional"
+    },
+    {
+      "original_index": 81,
+      "disposition": "merge",
+      "reason": "Older volume thresholds superseded by fractional dose-response model.",
+      "primary_node": "TARGET_MUSCLES",
+      "secondary_nodes": ["PICK_STRATEGY", "PROGRAM_LOAD"],
+      "fact_id": "weekly-volume-dose-response-fractional"
+    },
+    {
+      "original_index": 82,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PICK_STRATEGY",
+      "secondary_nodes": ["DERIVE_PARAMS"],
+      "fact_id": "split-vs-full-body-volume-matched"
+    },
+    {
+      "original_index": 83,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["PROGRAM_FLOW"],
+      "fact_id": "exercise-order-acsm-sequence"
+    },
+    {
+      "original_index": 84,
+      "disposition": "merge",
+      "reason": "Duplicate Fradkin warm-up claim merged into single warm-up fact.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["PROGRAM_FLOW"],
+      "fact_id": "warm-up-improves-performance"
+    },
+    {
+      "original_index": 85,
+      "disposition": "merge",
+      "reason": "Elbow-flexor single versus multi-joint claim merged into Rosa synthesis.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["TARGET_MUSCLES"],
+      "fact_id": "single-joint-vs-multi-joint-hypertrophy"
+    },
+    {
+      "original_index": 86,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability. Pinned: structural core claim the node should always see.",
+      "primary_node": "PICK_STRATEGY",
+      "secondary_nodes": ["DERIVE_PARAMS", "SELECT_EXERCISES"],
+      "fact_id": "time-efficient-training-structure"
+    },
+    {
+      "original_index": 87,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "REVIEW_HISTORY",
+      "secondary_nodes": ["ANALYZE_RECOVERY"],
+      "fact_id": "deload-week-no-added-benefit"
+    },
+    {
+      "original_index": 88,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "TARGET_MUSCLES",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "weekly-volume-over-frequency"
+    },
+    {
+      "original_index": 89,
+      "disposition": "merge",
+      "reason": "Progression-rate-by-experience merged into load-progression rule.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["REVIEW_HISTORY"],
+      "fact_id": "load-progression-increment-rule"
+    },
+    {
+      "original_index": 90,
+      "disposition": "merge",
+      "reason": "Periodization-model comparison merged into periodized-versus-fixed claim.",
+      "primary_node": "REVIEW_HISTORY",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "periodized-vs-nonperiodized-strength"
+    },
+    {
+      "original_index": 91,
+      "disposition": "merge",
+      "reason": "Hypertrophy periodization equivalence merged into periodization claim limits.",
+      "primary_node": "REVIEW_HISTORY",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "periodized-vs-nonperiodized-strength"
+    },
+    {
+      "original_index": 92,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "REVIEW_HISTORY",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "periodized-vs-nonperiodized-strength"
+    },
+    {
+      "original_index": 93,
+      "disposition": "merge",
+      "reason": "Linear versus undulating comparison merged into periodization claim.",
+      "primary_node": "REVIEW_HISTORY",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "periodized-vs-nonperiodized-strength"
+    },
+    {
+      "original_index": 94,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PICK_STRATEGY",
+      "secondary_nodes": ["PROGRAM_LOAD"],
+      "fact_id": "emom-vs-rounds-for-time-load"
+    },
+    {
+      "original_index": 95,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "hiit-rest-duration-adaptation"
+    },
+    {
+      "original_index": 96,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "tabata-interval-protocol"
+    },
+    {
+      "original_index": 97,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "TARGET_MUSCLES",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "frequency-volume-equated-hypertrophy"
+    },
+    {
+      "original_index": 98,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "TARGET_MUSCLES",
+      "secondary_nodes": ["CHECK_CONSTRAINTS"],
+      "fact_id": "older-adults-volume-by-outcome"
+    },
+    {
+      "original_index": 99,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "ANALYZE_RECOVERY",
+      "secondary_nodes": ["WRITE_COPY"],
+      "fact_id": "sleep-extension-performance"
+    },
+    {
+      "original_index": 100,
+      "disposition": "merge",
+      "reason": "Sleep-deprivation hormone detail merged into performance-impairment claim.",
+      "primary_node": "ANALYZE_RECOVERY",
+      "secondary_nodes": ["PROGRAM_LOAD"],
+      "fact_id": "insufficient-sleep-impairs-performance"
+    },
+    {
+      "original_index": 101,
+      "disposition": "archive",
+      "reason": "Recovery modality Vigor does not prescribe.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 102,
+      "disposition": "merge",
+      "reason": "Foam-rolling warm-up claim merged into dynamic warm-up guidance; modality not prescribed.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["PROGRAM_FLOW"],
+      "fact_id": "dynamic-stretching-warm-up"
+    },
+    {
+      "original_index": 103,
+      "disposition": "archive",
+      "reason": "Modality injury-rate background with no selection rule.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 104,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "strength-specificity-transfer"
+    },
+    {
+      "original_index": 105,
+      "disposition": "merge",
+      "reason": "Duplicate lengthened-partial claim merged.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["PROGRAM_LOAD"],
+      "fact_id": "lengthened-partials-hypertrophy"
+    },
+    {
+      "original_index": 106,
+      "disposition": "merge",
+      "reason": "Duplicate lengthened-partial claim merged.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["PROGRAM_LOAD"],
+      "fact_id": "lengthened-partials-hypertrophy"
+    },
+    {
+      "original_index": 107,
+      "disposition": "merge",
+      "reason": "Duplicate drop-set claim merged.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "drop-sets-time-efficient-hypertrophy"
+    },
+    {
+      "original_index": 108,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "advanced-methods-strength-advantage"
+    },
+    {
+      "original_index": 109,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_POSES",
+      "secondary_nodes": ["SELECT_EXERCISES"],
+      "fact_id": "loaded-stretching-hypertrophy"
+    },
+    {
+      "original_index": 110,
+      "disposition": "merge",
+      "reason": "Gymnast-specific static-stretch claim merged into general acute-effect rule.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["PROGRAM_FLOW", "PROGRAM_LOAD"],
+      "fact_id": "static-stretching-acute-performance"
+    },
+    {
+      "original_index": 111,
+      "disposition": "merge",
+      "reason": "Motor-imagery detraining claim not represented; maintenance dose retained.",
+      "primary_node": "REVIEW_HISTORY",
+      "secondary_nodes": ["DERIVE_PARAMS", "PICK_STRATEGY"],
+      "fact_id": "maintenance-minimum-dose"
+    },
+    {
+      "original_index": 112,
+      "disposition": "archive",
+      "reason": "Music prescription is not a represented node decision.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 113,
+      "disposition": "merge",
+      "reason": "Mental-imagery claim merged into attentional-focus cueing; imagery not prescribed.",
+      "primary_node": "WRITE_COPY",
+      "secondary_nodes": ["SELECT_EXERCISES"],
+      "fact_id": "internal-focus-isolation-activation"
+    },
+    {
+      "original_index": 114,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "CHECK_CONSTRAINTS",
+      "secondary_nodes": ["SELECT_EXERCISES"],
+      "fact_id": "neuromuscular-training-acl-risk"
+    },
+    {
+      "original_index": 115,
+      "disposition": "merge",
+      "reason": "Deadlift spinal-load detail merged into bracing and constraint claim.",
+      "primary_node": "CHECK_CONSTRAINTS",
+      "secondary_nodes": ["WRITE_COPY"],
+      "fact_id": "valsalva-bracing-heavy-lifts"
+    },
+    {
+      "original_index": 116,
+      "disposition": "merge",
+      "reason": "Duplicate bone-density claim merged.",
+      "primary_node": "CHECK_CONSTRAINTS",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "resistance-training-bone-density"
+    },
+    {
+      "original_index": 117,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "CHECK_CONSTRAINTS",
+      "secondary_nodes": ["TARGET_MUSCLES"],
+      "fact_id": "sarcopenia-resistance-training-response"
+    },
+    {
+      "original_index": 118,
+      "disposition": "merge",
+      "reason": "Time-of-day peak claim merged into scheduling-equivalence claim.",
+      "primary_node": "DERIVE_PARAMS",
+      "secondary_nodes": ["WRITE_COPY"],
+      "fact_id": "morning-vs-evening-training-gains"
+    },
+    {
+      "original_index": 119,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "DERIVE_PARAMS",
+      "secondary_nodes": ["WRITE_COPY"],
+      "fact_id": "morning-vs-evening-training-gains"
+    },
+    {
+      "original_index": 120,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 121,
+      "disposition": "merge",
+      "reason": "Concurrent HIIT claim merged into concurrent-training synthesis; synthesis rationale dropped.",
+      "primary_node": "PICK_STRATEGY",
+      "secondary_nodes": ["DERIVE_PARAMS"],
+      "fact_id": "concurrent-training-hypertrophy-strength"
+    },
+    {
+      "original_index": 122,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PICK_STRATEGY",
+      "secondary_nodes": ["DERIVE_PARAMS"],
+      "fact_id": "concurrent-training-order-separation"
+    },
+    {
+      "original_index": 123,
+      "disposition": "archive",
+      "reason": "Altitude training not represented.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 124,
+      "disposition": "archive",
+      "reason": "Recovery modality Vigor does not prescribe.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 125,
+      "disposition": "archive",
+      "reason": "Recovery modality Vigor does not prescribe.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 126,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_POSES",
+      "secondary_nodes": ["PROGRAM_FLOW"],
+      "fact_id": "pnf-vs-foam-rolling-flexibility"
+    },
+    {
+      "original_index": 127,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PICK_TYPE",
+      "secondary_nodes": ["DERIVE_PARAMS"],
+      "fact_id": "daily-bodyweight-eccentric-minimum"
+    },
+    {
+      "original_index": 128,
+      "disposition": "archive",
+      "reason": "Metabolic-background claim with no format decision.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 129,
+      "disposition": "merge",
+      "reason": "Motor-imagery trial merged into cueing claim; imagery not prescribed.",
+      "primary_node": "WRITE_COPY",
+      "secondary_nodes": ["SELECT_EXERCISES"],
+      "fact_id": "internal-focus-isolation-activation"
+    },
+    {
+      "original_index": 130,
+      "disposition": "archive",
+      "reason": "Sport-specific transfer with no represented decision.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 131,
+      "disposition": "archive",
+      "reason": "Clinical risk background with no session decision.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 132,
+      "disposition": "archive",
+      "reason": "Clinical risk background with no session decision.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 133,
+      "disposition": "merge",
+      "reason": "Duplicate Valsalva claim merged.",
+      "primary_node": "CHECK_CONSTRAINTS",
+      "secondary_nodes": ["WRITE_COPY"],
+      "fact_id": "valsalva-bracing-heavy-lifts"
+    },
+    {
+      "original_index": 134,
+      "disposition": "archive",
+      "reason": "Metabolic-marker outcome; protocol claim retained separately.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 135,
+      "disposition": "merge",
+      "reason": "Duplicate time-of-day claim merged.",
+      "primary_node": "DERIVE_PARAMS",
+      "secondary_nodes": ["WRITE_COPY"],
+      "fact_id": "morning-vs-evening-training-gains"
+    },
+    {
+      "original_index": 136,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "ANALYZE_RECOVERY",
+      "secondary_nodes": ["REVIEW_HISTORY"],
+      "fact_id": "hrv-no-universal-cutoff"
+    },
+    {
+      "original_index": 137,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "ANALYZE_RECOVERY",
+      "secondary_nodes": ["PROGRAM_LOAD"],
+      "fact_id": "insufficient-sleep-impairs-performance"
+    },
+    {
+      "original_index": 138,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "ANALYZE_RECOVERY",
+      "secondary_nodes": ["REVIEW_HISTORY"],
+      "fact_id": "resting-heart-rate-recovery-marker"
+    },
+    {
+      "original_index": 139,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability. Pinned: structural core claim the node should always see.",
+      "primary_node": "ANALYZE_RECOVERY",
+      "secondary_nodes": ["TARGET_MUSCLES", "PICK_STRATEGY"],
+      "fact_id": "neuromuscular-fatigue-24-48-hours"
+    },
+    {
+      "original_index": 140,
+      "disposition": "archive",
+      "reason": "Sleep physiology background without a threshold.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 141,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "ANALYZE_RECOVERY",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "hrv-guided-vs-fixed-prescription"
+    },
+    {
+      "original_index": 142,
+      "disposition": "merge",
+      "reason": "Format velocity-loss detail merged into EMOM versus for-time claim.",
+      "primary_node": "PICK_STRATEGY",
+      "secondary_nodes": ["PROGRAM_LOAD"],
+      "fact_id": "emom-vs-rounds-for-time-load"
+    },
+    {
+      "original_index": 143,
+      "disposition": "archive",
+      "reason": "Single-workout lactate comparison with no prescription rule.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 144,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PICK_STRATEGY",
+      "secondary_nodes": ["PROGRAM_LOAD"],
+      "fact_id": "supersets-attenuate-maximal-strength"
+    },
+    {
+      "original_index": 145,
+      "disposition": "archive",
+      "reason": "Recovery modality Vigor does not prescribe.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 146,
+      "disposition": "archive",
+      "reason": "EPOC magnitude background; time-efficiency claim retained separately.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 147,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["REFINE_TRAINING"],
+      "fact_id": "failure-benefit-by-load"
+    },
+    {
+      "original_index": 148,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PICK_STRATEGY",
+      "secondary_nodes": ["DERIVE_PARAMS"],
+      "fact_id": "polarized-vs-pyramidal-distribution"
+    },
+    {
+      "original_index": 149,
+      "disposition": "merge",
+      "reason": "Fuel-oxidation claim dropped; interval intensity decision retained.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "hiit-rest-duration-adaptation"
+    },
+    {
+      "original_index": 150,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "ANALYZE_RECOVERY",
+      "secondary_nodes": ["REVIEW_HISTORY", "PROGRAM_LOAD"],
+      "fact_id": "deload-keep-intensity-cut-volume"
+    },
+    {
+      "original_index": 151,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 152,
+      "disposition": "archive",
+      "reason": "Tentative inter-set stretch claim; loaded-stretching claim retained.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 153,
+      "disposition": "archive",
+      "reason": "Signalling mechanism without a decision threshold.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 154,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "long-intervals-time-above-vo2max"
+    },
+    {
+      "original_index": 155,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_POSES",
+      "secondary_nodes": ["PROGRAM_FLOW"],
+      "fact_id": "pnf-post-stretch-activation"
+    },
+    {
+      "original_index": 156,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["REVIEW_HISTORY"],
+      "fact_id": "exercise-variation-not-superior"
+    },
+    {
+      "original_index": 157,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability. Pinned: structural core claim the node should always see.",
+      "primary_node": "REVIEW_HISTORY",
+      "secondary_nodes": ["DERIVE_PARAMS", "PICK_STRATEGY"],
+      "fact_id": "maintenance-minimum-dose"
+    },
+    {
+      "original_index": 158,
+      "disposition": "merge",
+      "reason": "Duplicate youth position-stand claim merged.",
+      "primary_node": "CHECK_CONSTRAINTS",
+      "secondary_nodes": ["DERIVE_PARAMS", "PROGRAM_LOAD"],
+      "fact_id": "youth-resistance-training-safety"
+    },
+    {
+      "original_index": 159,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "CHECK_CONSTRAINTS",
+      "secondary_nodes": ["DERIVE_PARAMS"],
+      "fact_id": "resistance-training-in-pregnancy"
+    },
+    {
+      "original_index": 160,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["TARGET_MUSCLES"],
+      "fact_id": "standing-calf-raise-gastrocnemius"
+    },
+    {
+      "original_index": 161,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["TARGET_MUSCLES"],
+      "fact_id": "seated-leg-curl-hamstrings"
+    },
+    {
+      "original_index": 162,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 163,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 164,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 165,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 166,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 167,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 168,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 169,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 170,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 171,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 172,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 173,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 174,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 175,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 176,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 177,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 178,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 179,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 180,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 181,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 182,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 183,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 184,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 185,
+      "disposition": "archive",
+      "reason": "Recovery modality Vigor does not prescribe.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 186,
+      "disposition": "archive",
+      "reason": "Recovery modality Vigor does not prescribe.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 187,
+      "disposition": "archive",
+      "reason": "Recovery modality Vigor does not prescribe.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 188,
+      "disposition": "archive",
+      "reason": "Recovery modalities Vigor does not prescribe.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 189,
+      "disposition": "archive",
+      "reason": "Recovery modality Vigor does not prescribe.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 190,
+      "disposition": "archive",
+      "reason": "Recovery modality Vigor does not prescribe.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 191,
+      "disposition": "merge",
+      "reason": "Nap prescription merged into sleep-extension guidance.",
+      "primary_node": "ANALYZE_RECOVERY",
+      "secondary_nodes": ["WRITE_COPY"],
+      "fact_id": "sleep-extension-performance"
+    },
+    {
+      "original_index": 192,
+      "disposition": "merge",
+      "reason": "Sleep-hygiene routine merged into sleep guidance; supplement-adjacent items dropped.",
+      "primary_node": "ANALYZE_RECOVERY",
+      "secondary_nodes": ["WRITE_COPY"],
+      "fact_id": "sleep-extension-performance"
+    },
+    {
+      "original_index": 193,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 194,
+      "disposition": "merge",
+      "reason": "Endurance taper merged as load-reduction context; no competition node.",
+      "primary_node": "ANALYZE_RECOVERY",
+      "secondary_nodes": ["REVIEW_HISTORY", "PROGRAM_LOAD"],
+      "fact_id": "deload-keep-intensity-cut-volume"
+    },
+    {
+      "original_index": 195,
+      "disposition": "archive",
+      "reason": "Respiratory training not represented.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 196,
+      "disposition": "archive",
+      "reason": "Physiology threshold Vigor does not measure.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 197,
+      "disposition": "archive",
+      "reason": "Ultra-endurance background with no session decision.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 198,
+      "disposition": "merge",
+      "reason": "Overreaching timeline consensus merged into warning-signs claim.",
+      "primary_node": "ANALYZE_RECOVERY",
+      "secondary_nodes": ["REVIEW_HISTORY"],
+      "fact_id": "overtraining-warning-signs"
+    },
+    {
+      "original_index": 199,
+      "disposition": "merge",
+      "reason": "Duplicate polarized-distribution claim merged.",
+      "primary_node": "PICK_STRATEGY",
+      "secondary_nodes": ["DERIVE_PARAMS"],
+      "fact_id": "endurance-intensity-distribution-80-20"
+    },
+    {
+      "original_index": 200,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PICK_STRATEGY",
+      "secondary_nodes": ["DERIVE_PARAMS"],
+      "fact_id": "endurance-intensity-distribution-80-20"
+    },
+    {
+      "original_index": 201,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PICK_STRATEGY",
+      "secondary_nodes": ["DERIVE_PARAMS"],
+      "fact_id": "hiit-vo2max-gain"
+    },
+    {
+      "original_index": 202,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "sprint-interval-vo2max"
+    },
+    {
+      "original_index": 203,
+      "disposition": "merge",
+      "reason": "Duplicate sprint-interval adaptation claim merged.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "sprint-interval-vo2max"
+    },
+    {
+      "original_index": 204,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PICK_STRATEGY",
+      "secondary_nodes": ["SELECT_EXERCISES"],
+      "fact_id": "strength-plyometric-running-economy"
+    },
+    {
+      "original_index": 205,
+      "disposition": "archive",
+      "reason": "Altitude exposure not represented.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 206,
+      "disposition": "archive",
+      "reason": "Heat-acclimation protocol not represented.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 207,
+      "disposition": "archive",
+      "reason": "Heat-acclimation protocol not represented.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 208,
+      "disposition": "merge",
+      "reason": "Duplicate injury-prevention synthesis merged.",
+      "primary_node": "PICK_STRATEGY",
+      "secondary_nodes": ["CHECK_CONSTRAINTS"],
+      "fact_id": "strength-training-injury-prevention"
+    },
+    {
+      "original_index": 209,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["CHECK_CONSTRAINTS"],
+      "fact_id": "nordic-hamstring-injury-prevention"
+    },
+    {
+      "original_index": 210,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["CHECK_CONSTRAINTS"],
+      "fact_id": "copenhagen-adduction-groin-prevention"
+    },
+    {
+      "original_index": 211,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["CHECK_CONSTRAINTS"],
+      "fact_id": "balance-training-ankle-sprain"
+    },
+    {
+      "original_index": 212,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "CHECK_CONSTRAINTS",
+      "secondary_nodes": ["PROGRAM_LOAD"],
+      "fact_id": "achilles-heavy-slow-resistance"
+    },
+    {
+      "original_index": 213,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "CHECK_CONSTRAINTS",
+      "secondary_nodes": ["PROGRAM_LOAD"],
+      "fact_id": "patellar-isometric-pain-relief"
+    },
+    {
+      "original_index": 214,
+      "disposition": "archive",
+      "reason": "Sport-specific warm-up programme; general warm-up retained.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 215,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["CHECK_CONSTRAINTS"],
+      "fact_id": "shoulder-prevention-programme-elements"
+    },
+    {
+      "original_index": 216,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "ANALYZE_RECOVERY",
+      "secondary_nodes": ["CHECK_CONSTRAINTS"],
+      "fact_id": "adolescent-sleep-injury-risk"
+    },
+    {
+      "original_index": 217,
+      "disposition": "archive",
+      "reason": "Medical return-to-play protocol, not generation knowledge.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 218,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["WRITE_COPY"],
+      "fact_id": "squat-knee-travel-tradeoff"
+    },
+    {
+      "original_index": 219,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "CHECK_CONSTRAINTS",
+      "secondary_nodes": ["WRITE_COPY"],
+      "fact_id": "lumbar-flexion-lifting-evidence"
+    },
+    {
+      "original_index": 220,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["TARGET_MUSCLES"],
+      "fact_id": "hip-thrust-vs-squat-glute-growth"
+    },
+    {
+      "original_index": 221,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["WRITE_COPY"],
+      "fact_id": "leg-press-foot-placement"
+    },
+    {
+      "original_index": 222,
+      "disposition": "archive",
+      "reason": "Test protocol Vigor does not run.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 223,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "ANALYZE_RECOVERY",
+      "secondary_nodes": ["REVIEW_HISTORY"],
+      "fact_id": "session-rpe-internal-load"
+    },
+    {
+      "original_index": 224,
+      "disposition": "archive",
+      "reason": "Test norms Vigor does not run.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 225,
+      "disposition": "archive",
+      "reason": "Screening norms with no session decision.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 226,
+      "disposition": "archive",
+      "reason": "Test protocol Vigor does not run.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 227,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 228,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 229,
+      "disposition": "merge",
+      "reason": "Detraining physiology merged into maintenance-dose decision.",
+      "primary_node": "REVIEW_HISTORY",
+      "secondary_nodes": ["DERIVE_PARAMS", "PICK_STRATEGY"],
+      "fact_id": "maintenance-minimum-dose"
+    },
+    {
+      "original_index": 230,
+      "disposition": "merge",
+      "reason": "Duplicate maintenance-intensity claim merged.",
+      "primary_node": "REVIEW_HISTORY",
+      "secondary_nodes": ["DERIVE_PARAMS", "PICK_STRATEGY"],
+      "fact_id": "maintenance-minimum-dose"
+    },
+    {
+      "original_index": 231,
+      "disposition": "archive",
+      "reason": "Mechanism model with unsettled human evidence.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 232,
+      "disposition": "merge",
+      "reason": "Aging VO2max background merged into older-adult dose claim.",
+      "primary_node": "TARGET_MUSCLES",
+      "secondary_nodes": ["CHECK_CONSTRAINTS"],
+      "fact_id": "older-adults-volume-by-outcome"
+    },
+    {
+      "original_index": 233,
+      "disposition": "archive",
+      "reason": "Substrate physiology with no decision threshold.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 234,
+      "disposition": "archive",
+      "reason": "Fuel physiology with no decision threshold.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 235,
+      "disposition": "archive",
+      "reason": "Daily-activity background outside session generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 236,
+      "disposition": "archive",
+      "reason": "Step-count background outside session generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 237,
+      "disposition": "archive",
+      "reason": "Sitting-break protocol outside session generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 238,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability. Pinned: structural core claim the node should always see.",
+      "primary_node": "SELECT_POSES",
+      "secondary_nodes": ["PICK_STRATEGY", "SELECT_EXERCISES"],
+      "fact_id": "resistance-training-improves-rom"
+    },
+    {
+      "original_index": 239,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["PROGRAM_FLOW"],
+      "fact_id": "dynamic-stretching-warm-up"
+    },
+    {
+      "original_index": 240,
+      "disposition": "archive",
+      "reason": "Stretching mechanism without a dose rule.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 241,
+      "disposition": "archive",
+      "reason": "Recovery modality Vigor does not prescribe.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 242,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PICK_STRATEGY",
+      "secondary_nodes": ["DERIVE_PARAMS", "WRITE_COPY"],
+      "fact_id": "positive-affect-predicts-adherence"
+    },
+    {
+      "original_index": 243,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "WRITE_COPY",
+      "secondary_nodes": ["DERIVE_PARAMS"],
+      "fact_id": "implementation-intentions-activity"
+    },
+    {
+      "original_index": 244,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "WRITE_COPY",
+      "secondary_nodes": ["SELECT_EXERCISES"],
+      "fact_id": "self-talk-cueing-performance"
+    },
+    {
+      "original_index": 245,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "WRITE_COPY",
+      "secondary_nodes": ["DERIVE_PARAMS"],
+      "fact_id": "process-goals-performance"
+    },
+    {
+      "original_index": 246,
+      "disposition": "archive",
+      "reason": "Group-format claim; no group-selection node.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 247,
+      "disposition": "merge",
+      "reason": "Duplicate free-weight versus machine claim merged.",
+      "primary_node": "PICK_TYPE",
+      "secondary_nodes": ["SELECT_EXERCISES"],
+      "fact_id": "free-weights-vs-machines"
+    },
+    {
+      "original_index": 248,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PICK_TYPE",
+      "secondary_nodes": ["SELECT_EXERCISES"],
+      "fact_id": "unstable-surface-no-advantage"
+    },
+    {
+      "original_index": 249,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PICK_TYPE",
+      "secondary_nodes": ["SELECT_EXERCISES"],
+      "fact_id": "suspension-training-core-activation"
+    },
+    {
+      "original_index": 250,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PICK_TYPE",
+      "secondary_nodes": ["SELECT_EXERCISES"],
+      "fact_id": "kettlebell-evidence-quality"
+    },
+    {
+      "original_index": 251,
+      "disposition": "merge",
+      "reason": "Squat-specific accommodating-resistance claim merged.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["PROGRAM_LOAD"],
+      "fact_id": "accommodating-resistance-strength-power"
+    },
+    {
+      "original_index": 252,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "CHECK_CONSTRAINTS",
+      "secondary_nodes": ["SELECT_EXERCISES"],
+      "fact_id": "isometric-training-blood-pressure"
+    },
+    {
+      "original_index": 253,
+      "disposition": "archive",
+      "reason": "Footwear claim, not a training decision.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 254,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "ANALYZE_RECOVERY",
+      "secondary_nodes": ["PROGRAM_LOAD"],
+      "fact_id": "mental-fatigue-endurance-performance"
+    },
+    {
+      "original_index": 255,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 256,
+      "disposition": "archive",
+      "reason": "Sport-specific small-sided-games claim.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 257,
+      "disposition": "merge",
+      "reason": "Older-adult sleep outcome merged into sleep guidance.",
+      "primary_node": "ANALYZE_RECOVERY",
+      "secondary_nodes": ["WRITE_COPY"],
+      "fact_id": "sleep-extension-performance"
+    },
+    {
+      "original_index": 258,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 259,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 260,
+      "disposition": "archive",
+      "reason": "Wearable validity background; no device decision represented.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 261,
+      "disposition": "archive",
+      "reason": "Sport-specific wearable-resistance claim.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 262,
+      "disposition": "merge",
+      "reason": "Foam-rolling range claim merged into stretching-dose claim.",
+      "primary_node": "SELECT_POSES",
+      "secondary_nodes": ["PROGRAM_FLOW", "TARGET_MUSCLES"],
+      "fact_id": "weekly-stretching-volume-rom"
+    },
+    {
+      "original_index": 263,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "WRITE_COPY",
+      "secondary_nodes": ["SELECT_EXERCISES"],
+      "fact_id": "distal-external-focus-cueing"
+    },
+    {
+      "original_index": 264,
+      "disposition": "archive",
+      "reason": "Mindfulness programme Vigor does not prescribe.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 265,
+      "disposition": "archive",
+      "reason": "Sensor validity for a protocol Vigor does not run.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 266,
+      "disposition": "archive",
+      "reason": "Velocity detail for a protocol Vigor does not run.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 267,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 268,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 269,
+      "disposition": "archive",
+      "reason": "Clinical treatment claim, not session design.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 270,
+      "disposition": "archive",
+      "reason": "Mental-health outcome without a session rule.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 271,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 272,
+      "disposition": "merge",
+      "reason": "Youth knee-injury programme claim merged into neuromuscular prevention claim.",
+      "primary_node": "CHECK_CONSTRAINTS",
+      "secondary_nodes": ["SELECT_EXERCISES"],
+      "fact_id": "neuromuscular-training-acl-risk"
+    },
+    {
+      "original_index": 273,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "plyometric-jump-performance"
+    },
+    {
+      "original_index": 274,
+      "disposition": "merge",
+      "reason": "Duplicate BFR claim merged.",
+      "primary_node": "CHECK_CONSTRAINTS",
+      "secondary_nodes": ["SELECT_EXERCISES", "PROGRAM_LOAD"],
+      "fact_id": "bfr-low-load-strength-size"
+    },
+    {
+      "original_index": 275,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["REVIEW_HISTORY"],
+      "fact_id": "autoregulated-vs-percentage-loading"
+    },
+    {
+      "original_index": 276,
+      "disposition": "archive",
+      "reason": "Equipment not represented in the catalog decision.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 277,
+      "disposition": "archive",
+      "reason": "Sport-specific sprint claim.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 278,
+      "disposition": "archive",
+      "reason": "Sport-specific adolescent claim.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 279,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["CHECK_CONSTRAINTS"],
+      "fact_id": "older-adults-movement-velocity-intent"
+    },
+    {
+      "original_index": 280,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["PROGRAM_LOAD"],
+      "fact_id": "eccentric-vs-concentric-hypertrophy"
+    },
+    {
+      "original_index": 281,
+      "disposition": "archive",
+      "reason": "Sport-specific change-of-direction claim.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 282,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "ANALYZE_RECOVERY",
+      "secondary_nodes": ["REVIEW_HISTORY"],
+      "fact_id": "acute-chronic-workload-ratio-caution"
+    },
+    {
+      "original_index": 283,
+      "disposition": "archive",
+      "reason": "Running-form claim with no represented decision.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 284,
+      "disposition": "archive",
+      "reason": "Test protocol Vigor does not run.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 285,
+      "disposition": "archive",
+      "reason": "Profiling protocol Vigor does not run.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 286,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 287,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 288,
+      "disposition": "merge",
+      "reason": "Older rest-interval claim merged into Singer 2024 addition.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "rest-over-sixty-seconds-hypertrophy"
+    },
+    {
+      "original_index": 289,
+      "disposition": "merge",
+      "reason": "Duplicate Achilles heavy-slow-resistance claim merged.",
+      "primary_node": "CHECK_CONSTRAINTS",
+      "secondary_nodes": ["PROGRAM_LOAD"],
+      "fact_id": "achilles-heavy-slow-resistance"
+    },
+    {
+      "original_index": 290,
+      "disposition": "archive",
+      "reason": "Duplicate mindfulness programme claim.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 291,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 292,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 293,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "TARGET_MUSCLES",
+      "secondary_nodes": ["PICK_STRATEGY", "DERIVE_PARAMS"],
+      "fact_id": "acsm-weekly-volume-frequency-floor"
+    },
+    {
+      "original_index": 294,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 295,
+      "disposition": "merge",
+      "reason": "Failure-versus-short claim merged into proximity-to-failure claim.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["REFINE_TRAINING"],
+      "fact_id": "proximity-to-failure-hypertrophy"
+    },
+    {
+      "original_index": 296,
+      "disposition": "merge",
+      "reason": "Duplicate BFR claim merged.",
+      "primary_node": "CHECK_CONSTRAINTS",
+      "secondary_nodes": ["SELECT_EXERCISES", "PROGRAM_LOAD"],
+      "fact_id": "bfr-low-load-strength-size"
+    },
+    {
+      "original_index": 297,
+      "disposition": "archive",
+      "reason": "Sport-specific warm-up programme; general warm-up retained.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 298,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "REVIEW_HISTORY",
+      "secondary_nodes": ["CHECK_CONSTRAINTS"],
+      "fact_id": "prevention-programme-adherence-threshold"
+    },
+    {
+      "original_index": 299,
+      "disposition": "archive",
+      "reason": "Footwear biomechanics, not a training decision.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 300,
+      "disposition": "archive",
+      "reason": "Footwear claim, not a training decision.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 301,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_POSES",
+      "secondary_nodes": ["PROGRAM_FLOW"],
+      "fact_id": "long-static-holds-flexibility-tradeoff"
+    },
+    {
+      "original_index": 302,
+      "disposition": "archive",
+      "reason": "Psychological treatment programme not prescribed.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 303,
+      "disposition": "archive",
+      "reason": "Heat-acclimation protocol not represented.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 304,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "REVIEW_HISTORY",
+      "secondary_nodes": ["SELECT_POSES"],
+      "fact_id": "stretching-gains-detraining"
+    },
+    {
+      "original_index": 305,
+      "disposition": "archive",
+      "reason": "Stretching mechanism without a dose rule.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 306,
+      "disposition": "archive",
+      "reason": "Psychological-skills programme not prescribed.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 307,
+      "disposition": "archive",
+      "reason": "Biofeedback training not represented.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 308,
+      "disposition": "merge",
+      "reason": "Contact-sport prevention claim merged into strength-prevention claim.",
+      "primary_node": "PICK_STRATEGY",
+      "secondary_nodes": ["CHECK_CONSTRAINTS"],
+      "fact_id": "strength-training-injury-prevention"
+    },
+    {
+      "original_index": 309,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "vo2max-interval-dose-athletes"
+    },
+    {
+      "original_index": 310,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 311,
+      "disposition": "archive",
+      "reason": "Recovery modalities Vigor does not prescribe.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 312,
+      "disposition": "archive",
+      "reason": "Electrical-stimulation equipment not represented.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 313,
+      "disposition": "archive",
+      "reason": "Competition routine psychology, not session design.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 314,
+      "disposition": "archive",
+      "reason": "Test protocol Vigor does not run.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 315,
+      "disposition": "archive",
+      "reason": "Sport-specific youth claim.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 316,
+      "disposition": "archive",
+      "reason": "Return-to-sport test protocol Vigor does not run.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 317,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "SELECT_POSES",
+      "secondary_nodes": ["PROGRAM_FLOW", "TARGET_MUSCLES"],
+      "fact_id": "static-stretching-dose-cap"
+    },
+    {
+      "original_index": 318,
+      "disposition": "archive",
+      "reason": "Gait-retraining protocol not represented.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 319,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 320,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 321,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 322,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 323,
+      "disposition": "archive",
+      "reason": "Hypoxic training not represented.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 324,
+      "disposition": "archive",
+      "reason": "Sport-specific repeated-sprint claim.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 325,
+      "disposition": "merge",
+      "reason": "Duplicate autoregulation claim merged.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["REVIEW_HISTORY"],
+      "fact_id": "autoregulated-vs-percentage-loading"
+    },
+    {
+      "original_index": 326,
+      "disposition": "merge",
+      "reason": "Unilateral plyometric claim merged into plyometric selection.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "plyometric-jump-performance"
+    },
+    {
+      "original_index": 327,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 328,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 329,
+      "disposition": "archive",
+      "reason": "Return-to-sport scale Vigor does not run.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 330,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "CHECK_CONSTRAINTS",
+      "secondary_nodes": ["SELECT_EXERCISES"],
+      "fact_id": "bfr-rehabilitation-strength"
+    },
+    {
+      "original_index": 331,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "CHECK_CONSTRAINTS",
+      "secondary_nodes": ["PROGRAM_LOAD"],
+      "fact_id": "patellar-heavy-slow-resistance"
+    },
+    {
+      "original_index": 332,
+      "disposition": "archive",
+      "reason": "Foam-rolling modality claim; dynamic warm-up retained.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 333,
+      "disposition": "keep",
+      "reason": "Operational claim a named node can act on under stated applicability.",
+      "primary_node": "PICK_STRATEGY",
+      "secondary_nodes": ["DERIVE_PARAMS"],
+      "fact_id": "interval-training-time-efficiency-vo2max"
+    },
+    {
+      "original_index": 334,
+      "disposition": "merge",
+      "reason": "Sprint-dose ceiling merged into sprint-interval claim.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "sprint-interval-vo2max"
+    },
+    {
+      "original_index": 335,
+      "disposition": "archive",
+      "reason": "Cognitive-training programme not represented.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 336,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 337,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 338,
+      "disposition": "complete",
+      "reason": "Completed in place after source check; see limits. Pinned: structural core claim the node should always see.",
+      "primary_node": "TARGET_MUSCLES",
+      "secondary_nodes": ["PICK_STRATEGY", "PROGRAM_LOAD"],
+      "fact_id": "weekly-volume-dose-response-fractional"
+    },
+    {
+      "original_index": 339,
+      "disposition": "merge",
+      "reason": "Duplicate adolescent sleep and load claim merged.",
+      "primary_node": "ANALYZE_RECOVERY",
+      "secondary_nodes": ["CHECK_CONSTRAINTS"],
+      "fact_id": "adolescent-sleep-injury-risk"
+    },
+    {
+      "original_index": 340,
+      "disposition": "archive",
+      "reason": "Recovery modality Vigor does not prescribe.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 341,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 342,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 343,
+      "disposition": "archive",
+      "reason": "Heat-acclimation protocol not represented.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 344,
+      "disposition": "merge",
+      "reason": "Duplicate VO2max interval-dose claim merged.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "long-intervals-time-above-vo2max"
+    },
+    {
+      "original_index": 345,
+      "disposition": "archive",
+      "reason": "Terminology already encoded as deterministic vocabulary.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 346,
+      "disposition": "merge",
+      "reason": "Duplicate plyometric claim merged.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["PICK_STRATEGY"],
+      "fact_id": "plyometric-jump-performance"
+    },
+    {
+      "original_index": 347,
+      "disposition": "archive",
+      "reason": "Running-form claim with no represented decision.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 348,
+      "disposition": "archive",
+      "reason": "Test protocol Vigor does not run.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 349,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 350,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 351,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    },
+    {
+      "original_index": 352,
+      "disposition": "delete",
+      "reason": "Nutrition or supplement claim removed from generation.",
+      "primary_node": null,
+      "secondary_nodes": [],
+      "fact_id": null
+    }
+  ],
+  "added_facts": [
+    {
+      "fact_id": "rest-over-sixty-seconds-hypertrophy",
+      "reference": "https://doi.org/10.3389/fspor.2024.1429789",
+      "reason": "Ratified addition, source-checked before authoring.",
+      "primary_node": "PROGRAM_LOAD",
+      "secondary_nodes": ["PICK_STRATEGY"]
+    },
+    {
+      "fact_id": "minimum-effective-dose-strength",
+      "reference": "https://doi.org/10.1007/s40279-019-01236-0",
+      "reason": "Ratified addition, source-checked before authoring.",
+      "primary_node": "DERIVE_PARAMS",
+      "secondary_nodes": ["PICK_STRATEGY", "PROGRAM_LOAD"]
+    },
+    {
+      "fact_id": "exercise-order-priority-first",
+      "reference": "https://doi.org/10.1080/17461391.2020.1733672",
+      "reason": "Ratified addition, source-checked before authoring.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["PROGRAM_FLOW"]
+    },
+    {
+      "fact_id": "per-session-volume-detectable-ceiling",
+      "reference": "https://pubmed.ncbi.nlm.nih.gov/43155272/",
+      "reason": "Ratified addition, source-checked before authoring.",
+      "primary_node": "TARGET_MUSCLES",
+      "secondary_nodes": ["PROGRAM_LOAD", "PICK_STRATEGY"]
+    }
+  ]
+}

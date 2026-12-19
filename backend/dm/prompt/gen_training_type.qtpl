@@ -5,12 +5,12 @@
 {% import "github.com/streambinder/vigor/llm/pipeline" %}
 {% import "github.com/streambinder/vigor/model" %}
 
-{% func PickTypeState(userPrompt string, goals []model.Goal, duration int, equipment []string, typeOrder []string, typeCounts map[string]int, favoriteExercises []model.Exercise, favoriteEquipment []string, methodology *model.Methodology, health pipeline.HealthAssessment, history pipeline.HistoryAnalysis, constraints pipeline.ConstraintExtraction, flags []string, muscles []string) -%}
+{% func PickTypeState(userPrompt string, goals []model.Goal, duration int, equipment []string, typeOrder []string, typeCounts map[string]int, favoriteExercises []model.Exercise, favoriteEquipment []string, methodology *model.Methodology, health pipeline.HealthAssessment, history pipeline.HistoryAnalysis, constraints pipeline.ConstraintExtraction, flags []string, muscles []string, typeContext string, facts string) -%}
 {% if userPrompt != "" %}
 User request: {%s= userPrompt %}
 {% endif %}{% if len(goals) > 0 %}
 Goals:
-{% for _, goal := range goals %}- {%s= goal.ID %}: {%s= goal.Description %}
+{% for _, goal := range goals %}- {%s= goal.ID %}: {%s= goal.Description %}{% code ctx := goal.GetContext().Compact() %}{% if ctx != "" %} Context: {%s= ctx %}{% endif %}
 {% endfor %}{% endif %}{% if duration > 0 %}
 Requested duration: {%d duration %} minutes
 {% endif %}{% if len(equipment) > 0 %}
@@ -40,6 +40,11 @@ Constraints:
 Flags: {%s= strings.Join(flags, ", ") %}
 {% endif %}{% if len(muscles) > 0 %}
 User-requested muscles (explicit session target): {%s= strings.Join(muscles, ", ") %}
+{% endif %}{% if typeContext != "" %}
+Type context (decision knowledge, never a hard ban):
+{%s= typeContext %}
+{% endif %}{% if facts != "" %}
+{%s= facts %}
 {% endif %}{% endfunc %}
 
 {% func PickTypeInstructions() -%}

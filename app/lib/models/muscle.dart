@@ -11,10 +11,13 @@ class Muscle {
   final String id;
   @JsonKey(name: 'aliases')
   final List<String>? aliases;
+  @JsonKey(name: 'context')
+  final Map<String, dynamic>? context;
 
   Muscle({
     required this.id,
     this.aliases,
+    this.context,
   });
 
   factory Muscle.fromJson(Map<String, dynamic> json) => _$MuscleFromJson(json);

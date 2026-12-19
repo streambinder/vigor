@@ -74,6 +74,12 @@ type JudgeInput struct {
 	// Available names the work exercises the session could use,
 	// so an unavailable-element claim is checkable against fact.
 	Available []string
+	// UsedKnowledge is the used-claims bubble-up of the attempt
+	// (cycle 024, Q-008): the same claims the copy received,
+	// capped at render. Injected-but-unused knowledge never
+	// reaches the judge, and used knowledge never instructs it
+	// to pass.
+	UsedKnowledge model.UsedKnowledge
 }
 
 // JudgeContextFromSteps reads the judge context the DAG recorded:
@@ -704,6 +710,14 @@ func judgeState(in JudgeInput) string {
 	}
 	fmt.Fprintf(&b, "\nCOPY NAME: %s\nCOPY DESCRIPTION: %s\n",
 		capText(in.Training.Name, 500), capText(in.Training.Description, 2000))
+	if used := in.UsedKnowledge.RenderJudge(JudgeUsedFactCap); used != "" {
+		b.WriteString("\n" + capText(used, 3000) + "\n")
+		b.WriteString("Used knowledge explains choices only: it never " +
+			"excuses a violation of the request or a conflict record. " +
+			"These claims are not copy claims: judge copy truth only " +
+			"against the program and the request, never against the " +
+			"used-knowledge list.\n")
+	}
 	return b.String()
 }
 

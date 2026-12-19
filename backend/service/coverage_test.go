@@ -164,8 +164,19 @@ func setupCoverageKnowledge(t *testing.T) *gorm.DB {
 	if err != nil {
 		t.Fatalf("open knowledge db: %v", err)
 	}
-	if err := knowledge.AutoMigrate(&model.Exercise{}, &model.Modifier{}, &model.Methodology{}, &model.Goal{}, &model.Muscle{}, &model.Equipment{}); err != nil {
+	if err := knowledge.AutoMigrate(&model.Exercise{}, &model.Modifier{}, &model.Methodology{}, &model.Goal{}, &model.Muscle{}, &model.Equipment{}, &model.ExerciseType{}, &model.ExerciseFlag{}); err != nil {
 		t.Fatalf("migrate knowledge: %v", err)
+	}
+	// The mapped-fact tables use Postgres array and vector types
+	// SQLite cannot migrate; empty compatible tables serve the
+	// retrieval shape in these fixtures.
+	for _, ddl := range []string{
+		`CREATE TABLE facts (id text PRIMARY KEY, slug text, reference text, area text, tags text, content text, primary_node text, secondary_nodes text, applicability text, evidence_level text, population text, limits text, pinned boolean, created_at datetime, updated_at datetime)`,
+		`CREATE TABLE fact_embeddings (id text PRIMARY KEY, text text, embedding text, created_at datetime, updated_at datetime, fact_id text)`,
+	} {
+		if err := knowledge.Exec(ddl).Error; err != nil {
+			t.Fatalf("create fact fixture table: %v", err)
+		}
 	}
 	for _, ex := range []model.Exercise{
 		{ID: "squat", Name: "Squat", Muscles: []string{"quads", "glutes"}, Mode: "reps", Difficulty: 50},

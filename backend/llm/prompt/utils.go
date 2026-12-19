@@ -171,6 +171,23 @@ func exerciseAnnotations(ex model.Exercise, recentSet map[string]bool) string {
 	if ex.Type != "" {
 		parts = append(parts, "type:"+ex.Type)
 	}
+	// derived shortlist context (cycle 024, Q-001): catalog
+	// fields only, no authored claim.
+	if ex.Mechanic != "" {
+		parts = append(parts, ex.Mechanic)
+	}
+	if ex.Force != "" {
+		parts = append(parts, ex.Force)
+	}
+	if len(ex.MovementPattern) > 0 {
+		parts = append(parts, strings.Join(ex.MovementPattern, "/"))
+	}
+	if len(ex.PrimaryMuscles) > 0 {
+		parts = append(parts, "primary "+strings.Join(ex.PrimaryMuscles, "/"))
+	}
+	if len(ex.SecondaryMuscles) > 0 {
+		parts = append(parts, "secondary "+strings.Join(ex.SecondaryMuscles, "/"))
+	}
 	parts = append(parts, ex.Flags...)
 	if recentSet[ex.ID] {
 		parts = append(parts, "recent")

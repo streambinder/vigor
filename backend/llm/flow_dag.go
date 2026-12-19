@@ -124,6 +124,7 @@ type FlowDAGResume struct {
 	Selection   pipeline.PoseSelection
 	Program     flowLLMOutput
 	Steps       []model.ModelStep
+	Tracker     *KnowledgeTracker
 }
 
 // flowResumeFrom is the position in flowStepOrder from which an
@@ -174,6 +175,10 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 	}
 
 	nodes := make(map[pipeline.GenerationStep]model.ModelStep)
+	tracker := NewKnowledgeTracker()
+	if req.Resume != nil && req.Resume.Tracker != nil {
+		tracker = req.Resume.Tracker
+	}
 
 	// targeted retry (FR-006): a resume reuses the completed nodes
 	// of the previous attempt. A node re-runs when it sits at or
@@ -222,7 +227,7 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			healthResult, healthStep, healthErr = runHealthNode(ctx, req.HealthSnapshot)
+			healthResult, healthStep, healthErr = runHealthNode(ctx, req.HealthSnapshot, req.Knowledge.FactsFor(pipeline.StepAnalyzeRecovery), tracker)
 			progress(pipeline.StepAnalyzeRecovery)
 		}()
 	} else {
@@ -233,7 +238,7 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			historyResult, historyStep, historyErr = runHistoryNode(ctx, req.RecentTrainings, req.RecentFeedback, req.RecentHR)
+			historyResult, historyStep, historyErr = runHistoryNode(ctx, req.RecentTrainings, req.RecentFeedback, req.RecentHR, req.Knowledge.FactsFor(pipeline.StepReviewHistory), tracker)
 			progress(pipeline.StepReviewHistory)
 		}()
 	} else {
@@ -244,7 +249,7 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			constraintResult, constraintStep, constraintErr = runConstraintsNode(ctx, []model.Profile{req.Profile})
+			constraintResult, constraintStep, constraintErr = runConstraintsNode(ctx, []model.Profile{req.Profile}, req.Knowledge.FactsFor(pipeline.StepCheckConstraints), tracker)
 			progress(pipeline.StepCheckConstraints)
 		}()
 	} else {
@@ -283,9 +288,11 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 	)
 	runTargeting := runNode(pipeline.StepTargetMuscles)
 	if runTargeting {
+		tracker.resetNode(pipeline.StepTargetMuscles)
 		targetingResult, targetingStep, err = runMuscleTargetingNode(
 			ctx, req.Muscles, nil, muscleCoverage(req.Exercises),
 			constraintResult, healthResult, historyResult, req.UserPrompt, false,
+			req.Knowledge, tracker,
 		)
 	} else {
 		targetingResult, targetingStep = resume.Targeting, nodes[pipeline.StepTargetMuscles]
@@ -312,7 +319,8 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 	)
 	runSelection := runNode(pipeline.StepSelectPoses)
 	if runSelection {
-		selectionResult, selectionStep, err = runSelectPosesNode(ctx, req, targetingResult, constraintResult, historyResult)
+		tracker.resetNode(pipeline.StepSelectPoses)
+		selectionResult, selectionStep, err = runSelectPosesNode(ctx, req, targetingResult, constraintResult, historyResult, tracker)
 	} else {
 		selectionResult, selectionStep = resume.Selection, nodes[pipeline.StepSelectPoses]
 	}
@@ -356,7 +364,8 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 	)
 	runProgram := runNode(pipeline.StepProgramFlow)
 	if runProgram {
-		programResult, programStep, err = runProgramFlowNode(ctx, req, selectionResult, targetingResult, constraintResult)
+		tracker.resetNode(pipeline.StepProgramFlow)
+		programResult, programStep, err = runProgramFlowNode(ctx, req, selectionResult, targetingResult, constraintResult, tracker)
 	} else {
 		programResult, programStep = resume.Program, nodes[pipeline.StepProgramFlow]
 	}
@@ -408,6 +417,7 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 		ctx, language, targetingResult, selectionResult, programResult,
 		constraintResult, historyResult, healthResult, recentNames,
 		req.CorrectionHint, req.CorrectionNode, whyTrail,
+		tracker.usedKnowledge().Render(NodeFactCaps[pipeline.StepWriteCopy]),
 	)
 	nodes[pipeline.StepWriteCopy] = copyStep
 	snapshot()
@@ -429,6 +439,19 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 	// output, so no dedicated step row is persisted for it
 	progress(pipeline.StepStructure)
 
+	for node, step := range nodes {
+		if rec, ok := tracker.RecordFor(node); ok {
+			nodes[node] = annotateStepKnowledge(step, rec)
+		}
+	}
+	session.KnowledgeProvenance = tracker.provenance()
+	session.UsedKnowledge = tracker.usedKnowledge()
+	session.FactIndices = nil
+	if resume != nil {
+		resume.Tracker = tracker
+		resume.Steps = orderedStepsIn(flowStepOrder, nodes)
+	}
+
 	return session, orderedStepsIn(flowStepOrder, nodes), nil
 }
 
@@ -440,12 +463,15 @@ func runSelectPosesNode(
 	targeting pipeline.MuscleTargeting,
 	constraints pipeline.ConstraintExtraction,
 	history pipeline.HistoryAnalysis,
+	tracker *KnowledgeTracker,
 ) (pipeline.PoseSelection, model.ModelStep, error) {
+	facts := req.Knowledge.FactsFor(pipeline.StepSelectPoses)
+	note := mobilityKnowledgeNote(req, tracker, pipeline.StepSelectPoses)
 	p := model.LLMPrompt{
 		System: prompt.FlowSelectPosesSystem(targeting, constraints, history, req.Duration, flowTargetPoses(req.Duration)),
 		User: prompt.GenFlowSelectPoses(
 			req.Profile, req.Muscles, req.MusclesFromRecent,
-			req.Exercises, req.Facts, req.UserPrompt, req.Duration, flowTargetPoses(req.Duration),
+			req.Exercises, RenderFacts(facts), note, req.UserPrompt, req.Duration, flowTargetPoses(req.Duration),
 		),
 	}
 	// the correction hint goes to this node only when the service
@@ -468,6 +494,10 @@ func runSelectPosesNode(
 	}
 
 	sanitizePoseSelection(&result)
+	result.FactIDs = tracker.citeFacts(pipeline.StepSelectPoses, facts, result.FactIDs)
+	if out, err := json.Marshal(result); err == nil {
+		step.Output = string(out)
+	}
 	return result, model.NewLLMStep(step), nil
 }
 
@@ -537,12 +567,15 @@ func runProgramFlowNode(
 	selection pipeline.PoseSelection,
 	targeting pipeline.MuscleTargeting,
 	constraints pipeline.ConstraintExtraction,
+	tracker *KnowledgeTracker,
 ) (flowLLMOutput, model.ModelStep, error) {
+	facts := req.Knowledge.FactsFor(pipeline.StepProgramFlow)
+	note := mobilityKnowledgeNote(req, tracker, pipeline.StepProgramFlow)
 	p := model.LLMPrompt{
 		System: prompt.FlowProgramFlowSystem(),
 		User: prompt.GenFlowProgramFlow(
 			selection, targeting, constraints,
-			req.Profile, req.Facts, req.UserPrompt, req.Duration,
+			req.Profile, RenderFacts(facts), note, req.UserPrompt, req.Duration,
 		),
 	}
 	// the correction hint goes to this node only when the service
@@ -562,6 +595,19 @@ func runProgramFlowNode(
 	if err := json.Unmarshal(extractJSON([]byte(step.Output)), &result); err != nil {
 		return flowLLMOutput{}, model.NewLLMStep(step), fmt.Errorf("program flow unmarshal: %w", err)
 	}
+	cited := result.FactIDs
+	for _, idx := range result.FactIndices {
+		if idx >= 0 && idx < len(facts) {
+			cited = append(cited, facts[idx].Slug)
+		} else {
+			cited = append(cited, fmt.Sprintf("index:%d", idx))
+		}
+	}
+	result.FactIDs = tracker.citeFacts(pipeline.StepProgramFlow, facts, cited)
+	result.FactIndices = nil
+	if out, err := json.Marshal(result); err == nil {
+		step.Output = string(out)
+	}
 	return result, model.NewLLMStep(step), nil
 }
 
@@ -580,11 +626,12 @@ func runFlowCopyNode(
 	correctionHint string,
 	correctionNode pipeline.GenerationStep,
 	whyTrail []pipeline.DecisionReason,
+	usedKnowledge string,
 ) (pipeline.CreativeCopy, model.ModelStep, error) {
 	p := model.LLMPrompt{
 		System: prompt.FlowWriteCopySystem(language),
 		User: prompt.GenFlowWriteCopy(
-			targeting, selection, program.Poses, constraints, history, health, recentNames, whyTrail,
+			targeting, selection, program.Poses, constraints, history, health, recentNames, whyTrail, usedKnowledge,
 		),
 	}
 	// the correction hint goes to this node only when the service

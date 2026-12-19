@@ -635,23 +635,26 @@ func workBlockCount(training *model.Training) int {
 
 func integrationStrengthMethodology(t *testing.T) model.Methodology {
 	t.Helper()
-	return integrationMethodology(t, "strength",
-		"Traditional strength training: compound movements in straight sets with progressive overload, multiple blocks of 3-4 sets of 6-12 reps and full recovery between sets.",
-		model.ExerciseDensity{Min: 5, Max: 8})
+	return integrationMethodologyByID(t, "strength")
 }
 
 func integrationCircuitMethodology(t *testing.T) model.Methodology {
 	t.Helper()
-	return integrationMethodology(t, "circuit",
-		"Circuit training: rotate through the stations with minimal rest between exercises, one block of repeated rounds covering the whole body.",
-		model.ExerciseDensity{Min: 12, Max: 20})
+	return integrationMethodologyByID(t, "circuit")
 }
 
-func integrationGoals() []model.Goal {
-	return []model.Goal{
-		{ID: "hypertrophy", Description: "Build muscle mass and strength"},
-		{ID: "toning", Description: "Improve muscle definition and endurance"},
+func integrationGoals(t *testing.T) []model.Goal {
+	t.Helper()
+	var goals []model.Goal
+	for _, goal := range integrationKnowledge(t).goals {
+		if goal.ID == "hypertrophy" || goal.ID == "toning" {
+			goals = append(goals, goal)
+		}
 	}
+	if len(goals) != 2 {
+		t.Fatalf("integration goals = %v, want hypertrophy and toning", goals)
+	}
+	return goals
 }
 
 // integrationBaseRequest is the shared starting request of the DAG
@@ -663,13 +666,17 @@ func integrationGoals() []model.Goal {
 func integrationBaseRequest(t *testing.T) TrainingGenerationRequest {
 	t.Helper()
 	work, warmup, cooldown := integrationPool()
+	fixture := integrationKnowledge(t)
 	return TrainingGenerationRequest{
 		Profiles:          []model.Profile{integrationProfile(t, nil, nil)},
-		Goals:             integrationGoals(),
+		Goals:             integrationGoals(t),
 		WorkExercises:     work,
 		WarmupExercises:   warmup,
 		CooldownExercises: cooldown,
-		Methodologies:     []model.Methodology{integrationStrengthMethodology(t), integrationCircuitMethodology(t)},
+		Methodologies:     fixture.methodologies,
+		Knowledge:         fixture.knowledge,
+		ValidTypes:        fixture.knowledge.Types,
+		ValidFlags:        fixture.knowledge.Flags,
 		Duration:          60,
 	}
 }
@@ -719,7 +726,7 @@ func TestGenTrainingDAGTrajectories(t *testing.T) {
 	strength := integrationStrengthMethodology(t)
 	circuit := integrationCircuitMethodology(t)
 	methodologies := []model.Methodology{strength, circuit}
-	goals := integrationGoals()
+	goals := integrationGoals(t)
 
 	baseRequest := func() TrainingGenerationRequest {
 		return integrationBaseRequest(t)

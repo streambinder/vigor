@@ -33,6 +33,11 @@ type RefineRequest struct {
 	// CorrectionHint carries the server-side validation failure of a
 	// previous attempt, mirroring the flow generation retry pattern.
 	CorrectionHint string
+	// OriginalUsed is the used-claims provenance of the original
+	// generation (Q-010); Facts are the REFINE_TRAINING-mapped
+	// facts. The critique outranks both.
+	OriginalUsed model.UsedKnowledge
+	Facts        []model.Fact
 }
 
 // refineTrainingView is the LLM-facing shape of a training for the refine
@@ -44,6 +49,7 @@ type refineTrainingView struct {
 	Methodology string                       `json:"methodology"`
 	Duration    int                          `json:"duration"` // total seconds
 	Routines    []pipeline.ProgrammedRoutine `json:"routines"`
+	FactIDs     []string                     `json:"fact_ids,omitempty"`
 }
 
 // refineViewOf renders a persisted training in the LLM-facing shape.
@@ -237,11 +243,18 @@ func refinePrompt(req RefineRequest) (model.LLMPrompt, error) {
 		language = req.Profiles[0].Language
 	}
 
+	knowledge := req.OriginalUsed.Render(NodeFactCaps[pipeline.StepRefineTraining])
+	if rendered := RenderFacts(req.Facts); rendered != "" {
+		if knowledge != "" {
+			knowledge += "\n\n"
+		}
+		knowledge += rendered + "\nCite the facts you use in fact_ids."
+	}
 	return model.LLMPrompt{
 		System: prompt.RefineSystem(language),
 		User: prompt.RefineUser(string(trainingJSON), refineExerciseCatalog(req),
 			req.Training.Request, refineTrajectoryText(req.Training),
-			userConditionsText(req.Profiles), req.Critique, req.CorrectionHint),
+			userConditionsText(req.Profiles), req.Critique, req.CorrectionHint, knowledge),
 	}, nil
 }
 
@@ -275,5 +288,14 @@ func RefineTraining(req RefineRequest) (*model.Training, model.ModelStep, error)
 	if err := json.Unmarshal(extractJSON([]byte(step.Output)), &view); err != nil {
 		return nil, modelStep, fmt.Errorf("%w: %s", ErrLLMUnmarshal, err)
 	}
-	return trainingFromRefineView(view), modelStep, nil
+	tracker := NewKnowledgeTracker()
+	tracker.seedUsed(req.OriginalUsed)
+	tracker.citeFacts(pipeline.StepRefineTraining, req.Facts, view.FactIDs)
+	refined := trainingFromRefineView(view)
+	refined.KnowledgeProvenance = tracker.provenance()
+	refined.UsedKnowledge = tracker.usedKnowledge()
+	if rec, ok := tracker.RecordFor(pipeline.StepRefineTraining); ok {
+		modelStep = annotateStepKnowledge(modelStep, rec)
+	}
+	return refined, modelStep, nil
 }

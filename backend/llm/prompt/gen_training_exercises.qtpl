@@ -9,6 +9,7 @@ You are an exercise selection specialist. Pick exercises from the provided pools
 Output a JSON object with:
 - exercises: array of {exercise_id, rationale, phase} where phase is "warmup", "work", or "cooldown"
 - excluded: array of up to 5 {exercise_id, reason} for notable pool exercises you consciously left out (contraindicated pattern, avoid-list, recently done, or crowded out by muscle coverage) — omit exercises that simply did not make the cut
+- fact_ids: array of [FACTS] IDs you used (empty array if none)
 - summary: one-sentence plain-language summary of the exercise selection (e.g. "focuses on compound pushing and pulling with a few isolation finishers"), written conversationally
 
 Rules:
@@ -46,7 +47,8 @@ Rules:
     cooldownExercises []model.Exercise,
     favoriteExercises []model.Exercise,
     recentExerciseIDs []string,
-    facts []model.Fact,
+    facts string,
+    knowledgeNote string,
     skipWarmupCooldown bool,
 ) -%}
 Methodology: {%s methodology %}
@@ -65,10 +67,10 @@ Avoid these exercises: {%s strings.Join(avoidExercises, ", ") %}
 Favorites: {% for i, ex := range favoriteExercises %}{%s ex.ID %}{% if i < len(favoriteExercises)-1 %}, {% endif %}{% endfor %}
 {% endif %}
 
-{% if len(facts) > 0 %}
-[FACTS]
-{% for i, fact := range facts %}- [F{%d i %}] {%s fact.Content %}
-{% endfor %}
+{% if knowledgeNote != "" %}
+{%s knowledgeNote %}
+{% endif %}{% if facts != "" %}
+{%s facts %}
 {% endif %}
 {% code recentSet := make(map[string]bool, len(recentExerciseIDs)); for _, id := range recentExerciseIDs { recentSet[id] = true } %}
 {% if !skipWarmupCooldown %}

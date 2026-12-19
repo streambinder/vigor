@@ -141,12 +141,11 @@ func (c *handlerFakeKnowledgeConn) QueryContext(_ context.Context, query string,
 	now := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
 	switch {
 	case strings.Contains(lower, "fact_embeddings"):
-		columns := []string{"fact_id", "text", "distance", "id", "reference", "area", "tags", "content", "created_at", "updated_at"}
-		row := []driver.Value{"f1", "fact text", 0.1, "00000000-0000-0000-0000-0000000000f1", "ref-1", "recovery", "{sleep}", "sleep well", now, now}
-		if strings.Contains(lower, "keyword_rank") {
-			columns = []string{"fact_id", "text", "distance", "keyword_rank", "id", "reference", "area", "tags", "content", "created_at", "updated_at"}
-			row = []driver.Value{"f1", "fact text", 0.1, 0.9, "00000000-0000-0000-0000-0000000000f1", "ref-1", "recovery", "{sleep}", "sleep well", now, now}
-		}
+		columns := []string{"id", "text", "embedding", "created_at", "updated_at", "fact_id"}
+		return &handlerFakeKnowledgeRows{columns: columns}, nil
+	case strings.Contains(lower, `from "facts"`):
+		columns := []string{"id", "slug", "reference", "area", "tags", "content", "primary_node", "secondary_nodes", "applicability", "evidence_level", "population", "limits", "pinned", "created_at", "updated_at"}
+		row := []driver.Value{"00000000-0000-0000-0000-0000000000f1", "sleep-well", "ref-1", "recovery", "{sleep}", "sleep well", "ANALYZE_RECOVERY", "{WRITE_COPY}", "{poor sleep}", "review", "adults", "observational", false, now, now}
 		return &handlerFakeKnowledgeRows{columns: columns, values: [][]driver.Value{row}}, nil
 	case strings.Contains(lower, "exercise_embeddings"):
 		return &handlerFakeKnowledgeRows{columns: serviceExerciseColumns, values: [][]driver.Value{
@@ -156,27 +155,27 @@ func (c *handlerFakeKnowledgeConn) QueryContext(_ context.Context, query string,
 			serviceExerciseRow("cat-cow", "Cat Cow", "{back}", 5, true),
 		}}, nil
 	case strings.Contains(lower, `from "methodologies"`):
-		columns := []string{"id", "name", "description", "work", "duration_based", "exercises_per_hour", "created_at", "updated_at"}
-		row := []driver.Value{"strength", "Strength", "progressive overload", `{"minDifficulty":20,"maxDifficulty":90}`, false, `{"min":4,"max":8}`, now, now}
+		columns := []string{"id", "name", "description", "work", "duration_based", "exercises_per_hour", "context", "created_at", "updated_at"}
+		row := []driver.Value{"strength", "Strength", "progressive overload", `{"minDifficulty":20,"maxDifficulty":90}`, false, `{"min":4,"max":8}`, `{"applies_when":["fixture"],"best_for":["strength"],"avoid_when":[],"tradeoffs":["fixture tradeoff"],"pairs_with":[],"evidence":[{"product_rule":"fixture"}]}`, now, now}
 		return &handlerFakeKnowledgeRows{columns: columns, values: [][]driver.Value{row}}, nil
 	case strings.Contains(lower, `from "goals"`):
-		columns := []string{"id", "description", "aliases", "sessions_per_week", "session_duration_mins", "methodology_weights", "preferred_hours", "created_at", "updated_at"}
-		row := []driver.Value{"build-strength", "Build strength", "{}", "{2,3}", "{30,60}", `{"strength":1}`, "{0,24}", now, now}
+		columns := []string{"id", "description", "aliases", "sessions_per_week", "session_duration_mins", "methodology_weights", "preferred_hours", "context", "created_at", "updated_at"}
+		row := []driver.Value{"build-strength", "Build strength", "{}", "{2,3}", "{30,60}", `{"strength":1}`, "{0,24}", `{"applies_when":["fixture"],"best_for":["strength"],"avoid_when":[],"tradeoffs":[],"pairs_with":[],"evidence":[{"product_rule":"fixture"}]}`, now, now}
 		return &handlerFakeKnowledgeRows{columns: columns, values: [][]driver.Value{row}}, nil
 	case strings.Contains(lower, `from "muscles"`):
-		columns := []string{"id", "aliases", "created_at", "updated_at"}
+		columns := []string{"id", "aliases", "context", "created_at", "updated_at"}
 		if c.connector != nil && c.connector.emptyMuscles {
 			return &handlerFakeKnowledgeRows{columns: columns}, nil
 		}
 		if c.connector != nil && c.connector.quadsOnly {
 			return &handlerFakeKnowledgeRows{columns: columns, values: [][]driver.Value{
-				{"quads", "{}", now, now},
+				{"quads", "{}", `{"applies_when":["fixture"],"best_for":["legs"],"avoid_when":[],"tradeoffs":[],"pairs_with":[],"evidence":[{"product_rule":"fixture"}]}`, now, now},
 			}}, nil
 		}
 		return &handlerFakeKnowledgeRows{columns: columns, values: [][]driver.Value{
-			{"quads", "{}", now, now},
-			{"glutes", "{}", now, now},
-			{"back", "{}", now, now},
+			{"quads", "{}", `{"applies_when":["fixture"],"best_for":["legs"],"avoid_when":[],"tradeoffs":[],"pairs_with":[],"evidence":[{"product_rule":"fixture"}]}`, now, now},
+			{"glutes", "{}", `{"applies_when":["fixture"],"best_for":["hips"],"avoid_when":[],"tradeoffs":[],"pairs_with":[],"evidence":[{"product_rule":"fixture"}]}`, now, now},
+			{"back", "{}", `{"applies_when":["fixture"],"best_for":["pulling"],"avoid_when":[],"tradeoffs":[],"pairs_with":[],"evidence":[{"product_rule":"fixture"}]}`, now, now},
 		}}, nil
 	case strings.Contains(lower, "muscles[1]") && c.connector != nil && c.connector.noAlternatives:
 		columns := []string{

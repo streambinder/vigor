@@ -279,17 +279,26 @@ type evalResult struct {
 	// the judge cost and latency. Filled by the grid runner,
 	// which runs the production gate+judge loop; the scorer
 	// itself stays deterministic and judge-free.
-	JudgeRounds         int                `json:"judge_rounds,omitempty"`
-	JudgeFirstFindings  []string           `json:"judge_first_findings,omitempty"`
-	JudgeProbabilities  map[string]float64 `json:"judge_probabilities,omitempty"`
-	JudgeResidual       []string           `json:"judge_residual,omitempty"`
-	JudgeCost           float64            `json:"judge_cost,omitempty"`
-	JudgeLatencyMs      int64              `json:"judge_latency_ms,omitempty"`
-	GateCoverageGroups  int                `json:"gate_coverage_groups,omitempty"`
-	GateViolations      []string           `json:"gate_violations,omitempty"`
-	Attempts            int                `json:"attempts,omitempty"`
-	GenerationLatencyMs int64              `json:"generation_latency_ms,omitempty"`
-	Provisional         bool               `json:"provisional,omitempty"`
+	// Knowledge provenance (cycle 024): injected vs used per
+	// node, used context claims, used and invalid fact citations,
+	// citation precision, and prompt words by node.
+	KnowledgeProvenance []model.NodeKnowledgeProvenance `json:"knowledge_provenance,omitempty"`
+	UsedContextClaims   int                             `json:"used_context_claims,omitempty"`
+	UsedFactIDs         []string                        `json:"used_fact_ids,omitempty"`
+	InvalidCitations    []string                        `json:"invalid_citations,omitempty"`
+	CitationPrecision   float64                         `json:"citation_precision,omitempty"`
+	PromptWordsByNode   map[string]int                  `json:"prompt_words_by_node,omitempty"`
+	JudgeRounds         int                             `json:"judge_rounds,omitempty"`
+	JudgeFirstFindings  []string                        `json:"judge_first_findings,omitempty"`
+	JudgeProbabilities  map[string]float64              `json:"judge_probabilities,omitempty"`
+	JudgeResidual       []string                        `json:"judge_residual,omitempty"`
+	JudgeCost           float64                         `json:"judge_cost,omitempty"`
+	JudgeLatencyMs      int64                           `json:"judge_latency_ms,omitempty"`
+	GateCoverageGroups  int                             `json:"gate_coverage_groups,omitempty"`
+	GateViolations      []string                        `json:"gate_violations,omitempty"`
+	Attempts            int                             `json:"attempts,omitempty"`
+	GenerationLatencyMs int64                           `json:"generation_latency_ms,omitempty"`
+	Provisional         bool                            `json:"provisional,omitempty"`
 	// Prompt and Training carry the first judged attempt for the
 	// kappa labelling file (cycle 023 R6): the labeller reads the
 	// same request, program and copy the judge verdict scored.
