@@ -90,13 +90,13 @@ func TestTrainingCompletionCoverage(t *testing.T) {
 	ownerID := seedCoverageUser(t, db, "complete@example.com", "")
 	trainingID := seedCoverageTraining(t, db, ownerID, false)
 
-	if _, err := CompleteTraining(ownerID, uuid.NewString(), nil, "", "", nil, nil, nil, nil); !errors.Is(err, ErrTrainingNotFound) {
+	if _, err := CompleteTraining(ownerID, uuid.NewString(), nil, "", "", nil, nil, nil, nil, nil, nil); !errors.Is(err, ErrTrainingNotFound) {
 		t.Fatalf("complete missing err = %v", err)
 	}
 	quality := true
 	completedIn := 1500
 	completed, err := CompleteTraining(ownerID, trainingID.String(), &quality, "great", "felt good",
-		map[string]string{"squat": model.FeedbackEasy}, nil, []string{"some-activity"}, &completedIn)
+		map[string]string{"squat": model.FeedbackEasy}, nil, []string{"some-activity"}, &completedIn, nil, nil)
 	if err != nil || completed.CompletedAt == nil {
 		t.Fatalf("CompleteTraining = %+v, %v", completed, err)
 	}
@@ -126,7 +126,7 @@ func TestTrainingCompletionCoverage(t *testing.T) {
 
 	// feedback update on a completed training re-records proficiencies
 	updated, err := UpdateTrainingFeedback(ownerID, trainingID.String(), &quality, "", "updated",
-		map[string]string{"squat": model.FeedbackTooHard}, nil, &completedIn)
+		map[string]string{"squat": model.FeedbackTooHard}, nil, &completedIn, nil, nil)
 	if err != nil || updated.CompletedIn == nil {
 		t.Fatalf("UpdateTrainingFeedback = %v", err)
 	}
@@ -141,14 +141,14 @@ func TestTrainingCompletionCoverage(t *testing.T) {
 
 	// feedback on a fresh (not completed) training is rejected
 	freshID := seedCoverageTraining(t, db, ownerID, false)
-	if _, err := UpdateTrainingFeedback(ownerID, freshID.String(), &quality, "", "", nil, nil, nil); !errors.Is(err, ErrTrainingNotCompleted) {
+	if _, err := UpdateTrainingFeedback(ownerID, freshID.String(), &quality, "", "", nil, nil, nil, nil, nil); !errors.Is(err, ErrTrainingNotCompleted) {
 		t.Fatalf("update uncompleted err = %v", err)
 	}
-	if _, err := UpdateTrainingFeedback(ownerID, uuid.NewString(), &quality, "", "", nil, nil, nil); !errors.Is(err, ErrTrainingNotFound) {
+	if _, err := UpdateTrainingFeedback(ownerID, uuid.NewString(), &quality, "", "", nil, nil, nil, nil, nil); !errors.Is(err, ErrTrainingNotFound) {
 		t.Fatalf("update missing err = %v", err)
 	}
 	// completion without optional fields
-	bare, err := CompleteTraining(ownerID, freshID.String(), nil, "", "", nil, nil, nil, nil)
+	bare, err := CompleteTraining(ownerID, freshID.String(), nil, "", "", nil, nil, nil, nil, nil, nil)
 	if err != nil || bare.CompletedAt == nil {
 		t.Fatalf("CompleteTraining bare = %v", err)
 	}
@@ -319,44 +319,44 @@ func TestGenerateTrainingValidationCoverage(t *testing.T) {
 	userID := seedCoverageUser(t, db, "gen@example.com", `{"goals":["build-strength"]}`)
 
 	// fresh users are calibrating: anything beyond Auto is rejected
-	if _, err := GenerateTraining(context.Background(), userID, 30, nil, "", "a prompt", nil, false, "", nil, nil, "", nil, false, nil, time.UTC, nil); !errors.Is(err, ErrCalibrationAutoOnly) {
+	if _, err := GenerateTraining(context.Background(), userID, 30, nil, "", "a prompt", nil, false, "", nil, nil, nil, "", nil, false, nil, time.UTC, nil); !errors.Is(err, ErrCalibrationAutoOnly) {
 		t.Fatalf("calibration gate err = %v", err)
 	}
-	if _, err := GenerateTraining(context.Background(), userID, 0, nil, "", "", nil, false, "", nil, nil, "", nil, false, nil, time.UTC, nil); !errors.Is(err, ErrDurationRequired) {
+	if _, err := GenerateTraining(context.Background(), userID, 0, nil, "", "", nil, false, "", nil, nil, nil, "", nil, false, nil, time.UTC, nil); !errors.Is(err, ErrDurationRequired) {
 		t.Fatalf("duration required err = %v", err)
 	}
-	if _, err := GenerateTraining(context.Background(), userID, 5, nil, "", "", nil, false, "", nil, nil, "", nil, false, nil, time.UTC, nil); !errors.Is(err, ErrDurationOutOfRange) {
+	if _, err := GenerateTraining(context.Background(), userID, 5, nil, "", "", nil, false, "", nil, nil, nil, "", nil, false, nil, time.UTC, nil); !errors.Is(err, ErrDurationOutOfRange) {
 		t.Fatalf("duration range err = %v", err)
 	}
-	if _, err := GenerateTraining(context.Background(), userID, 500, nil, "", "", nil, false, "", nil, nil, "", nil, false, nil, time.UTC, nil); !errors.Is(err, ErrDurationOutOfRange) {
+	if _, err := GenerateTraining(context.Background(), userID, 500, nil, "", "", nil, false, "", nil, nil, nil, "", nil, false, nil, time.UTC, nil); !errors.Is(err, ErrDurationOutOfRange) {
 		t.Fatalf("duration range high err = %v", err)
 	}
 	longPrompt := make([]byte, maxPromptLength+1)
 	for i := range longPrompt {
 		longPrompt[i] = 'x'
 	}
-	if _, err := GenerateTraining(context.Background(), userID, 30, nil, "", string(longPrompt), nil, false, "", nil, nil, "", nil, false, nil, time.UTC, nil); !errors.Is(err, ErrCalibrationAutoOnly) {
+	if _, err := GenerateTraining(context.Background(), userID, 30, nil, "", string(longPrompt), nil, false, "", nil, nil, nil, "", nil, false, nil, time.UTC, nil); !errors.Is(err, ErrCalibrationAutoOnly) {
 		// calibration rejects the analyze request before the length check
 		t.Fatalf("long prompt during calibration err = %v", err)
 	}
-	if _, err := GenerateTraining(context.Background(), uuid.New(), 30, nil, "", "", nil, false, "", nil, nil, "", nil, false, nil, time.UTC, nil); !errors.Is(err, ErrUserNotFound) {
+	if _, err := GenerateTraining(context.Background(), uuid.New(), 30, nil, "", "", nil, false, "", nil, nil, nil, "", nil, false, nil, time.UTC, nil); !errors.Is(err, ErrUserNotFound) {
 		t.Fatalf("unknown user err = %v", err)
 	}
-	if _, err := GenerateTraining(context.Background(), userID, 30, nil, "", "", []string{"not-a-uuid"}, false, "", nil, nil, "", nil, false, nil, time.UTC, nil); err == nil {
+	if _, err := GenerateTraining(context.Background(), userID, 30, nil, "", "", []string{"not-a-uuid"}, false, "", nil, nil, nil, "", nil, false, nil, time.UTC, nil); err == nil {
 		t.Fatal("bad partner id must fail")
 	}
-	if _, err := GenerateTraining(context.Background(), userID, 30, nil, "", "", []string{uuid.NewString()}, false, "", nil, nil, "", nil, false, nil, time.UTC, nil); !errors.Is(err, ErrUserNotFound) {
+	if _, err := GenerateTraining(context.Background(), userID, 30, nil, "", "", []string{uuid.NewString()}, false, "", nil, nil, nil, "", nil, false, nil, time.UTC, nil); !errors.Is(err, ErrUserNotFound) {
 		t.Fatalf("missing partner err = %v", err)
 	}
-	if _, err := GenerateTraining(context.Background(), userID, 30, nil, "not-a-uuid", "", nil, false, "", nil, nil, "", nil, false, nil, time.UTC, nil); err == nil {
+	if _, err := GenerateTraining(context.Background(), userID, 30, nil, "not-a-uuid", "", nil, false, "", nil, nil, nil, "", nil, false, nil, time.UTC, nil); err == nil {
 		t.Fatal("bad gym id must fail")
 	}
-	if _, err := GenerateTraining(context.Background(), userID, 30, nil, uuid.NewString(), "", nil, false, "", nil, nil, "", nil, false, nil, time.UTC, nil); !errors.Is(err, ErrInvalidGym) {
+	if _, err := GenerateTraining(context.Background(), userID, 30, nil, uuid.NewString(), "", nil, false, "", nil, nil, nil, "", nil, false, nil, time.UTC, nil); !errors.Is(err, ErrInvalidGym) {
 		t.Fatalf("missing gym err = %v", err)
 	}
 	// with sqlite knowledge the pipeline reaches fact retrieval, whose
 	// pgvector SQL sqlite cannot run: the error surfaces from there
-	_, err := GenerateTraining(context.Background(), userID, 30, nil, "", "", nil, false, "", nil, nil, "", nil, false, nil, time.UTC, nil)
+	_, err := GenerateTraining(context.Background(), userID, 30, nil, "", "", nil, false, "", nil, nil, nil, "", nil, false, nil, time.UTC, nil)
 	if err == nil {
 		t.Fatal("sqlite knowledge must fail at the pgvector retrieval step")
 	}
@@ -373,7 +373,7 @@ func TestGenerateTrainingPromptFetchCoverage(t *testing.T) {
 		}
 	}
 	// the prompt links an unreachable article: the fetch failure is fatal
-	_, err := GenerateTraining(context.Background(), userID, 30, nil, "", "follow https://example.invalid/article please", nil, false, "", nil, nil, "", nil, false, nil, time.UTC, nil)
+	_, err := GenerateTraining(context.Background(), userID, 30, nil, "", "follow https://example.invalid/article please", nil, false, "", nil, nil, nil, "", nil, false, nil, time.UTC, nil)
 	if !errors.Is(err, ErrFetchResource) {
 		t.Fatalf("fetch err = %v", err)
 	}

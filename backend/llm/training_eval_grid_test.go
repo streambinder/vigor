@@ -353,7 +353,7 @@ func evalRunJudged(t *testing.T, cell evalCell, rep int, req TrainingGenerationR
 			}
 			break
 		}
-		elements, conflicts, patterns, accommodations, summary := JudgeContextFromSteps(steps)
+		elements, conflicts, patterns, accommodations, summary, reasons := JudgeContextFromSteps(steps)
 		request := req.UserPrompt
 		if cell.Prompt != "" {
 			request = cell.Prompt
@@ -368,6 +368,7 @@ func evalRunJudged(t *testing.T, cell evalCell, rep int, req TrainingGenerationR
 			Exercises:               exercises,
 			Elements:                elements,
 			Conflicts:               conflicts,
+			DecisionReasons:         reasons,
 			ContraindicatedPatterns: patterns,
 			Accommodations:          accommodations,
 			SelectionSummary:        summary,

@@ -113,8 +113,27 @@ type TrainingFeedback struct {
 	Message          string         `json:"message"`
 	ActivityFeedback datatypes.JSON `gorm:"type:jsonb" json:"activityFeedback"` // map[exerciseID]string
 	ActivityActuals  datatypes.JSON `gorm:"type:jsonb" json:"activityActuals"`  // map[activityID]ActivityActual
-	CreatedAt        time.Time      `gorm:"type:timestamptz;default:now()" json:"createdAt"`
-	UpdatedAt        time.Time      `gorm:"type:timestamptz;default:now()" json:"-"`
+	// MuscleChallenge is the per-muscle challenge score of cycle
+	// 025: muscle group ID to 0 (barely challenged) or 2 (at the
+	// limit). Neutral 1 is never stored, so absence reads as no
+	// signal. JointPainMuscles is the exception flag: the groups
+	// the user reported joint pain for after this session.
+	MuscleChallenge  datatypes.JSONType[map[string]int] `gorm:"type:jsonb" json:"muscleChallenge,omitempty" dart:"Map<String, int>"`
+	JointPainMuscles datatypes.JSONType[[]string]       `gorm:"type:jsonb" json:"jointPainMuscles,omitempty" dart:"List<String>"`
+	CreatedAt        time.Time                          `gorm:"type:timestamptz;default:now()" json:"createdAt"`
+	UpdatedAt        time.Time                          `gorm:"type:timestamptz;default:now()" json:"-"`
+}
+
+// Challenge returns the stored deviation-only challenge map, or
+// nil when the feedback carries none.
+func (f TrainingFeedback) Challenge() map[string]int {
+	return f.MuscleChallenge.Data()
+}
+
+// JointPain returns the stored joint-pain muscle groups, or nil
+// when the feedback carries none.
+func (f TrainingFeedback) JointPain() []string {
+	return f.JointPainMuscles.Data()
 }
 
 // Actuals returns the recorded per-activity actuals, or nil when
@@ -144,16 +163,22 @@ type TrainingReference struct {
 type Training struct {
 	ID uuid.UUID `gorm:"type:uuid;default:uuid_generate_v4();primaryKey" json:"id" prompt:"-"`
 
-	Name        string                                  `gorm:"not null" json:"name" prompt:"3-4 word action-oriented title (see NAME rules). MUST match the output language of the reasoning — never translate to English."`
-	Description string                                  `gorm:"not null" json:"description" prompt:"3-5 sentence description. Open with the methodology and primary focus. Then explicitly surface any progression decisions driven by past training feedback (e.g. weight bumps, rep adjustments, exercise swaps based on too_easy/too_hard signals). If health or recovery data influenced volume or intensity, state the design rationale without naming the metric (e.g. 'keeping volume conservative today to support recovery'). Close with the key exercises or structure highlights. The user must be able to infer that their feedback and biometric signals were actively considered. MUST match the output language of the reasoning — never translate to English."`
-	Methodology string                                  `gorm:"column:methodology;not null" json:"methodology" prompt:"Methodology"`
-	Duration    int                                     `gorm:"not null" json:"duration" prompt:"Total seconds"`
-	Equipment   pq.StringArray                          `gorm:"type:text[]" json:"equipment" prompt:"-"`
-	Goals       pq.StringArray                          `gorm:"type:text[]" json:"goals" prompt:"-"`
-	Muscles     pq.StringArray                          `gorm:"type:text[]" json:"muscles" prompt:"-"`
-	Request     string                                  `json:"request" prompt:"-"`
-	References  datatypes.JSONType[[]TrainingReference] `gorm:"type:jsonb" json:"references" prompt:"-"`
-	FactIndices []int                                   `gorm:"-" json:"fact_indices" prompt:"-"`
+	Name        string         `gorm:"not null" json:"name" prompt:"3-4 word action-oriented title (see NAME rules). MUST match the output language of the reasoning — never translate to English."`
+	Description string         `gorm:"not null" json:"description" prompt:"3-5 sentence description. Open with the methodology and primary focus. Then explicitly surface any progression decisions driven by past training feedback (e.g. weight bumps, rep adjustments, exercise swaps based on too_easy/too_hard signals). If health or recovery data influenced volume or intensity, state the design rationale without naming the metric (e.g. 'keeping volume conservative today to support recovery'). Close with the key exercises or structure highlights. The user must be able to infer that their feedback and biometric signals were actively considered. MUST match the output language of the reasoning — never translate to English."`
+	Methodology string         `gorm:"column:methodology;not null" json:"methodology" prompt:"Methodology"`
+	Duration    int            `gorm:"not null" json:"duration" prompt:"Total seconds"`
+	Equipment   pq.StringArray `gorm:"type:text[]" json:"equipment" prompt:"-"`
+	Goals       pq.StringArray `gorm:"type:text[]" json:"goals" prompt:"-"`
+	Muscles     pq.StringArray `gorm:"type:text[]" json:"muscles" prompt:"-"`
+	Request     string         `json:"request" prompt:"-"`
+	// StillSoreMuscles is the still-sore declaration the user made
+	// at the start of the generation that produced this training
+	// (cycle 025), timestamped by CreatedAt. It informs that one
+	// generation and expires with it: it never accumulates into a
+	// lock on the muscle.
+	StillSoreMuscles datatypes.JSONType[[]string]            `gorm:"type:jsonb" json:"still_sore_muscles,omitempty" dart:"List<String>" prompt:"-"`
+	References       datatypes.JSONType[[]TrainingReference] `gorm:"type:jsonb" json:"references" prompt:"-"`
+	FactIndices      []int                                   `gorm:"-" json:"fact_indices" prompt:"-"`
 	// KnowledgeProvenance and UsedKnowledge are the transient
 	// bubble-up of the generation that produced this training:
 	// per-node injected vs used, and the used claims copy and
@@ -402,6 +427,9 @@ func (t Training) Clone(newUserID uuid.UUID) Training {
 	clone.Trajectory = nil
 	clone.CompletedAt = nil
 	clone.CompletedIn = nil
+	// the still-sore declaration belongs to the user who made it
+	// for the original generation, never to the clone's owner
+	clone.StillSoreMuscles = datatypes.JSONType[[]string]{}
 	clone.CreatedAt = time.Time{}
 	clone.UpdatedAt = time.Time{}
 	clone.GymID = nil // gym belongs to original user

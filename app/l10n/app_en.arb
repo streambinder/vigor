@@ -1054,5 +1054,11 @@
   "childTraining": "Child training",
   "gymPrompt": "Gym Prompt",
   "gymPromptHint": "Standing guidance for this gym, e.g. start with 5 minutes on the treadmill",
-  "useGymPrompt": "Use gym prompt"
+  "useGymPrompt": "Use gym prompt",
+  "muscleChallengeTitle": "How challenged was each muscle?",
+  "muscleChallengeBarely": "Barely",
+  "muscleChallengeRight": "Just right",
+  "muscleChallengeLimit": "At limit",
+  "jointPainTitle": "Anything hurt?",
+  "stillSoreTitle": "Still sore from last session?"
 }

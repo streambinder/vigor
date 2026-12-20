@@ -440,7 +440,7 @@ func TestNodeRunners(t *testing.T) {
 		result, _, err := runExercisesNode(context.Background(),
 			pipeline.Strategy{Methodology: "strength"}, pipeline.MuscleTargeting{},
 			pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{},
-			nil, nil, nil, nil, nil, nil, "", NewKnowledgeTracker(), methodology, true, 45, false, "", nil, "", "", nil, 0, "",
+			nil, nil, nil, nil, nil, nil, "", NewKnowledgeTracker(), methodology, true, 45, false, "", nil, "", "", nil, 0, 0, "", nil,
 		)
 		if err != nil || len(result.Exercises) != 1 || result.Exercises[0].ExerciseID != "squat" {
 			t.Errorf("runExercisesNode = %+v, %v", result, err)
@@ -482,7 +482,7 @@ func TestNodeRunners(t *testing.T) {
 		result, step, err := runExercisesNode(context.Background(),
 			pipeline.Strategy{Methodology: "circuit"}, targeting,
 			pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{},
-			work, nil, nil, nil, nil, nil, "", NewKnowledgeTracker(), circuit, false, 15, false, "", nil, "", "", nil, 5, "",
+			work, nil, nil, nil, nil, nil, "", NewKnowledgeTracker(), circuit, false, 15, false, "", nil, "", "", nil, 5, 0, "", nil,
 		)
 		if err != nil {
 			t.Fatalf("runExercisesNode: %v", err)
@@ -517,7 +517,7 @@ func TestNodeRunners(t *testing.T) {
 	})
 	t.Run("exercises bad json", func(t *testing.T) {
 		installProviders(t, staticLLM("junk"))
-		if _, _, err := runExercisesNode(context.Background(), pipeline.Strategy{}, pipeline.MuscleTargeting{}, pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{}, nil, nil, nil, nil, nil, nil, "", NewKnowledgeTracker(), methodology, false, 45, false, "", nil, "", "", nil, 0, ""); err == nil {
+		if _, _, err := runExercisesNode(context.Background(), pipeline.Strategy{}, pipeline.MuscleTargeting{}, pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{}, nil, nil, nil, nil, nil, nil, "", NewKnowledgeTracker(), methodology, false, 45, false, "", nil, "", "", nil, 0, 0, "", nil); err == nil {
 			t.Error("bad JSON must fail the exercises node")
 		}
 	})
@@ -545,14 +545,14 @@ func TestNodeRunners(t *testing.T) {
 		installProviders(t, staticLLM(`{"name":"Iron Dawn","description":"desc"}`))
 		result, _, err := runCreativeNode(context.Background(), "English", pipeline.Strategy{}, pipeline.MuscleTargeting{},
 			pipeline.ExerciseSelection{}, pipeline.HistoryAnalysis{}, pipeline.ConstraintExtraction{},
-			pipeline.LoadProgramming{}, pipeline.HealthAssessment{}, "", nil, nil, nil, "", nil, "", "")
+			pipeline.LoadProgramming{}, pipeline.HealthAssessment{}, "", nil, nil, nil, "", nil, "", "", false)
 		if err != nil || result.Name != "Iron Dawn" {
 			t.Errorf("runCreativeNode = %+v, %v", result, err)
 		}
 	})
 	t.Run("creative bad json", func(t *testing.T) {
 		installProviders(t, staticLLM("junk"))
-		if _, _, err := runCreativeNode(context.Background(), "English", pipeline.Strategy{}, pipeline.MuscleTargeting{}, pipeline.ExerciseSelection{}, pipeline.HistoryAnalysis{}, pipeline.ConstraintExtraction{}, pipeline.LoadProgramming{}, pipeline.HealthAssessment{}, "", nil, nil, nil, "", nil, "", ""); err == nil {
+		if _, _, err := runCreativeNode(context.Background(), "English", pipeline.Strategy{}, pipeline.MuscleTargeting{}, pipeline.ExerciseSelection{}, pipeline.HistoryAnalysis{}, pipeline.ConstraintExtraction{}, pipeline.LoadProgramming{}, pipeline.HealthAssessment{}, "", nil, nil, nil, "", nil, "", "", false); err == nil {
 			t.Error("bad JSON must fail the creative node")
 		}
 	})
@@ -593,7 +593,7 @@ func TestMuscleTargetingNode(t *testing.T) {
 	installFakeDecisionClient(t, fake)
 	result, _, err := runMuscleTargetingNode(context.Background(),
 		[]string{"quads"}, nil, coverage,
-		pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{}, "", false, NodeKnowledge{}, NewKnowledgeTracker(),
+		pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{}, "", false, NodeKnowledge{}, NewKnowledgeTracker(), nil,
 	)
 	if err != nil {
 		t.Fatalf("runMuscleTargetingNode: %v", err)
@@ -611,20 +611,20 @@ func TestMuscleTargetingNode(t *testing.T) {
 	// explicit program: a requested muscle is never rested.
 	result, _, err = runMuscleTargetingNode(context.Background(),
 		[]string{"back"}, nil, coverage,
-		pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{}, "", true, NodeKnowledge{}, NewKnowledgeTracker(),
+		pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{}, "", true, NodeKnowledge{}, NewKnowledgeTracker(), nil,
 	)
 	if err != nil || len(result.AvoidMuscles) != 0 {
 		t.Errorf("explicit targeting avoid = %v, %v", result.AvoidMuscles, err)
 	}
 
-	if _, _, err := runMuscleTargetingNode(context.Background(), nil, nil, nil, pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{}, "", false, NodeKnowledge{}, NewKnowledgeTracker()); err == nil {
+	if _, _, err := runMuscleTargetingNode(context.Background(), nil, nil, nil, pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{}, "", false, NodeKnowledge{}, NewKnowledgeTracker(), nil); err == nil {
 		t.Error("empty coverage must fail the targeting node")
 	}
 
 	saved := decisionClient
 	decisionClient = errDecisionClient{}
 	t.Cleanup(func() { decisionClient = saved })
-	if _, _, err := runMuscleTargetingNode(context.Background(), nil, nil, coverage, pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{}, "", false, NodeKnowledge{}, NewKnowledgeTracker()); err == nil {
+	if _, _, err := runMuscleTargetingNode(context.Background(), nil, nil, coverage, pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{}, "", false, NodeKnowledge{}, NewKnowledgeTracker(), nil); err == nil {
 		t.Error("a failing decision client must fail the targeting node")
 	}
 	// getDecisionClient surfaces the replaced client without env access.

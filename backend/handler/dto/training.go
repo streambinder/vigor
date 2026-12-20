@@ -29,6 +29,11 @@ type PostTrainingRequest struct {
 	// gym's stored prompt (cycle 022, Q-004). Default false: the
 	// gym prompt applies.
 	DisableGymPrompt bool `json:"disableGymPrompt"`
+	// StillSoreMuscles are the muscle groups the user declares
+	// still sore at generation start (cycle 025). Each value must
+	// be one of the seven canonical groups; an unknown value is
+	// a 400. Empty means no declaration.
+	StillSoreMuscles []string `json:"stillSoreMuscles,omitempty"`
 }
 
 // PostTrainingResponse represents the response for POST /training
@@ -80,6 +85,16 @@ type PostTrainingCompleteRequest struct {
 	ActivityActuals  map[string]model.ActivityActual `json:"activityActuals"`
 	ActivityReports  []string                        `json:"activityReports"`
 	CompletedIn      *int                            `json:"completedIn"`
+	// MuscleChallenge is the per-muscle challenge score (cycle
+	// 025): muscle group ID to 0 (barely challenged), 1 (right,
+	// the neutral default) or 2 (at the limit). Keys outside the
+	// seven canonical groups and values outside 0..2 are a 400;
+	// neutral entries are not stored. JointPainMuscles is the
+	// joint-pain exception flag, validated the same way and
+	// deduplicated. A nil field leaves the stored value
+	// untouched on update; an empty one clears it.
+	MuscleChallenge  map[string]int `json:"muscleChallenge,omitempty" dart:"Map<String, int>"`
+	JointPainMuscles []string       `json:"jointPainMuscles,omitempty"`
 }
 
 // PostTrainingCompleteResponse represents the response for POST /training/complete/:id

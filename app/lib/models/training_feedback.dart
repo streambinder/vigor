@@ -23,6 +23,10 @@ class TrainingFeedback {
   final Map<String, dynamic> activityFeedback;
   @JsonKey(name: 'activityActuals', defaultValue: {})
   final Map<String, dynamic> activityActuals;
+  @JsonKey(name: 'muscleChallenge')
+  final Map<String, int>? muscleChallenge;
+  @JsonKey(name: 'jointPainMuscles')
+  final List<String>? jointPainMuscles;
   @JsonKey(name: 'createdAt', toJson: _dateTimeToJson)
   final DateTime createdAt;
 
@@ -35,6 +39,8 @@ class TrainingFeedback {
     required this.message,
     required this.activityFeedback,
     required this.activityActuals,
+    this.muscleChallenge,
+    this.jointPainMuscles,
     required this.createdAt,
   });
 

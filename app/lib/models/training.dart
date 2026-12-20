@@ -29,6 +29,8 @@ class Training {
   final List<String> muscles;
   @JsonKey(name: 'request', defaultValue: '')
   final String request;
+  @JsonKey(name: 'still_sore_muscles')
+  final List<String>? stillSoreMuscles;
   @JsonKey(name: 'references', defaultValue: [])
   final List<TrainingReference> references;
   @JsonKey(name: 'fact_indices', defaultValue: [])
@@ -64,6 +66,7 @@ class Training {
     required this.goals,
     required this.muscles,
     required this.request,
+    this.stillSoreMuscles,
     required this.references,
     required this.factIndices,
     required this.routines,

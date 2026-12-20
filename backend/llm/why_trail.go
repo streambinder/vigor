@@ -25,6 +25,13 @@ type whyTrailInput struct {
 	pickStep               model.ModelStep
 	strategy               pipeline.Strategy
 	targetingStep          model.ModelStep
+	// feedbackReasons are the applied per-muscle feedback effects
+	// (cycle 025, R6): the same record the judge reads.
+	feedbackReasons []pipeline.DecisionReason
+	// readinessApplied says the recovery modifiers actually
+	// scaled the load (Q-008). Without it the recovery line stays
+	// out: the copy never claims a modulation that did not happen.
+	readinessApplied bool
 }
 
 // buildWhyTrail collects the reason lines for the creative copy node,
@@ -40,10 +47,13 @@ func buildWhyTrail(in whyTrailInput) []pipeline.DecisionReason {
 	var trail []pipeline.DecisionReason
 	trail = append(trail, methodologyWhyLine(in)...)
 	trail = append(trail, typeWhyLine(in)...)
-	trail = append(trail, recoveryWhyLine(in.health, in.healthStep, in.req.HealthSnapshot)...)
+	if in.readinessApplied {
+		trail = append(trail, recoveryWhyLine(in.health, in.healthStep, in.req.HealthSnapshot)...)
+	}
 	trail = append(trail, constraintWhyLines(in.constraintStep, in.req.Profiles)...)
 	trail = append(trail, strategyWhyLine(in)...)
-	trail = append(trail, targetingWhyLine(in.targetingStep, in.req.Muscles, in.req.Goals, in.health, in.history, in.constraints)...)
+	trail = append(trail, targetingWhyLine(in.targetingStep, in.req.Muscles, in.req.Goals, in.health, in.history, in.constraints, in.readinessApplied)...)
+	trail = append(trail, in.feedbackReasons...)
 	return trail
 }
 
@@ -73,7 +83,7 @@ func buildFlowWhyTrail(in flowWhyTrailInput) []pipeline.DecisionReason {
 	var trail []pipeline.DecisionReason
 	trail = append(trail, recoveryWhyLine(in.health, in.healthStep, in.healthSnapshot)...)
 	trail = append(trail, constraintWhyLines(in.constraintStep, []model.Profile{in.profile})...)
-	trail = append(trail, targetingWhyLine(in.targetingStep, in.muscles, nil, in.health, in.history, in.constraints)...)
+	trail = append(trail, targetingWhyLine(in.targetingStep, in.muscles, nil, in.health, in.history, in.constraints, true)...)
 	return trail
 }
 
@@ -106,6 +116,20 @@ func methodologyWhyLine(in whyTrailInput) []pipeline.DecisionReason {
 		Subject:  in.derived.Methodology,
 		Factor:   pipeline.WhyFactorDerived,
 	}}
+}
+
+// copyWhyDetail strips the recovery factor's detail from a
+// copy-facing why-line: the health rationale behind it carries
+// its own volume and intensity percentages, and the applied
+// scaling reason is the single source copy may declare them
+// from (cycle 025 validation: two sources, one point apart,
+// reached the same description). The factor itself still
+// renders; only its numbers stay out.
+func copyWhyDetail(factor, detail string) string {
+	if factor == "recovery" {
+		return ""
+	}
+	return detail
 }
 
 // typeWhyLine renders the session Type decision, exactly once: the
@@ -142,7 +166,7 @@ func typeWhyLine(in whyTrailInput) []pipeline.DecisionReason {
 			Decision: "type",
 			Subject:  in.req.Type,
 			Factor:   factor,
-			Detail:   detail,
+			Detail:   copyWhyDetail(factor, detail),
 		}}
 	}
 	if _, chose := dmChoiceOf(in.pickStep, "type"); chose {
@@ -151,7 +175,7 @@ func typeWhyLine(in whyTrailInput) []pipeline.DecisionReason {
 				Decision: "type",
 				Subject:  in.req.Type,
 				Factor:   factor,
-				Detail:   detail,
+				Detail:   copyWhyDetail(factor, detail),
 			}}
 		}
 		return nil
@@ -250,21 +274,34 @@ func strategyWhyLine(in whyTrailInput) []pipeline.DecisionReason {
 // targetingWhyLine renders the muscle targeting decision: the
 // overall why-answer when Jev was asked, the single deciding
 // factor as a code fact when only one was present. No line when no
-// factor was present at all.
-func targetingWhyLine(targetingStep model.ModelStep, muscles []string, goals []model.Goal, health pipeline.HealthAssessment, history pipeline.HistoryAnalysis, constraints pipeline.ConstraintExtraction) []pipeline.DecisionReason {
+// factor was present at all. A recovery factor reaches the copy
+// only when readiness scaling actually applied (cycle 025,
+// Q-008), and without its detail: the copy must not claim a
+// modulation the programme does not show, and the scaling
+// reason is the single source for its percentages. Flow passes
+// readinessApplied true and keeps its line.
+func targetingWhyLine(targetingStep model.ModelStep, muscles []string, goals []model.Goal, health pipeline.HealthAssessment, history pipeline.HistoryAnalysis, constraints pipeline.ConstraintExtraction, readinessApplied bool) []pipeline.DecisionReason {
 	if factor, ok := dmChoiceOf(targetingStep, "targeting:why"); ok {
+		if factor == "recovery" && !readinessApplied {
+			return nil
+		}
 		detail, _ := dmOptionOf(targetingStep, "targeting:why", factor)
 		return []pipeline.DecisionReason{{
 			Decision: "targeting",
 			Factor:   factor,
-			Detail:   detail,
+			Detail:   copyWhyDetail(factor, detail),
 		}}
+	}
+	if !readinessApplied {
+		health.VolumeModifier = 1
+		health.IntensityModifier = 1
+		health.ExtendWarmup = false
 	}
 	if factor, detail, ok := singleFactor(targetingWhyOptions(muscles, goals, health, history, constraints)); ok {
 		return []pipeline.DecisionReason{{
 			Decision: "targeting",
 			Factor:   factor,
-			Detail:   detail,
+			Detail:   copyWhyDetail(factor, detail),
 		}}
 	}
 	return nil

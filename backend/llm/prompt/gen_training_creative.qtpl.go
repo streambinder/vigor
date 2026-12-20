@@ -60,6 +60,8 @@ Description rules:
 - If requested-program cautions are listed, flag the affected movements exactly as instructed there — never describe a requested movement that is in the session as worked around, substituted, or avoided
 - If exercises set aside during selection are listed, weave at most one or two notable ones into the selection sentence (what was left out and why) — never list them mechanically, and mention none when the list is empty
 - If recovery was adjusted, mention the rationale without naming metrics
+- Never claim the load, volume or intensity was reduced or scaled for recovery unless a recovery adjustment or a load-scaling reason line is present below; when no adjustment was applied, say nothing about recovery modulation. State recovery percentages only exactly as a load-scaling reason line gives them, never from any other line, and never claim an extended warmup
+- Feedback reason lines (a rested muscle, an emphasized muscle, cautious load, scaled load) state changes already applied to the program: weave each one in as given, never invent a feedback change that has no line
 - If no warmup/cooldown, skip structural mentions of them
 - Never claim a movement is missing because it is unavailable with the equipment unless a pipeline input states that unavailability; when a movement is substituted for a signalled risk, name the risk as the reason
 - Never invent reasons for a decision: report only motives stated in the pipeline inputs — a substitution "replacing recent X" stays exactly that, never upgrade it to a medical or protective claim — and describe what was done without a why when no reason is given
@@ -253,20 +255,12 @@ Contraindications:
 	}
 	qw422016.N().S(`
 `)
-	recoveryApplied := health.VolumeModifier < 1.0 || health.IntensityModifier < 1.0 || health.ExtendWarmup
+	recoveryApplied := health.VolumeModifier < 1.0 || health.IntensityModifier < 1.0
 
 	qw422016.N().S(`
 `)
 	if recoveryApplied {
-		qw422016.N().S(`Recovery adjustment applied — volume at `)
-		qw422016.N().D(int(health.VolumeModifier * 100))
-		qw422016.N().S(`%, intensity at `)
-		qw422016.N().D(int(health.IntensityModifier * 100))
-		qw422016.N().S(`%`)
-		if health.ExtendWarmup {
-			qw422016.N().S(`, extended warmup`)
-		}
-		qw422016.N().S(`.
+		qw422016.N().S(`Recovery adjustment applied to the load — state its volume and intensity only exactly as the load-scaling reason line below gives them, and never claim an extended warmup.
 `)
 	} else {
 		qw422016.N().S(`No recovery adjustment was applied.
@@ -435,7 +429,7 @@ func StreamWhyReasonLine(qw422016 *qt422016.Writer, reason pipeline.DecisionReas
 		case "favorites":
 			line = "Training type " + reason.Subject + " was chosen for affinity with the favorites (" + reason.Detail + ")"
 		case "recovery":
-			line = "Training type " + reason.Subject + " was chosen for the recovery status (" + reason.Detail + ")"
+			line = "Training type " + reason.Subject + " was chosen for the recovery status"
 		case "methodology":
 			line = "Training type " + reason.Subject + " was chosen to fit the " + reason.Detail + " methodology"
 		case "preselected":
@@ -472,7 +466,7 @@ func StreamWhyReasonLine(qw422016 *qt422016.Writer, reason pipeline.DecisionReas
 		case "goals":
 			line = "Muscle focus follows the goals (" + reason.Detail + ")"
 		case "recovery":
-			line = "Muscle focus follows the recovery status (" + reason.Detail + ")"
+			line = "Muscle focus follows the recovery status"
 		case "history":
 			line = "Muscle focus follows the recent training history (" + reason.Detail + ")"
 		case "constraints":
@@ -494,6 +488,8 @@ func StreamWhyReasonLine(qw422016 *qt422016.Writer, reason pipeline.DecisionReas
 			line = "Volume and intensity targets follow the " + reason.Subject + " methodology, chosen by the strategy step"
 		}
 	case "explicit-element":
+		line = reason.Detail
+	case "feedback-rest", "feedback-override", "feedback-emphasis", "feedback-joint-pain", "feedback-readiness":
 		line = reason.Detail
 	}
 

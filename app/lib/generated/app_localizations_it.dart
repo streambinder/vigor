@@ -2288,4 +2288,22 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get useGymPrompt => 'Usa prompt palestra';
+
+  @override
+  String get muscleChallengeTitle => 'Quanto ha lavorato ogni muscolo?';
+
+  @override
+  String get muscleChallengeBarely => 'Poco';
+
+  @override
+  String get muscleChallengeRight => 'Giusto';
+
+  @override
+  String get muscleChallengeLimit => 'Al limite';
+
+  @override
+  String get jointPainTitle => 'Qualcosa ti ha fatto male?';
+
+  @override
+  String get stillSoreTitle => 'Ancora indolenziti dall\'ultima sessione?';
 }

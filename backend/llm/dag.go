@@ -220,6 +220,20 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	resolution := resolveElements(elements, req, explicitProgram)
 	conflicts := append([]pipeline.ConflictRecord{}, resolution.conflicts...)
 	conflicts = append(conflicts, elementContextConflicts(req, resolution)...)
+
+	// per-muscle feedback (cycle 025): the signals resolve against
+	// the explicit elements here, before targeting, so rest caps
+	// the targeting vote, emphasis books its reservation, and an
+	// explicit ask that beats a signal records its conflict. No
+	// signal, no change anywhere downstream. Joint pain joins the
+	// constraints as a declared-pain accommodation (Q-006), the
+	// shape cycle 022 already carries to selection, load and copy.
+	feedback := deriveMuscleFeedback(req, resolution, explicitProgram)
+	conflicts = append(conflicts, feedbackConflicts(feedback, resolution)...)
+	if phrases := jointPainAccommodations(feedback); len(phrases) > 0 {
+		constraintResult.Accommodations = append(constraintResult.Accommodations, phrases...)
+		constraintResult.Summary = constraintSummary(constraintResult)
+	}
 	if req.Derived != nil {
 		req.Derived.Elements = resolution.elements
 	}
@@ -284,7 +298,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		targetingResult, targetingStep, targetingErr = runMuscleTargetingNode(
 			ctx, req.Muscles, req.Goals, muscleCoverage(req.WorkExercises),
 			constraintResult, healthResult, historyResult, req.UserPrompt,
-			explicitProgram, req.Knowledge, tracker,
+			explicitProgram, req.Knowledge, tracker, feedback.rest,
 		)
 		progress(pipeline.StepTargetMuscles)
 	}()
@@ -300,6 +314,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	if targetingErr != nil {
 		return nil, orderedSteps(nodes), fmt.Errorf("muscle targeting node: %w", targetingErr)
 	}
+	targetingResult = reconcileFeedbackTargeting(targetingResult, feedback)
 
 	// resolve the strategy's chosen methodology to the full knowledge object.
 	// done before exercise selection so the density band (exercises_per_hour) and
@@ -338,6 +353,8 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 			targeted:        targeted,
 			slotCount:       slotCount,
 			weeklySeries:    weeklyFractionalSeries(req.RecentTrainings, req.WorkExercises, time.Now()),
+			restMuscles:     feedback.rest,
+			emphasis:        feedback.emphasis,
 		})
 	}
 
@@ -362,7 +379,9 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		resolvedMethodology, req.SkipWarmupCooldown, workDuration,
 		explicitProgram, req.Type, req.Flags, derivedSummary, req.RetryFeedback,
 		reservationPlan, slotCount+openerSlot(resolution),
-		elementPromptNote(resolution, effectivePatterns),
+		reservationSoftFloor(workDuration, targeted, feedback.rest),
+		elementPromptNote(resolution, effectivePatterns)+feedbackPromptNote(feedback),
+		feedback.rest,
 	)
 	nodes[pipeline.StepSelectExercises] = exerciseStep
 	if err != nil {
@@ -381,6 +400,12 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	exerciseResult = filterContraindicatedExercisesKeep(exerciseResult,
 		effectivePatterns, historyResult.AvoidExercises, resolution.pinIDs(),
 		req.WorkExercises, req.WarmupExercises, req.CooldownExercises)
+	// still-sore rest (cycle 025, R3): a selected primary exercise
+	// for a rested muscle drops here, and the compensation below
+	// reallocates its slot to the surviving groups. Soft pins
+	// survive: the explicit override already recorded its conflict.
+	exerciseResult = filterRestedSelection(exerciseResult, feedback.rest,
+		resolution.pinIDs(), req.WorkExercises)
 	conflicts = append(conflicts, typeFilterConflicts(resolution, req.Type)...)
 	conflicts = append(conflicts, contraindicationConflicts(resolution, effectivePatterns, historyResult.AvoidExercises)...)
 
@@ -397,7 +422,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 			removedWorkExercises(selectionBeforeFilter, exerciseResult, req.WorkExercises),
 			targetingResult, req.WorkExercises,
 			req.RecentExerciseIDs, historyResult.AvoidExercises,
-			effectivePatterns, slotCount,
+			effectivePatterns, slotCount, feedback.rest,
 		)
 		exerciseResult.Compensations = compensations
 	}
@@ -417,9 +442,20 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// deterministic calibration: guarantee gap-muscle coverage by construction.
 	// the work pool is built per muscle with quotas, so gap muscles always have
 	// candidates; this only appends the ones the work selection missed.
+	calibrationGaps := req.CalibrationGaps
+	if len(feedback.rest) > 0 && len(calibrationGaps) > 0 {
+		// a rested muscle is exempt from calibration coverage too:
+		// rest outranks the gap nudge for this session
+		calibrationGaps = make(map[string]int, len(req.CalibrationGaps))
+		for muscle, count := range req.CalibrationGaps {
+			if !feedback.rest[muscle] {
+				calibrationGaps[muscle] = count
+			}
+		}
+	}
 	exerciseResult, injectedCoverage := ensureMuscleCoverage(
 		exerciseResult,
-		req.CalibrationGaps,
+		calibrationGaps,
 		req.WorkExercises,
 		req.RecentExerciseIDs,
 		explicitProgram,
@@ -514,7 +550,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		req.EquipmentIDs, req.FavoriteEquipmentIDs,
 		req.SkipWarmupCooldown, req.Duration,
 		explicitProgram, derivedSummary, req.RetryFeedback,
-		elementPromptNote(resolution, effectivePatterns),
+		elementPromptNote(resolution, effectivePatterns)+feedbackPromptNote(feedback),
 	)
 	nodes[pipeline.StepProgramLoad] = loadStep
 	if err != nil {
@@ -562,7 +598,31 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	for muscle, exerciseID := range injectedCompensation {
 		injectedBooked[muscle] = exerciseID
 	}
+	// a challenge-emphasis slot the selection already covered
+	// (cycle 025) survives the load the same way: the booked
+	// muscle keeps a primary exercise, or the emphasis was a
+	// booking the programme never honored.
+	for _, record := range exerciseResult.Reservations {
+		if !record.Filled || record.ExerciseID != "" ||
+			(record.Reason != "challenge-emphasis" && record.Reason != "challenge-primary") {
+			continue
+		}
+		for _, sel := range exerciseResult.Exercises {
+			if sel.Phase != "work" {
+				continue
+			}
+			if ex, ok := workByID[sel.ExerciseID]; ok && hasPrimaryMuscle(ex, record.Muscle) {
+				injectedBooked[record.Muscle] = sel.ExerciseID
+				break
+			}
+		}
+	}
 	loadResult = enforceMuscleCoverage(loadResult, injectedBooked, workByID, exerciseModes)
+	// an extra emphasis slot keeps its second primary exercise
+	// through the load the same way (cycle 025): one surviving
+	// exercise is the first slot's coverage, not the emphasis.
+	loadResult = enforceEmphasisLoad(loadResult, exerciseResult.Reservations,
+		exerciseResult, workByID, exerciseModes)
 
 	// soft-pin survival in the load (cycle 022, R4): the opener
 	// opens the work routine at the asked minutes, a dropped named
@@ -588,6 +648,8 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	loadResult = filterContraindicatedActivitiesKeep(loadResult,
 		effectivePatterns, historyResult.AvoidExercises, resolution.pinIDs(),
 		req.WorkExercises, req.WarmupExercises, req.CooldownExercises)
+	loadResult = filterRestedLoad(loadResult, feedback.rest,
+		resolution.pinIDs(), req.WorkExercises)
 
 	// single-exercise deload (cycle 021, R5): a stalled exercise is
 	// lightened alone; the rest of the session keeps progressing.
@@ -601,6 +663,32 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	loadResult, deloadNotes = applyDeload(loadResult, deloaded)
 	for _, note := range deloadNotes {
 		log.Debug().Str("note", note).Msg("deload applied")
+	}
+
+	// joint-pain cautious load and readiness scaling (cycle 025,
+	// Q-006/Q-008), after the deload and never stacking on it: an
+	// exercise one mechanism scaled is skipped by the next. An
+	// explicit program is literal and scales nothing; its joint
+	// pain surfaces as cautions and conflict records instead.
+	var cautiousApplied []string
+	var readinessDetail string
+	if !explicitProgram {
+		var cautiousScaled map[string]bool
+		loadResult, cautiousApplied, cautiousScaled = applyCautiousLoad(
+			loadResult, feedback.jointPain, workByID, deloaded)
+		skipScaling := make(map[string]bool, len(deloaded)+len(cautiousScaled))
+		for id := range deloaded {
+			skipScaling[id] = true
+		}
+		for id := range cautiousScaled {
+			skipScaling[id] = true
+		}
+		var readinessApplied bool
+		loadResult, readinessDetail, readinessApplied = applyReadinessScaling(
+			loadResult, healthResult, skipScaling)
+		if !readinessApplied {
+			readinessDetail = ""
+		}
 	}
 
 	// deterministic cleanup + loud failure (cycle 021, R6): invented,
@@ -657,6 +745,38 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 			cautionMovements = append(cautionMovements, pin.exercise.Name)
 		}
 	}
+	// joint-pain cautions (cycle 025, Q-006): a pinned exercise
+	// training a joint-pain muscle as primary is flagged the same
+	// way, declared-pain shape.
+	for _, pin := range resolution.pins {
+		for _, muscle := range feedback.jointPain {
+			if hasPrimaryMuscle(pin.exercise, muscle) {
+				cautionMovements = append(cautionMovements, pin.exercise.Name)
+				break
+			}
+		}
+	}
+
+	// the feedback decision reasons (cycle 025, R6): one line per
+	// effect that actually applied, recorded in the selection step
+	// so copy and judge read the same record.
+	feedbackReasons := feedbackEffectReasons(feedback, exerciseResult.Reservations,
+		loadResult, workByID, cautiousApplied, readinessDetail)
+	exerciseResult.FeedbackReasons = feedbackReasons
+	exerciseResult.Conflicts = conflicts
+	if out, err := json.Marshal(exerciseResult); err == nil {
+		payload := exerciseStep.LLM.Data()
+		payload.Output = string(out)
+		exerciseStep.LLM = datatypes.NewJSONType(payload)
+		nodes[pipeline.StepSelectExercises] = exerciseStep
+	}
+
+	// copy-facing constraints (cycle 025): the joint-pain
+	// accommodation copy and why-trail read is anchored to the
+	// effect that actually applied — avoided primary work never
+	// declares a cautious load, and no effect declares nothing.
+	copyConstraints := copyFacingConstraints(constraintResult, feedback,
+		loadResult, workByID, cautiousApplied)
 
 	// the why-trail carries every influencing step's reason to the
 	// creative node: it is read out of the recorded trajectory steps,
@@ -670,11 +790,13 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		health:                 healthResult,
 		healthStep:             nodes[pipeline.StepAnalyzeRecovery],
 		history:                historyResult,
-		constraints:            constraintResult,
+		constraints:            copyConstraints,
 		constraintStep:         nodes[pipeline.StepCheckConstraints],
 		pickStep:               nodes[pipeline.StepPickType],
 		strategy:               strategyResult,
 		targetingStep:          nodes[pipeline.StepTargetMuscles],
+		feedbackReasons:        feedbackReasons,
+		readinessApplied:       readinessDetail != "",
 	})
 	// one why-trail line carries the conflict records to the copy
 	// (cycle 022, R5): every element that met an opponent is named
@@ -689,10 +811,11 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	}
 
 	creativeResult, creativeStep, err := runCreativeNode(
-		ctx, language, strategyResult, copyTargeting, copyExercises, historyResult, constraintResult,
+		ctx, language, strategyResult, copyTargeting, copyExercises, historyResult, copyConstraints,
 		loadResult, healthResult, derivedSummary, calibrationCoverage, uncoveredMuscles,
 		cautionMovements, userConditionsText(req.Profiles), whyTrail, req.RetryFeedback,
 		tracker.usedKnowledge().Render(NodeFactCaps[pipeline.StepWriteCopy]),
+		readinessDetail != "",
 	)
 	nodes[pipeline.StepWriteCopy] = creativeStep
 	if err != nil {
@@ -719,6 +842,11 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 
 	// assemble training from load programming + creative copy
 	training := assembleTraining(loadResult, creativeResult, strategyResult)
+	// the still-sore declaration persists on the training it
+	// informed (cycle 025, R2), timestamped by its creation.
+	if len(feedback.stillSore) > 0 {
+		training.StillSoreMuscles = datatypes.NewJSONType(feedback.stillSore)
+	}
 
 	// the duration policy lives in one place: the DAG scales the
 	// program to the requested duration, exactly as the service
@@ -2587,7 +2715,9 @@ var muscleEmphasisLevels = strings.Split(dmprompt.MuscleEmphasisLevels(), "\n")
 // decision model scores every trainable muscle's emphasis against the
 // session state, code maps the scores to primary, secondary and rest
 // sets. User-selected muscles keep their deterministic priority via
-// resolvePrimaryMuscles.
+// resolvePrimaryMuscles. A still-sore rested muscle (cycle 025)
+// gets no Jev vote at all: its score is capped below the avoid
+// threshold by rule and it rests, whatever the state would score.
 func runMuscleTargetingNode(
 	ctx context.Context,
 	userMuscles []string,
@@ -2600,6 +2730,7 @@ func runMuscleTargetingNode(
 	explicitProgram bool,
 	knowledge NodeKnowledge,
 	tracker *KnowledgeTracker,
+	restMuscles map[string]bool,
 ) (pipeline.MuscleTargeting, model.ModelStep, error) {
 	if len(coverage) == 0 {
 		return pipeline.MuscleTargeting{}, model.NewDMStep(model.DMStep{}), fmt.Errorf("no trainable muscles in the exercise pool")
@@ -2632,6 +2763,9 @@ func runMuscleTargetingNode(
 		strings.Join(muscleContextLines, "\n"), RenderFacts(facts))
 	questions := make([]dm.Question, 0, len(muscles)+1)
 	for _, muscle := range muscles {
+		if restMuscles[muscle] {
+			continue
+		}
 		questions = append(questions, dm.Question{
 			ID:           "muscle:" + muscle,
 			Kind:         dm.KindScore,
@@ -2659,6 +2793,12 @@ func runMuscleTargetingNode(
 
 	scores := make(map[string]float64, len(muscles))
 	for _, muscle := range muscles {
+		if restMuscles[muscle] {
+			// capped below the avoid threshold by rule: the
+			// still-sore declaration, not a Jev vote, rests it
+			scores[muscle] = 0
+			continue
+		}
 		scores[muscle] = answers["muscle:"+muscle].Score
 	}
 	byScore := func(list []string) {
@@ -2724,7 +2864,16 @@ func runMuscleTargetingNode(
 	// rule is recorded in the step. This covers Jev answering
 	// without primaries; a Jev failure still fails the generation.
 	if len(result.PrimaryMuscles) == 0 {
-		primaries, rule := targetingFallback(userMuscles, scores)
+		fallbackScores := scores
+		if len(restMuscles) > 0 {
+			fallbackScores = make(map[string]float64, len(scores))
+			for muscle, score := range scores {
+				if !restMuscles[muscle] {
+					fallbackScores[muscle] = score
+				}
+			}
+		}
+		primaries, rule := targetingFallback(userMuscles, fallbackScores)
 		result.PrimaryMuscles = primaries
 		result.Fallback = rule
 		if rule != "" {
@@ -2754,6 +2903,21 @@ func runMuscleTargetingNode(
 		result.AvoidMuscles = resting
 	} else {
 		result.PrimaryMuscles = resolvePrimaryMuscles(userMuscles, result.PrimaryMuscles, coverage)
+	}
+	for _, muscle := range sortedMuscles(restMuscles) {
+		found := false
+		for _, avoid := range result.AvoidMuscles {
+			if avoid == muscle {
+				found = true
+			}
+		}
+		if !found {
+			result.AvoidMuscles = append(result.AvoidMuscles, muscle)
+		}
+	}
+	if len(restMuscles) > 0 {
+		recordStepNote(&step, "still-sore rest: "+strings.Join(sortedMuscles(restMuscles), ", ")+
+			" (score capped below the avoid threshold by rule, no Jev vote)")
 	}
 	byScore(result.PrimaryMuscles)
 	byScore(result.SecondaryMuscles)
@@ -3162,7 +3326,9 @@ func runExercisesNode(
 	retryFeedback string,
 	reservationPlan []pipeline.ReservationRecord,
 	slotCount int,
+	softThreshold int,
 	elementNote string,
+	restMuscles map[string]bool,
 ) (pipeline.ExerciseSelection, model.ModelStep, error) {
 	// the priced-slot budget is the selection count (cycle 021,
 	// R1): the density band is only the sanity floor inside the
@@ -3187,7 +3353,11 @@ func runExercisesNode(
 		var booked []string
 		for _, slot := range reservationPlan {
 			if slot.Muscle != "" {
-				booked = append(booked, slot.Muscle+" ("+slot.Reason+")")
+				entry := slot.Muscle + " (" + slot.Reason + ")"
+				if slot.Extra {
+					entry += " — extra slot: a second distinct primary exercise for " + slot.Muscle
+				}
+				booked = append(booked, entry)
 			}
 		}
 		if len(booked) > 0 {
@@ -3244,7 +3414,7 @@ func runExercisesNode(
 		var records []pipeline.ReservationRecord
 		result, records, _ = applyReservation(result, reservationPlan,
 			workExercises, recentExerciseIDs, history.AvoidExercises,
-			constraints.ContraindicatedPatterns, slotCount)
+			constraints.ContraindicatedPatterns, slotCount, softThreshold, restMuscles)
 		result.Reservations = records
 	}
 
@@ -3257,10 +3427,14 @@ func runExercisesNode(
 	// injected exercises marked as deterministic in their rationale.
 	// The post-node targeted injection sees the muscle covered and
 	// stays out, so nothing is injected twice.
+	workByID := make(map[string]model.Exercise, len(workExercises))
+	for _, ex := range workExercises {
+		workByID[ex.ID] = ex
+	}
 	result, _ = ensureJevPrimaryCoverage(result, targeting.Scores,
 		workExercises, recentExerciseIDs, explicitProgram,
 		constraints.ContraindicatedPatterns, history.AvoidExercises,
-		maxExercises)
+		maxExercises, emphasisProtectedIDs(result, result.Reservations, workByID))
 	// the step output is the deterministic final selection, records
 	// included, not the model's raw answer.
 	if out, err := json.Marshal(result); err == nil {
@@ -3774,11 +3948,28 @@ func runCreativeNode(
 	whyTrail []pipeline.DecisionReason,
 	retryFeedback string,
 	usedKnowledge string,
+	readinessApplied bool,
 ) (pipeline.CreativeCopy, model.ModelStep, error) {
+	// the copy-facing health assessment (cycle 025, Q-008): the
+	// recovery claim is anchored to the scaling that actually
+	// applied. Modifiers that changed nothing reach the copy as
+	// no adjustment, so it cannot claim a modulation the
+	// programme does not show. ExtendWarmup never reaches the
+	// copy at all: nothing extends the warmup deterministically,
+	// so an extended-warmup claim would always invent it — the
+	// validation measured it with the warmup disabled. The
+	// scaling percentages reach copy only through the recorded
+	// readiness reason, the single source for them.
+	copyHealth := health
+	copyHealth.ExtendWarmup = false
+	if !readinessApplied {
+		copyHealth.VolumeModifier = 1
+		copyHealth.IntensityModifier = 1
+	}
 	p := model.LLMPrompt{
 		System: prompt.NodeCreativeSystem(language),
 		User: prompt.NodeCreativeUser(
-			strategy, targeting, exercises, history, constraints, loadResult, health, history.RecentNames, derivedSummary, calibrationCoverage, uncoveredMuscles, cautionMovements, conditions, whyTrail, usedKnowledge,
+			strategy, targeting, exercises, history, constraints, loadResult, copyHealth, history.RecentNames, derivedSummary, calibrationCoverage, uncoveredMuscles, cautionMovements, conditions, whyTrail, usedKnowledge,
 		),
 	}
 

@@ -58,7 +58,7 @@ func postTrainingJSON(c *fiber.Ctx) error {
 		c.Context(),
 		c.Locals("userID").(uuid.UUID),
 		req.Duration, req.Equipment, req.Gym, req.Prompt, req.Partners,
-		req.SkipWarmupCooldown, req.Methodology, req.Goals, req.Muscles,
+		req.SkipWarmupCooldown, req.Methodology, req.Goals, req.Muscles, req.StillSoreMuscles,
 		req.Type, req.Flags, req.DisableGymPrompt,
 		rawRequest, loc, nil,
 	)
@@ -184,7 +184,7 @@ func postTrainingSSE(c *fiber.Ctx) error {
 		training, genErr := service.GenerateTraining(
 			ctx, userID,
 			req.Duration, req.Equipment, req.Gym, req.Prompt, req.Partners,
-			req.SkipWarmupCooldown, req.Methodology, req.Goals, req.Muscles,
+			req.SkipWarmupCooldown, req.Methodology, req.Goals, req.Muscles, req.StillSoreMuscles,
 			req.Type, req.Flags, req.DisableGymPrompt,
 			rawRequest, loc, onProgress,
 		)
@@ -230,6 +230,8 @@ func trainingError(c *fiber.Ctx, err error) error {
 		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "unknown training type"})
 	case errors.Is(err, service.ErrInvalidExerciseFlag):
 		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "unknown training flag"})
+	case errors.Is(err, service.ErrInvalidMuscleFeedback):
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "invalid still-sore muscles"})
 	case errors.Is(err, service.ErrGenerationCancelled):
 		return c.Status(499).JSON(fiber.Map{"error": "generation cancelled"})
 	case errors.Is(err, service.ErrDurationRequired):
@@ -268,6 +270,8 @@ func trainingErrorCode(err error) string {
 		return "invalid_exercise_type"
 	case errors.Is(err, service.ErrInvalidExerciseFlag):
 		return "invalid_exercise_flag"
+	case errors.Is(err, service.ErrInvalidMuscleFeedback):
+		return "invalid_muscle_feedback"
 	case errors.Is(err, service.ErrGenerationCancelled):
 		return "cancelled"
 	case errors.Is(err, service.ErrCalibrationAutoOnly):
@@ -289,6 +293,8 @@ func trainingErrorMessage(err error) string {
 		return "unknown training type"
 	case errors.Is(err, service.ErrInvalidExerciseFlag):
 		return "unknown training flag"
+	case errors.Is(err, service.ErrInvalidMuscleFeedback):
+		return "invalid still-sore muscles"
 	case errors.Is(err, service.ErrGenerationCancelled):
 		return "generation cancelled"
 	case errors.Is(err, service.ErrFetchResource):
@@ -375,6 +381,8 @@ func postTrainingCompleteById(c *fiber.Ctx) error {
 		req.ActivityActuals,
 		req.ActivityReports,
 		req.CompletedIn,
+		req.MuscleChallenge,
+		req.JointPainMuscles,
 	)
 	if err != nil {
 		if errors.Is(err, service.ErrTrainingNotFound) {
@@ -382,6 +390,9 @@ func postTrainingCompleteById(c *fiber.Ctx) error {
 		}
 		if errors.Is(err, service.ErrInvalidActivityActuals) {
 			return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "invalid activity actuals"})
+		}
+		if errors.Is(err, service.ErrInvalidMuscleFeedback) {
+			return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "invalid muscle feedback"})
 		}
 		return c.Status(http.StatusInternalServerError).JSON(fiber.Map{"error": "failed to update training"})
 	}
@@ -409,6 +420,8 @@ func putTrainingFeedbackById(c *fiber.Ctx) error {
 		req.ActivityFeedback,
 		req.ActivityActuals,
 		req.CompletedIn,
+		req.MuscleChallenge,
+		req.JointPainMuscles,
 	)
 	if err != nil {
 		switch {
@@ -418,6 +431,8 @@ func putTrainingFeedbackById(c *fiber.Ctx) error {
 			return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "training not completed"})
 		case errors.Is(err, service.ErrInvalidActivityActuals):
 			return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "invalid activity actuals"})
+		case errors.Is(err, service.ErrInvalidMuscleFeedback):
+			return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "invalid muscle feedback"})
 		default:
 			return c.Status(http.StatusInternalServerError).JSON(fiber.Map{"error": "failed to update feedback"})
 		}

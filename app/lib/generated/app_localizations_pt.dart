@@ -2277,4 +2277,22 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get useGymPrompt => 'Use gym prompt';
+
+  @override
+  String get muscleChallengeTitle => 'How challenged was each muscle?';
+
+  @override
+  String get muscleChallengeBarely => 'Barely';
+
+  @override
+  String get muscleChallengeRight => 'Just right';
+
+  @override
+  String get muscleChallengeLimit => 'At limit';
+
+  @override
+  String get jointPainTitle => 'Anything hurt?';
+
+  @override
+  String get stillSoreTitle => 'Still sore from last session?';
 }

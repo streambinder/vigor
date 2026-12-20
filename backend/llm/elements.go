@@ -1108,6 +1108,16 @@ func conflictSentence(record pipeline.ConflictRecord, language string) string {
 			return fmt.Sprintf("Hai chiesto esplicitamente %s nonostante la controindicazione: resta in sessione con carico prudente e moderato, con cautela.", record.Element)
 		}
 		return fmt.Sprintf("You explicitly asked for %s despite the contraindication and the declared pain risk: it stays in the session with a prudent, moderate load, approached with care.", record.Element)
+	case record.Opponent == "still-sore rest":
+		if italian {
+			return fmt.Sprintf("Hai chiesto esplicitamente %s nonostante la dichiarazione di indolenzimento: resta in sessione come hai chiesto.", record.Element)
+		}
+		return fmt.Sprintf("You explicitly asked for %s despite declaring it still sore: it stays in the session as you asked.", record.Element)
+	case record.Opponent == "joint pain":
+		if italian {
+			return fmt.Sprintf("Hai chiesto esplicitamente %s nonostante il dolore articolare segnalato: resta in sessione con carico prudente e moderato, con cautela.", record.Element)
+		}
+		return fmt.Sprintf("You explicitly asked for %s despite the reported joint pain: it stays in the session with a prudent, moderate load, approached with care.", record.Element)
 	case record.Opponent == "higher-rank element":
 		if italian {
 			return fmt.Sprintf("%s resta fuori: la richiesta di oggi prevale sull'indicazione della palestra.", record.Element)

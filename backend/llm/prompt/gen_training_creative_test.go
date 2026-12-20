@@ -425,14 +425,17 @@ func TestNodeCreativeUserWhyTrailEmpty(t *testing.T) {
 
 // every (decision, factor) pair the builder can emit renders a
 // literal line through its fixed template, filled with the state
-// text; an unknown pair renders nothing.
+// text; an unknown pair renders nothing. The recovery factor of
+// type and targeting renders without its detail by design: the
+// detail carried the health rationale percentages, and the
+// scaling reason is their single copy source (cycle 025).
 func TestWhyReasonLinePairs(t *testing.T) {
 	withDetail := map[string][]string{
 		"methodology": {"goal"},
-		"type":        {"goal", "equipment", "duration", "favorites", "recovery", "methodology"},
+		"type":        {"goal", "equipment", "duration", "favorites", "methodology"},
 		"recovery":    {"sleep", "hrv", "resting_hr", "recent_load"},
 		"pattern":     {"injury", "limitation", "condition"},
-		"targeting":   {"muscles", "goals", "recovery", "history", "constraints"},
+		"targeting":   {"muscles", "goals", "history", "constraints"},
 		"strategy":    {"goal"},
 	}
 	pairs := map[string][]string{
@@ -440,7 +443,7 @@ func TestWhyReasonLinePairs(t *testing.T) {
 		"type":        {"explicit_request", "goal", "equipment", "article", "duration", "favorites", "recovery", "methodology", "preselected", "only-servable", "derived"},
 		"recovery":    {"sleep", "hrv", "resting_hr", "recent_load"},
 		"pattern":     {"injury", "limitation", "condition"},
-		"targeting":   {"muscles", "goals", "recovery", "history", "constraints"},
+		"targeting":   {"muscles", "goals", "history", "constraints"},
 		"strategy":    {"explicit_request", "goal", "article", "preselected", "derived", "strategy-choice"},
 	}
 	for decision, factors := range pairs {
@@ -494,5 +497,50 @@ func TestNodeCreativeSystemWhyWeaving(t *testing.T) {
 		if !strings.Contains(out, want) {
 			t.Fatalf("copy prompt missing why-weaving rule %q:\n%s", want, out)
 		}
+	}
+}
+
+// Cycle 025 validation defect 3: the creative prompt rendered
+// its own truncated percentages and an extended-warmup claim
+// next to the scaling reason's rounded percentages. The prompt
+// now carries percentages only in the reason line and bars the
+// warmup claim outright.
+func TestNodeCreativeUserReadinessSinglePercentageSource(t *testing.T) {
+	strategy, targeting, selection, history, constraints, load, _ := creativeFullInputs()
+	health := pipeline.HealthAssessment{
+		VolumeModifier: 0.585, IntensityModifier: 0.715, ExtendWarmup: true,
+	}
+	trail := []pipeline.DecisionReason{
+		{
+			Decision: "type", Subject: "free_weights", Factor: "recovery",
+			Detail: "recovery rated fatigued: volume at 59%, intensity at 72%",
+		},
+		{
+			Decision: "targeting", Factor: "recovery",
+			Detail: "recovery rated fatigued: volume at 59%, intensity at 72%",
+		},
+		{
+			Decision: "feedback-readiness", Subject: "session load", Factor: "recovery-scaling",
+			Detail: "load scaled for recovery: volume at 59% and intensity at 72%, " +
+				"with longer rests keeping the session length",
+		},
+	}
+	out := NodeCreativeUser(strategy, targeting, selection, history, constraints, load, health,
+		nil, "", nil, nil, nil, "", trail, "")
+	if strings.Contains(out, "58%") || strings.Contains(out, "71%") {
+		t.Fatalf("creative prompt renders truncated percentages:\n%s", out)
+	}
+	if count := strings.Count(out, "59%"); count != 1 {
+		t.Fatalf("volume percentage appears %d times, want the reason only:\n%s", count, out)
+	}
+	if count := strings.Count(out, "72%"); count != 1 {
+		t.Fatalf("intensity percentage appears %d times, want the reason only:\n%s", count, out)
+	}
+	if strings.Contains(out, ", extended warmup") ||
+		!strings.Contains(out, "never claim an extended warmup") {
+		t.Fatalf("creative prompt warmup claim not barred:\n%s", out)
+	}
+	if system := NodeCreativeSystem("English"); !strings.Contains(system, "never claim an extended warmup") {
+		t.Fatalf("creative system prompt misses the warmup bar:\n%s", system)
 	}
 }

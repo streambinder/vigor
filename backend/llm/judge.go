@@ -58,6 +58,11 @@ type JudgeInput struct {
 	EquipmentIDs []string
 	Elements     []pipeline.ExplicitElement
 	Conflicts    []pipeline.ConflictRecord
+	// DecisionReasons are the deterministic feedback-effect
+	// reasons (cycle 025, R6): the same record the copy received,
+	// grounding copy-truth and conflict-mitigation on what the
+	// programme actually changed and why.
+	DecisionReasons []pipeline.DecisionReason
 	// ContraindicatedPatterns and Accommodations are the
 	// CHECK_CONSTRAINTS outcome, as phrases.
 	ContraindicatedPatterns []string
@@ -88,7 +93,7 @@ type JudgeInput struct {
 // constraint step decided. A step that is absent or unparsable
 // contributes nothing; the judge state then says so by omission,
 // exactly as the trajectory does.
-func JudgeContextFromSteps(steps []model.ModelStep) (elements []pipeline.ExplicitElement, conflicts []pipeline.ConflictRecord, patterns, accommodations []string, summary string) {
+func JudgeContextFromSteps(steps []model.ModelStep) (elements []pipeline.ExplicitElement, conflicts []pipeline.ConflictRecord, patterns, accommodations []string, summary string, reasons []pipeline.DecisionReason) {
 	patternPhrase := make(map[string]string, len(contraindicatedVocabulary))
 	for _, item := range contraindicatedVocabulary {
 		patternPhrase[item.id] = item.phrase
@@ -105,6 +110,7 @@ func JudgeContextFromSteps(steps []model.ModelStep) (elements []pipeline.Explici
 				elements = selection.Elements
 				conflicts = selection.Conflicts
 				summary = selection.Summary
+				reasons = selection.FeedbackReasons
 			}
 		case string(pipeline.StepCheckConstraints):
 			for _, answer := range step.DM.Data().Answers {
@@ -126,7 +132,7 @@ func JudgeContextFromSteps(steps []model.ModelStep) (elements []pipeline.Explici
 	}
 	sort.Strings(patterns)
 	sort.Strings(accommodations)
-	return elements, conflicts, patterns, accommodations, summary
+	return elements, conflicts, patterns, accommodations, summary, reasons
 }
 
 // pinnedExercises returns the soft pins of the attempt: the
@@ -556,6 +562,20 @@ func findingLine(finding pipeline.JudgeFinding) string {
 	return line
 }
 
+// writeDecisionReasons renders the deterministic feedback-effect
+// reasons (cycle 025, R6) for the judge state and the retry
+// feedback: the same record the copy received.
+func writeDecisionReasons(b *strings.Builder, reasons []pipeline.DecisionReason) {
+	if len(reasons) == 0 {
+		return
+	}
+	b.WriteString("DECISION REASONS (deterministic effects applied to the programme; " +
+		"the copy may claim exactly these changes and no others):\n")
+	for _, reason := range reasons {
+		fmt.Fprintf(b, "- %s\n", capText(reason.Detail, 500))
+	}
+}
+
 // JudgeFeedback renders the structured findings of a blocked
 // attempt as the correction feedback of the next attempt (Q-003):
 // each finding names its criterion, severity, responsible step
@@ -567,6 +587,7 @@ func JudgeFeedback(findings []pipeline.JudgeFinding, in JudgeInput) string {
 	for _, finding := range findings {
 		b.WriteString("- " + findingLine(finding) + "\n")
 	}
+	writeDecisionReasons(&b, in.DecisionReasons)
 	if in.SelectionSummary != "" {
 		fmt.Fprintf(&b, "SELECTION SUMMARY: %s\n", capText(in.SelectionSummary, 1000))
 	}
@@ -676,6 +697,7 @@ func judgeState(in JudgeInput) string {
 				conflict.Opponent, conflict.Winner, conflict.Reason)
 		}
 	}
+	writeDecisionReasons(&b, in.DecisionReasons)
 	if in.SelectionSummary != "" {
 		fmt.Fprintf(&b, "SELECTION SUMMARY: %s\n", capText(in.SelectionSummary, 1000))
 	}

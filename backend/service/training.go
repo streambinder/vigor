@@ -49,6 +49,7 @@ var (
 	ErrTrainingAlreadyCompleted = errors.New("training already completed")
 	ErrFetchResource            = errors.New("could not fetch linked resource")
 	ErrCalibrationAutoOnly      = errors.New("non-Auto training generation is blocked during calibration")
+	ErrInvalidMuscleFeedback    = model.ErrInvalidMuscleFeedback
 	ErrInvalidExerciseType      = errors.New("unknown training type")
 	ErrInvalidExerciseFlag      = errors.New("unknown training flag")
 )
@@ -262,7 +263,16 @@ func validateExerciseFlags(flags []string) error {
 	return nil
 }
 
-func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equipment []string, gymID, prompt string, partners []string, skipWarmupCooldown bool, methodology string, goals []string, muscles []string, exerciseType string, flags []string, disableGymPrompt bool, request []byte, loc *time.Location, onProgress llm.DAGProgressFunc) (*model.Training, error) {
+func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equipment []string, gymID, prompt string, partners []string, skipWarmupCooldown bool, methodology string, goals []string, muscles []string, stillSoreMuscles []string, exerciseType string, flags []string, disableGymPrompt bool, request []byte, loc *time.Location, onProgress llm.DAGProgressFunc) (*model.Training, error) {
+	// the still-sore declaration (cycle 025) validates before any
+	// expensive work: an unknown muscle group is a client error.
+	// It is feedback, not a tuning parameter, so calibration
+	// generation accepts it like any other generation.
+	stillSore, err := model.NormalizeMuscleList(stillSoreMuscles)
+	if err != nil {
+		return nil, err
+	}
+
 	// a non-empty prompt runs through the analyzer, which fills only the
 	// tuning parameters the user left unset; explicit choices stay
 	// authoritative
@@ -783,6 +793,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		Methodology:          methodologyData,
 		Methodologies:        methodologies,
 		Muscles:              muscles,
+		StillSoreMuscles:     stillSore,
 		Type:                 exerciseType,
 		Flags:                flags,
 		UserPrompt:           prompt,
@@ -991,7 +1002,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		// gate first, then the cross-family judge, blocking from
 		// the first deploy (Q-008 as amended). Gate and judge
 		// steps ride the attempt trajectory (R8).
-		elements, conflicts, patterns, accommodations, summary := llm.JudgeContextFromSteps(steps)
+		elements, conflicts, patterns, accommodations, summary, decisionReasons := llm.JudgeContextFromSteps(steps)
 		judgeInput := llm.JudgeInput{
 			Request:                 judgeRequest,
 			GymPrompt:               gymPrompt,
@@ -1002,6 +1013,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			EquipmentIDs:            equipmentIDs,
 			Elements:                elements,
 			Conflicts:               conflicts,
+			DecisionReasons:         decisionReasons,
 			ContraindicatedPatterns: patterns,
 			Accommodations:          accommodations,
 			ExplicitProgram:         explicitProgram,
@@ -1283,7 +1295,7 @@ func DeleteTraining(userID uuid.UUID, trainingID string) (isOwner bool, err erro
 }
 
 // CompleteTraining marks a training as completed and records the calling user's feedback.
-func CompleteTraining(userID uuid.UUID, trainingID string, quality *bool, qualityReason, message string, activityFeedback map[string]string, activityActuals map[string]model.ActivityActual, activityReports []string, completedIn *int) (*model.Training, error) {
+func CompleteTraining(userID uuid.UUID, trainingID string, quality *bool, qualityReason, message string, activityFeedback map[string]string, activityActuals map[string]model.ActivityActual, activityReports []string, completedIn *int, muscleChallenge map[string]int, jointPainMuscles []string) (*model.Training, error) {
 	var training model.Training
 	if err := database.DB.
 		Preload("Gym").
@@ -1297,6 +1309,12 @@ func CompleteTraining(userID uuid.UUID, trainingID string, quality *bool, qualit
 	if err := validateActivityActuals(&training, activityActuals); err != nil {
 		return nil, err
 	}
+	if _, err := model.NormalizeMuscleChallenge(muscleChallenge); err != nil {
+		return nil, err
+	}
+	if _, err := model.NormalizeMuscleList(jointPainMuscles); err != nil {
+		return nil, err
+	}
 
 	now := time.Now().UTC()
 	training.CompletedAt = &now
@@ -1308,7 +1326,7 @@ func CompleteTraining(userID uuid.UUID, trainingID string, quality *bool, qualit
 
 	// upsert per-user feedback
 	activityFeedbackJSON, _ := json.Marshal(activityFeedback)
-	if err := upsertTrainingFeedback(userID, training.ID, quality, qualityReason, message, activityFeedbackJSON, marshalActivityActuals(activityActuals)); err != nil {
+	if err := upsertTrainingFeedback(userID, training.ID, quality, qualityReason, message, activityFeedbackJSON, marshalActivityActuals(activityActuals), muscleChallenge, jointPainMuscles); err != nil {
 		return nil, err
 	}
 
@@ -1335,7 +1353,7 @@ func CompleteTraining(userID uuid.UUID, trainingID string, quality *bool, qualit
 }
 
 // UpdateTrainingFeedback updates feedback on an already-completed training for the calling user.
-func UpdateTrainingFeedback(userID uuid.UUID, trainingID string, quality *bool, qualityReason, message string, activityFeedback map[string]string, activityActuals map[string]model.ActivityActual, completedIn *int) (*model.Training, error) {
+func UpdateTrainingFeedback(userID uuid.UUID, trainingID string, quality *bool, qualityReason, message string, activityFeedback map[string]string, activityActuals map[string]model.ActivityActual, completedIn *int, muscleChallenge map[string]int, jointPainMuscles []string) (*model.Training, error) {
 	var training model.Training
 	if err := database.DB.
 		Preload("Gym").
@@ -1353,6 +1371,12 @@ func UpdateTrainingFeedback(userID uuid.UUID, trainingID string, quality *bool, 
 	if err := validateActivityActuals(&training, activityActuals); err != nil {
 		return nil, err
 	}
+	if _, err := model.NormalizeMuscleChallenge(muscleChallenge); err != nil {
+		return nil, err
+	}
+	if _, err := model.NormalizeMuscleList(jointPainMuscles); err != nil {
+		return nil, err
+	}
 
 	if completedIn != nil {
 		training.CompletedIn = completedIn
@@ -1361,7 +1385,7 @@ func UpdateTrainingFeedback(userID uuid.UUID, trainingID string, quality *bool, 
 
 	// upsert per-user feedback
 	activityFeedbackJSON, _ := json.Marshal(activityFeedback)
-	if err := upsertTrainingFeedback(userID, training.ID, quality, qualityReason, message, activityFeedbackJSON, marshalActivityActuals(activityActuals)); err != nil {
+	if err := upsertTrainingFeedback(userID, training.ID, quality, qualityReason, message, activityFeedbackJSON, marshalActivityActuals(activityActuals), muscleChallenge, jointPainMuscles); err != nil {
 		return nil, err
 	}
 
@@ -1435,7 +1459,19 @@ func marshalActivityActuals(actuals map[string]model.ActivityActual) []byte {
 }
 
 // upsertTrainingFeedback creates or updates a per-user feedback row.
-func upsertTrainingFeedback(userID, trainingID uuid.UUID, quality *bool, qualityReason, message string, activityFeedbackJSON, activityActualsJSON []byte) error {
+// The conditional columns follow the activity-actuals rule: a nil
+// payload leaves the stored value untouched on conflict, a non-nil
+// one (empty included) replaces it. Challenge stores deviations
+// only; joint pain stores the deduplicated canonical list.
+func upsertTrainingFeedback(userID, trainingID uuid.UUID, quality *bool, qualityReason, message string, activityFeedbackJSON, activityActualsJSON []byte, muscleChallenge map[string]int, jointPainMuscles []string) error {
+	challenge, err := model.NormalizeMuscleChallenge(muscleChallenge)
+	if err != nil {
+		return err
+	}
+	jointPain, err := model.NormalizeMuscleList(jointPainMuscles)
+	if err != nil {
+		return err
+	}
 	fb := model.TrainingFeedback{
 		TrainingID:       trainingID,
 		UserID:           userID,
@@ -1445,9 +1481,21 @@ func upsertTrainingFeedback(userID, trainingID uuid.UUID, quality *bool, quality
 		ActivityFeedback: activityFeedbackJSON,
 		ActivityActuals:  activityActualsJSON,
 	}
+	if challenge != nil {
+		fb.MuscleChallenge = datatypes.NewJSONType(challenge)
+	}
+	if jointPain != nil {
+		fb.JointPainMuscles = datatypes.NewJSONType(jointPain)
+	}
 	columns := []string{"quality", "quality_reason", "message", "activity_feedback", "updated_at"}
 	if activityActualsJSON != nil {
 		columns = append(columns, "activity_actuals")
+	}
+	if challenge != nil {
+		columns = append(columns, "muscle_challenge")
+	}
+	if jointPain != nil {
+		columns = append(columns, "joint_pain_muscles")
 	}
 	return database.DB.Clauses(clause.OnConflict{
 		Columns:   []clause.Column{{Name: "training_id"}, {Name: "user_id"}},

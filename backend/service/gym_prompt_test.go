@@ -63,7 +63,7 @@ func TestGenerateTrainingGymPromptComposition(t *testing.T) {
 		t.Fatal(err)
 	}
 	training, err := GenerateTraining(context.Background(), userID, 30, nil, gymID.String(), "",
-		nil, false, "strength", nil, []string{"quads"}, "", nil, false, nil, time.UTC, nil)
+		nil, false, "strength", nil, []string{"quads"}, nil, "", nil, false, nil, time.UTC, nil)
 	if err != nil {
 		t.Fatalf("GenerateTraining gym prompt: %v", err)
 	}
@@ -74,7 +74,7 @@ func TestGenerateTrainingGymPromptComposition(t *testing.T) {
 	// and joins the work pool when servable
 	named, err := GenerateTraining(context.Background(), userID, 30, nil, gymID.String(),
 		"include squat and deadlift today",
-		nil, false, "strength", nil, []string{"quads"}, "", nil, false, nil, time.UTC, nil)
+		nil, false, "strength", nil, []string{"quads"}, nil, "", nil, false, nil, time.UTC, nil)
 	if err != nil {
 		t.Fatalf("GenerateTraining named exercise: %v", err)
 	}
@@ -82,7 +82,7 @@ func TestGenerateTrainingGymPromptComposition(t *testing.T) {
 		t.Fatal("named-exercise generation returned no training")
 	}
 	optedOut, err := GenerateTraining(context.Background(), userID, 30, nil, gymID.String(), "",
-		nil, false, "strength", nil, []string{"quads"}, "", nil, true, nil, time.UTC, nil)
+		nil, false, "strength", nil, []string{"quads"}, nil, "", nil, true, nil, time.UTC, nil)
 	if err != nil {
 		t.Fatalf("GenerateTraining opt-out: %v", err)
 	}
@@ -106,11 +106,11 @@ func TestGymPromptDerivationAndGuards(t *testing.T) {
 	}
 
 	if _, err := GenerateTraining(context.Background(), userID, 30, nil, "not-a-uuid", "",
-		nil, false, "", nil, nil, "", nil, false, nil, time.UTC, nil); err == nil {
+		nil, false, "", nil, nil, nil, "", nil, false, nil, time.UTC, nil); err == nil {
 		t.Fatal("invalid gym ID must fail")
 	}
 	if _, err := GenerateTraining(context.Background(), userID, 30, nil, uuid.NewString(), "",
-		nil, false, "", nil, nil, "", nil, false, nil, time.UTC, nil); err == nil {
+		nil, false, "", nil, nil, nil, "", nil, false, nil, time.UTC, nil); err == nil {
 		t.Fatal("unknown gym must fail")
 	}
 }

@@ -761,5 +761,11 @@
   "childTraining": "Allenamento figlio",
   "gymPrompt": "Prompt Palestra",
   "gymPromptHint": "Indicazioni fisse per questa palestra, es. inizia con 5 minuti sul tapis roulant",
-  "useGymPrompt": "Usa prompt palestra"
+  "useGymPrompt": "Usa prompt palestra",
+  "muscleChallengeTitle": "Quanto ha lavorato ogni muscolo?",
+  "muscleChallengeBarely": "Poco",
+  "muscleChallengeRight": "Giusto",
+  "muscleChallengeLimit": "Al limite",
+  "jointPainTitle": "Qualcosa ti ha fatto male?",
+  "stillSoreTitle": "Ancora indolenziti dall'ultima sessione?"
 }

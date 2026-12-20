@@ -292,7 +292,7 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 		targetingResult, targetingStep, err = runMuscleTargetingNode(
 			ctx, req.Muscles, nil, muscleCoverage(req.Exercises),
 			constraintResult, healthResult, historyResult, req.UserPrompt, false,
-			req.Knowledge, tracker,
+			req.Knowledge, tracker, nil,
 		)
 	} else {
 		targetingResult, targetingStep = resume.Targeting, nodes[pipeline.StepTargetMuscles]

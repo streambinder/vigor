@@ -140,6 +140,9 @@ func fullTrailInput() whyTrailInput {
 		pickStep:       pickStep,
 		strategy:       pipeline.Strategy{Methodology: "circuit"},
 		targetingStep:  targetingStep,
+		// the full generation scaled its load for recovery, so
+		// the recovery line is anchored to an applied effect
+		readinessApplied: true,
 	}
 }
 
