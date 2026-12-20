@@ -15,6 +15,8 @@ import '../providers/auth_provider.dart';
 import '../services/service_locator.dart';
 import '../theme/liquid_glass_theme.dart';
 import '../utils/exercise_modal.dart';
+import '../utils/knowledge_labels.dart';
+import '../utils/muscle_feedback.dart';
 import '../utils/platform_helper.dart';
 import '../widgets/adaptive/adaptive.dart';
 import '../widgets/exercise_thumbnail.dart';
@@ -81,12 +83,24 @@ class FeedbackResult {
   final List<String> activityReports; // activity IDs flagged by user
   final int? completedIn; // actual duration in seconds
 
+  /// per-muscle challenge deviations from neutral (0 or 2), keyed
+  /// by muscle group; null when nothing deviates and no stored
+  /// value exists to clear, empty map for an explicit clear
+  final Map<String, int>? muscleChallenge;
+
+  /// muscle groups flagged for joint pain; null when none is
+  /// selected and no stored value exists to clear, empty list for
+  /// an explicit clear
+  final List<String>? jointPainMuscles;
+
   FeedbackResult({
     required this.feedback,
     required this.activityFeedback,
     required this.activityActuals,
     required this.activityReports,
     this.completedIn,
+    this.muscleChallenge,
+    this.jointPainMuscles,
   });
 }
 
@@ -167,6 +181,7 @@ class FeedbackModal {
       builder: (context) => _FeedbackDialogContent(
         activities: activities,
         actualsActivities: _getAllWorkActivities(training),
+        trainedMuscles: trainedPrimaryMuscles(training),
         showReports: true,
         messagePrefix: messagePrefix,
         elapsedSeconds: elapsedSeconds,
@@ -192,6 +207,7 @@ class FeedbackModal {
       builder: (context) => _FeedbackDialogContent(
         activities: activities,
         actualsActivities: _getAllWorkActivities(training),
+        trainedMuscles: trainedPrimaryMuscles(training),
         showReports: false,
         initialFeedback: existingFeedback,
         elapsedSeconds: training.completedIn,
@@ -216,6 +232,10 @@ class FeedbackModal {
 class _FeedbackDialogContent extends StatefulWidget {
   final List<({String id, String exerciseId, String name, Exercise? exercise})> activities;
   final List<Activity> actualsActivities;
+
+  /// primary muscles trained in this session: the challenge
+  /// section asks about these and no others (Q-003)
+  final List<String> trainedMuscles;
   final bool showReports;
   final TrainingFeedback? initialFeedback;
   final String? messagePrefix;
@@ -224,6 +244,7 @@ class _FeedbackDialogContent extends StatefulWidget {
   const _FeedbackDialogContent({
     required this.activities,
     required this.actualsActivities,
+    required this.trainedMuscles,
     required this.showReports,
     this.initialFeedback,
     this.messagePrefix,
@@ -245,6 +266,12 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
   late final Map<String, TextEditingController> _actualDurationControllers;
   late final Map<String, TextEditingController> _actualWeightControllers;
   late final Set<String> _skippedActivities;
+
+  // per-muscle challenge, neutral by default: only a deviation
+  // from 1 costs a gesture and reaches the payload
+  late final Map<String, int> _muscleChallenge;
+  late final Set<String> _jointPainMuscles;
+  bool _jointPainExpanded = false;
 
   bool? _trainingQuality; // null = unselected, true = good, false = bad
 
@@ -272,6 +299,13 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
             : ExerciseFeedback.ok,
     };
     _flaggedActivities = {};
+    final storedChallenge = widget.initialFeedback?.muscleChallenge ?? const {};
+    _muscleChallenge = {
+      for (final muscle in widget.trainedMuscles)
+        muscle: storedChallenge[muscle] ?? challengeNeutral,
+    };
+    _jointPainMuscles = {...?widget.initialFeedback?.jointPainMuscles};
+    _jointPainExpanded = _jointPainMuscles.isNotEmpty;
     final existingActuals = widget.initialFeedback?.actualsByActivityId ?? const {};
     _actualNameControllers = {};
     _actualRepsControllers = {};
@@ -357,6 +391,18 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
       if (actual != null) activityActuals[a.id] = actual;
     }
 
+    // deviation-only challenge and conditional joint pain: the
+    // normal completion sends neither field. On update, a stored
+    // value the user cleared rides as an explicit empty payload.
+    final muscleChallenge = muscleChallengePayload(
+      _muscleChallenge,
+      hadStored: (widget.initialFeedback?.muscleChallenge?.isNotEmpty ?? false),
+    );
+    final jointPainMuscles = jointPainPayload(
+      _jointPainMuscles,
+      hadStored: (widget.initialFeedback?.jointPainMuscles?.isNotEmpty ?? false),
+    );
+
     Navigator.of(context).pop(FeedbackResult(
       feedback: TrainingFeedback(
         id: '',
@@ -367,12 +413,16 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
         message: message,
         activityFeedback: activityFeedback,
         activityActuals: activityActuals.map((key, value) => MapEntry(key, value.toApiJson())),
+        muscleChallenge: muscleChallenge,
+        jointPainMuscles: jointPainMuscles,
         createdAt: DateTime.now(),
       ),
       activityFeedback: activityFeedback,
       activityActuals: activityActuals,
       activityReports: activityReports,
       completedIn: _durationMinutes > 0 ? (_durationMinutes * 60).round() : null,
+      muscleChallenge: muscleChallenge,
+      jointPainMuscles: jointPainMuscles,
     ));
   }
 
@@ -468,6 +518,147 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
             ),
         ],
       ),
+    );
+  }
+
+  /// challenge per trained primary muscle: a 0/1/2 segmented
+  /// control per muscle, neutral preselected, so the section adds
+  /// no required gesture to the modal minimum
+  Widget _buildMuscleChallengeSection(bool useLiquidGlass) {
+    final l10n = AppLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Text(
+            l10n.muscleChallengeTitle,
+            style: useLiquidGlass
+                ? LiquidGlassTheme.headlineStyle.copyWith(fontSize: 16)
+                : Theme.of(context).textTheme.titleMedium,
+          ),
+        ),
+        ...widget.trainedMuscles.map(
+          (muscle) => Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    KnowledgeLabels.muscleLabel(muscle, l10n),
+                    style: useLiquidGlass
+                        ? LiquidGlassTheme.bodyStyle
+                        : Theme.of(context).textTheme.bodyMedium,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                SegmentedButton<int>(
+                  key: ValueKey('muscle-challenge-$muscle'),
+                  showSelectedIcon: false,
+                  style: SegmentedButton.styleFrom(
+                    visualDensity: VisualDensity.compact,
+                    textStyle: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  segments: [
+                    ButtonSegment(
+                      value: 0,
+                      label: Text(l10n.muscleChallengeBarely),
+                    ),
+                    ButtonSegment(
+                      value: 1,
+                      label: Text(l10n.muscleChallengeRight),
+                    ),
+                    ButtonSegment(
+                      value: 2,
+                      label: Text(l10n.muscleChallengeLimit),
+                    ),
+                  ],
+                  selected: {_muscleChallenge[muscle] ?? challengeNeutral},
+                  onSelectionChanged: (selection) => setState(
+                    () => _muscleChallenge[muscle] = selection.first,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// joint pain as a conditional tap: collapsed by default, so
+  /// the normal session spends zero gestures on it. Expanding
+  /// offers every muscle group, not only the trained primaries:
+  /// pain can sit in a secondary muscle.
+  Widget _buildJointPainSection(bool useLiquidGlass) {
+    final l10n = AppLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        InkWell(
+          key: const ValueKey('joint-pain-toggle'),
+          onTap: () => setState(() => _jointPainExpanded = !_jointPainExpanded),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l10n.jointPainTitle,
+                    style: useLiquidGlass
+                        ? LiquidGlassTheme.bodyStyle
+                        : Theme.of(context).textTheme.bodyMedium,
+                  ),
+                ),
+                if (_jointPainMuscles.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: Text(
+                      '${_jointPainMuscles.length}',
+                      style:
+                          (useLiquidGlass
+                                  ? LiquidGlassTheme.bodyStyle
+                                  : Theme.of(context).textTheme.bodySmall)
+                              ?.copyWith(
+                                color: VigorColors.crimson,
+                                fontWeight: FontWeight.w600,
+                              ),
+                    ),
+                  ),
+                Icon(
+                  _jointPainExpanded
+                      ? Icons.keyboard_arrow_up
+                      : Icons.keyboard_arrow_down,
+                  size: 20,
+                  color: VigorColors.stone,
+                ),
+              ],
+            ),
+          ),
+        ),
+        if (_jointPainExpanded)
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: muscleGroups.map((muscle) {
+              final isSelected = _jointPainMuscles.contains(muscle);
+              return FilterChip(
+                key: ValueKey('joint-pain-$muscle'),
+                label: Text(KnowledgeLabels.muscleLabel(muscle, l10n)),
+                selected: isSelected,
+                selectedColor: VigorColors.crimson.withValues(alpha: 0.15),
+                checkmarkColor: VigorColors.crimson,
+                onSelected: (selected) => setState(() {
+                  if (selected) {
+                    _jointPainMuscles.add(muscle);
+                  } else {
+                    _jointPainMuscles.remove(muscle);
+                  }
+                }),
+              );
+            }).toList(),
+          ),
+      ],
     );
   }
 
@@ -669,6 +860,12 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
                               });
                             },
                           )),
+                      if (widget.trainedMuscles.isNotEmpty) ...[
+                        const SizedBox(height: 16),
+                        _buildMuscleChallengeSection(useLiquidGlass),
+                      ],
+                      const SizedBox(height: 8),
+                      _buildJointPainSection(useLiquidGlass),
                       if (widget.actualsActivities.isNotEmpty) ...[
                         const SizedBox(height: 16),
                         Padding(

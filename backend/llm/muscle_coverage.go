@@ -44,6 +44,10 @@ const jevPrimaryThreshold = 1.5
 // no candidate passes the filters, or no exercise can be swapped, the
 // muscle stays unserved.
 //
+// protectedIDs are never swapped out: a filled extra emphasis
+// slot's primary exercises (cycle 025) survive the repair, or
+// the repair would undo the reallocation it just made.
+//
 // It returns the updated selection plus the injected muscle -> exercise
 // ID map. The map is for the selection node only: unlike calibration
 // coverage it must not reach the copy node as calibration work, and it
@@ -58,6 +62,7 @@ func ensureJevPrimaryCoverage(
 	contraindicatedPatterns []string,
 	avoidExercises []string,
 	maxWorkExercises int,
+	protectedIDs map[string]bool,
 ) (pipeline.ExerciseSelection, map[string]string) {
 	injected := make(map[string]string)
 	if explicitProgram || len(scores) == 0 || len(candidates) == 0 {
@@ -162,7 +167,7 @@ func ensureJevPrimaryCoverage(
 			recompute()
 			continue
 		}
-		idx := swappableWorkIndex(selection, byID, primarySet, replacement)
+		idx := swappableWorkIndex(selection, byID, primarySet, replacement, protectedIDs)
 		if idx < 0 {
 			log.Debug().Str("muscle", muscle).Msg("jev primary cannot be served within the density band")
 			continue
@@ -191,9 +196,10 @@ func swappableWorkIndex(
 	byID map[string]model.Exercise,
 	jevPrimaries map[string]bool,
 	replacement model.Exercise,
+	protectedIDs map[string]bool,
 ) int {
 	for i, s := range selection.Exercises {
-		if s.Phase != "work" {
+		if s.Phase != "work" || protectedIDs[s.ExerciseID] {
 			continue
 		}
 		ex, ok := byID[s.ExerciseID]

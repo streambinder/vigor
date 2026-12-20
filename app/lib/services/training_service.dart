@@ -120,6 +120,7 @@ class TrainingService {
     String? methodology,
     List<String>? goals,
     List<String>? muscles,
+    List<String>? stillSoreMuscles,
     String? type,
     void Function(int attempt)? onRetry,
     void Function(String step)? onStep,
@@ -141,6 +142,12 @@ class TrainingService {
     if (methodology != null && methodology.isNotEmpty) body['methodology'] = methodology;
     if (goals != null && goals.isNotEmpty) body['goals'] = goals;
     if (muscles != null && muscles.isNotEmpty) body['muscles'] = muscles;
+    // still-sore declaration (cycle 025): feedback, not a tuning
+    // parameter, so it rides even during calibration; absent when
+    // the user selected nothing
+    if (stillSoreMuscles != null && stillSoreMuscles.isNotEmpty) {
+      body['stillSoreMuscles'] = stillSoreMuscles;
+    }
     if (type != null && type.isNotEmpty) body['type'] = type;
     AppLogger.debug('[TrainingService] Generating training: ${body.keys.join(', ')}');
 
@@ -393,6 +400,22 @@ class TrainingService {
     }
   }
 
+  /// Per-muscle feedback fields (cycle 025) ride the feedback
+  /// object: a null field stays out of the body (the backend
+  /// leaves the stored value untouched), a non-null one — empty
+  /// included — replaces it, so an explicit clear survives.
+  static void _addMuscleFeedback(
+    Map<String, dynamic> body,
+    TrainingFeedback feedback,
+  ) {
+    if (feedback.muscleChallenge != null) {
+      body['muscleChallenge'] = feedback.muscleChallenge;
+    }
+    if (feedback.jointPainMuscles != null) {
+      body['jointPainMuscles'] = feedback.jointPainMuscles;
+    }
+  }
+
   Future<ApiResponse<Training>> completeTraining(
     String trainingId, {
     TrainingFeedback? feedback,
@@ -408,6 +431,7 @@ class TrainingService {
       body['quality'] = feedback.quality;
       body['qualityReason'] = feedback.qualityReason;
       body['message'] = feedback.message;
+      _addMuscleFeedback(body, feedback);
     }
     if (activityFeedback != null && activityFeedback.isNotEmpty) {
       body['activityFeedback'] = activityFeedback;
@@ -457,6 +481,7 @@ class TrainingService {
       body['quality'] = feedback.quality;
       body['qualityReason'] = feedback.qualityReason;
       body['message'] = feedback.message;
+      _addMuscleFeedback(body, feedback);
     }
     if (activityFeedback != null) {
       body['activityFeedback'] = activityFeedback;

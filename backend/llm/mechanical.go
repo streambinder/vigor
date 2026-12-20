@@ -224,6 +224,20 @@ func softThresholdGroups(durationMinutes int, targeted bool) int {
 	}
 }
 
+// reservationSoftFloor is the any-position coverage floor an
+// extra emphasis swap may not drop below: the soft threshold,
+// discounted by the still-sore rested groups, which count as
+// rested toward it instead of penalizing it (cycle 025, R3).
+func reservationSoftFloor(durationMinutes int, targeted bool, restMuscles map[string]bool) int {
+	floor := softThresholdGroups(durationMinutes, targeted)
+	for range restMuscles {
+		if floor > 0 {
+			floor--
+		}
+	}
+	return floor
+}
+
 // --- R4: targeting fallback ---------------------------------------------
 
 // targetingFallback fixes the primaries when Jev returned none
@@ -280,6 +294,13 @@ type reservationInput struct {
 	targeted        bool
 	slotCount       int
 	weeklySeries    map[string]float64 // fractional series, last 7 days
+	// restMuscles are the still-sore muscles resting by rule
+	// (cycle 025): never booked, exempt from coverage, and
+	// counted as rested by the soft threshold. emphasis carries
+	// the challenge-0 muscles and their strength (1 single, 2
+	// twice running).
+	restMuscles map[string]bool
+	emphasis    map[string]int
 }
 
 // weeklyMAVCap is the weekly fractional-series cap per group
@@ -289,13 +310,33 @@ type reservationInput struct {
 const weeklyMAVCap = 20.0
 
 // planReservation books the slots in fill order (Q-002): Jev
-// primaries first, then user muscles, calibration gaps, coverage to
-// the soft threshold, and pattern slots last (at least 3 true
-// patterns at 20 minutes or less). Resting muscles are never
-// booked. The plan is the booking; applyReservation fills it.
+// primaries first, then user muscles, challenge emphasis (cycle
+// 025: twice-running zeroes in the primary tier, a single zero
+// with raised priority), calibration gaps, coverage to the soft
+// threshold, and pattern slots last (at least 3 true patterns at
+// 20 minutes or less). Resting muscles are never booked; a
+// still-sore rested muscle counts as rested toward the soft
+// threshold instead of penalizing it. Emphasis honors the weekly
+// MAV cap and counts toward the threshold like any booked group,
+// so it reallocates inside the budget and never breaks either
+// bound. An emphasized muscle another tier already booked (a Jev
+// primary above all) books an extra slot on top of the first: the
+// emphasis must reallocate measurably even when the muscle is
+// already primary, and a deduplicated booking was a measured
+// no-op (cycle 025 validation). The extra slot adds no group to
+// the threshold count; applyReservation fills it with a second
+// distinct primary exercise, displacing lower-priority coverage
+// at a full budget. The plan is the booking; applyReservation
+// fills it.
 func planReservation(in reservationInput) []pipeline.ReservationRecord {
-	avoid := make(map[string]bool, len(in.targeting.AvoidMuscles))
+	avoid := make(map[string]bool, len(in.targeting.AvoidMuscles)+len(in.restMuscles))
 	for _, muscle := range in.targeting.AvoidMuscles {
+		avoid[muscle] = true
+	}
+	// a still-sore rested muscle is unbookable by rule, even if a
+	// caller hands the reservation a targeting result that does
+	// not list it as avoid yet
+	for muscle := range in.restMuscles {
 		avoid[muscle] = true
 	}
 	booked := make(map[string]bool)
@@ -319,6 +360,32 @@ func planReservation(in reservationInput) []pipeline.ReservationRecord {
 	for _, muscle := range in.userMuscles {
 		book(muscle, "user-muscle")
 	}
+	// challenge emphasis (cycle 025, Q-007): a muscle barely
+	// challenged twice running is guaranteed a primary-tier slot;
+	// a single fresh zero books ahead of calibration and coverage.
+	// A muscle an earlier tier already booked books an extra slot
+	// instead of deduplicating into silence. The MAV cap gates
+	// both forms: emphasis never books a group already at its
+	// weekly cap, and a rested or avoided muscle books nothing.
+	for _, strength := range []int{2, 1} {
+		reason := "challenge-emphasis"
+		if strength == 2 {
+			reason = "challenge-primary"
+		}
+		for _, muscle := range sevenGroups {
+			if in.emphasis[muscle] != strength || avoid[muscle] ||
+				in.weeklySeries[muscle] >= weeklyMAVCap {
+				continue
+			}
+			if booked[muscle] {
+				plan = append(plan, pipeline.ReservationRecord{
+					Muscle: muscle, Reason: reason, Extra: true,
+				})
+				continue
+			}
+			book(muscle, reason)
+		}
+	}
 	// calibration gaps, least calibrated first.
 	gaps := make([]string, 0, len(in.calibrationGaps))
 	for muscle := range in.calibrationGaps {
@@ -339,7 +406,17 @@ func planReservation(in reservationInput) []pipeline.ReservationRecord {
 	// and books a primary slot per group until the threshold count
 	// of booked groups is reached — compounds cover more in
 	// practice, never less.
-	if threshold := softThresholdGroups(in.durationMinutes, in.targeted); threshold > 0 {
+	threshold := softThresholdGroups(in.durationMinutes, in.targeted)
+	// a still-sore rested group counts as rested toward the
+	// threshold (cycle 025, R3): the booking target drops by the
+	// rested count instead of forcing coverage onto other groups
+	// to compensate for a deliberate rest.
+	for muscle := range in.restMuscles {
+		if threshold > 0 && !booked[muscle] {
+			threshold--
+		}
+	}
+	if threshold > 0 {
 		var rest []string
 		for _, muscle := range sevenGroups {
 			if !booked[muscle] && !avoid[muscle] && in.weeklySeries[muscle] < weeklyMAVCap {
@@ -370,8 +447,9 @@ func planReservation(in reservationInput) []pipeline.ReservationRecord {
 	return plan
 }
 
-// sevenGroups is the canonical muscle vocabulary.
-var sevenGroups = []string{"chest", "back", "shoulders", "arms", "core", "glutes", "legs"}
+// sevenGroups is the canonical muscle vocabulary, owned by the
+// model so validation and generation read the same list.
+var sevenGroups = model.MuscleGroups
 
 // candidateFilter is the shared guard every deterministic pick
 // passes: not selected, not recent, not on the avoid-list, not
@@ -381,6 +459,10 @@ type candidateFilter struct {
 	recent   map[string]bool
 	avoid    map[string]bool
 	patterns []string
+	// restMuscles are the still-sore rested groups (cycle 025): a
+	// deterministic pick never trains one as primary, even as the
+	// second primary of a compound booked for another group.
+	restMuscles map[string]bool
 }
 
 func newCandidateFilter(selection pipeline.ExerciseSelection, recent, avoid, patterns []string) candidateFilter {
@@ -404,7 +486,8 @@ func newCandidateFilter(selection pipeline.ExerciseSelection, recent, avoid, pat
 
 func (f candidateFilter) ok(ex model.Exercise) bool {
 	return !f.selected[ex.ID] && !f.recent[ex.ID] && !f.avoid[ex.ID] &&
-		!matchesContraindicatedPattern(ex, f.patterns)
+		!matchesContraindicatedPattern(ex, f.patterns) &&
+		!trainsRestedPrimary(ex, f.restMuscles)
 }
 
 // pickPrimary returns the first pool candidate training muscle as
@@ -466,6 +549,18 @@ func selectionCoverage(selection pipeline.ExerciseSelection, byID map[string]mod
 // unfilled — reported in the record, never silent. Pattern slots
 // fill the same way against uncovered true patterns.
 //
+// An extra challenge-emphasis slot (cycle 025) is stricter: the
+// coverage the muscle's first slot already had never fills it.
+// Only a second distinct primary exercise fills it, appended
+// while the budget has room or swapped in for the lowest-priority
+// coverage at the cap, never below the soft coverage floor
+// softThreshold (any-position groups, rested groups already
+// discounted by the caller). A single fresh zero displaces
+// duplicate, unbooked, calibration or coverage work; two zeroes
+// running may also displace a Jev primary's sole exercise, the
+// stronger guarantee. A user muscle's sole exercise and the
+// emphasized muscle's own primary work are never displaced.
+//
 // It returns the updated selection, the filled records, and the
 // injected muscle -> exercise map for load-time enforcement.
 func applyReservation(
@@ -474,6 +569,8 @@ func applyReservation(
 	candidates []model.Exercise,
 	recent, avoid, patterns []string,
 	slotCount int,
+	softThreshold int,
+	restMuscles map[string]bool,
 ) (pipeline.ExerciseSelection, []pipeline.ReservationRecord, map[string]string) {
 	injected := make(map[string]string)
 	if len(plan) == 0 || len(candidates) == 0 {
@@ -483,27 +580,57 @@ func applyReservation(
 	for _, ex := range candidates {
 		byID[ex.ID] = ex
 	}
-	// bookedMuscles marks priority slots (Jev primaries and user
-	// muscles): their primary coverage outranks coverage booked
-	// for the soft threshold when the slot budget binds.
+	// bookedMuscles marks priority slots (Jev primaries, user
+	// muscles and challenge emphasis): their primary coverage
+	// outranks coverage booked for the soft threshold when the
+	// slot budget binds.
 	bookedMuscles := make(map[string]bool)
 	for _, slot := range plan {
 		if slot.Muscle != "" {
-			priority := slot.Reason == "jev-primary" || slot.Reason == "user"
+			priority := slot.Reason == "jev-primary" || slot.Reason == "user-muscle" ||
+				slot.Reason == "challenge-primary" || slot.Reason == "challenge-emphasis"
 			bookedMuscles[slot.Muscle] = bookedMuscles[slot.Muscle] || priority
 		}
 	}
 
 	records := make([]pipeline.ReservationRecord, len(plan))
 	copy(records, plan)
+	// extra emphasis slots fill last, whatever their booking
+	// position: emphasis is the last tier inside the remaining
+	// budget (R5), and a coverage or pattern slot filling after
+	// it could swap the extra exercise back out and undo the
+	// reallocation it just made.
+	order := make([]int, 0, len(records))
 	for i := range records {
+		if !records[i].Extra {
+			order = append(order, i)
+		}
+	}
+	for i := range records {
+		if records[i].Extra {
+			order = append(order, i)
+		}
+	}
+	for _, i := range order {
 		slot := &records[i]
 		primary, anyPos, coveredPatterns, workCount := selectionCoverage(selection, byID)
 		filter := newCandidateFilter(selection, recent, avoid, patterns)
+		filter.restMuscles = restMuscles
 
 		var candidate model.Exercise
 		var ok bool
 		switch {
+		case slot.Extra && primaryExerciseCount(selection, byID, slot.Muscle) >= 2:
+			slot.Filled = true
+			slot.Note = "extra slot covered by the selection"
+			continue
+		case slot.Extra:
+			candidate, ok = pickEmphasisCandidate(candidates, slot.Muscle, filter)
+			if !ok {
+				slot.Note = "no safe primary candidate in the pool"
+				log.Debug().Str("muscle", slot.Muscle).Msg("extra emphasis slot has no safe candidate")
+				continue
+			}
 		case slot.Muscle != "" && primary[slot.Muscle]:
 			slot.Filled = true
 			slot.Note = "covered by the selection"
@@ -534,11 +661,16 @@ func applyReservation(
 				ExerciseID: candidate.ID, Rationale: rationale, Phase: "work",
 			})
 		} else {
-			// a Jev primary (or a user muscle) outranks any-position
-			// coverage of an unbooked group: the swap may lose the
-			// latter, never a booked muscle's primary coverage.
-			relax := slot.Reason == "jev-primary" || slot.Reason == "user"
-			idx := reservationSwapIndex(selection, byID, bookedMuscles, anyPos, candidate, relax)
+			var idx int
+			if slot.Extra {
+				idx = emphasisSwapIndex(selection, byID, plan, candidate, *slot, softThreshold)
+			} else {
+				// a Jev primary (or a user muscle) outranks any-position
+				// coverage of an unbooked group: the swap may lose the
+				// latter, never a booked muscle's primary coverage.
+				relax := slot.Reason == "jev-primary" || slot.Reason == "user-muscle"
+				idx = reservationSwapIndex(selection, byID, bookedMuscles, anyPos, candidate, relax)
+			}
 			if idx < 0 {
 				slot.Note = "slot budget full and nothing swappable"
 				log.Debug().Str("slot", slotLabel(*slot)).Msg("reserved slot cannot be served within the slot budget")
@@ -559,6 +691,167 @@ func applyReservation(
 		log.Debug().Str("slot", slotLabel(*slot)).Str("exercise_id", candidate.ID).Msg("filled reserved slot")
 	}
 	return selection, records, injected
+}
+
+// primaryExerciseCount counts the distinct selected work
+// exercises training muscle as primary.
+func primaryExerciseCount(selection pipeline.ExerciseSelection, byID map[string]model.Exercise, muscle string) int {
+	seen := make(map[string]bool)
+	count := 0
+	for _, sel := range selection.Exercises {
+		if sel.Phase != "work" || seen[sel.ExerciseID] {
+			continue
+		}
+		seen[sel.ExerciseID] = true
+		if ex, ok := byID[sel.ExerciseID]; ok && hasPrimaryMuscle(ex, muscle) {
+			count++
+		}
+	}
+	return count
+}
+
+// pickEmphasisCandidate picks the second primary exercise of an
+// extra emphasis slot: compound work first, and among compounds
+// the exercise whose first-listed muscle is the emphasized one —
+// the fractional-series convention counts that position at full
+// weight, so the reallocation is the largest the pool offers.
+func pickEmphasisCandidate(candidates []model.Exercise, muscle string, f candidateFilter) (model.Exercise, bool) {
+	var compound, fallback model.Exercise
+	compoundFound, found := false, false
+	for _, ex := range candidates {
+		if !hasPrimaryMuscle(ex, muscle) || !f.ok(ex) {
+			continue
+		}
+		if ex.Mechanic == "compound" && len(ex.Muscles) > 0 && ex.Muscles[0] == muscle {
+			return ex, true
+		}
+		if ex.Mechanic == "compound" && !compoundFound {
+			compound, compoundFound = ex, true
+		}
+		if !found {
+			fallback, found = ex, true
+		}
+	}
+	if compoundFound {
+		return compound, true
+	}
+	return fallback, found
+}
+
+// emphasisSwapIndex returns the selected work exercise an extra
+// emphasis slot displaces at a full budget, or -1 when nothing
+// may move. Victims rank by what the swap loses: duplicate
+// primary coverage first, then an unbooked group, then the
+// lowest-priority calibration or coverage booking; two zeroes
+// running may also displace a Jev primary's sole exercise. A
+// user muscle's sole exercise, another emphasis booking's sole
+// exercise and the emphasized muscle's own primary work never
+// move, and the swap never drops any-position coverage below
+// the soft floor.
+func emphasisSwapIndex(
+	selection pipeline.ExerciseSelection,
+	byID map[string]model.Exercise,
+	plan []pipeline.ReservationRecord,
+	candidate model.Exercise,
+	slot pipeline.ReservationRecord,
+	softThreshold int,
+) int {
+	// the booking that owns each muscle: the strongest tier that
+	// booked it, extra slots aside, and its plan position (a
+	// later booking is lower priority within its tier).
+	bookingReason := make(map[string]string)
+	bookingIndex := make(map[string]int)
+	tierOf := func(reason string) int {
+		switch reason {
+		case "user-muscle":
+			return 0
+		case "jev-primary":
+			return 1
+		case "challenge-primary", "challenge-emphasis":
+			return 2
+		case "calibration":
+			return 3
+		default: // coverage
+			return 4
+		}
+	}
+	for i, booked := range plan {
+		if booked.Muscle == "" || booked.Extra {
+			continue
+		}
+		if current, ok := bookingReason[booked.Muscle]; !ok || tierOf(booked.Reason) < tierOf(current) {
+			bookingReason[booked.Muscle] = booked.Reason
+			bookingIndex[booked.Muscle] = i
+		}
+	}
+
+	best, bestTier, bestPriority := -1, 0, 0
+	for i, sel := range selection.Exercises {
+		if sel.Phase != "work" {
+			continue
+		}
+		ex, ok := byID[sel.ExerciseID]
+		if !ok || hasPrimaryMuscle(ex, slot.Muscle) {
+			continue
+		}
+		primaryAfter := make(map[string]bool)
+		anyAfter := make(map[string]bool)
+		for j, other := range selection.Exercises {
+			if j == i || other.Phase != "work" {
+				continue
+			}
+			if oex, ok := byID[other.ExerciseID]; ok {
+				for _, m := range primaryMusclesOf(oex) {
+					primaryAfter[m] = true
+				}
+				for _, m := range anyMusclesOf(oex) {
+					anyAfter[m] = true
+				}
+			}
+		}
+		for _, m := range primaryMusclesOf(candidate) {
+			primaryAfter[m] = true
+		}
+		for _, m := range anyMusclesOf(candidate) {
+			anyAfter[m] = true
+		}
+		if softThreshold > 0 && len(anyAfter) < softThreshold {
+			continue
+		}
+		// victim tier by the primary coverage the swap loses.
+		tier := 0
+		priority := 0
+		eligible := true
+		for _, muscle := range primaryMusclesOf(ex) {
+			if index, booked := bookingIndex[muscle]; booked && index > priority {
+				priority = index
+			}
+			if primaryAfter[muscle] {
+				continue
+			}
+			switch bookingReason[muscle] {
+			case "":
+				tier = max(tier, 1)
+				priority = len(plan)
+			case "calibration", "coverage":
+				tier = max(tier, 2)
+			case "jev-primary":
+				if slot.Reason != "challenge-primary" {
+					eligible = false
+				}
+				tier = max(tier, 3)
+			default: // user-muscle and emphasis bookings never move
+				eligible = false
+			}
+		}
+		if !eligible {
+			continue
+		}
+		if best < 0 || tier < bestTier || (tier == bestTier && priority > bestPriority) {
+			best, bestTier, bestPriority = i, tier, priority
+		}
+	}
+	return best
 }
 
 func slotLabel(slot pipeline.ReservationRecord) string {
@@ -747,6 +1040,7 @@ func compensateConstraints(
 	candidates []model.Exercise,
 	recent, avoid, patterns []string,
 	slotCount int,
+	restMuscles map[string]bool,
 ) (pipeline.ExerciseSelection, []pipeline.CompensationRecord, map[string]string) {
 	injected := make(map[string]string)
 	if len(removed) == 0 || len(candidates) == 0 {
@@ -792,6 +1086,7 @@ func compensateConstraints(
 			continue
 		}
 		filter := newCandidateFilter(selection, recent, avoid, patterns)
+		filter.restMuscles = restMuscles
 		// the removed exercise never substitutes for itself.
 		filter.selected[gone.ID] = true
 		var candidate model.Exercise

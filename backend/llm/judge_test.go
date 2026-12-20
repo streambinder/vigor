@@ -387,7 +387,7 @@ func TestJudgeContextFromSteps(t *testing.T) {
 	constraintStep := model.NewDMStep(model.DMStep{Answers: answers})
 	constraintStep.Step = string(pipeline.StepCheckConstraints)
 
-	elements, conflicts, patterns, accommodations, summary := JudgeContextFromSteps(
+	elements, conflicts, patterns, accommodations, summary, _ := JudgeContextFromSteps(
 		[]model.ModelStep{constraintStep, selectStep})
 	if summary != "squats substituted for the knee" {
 		t.Errorf("summary = %q", summary)
@@ -406,7 +406,7 @@ func TestJudgeContextFromSteps(t *testing.T) {
 	// absent and unparsable steps contribute nothing
 	badStep := model.NewLLMStep(model.LLMStep{Output: "not json"})
 	badStep.Step = string(pipeline.StepSelectExercises)
-	elements, conflicts, patterns, accommodations, summary = JudgeContextFromSteps([]model.ModelStep{badStep})
+	elements, conflicts, patterns, accommodations, summary, _ = JudgeContextFromSteps([]model.ModelStep{badStep})
 	if elements != nil || conflicts != nil || patterns != nil || accommodations != nil || summary != "" {
 		t.Errorf("bad steps context = %v %v %v %v %q", elements, conflicts, patterns, accommodations, summary)
 	}

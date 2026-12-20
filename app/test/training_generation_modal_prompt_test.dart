@@ -60,6 +60,10 @@ class _FakeTrainingService extends TrainingService {
   bool? capturedDisableGymPrompt;
 
   @override
+  Future<ApiResponse<List<Training>>> getTrainings() async =>
+      ApiResponse.success(const [], 200);
+
+  @override
   Future<ApiResponse<Training>> generateTraining({
     int duration = 0,
     String gym = '',
@@ -71,6 +75,7 @@ class _FakeTrainingService extends TrainingService {
     String? methodology,
     List<String>? goals,
     List<String>? muscles,
+    List<String>? stillSoreMuscles,
     String? type,
     void Function(int attempt)? onRetry,
     void Function(String step)? onStep,

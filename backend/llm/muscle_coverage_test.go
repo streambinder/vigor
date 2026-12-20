@@ -561,7 +561,7 @@ func TestEnsureJevPrimaryCoverage(t *testing.T) {
 		selection := pipeline.ExerciseSelection{
 			Exercises: []pipeline.SelectedExercise{{ExerciseID: "push-up", Phase: "work"}},
 		}
-		got, injected := ensureJevPrimaryCoverage(selection, map[string]float64{"chest": 1.4}, candidates, nil, false, nil, nil, 0)
+		got, injected := ensureJevPrimaryCoverage(selection, map[string]float64{"chest": 1.4}, candidates, nil, false, nil, nil, 0, nil)
 		if len(got.Exercises) != 1 || len(injected) != 0 {
 			t.Errorf("exercises=%d injected=%v, want untouched", len(got.Exercises), injected)
 		}
@@ -571,7 +571,7 @@ func TestEnsureJevPrimaryCoverage(t *testing.T) {
 		selection := pipeline.ExerciseSelection{
 			Exercises: []pipeline.SelectedExercise{{ExerciseID: "pull-up", Phase: "work"}},
 		}
-		_, injected := ensureJevPrimaryCoverage(selection, map[string]float64{"back": 1.9}, candidates, nil, false, nil, nil, 0)
+		_, injected := ensureJevPrimaryCoverage(selection, map[string]float64{"back": 1.9}, candidates, nil, false, nil, nil, 0, nil)
 		if len(injected) != 0 {
 			t.Errorf("injected = %v, want none", injected)
 		}
@@ -589,7 +589,7 @@ func TestEnsureJevPrimaryCoverage(t *testing.T) {
 		}
 		got, injected := ensureJevPrimaryCoverage(selection,
 			map[string]float64{"back": 1.56, "chest": 1.45, "core": 1.63},
-			candidates, nil, false, nil, nil, 7)
+			candidates, nil, false, nil, nil, 7, nil)
 		if injected["back"] != "pull-up" {
 			t.Fatalf("injected = %v, want back -> pull-up", injected)
 		}
@@ -621,7 +621,7 @@ func TestEnsureJevPrimaryCoverage(t *testing.T) {
 		}
 		got, injected := ensureJevPrimaryCoverage(selection,
 			map[string]float64{"chest": 1.63, "legs": 1.55},
-			candidates, nil, false, nil, nil, 5)
+			candidates, nil, false, nil, nil, 5, nil)
 		if injected["legs"] != "air-squat" {
 			t.Fatalf("injected = %v, want legs -> air-squat", injected)
 		}
@@ -660,7 +660,7 @@ func TestEnsureJevPrimaryCoverage(t *testing.T) {
 		}
 		_, injected := ensureJevPrimaryCoverage(selection,
 			map[string]float64{"back": 1.8, "chest": 1.7, "legs": 1.55},
-			candidates, nil, false, nil, nil, 2)
+			candidates, nil, false, nil, nil, 2, nil)
 		if len(injected) != 0 {
 			t.Errorf("injected = %v, want none: no safe swap exists", injected)
 		}
@@ -674,7 +674,7 @@ func TestEnsureJevPrimaryCoverage(t *testing.T) {
 		}
 		_, injected := ensureJevPrimaryCoverage(selection,
 			map[string]float64{"legs": 1.55, "back": 1.9},
-			candidates, nil, false, nil, nil, 2)
+			candidates, nil, false, nil, nil, 2, nil)
 		if len(injected) != 1 || injected["back"] != "pull-up" {
 			t.Errorf("injected = %v, want only back -> pull-up", injected)
 		}
@@ -687,22 +687,22 @@ func TestEnsureJevPrimaryCoverage(t *testing.T) {
 		scores := map[string]float64{"back": 1.9}
 		// pull-up is the first back candidate; inverted-row the second.
 		// avoid-listing pull-up must fall through to inverted-row.
-		_, injected := ensureJevPrimaryCoverage(selection, scores, candidates, nil, false, nil, []string{"pull-up"}, 0)
+		_, injected := ensureJevPrimaryCoverage(selection, scores, candidates, nil, false, nil, []string{"pull-up"}, 0, nil)
 		if injected["back"] != "inverted-row" {
 			t.Errorf("injected = %v, want back -> inverted-row", injected)
 		}
 		// all three back candidates avoided: no injection.
-		_, injected = ensureJevPrimaryCoverage(selection, scores, candidates, nil, false, nil, []string{"pull-up", "inverted-row", "barbell-deadlift"}, 0)
+		_, injected = ensureJevPrimaryCoverage(selection, scores, candidates, nil, false, nil, []string{"pull-up", "inverted-row", "barbell-deadlift"}, 0, nil)
 		if len(injected) != 0 {
 			t.Errorf("injected = %v, want none", injected)
 		}
 		// all three back candidates recent: no injection.
-		_, injected = ensureJevPrimaryCoverage(selection, scores, candidates, []string{"pull-up", "inverted-row", "barbell-deadlift"}, false, nil, nil, 0)
+		_, injected = ensureJevPrimaryCoverage(selection, scores, candidates, []string{"pull-up", "inverted-row", "barbell-deadlift"}, false, nil, nil, 0, nil)
 		if len(injected) != 0 {
 			t.Errorf("injected = %v, want none", injected)
 		}
 		// all three back candidates contraindicated: no injection.
-		_, injected = ensureJevPrimaryCoverage(selection, scores, candidates, nil, false, []string{"spinal-loading"}, nil, 0)
+		_, injected = ensureJevPrimaryCoverage(selection, scores, candidates, nil, false, []string{"spinal-loading"}, nil, 0, nil)
 		if len(injected) != 0 {
 			t.Errorf("injected = %v, want none", injected)
 		}
@@ -713,7 +713,7 @@ func TestEnsureJevPrimaryCoverage(t *testing.T) {
 			Exercises: []pipeline.SelectedExercise{{ExerciseID: "push-up", Phase: "work"}},
 		}
 		got, injected := ensureJevPrimaryCoverage(selection,
-			map[string]float64{"back": 1.9}, candidates, nil, true, nil, nil, 0)
+			map[string]float64{"back": 1.9}, candidates, nil, true, nil, nil, 0, nil)
 		if len(got.Exercises) != 1 || len(injected) != 0 {
 			t.Errorf("exercises=%d injected=%v, want untouched", len(got.Exercises), injected)
 		}

@@ -24,6 +24,12 @@ PostTrainingCompleteRequest _$PostTrainingCompleteRequestFromJson(
           .toList() ??
       [],
   completedIn: (json['completedIn'] as num?)?.toInt(),
+  muscleChallenge: (json['muscleChallenge'] as Map<String, dynamic>?)?.map(
+    (k, e) => MapEntry(k, (e as num).toInt()),
+  ),
+  jointPainMuscles: (json['jointPainMuscles'] as List<dynamic>?)
+      ?.map((e) => e as String)
+      .toList(),
 );
 
 Map<String, dynamic> _$PostTrainingCompleteRequestToJson(
@@ -36,4 +42,6 @@ Map<String, dynamic> _$PostTrainingCompleteRequestToJson(
   'activityActuals': instance.activityActuals,
   'activityReports': instance.activityReports,
   'completedIn': instance.completedIn,
+  'muscleChallenge': instance.muscleChallenge,
+  'jointPainMuscles': instance.jointPainMuscles,
 };

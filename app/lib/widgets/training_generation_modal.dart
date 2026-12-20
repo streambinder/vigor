@@ -23,6 +23,7 @@ import '../widgets/equipment_selector.dart';
 import '../widgets/user_select_dialog.dart';
 import '../theme/liquid_glass_theme.dart';
 import '../utils/knowledge_labels.dart';
+import '../utils/muscle_feedback.dart';
 import '../utils/platform_helper.dart';
 
 enum EquipmentMode { bodyweight, gym, custom }
@@ -77,6 +78,12 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
   Set<String> _selectedGoals = {};
   List<String> _availableMuscles = [];
   final Set<String> _selectedMuscles = {};
+
+  // still-sore ask (cycle 025): chips for the primaries of the
+  // last completed session inside the freshness window, none
+  // selected by default; generating without selecting is the skip
+  List<String> _stillSoreCandidates = [];
+  final Set<String> _selectedStillSore = {};
   List<String> _availableMethodologies = [];
   String? _type;
   List<AvailableExerciseType> _availableTypes = [];
@@ -113,6 +120,7 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
     }
     _loadGoals();
     _loadMuscles();
+    _loadStillSoreCandidates();
     _loadMethodologies();
     _loadAvailableTypes();
     _loadRecommendedDuration();
@@ -233,6 +241,26 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
       setState(() {
         _availableMuscles = response.data!;
       });
+    }
+  }
+
+  /// derives the still-sore chips from the trainings already in
+  /// app: the most recently completed session and its work
+  /// primaries. A failed fetch asks nothing, like a stale or
+  /// missing last session.
+  Future<void> _loadStillSoreCandidates() async {
+    final trainingService = context.read<ServiceLocator>().trainingService;
+    try {
+      final response = await trainingService.getTrainings();
+      if (!mounted) return;
+      if (response.isSuccess && response.data != null) {
+        setState(() {
+          _stillSoreCandidates =
+              stillSoreCandidates(response.data!, DateTime.now());
+        });
+      }
+    } catch (_) {
+      // a failed fetch asks nothing, like a stale last session
     }
   }
 
@@ -1012,6 +1040,55 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
     );
   }
 
+  /// still-sore chips for the last session's primaries: visible
+  /// only inside the freshness window, default none selected, so
+  /// generating straight away skips the ask in the same tap
+  Widget _buildStillSoreSection() {
+    final l10n = AppLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l10n.stillSoreTitle,
+          style: VigorTypography.caption.copyWith(
+            color: VigorColors.textSecondary(context),
+          ),
+        ),
+        const SizedBox(height: VigorSpacing.sm),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: _stillSoreCandidates.map((muscle) {
+            final isSelected = _selectedStillSore.contains(muscle);
+            return FilterChip(
+              key: ValueKey('still-sore-$muscle'),
+              label: Text(
+                KnowledgeLabels.muscleLabel(muscle, l10n),
+                style: VigorTypography.caption.copyWith(
+                  color: isSelected
+                      ? Colors.white
+                      : VigorColors.textPrimary(context),
+                ),
+              ),
+              selected: isSelected,
+              selectedColor: VigorColors.persimmon,
+              checkmarkColor: Colors.white,
+              onSelected: (selected) {
+                setState(() {
+                  if (selected) {
+                    _selectedStillSore.add(muscle);
+                  } else {
+                    _selectedStillSore.remove(muscle);
+                  }
+                });
+              },
+            );
+          }).toList(),
+        ),
+      ],
+    );
+  }
+
   Widget _buildAdvancedHeader() {
     final l10n = AppLocalizations.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -1489,6 +1566,11 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
       muscles: _isCalibrating
           ? null
           : (_selectedMuscles.isEmpty ? null : _selectedMuscles.toList()),
+      // still-sore rides even during calibration (feedback, not a
+      // tuning parameter); nothing selected sends nothing
+      stillSoreMuscles: _selectedStillSore.isEmpty
+          ? null
+          : muscleGroups.where(_selectedStillSore.contains).toList(),
       type: _isCalibrating ? null : _type,
       onStep: _stepHandler(),
       onRetry: _retryHandler(),
@@ -1863,6 +1945,15 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
                   // Duration slider with recommended range
                   _buildDurationSlider(l10n),
                   const SizedBox(height: VigorSpacing.md),
+
+                  // Still-sore ask (training only): shown only
+                  // while the last session is fresh; feedback, not
+                  // tuning, so calibration does not lock it
+                  if (_sessionMode == _SessionMode.training &&
+                      _stillSoreCandidates.isNotEmpty) ...[
+                    _buildStillSoreSection(),
+                    const SizedBox(height: VigorSpacing.md),
+                  ],
 
                   // Equipment mode selection (training only)
                   // stays enabled during calibration: gym and custom

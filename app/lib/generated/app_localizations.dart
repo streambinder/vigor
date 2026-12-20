@@ -4349,6 +4349,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use gym prompt'**
   String get useGymPrompt;
+
+  /// No description provided for @muscleChallengeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How challenged was each muscle?'**
+  String get muscleChallengeTitle;
+
+  /// No description provided for @muscleChallengeBarely.
+  ///
+  /// In en, this message translates to:
+  /// **'Barely'**
+  String get muscleChallengeBarely;
+
+  /// No description provided for @muscleChallengeRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Just right'**
+  String get muscleChallengeRight;
+
+  /// No description provided for @muscleChallengeLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'At limit'**
+  String get muscleChallengeLimit;
+
+  /// No description provided for @jointPainTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything hurt?'**
+  String get jointPainTitle;
+
+  /// No description provided for @stillSoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Still sore from last session?'**
+  String get stillSoreTitle;
 }
 
 class _AppLocalizationsDelegate

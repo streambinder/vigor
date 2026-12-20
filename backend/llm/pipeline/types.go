@@ -304,7 +304,12 @@ type ExerciseSelection struct {
 	// for, what opposed it, and who won.
 	Elements  []ExplicitElement `json:"elements,omitempty"`
 	Conflicts []ConflictRecord  `json:"conflicts,omitempty"`
-	FactIDs   []string          `json:"fact_ids,omitempty"`
+	// FeedbackReasons are the deterministic decision reasons of
+	// the per-muscle feedback effects that applied (cycle 025,
+	// R6), recorded in the selection step so copy and judge read
+	// the same record. No applied effect, no line.
+	FeedbackReasons []DecisionReason `json:"feedback_reasons,omitempty"`
+	FactIDs         []string         `json:"fact_ids,omitempty"`
 }
 
 // ReservationRecord is one coverage slot booked before selection
@@ -312,10 +317,15 @@ type ExerciseSelection struct {
 type ReservationRecord struct {
 	Muscle     string `json:"muscle,omitempty"`  // reserved muscle group, "" for a pattern slot
 	Pattern    string `json:"pattern,omitempty"` // reserved movement pattern, "" for a muscle slot
-	Reason     string `json:"reason"`            // jev-primary, user-muscle, calibration, coverage, pattern
+	Reason     string `json:"reason"`            // jev-primary, user-muscle, challenge-primary, challenge-emphasis, calibration, coverage, pattern
 	ExerciseID string `json:"exercise_id,omitempty"`
-	Filled     bool   `json:"filled"`
-	Note       string `json:"note,omitempty"` // why an unfilled slot stayed empty
+	// Extra marks a challenge-emphasis slot booked on top of a
+	// muscle another tier already booked (cycle 025): it is
+	// filled only by a second distinct primary exercise for the
+	// muscle, never by the coverage the first slot already had.
+	Extra  bool   `json:"extra,omitempty"`
+	Filled bool   `json:"filled"`
+	Note   string `json:"note,omitempty"` // why an unfilled slot stayed empty
 }
 
 // CompensationRecord is one deterministic repair after the
@@ -370,7 +380,7 @@ type LoadProgramming struct {
 // means a code fact, not a Jev judgment. The trail is built from the
 // recorded trajectory steps, never recomputed.
 type DecisionReason struct {
-	Decision string `json:"decision"` // methodology, type, recovery, pattern, targeting, strategy
+	Decision string `json:"decision"` // methodology, type, recovery, pattern, targeting, strategy, feedback-*
 	Subject  string `json:"subject"`  // what was decided: methodology ID, Type ID, pattern phrase
 	Factor   string `json:"factor"`   // why factor ID, or "" for a code fact
 	Detail   string `json:"detail"`   // state text filling the fixed template

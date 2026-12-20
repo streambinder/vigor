@@ -21,6 +21,10 @@ class PostTrainingCompleteRequest {
   final List<String> activityReports;
   @JsonKey(name: 'completedIn')
   final int? completedIn;
+  @JsonKey(name: 'muscleChallenge')
+  final Map<String, int>? muscleChallenge;
+  @JsonKey(name: 'jointPainMuscles')
+  final List<String>? jointPainMuscles;
 
   PostTrainingCompleteRequest({
     this.quality,
@@ -30,6 +34,8 @@ class PostTrainingCompleteRequest {
     required this.activityActuals,
     required this.activityReports,
     this.completedIn,
+    this.muscleChallenge,
+    this.jointPainMuscles,
   });
 
   factory PostTrainingCompleteRequest.fromJson(Map<String, dynamic> json) => _$PostTrainingCompleteRequestFromJson(json);

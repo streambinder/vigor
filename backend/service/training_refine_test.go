@@ -30,7 +30,7 @@ func setupRefineDB(t *testing.T) *gorm.DB {
 			id TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
 			name TEXT NOT NULL, description TEXT NOT NULL, methodology TEXT NOT NULL,
 			duration INTEGER NOT NULL, equipment TEXT, goals TEXT, muscles TEXT,
-			request TEXT, "references" TEXT,
+			request TEXT, still_sore_muscles TEXT, "references" TEXT,
 			completed_at DATETIME, completed_in INTEGER,
 			created_at DATETIME, updated_at DATETIME,
 			user_id TEXT NOT NULL, parent_id TEXT, gym_id TEXT

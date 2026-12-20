@@ -70,10 +70,15 @@ type TrainingGenerationRequest struct {
 	Methodology          *model.Methodology
 	Methodologies        []model.Methodology
 	Muscles              []string // user-selected target muscles, empty when not specified
-	UserPrompt           string
-	Duration             int
-	RecentTrainings      []model.Training
-	RecentFeedback       map[uuid.UUID]model.TrainingFeedback
+	// StillSoreMuscles are the muscle groups the user declared
+	// still sore at generation start (cycle 025), canonical group
+	// IDs. Empty means no declaration: the generation behaves
+	// exactly as before the cycle.
+	StillSoreMuscles []string
+	UserPrompt       string
+	Duration         int
+	RecentTrainings  []model.Training
+	RecentFeedback   map[uuid.UUID]model.TrainingFeedback
 	// Knowledge is the mapped context/facts pipeline (cycle 024):
 	// facts filtered and capped per node, small-vocabulary context.
 	Knowledge NodeKnowledge

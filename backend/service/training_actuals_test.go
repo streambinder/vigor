@@ -35,7 +35,7 @@ func TestActivityActualsWritePath(t *testing.T) {
 	actuals := map[string]model.ActivityActual{
 		activityID: {Reps: &reps, WeightKg: &weight, Name: "Panca piana"},
 	}
-	if _, err := CompleteTraining(ownerID, trainingID.String(), nil, "", "", nil, actuals, nil, nil); err != nil {
+	if _, err := CompleteTraining(ownerID, trainingID.String(), nil, "", "", nil, actuals, nil, nil, nil, nil); err != nil {
 		t.Fatalf("CompleteTraining with actuals: %v", err)
 	}
 	fb, err := GetUserFeedback(ownerID, trainingID.String())
@@ -56,7 +56,7 @@ func TestActivityActualsWritePath(t *testing.T) {
 
 	// an update replaces the record, never duplicates it
 	skipped := map[string]model.ActivityActual{activityID: {Skipped: true}}
-	if _, err := UpdateTrainingFeedback(ownerID, trainingID.String(), nil, "", "", nil, skipped, nil); err != nil {
+	if _, err := UpdateTrainingFeedback(ownerID, trainingID.String(), nil, "", "", nil, skipped, nil, nil, nil); err != nil {
 		t.Fatalf("UpdateTrainingFeedback skipped: %v", err)
 	}
 	fb, err = GetUserFeedback(ownerID, trainingID.String())
@@ -70,7 +70,7 @@ func TestActivityActualsWritePath(t *testing.T) {
 	}
 
 	// an update without actuals leaves the stored record untouched
-	if _, err := UpdateTrainingFeedback(ownerID, trainingID.String(), nil, "", "note", nil, nil, nil); err != nil {
+	if _, err := UpdateTrainingFeedback(ownerID, trainingID.String(), nil, "", "note", nil, nil, nil, nil, nil); err != nil {
 		t.Fatalf("UpdateTrainingFeedback without actuals: %v", err)
 	}
 	fb, err = GetUserFeedback(ownerID, trainingID.String())
@@ -92,7 +92,7 @@ func TestActivityActualsValidation(t *testing.T) {
 		"negative weight":  {activityID: {WeightKg: func() *float64 { v := -0.5; return &v }()}},
 	}
 	for name, actuals := range cases {
-		if _, err := UpdateTrainingFeedback(ownerID, trainingID.String(), nil, "", "", nil, actuals, nil); !errors.Is(err, ErrInvalidActivityActuals) {
+		if _, err := UpdateTrainingFeedback(ownerID, trainingID.String(), nil, "", "", nil, actuals, nil, nil, nil); !errors.Is(err, ErrInvalidActivityActuals) {
 			t.Fatalf("%s: err = %v, want ErrInvalidActivityActuals", name, err)
 		}
 	}
@@ -100,7 +100,7 @@ func TestActivityActualsValidation(t *testing.T) {
 	// an invalid completion leaves the training uncompleted
 	freshID := seedCoverageTraining(t, db, ownerID, false)
 	bad := map[string]model.ActivityActual{uuid.NewString(): {Skipped: true}}
-	if _, err := CompleteTraining(ownerID, freshID.String(), nil, "", "", nil, bad, nil, nil); !errors.Is(err, ErrInvalidActivityActuals) {
+	if _, err := CompleteTraining(ownerID, freshID.String(), nil, "", "", nil, bad, nil, nil, nil, nil); !errors.Is(err, ErrInvalidActivityActuals) {
 		t.Fatalf("complete invalid: err = %v", err)
 	}
 	var completedAt *string
