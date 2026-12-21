@@ -91,6 +91,7 @@ func TestKnowledgeMainStages(t *testing.T) {
 		"exercises/fake-press/en.json": fakeExerciseJSON,
 		"modifiers.json":               "",
 		"facts.json":                   "",
+		"patterns.json":                "",
 	})
 	code, out = runKnowledgeChild(t, "TestKnowledgeMainHelper", dir, map[string]string{
 		"KNOWLEDGE_MAIN_HELPER": "1",
@@ -123,6 +124,7 @@ func TestKnowledgeMainStages(t *testing.T) {
 		"exercises/fake-press/en.json": fakeExerciseJSON,
 		"modifiers.json":               "",
 		"facts.json":                   "",
+		"patterns.json":                "",
 	}
 	stages := []struct {
 		name    string
@@ -135,11 +137,12 @@ func TestKnowledgeMainStages(t *testing.T) {
 		{"methodologies", "", `INSERT INTO "methodologies"`, "Failed to inject methodologies"},
 		{"goals", "", `INSERT INTO "goals"`, "Failed to inject goals"},
 		{"muscles", "", `INSERT INTO "muscles"`, "Failed to inject muscles"},
-		{"equipment", "equipment.json", "", "Failed to inject equipment"},
+		{"equipment", "equipment.json", "", "Alias coverage validation failed"},
 		{"exercise types", "", `INSERT INTO "exercise_types"`, "Failed to inject exercise types"},
 		{"exercise flags", "", `INSERT INTO "exercise_flags"`, "Failed to inject exercise flags"},
 		{"exercises", "exercises/fake-press/en.json", "", "Failed to inject exercises"},
 		{"modifiers", "modifiers.json", "", "Failed to inject modifiers"},
+		{"alias embeddings", "patterns.json", "", "Alias coverage validation failed"},
 	}
 	for _, stage := range stages {
 		stageServer := startFakePGServer(t)
@@ -173,6 +176,7 @@ func TestKnowledgeMainStages(t *testing.T) {
 		"exercises/fake-press/en.json": fakeExerciseJSON,
 		"modifiers.json":               "",
 		"facts.json":                   "",
+		"patterns.json":                "",
 	})
 	code, out = runKnowledgeChild(t, "TestKnowledgeMainHelper", dir, map[string]string{
 		"KNOWLEDGE_MAIN_HELPER": "1",
@@ -198,6 +202,7 @@ func TestBootstrapEmbeddingDownHelper(t *testing.T) {
 		"modifiers": bootstrapModifiers,
 		"exercises": boostrapExercises,
 		"facts":     boostrapFacts,
+		"aliases":   bootstrapAliasEmbeddings,
 	} {
 		if err := fn(db); err == nil {
 			t.Fatalf("%s must fail when the embedding tier is down", name)

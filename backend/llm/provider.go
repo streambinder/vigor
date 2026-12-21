@@ -120,13 +120,13 @@ type TrainingGenerationRequest struct {
 	// it. Empty when no gym prompt applies (none stored, opt-out,
 	// calibration).
 	GymPrompt string
-	// ElementCandidates are the catalog movements explicit-element
-	// extraction matches the prompt parts against; empty falls back
-	// to the pools. ElementCatalog carries the catalog exercises
-	// behind matched elements the pool may not serve, so a hard
-	// floor can substitute same-muscle work.
-	ElementCandidates []MovementCandidate
-	ElementCatalog    []model.Exercise
+	// ElementCatalog carries the catalog exercises behind matched
+	// elements the pool may not serve, so a hard floor can
+	// substitute same-muscle work. Correlator correlates extracted
+	// mentions against the knowledge alias rows when the DAG runs
+	// the derivation itself.
+	ElementCatalog []model.Exercise
+	Correlator     pipeline.MentionCorrelator
 	// RetryFeedback describes why the previous generation attempt for
 	// this same request failed, in the words of the stage that rejected
 	// it. The selection and load nodes receive it as an explicit

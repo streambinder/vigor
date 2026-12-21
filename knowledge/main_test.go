@@ -12,6 +12,7 @@ import (
 	"syscall"
 	"testing"
 
+	"github.com/streambinder/vigor/model"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
@@ -161,6 +162,9 @@ func TestBootstrapCatalogsCoverage(t *testing.T) {
 	if err := bootstrapMuscles(db); err != nil {
 		t.Fatalf("bootstrapMuscles: %v", err)
 	}
+	if err := bootstrapAliasEmbeddings(db); err != nil {
+		t.Fatalf("bootstrapAliasEmbeddings: %v", err)
+	}
 	if err := bootstrapEquipment(db); err != nil {
 		t.Fatalf("bootstrapEquipment: %v", err)
 	}
@@ -177,7 +181,7 @@ func TestBootstrapCatalogsCoverage(t *testing.T) {
 		t.Fatalf("bootstrapExerciseFlags: %v", err)
 	}
 	for _, table := range []string{
-		"methodologies", "muscles",
+		"methodologies", "muscles", "alias_embeddings",
 		"equipment", "equipment_embeddings",
 		"goals", "goal_embeddings",
 		"modifiers", "modifier_embeddings",
@@ -185,6 +189,41 @@ func TestBootstrapCatalogsCoverage(t *testing.T) {
 	} {
 		if !server.saw(`insert into "` + table + `"`) {
 			t.Fatalf("no insert into %s recorded", table)
+		}
+	}
+}
+
+// TestAliasCoverage guards the ten-language alias data: every
+// equipment, muscle, methodology and pattern row carries forms in
+// all ten languages, and a missing area file fails the bootstrap
+// instead of shipping an empty correlation index.
+func TestAliasCoverage(t *testing.T) {
+	if err := validateAliasCoverage(); err != nil {
+		t.Fatalf("validateAliasCoverage: %v", err)
+	}
+	db, _ := openKnowledgeDB(t)
+	chdirFeatures(t, map[string]string{})
+	if err := bootstrapAliasEmbeddings(db); err == nil {
+		t.Fatal("bootstrapAliasEmbeddings without the files succeeded, want error")
+	}
+	chdirFeatures(t, map[string]string{"equipment.json": "{bad"})
+	if err := bootstrapAliasEmbeddings(db); err == nil {
+		t.Fatal("bootstrapAliasEmbeddings with malformed data succeeded, want error")
+	}
+	if err := os.Chdir(packageDir); err != nil {
+		t.Fatal(err)
+	}
+	// pattern rows are exactly the movement pattern labels
+	rows, err := aliasRows(aliasArea{area: "pattern", file: "patterns.json"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(rows) != len(model.MovementPatternLabels) {
+		t.Fatalf("pattern rows = %d, want %d", len(rows), len(model.MovementPatternLabels))
+	}
+	for _, label := range model.MovementPatternLabels {
+		if _, ok := rows[label]; !ok {
+			t.Errorf("pattern %q missing from patterns.json", label)
 		}
 	}
 }

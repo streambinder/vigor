@@ -772,6 +772,7 @@ func dagFixtures(t *testing.T) TrainingGenerationRequest {
 		Methodologies:     []model.Methodology{strength},
 		Duration:          45,
 		CalibrationGaps:   map[string]int{"core": 1},
+		Correlator:        fixtureCorrelator(nil),
 	}
 }
 
@@ -780,6 +781,8 @@ func dagFixtures(t *testing.T) TrainingGenerationRequest {
 func dagLLM() *fakeLLM {
 	return &fakeLLM{model: "dag-fake", handler: func(p model.LLMPrompt) (string, error) {
 		switch {
+		case strings.Contains(p.System, "extract the explicit elements"):
+			return `{"elements":[]}`, nil
 		case strings.Contains(p.System, "training program strategist"):
 			return `{"methodology":"strength","methodology_reason":"fits","volume_target":"high","intensity_target":"moderate","summary":"strength chosen"}`, nil
 		case strings.Contains(p.System, "exercise selection specialist"):

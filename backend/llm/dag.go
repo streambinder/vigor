@@ -135,7 +135,8 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 				ValidEquipment:     req.ValidEquipment,
 				ValidTypes:         req.ValidTypes,
 				ValidFlags:         req.ValidFlags,
-				MovementCandidates: elementCandidates(req),
+				MovementCandidates: exerciseCandidates(req.WorkExercises, req.WarmupExercises, req.CooldownExercises),
+				Correlator:         req.Correlator,
 				Knowledge:          req.Knowledge,
 				Tracker:            tracker,
 			})
@@ -216,7 +217,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		}
 		req.UserPrompt += "Gym prompt (standing instruction for this gym, lower rank than today's request): " + req.GymPrompt
 	}
-	elements := extractExplicitElements(req)
+	elements := derivedElements(req)
 	resolution := resolveElements(elements, req, explicitProgram)
 	conflicts := append([]pipeline.ConflictRecord{}, resolution.conflicts...)
 	conflicts = append(conflicts, elementContextConflicts(req, resolution)...)
@@ -891,12 +892,18 @@ const maxDerivedSummaryLen = 2000
 // maxDerivedMovements caps the movement names an explicit program may carry.
 const maxDerivedMovements = 12
 
-// MovementCandidate is a catalog movement the request text can pin: its
-// canonical name plus the multilingual aliases the knowledge data carries,
-// so a request written in the user's own language still pins its movements.
+// MovementCandidate is a catalog movement an explicit program can
+// pin: its canonical name plus the multilingual aliases the
+// knowledge data carries, so a program written in the user's own
+// language still pins its movements.
 type MovementCandidate struct {
 	Name    string
 	Aliases []string
+}
+
+// MovementCandidateFor builds the candidate of one catalog exercise.
+func MovementCandidateFor(exercise model.Exercise) MovementCandidate {
+	return MovementCandidate{Name: exercise.Name, Aliases: exercise.Aliases}
 }
 
 // DeriveRequest carries the inputs of the prompt param derivation, so it
@@ -912,10 +919,13 @@ type DeriveRequest struct {
 	// MovementCandidates are the catalog movements the request
 	// text is matched against for explicit programs
 	MovementCandidates []MovementCandidate
-	Methodologies      []model.Methodology
-	AllGoals           []model.Goal
-	ValidMuscles       []string
-	ValidEquipment     []string
+	// Correlator correlates the mentions the extraction model
+	// quotes against the knowledge alias rows (RAG).
+	Correlator     pipeline.MentionCorrelator
+	Methodologies  []model.Methodology
+	AllGoals       []model.Goal
+	ValidMuscles   []string
+	ValidEquipment []string
 	// ValidTypes and ValidFlags are the Type and Flags vocabularies
 	// the derivation may output.
 	ValidTypes []model.ExerciseType
@@ -1150,11 +1160,14 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 	}
 	result.ExplicitProgram = decided(answers["explicit_program"]) && len(result.Movements) > 0
 	// explicit elements with provenance and rank (cycle 022, R3):
-	// extracted deterministically from both parts, like the
-	// program movements.
-	result.Elements = extractPartElements(req.FreeText, "request", rankRequest, req.MovementCandidates, req.Methodologies)
-	result.Elements = append(result.Elements,
-		extractPartElements(req.GymPrompt, "gym", rankGym, req.MovementCandidates, req.Methodologies)...)
+	// the extraction model quotes verbatim mentions from both
+	// parts, RAG correlates them against the knowledge alias rows,
+	// the decision model interprets the ambiguous ones.
+	elements, err := extractElements(ctx, req.FreeText, req.GymPrompt, req.Correlator)
+	if err != nil {
+		return pipeline.DerivedParams{}, step, err
+	}
+	result.Elements = elements
 	result.Summary = deriveSummary(result, req.FreeText, articles)
 	if req.GymPrompt != "" {
 		result.Summary += "\n\nGym prompt (lower rank than today's request): " + req.GymPrompt
@@ -1915,7 +1928,7 @@ func exerciseCandidates(pools ...[]model.Exercise) []MovementCandidate {
 				continue
 			}
 			seen[key] = true
-			candidates = append(candidates, MovementCandidate{Name: ex.Name, Aliases: ex.Aliases})
+			candidates = append(candidates, MovementCandidateFor(ex))
 		}
 	}
 	return candidates

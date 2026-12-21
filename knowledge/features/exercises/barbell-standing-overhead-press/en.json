@@ -1,6 +1,9 @@
 {
   "id": "barbell-standing-overhead-press",
   "name": "Barbell Standing Overhead Press",
+  "aliases": [
+    "military press"
+  ],
   "equipment": [
     "barbell"
   ],

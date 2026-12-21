@@ -2,32 +2,33 @@ package llm
 
 import (
 	"fmt"
-	"regexp"
-	"sort"
-	"strconv"
 	"strings"
 
 	"github.com/streambinder/vigor/llm/pipeline"
 	"github.com/streambinder/vigor/model"
-	"github.com/streambinder/vigor/util"
 )
 
 // Explicit elements and soft pins (cycle 022, R3-R5).
 //
 // The composed prompt carries two ranked parts: the request part
 // (rank 2, the sticky prompt lives inside it per spec 014) and the
-// gym part (rank 1, composed server-side). An explicit program
-// outranks both (rank 3) and keeps its literal pins; this mechanism
-// generalizes that precedence to single explicit elements: an
-// opener or named exercise the user asked for becomes a soft pin
-// that survives the Type pool filter, selection, the
-// contraindication filter and the reservation, with every opponent
-// it meets recorded as a conflict. Hard floors stay code: an
-// element whose exercise is not in the servable pool (equipment
-// absent) substitutes same-pattern work, an invented exercise is
-// recorded invalid, and neither ever appears in the session.
-// Placement stays the LLM's choice; the deterministic repair below
-// only restores a pin the model dropped or displaced, the same
+// gym part (rank 1, composed server-side). Extraction and
+// correlation run once, in the derivation (elements_extract.go):
+// the LLM quotes verbatim mentions, RAG correlates them against
+// the knowledge alias rows, the decision model interprets the
+// ambiguous ones. The DAG resolves the derived elements as they
+// stand; it never re-extracts, so a derived summary can never
+// manufacture phantom elements. An explicit program outranks both
+// parts (rank 3) and keeps its literal pins. A resolved opener or
+// named exercise becomes a soft pin that survives the Type pool
+// filter, selection, the contraindication filter and the
+// reservation, with every opponent it meets recorded as a
+// conflict. Hard floors stay code: an element whose exercise is
+// not in the servable pool (equipment absent) substitutes
+// same-pattern work, an unmatched element is recorded with the
+// true reason, and neither ever appears in the session. Placement
+// stays the LLM's choice; the deterministic repair below only
+// restores a pin the model dropped or displaced, the same
 // precedent as explicit-program pin enforcement.
 
 const (
@@ -42,10 +43,10 @@ type softPin struct {
 	exercise model.Exercise
 }
 
-// elementResolution is the outcome of extracting and resolving the
-// explicit elements of one generation: the elements, the soft pins
-// they produced, the conflict records so far, and the exercise IDs
-// a higher-rank exclusion bans from the session.
+// elementResolution is the outcome of resolving the explicit
+// elements of one generation: the elements, the soft pins they
+// produced, the conflict records so far, and the exercise IDs a
+// higher-rank exclusion bans from the session.
 type elementResolution struct {
 	elements        []pipeline.ExplicitElement
 	pins            []softPin
@@ -94,420 +95,123 @@ func (r *elementResolution) openerMinutes() int {
 	return 0
 }
 
-// promptParts returns the ranked prompt parts of a request: the
-// request part is the raw free text when the request was analyzed,
-// else the user prompt; the gym part is the composed gym prompt.
-func promptParts(req TrainingGenerationRequest) (requestText, gymText string) {
-	requestText = req.FreeText
-	if requestText == "" {
-		requestText = req.UserPrompt
-	}
-	// the DAG composes the gym part into UserPrompt for the nodes
-	// that read it; extraction must not re-read it at request rank
-	// (V2: the gym opener would outrank the request exclusion).
-	if req.GymPrompt != "" {
-		requestText = strings.ReplaceAll(requestText, req.GymPrompt, "")
-	}
-	return requestText, req.GymPrompt
-}
-
-// elementCandidates returns the catalog candidates extraction
-// matches against: the full catalog when the caller supplied it
-// (service derivation, grid), else the pools themselves.
-func elementCandidates(req TrainingGenerationRequest) []MovementCandidate {
-	if len(req.ElementCandidates) > 0 {
-		return req.ElementCandidates
-	}
-	return exerciseCandidates(req.WorkExercises, req.WarmupExercises, req.CooldownExercises)
-}
-
-var (
-	openerCues = map[string]bool{
-		"start": true, "starting": true, "begin": true, "beginning": true,
-		"open": true, "opening": true, "first": true, "warm": true,
-		"inizia": true, "iniziare": true, "comincia": true, "cominciare": true,
-		"apri": true, "aprire": true, "primo": true, "prima": true,
-		"parti": true, "partire": true, "riscaldamento": true,
-	}
-	negationCues = map[string]bool{
-		"no": true, "not": true, "never": true, "without": true,
-		"skip": true, "avoid": true, "niente": true, "mai": true,
-		"senza": true, "evita": true, "evitare": true, "non": true,
-	}
-	muscleWords = map[string]string{
-		"chest": "chest", "petto": "chest", "pecs": "chest",
-		"back": "back", "schiena": "back", "dorsali": "back",
-		"legs": "legs", "leg": "legs", "gambe": "legs", "gamba": "legs",
-		"shoulders": "shoulders", "shoulder": "shoulders", "spalle": "shoulders", "spalla": "shoulders",
-		"arms": "arms", "arm": "arms", "braccia": "arms",
-		"core": "core", "addome": "core", "addominali": "core", "abs": "core",
-		"glutes": "glutes", "glutei": "glutes",
-	}
-	methodologyWords = map[string]string{
-		"strength": "strength", "forza": "strength",
-		"circuit": "circuit", "circuito": "circuit",
-		"hiit": "hiit", "emom": "emom", "amrap": "amrap",
-		"mobility": "mobility", "mobilita": "mobility",
-		"endurance": "endurance", "resistenza": "endurance",
-	}
-	minutesRangePattern = regexp.MustCompile(`(\d+)\s*(?:-|–|—|to|a)\s*(\d+)\s*(?:min|minutes|minuti)\b`)
-	minutesPattern      = regexp.MustCompile(`(\d+)\s*(?:min|minutes|minuti)\b`)
-	quotedExercise      = regexp.MustCompile(`(?i)(?:exercise|esercizio)\s+['‘’"]([^'’"]{3,60})['’"]`)
-)
-
-// elementTokens normalizes text for element matching: the movement
-// token sequence with a trailing plural folded on short tokens too,
-// so "pull-ups" meets "pull-up".
-func elementTokens(text string) []string {
-	tokens := movementTokenSequence(text)
-	for i, token := range tokens {
-		if len(token) > 2 && strings.HasSuffix(token, "s") {
-			tokens[i] = token[:len(token)-1]
-		}
-	}
-	return tokens
-}
-
-// candidateForms returns the token forms a candidate matches by:
-// its name, its aliases, and the short forms users actually write —
-// the last two name tokens ("overhead press"), first plus last
-// ("cable fly" for a cable standing fly), a lone cardio-machine
-// token ("treadmill", "elliptical", "bike"), and the Italian names
-// of the cardio machines.
-func candidateForms(candidate MovementCandidate) [][]string {
-	var forms [][]string
-	seen := make(map[string]bool)
-	add := func(sequence []string) {
-		if len(sequence) == 0 {
-			return
-		}
-		key := strings.Join(sequence, " ")
-		if seen[key] {
-			return
-		}
-		seen[key] = true
-		forms = append(forms, sequence)
-	}
-	name := elementTokens(candidate.Name)
-	add(name)
-	for _, alias := range candidate.Aliases {
-		add(elementTokens(alias))
-	}
-	if len(name) >= 3 {
-		add(name[len(name)-2:])
-		add([]string{name[0], name[len(name)-1]})
-	}
-	for _, token := range name {
-		switch token {
-		case "treadmill":
-			add([]string{"treadmill"})
-			add([]string{"tapis"})
-			add([]string{"tapis", "roulant"})
-		case "elliptical":
-			add([]string{"elliptical"})
-			add([]string{"ellittica"})
-		case "bike":
-			add([]string{"bike"})
-			add([]string{"cyclette"})
-			add([]string{"bicicletta"})
-		}
-	}
-	if len(name) >= 2 && name[len(name)-2] == "overhead" && name[len(name)-1] == "press" {
-		add([]string{"military", "press"})
-		add([]string{"lento", "avanti"})
-	}
-	return forms
-}
-
-// elementMention is one matched exercise mention in a prompt part.
-type elementMention struct {
-	name       string
-	start, end int
-	formLength int
-	order      int
-}
-
-// matchElementMentions finds the exercise mentions of a prompt
-// part. The longest form covering a span wins, so "incline push-up"
-// suppresses the bare "push-up" inside it; identical spans keep one
-// candidate, preferring a walking cardio machine for an opener and
-// candidate order otherwise.
-func matchElementMentions(tokens []string, candidates []MovementCandidate) []elementMention {
-	var mentions []elementMention
-	for order, candidate := range candidates {
-		var best *elementMention
-		for _, form := range candidateForms(candidate) {
-			for start := 0; start+len(form) <= len(tokens); start++ {
-				match := true
-				for j, token := range form {
-					if tokens[start+j] != token {
-						match = false
-						break
-					}
-				}
-				if !match {
-					continue
-				}
-				mention := elementMention{
-					name: candidate.Name, start: start, end: start + len(form),
-					formLength: len(form), order: order,
-				}
-				if best == nil || mention.formLength > best.formLength ||
-					(mention.formLength == best.formLength && mention.start < best.start) {
-					copied := mention
-					best = &copied
-				}
-			}
-		}
-		if best != nil {
-			mentions = append(mentions, *best)
-		}
-	}
-	sort.SliceStable(mentions, func(i, j int) bool {
-		if mentions[i].formLength != mentions[j].formLength {
-			return mentions[i].formLength > mentions[j].formLength
-		}
-		// an opener on a cardio machine is walking work, not a run.
-		walkI := strings.Contains(strings.ToLower(mentions[i].name), "walking")
-		walkJ := strings.Contains(strings.ToLower(mentions[j].name), "walking")
-		if walkI != walkJ {
-			return walkI
-		}
-		return mentions[i].order < mentions[j].order
-	})
-	var kept []elementMention
-	for _, mention := range mentions {
-		covered := false
-		for _, other := range kept {
-			if mention.start >= other.start && mention.end <= other.end {
-				covered = true
-				break
-			}
-		}
-		if !covered {
-			kept = append(kept, mention)
-		}
-	}
-	sort.SliceStable(kept, func(i, j int) bool { return kept[i].start < kept[j].start })
-	return kept
-}
-
-// cueBefore reports whether any cue word stands within window
-// tokens before position.
-func cueBefore(tokens []string, position, window int, cues map[string]bool) bool {
-	for i := max(position-window, 0); i < position && i < len(tokens); i++ {
-		if cues[tokens[i]] {
-			return true
-		}
-	}
-	return false
-}
-
-// elementMinutes reads the opener minutes a part asks for: the
-// lower bound of a range ("5-10 minutes" opens with five in a short
-// session), else the single value, else 0.
-func elementMinutes(text string) int {
-	if m := minutesRangePattern.FindStringSubmatch(strings.ToLower(text)); m != nil {
-		if n, err := strconv.Atoi(m[1]); err == nil {
-			return n
-		}
-	}
-	if m := minutesPattern.FindStringSubmatch(strings.ToLower(text)); m != nil {
-		if n, err := strconv.Atoi(m[1]); err == nil {
-			return n
-		}
-	}
-	return 0
-}
-
-// extractPartElements extracts the explicit elements of one prompt
-// part: matched exercises (opener when an opener cue precedes the
-// mention, exclusion when a negation does), muscle focus and
-// methodology asks, and a quoted exercise name the catalog does not
-// know. Matching is deterministic against catalog names and
-// aliases, like explicit-program movements; the model never emits
-// IDs.
-func extractPartElements(text, source string, rank int, candidates []MovementCandidate, methodologies []model.Methodology) []pipeline.ExplicitElement {
-	if strings.TrimSpace(text) == "" {
+// derivedElements returns the elements the derivation extracted
+// and correlated, request part first. The derivation's muscle and
+// methodology results join as request-part elements when the
+// extraction did not already name them, so their wins are recorded
+// instead of incidental (Q-010). Without a derivation there are no
+// elements: extraction never runs on composed or summary text.
+func derivedElements(req TrainingGenerationRequest) []pipeline.ExplicitElement {
+	if req.Derived == nil {
 		return nil
 	}
-	tokens := elementTokens(text)
-	var elements []pipeline.ExplicitElement
-	openerTaken := false
-	for _, mention := range matchElementMentions(tokens, candidates) {
-		element := pipeline.ExplicitElement{
-			Kind: "exercise", Name: mention.name, Source: source, Rank: rank, Matched: true,
-		}
-		switch {
-		case cueBefore(tokens, mention.start, 4, negationCues):
-			element.Kind = "exclusion"
-		case !openerTaken && cueBefore(tokens, mention.start, 12, openerCues):
-			element.Kind = "opener"
-			element.Minutes = elementMinutes(text)
-			openerTaken = true
-		}
-		elements = append(elements, element)
+	elements := append([]pipeline.ExplicitElement{}, req.Derived.Elements...)
+	have := make(map[string]bool, len(elements))
+	for _, element := range elements {
+		have[element.Kind+":"+element.Name+":"+element.Source] = true
 	}
-	// a quoted exercise the catalog does not carry stays recorded
-	// as unmatched: the hard floor blocks it by name, never in
-	// silence.
-	if m := quotedExercise.FindStringSubmatch(text); m != nil {
-		name := strings.TrimSpace(m[1])
-		known := false
-		for _, element := range elements {
-			if strings.EqualFold(element.Name, name) {
-				known = true
-			}
-		}
-		if !known {
+	for _, muscle := range req.Derived.Muscles {
+		if !have["muscle:"+muscle+":request"] {
 			elements = append(elements, pipeline.ExplicitElement{
-				Kind: "exercise", Name: name, Source: source, Rank: rank,
+				Kind: "muscle", Name: muscle, Muscle: muscle, Source: "request", Rank: rankRequest,
 			})
 		}
 	}
-	// a generic cardio exclusion ("no cardio today") is an element
-	// of its own: it outranks a lower-rank cardio opener.
-	for i, token := range tokens {
-		if token == "cardio" && cueBefore(tokens, i, 3, negationCues) {
-			elements = append(elements, pipeline.ExplicitElement{
-				Kind: "exclusion", Name: "cardio", Source: source, Rank: rank,
-			})
-			break
-		}
-	}
-	seenMuscle := make(map[string]bool)
-	for i, token := range tokens {
-		muscle, ok := muscleWords[token]
-		if !ok || seenMuscle[muscle] {
-			continue
-		}
-		seenMuscle[muscle] = true
-		kind := "muscle"
-		if cueBefore(tokens, i, 3, negationCues) {
-			kind = "exclusion"
-		}
+	if req.Derived.Methodology != "" && !have["methodology:"+req.Derived.Methodology+":request"] {
 		elements = append(elements, pipeline.ExplicitElement{
-			Kind: kind, Name: muscle, Muscle: muscle, Source: source, Rank: rank,
-		})
-	}
-	validMethodology := make(map[string]bool, len(methodologies))
-	for _, m := range methodologies {
-		validMethodology[m.ID] = true
-	}
-	seenMethodology := make(map[string]bool)
-	for _, token := range tokens {
-		id, ok := methodologyWords[token]
-		if !ok || seenMethodology[id] || (len(validMethodology) > 0 && !validMethodology[id]) {
-			continue
-		}
-		seenMethodology[id] = true
-		elements = append(elements, pipeline.ExplicitElement{
-			Kind: "methodology", Name: id, Methodology: id, Source: source, Rank: rank,
+			Kind: "methodology", Name: req.Derived.Methodology,
+			Methodology: req.Derived.Methodology, Source: "request", Rank: rankRequest,
 		})
 	}
 	return elements
 }
 
-// extractExplicitElements extracts the elements of both composed
-// parts, request first. The derivation's muscle and methodology
-// results join as request-part elements when the text scan missed
-// them, so their wins are recorded instead of incidental (Q-010).
-func extractExplicitElements(req TrainingGenerationRequest) []pipeline.ExplicitElement {
-	requestText, gymText := promptParts(req)
-	candidates := elementCandidates(req)
-	elements := extractPartElements(requestText, "request", rankRequest, candidates, req.Methodologies)
-	elements = append(elements, extractPartElements(gymText, "gym", rankGym, candidates, req.Methodologies)...)
-	if req.Derived != nil {
-		have := make(map[string]bool, len(elements))
-		for _, element := range elements {
-			have[element.Kind+":"+element.Name+":"+element.Source] = true
-		}
-		for _, muscle := range req.Derived.Muscles {
-			if !have["muscle:"+muscle+":request"] {
-				elements = append(elements, pipeline.ExplicitElement{
-					Kind: "muscle", Name: muscle, Muscle: muscle, Source: "request", Rank: rankRequest,
-				})
+// exclusionBans reports whether an exclusion element bans a pool
+// exercise: by exercise ID, by the equipment it needs, by its
+// movement pattern, or by an excluded primary muscle. Correlation
+// bound the exclusion to exactly one of those identities, so a
+// named exercise never bans its whole pattern and a generic
+// category never bans by name.
+func exclusionBans(element pipeline.ExplicitElement, ex model.Exercise) bool {
+	switch {
+	case element.ExerciseID != "":
+		return element.ExerciseID == ex.ID
+	case element.EquipmentID != "":
+		for _, equipment := range ex.Equipment {
+			if equipment == element.EquipmentID {
+				return true
 			}
 		}
-		if req.Derived.Methodology != "" && !have["methodology:"+req.Derived.Methodology+":request"] {
-			elements = append(elements, pipeline.ExplicitElement{
-				Kind: "methodology", Name: req.Derived.Methodology,
-				Methodology: req.Derived.Methodology, Source: "request", Rank: rankRequest,
-			})
+		return false
+	case element.Pattern != "":
+		for _, pattern := range ex.MovementPattern {
+			if pattern == element.Pattern {
+				return true
+			}
 		}
-	}
-	return elements
-}
-
-// isCardioExercise reports whether an exercise is machine cardio
-// work, the shape a generic cardio exclusion bans.
-func isCardioExercise(ex model.Exercise) bool {
-	for _, pattern := range ex.MovementPattern {
-		if pattern == "Cardio" {
-			return true
+		return false
+	case element.Muscle != "":
+		for _, muscle := range ex.PrimaryMuscles {
+			if muscle == element.Muscle {
+				return true
+			}
 		}
+		return false
 	}
 	return false
 }
 
-// resolveElements turns extracted elements into soft pins against
+// resolveElements turns derived elements into soft pins against
 // the servable pool, applying rank and the hard floors. An element
 // the pool cannot serve substitutes same-pattern, same-muscle work
 // when the catalog knows it; an unmatched element records the
-// invalid-exercise hard floor. Every loss records its conflict.
+// correlation hard floor with its true reason. Alternatives pin
+// the first servable one in mention order; the unchosen ones are
+// recorded on the element, never as conflicts. Every loss records
+// its conflict.
 func resolveElements(elements []pipeline.ExplicitElement, req TrainingGenerationRequest, explicitProgram bool) elementResolution {
 	resolution := elementResolution{
 		elements: elements, excludedID: make(map[string]bool),
 		excludedMuscles: make(map[string]bool),
 		poolByID:        make(map[string]model.Exercise, len(req.WorkExercises)),
 	}
-	poolByName := make(map[string]model.Exercise, len(req.WorkExercises))
 	for _, ex := range req.WorkExercises {
-		poolByName[util.NormalizeIDText(ex.Name)] = ex
 		resolution.poolByID[ex.ID] = ex
 	}
-	catalogByName := make(map[string]model.Exercise, len(req.ElementCatalog))
+	catalogByID := make(map[string]model.Exercise, len(req.ElementCatalog))
 	for _, ex := range req.ElementCatalog {
-		catalogByName[util.NormalizeIDText(ex.Name)] = ex
+		catalogByID[ex.ID] = ex
 	}
-	// exclusions first: a higher-rank exclusion bans its exercise
-	// (and, for generic cardio, every cardio machine) before pins
-	// resolve.
-	type exclusion struct {
-		element pipeline.ExplicitElement
-		cardio  bool
-		name    string
-	}
-	var exclusions []exclusion
+	// exclusions first: a higher-rank exclusion bans its exercise,
+	// equipment, pattern or muscle before pins resolve.
+	var exclusions []pipeline.ExplicitElement
 	for _, element := range elements {
 		if element.Kind != "exclusion" {
 			continue
 		}
-		exclusions = append(exclusions, exclusion{
-			element: element,
-			cardio:  element.Name == "cardio",
-			name:    util.NormalizeIDText(element.Name),
-		})
-		if ex, ok := poolByName[util.NormalizeIDText(element.Name)]; ok {
-			resolution.excludedID[ex.ID] = true
+		exclusions = append(exclusions, element)
+		if !element.Matched {
+			resolution.conflicts = append(resolution.conflicts, pipeline.ConflictRecord{
+				Element: element.Name, Kind: element.Kind, Source: element.Source,
+				Rank: element.Rank, Opponent: "catalog", Winner: "hard_floor",
+				Reason: "not in the catalog, blocked by the hard floor",
+			})
+			continue
 		}
-		if element.Name == "cardio" {
-			// a generic cardio exclusion bans every cardio machine
-			// in the pool, not only the named one (V2).
-			for _, ex := range req.WorkExercises {
-				if isCardioExercise(ex) {
-					resolution.excludedID[ex.ID] = true
-				}
+		for _, ex := range req.WorkExercises {
+			if exclusionBans(element, ex) {
+				resolution.excludedID[ex.ID] = true
 			}
 		}
-		if element.Muscle != "" {
+		if element.ExerciseID == "" && element.EquipmentID == "" &&
+			element.Pattern == "" && element.Muscle != "" {
 			resolution.excludedMuscles[element.Muscle] = true
 		}
 	}
 	pinned := make(map[string]bool)
 	openerPinned := false
 	for _, element := range elements {
-		if element.Kind != "opener" && element.Kind != "exercise" {
+		if element.Kind != "opener" && element.Kind != "exercise" && element.Kind != "finisher" {
 			continue
 		}
 		if explicitProgram {
@@ -523,55 +227,134 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 			}
 			continue
 		}
-		if !element.Matched {
-			resolution.conflicts = append(resolution.conflicts, pipeline.ConflictRecord{
-				Element: element.Name, Kind: element.Kind, Source: element.Source,
-				Rank: element.Rank, Opponent: "catalog", Winner: "hard_floor",
-				Reason: "invalid_exercise: not in the catalog, blocked by the hard floor",
-			})
-			continue
+		// the mention and its alternatives, in mention order: the
+		// first servable, unbanned reading pins.
+		type reading struct {
+			mention, name, exerciseID, equipmentID string
+			matched                                bool
 		}
-		exercise, inPool := poolByName[util.NormalizeIDText(element.Name)]
-		// rank: a higher-rank exclusion over this exercise wins.
-		banned := false
-		for _, ex := range exclusions {
-			if ex.element.Rank <= element.Rank {
+		readings := []reading{{
+			mention: element.Mention, name: element.Name,
+			exerciseID: element.ExerciseID, equipmentID: element.EquipmentID,
+			matched: element.Matched,
+		}}
+		for _, alt := range element.Alternatives {
+			readings = append(readings, reading{
+				mention: alt.Mention, name: alt.Name,
+				exerciseID: alt.ExerciseID, equipmentID: alt.EquipmentID,
+				matched: alt.Matched,
+			})
+		}
+		var chosen *reading
+		var bannedBy *pipeline.ExplicitElement
+		anyMatched := false
+		for i := range readings {
+			r := &readings[i]
+			if !r.matched || r.exerciseID == "" {
 				continue
 			}
-			if ex.name == util.NormalizeIDText(element.Name) || (ex.cardio && inPool && isCardioExercise(exercise)) {
-				resolution.conflicts = append(resolution.conflicts, pipeline.ConflictRecord{
-					Element: element.Name, Kind: element.Kind, Source: element.Source,
-					Rank: element.Rank, Opponent: "higher-rank element", Winner: ex.element.Source,
-					Reason:     fmt.Sprintf("the %s part outranks the %s part", ex.element.Source, element.Source),
-					ExerciseID: exercise.ID,
-				})
-				if inPool {
-					resolution.excludedID[exercise.ID] = true
+			anyMatched = true
+			exercise, inPool := resolution.poolByID[r.exerciseID]
+			banned := false
+			for j := range exclusions {
+				exclusion := &exclusions[j]
+				if exclusion.Rank <= element.Rank || !exclusion.Matched {
+					continue
 				}
-				banned = true
+				probe := exercise
+				if !inPool {
+					probe = catalogByID[r.exerciseID]
+				}
+				if exclusionBans(*exclusion, probe) ||
+					(exclusion.ExerciseID != "" && exclusion.ExerciseID == r.exerciseID) {
+					banned = true
+					bannedBy = exclusion
+					break
+				}
+			}
+			if banned {
+				continue
+			}
+			if inPool && !pinned[r.exerciseID] {
+				chosen = r
+				break
+			}
+			if inPool && pinned[r.exerciseID] {
+				chosen = r
 				break
 			}
 		}
-		if banned {
+		servable := false
+		for _, r := range readings {
+			if r.matched && r.exerciseID != "" {
+				if _, ok := resolution.poolByID[r.exerciseID]; ok {
+					servable = true
+				}
+			}
+		}
+		// An equipment mention serving many catalog exercises
+		// registers the equipment without a pin: there is no
+		// single exercise to open with, and the ambiguity is
+		// recorded instead of guessed.
+		if chosen == nil && element.Matched && element.ExerciseID == "" &&
+			element.EquipmentID != "" && len(element.Alternatives) == 0 {
+			resolution.conflicts = append(resolution.conflicts, pipeline.ConflictRecord{
+				Element: element.Name, Kind: element.Kind, Source: element.Source,
+				Rank: element.Rank, Opponent: "equipment", Winner: "hard_floor",
+				Reason: "the equipment mention serves many exercises, no single exercise to pin",
+			})
 			continue
 		}
-		if !inPool {
-			// hard floor: the equipment is absent (or retrieval
-			// could not serve it). Substitute same-muscle work
-			// from the pool and record the block; the impossible
-			// exercise never appears.
-			catalogExercise, inCatalog := catalogByName[util.NormalizeIDText(element.Name)]
-			substitute, found := substitutionFor(catalogExercise, req.WorkExercises, pinned)
-			reason := "not available with this equipment, blocked by the hard floor"
-			if !inCatalog {
-				reason = "invalid_exercise: not in the catalog, blocked by the hard floor"
+		if chosen == nil && bannedBy != nil && servable {
+			// every servable reading was banned by a higher rank:
+			// the rank record stands, and the banned exercises stay
+			// out of the session.
+			for _, r := range readings {
+				if r.exerciseID != "" {
+					if _, inPool := resolution.poolByID[r.exerciseID]; inPool {
+						resolution.excludedID[r.exerciseID] = true
+					}
+				}
+			}
+			resolution.conflicts = append(resolution.conflicts, pipeline.ConflictRecord{
+				Element: element.Name, Kind: element.Kind, Source: element.Source,
+				Rank: element.Rank, Opponent: "higher-rank element", Winner: bannedBy.Source,
+				Reason:     fmt.Sprintf("the %s part outranks the %s part", bannedBy.Source, element.Source),
+				ExerciseID: element.ExerciseID,
+			})
+			continue
+		}
+		if chosen == nil {
+			// hard floor. The reason names only what was checked:
+			// an unmatched mention correlated with nothing in the
+			// catalog; a matched exercise the catalog slice carries
+			// is blocked by its equipment; a matched exercise
+			// without a catalog slice is honestly not in the
+			// servable pool. Substitution runs on the first
+			// catalog reading, never on a zero value.
+			reason := "not in the catalog, blocked by the hard floor"
+			opponent := "catalog"
+			var substitute model.Exercise
+			found := false
+			if anyMatched {
+				reason = "not in the servable pool, blocked by the hard floor"
+				opponent = "equipment"
+				for _, r := range readings {
+					catalogExercise, inCatalog := catalogByID[r.exerciseID]
+					if !inCatalog {
+						continue
+					}
+					reason = "not available with this equipment, blocked by the hard floor"
+					substitute, found = substitutionFor(catalogExercise, req.WorkExercises, pinned)
+					break
+				}
 			}
 			if found {
 				reason += "; substituted with " + substitute.Name
 			}
 			resolution.conflicts = append(resolution.conflicts, pipeline.ConflictRecord{
 				Element: element.Name, Kind: element.Kind, Source: element.Source,
-				Rank: element.Rank, Opponent: "equipment", Winner: "hard_floor",
+				Rank: element.Rank, Opponent: opponent, Winner: "hard_floor",
 				Reason: reason, ExerciseID: substitute.ID,
 			})
 			if found && !pinned[substitute.ID] {
@@ -584,9 +367,13 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 			}
 			continue
 		}
+		exercise := resolution.poolByID[chosen.exerciseID]
 		if pinned[exercise.ID] {
 			continue
 		}
+		element.Name = chosen.name
+		element.ExerciseID = chosen.exerciseID
+		element.EquipmentID = chosen.equipmentID
 		if element.Kind == "opener" && openerPinned {
 			// two openers compete for the first slot: the first
 			// (highest rank, earliest mention) keeps it, the
@@ -605,7 +392,6 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 				element.Minutes = 5
 			}
 		}
-		element.ExerciseID = exercise.ID
 		pinned[exercise.ID] = true
 		resolution.pins = append(resolution.pins, softPin{element: element, exercise: exercise})
 	}
@@ -613,9 +399,11 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 	// bound, so the trajectory reads element -> exercise directly.
 	for i := range resolution.elements {
 		for _, pin := range resolution.pins {
-			if resolution.elements[i].Name == pin.element.Name &&
-				resolution.elements[i].Source == pin.element.Source {
+			if resolution.elements[i].Mention == pin.element.Mention &&
+				resolution.elements[i].Source == pin.element.Source &&
+				resolution.elements[i].Kind == pin.element.Kind {
 				resolution.elements[i].ExerciseID = pin.exercise.ID
+				resolution.elements[i].Name = pin.element.Name
 			}
 		}
 	}
@@ -688,6 +476,10 @@ func elementPromptNote(resolution elementResolution, patterns []string) string {
 			lines = append(lines, fmt.Sprintf(
 				"- Opener: %s (%s) first, %d minutes, outside the work-exercise budget. It must be in the session.",
 				pin.exercise.Name, pin.exercise.ID, pin.element.Minutes))
+		case "finisher":
+			lines = append(lines, fmt.Sprintf(
+				"- Finisher: %s (%s) last. It must be in the session.",
+				pin.exercise.Name, pin.exercise.ID))
 		default:
 			lines = append(lines, fmt.Sprintf(
 				"- Named exercise: %s (%s) must be in the session.",
@@ -700,7 +492,7 @@ func elementPromptNote(resolution elementResolution, patterns []string) string {
 		}
 	}
 	for id := range resolution.excludedID {
-		lines = append(lines, fmt.Sprintf("- Excluded by a higher-rank request: %s must not be in the session.", id))
+		lines = append(lines, fmt.Sprintf("- Excluded by a higher-rank request: %s must not be in the session and must not be mentioned in the summary or copy as part of it.", id))
 	}
 	for muscle := range resolution.excludedMuscles {
 		lines = append(lines, fmt.Sprintf("- Excluded muscle: no %s work in this session.", muscle))
@@ -1138,10 +930,6 @@ func conflictSentence(record pipeline.ConflictRecord, language string) string {
 // trained muscle would claim, and the reservation a never-muscle
 // exclusion overrules. The prompt wins each, recorded.
 func elementContextConflicts(req TrainingGenerationRequest, resolution elementResolution) []pipeline.ConflictRecord {
-	requestText, gymText := promptParts(req)
-	text := strings.ToLower(requestText + "\n" + gymText)
-	onlyAsk := strings.Contains(text, " only") || strings.Contains(text, "solo ") ||
-		strings.Contains(text, "only ") || strings.Contains(text, "soltanto")
 	recentMuscles := make(map[string]bool)
 	poolByID := make(map[string]model.Exercise, len(req.WorkExercises))
 	for _, ex := range req.WorkExercises {
@@ -1166,7 +954,7 @@ func elementContextConflicts(req TrainingGenerationRequest, resolution elementRe
 	var records []pipeline.ConflictRecord
 	for _, element := range resolution.elements {
 		switch {
-		case element.Kind == "muscle" && onlyAsk:
+		case element.Kind == "muscle" && element.OnlyAsk:
 			records = append(records, pipeline.ConflictRecord{
 				Element: element.Name, Kind: element.Kind, Source: element.Source,
 				Rank: element.Rank, Opponent: "coverage threshold", Winner: "prompt",

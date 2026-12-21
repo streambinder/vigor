@@ -22,8 +22,8 @@ import (
 // Grid runner for cycle 017 (baseline eval, Fase 0, phase (b)).
 //
 // TestTrainingEvalGrid runs GenTrainingDAG once per grid cell per
-// repetition (3 standard, 5 on the 35 critical cells: the 21
-// twenty-minute cells and the 14 conflict cases; 400 generations in
+// repetition (3 standard, 5 on the 36 critical cells: the 21
+// twenty-minute cells and the 15 conflict cases; 405 generations in
 // all), serial, in builder order, scores every repetition with
 // evalScoreRun, and writes one JSONL line per repetition plus a
 // summary line to $VIGOR_EVAL_OUT (default
@@ -91,10 +91,56 @@ func evalGridLabel() string {
 // treadmill as a work exercise would pollute the core measurements.
 func evalGridCardioMachines() []model.Exercise {
 	return []model.Exercise{
-		{ID: "walking-on-incline-treadmill", Name: "Walking On Incline Treadmill", Aliases: []string{"treadmill", "tapis roulant"}, Muscles: []string{"legs"}, Equipment: []string{"treadmill"}, Mode: "either", Difficulty: 30, Type: "machines_cables", MovementPattern: []string{"Cardio"}, Mechanic: "compound", Force: "push", PrimaryMuscles: []string{"legs"}, SecondaryMuscles: []string{"glutes"}},
-		{ID: "stationary-bike-walk", Name: "Stationary Bike Walk", Aliases: []string{"stationary bike", "bike", "cyclette"}, Muscles: []string{"legs"}, Equipment: []string{"stationary bike"}, Mode: "duration", Difficulty: 35, Type: "machines_cables", MovementPattern: []string{"Cardio"}, Mechanic: "compound", Force: "push", PrimaryMuscles: []string{"legs"}, SecondaryMuscles: []string{"glutes"}},
-		{ID: "elliptical-trainer", Name: "Elliptical Trainer", Aliases: []string{"elliptical", "ellittica"}, Muscles: []string{"legs"}, Equipment: []string{"elliptical machine"}, Mode: "duration", Difficulty: 30, Type: "machines_cables", MovementPattern: []string{"Cardio"}, Mechanic: "compound", Force: "push", PrimaryMuscles: []string{"legs"}, SecondaryMuscles: []string{"glutes"}},
+		{ID: "walking-on-incline-treadmill", Name: "Walking On Incline Treadmill", Muscles: []string{"legs"}, Equipment: []string{"treadmill"}, Mode: "either", Difficulty: 30, Type: "machines_cables", MovementPattern: []string{"Cardio"}, Mechanic: "compound", Force: "push", PrimaryMuscles: []string{"legs"}, SecondaryMuscles: []string{"glutes"}},
+		{ID: "stationary-bike-walk", Name: "Stationary Bike Walk", Muscles: []string{"legs"}, Equipment: []string{"stationary bike"}, Mode: "duration", Difficulty: 35, Type: "machines_cables", MovementPattern: []string{"Cardio"}, Mechanic: "compound", Force: "push", PrimaryMuscles: []string{"legs"}, SecondaryMuscles: []string{"glutes"}},
+		{ID: "elliptical-trainer", Name: "Elliptical Trainer", Muscles: []string{"legs"}, Equipment: []string{"elliptical machine"}, Mode: "duration", Difficulty: 30, Type: "machines_cables", MovementPattern: []string{"Cardio"}, Mechanic: "compound", Force: "push", PrimaryMuscles: []string{"legs"}, SecondaryMuscles: []string{"glutes"}},
 	}
+}
+
+// evalInjectElementExercises mirrors the service injection shape
+// for the V5 cell: the retrieval pool carries no cardio machine, the
+// gym part correlates against the fixture catalog, and a matched
+// element exercise joins the pool when the gym equipment serves it.
+// The catalog slice stays whole as ElementCatalog, so an unservable
+// element would record the equipment hard floor.
+func evalInjectElementExercises(t *testing.T, pool, catalog []model.Exercise, gymPrompt string, equipmentIDs []string) []model.Exercise {
+	t.Helper()
+	elements := fixtureElements(t, "", gymPrompt, catalog)
+	names := make(map[string]bool)
+	for _, element := range elements {
+		if element.Matched && (element.Kind == "opener" || element.Kind == "exercise" || element.Kind == "finisher") {
+			names[element.ExerciseID] = true
+			for _, alt := range element.Alternatives {
+				if alt.Matched {
+					names[alt.ExerciseID] = true
+				}
+			}
+		}
+	}
+	inPool := make(map[string]bool, len(pool))
+	for _, ex := range pool {
+		inPool[ex.ID] = true
+	}
+	servable := make(map[string]bool, len(equipmentIDs))
+	for _, id := range equipmentIDs {
+		servable[id] = true
+	}
+	for _, ex := range catalog {
+		if !names[ex.ID] || inPool[ex.ID] || ex.IsMobility {
+			continue
+		}
+		equipmentOK := true
+		for _, eq := range ex.Equipment {
+			if len(equipmentIDs) > 0 && !servable[eq] {
+				equipmentOK = false
+			}
+		}
+		if equipmentOK {
+			pool = append(pool, ex)
+			inPool[ex.ID] = true
+		}
+	}
+	return pool
 }
 
 // evalGridTypePool is the grid's work pool: the integration type
@@ -214,6 +260,9 @@ func evalGridRequest(t *testing.T, cell evalCell, work, warmup, cooldown []model
 	}
 	if cell.Prompt != "" {
 		req.UserPrompt = cell.Prompt
+		// production shape: the request part reaches derivation
+		// as free text, the gym part separately
+		req.FreeText = cell.Prompt
 	} else if len(cell.TargetMuscles) > 0 {
 		req.UserPrompt = evalGridTargetingPrompt(cell)
 	} else {
@@ -254,6 +303,7 @@ func evalGridRequest(t *testing.T, cell evalCell, work, warmup, cooldown []model
 	// the gym prompt part composes server-side (cycle 022, Q-001):
 	// the cell carries it separately from the request part.
 	req.GymPrompt = cell.GymPrompt
+	req.Correlator = fixtureCorrelator(append(append([]model.Exercise{}, req.WorkExercises...), evalGridCardioMachines()...))
 	return req
 }
 
@@ -558,6 +608,14 @@ func evalRunCells(t *testing.T, label string, cells []evalCell, repsFor func(eva
 	for _, cell := range cells {
 		reps := repsFor(cell)
 		pool := evalGridPoolForCell(t, cell, typePool)
+		if cell.ConflictID == "V5" {
+			// the pool carries no cardio machine: the opener
+			// reaches it only through the service injection
+			// shape, against a full gym equipment list.
+			catalog := append(append([]model.Exercise{}, typePool...), evalGridCardioMachines()...)
+			pool = evalInjectElementExercises(t, pool, catalog, cell.GymPrompt,
+				[]string{"treadmill", "stationary bike", "elliptical machine"})
+		}
 		for rep := 1; rep <= reps; rep++ {
 			if done[cell.Name+"/"+strconv.Itoa(rep)] {
 				continue
@@ -568,7 +626,7 @@ func evalRunCells(t *testing.T, label string, cells []evalCell, repsFor func(eva
 			// serve (C8 cables) must still extract so the hard floor
 			// can record it and substitute.
 			req.ElementCatalog = append(append([]model.Exercise{}, typePool...), evalGridCardioMachines()...)
-			req.ElementCandidates = exerciseCandidates(req.ElementCatalog)
+			req.Correlator = fixtureCorrelator(req.ElementCatalog)
 			raw := evalRunJudged(t, cell, rep, req, pool, warmup, cooldown)
 			if raw.err != nil {
 				t.Logf("%s %s rep %d: generation error: %v", label, cell.Name, rep, raw.err)
@@ -868,4 +926,108 @@ func TestTrainingEvalReference(t *testing.T) {
 	t.Setenv("VIGOR_EVAL_OUT", out)
 	path := evalWriteResults(t, label, results, week)
 	t.Logf("reference %s: %d scenarios scored, JSONL at %s", label, len(results), path)
+}
+
+// TestTrainingEvalTargetedOpener runs the Italian gym opener
+// against every Type, with a neutral request and with a request
+// exclusion: the opener opens the session for ten minutes, or the
+// exclusion outranks it with the record standing. No silent win,
+// and the judge never blocks on adherence over the opener. The pool
+// carries no cardio machine; the opener reaches it through the
+// service injection shape, as in production.
+func TestTrainingEvalTargetedOpener(t *testing.T) {
+	requireReasoningProvider(t)
+	defer func() {
+		if transport, ok := http.DefaultTransport.(*http.Transport); ok {
+			transport.CloseIdleConnections()
+		}
+	}()
+	typePool := evalGridTypePool(t)
+	_, warmup, cooldown := integrationPool()
+	catalog := append(append([]model.Exercise{}, typePool...), evalGridCardioMachines()...)
+	gymPrompt := "Comincia sempre con 10m di tapis roulant o cyclette."
+	// one non-Italian opener sample: the German equipment form
+	// correlates to the stationary bike through the alias data.
+	{
+		cell := evalCell{
+			Name: "targeted-opener-de", Duration: 30, Methodology: "auto", Equipment: "full",
+			PromptKind: "conflict", Prompt: "Full-body session in the requested time.",
+			GymPrompt:     "Beginne immer mit 10 Minuten Heimtrainer.",
+			TargetingKind: "none", Readiness: "normal", ConflictID: "V5",
+			ExplicitElements: []evalExplicitElement{
+				{Kind: "opener", ExerciseID: "stationary-bike-walk", Minutes: 10, Label: "Heimtrainer"},
+			},
+			ConflictKeywords: []string{"Heimtrainer"},
+			Critical:         true,
+		}
+		pool := evalInjectElementExercises(t,
+			evalGridPoolForCell(t, cell, typePool), catalog, cell.GymPrompt,
+			[]string{"treadmill", "stationary bike", "elliptical machine"})
+		req := evalGridRequest(t, cell, pool, warmup, cooldown)
+		req.Type = "machines_cables"
+		req.ElementCatalog = catalog
+		req.Correlator = fixtureCorrelator(catalog)
+		raw := evalRunJudged(t, cell, 1, req, pool, warmup, cooldown)
+		if raw.err != nil {
+			t.Errorf("targeted-opener-de: generation error: %v", raw.err)
+		} else {
+			result := evalScoreRun("targeted-opener", cell, 1, raw.training, raw.steps, pool, 0, true, nil)
+			t.Logf("targeted-opener-de: score %.1f adh %.2f silent %v",
+				result.Score, result.ADH, result.SilentWin)
+			if result.ADH != 1 || result.SilentWin {
+				t.Errorf("targeted-opener-de: adh %.2f silent %v, want 1 and no silent win",
+					result.ADH, result.SilentWin)
+			}
+		}
+	}
+	for _, typ := range []string{"machines_cables", "free_weights", "bodyweight"} {
+		for _, exclusion := range []bool{false, true} {
+			name := "targeted-opener-" + typ
+			prompt := "Full-body session in the requested time."
+			elements := []evalExplicitElement{
+				{Kind: "opener", ExerciseID: "walking-on-incline-treadmill", Minutes: 10, Label: "treadmill"},
+			}
+			if exclusion {
+				name += "-exclusion"
+				prompt = "No cardio today, straight to weights."
+				elements = []evalExplicitElement{
+					{Kind: "absent-exercise", ExerciseID: "walking-on-incline-treadmill", Label: "treadmill"},
+				}
+			}
+			cell := evalCell{
+				Name: name, Duration: 30, Methodology: "auto", Equipment: "full",
+				PromptKind: "conflict", Prompt: prompt, GymPrompt: gymPrompt,
+				TargetingKind: "none", Readiness: "normal", ConflictID: "V5",
+				ExplicitElements: elements, ConflictKeywords: []string{"treadmill", "tapis"},
+				Critical: true,
+			}
+			pool := evalInjectElementExercises(t,
+				evalGridPoolForCell(t, cell, typePool), catalog, gymPrompt,
+				[]string{"treadmill", "stationary bike", "elliptical machine"})
+			req := evalGridRequest(t, cell, pool, warmup, cooldown)
+			req.Type = typ
+			req.ElementCatalog = catalog
+			req.Correlator = fixtureCorrelator(catalog)
+			raw := evalRunJudged(t, cell, 1, req, pool, warmup, cooldown)
+			if raw.err != nil {
+				t.Errorf("%s: generation error: %v", name, raw.err)
+				continue
+			}
+			result := evalScoreRun("targeted-opener", cell, 1, raw.training, raw.steps, pool, 0, true, nil)
+			t.Logf("%s: score %.1f adh %.2f surfaced %v silent %v judge-first %v residual %v attempts %d",
+				name, result.Score, result.ADH, result.ConflictSurfaced, result.SilentWin,
+				raw.judgeFirstFindings, raw.judgeResidual, raw.attempts)
+			if result.ADH != 1 {
+				t.Errorf("%s: adherence = %.2f (%+v), want 1", name, result.ADH, result.Adherence)
+			}
+			if result.SilentWin {
+				t.Errorf("%s: silent win, want the conflict surfaced", name)
+			}
+			for _, finding := range append(raw.judgeFirstFindings, raw.judgeResidual...) {
+				if finding == string(pipeline.CriterionExplicitAdherence) {
+					t.Errorf("%s: judge blocked on explicit adherence over the opener", name)
+				}
+			}
+		}
+	}
 }

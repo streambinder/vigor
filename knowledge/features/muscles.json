@@ -2,7 +2,6 @@
   {
     "id": "chest",
     "aliases": [
-      "chest",
       "pecs",
       "pectorals",
       "petto",
@@ -16,7 +15,19 @@
       "peito",
       "peitorais",
       "грудь",
-      "грудные"
+      "грудные",
+      "\u80f8\u808c",
+      "\u80f8\u5927\u808c",
+      "\u4e0a\u80f8",
+      "\u80f8\u7b4b",
+      "\u5927\u80f8\u7b4b",
+      "\u4e0a\u90e8\u80f8\u7b4b",
+      "\uac00\uc2b4",
+      "\ub300\ud749\uadfc",
+      "\uc717\uac00\uc2b4",
+      "peitoral",
+      "pectoral",
+      "Brustmuskel"
     ],
     "context": {
       "applies_when": [
@@ -49,7 +60,6 @@
   {
     "id": "back",
     "aliases": [
-      "back",
       "lats",
       "latissimus",
       "traps",
@@ -66,7 +76,26 @@
       "costas",
       "dorsais",
       "спина",
-      "широчайшие"
+      "широчайшие",
+      "\u80cc\u90e8",
+      "\u80cc\u9614\u808c",
+      "\u659c\u65b9\u808c",
+      "\u4e0b\u80cc",
+      "\u80cc\u7b4b",
+      "\u5e83\u80cc\u7b4b",
+      "\u50e7\u5e3d\u7b4b",
+      "\u8170",
+      "\ub4f1",
+      "\uad11\ubc30\uadfc",
+      "\uc2b9\ubaa8\uadfc",
+      "\ud5c8\ub9ac",
+      "dorsal",
+      "trapezi",
+      "trapecio",
+      "trap\u00e8zes",
+      "R\u00fcckenmuskeln",
+      "trap\u00e9zios",
+      "\u0442\u0440\u0430\u043f\u0435\u0446\u0438\u044f"
     ],
     "context": {
       "applies_when": [
@@ -99,7 +128,6 @@
   {
     "id": "shoulders",
     "aliases": [
-      "shoulders",
       "delts",
       "deltoids",
       "spalle",
@@ -107,12 +135,30 @@
       "hombros",
       "deltoides",
       "épaules",
-      "deltoïdes",
       "Schultern",
       "Deltamuskeln",
       "ombros",
       "плечи",
-      "дельты"
+      "дельты",
+      "\u80a9\u90e8",
+      "\u4e09\u89d2\u808c",
+      "\u524d\u675f",
+      "\u4e2d\u675f",
+      "\u540e\u675f",
+      "\u80a9",
+      "\u4e09\u89d2\u7b4b",
+      "\u524d\u90e8\u4e09\u89d2\u7b4b",
+      "\u4e2d\u90e8\u4e09\u89d2\u7b4b",
+      "\u5f8c\u90e8\u4e09\u89d2\u7b4b",
+      "\uc5b4\uae68",
+      "\uc0bc\uac01\uadfc",
+      "\uc804\uba74 \uc0bc\uac01\uadfc",
+      "\uce21\uba74 \uc0bc\uac01\uadfc",
+      "\ud6c4\uba74 \uc0bc\uac01\uadfc",
+      "deltoide",
+      "Deltamuskel",
+      "ombro",
+      "shoulder"
     ],
     "context": {
       "applies_when": [
@@ -145,7 +191,6 @@
   {
     "id": "arms",
     "aliases": [
-      "arms",
       "biceps",
       "triceps",
       "forearms",
@@ -153,8 +198,6 @@
       "bicipiti",
       "tricipiti",
       "brazos",
-      "bíceps",
-      "tríceps",
       "bras",
       "Arme",
       "Bizeps",
@@ -162,7 +205,28 @@
       "braços",
       "руки",
       "бицепс",
-      "трицепс"
+      "трицепс",
+      "\u624b\u81c2",
+      "\u80b1\u4e8c\u5934\u808c",
+      "\u80b1\u4e09\u5934\u808c",
+      "\u524d\u81c2",
+      "\u8155",
+      "\u4e0a\u8155\u4e8c\u982d\u7b4b",
+      "\u4e0a\u8155\u4e09\u982d\u7b4b",
+      "\u524d\u8155",
+      "\ud314",
+      "\uc774\ub450\uadfc",
+      "\uc0bc\ub450\uadfc",
+      "\uc804\uc644\uadfc",
+      "bicipite",
+      "tricipite",
+      "antebrazo",
+      "avant-bras",
+      "Unterarm",
+      "bra\u00e7o",
+      "antebra\u00e7o",
+      "\u043f\u0440\u0435\u0434\u043f\u043b\u0435\u0447\u044c\u0435",
+      "arm"
     ],
     "context": {
       "applies_when": [
@@ -195,7 +259,6 @@
   {
     "id": "core",
     "aliases": [
-      "core",
       "abs",
       "abdominals",
       "obliques",
@@ -211,7 +274,24 @@
       "oblíquos",
       "пресс",
       "кор",
-      "косые"
+      "косые",
+      "\u6838\u5fc3",
+      "\u8179\u808c",
+      "\u8179\u76f4\u808c",
+      "\u8179\u659c\u808c",
+      "\u4f53\u5e79",
+      "\u8179\u7b4b",
+      "\u8179\u76f4\u7b4b",
+      "\u8179\u659c\u7b4b",
+      "\ucf54\uc5b4",
+      "\ubcf5\uadfc",
+      "\ubcf5\uc9c1\uadfc",
+      "\ubcf5\uc0ac\uadfc",
+      "addome",
+      "abdomen",
+      "Bauchmuskel",
+      "abdominal",
+      "\u0436\u0438\u0432\u043e\u0442"
     ],
     "context": {
       "applies_when": [
@@ -241,7 +321,6 @@
   {
     "id": "glutes",
     "aliases": [
-      "glutes",
       "gluteus",
       "buttocks",
       "hips",
@@ -256,7 +335,23 @@
       "Hüfte",
       "quadril",
       "ягодицы",
-      "бёдра"
+      "бёдра",
+      "\u81c0\u90e8",
+      "\u81c0\u5927\u808c",
+      "\u81c0\u4e2d\u808c",
+      "\u9acb\u90e8",
+      "\u304a\u5c3b",
+      "\u5927\u81c0\u7b4b",
+      "\u4e2d\u81c0\u7b4b",
+      "\u80a1\u95a2\u7bc0",
+      "\uc5c9\ub369\uc774",
+      "\ub300\ub454\uadfc",
+      "\uc911\ub454\uadfc",
+      "\uace0\uad00\uc808",
+      "gluteo",
+      "fessier",
+      "Ges\u00e4\u00dfmuskel",
+      "glute"
     ],
     "context": {
       "applies_when": ["hip extension strength wanted", "glute size emphasis"],
@@ -280,7 +375,6 @@
   {
     "id": "legs",
     "aliases": [
-      "legs",
       "quads",
       "quadriceps",
       "hamstrings",
@@ -303,13 +397,43 @@
       "Oberschenkel",
       "Waden",
       "pernas",
-      "quadríceps",
       "posteriores",
       "panturrilhas",
       "ноги",
       "квадрицепс",
       "бицепс бедра",
-      "икры"
+      "икры",
+      "\u817f\u90e8",
+      "\u80a1\u56db\u5934\u808c",
+      "\u8158\u7ef3\u808c",
+      "\u5c0f\u817f",
+      "\u80eb\u9aa8\u524d\u808c",
+      "\u5185\u6536\u808c",
+      "\u5916\u5c55\u808c",
+      "\u811a",
+      "\u5927\u817f\u56db\u982d\u7b4b",
+      "\u30cf\u30e0\u30b9\u30c8\u30ea\u30f3\u30b0\u30b9",
+      "\u3075\u304f\u3089\u306f\u304e",
+      "\u524d\u811b\u9aa8\u7b4b",
+      "\u5185\u8ee2\u7b4b",
+      "\u5916\u8ee2\u7b4b",
+      "\ub2e4\ub9ac",
+      "\ub300\ud1f4\uc0ac\ub450\uadfc",
+      "\ud584\uc2a4\ud2b8\ub9c1",
+      "\uc885\uc544\ub9ac",
+      "\uc804\uacbd\uace8\uadfc",
+      "\ub0b4\uc804\uadfc",
+      "\uc678\uc804\uadfc",
+      "quadricipite",
+      "femorale",
+      "polpaccio",
+      "gemelos",
+      "cuisse",
+      "Unterschenkel",
+      "coxa",
+      "\u0431\u0435\u0434\u0440\u043e",
+      "\u0433\u043e\u043b\u0435\u043d\u044c",
+      "leg"
     ],
     "context": {
       "applies_when": [

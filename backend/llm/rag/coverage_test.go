@@ -148,6 +148,29 @@ func (c *fakeKnowledgeConn) QueryContext(_ context.Context, query string, _ []dr
 	}
 	lower := strings.ToLower(query)
 	switch {
+	case strings.Contains(lower, "alias_embeddings"):
+		columns := []string{"entity_id", "text", "distance"}
+		return &fakeKnowledgeRows{columns: columns, values: [][]driver.Value{
+			{"treadmill", "tapis roulant", 0.0},
+			{"barbell", "barbell", 0.4},
+		}}, nil
+	case strings.Contains(lower, "distinct on (exercise_id)"):
+		columns := []string{"exercise_id", "lang", "distance"}
+		return &fakeKnowledgeRows{columns: columns, values: [][]driver.Value{
+			{"squat", "en", 0.2},
+			{"deadlift", "it", 0.3},
+		}}, nil
+	case strings.Contains(lower, "exercise_equipment"):
+		columns := []string{
+			"id", "name", "aliases", "equipment", "muscles", "reference",
+			"instructions", "difficulty", "is_mobility", "mode", "created_at", "updated_at",
+			"movement_pattern", "primary_muscles", "secondary_muscles", "mechanic", "force", "type", "flags",
+		}
+		row := append(exerciseRow("squat", "Squat", "{quads}", 50, false)[4:],
+			"{Squat}", "{quads}", "{}", "compound", "push", "free_weights", "{}")
+		// the served exercise carries the treadmill equipment
+		row[3] = "{treadmill}"
+		return &fakeKnowledgeRows{columns: columns, values: [][]driver.Value{row}}, nil
 	case strings.Contains(lower, "fact_embeddings"):
 		columns := []string{"id", "text", "embedding", "created_at", "updated_at", "fact_id"}
 		return &fakeKnowledgeRows{columns: columns}, nil

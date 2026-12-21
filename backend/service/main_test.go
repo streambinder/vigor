@@ -239,6 +239,8 @@ func startServiceDecisionStub() net.Listener {
 // branches.
 func serviceStubResponse(system, all string) string {
 	switch {
+	case strings.Contains(system, "extract the explicit elements"):
+		return `{"elements":[]}`
 	case strings.Contains(system, "revising an existing training session"):
 		// the seeded anchor training holds a single work routine, and
 		// the refine validation only accepts the anchor's routine types
