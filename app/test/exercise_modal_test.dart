@@ -17,6 +17,7 @@ import 'package:vigor/services/preferences_service.dart';
 import 'package:vigor/services/secure_storage_service.dart';
 import 'package:vigor/services/service_locator.dart';
 import 'package:vigor/utils/exercise_modal.dart';
+import 'package:vigor/widgets/button_group.dart';
 
 // One transparent pixel and one red pixel, so Image.memory decodes in
 // tests and the two variants stay distinguishable by bytes.
@@ -95,7 +96,6 @@ Exercise _exercise({required String id}) {
     equipment: [],
     muscles: [],
     instructions: ['Stand tall', 'Squat down'],
-    cues: ['Keep the chest up'],
     movementPattern: [],
     mechanic: '',
     force: '',
@@ -204,5 +204,21 @@ void main() {
     await _openModal(tester, _exercise(id: 'squat'), {});
     expect(find.byIcon(Icons.fitness_center), findsOneWidget);
     expect(find.byIcon(Icons.view_in_ar), findsNothing);
+  });
+
+  testWidgets('shows one numbered instruction list, with no tab machinery', (
+    tester,
+  ) async {
+    await _openModal(tester, _exercise(id: 'squat'), {});
+    // Cycle 026 (Q-008): the merged instructions render as a
+    // single numbered list under one header. No tab group and
+    // no second section exist to switch to.
+    expect(find.text('Instructions'), findsOneWidget);
+    expect(find.text('1.'), findsOneWidget);
+    expect(find.text('Stand tall'), findsOneWidget);
+    expect(find.text('2.'), findsOneWidget);
+    expect(find.text('Squat down'), findsOneWidget);
+    expect(find.text('Cues'), findsNothing);
+    expect(find.byType(ExpressiveButtonGroup), findsNothing);
   });
 }

@@ -118,7 +118,7 @@ func (c *handlerFakeKnowledgeConn) ExecContext(context.Context, string, []driver
 var serviceExerciseColumns = []string{
 	"exercise_id", "text", "distance", "has_equipment",
 	"id", "name", "aliases", "equipment", "muscles", "reference",
-	"instructions", "cues", "difficulty", "is_mobility", "mode",
+	"instructions", "difficulty", "is_mobility", "mode",
 	"created_at", "updated_at",
 }
 
@@ -131,7 +131,7 @@ func serviceExerciseRow(id, name, muscles string, difficulty int64, mobility boo
 	return []driver.Value{
 		id, "text for " + id, 0.05, false,
 		id, name, "{}", "{}", muscles, "",
-		"{}", "{}", difficulty, mobility, mode,
+		"{}", difficulty, mobility, mode,
 		now, now,
 	}
 }
@@ -180,13 +180,13 @@ func (c *handlerFakeKnowledgeConn) QueryContext(_ context.Context, query string,
 	case strings.Contains(lower, "muscles[1]") && c.connector != nil && c.connector.noAlternatives:
 		columns := []string{
 			"id", "name", "aliases", "equipment", "muscles", "reference",
-			"instructions", "cues", "difficulty", "is_mobility", "mode", "created_at", "updated_at",
+			"instructions", "difficulty", "is_mobility", "mode", "created_at", "updated_at",
 		}
 		return &handlerFakeKnowledgeRows{columns: columns}, nil
 	case strings.Contains(lower, "exercises"):
 		columns := []string{
 			"id", "name", "aliases", "equipment", "muscles", "reference",
-			"instructions", "cues", "difficulty", "is_mobility", "mode", "created_at", "updated_at",
+			"instructions", "difficulty", "is_mobility", "mode", "created_at", "updated_at",
 		}
 		trim := func(row []driver.Value) []driver.Value { return row[4:] }
 		return &handlerFakeKnowledgeRows{columns: columns, values: [][]driver.Value{

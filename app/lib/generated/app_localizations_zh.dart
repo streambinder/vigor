@@ -911,9 +911,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get instructions => '说明';
 
   @override
-  String get cues => '提示';
-
-  @override
   String get howWasYourTraining => '您的训练感觉如何？';
 
   @override

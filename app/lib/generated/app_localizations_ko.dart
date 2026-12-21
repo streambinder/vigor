@@ -912,9 +912,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get instructions => '지침';
 
   @override
-  String get cues => '포인트';
-
-  @override
   String get howWasYourTraining => '트레이닝은 어떠셨나요?';
 
   @override

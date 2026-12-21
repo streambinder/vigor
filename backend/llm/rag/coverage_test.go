@@ -128,7 +128,7 @@ func (c *fakeKnowledgeConn) ExecContext(_ context.Context, query string, _ []dri
 var exerciseColumns = []string{
 	"exercise_id", "text", "distance", "has_equipment",
 	"id", "name", "aliases", "equipment", "muscles", "reference",
-	"instructions", "cues", "difficulty", "is_mobility", "mode",
+	"instructions", "difficulty", "is_mobility", "mode",
 	"created_at", "updated_at",
 }
 
@@ -137,7 +137,7 @@ func exerciseRow(id, name, muscles string, difficulty int64, mobility bool) []dr
 	return []driver.Value{
 		id, "text for " + id, 0.05, false,
 		id, name, "{}", "{}", muscles, "",
-		"{}", "{}", difficulty, mobility, "reps",
+		"{}", difficulty, mobility, "reps",
 		now, now,
 	}
 }
@@ -161,7 +161,7 @@ func (c *fakeKnowledgeConn) QueryContext(_ context.Context, query string, _ []dr
 			columns = []string{
 				"exercise_id", "text", "distance", "keyword_rank", "has_equipment",
 				"id", "name", "aliases", "equipment", "muscles", "reference",
-				"instructions", "cues", "difficulty", "is_mobility", "mode",
+				"instructions", "difficulty", "is_mobility", "mode",
 				"created_at", "updated_at",
 			}
 			row := exerciseRow("squat", "Squat", "{quads}", 50, false)
@@ -176,7 +176,7 @@ func (c *fakeKnowledgeConn) QueryContext(_ context.Context, query string, _ []dr
 	case strings.Contains(lower, "exercises"):
 		columns := []string{
 			"id", "name", "aliases", "equipment", "muscles", "reference",
-			"instructions", "cues", "difficulty", "is_mobility", "mode", "created_at", "updated_at",
+			"instructions", "difficulty", "is_mobility", "mode", "created_at", "updated_at",
 		}
 		trim := func(row []driver.Value) []driver.Value { return row[4:] }
 		return &fakeKnowledgeRows{columns: columns, values: [][]driver.Value{

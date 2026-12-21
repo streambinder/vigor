@@ -39,7 +39,6 @@ Exercise _exercise({required String id}) {
     equipment: [],
     muscles: [],
     instructions: [],
-    cues: [],
     movementPattern: [],
     mechanic: '',
     force: '',

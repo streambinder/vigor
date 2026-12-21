@@ -14,7 +14,6 @@ type Exercise struct {
 	Equipment    pq.StringArray `gorm:"type:text[]" json:"equipment"`
 	Muscles      pq.StringArray `gorm:"type:text[]" json:"muscles"`
 	Instructions pq.StringArray `gorm:"type:text[]" json:"instructions"`
-	Cues         pq.StringArray `gorm:"type:text[]" json:"cues"`
 
 	// Patterns lists the contraindication pattern slugs that cover this
 	// exercise even when its ID and name do not reveal them (e.g. a
