@@ -1,0 +1,17 @@
+{
+  "name": "Ausfallschritt mit Drehung",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander.",
+    "Mache einen Schritt nach vorne mit deinem rechten Fuß und senke dich in einen Ausfallschritt, halte dein vorderes Knie über deinem Sprunggelenk und lasse dein hinteres Knie gerade nach unten sinken.",
+    "Während du den Ausfallschritt machst, drehe deinen Oberkörper nach rechts, während du ihn aufrecht hältst, und bringe deinen linken Ellenbogen zu deinem rechten Knie.",
+    "Mache einen Moment Pause und Kehre zur Startposition zurück.",
+    "Wiederhole auf der anderen Seite, mache einen Schritt nach vorne mit deinem linken Fuß und drehe deinen Oberkörper nach links, fahre dann abwechselnd mit den Seiten fort."
+  ],
+  "aliases": [
+    "Ausfallschritt Drehung"
+  ],
+  "sourceHash": {
+    "name": "5238115f263809485cc7e884775e93637f9083e2a3a6fcf811815061d08061c8",
+    "instructions": "1be273b8f8fd04e5b0fd5db1d02869c28b85d1f9454aed9d68b39cb1dc7e54f0"
+  }
+}

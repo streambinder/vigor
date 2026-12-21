@@ -1,0 +1,16 @@
+{
+  "name": "Leñador con banda elástica",
+  "instructions": [
+    "Ancla la banda elástica abajo a un lado",
+    "Sujétala con ambas manos a la altura de las caderas",
+    "Gira y tira de la banda elástica en diagonal cruzando el cuerpo",
+    "Controla el regreso y repite"
+  ],
+  "aliases": [
+    "banda woodchop"
+  ],
+  "sourceHash": {
+    "name": "d88880bf16a11be28882c5da9df61e429d2906b045ab94e1b07a3f4c52426bba",
+    "instructions": "02c1ba4cf25ed76ee9c2492cf0eb3e01964589b0f81f2821fa8649e7b62cefbd"
+  }
+}

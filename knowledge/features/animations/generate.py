@@ -6,11 +6,12 @@ Only exercises with a recipe module produce a document; the rest
 fall back to their reference media at consumption time. The pool
 build stages in a temporary directory, never in the repository.
 
-Usage: generate.py [output-dir] [catalog-json]
+Usage: generate.py [output-dir] [exercises-dir]
 
-Defaults: output-dir is ./animations-out, catalog-json is
-../exercises.json. The process exits nonzero when any
-animation fails validation, so a broken recipe fails the build.
+Defaults: output-dir is ./animations-out, exercises-dir is
+../exercises, the per-exercise folder catalog. The process
+exits nonzero when any animation fails validation, so a broken
+recipe fails the build.
 """
 
 import json
@@ -69,9 +70,9 @@ def validate(anim, exercise_id, catalog_ids, bone_names):
 
 def main():
     outdir = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "animations-out"
-    catalog = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE.parent / "exercises.json"
+    exercises = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE.parent / "exercises"
     bone_names = set(BONE_MAP)
-    catalog_ids = {row["id"] for row in json.loads(catalog.read_text(encoding="utf-8"))}
+    catalog_ids = {json.loads(record.read_text(encoding="utf-8"))["id"] for record in exercises.glob("*/en.json")}
     outdir.mkdir(parents=True, exist_ok=True)
     errors = []
     with tempfile.TemporaryDirectory() as tmp:

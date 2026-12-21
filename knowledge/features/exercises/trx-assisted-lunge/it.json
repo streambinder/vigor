@@ -1,0 +1,16 @@
+{
+  "name": "Affondo assistito TRX",
+  "instructions": [
+    "Tieni le maniglie TRX all'altezza del petto e mantieni il busto eretto.",
+    "Fai un passo indietro in posizione di affondo inverso, mantenendo il ginocchio anteriore sopra la caviglia.",
+    "Scendi abbassando il ginocchio posteriore dritto verso il basso finché quasi tocca il pavimento.",
+    "Spingi dal tallone anteriore per tornare in piedi."
+  ],
+  "aliases": [
+    "trx assistito affondo"
+  ],
+  "sourceHash": {
+    "name": "f9c69ebfe1ccf7e3ad84be57d084d711aa5da15019fd877e089d1b5d0fa88f86",
+    "instructions": "6950dcf341f851e798ec4965bb857c738ba3e63c2bf253947be6c54a2e4e8e01"
+  }
+}

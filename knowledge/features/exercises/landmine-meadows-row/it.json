@@ -1,0 +1,16 @@
+{
+  "name": "Landmine Meadows Row",
+  "instructions": [
+    "Stai in piedi perpendicolare al bilanciere in posizione sfalsata.",
+    "Fletti le anche con il petto alto e afferra l'estremità della barra con la mano esterna.",
+    "Tira la barra verso l'anca, mantenendo il gomito vicino, e contrai le scapole avvicinandole.",
+    "Abbassa la barra con controllo e ripeti, poi cambia lato."
+  ],
+  "aliases": [
+    "landmine meadows rematore"
+  ],
+  "sourceHash": {
+    "name": "ef2cb973f39b02873b2010c2a97c038bf128cc36d72a3ddd9ddd7b882b5b3f11",
+    "instructions": "2c4d95e751626eaa6cef41dfe0ffe1561fdc1afe67fde22b3d90dcfb6c475359"
+  }
+}

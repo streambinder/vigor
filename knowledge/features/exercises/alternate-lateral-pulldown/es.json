@@ -1,0 +1,17 @@
+{
+  "name": "Jalón lateral alterno",
+  "instructions": [
+    "Siéntate en la máquina de polea con la espalda recta y los pies planos en el suelo.",
+    "Agarra los agarres con agarre prono, ligeramente más anchos que a la anchura de los hombros.",
+    "Inclínate ligeramente hacia atrás y tira de los agarres hacia el pecho superior, apretando los omóplatos.",
+    "Haz una pausa en la parte inferior y aprieta los dorsales.",
+    "Suelta lentamente los agarres de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "alternado lateral jalón"
+  ],
+  "sourceHash": {
+    "name": "b74ed503eb6cae678c0479216b18d97abd9436920d2132da56ef7a197584c4e4",
+    "instructions": "87f1c01947c9497c8f471e8a210d20c36b15de485bc920b0a00cb7ce0068ec9c"
+  }
+}

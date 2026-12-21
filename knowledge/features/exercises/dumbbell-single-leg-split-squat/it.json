@@ -1,0 +1,17 @@
+{
+  "name": "Split squat a una gamba con manubri",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle, tenendo un manubrio in ogni mano, petto in fuori e core contratto.",
+    "Fai un passo in avanti con un piede, piede anteriore piatto sul pavimento e piede posteriore elevato su una panca o uno step.",
+    "Abbassa il corpo flettendo il ginocchio e l'anca anteriori, spingendo il ginocchio anteriore in fuori sopra le punte dei piedi, mantenendo il ginocchio posteriore leggermente flesso e il tallone posteriore sollevato dal pavimento.",
+    "Continua ad abbassarti finché la coscia anteriore è parallela al pavimento, poi spingi dal tallone anteriore per tornare alla posizione di partenza.",
+    "Cambia gamba e ripeti."
+  ],
+  "aliases": [
+    "manubrio singolo gamba divaricato squat"
+  ],
+  "sourceHash": {
+    "name": "70c6436a93b3d0d6005fc63b1b05c32e28c02adc41dbb323c091a146d86beafe",
+    "instructions": "51504ad255acde0f4655c3c487dc1001383da2564b7a43073cea5fac9b370574"
+  }
+}

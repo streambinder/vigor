@@ -1,0 +1,34 @@
+{
+  "id": "dumbbell-side-lying-one-hand-raise",
+  "name": "Dumbbell Side Lying One Hand Raise",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Lie on your side with your legs extended and your head supported by your arm",
+    "Hold a dumbbell in your top hand with your palm facing down",
+    "Keeping your arm straight, raise the dumbbell up to shoulder height",
+    "Pause for a moment at the top, then slowly lower the dumbbell back down to the starting position",
+    "Repeat for the desired number of repetitions, then switch sides"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

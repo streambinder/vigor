@@ -1,0 +1,19 @@
+{
+  "name": "Elevaciones de hombros inclinadas en máquina Smith",
+  "instructions": [
+    "Ajusta la máquina Smith a una posición inclinada",
+    "Ponte de pie frente a la máquina con los pies a la anchura de los hombros",
+    "Agarra la barra con un agarre prono, ligeramente más ancho que la anchura de los hombros",
+    "Mantén la espalda recta y el core activado",
+    "Eleva la barra hacia el techo, guiando con los codos",
+    "Haz una pausa un momento arriba, luego baja lentamente la barra de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "smith inclinado hombro elevaciones"
+  ],
+  "sourceHash": {
+    "name": "c2352af2b0ea7cefb63730d96e72df5536fc07508e860cbef36d691e0c49e3fa",
+    "instructions": "e8234d16040754065d8ed41f7b491a6520a4c2cf5fdca2fc316b0bf79720c7e0"
+  }
+}

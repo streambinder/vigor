@@ -1,0 +1,20 @@
+{
+  "name": "Sollevamento delle punte dei piedi al multipower",
+  "instructions": [
+    "Regola la barra del multipower a un'altezza che ti permetta di stare comodamente con i piedi piatti sul pavimento",
+    "Posizionati sotto la barra con le spalle direttamente sotto di essa e i piedi alla larghezza spalle",
+    "Stai con i talloni piatti sul pavimento e le punte dei piedi rivolte in avanti",
+    "Afferra la barra con presa prona, leggermente più larga della larghezza spalle",
+    "Contrai il core e mantieni la schiena dritta durante tutto l'esercizio",
+    "Solleva lentamente le punte dei piedi il più in alto possibile, sollevando gli avampiedi dal pavimento mantenendo i talloni piantati",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente le punte dei piedi di nuovo alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "smith punta alzata"
+  ],
+  "sourceHash": {
+    "name": "c1933624c09d54bc99dce05a0ba74ac18de4a9629ec5aa20813c206a155bf140",
+    "instructions": "02950cf8ba7bc47cef78be5947bbd5c5c668dd69114e8680cc612429c89396a2"
+  }
+}

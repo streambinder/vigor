@@ -1,0 +1,18 @@
+{
+  "name": "Beinpresse an der Smith-Maschine",
+  "instructions": [
+    "Stelle den Sitz und die Fußplatte der Smith-Maschine auf eine bequeme Position ein.",
+    "Setze dich auf die Maschine, mit deinem Rücken und unteren Rücken gegen die Rückenlehne und deinen Füßen schulterbreit auseinander auf der Fußplatte.",
+    "Greife die Griffe oder die Seiten der Maschine für Stabilität.",
+    "Drücke die Fußplatte von dir weg, indem du deine Beine streckst und deine Knie nach außen drückst, wobei du deinen Rücken gegen die Rückenlehne hältst.",
+    "Mache in der vollständig gestreckten Position einen Moment Pause, ohne deine Knie vollständig zu verriegeln.",
+    "Beuge langsam deine Knie und senke die Fußplatte zurück zu dir ab, um in die Startposition zurückzukehren."
+  ],
+  "aliases": [
+    "smith Bein Drücken"
+  ],
+  "sourceHash": {
+    "name": "7ffe05da7b145f21f4755c38a0bc44add372c9f1d3fe5e036304e1444dd10930",
+    "instructions": "111e35153fc44aa99452f3634879f311d7be1d2f557a3603ed7e5ba7d450eb4d"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Kurzhantel Step-up Ausfallschritt",
+  "instructions": [
+    "Stelle dich vor einen Step oder eine Plattform mit einer Kurzhantel in jeder Hand, Handflächen zu deinen Seiten gerichtet.",
+    "Platziere deinen rechten Fuß auf dem Step und stelle sicher, dass dein gesamter Fuß auf der Oberfläche ist.",
+    "Halte deinen Oberkörper aufrecht und dein vorderes Knie über deinem Sprunggelenk, drücke über deine rechte Ferse und hebe deinen Körper auf den Step, wobei du auch deinen linken Fuß nach oben bringst.",
+    "Sobald beide Füße auf dem Step sind, senke deinen linken Fuß zurück in die Startposition, wobei dein rechter Fuß auf dem Step bleibt.",
+    "Wiederhole die Bewegung und wechsle abwechselnd, mit welchem Fuß du jedes Mal nach oben steigst."
+  ],
+  "aliases": [
+    "Kurzhantel Step hoch Ausfallschritt"
+  ],
+  "sourceHash": {
+    "name": "a5b256a97220328490ced73e629016b31335dbe1c76e7ee3a2617151d38ca6cd",
+    "instructions": "c9f5f7948f3823d85a33d3be632999eb87be1af6b1d37a8e30da8bd1a39c98c3"
+  }
+}

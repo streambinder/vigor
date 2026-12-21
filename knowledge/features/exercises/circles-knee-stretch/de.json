@@ -1,0 +1,16 @@
+{
+  "name": "Kniekreisen-Dehnung",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und deinen Händen auf deinen Hüften",
+    "Beuge deine Knie leicht und hebe deine Fersen vom Boden, balanciere auf den Fußballen",
+    "Während du deine Knie gebeugt hältst, rotiere deine Knie in einer kreisförmigen Bewegung, zuerst im Uhrzeigersinn und dann gegen den Uhrzeigersinn",
+    "Führe die Bewegung für die gewünschte Anzahl an Wiederholungen aus"
+  ],
+  "aliases": [
+    "Kreise Knie Dehnung"
+  ],
+  "sourceHash": {
+    "name": "ca9148a912dc725c02bc92cd7f13982dc08a566f2c8cfc2efc1fda5bdc452178",
+    "instructions": "dfc2cb00dc018bb0e09a15c7080a73fcb1f455b64fe3a3962a4eb3911961dce8"
+  }
+}

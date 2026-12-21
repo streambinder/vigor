@@ -1,0 +1,16 @@
+{
+  "name": "绳索内旋",
+  "instructions": [
+    "将绳索设置在肘部高度",
+    "侧身站立，用内侧手握住",
+    "保持肘部贴在身体侧面，前臂横过身体旋转",
+    "控制返回并换边"
+  ],
+  "aliases": [
+    "绳索 内侧 旋转"
+  ],
+  "sourceHash": {
+    "name": "a367516fd00f7bdd079fb52a21db77651fd4d369698e4c1ac2c62aa19e0b1a3e",
+    "instructions": "6ebdbceb8bc12a89503270e2887a0e54ef1043c029d86085196e46b0d23d3cd4"
+  }
+}

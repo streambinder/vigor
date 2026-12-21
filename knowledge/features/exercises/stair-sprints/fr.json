@@ -1,0 +1,13 @@
+{
+  "name": "Sprints dans les escaliers",
+  "instructions": [
+    "Trouvez un escalier ou des gradins de stade",
+    "Sprintez en montant les escaliers en prenant chaque marche ou une marche sur deux",
+    "Descendez en marchant pour récupérer",
+    "Répétez pour les intervalles souhaités"
+  ],
+  "sourceHash": {
+    "name": "7dd77dbecd1155fb04ec2bc3d0d1ef73fcac49a94a1df96b875d440a59540a5c",
+    "instructions": "a0d1716929a2c2aae6513caddaa6535f3a2f81bd51fab351dbc42b1c5b0ef20c"
+  }
+}

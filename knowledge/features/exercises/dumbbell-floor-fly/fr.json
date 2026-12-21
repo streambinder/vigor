@@ -1,0 +1,16 @@
+{
+  "name": "Écarté au sol avec haltères",
+  "instructions": [
+    "Allonge-toi au sol en tenant les haltères au-dessus des pectoraux.",
+    "Abaisse les haltères sur les côtés avec les coudes légèrement fléchis, en contrôlant l'étirement à la descente.",
+    "Laisse le haut des bras toucher le sol en bas.",
+    "Ramène les haltères l'un vers l'autre, en contractant fort les pectoraux en haut."
+  ],
+  "aliases": [
+    "haltère sol écarté"
+  ],
+  "sourceHash": {
+    "name": "f7f71e720f6256a79c021a44a6241d4cb31fa9e1a811bb9ceac34ec2b655a5d7",
+    "instructions": "27283ee47376c50fee71a78cfc6d46f61fe94f6b4ae6a76c01766083284033b8"
+  }
+}

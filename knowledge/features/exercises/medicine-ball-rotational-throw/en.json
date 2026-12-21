@@ -1,0 +1,33 @@
+{
+  "id": "medicine-ball-rotational-throw",
+  "name": "Medicine Ball Rotational Throw",
+  "equipment": [
+    "medicine ball"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "ballistic"
+  ],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand perpendicular to a wall with your chest tall, holding the ball at your hip.",
+    "Rotate your torso and throw the ball at the wall.",
+    "Catch the rebound under control and immediately rotate back.",
+    "Repeat for reps, then switch sides."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "either"
+}

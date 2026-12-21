@@ -1,0 +1,16 @@
+{
+  "name": "Landmine Seitheben",
+  "instructions": [
+    "Stehe mit schulterbreit auseinander stehenden Füßen und leicht gebeugten Knien.",
+    "Halte die Langhantel im Obergriff und lege sie auf der Vorderseite deiner Schultern ab.",
+    "Halte deinen Core angespannt und den Rücken gerade und hebe die Langhantel nach oben und vom Körper weg auf Schulterhöhe, führe mit deinen Ellenbogen, nicht mit deinen Händen.",
+    "Halte oben kurz inne und senke die Langhantel dann langsam zurück zur Startposition ab."
+  ],
+  "aliases": [
+    "landmine seitlich Heben"
+  ],
+  "sourceHash": {
+    "name": "62a68760464e440534a3c5d0487e52b51b945058ae2ebf3dedf0d95b15aed0b2",
+    "instructions": "753b98f422b71a32706f42762de393a25786137266adfaf4694367bb762b6fb8"
+  }
+}

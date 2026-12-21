@@ -1,0 +1,37 @@
+{
+  "id": "dumbbell-snatch",
+  "name": "Dumbbell Snatch",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "olympic_weightlifting"
+  ],
+  "muscles": [
+    "shoulders",
+    "legs",
+    "back"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "legs",
+    "back"
+  ],
+  "instructions": [
+    "Hold a dumbbell in one hand at your hip.",
+    "Explosively extend your hips and pull the dumbbell overhead, pulling under it as it rises.",
+    "Catch it overhead with your arm locked out.",
+    "Lower it with control."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

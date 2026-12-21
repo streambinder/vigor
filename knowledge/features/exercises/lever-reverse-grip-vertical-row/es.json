@@ -1,0 +1,18 @@
+{
+  "name": "Remo vertical con agarre inverso en máquina de palanca",
+  "instructions": [
+    "Ajusta la altura del asiento y la posición de la plataforma para pies para asegurar una alineación adecuada.",
+    "Siéntate en la máquina con el pecho contra la almohadilla y los pies planos en la plataforma para pies.",
+    "Agarra los agarres con un agarre supino, palmas hacia arriba.",
+    "Mantén la espalda recta y el pecho erguido, y activa el core.",
+    "Tira de los agarres hacia tu pecho, apretando los omóplatos.",
+    "Pausa un momento en la parte superior del movimiento, luego suelta lentamente y extiende los brazos de vuelta a la posición inicial, controlando el regreso."
+  ],
+  "aliases": [
+    "máquina inverso agarre vertical remo"
+  ],
+  "sourceHash": {
+    "name": "4d2739d2e46645601b5c9462629d7f0942ede69d81c1df6afe4048020996d6b6",
+    "instructions": "283faed3ba7c8866fbfd5025956795e93f4c85e0228dd6d8195b964711cec323"
+  }
+}

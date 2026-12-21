@@ -1,0 +1,30 @@
+{
+  "id": "dumbbell-seated-bent-over-triceps-extension",
+  "name": "Dumbbell Seated Bent Over Triceps Extension",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench with your feet flat on the ground and hold a dumbbell in each hand.",
+    "Bend forward at the waist, keeping your back straight and your head up.",
+    "Extend your arms straight back, keeping your elbows close to your head, and squeeze your triceps at full extension.",
+    "Pause for a moment, then slowly lower the dumbbells back to the starting position, controlling the return."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

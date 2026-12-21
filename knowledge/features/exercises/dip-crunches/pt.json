@@ -1,0 +1,16 @@
+{
+  "name": "Abdominal curto no mergulho nas paralelas",
+  "instructions": [
+    "Sustente o corpo nas barras paralelas para mergulho com os braços estendidos",
+    "Dobre os joelhos e enrole-os em direção ao peitoral",
+    "Contraia o abdômen no topo",
+    "Abaixe as pernas de volta com controle"
+  ],
+  "aliases": [
+    "mergulho crunches"
+  ],
+  "sourceHash": {
+    "name": "d9fbb54e8b80efcd22ab5e53890f4e994616e6219f78fa49afc4bab621bd0959",
+    "instructions": "b2ae7ccfc9e448ef914583aebcc806e9cb888a3e56fe070e272baf537e97500e"
+  }
+}

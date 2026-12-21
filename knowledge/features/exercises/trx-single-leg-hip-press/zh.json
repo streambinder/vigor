@@ -1,0 +1,16 @@
+{
+  "name": "TRX 单腿髋部推举",
+  "instructions": [
+    "仰卧，一只脚跟放入吊带",
+    "自由腿向天花板伸直",
+    "脚跟发力抬起髋部",
+    "受控地下降并重复"
+  ],
+  "aliases": [
+    "trx 单侧 腿 髋 推举"
+  ],
+  "sourceHash": {
+    "name": "fb7422e2736f062a9f04af441bb847c57d11403d68420c84f601cd3541749f60",
+    "instructions": "690d55d0d461027d08be7eae0fcdcb08540a5c5101599d0f09bb6bc520bc8801"
+  }
+}

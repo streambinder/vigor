@@ -1,0 +1,17 @@
+{
+  "name": "Supino Reto com Barra e Pegada Afastada",
+  "instructions": [
+    "Deite reto em um banco com os pés retos no chão, retraia as escápulas e pressione as costas contra o banco.",
+    "Segure a barra com pegada afastada, um pouco mais afastada que a largura dos ombros.",
+    "Levante a barra do suporte e segure-a diretamente acima do peitoral com os braços totalmente estendidos.",
+    "Abaixe a barra lentamente em direção ao peitoral, mantendo os cotovelos um pouco abertos.",
+    "Faça uma pausa por um momento quando a barra tocar o peitoral, depois empurre pelo peitoral para empurrá-la de volta à posição inicial."
+  ],
+  "aliases": [
+    "barra aberto banco press"
+  ],
+  "sourceHash": {
+    "name": "62d1254f86f3f59973d122d2f5f40346f0208998c25cac3e93f00850c7d9d256",
+    "instructions": "cbb68e9b869ccf80d8e640c80a721f4b7ca45da1e24c49667a0e35c4b5996f5a"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "standing-groin-stretch",
+  "name": "Standing Groin Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with feet wide apart",
+    "Shift weight to one side bending that knee",
+    "Keep other leg straight",
+    "Hold and switch sides"
+  ],
+  "difficulty": 25,
+  "is_mobility": true,
+  "mode": "duration"
+}

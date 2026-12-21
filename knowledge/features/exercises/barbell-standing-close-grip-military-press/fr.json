@@ -1,0 +1,16 @@
+{
+  "name": "Développé militaire prise serrée debout avec barre",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, gainez votre sangle abdominale et contractez fort vos fessiers, et tenez la barre avec une prise en pronation, les mains légèrement moins écartées que la largeur d'épaules.",
+    "Soulevez la barre à hauteur d'épaules, en gardant vos coudes près de votre corps.",
+    "Poussez la barre droit au-dessus de la tête, en tendant complètement vos bras.",
+    "Redescendez la barre à hauteur d'épaules de façon contrôlée."
+  ],
+  "aliases": [
+    "barre debout serré prise militaire développé"
+  ],
+  "sourceHash": {
+    "name": "a1452f434a9e86b244549d6543f2d7041c28e80ac8a3237295036bd2841d7ff5",
+    "instructions": "4a78ff61ff1d54f937e89cd0227ef36fb82de9b3bbafaea352ee073c8201a4e3"
+  }
+}

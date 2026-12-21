@@ -1,0 +1,36 @@
+{
+  "id": "cable-deadlift",
+  "name": "Cable Deadlift",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "legs"
+  ],
+  "instructions": [
+    "Stand facing the cable machine with your feet shoulder-width apart.",
+    "Push your hips back with a flat back, bending at the hips and knees and lowering your torso until your back is parallel to the ground.",
+    "Grasp the cable handles with an overhand grip, keeping your arms straight and your shoulders back.",
+    "Engage your glutes and hamstrings to lift the handles close to your body, extending your hips and standing up straight.",
+    "Pause at the top and squeeze your glutes at lockout, then slowly lower the handles close to your body back to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Élévations des épaules incliné à la machine Smith",
+  "instructions": [
+    "Réglez la machine Smith en position inclinée",
+    "Debout face à la machine, pieds écartés à largeur d'épaules",
+    "Saisissez la barre en prise en pronation, légèrement plus large que la largeur des épaules",
+    "Gardez le dos droit et la sangle abdominale engagée",
+    "Relevez la barre vers le plafond, en menant avec les coudes",
+    "Marquez une pause un instant en haut, puis descendez lentement la barre pour revenir à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "smith incliné épaule élévations"
+  ],
+  "sourceHash": {
+    "name": "c2352af2b0ea7cefb63730d96e72df5536fc07508e860cbef36d691e0c49e3fa",
+    "instructions": "e8234d16040754065d8ed41f7b491a6520a4c2cf5fdca2fc316b0bf79720c7e0"
+  }
+}

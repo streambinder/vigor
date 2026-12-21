@@ -1,0 +1,16 @@
+{
+  "name": "Extensión simple tumbado con mancuerna",
+  "instructions": [
+    "Túmbate en un banco plano con una mancuerna en una mano y el brazo totalmente extendido por encima del pecho",
+    "Baja la mancuerna de forma controlada hacia la frente, manteniendo la parte superior del brazo inmóvil",
+    "Haz una breve pausa en la parte inferior del movimiento y luego extiende el brazo de nuevo hasta la posición inicial",
+    "Repite el número deseado de repeticiones y luego cambia de brazo"
+  ],
+  "aliases": [
+    "mancuerna tumbado unilateral extensión"
+  ],
+  "sourceHash": {
+    "name": "487aab03275cd13d5aa9a190fbe7ced04cc49a2fdc3313aae9e21320c2f8ddb0",
+    "instructions": "e44e91c536cbe75316c84e31bcc12d3204cd602fa8b2a3579825fa2d4747d610"
+  }
+}

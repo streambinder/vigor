@@ -1,0 +1,17 @@
+{
+  "name": "Supino Reto com Rotação com Halteres",
+  "instructions": [
+    "Deite-se reto em um banco com os pés retos no chão, as costas pressionadas contra o banco e as escápulas retraídas.",
+    "Segure um haltere em cada mão com pegada por cima, palmas das mãos viradas para longe de você, e estenda os braços retos para cima sobre o peitoral com uma leve flexão nos cotovelos.",
+    "Abaixe os halteres em direção ao peitoral com os cotovelos a 45 graus e perto do corpo, girando os punhos para que as palmas das mãos fiquem viradas para você na parte inferior.",
+    "Faça uma pausa por um momento na parte inferior.",
+    "Empurre os halteres de volta à posição inicial, empurrando pelo peitoral e girando os punhos de volta para que as palmas das mãos fiquem viradas para longe de você."
+  ],
+  "aliases": [
+    "halter com rotação banco press"
+  ],
+  "sourceHash": {
+    "name": "3f3ed1ed6d35a56156933844775914e2b21bd2457c3401f98774a0aacbabe67a",
+    "instructions": "e3e8e2235b46fe04eb70fb5ed53c68bd00425b486de1a6adf99863430b3ddaa9"
+  }
+}

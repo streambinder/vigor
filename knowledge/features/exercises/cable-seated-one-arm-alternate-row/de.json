@@ -1,0 +1,18 @@
+{
+  "name": "Sitzendes Rudern am Kabelzug mit einem Arm abwechselnd",
+  "instructions": [
+    "Setze dich auf eine Bank mit Blick zum Kabelzug, Brust aufrecht, Füße flach auf dem Boden und Knie leicht gebeugt.",
+    "Greife den Griff mit einer Hand und halte deinen Arm vollständig gestreckt vor dem Körper.",
+    "Ziehe den Griff in Richtung deines Körpers, ziehe dein Schulterblatt zurück, spanne deine Schulterblätter zusammen an und halte deinen Ellenbogen eng seitlich am Körper.",
+    "Mache oben in der Bewegung eine kurze Pause und spanne deine Rückenmuskeln an.",
+    "Lasse den Griff langsam zurück zur Startposition und kontrolliere die Rückführung.",
+    "Wiederhole mit dem anderen Arm und wechsle abwechselnd zwischen den Armen."
+  ],
+  "aliases": [
+    "Kabelzug sitzend ein Arm abwechselnd Rudern"
+  ],
+  "sourceHash": {
+    "name": "717cea3163111b334eaadb1ba3c312c503e643789770f07e517689c5837e69d9",
+    "instructions": "baecb5a3951ea3c46eadf62ea598d82e6afefa91154d87c4bc4ad1333dba0f91"
+  }
+}

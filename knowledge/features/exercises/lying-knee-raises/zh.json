@@ -1,0 +1,16 @@
+{
+  "name": "卧姿提膝",
+  "instructions": [
+    "平躺仰卧，双腿伸直",
+    "弯曲膝盖，将其抬向胸部",
+    "将双腿放下，脚不要触碰地板",
+    "受控地重复"
+  ],
+  "aliases": [
+    "仰卧 膝 举"
+  ],
+  "sourceHash": {
+    "name": "1bece26b38c32abe42124845a55dfcd7919bd520684fbea2cb1e5ac342a86049",
+    "instructions": "c2c3fe2821be7cc49e3aca751b5bd5c4cdfb5263e57a1b51e2211018abdf0268"
+  }
+}

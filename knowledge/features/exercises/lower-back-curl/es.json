@@ -1,0 +1,16 @@
+{
+  "name": "Curl de zona lumbar",
+  "instructions": [
+    "Túmbate boca abajo con las piernas extendidas y los brazos a los lados del cuerpo, manteniendo los codos pegados a los lados del cuerpo.",
+    "Activa los glúteos y los isquiotibiales, y eleva lentamente la parte superior del cuerpo del suelo, curvando la espalda hacia arriba.",
+    "Haz una pausa un momento arriba y aprieta los glúteos.",
+    "Baja lentamente la parte superior del cuerpo de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "inferior espalda curl"
+  ],
+  "sourceHash": {
+    "name": "d170c56fd30b5d13b33e60f238733ead00385270e5308104e6811f1bfd9a3756",
+    "instructions": "91378af6d97648b02b350cdd8676ccf6499b7d919f1dab6dc74ebe065bf20835"
+  }
+}

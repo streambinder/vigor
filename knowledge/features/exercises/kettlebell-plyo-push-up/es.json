@@ -1,0 +1,16 @@
+{
+  "name": "Flexión pliométrica con pesa rusa",
+  "instructions": [
+    "Comienza en posición de plancha alta con las manos sobre las pesas rusas, a la anchura de los hombros, manteniendo el cuerpo en línea recta.",
+    "Baja el pecho hacia el suelo, manteniendo los codos cerca de tu cuerpo a unos 45 grados.",
+    "Empuja con las manos explosivamente, levantando las manos de las pesas rusas y extendiendo totalmente los brazos.",
+    "Aterriza suavemente de nuevo sobre las pesas rusas e inmediatamente baja el pecho de nuevo para la siguiente repetición."
+  ],
+  "aliases": [
+    "kettlebell plyo empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "213c0deedf0ea38711fdd83957377e2e6164995d454a937c282597951127c788",
+    "instructions": "550132a0912909943d081f3b969bc7da1b77cc23eea5fedd617c531bfba037b6"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Up Down Plank",
+  "instructions": [
+    "Beginne in einem Unterarm-Plank mit dem Körper in einer geraden Linie.",
+    "Spanne deine Glutes an und spanne deinen Core an, verhindere ein Durchhängen der Hüften.",
+    "Drücke dich einen Arm nach dem anderen in einen hohen Plank hoch.",
+    "Senke dich einen Arm nach dem anderen in den Unterarm-Plank ab und wechsle dann den führenden Arm."
+  ],
+  "aliases": [
+    "hoch herunter Plank"
+  ],
+  "sourceHash": {
+    "name": "512b584ad29556e07dbb7bd41788e2c79b17cd256f0ab3caec8a92ad8592788d",
+    "instructions": "67037fbbe8fb3d000f31232545cf7e78dc8117c132bb3e44b4604465ecaef419"
+  }
+}

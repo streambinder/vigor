@@ -1,0 +1,34 @@
+{
+  "id": "cable-standing-cross-over-high-reverse-fly",
+  "name": "Cable Standing Cross-Over High Reverse Fly",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Attach a D-handle to each side of a cable machine at shoulder height.",
+    "Stand in the middle of the cable machine with your feet shoulder-width apart.",
+    "Grasp the handles with an overhand grip and extend your arms out to the sides, palms facing forward, keeping a slight bend in your elbows and a straight back.",
+    "Engage your shoulder muscles and squeeze your shoulder blades together as you pull the handles towards the front of your body.",
+    "Pause for a moment at the peak of the movement, then slowly return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

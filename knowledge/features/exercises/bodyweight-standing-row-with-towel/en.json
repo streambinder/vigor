@@ -1,0 +1,31 @@
+{
+  "id": "bodyweight-standing-row-with-towel",
+  "name": "Bodyweight Standing Row (With Towel)",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and hold a towel in front of you with both hands.",
+    "Bend your knees slightly and hinge forward at the hips, keeping your back straight and your chest tall.",
+    "Pull the towel towards your chest, squeezing your shoulder blades together.",
+    "Pause for a moment at the top, then control the return as you slowly release the tension and return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

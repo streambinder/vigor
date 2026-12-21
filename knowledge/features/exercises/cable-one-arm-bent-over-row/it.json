@@ -1,0 +1,18 @@
+{
+  "name": "Rematore ai cavi a un braccio con busto flesso in avanti",
+  "instructions": [
+    "Stai in piedi davanti a una macchina ai cavi con i piedi alla larghezza spalle.",
+    "Fletti leggermente le ginocchia e fletti le anche in avanti con la schiena piatta.",
+    "Afferra la maniglia del cavo con una mano, palmo rivolto verso l'interno, e distendi completamente il braccio.",
+    "Tira la maniglia verso il corpo, mantenendo il gomito vicino al fianco, finché la mano raggiunge il petto basso, e contrai le scapole avvicinandole.",
+    "Fai una pausa per un momento, poi distendi lentamente il braccio tornando alla posizione di partenza.",
+    "Cambia lato e ripeti."
+  ],
+  "aliases": [
+    "cavo un braccio piegato rematore"
+  ],
+  "sourceHash": {
+    "name": "763ca5213fe5a24b7a3a32fafc579d893f97c7912a4cdf4f04cab79873684f1f",
+    "instructions": "c038fc1c496fe2999da39f0a9f4a1d6ffe5cf850840a51f79e5afeefb144f1cd"
+  }
+}

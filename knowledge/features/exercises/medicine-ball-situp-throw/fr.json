@@ -1,0 +1,13 @@
+{
+  "name": "Lancer en sit-up avec medecine ball",
+  "instructions": [
+    "S'allonger sur le dos en tenant le ballon contre les pectoraux.",
+    "Se relever de façon explosive, poitrine sortie, en lançant le ballon à un partenaire ou contre un mur.",
+    "Attraper le ballon.",
+    "Redescendre en contrôlant le retour au sol."
+  ],
+  "sourceHash": {
+    "name": "df27d465370db508e14cfb91a3d5fea891f002c6194db20102a4127cf89ac6a4",
+    "instructions": "7b4f2f81e4568e2e4ab8f3981c0bc15e2db5ad9da387a408bcc19b540d8bb29f"
+  }
+}

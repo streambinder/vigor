@@ -1,0 +1,30 @@
+{
+  "id": "ring-fly",
+  "name": "Ring Fly",
+  "equipment": [
+    "rings"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "chest"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Set the rings low and assume a pushup position.",
+    "Lower your body while opening your arms wide, controlling the stretch on the way down.",
+    "Keep a slight bend in your elbows.",
+    "Squeeze your chest to return to the start."
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps"
+}

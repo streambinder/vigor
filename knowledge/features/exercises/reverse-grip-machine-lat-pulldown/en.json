@@ -1,0 +1,34 @@
+{
+  "id": "reverse-grip-machine-lat-pulldown",
+  "name": "Reverse Grip Machine Lat Pulldown",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Adjust the seat height and position yourself with your knees under the pads and your feet flat on the ground.",
+    "Grasp the handles with an underhand grip, slightly wider than shoulder-width apart.",
+    "Sit upright with your chest out, shoulders back, and a slight arch in your lower back, leaning back slightly.",
+    "Pull the handles down to your upper chest, squeezing your shoulder blades together.",
+    "Pause at the bottom and squeeze your lats, then slowly release the handles back to the starting position."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

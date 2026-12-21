@@ -1,0 +1,14 @@
+{
+  "name": "Elevator",
+  "instructions": [
+    "Se tenir les pieds écartés à largeur d'épaules et les genoux légèrement pliés",
+    "Placer les mains sur les hanches ou les croiser devant les pectoraux",
+    "En gardant le dos droit, lentement se pencher en avant à la taille, en descendant le haut du corps vers le sol",
+    "Pause un instant en bas, puis lentement relever le haut du corps à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "sourceHash": {
+    "name": "77bca2dd76eca1c0b437a40dc1f065d748e502dfd5f31772b2c404af5d08efb2",
+    "instructions": "2981d964195b4c9a05e7293b5daa34ed457a2e116630bdfdaebc4e54326818ee"
+  }
+}

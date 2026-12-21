@@ -1,0 +1,17 @@
+{
+  "name": "Pullover a braccia flesse con bilanciere",
+  "instructions": [
+    "Sdraiati piatto su una panca con la testa a un'estremità e i piedi sul pavimento",
+    "Tieni un bilanciere con presa a larghezza spalle e distendi le braccia dritte sopra il petto",
+    "Abbassa il bilanciere dietro la testa mantenendo le braccia leggermente flesse",
+    "Fai una pausa per un momento, poi solleva il bilanciere tornando alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "bilanciere piegato braccio pullover"
+  ],
+  "sourceHash": {
+    "name": "3e832e6c1fcf2e3667ff444b2ba15181cc04ff19c966dd34f8f36ec353685908",
+    "instructions": "82d60953509d4545d6e050495d601dd6088fc8c1c2e89fa39fa11152b79b1d48"
+  }
+}

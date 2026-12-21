@@ -1,0 +1,16 @@
+{
+  "name": "Press laterale alternato con manubri",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle, tenendo un manubrio in ciascuna mano all'altezza delle spalle",
+    "Spingi un manubrio sopra la testa mantenendo l'altro manubrio all'altezza delle spalle",
+    "Abbassa il manubrio spinto all'altezza delle spalle mentre spingi l'altro manubrio sopra la testa",
+    "Continua alternando i lati per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "manubrio alternato laterale spinta"
+  ],
+  "sourceHash": {
+    "name": "83a1188d16d1463ad2590403e6d569e76322253d0abf9e7e85147fa46748ba92",
+    "instructions": "9f900d80c25b7374fe2c48536ed8a0649165de3a0763a5414f4d89e45999f42e"
+  }
+}

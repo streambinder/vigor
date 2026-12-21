@@ -1,0 +1,16 @@
+{
+  "name": "TRX T Fly",
+  "instructions": [
+    "Wende dich dem Ankerpunkt zu und lehne dich zurück.",
+    "Ziehe deinen Körper nach oben und strecke deine Arme seitlich in einem T aus, mit leicht gebeugten Ellenbogen.",
+    "Spanne deine Schulterblätter zusammen.",
+    "Senke dich kontrolliert ab."
+  ],
+  "aliases": [
+    "trx t Fliegende"
+  ],
+  "sourceHash": {
+    "name": "8df77995aa45059a42ecfaff5c2bb9a6566b698ead1cf65e54b3976ad14fd89a",
+    "instructions": "da21d9724cc6b824616c584c714a0a3a20b018240239c6b0b97687a4d2319bcf"
+  }
+}

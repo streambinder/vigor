@@ -1,0 +1,34 @@
+{
+  "id": "medicine-ball-rainbow-slam",
+  "name": "Medicine Ball Rainbow Slam",
+  "equipment": [
+    "medicine ball"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Hold ball overhead to one side",
+    "Arc ball over head and slam to other side",
+    "Pick up and reverse the arc",
+    "Continue alternating sides"
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "either"
+}

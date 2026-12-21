@@ -1,0 +1,16 @@
+{
+  "name": "哑铃仰卧臂屈伸",
+  "instructions": [
+    "卧在健身凳上，将哑铃举在脸部上方。",
+    "保持上臂垂直。",
+    "弯曲肘部，将哑铃向额头放低。",
+    "用肱三头肌伸展肘部，回到起始位置。"
+  ],
+  "aliases": [
+    "哑铃 skull crusher"
+  ],
+  "sourceHash": {
+    "name": "d0d22524cb31f22e5fdfad8a1e621f4432471e7e71a0ae45bae1cb1d38162772",
+    "instructions": "1da2fea5c34dadf52763565dd013811d92a2f3de2a83bfc81e39c983876e14c5"
+  }
+}

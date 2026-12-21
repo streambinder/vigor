@@ -1,0 +1,17 @@
+{
+  "name": "Sit-up décliné",
+  "instructions": [
+    "Allongez-vous sur un banc décliné, pieds fixés et genoux fléchis",
+    "Placez vos mains derrière votre tête ou sur vos pectoraux",
+    "Engagez vos abdos et soulevez le haut du corps du banc, en vous enroulant vers l'avant vers vos genoux",
+    "Faites une pause un instant en haut, puis abaissez lentement le haut du corps pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "décliné assis haut"
+  ],
+  "sourceHash": {
+    "name": "3e3b8d1110186773ef240ff1474862bf9b5afa9dd08db2344b7f42403bbbdb91",
+    "instructions": "23caf4b962c00af08c4984929ef2e0dad794fd054f6dbeedd4ae50a43b098483"
+  }
+}

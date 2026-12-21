@@ -1,0 +1,17 @@
+{
+  "name": "Spider curl à la barre EZ",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, et tenez la barre EZ avec une prise en supination, paumes vers le haut.",
+    "Posez le haut de vos bras sur un banc Larry Scott ou une Swiss ball, en laissant vos coudes pendre vers le bas.",
+    "En gardant le haut des bras immobile, expirez et montez la barre en curl vers vos épaules sans balancer la charge.",
+    "Faites une pause un instant en haut, en contractant fort vos biceps.",
+    "Inspirez et descendez lentement la barre pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "ez barre spider curl"
+  ],
+  "sourceHash": {
+    "name": "54b36e24d6604268d094d4d2542f214633346d0aab886ec6458da7f429be0251",
+    "instructions": "6058564d6d34accba61f628543e90932808183395d3559a49be2e80bc2f308b8"
+  }
+}

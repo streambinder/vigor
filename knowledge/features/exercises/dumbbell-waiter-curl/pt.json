@@ -1,0 +1,17 @@
+{
+  "name": "Rosca Waiter com Haltere",
+  "instructions": [
+    "Segure a parte superior de um haltere com as duas palmas das mãos sob a anilha.",
+    "Mantenha os cotovelos junto ao corpo ao lado do corpo.",
+    "Faça a rosca com o haltere em direção ao queixo sem balançar o peso.",
+    "Contraia no topo.",
+    "Baixe o haltere com controle."
+  ],
+  "aliases": [
+    "halter waiter rosca"
+  ],
+  "sourceHash": {
+    "name": "a6c55666d13a8810f86e78369ad839d54838993330a8491d8399356c1c243afe",
+    "instructions": "b695f23665a4933c69db51b80d55eaa5d6ac266a0f8bb4b9ce1c460f1159328f"
+  }
+}

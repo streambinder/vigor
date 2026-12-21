@@ -1,0 +1,13 @@
+{
+  "name": "Squat TRX",
+  "instructions": [
+    "Se tenir debout face au point d'ancrage en tenant les poignées TRX.",
+    "Se pencher légèrement en arrière pour créer une tension dans les sangles, en gardant la poitrine sortie et la sangle abdominale gainée.",
+    "S'asseoir en arrière et descendre en position de squat, en poussant les genoux vers l'extérieur au-dessus des orteils.",
+    "Pousser sur tout le pied, en poussant dans les talons, pour se relever."
+  ],
+  "sourceHash": {
+    "name": "b6b77d99922b94c0e96f229fd635171cbdee3c825e49018a507fd21e7bc8e955",
+    "instructions": "761c58732b171a52a40c6d1b7d5207c86b7b1597c08411301c9e116916ada591"
+  }
+}

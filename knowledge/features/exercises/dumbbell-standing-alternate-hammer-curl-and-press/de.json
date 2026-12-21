@@ -1,0 +1,18 @@
+{
+  "name": "Abwechselnder Hammercurl und Press stehend mit Kurzhanteln",
+  "instructions": [
+    "Stehe aufrecht mit einer Kurzhantel in jeder Hand, Handflächen zum Körper, Ellenbogen eng am Körper und Rücken gerade.",
+    "Atme aus und curl die rechte Kurzhantel zu deiner Schulter, ohne das Gewicht zu schwingen, halte deinen Oberarm still, bis dein Bizeps auf Schulterhöhe vollständig kontrahiert ist; spanne oben an.",
+    "Atme ein und senke die Kurzhantel langsam zur Startposition ab, wiederhole dann den Curl mit deiner linken Hand.",
+    "Nach dem linken Curl atme aus und drücke die rechte Kurzhantel über Kopf, strecke deinen Arm vollständig und halte oben einen Moment.",
+    "Atme ein und senke die Kurzhantel langsam zur Startposition ab, wiederhole dann den Press mit deiner linken Hand.",
+    "Fahre abwechselnd mit Curls und Presses fort."
+  ],
+  "aliases": [
+    "Kurzhantel stehend abwechselnd Hammer Curl Drücken"
+  ],
+  "sourceHash": {
+    "name": "cd97bf234341993c956459e79b026d23f87c6ea9e1b335e03597602c503206da",
+    "instructions": "7009e3140f2211279be7d146c8bb42f21353c68db2024088cea2e161f07f7953"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Coude-genou allongé",
+  "instructions": [
+    "Allongez-vous à plat sur le dos avec les genoux fléchis et les pieds à plat au sol",
+    "Placez les mains derrière la tête avec les coudes pointés vers l'extérieur",
+    "Engagez les abdos et levez le haut du corps du sol, en amenant le coude droit vers le genou gauche",
+    "En même temps, tendez la jambe droite et levez-la du sol",
+    "Faites une pause un instant, puis revenez à la position de départ",
+    "Répétez le mouvement, cette fois en amenant le coude gauche vers le genou droit et en tendant la jambe gauche",
+    "Continuez en alternance de chaque côté pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "allongé coude genou"
+  ],
+  "sourceHash": {
+    "name": "148cca7252d34e8a8f75225217e89425e070ae204abbcbc27bf3f2fff1e45d2c",
+    "instructions": "44d1d00efc38b0421d3846c3dd096d9829ff20928448da9d0f49d33c183c3c12"
+  }
+}

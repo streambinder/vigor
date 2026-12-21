@@ -1,0 +1,17 @@
+{
+  "name": "Traction arrière",
+  "instructions": [
+    "Saisir la barre de traction en prise en pronation, légèrement plus large que la largeur d'épaules.",
+    "Se suspendre à la barre en dead hang avec les bras complètement tendus et le corps droit.",
+    "Engager les muscles du dos et tirer le corps vers la barre, en tirant les coudes vers le bas et l'arrière et en les gardant près du corps.",
+    "Continuer à tirer jusqu'à ce que le menton soit au-dessus de la barre.",
+    "Faire une pause un instant en haut, puis contrôler la descente en descendant lentement le corps pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "arrière traction haut"
+  ],
+  "sourceHash": {
+    "name": "16069e7d73c8f01f0c5a5cb13d46454070608f4fc20f982f808420613aeeb765",
+    "instructions": "681a07708d17feac00ae0c5bd6916a9f2e08c60dca09b403a833fd88018f3d84"
+  }
+}

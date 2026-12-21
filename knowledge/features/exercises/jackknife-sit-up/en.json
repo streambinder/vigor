@@ -1,0 +1,28 @@
+{
+  "id": "jackknife-sit-up",
+  "name": "Jackknife Sit-Up",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie flat on your back with your legs extended and your arms overhead",
+    "Engage your core and lift your legs and upper body simultaneously, reaching your hands towards your toes",
+    "Pause for a moment at the top, then slowly lower your legs and upper body back down to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

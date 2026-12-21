@@ -1,0 +1,16 @@
+{
+  "name": "Levantamento Terra com Pausa com Barra",
+  "instructions": [
+    "Empurre os quadris para trás com as costas retas e comece o levantamento terra, mantendo a barra perto do corpo.",
+    "Faça uma pausa abaixo dos joelhos.",
+    "Segure a pausa por 2-3 segundos.",
+    "Complete o levantamento até o lockout, contraindo os glúteos."
+  ],
+  "aliases": [
+    "barra pausa levantamento terra"
+  ],
+  "sourceHash": {
+    "name": "2d0da91aed05bb1e9a97477006f25c0eda78fb2c7f6c641da98ac9fd9c43e1df",
+    "instructions": "8a95a4bd2d3d53219133da549ab0fc3ee9d56fc7b2aff96ea0be2cd88a5790fa"
+  }
+}

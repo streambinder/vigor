@@ -1,0 +1,28 @@
+{
+  "id": "pause-crunch",
+  "name": "Pause Crunch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie on your back with knees bent, feet flat",
+    "Crunch upper body off the floor",
+    "Pause and hold at the top for 1-2 seconds",
+    "Lower back down slowly and repeat"
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

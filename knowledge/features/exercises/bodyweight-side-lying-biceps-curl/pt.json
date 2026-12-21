@@ -1,0 +1,17 @@
+{
+  "name": "Rosca Bíceps Deitado de Lado com Peso Corporal",
+  "instructions": [
+    "Deite-se de lado com as pernas estendidas.",
+    "Apoie a cabeça com o braço e segure a parte superior do braço contra o lado do corpo com o cotovelo preso ali.",
+    "Flexione o cotovelo para enrolar o antebraço em direção ao ombro.",
+    "Faça uma pausa no topo e contraia.",
+    "Baixe lentamente o antebraço de volta à posição inicial."
+  ],
+  "aliases": [
+    "peso corporal lateral deitado bíceps rosca"
+  ],
+  "sourceHash": {
+    "name": "baf1699e5088d0d2774ad3c0327d3970506d5e3192688f4c0b25fdb0b8fbcc58",
+    "instructions": "e1e6189831f43cf9de0e68883d69b9fc1a63b82143b093b01305bf5c048ea2cd"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Traction",
+  "instructions": [
+    "Suspendez-vous à une barre de traction, les paumes tournées vers l'extérieur et les bras complètement tendus en dead hang.",
+    "Engagez votre sangle abdominale, contractez fort vos omoplates ensemble et gardez vos épaules engagées.",
+    "Tirez votre corps vers la barre en pliant les coudes vers le bas et en arrière et en amenant vos pectoraux vers la barre jusqu'à ce que votre menton soit au-dessus.",
+    "Faites une pause en haut du mouvement, puis abaissez lentement votre corps pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "traction haut",
+    "tractions"
+  ],
+  "sourceHash": {
+    "name": "85cb219843f034d0227575a5cd24b6b68fa8b2b2b4a07c00fe0840aaf853df5d",
+    "instructions": "c0ebc087192794148502e13c5ffe76ebc7187020dfea296ecb5a828404db7d2b"
+  }
+}

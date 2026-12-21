@@ -1,0 +1,16 @@
+{
+  "name": "Pompe déclinée",
+  "instructions": [
+    "Placez vos mains au sol légèrement plus écartées qu'à largeur d'épaules, pieds surélevés sur une surface stable.",
+    "Gardez le corps en ligne droite de la tête aux orteils, en engageant votre sangle abdominale.",
+    "Abaissez vos pectoraux vers le sol en fléchissant les coudes, en les gardant près du corps à environ 45 degrés, jusqu'à ce que vos pectoraux touchent le sol.",
+    "Poussez dans vos paumes pour tendre les bras et revenir à la position de départ."
+  ],
+  "aliases": [
+    "décliné poussée haut"
+  ],
+  "sourceHash": {
+    "name": "cd07df8f1bf3f9a41247ee6793f6a65316e6395b2fdf9a8852e1f451ae8db539",
+    "instructions": "d9079fd6070314de555746bf18a6ed5a2031eaf2333fba354d7dcd91b036e4e7"
+  }
+}

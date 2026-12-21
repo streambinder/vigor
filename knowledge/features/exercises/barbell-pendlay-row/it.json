@@ -1,0 +1,17 @@
+{
+  "name": "Pendlay row con bilanciere",
+  "instructions": [
+    "Stai in piedi con i piedi larghezza spalle e le ginocchia leggermente flesse.",
+    "Fletti le anche in avanti finché il dorso è parallelo al pavimento, mantenendo la schiena dritta e il petto in fuori.",
+    "Afferra il bilanciere con una presa prona, leggermente più larga della larghezza spalle.",
+    "Tira il bilanciere verso la parte alta dell'addome, contraendo le scapole.",
+    "Abbassa completamente il bilanciere per tornare alla posizione di partenza a ogni ripetizione."
+  ],
+  "aliases": [
+    "bilanciere pendlay rematore"
+  ],
+  "sourceHash": {
+    "name": "25a9bfe0a25b404d4c34bd2c7dbf94a413761624148a8bab2b213d1c33408644",
+    "instructions": "ba4dcd960a9cd364591061e4884e4e04037d4d68e637aada5770c0755888af80"
+  }
+}

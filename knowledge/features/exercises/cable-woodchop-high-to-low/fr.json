@@ -1,0 +1,16 @@
+{
+  "name": "Woodchop à la poulie haut vers bas",
+  "instructions": [
+    "Réglez le câble en position haute",
+    "Tenez-vous debout de côté par rapport à la machine en saisissant la poignée à deux mains",
+    "Tirez en diagonale vers le bas en travers du corps jusqu'à la hanche opposée",
+    "Contrôlez le retour et répétez"
+  ],
+  "aliases": [
+    "poulie woodchop haut bas"
+  ],
+  "sourceHash": {
+    "name": "e5171476c46f7ccada7fc0584c159b078fe0bc6f9dbb1f0d2790cdd1c9acad95",
+    "instructions": "92bae7a7b2059e37fb525427b891ee6b31121af609ab7789dbade19f8b843a10"
+  }
+}

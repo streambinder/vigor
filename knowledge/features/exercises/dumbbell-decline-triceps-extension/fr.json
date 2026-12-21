@@ -1,0 +1,16 @@
+{
+  "name": "Extension triceps déclinée avec haltères",
+  "instructions": [
+    "Allonge-toi sur un banc décliné, tête plus basse que les pieds, et tiens un haltère dans chaque main, paumes face à face.",
+    "Tends complètement les bras, en gardant les coudes près de la tête.",
+    "Abaisse lentement les haltères derrière la tête, en fléchissant les coudes et en contrôlant le retour.",
+    "Fais une pause un instant, puis remonte les haltères jusqu'à la position de départ et contracte fort les triceps en extension complète."
+  ],
+  "aliases": [
+    "haltère décliné triceps extension"
+  ],
+  "sourceHash": {
+    "name": "d4bcc67076a4b135c923a334d26face02604922d87995d4f68fe980a7d0b4a8a",
+    "instructions": "882da554a5e7e3f4ae9f53af85026fc123687b87d3776caf0196c6c5f6836410"
+  }
+}

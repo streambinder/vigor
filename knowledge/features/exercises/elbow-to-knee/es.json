@@ -1,0 +1,19 @@
+{
+  "name": "Codo a rodilla",
+  "instructions": [
+    "Empieza tumbado boca arriba con las rodillas flexionadas y los pies planos en el suelo",
+    "Coloca las manos detrás de la cabeza con los codos apuntando hacia afuera",
+    "Activa los abdominales y eleva la parte superior del cuerpo del suelo, llevando el codo derecho hacia la rodilla izquierda",
+    "Al mismo tiempo, lleva la rodilla izquierda hacia el codo derecho, creando un movimiento de torsión",
+    "Haz una pausa un momento en la posición superior, luego baja lentamente la parte superior del cuerpo y extiende las piernas de vuelta a la posición inicial",
+    "Repite el movimiento, esta vez llevando el codo izquierdo hacia la rodilla derecha y la rodilla derecha hacia el codo izquierdo",
+    "Continúa alternando lados el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "codo rodilla"
+  ],
+  "sourceHash": {
+    "name": "e452c82c81a08d0a3954db0fcaad2a8c45970072325d29ae94033504a3803cfa",
+    "instructions": "5b0f77fa8ae6592486a6874f81c7dae94f0de5c3969b15d38ec3662e6795856a"
+  }
+}

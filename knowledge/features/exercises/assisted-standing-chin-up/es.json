@@ -1,0 +1,18 @@
+{
+  "name": "Dominada supina asistida de pie",
+  "instructions": [
+    "Ajusta la máquina al nivel de asistencia deseado.",
+    "Ponte de pie sobre la plataforma para pies y agarra las asas con agarre prono, un poco más ancho que a la anchura de los hombros.",
+    "Mantén el pecho erguido y los hombros atrás, activa el core y flexiona ligeramente las rodillas.",
+    "Eleva tu cuerpo flexionando los codos y llevándolos hacia abajo hacia los lados del cuerpo, acercando el pecho a la barra.",
+    "Sigue tirando hasta que la barbilla supere la barra.",
+    "Haz una pausa un momento arriba y luego baja lentamente tu cuerpo de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "asistido de pie barbilla arriba"
+  ],
+  "sourceHash": {
+    "name": "041bb97d92d9c6b347204b580de73b41c01b9893e48e0ba6ff1b3fc04dd09d5b",
+    "instructions": "e341f079b9c07f843c543f7056972825f3587a81732c88844c21a28b003241d5"
+  }
+}

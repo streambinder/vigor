@@ -1,0 +1,16 @@
+{
+  "name": "Stretching anca 90/90",
+  "instructions": [
+    "Siediti con una gamba davanti a 90 gradi, l'altra di lato a 90 gradi",
+    "Mantieni entrambe le ginocchia ad angoli di 90 gradi",
+    "Flettiti in avanti sopra la tibia anteriore",
+    "Mantieni la tenuta e cambia lato"
+  ],
+  "aliases": [
+    "anca allungamento"
+  ],
+  "sourceHash": {
+    "name": "abdbf39d7183abd8872bdbced4bac820117e21349f05f49a6d93c2508f90731f",
+    "instructions": "4861bbc8c8c36cfcb8c1e1d96cfdda7291b8a96ec3457a99884f6347c6854194"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Levantamento Terra Romeno com Déficit com Halteres",
+  "instructions": [
+    "Fique em pé sobre uma plataforma segurando os halteres junto ao corpo.",
+    "Empurre os quadris para trás com as costas retas para realizar o levantamento terra romeno com uma amplitude de movimento estendida.",
+    "Baixe os halteres além dos dedos dos pés, mantendo-os junto ao corpo.",
+    "Empurre os quadris para a frente para voltar a ficar em pé e contraia os glúteos no lockout."
+  ],
+  "aliases": [
+    "halter déficit romeno levantamento terra"
+  ],
+  "sourceHash": {
+    "name": "3117053ed88da1e60a2c4f2598fd78598125fc8255ec29ab4ca9f0f98773ecd1",
+    "instructions": "bace165949f15189292f461b47f0125e830af9a64b4d7a222fe7dabfe31b9475"
+  }
+}

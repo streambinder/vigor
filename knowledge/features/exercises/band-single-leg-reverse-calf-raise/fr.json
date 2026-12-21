@@ -1,0 +1,16 @@
+{
+  "name": "Extension mollets inversée à une jambe avec élastique",
+  "instructions": [
+    "Tiens-toi debout, pieds écartés à largeur de hanches, et place l'élastique autour de l'avant-pied.",
+    "Tiens-toi à un objet stable pour l'équilibre.",
+    "Lève lentement le talon du sol, en transférant le poids du corps sur l'avant-pied.",
+    "Fais une pause et contracte fort en haut, puis abaisse lentement le talon de façon contrôlée jusqu'à un étirement complet en bas."
+  ],
+  "aliases": [
+    "élastique unilatéral jambe inversé mollet élévation"
+  ],
+  "sourceHash": {
+    "name": "2b17fac8ed9505537c8937f27d89ec766ae945f93653532e0af5247d19f4c24a",
+    "instructions": "d22fa7fe525d3087f0184e5179fcfef009ea39ea3b6c6b190c953ee9b5a25cfd"
+  }
+}

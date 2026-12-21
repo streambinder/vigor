@@ -1,0 +1,18 @@
+{
+  "name": "Développé couché à la poulie",
+  "instructions": [
+    "Réglez la poulie à hauteur des pectoraux et fixez les poignées.",
+    "Tenez-vous debout dos à la machine, les pieds écartés à largeur d'épaules, saisissez les poignées avec une prise en pronation et avancez d'un pas pour créer une tension dans les câbles.",
+    "Positionnez fermement vos pieds au sol, engagez votre sangle abdominale et rétractez vos omoplates.",
+    "Fléchissez vos coudes et amenez vos mains à hauteur d'épaules, en gardant vos coudes à un angle de 90 degrés.",
+    "Poussez les poignées vers l'avant, en tendant complètement vos bras devant vous et en poussant avec vos pectoraux.",
+    "Faites une pause un instant, puis inversez lentement le mouvement, en ramenant vos mains à hauteur d'épaules."
+  ],
+  "aliases": [
+    "poulie banc développé"
+  ],
+  "sourceHash": {
+    "name": "2edaadef2f7992c824aab38b4dfe7d6158aaa6d0e4dafc229f967d779210401a",
+    "instructions": "6accbde563cba4bb05ac43c7c8a54ada95597e3e6048696552c56aedaa66a09f"
+  }
+}

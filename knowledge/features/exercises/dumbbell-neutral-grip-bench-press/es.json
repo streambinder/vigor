@@ -1,0 +1,16 @@
+{
+  "name": "Press de banca con mancuerna y agarre neutro",
+  "instructions": [
+    "Túmbate plano en un banco con los pies planos en el suelo, la espalda presionada contra el banco y los omóplatos retraídos.",
+    "Sostén una mancuerna en cada mano con agarre neutro, palmas enfrentadas, y los brazos extendidos rectos hacia arriba sobre el pecho.",
+    "Baja lentamente las mancuernas hacia el pecho, manteniendo los codos cerca del cuerpo a unos 45 grados.",
+    "Haz una pausa por un momento en la parte inferior, luego empuja con el pecho para subir las mancuernas de vuelta a la posición inicial, extendiendo totalmente los brazos."
+  ],
+  "aliases": [
+    "mancuerna neutro agarre banco press"
+  ],
+  "sourceHash": {
+    "name": "1b01463a4081d73eaad4d89f98ebf92c1701f7a3b210a3ef3d3f1e7bd7dd097a",
+    "instructions": "191c8987acbcb2c701049ca40e4e77f0ddc5e2c9fca1e5db66a192478cef5409"
+  }
+}

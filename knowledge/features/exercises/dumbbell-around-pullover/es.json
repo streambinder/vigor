@@ -1,0 +1,17 @@
+{
+  "name": "Pullover con mancuerna alrededor",
+  "instructions": [
+    "Túmbate en un banco plano con la cabeza en un extremo y los pies firmemente en el suelo",
+    "Sostén una mancuerna con ambas manos y extiende los brazos rectos por encima del pecho",
+    "Manteniendo los brazos rectos, baja lentamente la mancuerna detrás de la cabeza en un movimiento en arco",
+    "Haz una pausa de un momento en la posición inferior y luego sube la mancuerna de nuevo a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna alrededor pullover"
+  ],
+  "sourceHash": {
+    "name": "a33d3dbc8a10482f32a1cdf47c88ed9111fb8fdb94f6abd3dd9f3248e6cf9d7f",
+    "instructions": "591d43a417cded57548e5356cc9705cc72008887402ed8b7b32bd889a0852d75"
+  }
+}

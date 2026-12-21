@@ -1,0 +1,17 @@
+{
+  "name": "Extensão de tríceps alternando na máquina de polia",
+  "instructions": [
+    "Fique em pé de frente para a máquina de polia com os pés afastados na largura dos ombros.",
+    "Segure a manopla da polia com a mão direita e levante o braço para que o braço superior fique paralelo ao chão e o cotovelo fique dobrado em 90 graus.",
+    "Mantendo o braço superior parado, estenda o antebraço para trás até o braço ficar totalmente reto, contraindo os tríceps na extensão completa.",
+    "Faça uma pausa por um momento, depois volte lentamente à posição inicial.",
+    "Repita com o braço esquerdo, continuando a alternar os braços."
+  ],
+  "aliases": [
+    "cabo alternado tríceps extensão"
+  ],
+  "sourceHash": {
+    "name": "7327aedccd180ae1e09d1246d1e6939de28391742fc6182400e74d8ce22574f7",
+    "instructions": "93a70897306ba445b16d8c1e6ae25494c84d03eedb43ba550aa946f1a94ede2d"
+  }
+}

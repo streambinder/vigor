@@ -1,0 +1,18 @@
+{
+  "name": "Press Declinado con Agarre Inverso en Máquina Smith",
+  "instructions": [
+    "Ajusta la máquina Smith a una posición declinada",
+    "Túmbate en el banco con los pies asegurados bajo las almohadillas para pies",
+    "Agarra la barra con un agarre inverso, manos ligeramente más anchas que la anchura de los hombros",
+    "Desengancha la barra y bájala hacia el pecho, manteniendo los codos pegados al cuerpo",
+    "Pausa un momento en la parte inferior, luego empuja la barra de nuevo a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "smith declinado inverso agarre press"
+  ],
+  "sourceHash": {
+    "name": "8af6932fe957ff9798a497790fe2eb6972d92404c71661e3aad15e17e0180d96",
+    "instructions": "bef2b48852911b949a845b893d472775878bc5c8cf7f007281b1355c6550dd47"
+  }
+}

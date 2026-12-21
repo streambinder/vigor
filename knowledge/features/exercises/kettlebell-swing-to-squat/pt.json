@@ -1,0 +1,16 @@
+{
+  "name": "Swing com Kettlebell para Agachamento",
+  "instructions": [
+    "Faça um swing com kettlebell.",
+    "Quando o kettlebell subir, pegue-o em posição goblet com o peito alto e o abdômen travado.",
+    "Imediatamente desça em agachamento, empurrando os joelhos para fora sobre os dedos dos pés.",
+    "Levante-se empurrando por todo o pé e balance o kettlebell de volta entre as pernas."
+  ],
+  "aliases": [
+    "kettlebell swing agachamento"
+  ],
+  "sourceHash": {
+    "name": "14cacad13189eda8f7effdacda5f7324eee072ae72adeb395520c1f65e9cf802",
+    "instructions": "c83f46ab13b3c68b4580dcb3003fb49e86f1b9dc4ac02b4ed9e33aebf694f889"
+  }
+}

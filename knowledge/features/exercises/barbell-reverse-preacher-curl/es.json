@@ -1,0 +1,17 @@
+{
+  "name": "Curl Scott inverso con barra",
+  "instructions": [
+    "Siéntate en un banco Scott con el pecho contra la almohadilla y los brazos extendidos rectos hacia abajo, sujetando una barra con un agarre prono.",
+    "Manteniendo la parte superior de los brazos inmóvil, exhala y haz curl con la barra hacia arriba sin balancear el peso, contrayendo tus bíceps.",
+    "Continúa elevando la barra hasta que tus bíceps estén totalmente contraídos y la barra esté a la altura de los hombros.",
+    "Mantén la posición contraída durante una breve pausa mientras aprietas tus bíceps.",
+    "Inhala y baja lentamente la barra de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "barra inverso preacher curl"
+  ],
+  "sourceHash": {
+    "name": "7bf185506fb457c6f54cc73fe67c39e2580884bc2624a1adf54c3c5394ac0154",
+    "instructions": "f45ba521d9b0d7f0f347035815de8acbe0ebd723a1345599fac2907f0ddd53f3"
+  }
+}

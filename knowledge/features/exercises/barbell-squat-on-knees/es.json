@@ -1,0 +1,17 @@
+{
+  "name": "Sentadilla con barra (de rodillas)",
+  "instructions": [
+    "Arrodíllate en el suelo con las rodillas a la anchura de las caderas y los dedos de los pies apuntando hacia adelante.",
+    "Coloca una barra sobre los hombros, agarrándola con agarre prono y las manos ligeramente más anchas que la anchura de los hombros.",
+    "Activa el core y mantén el pecho elevado mientras bajas lentamente el cuerpo flexionando las rodillas, manteniendo la espalda recta.",
+    "Continúa bajando hasta que los muslos estén paralelos al suelo, o tan bajo como puedas hacerlo cómodamente.",
+    "Haz una pausa por un momento en la posición inferior, luego empuja con los talones para volver a la posición inicial."
+  ],
+  "aliases": [
+    "barra sentadilla rodillas"
+  ],
+  "sourceHash": {
+    "name": "bb153f6cc61d214fcee2f63d6ae65593be16d8ddb80d7229cfc5d8cc8b65bdba",
+    "instructions": "321af71b171efd390f4904dd01b23a73043c0b6ac4e49885359282ad385ceb3c"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "trx-squat",
+  "name": "TRX Squat",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand facing the anchor point holding the TRX handles.",
+    "Lean back slightly to create tension in the straps, keeping your chest up and core braced.",
+    "Sit back and down into a squat position, pushing your knees out over your toes.",
+    "Drive through your whole foot, pressing through your heels, to stand back up."
+  ],
+  "difficulty": 25,
+  "is_mobility": false,
+  "mode": "reps"
+}

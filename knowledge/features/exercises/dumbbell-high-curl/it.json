@@ -1,0 +1,17 @@
+{
+  "name": "Curl alto con manubri",
+  "instructions": [
+    "Stai in piedi eretto con un manubrio in ciascuna mano, palmi rivolti in avanti.",
+    "Tieni i gomiti bloccati lungo i fianchi e le braccia ferme.",
+    "Solleva i manubri il più in alto possibile contraendo i bicipiti, senza dondolare i pesi.",
+    "Fai una pausa per un momento in alto e contrai i bicipiti.",
+    "Abbassa lentamente i manubri alla posizione di partenza."
+  ],
+  "aliases": [
+    "manubrio alto curl"
+  ],
+  "sourceHash": {
+    "name": "71ff4d6f34e923398197dd8d11ea78a9e363564b63f2f0753378ff5e6497ce5d",
+    "instructions": "3faae299c6826f6b65d78736b66811b9258009f4da358a0c52ed89efb82087a9"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "one-leg-planche",
+  "name": "One Leg Planche",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "shoulders",
+    "chest",
+    "triceps",
+    "core"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest",
+    "core"
+  ],
+  "instructions": [
+    "Support body on hands with arms straight",
+    "Extend one leg fully behind you",
+    "Keep other knee tucked to chest",
+    "Hold horizontal position for the prescribed time"
+  ],
+  "difficulty": 80,
+  "is_mobility": false,
+  "mode": "either"
+}

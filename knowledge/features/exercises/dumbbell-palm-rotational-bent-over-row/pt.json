@@ -1,0 +1,18 @@
+{
+  "name": "Remada curvada com rotação das palmas com halteres",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, segurando um haltere em cada mão com pegada por cima.",
+    "Dobre pelo quadril para a frente com as costas retas e planas e os joelhos levemente dobrados.",
+    "Deixe os braços pendurados retos para baixo, palmas viradas para o corpo, e contraia o core.",
+    "Puxe os halteres para cima em direção ao peitoral, mantendo os cotovelos próximos ao corpo, girando as palmas para que fiquem viradas para longe do corpo enquanto puxa.",
+    "Contraia as escápulas juntas no topo do movimento.",
+    "Abaixe lentamente os halteres de volta à posição inicial, girando as palmas de volta à posição inicial."
+  ],
+  "aliases": [
+    "halter palma rotacional flexionado remada"
+  ],
+  "sourceHash": {
+    "name": "b70ae5c8e0418e1560d1e2d00f66b53ca7abdf20019c9e2f6e1b856e1e12b4b3",
+    "instructions": "619d9c21c5b513c8dbf73c4dcd11c9d6fd4f1020d1b78284d16c48285a24c362"
+  }
+}

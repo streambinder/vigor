@@ -1,0 +1,16 @@
+{
+  "name": "Erhöhte Pike zu Planche",
+  "instructions": [
+    "Beginne in erhöhter Pike-Position mit den Füßen auf einer Box",
+    "Lehne dich nach vorne und verlagere das Gewicht über die Hände",
+    "Gehe in eine Planche-ähnliche horizontale Position über",
+    "Kehre zur Pike-Position zurück und wiederhole"
+  ],
+  "aliases": [
+    "erhöht Pike Planche"
+  ],
+  "sourceHash": {
+    "name": "b12617c67232103bbb1087e158ea1b71b8a8060faf8410ac0a1fbb775a9ed999",
+    "instructions": "ca04c1407baca0583c8d0beb3ce4fa383d85e76ca433659bbac1a62ed3b70ee9"
+  }
+}

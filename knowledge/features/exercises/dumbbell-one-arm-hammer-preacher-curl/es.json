@@ -1,0 +1,17 @@
+{
+  "name": "Curl Scott martillo a un brazo con mancuerna",
+  "instructions": [
+    "Siéntate en un banco Scott con una mancuerna en una mano y la parte superior del brazo apoyada en la almohadilla.",
+    "Sostén la mancuerna con agarre neutro, palmas hacia el cuerpo.",
+    "Manteniendo la parte superior del brazo inmóvil, exhala y haz curl con la mancuerna hacia el hombro sin balancear el peso.",
+    "Haz una pausa por un momento en la parte superior, apretando los bíceps.",
+    "Inhala y baja lentamente la mancuerna de vuelta a la posición inicial, luego cambia de brazo después de tus repeticiones."
+  ],
+  "aliases": [
+    "mancuerna un brazo martillo preacher curl"
+  ],
+  "sourceHash": {
+    "name": "a59fbfe49d5d0d3767f7cbe8e8c6e6073e09e708e33043cca710bda3da822ffa",
+    "instructions": "4dbf1994e07068de3bc9e7c17ed20e64dfbf859fb6465f7d7fe421dc041c4fb3"
+  }
+}

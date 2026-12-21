@@ -1,0 +1,16 @@
+{
+  "name": "TRX 身体锯",
+  "instructions": [
+    "以TRX平板支撑开始，前臂支撑，双脚在绑带中",
+    "通过前臂发力将身体向后推",
+    "将身体向前拉，回到起始位置",
+    "全程保持核心收紧，髋部水平"
+  ],
+  "aliases": [
+    "trx 身体 锯"
+  ],
+  "sourceHash": {
+    "name": "d8798dd7c759ce55eb640e5f89a4e50242f5b641e4f3b11001c452e0dad8d2a3",
+    "instructions": "d07d95997f5be8b007cd74221391f7caff6459075dd3e593c5ded745b24d0733"
+  }
+}

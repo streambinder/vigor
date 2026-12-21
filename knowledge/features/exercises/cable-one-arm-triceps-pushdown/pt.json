@@ -1,0 +1,19 @@
+{
+  "name": "Tríceps na polia com um braço",
+  "instructions": [
+    "Fique em pé de frente para uma máquina de polia com uma barra reta para polia na altura do peitoral.",
+    "Segure a barra com pegada por cima e dê um passo para trás para criar tensão na polia.",
+    "Posicione os pés afastados na largura dos ombros, dobre levemente os joelhos e mantenha as costas retas e o core contraído.",
+    "Comece com o braço totalmente estendido e perpendicular ao chão.",
+    "Mantendo o braço superior parado e o cotovelo fixo ao lado do corpo, expire e empurre a barra para baixo até o braço ficar totalmente estendido.",
+    "Faça uma pausa e contraia os tríceps, depois inspire e volte lentamente à posição inicial.",
+    "Troque de braço."
+  ],
+  "aliases": [
+    "cabo um braço tríceps pushdown"
+  ],
+  "sourceHash": {
+    "name": "c91e99b395420d04fc60681141ef5af5b208fd2a1cdb647aaa317dc7c813412f",
+    "instructions": "b72c94fc2947d882beac55023cbf19ed72775f7e0ef6d0ea38784a5701fe6467"
+  }
+}

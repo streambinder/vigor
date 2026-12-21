@@ -1,0 +1,18 @@
+{
+  "name": "Langhantel liegend Drücken mit engem Griff",
+  "instructions": [
+    "Liege flach auf einer Bank mit deinen Füßen flach auf dem Boden und deinem Rücken gegen die Bank gedrückt",
+    "Greife die Langhantel mit engem Griff, Hände schulterbreit auseinander, Handflächen Richtung deine Füße",
+    "Hebe die Langhantel aus dem Rack und halte sie direkt über deiner Brust mit vollständig gestreckten Armen",
+    "Senke die Langhantel langsam Richtung deiner Brust ab und halte deine Ellenbogen eng am Körper",
+    "Pausiere einen Moment, wenn die Langhantel deine Brust berührt, und drücke sie dann zurück nach oben zur Startposition",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "Langhantel liegend eng Griff Drücken"
+  ],
+  "sourceHash": {
+    "name": "be6f21035f42c8eef61c9ce860e96000a3e08eb0a2debce2b79ef660d30c79cc",
+    "instructions": "2c5534e9d6103f448f40608758843014ad18dfa80e2373fb428352a989e45cdb"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Relevé de jambes assis",
+  "instructions": [
+    "S'asseoir sur un banc plat avec le dos droit et les pieds à plat au sol",
+    "Placer les mains sur les côtés du banc pour le soutien",
+    "En gardant les jambes tendues, les lever lentement devant jusqu'à ce qu'elles soient parallèles au sol",
+    "Faire une pause un instant en haut, puis baisser lentement les jambes pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "assis jambe élévation"
+  ],
+  "sourceHash": {
+    "name": "eeecaf5b40ed90f9bf0fef841f6ae8bcbca2603c7f718393a518f9500ddcfe18",
+    "instructions": "6a8d127f419260bf497eecc72f6f6767b55bbb8acfedeb7182d0dc99ad8e481c"
+  }
+}

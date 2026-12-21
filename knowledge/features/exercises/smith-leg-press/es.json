@@ -1,0 +1,18 @@
+{
+  "name": "Prensa de piernas en máquina Smith",
+  "instructions": [
+    "Ajusta el asiento y la plataforma para pies de la máquina Smith a una posición cómoda.",
+    "Siéntate en la máquina con la espalda y la zona lumbar contra el respaldo y los pies a la anchura de los hombros sobre la plataforma para pies.",
+    "Agarra los agarres o los lados de la máquina para la estabilidad.",
+    "Empuja la plataforma para pies alejándola de ti extendiendo las piernas y empujando las rodillas hacia afuera, manteniendo la espalda contra el respaldo.",
+    "Haz una pausa un momento en la posición totalmente extendida sin bloquear las rodillas por completo.",
+    "Flexiona lentamente las rodillas y baja la plataforma para pies de vuelta hacia ti, volviendo a la posición inicial."
+  ],
+  "aliases": [
+    "smith pierna press"
+  ],
+  "sourceHash": {
+    "name": "7ffe05da7b145f21f4755c38a0bc44add372c9f1d3fe5e036304e1444dd10930",
+    "instructions": "111e35153fc44aa99452f3634879f311d7be1d2f557a3603ed7e5ba7d450eb4d"
+  }
+}

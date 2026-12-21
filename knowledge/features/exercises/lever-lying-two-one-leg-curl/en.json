@@ -1,0 +1,33 @@
+{
+  "id": "lever-lying-two-one-leg-curl",
+  "name": "Lever Lying Two-One Leg Curl",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Adjust the machine to fit your body and sit on it with your back against the backrest.",
+    "Place your legs on the lever pad, just above your ankles, and grasp the handles on the sides of the machine for support.",
+    "Keeping your upper body still, exhale and curl your legs up towards your glutes without swinging the weight.",
+    "Pause for a moment at the top, squeezing, then inhale and slowly lower your legs back to the starting position."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

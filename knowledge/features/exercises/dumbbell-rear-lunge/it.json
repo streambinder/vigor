@@ -1,0 +1,17 @@
+{
+  "name": "Affondo inverso con manubri",
+  "instructions": [
+    "Stai in piedi con i piedi larghezza spalle, tenendo un manubrio in ciascuna mano.",
+    "Fai un passo indietro con il piede destro, abbassando il corpo in posizione di affondo.",
+    "Mantenendo il busto eretto e il ginocchio anteriore sopra la caviglia, fletti il ginocchio sinistro e abbassa il corpo finché la coscia sinistra è parallela al pavimento, abbassando il ginocchio posteriore dritto verso il basso.",
+    "Fai una pausa per un momento, poi spingi dal tallone sinistro per tornare alla posizione di partenza.",
+    "Ripeti dall'altro lato, facendo un passo indietro con il piede sinistro."
+  ],
+  "aliases": [
+    "manubrio posteriore affondo"
+  ],
+  "sourceHash": {
+    "name": "4cf4213e254e907f5602cb791c44eabb7be4b80a629db80b31c14518f639510d",
+    "instructions": "522979ee0874c05b8ab34080caefbebe042e0656ed2642f193056b33dd81cb4d"
+  }
+}

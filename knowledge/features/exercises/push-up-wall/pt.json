@@ -1,0 +1,16 @@
+{
+  "name": "Flexão de Braço (Parede)",
+  "instructions": [
+    "Fique em pé de frente para uma parede a cerca de um braço de distância, mãos na parede na altura dos ombros e um pouco mais afastadas do que afastados na largura dos ombros.",
+    "Dê um passo para trás alguns pés, pés afastados na largura do quadril, mantendo o corpo reto.",
+    "Flexione os cotovelos a cerca de 45 graus e abaixe o peitoral em direção à parede, mantendo o corpo em linha reta.",
+    "Empurre de volta à posição inicial, esticando os braços."
+  ],
+  "aliases": [
+    "empurrada cima parede"
+  ],
+  "sourceHash": {
+    "name": "1b5e6d7acb668ac586029f2e9987ac0707c79a42d8d7f6dac6152ef110bc0c6c",
+    "instructions": "3dfcfee67f5e2ecb07c05ebe355c59e72da992ca75323977398589ee1dfd9ffd"
+  }
+}

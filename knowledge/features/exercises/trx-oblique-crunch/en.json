@@ -1,0 +1,30 @@
+{
+  "id": "trx-oblique-crunch",
+  "name": "TRX Oblique Crunch",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Start in a TRX plank with your feet in the straps and keep your upper body stable.",
+    "Exhale as you drive your knees toward one elbow.",
+    "Return to the plank.",
+    "Repeat to the other side."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

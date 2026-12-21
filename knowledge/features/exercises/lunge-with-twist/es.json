@@ -1,0 +1,17 @@
+{
+  "name": "Zancada con giro",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros.",
+    "Da un paso adelante con el pie derecho y baja a una zancada, manteniendo la rodilla delantera sobre el tobillo y bajando la rodilla trasera recta hacia abajo.",
+    "Al hacer la zancada, gira el torso a la derecha manteniéndolo erguido, llevando el codo izquierdo hacia la rodilla derecha.",
+    "Haz una pausa un momento, luego vuelve a la posición inicial.",
+    "Repite en el otro lado, dando un paso adelante con el pie izquierdo y girando el torso a la izquierda, luego continúa alternando lados."
+  ],
+  "aliases": [
+    "zancada giro"
+  ],
+  "sourceHash": {
+    "name": "5238115f263809485cc7e884775e93637f9083e2a3a6fcf811815061d08061c8",
+    "instructions": "1be273b8f8fd04e5b0fd5db1d02869c28b85d1f9454aed9d68b39cb1dc7e54f0"
+  }
+}

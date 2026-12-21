@@ -1,0 +1,30 @@
+{
+  "id": "roller-reverse-crunch",
+  "name": "Roller Reverse Crunch",
+  "equipment": [
+    "roller"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie flat on your back with your arms extended straight above your head and your legs straight out in front of you.",
+    "Place the roller between your feet and grip it with your toes.",
+    "Exhale as you engage your abs, lift your legs off the ground and curl your knees towards your chest, rolling the roller towards your body while keeping your lower back on the floor.",
+    "Pause for a moment at the top, then slowly lower your legs back down to the starting position, rolling the roller away from your body."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

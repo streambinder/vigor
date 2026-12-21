@@ -1,0 +1,17 @@
+{
+  "name": "Alzate frontali ai cavi",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle e afferra la maniglia del cavo con presa prona.",
+    "Mantieni la schiena dritta e il core contratto.",
+    "Solleva la maniglia del cavo davanti a te senza far oscillare il peso, mantenendo le braccia dritte e i palmi rivolti in basso.",
+    "Continua a sollevare finché le braccia sono parallele al pavimento.",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente la maniglia del cavo alla posizione di partenza."
+  ],
+  "aliases": [
+    "cavo frontale alzata"
+  ],
+  "sourceHash": {
+    "name": "8c99de5f638c16a67f1695c9e8e01600e551ad40dfbcd7f0607c77e11638b680",
+    "instructions": "d747ee547ce27a7152161c675360504c16392f5ef76f393278191f7c684c1e9c"
+  }
+}

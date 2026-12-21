@@ -1,0 +1,19 @@
+{
+  "name": "Schrägdrücken im umgekehrten Griff an der Smith-Maschine",
+  "instructions": [
+    "Stelle den Sitz der Smith-Maschine auf einen bequemen Neigungswinkel ein",
+    "Setze dich auf die Maschine, mit deinem Rücken gegen das Polster und deinen Füßen flach auf dem Boden",
+    "Greife die Stange im Obergriff, etwas weiter als schulterbreit auseinander",
+    "Hebe die Stange aus und senke sie langsam zu deiner Brust ab, wobei du deine Ellenbogen eng am Körper hältst",
+    "Mache einen Moment Pause, wenn die Stange knapp über deiner Brust ist",
+    "Drücke die Stange zurück in die Startposition und strecke deine Arme vollständig",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "smith schräg umgekehrt Griff Drücken"
+  ],
+  "sourceHash": {
+    "name": "453fabbc4ed4ebf3bea341951cb5091539904734ccbcaf84a798d4a7c4018424",
+    "instructions": "99f8019613f3edfe63e86d4338535d971efee953c3e5f59099304a20f19238b0"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Flexão de braço profunda",
+  "instructions": [
+    "Comece em posição de prancha alta com as mãos um pouco mais afastadas do que a largura dos ombros.",
+    "Mantenha o corpo em linha reta.",
+    "Abaixe o peitoral em direção ao chão dobrando os cotovelos a 45 graus e mantendo-os junto ao corpo, até o peitoral tocar o chão.",
+    "Empurre pelas palmas das mãos para estender os braços e volte à posição inicial."
+  ],
+  "aliases": [
+    "profundo empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "165ca99646881b8a169cfbcc648c9cb934ba28dd0761bc54eb807fe4dcc7df42",
+    "instructions": "0012ef14ec9b9587ff612d9f1c87846ca3086e4b83abad970c69549323aafb0f"
+  }
+}

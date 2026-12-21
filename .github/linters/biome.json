@@ -1,12 +1,12 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.0/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.5.14/schema.json",
   "root": true,
   "files": {
     "includes": [
       "**",
       "!**/*.css",
       "!**/*.svg",
-      "!knowledge/features/exercises.json",
+      "!!knowledge/features/exercises",
       "!**/.specify",
       "!**/build",
       "!**/.dart_tool",

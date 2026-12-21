@@ -1,0 +1,20 @@
+{
+  "name": "Press an der Smith-Maschine im Untergriff",
+  "instructions": [
+    "Stelle die Höhe der Stange der Smith-Maschine auf Brusthöhe ein",
+    "Stehe der Stange zugewandt mit deinen Füßen schulterbreit auseinander",
+    "Greife die Stange im Obergriff, die Hände etwas weiter als schulterbreit auseinander",
+    "Trete zurück und positioniere dich mit leicht gebeugten Knien",
+    "Halte deine Brust raus und deinen Core während der gesamten Übung angespannt",
+    "Senke die Stange zu deiner Brust ab und halte deine Ellenbogen eng am Körper",
+    "Halte unten einen Moment inne und drücke die Stange dann zurück nach oben in die Startposition",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "smith umgekehrt Griff Drücken"
+  ],
+  "sourceHash": {
+    "name": "c4f8e7144b7dff330c36414517a7d920d7fcf990f0c566a491a1af9e6f78ebcc",
+    "instructions": "94f659163c49a552e25733fa12becd3bbe65478106b97e1a89c1ec1d487ce11d"
+  }
+}

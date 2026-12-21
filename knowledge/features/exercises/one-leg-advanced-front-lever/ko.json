@@ -1,0 +1,16 @@
+{
+  "name": "한 다리 어드밴스드 프론트 레버",
+  "instructions": [
+    "프론트 레버 자세로 바에 매달리세요",
+    "한 다리를 완전히 펴고 다른 다리는 90도로 굽히세요",
+    "등을 바닥과 평행하게 유지하세요",
+    "정해진 시간 동안 유지하세요"
+  ],
+  "aliases": [
+    "원 레그 어드밴스드 프론트 머신"
+  ],
+  "sourceHash": {
+    "name": "b693dfd2d6a77e50723fcaf9f6c39618e90a131346cf71f46589afdfff33ed0a",
+    "instructions": "1d903e44f9c03dd2f620c9bbfe15ceeda6c6bfab54eb89c706dd28b3dd1e0209"
+  }
+}

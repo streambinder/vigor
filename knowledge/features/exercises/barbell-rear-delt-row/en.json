@@ -1,0 +1,35 @@
+{
+  "id": "barbell-rear-delt-row",
+  "name": "Barbell Rear Delt Row",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms",
+    "back"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and knees slightly bent.",
+    "Hold a barbell with an overhand grip, hands slightly wider than shoulder-width apart.",
+    "Bend forward at the hips, keeping your back straight and chest tall.",
+    "Pull the barbell towards your chest, squeezing your shoulder blades together.",
+    "Pause for a moment at the top, then slowly lower the barbell back to the starting position, controlling the return."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Curl inverso alla panca Scott con bilanciere",
+  "instructions": [
+    "Siediti su una panca Scott con il petto contro il cuscinetto e le braccia distese dritte verso il basso, tenendo un bilanciere con presa prona.",
+    "Mantenendo ferma la parte superiore delle braccia, espira e solleva il bilanciere con un curl verso l'alto senza dondolare il peso, contraendo i bicipiti.",
+    "Continua a sollevare il bilanciere finché i bicipiti sono completamente contratti e il bilanciere è all'altezza delle spalle.",
+    "Mantieni la posizione contratta per una breve pausa mentre contrai i bicipiti.",
+    "Inspira e abbassa lentamente il bilanciere tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere inverso preacher curl"
+  ],
+  "sourceHash": {
+    "name": "7bf185506fb457c6f54cc73fe67c39e2580884bc2624a1adf54c3c5394ac0154",
+    "instructions": "f45ba521d9b0d7f0f347035815de8acbe0ebd723a1345599fac2907f0ddd53f3"
+  }
+}

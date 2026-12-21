@@ -1,0 +1,18 @@
+{
+  "name": "Curl per bicipiti con manubri",
+  "instructions": [
+    "Stai in piedi eretto con un manubrio in ciascuna mano, palmi rivolti in avanti, braccia completamente distese e gomiti stretti lungo i fianchi.",
+    "Mantenendo le braccia ferme, espira ed esegui il curl senza dondolare, controllando il peso mentre contrai i bicipiti.",
+    "Continua a sollevare i pesi finché i bicipiti sono completamente contratti e i manubri sono all'altezza delle spalle.",
+    "Mantieni la posizione contratta per una breve pausa mentre contrai i bicipiti.",
+    "Inspira e abbassa lentamente i manubri alla posizione di partenza."
+  ],
+  "aliases": [
+    "manubrio bicipiti curl",
+    "curl bicipiti"
+  ],
+  "sourceHash": {
+    "name": "bc3c7286c1332935bb13f342370f638f0603fabbe264f9fa177dec9ba603b607",
+    "instructions": "917558697067f8b98918427dedc42f14dd2bdf386f74ec19825924f532d15f8a"
+  }
+}

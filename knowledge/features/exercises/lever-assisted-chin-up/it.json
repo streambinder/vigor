@@ -1,0 +1,18 @@
+{
+  "name": "Trazione supina assistita a leva",
+  "instructions": [
+    "Regola la macchina a leva al livello di resistenza desiderato.",
+    "Stai in piedi sulla piattaforma poggiapiedi e afferra le maniglie con una presa prona, leggermente più larga della larghezza spalle.",
+    "Inizia da un dead hang con le braccia completamente distese, mantenendo il corpo dritto.",
+    "Attiva i muscoli del dorso e tira il corpo verso l'alto verso le maniglie, guidando con il petto.",
+    "Continua a tirare finché il mento è sopra le maniglie.",
+    "Fai una pausa per un momento nella posizione alta, poi controlla la discesa abbassando lentamente il corpo tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "macchina assistito mento su"
+  ],
+  "sourceHash": {
+    "name": "7c698d45f533982c4cbde6e2a0a7ba4ae9ccb82c4902cfdc4ede77cb36a45414",
+    "instructions": "26dcb62e7a4a9da65639abc21d268157bbd5fe63d9b158cd0ce5e291094e6037"
+  }
+}

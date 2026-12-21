@@ -1,0 +1,18 @@
+{
+  "name": "Salto in avanti",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle",
+    "Fletti le ginocchia e abbassa il corpo in posizione di squat",
+    "Oscilla le braccia indietro per prendere slancio",
+    "Salta in avanti in modo esplosivo, estendendo anche, ginocchia e caviglie",
+    "Atterra delicatamente sugli avampiedi e passa immediatamente al salto successivo",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "avanti salto"
+  ],
+  "sourceHash": {
+    "name": "806a1e6d174e3b678298661696614d9554b5bedec3c506cba62526f0041305b7",
+    "instructions": "16ad4c121f327ba87898fd394ea9737977dffd9e57d7cfb3fcedb5bb8f5e290a"
+  }
+}

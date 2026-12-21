@@ -1,0 +1,19 @@
+{
+  "name": "Giro de columna vertebral",
+  "instructions": [
+    "Siéntate en el suelo con las piernas extendidas al frente de ti",
+    "Flexiona las rodillas y coloca los pies planos en el suelo, a la anchura de las caderas",
+    "Coloca las manos detrás de la cabeza con los codos apuntando hacia afuera",
+    "Activa los abdominales y gira lentamente el torso hacia la derecha, llevando el codo derecho hacia la rodilla izquierda",
+    "Haz una pausa un momento al final del giro, luego vuelve lentamente a la posición inicial",
+    "Repite el giro hacia el lado izquierdo, llevando el codo izquierdo hacia la rodilla derecha",
+    "Continúa alternando lados el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "columna giro"
+  ],
+  "sourceHash": {
+    "name": "8e6f6646980e3fcc4498942f6f1c39ab690dbdfe4a6bb323aec7cf2b0d586fa3",
+    "instructions": "e7d20439b968b51a24a088e4f3b1c9b0c3390f67d72e010388a9917c0fcd40bc"
+  }
+}

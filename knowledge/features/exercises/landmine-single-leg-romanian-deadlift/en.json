@@ -1,0 +1,37 @@
+{
+  "id": "landmine-single-leg-romanian-deadlift",
+  "name": "Landmine Single Leg Romanian Deadlift",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes",
+    "back"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "back"
+  ],
+  "instructions": [
+    "Hold the barbell in one hand, keeping the weight close to your body.",
+    "Balance on the same-side leg.",
+    "Push your hips back with a flat back as you hinge forward, extending your free leg back.",
+    "Return to standing and squeeze your glutes at lockout."
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps"
+}

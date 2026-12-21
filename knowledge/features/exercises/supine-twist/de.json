@@ -1,0 +1,16 @@
+{
+  "name": "Drehung in Rückenlage",
+  "instructions": [
+    "Lege dich in Rückenlage mit ausgestreckten Armen",
+    "Lasse beide Knie zu einer Seite sinken",
+    "Halte deine Schultern flach auf dem Boden",
+    "Halte und wechsle die Seite"
+  ],
+  "aliases": [
+    "Rückenlage Drehung"
+  ],
+  "sourceHash": {
+    "name": "d5f45a90d66cbc8e6ff9974618a60920259f98ef2beb4261e9fd3a6a25825220",
+    "instructions": "382effd0aa13d55677bd60db3f8852662ae6c0a0866ea3487a725249f7a3579d"
+  }
+}

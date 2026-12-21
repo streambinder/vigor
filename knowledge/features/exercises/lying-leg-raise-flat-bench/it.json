@@ -1,0 +1,17 @@
+{
+  "name": "Sollevamento gambe da sdraiato su panca piana",
+  "instructions": [
+    "Sdraiati su una panca piana con la schiena premuta contro di essa",
+    "Posiziona le mani sotto i glutei per supporto",
+    "Mantieni le gambe dritte e unite e sollevale verso il soffitto",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente le gambe tornando alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "sdraiato gamba alzata piano panca"
+  ],
+  "sourceHash": {
+    "name": "170bb06b64ceb0aeedef37cf90905c51bd50c43575f4f6819d636e5825fc9069",
+    "instructions": "7d336dade84eef39a284cfd2ce744847aa22a6714bf497268322f4858275b713"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Estensione per tricipiti su panca declinata con bilanciere EZ",
+  "instructions": [
+    "Sdraiati su una panca declinata con la testa più bassa dei piedi e i piedi bloccati.",
+    "Tieni il bilanciere EZ con una presa prona, mani larghezza spalle.",
+    "Distendi completamente le braccia, mantenendo i gomiti vicino alla testa.",
+    "Abbassa lentamente il bilanciere verso la fronte, flettendo i gomiti e controllando il ritorno.",
+    "Fai una pausa per un momento, poi distendi le braccia torna alla posizione di partenza, contraendo i tricipiti a completa estensione."
+  ],
+  "aliases": [
+    "ez bilanciere declinato tricipiti estensione"
+  ],
+  "sourceHash": {
+    "name": "9092ff27439e9ba1d03e8ec8a535838cbaba95f6339584927668f7dac589728d",
+    "instructions": "ca4292b53ce1b0fd2a0a61b9f5426caa3c0f0d0bf960b9ea55cd825a5576e315"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Crucifixo Inverso com Faixa Elástica",
+  "instructions": [
+    "Prenda a faixa elástica a um objeto estacionário na altura do peitoral.",
+    "Fique em pé com os pés afastados na largura dos ombros e segure a faixa elástica com as duas mãos na frente de você.",
+    "Mantenha os braços retos e levante-os para os lados até ficarem paralelos ao chão.",
+    "Contraia as escápulas juntas no topo do movimento.",
+    "Desça lentamente os braços de volta à posição inicial, controlando o alongamento na descida."
+  ],
+  "aliases": [
+    "elástico inverso crucifixo"
+  ],
+  "sourceHash": {
+    "name": "429f55d945e666b07cf19442fbc5ab4739e10717e36abee6b732ff14b215ad8d",
+    "instructions": "6c0bcf75f75ee967f80d8393dab95bcbe80576b073522afd50cefef43bb7f967"
+  }
+}

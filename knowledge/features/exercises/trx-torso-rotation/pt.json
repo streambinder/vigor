@@ -1,0 +1,16 @@
+{
+  "name": "Rotação de Tronco TRX",
+  "instructions": [
+    "De frente para a ancoragem segurando as manoplas com os braços estendidos",
+    "Incline-se levemente para trás e gire o tronco para um lado",
+    "Mantenha os braços estendidos e os quadris alinhados",
+    "Gire para o outro lado"
+  ],
+  "aliases": [
+    "trx tronco rotação"
+  ],
+  "sourceHash": {
+    "name": "83606edf9ffb4c93b4fc1408d4d611ffc80e11b9ad3a5d0ad66c2c4ba79ecdd6",
+    "instructions": "8b47b9432657b7475cc58cbf8f04fcc5f491a005e9e81abff4debc92f25115e4"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Sentadilla con barra baja en máquina Smith",
+  "instructions": [
+    "Coloca la barra de la máquina Smith a una altura que le permita apoyarse cómodamente sobre la parte superior de tu espalda, con los pies a la anchura de los hombros y los dedos de los pies ligeramente hacia afuera.",
+    "Ponte bajo la barra, colócala sobre la parte superior de tu espalda sobre los trapecios y agárrala ligeramente más ancha que la anchura de los hombros.",
+    "Desengancha la barra estirando las piernas y dando un paso atrás, luego respira profundo y activa el core.",
+    "Inicia la sentadilla empujando las caderas hacia atrás y flexionando las rodillas, empujando las rodillas hacia afuera sobre los dedos de los pies.",
+    "Baja hasta que los muslos queden paralelos al suelo o ligeramente por debajo, manteniendo el pecho erguido y la espalda recta.",
+    "Empuja con los talones para volver a ponerte de pie, extendiendo las caderas y las rodillas."
+  ],
+  "aliases": [
+    "smith bajo barra sentadilla"
+  ],
+  "sourceHash": {
+    "name": "d41595d967fd27392f3c3538a5dc2c0e0aa38997d87a89a805dc24f73207268e",
+    "instructions": "7544db4dc7cc942513647c108d7085aa47e70fe266f766bc4806fa9ec1ab36db"
+  }
+}

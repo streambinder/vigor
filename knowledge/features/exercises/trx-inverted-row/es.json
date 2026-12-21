@@ -1,0 +1,16 @@
+{
+  "name": "Remo invertido en TRX",
+  "instructions": [
+    "Túmbate bajo el TRX con los agarres sobre el pecho.",
+    "Agarra los agarres y extiende el cuerpo casi en horizontal.",
+    "Tira del pecho hacia los agarres, manteniendo el pecho erguido y apretando los omóplatos.",
+    "Baja con control a la posición inicial."
+  ],
+  "aliases": [
+    "trx invertido remo"
+  ],
+  "sourceHash": {
+    "name": "ce5b48ff4ee67c3c12814d7ef0bace49a5a6f819330699c0042be52dffe57e87",
+    "instructions": "39f13b24ffed7f78b1bc5d0ad059787650420de7640fafe3a8735c661b8d2ddb"
+  }
+}

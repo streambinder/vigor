@@ -1,0 +1,36 @@
+{
+  "id": "smith-bent-knee-good-morning",
+  "name": "Smith Bent Knee Good Morning",
+  "equipment": [
+    "smith machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "legs"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and toes pointing forward.",
+    "Place the barbell across your upper back, resting it on your traps.",
+    "Bend your knees slightly and hinge forward at the hips, keeping your back straight.",
+    "Lower your torso until it is parallel to the ground, feeling a stretch in your hamstrings.",
+    "Engage your glutes and hamstrings to raise your torso back to the starting position."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

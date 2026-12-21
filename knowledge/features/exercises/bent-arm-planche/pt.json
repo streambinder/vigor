@@ -1,0 +1,16 @@
+{
+  "name": "Planche com Braços Dobrados",
+  "instructions": [
+    "Apoie o corpo horizontalmente nas mãos com os braços dobrados",
+    "Mantenha o corpo paralelo ao chão",
+    "Incline-se para a frente com os cotovelos junto ao corpo a aproximadamente 90 graus",
+    "Segure pelo tempo prescrito"
+  ],
+  "aliases": [
+    "flexionado braço planche"
+  ],
+  "sourceHash": {
+    "name": "ee3c7874a20f1f69cb3f668847084d128f406ebc7ba9a72a3881f422d615bd84",
+    "instructions": "ecdc5f71f19e670e214c9c29677e6d4ff3cca32d12611fcc56bf339918af92eb"
+  }
+}

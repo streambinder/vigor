@@ -1,0 +1,35 @@
+{
+  "id": "twin-handle-parallel-grip-lat-pulldown",
+  "name": "Twin Handle Parallel Grip Lat Pulldown",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Adjust the seat height, face the cable machine, and grasp the handles with an overhand grip, hands shoulder-width apart.",
+    "Sit down with your thighs under the thigh pads and your feet flat on the floor.",
+    "Lean back slightly with your chest up and a neutral spine.",
+    "Pull the handles down toward your upper chest, squeezing your shoulder blades together.",
+    "Pause at the bottom, feeling the contraction in your lats.",
+    "Slowly release the handles back to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Judo flip ai cavi",
+  "instructions": [
+    "Mettiti in piedi di fronte alla macchina ai cavi con i piedi larghezza spalle",
+    "Tieni la maniglia del cavo con entrambe le mani all'altezza del petto, palmi rivolti in basso",
+    "Contrai il core e ruota il busto a destra, tirando il cavo attraverso il corpo",
+    "Mentre ruoti, ruota sul piede posteriore e lascia che le anche ruotino naturalmente",
+    "Distendi completamente le braccia e termina il movimento facendo passare la maniglia del cavo sopra la spalla",
+    "Torna alla posizione di partenza invertendo il movimento, ruotando il busto di nuovo al centro",
+    "Ripeti il movimento sul lato opposto",
+    "Continua alternando i lati per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "cavo judo capovolta"
+  ],
+  "sourceHash": {
+    "name": "9a45f22130bd69bdd897601c59962babe6f2afbcca9f2f19dd6633cd0ab6d309",
+    "instructions": "75a9b5e61d1fc55a151450321f34b6acc2ca5daebe177561b896544386caab3d"
+  }
+}

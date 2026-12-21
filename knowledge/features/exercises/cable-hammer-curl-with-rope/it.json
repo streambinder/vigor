@@ -1,0 +1,18 @@
+{
+  "name": "Curl a martello ai cavi (con corda)",
+  "instructions": [
+    "Stai in piedi eretto con i piedi a larghezza spalle e una leggera flessione delle ginocchia.",
+    "Tieni l'accessorio a corda del cavo con presa supina, palmi uno di fronte all'altro, e le braccia completamente distese.",
+    "Mantenendo le braccia superiori ferme e i gomiti bloccati lungo i fianchi, espira e solleva il peso contraendo i bicipiti, senza farlo oscillare.",
+    "Continua a sollevare la corda finché i bicipiti sono completamente contratti e la corda è all'altezza delle spalle.",
+    "Mantieni la posizione contratta per una breve pausa, contraendo i bicipiti in alto.",
+    "Inspira e abbassa lentamente la corda alla posizione di partenza."
+  ],
+  "aliases": [
+    "cavo a martello curl corda"
+  ],
+  "sourceHash": {
+    "name": "7f7dad68bcb445c4d5c82385e65f04f717026808c037153fdc7974d32f2aac7a",
+    "instructions": "46ff6c883f32c378bbfbcdc2f4e82ddabef44cc40670360778163210cdf72386"
+  }
+}

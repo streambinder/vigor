@@ -1,0 +1,17 @@
+{
+  "name": "Stehender Curl im Obergriff mit Langhantel",
+  "instructions": [
+    "Stehe gerade mit deinen Füßen schulterbreit auseinander und halte eine Langhantel mit Untergriff, Handflächen nach oben.",
+    "Halte deine Ellenbogen eng an deinem Oberkörper fixiert und deine Oberarme stationär.",
+    "Atme aus und curle das Gewicht ohne Schwung, kontrahiere deinen Bizeps und bringe die Langhantel so nah wie möglich zu deinen Schultern.",
+    "Halte die kontrahierte Position für eine kurze Pause, während du deinen Bizeps anspannst.",
+    "Atme ein und senke die Langhantel langsam zurück zur Startposition ab."
+  ],
+  "aliases": [
+    "Langhantel stehend umgekehrt Griff Curl"
+  ],
+  "sourceHash": {
+    "name": "b8e2ee85baa38c3fdb2ab29b263eb8891d281290d37d9a8b59239bdd4afd401f",
+    "instructions": "cfb484f7cbe3c0d661ce2be5cfb4e811a6c4d32532f5a695de6b41b2b5f76cd3"
+  }
+}

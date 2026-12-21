@@ -1,0 +1,16 @@
+{
+  "name": "Buenos días sentado con barra",
+  "instructions": [
+    "Siéntate en un banco con los pies planos en el suelo y una barra apoyada en la parte superior de tu espalda.",
+    "Mantén la espalda recta y el pecho erguido.",
+    "Haz bisagra de cadera lentamente hacia adelante con la espalda plana, bajando tu torso hacia el suelo.",
+    "Haz una pausa por un momento en la parte inferior, luego empuja con los talones para volver a la posición inicial."
+  ],
+  "aliases": [
+    "barra sentado good morning"
+  ],
+  "sourceHash": {
+    "name": "3aa6a75047247c811b637b3ed1b03a04bdf9e8d9e1c289479b05e826b8a41900",
+    "instructions": "a00cf47859b7a6da12173e9f8b78ff7f61dab09b7980d2c97d58c3e6e85fa15b"
+  }
+}

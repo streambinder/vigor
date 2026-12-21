@@ -1,0 +1,17 @@
+{
+  "name": "Estensione per tricipiti da seduto con bilanciere EZ",
+  "instructions": [
+    "Siediti su una panca con la schiena dritta e i piedi piatti sul pavimento.",
+    "Tieni il bilanciere EZ con una presa prona, mani larghezza spalle.",
+    "Solleva il bilanciere sopra la testa, distendendo completamente le braccia.",
+    "Mantenendo la parte superiore delle braccia ferma, controlla il ritorno mentre abbassi il bilanciere dietro la testa flettendo i gomiti.",
+    "Fai una pausa per un momento, poi solleva il bilanciere torna alla posizione di partenza distendendo le braccia e contrai i tricipiti a completa estensione."
+  ],
+  "aliases": [
+    "ez bilanciere seduto tricipiti estensione"
+  ],
+  "sourceHash": {
+    "name": "897b64c615e47537d01481cef8796ccab558fc770e7ecc26cd3b650df669a703",
+    "instructions": "8823e43e42ab3f41c5c407f904eddf8878c46573ec68cf08703815bb275cb06f"
+  }
+}

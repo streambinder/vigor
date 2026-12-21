@@ -1,0 +1,16 @@
+{
+  "name": "Push press con pesa rusa",
+  "instructions": [
+    "Sostén las pesas rusas en posición rack",
+    "Flexiona ligeramente las rodillas",
+    "Extiende explosivamente las piernas mientras presionas",
+    "Baja al rack con control"
+  ],
+  "aliases": [
+    "kettlebell empuje press"
+  ],
+  "sourceHash": {
+    "name": "d6ceaf5590fa898dff3493bca1bf8aa9b84c417b666f89d23a254a5b939edd03",
+    "instructions": "274ff89d8f2822b25442f7bd39d852a8b332c6eeee89f5d8c5bc54b2d20f2898"
+  }
+}

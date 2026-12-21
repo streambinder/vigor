@@ -1,0 +1,28 @@
+{
+  "id": "reverse-nordic-curl",
+  "name": "Reverse Nordic Curl",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Kneel with your torso upright and ankles dorsiflexed.",
+    "Lean back slowly while keeping your hips extended.",
+    "Go only as far back as you can control.",
+    "Use your quads to return upright and squeeze them at the top."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

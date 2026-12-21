@@ -1,0 +1,17 @@
+{
+  "name": "Salto en profundidad",
+  "instructions": [
+    "Ponte de pie sobre un cajón o plataforma resistente, con los dedos de los pies cerca del borde",
+    "Baja del cajón y aterriza suavemente con ambos pies con las rodillas ligeramente flexionadas",
+    "Inmediatamente al aterrizar, sube explosivamente en un salto vertical máximo",
+    "Aterriza suavemente con las rodillas flexionadas para absorber el impacto",
+    "Vuelve a subir al cajón y repite las repeticiones deseadas"
+  ],
+  "aliases": [
+    "profundo salto"
+  ],
+  "sourceHash": {
+    "name": "ac0e984269804f4110f260d31788fec17644e100bb8c4c74335d6c6389bd99d0",
+    "instructions": "bcba10dc76a25e3af1059aeca079a0fa7ad072818a3a6772a109717be3cef078"
+  }
+}

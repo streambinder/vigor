@@ -1,0 +1,16 @@
+{
+  "name": "Sentadilla en máquina Smith",
+  "instructions": [
+    "Colócate bajo la barra de la máquina Smith con ella apoyada sobre los hombros.",
+    "Coloca los pies ligeramente adelantados.",
+    "Baja en sentadilla, manteniendo la espalda contra la barra y empujando las rodillas hacia afuera sobre los dedos de los pies.",
+    "Empuja con los talones para volver a estar de pie."
+  ],
+  "aliases": [
+    "smith máquina sentadilla"
+  ],
+  "sourceHash": {
+    "name": "4573aef5febd884b70b9a0eb6725b78f4191b141adce4853c07c571b312fe510",
+    "instructions": "05e665c3ea347dea88a6a2a2ba6180f151c073a4a1acc94b0836c1193e2da908"
+  }
+}

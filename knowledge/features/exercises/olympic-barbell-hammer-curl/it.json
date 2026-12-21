@@ -1,0 +1,18 @@
+{
+  "name": "Curl a martello con bilanciere olimpico",
+  "instructions": [
+    "Stai in piedi dritto con piedi alla larghezza spalle e afferra un bilanciere olimpico con presa prona.",
+    "Lascia pendere il bilanciere a braccia distese davanti alle cosce, con palmi rivolti verso il corpo.",
+    "Mantenendo le braccia superiori ferme e i gomiti stretti al corpo lungo i fianchi, espira e solleva il bilanciere senza farlo oscillare contraendo i bicipiti.",
+    "Continua a sollevare il bilanciere finché i bicipiti sono completamente contratti e il bilanciere è all'altezza delle spalle.",
+    "Mantieni la posizione contratta per una breve pausa mentre contrai i bicipiti.",
+    "Inspira e lentamente abbassa il bilanciere tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "olimpico bilanciere a martello curl"
+  ],
+  "sourceHash": {
+    "name": "d3cb29e553c25aecb39ba38cf78c8b018663e8a64e65f06047095bcd9bfd4957",
+    "instructions": "89652e28a1c6b98a788779f5cf2505bda62aa2bd0c6a51e879f61ecdb1d78b31"
+  }
+}

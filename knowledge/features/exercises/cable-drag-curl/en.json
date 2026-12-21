@@ -1,0 +1,31 @@
+{
+  "id": "cable-drag-curl",
+  "name": "Cable Drag Curl",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand facing a cable machine with your feet shoulder-width apart.",
+    "Grasp the cable attachment with an underhand grip, palms facing up, and arms fully extended.",
+    "Keeping your upper arms stationary and elbows pinned at your sides, exhale and curl the attachment towards your shoulders by contracting your biceps, without swinging the weight.",
+    "Pause for a moment at the top of the movement, squeezing your biceps.",
+    "Inhale and slowly lower the attachment back to the starting position, fully extending your arms."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

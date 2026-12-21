@@ -1,0 +1,32 @@
+{
+  "id": "one-arm-against-wall",
+  "name": "One Arm Against Wall",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand facing a wall with your feet shoulder-width apart.",
+    "Extend one arm straight out in front of you and place your palm against the wall, keeping your shoulder down and back.",
+    "Brace your core throughout and lean your body forward, keeping your arm straight and your back flat.",
+    "Slowly push against the wall with your palm with steady force, activating your lat muscles.",
+    "Hold the position for a few seconds, then release and repeat with the other arm."
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "either"
+}

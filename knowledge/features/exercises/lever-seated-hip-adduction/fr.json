@@ -1,0 +1,16 @@
+{
+  "name": "Adduction de hanche assise à levier",
+  "instructions": [
+    "Réglez la hauteur de l'assise et placez-vous sur la machine, le dos contre le dossier.",
+    "Placez les pieds sur les repose-pieds et saisissez les poignées pour la stabilité.",
+    "Engagez les muscles adducteurs et rapprochez lentement les jambes, en serrant l'intérieur des cuisses l'une contre l'autre.",
+    "Tenez la contraction au maximum un instant, puis revenez lentement à la position de départ sous contrôle."
+  ],
+  "aliases": [
+    "machine assis hanche adduction"
+  ],
+  "sourceHash": {
+    "name": "31bfa40157072eee0c3982b70d84764242dcd7965f20195cb51c1985e43d73e8",
+    "instructions": "7a2df88b1bfc8fcd3e2ddb9b639a798c86f1b8d246a8b67c973e1a00c255a14f"
+  }
+}

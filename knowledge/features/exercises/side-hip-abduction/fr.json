@@ -1,0 +1,16 @@
+{
+  "name": "Abduction de hanche latérale",
+  "instructions": [
+    "Debout avec les pieds écartés à largeur d'épaules et les mains sur les hanches.",
+    "Transférer le poids sur une jambe et lever la jambe opposée sur le côté, en la gardant tendue.",
+    "Marquer une pause et contracter fort au point le plus large, puis contrôler le retour en redescendant lentement la jambe à la position de départ.",
+    "Répéter de l'autre côté, en alternant les côtés."
+  ],
+  "aliases": [
+    "latéral hanche abduction"
+  ],
+  "sourceHash": {
+    "name": "60710f0034d204f4f86ade15c8c371c6e719de5a6834136db3f94b82f5555e38",
+    "instructions": "42c94c7f5a1c44267da666bb240cd33b1efad6d029fedfb9e295a252fe00e00c"
+  }
+}

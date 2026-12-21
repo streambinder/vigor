@@ -1,0 +1,31 @@
+{
+  "id": "ez-barbell-spider-curl",
+  "name": "Ez Barbell Spider Curl",
+  "equipment": [
+    "ez barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and hold the ez barbell with an underhand grip, palms facing up.",
+    "Rest your upper arms on a preacher bench or stability ball, allowing your elbows to hang down.",
+    "Keeping your upper arms stationary, exhale and curl the barbell up towards your shoulders without swinging the weight.",
+    "Pause for a moment at the top, squeezing your biceps.",
+    "Inhale and slowly lower the barbell back to the starting position."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

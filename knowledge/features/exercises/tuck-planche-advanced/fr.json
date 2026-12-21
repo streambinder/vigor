@@ -1,0 +1,16 @@
+{
+  "name": "Tuck Planche Avancée",
+  "instructions": [
+    "Soutenir le corps sur les mains, bras tendus",
+    "Rentrer les genoux, cuisses à 90 degrés par rapport au torse (moins rentré que la version de base)",
+    "Se pencher en avant en gardant les hanches à hauteur des mains",
+    "Tenir pendant le temps prescrit"
+  ],
+  "aliases": [
+    "groupé planche avancé"
+  ],
+  "sourceHash": {
+    "name": "a3eb0d65da5b28e88b4e6e72f2d95100057927044446a7e6893100d7dcfb8a20",
+    "instructions": "a2fac1cd98f9904e20adb38855033d1e55725c7ab80b2eabee81da149b998ce1"
+  }
+}

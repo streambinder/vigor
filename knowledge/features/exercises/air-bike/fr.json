@@ -1,0 +1,17 @@
+{
+  "name": "Air Bike",
+  "instructions": [
+    "S'allonger à plat sur le dos avec les mains placées derrière la tête",
+    "Soulever les jambes du sol et fléchir les genoux à un angle de 90 degrés",
+    "Amener le coude droit vers le genou gauche tout en tendant simultanément la jambe droite",
+    "Revenir à la position de départ et répéter le mouvement du côté opposé, en amenant le coude gauche vers le genou droit tout en tendant la jambe gauche",
+    "Continuer en alternance des côtés en mouvement de pédalage pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "air vélo"
+  ],
+  "sourceHash": {
+    "name": "0fff02a8fed9da17b859fcdfe944e2cf90b92b8cbf1644f7abca40f9b48a9f7e",
+    "instructions": "5da346afc145e817ad588c7464de77372be346d45cda02ab4cf290a31d3328bd"
+  }
+}

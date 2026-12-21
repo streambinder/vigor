@@ -1,0 +1,16 @@
+{
+  "name": "Calf raise da seduto con bilanciere",
+  "instructions": [
+    "Siediti su una panca con i piedi ben appoggiati sul pavimento e un bilanciere appoggiato sulle cosce.",
+    "Posiziona gli avampiedi su una piattaforma rialzata, come un blocco o uno step.",
+    "Controlla la discesa abbassando i talloni il più possibile, raggiungendo uno stretching completo dei polpacci in basso.",
+    "Solleva i talloni il più in alto possibile, contraendo i polpacci e mantenendo la contrazione in alto."
+  ],
+  "aliases": [
+    "bilanciere seduto polpaccio alzata"
+  ],
+  "sourceHash": {
+    "name": "58988d7b8c9e294b50e3c31b177cdc4cf286bbf4ef28eb60607dccbf0f9f5c9c",
+    "instructions": "622d4eccfbe7c9b6745847eac977dc42db5d32674fe2333673dab31bee2efa08"
+  }
+}

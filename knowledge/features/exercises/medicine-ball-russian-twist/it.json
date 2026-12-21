@@ -1,0 +1,16 @@
+{
+  "name": "Russian twist con palla medica",
+  "instructions": [
+    "Siediti con le ginocchia flesse tenendo la palla al petto",
+    "Inclinati leggermente indietro e solleva i piedi se riesci",
+    "Ruota il busto toccando il pavimento con la palla da ciascun lato",
+    "Mantieni il core contratto per tutto il tempo"
+  ],
+  "aliases": [
+    "palla medica palla russian torsione"
+  ],
+  "sourceHash": {
+    "name": "5f5a4061cdfdfd57dbe60648f53dec9596ac8654c994993e2296d648943434f3",
+    "instructions": "16322797fb61d87852968b1b6656ab55e15b7a5b6fcdd3fe96e2aa1d48b70f53"
+  }
+}

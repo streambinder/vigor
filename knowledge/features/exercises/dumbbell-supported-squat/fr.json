@@ -1,0 +1,16 @@
+{
+  "name": "Squat assisté avec haltères",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, en tenant un haltère dans chaque main le long du corps.",
+    "En gardant la poitrine sortie et la sangle abdominale engagée, abaissez lentement le corps en fléchissant les genoux et en poussant les hanches vers l'arrière, en poussant les genoux vers l'extérieur au-dessus des orteils.",
+    "Continuez à descendre jusqu'à ce que les cuisses soient parallèles au sol, ou aussi bas que vous le pouvez confortablement.",
+    "Faites une pause un instant en bas, puis poussez dans tout le pied pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "haltère appuyé squat"
+  ],
+  "sourceHash": {
+    "name": "30a7972727ec7a504a5d2508042d1e4674919030229626642e839e649754557e",
+    "instructions": "206f587075f9f01127429b6ebd54c65a55babf38dc0f3e6c8e104b05f672361a"
+  }
+}

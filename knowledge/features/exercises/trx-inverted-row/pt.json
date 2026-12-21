@@ -1,0 +1,16 @@
+{
+  "name": "Remada invertida no TRX",
+  "instructions": [
+    "Deite-se sob o TRX com as manoplas acima do peitoral.",
+    "Segure as manoplas e estenda o corpo quase na horizontal.",
+    "Puxe o peitoral para cima até as manoplas, mantendo o peito alto e contraindo as escápulas juntas.",
+    "Desça com controle até a posição inicial."
+  ],
+  "aliases": [
+    "trx invertido remada"
+  ],
+  "sourceHash": {
+    "name": "ce5b48ff4ee67c3c12814d7ef0bace49a5a6f819330699c0042be52dffe57e87",
+    "instructions": "39f13b24ffed7f78b1bc5d0ad059787650420de7640fafe3a8735c661b8d2ddb"
+  }
+}

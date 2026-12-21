@@ -1,0 +1,33 @@
+{
+  "id": "trx-i-fly",
+  "name": "TRX I Fly",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Face the anchor and lean back.",
+    "Pull your body up, extending your arms straight overhead with a slight bend in your elbows.",
+    "Keep your arms close to your ears at the top.",
+    "Lower with control, controlling the stretch on the way down."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

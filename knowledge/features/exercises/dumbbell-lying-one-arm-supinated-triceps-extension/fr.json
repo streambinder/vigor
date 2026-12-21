@@ -1,0 +1,14 @@
+{
+  "name": "Extension triceps couché à un bras en supination avec haltère",
+  "instructions": [
+    "Allongez-vous à plat sur un banc, dos et tête soutenus, pieds à plat au sol.",
+    "Tenez un haltère dans une main en prise en supination et tendez le bras droit au-dessus de votre épaule.",
+    "En gardant le bras immobile, abaissez lentement l'haltère derrière votre tête en fléchissant le coude, en contrôlant le retour.",
+    "Faites une pause un instant en bas, puis tendez le bras pour revenir à la position de départ, en contractant fort vos triceps en extension complète.",
+    "Changez de bras et répétez."
+  ],
+  "sourceHash": {
+    "name": "96ff01e1d73fadada229f82720b8a14f8829108c54e8db62992e0d73aba355a6",
+    "instructions": "267c87a35b8c851d921f27bf1cf66d24e85aa0dc9c02c2926e7e39333cf6bbb9"
+  }
+}

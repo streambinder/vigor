@@ -1,0 +1,16 @@
+{
+  "name": "Push Press mit Langhantel",
+  "instructions": [
+    "Halte die Langhantel an deinen Schultern in einer Front Rack.",
+    "Spanne deinen Core an und halte deinen Oberkörper vertikal, während du deine Knie leicht beugst.",
+    "Drücke explosiv, indem du deine Beine streckst, während du über Kopf in den Lockout drückst, mit der Stange über deiner Fußmitte.",
+    "Senke die Langhantel kontrolliert zu deinen Schultern ab."
+  ],
+  "aliases": [
+    "Langhantel Drücken Drücken"
+  ],
+  "sourceHash": {
+    "name": "b2cab73dca92fe8ef4b9445e402819889f1132bd208c73be7707911c7d6fb3c7",
+    "instructions": "74cd7f7a7f9d5fbb091449e9c4e9382c191c76c1e0d37cb19cdd1bc28a6b3d0a"
+  }
+}

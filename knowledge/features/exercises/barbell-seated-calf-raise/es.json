@@ -1,0 +1,16 @@
+{
+  "name": "Elevación de gemelos sentado con barra",
+  "instructions": [
+    "Siéntate en un banco con los pies planos en el suelo y una barra apoyada sobre tus muslos.",
+    "Coloca las almohadillas de tus pies en una plataforma elevada, como un bloque o step.",
+    "Controla el descenso mientras bajas tus talones lo más posible, alcanzando un estiramiento completo en tus gemelos en la parte inferior.",
+    "Levanta tus talones lo más alto posible, contrayendo tus gemelos y apretando en la parte superior."
+  ],
+  "aliases": [
+    "barra sentado pantorrilla elevación"
+  ],
+  "sourceHash": {
+    "name": "58988d7b8c9e294b50e3c31b177cdc4cf286bbf4ef28eb60607dccbf0f9f5c9c",
+    "instructions": "622d4eccfbe7c9b6745847eac977dc42db5d32674fe2333673dab31bee2efa08"
+  }
+}

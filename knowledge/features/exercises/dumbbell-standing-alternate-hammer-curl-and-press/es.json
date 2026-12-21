@@ -1,0 +1,18 @@
+{
+  "name": "Curl Martillo Alterno de Pie con Mancuernas y Press",
+  "instructions": [
+    "Ponte de pie erguido con una mancuerna en cada mano, palmas mirando hacia tu cuerpo, codos pegados a los lados del cuerpo y espalda recta.",
+    "Exhala y haz curl con la mancuerna derecha hacia tu hombro sin balancear el peso, manteniendo el brazo superior inmóvil, hasta que tus bíceps estén totalmente contraídos a la altura de los hombros; aprieta en la parte superior.",
+    "Inhala y baja lentamente la mancuerna a la posición inicial, luego repite el curl con tu mano izquierda.",
+    "Después del curl izquierdo, exhala y empuja la mancuerna derecha por encima de la cabeza, extiende tu brazo totalmente y mantén un momento en la parte superior.",
+    "Inhala y baja lentamente la mancuerna a la posición inicial, luego repite el press con tu mano izquierda.",
+    "Continúa alternando entre curls y presses."
+  ],
+  "aliases": [
+    "mancuerna de pie alternado martillo curl press"
+  ],
+  "sourceHash": {
+    "name": "cd97bf234341993c956459e79b026d23f87c6ea9e1b335e03597602c503206da",
+    "instructions": "7009e3140f2211279be7d146c8bb42f21353c68db2024088cea2e161f07f7953"
+  }
+}

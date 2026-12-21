@@ -1,0 +1,34 @@
+{
+  "id": "kettlebell-front-squat",
+  "name": "Kettlebell Front Squat",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, toes slightly turned out.",
+    "Hold the kettlebell with both hands in front of your chest, close to your body.",
+    "Engage your core and keep your chest up as you lower your hips down and back, as if sitting into a chair, pushing your knees out over your toes.",
+    "Lower until your thighs are parallel to the ground, or as low as you can comfortably go.",
+    "Drive through your heels to stand back up, squeezing your glutes at the top."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

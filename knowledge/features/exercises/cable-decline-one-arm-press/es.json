@@ -1,0 +1,18 @@
+{
+  "name": "Press declinado a un brazo en polea",
+  "instructions": [
+    "Ajusta la máquina de polea a una posición declinada",
+    "Ponte de pie de espaldas a la máquina y agarra el agarre con una mano",
+    "Colócate con la espalda contra el banco declinado y el brazo extendido recto al frente",
+    "Flexiona el codo y baja el agarre hacia el pecho manteniendo el brazo superior inmóvil",
+    "Haz una pausa un momento abajo, luego empuja el agarre de vuelta arriba a la posición inicial",
+    "Repite el número deseado de repeticiones, luego cambia de brazo"
+  ],
+  "aliases": [
+    "polea declinado un brazo press"
+  ],
+  "sourceHash": {
+    "name": "5afd01dbbc4ffb177b743ad5dead89b5d15719a5c98b93203989a377359008ff",
+    "instructions": "c99e219a5838f83407c895f2d23d95739f96d80bb1f52d5251f6734b54520ad7"
+  }
+}

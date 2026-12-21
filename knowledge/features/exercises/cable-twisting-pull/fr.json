@@ -1,0 +1,20 @@
+{
+  "name": "Tirage rotatif à la poulie",
+  "instructions": [
+    "Fixez une poignée de poulie à une poulie basse et tenez-vous debout face à la machine",
+    "Saisissez la poignée avec la main gauche et éloignez-vous de la machine, en tendant complètement le bras",
+    "Placez les pieds écartés à largeur d'épaules, genoux légèrement fléchis",
+    "Gardez le dos droit et la sangle abdominale engagée pendant tout l'exercice",
+    "Tirez la poignée vers le corps, en tournant le torse vers la droite en même temps",
+    "Contractez fort les muscles du dos à la fin du mouvement",
+    "Revenez lentement à la position de départ, en gardant la tension sur le câble",
+    "Répétez pour le nombre de répétitions souhaité, puis changez de côté et effectuez avec la main droite"
+  ],
+  "aliases": [
+    "poulie avec rotation traction"
+  ],
+  "sourceHash": {
+    "name": "e835a32446684eb10e49da381dde1df8bb4ba411cdf0c514d0d89e0279542626",
+    "instructions": "8c68586fb0e7aa4cacd7493f81f748ce7f08dc48520ebb24a2f3857a8d2fd4e2"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Extensão de tríceps sentado curvado com halteres",
+  "instructions": [
+    "Sente-se em um banco com os pés planos no chão e segure um haltere em cada mão.",
+    "Curve-se para a frente pela cintura, mantendo as costas retas e a cabeça alta.",
+    "Estenda os braços retos para trás, mantendo os cotovelos próximos à cabeça, e contraia os tríceps na extensão total.",
+    "Faça uma pausa por um momento, depois abaixe lentamente os halteres de volta à posição inicial, controlando o retorno."
+  ],
+  "aliases": [
+    "halter sentado flexionado tríceps extensão"
+  ],
+  "sourceHash": {
+    "name": "dc0e205b867f3855baefb4cc90b67351b95b3c3c2d8f1feaf489e763daad7b54",
+    "instructions": "b27c27f731bb60773024c782700e0d419d871c48e13deb50ac613e8dac46a24b"
+  }
+}

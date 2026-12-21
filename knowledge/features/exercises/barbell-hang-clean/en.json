@@ -1,0 +1,41 @@
+{
+  "id": "barbell-hang-clean",
+  "name": "Barbell Hang Clean",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "olympic_weightlifting"
+  ],
+  "muscles": [
+    "back",
+    "legs",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Hinge",
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "legs",
+    "glutes",
+    "back"
+  ],
+  "secondaryMuscles": [
+    "shoulders",
+    "core",
+    "arms"
+  ],
+  "instructions": [
+    "Hold the barbell at hang position above your knees with a flat back.",
+    "Explode your hips, pull under, and catch the bar in the front rack with high elbows.",
+    "Stand to complete the lift.",
+    "Return to hang and repeat."
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "duration"
+}

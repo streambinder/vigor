@@ -1,0 +1,16 @@
+{
+  "name": "바벨 쿠반 로테이션",
+  "instructions": [
+    "업라이트 로우 그립으로 바벨을 잡으세요",
+    "턱 높이까지 로우하세요",
+    "바가 머리 위에 올 때까지 전완근을 위로 회전하세요",
+    "동작을 거꾸로 하여 돌아오세요"
+  ],
+  "aliases": [
+    "바벨 cuban 로테이션"
+  ],
+  "sourceHash": {
+    "name": "8b1f55be9e6475316d8bbd55714aaf1388238ee8d47f4c7d13e4b26ca62978d6",
+    "instructions": "78e595c5ecf6e8ca0d767ef25c3021e525edf233ac95dbd11f2ede7a7b28c199"
+  }
+}

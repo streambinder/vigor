@@ -1,0 +1,35 @@
+{
+  "id": "inverted-row-on-bench",
+  "name": "Inverted Row On Bench",
+  "equipment": [
+    "bench"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Set up a bench at a height that allows your body to hang freely underneath it.",
+    "Lie face up on the ground with your head towards the bench.",
+    "Reach up and grab the bench with an overhand grip, slightly wider than shoulder-width apart.",
+    "Position your body so your heels are on the ground and your arms are fully extended.",
+    "Engage your core, keep your chest tall, and squeeze your shoulder blades together as you pull your chest up towards the bench.",
+    "Pause for a moment at the top, then slowly lower your body back down to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

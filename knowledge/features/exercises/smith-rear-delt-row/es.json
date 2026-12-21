@@ -1,0 +1,16 @@
+{
+  "name": "Remo para deltoides posterior en máquina Smith",
+  "instructions": [
+    "Ajusta la altura del asiento y colócate con el pecho contra la almohadilla y los pies planos en el suelo.",
+    "Agarra los agarres con un agarre prono, ligeramente más ancho que la anchura de los hombros.",
+    "Mantén la espalda recta y el core activado mientras tiras de los agarres hacia el pecho, apretando los omóplatos.",
+    "Haz una pausa arriba, luego suelta lentamente los agarres de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "smith posterior deltoides remo"
+  ],
+  "sourceHash": {
+    "name": "7c324a3e7ba3e9ecba3651e78561d60faea87fa121129e3410e39a86f15329d3",
+    "instructions": "f1b5931e8c54a46cd4929e30a696da6d6b5bec3e8d31d23501d0cb1f9fdae1a3"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Tirage vertical à un bras à la poulie",
+  "instructions": [
+    "Fixer une poignée simple à une poulie haute.",
+    "Debout face à la machine, pieds écartés à largeur d'épaules, et se pencher légèrement en arrière.",
+    "Saisir la poignée en prise en pronation et tendre complètement le bras.",
+    "Garder le dos droit et la sangle abdominale engagée.",
+    "Tirer la poignée vers le bas le long du corps en gardant le coude près du corps.",
+    "Faire une pause un instant en bas du mouvement, en contractant fort le grand dorsal.",
+    "Lentement relâcher la poignée pour revenir à la position de départ.",
+    "Changer de côté et répéter l'exercice avec l'autre bras."
+  ],
+  "aliases": [
+    "poulie un bras tirage vertical"
+  ],
+  "sourceHash": {
+    "name": "4e095920791df18756392c102edf5110c1748bd70ffb968b802b595bdbe4f3a0",
+    "instructions": "4a287a5cb4b25cd5ad4813e11e3f614c184ae5cdc4bab7e50971a7e275d488b4"
+  }
+}

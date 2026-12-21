@@ -1,0 +1,17 @@
+{
+  "name": "Flexión de arquero",
+  "instructions": [
+    "Empieza en posición de flexión con las manos ligeramente más separadas que la anchura de los hombros.",
+    "Extiende un brazo recto hacia el lado, paralelo al suelo.",
+    "Baja el cuerpo flexionando el codo de apoyo a unos 45 grados, manteniendo la espalda recta y el core activado.",
+    "Empuja para volver a la posición inicial.",
+    "Repite en el otro lado, extendiendo el brazo opuesto, y sigue alternando lados."
+  ],
+  "aliases": [
+    "archer empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "8da9f847d10e49bbc753b7cbc724acb04365a2948bc17cf216c7ccd32ec59217",
+    "instructions": "92de9958628da6fe46957d46487c35d6df5493fb9797dab6abcdd3782c57ab76"
+  }
+}

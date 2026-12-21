@@ -1,0 +1,16 @@
+{
+  "name": "Elevación alterna de piernas sentado con barra",
+  "instructions": [
+    "Siéntate en un banco con la espalda recta y sujeta una barra sobre tus muslos",
+    "Manteniendo tus piernas rectas, levanta una pierna lo más alto posible mientras mantienes la otra pierna en el suelo",
+    "Baja la pierna levantada de vuelta y repite con la otra pierna",
+    "Continúa alternando piernas el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "barra sentado alternado pierna elevación"
+  ],
+  "sourceHash": {
+    "name": "883f0656abbadef3ca2500742334d06af0abb4758398b71400511a0fd0a80565",
+    "instructions": "81e1f8a9f5603163aa715b0ae48f6ba58949418f43c87e90ad1b17538d4ba8b3"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Squat con manubri",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle, tenendo un manubrio in ogni mano lungo i fianchi.",
+    "Mantenendo il petto in fuori e il core contratto, abbassa il corpo flettendo ginocchia e anche, come se ti sedessi indietro su una sedia, spingendo le ginocchia in fuori sopra le punte dei piedi.",
+    "Continua ad abbassarti finché le cosce sono parallele al pavimento, o il più in basso possibile comodamente.",
+    "Pausa per un momento in basso, poi spingi dai talloni per tornare alla posizione di partenza."
+  ],
+  "aliases": [
+    "manubrio squat"
+  ],
+  "sourceHash": {
+    "name": "7e887ce60491cac4aaa8ea1deba51d0c317db0b3b499052ddc0e71ba1848d2a9",
+    "instructions": "94e686d877ff095f3296c3ecee3048e5ba1e390cb6ef693b81c00884ed032634"
+  }
+}

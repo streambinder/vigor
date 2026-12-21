@@ -1,0 +1,37 @@
+{
+  "id": "kettlebell-one-arm-snatch",
+  "name": "Kettlebell One Arm Snatch",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "olympic_weightlifting",
+    "unilateral"
+  ],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a kettlebell in one hand between your legs.",
+    "Bend your knees slightly and hinge at the hips, lowering the kettlebell towards the ground.",
+    "Explosively extend your hips and knees, using the momentum to swing the kettlebell up towards your shoulder.",
+    "As the kettlebell reaches shoulder height, rotate your hand and punch it straight up overhead, locking your arm out overhead.",
+    "Lower the kettlebell back down between your legs."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

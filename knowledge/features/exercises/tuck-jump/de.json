@@ -1,0 +1,16 @@
+{
+  "name": "Tuck Jump",
+  "instructions": [
+    "Stehe mit Füßen schulterbreit auseinander",
+    "Springe explosiv nach oben und bringe die Knie zur Brust",
+    "Lande weich auf den Fußballen",
+    "Springe sofort wieder"
+  ],
+  "aliases": [
+    "angehockt Sprung"
+  ],
+  "sourceHash": {
+    "name": "e9c8378ae2e22ce5685791aedda9971c922eda6ce7bbdde56e1170f62f859938",
+    "instructions": "b06dd2bfa95fe8cb0e9bd308bcdfb3590e667f54df33e141304e0a8f4e989f29"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Sentadilla dividida con salto",
+  "instructions": [
+    "Empieza en posición de zancada con el pecho erguido y el core activado.",
+    "Empuja con todo el pie y salta explosivamente.",
+    "Cambia las piernas en el aire.",
+    "Aterriza en una zancada con la pierna contraria al frente, empujando las rodillas hacia afuera sobre los dedos de los pies."
+  ],
+  "aliases": [
+    "dividido sentadilla salto"
+  ],
+  "sourceHash": {
+    "name": "23894ff9bcc1090a3b08c1e721e296814955304c85cfef51976794df6842d3d5",
+    "instructions": "5e4f734ccba3ac1a61522f5b6f96bea1ac8e888dc1018321bff1f3ac832dfa11"
+  }
+}

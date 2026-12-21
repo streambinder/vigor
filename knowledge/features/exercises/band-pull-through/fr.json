@@ -1,0 +1,19 @@
+{
+  "name": "Pull through avec élastique",
+  "instructions": [
+    "Fixez un élastique de musculation à un point d'ancrage solide, au niveau du sol",
+    "Tenez-vous debout dos à l'ancrage, pieds écartés à largeur d'épaules",
+    "Avancez d'un pas pour créer de la tension dans l'élastique, en gardant les genoux légèrement fléchis",
+    "Faites la charnière aux hanches et poussez les fessiers vers l'arrière, en maintenant les genoux légèrement fléchis",
+    "Descendez le torse jusqu'à ce qu'il soit parallèle au sol, en sentant un étirement dans les ischio-jambiers",
+    "Poussez les hanches vers l'avant et contractez fort les fessiers pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "élastique traction"
+  ],
+  "sourceHash": {
+    "name": "e9b6a13d09e7771d4b197bbe1baacd85378d7717d71aa1ad7ec7ee82be576e3b",
+    "instructions": "6663fd6c5e0be3143ff0009e4dbec7f8bf2d98a7516f7145e0e57af2dc09475d"
+  }
+}

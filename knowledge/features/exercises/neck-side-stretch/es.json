@@ -1,0 +1,17 @@
+{
+  "name": "Estiramiento lateral de cuello",
+  "instructions": [
+    "Ponte de pie o siéntate recto con los hombros relajados",
+    "Inclina la cabeza hacia un lado, llevando la oreja hacia el hombro",
+    "Mantén el estiramiento durante 15-30 segundos",
+    "Repite en el otro lado",
+    "Realiza 2-4 series en cada lado"
+  ],
+  "aliases": [
+    "cuello lateral estiramiento"
+  ],
+  "sourceHash": {
+    "name": "c3299bb0e821454ec76946a301bca4db14ec7a1cd593cd4dab23f443e89b06f9",
+    "instructions": "349d2d8a976971c47867a7dd7b36fb91ccbf0d3601f452c2147984fc2d14e418"
+  }
+}

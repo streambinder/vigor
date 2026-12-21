@@ -1,0 +1,35 @@
+{
+  "id": "assisted-side-lying-adductor-stretch",
+  "name": "Assisted Side Lying Adductor Stretch",
+  "equipment": [
+    "partner"
+  ],
+  "type": "special",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Lie on your side with your legs straight and stacked on top of each other",
+    "Bend your bottom leg slightly for stability",
+    "Place your top foot on a stable surface, such as a bench or step",
+    "Keeping your top leg straight, slowly lower it towards the ground, feeling a stretch in your inner thigh",
+    "Hold the stretch for 20-30 seconds",
+    "Return to the starting position and repeat on the other side"
+  ],
+  "difficulty": 5,
+  "is_mobility": true,
+  "mode": "duration"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "dumbbell-skull-crusher",
+  "name": "Dumbbell Skull Crusher",
+  "equipment": [
+    "dumbbell",
+    "bench"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie on a bench holding dumbbells over your face.",
+    "Keep your upper arms vertical.",
+    "Lower the dumbbells toward your forehead by bending your elbows.",
+    "Extend your elbows with your triceps to return to the start."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

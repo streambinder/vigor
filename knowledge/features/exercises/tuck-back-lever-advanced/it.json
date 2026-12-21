@@ -1,0 +1,16 @@
+{
+  "name": "Back lever tuck avanzato",
+  "instructions": [
+    "Appenditi alla sbarra o agli anelli",
+    "Ruota il corpo indietro in sospensione rovesciata",
+    "Scendi in back lever con le ginocchia raccolte a 90 gradi rispetto al torso",
+    "Mantieni la tenuta con la schiena parallela al pavimento"
+  ],
+  "aliases": [
+    "raccolto schiena macchina avanzato"
+  ],
+  "sourceHash": {
+    "name": "4fa8e306c0f13ac8b88b5fd4e2dbf76b5ccca1e88ff0f27ef77c27ba09b5d823",
+    "instructions": "80dc811f16f0e330e72d24ddff9ca06527309919a58d8c01e63b55f22fec51e2"
+  }
+}

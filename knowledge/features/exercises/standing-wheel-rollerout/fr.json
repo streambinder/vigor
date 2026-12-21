@@ -1,0 +1,17 @@
+{
+  "name": "Rollout à la roue abdominale debout",
+  "instructions": [
+    "Commencez debout, bien droit, avec les pieds écartés à largeur d'épaules et la roue abdominale devant vous",
+    "Pliez-vous à la taille et roulez lentement la roue vers l'avant, en gardant le dos droit et la sangle abdominale engagée",
+    "Continuez à rouler vers l'avant jusqu'à sentir un étirement dans les abdos et que votre corps soit étendu au maximum",
+    "Faites une pause un instant, puis roulez lentement la roue vers votre corps, en revenant à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "debout roue"
+  ],
+  "sourceHash": {
+    "name": "e42da421bc8e9fbb3a61fc30aa5106fd361e1b969590d30ee9363438096fc4dd",
+    "instructions": "14f8c06c9d680b546e4a04c034cfdb501faa410eda5a4389e73ca43a2cdfa46f"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Flexión inclinada con agarre inverso",
+  "instructions": [
+    "Coloca las manos sobre el borde de un banco o superficie elevada, ligeramente más anchas que a la anchura de los hombros.",
+    "Extiende las piernas detrás de ti, apoyándote en la punta de los pies, creando una línea recta de la cabeza a los talones.",
+    "Baja el pecho hacia el banco flexionando los codos, manteniéndolos pegados a los lados del cuerpo.",
+    "Haz una pausa por un momento en la parte inferior y luego empújate de nuevo hasta la posición inicial extendiendo los brazos."
+  ],
+  "aliases": [
+    "inclinado inverso agarre empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "73dee7a133fe30afaa254b8bab38ce62029a74a691f593516433e10fd3592fd1",
+    "instructions": "898cc6b15d22a43cb932728a56968d0a615fa5a70ca870aa082cdc984500b655"
+  }
+}

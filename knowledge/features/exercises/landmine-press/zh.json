@@ -1,0 +1,16 @@
+{
+  "name": "地雷管推举",
+  "instructions": [
+    "站立，将杠铃一端握在肩部高度",
+    "收紧核心，将杠铃向上向前推",
+    "在顶部完全伸直手臂",
+    "受控地放下并重复"
+  ],
+  "aliases": [
+    "landmine 推举"
+  ],
+  "sourceHash": {
+    "name": "679982f6572ab7dbe66b12978709ca55a151f6ef52e7e1343b388abfb0bde8d2",
+    "instructions": "d2996e029c46f2a4d2edd2677e58fd9fe6a3b83c965c64d567b8d160b4025946"
+  }
+}

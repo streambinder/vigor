@@ -1,0 +1,30 @@
+{
+  "id": "barbell-wrist-curl",
+  "name": "Barbell Wrist Curl",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench with your feet flat on the ground and your forearms resting on your thighs, holding a barbell with an underhand grip.",
+    "Allow the barbell to roll down to your fingertips, keeping your wrists straight.",
+    "Slowly curl the barbell up towards your forearms by flexing your wrists, without swinging the weight.",
+    "Pause and squeeze at the top, then slowly lower the barbell back down to the starting position."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

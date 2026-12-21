@@ -1,0 +1,16 @@
+{
+  "name": "Overhead press debout avec haltères",
+  "instructions": [
+    "Se tenir debout, pieds écartés à largeur d'épaules, en tenant un haltère dans chaque main au niveau des épaules, paumes vers l'avant. Gainer la sangle abdominale et contracter fort les fessiers.",
+    "Pousser les haltères droits vers le haut jusqu'à ce que les bras soient complètement tendus au-dessus de la tête.",
+    "Faire une pause un instant en haut.",
+    "Descendre lentement les haltères au niveau des épaules, en contrôlant la descente."
+  ],
+  "aliases": [
+    "haltère debout au-dessus de la tête développé"
+  ],
+  "sourceHash": {
+    "name": "005017e25cc142e07dbd846e1bc481447602f795c5a792b1c375e92914cd7e6e",
+    "instructions": "91dcff772844a54d8831437c09556945ca55bb4528fbdda83376404305e01c97"
+  }
+}

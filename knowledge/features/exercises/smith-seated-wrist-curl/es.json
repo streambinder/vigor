@@ -1,0 +1,17 @@
+{
+  "name": "Curl de muñeca sentado en máquina Smith",
+  "instructions": [
+    "Siéntate en un banco frente a una máquina Smith con los pies planos en el suelo.",
+    "Agarra la barra con agarre supino, con las manos a la anchura de los hombros.",
+    "Apoya los antebrazos en los muslos con las muñecas colgando, manteniendo los codos pegados a los lados del cuerpo.",
+    "Flexiona lentamente las muñecas hacia arriba, llevando la barra hacia los antebrazos sin balancear el peso.",
+    "Haz una pausa y aprieta en la parte superior, luego baja lentamente la barra de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "smith sentado muñeca curl"
+  ],
+  "sourceHash": {
+    "name": "b75ba4b1ba335743831fea1c64a08ef4e212a6af85d4be2d375a744e4903e578",
+    "instructions": "eb22fcbe899bc7c13c6c3028604ac6d798f179408dc1bb262833970fb1c17b9e"
+  }
+}

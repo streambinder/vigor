@@ -1,0 +1,16 @@
+{
+  "name": "地雷管T杠划船",
+  "instructions": [
+    "跨骑杠铃，面向固定点。",
+    "屈髋向前倾，胸部挺起，双手抓住杠铃。",
+    "将杠铃划向胸部，收紧肩胛骨。",
+    "受控地放下杠铃。"
+  ],
+  "aliases": [
+    "landmine t 单杠 划船"
+  ],
+  "sourceHash": {
+    "name": "a9e177a19abf0c24e3687f2e3eb1ba67ac7f15ba9aa83b7e6d01edd0036c74f6",
+    "instructions": "568cff9741b1b5260e1cbb3f36354b4e795f55e90402882df4b788baa535b6ab"
+  }
+}

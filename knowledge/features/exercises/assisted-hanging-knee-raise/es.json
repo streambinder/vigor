@@ -1,0 +1,17 @@
+{
+  "name": "Elevación de rodillas colgado asistida",
+  "instructions": [
+    "Cuélgate de una barra de dominadas con los brazos totalmente extendidos y las palmas mirando lejos de ti",
+    "Activa los músculos del core y eleva las rodillas hacia el pecho, flexionando las caderas y las rodillas",
+    "Haz una pausa un momento en la parte superior del movimiento, apretando los abdominales",
+    "Baja lentamente las piernas de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "asistido colgado rodilla elevación"
+  ],
+  "sourceHash": {
+    "name": "43be9ce2250ff8b8397d5d561b6f0cdef946f45d54975d0344bf65dbf79c013e",
+    "instructions": "32be9699be42a548353eab425c07a515e3c10bc8ea218fd6329be6be18164485"
+  }
+}

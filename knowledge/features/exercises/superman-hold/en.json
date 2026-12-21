@@ -1,0 +1,34 @@
+{
+  "id": "superman-hold",
+  "name": "Superman Hold",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "isometric"
+  ],
+  "muscles": [
+    "back",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "legs"
+  ],
+  "instructions": [
+    "Lie face down with arms extended overhead",
+    "Lift arms, chest, and legs off ground",
+    "Squeeze glutes and lower back",
+    "Hold for duration"
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "duration"
+}

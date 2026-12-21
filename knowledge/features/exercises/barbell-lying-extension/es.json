@@ -1,0 +1,17 @@
+{
+  "name": "Extensión tumbado con barra",
+  "instructions": [
+    "Túmbate plano en un banco con los pies planos en el suelo y la cabeza al final del banco",
+    "Agarra la barra con un agarre prono, manos a la anchura de los hombros, y extiende los brazos rectos hacia arriba sobre el pecho",
+    "Manteniendo los brazos superiores inmóviles, baja lentamente la barra hacia la frente flexionando los codos",
+    "Pausa un momento, luego extiende los brazos de nuevo hacia arriba a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "barra tumbado extensión"
+  ],
+  "sourceHash": {
+    "name": "62db4a774f7733a333c6baf2b06f0320587cb21de57db090aa68bde01a5cb5b1",
+    "instructions": "bca84f91c53bbb916cb46e5bb50bea15100feff4a54061ad0ae6b1e0efb10b8d"
+  }
+}

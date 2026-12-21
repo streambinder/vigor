@@ -1,0 +1,18 @@
+{
+  "name": "Curl en polea",
+  "instructions": [
+    "Ponte de pie frente a la máquina de polea con los pies a la anchura de los hombros.",
+    "Agarra el accesorio de la polea con un agarre supino, palmas hacia arriba.",
+    "Mantén los codos cerca de los lados del cuerpo y los brazos superiores inmóviles.",
+    "Exhala y flexiona el accesorio de la polea hacia los hombros, contrayendo los bíceps.",
+    "Haz una pausa un momento en la parte superior del movimiento, apretando los bíceps.",
+    "Inhala y baja lentamente el accesorio de la polea de vuelta a la posición inicial, controlando la fase negativa en todo momento."
+  ],
+  "aliases": [
+    "polea curl"
+  ],
+  "sourceHash": {
+    "name": "5db018fbbe53488bbaa21037ad187e87153bc993dd3e067b69289a116b1ff99e",
+    "instructions": "1f0b830e89d760d7fc413ac775ede4f00edf2ff48b1f4e927591555ddccc4d1a"
+  }
+}

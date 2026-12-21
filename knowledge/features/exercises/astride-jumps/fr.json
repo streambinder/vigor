@@ -1,0 +1,18 @@
+{
+  "name": "Sauts écartés",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules",
+    "Fléchissez les genoux et descendez le corps en position de squat",
+    "Sautez de façon explosive vers le haut, en tendant les jambes et les bras",
+    "En l'air, écartez les jambes et amenez les bras vers l'extérieur",
+    "Atterrissez en douceur, pieds écartés à largeur d'épaules, en fléchissant les genoux pour absorber l'impact",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "à califourchon sauts"
+  ],
+  "sourceHash": {
+    "name": "4f19b938605f05d66ad29ad0e0bcd9513bda1b90880b8f2990e5282487e628f1",
+    "instructions": "4488e251296926b8a279a7b2e03feaf0d74fcc4a5818470d7851900be93779f1"
+  }
+}

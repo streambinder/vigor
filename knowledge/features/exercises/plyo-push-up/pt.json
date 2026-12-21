@@ -1,0 +1,16 @@
+{
+  "name": "Flexão Pliométrica",
+  "instructions": [
+    "Comece em posição de prancha alta com as mãos um pouco mais afastadas que a largura dos ombros.",
+    "Abaixe o peito até tocar o chão flexionando os cotovelos a 45 graus, mantendo o corpo em linha reta.",
+    "Empurre explosivamente a partir do chão, usando os músculos do peitoral para impulsionar a parte superior do corpo para fora do chão.",
+    "Aterrisse suavemente com as mãos de volta à posição inicial."
+  ],
+  "aliases": [
+    "plyo empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "013991dfced3d6e79c6160294acaaf027a12bd96851d31e554e755d05251a241",
+    "instructions": "370ffc7d7d5ee2f5345b7f3d5b7eea0d0c6203f7f8d17f1900c54cab53f79f69"
+  }
+}

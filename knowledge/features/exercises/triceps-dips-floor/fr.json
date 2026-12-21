@@ -1,0 +1,17 @@
+{
+  "name": "Dips triceps au sol",
+  "instructions": [
+    "S'asseoir sur le bord d'une chaise ou d'un banc avec les mains à côté des hanches, doigts pointés vers l'avant.",
+    "Glisser les fesses hors de l'avant de la chaise avec les jambes tendues devant vous.",
+    "Tendre les bras, en gardant une légère flexion des coudes pour garder la tension sur les triceps et hors des articulations des coudes.",
+    "Plier lentement les coudes, en les gardant orientés vers l'arrière, pour descendre le corps vers le sol jusqu'à ce que les coudes soient à environ un angle de 90 degrés et que le haut des bras soit parallèle.",
+    "Pousser dans la chaise pour tendre les coudes, en revenant à la position de départ."
+  ],
+  "aliases": [
+    "triceps dips sol"
+  ],
+  "sourceHash": {
+    "name": "2705fb76e8958ff9d3661b4ec9c3e918c2e8fa26eb6cb4ed4693b9fe0a84b637",
+    "instructions": "f65b471f6cdb6b1908ca57bdc6d74059a7f7b89a1e64dc3db7c09de2aa972168"
+  }
+}

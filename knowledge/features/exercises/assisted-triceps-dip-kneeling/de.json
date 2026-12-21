@@ -1,0 +1,16 @@
+{
+  "name": "Unterstützter Trizeps-Dip (kniend)",
+  "instructions": [
+    "Stelle die Maschine auf dein gewünschtes Gewicht und deine gewünschte Höhe ein.",
+    "Knie dich auf das Polster mit Blick zur Maschine, wobei deine Hände die Griffe greifen.",
+    "Senke deinen Körper ab, indem du deine Ellenbogen beugst, wobei du deinen Rücken gerade und eng an der Maschine hältst und deine Ellenbogen nach hinten führen, bis deine Oberarme parallel sind.",
+    "Mache unten eine Pause für einen Moment und drücke dich dann zurück in die Startposition hoch."
+  ],
+  "aliases": [
+    "unterstützt Trizeps Dip kniend"
+  ],
+  "sourceHash": {
+    "name": "c0fa102d73d18424f7ad76f808b23570f8a8401322c17196bc2d3edaae9b1995",
+    "instructions": "7ddb4f98cc1fb83e68d746a2db2dbe07c8f1d6ad7e0f2de8ff378705b047b736"
+  }
+}

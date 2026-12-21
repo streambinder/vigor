@@ -1,0 +1,16 @@
+{
+  "name": "Curl de bíceps sentado con mancuernas",
+  "instructions": [
+    "Siéntate en un banco con los pies planos en el suelo y sujeta una mancuerna en cada mano, palmas hacia arriba.",
+    "Mantén la espalda recta y los codos pegados al torso.",
+    "Exhala y sube las mancuernas hacia los hombros sin balancear los pesos, contrayendo los bíceps.",
+    "Haz una pausa y aprieta en la parte superior, luego inhala y baja lentamente las mancuernas de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna sentado bíceps curl"
+  ],
+  "sourceHash": {
+    "name": "6b48ac041d903b1d648b4092eca6ab3b3fbcd20e1500345d19aa8165a34cb800",
+    "instructions": "a60626416e6f462ab899bbfd723e2c0193551d0a8ff2772120e0c9f3c8e5a85f"
+  }
+}

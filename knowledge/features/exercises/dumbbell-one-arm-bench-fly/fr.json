@@ -1,0 +1,18 @@
+{
+  "name": "Écarté couché à un bras avec haltère",
+  "instructions": [
+    "Asseyez-vous sur un banc plat avec un haltère dans une main, posé sur le dessus de la cuisse.",
+    "Allongez-vous sur le banc, en gardant l'haltère pressé contre la cuisse.",
+    "Utilisez la main libre pour aider à lever l'haltère, puis tenez-le directement au-dessus de l'épaule, bras tendu et paume vers l'intérieur.",
+    "Descendez l'haltère sur le côté en large arc, en gardant le coude légèrement fléchi et en contrôlant l'étirement à la descente.",
+    "Faites une pause lorsque le bras est parallèle au sol, puis inversez le mouvement et ramenez l'haltère à la position de départ, en contractant fort les pectoraux en haut.",
+    "Changez de bras et répétez."
+  ],
+  "aliases": [
+    "haltère un bras banc écarté"
+  ],
+  "sourceHash": {
+    "name": "131261303cc9b0a687a2dc65eb6115eb712c878d2b7d9778c2939516561d8489",
+    "instructions": "1cc855a8811db9a84126f6634eefae1cf9293c22482a2ae0972c43a4cf7bf432"
+  }
+}

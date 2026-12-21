@@ -1,0 +1,20 @@
+{
+  "name": "Lat machine ai cavi a un braccio",
+  "instructions": [
+    "Collega una maniglia singola a una macchina ai cavi con carrucola alta.",
+    "Stai in piedi davanti alla macchina con i piedi alla larghezza spalle e inclinati leggermente indietro.",
+    "Afferra la maniglia con presa prona e distendi completamente il braccio.",
+    "Mantieni la schiena dritta e il core contratto.",
+    "Tira la maniglia in basso verso il fianco mantenendo il gomito vicino al corpo.",
+    "Fai una pausa per un momento nella parte bassa del movimento, contraendo il dorsale.",
+    "Rilascia lentamente la maniglia tornando alla posizione di partenza.",
+    "Cambia lato e ripeti l'esercizio con l'altro braccio."
+  ],
+  "aliases": [
+    "cavo un braccio pulldown"
+  ],
+  "sourceHash": {
+    "name": "4e095920791df18756392c102edf5110c1748bd70ffb968b802b595bdbe4f3a0",
+    "instructions": "4a287a5cb4b25cd5ad4813e11e3f614c184ae5cdc4bab7e50971a7e275d488b4"
+  }
+}

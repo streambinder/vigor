@@ -1,0 +1,16 @@
+{
+  "name": "Hip Thrust mit Widerstandsband",
+  "instructions": [
+    "Setze dich mit dem Rücken gegen die Bank, Widerstandsband über den Hüften, und halte das Kinn eingezogen.",
+    "Verankere das Widerstandsband unter den Füßen oder an einem festen Punkt.",
+    "Drücke über die Fersen, um die Hüften zu heben.",
+    "Spanne die Glutes oben an."
+  ],
+  "aliases": [
+    "Band Hüfte Stoß"
+  ],
+  "sourceHash": {
+    "name": "544883be5c4e16b435e376832ab0440f4cd7052b9653179078dda8c0368d3040",
+    "instructions": "e00cf343ccdadb019a036c7ed1a26ad0ca463494651303596f9890267755e967"
+  }
+}

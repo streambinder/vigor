@@ -1,0 +1,18 @@
+{
+  "name": "Rowing haut à levier",
+  "instructions": [
+    "Réglez la hauteur de l'assise et la plateforme pour les pieds dans une position confortable.",
+    "Asseyez-vous sur la machine avec les pectoraux contre le coussin et les pieds à plat sur la plateforme pour les pieds.",
+    "Saisissez les poignées avec une prise en pronation, légèrement plus écartées que la largeur d'épaules.",
+    "Gardez le dos droit et la poitrine haute contre le coussin, et engagez la sangle abdominale.",
+    "Tirez les poignées vers le corps, en amenant les coudes vers le bas et en arrière et en contractant fort les omoplates l'une contre l'autre.",
+    "Marquez une pause un instant au sommet du mouvement, en contractant fort les omoplates, puis relâchez lentement les poignées pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "machine haut tirage"
+  ],
+  "sourceHash": {
+    "name": "4700666b2d24b7e7a245d0bd9b30f8c41faaad798aad076a3b9ed335c73e5355",
+    "instructions": "7e7d177430e5969e5325f3b5766a462a649607d1b832b1eed18f343388ad9b3b"
+  }
+}

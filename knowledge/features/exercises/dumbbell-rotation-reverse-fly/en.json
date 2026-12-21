@@ -1,0 +1,35 @@
+{
+  "id": "dumbbell-rotation-reverse-fly",
+  "name": "Dumbbell Rotation Reverse Fly",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Isolation",
+    "Rotation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and hold a dumbbell in each hand, palms facing inwards.",
+    "Bend your knees slightly and hinge forward at the hips, keeping your back straight and chest up.",
+    "Raise your arms out to the sides, keeping a slight bend in your elbows, until they are parallel to the floor.",
+    "Rotate your arms so that your palms are facing downwards.",
+    "Slowly lower your arms back to the starting position, controlling the stretch on the way down."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

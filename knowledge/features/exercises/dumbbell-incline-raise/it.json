@@ -1,0 +1,17 @@
+{
+  "name": "Alzata con manubri su panca inclinata",
+  "instructions": [
+    "Siediti su una panca inclinata con un manubrio in ciascuna mano, appoggiato sulle cosce",
+    "Appoggiati allo schienale della panca e solleva i manubri all'altezza delle spalle, palmi rivolti in avanti",
+    "Mantenendo la schiena contro la panca, espira e solleva i manubri sopra la testa, distendendo completamente le braccia",
+    "Fai una pausa per un momento in alto, poi inspira e abbassa lentamente i manubri fino all'altezza delle spalle",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "manubrio inclinato alzata"
+  ],
+  "sourceHash": {
+    "name": "a640407001f39278240a8f004b526ad7056ac3e568959f6253b01a731a1f3540",
+    "instructions": "a8255a01a4f91166145b282f6cdce6a453c8bde45ecc100b425fbec4755fbe62"
+  }
+}

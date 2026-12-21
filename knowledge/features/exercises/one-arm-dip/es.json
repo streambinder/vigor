@@ -1,0 +1,18 @@
+{
+  "name": "Fondo a un brazo",
+  "instructions": [
+    "Colócate de pie de espaldas a un banco o una silla, con los pies a la anchura de los hombros.",
+    "Coloca una mano en el banco o la silla detrás de ti, con los dedos apuntando hacia tu cuerpo.",
+    "Extiende las piernas al frente, manteniendo los talones en el suelo.",
+    "Flexiona el codo, manteniéndolo dirigido hacia atrás, y baja tu cuerpo hacia el suelo hasta que tu brazo superior esté paralelo, manteniendo la espalda cerca del banco o la silla.",
+    "Haz una pausa un momento en la posición inferior, luego empuja con la palma para enderezar el brazo y vuelve a la posición inicial.",
+    "Cambia de lado y repite con el otro brazo."
+  ],
+  "aliases": [
+    "un brazo fondos"
+  ],
+  "sourceHash": {
+    "name": "f687e5ac761b3a00deeb0cbdec58c7c4322eb3a842c0b9a38aef01ab39fb04a8",
+    "instructions": "2a7f2043f4e543102a5730796cf209857380b76bfdabc76932abfd457179c4c2"
+  }
+}

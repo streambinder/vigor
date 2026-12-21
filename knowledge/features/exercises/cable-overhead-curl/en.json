@@ -1,0 +1,35 @@
+{
+  "id": "cable-overhead-curl",
+  "name": "Cable Overhead Curl",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "arms",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Attach a straight bar to a high pulley cable machine.",
+    "Stand facing the machine with your feet shoulder-width apart and grasp the bar with an underhand grip, hands shoulder-width apart.",
+    "Keep your elbows pinned close to your sides and your upper arms stationary.",
+    "Exhale and curl the bar down towards your forehead without swinging the weight, keeping your upper arms stationary.",
+    "Pause for a moment at the bottom of the movement, squeezing your biceps.",
+    "Inhale and slowly return the bar to the starting position, fully extending your arms."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

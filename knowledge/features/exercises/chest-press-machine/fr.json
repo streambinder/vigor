@@ -1,0 +1,16 @@
+{
+  "name": "Chest press",
+  "instructions": [
+    "Asseyez-vous dans la machine, les poignées à hauteur des pectoraux.",
+    "Gardez vos omoplates rétractées et contractées fort.",
+    "Poussez les poignées vers l'avant avec vos pectoraux jusqu'à ce que vos bras soient tendus.",
+    "Revenez de manière contrôlée."
+  ],
+  "aliases": [
+    "poitrine développé machine"
+  ],
+  "sourceHash": {
+    "name": "7e2f666a64c5106d7e0264a936840246c530d138ac8f8e8e9a19bd71815228dc",
+    "instructions": "ed694243c3949a2e881cdcca60b934a45d442367a8c166bd69afb7ddef786fdc"
+  }
+}

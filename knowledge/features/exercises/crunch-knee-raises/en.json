@@ -1,0 +1,28 @@
+{
+  "id": "crunch-knee-raises",
+  "name": "Crunch + Knee Raises",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie on your back with legs extended",
+    "Simultaneously crunch upper body and bring knees toward chest",
+    "Meet in the middle, contracting abs fully",
+    "Extend back out to starting position"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

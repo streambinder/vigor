@@ -1,0 +1,20 @@
+{
+  "name": "Jeté kettlebell à un bras",
+  "instructions": [
+    "Tenez-vous debout les pieds écartés à largeur d'épaules, tenant un kettlebell dans une main à hauteur d'épaules",
+    "Fléchissez légèrement les genoux et engagez votre sangle abdominale",
+    "Poussez le kettlebell au-dessus de la tête en ligne droite, en tendant complètement le bras",
+    "Lorsque vous poussez le kettlebell au-dessus de la tête, fléchissez simultanément les genoux et tendez-les rapidement pour générer de l'élan",
+    "Lorsque le kettlebell atteint son point le plus haut, descendez rapidement dessous en fléchissant les genoux et les hanches",
+    "Réceptionnez le kettlebell avec une légère flexion des genoux et des hanches, et le bras complètement tendu au-dessus de la tête",
+    "Tenez-vous droit, en tendant complètement les genoux et les hanches, et stabilisez le kettlebell au-dessus de la tête",
+    "Redescendez le kettlebell jusqu'à la position de départ en fléchissant les genoux et les hanches, et répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "kettlebell un bras jeté"
+  ],
+  "sourceHash": {
+    "name": "09af70b7a2e1f457ee650cf62623a2d58996a61860c6ff7ecc77c1341067735b",
+    "instructions": "59e3292c709a273a854f714c066517543d3ea5c769235b1ee1efdb907fa8bf8c"
+  }
+}

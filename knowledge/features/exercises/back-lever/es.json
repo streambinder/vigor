@@ -1,0 +1,18 @@
+{
+  "name": "Back lever",
+  "instructions": [
+    "Empieza colgando de una barra de dominadas con agarre prono, manos un poco más anchas que a la anchura de los hombros",
+    "Activa el core y lleva los omóplatos hacia abajo y atrás",
+    "Flexiona las rodillas y llévalas hacia el pecho",
+    "Levanta lentamente las piernas, manteniéndolas rectas, hasta que tu cuerpo quede paralelo al suelo",
+    "Mantén esta posición durante unos segundos y luego baja lentamente las piernas de nuevo a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "espalda máquina"
+  ],
+  "sourceHash": {
+    "name": "c82530e4c06681eab3103323afb4265dafeadbc5e3ccc6c860c5c81f655bdecc",
+    "instructions": "21bd31bf7c1342de32a8e52137ef5d800fc786666eb925c24c430743b4513259"
+  }
+}

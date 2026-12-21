@@ -1,0 +1,16 @@
+{
+  "name": "Agachamento com Salto TRX",
+  "instructions": [
+    "Segure as manoplas do TRX e agache, empurrando os joelhos para fora sobre os dedos dos pés com o peito alto e o abdômen travado.",
+    "Use as alças para equilíbrio, não para se puxar para cima.",
+    "Empurre por todo o pé e salte explosivamente para cima a partir da posição inferior.",
+    "Aterrisse suavemente e desça imediatamente para a próxima repetição."
+  ],
+  "aliases": [
+    "trx agachamento salto"
+  ],
+  "sourceHash": {
+    "name": "c609a9b951680991f1fb3348de21b28e16711e872c9d6db071a2bfbab75fff63",
+    "instructions": "e57322ee5d787da66f444b1a07068f5e6dae9d062084304669668f2c1f073997"
+  }
+}

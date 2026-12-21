@@ -1,0 +1,19 @@
+{
+  "name": "Étirement des mollets debout",
+  "instructions": [
+    "Tenez-vous debout face à un mur ou à un objet stable, à environ une longueur de bras",
+    "Placez vos mains sur le mur ou l'objet à hauteur des épaules",
+    "Reculez un pied en gardant le talon à plat au sol",
+    "Pliez légèrement le genou avant et penchez-vous en avant en gardant la jambe arrière tendue",
+    "Vous devez sentir un étirement dans le muscle du mollet",
+    "Tenez l'étirement pendant 20-30 secondes",
+    "Répétez sur l'autre jambe"
+  ],
+  "aliases": [
+    "debout mollet étirement"
+  ],
+  "sourceHash": {
+    "name": "7303b759da735da9074deba19e3f0bc9ebc9430cd989a19c22f7f9643f46357d",
+    "instructions": "738ba001c2cebb68232f4d6a754ec0121ac389faee1eece6a23cd55382bf7620"
+  }
+}

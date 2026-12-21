@@ -1,0 +1,16 @@
+{
+  "name": "TRX Y字飞鸟",
+  "instructions": [
+    "面向锚点，身体后倾。",
+    "将身体拉起，同时手臂伸展成 Y 字，肘部保持微弯。",
+    "结束时手臂过头并张开。",
+    "受控地下降，下降时控制拉伸。"
+  ],
+  "aliases": [
+    "trx y 飞鸟"
+  ],
+  "sourceHash": {
+    "name": "79c7b2e1e5051e2f9082c03109d32ba10f960df392c65cc032e1ca0f5c369212",
+    "instructions": "991f3e8b1f916dc88d0d31e762503bf7b0bc1d6fbaf078e671626f00e53ad86d"
+  }
+}

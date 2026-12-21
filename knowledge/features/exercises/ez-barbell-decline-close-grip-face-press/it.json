@@ -1,0 +1,18 @@
+{
+  "name": "Face press su panca declinata con presa stretta con bilanciere EZ",
+  "instructions": [
+    "Sdraiati su una panca declinata con la testa più bassa dei piedi",
+    "Afferra il bilanciere EZ con una presa stretta, palmi uno di fronte all'altro",
+    "Distendi le braccia dritte sopra il petto, mantenendo i gomiti vicino al corpo",
+    "Abbassa il bilanciere verso la fronte flettendo i gomiti",
+    "Fai una pausa per un momento, poi spingi il bilanciere torna alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "ez bilanciere declinato stretto presa viso spinta"
+  ],
+  "sourceHash": {
+    "name": "adb8a4ce81a1124672345801269b5dcf8b2c4cc455cb3a56ce9a1f8238ef7acc",
+    "instructions": "6efc48be7d8eb9a3d30edb29923abb03b203b83e6a71d7871ee1292aadbd490a"
+  }
+}

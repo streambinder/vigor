@@ -1,0 +1,17 @@
+{
+  "name": "Abduction de hanche assise à levier",
+  "instructions": [
+    "Réglez la hauteur de l'assise de façon à ce que vos genoux soient à un angle de 90 degrés.",
+    "Asseyez-vous, le dos contre le dossier, les pieds sur les repose-pieds et les mains sur les poignées latérales pour la stabilité.",
+    "Engagez les abducteurs et poussez lentement les genoux vers l'extérieur contre les coussins, en écartant les jambes de la ligne médiane du corps.",
+    "Faites une pause au point le plus large et contractez fort les fessiers.",
+    "Ramenez lentement les jambes l'une contre l'autre jusqu'à la position de départ, en contrôlant le retour pour qu'il ne revienne pas brusquement."
+  ],
+  "aliases": [
+    "machine assis hanche abduction"
+  ],
+  "sourceHash": {
+    "name": "5e039d9df54cac2321323c6051503fdd2c811059c1c4180a60d8a15c3651d2c4",
+    "instructions": "ed7b13365d79d14ed42ced9bb47e23987f4fcf1027b8532d8dbc516398c0f9cf"
+  }
+}

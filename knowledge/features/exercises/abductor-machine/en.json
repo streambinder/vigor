@@ -1,0 +1,32 @@
+{
+  "id": "abductor-machine",
+  "name": "Abductor Machine",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "glutes"
+  ],
+  "movementPattern": [
+    "Hip Abduction"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Sit with legs together on pads",
+    "Push legs apart against resistance",
+    "Squeeze glutes at full spread",
+    "Return with control"
+  ],
+  "difficulty": 25,
+  "is_mobility": false,
+  "mode": "either"
+}

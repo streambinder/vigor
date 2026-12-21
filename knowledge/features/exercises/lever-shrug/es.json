@@ -1,0 +1,16 @@
+{
+  "name": "Encogimiento de hombros en máquina de palanca",
+  "instructions": [
+    "Ajusta la altura del asiento y colócate en la máquina de palanca con la espalda contra la almohadilla.",
+    "Agarra los agarres con agarre prono y mantén los brazos rectos.",
+    "Manteniendo la espalda recta, encoge los hombros rectos hacia arriba hacia las orejas lo más alto posible, sin girarlos.",
+    "Mantén la contracción arriba un momento, luego controla el descenso mientras bajas lentamente los hombros de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "máquina encogimiento"
+  ],
+  "sourceHash": {
+    "name": "e6ff648503ee9373eaf25a292cc125bb6d3c60d03a27ec9cbb42dc4a59b0d438",
+    "instructions": "6ad98857a7bc21642caeae6e077242358b3b4bd155a3c546ae90518e0233ceb3"
+  }
+}

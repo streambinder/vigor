@@ -1,0 +1,16 @@
+{
+  "name": "地雷管后撤弓步蹲",
+  "instructions": [
+    "将杠铃握在肩部高度，躯干保持直立。",
+    "向后迈步进入后撤弓步蹲，保持前侧膝盖位于脚踝上方。",
+    "将后侧膝盖垂直向下放低，直到几乎触及地板。",
+    "通过前侧脚跟发力，回到起始位置。"
+  ],
+  "aliases": [
+    "landmine 反向 弓步"
+  ],
+  "sourceHash": {
+    "name": "090c230ccc50c90871d9cafdd938645a9b04fcbf6da033c9c03b79096c4b59d0",
+    "instructions": "aad6a1ed5101b35ea2d9c0ac4cdcb1b8678e3c761b511464986062edf79373a8"
+  }
+}

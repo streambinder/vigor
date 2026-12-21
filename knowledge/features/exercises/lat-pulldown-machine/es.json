@@ -1,0 +1,16 @@
+{
+  "name": "Máquina de jalón al pecho",
+  "instructions": [
+    "Siéntate en la máquina de jalón al pecho con los muslos asegurados e inclínate ligeramente hacia atrás.",
+    "Tira de la barra hacia el pecho superior.",
+    "Aprieta los dorsales en la posición inferior.",
+    "Extiende los brazos con control."
+  ],
+  "aliases": [
+    "dorsal jalón máquina"
+  ],
+  "sourceHash": {
+    "name": "8d3dc959b5b421f13861018d318fb3936adfbed190d148e6d8425cba096c2e6e",
+    "instructions": "5bfaeedf2c18ee39b4476ef6a702ac7b29610730f472b30ca5e514bf7f47f692"
+  }
+}

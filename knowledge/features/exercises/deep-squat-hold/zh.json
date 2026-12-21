@@ -1,0 +1,16 @@
+{
+  "name": "深蹲保持",
+  "instructions": [
+    "尽可能深地蹲下，保持挺胸和核心收紧。",
+    "在底部保持，肘部位于膝盖内侧。",
+    "轻轻将膝盖向外推至脚趾上方。",
+    "保持较长时间。"
+  ],
+  "aliases": [
+    "深 深蹲 保持"
+  ],
+  "sourceHash": {
+    "name": "ed62f4b45cf891d6cacfc239ed003e138c7617a9c83de5b9bc4d842c65ce66f3",
+    "instructions": "25d5ab0f7144c08a010af156006068a033e5600cda1fe0742d60c6631911f07b"
+  }
+}

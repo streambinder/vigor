@@ -1,0 +1,34 @@
+{
+  "id": "lever-t-bar-reverse-grip-row",
+  "name": "Lever T-Bar Reverse Grip Row",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Adjust the seat height and position yourself on the machine with your chest tall against the pad and your feet flat on the floor.",
+    "Grasp the handles with an overhand grip, slightly wider than shoulder-width apart.",
+    "Keep your back straight and engage your core.",
+    "Pull the handles towards your chest, squeezing your shoulder blades together.",
+    "Pause for a moment at the top of the movement, then slowly release and extend your arms back to the starting position."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

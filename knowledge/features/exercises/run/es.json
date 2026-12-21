@@ -1,0 +1,17 @@
+{
+  "name": "Correr",
+  "instructions": [
+    "Empieza de pie erguido con los pies a la anchura de las caderas",
+    "Activa el core y mantén la parte superior del cuerpo relajada",
+    "Empieza a trotar en el sitio, levantando las rodillas hacia el pecho y aterrizando suavemente sobre las puntas de los pies",
+    "Mantén un ritmo constante y sigue trotando durante la duración o distancia deseadas",
+    "Recuerda respirar profundamente y mantener una buena postura durante todo el ejercicio"
+  ],
+  "aliases": [
+    "carrera"
+  ],
+  "sourceHash": {
+    "name": "00d60e31a4e6b8344d4201f25a6a7dee770713107f6d097abb01559d32b17f26",
+    "instructions": "d98401194c669d856dbf4d45ea6f78b82cef82de595da757b04cdf8b31b7d7ec"
+  }
+}

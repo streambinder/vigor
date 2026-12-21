@@ -1,0 +1,18 @@
+{
+  "name": "Unterstützter Sit-up",
+  "instructions": [
+    "Setze dich auf die Kante einer Bank oder lass jemanden deine Füße unten halten",
+    "Liege flach auf deinem Rücken mit gebeugten Knien und flachen Füßen auf dem Boden",
+    "Lege deine Hände hinter deinen Kopf, wobei deine Ellenbogen nach außen zeigen",
+    "Spanne deine Abs an und hebe deinen Oberkörper langsam vom Boden ab, indem du dich nach vorne einrollst, bis dein Oberkörper in einem 45-Grad-Winkel ist",
+    "Mache oben eine Pause für einen Moment und senke deinen Oberkörper dann langsam zurück in die Startposition ab",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "unterstützt Sitzen hoch"
+  ],
+  "sourceHash": {
+    "name": "68451f0f7774a278052c44ce87b5465e96f5af10c427453500fe7d737bdee466",
+    "instructions": "8d3acdd6db74d3ec9f84877912211b2e0ff9feba7c58b7b732bf42be0b4f7417"
+  }
+}

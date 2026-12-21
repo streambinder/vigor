@@ -1,0 +1,16 @@
+{
+  "name": "Arm Slingers suspendu jambes tendues",
+  "instructions": [
+    "Suspendez-vous à une barre de traction avec vos bras complètement tendus et vos jambes tendues vers le bas",
+    "Engagez votre sangle abdominale et levez vos jambes devant vous jusqu'à ce qu'elles soient parallèles au sol",
+    "Tenez un instant en haut, puis descendez lentement vos jambes pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "bras suspendu tendu jambes"
+  ],
+  "sourceHash": {
+    "name": "41d0782b348f0dd5496a9d3101643e8c22ce5627f9f123c10bde3eb95d69a83e",
+    "instructions": "b57548d40a2785abb76960bb22485cb43c8357c8aa825dad86b7e69fea430da8"
+  }
+}

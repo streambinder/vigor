@@ -1,0 +1,17 @@
+{
+  "name": "Elevación inclinada con mancuernas",
+  "instructions": [
+    "Siéntate en un banco inclinado con una mancuerna en cada mano, apoyadas en los muslos",
+    "Recuéstate en el banco y eleva las mancuernas a la altura de los hombros, palmas hacia adelante",
+    "Manteniendo la espalda contra el banco, exhala y eleva las mancuernas por encima de la cabeza, extendiendo los brazos por completo",
+    "Haz una pausa un momento arriba, luego inhala y baja lentamente las mancuernas de vuelta a la altura de los hombros",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna inclinado elevación"
+  ],
+  "sourceHash": {
+    "name": "a640407001f39278240a8f004b526ad7056ac3e568959f6253b01a731a1f3540",
+    "instructions": "a8255a01a4f91166145b282f6cdce6a453c8bde45ecc100b425fbec4755fbe62"
+  }
+}

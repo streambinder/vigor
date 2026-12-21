@@ -1,0 +1,17 @@
+{
+  "name": "Fliegende aus der Mitte am Kabelzug",
+  "instructions": [
+    "Befestige Kabel auf beiden Seiten eines Kabelzugs auf Brusthöhe.",
+    "Stelle dich in die Mitte der Maschine mit einem Fuß leicht vor dem anderen.",
+    "Greife die Griffe mit Obergriff und strecke deine Arme seitlich aus, halte dabei deine Ellenbogen leicht gebeugt und eine leichte Vorwärtsneigung.",
+    "Spanne deine Brustmuskeln an und bringe deine Arme in einer schwungvollen Bewegung nach vorne.",
+    "Mache in der Mitte eine Pause und spanne deine Brust an, bringe deine Arme dann langsam zur Startposition zurück und kontrolliere dabei die Dehnung auf dem Weg zurück."
+  ],
+  "aliases": [
+    "Kabelzug mittlerer Fliegende"
+  ],
+  "sourceHash": {
+    "name": "5b82b928e0352ed0fe1611a7af279cac6dea5b260d4614745a913c8d126e5a17",
+    "instructions": "a339b16be0e5c3ce0552a4a148676f2069ef1bcee502b6d042ed5f1b53b01f4d"
+  }
+}

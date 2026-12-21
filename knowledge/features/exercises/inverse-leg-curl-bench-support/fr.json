@@ -1,0 +1,16 @@
+{
+  "name": "Leg curl inversé (appui sur banc)",
+  "instructions": [
+    "Allongez-vous sur le ventre sur un banc avec les hanches au bord et les jambes tendues droit derrière vous.",
+    "Tenez le banc pour vous soutenir.",
+    "En gardant le haut du corps immobile, fléchissez les genoux et ramenez les jambes vers les fessiers.",
+    "Faites une pause un instant en haut et contractez fort, puis tendez lentement les jambes pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "inverse jambe curl banc appui"
+  ],
+  "sourceHash": {
+    "name": "d9681a26fdbab35fea6e7982c50466e9e943a9a31e3c745b82071e130963f4dd",
+    "instructions": "43cff77e6f00e2dd4fc4ffcc0d948bed9ac17ceb0682d8462d8d0a3e21be7c8d"
+  }
+}

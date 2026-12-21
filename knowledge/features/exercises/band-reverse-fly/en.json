@@ -1,0 +1,34 @@
+{
+  "id": "band-reverse-fly",
+  "name": "Band Reverse Fly",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Attach the band to a stationary object at chest height.",
+    "Stand with your feet shoulder-width apart and hold the band with both hands in front of you.",
+    "Keep your arms straight and lift them out to the sides until they are parallel to the ground.",
+    "Squeeze your shoulder blades together at the top of the movement.",
+    "Slowly lower your arms back to the starting position, controlling the stretch on the way down."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

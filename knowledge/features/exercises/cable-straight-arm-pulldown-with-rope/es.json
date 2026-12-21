@@ -1,0 +1,17 @@
+{
+  "name": "Jalón con brazos rectos en polea (con cuerda)",
+  "instructions": [
+    "Coloca una cuerda en la máquina de polea en el ajuste más alto.",
+    "Ponte de pie frente a la máquina con los pies a la anchura de los hombros.",
+    "Agarra la cuerda con ambas manos, palmas hacia abajo, y extiende los brazos completamente al frente con los codos ligeramente flexionados.",
+    "Activa los dorsales y tira lentamente de la cuerda hacia abajo hacia los muslos, manteniendo los brazos rectos.",
+    "Haz una pausa abajo y aprieta los dorsales, luego suelta lentamente la tensión y vuelve a la posición inicial."
+  ],
+  "aliases": [
+    "polea recto brazo jalón cuerda"
+  ],
+  "sourceHash": {
+    "name": "9a1e92689f17b66e3307c8c1872831af97f675401d1d77469c9bf768cbf9b752",
+    "instructions": "54b3f6d01a987eb18ab1a480ce44cd9c148281527f788659c30e6b9bcb0dcc91"
+  }
+}

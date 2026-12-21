@@ -1,0 +1,18 @@
+{
+  "name": "Écarté incliné à un bras avec haltère",
+  "instructions": [
+    "Réglez le banc incliné à un angle de 30-45 degrés et asseyez-vous dessus avec un haltère dans une main, posé sur votre cuisse.",
+    "Allongez-vous en arrière sur le banc, en gardant vos pieds à plat au sol.",
+    "Tenez l'haltère avec le bras tendu droit au-dessus de votre poitrine.",
+    "Redescendez l'haltère sur le côté en large arc, en gardant une légère flexion du coude et en contrôlant l'étirement à la descente.",
+    "Faites une pause quand votre bras est parallèle au sol, puis inversez le mouvement pour ramener l'haltère à la position de départ, en contractant fort vos pectoraux en haut.",
+    "Changez de bras et répétez."
+  ],
+  "aliases": [
+    "haltère incliné un bras écarté"
+  ],
+  "sourceHash": {
+    "name": "b6817ec1472b2ec6cdac45a033a18686035d65f362d76c60d6823eb0211f467e",
+    "instructions": "778a05730061fd1f84a23fbe21d50f4b01f2b6a35aaef31e4a5b97b288efa82a"
+  }
+}

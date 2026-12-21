@@ -1,0 +1,16 @@
+{
+  "name": "Battling Ropes Doppelwelle",
+  "instructions": [
+    "Halte Seilenden in jeder Hand im athletischen Stand",
+    "Welle abwechselnd die Arme schnell auf und ab",
+    "Erzeuge kontinuierliche Wellen in den Seilen",
+    "Halte dies für das vorgegebene Zeitintervall"
+  ],
+  "aliases": [
+    "battling Seile doppelt Welle"
+  ],
+  "sourceHash": {
+    "name": "1f27c61797ff8218d812d53176e99895cf5bf030cb3400e4c447afed770691ba",
+    "instructions": "c081b8aeb3002ae20da034925adcbbb0d29ca632054035baf1ed8e90db062642"
+  }
+}

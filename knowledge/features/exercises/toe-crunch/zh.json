@@ -1,0 +1,16 @@
+{
+  "name": "脚趾卷腹",
+  "instructions": [
+    "仰卧，双腿向天花板伸直",
+    "双手向上伸向脚趾",
+    "将上半身卷离地板，尝试触摸脚趾",
+    "受控地放回"
+  ],
+  "aliases": [
+    "脚尖 卷腹"
+  ],
+  "sourceHash": {
+    "name": "af226ac0e471c02199350c9ca392554ccf8e58624504bdfbcb34893fc449bf0d",
+    "instructions": "6a6e6a6dac4c5386c86e71ffbda416a45faed8d02bef49f09c9842789279946b"
+  }
+}

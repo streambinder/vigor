@@ -1,0 +1,18 @@
+{
+  "name": "Giro ruso con movimiento asistido",
+  "instructions": [
+    "Siéntate en el suelo con las rodillas flexionadas y los pies planos en el suelo",
+    "Sostén el balón medicinal con ambas manos al frente del pecho",
+    "Inclínate ligeramente hacia atrás, activando los abdominales y manteniendo la espalda recta",
+    "Gira lentamente el torso hacia la derecha, llevando el balón medicinal hacia el lado derecho del cuerpo",
+    "Haz una pausa un momento, luego gira el torso hacia la izquierda, llevando el balón medicinal hacia el lado izquierdo del cuerpo",
+    "Sigue alternando lados durante el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "asistido movimiento russian giro"
+  ],
+  "sourceHash": {
+    "name": "0a6f8fd6b6973beaa47e9d1241a82e9542400aa7ab6a88c9dcea460a54512919",
+    "instructions": "42cf9bcd007f3ea3141324f90cc78bf496814f65f47b8f4e3d46502a779e157f"
+  }
+}

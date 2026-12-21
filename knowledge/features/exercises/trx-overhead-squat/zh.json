@@ -1,0 +1,16 @@
+{
+  "name": "TRX 过头深蹲",
+  "instructions": [
+    "握住TRX把手，将手臂过头推举。",
+    "深蹲时保持手臂过头与耳朵成一线，将膝盖向外推过脚趾。",
+    "全程深蹲保持挺胸，核心收紧。",
+    "通过整个脚掌发力回到站立，保持手臂过头伸直。"
+  ],
+  "aliases": [
+    "trx 过头 深蹲"
+  ],
+  "sourceHash": {
+    "name": "6103574a578cdf2f6d3d1ec03bcc5373a7a6b658e8294b9b4bf5ffc4d85a13cf",
+    "instructions": "0b1a522bd798a493a3f3327dfcdb2c901a2c517d14049691f63c70f21a4924a7"
+  }
+}

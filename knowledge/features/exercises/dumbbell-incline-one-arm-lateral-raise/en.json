@@ -1,0 +1,34 @@
+{
+  "id": "dumbbell-incline-one-arm-lateral-raise",
+  "name": "Dumbbell Incline One Arm Lateral Raise",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on an incline bench with a dumbbell in one hand, resting it on your thigh.",
+    "Lean forward and position your upper arm against the inside of your thigh.",
+    "Raise the dumbbell to the side, leading with your elbow rather than your hand, keeping your arm slightly bent and your palm facing down.",
+    "Continue lifting until your arm is parallel to the floor.",
+    "Pause for a moment at the top, then control the descent as you slowly lower the dumbbell back to the starting position.",
+    "Switch to the other arm and repeat."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Kurzhantel Schulterheben auf der Negativbank",
+  "instructions": [
+    "Stelle eine Negativbank in einem 45-Grad-Winkel auf.",
+    "Liege mit dem Gesicht nach unten auf der Bank mit deiner Brust und deinem Bauch dagegen ruhend.",
+    "Halte eine Kurzhantel in jeder Hand mit deinen Armen vollständig Richtung Boden gestreckt.",
+    "Halte deine Arme gerade, hebe deine Schultern gerade nach oben Richtung deiner Ohren so hoch wie möglich, ohne sie zu rollen.",
+    "Halte die Anspannung oben einen Moment, dann kontrolliere den Abstieg, während du die Kurzhanteln langsam zurück zur Startposition senkst."
+  ],
+  "aliases": [
+    "Kurzhantel negativ Schulterheben"
+  ],
+  "sourceHash": {
+    "name": "dc7902b8aa8782c25fa44be518aceaedc0fcbdededbe84a3bfd74c559b14ab2b",
+    "instructions": "3a265b1d392c1bdef6f089173b9691e5e7360a339bf569544b425f6d91249941"
+  }
+}

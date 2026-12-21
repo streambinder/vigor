@@ -1,0 +1,30 @@
+{
+  "id": "sled-calf-press-on-leg-press",
+  "name": "Sled Calf Press On Leg Press",
+  "equipment": [
+    "sled machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Adjust the seat so your knees are slightly bent when your feet are on the sled, keeping your lower back against the pad.",
+    "Place your feet shoulder-width apart on the sled, with your toes pointing forward.",
+    "Release the safety handles and push the sled away by extending your knees and ankles, without locking your knees completely at the top.",
+    "Pause for a moment at the top, then slowly lower the sled back down by bending your knees and ankles."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

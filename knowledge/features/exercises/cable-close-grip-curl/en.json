@@ -1,0 +1,33 @@
+{
+  "id": "cable-close-grip-curl",
+  "name": "Cable Close Grip Curl",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Attach a straight bar to a low pulley cable machine.",
+    "Stand facing the machine with your feet shoulder-width apart and knees slightly bent.",
+    "Grasp the bar with an underhand grip, hands shoulder-width apart.",
+    "Keep your elbows pinned to your sides and your upper arms stationary throughout.",
+    "Exhale and curl the bar toward your shoulders without swinging, contracting your biceps.",
+    "Pause at the top, squeezing your biceps.",
+    "Inhale and slowly lower the bar to the starting position, fully extending your arms."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "flutter-kicks",
+  "name": "Flutter Kicks",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Lie flat on your back with your legs extended and your hands by your sides",
+    "Engage your core and lift your legs off the ground about 6 inches",
+    "Keeping your legs straight, alternate lifting one leg slightly higher than the other",
+    "Continue this fluttering motion for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

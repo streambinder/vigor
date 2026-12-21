@@ -1,0 +1,16 @@
+{
+  "name": "Dip schräges Knieheben",
+  "instructions": [
+    "Stütze deinen Körper mit ausgestreckten Armen auf Dip-Barren",
+    "Hebe gebeugte Knie zu einer Seite deiner Brust",
+    "Senke kontrolliert ab",
+    "Wechsle bei jeder Rep die Seite"
+  ],
+  "aliases": [
+    "Dip schräg Bauch Knie Heben"
+  ],
+  "sourceHash": {
+    "name": "5564bb63dfc574707860eb72b0bbeb2f22958f7e214d2e8b5f175df14bd25bda",
+    "instructions": "124940b49551c1bfcd464503595f4b3cdc4e2c37ea6b730aee0da72a67950049"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Press alterno con pesa rusa en el suelo",
+  "instructions": [
+    "Empieza tumbado boca arriba en el suelo con las rodillas flexionadas y los pies planos en el suelo",
+    "Sostén una pesa rusa en cada mano, con las palmas hacia los pies y los brazos extendidos rectos hacia el techo",
+    "Baja una pesa rusa hacia el hombro mientras mantienes la otra pesa rusa extendida recta hacia arriba",
+    "Empuja la pesa rusa bajada de vuelta a la posición inicial mientras bajas simultáneamente la otra pesa rusa hacia el hombro",
+    "Sigue alternando el movimiento de press con cada pesa rusa el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "kettlebell alternado press suelo"
+  ],
+  "sourceHash": {
+    "name": "eb4566fa547defc9ad3bc1973241b0a9fc1a88e3080829a93eb0aa506a2ba1da",
+    "instructions": "9128041cfa989fac1cf7e107459fbb56d6c5056170c2310e9849680d18b8e950"
+  }
+}

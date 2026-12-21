@@ -1,0 +1,16 @@
+{
+  "name": "파이크 유지",
+  "instructions": [
+    "푸시업 자세에서 시작하세요",
+    "손 쪽으로 발을 걸어가며 고관절을 들어 올려 역 V자를 만드세요",
+    "팔과 다리를 곧게 유지하세요",
+    "정해진 시간 동안 자세를 유지하세요"
+  ],
+  "aliases": [
+    "파이크 홀드"
+  ],
+  "sourceHash": {
+    "name": "6f13ea8d670b21ca3fbd929ae2f909bf2362d9c52e3714e3a37b82f5b4a1b657",
+    "instructions": "362aeacc793ceb74638486342b3afe99a267bc582f4eb08aa1ab92b23f3bf521"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Spider Curl Inversé Haltères",
+  "instructions": [
+    "Debout buste droit avec un haltère dans chaque main, paumes face au corps et bras complètement tendus.",
+    "En gardant les bras immobiles et les coudes collés le long du corps, expirer et faire le curl sans balancer les charges en contractant les biceps.",
+    "Continuer à lever les haltères jusqu'à ce que les biceps soient complètement contractés et les haltères à hauteur des épaules.",
+    "Tenir la position contractée pour une brève pause en contractant fort les biceps.",
+    "Inspirer et redescendre lentement les haltères à la position de départ."
+  ],
+  "aliases": [
+    "haltère inversé spider curl"
+  ],
+  "sourceHash": {
+    "name": "c25500b646adf87878dad4c5a784faff540c15895bf7156171ed5297c396cc21",
+    "instructions": "14b445c6ad91400512f78341f7eadd34a308e3775305e86d82cb4b2593e27cbd"
+  }
+}

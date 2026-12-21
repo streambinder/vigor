@@ -1,0 +1,31 @@
+{
+  "id": "cable-hip-adduction",
+  "name": "Cable Hip Adduction",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Attach the ankle cuff to your ankle and stand facing the cable machine, far enough away for tension on the cable.",
+    "Place your hands on the machine for support.",
+    "Keeping your leg straight, slowly move your leg across your body towards the midline, squeezing your inner thighs together.",
+    "Pause and hold the squeeze at the peak, then control the return as you slowly move back to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

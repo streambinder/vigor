@@ -1,0 +1,16 @@
+{
+  "name": "Reverse fly supino en polea",
+  "instructions": [
+    "Conecta un agarre en D a una máquina de polea con carrucola baja y túmbate boca abajo sobre un banco plano.",
+    "Agarra el agarre en D con cada mano, palmas hacia abajo, y extiende los brazos rectos al frente con una ligera flexión en los codos.",
+    "Manteniendo esa ligera flexión, levanta los brazos hacia los lados hasta que estén paralelos al suelo.",
+    "Pausa un momento en la parte superior, luego baja lentamente los brazos, controlando el estiramiento en la bajada."
+  ],
+  "aliases": [
+    "polea supino inverso aperturas"
+  ],
+  "sourceHash": {
+    "name": "9db5ebc1d91463518b397edac78d9e8432cc597c34609de17b221d1cf75ca2f2",
+    "instructions": "829ccc4c7bf717d0abdee88775e7eb125b416c5cd60a0ee329bdc085a4622b4d"
+  }
+}

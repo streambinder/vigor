@@ -1,0 +1,16 @@
+{
+  "name": "Alzate a Y ai cavi",
+  "instructions": [
+    "Imposta il cavo in basso e mettiti di fronte alla macchina",
+    "Solleva le braccia verso l'alto a forma di Y sopra la testa",
+    "Contrai le scapole in alto",
+    "Abbassa con controllo"
+  ],
+  "aliases": [
+    "cavo y alzata"
+  ],
+  "sourceHash": {
+    "name": "89532e89f99687d23dd4eb4c2feb6150b6672600f159e6e01cd0673cd18906ad",
+    "instructions": "ad97e9f5a36e4bbb493e15830e1504557b670279476e3ed1bd0dd0dcb577d870"
+  }
+}

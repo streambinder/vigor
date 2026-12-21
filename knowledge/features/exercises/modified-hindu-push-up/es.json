@@ -1,0 +1,16 @@
+{
+  "name": "Flexión hindú modificada",
+  "instructions": [
+    "Empieza en posición de flexión con las manos un poco más separadas que a la anchura de los hombros y los pies a la anchura de las caderas.",
+    "Baja el cuerpo hacia el suelo, flexionando los codos a 45 grados y manteniendo el core activado.",
+    "Al bajar, desplaza el peso hacia atrás y eleva las caderas hacia el techo, creando una forma de V invertida con el cuerpo.",
+    "Sigue bajando hasta que el pecho quede justo por encima del suelo, luego invierte el movimiento, empujando las caderas hacia abajo y extendiendo los brazos para volver a la posición inicial."
+  ],
+  "aliases": [
+    "modificado hindu empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "661c7b1996710780c12f71d75aeef71ba1db968a9f5c2b8d69f6913316a9f2c7",
+    "instructions": "39ec150d2ae34891c1c1b4b10b1b99f8f4cd26a3bccfaa0f283dc4f8d277c791"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "barbell-reverse-grip-skullcrusher",
+  "name": "Barbell Reverse Grip Skullcrusher",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie flat on a bench with your feet flat on the ground and your head at the end of the bench.",
+    "Hold the barbell with a reverse grip, palms facing towards your face, and your hands shoulder-width apart.",
+    "Extend your arms straight up over your chest, keeping your upper arms vertical, elbows in, and wrists straight.",
+    "Slowly lower the barbell towards your forehead by bending your elbows, keeping your upper arms vertical and stationary.",
+    "Pause for a moment at the bottom, then extend with your triceps to return your arms to the starting position."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

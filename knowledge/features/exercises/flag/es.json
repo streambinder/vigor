@@ -1,0 +1,18 @@
+{
+  "name": "Bandera",
+  "instructions": [
+    "Empieza agarrando un poste vertical con ambas manos, palmas enfrentadas, y brazos totalmente extendidos",
+    "Activa el core y levanta las piernas del suelo, manteniéndolas rectas",
+    "Usando el core y la fuerza del tren superior, levanta las piernas hasta que estén paralelas al suelo",
+    "Mantén esta posición todo el tiempo que puedas, manteniendo una línea corporal recta",
+    "Lentamente baja las piernas de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "bandera"
+  ],
+  "sourceHash": {
+    "name": "552127973f8424e17198e6078a0a52f1ad6804b2c2dc308a81b220e46a34f089",
+    "instructions": "140425d06417a74f2087bc4979f5680a4687fd2c0db01777d5de1ad85a8c8714"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "wall-angels",
+  "name": "Wall Angels",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Mobility"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Stand with back against wall",
+    "Press arms against wall in goalpost position",
+    "Slide arms up and down wall",
+    "Keep back, elbows, and wrists touching wall"
+  ],
+  "difficulty": 25,
+  "is_mobility": true,
+  "mode": "either"
+}

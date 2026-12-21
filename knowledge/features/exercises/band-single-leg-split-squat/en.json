@@ -1,0 +1,36 @@
+{
+  "id": "band-single-leg-split-squat",
+  "name": "Band Single Leg Split Squat",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Stand with your feet hip-width apart and place a resistance band around your ankles, keeping your chest up and core braced.",
+    "Take a big step forward with your right foot and a smaller step back with your left foot.",
+    "Bend your knees and lower your body until your right thigh is parallel to the ground, keeping your left knee slightly above the ground and your knees pushed out over your toes.",
+    "Push through your right heel to return to the starting position.",
+    "Repeat on the other side."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "dumbbell-kroc-row",
+  "name": "Dumbbell Kroc Row",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Perform a heavy single-arm dumbbell row with loose form, squeezing your shoulder blades together as you pull.",
+    "Use momentum to complete high repetitions.",
+    "Focus on weight and volume over strict form.",
+    "Use the exercise to strengthen your grip."
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps"
+}

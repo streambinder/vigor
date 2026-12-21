@@ -1,0 +1,17 @@
+{
+  "name": "Medizinball Brustwurf in Rückenlage",
+  "instructions": [
+    "Lege dich flach auf den Rücken auf eine Bank, mit gebeugten Knien und Füßen flach auf dem Boden, und ziehe deine Schulterblätter zusammen.",
+    "Halte den Medizinball mit beiden Händen und strecke deine Arme gerade nach oben über deine Brust.",
+    "Senke den Medizinball zu deiner Brust ab, halte deine Ellenbogen nah am Körper und kontrolliere die Rückkehr.",
+    "Drücke den Medizinball explosiv nach oben, strecke deine Arme vollständig und wirf den Ball so hoch wie möglich.",
+    "Fange den Medizinball und wiederhole."
+  ],
+  "aliases": [
+    "Medizinball Ball Rückenlage Brust Wurf"
+  ],
+  "sourceHash": {
+    "name": "4bda926bb6cae6cb6754575ef5f2f48dc9a188f47166230a8eccc8e92b02f5b0",
+    "instructions": "ff52f73ddf413271ee4a592af5e6cb5b7227f3bac56e0b97ca0c2c265c93d1fe"
+  }
+}

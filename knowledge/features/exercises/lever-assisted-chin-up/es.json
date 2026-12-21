@@ -1,0 +1,18 @@
+{
+  "name": "Dominada supina asistida en máquina de palanca",
+  "instructions": [
+    "Ajusta la máquina de palanca al nivel de resistencia deseado.",
+    "Ponte de pie en la plataforma para pies y agarra los agarres con agarre prono, ligeramente más ancho que a la anchura de los hombros.",
+    "Comienza desde un cuelgue con los brazos totalmente extendidos, manteniendo el cuerpo recto.",
+    "Activa los músculos de la espalda y tira del cuerpo hacia arriba hacia los agarres, guiando con el pecho.",
+    "Continúa tirando hasta que la barbilla quede por encima de los agarres.",
+    "Haz una pausa de un momento en la posición superior, luego controla el descenso mientras bajas lentamente el cuerpo de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "máquina asistido barbilla arriba"
+  ],
+  "sourceHash": {
+    "name": "7c698d45f533982c4cbde6e2a0a7ba4ae9ccb82c4902cfdc4ede77cb36a45414",
+    "instructions": "26dcb62e7a4a9da65639abc21d268157bbd5fe63d9b158cd0ce5e291094e6037"
+  }
+}

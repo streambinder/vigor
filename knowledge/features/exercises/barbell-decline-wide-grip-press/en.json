@@ -1,0 +1,34 @@
+{
+  "id": "barbell-decline-wide-grip-press",
+  "name": "Barbell Decline Wide-Grip Press",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Lie on a decline bench with your feet secured and your head lower than your hips",
+    "Grasp the barbell with a wide grip, slightly wider than shoulder-width apart",
+    "Lower the barbell to your chest, keeping your elbows out to the sides",
+    "Push the barbell back up to the starting position, fully extending your arms",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps"
+}

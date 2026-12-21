@@ -1,0 +1,18 @@
+{
+  "name": "Traction gorilla",
+  "instructions": [
+    "Se tenir debout avec les pieds écartés à largeur d'épaules et les genoux légèrement fléchis",
+    "Saisir une barre de traction en prise en pronation, légèrement plus large que la largeur d'épaules",
+    "Se suspendre à la barre avec les bras complètement tendus et les paumes tournées à l'opposé de soi",
+    "Engager la sangle abdominale et tirer le corps vers la barre, en amenant le menton au-dessus de la barre",
+    "Faire une pause un instant en haut, puis descendre lentement le corps pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "gorilla menton"
+  ],
+  "sourceHash": {
+    "name": "b604eaeb33435955a18d0357cc060660e03457c7bb6ee4891752807eb1974e49",
+    "instructions": "4a7c96dd7fbffc1470c31592e88a900ff13569b952713b1ca7f2a11b5f5cf7b1"
+  }
+}

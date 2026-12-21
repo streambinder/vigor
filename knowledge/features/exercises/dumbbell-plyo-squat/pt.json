@@ -1,0 +1,17 @@
+{
+  "name": "Agachamento pliométrico com haltere",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, segurando um haltere em cada mão ao lado do corpo, com o peito alto e o abdômen travado.",
+    "Abaixe o corpo em um agachamento dobrando os joelhos e empurrando os quadris para trás, empurrando os joelhos para fora sobre os dedos dos pés.",
+    "Ao atingir a parte inferior do agachamento, empurre por todo o pé e suba explosivamente, saltando do chão.",
+    "Enquanto estiver no ar, troque rapidamente a posição dos pés, aterrissando com o pé oposto na frente.",
+    "Imediatamente abaixe o corpo de volta em um agachamento e repita o salto, trocando os pés novamente e alternando a cada salto."
+  ],
+  "aliases": [
+    "halter plyo agachamento"
+  ],
+  "sourceHash": {
+    "name": "9a7f01035221b93d51249556b306632230dcf159a01992ada2189b98d71ce3d6",
+    "instructions": "ca07725d504079395ef3d113a2da516f28427e84d909ed3fdfa0a44687f70170"
+  }
+}

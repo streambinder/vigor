@@ -1,0 +1,17 @@
+{
+  "name": "Abduzione dell'anca da seduto a leva",
+  "instructions": [
+    "Regola l'altezza del sedile in modo che le ginocchia siano a un angolo di 90 gradi.",
+    "Siediti con la schiena contro lo schienale, i piedi sui poggiapiedi e le mani sulle maniglie laterali per la stabilità.",
+    "Attiva gli abduttori e spingi lentamente le ginocchia verso l'esterno contro i cuscinetti, allontanando le gambe dalla linea mediana del corpo.",
+    "Fai una pausa nel punto più largo e contrai i glutei.",
+    "Riunisci lentamente le gambe alla posizione di partenza, controllando il ritorno in modo che non scatti indietro."
+  ],
+  "aliases": [
+    "macchina seduto anca abduzione"
+  ],
+  "sourceHash": {
+    "name": "5e039d9df54cac2321323c6051503fdd2c811059c1c4180a60d8a15c3651d2c4",
+    "instructions": "ed7b13365d79d14ed42ced9bb47e23987f4fcf1027b8532d8dbc516398c0f9cf"
+  }
+}

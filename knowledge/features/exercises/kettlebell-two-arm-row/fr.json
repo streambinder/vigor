@@ -1,0 +1,16 @@
+{
+  "name": "Rowing à deux bras avec kettlebell",
+  "instructions": [
+    "Tenez-vous debout avec les pieds écartés à largeur d'épaules, genoux légèrement fléchis, en tenant un kettlebell dans chaque main, paumes tournées vers le corps.",
+    "Penchez-vous en avant aux hanches avec le dos droit, poitrine sortie et sangle abdominale engagée.",
+    "Tirez les kettlebells vers les pectoraux, en contractant fort les omoplates l'une contre l'autre.",
+    "Faites une pause un instant en haut, puis redescendez lentement les kettlebells à la position de départ."
+  ],
+  "aliases": [
+    "kettlebell deux bras tirage"
+  ],
+  "sourceHash": {
+    "name": "f563ac20fee0d26f7d9de1bfeff3de86b05e3181274359d4e2eb835824f180f2",
+    "instructions": "2a9cdc9ab517ebc89f49765e62b198dac262ebfc13a70ea66656bb86056d21ee"
+  }
+}

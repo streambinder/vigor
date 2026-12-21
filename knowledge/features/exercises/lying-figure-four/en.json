@@ -1,0 +1,28 @@
+{
+  "id": "lying-figure-four",
+  "name": "Lying Figure Four",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie on back with one ankle crossed over opposite knee",
+    "Pull bottom leg toward chest",
+    "Feel stretch in glute of crossed leg",
+    "Hold and switch sides"
+  ],
+  "difficulty": 25,
+  "is_mobility": true,
+  "mode": "either"
+}

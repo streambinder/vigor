@@ -1,0 +1,17 @@
+{
+  "name": "Pompe inclinée avec saut en profondeur",
+  "instructions": [
+    "Trouvez une surface surélevée, comme un banc ou un step, et placez les mains écartées à largeur d'épaules sur le bord.",
+    "Reculez les pieds, en gardant le corps en ligne droite de la tête aux talons.",
+    "Descendez les pectoraux vers le bord de la surface, en fléchissant les coudes à 45 degrés et en gardant le corps aligné.",
+    "Poussez dans les paumes pour tendre les bras et revenir à la position de départ.",
+    "Sautez du bord de la surface, en atterrissant en douceur avec les genoux légèrement fléchis."
+  ],
+  "aliases": [
+    "incliné poussée haut profond saut"
+  ],
+  "sourceHash": {
+    "name": "d09d952b2d6ca478bd21a200d32713efffc39e17f63d5aaeb5eecbe3c1e37e52",
+    "instructions": "5d55d4ab422ecb5be55965deb1adceff984214fe2bfd8788506125dc1ea498a4"
+  }
+}

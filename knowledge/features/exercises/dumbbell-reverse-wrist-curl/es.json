@@ -1,0 +1,17 @@
+{
+  "name": "Curl de muñeca inverso con mancuernas",
+  "instructions": [
+    "Siéntate en un banco o silla con los pies planos en el suelo.",
+    "Sostén una mancuerna en cada mano con agarre prono, palmas hacia abajo.",
+    "Apoya los antebrazos en los muslos, permitiendo que las muñecas cuelguen por el borde.",
+    "Haz curl lentamente con las muñecas hacia arriba sin balancear los pesos, llevando las mancuernas hacia tu cuerpo.",
+    "Pausa y aprieta en la parte superior, luego baja lentamente las mancuernas de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna inverso muñeca curl"
+  ],
+  "sourceHash": {
+    "name": "7cdd16897a91490dc322304a4aa69722d5c98966c043d89fb8b38a4fc9fe6c74",
+    "instructions": "6bf2c9f826e8e6010c64769d62db0de64cdcc280b38ff4f5a98f7ac6bc8a1bcd"
+  }
+}

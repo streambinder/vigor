@@ -1,0 +1,16 @@
+{
+  "name": "Elevação de pernas alternando sentado com barra",
+  "instructions": [
+    "Sente-se em um banco com as costas retas e segure uma barra sobre as coxas",
+    "Mantendo as pernas retas, levante uma perna o mais alto possível mantendo a outra perna no chão",
+    "Abaixe a perna levantada de volta e repita com a outra perna",
+    "Continue alternando as pernas pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "barra sentado alternado perna elevação"
+  ],
+  "sourceHash": {
+    "name": "883f0656abbadef3ca2500742334d06af0abb4758398b71400511a0fd0a80565",
+    "instructions": "81e1f8a9f5603163aa715b0ae48f6ba58949418f43c87e90ad1b17538d4ba8b3"
+  }
+}

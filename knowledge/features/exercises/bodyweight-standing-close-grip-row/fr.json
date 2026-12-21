@@ -1,0 +1,17 @@
+{
+  "name": "Rowing debout prise serrée au poids du corps",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules et les genoux légèrement fléchis.",
+    "Penchez-vous en avant à la taille, en gardant le dos droit, la poitrine haute et la sangle abdominale engagée.",
+    "Tendez les bras droits devant vous, en saisissant la barre ou les poignées en prise serrée.",
+    "Tirez la barre ou les poignées vers votre corps, en contractant fort les omoplates l'une vers l'autre.",
+    "Faites une pause un instant en haut, puis contrôlez le retour en relâchant lentement jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "poids du corps debout serré prise tirage"
+  ],
+  "sourceHash": {
+    "name": "2f7d76558dbe2cafb805a095fe4d0dcfab985cfa8ca648561e79f8845181ad1a",
+    "instructions": "4e40396066dd82fe80036986a722982ca29679768cc17a248ce3b7a8767d96d7"
+  }
+}

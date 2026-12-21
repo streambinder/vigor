@@ -1,0 +1,17 @@
+{
+  "name": "Rowing deltoïdes postérieurs debout à la poulie (avec corde)",
+  "instructions": [
+    "Tenez-vous debout face à une poulie, pieds écartés à largeur d'épaules.",
+    "Tenez l'accessoire du câble à deux mains, paumes face à face, et reculez pour créer une tension dans le câble.",
+    "Gardez la poitrine sortie, le dos droit et la sangle abdominale engagée.",
+    "Tirez le câble vers le corps, en contractant fort les omoplates l'une contre l'autre.",
+    "Faites une pause un instant au sommet, puis contrôlez le retour en relâchant lentement le câble jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "poulie debout arrière deltoïde tirage corde"
+  ],
+  "sourceHash": {
+    "name": "985527eab81868e02239ca17d6d55eb272f60a07cf09d4b8f2f6b320075643b2",
+    "instructions": "1541cd3d77751467b583c16da77cdb94f464443b0b5bd967a3eaf8aaaf571b8c"
+  }
+}

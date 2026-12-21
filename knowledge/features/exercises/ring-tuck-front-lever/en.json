@@ -1,0 +1,35 @@
+{
+  "id": "ring-tuck-front-lever",
+  "name": "Ring Tuck Front Lever",
+  "equipment": [
+    "rings"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "core"
+  ],
+  "movementPattern": [
+    "Core",
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Hang from gymnastics rings with a shoulder-width grip",
+    "Pull your body up slightly and lean back until arms are at your sides",
+    "Tuck your knees tightly to your chest while holding the lever position",
+    "Hold this position with your body parallel to the ground and arms straight",
+    "Lower back down with control and repeat for desired reps"
+  ],
+  "difficulty": 75,
+  "is_mobility": false,
+  "mode": "either"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Vorgebeugtes Rudern mit EZ-Langhantel und umgekehrtem Griff",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und leicht gebeugten Knien.",
+    "Halte die EZ-Langhantel im Untergriff, Handflächen nach oben, und die Hände schulterbreit auseinander.",
+    "Beuge dich aus der Hüfte nach vorne, halte deinen Rücken gerade und die Brust raus, bis dein Oberkörper fast parallel zum Boden ist.",
+    "Ziehe die EZ-Langhantel zu deiner unteren Brust und ziehe deine Schulterblätter zusammen.",
+    "Mache oben eine kurze Pause und senke die EZ-Langhantel dann langsam zurück in die Startposition ab."
+  ],
+  "aliases": [
+    "ez Stange umgekehrt Griff gebeugt Rudern"
+  ],
+  "sourceHash": {
+    "name": "3193fbb16d093b28be7d8b79cf4aaec55a1550a381c5a2f78e2d2f54ec4a2d98",
+    "instructions": "1292e018a5413a3fa6b7c8c02b56edf26b897e413b244c775d5d3bc2b2132097"
+  }
+}

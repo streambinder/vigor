@@ -1,0 +1,16 @@
+{
+  "name": "Tenuta hollow body",
+  "instructions": [
+    "Sdraiati supino premendo la zona lombare sul pavimento",
+    "Solleva le spalle e le gambe dal pavimento",
+    "Distendi le braccia sopra la testa",
+    "Mantieni la posizione tenendo la schiena premuta sul pavimento"
+  ],
+  "aliases": [
+    "cavo corpo tenuta"
+  ],
+  "sourceHash": {
+    "name": "034012d887cc9a176d8dc2c61238836372a4c2cdaadd4d646ad520aad98384a3",
+    "instructions": "cc61458df536c20ef7b683179b5c17151772dffd638c87fab220b3124b66ff89"
+  }
+}

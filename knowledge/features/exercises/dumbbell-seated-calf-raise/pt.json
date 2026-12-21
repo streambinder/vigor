@@ -1,0 +1,17 @@
+{
+  "name": "Panturrilha sentado com haltere",
+  "instructions": [
+    "Sente-se em um banco ou cadeira com os pés planos no chão e um haltere apoiado nas coxas, segurando-o para estabilidade.",
+    "Coloque a parte anterior dos pés em uma superfície elevada, como um step ou bloco, com os calcanhares pendurados na borda.",
+    "Eleve os calcanhares o mais alto possível, levantando o peso do corpo sobre a parte anterior dos pés.",
+    "Faça uma pausa por um momento no topo e contraia as panturrilhas.",
+    "Abaixe lentamente os calcanhares com controle de volta à posição inicial, alcançando um alongamento total na parte inferior."
+  ],
+  "aliases": [
+    "halter sentado panturrilha elevação"
+  ],
+  "sourceHash": {
+    "name": "500e55e0cb5a18702f0c527c751587500e7e9607a89d4cf1798975374a51dfb2",
+    "instructions": "a81934bd94bf9b5235299dbab82db108571e31d96961702f3f5f837b9a657b92"
+  }
+}

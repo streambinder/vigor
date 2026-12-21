@@ -1,0 +1,19 @@
+{
+  "name": "Rematore da seduto alla macchina a leva",
+  "instructions": [
+    "Regola l'altezza del sedile e i poggiapiedi in una posizione comoda.",
+    "Siediti sulla macchina con il petto contro il cuscinetto e i piedi sui poggiapiedi.",
+    "Afferra le maniglie con presa prona, a larghezza spalle.",
+    "Mantieni la schiena dritta, il core contratto e il petto contro il cuscinetto.",
+    "Tira le maniglie verso il corpo, tirando i gomiti dritti indietro e contraendo le scapole avvicinandole.",
+    "Fai una pausa per un momento al picco del movimento.",
+    "Rilascia lentamente le maniglie e torna alla posizione di partenza."
+  ],
+  "aliases": [
+    "macchina seduto rematore"
+  ],
+  "sourceHash": {
+    "name": "7abee8e6551831bea4a0595ea1ceedb86c156213d262a0e3efde978b81798b43",
+    "instructions": "a7bf6304cb9a35cf950b12a8cba1a371cb221e7fb4b1f48392f7dd3a14f1571d"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Curl Scott con barra",
+  "instructions": [
+    "Siéntate en un banco Scott con la parte superior de los brazos apoyada en la almohadilla y el pecho contra el soporte.",
+    "Agarra la barra con agarre supino, un poco más ancho que la anchura de los hombros.",
+    "Manteniendo la parte superior de los brazos inmóvil, exhala y haz curl con la barra hacia los hombros sin balancear el peso.",
+    "Haz una pausa por un momento arriba, apretando los bíceps.",
+    "Inhala y baja lentamente la barra de nuevo hasta la posición inicial."
+  ],
+  "aliases": [
+    "barra preacher curl"
+  ],
+  "sourceHash": {
+    "name": "dea1b12ba949eeb7f41a5ada86f88051b9afa43bb2e51481980efaa86bd7f06e",
+    "instructions": "c15adc0765db466a42796050adb71030e806a4588197fc7d7adfbcac6ea4fb29"
+  }
+}

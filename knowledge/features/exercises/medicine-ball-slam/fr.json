@@ -1,0 +1,16 @@
+{
+  "name": "Slam avec medecine ball",
+  "instructions": [
+    "Tenir le medecine ball au-dessus de la tête",
+    "Claquer le ballon au sol de toutes ses forces",
+    "Faire un squat pour ramasser le ballon",
+    "Revenir debout et répéter"
+  ],
+  "aliases": [
+    "médecine-ball ballon claquement"
+  ],
+  "sourceHash": {
+    "name": "a9373fc073a13a257a9fdfb2b3a74458f6c430436733fdb80de6a7694d70faff",
+    "instructions": "34d1bb60fc9b016243788b1c2dd395d4f6a0947b6c5be068274a3ebadcde48f8"
+  }
+}

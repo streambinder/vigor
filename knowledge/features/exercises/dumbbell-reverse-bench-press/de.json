@@ -1,0 +1,17 @@
+{
+  "name": "Reverse Bankdrücken mit Kurzhanteln",
+  "instructions": [
+    "Liege flach auf einer Bank, Füße flach auf dem Boden, Knie gebeugt und Schulterblätter zurückgezogen.",
+    "Halte eine Kurzhantel in jeder Hand im Obergriff, Handflächen zu deinen Füßen.",
+    "Strecke deine Arme gerade nach oben zur Decke, mit leicht gebeugten Ellenbogen.",
+    "Senke die Kurzhanteln langsam zu deiner Brust ab und lasse deine Ellenbogen seitlich ausstellen.",
+    "Mache unten eine kurze Pause, dann drücke die Kurzhanteln zurück in die Startposition nach oben und drücke dabei über deine Brust."
+  ],
+  "aliases": [
+    "Kurzhantel umgekehrt Bank Drücken"
+  ],
+  "sourceHash": {
+    "name": "610f673e64ae7626045b501febff9aef12916e59f56869df081489c73902d94c",
+    "instructions": "55928e07f3ea96d01cb6c0ec86379c7dd93fec4768e59ea95e2b37284c5f2023"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "open-book-stretch",
+  "name": "Open Book Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "core"
+  ],
+  "movementPattern": [
+    "Rotation",
+    "Mobility"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "chest",
+    "shoulders"
+  ],
+  "instructions": [
+    "Lie on side with knees bent and arms extended",
+    "Rotate top arm and torso opening like a book",
+    "Keep knees together",
+    "Return and repeat"
+  ],
+  "difficulty": 30,
+  "is_mobility": true,
+  "mode": "duration"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Trizepsdrücken am Kabelzug (V-Griff)",
+  "instructions": [
+    "Befestige einen V-Griff am Kabelzug in der höchsten Einstellung.",
+    "Stehe mit Blick zum Kabelzug, die Füße schulterbreit auseinander.",
+    "Greife den V-Griff im Obergriff, Handflächen nach unten, und deine Hände schulterbreit auseinander.",
+    "Halte deine Ellenbogen eng seitlich am Körper und deine Oberarme während der ganzen Übung unbeweglich.",
+    "Spanne deinen Trizeps an und atme aus, während du den V-Griff nach unten drückst, bis deine Arme vollständig gestreckt sind.",
+    "Mache unten in der Bewegung eine Pause für einen Moment und spanne deinen Trizeps in vollständiger Streckung an.",
+    "Atme ein, während du den V-Griff langsam zur Startposition zurückführst, und kontrolliere die Rückkehr."
+  ],
+  "aliases": [
+    "Kabelzug Trizeps Pushdown v Stange"
+  ],
+  "sourceHash": {
+    "name": "e8e96bc0f1bd1f6d2d64e57fdd472aa946be96999230aa2645b66a9fae99501b",
+    "instructions": "afacf166fb0c9b7dade50b8651565500b59669df626615133f91ba2071790cc3"
+  }
+}

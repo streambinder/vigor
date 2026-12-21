@@ -1,0 +1,16 @@
+{
+  "name": "俄罗斯俯卧撑",
+  "instructions": [
+    "以标准俯卧撑姿势开始",
+    "将身体降低至地面",
+    "下落至前臂支撑（类似前臂平板支撑）",
+    "推回双手支撑并回到起始位置"
+  ],
+  "aliases": [
+    "russian 推 上"
+  ],
+  "sourceHash": {
+    "name": "0dc498ff767eaaf586757f7327e9abcc6c55f8b059ae5b349a1003e90a9e9198",
+    "instructions": "68bc88bae5d2fa88be3cf8f4cb505401fd20f3f5ec5fa80a432b55d1ecd5ecbf"
+  }
+}

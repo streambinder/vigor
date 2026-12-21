@@ -1,0 +1,15 @@
+{
+  "name": "Pas de ski",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules",
+    "Pliez légèrement vos genoux et garder le dos droit",
+    "Sautez vers la droite, en atterrissant sur votre pied droit tout en balançant votre jambe gauche derrière votre jambe droite",
+    "Sautez immédiatement vers la gauche, en atterrissant sur votre pied gauche tout en balançant votre jambe droite derrière votre jambe gauche",
+    "Continuez les sauts en alternance d'un côté à l'autre, en imitant un mouvement de ski",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "sourceHash": {
+    "name": "4f6d753f0b2859f85ed8a95e88e3717b26c7f9ce00437761916c33055f8341c8",
+    "instructions": "e0efeaa8523e506bb20d55d4239156489d77cd332c018ab68c1de8215236b66a"
+  }
+}

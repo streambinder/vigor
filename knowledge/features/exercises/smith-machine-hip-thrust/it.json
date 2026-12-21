@@ -1,0 +1,16 @@
+{
+  "name": "Hip thrust al multipower",
+  "instructions": [
+    "Siediti con la schiena contro la panca e la barra sopra le anche, mantenendo il mento rientrato.",
+    "Spingi dai talloni per sollevare le anche.",
+    "Contrai i glutei in alto.",
+    "Abbassa in modo controllato."
+  ],
+  "aliases": [
+    "smith macchina anca spinta"
+  ],
+  "sourceHash": {
+    "name": "c70987c714408e35d4da27a76f018196e53fabd15c6d8ef2bf1ae4e265f3cc7c",
+    "instructions": "761de7dfe1565922b37269ab81e184560d241e1268f6ef980f0644ae2a3db32d"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "band-terminal-knee-extension",
+  "name": "Band Terminal Knee Extension",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Anchor band behind knee while standing",
+    "Start with slight knee bend",
+    "Extend knee fully against resistance",
+    "Bend knee with control"
+  ],
+  "difficulty": 20,
+  "is_mobility": false,
+  "mode": "reps"
+}

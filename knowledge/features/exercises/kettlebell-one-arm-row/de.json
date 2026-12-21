@@ -1,0 +1,17 @@
+{
+  "name": "Kettlebell einarmiges Rudern",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und halte eine Kettlebell in einer Hand im Obergriff.",
+    "Beuge deine Knie leicht und beuge dich aus der Hüfte nach vorne, halte dabei deinen Rücken gerade, deine Brust aufrecht und deinen Core angespannt.",
+    "Ziehe die Kettlebell nach oben zu deiner Brust, halte dabei deinen Ellenbogen eng am Körper und ziehe deine Schulterblätter zusammen.",
+    "Mache oben eine Pause und senke die Kettlebell dann langsam zurück zur Startposition ab.",
+    "Wechsle nach Abschluss deiner Wiederholungen die Seite und wiederhole mit dem anderen Arm."
+  ],
+  "aliases": [
+    "Kettlebell ein Arm Rudern"
+  ],
+  "sourceHash": {
+    "name": "78e4f7d0ce74312c9b0d2bb3df77cd57b30ba27315798a60e711531b0e291688",
+    "instructions": "c61c798965042f624b18f1dd501c7bd5f46e37f88f9e176c0751bda70f6521f3"
+  }
+}

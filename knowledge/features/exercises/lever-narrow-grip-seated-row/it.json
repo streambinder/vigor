@@ -1,0 +1,19 @@
+{
+  "name": "Rematore da seduto a presa stretta a leva",
+  "instructions": [
+    "Regola l'altezza del sedile e i poggiapiedi per garantire una forma corretta.",
+    "Siediti sulla macchina con i piedi piatti sui poggiapiedi e le ginocchia leggermente flesse.",
+    "Afferra le maniglie con una presa stretta, i palmi uno di fronte all'altro.",
+    "Mantieni la schiena dritta e il petto alto, e inclinati leggermente in avanti.",
+    "Tira le maniglie verso il busto, contraendo le scapole.",
+    "Pausa per un momento al picco del movimento.",
+    "Rilascia lentamente le maniglie con controllo e torna alla posizione di partenza."
+  ],
+  "aliases": [
+    "macchina stretto presa seduto rematore"
+  ],
+  "sourceHash": {
+    "name": "d8cf55696cdcffa09d7aa1158facf6aeee7f995607a89c4d69ef1c4c689dbe12",
+    "instructions": "f6912fedc5ae23092a5b153290e47a6cdb2a220ca3c848e41594f662a436283e"
+  }
+}

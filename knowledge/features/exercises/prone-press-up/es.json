@@ -1,0 +1,16 @@
+{
+  "name": "Press Boca Abajo",
+  "instructions": [
+    "Túmbate boca abajo con las manos junto a los hombros",
+    "Empuja la parte superior del cuerpo hacia arriba manteniendo las caderas abajo",
+    "Extiende la columna vertebral en extensión",
+    "Mantén brevemente y baja"
+  ],
+  "aliases": [
+    "prono press arriba"
+  ],
+  "sourceHash": {
+    "name": "911386c006d1802ec6fc0776b71b4970db8e76feeebf2ec29c3a19cd1fe985b5",
+    "instructions": "afe3a8a7d35ef0c0470ae768ab5cd1b0dabddf828f5d6f5ec6fa1c90f872f7a9"
+  }
+}

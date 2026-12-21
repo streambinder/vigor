@@ -1,0 +1,16 @@
+{
+  "name": "双杠卷腹",
+  "instructions": [
+    "双臂伸直在双杠上支撑身体",
+    "弯曲膝盖并向胸部卷起",
+    "在顶部收紧腹肌",
+    "受控地将双腿放下"
+  ],
+  "aliases": [
+    "双杠臂屈伸 卷腹"
+  ],
+  "sourceHash": {
+    "name": "d9fbb54e8b80efcd22ab5e53890f4e994616e6219f78fa49afc4bab621bd0959",
+    "instructions": "b2ae7ccfc9e448ef914583aebcc806e9cb888a3e56fe070e272baf537e97500e"
+  }
+}

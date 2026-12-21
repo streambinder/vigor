@@ -1,0 +1,16 @@
+{
+  "name": "Développé landmine à un bras",
+  "instructions": [
+    "Tenez l'extrémité de la barre d'une main à l'épaule",
+    "Poussez vers le haut et vers l'avant tout en tournant légèrement",
+    "Contrôlez la descente",
+    "Terminez les répétitions puis changez de bras"
+  ],
+  "aliases": [
+    "landmine unilatéral bras développé"
+  ],
+  "sourceHash": {
+    "name": "f1d98ddd4fc2e3855fb1ecb8876d52799878aea5b8b4ea279344cb42762f60a4",
+    "instructions": "91d98fc5acee8a2f84024151e331886b389d30f45ad40266cc6667ca2ab859aa"
+  }
+}

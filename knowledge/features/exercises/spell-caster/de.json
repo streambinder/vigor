@@ -1,0 +1,14 @@
+{
+  "name": "Spell Caster",
+  "instructions": [
+    "Stehe mit den Füßen schulterbreit auseinander und halte eine Kurzhantel in einer Hand",
+    "Beuge deine Knie leicht und beuge dich aus der Hüfte nach vorne. Halte deinen Rücken gerade",
+    "Strecke deinen Arm mit der Kurzhantel zum entgegengesetzten Fuß, rotiere dabei deinen Oberkörper",
+    "Kehre zur Startposition zurück und wiederhole auf der anderen Seite",
+    "Fahre für die gewünschte Anzahl an Wiederholungen mit abwechselnden Seiten fort"
+  ],
+  "sourceHash": {
+    "name": "286f8fa845668d0586daa2753c1d00953031d5ab70e1639a1a18a3c1d063b26b",
+    "instructions": "851a507b06d0cac3ca10347dec1da14c143939c530434017e29efe4c64d729b9"
+  }
+}

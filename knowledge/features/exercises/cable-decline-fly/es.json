@@ -1,0 +1,17 @@
+{
+  "name": "Apertura declinada en polea",
+  "instructions": [
+    "Ajusta la máquina de polea a una posición declinada.",
+    "Ponte de pie de espaldas a la máquina con los pies a la anchura de los hombros.",
+    "Sostén los agarres con las palmas hacia adelante y los brazos extendidos rectos al frente, y aprieta el pecho arriba.",
+    "Manteniendo una ligera flexión en los codos, abre los brazos a los lados en un movimiento controlado y controla el estiramiento al bajar.",
+    "Haz una pausa un momento en la posición totalmente extendida, luego vuelve lentamente a la posición inicial."
+  ],
+  "aliases": [
+    "polea declinado aperturas"
+  ],
+  "sourceHash": {
+    "name": "5b5d42d66674959d8da4bcee5bac88652ffac90e6956eef4a3d8605ba53c1ce4",
+    "instructions": "b223067cdb7297ab63b601e6607647b623bdbbe433899af65e0245dd8306e20d"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "바벨 정지 데드리프트",
+  "instructions": [
+    "플랫한 등을 유지하며 고관절을 뒤로 밀고 바를 몸에 가깝게 유지하며 데드리프트를 시작하세요.",
+    "무릎 아래에서 정지하세요.",
+    "정지를 2-3초 유지하세요.",
+    "둔근을 쥐어짜며 락아웃까지 들어 올리기를 완료하세요."
+  ],
+  "aliases": [
+    "바벨 포즈 데드리프트"
+  ],
+  "sourceHash": {
+    "name": "2d0da91aed05bb1e9a97477006f25c0eda78fb2c7f6c641da98ac9fd9c43e1df",
+    "instructions": "8a95a4bd2d3d53219133da549ab0fc3ee9d56fc7b2aff96ea0be2cd88a5790fa"
+  }
+}

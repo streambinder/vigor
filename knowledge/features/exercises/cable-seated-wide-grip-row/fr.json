@@ -1,0 +1,18 @@
+{
+  "name": "Tirage assis à la poulie prise large",
+  "instructions": [
+    "Asseyez-vous sur la machine de tirage assis, pieds à plat sur les repose-pieds et genoux légèrement fléchis.",
+    "Saisissez la poignée en prise large en pronation, paumes vers le bas.",
+    "Gardez le dos droit et la poitrine sortie, et penchez-vous légèrement vers l'avant depuis les hanches.",
+    "Tirez la poignée vers le bas des pectoraux, en contractant fort les omoplates ensemble.",
+    "Faites une pause un instant au pic de la contraction.",
+    "Relâchez lentement la poignée jusqu'à la position de départ, en contrôlant le retour et en tendant complètement les bras."
+  ],
+  "aliases": [
+    "poulie assis large prise tirage"
+  ],
+  "sourceHash": {
+    "name": "c9f0302ede4648702dbd666840ab99671ad4065f57f9e31811d32fe4ae066e93",
+    "instructions": "1058a1d282563b2f136c5b20c180757a48dd054834d882747ec15cc8ae5a9c88"
+  }
+}

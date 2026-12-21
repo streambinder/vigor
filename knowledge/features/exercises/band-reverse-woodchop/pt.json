@@ -1,0 +1,16 @@
+{
+  "name": "Woodchop Reverso com Faixa Elástica",
+  "instructions": [
+    "Ancore a faixa elástica alto de um lado",
+    "Segure com as duas mãos no nível dos ombros",
+    "Gire e puxe a faixa elástica diagonalmente para baixo cruzando o corpo",
+    "Controle o retorno e repita"
+  ],
+  "aliases": [
+    "elástico inverso woodchop"
+  ],
+  "sourceHash": {
+    "name": "d2ef65ee1230ce55c1264a2d25baf7f55169da75d838f71d4f5cb41a68fe711b",
+    "instructions": "9f92bdd32b11c6d21db5b7a96c8379c8d69026a6d2ab6d94dcac64bcaac411d2"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "smith-seated-one-leg-calf-raise",
+  "name": "Smith Seated One Leg Calf Raise",
+  "equipment": [
+    "smith machine"
+  ],
+  "type": "machines_cables",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on the machine with your back against the pad and your feet on the footrest.",
+    "Place one leg on the footrest and keep the other leg off the footrest.",
+    "Using your calf muscles, raise your heel as high as possible.",
+    "Pause at the top and squeeze your calf.",
+    "Slowly lower your heel with control to the starting position, reaching a full stretch at the bottom.",
+    "Switch legs and repeat."
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps"
+}

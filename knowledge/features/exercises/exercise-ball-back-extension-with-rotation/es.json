@@ -1,0 +1,18 @@
+{
+  "name": "Extensión de espalda con fitball y rotación",
+  "instructions": [
+    "Túmbate boca abajo en la pelota de estabilidad con las caderas apoyadas en la pelota y los pies firmemente apoyados en el suelo.",
+    "Coloca las manos detrás de la cabeza o crúzalas sobre el pecho.",
+    "Activa el core y eleva lentamente la parte superior del cuerpo de la pelota, haciendo bisagra de cadera y extendiendo la espalda hasta que el cuerpo forme una línea recta de la cabeza a los talones sin hiperextender, manteniendo el cuello neutro.",
+    "Haz una pausa en la posición superior y aprieta los glúteos, luego gira lentamente el torso hacia un lado, manteniendo las caderas y las piernas estables.",
+    "Vuelve al centro y gira hacia el otro lado.",
+    "Baja la parte superior del cuerpo de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "balón espalda extensión rotación"
+  ],
+  "sourceHash": {
+    "name": "d6b208e9db0157240f9a825bf98f28493dba38b532d8b118f65d653d5e0d0b00",
+    "instructions": "6f9f8e4bd7a4a8ceda6780aa6ab67daf692be7bacb52ab279aa34544c5a2542f"
+  }
+}

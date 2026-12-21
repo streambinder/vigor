@@ -1,0 +1,17 @@
+{
+  "name": "Elevación frontal de pie por encima de la cabeza con barra",
+  "instructions": [
+    "Colócate de pie con los pies a la anchura de los hombros, sujetando una barra al frente de los muslos con agarre prono.",
+    "Mantén la espalda recta y activa el core.",
+    "Levanta lentamente la barra al frente sin balancear el peso, manteniendo los brazos rectos y las palmas hacia abajo.",
+    "Continúa levantando hasta que la barra esté ligeramente por encima de la altura de los hombros.",
+    "Haz una pausa por un momento en la parte superior, luego baja lentamente la barra de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "barra de pie frontal elevación cabeza"
+  ],
+  "sourceHash": {
+    "name": "6b76c1ac5aa0cac014ba6675b5f5168219473e140b82356c0740c67a5fac4e21",
+    "instructions": "6196a610c582ef740148957c3a2f009edd9b5c8b5088e084833866f487d80627"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Trazione supina",
+  "instructions": [
+    "Appenditi a una sbarra per trazioni in dead hang con i palmi rivolti verso di te, le mani larghezza spalle e le spalle attive.",
+    "Contrai il core e tira il petto verso la sbarra, guidando con il petto.",
+    "Continua a tirare finché il mento è sopra la sbarra.",
+    "Fai una pausa per un momento in alto, poi controlla completamente la discesa mentre abbassi lentamente il corpo fino alla posizione di partenza."
+  ],
+  "aliases": [
+    "mento su",
+    "trazioni a presa supina"
+  ],
+  "sourceHash": {
+    "name": "0f54f3e8b1aef7f793014960da9c3e8f9b2eedddb0256041ba4f04c5d75ff6ec",
+    "instructions": "05fd2d07a4df6bb33632736ff68ccac149298700a332e4c885076fa3450938f9"
+  }
+}

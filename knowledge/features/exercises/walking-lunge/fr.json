@@ -1,0 +1,17 @@
+{
+  "name": "Fente marchée",
+  "instructions": [
+    "Se tenir debout, pieds écartés à largeur d'épaules.",
+    "Faire un pas en avant avec la jambe droite, en abaissant le corps en position de fente et en descendant le genou arrière tout droit.",
+    "Garder le buste droit et le genou avant aligné avec la cheville.",
+    "Pousser sur le pied droit et amener le pied gauche en avant, en entrant en position de fente avec la jambe gauche.",
+    "Continuer en alternant les jambes et en marchant en avant, en maintenant un rythme contrôlé et régulier."
+  ],
+  "aliases": [
+    "en marchant fente"
+  ],
+  "sourceHash": {
+    "name": "55ca5ecdf48ef48668043cca06c5a15e61088aa61d093ff0626fc996d41cdb13",
+    "instructions": "94e1133a236aef5a00e3795d8f5d3d7ab4d01ca2dea4bf95522ddb4171e16b77"
+  }
+}

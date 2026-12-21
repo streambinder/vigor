@@ -1,0 +1,16 @@
+{
+  "name": "Stacco rumeno landmine",
+  "instructions": [
+    "Tieni l'estremità del bilanciere con entrambe le mani e stai in piedi eretto.",
+    "Fletti le anche, spingendo i glutei indietro con la schiena piatta.",
+    "Abbassa la barra mantenendola vicina al corpo e la schiena piatta.",
+    "Spingi le anche in avanti per alzarti in piedi, contraendo i glutei al lockout."
+  ],
+  "aliases": [
+    "landmine rumeno stacco da terra"
+  ],
+  "sourceHash": {
+    "name": "80eb2e8b23aa450b9a22e1343addaae339266a28789a807d270e94e89fdb4ca7",
+    "instructions": "7db7dbd110d5d1066016cbad9a190670399df1ff907370f14538f5e209a7b5fd"
+  }
+}

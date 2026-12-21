@@ -1,0 +1,16 @@
+{
+  "name": "Figure quatre assis",
+  "instructions": [
+    "S'asseoir sur une chaise avec une cheville croisée sur le genou opposé",
+    "Appuyer doucement sur le genou levé",
+    "Se pencher légèrement en avant pour un étirement plus profond",
+    "Tenir et changer de côté"
+  ],
+  "aliases": [
+    "assis figure quatre"
+  ],
+  "sourceHash": {
+    "name": "dc950deaf636cd6865b5bedaff38b4ffd1ec896061bcd620beea872a7bbc6e35",
+    "instructions": "cccd60a394f24588bac151265667e4c8e19d5f33bc133795fa25c1d2442797c6"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Rowing deltoïdes postérieurs à genoux à la poulie (avec corde de tirage)",
+  "instructions": [
+    "Attache une poignée corde de tirage à une poulie basse et mets-toi à genoux face à la machine.",
+    "Saisis la corde de tirage en prise neutre, paumes face à face, et tends complètement tes bras devant toi.",
+    "En gardant le dos droit, la poitrine sortie et la sangle abdominale engagée, tire la corde de tirage vers ton corps en rétractant tes omoplates.",
+    "Contracte fort tes omoplates l'une contre l'autre en fin de mouvement et tiens pour une brève pause.",
+    "Contrôle le retour en relâchant lentement la tension jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "poulie à genoux arrière deltoïde tirage corde"
+  ],
+  "sourceHash": {
+    "name": "9ff3ae021842fe1c0508e52e071549a29ff1aa970c89248c0227518e1ce442b5",
+    "instructions": "a20a903ad891913ed9b8c0c8d31f0475081dcaf1de3ce652cb95cf1d7ecce50b"
+  }
+}

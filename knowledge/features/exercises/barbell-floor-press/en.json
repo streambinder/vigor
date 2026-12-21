@@ -1,0 +1,35 @@
+{
+  "id": "barbell-floor-press",
+  "name": "Barbell Floor Press",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "chest",
+    "arms"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "arms",
+    "shoulders"
+  ],
+  "instructions": [
+    "Lie on your back on the floor with knees bent and feet flat",
+    "Hold the barbell at chest level with a grip slightly wider than shoulder-width",
+    "Lower the bar until your triceps touch the floor, pausing briefly",
+    "Press the bar back up to full arm extension with control",
+    "Keep your shoulder blades pinched and core engaged throughout"
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

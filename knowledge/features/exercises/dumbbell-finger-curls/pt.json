@@ -1,0 +1,16 @@
+{
+  "name": "Rosca de Dedos com Haltere",
+  "instructions": [
+    "Sente-se em um banco ou cadeira com os pés retos no chão e as costas retas.",
+    "Segure um haltere em uma mão com pegada por baixo, apoiando o antebraço na coxa, palma virada para cima.",
+    "Deixe o haltere rolar até as pontas dos dedos, controlando a abertura lentamente, depois enrole-o de volta flexionando os dedos para fechar a pegada.",
+    "Troque para a outra mão e repita."
+  ],
+  "aliases": [
+    "halter dedo rosca"
+  ],
+  "sourceHash": {
+    "name": "3efa7535666cfc7791974e8be5ee28b42fc61fd19d57bb8906f55d4a07d0c876",
+    "instructions": "b7446669b925773ea21256c409b90a2fb6d8429c07b100b76271af3d04467d31"
+  }
+}

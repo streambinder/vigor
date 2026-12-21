@@ -1,0 +1,18 @@
+{
+  "name": "Torção Deitado com Joelhos Dobrados",
+  "instructions": [
+    "Deite-se de costas com os joelhos dobrados e os pés retos no chão",
+    "Estenda os braços para os lados, perpendiculares ao corpo",
+    "Mantendo os joelhos juntos, abaixe-os lentamente para um lado, tentando tocar o chão com os joelhos",
+    "Faça uma pausa por um momento, depois contraia o core e eleve lentamente os joelhos de volta à posição inicial",
+    "Repita o movimento para o outro lado",
+    "Continue alternando os lados pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "flexionado joelho deitado rotação"
+  ],
+  "sourceHash": {
+    "name": "0ddba38dea4ab041b127ee80e2d8e91f30a32c6931f56f1eb8d0e2a6199bc97d",
+    "instructions": "ac178c6e5bf5c4110b1110fe1fad5b9e6b65023be9152f38e9d10b0c13959455"
+  }
+}

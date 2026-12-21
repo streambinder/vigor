@@ -1,0 +1,13 @@
+{
+  "name": "Sit-up a libretto",
+  "instructions": [
+    "Sdraiati supino con le gambe distese e le braccia sopra la testa",
+    "Contrai il core e solleva contemporaneamente le gambe e la parte superiore del corpo, allungando le mani verso le punte dei piedi",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente le gambe e la parte superiore del corpo per tornare alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "sourceHash": {
+    "name": "bc6d8216f51950db29e979f2c29c73390a735780c123689178d093fa1dabc9a4",
+    "instructions": "c5947e3281675b097e85482d576bc86b07ee4e79746d6a9e1d8a5c82f66e4433"
+  }
+}

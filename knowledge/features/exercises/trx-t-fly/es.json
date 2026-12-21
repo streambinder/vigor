@@ -1,0 +1,16 @@
+{
+  "name": "Apertura en T en TRX",
+  "instructions": [
+    "Ponte frente al anclaje e inclínate hacia atrás.",
+    "Tira del cuerpo hacia arriba, extendiendo los brazos a los lados en forma de T con los codos ligeramente flexionados.",
+    "Aprieta los omóplatos.",
+    "Baja con control."
+  ],
+  "aliases": [
+    "trx t aperturas"
+  ],
+  "sourceHash": {
+    "name": "8df77995aa45059a42ecfaff5c2bb9a6566b698ead1cf65e54b3976ad14fd89a",
+    "instructions": "da21d9724cc6b824616c584c714a0a3a20b018240239c6b0b97687a4d2319bcf"
+  }
+}

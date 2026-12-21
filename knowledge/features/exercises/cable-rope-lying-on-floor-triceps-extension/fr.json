@@ -1,0 +1,17 @@
+{
+  "name": "Extension triceps allongé au sol avec corde à la poulie",
+  "instructions": [
+    "Fixez une corde à une poulie et réglez-la à la position la plus basse.",
+    "Allongez-vous au sol sur le dos, la tête vers la poulie.",
+    "Tenez la corde avec les deux mains, paumes face à face, et tendez les bras tendus vers le plafond.",
+    "Gardez les bras immobiles et abaissez lentement la corde vers le front, en fléchissant les coudes et en contrôlant le retour.",
+    "Faites une pause un instant, puis tendez les bras vers le haut jusqu'à la position de départ et contractez fort les triceps en extension complète."
+  ],
+  "aliases": [
+    "poulie corde allongé sol triceps extension"
+  ],
+  "sourceHash": {
+    "name": "c2d78b38d9f9dbe5656d978c0f496f34056f20b6b8bc6087639dccaf456c36f4",
+    "instructions": "d8e2bfd2cb973eb496fbca372562dff479177a8b54c98fa5ed996699650b0385"
+  }
+}

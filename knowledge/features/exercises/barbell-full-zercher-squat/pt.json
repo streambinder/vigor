@@ -1,0 +1,18 @@
+{
+  "name": "Agachamento Zercher completo com barra",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros e os dedos dos pés levemente virados para fora.",
+    "Segure a barra nas dobras dos cotovelos, com as mãos segurando a barra para estabilidade.",
+    "Contraia o core e mantenha o peito alto enquanto desce os quadris para trás e para baixo em um agachamento.",
+    "Empurre os joelhos para fora sobre os dedos dos pés, mantendo-os alinhados com os dedos dos pés e o peso nos calcanhares.",
+    "Desça até as coxas ficarem paralelas ao chão, ou o mais baixo que conseguir confortavelmente.",
+    "Empurre pelos calcanhares para ficar em pé novamente, contraindo os glúteos no topo."
+  ],
+  "aliases": [
+    "barra completo zercher agachamento"
+  ],
+  "sourceHash": {
+    "name": "bf8ae5d8b9bdd8dcecaf842ac4ce2bdd0d5a96c52f8454edeb63094b364b6557",
+    "instructions": "d542964c3a43bb85410c99d85b2599e22d11fb2f0eefdf3b37b88e8545ad32ae"
+  }
+}

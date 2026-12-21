@@ -1,0 +1,35 @@
+{
+  "id": "ring-iron-cross-hold",
+  "name": "Ring Iron Cross Hold",
+  "equipment": [
+    "rings"
+  ],
+  "type": "bodyweight",
+  "flags": [
+    "isometric"
+  ],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "From support, slowly lower body while extending arms",
+    "Arms horizontal and parallel to ground",
+    "Hold position briefly",
+    "Advanced: Hold for longer durations"
+  ],
+  "difficulty": 95,
+  "is_mobility": false,
+  "mode": "duration"
+}

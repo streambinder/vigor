@@ -1,0 +1,16 @@
+{
+  "name": "Remada seal com barra",
+  "instructions": [
+    "Deite-se de bruços em um banco elevado.",
+    "Deixe os braços pendurados segurando a barra.",
+    "Reme a barra até o banco sem usar impulso, apertando as escápulas uma contra a outra.",
+    "Abaixe com controle."
+  ],
+  "aliases": [
+    "barra foca remada"
+  ],
+  "sourceHash": {
+    "name": "32e1a8d337997247938809af96ba7711d1f97b6620aa3219191f7b43f09bf259",
+    "instructions": "7e147315a31b063d252abc4d6c4523e07b56a2de697c02620477240453df0593"
+  }
+}

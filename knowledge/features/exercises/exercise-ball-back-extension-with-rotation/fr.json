@@ -1,0 +1,18 @@
+{
+  "name": "Extension du dos sur ballon de gym avec rotation",
+  "instructions": [
+    "S'allonger sur le ventre sur la Swiss ball avec les hanches posées sur le ballon et les pieds fermement posés au sol.",
+    "Placer les mains derrière la tête ou les croiser sur les pectoraux.",
+    "Engager la sangle abdominale et lentement lever le haut du corps du ballon, en charnière aux hanches et en tendant le dos jusqu'à ce que le corps forme une ligne droite de la tête aux talons sans hyperextension, en gardant le cou neutre.",
+    "Pause en haut et contracter fort les fessiers, puis lentement tourner le buste d'un côté, en gardant les hanches et les jambes stables.",
+    "Revenir au centre et tourner de l'autre côté.",
+    "Redescendre le haut du corps à la position de départ."
+  ],
+  "aliases": [
+    "ballon dos extension rotation"
+  ],
+  "sourceHash": {
+    "name": "d6b208e9db0157240f9a825bf98f28493dba38b532d8b118f65d653d5e0d0b00",
+    "instructions": "6f9f8e4bd7a4a8ceda6780aa6ab67daf692be7bacb52ab279aa34544c5a2542f"
+  }
+}

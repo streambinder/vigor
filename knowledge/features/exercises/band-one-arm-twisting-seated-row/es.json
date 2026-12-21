@@ -1,0 +1,17 @@
+{
+  "name": "Remo sentado con giro con un brazo y banda elástica",
+  "instructions": [
+    "Siéntate en un banco o una silla con los pies planos en el suelo, la espalda recta y el pecho erguido.",
+    "Sujeta la banda elástica con una mano y extiende el brazo totalmente al frente.",
+    "Manteniendo la espalda recta, tira de la banda elástica hacia el cuerpo flexionando el codo y apretando los omóplatos entre sí, girando el torso hacia el lado del brazo que tira.",
+    "Haz una pausa un momento en la parte superior y luego suelta lentamente la tensión de la banda elástica con un regreso controlado a la posición inicial.",
+    "Cambia al otro brazo y repite."
+  ],
+  "aliases": [
+    "banda un brazo con giro sentado remo"
+  ],
+  "sourceHash": {
+    "name": "2f712c1cdcad82926f065258924537698b1afed08425d8ffc2c88fe22b14dded",
+    "instructions": "6997deaf37a5dd8fd390cdd23ae3b9aac2fdaa1250a9deb4a07d325294b2d136"
+  }
+}

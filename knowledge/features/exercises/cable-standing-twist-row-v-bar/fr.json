@@ -1,0 +1,19 @@
+{
+  "name": "Rowing avec rotation debout à la poulie (barre en V)",
+  "instructions": [
+    "Fixez une barre en V à une poulie à hauteur de pectoraux.",
+    "Tenez-vous debout face à la machine, pieds écartés à largeur d'épaules, et saisissez la barre en V en prise en pronation, paumes vers le bas.",
+    "Reculez pour créer une tension, en gardant le dos droit, la poitrine sortie et la sangle abdominale engagée.",
+    "Tirez la barre en V vers le buste en rétractant les omoplates et en fléchissant les coudes.",
+    "En tirant, pivotez le buste d'un côté et contractez fort les omoplates l'une contre l'autre.",
+    "Faites une pause, en ressentant la contraction dans le haut du dos.",
+    "Revenez lentement au départ de façon contrôlée, en déroulant le buste, et alternez le sens de rotation à chaque répétition."
+  ],
+  "aliases": [
+    "poulie debout rotation tirage v barre"
+  ],
+  "sourceHash": {
+    "name": "3f985624079f243ba15d4e156e900e4c73a2a9669311f43fa2faebf116625167",
+    "instructions": "5213c8165fc93d6b3595c9006af262742874fa960064b41de9d35c74991fac95"
+  }
+}

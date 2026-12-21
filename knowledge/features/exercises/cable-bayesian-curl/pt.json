@@ -1,0 +1,16 @@
+{
+  "name": "Rosca bíceps Bayesian na máquina de polia",
+  "instructions": [
+    "Coloque a polia baixa atrás de você.",
+    "Segure a manopla com o braço atrás do corpo.",
+    "Flexione a mão em direção ao ombro, mantendo o cotovelo para trás e sem balançar o peso.",
+    "Contraia no topo, depois volte com controle."
+  ],
+  "aliases": [
+    "cabo bayesian rosca"
+  ],
+  "sourceHash": {
+    "name": "c1860de48bed46129938405eb7debb698cdbdad8a9822794c5add3e548c81c39",
+    "instructions": "837beb4f676c1dbd5b6c069253137d3c260ccd73eebda6adabf675f5937d8b8c"
+  }
+}

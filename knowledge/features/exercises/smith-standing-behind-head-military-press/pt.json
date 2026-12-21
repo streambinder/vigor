@@ -1,0 +1,18 @@
+{
+  "name": "Desenvolvimento militar em pé atrás da cabeça na máquina Smith",
+  "instructions": [
+    "Ajuste a máquina Smith para que a barra fique no nível dos ombros.",
+    "Fique em pé com os pés afastados na largura dos ombros e joelhos levemente flexionados, e segure a barra com pegada por cima um pouco mais afastada que a largura dos ombros.",
+    "Retire a barra do suporte, dê um passo para trás para uma base estável e posicione-a atrás da cabeça no trapézio superior.",
+    "Trave o abdômen, contraia os glúteos e mantenha o peito elevado durante todo o exercício.",
+    "Empurre a barra direto para cima acima da cabeça estendendo os braços até ficarem totalmente retos.",
+    "Faça uma pausa breve no topo, depois controle a descida enquanto abaixa lentamente a barra até a posição inicial."
+  ],
+  "aliases": [
+    "smith em pé atrás cabeça militar press"
+  ],
+  "sourceHash": {
+    "name": "42ca0d9cb924efcad4f30fe3e273663e3d93819652ad2b5b2cb277e9cea4bc2d",
+    "instructions": "7192dae5f59a8b093b7b3544c19156a8ca554d5e2397805576cc0553c2b50f06"
+  }
+}

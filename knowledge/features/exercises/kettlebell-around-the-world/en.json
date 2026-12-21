@@ -1,0 +1,34 @@
+{
+  "id": "kettlebell-around-the-world",
+  "name": "Kettlebell Around the World",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Core",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Hold kettlebell in front of body",
+    "Pass bell around body hand to hand",
+    "Keep core tight and hips stable",
+    "Reverse direction after reps"
+  ],
+  "difficulty": 25,
+  "is_mobility": false,
+  "mode": "either"
+}

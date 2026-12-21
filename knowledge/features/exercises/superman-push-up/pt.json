@@ -1,0 +1,17 @@
+{
+  "name": "Flexão de Braço Superman",
+  "instructions": [
+    "Comece em prancha alta com as mãos um pouco mais afastadas que a largura dos ombros, pés juntos e o corpo em linha reta.",
+    "Contraia o core e desça o corpo em direção ao chão, mantendo os cotovelos junto ao corpo.",
+    "Ao descer, levante simultaneamente o braço direito e a perna esquerda do chão, estendendo-os retos.",
+    "Faça uma pausa por um momento no topo, depois desça o braço e a perna enquanto se empurra de volta à posição inicial.",
+    "Repita o movimento, desta vez levantando o braço esquerdo e a perna direita, e continue alternando os lados."
+  ],
+  "aliases": [
+    "superman empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "b884615baff2dd4eb4487aa647829905bdd1c58338070cae64bb9d6ff7354ee2",
+    "instructions": "211b12b3824fbf411f62faa4ecf8d063df5192334b2b7f5ab7dad13e06a1d1ad"
+  }
+}

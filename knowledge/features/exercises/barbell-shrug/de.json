@@ -1,0 +1,16 @@
+{
+  "name": "Langhantel Schulterheben",
+  "instructions": [
+    "Stehe mit den Füßen schulterbreit auseinander und halte eine Langhantel vor dem Körper im Obergriff.",
+    "Halte deine Arme gerade und deinen Rücken während der gesamten Übung gerade.",
+    "Hebe deine Schultern gerade in Richtung deiner Ohren so hoch wie möglich, ohne sie zu rollen, und spanne oben deine Traps an.",
+    "Halte die Anspannung kurz und kontrolliere dann die Abwärtsbewegung, während du deine Schultern langsam zum Start senkst."
+  ],
+  "aliases": [
+    "Langhantel Schulterheben"
+  ],
+  "sourceHash": {
+    "name": "bd4dd1d235084c5de069ff17f67fb05731c4776a33c230b0fe07511596b5f30a",
+    "instructions": "24efef404c98eeaa201c50ee14edbc123d6fb2fc260dc992fa166205ee857129"
+  }
+}

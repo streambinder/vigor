@@ -1,0 +1,16 @@
+{
+  "name": "Pressa landmine a un braccio",
+  "instructions": [
+    "Tieni l'estremità del bilanciere con una mano alla spalla",
+    "Spingi in alto e in avanti ruotando leggermente",
+    "Controlla la discesa",
+    "Completa le ripetizioni poi cambia braccio"
+  ],
+  "aliases": [
+    "landmine singolo braccio spinta"
+  ],
+  "sourceHash": {
+    "name": "f1d98ddd4fc2e3855fb1ecb8876d52799878aea5b8b4ea279344cb42762f60a4",
+    "instructions": "91d98fc5acee8a2f84024151e331886b389d30f45ad40266cc6667ca2ab859aa"
+  }
+}

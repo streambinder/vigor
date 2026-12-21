@@ -1,0 +1,17 @@
+{
+  "name": "Panca piana a ghigliottina con bilanciere",
+  "instructions": [
+    "Sdraiati piatto su una panca con i piedi piatti sul suolo, retrai le scapole e premi la schiena contro la panca.",
+    "Afferra il bilanciere con una presa prona, leggermente più larga della larghezza spalle.",
+    "Abbassa lentamente il bilanciere verso il collo, mantenendo i gomiti rivolti in fuori.",
+    "Pausa per un momento quando il bilanciere è appena sopra il collo.",
+    "Spingi dal petto per spingere il bilanciere di nuovo in alto fino alla posizione di partenza, distendendo completamente le braccia."
+  ],
+  "aliases": [
+    "bilanciere guillotine panca spinta"
+  ],
+  "sourceHash": {
+    "name": "27ceb2bc0627b084d6e1a16a4fb222893638200d9c9e95e346f4e1364bd79734",
+    "instructions": "e56b5c9ecf9e508ba330cf45b5562aa899af5cd26342ea6f30f04ec7b72e5a2d"
+  }
+}

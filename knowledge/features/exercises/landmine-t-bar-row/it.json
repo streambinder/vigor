@@ -1,0 +1,16 @@
+{
+  "name": "T-Bar row landmine",
+  "instructions": [
+    "Mettiti a cavallo del bilanciere rivolto verso il punto di ancoraggio.",
+    "Fletti in avanti con il petto alto e afferra la barra con entrambe le mani.",
+    "Tira la barra verso il petto, contraendo le scapole avvicinandole.",
+    "Abbassa la barra con controllo."
+  ],
+  "aliases": [
+    "landmine t sbarra rematore"
+  ],
+  "sourceHash": {
+    "name": "a9e177a19abf0c24e3687f2e3eb1ba67ac7f15ba9aa83b7e6d01edd0036c74f6",
+    "instructions": "568cff9741b1b5260e1cbb3f36354b4e795f55e90402882df4b788baa535b6ab"
+  }
+}

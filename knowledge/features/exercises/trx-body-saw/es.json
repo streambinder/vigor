@@ -1,0 +1,16 @@
+{
+  "name": "Body saw en TRX",
+  "instructions": [
+    "Comienza en plancha en TRX sobre los antebrazos con los pies en las correas",
+    "Empuja el cuerpo hacia atrás presionando con los antebrazos",
+    "Tira del cuerpo hacia adelante para volver al inicio",
+    "Mantén el core activado y las caderas niveladas durante todo el movimiento"
+  ],
+  "aliases": [
+    "trx cuerpo sierra"
+  ],
+  "sourceHash": {
+    "name": "d8798dd7c759ce55eb640e5f89a4e50242f5b641e4f3b11001c452e0dad8d2a3",
+    "instructions": "d07d95997f5be8b007cd74221391f7caff6459075dd3e593c5ded745b24d0733"
+  }
+}

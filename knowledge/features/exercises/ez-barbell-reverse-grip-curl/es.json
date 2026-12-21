@@ -1,0 +1,18 @@
+{
+  "name": "Curl con agarre inverso con barra EZ",
+  "instructions": [
+    "Ponte de pie erguido con los pies a la anchura de los hombros y sujeta la barra EZ con un agarre supino.",
+    "Mantén los codos cerca del torso y los brazos superiores inmóviles durante todo el ejercicio.",
+    "Haz curl con la barra hacia arriba sin balancear el peso contrayendo los bíceps, mientras exhalas.",
+    "Sigue levantando la barra hasta que los bíceps estén totalmente contraídos y la barra esté a la altura de los hombros.",
+    "Mantén la posición contraída durante una breve pausa mientras aprietas los bíceps.",
+    "Empieza a bajar lentamente la barra de vuelta a la posición inicial mientras inhalas."
+  ],
+  "aliases": [
+    "ez barra inverso agarre curl"
+  ],
+  "sourceHash": {
+    "name": "f4e0cbff4ed973e98c44d23b87113abaacbfc90d416fec2031facd63997ab74c",
+    "instructions": "4bf244d2a41967537bb99172a2f70cb71635dfff6057076d9edee68ada2a5292"
+  }
+}

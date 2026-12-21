@@ -1,0 +1,17 @@
+{
+  "name": "Kniendes Rudern für hintere Deltas am Kabelzug (Mit Seil)",
+  "instructions": [
+    "Befestige einen Seilgriff an einer niedrigen Kabelzug-Umlenkrolle und knie dich vor der Maschine hin.",
+    "Greife das Seil mit neutralem Griff, Handflächen zueinander, und strecke deine Arme vollständig vor dem Körper aus.",
+    "Halte deinen Rücken gerade, Brust raus und Core angespannt und ziehe das Seil zu deinem Körper, indem du deine Schulterblätter zurückziehst.",
+    "Drücke deine Schulterblätter am Ende der Bewegung zusammen und halte für eine kurze Pause.",
+    "Kontrolliere die Rückkehr, während du die Spannung langsam zur Startposition löst."
+  ],
+  "aliases": [
+    "Kabelzug kniend hinten Delta Rudern Seil"
+  ],
+  "sourceHash": {
+    "name": "9ff3ae021842fe1c0508e52e071549a29ff1aa970c89248c0227518e1ce442b5",
+    "instructions": "a20a903ad891913ed9b8c0c8d31f0475081dcaf1de3ce652cb95cf1d7ecce50b"
+  }
+}

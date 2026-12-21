@@ -1,0 +1,16 @@
+{
+  "name": "绳索贝叶斯弯举",
+  "instructions": [
+    "将绳索设置在身后低位。",
+    "手臂在身体后方握住把手。",
+    "将手卷向肩部，保持肘部在后方，不要摆动重量。",
+    "在顶部收紧，然后受控地返回。"
+  ],
+  "aliases": [
+    "绳索 bayesian 弯举"
+  ],
+  "sourceHash": {
+    "name": "c1860de48bed46129938405eb7debb698cdbdad8a9822794c5add3e548c81c39",
+    "instructions": "837beb4f676c1dbd5b6c069253137d3c260ccd73eebda6adabf675f5937d8b8c"
+  }
+}

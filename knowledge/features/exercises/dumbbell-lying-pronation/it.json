@@ -1,0 +1,17 @@
+{
+  "name": "Pronazione con manubri da sdraiato",
+  "instructions": [
+    "Sdraiati in posizione piana su una panca con il petto rivolto in basso e le braccia distese dritte verso il basso, tenendo un manubrio in ciascuna mano",
+    "Ruota i palmi in modo che siano rivolti in alto",
+    "Mantenendo le braccia superiori ferme, espira e fai un curl con i manubri mentre ruoti i palmi rivolti in basso",
+    "Inspira e abbassa lentamente i manubri fino alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "manubrio sdraiato pronazione"
+  ],
+  "sourceHash": {
+    "name": "d3242e367ef1765f1572556316fc5003fa3370ee16123ea39a57f9a383dcea9a",
+    "instructions": "68d5c0f0a7dfdd593b41fc3ddf25ef6a22e9ad28aae81d8e1f6b96b268dd888c"
+  }
+}

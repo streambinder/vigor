@@ -1,0 +1,16 @@
+{
+  "name": "Dip assistito alla macchina",
+  "instructions": [
+    "Inginocchiati sulla piattaforma e afferra le maniglie per i dip.",
+    "Abbassa il corpo con l'assistenza della piattaforma finché le braccia superiori sono parallele, mantenendo i gomiti in traiettoria all'indietro.",
+    "Spingi per distendere le braccia.",
+    "Riduci l'assistenza man mano che la forza migliora."
+  ],
+  "aliases": [
+    "assistito dip macchina"
+  ],
+  "sourceHash": {
+    "name": "bcb71fdd648c8a01c6a13960c0e683628868999e9604ce358c101870617c3af4",
+    "instructions": "b3c673c96eddf614b1a28a09246646d3391288d10c5a52fabc11c25a9557932f"
+  }
+}

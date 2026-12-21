@@ -1,0 +1,16 @@
+{
+  "name": "Kettlebell Waiters Walk",
+  "instructions": [
+    "Halte die Kettlebell mit einem Arm über Kopf",
+    "Gehe nach vorne und behalte den Lockout über Kopf bei",
+    "Halte die Schulter nach unten gepackt",
+    "Wechsle nach der Distanz die Seite"
+  ],
+  "aliases": [
+    "Kettlebell waiters Gehen"
+  ],
+  "sourceHash": {
+    "name": "07749837999515cb9ae391aef8cb81760e80067b0e024df568b522d5097cca07",
+    "instructions": "324f208c671ed18fb3becc6ae72a0376d70ecea9050c78cdb2d0033a2558ea67"
+  }
+}

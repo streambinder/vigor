@@ -1,0 +1,16 @@
+{
+  "name": "Elevação lateral posterior com um braço deitado com haltere",
+  "instructions": [
+    "Deite-se de bruços em um banco reto com um haltere em uma mão, pendurado em direção ao chão.",
+    "Mantenha o braço reto e levante o haltere para fora para o lado, liderando com o cotovelo em vez da mão, até que ele alcance a altura do ombro.",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente o haltere de volta até a posição inicial.",
+    "Troque para o outro braço e repita."
+  ],
+  "aliases": [
+    "halter deitado um braço posterior lateral elevação"
+  ],
+  "sourceHash": {
+    "name": "917d7c8fe61230b91c611a65549fe80274247c56731e66286adef73ff0beac78",
+    "instructions": "98120dab784cb6f0d85dcbc817affb2792dda76586f98d0cde053f08aa7c18d5"
+  }
+}

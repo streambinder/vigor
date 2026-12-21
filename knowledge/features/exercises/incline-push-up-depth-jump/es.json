@@ -1,0 +1,17 @@
+{
+  "name": "Flexión inclinada con salto en profundidad",
+  "instructions": [
+    "Busca una superficie elevada, como un banco o un step, y coloca las manos a la anchura de los hombros sobre el borde.",
+    "Retrocede con los pies, manteniendo el cuerpo en línea recta de la cabeza a los talones.",
+    "Baja el pecho hacia el borde de la superficie, flexionando los codos a 45 grados y manteniendo el cuerpo alineado.",
+    "Empuja con las palmas para extender los brazos y vuelve a la posición inicial.",
+    "Salta desde el borde de la superficie, aterrizando suavemente con las rodillas ligeramente flexionadas."
+  ],
+  "aliases": [
+    "inclinado empuje arriba profundo salto"
+  ],
+  "sourceHash": {
+    "name": "d09d952b2d6ca478bd21a200d32713efffc39e17f63d5aaeb5eecbe3c1e37e52",
+    "instructions": "5d55d4ab422ecb5be55965deb1adceff984214fe2bfd8788506125dc1ea498a4"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Dislocate épaules avec élastique",
+  "instructions": [
+    "Tenez l'élastique largement, bras devant vous",
+    "En gardant les bras tendus, levez-le au-dessus de la tête puis derrière vous",
+    "Continuez la rotation complète pour revenir devant",
+    "Resserrez la prise à mesure que la souplesse s'améliore"
+  ],
+  "aliases": [
+    "élastique épaule luxation"
+  ],
+  "sourceHash": {
+    "name": "5336d2dffc5175734c1c35444ea07d633a86a856f5112ac5aa8b5f507d48e21f",
+    "instructions": "fdb4ff7cf66a1d9b2d6c3e95e35580301256f5352b8337c4cab357023d023e4c"
+  }
+}

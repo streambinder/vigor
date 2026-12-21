@@ -1,0 +1,16 @@
+{
+  "name": "Extensión de tríceps por encima de la cabeza sentado con barra",
+  "instructions": [
+    "Siéntate en un banco con la espalda recta y los pies planos en el suelo.",
+    "Sujeta una barra con un agarre prono, las manos a la anchura de los hombros, y levántala por encima de la cabeza.",
+    "Baja la barra detrás de tu cabeza con control flexionando tus codos, manteniendo la parte superior de tus brazos cerca de tu cabeza.",
+    "Haz una pausa por un momento, luego extiende tus brazos para levantar la barra de vuelta por encima de la cabeza, apretando tus tríceps en la extensión completa."
+  ],
+  "aliases": [
+    "barra sentado sobre la cabeza tríceps extensión"
+  ],
+  "sourceHash": {
+    "name": "f8babef1d0de488d2ba8d5958aa7aa307b089b4ac433c49a2c534f051f94e240",
+    "instructions": "6cdc13d85d28f0d7b1bbcf848c4c8d2a1616897fee20c562b53a020326bc43e0"
+  }
+}

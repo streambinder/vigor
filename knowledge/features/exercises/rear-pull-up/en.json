@@ -1,0 +1,37 @@
+{
+  "id": "rear-pull-up",
+  "name": "Rear Pull-Up",
+  "equipment": [
+    "pull-up bar"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Grab the pull-up bar with an overhand grip, slightly wider than shoulder-width apart.",
+    "Hang from the bar in a dead hang with your arms fully extended and your body straight.",
+    "Engage your back muscles and pull your body up toward the bar, pulling your elbows down and back and keeping them close to your body.",
+    "Continue pulling until your chin is above the bar.",
+    "Pause for a moment at the top, then control the descent as you slowly lower your body back to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps",
+  "patterns": [
+    "overhead-hanging"
+  ]
+}

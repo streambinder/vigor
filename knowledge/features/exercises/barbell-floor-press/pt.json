@@ -1,0 +1,17 @@
+{
+  "name": "Supino no chão com barra",
+  "instructions": [
+    "Deite-se de costas no chão, com os joelhos flexionados e os pés apoiados no chão",
+    "Segure a barra na altura do peitoral, com uma pegada um pouco mais afastada que a largura dos ombros",
+    "Desça a barra até os tríceps tocarem o chão, fazendo uma breve pausa",
+    "Empurre a barra de volta até a extensão total dos braços, com controle",
+    "Mantenha as escápulas juntas e o core contraído durante todo o movimento"
+  ],
+  "aliases": [
+    "barra chão press"
+  ],
+  "sourceHash": {
+    "name": "7a6a15fe932a61cc67180570a3963596fee93b3a21df3ebc1aab2e7d36d7afcb",
+    "instructions": "eaa4467b5a5f4d0fa6e5c2e7857b254b5f2058610f8a3115cc45fcc5b45a6568"
+  }
+}

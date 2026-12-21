@@ -1,0 +1,16 @@
+{
+  "name": "壶铃交替摆动",
+  "instructions": [
+    "以双手摆动开始：屈髋——不是深蹲。",
+    "爆发地向前挺髋以驱动壶铃向上，并保持手臂放松。",
+    "在顶部，松开一只手并换握。",
+    "继续摆动，交替双手，同时全程保持髋部驱动。"
+  ],
+  "aliases": [
+    "壶铃 交替 摆动"
+  ],
+  "sourceHash": {
+    "name": "369c70e89745b24addf0bf278314edbac9465fd12daefca923cb18ba7b902b42",
+    "instructions": "c169e7da85da5fe19b94bbd91dc0d93d9e69503fe0f102a0baa6e158e2ab4a9b"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Rowing debout à la poulie",
+  "instructions": [
+    "Réglez le câble à hauteur de hanches.",
+    "Tenez-vous debout face à la machine, poitrine sortie, et tirez les poignées le long du corps.",
+    "Contractez fort les omoplates à la contraction.",
+    "Revenez de façon contrôlée."
+  ],
+  "aliases": [
+    "poulie debout tirage"
+  ],
+  "sourceHash": {
+    "name": "d0868aadc8ae013ef8e4fbd210becc0497a2176fdf265d0ce5f79d9a640b8a0d",
+    "instructions": "2d09687630f2f57f49c4c0bdede25b9891e934324de5155545ec5299f75c44b2"
+  }
+}

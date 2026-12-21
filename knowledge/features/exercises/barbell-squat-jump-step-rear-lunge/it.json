@@ -1,0 +1,19 @@
+{
+  "name": "Squat jump con bilanciere e affondo posteriore",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle, tenendo un bilanciere sulla parte alta della schiena, petto in fuori e core contratto.",
+    "Abbassati in uno squat flettendo le ginocchia e spingendo le anche indietro, spingendo le ginocchia in fuori sopra le punte dei piedi.",
+    "Esplodi in salita, spingendo con tutto il piede e saltando il più in alto possibile.",
+    "Atterra dolcemente sui piedi e fai subito un passo indietro con una gamba in un affondo inverso.",
+    "Abbassati finché la coscia anteriore è parallela al pavimento, mantenendo la schiena dritta.",
+    "Spingi dal tallone anteriore per tornare alla posizione di partenza.",
+    "Ripeti la sequenza di salto e affondo con l'altra gamba, continuando ad alternare le gambe."
+  ],
+  "aliases": [
+    "bilanciere squat salto step posteriore affondo"
+  ],
+  "sourceHash": {
+    "name": "43f39d10235e41889fb460d8d34f10d5146a7808c99f1a208b6ad702d0f9ab4b",
+    "instructions": "0aad6f8a5b8bcf205d83920401aa1c0b8a9cb14f0069238996df4454d5353305"
+  }
+}

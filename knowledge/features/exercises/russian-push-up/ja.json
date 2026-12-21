@@ -1,0 +1,16 @@
+{
+  "name": "ロシアン腕立て伏せ",
+  "instructions": [
+    "標準的な腕立て伏せの姿勢から始める",
+    "体を床に下ろす",
+    "前腕に落とす（前腕プランクのように）",
+    "手まで押し戻してスタートに戻る"
+  ],
+  "aliases": [
+    "russian プッシュ アップ"
+  ],
+  "sourceHash": {
+    "name": "0dc498ff767eaaf586757f7327e9abcc6c55f8b059ae5b349a1003e90a9e9198",
+    "instructions": "68bc88bae5d2fa88be3cf8f4cb505401fd20f3f5ec5fa80a432b55d1ecd5ecbf"
+  }
+}

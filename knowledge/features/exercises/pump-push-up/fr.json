@@ -1,0 +1,13 @@
+{
+  "name": "Pompe Pump",
+  "instructions": [
+    "Commencez en position de pompe standard",
+    "Descendez à mi-chemin",
+    "Effectuez des répétitions rapides de rebond sur une petite amplitude",
+    "Maintenez une tension constante sans verrouillage complet"
+  ],
+  "sourceHash": {
+    "name": "f61e53637382a77c73c4b3be4a2d6980b2b997c434d451d6f8156058bb4ce917",
+    "instructions": "5f83c50046b47d393e40021dfadaed53003bf0773e490431bdb1e46ba613062a"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Estiramiento del piriforme sentado",
+  "instructions": [
+    "Siéntate en el suelo con las piernas extendidas frente a ti",
+    "Flexiona la rodilla derecha y coloca el pie derecho por fuera de la rodilla izquierda",
+    "Coloca el codo izquierdo por fuera de la rodilla derecha y gira suavemente el torso hacia la derecha",
+    "Mantén el estiramiento durante 20-30 segundos, luego cambia de lado y repite"
+  ],
+  "aliases": [
+    "sentado piriforme estiramiento"
+  ],
+  "sourceHash": {
+    "name": "e1fa3b36ce1c46c346265222f3fe449ee0e07877256d083a7af30185d2eca98c",
+    "instructions": "88fbf3889bc972859d921aa5f2a210e75da46817be06d68bf5d63b10b49bbeb9"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Fente croisée d'équilibre TRX",
+  "instructions": [
+    "Tenez les poignées TRX pour l'équilibre et gardez le torse buste droit.",
+    "Reculez et croisez derrière votre jambe d'appui en fente curtsy.",
+    "Descendez en abaissant votre genou arrière tout droit jusqu'à ce qu'il touche presque le sol, en gardant votre genou avant au-dessus de votre cheville.",
+    "Revenez debout et répétez."
+  ],
+  "aliases": [
+    "trx croisement équilibre fente"
+  ],
+  "sourceHash": {
+    "name": "7d0bd39b15f9a72571bb68cedf4791a318a6f32b8dbd2c5694015fdf4f85bae1",
+    "instructions": "c5333f511b3efe0a0a063a612fb53361d163ee2c82fa2e02c05adb8184f2283f"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "barbell-seated-good-morning",
+  "name": "Barbell Seated Good Morning",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "core",
+    "glutes",
+    "back"
+  ],
+  "instructions": [
+    "Sit on a bench with your feet flat on the ground and a barbell resting on your upper back.",
+    "Keep your back straight and your chest up.",
+    "Slowly hinge forward at the hips with a flat back, lowering your torso towards the ground.",
+    "Pause for a moment at the bottom, then push through your heels to return to the starting position."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

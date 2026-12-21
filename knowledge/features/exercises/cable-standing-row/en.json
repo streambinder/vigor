@@ -1,0 +1,30 @@
+{
+  "id": "cable-standing-row",
+  "name": "Cable Standing Row",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Set the cable at hip height.",
+    "Stand facing the machine with your chest tall and pull the handles to your sides.",
+    "Squeeze your shoulder blades at the contraction.",
+    "Return with control."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

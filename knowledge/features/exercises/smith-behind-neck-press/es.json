@@ -1,0 +1,20 @@
+{
+  "name": "Press Tras Nuca en Máquina Smith",
+  "instructions": [
+    "Ajusta la altura del asiento de la máquina Smith para que la barra esté a la altura de los hombros",
+    "Ponte de pie con los pies a la anchura de los hombros y las rodillas ligeramente flexionadas",
+    "Agarra la barra con un agarre prono, ligeramente más ancho que la anchura de los hombros",
+    "Levanta la barra del rack y da un paso atrás, manteniendo una postura estable",
+    "Baja la barra hasta la parte posterior del cuello, manteniendo los codos apuntando hacia adelante",
+    "Empuja la barra hacia arriba por encima de la cabeza hasta que los brazos estén totalmente extendidos",
+    "Pausa un momento en la parte superior, luego baja lentamente la barra de nuevo a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "smith detrás cuello press"
+  ],
+  "sourceHash": {
+    "name": "54e10d0d7f6d7aad4446d61c729419008f3ca08e42b7b6268044d19cdb767d28",
+    "instructions": "a4a4c7fb9eb4f43424a9e30f6df529eeae55ace0f4725ba6b072b82187c33cff"
+  }
+}

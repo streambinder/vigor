@@ -1,0 +1,38 @@
+{
+  "id": "kettlebell-clean-and-jerk",
+  "name": "Kettlebell Clean and Jerk",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "olympic_weightlifting"
+  ],
+  "muscles": [
+    "shoulders",
+    "back",
+    "legs"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back",
+    "legs"
+  ],
+  "instructions": [
+    "Clean the kettlebell to the rack, exploding with your hips.",
+    "Dip and drive the kettlebell overhead.",
+    "Lock out overhead with a slight knee bend.",
+    "Lower the kettlebell to the rack and repeat."
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps"
+}

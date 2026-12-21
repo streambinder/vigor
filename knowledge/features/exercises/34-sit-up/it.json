@@ -1,0 +1,18 @@
+{
+  "name": "Sit-up 3/4",
+  "instructions": [
+    "Sdraiati supino con le ginocchia flesse e i piedi appoggiati a terra",
+    "Metti le mani dietro la testa con i gomiti rivolti verso l'esterno",
+    "Contraendo gli addominali, solleva lentamente la parte superiore del corpo da terra, flettendoti in avanti finché il busto non è a un angolo di 45 gradi",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente la parte superiore del corpo tornando alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "seduta su",
+    "addominali"
+  ],
+  "sourceHash": {
+    "name": "a9eae60b0bcac3527c9ec07ddb47b3fc687a7a0f0e6f80ec556e36cff8340114",
+    "instructions": "0b35ce3e053ca20d33d9f1af123d951b65ff2facf0e4c15adcc886cc9e7c2704"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Toque total",
+  "instructions": [
+    "Comece na posição de prancha",
+    "Toque o ombro oposto com uma mão",
+    "Toque o quadril, depois toque o chão na frente",
+    "Alterne as mãos e repita a sequência completa"
+  ],
+  "sourceHash": {
+    "name": "b0318c83c1ef2911f97093b242387dd9de7801ef1879259302bf9d0677c63a06",
+    "instructions": "281293318c0770728fabb3ed1a9ad29dda65016b5d2b43c7f5e467d571e6453b"
+  }
+}

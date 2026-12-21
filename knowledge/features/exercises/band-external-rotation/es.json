@@ -1,0 +1,16 @@
+{
+  "name": "Rotación externa con banda elástica",
+  "instructions": [
+    "Sujeta la banda elástica a la altura del codo con el brazo a un lado del cuerpo",
+    "Codo flexionado 90 grados",
+    "Gira el antebrazo hacia afuera contra la resistencia",
+    "Vuelve con control"
+  ],
+  "aliases": [
+    "banda externo rotación"
+  ],
+  "sourceHash": {
+    "name": "efa901439d40e39936abcbbbdebdee22c8ffdd3c644fa96c6efc69c3b0489f34",
+    "instructions": "fccedb7ee7adcc3a40e5caa554204d38075014a6f1ed6988dcad6bc9b1f93bdc"
+  }
+}

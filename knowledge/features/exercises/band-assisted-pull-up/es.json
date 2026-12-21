@@ -1,0 +1,17 @@
+{
+  "name": "Dominada asistida con banda elástica",
+  "instructions": [
+    "Fija la banda elástica a una barra de dominadas o a un punto de anclaje firme.",
+    "Pisa la banda elástica y agarra la barra con las palmas alejadas de ti, con las manos ligeramente más separadas que a la anchura de los hombros.",
+    "Cuelga desde un cuelgue con los brazos totalmente extendidos, manteniendo el core activado y los hombros activados, abajo y atrás.",
+    "Tira de tu cuerpo hacia la barra apretando los omóplatos y llevando los codos hacia abajo y atrás, hacia las caderas.",
+    "Sigue tirando hasta que la barbilla esté por encima de la barra y luego baja de nuevo a la posición inicial con control total del descenso."
+  ],
+  "aliases": [
+    "banda asistido jalón arriba"
+  ],
+  "sourceHash": {
+    "name": "79f43ad30f5052b1fd25a627d88949e1a669d9e70152f6136ed84e08ee1c688c",
+    "instructions": "e1e1fc2248e5fa13a7f05ec2a00b8fb8db8ba9e91386ff762a82421ecb9e3dbb"
+  }
+}

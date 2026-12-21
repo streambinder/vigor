@@ -1,0 +1,20 @@
+{
+  "name": "Kettlebell Double Jerk",
+  "instructions": [
+    "Stehe mit schulterbreit auseinander gestellten Füßen und halte eine Kettlebell in jeder Hand auf Schulterhöhe",
+    "Beuge deine Knie leicht und spanne deinen Core an",
+    "Drücke die Kettlebells über Kopf und strecke deine Arme vollständig",
+    "Beuge deine Knie und gehe schnell in eine Teilkniebeuge",
+    "Strecke explosiv deine Hüften und Knie und treibe die Kettlebells über Kopf",
+    "Strecke deine Arme vollständig durch und fange die Kettlebells über Kopf mit leicht gebeugten Knien",
+    "Stehe gerade auf und kehre zur Startposition zurück",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "Kettlebell doppelt Stoßen"
+  ],
+  "sourceHash": {
+    "name": "f318fcc2c2fb47c567f9fb43aad76476452e6d40471acffe656dd2558588868b",
+    "instructions": "4fc620a0c7d8e88f6213ce6cdfca8848bbf4a982b8c3a5dc9e6672b16db71fd7"
+  }
+}

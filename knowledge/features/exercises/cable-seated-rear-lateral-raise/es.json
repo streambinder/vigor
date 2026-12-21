@@ -1,0 +1,16 @@
+{
+  "name": "Elevación lateral posterior sentado en máquina de polea",
+  "instructions": [
+    "Siéntate en un banco frente a la máquina de polea con los pies planos en el suelo.",
+    "Agarra los agarres de la polea con un agarre prono y extiende los brazos rectos al frente.",
+    "Manteniendo los brazos rectos, guía con los codos y eleva lentamente los brazos hacia los lados hasta la altura de los hombros, hasta que estén paralelo al suelo.",
+    "Haz una pausa por un momento en la parte superior, luego controla el descenso mientras bajas lentamente los brazos de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "polea sentado posterior lateral elevación"
+  ],
+  "sourceHash": {
+    "name": "9013c161efdc9b4c3080b8f81b2c8723d8f4da6f60512c15cc5821efb827f615",
+    "instructions": "f6589301a24d4c9e53cd300f5ccd43a0a3d1c879e51462a38bd7b30569f1b0a1"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Rowing Meadows landmine",
+  "instructions": [
+    "Tenez-vous debout perpendiculaire à la barre en position décalée.",
+    "Faites une charnière aux hanches avec la poitrine sortie et saisissez l'extrémité de la barre avec votre main extérieure.",
+    "Tirez la barre vers votre hanche, en gardant votre coude près du corps, et contracter fort vos omoplates l'une contre l'autre.",
+    "Descendez la barre de façon contrôlée et répétez, puis changez de côté."
+  ],
+  "aliases": [
+    "landmine meadows tirage"
+  ],
+  "sourceHash": {
+    "name": "ef2cb973f39b02873b2010c2a97c038bf128cc36d72a3ddd9ddd7b882b5b3f11",
+    "instructions": "2c4d95e751626eaa6cef41dfe0ffe1561fdc1afe67fde22b3d90dcfb6c475359"
+  }
+}

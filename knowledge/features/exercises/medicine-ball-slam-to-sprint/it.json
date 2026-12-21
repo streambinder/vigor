@@ -1,0 +1,16 @@
+{
+  "name": "Slam con palla medica e sprint",
+  "instructions": [
+    "Stai in piedi con i piedi larghezza spalle tenendo una palla medica sopra la testa",
+    "Schianta la palla con forza a terra flettendo le anche",
+    "Subito dopo lo slam, fai uno sprint in avanti per 10-20 metri",
+    "Torna camminando alla posizione di partenza e ripeti per le ripetizioni desiderate"
+  ],
+  "aliases": [
+    "palla medica palla sbattuta scatto"
+  ],
+  "sourceHash": {
+    "name": "94fefb41db3a598b97b02bab680fa662b5a3e5ecc3fe09761f8ffb7a96caf6da",
+    "instructions": "c7381e6b6c8b979be5857a18b818610207e0bf02fc37f5ad4b5d4021f887bdd6"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Elevação lateral posterior inclinada com halteres",
+  "instructions": [
+    "Ajuste um banco inclinado em um ângulo de 45 graus.",
+    "Sente-se no banco com o peitoral contra o encosto e segure um haltere em cada mão.",
+    "Estenda os braços retos para baixo com as palmas viradas uma para a outra.",
+    "Mantendo uma leve flexão nos cotovelos, conduza com os cotovelos, não com as mãos, e eleve os braços para os lados até ficarem paralelos ao chão na altura dos ombros.",
+    "Faça uma pausa por um momento no topo, depois controle a descida enquanto abaixa lentamente os braços de volta à posição inicial."
+  ],
+  "aliases": [
+    "halter inclinado posterior lateral elevação"
+  ],
+  "sourceHash": {
+    "name": "9c6007da4d5f48991719979b9233acfba65a5bd513dfe3d92ff4b3c9e19362cc",
+    "instructions": "7988e081be1abaa3990f78107d6edbcf6bd2dfd759ea9a3f99e88b48dd374e7c"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "tap-all",
+  "name": "Tap All",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "core",
+    "chest"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "core",
+    "chest"
+  ],
+  "instructions": [
+    "Start in plank position",
+    "Tap opposite shoulder with one hand",
+    "Tap hip, then tap the floor in front",
+    "Alternate hands and repeat the full sequence"
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "either"
+}

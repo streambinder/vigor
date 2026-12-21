@@ -1,0 +1,38 @@
+{
+  "id": "dumbbell-one-arm-snatch",
+  "name": "Dumbbell One Arm Snatch",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "olympic_weightlifting",
+    "unilateral"
+  ],
+  "muscles": [
+    "core",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a dumbbell in one hand with an overhand grip.",
+    "Bend your knees slightly and hinge forward at the hips, keeping your back straight and chest up.",
+    "Lower the dumbbell toward the ground, keeping it close to your body.",
+    "Explosively extend your hips, knees, and ankles, driving the dumbbell upward in a straight line and keeping it close.",
+    "As it reaches shoulder height, quickly rotate your hand and punch it overhead as you pull under it, fully extending your arm.",
+    "Catch and lock it out overhead with a slight bend in your knees and hips, then lower it back down in a controlled manner and switch arms."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

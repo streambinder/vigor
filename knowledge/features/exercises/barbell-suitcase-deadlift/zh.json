@@ -1,0 +1,16 @@
+{
+  "name": "杠铃手提箱硬拉",
+  "instructions": [
+    "站在杠铃旁，握住其中部，髋部向后推，背部平直。",
+    "像提起手提箱一样举起杠铃，保持重量靠近身体。",
+    "站直，不要向侧倾斜，在锁定位置收紧臀肌。",
+    "受控地放下。"
+  ],
+  "aliases": [
+    "杠铃 行李箱 硬拉"
+  ],
+  "sourceHash": {
+    "name": "3cacd150bede34ce57ec810dd9a77df3d4f96bea85995a6d4f75516eeab2e6a9",
+    "instructions": "b8607008cb89543bd3a7154b7a1c32254eaddeef8ade2b70f53227ea9bfb9d02"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "L-Trazione alla sbarra",
+  "instructions": [
+    "Afferra la sbarra per trazioni con presa prona, leggermente più larga della larghezza spalle.",
+    "Resta appeso in dead hang con le braccia completamente distese e il corpo dritto.",
+    "Attiva dorsali e bicipiti per sollevare il corpo verso la sbarra, tirando i gomiti in basso e indietro e mantenendoli vicini al corpo.",
+    "Continua a tirare finché il mento è sopra la sbarra.",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente il corpo tornando alla posizione di partenza con controllo."
+  ],
+  "aliases": [
+    "l trazione su"
+  ],
+  "sourceHash": {
+    "name": "cb0eee656f80a331a808264a6b55fc87be6a3136c56e694837da68de8e39f3fc",
+    "instructions": "8ba71c3f0ed0f19d104aa114943b07dc7aabc4dcb4cbf41f64375462012591c6"
+  }
+}

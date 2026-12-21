@@ -1,0 +1,16 @@
+{
+  "name": "俯卧撑保持",
+  "instructions": [
+    "从标准俯卧撑姿势起始",
+    "将身体放低到俯卧撑的底部",
+    "在底部位置保持规定时间",
+    "推回起始位置"
+  ],
+  "aliases": [
+    "保持 推 上"
+  ],
+  "sourceHash": {
+    "name": "2f4f5e08c24f4135c316e824d4de7265fa971050796b2deb65a65ee0c9ec7337",
+    "instructions": "fefc4869ca496d8a6c598be2b0552ae7a8c7c955c44c5b2157bc61cb74d27f6e"
+  }
+}

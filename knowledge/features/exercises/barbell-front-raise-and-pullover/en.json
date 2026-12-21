@@ -1,0 +1,35 @@
+{
+  "id": "barbell-front-raise-and-pullover",
+  "name": "Barbell Front Raise And Pullover",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Push",
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and hold a barbell with an overhand grip, palms facing down.",
+    "Keep your arms straight and raise the barbell in front of you to shoulder height without swinging it.",
+    "Pause at the top, then slowly lower the barbell back to the starting position.",
+    "Next, lower the barbell behind your head, keeping your arms straight.",
+    "Pause at the bottom, then raise the barbell back to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

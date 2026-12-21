@@ -1,0 +1,32 @@
+{
+  "id": "cable-reverse-one-arm-curl",
+  "name": "Cable Reverse One Arm Curl",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand facing a cable machine with your feet shoulder-width apart.",
+    "Grasp the cable handle with an underhand grip, palm facing down, and keep your wrist neutral.",
+    "Keep your elbow pinned close to your side and slowly curl your forearm up towards your shoulder, controlling the movement.",
+    "Pause for a moment at the top, then slowly lower your forearm back down to the starting position under control."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

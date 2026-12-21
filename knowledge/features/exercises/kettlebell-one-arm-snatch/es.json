@@ -1,0 +1,17 @@
+{
+  "name": "Arrancada a un brazo con pesa rusa",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, sosteniendo una pesa rusa en una mano entre tus piernas.",
+    "Flexiona ligeramente las rodillas y haz bisagra de cadera, bajando la pesa rusa hacia el suelo.",
+    "Extiende explosivamente caderas y rodillas, usando el impulso para balancear la pesa rusa hacia tu hombro.",
+    "Cuando la pesa rusa alcance la altura del hombro, gira la mano y empújala directamente hacia arriba por encima de la cabeza, bloqueando el brazo por encima de la cabeza.",
+    "Baja la pesa rusa de nuevo entre tus piernas."
+  ],
+  "aliases": [
+    "kettlebell un brazo arrancada"
+  ],
+  "sourceHash": {
+    "name": "5247f5a045086e945862c354daf27597033eda2fc16ae4eef8983e67e942a632",
+    "instructions": "e7a7beb3a4f615d6ebe5d7436bc4adaa0eb9354a9433ac29dc44fec05dc0b4fd"
+  }
+}

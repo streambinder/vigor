@@ -1,0 +1,18 @@
+{
+  "name": "Traction debout assistée",
+  "instructions": [
+    "Réglez la machine aux réglages de poids et de hauteur souhaités.",
+    "Tenez-vous debout face à la machine, pieds écartés à largeur d'épaules.",
+    "Saisissez les poignées en prise en pronation, légèrement plus écartées à largeur d'épaules.",
+    "Engagez les grands dorsaux et les biceps, et tirez-vous vers le haut vers les poignées, en tirant les coudes vers le bas et en arrière.",
+    "Faites une pause un instant en haut, en contractant fort les muscles du dos.",
+    "Redescendez-vous lentement à la position de départ."
+  ],
+  "aliases": [
+    "assisté debout traction haut"
+  ],
+  "sourceHash": {
+    "name": "ab53ced08133873e5383f3dc9f1b76c2a1ae1a9719e35f454ec8842392da05d9",
+    "instructions": "4f72a25ff2e14e010e9f0c0e94115f36a2a06e385ed8a2cb867fae004bb50e59"
+  }
+}

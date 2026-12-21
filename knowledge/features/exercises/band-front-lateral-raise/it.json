@@ -1,0 +1,16 @@
+{
+  "name": "Alzate frontali e laterali con banda elastica",
+  "instructions": [
+    "Stai in piedi con i piedi alla larghezza spalle e tieni la banda elastica davanti alle cosce con i palmi rivolti in basso.",
+    "Mantieni le braccia dritte e solleva la banda elastica davanti a te finché le braccia sono parallele al pavimento.",
+    "Fai una pausa per un momento nella posizione alta.",
+    "Abbassa lentamente la banda elastica tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "elastico frontale laterale alzata"
+  ],
+  "sourceHash": {
+    "name": "c377ed7387b8b785ef6db64759d0ad41082a46b63b0aae160f824a6d6733f005",
+    "instructions": "b70d01f5e7fb1c970e95f6da468aa6ad67c029fef22c9562166b182798108a62"
+  }
+}

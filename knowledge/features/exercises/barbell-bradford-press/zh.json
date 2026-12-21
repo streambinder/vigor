@@ -1,0 +1,16 @@
+{
+  "name": "杠铃布拉德福德推举",
+  "instructions": [
+    "将杠铃推至刚好过头",
+    "将杠铃降至头部后方至上背部",
+    "将杠铃推回过头",
+    "降至身前并重复"
+  ],
+  "aliases": [
+    "杠铃 bradford 推举"
+  ],
+  "sourceHash": {
+    "name": "4ef5f659a853a2fc995724692956750c06a9c2aa45f930d9ecfbb3edaadd46a1",
+    "instructions": "e6c8234502c6f7e6a5f02ddcef85b338fe7276fdd84bea4c758bf052406995bb"
+  }
+}

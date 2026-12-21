@@ -1,0 +1,18 @@
+{
+  "name": "Curl biceps intérieur incliné avec haltères",
+  "instructions": [
+    "Asseyez-vous sur un banc incliné avec un haltère dans chaque main, paumes face à face.",
+    "Posez vos bras sur le banc, en laissant vos coudes pendre vers le bas et vos paumes tournées vers l'avant.",
+    "En gardant vos bras immobiles, expirez et faites un curl avec les poids sans les balancer en contractant vos biceps.",
+    "Continuez à lever les haltères jusqu'à ce que vos biceps soient complètement contractés et que les haltères soient à hauteur des épaules.",
+    "Tenez la position contractée pendant une brève pause en contractant fort vos biceps.",
+    "Inspirez et redescendez lentement les haltères à la position de départ."
+  ],
+  "aliases": [
+    "haltère incliné interne biceps curl"
+  ],
+  "sourceHash": {
+    "name": "d46ffb5395f3631690580a1fc47b9056cbb639207032c8d2d80a601342ae6a57",
+    "instructions": "ed75f8040608ac1a8793664e546ae4636fc992f73ee13539a781280a03f73a6a"
+  }
+}

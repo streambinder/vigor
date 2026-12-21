@@ -1,0 +1,17 @@
+{
+  "name": "Bicicleta aérea",
+  "instructions": [
+    "Túmbate boca arriba con las manos colocadas detrás de la cabeza",
+    "Levanta las piernas del suelo y flexiona las rodillas en un ángulo de 90 grados",
+    "Lleva el codo derecho hacia la rodilla izquierda mientras estiras simultáneamente la pierna derecha",
+    "Vuelve a la posición inicial y repite el movimiento en el lado opuesto, llevando el codo izquierdo hacia la rodilla derecha mientras estiras la pierna izquierda",
+    "Continúa alternando lados en un movimiento de pedaleo durante el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "aire bici"
+  ],
+  "sourceHash": {
+    "name": "0fff02a8fed9da17b859fcdfe944e2cf90b92b8cbf1644f7abca40f9b48a9f7e",
+    "instructions": "5da346afc145e817ad588c7464de77372be346d45cda02ab4cf290a31d3328bd"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Pull-through à la poulie (avec corde)",
+  "instructions": [
+    "Debout, dos à la poulie, pieds écartés à largeur d'épaules",
+    "Saisir la corde de tirage des deux mains et avancer, en créant une tension dans le câble",
+    "Fléchir aux hanches et descendre le haut du corps jusqu'à ce qu'il soit parallèle au sol, en gardant le dos droit",
+    "Engager les fessiers et les ischio-jambiers pour ramener le corps à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "poulie traction corde"
+  ],
+  "sourceHash": {
+    "name": "53987228879f15e9e9aa65bf35f83cd8d866fc1a5c490a4a49a3bf80a7083ca6",
+    "instructions": "8fee764a10187130d141cbc2802dcab4ab573745a0be615de2b7b2b02774c23b"
+  }
+}

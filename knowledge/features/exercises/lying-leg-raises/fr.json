@@ -1,0 +1,16 @@
+{
+  "name": "Relevé de jambes allongé",
+  "instructions": [
+    "Allongez-vous à plat sur le dos, jambes tendues",
+    "Placez les mains sous les hanches pour vous soutenir",
+    "Levez les deux jambes ensemble jusqu'à la verticale en les gardant tendues",
+    "Redescendez les jambes sans toucher le sol"
+  ],
+  "aliases": [
+    "allongé jambe élévations"
+  ],
+  "sourceHash": {
+    "name": "72522dfe1f2e0ba9f757d4f4ab78902c760e7c21998c717ce18666be42196622",
+    "instructions": "532e6aba14f0f60de54ad7ecbedc4877142b72110f64601951ab28ec49a0a6ee"
+  }
+}

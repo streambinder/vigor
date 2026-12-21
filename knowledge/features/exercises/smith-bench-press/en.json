@@ -1,0 +1,37 @@
+{
+  "id": "smith-bench-press",
+  "name": "Smith Bench Press",
+  "equipment": [
+    "bench",
+    "smith machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "arms",
+    "shoulders"
+  ],
+  "instructions": [
+    "Adjust the height of the Smith machine bar to chest level.",
+    "Lie flat on the bench with your feet firmly planted on the ground and your shoulder blades retracted.",
+    "Grip the bar with an overhand grip slightly wider than shoulder-width apart.",
+    "Unrack the bar and lower it towards your chest, keeping your elbows tucked in at about 45 degrees.",
+    "Pause for a moment when the bar touches your chest.",
+    "Drive through your chest to push the bar back up to the starting position, fully extending your arms."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

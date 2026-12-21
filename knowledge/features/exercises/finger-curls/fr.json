@@ -1,0 +1,16 @@
+{
+  "name": "Curl des doigts",
+  "instructions": [
+    "Asseyez-vous sur un banc avec les pieds à plat au sol et tenez une barre avec une prise en supination, paumes vers le haut.",
+    "Appuyez vos avant-bras sur vos cuisses, en laissant vos poignets pendre au-delà du bord.",
+    "Enroulez lentement vos doigts vers vos paumes, en serrant fort la barre sans balancer le poids.",
+    "Tenez la contraction un moment, puis relâchez lentement vos doigts pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "doigt curl"
+  ],
+  "sourceHash": {
+    "name": "8ce726076b0406a6d9030142cd36bab737e0597aad0840f93c72e1a6025b412f",
+    "instructions": "e4633a66d9d27cb645492645f5c189ccddfe0045a4d84e11dad4854058c92f20"
+  }
+}

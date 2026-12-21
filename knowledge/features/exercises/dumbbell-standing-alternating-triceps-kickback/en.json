@@ -1,0 +1,31 @@
+{
+  "id": "dumbbell-standing-alternating-triceps-kickback",
+  "name": "Dumbbell Standing Alternating Triceps Kickback",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a dumbbell in each hand.",
+    "Bend your knees slightly and hinge forward at the hips, keeping your back straight.",
+    "Keeping your elbows pinned at your sides, extend one arm straight back.",
+    "Pause and squeeze your triceps at full extension, then control the return as you slowly lower the dumbbell to the starting position.",
+    "Repeat with the other arm, alternating sides with each repetition."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Iperestensione",
+  "instructions": [
+    "Regola la panca per iperestensioni in modo che la parte superiore delle cosce appoggi sul cuscinetto e i piedi siano fissati.",
+    "Incrocia le braccia sul petto o metti le mani dietro la testa, mantenendo il collo neutro.",
+    "Fletti le anche per abbassare la parte superiore del corpo verso il pavimento, mantenendo la schiena dritta.",
+    "Fai una breve pausa in basso, poi solleva la parte superiore del corpo fino ad allinearla con le gambe, contraendo i glutei in alto senza iperestendere."
+  ],
+  "aliases": [
+    "Rückenstrecker",
+    "iperestensioni"
+  ],
+  "sourceHash": {
+    "name": "60ac8fb184caaa40a602b11f6374c623f96e613ac9ac3a2dbf8345fcf411aadc",
+    "instructions": "647ae314c7166ffb8e641dc42e86d412a9e4cc772cb053904ba0ecd05811b8b9"
+  }
+}

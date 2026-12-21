@@ -1,0 +1,17 @@
+{
+  "name": "Flexão de braço suspensa",
+  "instructions": [
+    "Encontre uma fita de suspensão e ajuste-a em uma altura adequada.",
+    "Fique em pé de costas para o ponto de ancoragem e segure as manoplas com pegada por cima.",
+    "Caminhe com os pés para a frente, inclinando o corpo para a frente até que seu peso seja sustentado pela fita de suspensão.",
+    "Mantenha o corpo reto da cabeça aos calcanhares, contraia o core e abaixe o peitoral em direção às manoplas com os cotovelos a 45 graus.",
+    "Empurre com o peitoral e os braços para voltar à posição inicial."
+  ],
+  "aliases": [
+    "suspenso empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "01feb71d57bd481176097616dc0988b8a32847a19d33cc7c1009759bdd77ad5e",
+    "instructions": "bd9466d69ebbcdc616fdcea98177fd04d8814c1ba1fd1614ed72f9063c3619c8"
+  }
+}

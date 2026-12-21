@@ -1,0 +1,17 @@
+{
+  "name": "双臂抱胸仰卧起坐",
+  "instructions": [
+    "平躺仰卧，膝盖弯曲，双脚平放在地面",
+    "双臂在胸前交叉",
+    "收紧腹肌，将上半身抬离地面并向膝盖靠近",
+    "在顶部暂停片刻，然后缓慢地将上半身放回起始位置",
+    "重复至目标次数"
+  ],
+  "aliases": [
+    "坐 上 双臂 胸"
+  ],
+  "sourceHash": {
+    "name": "db85e89efe4802040449b3e8bb814c0b19a1b62cec7f0f654f9f2f2d88b3bd9c",
+    "instructions": "1502fcce2ddcbda00988b68503f93916da7df39492caf92f0dad6f9dfac84a08"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "케이블 오버헤드 트라이셉스 익스텐션",
+  "instructions": [
+    "케이블을 높게 설정하고 반대 방향을 보세요",
+    "팔꿈치를 굽힌 채 머리 뒤에서 로프를 잡으세요",
+    "손을 앞쪽과 위쪽으로 밀며 팔꿈치를 펴세요",
+    "컨트롤하며 돌아오세요"
+  ],
+  "aliases": [
+    "케이블 오버헤드 트라이셉스 익스텐션"
+  ],
+  "sourceHash": {
+    "name": "4ddcec16f7e3ba4128a6b97dca7025e1ebfc853fb6f9d2d52c2ccd740e51321e",
+    "instructions": "43272152a8ac09ab93dbb4b3daf8016788eacb197fd33e22bda214cca356be4c"
+  }
+}

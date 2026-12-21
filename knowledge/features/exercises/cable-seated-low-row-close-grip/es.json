@@ -1,0 +1,16 @@
+{
+  "name": "Remo bajo sentado en máquina de polea agarre cerrado",
+  "instructions": [
+    "Siéntate en el remo en máquina de polea con un agarre cerrado y mantén el pecho erguido.",
+    "Tira del agarre hacia tu pecho inferior.",
+    "Aprieta los omóplatos.",
+    "Extiende los brazos con control."
+  ],
+  "aliases": [
+    "polea sentado bajo remo cerrado agarre"
+  ],
+  "sourceHash": {
+    "name": "814ac0205f21d91f9b99779e148fb6915525aae04662818c47992e5e7be1c749",
+    "instructions": "8e1ed4717e449f74cd6428d8f1fc5e20b5b356f2b4c532ed002651b9e5bea455"
+  }
+}

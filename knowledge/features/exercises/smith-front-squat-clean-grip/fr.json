@@ -1,0 +1,17 @@
+{
+  "name": "Front Squat (prise épaulé) à la machine Smith",
+  "instructions": [
+    "Installer la machine Smith avec la barre à hauteur des épaules et se tenir debout face à elle, pieds écartés à largeur d'épaules.",
+    "Saisir la barre en prise en pronation légèrement plus large que la largeur d'épaules, reculer d'un pas, et la placer sur l'avant des épaules, en appui sur les clavicules et les deltoïdes.",
+    "Garder la poitrine sortie, le dos droit et la sangle abdominale engagée.",
+    "Descendre le corps en fléchissant les genoux et les hanches comme pour s'asseoir en arrière sur une chaise, en poussant les genoux vers l'extérieur au-dessus des orteils, jusqu'à ce que les cuisses soient parallèles au sol ou légèrement en dessous.",
+    "Marquer une pause un instant, puis pousser dans les talons pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "smith avant squat épaulé prise"
+  ],
+  "sourceHash": {
+    "name": "fe1d06e56d7ca8cfa3d17b494516963885c73a649b3439b0c265544916b76b0f",
+    "instructions": "a8f25340e140b8dbc7861a646916ff5ca93de3f6f247dbb0ecef158456e924a8"
+  }
+}

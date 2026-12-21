@@ -1,0 +1,32 @@
+{
+  "id": "band-single-leg-reverse-calf-raise",
+  "name": "Band Single Leg Reverse Calf Raise",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet hip-width apart and place the band around the ball of your foot.",
+    "Hold onto a stable object for balance.",
+    "Slowly raise your heel off the ground, lifting your body weight onto the ball of your foot.",
+    "Pause and squeeze at the top, then slowly lower your heel with control to a full stretch at the bottom."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Elevación lateral con mancuernas",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y sostén una mancuerna en cada mano, palmas hacia el cuerpo, manteniendo la espalda recta y el core activado.",
+    "Eleva los brazos hacia los lados, guiando con los codos, no con las manos, con una ligera flexión en los codos, hasta que queden paralelos al suelo a la altura de los hombros, no más alto.",
+    "Haz una pausa un momento arriba.",
+    "Baja lentamente los brazos de vuelta a la posición inicial; controla el descenso y no dejes caer las mancuernas."
+  ],
+  "aliases": [
+    "mancuerna lateral elevación",
+    "elevaciones laterales"
+  ],
+  "sourceHash": {
+    "name": "92fec2969ceb3a86a19f72b7d1fc24289d39dd63a6954a9ebe3009f827ced51e",
+    "instructions": "d3f052641b98110f062bdad476b1f42a9ad54626a2d1915b7cba6c4c0db4137e"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "single-leg-glute-bridge",
+  "name": "Single Leg Glute Bridge",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "glutes"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Lie on your back with one foot flat and the other leg extended.",
+    "Drive through the grounded heel to lift your hips and squeeze your glutes at the top.",
+    "Keep your hips level throughout the movement.",
+    "Lower your hips back down and repeat."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Squat jerk",
+  "instructions": [
+    "Inizia con il bilanciere appoggiato sulle spalle, piedi a larghezza spalle, petto in fuori e core contratto.",
+    "Abbassati in uno squat, mantenendo il petto in fuori e spingendo le ginocchia in fuori sopra le punte dei piedi.",
+    "In basso, spingi in modo esplosivo da tutto il piede e spingi il bilanciere sopra la testa.",
+    "Quando il bilanciere raggiunge il picco, scendi rapidamente in posizione sfalsata, un piede avanti e un piede indietro.",
+    "Afferra il bilanciere sopra la testa con le braccia completamente distese e il ginocchio posteriore che tocca leggermente il suolo.",
+    "Alzati dalla posizione sfalsata, unendo i piedi, poi abbassa il bilanciere sulle spalle."
+  ],
+  "aliases": [
+    "squat spinta"
+  ],
+  "sourceHash": {
+    "name": "2d9f2ca7aa278a0a28e8d848bac04280e711338d36f1881730a462cc9c60aa10",
+    "instructions": "eb54fc1202a1d197d094378c536a483ff56774f49654e9c5ae59f32a504dc962"
+  }
+}

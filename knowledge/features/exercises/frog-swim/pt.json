@@ -1,0 +1,16 @@
+{
+  "name": "Nado Sapo",
+  "instructions": [
+    "Deite-se de bruços com os braços estendidos para a frente",
+    "Levante o peitoral e as pernas do chão",
+    "Varra os braços para trás em um movimento de nado peito enquanto flexiona os joelhos para fora",
+    "Estenda os braços para a frente novamente e repita"
+  ],
+  "aliases": [
+    "frog natação"
+  ],
+  "sourceHash": {
+    "name": "e3e1318ae5167b833b5fb063cfef0c412c90702c2e00124f451d30d8b66b2d2a",
+    "instructions": "ee405960709a286217866f3bf92d270818a3ff6fd251c8badcf5050def2a66d5"
+  }
+}

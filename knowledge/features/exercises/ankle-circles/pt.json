@@ -1,0 +1,16 @@
+{
+  "name": "Círculos com os tornozelos",
+  "instructions": [
+    "Sente-se no chão com as pernas estendidas na frente",
+    "Levante uma perna do chão e gire o tornozelo em movimento circular",
+    "Faça o número desejado de círculos em uma direção, depois troque para a outra direção",
+    "Repita com a outra perna"
+  ],
+  "aliases": [
+    "tornozelo círculos"
+  ],
+  "sourceHash": {
+    "name": "75eea2334177260963d56a4b9803dba592eb5e8ddfca2613f83eafc2b3eb9e94",
+    "instructions": "78c0ceb9fb5c11b5f74b055cb02888a93c93628f2ed7c7e64d3484c6e3b53728"
+  }
+}

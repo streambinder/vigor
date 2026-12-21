@@ -1,0 +1,35 @@
+{
+  "id": "barbell-jm-press",
+  "name": "Barbell JM Press",
+  "equipment": [
+    "barbell",
+    "bench"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Push",
+    "Isolation"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [
+    "chest",
+    "shoulders"
+  ],
+  "instructions": [
+    "Lower barbell toward chin with elbows pointing up",
+    "Hybrid of close grip press and skull crusher",
+    "Press back to lockout",
+    "Emphasizes triceps"
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

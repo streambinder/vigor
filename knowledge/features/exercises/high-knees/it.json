@@ -1,0 +1,16 @@
+{
+  "name": "Ginocchia alte",
+  "instructions": [
+    "Corri sul posto portando le ginocchia in alto",
+    "Porta le ginocchia all'altezza delle anche a ogni passo",
+    "Muovi le braccia con un movimento di corsa",
+    "Mantieni un tempo rapido"
+  ],
+  "aliases": [
+    "alto ginocchia"
+  ],
+  "sourceHash": {
+    "name": "08856e0fa2c087450db70173b0cf18dafefafc1c141f24d82898c81e215bf0df",
+    "instructions": "02671e2c5d3fd6bcac89974076fefc86516386b1a5cd5868fc2f99fb90658d7c"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Pushdown ai cavi (con corda)",
+  "instructions": [
+    "Collega una corda a una carrucola alta su una macchina ai cavi",
+    "Mettiti in piedi di fronte alla macchina con i piedi alla larghezza spalle e le ginocchia leggermente flesse",
+    "Afferra la corda con una presa prona, palmi uno di fronte all'altro",
+    "Mantieni i gomiti vicini ai fianchi e le braccia superiori ferme durante tutto l'esercizio",
+    "Espira e spingi la corda verso il basso distendendo i gomiti finché le braccia sono completamente distese",
+    "Fai una pausa per un momento, poi inspira e torna lentamente alla posizione di partenza lasciando flettere i gomiti",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "cavo pushdown corda"
+  ],
+  "sourceHash": {
+    "name": "d53d8a30b46826fa2d82dde630855b3ec26e7b798c0748465388350a936f6584",
+    "instructions": "58f90a0b4afc278eed463cdbd82a17490c69b14d6de0717bb56f4c342f80d4ab"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Plank inverso",
+  "instructions": [
+    "Siediti con le gambe distese e le mani dietro le anche.",
+    "Spingi verso l'alto, sollevando le anche finché il corpo forma una linea dritta.",
+    "Mantieni le braccia dritte, contrai i glutei e contrai il core, e non lasciare che le anche cedano.",
+    "Mantieni la tenuta per la durata prevista."
+  ],
+  "aliases": [
+    "inverso plank"
+  ],
+  "sourceHash": {
+    "name": "3d133432d26e346179de3188bb0e153b86160f72b1c045f612c42ed929263e05",
+    "instructions": "7e3ac4d170cbb83fa1100b614018c3ab4a149d329bccf3e9c2c6554e6d9da526"
+  }
+}

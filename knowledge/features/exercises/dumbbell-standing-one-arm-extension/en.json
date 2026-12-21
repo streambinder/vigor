@@ -1,0 +1,37 @@
+{
+  "id": "dumbbell-standing-one-arm-extension",
+  "name": "Dumbbell Standing One Arm Extension",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a dumbbell in one hand",
+    "Raise the dumbbell overhead, fully extending your arm",
+    "Keep your upper arm close to your head and perpendicular to the ground",
+    "Slowly lower the dumbbell behind your head, bending your elbow",
+    "Pause for a moment, then raise the dumbbell back to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

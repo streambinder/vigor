@@ -1,0 +1,17 @@
+{
+  "name": "Curl spider inverso con mancuernas",
+  "instructions": [
+    "Ponte de pie erguido con una mancuerna en cada mano, palmas hacia tu cuerpo y brazos totalmente extendidos.",
+    "Manteniendo la parte superior de los brazos inmóvil y los codos pegados a los lados del cuerpo, exhala y haz curl con los pesos sin balancearlos mientras contraes los bíceps.",
+    "Continúa elevando las mancuernas hasta que tus bíceps estén totalmente contraídos y las mancuernas estén a la altura de los hombros.",
+    "Mantén la posición contraída durante una breve pausa mientras aprietas los bíceps.",
+    "Inhala y baja lentamente las mancuernas de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna inverso spider curl"
+  ],
+  "sourceHash": {
+    "name": "c25500b646adf87878dad4c5a784faff540c15895bf7156171ed5297c396cc21",
+    "instructions": "14b445c6ad91400512f78341f7eadd34a308e3775305e86d82cb4b2593e27cbd"
+  }
+}

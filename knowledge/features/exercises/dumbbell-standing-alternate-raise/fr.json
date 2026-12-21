@@ -1,0 +1,19 @@
+{
+  "name": "Élévation alternée debout avec haltères",
+  "instructions": [
+    "Se tenir debout, pieds écartés à largeur d'épaules, en tenant un haltère dans chaque main, paumes face au corps",
+    "Garder le dos droit et la sangle abdominale engagée",
+    "Lever un haltère sur le côté, en gardant le bras tendu et la paume vers le bas",
+    "Continuer à lever jusqu'à ce que le bras soit parallèle au sol",
+    "Faire une pause un instant en haut, puis descendre lentement l'haltère jusqu'à la position de départ",
+    "Répéter avec l'autre bras",
+    "Alterner entre les bras pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère debout alterné élévation"
+  ],
+  "sourceHash": {
+    "name": "981b28095f570c30426a6ec8c61232853830b4398ff0f3d9c48c639298c82eea",
+    "instructions": "5914b6c1325fe789c7fc96f8c7b010769b76e309d35b140ad04ab7f1e893bb71"
+  }
+}

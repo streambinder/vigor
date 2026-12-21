@@ -1,0 +1,17 @@
+{
+  "name": "Saut en profondeur vers saut en longueur sans élan",
+  "instructions": [
+    "Tenez-vous debout sur une box ou une plateforme solide, orteils près du bord",
+    "Descendez de la box et atterrissez en douceur sur les deux pieds, genoux fléchis",
+    "Dès l'atterrissage, poussez de façon explosive vers l'avant en un saut en longueur sans élan maximal",
+    "Atterrissez en douceur genoux fléchis et absorbez l'impact",
+    "Revenez en marchant à la box et répétez pour les répétitions souhaitées"
+  ],
+  "aliases": [
+    "profond saut large saut"
+  ],
+  "sourceHash": {
+    "name": "d72aca18d248326a136984e0625dbad4510b45fc44ffe8b7c765d1efe5187061",
+    "instructions": "e22ead1391711a4b84d63d44b2499db9281d98991209f1937647ad3fcb9fa687"
+  }
+}

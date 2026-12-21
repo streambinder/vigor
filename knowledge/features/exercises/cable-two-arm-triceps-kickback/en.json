@@ -1,0 +1,30 @@
+{
+  "id": "cable-two-arm-triceps-kickback",
+  "name": "Cable Two Arm Triceps Kickback",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and knees slightly bent.",
+    "Hold the cable handle in each hand with your palms facing inwards, arms bent at a 90-degree angle, and elbows pinned at your sides.",
+    "Keeping your upper arms stationary, extend your forearms backwards until your arms are fully extended, and squeeze your triceps at full extension.",
+    "Pause for a moment, then control the return as you slowly go back to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

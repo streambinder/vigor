@@ -1,0 +1,16 @@
+{
+  "name": "Barra fixa supinada (pegada paralela fechada)",
+  "instructions": [
+    "Pendure-se em uma barra fixa com pegada paralela fechada, palmas viradas para você, começando em suspensão na barra.",
+    "Contraia os músculos das costas e puxe o corpo para cima em direção à barra, puxando o peitoral em direção à barra e mantendo os cotovelos junto ao corpo.",
+    "Continue puxando até o queixo ficar acima da barra.",
+    "Faça uma pausa por um momento no topo, depois controle a descida enquanto abaixa lentamente o corpo de volta à posição inicial."
+  ],
+  "aliases": [
+    "queixo cima fechado paralelo pegada"
+  ],
+  "sourceHash": {
+    "name": "e2b3479bdc6e4ae3ab63e9a7f0c874fa52c475f54867ca9e10dad783be9015a8",
+    "instructions": "bbd926c266263ff51ed0eb19679f6bab9be4bdefcef96ccc9fcb5b1233049b7d"
+  }
+}

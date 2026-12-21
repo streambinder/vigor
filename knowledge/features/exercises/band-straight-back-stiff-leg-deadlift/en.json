@@ -1,0 +1,35 @@
+{
+  "id": "band-straight-back-stiff-leg-deadlift",
+  "name": "Band Straight Back Stiff Leg Deadlift",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "legs"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and place the band around your upper legs.",
+    "Hold the band with both hands in front of your thighs, palms facing your body, and keep it close to your body.",
+    "Keeping your back flat and knees slightly bent, push your hips back and hinge to lower the band toward the ground, feeling the stretch in your hamstrings.",
+    "Engage your glutes and hamstrings to lift back to the starting position, squeezing your glutes at lockout."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

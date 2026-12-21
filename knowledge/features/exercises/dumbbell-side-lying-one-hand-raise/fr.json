@@ -1,0 +1,17 @@
+{
+  "name": "Élévation à une main couché sur le côté haltère",
+  "instructions": [
+    "Allongez-vous sur le côté avec les jambes tendues et la tête soutenue par votre bras",
+    "Tenez un haltère dans votre main du dessus avec la paume vers le bas",
+    "En gardant votre bras tendu, levez l'haltère jusqu'à hauteur des épaules",
+    "Faites une pause un instant en haut, puis abaissez lentement l'haltère pour revenir à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité, puis changez de côté"
+  ],
+  "aliases": [
+    "haltère latéral allongé un main élévation"
+  ],
+  "sourceHash": {
+    "name": "19a4e9d39e3d619b9bba791ce7743597bd59be664b51fcf754d1f9e1f4a1b164",
+    "instructions": "46413b98c30694492f182f276020e88977c747a3ab593e7a6f54434c5a699654"
+  }
+}

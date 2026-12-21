@@ -1,0 +1,17 @@
+{
+  "name": "Estensione alternata da sdraiato con manubri",
+  "instructions": [
+    "Sdraiati sulla panca piana con un manubrio in ciascuna mano, palmi uno di fronte all'altro",
+    "Distendi le braccia dritte verso l'alto sopra il petto, mantenendo i gomiti leggermente flessi",
+    "Abbassa un manubrio verso la testa, flettendo il gomito, mentre mantieni l'altro braccio disteso",
+    "Fai una pausa per un momento in basso, poi solleva il manubrio fino alla posizione di partenza",
+    "Ripeti con l'altro braccio, alternando i lati per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "manubrio sdraiato alternato estensione"
+  ],
+  "sourceHash": {
+    "name": "6b95c77a3dcf23fe6508ec502e9e12a809286d2a9a086ef57497c19970824a94",
+    "instructions": "6beb5752209d0ca794df6333a7f98965fdd42d1484cba9ec47c09e5fdca520f8"
+  }
+}

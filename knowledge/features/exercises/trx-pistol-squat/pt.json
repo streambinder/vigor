@@ -1,0 +1,16 @@
+{
+  "name": "Pistol Squat TRX",
+  "instructions": [
+    "Segure as manoplas do TRX e fique em pé em uma perna, mantendo o peito alto e o abdômen travado.",
+    "Estenda a perna livre na frente de você.",
+    "Desça em um agachamento com uma perna o mais fundo possível, empurrando o joelho para fora sobre os dedos dos pés e pressionando por todo o pé.",
+    "Use as alças para auxílio no equilíbrio conforme necessário."
+  ],
+  "aliases": [
+    "trx pistol agachamento"
+  ],
+  "sourceHash": {
+    "name": "7a43ac74f7533aa0458327c59276a59126ebafe724d5d7284d526d6f36b616f4",
+    "instructions": "4b998b19ef1009e579b6f0cb4ef7374f21c50e917a3886c39f2b729dd0db85a8"
+  }
+}

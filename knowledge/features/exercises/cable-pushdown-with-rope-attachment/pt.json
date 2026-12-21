@@ -1,0 +1,19 @@
+{
+  "name": "Tríceps na polia (com corda para tríceps)",
+  "instructions": [
+    "Conecte uma corda para tríceps a uma polia alta em uma máquina de polia",
+    "Fique em pé de frente para a máquina, com os pés afastados na largura dos ombros e uma leve flexão nos joelhos",
+    "Segure a corda com pegada por cima, palmas viradas uma para a outra",
+    "Mantenha os cotovelos junto ao corpo e os braços superiores imóveis durante todo o exercício",
+    "Expire e empurre a corda para baixo estendendo os cotovelos até os braços ficarem totalmente estendidos",
+    "Faça uma pausa por um momento, depois inspire e volte lentamente à posição inicial deixando os cotovelos flexionarem",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "cabo pushdown corda"
+  ],
+  "sourceHash": {
+    "name": "d53d8a30b46826fa2d82dde630855b3ec26e7b798c0748465388350a936f6584",
+    "instructions": "58f90a0b4afc278eed463cdbd82a17490c69b14d6de0717bb56f4c342f80d4ab"
+  }
+}

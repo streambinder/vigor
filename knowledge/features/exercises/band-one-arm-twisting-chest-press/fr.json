@@ -1,0 +1,18 @@
+{
+  "name": "Chest press avec rotation, un bras, avec élastique",
+  "instructions": [
+    "Fixez l'élastique à un point d'ancrage solide, à hauteur des pectoraux.",
+    "Tenez-vous debout, le côté face à l'ancrage, saisissez l'élastique d'une main et éloignez-vous pour créer de la tension.",
+    "Placez les pieds écartés à largeur d'épaules, fléchissez légèrement les genoux et gardez les omoplates rétractées.",
+    "Amenez la main qui tient l'élastique en travers du corps, vers l'épaule opposée.",
+    "En maintenant la tension dans l'élastique, poussez avec les pectoraux en avançant la main devant vous, loin du corps, en tendant le bras.",
+    "Revenez lentement à la position de départ, puis changez de côté et répétez avec l'autre main."
+  ],
+  "aliases": [
+    "élastique un bras avec rotation poitrine développé"
+  ],
+  "sourceHash": {
+    "name": "c5a00ac6f8e8621d14fcba77efae75bff6e5461ef2658bca38ab8c8b5df44beb",
+    "instructions": "41d0f6887f1d9eacb24493c0e6a2b16447f4a059cc264fc972d13a379ba2c179"
+  }
+}

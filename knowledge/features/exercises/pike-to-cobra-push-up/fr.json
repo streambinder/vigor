@@ -1,0 +1,19 @@
+{
+  "name": "Pompe pike vers cobra",
+  "instructions": [
+    "Commence en position de pompe avec tes mains légèrement plus écartées que la largeur d'épaules, tes pieds joints, et ton corps en ligne droite.",
+    "Engage ta sangle abdominale et lève tes hanches vers le plafond, formant un V inversé avec ton corps.",
+    "Abaisse ton haut du corps vers le sol en fléchissant tes coudes, en les gardant près de ton corps.",
+    "En descendant, déplace ton poids vers l'avant et passe en posture du cobra en tendant tes bras et en levant ta poitrine.",
+    "Inverse le mouvement en fléchissant tes coudes et en abaissant ta poitrine vers le sol.",
+    "Pousse dans tes mains pour revenir à la position en V inversé.",
+    "Abaisse tes hanches pour revenir à la position de pompe de départ."
+  ],
+  "aliases": [
+    "pike cobra poussée haut"
+  ],
+  "sourceHash": {
+    "name": "72776f35b2d76ea03ff1e4bfa329d7149bc7067369561190a680d3f686c1f108",
+    "instructions": "1188b372d1db13a095230f0389fef1d86cff595d51b66b493125983f25e3dbfa"
+  }
+}

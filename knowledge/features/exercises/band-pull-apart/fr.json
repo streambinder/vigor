@@ -1,0 +1,16 @@
+{
+  "name": "Pull apart avec élastique",
+  "instructions": [
+    "Tenez l'élastique à largeur d'épaules, bras tendus",
+    "Écartez les mains en étirant l'élastique en travers des pectoraux",
+    "Contractez fort les omoplates l'une contre l'autre en fin de mouvement",
+    "Revenez de façon contrôlée"
+  ],
+  "aliases": [
+    "élastique traction écartées"
+  ],
+  "sourceHash": {
+    "name": "b0bff776d3b15a14b3934563a04041bb5b0d43e1b7edd1b46682234cf790386e",
+    "instructions": "84a7b055e624f14a7995135591cf7e0ec0b3e12509fb6d3f93457d595ab84d07"
+  }
+}

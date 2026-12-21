@@ -1,0 +1,16 @@
+{
+  "name": "Écarté décliné avec haltères",
+  "instructions": [
+    "Allonge-toi sur un banc décliné, pieds fixés et tête plus basse que les hanches.",
+    "Tiens un haltère dans chaque main, paumes face à face et bras tendus au-dessus des pectoraux, en gardant les coudes légèrement fléchis.",
+    "Abaisse les haltères sur les côtés en un large arc, contrôle l'étirement à la descente, jusqu'à sentir un étirement dans les pectoraux.",
+    "Fais une pause un instant, puis contracte fort les muscles des pectoraux pour ramener les haltères à la position de départ et contracte fort les pectoraux en haut."
+  ],
+  "aliases": [
+    "haltère décliné écarté"
+  ],
+  "sourceHash": {
+    "name": "56a5b6caf1492825e1df54bef2f2ac8b46f9f633f60305d5af0e64c68a45f91c",
+    "instructions": "684d037562a680a55a7c0618309fdbffe987fbbfc0b1e3e90973f20e0dfb690a"
+  }
+}

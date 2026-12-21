@@ -1,0 +1,33 @@
+{
+  "id": "b-skip",
+  "name": "B-Skip",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "plyometric"
+  ],
+  "muscles": [
+    "legs",
+    "core"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Skip with high knee drive",
+    "At top of knee drive, extend leg forward",
+    "Snap leg down and back in pawing motion",
+    "Alternate legs in skipping motion"
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "either"
+}

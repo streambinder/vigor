@@ -1,0 +1,33 @@
+{
+  "id": "barbell-bench-front-squat",
+  "name": "Barbell Bench Front Squat",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and the barbell resting on your upper chest, just below your collarbone.",
+    "Hold the barbell with an overhand grip, keeping your elbows up and your upper arms parallel to the ground.",
+    "Brace your core and lower into a squat by bending at the knees and hips, pushing your knees out over your toes and keeping your back straight and chest up.",
+    "Pause briefly at the bottom, then push through your heels to return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

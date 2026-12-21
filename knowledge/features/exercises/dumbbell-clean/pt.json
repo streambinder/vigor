@@ -1,0 +1,18 @@
+{
+  "name": "Clean com halteres",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, segurando um haltere em cada mão com pegada por cima.",
+    "Flexione os joelhos e abaixe os quadris para uma posição de agachamento, mantendo as costas retas e o peito alto.",
+    "Exploda pelos quadris e estenda os joelhos, empurrando pelos calcanhares para saltar do chão.",
+    "Ao saltar, encolha os ombros e puxe os halteres para cima em direção aos ombros, mantendo-os perto do corpo.",
+    "Pegue os halteres na altura dos ombros com os cotovelos altos apontando para a frente e as palmas viradas para cima.",
+    "Abaixe os halteres de volta à posição inicial revertendo o movimento."
+  ],
+  "aliases": [
+    "halter arremesso"
+  ],
+  "sourceHash": {
+    "name": "2c6ed91464622ce723d09894d3da36c63ca9b94c73cca598a4b64bd2d952eced",
+    "instructions": "e21e044ee2f328f0c4fa04ae1c328868d4de694f2ecbc5c6ad4d00aa601710ed"
+  }
+}

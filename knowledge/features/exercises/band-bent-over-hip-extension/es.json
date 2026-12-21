@@ -1,0 +1,19 @@
+{
+  "name": "Extensión de cadera inclinado hacia adelante con banda elástica",
+  "instructions": [
+    "Fija la banda elástica a un punto de anclaje firme a la altura del tobillo",
+    "Ponte de pie de espaldas al punto de anclaje con los pies a la anchura de los hombros",
+    "Da un paso atrás para crear tensión en la banda elástica, manteniendo las rodillas ligeramente flexionadas",
+    "Haz la bisagra de cadera e inclínate hacia adelante, manteniendo la columna neutra",
+    "Extiende la pierna derecha recta hacia atrás, apretando los glúteos en la parte superior",
+    "Baja la pierna derecha de nuevo y repite con la pierna izquierda",
+    "Sigue alternando las piernas el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "banda flexionado cadera extensión"
+  ],
+  "sourceHash": {
+    "name": "8f7695b388433b7bcc2356f65d349f1fb9dfaea9071814d9b86b39ec530e2c90",
+    "instructions": "6c4f05860e293b5f445c6e7017aa877ca4761377637e1ef11784fab62d860b1d"
+  }
+}

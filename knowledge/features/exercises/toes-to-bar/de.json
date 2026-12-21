@@ -1,0 +1,16 @@
+{
+  "name": "Toes to Bar",
+  "instructions": [
+    "Hänge an einer Klimmzugstange mit vollständig gestreckten Armen",
+    "Spanne deinen Core an und hebe deine geraden Beine",
+    "Berühre mit deinen Zehen die Stange",
+    "Senke deine Beine kontrolliert in die Startposition ab"
+  ],
+  "aliases": [
+    "Zehen Stange"
+  ],
+  "sourceHash": {
+    "name": "9618c1d22968c9128451e23dbacf2c97c759c0a5710feb509578e06e3dec8b72",
+    "instructions": "cb3c7606fbc1a7db95854fddba0ee3383b4f1fb6204ed64efe15dbff84ee4143"
+  }
+}

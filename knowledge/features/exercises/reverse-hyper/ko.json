@@ -1,0 +1,16 @@
+{
+  "name": "리버스 하이퍼",
+  "instructions": [
+    "리버스 하이퍼 머신에 엎드린 자세로 누우세요",
+    "핸들을 잡고 다리를 뒤로 위로 흔드세요",
+    "상단에서 둔근을 쥐어짜기 하세요",
+    "컨트롤하며 내리세요"
+  ],
+  "aliases": [
+    "리버스 하이퍼"
+  ],
+  "sourceHash": {
+    "name": "b14bc593100d8db1c474ca09b204f5b4f36f2da29cc9a8f83b55679a18fc6fd6",
+    "instructions": "3d12fce57e2d39da463bf039e67fac393275a522d21cd75e1eedcd1ea5718f3e"
+  }
+}

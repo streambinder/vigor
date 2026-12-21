@@ -1,0 +1,16 @@
+{
+  "name": "Salto em Distância Parado",
+  "instructions": [
+    "Fique em pé na borda do espaço com os pés na largura do quadril",
+    "Balance os braços para trás e flexione os joelhos",
+    "Exploda para a frente saltando o mais longe possível",
+    "Aterrisse suavemente e reinicie"
+  ],
+  "aliases": [
+    "amplo salto"
+  ],
+  "sourceHash": {
+    "name": "7086761bae2b628aaf17af2dc0a0cfb9d13209f9cbcd76e2405758c124ca5aef",
+    "instructions": "180c100a1bc2acd106b9dff34c21a23f4ef5b883b4483aca1f9a5254ebbdcb3d"
+  }
+}

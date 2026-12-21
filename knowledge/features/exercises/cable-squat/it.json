@@ -1,0 +1,16 @@
+{
+  "name": "Squat ai cavi",
+  "instructions": [
+    "Tieni la maniglia bassa del cavo al petto, mantenendo il petto in fuori e il core contratto.",
+    "Scendi in squat mantenendo la tensione sul cavo, spingendo le ginocchia in fuori sopra le punte dei piedi.",
+    "Spingi con tutto il piede, premendo dai talloni, per alzarti in piedi.",
+    "Mantieni il petto in fuori per tutto il movimento."
+  ],
+  "aliases": [
+    "cavo squat"
+  ],
+  "sourceHash": {
+    "name": "b6fc97ba9159d4260dfe91196e183dcde2ed7f0e897a0e0120504b2e4952f321",
+    "instructions": "e7a52b53cb4f6f3252e64ce386ff00011bec817de5f3965e50fcfcafd5758a0c"
+  }
+}

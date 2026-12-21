@@ -1,0 +1,17 @@
+{
+  "name": "Hack Squat na máquina Smith",
+  "instructions": [
+    "Ajuste a barra da máquina Smith para uma altura adequada ao seu corpo.",
+    "Fique em pé com os pés afastados na largura dos ombros e os dedos dos pés levemente voltados para fora, posicione-se sob a barra apoiada no trapézio superior e nos ombros, e segure-a com pegada por cima um pouco mais afastada que a largura dos ombros.",
+    "Contraia o core e mantenha o peito alto enquanto retira a barra do suporte, depois dê um passo para trás e posicione os pés um pouco mais afastados que a largura dos ombros.",
+    "Dobre os joelhos e abaixe o corpo, empurrando os joelhos para fora sobre os dedos dos pés e mantendo o peito alto e as costas retas, até que as coxas fiquem paralelas ao chão ou um pouco abaixo.",
+    "Faça uma pausa na posição inferior, depois empurre pelos calcanhares para voltar à posição inicial."
+  ],
+  "aliases": [
+    "smith hack agachamento"
+  ],
+  "sourceHash": {
+    "name": "d11974ad8edfc8afe11acebb1534896214b2795712ce4681ca09593ec6aec3e9",
+    "instructions": "059935bda28b21f45743fb91eef419577e59d2201320adee548e08bd96db61aa"
+  }
+}

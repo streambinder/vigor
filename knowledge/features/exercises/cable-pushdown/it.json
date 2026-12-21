@@ -1,0 +1,18 @@
+{
+  "name": "Pushdown ai cavi",
+  "instructions": [
+    "Collega una barra dritta a una macchina ai cavi con carrucola alta.",
+    "Stai in piedi davanti alla macchina con i piedi alla larghezza spalle e una leggera flessione delle ginocchia.",
+    "Afferra la barra con presa prona, mani alla larghezza spalle.",
+    "Mantieni i gomiti fermi lungo i fianchi e le braccia superiori ferme.",
+    "Espira e spingi la barra in basso finché i gomiti sono completamente distesi, e contrai i tricipiti a completa estensione.",
+    "Fai una pausa per un momento, poi inspira e riporta lentamente la barra alla posizione di partenza, controllando il ritorno in modo che non scatti indietro."
+  ],
+  "aliases": [
+    "cavo pushdown"
+  ],
+  "sourceHash": {
+    "name": "c544f95cd662818c090f4075ee18f22191c8c279d926f6e701bcd59d4390fea4",
+    "instructions": "07bd730e91a5164fdfee81020a83feb45aee43b671af6614ed2992a4b80e306b"
+  }
+}

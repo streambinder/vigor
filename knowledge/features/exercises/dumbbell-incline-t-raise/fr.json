@@ -1,0 +1,17 @@
+{
+  "name": "Élévation en T inclinée avec haltères",
+  "instructions": [
+    "Règle un banc incliné à un angle de 45 degrés et assieds-toi dessus avec un haltère dans chaque main, paumes vers l'intérieur",
+    "Penche-toi en avant et laisse les bras pendre droit vers le bas, perpendiculaires au sol",
+    "En gardant les bras tendus, lève-les sur les côtés jusqu'à ce qu'ils soient parallèles au sol, en formant un 'T' avec le corps",
+    "Fais une pause un instant en haut, puis abaisse lentement les bras pour revenir à la position de départ",
+    "Répète pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère incliné t élévation"
+  ],
+  "sourceHash": {
+    "name": "8dd1ca34c91a3ca64994e006f65bd5cfb31aaa7cfe8ccb6e7e8e390009829876",
+    "instructions": "a1a55c32bc7fffef4c4a0cdac8326c5e692c1b67978c8688a73b2a0c235e28c2"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "skin-the-cat",
+  "name": "Skin The Cat",
+  "equipment": [
+    "pull-up bar"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Start by hanging from a bar with your arms fully extended and your body relaxed",
+    "Engage your core and lift your legs up, bringing your knees towards your chest",
+    "Continue to lift your legs up and over your head, allowing your body to pass through the arms",
+    "Once your legs are fully extended over your head, begin to lower them back down towards the starting position",
+    "As you lower your legs, allow your body to pass back through the arms until you are hanging with your arms fully extended again",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either",
+  "patterns": [
+    "overhead-hanging"
+  ]
+}

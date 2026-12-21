@@ -1,0 +1,16 @@
+{
+  "name": "TRX 钟摆",
+  "instructions": [
+    "双脚放入吊带，以 TRX 平板支撑位置开始",
+    "双腿并拢，向一侧摆动",
+    "控制动作，向另一侧摆动",
+    "全程保持上半身稳定"
+  ],
+  "aliases": [
+    "trx 钟摆"
+  ],
+  "sourceHash": {
+    "name": "240334f1d9893585f3d4775c39a0158b0251fe41ccb10c6a404a50f71c0e1eb8",
+    "instructions": "024569e52224d7d930c8cbee6599b3da57d1bfab29b1abe9c954018086090c01"
+  }
+}

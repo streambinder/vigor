@@ -1,0 +1,17 @@
+{
+  "name": "Levantamento terra na máquina de polia",
+  "instructions": [
+    "Fique em pé de frente para a máquina de polia com os pés afastados na largura dos ombros.",
+    "Empurre os quadris para trás com as costas retas, dobrando pelos quadris e joelhos e abaixando o tronco até as costas ficarem paralelas ao chão.",
+    "Segure as manoplas da polia com pegada por cima, mantendo os braços retos e os ombros para trás.",
+    "Contraia os glúteos e os posteriores de coxa para levantar as manoplas próximas ao corpo, estendendo os quadris e ficando em pé ereto.",
+    "Faça uma pausa no topo e contraia os glúteos no lockout, depois abaixe lentamente as manoplas próximas ao corpo de volta à posição inicial."
+  ],
+  "aliases": [
+    "cabo levantamento terra"
+  ],
+  "sourceHash": {
+    "name": "cf6132b88b613b8e76465487ec775c53ec9719aae75e5664794abcc19453bf17",
+    "instructions": "8acb8417c4c23d9d5cfd6b4c3c588a20799df3c4ad551187f634e5a59c3d256b"
+  }
+}

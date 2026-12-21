@@ -1,0 +1,16 @@
+{
+  "name": "Planche con brazos flexionados",
+  "instructions": [
+    "Apoya el cuerpo horizontalmente sobre las manos con los brazos flexionados",
+    "Mantén el cuerpo paralelo al suelo",
+    "Inclínate hacia adelante con los codos pegados al cuerpo a aproximadamente 90 grados",
+    "Mantén durante el tiempo indicado"
+  ],
+  "aliases": [
+    "flexionado brazo plancha"
+  ],
+  "sourceHash": {
+    "name": "ee3c7874a20f1f69cb3f668847084d128f406ebc7ba9a72a3881f422d615bd84",
+    "instructions": "ecdc5f71f19e670e214c9c29677e6d4ff3cca32d12611fcc56bf339918af92eb"
+  }
+}

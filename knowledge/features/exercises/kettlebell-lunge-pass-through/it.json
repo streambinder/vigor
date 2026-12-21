@@ -1,0 +1,17 @@
+{
+  "name": "Affondo con kettlebell con passaggio",
+  "instructions": [
+    "Stai in piedi con i piedi larghezza spalle, tenendo un kettlebell davanti al petto con entrambe le mani.",
+    "Fai un passo in avanti con il piede destro e scendi in un affondo, mantenendo il busto eretto, il ginocchio anteriore sopra la caviglia e abbassando il ginocchio posteriore dritto verso il basso.",
+    "Mentre scendi in affondo in avanti, fai passare il kettlebell sotto la coscia destra e trasferiscilo alla mano sinistra.",
+    "Spingi con il piede destro per torna alla posizione di partenza, ripassando il kettlebell alla mano destra.",
+    "Ripeti l'affondo dal lato opposto, facendo passare il kettlebell sotto la coscia sinistra, e continua alternando i lati."
+  ],
+  "aliases": [
+    "kettlebell affondo"
+  ],
+  "sourceHash": {
+    "name": "4474bf70eb7858ce168c81f93f37baf0f307e0632abe7a992eb177662034f7b5",
+    "instructions": "f4afb949b4292ff8472c2e2e6e3d74306739aefcbff1f8de3e4e6baf342b3c46"
+  }
+}

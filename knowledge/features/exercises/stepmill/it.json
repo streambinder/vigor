@@ -1,0 +1,15 @@
+{
+  "name": "Stepmill",
+  "instructions": [
+    "Sali sulla stepmill e tieni leggermente le sbarre laterali",
+    "Inizia a salire a un ritmo confortevole",
+    "Mantieni il busto eretto ed evita di appoggiarti alle sbarre",
+    "Spingi dai talloni a ogni step",
+    "Continua a salire per il tempo desiderato",
+    "Rallenta gradualmente per defaticare prima di scendere"
+  ],
+  "sourceHash": {
+    "name": "885fc6633ad98f6588ef30f741618b550a366c9da7bb6097b4e34dc2608e486d",
+    "instructions": "7998deb0904440cdb9cd949f977baac12edaea6d98692bc9afcacd0efe9829fb"
+  }
+}

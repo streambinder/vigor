@@ -1,0 +1,18 @@
+{
+  "name": "Curl inclinado boca abajo con barra",
+  "instructions": [
+    "Coloca un banco inclinado en un ángulo de 45 grados.",
+    "Túmbate boca abajo en el banco con el pecho y el estómago apoyados contra él.",
+    "Sujeta una barra con agarre supino, a la anchura de los hombros, y extiende totalmente los brazos para que cuelgue hacia el suelo.",
+    "Manteniendo la parte superior de los brazos inmóvil, exhala y haz curl con la barra sin balancearla, contrayendo los bíceps hasta que llegue a la altura de los hombros y los bíceps estén totalmente contraídos.",
+    "Mantén la posición contraída durante una breve pausa mientras aprietas los bíceps.",
+    "Inhala y baja lentamente la barra de nuevo hasta la posición inicial."
+  ],
+  "aliases": [
+    "barra prono inclinado curl"
+  ],
+  "sourceHash": {
+    "name": "12eadd76632700712bc9d20e2d6793127da902401d9042c6fb736496958e9ef8",
+    "instructions": "b6c836707dd6f980df5def933be9ab1844c1bfd40bf3338c0edb9597443f02b2"
+  }
+}

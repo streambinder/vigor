@@ -1,0 +1,18 @@
+{
+  "name": "Développé incliné alterné avec haltères",
+  "instructions": [
+    "Asseyez-vous sur un banc incliné avec un haltère dans chaque main, posés sur vos cuisses",
+    "Allongez-vous en arrière sur le banc et utilisez vos cuisses pour aider à lever les haltères à hauteur des épaules, paumes vers l'avant",
+    "Une fois à hauteur des épaules, tournez vos poignets pour que les paumes de vos mains soient tournées vers l'avant",
+    "Poussez les haltères vers le haut avec vos pectoraux et vos épaules, en tendant complètement vos bras",
+    "Redescendez les haltères à la position de départ, en gardant vos coudes légèrement fléchis",
+    "Répétez pour le nombre de répétitions souhaité, en alternance des bras"
+  ],
+  "aliases": [
+    "haltère incliné alterné développé"
+  ],
+  "sourceHash": {
+    "name": "d6dfce788ac85960e4b908b74c8490a358230b44af87f0752d3ad2c7aac32d96",
+    "instructions": "b0cfc49fda2fd1bfdecb8a9ca4f1da5755624fb75bf4e3733fb383524026b105"
+  }
+}

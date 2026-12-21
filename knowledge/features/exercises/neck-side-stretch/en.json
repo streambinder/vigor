@@ -1,0 +1,32 @@
+{
+  "id": "neck-side-stretch",
+  "name": "Neck Side Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Stand or sit up straight with your shoulders relaxed",
+    "Tilt your head to one side, bringing your ear towards your shoulder",
+    "Hold the stretch for 15-30 seconds",
+    "Repeat on the other side",
+    "Perform 2-4 sets on each side"
+  ],
+  "difficulty": 30,
+  "is_mobility": true,
+  "mode": "duration"
+}

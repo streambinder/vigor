@@ -1,0 +1,16 @@
+{
+  "name": "Curl di concentrazione da seduto con presa stretta con bilanciere EZ",
+  "instructions": [
+    "Siediti su una panca con i piedi piatti sul pavimento e tieni un bilanciere EZ con una presa supina.",
+    "Appoggia il gomito sull'interno della coscia, appena sopra il ginocchio.",
+    "Fai il curl con il bilanciere verso la spalla, mantenendo la parte superiore del braccio ferma e senza far oscillare il peso.",
+    "Contrai i bicipiti in alto, poi abbassa lentamente il bilanciere alla posizione di partenza."
+  ],
+  "aliases": [
+    "ez sbarra seduto stretto presa concentrazione curl"
+  ],
+  "sourceHash": {
+    "name": "45407a0412ca55cc7f4728b2db0a7de9f7ffd16d9e8d46933a188ef14a60ec73",
+    "instructions": "db8eedca00ce31f07633028a1ee56e1d367d4b8edbe4bd42a1b3f410b13d5870"
+  }
+}

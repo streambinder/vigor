@@ -1,0 +1,34 @@
+{
+  "id": "cambered-bar-lying-row",
+  "name": "Cambered Bar Lying Row",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Set up a barbell on the floor and lie face down on a bench with your chest just off the edge.",
+    "Reach down and grab the barbell with an overhand grip, slightly wider than shoulder-width apart.",
+    "With your legs straight and feet on the ground, lift the barbell off the floor by extending your arms.",
+    "Pull the barbell towards your chest, squeezing your shoulder blades together.",
+    "Lower the barbell back down under control to the starting position."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

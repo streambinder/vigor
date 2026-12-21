@@ -1,0 +1,14 @@
+{
+  "name": "Extensão de tríceps pronada com um braço deitado com haltere",
+  "instructions": [
+    "Deite-se reto em um banco com as costas e a cabeça apoiadas, e os pés retos no chão.",
+    "Segure um haltere em uma mão com a palma virada para baixo, e estenda o braço reto para cima acima do ombro.",
+    "Mantendo o braço imóvel, abaixe lentamente o haltere atrás da sua cabeça dobrando o cotovelo.",
+    "Faça uma pausa por um momento na parte inferior, depois controle o retorno ao estender o braço de volta para cima até a posição inicial, contraindo os tríceps na extensão total.",
+    "Troque de braço e repita."
+  ],
+  "sourceHash": {
+    "name": "62f25a390de2b56b8ae37294789bbb6372fb93212b988906ef38a92464e45f42",
+    "instructions": "3384581a72955e9eb1f5380d58d8cb2634edeac2785fb48af7b8b01f24ea3ccf"
+  }
+}

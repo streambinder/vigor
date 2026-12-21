@@ -1,0 +1,16 @@
+{
+  "name": "Alzate laterali da seduto con manubri",
+  "instructions": [
+    "Siediti su una panca con i piedi piatti sul pavimento e un manubrio in ciascuna mano, appoggiato sulle cosce.",
+    "Mantieni la schiena dritta e il core contratto.",
+    "Solleva i manubri lateralmente con una leggera flessione dei gomiti, guidando il movimento con i gomiti piuttosto che con le mani, finché le braccia sono parallele al pavimento.",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente i manubri tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "manubrio seduto laterale alzata"
+  ],
+  "sourceHash": {
+    "name": "1e6c42e281114d0d4aa079408acc401ba543ba72027c9b9ddf7c58cf2f6274b2",
+    "instructions": "ab5ecccd481def37d82eb612fe707eea0be4cb652b330c7fa9b4287a79fa3697"
+  }
+}

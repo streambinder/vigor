@@ -1,0 +1,33 @@
+{
+  "id": "trx-t-fly",
+  "name": "TRX T Fly",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Face the anchor and lean back.",
+    "Pull your body up, extending your arms to the sides in a T with a slight bend in your elbows.",
+    "Squeeze your shoulder blades together.",
+    "Lower with control."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

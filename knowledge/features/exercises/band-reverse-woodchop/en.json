@@ -1,0 +1,31 @@
+{
+  "id": "band-reverse-woodchop",
+  "name": "Band Reverse Woodchop",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Anchor band high to one side",
+    "Hold with both hands at shoulder level",
+    "Rotate and pull band diagonally down across body",
+    "Control return and repeat"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

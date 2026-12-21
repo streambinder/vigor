@@ -1,0 +1,16 @@
+{
+  "name": "Rowing bas TRX",
+  "instructions": [
+    "Faites face à l'ancrage en position presque horizontale, poitrine sortie.",
+    "Tendez vos bras vers l'ancrage.",
+    "Tirez votre corps vers le haut, en amenant vos mains à la taille et en resserrant vos omoplates.",
+    "Descendez avec contrôle."
+  ],
+  "aliases": [
+    "trx bas tirage"
+  ],
+  "sourceHash": {
+    "name": "43aa2ff885b6a38090b8bef339028bfa7503d6bf587cb6e6a24c2c74d26c6b74",
+    "instructions": "ea33d1f3261dbf47278e257f5f54fd53bfc9e15a81a9e9d63a6400d74fc7a32f"
+  }
+}

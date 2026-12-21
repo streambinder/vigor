@@ -1,0 +1,16 @@
+{
+  "name": "杠铃推出",
+  "instructions": [
+    "跪姿握住放在地板上带杠铃片的杠铃",
+    "向前滚动杠铃，伸展身体",
+    "保持核心收紧，背部平直",
+    "滚回跪姿位置"
+  ],
+  "aliases": [
+    "杠铃 rollout"
+  ],
+  "sourceHash": {
+    "name": "3a3d8cab1e5ff17b31d34020fc8ac253aa08ca114d417ffcc21a3dcd8ea34054",
+    "instructions": "428aa36c0df69a1eb8a4fefded2b6487adf9eccc932bb1f309da9e11c785e30d"
+  }
+}

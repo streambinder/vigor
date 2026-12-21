@@ -1,0 +1,16 @@
+{
+  "name": "Levantamento terra com déficit com barra",
+  "instructions": [
+    "Suba em uma plataforma de 2-4 polegadas de altura e prepare-se para o levantamento terra.",
+    "Empurre os quadris para trás com as costas retas e mantenha a barra perto do corpo.",
+    "Faça o levantamento terra a partir dessa posição elevada, pela amplitude de movimento aumentada.",
+    "Contraia os glúteos no lockout, depois desça com controle."
+  ],
+  "aliases": [
+    "barra déficit levantamento terra"
+  ],
+  "sourceHash": {
+    "name": "82051ead03e980f9df2f36b6a5e74add85beb85adc9a3bf53f0337e89663cc78",
+    "instructions": "af6e4d1db60a1664fa8590299b7e533e2032c1a4942a8d014fb1296e6abe5e33"
+  }
+}

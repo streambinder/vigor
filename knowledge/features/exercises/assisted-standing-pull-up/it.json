@@ -1,0 +1,18 @@
+{
+  "name": "Trazione alla sbarra assistita in piedi",
+  "instructions": [
+    "Regola la macchina alle impostazioni di peso e altezza desiderate.",
+    "Stai in piedi di fronte alla macchina con i piedi a larghezza spalle.",
+    "Afferra le maniglie con una presa prona, leggermente più larga della larghezza spalle.",
+    "Attiva i dorsali e i bicipiti e sollevati verso le maniglie, tirando i gomiti verso il basso e indietro.",
+    "Fai una pausa per un momento in alto, contraendo i muscoli del dorso.",
+    "Abbassati lentamente tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "assistito in piedi trazione su"
+  ],
+  "sourceHash": {
+    "name": "ab53ced08133873e5383f3dc9f1b76c2a1ae1a9719e35f454ec8842392da05d9",
+    "instructions": "4f72a25ff2e14e010e9f0c0e94115f36a2a06e385ed8a2cb867fae004bb50e59"
+  }
+}

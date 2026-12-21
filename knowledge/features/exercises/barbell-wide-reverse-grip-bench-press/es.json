@@ -1,0 +1,17 @@
+{
+  "name": "Press de banca ancho con barra y agarre inverso",
+  "instructions": [
+    "Túmbate plano en un banco con los pies planos en el suelo, retrae los omóplatos y presiona la espalda contra el banco.",
+    "Agarra la barra con un agarre inverso ancho, ligeramente más ancho que la anchura de los hombros.",
+    "Eleva la barra del rack y manténla directamente por encima del pecho con los brazos totalmente extendidos.",
+    "Baja la barra lentamente hacia el pecho, manteniendo los codos pegados al cuerpo a unos 45 grados y las muñecas rectas.",
+    "Haz una pausa por un momento cuando la barra toque el pecho, luego empuja con el pecho para subirla de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "barra ancho inverso agarre banco press"
+  ],
+  "sourceHash": {
+    "name": "2564d75ddf7c00b19bfe345c7ed3acd616f9313ce4c757d39fea48ecd0f16a92",
+    "instructions": "c670c012295e91794161b5b6ee0faab42d7ce6854b7a8ad5edf716d211cf71d9"
+  }
+}

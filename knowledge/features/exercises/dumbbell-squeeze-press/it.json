@@ -1,0 +1,16 @@
+{
+  "name": "Squeeze Press con manubri",
+  "instructions": [
+    "Tieni i manubri uniti sopra il petto",
+    "Premi forte i manubri uno contro l'altro per tutto il movimento",
+    "Scendi mantenendo la pressione tra i manubri",
+    "Spingi in alto mantenendo una pressione costante"
+  ],
+  "aliases": [
+    "manubrio strizzata spinta"
+  ],
+  "sourceHash": {
+    "name": "75d31c4edcbf9a6f353ac0ed0f9eddc6bf996396c559412fbf621a52e39454f1",
+    "instructions": "00cd76e083caa61a44928ef3f5db56b9a28148654de5985e9e80ec9a4884f06d"
+  }
+}

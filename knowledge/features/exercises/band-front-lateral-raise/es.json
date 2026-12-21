@@ -1,0 +1,16 @@
+{
+  "name": "Elevación lateral frontal con banda elástica",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y sujeta la banda elástica al frente de los muslos con las palmas hacia abajo.",
+    "Mantén los brazos rectos y levanta la banda elástica al frente hasta que los brazos estén paralelo al suelo.",
+    "Haz una pausa un momento en la parte superior.",
+    "Baja lentamente la banda elástica de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "banda frontal lateral elevación"
+  ],
+  "sourceHash": {
+    "name": "c377ed7387b8b785ef6db64759d0ad41082a46b63b0aae160f824a6d6733f005",
+    "instructions": "b70d01f5e7fb1c970e95f6da468aa6ad67c029fef22c9562166b182798108a62"
+  }
+}

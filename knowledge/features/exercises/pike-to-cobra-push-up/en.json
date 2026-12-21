@@ -1,0 +1,37 @@
+{
+  "id": "pike-to-cobra-push-up",
+  "name": "Pike-To-Cobra Push-Up",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Start in a push-up position with your hands slightly wider than shoulder-width apart, your feet together, and your body in a straight line.",
+    "Engage your core and lift your hips toward the ceiling, forming an inverted V shape with your body.",
+    "Lower your upper body toward the ground by bending your elbows, keeping them close to your body.",
+    "As you lower, shift your weight forward and transition into a cobra pose by straightening your arms and lifting your chest up.",
+    "Reverse the movement by bending your elbows and lowering your chest back down toward the ground.",
+    "Push through your hands to return to the inverted V position.",
+    "Lower your hips back down to return to the starting push-up position."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps",
+  "patterns": [
+    "overhead-pressing"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Schulterheben am Kabelzug",
+  "instructions": [
+    "Stelle dich mit Blick zum Kabelzug, Füße schulterbreit auseinander.",
+    "Greife die Griffe am Kabelzug im Obergriff und lasse deine Arme vor dem Körper nach unten hängen.",
+    "Halte deine Arme gerade und hebe deine Schultern gerade nach oben in Richtung deiner Ohren, ohne sie zu rollen.",
+    "Halte das Anspannen oben für einen Moment und senke deine Schultern dann langsam wieder nach unten, während du das Absenken kontrollierst."
+  ],
+  "aliases": [
+    "Kabelzug Schulterheben"
+  ],
+  "sourceHash": {
+    "name": "3aca4ac3c8e4d3520439a7c78f88918da5e9e5b1843631981d8368d5c6763653",
+    "instructions": "5db0e680698214eb36b25dc9c95e9620d11fccd228acf9a0624bc98381559aa6"
+  }
+}

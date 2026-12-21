@@ -1,0 +1,15 @@
+{
+  "name": "Corsa su tapis roulant",
+  "instructions": [
+    "Imposta la velocità del tapis roulant a un ritmo di corsa confortevole",
+    "Sali sul nastro in movimento e trova il tuo passo",
+    "Mantieni il busto eretto e le braccia che oscillano naturalmente",
+    "Atterra a metà piede sotto le anche, non davanti al corpo",
+    "Continua a correre per il tempo o la distanza desiderati",
+    "Rallenta a camminata per defaticare prima di fermarti"
+  ],
+  "sourceHash": {
+    "name": "421ec1547f50a2011808bcdada9808b9948a12d76fc78d937a770850767fcf08",
+    "instructions": "70ac52fa28fc5f85e30d8605ec92908790b3b023cad8a04fa03631ad5df41cf0"
+  }
+}

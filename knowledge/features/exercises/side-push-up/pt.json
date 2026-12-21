@@ -1,0 +1,17 @@
+{
+  "name": "Flexão de Braço Lateral",
+  "instructions": [
+    "Deite-se de lado com as pernas estendidas e empilhadas uma sobre a outra.",
+    "Coloque a mão de baixo no chão diretamente abaixo do ombro, dedos apontando para frente.",
+    "Empurre pela mão de baixo para levantar o corpo do chão, mantendo as pernas retas e o core contraído.",
+    "Estenda o braço de cima reto para cima em direção ao teto, criando uma linha reta da cabeça aos calcanhares.",
+    "Abaixe o corpo de volta à posição inicial com controle, depois repita antes de trocar de lado."
+  ],
+  "aliases": [
+    "lateral empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "1d77cd81f4b3ec10d8ac19217e6e9e4771690e1a341ab3170826ae4d4a5779c2",
+    "instructions": "3a15578747078799884d78f284ca00eecf68eb43352ffd9a57e59dd56d0461b0"
+  }
+}

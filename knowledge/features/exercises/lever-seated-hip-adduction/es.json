@@ -1,0 +1,16 @@
+{
+  "name": "Aducción de cadera sentado en máquina de palanca",
+  "instructions": [
+    "Ajusta la altura del asiento y colócate en la máquina con la espalda contra el respaldo.",
+    "Coloca los pies en los reposapiés y agarra los agarres para mayor estabilidad.",
+    "Activa tus músculos aductores y junta lentamente las piernas, apretando la parte interna de los muslos.",
+    "Mantén el apretón en el punto máximo un momento, luego vuelve lentamente a la posición inicial con control."
+  ],
+  "aliases": [
+    "máquina sentado cadera aducción"
+  ],
+  "sourceHash": {
+    "name": "31bfa40157072eee0c3982b70d84764242dcd7965f20195cb51c1985e43d73e8",
+    "instructions": "7a2df88b1bfc8fcd3e2ddb9b639a798c86f1b8d246a8b67c973e1a00c255a14f"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Caminata por la pared",
+  "instructions": [
+    "Empieza en posición de flexión con los pies contra la pared",
+    "Camina con los pies subiendo por la pared mientras caminas con las manos hacia atrás",
+    "Continúa hasta estar en posición de pino",
+    "Vuelve bajando con control"
+  ],
+  "aliases": [
+    "pared caminata"
+  ],
+  "sourceHash": {
+    "name": "83c396728878aa8403ceac3b7645586034116bdaf909fd608da940525f94c222",
+    "instructions": "e4a0354e4885d2c92c68cc029c7f7a8e5f9bc483cd4f69419833e01600e0abbd"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Pullover con brazos flexionados en banco declinado con barra",
+  "instructions": [
+    "Túmbate en un banco declinado con la cabeza más baja que las caderas y los pies asegurados",
+    "Sujeta una barra con agarre prono (palmas mirando lejos de ti) y extiende los brazos rectos por encima del pecho",
+    "Baja la barra detrás de la cabeza de forma controlada, manteniendo los brazos ligeramente flexionados",
+    "Pausa un momento, luego levanta la barra de nuevo a la posición inicial contrayendo los dorsales",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "barra declinado flexionado brazo pullover"
+  ],
+  "sourceHash": {
+    "name": "fd269b3a46ac7da070bcb59a84c5a31b38cf5cf32b703c9468bcbcb2a34ecdf3",
+    "instructions": "61ecbab88ca9965e473970777ebbd9eda55b20a4aad089d1ccdb3da190b9ec95"
+  }
+}

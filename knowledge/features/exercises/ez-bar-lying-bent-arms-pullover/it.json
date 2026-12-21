@@ -1,0 +1,18 @@
+{
+  "name": "Pullover sdraiato con braccia piegate con bilanciere EZ",
+  "instructions": [
+    "Sdraiati su una panca con la testa a un'estremità e i piedi sul pavimento",
+    "Tieni il bilanciere EZ con presa prona (palmi rivolti lontano da te) e le mani larghezza spalle",
+    "Distendi le braccia dritte sopra il petto, mantenendo una leggera flessione nei gomiti",
+    "Abbassa il bilanciere con un movimento ad arco dietro la testa, mantenendo la leggera flessione nei gomiti",
+    "Fai una pausa per un momento, poi riporta il bilanciere alla posizione di partenza invertendo il movimento ad arco",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "ez sbarra sdraiato piegato braccia pullover"
+  ],
+  "sourceHash": {
+    "name": "a5c3d2f97b482e3f64f41c9a16cdfddc4bfef0e42713d6c13df2f536dc8f206c",
+    "instructions": "71135f4e93ebef6aca2eeba5ed58a2198194a6e6790aa2c01f490e5d58a50bbe"
+  }
+}

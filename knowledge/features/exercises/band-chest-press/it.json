@@ -1,0 +1,16 @@
+{
+  "name": "Chest press con banda elastica",
+  "instructions": [
+    "Ancora la banda elastica dietro la schiena o avvolgila intorno alla schiena.",
+    "Tieni le maniglie all'altezza del petto, mantenendo le scapole retratte.",
+    "Spingi in avanti con il petto finché le braccia sono distese.",
+    "Torna indietro con controllo, controllando il ritorno."
+  ],
+  "aliases": [
+    "elastico petto spinta"
+  ],
+  "sourceHash": {
+    "name": "5fc4f70489f663a38fe2b74770828743d0129e829dcbeb2a5531615815f86f53",
+    "instructions": "18a7f31d04809e3a32d54e3f7da457b8af38ce92ed74bb2ea2f1cc57d18cc56c"
+  }
+}

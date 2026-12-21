@@ -1,0 +1,16 @@
+{
+  "name": "Estensione per tricipiti con busto flesso in avanti da seduto con manubri",
+  "instructions": [
+    "Siediti su una panca con i piedi piatti sul pavimento e tieni un manubrio in ciascuna mano.",
+    "Flettiti in avanti dalla vita, mantenendo la schiena dritta e la testa alta.",
+    "Distendi le braccia dritte all'indietro, mantenendo i gomiti vicino alla testa, e contrai i tricipiti a completa estensione.",
+    "Fai una pausa per un momento, poi abbassa lentamente i manubri tornando alla posizione di partenza, controllando il ritorno."
+  ],
+  "aliases": [
+    "manubrio seduto piegato tricipiti estensione"
+  ],
+  "sourceHash": {
+    "name": "dc0e205b867f3855baefb4cc90b67351b95b3c3c2d8f1feaf489e763daad7b54",
+    "instructions": "b27c27f731bb60773024c782700e0d419d871c48e13deb50ac613e8dac46a24b"
+  }
+}

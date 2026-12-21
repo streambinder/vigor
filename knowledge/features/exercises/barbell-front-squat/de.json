@@ -1,0 +1,17 @@
+{
+  "name": "Frontkniebeuge mit Langhantel",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander, die Zehen leicht nach außen gedreht.",
+    "Halte die Langhantel vor deinen Schultern, ruhend auf deinem Schlüsselbein und deinen vorderen Deltas, mit hohen Ellenbogen.",
+    "Spanne deinen Core an und halte deine Brust raus, während du dich gerade zwischen deine Beine nach unten setzt, deine Hüften zurückschiebst und deine Knie beugst.",
+    "Senke dich ab, bis deine Oberschenkel parallel zum Boden sind, oder so tief, wie du bequem gehen kannst.",
+    "Mache unten einen Moment Pause und drücke dann über deinen ganzen Fuß, um zur Startposition zurückzukehren."
+  ],
+  "aliases": [
+    "Langhantel vorne Kniebeuge"
+  ],
+  "sourceHash": {
+    "name": "7b978ea5873388ba1ad8ea58271b3d3978a692a9b4d89ad566ea7154bb539f2d",
+    "instructions": "f829c22319ca2c09bce3b27c0366f842bd83e08b8b8443a522fd1e0ba045681c"
+  }
+}

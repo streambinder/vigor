@@ -1,0 +1,17 @@
+{
+  "name": "Agachamento split com uma perna e halteres",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, segurando um haltere em cada mão, peito alto e abdômen travado.",
+    "Dê um passo à frente com um pé, com o pé da frente reto no chão e o pé de trás elevado em um banco ou step.",
+    "Abaixe o corpo dobrando o joelho e o quadril da frente, empurrando o joelho da frente para fora sobre os dedos dos pés, mantendo o joelho de trás ligeiramente dobrado e o calcanhar de trás fora do chão.",
+    "Continue abaixando até a coxa da frente ficar paralela ao chão, depois empurre pelo calcanhar da frente para voltar à posição inicial.",
+    "Troque de perna e repita."
+  ],
+  "aliases": [
+    "halter unilateral perna dividido agachamento"
+  ],
+  "sourceHash": {
+    "name": "70c6436a93b3d0d6005fc63b1b05c32e28c02adc41dbb323c091a146d86beafe",
+    "instructions": "51504ad255acde0f4655c3c487dc1001383da2564b7a43073cea5fac9b370574"
+  }
+}

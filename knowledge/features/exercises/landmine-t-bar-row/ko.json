@@ -1,0 +1,16 @@
+{
+  "name": "랜드마인 T바 로우",
+  "instructions": [
+    "앵커 포인트를 향해 바벨을 다리 사이에 두고 서세요.",
+    "가슴을 편 상태로 앞쪽으로 힌지하고 양손으로 바를 잡으세요.",
+    "바를 가슴으로 당기세요, 견갑골을 함께 쥐어짜기 하세요.",
+    "컨트롤하며 바를 내리세요."
+  ],
+  "aliases": [
+    "landmine t 바 로우"
+  ],
+  "sourceHash": {
+    "name": "a9e177a19abf0c24e3687f2e3eb1ba67ac7f15ba9aa83b7e6d01edd0036c74f6",
+    "instructions": "568cff9741b1b5260e1cbb3f36354b4e795f55e90402882df4b788baa535b6ab"
+  }
+}

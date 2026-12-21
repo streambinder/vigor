@@ -1,0 +1,17 @@
+{
+  "name": "Lever Scottcurl",
+  "instructions": [
+    "Stelle die Sitzhöhe ein und positioniere dich an der Hebelmaschine.",
+    "Lege deine Oberarme auf das Polster, halte deinen Rücken gerade und deine Ellenbogen auf dem Polster und greife die Griffe im Untergriff.",
+    "Atme aus und curle deine Unterarme zu deinen Oberarmen, ohne das Gewicht zu schwingen, wobei du deinen Bizeps kontrahierst.",
+    "Mache am oberen Punkt der Bewegung eine Pause für einen Moment und spanne deinen Bizeps an.",
+    "Atme ein und senke die Griffe langsam zurück in die Startposition ab."
+  ],
+  "aliases": [
+    "Maschine preacher Curl"
+  ],
+  "sourceHash": {
+    "name": "98228095d52a6368ce56984611c68c6af3b599ae6c3f79acefa1108a4be78be1",
+    "instructions": "18642b754959a058b09a1012483e992ce526801b1fe0a7e49fe35cb137bdc99c"
+  }
+}

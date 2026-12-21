@@ -1,0 +1,34 @@
+{
+  "id": "dumbbell-incline-two-arm-extension",
+  "name": "Dumbbell Incline Two Arm Extension",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Sit on an incline bench with a dumbbell in each hand, resting on your thighs",
+    "Slowly lie back on the bench, keeping the dumbbells close to your chest",
+    "Once you are fully lying down, extend your arms straight up towards the ceiling, keeping your elbows slightly bent",
+    "Pause for a moment at the top, then slowly lower the dumbbells back down to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

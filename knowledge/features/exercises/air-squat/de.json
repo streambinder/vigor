@@ -1,0 +1,18 @@
+{
+  "name": "Air Squat",
+  "instructions": [
+    "Stehe mit Füßen schulterbreit auseinander, Zehen leicht nach außen.",
+    "Schiebe die Hüften nach hinten und beuge die Knie, um dich in eine Kniebeuge abzusenken, drücke die Knie über die Zehen nach außen.",
+    "Halte die Brust raus, Core angespannt und das Gewicht über den ganzen Fuß.",
+    "Drücke über deine Fersen, um wieder aufzustehen."
+  ],
+  "aliases": [
+    "Luft Kniebeuge",
+    "Kniebeugen",
+    "kniebeuge"
+  ],
+  "sourceHash": {
+    "name": "a43f41a7c868f6261150a8d92b88a6940c2c17791a52b47d64d53ec8f45196b0",
+    "instructions": "2a56f1edc28d442841e9adc792dbd933659df45da21b64dca34c70c1a0f39ea6"
+  }
+}

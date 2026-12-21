@@ -1,0 +1,30 @@
+{
+  "id": "band-lat-pulldown",
+  "name": "Band Lat Pulldown",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "back"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Anchor the band overhead.",
+    "Kneel or stand holding the handles overhead, leaning back slightly.",
+    "Pull your hands down to shoulder level at your upper chest and squeeze your lats at the bottom.",
+    "Return with control."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "药球死虫式",
+  "instructions": [
+    "仰卧，球抱在胸部上方",
+    "抬起双腿，膝盖成90 度",
+    "握住球，降低对侧手臂和腿",
+    "返回并交替两侧"
+  ],
+  "aliases": [
+    "药球 球 死 虫"
+  ],
+  "sourceHash": {
+    "name": "b789fc50b696c7011f9670bf17d8b89dfeb7eb6b00a71600bffe46d804e3cd61",
+    "instructions": "ba22158b7ea3b87e7b298835435fe0984885acb1562c1253d31d018147bb7acb"
+  }
+}

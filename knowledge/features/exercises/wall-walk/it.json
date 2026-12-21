@@ -1,0 +1,16 @@
+{
+  "name": "Camminata al Muro",
+  "instructions": [
+    "Parti in posizione di piegamenti sulle braccia con i piedi contro il muro",
+    "Cammina con i piedi su per il muro mentre cammini con le mani indietro",
+    "Continua finché sei in posizione di verticale sulle mani",
+    "Torna giù camminando con controllo"
+  ],
+  "aliases": [
+    "muro camminata"
+  ],
+  "sourceHash": {
+    "name": "83c396728878aa8403ceac3b7645586034116bdaf909fd608da940525f94c222",
+    "instructions": "e4a0354e4885d2c92c68cc029c7f7a8e5f9bc483cd4f69419833e01600e0abbd"
+  }
+}

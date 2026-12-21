@@ -1,0 +1,18 @@
+{
+  "name": "Arraché à un bras avec barre",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, les orteils pointant légèrement vers l'extérieur.",
+    "Tenez la barre en prise en pronation, les mains légèrement plus écartées qu'à largeur d'épaules.",
+    "Fléchissez les genoux et descendez les hanches en position de squat, en gardant le dos droit et la poitrine sortie.",
+    "Poussez de façon explosive avec les hanches, les genoux et les chevilles pour propulser la barre vers le haut, en gardant la barre près du corps.",
+    "Lorsque la barre atteint le niveau des pectoraux, tirez-la vers le haut avec le bras et passez dessous, en faisant pivoter le coude sous la barre.",
+    "Tendez complètement le bras au-dessus de la tête et verrouillez au-dessus de la tête, puis descendez la barre de manière contrôlée et changez de bras."
+  ],
+  "aliases": [
+    "barre un bras arraché"
+  ],
+  "sourceHash": {
+    "name": "b8ccc7dadc2458d4808fd616b4ea9df3b79f1166e95adaa46b28904f7e7c5f32",
+    "instructions": "1c6fd69e75d86ba746f1e5263347a186266b6f55c136cc2725dfb1b0d7c01c54"
+  }
+}

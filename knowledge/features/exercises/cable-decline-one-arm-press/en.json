@@ -1,0 +1,37 @@
+{
+  "id": "cable-decline-one-arm-press",
+  "name": "Cable Decline One Arm Press",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Adjust the cable machine to a decline position",
+    "Stand facing away from the machine and grab the handle with one hand",
+    "Position yourself with your back against the decline bench and your arm extended straight in front of you",
+    "Bend your elbow and lower the handle towards your chest while keeping your upper arm stationary",
+    "Pause for a moment at the bottom, then push the handle back up to the starting position",
+    "Repeat for the desired number of repetitions, then switch arms"
+  ],
+  "difficulty": 80,
+  "is_mobility": false,
+  "mode": "reps"
+}

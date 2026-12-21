@@ -1,0 +1,17 @@
+{
+  "name": "Battle Rope",
+  "instructions": [
+    "Tiens-toi debout avec les pieds écartés à largeur d'épaules et les genoux légèrement fléchis",
+    "Tiens une extrémité de la corde dans chaque main, paumes face à face",
+    "Lève les bras à hauteur d'épaules, en gardant les coudes légèrement fléchis",
+    "Commence à créer des vagues en alternance avec les cordes en levant et en abaissant rapidement chaque bras",
+    "Continue pendant la durée ou le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "battling cordes"
+  ],
+  "sourceHash": {
+    "name": "532977857376f83c48ae16670b977ec1f6a324a26d9ad0c8d63bac1da6e9c3ca",
+    "instructions": "5c3b07ccd787262e21ceaf38a64b6a2be259e57463db7ae35ee12d77c4e3ddd2"
+  }
+}

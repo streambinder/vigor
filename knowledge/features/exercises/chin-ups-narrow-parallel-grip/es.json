@@ -1,0 +1,16 @@
+{
+  "name": "Dominadas supinas (agarre paralelo estrecho)",
+  "instructions": [
+    "Cuélgate de una barra de dominadas con un agarre paralelo estrecho, palmas hacia ti, empezando desde un cuelgue.",
+    "Activa tus músculos de la espalda y tira de tu cuerpo hacia arriba hacia la barra, tirando tu pecho hacia la barra y manteniendo tus codos cerca de tu cuerpo.",
+    "Continúa tirando hasta que tu barbilla esté por encima de la barra.",
+    "Haz una pausa un momento en la parte superior, luego controla el descenso mientras bajas lentamente tu cuerpo de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "barbilla arriba estrecho paralelo agarre"
+  ],
+  "sourceHash": {
+    "name": "e2b3479bdc6e4ae3ab63e9a7f0c874fa52c475f54867ca9e10dad783be9015a8",
+    "instructions": "bbd926c266263ff51ed0eb19679f6bab9be4bdefcef96ccc9fcb5b1233049b7d"
+  }
+}

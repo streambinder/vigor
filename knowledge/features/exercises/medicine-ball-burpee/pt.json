@@ -1,0 +1,16 @@
+{
+  "name": "Burpee com bola medicinal",
+  "instructions": [
+    "Fique em pé segurando a bola no peitoral",
+    "Faça um agachamento e coloque a bola no chão",
+    "Salte com os pés para trás para a prancha sobre a bola",
+    "Salte com os pés para frente, pegue a bola e salte para cima"
+  ],
+  "aliases": [
+    "bola medicinal bola burpee"
+  ],
+  "sourceHash": {
+    "name": "c3437d9032af6759f838e64c3bd689c77f95c0eb43e6967af94aecd77d966d08",
+    "instructions": "d3f70225a3c8a232d9034b698dccf2ce348aaf898636710613b30c14c5ee66c3"
+  }
+}

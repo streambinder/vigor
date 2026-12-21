@@ -1,0 +1,14 @@
+{
+  "name": "Press balancín con pesa rusa",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, sosteniendo una pesa rusa en cada mano a la altura de los hombros",
+    "Presiona una pesa rusa por encima de la cabeza manteniendo la otra pesa rusa a la altura del hombro",
+    "Baja la pesa rusa presionada de nuevo a la altura del hombro mientras presionas simultáneamente la otra pesa rusa por encima de la cabeza",
+    "Continúa alternando el movimiento de presión, creando un movimiento tipo balancín",
+    "Repite el número deseado de repeticiones"
+  ],
+  "sourceHash": {
+    "name": "74e4bf769634012d5a3424c63acdcd00349d884bd4d47c0e732c166a0a135b44",
+    "instructions": "ec106e355e15c22112b6acc046846289511a6552678998439e9673079e6417bd"
+  }
+}

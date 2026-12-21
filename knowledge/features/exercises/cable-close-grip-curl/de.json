@@ -1,0 +1,19 @@
+{
+  "name": "Curl mit engem Griff am Kabelzug",
+  "instructions": [
+    "Befestige eine gerade Stange an einem niedrigen Kabelzug.",
+    "Stehe mit deinen Füßen schulterbreit auseinander und deinen Knien leicht gebeugt vor der Maschine.",
+    "Greife die Stange im Untergriff, die Hände schulterbreit auseinander.",
+    "Halte deine Ellenbogen seitlich am Körper und deine Oberarme durchgehend unbeweglich.",
+    "Atme aus und beuge die Stange ohne Schwingen in Richtung deiner Schultern, wobei du deinen Bizeps kontrahierst.",
+    "Mache oben eine Pause und spanne deinen Bizeps an.",
+    "Atme ein und senke die Stange langsam zur Startposition ab, wobei du deine Arme vollständig streckst."
+  ],
+  "aliases": [
+    "Kabelzug eng Griff Curl"
+  ],
+  "sourceHash": {
+    "name": "9a9da3af6559680fe83b472dc767d87f9212f415caafb7e75b9c167867263689",
+    "instructions": "644a973ade4897a32618ec40b6957e5271a74f6a71540bdbacb2a713bcf6e164"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Squat à une jambe haltères",
+  "instructions": [
+    "Tenez-vous debout avec les pieds écartés à largeur d'épaules, en tenant un haltère dans chaque main, et gainez la sangle abdominale pour l'équilibre.",
+    "Tendez une jambe devant et gardez-la décollée du sol pendant tout l'exercice.",
+    "Fléchissez votre jambe d'appui et contrôlez la descente lentement, en abaissant votre corps comme si vous vous asseyiez en arrière sur une chaise avec votre genou planté aligné au-dessus de vos orteils.",
+    "Gardez la poitrine sortie et le dos droit.",
+    "Faites une pause un instant en bas, puis poussez dans votre talon pour revenir à la position de départ.",
+    "Changez de jambe et répétez."
+  ],
+  "aliases": [
+    "haltère unilatéral jambe squat"
+  ],
+  "sourceHash": {
+    "name": "371a0ef78962bf5663ed80252c03af47772fb9650a8a08e156ddb3fd678daaf8",
+    "instructions": "87d3f1883af17a9d06bbacdadc43162df86cb7770738bad72a5e5b4adaed421c"
+  }
+}

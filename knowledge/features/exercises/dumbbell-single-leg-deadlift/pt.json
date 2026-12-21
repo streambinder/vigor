@@ -1,0 +1,18 @@
+{
+  "name": "Levantamento terra com uma perna e haltere",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura do quadril, segurando um haltere na mão direita.",
+    "Transfira o peso para a perna esquerda e levante o pé direito ligeiramente do chão.",
+    "Mantendo as costas retas e os quadris alinhados com o chão, dobre pelo quadril e abaixe o haltere em direção ao chão.",
+    "Ao mesmo tempo, estenda a perna direita reta atrás de você, mantendo uma leve flexão no joelho esquerdo.",
+    "Abaixe o haltere até o tronco e a perna direita ficarem paralelos ao chão.",
+    "Faça uma pausa por um momento, depois contraia os glúteos e os posteriores de coxa para voltar à posição inicial. Repita, depois troque de lado."
+  ],
+  "aliases": [
+    "halter unilateral perna levantamento terra"
+  ],
+  "sourceHash": {
+    "name": "67aa5d06cb321eb47fdd5d9c0b9c31139d32e37984d2e14465b25064045669c2",
+    "instructions": "b82e9f070d6e046e925898e90987c41caf600f1886b91b57dd3dfc3237dcafaa"
+  }
+}

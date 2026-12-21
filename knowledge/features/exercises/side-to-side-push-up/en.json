@@ -1,0 +1,32 @@
+{
+  "id": "side-to-side-push-up",
+  "name": "Side To Side Push-Up",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "chest",
+    "shoulders",
+    "triceps"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Start in a wide push-up position",
+    "Lower body toward one hand, shifting weight to that side",
+    "Push back up to center",
+    "Lower toward the other hand and repeat"
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

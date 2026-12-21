@@ -1,0 +1,17 @@
+{
+  "name": "Elevación frontal y pullover con barra",
+  "instructions": [
+    "Colócate de pie con los pies a la anchura de los hombros y sujeta una barra con un agarre prono, palmas hacia abajo.",
+    "Mantén los brazos rectos y sube la barra al frente hasta la altura de los hombros sin balancearla.",
+    "Haz una pausa en la parte superior y luego baja lentamente la barra de nuevo a la posición inicial.",
+    "A continuación, baja la barra por detrás de la cabeza, manteniendo los brazos rectos.",
+    "Haz una pausa en la parte inferior y luego sube la barra de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "barra frontal elevación pullover"
+  ],
+  "sourceHash": {
+    "name": "dbbfacba3f59e5560e394e4114159b7cf917b6bbfd1e7cb07499e5c01368dc47",
+    "instructions": "8129aa73ada1c09c5d7fd748335e681153f6eb450f501e5b11f59ea5c4ddef52"
+  }
+}

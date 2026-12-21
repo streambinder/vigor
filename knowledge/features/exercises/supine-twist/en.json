@@ -1,0 +1,32 @@
+{
+  "id": "supine-twist",
+  "name": "Supine Twist",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Rotation",
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Lie on back with arms out",
+    "Drop both knees to one side",
+    "Keep shoulders flat on floor",
+    "Hold and switch sides"
+  ],
+  "difficulty": 30,
+  "is_mobility": true,
+  "mode": "reps"
+}

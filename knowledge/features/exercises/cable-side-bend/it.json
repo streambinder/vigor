@@ -1,0 +1,18 @@
+{
+  "name": "Piegamento laterale ai cavi",
+  "instructions": [
+    "Mettiti in piedi con i piedi alla larghezza spalle e afferra la maniglia del cavo con una mano",
+    "Mantieni la schiena dritta e il core contratto",
+    "Flettiti lentamente lateralmente dalla vita, abbassando la maniglia del cavo verso il ginocchio",
+    "Fai una pausa per un momento, poi torna alla posizione di partenza",
+    "Ripeti dall'altro lato",
+    "Alterna i lati per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "cavo laterale flessione"
+  ],
+  "sourceHash": {
+    "name": "eb59caa087f644e357d3e7cf6b19932f5d5055fa827d6895d453ddf4d6bd6edc",
+    "instructions": "53dd593ea2431ba49f6a2ef8818bfaffcc6bb6545f997752b5923355d9d2c7c5"
+  }
+}

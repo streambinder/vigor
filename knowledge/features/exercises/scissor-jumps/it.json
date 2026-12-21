@@ -1,0 +1,14 @@
+{
+  "name": "Salti a forbice",
+  "instructions": [
+    "Stai in piedi con i piedi larghezza spalle",
+    "Salta da terra e contemporaneamente incrocia la gamba destra davanti alla gamba sinistra",
+    "Quando atterri, cambia rapidamente gamba, incrociando la gamba sinistra davanti alla gamba destra",
+    "Continua ad alternare le gambe e a saltare il più rapidamente possibile",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "sourceHash": {
+    "name": "fc3ef211646e642f19e660eab72c7ae5b3d54f6f17235f1fe62c01001410d151",
+    "instructions": "20c39037f084b1d79b92e6770c80e28fab07701d0363e9ec688e4be3d9079c1a"
+  }
+}

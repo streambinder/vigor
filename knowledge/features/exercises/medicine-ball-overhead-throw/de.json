@@ -1,0 +1,16 @@
+{
+  "name": "Medizinball Overhead Throw",
+  "instructions": [
+    "Halte den Ball über Kopf mit aufrechter Brust.",
+    "Mache einen Schritt nach vorne und wirf den Ball gegen eine Wand oder zu einem Partner.",
+    "Nutze den Schwung des ganzen Körpers für den Wurf.",
+    "Fange den Ball, kontrolliere die Rückkehr und wiederhole."
+  ],
+  "aliases": [
+    "Medizinball Ball über Kopf Wurf"
+  ],
+  "sourceHash": {
+    "name": "71034f155104fb6de9d7f0ad38d691f7cf057abb5ee03c12f3d996df7ea57505",
+    "instructions": "07645609c3dce55f11c05467f64bdfaa16f815ea0a37280d205b4089200f7122"
+  }
+}

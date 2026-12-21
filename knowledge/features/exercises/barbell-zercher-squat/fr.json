@@ -1,0 +1,17 @@
+{
+  "name": "Squat Zercher avec barre",
+  "instructions": [
+    "Tenez-vous debout avec les pieds écartés à largeur d'épaules et les orteils légèrement tournés vers l'extérieur.",
+    "Tenez la barre dans le creux de vos coudes, les mains saisissant la barre pour la stabilité et les coudes serrés contre votre corps.",
+    "Gainez fort la sangle abdominale et gardez la poitrine levée en descendant vos hanches vers l'arrière et vers le bas en squat, en restant gainé pendant tout le mouvement.",
+    "Gardez vos genoux alignés avec vos orteils et votre poids dans vos talons.",
+    "Faites une pause un instant en bas, puis poussez dans les talons pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "barre zercher squat"
+  ],
+  "sourceHash": {
+    "name": "54bcfd6fc03abdf078bc1c25d21737008a9be0e7ae4e51312ec76b64d936b27c",
+    "instructions": "3936fe59103ea31467ce30043c7db2b1efa2a49b4f8c9919b6560d35f2370dcb"
+  }
+}

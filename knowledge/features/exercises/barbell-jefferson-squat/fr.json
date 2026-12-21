@@ -1,0 +1,18 @@
+{
+  "name": "Squat Jefferson à la barre",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules et orteils légèrement tournés vers l'extérieur.",
+    "Tenez la barre avec une prise en pronation, en la laissant reposer sur l'avant de votre corps juste sous votre taille.",
+    "Avancez votre pied gauche et reculez votre pied droit, en gardant vos pieds écartés à largeur d'épaules.",
+    "Gainez votre sangle abdominale, pliez vos genoux et descendez en squat avec le dos droit et la poitrine sortie, en poussant vos genoux vers l'extérieur au-dessus de vos orteils.",
+    "Poussez dans les talons pour vous relever jusqu'à la position de départ.",
+    "Répétez, en alternant votre pied avant et arrière à chaque répétition."
+  ],
+  "aliases": [
+    "barre jefferson squat"
+  ],
+  "sourceHash": {
+    "name": "e8ce92d53d7516819aa7c3e882a64c2b3975519b8d6acdeef43a177fb7128757",
+    "instructions": "0b008c0393288ea744cfa9f55150af4227b4c212398e78ae53875c180687ce9d"
+  }
+}

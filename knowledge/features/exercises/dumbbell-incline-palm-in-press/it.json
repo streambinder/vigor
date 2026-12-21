@@ -1,0 +1,19 @@
+{
+  "name": "Distensioni con manubri su panca inclinata con palmi affrontati",
+  "instructions": [
+    "Regola una panca inclinata a un angolo di 45 gradi",
+    "Siediti sulla panca con un manubrio in ciascuna mano, palmi uno di fronte all'altro",
+    "Appoggia saldamente i piedi al suolo e mantieni la schiena dritta contro la panca",
+    "Parti con i manubri all'altezza delle spalle, gomiti flessi e palmi uno di fronte all'altro",
+    "Spingi i manubri verso l'alto e lontano dal corpo, distendendo completamente le braccia",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente i manubri fino alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "manubrio inclinato palmo spinta"
+  ],
+  "sourceHash": {
+    "name": "415cc955faee45fd87d2b0d216a6eacd7bc86f648d13c9e7a0387834279f5d16",
+    "instructions": "13fb15c5beb48e38ad13bd348eceaa5c077295e46e3d8c4a574902079a859c91"
+  }
+}

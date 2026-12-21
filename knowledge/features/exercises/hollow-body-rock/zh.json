@@ -1,0 +1,16 @@
+{
+  "name": "空心体摇摆",
+  "instructions": [
+    "进入空心体保持姿势",
+    "前后摇摆，保持身体形状",
+    "保持下背部压平",
+    "继续至目标次数或目标时长"
+  ],
+  "aliases": [
+    "空心 身体 岩石"
+  ],
+  "sourceHash": {
+    "name": "0b7a7055dd99a8ad2face1b18d65a29248ca4feeeb49d9eef7eaf7a15ea4895c",
+    "instructions": "f50144fca42853093e79fdceb8fb2515b76471c4c4cd2e009f0b45ec59dd2817"
+  }
+}

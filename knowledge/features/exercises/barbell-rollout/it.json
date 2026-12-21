@@ -1,0 +1,16 @@
+{
+  "name": "Rollout con bilanciere",
+  "instructions": [
+    "Inginocchiati tenendo il bilanciere con i dischi sul pavimento",
+    "Fai rotolare il bilanciere in avanti distendendo il corpo",
+    "Mantieni il core contratto e la schiena piana",
+    "Rotola indietro fino alla posizione in ginocchio"
+  ],
+  "aliases": [
+    "bilanciere rollout"
+  ],
+  "sourceHash": {
+    "name": "3a3d8cab1e5ff17b31d34020fc8ac253aa08ca114d417ffcc21a3dcd8ea34054",
+    "instructions": "428aa36c0df69a1eb8a4fefded2b6487adf9eccc932bb1f309da9e11c785e30d"
+  }
+}

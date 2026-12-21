@@ -1,0 +1,30 @@
+{
+  "id": "barbell-standing-overhead-press",
+  "name": "Barbell Standing Overhead Press",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with feet shoulder-width apart, barbell at shoulder height",
+    "Grip bar slightly wider than shoulder-width",
+    "Press bar straight overhead until arms are fully extended",
+    "Lower back to shoulders with control"
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps"
+}

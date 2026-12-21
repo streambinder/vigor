@@ -1,0 +1,17 @@
+{
+  "name": "Alongamento lateral do pescoço",
+  "instructions": [
+    "Fique em pé ou sentado ereto com os ombros relaxados",
+    "Incline a cabeça para um lado, levando a orelha em direção ao ombro",
+    "Segure o alongamento por 15-30 segundos",
+    "Repita do outro lado",
+    "Faça 2-4 séries de cada lado"
+  ],
+  "aliases": [
+    "pescoço lateral alongamento"
+  ],
+  "sourceHash": {
+    "name": "c3299bb0e821454ec76946a301bca4db14ec7a1cd593cd4dab23f443e89b06f9",
+    "instructions": "349d2d8a976971c47867a7dd7b36fb91ccbf0d3601f452c2147984fc2d14e418"
+  }
+}

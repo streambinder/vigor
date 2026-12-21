@@ -1,0 +1,16 @@
+{
+  "name": "Pompe à genoux",
+  "instructions": [
+    "Mettez-vous à genoux au sol, mains écartées à largeur d'épaules et doigts pointés vers l'avant.",
+    "Tendez les jambes derrière vous, en appui sur l'avant des pieds, de sorte que le corps forme une ligne droite de la tête aux talons.",
+    "Engagez la sangle abdominale et gardez le corps en ligne droite en descendant par flexion des coudes, en les gardant près du corps à environ 45 degrés.",
+    "Descendez jusqu'à ce que les pectoraux soient juste au-dessus du sol, puis poussez pour revenir à la position de départ en tendant les bras."
+  ],
+  "aliases": [
+    "à genoux poussée haut"
+  ],
+  "sourceHash": {
+    "name": "1ae87eef5faac15b134e30dbbe129dd6afc0cfce715c373b90cb529a55d71bab",
+    "instructions": "f8f030df1011e25ec353726f6f1b511e6c3cfa566ccee1857c139bd5186cbd08"
+  }
+}

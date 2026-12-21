@@ -1,0 +1,16 @@
+{
+  "name": "Flexión sobre Antebrazos",
+  "instructions": [
+    "Comienza en posición de plancha con los antebrazos en el suelo y los codos directamente bajo los hombros.",
+    "Activa el core y mantén el cuerpo en línea recta de la cabeza a los dedos de los pies.",
+    "Baja el pecho hasta tocar el suelo flexionando los codos, manteniéndolos cerca del cuerpo.",
+    "Haz una pausa por un momento en la parte inferior, luego empújate de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "empuje arriba inferior brazos"
+  ],
+  "sourceHash": {
+    "name": "0a0a0f1c0480464dfa1b40c37cb232c2a6c5748db718eed05e6863b198e2e6ef",
+    "instructions": "6f2bdf1a790003789eab364da3aed3e79180ce284fb6aeaaae4dafcdc856418c"
+  }
+}

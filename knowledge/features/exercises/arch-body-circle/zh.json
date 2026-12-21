@@ -1,0 +1,16 @@
+{
+  "name": "弓身绕环",
+  "instructions": [
+    "俯卧成弓身保持姿势（超人式位置）",
+    "在保持弓身的同时将身体旋转成圆圈",
+    "用手臂和双腿驱动圆周运动",
+    "在两个方向完成绕环"
+  ],
+  "aliases": [
+    "拱形 身体 圈"
+  ],
+  "sourceHash": {
+    "name": "cbef649ca9f003701a9159641a63c789190f68cacbfb1635a3e3cf6ae2ff0eaa",
+    "instructions": "07d85baa9bb8cd0f5478ec50f89d029247471004aba6e0e4342cd283e78f9f8c"
+  }
+}

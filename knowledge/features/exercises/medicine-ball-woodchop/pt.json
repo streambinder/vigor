@@ -1,0 +1,16 @@
+{
+  "name": "Woodchop com bola medicinal",
+  "instructions": [
+    "Segure a bola acima da cabeça para um lado",
+    "Corte para baixo na diagonal pelo corpo até o quadril oposto",
+    "Use a rotação do core para impulsionar o movimento",
+    "Volte ao início e repita"
+  ],
+  "aliases": [
+    "bola medicinal bola woodchop"
+  ],
+  "sourceHash": {
+    "name": "296dc18cee42d4fe77d0ba1bcb13507f24829a64c5c3ed8ea9080e8b2ba9e84a",
+    "instructions": "5346f04b53359244f54b2507cbc1dde9f9ef5180626ccc8e7c289bcd3901ce24"
+  }
+}

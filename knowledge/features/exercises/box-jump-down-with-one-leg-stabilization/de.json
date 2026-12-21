@@ -1,0 +1,18 @@
+{
+  "name": "Box Jump Down mit einbeiniger Stabilisierung",
+  "instructions": [
+    "Stehe vor einer Box oder Plattform mit deinen Füßen schulterbreit auseinander",
+    "Beuge deine Knie und springe auf die Box, lande weich mit einem Fuß auf der Box und dem anderen Fuß über die Kante hängend",
+    "Stabilisiere dich auf der Box mit dem Fuß, der darauf ist, während du den anderen Fuß vom Boden hältst",
+    "Halte diese Position für ein paar Sekunden und spanne deine Wadenmuskeln an, um die Balance zu halten",
+    "Steige langsam mit dem Fuß von der Box, der darauf ist, und kehre zur Startposition zurück",
+    "Wiederhole die Übung mit dem anderen Bein"
+  ],
+  "aliases": [
+    "Box Sprung herunter ein Bein Stabilisation"
+  ],
+  "sourceHash": {
+    "name": "478ff64d455fab2085d0427cbaf7548e88bab27260aef721a15d4986cf07e2ee",
+    "instructions": "e665a7c0f69163c72d2d82247ff1ee84075ba2401caece843e8b26c818d13dcb"
+  }
+}

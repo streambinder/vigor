@@ -1,0 +1,19 @@
+{
+  "name": "Power clean",
+  "instructions": [
+    "Commence avec la barre au sol, les pieds écartés à largeur d'épaules.",
+    "Penche-toi et saisis-la en prise en pronation, légèrement plus large que la largeur d'épaules.",
+    "Garde le dos droit et la poitrine sortie, garde la barre près de ton corps, et lève en tendant tes hanches et tes genoux.",
+    "À mi-cuisse, pousse de façon explosive avec tes hanches, fais un shrug, et tire tes coudes haut et sur les côtés.",
+    "Descends sous la barre, tourne tes coudes autour, et réceptionne-la sur tes épaules avec les coudes hauts en position de front squat.",
+    "Lève-toi debout, en tendant complètement tes hanches et tes genoux.",
+    "Abaisse la barre de façon contrôlée jusqu'au départ."
+  ],
+  "aliases": [
+    "puissance épaulé"
+  ],
+  "sourceHash": {
+    "name": "45d054cf039e2f37164acf659b8c918134c99152694872eccfa7fcf525e8623a",
+    "instructions": "9263388fd97df8b3aa877ff29912691104e1b2123b5774bb52b04adcff61caa0"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Piegamenti sulle braccia da lato a lato",
+  "instructions": [
+    "Parti in posizione larga per i piegamenti sulle braccia",
+    "Abbassa il corpo verso una mano, spostando il peso su quel lato",
+    "Spingi per tornare al centro",
+    "Abbassati verso l'altra mano e ripeti"
+  ],
+  "aliases": [
+    "laterale laterale spinta su"
+  ],
+  "sourceHash": {
+    "name": "ce65ebe07ca74b1be5657dfb1801daa37bd1cf18563202f513f1dc8c8a35e6b0",
+    "instructions": "c4595eef68686192db41c1f951e655529520cbaff1df66bfd3469e79f32ca0d5"
+  }
+}

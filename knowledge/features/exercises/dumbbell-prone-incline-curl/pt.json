@@ -1,0 +1,19 @@
+{
+  "name": "Rosca de bruços inclinado com haltere",
+  "instructions": [
+    "Ajuste o banco para um inclinado de 45 graus.",
+    "Deite-se de bruços no banco com o peitoral e o abdômen apoiados nele.",
+    "Segure um haltere em cada mão com as palmas viradas para baixo e os braços totalmente estendidos.",
+    "Mantendo os braços superiores imóveis, expire e faça a rosca dos pesos sem balançá-los enquanto contrai o bíceps.",
+    "Continue elevando os pesos até o bíceps ficar totalmente contraído e os halteres ficarem na altura dos ombros.",
+    "Segure a posição contraída por uma breve pausa enquanto contrai o bíceps.",
+    "Inspire e abaixe lentamente os halteres de volta à posição inicial."
+  ],
+  "aliases": [
+    "halter pronado inclinado rosca"
+  ],
+  "sourceHash": {
+    "name": "a3a42345f5d25ecfd8131cbe4f0abb62fa5221f3c7a9242add1294b64503e796",
+    "instructions": "2ba3abd8e797d83c746fb992a910f987087a35f81cd2c241b4bce1d92ecc0caa"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "绳索蜘蛛弯举",
+  "instructions": [
+    "将绳索调至低位，俯卧在上斜卧推凳上，面朝后方。",
+    "让手臂垂下，握住绳索。",
+    "将双手弯举向肩部，不要摆动重量。",
+    "在顶部收紧，然后受控地放下。"
+  ],
+  "aliases": [
+    "绳索 spider 弯举"
+  ],
+  "sourceHash": {
+    "name": "113b40d82e6123e8040b87b6c1f9e6254d9c3173674ebc35dc0c441868770cdf",
+    "instructions": "70b0feec12be60679bb2ea39117f5b32fa00b1120f581ead6c37bed90c946c1b"
+  }
+}

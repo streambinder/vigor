@@ -1,0 +1,16 @@
+{
+  "name": "Split squat haltères",
+  "instructions": [
+    "Tenez des haltères le long du corps en position fendue, en gardant la poitrine sortie et la sangle abdominale gainée.",
+    "Descendez jusqu'à ce que votre genou arrière touche presque le sol, en poussant vos genoux vers l'extérieur au-dessus de vos orteils.",
+    "Poussez dans votre talon avant pour revenir au départ.",
+    "Terminez vos répétitions, puis changez de jambe."
+  ],
+  "aliases": [
+    "haltère fendu squat"
+  ],
+  "sourceHash": {
+    "name": "116a8f48651739b7995339c6adb3a54e4f046ce53e0f6dc6e915afe11728b66f",
+    "instructions": "b4dabdbe11702f8408697699cd53ca5e3878bbe9add376f65578dd409f59423b"
+  }
+}

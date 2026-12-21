@@ -1,0 +1,16 @@
+{
+  "name": "Curl de bíceps alterno con banda elástica",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y sujeta la banda elástica con agarre supino, palmas hacia arriba.",
+    "Mantén los codos pegados a los lados del cuerpo y eleva lentamente un brazo hacia el hombro sin balancearte, apretando el bíceps arriba.",
+    "Baja el brazo de nuevo a la posición inicial y repite con el otro brazo.",
+    "Sigue alternando los brazos."
+  ],
+  "aliases": [
+    "banda alternado bíceps curl"
+  ],
+  "sourceHash": {
+    "name": "6cd625b0055604548b230e43219d5da6b072f37ed7d3326edf8bce3a3f09f914",
+    "instructions": "eba0a33820e90deb30f7a6f20d355c647883ebbb4e19558ffe103cce909f7ae1"
+  }
+}

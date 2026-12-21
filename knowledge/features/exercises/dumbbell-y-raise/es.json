@@ -1,0 +1,16 @@
+{
+  "name": "Elevación en Y con mancuernas",
+  "instructions": [
+    "Sostén las mancuernas a los lados del cuerpo o túmbate en un banco inclinado",
+    "Eleva los brazos en forma de Y",
+    "Pulgares apuntando hacia arriba",
+    "Baja con control"
+  ],
+  "aliases": [
+    "mancuerna y elevación"
+  ],
+  "sourceHash": {
+    "name": "542ef10e64cd2a2987e49fdc1eb862169d2db6a3401a92d7f055efcaba8b49ea",
+    "instructions": "027731f2f29c68723ab444a25017a95f71536b7420eae4964a22a5c6e04faabf"
+  }
+}

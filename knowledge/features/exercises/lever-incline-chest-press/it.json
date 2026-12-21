@@ -1,0 +1,17 @@
+{
+  "name": "Panca inclinata a leva",
+  "instructions": [
+    "Regola il sedile e lo schienale della macchina a leva in una posizione comoda.",
+    "Siediti sulla macchina con la schiena contro lo schienale, i piedi piatti sul pavimento e le scapole retratte.",
+    "Afferra le maniglie con una presa prona, le mani leggermente più larghe della larghezza spalle.",
+    "Spingi con il petto per portare le maniglie in avanti e lontano dal corpo finché le braccia sono completamente distese.",
+    "Pausa per un momento, poi controlla il ritorno mentre pieghi lentamente i gomiti e abbassi le maniglie verso il petto."
+  ],
+  "aliases": [
+    "macchina inclinato petto spinta"
+  ],
+  "sourceHash": {
+    "name": "c8beba673d16125b9399b6e45d2862e8a780bbea9ea1c39e58f6063e3776e671",
+    "instructions": "4a1002003ae013b9da57b4f95a16c04a6cfa3513c482fe413e2e529ea452f90d"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Curl ai cavi",
+  "instructions": [
+    "Stai in piedi di fronte alla macchina ai cavi con i piedi a larghezza spalle.",
+    "Afferra l'attacco del cavo con presa supina, palmi rivolti in alto.",
+    "Mantieni i gomiti vicino ai fianchi e la parte superiore delle braccia ferma.",
+    "Espira e fletti l'attacco del cavo verso le spalle, contraendo i bicipiti.",
+    "Fai una pausa per un momento in alto nel movimento, contraendo i bicipiti.",
+    "Inspira e abbassa lentamente l'attacco del cavo tornando alla posizione di partenza, controllando la fase negativa per tutto il movimento."
+  ],
+  "aliases": [
+    "cavo curl"
+  ],
+  "sourceHash": {
+    "name": "5db018fbbe53488bbaa21037ad187e87153bc993dd3e067b69289a116b1ff99e",
+    "instructions": "1f0b830e89d760d7fc413ac775ede4f00edf2ff48b1f4e927591555ddccc4d1a"
+  }
+}

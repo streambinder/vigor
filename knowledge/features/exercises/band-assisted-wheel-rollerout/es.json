@@ -1,0 +1,17 @@
+{
+  "name": "Rodillo abdominal asistido con banda elástica",
+  "instructions": [
+    "Ponte de rodillas en el suelo y sujeta los agarres de la banda elástica con ambas manos, con las palmas hacia abajo",
+    "Coloca la banda elástica en el suelo frente a ti y sitúa las manos a la anchura de los hombros",
+    "Activa el core y rueda lentamente la rueda hacia adelante, extendiendo el cuerpo todo lo que puedas manteniendo el control",
+    "Haz una pausa un momento en el punto más lejano y luego rueda lentamente la rueda de vuelta hacia las rodillas para volver a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "banda asistido rueda"
+  ],
+  "sourceHash": {
+    "name": "15fe76e1b90fc765183bdef6066e280563111768b66320c98736b42c7e89c82b",
+    "instructions": "a88af8fe7d715a0efb05d30bf613fb0443e0e73776f5adcd83fe2194b1310382"
+  }
+}

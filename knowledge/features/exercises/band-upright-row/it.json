@@ -1,0 +1,16 @@
+{
+  "name": "Tirata al mento con banda elastica",
+  "instructions": [
+    "Stai in piedi sulla banda elastica con una posizione stretta e mantieni il petto alto.",
+    "Tieni le maniglie all'altezza delle cosce.",
+    "Tira in alto lungo il corpo fino all'altezza del mento, contraendo le scapole.",
+    "Abbassa con controllo."
+  ],
+  "aliases": [
+    "elastico verticale rematore"
+  ],
+  "sourceHash": {
+    "name": "4342899482a5fd5ab8f3a23daa8c0affbd11c978e68dc7d704de14c6738d7a2d",
+    "instructions": "e7e3556408af64e4bacd6c044e50aa6ae6ed734f9c486a0d9be14ca4ab9bc488"
+  }
+}

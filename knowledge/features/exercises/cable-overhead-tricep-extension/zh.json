@@ -1,0 +1,16 @@
+{
+  "name": "绳索过头三头伸展",
+  "instructions": [
+    "将绳索调至高位并背对训练器",
+    "肘部弯曲，在头后握住绳索把手",
+    "伸直肘部，将双手向前上方推",
+    "受控地回到起始位置"
+  ],
+  "aliases": [
+    "绳索 过头 肱三头肌 伸展"
+  ],
+  "sourceHash": {
+    "name": "4ddcec16f7e3ba4128a6b97dca7025e1ebfc853fb6f9d2d52c2ccd740e51321e",
+    "instructions": "43272152a8ac09ab93dbb4b3daf8016788eacb197fd33e22bda214cca356be4c"
+  }
+}

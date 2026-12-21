@@ -1,0 +1,17 @@
+{
+  "name": "Rollout avec roue abdominale assisté par élastique",
+  "instructions": [
+    "S'agenouiller au sol et tenir les poignées de l'élastique à deux mains, paumes vers le bas",
+    "Placer l'élastique au sol devant soi et placer les mains écartées à largeur d'épaules",
+    "Engager la sangle abdominale et faire rouler lentement la roue vers l'avant, en étendant le corps aussi loin que possible tout en gardant le contrôle",
+    "Faire une pause un instant au point le plus éloigné, puis faire rouler lentement la roue vers les genoux pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "élastique assisté roue"
+  ],
+  "sourceHash": {
+    "name": "15fe76e1b90fc765183bdef6066e280563111768b66320c98736b42c7e89c82b",
+    "instructions": "a88af8fe7d715a0efb05d30bf613fb0443e0e73776f5adcd83fe2194b1310382"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Piegamenti sulle braccia a pike rialzato",
+  "instructions": [
+    "Metti i piedi su una superficie rialzata (panca o box)",
+    "Cammina indietro con le mani per formare una V invertita con le anche in alto",
+    "Piega i gomiti e abbassa la testa verso il pavimento",
+    "Spingi di nuovo alla posizione di partenza"
+  ],
+  "aliases": [
+    "rialzato carpiato spinta su"
+  ],
+  "sourceHash": {
+    "name": "0652c92d0d88575e927d54a754efee4adc0bc1b8c4066bf44835b81c6d37e980",
+    "instructions": "301a3f14b2fe77f1d259cef840c7a3cdec08b676e2605080a762dab191039167"
+  }
+}

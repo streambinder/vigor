@@ -1,0 +1,16 @@
+{
+  "name": "Elevação de Pernas Retas e Quadril Suspenso",
+  "instructions": [
+    "Pendure-se em uma barra fixa com os braços totalmente estendidos e as palmas das mãos viradas para longe de você",
+    "Contraia o core e eleve as pernas na frente até que fiquem paralelas ao chão",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente as pernas de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "pendurado reto perna quadril elevação"
+  ],
+  "sourceHash": {
+    "name": "0f0400833c5209a9ec9ee135cd4731c32b2fee7c16cc3fd820981c3f964b2515",
+    "instructions": "0f42d41f4558e8d641163d0f0df427c17a9c602a2ee9070e5113c1060fd746dc"
+  }
+}

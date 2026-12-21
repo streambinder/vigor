@@ -1,0 +1,31 @@
+{
+  "id": "dumbbell-gorilla-row",
+  "name": "Dumbbell Gorilla Row",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Set two dumbbells on the floor and stand over them in a wide stance.",
+    "Hinge at the hips with your chest tall and back flat, and grab the dumbbells with your arms hanging straight down.",
+    "Bracing against the other dumbbell, row one dumbbell up toward your hip, squeezing your shoulder blades together.",
+    "Lower it with control and immediately row the opposite side.",
+    "Alternate rows while keeping your back flat and core engaged."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

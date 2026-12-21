@@ -1,0 +1,32 @@
+{
+  "id": "barbell-prone-incline-curl",
+  "name": "Barbell Prone Incline Curl",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Set up an incline bench at a 45-degree angle.",
+    "Lie face down on the bench with your chest and stomach resting against it.",
+    "Hold a barbell with an underhand grip, shoulder-width apart, and extend your arms fully so it hangs down towards the floor.",
+    "Keeping your upper arms stationary, exhale and curl the barbell without swinging it, contracting your biceps until it reaches shoulder level and your biceps are fully contracted.",
+    "Hold the contracted position for a brief pause as you squeeze your biceps.",
+    "Inhale and slowly lower the barbell back to the starting position."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

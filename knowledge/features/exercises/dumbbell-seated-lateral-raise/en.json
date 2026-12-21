@@ -1,0 +1,30 @@
+{
+  "id": "dumbbell-seated-lateral-raise",
+  "name": "Dumbbell Seated Lateral Raise",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench with your feet flat on the ground and a dumbbell in each hand, resting on your thighs.",
+    "Keep your back straight and core engaged.",
+    "Raise the dumbbells to your sides with a slight bend in your elbows, leading with your elbows rather than your hands, until your arms are parallel to the ground.",
+    "Pause for a moment at the top, then slowly lower the dumbbells back down to the starting position."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

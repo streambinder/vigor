@@ -1,0 +1,16 @@
+{
+  "name": "Military press a due braccia con kettlebell",
+  "instructions": [
+    "Stai in piedi con i piedi alla larghezza spalle, tenendo un kettlebell in ciascuna mano all'altezza delle spalle con i palmi rivolti in avanti.",
+    "Contrai il core e contrai i glutei.",
+    "Premi i kettlebell dritti in alto sopra la testa, distendendo completamente le braccia.",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente i kettlebell alla posizione di partenza con controllo."
+  ],
+  "aliases": [
+    "kettlebell due braccio militare spinta"
+  ],
+  "sourceHash": {
+    "name": "bf7bd3f5c3bdd6cc3d9773eda6e1af9539421ba623d34808bd9dcc4bc465abe2",
+    "instructions": "88a77a2606e20ff8fa20ee9d1d8bb645cea35dc7ef24bc2de7e1311a9958f016"
+  }
+}

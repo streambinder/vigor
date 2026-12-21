@@ -1,0 +1,16 @@
+{
+  "name": "Pallof Press com Faixa Elástica",
+  "instructions": [
+    "Ancore a faixa elástica na altura do peitoral ao lado",
+    "Segure a faixa elástica no peitoral com tensão",
+    "Pressione as mãos reto na frente",
+    "Resista à rotação e volte ao peitoral"
+  ],
+  "aliases": [
+    "elástico pallof press"
+  ],
+  "sourceHash": {
+    "name": "87d654ded20102e6b9f2d771abf25291589520b1a34281742605a9fad25000ef",
+    "instructions": "b35f11cee5ec17bf5fd26b47cb9ce5a44fd8992eca8f052b122a25cab4a9616c"
+  }
+}

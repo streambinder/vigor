@@ -1,0 +1,17 @@
+{
+  "name": "Extension triceps inclinée à la barre EZ",
+  "instructions": [
+    "Installez un banc incliné à un angle de 45 degrés.",
+    "Asseyez-vous sur le banc, le dos contre le coussin, et tenez la barre EZ avec une prise en pronation.",
+    "Tendez complètement vos bras au-dessus de la tête, en gardant vos coudes près de votre tête et en contractant fort vos triceps en extension complète.",
+    "Descendez la barre derrière votre tête en fléchissant vos coudes, en gardant le haut des bras immobile.",
+    "Faites une pause un instant, puis tendez vos bras pour revenir à la position de départ avec un retour contrôlé."
+  ],
+  "aliases": [
+    "ez barre incliné triceps extension"
+  ],
+  "sourceHash": {
+    "name": "54d736bdb6aab3cd151e5f978b17e041ef04bb27a71baa59bfd15c8299dd9dfe",
+    "instructions": "8b88b9d99143b3588d5898f0278a1388df0d145fe0278f7257d72ce02a10034b"
+  }
+}

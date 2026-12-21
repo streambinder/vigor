@@ -1,0 +1,34 @@
+{
+  "id": "band-monster-walk",
+  "name": "Band Monster Walk",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hip Abduction"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs",
+    "core"
+  ],
+  "instructions": [
+    "Place band around ankles",
+    "Bend knees in quarter squat position",
+    "Walk forward taking diagonal steps",
+    "Maintain constant tension on band"
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "duration"
+}

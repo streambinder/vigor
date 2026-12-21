@@ -1,0 +1,16 @@
+{
+  "name": "Sentadilla en banco con mancuerna",
+  "instructions": [
+    "Coloca una mancuerna en el suelo frente a un banco.",
+    "Ponte de pie de espaldas al banco con los pies a la anchura de los hombros.",
+    "Flexiona las rodillas y las caderas para bajar hacia el banco, empujando las rodillas hacia afuera sobre los dedos de los pies y manteniendo el pecho erguido, la espalda recta y el core activado.",
+    "Una vez que los glúteos toquen el banco, empuja con los talones y empuja con todo el pie para ponerte de pie de nuevo en la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna banco sentadilla"
+  ],
+  "sourceHash": {
+    "name": "38e462938237036a15ba940be39bbc4127e044e730cbe797d7a463b578800e9b",
+    "instructions": "a2abe3b74c57dbde11f10b3b149db06b9d898aa90cdfc2f9fc6e98d8ece657ed"
+  }
+}

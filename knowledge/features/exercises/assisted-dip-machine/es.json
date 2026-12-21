@@ -1,0 +1,16 @@
+{
+  "name": "Máquina de fondos asistidos",
+  "instructions": [
+    "Ponte de rodillas en la plataforma y agarra los agarres de fondos.",
+    "Baja el cuerpo con ayuda de la plataforma hasta que la parte superior de los brazos esté paralela, manteniendo los codos orientados hacia atrás.",
+    "Empuja hacia arriba para estirar los brazos.",
+    "Reduce la ayuda a medida que mejora tu fuerza."
+  ],
+  "aliases": [
+    "asistido fondos máquina"
+  ],
+  "sourceHash": {
+    "name": "bcb71fdd648c8a01c6a13960c0e683628868999e9604ce358c101870617c3af4",
+    "instructions": "b3c673c96eddf614b1a28a09246646d3391288d10c5a52fabc11c25a9557932f"
+  }
+}

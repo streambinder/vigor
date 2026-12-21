@@ -1,0 +1,16 @@
+{
+  "name": "Slam con palla medica",
+  "instructions": [
+    "Tieni la palla medica sopra la testa",
+    "Schianta la palla a terra con tutta la forza",
+    "Fai uno squat per raccogliere la palla",
+    "Torna in piedi e ripeti"
+  ],
+  "aliases": [
+    "palla medica palla sbattuta"
+  ],
+  "sourceHash": {
+    "name": "a9373fc073a13a257a9fdfb2b3a74458f6c430436733fdb80de6a7694d70faff",
+    "instructions": "34d1bb60fc9b016243788b1c2dd395d4f6a0947b6c5be068274a3ebadcde48f8"
+  }
+}

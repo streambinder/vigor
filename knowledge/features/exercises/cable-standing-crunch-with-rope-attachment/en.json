@@ -1,0 +1,31 @@
+{
+  "id": "cable-standing-crunch-with-rope-attachment",
+  "name": "Cable Standing Crunch (With Rope Attachment)",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Attach a rope to a cable machine at chest height.",
+    "Stand facing away from the machine with your feet shoulder-width apart.",
+    "Hold the rope with both hands behind your head, keeping your elbows bent.",
+    "Engage your abs and exhale as you slowly crunch your torso forward, bringing your elbows towards your knees.",
+    "Pause for a moment at the top of the crunch, then slowly return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

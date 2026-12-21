@@ -1,0 +1,16 @@
+{
+  "name": "Chest press à la poulie à un bras",
+  "instructions": [
+    "Réglez le câble à hauteur des pectoraux.",
+    "Tenez-vous debout en position décalée, gardez vos omoplates rétractées et poussez vers l'avant avec un bras en utilisant vos pectoraux.",
+    "Revenez de façon contrôlée.",
+    "Terminez vos répétitions, puis changez de bras."
+  ],
+  "aliases": [
+    "poulie poitrine développé unilatéral bras"
+  ],
+  "sourceHash": {
+    "name": "58dc37e48e120ea2078fdaf9f370b40a801030717ec5c313a434a31fd3aa52d5",
+    "instructions": "ef7ebd1dd1e905d8feeed17bc316c5e64e653a838fd0b39a5485e9bf36c95211"
+  }
+}

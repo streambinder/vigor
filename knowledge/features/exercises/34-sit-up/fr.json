@@ -1,0 +1,18 @@
+{
+  "name": "Sit-up 3/4",
+  "instructions": [
+    "S'allonger à plat sur le dos avec les genoux fléchis et les pieds à plat au sol",
+    "Placer les mains derrière la tête avec les coudes pointés vers l'extérieur",
+    "En engageant les abdos, soulever lentement le haut du corps du sol, en s'enroulant vers l'avant jusqu'à ce que le torse soit à un angle de 45 degrés",
+    "Faire une pause un instant en haut, puis abaisser lentement le haut du corps jusqu'à revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "assis haut",
+    "abdominaux"
+  ],
+  "sourceHash": {
+    "name": "a9eae60b0bcac3527c9ec07ddb47b3fc687a7a0f0e6f80ec556e36cff8340114",
+    "instructions": "0b35ce3e053ca20d33d9f1af123d951b65ff2facf0e4c15adcc886cc9e7c2704"
+  }
+}

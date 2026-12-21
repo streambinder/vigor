@@ -1,0 +1,17 @@
+{
+  "name": "Slam medecine ball au-dessus de la tête",
+  "instructions": [
+    "Se tenir debout, pieds écartés à largeur d'épaules, en tenant un medecine ball à deux mains au-dessus de la tête",
+    "Engager la sangle abdominale et garder le dos droit",
+    "Fléchir légèrement les genoux et claquer avec force le medecine ball au sol devant vous",
+    "En claquant le ballon vers le bas, utiliser tout le corps pour générer de la puissance, y compris les épaules et la sangle abdominale",
+    "Attraper le ballon au rebond et répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "médecine-ball ballon au-dessus de la tête claquement"
+  ],
+  "sourceHash": {
+    "name": "fd63a3c72a276e0af3ab58d94cb39f596c4c0f967b80c2b940d33ad62f84c19e",
+    "instructions": "dc1d1b83273c749c3d1204dab9865394063d4c0ea441bf54514f5b7728038915"
+  }
+}

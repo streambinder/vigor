@@ -1,0 +1,35 @@
+{
+  "id": "dumbbell-split-squat",
+  "name": "Dumbbell Split Squat",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Hold dumbbells at your sides in a split stance, keeping your chest up and core braced.",
+    "Lower until your back knee nearly touches the floor, pushing your knees out over your toes.",
+    "Drive through your front heel to return to the start.",
+    "Complete your reps, then switch legs."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

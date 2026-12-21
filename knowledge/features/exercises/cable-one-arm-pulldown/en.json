@@ -1,0 +1,39 @@
+{
+  "id": "cable-one-arm-pulldown",
+  "name": "Cable One Arm Pulldown",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Attach a single handle to a high pulley cable machine.",
+    "Stand facing the machine with your feet shoulder-width apart and lean back slightly.",
+    "Grasp the handle with an overhand grip and extend your arm fully.",
+    "Keep your back straight and your core engaged.",
+    "Pull the handle down towards your side while keeping your elbow close to your body.",
+    "Pause for a moment at the bottom of the movement, squeezing your lat muscle.",
+    "Slowly release the handle back to the starting position.",
+    "Switch sides and repeat the exercise with the other arm."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

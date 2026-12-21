@@ -1,0 +1,16 @@
+{
+  "name": "Push Press com Halteres",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, segurando um haltere em cada mão na altura dos ombros",
+    "Dobre levemente os joelhos e abaixe o corpo, depois estenda as pernas de forma explosiva e empurre os halteres acima da cabeça",
+    "Trave os braços no topo do movimento, depois abaixe os halteres de volta à altura dos ombros",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter empurrada press"
+  ],
+  "sourceHash": {
+    "name": "d333e3bddac7bd43a41441566e8e67a7a54abaed95ad178993c73c138f02725d",
+    "instructions": "52ed5bb6c845d947699cb4c5c3a5b42a5f0968582a22fe30e0a378216f3f6605"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Beinpresse mit Widerstandsband",
+  "instructions": [
+    "Lege dich auf deinen Rücken und halte das Widerstandsband.",
+    "Platziere deine Füße in der Schlaufe des Widerstandsbandes.",
+    "Drücke deine Füße weg, um deine Beine zu strecken, drücke deine Knie nach außen und stoppe, bevor sie vollständig einrasten.",
+    "Beuge deine Knie, um zurückzukehren."
+  ],
+  "aliases": [
+    "Band Bein Drücken"
+  ],
+  "sourceHash": {
+    "name": "8865f6686d25450bd97f6cd484e6aade85387d5866d866b823bcf7281a5446ef",
+    "instructions": "b187fa31f7d910eef9be01d35d7b3bf3744a8a9bdc169f5e445b63032c20b63a"
+  }
+}

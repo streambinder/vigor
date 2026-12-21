@@ -1,0 +1,18 @@
+{
+  "name": "Press de banca con agarre ancho en máquina Smith",
+  "instructions": [
+    "Ajusta el banco a una posición cómoda en la máquina Smith.",
+    "Túmbate en el banco con los pies planos en el suelo y retrae los omóplatos.",
+    "Agarra la barra con agarre ancho, ligeramente más ancho que la anchura de los hombros.",
+    "Saca la barra del rack y bájala lentamente hacia el pecho, manteniendo los codos hacia los lados.",
+    "Haz una pausa por un momento cuando la barra toque el pecho.",
+    "Empuja con el pecho para subir la barra de nuevo a la posición inicial, extendiendo los brazos por completo."
+  ],
+  "aliases": [
+    "smith ancho agarre banco press"
+  ],
+  "sourceHash": {
+    "name": "7c0ad99c1076c83e171d7f5bff9df1fb03a8b9382c93839c446b05bcb6f27c08",
+    "instructions": "8f967395ffc17b4967db8f3fd66e1475569eeac3910fb99ae2824b60ccc0e6f7"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Rowing serviette à un bras",
+  "instructions": [
+    "Debout, les pieds écartés à largeur d'épaules, les genoux légèrement fléchis, et tenez une serviette d'une main.",
+    "Penchez-vous en avant à la taille, en gardant les pectoraux hauts, le dos droit et la sangle abdominale engagée.",
+    "Tendez complètement le bras, en laissant la serviette pendre devant vous.",
+    "Tirez la serviette vers vos pectoraux, en contractant fort vos omoplates l'une vers l'autre.",
+    "Faites une pause un instant en haut, puis contrôlez le retour en abaissant lentement la serviette à la position de départ.",
+    "Changez de bras."
+  ],
+  "aliases": [
+    "un bras serviette tirage"
+  ],
+  "sourceHash": {
+    "name": "789f2a9463380c23ea20d348ddd756d467f66fc6ab99e743c7c70661ad7607eb",
+    "instructions": "f977bf96b286660ed169019db8ae2165c8078b53f24f04753b3379f45baac455"
+  }
+}

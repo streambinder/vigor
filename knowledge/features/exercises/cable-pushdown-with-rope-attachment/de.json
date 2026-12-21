@@ -1,0 +1,19 @@
+{
+  "name": "Pushdown am Kabelzug (mit Seilgriff)",
+  "instructions": [
+    "Befestige einen Seilgriff an einer hohen Umlenkrolle an einem Kabelzug",
+    "Stelle dich mit schulterbreit auseinander stehenden Füßen und leicht gebeugten Knien vor die Maschine",
+    "Greife das Seil im Obergriff, Handflächen zueinander",
+    "Halte deine Ellenbogen eng seitlich am Körper und deine Oberarme während der gesamten Übung ruhig",
+    "Atme aus und drücke das Seil nach unten, indem du deine Ellenbogen streckst, bis deine Arme vollständig gestreckt sind",
+    "Mache kurz Pause, atme dann ein und kehre langsam zur Startposition zurück, indem du deine Ellenbogen beugen lässt",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "Kabelzug Pushdown Seil"
+  ],
+  "sourceHash": {
+    "name": "d53d8a30b46826fa2d82dde630855b3ec26e7b798c0748465388350a936f6584",
+    "instructions": "58f90a0b4afc278eed463cdbd82a17490c69b14d6de0717bb56f4c342f80d4ab"
+  }
+}

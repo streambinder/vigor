@@ -1,0 +1,13 @@
+{
+  "name": "Course navette",
+  "instructions": [
+    "Placer des repères à distance définie",
+    "Sprinter jusqu'au repère et toucher le sol",
+    "Sprinter en retour au départ",
+    "Continuer pour les répétitions souhaitées"
+  ],
+  "sourceHash": {
+    "name": "60198d239128aa574fd720dc333cd0a7001be3e5dbfb5a76947c9963f127c17e",
+    "instructions": "d32575ba93202e51c46fa6698719879c7d304a92a5ffaaf11be57f41e3921778"
+  }
+}

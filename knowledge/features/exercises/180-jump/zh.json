@@ -1,0 +1,16 @@
+{
+  "name": "180度跳跃",
+  "instructions": [
+    "以运动站姿开始",
+    "跳起并在空中旋转180度",
+    "落地时面向相反方向",
+    "立即跳起并旋转回来"
+  ],
+  "aliases": [
+    "跳"
+  ],
+  "sourceHash": {
+    "name": "4642851fca434b1af3d836aa86880af9b519487a1e2307b6ccd867366fe4d845",
+    "instructions": "c28de3c6bbadb4d20f40bccce280765e4a33965b3206c2078725c99a83614eff"
+  }
+}

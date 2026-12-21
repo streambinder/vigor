@@ -1,0 +1,16 @@
+{
+  "name": "홀드 푸시업",
+  "instructions": [
+    "표준 푸시업 자세로 시작하세요",
+    "몸을 푸시업 하단 자세까지 내리세요",
+    "정해진 시간 동안 하단 자세를 유지하세요",
+    "시작 자세로 다시 밀어 올리세요"
+  ],
+  "aliases": [
+    "홀드 푸시 업"
+  ],
+  "sourceHash": {
+    "name": "2f4f5e08c24f4135c316e824d4de7265fa971050796b2deb65a65ee0c9ec7337",
+    "instructions": "fefc4869ca496d8a6c598be2b0552ae7a8c7c955c44c5b2157bc61cb74d27f6e"
+  }
+}

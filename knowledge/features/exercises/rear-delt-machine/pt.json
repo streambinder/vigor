@@ -1,0 +1,16 @@
+{
+  "name": "Máquina de deltoide posterior",
+  "instructions": [
+    "Sente-se de frente para a almofada com as manoplas na frente de você.",
+    "Puxe as manoplas para trás em um movimento de crucifixo reverso, liderando com os cotovelos para os lados.",
+    "Contraia o deltoide posterior e as escápulas na contração.",
+    "Retorne as manoplas com controle."
+  ],
+  "aliases": [
+    "posterior deltoide máquina"
+  ],
+  "sourceHash": {
+    "name": "71a0ce90da38a84f8dfdb541042124e487c11813aff5108534a191b5f3824526",
+    "instructions": "a93f5cea51abfab4da5776358d83230c306ee6cb04ff97bc3890f00dad47c3c4"
+  }
+}

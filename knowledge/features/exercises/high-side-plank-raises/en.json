@@ -1,0 +1,31 @@
+{
+  "id": "high-side-plank-raises",
+  "name": "High-Side Plank Raises",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Get into side plank position on hand (not forearm)",
+    "Lower hip toward the ground",
+    "Raise hip back to aligned or above-aligned position",
+    "Repeat for prescribed reps, then switch sides"
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "duration"
+}

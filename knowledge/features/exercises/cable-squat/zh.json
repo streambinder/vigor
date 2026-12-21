@@ -1,0 +1,16 @@
+{
+  "name": "绳索深蹲",
+  "instructions": [
+    "将低位绳索把手握在胸部处，保持挺胸，核心收紧。",
+    "向下深蹲，保持绳索张力，将膝盖向外推过脚趾。",
+    "通过整个脚掌发力，脚跟发力，站起。",
+    "全程保持挺胸。"
+  ],
+  "aliases": [
+    "绳索 深蹲"
+  ],
+  "sourceHash": {
+    "name": "b6fc97ba9159d4260dfe91196e183dcde2ed7f0e897a0e0120504b2e4952f321",
+    "instructions": "e7a52b53cb4f6f3252e64ce386ff00011bec817de5f3965e50fcfcafd5758a0c"
+  }
+}

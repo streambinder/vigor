@@ -1,0 +1,17 @@
+{
+  "name": "Supino Reto com Pegada Invertida com Halteres",
+  "instructions": [
+    "Deite-se de costas em um banco reto com os pés apoiados no chão, os joelhos flexionados e as escápulas retraídas.",
+    "Segure um haltere em cada mão com pegada por cima, com as palmas das mãos viradas para os pés.",
+    "Estenda os braços retos para cima em direção ao teto, mantendo uma leve flexão nos cotovelos.",
+    "Abaixe lentamente os halteres em direção ao peitoral, permitindo que os cotovelos se abram para os lados.",
+    "Faça uma pausa por um momento na parte inferior, depois empurre os halteres de volta para cima até a posição inicial, empurrando pelo peitoral."
+  ],
+  "aliases": [
+    "halter inverso banco press"
+  ],
+  "sourceHash": {
+    "name": "610f673e64ae7626045b501febff9aef12916e59f56869df081489c73902d94c",
+    "instructions": "55928e07f3ea96d01cb6c0ec86379c7dd93fec4768e59ea95e2b37284c5f2023"
+  }
+}

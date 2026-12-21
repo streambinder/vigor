@@ -1,0 +1,17 @@
+{
+  "name": "Supinazione con manubri da sdraiato sul pavimento",
+  "instructions": [
+    "Sdraiati supino sul pavimento con le gambe distese e le braccia lungo i fianchi, tenendo un manubrio in ciascuna mano",
+    "Ruota i palmi rivolti in alto, mantenendo i gomiti vicini ai fianchi",
+    "Fai lentamente un curl con i manubri verso le spalle, contraendo gli avambracci",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente i manubri fino alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "manubrio sdraiato supinazione a terra"
+  ],
+  "sourceHash": {
+    "name": "a4aa9af5d68b284fc5395e5c164ebc0727903fb58fdd936e6c41b7e0aa60ddff",
+    "instructions": "dd81f4e23b2c4b186c72f5722598d3052df7d8cb874ddb4958b58e6b6a524a3e"
+  }
+}

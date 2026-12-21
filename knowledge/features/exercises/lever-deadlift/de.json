@@ -1,0 +1,18 @@
+{
+  "name": "Hebel-Kreuzheben",
+  "instructions": [
+    "Stelle die Sitzhöhe und Fußplattform auf deine gewünschte Position ein.",
+    "Sitze auf der Maschine mit deinem Rücken gegen das Polster und deinen Füßen flach auf der Fußplattform.",
+    "Greife die Griffe oder die Seiten des Sitzes für Stabilität.",
+    "Spanne deine Glutes und Hamstrings an und drücke über deine Fersen, um das Gewicht zu heben, halte deinen Rücken gerade und vermeide, deine Schultern zu runden.",
+    "Strecke deine Hüften an der oberen Position der Bewegung vollständig und spanne deine Glutes an.",
+    "Senke das Gewicht kontrolliert wieder ab und halte die Spannung auf deinen Glutes und Hamstrings."
+  ],
+  "aliases": [
+    "Maschine Kreuzheben"
+  ],
+  "sourceHash": {
+    "name": "9d1f316e8fdde2649331e62035de8959ce36f7752a3143e474f4ddb59ec9bb2c",
+    "instructions": "88bca4d6db449959911abb03ace7ee0ae0c14bd947591278e0e6431673b91147"
+  }
+}

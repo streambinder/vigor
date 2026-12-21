@@ -1,0 +1,31 @@
+{
+  "id": "barbell-seal-row",
+  "name": "Barbell Seal Row",
+  "equipment": [
+    "barbell",
+    "bench"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie face down on an elevated bench.",
+    "Let your arms hang down holding the barbell.",
+    "Row the bar to the bench without using momentum, squeezing your shoulder blades together.",
+    "Lower with control."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

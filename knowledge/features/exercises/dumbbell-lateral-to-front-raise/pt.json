@@ -1,0 +1,17 @@
+{
+  "name": "Elevação lateral para frontal com halteres",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, segurando um haltere em cada mão com as palmas viradas para o corpo, as costas retas e o core contraído.",
+    "Eleve os braços para os lados até ficarem paralelos ao chão, mantendo uma leve flexão nos cotovelos e sem balançar os pesos.",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente os braços de volta à posição inicial.",
+    "Em seguida, eleve os braços na frente até ficarem paralelos ao chão, novamente mantendo uma leve flexão nos cotovelos e sem balançar os pesos.",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente os braços de volta à posição inicial."
+  ],
+  "aliases": [
+    "halter lateral frontal elevação"
+  ],
+  "sourceHash": {
+    "name": "e0abcafb810cb5bcbf84a4ccb278f0c4949f36838ef374865cd82e5d75824fa6",
+    "instructions": "a3756e7317b77ad43a6df11a79f7627614b2b32e9c9e3fae84bf28dcf7b47f42"
+  }
+}

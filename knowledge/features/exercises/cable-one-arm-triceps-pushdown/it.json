@@ -1,0 +1,19 @@
+{
+  "name": "Pushdown per tricipiti ai cavi a un braccio",
+  "instructions": [
+    "Stai in piedi davanti a una macchina ai cavi con una barra dritta all'altezza del petto.",
+    "Afferra la barra con presa prona e fai un passo indietro per creare tensione nel cavo.",
+    "Posiziona i piedi alla larghezza spalle, fletti leggermente le ginocchia e mantieni la schiena dritta e il core contratto.",
+    "Inizia con il braccio completamente disteso e perpendicolare al pavimento.",
+    "Mantenendo il braccio superiore fermo e il gomito fermo lungo il fianco, espira e spingi la barra in basso finché il braccio è completamente disteso.",
+    "Fai una pausa e contrai i tricipiti, poi inspira e torna lentamente alla posizione di partenza.",
+    "Cambia braccio."
+  ],
+  "aliases": [
+    "cavo un braccio tricipiti pushdown"
+  ],
+  "sourceHash": {
+    "name": "c91e99b395420d04fc60681141ef5af5b208fd2a1cdb647aaa317dc7c813412f",
+    "instructions": "b72c94fc2947d882beac55023cbf19ed72775f7e0ef6d0ea38784a5701fe6467"
+  }
+}

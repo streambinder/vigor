@@ -1,0 +1,35 @@
+{
+  "id": "dumbbell-step-up",
+  "name": "Dumbbell Step-Up",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs",
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Stand in front of a bench or step with a dumbbell in each hand, palms facing your body.",
+    "Place your right foot on the bench or step, ensuring your entire foot is in contact with the surface.",
+    "Drive through your top foot and right heel to lift your body up onto the bench, straightening your right leg and keeping your torso upright.",
+    "Bring your left foot up onto the bench, standing fully upright.",
+    "Control the descent as you step back down with your left foot, followed by your right foot, then repeat and switch legs."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

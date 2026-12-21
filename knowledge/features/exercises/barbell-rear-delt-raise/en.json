@@ -1,0 +1,33 @@
+{
+  "id": "barbell-rear-delt-raise",
+  "name": "Barbell Rear Delt Raise",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and hold a barbell with an overhand grip, palms facing down.",
+    "Bend your knees slightly and hinge forward at the hips, keeping your back straight.",
+    "Raise the barbell out to the sides, leading with your elbows and keeping your arms straight, until they are parallel to the ground.",
+    "Pause at the top and squeeze your shoulder blades, then control the return as you slowly lower the barbell to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Shoulder press con banda elastica",
+  "instructions": [
+    "Stai in piedi con i piedi alla larghezza spalle, posiziona la banda elastica sotto i piedi, contrai il core e contrai i glutei.",
+    "Tieni la banda elastica con i palmi rivolti in avanti e solleva le mani all'altezza delle spalle, gomiti flessi.",
+    "Spingi la banda elastica dritta sopra la testa, distendendo completamente le braccia.",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente con controllo tornando all'altezza delle spalle."
+  ],
+  "aliases": [
+    "elastico spalla spinta"
+  ],
+  "sourceHash": {
+    "name": "4a0fcadc25cec2ee5e8438d308d8ff888f0dd41814830dc0e33fbdc8a3d2b3b4",
+    "instructions": "09ee447bd063d469dd71d7aa67fdfd050e6e91e9bb9965f36e9abd002e21eb33"
+  }
+}

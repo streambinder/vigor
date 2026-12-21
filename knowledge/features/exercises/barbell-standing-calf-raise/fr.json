@@ -1,0 +1,16 @@
+{
+  "name": "Extension mollets debout avec barre",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, et placez une barre sur le haut de votre dos.",
+    "Soulevez vos talons du sol aussi haut que possible, en utilisant uniquement vos orteils.",
+    "Faites une pause en haut et contractez fort.",
+    "Descendez lentement vos talons de façon contrôlée jusqu'à la position de départ, en atteignant un étirement complet en bas."
+  ],
+  "aliases": [
+    "barre debout mollet élévation"
+  ],
+  "sourceHash": {
+    "name": "6106d74bb6b500c69c88c9b6910ed17c57fc4c562fb437109169a760b5c7bcf0",
+    "instructions": "88e09d68ae44fa626b036a505462543cf4ad8e2a157227b52a3748107d6fa04a"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Rock hollow body",
+  "instructions": [
+    "Assumi la posizione di tenuta hollow body",
+    "Dondola in avanti e indietro mantenendo la forma",
+    "Mantieni la zona lombare premuta piatta",
+    "Continua per le ripetizioni o la durata"
+  ],
+  "aliases": [
+    "cavo corpo roccia"
+  ],
+  "sourceHash": {
+    "name": "0b7a7055dd99a8ad2face1b18d65a29248ca4feeeb49d9eef7eaf7a15ea4895c",
+    "instructions": "f50144fca42853093e79fdceb8fb2515b76471c4c4cd2e009f0b45ec59dd2817"
+  }
+}

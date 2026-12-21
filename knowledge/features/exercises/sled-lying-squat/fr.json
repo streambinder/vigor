@@ -1,0 +1,17 @@
+{
+  "name": "Squat allongé au traîneau",
+  "instructions": [
+    "Régler la machine à traîneau à un poids confortable.",
+    "S'allonger sur le dos sur la machine à traîneau, pieds sur le repose-pieds.",
+    "Placer les pieds écartés à largeur d'épaules et légèrement tournés vers l'extérieur, et saisir les poignées pour la stabilité.",
+    "Engager les fessiers et la sangle abdominale, puis pousser dans les talons et tendre les jambes pour soulever le traîneau, en poussant les genoux vers l'extérieur au-dessus des orteils.",
+    "Redescendre le traîneau en fléchissant les genoux et les hanches, en gardant les genoux vers l'extérieur au-dessus des orteils."
+  ],
+  "aliases": [
+    "traîneau allongé squat"
+  ],
+  "sourceHash": {
+    "name": "8234fdf1065e41033ee43919dbf356e5e29851bfb482f6c824fe03bdebf9a5d2",
+    "instructions": "0984ba84dc7e739c6bae3a0966b8ea10de088ff1d37c464a18f8c67b6a2b787c"
+  }
+}

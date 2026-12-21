@@ -1,0 +1,16 @@
+{
+  "name": "Caminhada do fazendeiro",
+  "instructions": [
+    "Fique ereto com um haltere em cada mão, palmas viradas para o corpo, segurando com força.",
+    "Mantenha as costas retas, os ombros para trás e o abdômen travado.",
+    "Dê passos pequenos, curtos, rápidos e controlados para a frente, mantendo uma postura ereta.",
+    "Continue caminhando pela distância ou pelo tempo desejado, depois pare e abaixe cuidadosamente os halteres ao lado do corpo."
+  ],
+  "aliases": [
+    "farmers caminhada"
+  ],
+  "sourceHash": {
+    "name": "4d642e57d184649ace4a0526fd9edf666b6550335e0304d8cc395abc49d67e5c",
+    "instructions": "56ad329b7401ed7f73de26a9a1df94c9532beeab62b2d937da954209c58b202a"
+  }
+}

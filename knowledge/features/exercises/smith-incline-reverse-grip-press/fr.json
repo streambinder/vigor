@@ -1,0 +1,19 @@
+{
+  "name": "Développé incliné prise inversée à la machine Smith",
+  "instructions": [
+    "Réglez l'assise de la machine Smith sur un angle incliné confortable",
+    "Asseyez-vous sur la machine, le dos contre le coussin et les pieds à plat au sol",
+    "Saisissez la barre en prise en pronation, légèrement plus large que la largeur des épaules",
+    "Décrochez la barre et descendez-la lentement vers vos pectoraux, en gardant les coudes près du corps",
+    "Marquez une pause un instant lorsque la barre est juste au-dessus de vos pectoraux",
+    "Repoussez la barre à la position de départ, en tendant complètement les bras",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "smith incliné inversé prise développé"
+  ],
+  "sourceHash": {
+    "name": "453fabbc4ed4ebf3bea341951cb5091539904734ccbcaf84a798d4a7c4018424",
+    "instructions": "99f8019613f3edfe63e86d4338535d971efee953c3e5f59099304a20f19238b0"
+  }
+}

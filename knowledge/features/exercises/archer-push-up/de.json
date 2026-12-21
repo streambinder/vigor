@@ -1,0 +1,17 @@
+{
+  "name": "Archer Liegestütz",
+  "instructions": [
+    "Beginne in einer Liegestützposition mit deinen Händen etwas weiter als schulterbreit auseinander.",
+    "Strecke einen Arm gerade zur Seite aus, parallel zum Boden.",
+    "Senke deinen Körper ab, indem du den stützenden Ellenbogen in etwa 45 Grad beugst, halte deinen Rücken gerade und deinen Core angespannt.",
+    "Drücke dich zurück in die Startposition.",
+    "Wiederhole auf der anderen Seite, strecke den gegenüberliegenden Arm aus, und wechsle weiterhin die Seiten."
+  ],
+  "aliases": [
+    "archer Drücken hoch"
+  ],
+  "sourceHash": {
+    "name": "8da9f847d10e49bbc753b7cbc724acb04365a2948bc17cf216c7ccd32ec59217",
+    "instructions": "92de9958628da6fe46957d46487c35d6df5493fb9797dab6abcdd3782c57ab76"
+  }
+}

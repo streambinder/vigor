@@ -1,0 +1,17 @@
+{
+  "name": "V-sit en el suelo",
+  "instructions": [
+    "Siéntate en el suelo con las piernas extendidas al frente",
+    "Inclínate ligeramente hacia atrás y levanta las piernas del suelo, manteniéndolas rectas",
+    "Simultáneamente, levanta la parte superior del cuerpo del suelo y lleva los brazos hacia las piernas",
+    "Mantén esta posición unos segundos y luego baja lentamente la parte superior del cuerpo y las piernas de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "v sentado suelo"
+  ],
+  "sourceHash": {
+    "name": "18c786567e3fabcac8da0b12652925ad9dad156a3b5b759a978eb6f2027af4a0",
+    "instructions": "db8f22acec059459c90552ac991a2f5aca49b54ad8c56ad2361dc88152ee8ea6"
+  }
+}

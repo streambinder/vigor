@@ -1,0 +1,16 @@
+{
+  "name": "Machine abducteurs",
+  "instructions": [
+    "S'asseoir avec les jambes jointes sur les coussins",
+    "Écarter les jambes contre la résistance",
+    "Contracter fort les fessiers en écartement complet",
+    "Revenir avec contrôle"
+  ],
+  "aliases": [
+    "abducteur machine"
+  ],
+  "sourceHash": {
+    "name": "2f67bb9f2582e779e76252ee198562abefe01ad15eab71816ecf42838bc700f1",
+    "instructions": "f00dbfd1fc8b536f77d0f4ed5b68453441e5843458793bfe5f3b66cf45f100b5"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "아치 바디 서클",
+  "instructions": [
+    "아치 유지 자세(슈퍼맨 자세)로 엎드려 누우세요",
+    "아치를 유지하며 몸을 원형으로 회전하세요",
+    "팔과 다리를 사용해 원형 동작을 만드세요",
+    "양방향으로 원을 완성하세요"
+  ],
+  "aliases": [
+    "아치 바디 서클"
+  ],
+  "sourceHash": {
+    "name": "cbef649ca9f003701a9159641a63c789190f68cacbfb1635a3e3cf6ae2ff0eaa",
+    "instructions": "07d85baa9bb8cd0f5478ec50f89d029247471004aba6e0e4342cd283e78f9f8c"
+  }
+}

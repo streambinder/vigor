@@ -1,0 +1,16 @@
+{
+  "name": "仰卧交替抬腿",
+  "instructions": [
+    "仰卧平躺，双腿伸直，双手放在身体两侧",
+    "收紧核心，将双腿抬离地面约6英寸",
+    "保持双腿伸直，交替将一条腿抬得比另一条略高",
+    "继续这种 fluttering 动作至目标次数"
+  ],
+  "aliases": [
+    "扑动 踢"
+  ],
+  "sourceHash": {
+    "name": "4a4928f6aad1874598cdb2be727f623c0598e6becbaebf76005296033c942a2e",
+    "instructions": "12133d14a84fb0fc0c60961b4c10c50a322e975e4e0f9988d64788e8d9be6c9d"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Correr en cinta de correr",
+  "instructions": [
+    "Ajusta la velocidad de la cinta de correr a un ritmo de carrera cómodo",
+    "Sube a la cinta en movimiento y encuentra tu zancada",
+    "Mantén el torso erguido y los brazos balanceándose de forma natural",
+    "Aterriza con el mediopié bajo las caderas, no por delante del cuerpo",
+    "Sigue corriendo durante el tiempo o la distancia deseados",
+    "Reduce a caminar para enfriar antes de parar"
+  ],
+  "sourceHash": {
+    "name": "421ec1547f50a2011808bcdada9808b9948a12d76fc78d937a770850767fcf08",
+    "instructions": "70ac52fa28fc5f85e30d8605ec92908790b3b023cad8a04fa03631ad5df41cf0"
+  }
+}

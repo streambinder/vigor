@@ -1,0 +1,17 @@
+{
+  "name": "Aufrechtes Rudern an der Smith-Maschine",
+  "instructions": [
+    "Stehe der Smith-Maschine zugewandt mit deinen Füßen schulterbreit auseinander.",
+    "Greife die Stange im Obergriff, die Hände etwas weiter als schulterbreit auseinander.",
+    "Halte deinen Rücken gerade, deine Brust aufrecht und deinen Core angespannt.",
+    "Ziehe die Stange zu deinem Kinn nach oben und führe dabei mit deinen Ellenbogen.",
+    "Halte oben inne und kontrolliere dann die Rückkehr, während du die Stange langsam in die Startposition absenkst."
+  ],
+  "aliases": [
+    "smith aufrecht Rudern"
+  ],
+  "sourceHash": {
+    "name": "a9e0ba972116f389cc51d363dad765fbb525f14231a1470e71cd6f15119a80fa",
+    "instructions": "f8deaa25a3c3e6489aa7b9b6010988698890f1e40049738da57773d1a9d2a8cc"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Press en el suelo a un brazo con pesa rusa",
+  "instructions": [
+    "Túmbate boca arriba en el suelo con las rodillas flexionadas y los pies planos en el suelo",
+    "Sostén la pesa rusa en una mano con la palma orientada hacia tus pies y el brazo extendido directamente hacia el techo",
+    "Baja lentamente la pesa rusa hacia tu pecho flexionando el codo, manteniendo la parte superior del brazo cerca de tu cuerpo",
+    "Haz una pausa por un momento cuando la pesa rusa esté justo por encima de tu pecho, luego empújala de nuevo hacia arriba hasta la posición inicial extendiendo el codo",
+    "Repite el número deseado de repeticiones, luego cambia al otro brazo"
+  ],
+  "aliases": [
+    "kettlebell un brazo suelo press"
+  ],
+  "sourceHash": {
+    "name": "f3e6398f1a13c52b59be2211b979891a75ddd5e37c425937ff007b759ecaa4ae",
+    "instructions": "209350ef4fa148ddbe57a1421e321f66efee72e31ed1b68801d3b74524b4e979"
+  }
+}

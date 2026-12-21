@@ -1,0 +1,16 @@
+{
+  "name": "러시안 푸시업",
+  "instructions": [
+    "표준 푸시업 자세로 시작하세요",
+    "몸을 바닥으로 내리세요",
+    "전완근으로 내리세요 (전완 플랭크처럼)",
+    "손으로 다시 밀어 올려 시작 자세로 돌아가세요"
+  ],
+  "aliases": [
+    "russian 푸시 업"
+  ],
+  "sourceHash": {
+    "name": "0dc498ff767eaaf586757f7327e9abcc6c55f8b059ae5b349a1003e90a9e9198",
+    "instructions": "68bc88bae5d2fa88be3cf8f4cb505401fd20f3f5ec5fa80a432b55d1ecd5ecbf"
+  }
+}

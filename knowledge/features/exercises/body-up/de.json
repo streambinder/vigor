@@ -1,0 +1,17 @@
+{
+  "name": "Body-Up",
+  "instructions": [
+    "Beginne, indem du deine Hände auf eine erhöhte Oberfläche legst, wie eine Bank oder Parallelbarren, mit deinen Handflächen nach unten und Fingern nach vorne zeigend",
+    "Strecke deine Beine vor dir aus, halte deine Fersen am Boden und deinen Körper gerade",
+    "Senke deinen Körper durch Beugen deiner Ellenbogen, halte sie nah seitlich am Körper, bis deine Oberarme parallel zum Boden sind",
+    "Mache eine Pause für einen Moment, dann drücke durch deine Handflächen, um deine Arme zu strecken und deinen Körper zurück zur Startposition zu heben",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "Körper hoch"
+  ],
+  "sourceHash": {
+    "name": "82e764bd118dd2c603844218c43e2e23835259a55c8eee062fdce22d7de133aa",
+    "instructions": "7ad5f2e69d8fdd4007d954b5bb7cc6f24f9ba4884643a797c614e6785644ea93"
+  }
+}

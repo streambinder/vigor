@@ -1,0 +1,17 @@
+{
+  "name": "Développé couché décliné à la machine Smith",
+  "instructions": [
+    "Régler le banc décliné à l'angle souhaité.",
+    "S'allonger sur le banc, pieds fixés sous les coussins pour pieds, et rétracter les omoplates.",
+    "Saisir la barre en prise en pronation, légèrement plus large que la largeur d'épaules.",
+    "Décrocher la barre et la descendre lentement vers les pectoraux, coudes près du corps à environ 45 degrés.",
+    "Marquer une pause un instant en bas, puis pousser avec les pectoraux pour remonter la barre jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "smith décliné banc développé"
+  ],
+  "sourceHash": {
+    "name": "c276f211d52907c4b5230f1d4c44e55d7dca441e0243dcd590b661e6b8e7828c",
+    "instructions": "64eebe1ca02ebfdd56b0f8ea4e809000a6be88ff3f37144b18887108aea6d9e7"
+  }
+}

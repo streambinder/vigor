@@ -1,0 +1,17 @@
+{
+  "name": "Wadenheben stehend",
+  "instructions": [
+    "Stehe mit den Füßen schulterbreit auseinander, Zehen zeigen nach vorne.",
+    "Drücke dich auf deine Zehen nach oben, hebe deine Fersen so hoch wie möglich und spanne an.",
+    "Halte die Position einen Moment.",
+    "Kontrolliere die Abwärtsbewegung ohne zu federn und senke deine Fersen langsam zurück in eine volle Dehnung unten ab."
+  ],
+  "aliases": [
+    "stehend Wade Heben",
+    "Wadenheben"
+  ],
+  "sourceHash": {
+    "name": "213fa86c35bc4ae94993dd201c53f5e4ab28df1c725b7692061562f6182308e9",
+    "instructions": "e7f167d4a948ebec9eceeb8478c374dd873598869ce5f1886d2d9524834a00d5"
+  }
+}

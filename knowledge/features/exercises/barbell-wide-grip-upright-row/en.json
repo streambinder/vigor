@@ -1,0 +1,33 @@
+{
+  "id": "barbell-wide-grip-upright-row",
+  "name": "Barbell Wide-Grip Upright Row",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and hold a barbell with an overhand grip, hands wider than shoulder-width apart.",
+    "Let the barbell hang in front of your thighs, arms fully extended, and keep your chest tall.",
+    "Keeping your back straight, exhale and lift the barbell straight up towards your chin, leading with your elbows.",
+    "Pause at the top and squeeze your shoulder blades together, then inhale and slowly lower the barbell back down with control."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

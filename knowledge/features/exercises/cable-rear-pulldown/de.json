@@ -1,0 +1,18 @@
+{
+  "name": "Latzug hinter dem Kopf am Kabelzug",
+  "instructions": [
+    "Stelle den Kabelzug so ein, dass die Umlenkrolle in der höchsten Position ist.",
+    "Setze dich vor die Maschine, deine Füße flach auf dem Boden und deine Knie leicht gebeugt.",
+    "Greife den Kabelgriff im Obergriff, die Hände etwas weiter als schulterbreit auseinander.",
+    "Lehne dich leicht zurück, halte deinen Rücken gerade und die Brust raus.",
+    "Ziehe den Kabelgriff zu deiner oberen Brust herunter und ziehe deine Schulterblätter zusammen.",
+    "Mache unten Pause, spanne deine Lats an und lasse das Kabel dann langsam wieder nach oben zur Startposition zurück."
+  ],
+  "aliases": [
+    "Kabelzug hinten Latzug"
+  ],
+  "sourceHash": {
+    "name": "c5d0367cdedfed1043432643a74896636b90f8f3ce65eaef02ebe99af2d456b5",
+    "instructions": "67125b9bda00e585acbd3d6d4c519306dbaa319cb2f90c804b397b5956017bdd"
+  }
+}

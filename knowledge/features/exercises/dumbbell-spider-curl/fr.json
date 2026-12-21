@@ -1,0 +1,16 @@
+{
+  "name": "Spider curl haltères",
+  "instructions": [
+    "Allongez-vous face vers le bas sur un banc incliné.",
+    "Laissez vos bras pendre droit vers le bas, en tenant un haltère dans chaque main.",
+    "Faites un curl avec les haltères vers vos épaules sans balancer la charge.",
+    "Contractez fort en haut, puis abaissez avec contrôle."
+  ],
+  "aliases": [
+    "haltère spider curl"
+  ],
+  "sourceHash": {
+    "name": "f6a6b2d92d150e316f2df6595cb65ce1bedb374d997cf8848fb7a3b1ab5858ad",
+    "instructions": "e853ab714851ab9c13526dc4d0421d58c25af92d95986b0145b988a48aeccfe7"
+  }
+}

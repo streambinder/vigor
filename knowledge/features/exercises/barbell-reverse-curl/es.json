@@ -1,0 +1,17 @@
+{
+  "name": "Curl inverso con barra",
+  "instructions": [
+    "Ponte de pie erguido con los pies a la anchura de los hombros y sujeta una barra con agarre prono, con las palmas hacia abajo.",
+    "Mantén la parte superior de los brazos inmóvil y los codos pegados a los lados del cuerpo, y exhala mientras haces curl con la barra hacia arriba sin balancear el peso, contrayendo los bíceps.",
+    "Continúa levantando la barra hasta que los bíceps estén totalmente contraídos y la barra quede a la altura de los hombros.",
+    "Mantén la posición contraída durante una breve pausa mientras aprietas los bíceps.",
+    "Inhala mientras bajas lentamente la barra de nuevo hasta la posición inicial, manteniendo la parte superior de los brazos inmóvil."
+  ],
+  "aliases": [
+    "barra inverso curl"
+  ],
+  "sourceHash": {
+    "name": "b7d0021d8728f3bbe017ee0c336c4287159d11310d9c35e4830dfad4bb0f041b",
+    "instructions": "c9c7c53de64708ba921f6e7963728b7fa01c16b7ccdde86fe47699b86d09bb7e"
+  }
+}

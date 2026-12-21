@@ -1,0 +1,16 @@
+{
+  "name": "Battling Ropes Abwechselnde Welle",
+  "instructions": [
+    "Halte Seilenden in jeder Hand",
+    "Welle einen Arm nach oben, während der andere nach unten geht",
+    "Erzeuge abwechselnde Wellen",
+    "Halte dies für das vorgegebene Zeitintervall"
+  ],
+  "aliases": [
+    "battling Seile abwechselnd Welle"
+  ],
+  "sourceHash": {
+    "name": "1b9e50d0ece636d1d9aa96158d9d90878994e9742914a9e6d0b267468771e8ea",
+    "instructions": "47edd155e0dde3c06e72da45e13ef4a2d0fb649ad185f1a84db1ff68645122b0"
+  }
+}

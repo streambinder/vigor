@@ -1,0 +1,17 @@
+{
+  "name": "Levantamento terra com barra hexagonal",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros com a barra hexagonal no chão na frente.",
+    "Empurre os quadris para trás com as costas retas, dobre pelos quadris e joelhos e segure o centro das manoplas com pegada por cima.",
+    "Mantenha as costas retas e o peito alto ao levantar a barra hexagonal estendendo os quadris e joelhos, empurrando por todo o pé.",
+    "Contraia os glúteos e fique ereto no topo do movimento.",
+    "Abaixe a barra hexagonal de volta ao chão empurrando os quadris para trás e dobrando pelos quadris e joelhos, mantendo as costas retas durante todo o movimento."
+  ],
+  "aliases": [
+    "trap bar barra levantamento terra"
+  ],
+  "sourceHash": {
+    "name": "faba5afe8dc5a33a779bf6a0968bb86e137583280ded9cda1406ffab5469d364",
+    "instructions": "19eb745f289d42463c11d30ec6bc77e9a4159b23d9f15e8ceab3fa54bd608f0c"
+  }
+}

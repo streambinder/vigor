@@ -1,0 +1,17 @@
+{
+  "name": "Körpergewicht Bizepscurl in Seitenlage",
+  "instructions": [
+    "Lege dich auf deine Seite mit deinen Beinen gestreckt.",
+    "Stütze deinen Kopf mit deinem Arm und halte deinen Oberarm an deiner Seite, mit deinem Ellenbogen dort fixiert.",
+    "Beuge deinen Ellenbogen, um deinen Unterarm zu deiner Schulter zu curlen.",
+    "Mache oben eine Pause und spanne an.",
+    "Senke deinen Unterarm langsam wieder in die Startposition."
+  ],
+  "aliases": [
+    "Körpergewicht seitig liegend Bizeps Curl"
+  ],
+  "sourceHash": {
+    "name": "baf1699e5088d0d2774ad3c0327d3970506d5e3192688f4c0b25fdb0b8fbcc58",
+    "instructions": "e1e6189831f43cf9de0e68883d69b9fc1a63b82143b093b01305bf5c048ea2cd"
+  }
+}

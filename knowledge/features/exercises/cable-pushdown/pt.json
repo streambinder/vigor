@@ -1,0 +1,18 @@
+{
+  "name": "Tríceps na polia",
+  "instructions": [
+    "Prenda uma barra reta a uma máquina de polia alta.",
+    "Fique em pé de frente para a máquina com os pés afastados na largura dos ombros e uma leve flexão nos joelhos.",
+    "Segure a barra com pegada por cima, mãos afastadas na largura dos ombros.",
+    "Mantenha os cotovelos fixos ao lado do corpo e os braços superiores parados.",
+    "Expire e empurre a barra para baixo até os cotovelos ficarem totalmente estendidos, e contraia os tríceps na extensão total.",
+    "Faça uma pausa por um momento, depois inspire e volte lentamente a barra à posição inicial, controlando o retorno para que não volte de repente."
+  ],
+  "aliases": [
+    "cabo pushdown"
+  ],
+  "sourceHash": {
+    "name": "c544f95cd662818c090f4075ee18f22191c8c279d926f6e701bcd59d4390fea4",
+    "instructions": "07bd730e91a5164fdfee81020a83feb45aee43b671af6614ed2992a4b80e306b"
+  }
+}

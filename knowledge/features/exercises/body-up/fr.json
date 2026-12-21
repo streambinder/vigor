@@ -1,0 +1,17 @@
+{
+  "name": "Body-Up",
+  "instructions": [
+    "Commence en plaçant tes mains sur une surface surélevée, comme un banc ou des barres parallèles, paumes vers le bas et doigts pointés vers l'avant",
+    "Tends les jambes devant toi, en gardant les talons au sol et le corps droit",
+    "Abaisse ton corps en fléchissant les coudes, en les gardant près du corps, jusqu'à ce que tes bras soient parallèles au sol",
+    "Fais une pause un instant, puis pousse dans tes paumes pour tendre les bras et soulever ton corps pour revenir à la position de départ",
+    "Répète pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "corps haut"
+  ],
+  "sourceHash": {
+    "name": "82e764bd118dd2c603844218c43e2e23835259a55c8eee062fdce22d7de133aa",
+    "instructions": "7ad5f2e69d8fdd4007d954b5bb7cc6f24f9ba4884643a797c614e6785644ea93"
+  }
+}

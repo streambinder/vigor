@@ -1,0 +1,16 @@
+{
+  "name": "Arm Slingers suspendu genoux fléchis",
+  "instructions": [
+    "Suspendez-vous à une barre de traction avec vos bras complètement tendus et vos genoux fléchis à un angle de 90 degrés",
+    "Engagez votre sangle abdominale et levez vos genoux vers vos pectoraux, en les amenant aussi près que possible de vos coudes",
+    "Descendez lentement vos jambes pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "bras suspendu fléchi genou jambes"
+  ],
+  "sourceHash": {
+    "name": "e043f9832f95a6fe5d5af1edf17ecd7af4806277c98b2ce54670540fbdc81800",
+    "instructions": "6c9ab4a2bf2d1eb416bb12e808e65020d26fef1063ea2504054cd894698395b8"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "ランドマインローテーション",
+  "instructions": [
+    "バーベルを両手で伸ばして持つ",
+    "バーを片方の股関節から反対側のオーバーヘッドへ回転させる",
+    "動作の弧をコントロールする",
+    "逆向きにして繰り返す"
+  ],
+  "aliases": [
+    "landmine ローテーション"
+  ],
+  "sourceHash": {
+    "name": "27af2524258d6193cacd9c2b2d9eeaffd6e6f3d0916bb8a77c026c9956ff7866",
+    "instructions": "0f2302687b602d34c6a3c60fecb3eca81f924f8305922ce5e6e733edaea80844"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Agachamento com uma perna",
+  "instructions": [
+    "Fique com os pés afastados na largura dos ombros.",
+    "Estenda uma perna para a frente, mantendo-a fora do chão.",
+    "Dobre a perna de apoio e desça o corpo como se sentasse para trás em uma cadeira, empurrando o joelho para fora sobre os dedos dos pés.",
+    "Mantenha o peito alto, as costas retas e o abdômen travado.",
+    "Empurre pelo calcanhar para volte à posição inicial.",
+    "Repita com a outra perna."
+  ],
+  "aliases": [
+    "um perna agachamento"
+  ],
+  "sourceHash": {
+    "name": "24a60eba154cca092f5cd6506305606d5b341bb32690a9cf94aeed375b648a7f",
+    "instructions": "09488f323f22442c6e61a1a6f2972c4561aaa9a4ae2be89036e871a278196b66"
+  }
+}

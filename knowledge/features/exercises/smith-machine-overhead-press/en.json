@@ -1,0 +1,32 @@
+{
+  "id": "smith-machine-overhead-press",
+  "name": "Smith Machine Overhead Press",
+  "equipment": [
+    "smith machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Sit or stand under the Smith machine with the bar at your shoulders.",
+    "Brace your core and squeeze your glutes.",
+    "Press the bar straight up to lockout.",
+    "Lower the bar to your shoulders with control."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

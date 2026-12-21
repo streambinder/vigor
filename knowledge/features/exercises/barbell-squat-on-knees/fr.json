@@ -1,0 +1,17 @@
+{
+  "name": "Squat avec barre (à genoux)",
+  "instructions": [
+    "Mettez-vous à genoux au sol, les genoux écartés à largeur de hanches et les orteils pointés vers l'avant.",
+    "Placez une barre sur vos épaules, en la saisissant avec une prise en pronation et les mains légèrement plus écartées que la largeur d'épaules.",
+    "Engagez votre sangle abdominale et gardez la poitrine relevée pendant que vous descendez lentement votre corps en fléchissant vos genoux, en gardant le dos droit.",
+    "Continuez à descendre jusqu'à ce que vos cuisses soient parallèles au sol, ou aussi bas que vous le pouvez confortablement.",
+    "Faites une pause un instant en bas, puis poussez dans vos talons pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "barre squat genoux"
+  ],
+  "sourceHash": {
+    "name": "bb153f6cc61d214fcee2f63d6ae65593be16d8ddb80d7229cfc5d8cc8b65bdba",
+    "instructions": "321af71b171efd390f4904dd01b23a73043c0b6ac4e49885359282ad385ceb3c"
+  }
+}

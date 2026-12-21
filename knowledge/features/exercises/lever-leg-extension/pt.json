@@ -1,0 +1,18 @@
+{
+  "name": "Cadeira extensora na alavanca",
+  "instructions": [
+    "Ajuste a altura do assento e o encosto da máquina ao seu corpo.",
+    "Sente-se na máquina com as costas contra o encosto e os pés na almofada para os pés.",
+    "Segure as manoplas ou as barras laterais para estabilidade.",
+    "Estenda as pernas para frente endireitando os joelhos, levantando o peso.",
+    "Na extensão total, contraia os quadríceps sem hiperextender no topo e faça uma pausa por um momento.",
+    "Abaixe lentamente o peso de volta à posição inicial, controlando a descida."
+  ],
+  "aliases": [
+    "máquina perna extensão"
+  ],
+  "sourceHash": {
+    "name": "eb369562587a5ae1107334fc2ba7848fa77fc91abc2e1e11e83b4c8c6bb27a72",
+    "instructions": "1446d3f01c2b01e5f685932eaf771b60c83182e320e4839c9e30ffba8eb95296"
+  }
+}

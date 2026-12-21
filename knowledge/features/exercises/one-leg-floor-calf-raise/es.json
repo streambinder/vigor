@@ -1,0 +1,17 @@
+{
+  "name": "Elevación de gemelos en el suelo a una pierna",
+  "instructions": [
+    "Colócate de pie con los pies a la anchura de las caderas y coloca las manos en una pared o un objeto firme para el equilibrio.",
+    "Levanta un pie del suelo y mantén el equilibrio sobre el otro pie.",
+    "Levanta lentamente el talón del suelo, elevando tu cuerpo sobre la punta del pie.",
+    "Haz una pausa un momento en la posición superior y aprieta el gemelo.",
+    "Controla el descenso mientras bajas lentamente el talón de vuelta hasta un estiramiento completo en la posición inferior, luego cambia de pierna."
+  ],
+  "aliases": [
+    "un pierna suelo pantorrilla elevación"
+  ],
+  "sourceHash": {
+    "name": "64c7d0540babf3d6b32f3e21f3c81d22efcbf71a3053daaa36802e7e11ab7008",
+    "instructions": "56a13b11b3655a3ea706d11168bd115f4201b424ef2df8f880c8660d9f5d128d"
+  }
+}

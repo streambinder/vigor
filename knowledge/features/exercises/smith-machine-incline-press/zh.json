@@ -1,0 +1,16 @@
+{
+  "name": "史密斯机上斜推举",
+  "instructions": [
+    "在史密斯机下将健身凳设置成上斜",
+    "将杠铃降低到上胸",
+    "将杠铃推到锁定",
+    "受控地降低"
+  ],
+  "aliases": [
+    "smith 器械 上斜 推举"
+  ],
+  "sourceHash": {
+    "name": "bdb22f8bc4eff646c14ae78b540ca4b7ca0c580d515b9ba5df07ee596db78bfa",
+    "instructions": "2ef86432ed5e93458146fe66872cbd6a016e92fa585426c01002c8685107f5cf"
+  }
+}

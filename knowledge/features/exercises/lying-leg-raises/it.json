@@ -1,0 +1,17 @@
+{
+  "name": "Sollevamento gambe da sdraiato",
+  "instructions": [
+    "Sdraiati sul dorso con le gambe distese",
+    "Posiziona le mani sotto le anche per supporto",
+    "Solleva entrambe le gambe insieme fino alla verticale, mantenendole dritte",
+    "Abbassa di nuovo le gambe senza toccare il pavimento"
+  ],
+  "aliases": [
+    "sdraiato gamba alzate",
+    "sollevamento gambe"
+  ],
+  "sourceHash": {
+    "name": "72522dfe1f2e0ba9f757d4f4ab78902c760e7c21998c717ce18666be42196622",
+    "instructions": "532e6aba14f0f60de54ad7ecbedc4877142b72110f64601951ab28ec49a0a6ee"
+  }
+}

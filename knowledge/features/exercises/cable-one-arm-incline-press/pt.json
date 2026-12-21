@@ -1,0 +1,19 @@
+{
+  "name": "Supino inclinado com um braço na máquina de polia",
+  "instructions": [
+    "Ajuste a máquina de polia para uma posição de polia baixa",
+    "Sente-se em um banco inclinado de costas para a máquina de polia",
+    "Segure a manopla com uma mão e traga-a até a altura do ombro",
+    "Posicione os pés firmemente no chão e mantenha uma posição estável",
+    "Empurre a manopla para a frente e para cima, estendendo totalmente o braço",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente a manopla de volta à posição inicial",
+    "Repita pelo número desejado de repetições, depois troque de lado"
+  ],
+  "aliases": [
+    "cabo um braço inclinado press"
+  ],
+  "sourceHash": {
+    "name": "d7ebf952de4439d0f3e584c0f5b95ab0c8de42c92766d5cfc214080896c1d557",
+    "instructions": "1029119edfc99e6990a43ae0464d60f302685c3c9cc188d5250c56df417241c6"
+  }
+}

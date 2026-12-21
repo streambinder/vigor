@@ -1,0 +1,16 @@
+{
+  "name": "弹力带前蹲",
+  "instructions": [
+    "站在弹力带上，以前架位在肩部握住弹力带，保持挺胸、核心收紧。",
+    "深蹲向下，肘部抬高，将膝盖向外推过脚趾。",
+    "在整个动作过程中保持躯干直立。",
+    "脚跟发力站起。"
+  ],
+  "aliases": [
+    "弹力带 前 深蹲"
+  ],
+  "sourceHash": {
+    "name": "e0f01f3611288b6eff5149bc848552dab91af447adb7617cd2fb4f0c6fa4fba7",
+    "instructions": "fc039227f2d93081a248d8a054752f43e4cf74d20d4ab5f816aac3e8fb13a1aa"
+  }
+}

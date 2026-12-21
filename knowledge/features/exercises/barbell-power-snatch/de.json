@@ -1,0 +1,16 @@
+{
+  "name": "Power Snatch mit Langhantel",
+  "instructions": [
+    "Stelle dich mit der Langhantel auf dem Boden auf und nimm einen Reißen-Griff.",
+    "Ziehe explosiv und halte die Stange nah am Körper, während du deine Hüften explosiv streckst und stark mit den Schultern zuckst.",
+    "Fange die Stange über Kopf mit gestreckten Armen in einer Teil-Kniebeuge-Position.",
+    "Stelle dich hin, um den Lift abzuschließen."
+  ],
+  "aliases": [
+    "Langhantel Kraft Reißen"
+  ],
+  "sourceHash": {
+    "name": "4fb29e42a940da9b301f0b3cb6e2f8986d4dc54be73f4d32e7dfb1c0657bcd7f",
+    "instructions": "41e45b8f90aed0e89fde5674379f6377466848ce4ccdc0e31dacf88aa9189c02"
+  }
+}

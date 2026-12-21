@@ -1,0 +1,16 @@
+{
+  "name": "Panca piana con manubri",
+  "instructions": [
+    "Sdraiati supino su una panca con i piedi piatti a terra, retrae le scapole e appoggia la parte alta del dorso contro la panca.",
+    "Tieni un manubrio in ciascuna mano con i palmi rivolti in avanti e le braccia distese sopra il petto.",
+    "Abbassa lentamente i manubri ai lati del petto, mantenendo i gomiti a un angolo di 90 gradi.",
+    "Fai una pausa per un momento, poi spingi i manubri di nuovo verso l'alto e leggermente verso l'interno fino alla posizione di partenza, distendendo completamente le braccia."
+  ],
+  "aliases": [
+    "manubrio panca spinta"
+  ],
+  "sourceHash": {
+    "name": "d8f9ee93377bad12ab6800962f3c8247f82dc2ca0b4e065f60e463b1c740f4fb",
+    "instructions": "130ea3cd1047df0cd27933703a3dcf272b5c86d8902c1e3b70d81bc563eb6e05"
+  }
+}

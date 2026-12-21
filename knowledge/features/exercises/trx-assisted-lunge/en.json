@@ -1,0 +1,35 @@
+{
+  "id": "trx-assisted-lunge",
+  "name": "TRX Assisted Lunge",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Hold the TRX handles at chest height and keep your torso upright.",
+    "Step back into a reverse lunge position, keeping your front knee over your ankle.",
+    "Lower by dropping your back knee straight down until it nearly touches the ground.",
+    "Drive through your front heel to return to standing."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

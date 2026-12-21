@@ -1,0 +1,35 @@
+{
+  "id": "dumbbell-lunge",
+  "name": "Dumbbell Lunge",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a dumbbell in each hand.",
+    "Step forward with your right foot and lower into a lunge, keeping your back straight, chest up, front knee over your ankle, and back knee dropping straight down.",
+    "Push through your right heel to return to the starting position.",
+    "Repeat with your left leg, alternating legs."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

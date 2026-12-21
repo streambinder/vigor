@@ -1,0 +1,16 @@
+{
+  "name": "Press Pallof en máquina de polea",
+  "instructions": [
+    "Coloca la polea a la altura del pecho",
+    "Ponte perpendicular sujetando el agarre en el pecho",
+    "Empuja el agarre recto hacia afuera resistiendo la rotación",
+    "Vuelve al pecho y repite"
+  ],
+  "aliases": [
+    "polea pallof press"
+  ],
+  "sourceHash": {
+    "name": "16e324fd34c11087c7abeb12be7eeb3d83d9e3b416ba5d492183ada98bff84d7",
+    "instructions": "87015be9c22070d0dd01a8b72f16fa3090665c85f213350595a0b32e08bd0de9"
+  }
+}

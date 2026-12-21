@@ -1,0 +1,18 @@
+{
+  "name": "Leg press al multipower",
+  "instructions": [
+    "Regola il sedile e la pedana poggiapiedi del multipower in una posizione comoda.",
+    "Siediti sulla macchina con la schiena e la zona lombare contro lo schienale e i piedi larghezza spalle sulla pedana poggiapiedi.",
+    "Afferra le maniglie o i lati della macchina per la stabilità.",
+    "Spingi la pedana poggiapiedi lontano da te distendendo le gambe e spingendo le ginocchia in fuori, mantenendo la schiena contro lo schienale.",
+    "Fai una pausa per un momento in posizione completamente distesa senza bloccare completamente le ginocchia.",
+    "Fletti lentamente le ginocchia e abbassa la pedana poggiapiedi verso di te, tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "smith gamba spinta"
+  ],
+  "sourceHash": {
+    "name": "7ffe05da7b145f21f4755c38a0bc44add372c9f1d3fe5e036304e1444dd10930",
+    "instructions": "111e35153fc44aa99452f3634879f311d7be1d2f557a3603ed7e5ba7d450eb4d"
+  }
+}

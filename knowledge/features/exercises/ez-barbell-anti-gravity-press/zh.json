@@ -1,0 +1,13 @@
+{
+  "name": "EZ杠铃反重力推举",
+  "instructions": [
+    "开始时站立，双脚与肩同宽，以正握握住EZ杠铃",
+    "将杠铃举到肩部高度，保持肘部微微弯曲，掌心向前",
+    "将杠铃过头推举，手臂完全伸直",
+    "将杠铃放回到肩部高度，重复至目标次数"
+  ],
+  "sourceHash": {
+    "name": "a1e2029de1d55ef71cab0a598400dc09d4d0c8ec015a419f3d0bd27099924dc8",
+    "instructions": "bac87823afd617204b6de9fe2c7f7e80eac4a2c07d5662cb717c65d278fb4d69"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Soulevé de terre jambes tendues avec barre",
+  "instructions": [
+    "Tenez-vous debout avec les pieds écartés à largeur d'épaules et les orteils pointant vers l'avant.",
+    "Tenez la barre en prise en pronation, les mains légèrement plus écartées que la largeur d'épaules.",
+    "Poussez vos hanches vers l'arrière avec le dos à plat et fléchissez aux hanches pour descendre la barre vers le sol, en gardant les genoux légèrement fléchis et la barre près de votre corps.",
+    "Descendez la barre jusqu'à sentir un étirement dans vos ischio-jambiers.",
+    "Engagez vos ischio-jambiers et vos fessiers pour remonter la barre à la position de départ, en contractant fort vos fessiers au verrouillage."
+  ],
+  "aliases": [
+    "barre tendu jambe soulevé de terre"
+  ],
+  "sourceHash": {
+    "name": "64462d99ea600891667c266776b5bde6c79243a8b75cca5e5c654157796e3626",
+    "instructions": "2627e1f589c20319abc73712623e1931a8542e6840edb5e47a6bae880e002c07"
+  }
+}

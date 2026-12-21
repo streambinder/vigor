@@ -1,0 +1,18 @@
+{
+  "name": "Bankdrücken am Kabelzug",
+  "instructions": [
+    "Stelle den Kabelzug auf Brusthöhe ein und befestige die Griffe.",
+    "Stehe mit deinen Füßen schulterbreit auseinander mit dem Rücken zur Maschine, greife die Griffe im Obergriff und mache einen Schritt nach vorne, um Spannung in den Kabeln zu erzeugen.",
+    "Positioniere deine Füße fest auf dem Boden, spanne deinen Core an und ziehe deine Schulterblätter zurück.",
+    "Beuge deine Ellenbogen und bringe deine Hände auf Schulterhöhe, halte deine Ellenbogen in einem 90-Grad-Winkel.",
+    "Drücke die Griffe nach vorne, strecke deine Arme vollständig vor dem Körper aus und drücke über deine Brust.",
+    "Mache eine Pause für einen Moment und kehre die Bewegung dann langsam um, indem du deine Hände wieder auf Schulterhöhe bringst."
+  ],
+  "aliases": [
+    "Kabelzug Bank Drücken"
+  ],
+  "sourceHash": {
+    "name": "2edaadef2f7992c824aab38b4dfe7d6158aaa6d0e4dafc229f967d779210401a",
+    "instructions": "6accbde563cba4bb05ac43c7c8a54ada95597e3e6048696552c56aedaa66a09f"
+  }
+}

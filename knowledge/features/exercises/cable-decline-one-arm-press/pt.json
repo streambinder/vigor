@@ -1,0 +1,18 @@
+{
+  "name": "Press declinado com um braço na máquina de polia",
+  "instructions": [
+    "Ajuste a máquina de polia para uma posição declinada",
+    "Fique em pé de costas para a máquina e segure a manopla com uma mão",
+    "Posicione-se com as costas contra o banco declinado e o braço estendido reto na frente do corpo",
+    "Dobre o cotovelo e abaixe a manopla em direção ao peitoral mantendo o braço superior parado",
+    "Faça uma pausa por um momento embaixo, depois empurre a manopla de volta para cima à posição inicial",
+    "Repita pelo número desejado de repetições, depois troque de braço"
+  ],
+  "aliases": [
+    "cabo declinado um braço press"
+  ],
+  "sourceHash": {
+    "name": "5afd01dbbc4ffb177b743ad5dead89b5d15719a5c98b93203989a377359008ff",
+    "instructions": "c99e219a5838f83407c895f2d23d95739f96d80bb1f52d5251f6734b54520ad7"
+  }
+}

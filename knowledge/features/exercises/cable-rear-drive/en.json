@@ -1,0 +1,33 @@
+{
+  "id": "cable-rear-drive",
+  "name": "Cable Rear Drive",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Attach a handle to a low pulley cable machine and stand facing away from the machine",
+    "Grasp the handle with an overhand grip and extend your arms straight out in front of you",
+    "Keeping your elbows stationary, pull the handle back towards your body, squeezing your triceps at the end of the movement",
+    "Slowly return the handle to the starting position and repeat for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

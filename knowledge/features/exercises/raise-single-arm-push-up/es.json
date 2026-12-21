@@ -1,0 +1,17 @@
+{
+  "name": "Flexión con elevación de un brazo",
+  "instructions": [
+    "Empieza en posición de flexión con las manos ligeramente más anchas que a la anchura de los hombros, los pies juntos y el cuerpo en línea recta.",
+    "Extiende un brazo recto hacia un lado, paralelo al suelo.",
+    "Baja el cuerpo hacia el suelo flexionando el codo de apoyo a 45 grados, manteniendo la espalda recta y el core activado hasta que el pecho toque el suelo.",
+    "Empuja de nuevo hasta la posición inicial, usando los músculos del pecho para levantar el cuerpo.",
+    "Repite con el otro brazo extendido."
+  ],
+  "aliases": [
+    "elevación unilateral brazo empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "cc712df44832eb4fb86d86f6122940e88665c45546c89fe5b86803a5322b3768",
+    "instructions": "8170dc3e39d73a50c22c6ca4bc582d764b4ae1b6d7d1cfc4826191810af9e49a"
+  }
+}

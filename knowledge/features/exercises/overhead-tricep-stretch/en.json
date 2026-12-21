@@ -1,0 +1,28 @@
+{
+  "id": "overhead-tricep-stretch",
+  "name": "Overhead Tricep Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Raise one arm overhead and bend elbow",
+    "Use opposite hand to gently push elbow back",
+    "Feel stretch in triceps",
+    "Hold and switch arms"
+  ],
+  "difficulty": 15,
+  "is_mobility": true,
+  "mode": "duration"
+}

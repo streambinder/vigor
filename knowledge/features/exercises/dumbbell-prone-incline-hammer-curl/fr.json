@@ -1,0 +1,19 @@
+{
+  "name": "Curl marteau incliné sur le ventre avec haltères",
+  "instructions": [
+    "Réglez le banc à un angle de 45 degrés incliné.",
+    "Allongez-vous face vers le bas sur le banc avec un haltère dans chaque main, paumes face à face.",
+    "Laissez vos bras pendre droit vers le sol, en gardant vos coudes légèrement fléchis.",
+    "En gardant vos bras immobiles, expirez et montez les charges sans les balancer en contractant vos biceps.",
+    "Continuez à monter les haltères jusqu'à ce que vos biceps soient complètement contractés et que les haltères soient au niveau des épaules.",
+    "Tenez la position contractée pendant une brève pause en contractant fort vos biceps.",
+    "Inspirez et commencez lentement à abaisser les haltères pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "haltère ventral incliné marteau curl"
+  ],
+  "sourceHash": {
+    "name": "cb623832cf699a6705d1e0259c5d627e98d80e8a5d7a5f28205a5d7c094d51d3",
+    "instructions": "e024e43f2a030bd699e8db31068078ef4f9c21729d224f650cfa5bdfbbfe43c2"
+  }
+}

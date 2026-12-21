@@ -1,0 +1,17 @@
+{
+  "name": "Curl de bíceps en máquina de palanca",
+  "instructions": [
+    "Ajusta la altura del asiento y siéntate en la máquina con la espalda contra la almohadilla.",
+    "Agarra los agarres con agarre supino, palmas hacia arriba, manteniendo los codos pegados a los lados del cuerpo.",
+    "Exhala y eleva los agarres hacia arriba sin balancear el peso, contrayendo los bíceps.",
+    "Haz una pausa en la posición superior y aprieta los bíceps.",
+    "Inhala y baja lentamente los agarres de vuelta a la posición inicial, extendiendo totalmente los brazos."
+  ],
+  "aliases": [
+    "máquina bíceps curl"
+  ],
+  "sourceHash": {
+    "name": "c9d101862369a386e4ee1a717db9264a29246a4ae4d1c2d25b0b442753c6d78e",
+    "instructions": "d009d56a2cfecdcfc23c5f4006d584faf0cbe2962b9d355595de2aa37bc34915"
+  }
+}

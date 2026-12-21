@@ -1,0 +1,18 @@
+{
+  "name": "Konzentrationscurl sitzend mit Kurzhantel im Obergriff",
+  "instructions": [
+    "Setze dich auf eine Bank mit den Füßen flach auf dem Boden und halte eine Kurzhantel in einer Hand, Handfläche nach oben.",
+    "Lege deinen Ellenbogen an die Innenseite deines Oberschenkels, knapp über dem Knie.",
+    "Halte deinen Oberarm unbeweglich, atme aus und curle die Kurzhantel zu deiner Schulter, ohne das Gewicht zu schwingen.",
+    "Mache oben eine Pause und spanne deinen Bizeps an.",
+    "Atme ein und senke die Kurzhantel langsam zurück zur Startposition.",
+    "Wechsle den Arm und wiederhole."
+  ],
+  "aliases": [
+    "Kurzhantel sitzend umgekehrt Griff Konzentration Curl"
+  ],
+  "sourceHash": {
+    "name": "5d598afc340acba67c8b2bf115cd4cad5ee1fab3c9ccf26ec047228acc7b732b",
+    "instructions": "df885922dfffd7537edca4038dbc268a7318b05e94e5fac1bfd0b3dd3f99f7b5"
+  }
+}

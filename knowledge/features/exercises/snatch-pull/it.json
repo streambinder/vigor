@@ -1,0 +1,18 @@
+{
+  "name": "Pull da strappo",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle, bilanciere a terra davanti a te.",
+    "Piega le ginocchia e fletti le anche in uno squat, afferrando la barra con presa prona.",
+    "Mantieni la schiena dritta e il petto in fuori, spingi dai talloni ed estendi anche e ginocchia per sollevare la barra, tenendola vicina.",
+    "A livello delle anche, esplodi con le anche, fai una scrollata e tira i gomiti in alto e ai lati.",
+    "Nel punto più alto, tirati rapidamente sotto in uno squat profondo e afferra la barra sopra la testa con le braccia completamente distese e le ginocchia flesse.",
+    "Alzati estendendo anche e ginocchia con la barra in lockout sopra la testa, poi abbassala invertendo il movimento."
+  ],
+  "aliases": [
+    "strappo trazione"
+  ],
+  "sourceHash": {
+    "name": "fadaf5266a369ad0fcc91708d40f30d416780df6584c83f65d79531305187709",
+    "instructions": "e87f399a245c8af18b94fa35d83f51d331ea5db6ca4c283f7aae04da12b7cf50"
+  }
+}

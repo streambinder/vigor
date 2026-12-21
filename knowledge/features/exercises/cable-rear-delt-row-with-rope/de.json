@@ -1,0 +1,18 @@
+{
+  "name": "Rudern für die hinteren Deltas am Kabelzug (mit Seil)",
+  "instructions": [
+    "Befestige einen Seilgriff an einem Kabelzug mit niedriger Umlenkrolle.",
+    "Stelle dich mit schulterbreit auseinander stehenden Füßen vor die Maschine.",
+    "Greife den Seilgriff im Obergriff, Handflächen zueinander.",
+    "Beuge deine Knie leicht und beuge dich aus der Hüfte nach vorne, halte dabei deinen Rücken gerade und die Brust raus.",
+    "Halte deine Ellenbogen leicht gebeugt und ziehe das Seil zu deiner Brust, ziehe dabei deine Schulterblätter zusammen.",
+    "Mache oben kurz Pause und kontrolliere dann die Rückbewegung, während du die Spannung langsam zur Startposition zurücklässt."
+  ],
+  "aliases": [
+    "Kabelzug hinten Delta Rudern Seil"
+  ],
+  "sourceHash": {
+    "name": "426ead6671297f2ebcbf75c9b0cd019159cb1d49c3dba86c8fa6682427319ad7",
+    "instructions": "f4a930d63cd9f3599f223e91395c44ea58a73a3f869b1efa34db02febd0f2366"
+  }
+}

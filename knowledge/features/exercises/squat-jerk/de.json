@@ -1,0 +1,18 @@
+{
+  "name": "Kniebeuge Jerk",
+  "instructions": [
+    "Beginne mit der Langhantel auf deinen Schultern ruhend, Füße schulterbreit auseinander, Brust raus und Core angespannt.",
+    "Senke dich in eine Kniebeuge ab, halte deine Brust raus und drücke deine Knie nach außen über deine Zehen.",
+    "Drücke unten explosiv über deinen ganzen Fuß und drücke die Langhantel über Kopf.",
+    "Während die Langhantel ihren höchsten Punkt erreicht, gehe schnell in eine Split-Position, ein Fuß vorne und ein Fuß hinten.",
+    "Fange die Langhantel über Kopf mit vollständig gestreckten Armen, dein hinteres Knie berührt leicht den Boden.",
+    "Stehe aus dem Split auf, bringe deine Füße zusammen, senke dann die Langhantel zurück auf deine Schultern ab."
+  ],
+  "aliases": [
+    "Kniebeuge Stoßen"
+  ],
+  "sourceHash": {
+    "name": "2d9f2ca7aa278a0a28e8d848bac04280e711338d36f1881730a462cc9c60aa10",
+    "instructions": "eb54fc1202a1d197d094378c536a483ff56774f49654e9c5ae59f32a504dc962"
+  }
+}

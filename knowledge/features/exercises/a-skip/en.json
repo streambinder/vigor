@@ -1,0 +1,33 @@
+{
+  "id": "a-skip",
+  "name": "A-Skip",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "plyometric"
+  ],
+  "muscles": [
+    "legs",
+    "core"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Skip forward driving one knee up high",
+    "Emphasize triple extension on push-off",
+    "Pump opposite arm with knee",
+    "Alternate legs in skipping motion"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Cuerdas de batalla con golpe de potencia",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, las rodillas ligeramente flexionadas, sujetando un extremo de la cuerda en cada mano",
+    "Levanta ambos brazos por encima de la cabeza manteniendo el core activado",
+    "Golpea ambas cuerdas hacia abajo con fuerza hacia el suelo",
+    "Levanta inmediatamente los brazos de nuevo y repite rápidamente durante la duración de la serie"
+  ],
+  "aliases": [
+    "battling cuerdas potencia azote"
+  ],
+  "sourceHash": {
+    "name": "53a2b9199e50d8d5f6112da813ce317c5b85007597540f10973bb9e385318c91",
+    "instructions": "377d48eea414c66f3133d52a6afa53783a7d529cbc4b7e3bdb0f622d249bf702"
+  }
+}

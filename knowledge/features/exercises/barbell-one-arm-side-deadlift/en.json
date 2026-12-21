@@ -1,0 +1,38 @@
+{
+  "id": "barbell-one-arm-side-deadlift",
+  "name": "Barbell One Arm Side Deadlift",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "legs"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a barbell in one hand with an overhand grip.",
+    "Keep your back straight and your core engaged.",
+    "Push your hips back with a flat back, bending at the hips to lower the barbell towards the outside of your leg. Keep the weight close to your body, your arm straight, and your chest up.",
+    "Lower the barbell as far as you can while maintaining good form.",
+    "Pause for a moment, then slowly return to the starting position, squeezing your glutes at lockout."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

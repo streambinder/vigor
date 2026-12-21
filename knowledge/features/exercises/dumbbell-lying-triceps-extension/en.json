@@ -1,0 +1,30 @@
+{
+  "id": "dumbbell-lying-triceps-extension",
+  "name": "Dumbbell Lying Triceps Extension",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie flat on a bench with a dumbbell in each hand, palms facing each other.",
+    "Extend your arms straight up over your chest, keeping your elbows close to your body.",
+    "Lower the dumbbells towards your forehead by bending your elbows, controlling the return.",
+    "Pause for a moment, then extend your arms back up to the starting position and squeeze your triceps at full extension."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

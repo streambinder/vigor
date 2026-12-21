@@ -1,0 +1,16 @@
+{
+  "name": "서서 햄스트링 스트레칭",
+  "instructions": [
+    "한쪽 뒤꿈치를 높은 표면 위에 올리세요",
+    "다리를 곧게 유지하고 고관절 힌지를 하세요",
+    "발가락 쪽으로 손을 뻗으세요",
+    "유지한 뒤 다리를 바꾸세요"
+  ],
+  "aliases": [
+    "스탠딩 햄스트링 스트레칭"
+  ],
+  "sourceHash": {
+    "name": "4c17d942cf0da75dbe8f09f8c2324924df4d62c91b080f137b45bbd24c2d9ade",
+    "instructions": "4c9794cd43d9ecf48545df8c91f7e98baa8330a4d4139a2cdb6d59ad076665ea"
+  }
+}

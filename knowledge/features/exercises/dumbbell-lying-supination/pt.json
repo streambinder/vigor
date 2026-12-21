@@ -1,0 +1,17 @@
+{
+  "name": "Supinação deitado com halteres",
+  "instructions": [
+    "Deite-se reto em um banco com os pés retos no chão",
+    "Segure um haltere em cada mão com as palmas viradas para cima e os braços totalmente estendidos",
+    "Mantendo os braços imóveis, faça a rosca com os halteres em direção aos ombros contraindo os antebraços",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente os halteres de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter deitado supinação"
+  ],
+  "sourceHash": {
+    "name": "176aec4938cf832e32294d0fe6ca38a415ac89b29431cec260b441064a7a9f95",
+    "instructions": "bcc1532a926342c0190c823afdda882a8f6cac2cc6a0950b5dc1f5c0c50407c8"
+  }
+}

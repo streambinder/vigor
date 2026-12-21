@@ -1,0 +1,16 @@
+{
+  "name": "Écarté inversé assis à levier",
+  "instructions": [
+    "Réglez la hauteur de l'assise et placez-vous sur la machine avec les pectoraux contre le coussin et les pieds à plat au sol.",
+    "Saisissez les poignées avec une prise en pronation et gardez les bras légèrement fléchis.",
+    "Expirez et contractez fort les omoplates l'une contre l'autre en tirant les poignées vers l'arrière et vers l'extérieur, loin du corps, en gardant une légère flexion des coudes.",
+    "Faites une pause un instant à la contraction maximale, puis inspirez et revenez lentement à la position de départ."
+  ],
+  "aliases": [
+    "machine assis inversé écarté"
+  ],
+  "sourceHash": {
+    "name": "80999b6dc5fd02709e4f58dc28165b5c590d7a12f4a0c081c7ae6ab2941254ba",
+    "instructions": "ef0140d22ec40ecff2bd574e1ec4d628b07e4e5892da14281785ee84cc0413f1"
+  }
+}

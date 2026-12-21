@@ -1,0 +1,16 @@
+{
+  "name": "地雷管高脚杯深蹲",
+  "instructions": [
+    "像高脚杯一样将杠铃一端握在胸部，保持肘部贴近身体。",
+    "收紧核心，保持挺胸。",
+    "深蹲下压，将膝盖向外推至脚趾上方。",
+    "脚跟发力站起。"
+  ],
+  "aliases": [
+    "landmine goblet 深蹲"
+  ],
+  "sourceHash": {
+    "name": "da0efc059c5e95d48f35bd11d4843a67e90309220e0c1bbfc34737e732a6e9f8",
+    "instructions": "88ddfbe429711c765a646fb26dd119553b91c899025d145cf5c36451b5dfcc4c"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Press a un brazo con landmine",
+  "instructions": [
+    "Sujeta el extremo de la barra con una mano en el hombro",
+    "Empuja hacia arriba y adelante girando ligeramente",
+    "Controla el descenso",
+    "Completa las repeticiones y luego cambia de brazo"
+  ],
+  "aliases": [
+    "landmine unilateral brazo press"
+  ],
+  "sourceHash": {
+    "name": "f1d98ddd4fc2e3855fb1ecb8876d52799878aea5b8b4ea279344cb42762f60a4",
+    "instructions": "91d98fc5acee8a2f84024151e331886b389d30f45ad40266cc6667ca2ab859aa"
+  }
+}

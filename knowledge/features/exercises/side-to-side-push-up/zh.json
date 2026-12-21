@@ -1,0 +1,16 @@
+{
+  "name": "左右俯卧撑",
+  "instructions": [
+    "以宽距俯卧撑姿势开始",
+    "身体向一只手放低，体重转移到该侧",
+    "推回中心",
+    "向另一只手放低并重复"
+  ],
+  "aliases": [
+    "侧 侧 推 上"
+  ],
+  "sourceHash": {
+    "name": "ce65ebe07ca74b1be5657dfb1801daa37bd1cf18563202f513f1dc8c8a35e6b0",
+    "instructions": "c4595eef68686192db41c1f951e655529520cbaff1df66bfd3469e79f32ca0d5"
+  }
+}

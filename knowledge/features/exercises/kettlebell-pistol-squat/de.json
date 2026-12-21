@@ -1,0 +1,17 @@
+{
+  "name": "Kettlebell Pistol Squat",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und halte eine Kettlebell mit beiden Händen vor deiner Brust.",
+    "Hebe deinen linken Fuß vom Boden ab und strecke ihn nach vorne, halte ihn parallel zum Boden.",
+    "Halte deine Brust raus und deinen Core angespannt, senke dich langsam in eine Kniebeuge auf deinem rechten Bein ab, drücke dein rechtes Knie nach außen über deine Zehen, mit deinem rechten Fuß flach und deinem linken Bein gestreckt.",
+    "Mache unten eine Pause und drücke dann über deine rechte Ferse, um zur Startposition zurückzukehren.",
+    "Schließe deine Wiederholungen ab und wechsle dann die Beine."
+  ],
+  "aliases": [
+    "Kettlebell pistol Kniebeuge"
+  ],
+  "sourceHash": {
+    "name": "c0f54bc83845de41d93f6fdb480c2bb2c29fa957959d884409fa2dce26fb974c",
+    "instructions": "96ee2f4d431793e95f4d56d70bbb3fb12edc290fd345f008d6bdb71e1907b962"
+  }
+}

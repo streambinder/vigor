@@ -1,0 +1,35 @@
+{
+  "id": "barbell-good-morning",
+  "name": "Barbell Good Morning",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "back"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "core",
+    "glutes",
+    "back"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and the barbell resting on your upper back.",
+    "Keeping your back flat and your core engaged, hinge at the hips with your knees slightly bent, pushing your buttocks back as if trying to touch the wall behind you with your glutes.",
+    "Lower your torso until it is parallel to the ground, feeling a stretch in your hamstrings.",
+    "Pause for a moment, then squeeze your glutes and push your hips forward to return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

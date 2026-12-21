@@ -1,0 +1,16 @@
+{
+  "name": "Extension simple couché avec haltère",
+  "instructions": [
+    "Allongez-vous à plat sur un banc avec un haltère dans une main et le bras complètement tendu au-dessus de vos pectoraux",
+    "Abaissez l'haltère de manière contrôlée vers votre front, en gardant le bras immobile",
+    "Faites une brève pause en bas du mouvement, puis tendez le bras pour revenir à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité, puis changez de bras"
+  ],
+  "aliases": [
+    "haltère allongé unilatéral extension"
+  ],
+  "sourceHash": {
+    "name": "487aab03275cd13d5aa9a190fbe7ced04cc49a2fdc3313aae9e21320c2f8ddb0",
+    "instructions": "e44e91c536cbe75316c84e31bcc12d3204cd602fa8b2a3579825fa2d4747d610"
+  }
+}

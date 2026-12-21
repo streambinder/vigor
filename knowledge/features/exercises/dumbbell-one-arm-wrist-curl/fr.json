@@ -1,0 +1,17 @@
+{
+  "name": "Curl poignets à un bras avec haltère",
+  "instructions": [
+    "Asseyez-vous sur un banc ou une chaise, pieds à plat au sol.",
+    "Tenez un haltère dans une main avec une prise en supination, en reposant votre avant-bras sur votre cuisse.",
+    "Laissez votre poignet s'étendre, en laissant l'haltère rouler vers vos doigts.",
+    "Montez lentement votre poignet sans balancer la charge, en ramenant l'haltère vers votre avant-bras, et contractez fort en haut.",
+    "Passez à l'autre main et répétez."
+  ],
+  "aliases": [
+    "haltère un bras poignet curl"
+  ],
+  "sourceHash": {
+    "name": "8013e6f18156898f54787c47a25dd19f821fe5bfaca8dd7f4c68b4d382726cd8",
+    "instructions": "10c02f40387e2136dfb6766714434f607e1d11b2a4e5c5be7d794aa9395124fb"
+  }
+}

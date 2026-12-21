@@ -1,0 +1,16 @@
+{
+  "name": "Caminhada do Urso",
+  "instructions": [
+    "Comece de quatro apoios com as mãos diretamente abaixo dos ombros e os joelhos diretamente abaixo dos quadris.",
+    "Eleve os joelhos levemente do chão, mantendo-os próximos ao chão, as costas retas e o core contraído.",
+    "Mova a mão direita e o pé esquerdo para a frente simultaneamente, seguidos pela mão esquerda e pelo pé direito.",
+    "Continue engatinhando para a frente, alternando os movimentos de mãos e pés em ritmo constante e mantendo o core firme pela distância ou pelo tempo desejado."
+  ],
+  "aliases": [
+    "bear engatinhada"
+  ],
+  "sourceHash": {
+    "name": "57a41f0cfec0415377437e8286d000d01cf4565a8f2b95cc87c98de122c9f66f",
+    "instructions": "d44c3b2c4b82feb5a2988241aae3bb7411d98cc39b3f43491e706b57d3bb9aed"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Back lever groupé avancé",
+  "instructions": [
+    "Se suspendre à la barre ou aux anneaux",
+    "Faire pivoter le corps en arrière en suspension inversée",
+    "Descendre en back lever avec les genoux groupés à 90 degrés par rapport au buste",
+    "Tenir avec le dos parallèle au sol"
+  ],
+  "aliases": [
+    "groupé dos machine avancé"
+  ],
+  "sourceHash": {
+    "name": "4fa8e306c0f13ac8b88b5fd4e2dbf76b5ccca1e88ff0f27ef77c27ba09b5d823",
+    "instructions": "80dc811f16f0e330e72d24ddff9ca06527309919a58d8c01e63b55f22fec51e2"
+  }
+}

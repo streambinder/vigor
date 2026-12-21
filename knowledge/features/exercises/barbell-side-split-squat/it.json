@@ -1,0 +1,17 @@
+{
+  "name": "Split squat laterale con bilanciere",
+  "instructions": [
+    "Stai in piedi con i piedi più larghi della larghezza spalle, punte dei piedi rivolte leggermente verso l'esterno.",
+    "Tieni un bilanciere sul dorso alto, appoggiandolo sui trapezi.",
+    "Contrai il core e mantieni il petto in fuori mentre scendi in uno squat, flettendo ginocchia e anche.",
+    "Mentre scendi, spingi le ginocchia verso l'esterno sopra le punte dei piedi ai lati e mantieni il peso sui talloni.",
+    "Scendi finché le cosce sono parallele al pavimento, poi spingi dai talloni per tornare alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere laterale divaricato squat"
+  ],
+  "sourceHash": {
+    "name": "ede38a0d34ea1061bab4e647b335025a821ce65e0b840e9ae46bdbe7b3c9d35f",
+    "instructions": "2615990f8fa34e17e828187e396b56676e399292aef933453b9818c8dee53c65"
+  }
+}

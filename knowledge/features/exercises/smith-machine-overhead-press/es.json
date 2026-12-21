@@ -1,0 +1,16 @@
+{
+  "name": "Press por encima de la cabeza en máquina Smith",
+  "instructions": [
+    "Siéntate o ponte de pie bajo la máquina Smith con la barra a la altura de los hombros.",
+    "Activa el core y aprieta los glúteos.",
+    "Empuja la barra recta hacia arriba hasta el bloqueo.",
+    "Baja la barra a los hombros con control."
+  ],
+  "aliases": [
+    "smith máquina sobre la cabeza press"
+  ],
+  "sourceHash": {
+    "name": "0670ed3233435ce63891ad0ae2cec44f589c09006173d045189a1a3d5da93e12",
+    "instructions": "6504f42f88e5e5585c00ac0e5be5724011cb14f63ec346fd21915d42ffbb21ff"
+  }
+}

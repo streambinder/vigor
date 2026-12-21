@@ -1,0 +1,16 @@
+{
+  "name": "Stretching dei flessori del polso",
+  "instructions": [
+    "Distendi il braccio con il palmo rivolto in alto",
+    "Usa la mano opposta per tirare le dita indietro verso il corpo",
+    "Senti lo stretching nell'avambraccio",
+    "Mantieni la tenuta e cambia braccio"
+  ],
+  "aliases": [
+    "polso flessore allungamento"
+  ],
+  "sourceHash": {
+    "name": "e7353e6ec43d55a4741096e48fd7063f4804038b3161bef3bf6aee4ed24a6a1e",
+    "instructions": "dbd679185585fd620d0fb79f3a984fa2eba717f1db5778846c4e4a4375c2926a"
+  }
+}

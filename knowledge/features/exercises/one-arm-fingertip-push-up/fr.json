@@ -1,0 +1,16 @@
+{
+  "name": "Pompe sur les doigts à un bras",
+  "instructions": [
+    "Prenez une position de pompe en position large",
+    "Placez une main derrière votre dos",
+    "Appuyez-vous sur le bout des doigts de la main de travail",
+    "Abaissez les pectoraux vers le sol et repoussez vers le haut"
+  ],
+  "aliases": [
+    "un bras bout des doigts poussée haut"
+  ],
+  "sourceHash": {
+    "name": "c06534d37aa4c2db893850758d8d2ca3b824adcbc0246bbf26deaeee8de466fb",
+    "instructions": "d780d6b59902186f7dfc26f0b6d3f58570fd7b79c278a960c67ca11512794dd1"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Développé incliné à un bras prise marteau avec haltère",
+  "instructions": [
+    "Asseyez-vous sur un banc incliné avec un haltère dans une main, posé sur votre cuisse",
+    "Allongez-vous en arrière sur le banc et utilisez votre cuisse pour aider à lever l'haltère à hauteur de l'épaule",
+    "Tournez votre poignet pour que votre paume soit tournée vers l'intérieur, vers votre corps",
+    "Poussez l'haltère vers le haut et loin de votre corps, en tendant complètement votre bras",
+    "Faites une pause un instant en haut, puis redescendez lentement l'haltère à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité, puis changez de bras"
+  ],
+  "aliases": [
+    "haltère incliné un bras marteau développé"
+  ],
+  "sourceHash": {
+    "name": "8b2dd3ab88d3425d56f5fa9946bc0626c4d4a28c8f0382c3c765c5acae292064",
+    "instructions": "d7fdcd23fe32924984cfa2b0b79fbc26fccbca0299a022e51fb6e64b93885b49"
+  }
+}

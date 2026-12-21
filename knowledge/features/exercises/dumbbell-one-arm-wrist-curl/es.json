@@ -1,0 +1,17 @@
+{
+  "name": "Curl de muñeca a un brazo con mancuerna",
+  "instructions": [
+    "Siéntate en un banco o una silla con los pies planos en el suelo.",
+    "Mantén una mancuerna en una mano con agarre supino, apoyando el antebrazo en el muslo.",
+    "Permite que la muñeca se extienda, dejando que la mancuerna ruede hacia los dedos.",
+    "Haz curl lentamente con la muñeca de nuevo hacia arriba sin balancear el peso, llevando la mancuerna hacia el antebrazo, y aprieta en la parte superior.",
+    "Cambia a la otra mano y repite."
+  ],
+  "aliases": [
+    "mancuerna un brazo muñeca curl"
+  ],
+  "sourceHash": {
+    "name": "8013e6f18156898f54787c47a25dd19f821fe5bfaca8dd7f4c68b4d382726cd8",
+    "instructions": "10c02f40387e2136dfb6766714434f607e1d11b2a4e5c5be7d794aa9395124fb"
+  }
+}

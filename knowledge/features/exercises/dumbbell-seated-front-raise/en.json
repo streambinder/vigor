@@ -1,0 +1,33 @@
+{
+  "id": "dumbbell-seated-front-raise",
+  "name": "Dumbbell Seated Front Raise",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Sit on a bench with your feet flat on the ground and a dumbbell in each hand, resting on your thighs.",
+    "Keep your back straight and core engaged.",
+    "Raise the dumbbells in front of you with your palms facing down and arms slightly bent, without swinging the weights, until they are at shoulder level.",
+    "Pause for a moment at the top, then slowly lower the dumbbells back down to the starting position."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

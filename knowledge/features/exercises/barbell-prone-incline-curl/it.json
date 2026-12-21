@@ -1,0 +1,18 @@
+{
+  "name": "Curl prono su panca inclinata con bilanciere",
+  "instructions": [
+    "Prepara una panca inclinata a un angolo di 45 gradi.",
+    "Sdraiati a faccia in giù sulla panca con petto e addome appoggiati contro di essa.",
+    "Tieni un bilanciere con presa supina, alla larghezza spalle, e distendi completamente le braccia in modo che penda verso il pavimento.",
+    "Mantenendo la parte superiore delle braccia ferma, espira e solleva il bilanciere senza oscillarlo, contraendo i bicipiti finché raggiunge l'altezza delle spalle e i bicipiti sono completamente contratti.",
+    "Mantieni la posizione contratta per una breve pausa mentre contrai i bicipiti.",
+    "Inspira e abbassa lentamente il bilanciere fino alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere prono inclinato curl"
+  ],
+  "sourceHash": {
+    "name": "12eadd76632700712bc9d20e2d6793127da902401d9042c6fb736496958e9ef8",
+    "instructions": "b6c836707dd6f980df5def933be9ab1844c1bfd40bf3338c0edb9597443f02b2"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Remada Meadows com haltere",
+  "instructions": [
+    "Fique em pé perpendicular a um banco segurando um haltere.",
+    "Dobre pelo quadril para a frente, mantendo o peito alto.",
+    "Reme o haltere até o quadril, contraindo as escápulas juntas e permitindo uma leve rotação.",
+    "Controle o retorno, complete suas repetições, depois troque de lado."
+  ],
+  "aliases": [
+    "halter meadows remada"
+  ],
+  "sourceHash": {
+    "name": "5bcd90539dd19ba1228b367bc3dff352ba5fc483bf6be69e5a1e5dff5877b434",
+    "instructions": "f65912e3bd94f562e74c78283e234bb71b64c900958ae429eae8a92f82a00582"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Panca piana con bilanciere",
+  "instructions": [
+    "Sdraiati piatto su una panca con i piedi piatti sul pavimento, retrae le scapole e inarca la parte superiore della schiena.",
+    "Afferra il bilanciere con presa prona leggermente più larga della larghezza spalle.",
+    "Solleva il bilanciere dal rack e tienilo direttamente sopra il petto con le braccia completamente distese.",
+    "Abbassa lentamente il bilanciere verso il centro del petto, mantenendo i gomiti stretti al corpo a circa 45 gradi.",
+    "Fai una pausa per un momento quando il bilanciere tocca il petto.",
+    "Spingi i piedi nel pavimento e spingi il bilanciere di nuovo in alto alla posizione di partenza distendendo le braccia."
+  ],
+  "aliases": [
+    "supino",
+    "panca piana",
+    "distensioni su panca"
+  ],
+  "sourceHash": {
+    "name": "9903dbd0d62cfc8f1a2486ea5e2b6fc8b8acfeee9627326bdd1d3cab206a51e0",
+    "instructions": "89796f32fe56176b7f18a53c0b3cb8ca20605ebdf694c39dc61178c6aa528dff"
+  }
+}

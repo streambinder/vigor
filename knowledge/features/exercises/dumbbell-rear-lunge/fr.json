@@ -1,0 +1,17 @@
+{
+  "name": "Fente Arrière Haltères",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules, tenant un haltère dans chaque main.",
+    "Faire un pas en arrière avec le pied droit, en descendant le corps en position de fente.",
+    "En gardant le buste droit et le genou avant au-dessus de la cheville, fléchir le genou gauche et descendre le corps jusqu'à ce que la cuisse gauche soit parallèle au sol, en laissant descendre le genou arrière droit vers le bas.",
+    "Faire une pause un instant, puis pousser dans le talon gauche pour revenir à la position de départ.",
+    "Répéter de l'autre côté, en reculant avec le pied gauche."
+  ],
+  "aliases": [
+    "haltère arrière fente"
+  ],
+  "sourceHash": {
+    "name": "4cf4213e254e907f5602cb791c44eabb7be4b80a629db80b31c14518f639510d",
+    "instructions": "522979ee0874c05b8ab34080caefbebe042e0656ed2642f193056b33dd81cb4d"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Slam sopra la testa con palla medica",
+  "instructions": [
+    "Stai in piedi con i piedi larghezza spalle, tenendo una palla medica con entrambe le mani sopra la testa",
+    "Attiva il core e mantieni la schiena dritta",
+    "Fletti leggermente le ginocchia e schianta con forza la palla medica a terra davanti a te",
+    "Mentre schianti la palla in basso, usa tutto il corpo per generare potenza, incluse le spalle e il core",
+    "Prendi la palla al rimbalzo e ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "palla medica palla sopra la testa sbattuta"
+  ],
+  "sourceHash": {
+    "name": "fd63a3c72a276e0af3ab58d94cb39f596c4c0f967b80c2b940d33ad62f84c19e",
+    "instructions": "dc1d1b83273c749c3d1204dab9865394063d4c0ea441bf54514f5b7728038915"
+  }
+}

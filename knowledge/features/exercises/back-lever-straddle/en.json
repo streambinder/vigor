@@ -1,0 +1,39 @@
+{
+  "id": "back-lever-straddle",
+  "name": "Back Lever Straddle",
+  "equipment": [
+    "pull-up bar",
+    "rings"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "shoulders",
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "shoulders",
+    "core"
+  ],
+  "instructions": [
+    "Hang from bar or rings and rotate into back lever",
+    "Extend both legs wide apart in straddle position",
+    "Keep torso parallel to the ground",
+    "Hold for the prescribed time"
+  ],
+  "difficulty": 75,
+  "is_mobility": false,
+  "mode": "either",
+  "patterns": [
+    "overhead-hanging"
+  ]
+}

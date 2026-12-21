@@ -1,0 +1,18 @@
+{
+  "name": "Seilklettern",
+  "instructions": [
+    "Stehe dem Seil zugewandt mit deinen Füßen schulterbreit auseinander.",
+    "Greife das Seil mit beiden Händen, Handflächen zu dir gerichtet.",
+    "Beuge deine Knie leicht und spanne deinen Core an.",
+    "Ziehe dich Hand über Hand nach oben, verriegele mit deinen Beinen und nutze deine Füße, um zu greifen und zur Unterstützung zu drücken.",
+    "Klettere weiter, bis du die gewünschte Höhe oder das obere Ende des Seils erreichst.",
+    "Um abzusteigen, kehre die Hand-über-Hand-Bewegung um und kontrolliere deinen Abstieg; rutsche nicht."
+  ],
+  "aliases": [
+    "Seil Klettern"
+  ],
+  "sourceHash": {
+    "name": "bd6402c3f1ae562330fd4bad86c21bcab4ac34dd1c32b28a4a9945934c5ac075",
+    "instructions": "b5ec7ba730f4a5ad61972f9a4ca59faddec323cc54431de9e2c15c0154f307ee"
+  }
+}

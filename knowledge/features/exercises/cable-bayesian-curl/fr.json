@@ -1,0 +1,16 @@
+{
+  "name": "Curl bayésien à la poulie",
+  "instructions": [
+    "Réglez le câble en position basse derrière vous.",
+    "Tenez la poignée avec votre bras derrière votre corps.",
+    "Fléchissez votre main vers votre épaule, en gardant votre coude en arrière et sans balancer la charge.",
+    "Contracter fort en haut, puis revenez de façon contrôlée."
+  ],
+  "aliases": [
+    "poulie bayesian curl"
+  ],
+  "sourceHash": {
+    "name": "c1860de48bed46129938405eb7debb698cdbdad8a9822794c5add3e548c81c39",
+    "instructions": "837beb4f676c1dbd5b6c069253137d3c260ccd73eebda6adabf675f5937d8b8c"
+  }
+}

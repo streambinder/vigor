@@ -1,0 +1,18 @@
+{
+  "name": "Lat machine posteriore ai cavi",
+  "instructions": [
+    "Regola la macchina ai cavi in modo che la carrucola sia nella posizione più alta.",
+    "Siediti di fronte alla macchina con i piedi piatti sul pavimento e le ginocchia leggermente flesse.",
+    "Afferra l'accessorio ai cavi con una presa prona, mani leggermente più larghe della larghezza spalle.",
+    "Inclinati leggermente indietro, mantenendo la schiena dritta e il petto in fuori.",
+    "Tira l'accessorio ai cavi verso il basso fino al petto alto, contraendo le scapole insieme.",
+    "Fai una pausa in basso, contraendo i dorsali, poi rilascia lentamente il cavo verso l'alto alla posizione di partenza."
+  ],
+  "aliases": [
+    "cavo posteriore pulldown"
+  ],
+  "sourceHash": {
+    "name": "c5d0367cdedfed1043432643a74896636b90f8f3ce65eaef02ebe99af2d456b5",
+    "instructions": "67125b9bda00e585acbd3d6d4c519306dbaa319cb2f90c804b397b5956017bdd"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Squat con rematore con banda elastica",
+  "instructions": [
+    "Fissa la banda elastica a un punto di ancoraggio solido all'altezza della vita.",
+    "Stai in piedi di fronte all'ancoraggio con i piedi alla larghezza delle spalle, tenendo le maniglie con i palmi uno di fronte all'altro e le braccia distese davanti a te.",
+    "Piega le ginocchia e scendi in squat, spingendo le ginocchia in fuori sopra le punte dei piedi, mantenendo la schiena dritta, il petto in fuori e il core contratto.",
+    "Dalla posizione di squat, tira le maniglie della banda elastica verso il corpo, contraendo le scapole.",
+    "Fai una pausa per un momento in alto, poi rilascia lentamente la tensione, spingi da tutto il piede e torna alla posizione di partenza."
+  ],
+  "aliases": [
+    "elastico squat rematore"
+  ],
+  "sourceHash": {
+    "name": "b2672cf6f56b883909cd858eb392bcf62bdc0cb044a9b13f3260d7b0f210408d",
+    "instructions": "4213756992ea7dc717860851367845bd63286ab475b515aec5305fa02c37141a"
+  }
+}

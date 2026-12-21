@@ -1,0 +1,19 @@
+{
+  "name": "Remada sentado com pegada fechada na alavanca",
+  "instructions": [
+    "Ajuste a altura do assento e os apoios para os pés para garantir a forma correta.",
+    "Sente-se na máquina com os pés planos nos apoios para os pés e os joelhos ligeiramente dobrados.",
+    "Segure as manoplas com pegada fechada, com as palmas viradas uma para a outra.",
+    "Mantenha as costas retas e o peito alto e incline-se ligeiramente para frente.",
+    "Puxe as manoplas em direção ao tronco, contraindo as escápulas uma contra a outra.",
+    "Faça uma pausa por um momento no pico do movimento.",
+    "Solte lentamente as manoplas com controle e volte à posição inicial."
+  ],
+  "aliases": [
+    "máquina fechado pegada sentado remada"
+  ],
+  "sourceHash": {
+    "name": "d8cf55696cdcffa09d7aa1158facf6aeee7f995607a89c4d69ef1c4c689dbe12",
+    "instructions": "f6912fedc5ae23092a5b153290e47a6cdb2a220ca3c848e41594f662a436283e"
+  }
+}

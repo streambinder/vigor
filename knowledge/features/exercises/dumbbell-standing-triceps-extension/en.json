@@ -1,0 +1,30 @@
+{
+  "id": "dumbbell-standing-triceps-extension",
+  "name": "Dumbbell Standing Triceps Extension",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and hold a dumbbell in one hand.",
+    "Raise the dumbbell overhead, keeping your arm straight.",
+    "Bend your elbow and lower the dumbbell behind your head with control, keeping your upper arm stationary.",
+    "Extend your arm back up to the starting position, squeezing your triceps at full extension."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

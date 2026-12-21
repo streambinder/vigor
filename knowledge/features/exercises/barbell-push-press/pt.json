@@ -1,0 +1,16 @@
+{
+  "name": "Push press com barra",
+  "instructions": [
+    "Segure a barra nos ombros em posição de front rack.",
+    "Trave o abdômen e mantenha o tronco vertical enquanto flexiona levemente os joelhos.",
+    "Empurre explosivamente estendendo as pernas enquanto empurra acima da cabeça até o lockout, com a barra sobre o meio do pé.",
+    "Abaixe a barra até os ombros com controle."
+  ],
+  "aliases": [
+    "barra empurrada press"
+  ],
+  "sourceHash": {
+    "name": "b2cab73dca92fe8ef4b9445e402819889f1132bd208c73be7707911c7d6fb3c7",
+    "instructions": "74cd7f7a7f9d5fbb091449e9c4e9382c191c76c1e0d37cb19cdd1bc28a6b3d0a"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Agachamento Cadeira na Máquina Smith",
+  "instructions": [
+    "Ajuste a barra da máquina Smith para uma altura confortável.",
+    "Fique em pé com os pés afastados na largura dos ombros e os dedos dos pés levemente virados para fora.",
+    "Coloque a barra sobre a parte superior das costas, apoiando-a no trapézio.",
+    "Contraia o core e mantenha o peito alto enquanto abaixa lentamente dobrando os joelhos e os quadris, empurrando os joelhos para fora sobre os dedos dos pés.",
+    "Continue abaixando até que as coxas fiquem paralelas ao chão, ou o mais baixo que conseguir confortavelmente.",
+    "Faça uma pausa por um momento, depois empurre com todo o pé para voltar à posição inicial."
+  ],
+  "aliases": [
+    "smith cadeira agachamento"
+  ],
+  "sourceHash": {
+    "name": "682c11b7c45eac9da7931f44ad8d175d75424744614aa45abfc009619c84db2b",
+    "instructions": "52b2a0d6736a30f854361478c081aea896965051aebe5658a23e108aa224546c"
+  }
+}

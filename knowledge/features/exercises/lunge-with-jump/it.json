@@ -1,0 +1,17 @@
+{
+  "name": "Affondo con salto",
+  "instructions": [
+    "Inizia in piedi con i piedi a larghezza spalle e il busto eretto.",
+    "Fai un passo in avanti con il piede destro e abbassati in un affondo, mantenendo il ginocchio anteriore sopra la caviglia, abbassando il ginocchio posteriore dritto in basso e mantenendo il busto eretto.",
+    "Spingi con il piede destro e salta in aria, invertendo la posizione dei piedi a mezz'aria.",
+    "Atterra delicatamente con il piede sinistro in avanti e abbassati immediatamente in un affondo, mantenendo il ginocchio anteriore sopra la caviglia e il ginocchio posteriore che scende dritto in basso.",
+    "Continua alternando tra affondi e salti."
+  ],
+  "aliases": [
+    "affondo salto"
+  ],
+  "sourceHash": {
+    "name": "53b6e5249ef59533fcd4a4e4181fd17f5ab41fd197de6211255fbc2300c67cd8",
+    "instructions": "7aa3796adc5b18b96d04bf715f88b8e92862db587d34416f2055d701c5c9797d"
+  }
+}

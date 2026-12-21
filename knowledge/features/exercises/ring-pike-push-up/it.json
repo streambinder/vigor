@@ -1,0 +1,16 @@
+{
+  "name": "Piegamenti a V agli anelli",
+  "instructions": [
+    "Imposta gli anelli vicino al pavimento e afferrali in posizione a V con le anche alte.",
+    "Mantieni le gambe dritte, le anche sollevate e il core contratto durante tutto il movimento.",
+    "Abbassa la testa tra gli anelli flettendo i gomiti, mantenendoli a circa 45 gradi.",
+    "Spingi di nuovo verso l'alto fino alla posizione a V di partenza con controllo."
+  ],
+  "aliases": [
+    "anello carpiato spinta su"
+  ],
+  "sourceHash": {
+    "name": "f7f2e49de3b77a560d56589462a54ea9e7158a475b3f15006835a37820adab7c",
+    "instructions": "95123766d161753d197da5ca5c8af09270c55686aa39ce74a290d4f2038e9424"
+  }
+}

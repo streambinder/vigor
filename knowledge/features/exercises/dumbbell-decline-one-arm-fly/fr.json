@@ -1,0 +1,18 @@
+{
+  "name": "Écarté décliné à un bras avec haltère",
+  "instructions": [
+    "Allonge-toi sur un banc décliné avec un haltère dans une main, posé sur ta cuisse.",
+    "En t'aidant de ta cuisse pour soulever l'haltère, lève-le à largeur d'épaules, paume face à ton torse, en gardant le coude légèrement fléchi.",
+    "Tourne ton poignet de façon que la paume de ta main soit tournée vers l'avant.",
+    "En inspirant, abaisse lentement l'haltère sur le côté, en contrôlant l'étirement à la descente jusqu'à sentir un étirement dans les pectoraux.",
+    "Expire et utilise les muscles des pectoraux pour ramener l'haltère à la position de départ, en contractant fort les pectoraux en haut.",
+    "Puis change de bras."
+  ],
+  "aliases": [
+    "haltère décliné un bras écarté"
+  ],
+  "sourceHash": {
+    "name": "9915e5d496045fc4b6f83bb6159128676d1194aa9bc0104da209691a37b72c75",
+    "instructions": "4ac23aecd3362dc53773ee9fc0ed07c460d20b8db61583c26f0507ff4bf6042f"
+  }
+}

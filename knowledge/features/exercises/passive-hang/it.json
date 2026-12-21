@@ -1,0 +1,17 @@
+{
+  "name": "Appendimento passivo",
+  "instructions": [
+    "Afferra una sbarra sopra la testa con presa prona, mani a larghezza spalle",
+    "Lascia che il corpo penda completamente rilassato con le braccia completamente distese",
+    "Lascia che il peso corporeo decomprima naturalmente la colonna vertebrale",
+    "Rilassa le spalle e respira profondamente e regolarmente",
+    "Mantieni la tenuta per 30-60 secondi o per quanto è comodo"
+  ],
+  "aliases": [
+    "passivo sospensione"
+  ],
+  "sourceHash": {
+    "name": "d0a800968e14d96a4540b8fbdacbf66a2a37b46d5dcd0452ab47068f1b76c14b",
+    "instructions": "2138c86291a480a7ad75b2e0f5f22a47873a955f32813ee3cc44b54b995fdec8"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Soulevé de terre à une jambe haltère",
+  "instructions": [
+    "Tenez-vous debout avec les pieds écartés à largeur de hanches, en tenant un haltère dans votre main droite.",
+    "Transférez votre poids sur votre jambe gauche et décollez légèrement votre pied droit du sol.",
+    "En gardant le dos à plat et les hanches face au sol, faites une charnière aux hanches et abaissez l'haltère vers le sol.",
+    "En même temps, tendez votre jambe droite droit derrière vous, en maintenant une légère flexion de votre genou gauche.",
+    "Abaissez l'haltère jusqu'à ce que votre torse et votre jambe droite soient parallèles au sol.",
+    "Faites une pause un instant, puis engagez vos fessiers et vos ischio-jambiers pour revenir à la position de départ. Répétez, puis changez de côté."
+  ],
+  "aliases": [
+    "haltère unilatéral jambe soulevé de terre"
+  ],
+  "sourceHash": {
+    "name": "67aa5d06cb321eb47fdd5d9c0b9c31139d32e37984d2e14465b25064045669c2",
+    "instructions": "b82e9f070d6e046e925898e90987c41caf600f1886b91b57dd3dfc3237dcafaa"
+  }
+}

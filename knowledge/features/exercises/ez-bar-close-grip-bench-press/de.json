@@ -1,0 +1,17 @@
+{
+  "name": "EZ-Stange Bankdrücken mit engem Griff",
+  "instructions": [
+    "Liege flach auf einer Bank mit deinen Füßen flach auf dem Boden, ziehe deine Schulterblätter zurück und halte deinen Rücken gegen die Bank gedrückt.",
+    "Greife die EZ-Langhantel mit engem Griff, Hände schulterbreit auseinander, Handflächen nach vorne.",
+    "Hebe die Langhantel aus dem Rack und halte sie direkt über deiner Brust mit vollständig gestreckten Armen.",
+    "Senke die Langhantel langsam in Richtung deiner Brust ab, halte deine Ellenbogen eng am Körper bei etwa 45 Grad, und mache einen Moment Pause, wenn sie deine Brust berührt.",
+    "Drücke die Langhantel zurück nach oben zur Startposition, drücke über die Brust und strecke deine Arme vollständig."
+  ],
+  "aliases": [
+    "ez Stange eng Griff Bank Drücken"
+  ],
+  "sourceHash": {
+    "name": "9dd08193e280462fbae5595d6c9056f262ee51c340153d157c291aa6407512bb",
+    "instructions": "732260f4a680aa72c62ee5674871b3f7d1b9819e4c9bb542f7a168673bd4895b"
+  }
+}

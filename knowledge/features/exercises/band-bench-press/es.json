@@ -1,0 +1,16 @@
+{
+  "name": "Press de banca con banda elástica",
+  "instructions": [
+    "Túmbate plano en un banco con los pies planos en el suelo y la espalda presionada contra el banco, con los omóplatos retraídos.",
+    "Agarra los agarres de la banda elástica con un agarre prono, ligeramente más separados que a la anchura de los hombros.",
+    "Extiende los brazos por completo, empujando las bandas elásticas alejándolas del pecho y empujando con el pecho.",
+    "Baja lentamente las bandas elásticas de nuevo hacia el pecho, manteniendo los codos en un ángulo de 90 grados."
+  ],
+  "aliases": [
+    "banda banco press"
+  ],
+  "sourceHash": {
+    "name": "fb9c4ff44bcd24012e01af92febe78aaf458595efd685496743a27e5e6371be3",
+    "instructions": "5c277215bbb4414a2457789bfc303b3c43e40b030034c3cc0b872d67c9094d2d"
+  }
+}

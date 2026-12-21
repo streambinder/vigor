@@ -1,0 +1,16 @@
+{
+  "name": "TRX W字飞鸟",
+  "instructions": [
+    "面向锚点，身体后倾并保持身体笔直。",
+    "弯曲肘部向外形成 W 字，将身体拉起。",
+    "在顶部，保持上臂与地面平行。",
+    "受控地下降，下降时控制拉伸。"
+  ],
+  "aliases": [
+    "trx w 飞鸟"
+  ],
+  "sourceHash": {
+    "name": "84a50c551ccba968c65aa3619d47635653f0760781dbc67e4fd734ec6d62a7d3",
+    "instructions": "a6ae7cc20c79c619374bce8bd4549585d3db77add116e41e1b5379404b01b0f5"
+  }
+}

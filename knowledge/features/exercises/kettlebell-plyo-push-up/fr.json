@@ -1,0 +1,16 @@
+{
+  "name": "Pompe plyométrique kettlebell",
+  "instructions": [
+    "Commencez en position de planche haute, mains sur les kettlebells, écartées à largeur d'épaules, en gardant le corps en ligne droite.",
+    "Descendez les pectoraux vers le sol, en gardant les coudes près du corps à environ 45 degrés.",
+    "Poussez de façon explosive dans les mains, en décollant les mains des kettlebells et en tendant complètement les bras.",
+    "Atterrissez en douceur sur les kettlebells et descendez immédiatement les pectoraux pour la répétition suivante."
+  ],
+  "aliases": [
+    "kettlebell plyo poussée haut"
+  ],
+  "sourceHash": {
+    "name": "213c0deedf0ea38711fdd83957377e2e6164995d454a937c282597951127c788",
+    "instructions": "550132a0912909943d081f3b969bc7da1b77cc23eea5fedd617c531bfba037b6"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Press de peitoral com um braço na máquina de polia",
+  "instructions": [
+    "Coloque a polia na altura do peitoral.",
+    "Fique em pé em base escalonada, mantenha as escápulas retraídas e empurre para a frente com um braço pelo peitoral.",
+    "Volte com controle.",
+    "Complete suas repetições, depois troque de braço."
+  ],
+  "aliases": [
+    "cabo peito press unilateral braço"
+  ],
+  "sourceHash": {
+    "name": "58dc37e48e120ea2078fdaf9f370b40a801030717ec5c313a434a31fd3aa52d5",
+    "instructions": "ef7ebd1dd1e905d8feeed17bc316c5e64e653a838fd0b39a5485e9bf36c95211"
+  }
+}

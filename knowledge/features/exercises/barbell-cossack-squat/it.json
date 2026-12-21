@@ -1,0 +1,16 @@
+{
+  "name": "Cossack squat con bilanciere",
+  "instructions": [
+    "Tieni il bilanciere sulla schiena con il petto in fuori e il core contratto.",
+    "Sposta il peso su una gamba e fai uno squat lateralmente, spingendo il ginocchio in fuori sopra le punte dei piedi e spingendo da tutto il piede.",
+    "Mantieni l'altra gamba dritta con la punta del piede in alto.",
+    "Torna al centro e alterna i lati."
+  ],
+  "aliases": [
+    "bilanciere cossack squat"
+  ],
+  "sourceHash": {
+    "name": "6d9a0ce15f4580f97bd01ab255d79f50243c65e7f554dad93a24a7226d5f8da4",
+    "instructions": "66f4dd7eca1ff8dae6f233549aece756fcc11d60dc054efe7a79dda5f738dea5"
+  }
+}

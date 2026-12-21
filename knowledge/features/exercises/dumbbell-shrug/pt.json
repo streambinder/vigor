@@ -1,0 +1,16 @@
+{
+  "name": "Encolhimento de ombros com halteres",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros e segure um haltere em cada mão com as palmas viradas para o corpo.",
+    "Mantenha os braços retos e deixe os halteres pendurados ao lado do corpo.",
+    "Levante os ombros reto para cima o máximo possível, como se tentasse tocar as orelhas, sem girá-los.",
+    "Segure a contração no topo por um segundo, depois abaixe lentamente os ombros de volta, controlando a descida."
+  ],
+  "aliases": [
+    "halter encolhimento"
+  ],
+  "sourceHash": {
+    "name": "4cf446ddfebb4c73099774a434a893a707d9092ba6989a15ed6b1ab3f5f2ecdf",
+    "instructions": "f3e06b2c22d69b986f0ffb2dbec774ee96b7d3630bd7609a3486ac02a4bc7318"
+  }
+}

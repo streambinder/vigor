@@ -1,0 +1,16 @@
+{
+  "name": "Back lever agrupado en anillas",
+  "instructions": [
+    "Empieza en cuelgue invertido",
+    "Baja el cuerpo hacia atrás con las rodillas agrupadas",
+    "Mantén el cuerpo horizontal detrás de las anillas",
+    "Mantén la posición con control"
+  ],
+  "aliases": [
+    "anilla agrupado espalda máquina"
+  ],
+  "sourceHash": {
+    "name": "4f26cff0ffb0541ca1c3325363a67c41e87a4a3baa33593c66350f604935aca4",
+    "instructions": "f79e30f17e9cabc32b2d1313e0cb7abaad5ecd71d6b9bfea1876f6f8139ba996"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "dumbbell-seated-triceps-extension",
+  "name": "Dumbbell Seated Triceps Extension",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench with your back straight and feet flat on the ground.",
+    "Hold a dumbbell with both hands and extend your arms straight up overhead.",
+    "Bend your elbows and lower the dumbbell behind your head, keeping your upper arms close to your ears.",
+    "Pause for a moment, then control the return as you straighten your arms to the starting position, squeezing your triceps at full extension."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

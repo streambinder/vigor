@@ -1,0 +1,16 @@
+{
+  "name": "Trazione alla Sbarra con Presa Larga",
+  "instructions": [
+    "Appenditi a una sbarra per trazioni in dead hang, palmi rivolti lontano da te e mani più larghe della larghezza spalle.",
+    "Contrai il core e contrai le scapole una verso l'altra.",
+    "Tira il corpo verso l'alto in direzione della sbarra, spingendo i gomiti verso il basso in direzione delle anche, finché il mento è sopra la sbarra.",
+    "Abbassa il corpo tornando alla posizione di partenza con controllo."
+  ],
+  "aliases": [
+    "largo presa trazione su"
+  ],
+  "sourceHash": {
+    "name": "80ceb85f143e9ffeeac03d9e39065d4928e9990e095d34c7cc6af307925708fd",
+    "instructions": "ca20c7f0ef19e12788806da34f3eafcb58ac38c46b4ab32fee71b75a471437bd"
+  }
+}

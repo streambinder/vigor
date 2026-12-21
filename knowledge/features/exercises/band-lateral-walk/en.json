@@ -1,0 +1,33 @@
+{
+  "id": "band-lateral-walk",
+  "name": "Band Lateral Walk",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hip Abduction"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Place band around legs above knees",
+    "Bend knees slightly in athletic stance",
+    "Step sideways maintaining tension on band",
+    "Complete steps then reverse direction"
+  ],
+  "difficulty": 25,
+  "is_mobility": false,
+  "mode": "duration"
+}

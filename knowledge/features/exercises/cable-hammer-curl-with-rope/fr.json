@@ -1,0 +1,18 @@
+{
+  "name": "Curl marteau à la poulie (avec corde)",
+  "instructions": [
+    "Se tenir buste droit, pieds écartés à largeur d'épaules et genoux légèrement fléchis.",
+    "Tenir la corde de tirage en prise en supination, paumes face à face, bras complètement tendus.",
+    "En gardant les bras immobiles et les coudes collés le long du corps, expirer et relever la charge en contractant les biceps, sans la balancer.",
+    "Continuer à lever la corde jusqu'à ce que les biceps soient complètement contractés et la corde à hauteur des épaules.",
+    "Tenir la position contractée pendant une brève pause, en contractant fort les biceps en haut.",
+    "Inspirer et abaisser lentement la corde vers la position de départ."
+  ],
+  "aliases": [
+    "poulie marteau curl corde"
+  ],
+  "sourceHash": {
+    "name": "7f7dad68bcb445c4d5c82385e65f04f717026808c037153fdc7974d32f2aac7a",
+    "instructions": "46ff6c883f32c378bbfbcdc2f4e82ddabef44cc40670360778163210cdf72386"
+  }
+}

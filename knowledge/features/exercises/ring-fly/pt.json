@@ -1,0 +1,16 @@
+{
+  "name": "Crucifixo nas argolas",
+  "instructions": [
+    "Ajuste as argolas baixas e assuma uma posição de flexão de braço.",
+    "Abaixe o corpo enquanto abre os braços, controlando o alongamento na descida.",
+    "Mantenha uma leve flexão nos cotovelos.",
+    "Contraia o peitoral para voltar ao início."
+  ],
+  "aliases": [
+    "argola crucifixo"
+  ],
+  "sourceHash": {
+    "name": "447c641a525ea8ccffa937d978ab3b0f20fccf5b58650a9100d72291b3f0b24a",
+    "instructions": "cbb924cd0d759023d0dca69f49fc4e65356fa9f4be46e5a8108dc0a322e89e49"
+  }
+}

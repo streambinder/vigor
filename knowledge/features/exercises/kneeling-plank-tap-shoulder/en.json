@@ -1,0 +1,31 @@
+{
+  "id": "kneeling-plank-tap-shoulder",
+  "name": "Kneeling Plank Tap Shoulder",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Start in a kneeling position with your hands on the ground, shoulder-width apart.",
+    "Extend your legs behind you, resting on your toes, and lift your body into a plank position with your body in a straight line.",
+    "Squeeze your glutes and brace your core, keeping your hips stable and not letting them sag, then lift one hand off the ground and tap the opposite shoulder.",
+    "Return the hand to the ground and repeat with the other hand, continuing to alternate sides."
+  ],
+  "difficulty": 20,
+  "is_mobility": false,
+  "mode": "duration"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "W fly TRX",
+  "instructions": [
+    "Faire face au point d'ancrage et se pencher en arrière avec le corps droit.",
+    "Tirer le corps vers le haut en fléchissant les coudes vers l'extérieur pour former un W.",
+    "En haut, garder les bras parallèles au sol.",
+    "Redescendre de façon contrôlée, en contrôlant l'étirement à la descente."
+  ],
+  "aliases": [
+    "trx w écarté"
+  ],
+  "sourceHash": {
+    "name": "84a50c551ccba968c65aa3619d47635653f0760781dbc67e4fd734ec6d62a7d3",
+    "instructions": "a6ae7cc20c79c619374bce8bd4549585d3db77add116e41e1b5379404b01b0f5"
+  }
+}

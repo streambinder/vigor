@@ -1,0 +1,16 @@
+{
+  "name": "Agachamento na polia",
+  "instructions": [
+    "Segure a manopla da polia baixa junto ao peitoral, mantendo o peito alto e o abdômen travado.",
+    "Agache mantendo a tensão na polia, empurrando os joelhos para fora sobre os dedos dos pés.",
+    "Empurre por todo o pé, pressionando pelos calcanhares, para ficar em pé.",
+    "Mantenha o peito alto durante todo o movimento."
+  ],
+  "aliases": [
+    "cabo agachamento"
+  ],
+  "sourceHash": {
+    "name": "b6fc97ba9159d4260dfe91196e183dcde2ed7f0e897a0e0120504b2e4952f321",
+    "instructions": "e7a52b53cb4f6f3252e64ce386ff00011bec817de5f3965e50fcfcafd5758a0c"
+  }
+}

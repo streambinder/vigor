@@ -1,0 +1,14 @@
+{
+  "name": "Desenvolvimento gangorra com kettlebell",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, segurando um kettlebell em cada mão na altura dos ombros",
+    "Empurre um kettlebell acima da cabeça enquanto mantém o outro kettlebell na altura dos ombros",
+    "Desça o kettlebell empurrado de volta à altura dos ombros enquanto empurra simultaneamente o outro kettlebell acima da cabeça",
+    "Continue alternando o movimento de empurrar, criando um movimento de gangorra",
+    "Repita pelo número desejado de repetições"
+  ],
+  "sourceHash": {
+    "name": "74e4bf769634012d5a3424c63acdcd00349d884bd4d47c0e732c166a0a135b44",
+    "instructions": "ec106e355e15c22112b6acc046846289511a6552678998439e9673079e6417bd"
+  }
+}

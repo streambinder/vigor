@@ -1,0 +1,16 @@
+{
+  "name": "Scrollata ai cavi",
+  "instructions": [
+    "Mettiti in piedi di fronte alla macchina ai cavi con i piedi alla larghezza spalle.",
+    "Afferra le maniglie dei cavi con presa prona e lascia le braccia pendere davanti a te.",
+    "Mantenendo le braccia dritte, solleva le spalle dritte verso le orecchie, senza ruotarle.",
+    "Mantieni la contrazione in alto per un momento, poi abbassa lentamente le spalle, controllando la discesa."
+  ],
+  "aliases": [
+    "cavo scrollata"
+  ],
+  "sourceHash": {
+    "name": "3aca4ac3c8e4d3520439a7c78f88918da5e9e5b1843631981d8368d5c6763653",
+    "instructions": "5db0e680698214eb36b25dc9c95e9620d11fccd228acf9a0624bc98381559aa6"
+  }
+}

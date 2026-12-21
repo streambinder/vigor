@@ -1,0 +1,16 @@
+{
+  "name": "Desenvolvimento Bradford em pé com barra",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros e segure a barra na frente dos ombros com pegada por cima",
+    "Empurre a barra acima da cabeça, estendendo totalmente os braços",
+    "Abaixe a barra de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "barra em pé bradford press"
+  ],
+  "sourceHash": {
+    "name": "289e3993b33723d605c5f5a08525ba4390ed23bdba17e4b77265019a7481dd47",
+    "instructions": "b4658d547c0ca1ed7d3119bb4c85e5289f4601ed12152d707303ce7f0c0bc143"
+  }
+}

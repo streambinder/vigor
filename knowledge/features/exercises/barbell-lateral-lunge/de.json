@@ -1,0 +1,17 @@
+{
+  "name": "Langhantel seitlicher Ausfallschritt",
+  "instructions": [
+    "Stelle dich mit deinen Füßen schulterbreit auseinander hin und halte eine Langhantel über deinen oberen Rücken.",
+    "Mache einen großen Schritt zur Seite mit deinem rechten Fuß und halte deinen linken Fuß fest am Boden.",
+    "Beuge dein rechtes Knie und senke deinen Körper in eine Ausfallschrittposition ab, halte dein linkes Bein gerade und deinen Oberkörper aufrecht.",
+    "Drücke dich mit deinem rechten Fuß ab und kehre zur Startposition zurück.",
+    "Wiederhole auf der anderen Seite und mache den Schritt mit deinem linken Fuß."
+  ],
+  "aliases": [
+    "Langhantel seitlich Ausfallschritt"
+  ],
+  "sourceHash": {
+    "name": "1ad4113afc8853561ce7be49fe270f35729ceae3b41cb9493a0f41a089645158",
+    "instructions": "674abe63aab9a3bce35695b9c3fc8cd369ace458d4af183ad5b04849c54ec7d9"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "medicine-ball-catch-and-overhead-throw",
+  "name": "Medicine Ball Catch And Overhead Throw",
+  "equipment": [
+    "medicine ball"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "ballistic"
+  ],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a medicine ball in both hands at chest level and squeezing your shoulder blades together.",
+    "Bend your knees slightly, engage your core, and lower into a squat, keeping your back straight and chest up.",
+    "Explosively extend your hips and legs while throwing the medicine ball overhead, releasing it at the top of the movement.",
+    "Catch the ball on the way down and control the return as you lower back into the squat, then repeat."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

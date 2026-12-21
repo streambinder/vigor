@@ -1,0 +1,16 @@
+{
+  "name": "Rotação interna na polia",
+  "instructions": [
+    "Ajuste a polia na altura do cotovelo",
+    "Fique de lado segurando com a mão interna",
+    "Mantenha o cotovelo ao lado do corpo e gire o antebraço através do corpo",
+    "Controle o retorno e troque de lado"
+  ],
+  "aliases": [
+    "cabo interno rotação"
+  ],
+  "sourceHash": {
+    "name": "a367516fd00f7bdd079fb52a21db77651fd4d369698e4c1ac2c62aa19e0b1a3e",
+    "instructions": "6ebdbceb8bc12a89503270e2887a0e54ef1043c029d86085196e46b0d23d3cd4"
+  }
+}

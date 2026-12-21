@@ -1,0 +1,19 @@
+{
+  "name": "L-Sit auf dem Boden",
+  "instructions": [
+    "Setze dich auf den Boden mit vor dem Körper ausgestreckten Beinen",
+    "Platziere deine Hände auf dem Boden neben deinen Hüften, die Finger zeigen nach vorne",
+    "Aktiviere deinen Core und hebe deine Beine vom Boden ab, halte sie gerade",
+    "Versuche, deine Beine parallel zum Boden zu bringen und mit deinem Körper eine 'L'-Form zu bilden",
+    "Halte diese Position so lange wie möglich",
+    "Senke deine Beine langsam zurück zur Startposition ab",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "l Sitzen Boden"
+  ],
+  "sourceHash": {
+    "name": "3bc274766d81a8e111ba6935846791e19f911c20eb99795632a12691dcdd0f7d",
+    "instructions": "d2562dd71e3f5f41f1e7322f9a549199a6b4adbaa2f43e5af5314ec07ae614de"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Curl de bíceps en TRX",
+  "instructions": [
+    "Colócate frente al anclaje e inclínate hacia atrás con las palmas hacia arriba.",
+    "Extiende los brazos a la altura de los hombros.",
+    "Eleva el cuerpo flexionando los codos, apretando en la posición superior.",
+    "Mantén los codos altos durante todo el movimiento."
+  ],
+  "aliases": [
+    "trx bíceps curl"
+  ],
+  "sourceHash": {
+    "name": "6748a9bb6a4f5b1d631fb2e881759e8db226951fc2348630831bb49e77a50074",
+    "instructions": "dde3e6fb1c8d5358df5a8584a49044dcb619a44894e07da458ae8a1ebddf5ab3"
+  }
+}

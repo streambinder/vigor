@@ -1,0 +1,16 @@
+{
+  "name": "TRX T字飞鸟",
+  "instructions": [
+    "面向锚点，身体后倾。",
+    "将身体拉起，手臂向两侧伸展成 T 字，肘部保持微弯。",
+    "收紧肩胛骨。",
+    "受控地下降。"
+  ],
+  "aliases": [
+    "trx t 飞鸟"
+  ],
+  "sourceHash": {
+    "name": "8df77995aa45059a42ecfaff5c2bb9a6566b698ead1cf65e54b3976ad14fd89a",
+    "instructions": "da21d9724cc6b824616c584c714a0a3a20b018240239c6b0b97687a4d2319bcf"
+  }
+}

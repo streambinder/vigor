@@ -1,0 +1,16 @@
+{
+  "name": "Peso muerto con déficit con barra",
+  "instructions": [
+    "Colócate de pie sobre una plataforma de 2-4 pulgadas de altura y prepárate para el peso muerto.",
+    "Empuja las caderas hacia atrás con la espalda plana y mantén la barra cerca del cuerpo.",
+    "Haz el peso muerto desde esta posición elevada recorriendo el mayor rango de movimiento.",
+    "Aprieta los glúteos en el bloqueo y luego baja con control."
+  ],
+  "aliases": [
+    "barra déficit peso muerto"
+  ],
+  "sourceHash": {
+    "name": "82051ead03e980f9df2f36b6a5e74add85beb85adc9a3bf53f0337e89663cc78",
+    "instructions": "af6e4d1db60a1664fa8590299b7e533e2032c1a4942a8d014fb1296e6abe5e33"
+  }
+}

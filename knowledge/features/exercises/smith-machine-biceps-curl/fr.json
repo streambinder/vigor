@@ -1,0 +1,16 @@
+{
+  "name": "Curl biceps à la machine Smith",
+  "instructions": [
+    "Réglez la barre de la machine Smith à hauteur de la taille.",
+    "Debout face à la machine, pieds écartés à largeur d'épaules.",
+    "Saisissez la barre en prise en supination, mains légèrement plus écartées que la largeur des épaules.",
+    "Gardez les coudes plaqués près du corps et le haut des bras immobile.",
+    "Expirez et remontez la barre vers vos épaules sans balancer, en contractant vos biceps.",
+    "Marquez une pause en haut, en contractant fort vos biceps.",
+    "Inspirez et descendez lentement la barre pour revenir à la position de départ."
+  ],
+  "sourceHash": {
+    "name": "5c2cafa061678cf04b3dbc24f1bd98efec5a16a77f80c8a546efdbe3ed1bf712",
+    "instructions": "b3abeff21bc67352e2017c628803bab9fa398b555dadb5c105c7397da6851aff"
+  }
+}

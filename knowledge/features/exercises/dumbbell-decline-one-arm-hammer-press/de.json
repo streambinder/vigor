@@ -1,0 +1,17 @@
+{
+  "name": "Kurzhantel Hammerdrücken mit einem Arm auf der Negativbank",
+  "instructions": [
+    "Liege auf einer Negativbank mit einer Kurzhantel in einer Hand, auf deiner Brust ruhend",
+    "Strecke deinen Arm gerade nach oben, halte deinen Ellenbogen leicht gebeugt",
+    "Senke die Kurzhantel nach unten Richtung deiner Schulter, halte deinen Ellenbogen eng am Körper",
+    "Drücke die Kurzhantel zurück nach oben zur Startposition",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen, wechsle dann die Arme"
+  ],
+  "aliases": [
+    "Kurzhantel negativ ein Arm Hammer Drücken"
+  ],
+  "sourceHash": {
+    "name": "6758f3fcf52d29e38b5f339700787cc3604aac26fb350805ea7ad0b12c87ff01",
+    "instructions": "0dc210f89354831cb26ca514348f8bce506c0372c021124513a54c361dacae20"
+  }
+}

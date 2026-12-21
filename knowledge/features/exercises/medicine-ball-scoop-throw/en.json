@@ -1,0 +1,37 @@
+{
+  "id": "medicine-ball-scoop-throw",
+  "name": "Medicine Ball Scoop Throw",
+  "equipment": [
+    "medicine ball"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "ballistic"
+  ],
+  "muscles": [
+    "legs",
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "core",
+    "legs"
+  ],
+  "instructions": [
+    "Hold the ball between your legs in a squat position, keeping your chest tall.",
+    "Drive through your hips and explosively stand, throwing the ball up and forward.",
+    "Catch the ball.",
+    "Control the return to the squat position and repeat."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

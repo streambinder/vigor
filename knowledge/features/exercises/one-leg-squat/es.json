@@ -1,0 +1,18 @@
+{
+  "name": "Sentadilla a una pierna",
+  "instructions": [
+    "Colócate de pie con los pies a la anchura de los hombros.",
+    "Extiende una pierna hacia adelante, manteniéndola fuera del suelo.",
+    "Flexiona la pierna de apoyo y baja tu cuerpo como si te sentaras hacia atrás en una silla, empujando la rodilla hacia afuera sobre los dedos de los pies.",
+    "Mantén el pecho erguido, la espalda recta y el core activado.",
+    "Empuja con el talón para volver a la posición inicial.",
+    "Repite con la otra pierna."
+  ],
+  "aliases": [
+    "un pierna sentadilla"
+  ],
+  "sourceHash": {
+    "name": "24a60eba154cca092f5cd6506305606d5b341bb32690a9cf94aeed375b648a7f",
+    "instructions": "09488f323f22442c6e61a1a6f2972c4561aaa9a4ae2be89036e871a278196b66"
+  }
+}

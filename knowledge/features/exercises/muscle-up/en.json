@@ -1,0 +1,41 @@
+{
+  "id": "muscle-up",
+  "name": "Muscle Up",
+  "equipment": [
+    "pull-up bar"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "arms",
+    "back",
+    "chest"
+  ],
+  "movementPattern": [
+    "Pull",
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "core",
+    "arms",
+    "shoulders"
+  ],
+  "instructions": [
+    "Hang from a pull-up bar with your palms facing away from you and your arms fully extended.",
+    "Engage your core and pull explosively from the dead hang toward the bar, leading with your chest.",
+    "As you reach the top, transition your hands over the bar so your palms face toward you.",
+    "Continue pulling until your chest is above the bar and your arms are fully flexed.",
+    "Slowly lower yourself back down to the starting position."
+  ],
+  "difficulty": 80,
+  "is_mobility": false,
+  "mode": "reps",
+  "patterns": [
+    "overhead-hanging"
+  ]
+}

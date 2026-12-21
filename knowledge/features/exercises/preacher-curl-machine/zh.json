@@ -1,0 +1,16 @@
+{
+  "name": "牧师弯举机",
+  "instructions": [
+    "坐姿，双臂放在牧师垫子上。",
+    "将把手向肩部弯举，不要摆动重量。",
+    "在顶部收紧肱二头肌。",
+    "受控地放低把手。"
+  ],
+  "aliases": [
+    "preacher 弯举 器械"
+  ],
+  "sourceHash": {
+    "name": "17e6b5f1f5fe8fbcaf15c060c53dc7a77d330f69368f41d5a443c8dabfa41d1d",
+    "instructions": "6b9e4115c4f76e33f6523bf3998b1be48580c22fd336a7e02c9eae59c02929c9"
+  }
+}

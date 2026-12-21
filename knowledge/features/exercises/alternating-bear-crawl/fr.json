@@ -1,0 +1,18 @@
+{
+  "name": "Bear crawl en alternance",
+  "instructions": [
+    "Commencer à quatre pattes avec les mains directement sous les épaules et les genoux directement sous les hanches",
+    "Soulever légèrement les genoux du sol, en gardant le dos à plat et la sangle abdominale engagée",
+    "Avancer simultanément la main droite et le pied gauche, suivis de la main gauche et du pied droit",
+    "Continuer à ramper vers l'avant, en alternant les mouvements des mains et des pieds",
+    "Maintenir un rythme régulier et garder la sangle abdominale gainée tout au long de l'exercice",
+    "(variation en alternance) Continuer pour la distance ou le temps souhaité"
+  ],
+  "aliases": [
+    "alterné bear ramper"
+  ],
+  "sourceHash": {
+    "name": "6394fd038e13a3f2f2e51a366ae68d75ec61664c4cb2066aae6cfe3326821317",
+    "instructions": "850629466a227468fc42f5eb4bee95fa645bcd8fe7136f918a4460ba0f3c0a88"
+  }
+}

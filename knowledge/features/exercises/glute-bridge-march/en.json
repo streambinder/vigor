@@ -1,0 +1,32 @@
+{
+  "id": "glute-bridge-march",
+  "name": "Glute Bridge March",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Lie flat on your back with your knees bent and feet flat on the ground.",
+    "Drive through your heels, engage your glutes and lift your hips off the ground, forming a straight line from your knees to your shoulders without arching your lower back, and squeeze your glutes at the top.",
+    "While keeping your hips lifted, lift one foot off the ground and bring your knee towards your chest.",
+    "Lower your foot back to the ground and repeat the movement with the other leg.",
+    "Continue alternating legs in a marching motion while maintaining the bridge position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

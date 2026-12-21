@@ -1,0 +1,28 @@
+{
+  "id": "shuttle-run",
+  "name": "Shuttle Run",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Cardio"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Set up markers at set distance",
+    "Sprint to marker and touch ground",
+    "Sprint back to start",
+    "Continue for desired reps"
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "duration"
+}

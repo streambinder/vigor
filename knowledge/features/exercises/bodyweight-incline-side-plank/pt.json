@@ -1,0 +1,17 @@
+{
+  "name": "Prancha Lateral Inclinada com Peso Corporal",
+  "instructions": [
+    "Deite-se de lado com as pernas estendidas e empilhadas uma sobre a outra.",
+    "Coloque o antebraço no chão diretamente abaixo do ombro, com o cotovelo flexionado em um ângulo de 90 graus.",
+    "Contraia o core, contraia os glúteos e levante os quadris do chão, criando uma linha reta da cabeça aos pés.",
+    "Segure essa posição sem deixar os quadris caírem.",
+    "Baixe os quadris de volta ao chão e repita do outro lado."
+  ],
+  "aliases": [
+    "peso corporal inclinado lateral prancha"
+  ],
+  "sourceHash": {
+    "name": "4dde77cc7eb4950fb0cc5079a70187dc711436d9f812bae9595ea60b985eaf7e",
+    "instructions": "152dc31d46d99fc6603f3a46b3fdccef5e361476376b59bed2bc7cd801c4c36d"
+  }
+}

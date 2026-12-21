@@ -1,0 +1,16 @@
+{
+  "name": "Arrancada muscular con barra",
+  "instructions": [
+    "Agarra la barra con un agarre de arrancada.",
+    "Tira de la barra por encima de la cabeza, manteniéndola cerca del cuerpo en todo momento.",
+    "Usa la fuerza de brazos y espalda para completar el tirón sin bajar debajo.",
+    "Termina con la barra bloqueada por encima de la cabeza."
+  ],
+  "aliases": [
+    "barra muscle arrancada"
+  ],
+  "sourceHash": {
+    "name": "8e0112fbaef7268065866cc4f8793462e40a8fc8e3486eabc9dd2a191b4f9c9f",
+    "instructions": "f253fca5efc5bc0e385da616f2b698316dce2dda2256755e6401db25ec3d5717"
+  }
+}

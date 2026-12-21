@@ -1,0 +1,16 @@
+{
+  "name": "Máquina de Desenvolvimento",
+  "instructions": [
+    "Sente-se no desenvolvimento com as manoplas na altura dos ombros.",
+    "Trave o abdômen e contraia os glúteos.",
+    "Empurre as manoplas direto para cima, acima da cabeça.",
+    "Abaixe com controle, mantendo o core contraído."
+  ],
+  "aliases": [
+    "ombro press máquina"
+  ],
+  "sourceHash": {
+    "name": "6af5a85e6caf01bba7d9cba468de4c653080007bc56ba153ca36fe5b81e12f7a",
+    "instructions": "8eecac8907f397894fb7780b1bcade01536722432613e61dfacf0f330a206f95"
+  }
+}

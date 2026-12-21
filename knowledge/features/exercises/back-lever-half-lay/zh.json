@@ -1,0 +1,16 @@
+{
+  "name": "后水平半直体",
+  "instructions": [
+    "悬挂在杠或吊环上，旋转进入后水平",
+    "伸展双腿，膝盖弯曲90度",
+    "保持躯干与地面平行",
+    "保持规定时间"
+  ],
+  "aliases": [
+    "背 器械 半程 躺"
+  ],
+  "sourceHash": {
+    "name": "8d131fca9c6557fdf043e04177210275d67124b2469c376b6fca4bedb659a919",
+    "instructions": "3a212b8a8bc5c3cf5b31b7b06c12a5e3bbf409090500299fce2bebcb387dc89b"
+  }
+}

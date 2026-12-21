@@ -1,0 +1,16 @@
+{
+  "name": "Bicho muerto con balón medicinal",
+  "instructions": [
+    "Túmbate boca arriba sujetando el balón sobre el pecho",
+    "Levanta las piernas con las rodillas a 90 grados",
+    "Baja el brazo y la pierna opuestos mientras sujetas el balón",
+    "Vuelve y alterna los lados"
+  ],
+  "aliases": [
+    "balón medicinal balón muerto bicho"
+  ],
+  "sourceHash": {
+    "name": "b789fc50b696c7011f9670bf17d8b89dfeb7eb6b00a71600bffe46d804e3cd61",
+    "instructions": "ba22158b7ea3b87e7b298835435fe0984885acb1562c1253d31d018147bb7acb"
+  }
+}

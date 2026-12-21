@@ -1,0 +1,17 @@
+{
+  "name": "Unterstützter Klimmzug mit Widerstandsband",
+  "instructions": [
+    "Befestige das Widerstandsband an einer Klimmzugstange oder einem stabilen Ankerpunkt.",
+    "Steige auf das Widerstandsband und greife die Stange mit den Handflächen von dir weg, die Hände etwas weiter als schulterbreit auseinander.",
+    "Hänge im Dead Hang mit vollständig gestreckten Armen, halte deinen Core angespannt und deine Schultern angespannt, unten und hinten.",
+    "Ziehe deinen Körper zur Stange hoch, indem du deine Schulterblätter zusammenziehst und deine Ellenbogen nach unten und hinten zu deinen Hüften führst.",
+    "Ziehe weiter, bis dein Kinn über der Stange ist, und senke dich dann mit voller Kontrolle über die Abwärtsbewegung zurück zur Startposition ab."
+  ],
+  "aliases": [
+    "Band unterstützt Zug hoch"
+  ],
+  "sourceHash": {
+    "name": "79f43ad30f5052b1fd25a627d88949e1a669d9e70152f6136ed84e08ee1c688c",
+    "instructions": "e1e1fc2248e5fa13a7f05ec2a00b8fb8db8ba9e91386ff762a82421ecb9e3dbb"
+  }
+}

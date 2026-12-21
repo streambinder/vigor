@@ -1,0 +1,17 @@
+{
+  "name": "Subida al cajón con barra",
+  "instructions": [
+    "Ponte de pie al frente de un banco o step con una barra apoyada en la parte superior de la espalda y el torso erguido.",
+    "Coloca un pie sobre el banco o step, asegurándote de que todo el pie esté en contacto con la superficie.",
+    "Empuja con el pie superior, empujando con el talón para subir, extendiendo totalmente la cadera y la rodilla mientras mantienes el torso erguido.",
+    "Haz una pausa breve en la parte superior, luego controla el descenso mientras bajas de vuelta a la posición inicial.",
+    "Repite con la pierna opuesta, continuando alternando las piernas."
+  ],
+  "aliases": [
+    "barra step arriba"
+  ],
+  "sourceHash": {
+    "name": "3f4e334f024101ba128f2f2b16fa3ced0bced999c78e001ad161eb75452854e0",
+    "instructions": "944779e0c9c099b4f515c8566b6790469b2360aca8cff3fa4002b829d957ccce"
+  }
+}

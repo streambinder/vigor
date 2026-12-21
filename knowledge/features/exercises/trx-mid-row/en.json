@@ -1,0 +1,31 @@
+{
+  "id": "trx-mid-row",
+  "name": "TRX Mid Row",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Face the anchor and lean back at 45 degrees, keeping your chest tall.",
+    "Extend your arms at chest height.",
+    "Pull your body up, keeping your elbows at your sides.",
+    "Squeeze your shoulder blades at the top.",
+    "Control the return to arms extended."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

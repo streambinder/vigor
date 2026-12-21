@@ -1,0 +1,17 @@
+{
+  "name": "Abwechselndes Trizepsstrecken am Kabelzug",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander vor dem Kabelzug.",
+    "Halte den Kabelgriff mit deiner rechten Hand und hebe deinen Arm an, sodass dein Oberarm parallel zum Boden ist und dein Ellenbogen bei 90 Grad gebeugt ist.",
+    "Halte deinen Oberarm unbeweglich und strecke deinen Unterarm nach hinten, bis dein Arm vollständig gerade ist, und spanne dabei deinen Trizeps bei vollständiger Streckung an.",
+    "Mache eine Pause für einen Moment und Kehre zur Startposition zurück.",
+    "Wiederhole mit deinem linken Arm und wechsle weiterhin die Arme ab."
+  ],
+  "aliases": [
+    "Kabelzug abwechselnd Trizeps Streckung"
+  ],
+  "sourceHash": {
+    "name": "7327aedccd180ae1e09d1246d1e6939de28391742fc6182400e74d8ce22574f7",
+    "instructions": "93a70897306ba445b16d8c1e6ae25494c84d03eedb43ba550aa946f1a94ede2d"
+  }
+}

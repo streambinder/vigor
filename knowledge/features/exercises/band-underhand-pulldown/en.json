@@ -1,0 +1,34 @@
+{
+  "id": "band-underhand-pulldown",
+  "name": "Band Underhand Pulldown",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Attach the band to a high anchor point, such as a pull-up bar or sturdy beam.",
+    "Stand facing the anchor with your feet shoulder-width apart and lean back slightly.",
+    "Grasp the band with an underhand grip, hands slightly wider than shoulder-width apart, and extend your arms fully overhead with your elbows slightly bent.",
+    "Engage your lats and pull the band down to your upper chest, squeezing your shoulder blades together.",
+    "Pause at the bottom and squeeze your lats, then slowly release the tension and return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

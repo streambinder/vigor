@@ -1,0 +1,17 @@
+{
+  "name": "Press de hombros alterno en polea",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y agarra los agarres de la máquina de polea con un agarre prono.",
+    "Coloca las manos a la altura de los hombros con las palmas hacia adelante, activa el core, aprieta los glúteos y mantén la espalda recta.",
+    "Empuja un agarre hacia arriba y hacia adelante hasta que el brazo esté totalmente extendido.",
+    "Haz una pausa un momento arriba, luego controla el descenso mientras bajas lentamente el agarre de vuelta a la posición inicial.",
+    "Repite con el otro brazo, alternando entre brazos."
+  ],
+  "aliases": [
+    "polea alternado hombro press"
+  ],
+  "sourceHash": {
+    "name": "a7183cb76a36a51fc483a4aea045acca98e40ac7b3a1298ce3771602eb71e33d",
+    "instructions": "f30d0f6ffefd512b00a19711cb8ba3fab62ee51083375ebae47d8f7f61a65c37"
+  }
+}

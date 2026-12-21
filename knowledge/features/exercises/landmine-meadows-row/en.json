@@ -1,0 +1,30 @@
+{
+  "id": "landmine-meadows-row",
+  "name": "Landmine Meadows Row",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand perpendicular to the barbell in a staggered stance.",
+    "Hinge at the hips with your chest tall and grab the bar end with your outside hand.",
+    "Row the bar to your hip, keeping your elbow close, and squeeze your shoulder blades together.",
+    "Lower the bar with control and repeat, then switch sides."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

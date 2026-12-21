@@ -1,0 +1,16 @@
+{
+  "name": "Curl marteau sur le ventre à un bras avec haltère",
+  "instructions": [
+    "Allongez-vous sur le ventre sur un banc plat avec un haltère dans une main, paume face au corps et bras complètement tendu.",
+    "Gardez le haut du bras immobile, coude calé le long du corps, et faites un curl avec l'haltère vers l'épaule sans le balancer, en contractant les biceps.",
+    "Faites une pause et contractez fort en haut, puis descendez lentement l'haltère jusqu'à la position de départ.",
+    "Répétez, puis changez de bras."
+  ],
+  "aliases": [
+    "haltère un bras ventral marteau curl"
+  ],
+  "sourceHash": {
+    "name": "aa79341f1a2c808fc24010da661a370ea0ad2c0b09822a229703f0d9ba336fe8",
+    "instructions": "cf0d1d9c91541514b430ee4920768cc6101c1fbc3f7e0716749d1edea9f861b7"
+  }
+}

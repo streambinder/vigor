@@ -1,0 +1,16 @@
+{
+  "name": "Flexão de Braço Elevada com Pegada Afastada",
+  "instructions": [
+    "Coloque os pés em uma superfície elevada (banco ou caixa)",
+    "Posicione as mãos mais afastadas que a largura dos ombros no chão",
+    "Baixe o peitoral em direção ao chão, mantendo o corpo reto",
+    "Empurre de volta à posição inicial"
+  ],
+  "aliases": [
+    "elevado aberto empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "4b724e9206f06b3d8705b19adb308ae03aabdc319cc0ff66d2e8543e3074ba23",
+    "instructions": "149389ee7a5c32a96fdd3207ed634311141ec5044a6e73ebcc7fa27eb73ab3ed"
+  }
+}

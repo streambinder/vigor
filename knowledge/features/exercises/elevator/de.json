@@ -1,0 +1,14 @@
+{
+  "name": "Elevator",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und deinen Knien leicht gebeugt",
+    "Platziere deine Hände auf deinen Hüften oder kreuze sie vor dem Körper vor deiner Brust",
+    "Halte deinen Rücken gerade, beuge dich langsam aus der Hüfte nach vorne und senke deinen Oberkörper in Richtung Boden ab",
+    "Mache in der unteren Position einen Moment Pause, hebe dann langsam deinen Oberkörper wieder nach oben zur Startposition",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "sourceHash": {
+    "name": "77bca2dd76eca1c0b437a40dc1f065d748e502dfd5f31772b2c404af5d08efb2",
+    "instructions": "2981d964195b4c9a05e7293b5daa34ed457a2e116630bdfdaebc4e54326818ee"
+  }
+}

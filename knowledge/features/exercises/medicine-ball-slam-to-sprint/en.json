@@ -1,0 +1,33 @@
+{
+  "id": "medicine-ball-slam-to-sprint",
+  "name": "Medicine Ball Slam to Sprint",
+  "equipment": [
+    "medicine ball"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "core",
+    "legs"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Stand with feet shoulder-width apart holding a medicine ball overhead",
+    "Slam the ball forcefully to the ground while hinging at the hips",
+    "Immediately after the slam, sprint forward for 10-20 meters",
+    "Walk back to the starting position and repeat for desired reps"
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "either"
+}

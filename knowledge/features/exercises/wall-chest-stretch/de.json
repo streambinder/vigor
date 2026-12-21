@@ -1,0 +1,16 @@
+{
+  "name": "Brust-Dehnung an der Wand",
+  "instructions": [
+    "Stehe in einer Türöffnung mit dem Unterarm an der Wand",
+    "Mache einen Schritt nach vorne und dehne die Brust",
+    "Passe die Armhöhe an, um unterschiedliche Brustfasern zu erreichen",
+    "Halten und Seite wechseln"
+  ],
+  "aliases": [
+    "Wand Brust Dehnung"
+  ],
+  "sourceHash": {
+    "name": "1eb7c56a4935e1d2f94fc4ac701d6aab5772e6e6f5499c26d712bded408dd811",
+    "instructions": "2d4e2bd27dab0981028a720e02f53f66066cf4a2cfc4382832261903e7512217"
+  }
+}

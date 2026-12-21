@@ -1,0 +1,16 @@
+{
+  "name": "Push press con mancuernas",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, sosteniendo una mancuerna en cada mano a la altura de los hombros",
+    "Flexiona ligeramente las rodillas y baja el cuerpo, luego extiende explosivamente las piernas y empuja las mancuernas por encima de la cabeza",
+    "Bloquea los brazos en la parte superior del movimiento, luego baja las mancuernas de nuevo a la altura de los hombros",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna empuje press"
+  ],
+  "sourceHash": {
+    "name": "d333e3bddac7bd43a41441566e8e67a7a54abaed95ad178993c73c138f02725d",
+    "instructions": "52ed5bb6c845d947699cb4c5c3a5b42a5f0968582a22fe30e0a378216f3f6605"
+  }
+}

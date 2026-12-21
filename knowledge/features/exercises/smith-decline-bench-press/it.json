@@ -1,0 +1,17 @@
+{
+  "name": "Panca Declinata al Multipower",
+  "instructions": [
+    "Regola la panca declinata all'angolo desiderato.",
+    "Sdraiati sulla panca con i piedi fissati sotto i cuscinetti per i piedi e retraendo le scapole.",
+    "Afferra il bilanciere con presa prona leggermente più larga della larghezza spalle.",
+    "Stacca il bilanciere e abbassalo lentamente verso il petto con i gomiti stretti al corpo a circa 45 gradi.",
+    "Fai una pausa per un momento in basso, poi spingi dal petto per riportare il bilanciere alla posizione di partenza."
+  ],
+  "aliases": [
+    "smith declinato panca spinta"
+  ],
+  "sourceHash": {
+    "name": "c276f211d52907c4b5230f1d4c44e55d7dca441e0243dcd590b661e6b8e7828c",
+    "instructions": "64eebe1ca02ebfdd56b0f8ea4e809000a6be88ff3f37144b18887108aea6d9e7"
+  }
+}

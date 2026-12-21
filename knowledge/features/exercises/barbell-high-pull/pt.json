@@ -1,0 +1,16 @@
+{
+  "name": "Puxada Alta com Barra",
+  "instructions": [
+    "Segure a barra na posição de hang",
+    "Puxe explosivamente liderando com os cotovelos",
+    "Traga a barra até a altura do queixo",
+    "Abaixe com controle"
+  ],
+  "aliases": [
+    "barra alto puxada"
+  ],
+  "sourceHash": {
+    "name": "0a022bd6b3003d578ec2fb29eb49260be69dc2b67d4554d1c1bc738b831d2d11",
+    "instructions": "3053de6439710eb6dbd586b1c3906645b61160b7d2465b093faf0789f88aecdf"
+  }
+}

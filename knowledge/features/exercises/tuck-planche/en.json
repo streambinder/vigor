@@ -1,0 +1,31 @@
+{
+  "id": "tuck-planche",
+  "name": "Tuck Planche",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "core"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Place hands on floor and lean forward",
+    "Lift feet off ground with knees tucked to chest",
+    "Balance on hands only",
+    "Hold for duration"
+  ],
+  "difficulty": 75,
+  "is_mobility": false,
+  "mode": "either"
+}

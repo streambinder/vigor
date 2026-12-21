@@ -1,0 +1,39 @@
+{
+  "id": "snatch-pull",
+  "name": "Snatch Pull",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "olympic_weightlifting"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Hinge",
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "back"
+  ],
+  "instructions": [
+    "Stand with feet shoulder-width apart, barbell on the ground in front of you.",
+    "Bend your knees and hinge at the hips into a squat, gripping the bar with an overhand grip.",
+    "Keep your back straight and chest up, drive through your heels, and extend your hips and knees to lift the bar, keeping it close.",
+    "At hip level, explode your hips, shrug, and pull your elbows high and to the sides.",
+    "At the highest point, quickly pull yourself under into a deep squat and catch the bar overhead with arms fully extended and knees bent.",
+    "Stand by extending your hips and knees with the bar locked out overhead, then lower it by reversing the movement."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

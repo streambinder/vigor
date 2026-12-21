@@ -1,0 +1,13 @@
+{
+  "name": "TRX 短跑起跑",
+  "instructions": [
+    "在弓步蹲位置握住 TRX 把手",
+    "身体前倾，重心落在前腿上",
+    "爆发性地将后膝向上提向胸部",
+    "回到弓步蹲并重复"
+  ],
+  "sourceHash": {
+    "name": "a8f45be1604cd79858b4272cada6ccf05dae1ee1542b9deb2e298a7aaa7eb14b",
+    "instructions": "ef69ca7af29c48b2129f3a4b19ad29c7549445b8c150e7dfc9dc7d37bb65f82d"
+  }
+}

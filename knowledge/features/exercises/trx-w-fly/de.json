@@ -1,0 +1,16 @@
+{
+  "name": "TRX W Fly",
+  "instructions": [
+    "Wende dich dem Ankerpunkt zu und lehne dich mit geradem Körper zurück.",
+    "Ziehe deinen Körper nach oben, indem du deine Ellenbogen nach außen beugst, um ein W zu formen.",
+    "Halte oben deine Oberarme parallel zum Boden.",
+    "Senke dich kontrolliert ab und kontrolliere die Dehnung auf dem Weg nach unten."
+  ],
+  "aliases": [
+    "trx w Fliegende"
+  ],
+  "sourceHash": {
+    "name": "84a50c551ccba968c65aa3619d47635653f0760781dbc67e4fd734ec6d62a7d3",
+    "instructions": "a6ae7cc20c79c619374bce8bd4549585d3db77add116e41e1b5379404b01b0f5"
+  }
+}

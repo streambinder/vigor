@@ -1,0 +1,34 @@
+{
+  "id": "hyperextension",
+  "name": "Hyperextension",
+  "equipment": [
+    "bench"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "legs"
+  ],
+  "instructions": [
+    "Adjust the hyperextension bench so your upper thighs rest on the pad and your feet are secured.",
+    "Cross your arms over your chest or place your hands behind your head, keeping your neck neutral.",
+    "Hinge at your hips to lower your upper body toward the ground, keeping your back straight.",
+    "Pause briefly at the bottom, then raise your upper body until it is in line with your legs, squeezing your glutes at the top without hyperextending."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "either"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "lying-elbow-to-knee",
+  "name": "Lying Elbow To Knee",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "back"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Lie flat on your back with your knees bent and feet flat on the ground",
+    "Place your hands behind your head with your elbows pointing outwards",
+    "Engage your abs and lift your upper body off the ground, bringing your right elbow towards your left knee",
+    "At the same time, extend your right leg straight out and lift it off the ground",
+    "Pause for a moment, then return to the starting position",
+    "Repeat the movement, this time bringing your left elbow towards your right knee and extending your left leg",
+    "Continue alternating sides for the desired number of repetitions"
+  ],
+  "difficulty": 25,
+  "is_mobility": false,
+  "mode": "either"
+}

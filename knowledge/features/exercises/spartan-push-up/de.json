@@ -1,0 +1,16 @@
+{
+  "name": "Spartan Liegestütz",
+  "instructions": [
+    "Beginne mit einer Hand vorne und einer Hand hinten (versetzt)",
+    "Senke den Körper zum Boden ab",
+    "Drücke dich explosiv nach oben und wechsle die Handpositionen in der Luft",
+    "Lande mit der entgegengesetzten Hand versetzt und wiederhole"
+  ],
+  "aliases": [
+    "spartan Drücken hoch"
+  ],
+  "sourceHash": {
+    "name": "eaefab52204307e95459fb37d9a4c9e6687c9660952fa10508b31579fc44d06a",
+    "instructions": "aa27d38cff79238c9b174ce04d6a66ce8e8231766bc0d44b6e9ef5cf610156fc"
+  }
+}

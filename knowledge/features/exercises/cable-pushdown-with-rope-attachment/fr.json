@@ -1,0 +1,19 @@
+{
+  "name": "Extension triceps à la poulie haute (avec corde de tirage)",
+  "instructions": [
+    "Fixez une corde de tirage à une poulie haute sur une poulie",
+    "Tenez-vous debout face à la machine, les pieds écartés à largeur d'épaules et les genoux légèrement fléchis",
+    "Saisissez la corde avec une prise en pronation, paumes face à face",
+    "Gardez les coudes près du corps et les bras immobiles pendant tout l'exercice",
+    "Expirez et poussez la corde vers le bas en tendant les coudes jusqu'à ce que les bras soient complètement tendus",
+    "Faites une pause un instant, puis inspirez et revenez lentement à la position de départ en laissant les coudes fléchir",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "poulie pushdown corde"
+  ],
+  "sourceHash": {
+    "name": "d53d8a30b46826fa2d82dde630855b3ec26e7b798c0748465388350a936f6584",
+    "instructions": "58f90a0b4afc278eed463cdbd82a17490c69b14d6de0717bb56f4c342f80d4ab"
+  }
+}

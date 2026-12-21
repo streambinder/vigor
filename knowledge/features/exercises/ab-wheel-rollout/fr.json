@@ -1,0 +1,17 @@
+{
+  "name": "Rollout à la roue abdominale",
+  "instructions": [
+    "S'agenouiller au sol et saisir les poignées de la roue abdominale à deux mains, en plaçant la roue directement sous les épaules.",
+    "Gainer la sangle abdominale et rouler lentement la roue vers l'avant, en étendant le corps.",
+    "Garder le dos à plat et ne pas laisser le dos ou les hanches s'affaisser.",
+    "Rouler aussi loin que possible sous contrôle tout en gardant le dos à plat.",
+    "Contracter fort les abdos pour ramener la roue à la position de départ."
+  ],
+  "aliases": [
+    "abdominaux roue rollout"
+  ],
+  "sourceHash": {
+    "name": "da01a81337f075700a5183d5aef1759ce967a4a213fadbe8dcc9ab17f9365f17",
+    "instructions": "59b767b0ed26f11a27e2b9a407b3b3273078e71c4c245b488e6cceecb9f89e53"
+  }
+}

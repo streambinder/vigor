@@ -1,0 +1,18 @@
+{
+  "name": "Curl concentré avec haltère",
+  "instructions": [
+    "Asseyez-vous sur un banc, jambes écartées, en tenant un haltère dans une main et en appuyant le coude contre l'intérieur de la cuisse.",
+    "Tendez complètement le bras et tenez l'haltère en prise en supination.",
+    "En gardant le bras immobile, expirez et faites le curl avec l'haltère sur toute l'amplitude de mouvement vers l'épaule tout en contractant les biceps.",
+    "Montez l'haltère à hauteur des épaules jusqu'à ce que les biceps soient complètement contractés, puis tenez brièvement et contractez fort en haut.",
+    "Inspirez et redescendez lentement l'haltère à la position de départ.",
+    "Changez de bras et répétez."
+  ],
+  "aliases": [
+    "haltère concentration curl"
+  ],
+  "sourceHash": {
+    "name": "0b84f4214c0958a2a01b5edb4304c90930ea93a2277ac52f0a0961c9670269d7",
+    "instructions": "f78e1e1ad93e947f37db71f03bed6fcaabab1e37375b251d59f4c91ba85cba10"
+  }
+}

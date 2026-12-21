@@ -1,0 +1,17 @@
+{
+  "name": "Press cubano con mancuernas",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, sosteniendo una mancuerna en cada mano a la altura de los hombros con las palmas hacia abajo",
+    "Manteniendo el core activado y los codos ligeramente flexionados, empuja las mancuernas hacia arriba y por encima de la cabeza hasta que los brazos estén totalmente extendidos",
+    "Gira las muñecas para que las palmas miren hacia adelante",
+    "Baja lentamente las mancuernas de nuevo a la posición inicial, girando las muñecas de nuevo a la posición inicial al hacerlo",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna cuban press"
+  ],
+  "sourceHash": {
+    "name": "26dcd18e4b794e0020a17c45c8a7d58a3f208383adbe0319e80f89d3e34823fc",
+    "instructions": "2396e04eac2b8df0df892baa4d5c19d2e6ec23eb3b611fe8dd1c2982dbba526e"
+  }
+}

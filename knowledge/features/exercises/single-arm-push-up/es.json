@@ -1,0 +1,16 @@
+{
+  "name": "Flexión a un brazo",
+  "instructions": [
+    "Empieza en posición de flexión con las manos a la anchura de los hombros y una mano ligeramente más abierta que la otra, manteniendo el cuerpo en línea recta.",
+    "Activa el core, desplaza tu peso hacia un lado y levanta el brazo opuesto del suelo, extendiéndolo recto hacia el lado mientras bajas flexionando los codos a unos 45 grados hasta que el pecho toque el suelo.",
+    "Empuja con el pecho y los tríceps para elevar el cuerpo de vuelta a la posición inicial, bajando el brazo extendido de nuevo al suelo.",
+    "Repite, alternando el brazo que extiendes en cada repetición."
+  ],
+  "aliases": [
+    "unilateral brazo empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "0f351ec5e3c39d1f9ec7fa7f93bf7052e18156f74ddc5a263d6cc4d5024798fd",
+    "instructions": "d6dcfb8f6204d6b7e4b26a7eaa9396958916faf5fa19b54e5981d2008f60e253"
+  }
+}

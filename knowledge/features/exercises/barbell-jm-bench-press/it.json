@@ -1,0 +1,16 @@
+{
+  "name": "Panca JM con bilanciere",
+  "instructions": [
+    "Sdraiato piatto su una panca con i piedi piatti sul suolo, retra le scapole e premi la schiena contro la panca.",
+    "Afferra il bilanciere con presa prona leggermente più larga della larghezza spalle.",
+    "Abbassa il bilanciere verso il petto, mantenendo i gomiti stretti vicino al corpo a circa 45 gradi.",
+    "Spingi con il petto per riportare il bilanciere in alto alla posizione di partenza, distendendo completamente le braccia."
+  ],
+  "aliases": [
+    "bilanciere jm panca spinta"
+  ],
+  "sourceHash": {
+    "name": "3f716a574d39ed072244be9a1eef24f8f5cebba943f761c24647c7b507066b33",
+    "instructions": "224c50c6a86e52ff5afa731ed8d1878346d23f76912132478c72d14c6418040e"
+  }
+}

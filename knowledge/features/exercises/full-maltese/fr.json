@@ -1,0 +1,17 @@
+{
+  "name": "Maltese complète",
+  "instructions": [
+    "Commencez debout avec les pieds écartés à largeur d'épaules et les bras tendus droit sur les côtés",
+    "Penchez-vous lentement vers l'avant, en gardant vos bras tendus, jusqu'à ce que le haut de votre corps soit parallèle au sol",
+    "Engagez votre sangle abdominale et tenez cette position quelques secondes",
+    "Revenez à la position de départ en poussant dans vos pieds et en vous redressant debout",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "complet maltais"
+  ],
+  "sourceHash": {
+    "name": "99839979c77c6b55ff6eb0a54d28adbb1f6eb1d30f7310522fb0bddd6946b3e9",
+    "instructions": "f6357c5671a9568be7e458292a468f6c67adeb9292d9e794114be273c717a587"
+  }
+}

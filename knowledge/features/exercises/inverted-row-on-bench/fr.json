@@ -1,0 +1,18 @@
+{
+  "name": "Rowing inversé sur banc",
+  "instructions": [
+    "Installez un banc à une hauteur qui permet au corps de pendre librement en dessous.",
+    "Allongez-vous sur le dos au sol avec la tête vers le banc.",
+    "Levez les bras et saisissez le banc en prise en pronation, légèrement plus écartée que la largeur d'épaules.",
+    "Positionnez le corps de façon à avoir les talons au sol et les bras complètement tendus.",
+    "Engagez la sangle abdominale, gardez la poitrine sortie, et contractez fort les omoplates l'une vers l'autre en tirant les pectoraux vers le haut en direction du banc.",
+    "Faites une pause un instant en haut, puis descendez lentement le corps jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "inversé tirage banc"
+  ],
+  "sourceHash": {
+    "name": "d0e922deff55f2bf17dc7676c62cb952fc74837897fa9882c4c088f71cd095a0",
+    "instructions": "e9436e0c6d142f45e162d2b8210d5199bb94933cf220d82e3ec9459cb1eb497c"
+  }
+}

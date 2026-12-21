@@ -1,0 +1,17 @@
+{
+  "name": "Elevación de gemelos a una pierna con mancuerna",
+  "instructions": [
+    "Ponte de pie en el borde de un step o plataforma con los dedos de los pies en el step y los talones colgando.",
+    "Sostén una mancuerna en una mano y coloca tu otra mano en una pared o baranda para apoyo.",
+    "Levanta tu talón lo más alto posible, levantando tu cuerpo sobre los dedos de los pies.",
+    "Haz una pausa y aprieta en la parte superior, luego controla el descenso mientras bajas lentamente tu talón por debajo del step hasta un estiramiento completo.",
+    "Cambia a la otra pierna y repite."
+  ],
+  "aliases": [
+    "mancuerna unilateral pierna pantorrilla elevación"
+  ],
+  "sourceHash": {
+    "name": "a9f2725dd03bf2c8f1e055d442f531b34296ecbfe1679a9e833366dccceed92d",
+    "instructions": "103b95a043ab29c285603feb767e1c97fa1afd4b89cf982b6123a21126bf875d"
+  }
+}

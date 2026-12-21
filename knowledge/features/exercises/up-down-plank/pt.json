@@ -1,0 +1,16 @@
+{
+  "name": "Prancha Sobe e Desce",
+  "instructions": [
+    "Comece em uma prancha de antebraços com o corpo em linha reta.",
+    "Contraia os glúteos e trave o abdômen, evitando que os quadris cedam.",
+    "Empurre para uma prancha alta um braço de cada vez.",
+    "Volte para a prancha de antebraços um braço de cada vez, depois alterne o braço que lidera."
+  ],
+  "aliases": [
+    "cima baixo prancha"
+  ],
+  "sourceHash": {
+    "name": "512b584ad29556e07dbb7bd41788e2c79b17cd256f0ab3caec8a92ad8592788d",
+    "instructions": "67037fbbe8fb3d000f31232545cf7e78dc8117c132bb3e44b4604465ecaef419"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Traction assistée avec élastique",
+  "instructions": [
+    "Fixer l'élastique à une barre de traction ou à un point d'ancrage solide.",
+    "Monter sur l'élastique et saisir la barre paumes vers l'extérieur, mains légèrement plus écartées qu'à largeur d'épaules.",
+    "Se suspendre en dead hang bras complètement tendus, en gardant la sangle abdominale engagée et les épaules engagées, basses et en arrière.",
+    "Tirer le corps vers la barre en contractant fort les omoplates et en poussant les coudes vers le bas et en arrière vers les hanches.",
+    "Continuer à tirer jusqu'à ce que le menton soit au-dessus de la barre, puis redescendre à la position de départ en contrôlant complètement la descente."
+  ],
+  "aliases": [
+    "élastique assisté traction haut"
+  ],
+  "sourceHash": {
+    "name": "79f43ad30f5052b1fd25a627d88949e1a669d9e70152f6136ed84e08ee1c688c",
+    "instructions": "e1e1fc2248e5fa13a7f05ec2a00b8fb8db8ba9e91386ff762a82421ecb9e3dbb"
+  }
+}

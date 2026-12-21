@@ -1,0 +1,17 @@
+{
+  "name": "Supinación tumbado con mancuernas",
+  "instructions": [
+    "Túmbate en un banco plano con los pies planos en el suelo",
+    "Sujeta una mancuerna en cada mano con las palmas hacia arriba y los brazos totalmente extendidos",
+    "Manteniendo la parte superior de los brazos inmóvil, haz curl con las mancuernas hacia los hombros contrayendo los antebrazos",
+    "Haz una pausa un momento arriba y luego baja lentamente las mancuernas de nuevo a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna tumbado supinación"
+  ],
+  "sourceHash": {
+    "name": "176aec4938cf832e32294d0fe6ca38a415ac89b29431cec260b441064a7a9f95",
+    "instructions": "bcc1532a926342c0190c823afdda882a8f6cac2cc6a0950b5dc1f5c0c50407c8"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Traction (Prise Neutre)",
+  "instructions": [
+    "Suspendez-vous à une barre de traction avec une prise neutre, les paumes face à face, les bras complètement tendus en dead hang.",
+    "Engagez votre sangle abdominale et contractez fort vos omoplates ensemble.",
+    "Tirez votre corps vers la barre en pliant les coudes et en les poussant vers le bas et en arrière vers vos hanches.",
+    "Continuez à tirer jusqu'à ce que votre menton soit au-dessus de la barre.",
+    "Faites brièvement une pause en haut, puis abaissez lentement pour revenir à la position de départ avec contrôle."
+  ],
+  "aliases": [
+    "traction haut neutre prise"
+  ],
+  "sourceHash": {
+    "name": "0a2844377fa80aaef846fdf17663a765775d671080b034f4e395379491dbd5b5",
+    "instructions": "bc45a5ccb353aeda18aa4a093bc9f6b30014c67e8dff250e83aff2d03ae04490"
+  }
+}

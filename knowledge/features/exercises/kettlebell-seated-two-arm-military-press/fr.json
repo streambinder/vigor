@@ -1,0 +1,16 @@
+{
+  "name": "Développé militaire assis kettlebell à deux bras",
+  "instructions": [
+    "Asseyez-vous sur un banc, dos droit et pieds à plat au sol, en gainant la sangle abdominale et en contractant fort les fessiers.",
+    "Tenez un kettlebell dans chaque main à hauteur d'épaules, paumes tournées vers l'avant.",
+    "Poussez les kettlebells directement vers le haut au-dessus de la tête en tendant complètement les bras.",
+    "Faites une pause un instant en haut, puis descendez lentement les kettlebells jusqu'à hauteur d'épaules."
+  ],
+  "aliases": [
+    "kettlebell assis deux bras militaire développé"
+  ],
+  "sourceHash": {
+    "name": "4aacfd6ecccf2676512cab6f6213e8e714a7ae0570d266d8a1adf6d33d0e4055",
+    "instructions": "b0aa4563b8a87d89852e37dead5113a396308cfee1c97514da4a740b98064be3"
+  }
+}

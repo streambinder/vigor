@@ -1,0 +1,17 @@
+{
+  "name": "Remada curvada na máquina Smith com pegada reversa",
+  "instructions": [
+    "Ajuste a barra da máquina Smith na altura dos quadris e fique em pé de frente para ela, com os pés afastados na largura dos ombros.",
+    "Dobre levemente os joelhos e dobre pelo quadril para frente, mantendo as costas retas.",
+    "Segure a barra com pegada por baixo, mãos afastadas na largura dos ombros.",
+    "Puxe a barra em direção ao peitoral inferior, contraindo as escápulas.",
+    "Faça uma pausa breve no topo, depois abaixe lentamente a barra até a posição inicial."
+  ],
+  "aliases": [
+    "smith inverso pegada flexionado remada"
+  ],
+  "sourceHash": {
+    "name": "50bb354bb29892ca6137d7e7b02d6c0cae021ca2d5efd8e9fcd9177bb7c5c6f2",
+    "instructions": "1a77bbe2786d89f84bd168e7d4abca3739329273c960be70240ec096b5de06bb"
+  }
+}

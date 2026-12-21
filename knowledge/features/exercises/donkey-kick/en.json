@@ -1,0 +1,33 @@
+{
+  "id": "donkey-kick",
+  "name": "Donkey Kick",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs",
+    "core",
+    "back"
+  ],
+  "instructions": [
+    "Start on all fours with hands under shoulders and knees under hips",
+    "Keeping the knee bent at 90 degrees, lift one leg behind you",
+    "Push your foot toward the ceiling while squeezing your glute",
+    "Keep your core tight and avoid arching your lower back",
+    "Lower with control and repeat for desired reps before switching sides"
+  ],
+  "difficulty": 20,
+  "is_mobility": false,
+  "mode": "reps"
+}

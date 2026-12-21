@@ -1,0 +1,17 @@
+{
+  "name": "Fente avec saut",
+  "instructions": [
+    "Commencez debout avec les pieds écartés à largeur d'épaules et le torse buste droit.",
+    "Faites un pas en avant avec le pied droit et descendez en fente, en gardant le genou avant au-dessus de la cheville, en descendant le genou arrière droit vers le bas, et en gardant le torse buste droit.",
+    "Poussez avec le pied droit et sautez en l'air, en inversant la position des pieds en l'air.",
+    "Atterrissez doucement avec le pied gauche devant et descendez immédiatement en fente, en gardant le genou avant au-dessus de la cheville et le genou arrière descendant droit vers le bas.",
+    "Continuez en alternance entre fentes et sauts."
+  ],
+  "aliases": [
+    "fente saut"
+  ],
+  "sourceHash": {
+    "name": "53b6e5249ef59533fcd4a4e4181fd17f5ab41fd197de6211255fbc2300c67cd8",
+    "instructions": "7aa3796adc5b18b96d04bf715f88b8e92862db587d34416f2055d701c5c9797d"
+  }
+}

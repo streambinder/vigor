@@ -1,0 +1,37 @@
+{
+  "id": "kettlebell-alternating-hang-clean",
+  "name": "Kettlebell Alternating Hang Clean",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "olympic_weightlifting"
+  ],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand feet shoulder-width apart, holding a kettlebell in each hand with an overhand grip.",
+    "Bend your knees slightly and hinge at the hips, back straight and chest up, letting the kettlebells hang in front with arms fully extended.",
+    "In one fluid motion, explode with your hips, shrug your shoulders, and pull the kettlebells toward your shoulders.",
+    "At shoulder height, rotate your wrists and catch them in the rack position, palms facing inward and kettlebells resting on the outside of your forearms.",
+    "Lower them to the starting position and repeat with the opposite arm, alternating arms."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "duration"
+}

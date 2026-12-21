@@ -1,0 +1,19 @@
+{
+  "name": "Sentadilla con salto y zancada inversa con barra",
+  "instructions": [
+    "Colócate de pie con los pies a la anchura de los hombros, sujetando una barra sobre la parte superior de la espalda, pecho erguido y core activado.",
+    "Baja a una sentadilla flexionando las rodillas y empujando las caderas hacia atrás, empujando las rodillas hacia fuera sobre los dedos de los pies.",
+    "Sube explosivamente, empujando con todo el pie y saltando tan alto como puedas.",
+    "Aterriza suavemente sobre los pies e inmediatamente da un paso atrás con una pierna a una zancada inversa.",
+    "Baja hasta que el muslo delantero esté paralelo al suelo, manteniendo la espalda recta.",
+    "Empuja con el talón delantero para volver a la posición inicial.",
+    "Repite la secuencia de salto y zancada con la otra pierna, continuando alternando las piernas."
+  ],
+  "aliases": [
+    "barra sentadilla salto step posterior zancada"
+  ],
+  "sourceHash": {
+    "name": "43f39d10235e41889fb460d8d34f10d5146a7808c99f1a208b6ad702d0f9ab4b",
+    "instructions": "0aad6f8a5b8bcf205d83920401aa1c0b8a9cb14f0069238996df4454d5353305"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Extensão de tríceps acima da cabeça em pé com barra",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros e segure uma barra com pegada por cima.",
+    "Levante a barra acima da cabeça, estendendo totalmente os braços e contraindo os tríceps.",
+    "Mantendo os braços superiores perto da cabeça, abaixe lentamente a barra atrás da cabeça flexionando os cotovelos.",
+    "Faça uma pausa por um momento, depois levante a barra de volta acima da cabeça com controle estendendo os braços e contraindo os tríceps na extensão total."
+  ],
+  "aliases": [
+    "barra em pé acima da cabeça tríceps extensão"
+  ],
+  "sourceHash": {
+    "name": "3edad9e7cafb91595c2f28a6158eaa563e3e64e52cd2cfc86a16eb3007fa3b70",
+    "instructions": "fafc7cb5db2d9652195dc0e493350cf94f4c28e21472b7d906649d076716e5f8"
+  }
+}

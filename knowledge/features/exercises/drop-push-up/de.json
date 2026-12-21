@@ -1,0 +1,16 @@
+{
+  "name": "Drop Liegestütz",
+  "instructions": [
+    "Starte in einer hohen Plank-Position mit deinen Händen etwas weiter als schulterbreit auseinander und halte deinen Körper in einer geraden Linie.",
+    "Senke deine Brust zum Boden ab und halte deine Ellenbogen bei etwa 45 Grad eng am Körper.",
+    "Sobald deine Brust knapp über dem Boden ist, lasse schnell deine Knie zum Boden fallen.",
+    "Drücke dich durch Strecken deiner Arme wieder in die Startposition hoch."
+  ],
+  "aliases": [
+    "Fall Drücken hoch"
+  ],
+  "sourceHash": {
+    "name": "cb2ba4f5be84ad6907c05da0b232df14224c75b16e4bdda2d421289234af28f1",
+    "instructions": "3f4126f5df85d92669cd3d83d776f50230c29e2c79519def5ba0375d115c24c1"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Skier avec barre",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, et tenez une barre devant vos cuisses avec une prise en pronation",
+    "Fléchissez légèrement vos genoux et penchez-vous en avant en charnière aux hanches, en gardant le dos droit et la poitrine sortie",
+    "Soulevez simultanément la barre vers vos épaules tout en sautant légèrement du sol",
+    "Lorsque vous atteignez le haut du mouvement, inversez rapidement le mouvement et redescendez la barre à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "barre skier"
+  ],
+  "sourceHash": {
+    "name": "1b123908c358720e2fd49f17d0759d8c63d2d28902e3dc2d87669223e11a8afc",
+    "instructions": "d93c010af392052eab48b716cbcdc66d2a43e8dc05d0b9614193d15456650ab3"
+  }
+}

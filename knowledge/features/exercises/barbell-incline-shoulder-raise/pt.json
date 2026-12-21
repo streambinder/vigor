@@ -1,0 +1,19 @@
+{
+  "name": "Elevação de Ombros Inclinada com Barra",
+  "instructions": [
+    "Monte um banco inclinado em um ângulo de 45 graus",
+    "Sente-se no banco com as costas contra a almofada e os pés retos no chão",
+    "Segure uma barra com uma pegada por cima, um pouco mais afastada do que a largura dos ombros",
+    "Levante a barra até a altura dos ombros, mantendo os cotovelos levemente dobrados",
+    "Levante lentamente a barra acima da cabeça, estendendo totalmente os braços",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente a barra de volta à altura dos ombros",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "barra inclinado ombro elevação"
+  ],
+  "sourceHash": {
+    "name": "0702e5935de8a97aa614455d3b80407fc7bf9a963d00c87c1544c3614f1860f7",
+    "instructions": "63e628cde72a508c210574b44f9e7f60895a8882f9f4c253ff9fde3177dd09a7"
+  }
+}

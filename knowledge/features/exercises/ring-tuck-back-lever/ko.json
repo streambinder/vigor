@@ -1,0 +1,16 @@
+{
+  "name": "링 턱 백 레버",
+  "instructions": [
+    "거꾸로 매달린 자세에서 시작하세요",
+    "무릎을 당긴 상태로 몸을 뒤로 내리세요",
+    "몸을 링 뒤에서 수평으로 유지하세요",
+    "컨트롤하며 자세를 유지하세요"
+  ],
+  "aliases": [
+    "링 턱 백 머신"
+  ],
+  "sourceHash": {
+    "name": "4f26cff0ffb0541ca1c3325363a67c41e87a4a3baa33593c66350f604935aca4",
+    "instructions": "f79e30f17e9cabc32b2d1313e0cb7abaad5ecd71d6b9bfea1876f6f8139ba996"
+  }
+}

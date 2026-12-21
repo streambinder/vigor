@@ -1,0 +1,17 @@
+{
+  "name": "Squat sauté drop au poids du corps",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, poitrine sortie et sangle abdominale gainée.",
+    "Descendez en squat en fléchissant les genoux et en poussant les hanches vers l'arrière, en poussant les genoux vers l'extérieur au-dessus des orteils.",
+    "Poussez dans tout le pied et sautez vers le haut de façon explosive, en tendant les hanches, les genoux et les chevilles.",
+    "En l'air, ramenez rapidement les pieds joints.",
+    "Atterrissez en douceur sur l'avant des pieds et redescendez immédiatement en squat, genoux vers l'extérieur au-dessus des orteils et poitrine sortie."
+  ],
+  "aliases": [
+    "poids du corps chute saut squat"
+  ],
+  "sourceHash": {
+    "name": "824ece09905f281f29a93f7dfaf775516e93d50fae5b65a0aa8e775f997e23ac",
+    "instructions": "902941db7ffcd0e2a7545adb412f01ac9d0fde4e3cf2832d86a614ed0423a3bf"
+  }
+}

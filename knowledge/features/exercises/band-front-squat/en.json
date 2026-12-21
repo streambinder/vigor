@@ -1,0 +1,33 @@
+{
+  "id": "band-front-squat",
+  "name": "Band Front Squat",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand on the band and hold it at your shoulders in a front rack position, with your chest up and core braced.",
+    "Squat down with your elbows high, pushing your knees out over your toes.",
+    "Maintain an upright torso throughout the movement.",
+    "Drive through your heels to stand."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

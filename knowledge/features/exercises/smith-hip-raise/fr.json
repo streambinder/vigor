@@ -1,0 +1,18 @@
+{
+  "name": "Relevé de hanches à la machine Smith",
+  "instructions": [
+    "Placez-vous sur la machine Smith, le dos contre le coussin et les pieds écartés à largeur d'épaules",
+    "Placez vos mains sur la barre, légèrement plus écartées que la largeur des épaules",
+    "Engagez votre sangle abdominale et vos fessiers, puis poussez dans les talons pour relever vos hanches du sol",
+    "Continuez à monter jusqu'à ce que votre corps forme une ligne droite des genoux aux épaules",
+    "Tenez un instant en haut, puis descendez lentement vos hanches pour revenir à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "smith hanche élévation"
+  ],
+  "sourceHash": {
+    "name": "df49ef6a1190a8f52445ce5878468158921e9eddd3b0637a6adb6c95b6ab027f",
+    "instructions": "62ba637c0974a26ad419a0fe1825ba13a31377027fca4b78021dca9cf5fb0915"
+  }
+}

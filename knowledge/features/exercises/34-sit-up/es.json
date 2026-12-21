@@ -1,0 +1,18 @@
+{
+  "name": "Abdominal completo 3/4",
+  "instructions": [
+    "Túmbate boca arriba con las rodillas flexionadas y los pies planos en el suelo",
+    "Coloca las manos detrás de la cabeza con los codos apuntando hacia fuera",
+    "Activando los abdominales, levanta lentamente la parte superior del cuerpo del suelo, curvándote hacia adelante hasta que tu torso esté en un ángulo de 45 grados",
+    "Haz una pausa un momento en la parte superior, luego baja lentamente la parte superior del cuerpo de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "sentado arriba",
+    "abdominales"
+  ],
+  "sourceHash": {
+    "name": "a9eae60b0bcac3527c9ec07ddb47b3fc687a7a0f0e6f80ec556e36cff8340114",
+    "instructions": "0b35ce3e053ca20d33d9f1af123d951b65ff2facf0e4c15adcc886cc9e7c2704"
+  }
+}

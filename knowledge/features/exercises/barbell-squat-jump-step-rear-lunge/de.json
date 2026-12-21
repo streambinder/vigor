@@ -1,0 +1,19 @@
+{
+  "name": "Kniebeugen-Sprung mit Schritt in den rückwärtigen Ausfallschritt mit Langhantel",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander, halte eine Langhantel über deinem oberen Rücken, Brust raus und Core angespannt.",
+    "Senke dich in eine Kniebeuge ab, indem du deine Knie beugst und deine Hüften nach hinten schiebst, und schiebe deine Knie über deine Zehen nach außen.",
+    "Explosiv nach oben, drücke über deinen ganzen Fuß und springe so hoch wie möglich.",
+    "Lande weich auf deinen Füßen und mache sofort mit einem Bein einen Schritt zurück in einen rückwärtigen Ausfallschritt.",
+    "Senke dich ab, bis dein vorderer Oberschenkel parallel zum Boden ist, und halte deinen Rücken gerade.",
+    "Drücke über deine vordere Ferse, um zur Startposition zurückzukehren.",
+    "Wiederhole die Sprung- und Ausfallschritt-Sequenz mit dem anderen Bein und wechsle weiterhin abwechselnd die Beine."
+  ],
+  "aliases": [
+    "Langhantel Kniebeuge Sprung Step hinten Ausfallschritt"
+  ],
+  "sourceHash": {
+    "name": "43f39d10235e41889fb460d8d34f10d5146a7808c99f1a208b6ad702d0f9ab4b",
+    "instructions": "0aad6f8a5b8bcf205d83920401aa1c0b8a9cb14f0069238996df4454d5353305"
+  }
+}

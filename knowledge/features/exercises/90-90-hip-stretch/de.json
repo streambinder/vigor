@@ -1,0 +1,16 @@
+{
+  "name": "90/90 Hüft-Dehnung",
+  "instructions": [
+    "Sitze mit einem Bein vor dem Körper in 90 Grad, dem anderen seitlich in 90 Grad",
+    "Halte beide Knie in 90-Grad-Winkeln",
+    "Lehne dich nach vorne über das vordere Schienbein",
+    "Halten und Seiten wechseln"
+  ],
+  "aliases": [
+    "Hüfte Dehnung"
+  ],
+  "sourceHash": {
+    "name": "abdbf39d7183abd8872bdbced4bac820117e21349f05f49a6d93c2508f90731f",
+    "instructions": "4861bbc8c8c36cfcb8c1e1d96cfdda7291b8a96ec3457a99884f6347c6854194"
+  }
+}

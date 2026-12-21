@@ -1,0 +1,13 @@
+{
+  "name": "Squat TRX",
+  "instructions": [
+    "Stai in piedi di fronte al punto di ancoraggio tenendo le maniglie TRX.",
+    "Inclinati leggermente indietro per creare tensione nelle cinghie, mantenendo petto in fuori e core contratto.",
+    "Siediti indietro e scendi in posizione squat, spingendo le ginocchia in fuori sopra le punte dei piedi.",
+    "Spingi con tutto il piede, premendo dai talloni, per tornare in piedi."
+  ],
+  "sourceHash": {
+    "name": "b6b77d99922b94c0e96f229fd635171cbdee3c825e49018a507fd21e7bc8e955",
+    "instructions": "761c58732b171a52a40c6d1b7d5207c86b7b1597c08411301c9e116916ada591"
+  }
+}

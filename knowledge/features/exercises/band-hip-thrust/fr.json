@@ -1,0 +1,16 @@
+{
+  "name": "Hip thrust avec élastique",
+  "instructions": [
+    "Assis, dos contre le banc, élastique sur les hanches, menton rentré.",
+    "Ancrez l'élastique sous les pieds ou à un point fixe.",
+    "Poussez dans les talons pour lever les hanches.",
+    "Contractez fort les fessiers en haut."
+  ],
+  "aliases": [
+    "élastique hanche poussée"
+  ],
+  "sourceHash": {
+    "name": "544883be5c4e16b435e376832ab0440f4cd7052b9653179078dda8c0368d3040",
+    "instructions": "e00cf343ccdadb019a036c7ed1a26ad0ca463494651303596f9890267755e967"
+  }
+}

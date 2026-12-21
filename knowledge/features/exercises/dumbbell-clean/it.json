@@ -1,0 +1,18 @@
+{
+  "name": "Girata con manubri",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle, tenendo un manubrio in ciascuna mano con presa prona.",
+    "Fletti le ginocchia e abbassa le anche in posizione di squat, mantenendo la schiena dritta e il petto in fuori.",
+    "Esplodi con le anche e distendi le ginocchia, spingendo dai talloni per saltare da terra.",
+    "Mentre salti, fai una scrollata con le spalle e tira i manubri verso le spalle, mantenendoli vicini al corpo.",
+    "Afferra i manubri all'altezza delle spalle con i gomiti alti rivolti in avanti e i palmi rivolti in alto.",
+    "Abbassa i manubri alla posizione di partenza invertendo il movimento."
+  ],
+  "aliases": [
+    "manubrio girata"
+  ],
+  "sourceHash": {
+    "name": "2c6ed91464622ce723d09894d3da36c63ca9b94c73cca598a4b64bd2d952eced",
+    "instructions": "e21e044ee2f328f0c4fa04ae1c328868d4de694f2ecbc5c6ad4d00aa601710ed"
+  }
+}

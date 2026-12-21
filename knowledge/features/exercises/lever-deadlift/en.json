@@ -1,0 +1,37 @@
+{
+  "id": "lever-deadlift",
+  "name": "Lever Deadlift",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "legs"
+  ],
+  "instructions": [
+    "Adjust the seat height and foot platform to your desired position.",
+    "Sit on the machine with your back against the pad and your feet flat on the foot platform.",
+    "Grasp the handles or the sides of the seat for stability.",
+    "Engage your glutes and hamstrings and push through your heels to lift the weight, keeping your back straight and avoiding rounding your shoulders.",
+    "Extend your hips fully at the top of the movement, squeezing your glutes.",
+    "Lower the weight back down in a controlled manner, keeping tension on your glutes and hamstrings."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

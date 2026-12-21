@@ -1,0 +1,16 @@
+{
+  "name": "Elevación lateral posterior con mancuernas (Apoyo de cabeza)",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y sostén una mancuerna en cada mano.",
+    "Flexiona ligeramente las rodillas y haz bisagra de cadera hacia adelante, manteniendo la espalda recta.",
+    "Eleva los brazos hacia los lados liderando con los codos, no con las manos, manteniendo una ligera flexión en los codos, hasta que estén paralelos al suelo a la altura de los hombros.",
+    "Pausa un momento en la parte superior, luego controla el descenso mientras bajas lentamente los brazos de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna posterior lateral elevación apoyo cabeza"
+  ],
+  "sourceHash": {
+    "name": "c84c4b953f09414ac50b6f329663a7349501721786615ee935b7a014f8766236",
+    "instructions": "2a755161fba813462e9a35dd878ee733bc67c4ce3c53e5d3898ec61c3b3feb6a"
+  }
+}

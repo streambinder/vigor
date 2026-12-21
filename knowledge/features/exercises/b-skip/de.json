@@ -1,0 +1,13 @@
+{
+  "name": "B-Skip",
+  "instructions": [
+    "Skippe mit hohem Knieantrieb",
+    "Strecke am höchsten Punkt des Knieantriebs das Bein nach vorne",
+    "Schlage das Bein in einer scharrenden Bewegung nach unten und hinten",
+    "Wechsle die Beine in einer Skipping-Bewegung ab"
+  ],
+  "sourceHash": {
+    "name": "111ccfee0118f6ac41b0e4b73d5749be4a0ba15e9f86afce55b05533668ce43c",
+    "instructions": "1122588a13973b80c88256f9f84d725a42a0d0d95a968e92f199c8065b5aebce"
+  }
+}

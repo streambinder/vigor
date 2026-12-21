@@ -1,0 +1,17 @@
+{
+  "name": "Extension du dos à levier",
+  "instructions": [
+    "Règle la machine à ta taille et à ton amplitude de mouvement.",
+    "Assieds-toi avec le dos contre le coussin et les pieds bloqués, et place tes mains sur les poignées ou les barres de prise.",
+    "Engage ta sangle abdominale, garde ton cou neutre, et fais une charnière aux hanches pour te pencher lentement en avant, en laissant ton dos s'arrondir légèrement.",
+    "Fais une pause un instant en position basse, en sentant un étirement dans tes lombaires.",
+    "En utilisant les muscles de ton dos, relève lentement ton torse jusqu'à revenir à la position de départ sans hyperextension, en contractant fort tes fessiers en haut."
+  ],
+  "aliases": [
+    "machine dos extension"
+  ],
+  "sourceHash": {
+    "name": "a7d8f3cdaece52849069b69fbf10475aae0d568512b824db8ed8d92d939d51e7",
+    "instructions": "dca915f29fd41fd13220f4160d1f5f839a92d481c9e80451606862194effdba6"
+  }
+}

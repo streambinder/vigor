@@ -1,0 +1,16 @@
+{
+  "name": "Flexão de Braço Ajoelhado",
+  "instructions": [
+    "Ajoelhe-se no chão com as mãos afastadas na largura dos ombros e os dedos apontando para a frente.",
+    "Estenda as pernas atrás de você, apoiando-se na parte da frente dos pés, para que o corpo forme uma linha reta da cabeça aos calcanhares.",
+    "Contraia o core e mantenha o corpo em linha reta ao descer dobrando os cotovelos, mantendo-os junto ao corpo a cerca de 45 graus.",
+    "Desça até o peitoral ficar logo acima do chão e depois empurre de volta à posição inicial esticando os braços."
+  ],
+  "aliases": [
+    "ajoelhado empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "1ae87eef5faac15b134e30dbbe129dd6afc0cfce715c373b90cb529a55d71bab",
+    "instructions": "f8f030df1011e25ec353726f6f1b511e6c3cfa566ccee1857c139bd5186cbd08"
+  }
+}

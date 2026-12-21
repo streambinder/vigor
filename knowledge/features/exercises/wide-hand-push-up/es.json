@@ -1,0 +1,16 @@
+{
+  "name": "Flexión con manos anchas",
+  "instructions": [
+    "Empieza en posición de plancha alta con las manos más anchas que la anchura de los hombros.",
+    "Mantén el cuerpo en línea recta de la cabeza a los dedos de los pies.",
+    "Baja el pecho hacia el suelo flexionando los codos, manteniéndolos cerca de los lados del cuerpo, hasta que el pecho toque el suelo.",
+    "Empuja con las palmas para extender los brazos y vuelve a la posición inicial."
+  ],
+  "aliases": [
+    "ancho mano empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "988ef5233d89346700454c46cfe3ba11b048f681aa87dcce6809cba46b684ee4",
+    "instructions": "0de9b25d1356f1ede0f191f006e8328721164c5daa0c4f824f3c7ccdf3b6a6fd"
+  }
+}

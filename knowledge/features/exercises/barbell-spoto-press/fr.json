@@ -1,0 +1,16 @@
+{
+  "name": "Développé Spoto avec barre",
+  "instructions": [
+    "Descendez la barre à 1-2 pouces au-dessus des pectoraux",
+    "Faites une pause sans toucher les pectoraux",
+    "Poussez pour revenir au verrouillage",
+    "Augmente le temps sous tension"
+  ],
+  "aliases": [
+    "barre spoto développé"
+  ],
+  "sourceHash": {
+    "name": "0cf28641c2ffa8e801c9d06bac7a0432669aa7a621f36cf764a8bad43eab5fae",
+    "instructions": "1d4a49b83131a54b7f73e7c4c5288915394da16a195fc8994e03c590adf58168"
+  }
+}

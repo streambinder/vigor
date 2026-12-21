@@ -1,0 +1,17 @@
+{
+  "name": "Curl inverso a un braccio in piedi con manubrio",
+  "instructions": [
+    "Stai eretto con i piedi alla larghezza spalle e tieni un manubrio in una mano con presa prona.",
+    "Mantieni il braccio completamente disteso e vicino al corpo, palmo rivolto in basso e gomito stretto lungo il fianco.",
+    "Fai lentamente il curl con il manubrio verso la spalla senza oscillare il peso, mantenendo il braccio fermo.",
+    "Fai una pausa per un momento in alto e contrai, poi abbassa lentamente il manubrio alla posizione di partenza.",
+    "Passa all'altro braccio e ripeti."
+  ],
+  "aliases": [
+    "manubrio in piedi un braccio inverso curl"
+  ],
+  "sourceHash": {
+    "name": "0f7f3a383f8024d08603926293722b5c02b8a212f02bf03e841840aac67e0784",
+    "instructions": "4d87f6a896d96ba7154c01e8155c054eecae698849217effd5668e17be56f60a"
+  }
+}

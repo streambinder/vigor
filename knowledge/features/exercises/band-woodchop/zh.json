@@ -1,0 +1,16 @@
+{
+  "name": "弹力带伐木劈砍",
+  "instructions": [
+    "将弹力带低位固定在一侧",
+    "双手在髋部高度握住",
+    "旋转并将弹力带斜向拉过身体",
+    "受控地回到起始位置并重复"
+  ],
+  "aliases": [
+    "弹力带 woodchop"
+  ],
+  "sourceHash": {
+    "name": "d88880bf16a11be28882c5da9df61e429d2906b045ab94e1b07a3f4c52426bba",
+    "instructions": "02c1ba4cf25ed76ee9c2492cf0eb3e01964589b0f81f2821fa8649e7b62cefbd"
+  }
+}

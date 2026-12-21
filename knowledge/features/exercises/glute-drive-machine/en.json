@@ -1,0 +1,30 @@
+{
+  "id": "glute-drive-machine",
+  "name": "Glute Drive Machine",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "glutes"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit with back against pad, feet on platform",
+    "Drive through heels to lift weight",
+    "Squeeze glutes at top",
+    "Lower with control"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

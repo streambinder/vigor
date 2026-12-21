@@ -1,0 +1,17 @@
+{
+  "name": "Elevação com uma mão deitado de lado com haltere",
+  "instructions": [
+    "Deite-se de lado com as pernas estendidas e a cabeça apoiada no braço",
+    "Segure um haltere na mão de cima com a palma virada para baixo",
+    "Mantendo o braço reto, levante o haltere até a altura do ombro",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente o haltere de volta à posição inicial",
+    "Repita pelo número desejado de repetições, depois troque de lado"
+  ],
+  "aliases": [
+    "halter lateral deitado um mão elevação"
+  ],
+  "sourceHash": {
+    "name": "19a4e9d39e3d619b9bba791ce7743597bd59be664b51fcf754d1f9e1f4a1b164",
+    "instructions": "46413b98c30694492f182f276020e88977c747a3ab593e7a6f54434c5a699654"
+  }
+}

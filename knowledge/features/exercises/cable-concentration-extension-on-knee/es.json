@@ -1,0 +1,17 @@
+{
+  "name": "Extensión concentrada en polea (sobre la rodilla)",
+  "instructions": [
+    "Siéntate en un banco o silla con las rodillas flexionadas y los pies planos en el suelo",
+    "Sostén el agarre de la polea con la mano derecha y coloca el codo en el interior de la rodilla derecha",
+    "Extiende el brazo totalmente, manteniendo el codo inmóvil y cerca de la rodilla",
+    "Haz una pausa un momento arriba, luego baja lentamente el brazo de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones, luego cambia de lado"
+  ],
+  "aliases": [
+    "polea concentración extensión rodilla"
+  ],
+  "sourceHash": {
+    "name": "464324d7a302c019f750cbbf0ae8b2af74a8d39a46cb75f084720729d818216a",
+    "instructions": "644aeff20ffbfa951e33082df871599c1710c606e5326da5a0e5c90dfe6c403f"
+  }
+}

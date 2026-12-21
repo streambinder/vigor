@@ -1,0 +1,18 @@
+{
+  "name": "Supino reto com pegada afastada na máquina Smith",
+  "instructions": [
+    "Ajuste o banco em uma posição confortável na máquina Smith.",
+    "Deite-se no banco com os pés retos no chão e retraia as escápulas.",
+    "Segure a barra com pegada afastada, um pouco mais afastada que a largura dos ombros.",
+    "Retire a barra do suporte e abaixe-a lentamente em direção ao peitoral, mantendo os cotovelos para os lados.",
+    "Faça uma pausa por um momento quando a barra tocar o peitoral.",
+    "Empurre pelo peitoral para empurrar a barra de volta para cima até a posição inicial, estendendo totalmente os braços."
+  ],
+  "aliases": [
+    "smith aberto pegada banco press"
+  ],
+  "sourceHash": {
+    "name": "7c0ad99c1076c83e171d7f5bff9df1fb03a8b9382c93839c446b05bcb6f27c08",
+    "instructions": "8f967395ffc17b4967db8f3fd66e1475569eeac3910fb99ae2824b60ccc0e6f7"
+  }
+}

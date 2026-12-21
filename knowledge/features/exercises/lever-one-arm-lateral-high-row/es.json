@@ -1,0 +1,17 @@
+{
+  "name": "Remo alto lateral a un brazo en máquina de palanca",
+  "instructions": [
+    "Ajusta la altura del asiento y colócate mirando hacia la máquina.",
+    "Agarra el agarre con una mano y mantén la espalda recta y el pecho erguido.",
+    "Tira del agarre hacia tu cuerpo, manteniendo el codo pegado al costado.",
+    "Aprieta los músculos de la espalda y los omóplatos entre sí en la parte superior del movimiento.",
+    "Suelta lentamente el agarre de vuelta a la posición inicial, controlando el regreso."
+  ],
+  "aliases": [
+    "máquina un brazo lateral alto remo"
+  ],
+  "sourceHash": {
+    "name": "24e5524301a8d2e1a21cbdd83926e88c58d0561b321666595c0562e4725d200c",
+    "instructions": "8e64324a77ed9e928825fbd830cb6408d6c7becee6fa83cb0555634bbb600ab5"
+  }
+}

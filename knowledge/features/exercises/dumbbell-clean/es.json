@@ -1,0 +1,18 @@
+{
+  "name": "Cargada con mancuernas",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, sosteniendo una mancuerna en cada mano con agarre prono.",
+    "Flexiona las rodillas y baja las caderas a una posición de sentadilla, manteniendo la espalda recta y el pecho erguido.",
+    "Sube explosivamente con las caderas y extiende las rodillas, empujando con los talones para saltar del suelo.",
+    "Al saltar, encoge los hombros y tira de las mancuernas hacia los hombros, manteniéndolas cerca del cuerpo.",
+    "Recibe las mancuernas a la altura de los hombros con los codos altos apuntando hacia adelante y las palmas hacia arriba.",
+    "Baja las mancuernas de nuevo a la posición inicial invirtiendo el movimiento."
+  ],
+  "aliases": [
+    "mancuerna cargada"
+  ],
+  "sourceHash": {
+    "name": "2c6ed91464622ce723d09894d3da36c63ca9b94c73cca598a4b64bd2d952eced",
+    "instructions": "e21e044ee2f328f0c4fa04ae1c328868d4de694f2ecbc5c6ad4d00aa601710ed"
+  }
+}

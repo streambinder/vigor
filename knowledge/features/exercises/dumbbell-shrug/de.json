@@ -1,0 +1,16 @@
+{
+  "name": "Schulterheben mit Kurzhanteln",
+  "instructions": [
+    "Stehe mit den Füßen schulterbreit auseinander und halte eine Kurzhantel in jeder Hand mit den Handflächen zu deinem Körper.",
+    "Halte deine Arme gerade und lasse die Kurzhanteln seitlich am Körper hängen.",
+    "Hebe deine Schultern gerade so hoch wie möglich, als würdest du versuchen, deine Ohren zu berühren, ohne sie zu rollen.",
+    "Halte die Anspannung oben für eine Sekunde und senke deine Schultern dann langsam wieder ab, wobei du das Absenken kontrollierst."
+  ],
+  "aliases": [
+    "Kurzhantel Schulterheben"
+  ],
+  "sourceHash": {
+    "name": "4cf446ddfebb4c73099774a434a893a707d9092ba6989a15ed6b1ab3f5f2ecdf",
+    "instructions": "f3e06b2c22d69b986f0ffb2dbec774ee96b7d3630bd7609a3486ac02a4bc7318"
+  }
+}

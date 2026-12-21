@@ -1,0 +1,16 @@
+{
+  "name": "A-Skip垫步跳",
+  "instructions": [
+    "向前垫步跳，将一侧膝盖高高抬起",
+    "强调蹬地时的三重伸展",
+    "用与膝盖相对的手臂摆动",
+    "以垫步跳动作交替双腿"
+  ],
+  "aliases": [
+    "跳绳"
+  ],
+  "sourceHash": {
+    "name": "e82d6e29c24db2763ed03c885fe07bb494c6389317ed798bfab5616f2b567196",
+    "instructions": "5bcf0aecab7c1fefa579fd3868b8909c3b6dc529bf4fc9d2c9c64d17ce981832"
+  }
+}

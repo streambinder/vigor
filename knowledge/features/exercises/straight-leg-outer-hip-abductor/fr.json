@@ -1,0 +1,17 @@
+{
+  "name": "Abduction de hanche jambe tendue sur le côté",
+  "instructions": [
+    "Allongez-vous sur le côté avec les jambes tendues et empilées l'une sur l'autre",
+    "Placez le bras du dessous sous votre tête pour vous soutenir",
+    "Engagez la sangle abdominale et levez la jambe du dessus aussi haut que possible sans tourner les hanches ni pencher en arrière",
+    "Faites une pause un instant en haut, puis descendez lentement la jambe jusqu'à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité, puis changez de côté"
+  ],
+  "aliases": [
+    "tendu jambe externe hanche abducteur"
+  ],
+  "sourceHash": {
+    "name": "000f9e2ed93954219f2530fd8cd384715d589979e9375b7ae5b229e68b57f863",
+    "instructions": "83d5f207656dcfa3b9b15434cd333ded4df9160defd42751d26c95e8c7b7b4b2"
+  }
+}

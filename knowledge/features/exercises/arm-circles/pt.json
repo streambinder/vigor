@@ -1,0 +1,16 @@
+{
+  "name": "Círculos com os braços",
+  "instructions": [
+    "Estenda os braços para os lados na altura dos ombros",
+    "Faça círculos pequenos aumentando gradualmente o tamanho",
+    "Inverta a direção",
+    "Traga os braços para a frente e repita"
+  ],
+  "aliases": [
+    "braço círculos"
+  ],
+  "sourceHash": {
+    "name": "8d22b4d4fe0fe327bb163335a8dc3f096bc0f82b07b49afad8134ba16bf757b4",
+    "instructions": "1e8076ee0d51ea738a75f1181d3441801571cde4b0eb5386853929d69bb0b38d"
+  }
+}

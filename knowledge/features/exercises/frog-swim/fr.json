@@ -1,0 +1,16 @@
+{
+  "name": "Nage grenouille",
+  "instructions": [
+    "Allongez-vous sur le ventre avec les bras tendus vers l'avant",
+    "Soulevez les pectoraux et les jambes du sol",
+    "Balayez les bras en arrière dans un mouvement de brasse tout en fléchissant les genoux vers l'extérieur",
+    "Tendez à nouveau les bras vers l'avant et répétez"
+  ],
+  "aliases": [
+    "frog natation"
+  ],
+  "sourceHash": {
+    "name": "e3e1318ae5167b833b5fb063cfef0c412c90702c2e00124f451d30d8b66b2d2a",
+    "instructions": "ee405960709a286217866f3bf92d270818a3ff6fd251c8badcf5050def2a66d5"
+  }
+}

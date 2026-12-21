@@ -1,0 +1,16 @@
+{
+  "name": "TRX 토르소 로테이션",
+  "instructions": [
+    "팔을 뻗은 채 핸들을 잡고 앵커를 마주 보세요",
+    "살짝 뒤로 기울여 몸통을 한쪽으로 회전시키세요",
+    "팔을 뻗은 채 고관절을 정사각형으로 유지하세요",
+    "다른 쪽으로 회전시키세요"
+  ],
+  "aliases": [
+    "trx 토르소 로테이션"
+  ],
+  "sourceHash": {
+    "name": "83606edf9ffb4c93b4fc1408d4d611ffc80e11b9ad3a5d0ad66c2c4ba79ecdd6",
+    "instructions": "8b47b9432657b7475cc58cbf8f04fcc5f491a005e9e81abff4debc92f25115e4"
+  }
+}

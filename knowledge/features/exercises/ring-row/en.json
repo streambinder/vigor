@@ -1,0 +1,30 @@
+{
+  "id": "ring-row",
+  "name": "Ring Row",
+  "equipment": [
+    "rings"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Set the rings at waist height.",
+    "Grip the rings and lean back with a straight body and tall chest.",
+    "Pull your chest to the rings, squeezing your shoulder blades.",
+    "Lower with control."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

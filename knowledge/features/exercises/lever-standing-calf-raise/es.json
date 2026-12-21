@@ -1,0 +1,16 @@
+{
+  "name": "Elevación de gemelos de pie en máquina de palanca",
+  "instructions": [
+    "Ajusta la máquina a tu altura y ponte de pie con los pies a la anchura de los hombros.",
+    "Coloca los hombros bajo las almohadillas y agárrate a los agarres para mayor estabilidad.",
+    "Eleva los talones lo más alto posible extendiendo los tobillos, luego haz una pausa y aprieta arriba.",
+    "Controla el descenso mientras bajas lentamente los talones de vuelta hasta un estiramiento completo abajo."
+  ],
+  "aliases": [
+    "máquina de pie pantorrilla elevación"
+  ],
+  "sourceHash": {
+    "name": "844c967c3af032b3861c96e5b202dcd6ca539802e2074fb6183b005d24008613",
+    "instructions": "54f06ff39a19d392b2d8177ad1facd6f24ea10d9b40e8790dc0f7c9316f38b00"
+  }
+}

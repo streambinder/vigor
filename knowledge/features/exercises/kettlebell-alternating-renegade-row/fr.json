@@ -1,0 +1,16 @@
+{
+  "name": "Renegade row alterné avec kettlebell",
+  "instructions": [
+    "Commencez en planche haute, mains agrippant les kettlebells et pieds écartés à largeur de hanches.",
+    "Engagez votre sangle abdominale et gardez votre corps en ligne droite de la tête aux talons.",
+    "Tirez un kettlebell vers vos pectoraux, en gardant votre coude près du corps et en contractant fort vos omoplates l'une vers l'autre.",
+    "Abaissez le kettlebell de façon contrôlée, puis répétez avec l'autre bras, en alternance de chaque côté."
+  ],
+  "aliases": [
+    "kettlebell alterné renegade tirage"
+  ],
+  "sourceHash": {
+    "name": "41a445167af29e56082d66396fde8ee4db7da3443a38c106783d309d85677305",
+    "instructions": "cd580d239ce96b1fdb25fff0e50127e65e48669ac1c94ca9ea1b714a50602ec6"
+  }
+}

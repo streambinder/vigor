@@ -1,0 +1,18 @@
+{
+  "name": "Kurzhantel Curl stehend mit einem Arm",
+  "instructions": [
+    "Stehe aufrecht mit einer Kurzhantel in einer Hand, die Handfläche nach vorne und den Arm vollständig gestreckt.",
+    "Halte deinen Oberarm ruhig und deinen Ellenbogen eng an deiner Seite, atme aus und curl das Gewicht nach oben, während du deinen Bizeps kontrahierst, ohne das Gewicht zu schwingen.",
+    "Hebe die Kurzhantel weiter an, bis dein Bizeps vollständig kontrahiert ist und sich die Kurzhantel auf Schulterhöhe befindet.",
+    "Halte die kontrahierte Position für eine kurze Pause, während du deinen Bizeps anspannst.",
+    "Atme ein und senke die Kurzhantel langsam zurück in die Startposition ab.",
+    "Wiederhole die Bewegung und wechsle dann die Arme."
+  ],
+  "aliases": [
+    "Kurzhantel ein Arm stehend Curl"
+  ],
+  "sourceHash": {
+    "name": "95b9d87931df7e0d486644a5536f9324c4fb2d89d71a7274d82b22deb9d5cb1f",
+    "instructions": "d28d664d7e112944b1126dda33f71124bc9881987759a84fc3f449aabe79405a"
+  }
+}

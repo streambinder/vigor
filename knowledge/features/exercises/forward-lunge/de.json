@@ -1,0 +1,17 @@
+{
+  "name": "Ausfallschritt nach vorne",
+  "instructions": [
+    "Stehe mit den Füßen hüftbreit auseinander, Hände an deinen Hüften und Oberkörper aufrecht.",
+    "Mache einen großen Schritt mit deinem rechten Fuß nach vorne, senke deinen Körper in eine Ausfallschritt-Position und senke dein hinteres Knie gerade nach unten.",
+    "Beuge dein rechtes Knie auf etwa 90 Grad und halte dein Knie in einer Linie mit deinem Sprunggelenk.",
+    "Drücke dich mit deinem rechten Fuß ab und kehre zur Startposition zurück.",
+    "Wiederhole mit deinem linken Bein und wechsle die Seiten ab."
+  ],
+  "aliases": [
+    "vorwärts Ausfallschritt"
+  ],
+  "sourceHash": {
+    "name": "57ae836a8e242b7ad3f0b7b716c1182ca9f57141e29b41a92960381ae179a06a",
+    "instructions": "669415ddeefbd8d70cf61106ccb0c464ea05c423f89c73403b290a1d7fa2e37c"
+  }
+}

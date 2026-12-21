@@ -1,0 +1,20 @@
+{
+  "name": "Smith Drücken hinter dem Nacken",
+  "instructions": [
+    "Stelle die Sitzhöhe der Smith-Maschine so ein, dass die Stange auf Schulterhöhe ist",
+    "Stehe mit schulterbreit auseinander stehenden Füßen und leicht gebeugten Knien",
+    "Greife die Stange mit einem Obergriff, etwas weiter als schulterbreit auseinander",
+    "Hebe die Stange aus dem Rack und mache einen Schritt zurück, behalte einen stabilen Stand",
+    "Senke die Stange zum Rücken deines Nackens ab und halte deine Ellenbogen nach vorne zeigend",
+    "Drücke die Stange über Kopf hoch, bis deine Arme vollständig gestreckt sind",
+    "Mache oben kurz Pause, dann senke die Stange langsam zurück in die Startposition ab",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "smith hinter Nacken Drücken"
+  ],
+  "sourceHash": {
+    "name": "54e10d0d7f6d7aad4446d61c729419008f3ca08e42b7b6268044d19cdb767d28",
+    "instructions": "a4a4c7fb9eb4f43424a9e30f6df529eeae55ace0f4725ba6b072b82187c33cff"
+  }
+}

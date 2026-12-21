@@ -1,0 +1,18 @@
+{
+  "name": "Curl marteau incliné avec haltères",
+  "instructions": [
+    "Asseyez-vous sur un banc incliné avec un haltère dans chaque main, paumes face à votre torse et bras complètement tendus.",
+    "Gardez votre dos contre le banc et vos pieds à plat au sol.",
+    "En gardant vos bras immobiles et vos coudes collés le long du corps, expirez et faites un curl avec les poids sans les balancer en contractant vos biceps.",
+    "Continuez à lever les poids jusqu'à ce que vos biceps soient complètement contractés et que les haltères soient à hauteur des épaules.",
+    "Tenez la position contractée pendant une brève pause en contractant fort vos biceps.",
+    "Inspirez et redescendez lentement les haltères à la position de départ."
+  ],
+  "aliases": [
+    "haltère incliné marteau curl"
+  ],
+  "sourceHash": {
+    "name": "6fdc6a75784813108f69c1cc26b7b10bac20a09909263170d30e33a2cfa02a45",
+    "instructions": "8357cf53ee015edfa8f021fd894531114c38d44341a00a359d2331d34bfe236f"
+  }
+}

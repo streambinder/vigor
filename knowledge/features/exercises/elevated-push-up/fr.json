@@ -1,0 +1,16 @@
+{
+  "name": "Pompe surélevée",
+  "instructions": [
+    "Placer les mains sur une surface surélevée, comme un banc ou une box.",
+    "Prendre une position de pompe avec le corps droit.",
+    "Descendre les pectoraux de façon contrôlée jusqu'à toucher la surface, en gardant les coudes à environ 45 degrés.",
+    "Pousser pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "surélevé poussée haut"
+  ],
+  "sourceHash": {
+    "name": "3cc3107f0aaee4084496fb7b477aee84ecdbb209496fa4c4484f98a652c10495",
+    "instructions": "81ed9af7060799e0e9d2ce4280017848bf5315c71769ef4f3a97fcf9799da643"
+  }
+}

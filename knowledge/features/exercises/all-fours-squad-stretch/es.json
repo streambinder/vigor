@@ -1,0 +1,17 @@
+{
+  "name": "Estiramiento Squad a cuatro patas",
+  "instructions": [
+    "Comienza a cuatro patas con las manos directamente debajo de los hombros y las rodillas directamente debajo de las caderas",
+    "Extiende una pierna recta hacia atrás, manteniendo la rodilla flexionada y el pie flexionado",
+    "Baja lentamente las caderas hacia el suelo, sintiendo un estiramiento en los cuádriceps",
+    "Mantén esta posición durante 20-30 segundos",
+    "Cambia de pierna y repite el estiramiento en el otro lado"
+  ],
+  "aliases": [
+    "escuadra estiramiento"
+  ],
+  "sourceHash": {
+    "name": "d76ee8d693259a450a4fcf392e6e22d1c1a34a9d8a101550190ed043420fa2d9",
+    "instructions": "396f003678728b0e94c901902ff7323f6bd1365268ebae72f8ea32ed046e78cb"
+  }
+}

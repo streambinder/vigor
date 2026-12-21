@@ -1,0 +1,43 @@
+{
+  "id": "barbell-clean-and-press",
+  "name": "Barbell Clean And Press",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "olympic_weightlifting"
+  ],
+  "muscles": [
+    "shoulders",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Pull",
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "glutes",
+    "legs",
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "core",
+    "back",
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and the barbell on the floor in front of you.",
+    "Bend your knees and hinge at the hips to grip the barbell overhand, hands slightly wider than shoulder-width.",
+    "Drive through your heels and extend your hips and knees to lift the barbell, keeping it close to your body.",
+    "As the bar reaches your thighs, explode with your hips, shrug your shoulders, and pull it toward your chest.",
+    "At chest height, quickly drop under the bar and catch it at shoulder level with high elbows pointing forward and palms facing up.",
+    "Press the barbell straight overhead by extending your arms.",
+    "Lower the barbell back to the floor."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

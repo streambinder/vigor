@@ -1,0 +1,13 @@
+{
+  "name": "Saut 360",
+  "instructions": [
+    "Commencer en position athlétique",
+    "Sauter et tourner complètement de 360 degrés",
+    "Atterrir en position de départ",
+    "Continuer immédiatement"
+  ],
+  "sourceHash": {
+    "name": "7f0bc1c8e91e9daec787536fb76d49347a50adec154d816d50ba43f586e72a38",
+    "instructions": "3c25959b3bd7b90eea21315e908ee4b4af6b43f3fc38bf273e20a94fb89f5bc4"
+  }
+}

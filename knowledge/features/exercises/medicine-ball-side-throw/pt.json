@@ -1,0 +1,16 @@
+{
+  "name": "Arremesso lateral com bola medicinal",
+  "instructions": [
+    "Fique em pé de lado para uma parede segurando a bola no quadril, mantendo o peito alto.",
+    "Gire os quadris e arremesse a bola na parede.",
+    "Pegue a bola e arremesse-a novamente imediatamente.",
+    "Complete suas repetições, depois troque de lado."
+  ],
+  "aliases": [
+    "bola medicinal bola lateral arremesso"
+  ],
+  "sourceHash": {
+    "name": "a0d67f52d27f820dc62f97c88aa2122402c053583e9a0f5070fb2b510585c38f",
+    "instructions": "2e1e562ba18b42a424e986f123a4791ae2ef5eb5c2cee61b7a95c516a1dedeb1"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "腕屈肌拉伸",
+  "instructions": [
+    "掌心向上伸直手臂",
+    "用另一只手将手指向身体方向拉回",
+    "感受前臂的拉伸",
+    "保持并换臂"
+  ],
+  "aliases": [
+    "腕 屈肌 拉伸"
+  ],
+  "sourceHash": {
+    "name": "e7353e6ec43d55a4741096e48fd7063f4804038b3161bef3bf6aee4ed24a6a1e",
+    "instructions": "dbd679185585fd620d0fb79f3a984fa2eba717f1db5778846c4e4a4375c2926a"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Hack squat à la machine Smith",
+  "instructions": [
+    "Réglez la barre de la machine Smith à une hauteur adaptée à votre corps.",
+    "Debout, pieds écartés à largeur d'épaules et orteils légèrement tournés vers l'extérieur, placez-vous sous la barre reposant sur le haut de vos trapèzes et vos épaules, et saisissez-la en prise en pronation, légèrement plus large que la largeur des épaules.",
+    "Engagez votre sangle abdominale et gardez la poitrine sortie pendant que vous décrochez la barre, puis reculez et placez vos pieds légèrement plus écartés que la largeur des épaules.",
+    "Pliez les genoux et descendez votre corps, en poussant les genoux vers l'extérieur au-dessus des orteils et en gardant la poitrine sortie et le dos droit, jusqu'à ce que vos cuisses soient parallèles au sol ou légèrement en dessous.",
+    "Marquez une pause en bas, puis poussez dans les talons pour revenir à la position de départ."
+  ],
+  "sourceHash": {
+    "name": "d11974ad8edfc8afe11acebb1534896214b2795712ce4681ca09593ec6aec3e9",
+    "instructions": "059935bda28b21f45743fb91eef419577e59d2201320adee548e08bd96db61aa"
+  }
+}

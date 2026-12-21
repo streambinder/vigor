@@ -1,0 +1,16 @@
+{
+  "name": "Front lever tuck avanzato",
+  "instructions": [
+    "Appenditi a una sbarra e tirati in posizione invertita",
+    "Porta le ginocchia al petto con le cosce a 90 gradi rispetto al busto",
+    "Mantieni la schiena parallela al pavimento",
+    "Mantieni la tenuta per il tempo prescritto"
+  ],
+  "aliases": [
+    "avanzato raccolto frontale macchina"
+  ],
+  "sourceHash": {
+    "name": "f9c19f2c9a69486f1e6d2889a4ef9a79e0f1fd7f53259c6d524e15a50777f076",
+    "instructions": "74995b3d0d58e05eba204cd3858c9e82f2dc5e61276bd482a4969aec9521c5c1"
+  }
+}

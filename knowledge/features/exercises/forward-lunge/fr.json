@@ -1,0 +1,17 @@
+{
+  "name": "Fente avant",
+  "instructions": [
+    "Tenez-vous debout avec les pieds écartés à largeur de hanches, les mains sur les hanches, et le buste droit.",
+    "Faites un grand pas en avant avec votre pied droit, en abaissant votre corps en position de fente et en descendant votre genou arrière droit vers le bas.",
+    "Fléchissez votre genou droit à environ 90 degrés, en gardant votre genou aligné avec votre cheville.",
+    "Poussez avec votre pied droit et revenez à la position de départ.",
+    "Répétez avec votre jambe gauche, en alternance des côtés."
+  ],
+  "aliases": [
+    "avant fente"
+  ],
+  "sourceHash": {
+    "name": "57ae836a8e242b7ad3f0b7b716c1182ca9f57141e29b41a92960381ae179a06a",
+    "instructions": "669415ddeefbd8d70cf61106ccb0c464ea05c423f89c73403b290a1d7fa2e37c"
+  }
+}

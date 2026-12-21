@@ -1,0 +1,20 @@
+{
+  "name": "Puxada com torção na polia",
+  "instructions": [
+    "Prenda uma manopla de polia a uma polia baixa e fique em pé de frente para a máquina",
+    "Segure a manopla com a mão esquerda e afaste-se da máquina, estendendo totalmente o braço",
+    "Posicione os pés afastados na largura dos ombros, com os joelhos levemente flexionados",
+    "Mantenha as costas retas e o core contraído durante todo o exercício",
+    "Puxe a manopla em direção ao corpo, girando o tronco para a direita ao fazer isso",
+    "Contraia os músculos das costas no final do movimento",
+    "Volte lentamente à posição inicial, mantendo a tensão no cabo",
+    "Repita pelo número desejado de repetições, depois troque de lado e execute com a mão direita"
+  ],
+  "aliases": [
+    "cabo com rotação puxada"
+  ],
+  "sourceHash": {
+    "name": "e835a32446684eb10e49da381dde1df8bb4ba411cdf0c514d0d89e0279542626",
+    "instructions": "8c68586fb0e7aa4cacd7493f81f748ce7f08dc48520ebb24a2f3857a8d2fd4e2"
+  }
+}

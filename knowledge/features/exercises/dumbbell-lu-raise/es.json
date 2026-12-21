@@ -1,0 +1,13 @@
+{
+  "name": "Elevación Lu con mancuernas",
+  "instructions": [
+    "Sostén mancuernas ligeras a los lados del cuerpo",
+    "Eleva a posición lateral con los codos flexionados 90 grados",
+    "Gira para hacer press por encima de la cabeza",
+    "Invierte el movimiento para volver"
+  ],
+  "sourceHash": {
+    "name": "7fce748fe62b8163b8f4800570732e637cfe8334b292e485eab52481891c4990",
+    "instructions": "e400e184a8d6564c20631efcace697f8d2c31b6e0b39144cb96633030d2db50c"
+  }
+}

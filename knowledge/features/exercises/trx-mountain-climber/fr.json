@@ -1,0 +1,13 @@
+{
+  "name": "Mountain climber TRX",
+  "instructions": [
+    "Commencez en position de planche TRX, pieds dans les sangles",
+    "Ramenez un genou vers les pectoraux en gardant l'autre jambe tendue",
+    "Alternez les jambes en mouvement de course",
+    "Maintenez la sangle abdominale stable tout au long du mouvement"
+  ],
+  "sourceHash": {
+    "name": "d95392341eab531db2cb63eb85d289fd418c13777a07f9499022298aa4f54bd9",
+    "instructions": "6ac277e31caf2a829e0457b963fc5f737a4aff57582f4a07457419e2626b0348"
+  }
+}

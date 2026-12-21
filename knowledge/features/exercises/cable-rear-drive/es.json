@@ -1,0 +1,16 @@
+{
+  "name": "Impulso trasero en polea",
+  "instructions": [
+    "Conecta un agarre a una máquina de polea baja y ponte de pie de espaldas a la máquina",
+    "Agarra el agarre con agarre prono y extiende los brazos rectos al frente",
+    "Manteniendo los codos inmóviles, tira del agarre hacia atrás hacia tu cuerpo, apretando los tríceps al final del movimiento",
+    "Vuelve lentamente el agarre a la posición inicial y repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "polea posterior impulso"
+  ],
+  "sourceHash": {
+    "name": "c72f13ee6e74f2c351f6dab33f130b34b8252c8ce3ecea26f37a69f9ec95e5d8",
+    "instructions": "bccf1461de7e7d09ae6955b666a1ce322a2468c845bdf3173b1df2de59ce1875"
+  }
+}

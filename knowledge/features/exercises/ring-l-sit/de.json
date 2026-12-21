@@ -1,0 +1,16 @@
+{
+  "name": "L-Sit an Ringen",
+  "instructions": [
+    "Greife die Ringe in Stützposition",
+    "Hebe die Beine vor dem Körper bis zur Horizontalen",
+    "Halte die Beine gerade und zusammen",
+    "Halte für die gewünschte Dauer"
+  ],
+  "aliases": [
+    "Ring l Sitzen"
+  ],
+  "sourceHash": {
+    "name": "316a641b99b323f31b098e7d778772bdd43a4b604bc4fead49f4c550044063b8",
+    "instructions": "c9221fa56a97b3a2f645bedf66d3a080bd90b0c1b87fb7584600dc96d8e7d224"
+  }
+}

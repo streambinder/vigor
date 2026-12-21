@@ -1,0 +1,16 @@
+{
+  "name": "弹力带腿弯举",
+  "instructions": [
+    "俯卧，将弹力带绕在脚踝上。",
+    "将弹力带的另一端固定在固定点上。",
+    "将脚跟向臀肌弯举，不要摆动腿部，在顶部收紧。",
+    "受控地放下脚跟。"
+  ],
+  "aliases": [
+    "弹力带 腿 弯举"
+  ],
+  "sourceHash": {
+    "name": "6bddedb596766d5760796509bc8a78f449b03a734a05b36c009bea40156cb819",
+    "instructions": "e52f53ae3953571a8b792b772ed8cc28f19ecbf5bc7622a5defffad0131d2dac"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "semi-squat-jump",
+  "name": "Semi Squat Jump",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "plyometric"
+  ],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart.",
+    "Bend your knees and lower into a squat, pushing your knees out over your toes with your chest up and core braced.",
+    "Jump explosively, driving through your whole foot and extending your hips and knees while swinging your arms for momentum.",
+    "Land softly on the balls of your feet and immediately go into the next repetition."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

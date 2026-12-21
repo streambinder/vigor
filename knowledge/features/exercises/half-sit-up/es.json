@@ -1,0 +1,17 @@
+{
+  "name": "Medio abdominal completo",
+  "instructions": [
+    "Túmbate boca arriba con las rodillas flexionadas y los pies planos en el suelo",
+    "Coloca las manos detrás de la cabeza con los codos apuntando hacia afuera",
+    "Activando los abdominales, levanta lentamente la parte superior del cuerpo del suelo, curvándote hacia adelante hasta que el torso forme un ángulo de 45 grados",
+    "Haz una pausa un momento arriba y luego baja lentamente la parte superior del cuerpo hasta la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "medio sentado arriba"
+  ],
+  "sourceHash": {
+    "name": "c71090e5760683bfe51d2386bb3d20748218664e02343a79097e80a9a616e51e",
+    "instructions": "0b35ce3e053ca20d33d9f1af123d951b65ff2facf0e4c15adcc886cc9e7c2704"
+  }
+}

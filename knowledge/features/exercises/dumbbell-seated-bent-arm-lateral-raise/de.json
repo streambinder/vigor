@@ -1,0 +1,16 @@
+{
+  "name": "Seitheben sitzend mit gebeugten Armen und Kurzhanteln",
+  "instructions": [
+    "Setze dich auf eine Bank mit geradem Rücken und flach auf dem Boden stehenden Füßen.",
+    "Halte eine Kurzhantel in jeder Hand mit den Handflächen zum Körper und deinen Armen in einem 90-Grad-Winkel gebeugt.",
+    "Halte deine Ellenbogen gebeugt, führe die Bewegung mit deinen Ellenbogen statt mit deinen Händen und hebe deine Arme seitlich auf Schulterhöhe, bis sie parallel zum Boden sind.",
+    "Mache oben eine kurze Pause und senke deine Arme dann langsam zurück in die Startposition, wobei du die Abwärtsbewegung durchgehend kontrollierst."
+  ],
+  "aliases": [
+    "Kurzhantel sitzend gebeugt Arm seitlich Heben"
+  ],
+  "sourceHash": {
+    "name": "fb599d375ff59495ad70817e8b2700fd4b92f85a304114ccd7a3914ebb06e34c",
+    "instructions": "4bc7430542cb6aca065a1558b3cb8ff951f687e2046944ab058a9e8ec02cf2af"
+  }
+}

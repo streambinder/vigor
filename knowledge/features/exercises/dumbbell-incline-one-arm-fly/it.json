@@ -1,0 +1,18 @@
+{
+  "name": "Croci a un braccio su panca inclinata con manubrio",
+  "instructions": [
+    "Regola la panca inclinata a un angolo di 30-45 gradi e siediti su di essa con un manubrio in una mano, appoggiandolo sulla coscia.",
+    "Sdraiati sulla panca, mantenendo i piedi piatti sul pavimento.",
+    "Tieni il manubrio con il braccio disteso dritto sopra il petto.",
+    "Abbassa il manubrio di lato con un ampio arco, mantenendo una leggera flessione del gomito e controllando lo stretching nella discesa.",
+    "Fai una pausa quando il braccio è parallelo al pavimento, poi inverti il movimento per riportare il manubrio alla posizione di partenza, contraendo il petto in alto.",
+    "Cambia braccio e ripeti."
+  ],
+  "aliases": [
+    "manubrio inclinato un braccio croce"
+  ],
+  "sourceHash": {
+    "name": "b6817ec1472b2ec6cdac45a033a18686035d65f362d76c60d6823eb0211f467e",
+    "instructions": "778a05730061fd1f84a23fbe21d50f4b01f2b6a35aaef31e4a5b97b288efa82a"
+  }
+}

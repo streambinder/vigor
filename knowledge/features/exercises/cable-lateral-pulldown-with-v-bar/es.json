@@ -1,0 +1,18 @@
+{
+  "name": "Jalón lateral en polea con barra en V",
+  "instructions": [
+    "Siéntate en la máquina de jalón en polea y agarra la barra en V con agarre prono.",
+    "Ajusta la almohadilla para las rodillas para que los muslos queden asegurados bajo ella.",
+    "Mantén la espalda recta e inclínate ligeramente hacia atrás.",
+    "Tira de la barra en V hacia abajo hacia el pecho superior, manteniendo los codos pegados al cuerpo.",
+    "Aprieta los dorsales abajo del movimiento.",
+    "Vuelve lentamente la barra en V a la posición inicial."
+  ],
+  "aliases": [
+    "polea lateral jalón v barra"
+  ],
+  "sourceHash": {
+    "name": "fd0a33583ec22ee53421343d7e362eaf14ec8272cb2ebf65eb23dec3bcbb0515",
+    "instructions": "63e5877145d98273f30673f337a1c972d412b16138ed81d8f550ddf3d6a810a1"
+  }
+}

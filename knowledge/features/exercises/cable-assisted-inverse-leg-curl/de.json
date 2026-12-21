@@ -1,0 +1,18 @@
+{
+  "name": "Unterstütztes inverses Beinbeugen am Kabelzug",
+  "instructions": [
+    "Stelle den Kabelzug so ein, dass die Fußschlaufe in der niedrigsten Einstellung ist.",
+    "Lege dich mit geraden Beinen bäuchlings auf die Bank und befestige die Fußschlaufe an deinen Sprunggelenken.",
+    "Halte dich für Stabilität an den Griffen der Bank fest.",
+    "Halte deinen Oberkörper unbeweglich, atme aus und beuge deine Beine nach oben in Richtung deiner Glutes, indem du deine Knie beugst, ohne zu schwingen.",
+    "Mache oben in der Bewegung eine Pause für einen Moment und spanne deine Hamstrings an.",
+    "Atme ein und senke deine Beine langsam zur Startposition ab."
+  ],
+  "aliases": [
+    "Kabelzug unterstützt umgekehrt Bein Curl"
+  ],
+  "sourceHash": {
+    "name": "697d538409d655ae641ad9d1ed11d9c1a77d06cd57b75046dc0f8354e2452e4c",
+    "instructions": "df6ca44173a0651dd92d0e3f95b478332648ba0f59119192a62c52dbdab79e7b"
+  }
+}

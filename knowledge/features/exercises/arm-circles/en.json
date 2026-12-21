@@ -1,0 +1,30 @@
+{
+  "id": "arm-circles",
+  "name": "Arm Circles",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Mobility"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Extend arms to sides at shoulder height",
+    "Make small circles gradually increasing size",
+    "Reverse direction",
+    "Bring arms forward and repeat"
+  ],
+  "difficulty": 15,
+  "is_mobility": true,
+  "mode": "either"
+}

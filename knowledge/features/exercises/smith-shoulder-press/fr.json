@@ -1,0 +1,17 @@
+{
+  "name": "Développé épaules Smith",
+  "instructions": [
+    "Réglez la hauteur de l'assise et placez-vous sur la machine Smith, pieds écartés à largeur d'épaules.",
+    "Saisissez la barre en prise en pronation, légèrement plus écartée que la largeur d'épaules.",
+    "Soulevez la barre du rack et placez-la au niveau des épaules, coudes fléchis et paumes vers l'avant, en gainant la sangle abdominale et en contractant fort les fessiers.",
+    "Poussez la barre tout droit vers le haut jusqu'à ce que vos bras soient complètement tendus au-dessus de la tête.",
+    "Marquez une pause un instant en haut, puis contrôlez la descente en abaissant lentement la barre jusqu'au niveau des épaules."
+  ],
+  "aliases": [
+    "smith épaule développé"
+  ],
+  "sourceHash": {
+    "name": "123124875d661bb4342dfda18be2e12ec4ce4e1e7e1267013b56d1ecf1992ada",
+    "instructions": "85040ef74e61591a1292352289e59acfdc04b4f468748e8376989776b7fba287"
+  }
+}

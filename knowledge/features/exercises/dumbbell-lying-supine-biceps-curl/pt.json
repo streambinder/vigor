@@ -1,0 +1,18 @@
+{
+  "name": "Rosca bíceps supina deitado com halteres",
+  "instructions": [
+    "Deite-se reto em um banco com as costas e a cabeça apoiadas, e os pés retos no chão.",
+    "Segure um haltere em cada mão com as palmas viradas para cima e os braços totalmente estendidos, cotovelos junto ao corpo.",
+    "Mantendo os braços imóveis, expire e faça a rosca com os pesos sem balançar, contraindo os bíceps.",
+    "Continue levantando os pesos até que seus bíceps estejam totalmente contraídos e os halteres estejam na altura dos ombros.",
+    "Segure a posição contraída por uma breve pausa ao contrair os bíceps.",
+    "Inspire e comece lentamente a abaixar os halteres de volta à posição inicial."
+  ],
+  "aliases": [
+    "halter deitado supinado bíceps rosca"
+  ],
+  "sourceHash": {
+    "name": "4b0022c9fdb629ab7631cebb7c102c304dcd8093fd8690fd2fb77a0e3d165769",
+    "instructions": "71d5fbcf908e6439813ae472c1d30eb4b668e344f3debe131ea616c33cab1179"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Extension triceps à la poulie haute à un bras",
+  "instructions": [
+    "Debout face à une poulie avec une barre droite à hauteur des pectoraux.",
+    "Saisir la barre en prise en pronation et reculer pour créer une tension dans le câble.",
+    "Placer les pieds écartés à largeur d'épaules, fléchir légèrement les genoux, et garder le dos droit et la sangle abdominale engagée.",
+    "Commencer avec le bras complètement tendu et perpendiculaire au sol.",
+    "En gardant le haut du bras immobile et le coude collé le long du corps, expirer et pousser la barre vers le bas jusqu'à ce que le bras soit complètement tendu.",
+    "Faire une pause et contracter fort les triceps, puis inspirer et lentement revenir à la position de départ.",
+    "Changer de bras."
+  ],
+  "aliases": [
+    "poulie un bras triceps pushdown"
+  ],
+  "sourceHash": {
+    "name": "c91e99b395420d04fc60681141ef5af5b208fd2a1cdb647aaa317dc7c813412f",
+    "instructions": "b72c94fc2947d882beac55023cbf19ed72775f7e0ef6d0ea38784a5701fe6467"
+  }
+}

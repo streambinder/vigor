@@ -1,0 +1,17 @@
+{
+  "name": "Curl spider con barra EZ",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y sujeta la barra EZ con un agarre supino, palmas hacia arriba.",
+    "Apoya los brazos superiores en un banco Scott o una pelota de estabilidad, dejando que los codos cuelguen.",
+    "Manteniendo los brazos superiores inmóviles, exhala y haz curl con la barra hacia los hombros sin balancear el peso.",
+    "Haz una pausa un momento en la posición superior, apretando los bíceps.",
+    "Inhala y baja lentamente la barra de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "ez barra spider curl"
+  ],
+  "sourceHash": {
+    "name": "54b36e24d6604268d094d4d2542f214633346d0aab886ec6458da7f429be0251",
+    "instructions": "6058564d6d34accba61f628543e90932808183395d3559a49be2e80bc2f308b8"
+  }
+}

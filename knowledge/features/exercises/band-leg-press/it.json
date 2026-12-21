@@ -1,0 +1,16 @@
+{
+  "name": "Leg press con banda elastica",
+  "instructions": [
+    "Sdraiati sulla schiena tenendo la banda elastica.",
+    "Posiziona i piedi nell'anello della banda elastica.",
+    "Premi i piedi lontano per distendere le gambe, spingendo le ginocchia in fuori e fermandoti prima che si blocchino completamente.",
+    "Fletti le ginocchia per tornare."
+  ],
+  "aliases": [
+    "elastico gamba spinta"
+  ],
+  "sourceHash": {
+    "name": "8865f6686d25450bd97f6cd484e6aade85387d5866d866b823bcf7281a5446ef",
+    "instructions": "b187fa31f7d910eef9be01d35d7b3bf3744a8a9bdc169f5e445b63032c20b63a"
+  }
+}

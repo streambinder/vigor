@@ -1,0 +1,17 @@
+{
+  "name": "Agachamento no banco com barra",
+  "instructions": [
+    "Prepare uma barra em um suporte de agachamento na altura do peitoral e fique em pé de costas para o suporte, pés afastados na largura dos ombros.",
+    "Dobre os joelhos e desça para um agachamento com as costas retas e o peito alto, depois segure a barra com pegada por cima, um pouco mais afastada do que a largura dos ombros.",
+    "Levante a barra do suporte e dê um passo para trás, mantendo os pés afastados na largura dos ombros, o peito alto e o abdômen travado.",
+    "Abaixe o corpo para um agachamento, empurrando os joelhos para fora sobre os dedos dos pés e mantendo-os alinhados com os dedos dos pés.",
+    "Faça uma pausa por um momento embaixo, depois empurre por todo o pé para voltar à posição inicial."
+  ],
+  "aliases": [
+    "barra banco agachamento"
+  ],
+  "sourceHash": {
+    "name": "193348c5725411768437263c0da90334a589e9e3ceb1dd5d7ffc5e03e6e77f2b",
+    "instructions": "93a100e3c3c8797cad85dca8461429dd9d2f775d6790ea8871ddf85b86dba212"
+  }
+}

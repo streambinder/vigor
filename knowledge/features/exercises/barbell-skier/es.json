@@ -1,0 +1,17 @@
+{
+  "name": "Esquiador con barra",
+  "instructions": [
+    "Colócate de pie con los pies a la anchura de los hombros y sujeta una barra al frente de los muslos con agarre prono",
+    "Flexiona ligeramente las rodillas e inclínate hacia adelante desde las caderas, manteniendo la espalda recta y el pecho erguido",
+    "Simultáneamente levanta la barra hacia los hombros mientras saltas ligeramente del suelo",
+    "Al llegar a la parte superior del movimiento, invierte rápidamente el movimiento y baja la barra de nuevo a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "barra skier"
+  ],
+  "sourceHash": {
+    "name": "1b123908c358720e2fd49f17d0759d8c63d2d28902e3dc2d87669223e11a8afc",
+    "instructions": "d93c010af392052eab48b716cbcdc66d2a43e8dc05d0b9614193d15456650ab3"
+  }
+}

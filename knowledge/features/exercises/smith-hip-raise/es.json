@@ -1,0 +1,18 @@
+{
+  "name": "Elevación de cadera en máquina Smith",
+  "instructions": [
+    "Colócate en la máquina Smith con la espalda contra la almohadilla y los pies a la anchura de los hombros",
+    "Coloca las manos en la barra, ligeramente más anchas que la anchura de los hombros",
+    "Activa el core y los glúteos, luego empuja con los talones para elevar las caderas del suelo",
+    "Sigue elevándote hasta que tu cuerpo forme una línea recta desde las rodillas hasta los hombros",
+    "Mantén un momento arriba, luego baja lentamente las caderas de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "smith cadera elevación"
+  ],
+  "sourceHash": {
+    "name": "df49ef6a1190a8f52445ce5878468158921e9eddd3b0637a6adb6c95b6ab027f",
+    "instructions": "62ba637c0974a26ad419a0fe1825ba13a31377027fca4b78021dca9cf5fb0915"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Rematore inverso",
+  "instructions": [
+    "Imposta una barra all'altezza della vita o usa un trainer in sospensione.",
+    "Stai in piedi di fronte alla barra o al trainer in sospensione, con i piedi alla larghezza spalle.",
+    "Afferra la barra o le maniglie con presa prona, leggermente più larga della larghezza spalle.",
+    "Inclinati indietro con i talloni a terra, mantenendo il corpo in linea retta.",
+    "Tira il petto verso la barra o le maniglie.",
+    "Fai una pausa in alto, stringendo le scapole tra loro, poi abbassati lentamente fino alla posizione di partenza."
+  ],
+  "aliases": [
+    "rovesciato rematore"
+  ],
+  "sourceHash": {
+    "name": "9f78f29e3db3d4aedc584019228a3afddb0b1c439627b4b24539b5d3e9d39e01",
+    "instructions": "1d4fcd49b6c9fce9e8e42ccef58daf42da938eaa83604a0380dc69b8157b9e66"
+  }
+}

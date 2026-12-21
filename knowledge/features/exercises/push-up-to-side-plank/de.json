@@ -1,0 +1,18 @@
+{
+  "name": "Liegestütz zum Seitstütz",
+  "instructions": [
+    "Beginne in einer Liegestützposition mit deinen Händen schulterbreit auseinander und deinem Körper in einer geraden Linie.",
+    "Senke deinen Körper, indem du deine Ellenbogen bei 45 Grad beugst, und halte deinen Core angespannt, bis deine Brust den Boden berührt.",
+    "Drücke dich zurück zur Startposition.",
+    "Verlagere dein Gewicht auf deine linke Hand und rotiere deinen Körper nach rechts, während du deinen rechten Arm zur Decke hebst.",
+    "Halte die Seitstütz-Position für einige Sekunden und kehre dann zur Startposition zurück.",
+    "Wiederhole den Liegestütz und den Seitstütz auf der gegenüberliegenden Seite und wechsle weiter die Seiten."
+  ],
+  "aliases": [
+    "Drücken hoch seitig Plank"
+  ],
+  "sourceHash": {
+    "name": "b607bd26cb7b8bbb18c49b318654d168fb39452dfb8ce46ee898db5a90f9dfd4",
+    "instructions": "0c0225e4bacfdc8ffed180c397b11a18fc3f459ac5ca2eb3873e75fbc1995931"
+  }
+}

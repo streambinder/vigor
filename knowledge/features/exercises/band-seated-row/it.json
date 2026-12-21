@@ -1,0 +1,16 @@
+{
+  "name": "Rematore da seduto con banda elastica",
+  "instructions": [
+    "Siediti con le gambe distese e la banda elastica intorno ai piedi, mantenendo il petto alto.",
+    "Tieni le maniglie con le braccia distese.",
+    "Tira le maniglie ai lati delle costole, contraendo le scapole una verso l'altra.",
+    "Distendi le braccia con controllo."
+  ],
+  "aliases": [
+    "elastico seduto rematore"
+  ],
+  "sourceHash": {
+    "name": "75128e2b858530842a4e8369f0fc13b72f82d832b1b3dca462af33294754d45b",
+    "instructions": "ba8039b928e99f06eb046b4d57209208b2d72167e2c58df755f3fa2642c865bf"
+  }
+}

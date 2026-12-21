@@ -1,0 +1,18 @@
+{
+  "name": "Développé militaire debout derrière la tête Smith",
+  "instructions": [
+    "Réglez la machine Smith pour que la barre soit au niveau des épaules.",
+    "Tenez-vous debout, pieds écartés à largeur d'épaules et genoux légèrement fléchis, et saisissez la barre en prise en pronation légèrement plus large que la largeur d'épaules.",
+    "Soulevez la barre du rack, reculez dans une position stable et placez-la derrière votre tête sur le haut des trapèzes.",
+    "Gainez la sangle abdominale, contractez fort les fessiers et gardez la poitrine sortie pendant tout le mouvement.",
+    "Poussez la barre tout droit au-dessus de la tête en tendant les bras jusqu'à ce qu'ils soient complètement tendus.",
+    "Marquez une brève pause en haut, puis contrôlez la descente en abaissant lentement la barre jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "smith debout derrière tête militaire développé"
+  ],
+  "sourceHash": {
+    "name": "42ca0d9cb924efcad4f30fe3e273663e3d93819652ad2b5b2cb277e9cea4bc2d",
+    "instructions": "7192dae5f59a8b093b7b3544c19156a8ca554d5e2397805576cc0553c2b50f06"
+  }
+}

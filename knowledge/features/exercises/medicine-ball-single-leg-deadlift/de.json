@@ -1,0 +1,16 @@
+{
+  "name": "Medizinball Einbeiniges Kreuzheben",
+  "instructions": [
+    "Stehe auf einem Bein und halte den Ball mit beiden Händen nah am Körper.",
+    "Drücke deine Hüften mit flachem Rücken nach hinten, beuge dich aus der Hüfte nach vorne und senke den Ball zum Boden ab.",
+    "Strecke dein freies Bein hinter dir aus für die Balance, während du dich aus der Hüfte beugst.",
+    "Drücke deine Hüften nach vorne, um in den Stand zurückzukehren, und Spanne deine Glutes an im Lockout."
+  ],
+  "aliases": [
+    "Medizinball Ball einseitig Bein Kreuzheben"
+  ],
+  "sourceHash": {
+    "name": "d14b17406c9b7d985500f3f3a37e007228298c6c10c458ef41d3a169e877a5c5",
+    "instructions": "1fa3862db4fd1a4eedd8edfdf32208f53504134b3a4baa85a76079e54237d8c6"
+  }
+}

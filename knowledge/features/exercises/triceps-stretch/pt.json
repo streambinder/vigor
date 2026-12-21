@@ -1,0 +1,17 @@
+{
+  "name": "Alongamento do tríceps",
+  "instructions": [
+    "Fique em pé ou sentado ereto com as costas retas.",
+    "Estenda um braço acima da cabeça, dobrando-o no cotovelo.",
+    "Coloque a mão oposta no cotovelo dobrado e puxe-o suavemente em direção à cabeça.",
+    "Segure o alongamento por 15-30 segundos, sentindo um alongamento suave nos tríceps.",
+    "Solte o alongamento e repita no outro braço."
+  ],
+  "aliases": [
+    "tríceps alongamento"
+  ],
+  "sourceHash": {
+    "name": "cb49eef6b4ca7ced5a0c148ed188f0ce2346b206d56f8c13ab05149e7d4fec31",
+    "instructions": "441294e3f1c85fad110260922cba6a5a54e965491653dcf38d36bea6430d79fa"
+  }
+}

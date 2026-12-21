@@ -1,0 +1,17 @@
+{
+  "name": "Schulterdrücken an der Smith-Maschine",
+  "instructions": [
+    "Stelle die Sitzhöhe ein und positioniere dich an der Smith-Maschine mit deinen Füßen schulterbreit auseinander.",
+    "Greife die Stange im Obergriff, etwas weiter als schulterbreit auseinander.",
+    "Hebe die Stange aus der Ablage und positioniere sie auf Schulterhöhe, mit gebeugten Ellenbogen und Handflächen nach vorne, spanne deinen Core an und spanne deine Glutes an.",
+    "Drücke die Stange gerade nach oben, bis deine Arme über Kopf vollständig gestreckt sind.",
+    "Halte oben einen Moment inne und kontrolliere dann das Absenken, während du die Stange langsam zurück auf Schulterhöhe absenkst."
+  ],
+  "aliases": [
+    "smith Schulter Drücken"
+  ],
+  "sourceHash": {
+    "name": "123124875d661bb4342dfda18be2e12ec4ce4e1e7e1267013b56d1ecf1992ada",
+    "instructions": "85040ef74e61591a1292352289e59acfdc04b4f468748e8376989776b7fba287"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Alzate per le spalle inclinate al multipower",
+  "instructions": [
+    "Regola il multipower in posizione inclinata",
+    "Stai in piedi di fronte alla macchina con i piedi larghezza spalle",
+    "Afferra la barra con presa prona, leggermente più larga della larghezza spalle",
+    "Mantieni la schiena dritta e il core contratto",
+    "Solleva il bilanciere verso il soffitto, guidando con i gomiti",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente il bilanciere tornando alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "smith inclinato spalla alzate"
+  ],
+  "sourceHash": {
+    "name": "c2352af2b0ea7cefb63730d96e72df5536fc07508e860cbef36d691e0c49e3fa",
+    "instructions": "e8234d16040754065d8ed41f7b491a6520a4c2cf5fdca2fc316b0bf79720c7e0"
+  }
+}

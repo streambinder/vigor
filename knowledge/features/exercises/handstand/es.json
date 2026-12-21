@@ -1,0 +1,19 @@
+{
+  "name": "Parada de manos",
+  "instructions": [
+    "Busca un espacio abierto con suficiente sitio para hacer una parada de manos",
+    "Coloca las manos en el suelo a la anchura de los hombros, con los dedos apuntando hacia adelante",
+    "Lanza las piernas hacia arriba hacia la pared, usando el core y los hombros para mantener el equilibrio",
+    "Una vez en posición de parada de manos, activa los tríceps para soportar el peso corporal",
+    "Mantén la parada de manos todo el tiempo que puedas mantener el equilibrio",
+    "Para bajar, baja lentamente las piernas al suelo",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "vertical"
+  ],
+  "sourceHash": {
+    "name": "a3a789086090c6d4c879728cab1c3a4d9b13783df7bafe88ad805532ea674009",
+    "instructions": "88700cff31d0dd81bc7179adfae0f6ea4162d91f9f7aaf404b7b15436e43e70a"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Split squat latéral avec barre",
+  "instructions": [
+    "Tenez-vous debout, les pieds plus écartés que la largeur d'épaules, les orteils pointés légèrement vers l'extérieur.",
+    "Tenez une barre sur le haut du dos, posée sur les trapèzes.",
+    "Engagez la sangle abdominale et gardez la poitrine sortie en descendant en squat, en fléchissant les genoux et les hanches.",
+    "En descendant, poussez les genoux vers l'extérieur au-dessus des orteils sur les côtés et gardez le poids sur les talons.",
+    "Descendez jusqu'à ce que les cuisses soient parallèles au sol, puis pousser dans les talons pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "barre latéral fendu squat"
+  ],
+  "sourceHash": {
+    "name": "ede38a0d34ea1061bab4e647b335025a821ce65e0b840e9ae46bdbe7b3c9d35f",
+    "instructions": "2615990f8fa34e17e828187e396b56676e399292aef933453b9818c8dee53c65"
+  }
+}

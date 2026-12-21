@@ -1,0 +1,30 @@
+{
+  "id": "dumbbell-rear-lateral-raise",
+  "name": "Dumbbell Rear Lateral Raise",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and hold a dumbbell in each hand, palms facing your body.",
+    "Bend your knees slightly and hinge forward at the hips, keeping your back straight and core engaged.",
+    "Raise your arms out to the sides, leading with your elbows rather than your hands and keeping a slight bend in your elbows, until they reach shoulder height and are parallel to the floor.",
+    "Pause for a moment at the top, then slowly lower your arms back down to the starting position, controlling the descent."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

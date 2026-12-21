@@ -1,0 +1,16 @@
+{
+  "name": "Back lever agrupado avanzado",
+  "instructions": [
+    "Cuélgate de la barra o de las anillas",
+    "Gira el cuerpo hacia atrás hasta un cuelgue invertido",
+    "Baja al back lever con las rodillas agrupadas a 90 grados del torso",
+    "Mantén con la espalda paralela al suelo"
+  ],
+  "aliases": [
+    "agrupado espalda máquina avanzado"
+  ],
+  "sourceHash": {
+    "name": "4fa8e306c0f13ac8b88b5fd4e2dbf76b5ccca1e88ff0f27ef77c27ba09b5d823",
+    "instructions": "80dc811f16f0e330e72d24ddff9ca06527309919a58d8c01e63b55f22fec51e2"
+  }
+}

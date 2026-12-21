@@ -1,0 +1,16 @@
+{
+  "name": "딥스 크런치",
+  "instructions": [
+    "팔을 뻗은 채 딥스 바에서 몸을 지탱하세요",
+    "무릎을 굽혀 가슴 쪽으로 크런치하세요",
+    "상단에서 복근을 쥐어짜세요",
+    "컨트롤하며 다리를 다시 내리세요"
+  ],
+  "aliases": [
+    "딥스 크런치"
+  ],
+  "sourceHash": {
+    "name": "d9fbb54e8b80efcd22ab5e53890f4e994616e6219f78fa49afc4bab621bd0959",
+    "instructions": "b2ae7ccfc9e448ef914583aebcc806e9cb888a3e56fe070e272baf537e97500e"
+  }
+}

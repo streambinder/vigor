@@ -1,0 +1,17 @@
+{
+  "name": "Depth Jump con salto in lungo da fermo",
+  "instructions": [
+    "Stai in piedi sopra un box o una piattaforma robusta, con le punte dei piedi vicino al bordo",
+    "Scendi dal box e atterra dolcemente su entrambi i piedi con le ginocchia flesse",
+    "Immediatamente dopo l'atterraggio, esplodi in avanti in un salto in lungo da fermo massimo",
+    "Atterra dolcemente con le ginocchia flesse e assorbi l'impatto",
+    "Torna camminando al box e ripeti per le ripetizioni desiderate"
+  ],
+  "aliases": [
+    "profondo salto ampio salto"
+  ],
+  "sourceHash": {
+    "name": "d72aca18d248326a136984e0625dbad4510b45fc44ffe8b7c765d1efe5187061",
+    "instructions": "e22ead1391711a4b84d63d44b2499db9281d98991209f1937647ad3fcb9fa687"
+  }
+}

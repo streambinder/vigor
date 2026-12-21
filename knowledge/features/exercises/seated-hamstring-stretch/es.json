@@ -1,0 +1,16 @@
+{
+  "name": "Estiramiento de isquiotibiales sentado",
+  "instructions": [
+    "Siéntate con una pierna extendida, el otro pie en la parte interna del muslo",
+    "Alcanza hacia el pie extendido",
+    "Mantén la espalda lo más recta posible",
+    "Mantén y cambia de pierna"
+  ],
+  "aliases": [
+    "sentado isquiotibial estiramiento"
+  ],
+  "sourceHash": {
+    "name": "e5fb7f9b7495da5b979ba2f70571dd32b7afc84eecda788434f9e6bdda61c1cb",
+    "instructions": "e1d8ee9e3958a534d73102e9df39d5f555b4b2535f0f022a2195abd42979c26c"
+  }
+}

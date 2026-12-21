@@ -1,0 +1,19 @@
+{
+  "name": "Spinta della Slitta",
+  "instructions": [
+    "Carica la slitta con il peso desiderato",
+    "Stai in piedi dietro la slitta e afferra le maniglie all'altezza del petto o della vita",
+    "Appoggiati alla slitta con un angolo di 45 gradi con le braccia distese",
+    "Spingi con le gambe, spingendo la slitta in avanti",
+    "Fai passi brevi e potenti, mantenendo il core contratto",
+    "Continua a spingere per la distanza desiderata",
+    "Riposa e ripeti per il numero di serie desiderato"
+  ],
+  "aliases": [
+    "slitta spinta"
+  ],
+  "sourceHash": {
+    "name": "07db9240a8fa403a543ea7e96ecc137852d2dbf96b84e1f4d747fa3af67adc85",
+    "instructions": "d54405ae7e425467ed919f76bb77f7df81a18cf9d909471d0982f8fda1926e8a"
+  }
+}

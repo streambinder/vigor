@@ -1,0 +1,13 @@
+{
+  "name": "포고 점프",
+  "instructions": [
+    "발을 모은 채 서세요",
+    "발목만 이용해 위아래로 점프하세요",
+    "무릎 굽힘을 최소화하세요",
+    "빠른 지면 접촉에 집중하세요"
+  ],
+  "sourceHash": {
+    "name": "bbeb16447b01003e16b7b535f9b1f426ea7f622793cd3849082efa4d8104388b",
+    "instructions": "a2e3e0c238b767eb9ca3cec26e35565f317ce67baaa11e619044b5287af51a4a"
+  }
+}

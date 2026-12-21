@@ -1,0 +1,16 @@
+{
+  "name": "Développé épaules assis haltères (prise parallèle)",
+  "instructions": [
+    "Asseyez-vous sur un banc avec un haltère dans chaque main, paumes vers l'intérieur, gainez la sangle abdominale et contractez fort vos fessiers.",
+    "Levez les haltères à hauteur des épaules, coudes fléchis et paumes vers l'avant.",
+    "Poussez les haltères droit vers le haut jusqu'à ce que vos bras soient complètement tendus au-dessus de la tête.",
+    "Faites une pause un instant en haut, puis abaissez lentement les haltères à hauteur des épaules."
+  ],
+  "aliases": [
+    "haltère assis épaule développé parallèle prise"
+  ],
+  "sourceHash": {
+    "name": "b7890f72e020ff48cf852e41c3ae46d9b09ab2e5d6663af640ee880f25ff33b9",
+    "instructions": "8d279299018002da1cab797510131d9de545b127d09bcdec0ed142afec4587e2"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Medizinball Side Throw",
+  "instructions": [
+    "Stehe seitlich zu einer Wand, halte den Ball an deiner Hüfte und halte deine Brust aufrecht.",
+    "Drehe deine Hüften und wirf den Ball gegen die Wand.",
+    "Fange den Ball und wirf ihn sofort wieder.",
+    "Absolviere deine Reps und wechsle dann die Seite."
+  ],
+  "aliases": [
+    "Medizinball Ball seitig Wurf"
+  ],
+  "sourceHash": {
+    "name": "a0d67f52d27f820dc62f97c88aa2122402c053583e9a0f5070fb2b510585c38f",
+    "instructions": "2e1e562ba18b42a424e986f123a4791ae2ef5eb5c2cee61b7a95c516a1dedeb1"
+  }
+}

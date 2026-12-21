@@ -1,0 +1,16 @@
+{
+  "name": "杠铃站立Bradford推举",
+  "instructions": [
+    "双脚与肩同宽站立，正握杠铃于肩部身前",
+    "将杠铃推至过头，手臂完全伸直",
+    "将杠铃下放回起始位置",
+    "重复至目标次数"
+  ],
+  "aliases": [
+    "杠铃 站姿 bradford 推举"
+  ],
+  "sourceHash": {
+    "name": "289e3993b33723d605c5f5a08525ba4390ed23bdba17e4b77265019a7481dd47",
+    "instructions": "b4658d547c0ca1ed7d3119bb4c85e5289f4601ed12152d707303ce7f0c0bc143"
+  }
+}

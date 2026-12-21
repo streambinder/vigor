@@ -1,0 +1,16 @@
+{
+  "name": "Fortgeschrittener Front Lever mit einem Bein",
+  "instructions": [
+    "Hänge an einer Stange in Front-Lever-Position",
+    "Strecke ein Bein vollständig, beuge das andere im 90 Grad",
+    "Halte den Rücken parallel zum Boden",
+    "Halte für die vorgegebene Zeit"
+  ],
+  "aliases": [
+    "ein Bein fortgeschritten vorne Maschine"
+  ],
+  "sourceHash": {
+    "name": "b693dfd2d6a77e50723fcaf9f6c39618e90a131346cf71f46589afdfff33ed0a",
+    "instructions": "1d903e44f9c03dd2f620c9bbfe15ceeda6c6bfab54eb89c706dd28b3dd1e0209"
+  }
+}

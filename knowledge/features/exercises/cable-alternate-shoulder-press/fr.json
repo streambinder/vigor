@@ -1,0 +1,17 @@
+{
+  "name": "Développé épaules alterné à la poulie",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, et saisissez les poignées de la poulie avec une prise en pronation.",
+    "Positionnez vos mains à hauteur d'épaules, paumes vers l'avant, gainez la sangle abdominale, contracter fort les fessiers et garder le dos droit.",
+    "Poussez une poignée vers le haut et vers l'avant jusqu'à ce que votre bras soit complètement tendu.",
+    "Faites une pause un instant en haut, puis contrôlez la descente en abaissant lentement la poignée jusqu'à la position de départ.",
+    "Répétez avec l'autre bras, en alternance entre les bras."
+  ],
+  "aliases": [
+    "poulie alterné épaule développé"
+  ],
+  "sourceHash": {
+    "name": "a7183cb76a36a51fc483a4aea045acca98e40ac7b3a1298ce3771602eb71e33d",
+    "instructions": "f30d0f6ffefd512b00a19711cb8ba3fab62ee51083375ebae47d8f7f61a65c37"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Fondo en anillas",
+  "instructions": [
+    "Agarra las anillas y eleva tu cuerpo a una posición de apoyo.",
+    "Mantén las anillas y los codos cerca del cuerpo.",
+    "Controla el descenso mientras bajas flexionando los codos hasta 90 grados; no te dejes caer de golpe.",
+    "Empuja de nuevo hasta la posición de apoyo y gira las anillas hacia fuera en la parte superior para un bloqueo completo."
+  ],
+  "aliases": [
+    "anilla fondos"
+  ],
+  "sourceHash": {
+    "name": "f89f3e02cc5f6b03125bdb4a3e0af9fb759adb7ec898040d0b1a989f26cc7932",
+    "instructions": "7ef65ddcfcc1770b095fff3c3da81b6fbcbad73c2fb57696b354627246ba6893"
+  }
+}

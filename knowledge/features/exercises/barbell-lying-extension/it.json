@@ -1,0 +1,17 @@
+{
+  "name": "Estensione da sdraiato con bilanciere",
+  "instructions": [
+    "Sdraiati supino su una panca con i piedi piatti sul pavimento e la testa all'estremità della panca",
+    "Tieni il bilanciere con una presa prona, mani larghezza spalle, e distendi le braccia dritte sopra il petto",
+    "Mantenendo le braccia ferme, abbassa lentamente il bilanciere verso la fronte flettendo i gomiti",
+    "Fai una pausa per un momento, poi distendi le braccia per tornare alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "bilanciere sdraiato estensione"
+  ],
+  "sourceHash": {
+    "name": "62db4a774f7733a333c6baf2b06f0320587cb21de57db090aa68bde01a5cb5b1",
+    "instructions": "bca84f91c53bbb916cb46e5bb50bea15100feff4a54061ad0ae6b1e0efb10b8d"
+  }
+}

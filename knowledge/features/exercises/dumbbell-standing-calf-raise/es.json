@@ -1,0 +1,17 @@
+{
+  "name": "Elevación de Gemelos de Pie con Mancuernas",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, sujetando una mancuerna en cada mano.",
+    "Baja tus talones hasta un estiramiento completo en la posición inferior.",
+    "Eleva tus talones del suelo lo más alto posible, usando tus gemelos.",
+    "Haz una pausa un momento en la parte superior y aprieta tus gemelos.",
+    "Baja lentamente tus talones de nuevo, controlando el descenso."
+  ],
+  "aliases": [
+    "mancuerna de pie pantorrilla elevación"
+  ],
+  "sourceHash": {
+    "name": "4cebb8ba8a8131753e50ec9856263df8ed8a9e40d4ce2c2ff2469bf365361ce3",
+    "instructions": "4209ab818fe05573db3f078c30193d2717ea5b26cae17bdb7fe266071ee26af3"
+  }
+}

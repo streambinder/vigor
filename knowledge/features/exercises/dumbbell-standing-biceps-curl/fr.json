@@ -1,0 +1,17 @@
+{
+  "name": "Curl biceps debout avec haltères",
+  "instructions": [
+    "Se tenir debout, dos droit, avec un haltère dans chaque main, paumes vers l'avant et bras complètement tendus.",
+    "En gardant le haut des bras immobile et les coudes près du corps, expirer et faire un curl avec les poids sans les balancer tout en contractant les biceps.",
+    "Continuer à lever les haltères jusqu'à ce que les biceps soient complètement contractés et que les haltères soient au niveau des épaules.",
+    "Tenir la position contractée pendant une brève pause en contractant fort les biceps.",
+    "Inspirer et commencer lentement à descendre les haltères jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "haltère debout biceps curl"
+  ],
+  "sourceHash": {
+    "name": "cd0cd03f535fdbb4dcbde1ce627d64bd88824b934bad9ac25ef694c202177065",
+    "instructions": "aed8ee4a75e834541eab3ca675000e1cd15bff9577db7025c7e6f8b235824f31"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Flexión con agarre cerrado y banda elástica",
+  "instructions": [
+    "Coloca una banda elástica alrededor de la parte superior de los brazos, justo por encima de los codos.",
+    "Adopta una posición de flexión con las manos directamente debajo de los hombros y el cuerpo en línea recta de la cabeza a los talones.",
+    "Flexiona los codos y baja el pecho hasta tocar el suelo, manteniendo los codos pegados a los lados del cuerpo.",
+    "Empuja con las palmas para extender los brazos y vuelve a la posición inicial."
+  ],
+  "aliases": [
+    "banda cerrado agarre empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "0d713bf7b47fd169b89b3bc00de47814c0513c10b8346da0a13e95f7e2413655",
+    "instructions": "d69085b484d5c36b02f09221e013eca4638ec4cb29c3eb8e988ccf13220f8042"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Supino Declinado Martelo com Halteres",
+  "instructions": [
+    "Deite-se em um banco declinado com os pés presos e a cabeça mais baixa que os quadris",
+    "Segure um haltere em cada mão com as palmas viradas uma para a outra e os braços estendidos acima do peitoral",
+    "Baixe os halteres para os lados do peitoral, mantendo os cotovelos levemente flexionados",
+    "Empurre os halteres de volta para cima até a posição inicial, estendendo totalmente os braços",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter declinado martelo press"
+  ],
+  "sourceHash": {
+    "name": "3b3a03e6609c50f312bc0fefc09a5f1321f9e92c4520b8adbfddda8f11396a0f",
+    "instructions": "6f71c6212e3c98b1fe729300a4f71f3e90525515239816d5893dbee7e8a86177"
+  }
+}

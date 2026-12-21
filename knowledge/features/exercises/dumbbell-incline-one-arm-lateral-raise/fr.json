@@ -1,0 +1,18 @@
+{
+  "name": "Élévation latérale inclinée à un bras avec haltère",
+  "instructions": [
+    "Asseyez-vous sur un banc incliné avec un haltère dans une main, posé sur votre cuisse.",
+    "Penchez-vous en avant et positionnez votre bras contre l'intérieur de votre cuisse.",
+    "Levez l'haltère sur le côté, en menant avec votre coude plutôt qu'avec votre main, en gardant le bras légèrement fléchi et la paume vers le bas.",
+    "Continuez à lever jusqu'à ce que votre bras soit parallèle au sol.",
+    "Faites une pause un instant en haut, puis contrôlez la descente en redescendant lentement l'haltère à la position de départ.",
+    "Passez à l'autre bras et répétez."
+  ],
+  "aliases": [
+    "haltère incliné un bras latéral élévation"
+  ],
+  "sourceHash": {
+    "name": "f4fbf2323bd9022cf2eb146d5d82ef8252385b0d15b66edb8f4b7e0adb09272c",
+    "instructions": "1eeee3e8c2c94d5fc7f2e1800e50e4a587711c2e6692b81d3541de2677a2683a"
+  }
+}

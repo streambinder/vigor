@@ -1,0 +1,16 @@
+{
+  "name": "Estensione per tricipiti in piedi con manubrio",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle e tieni un manubrio in una mano.",
+    "Solleva il manubrio sopra la testa, mantenendo il braccio dritto.",
+    "Fletti il gomito e abbassa il manubrio dietro la testa con controllo, mantenendo la parte superiore del braccio ferma.",
+    "Distendi il braccio per tornare alla posizione di partenza, contraendo i tricipiti a completa estensione."
+  ],
+  "aliases": [
+    "manubrio in piedi tricipiti estensione"
+  ],
+  "sourceHash": {
+    "name": "c26ead6d43b0ee3ac199e855dbb6873180a66d4ded1a7988a52a94238abc1c4e",
+    "instructions": "4f63a4a9447dce8f4806a1fb87c83964bacf9ea3cd97ec009107922d6b29ac32"
+  }
+}

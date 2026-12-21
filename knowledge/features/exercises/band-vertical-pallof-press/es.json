@@ -1,0 +1,19 @@
+{
+  "name": "Press Pallof vertical con banda elástica",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y enrolla la banda elástica alrededor de un objeto resistente a la altura del pecho",
+    "Sujeta la banda elástica con ambas manos y aléjate del punto de anclaje, creando tensión en la banda elástica",
+    "Colócate perpendicular al punto de anclaje, con el costado mirando hacia la banda elástica",
+    "Extiende los brazos rectos al frente, manteniendo las manos a la altura del pecho",
+    "Activa el core y empuja la banda elástica alejándola del pecho, extendiendo totalmente los brazos",
+    "Mantén la posición durante unos segundos, luego acerca lentamente la banda elástica de nuevo hacia el pecho",
+    "Repite el número deseado de repeticiones, luego cambia de lado"
+  ],
+  "aliases": [
+    "banda vertical pallof press"
+  ],
+  "sourceHash": {
+    "name": "d7635e45881f5ccdd8c7ecece545476f9d0f6262149ff6618b75b66c51cc0e26",
+    "instructions": "31b71ddbacc5b3da2caf55684118a3715942b861f76b9fe8c8e0f9e6ada5cc6b"
+  }
+}

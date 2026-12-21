@@ -1,0 +1,18 @@
+{
+  "name": "Pronação deitado no chão com halteres",
+  "instructions": [
+    "Deite-se reto no chão de bruços e com os braços estendidos retos à sua frente, segurando um haltere em cada mão",
+    "Gire as palmas das mãos para que fiquem viradas para baixo em direção ao chão",
+    "Mantendo os braços retos, levante os halteres do chão contraindo os antebraços",
+    "Continue levantando até que seus antebraços estejam totalmente contraídos e os halteres estejam na altura dos ombros",
+    "Segure por um momento, depois abaixe lentamente os halteres de volta até a posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter deitado pronação chão"
+  ],
+  "sourceHash": {
+    "name": "6e27575ab1c7f57d46ef3b4634130558725b5a3777dd8856971a238aad56c5a1",
+    "instructions": "359f22a548a74a3ef8a2db0aac95cae4bd33a6553b7fa31a9424dcf7703697f8"
+  }
+}

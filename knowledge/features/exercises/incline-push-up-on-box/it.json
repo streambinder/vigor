@@ -1,0 +1,16 @@
+{
+  "name": "Piegamenti sulle braccia inclinati (su box)",
+  "instructions": [
+    "Appoggia le mani sul bordo di un box o di una superficie rialzata, leggermente più larghe della larghezza spalle.",
+    "Distendi le gambe dietro di te, appoggiandoti sulle punte dei piedi, creando una linea retta dalla testa ai talloni.",
+    "Abbassa il petto verso il box flettendo i gomiti a 45 gradi, mantenendo il corpo in linea retta.",
+    "Fai una pausa per un momento in basso, poi spingiti di nuovo fino alla posizione di partenza distendendo le braccia."
+  ],
+  "aliases": [
+    "inclinato spinta su box"
+  ],
+  "sourceHash": {
+    "name": "bc10d4b67f18202680347341d4d45b097d45b409c764203bc97b63ebb307e450",
+    "instructions": "254a492a14d9948a284371f0ac059fd5ff976b633878b28bbe820479cd851965"
+  }
+}

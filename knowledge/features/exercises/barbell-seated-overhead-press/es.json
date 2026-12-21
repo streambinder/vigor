@@ -1,0 +1,17 @@
+{
+  "name": "Press por encima de la cabeza sentado con barra",
+  "instructions": [
+    "Siéntate en un banco con la espalda recta y los pies planos en el suelo.",
+    "Sujeta la barra con un agarre prono ligeramente más ancho que a la anchura de los hombros.",
+    "Levanta la barra del rack hasta la altura de los hombros, con tus codos flexionados y las palmas hacia adelante.",
+    "Empuja la barra recta hacia arriba por encima de la cabeza extendiendo totalmente tus brazos, sin abrir excesivamente tus codos.",
+    "Haz una pausa por un momento en la parte superior, luego baja lentamente la barra de vuelta a la altura de los hombros."
+  ],
+  "aliases": [
+    "barra sentado sobre la cabeza press"
+  ],
+  "sourceHash": {
+    "name": "d7a2ed2a84a70699dd27f7589417c501353a0bac99d1db3e2e4709b03cbdabe4",
+    "instructions": "53820b51696da997f241844a3c7e6af6f45748cacb32e9eaa902e601794c1878"
+  }
+}

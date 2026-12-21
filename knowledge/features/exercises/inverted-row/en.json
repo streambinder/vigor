@@ -1,0 +1,34 @@
+{
+  "id": "inverted-row",
+  "name": "Inverted Row",
+  "equipment": [
+    "pull-up bar",
+    "power rack"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Set up a bar at waist height or use a suspension trainer.",
+    "Stand facing the bar or suspension trainer, with your feet shoulder-width apart.",
+    "Grab the bar or handles with an overhand grip, slightly wider than shoulder-width apart.",
+    "Lean back with your heels on the ground, keeping your body in a straight line.",
+    "Pull your chest to the bar or handles.",
+    "Pause at the top, squeezing your shoulder blades together, then slowly lower yourself back to the starting position."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

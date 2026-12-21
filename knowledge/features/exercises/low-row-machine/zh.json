@@ -1,0 +1,16 @@
+{
+  "name": "低位划船机",
+  "instructions": [
+    "坐在胸部支撑低位划船机上，挺胸。",
+    "将把手拉到身体两侧。",
+    "收紧肩胛骨。",
+    "受控地返回。"
+  ],
+  "aliases": [
+    "低 划船 器械"
+  ],
+  "sourceHash": {
+    "name": "c5f90687c85fcadb8db2162dca5022645d549c51398f0ed71f6d95ba4ff5c20e",
+    "instructions": "491ed17ccee483a06fc5a5a972e60b7f1354a639b3dd355835f25bd60fa5ac81"
+  }
+}

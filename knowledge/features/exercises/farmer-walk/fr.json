@@ -1,0 +1,19 @@
+{
+  "name": "Marche du fermier",
+  "instructions": [
+    "Tenez-vous debout entre deux haltères lourds ou kettlebells",
+    "Descendez en squat et saisissez une charge dans chaque main avec une prise ferme",
+    "Relevez-vous bien droit, les épaules en arrière et la sangle abdominale engagée",
+    "Marchez vers l'avant avec des pas contrôlés et réguliers",
+    "Gardez votre posture buste droit et évitez de pencher d'un côté ou de l'autre",
+    "Marchez sur la distance ou pendant la durée souhaitée",
+    "Posez soigneusement les charges en descendant en squat, sans vous pencher à la taille"
+  ],
+  "aliases": [
+    "farmer marche"
+  ],
+  "sourceHash": {
+    "name": "9bcb08a45718f0df0586da1a6c78e59898c228236e5da36bd4d221a6224cac5f",
+    "instructions": "85503364ef56dcb43b85b8f5d561628b99b421827bcc0f29c341461b5db20029"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Zancada hacia atrás con barra",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y una barra apoyada en la parte superior de la espalda, manteniendo el torso erguido.",
+    "Da un paso hacia atrás con el pie derecho, apoyando la parte anterior del pie.",
+    "Flexiona ambas rodillas para bajar el cuerpo hasta que el muslo izquierdo quede paralelo al suelo, manteniendo la rodilla delantera sobre el tobillo y bajando la rodilla trasera directamente hacia abajo.",
+    "Empuja con el talón izquierdo para volver a la posición inicial.",
+    "Repite con la otra pierna."
+  ],
+  "aliases": [
+    "barra posterior zancada"
+  ],
+  "sourceHash": {
+    "name": "388d6a8b8c755c2cb63588a15442b506df34912212f8ccae7c44b062ccf8ef9c",
+    "instructions": "ac74f1573d9956a8b95a7e13b69582a0c5710c6e0a9fed9edb9c00ee7f824dca"
+  }
+}

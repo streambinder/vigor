@@ -1,0 +1,17 @@
+{
+  "name": "Bottoms-Up",
+  "instructions": [
+    "Allongez-vous à plat sur le dos, les jambes tendues et les bras le long du corps",
+    "Fléchissez les genoux et ramenez-les vers vos pectoraux, en gardant les pieds hors du sol",
+    "En engageant vos abdos, soulevez les hanches du sol, en ramenant les genoux vers la tête",
+    "Faites une pause un instant en haut, puis redescendez lentement les hanches à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haut"
+  ],
+  "sourceHash": {
+    "name": "b7952596edd83ba37d83801cbac529d2c7c9a4bfa7ad35939557452ed54c69b5",
+    "instructions": "9b6c7455db2257d7e84148c7328fdf9cf0a46376cc9f16bb5f011f20124c36e7"
+  }
+}

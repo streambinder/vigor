@@ -1,0 +1,17 @@
+{
+  "name": "Sentadilla pistol con pesa rusa",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, sosteniendo una pesa rusa al frente del pecho con ambas manos.",
+    "Levanta el pie izquierdo del suelo y extiéndelo hacia adelante, manteniéndolo paralelo al suelo.",
+    "Manteniendo el pecho erguido y el core activado, baja lentamente en sentadilla sobre la pierna derecha, empujando la rodilla derecha hacia afuera sobre los dedos de los pies, con el pie derecho plano y la pierna izquierda extendida.",
+    "Haz una pausa en la parte inferior, luego empuja con el talón derecho para volver a la posición inicial.",
+    "Completa tus repeticiones, luego cambia de pierna."
+  ],
+  "aliases": [
+    "kettlebell pistol sentadilla"
+  ],
+  "sourceHash": {
+    "name": "c0f54bc83845de41d93f6fdb480c2bb2c29fa957959d884409fa2dce26fb974c",
+    "instructions": "96ee2f4d431793e95f4d56d70bbb3fb12edc290fd345f008d6bdb71e1907b962"
+  }
+}

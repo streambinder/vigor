@@ -1,0 +1,16 @@
+{
+  "name": "屈臂俄式挺身",
+  "instructions": [
+    "双手支撑身体水平悬空，手臂弯曲",
+    "保持身体与地面平行",
+    "夹肘并向前倾，肘部约为90度角",
+    "保持至规定时间"
+  ],
+  "aliases": [
+    "屈 臂 俄挺"
+  ],
+  "sourceHash": {
+    "name": "ee3c7874a20f1f69cb3f668847084d128f406ebc7ba9a72a3881f422d615bd84",
+    "instructions": "ecdc5f71f19e670e214c9c29677e6d4ff3cca32d12611fcc56bf339918af92eb"
+  }
+}

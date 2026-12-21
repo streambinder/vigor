@@ -1,0 +1,13 @@
+{
+  "name": "Salida de velocista en TRX",
+  "instructions": [
+    "Sujeta los agarres del TRX en posición de zancada",
+    "Inclínate hacia adelante con el peso sobre la pierna delantera",
+    "Sube explosivamente la rodilla trasera hacia el pecho",
+    "Vuelve a la zancada y repite"
+  ],
+  "sourceHash": {
+    "name": "a8f45be1604cd79858b4272cada6ccf05dae1ee1542b9deb2e298a7aaa7eb14b",
+    "instructions": "ef69ca7af29c48b2129f3a4b19ad29c7549445b8c150e7dfc9dc7d37bb65f82d"
+  }
+}

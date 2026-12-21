@@ -1,0 +1,16 @@
+{
+  "name": "Stacco da terra a una gamba con palla medica",
+  "instructions": [
+    "Stai in piedi su una gamba e tieni la palla con entrambe le mani vicino al corpo.",
+    "Spingi le anche indietro con la schiena piana, flettendoti in avanti e abbassando la palla verso terra.",
+    "Estendi la gamba libera dietro di te per l'equilibrio mentre ti fletti.",
+    "Spingi le anche in avanti per tornare in piedi, contraendo i glutei al lockout."
+  ],
+  "aliases": [
+    "palla medica palla singolo gamba stacco da terra"
+  ],
+  "sourceHash": {
+    "name": "d14b17406c9b7d985500f3f3a37e007228298c6c10c458ef41d3a169e877a5c5",
+    "instructions": "1fa3862db4fd1a4eedd8edfdf32208f53504134b3a4baa85a76079e54237d8c6"
+  }
+}

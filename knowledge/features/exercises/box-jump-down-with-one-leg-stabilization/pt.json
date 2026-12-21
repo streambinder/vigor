@@ -1,0 +1,18 @@
+{
+  "name": "Salto da Caixa para Baixo com Estabilização com Uma Perna",
+  "instructions": [
+    "Fique em pé na frente de uma caixa ou plataforma com os pés afastados na largura dos ombros",
+    "Flexione os joelhos e salte na caixa, aterrissando suavemente com um pé na caixa e o outro pé pendurado na borda",
+    "Estabilize-se na caixa com o pé que está nela, mantendo o outro pé fora do chão",
+    "Segure essa posição por alguns segundos, contraindo os músculos da panturrilha para manter o equilíbrio",
+    "Desça lentamente com o pé que está na caixa, voltando à posição inicial",
+    "Repita o exercício com a outra perna"
+  ],
+  "aliases": [
+    "caixa salto baixo um perna estabilização"
+  ],
+  "sourceHash": {
+    "name": "478ff64d455fab2085d0427cbaf7548e88bab27260aef721a15d4986cf07e2ee",
+    "instructions": "e665a7c0f69163c72d2d82247ff1ee84075ba2401caece843e8b26c818d13dcb"
+  }
+}

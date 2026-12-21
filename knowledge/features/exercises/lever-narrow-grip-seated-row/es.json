@@ -1,0 +1,19 @@
+{
+  "name": "Remo sentado con agarre cerrado en máquina de palanca",
+  "instructions": [
+    "Ajusta la altura del asiento y los reposapiés para asegurar una técnica correcta.",
+    "Siéntate en la máquina con los pies planos en los reposapiés y las rodillas ligeramente flexionadas.",
+    "Agarra los agarres con agarre cerrado, palmas enfrentadas.",
+    "Mantén la espalda recta y el pecho erguido, e inclínate ligeramente hacia adelante.",
+    "Tira de los agarres hacia el torso, aprieta los omóplatos entre sí.",
+    "Pausa por un momento en el punto máximo del movimiento.",
+    "Suelta lentamente los agarres con control y vuelve a la posición inicial."
+  ],
+  "aliases": [
+    "máquina estrecho agarre sentado remo"
+  ],
+  "sourceHash": {
+    "name": "d8cf55696cdcffa09d7aa1158facf6aeee7f995607a89c4d69ef1c4c689dbe12",
+    "instructions": "f6912fedc5ae23092a5b153290e47a6cdb2a220ca3c848e41594f662a436283e"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Press en el suelo a un brazo con barra",
+  "instructions": [
+    "Túmbate plano boca arriba en el suelo con las rodillas flexionadas y los pies planos en el suelo",
+    "Agarra la barra con una mano, palma hacia arriba, y extiende el brazo recto hacia arriba sobre el pecho",
+    "Baja lentamente la barra hacia el pecho, manteniendo el codo cerca del cuerpo",
+    "Pausa un momento en la parte inferior, luego empuja la barra de nuevo hacia arriba a la posición inicial",
+    "Repite el número deseado de repeticiones, luego cambia de brazo"
+  ],
+  "aliases": [
+    "barra un brazo suelo press"
+  ],
+  "sourceHash": {
+    "name": "0a3016becca0ad9bdaa30c80131422571f6d090051084b8824bbb21f39fc0f3f",
+    "instructions": "b35af449fc29c342e94d0532906bf451550df6c77ee29b5923abb3298bd9945a"
+  }
+}

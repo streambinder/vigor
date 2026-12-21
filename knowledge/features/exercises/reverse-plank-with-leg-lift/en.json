@@ -1,0 +1,32 @@
+{
+  "id": "reverse-plank-with-leg-lift",
+  "name": "Reverse Plank With Leg Lift",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Sit on the ground with your legs extended in front of you and your hands resting on the ground behind you, fingers pointing towards your feet.",
+    "Press through your hands and lift your hips off the ground into a reverse plank, keeping your body in a straight line and squeezing your glutes.",
+    "Brace your core and lift one leg off the ground, extending it straight up towards the ceiling without letting your hips sag.",
+    "Hold for a moment, then lower your leg back down.",
+    "Repeat with the other leg, continuing to alternate legs."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "duration"
+}

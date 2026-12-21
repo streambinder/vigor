@@ -1,0 +1,16 @@
+{
+  "name": "Press de hombros a un brazo con mancuerna",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y mantén una mancuerna en una mano a la altura de los hombros, con la palma hacia adelante, activando el core para evitar la inclinación lateral.",
+    "Empuja la mancuerna directamente hacia arriba hasta que el brazo esté totalmente extendido por encima de la cabeza.",
+    "Haz una pausa por un momento en la parte superior, luego baja lentamente la mancuerna de vuelta a la posición inicial.",
+    "Repite, luego cambia al otro brazo."
+  ],
+  "aliases": [
+    "mancuerna un brazo hombro press"
+  ],
+  "sourceHash": {
+    "name": "5e88ba7a8bcc6be810f76cef9cc6006caddac53daefe044c87bb398ccc90d659",
+    "instructions": "d5c2a9490b15d7fb06412c1abd482342951e2ea6422ed921a1b25459f065da83"
+  }
+}

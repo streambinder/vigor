@@ -1,0 +1,17 @@
+{
+  "name": "Pompe archer",
+  "instructions": [
+    "Commencez en position de pompe avec vos mains légèrement plus écartées que la largeur d'épaules.",
+    "Tendez un bras droit sur le côté, parallèle au sol.",
+    "Descendez votre corps en fléchissant le coude d'appui à environ 45 degrés, en gardant le dos droit et la sangle abdominale engagée.",
+    "Repoussez pour revenir à la position de départ.",
+    "Répétez de l'autre côté, en tendant le bras opposé, et continuez en alternance les côtés."
+  ],
+  "aliases": [
+    "archer poussée haut"
+  ],
+  "sourceHash": {
+    "name": "8da9f847d10e49bbc753b7cbc724acb04365a2948bc17cf216c7ccd32ec59217",
+    "instructions": "92de9958628da6fe46957d46487c35d6df5493fb9797dab6abcdd3782c57ab76"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Prensa de piernas con banda elástica",
+  "instructions": [
+    "Túmbate boca arriba manteniendo la banda elástica.",
+    "Coloca los pies en el bucle de la banda elástica.",
+    "Empuja los pies alejándolos para extender las piernas, empujando las rodillas hacia afuera y deteniéndote antes de que se bloqueen completamente.",
+    "Flexiona las rodillas para volver."
+  ],
+  "aliases": [
+    "banda pierna press"
+  ],
+  "sourceHash": {
+    "name": "8865f6686d25450bd97f6cd484e6aade85387d5866d866b823bcf7281a5446ef",
+    "instructions": "b187fa31f7d910eef9be01d35d7b3bf3744a8a9bdc169f5e445b63032c20b63a"
+  }
+}

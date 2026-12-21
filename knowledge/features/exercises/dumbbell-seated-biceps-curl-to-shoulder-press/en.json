@@ -1,0 +1,35 @@
+{
+  "id": "dumbbell-seated-biceps-curl-to-shoulder-press",
+  "name": "Dumbbell Seated Biceps Curl To Shoulder Press",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Sit on a bench with your back straight and feet flat on the ground, bracing your core and squeezing your glutes.",
+    "Hold a dumbbell in each hand with your palms facing forward and arms fully extended.",
+    "Keeping your elbows close to your sides, curl the dumbbells up towards your shoulders.",
+    "Once your forearms are vertical, rotate your wrists so that your palms are facing forward.",
+    "Press the dumbbells straight up overhead until your arms are fully extended.",
+    "Control the descent as you lower the dumbbells back to the starting position by reversing the movement."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

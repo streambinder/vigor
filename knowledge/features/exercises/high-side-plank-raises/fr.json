@@ -1,0 +1,16 @@
+{
+  "name": "Relevés en planche latérale haute",
+  "instructions": [
+    "Se mettre en position de planche latérale sur la main (pas sur l'avant-bras)",
+    "Descendre la hanche vers le sol",
+    "Relever la hanche jusqu'à la position alignée ou au-dessus de l'alignement",
+    "Répéter pour les répétitions prescrites, puis changer de côté"
+  ],
+  "aliases": [
+    "haut latéral planche élévations"
+  ],
+  "sourceHash": {
+    "name": "5b62923387ef79fbeb09164e2f2e2b8d6d9f95e02729d71dccdd5778c812dd1e",
+    "instructions": "3f7b68c66b290b781858c66030495b536f83bdcd7b75891ddbc7dacd6f5c1bd0"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Sollevamento gambe e anche su panca inclinata (gambe distese)",
+  "instructions": [
+    "Sdraiati su una panca inclinata con il dorso piatto contro la panca e le gambe distese dritte davanti a te",
+    "Appoggia le mani sui lati della panca per supporto",
+    "Contraendo gli addominali, solleva le gambe dalla panca, alzandole il più possibile mantenendole distese",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente le gambe fino alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "inclinato gamba anca alzata gamba teso"
+  ],
+  "sourceHash": {
+    "name": "1d50e8a0eab479e5b9476876572329a880b40ff116cd95f3ea4c392d5c53697a",
+    "instructions": "8ff1cf13fda9d88c66d271fbfb4834a26be8da45e3ae30f63540889dfcc770ab"
+  }
+}

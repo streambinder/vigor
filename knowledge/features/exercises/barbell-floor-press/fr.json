@@ -1,0 +1,17 @@
+{
+  "name": "Développé au sol à la barre",
+  "instructions": [
+    "Allongez-vous sur le dos au sol, genoux fléchis et pieds à plat",
+    "Tenez la barre au niveau des pectoraux avec une prise légèrement plus écartée que la largeur d'épaules",
+    "Descendez la barre jusqu'à ce que les triceps touchent le sol, en marquant une brève pause",
+    "Poussez la barre vers le haut jusqu'à l'extension complète des bras, avec contrôle",
+    "Gardez les omoplates serrées et la sangle abdominale engagée pendant tout le mouvement"
+  ],
+  "aliases": [
+    "barre sol développé"
+  ],
+  "sourceHash": {
+    "name": "7a6a15fe932a61cc67180570a3963596fee93b3a21df3ebc1aab2e7d36d7afcb",
+    "instructions": "eaa4467b5a5f4d0fa6e5c2e7857b254b5f2058610f8a3115cc45fcc5b45a6568"
+  }
+}

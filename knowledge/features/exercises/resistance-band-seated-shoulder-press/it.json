@@ -1,0 +1,16 @@
+{
+  "name": "Shoulder press da seduto con banda elastica",
+  "instructions": [
+    "Siediti su una sedia o una panca con la schiena dritta e i piedi piatti sul pavimento, contraendo il core e contraendo i glutei.",
+    "Tieni la banda elastica con entrambe le mani, palmi rivolti in avanti, e portala all'altezza delle spalle.",
+    "Spingi la banda dritta sopra la testa, estendendo completamente le braccia.",
+    "Fai una pausa per un momento in alto, poi controlla la discesa mentre abbassi lentamente la banda tornando all'altezza delle spalle."
+  ],
+  "aliases": [
+    "resistenza elastico seduto spalla spinta"
+  ],
+  "sourceHash": {
+    "name": "c562174b2a3e736c88dfb2a9812c089bc41ab52f8c07361ea8a4ad0767819901",
+    "instructions": "6b13833bcc573bb0619853395f9d77e1243a45d0a4bf8f9d193d48ce337bfd62"
+  }
+}

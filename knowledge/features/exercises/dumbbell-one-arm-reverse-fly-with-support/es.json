@@ -1,0 +1,18 @@
+{
+  "name": "Apertura inversa a un brazo con mancuerna (con apoyo)",
+  "instructions": [
+    "Siéntate en un banco con los pies planos en el suelo y la espalda recta.",
+    "Sostén una mancuerna en una mano con la palma hacia adentro.",
+    "Inclínate hacia adelante y coloca la mano libre en el banco para apoyo.",
+    "Mantén el brazo ligeramente flexionado y elévalo hacia el lado hasta que esté paralelo al suelo.",
+    "Haz una pausa por un momento en la parte superior, luego baja lentamente el brazo, controlando el estiramiento al bajar.",
+    "Cambia de brazo y repite."
+  ],
+  "aliases": [
+    "mancuerna un brazo inverso aperturas apoyo"
+  ],
+  "sourceHash": {
+    "name": "6a2d071faee9439ff8f7bfc0d14798b927dda972cc42035a55ebc49e293ac894",
+    "instructions": "3496f96cb1fca378d52ec402e3c5468f0f7d5296717659e4b3463d5445a20222"
+  }
+}

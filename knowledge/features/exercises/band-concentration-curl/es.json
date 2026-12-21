@@ -1,0 +1,18 @@
+{
+  "name": "Curl concentrado con banda elástica",
+  "instructions": [
+    "Siéntate en un banco o una silla con las piernas separadas y los pies planos en el suelo.",
+    "Sujeta un extremo de la banda elástica en la mano y pisa el otro extremo con el pie del mismo lado.",
+    "Inclínate ligeramente hacia adelante y apoya el codo en la parte interior del muslo, justo por encima de la rodilla.",
+    "Con la palma hacia arriba, lleva lentamente la mano hacia el hombro sin balancearte, manteniendo la parte superior del brazo inmóvil.",
+    "Haz una pausa y aprieta en la parte superior, luego baja lentamente la mano de nuevo a la posición inicial.",
+    "Completa tus repeticiones y luego cambia de lado."
+  ],
+  "aliases": [
+    "banda concentración curl"
+  ],
+  "sourceHash": {
+    "name": "2a45c9da2d47d444109a180098511b6ab731494c613e4d3dbd9aa25e8e0bafb3",
+    "instructions": "6e602a48e3149c10b1a9870075bc7862e0e1e0923f7e41a2b6d36b01238e5e15"
+  }
+}

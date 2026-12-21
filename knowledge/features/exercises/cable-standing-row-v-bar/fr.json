@@ -1,0 +1,17 @@
+{
+  "name": "Rowing debout à la poulie (barre en V)",
+  "instructions": [
+    "Tenez-vous debout face à la poulie, pieds écartés à largeur d'épaules.",
+    "Saisissez l'accessoire barre en V en prise en pronation, paumes vers le bas.",
+    "Gardez le dos droit, la poitrine sortie et la sangle abdominale engagée.",
+    "Tirez la barre en V vers le corps, en contractant fort les omoplates l'une contre l'autre.",
+    "Faites une pause un instant au sommet du mouvement, puis contrôlez le retour en relâchant lentement la tension jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "poulie debout tirage v barre"
+  ],
+  "sourceHash": {
+    "name": "e3c4c1f9980ce24c9608931f2a61694fb758ccbe0a7f2bf4775f6e94700b85ba",
+    "instructions": "461a1d61ef2f7dc1ce28a98cec74491b5c62b18956f2f51f0fab7674d4f027e6"
+  }
+}

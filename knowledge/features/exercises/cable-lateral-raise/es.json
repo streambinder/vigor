@@ -1,0 +1,16 @@
+{
+  "name": "Elevación lateral en polea",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y agarra los agarres de la polea con agarre prono.",
+    "Mantén los brazos rectos y el core activado.",
+    "Guiando con los codos, no con las manos, eleva los brazos hacia los lados hasta la altura de los hombros, hasta que estén paralelo al suelo.",
+    "Pausa un momento arriba, luego controla la fase negativa mientras bajas lentamente los brazos de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "polea lateral elevación"
+  ],
+  "sourceHash": {
+    "name": "b57611e23fb89b1528ffe9c038d53d20c98a7fda7183cdcb6088cdbfb6771176",
+    "instructions": "0e3289afd9ee5ed3c6bd5dc774608f732969ebcf5f96b252c59efb0bd9ff3b53"
+  }
+}

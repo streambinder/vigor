@@ -1,0 +1,18 @@
+{
+  "name": "Giro sentado con barra",
+  "instructions": [
+    "Siéntate en un banco plano con los pies planos en el suelo y las rodillas flexionadas",
+    "Sujeta una barra con ambas manos al frente de tu pecho, manteniendo tus codos ligeramente flexionados",
+    "Activa el core y gira lentamente tu torso hacia un lado, manteniendo la espalda recta",
+    "Haz una pausa por un momento al final del giro, luego gira lentamente de vuelta a la posición inicial",
+    "Repite el giro hacia el otro lado",
+    "Continúa alternando lados el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "barra sentado giro"
+  ],
+  "sourceHash": {
+    "name": "abf240fb7ce5d29a679c9bcc45bbc02f519d677be6d4c38a4d3e5c61be85a87d",
+    "instructions": "9c3d3e0bb45ed287cb68822faae91adcacc6adae2f936bf968fb2e9218b6bfc2"
+  }
+}

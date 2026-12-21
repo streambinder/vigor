@@ -1,0 +1,30 @@
+{
+  "id": "medicine-ball-dead-bug",
+  "name": "Medicine Ball Dead Bug",
+  "equipment": [
+    "medicine ball"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie on back holding ball over chest",
+    "Lift legs with knees at 90 degrees",
+    "Lower opposite arm and leg while holding ball",
+    "Return and alternate sides"
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "either"
+}

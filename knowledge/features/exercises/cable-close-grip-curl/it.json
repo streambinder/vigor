@@ -1,0 +1,19 @@
+{
+  "name": "Curl con presa stretta ai cavi",
+  "instructions": [
+    "Fissa una barra dritta a una macchina ai cavi con puleggia bassa.",
+    "Stai in piedi di fronte alla macchina con i piedi a larghezza spalle e le ginocchia leggermente flesse.",
+    "Afferra la barra con presa supina, mani a larghezza spalle.",
+    "Mantieni i gomiti stretti lungo i fianchi e la parte superiore delle braccia ferma per tutto il movimento.",
+    "Espira e fletti la barra verso le spalle senza oscillare, contraendo i bicipiti.",
+    "Fai una pausa in alto, contraendo i bicipiti.",
+    "Inspira e abbassa lentamente la barra alla posizione di partenza, distendendo completamente le braccia."
+  ],
+  "aliases": [
+    "cavo stretto presa curl"
+  ],
+  "sourceHash": {
+    "name": "9a9da3af6559680fe83b472dc767d87f9212f415caafb7e75b9c167867263689",
+    "instructions": "644a973ade4897a32618ec40b6957e5271a74f6a71540bdbacb2a713bcf6e164"
+  }
+}

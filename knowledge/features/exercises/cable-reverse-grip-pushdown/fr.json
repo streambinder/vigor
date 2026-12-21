@@ -1,0 +1,19 @@
+{
+  "name": "Extension triceps à la poulie haute prise inversée",
+  "instructions": [
+    "Fixez une barre droite à une poulie haute",
+    "Tenez-vous debout face à la machine, les pieds écartés à largeur d'épaules",
+    "Saisissez la barre avec une prise en supination, paumes vers le haut, et les mains écartées à largeur d'épaules",
+    "Gardez les coudes près du corps et les bras immobiles pendant tout l'exercice",
+    "En utilisant les triceps, poussez la barre vers le bas jusqu'à ce que les bras soient complètement tendus et les triceps contractés",
+    "Faites une pause un instant, puis revenez lentement la barre à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "poulie inversé prise pushdown"
+  ],
+  "sourceHash": {
+    "name": "515b2708709f62d07b3ea09d75a8c2a5c17272101e8492115f0aee377791c43c",
+    "instructions": "4d717737613cc454e0ef80b06e88ac2635437f055f87986550c5fcc42a6f82d0"
+  }
+}

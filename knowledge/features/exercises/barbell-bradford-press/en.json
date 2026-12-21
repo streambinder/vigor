@@ -1,0 +1,30 @@
+{
+  "id": "barbell-bradford-press",
+  "name": "Barbell Bradford Press",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Press barbell just over head",
+    "Lower behind head to upper back",
+    "Press back over head",
+    "Lower to front and repeat"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

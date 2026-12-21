@@ -1,0 +1,18 @@
+{
+  "name": "Estensione per tricipiti inclinata ai cavi",
+  "instructions": [
+    "Regola la macchina ai cavi in posizione con puleggia bassa e collega una barra dritta.",
+    "Stai in piedi dando le spalle alla macchina con i piedi a larghezza spalle.",
+    "Afferra la barra con presa prona e distendi le braccia dritte sopra la testa.",
+    "Inclinati leggermente in avanti, mantenendo la schiena dritta e il core contratto.",
+    "Fletti i gomiti e abbassa la barra dietro la testa con controllo, mantenendo le braccia superiori vicino alle orecchie.",
+    "Fai una pausa per un momento, poi distendi le braccia tornando alla posizione di partenza, contraendo i tricipiti a completa estensione."
+  ],
+  "aliases": [
+    "cavo inclinato tricipiti estensione"
+  ],
+  "sourceHash": {
+    "name": "2e313e76a3ef1b2ade8483f9125cd808a6f9ceeeaf4f4b35087f3ecb318f6d13",
+    "instructions": "944f9f5714ade7acf5f004c677a76e8f6b0248d72e3de2f506641ddbe18bdd8b"
+  }
+}

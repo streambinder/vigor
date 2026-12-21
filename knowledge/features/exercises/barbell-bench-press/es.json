@@ -1,0 +1,19 @@
+{
+  "name": "Press de banca con barra",
+  "instructions": [
+    "Túmbate plano en un banco con los pies planos en el suelo, retrae los omóplatos y arquea la parte superior de la espalda.",
+    "Agarra la barra con agarre prono ligeramente más ancho que a la anchura de los hombros.",
+    "Levanta la barra del rack y manténla directamente por encima del pecho con los brazos totalmente extendidos.",
+    "Baja la barra lentamente hasta la mitad del pecho, manteniendo los codos pegados al cuerpo a unos 45 grados.",
+    "Pausa un momento cuando la barra toque el pecho.",
+    "Empuja los pies contra el suelo y empuja la barra de nuevo hacia arriba a la posición inicial extendiendo los brazos."
+  ],
+  "aliases": [
+    "bilanciere panca spinta",
+    "press de banca"
+  ],
+  "sourceHash": {
+    "name": "9903dbd0d62cfc8f1a2486ea5e2b6fc8b8acfeee9627326bdd1d3cab206a51e0",
+    "instructions": "89796f32fe56176b7f18a53c0b3cb8ca20605ebdf694c39dc61178c6aa528dff"
+  }
+}

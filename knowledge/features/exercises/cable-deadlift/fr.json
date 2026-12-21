@@ -1,0 +1,17 @@
+{
+  "name": "Soulevé de terre à la poulie",
+  "instructions": [
+    "Tenez-vous debout face à la poulie, les pieds écartés à largeur d'épaules.",
+    "Poussez vos hanches vers l'arrière avec le dos à plat, en fléchissant aux hanches et aux genoux et en abaissant votre torse jusqu'à ce que votre dos soit parallèle au sol.",
+    "Saisissez les poignées du câble avec une prise en pronation, en gardant vos bras tendus et vos épaules en arrière.",
+    "Engagez vos fessiers et vos ischio-jambiers pour soulever les poignées près de votre corps, en tendant vos hanches et en vous redressant debout.",
+    "Faites une pause en haut et contracter fort vos fessiers au verrouillage, puis abaissez lentement les poignées près de votre corps jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "poulie soulevé de terre"
+  ],
+  "sourceHash": {
+    "name": "cf6132b88b613b8e76465487ec775c53ec9719aae75e5664794abcc19453bf17",
+    "instructions": "8acb8417c4c23d9d5cfd6b4c3c588a20799df3c4ad551187f634e5a59c3d256b"
+  }
+}

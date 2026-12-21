@@ -1,0 +1,17 @@
+{
+  "name": "Rematore con manubri su panca inclinata",
+  "instructions": [
+    "Regola una panca inclinata a un angolo di 45 gradi.",
+    "Prendi un manubrio in ciascuna mano e siediti sulla panca con il petto contro la parte inclinata.",
+    "Distendi completamente le braccia, lasciando pendere i manubri dritti verso il basso dalle spalle.",
+    "Tira i manubri verso il petto, contraendo le scapole una verso l'altra.",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente i manubri fino alla posizione di partenza."
+  ],
+  "aliases": [
+    "manubrio inclinato rematore"
+  ],
+  "sourceHash": {
+    "name": "6e039e87b5a44b9e01ae06eba02b19c6d211dfaa23f1be59b99c9d12f0367fe4",
+    "instructions": "a75426dade4140bf58a2b2ee1b4cdcd0510deef99dcdec60a78d13a80700ed70"
+  }
+}

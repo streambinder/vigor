@@ -1,0 +1,16 @@
+{
+  "name": "Fondo sentado en máquina de palanca",
+  "instructions": [
+    "Ajusta la altura del asiento de modo que tus pies estén planos en el suelo y tus rodillas estén en un ángulo de 90 grados.",
+    "Agarra los agarres con las palmas hacia abajo y los brazos totalmente extendidos.",
+    "Baja lentamente tu cuerpo flexionando los codos, manteniendo los codos moviéndose hacia atrás, hasta que tus brazos superiores estén paralelos al suelo.",
+    "Pausa un momento, luego empuja tu cuerpo de vuelta a la posición inicial estirando los brazos."
+  ],
+  "aliases": [
+    "máquina sentado fondos"
+  ],
+  "sourceHash": {
+    "name": "3052151c0bf39bcea696c7b0eb2e8a0a6d02df3e0f6c1d2fcdba69c9b18069f6",
+    "instructions": "4d9aba03aa549573a434281a05403b055504a35b8704e3c5949e52e691b7a9d7"
+  }
+}

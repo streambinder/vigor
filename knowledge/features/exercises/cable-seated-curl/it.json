@@ -1,0 +1,17 @@
+{
+  "name": "Curl ai cavi da seduto",
+  "instructions": [
+    "Siediti su una macchina ai cavi con i piedi piatti sul pavimento e la schiena dritta.",
+    "Afferra l'attacco del cavo con presa supina, palmi rivolti in alto e braccia completamente distese.",
+    "Mantenendo le braccia superiori ferme e i gomiti bloccati lungo i fianchi, espira e solleva l'attacco del cavo verso le spalle senza oscillare, contraendo i bicipiti.",
+    "Fai una pausa per un momento in alto nel movimento, contraendo i bicipiti.",
+    "Inspira e abbassa lentamente l'attacco del cavo fino alla posizione di partenza, distendendo completamente le braccia."
+  ],
+  "aliases": [
+    "cavo seduto curl"
+  ],
+  "sourceHash": {
+    "name": "afdd2eb50fb315acfa510553c11142c04ba29f0ef2a4f7b358927c7bbccc3571",
+    "instructions": "6698eaeddcb9a94291a10e679faed57387d65f163b546db72bae099bf00e6d81"
+  }
+}

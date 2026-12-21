@@ -1,0 +1,33 @@
+{
+  "id": "intermediate-hip-flexor-and-quad-stretch",
+  "name": "Intermediate Hip Flexor And Quad Stretch",
+  "equipment": [
+    "rope"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand upright with your feet shoulder-width apart",
+    "Hold onto a stable object for support",
+    "Bend your right knee and bring your right foot towards your glutes, grabbing the rope with your right hand",
+    "Slowly pull your right foot towards your glutes, feeling a stretch in your right quad",
+    "Hold the stretch for 20-30 seconds",
+    "Release the stretch and repeat on the left side"
+  ],
+  "difficulty": 30,
+  "is_mobility": true,
+  "mode": "duration"
+}

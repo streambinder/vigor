@@ -1,0 +1,18 @@
+{
+  "name": "Press de banca inclinado con agarre cerrado con barra",
+  "instructions": [
+    "Ajusta un banco inclinado en un ángulo de 45 grados.",
+    "Túmbate en el banco con los pies planos en el suelo y retrae los omóplatos contra el banco.",
+    "Agarra la barra con agarre cerrado, ligeramente más estrecho que a la anchura de los hombros.",
+    "Saca la barra y bájala lentamente hacia el pecho, manteniendo los codos cerca del cuerpo a unos 45 grados.",
+    "Pausa un momento cuando la barra toque el pecho.",
+    "Empuja con el pecho para subir la barra de nuevo a la posición inicial, extendiendo totalmente los brazos."
+  ],
+  "aliases": [
+    "barra inclinado cerrado agarre banco press"
+  ],
+  "sourceHash": {
+    "name": "f45471404515b8c4acd4ce553c03d4531f98babaa1a3a052ab3e8783b9d80a92",
+    "instructions": "127564f60fa24642b0ddcd1c303d9d8511b9085b034b0e367daac2bea0e7a731"
+  }
+}

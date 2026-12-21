@@ -1,0 +1,37 @@
+{
+  "id": "cable-standing-twist-row-v-bar",
+  "name": "Cable Standing Twist Row (V-Bar)",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Attach a v-bar to a cable machine at chest height.",
+    "Stand facing the machine with feet shoulder-width apart and grasp the v-bar with an overhand grip, palms down.",
+    "Step back to create tension, keeping your back straight, chest tall, and core engaged.",
+    "Pull the v-bar toward your torso by retracting your shoulder blades and bending your elbows.",
+    "As you pull, twist your torso to one side and squeeze your shoulder blades together.",
+    "Pause, feeling the contraction in your upper back.",
+    "Slowly return to the start with control, untwisting your torso, and alternate the twisting direction each rep."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Rosca martelo de bruços com um braço e haltere",
+  "instructions": [
+    "Deite-se de bruços em um banco reto com um haltere em uma mão, palma virada para o corpo e braço totalmente estendido.",
+    "Mantenha o braço superior parado com o cotovelo preso ao lado do corpo e faça a rosca com o haltere em direção ao ombro sem balançá-lo, contraindo os bíceps.",
+    "Faça uma pausa e contraia no topo, depois lentamente abaixe o haltere de volta à posição inicial.",
+    "Repita, depois troque de braço."
+  ],
+  "aliases": [
+    "halter um braço pronado martelo rosca"
+  ],
+  "sourceHash": {
+    "name": "aa79341f1a2c808fc24010da661a370ea0ad2c0b09822a229703f0d9ba336fe8",
+    "instructions": "cf0d1d9c91541514b430ee4920768cc6101c1fbc3f7e0716749d1edea9f861b7"
+  }
+}

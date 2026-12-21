@@ -1,0 +1,31 @@
+{
+  "id": "ab-wheel-rollout",
+  "name": "Ab Wheel Rollout",
+  "equipment": [
+    "wheel roller"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Kneel on the floor and grasp the ab wheel handles with both hands, positioning the wheel directly below your shoulders.",
+    "Brace your core and slowly roll the wheel forward, extending your body.",
+    "Keep your back flat and do not let your back or hips sag.",
+    "Roll out as far as you can control while maintaining a flat back.",
+    "Squeeze your abs to pull the wheel back to the starting position."
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "either"
+}

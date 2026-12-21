@@ -1,0 +1,18 @@
+{
+  "name": "Sollevamento Anche con Rotazione",
+  "instructions": [
+    "Sdraiati sulla schiena con le ginocchia piegate e i piedi piatti sul pavimento",
+    "Posiziona le mani lungo i fianchi per il supporto",
+    "Attiva i glutei e solleva le anche dal pavimento, formando una linea dritta dalle ginocchia alle spalle",
+    "Mantenendo le anche sollevate, ruota la parte inferiore del corpo verso il lato destro, portando le ginocchia verso il pavimento",
+    "Torna alla posizione di partenza e ripeti la rotazione verso il lato sinistro",
+    "Continua alternando le rotazioni per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "torsione anca sollevamento"
+  ],
+  "sourceHash": {
+    "name": "1e5038da5c06afab1520a8c53d05a8044405a9c70d9e7bd1e83809eded151cef",
+    "instructions": "98f1057234842c09d4f380358f8d717221582e1f0db84cffbb015eea1926818c"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "seated-side-crunch-wall",
+  "name": "Seated Side Crunch (Wall)",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on the floor with your back against a wall and your legs extended in front of you.",
+    "Bend your knees and place your feet flat on the floor, hip-width apart.",
+    "Place your hands behind your head with your elbows pointing outwards.",
+    "Engage your abs and exhale as you lean to one side, bringing your elbow towards your hip.",
+    "Pause for a moment, then return to the starting position.",
+    "Repeat on the other side, continuing to alternate sides."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Fondo inverso",
+  "instructions": [
+    "Colócate entre dos barras paralelas con los brazos totalmente extendidos y el cuerpo recto.",
+    "Baja el cuerpo flexionando los codos, manteniéndolos orientados hacia atrás, hasta que los brazos superiores estén paralelos al suelo.",
+    "Pausa un momento en la parte inferior.",
+    "Empújate de nuevo hasta la posición inicial estirando los brazos."
+  ],
+  "aliases": [
+    "inverso fondos"
+  ],
+  "sourceHash": {
+    "name": "84fd24026ad0efc459260166d004aa17627dca4f4edd1a5da60af898347ad766",
+    "instructions": "381fe53f49c88eb817c072df6c835a9e75d6bc8d60850368125c66ff95150f17"
+  }
+}

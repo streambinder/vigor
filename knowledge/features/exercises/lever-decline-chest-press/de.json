@@ -1,0 +1,18 @@
+{
+  "name": "Hebel-Negativbankdrücken",
+  "instructions": [
+    "Stelle die Sitzhöhe und Rückenlehne der Hebelmaschine auf eine bequeme Position ein.",
+    "Sitze auf der Maschine mit deinem Rücken gegen die Rückenlehne, Schulterblätter zurückgezogen und deinen Füßen flach auf dem Boden.",
+    "Greife die Griffe mit Obergriff, Hände etwas weiter als schulterbreit auseinander.",
+    "Drücke über deine Brust, um die Griffe nach vorne und weg von deinem Körper zu drücken, bis deine Arme vollständig gestreckt sind.",
+    "Senke die Griffe langsam zurück zu deiner Brust, halte deine Ellenbogen leicht gebeugt.",
+    "Pausiere kurz in der unteren Position, dann drücke die Griffe zurück zur Startposition."
+  ],
+  "aliases": [
+    "Maschine negativ Brust Drücken"
+  ],
+  "sourceHash": {
+    "name": "26e957aabda446526e8fdd2a2211fd5fb1ea1a4450b66a6c2ad93d874f63fe02",
+    "instructions": "a7f1625467a133452d8bfa243f68318a7a341ae78b40ab33ff6666c6f04c2b10"
+  }
+}

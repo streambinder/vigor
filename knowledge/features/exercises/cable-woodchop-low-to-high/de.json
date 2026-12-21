@@ -1,0 +1,16 @@
+{
+  "name": "Woodchop am Kabelzug von tief zu hoch",
+  "instructions": [
+    "Stelle das Kabel auf tiefe Position",
+    "Stehe seitlich und greife den Griff mit beiden Händen",
+    "Ziehe diagonal nach oben über den Körper zur gegenüberliegenden Schulter",
+    "Kontrolliere die Rückkehr und wiederhole"
+  ],
+  "aliases": [
+    "Kabelzug woodchop tief hoch"
+  ],
+  "sourceHash": {
+    "name": "754924da8cd917ded1830c57718956eea6ff6e0f335eccdec7ef7982b0b6d9a8",
+    "instructions": "2c1013617573eaf83ffe98ec5fac44ff7c05b1255ba6132c8084c222c1a88908"
+  }
+}

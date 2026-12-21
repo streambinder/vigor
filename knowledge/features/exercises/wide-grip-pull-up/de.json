@@ -1,0 +1,16 @@
+{
+  "name": "Klimmzug im weiten Griff",
+  "instructions": [
+    "Hänge an einer Klimmzugstange im Dead Hang, Handflächen von dir weg und Hände weiter als schulterbreit auseinander.",
+    "Spanne deinen Core an und ziehe die Schulterblätter zusammen.",
+    "Ziehe deinen Körper zur Stange hoch, Ellenbogen nach unten zu den Hüften, bis dein Kinn über der Stange ist.",
+    "Senke deinen Körper kontrolliert zur Startposition ab."
+  ],
+  "aliases": [
+    "breit Griff Zug hoch"
+  ],
+  "sourceHash": {
+    "name": "80ceb85f143e9ffeeac03d9e39065d4928e9990e095d34c7cc6af307925708fd",
+    "instructions": "ca20c7f0ef19e12788806da34f3eafcb58ac38c46b4ab32fee71b75a471437bd"
+  }
+}

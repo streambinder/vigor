@@ -1,0 +1,16 @@
+{
+  "name": "Unterstützte Dip-Maschine",
+  "instructions": [
+    "Knie auf der Plattform und greife die Dip-Griffe.",
+    "Senke deinen Körper mit Unterstützung der Plattform ab, bis deine Oberarme parallel sind, und halte deine Ellenbogen nach hinten geführt.",
+    "Drücke dich nach oben, um deine Arme zu strecken.",
+    "Reduziere die Unterstützung, wenn sich deine Kraft verbessert."
+  ],
+  "aliases": [
+    "unterstützt Dip Maschine"
+  ],
+  "sourceHash": {
+    "name": "bcb71fdd648c8a01c6a13960c0e683628868999e9604ce358c101870617c3af4",
+    "instructions": "b3c673c96eddf614b1a28a09246646d3391288d10c5a52fabc11c25a9557932f"
+  }
+}

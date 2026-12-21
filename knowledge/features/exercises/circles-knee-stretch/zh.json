@@ -1,0 +1,16 @@
+{
+  "name": "膝盖绕圈拉伸",
+  "instructions": [
+    "双脚与肩同宽站立，双手放在髋部",
+    "膝盖略弯曲，脚跟抬离地面，用前脚掌保持平衡",
+    "保持膝盖弯曲，以画圈动作旋转膝盖，先顺时针再逆时针",
+    "进行至目标次数"
+  ],
+  "aliases": [
+    "绕环 膝 拉伸"
+  ],
+  "sourceHash": {
+    "name": "ca9148a912dc725c02bc92cd7f13982dc08a566f2c8cfc2efc1fda5bdc452178",
+    "instructions": "dfc2cb00dc018bb0e09a15c7080a73fcb1f455b64fe3a3962a4eb3911961dce8"
+  }
+}

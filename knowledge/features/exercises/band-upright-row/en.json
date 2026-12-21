@@ -1,0 +1,33 @@
+{
+  "id": "band-upright-row",
+  "name": "Band Upright Row",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Stand on the band with a narrow stance and keep your chest tall.",
+    "Hold the handles at your thighs.",
+    "Pull up along your body to chin level, squeezing your shoulder blades together.",
+    "Lower with control."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

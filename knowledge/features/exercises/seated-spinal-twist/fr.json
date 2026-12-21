@@ -1,0 +1,17 @@
+{
+  "name": "Torsion vertébrale assise",
+  "instructions": [
+    "S'asseoir au sol avec les jambes tendues devant",
+    "Plier le genou droit et placer le pied droit à l'extérieur de la cuisse gauche",
+    "Placer la main droite derrière pour le soutien",
+    "Tourner le torse vers la droite, en pressant le coude gauche contre le genou droit",
+    "Tenir pendant 20-30 secondes, puis changer de côté"
+  ],
+  "aliases": [
+    "assis spinal rotation"
+  ],
+  "sourceHash": {
+    "name": "f716f39b65f47addbf78f686a588ef201769c552bcd6f79c41c36082f6ae0ed2",
+    "instructions": "b59d3a27f8b8da851c052864f8eb309dd58fa5713a214e7f5a78faab2a616338"
+  }
+}

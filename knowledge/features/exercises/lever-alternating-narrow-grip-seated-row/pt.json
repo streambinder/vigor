@@ -1,0 +1,18 @@
+{
+  "name": "Remada sentada alternada com pegada fechada com alavanca",
+  "instructions": [
+    "Ajuste a altura do assento e a posição da plataforma para os pés para garantir o alinhamento adequado.",
+    "Sente-se na máquina com as costas retas, pés planos na plataforma para os pés, peito alto e ombros para trás.",
+    "Segure as manoplas com pegada fechada, palmas viradas uma para a outra.",
+    "Puxe uma manopla em direção ao tronco mantendo a outra manopla parada.",
+    "Aperte as escápulas uma contra a outra no final do movimento.",
+    "Controle o retorno ao trazer lentamente a manopla de volta à posição inicial, depois repita com o outro lado, alternando os lados."
+  ],
+  "aliases": [
+    "máquina alternado fechado pegada sentado remada"
+  ],
+  "sourceHash": {
+    "name": "9b561d9b069b1ec2d00e18f40fc78f59b8f91a1645bcd39add9f234606c7cf88",
+    "instructions": "e0195088a957b104d0405dd3a1d60d86530d41036ae82133f3992ef06b5b9d9c"
+  }
+}

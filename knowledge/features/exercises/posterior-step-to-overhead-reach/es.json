@@ -1,0 +1,19 @@
+{
+  "name": "Paso posterior a alcance por encima de la cabeza",
+  "instructions": [
+    "De pie con los pies a la anchura de las caderas y los brazos a los lados del cuerpo",
+    "Da un paso atrás con el pie derecho, apoyando la parte anterior del pie",
+    "Flexiona la rodilla izquierda y baja el cuerpo a una posición de zancada",
+    "Al bajar a la zancada, lleva simultáneamente los brazos por encima de la cabeza",
+    "Haz una pausa un momento en la parte inferior de la zancada, luego vuelve a la posición inicial empujando con el talón izquierdo y llevando el pie derecho hacia adelante",
+    "Repite el movimiento con el otro lado, dando un paso atrás con el pie izquierdo y flexionando la rodilla derecha",
+    "Continúa alternando lados el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "posterior step sobre la cabeza alcance"
+  ],
+  "sourceHash": {
+    "name": "bdf761af38b55b68ccfb31ae2a934d7651f625a6bc0c15ca15726b4320d844e7",
+    "instructions": "4353f8408add9a227d4de517ac63854de1fb9c44888e0909033b5f330e8576bd"
+  }
+}

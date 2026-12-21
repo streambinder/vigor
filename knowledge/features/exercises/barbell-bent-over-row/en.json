@@ -1,0 +1,34 @@
+{
+  "id": "barbell-bent-over-row",
+  "name": "Barbell Bent Over Row",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and knees slightly bent.",
+    "Bend forward at the hips, hinging with a flat, straight back and chest up.",
+    "Grasp the barbell with an overhand grip, hands slightly wider than shoulder-width apart.",
+    "Pull the barbell toward your lower chest or upper belly by retracting your shoulder blades and squeezing your back muscles.",
+    "Pause at the top with your shoulder blades squeezed, then slowly lower the barbell to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

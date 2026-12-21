@@ -1,0 +1,17 @@
+{
+  "name": "Lat machine frontale a leva",
+  "instructions": [
+    "Regola l'altezza del sedile e posizionati sulla macchina con le ginocchia sotto i cuscinetti e i piedi piatti a terra.",
+    "Afferra le maniglie con una presa prona, leggermente più larghe della larghezza spalle.",
+    "Siediti eretto, inclinato leggermente indietro, con il petto sollevato, le spalle indietro e una leggera curva nella zona lombare.",
+    "Attiva i dorsali e tira le maniglie verso il petto alto, contraendo le scapole.",
+    "Pausa in basso mentre contrai i dorsali, poi rilascia lentamente le maniglie per tornare alla posizione di partenza."
+  ],
+  "aliases": [
+    "macchina frontale pulldown"
+  ],
+  "sourceHash": {
+    "name": "364b34fe0a0a803b7ffbb4ea6b02d2b6a3bd6692445f697dd4880764d31415cc",
+    "instructions": "7173cba52475b355c3e2ac4ec72786ca09794698234a689964ccddc4a2f22335"
+  }
+}

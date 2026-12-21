@@ -1,0 +1,34 @@
+{
+  "id": "raise-single-arm-push-up",
+  "name": "Raise Single Arm Push-Up",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "chest",
+    "arms"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Start in a push-up position with your hands slightly wider than shoulder-width apart, your feet together, and your body in a straight line.",
+    "Extend one arm straight out to the side, parallel to the ground.",
+    "Lower your body toward the ground by bending your supporting elbow at 45 degrees, keeping your back straight and core engaged until your chest touches the floor.",
+    "Push back up to the starting position, using your chest muscles to lift your body.",
+    "Repeat with the other arm extended."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

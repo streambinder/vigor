@@ -1,0 +1,36 @@
+{
+  "id": "kettlebell-double-push-press",
+  "name": "Kettlebell Double Push Press",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push",
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Start by standing with your feet shoulder-width apart, holding a kettlebell in each hand at shoulder height",
+    "Bend your knees slightly and engage your core",
+    "Initiate the movement by explosively extending your hips, knees, and ankles, driving the kettlebells overhead",
+    "As the kettlebells reach the top, press them fully overhead, locking out your arms",
+    "Lower the kettlebells back to the starting position by bending your elbows and bringing them back down to shoulder height",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

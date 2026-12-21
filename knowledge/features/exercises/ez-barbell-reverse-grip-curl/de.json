@@ -1,0 +1,18 @@
+{
+  "name": "Curl mit EZ-Langhantel und umgekehrtem Griff",
+  "instructions": [
+    "Stehe aufrecht mit deinen Füßen schulterbreit auseinander und halte die EZ-Langhantel im Untergriff.",
+    "Halte deine Ellenbogen eng an deinem Oberkörper und deine Oberarme während der gesamten Übung ruhig.",
+    "Curle die Langhantel nach oben, ohne das Gewicht zu schwingen, indem du deinen Bizeps kontrahierst, während du ausatmest.",
+    "Hebe die Langhantel weiter, bis dein Bizeps vollständig kontrahiert ist und die Langhantel auf Schulterhöhe ist.",
+    "Halte die kontrahierte Position für eine kurze Pause, während du deinen Bizeps anspannst.",
+    "Beginne langsam, die Langhantel zurück in die Startposition zu bringen, während du einatmest."
+  ],
+  "aliases": [
+    "ez Langhantel umgekehrt Griff Curl"
+  ],
+  "sourceHash": {
+    "name": "f4e0cbff4ed973e98c44d23b87113abaacbfc90d416fec2031facd63997ab74c",
+    "instructions": "4bf244d2a41967537bb99172a2f70cb71635dfff6057076d9edee68ada2a5292"
+  }
+}

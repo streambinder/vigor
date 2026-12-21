@@ -1,0 +1,16 @@
+{
+  "name": "Elevación lateral posterior tumbado con mancuernas",
+  "instructions": [
+    "Túmbate boca abajo en un banco plano con una mancuerna en cada mano, palmas enfrentadas.",
+    "Extiende los brazos rectos hacia el suelo, manteniendo los codos ligeramente flexionados.",
+    "Activando los músculos de los hombros, guía con los codos, no con las manos, y levanta los brazos hacia los lados hasta que queden paralelos al suelo.",
+    "Haz una pausa un momento arriba y luego baja lentamente los brazos de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna tumbado posterior lateral elevación"
+  ],
+  "sourceHash": {
+    "name": "93dff229e2cc59c6b2ad0d5e002c14a14a0addabfdf9762aa7f931f231a81c88",
+    "instructions": "672a0bf3dae7ab8ff2fd79623d463146215a523ac7b8f4868382fde8ec4d4efb"
+  }
+}

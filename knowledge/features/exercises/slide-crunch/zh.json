@@ -1,0 +1,16 @@
+{
+  "name": "滑动卷腹",
+  "instructions": [
+    "仰卧，膝盖弯曲",
+    "卷腹起身时，双手沿地板向双脚滑动",
+    "沿大腿或越过膝盖尽可能远地伸展",
+    "滑回起始位置"
+  ],
+  "aliases": [
+    "滑动 卷腹"
+  ],
+  "sourceHash": {
+    "name": "9be51710da90ad831e0b1e5f4bb77f9cfb9526a9bb0a7aa8b600735a602fefd3",
+    "instructions": "5df71969b1b4c39a4b9585b8e3821e24e5ea17a0e19d2a75868d024e4d4fb4e3"
+  }
+}

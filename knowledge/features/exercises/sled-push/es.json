@@ -1,0 +1,19 @@
+{
+  "name": "Empuje de Trineo",
+  "instructions": [
+    "Carga el trineo con el peso deseado",
+    "Ponte de pie detrás del trineo y agarra los agarres a la altura del pecho o de la cintura",
+    "Inclínate hacia el trineo en un ángulo de 45 grados con los brazos extendidos",
+    "Empuja con las piernas, empujando el trineo hacia adelante",
+    "Da pasos cortos y potentes, manteniendo el core activado",
+    "Continúa empujando la distancia deseada",
+    "Descansa y repite el número deseado de series"
+  ],
+  "aliases": [
+    "trineo empuje"
+  ],
+  "sourceHash": {
+    "name": "07db9240a8fa403a543ea7e96ecc137852d2dbf96b84e1f4d747fa3af67adc85",
+    "instructions": "d54405ae7e425467ed919f76bb77f7df81a18cf9d909471d0982f8fda1926e8a"
+  }
+}

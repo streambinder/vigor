@@ -1,0 +1,18 @@
+{
+  "name": "Kabelzug Einarmiges Vorgebeugtes Rudern",
+  "instructions": [
+    "Stelle dich mit den Füßen schulterbreit auseinander vor einen Kabelzug.",
+    "Beuge deine Knie leicht und beuge dich aus der Hüfte nach vorne mit flachem Rücken.",
+    "Greife den Kabelgriff mit einer Hand, Handfläche nach innen, und strecke deinen Arm vollständig.",
+    "Ziehe den Griff zu deinem Körper, halte deinen Ellenbogen eng am Körper, bis deine Hand deine untere Brust erreicht, und ziehe deine Schulterblätter zusammen.",
+    "Pause für einen Moment, dann strecke deinen Arm langsam zurück zur Startposition.",
+    "Wechsle die Seite und wiederhole."
+  ],
+  "aliases": [
+    "Kabelzug ein Arm gebeugt Rudern"
+  ],
+  "sourceHash": {
+    "name": "763ca5213fe5a24b7a3a32fafc579d893f97c7912a4cdf4f04cab79873684f1f",
+    "instructions": "c038fc1c496fe2999da39f0a9f4a1d6ffe5cf850840a51f79e5afeefb144f1cd"
+  }
+}

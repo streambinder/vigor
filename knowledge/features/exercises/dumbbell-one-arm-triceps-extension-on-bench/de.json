@@ -1,0 +1,17 @@
+{
+  "name": "Kurzhantel Trizepsstrecken mit einem Arm (auf der Bank)",
+  "instructions": [
+    "Setze dich auf eine Bank, mit geradem Rücken und den Füßen flach auf dem Boden.",
+    "Halte eine Kurzhantel in einer Hand und lege deine andere Hand zur Unterstützung auf die Bank.",
+    "Hebe die Kurzhantel über Kopf und halte deinen Oberarm nah an deinem Kopf und deinen Ellenbogen nach vorne gerichtet.",
+    "Senke die Kurzhantel hinter deinen Kopf ab, indem du deinen Ellenbogen beugst, die Rückbewegung kontrollierst und deinen Oberarm ruhig hältst.",
+    "Strecke deinen Arm wieder nach oben, strecke deinen Ellenbogen vollständig und spanne deinen Trizeps bei voller Streckung an, und wechsle dann die Arme."
+  ],
+  "aliases": [
+    "Kurzhantel ein Arm Trizeps Streckung Bank"
+  ],
+  "sourceHash": {
+    "name": "c002634cff1ccc03f541d60e847288c8d85a6b53c87b0055bdc1a772f48938ac",
+    "instructions": "85658e272d860bec8499c070a46f3424304531364f669bede3ef3f28b5c12f24"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Kickback triceps un bras assis avec haltère",
+  "instructions": [
+    "Asseyez-vous sur un banc, les pieds à plat au sol, et tenez un haltère dans une main",
+    "Penchez le torse en avant à la taille, en gardant le dos droit et parallèle au sol",
+    "Tendez le bras droit vers l'arrière, en gardant le coude près du corps",
+    "Faites une pause un instant en haut, puis redescendez lentement l'haltère à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité, puis changez de bras"
+  ],
+  "aliases": [
+    "haltère assis un bras kickback"
+  ],
+  "sourceHash": {
+    "name": "f9b154f9941b460f270748eb74bb893482d634e682843725c7b0fd677179b587",
+    "instructions": "78ce77a6727c9e8cd7f172fa38ccc8598a079fc269bb9aded3890e62f881b392"
+  }
+}

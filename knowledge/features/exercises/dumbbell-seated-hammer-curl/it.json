@@ -1,0 +1,17 @@
+{
+  "name": "Curl a martello da seduto con manubri",
+  "instructions": [
+    "Siediti su una panca con un manubrio in ciascuna mano, palmi rivolti verso il busto e braccia distese dritte in basso.",
+    "Mantenendo le braccia superiori ferme e i gomiti stretti lungo i fianchi, espira e solleva i pesi senza farli oscillare mentre contrai i bicipiti.",
+    "Continua a sollevare i manubri finché i bicipiti sono completamente contratti e i manubri sono all'altezza delle spalle.",
+    "Mantieni la posizione contratta per una breve pausa mentre contrai i bicipiti.",
+    "Inspira e abbassa lentamente i manubri tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "manubrio seduto a martello curl"
+  ],
+  "sourceHash": {
+    "name": "519df068dfd571129e61d5c861fb27f2c5462e5e55ed5c50a53103ef02870ace",
+    "instructions": "e7de22ba5f0090a9de1724d6afcdf735940750f4b5d2c103229c24323e34a5c1"
+  }
+}

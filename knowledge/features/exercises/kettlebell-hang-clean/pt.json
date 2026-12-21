@@ -1,0 +1,18 @@
+{
+  "name": "Kettlebell Hang Clean",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, segurando um kettlebell na frente das coxas.",
+    "Flexione levemente os joelhos e dobre para a frente pelo quadril, mantendo as costas retas.",
+    "Abaixe o kettlebell em direção ao chão, permitindo que ele balance entre as pernas.",
+    "Exploda com os quadris e estenda rapidamente os quadris e os joelhos, usando o impulso para balançar o kettlebell até a altura dos ombros.",
+    "Conforme o kettlebell atinge a altura dos ombros, gire os punhos e pegue-o na posição de rack, com o cotovelo junto ao corpo e o kettlebell apoiado no antebraço.",
+    "Abaixe o kettlebell de volta à posição inicial entre as pernas."
+  ],
+  "aliases": [
+    "kettlebell suspensão arremesso"
+  ],
+  "sourceHash": {
+    "name": "b0bcf1ac78627cf2cf033354f2ec74638b20102112343e427f3624e8e8581004",
+    "instructions": "f63ddcaa25a9ca46837a08d5053cedcb02afd5295bfd7fceb94666423b8233e1"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Curl Biceps Prise Inversée Haltères",
+  "instructions": [
+    "Debout buste droit avec un haltère dans chaque main, paumes vers le bas et bras complètement tendus.",
+    "En gardant les bras immobiles et les coudes collés le long du corps, expirer et faire le curl sans balancer les charges en contractant les biceps.",
+    "Continuer à lever les charges jusqu'à ce que les biceps soient complètement contractés et les haltères à hauteur des épaules.",
+    "Tenir la position contractée pour une brève pause en contractant fort les biceps.",
+    "Inspirer et redescendre lentement les haltères à la position de départ."
+  ],
+  "aliases": [
+    "haltère inversé prise biceps curl"
+  ],
+  "sourceHash": {
+    "name": "1679d9dd20535ac3a456b1ea15c541232c35fc5985420b26e5f50e9ff4a10b7a",
+    "instructions": "c4183706a6601b4c9317e02fcb837ef831327adf9a9d747b5e20801f64aed805"
+  }
+}

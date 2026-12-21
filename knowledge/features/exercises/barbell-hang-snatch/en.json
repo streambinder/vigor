@@ -1,0 +1,37 @@
+{
+  "id": "barbell-hang-snatch",
+  "name": "Barbell Hang Snatch",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "olympic_weightlifting"
+  ],
+  "muscles": [
+    "back",
+    "legs",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "legs",
+    "shoulders"
+  ],
+  "instructions": [
+    "Hold the barbell at hang with a snatch grip, keeping the bar close.",
+    "Explode your hips, pull under, and catch the bar overhead with arms locked out.",
+    "Stand to complete the lift.",
+    "Return to hang and repeat."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "duration"
+}

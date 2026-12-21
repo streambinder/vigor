@@ -1,0 +1,17 @@
+{
+  "name": "Desenvolvimento de ombros com um braço na alavanca",
+  "instructions": [
+    "Ajuste a altura do assento e posicione-se na máquina com as costas contra a almofada, travando o abdômen e contraindo os glúteos.",
+    "Segure a manopla da alavanca com uma mão e posicione o cotovelo em um ângulo de 90 graus.",
+    "Empurre a alavanca diretamente para cima até o braço ficar totalmente estendido acima da cabeça.",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente a alavanca de volta à posição inicial.",
+    "Troque para o outro braço e repita."
+  ],
+  "aliases": [
+    "máquina um braço ombro press"
+  ],
+  "sourceHash": {
+    "name": "78fe62ddad57a06d7c50cdb2b8e94ee1f343d8290bb67d577461e8334d0b7305",
+    "instructions": "903d0edef348698788912b2b27d14df3f082478e1becc67c892258e8f7444f54"
+  }
+}

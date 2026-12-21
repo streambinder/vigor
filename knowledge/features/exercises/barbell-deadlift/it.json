@@ -1,0 +1,19 @@
+{
+  "name": "Stacco da terra con bilanciere",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle e il bilanciere sul pavimento davanti a te.",
+    "Spingi le anche indietro, fletti le ginocchia e fletti le anche per afferrare il bilanciere con presa prona, mani leggermente più larghe della larghezza spalle, mantenendo la schiena piatta e il petto sollevato.",
+    "Spingi dai talloni per sollevare il bilanciere, mantenendolo contro le gambe mentre distendi anche e ginocchia.",
+    "Stai in piedi eretto, contrai i glutei al lockout e mantieni il core contratto.",
+    "Abbassa il bilanciere sul pavimento spingendo le anche indietro e flettendo le ginocchia, mantenendolo contro le gambe e la schiena piatta."
+  ],
+  "aliases": [
+    "bilanciere stacco da terra",
+    "stacco da terra",
+    "stacchi da terra"
+  ],
+  "sourceHash": {
+    "name": "e9523f4c4b08046167510b712cfa573512f40dfe341b812861e8a0b478f506af",
+    "instructions": "16421fb6a07b0d365191f0606e265dc872e1d73293cb256f216769d4f7cc72e9"
+  }
+}

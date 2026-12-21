@@ -1,0 +1,18 @@
+{
+  "name": "Stacco sumo con bilanciere",
+  "instructions": [
+    "Stai in piedi con i piedi più larghi della larghezza spalle, punte dei piedi rivolte verso l'esterno.",
+    "Appoggia un bilanciere sul pavimento davanti a te, centrato tra i piedi.",
+    "Fletti le ginocchia e abbassa le anche, spingendo le ginocchia verso l'esterno sopra le punte dei piedi, mantenendo la schiena dritta e il petto in fuori, per afferrare il bilanciere con presa prona.",
+    "Contrai il core e spingi dai talloni per sollevare il bilanciere dal pavimento, distendendo anche e ginocchia contemporaneamente mantenendo il petto in fuori e la schiena piatta.",
+    "Spingi le anche in avanti e contrai i glutei in lockout, poi fai una pausa per un momento in alto.",
+    "Abbassa lentamente il bilanciere alla posizione di partenza, mantenendo il controllo durante tutto il movimento."
+  ],
+  "aliases": [
+    "bilanciere sumo stacco da terra"
+  ],
+  "sourceHash": {
+    "name": "9e7bf9b7adfcb2fffb955ab819aa77532fba6322d15f20647731e00631e21d3b",
+    "instructions": "ab58b5e66b4ed1b0ffc041583fc14ac7b5622a3d7acdbea43e698121afa858b5"
+  }
+}

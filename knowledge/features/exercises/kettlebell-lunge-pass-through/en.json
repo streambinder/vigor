@@ -1,0 +1,36 @@
+{
+  "id": "kettlebell-lunge-pass-through",
+  "name": "Kettlebell Lunge Pass Through",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a kettlebell in front of your chest with both hands.",
+    "Step forward with your right foot and lower into a lunge, keeping your torso upright, your front knee over your ankle, and dropping your back knee straight down.",
+    "As you lunge forward, pass the kettlebell under your right thigh and transfer it to your left hand.",
+    "Push off with your right foot to return to the starting position, passing the kettlebell back to your right hand.",
+    "Repeat the lunge on the opposite side, passing the kettlebell under your left thigh, and continue alternating sides."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

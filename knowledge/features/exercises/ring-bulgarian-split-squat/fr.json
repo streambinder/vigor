@@ -1,0 +1,16 @@
+{
+  "name": "Squat bulgare aux anneaux",
+  "instructions": [
+    "Placez votre pied arrière dans un anneau derrière vous.",
+    "Gardez la poitrine sortie et la sangle abdominale gainée en descendant en squat à une jambe.",
+    "Gardez votre genou avant au-dessus de votre cheville, en le poussant vers l'extérieur au-dessus de vos orteils.",
+    "Poussez dans votre talon avant pour vous relever."
+  ],
+  "aliases": [
+    "anneau bulgarian fendu squat"
+  ],
+  "sourceHash": {
+    "name": "efca053080af72da7609c3255fb585343fde800ab5dab43238fa0faa0af7036e",
+    "instructions": "442740e1672f8602e21ed22baff8f83ef0ad0e88cbdd4c61e9148b1525aee7bc"
+  }
+}

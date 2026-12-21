@@ -1,0 +1,17 @@
+{
+  "name": "Extensão de Tríceps Deitado com Pegada Fechada com Barra",
+  "instructions": [
+    "Deite-se reto em um banco com os pés retos no chão e a cabeça na extremidade do banco.",
+    "Segure a barra com uma pegada fechada, mãos afastadas na largura dos ombros, palmas viradas para cima.",
+    "Estenda totalmente os braços, levantando a barra acima do peitoral e contraindo os tríceps na extensão total.",
+    "Mantendo os braços superiores parados, abaixe lentamente a barra em direção à testa dobrando os cotovelos.",
+    "Faça uma pausa por um momento na parte inferior, depois estenda os braços de volta à posição inicial."
+  ],
+  "aliases": [
+    "barra deitado fechado pegada tríceps extensão"
+  ],
+  "sourceHash": {
+    "name": "ed25e17ab180d9c9d6dba429fa2511eb255fb3353bc8e37e23afe8e6352df326",
+    "instructions": "7746cec19f95742525b757f0a2c438b2cf44b66d23b09dc93c4e0d8adcc59dc5"
+  }
+}

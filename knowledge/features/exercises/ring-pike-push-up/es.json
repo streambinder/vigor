@@ -1,0 +1,16 @@
+{
+  "name": "Flexión pike en anillas",
+  "instructions": [
+    "Coloca las anillas cerca del suelo y agárralas en posición pike con las caderas altas.",
+    "Mantén las piernas rectas, las caderas elevadas y el core tenso durante todo el movimiento.",
+    "Baja la cabeza entre las anillas flexionando los codos, manteniéndolos a unos 45 grados.",
+    "Empuja de nuevo a la posición pike inicial con control."
+  ],
+  "aliases": [
+    "anilla pica empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "f7f2e49de3b77a560d56589462a54ea9e7158a475b3f15006835a37820adab7c",
+    "instructions": "95123766d161753d197da5ca5c8af09270c55686aa39ce74a290d4f2038e9424"
+  }
+}

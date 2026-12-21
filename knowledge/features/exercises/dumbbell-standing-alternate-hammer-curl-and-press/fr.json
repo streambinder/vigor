@@ -1,0 +1,18 @@
+{
+  "name": "Curl marteau alterné debout avec haltères et développé",
+  "instructions": [
+    "Se tenir debout, dos droit, avec un haltère dans chaque main, paumes face au corps, coudes près du corps et dos droit.",
+    "Expirer et faire un curl avec l'haltère droit vers l'épaule sans balancer le poids, en gardant le haut du bras immobile, jusqu'à ce que les biceps soient complètement contractés au niveau des épaules ; contracter fort en haut.",
+    "Inspirer et descendre lentement l'haltère jusqu'à la position de départ, puis répéter le curl avec la main gauche.",
+    "Après le curl gauche, expirer et pousser l'haltère droit au-dessus de la tête, tendre complètement le bras et tenir un instant en haut.",
+    "Inspirer et descendre lentement l'haltère jusqu'à la position de départ, puis répéter le développé avec la main gauche.",
+    "Continuer en alternance entre les curls et les développés."
+  ],
+  "aliases": [
+    "haltère debout alterné marteau curl développé"
+  ],
+  "sourceHash": {
+    "name": "cd97bf234341993c956459e79b026d23f87c6ea9e1b335e03597602c503206da",
+    "instructions": "7009e3140f2211279be7d146c8bb42f21353c68db2024088cea2e161f07f7953"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Elevación de deltoides posterior con barra",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y sujeta una barra con agarre prono, con las palmas hacia abajo.",
+    "Flexiona ligeramente las rodillas e inclínate hacia adelante desde las caderas, manteniendo la espalda recta.",
+    "Levanta la barra hacia los lados, guiando con los codos y manteniendo los brazos rectos, hasta que queden paralelos al suelo.",
+    "Haz una pausa arriba y aprieta los omóplatos, luego controla el regreso mientras bajas lentamente la barra hasta la posición inicial."
+  ],
+  "aliases": [
+    "barra posterior deltoides elevación"
+  ],
+  "sourceHash": {
+    "name": "71d068186b7e6813118692fe28a81c4846b001ee915eb945d04c02e174e608f6",
+    "instructions": "739e2f250a0dd3ccc4c0a95fe7eaa66e00f1988ab4c4a3d2192a7f22c2d084b6"
+  }
+}

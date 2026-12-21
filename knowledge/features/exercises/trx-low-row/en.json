@@ -1,0 +1,30 @@
+{
+  "id": "trx-low-row",
+  "name": "TRX Low Row",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Face the anchor in a nearly horizontal position with your chest tall.",
+    "Extend your arms toward the anchor.",
+    "Pull your body up, bringing your hands to your waist and squeezing your shoulder blades together.",
+    "Lower with control."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

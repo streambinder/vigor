@@ -1,0 +1,14 @@
+{
+  "name": "Lanzador de hechizos",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y sostén una mancuerna en una mano",
+    "Flexiona ligeramente las rodillas e inclínate hacia adelante desde la cintura, manteniendo la espalda recta",
+    "Extiende el brazo con la mancuerna hacia el pie contrario, girando el torso mientras lo haces",
+    "Vuelve a la posición inicial y repite en el otro lado",
+    "Continúa alternando lados el número deseado de repeticiones"
+  ],
+  "sourceHash": {
+    "name": "286f8fa845668d0586daa2753c1d00953031d5ab70e1639a1a18a3c1d063b26b",
+    "instructions": "851a507b06d0cac3ca10347dec1da14c143939c530434017e29efe4c64d729b9"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Brust-Dip an gerader Stange",
+  "instructions": [
+    "Greife die Parallelbarren mit deinen Handflächen nach unten und vollständig gestreckten Armen.",
+    "Beuge deine Knie, kreuze deine Sprunggelenke und lehne dich über die Barren nach vorne.",
+    "Senke deinen Körper ab, indem du deine Arme beugst, bis deine Schultern unter deinen Ellenbogen sind.",
+    "Drücke über deine Brust, um dich durch Strecken deiner Arme wieder hochzudrücken."
+  ],
+  "aliases": [
+    "Brust Dip gestreckt Stange"
+  ],
+  "sourceHash": {
+    "name": "55fb53ac71d6d14de221e75b9f7527a772cc297759e92b8a427dacc40cfbbf09",
+    "instructions": "dba14a0aa79e1ea29a5c4a5f042cdeed3fda6655811d84fbc28c2057ec758508"
+  }
+}

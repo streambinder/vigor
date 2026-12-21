@@ -1,0 +1,16 @@
+{
+  "name": "Arranco Muscular com Barra",
+  "instructions": [
+    "Segure a barra com uma pegada de arranco.",
+    "Puxe a barra acima da cabeça, mantendo-a perto do corpo durante todo o movimento.",
+    "Use a força dos braços e das costas para completar a puxada sem descer por baixo.",
+    "Termine com a barra travada acima da cabeça."
+  ],
+  "aliases": [
+    "barra muscle arranco"
+  ],
+  "sourceHash": {
+    "name": "8e0112fbaef7268065866cc4f8793462e40a8fc8e3486eabc9dd2a191b4f9c9f",
+    "instructions": "f253fca5efc5bc0e385da616f2b698316dce2dda2256755e6401db25ec3d5717"
+  }
+}

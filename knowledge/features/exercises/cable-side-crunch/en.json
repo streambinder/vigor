@@ -1,0 +1,32 @@
+{
+  "id": "cable-side-crunch",
+  "name": "Cable Side Crunch",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Attach a cable handle to a low pulley and stand sideways to the machine.",
+    "Grasp the handle with the hand furthest from the machine and place your other hand on your hip.",
+    "Keep your feet shoulder-width apart and your knees slightly bent.",
+    "With your abs engaged, bend sideways at the waist, bringing your elbow down towards your hip.",
+    "Pause for a moment at the bottom, then slowly return to the starting position.",
+    "Switch sides and repeat."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

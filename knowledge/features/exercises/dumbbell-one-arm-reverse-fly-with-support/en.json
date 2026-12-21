@@ -1,0 +1,37 @@
+{
+  "id": "dumbbell-one-arm-reverse-fly-with-support",
+  "name": "Dumbbell One Arm Reverse Fly (With Support)",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Sit on a bench with your feet flat on the ground and your back straight.",
+    "Hold a dumbbell in one hand with your palm facing inwards.",
+    "Lean forward and place your free hand on the bench for support.",
+    "Keep your arm slightly bent and raise it out to the side until it is parallel to the ground.",
+    "Pause for a moment at the top, then slowly lower your arm back down, controlling the stretch on the way down.",
+    "Switch arms and repeat."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

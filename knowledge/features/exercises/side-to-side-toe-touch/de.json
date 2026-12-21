@@ -1,0 +1,16 @@
+{
+  "name": "Zehenberührung von Seite zu Seite",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und deinen Armen zur Seite ausgestreckt",
+    "Beuge dich in der Taille nach rechts, greife mit deiner rechten Hand zu deinem rechten Fuß, während du deine linke Hand zur Seite ausgestreckt hältst",
+    "Kehre zur Startposition zurück und beuge dich dann in der Taille nach links, greife mit deiner linken Hand zu deinem linken Fuß, während du deine rechte Hand zur Seite ausgestreckt hältst",
+    "Wiederhole die Beugebewegung von Seite zu Seite für die gewünschte Anzahl an Wiederholungen"
+  ],
+  "aliases": [
+    "seitig seitig Zehe Berührung"
+  ],
+  "sourceHash": {
+    "name": "7862f2f9b4f21c74772ac7a504328112e6ef8f3d56b5a92f4766b69d35daef9c",
+    "instructions": "b7cdfd160a0bd92bc1f8ec4c5a2eabc674ce25600b4bb86f15bdf2dac7a4ebf6"
+  }
+}

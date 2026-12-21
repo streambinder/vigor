@@ -1,0 +1,16 @@
+{
+  "name": "史密斯机罗马尼亚硬拉",
+  "instructions": [
+    "在史密斯机中将杠铃握在髋部。",
+    "通过将髋部向后推屈髋前倾，背部保持平坦，杠铃靠近身体。",
+    "降低直到感觉到腘绳肌的拉伸。",
+    "将髋部向前推回到原位，在锁定时收紧臀肌。"
+  ],
+  "aliases": [
+    "smith 器械 罗马尼亚 硬拉"
+  ],
+  "sourceHash": {
+    "name": "b1c03ca1b575e560dfd4a5c8249499a280a4e703bc77d6cac20e71832ccf072e",
+    "instructions": "f6fc48b226f0c0484a1b8d64add57e6e4b13aa46fe8c02f8c6c185a11bab6acf"
+  }
+}

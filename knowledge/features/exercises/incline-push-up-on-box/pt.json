@@ -1,0 +1,16 @@
+{
+  "name": "Flexão de Braço Inclinada (na Caixa)",
+  "instructions": [
+    "Coloque as mãos na borda de uma caixa ou superfície elevada, um pouco mais afastadas do que a largura dos ombros.",
+    "Estenda as pernas atrás de você, apoiando-se na parte anterior dos pés, criando uma linha reta da cabeça aos calcanhares.",
+    "Desça o peitoral em direção à caixa dobrando os cotovelos a 45 graus, mantendo o corpo em linha reta.",
+    "Faça uma pausa por um momento na parte inferior, depois empurre-se de volta à posição inicial estendendo os braços."
+  ],
+  "aliases": [
+    "inclinado empurrada cima caixa"
+  ],
+  "sourceHash": {
+    "name": "bc10d4b67f18202680347341d4d45b097d45b409c764203bc97b63ebb307e450",
+    "instructions": "254a492a14d9948a284371f0ac059fd5ff976b633878b28bbe820479cd851965"
+  }
+}

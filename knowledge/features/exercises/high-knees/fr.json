@@ -1,0 +1,16 @@
+{
+  "name": "Montées de genoux",
+  "instructions": [
+    "Courir sur place en levant les genoux haut",
+    "Amener les genoux à hauteur des hanches à chaque pas",
+    "Pomper les bras dans un mouvement de course",
+    "Maintenir un tempo rapide"
+  ],
+  "aliases": [
+    "haut genoux"
+  ],
+  "sourceHash": {
+    "name": "08856e0fa2c087450db70173b0cf18dafefafc1c141f24d82898c81e215bf0df",
+    "instructions": "02671e2c5d3fd6bcac89974076fefc86516386b1a5cd5868fc2f99fb90658d7c"
+  }
+}

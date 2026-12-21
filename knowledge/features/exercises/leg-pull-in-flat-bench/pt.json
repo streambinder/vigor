@@ -1,0 +1,17 @@
+{
+  "name": "Recolhimento de pernas no banco reto",
+  "instructions": [
+    "Sente-se em um banco reto com as pernas estendidas retas na sua frente",
+    "Coloque as mãos no banco ao lado dos quadris para apoio",
+    "Contraia o abdômen e levante as pernas do chão, levando os joelhos em direção ao peitoral",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente as pernas de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "perna puxada plano banco"
+  ],
+  "sourceHash": {
+    "name": "e4b3b6b4bf27f73a4ebc62ffef397530d97daa8408efd06248eb08dc2be57b21",
+    "instructions": "f658bf7053fb87c1e285cdaa4ea2efeacc6de97e6d3fd0298e1ad5ffcb55a8ee"
+  }
+}

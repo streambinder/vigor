@@ -1,0 +1,17 @@
+{
+  "name": "Pullover a braccia dritte con manubrio",
+  "instructions": [
+    "Sdraiati su una panca piana con la testa a un'estremità e i piedi ben piantati a terra",
+    "Tieni un manubrio con entrambe le mani e distendi le braccia dritte sopra il petto",
+    "Mantenendo le braccia dritte, abbassa lentamente il manubrio dietro la testa con un movimento ad arco",
+    "Fai una pausa per un momento, poi solleva il manubrio tornando alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "manubrio teso braccio pullover"
+  ],
+  "sourceHash": {
+    "name": "6dfbc19c4f2cf5d967aaef533e2a17e5ee69a911b90ac46ee514352c688eb7f1",
+    "instructions": "365e2ca3a077817e7b5a8cf1278db262dfa72a5119ebb5d0d48efdeacff9bb4f"
+  }
+}

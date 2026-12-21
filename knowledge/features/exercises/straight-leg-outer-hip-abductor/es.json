@@ -1,0 +1,17 @@
+{
+  "name": "Abducción de cadera externa con pierna recta",
+  "instructions": [
+    "Túmbate de lado con las piernas rectas y una encima de la otra",
+    "Coloca el brazo inferior debajo de la cabeza como apoyo",
+    "Activa el core y levanta la pierna superior lo más alto posible sin rotar las caderas ni inclinarte hacia atrás",
+    "Pausa un momento en la parte superior, luego baja lentamente la pierna de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones, luego cambia de lado"
+  ],
+  "aliases": [
+    "recto pierna externo cadera abductor"
+  ],
+  "sourceHash": {
+    "name": "000f9e2ed93954219f2530fd8cd384715d589979e9375b7ae5b229e68b57f863",
+    "instructions": "83d5f207656dcfa3b9b15434cd333ded4df9160defd42751d26c95e8c7b7b4b2"
+  }
+}

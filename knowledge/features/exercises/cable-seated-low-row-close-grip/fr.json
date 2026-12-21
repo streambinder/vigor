@@ -1,0 +1,16 @@
+{
+  "name": "Tirage bas assis à la poulie prise serrée",
+  "instructions": [
+    "Asseyez-vous au tirage à la poulie avec une poignée en prise serrée et gardez la poitrine sortie.",
+    "Tirez la poignée vers le bas des pectoraux.",
+    "Contractez fort les omoplates ensemble.",
+    "Tendez les bras avec contrôle."
+  ],
+  "aliases": [
+    "poulie assis bas tirage serré prise"
+  ],
+  "sourceHash": {
+    "name": "814ac0205f21d91f9b99779e148fb6915525aae04662818c47992e5e7be1c749",
+    "instructions": "8e1ed4717e449f74cd6428d8f1fc5e20b5b356f2b4c532ed002651b9e5bea455"
+  }
+}

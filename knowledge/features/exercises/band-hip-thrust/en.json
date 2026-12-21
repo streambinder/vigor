@@ -1,0 +1,30 @@
+{
+  "id": "band-hip-thrust",
+  "name": "Band Hip Thrust",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "glutes"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit with back against bench, band over hips, and keep chin tucked.",
+    "Anchor band under feet or to fixed point.",
+    "Drive through heels to lift hips.",
+    "Squeeze glutes at top."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

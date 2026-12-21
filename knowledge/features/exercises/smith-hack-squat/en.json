@@ -1,0 +1,34 @@
+{
+  "id": "smith-hack-squat",
+  "name": "Smith Hack Squat",
+  "equipment": [
+    "smith machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Adjust the Smith machine bar to an appropriate height for your body.",
+    "Stand with feet shoulder-width apart and toes slightly out, position yourself under the bar resting on your upper traps and shoulders, and grasp it overhand slightly wider than shoulder-width.",
+    "Engage your core and keep your chest up as you unrack the bar, then step back and set your feet slightly wider than shoulder-width.",
+    "Bend your knees and lower your body, pushing your knees out over your toes and keeping your chest up and back straight, until your thighs are parallel to the ground or slightly below.",
+    "Pause at the bottom, then push through your heels to return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

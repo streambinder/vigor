@@ -1,0 +1,17 @@
+{
+  "name": "Développé couché prise inversée large avec barre",
+  "instructions": [
+    "Allongez-vous à plat sur un banc avec les pieds à plat au sol, rétractez vos omoplates et pressez votre dos contre le banc.",
+    "Saisissez la barre en prise inversée large, légèrement plus écartée que la largeur d'épaules.",
+    "Soulevez la barre du rack et tenez-la directement au-dessus de vos pectoraux avec les bras complètement tendus.",
+    "Descendez lentement la barre vers vos pectoraux, en gardant les coudes près du corps à environ 45 degrés et les poignets droits.",
+    "Faites une pause un instant lorsque la barre touche vos pectoraux, puis poussez avec vos pectoraux pour la remonter à la position de départ."
+  ],
+  "aliases": [
+    "barre large inversé prise banc développé"
+  ],
+  "sourceHash": {
+    "name": "2564d75ddf7c00b19bfe345c7ed3acd616f9313ce4c757d39fea48ecd0f16a92",
+    "instructions": "c670c012295e91794161b5b6ee0faab42d7ce6854b7a8ad5edf716d211cf71d9"
+  }
+}

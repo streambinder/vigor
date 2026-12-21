@@ -1,0 +1,31 @@
+{
+  "id": "l-sit",
+  "name": "L-Sit",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "arms"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Place your hands on the floor or parallettes.",
+    "Lock your arms straight and press down hard to lift your body.",
+    "Lift your legs until they are parallel to the floor, keeping them straight and together.",
+    "Brace your core, point your toes, and hold for the duration."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "either"
+}

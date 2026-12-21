@@ -1,0 +1,18 @@
+{
+  "name": "Apertura de pecho declinada en máquina de polea a un brazo",
+  "instructions": [
+    "Conecta un agarre en D a una máquina de polea baja y ajusta el banco en ángulo declinado.",
+    "Túmbate en el banco con la cabeza hacia la máquina y agarra el agarre con la mano derecha.",
+    "Extiende el brazo recto por encima del pecho, manteniendo una ligera flexión en el codo.",
+    "Con un movimiento controlado, baja el brazo hacia el lado, controlando el estiramiento al bajar y manteniendo la ligera flexión del codo, hasta que tu mano esté alineada con el hombro.",
+    "Haz una pausa un momento, luego invierte el movimiento y devuelve el brazo a la posición inicial, apretando el pecho arriba.",
+    "Repite, luego cambia al brazo izquierdo y repite el ejercicio."
+  ],
+  "aliases": [
+    "polea un brazo declinado pecho aperturas"
+  ],
+  "sourceHash": {
+    "name": "bb22e31bf2d5ca72cb784c99a6297ae4c894aef904a27ee38fc88445015d701f",
+    "instructions": "036fa3563dd271893af94e0164da11392b8e7951a14db92f453d936ed84731c6"
+  }
+}

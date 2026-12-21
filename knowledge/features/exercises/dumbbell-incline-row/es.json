@@ -1,0 +1,17 @@
+{
+  "name": "Remo inclinado con mancuernas",
+  "instructions": [
+    "Coloca un banco inclinado en un ángulo de 45 grados.",
+    "Agarra una mancuerna en cada mano y siéntate en el banco con el pecho contra la inclinación.",
+    "Extiende los brazos por completo, dejando que las mancuernas cuelguen rectas hacia abajo desde los hombros.",
+    "Tira de las mancuernas hacia arriba hacia el pecho, aprieta los omóplatos.",
+    "Haz una pausa un momento arriba, luego baja lentamente las mancuernas de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna inclinado remo"
+  ],
+  "sourceHash": {
+    "name": "6e039e87b5a44b9e01ae06eba02b19c6d211dfaa23f1be59b99c9d12f0367fe4",
+    "instructions": "a75426dade4140bf58a2b2ee1b4cdcd0510deef99dcdec60a78d13a80700ed70"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Remo en banco inclinado con agarre inverso con barra",
+  "instructions": [
+    "Coloca un banco inclinado a 45 grados y siéntate de cara al respaldo con el pecho contra él.",
+    "Agarra la barra con agarre inverso, con las palmas hacia abajo, con las manos un poco más anchas que la anchura de los hombros.",
+    "Mantén la espalda recta y el core activado.",
+    "Tira de la barra hacia la parte superior del abdomen, juntando los omóplatos.",
+    "Haz una pausa por un momento en la parte superior del movimiento.",
+    "Baja la barra lentamente con control hasta la posición inicial."
+  ],
+  "aliases": [
+    "barra inverso agarre inclinado banco remo"
+  ],
+  "sourceHash": {
+    "name": "1e9fbb4d4f69914397222661702bcff1074e3f42de4849d2489758aa8dd389cf",
+    "instructions": "95bc9bdb886199d6fef87e2600c94afb7b58800ab0c05ab8a1684594784dd699"
+  }
+}

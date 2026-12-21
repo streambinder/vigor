@@ -1,0 +1,17 @@
+{
+  "name": "Elevación en Y inclinada con mancuernas",
+  "instructions": [
+    "Coloca un banco inclinado en un ángulo de 45 grados y siéntate en él con una mancuerna en cada mano, palmas hacia adentro",
+    "Inclínate ligeramente hacia adelante y deja que los brazos cuelguen rectos hacia abajo, manteniendo una ligera flexión en los codos",
+    "Eleva los brazos hacia los lados y hacia arriba en forma de Y hasta que queden paralelos al suelo",
+    "Haz una pausa un momento arriba, luego baja lentamente los brazos de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna inclinado y elevación"
+  ],
+  "sourceHash": {
+    "name": "58ec0749ac0b6ab8f9eec4a261a2b0a301e2b38624827e153ee0899a950be63f",
+    "instructions": "0855090e1889d029a06406df440c04f034dc0628d1ab5aec8026be74f556416f"
+  }
+}

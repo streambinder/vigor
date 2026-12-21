@@ -1,0 +1,16 @@
+{
+  "name": "Extensão de Tríceps Declinada com Halteres",
+  "instructions": [
+    "Deite-se em um banco declinado com a cabeça mais baixa que os pés e segure um haltere em cada mão, palmas viradas uma para a outra.",
+    "Estenda os braços totalmente, mantendo os cotovelos junto à cabeça.",
+    "Baixe os halteres lentamente atrás da cabeça, flexionando os cotovelos e controlando o retorno.",
+    "Faça uma pausa por um momento, depois levante os halteres de volta à posição inicial e contraia os tríceps na extensão total."
+  ],
+  "aliases": [
+    "halter declinado tríceps extensão"
+  ],
+  "sourceHash": {
+    "name": "d4bcc67076a4b135c923a334d26face02604922d87995d4f68fe980a7d0b4a8a",
+    "instructions": "882da554a5e7e3f4ae9f53af85026fc123687b87d3776caf0196c6c5f6836410"
+  }
+}

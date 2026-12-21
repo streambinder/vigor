@@ -1,0 +1,18 @@
+{
+  "name": "Pompe",
+  "instructions": [
+    "Commencez en position de planche haute, les mains légèrement plus écartées que la largeur d'épaules et les pieds joints.",
+    "Engagez votre sangle abdominale et gardez le corps en ligne droite de la tête aux talons.",
+    "Abaissez votre corps vers le sol en pliant les coudes à 45 degrés, sans les écarter.",
+    "Faites une pause un instant lorsque vos pectoraux sont juste au-dessus du sol.",
+    "Poussez pour revenir à la position de départ en tendant les bras."
+  ],
+  "aliases": [
+    "poussée haut",
+    "pompes"
+  ],
+  "sourceHash": {
+    "name": "8181ec893c6383f820aeed3582a885e3fd75891030b7a3a9fdc7987e9a4146d8",
+    "instructions": "2e830390dc26656c4f36d94d766b0249bb64d85418dbae02fc3bb569fc52cb57"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "吊环十字支撑保持",
+  "instructions": [
+    "从支撑姿势开始，缓慢地放下身体同时伸展手臂",
+    "手臂水平并与地面平行",
+    "短暂保持姿势",
+    "进阶：保持更长时间"
+  ],
+  "aliases": [
+    "吊环 铁 交叉 保持"
+  ],
+  "sourceHash": {
+    "name": "af88a74b57c53c5fd7b6f3b66d2c2fbc8297431a438656c3ad9d5ba3be6d84d5",
+    "instructions": "3bcdff03216bcc5b985a30b977026610f127180ddd2a118249287fb9d3ff5469"
+  }
+}

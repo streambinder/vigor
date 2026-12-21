@@ -1,0 +1,33 @@
+{
+  "id": "medicine-ball-side-throw",
+  "name": "Medicine Ball Side Throw",
+  "equipment": [
+    "medicine ball"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "ballistic"
+  ],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand sideways to a wall holding the ball at your hip, keeping your chest tall.",
+    "Rotate your hips and throw the ball at the wall.",
+    "Catch the ball and immediately throw it again.",
+    "Complete your reps, then switch sides."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "either"
+}

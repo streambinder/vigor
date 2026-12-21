@@ -1,0 +1,16 @@
+{
+  "name": "Back lever a una pierna avanzado",
+  "instructions": [
+    "Cuélgate de la barra o las anillas y gira hasta el back lever",
+    "Extiende totalmente una pierna, flexiona la otra a 90 grados",
+    "Mantén el torso paralelo al suelo",
+    "Mantén durante el tiempo prescrito"
+  ],
+  "aliases": [
+    "espalda máquina un pierna avanzado"
+  ],
+  "sourceHash": {
+    "name": "8b085de8cb6238eb98fef231b57a4227a8864147edf98c7ff3a36bf7a6786d9b",
+    "instructions": "6d1b26240fe5b48e20c9301bacd75562f0ef2d43c2338d10351510a8a6406c32"
+  }
+}

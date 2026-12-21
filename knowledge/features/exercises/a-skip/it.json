@@ -1,0 +1,16 @@
+{
+  "name": "A-Skip",
+  "instructions": [
+    "Avanza con skip portando un ginocchio in alto",
+    "Enfatizza la tripla estensione nella spinta",
+    "Muovi il braccio opposto insieme al ginocchio",
+    "Alterna le gambe nel movimento di skip"
+  ],
+  "aliases": [
+    "saltello"
+  ],
+  "sourceHash": {
+    "name": "e82d6e29c24db2763ed03c885fe07bb494c6389317ed798bfab5616f2b567196",
+    "instructions": "5bcf0aecab7c1fefa579fd3868b8909c3b6dc529bf4fc9d2c9c64d17ce981832"
+  }
+}

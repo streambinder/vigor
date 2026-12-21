@@ -1,0 +1,37 @@
+{
+  "id": "archer-pull-up",
+  "name": "Archer Pull Up",
+  "equipment": [
+    "pull-up bar"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Hang from a pull-up bar with an overhand grip slightly wider than shoulder-width, starting from a dead hang.",
+    "Engage your core and pull your shoulder blades down and back.",
+    "Pull mainly with one arm, bending it and bringing your elbow towards your side, while the other arm stays straight and assists.",
+    "Continue pulling until your chin is above the bar and your bent arm is fully flexed.",
+    "Lower fully under control, straightening the bent arm, then repeat on the other side, alternating sides with each repetition."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps",
+  "patterns": [
+    "overhead-hanging"
+  ]
+}

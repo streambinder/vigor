@@ -1,0 +1,16 @@
+{
+  "name": "Landmine Press mit einem Arm",
+  "instructions": [
+    "Halte das Ende der Langhantel mit einer Hand an der Schulter",
+    "Drücke nach oben und vorne, während du leicht rotierst",
+    "Kontrolliere das Absenken",
+    "Schließe die Reps ab und wechsle dann den Arm"
+  ],
+  "aliases": [
+    "landmine einseitig Arm Drücken"
+  ],
+  "sourceHash": {
+    "name": "f1d98ddd4fc2e3855fb1ecb8876d52799878aea5b8b4ea279344cb42762f60a4",
+    "instructions": "91d98fc5acee8a2f84024151e331886b389d30f45ad40266cc6667ca2ab859aa"
+  }
+}

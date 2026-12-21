@@ -1,0 +1,16 @@
+{
+  "name": "Battling ropes power slam",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle, le ginocchia leggermente flesse, tenendo un'estremità della corda in ciascuna mano",
+    "Solleva entrambe le braccia sopra la testa mantenendo il core contratto",
+    "Sbatti entrambe le corde verso il basso con forza verso il pavimento",
+    "Solleva subito di nuovo le braccia e ripeti rapidamente per la durata della serie"
+  ],
+  "aliases": [
+    "battling corde potenza sbattuta"
+  ],
+  "sourceHash": {
+    "name": "53a2b9199e50d8d5f6112da813ce317c5b85007597540f10973bb9e385318c91",
+    "instructions": "377d48eea414c66f3133d52a6afa53783a7d529cbc4b7e3bdb0f622d249bf702"
+  }
+}

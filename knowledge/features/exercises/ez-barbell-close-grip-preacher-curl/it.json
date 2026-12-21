@@ -1,0 +1,17 @@
+{
+  "name": "Curl alla panca Scott con presa stretta con bilanciere EZ",
+  "instructions": [
+    "Siediti su una panca Scott e posiziona la parte superiore delle braccia sul cuscinetto, afferrando il bilanciere EZ con una presa supina.",
+    "Appoggia i tricipiti sul cuscinetto, mantieni la schiena dritta e distendi completamente le braccia.",
+    "Fai lentamente il curl con il bilanciere verso le spalle senza farlo oscillare, contraendo i bicipiti.",
+    "Fai una pausa per un momento in alto, contraendo i bicipiti.",
+    "Abbassa il bilanciere alla posizione di partenza, distendendo completamente le braccia."
+  ],
+  "aliases": [
+    "ez bilanciere stretto presa preacher curl"
+  ],
+  "sourceHash": {
+    "name": "123b64225739ef62f53dc2251f6de060d917711fdada8d82cce6e28655bc117b",
+    "instructions": "2a275c3dad7398a42c74b71d62eec33dfc83f25c3dd6aa5db7d68e0f624fc8bb"
+  }
+}

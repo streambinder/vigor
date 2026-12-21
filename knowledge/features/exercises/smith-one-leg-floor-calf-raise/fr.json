@@ -1,0 +1,17 @@
+{
+  "name": "Extension mollets debout à une jambe au sol à la machine Smith",
+  "instructions": [
+    "Placez-vous au sol sous la barre de la machine Smith, dos à la machine.",
+    "Placez l'avant de vos pieds sur une surface surélevée, comme un disque de musculation ou un bloc.",
+    "Placez la barre de la machine Smith en travers du bas de vos jambes, juste au-dessus des chevilles, et tenez la barre avec vos mains pour la stabilité.",
+    "Relevez les talons du sol en tendant les chevilles, en soulevant votre corps, puis marquez une pause et contractez fort en haut.",
+    "Contrôlez la descente en descendant lentement les talons pour revenir à la position de départ, jusqu'à un étirement complet en bas."
+  ],
+  "aliases": [
+    "smith un jambe sol mollet élévation"
+  ],
+  "sourceHash": {
+    "name": "b10c87e902dc5c85481ec4b385c251faceaed2366364af59eb0b2e833422278b",
+    "instructions": "aa0c8aba02e8dbf73b8bb5d7c6e08a5f69776240deaa79ac9e63f624fcc4f6fe"
+  }
+}

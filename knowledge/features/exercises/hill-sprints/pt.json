@@ -1,0 +1,13 @@
+{
+  "name": "Tiros em Subida",
+  "instructions": [
+    "Encontre uma subida com inclinação moderada",
+    "Faça um tiro subida acima com esforço máximo",
+    "Desça caminhando para recuperação",
+    "Repita pelos intervalos desejados"
+  ],
+  "sourceHash": {
+    "name": "b5ed05f3b109fec1949dc764ac8675181fde4d7b9492244e680472f55560a291",
+    "instructions": "17c828146f0247344de19db82b771f884603020d2d1826af3b7523598a54846f"
+  }
+}

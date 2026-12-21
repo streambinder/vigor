@@ -1,0 +1,18 @@
+{
+  "name": "Rollout con barra desde banco",
+  "instructions": [
+    "Empieza arrodillado en el suelo con una barra colocada en un banco al frente de ti",
+    "Agarra la barra con un agarre prono, ligeramente más ancho que a la anchura de los hombros",
+    "Manteniendo el core activado y la espalda recta, rueda lentamente la barra hacia adelante, extendiendo tus brazos al frente de ti",
+    "Continúa rodando la barra hacia adelante hasta que tu cuerpo esté totalmente extendido y tus brazos estén por encima de la cabeza",
+    "Haz una pausa por un momento en la posición totalmente extendida, luego rueda lentamente la barra de vuelta hacia tu cuerpo, volviendo a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "barra banco"
+  ],
+  "sourceHash": {
+    "name": "41aa7f657d051cfe9fee49bf910bad4fa554ecfcfdded16c8ce08e87bc5ca5eb",
+    "instructions": "9fd8eb8daafc0f5525d5bb16ea8c32efa702fd5f89e2eff0ff7873447747ba00"
+  }
+}

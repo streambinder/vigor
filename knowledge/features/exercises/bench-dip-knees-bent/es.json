@@ -1,0 +1,16 @@
+{
+  "name": "Fondo en banco (rodillas flexionadas)",
+  "instructions": [
+    "Siéntate en el borde de un banco o silla con las manos agarrando el borde junto a las caderas.",
+    "Desliza los glúteos fuera del banco y estira las piernas al frente, manteniendo los talones en el suelo.",
+    "Flexiona los codos, llevándolos hacia atrás, y baja el cuerpo hacia el suelo con la espalda cerca del banco hasta que los brazos estén paralelos.",
+    "Haz una pausa por un momento abajo, luego empújate hacia arriba hasta la posición inicial."
+  ],
+  "aliases": [
+    "banco fondos rodillas flexionado"
+  ],
+  "sourceHash": {
+    "name": "f0017cb9a840410b5f695f43fb47b2d6ec40cb06e47dbcfcb3fd407147283751",
+    "instructions": "3e603caeae13a75e334535c32471840046a74b14996c829b0578c636b3699a0c"
+  }
+}

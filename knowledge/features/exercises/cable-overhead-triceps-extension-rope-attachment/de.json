@@ -1,0 +1,18 @@
+{
+  "name": "Kabelzug Overhead Trizepsstrecken (Seilgriff)",
+  "instructions": [
+    "Befestige ein Seil an einem Kabelzug in hoher Position.",
+    "Stelle dich mit den Füßen schulterbreit auseinander mit dem Rücken zur Maschine.",
+    "Greife das Seil mit beiden Händen, Handflächen zueinander, und bringe deine Hände über deinen Kopf.",
+    "Halte deine Oberarme nah an deinem Kopf und deine Ellenbogen nach vorne gerichtet.",
+    "Senke das Seil langsam hinter deinen Kopf, indem du deine Ellenbogen beugst, und kontrolliere die Rückkehr.",
+    "Pause für einen Moment, dann strecke deine Arme zurück nach oben zur Startposition und spanne deinen Trizeps bei vollständiger Streckung an."
+  ],
+  "aliases": [
+    "Kabelzug über Kopf Trizeps Streckung Seil"
+  ],
+  "sourceHash": {
+    "name": "05390b0436db9c9c262352ab3d02c409f63ae2ef98f54ba72f6112bd2fce0beb",
+    "instructions": "dd0a814fd688f34bdcdbdbf7aac01bcaaadd323c03467a6be978194f23449c65"
+  }
+}

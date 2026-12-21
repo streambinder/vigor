@@ -1,0 +1,16 @@
+{
+  "name": "엎드린 자세 백 플라이",
+  "instructions": [
+    "팔을 양옆으로 뻗은 채 엎드린 자세로 누우세요",
+    "가슴과 팔을 바닥에서 들어 올리세요",
+    "상단에서 견갑골을 모아 쥐어짜세요",
+    "컨트롤하며 다시 내리세요"
+  ],
+  "aliases": [
+    "프론 백 플라이"
+  ],
+  "sourceHash": {
+    "name": "5a1c86ffadf630b15da1709d4e5bb641e1cba3d55dda02cc5d396bd3144f1edb",
+    "instructions": "1f4fa10041105a4e0df834e86f86fdc21e51354a51d19249f56a20d026cb6660"
+  }
+}

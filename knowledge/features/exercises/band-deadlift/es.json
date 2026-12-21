@@ -1,0 +1,16 @@
+{
+  "name": "Peso muerto con banda elástica",
+  "instructions": [
+    "Pisa la banda elástica con los pies a la anchura de las caderas.",
+    "Sujeta la banda elástica con ambas manos a la altura de los muslos, manteniéndola cerca del cuerpo.",
+    "Empuja las caderas hacia atrás con la espalda plana, haciendo la bisagra de cadera y bajando las manos hacia el suelo.",
+    "Empuja con los talones para ponerte de pie y aprieta los glúteos en el bloqueo."
+  ],
+  "aliases": [
+    "banda peso muerto"
+  ],
+  "sourceHash": {
+    "name": "b1b8edc456374a78144ef650a40760cacd83233c292773e2d8830c3785d49e8a",
+    "instructions": "e5e266299fdad0dd76bafd45ec8bdd11cafb2ebddc10e55768cc6ee9611cc4ab"
+  }
+}

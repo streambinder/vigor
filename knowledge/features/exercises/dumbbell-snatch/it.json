@@ -1,0 +1,16 @@
+{
+  "name": "Strappo con manubrio",
+  "instructions": [
+    "Tieni un manubrio in una mano all'anca.",
+    "Distendi in modo esplosivo le anche e tira il manubrio sopra la testa, infilandoti sotto mentre sale.",
+    "Afferralo sopra la testa con il braccio bloccato in distensione.",
+    "Abbassalo con controllo."
+  ],
+  "aliases": [
+    "manubrio strappo"
+  ],
+  "sourceHash": {
+    "name": "633ddff8a3a72dccd0510092c94b99da971e1ef075f8fbc513133f6fc5f99c51",
+    "instructions": "d3e67bad7b4f64e100c995c5a41ab91c8037711497923e1097d557d399bbde0e"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "cable-standing-rear-delt-row-with-rope",
+  "name": "Cable Standing Rear Delt Row (With Rope)",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Stand facing a cable machine with your feet shoulder-width apart.",
+    "Hold the cable attachment with both hands, palms facing each other, and step back to create tension in the cable.",
+    "Keep your chest tall, back straight, and core engaged.",
+    "Pull the cable towards your body, squeezing your shoulder blades together.",
+    "Pause for a moment at the peak, then control the return as you slowly release the cable to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

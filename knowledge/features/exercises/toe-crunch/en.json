@@ -1,0 +1,28 @@
+{
+  "id": "toe-crunch",
+  "name": "Toe Crunch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie on your back with legs extended toward the ceiling",
+    "Reach hands up toward your toes",
+    "Crunch upper body off the floor, trying to touch toes",
+    "Lower back down with control"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

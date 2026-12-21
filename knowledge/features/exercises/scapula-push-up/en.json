@@ -1,0 +1,31 @@
+{
+  "id": "scapula-push-up",
+  "name": "Scapula Push-Up",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Start in a high plank position with your hands directly under your shoulders and your body in a straight line.",
+    "Lower your chest towards the ground, keeping your elbows close to your body.",
+    "As you lower, squeeze your shoulder blades together and push your chest forward.",
+    "Pause for a moment at the bottom, then push back up to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

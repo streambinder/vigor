@@ -1,0 +1,16 @@
+{
+  "name": "哑铃胸部支撑划船",
+  "instructions": [
+    "面朝下躺在上斜卧推凳上。",
+    "让手臂垂下握住哑铃。",
+    "将哑铃划向身体两侧，收紧肩胛骨。",
+    "受控地放低。"
+  ],
+  "aliases": [
+    "哑铃 胸 支撑 划船"
+  ],
+  "sourceHash": {
+    "name": "4d3e90d11e2acad2c5c6b83e9b68e77a195d32b1ffdff955beb6cdadf72b7512",
+    "instructions": "666f600a5b8ff39fb25452060dadb7fd60b435e8a62b71964770cbd694fe539f"
+  }
+}

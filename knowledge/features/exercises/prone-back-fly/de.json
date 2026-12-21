@@ -1,0 +1,16 @@
+{
+  "name": "Rücken-Fly in Bauchlage",
+  "instructions": [
+    "Lege dich mit dem Gesicht nach unten, mit seitlich ausgestreckten Armen",
+    "Hebe Brust und Arme vom Boden ab",
+    "Ziehe die Schulterblätter am oberen Punkt zusammen",
+    "Senke dich kontrolliert wieder ab"
+  ],
+  "aliases": [
+    "Bauchlage Rücken Fliegende"
+  ],
+  "sourceHash": {
+    "name": "5a1c86ffadf630b15da1709d4e5bb641e1cba3d55dda02cc5d396bd3144f1edb",
+    "instructions": "1f4fa10041105a4e0df834e86f86fdc21e51354a51d19249f56a20d026cb6660"
+  }
+}

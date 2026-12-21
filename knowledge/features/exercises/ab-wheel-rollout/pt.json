@@ -1,0 +1,17 @@
+{
+  "name": "Rollout com roda abdominal",
+  "instructions": [
+    "Ajoelhe-se no chão e segure as manoplas da roda abdominal com as duas mãos, posicionando a roda diretamente abaixo dos ombros.",
+    "Trave o abdômen e role lentamente a roda para frente, estendendo o corpo.",
+    "Mantenha as costas retas e não deixe as costas ou os quadris caírem.",
+    "Role para frente o máximo que conseguir controlar mantendo as costas retas.",
+    "Contraia o abdômen para puxar a roda de volta à posição inicial."
+  ],
+  "aliases": [
+    "abdominais roda rollout"
+  ],
+  "sourceHash": {
+    "name": "da01a81337f075700a5183d5aef1759ce967a4a213fadbe8dcc9ab17f9365f17",
+    "instructions": "59b767b0ed26f11a27e2b9a407b3b3273078e71c4c245b488e6cceecb9f89e53"
+  }
+}

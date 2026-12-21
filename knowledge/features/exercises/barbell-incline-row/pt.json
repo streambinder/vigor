@@ -1,0 +1,18 @@
+{
+  "name": "Remada Inclinada com Barra",
+  "instructions": [
+    "Monte um banco inclinado em um ângulo de 45 graus.",
+    "Deite-se de bruços no banco com o peitoral contra a almofada e os pés retos no chão.",
+    "Segure a barra com uma pegada por cima, um pouco mais afastada do que a largura dos ombros.",
+    "Mantenha as costas retas e o core contraído.",
+    "Puxe a barra em direção ao peitoral, contraindo as escápulas juntas.",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente a barra de volta à posição inicial."
+  ],
+  "aliases": [
+    "barra inclinado remada"
+  ],
+  "sourceHash": {
+    "name": "fd8328b2133942d28153cddfe801652d4918520f028379d1412b89768d7bc21f",
+    "instructions": "da21ab488f8869a408ce242df85c2a9f8847978ac9542d207d84ed9c39e7cd14"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Bankdrücken mit engem Griff und Langhantel",
+  "instructions": [
+    "Liege flach auf einer Bank mit deinen Füßen flach auf dem Boden, ziehe deine Schulterblätter zurück und drücke deinen Rücken gegen die Bank.",
+    "Greife die Langhantel mit engem Griff, etwas enger als schulterbreit auseinander.",
+    "Nimm die Langhantel aus dem Rack und senke sie langsam zu deiner mittleren Brust, halte deine Ellenbogen nah an deinem Körper.",
+    "Mache einen Moment Pause, wenn die Langhantel deine Brust berührt.",
+    "Drücke die Langhantel zurück nach oben zur Startposition und strecke deine Arme vollständig."
+  ],
+  "aliases": [
+    "Langhantel eng Griff Bank Drücken"
+  ],
+  "sourceHash": {
+    "name": "8ec28081cf6ad87154c75ebe79e5fe3143c230242983bf757b62f06267d50c42",
+    "instructions": "cd0e734c3c4f51e7885812cec58b519de7f377b013d1937d27b4da32c7b397c3"
+  }
+}

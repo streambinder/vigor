@@ -1,0 +1,16 @@
+{
+  "name": "Elevación lateral sentado con mancuernas y brazos flexionados",
+  "instructions": [
+    "Siéntate en un banco con la espalda recta y los pies planos en el suelo.",
+    "Sujeta una mancuerna en cada mano con las palmas hacia el cuerpo y los brazos flexionados en un ángulo de 90 grados.",
+    "Manteniendo los codos flexionados, guía el movimiento con los codos en lugar de con las manos y eleva los brazos hacia los lados hasta la altura de los hombros, hasta que queden paralelos al suelo.",
+    "Haz una pausa un momento en la parte superior, luego baja lentamente los brazos de vuelta a la posición inicial, controlando el descenso en todo momento."
+  ],
+  "aliases": [
+    "mancuerna sentado flexionado brazo lateral elevación"
+  ],
+  "sourceHash": {
+    "name": "fb599d375ff59495ad70817e8b2700fd4b92f85a304114ccd7a3914ebb06e34c",
+    "instructions": "4bc7430542cb6aca065a1558b3cb8ff951f687e2046944ab058a9e8ec02cf2af"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Tractions supination (prise parallèle serrée)",
+  "instructions": [
+    "Suspendez-vous à une barre de traction en prise parallèle serrée, paumes vers vous, en commençant en dead hang.",
+    "Engagez les muscles de votre dos et tirez votre corps vers la barre, en tirant vos pectoraux vers la barre et en gardant vos coudes près du corps.",
+    "Continuez à tirer jusqu'à ce que votre menton soit au-dessus de la barre.",
+    "Faites une pause un instant en haut, puis contrôlez la descente en redescendant lentement votre corps jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "menton haut étroit parallèle prise"
+  ],
+  "sourceHash": {
+    "name": "e2b3479bdc6e4ae3ab63e9a7f0c874fa52c475f54867ca9e10dad783be9015a8",
+    "instructions": "bbd926c266263ff51ed0eb19679f6bab9be4bdefcef96ccc9fcb5b1233049b7d"
+  }
+}

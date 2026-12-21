@@ -1,0 +1,30 @@
+{
+  "id": "cable-seated-crunch",
+  "name": "Cable Seated Crunch",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a cable machine with your feet flat on the ground and your knees bent.",
+    "Hold the cable handle with both hands and position it behind your head.",
+    "Exhale as you engage your abs and slowly curl your upper body forward, bringing your chest towards your knees.",
+    "Pause for a moment at the top, then slowly return to the starting position."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

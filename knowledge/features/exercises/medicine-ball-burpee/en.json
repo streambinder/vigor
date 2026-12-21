@@ -1,0 +1,35 @@
+{
+  "id": "medicine-ball-burpee",
+  "name": "Medicine Ball Burpee",
+  "equipment": [
+    "medicine ball"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "chest",
+    "core"
+  ],
+  "movementPattern": [
+    "Cardio"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "core",
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Stand holding ball at chest",
+    "Squat and place ball on ground",
+    "Jump feet back to plank on ball",
+    "Jump feet forward, pick up ball, and jump up"
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps"
+}

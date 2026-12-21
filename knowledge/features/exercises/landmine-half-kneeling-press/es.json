@@ -1,0 +1,16 @@
+{
+  "name": "Press medio arrodillado con landmine",
+  "instructions": [
+    "Arrodíllate con una rodilla en el suelo sujetando la barra",
+    "Empuja la barra hacia arriba y adelante desde el hombro",
+    "Mantén el torso erguido en todo momento",
+    "Cambia de lado después de completar las repeticiones"
+  ],
+  "aliases": [
+    "landmine medio de rodillas press"
+  ],
+  "sourceHash": {
+    "name": "0db37c4c0b8a0eb4e61c99dc6ecfdc8eb0ca69a743cdd7b171febb3527e53551",
+    "instructions": "0afee078451fbcc4dafc56e2060658f2526d300934bb455d8e251914e1c8e546"
+  }
+}

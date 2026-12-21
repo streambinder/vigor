@@ -1,0 +1,34 @@
+{
+  "id": "battling-ropes-alternating-wave",
+  "name": "Battling Ropes Alternating Wave",
+  "equipment": [
+    "rope"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "core"
+  ],
+  "movementPattern": [
+    "Cardio",
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Hold rope ends in each hand",
+    "Wave one arm up as other goes down",
+    "Create alternating waves",
+    "Maintain for timed interval"
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "either"
+}

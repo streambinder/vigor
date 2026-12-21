@@ -1,0 +1,18 @@
+{
+  "name": "Pompe vers Planche Latérale",
+  "instructions": [
+    "Commencez en position de pompe, les mains écartées à largeur d'épaules et le corps en ligne droite.",
+    "Abaissez votre corps en pliant les coudes à 45 degrés, en gardant la sangle abdominale engagée jusqu'à ce que vos pectoraux touchent le sol.",
+    "Poussez pour revenir à la position de départ.",
+    "Déplacez votre poids sur votre main gauche et tournez votre corps vers la droite, en levant votre bras droit vers le plafond.",
+    "Tenez la position de planche latérale pendant quelques secondes, puis revenez à la position de départ.",
+    "Répétez la pompe et la planche latérale de l'autre côté, en continuant à alterner les côtés."
+  ],
+  "aliases": [
+    "poussée haut latéral planche"
+  ],
+  "sourceHash": {
+    "name": "b607bd26cb7b8bbb18c49b318654d168fb39452dfb8ce46ee898db5a90f9dfd4",
+    "instructions": "0c0225e4bacfdc8ffed180c397b11a18fc3f459ac5ca2eb3873e75fbc1995931"
+  }
+}

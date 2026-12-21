@@ -1,0 +1,18 @@
+{
+  "name": "Curl concentrado con mancuerna",
+  "instructions": [
+    "Siéntate en un banco con las piernas separadas, sosteniendo una mancuerna en una mano y apoyando el codo contra la parte interna del muslo.",
+    "Extiende totalmente el brazo y sostén la mancuerna con agarre supino.",
+    "Manteniendo el brazo superior inmóvil, exhala y haz el curl con la mancuerna en su rango completo de movimiento hacia el hombro mientras contraes los bíceps.",
+    "Sube la mancuerna a la altura del hombro hasta que los bíceps estén totalmente contraídos y luego mantén brevemente y aprieta en la posición superior.",
+    "Inhala y baja lentamente la mancuerna de nuevo a la posición inicial.",
+    "Cambia de brazo y repite."
+  ],
+  "aliases": [
+    "mancuerna concentración curl"
+  ],
+  "sourceHash": {
+    "name": "0b84f4214c0958a2a01b5edb4304c90930ea93a2277ac52f0a0961c9670269d7",
+    "instructions": "f78e1e1ad93e947f37db71f03bed6fcaabab1e37375b251d59f4c91ba85cba10"
+  }
+}

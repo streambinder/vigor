@@ -1,0 +1,13 @@
+{
+  "name": "ダンベル・スキャプション",
+  "instructions": [
+    "ダンベルを体の横で持つ",
+    "前と横の中間の45度で腕を上げる",
+    "親指を先行させる",
+    "コントロールして下げる"
+  ],
+  "sourceHash": {
+    "name": "34aa9287de35aa4b86a7e0aa60969e9b9995e083426c15bb722e9ab7f47e11e8",
+    "instructions": "23864afc7f6ffcea8fd95c7480724d3670c517aaa24ecb4789f41e68309ecac7"
+  }
+}

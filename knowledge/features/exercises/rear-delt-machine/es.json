@@ -1,0 +1,16 @@
+{
+  "name": "Máquina de deltoides posterior",
+  "instructions": [
+    "Siéntate frente a la almohadilla con los agarres al frente.",
+    "Tira de los agarres hacia atrás en un movimiento de apertura inversa, guiando con los codos hacia los lados.",
+    "Aprieta los deltoides posterior y los omóplatos en la contracción.",
+    "Vuelve con los agarres con control."
+  ],
+  "aliases": [
+    "posterior deltoides máquina"
+  ],
+  "sourceHash": {
+    "name": "71a0ce90da38a84f8dfdb541042124e487c11813aff5108534a191b5f3824526",
+    "instructions": "a93f5cea51abfab4da5776358d83230c306ee6cb04ff97bc3890f00dad47c3c4"
+  }
+}

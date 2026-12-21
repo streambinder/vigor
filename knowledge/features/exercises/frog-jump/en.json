@@ -1,0 +1,33 @@
+{
+  "id": "frog-jump",
+  "name": "Frog Jump",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "plyometric"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Squat down with hands touching floor",
+    "Jump forward explosively like a frog",
+    "Land in deep squat position",
+    "Immediately jump again"
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "TRX プランク",
+  "instructions": [
+    "足をTRXのストラップに入れ、手をついてプランクの姿勢になる。",
+    "頭からかかとまで体を一直線に保つ。",
+    "体幹とお尻に力を入れて、体が落ちないようにする。",
+    "目標の時間ホールドする。"
+  ],
+  "aliases": [
+    "trx プランク"
+  ],
+  "sourceHash": {
+    "name": "ef2768e181a6b4da5a3fa70a0d7aaf7310b72d19f8c09e239690b1a115fbbf26",
+    "instructions": "6e483f8ffacb605eb5176c30befb655987592c4bd79f85577318d64a8cfe2996"
+  }
+}

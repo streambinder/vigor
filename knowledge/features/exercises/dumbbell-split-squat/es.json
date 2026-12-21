@@ -1,0 +1,16 @@
+{
+  "name": "Sentadilla dividida con mancuernas",
+  "instructions": [
+    "Sostén mancuernas a los lados del cuerpo en una postura dividida, manteniendo el pecho erguido y el core activado.",
+    "Baja hasta que tu rodilla trasera casi toque el suelo, empujando tus rodillas hacia afuera sobre los dedos de los pies.",
+    "Empuja con tu talón delantero para volver al inicio.",
+    "Completa tus repeticiones, luego cambia de pierna."
+  ],
+  "aliases": [
+    "mancuerna dividido sentadilla"
+  ],
+  "sourceHash": {
+    "name": "116a8f48651739b7995339c6adb3a54e4f046ce53e0f6dc6e915afe11728b66f",
+    "instructions": "b4dabdbe11702f8408697699cd53ca5e3878bbe9add376f65578dd409f59423b"
+  }
+}

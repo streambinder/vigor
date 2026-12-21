@@ -1,0 +1,34 @@
+{
+  "id": "smith-sumo-squat",
+  "name": "Smith Sumo Squat",
+  "equipment": [
+    "smith machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Set up the Smith machine with the barbell at hip height.",
+    "Stand with your feet wider than shoulder-width apart, toes pointing outwards, and position yourself under the barbell, resting it on your upper back and shoulders.",
+    "Engage your core and keep your chest up as you lower into a squat, pushing your hips back, bending your knees, and pushing your knees out over your toes.",
+    "Lower yourself until your thighs are parallel to the ground, or as low as you can comfortably go.",
+    "Pause for a moment at the bottom, then drive through your whole foot to return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

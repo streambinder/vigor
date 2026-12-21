@@ -1,0 +1,17 @@
+{
+  "name": "Écarté Inversé avec Rotation Haltères",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules et tenir un haltère dans chaque main, paumes vers l'intérieur.",
+    "Fléchir légèrement les genoux et pencher en avant aux hanches, en gardant le dos droit et la poitrine sortie.",
+    "Lever les bras sur les côtés, en gardant une légère flexion des coudes, jusqu'à ce qu'ils soient parallèles au sol.",
+    "Tourner les bras pour que les paumes soient vers le bas.",
+    "Redescendre lentement les bras à la position de départ, en contrôlant l'étirement à la descente."
+  ],
+  "aliases": [
+    "haltère rotation inversé écarté"
+  ],
+  "sourceHash": {
+    "name": "9028a07ef49ae844627cf213bd6029457225b9ef5cfd255d9b2d088c2c826d39",
+    "instructions": "915d8dc913c22da23138352005cb188efc0280f06890975eae51b55333c154de"
+  }
+}

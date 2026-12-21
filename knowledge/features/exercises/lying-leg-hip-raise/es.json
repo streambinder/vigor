@@ -1,0 +1,17 @@
+{
+  "name": "Elevación de piernas y cadera tumbado",
+  "instructions": [
+    "Túmbate boca arriba con las piernas extendidas y los brazos a los lados del cuerpo",
+    "Coloca las manos bajo los glúteos como apoyo",
+    "Activa el core y levanta las piernas del suelo, elevándolas hacia el techo",
+    "Haz una pausa un momento en la parte superior, luego baja lentamente las piernas hasta la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "tumbado pierna cadera elevación"
+  ],
+  "sourceHash": {
+    "name": "a14665cd5d13f187c8e686fa198b16d1f9bbbd4580e6d83db8055150923d1c5d",
+    "instructions": "e4a2fbe94f84238b85a296b1437449c6773b5e120ab3d46d93dc686a65d8d29a"
+  }
+}

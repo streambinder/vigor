@@ -1,0 +1,16 @@
+{
+  "name": "Dominada con agarre ancho",
+  "instructions": [
+    "Cuélgate de una barra de dominadas en cuelgue, con las palmas mirando lejos de ti y las manos más anchas que la anchura de los hombros.",
+    "Activa el core y aprieta los omóplatos.",
+    "Tira del cuerpo hacia arriba hacia la barra, llevando los codos hacia abajo, hacia las caderas, hasta que la barbilla esté por encima de la barra.",
+    "Baja el cuerpo de vuelta a la posición inicial con control."
+  ],
+  "aliases": [
+    "ancho agarre jalón arriba"
+  ],
+  "sourceHash": {
+    "name": "80ceb85f143e9ffeeac03d9e39065d4928e9990e095d34c7cc6af307925708fd",
+    "instructions": "ca20c7f0ef19e12788806da34f3eafcb58ac38c46b4ab32fee71b75a471437bd"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Crucifixo no Chão com Halteres",
+  "instructions": [
+    "Deite-se no chão segurando os halteres sobre o peitoral.",
+    "Baixe os halteres para os lados com uma leve flexão nos cotovelos, controlando o alongamento na descida.",
+    "Deixe a parte superior dos braços tocar o chão na parte inferior.",
+    "Traga os halteres de volta juntos, contraindo o peitoral no topo."
+  ],
+  "aliases": [
+    "halter chão crucifixo"
+  ],
+  "sourceHash": {
+    "name": "f7f71e720f6256a79c021a44a6241d4cb31fa9e1a811bb9ceac34ec2b655a5d7",
+    "instructions": "27283ee47376c50fee71a78cfc6d46f61fe94f6b4ae6a76c01766083284033b8"
+  }
+}

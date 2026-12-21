@@ -1,0 +1,16 @@
+{
+  "name": "Leg curl allongé",
+  "instructions": [
+    "Allongez-vous sur le ventre, chevilles sous le coussin.",
+    "Ramenez les talons vers les fessiers sans balancer la charge.",
+    "Gardez les hanches au sol tout au long et contractez fort en haut.",
+    "Redescendez de manière contrôlée."
+  ],
+  "aliases": [
+    "allongé jambe curl"
+  ],
+  "sourceHash": {
+    "name": "c505f766a5373375057d6c5dae9cf0f544d19b8be41b3ab1b6ce704e75905097",
+    "instructions": "f2f277229b9577ca9c1505c2f2af4377f6b155ab6d595e5c14fb3ac5853c4253"
+  }
+}

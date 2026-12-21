@@ -1,0 +1,16 @@
+{
+  "name": "Développé couché avec haltères",
+  "instructions": [
+    "Allongez-vous à plat sur un banc, pieds à plat au sol, rétractez les omoplates et plaquez le haut du dos contre le banc.",
+    "Tenez un haltère dans chaque main, paumes vers l'avant et bras tendus au-dessus des pectoraux.",
+    "Descendez lentement les haltères sur les côtés des pectoraux, en gardant les coudes à un angle de 90 degrés.",
+    "Faites une pause un instant, puis poussez les haltères vers le haut et légèrement vers l'intérieur jusqu'à la position de départ, en tendant complètement les bras."
+  ],
+  "aliases": [
+    "haltère banc développé"
+  ],
+  "sourceHash": {
+    "name": "d8f9ee93377bad12ab6800962f3c8247f82dc2ca0b4e065f60e463b1c740f4fb",
+    "instructions": "130ea3cd1047df0cd27933703a3dcf272b5c86d8902c1e3b70d81bc563eb6e05"
+  }
+}

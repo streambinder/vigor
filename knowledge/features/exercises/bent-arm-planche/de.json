@@ -1,0 +1,16 @@
+{
+  "name": "Bent Arm Planche",
+  "instructions": [
+    "Stütze den Körper horizontal auf den Händen mit gebeugten Armen",
+    "Halte den Körper parallel zum Boden",
+    "Lehne dich nach vorne mit Ellenbogen eng am Körper bei etwa 90 Grad",
+    "Halte dies für die vorgegebene Zeit"
+  ],
+  "aliases": [
+    "gebeugt Arm Planche"
+  ],
+  "sourceHash": {
+    "name": "ee3c7874a20f1f69cb3f668847084d128f406ebc7ba9a72a3881f422d615bd84",
+    "instructions": "ecdc5f71f19e670e214c9c29677e6d4ff3cca32d12611fcc56bf339918af92eb"
+  }
+}

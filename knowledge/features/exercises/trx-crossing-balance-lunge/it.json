@@ -1,0 +1,16 @@
+{
+  "name": "Affondo incrociato di equilibrio TRX",
+  "instructions": [
+    "Tieni le maniglie TRX per l'equilibrio e mantieni il busto eretto.",
+    "Fai un passo indietro e incrocia dietro la gamba di appoggio in un affondo curtsy.",
+    "Scendi abbassando il ginocchio posteriore dritto verso il basso finché quasi tocca il pavimento, mantenendo il ginocchio anteriore sopra la caviglia.",
+    "Torna in piedi e ripeti."
+  ],
+  "aliases": [
+    "trx incrocio equilibrio affondo"
+  ],
+  "sourceHash": {
+    "name": "7d0bd39b15f9a72571bb68cedf4791a318a6f32b8dbd2c5694015fdf4f85bae1",
+    "instructions": "c5333f511b3efe0a0a063a612fb53361d163ee2c82fa2e02c05adb8184f2283f"
+  }
+}

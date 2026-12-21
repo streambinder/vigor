@@ -1,0 +1,18 @@
+{
+  "name": "Curl martillo cruzado con mancuernas",
+  "instructions": [
+    "Ponte de pie erguido con una mancuerna en cada mano, con las palmas hacia tu cuerpo.",
+    "Mantén los codos cerca del torso y los brazos superiores inmóviles.",
+    "Exhala y haz el curl con los pesos sin balancearlos, contrayendo los bíceps y llevando las mancuernas cruzando el cuerpo hacia el hombro opuesto.",
+    "Continúa subiendo las mancuernas hasta que los bíceps estén totalmente contraídos y las mancuernas estén a la altura de los hombros.",
+    "Mantén la posición contraída durante una breve pausa mientras aprietas los bíceps.",
+    "Inhala y baja lentamente las mancuernas de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna cruzado cuerpo martillo curl"
+  ],
+  "sourceHash": {
+    "name": "0350d2cc4c73cf770ca5428e23d28a023da1469e040e05a9f8d451c22e17eb86",
+    "instructions": "4cf81cbe3098a72f17e8099a62b4424616d6ecb85ebbdee3e022fa3c98b8c30f"
+  }
+}

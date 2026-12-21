@@ -1,0 +1,14 @@
+{
+  "name": "Spell Caster",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros e segure um haltere em uma mão",
+    "Dobre levemente os joelhos e dobre pelo quadril para a frente, mantendo as costas retas",
+    "Estenda o braço com o haltere em direção ao pé oposto, girando o torso ao fazer isso",
+    "Volte à posição inicial e repita do outro lado",
+    "Continue alternando os lados pelo número desejado de repetições"
+  ],
+  "sourceHash": {
+    "name": "286f8fa845668d0586daa2753c1d00953031d5ab70e1639a1a18a3c1d063b26b",
+    "instructions": "851a507b06d0cac3ca10347dec1da14c143939c530434017e29efe4c64d729b9"
+  }
+}

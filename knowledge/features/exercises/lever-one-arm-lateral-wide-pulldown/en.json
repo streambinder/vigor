@@ -1,0 +1,36 @@
+{
+  "id": "lever-one-arm-lateral-wide-pulldown",
+  "name": "Lever One Arm Lateral Wide Pulldown",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Adjust the seat height and position yourself on the machine with your chest against the pad and your feet flat on the floor.",
+    "Grasp the handle with an overhand grip and fully extend your arm, keeping a slight bend in your elbow.",
+    "Pull the handle down and across your body towards your opposite hip, squeezing your lat muscle at the bottom of the movement.",
+    "Slowly return the handle to the starting position, fully extending your arm.",
+    "Complete your repetitions, then switch sides."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

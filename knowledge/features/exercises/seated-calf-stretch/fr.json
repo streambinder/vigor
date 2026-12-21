@@ -1,0 +1,17 @@
+{
+  "name": "Étirement des mollets assis",
+  "instructions": [
+    "S'asseoir au bord d'une chaise ou d'un banc avec les pieds à plat au sol",
+    "Tendre une jambe droit devant, en gardant le talon au sol",
+    "Se pencher légèrement en avant, en sentant un étirement dans le muscle du mollet",
+    "Tenir l'étirement pendant 20-30 secondes",
+    "Changer de jambe et répéter l'étirement"
+  ],
+  "aliases": [
+    "assis mollet étirement"
+  ],
+  "sourceHash": {
+    "name": "e2b36ba8ebe4f89c742b09ddd41a18fc3e49eb9793510a528002f724e1698235",
+    "instructions": "99fd2dd0751c186338d0ba54fb9befaf59c0bf564ab4c4607ed55ed68d7460b9"
+  }
+}

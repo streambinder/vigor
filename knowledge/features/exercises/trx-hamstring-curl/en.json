@@ -1,0 +1,30 @@
+{
+  "id": "trx-hamstring-curl",
+  "name": "TRX Hamstring Curl",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie on your back with your heels in the TRX straps.",
+    "Lift your hips off the ground to form a bridge.",
+    "Curl your heels toward your glutes and squeeze at the top.",
+    "Extend your legs."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

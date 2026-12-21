@@ -1,0 +1,16 @@
+{
+  "name": "Press Palmas Hacia Adentro de Pie con Mancuernas",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, sujetando una mancuerna en cada mano a la altura de los hombros con las palmas mirando hacia adentro",
+    "Manteniendo tu core activado y tu espalda recta, empuja las mancuernas hacia arriba hasta que tus brazos estén totalmente extendidos por encima de la cabeza",
+    "Haz una pausa un momento en la parte superior, luego baja lentamente las mancuernas de nuevo a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna de pie palmas press"
+  ],
+  "sourceHash": {
+    "name": "af39a47d7843d84a526d44accf24aae7bbdcd29403540371babf3a0e1ec26ba1",
+    "instructions": "95a52d83b10e1f54d7bae47b8e3fed3b35f119dd0ad15742fabe28cefbd78d6a"
+  }
+}

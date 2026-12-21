@@ -1,0 +1,16 @@
+{
+  "name": "Caminata lateral con banda elástica",
+  "instructions": [
+    "Coloca la banda elástica alrededor de las piernas por encima de las rodillas",
+    "Flexiona ligeramente las rodillas en postura atlética",
+    "Da un paso lateral manteniendo la tensión en la banda elástica",
+    "Completa los pasos y luego invierte la dirección"
+  ],
+  "aliases": [
+    "banda lateral caminata"
+  ],
+  "sourceHash": {
+    "name": "533acb00593578a4ae7a12c6411e25b4babdd9b80e3ed27950d0aa080031d10e",
+    "instructions": "cca4d42b120b40c899f70790e414704801ae2a49e4b87417057210f8fb01ffd2"
+  }
+}

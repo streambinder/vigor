@@ -1,0 +1,16 @@
+{
+  "name": "Renegade row con kettlebell",
+  "instructions": [
+    "Mettiti in posizione di piegamenti sulle braccia con le mani sui kettlebell.",
+    "Tira un kettlebell verso l'anca mentre ti stabilizzi, contraendo le scapole insieme.",
+    "Abbassalo con controllo, poi tira l'altro kettlebell verso l'anca, contraendo le scapole insieme.",
+    "Abbassalo con controllo, mantenendo le anche livellate per tutto il tempo."
+  ],
+  "aliases": [
+    "kettlebell renegade rematore"
+  ],
+  "sourceHash": {
+    "name": "e08d703b770aa224da66e29b575813e4de9ca74f375f6e7c861603ca20bda143",
+    "instructions": "a81d634a799fa67de343a6abe91416e5c418a4e12898b9e0774c027e2d3bf6ac"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "kettlebell-farmers-walk",
+  "name": "Kettlebell Farmers Walk",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "core",
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Carry"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "back",
+    "arms"
+  ],
+  "instructions": [
+    "Hold kettlebells at sides",
+    "Walk forward with controlled steps",
+    "Keep shoulders back and core tight",
+    "Continue for desired distance"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "duration"
+}

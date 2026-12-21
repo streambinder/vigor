@@ -1,0 +1,16 @@
+{
+  "name": "Apertura de pecho con banda elástica",
+  "instructions": [
+    "Ancla la banda elástica detrás de ti a la altura del pecho y sujeta los agarres.",
+    "Extiende los brazos a los lados del cuerpo con una ligera flexión en los codos.",
+    "Junta las manos al frente del pecho y aprieta el pecho.",
+    "Vuelve al inicio con control, controlando el estiramiento mientras los brazos se abren."
+  ],
+  "aliases": [
+    "banda pecho aperturas"
+  ],
+  "sourceHash": {
+    "name": "5a93407cc366f39f84b2b91e0e5be520bdd3b431c42bb0816a41108c3fd483f4",
+    "instructions": "12c96f66a9de0059fc91fb0e596e80325a744a6e7ac7b8f47a47736950c4855c"
+  }
+}

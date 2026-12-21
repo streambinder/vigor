@@ -1,0 +1,18 @@
+{
+  "name": "Kniebeuge mit einem Bein",
+  "instructions": [
+    "Stehe mit den Füßen schulterbreit auseinander.",
+    "Strecke ein Bein nach vorne und halte es über dem Boden.",
+    "Beuge dein Standbein und senke deinen Körper nach unten, als würdest du dich auf einen Stuhl zurücksetzen, und drücke dein Knie über deine Zehen nach außen.",
+    "Halte deine Brust raus, deinen Rücken gerade und deinen Core angespannt.",
+    "Drücke über deine Ferse, um zur Startposition zurückzukehren.",
+    "Wiederhole mit dem anderen Bein."
+  ],
+  "aliases": [
+    "ein Bein Kniebeuge"
+  ],
+  "sourceHash": {
+    "name": "24a60eba154cca092f5cd6506305606d5b341bb32690a9cf94aeed375b648a7f",
+    "instructions": "09488f323f22442c6e61a1a6f2972c4561aaa9a4ae2be89036e871a278196b66"
+  }
+}

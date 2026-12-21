@@ -1,0 +1,16 @@
+{
+  "name": "Squat overhead TRX",
+  "instructions": [
+    "Tenez les poignées TRX et poussez vos bras au-dessus de la tête.",
+    "Maintenez vos bras au-dessus de la tête dans l'alignement de vos oreilles pendant le squat, en poussant vos genoux vers l'extérieur au-dessus de vos orteils.",
+    "Gardez la poitrine sortie et la sangle abdominale gainée tout au long du squat.",
+    "Poussez dans tout le pied pour revenir debout, en gardant les bras tendus au-dessus de la tête."
+  ],
+  "aliases": [
+    "trx au-dessus de la tête squat"
+  ],
+  "sourceHash": {
+    "name": "6103574a578cdf2f6d3d1ec03bcc5373a7a6b658e8294b9b4bf5ffc4d85a13cf",
+    "instructions": "0b1a522bd798a493a3f3327dfcdb2c901a2c517d14049691f63c70f21a4924a7"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Curl haut avec haltères",
+  "instructions": [
+    "Tenez-vous debout bien droit avec un haltère dans chaque main, paumes vers l'avant.",
+    "Gardez vos coudes collés le long du corps et vos bras immobiles.",
+    "Faites un curl avec les haltères aussi haut que possible en contractant vos biceps, sans balancer les poids.",
+    "Faites une pause un instant en haut et contractez fort vos biceps.",
+    "Redescendez lentement les haltères à la position de départ."
+  ],
+  "aliases": [
+    "haltère haut curl"
+  ],
+  "sourceHash": {
+    "name": "71ff4d6f34e923398197dd8d11ea78a9e363564b63f2f0753378ff5e6497ce5d",
+    "instructions": "3faae299c6826f6b65d78736b66811b9258009f4da358a0c52ed89efb82087a9"
+  }
+}

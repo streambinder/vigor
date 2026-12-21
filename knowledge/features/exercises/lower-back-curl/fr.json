@@ -1,0 +1,16 @@
+{
+  "name": "Curl des lombaires",
+  "instructions": [
+    "Allongez-vous à plat sur le ventre avec les jambes tendues et les bras le long du corps, en gardant les coudes collés le long du corps.",
+    "Engagez les fessiers et les ischio-jambiers, et levez lentement le haut du corps du sol, en enroulant le dos vers le haut.",
+    "Faites une pause un instant en haut et contractez fort les fessiers.",
+    "Abaissez lentement le haut du corps jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "inférieur dos curl"
+  ],
+  "sourceHash": {
+    "name": "d170c56fd30b5d13b33e60f238733ead00385270e5308104e6811f1bfd9a3756",
+    "instructions": "91378af6d97648b02b350cdd8676ccf6499b7d919f1dab6dc74ebe065bf20835"
+  }
+}

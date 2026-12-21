@@ -1,0 +1,16 @@
+{
+  "name": "Band Pallof Press",
+  "instructions": [
+    "Verankere das Band seitlich auf Brusthöhe",
+    "Halte das Band mit Spannung an der Brust",
+    "Drücke die Hände gerade vor dem Körper heraus",
+    "Widerstehe der Rotation und kehre zur Brust zurück"
+  ],
+  "aliases": [
+    "Band pallof Drücken"
+  ],
+  "sourceHash": {
+    "name": "87d654ded20102e6b9f2d771abf25291589520b1a34281742605a9fad25000ef",
+    "instructions": "b35f11cee5ec17bf5fd26b47cb9ce5a44fd8992eca8f052b122a25cab4a9616c"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Elevación frontal alterna sentado con mancuernas",
+  "instructions": [
+    "Siéntate en un banco con la espalda recta y los pies planos en el suelo.",
+    "Sujeta una mancuerna en cada mano con las palmas hacia el cuerpo y los brazos extendidos hacia abajo a los lados del cuerpo.",
+    "Manteniendo el brazo recto, eleva una mancuerna al frente sin balancearla hasta que alcance la altura de los hombros y quede paralela al suelo.",
+    "Haz una pausa un momento en la parte superior, luego baja lentamente la mancuerna de vuelta a la posición inicial.",
+    "Repite con el otro brazo, alternando entre brazos."
+  ],
+  "aliases": [
+    "mancuerna sentado alternado frontal elevación"
+  ],
+  "sourceHash": {
+    "name": "d1766a168585f3f67f9e2f332ce838fdef580106d5b1cfb5ec83e279a09f0e5e",
+    "instructions": "5bd3a27afe22313f9d3a1838e50649e5f568842e2e1c24d31cb4e8c4b31ce44b"
+  }
+}

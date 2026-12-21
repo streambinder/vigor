@@ -1,0 +1,16 @@
+{
+  "name": "Curl de muñeca con banda elástica",
+  "instructions": [
+    "Siéntate en un banco o silla con los pies planos en el suelo.",
+    "Sujeta la banda elástica con ambas manos, palmas hacia arriba, y apoya los antebrazos en los muslos.",
+    "Lentamente flexiona las muñecas hacia arriba, apretando los antebrazos.",
+    "Pausa y aprieta en la parte superior, luego baja lentamente las muñecas de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "banda muñeca curl"
+  ],
+  "sourceHash": {
+    "name": "20d8a6a674108ed2f429fade8e15f322783581b081c82f24b4538610acbe35e7",
+    "instructions": "41cf5bdf6ca06f6201512f15691f1b5fc950f7bd16542fc865ddab963a71b2e1"
+  }
+}

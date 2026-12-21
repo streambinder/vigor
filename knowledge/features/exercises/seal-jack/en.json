@@ -1,0 +1,35 @@
+{
+  "id": "seal-jack",
+  "name": "Seal Jack",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Cardio",
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "shoulders",
+    "chest"
+  ],
+  "instructions": [
+    "Stand with feet together and arms extended in front at chest height",
+    "Jump and spread your legs shoulder-width apart while opening arms out to the sides",
+    "Jump again to bring feet back together while clapping hands in front",
+    "Repeat the movement quickly and rhythmically for the desired duration",
+    "Keep your core engaged throughout the exercise"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "either"
+}

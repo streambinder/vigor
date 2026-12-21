@@ -1,0 +1,19 @@
+{
+  "name": "Pas arrière avec extension au-dessus de la tête",
+  "instructions": [
+    "Tiens-toi debout avec les pieds écartés à largeur de hanches et les bras le long du corps",
+    "Fais un pas en arrière avec ton pied droit, en atterrissant sur l'avant de ton pied",
+    "Fléchis ton genou gauche et abaisse ton corps en position de fente",
+    "En descendant en fente, tends simultanément tes bras au-dessus de la tête",
+    "Fais une pause un instant en bas de la fente, puis reviens à la position de départ en poussant dans ton talon gauche et en ramenant ton pied droit vers l'avant",
+    "Répète le mouvement de l'autre côté, en reculant avec ton pied gauche et en fléchissant ton genou droit",
+    "Continue en alternance de chaque côté pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "postérieur step au-dessus de la tête portée"
+  ],
+  "sourceHash": {
+    "name": "bdf761af38b55b68ccfb31ae2a934d7651f625a6bc0c15ca15726b4320d844e7",
+    "instructions": "4353f8408add9a227d4de517ac63854de1fb9c44888e0909033b5f330e8576bd"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Press de banca inclinado en polea",
+  "instructions": [
+    "Ajusta el banco a un inclinado de 45 grados.",
+    "Fija los agarres de la polea a las poleas altas.",
+    "Siéntate en el banco frente a la máquina de polea con los pies planos en el suelo, retrayendo los omóplatos.",
+    "Agarra los agarres con agarre prono y llévalos a la altura de los hombros.",
+    "Empuja los agarres hacia adelante y hacia arriba, impulsando con el pecho, hasta que los brazos estén totalmente extendidos.",
+    "Haz una pausa por un momento, luego baja lentamente los agarres a la posición inicial con los codos a 45 grados."
+  ],
+  "aliases": [
+    "polea inclinado banco press"
+  ],
+  "sourceHash": {
+    "name": "712b227fb45a41b3bc50c65b8147bb497e03dba9c77e697afa3765718461f352",
+    "instructions": "3755b8be236e8b3b1da4a111d49638b7db71d6fca3296432519959828804b986"
+  }
+}

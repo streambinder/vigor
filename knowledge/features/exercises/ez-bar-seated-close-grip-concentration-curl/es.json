@@ -1,0 +1,16 @@
+{
+  "name": "Curl concentrado sentado con barra EZ y agarre cerrado",
+  "instructions": [
+    "Siéntate en un banco con los pies planos en el suelo y sujeta una barra EZ con un agarre supino.",
+    "Apoya el codo en la parte interior del muslo, justo por encima de la rodilla.",
+    "Haz curl con la barra hacia el hombro, manteniendo el brazo superior inmóvil y sin balancear el peso.",
+    "Aprieta los bíceps en la posición superior y luego baja lentamente la barra de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "ez barra sentado cerrado agarre concentración curl"
+  ],
+  "sourceHash": {
+    "name": "45407a0412ca55cc7f4728b2db0a7de9f7ffd16d9e8d46933a188ef14a60ec73",
+    "instructions": "db8eedca00ce31f07633028a1ee56e1d367d4b8edbe4bd42a1b3f410b13d5870"
+  }
+}

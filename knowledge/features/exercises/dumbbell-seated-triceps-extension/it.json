@@ -1,0 +1,16 @@
+{
+  "name": "Estensione per tricipiti da seduto con manubrio",
+  "instructions": [
+    "Siediti su una panca con la schiena dritta e i piedi piatti sul pavimento.",
+    "Tieni un manubrio con entrambe le mani e distendi le braccia dritte in alto sopra la testa.",
+    "Fletti i gomiti e abbassa il manubrio dietro la testa, mantenendo la parte superiore delle braccia vicino alle orecchie.",
+    "Pausa per un momento, poi controlla il ritorno distendendo le braccia alla posizione di partenza, contraendo i tricipiti in completa distensione."
+  ],
+  "aliases": [
+    "manubrio seduto tricipiti estensione"
+  ],
+  "sourceHash": {
+    "name": "bd09aa628f333260e1e19ff6394c80363ab5ed47d910ab47abddec6a6915e755",
+    "instructions": "ca4928cfbf60996e1092c44c2d37228e0078268005f609c58aade34e21f426c6"
+  }
+}

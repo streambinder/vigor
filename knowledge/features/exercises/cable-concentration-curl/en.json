@@ -1,0 +1,31 @@
+{
+  "id": "cable-concentration-curl",
+  "name": "Cable Concentration Curl",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench or chair with your feet flat on the floor and your knees slightly bent.",
+    "Hold the cable handle with an underhand grip and rest your elbow against the inside of your thigh.",
+    "Keeping your upper arm stationary, exhale and curl the handle towards your shoulder without swinging, contracting your biceps.",
+    "Pause and squeeze at the top, then inhale and slowly lower the handle back to the starting position.",
+    "Complete your reps, then switch arms."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

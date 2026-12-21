@@ -1,0 +1,14 @@
+{
+  "name": "Korean Dips",
+  "instructions": [
+    "Positioniere dich zwischen zwei Parallelbarren.",
+    "Strecke deine Arme und stütze dein Körpergewicht.",
+    "Senke deinen Körper durch Beugen deiner Ellenbogen, wobei sie nach hinten geführt werden, bis deine Oberarme parallel zum Boden sind.",
+    "Mache eine Pause.",
+    "Drücke dich durch Strecken deiner Arme zurück zur Startposition."
+  ],
+  "sourceHash": {
+    "name": "040a5bb09f2a63e2b794fc640f3aa6a12e2f4a32ab623a03a108d760408f6370",
+    "instructions": "7cd8856da0f1c5e3611997ed9df8e3e23e87e857e546ae2f6537cf795d928bd1"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Cargada colgante con barra",
+  "instructions": [
+    "Mantén la barra en posición colgante por encima de las rodillas con la espalda plana.",
+    "Explota con las caderas, métete debajo y recibe la barra en el rack frontal con los codos altos.",
+    "Ponte de pie para completar el levantamiento.",
+    "Vuelve a la posición colgante y repite."
+  ],
+  "aliases": [
+    "barra colgado cargada"
+  ],
+  "sourceHash": {
+    "name": "9ae945a4ab9d48c4de503f440c92fdd332f2d458059b02b5908f8161965f403c",
+    "instructions": "774fdff3c9fb1a1928d92f7a51d0f8fd45afc3aab9b8c63dda985782533b5689"
+  }
+}

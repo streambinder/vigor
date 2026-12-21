@@ -1,0 +1,16 @@
+{
+  "name": "Pompe profonde",
+  "instructions": [
+    "Commencez en position de planche haute, mains légèrement plus écartées qu'à largeur d'épaules.",
+    "Gardez le corps en ligne droite.",
+    "Abaissez vos pectoraux vers le sol en fléchissant les coudes à 45 degrés et en les gardant près du corps, jusqu'à ce que vos pectoraux touchent le sol.",
+    "Poussez dans vos paumes pour tendre les bras et revenir à la position de départ."
+  ],
+  "aliases": [
+    "profond poussée haut"
+  ],
+  "sourceHash": {
+    "name": "165ca99646881b8a169cfbcc648c9cb934ba28dd0761bc54eb807fe4dcc7df42",
+    "instructions": "0012ef14ec9b9587ff612d9f1c87846ca3086e4b83abad970c69549323aafb0f"
+  }
+}

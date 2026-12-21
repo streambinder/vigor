@@ -1,0 +1,16 @@
+{
+  "name": "Tirage menton prise large avec haltères",
+  "instructions": [
+    "Tenez les haltères au niveau des cuisses en prise large, en gardant la poitrine haute.",
+    "Tirez les haltères vers le haut le long du corps, en gardant les coudes écartés.",
+    "Amenez les haltères à hauteur d'épaules.",
+    "Abaissez-les de façon contrôlée."
+  ],
+  "aliases": [
+    "haltère vertical tirage large prise"
+  ],
+  "sourceHash": {
+    "name": "6b94dae0469fd4a7a8f6207a7ccb460213a603d23c2141934228e5459cb4cb97",
+    "instructions": "be05eb52c948205581facf2853d1d6994d1e749f709d32ff500793f236370066"
+  }
+}

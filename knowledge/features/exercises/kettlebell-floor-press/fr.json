@@ -1,0 +1,16 @@
+{
+  "name": "Développé au sol kettlebell",
+  "instructions": [
+    "Allongé au sol, tenant les kettlebells au-dessus des pectoraux",
+    "Descendre les coudes au sol",
+    "Repousser les kettlebells vers le haut",
+    "Garder la sangle abdominale engagée tout au long du mouvement"
+  ],
+  "aliases": [
+    "kettlebell sol développé"
+  ],
+  "sourceHash": {
+    "name": "20935b8a08dd38cf6aa5ce7093d35c10bbebd5c2a90a2e16a59758df31c974f8",
+    "instructions": "894b392fb620f018cfa7bad28f02871bff02e81b519a4b7e2305daaec09f7d69"
+  }
+}

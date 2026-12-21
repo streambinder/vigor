@@ -1,0 +1,17 @@
+{
+  "name": "Bottoms-Up",
+  "instructions": [
+    "Sdraiati supino con le gambe distese e le braccia lungo i fianchi",
+    "Piega le ginocchia e portale verso il petto, mantenendo i piedi sollevati dal pavimento",
+    "Attivando gli addominali, solleva le anche dal pavimento, portando le ginocchia verso la testa",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente le anche alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "su"
+  ],
+  "sourceHash": {
+    "name": "b7952596edd83ba37d83801cbac529d2c7c9a4bfa7ad35939557452ed54c69b5",
+    "instructions": "9b6c7455db2257d7e84148c7328fdf9cf0a46376cc9f16bb5f011f20124c36e7"
+  }
+}

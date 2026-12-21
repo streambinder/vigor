@@ -1,0 +1,17 @@
+{
+  "name": "Step-up con bilanciere",
+  "instructions": [
+    "Stai in piedi davanti a una panca o step con un bilanciere appoggiato sulla parte alta del dorso e il busto eretto.",
+    "Appoggia un piede sulla panca o step, assicurandoti che tutto il piede sia a contatto con la superficie.",
+    "Spingi dal piede superiore, spingendo dal tallone per salire, distendendo completamente anca e ginocchio mantenendo il busto eretto.",
+    "Fai una breve pausa in alto, poi controlla la discesa mentre torni alla posizione di partenza.",
+    "Ripeti con la gamba opposta, continuando ad alternare le gambe."
+  ],
+  "aliases": [
+    "bilanciere step su"
+  ],
+  "sourceHash": {
+    "name": "3f4e334f024101ba128f2f2b16fa3ced0bced999c78e001ad161eb75452854e0",
+    "instructions": "944779e0c9c099b4f515c8566b6790469b2360aca8cff3fa4002b829d957ccce"
+  }
+}

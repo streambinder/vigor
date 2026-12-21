@@ -1,0 +1,31 @@
+{
+  "id": "ring-archer-row",
+  "name": "Ring Archer Row",
+  "equipment": [
+    "rings"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Set rings at chest height.",
+    "Pull with one arm while the other extends out, keeping your chest tall.",
+    "Rotate your body slightly toward the working arm and squeeze your shoulder blades together at the top.",
+    "Control the return to the starting position.",
+    "Alternate sides."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

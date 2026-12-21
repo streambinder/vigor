@@ -1,0 +1,33 @@
+{
+  "id": "childs-pose",
+  "name": "Child's Pose",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Kneel on the floor with your big toes touching and knees spread apart",
+    "Sit back on your heels",
+    "Fold forward, extending your arms in front of you on the floor",
+    "Rest your forehead on the mat and relax your entire body",
+    "Breathe deeply and hold for 30-60 seconds or longer",
+    "To release, slowly walk your hands back and rise to a seated position"
+  ],
+  "difficulty": 10,
+  "is_mobility": true,
+  "mode": "duration"
+}

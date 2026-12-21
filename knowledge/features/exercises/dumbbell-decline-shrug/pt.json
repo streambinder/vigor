@@ -1,0 +1,17 @@
+{
+  "name": "Encolhimento de Ombros Declinado com Halteres",
+  "instructions": [
+    "Monte um banco declinado em um ângulo de 45 graus.",
+    "Deite-se de bruços no banco com o peitoral e o abdômen apoiados nele.",
+    "Segure um haltere em cada mão com os braços totalmente estendidos em direção ao chão.",
+    "Mantendo os braços retos, encolha os ombros retos para cima em direção às orelhas o mais alto possível, sem girá-los.",
+    "Segure a contração no topo por um momento, depois controle a descida enquanto baixa os halteres lentamente de volta à posição inicial."
+  ],
+  "aliases": [
+    "halter declinado encolhimento"
+  ],
+  "sourceHash": {
+    "name": "dc7902b8aa8782c25fa44be518aceaedc0fcbdededbe84a3bfd74c559b14ab2b",
+    "instructions": "3a265b1d392c1bdef6f089173b9691e5e7360a339bf569544b425f6d91249941"
+  }
+}

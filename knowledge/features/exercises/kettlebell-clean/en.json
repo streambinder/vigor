@@ -1,0 +1,38 @@
+{
+  "id": "kettlebell-clean",
+  "name": "Kettlebell Clean",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "olympic_weightlifting"
+  ],
+  "muscles": [
+    "shoulders",
+    "back",
+    "legs"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back",
+    "legs"
+  ],
+  "instructions": [
+    "Start with the kettlebell between your legs.",
+    "Drive your hips to swing the bell up, keeping it close to your body and using hip drive, not an arm pull.",
+    "Catch it softly in the rack position at your shoulder.",
+    "Lower it and repeat."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

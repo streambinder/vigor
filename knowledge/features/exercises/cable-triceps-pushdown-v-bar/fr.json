@@ -1,0 +1,19 @@
+{
+  "name": "Extension triceps à la poulie haute (barre en V)",
+  "instructions": [
+    "Fixez un accessoire barre en V à la poulie au réglage le plus haut.",
+    "Tenez-vous debout face à la poulie, pieds écartés à largeur d'épaules.",
+    "Saisissez la barre en V en prise en pronation, paumes vers le bas, mains écartées à largeur d'épaules.",
+    "Gardez les coudes près du corps et les bras immobiles pendant tout l'exercice.",
+    "Engagez les triceps et expirez en poussant la barre en V vers le bas jusqu'à ce que les bras soient complètement tendus.",
+    "Faites une pause un instant en bas du mouvement, en contractant fort les triceps en extension complète.",
+    "Inspirez en ramenant lentement la barre en V à la position de départ, en contrôlant le retour."
+  ],
+  "aliases": [
+    "poulie triceps pushdown v barre"
+  ],
+  "sourceHash": {
+    "name": "e8e96bc0f1bd1f6d2d64e57fdd472aa946be96999230aa2645b66a9fae99501b",
+    "instructions": "afacf166fb0c9b7dade50b8651565500b59669df626615133f91ba2071790cc3"
+  }
+}

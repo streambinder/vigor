@@ -1,0 +1,13 @@
+{
+  "name": "Goblet squat landmine",
+  "instructions": [
+    "Tenez l'extrémité de la barre contre vos pectoraux comme un goblet, en gardant vos coudes près du corps.",
+    "Gainez votre sangle abdominale et gardez la poitrine sortie.",
+    "Descendez en squat, en poussant vos genoux vers l'extérieur au-dessus de vos orteils.",
+    "Pousser dans les talons pour vous relever debout."
+  ],
+  "sourceHash": {
+    "name": "da0efc059c5e95d48f35bd11d4843a67e90309220e0c1bbfc34737e732a6e9f8",
+    "instructions": "88ddfbe429711c765a646fb26dd119553b91c899025d145cf5c36451b5dfcc4c"
+  }
+}

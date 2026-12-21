@@ -1,0 +1,18 @@
+{
+  "name": "Remada suspensa",
+  "instructions": [
+    "Monte uma fita de suspensão em uma altura adequada.",
+    "Fique em pé de frente para o ponto de ancoragem com os pés afastados na largura dos ombros.",
+    "Segure as manoplas com pegada por cima, palmas viradas uma para a outra.",
+    "Incline-se para trás com o peito alto, mantendo o corpo reto e os calcanhares no chão.",
+    "Puxe o peitoral em direção às manoplas, contraindo as escápulas juntas.",
+    "Faça uma pausa por um momento no topo, depois abaixe-se lentamente de volta à posição inicial."
+  ],
+  "aliases": [
+    "suspenso remada"
+  ],
+  "sourceHash": {
+    "name": "cf5574e353a5e40ec7feb06e16fe69392d9ad6a20c2df8a61781c22cecb2b1ba",
+    "instructions": "736fbc39943e7bcf2a20f0f121f4a43ee5321c411849dd7ef2f2545ae764fef9"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Arnold press con manubri",
+  "instructions": [
+    "Siediti su una panca con schienale e tieni un manubrio in ciascuna mano all'altezza delle spalle, palmi rivolti verso il corpo e gomiti flessi. Contrai il core per tutto l'esercizio.",
+    "Spingi i manubri verso l'alto, ruotando i polsi mentre li sollevi in modo che i palmi siano rivolti in avanti in alto e le braccia siano completamente distese.",
+    "Fai una pausa per un momento in alto.",
+    "Abbassa lentamente i manubri alla posizione di partenza, controllando la rotazione e la discesa in modo che i palmi siano di nuovo rivolti verso il corpo."
+  ],
+  "aliases": [
+    "manubrio arnold spinta"
+  ],
+  "sourceHash": {
+    "name": "58cc51620df260feb95fa311e7ea2e9d34da811d7d0b2ad8e4573ac46eafbab2",
+    "instructions": "81a1b2a75762bdc3520b38290aea17fb53e036c0dc172ed9e07f3e7115f76b82"
+  }
+}

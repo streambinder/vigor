@@ -1,0 +1,36 @@
+{
+  "id": "dumbbell-incline-bench-press",
+  "name": "Dumbbell Incline Bench Press",
+  "equipment": [
+    "bench",
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders",
+    "arms"
+  ],
+  "instructions": [
+    "Set up an incline bench at a 45-degree angle.",
+    "Sit on the bench with your feet flat on the ground, your back pressed firmly against the bench, and your shoulder blades retracted into the bench.",
+    "Hold a dumbbell in each hand, palms facing forward, and lift them to shoulder height.",
+    "Slowly lower the dumbbells to upper chest level at the sides of your chest, keeping your elbows at a 90-degree angle.",
+    "Push the dumbbells back up and slightly inward to the starting position, fully extending your arms."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

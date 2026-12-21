@@ -1,0 +1,33 @@
+{
+  "id": "hyght-dumbbell-fly",
+  "name": "Hyght Dumbbell Fly",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Lie flat on a bench with a dumbbell in each hand, palms facing each other.",
+    "Extend your arms straight up over your chest, with a slight bend in your elbows.",
+    "Keeping a slight bend in your elbows, lower the dumbbells out to the sides in a wide arc, controlling the stretch on the way down until you feel a stretch in your chest.",
+    "Pause for a moment, then reverse the movement and bring the dumbbells back to the starting position, squeezing your chest at the top."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

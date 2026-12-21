@@ -1,0 +1,17 @@
+{
+  "name": "Rematore arciere agli anelli",
+  "instructions": [
+    "Imposta gli anelli all'altezza del petto.",
+    "Tira con un braccio mentre l'altro si distende verso l'esterno, mantenendo il petto alto.",
+    "Ruota leggermente il corpo verso il braccio che lavora e contrai le scapole in alto.",
+    "Controlla il ritorno alla posizione di partenza.",
+    "Alterna i lati."
+  ],
+  "aliases": [
+    "anello archer rematore"
+  ],
+  "sourceHash": {
+    "name": "2fcd9fe5757bc54f13c0bce4ad7ff787b20977f1b811024629d5429d5b258962",
+    "instructions": "739294cd4a3e62b0a2b357695d5b20e19179a152a0fb54924ebb96651dea6b7a"
+  }
+}

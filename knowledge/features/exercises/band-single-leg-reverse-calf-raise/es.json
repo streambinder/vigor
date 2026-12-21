@@ -1,0 +1,16 @@
+{
+  "name": "Elevación de gemelos inversa a una pierna con banda elástica",
+  "instructions": [
+    "Colócate de pie con los pies a la anchura de las caderas y coloca la banda elástica alrededor de la parte anterior de tu pie.",
+    "Agárrate a un objeto estable para mantener el equilibrio.",
+    "Levanta lentamente tu talón del suelo, elevando tu peso corporal sobre la parte anterior de tu pie.",
+    "Haz una pausa y aprieta en la parte superior, luego baja lentamente tu talón con control hasta un estiramiento completo en la parte inferior."
+  ],
+  "aliases": [
+    "banda unilateral pierna inverso pantorrilla elevación"
+  ],
+  "sourceHash": {
+    "name": "2b17fac8ed9505537c8937f27d89ec766ae945f93653532e0af5247d19f4c24a",
+    "instructions": "d22fa7fe525d3087f0184e5179fcfef009ea39ea3b6c6b190c953ee9b5a25cfd"
+  }
+}

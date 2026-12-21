@@ -1,0 +1,16 @@
+{
+  "name": "ダンベル スカルクラッシャー",
+  "instructions": [
+    "ベンチに横になり、顔の上にダンベルを持つ。",
+    "上腕を垂直に保つ。",
+    "肘を曲げてダンベルを額に向かって下ろす。",
+    "上腕三頭筋で肘を伸ばし、スタートに戻る。"
+  ],
+  "aliases": [
+    "ダンベル skull crusher"
+  ],
+  "sourceHash": {
+    "name": "d0d22524cb31f22e5fdfad8a1e621f4432471e7e71a0ae45bae1cb1d38162772",
+    "instructions": "1da2fea5c34dadf52763565dd013811d92a2f3de2a83bfc81e39c983876e14c5"
+  }
+}

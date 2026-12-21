@@ -1,0 +1,16 @@
+{
+  "name": "Press de banca declinado con mancuernas",
+  "instructions": [
+    "Túmbate en un banco declinado con los pies asegurados y la cabeza más baja que las caderas, retrayendo los omóplatos y apoyando la parte superior de la espalda.",
+    "Mantén una mancuerna en cada mano y extiende los brazos rectos por encima del pecho, palmas hacia adelante.",
+    "Baja las mancuernas lentamente a los lados del pecho a la altura del pecho inferior, manteniendo los codos en un ángulo de 90 grados.",
+    "Empuja las mancuernas hacia arriba y ligeramente hacia adentro hasta la posición inicial, extendiendo totalmente los brazos."
+  ],
+  "aliases": [
+    "mancuerna declinado banco press"
+  ],
+  "sourceHash": {
+    "name": "900a02b0ffda8b64212814e1826d1110bc0328b727c030053e2b4c74a825a550",
+    "instructions": "7ddc41635d4365ac6c859cc0c40be5647130bc403133346e99d24681eb13fded"
+  }
+}

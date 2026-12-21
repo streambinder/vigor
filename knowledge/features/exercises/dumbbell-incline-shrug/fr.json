@@ -1,0 +1,16 @@
+{
+  "name": "Shrug incliné avec haltères",
+  "instructions": [
+    "Règle un banc incliné à un angle de 45 degrés et assieds-toi dessus avec un haltère dans chaque main.",
+    "Pose les pieds à plat au sol et laisse les bras pendre droit vers le bas avec les paumes face au corps.",
+    "En gardant les bras tendus, hausse les épaules droit vers le haut en direction des oreilles aussi haut que possible, sans les faire rouler.",
+    "Tiens la contraction un instant, puis abaisse lentement les épaules pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "haltère incliné haussement d'épaules"
+  ],
+  "sourceHash": {
+    "name": "b7a3f50d7809b423239712e572c7462808d04a0b46ec8a083b836c2190014ee5",
+    "instructions": "8358cdeb3c4a0ea9894af15e275d6dab3f9d9135314b02500324060d3ea63bc2"
+  }
+}

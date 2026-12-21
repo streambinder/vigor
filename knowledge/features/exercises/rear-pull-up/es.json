@@ -1,0 +1,17 @@
+{
+  "name": "Dominada trasera",
+  "instructions": [
+    "Agarra la barra de dominadas con agarre prono, ligeramente más ancho que a la anchura de los hombros.",
+    "Cuélgate de la barra en cuelgue con los brazos totalmente extendidos y el cuerpo recto.",
+    "Activa los músculos de la espalda y tira del cuerpo hacia la barra, llevando los codos hacia abajo y hacia atrás y manteniéndolos cerca del cuerpo.",
+    "Sigue tirando hasta que la barbilla esté por encima de la barra.",
+    "Pausa un momento en la parte superior, luego controla el descenso mientras bajas lentamente el cuerpo de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "posterior jalón arriba"
+  ],
+  "sourceHash": {
+    "name": "16069e7d73c8f01f0c5a5cb13d46454070608f4fc20f982f808420613aeeb765",
+    "instructions": "681a07708d17feac00ae0c5bd6916a9f2e08c60dca09b403a833fd88018f3d84"
+  }
+}

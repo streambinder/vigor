@@ -1,0 +1,16 @@
+{
+  "name": "Macchina per deltoidi posteriori",
+  "instructions": [
+    "Siediti rivolto verso il cuscinetto con le maniglie davanti a te.",
+    "Tira le maniglie indietro con un movimento di croci inverse, guidando con i gomiti verso l'esterno ai lati.",
+    "Contrai i deltoidi posteriori e le scapole in contrazione.",
+    "Riporta le maniglie in modo controllato."
+  ],
+  "aliases": [
+    "posteriore deltoide macchina"
+  ],
+  "sourceHash": {
+    "name": "71a0ce90da38a84f8dfdb541042124e487c11813aff5108534a191b5f3824526",
+    "instructions": "a93f5cea51abfab4da5776358d83230c306ee6cb04ff97bc3890f00dad47c3c4"
+  }
+}

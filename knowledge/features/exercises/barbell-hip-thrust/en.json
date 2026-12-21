@@ -1,0 +1,34 @@
+{
+  "id": "barbell-hip-thrust",
+  "name": "Barbell Hip Thrust",
+  "equipment": [
+    "barbell",
+    "bench"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "glutes"
+  ],
+  "movementPattern": [
+    "Hinge",
+    "Isolation"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Sit with your back against the bench and the barbell over your hips.",
+    "Drive through your heels to lift your hips, keeping your chin tucked and your neck not hyperextended.",
+    "Pause at the top and squeeze your glutes.",
+    "Lower your hips with control."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

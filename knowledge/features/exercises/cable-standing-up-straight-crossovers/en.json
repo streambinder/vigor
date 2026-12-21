@@ -1,0 +1,33 @@
+{
+  "id": "cable-standing-up-straight-crossovers",
+  "name": "Cable Standing Up Straight Crossovers",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Stand in the middle of a cable machine with your feet shoulder-width apart and lean slightly forward.",
+    "Hold the cable handles with your palms facing down and your arms extended straight out to the sides, keeping a slight bend in your elbows.",
+    "Keeping your arms extended, bring your hands together in front of your body, crossing them over each other and squeezing your chest as your hands cross.",
+    "Pause for a moment, then slowly return to the starting position, keeping your arms extended."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Flexión con agarre cerrado (de rodillas)",
+  "instructions": [
+    "Empieza a cuatro patas, con las manos a la anchura de los hombros y las rodillas a la anchura de las caderas, manteniendo el cuerpo en línea recta.",
+    "Baja la parte superior del cuerpo hacia el suelo flexionando los codos, manteniéndolos cerca de los lados del cuerpo.",
+    "Haz una pausa un momento cuando el pecho esté justo por encima del suelo.",
+    "Empuja con las palmas para estirar los brazos y vuelve a la posición inicial."
+  ],
+  "aliases": [
+    "cerrado agarre empuje arriba rodillas"
+  ],
+  "sourceHash": {
+    "name": "da29831f68316e5cc3993f8ec4596cb308c841eb35b6881a6ba7204789d7c558",
+    "instructions": "6ca3aa2196630e7084f1227a7cc81f66be7c01c41018a1340d3d9f52a00eb331"
+  }
+}

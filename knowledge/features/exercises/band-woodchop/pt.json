@@ -1,0 +1,16 @@
+{
+  "name": "Woodchop com faixa elástica",
+  "instructions": [
+    "Ancore a faixa elástica embaixo, de um lado",
+    "Segure com as duas mãos na altura do quadril",
+    "Gire e puxe a faixa elástica diagonalmente pelo corpo",
+    "Controle o retorno e repita"
+  ],
+  "aliases": [
+    "elástico woodchop"
+  ],
+  "sourceHash": {
+    "name": "d88880bf16a11be28882c5da9df61e429d2906b045ab94e1b07a3f4c52426bba",
+    "instructions": "02c1ba4cf25ed76ee9c2492cf0eb3e01964589b0f81f2821fa8649e7b62cefbd"
+  }
+}

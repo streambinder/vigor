@@ -1,0 +1,16 @@
+{
+  "name": "Iron Cross avec haltères",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules, en tenant un haltère dans chaque main le long du corps",
+    "Lève les bras sur les côtés jusqu'à ce qu'ils soient parallèles au sol, en formant un T avec le corps",
+    "Fais une pause un instant, puis abaisse lentement les bras pour revenir à la position de départ",
+    "Répète pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère fer croisé"
+  ],
+  "sourceHash": {
+    "name": "1398027f2cb0b23204cf3f6ab914cc390c9a6ab334c40d0dd9b5349000740c47",
+    "instructions": "d35111f0f95f1428748aea8ef43f9e71585cb736b26204dfc4c4cec7875075f1"
+  }
+}

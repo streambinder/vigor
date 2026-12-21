@@ -1,0 +1,16 @@
+{
+  "name": "地雷管单臂推举",
+  "instructions": [
+    "单手将杠铃一端握在肩部",
+    "向上向前推，同时略微旋转",
+    "控制下降过程",
+    "完成次数后换臂"
+  ],
+  "aliases": [
+    "landmine 单侧 臂 推举"
+  ],
+  "sourceHash": {
+    "name": "f1d98ddd4fc2e3855fb1ecb8876d52799878aea5b8b4ea279344cb42762f60a4",
+    "instructions": "91d98fc5acee8a2f84024151e331886b389d30f45ad40266cc6667ca2ab859aa"
+  }
+}

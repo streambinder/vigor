@@ -1,0 +1,33 @@
+{
+  "id": "dumbbell-waiter-biceps-curl",
+  "name": "Dumbbell Waiter Biceps Curl",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand up straight with a dumbbell in each hand, palms facing forward.",
+    "Keep your upper arms close to your body and your elbows tucked in and pinned at your sides.",
+    "Slowly curl the dumbbells up towards your shoulders, keeping your wrists straight and without swinging the weights.",
+    "Pause for a moment at the top and squeeze, then slowly lower the dumbbells back down to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

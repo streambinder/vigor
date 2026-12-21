@@ -1,0 +1,13 @@
+{
+  "name": "Maior alongamento do mundo",
+  "instructions": [
+    "Comece em posição de afundo com as mãos no chão",
+    "Gire o tronco abrindo um braço em direção ao teto",
+    "Segure e volte a mão ao chão",
+    "Dê um passo à frente e repita do outro lado"
+  ],
+  "sourceHash": {
+    "name": "5b7a7db2e0aa2973ef0e82f4d0d8f4c8f30d4887b3600ffed2d43cebb4db9714",
+    "instructions": "12553f748448aee2eedc16a074db80f0903d8477686dffbaf22a31fd9cbc390b"
+  }
+}

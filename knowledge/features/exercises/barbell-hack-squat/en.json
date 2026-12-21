@@ -1,0 +1,34 @@
+{
+  "id": "barbell-hack-squat",
+  "name": "Barbell Hack Squat",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and your toes slightly turned out.",
+    "Hold the barbell behind your legs, resting it on your upper thighs.",
+    "Lower your body by bending at the knees and hips, keeping your back straight and your chest up and pushing your knees out over your toes.",
+    "Continue lowering until your thighs are parallel to the ground, or as low as you can comfortably go.",
+    "Pause for a moment, then push through your heels to return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

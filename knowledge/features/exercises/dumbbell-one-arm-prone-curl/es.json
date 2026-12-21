@@ -1,0 +1,17 @@
+{
+  "name": "Curl boca abajo a un brazo con mancuerna",
+  "instructions": [
+    "Túmbate boca abajo en un banco plano con una mancuerna en una mano, palma hacia abajo.",
+    "Extiende totalmente el brazo, dejándolo colgar recto hacia el suelo.",
+    "Manteniendo la parte superior del brazo inmóvil, haz curl con la mancuerna hacia el hombro contrayendo los bíceps, sin balancear el peso.",
+    "Haz una pausa y aprieta en la parte superior, luego baja lentamente la mancuerna de vuelta a la posición inicial.",
+    "Cambia de brazo y repite."
+  ],
+  "aliases": [
+    "mancuerna un brazo prono curl"
+  ],
+  "sourceHash": {
+    "name": "e659c8a2ee4dd662a7368c70f488202c1bf8fa05ca9e6584fe91db43baddf3fb",
+    "instructions": "56c548711bbd47f5d4312c85005fe167c5bbe19791ff7655f21ab1a419236416"
+  }
+}

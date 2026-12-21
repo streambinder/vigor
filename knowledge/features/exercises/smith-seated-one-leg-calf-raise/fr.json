@@ -1,0 +1,18 @@
+{
+  "name": "Mollets assis Smith à une jambe",
+  "instructions": [
+    "Asseyez-vous sur la machine, dos contre le coussin et pieds sur le repose-pieds.",
+    "Placez une jambe sur le repose-pieds et gardez l'autre jambe hors du repose-pieds.",
+    "À l'aide des muscles des mollets, soulevez votre talon aussi haut que possible.",
+    "Marquez une pause en haut et contractez fort votre mollet.",
+    "Abaissez lentement votre talon de façon contrôlée jusqu'à la position de départ, en atteignant un étirement complet en bas.",
+    "Changez de jambe et répétez."
+  ],
+  "aliases": [
+    "smith assis un jambe mollet élévation"
+  ],
+  "sourceHash": {
+    "name": "bc19fc96b703069511e5a5989e0e763232ac06622dc1c681f8f20810a764249c",
+    "instructions": "94883f62d6bba0edbc01d8ba0789914bb1c642db8b6c1375215fbc93604c5e12"
+  }
+}

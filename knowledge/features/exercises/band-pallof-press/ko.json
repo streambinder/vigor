@@ -1,0 +1,16 @@
+{
+  "name": "밴드 팔로프 프레스",
+  "instructions": [
+    "밴드를 측면에 가슴 높이로 고정하세요",
+    "장력이 있는 상태로 밴드를 가슴에서 잡으세요",
+    "손을 몸 앞쪽으로 곧게 미세요",
+    "회전에 저항하며 가슴으로 돌아가세요"
+  ],
+  "aliases": [
+    "밴드 pallof 프레스"
+  ],
+  "sourceHash": {
+    "name": "87d654ded20102e6b9f2d771abf25291589520b1a34281742605a9fad25000ef",
+    "instructions": "b35f11cee5ec17bf5fd26b47cb9ce5a44fd8992eca8f052b122a25cab4a9616c"
+  }
+}

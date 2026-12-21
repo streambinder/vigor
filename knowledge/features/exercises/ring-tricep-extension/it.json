@@ -1,0 +1,16 @@
+{
+  "name": "Estensione per tricipiti agli anelli",
+  "instructions": [
+    "Imposta gli anelli all'altezza della fronte",
+    "Afferra gli anelli e inclinati in avanti",
+    "Abbassa la testa attraverso gli anelli flettendo i gomiti",
+    "Distendi i gomiti per spingere indietro"
+  ],
+  "aliases": [
+    "anello tricipiti estensione"
+  ],
+  "sourceHash": {
+    "name": "d05471df25fbdd2d9a472f0ef28d1830a313bc551b44614578886f75e32a3e36",
+    "instructions": "966014f5d3082c32c0a82f03b1572cddc4a3c6bfd4b4647c383f260f9d952d37"
+  }
+}

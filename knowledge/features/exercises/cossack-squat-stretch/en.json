@@ -1,0 +1,32 @@
+{
+  "id": "cossack-squat-stretch",
+  "name": "Cossack Squat Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Stretch",
+    "Squat"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand wide, keep your chest up and core braced, and shift your weight to one side.",
+    "Squat on one leg, pushing your knee out over your toes, keeping the other leg straight.",
+    "Hold at the bottom, stretching the adductor.",
+    "Drive through the whole foot to rise and switch sides."
+  ],
+  "difficulty": 15,
+  "is_mobility": true,
+  "mode": "duration"
+}

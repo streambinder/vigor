@@ -1,0 +1,16 @@
+{
+  "name": "Press con pesa rusa invertida",
+  "instructions": [
+    "Haz la cargada de la pesa rusa a la posición de rack con la base hacia arriba",
+    "Haz press por encima de la cabeza manteniendo la pesa equilibrada",
+    "Controla la inestabilidad durante todo el movimiento",
+    "Baja a la posición de rack"
+  ],
+  "aliases": [
+    "kettlebell arriba press"
+  ],
+  "sourceHash": {
+    "name": "33b16ed2a8179de732e2a0c766b1f6fa05b90b8f4568fca85e18d08228f6a3b8",
+    "instructions": "3cf5e4ec394d2058e565fa534896f8deab72277dd829752dfdc3fe89d572391c"
+  }
+}

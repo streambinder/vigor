@@ -1,0 +1,18 @@
+{
+  "name": "Elevação de panturrilha sentado com uma perna na máquina Smith",
+  "instructions": [
+    "Sente-se na máquina com as costas contra a almofada e os pés no apoio para os pés.",
+    "Coloque uma perna no apoio para os pés e mantenha a outra perna fora do apoio para os pés.",
+    "Usando os músculos da panturrilha, eleve o calcanhar o mais alto possível.",
+    "Faça uma pausa no topo e contraia a panturrilha.",
+    "Abaixe lentamente o calcanhar com controle até a posição inicial, alcançando um alongamento completo na parte inferior.",
+    "Troque de perna e repita."
+  ],
+  "aliases": [
+    "smith sentado um perna panturrilha elevação"
+  ],
+  "sourceHash": {
+    "name": "bc19fc96b703069511e5a5989e0e763232ac06622dc1c681f8f20810a764249c",
+    "instructions": "94883f62d6bba0edbc01d8ba0789914bb1c642db8b6c1375215fbc93604c5e12"
+  }
+}

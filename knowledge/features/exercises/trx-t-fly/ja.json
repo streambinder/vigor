@@ -1,0 +1,16 @@
+{
+  "name": "TRX Tフライ",
+  "instructions": [
+    "アンカーを向いて後ろへ傾く。",
+    "肘を軽く曲げたまま腕を横へ伸ばしてT字にし、体を引き上げる。",
+    "肩甲骨を寄せて収縮させる。",
+    "コントロールして下げる。"
+  ],
+  "aliases": [
+    "trx t フライ"
+  ],
+  "sourceHash": {
+    "name": "8df77995aa45059a42ecfaff5c2bb9a6566b698ead1cf65e54b3976ad14fd89a",
+    "instructions": "da21d9724cc6b824616c584c714a0a3a20b018240239c6b0b97687a4d2319bcf"
+  }
+}

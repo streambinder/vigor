@@ -1,0 +1,30 @@
+{
+  "id": "captain-s-chair-leg-raise",
+  "name": "Captain's Chair Leg Raise",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Support yourself on arm pads with back against support",
+    "Raise knees toward chest",
+    "Control the movement",
+    "Lower with control"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

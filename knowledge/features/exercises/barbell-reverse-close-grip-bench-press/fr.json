@@ -1,0 +1,18 @@
+{
+  "name": "Développé Couché Prise Inversée Serrée à la Barre",
+  "instructions": [
+    "Allongez-vous à plat sur un banc pieds à plat au sol, rétractez vos omoplates et pressez votre dos contre le banc.",
+    "Saisissez la barre en prise inversée, mains écartées à largeur d'épaules.",
+    "Soulevez la barre du rack et tenez-la directement au-dessus de vos pectoraux, bras complètement tendus.",
+    "Descendez lentement la barre vers vos pectoraux, en gardant les coudes près du corps.",
+    "Faites une pause un instant lorsque la barre est juste au-dessus de vos pectoraux.",
+    "Poussez la barre vers le haut pour revenir à la position de départ, en poussant avec vos pectoraux et en tendant complètement les bras."
+  ],
+  "aliases": [
+    "barre inversé serré prise banc développé"
+  ],
+  "sourceHash": {
+    "name": "f11ff8c4d0f5335fa419fb97b435550ef8bbcb44702c56cb59ddc5cd047b71fc",
+    "instructions": "ce03424b882e7d5fd44f3c8051e28e9e103efd9162feaff94b9b80afc196cb7b"
+  }
+}

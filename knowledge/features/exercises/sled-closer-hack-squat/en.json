@@ -1,0 +1,34 @@
+{
+  "id": "sled-closer-hack-squat",
+  "name": "Sled Closer Hack Squat",
+  "equipment": [
+    "sled machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Adjust the sled machine to a comfortable weight and position yourself with your back against the pad.",
+    "Place your feet shoulder-width apart on the platform, toes slightly pointed outwards, and grip the handles on the sides for stability.",
+    "Keep your chest up and core braced as you slowly lower your body by bending your knees and hips, keeping your back straight and pushing your knees out over your toes.",
+    "Continue lowering until your thighs are parallel to the ground or slightly below, then pause for a moment at the bottom.",
+    "Push through your heels to extend your legs and return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

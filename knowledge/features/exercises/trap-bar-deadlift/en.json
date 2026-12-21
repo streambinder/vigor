@@ -1,0 +1,35 @@
+{
+  "id": "trap-bar-deadlift",
+  "name": "Trap Bar Deadlift",
+  "equipment": [
+    "trap bar"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart with the trap bar on the ground in front of you.",
+    "Push your hips back with a flat back, bend at the hips and knees, and grip the center of the handles with an overhand grip.",
+    "Keep your back straight and chest up as you lift the trap bar by extending your hips and knees, driving through your whole foot.",
+    "Squeeze your glutes and stand tall at the top of the movement.",
+    "Lower the trap bar back to the ground by pushing your hips back and bending at the hips and knees, keeping your back straight throughout."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

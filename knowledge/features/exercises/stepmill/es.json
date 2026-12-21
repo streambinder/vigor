@@ -1,0 +1,15 @@
+{
+  "name": "Stepmill",
+  "instructions": [
+    "Sube a la stepmill y sujeta ligeramente las barandillas laterales",
+    "Empieza a subir escalones a un ritmo cómodo",
+    "Mantén el torso erguido y evita apoyarte en las barandillas",
+    "Empuja con los talones en cada paso",
+    "Sigue subiendo escalones durante el tiempo deseado",
+    "Reduce la velocidad gradualmente para enfriar antes de bajar"
+  ],
+  "sourceHash": {
+    "name": "885fc6633ad98f6588ef30f741618b550a366c9da7bb6097b4e34dc2608e486d",
+    "instructions": "7998deb0904440cdb9cd949f977baac12edaea6d98692bc9afcacd0efe9829fb"
+  }
+}

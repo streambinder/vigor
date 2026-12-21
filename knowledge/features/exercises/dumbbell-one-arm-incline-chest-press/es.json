@@ -1,0 +1,18 @@
+{
+  "name": "Press de pecho inclinado a un brazo con mancuerna",
+  "instructions": [
+    "Ajusta el banco inclinado a un ángulo de 45 grados.",
+    "Siéntate en el banco con la espalda contra la almohadilla, pies planos en el suelo y omóplatos retraídos.",
+    "Sostén una mancuerna en una mano con agarre prono, apoyándola en el hombro.",
+    "Empuja con el pecho para subir la mancuerna hacia arriba y alejarla del cuerpo, extendiendo totalmente el brazo.",
+    "Haz una pausa por un momento en la parte superior, luego controla el regreso mientras bajas lentamente la mancuerna a la posición inicial.",
+    "Repite el número deseado de repeticiones, luego cambia al otro brazo."
+  ],
+  "aliases": [
+    "mancuerna un brazo inclinado pecho press"
+  ],
+  "sourceHash": {
+    "name": "09ce637d7a525e293b7fce734124b43fccd1087e8e3bb6639727385e36435a8d",
+    "instructions": "f9d6553bfcfb08dc8b8c07cf7af53d19a9a5c8ae40c3fea8661721775903b288"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Remo inclinado con agarre inverso en máquina Smith",
+  "instructions": [
+    "Coloca la barra de la máquina Smith a la altura de las caderas y ponte de pie frente a ella con los pies a la anchura de los hombros.",
+    "Flexiona ligeramente las rodillas e inclínate hacia adelante desde las caderas, manteniendo la espalda recta.",
+    "Agarra la barra con agarre supino, con las manos a la anchura de los hombros.",
+    "Tira de la barra hacia el pecho inferior, juntando los omóplatos.",
+    "Haz una pausa breve en la parte superior y luego baja lentamente la barra a la posición inicial."
+  ],
+  "aliases": [
+    "smith inverso agarre flexionado remo"
+  ],
+  "sourceHash": {
+    "name": "50bb354bb29892ca6137d7e7b02d6c0cae021ca2d5efd8e9fcd9177bb7c5c6f2",
+    "instructions": "1a77bbe2786d89f84bd168e7d4abca3739329273c960be70240ec096b5de06bb"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Pushdown inclinato ai cavi",
+  "instructions": [
+    "Collega una barra dritta a una macchina ai cavi con puleggia alta",
+    "Stai in piedi dando le spalle alla macchina con i piedi a larghezza spalle",
+    "Afferra la barra con presa prona, mani leggermente più larghe della larghezza spalle",
+    "Inclinati leggermente in avanti e mantieni la schiena dritta",
+    "Tira la barra in basso verso le cosce distendendo i gomiti",
+    "Fai una pausa per un momento in basso, poi riporta lentamente la barra alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "cavo inclinato pushdown"
+  ],
+  "sourceHash": {
+    "name": "7025a1b789f8843d5859921af898d71c8569658927a3c6a244e708d0d2ad6d70",
+    "instructions": "2c36c8b622759322ed6047d3529c05dded7913adc14a5fc9f854f38545033bdf"
+  }
+}

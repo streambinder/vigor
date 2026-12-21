@@ -1,0 +1,33 @@
+{
+  "id": "cable-triceps-pushdown-v-bar",
+  "name": "Cable Triceps Pushdown (V-Bar)",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Attach a v-bar attachment to the cable machine at the highest setting.",
+    "Stand facing the cable machine with your feet shoulder-width apart.",
+    "Grasp the v-bar with an overhand grip, palms facing down, and your hands shoulder-width apart.",
+    "Keep your elbows pinned close to your sides and your upper arms stationary throughout the exercise.",
+    "Engage your triceps and exhale as you push the v-bar down until your arms are fully extended.",
+    "Pause for a moment at the bottom of the movement, squeezing your triceps at full extension.",
+    "Inhale as you slowly return the v-bar to the starting position, controlling the return."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

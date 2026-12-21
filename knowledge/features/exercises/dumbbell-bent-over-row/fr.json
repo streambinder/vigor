@@ -1,0 +1,17 @@
+{
+  "name": "Rowing penché avec haltères",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules, genoux légèrement fléchis, et tenez un haltère dans chaque main, paumes vers le corps.",
+    "Faites une charnière aux hanches vers l'avant, dos à plat et droit et sangle abdominale engagée.",
+    "Laissez les bras pendre droits vers le sol, coudes légèrement fléchis.",
+    "Tirez les haltères vers les pectoraux en serrant les omoplates l'une contre l'autre.",
+    "Faites une pause un instant en haut, omoplates serrées, puis redescendez lentement les haltères à la position de départ."
+  ],
+  "aliases": [
+    "haltère fléchi tirage"
+  ],
+  "sourceHash": {
+    "name": "8205468a858769b5d0f176312ec3894d2a3ad229ae369c0987ba53aa1de0b86a",
+    "instructions": "20760340b078b398f19474e5ce784784e129620ac12d94a1c6e41658381da4ee"
+  }
+}

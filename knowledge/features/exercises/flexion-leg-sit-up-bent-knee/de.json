@@ -1,0 +1,18 @@
+{
+  "name": "Sit-up mit Beinflexion (gebeugte Knie)",
+  "instructions": [
+    "Lege dich flach auf den Rücken, Knie gebeugt und Füße flach auf dem Boden",
+    "Lege deine Hände hinter deinen Kopf, die Ellenbogen zeigen nach außen",
+    "Spanne deine Abs an, hebe deinen Oberkörper langsam vom Boden und rolle dich nach vorne ein, bis dein Oberkörper in einem 45-Grad-Winkel ist",
+    "Hebe gleichzeitig deine Beine vom Boden, beuge deine Knie und bringe sie zu deiner Brust",
+    "Mache oben eine Pause, dann senke deinen Oberkörper und deine Beine langsam zurück in die Startposition",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "Beugung Bein Sitzen hoch gebeugt Knie"
+  ],
+  "sourceHash": {
+    "name": "12f5db8042d14a43e488351203660bccdceb135ac5bea0fd065692a81cbcf823",
+    "instructions": "a34fe37183dfe065de3abf7c97aa16f0d714d285871c44f03f2e1a7f1d69d14e"
+  }
+}

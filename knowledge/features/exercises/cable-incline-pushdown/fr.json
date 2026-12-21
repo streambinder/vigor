@@ -1,0 +1,19 @@
+{
+  "name": "Pushdown incliné à la poulie",
+  "instructions": [
+    "Fixer une barre droite à une poulie haute",
+    "Se tenir debout dos à la machine, pieds écartés à largeur d'épaules",
+    "Saisir la barre en prise en pronation, mains légèrement plus écartées que la largeur des épaules",
+    "Se pencher légèrement en avant et garder le dos droit",
+    "Tirer la barre vers le bas vers les cuisses en tendant les coudes",
+    "Faire une pause un instant en bas, puis ramener lentement la barre à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "poulie incliné pushdown"
+  ],
+  "sourceHash": {
+    "name": "7025a1b789f8843d5859921af898d71c8569658927a3c6a244e708d0d2ad6d70",
+    "instructions": "2c36c8b622759322ed6047d3529c05dded7913adc14a5fc9f854f38545033bdf"
+  }
+}

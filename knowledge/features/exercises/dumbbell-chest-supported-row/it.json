@@ -1,0 +1,16 @@
+{
+  "name": "Rematore con petto appoggiato con manubri",
+  "instructions": [
+    "Sdraiati prono su una panca inclinata.",
+    "Lascia pendere le braccia tenendo i manubri.",
+    "Rema i manubri lungo i fianchi, contraendo le scapole una contro l'altra.",
+    "Abbassa con controllo."
+  ],
+  "aliases": [
+    "manubrio petto supportato rematore"
+  ],
+  "sourceHash": {
+    "name": "4d3e90d11e2acad2c5c6b83e9b68e77a195d32b1ffdff955beb6cdadf72b7512",
+    "instructions": "666f600a5b8ff39fb25452060dadb7fd60b435e8a62b71964770cbd694fe539f"
+  }
+}

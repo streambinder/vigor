@@ -1,0 +1,17 @@
+{
+  "name": "Rosca bíceps com alavanca",
+  "instructions": [
+    "Ajuste a altura do assento e sente-se na máquina com as costas contra a almofada.",
+    "Segure as manoplas com pegada por baixo, palmas viradas para cima, mantendo os cotovelos fixos junto ao corpo.",
+    "Expire e faça a rosca com as manoplas para cima sem balançar o peso, contraindo os bíceps.",
+    "Faça uma pausa no topo e contraia os bíceps.",
+    "Inspire e abaixe lentamente as manoplas de volta à posição inicial, estendendo totalmente os braços."
+  ],
+  "aliases": [
+    "máquina bíceps rosca"
+  ],
+  "sourceHash": {
+    "name": "c9d101862369a386e4ee1a717db9264a29246a4ae4d1c2d25b0b442753c6d78e",
+    "instructions": "d009d56a2cfecdcfc23c5f4006d584faf0cbe2962b9d355595de2aa37bc34915"
+  }
+}

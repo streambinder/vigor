@@ -1,0 +1,17 @@
+{
+  "name": "Encogimiento de Hombros Posterior en Máquina Smith",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y las rodillas ligeramente flexionadas, y agarra la barra con un agarre prono ligeramente más ancho que la anchura de los hombros.",
+    "Mantén los brazos rectos y deja que la barra cuelgue frente a los muslos.",
+    "Encoge los hombros directamente hacia arriba hacia las orejas sin girarlos, apretando los trapecios en la parte superior.",
+    "Mantén el apretón un momento.",
+    "Baja los hombros de nuevo a la posición inicial con control."
+  ],
+  "aliases": [
+    "smith espalda encogimiento"
+  ],
+  "sourceHash": {
+    "name": "3ac4464424a31308ab86c8bac64432c06758df226d6321096bf6e598d508e591",
+    "instructions": "0b65cf4dc73a1019a0a4721852068ea3fd192181754fc56b98e004e6167bd4bd"
+  }
+}

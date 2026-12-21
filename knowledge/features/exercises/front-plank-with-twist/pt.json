@@ -1,0 +1,17 @@
+{
+  "name": "Prancha Frontal com Rotação",
+  "instructions": [
+    "Comece em posição de prancha alta com as mãos diretamente sob os ombros e o corpo em linha reta da cabeça aos pés.",
+    "Contraia os glúteos e trave o abdômen, mantendo os quadris sem afundar.",
+    "Gire o torso para a direita, levantando o braço direito e estendendo-o em direção ao teto enquanto mantém os quadris e as pernas estáveis.",
+    "Segure por um momento, depois volte à posição inicial.",
+    "Repita a rotação no lado esquerdo e continue alternando os lados."
+  ],
+  "aliases": [
+    "frontal prancha rotação"
+  ],
+  "sourceHash": {
+    "name": "e29d1f7ed13d2178cce8b105b57dd16641ddbc2bfc548d3cda62d16b5f714516",
+    "instructions": "6eaa2ee01b95b621f8d6ac115613299b4936c41d5ebfd0e0f399fd4316b392bc"
+  }
+}

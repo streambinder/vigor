@@ -1,0 +1,17 @@
+{
+  "name": "Arraché kettlebell à un bras",
+  "instructions": [
+    "Tenez-vous debout les pieds écartés à largeur d'épaules, tenant un kettlebell dans une main entre vos jambes.",
+    "Fléchissez légèrement les genoux et faites une charnière aux hanches, en descendant le kettlebell vers le sol.",
+    "Tendez de façon explosive les hanches et les genoux, en utilisant l'élan pour balancer le kettlebell vers votre épaule.",
+    "Lorsque le kettlebell atteint la hauteur des épaules, tournez la main et poussez-la directement vers le haut au-dessus de la tête, en verrouillant le bras au-dessus de la tête.",
+    "Redescendez le kettlebell entre vos jambes."
+  ],
+  "aliases": [
+    "kettlebell un bras arraché"
+  ],
+  "sourceHash": {
+    "name": "5247f5a045086e945862c354daf27597033eda2fc16ae4eef8983e67e942a632",
+    "instructions": "e7a7beb3a4f615d6ebe5d7436bc4adaa0eb9354a9433ac29dc44fec05dc0b4fd"
+  }
+}

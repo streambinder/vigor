@@ -1,0 +1,16 @@
+{
+  "name": "Push Press à la Barre",
+  "instructions": [
+    "Tenez la barre au niveau des épaules en front rack.",
+    "Gainer la sangle abdominale et gardez le torse vertical pendant que vous fléchissez légèrement les genoux.",
+    "Poussez de façon explosive en tendant les jambes tout en poussant au-dessus de la tête jusqu'au verrouillage, barre au-dessus du milieu du pied.",
+    "Descendez la barre jusqu'aux épaules avec contrôle."
+  ],
+  "aliases": [
+    "barre poussée développé"
+  ],
+  "sourceHash": {
+    "name": "b2cab73dca92fe8ef4b9445e402819889f1132bd208c73be7707911c7d6fb3c7",
+    "instructions": "74cd7f7a7f9d5fbb091449e9c4e9382c191c76c1e0d37cb19cdd1bc28a6b3d0a"
+  }
+}

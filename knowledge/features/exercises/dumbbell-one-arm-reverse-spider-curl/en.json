@@ -1,0 +1,33 @@
+{
+  "id": "dumbbell-one-arm-reverse-spider-curl",
+  "name": "Dumbbell One Arm Reverse Spider Curl",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand up straight with a dumbbell in one hand, palm facing down and arm fully extended, elbow pinned at your side.",
+    "Keeping your upper arm stationary, curl the dumbbell toward your shoulder by flexing your elbow without swinging the weight.",
+    "Pause at the top and squeeze.",
+    "Slowly lower the dumbbell back to the starting position.",
+    "Then switch arms."
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps"
+}

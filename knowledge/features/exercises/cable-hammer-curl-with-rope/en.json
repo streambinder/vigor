@@ -1,0 +1,32 @@
+{
+  "id": "cable-hammer-curl-with-rope",
+  "name": "Cable Hammer Curl (With Rope)",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand upright with your feet shoulder-width apart and a slight bend in your knees.",
+    "Hold the cable rope attachment with an underhand grip, palms facing each other, and your arms fully extended.",
+    "Keeping your upper arms stationary and elbows pinned at your sides, exhale and curl the weight while contracting your biceps, without swinging it.",
+    "Continue to raise the rope until your biceps are fully contracted and the rope is at shoulder level.",
+    "Hold the contracted position for a brief pause, squeezing your biceps at the top.",
+    "Inhale and slowly lower the rope back to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

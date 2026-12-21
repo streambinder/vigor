@@ -1,0 +1,35 @@
+{
+  "id": "barbell-one-leg-squat",
+  "name": "Barbell One Leg Squat",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and hold a barbell across your upper back, bracing your core.",
+    "Lift one foot off the ground and extend it forward, keeping it parallel to the ground.",
+    "Bend your standing leg and lower as if sitting back into a chair, keeping your chest up and back straight and pushing your knee out over your toes.",
+    "Lower until your thigh is parallel to the ground, then push through your heel to return to standing. Switch legs and repeat."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Relevé de hanches avec rotation",
+  "instructions": [
+    "S'allonger sur le dos, genoux fléchis et pieds à plat au sol",
+    "Placer les mains le long du corps pour le soutien",
+    "Engager les fessiers et soulever les hanches du sol, en formant une ligne droite des genoux aux épaules",
+    "En gardant les hanches soulevées, tourner le bas du corps vers le côté droit, en amenant les genoux vers le sol",
+    "Revenir à la position de départ et répéter la rotation vers le côté gauche",
+    "Continuer en alternant les rotations pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "rotation hanche soulevé"
+  ],
+  "sourceHash": {
+    "name": "1e5038da5c06afab1520a8c53d05a8044405a9c70d9e7bd1e83809eded151cef",
+    "instructions": "98f1057234842c09d4f380358f8d717221582e1f0db84cffbb015eea1926818c"
+  }
+}

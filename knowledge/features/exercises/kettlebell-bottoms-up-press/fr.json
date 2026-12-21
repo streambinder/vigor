@@ -1,0 +1,16 @@
+{
+  "name": "Développé kettlebell bottoms up",
+  "instructions": [
+    "Épauler le kettlebell en rack avec la base tournée vers le haut",
+    "Pousser au-dessus de la tête en gardant le kettlebell équilibré",
+    "Contrôler l'instabilité tout au long du mouvement",
+    "Redescendre en position rack"
+  ],
+  "aliases": [
+    "kettlebell haut développé"
+  ],
+  "sourceHash": {
+    "name": "33b16ed2a8179de732e2a0c766b1f6fa05b90b8f4568fca85e18d08228f6a3b8",
+    "instructions": "3cf5e4ec394d2058e565fa534896f8deab72277dd829752dfdc3fe89d572391c"
+  }
+}

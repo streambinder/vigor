@@ -1,0 +1,31 @@
+{
+  "id": "upper-back-stretch",
+  "name": "Upper Back Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand up straight with your feet shoulder-width apart",
+    "Extend your arms straight in front of you, parallel to the ground",
+    "Interlace your fingers and rotate your palms away from your body",
+    "Slowly raise your arms overhead, keeping them straight and parallel to each other",
+    "As you raise your arms, squeeze your shoulder blades together",
+    "Hold the stretch for 15-30 seconds, then release and repeat"
+  ],
+  "difficulty": 30,
+  "is_mobility": true,
+  "mode": "duration"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Agachamento Jefferson com Barra",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros e os dedos dos pés levemente virados para fora.",
+    "Segure a barra com uma pegada por cima, apoiando-a na frente do corpo logo abaixo da cintura.",
+    "Dê um passo com o pé esquerdo para a frente e o pé direito para trás, mantendo os pés afastados na largura dos ombros.",
+    "Trave o abdômen, dobre os joelhos e abaixe em um agachamento com as costas retas e o peito alto, empurrando os joelhos para fora sobre os dedos dos pés.",
+    "Empurre pelos calcanhares para ficar em pé novamente na posição inicial.",
+    "Repita, alternando o pé da frente e o de trás a cada repetição."
+  ],
+  "aliases": [
+    "barra jefferson agachamento"
+  ],
+  "sourceHash": {
+    "name": "e8ce92d53d7516819aa7c3e882a64c2b3975519b8d6acdeef43a177fb7128757",
+    "instructions": "0b008c0393288ea744cfa9f55150af4227b4c212398e78ae53875c180687ce9d"
+  }
+}

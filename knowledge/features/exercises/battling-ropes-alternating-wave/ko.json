@@ -1,0 +1,16 @@
+{
+  "name": "배틀링 로프 번갈아 웨이브",
+  "instructions": [
+    "각 손에 로프 끝을 잡으세요",
+    "한 팔을 위로 흔드는 동안 다른 팔은 아래로 내리세요",
+    "번갈아 웨이브를 만드세요",
+    "정해진 시간 동안 유지하세요"
+  ],
+  "aliases": [
+    "battling 로프 얼터네이트 웨이브"
+  ],
+  "sourceHash": {
+    "name": "1b9e50d0ece636d1d9aa96158d9d90878994e9742914a9e6d0b267468771e8ea",
+    "instructions": "47edd155e0dde3c06e72da45e13ef4a2d0fb649ad185f1a84db1ff68645122b0"
+  }
+}

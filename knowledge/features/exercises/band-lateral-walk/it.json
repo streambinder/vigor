@@ -1,0 +1,16 @@
+{
+  "name": "Camminata laterale con banda elastica",
+  "instructions": [
+    "Posiziona la banda elastica intorno alle gambe sopra le ginocchia",
+    "Fletti leggermente le ginocchia in posizione atletica",
+    "Fai un passo lateralmente mantenendo la tensione sulla banda elastica",
+    "Completa i passi poi inverti la direzione"
+  ],
+  "aliases": [
+    "elastico laterale camminata"
+  ],
+  "sourceHash": {
+    "name": "533acb00593578a4ae7a12c6411e25b4babdd9b80e3ed27950d0aa080031d10e",
+    "instructions": "cca4d42b120b40c899f70790e414704801ae2a49e4b87417057210f8fb01ffd2"
+  }
+}

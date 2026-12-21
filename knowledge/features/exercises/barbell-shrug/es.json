@@ -1,0 +1,16 @@
+{
+  "name": "Encogimiento de hombros con barra",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y sujeta una barra al frente de ti con un agarre prono.",
+    "Mantén los brazos rectos y la espalda recta durante todo el ejercicio.",
+    "Levanta tus hombros rectos hacia arriba hacia tus orejas lo más alto posible, sin girarlos, apretando tus trapecios en la parte superior.",
+    "Mantén el apretón por un momento, luego controla el descenso mientras bajas lentamente tus hombros hasta el inicio."
+  ],
+  "aliases": [
+    "barra encogimiento"
+  ],
+  "sourceHash": {
+    "name": "bd4dd1d235084c5de069ff17f67fb05731c4776a33c230b0fe07511596b5f30a",
+    "instructions": "24efef404c98eeaa201c50ee14edbc123d6fb2fc260dc992fa166205ee857129"
+  }
+}

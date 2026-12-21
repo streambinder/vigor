@@ -1,0 +1,18 @@
+{
+  "name": "Saltos com Pernas Afastadas",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros",
+    "Dobre os joelhos e abaixe o corpo para uma posição de agachamento",
+    "Salte explosivamente para cima, estendendo as pernas e os braços",
+    "No ar, afaste as pernas e leve os braços para os lados",
+    "Aterrisse suavemente com os pés afastados na largura dos ombros, dobrando os joelhos para absorver o impacto",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "escarranchado saltos"
+  ],
+  "sourceHash": {
+    "name": "4f19b938605f05d66ad29ad0e0bcd9513bda1b90880b8f2990e5282487e628f1",
+    "instructions": "4488e251296926b8a279a7b2e03feaf0d74fcc4a5818470d7851900be93779f1"
+  }
+}

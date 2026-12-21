@@ -1,0 +1,19 @@
+{
+  "name": "Pushdown ai cavi con presa inversa",
+  "instructions": [
+    "Collega una barra dritta a una macchina ai cavi con carrucola alta",
+    "Mettiti in piedi di fronte alla macchina con i piedi alla larghezza spalle",
+    "Afferra la barra con una presa supina, palmi rivolti in alto, e le mani alla larghezza spalle",
+    "Mantieni i gomiti vicini ai fianchi e le braccia superiori ferme durante tutto l'esercizio",
+    "Usando i tricipiti, spingi la barra verso il basso finché le braccia sono completamente distese e i tricipiti sono contratti",
+    "Fai una pausa per un momento, poi torna lentamente con la barra alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "cavo inverso presa pushdown"
+  ],
+  "sourceHash": {
+    "name": "515b2708709f62d07b3ea09d75a8c2a5c17272101e8492115f0aee377791c43c",
+    "instructions": "4d717737613cc454e0ef80b06e88ac2635437f055f87986550c5fcc42a6f82d0"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Press de banca inverso con mancuernas",
+  "instructions": [
+    "Túmbate plano en un banco con los pies planos en el suelo, las rodillas flexionadas y los omóplatos retraídos.",
+    "Sostén una mancuerna en cada mano con agarre prono, palmas hacia tus pies.",
+    "Extiende los brazos rectos hacia arriba hacia el techo, manteniendo una ligera flexión en los codos.",
+    "Baja lentamente las mancuernas hacia tu pecho, permitiendo que los codos se abran hacia los lados.",
+    "Pausa un momento en la parte inferior, luego empuja las mancuernas de nuevo hacia arriba a la posición inicial, empujando con el pecho."
+  ],
+  "aliases": [
+    "mancuerna inverso banco press"
+  ],
+  "sourceHash": {
+    "name": "610f673e64ae7626045b501febff9aef12916e59f56869df081489c73902d94c",
+    "instructions": "55928e07f3ea96d01cb6c0ec86379c7dd93fec4768e59ea95e2b37284c5f2023"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Sollevamenti in plank laterale alto",
+  "instructions": [
+    "Mettiti in posizione di plank laterale sulla mano (non sull'avambraccio)",
+    "Abbassa l'anca verso il pavimento",
+    "Solleva di nuovo l'anca fino alla posizione allineata o sopra l'allineamento",
+    "Ripeti per le ripetizioni prescritte, poi cambia lato"
+  ],
+  "aliases": [
+    "alto laterale plank alzate"
+  ],
+  "sourceHash": {
+    "name": "5b62923387ef79fbeb09164e2f2e2b8d6d9f95e02729d71dccdd5778c812dd1e",
+    "instructions": "3f7b68c66b290b781858c66030495b536f83bdcd7b75891ddbc7dacd6f5c1bd0"
+  }
+}

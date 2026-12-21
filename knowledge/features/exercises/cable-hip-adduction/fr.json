@@ -1,0 +1,16 @@
+{
+  "name": "Adduction de hanche à la poulie",
+  "instructions": [
+    "Fixer le manchon de cheville à la cheville et se tenir face à la poulie, assez loin pour créer une tension sur le câble.",
+    "Placer les mains sur la machine pour vous appuyer.",
+    "En gardant la jambe tendue, déplacer lentement la jambe en travers du corps vers la ligne médiane, en contractant fort l'intérieur des cuisses l'une contre l'autre.",
+    "Faire une pause et tenir la contraction au sommet, puis contrôler le retour en revenant lentement à la position de départ."
+  ],
+  "aliases": [
+    "poulie hanche adduction"
+  ],
+  "sourceHash": {
+    "name": "60d079877ace17de849ee7861d62016ad3fa820d62258fb710f60210809aeba7",
+    "instructions": "dd9b75e43d0e57c68262f1961b49ac5afaa9c1edf354749e4dbed935a0942339"
+  }
+}

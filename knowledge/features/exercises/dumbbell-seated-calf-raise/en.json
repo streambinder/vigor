@@ -1,0 +1,31 @@
+{
+  "id": "dumbbell-seated-calf-raise",
+  "name": "Dumbbell Seated Calf Raise",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench or chair with your feet flat on the ground and a dumbbell resting on your thighs, holding onto it for stability.",
+    "Place the balls of your feet on a raised surface such as a step or block, with your heels hanging off the edge.",
+    "Raise your heels as high as possible, lifting your body weight onto the balls of your feet.",
+    "Pause for a moment at the top and squeeze your calves.",
+    "Slowly lower your heels with control back to the starting position, reaching a full stretch at the bottom."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

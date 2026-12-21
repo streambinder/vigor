@@ -1,0 +1,16 @@
+{
+  "name": "Arm Slingers colgado con piernas rectas",
+  "instructions": [
+    "Cuélgate de una barra de dominadas con los brazos totalmente extendidos y las piernas rectas hacia abajo",
+    "Activa el core y eleva las piernas al frente hasta que estén paralelas al suelo",
+    "Mantén un momento en la parte superior, luego baja lentamente las piernas de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "brazo colgado recto piernas"
+  ],
+  "sourceHash": {
+    "name": "41d0782b348f0dd5496a9d3101643e8c22ce5627f9f123c10bde3eb95d69a83e",
+    "instructions": "b57548d40a2785abb76960bb22485cb43c8357c8aa825dad86b7e69fea430da8"
+  }
+}

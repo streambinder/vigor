@@ -1,0 +1,16 @@
+{
+  "name": "Extensão de tríceps sentado com haltere",
+  "instructions": [
+    "Sente-se em um banco com as costas retas e os pés retos no chão.",
+    "Segure um haltere com as duas mãos e estenda os braços retos para cima, acima da cabeça.",
+    "Dobre os cotovelos e abaixe o haltere atrás da cabeça, mantendo os braços próximos às orelhas.",
+    "Faça uma pausa por um momento, depois controle o retorno ao esticar os braços até a posição inicial, contraindo os tríceps na extensão total."
+  ],
+  "aliases": [
+    "halter sentado tríceps extensão"
+  ],
+  "sourceHash": {
+    "name": "bd09aa628f333260e1e19ff6394c80363ab5ed47d910ab47abddec6a6915e755",
+    "instructions": "ca4928cfbf60996e1092c44c2d37228e0078268005f609c58aade34e21f426c6"
+  }
+}

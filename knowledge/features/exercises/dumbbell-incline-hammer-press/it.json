@@ -1,0 +1,17 @@
+{
+  "name": "Spinta a martello su panca inclinata con manubri",
+  "instructions": [
+    "Imposta una panca inclinata a un angolo di 45 gradi e siediti su di essa con un manubrio in ciascuna mano, appoggiato sulle cosce",
+    "Sdraiati sulla panca e posiziona i manubri all'altezza delle spalle con i palmi uno di fronte all'altro",
+    "Spingi i manubri verso l'alto e lontano dal corpo finché le braccia sono completamente distese",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente i manubri alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "manubrio inclinato a martello spinta"
+  ],
+  "sourceHash": {
+    "name": "7da0da5dfdc07e7d4bb738fd4c5d203f31edda5b8453abbe2482d94e7b4e44dc",
+    "instructions": "2cf708c9124edf778361d2dcb5893e410723889a1047440a87c5004ff4445710"
+  }
+}

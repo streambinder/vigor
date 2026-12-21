@@ -1,0 +1,18 @@
+{
+  "name": "Smith Bankdrücken",
+  "instructions": [
+    "Stelle die Höhe der Stange der Smith-Maschine auf Brusthöhe ein.",
+    "Lege dich flach auf die Bank mit deinen Füßen fest auf dem Boden und deinen Schulterblättern zurückgezogen.",
+    "Greife die Stange mit einem Obergriff etwas weiter als schulterbreit auseinander.",
+    "Nimm die Stange heraus und senke sie Richtung deiner Brust ab, halte deine Ellenbogen bei etwa 45 Grad eng am Körper.",
+    "Mache kurz Pause, wenn die Stange deine Brust berührt.",
+    "Drücke über deine Brust, um die Stange zurück in die Startposition zu drücken, und strecke deine Arme vollständig."
+  ],
+  "aliases": [
+    "smith Bank Drücken"
+  ],
+  "sourceHash": {
+    "name": "682c4be44ee46f46541e2faf385d7a38545e4e05f51026c73cc7df08de3ddf18",
+    "instructions": "f72a68722c25bbc94506d8c0caa1aef95d026ed9079a5bd7dc82b4b654c1a617"
+  }
+}

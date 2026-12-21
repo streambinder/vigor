@@ -1,0 +1,33 @@
+{
+  "id": "medicine-ball-situp-throw",
+  "name": "Medicine Ball Situp Throw",
+  "equipment": [
+    "medicine ball"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "ballistic"
+  ],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core",
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie on your back holding the ball at your chest.",
+    "Sit up explosively with your chest tall, throwing the ball to a partner or wall.",
+    "Catch the ball.",
+    "Lower back down, controlling the return to the floor."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

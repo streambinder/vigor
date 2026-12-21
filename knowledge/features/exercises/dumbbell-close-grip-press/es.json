@@ -1,0 +1,18 @@
+{
+  "name": "Press con agarre cerrado con mancuernas",
+  "instructions": [
+    "Siéntate en un banco plano con una mancuerna en cada mano, apoyadas en los muslos",
+    "Usando los muslos para ayudar a subir las mancuernas, levanta las mancuernas una a una para poder sostenerlas frente a ti a la anchura de los hombros",
+    "Una vez a la anchura de los hombros, gira las muñecas hacia adelante para que las palmas de las manos miren hacia afuera. Esta será tu posición inicial",
+    "Al inhalar, baja lentamente las mancuernas a tu lado hasta que estén aproximadamente a la altura del pecho",
+    "Al exhalar, usa los tríceps para levantar las mancuernas de nuevo a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna cerrado agarre press"
+  ],
+  "sourceHash": {
+    "name": "f287e7891fa7700be9aa7e2c3ee9ebec6cf138213242b3a099b42be1ab6c3455",
+    "instructions": "cd5c545caea4e638cf641c2a25a75c9076f91706eebb2ce86b782680490cb63f"
+  }
+}

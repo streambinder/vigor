@@ -1,0 +1,17 @@
+{
+  "name": "Squat large avec barre",
+  "instructions": [
+    "Tenez-vous debout avec les pieds plus écartés que la largeur d'épaules, les orteils pointant légèrement vers l'extérieur.",
+    "Tenez la barre en travers du haut de votre dos, posée sur vos trapèzes ou vos deltoïdes postérieurs.",
+    "Engagez votre sangle abdominale et gardez la poitrine sortie en poussant vos hanches vers l'arrière et en fléchissant les genoux, en poussant vos genoux vers l'extérieur au-dessus de vos orteils.",
+    "Descendez jusqu'à ce que vos cuisses soient parallèles au sol, ou aussi bas que vous le pouvez confortablement.",
+    "Faites une pause un instant en bas, puis poussez dans les talons pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "barre large squat"
+  ],
+  "sourceHash": {
+    "name": "e6382218dd7479b2733a58136656d1d41ab14aac6489c54f84fcb402b40b1484",
+    "instructions": "3422c62e41ba8da2cc17a1855dffe8290846da5a5fbf7181518261083d1dd0b9"
+  }
+}

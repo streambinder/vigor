@@ -1,0 +1,16 @@
+{
+  "name": "Mesa flexora com faixa elástica",
+  "instructions": [
+    "Deite-se de bruços com a faixa elástica ao redor do tornozelo.",
+    "Prenda a outra extremidade da faixa elástica a um ponto fixo.",
+    "Flexione o calcanhar em direção aos glúteos sem balançar a perna e contraia no topo.",
+    "Baixe o calcanhar com controle."
+  ],
+  "aliases": [
+    "elástico perna rosca"
+  ],
+  "sourceHash": {
+    "name": "6bddedb596766d5760796509bc8a78f449b03a734a05b36c009bea40156cb819",
+    "instructions": "e52f53ae3953571a8b792b772ed8cc28f19ecbf5bc7622a5defffad0131d2dac"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Pronation couché avec haltères",
+  "instructions": [
+    "Allongez-vous à plat sur un banc, pectoraux vers le bas et bras tendus droits vers le bas, en tenant un haltère dans chaque main",
+    "Faites pivoter vos paumes pour qu'elles soient vers le haut",
+    "En gardant les bras immobiles, expirez et faites un curl avec les haltères en faisant pivoter vos paumes vers le bas",
+    "Inspirez et abaissez lentement les haltères pour revenir à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère allongé pronation"
+  ],
+  "sourceHash": {
+    "name": "d3242e367ef1765f1572556316fc5003fa3370ee16123ea39a57f9a383dcea9a",
+    "instructions": "68d5c0f0a7dfdd593b41fc3ddf25ef6a22e9ad28aae81d8e1f6b96b268dd888c"
+  }
+}

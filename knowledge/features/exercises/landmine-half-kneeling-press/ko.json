@@ -1,0 +1,16 @@
+{
+  "name": "랜드마인 하프 닐링 프레스",
+  "instructions": [
+    "한 무릎을 내리고 바벨을 잡고 무릎 꿇은 자세를 취하세요",
+    "바를 어깨에서 위로 그리고 앞쪽으로 미세요",
+    "내내 상체를 똑바로 유지하세요",
+    "회를 마친 후 측면을 바꾸세요"
+  ],
+  "aliases": [
+    "landmine 하프 닐링 프레스"
+  ],
+  "sourceHash": {
+    "name": "0db37c4c0b8a0eb4e61c99dc6ecfdc8eb0ca69a743cdd7b171febb3527e53551",
+    "instructions": "0afee078451fbcc4dafc56e2060658f2526d300934bb455d8e251914e1c8e546"
+  }
+}

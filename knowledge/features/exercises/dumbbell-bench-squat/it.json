@@ -1,0 +1,16 @@
+{
+  "name": "Squat su panca con manubrio",
+  "instructions": [
+    "Metti un manubrio a terra davanti a una panca.",
+    "Stai in piedi dando le spalle alla panca con i piedi a larghezza spalle.",
+    "Fletti le ginocchia e le anche per abbassarti verso la panca, spingendo le ginocchia in fuori sopra le punte dei piedi e mantenendo il petto in fuori, la schiena dritta e il core contratto.",
+    "Quando i glutei toccano la panca, spingi dai talloni e da tutto il piede per tornare in piedi alla posizione di partenza."
+  ],
+  "aliases": [
+    "manubrio panca squat"
+  ],
+  "sourceHash": {
+    "name": "38e462938237036a15ba940be39bbc4127e044e730cbe797d7a463b578800e9b",
+    "instructions": "a2abe3b74c57dbde11f10b3b149db06b9d898aa90cdfc2f9fc6e98d8ece657ed"
+  }
+}

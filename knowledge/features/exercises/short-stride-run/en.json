@@ -1,0 +1,29 @@
+{
+  "id": "short-stride-run",
+  "name": "Short Stride Run",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Cardio"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Find an open space or a treadmill to perform the exercise",
+    "Stand tall with your feet hip-width apart",
+    "Start jogging in place, lifting your knees high and pumping your arms",
+    "After a few seconds, start taking short strides forward, maintaining a quick pace",
+    "Continue running with short strides for the desired duration or distance"
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "duration"
+}

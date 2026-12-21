@@ -1,0 +1,30 @@
+{
+  "id": "trx-power-pull",
+  "name": "TRX Power Pull",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Hold one handle with one hand",
+    "Lean back with free arm reaching toward anchor",
+    "Explosively pull body up rotating torso",
+    "Reach free arm back and repeat"
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "either"
+}

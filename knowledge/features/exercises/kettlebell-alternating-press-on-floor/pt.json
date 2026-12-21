@@ -1,0 +1,17 @@
+{
+  "name": "Desenvolvimento Alternando com Kettlebell no Chão",
+  "instructions": [
+    "Comece deitado de costas no chão com os joelhos dobrados e os pés retos no chão",
+    "Segure um kettlebell em cada mão, com as palmas viradas para os pés e os braços estendidos retos para cima em direção ao teto",
+    "Abaixe um kettlebell em direção ao ombro mantendo o outro kettlebell estendido reto para cima",
+    "Empurre o kettlebell abaixado de volta para cima à posição inicial enquanto simultaneamente abaixa o outro kettlebell em direção ao ombro",
+    "Continue alternando o movimento de desenvolvimento com cada kettlebell pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "kettlebell alternado press chão"
+  ],
+  "sourceHash": {
+    "name": "eb4566fa547defc9ad3bc1973241b0a9fc1a88e3080829a93eb0aa506a2ba1da",
+    "instructions": "9128041cfa989fac1cf7e107459fbb56d6c5056170c2310e9849680d18b8e950"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Giro de pie con barra",
+  "instructions": [
+    "Colócate de pie con los pies a la anchura de los hombros y sujeta una barra al frente del pecho con ambas manos, palmas hacia abajo",
+    "Activa el core y mantén la espalda recta durante todo el ejercicio",
+    "Gira lentamente el torso a la derecha, pivotando sobre los pies y las caderas, mientras mantienes la parte inferior del cuerpo estable",
+    "Haz una pausa por un momento al final del giro, luego vuelve lentamente a la posición inicial",
+    "Repite el giro hacia el lado izquierdo",
+    "Continúa alternando giros el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "barra de pie giro"
+  ],
+  "sourceHash": {
+    "name": "10d183fc8c73bc774429e4a52f700a61d5a6c5dd2b1d1ab87e31d5eb172d2fba",
+    "instructions": "7295c239a933781175fe67c1a5aabf663ae710bae9570b52faf94974f287f4d0"
+  }
+}

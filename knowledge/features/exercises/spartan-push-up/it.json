@@ -1,0 +1,16 @@
+{
+  "name": "Piegamenti sulle braccia spartani",
+  "instructions": [
+    "Inizia con una mano avanti e una mano indietro (sfalsate)",
+    "Abbassa il corpo verso il pavimento",
+    "Spingi in alto in modo esplosivo e cambia la posizione delle mani a mezz'aria",
+    "Atterra con la mano opposta sfalsata e ripeti"
+  ],
+  "aliases": [
+    "spartan spinta su"
+  ],
+  "sourceHash": {
+    "name": "eaefab52204307e95459fb37d9a4c9e6687c9660952fa10508b31579fc44d06a",
+    "instructions": "aa27d38cff79238c9b174ce04d6a66ce8e8231766bc0d44b6e9ef5cf610156fc"
+  }
+}

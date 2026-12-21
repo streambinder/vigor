@@ -1,0 +1,16 @@
+{
+  "name": "Woodchop ai cavi dall'alto verso il basso",
+  "instructions": [
+    "Imposta il cavo in posizione alta",
+    "Mettiti in piedi di lato rispetto alla macchina afferrando la maniglia con entrambe le mani",
+    "Tira diagonalmente verso il basso attraverso il corpo fino all'anca opposta",
+    "Controlla il ritorno e ripeti"
+  ],
+  "aliases": [
+    "cavo woodchop alto basso"
+  ],
+  "sourceHash": {
+    "name": "e5171476c46f7ccada7fc0584c159b078fe0bc6f9dbb1f0d2790cdd1c9acad95",
+    "instructions": "92bae7a7b2059e37fb525427b891ee6b31121af609ab7789dbade19f8b843a10"
+  }
+}

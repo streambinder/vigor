@@ -1,0 +1,19 @@
+{
+  "name": "Press inclinado con agarre inverso en máquina Smith",
+  "instructions": [
+    "Ajusta el asiento de la máquina Smith a un ángulo inclinado cómodo",
+    "Siéntate en la máquina con la espalda contra la almohadilla y los pies planos en el suelo",
+    "Agarra la barra con un agarre prono ligeramente más ancho que la anchura de los hombros",
+    "Desengancha la barra y bájala lentamente hacia el pecho, manteniendo los codos pegados al cuerpo",
+    "Haz una pausa un momento cuando la barra esté justo encima del pecho",
+    "Empuja la barra de vuelta a la posición inicial, extendiendo totalmente los brazos",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "smith inclinado inverso agarre press"
+  ],
+  "sourceHash": {
+    "name": "453fabbc4ed4ebf3bea341951cb5091539904734ccbcaf84a798d4a7c4018424",
+    "instructions": "99f8019613f3edfe63e86d4338535d971efee953c3e5f59099304a20f19238b0"
+  }
+}

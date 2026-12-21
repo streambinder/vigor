@@ -1,0 +1,16 @@
+{
+  "name": "Kettlebell Farmers Walk",
+  "instructions": [
+    "Halte die Kettlebells seitlich am Körper",
+    "Gehe mit kontrollierten Schritten nach vorne",
+    "Halte die Schultern zurück und den Core angespannt",
+    "Setze für die gewünschte Distanz fort"
+  ],
+  "aliases": [
+    "Kettlebell farmers Gehen"
+  ],
+  "sourceHash": {
+    "name": "a12e4b94565362cd44f0dbb602c4497dab3240fc53acd5562ae57c67ece43d0f",
+    "instructions": "8beaccb5664a75f1da3ee56aa9403ab2664c66b51b0e018aad26720e2cb72a4a"
+  }
+}

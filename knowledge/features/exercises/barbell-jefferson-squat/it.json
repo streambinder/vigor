@@ -1,0 +1,18 @@
+{
+  "name": "Squat Jefferson con bilanciere",
+  "instructions": [
+    "In piedi con i piedi larghezza spalle e le punte dei piedi leggermente rivolte in fuori.",
+    "Tieni il bilanciere con presa prona, appoggiandolo sulla parte frontale del corpo appena sotto la vita.",
+    "Fai un passo avanti con il piede sinistro e indietro con il piede destro, mantenendo i piedi larghezza spalle.",
+    "Contrai il core, fletti le ginocchia e abbassati in squat con la schiena dritta e il petto in fuori, spingendo le ginocchia in fuori oltre le punte dei piedi.",
+    "Spingi dai talloni per rialzarti alla posizione di partenza.",
+    "Ripeti, alternando il piede avanti e indietro a ogni ripetizione."
+  ],
+  "aliases": [
+    "bilanciere jefferson squat"
+  ],
+  "sourceHash": {
+    "name": "e8ce92d53d7516819aa7c3e882a64c2b3975519b8d6acdeef43a177fb7128757",
+    "instructions": "0b008c0393288ea744cfa9f55150af4227b4c212398e78ae53875c180687ce9d"
+  }
+}

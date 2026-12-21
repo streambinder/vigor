@@ -1,0 +1,18 @@
+{
+  "name": "Rowing en suspension",
+  "instructions": [
+    "Installer des sangles de suspension à une hauteur appropriée.",
+    "Se tenir debout face au point d'ancrage avec les pieds écartés à largeur d'épaules.",
+    "Tenir les poignées avec une prise en pronation, paumes face à face.",
+    "Se pencher en arrière avec les pectoraux bien droits, en gardant le corps droit et les talons au sol.",
+    "Tirer les pectoraux vers les poignées, en contractant fort les omoplates l'une contre l'autre.",
+    "Faire une pause un instant en haut, puis descendre lentement jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "suspendu tirage"
+  ],
+  "sourceHash": {
+    "name": "cf5574e353a5e40ec7feb06e16fe69392d9ad6a20c2df8a61781c22cecb2b1ba",
+    "instructions": "736fbc39943e7bcf2a20f0f121f4a43ee5321c411849dd7ef2f2545ae764fef9"
+  }
+}

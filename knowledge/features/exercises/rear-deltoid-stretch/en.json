@@ -1,0 +1,32 @@
+{
+  "id": "rear-deltoid-stretch",
+  "name": "Rear Deltoid Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Stand tall with your feet shoulder-width apart.",
+    "Extend your right arm across your chest, placing your left hand on your right elbow.",
+    "Gently pull your right arm toward your left shoulder until you feel a stretch in your right shoulder.",
+    "Hold the stretch for 15-30 seconds, then release.",
+    "Repeat on the other side."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "duration"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Bear Crawl",
+  "instructions": [
+    "Starte im Vierfüßlerstand mit deinen Händen direkt unter deinen Schultern und deinen Knien direkt unter deinen Hüften.",
+    "Hebe deine Knie leicht vom Boden ab, halte sie nah am Boden, deinen Rücken flach und deinen Core angespannt.",
+    "Bewege deine rechte Hand und deinen linken Fuß gleichzeitig nach vorne, gefolgt von deiner linken Hand und deinem rechten Fuß.",
+    "Krabble weiter nach vorne, wechsle deine Hand- und Fußbewegungen in einem gleichmäßigen Tempo ab und halte deinen Core für die gewünschte Distanz oder Zeit fest angespannt."
+  ],
+  "aliases": [
+    "bear Krabbeln"
+  ],
+  "sourceHash": {
+    "name": "57a41f0cfec0415377437e8286d000d01cf4565a8f2b95cc87c98de122c9f66f",
+    "instructions": "d44c3b2c4b82feb5a2988241aae3bb7411d98cc39b3f43491e706b57d3bb9aed"
+  }
+}

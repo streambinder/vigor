@@ -1,0 +1,17 @@
+{
+  "name": "Panca piana presa stretta con bilanciere",
+  "instructions": [
+    "Sdraiati piatto su una panca con i piedi piatti sul pavimento, retrae le scapole e premi la schiena contro la panca.",
+    "Afferra il bilanciere con presa stretta, leggermente più stretta della larghezza spalle.",
+    "Togli il bilanciere dal rack e abbassalo lentamente verso il centro del petto, mantenendo i gomiti vicino al corpo.",
+    "Fai una pausa per un momento quando il bilanciere tocca il petto.",
+    "Spingi il bilanciere di nuovo in alto alla posizione di partenza, distendendo completamente le braccia."
+  ],
+  "aliases": [
+    "bilanciere stretto presa panca spinta"
+  ],
+  "sourceHash": {
+    "name": "8ec28081cf6ad87154c75ebe79e5fe3143c230242983bf757b62f06267d50c42",
+    "instructions": "cd0e734c3c4f51e7885812cec58b519de7f377b013d1937d27b4da32c7b397c3"
+  }
+}

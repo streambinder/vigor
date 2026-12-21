@@ -1,0 +1,35 @@
+{
+  "id": "cable-front-raise",
+  "name": "Cable Front Raise",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back",
+    "core"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and grasp the cable handle with an overhand grip.",
+    "Keep your back straight and your core engaged.",
+    "Raise the cable handle in front of you without swinging the weight, keeping your arms straight and your palms facing down.",
+    "Continue lifting until your arms are parallel to the floor.",
+    "Pause for a moment at the top, then slowly lower the cable handle back to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

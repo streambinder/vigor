@@ -1,0 +1,16 @@
+{
+  "name": "史密斯机深蹲",
+  "instructions": [
+    "站在史密斯机杠铃下方，使其 resting 在你的肩部上。",
+    "将双脚稍微向前放。",
+    "深蹲下去，保持背部靠着杠铃，并将膝盖向外推过脚趾。",
+    "脚跟发力回到站立。"
+  ],
+  "aliases": [
+    "smith 器械 深蹲"
+  ],
+  "sourceHash": {
+    "name": "4573aef5febd884b70b9a0eb6725b78f4191b141adce4853c07c571b312fe510",
+    "instructions": "05e665c3ea347dea88a6a2a2ba6180f151c073a4a1acc94b0836c1193e2da908"
+  }
+}

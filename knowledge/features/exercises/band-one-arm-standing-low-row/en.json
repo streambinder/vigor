@@ -1,0 +1,37 @@
+{
+  "id": "band-one-arm-standing-low-row",
+  "name": "Band One Arm Standing Low Row",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Attach the band to a stable anchor point at waist height.",
+    "Stand facing the anchor with your feet shoulder-width apart.",
+    "Hold the band with one hand, palm facing inward, and step back to create tension.",
+    "Bend your knees slightly and hinge forward at the hips, keeping your back straight and chest tall.",
+    "Pull the band towards your waist, squeezing your shoulder blades together.",
+    "Pause, then slowly release the band back to the starting position. Repeat, then switch sides."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

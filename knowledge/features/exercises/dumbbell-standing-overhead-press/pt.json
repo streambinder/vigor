@@ -1,0 +1,16 @@
+{
+  "name": "Desenvolvimento Acima da Cabeça em Pé com Halteres",
+  "instructions": [
+    "Fique com os pés afastados na largura dos ombros, segurando um haltere em cada mão na altura dos ombros com as palmas das mãos viradas para a frente. Trave o abdômen e contraia os glúteos.",
+    "Empurre os halteres para cima até os braços estarem totalmente estendidos acima da cabeça.",
+    "Faça uma pausa por um momento no topo.",
+    "Desça lentamente os halteres de volta à altura dos ombros, controlando a descida."
+  ],
+  "aliases": [
+    "halter em pé acima da cabeça press"
+  ],
+  "sourceHash": {
+    "name": "005017e25cc142e07dbd846e1bc481447602f795c5a792b1c375e92914cd7e6e",
+    "instructions": "91dcff772844a54d8831437c09556945ca55bb4528fbdda83376404305e01c97"
+  }
+}

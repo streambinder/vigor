@@ -1,0 +1,16 @@
+{
+  "name": "배틀링 로프 더블 웨이브",
+  "instructions": [
+    "애슬레틱 스탠스에서 각 손에 로프 끝을 잡으세요",
+    "팔을 번갈아 빠르게 위아래로 흔드세요",
+    "로프에 연속적인 웨이브를 만드세요",
+    "정해진 시간 동안 유지하세요"
+  ],
+  "aliases": [
+    "battling 로프 더블 웨이브"
+  ],
+  "sourceHash": {
+    "name": "1f27c61797ff8218d812d53176e99895cf5bf030cb3400e4c447afed770691ba",
+    "instructions": "c081b8aeb3002ae20da034925adcbbb0d29ca632054035baf1ed8e90db062642"
+  }
+}

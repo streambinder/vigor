@@ -1,0 +1,16 @@
+{
+  "name": "Pompe Prise Serrée sur Haltères",
+  "instructions": [
+    "Commencez en position de pompe, les mains rapprochées, directement sous vos épaules.",
+    "Tenez un haltère dans chaque main, posé au sol, et gardez le corps en ligne droite.",
+    "Abaissez votre corps vers le sol en pliant les coudes, en les gardant près du corps, jusqu'à ce que vos pectoraux touchent le sol.",
+    "Poussez dans vos paumes pour tendre les bras et revenir à la position de départ."
+  ],
+  "aliases": [
+    "poussée haut serré prise haltère"
+  ],
+  "sourceHash": {
+    "name": "e541c452d36f4b5b67f0f2dfce9eccd1dc37faa13eba87b02d6c5889e7b8d562",
+    "instructions": "bb7f7d8be053feb4482d6e9450d0f60be6b9ce5e1ae86fa9f121cd4c8d4aa2e4"
+  }
+}

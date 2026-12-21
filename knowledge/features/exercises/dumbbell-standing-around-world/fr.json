@@ -1,0 +1,17 @@
+{
+  "name": "Around World debout avec haltères",
+  "instructions": [
+    "Se tenir debout, pieds écartés à largeur d'épaules, et tenir un haltère dans chaque main",
+    "Tendre les bras droits sur les côtés à hauteur des épaules, paumes vers le bas",
+    "En gardant les bras tendus, faire lentement tourner les bras en mouvement circulaire, en amenant les haltères devant le corps puis au-dessus de la tête",
+    "Continuer le mouvement circulaire, en ramenant les haltères jusqu'à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère debout autour monde"
+  ],
+  "sourceHash": {
+    "name": "e6fd00739a6e34919c4fe68bb95cd2f5c5bf8934a0f974f962f89e519a2f4048",
+    "instructions": "cc30f9173160b03e47f6c07cc68876b95b877c01da16629e53b86de71e5d5ce8"
+  }
+}

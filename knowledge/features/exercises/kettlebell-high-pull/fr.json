@@ -1,0 +1,16 @@
+{
+  "name": "Tirage haut kettlebell",
+  "instructions": [
+    "Commencer avec le kettlebell entre les jambes",
+    "Pousser avec les hanches et tirer le kettlebell jusqu'au niveau du menton",
+    "Garder le coude haut en haut du mouvement",
+    "Redescendre et répéter"
+  ],
+  "aliases": [
+    "kettlebell haut traction"
+  ],
+  "sourceHash": {
+    "name": "f1148510d56a5e89bba1fd0825599f0de40a5c6b77ca1a7cb7a26631cb49c164",
+    "instructions": "b3f3d8cd2a01d58226e72271bb92c432e1d8767143b055f604781fe11e30d857"
+  }
+}

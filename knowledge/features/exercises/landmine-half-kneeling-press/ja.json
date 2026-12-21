@@ -1,0 +1,16 @@
+{
+  "name": "ランドマイン片膝立ちプレス",
+  "instructions": [
+    "バーベルを持ち、片膝を下ろして膝立ちになる",
+    "バーを肩から上と前へ押す",
+    "動作中ずっと体幹を高く保つ",
+    "レップ数を終えたら反対側に交代する"
+  ],
+  "aliases": [
+    "landmine ハーフ ニーリング プレス"
+  ],
+  "sourceHash": {
+    "name": "0db37c4c0b8a0eb4e61c99dc6ecfdc8eb0ca69a743cdd7b171febb3527e53551",
+    "instructions": "0afee078451fbcc4dafc56e2060658f2526d300934bb455d8e251914e1c8e546"
+  }
+}

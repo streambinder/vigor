@@ -1,0 +1,16 @@
+{
+  "name": "Pompe inclinée (sur box)",
+  "instructions": [
+    "Placez les mains sur le bord d'un box ou d'une surface surélevée, légèrement plus écartées que la largeur d'épaules.",
+    "Tendez les jambes derrière vous, en appui sur la pointe des pieds, en créant une ligne droite de la tête aux talons.",
+    "Descendez les pectoraux vers le box en fléchissant les coudes à 45 degrés, en gardant le corps en ligne droite.",
+    "Faites une pause un instant en bas, puis repoussez-vous jusqu'à la position de départ en tendant les bras."
+  ],
+  "aliases": [
+    "incliné poussée haut boîte"
+  ],
+  "sourceHash": {
+    "name": "bc10d4b67f18202680347341d4d45b097d45b409c764203bc97b63ebb307e450",
+    "instructions": "254a492a14d9948a284371f0ac059fd5ff976b633878b28bbe820479cd851965"
+  }
+}

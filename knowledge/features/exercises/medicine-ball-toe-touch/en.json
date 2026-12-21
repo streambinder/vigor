@@ -1,0 +1,30 @@
+{
+  "id": "medicine-ball-toe-touch",
+  "name": "Medicine Ball Toe Touch",
+  "equipment": [
+    "medicine ball"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie on back with legs vertical holding ball",
+    "Crunch up and touch ball to toes",
+    "Lower with control",
+    "Keep legs straight throughout"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "either"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Remada alta na máquina Smith",
+  "instructions": [
+    "Fique em pé de frente para a máquina Smith com os pés afastados na largura dos ombros.",
+    "Segure a barra com pegada por cima, mãos um pouco mais afastadas que a largura dos ombros.",
+    "Mantenha as costas retas, peito alto e core contraído.",
+    "Puxe a barra para cima em direção ao queixo, liderando com os cotovelos.",
+    "Faça uma pausa no topo, depois controle o retorno enquanto abaixa lentamente a barra até a posição inicial."
+  ],
+  "aliases": [
+    "smith vertical remada"
+  ],
+  "sourceHash": {
+    "name": "a9e0ba972116f389cc51d363dad765fbb525f14231a1470e71cd6f15119a80fa",
+    "instructions": "f8deaa25a3c3e6489aa7b9b6010988698890f1e40049738da57773d1a9d2a8cc"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Étirement des épaules croisé",
+  "instructions": [
+    "Amenez un bras en travers du corps à hauteur d'épaule",
+    "Utilisez la main opposée pour tirer le bras plus près",
+    "Sentez l'étirement dans l'épaule arrière",
+    "Tenir et changer de côté"
+  ],
+  "aliases": [
+    "croisé corps épaule étirement"
+  ],
+  "sourceHash": {
+    "name": "43464993a35cf097eedd89235a24191fb9b6146417f27fd6847cfd243f3bee3f",
+    "instructions": "3637622af86ea665c5319692c0f8007ecf1197f684369b796cf10758853e5e9e"
+  }
+}

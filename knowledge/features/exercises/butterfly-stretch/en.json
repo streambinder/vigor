@@ -1,0 +1,31 @@
+{
+  "id": "butterfly-stretch",
+  "name": "Butterfly Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Sit with the soles of your feet together.",
+    "Hold your ankles and let your knees fall open.",
+    "Gently press your knees down with your elbows, keeping a slight bend in your elbows, and control the stretch on the way down.",
+    "Hold the position, stretching your inner thighs."
+  ],
+  "difficulty": 25,
+  "is_mobility": true,
+  "mode": "duration"
+}

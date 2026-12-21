@@ -1,0 +1,18 @@
+{
+  "name": "Crucifixo inverso com um braço e haltere (com apoio)",
+  "instructions": [
+    "Sente-se em um banco com os pés retos no chão e as costas retas.",
+    "Segure um haltere em uma mão com a palma virada para dentro.",
+    "Incline-se para a frente e coloque a mão livre no banco para apoio.",
+    "Mantenha o braço levemente dobrado e levante-o para o lado até que esteja paralelo ao chão.",
+    "Faça uma pausa por um momento no topo, depois lentamente abaixe o braço de volta, controlando o alongamento na descida.",
+    "Troque de braço e repita."
+  ],
+  "aliases": [
+    "halter um braço inverso crucifixo apoio"
+  ],
+  "sourceHash": {
+    "name": "6a2d071faee9439ff8f7bfc0d14798b927dda972cc42035a55ebc49e293ac894",
+    "instructions": "3496f96cb1fca378d52ec402e3c5468f0f7d5296717659e4b3463d5445a20222"
+  }
+}

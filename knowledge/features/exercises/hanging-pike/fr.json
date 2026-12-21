@@ -1,0 +1,17 @@
+{
+  "name": "Pike suspendu",
+  "instructions": [
+    "Se suspendre à une barre de traction avec les bras complètement tendus et les paumes tournées vers l'extérieur",
+    "Engager la sangle abdominale et lever les jambes vers la barre, en les gardant tendues",
+    "Continuer à lever jusqu'à ce que le corps forme un « V », avec les jambes parallèles au sol",
+    "Tenir la position un instant, puis descendre lentement les jambes pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "suspendu pike"
+  ],
+  "sourceHash": {
+    "name": "b53539654a96ebe1d85f5d40ba1b96fc0b23b6fdb38219a1c9dcae3ec7c41852",
+    "instructions": "9eda14b2438431abb85a5e5828a7ed0320d5ce7c988abbff48a2d5912610fe13"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Press com um braço deitado com haltere",
+  "instructions": [
+    "Deite-se reto em um banco com um haltere em uma mão e os pés retos no chão",
+    "Segure o haltere na altura do ombro com a palma virada para frente",
+    "Empurre o haltere para cima até que o braço esteja totalmente estendido",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente o haltere de volta à posição inicial",
+    "Repita pelo número desejado de repetições, depois troque para o outro braço"
+  ],
+  "aliases": [
+    "halter deitado um braço press"
+  ],
+  "sourceHash": {
+    "name": "b723245cee0e1056bf86c8d8852538013fadc054e540f310a682512cd54c2eee",
+    "instructions": "918a7acba6ba71776775706a99dd1136b0a1a143c42ea27bc052c605d2c8f152"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Développé couché à la machine Smith",
+  "instructions": [
+    "Régler la hauteur de la barre de la machine Smith au niveau des pectoraux.",
+    "S'allonger à plat sur le banc, pieds fermement posés au sol et omoplates rétractées.",
+    "Saisir la barre en prise en pronation, légèrement plus large que la largeur d'épaules.",
+    "Décrocher la barre et la descendre vers les pectoraux, en gardant les coudes près du corps à environ 45 degrés.",
+    "Marquer une pause un instant quand la barre touche les pectoraux.",
+    "Pousser avec les pectoraux pour remonter la barre jusqu'à la position de départ, en tendant complètement les bras."
+  ],
+  "aliases": [
+    "smith banc développé"
+  ],
+  "sourceHash": {
+    "name": "682c4be44ee46f46541e2faf385d7a38545e4e05f51026c73cc7df08de3ddf18",
+    "instructions": "f72a68722c25bbc94506d8c0caa1aef95d026ed9079a5bd7dc82b4b654c1a617"
+  }
+}

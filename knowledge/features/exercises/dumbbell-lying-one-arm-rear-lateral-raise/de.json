@@ -1,0 +1,16 @@
+{
+  "name": "Liegendes hinteres Seitheben mit Kurzhantel, ein Arm",
+  "instructions": [
+    "Lege dich mit dem Gesicht nach unten auf eine Flachbank, eine Kurzhantel in einer Hand, in Richtung Boden hängend.",
+    "Halte deinen Arm gerade und hebe die Kurzhantel zur Seite, führe dabei mit deinem Ellenbogen statt mit deiner Hand, bis sie Schulterhöhe erreicht.",
+    "Mache oben kurz Pause, senke die Kurzhantel dann langsam zurück nach unten in die Startposition.",
+    "Wechsle zum anderen Arm und wiederhole."
+  ],
+  "aliases": [
+    "Kurzhantel liegend ein Arm hinten seitlich Heben"
+  ],
+  "sourceHash": {
+    "name": "917d7c8fe61230b91c611a65549fe80274247c56731e66286adef73ff0beac78",
+    "instructions": "98120dab784cb6f0d85dcbc817affb2792dda76586f98d0cde053f08aa7c18d5"
+  }
+}

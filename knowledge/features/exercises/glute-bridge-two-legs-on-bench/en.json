@@ -1,0 +1,33 @@
+{
+  "id": "glute-bridge-two-legs-on-bench",
+  "name": "Glute Bridge Two Legs On Bench",
+  "equipment": [
+    "bench"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Sit on the edge of a bench with your back against it and your feet flat on the ground.",
+    "Place your hands on the bench beside your hips for support.",
+    "Engage your glutes and hamstrings, drive through your heels, and lift your hips off the bench until your body forms a straight line from your knees to your shoulders without arching your lower back.",
+    "Pause at the top and squeeze your glutes, then slowly lower your hips back down to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Estensione per tricipiti su panca inclinata con bilanciere EZ",
+  "instructions": [
+    "Prepara una panca inclinata a un angolo di 45 gradi.",
+    "Siediti sulla panca con la schiena contro il cuscinetto e tieni il bilanciere EZ con una presa prona.",
+    "Distendi completamente le braccia sopra la testa, mantenendo i gomiti vicino alla testa e contraendo i tricipiti a completa estensione.",
+    "Abbassa il bilanciere dietro la testa flettendo i gomiti, mantenendo la parte superiore delle braccia ferma.",
+    "Fai una pausa per un momento, poi distendi le braccia torna alla posizione di partenza con un ritorno controllato."
+  ],
+  "aliases": [
+    "ez bilanciere inclinato tricipiti estensione"
+  ],
+  "sourceHash": {
+    "name": "54d736bdb6aab3cd151e5f978b17e041ef04bb27a71baa59bfd15c8299dd9dfe",
+    "instructions": "8b88b9d99143b3588d5898f0278a1388df0d145fe0278f7257d72ce02a10034b"
+  }
+}

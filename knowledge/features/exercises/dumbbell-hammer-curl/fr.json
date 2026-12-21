@@ -1,0 +1,18 @@
+{
+  "name": "Curl marteau avec haltères",
+  "instructions": [
+    "Tenez-vous debout bien droit avec un haltère dans chaque main, paumes face à votre torse.",
+    "Gardez vos coudes près de votre torse et tournez vos paumes jusqu'à ce qu'elles soient tournées vers l'avant. C'est votre position de départ.",
+    "En gardant vos bras immobiles et vos coudes le long du corps, expirez et faites un curl avec les poids en contractant vos biceps.",
+    "Continuez à lever les poids jusqu'à ce que vos biceps soient complètement contractés et que les haltères soient à hauteur des épaules.",
+    "Tenez la position contractée pendant une brève pause en contractant fort vos biceps.",
+    "Puis inspirez et redescendez lentement les haltères à la position de départ."
+  ],
+  "aliases": [
+    "haltère marteau curl"
+  ],
+  "sourceHash": {
+    "name": "7c8f1c3cecc6316abb04c09c3d3f486a41379553ffd2540c3eb25502e4ac1652",
+    "instructions": "e9923078a52823c250b6f0195316803d6cb9e98810496393edc9870f92dac7ca"
+  }
+}

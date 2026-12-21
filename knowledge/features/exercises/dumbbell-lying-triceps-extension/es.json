@@ -1,0 +1,16 @@
+{
+  "name": "Extensión de tríceps tumbado con mancuerna",
+  "instructions": [
+    "Túmbate plano en un banco con una mancuerna en cada mano, palmas enfrentadas.",
+    "Extiende los brazos rectos hacia arriba sobre el pecho, manteniendo los codos cerca del cuerpo.",
+    "Baja las mancuernas hacia la frente flexionando los codos, controlando el regreso.",
+    "Haz una pausa por un momento, luego extiende los brazos de vuelta hacia arriba hasta la posición inicial y aprieta los tríceps en extensión completa."
+  ],
+  "aliases": [
+    "mancuerna tumbado tríceps extensión"
+  ],
+  "sourceHash": {
+    "name": "ba0d0297400abc4a68da54381cefb89ac7241e0a97379878f5a3a90d24adf3d1",
+    "instructions": "084070bb3bd0841c46883e9898fb327e130d2fa29074274ee630b00d82e9d8d8"
+  }
+}

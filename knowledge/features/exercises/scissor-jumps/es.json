@@ -1,0 +1,14 @@
+{
+  "name": "Saltos de tijera",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros",
+    "Salta del suelo y cruza simultáneamente la pierna derecha por delante de la pierna izquierda",
+    "Al aterrizar, cambia rápidamente de piernas, cruzando la pierna izquierda por delante de la pierna derecha",
+    "Sigue alternando las piernas y saltando lo más rápido posible",
+    "Repite el número deseado de repeticiones"
+  ],
+  "sourceHash": {
+    "name": "fc3ef211646e642f19e660eab72c7ae5b3d54f6f17235f1fe62c01001410d151",
+    "instructions": "20c39037f084b1d79b92e6770c80e28fab07701d0363e9ec688e4be3d9079c1a"
+  }
+}

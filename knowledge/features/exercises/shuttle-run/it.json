@@ -1,0 +1,13 @@
+{
+  "name": "Corsa a navetta",
+  "instructions": [
+    "Posiziona dei segnali a una distanza prestabilita",
+    "Fai uno sprint fino al segnale e tocca terra",
+    "Fai uno sprint per tornare alla partenza",
+    "Continua per le ripetizioni desiderate"
+  ],
+  "sourceHash": {
+    "name": "60198d239128aa574fd720dc333cd0a7001be3e5dbfb5a76947c9963f127c17e",
+    "instructions": "d32575ba93202e51c46fa6698719879c7d304a92a5ffaaf11be57f41e3921778"
+  }
+}

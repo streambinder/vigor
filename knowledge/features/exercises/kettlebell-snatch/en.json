@@ -1,0 +1,37 @@
+{
+  "id": "kettlebell-snatch",
+  "name": "Kettlebell Snatch",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "olympic_weightlifting"
+  ],
+  "muscles": [
+    "shoulders",
+    "back",
+    "legs"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back",
+    "legs"
+  ],
+  "instructions": [
+    "Start in a hinge position with the kettlebell between your legs.",
+    "Explosively drive your hips forward, swinging the bell up while keeping it close on the pull.",
+    "Punch your hand through at the top to lockout overhead.",
+    "Control the drop, guiding the bell back between your legs."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

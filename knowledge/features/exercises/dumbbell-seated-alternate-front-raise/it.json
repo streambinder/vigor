@@ -1,0 +1,17 @@
+{
+  "name": "Alzate frontali alternate da seduto con manubri",
+  "instructions": [
+    "Siediti su una panca con la schiena dritta e i piedi piatti sul pavimento.",
+    "Tieni un manubrio in ciascuna mano con i palmi rivolti verso il corpo e le braccia distese in basso lungo i fianchi.",
+    "Mantenendo il braccio dritto, solleva un manubrio davanti a te senza farlo oscillare finché raggiunge l'altezza delle spalle ed è parallelo al pavimento.",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente il manubrio tornando alla posizione di partenza.",
+    "Ripeti con l'altro braccio, alternando le braccia."
+  ],
+  "aliases": [
+    "manubrio seduto alternato frontale alzata"
+  ],
+  "sourceHash": {
+    "name": "d1766a168585f3f67f9e2f332ce838fdef580106d5b1cfb5ec83e279a09f0e5e",
+    "instructions": "5bd3a27afe22313f9d3a1838e50649e5f568842e2e1c24d31cb4e8c4b31ce44b"
+  }
+}

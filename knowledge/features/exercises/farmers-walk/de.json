@@ -1,0 +1,16 @@
+{
+  "name": "Farmers Walk",
+  "instructions": [
+    "Stehe aufrecht mit einer Kurzhantel in jeder Hand, Handflächen zu deinen Seiten gerichtet, und greife fest zu.",
+    "Halte deinen Rücken gerade, Schultern zurück und Core angespannt.",
+    "Mache kleine, kurze, schnelle, kontrollierte Schritte nach vorne und halte eine aufrechte Haltung.",
+    "Gehe weiter die gewünschte Distanz oder Zeit, bleibe dann stehen und senke die Kurzhanteln vorsichtig seitlich am Körper ab."
+  ],
+  "aliases": [
+    "farmers Gehen"
+  ],
+  "sourceHash": {
+    "name": "4d642e57d184649ace4a0526fd9edf666b6550335e0304d8cc395abc49d67e5c",
+    "instructions": "56ad329b7401ed7f73de26a9a1df94c9532beeab62b2d937da954209c58b202a"
+  }
+}

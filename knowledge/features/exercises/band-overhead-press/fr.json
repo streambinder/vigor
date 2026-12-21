@@ -1,0 +1,16 @@
+{
+  "name": "Overhead press avec élastique",
+  "instructions": [
+    "Tenez-vous debout sur l'élastique, pieds écartés à largeur de hanches, gainez la sangle abdominale et contractez fort les fessiers.",
+    "Tenez les poignées à hauteur d'épaules.",
+    "Poussez tout droit au-dessus de la tête jusqu'à ce que les bras soient complètement tendus.",
+    "Redescendez de façon contrôlée."
+  ],
+  "aliases": [
+    "élastique au-dessus de la tête développé"
+  ],
+  "sourceHash": {
+    "name": "36a06e453c1904fe3716639fbbd77d79f2152a045257f5044567b1af6340a02c",
+    "instructions": "1cb815ea876112267d001e3d5f28065694ea8bc734a2f37fc7777dc45dd1d9f4"
+  }
+}

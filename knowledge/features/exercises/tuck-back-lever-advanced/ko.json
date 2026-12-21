@@ -1,0 +1,16 @@
+{
+  "name": "턱 백 레버 어드밴스드",
+  "instructions": [
+    "바나 링에 매달리세요",
+    "몸을 뒤로 회전시켜 뒤집힌 매달린 자세로 가세요",
+    "무릎을 몸통에 대해 90도로 접은 채 백 레버로 내리세요",
+    "등을 바닥과 평행하게 유지하세요"
+  ],
+  "aliases": [
+    "턱 백 머신 어드밴스드"
+  ],
+  "sourceHash": {
+    "name": "4fa8e306c0f13ac8b88b5fd4e2dbf76b5ccca1e88ff0f27ef77c27ba09b5d823",
+    "instructions": "80dc811f16f0e330e72d24ddff9ca06527309919a58d8c01e63b55f22fec51e2"
+  }
+}

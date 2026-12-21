@@ -1,0 +1,17 @@
+{
+  "name": "Tractions serrées biceps",
+  "instructions": [
+    "Suspends-toi à une barre de traction avec les paumes vers toi et les mains écartées à largeur d'épaules, en commençant en dead hang.",
+    "Engage ta sangle abdominale.",
+    "Tire-toi vers la barre, en te concentrant sur l'utilisation de tes biceps pour soulever ton corps et en tirant les coudes vers le bas et l'arrière.",
+    "Fais une pause un instant en haut.",
+    "Redescends lentement à la position de départ, en contrôlant la descente."
+  ],
+  "aliases": [
+    "biceps étroit traction haut"
+  ],
+  "sourceHash": {
+    "name": "47c8169b1863218dbe4125b1a6bd0b2bb297c56c682a4734cbe7180fb3cf194f",
+    "instructions": "d6a3e69e63939e2b9b31716b85fdce5b01a130bc1d86fabf4c072b3d7d03fd72"
+  }
+}

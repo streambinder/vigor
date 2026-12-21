@@ -1,0 +1,16 @@
+{
+  "name": "Back lever a una pierna",
+  "instructions": [
+    "Cuélgate de la barra o las anillas y gira hasta el back lever",
+    "Extiende totalmente una pierna mientras mantienes la otra recogida",
+    "Mantén el torso paralelo al suelo",
+    "Mantén durante el tiempo prescrito"
+  ],
+  "aliases": [
+    "espalda máquina un pierna"
+  ],
+  "sourceHash": {
+    "name": "043fa66dbf20b0543d7e63cc2791e01d40e658c68df9f3f6950d85750edb8ad7",
+    "instructions": "489d21b7b4a62c7022edf321d53b889a44a99760018f08a5bdeb8d50b6c168bb"
+  }
+}

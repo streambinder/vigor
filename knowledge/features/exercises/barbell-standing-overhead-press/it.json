@@ -1,0 +1,16 @@
+{
+  "name": "Lento avanti in piedi con bilanciere",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle, bilanciere all'altezza delle spalle",
+    "Impugna il bilanciere leggermente più largo della larghezza spalle",
+    "Spingi il bilanciere dritto sopra la testa finché le braccia sono completamente distese",
+    "Abbassalo di nuovo alle spalle in modo controllato"
+  ],
+  "aliases": [
+    "bilanciere in piedi sopra la testa spinta"
+  ],
+  "sourceHash": {
+    "name": "ed2d4038c63164d234a0bdf5fcdb678c1b2fe556d8873fa4bfd354f4bead25e6",
+    "instructions": "f0561b95c790685133c788b61e143c52cb1885a9927e05c0d356910e91d3c19e"
+  }
+}

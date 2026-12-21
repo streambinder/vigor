@@ -1,0 +1,20 @@
+{
+  "name": "Judo flip en polea",
+  "instructions": [
+    "Ponte de pie frente a la máquina de polea con los pies a la anchura de los hombros",
+    "Sujeta el agarre de la polea con ambas manos a la altura del pecho, palmas hacia abajo",
+    "Activa el core y gira el torso hacia la derecha, tirando de la polea a través de tu cuerpo",
+    "Al girar, pivota el pie trasero y permite que tus caderas giren de forma natural",
+    "Extiende los brazos por completo y termina el movimiento pasando el agarre de la polea por encima del hombro",
+    "Vuelve a la posición inicial invirtiendo el movimiento, girando el torso de vuelta al centro",
+    "Repite el movimiento en el lado opuesto",
+    "Continúa alternando lados el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "polea judo voltereta"
+  ],
+  "sourceHash": {
+    "name": "9a45f22130bd69bdd897601c59962babe6f2afbcca9f2f19dd6633cd0ab6d309",
+    "instructions": "75a9b5e61d1fc55a151450321f34b6acc2ca5daebe177561b896544386caab3d"
+  }
+}

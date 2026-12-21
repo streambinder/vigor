@@ -1,0 +1,16 @@
+{
+  "name": "Umgekehrtes Beinbeugen (Bankstütze)",
+  "instructions": [
+    "Lege dich mit dem Gesicht nach unten auf eine Bank mit deinen Hüften an der Kante und deinen Beinen gerade hinter dir ausgestreckt.",
+    "Halte dich zur Unterstützung an der Bank fest.",
+    "Halte deinen Oberkörper still, beuge deine Knie und curl deine Beine zu deinen Glutes.",
+    "Mache oben kurz eine Pause und spanne an, dann strecke deine Beine langsam zurück in die Startposition."
+  ],
+  "aliases": [
+    "umgekehrt Bein Curl Bank Stütze"
+  ],
+  "sourceHash": {
+    "name": "d9681a26fdbab35fea6e7982c50466e9e943a9a31e3c745b82071e130963f4dd",
+    "instructions": "43cff77e6f00e2dd4fc4ffcc0d948bed9ac17ceb0682d8462d8d0a3e21be7c8d"
+  }
+}

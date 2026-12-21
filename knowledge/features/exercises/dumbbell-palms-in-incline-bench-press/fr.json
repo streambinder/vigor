@@ -1,0 +1,17 @@
+{
+  "name": "Développé incliné paumes vers l'intérieur avec haltères",
+  "instructions": [
+    "Réglez un banc incliné à un angle de 45 degrés et asseyez-vous dos contre le dossier, pieds à plat au sol et omoplates rétractées.",
+    "Tenez un haltère dans chaque main avec une prise en pronation, paumes vers l'intérieur.",
+    "Tendez vos bras droit vers le haut au-dessus de vos pectoraux, en gardant les coudes légèrement fléchis.",
+    "Abaissez lentement les haltères vers vos épaules, en gardant vos coudes près de votre corps à environ 45 degrés.",
+    "Faites une pause un instant en bas, puis poussez les haltères vers le haut avec vos pectoraux pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "haltère paumes incliné banc développé"
+  ],
+  "sourceHash": {
+    "name": "57b07662b468ad6f22cbd9697c6a5d7dedb086d6a7d2ded74c7e5d1361b88094",
+    "instructions": "206b257408fa2549b5e457408607b5314bea12d66f2bac602e634ef74394fdd6"
+  }
+}

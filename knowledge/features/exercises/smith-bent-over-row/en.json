@@ -1,0 +1,37 @@
+{
+  "id": "smith-bent-over-row",
+  "name": "Smith Bent Over Row",
+  "equipment": [
+    "smith machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms",
+    "shoulders",
+    "core"
+  ],
+  "instructions": [
+    "Set the Smith machine bar at hip height.",
+    "Stand facing the bar with your feet shoulder-width apart.",
+    "Bend your knees slightly and hinge forward at the hips, keeping your back straight.",
+    "Grasp the bar with an overhand grip, hands slightly wider than shoulder-width apart.",
+    "Pull the bar toward your lower chest, squeezing your shoulder blades together.",
+    "Pause at the top, then slowly lower the bar back to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

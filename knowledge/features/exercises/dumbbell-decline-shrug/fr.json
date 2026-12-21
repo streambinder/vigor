@@ -1,0 +1,17 @@
+{
+  "name": "Shrug décliné avec haltères",
+  "instructions": [
+    "Règle un banc décliné à un angle de 45 degrés.",
+    "Allonge-toi face contre le banc, pectoraux et ventre en appui contre celui-ci.",
+    "Tiens un haltère dans chaque main, bras complètement tendus vers le sol.",
+    "En gardant les bras tendus, hausse les épaules droit vers les oreilles aussi haut que possible, sans les rouler.",
+    "Tiens la contraction forte en haut un instant, puis contrôle la descente en abaissant lentement les haltères jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "haltère décliné haussement d'épaules"
+  ],
+  "sourceHash": {
+    "name": "dc7902b8aa8782c25fa44be518aceaedc0fcbdededbe84a3bfd74c559b14ab2b",
+    "instructions": "3a265b1d392c1bdef6f089173b9691e5e7360a339bf569544b425f6d91249941"
+  }
+}

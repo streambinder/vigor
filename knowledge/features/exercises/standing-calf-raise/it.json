@@ -1,0 +1,17 @@
+{
+  "name": "Calf raise in piedi",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle, punte dei piedi rivolte in avanti.",
+    "Sollevati sulle punte dei piedi, sollevando i talloni il più in alto possibile, e contrai.",
+    "Mantieni la posizione per un momento.",
+    "Controlla la discesa senza rimbalzare, abbassando lentamente i talloni fino a uno stretching completo in basso."
+  ],
+  "aliases": [
+    "in piedi polpaccio alzata",
+    "polpacci"
+  ],
+  "sourceHash": {
+    "name": "213fa86c35bc4ae94993dd201c53f5e4ab28df1c725b7692061562f6182308e9",
+    "instructions": "e7f167d4a948ebec9eceeb8478c374dd873598869ce5f1886d2d9524834a00d5"
+  }
+}

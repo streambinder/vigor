@@ -1,0 +1,17 @@
+{
+  "name": "Zancada inversa en polea",
+  "instructions": [
+    "Conecta un agarre a una polea baja y ponte de pie frente a la máquina.",
+    "Sujeta el agarre con ambas manos a la altura del pecho y da un paso atrás en una zancada inversa.",
+    "Manteniendo el torso erguido y la rodilla delantera sobre el tobillo, baja la rodilla trasera directamente hacia el suelo.",
+    "Empuja con el talón delantero para volver a ponerte de pie.",
+    "Alterna las piernas con cada repetición mientras mantienes la tensión en la polea."
+  ],
+  "aliases": [
+    "polea inverso zancada"
+  ],
+  "sourceHash": {
+    "name": "1dfbed184055f289e2d7242e4d4f034f4d22b75aedc0a10ed6b13b349d0a8981",
+    "instructions": "39f9202fc2cf5e2629ac9842d98ce169a086be468ca3207918d2ac1fdb647d13"
+  }
+}

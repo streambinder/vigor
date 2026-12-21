@@ -1,0 +1,16 @@
+{
+  "name": "立定跳远",
+  "instructions": [
+    "站在空间边缘，双脚与髋同宽",
+    "手臂向后摆动并弯曲膝盖",
+    "爆发向前，尽可能远地跳",
+    "轻柔落地并重置"
+  ],
+  "aliases": [
+    "宽 跳"
+  ],
+  "sourceHash": {
+    "name": "7086761bae2b628aaf17af2dc0a0cfb9d13209f9cbcd76e2405758c124ca5aef",
+    "instructions": "180c100a1bc2acd106b9dff34c21a23f4ef5b883b4483aca1f9a5254ebbdcb3d"
+  }
+}

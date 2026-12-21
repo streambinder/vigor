@@ -1,0 +1,17 @@
+{
+  "name": "坐姿抬腿",
+  "instructions": [
+    "坐在平板卧推凳上，背部挺直，双脚平放在地面上",
+    "将双手放在健身凳两侧支撑",
+    "保持双腿伸直，缓慢地在身前抬起，直至与地面平行",
+    "在顶部暂停片刻，然后缓慢地将双腿放回起始位置",
+    "重复至目标次数"
+  ],
+  "aliases": [
+    "坐姿 腿 举"
+  ],
+  "sourceHash": {
+    "name": "eeecaf5b40ed90f9bf0fef841f6ae8bcbca2603c7f718393a518f9500ddcfe18",
+    "instructions": "6a8d127f419260bf497eecc72f6f6767b55bbb8acfedeb7182d0dc99ad8e481c"
+  }
+}

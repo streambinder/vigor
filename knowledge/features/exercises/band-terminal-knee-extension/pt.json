@@ -1,0 +1,16 @@
+{
+  "name": "Extensão terminal de joelho com faixa elástica",
+  "instructions": [
+    "Ancore a faixa elástica atrás do joelho em pé",
+    "Comece com uma leve flexão no joelho",
+    "Estenda totalmente o joelho contra a resistência",
+    "Dobre o joelho com controle"
+  ],
+  "aliases": [
+    "elástico terminal joelho extensão"
+  ],
+  "sourceHash": {
+    "name": "b0096e7635a1bab2bbaf89aa0e1ade5098a49aaa1cc03fef3f6a13a7dd8314b4",
+    "instructions": "093a154207b3880a16d7028d36f59e34241ced1c7c3de50975136d043f350237"
+  }
+}

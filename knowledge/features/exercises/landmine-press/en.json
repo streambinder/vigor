@@ -1,0 +1,35 @@
+{
+  "id": "landmine-press",
+  "name": "Landmine Press",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest",
+    "arms",
+    "core"
+  ],
+  "instructions": [
+    "Stand holding end of barbell at shoulder height",
+    "Brace core and press bar up and forward",
+    "Extend arm fully at top",
+    "Lower with control and repeat"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

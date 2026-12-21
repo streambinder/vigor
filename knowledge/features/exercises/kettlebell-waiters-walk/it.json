@@ -1,0 +1,16 @@
+{
+  "name": "Camminata del cameriere con kettlebell",
+  "instructions": [
+    "Tieni il kettlebell sopra la testa con un braccio",
+    "Cammina in avanti mantenendo il lockout sopra la testa",
+    "Mantieni la spalla abbassata e compatta",
+    "Cambia lato dopo la distanza"
+  ],
+  "aliases": [
+    "kettlebell waiters camminata"
+  ],
+  "sourceHash": {
+    "name": "07749837999515cb9ae391aef8cb81760e80067b0e024df568b522d5097cca07",
+    "instructions": "324f208c671ed18fb3becc6ae72a0376d70ecea9050c78cdb2d0033a2558ea67"
+  }
+}

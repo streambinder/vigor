@@ -1,0 +1,14 @@
+{
+  "name": "Lanceur de sort",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules, tenez un haltère dans une main",
+    "Fléchissez légèrement les genoux et penchez-vous en avant à la taille, en gardant le dos droit",
+    "Tendez le bras avec l'haltère vers le pied opposé, en faisant pivoter le buste",
+    "Revenir à la position de départ et répétez de l'autre côté",
+    "Continuez en alternance des côtés pour le nombre de répétitions souhaité"
+  ],
+  "sourceHash": {
+    "name": "286f8fa845668d0586daa2753c1d00953031d5ab70e1639a1a18a3c1d063b26b",
+    "instructions": "851a507b06d0cac3ca10347dec1da14c143939c530434017e29efe4c64d729b9"
+  }
+}

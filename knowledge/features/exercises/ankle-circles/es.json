@@ -1,0 +1,16 @@
+{
+  "name": "Círculos de tobillo",
+  "instructions": [
+    "Siéntate en el suelo con las piernas extendidas al frente",
+    "Levanta una pierna del suelo y gira el tobillo en un movimiento circular",
+    "Realiza el número deseado de círculos en una dirección, luego cambia a la otra dirección",
+    "Repite con la otra pierna"
+  ],
+  "aliases": [
+    "tobillo círculos"
+  ],
+  "sourceHash": {
+    "name": "75eea2334177260963d56a4b9803dba592eb5e8ddfca2613f83eafc2b3eb9e94",
+    "instructions": "78c0ceb9fb5c11b5f74b055cb02888a93c93628f2ed7c7e64d3484c6e3b53728"
+  }
+}

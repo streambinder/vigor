@@ -1,0 +1,16 @@
+{
+  "name": "Elevação de pernas deitado",
+  "instructions": [
+    "Deite reto de costas com as pernas estendidas",
+    "Coloque as mãos sob os quadris para apoio",
+    "Eleve as duas pernas juntas até a vertical, mantendo-as retas",
+    "Abaixe as pernas novamente sem tocar o chão"
+  ],
+  "aliases": [
+    "deitado perna elevações"
+  ],
+  "sourceHash": {
+    "name": "72522dfe1f2e0ba9f757d4f4ab78902c760e7c21998c717ce18666be42196622",
+    "instructions": "532e6aba14f0f60de54ad7ecbedc4877142b72110f64601951ab28ec49a0a6ee"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Abduzione dell'anca laterale",
+  "instructions": [
+    "In piedi con i piedi larghezza spalle e le mani sulle anche.",
+    "Sposta il peso su una gamba e solleva la gamba opposta lateralmente, mantenendola dritta.",
+    "Fai una pausa e contrai nel punto più ampio, poi controlla il ritorno mentre abbassi lentamente la gamba alla posizione di partenza.",
+    "Ripeti sull'altro lato, alternando i lati."
+  ],
+  "aliases": [
+    "laterale anca abduzione"
+  ],
+  "sourceHash": {
+    "name": "60710f0034d204f4f86ade15c8c371c6e719de5a6834136db3f94b82f5555e38",
+    "instructions": "42c94c7f5a1c44267da666bb240cd33b1efad6d029fedfb9e295a252fe00e00c"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "哈克深蹲",
+  "instructions": [
+    "将肩部置于哈克深蹲机的垫子下方，背部平贴垫子。",
+    "双脚放在平台上，与肩同宽。",
+    "弯曲膝盖和髋部降低身体，将膝盖向外推过脚趾。",
+    "脚跟发力回到起始位置。"
+  ],
+  "aliases": [
+    "hack 深蹲"
+  ],
+  "sourceHash": {
+    "name": "390440166430f19f26b8e8ea0f52b08fc3ca28daf2f09ba19e712235628dcd18",
+    "instructions": "426aa6407a6cb925f93f0702a2adb5f1be93fa8d462d0c2f85747d3a8c9cfeae"
+  }
+}

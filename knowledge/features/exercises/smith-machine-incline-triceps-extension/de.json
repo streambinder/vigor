@@ -1,0 +1,18 @@
+{
+  "name": "Trizepsstrecken schräg an der Smith-Maschine",
+  "instructions": [
+    "Stelle den Sitz der Smith-Maschine so ein, dass die Stange auf Schulterhöhe ist.",
+    "Setze dich auf die Bank, mit deinem Rücken gegen das Polster und deinen Füßen flach auf dem Boden.",
+    "Greife die Stange im Obergriff, etwas weiter als schulterbreit auseinander.",
+    "Strecke deine Arme vollständig, hebe die Stange aus der Ablage und halte sie direkt über deiner Brust.",
+    "Senke die Stange langsam zu deiner Stirn ab und halte deine Ellenbogen eng an deinem Kopf.",
+    "Mache unten eine Pause, drücke dann die Stange zurück in die Startposition und spanne deinen Trizeps bei vollständiger Streckung an."
+  ],
+  "aliases": [
+    "smith Maschine schräg Trizeps Streckung"
+  ],
+  "sourceHash": {
+    "name": "cde4a56a236e1c223d8635a44bf83f57d91283020f06b4c21ac17c2c13698e75",
+    "instructions": "f83f6366ee3889c5d2089e1f5e60c5a053b8ede3f20ce43352f1be2a30f1935c"
+  }
+}

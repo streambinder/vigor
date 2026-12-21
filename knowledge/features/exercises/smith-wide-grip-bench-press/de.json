@@ -1,0 +1,18 @@
+{
+  "name": "Bankdrücken mit weitem Griff an der Smith-Maschine",
+  "instructions": [
+    "Stelle die Bank in eine bequeme Position an der Smith-Maschine ein.",
+    "Lege dich auf die Bank mit deinen Füßen flach auf dem Boden und ziehe deine Schulterblätter zurück.",
+    "Greife die Langhantel mit weitem Griff, etwas weiter als schulterbreit auseinander.",
+    "Hebe die Langhantel aus der Ablage und senke sie langsam zu deiner Brust ab, wobei deine Ellenbogen zu den Seiten zeigen.",
+    "Halte einen Moment inne, wenn die Langhantel deine Brust berührt.",
+    "Drücke über deine Brust, um die Langhantel zurück in die Startposition zu drücken, und strecke deine Arme vollständig."
+  ],
+  "aliases": [
+    "smith breit Griff Bank Drücken"
+  ],
+  "sourceHash": {
+    "name": "7c0ad99c1076c83e171d7f5bff9df1fb03a8b9382c93839c446b05bcb6f27c08",
+    "instructions": "8f967395ffc17b4967db8f3fd66e1475569eeac3910fb99ae2824b60ccc0e6f7"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Remo a un brazo de pie con peso corporal",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, las rodillas ligeramente flexionadas, y sostén una mancuerna en una mano.",
+    "Inclínate hacia adelante desde las caderas, manteniendo el pecho erguido, la espalda recta y el core activado.",
+    "Deja que la mancuerna cuelgue recta hacia abajo al frente, con el brazo totalmente extendido.",
+    "Tira de la mancuerna hacia el pecho, manteniendo el codo cerca del cuerpo.",
+    "Aprieta los omóplatos en la posición superior del movimiento.",
+    "Baja la mancuerna de nuevo a la posición inicial con control y luego cambia de lado."
+  ],
+  "aliases": [
+    "peso corporal de pie un brazo remo"
+  ],
+  "sourceHash": {
+    "name": "477b15ced3704f095964f8d7245130bb295010a4435f226000be7266fb024fdd",
+    "instructions": "b876b9e838ff8d47ddbc5498bf2ac6bbc2c5129225ac75648dce0e125a7cc266"
+  }
+}

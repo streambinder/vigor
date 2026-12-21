@@ -1,0 +1,16 @@
+{
+  "name": "Ponte de Glúteos com Uma Perna",
+  "instructions": [
+    "Deite-se de costas com um pé apoiado e a outra perna estendida.",
+    "Empurre pelo calcanhar apoiado para levantar os quadris e contraia os glúteos no topo.",
+    "Mantenha os quadris nivelados durante todo o movimento.",
+    "Abaixe os quadris de volta e repita."
+  ],
+  "aliases": [
+    "unilateral perna glúteo ponte"
+  ],
+  "sourceHash": {
+    "name": "801f84f50021cb8d277aabda98651111186b820453b7c7f9d5540d5e872007ff",
+    "instructions": "4fcedb5207f86060377350a450643b683426321b62e2c702769e7a5de3119b14"
+  }
+}

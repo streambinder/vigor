@@ -1,0 +1,16 @@
+{
+  "name": "Anti-Rotations-Hold mit Widerstandsband",
+  "instructions": [
+    "Verankere das Widerstandsband auf Brusthöhe",
+    "Halte das Widerstandsband mit ausgestreckten Armen senkrecht zum Ankerpunkt",
+    "Widerstehe der Rotation und halte die Position",
+    "Wechsle nach der Dauer die Seite"
+  ],
+  "aliases": [
+    "Band Anti Rotation Halten"
+  ],
+  "sourceHash": {
+    "name": "1e853a600df2a98e6348d57e1de8f7902d512a58ceace66f25adcee33eb77126",
+    "instructions": "36fe54d1fce34d6c293c80bad5663f6f189fcb3fb48c871d4190d4d84f34edad"
+  }
+}

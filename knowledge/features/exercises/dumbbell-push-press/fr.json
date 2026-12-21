@@ -1,0 +1,16 @@
+{
+  "name": "Push Press Haltères",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules, tenant un haltère dans chaque main à hauteur des épaules",
+    "Fléchir légèrement les genoux et descendre le corps, puis tendre les jambes de façon explosive et pousser les haltères au-dessus de la tête",
+    "Verrouiller les bras en haut du mouvement, puis redescendre les haltères à hauteur des épaules",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère poussée développé"
+  ],
+  "sourceHash": {
+    "name": "d333e3bddac7bd43a41441566e8e67a7a54abaed95ad178993c73c138f02725d",
+    "instructions": "52ed5bb6c845d947699cb4c5c3a5b42a5f0968582a22fe30e0a378216f3f6605"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Sit-up su panca declinata",
+  "instructions": [
+    "Sdraiati su una panca declinata con i piedi fissati e le ginocchia flesse",
+    "Metti le mani dietro la testa o incrociate sul petto",
+    "Attiva gli addominali e solleva la parte superiore del corpo dalla panca, sollevandoti in avanti verso le ginocchia",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente la parte superiore del corpo tornando alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "declinato seduta su"
+  ],
+  "sourceHash": {
+    "name": "3e3b8d1110186773ef240ff1474862bf9b5afa9dd08db2344b7f42403bbbdb91",
+    "instructions": "23caf4b962c00af08c4984929ef2e0dad794fd054f6dbeedd4ae50a43b098483"
+  }
+}

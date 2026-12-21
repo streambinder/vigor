@@ -1,0 +1,32 @@
+{
+  "id": "medicine-ball-plank",
+  "name": "Medicine Ball Plank",
+  "equipment": [
+    "medicine ball"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "isometric"
+  ],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Place your hands on the medicine ball and get into a plank position.",
+    "Squeeze your glutes and brace your core to keep your body straight.",
+    "Do not let your hips sag as you control the instability of the ball.",
+    "Hold for the desired duration."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "duration"
+}

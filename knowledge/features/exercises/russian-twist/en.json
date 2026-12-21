@@ -1,0 +1,33 @@
+{
+  "id": "russian-twist",
+  "name": "Russian Twist",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Sit on the ground with your knees bent and feet flat on the floor.",
+    "Lean back slightly, keeping your back straight, chest up, and core engaged.",
+    "Hold your hands together in front of your chest, or hold a weight if desired.",
+    "Lift your feet off the ground and keep them off the floor, balancing on your sit bones.",
+    "Twist your torso to the right, rotating from the torso rather than just your arms, bringing your hands or weight toward the right side.",
+    "Pause, then twist your torso to the left, bringing your hands or weight toward the left side, and continue alternating sides."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

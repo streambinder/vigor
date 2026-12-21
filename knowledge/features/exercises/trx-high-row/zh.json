@@ -1,0 +1,16 @@
+{
+  "name": "TRX 高位划船",
+  "instructions": [
+    "面向固定点，握住把手向后倾斜，保持胸部挺起。",
+    "以手臂呈一定角度过头伸直开始。",
+    "以肘部高位领先将身体拉起，将肩胛骨收紧在一起。",
+    "受控地下降。"
+  ],
+  "aliases": [
+    "trx 高 划船"
+  ],
+  "sourceHash": {
+    "name": "e981d786224ae90bdb11fd6ccee4c409dd21990579a0486c3ca9bb6b6007212c",
+    "instructions": "96f89ffe78de77bde5abbb7650f72dbd6bf2dc71ac6e0c989706408abdc235f0"
+  }
+}

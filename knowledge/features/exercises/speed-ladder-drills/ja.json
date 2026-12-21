@@ -1,0 +1,13 @@
+{
+  "name": "スピードラダードリル",
+  "instructions": [
+    "アジリティラダーを床に置く",
+    "素早い足さばきでラダーを走り抜ける",
+    "さまざまなパターン：各ボックスに両足、横移動、イッキーシャッフル",
+    "足の速さと協調性に集中する"
+  ],
+  "sourceHash": {
+    "name": "9cc5ee0064bb6bc7e98aeff031f072e39b435e0ce6617bbbcb212549bdcc2a46",
+    "instructions": "cb4dfae0c9f9f15a8dcfce9f04f7a194c50599b9b2bdc826d9ac9176c796fc5a"
+  }
+}

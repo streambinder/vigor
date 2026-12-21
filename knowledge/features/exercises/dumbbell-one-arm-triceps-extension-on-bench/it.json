@@ -1,0 +1,17 @@
+{
+  "name": "Estensione per tricipiti con manubrio a un braccio (su panca)",
+  "instructions": [
+    "Siediti su una panca con la schiena dritta e i piedi piatti sul pavimento.",
+    "Tieni un manubrio in una mano e appoggia l'altra mano sulla panca per supporto.",
+    "Solleva il manubrio sopra la testa, mantenendo la parte superiore del braccio vicino alla testa e il gomito rivolto in avanti.",
+    "Abbassa il manubrio dietro la testa flettendo il gomito, controllando il ritorno e mantenendo ferma la parte superiore del braccio.",
+    "Distendi di nuovo il braccio verso l'alto, raddrizzando completamente il gomito e contraendo i tricipiti a completa estensione, poi cambia braccio."
+  ],
+  "aliases": [
+    "manubrio un braccio tricipiti estensione panca"
+  ],
+  "sourceHash": {
+    "name": "c002634cff1ccc03f541d60e847288c8d85a6b53c87b0055bdc1a772f48938ac",
+    "instructions": "85658e272d860bec8499c070a46f3424304531364f669bede3ef3f28b5c12f24"
+  }
+}

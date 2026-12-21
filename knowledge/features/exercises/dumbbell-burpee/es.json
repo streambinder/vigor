@@ -1,0 +1,20 @@
+{
+  "name": "Burpee con mancuernas",
+  "instructions": [
+    "Empieza de pie con los pies a la anchura de los hombros y una mancuerna en cada mano",
+    "Baja el cuerpo a una posición de sentadilla, colocando las mancuernas en el suelo frente a ti",
+    "Lleva los pies hacia atrás de una patada a una posición de flexión, manteniendo el cuerpo en línea recta",
+    "Haz una flexión, flexionando los codos y bajando el pecho hacia el suelo",
+    "Salta llevando los pies de nuevo hacia las manos, aterrizando en una posición de sentadilla",
+    "Ponte de pie explosivamente, levantando las mancuernas del suelo y llevándolas a los hombros",
+    "Empuja las mancuernas por encima de la cabeza, extendiendo totalmente los brazos",
+    "Baja las mancuernas de nuevo a los hombros y repite toda la secuencia durante el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna burpee"
+  ],
+  "sourceHash": {
+    "name": "31b0f58b3b4ff0ce3fa9be768dfb494398b5ad7881450adba9b400799490f986",
+    "instructions": "6f19c1d148a249109ba14a93d9a4d6f7ff7cce3242567e8d57453041291ba267"
+  }
+}

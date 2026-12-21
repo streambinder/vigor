@@ -1,0 +1,16 @@
+{
+  "name": "首回し",
+  "instructions": [
+    "良い姿勢で立つか座る",
+    "ゆっくり頭を一方向に回す",
+    "コントロールして、意図的に動かす",
+    "方向を逆にする"
+  ],
+  "aliases": [
+    "ネック サークル"
+  ],
+  "sourceHash": {
+    "name": "eae68040102dfbb6a9b9e36f67abdf47067529bac614d0fae7520f696c676e33",
+    "instructions": "2ac0e4c912e12c50beb30cfe1d52f83728584e14b8d4e8e341acc6a220546d92"
+  }
+}

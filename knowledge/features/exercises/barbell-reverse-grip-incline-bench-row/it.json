@@ -1,0 +1,18 @@
+{
+  "name": "Rematore su panca inclinata con presa inversa con bilanciere",
+  "instructions": [
+    "Imposta una panca inclinata a 45 gradi e siediti rivolto verso lo schienale con il petto contro di esso.",
+    "Afferra il bilanciere con presa inversa, palmi rivolti in basso, con le mani leggermente più larghe della larghezza spalle.",
+    "Mantieni la schiena dritta e il core contratto.",
+    "Tira il bilanciere verso la parte superiore dell'addome, contraendo le scapole insieme.",
+    "Fai una pausa per un momento nella posizione alta del movimento.",
+    "Abbassa lentamente il bilanciere con controllo fino alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere inverso presa inclinato panca rematore"
+  ],
+  "sourceHash": {
+    "name": "1e9fbb4d4f69914397222661702bcff1074e3f42de4849d2489758aa8dd389cf",
+    "instructions": "95bc9bdb886199d6fef87e2600c94afb7b58800ab0c05ab8a1684594784dd699"
+  }
+}

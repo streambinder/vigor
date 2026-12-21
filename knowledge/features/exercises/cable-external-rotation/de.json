@@ -1,0 +1,16 @@
+{
+  "name": "Kabelzug Außenrotation",
+  "instructions": [
+    "Stelle das Kabel auf Ellenbogenhöhe ein",
+    "Stehe seitlich und halte es mit der äußeren Hand",
+    "Halte den Ellenbogen am Körper und rotiere den Unterarm nach außen",
+    "Kontrolliere die Rückkehr und wechsle die Seiten"
+  ],
+  "aliases": [
+    "Kabelzug außen Rotation"
+  ],
+  "sourceHash": {
+    "name": "fa051e91c0c2a428a5a62dfb4717e7cd54cf29b00b62c55c1f0fadd5658498ef",
+    "instructions": "922b707341b6a982d54e190cacb03e8d8de7e4f15b950eeea468cdc2b5e34021"
+  }
+}

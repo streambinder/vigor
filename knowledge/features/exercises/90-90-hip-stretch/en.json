@@ -1,0 +1,31 @@
+{
+  "id": "90-90-hip-stretch",
+  "name": "90/90 Hip Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Sit with one leg in front at 90 degrees, other at side at 90 degrees",
+    "Keep both knees at 90 degree angles",
+    "Lean forward over front shin",
+    "Hold and switch sides"
+  ],
+  "difficulty": 35,
+  "is_mobility": true,
+  "mode": "duration"
+}

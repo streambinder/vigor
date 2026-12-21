@@ -1,0 +1,37 @@
+{
+  "id": "medicine-ball-supine-chest-throw",
+  "name": "Medicine Ball Supine Chest Throw",
+  "equipment": [
+    "medicine ball"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "ballistic"
+  ],
+  "muscles": [
+    "chest",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Lie flat on your back on a bench with your knees bent and feet flat on the ground, squeezing your shoulder blades together.",
+    "Hold the medicine ball with both hands, extending your arms straight up above your chest.",
+    "Lower the medicine ball toward your chest, keeping your elbows close to your body and controlling the return.",
+    "Explosively push the medicine ball upward, extending your arms fully and throwing the ball as high as possible.",
+    "Catch the medicine ball and repeat."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

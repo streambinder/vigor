@@ -1,0 +1,16 @@
+{
+  "name": "杠铃Spoto卧推",
+  "instructions": [
+    "将杠铃下放至胸部上方1-2英寸处",
+    "暂停，不触碰胸部",
+    "推回锁定位置",
+    "增加张力下时间"
+  ],
+  "aliases": [
+    "杠铃 spoto 推举"
+  ],
+  "sourceHash": {
+    "name": "0cf28641c2ffa8e801c9d06bac7a0432669aa7a621f36cf764a8bad43eab5fae",
+    "instructions": "1d4a49b83131a54b7f73e7c4c5288915394da16a195fc8994e03c590adf58168"
+  }
+}

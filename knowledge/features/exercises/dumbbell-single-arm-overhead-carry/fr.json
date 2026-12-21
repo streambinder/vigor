@@ -1,0 +1,17 @@
+{
+  "name": "Marche overhead à un bras haltère",
+  "instructions": [
+    "Tenez-vous bien droit avec les pieds écartés à largeur d'épaules, en tenant un haltère dans une main",
+    "Levez l'haltère au-dessus de la tête, en tendant complètement votre bras",
+    "Engagez votre sangle abdominale et gardez le dos droit pendant que vous marchez vers l'avant, en maintenant l'haltère au-dessus de la tête",
+    "Continuez à marcher pour la distance ou le temps souhaité",
+    "Changez de main et répétez l'exercice"
+  ],
+  "aliases": [
+    "haltère unilatéral bras au-dessus de la tête porté"
+  ],
+  "sourceHash": {
+    "name": "ca33bed054655b5a401afaeaef1f2344b38030ada5620fdeed4f1c61cbeef33c",
+    "instructions": "0a9953e66e0e608e1e9a10af4c1783aa2f236d8ed61186c348010fc9de7332d7"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "prone-press-up",
+  "name": "Prone Press Up",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "core"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Lie face down with hands by shoulders",
+    "Press upper body up keeping hips down",
+    "Extend spine into extension",
+    "Hold briefly and lower"
+  ],
+  "difficulty": 25,
+  "is_mobility": true,
+  "mode": "reps"
+}

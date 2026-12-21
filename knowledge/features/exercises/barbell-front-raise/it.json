@@ -1,0 +1,16 @@
+{
+  "name": "Alzate frontali con bilanciere",
+  "instructions": [
+    "Stai in piedi con i piedi alla larghezza spalle.",
+    "Tieni un bilanciere davanti alle cosce con una presa prona.",
+    "Mantieni le braccia dritte e solleva il bilanciere in avanti e verso l'alto senza farlo oscillare finché raggiunge l'altezza delle spalle.",
+    "Pausa per un momento in alto, poi abbassa lentamente il bilanciere di nuovo fino alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere frontale alzata"
+  ],
+  "sourceHash": {
+    "name": "dc39b5bf19b221b2cd6551769da7651e17a3af9037aa29cd8736bedcb1a85e85",
+    "instructions": "de583a1a78ea29c04fdd974e58ffa6ae02c92e5636910aea51d51d2d20f2bf76"
+  }
+}

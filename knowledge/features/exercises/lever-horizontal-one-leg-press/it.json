@@ -1,0 +1,17 @@
+{
+  "name": "Leg press orizzontale a una gamba a leva",
+  "instructions": [
+    "Regola il sedile in modo che le ginocchia siano a un angolo di 90 gradi quando i piedi sono sulla pedana poggiapiedi.",
+    "Siediti con la zona lombare contro il cuscinetto e i piedi a larghezza spalle sulla pedana poggiapiedi, tenendo le maniglie o i lati per la stabilità.",
+    "Spingi via la pedana poggiapiedi estendendo la gamba, mantenendo la zona lombare contro il cuscinetto e spingendo le ginocchia in fuori.",
+    "Pausa nella posizione distesa senza bloccare completamente le ginocchia, poi piega lentamente la gamba per tornare alla posizione di partenza.",
+    "Cambia gamba e ripeti."
+  ],
+  "aliases": [
+    "macchina orizzontale un gamba spinta"
+  ],
+  "sourceHash": {
+    "name": "4f08ef2ab698c8a626bd529c28c30bd549d6003ce15bce41e589e1de3a373479",
+    "instructions": "3d733a4bf4ca836915d9b56e2d6724b84472684bf808a4700d1d14a1e0176f31"
+  }
+}

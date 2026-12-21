@@ -1,0 +1,17 @@
+{
+  "name": "Zancada con salto",
+  "instructions": [
+    "Empieza de pie con los pies a la anchura de los hombros y el torso erguido.",
+    "Da un paso adelante con el pie derecho y baja a una zancada, manteniendo la rodilla delantera sobre el tobillo, bajando la rodilla trasera recta hacia abajo y manteniendo el torso erguido.",
+    "Empújate con el pie derecho y salta al aire, cambiando la posición de los pies en el aire.",
+    "Aterriza suavemente con el pie izquierdo adelante e inmediatamente baja a una zancada, manteniendo la rodilla delantera sobre el tobillo y la rodilla trasera bajando recta hacia abajo.",
+    "Continúa alternando entre zancadas y saltos."
+  ],
+  "aliases": [
+    "zancada salto"
+  ],
+  "sourceHash": {
+    "name": "53b6e5249ef59533fcd4a4e4181fd17f5ab41fd197de6211255fbc2300c67cd8",
+    "instructions": "7aa3796adc5b18b96d04bf715f88b8e92862db587d34416f2055d701c5c9797d"
+  }
+}

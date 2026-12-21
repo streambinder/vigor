@@ -1,0 +1,31 @@
+{
+  "id": "kettlebell-slingshot",
+  "name": "Kettlebell Slingshot",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand holding kettlebell in front",
+    "Pass bell behind back hand to hand",
+    "Circle back to front completing revolution",
+    "Alternate directions"
+  ],
+  "difficulty": 25,
+  "is_mobility": false,
+  "mode": "either"
+}

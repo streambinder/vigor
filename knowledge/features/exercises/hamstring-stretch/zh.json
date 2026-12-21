@@ -1,0 +1,17 @@
+{
+  "name": "腘绳肌拉伸",
+  "instructions": [
+    "站立，双脚与肩同宽",
+    "右脚向前迈步，将重心转移到右腿上",
+    "保持背部挺直，缓慢地屈髋向前弯曲，双手向右脚伸展",
+    "保持拉伸20-30秒，然后回到起始位置",
+    "在另一侧重复"
+  ],
+  "aliases": [
+    "腘绳肌 拉伸"
+  ],
+  "sourceHash": {
+    "name": "94e0219f9c10e9dae334bf37ad79fef73ef60da07cd9bf9570aa96bc0eedb448",
+    "instructions": "fb246ae17cacb0e5eb16fdd987283b1b7024d2f6cad02a8edd5c1ab190c25873"
+  }
+}

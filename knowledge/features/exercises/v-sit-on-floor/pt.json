@@ -1,0 +1,17 @@
+{
+  "name": "V-Sit no Chão",
+  "instructions": [
+    "Sente-se no chão com as pernas estendidas na frente",
+    "Incline-se levemente para trás e eleve as pernas do chão, mantendo-as retas",
+    "Simultaneamente, eleve a parte superior do corpo do chão e estenda os braços em direção às pernas",
+    "Segure esta posição por alguns segundos, depois abaixe lentamente a parte superior do corpo e as pernas de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "v sentado chão"
+  ],
+  "sourceHash": {
+    "name": "18c786567e3fabcac8da0b12652925ad9dad156a3b5b759a978eb6f2027af4a0",
+    "instructions": "db8f22acec059459c90552ac991a2f5aca49b54ad8c56ad2361dc88152ee8ea6"
+  }
+}

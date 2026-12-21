@@ -1,0 +1,18 @@
+{
+  "name": "Quadríceps",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros",
+    "Abaixe o corpo flexionando os joelhos e empurrando os quadris para trás como se fosse sentar em uma cadeira",
+    "Mantenha o peito alto e as costas retas",
+    "Abaixe-se até as coxas ficarem paralelo ao chão",
+    "Empurre pelos calcanhares para voltar à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "quadríceps"
+  ],
+  "sourceHash": {
+    "name": "444ef7eaa4a14bd503241e54e36da16cfcddea9175c02ffd77ad108afd6007bd",
+    "instructions": "a8328bd6fb7f84aa8da67bc636067e7b89ac132931a56f786c1b825f05e29feb"
+  }
+}

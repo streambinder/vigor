@@ -1,0 +1,33 @@
+{
+  "id": "barbell-standing-close-grip-military-press",
+  "name": "Barbell Standing Close Grip Military Press",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, brace your core and squeeze your glutes, and hold the barbell with an overhand grip, hands slightly closer than shoulder-width apart.",
+    "Lift the barbell to shoulder height, keeping your elbows close to your body.",
+    "Press the barbell straight up overhead, extending your arms fully.",
+    "Lower the barbell back to shoulder height with control."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

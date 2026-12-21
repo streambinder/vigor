@@ -1,0 +1,33 @@
+{
+  "id": "landmine-half-kneeling-press",
+  "name": "Landmine Half Kneeling Press",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Kneel with one knee down holding barbell",
+    "Press bar up and forward from shoulder",
+    "Maintain tall torso throughout",
+    "Switch sides after completing reps"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

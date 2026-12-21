@@ -1,0 +1,17 @@
+{
+  "name": "Affondo in avanti",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza anche, mani sulle anche e busto eretto.",
+    "Fai un grande passo in avanti con il piede destro, abbassando il corpo in posizione di affondo e lasciando scendere il ginocchio posteriore dritto verso il basso.",
+    "Fletti il ginocchio destro a circa 90 gradi, mantenendo il ginocchio allineato con la caviglia.",
+    "Spingi con il piede destro e torna alla posizione di partenza.",
+    "Ripeti con la gamba sinistra, alternando i lati."
+  ],
+  "aliases": [
+    "avanti affondo"
+  ],
+  "sourceHash": {
+    "name": "57ae836a8e242b7ad3f0b7b716c1182ca9f57141e29b41a92960381ae179a06a",
+    "instructions": "669415ddeefbd8d70cf61106ccb0c464ea05c423f89c73403b290a1d7fa2e37c"
+  }
+}

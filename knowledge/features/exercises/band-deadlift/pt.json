@@ -1,0 +1,16 @@
+{
+  "name": "Levantamento terra com faixa elástica",
+  "instructions": [
+    "Fique em pé sobre a faixa elástica com os pés na largura do quadril.",
+    "Segure a faixa elástica com as duas mãos nas coxas, mantendo-a junto ao corpo.",
+    "Empurre os quadris para trás com as costas retas, dobrando pelo quadril e descendo as mãos em direção ao chão.",
+    "empurre pelos calcanhares para ficar em pé e contraia os glúteos no lockout."
+  ],
+  "aliases": [
+    "elástico levantamento terra"
+  ],
+  "sourceHash": {
+    "name": "b1b8edc456374a78144ef650a40760cacd83233c292773e2d8830c3785d49e8a",
+    "instructions": "e5e266299fdad0dd76bafd45ec8bdd11cafb2ebddc10e55768cc6ee9611cc4ab"
+  }
+}

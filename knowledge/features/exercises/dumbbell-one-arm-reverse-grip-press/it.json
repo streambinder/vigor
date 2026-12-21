@@ -1,0 +1,18 @@
+{
+  "name": "Spinta a presa inversa a un braccio con manubrio",
+  "instructions": [
+    "Siediti su una panca piana con un manubrio in una mano, palmo rivolto verso il corpo",
+    "Posiziona i piedi piatti sul pavimento e mantieni la schiena dritta",
+    "Solleva il manubrio all'altezza della spalla, mantenendo il gomito vicino al corpo",
+    "Spingi il manubrio verso l'alto finché il braccio è completamente disteso",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente il manubrio tornando alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato, poi passa all'altro braccio"
+  ],
+  "aliases": [
+    "manubrio un braccio inverso presa spinta"
+  ],
+  "sourceHash": {
+    "name": "d5f53bc5b242cadccc0e0c0051ccc123abc58889cfe91e091188ff8a5cebd2c0",
+    "instructions": "dfbae95635c5eec2dfd6efcc5a257e13505d86fff400a9e1cbc8952c3d704b45"
+  }
+}

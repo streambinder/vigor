@@ -1,0 +1,16 @@
+{
+  "name": "Prancha com bola medicinal",
+  "instructions": [
+    "Coloque as mãos na bola medicinal e entre na posição de prancha.",
+    "Contraia os glúteos e trave o abdômen para manter o corpo reto.",
+    "Não deixe os quadris caírem enquanto controla a instabilidade da bola.",
+    "Segure pela duração desejada."
+  ],
+  "aliases": [
+    "bola medicinal bola prancha"
+  ],
+  "sourceHash": {
+    "name": "71b2cd52f348e6e4047ecd46758ac18ef999771413a825fe351045395210fb14",
+    "instructions": "aefe76d71a4a9e18dfd45300961914f9426a046e478a6b8ebe5beda068d78314"
+  }
+}

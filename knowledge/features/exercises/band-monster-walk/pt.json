@@ -1,0 +1,16 @@
+{
+  "name": "Monster walk com faixa elástica",
+  "instructions": [
+    "Coloque a faixa elástica ao redor dos tornozelos",
+    "Flexione os joelhos em posição de quarto de agachamento",
+    "Caminhe para a frente dando passos diagonais",
+    "Mantenha tensão constante na faixa elástica"
+  ],
+  "aliases": [
+    "elástico monster caminhada"
+  ],
+  "sourceHash": {
+    "name": "d0c3c527594f4b1e91810d978a18bc26ce73290cac26a7375a3711852b0b34cf",
+    "instructions": "451d3a9d577a84e1f98f7dbb66e92fb5145e298c102fbf036e3415a374240c2e"
+  }
+}

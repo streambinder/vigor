@@ -1,0 +1,16 @@
+{
+  "name": "Rowing renegade kettlebell",
+  "instructions": [
+    "Mettez-vous en position de pompe, mains sur les kettlebells.",
+    "Tirez un kettlebell vers la hanche tout en vous stabilisant, en serrant les omoplates l'une contre l'autre.",
+    "Descendez-le de façon contrôlée, puis tirez l'autre kettlebell vers la hanche, en serrant les omoplates l'une contre l'autre.",
+    "Descendez-le de façon contrôlée, en gardant les hanches à niveau tout au long du mouvement."
+  ],
+  "aliases": [
+    "kettlebell renegade tirage"
+  ],
+  "sourceHash": {
+    "name": "e08d703b770aa224da66e29b575813e4de9ca74f375f6e7c861603ca20bda143",
+    "instructions": "a81d634a799fa67de343a6abe91416e5c418a4e12898b9e0774c027e2d3bf6ac"
+  }
+}

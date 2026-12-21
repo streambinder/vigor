@@ -1,0 +1,19 @@
+{
+  "name": "Sitzendes Rudern mit engem Griff an der Hebelmaschine",
+  "instructions": [
+    "Stelle Sitzhöhe und Fußstützen ein, um eine korrekte Ausführung sicherzustellen.",
+    "Sitze an der Maschine mit deinen Füßen flach auf den Fußstützen und deinen Knien leicht gebeugt.",
+    "Greife die Griffe mit engem Griff, Handflächen zueinander.",
+    "Halte deinen Rücken gerade und deine Brust aufrecht und neige dich leicht nach vorne.",
+    "Ziehe die Griffe zu deinem Oberkörper und ziehe deine Schulterblätter zusammen.",
+    "Halte einen Moment am Höhepunkt der Bewegung inne.",
+    "Lasse die Griffe langsam und kontrolliert zurückgleiten und kehre zur Startposition zurück."
+  ],
+  "aliases": [
+    "Maschine eng Griff sitzend Rudern"
+  ],
+  "sourceHash": {
+    "name": "d8cf55696cdcffa09d7aa1158facf6aeee7f995607a89c4d69ef1c4c689dbe12",
+    "instructions": "f6912fedc5ae23092a5b153290e47a6cdb2a220ca3c848e41594f662a436283e"
+  }
+}

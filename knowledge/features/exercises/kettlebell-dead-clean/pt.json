@@ -1,0 +1,16 @@
+{
+  "name": "Kettlebell Dead Clean",
+  "instructions": [
+    "Comece com o kettlebell no chão e prepare uma boa posição de dobra pelo quadril.",
+    "Exploda com os quadris para fazer o clean do kettlebell a partir de uma parada total, mantendo-o próximo ao corpo.",
+    "Pegue-o na posição de rack.",
+    "Volte com ele ao chão a cada repetição, mantendo uma boa mecânica de dobra pelo quadril."
+  ],
+  "aliases": [
+    "kettlebell morto arremesso"
+  ],
+  "sourceHash": {
+    "name": "ebb6aaaee4dcdd050d027a5da5a57b603c496ac8b1b68990c2cf6fb942099f92",
+    "instructions": "db5349fe941fcba74d52d9155138a66ba6f4872353360bb0642042dc28f79261"
+  }
+}

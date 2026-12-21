@@ -1,0 +1,34 @@
+{
+  "id": "dumbbell-rear-fly",
+  "name": "Dumbbell Rear Fly",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and hold a dumbbell in each hand.",
+    "Bend your knees slightly and hinge forward at the hips, keeping your back straight.",
+    "Extend your arms straight down towards the ground, palms facing each other.",
+    "Keeping a slight bend in your elbows, lift your arms out to the sides and squeeze your shoulder blades together.",
+    "Pause for a moment at the top, then slowly lower your arms back down, controlling the stretch on the way down."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

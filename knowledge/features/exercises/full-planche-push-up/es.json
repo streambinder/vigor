@@ -1,0 +1,17 @@
+{
+  "name": "Flexión en planche completa",
+  "instructions": [
+    "Comienza en posición de flexión con las manos ligeramente más separadas que a la anchura de los hombros.",
+    "Activa el core y baja el cuerpo hacia el suelo, manteniendo los codos pegados a los lados del cuerpo.",
+    "Al bajar, inclínate hacia adelante y levanta los pies del suelo, equilibrándote sobre las manos.",
+    "Continúa bajando hasta que el pecho quede justo por encima del suelo, manteniendo una línea recta de la cabeza a los talones.",
+    "Empuja con las manos y extiende los brazos para levantar el cuerpo y volver a la posición inicial."
+  ],
+  "aliases": [
+    "completo plancha empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "818b69e80b24464d83df7b910c312502035063735bf21ed02feaa04baabed6ef",
+    "instructions": "ece10bd6277d3a374c99b2873160bc2aaf54929853e719a45f13271c4ddaadbd"
+  }
+}

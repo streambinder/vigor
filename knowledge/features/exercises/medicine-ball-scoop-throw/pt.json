@@ -1,0 +1,13 @@
+{
+  "name": "Arremesso por baixo com bola medicinal",
+  "instructions": [
+    "Segure a bola entre as pernas na posição de agachamento, mantendo o peito alto.",
+    "Empurre pelos quadris e fique em pé explosivamente, arremessando a bola para cima e para a frente.",
+    "Pegue a bola.",
+    "Controle o retorno à posição de agachamento e repita."
+  ],
+  "sourceHash": {
+    "name": "d2edae33aea3b5df95d00781cbfcc4ade0840bac440a4f3dd0da2e2ad8bccd34",
+    "instructions": "9667effc24f2b3fa07ad6bc76959ae3f945f576007d367c7c16d65336c1f10a2"
+  }
+}

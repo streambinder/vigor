@@ -1,0 +1,17 @@
+{
+  "name": "Langhantel Ausfallschritt",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und einer Langhantel auf deinem oberen Rücken, halte deinen Oberkörper aufrecht und deinen Core angespannt.",
+    "Mache mit deinem rechten Fuß einen Schritt nach vorne und halte deinen Oberkörper aufrecht.",
+    "Senke deinen Körper ab, indem du dein rechtes Knie beugst, bis dein Oberschenkel parallel zum Boden ist, halte dein vorderes Knie über deinem Sprunggelenk und lasse dein hinteres Knie gerade nach unten Richtung Boden sinken.",
+    "Drücke über deine rechte Ferse, um zur Startposition zurückzukehren.",
+    "Wiederhole mit deinem linken Bein, abwechselnd die Beine."
+  ],
+  "aliases": [
+    "Langhantel Ausfallschritt"
+  ],
+  "sourceHash": {
+    "name": "339a2f2c63bb917b2800049011778b9a18ca34cbac085158b4c276b626410bb4",
+    "instructions": "4d052cdfa6c2853a959b2d8c04116af5d5ee29aed70d3f53e572f498633b0b1f"
+  }
+}

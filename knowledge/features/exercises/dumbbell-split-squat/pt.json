@@ -1,0 +1,16 @@
+{
+  "name": "Agachamento split com halteres",
+  "instructions": [
+    "Segure halteres ao lado do corpo em base em passada, mantendo o peito alto e o abdômen travado.",
+    "Abaixe até o joelho de trás quase tocar o chão, empurrando os joelhos para fora sobre os dedos dos pés.",
+    "Empurre pelo calcanhar da frente para voltar ao início.",
+    "Complete suas repetições, depois troque de perna."
+  ],
+  "aliases": [
+    "halter dividido agachamento"
+  ],
+  "sourceHash": {
+    "name": "116a8f48651739b7995339c6adb3a54e4f046ce53e0f6dc6e915afe11728b66f",
+    "instructions": "b4dabdbe11702f8408697699cd53ca5e3878bbe9add376f65578dd409f59423b"
+  }
+}

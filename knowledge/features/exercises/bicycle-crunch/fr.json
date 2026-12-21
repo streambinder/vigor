@@ -1,0 +1,16 @@
+{
+  "name": "Crunch bicyclette",
+  "instructions": [
+    "Allonge-toi sur le dos avec les mains derrière la tête",
+    "Soulève les épaules du sol",
+    "Amène un genou vers la poitrine en tournant le coude opposé vers lui",
+    "Alterne les côtés dans un mouvement de pédalage"
+  ],
+  "aliases": [
+    "vélo crunch"
+  ],
+  "sourceHash": {
+    "name": "611b1b4d4875e6f0332e60b3555b13d59517f4b6024488c7f4693d6feb89c00f",
+    "instructions": "2bb9f0c806593f47102be18bca051aeb5db9e9ac2649e8e677f0467e4d45c956"
+  }
+}

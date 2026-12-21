@@ -1,0 +1,16 @@
+{
+  "name": "Rowing debout au poids du corps (avec serviette)",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, et tenez une serviette devant vous à deux mains.",
+    "Fléchissez légèrement les genoux et faites une charnière aux hanches vers l'avant, en gardant le dos droit et la poitrine haute.",
+    "Tirez la serviette vers vos pectoraux, en contractant fort les omoplates l'une vers l'autre.",
+    "Faites une pause un instant en haut, puis contrôlez le retour en relâchant lentement la tension et en revenant à la position de départ."
+  ],
+  "aliases": [
+    "poids du corps debout tirage serviette"
+  ],
+  "sourceHash": {
+    "name": "756405d047c7145859511cd989dcb1d9ecf0256268a11f0c2320431d6536f8af",
+    "instructions": "b9e2bb111fdf309edb92bb05307674654f55a13b35b9f645450cb811bdb458be"
+  }
+}

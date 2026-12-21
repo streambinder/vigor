@@ -1,0 +1,36 @@
+{
+  "id": "farmers-walk",
+  "name": "Farmers Walk",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "core"
+  ],
+  "movementPattern": [
+    "Carry"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [
+    "core",
+    "glutes",
+    "legs",
+    "back"
+  ],
+  "instructions": [
+    "Stand up straight with a dumbbell in each hand, palms facing your sides, gripping hard.",
+    "Keep your back straight, shoulders back, and core braced.",
+    "Take small, short, quick, controlled steps forward, maintaining an upright posture.",
+    "Continue walking for the desired distance or time, then stop and carefully lower the dumbbells to your sides."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "duration"
+}

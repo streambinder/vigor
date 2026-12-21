@@ -1,0 +1,31 @@
+{
+  "id": "thoracic-extension-over-roller",
+  "name": "Thoracic Extension Over Roller",
+  "equipment": [
+    "roller"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back"
+  ],
+  "movementPattern": [
+    "Stretch",
+    "Mobility"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie on foam roller placed across upper back",
+    "Support head with hands",
+    "Extend backward over roller",
+    "Move roller to different vertebrae and repeat"
+  ],
+  "difficulty": 30,
+  "is_mobility": true,
+  "mode": "reps"
+}

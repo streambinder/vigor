@@ -1,0 +1,31 @@
+{
+  "id": "outside-leg-kick-push-up",
+  "name": "Outside Leg Kick Push-Up",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "chest",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Start in a push-up position with your hands slightly wider than shoulder-width apart, your feet together, and your body in a straight line.",
+    "Lower your body towards the ground by bending your elbows at 45 degrees, keeping your back straight and core engaged, until your chest touches the floor.",
+    "As you push back up, kick one leg out to the side, extending it fully and engaging your glutes.",
+    "Return your leg to the starting position and repeat the push-up, alternating legs with each repetition."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

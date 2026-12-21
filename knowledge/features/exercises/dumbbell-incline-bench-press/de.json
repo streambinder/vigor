@@ -1,0 +1,17 @@
+{
+  "name": "Schrägbankdrücken mit Kurzhanteln",
+  "instructions": [
+    "Stelle eine Schrägbank in einem 45-Grad-Winkel ein.",
+    "Setze dich auf die Bank, mit den Füßen flach auf dem Boden, dem Rücken fest gegen die Bank gedrückt und den Schulterblättern in die Bank zurückgezogen.",
+    "Halte eine Kurzhantel in jeder Hand, die Handflächen nach vorne gerichtet, und hebe sie auf Schulterhöhe.",
+    "Senke die Kurzhanteln langsam auf Höhe der oberen Brust an den Seiten deiner Brust ab und halte deine Ellenbogen in einem 90-Grad-Winkel.",
+    "Drücke die Kurzhanteln zur Startposition zurück nach oben und leicht nach innen und strecke deine Arme vollständig aus."
+  ],
+  "aliases": [
+    "Kurzhantel schräg Bank Drücken"
+  ],
+  "sourceHash": {
+    "name": "776e7aa4db45ada36822976e2dc89ace838f98d62d6531c06e24418c3b10716c",
+    "instructions": "c5d39508d89102e154157cc78cb14eceb75cc577617fa5d2780f5c860149e0a1"
+  }
+}

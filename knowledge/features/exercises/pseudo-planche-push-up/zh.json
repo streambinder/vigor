@@ -1,0 +1,13 @@
+{
+  "name": "伪俄式挺身俯卧撑",
+  "instructions": [
+    "双手放在髋部旁，手指指向双脚，身体保持一条直线。",
+    "身体前倾，将体重转移到双手上方。",
+    "在保持前倾的同时做俯卧撑下降，肘部贴近身体，直到胸部触碰地板。",
+    "在保持前倾和身体直线的情况下推回上方。"
+  ],
+  "sourceHash": {
+    "name": "72e9c5bb8574aeb8b9e4ef0ce06dd6c8bd5389e8dfcff80daa817739016af34a",
+    "instructions": "d0fb39fcce7fd68e12ab2a2bcb192686eadc8a2707cde33ff6497dfddab5b37c"
+  }
+}

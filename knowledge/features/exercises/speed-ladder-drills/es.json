@@ -1,0 +1,13 @@
+{
+  "name": "Ejercicios de escalera de agilidad",
+  "instructions": [
+    "Coloca la escalera de agilidad en el suelo",
+    "Corre por la escalera con pies rápidos",
+    "Varios patrones: dos pies en cada cuadro, laterales, ickey shuffle",
+    "Concéntrate en la velocidad de pies y la coordinación"
+  ],
+  "sourceHash": {
+    "name": "9cc5ee0064bb6bc7e98aeff031f072e39b435e0ce6617bbbcb212549bdcc2a46",
+    "instructions": "cb4dfae0c9f9f15a8dcfce9f04f7a194c50599b9b2bdc826d9ac9176c796fc5a"
+  }
+}

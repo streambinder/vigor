@@ -1,0 +1,17 @@
+{
+  "name": "Floor press con bilanciere",
+  "instructions": [
+    "Sdraiati sulla schiena sul pavimento con le ginocchia flesse e i piedi piatti",
+    "Tieni il bilanciere all'altezza del petto con una presa leggermente più larga della larghezza spalle",
+    "Abbassa la barra finché i tricipiti toccano il pavimento, facendo una breve pausa",
+    "Spingi la barra di nuovo in alto fino alla completa estensione delle braccia con controllo",
+    "Mantieni le scapole unite e il core contratto per tutto il tempo"
+  ],
+  "aliases": [
+    "bilanciere a terra spinta"
+  ],
+  "sourceHash": {
+    "name": "7a6a15fe932a61cc67180570a3963596fee93b3a21df3ebc1aab2e7d36d7afcb",
+    "instructions": "eaa4467b5a5f4d0fa6e5c2e7857b254b5f2058610f8a3115cc45fcc5b45a6568"
+  }
+}

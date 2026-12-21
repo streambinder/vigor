@@ -1,0 +1,17 @@
+{
+  "name": "Supino declinado com barra com pegada afastada",
+  "instructions": [
+    "Deite-se em um banco declinado, com os pés presos e a cabeça mais baixa que os quadris",
+    "Pegue a barra com pegada afastada, um pouco mais afastada que a largura dos ombros",
+    "Desça a barra até o peitoral, mantendo os cotovelos para os lados",
+    "Empurre a barra de volta à posição inicial, estendendo totalmente os braços",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "barra declinado aberto pegada press"
+  ],
+  "sourceHash": {
+    "name": "04d116bf16f7477a24fde3486b7a27a5e28e81ae726c6aca578b66da4bef43a5",
+    "instructions": "bd0a94b860597ee668c88938a8610f59e50cb31c40b4138368e44d486cce8f21"
+  }
+}

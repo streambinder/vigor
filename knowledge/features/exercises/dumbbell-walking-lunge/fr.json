@@ -1,0 +1,16 @@
+{
+  "name": "Fente marchée avec haltères",
+  "instructions": [
+    "Tenir les haltères le long du corps et garder le buste droit.",
+    "Avancer dans une fente, en gardant le genou avant au-dessus de la cheville.",
+    "Pousser dans le talon avant pour passer à la fente suivante, en gardant le genou avant au-dessus de la cheville à chaque pas.",
+    "Continuer la marche pour les répétitions."
+  ],
+  "aliases": [
+    "haltère en marchant fente"
+  ],
+  "sourceHash": {
+    "name": "cd3e65efec98e6102c1b955c8bfc92e32ab265ebf6cf386228f980c543bd9e61",
+    "instructions": "694040b1b7c7f7ae4c9205afc0198da7504de69fbd280a045451a0e436d49cf5"
+  }
+}

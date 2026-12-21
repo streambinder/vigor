@@ -1,0 +1,17 @@
+{
+  "name": "Encogimiento de hombros en máquina Smith",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y las rodillas ligeramente flexionadas.",
+    "Agarra la barra con agarre prono, con las manos ligeramente más separadas que la anchura de los hombros.",
+    "Mantén los brazos rectos y los hombros relajados.",
+    "Encoge los hombros rectos hacia arriba hacia las orejas sin girarlos, apretando los trapecios en la parte superior.",
+    "Mantén la contracción por un momento y luego controla el descenso mientras bajas lentamente los hombros de nuevo."
+  ],
+  "aliases": [
+    "smith encogimiento"
+  ],
+  "sourceHash": {
+    "name": "5a5f3501634b73fd0e615e257d1042cd50da5d252eb4fcfbfef3230beae3eaba",
+    "instructions": "294ab15991f8a3b6b3aef56c3d2277636dba32eb84643e5eda3b82ba26ead8a3"
+  }
+}

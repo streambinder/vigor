@@ -1,0 +1,16 @@
+{
+  "name": "リングロールアウト",
+  "instructions": [
+    "前にリングを持って膝立ちになる",
+    "リングを前に転がして体を伸ばす",
+    "体幹に力を入れ、背中をフラットに保つ",
+    "リングを引き戻して膝立ちに戻る"
+  ],
+  "aliases": [
+    "リング rollout"
+  ],
+  "sourceHash": {
+    "name": "e446be8a5ae4fe16b1c74151b8da4fb6adba47c269606f06430e9d703c409ae3",
+    "instructions": "f5479d2077ccffd605b2dcb07379f34833b4d06527643a62e1630bdd9caba31e"
+  }
+}

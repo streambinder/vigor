@@ -1,0 +1,16 @@
+{
+  "name": "Extensión de tríceps tumbado con barra",
+  "instructions": [
+    "Túmbate plano en un banco con los pies planos en el suelo y la cabeza al final del banco.",
+    "Agarra la barra con un agarre prono, manos a la anchura de los hombros, y extiende los brazos rectos hacia arriba sobre el pecho.",
+    "Manteniendo los brazos superiores inmóviles, baja lentamente la barra hacia la frente flexionando los codos.",
+    "Pausa brevemente en la parte inferior, luego controla el retorno mientras extiendes los brazos de nuevo hacia arriba, apretando los tríceps en extensión completa."
+  ],
+  "aliases": [
+    "barra tumbado tríceps extensión"
+  ],
+  "sourceHash": {
+    "name": "d7bcc422fa2df474b5d982099ee1d8fd087cd88414f6681e03e83d3374605f58",
+    "instructions": "f4b921f571f181b6b5b839e35b44edc76a47bb0f2914e38f03e3801e2aecf6a7"
+  }
+}

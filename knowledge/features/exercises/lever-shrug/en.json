@@ -1,0 +1,33 @@
+{
+  "id": "lever-shrug",
+  "name": "Lever Shrug",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Adjust the seat height and position yourself on the leverage machine with your back against the pad.",
+    "Grasp the handles with an overhand grip and keep your arms straight.",
+    "Keeping your back straight, shrug your shoulders straight up towards your ears as high as possible, without rolling them.",
+    "Hold the squeeze at the top for a moment, then control the descent as you slowly lower your shoulders back to the starting position."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

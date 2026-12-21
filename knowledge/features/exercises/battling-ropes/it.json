@@ -1,0 +1,17 @@
+{
+  "name": "Battling ropes",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle e le ginocchia leggermente flesse",
+    "Tieni un'estremità della corda in ciascuna mano, con i palmi uno di fronte all'altro",
+    "Solleva le braccia all'altezza delle spalle, mantenendo i gomiti leggermente flessi",
+    "Inizia a creare onde alternate con le corde sollevando e abbassando rapidamente ciascun braccio",
+    "Continua per la durata o il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "battling corde"
+  ],
+  "sourceHash": {
+    "name": "532977857376f83c48ae16670b977ec1f6a324a26d9ad0c8d63bac1da6e9c3ca",
+    "instructions": "5c3b07ccd787262e21ceaf38a64b6a2be259e57463db7ae35ee12d77c4e3ddd2"
+  }
+}

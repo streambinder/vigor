@@ -1,0 +1,17 @@
+{
+  "name": "Leg press a slitta 45° (vista laterale)",
+  "instructions": [
+    "Regola il sedile della macchina a slitta in modo che le ginocchia siano a un angolo di 90 gradi quando i piedi sono sulla pedana poggiapiedi.",
+    "Siediti con la schiena piana e la zona lombare contro lo schienale, piedi larghezza spalle sulla pedana poggiapiedi.",
+    "Afferra le maniglie ai lati del sedile per la stabilità.",
+    "Spingi contro la pedana poggiapiedi, spingendo le ginocchia in fuori, per distendere le gambe e raddrizzarle completamente.",
+    "Fai una pausa per un momento in alto, poi piega lentamente le ginocchia per abbassare la pedana poggiapiedi tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "slitta gamba spinta laterale"
+  ],
+  "sourceHash": {
+    "name": "81cb332f3a40164da765748e9842ffe0df65237e7b6e42741a5b5818a5d5a23e",
+    "instructions": "c09ee36a9bf0470c175ccf365b0ee1baaaa7f6ad362ec16e00cd4dc91e44247d"
+  }
+}

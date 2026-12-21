@@ -1,0 +1,16 @@
+{
+  "name": "Press martelo deitado com halteres",
+  "instructions": [
+    "Deite-se reto em um banco com um haltere em cada mão, palmas viradas uma para a outra e braços estendidos retos para cima",
+    "Abaixe os halteres para os lados do seu peitoral, mantendo os cotovelos em um ângulo de 90 graus",
+    "Empurre os halteres de volta para cima até a posição inicial, estendendo totalmente os braços",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter deitado martelo press"
+  ],
+  "sourceHash": {
+    "name": "4311d127919aa8b3444a03dddbc713448344f1f7809fed03146f357ac2bef611",
+    "instructions": "16e606b2a7e575ea45c2d07d5eec73774228a45c904c0580112eb0572781134f"
+  }
+}

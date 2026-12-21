@@ -1,0 +1,16 @@
+{
+  "name": "Arm Slingers suspenso com joelhos flexionados",
+  "instructions": [
+    "Pendure-se em uma barra fixa com os braços totalmente estendidos e os joelhos flexionados em um ângulo de 90 graus",
+    "Contraia o core e levante os joelhos em direção ao peitoral, levando-os o mais perto possível dos cotovelos",
+    "Lentamente desça as pernas de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "braço pendurado flexionado joelho pernas"
+  ],
+  "sourceHash": {
+    "name": "e043f9832f95a6fe5d5af1edf17ecd7af4806277c98b2ce54670540fbdc81800",
+    "instructions": "6c9ab4a2bf2d1eb416bb12e808e65020d26fef1063ea2504054cd894698395b8"
+  }
+}

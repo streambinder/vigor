@@ -1,0 +1,36 @@
+{
+  "id": "roller-hip-stretch",
+  "name": "Roller Hip Stretch",
+  "equipment": [
+    "roller"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Start by sitting on the ground with your legs extended in front of you",
+    "Place the roller under your glutes, just above your knees",
+    "Lean back and place your hands on the ground behind you for support",
+    "Engage your glutes and slowly roll the roller forward, bending your knees and bringing them towards your chest",
+    "Pause for a moment at the end of the movement, feeling a stretch in your glutes",
+    "Slowly roll the roller back to the starting position, extending your legs",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 30,
+  "is_mobility": true,
+  "mode": "duration"
+}

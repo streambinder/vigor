@@ -1,0 +1,18 @@
+{
+  "name": "Rematore su panca inclinata ai cavi",
+  "instructions": [
+    "Imposta una panca inclinata con angolo di 45 gradi e collega una maniglia del cavo alla puleggia bassa.",
+    "Siediti sulla panca di fronte alla macchina ai cavi con i piedi piatti sul pavimento e le ginocchia leggermente flesse.",
+    "Afferra la maniglia del cavo con presa prona e distendi completamente le braccia davanti a te.",
+    "Inclinati in avanti dalle anche, mantenendo il petto in fuori, la schiena dritta e il core contratto.",
+    "Tira la maniglia del cavo verso il petto retraendo e contraendo le scapole tra loro e flettendo i gomiti.",
+    "Contrai i muscoli del dorso in alto, poi distendi lentamente le braccia tornando alla posizione di partenza, controllando il ritorno."
+  ],
+  "aliases": [
+    "cavo inclinato panca rematore"
+  ],
+  "sourceHash": {
+    "name": "efe0399c9cc91bbcb3c556310dcc679bf94018e1f59e7fc2499aedfd770b81f2",
+    "instructions": "16b9894faa6cef5fcbd04ed077d75295876f66a89f5ef6a7b6cd855e5eadd62e"
+  }
+}

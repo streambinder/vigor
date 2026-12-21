@@ -1,0 +1,16 @@
+{
+  "name": "Power snatch com barra",
+  "instructions": [
+    "Prepare-se com a barra no chão e pegue com pegada de arranco.",
+    "Puxe explosivamente, mantendo a barra perto do corpo enquanto explode os quadris e encolhe os ombros com força.",
+    "Receba a barra acima da cabeça com os braços travados em posição de agachamento parcial.",
+    "Fique em pé para completar o levantamento."
+  ],
+  "aliases": [
+    "barra potência arranco"
+  ],
+  "sourceHash": {
+    "name": "4fb29e42a940da9b301f0b3cb6e2f8986d4dc54be73f4d32e7dfb1c0657bcd7f",
+    "instructions": "41e45b8f90aed0e89fde5674379f6377466848ce4ccdc0e31dacf88aa9189c02"
+  }
+}

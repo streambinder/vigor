@@ -1,0 +1,17 @@
+{
+  "name": "Fente avec barre",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules et une barre reposant sur le haut du dos, en gardant le buste droit et la sangle abdominale gainée.",
+    "Faites un pas en avant avec le pied droit, en gardant le buste droit.",
+    "Descendez le corps en fléchissant le genou droit jusqu'à ce que la cuisse soit parallèle au sol, en gardant le genou avant au-dessus de la cheville et en descendant le genou arrière droit vers le sol.",
+    "Poussez dans le talon droit pour revenir à la position de départ.",
+    "Répétez avec la jambe gauche, en alternance."
+  ],
+  "aliases": [
+    "barre fente"
+  ],
+  "sourceHash": {
+    "name": "339a2f2c63bb917b2800049011778b9a18ca34cbac085158b4c276b626410bb4",
+    "instructions": "4d052cdfa6c2853a959b2d8c04116af5d5ee29aed70d3f53e572f498633b0b1f"
+  }
+}

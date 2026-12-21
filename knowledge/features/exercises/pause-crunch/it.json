@@ -1,0 +1,16 @@
+{
+  "name": "Crunch con pausa",
+  "instructions": [
+    "Sdraiati supino con le ginocchia flesse, piedi piatti",
+    "Solleva la parte superiore del corpo dal pavimento con un crunch",
+    "Fai una pausa e mantieni la tenuta in alto per 1-2 secondi",
+    "Abbassati lentamente e ripeti"
+  ],
+  "aliases": [
+    "pausa crunch"
+  ],
+  "sourceHash": {
+    "name": "f0746f968731658806aaf5a374439b68e7eadfea362d46ae39fc2b59d5a95f0c",
+    "instructions": "8075741196d93f40da62522769569e4cb7903582c40a65283cfeaa19c873b22e"
+  }
+}

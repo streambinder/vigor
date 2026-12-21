@@ -1,0 +1,16 @@
+{
+  "name": "哑铃收紧推举",
+  "instructions": [
+    "将哑铃一起保持在胸部上方",
+    "全程用力将哑铃挤压在一起",
+    "保持收紧的同时下放",
+    "保持持续压力向上推"
+  ],
+  "aliases": [
+    "哑铃 挤压 推举"
+  ],
+  "sourceHash": {
+    "name": "75d31c4edcbf9a6f353ac0ed0f9eddc6bf996396c559412fbf621a52e39454f1",
+    "instructions": "00cd76e083caa61a44928ef3f5db56b9a28148654de5985e9e80ec9a4884f06d"
+  }
+}

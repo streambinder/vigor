@@ -1,0 +1,30 @@
+{
+  "id": "dumbbell-squat-on-toes",
+  "name": "Dumbbell Squat On Toes",
+  "equipment": [
+    "dumbbells"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand holding dumbbells with heels elevated on a plate or block",
+    "Squat down keeping torso upright",
+    "Push through the balls of your feet to stand",
+    "Maintain heel elevation throughout"
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

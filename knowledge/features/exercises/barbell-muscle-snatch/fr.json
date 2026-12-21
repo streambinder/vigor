@@ -1,0 +1,16 @@
+{
+  "name": "Arraché muscle avec barre",
+  "instructions": [
+    "Tenez la barre avec une prise d'arraché.",
+    "Tirez la barre au-dessus de la tête, en la gardant près du corps tout au long du mouvement.",
+    "Utilisez la force des bras et du dos pour terminer le tirage sans passer dessous.",
+    "Terminez avec la barre verrouillée au-dessus de la tête."
+  ],
+  "aliases": [
+    "barre muscle arraché"
+  ],
+  "sourceHash": {
+    "name": "8e0112fbaef7268065866cc4f8793462e40a8fc8e3486eabc9dd2a191b4f9c9f",
+    "instructions": "f253fca5efc5bc0e385da616f2b698316dce2dda2256755e6401db25ec3d5717"
+  }
+}

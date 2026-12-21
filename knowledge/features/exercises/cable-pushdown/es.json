@@ -1,0 +1,18 @@
+{
+  "name": "Extensión de tríceps en polea",
+  "instructions": [
+    "Conecta una barra recta a una máquina de polea alta.",
+    "Ponte de pie frente a la máquina con los pies a la anchura de los hombros y una ligera flexión en las rodillas.",
+    "Agarra la barra con agarre prono, manos a la anchura de los hombros.",
+    "Mantén los codos pegados a los costados y la parte superior de los brazos inmóvil.",
+    "Exhala y empuja la barra hacia abajo hasta que los codos estén totalmente extendidos, y aprieta los tríceps en extensión completa.",
+    "Haz una pausa un momento, luego inhala y devuelve lentamente la barra a la posición inicial, controlando el regreso para que no retroceda de golpe."
+  ],
+  "aliases": [
+    "polea pushdown"
+  ],
+  "sourceHash": {
+    "name": "c544f95cd662818c090f4075ee18f22191c8c279d926f6e701bcd59d4390fea4",
+    "instructions": "07bd730e91a5164fdfee81020a83feb45aee43b671af6614ed2992a4b80e306b"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Rowing banc incliné avec corde à la poulie",
+  "instructions": [
+    "Installez un banc incliné à un angle de 45 degrés, fixez une poignée en corde à la poulie basse, et asseyez-vous sur le banc face à la machine.",
+    "Saisissez la corde avec une prise en pronation et penchez-vous en avant, en gardant le dos droit et la poitrine sortie.",
+    "Tendez complètement les bras, puis tirez la corde vers le haut des pectoraux en gardant les coudes près du corps.",
+    "Contractez fort les omoplates l'une contre l'autre à la fin du mouvement.",
+    "Relâchez lentement la tension et contrôlez le retour à la position de départ."
+  ],
+  "aliases": [
+    "poulie corde extension incliné banc tirage"
+  ],
+  "sourceHash": {
+    "name": "51d40b161239ea78c99ab924e3bafcffb45118d6e24b14b9c441bb2ff885328a",
+    "instructions": "86c73d5d1bf300aef5843f435986aa40cc810a20a0c6f77311a53cc9a0a2e9e9"
+  }
+}

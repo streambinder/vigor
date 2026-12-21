@@ -1,0 +1,33 @@
+{
+  "id": "band-face-pull",
+  "name": "Band Face Pull",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Anchor the band at face height.",
+    "Hold the ends and step back until there is tension.",
+    "Pull the band to your face, not your chest, with elbows high and rotate your hands outward at the top.",
+    "Squeeze your shoulder blades and rear delts at the end."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "either"
+}

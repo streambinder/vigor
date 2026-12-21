@@ -1,0 +1,33 @@
+{
+  "id": "super-flies",
+  "name": "Super-Flies",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "shoulders",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "shoulders",
+    "glutes"
+  ],
+  "instructions": [
+    "Lie face down with arms extended to the sides",
+    "Simultaneously lift chest, arms, and legs off the ground",
+    "Perform a flying motion, squeezing shoulder blades",
+    "Lower with control and repeat"
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "either"
+}

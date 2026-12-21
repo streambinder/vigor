@@ -1,0 +1,29 @@
+{
+  "id": "cat-stretch",
+  "name": "Cat Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Start on all fours with hands under shoulders and knees under hips",
+    "Exhale as you round your spine toward the ceiling like an arching cat",
+    "Tuck your chin toward your chest and draw your belly button toward your spine",
+    "Hold the rounded position for a breath, feeling the stretch through your back",
+    "Return to neutral and repeat for desired reps"
+  ],
+  "difficulty": 20,
+  "is_mobility": true,
+  "mode": "duration"
+}

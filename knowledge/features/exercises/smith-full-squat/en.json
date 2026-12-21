@@ -1,0 +1,35 @@
+{
+  "id": "smith-full-squat",
+  "name": "Smith Full Squat",
+  "equipment": [
+    "smith machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Set the Smith machine bar at shoulder height.",
+    "Stand with your feet shoulder-width apart and toes slightly turned out, then step under the bar so it rests across your upper back on your traps.",
+    "Grip the bar with your hands slightly wider than shoulder-width apart, unrack it, and take a step back into a stable stance.",
+    "Keeping your chest up and core engaged, push your hips back and bend your knees, pushing your knees out over your toes.",
+    "Lower your body until your thighs are parallel to the ground, or as low as your flexibility allows.",
+    "Pause at the bottom, then drive through your whole foot to return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

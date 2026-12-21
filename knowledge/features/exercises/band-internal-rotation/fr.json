@@ -1,0 +1,16 @@
+{
+  "name": "Rotation interne avec élastique",
+  "instructions": [
+    "Ancrez l'élastique sur le côté à hauteur du coude",
+    "Tenez-le coude le long du corps fléchi à 90 degrés",
+    "Tournez l'avant-bras vers l'intérieur en travers du corps",
+    "Revenir de façon contrôlée"
+  ],
+  "aliases": [
+    "élastique interne rotation"
+  ],
+  "sourceHash": {
+    "name": "443a3a294dd779c2ff13927d1107ae46cb9adc980952962633a8dd86c0611575",
+    "instructions": "564a397b3e0c8438fdfa2cad9747e8c930900b4ca12b3c89f962b90eb51e1209"
+  }
+}

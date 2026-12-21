@@ -1,0 +1,17 @@
+{
+  "name": "Desenvolvimento militar em pé na máquina Smith",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros e os joelhos levemente flexionados, travando o abdômen e contraindo os glúteos.",
+    "Segure a barra com pegada por cima, um pouco mais afastada que a largura dos ombros.",
+    "Retire a barra do suporte e traga-a para baixo até o nível dos ombros, com as palmas viradas para frente.",
+    "Empurre a barra direto para cima até os braços estarem totalmente estendidos acima da cabeça.",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente a barra de volta ao nível dos ombros, controlando a descida."
+  ],
+  "aliases": [
+    "smith em pé militar press"
+  ],
+  "sourceHash": {
+    "name": "b60b528189f7ea45a64f4a6c202dff6f6ccc1b9fa10e765b70bf7201bce338ff",
+    "instructions": "2028d3b15a83783ee0af2f29a15db70481901d968bcb965a3fb28dbdb84b39a4"
+  }
+}

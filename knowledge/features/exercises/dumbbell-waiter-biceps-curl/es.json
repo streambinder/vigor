@@ -1,0 +1,16 @@
+{
+  "name": "Curl de bíceps de camarero con mancuernas",
+  "instructions": [
+    "Ponte erguido con una mancuerna en cada mano, con las palmas hacia adelante.",
+    "Mantén la parte superior de los brazos cerca del cuerpo y los codos pegados al cuerpo y fijados a los lados del cuerpo.",
+    "Haz curl lentamente con las mancuernas hacia los hombros, manteniendo las muñecas rectas y sin balancear los pesos.",
+    "Haz una pausa un momento arriba y aprieta, luego baja lentamente las mancuernas de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna waiter bíceps curl"
+  ],
+  "sourceHash": {
+    "name": "80be1249555bf7d26387908933650bf7805b0db62289d92adb1187800da7b6fc",
+    "instructions": "2b84b34e70ad99e02c51f6e92545a11bdb80d2f46bce1fac1d39f562e14842a0"
+  }
+}

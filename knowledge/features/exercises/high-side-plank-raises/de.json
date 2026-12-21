@@ -1,0 +1,16 @@
+{
+  "name": "Hohes Seitstütz-Heben",
+  "instructions": [
+    "Gehe in die Seitstütz-Position auf der Hand (nicht auf dem Unterarm)",
+    "Senke die Hüfte zum Boden",
+    "Hebe die Hüfte zurück in eine ausgerichtete oder überausgerichtete Position",
+    "Wiederhole für die vorgeschriebenen Reps und wechsle dann die Seite"
+  ],
+  "aliases": [
+    "hoch seitig Plank Heben"
+  ],
+  "sourceHash": {
+    "name": "5b62923387ef79fbeb09164e2f2e2b8d6d9f95e02729d71dccdd5778c812dd1e",
+    "instructions": "3f7b68c66b290b781858c66030495b536f83bdcd7b75891ddbc7dacd6f5c1bd0"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Élévation inclinée avec haltères",
+  "instructions": [
+    "Assieds-toi sur un banc incliné avec un haltère dans chaque main, posé sur les cuisses",
+    "Allonge-toi en arrière sur le banc et lève les haltères à hauteur des épaules, paumes vers l'avant",
+    "En gardant le dos contre le banc, expire et lève les haltères au-dessus de la tête, en tendant complètement les bras",
+    "Fais une pause un instant en haut, puis inspire et abaisse lentement les haltères à hauteur des épaules",
+    "Répète pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère incliné élévation"
+  ],
+  "sourceHash": {
+    "name": "a640407001f39278240a8f004b526ad7056ac3e568959f6253b01a731a1f3540",
+    "instructions": "a8255a01a4f91166145b282f6cdce6a453c8bde45ecc100b425fbec4755fbe62"
+  }
+}

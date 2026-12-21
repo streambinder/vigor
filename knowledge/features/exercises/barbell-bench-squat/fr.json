@@ -1,0 +1,17 @@
+{
+  "name": "Squat avec barre sur banc",
+  "instructions": [
+    "Placer une barre sur un rack à squat à hauteur des pectoraux et se tenir dos au rack, pieds écartés à largeur d'épaules.",
+    "Fléchir les genoux et descendre en squat, dos droit et poitrine sortie, puis saisir la barre en prise en pronation, légèrement plus large que la largeur d'épaules.",
+    "Sortir la barre du rack et reculer, pieds écartés à largeur d'épaules, poitrine sortie et sangle abdominale gainée.",
+    "Descendre en squat, en poussant les genoux vers l'extérieur au-dessus des orteils et en les gardant alignés avec les orteils.",
+    "Faire une pause un instant en bas, puis pousser dans tout le pied pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "barre banc squat"
+  ],
+  "sourceHash": {
+    "name": "193348c5725411768437263c0da90334a589e9e3ceb1dd5d7ffc5e03e6e77f2b",
+    "instructions": "93a100e3c3c8797cad85dca8461429dd9d2f775d6790ea8871ddf85b86dba212"
+  }
+}

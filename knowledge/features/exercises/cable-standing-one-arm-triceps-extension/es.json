@@ -1,0 +1,18 @@
+{
+  "name": "Extensión de tríceps de pie en polea a un brazo",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, frente a la máquina de polea.",
+    "Sujeta el agarre de la polea con la mano derecha, palma hacia abajo, con el brazo totalmente extendido y paralelo al suelo.",
+    "Mantén el codo pegado al lado del cuerpo, inmóvil y cerca del cuerpo.",
+    "Flexiona lentamente el codo, controlando el regreso mientras bajas el agarre hacia la parte posterior de la cabeza.",
+    "Haz una pausa abajo, luego extiende el brazo de vuelta a la posición inicial, apretando los tríceps en extensión completa.",
+    "Cambia de lado y realiza el ejercicio con el brazo izquierdo."
+  ],
+  "aliases": [
+    "polea de pie un brazo tríceps extensión"
+  ],
+  "sourceHash": {
+    "name": "06ef1e46d5a220dab5ee75f4487358e17b4672c2826cf985520dbd2262b31d1e",
+    "instructions": "ea34e762306cd09c56e7b042dee48421ed887ef75b48268ef105fe46d0c99f9b"
+  }
+}

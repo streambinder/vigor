@@ -1,0 +1,18 @@
+{
+  "name": "Umgekehrtes Rudern",
+  "instructions": [
+    "Stelle eine Stange auf Hüfthöhe ein oder verwende einen Schlingentrainer.",
+    "Stehe der Stange oder dem Schlingentrainer zugewandt, mit deinen Füßen schulterbreit auseinander.",
+    "Greife die Stange oder die Griffe im Obergriff, etwas weiter als schulterbreit auseinander.",
+    "Lehne dich mit deinen Fersen auf dem Boden zurück und halte deinen Körper in einer geraden Linie.",
+    "Ziehe deine Brust zur Stange oder zu den Griffen.",
+    "Mache oben eine Pause, spanne deine Schulterblätter zusammen, dann senke dich langsam zurück in die Startposition ab."
+  ],
+  "aliases": [
+    "umgekehrt Rudern"
+  ],
+  "sourceHash": {
+    "name": "9f78f29e3db3d4aedc584019228a3afddb0b1c439627b4b24539b5d3e9d39e01",
+    "instructions": "1d4fcd49b6c9fce9e8e42ccef58daf42da938eaa83604a0380dc69b8157b9e66"
+  }
+}

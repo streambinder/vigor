@@ -1,0 +1,33 @@
+{
+  "id": "front-plank-with-twist",
+  "name": "Front Plank With Twist",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Core",
+    "Rotation"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Start in a high plank position with your hands directly under your shoulders and your body in a straight line from head to toe.",
+    "Squeeze your glutes and brace your core, keeping your hips from sagging.",
+    "Rotate your torso to the right, lifting your right arm and extending it toward the ceiling while keeping your hips and legs stable.",
+    "Hold for a moment, then return to the starting position.",
+    "Repeat the twist on the left side and continue alternating sides."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "duration"
+}

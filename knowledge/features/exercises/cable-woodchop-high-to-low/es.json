@@ -1,0 +1,16 @@
+{
+  "name": "Leñador en polea de alto a bajo",
+  "instructions": [
+    "Coloca la polea en posición alta",
+    "Ponte de lado a la máquina agarrando el agarre con ambas manos",
+    "Tira en diagonal hacia abajo a través del cuerpo hasta la cadera opuesta",
+    "Controla el regreso y repite"
+  ],
+  "aliases": [
+    "polea woodchop alto bajo"
+  ],
+  "sourceHash": {
+    "name": "e5171476c46f7ccada7fc0584c159b078fe0bc6f9dbb1f0d2790cdd1c9acad95",
+    "instructions": "92bae7a7b2059e37fb525427b891ee6b31121af609ab7789dbade19f8b843a10"
+  }
+}

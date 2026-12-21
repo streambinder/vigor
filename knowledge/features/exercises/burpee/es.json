@@ -1,0 +1,16 @@
+{
+  "name": "Burpee",
+  "instructions": [
+    "Empieza de pie con los pies a la anchura de los hombros.",
+    "Baja a una sentadilla flexionando las rodillas y colocando las manos en el suelo al frente.",
+    "Lanza los pies hacia atrás a una posición de flexión.",
+    "Haz una flexión con el core activado y el cuerpo en línea recta.",
+    "Salta con los pies de nuevo a la posición de sentadilla.",
+    "Salta explosivamente hacia arriba, alcanzando con los brazos por encima de la cabeza.",
+    "Aterriza suavemente y baja inmediatamente de nuevo a una sentadilla para empezar la siguiente repetición."
+  ],
+  "sourceHash": {
+    "name": "9ebce03824d3e0d4c6a207ef7934c02b95fafa17f79fc6ac2890dde7115dd513",
+    "instructions": "fae6e3fead4c5bc5466b9d11641b62f42d5780156c90e52439dd8f359c422ee3"
+  }
+}

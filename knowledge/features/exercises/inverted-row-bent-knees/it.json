@@ -1,0 +1,16 @@
+{
+  "name": "Rematore inverso a ginocchia flesse",
+  "instructions": [
+    "Imposta una barra all'altezza della vita e sdraiati sotto di essa.",
+    "Afferra la barra con presa prona, leggermente più larga della larghezza spalle, con i talloni a terra e il corpo disteso.",
+    "Tira il petto in alto verso la barra, mantenendo il petto in fuori e stringendo le scapole tra loro.",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente il corpo fino alla posizione di partenza."
+  ],
+  "aliases": [
+    "rovesciato rematore piegato ginocchia"
+  ],
+  "sourceHash": {
+    "name": "a4085577b300c43aea0b988371bbd8940c1ffc34dfbcff32df7d39f9ef628143",
+    "instructions": "dff322cb215c381367a84b00630db16c0efd5a899c4b639bb69a849b1d421383"
+  }
+}

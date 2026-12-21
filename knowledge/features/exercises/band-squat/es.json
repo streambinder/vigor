@@ -1,0 +1,16 @@
+{
+  "name": "Sentadilla con banda elástica",
+  "instructions": [
+    "Colócate de pie con los pies a la anchura de los hombros, con la banda elástica colocada justo por encima de tus rodillas.",
+    "Manteniendo el pecho erguido y el core activado, empuja tus caderas hacia atrás y flexiona las rodillas para bajar a una sentadilla, empujando tus rodillas hacia afuera sobre los dedos de los pies contra la banda elástica.",
+    "Mantén tus rodillas alineadas sobre los dedos de los pies y tu peso en los talones.",
+    "Haz una pausa un momento en la parte inferior, luego empuja con los talones para volver a la posición inicial."
+  ],
+  "aliases": [
+    "banda sentadilla"
+  ],
+  "sourceHash": {
+    "name": "d842c68bba6004b737f8a26803dc77a99e7dd19018997b22b4ce09f311a3822b",
+    "instructions": "fbe8882c5fb934c47cbe6ad0b404edd9e75b36031881cbc784c6c347964b7664"
+  }
+}

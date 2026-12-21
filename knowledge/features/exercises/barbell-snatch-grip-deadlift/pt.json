@@ -1,0 +1,16 @@
+{
+  "name": "Levantamento terra com pegada de arranco com barra",
+  "instructions": [
+    "Pegue a barra com uma pegada de arranco bem afastada.",
+    "Execute o levantamento terra, mantendo a barra perto do corpo durante a amplitude de movimento maior do que a de um levantamento terra convencional.",
+    "Contraia os glúteos no lockout.",
+    "Empurre os quadris para trás com as costas retas e abaixe a barra com controle, mantendo-a perto do corpo."
+  ],
+  "aliases": [
+    "barra arranco pegada levantamento terra"
+  ],
+  "sourceHash": {
+    "name": "39bbce4ada62846278b5642fab82d2162a659d659353bfc68d55fb181f735856",
+    "instructions": "4dda93981999cf5133999bd3b21714c396ea5357af3024a3c37ba802dc9e313d"
+  }
+}

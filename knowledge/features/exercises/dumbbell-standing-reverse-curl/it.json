@@ -1,0 +1,16 @@
+{
+  "name": "Curl inverso in piedi con manubri",
+  "instructions": [
+    "Stai eretto con i piedi alla larghezza spalle e tieni un manubrio in ciascuna mano, palmi rivolti verso il corpo.",
+    "Mantenendo le braccia ferme e i gomiti stretti lungo i fianchi, espira e fai il curl senza oscillare i pesi mentre contrai i bicipiti, finché i bicipiti sono completamente contratti e i manubri sono all'altezza delle spalle.",
+    "Mantieni la posizione contratta per una breve pausa mentre contrai i bicipiti.",
+    "Inspira e abbassa lentamente i manubri alla posizione di partenza."
+  ],
+  "aliases": [
+    "manubrio in piedi inverso curl"
+  ],
+  "sourceHash": {
+    "name": "056d59dff47f5a04d695e0ebc7dd9ad839a1f4100471f4f4d389ddbfce87a99d",
+    "instructions": "06e9e0d5bb374cd72a6cd6d68ccd78fd1df6d25806d3c4d2584cde4b67fa193e"
+  }
+}

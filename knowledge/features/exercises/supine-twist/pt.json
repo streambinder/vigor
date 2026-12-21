@@ -1,0 +1,16 @@
+{
+  "name": "Torção Supina",
+  "instructions": [
+    "Deite-se de costas com os braços abertos",
+    "Deixe os dois joelhos caírem para um lado",
+    "Mantenha os ombros planos no chão",
+    "Segure e troque de lado"
+  ],
+  "aliases": [
+    "supinado rotação"
+  ],
+  "sourceHash": {
+    "name": "d5f45a90d66cbc8e6ff9974618a60920259f98ef2beb4261e9fd3a6a25825220",
+    "instructions": "382effd0aa13d55677bd60db3f8852662ae6c0a0866ea3487a725249f7a3579d"
+  }
+}

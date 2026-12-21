@@ -1,0 +1,35 @@
+{
+  "id": "elevated-pike-push-up",
+  "name": "Elevated Pike Push-Up",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "triceps",
+    "chest"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Place feet on an elevated surface (bench or box)",
+    "Walk hands back to form an inverted V with hips high",
+    "Bend elbows and lower head toward the floor",
+    "Push back up to starting position"
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps",
+  "patterns": [
+    "overhead-pressing"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "cable-one-arm-lateral-bent-over",
+  "name": "Cable One Arm Lateral Bent-Over",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, facing a cable machine",
+    "Grasp the handle with one hand and step back to create tension on the cable",
+    "Bend forward at the waist, keeping your back straight and your core engaged",
+    "Extend your arm out to the side, parallel to the ground, with a slight bend in your elbow",
+    "Slowly bring your arm back to the starting position, maintaining control throughout the movement",
+    "Repeat for the desired number of repetitions, then switch sides"
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "either"
+}

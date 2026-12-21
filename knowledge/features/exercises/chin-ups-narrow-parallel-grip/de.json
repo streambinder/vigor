@@ -1,0 +1,16 @@
+{
+  "name": "Klimmzüge im Untergriff (enger Parallelgriff)",
+  "instructions": [
+    "Hänge an einer Klimmzugstange mit engem Parallelgriff, Handflächen zu dir zeigend, beginnend aus einem Dead Hang.",
+    "Aktiviere deine Rückenmuskeln und ziehe deinen Körper zur Stange hoch, ziehe deine Brust zur Stange und halte deine Ellenbogen eng am Körper.",
+    "Ziehe weiter, bis dein Kinn über der Stange ist.",
+    "Mache oben eine Pause für einen Moment, dann kontrolliere den Abstieg, während du deinen Körper langsam zurück in die Startposition absenkst."
+  ],
+  "aliases": [
+    "Kinn hoch eng parallel Griff"
+  ],
+  "sourceHash": {
+    "name": "e2b3479bdc6e4ae3ab63e9a7f0c874fa52c475f54867ca9e10dad783be9015a8",
+    "instructions": "bbd926c266263ff51ed0eb19679f6bab9be4bdefcef96ccc9fcb5b1233049b7d"
+  }
+}

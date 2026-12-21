@@ -1,0 +1,17 @@
+{
+  "name": "Kniebeuge mit Langhantel und Bank",
+  "instructions": [
+    "Stelle eine Langhantel auf einem Squat Rack auf Brusthöhe auf und stehe mit dem Rücken zum Rack, Füße schulterbreit auseinander.",
+    "Beuge deine Knie und senke dich in eine Kniebeuge mit geradem Rücken und Brust raus, greife dann die Langhantel im Obergriff etwas weiter als schulterbreit auseinander.",
+    "Hebe die Langhantel aus dem Rack und gehe zurück, halte deine Füße schulterbreit auseinander, Brust raus und Core angespannt.",
+    "Senke deinen Körper in eine Kniebeuge, drücke deine Knie über deine Zehen nach außen und halte sie in Linie mit deinen Zehen.",
+    "Mache unten einen Moment Pause, drücke dich dann über deinen ganzen Fuß zurück zur Startposition."
+  ],
+  "aliases": [
+    "Langhantel Bank Kniebeuge"
+  ],
+  "sourceHash": {
+    "name": "193348c5725411768437263c0da90334a589e9e3ceb1dd5d7ffc5e03e6e77f2b",
+    "instructions": "93a100e3c3c8797cad85dca8461429dd9d2f775d6790ea8871ddf85b86dba212"
+  }
+}

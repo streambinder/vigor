@@ -1,0 +1,16 @@
+{
+  "name": "Elevación de rodillas en fondos",
+  "instructions": [
+    "Apoya el cuerpo en las barras de fondos con los brazos extendidos",
+    "Levanta las rodillas flexionadas hacia el pecho",
+    "Baja las piernas de nuevo con control",
+    "Mantén la parte superior del cuerpo estable durante todo el movimiento"
+  ],
+  "aliases": [
+    "fondos rodilla elevaciones"
+  ],
+  "sourceHash": {
+    "name": "e442231f92ac690028230abe03421b55704e9ff37cda581a0d727efb1ed183e7",
+    "instructions": "9c5ee9e25f4abe52e00c676326e594ef1bb847ade14491886c4962e4288557af"
+  }
+}

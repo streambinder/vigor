@@ -1,0 +1,32 @@
+{
+  "id": "overhead-triceps-stretch",
+  "name": "Overhead Triceps Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Stand or sit upright with your feet shoulder-width apart.",
+    "Extend one arm overhead and bend the elbow so your hand reaches toward the opposite shoulder blade.",
+    "With your other hand, gently pull the elbow toward the opposite side of your head until you feel a stretch in your triceps.",
+    "Hold the stretch for 15-30 seconds, then release.",
+    "Repeat on the other side."
+  ],
+  "difficulty": 30,
+  "is_mobility": true,
+  "mode": "duration"
+}

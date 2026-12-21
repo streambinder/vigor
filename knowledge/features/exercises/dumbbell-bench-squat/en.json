@@ -1,0 +1,33 @@
+{
+  "id": "dumbbell-bench-squat",
+  "name": "Dumbbell Bench Squat",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Place a dumbbell on the ground in front of a bench.",
+    "Stand facing away from the bench with your feet shoulder-width apart.",
+    "Bend at the knees and hips to lower yourself down towards the bench, pushing your knees out over your toes and keeping your chest up, back straight, and core braced.",
+    "Once your glutes touch the bench, push through your heels and drive through your whole foot to stand back up to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

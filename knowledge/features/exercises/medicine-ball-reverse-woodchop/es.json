@@ -1,0 +1,16 @@
+{
+  "name": "Leñador inverso con balón medicinal",
+  "instructions": [
+    "Sujeta el balón junto a una cadera",
+    "Gira y levanta el balón en diagonal hasta el hombro opuesto",
+    "Controla el movimiento con el core",
+    "Vuelve y repite"
+  ],
+  "aliases": [
+    "balón medicinal balón inverso woodchop"
+  ],
+  "sourceHash": {
+    "name": "0eb95bc2d5053961d7dc32cd3a18f2ae850d757c7d2522caddb35d1190903755",
+    "instructions": "edd64bb1e3c428794aa998e2539e62002a39a8aaa20dd60e8e93b44441ee024f"
+  }
+}

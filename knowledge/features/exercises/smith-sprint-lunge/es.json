@@ -1,0 +1,17 @@
+{
+  "name": "Zancada sprint en máquina Smith",
+  "instructions": [
+    "Coloca la barra de la máquina Smith a la altura de las caderas y ponte de pie de espaldas a ella con los pies a la anchura de los hombros.",
+    "Da un paso atrás con el pie derecho y apoya la parte superior del pie en la barra.",
+    "Manteniendo el torso erguido y la espalda recta, flexiona la rodilla izquierda y baja a una zancada con la rodilla delantera sobre el tobillo, bajando la rodilla trasera recta hacia abajo.",
+    "Empuja con el talón izquierdo para volver a la posición inicial.",
+    "Repite del otro lado, dando un paso atrás con el pie izquierdo."
+  ],
+  "aliases": [
+    "smith sprint zancada"
+  ],
+  "sourceHash": {
+    "name": "52174010dccac940c32cc05ad45cd21a03acb78da6bf8d36fa895cb7e5c576f7",
+    "instructions": "1643a127744ae1969af6fabea2981edafb647ff7e04281b10abf8ab129d8da33"
+  }
+}

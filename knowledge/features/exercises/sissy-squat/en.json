@@ -1,0 +1,32 @@
+{
+  "id": "sissy-squat",
+  "name": "Sissy Squat",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and your toes pointing slightly outward.",
+    "Hold onto a stable object for balance if needed.",
+    "Keeping your chest up and core braced, slowly lower your body by bending your knees and leaning back, pushing your knees out over your toes and keeping your torso upright.",
+    "Continue lowering until your thighs are parallel to the ground or as far as you can comfortably go.",
+    "Pause for a moment, then push through your heels to return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Extension triceps inclinée avec haltères",
+  "instructions": [
+    "Assieds-toi sur un banc incliné avec un haltère dans chaque main, paumes vers l'intérieur.",
+    "Tends complètement les bras au-dessus de la tête, en gardant les coudes près de la tête.",
+    "Abaisse les haltères derrière la tête en fléchissant les coudes, en gardant le haut des bras immobile et en contrôlant le retour.",
+    "Fais une pause un instant, puis relève les haltères à la position de départ en tendant les bras et en contractant fort les triceps en extension complète."
+  ],
+  "aliases": [
+    "haltère incliné triceps extension"
+  ],
+  "sourceHash": {
+    "name": "bedd4c6b7c6a92824b5dd8a2985f97687fc33cfeb4ea3181c3a553c9253f4900",
+    "instructions": "5ba4d19a4b89cb183b69e56df5e723bb477294aaad78500f222e920393faab4b"
+  }
+}

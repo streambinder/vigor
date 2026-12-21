@@ -1,0 +1,20 @@
+{
+  "name": "Kettlebell Double Jerk",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, segurando um kettlebell em cada mão na altura dos ombros",
+    "Flexione levemente os joelhos e contraia o core",
+    "Empurre os kettlebells acima da cabeça, estendendo totalmente os braços",
+    "Flexione os joelhos e desça rapidamente para um agachamento parcial",
+    "Estenda explosivamente os quadris e os joelhos, impulsionando os kettlebells acima da cabeça",
+    "Trave os braços e pegue os kettlebells acima da cabeça com os joelhos levemente flexionados",
+    "Fique em pé ereto e volte à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "kettlebell duplo arremesso"
+  ],
+  "sourceHash": {
+    "name": "f318fcc2c2fb47c567f9fb43aad76476452e6d40471acffe656dd2558588868b",
+    "instructions": "4fc620a0c7d8e88f6213ce6cdfca8848bbf4a982b8c3a5dc9e6672b16db71fd7"
+  }
+}

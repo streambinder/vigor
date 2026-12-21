@@ -1,0 +1,17 @@
+{
+  "name": "Curl assis à la poulie",
+  "instructions": [
+    "Asseyez-vous sur une poulie, pieds à plat au sol et dos droit.",
+    "Saisissez l'accessoire de la poulie en prise en supination, paumes vers le haut, bras complètement tendus.",
+    "Gardez les bras immobiles et les coudes collés le long du corps, expirez et faites un curl de l'accessoire de la poulie vers les épaules sans balancer, en contractant les biceps.",
+    "Faites une pause un instant en haut du mouvement, en contractant fort les biceps.",
+    "Inspirez et abaissez lentement l'accessoire de la poulie jusqu'à la position de départ, en tendant complètement les bras."
+  ],
+  "aliases": [
+    "poulie assis curl"
+  ],
+  "sourceHash": {
+    "name": "afdd2eb50fb315acfa510553c11142c04ba29f0ef2a4f7b358927c7bbccc3571",
+    "instructions": "6698eaeddcb9a94291a10e679faed57387d65f163b546db72bae099bf00e6d81"
+  }
+}

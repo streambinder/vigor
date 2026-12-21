@@ -1,0 +1,16 @@
+{
+  "name": "Medizinball Plank",
+  "instructions": [
+    "Platziere deine Hände auf dem Medizinball und gehe in eine Plank-Position.",
+    "Spanne deine Glutes an und spanne deinen Core an, um deinen Körper gerade zu halten.",
+    "Lasse deine Hüften nicht absinken, während du die Instabilität des Balls kontrollierst.",
+    "Halte für die gewünschte Dauer."
+  ],
+  "aliases": [
+    "Medizinball Ball Plank"
+  ],
+  "sourceHash": {
+    "name": "71b2cd52f348e6e4047ecd46758ac18ef999771413a825fe351045395210fb14",
+    "instructions": "aefe76d71a4a9e18dfd45300961914f9426a046e478a6b8ebe5beda068d78314"
+  }
+}

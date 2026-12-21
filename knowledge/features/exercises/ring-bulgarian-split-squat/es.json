@@ -1,0 +1,16 @@
+{
+  "name": "Sentadilla búlgara en anillas",
+  "instructions": [
+    "Coloca el pie trasero en una anilla detrás de ti.",
+    "Mantén el pecho erguido y el core activado mientras bajas a una sentadilla a una pierna.",
+    "Mantén la rodilla delantera sobre el tobillo, empujándola hacia fuera sobre los dedos de los pies.",
+    "Empuja con el talón delantero para ponerte de pie."
+  ],
+  "aliases": [
+    "anilla bulgarian dividido sentadilla"
+  ],
+  "sourceHash": {
+    "name": "efca053080af72da7609c3255fb585343fde800ab5dab43238fa0faa0af7036e",
+    "instructions": "442740e1672f8602e21ed22baff8f83ef0ad0e88cbdd4c61e9148b1525aee7bc"
+  }
+}

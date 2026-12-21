@@ -1,0 +1,16 @@
+{
+  "name": "Cordas Navais com Onda Dupla",
+  "instructions": [
+    "Segure as pontas da corda em cada mão em base atlética",
+    "Alterne os braços para cima e para baixo rapidamente",
+    "Crie ondas contínuas nas cordas",
+    "Mantenha pelo intervalo cronometrado"
+  ],
+  "aliases": [
+    "battling cordas duplo onda"
+  ],
+  "sourceHash": {
+    "name": "1f27c61797ff8218d812d53176e99895cf5bf030cb3400e4c447afed770691ba",
+    "instructions": "c081b8aeb3002ae20da034925adcbbb0d29ca632054035baf1ed8e90db062642"
+  }
+}

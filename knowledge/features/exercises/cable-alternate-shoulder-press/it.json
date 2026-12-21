@@ -1,0 +1,17 @@
+{
+  "name": "Shoulder Press alternata ai cavi",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle e afferra le maniglie della macchina ai cavi con presa prona.",
+    "Posiziona le mani all'altezza delle spalle con i palmi rivolti in avanti, contrai il core, contrai i glutei e mantieni la schiena dritta.",
+    "Spingi una maniglia in alto e in avanti finché il braccio è completamente disteso.",
+    "Fai una pausa per un momento in alto, poi controlla la discesa mentre abbassi lentamente la maniglia tornando alla posizione di partenza.",
+    "Ripeti con l'altro braccio, alternando le braccia."
+  ],
+  "aliases": [
+    "cavo alternato spalla spinta"
+  ],
+  "sourceHash": {
+    "name": "a7183cb76a36a51fc483a4aea045acca98e40ac7b3a1298ce3771602eb71e33d",
+    "instructions": "f30d0f6ffefd512b00a19711cb8ba3fab62ee51083375ebae47d8f7f61a65c37"
+  }
+}

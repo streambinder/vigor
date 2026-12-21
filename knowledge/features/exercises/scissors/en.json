@@ -1,0 +1,28 @@
+{
+  "id": "scissors",
+  "name": "Scissors",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie on your back with legs slightly off the ground",
+    "Alternate crossing one leg over the other in a scissor motion",
+    "Keep lower back pressed into the floor",
+    "Maintain constant movement without legs touching the ground"
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "either"
+}

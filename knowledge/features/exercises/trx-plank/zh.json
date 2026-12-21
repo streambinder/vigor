@@ -1,0 +1,16 @@
+{
+  "name": "TRX 平板支撑",
+  "instructions": [
+    "将双脚放入 TRX 吊带，双手撑地进入平板支撑位置。",
+    "保持身体从头到脚跟成一条直线。",
+    "收紧核心和臀肌，防止塌陷。",
+    "保持目标时长。"
+  ],
+  "aliases": [
+    "trx 平板支撑"
+  ],
+  "sourceHash": {
+    "name": "ef2768e181a6b4da5a3fa70a0d7aaf7310b72d19f8c09e239690b1a115fbbf26",
+    "instructions": "6e483f8ffacb605eb5176c30befb655987592c4bd79f85577318d64a8cfe2996"
+  }
+}

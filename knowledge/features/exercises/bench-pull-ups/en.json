@@ -1,0 +1,35 @@
+{
+  "id": "bench-pull-ups",
+  "name": "Bench Pull-Ups",
+  "equipment": [
+    "bench"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Position yourself under a bar or sturdy horizontal surface at chest height.",
+    "Grab the bar or surface with an overhand grip, slightly wider than shoulder-width apart.",
+    "Hang from a dead hang with your arms fully extended and your body straight.",
+    "Pull your chest towards the bar or surface by squeezing your shoulder blades together, bending your elbows, and pulling your elbows down and back.",
+    "Continue pulling until your chin is above the bar or surface.",
+    "Lower yourself back down to the starting position with control."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

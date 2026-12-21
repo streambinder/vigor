@@ -99,9 +99,30 @@ func openKnowledgeDB(t *testing.T) (*gorm.DB, *fakePGServer) {
 // any test moves the working directory.
 var packageDir, _ = os.Getwd()
 
+// fakeExerciseJSON is a clearly fake catalog record that passes
+// bootstrap validation against the real vocabularies.
+const fakeExerciseJSON = `{
+  "id": "fake-press",
+  "name": "Fake Press",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": ["chest"],
+  "movementPattern": ["Push"],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": ["chest"],
+  "secondaryMuscles": [],
+  "instructions": ["brace", "press up"],
+  "difficulty": 10,
+  "is_mobility": false,
+  "mode": "reps"
+}`
+
 // chdirFeatures moves the test into a scratch directory whose
-// features folder holds the given files (name → content); empty
-// content copies the real catalog file.
+// features folder holds the given files (name → content, nested
+// names create their folders); empty content copies the real
+// catalog file.
 func chdirFeatures(t *testing.T, files map[string]string) string {
 	t.Helper()
 	dir := t.TempDir()
@@ -116,7 +137,11 @@ func chdirFeatures(t *testing.T, files map[string]string) string {
 			}
 			content = string(raw)
 		}
-		if err := os.WriteFile(filepath.Join(dir, "features", name), []byte(content), 0o644); err != nil {
+		path := filepath.Join(dir, "features", name)
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(content), 0o644); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -184,32 +209,33 @@ func TestBootstrapExercisesCoverage(t *testing.T) {
 // validation: an exercise with an unknown Type, a missing Type, or
 // an unknown Flag fails the bootstrap instead of shipping.
 func TestBootstrapExercisesTypeRejection(t *testing.T) {
-	raw, err := os.ReadFile(filepath.Join(packageDir, "features", "exercises.json"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	catalog := string(raw)
 	cases := map[string]string{
-		"unknown type":            strings.Replace(catalog, `"type": "bodyweight"`, `"type": "nope"`, 1),
-		"missing type":            strings.Replace(catalog, `    "type": "bodyweight",`+"\n", "", 1),
-		"unknown flag":            strings.Replace(catalog, `"flags": []`, `"flags": ["nope"]`, 1),
-		"removed type":            strings.Replace(catalog, `"type": "bodyweight"`, `"type": "mixed"`, 1),
-		"unknown pattern":         strings.Replace(catalog, `"movementPattern": ["Squat"]`, `"movementPattern": ["Nope"]`, 1),
-		"unknown mechanic":        strings.Replace(catalog, `"mechanic": "compound"`, `"mechanic": "nope"`, 1),
-		"missing force":           strings.Replace(catalog, `    "force": "push",`+"\n", "", 1),
-		"missing primary muscles": strings.Replace(catalog, `    "primaryMuscles": ["legs"],`+"\n", "", 1),
-		"overlapping muscles":     strings.Replace(catalog, `    "primaryMuscles": ["legs"],`+"\n"+`    "secondaryMuscles": ["glutes"],`, `    "primaryMuscles": ["legs", "glutes"],`+"\n"+`    "secondaryMuscles": ["glutes"],`, 1),
+		"unknown type":            strings.Replace(fakeExerciseJSON, `"type": "bodyweight"`, `"type": "nope"`, 1),
+		"missing type":            strings.Replace(fakeExerciseJSON, `  "type": "bodyweight",`+"\n", "", 1),
+		"unknown flag":            strings.Replace(fakeExerciseJSON, `"flags": []`, `"flags": ["nope"]`, 1),
+		"removed type":            strings.Replace(fakeExerciseJSON, `"type": "bodyweight"`, `"type": "mixed"`, 1),
+		"unknown pattern":         strings.Replace(fakeExerciseJSON, `"movementPattern": ["Push"]`, `"movementPattern": ["Nope"]`, 1),
+		"unknown mechanic":        strings.Replace(fakeExerciseJSON, `"mechanic": "compound"`, `"mechanic": "nope"`, 1),
+		"missing force":           strings.Replace(fakeExerciseJSON, `  "force": "push",`+"\n", "", 1),
+		"missing primary muscles": strings.Replace(fakeExerciseJSON, `"primaryMuscles": ["chest"]`, `"primaryMuscles": []`, 1),
+		"overlapping muscles":     strings.Replace(fakeExerciseJSON, `"secondaryMuscles": []`, `"secondaryMuscles": ["chest"]`, 1),
+		"unknown primary muscle":  strings.Replace(fakeExerciseJSON, `"primaryMuscles": ["chest"]`, `"primaryMuscles": ["nope"]`, 1),
+		"unknown secondary muscle": strings.Replace(fakeExerciseJSON,
+			`"secondaryMuscles": []`, `"secondaryMuscles": ["nope"]`, 1),
+		"no movement pattern": strings.Replace(fakeExerciseJSON,
+			`"movementPattern": ["Push"]`, `"movementPattern": []`, 1),
 	}
 	for name, content := range cases {
 		t.Run(name, func(t *testing.T) {
-			if content == catalog {
-				t.Fatal("substitution did not change the catalog")
+			if content == fakeExerciseJSON {
+				t.Fatal("substitution did not change the record")
 			}
 			db, _ := openKnowledgeDB(t)
 			chdirFeatures(t, map[string]string{
-				"types.json":     "",
-				"flags.json":     "",
-				"exercises.json": content,
+				"types.json":                   "",
+				"flags.json":                   "",
+				"muscles.json":                 "",
+				"exercises/fake-press/en.json": content,
 			})
 			if err := boostrapExercises(db); err == nil {
 				t.Fatalf("boostrapExercises must fail on %s", name)
@@ -257,15 +283,15 @@ func TestBootstrapFileErrorsCoverage(t *testing.T) {
 func TestBootstrapBadJSONCoverage(t *testing.T) {
 	db, _ := openKnowledgeDB(t)
 	chdirFeatures(t, map[string]string{
-		"methodologies.json": "{bad",
-		"muscles.json":       "{bad",
-		"equipment.json":     "{bad",
-		"goals.json":         "{bad",
-		"modifiers.json":     "{bad",
-		"types.json":         "{bad",
-		"flags.json":         "{bad",
-		"exercises.json":     "{bad",
-		"facts.json":         "{bad",
+		"methodologies.json":           "{bad",
+		"muscles.json":                 "{bad",
+		"equipment.json":               "{bad",
+		"goals.json":                   "{bad",
+		"modifiers.json":               "{bad",
+		"types.json":                   "{bad",
+		"flags.json":                   "{bad",
+		"exercises/fake-press/en.json": "{bad",
+		"facts.json":                   "{bad",
 	})
 	for name, fn := range map[string]func(*gorm.DB) error{
 		"methodologies": bootstrapMethodologies,
@@ -466,20 +492,6 @@ func buildTestGLB(t *testing.T, nodeNames []string) []byte {
 	return out
 }
 
-// writeStills fills the stills folder of the scratch directory
-// chdirFeatures prepared with the given files.
-func writeStills(t *testing.T, dir string, files map[string]string) {
-	t.Helper()
-	if err := os.MkdirAll(filepath.Join(dir, "stills"), 0o755); err != nil {
-		t.Fatal(err)
-	}
-	for name, content := range files {
-		if err := os.WriteFile(filepath.Join(dir, "stills", name), []byte(content), 0o644); err != nil {
-			t.Fatal(err)
-		}
-	}
-}
-
 func TestBootstrapModelsCoverage(t *testing.T) {
 	db, server := openKnowledgeDB(t)
 	dir := chdirFeatures(t, map[string]string{})
@@ -668,15 +680,34 @@ func TestWebPDimensionsCoverage(t *testing.T) {
 	}
 }
 
+// writeStills fills one exercise folder's still directory in the
+// scratch directory chdirFeatures prepared (variant file name →
+// content).
+func writeStills(t *testing.T, dir, exerciseID string, files map[string]string) {
+	t.Helper()
+	stillDir := filepath.Join(dir, "features", "exercises", exerciseID, "still")
+	if err := os.MkdirAll(stillDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	for name, content := range files {
+		if err := os.WriteFile(filepath.Join(stillDir, name), []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
 func TestBootstrapStillsCoverage(t *testing.T) {
 	db, server := openKnowledgeDB(t)
-	dir := chdirFeatures(t, map[string]string{})
-	writeStills(t, dir, map[string]string{
-		"barbell-full-squat-female.webp": string(testWebP(256, 256)),
-		"barbell-full-squat-male.webp":   string(testWebP(256, 256)),
-		"notes.txt":                      "not a still",
+	dir := chdirFeatures(t, map[string]string{
+		"exercises/fake-press/en.json": fakeExerciseJSON,
 	})
-	if err := os.MkdirAll(filepath.Join(dir, "stills", "sub"), 0o755); err != nil {
+	writeStills(t, dir, "fake-press", map[string]string{
+		"female.webp": string(testWebP(256, 256)),
+		"male.webp":   string(testWebP(256, 256)),
+		"notes.txt":   "not a still",
+	})
+	if err := os.MkdirAll(filepath.Join(dir, "features", "exercises",
+		"fake-press", "still", "sub"), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	if err := bootstrapStills(db); err != nil {
@@ -687,6 +718,9 @@ func TestBootstrapStillsCoverage(t *testing.T) {
 	}
 }
 
+// Without the exercises directory the bootstrap skips the step:
+// the catalog ships without stills, not with a failed build. An
+// exercise folder without a still directory has no blobs.
 func TestBootstrapStillsMissingDirCoverage(t *testing.T) {
 	db, server := openKnowledgeDB(t)
 	chdirFeatures(t, map[string]string{})
@@ -696,12 +730,25 @@ func TestBootstrapStillsMissingDirCoverage(t *testing.T) {
 	if server.saw(`insert into "exercise_stills"`) {
 		t.Fatal("still inserts recorded without a directory")
 	}
+
+	db, server = openKnowledgeDB(t)
+	chdirFeatures(t, map[string]string{
+		"exercises/fake-press/en.json": fakeExerciseJSON,
+	})
+	if err := bootstrapStills(db); err != nil {
+		t.Fatalf("bootstrapStills without still directory: %v", err)
+	}
+	if server.saw(`insert into "exercise_stills"`) {
+		t.Fatal("still inserts recorded without a still directory")
+	}
 }
 
 func TestBootstrapStillsBadWebP(t *testing.T) {
 	db, _ := openKnowledgeDB(t)
-	dir := chdirFeatures(t, map[string]string{})
-	writeStills(t, dir, map[string]string{"burpee-female.webp": "not a webp at all"})
+	dir := chdirFeatures(t, map[string]string{
+		"exercises/fake-press/en.json": fakeExerciseJSON,
+	})
+	writeStills(t, dir, "fake-press", map[string]string{"female.webp": "not a webp at all"})
 	if err := bootstrapStills(db); err == nil {
 		t.Fatal("bootstrapStills must fail on a malformed WebP")
 	}
@@ -709,18 +756,22 @@ func TestBootstrapStillsBadWebP(t *testing.T) {
 
 func TestBootstrapStillsBadName(t *testing.T) {
 	db, _ := openKnowledgeDB(t)
-	dir := chdirFeatures(t, map[string]string{})
-	writeStills(t, dir, map[string]string{"burpee.webp": string(testWebP(256, 256))})
+	dir := chdirFeatures(t, map[string]string{
+		"exercises/fake-press/en.json": fakeExerciseJSON,
+	})
+	writeStills(t, dir, "fake-press", map[string]string{"front.webp": string(testWebP(256, 256))})
 	if err := bootstrapStills(db); err == nil {
-		t.Fatal("bootstrapStills must fail on a file without a variant suffix")
+		t.Fatal("bootstrapStills must fail on a file that is not a catalog variant")
 	}
 }
 
 func TestBootstrapStillsStoreErrorCoverage(t *testing.T) {
 	db, server := openKnowledgeDB(t)
-	dir := chdirFeatures(t, map[string]string{})
-	writeStills(t, dir, map[string]string{
-		"burpee-female.webp": string(testWebP(256, 256)),
+	dir := chdirFeatures(t, map[string]string{
+		"exercises/fake-press/en.json": fakeExerciseJSON,
+	})
+	writeStills(t, dir, "fake-press", map[string]string{
+		"female.webp": string(testWebP(256, 256)),
 	})
 	server.failOn = "INSERT INTO"
 	if err := bootstrapStills(db); err == nil {

@@ -1,0 +1,17 @@
+{
+  "name": "Chest press assis à la poulie",
+  "instructions": [
+    "Réglez la hauteur de l'assise et les poignées de la poulie dans une position confortable.",
+    "Asseyez-vous sur le banc, dos droit, pieds à plat au sol et omoplates rétractées.",
+    "Saisissez les poignées de la poulie en prise en pronation à hauteur d'épaules.",
+    "Poussez avec les pectoraux en poussant les poignées devant vous, loin du corps, en tendant complètement les bras.",
+    "Faites une pause un instant, puis contrôlez le retour en ramenant lentement les poignées à la position de départ."
+  ],
+  "aliases": [
+    "poulie assis poitrine développé"
+  ],
+  "sourceHash": {
+    "name": "7ca79d81f9e4684b6c6152d536fbe5fdc482987ac12e4ea40e624d100978449b",
+    "instructions": "3f65377ba4d9363a8d4baaabda35b301658ecd661d4b772a299f155591a303f3"
+  }
+}

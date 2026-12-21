@@ -1,0 +1,18 @@
+{
+  "name": "Rollout à la roue abdominale",
+  "instructions": [
+    "S'agenouiller au sol et placer la roue abdominale devant",
+    "Placer les mains sur les poignées de la roue abdominale et tendre les bras droits devant",
+    "Engager les muscles de la sangle abdominale et faire rouler lentement la roue vers l'avant, en gardant le dos droit et les abdos contractés",
+    "Continuer à rouler vers l'avant jusqu'à ce que le corps soit complètement tendu et les bras au-dessus de la tête",
+    "Pause un instant, puis faire rouler lentement la roue vers les genoux, en maintenant le contrôle et les abdos engagés",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "roue"
+  ],
+  "sourceHash": {
+    "name": "330c29cdd446ab4e91b46e982d5d30992f38c62fd7042ed8fdecc7baa274f987",
+    "instructions": "02be3ff1a8af71062420c42a22aeb4088ea114bf8dc6aae2c216d451a5dd5e9e"
+  }
+}

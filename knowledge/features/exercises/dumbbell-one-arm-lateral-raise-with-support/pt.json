@@ -1,0 +1,17 @@
+{
+  "name": "Elevação lateral com um braço e haltere com apoio",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros e segure um haltere em uma mão, com a palma virada para o corpo.",
+    "Coloque a outra mão em uma superfície estável, como um banco ou parede, para apoio. Mantenha as costas retas e contraia o core.",
+    "Levante o haltere para o lado, liderando com o cotovelo em vez da mão, mantendo o braço reto e a palma virada para baixo.",
+    "Continue levantando até que o braço esteja paralelo ao chão, depois faça uma pausa por um momento no topo.",
+    "Lentamente abaixe o haltere de volta à posição inicial, depois troque de lado."
+  ],
+  "aliases": [
+    "halter um braço lateral elevação apoio"
+  ],
+  "sourceHash": {
+    "name": "0b35c74ef2253ae6303696b72c8f612a213daa7ca8189b0b2d4ccc504c908aa4",
+    "instructions": "15160e044ea3d7e16a2938e5891c223f3f05eadb687d5878131688e3ce389558"
+  }
+}

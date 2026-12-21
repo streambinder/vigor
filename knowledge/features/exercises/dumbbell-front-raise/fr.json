@@ -1,0 +1,16 @@
+{
+  "name": "Élévation frontale avec haltères",
+  "instructions": [
+    "Tiens-toi debout, pieds écartés à largeur d'épaules.",
+    "Tiens un haltère dans chaque main, paumes face aux cuisses.",
+    "En gardant les bras tendus, expire et lève les haltères devant toi jusqu'à hauteur des épaules, sans balancer les charges vers le haut.",
+    "Fais une pause un instant en haut, puis inspire et abaisse lentement les haltères jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "haltère avant élévation"
+  ],
+  "sourceHash": {
+    "name": "ceb236773f3f4db0acd644798aaee0b8dade64afb20abab41644440aa5717b07",
+    "instructions": "ade0e08312c1adf045dfc8ab0b18d132b47e0eedc47276322a0c65f479d32c54"
+  }
+}

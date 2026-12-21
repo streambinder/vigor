@@ -1,0 +1,31 @@
+{
+  "id": "stair-sprints",
+  "name": "Stair Sprints",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Cardio"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Find staircase or stadium stairs",
+    "Sprint up stairs taking every step or every other",
+    "Walk down for recovery",
+    "Repeat for desired intervals"
+  ],
+  "difficulty": 75,
+  "is_mobility": false,
+  "mode": "either"
+}

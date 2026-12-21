@@ -1,0 +1,17 @@
+{
+  "name": "Slam a un braccio (con palla medica)",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle, tenendo la palla medica con una mano davanti alla vita",
+    "Fletti leggermente le ginocchia e contrai il core",
+    "Solleva la palla medica sopra la testa, distendendo completamente il braccio",
+    "Sbatti con forza la palla medica sul pavimento, usando il core e le spalle per generare potenza",
+    "Afferra la palla medica al rimbalzo e ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "un braccio sbattuta palla medica palla"
+  ],
+  "sourceHash": {
+    "name": "7d76769f16d9b935f2fe4d2f6611ad3596b8fcd7785dd8f7cb0990343d99724f",
+    "instructions": "f39e028dafa3358766856b5288056d46b5b04160964ce5199b8cef951f488c3f"
+  }
+}

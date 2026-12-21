@@ -1,0 +1,19 @@
+{
+  "name": "Tirage vertical dos fixe prise en supination avec élastique",
+  "instructions": [
+    "Fixer l'élastique à un point d'ancrage solide au-dessus de la tête.",
+    "Se tenir debout face au point d'ancrage, pieds écartés à largeur d'épaules.",
+    "Saisir l'élastique en prise en supination, mains légèrement plus écartées qu'à largeur d'épaules, et reculer pour créer de la tension, bras complètement tendus.",
+    "Engager la sangle abdominale, contracter fort les omoplates et se pencher légèrement en arrière.",
+    "Tirer l'élastique vers le bas jusqu'au haut des pectoraux, en menant avec les coudes.",
+    "Faire une pause en bas et contracter fort les grands dorsaux.",
+    "Relâcher lentement la tension et revenir à la position de départ."
+  ],
+  "aliases": [
+    "élastique fixe dos supination tirage vertical"
+  ],
+  "sourceHash": {
+    "name": "3ceaf0dee309d927e9b09ed320f32b1869d17566874ad7790244405d677aa65a",
+    "instructions": "3a6717cc89f433f62014550f1bd0a1f7bb9348d211ec7829837a615091de9e1a"
+  }
+}

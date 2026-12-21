@@ -1,0 +1,36 @@
+{
+  "id": "dumbbell-single-leg-split-squat",
+  "name": "Dumbbell Single Leg Split Squat",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a dumbbell in each hand, chest up and core braced.",
+    "Take a step forward with one foot, front foot flat on the ground and back foot elevated on a bench or step.",
+    "Lower your body by bending your front knee and hip, pushing your front knee out over your toes, keeping your back knee slightly bent and back heel off the ground.",
+    "Continue lowering until your front thigh is parallel to the ground, then push through your front heel to return to the starting position.",
+    "Switch legs and repeat."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

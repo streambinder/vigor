@@ -1,0 +1,30 @@
+{
+  "id": "assisted-standing-triceps-extension-with-towel",
+  "name": "Assisted Standing Triceps Extension (With Towel)",
+  "equipment": [
+    "partner"
+  ],
+  "type": "special",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and hold a towel with both hands behind your head.",
+    "Keep your elbows close to your ears and your upper arms stationary.",
+    "Slowly extend your forearms upward, squeezing your triceps at the top.",
+    "Pause for a moment, then slowly lower the towel back down under control to the starting position."
+  ],
+  "difficulty": 25,
+  "is_mobility": false,
+  "mode": "reps"
+}

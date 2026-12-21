@@ -1,0 +1,20 @@
+{
+  "name": "Sit-up incliné avec rotation",
+  "instructions": [
+    "Réglez un banc incliné à un angle de 45 degrés",
+    "Allongez-vous sur le banc avec les pieds fixés sous les coussins pour les pieds",
+    "Placez les mains derrière la tête ou croisées sur les pectoraux",
+    "Engagez les abdos et soulevez le haut du corps du banc, en vous enroulant vers l'avant",
+    "En vous enroulant vers le haut, tournez le torse d'un côté, en amenant le coude vers le genou opposé",
+    "Faites une pause un instant en haut, puis descendez lentement le haut du corps jusqu'à la position de départ",
+    "Répétez le mouvement, cette fois en tournant le torse de l'autre côté",
+    "Continuez en alternance d'un côté à l'autre pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "incliné avec rotation assis haut"
+  ],
+  "sourceHash": {
+    "name": "dddb88a0d93bda7782892dd12fc67b8abcac22b6864fa8cec673cf623f3850b4",
+    "instructions": "a31eca9686c0d199761d07b668367bcef3fb19b2cbcddd42fb4e88cd339cdc8f"
+  }
+}

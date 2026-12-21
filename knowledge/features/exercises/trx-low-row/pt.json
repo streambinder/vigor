@@ -1,0 +1,16 @@
+{
+  "name": "Remada baixa no TRX",
+  "instructions": [
+    "Fique de frente para o ponto de ancoragem em uma posição quase horizontal com o peito alto.",
+    "Estenda os braços em direção ao ponto de ancoragem.",
+    "Puxe o corpo para cima, trazendo as mãos até a cintura e contraindo as escápulas juntas.",
+    "Desça com controle."
+  ],
+  "aliases": [
+    "trx baixo remada"
+  ],
+  "sourceHash": {
+    "name": "43aa2ff885b6a38090b8bef339028bfa7503d6bf587cb6e6a24c2c74d26c6b74",
+    "instructions": "ea33d1f3261dbf47278e257f5f54fd53bfc9e15a81a9e9d63a6400d74fc7a32f"
+  }
+}

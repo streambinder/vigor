@@ -1,0 +1,13 @@
+{
+  "name": "Élévation Lu avec haltères",
+  "instructions": [
+    "Tiens des haltères légers le long du corps",
+    "Lève en position latérale avec les coudes fléchis à 90 degrés",
+    "Tourne pour pousser au-dessus de la tête",
+    "Inverse le mouvement pour revenir"
+  ],
+  "sourceHash": {
+    "name": "7fce748fe62b8163b8f4800570732e637cfe8334b292e485eab52481891c4990",
+    "instructions": "e400e184a8d6564c20631efcace697f8d2c31b6e0b39144cb96633030d2db50c"
+  }
+}

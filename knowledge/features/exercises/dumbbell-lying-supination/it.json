@@ -1,0 +1,17 @@
+{
+  "name": "Supinazione con manubri da sdraiato",
+  "instructions": [
+    "Sdraiati in posizione piana su una panca con i piedi piatti sul pavimento",
+    "Tieni un manubrio in ciascuna mano con i palmi rivolti in alto e le braccia completamente distese",
+    "Mantenendo le braccia superiori ferme, fai un curl con i manubri verso le spalle contraendo gli avambracci",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente i manubri fino alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "manubrio sdraiato supinazione"
+  ],
+  "sourceHash": {
+    "name": "176aec4938cf832e32294d0fe6ca38a415ac89b29431cec260b441064a7a9f95",
+    "instructions": "bcc1532a926342c0190c823afdda882a8f6cac2cc6a0950b5dc1f5c0c50407c8"
+  }
+}

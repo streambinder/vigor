@@ -1,0 +1,36 @@
+{
+  "id": "band-stiff-leg-deadlift",
+  "name": "Band Stiff Leg Deadlift",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "legs"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and place the band around your ankles.",
+    "Hold the band with both hands in front of your thighs, palms facing your body.",
+    "Keeping your back flat and straight and your core engaged, hinge at the hips, push your hips back, and slowly lower your upper body toward the ground, keeping your legs nearly straight with only a slight knee bend.",
+    "Lower the band toward the ground, feeling a stretch in your hamstrings.",
+    "Pause at the bottom, then engage your glutes and hamstrings to lift your upper body back to the starting position, squeezing your glutes at the top."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

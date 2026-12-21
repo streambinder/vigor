@@ -1,0 +1,16 @@
+{
+  "name": "TRX 卷腹",
+  "instructions": [
+    "以TRX平板支撑开始，双脚在绑带中。",
+    "保持肩部稳定在双手上方。",
+    "呼气，将双膝向胸部驱动。",
+    "将双腿伸直，回到平板支撑位置。"
+  ],
+  "aliases": [
+    "trx 卷腹"
+  ],
+  "sourceHash": {
+    "name": "890f222286fa6a08d0ca516697354dc91a3b8bfc930a6c895aad25fa2f674269",
+    "instructions": "07d67121756c0d1083494b800b474797c430e88e41741d57e46dae7ecd3ccaa5"
+  }
+}

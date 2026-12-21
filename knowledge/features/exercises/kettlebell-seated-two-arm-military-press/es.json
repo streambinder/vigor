@@ -1,0 +1,16 @@
+{
+  "name": "Press militar sentado a dos brazos con pesa rusa",
+  "instructions": [
+    "Siéntate en un banco con la espalda recta y los pies planos en el suelo, activando el core y aprieta los glúteos.",
+    "Sostén una pesa rusa en cada mano a la altura de los hombros con las palmas hacia adelante.",
+    "Presiona las pesas rusas directamente hacia arriba por encima de la cabeza extendiendo totalmente los brazos.",
+    "Haz una pausa por un momento en la parte superior, luego baja lentamente las pesas rusas de nuevo a la altura de los hombros."
+  ],
+  "aliases": [
+    "kettlebell sentado dos brazo militar press"
+  ],
+  "sourceHash": {
+    "name": "4aacfd6ecccf2676512cab6f6213e8e714a7ae0570d266d8a1adf6d33d0e4055",
+    "instructions": "b0aa4563b8a87d89852e37dead5113a396308cfee1c97514da4a740b98064be3"
+  }
+}

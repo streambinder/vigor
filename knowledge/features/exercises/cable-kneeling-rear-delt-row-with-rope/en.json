@@ -1,0 +1,34 @@
+{
+  "id": "cable-kneeling-rear-delt-row-with-rope",
+  "name": "Cable Kneeling Rear Delt Row (With Rope)",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Attach a rope handle to a low cable pulley and kneel down facing the machine.",
+    "Grasp the rope with a neutral grip, palms facing each other, and extend your arms fully in front of you.",
+    "Keeping your back straight, chest tall, and core engaged, pull the rope towards your body by retracting your shoulder blades.",
+    "Squeeze your shoulder blades together at the end of the movement and hold for a brief pause.",
+    "Control the return as you slowly release the tension to the starting position."
+  ],
+  "difficulty": 20,
+  "is_mobility": false,
+  "mode": "reps"
+}

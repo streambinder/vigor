@@ -1,0 +1,16 @@
+{
+  "name": "Marche du serveur avec kettlebell",
+  "instructions": [
+    "Tenez le kettlebell au-dessus de la tête avec un bras",
+    "Marchez vers l'avant en maintenant le verrouillage au-dessus de la tête",
+    "Gardez l'épaule abaissée et gainée",
+    "Changez de côté après la distance"
+  ],
+  "aliases": [
+    "kettlebell waiters marche"
+  ],
+  "sourceHash": {
+    "name": "07749837999515cb9ae391aef8cb81760e80067b0e024df568b522d5097cca07",
+    "instructions": "324f208c671ed18fb3becc6ae72a0376d70ecea9050c78cdb2d0033a2558ea67"
+  }
+}

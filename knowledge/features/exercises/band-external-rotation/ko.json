@@ -1,0 +1,16 @@
+{
+  "name": "밴드 익스터널 로테이션",
+  "instructions": [
+    "팔을 몸 옆에 두고 팔꿈치 위치에서 밴드를 잡으세요",
+    "팔꿈치를 90도로 굽히세요",
+    "저항에 맞서 전완근을 바깥쪽으로 회전시키세요",
+    "컨트롤하며 돌아가세요"
+  ],
+  "aliases": [
+    "밴드 익스터널 로테이션"
+  ],
+  "sourceHash": {
+    "name": "efa901439d40e39936abcbbbdebdee22c8ffdd3c644fa96c6efc69c3b0489f34",
+    "instructions": "fccedb7ee7adcc3a40e5caa554204d38075014a6f1ed6988dcad6bc9b1f93bdc"
+  }
+}

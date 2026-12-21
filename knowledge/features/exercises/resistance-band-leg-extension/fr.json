@@ -1,0 +1,18 @@
+{
+  "name": "Leg extension avec élastique de musculation",
+  "instructions": [
+    "Fixer l'élastique de musculation à un point d'ancrage solide et le fixer autour de la cheville.",
+    "Se tenir debout face au point d'ancrage avec les pieds écartés à largeur d'épaules.",
+    "En gardant la sangle abdominale engagée et le haut du corps stable, tendre la jambe droit devant soi sans hyperextendre le genou.",
+    "Faire une pause un instant en haut et contracter fort les quadriceps.",
+    "Ramener lentement la jambe à la position de départ, en contrôlant la descente.",
+    "Changer de jambe et répéter."
+  ],
+  "aliases": [
+    "résistance élastique jambe extension"
+  ],
+  "sourceHash": {
+    "name": "6df3a75978d9cadd4535e6492ab2d84e32e50a0c813db6e42a13a6a059410385",
+    "instructions": "01c276db1ee49465e51ee8756431569e7b46ba41d5201e69a2c08638df8becbb"
+  }
+}

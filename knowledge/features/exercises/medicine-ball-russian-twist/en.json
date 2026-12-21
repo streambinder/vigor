@@ -1,0 +1,31 @@
+{
+  "id": "medicine-ball-russian-twist",
+  "name": "Medicine Ball Russian Twist",
+  "equipment": [
+    "medicine ball"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit with knees bent holding ball at chest",
+    "Lean back slightly and lift feet if able",
+    "Rotate torso touching ball to floor each side",
+    "Keep core engaged throughout"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

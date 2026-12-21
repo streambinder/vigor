@@ -1,0 +1,16 @@
+{
+  "name": "Pendule TRX",
+  "instructions": [
+    "Commencer en position de planche TRX avec les pieds dans les sangles",
+    "Garder les jambes jointes et les balancer d'un côté",
+    "Contrôler le mouvement et balancer de l'autre côté",
+    "Garder le haut du corps stable pendant tout l'exercice"
+  ],
+  "aliases": [
+    "trx pendule"
+  ],
+  "sourceHash": {
+    "name": "240334f1d9893585f3d4775c39a0158b0251fe41ccb10c6a404a50f71c0e1eb8",
+    "instructions": "024569e52224d7d930c8cbee6599b3da57d1bfab29b1abe9c954018086090c01"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "ランドマイン片腕プレス",
+  "instructions": [
+    "バーベルの端を片手で肩の位置に持つ",
+    "少し回転させながら上と前へ押す",
+    "下ろす動作をコントロールする",
+    "レップ数を終えてから腕を交代する"
+  ],
+  "aliases": [
+    "landmine 片側 アーム プレス"
+  ],
+  "sourceHash": {
+    "name": "f1d98ddd4fc2e3855fb1ecb8876d52799878aea5b8b4ea279344cb42762f60a4",
+    "instructions": "91d98fc5acee8a2f84024151e331886b389d30f45ad40266cc6667ca2ab859aa"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Press per tricipiti TRX",
+  "instructions": [
+    "Guarda verso l'ancoraggio con le mani all'altezza della fronte.",
+    "Inclinati in avanti con i gomiti piegati.",
+    "Allontana il corpo estendendo i gomiti, contraendo i tricipiti in completa estensione.",
+    "Controlla la discesa tornando alla partenza."
+  ],
+  "aliases": [
+    "trx tricipiti spinta"
+  ],
+  "sourceHash": {
+    "name": "1a5d453212aa8e4f4cf6d32bfb6b14cf397f4acf6ea865df69c48c150ae447b8",
+    "instructions": "cdd073d9c1b10adc10e9dd10ca7c73d18f38252453794e6777b340ca9a8a4024"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Relevé de genoux aux dips",
+  "instructions": [
+    "Soutenez votre corps sur les barres à dips, bras tendus",
+    "Levez les genoux fléchis vers les pectoraux",
+    "Abaissez les jambes avec contrôle",
+    "Gardez le haut du corps stable tout au long"
+  ],
+  "aliases": [
+    "dips genou élévations"
+  ],
+  "sourceHash": {
+    "name": "e442231f92ac690028230abe03421b55704e9ff37cda581a0d727efb1ed183e7",
+    "instructions": "9c5ee9e25f4abe52e00c676326e594ef1bb847ade14491886c4962e4288557af"
+  }
+}

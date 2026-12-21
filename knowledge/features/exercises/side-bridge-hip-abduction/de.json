@@ -1,0 +1,18 @@
+{
+  "name": "Seitbrücke mit Hüftabduktion",
+  "instructions": [
+    "Liege auf deiner Seite mit gestreckten Beinen, die übereinander liegen.",
+    "Stütze dich auf deinem Unterarm ab, halte deinen Ellenbogen direkt unter deiner Schulter.",
+    "Spanne deinen Core an und hebe deine Hüften vom Boden, bilde eine gerade Linie von deinem Kopf bis zu deinen Füßen.",
+    "Während du deinen Core angespannt hältst, hebe dein oberes Bein so hoch wie möglich, ohne deine Hüften zu rotieren, und spanne am weitesten Punkt an.",
+    "Mache oben eine Pause, dann kontrolliere die Rückkehr, während du dein Bein wieder absenkst.",
+    "Wechsle die Seiten nach Abschluss deiner Wiederholungen."
+  ],
+  "aliases": [
+    "seitig Brücke Hüfte Abduktion"
+  ],
+  "sourceHash": {
+    "name": "c800e6282303f81b293a6e53cc0568c61f54f94e565b8db556f502f021ffa0f1",
+    "instructions": "bdecae26e53eea049c509cde90c84be4fa01e702fa3e51fcf1ab4fdbbbafe12c"
+  }
+}

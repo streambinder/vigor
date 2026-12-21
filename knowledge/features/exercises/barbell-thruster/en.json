@@ -1,0 +1,37 @@
+{
+  "id": "barbell-thruster",
+  "name": "Barbell Thruster",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Squat",
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "glutes",
+    "shoulders",
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Start by standing with your feet shoulder-width apart, holding a barbell at shoulder height with an overhand grip",
+    "Lower into a squat position by bending your knees and pushing your hips back",
+    "As you reach the bottom of the squat, explosively drive through your heels to stand up, simultaneously pressing the barbell overhead",
+    "Lower the barbell back to shoulder height as you lower back into the squat position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

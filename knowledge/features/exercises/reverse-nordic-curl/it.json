@@ -1,0 +1,16 @@
+{
+  "name": "Nordic curl inverso",
+  "instructions": [
+    "Inginocchiati con il busto eretto e le caviglie in dorsiflessione.",
+    "Inclinati indietro lentamente mantenendo le anche distese.",
+    "Vai indietro solo fin dove riesci a controllare il movimento.",
+    "Usa i quadricipiti per tornare eretto e contraili in alto."
+  ],
+  "aliases": [
+    "inverso nordic curl"
+  ],
+  "sourceHash": {
+    "name": "bb2bf3e076255e5915269d7aa545b244e98b5855eefdf2619d55e621ae8efee8",
+    "instructions": "dd0f08d6c9a4f789cd79029204777fa56fc18980d93d9786955de4f27d533bce"
+  }
+}

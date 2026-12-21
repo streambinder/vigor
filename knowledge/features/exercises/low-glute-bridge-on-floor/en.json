@@ -1,0 +1,31 @@
+{
+  "id": "low-glute-bridge-on-floor",
+  "name": "Low Glute Bridge On Floor",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Lie flat on your back with your knees bent and feet flat on the ground, arms by your sides and palms facing down.",
+    "Engage your glutes and core, then drive through your heels to lift your hips until your body forms a straight line from your knees to your shoulders, without arching your lower back.",
+    "Pause for a moment at the top, squeezing your glutes.",
+    "Slowly lower your hips back down to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

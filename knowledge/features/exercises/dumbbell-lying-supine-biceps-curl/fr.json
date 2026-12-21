@@ -1,0 +1,18 @@
+{
+  "name": "Curl biceps couché sur le dos avec haltères",
+  "instructions": [
+    "Allongez-vous à plat sur un banc, dos et tête soutenus, pieds à plat au sol.",
+    "Tenez un haltère dans chaque main, paumes vers le haut et bras complètement tendus, coudes collés le long du corps.",
+    "En gardant les bras immobiles, expirez et faites un curl avec les poids sans balancement en contractant vos biceps.",
+    "Continuez à lever les poids jusqu'à ce que vos biceps soient complètement contractés et les haltères à hauteur d'épaules.",
+    "Tenez la position contractée pour une brève pause en contractant fort vos biceps.",
+    "Inspirez et commencez lentement à abaisser les haltères pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "haltère allongé dorsal biceps curl"
+  ],
+  "sourceHash": {
+    "name": "4b0022c9fdb629ab7631cebb7c102c304dcd8093fd8690fd2fb77a0e3d165769",
+    "instructions": "71d5fbcf908e6439813ae472c1d30eb4b668e344f3debe131ea616c33cab1179"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "TRX Pendel",
+  "instructions": [
+    "Starte in TRX Plank-Position mit den Füßen in den Schlaufen",
+    "Halte die Beine zusammen und schwinge sie zu einer Seite",
+    "Kontrolliere die Bewegung und schwinge zur anderen Seite",
+    "Halte den Oberkörper während der gesamten Übung stabil"
+  ],
+  "aliases": [
+    "trx Pendel"
+  ],
+  "sourceHash": {
+    "name": "240334f1d9893585f3d4775c39a0158b0251fe41ccb10c6a404a50f71c0e1eb8",
+    "instructions": "024569e52224d7d930c8cbee6599b3da57d1bfab29b1abe9c954018086090c01"
+  }
+}

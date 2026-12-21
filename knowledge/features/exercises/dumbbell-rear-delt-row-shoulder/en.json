@@ -1,0 +1,34 @@
+{
+  "id": "dumbbell-rear-delt-row-shoulder",
+  "name": "Dumbbell Rear Delt Row_Shoulder",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and knees slightly bent, holding a dumbbell in each hand with your palms facing your body.",
+    "Bend forward at the waist, keeping your back straight, chest tall, and core engaged.",
+    "Extend your arms straight down towards the floor, with a slight bend in your elbows.",
+    "Raise the dumbbells out to the sides, squeezing your shoulder blades together.",
+    "Pause for a moment at the top, then slowly lower the dumbbells back to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

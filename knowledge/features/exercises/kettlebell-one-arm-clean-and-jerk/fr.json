@@ -1,0 +1,17 @@
+{
+  "name": "Épaulé-jeté kettlebell à un bras",
+  "instructions": [
+    "Tenez-vous debout les pieds écartés à largeur d'épaules, tenant un kettlebell dans une main avec une prise en pronation.",
+    "Fléchissez légèrement les genoux et faites une charnière aux hanches, en descendant le kettlebell entre vos jambes.",
+    "Poussez de façon explosive avec les hanches, en tendant les hanches, les genoux et les chevilles pour balancer le kettlebell jusqu'à hauteur d'épaules.",
+    "Lorsque le kettlebell atteint la hauteur des épaules, tournez le poignet et poussez la main directement vers le haut, en verrouillant le bras au-dessus de la tête.",
+    "Redescendez le kettlebell jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "kettlebell un bras épaulé jeté"
+  ],
+  "sourceHash": {
+    "name": "a3c4d9a08bed5d33d0a849774b86967bd16dda498ad0e71dd0aefb1f34323486",
+    "instructions": "2bf8dcba87145bc85d4c55c6d4c7bdcb10e289baeed83ee8d9442649d75f3440"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "dumbbell-devil-press",
+  "name": "Dumbbell Devil Press",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "legs",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "legs",
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand with dumbbells at sides",
+    "Drop to floor bringing dumbbells down",
+    "Do burpee with hands on dumbbells",
+    "Jump and swing dumbbells overhead"
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

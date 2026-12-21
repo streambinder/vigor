@@ -1,0 +1,16 @@
+{
+  "name": "单臂指尖俯卧撑",
+  "instructions": [
+    "采用宽站距俯卧撑姿势",
+    "将一只手放在背后",
+    "用发力手的指尖支撑",
+    "将胸部向地板降低并推起"
+  ],
+  "aliases": [
+    "单 臂 指尖 推 上"
+  ],
+  "sourceHash": {
+    "name": "c06534d37aa4c2db893850758d8d2ca3b824adcbc0246bbf26deaeee8de466fb",
+    "instructions": "d780d6b59902186f7dfc26f0b6d3f58570fd7b79c278a960c67ca11512794dd1"
+  }
+}

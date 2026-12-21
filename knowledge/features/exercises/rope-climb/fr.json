@@ -1,0 +1,18 @@
+{
+  "name": "Montée de corde",
+  "instructions": [
+    "Tenez-vous debout face à la corde, pieds écartés à largeur d'épaules.",
+    "Saisissez la corde à deux mains, paumes tournées vers vous.",
+    "Fléchissez légèrement les genoux et engagez votre sangle abdominale.",
+    "Tirez-vous vers le haut main après main, en verrouillant avec vos jambes et en utilisant vos pieds pour saisir et pousser pour aider.",
+    "Continuez à grimper jusqu'à atteindre la hauteur souhaitée ou le haut de la corde.",
+    "Pour descendre, inversez le mouvement main après main et contrôlez votre descente ; ne glissez pas."
+  ],
+  "aliases": [
+    "corde montée"
+  ],
+  "sourceHash": {
+    "name": "bd6402c3f1ae562330fd4bad86c21bcab4ac34dd1c32b28a4a9945934c5ac075",
+    "instructions": "b5ec7ba730f4a5ad61972f9a4ca59faddec323cc54431de9e2c15c0154f307ee"
+  }
+}

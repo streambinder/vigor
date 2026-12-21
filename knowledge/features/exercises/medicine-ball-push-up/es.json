@@ -1,0 +1,16 @@
+{
+  "name": "Flexión con balón medicinal",
+  "instructions": [
+    "Coloca una o ambas manos sobre el balón medicinal en posición de flexión, manteniendo el cuerpo en línea recta.",
+    "Baja el pecho hacia el balón con los codos a 45 grados.",
+    "Empuja hacia arriba manteniendo la estabilidad.",
+    "Alterna el balón entre las manos en cada repetición si lo deseas."
+  ],
+  "aliases": [
+    "balón medicinal balón empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "4d6ca748aab281d3b1eed557015b906b4c750682732072c69d01fdd284fd1fe0",
+    "instructions": "b461bdccbf400337a98b324721d70431dbad0d96af38c871ac13d765d81bf158"
+  }
+}

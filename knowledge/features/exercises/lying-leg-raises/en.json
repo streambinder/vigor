@@ -1,0 +1,28 @@
+{
+  "id": "lying-leg-raises",
+  "name": "Lying Leg Raises",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie flat on your back with legs extended",
+    "Place hands under your hips for support",
+    "Raise both legs together to vertical, keeping them straight",
+    "Lower legs back down without touching the floor"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "either"
+}

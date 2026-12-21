@@ -1,0 +1,32 @@
+{
+  "id": "dumbbell-upright-row",
+  "name": "Dumbbell Upright Row",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders",
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a dumbbell in each hand with an overhand grip.",
+    "Let the dumbbells hang in front of your thighs, with your arms fully extended.",
+    "Keeping your back straight and your core engaged, exhale and lift the dumbbells straight up towards your chin, keeping them close to your body and leading with your elbows high and out to the sides.",
+    "Pause for a moment at the top, then inhale and slowly lower the dumbbells back down to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

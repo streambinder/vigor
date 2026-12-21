@@ -1,0 +1,17 @@
+{
+  "name": "Curl de bíceps tumbado de lado con peso corporal",
+  "instructions": [
+    "Túmbate de lado con las piernas extendidas.",
+    "Apoya la cabeza con el brazo y mantén la parte superior del brazo contra el lado del cuerpo con el codo pegado ahí.",
+    "Flexiona el codo para llevar el antebrazo hacia el hombro.",
+    "Haz una pausa en la posición superior y aprieta.",
+    "Baja lentamente el antebrazo de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "peso corporal lateral tumbado bíceps curl"
+  ],
+  "sourceHash": {
+    "name": "baf1699e5088d0d2774ad3c0327d3970506d5e3192688f4c0b25fdb0b8fbcc58",
+    "instructions": "e1e6189831f43cf9de0e68883d69b9fc1a63b82143b093b01305bf5c048ea2cd"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Supination couché avec haltères",
+  "instructions": [
+    "Allongez-vous à plat sur un banc, pieds à plat au sol",
+    "Tenez un haltère dans chaque main, paumes vers le haut et bras complètement tendus",
+    "En gardant les bras immobiles, faites un curl avec les haltères vers vos épaules en contractant vos avant-bras",
+    "Faites une pause un instant en haut, puis abaissez lentement les haltères pour revenir à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère allongé supination"
+  ],
+  "sourceHash": {
+    "name": "176aec4938cf832e32294d0fe6ca38a415ac89b29431cec260b441064a7a9f95",
+    "instructions": "bcc1532a926342c0190c823afdda882a8f6cac2cc6a0950b5dc1f5c0c50407c8"
+  }
+}

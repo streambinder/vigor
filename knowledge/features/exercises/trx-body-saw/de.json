@@ -1,0 +1,16 @@
+{
+  "name": "TRX Body Saw",
+  "instructions": [
+    "Starte im TRX-Plank auf den Unterarmen mit den Füßen in den Schlaufen",
+    "Drücke den Körper nach hinten, indem du durch die Unterarme drückst",
+    "Ziehe den Körper nach vorne, um zum Start zurückzukehren",
+    "Halte den Core angespannt und die Hüften durchgehend auf einer Ebene"
+  ],
+  "aliases": [
+    "trx Körper Säge"
+  ],
+  "sourceHash": {
+    "name": "d8798dd7c759ce55eb640e5f89a4e50242f5b641e4f3b11001c452e0dad8d2a3",
+    "instructions": "d07d95997f5be8b007cd74221391f7caff6459075dd3e593c5ded745b24d0733"
+  }
+}

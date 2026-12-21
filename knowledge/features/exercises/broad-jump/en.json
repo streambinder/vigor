@@ -1,0 +1,34 @@
+{
+  "id": "broad-jump",
+  "name": "Broad Jump",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "plyometric"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "core"
+  ],
+  "instructions": [
+    "Stand at edge of space with feet hip width",
+    "Swing arms back and bend knees",
+    "Explode forward jumping as far as possible",
+    "Land softly and reset"
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

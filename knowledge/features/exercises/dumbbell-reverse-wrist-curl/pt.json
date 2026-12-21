@@ -1,0 +1,17 @@
+{
+  "name": "Rosca de Punho Inversa com Halteres",
+  "instructions": [
+    "Sente-se em um banco ou cadeira com os pés apoiados no chão.",
+    "Segure um haltere em cada mão com pegada por cima, com as palmas viradas para baixo.",
+    "Apoie os antebraços nas coxas, deixando os punhos pendurados na borda.",
+    "Flexione lentamente os punhos para cima sem balançar os pesos, trazendo os halteres em direção ao corpo.",
+    "Faça uma pausa e contraia no topo, depois abaixe lentamente os halteres de volta à posição inicial."
+  ],
+  "aliases": [
+    "halter inverso punho rosca"
+  ],
+  "sourceHash": {
+    "name": "7cdd16897a91490dc322304a4aa69722d5c98966c043d89fb8b38a4fc9fe6c74",
+    "instructions": "6bf2c9f826e8e6010c64769d62db0de64cdcc280b38ff4f5a98f7ac6bc8a1bcd"
+  }
+}

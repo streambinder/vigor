@@ -1,0 +1,30 @@
+{
+  "id": "dumbbell-decline-triceps-extension",
+  "name": "Dumbbell Decline Triceps Extension",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie on a decline bench with your head lower than your feet and hold a dumbbell in each hand, palms facing each other.",
+    "Extend your arms fully, keeping your elbows close to your head.",
+    "Lower the dumbbells slowly behind your head, bending your elbows and controlling the return.",
+    "Pause for a moment, then raise the dumbbells back to the starting position and squeeze your triceps at full extension."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

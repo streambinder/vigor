@@ -1,0 +1,17 @@
+{
+  "name": "Étirement à quatre pattes",
+  "instructions": [
+    "Commencer à quatre pattes avec les mains directement sous les épaules et les genoux directement sous les hanches",
+    "Tendre une jambe droite vers l'arrière, en gardant le genou fléchi et le pied fléchi",
+    "Abaisser lentement les hanches vers le sol, en ressentant un étirement dans les quadriceps",
+    "Tenir cette position pendant 20-30 secondes",
+    "Changer de jambe et répéter l'étirement de l'autre côté"
+  ],
+  "aliases": [
+    "équipe étirement"
+  ],
+  "sourceHash": {
+    "name": "d76ee8d693259a450a4fcf392e6e22d1c1a34a9d8a101550190ed043420fa2d9",
+    "instructions": "396f003678728b0e94c901902ff7323f6bd1365268ebae72f8ea32ed046e78cb"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "dumbbell-standing-overhead-press",
+  "name": "Dumbbell Standing Overhead Press",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a dumbbell in each hand at shoulder level with your palms facing forward. Brace your core and squeeze your glutes.",
+    "Press the dumbbells straight up until your arms are fully extended overhead.",
+    "Pause for a moment at the top.",
+    "Slowly lower the dumbbells back down to shoulder level, controlling the descent."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

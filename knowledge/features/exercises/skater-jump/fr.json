@@ -1,0 +1,16 @@
+{
+  "name": "Saut du patineur",
+  "instructions": [
+    "Tenez-vous debout sur une jambe",
+    "Bondissez latéralement en atterrissant sur le pied opposé",
+    "Balancez la jambe arrière derrière la jambe d'atterrissage",
+    "Bondissez immédiatement de l'autre côté"
+  ],
+  "aliases": [
+    "skater saut"
+  ],
+  "sourceHash": {
+    "name": "0cfc52d60781393fe534bd44ad152845c83076153e05613141805e8780689e5a",
+    "instructions": "0cae08a2f64eb90dae276a50c7e50b60f98bb3946c5090fd822c2c2bcb3b0caf"
+  }
+}

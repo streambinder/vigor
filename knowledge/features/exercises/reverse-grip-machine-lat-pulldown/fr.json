@@ -1,0 +1,17 @@
+{
+  "name": "Tirage vertical à la machine en prise inversée",
+  "instructions": [
+    "Régler la hauteur de l'assise et se placer avec les genoux sous les coussins et les pieds à plat au sol.",
+    "Saisir les poignées en prise en supination, légèrement plus large que la largeur d'épaules.",
+    "S'asseoir buste droit avec la poitrine sortie, les épaules en arrière et une légère cambrure dans les lombaires, en se penchant légèrement en arrière.",
+    "Tirer les poignées vers le bas jusqu'au haut des pectoraux, en resserrant fort les omoplates.",
+    "Faire une pause en bas et contracter fort les grands dorsaux, puis relâcher lentement les poignées pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "inversé prise machine dorsal tirage vertical"
+  ],
+  "sourceHash": {
+    "name": "64515a9a97c3ec0ed29673b3a91c95adc2bba82fc092db3a1c243abb3b58bd33",
+    "instructions": "f802f82dac2f809d4c38870ab9bab33841bd1e32cff0eb004d186412cba04d9e"
+  }
+}

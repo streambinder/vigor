@@ -1,0 +1,17 @@
+{
+  "name": "Développé couché prise serrée barre EZ",
+  "instructions": [
+    "S'allonger à plat sur un banc avec les pieds à plat au sol, rétracter les omoplates, et garder le dos appuyé contre le banc.",
+    "Saisir la barre EZ en prise serrée, mains écartées à largeur d'épaules, paumes vers l'avant.",
+    "Lever la barre du rack et la tenir directement au-dessus des pectoraux avec les bras complètement tendus.",
+    "Lentement descendre la barre vers les pectoraux, en gardant les coudes près du corps à environ 45 degrés, et pause un instant quand elle touche les pectoraux.",
+    "Pousser la barre pour revenir à la position de départ, en poussant avec les pectoraux et en tendant complètement les bras."
+  ],
+  "aliases": [
+    "ez barre serré prise banc développé"
+  ],
+  "sourceHash": {
+    "name": "9dd08193e280462fbae5595d6c9056f262ee51c340153d157c291aa6407512bb",
+    "instructions": "732260f4a680aa72c62ee5674871b3f7d1b9819e4c9bb542f7a168673bd4895b"
+  }
+}

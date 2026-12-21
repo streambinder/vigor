@@ -1,0 +1,19 @@
+{
+  "name": "Stehender Bogenschütze",
+  "instructions": [
+    "Stehe mit den Füßen schulterbreit auseinander und leicht gebeugten Knien",
+    "Strecke deine Arme gerade vor dem Körper auf Schulterhöhe aus, parallel zum Boden",
+    "Rotiere deinen Oberkörper nach rechts, halte deine Arme ausgestreckt und deinen Rücken gerade",
+    "Während du rotierst, strecke deinen rechten Arm nach vorne und deinen linken Arm nach hinten und ahme die Bewegung des Spannens einer Bogensehne nach",
+    "Halte die Position einen Moment, kehre dann zur Startposition zurück",
+    "Wiederhole die Bewegung, rotiere diesmal deinen Oberkörper nach links und strecke deinen linken Arm nach vorne und deinen rechten Arm nach hinten",
+    "Fahre für die gewünschte Anzahl an Wiederholungen mit abwechselnden Seiten fort"
+  ],
+  "aliases": [
+    "stehend archer"
+  ],
+  "sourceHash": {
+    "name": "cf19def2e722b81dd9b65dee2631f8a145d030d659d7d02fd3fa823d83c6c7df",
+    "instructions": "c73294e12ae8553cd06d6707828012d187031621aa5e05db7d984cce93940e24"
+  }
+}

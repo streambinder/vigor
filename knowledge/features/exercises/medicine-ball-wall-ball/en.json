@@ -1,0 +1,34 @@
+{
+  "id": "medicine-ball-wall-ball",
+  "name": "Medicine Ball Wall Ball",
+  "equipment": [
+    "medicine ball"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Squat",
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Hold ball at chest facing wall",
+    "Squat down keeping chest up",
+    "Drive up and throw ball to target on wall",
+    "Catch ball and immediately squat"
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "either"
+}

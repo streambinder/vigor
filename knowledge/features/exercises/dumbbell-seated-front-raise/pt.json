@@ -1,0 +1,16 @@
+{
+  "name": "Elevação frontal sentado com halteres",
+  "instructions": [
+    "Sente-se em um banco com os pés planos no chão e um haltere em cada mão, apoiados nas coxas.",
+    "Mantenha as costas retas e o core contraído.",
+    "Eleve os halteres na frente com as palmas viradas para baixo e os braços levemente flexionados, sem balançar os pesos, até ficarem no nível dos ombros.",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente os halteres de volta à posição inicial."
+  ],
+  "aliases": [
+    "halter sentado frontal elevação"
+  ],
+  "sourceHash": {
+    "name": "a3e1529fc1de471d1ab191cf66e0648433e32560493a8d1fcd063481dc08ab58",
+    "instructions": "c58bdb3b2ee81c1b1429179b79e217f74144225ff94cd2f1e8de7d59dfb649e2"
+  }
+}

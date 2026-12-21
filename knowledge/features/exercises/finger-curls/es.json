@@ -1,0 +1,16 @@
+{
+  "name": "Curl de dedos",
+  "instructions": [
+    "Siéntate en un banco con los pies planos en el suelo y sujeta una barra con agarre supino, palmas hacia arriba.",
+    "Apoya los antebrazos en los muslos, dejando que las muñecas cuelguen del borde.",
+    "Lentamente enrosca los dedos hacia las palmas, aprieta la barra con fuerza sin balancear el peso.",
+    "Mantén la contracción un momento, luego lentamente libera los dedos de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "dedo curl"
+  ],
+  "sourceHash": {
+    "name": "8ce726076b0406a6d9030142cd36bab737e0597aad0840f93c72e1a6025b412f",
+    "instructions": "e4633a66d9d27cb645492645f5c189ccddfe0045a4d84e11dad4854058c92f20"
+  }
+}

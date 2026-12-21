@@ -1,0 +1,16 @@
+{
+  "name": "Levée de coude - Pompe inversée",
+  "instructions": [
+    "S'allonger sur le ventre au sol avec les jambes tendues et les mains directement sous les épaules.",
+    "Engager la sangle abdominale et pousser dans les paumes pour lever le haut du corps du sol, en gardant les coudes près du corps.",
+    "Pause en haut un instant, en contractant fort les muscles du haut du dos.",
+    "Lentement redescendre le corps jusqu'à ce que les pectoraux touchent le sol."
+  ],
+  "aliases": [
+    "coude soulevé inversé poussée haut"
+  ],
+  "sourceHash": {
+    "name": "e93c4fe9421ebf608adb8de383ac97287dd49cbd76d2ba9397768f338d9fd517",
+    "instructions": "f7bf831f4dfcbbae70c872845817b69ab5ced85a85319cedb214dea8838f667e"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Écarté bas à la poulie",
+  "instructions": [
+    "Attache les poignées aux poulies basses d'une poulie et sélectionne un poids adapté.",
+    "Debout au milieu de la machine, pieds écartés à largeur d'épaules et genoux légèrement fléchis.",
+    "Saisis les poignées en prise en pronation et tends tes bras sur les côtés, en gardant tes coudes légèrement fléchis.",
+    "En gardant le contrôle, amène lentement tes bras devant toi en mouvement balayé, en les croisant devant ton corps.",
+    "Pause un instant au sommet du mouvement et contracte fort tes pectoraux.",
+    "Inverse le mouvement et reviens lentement avec tes bras à la position de départ, en contrôlant l'étirement et en gardant la tension sur tes pectoraux tout du long."
+  ],
+  "aliases": [
+    "poulie bas écarté"
+  ],
+  "sourceHash": {
+    "name": "829ebace1064dbe495006954d22bdbf7148b2e87956429000d4cc0edd4c40183",
+    "instructions": "728092f7f188b64794decc8bf8dcb025e1e916dc9b8f452f356fdf44e3099faa"
+  }
+}

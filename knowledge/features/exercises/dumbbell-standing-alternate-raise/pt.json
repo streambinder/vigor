@@ -1,0 +1,19 @@
+{
+  "name": "Elevação Alternada em Pé com Halteres",
+  "instructions": [
+    "Fique com os pés afastados na largura dos ombros, segurando um haltere em cada mão com as palmas das mãos viradas para o corpo",
+    "Mantenha as costas retas e o core contraído",
+    "Eleve um haltere para o lado, mantendo o braço reto e a palma da mão virada para baixo",
+    "Continue elevando até o braço ficar paralelo ao chão",
+    "Faça uma pausa por um momento no topo, depois desça lentamente o haltere de volta à posição inicial",
+    "Repita com o outro braço",
+    "Alterne entre os braços pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter em pé alternado elevação"
+  ],
+  "sourceHash": {
+    "name": "981b28095f570c30426a6ec8c61232853830b4398ff0f3d9c48c639298c82eea",
+    "instructions": "5914b6c1325fe789c7fc96f8c7b010769b76e309d35b140ad04ab7f1e893bb71"
+  }
+}

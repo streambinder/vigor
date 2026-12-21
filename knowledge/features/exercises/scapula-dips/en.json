@@ -1,0 +1,33 @@
+{
+  "id": "scapula-dips",
+  "name": "Scapula Dips",
+  "equipment": [
+    "dip station"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and your arms extended in front of you.",
+    "Bend your knees slightly and hinge forward at the hips, keeping your back straight.",
+    "Lower your body by bending your elbows, keeping them tracking back until your upper arms are parallel, and retract your shoulder blades as if squeezing a pencil between them.",
+    "Pause at the bottom, then push through your hands to extend your elbows and return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

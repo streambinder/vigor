@@ -1,0 +1,17 @@
+{
+  "name": "Kabelzug Frontheben",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und greife den Kabelzug-Griff im Obergriff.",
+    "Halte deinen Rücken gerade und deinen Core angespannt.",
+    "Hebe den Kabelzug-Griff vor dem Körper, ohne das Gewicht zu schwingen, halte deine Arme gerade und deine Handflächen nach unten.",
+    "Hebe weiter, bis deine Arme parallel zum Boden sind.",
+    "Mache eine Pause für einen Moment oben, senke dann den Kabelzug-Griff langsam zur Startposition ab."
+  ],
+  "aliases": [
+    "Kabelzug vorne Heben"
+  ],
+  "sourceHash": {
+    "name": "8c99de5f638c16a67f1695c9e8e01600e551ad40dfbcd7f0607c77e11638b680",
+    "instructions": "d747ee547ce27a7152161c675360504c16392f5ef76f393278191f7c684c1e9c"
+  }
+}

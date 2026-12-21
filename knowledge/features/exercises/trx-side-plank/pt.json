@@ -1,0 +1,16 @@
+{
+  "name": "Prancha Lateral TRX",
+  "instructions": [
+    "Coloque os pés nas alças e assuma uma prancha lateral.",
+    "Empilhe os pés ou escalone-os para equilíbrio.",
+    "Mantenha o corpo em linha reta, contraindo os glúteos e travando o abdômen sem deixar os quadris afundarem.",
+    "Segure pela duração desejada, depois troque de lado."
+  ],
+  "aliases": [
+    "trx lateral prancha"
+  ],
+  "sourceHash": {
+    "name": "fc03bd101182c8ef8f06b6c5fbf07d43db7447557318f3a86cdd489dfa6facac",
+    "instructions": "7917e9cb0cfc9b40b061e8d1a415a9fe24e0d6eb79e99c130b90c4d413ade490"
+  }
+}

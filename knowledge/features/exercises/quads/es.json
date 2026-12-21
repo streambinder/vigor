@@ -1,0 +1,18 @@
+{
+  "name": "Cuádriceps",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros",
+    "Baja el cuerpo flexionando las rodillas y empujando las caderas hacia atrás como si te sentaras en una silla",
+    "Mantén el pecho erguido y la espalda recta",
+    "Baja hasta que los muslos estén paralelos al suelo",
+    "Empuja con los talones para volver a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "cuádriceps"
+  ],
+  "sourceHash": {
+    "name": "444ef7eaa4a14bd503241e54e36da16cfcddea9175c02ffd77ad108afd6007bd",
+    "instructions": "a8328bd6fb7f84aa8da67bc636067e7b89ac132931a56f786c1b825f05e29feb"
+  }
+}

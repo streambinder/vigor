@@ -1,0 +1,18 @@
+{
+  "name": "Sit-up assistito",
+  "instructions": [
+    "Siediti sul bordo di una panca o fai tenere i piedi fermi a qualcuno",
+    "Sdraiati supino con le ginocchia piegate e i piedi appoggiati sul pavimento",
+    "Metti le mani dietro la testa con i gomiti rivolti verso l'esterno",
+    "Contraendo gli addominali, solleva lentamente la parte superiore del corpo dal pavimento, curvando in avanti fino a portare il busto a un angolo di 45 gradi",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente la parte superiore del corpo tornando alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "assistito seduta su"
+  ],
+  "sourceHash": {
+    "name": "68451f0f7774a278052c44ce87b5465e96f5af10c427453500fe7d737bdee466",
+    "instructions": "8d3acdd6db74d3ec9f84877912211b2e0ff9feba7c58b7b732bf42be0b4f7417"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Hüftbeuger-Dehnung kniend",
+  "instructions": [
+    "Knie in Ausfallschritt-Position",
+    "Schiebe die Hüften nach vorne und halte den Oberkörper aufrecht",
+    "Spüre die Dehnung im Hüftbeuger des hinteren Beins",
+    "Halten und die Seite wechseln"
+  ],
+  "aliases": [
+    "kniend Hüfte Beuger Dehnung"
+  ],
+  "sourceHash": {
+    "name": "ee2a590c3d87a0887929a4f2fb8d854f7c81b87102dbd3e519a6da99260439e9",
+    "instructions": "e72a59870a8e9302b07a220ff67cd1d516f68ea7fc0ef1b6ea75267dc5a1d677"
+  }
+}

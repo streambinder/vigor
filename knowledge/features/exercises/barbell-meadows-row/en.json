@@ -1,0 +1,31 @@
+{
+  "id": "barbell-meadows-row",
+  "name": "Barbell Meadows Row",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Set the barbell in a landmine or corner.",
+    "Stand perpendicular to it and hinge forward, keeping your chest tall.",
+    "Row the end of the bar to your hip with your outside arm, squeezing your shoulder blades together.",
+    "Control the return to the starting position.",
+    "Switch sides after your reps."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "lying-quad-stretch",
+  "name": "Lying Quad Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie on your side with your legs stacked and head resting on your arm",
+    "Bend your top knee and grab your ankle with your top hand",
+    "Gently pull your heel toward your glute while keeping hips stacked",
+    "Avoid rotating your pelvis or arching your back",
+    "Hold for 20-30 seconds, then switch sides"
+  ],
+  "difficulty": 20,
+  "is_mobility": true,
+  "mode": "duration"
+}

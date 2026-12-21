@@ -1,0 +1,16 @@
+{
+  "name": "Lever Hüftadduktion sitzend",
+  "instructions": [
+    "Stelle die Sitzhöhe ein und positioniere dich auf der Maschine mit deinem Rücken gegen die Rückenlehne.",
+    "Stelle deine Füße auf die Fußstützen und greife die Griffe für Stabilität.",
+    "Spanne deine Adduktorenmuskeln an und bringe deine Beine langsam zusammen, wobei du deine inneren Oberschenkel zusammen anspannst.",
+    "Halte die Anspannung am Höhepunkt für einen Moment und kehre dann langsam kontrolliert zur Startposition zurück."
+  ],
+  "aliases": [
+    "Maschine sitzend Hüfte Adduktion"
+  ],
+  "sourceHash": {
+    "name": "31bfa40157072eee0c3982b70d84764242dcd7965f20195cb51c1985e43d73e8",
+    "instructions": "7a2df88b1bfc8fcd3e2ddb9b639a798c86f1b8d246a8b67c973e1a00c255a14f"
+  }
+}

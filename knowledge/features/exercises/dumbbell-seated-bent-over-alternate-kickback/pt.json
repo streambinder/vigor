@@ -1,0 +1,18 @@
+{
+  "name": "Kickback de tríceps alternado sentado curvado com halteres",
+  "instructions": [
+    "Sente-se em um banco com um haltere em cada mão, palmas das mãos viradas para dentro",
+    "Curve-se para a frente pela cintura, mantendo as costas retas e paralelas ao chão",
+    "Estenda um braço reto para trás, mantendo-o próximo ao corpo, até o braço ficar totalmente estendido",
+    "Faça uma pausa por um momento, depois abaixe lentamente o haltere de volta à posição inicial",
+    "Repita com o outro braço",
+    "Continue alternando os braços pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter sentado flexionado alternado coice"
+  ],
+  "sourceHash": {
+    "name": "580d3c4c11b6cc1d67fcaf25a470cb8fbf8e25be6bfa22c7a19731142be6a321",
+    "instructions": "dd123abff6cb12dd6255477b4b8ee267574e9162fd617827b3232ca59e961b9a"
+  }
+}

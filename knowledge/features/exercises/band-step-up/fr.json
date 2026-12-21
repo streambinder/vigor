@@ -1,0 +1,17 @@
+{
+  "name": "Step-up avec élastique",
+  "instructions": [
+    "Place un élastique autour des cuisses, juste au-dessus des genoux, et tiens-toi face à un step ou une plateforme, pieds écartés à largeur de hanches et buste droit.",
+    "Monte sur la plateforme avec le pied droit, en poussant dans le pied du dessus et dans le talon.",
+    "Tends la jambe gauche derrière toi, en la gardant droite.",
+    "Redescends le pied gauche au sol, en contrôlant la descente.",
+    "Répète en montant sur la plateforme avec le pied gauche, puis continue en alternance."
+  ],
+  "aliases": [
+    "élastique step haut"
+  ],
+  "sourceHash": {
+    "name": "ebef96e5403ebf962de3d09c1ff777a9894ddca7bacb9123f8cae750db88a9d6",
+    "instructions": "36f2afb8e76b0bbeaedd863819a3e39e7b34bbba9778bfc9df1398f69b6b95d3"
+  }
+}

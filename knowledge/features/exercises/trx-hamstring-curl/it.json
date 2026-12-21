@@ -1,0 +1,16 @@
+{
+  "name": "Curl per femorali TRX",
+  "instructions": [
+    "Sdraiati sulla schiena con i talloni nelle cinghie TRX.",
+    "Solleva le anche dal pavimento per formare un ponte.",
+    "Porta i talloni verso i glutei e contrai in alto.",
+    "Distendi le gambe."
+  ],
+  "aliases": [
+    "trx femorale curl"
+  ],
+  "sourceHash": {
+    "name": "8a06b3c3cdf33b4e4111fb3805af35755a5bf4ab750a2501472a93ea4e452990",
+    "instructions": "e8736647a79d4369db3da489cecbce1e4446a66d8d1b3b0f7048e17b50f49a8f"
+  }
+}

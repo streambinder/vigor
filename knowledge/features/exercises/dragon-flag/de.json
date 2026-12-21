@@ -1,0 +1,16 @@
+{
+  "name": "Dragon Flag",
+  "instructions": [
+    "Lege dich auf die Bank und greife sie fest hinter deinem Kopf, wobei du deinen Core anspannst.",
+    "Hebe deinen gesamten Körper, bis er vertikal ist, und halte ihn starr wie ein Brett.",
+    "Senke deinen Körper kontrolliert in einer geraden Linie ab, ohne zusammenzufallen.",
+    "Stoppe unten, wobei nur deine Schultern die Bank berühren."
+  ],
+  "aliases": [
+    "dragon Flagge"
+  ],
+  "sourceHash": {
+    "name": "7bbe4f03e6faea1d14c267628732b0f67a1d2732337b3bd5e5672dac64eb17e6",
+    "instructions": "1c5a2bc293fd425b98438c6164590d85f78172cdd17f2f10cc4ea1eb29977286"
+  }
+}

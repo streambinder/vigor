@@ -1,0 +1,17 @@
+{
+  "name": "Press de banca con giro con mancuernas",
+  "instructions": [
+    "Túmbate plano sobre un banco con los pies planos en el suelo, la espalda presionada contra el banco y los omóplatos retraídos.",
+    "Mantén una mancuerna en cada mano con agarre prono, con las palmas hacia fuera, alejadas de ti, y extiende los brazos rectos hacia arriba sobre el pecho con una ligera flexión en los codos.",
+    "Baja las mancuernas hacia el pecho con los codos a 45 grados y cerca del cuerpo, girando las muñecas para que las palmas queden hacia ti abajo.",
+    "Haz una pausa un momento abajo.",
+    "Empuja las mancuernas de vuelta a la posición inicial, empujando con el pecho y girando las muñecas de nuevo para que las palmas queden hacia fuera, alejadas de ti."
+  ],
+  "aliases": [
+    "mancuerna con giro banco press"
+  ],
+  "sourceHash": {
+    "name": "3f3ed1ed6d35a56156933844775914e2b21bd2457c3401f98774a0aacbabe67a",
+    "instructions": "e3e8e2235b46fe04eb70fb5ed53c68bd00425b486de1a6adf99863430b3ddaa9"
+  }
+}

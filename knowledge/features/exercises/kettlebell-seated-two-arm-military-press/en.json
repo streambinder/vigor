@@ -1,0 +1,33 @@
+{
+  "id": "kettlebell-seated-two-arm-military-press",
+  "name": "Kettlebell Seated Two Arm Military Press",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Sit on a bench with your back straight and feet flat on the ground, bracing your core and squeezing your glutes.",
+    "Hold a kettlebell in each hand at shoulder level with your palms facing forward.",
+    "Press the kettlebells straight up overhead by extending your arms fully.",
+    "Pause for a moment at the top, then slowly lower the kettlebells back to shoulder level."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

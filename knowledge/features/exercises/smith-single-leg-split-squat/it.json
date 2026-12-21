@@ -1,0 +1,17 @@
+{
+  "name": "Split squat a una gamba al multipower",
+  "instructions": [
+    "Posizionati davanti al multipower con i piedi alla larghezza spalle e tieni la barra per la stabilità.",
+    "Posiziona un piede dietro di te su una panca o uno step, con le punte dei piedi rivolte in avanti.",
+    "Mantieni il petto in fuori, il core contratto e la schiena dritta mentre pieghi il ginocchio anteriore e scendi in un affondo, spingendo il ginocchio fuori sopra le punte dei piedi.",
+    "Fai una pausa per un momento in basso.",
+    "Spingi attraverso tutto il piede anteriore, spingendo dal tallone, per tornare alla posizione di partenza, poi cambia gamba dopo le tue ripetizioni."
+  ],
+  "aliases": [
+    "smith singolo gamba divaricato squat"
+  ],
+  "sourceHash": {
+    "name": "8a3ae9a2e0f743460bca2f03c55cb7c6c108d94e50170dd6f2e4c5b702452ad3",
+    "instructions": "f307c6d1788bfa6cd8b2db3cf95c5797f5f1377f9bc73a1e51f26e5778bb0829"
+  }
+}

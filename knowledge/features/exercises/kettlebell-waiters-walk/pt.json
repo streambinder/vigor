@@ -1,0 +1,16 @@
+{
+  "name": "Caminhada do Garçom com Kettlebell",
+  "instructions": [
+    "Segure o kettlebell acima da cabeça com um braço",
+    "Caminhe para a frente mantendo o lockout acima da cabeça",
+    "Mantenha o ombro encaixado para baixo",
+    "Troque de lado depois da distância"
+  ],
+  "aliases": [
+    "kettlebell waiters caminhada"
+  ],
+  "sourceHash": {
+    "name": "07749837999515cb9ae391aef8cb81760e80067b0e024df568b522d5097cca07",
+    "instructions": "324f208c671ed18fb3becc6ae72a0376d70ecea9050c78cdb2d0033a2558ea67"
+  }
+}

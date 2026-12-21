@@ -1,0 +1,35 @@
+{
+  "id": "spell-caster",
+  "name": "Spell Caster",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "core",
+    "back"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and hold a dumbbell in one hand",
+    "Bend your knees slightly and hinge forward at the waist, keeping your back straight",
+    "Extend your arm with the dumbbell towards the opposite foot, rotating your torso as you do so",
+    "Return to the starting position and repeat on the other side",
+    "Continue alternating sides for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

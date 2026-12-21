@@ -1,0 +1,19 @@
+{
+  "name": "Curl per bicipiti da sdraiato ai cavi",
+  "instructions": [
+    "Collega una barra dritta a una macchina ai cavi con puleggia bassa.",
+    "Sdraiati supino su una panca piana con i piedi piatti sul pavimento.",
+    "Afferra la barra con presa supina, mani larghezza spalle.",
+    "Distendi completamente le braccia, mantenendo i gomiti bloccati lungo i fianchi.",
+    "Mantenendo le braccia ferme e senza oscillare il peso, espira e fai un curl con la barra verso le spalle.",
+    "Fai una pausa per un momento in alto, contraendo i bicipiti.",
+    "Inspira e abbassa lentamente la barra tornando alla posizione di partenza, distendendo completamente le braccia."
+  ],
+  "aliases": [
+    "cavo sdraiato bicipiti curl"
+  ],
+  "sourceHash": {
+    "name": "1da1aebd98ed26822bc7eb6aab33fddd06935a96c97643610e22a2d6a9c65b23",
+    "instructions": "be6a33b5bfc98159523d2f89c76795732b1a95a5934169634ec76ca7e5f15ddd"
+  }
+}

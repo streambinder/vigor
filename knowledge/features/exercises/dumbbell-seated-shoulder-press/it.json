@@ -1,0 +1,17 @@
+{
+  "name": "Shoulder press da seduto con manubri",
+  "instructions": [
+    "Siediti su una panca con un manubrio in ogni mano, appoggiati sulle cosce.",
+    "Solleva i manubri all'altezza delle spalle, palmi rivolti in avanti.",
+    "Spingi i manubri dritti in alto finché le braccia sono completamente distese sopra la testa.",
+    "Pausa per un momento in alto, poi abbassa lentamente i manubri all'altezza delle spalle."
+  ],
+  "aliases": [
+    "manubrio seduto spalla spinta",
+    "lento avanti"
+  ],
+  "sourceHash": {
+    "name": "7b899333c3b2eff6fad5500cddcf2cc38619a29dbeb76f9478c85ede4322ebfc",
+    "instructions": "4063bce0b034d487457a89ef5b774a34d159be77b1d8d807bc86570da5e30eed"
+  }
+}

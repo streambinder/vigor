@@ -1,0 +1,16 @@
+{
+  "name": "Vogata alta TRX",
+  "instructions": [
+    "Rivolgiti verso l'ancoraggio e inclinati indietro tenendo le maniglie, mantenendo il petto alto.",
+    "Inizia con le braccia distese sopra la testa in diagonale.",
+    "Tira il corpo in alto guidando con i gomiti alti, contraendo le scapole insieme.",
+    "Scendi con controllo."
+  ],
+  "aliases": [
+    "trx alto rematore"
+  ],
+  "sourceHash": {
+    "name": "e981d786224ae90bdb11fd6ccee4c409dd21990579a0486c3ca9bb6b6007212c",
+    "instructions": "96f89ffe78de77bde5abbb7650f72dbd6bf2dc71ac6e0c989706408abdc235f0"
+  }
+}

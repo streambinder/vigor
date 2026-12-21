@@ -1,0 +1,18 @@
+{
+  "name": "Soulevé de terre à levier",
+  "instructions": [
+    "Règle la hauteur de l'assise et la plateforme pour les pieds à la position souhaitée.",
+    "Assieds-toi sur la machine avec le dos contre le coussin et les pieds à plat sur la plateforme pour les pieds.",
+    "Saisis les poignées ou les côtés de l'assise pour la stabilité.",
+    "Engage tes fessiers et tes ischio-jambiers et pousse dans les talons pour soulever la charge, en gardant le dos droit et en évitant d'arrondir tes épaules.",
+    "Tends complètement tes hanches en haut du mouvement, en contractant fort tes fessiers.",
+    "Redescends la charge de façon contrôlée, en gardant la tension sur tes fessiers et tes ischio-jambiers."
+  ],
+  "aliases": [
+    "machine soulevé de terre"
+  ],
+  "sourceHash": {
+    "name": "9d1f316e8fdde2649331e62035de8959ce36f7752a3143e474f4ddb59ec9bb2c",
+    "instructions": "88bca4d6db449959911abb03ace7ee0ae0c14bd947591278e0e6431673b91147"
+  }
+}

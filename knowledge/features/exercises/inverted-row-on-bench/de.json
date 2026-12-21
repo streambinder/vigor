@@ -1,0 +1,18 @@
+{
+  "name": "Umgekehrtes Rudern an der Bank",
+  "instructions": [
+    "Stelle eine Bank auf eine Höhe ein, die es deinem Körper erlaubt, frei darunter zu hängen.",
+    "Lege dich mit dem Gesicht nach oben auf den Boden mit deinem Kopf zur Bank.",
+    "Greife nach oben und greife die Bank im Obergriff, etwas weiter als schulterbreit auseinander.",
+    "Positioniere deinen Körper so, dass deine Fersen auf dem Boden sind und deine Arme vollständig gestreckt sind.",
+    "Spanne deinen Core an, halte deine Brust raus und spanne deine Schulterblätter zusammen, während du deine Brust nach oben zur Bank ziehst.",
+    "Mache oben kurz eine Pause, dann senke deinen Körper langsam zurück in die Startposition ab."
+  ],
+  "aliases": [
+    "umgekehrt Rudern Bank"
+  ],
+  "sourceHash": {
+    "name": "d0e922deff55f2bf17dc7676c62cb952fc74837897fa9882c4c088f71cd095a0",
+    "instructions": "e9436e0c6d142f45e162d2b8210d5199bb94933cf220d82e3ec9459cb1eb497c"
+  }
+}

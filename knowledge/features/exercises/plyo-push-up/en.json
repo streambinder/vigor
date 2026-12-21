@@ -1,0 +1,35 @@
+{
+  "id": "plyo-push-up",
+  "name": "Plyo Push Up",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "plyometric"
+  ],
+  "muscles": [
+    "chest",
+    "arms"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders",
+    "arms"
+  ],
+  "instructions": [
+    "Start in a high plank position with your hands slightly wider than shoulder-width apart.",
+    "Lower your chest to touch the floor by bending your elbows at 45 degrees, keeping your body in a straight line.",
+    "Push explosively off the ground, using your chest muscles to propel your upper body off the ground.",
+    "Land softly with your hands back in the starting position."
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps"
+}

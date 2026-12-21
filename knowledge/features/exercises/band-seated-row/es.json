@@ -1,0 +1,16 @@
+{
+  "name": "Remo sentado con banda elástica",
+  "instructions": [
+    "Siéntate con las piernas extendidas y la banda elástica alrededor de los pies, manteniendo el pecho erguido.",
+    "Sujeta los agarres con los brazos extendidos.",
+    "Tira de los agarres hacia los lados de las costillas, apretando los omóplatos entre sí.",
+    "Extiende los brazos con control."
+  ],
+  "aliases": [
+    "banda sentado remo"
+  ],
+  "sourceHash": {
+    "name": "75128e2b858530842a4e8369f0fc13b72f82d832b1b3dca462af33294754d45b",
+    "instructions": "ba8039b928e99f06eb046b4d57209208b2d72167e2c58df755f3fa2642c865bf"
+  }
+}

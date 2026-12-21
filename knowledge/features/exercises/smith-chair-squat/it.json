@@ -1,0 +1,18 @@
+{
+  "name": "Squat alla Sedia al Multipower",
+  "instructions": [
+    "Regola la barra del multipower a un'altezza comoda.",
+    "Stai in piedi con i piedi alla larghezza spalle e le punte dei piedi leggermente rivolte in fuori.",
+    "Posiziona la barra sulla parte alta della schiena, appoggiandola sui trapezi.",
+    "Contrai il core e mantieni il petto in fuori mentre ti abbassi lentamente flettendo le ginocchia e le anche, spingendo le ginocchia in fuori oltre le punte dei piedi.",
+    "Continua ad abbassarti finché le cosce sono parallele al suolo, o quanto più in basso riesci comodamente.",
+    "Fai una pausa per un momento, poi spingi da tutto il piede per tornare alla posizione di partenza."
+  ],
+  "aliases": [
+    "smith sedia squat"
+  ],
+  "sourceHash": {
+    "name": "682c11b7c45eac9da7931f44ad8d175d75424744614aa45abfc009619c84db2b",
+    "instructions": "52b2a0d6736a30f854361478c081aea896965051aebe5658a23e108aa224546c"
+  }
+}

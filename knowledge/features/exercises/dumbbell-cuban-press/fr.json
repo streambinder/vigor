@@ -1,0 +1,17 @@
+{
+  "name": "Développé cubain avec haltères",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules, en tenant un haltère dans chaque main à hauteur des épaules, paumes vers le bas",
+    "En gardant la sangle abdominale engagée et les coudes légèrement fléchis, poussez les haltères vers le haut et au-dessus de la tête jusqu'à ce que les bras soient complètement tendus",
+    "Tournez les poignets pour que les paumes soient vers l'avant",
+    "Redescendez lentement les haltères à la position de départ, en tournant les poignets pour revenir à la position de départ pendant la descente",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère cuban développé"
+  ],
+  "sourceHash": {
+    "name": "26dcd18e4b794e0020a17c45c8a7d58a3f208383adbe0319e80f89d3e34823fc",
+    "instructions": "2396e04eac2b8df0df892baa4d5c19d2e6ec23eb3b611fe8dd1c2982dbba526e"
+  }
+}

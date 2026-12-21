@@ -1,0 +1,19 @@
+{
+  "name": "Curl inversé à la poulie",
+  "instructions": [
+    "Fixez une barre droite à une poulie basse.",
+    "Tenez-vous debout face à la machine, les pieds écartés à largeur d'épaules et les genoux légèrement fléchis.",
+    "Saisissez la barre avec une prise en pronation, les mains écartées à largeur d'épaules.",
+    "Gardez les coudes collés le long du corps et les bras immobiles pendant tout l'exercice.",
+    "Expirez et effectuez un curl de la barre vers les épaules sans balancer la charge, en contractant les biceps.",
+    "Faites une pause un instant en haut, en contractant fort les biceps.",
+    "Inspirez et abaissez lentement la barre jusqu'à la position de départ, en tendant complètement les bras."
+  ],
+  "aliases": [
+    "poulie inversé curl"
+  ],
+  "sourceHash": {
+    "name": "89cd465220d4a98ce47b75b267eb7a3dd0f097e5d0d4dac5b846989f510aad2a",
+    "instructions": "91ccdbe0a3ec00a581f38c7884e133b0d61aa57df2e9590e401177146dad6233"
+  }
+}

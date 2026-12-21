@@ -1,0 +1,16 @@
+{
+  "name": "Elevação de joelhos no mergulho nas paralelas",
+  "instructions": [
+    "Sustente o corpo nas barras paralelas para mergulho com os braços estendidos",
+    "Levante os joelhos dobrados em direção ao peitoral",
+    "Abaixe as pernas de volta com controle",
+    "Mantenha a parte superior do corpo estável durante todo o movimento"
+  ],
+  "aliases": [
+    "mergulho joelho elevações"
+  ],
+  "sourceHash": {
+    "name": "e442231f92ac690028230abe03421b55704e9ff37cda581a0d727efb1ed183e7",
+    "instructions": "9c5ee9e25f4abe52e00c676326e594ef1bb847ade14491886c4962e4288557af"
+  }
+}

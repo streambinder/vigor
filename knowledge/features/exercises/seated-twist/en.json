@@ -1,0 +1,32 @@
+{
+  "id": "seated-twist",
+  "name": "Seated Twist",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "core"
+  ],
+  "movementPattern": [
+    "Rotation",
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Sit with one leg extended, other foot outside opposite knee",
+    "Rotate torso toward bent knee",
+    "Use opposite elbow against knee for leverage",
+    "Hold and switch sides"
+  ],
+  "difficulty": 30,
+  "is_mobility": true,
+  "mode": "reps"
+}

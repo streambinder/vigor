@@ -1,0 +1,16 @@
+{
+  "name": "Press de cotovelos deitado com halteres",
+  "instructions": [
+    "Deite-se reto em um banco com um haltere em cada mão, palmas viradas uma para a outra e braços estendidos retos acima do seu peitoral",
+    "Abaixe os halteres em direção aos seus ombros dobrando os cotovelos, mantendo os braços imóveis",
+    "Faça uma pausa por um momento na parte inferior, depois empurre os halteres de volta para cima até a posição inicial estendendo os cotovelos",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter deitado cotovelo press"
+  ],
+  "sourceHash": {
+    "name": "ee646197ab879003d3e83059f9b1de9a874fa499712f97cc344a972e80d56450",
+    "instructions": "dc78bd383b4a784df1aba624154dffa44b08d1fb60935e32e8eace926b40cc9b"
+  }
+}

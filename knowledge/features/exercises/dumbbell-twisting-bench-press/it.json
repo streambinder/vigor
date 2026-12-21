@@ -1,0 +1,17 @@
+{
+  "name": "Panca piana con rotazione con manubri",
+  "instructions": [
+    "Sdraiati su una panca piana con i piedi piatti a terra, la schiena premuta contro la panca e le scapole retratte.",
+    "Tieni un manubrio in ciascuna mano con presa prona, palmi rivolti lontano da te, e distendi le braccia dritte sopra il petto con i gomiti leggermente flessi.",
+    "Abbassa i manubri verso il petto con i gomiti a 45 gradi e vicini al corpo, ruotando i polsi in modo che i palmi siano rivolti verso di te in basso.",
+    "Fai una pausa per un momento in basso.",
+    "Spingi i manubri di nuovo in alto alla posizione di partenza, spingendo dal petto e ruotando di nuovo i polsi in modo che i palmi siano rivolti lontano da te."
+  ],
+  "aliases": [
+    "manubrio con torsione panca spinta"
+  ],
+  "sourceHash": {
+    "name": "3f3ed1ed6d35a56156933844775914e2b21bd2457c3401f98774a0aacbabe67a",
+    "instructions": "e3e8e2235b46fe04eb70fb5ed53c68bd00425b486de1a6adf99863430b3ddaa9"
+  }
+}

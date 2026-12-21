@@ -1,0 +1,15 @@
+{
+  "name": "Step adelante y atrás",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros",
+    "Da un paso adelante con el pie derecho, flexionando la rodilla y bajando tu cuerpo a una posición de zancada",
+    "Impúlsate con el pie derecho y vuelve a la posición inicial",
+    "Repite el movimiento con el pie izquierdo, alternando las piernas con cada paso",
+    "Sigue dando pasos adelante y atrás, manteniendo un ritmo constante",
+    "Repite durante la duración o el número deseado de repeticiones"
+  ],
+  "sourceHash": {
+    "name": "899df867c06b27949ed916bcbd3861284c4f56a689a6756eab748ef78480361c",
+    "instructions": "d0484e49eeab6305e30a4d0886c38ba3d1fbc3476e4cfc541b70ab7830809e70"
+  }
+}

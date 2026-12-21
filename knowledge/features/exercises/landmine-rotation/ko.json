@@ -1,0 +1,16 @@
+{
+  "name": "랜드마인 로테이션",
+  "instructions": [
+    "바벨을 양손으로 뻗은 상태로 잡으세요",
+    "바를 한쪽 고관절에서 반대쪽 머리 위로 회전하세요",
+    "동작의 호를 컨트롤하세요",
+    "반대로 하고 반복하세요"
+  ],
+  "aliases": [
+    "landmine 로테이션"
+  ],
+  "sourceHash": {
+    "name": "27af2524258d6193cacd9c2b2d9eeaffd6e6f3d0916bb8a77c026c9956ff7866",
+    "instructions": "0f2302687b602d34c6a3c60fecb3eca81f924f8305922ce5e6e733edaea80844"
+  }
+}

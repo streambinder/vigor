@@ -1,0 +1,17 @@
+{
+  "name": "Langhantel Hack Squat",
+  "instructions": [
+    "Stelle dich mit deinen Füßen schulterbreit auseinander und deinen Zehen leicht nach außen gedreht hin.",
+    "Halte die Langhantel hinter deinen Beinen und lege sie auf deinen oberen Oberschenkeln ab.",
+    "Senke deinen Körper, indem du dich in den Knien und Hüften beugst, halte deinen Rücken gerade und deine Brust raus und drücke deine Knie über deine Zehen nach außen.",
+    "Senke dich weiter ab, bis deine Oberschenkel parallel zum Boden sind, oder so tief, wie du bequem gehen kannst.",
+    "Pause für einen Moment, dann drücke über deine Fersen, um zur Startposition zurückzukehren."
+  ],
+  "aliases": [
+    "Langhantel hack Kniebeuge"
+  ],
+  "sourceHash": {
+    "name": "4e3f373710cdc5aec998c9826422fe3973ca6343ceb114c02816637d01041294",
+    "instructions": "11825c23353cf07222f334e8aff7e1a9db638b6cd77caad77367738d9e40dacf"
+  }
+}

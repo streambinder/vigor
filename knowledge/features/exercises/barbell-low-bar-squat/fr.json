@@ -1,0 +1,16 @@
+{
+  "name": "Squat low bar à la barre",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules et barre reposant sur le haut de votre dos.",
+    "En gardant la poitrine sortie et la sangle abdominale engagée, descendez lentement en pliant vos genoux et en poussant vos hanches vers l'arrière, en poussant vos genoux vers l'extérieur au-dessus de vos orteils.",
+    "Continuez à descendre jusqu'à ce que vos cuisses soient parallèles au sol ou légèrement en dessous.",
+    "Faites une pause un instant, puis poussez dans les talons pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "barre bas barre squat"
+  ],
+  "sourceHash": {
+    "name": "4f8baa3357b18abe0485908277af109d49fda9d653773349793b49bb09b64e1d",
+    "instructions": "614b880d5f2041553db6d7d8f5ef0808209826abd7f50cb73870794c79a47a39"
+  }
+}

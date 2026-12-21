@@ -1,0 +1,17 @@
+{
+  "name": "Desenvolvimento militar sentado atrás da cabeça com barra",
+  "instructions": [
+    "Sente-se em um banco com as costas retas e os pés planos no chão, trave o abdômen e contraia os glúteos.",
+    "Segure a barra com pegada por cima, um pouco mais afastada que a largura dos ombros.",
+    "Levante a barra do suporte e traga-a para baixo até a altura dos ombros, atrás da cabeça.",
+    "Empurre a barra reta para cima até os braços estarem totalmente estendidos.",
+    "Abaixe a barra de volta à posição inicial com controle."
+  ],
+  "aliases": [
+    "barra sentado atrás cabeça militar press"
+  ],
+  "sourceHash": {
+    "name": "efe7b4d3c9d21323256fbdda2ffc5738ed005fed324489c5467c7270204e1616",
+    "instructions": "2637a8abf56c1343765ba80e715d5bd44c55b4d1124015a49fb757d48ba190c2"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "TRX 인버티드 로우",
+  "instructions": [
+    "핸들이 가슴 위에 오도록 TRX 아래에 누우세요.",
+    "핸들을 잡고 몸을 거의 수평으로 뻗으세요.",
+    "가슴을 편 상태를 유지하고 견갑골을 모으며 가슴을 핸들 쪽으로 끌어올리세요.",
+    "컨트롤하며 시작 자세로 낮추세요."
+  ],
+  "aliases": [
+    "trx 인버티드 로우"
+  ],
+  "sourceHash": {
+    "name": "ce5b48ff4ee67c3c12814d7ef0bace49a5a6f819330699c0042be52dffe57e87",
+    "instructions": "39f13b24ffed7f78b1bc5d0ad059787650420de7640fafe3a8735c661b8d2ddb"
+  }
+}

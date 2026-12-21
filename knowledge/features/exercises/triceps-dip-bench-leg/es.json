@@ -1,0 +1,16 @@
+{
+  "name": "Fondo de tríceps (pierna en banco)",
+  "instructions": [
+    "Siéntate en el borde de un banco con las manos agarrando el borde, con los dedos apuntando hacia adelante.",
+    "Camina con los pies hacia adelante, deslizando el trasero fuera del banco, y estira los brazos.",
+    "Flexiona los codos, manteniéndolos dirigidos hacia atrás, y baja el cuerpo hacia el suelo hasta que los brazos superiores queden paralelos, manteniendo la espalda cerca del banco.",
+    "Empuja con las palmas para estirar los brazos y volver a la posición inicial."
+  ],
+  "aliases": [
+    "tríceps fondos banco pierna"
+  ],
+  "sourceHash": {
+    "name": "7ceefc8e5cbdb1e255ec499d01ea3c021d6fa854ed99a4d9d5a3fb004fc04dbe",
+    "instructions": "aeaa226b1be24ba39124d352c2b7e817dad806aa629a3e14f821baa453baaa39"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Hip thrust con barra",
+  "instructions": [
+    "Siéntate con la espalda contra el banco y la barra sobre las caderas.",
+    "Empuja con los talones para elevar las caderas, manteniendo el mentón recogido y el cuello sin hiperextender.",
+    "Pausa en la posición superior y aprieta los glúteos.",
+    "Baja las caderas con control."
+  ],
+  "aliases": [
+    "barra cadera empuje"
+  ],
+  "sourceHash": {
+    "name": "4d35e9f98b989634a2a016aea1a5fd73e0144c3948feea58f5f1b19677827f6e",
+    "instructions": "0954daf60c94c8285b4b60d5967a8cf6b89a11abff6a73801f1f9a60a388f17c"
+  }
+}

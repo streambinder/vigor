@@ -1,0 +1,37 @@
+{
+  "id": "rope-climb",
+  "name": "Rope Climb",
+  "equipment": [
+    "rope"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "arms",
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms",
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand facing the rope with your feet shoulder-width apart.",
+    "Grab the rope with both hands, palms facing towards you.",
+    "Bend your knees slightly and engage your core.",
+    "Pull yourself up hand-over-hand, locking with your legs and using your feet to grip and push to assist.",
+    "Continue climbing until you reach the desired height or the top of the rope.",
+    "To descend, reverse the hand-over-hand movement and control your descent; do not slide."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

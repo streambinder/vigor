@@ -1,0 +1,16 @@
+{
+  "name": "Extension triceps assis haltère",
+  "instructions": [
+    "Asseyez-vous sur un banc avec le dos droit et les pieds à plat au sol.",
+    "Tenez un haltère à deux mains et tendez vos bras droit vers le haut au-dessus de la tête.",
+    "Fléchissez vos coudes et abaissez l'haltère derrière votre tête, en gardant le haut des bras près de vos oreilles.",
+    "Faites une pause un instant, puis contrôlez le retour en tendant vos bras jusqu'à la position de départ, en contractant fort vos triceps en extension complète."
+  ],
+  "aliases": [
+    "haltère assis triceps extension"
+  ],
+  "sourceHash": {
+    "name": "bd09aa628f333260e1e19ff6394c80363ab5ed47d910ab47abddec6a6915e755",
+    "instructions": "ca4928cfbf60996e1092c44c2d37228e0078268005f609c58aade34e21f426c6"
+  }
+}

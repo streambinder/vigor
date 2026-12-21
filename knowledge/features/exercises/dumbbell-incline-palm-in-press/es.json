@@ -1,0 +1,19 @@
+{
+  "name": "Press inclinado con mancuernas y palmas enfrentadas",
+  "instructions": [
+    "Coloca un banco inclinado en un ángulo de 45 grados",
+    "Siéntate en el banco con una mancuerna en cada mano, palmas enfrentadas",
+    "Apoya los pies firmemente en el suelo y mantén la espalda recta contra el banco",
+    "Empieza con las mancuernas a la altura de los hombros, codos flexionados y palmas enfrentadas",
+    "Empuja las mancuernas hacia arriba y alejándolas del cuerpo, extendiendo los brazos por completo",
+    "Haz una pausa un momento arriba, luego baja lentamente las mancuernas de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna inclinado palma press"
+  ],
+  "sourceHash": {
+    "name": "415cc955faee45fd87d2b0d216a6eacd7bc86f648d13c9e7a0387834279f5d16",
+    "instructions": "13fb15c5beb48e38ad13bd348eceaa5c077295e46e3d8c4a574902079a859c91"
+  }
+}

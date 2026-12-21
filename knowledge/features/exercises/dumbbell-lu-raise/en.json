@@ -1,0 +1,30 @@
+{
+  "id": "dumbbell-lu-raise",
+  "name": "Dumbbell Lu Raise",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Hold light dumbbells at sides",
+    "Raise to lateral position with elbows bent 90 degrees",
+    "Rotate to press overhead",
+    "Reverse movement to return"
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

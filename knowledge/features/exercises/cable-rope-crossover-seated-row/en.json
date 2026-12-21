@@ -1,0 +1,34 @@
+{
+  "id": "cable-rope-crossover-seated-row",
+  "name": "Cable Rope Crossover Seated Row",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Sit on the rowing machine with your feet flat on the footrests and your knees slightly bent.",
+    "Grasp the cable ropes with an overhand grip, palms facing each other.",
+    "Lean back slightly, keeping your back straight, your chest tall, and your core engaged.",
+    "Pull the cable ropes towards your chest, squeezing your shoulder blades together.",
+    "Pause for a moment at the peak of the movement, then slowly release the tension and return to the starting position."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

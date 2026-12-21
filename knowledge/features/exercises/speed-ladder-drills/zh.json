@@ -1,0 +1,13 @@
+{
+  "name": "敏捷梯训练",
+  "instructions": [
+    "将敏捷梯放在地面上",
+    "以快速的脚步跑过敏捷梯",
+    "各种模式：每格双脚、侧向移动、ickey shuffle",
+    "专注于脚步速度和协调性"
+  ],
+  "sourceHash": {
+    "name": "9cc5ee0064bb6bc7e98aeff031f072e39b435e0ce6617bbbcb212549bdcc2a46",
+    "instructions": "cb4dfae0c9f9f15a8dcfce9f04f7a194c50599b9b2bdc826d9ac9176c796fc5a"
+  }
+}

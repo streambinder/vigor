@@ -1,0 +1,16 @@
+{
+  "name": "Panca declinata con presa inversa con bilanciere",
+  "instructions": [
+    "Sdraiati su una panca declinata con i piedi bloccati e la testa più in basso delle anche, retraendo le scapole.",
+    "Afferra il bilanciere con presa inversa, leggermente più larga della larghezza spalle.",
+    "Stacca il bilanciere dal rack e abbassalo lentamente verso il petto, mantenendo i gomiti stretti al corpo a 45 gradi.",
+    "Fai una pausa per un momento in basso, poi spingi dal petto per spingere il bilanciere di nuovo in alto fino alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere inverso presa declinato panca spinta"
+  ],
+  "sourceHash": {
+    "name": "0b3a5644f9772080ae793ed52fb13ddcf2a87d320411c7ec4f15cdb9a52724c4",
+    "instructions": "c2107942c90fe473435e247b9874b50a75ff59a5c9e8cfaf017598c618bc3273"
+  }
+}

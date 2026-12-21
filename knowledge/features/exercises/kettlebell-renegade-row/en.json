@@ -1,0 +1,35 @@
+{
+  "id": "kettlebell-renegade-row",
+  "name": "Kettlebell Renegade Row",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "core"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "core",
+    "arms",
+    "shoulders"
+  ],
+  "instructions": [
+    "Get into a pushup position with your hands on the kettlebells.",
+    "Row one kettlebell to your hip while stabilizing, squeezing your shoulder blades together.",
+    "Lower it with control, then row the other kettlebell to your hip, squeezing your shoulder blades together.",
+    "Lower it with control, keeping your hips level throughout."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

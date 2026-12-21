@@ -1,0 +1,16 @@
+{
+  "name": "TRX Trizepsstrecken",
+  "instructions": [
+    "Wende dich vom Ankerpunkt ab, mit deinen Armen über Kopf ausgestreckt.",
+    "Lehne dich nach vorne, mit deinen Händen hinter deinem Kopf.",
+    "Beuge deine Ellenbogen, um deinen Körper nach vorne abzusenken, und kontrolliere die Rückkehr.",
+    "Strecke deine Ellenbogen, um zurück zum Start zu pressen, und spanne deinen Trizeps bei vollständiger Streckung an."
+  ],
+  "aliases": [
+    "trx Trizeps Streckung"
+  ],
+  "sourceHash": {
+    "name": "ddb53a67aa3d75c4b2a87be012abe1cd663d8fa9734bf307d692e962ce80913c",
+    "instructions": "3e5e60c75b82b047b77760c8e2db92d0b871cb7af10a7e0dccd5017472717478"
+  }
+}

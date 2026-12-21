@@ -1,0 +1,17 @@
+{
+  "name": "Développé alterné avec kettlebell au sol",
+  "instructions": [
+    "Commencez allongé sur le dos au sol, genoux fléchis et pieds à plat au sol",
+    "Tenez un kettlebell dans chaque main, paumes tournées vers vos pieds et bras tendus droit vers le plafond",
+    "Abaissez un kettlebell vers votre épaule tout en gardant l'autre kettlebell tendu droit vers le haut",
+    "Repoussez le kettlebell abaissé vers la position de départ tout en abaissant simultanément l'autre kettlebell vers votre épaule",
+    "Continuez en alternance le mouvement de développé avec chaque kettlebell pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "kettlebell alterné développé sol"
+  ],
+  "sourceHash": {
+    "name": "eb4566fa547defc9ad3bc1973241b0a9fc1a88e3080829a93eb0aa506a2ba1da",
+    "instructions": "9128041cfa989fac1cf7e107459fbb56d6c5056170c2310e9849680d18b8e950"
+  }
+}

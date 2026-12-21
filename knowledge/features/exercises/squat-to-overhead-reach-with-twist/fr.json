@@ -1,0 +1,16 @@
+{
+  "name": "Squat avec extension au-dessus de la tête et rotation",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules et orteils légèrement tournés vers l'extérieur.",
+    "Descendez en squat en fléchissant les genoux et en poussant les hanches en arrière, en poussant les genoux vers l'extérieur au-dessus des orteils, poitrine sortie et sangle abdominale gainée.",
+    "Poussez dans tout le pied en remontant, en levant les bras au-dessus de la tête et en faisant pivoter le buste d'un côté.",
+    "Revenir à la position de départ et répétez le squat, en faisant pivoter le buste du côté opposé, en continuant en alternance des côtés à chaque répétition."
+  ],
+  "aliases": [
+    "squat au-dessus de la tête portée rotation"
+  ],
+  "sourceHash": {
+    "name": "45e312693425c3d9ae12fb57a0d3c6537f7154d1a24bfd2ab640318ae09f6bda",
+    "instructions": "3f159a201df8f3cff0440cd18a694e08854e74ad5a4a2b87d2eb27e1b6ffc3e4"
+  }
+}

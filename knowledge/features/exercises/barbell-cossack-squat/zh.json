@@ -1,0 +1,16 @@
+{
+  "name": "杠铃哥萨克深蹲",
+  "instructions": [
+    "将杠铃放在背部，保持挺胸和核心收紧。",
+    "将重心转移到单腿并侧向深蹲，将膝盖向外推过脚趾，全脚发力。",
+    "保持另一条腿伸直，脚趾向上。",
+    "回到中心并交替两侧。"
+  ],
+  "aliases": [
+    "杠铃 cossack 深蹲"
+  ],
+  "sourceHash": {
+    "name": "6d9a0ce15f4580f97bd01ab255d79f50243c65e7f554dad93a24a7226d5f8da4",
+    "instructions": "66f4dd7eca1ff8dae6f233549aece756fcc11d60dc054efe7a79dda5f738dea5"
+  }
+}

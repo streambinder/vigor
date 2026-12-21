@@ -1,0 +1,17 @@
+{
+  "name": "Levantamento terra sumô com kettlebell",
+  "instructions": [
+    "Fique em pé com base afastada sobre o kettlebell.",
+    "Empurre os quadris para trás com as costas retas e segure a manopla com as duas mãos.",
+    "Mantenha o peso junto ao corpo e empurre pelos calcanhares para levantar.",
+    "Contraia os glúteos no lockout.",
+    "Desça o kettlebell com controle, empurrando os quadris para trás com as costas retas."
+  ],
+  "aliases": [
+    "kettlebell sumo levantamento terra"
+  ],
+  "sourceHash": {
+    "name": "f645287ca9e5428ba10f263a1dfc61505c2dea182e28acd20ea359b8ade57ebc",
+    "instructions": "65f9bc9b826b5387f54a855623d720fb0e085fe145cc2883aab6c7c4f88f3d35"
+  }
+}

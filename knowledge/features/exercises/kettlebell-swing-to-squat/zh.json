@@ -1,0 +1,16 @@
+{
+  "name": "壶铃摆动转深蹲",
+  "instructions": [
+    "做一次壶铃摆动。",
+    "当壶铃上升时，以高脚杯位置接住它，挺胸且核心收紧。",
+    "立即向下深蹲，将膝盖向外推过脚趾。",
+    "通过整个脚掌发力站立，并将壶铃摆回双腿之间。"
+  ],
+  "aliases": [
+    "壶铃 摆动 深蹲"
+  ],
+  "sourceHash": {
+    "name": "14cacad13189eda8f7effdacda5f7324eee072ae72adeb395520c1f65e9cf802",
+    "instructions": "c83f46ab13b3c68b4580dcb3003fb49e86f1b9dc4ac02b4ed9e33aebf694f889"
+  }
+}

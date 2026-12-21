@@ -1,0 +1,31 @@
+{
+  "id": "dumbbell-shrug",
+  "name": "Dumbbell Shrug",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and hold a dumbbell in each hand with your palms facing your body.",
+    "Keep your arms straight and let the dumbbells hang by your sides.",
+    "Raise your shoulders straight up as high as possible, as if trying to touch your ears, without rolling them.",
+    "Hold the squeeze at the top for a second, then slowly lower your shoulders back down, controlling the descent."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

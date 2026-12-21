@@ -1,0 +1,16 @@
+{
+  "name": "Planche a braccia flesse",
+  "instructions": [
+    "Sostieni il corpo in orizzontale sulle mani con le braccia flesse",
+    "Mantieni il corpo parallelo al pavimento",
+    "Inclinati in avanti con i gomiti stretti al corpo a circa 90 gradi",
+    "Mantieni per il tempo prescritto"
+  ],
+  "aliases": [
+    "piegato braccio planche"
+  ],
+  "sourceHash": {
+    "name": "ee3c7874a20f1f69cb3f668847084d128f406ebc7ba9a72a3881f422d615bd84",
+    "instructions": "ecdc5f71f19e670e214c9c29677e6d4ff3cca32d12611fcc56bf339918af92eb"
+  }
+}

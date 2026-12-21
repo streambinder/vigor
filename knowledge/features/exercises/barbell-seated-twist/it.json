@@ -1,0 +1,18 @@
+{
+  "name": "Twist da seduto con bilanciere",
+  "instructions": [
+    "Siediti su una panca piana con i piedi ben appoggiati a terra e le ginocchia flesse",
+    "Tieni un bilanciere con entrambe le mani davanti al petto, mantenendo i gomiti leggermente flessi",
+    "Contrai il core e ruota lentamente il busto da un lato, mantenendo la schiena dritta",
+    "Fai una pausa per un momento alla fine della rotazione, poi ruota lentamente tornando alla posizione di partenza",
+    "Ripeti la rotazione dall'altro lato",
+    "Continua alternando i lati per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "bilanciere seduto torsione"
+  ],
+  "sourceHash": {
+    "name": "abf240fb7ce5d29a679c9bcc45bbc02f519d677be6d4c38a4d3e5c61be85a87d",
+    "instructions": "9c3d3e0bb45ed287cb68822faae91adcacc6adae2f936bf968fb2e9218b6bfc2"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Paseo con pesa rusa invertida",
+  "instructions": [
+    "Mantén la pesa rusa a la altura del hombro con la base hacia arriba",
+    "Camina hacia adelante manteniendo la posición equilibrada",
+    "Mantén la muñeca recta y el core firme",
+    "Cambia de lado después de la distancia"
+  ],
+  "aliases": [
+    "kettlebell arriba acarreo"
+  ],
+  "sourceHash": {
+    "name": "9cfa17ab451850f6a4685d42db3d4d59d1f3b31d82213b8fd901618af08110c6",
+    "instructions": "0f380b55617c9693d9028c3dea34239b605f12ff37baa6324f3a66933128f36a"
+  }
+}

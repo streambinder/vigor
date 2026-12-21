@@ -1,0 +1,16 @@
+{
+  "name": "Kurzhantel-Schulterheben auf der Schrägbank",
+  "instructions": [
+    "Stelle eine Schrägbank auf einen 45-Grad-Winkel ein und setze dich darauf mit einer Kurzhantel in jeder Hand.",
+    "Stelle deine Füße flach auf den Boden und lasse deine Arme gerade nach unten hängen, mit deinen Handflächen zu deinem Körper.",
+    "Halte deine Arme gerade, hebe deine Schultern gerade nach oben zu deinen Ohren, so hoch wie möglich, ohne sie zu rollen.",
+    "Halte die Kontraktion für einen Moment, senke dann deine Schultern langsam zurück nach unten in die Startposition."
+  ],
+  "aliases": [
+    "Kurzhantel schräg Schulterheben"
+  ],
+  "sourceHash": {
+    "name": "b7a3f50d7809b423239712e572c7462808d04a0b46ec8a083b836c2190014ee5",
+    "instructions": "8358cdeb3c4a0ea9894af15e275d6dab3f9d9135314b02500324060d3ea63bc2"
+  }
+}

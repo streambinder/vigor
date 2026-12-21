@@ -1,0 +1,18 @@
+{
+  "name": "Peso muerto en máquina de palanca",
+  "instructions": [
+    "Ajusta la altura del asiento y la plataforma para pies a la posición deseada.",
+    "Siéntate en la máquina con la espalda contra la almohadilla y los pies planos en la plataforma para pies.",
+    "Agarra los agarres o los lados del asiento para mayor estabilidad.",
+    "Activa los glúteos y los isquiotibiales y empuja con los talones para levantar el peso, manteniendo la espalda recta y evitando redondear los hombros.",
+    "Extiende las caderas totalmente en la posición superior del movimiento, apretando los glúteos.",
+    "Baja el peso de vuelta de forma controlada, manteniendo la tensión en los glúteos y los isquiotibiales."
+  ],
+  "aliases": [
+    "máquina peso muerto"
+  ],
+  "sourceHash": {
+    "name": "9d1f316e8fdde2649331e62035de8959ce36f7752a3143e474f4ddb59ec9bb2c",
+    "instructions": "88bca4d6db449959911abb03ace7ee0ae0c14bd947591278e0e6431673b91147"
+  }
+}

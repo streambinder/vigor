@@ -1,0 +1,16 @@
+{
+  "name": "Elevación lateral sentado con mancuernas",
+  "instructions": [
+    "Siéntate en un banco con los pies planos en el suelo y una mancuerna en cada mano, apoyadas sobre los muslos.",
+    "Mantén la espalda recta y el core activado.",
+    "Eleva las mancuernas hacia los lados con una ligera flexión en los codos, guiando el movimiento con los codos en lugar de con las manos, hasta que los brazos queden paralelos al suelo.",
+    "Haz una pausa un momento en la parte superior, luego baja lentamente las mancuernas de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna sentado lateral elevación"
+  ],
+  "sourceHash": {
+    "name": "1e6c42e281114d0d4aa079408acc401ba543ba72027c9b9ddf7c58cf2f6274b2",
+    "instructions": "ab5ecccd481def37d82eb612fe707eea0be4cb652b330c7fa9b4287a79fa3697"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Curl inversé un bras à la poulie",
+  "instructions": [
+    "Tenez-vous debout face à une poulie, les pieds écartés à largeur d'épaules.",
+    "Saisissez la poignée du câble avec une prise en supination, paume vers le bas, et gardez le poignet neutre.",
+    "Gardez le coude collé près du corps et effectuez lentement un curl de l'avant-bras vers l'épaule, en contrôlant le mouvement.",
+    "Faites une pause un instant en haut, puis abaissez lentement l'avant-bras jusqu'à la position de départ de façon contrôlée."
+  ],
+  "aliases": [
+    "poulie inversé un bras curl"
+  ],
+  "sourceHash": {
+    "name": "8f2c0c760831c5a0615780833a49bfe11b419ae515be570fdb201d7fda348041",
+    "instructions": "0ae3bdc6a999e90ad98bf10f6043830dedb621ef70509050a8d64829ccc21f51"
+  }
+}

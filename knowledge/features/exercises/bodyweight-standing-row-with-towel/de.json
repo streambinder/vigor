@@ -1,0 +1,16 @@
+{
+  "name": "Körpergewicht Stehendes Rudern (Mit Handtuch)",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und halte ein Handtuch mit beiden Händen vor dem Körper.",
+    "Beuge deine Knie leicht und beuge dich aus der Hüfte nach vorne, halte deinen Rücken gerade und deine Brust aufrecht.",
+    "Ziehe das Handtuch zu deiner Brust und spanne deine Schulterblätter zusammen.",
+    "Mache oben kurz eine Pause und kontrolliere dann die Rückkehr, während du langsam die Spannung löst und zur Startposition zurückkehrst."
+  ],
+  "aliases": [
+    "Körpergewicht stehend Rudern Handtuch"
+  ],
+  "sourceHash": {
+    "name": "756405d047c7145859511cd989dcb1d9ecf0256268a11f0c2320431d6536f8af",
+    "instructions": "b9e2bb111fdf309edb92bb05307674654f55a13b35b9f645450cb811bdb458be"
+  }
+}

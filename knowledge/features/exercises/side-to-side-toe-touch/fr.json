@@ -1,0 +1,16 @@
+{
+  "name": "Touche d'orteils d'un côté à l'autre",
+  "instructions": [
+    "Debout avec les pieds écartés à largeur d'épaules et les bras tendus sur les côtés",
+    "Se pencher à la taille vers la droite, en amenant la main droite vers le pied droit tout en gardant la main gauche tendue sur le côté",
+    "Revenir à la position de départ puis se pencher à la taille vers la gauche, en amenant la main gauche vers le pied gauche tout en gardant la main droite tendue sur le côté",
+    "Répéter le mouvement de flexion d'un côté à l'autre pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "latéral latéral pointe de pied touche"
+  ],
+  "sourceHash": {
+    "name": "7862f2f9b4f21c74772ac7a504328112e6ef8f3d56b5a92f4766b69d35daef9c",
+    "instructions": "b7cdfd160a0bd92bc1f8ec4c5a2eabc674ce25600b4bb86f15bdf2dac7a4ebf6"
+  }
+}

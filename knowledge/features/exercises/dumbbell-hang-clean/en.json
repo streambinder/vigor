@@ -1,0 +1,37 @@
+{
+  "id": "dumbbell-hang-clean",
+  "name": "Dumbbell Hang Clean",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "olympic_weightlifting"
+  ],
+  "muscles": [
+    "shoulders",
+    "legs",
+    "back"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "legs",
+    "back"
+  ],
+  "instructions": [
+    "Hold dumbbells at hang position.",
+    "Explode with your hips as you shrug and pull the dumbbells to your shoulders.",
+    "Catch in the front rack position with high elbows.",
+    "Return to hang and repeat."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "duration"
+}

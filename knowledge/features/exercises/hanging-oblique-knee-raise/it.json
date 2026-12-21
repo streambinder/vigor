@@ -1,0 +1,17 @@
+{
+  "name": "Sollevamento ginocchia obliquo alla sbarra",
+  "instructions": [
+    "Appenditi a una sbarra per trazioni con le braccia completamente distese e i palmi rivolti in avanti",
+    "Contrai il core e solleva le ginocchia verso il petto, ruotando il busto di lato mentre lo fai",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente le gambe tornando alla posizione di partenza",
+    "Ripeti sull'altro lato, ruotando il busto nella direzione opposta",
+    "Continua alternando i lati per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "appeso obliquo ginocchio alzata"
+  ],
+  "sourceHash": {
+    "name": "626e0573b4977da5fd0e8492e783ed391a0d390af33a1a92384d9788cfd507cc",
+    "instructions": "7e1de9bfa6c02e38c746b7a84940695a00467c8f43ce7013035dc1c6aaf4cb10"
+  }
+}

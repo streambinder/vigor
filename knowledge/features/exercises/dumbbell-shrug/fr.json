@@ -1,0 +1,16 @@
+{
+  "name": "Shrug haltères",
+  "instructions": [
+    "Tenez-vous debout avec les pieds écartés à largeur d'épaules et tenez un haltère dans chaque main avec les paumes face à votre corps.",
+    "Gardez vos bras tendus et laissez les haltères pendre le long du corps.",
+    "Levez vos épaules droit vers le haut aussi haut que possible, comme si vous essayiez de toucher vos oreilles, sans les rouler.",
+    "Tenez la contraction forte en haut pendant une seconde, puis abaissez lentement vos épaules, en contrôlant la descente."
+  ],
+  "aliases": [
+    "haltère haussement d'épaules"
+  ],
+  "sourceHash": {
+    "name": "4cf446ddfebb4c73099774a434a893a707d9092ba6989a15ed6b1ab3f5f2ecdf",
+    "instructions": "f3e06b2c22d69b986f0ffb2dbec774ee96b7d3630bd7609a3486ac02a4bc7318"
+  }
+}

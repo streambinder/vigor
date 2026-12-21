@@ -1,0 +1,16 @@
+{
+  "name": "Crunch abdominal en el suelo",
+  "instructions": [
+    "Túmbate boca arriba con las rodillas flexionadas y los pies apoyados en el suelo.",
+    "Coloca las manos detrás de la cabeza con los codos apuntando hacia afuera.",
+    "Activa los abdominales, exhala y enrolla los hombros despegándolos del suelo hacia las rodillas, manteniendo la zona lumbar en el suelo.",
+    "Haz una pausa un momento en la parte superior, luego baja lentamente los hombros de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "crunch suelo"
+  ],
+  "sourceHash": {
+    "name": "e43cf05d054613f84ce25ab6bc4b6037b563804d384a0ab719d3f7164be81cd0",
+    "instructions": "246abc1adf19f6add68f7ca7a0c8025a0c594db61631de047b3fdb07983e5a88"
+  }
+}

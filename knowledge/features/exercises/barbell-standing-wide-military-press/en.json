@@ -1,0 +1,33 @@
+{
+  "id": "barbell-standing-wide-military-press",
+  "name": "Barbell Standing Wide Military Press",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, brace your core and squeeze your glutes, and hold the barbell with an overhand grip slightly wider than shoulder-width.",
+    "Lift the barbell to shoulder height, keeping your elbows slightly in front of the bar.",
+    "Press the barbell straight up overhead, extending your arms fully.",
+    "Control the descent as you lower the barbell back to shoulder height."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

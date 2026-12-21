@@ -1,0 +1,16 @@
+{
+  "name": "노르딕 컬",
+  "instructions": [
+    "발목을 고정한 채 무릎 꿇은 자세를 취하세요.",
+    "동작 내내 고관절을 편 상태를 유지하세요.",
+    "컨트롤하며 천천히 몸통을 앞으로 내리세요.",
+    "몸을 받치고 시작 자세로 다시 밀어 올리세요."
+  ],
+  "aliases": [
+    "nordic 컬"
+  ],
+  "sourceHash": {
+    "name": "c89273c35a0e871ee04d3f3e467aafbe7e4ad1bd1f37833b624f314b963cef21",
+    "instructions": "e2c9ba8c450a99c1b39aab52bf08f2e0905fefa4bbc680873e05dba7712c7dea"
+  }
+}

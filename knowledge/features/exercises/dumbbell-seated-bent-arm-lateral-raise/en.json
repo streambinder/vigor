@@ -1,0 +1,30 @@
+{
+  "id": "dumbbell-seated-bent-arm-lateral-raise",
+  "name": "Dumbbell Seated Bent Arm Lateral Raise",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench with your back straight and feet flat on the ground.",
+    "Hold a dumbbell in each hand with your palms facing your body and your arms bent at a 90-degree angle.",
+    "Keeping your elbows bent, lead with your elbows rather than your hands and raise your arms out to the sides to shoulder height, until they are parallel to the ground.",
+    "Pause for a moment at the top, then slowly lower your arms back down to the starting position, controlling the descent throughout."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

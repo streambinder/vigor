@@ -1,0 +1,17 @@
+{
+  "name": "Développé décliné à un bras avec haltère",
+  "instructions": [
+    "Allongez-vous sur un banc décliné avec un haltère dans une main posé sur les pectoraux, omoplates rétractées.",
+    "Placez les pieds à plat au sol et gardez le dos pressé contre le banc.",
+    "Tendez le bras et poussez avec les pectoraux pour monter l'haltère vers le plafond, en tendant complètement le coude.",
+    "Faites une pause un instant en haut, puis descendez lentement l'haltère jusqu'à la position de départ, en contrôlant le retour.",
+    "Changez de bras."
+  ],
+  "aliases": [
+    "haltère un bras décliné poitrine développé"
+  ],
+  "sourceHash": {
+    "name": "03b6b305ee2349d30f8177115a840fa836c2860f105579b97f759258efc7fb8f",
+    "instructions": "6310e4b26b59484cf590062e69479318f561a02a117b630e9be1ba670fc0b4d6"
+  }
+}

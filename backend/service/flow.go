@@ -272,14 +272,20 @@ func GenerateFlow(ctx context.Context, userID uuid.UUID, duration int, muscles [
 		// hydrate pose names and details from knowledge DB
 		// normalize exercise IDs: LLMs often swap hyphens for underscores
 		muscleSet = make(map[string]bool) // reset per attempt
+		poseIDs := make([]string, 0, len(poses))
+		for _, pose := range poses {
+			poseIDs = append(poseIDs, pose.ExerciseID)
+		}
+		localizer := newExerciseLocalizer(profile.Language, poseIDs)
 		for i, pose := range poses {
 			var exercise model.Exercise
 			if err := database.Knowledge.First(&exercise, "id = ?", pose.ExerciseID).Error; err != nil {
 				log.Warn().Err(err).Str("exercise", pose.ExerciseID).Msg("flow pose exercise not found in knowledge DB")
 				continue
 			}
-			poses[i].Name = exercise.Name
-			if detailJSON, marshalErr := json.Marshal(exercise); marshalErr == nil {
+			snapshot := localizer.localize(exercise)
+			poses[i].Name = snapshot.Name
+			if detailJSON, marshalErr := json.Marshal(snapshot); marshalErr == nil {
 				poses[i].Detail = detailJSON
 			}
 			for _, m := range exercise.Muscles {

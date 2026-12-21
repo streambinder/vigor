@@ -1,0 +1,18 @@
+{
+  "name": "Rowing Banc Incliné Prise Inversée à la Barre",
+  "instructions": [
+    "Réglez un banc incliné à 45 degrés et asseyez-vous face au dossier, pectoraux contre lui.",
+    "Saisissez la barre en prise inversée, paumes vers le bas, mains légèrement plus larges que la largeur d'épaules.",
+    "Gardez le dos droit et votre sangle abdominale engagée.",
+    "Tirez la barre vers le haut de votre abdomen, en serrant vos omoplates l'une contre l'autre.",
+    "Faites une pause un instant en haut du mouvement.",
+    "Descendez la barre lentement sous contrôle pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "barre inversé prise incliné banc tirage"
+  ],
+  "sourceHash": {
+    "name": "1e9fbb4d4f69914397222661702bcff1074e3f42de4849d2489758aa8dd389cf",
+    "instructions": "95bc9bdb886199d6fef87e2600c94afb7b58800ab0c05ab8a1684594784dd699"
+  }
+}

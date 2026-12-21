@@ -1,0 +1,16 @@
+{
+  "name": "Crunch abdominales en fondos",
+  "instructions": [
+    "Apoya el cuerpo en las barras de fondos con los brazos extendidos",
+    "Flexiona las rodillas y llévalas hacia el pecho",
+    "Aprieta los abdominales arriba",
+    "Baja las piernas de nuevo con control"
+  ],
+  "aliases": [
+    "fondos crunches"
+  ],
+  "sourceHash": {
+    "name": "d9fbb54e8b80efcd22ab5e53890f4e994616e6219f78fa49afc4bab621bd0959",
+    "instructions": "b2ae7ccfc9e448ef914583aebcc806e9cb888a3e56fe070e272baf537e97500e"
+  }
+}

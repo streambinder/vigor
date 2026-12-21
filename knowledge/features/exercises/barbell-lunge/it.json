@@ -1,0 +1,17 @@
+{
+  "name": "Affondo con bilanciere",
+  "instructions": [
+    "Stai in piedi con i piedi larghezza spalle e un bilanciere appoggiato sulla parte alta del dorso, mantenendo il busto eretto e il core contratto.",
+    "Fai un passo in avanti con il piede destro, mantenendo il busto eretto.",
+    "Abbassa il corpo flettendo il ginocchio destro finché la coscia è parallela al suolo, mantenendo il ginocchio anteriore sopra la caviglia e facendo scendere il ginocchio posteriore dritto verso il pavimento.",
+    "Spingi dal tallone destro per tornare alla posizione di partenza.",
+    "Ripeti con la gamba sinistra, alternando le gambe."
+  ],
+  "aliases": [
+    "bilanciere affondo"
+  ],
+  "sourceHash": {
+    "name": "339a2f2c63bb917b2800049011778b9a18ca34cbac085158b4c276b626410bb4",
+    "instructions": "4d052cdfa6c2853a959b2d8c04116af5d5ee29aed70d3f53e572f498633b0b1f"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Puente - Escalador (cruzado)",
+  "instructions": [
+    "Empieza en una posición de plancha alta con las manos directamente debajo de los hombros y el cuerpo en línea recta",
+    "Activa el core y levanta el pie derecho del suelo, llevando la rodilla derecha hacia el codo izquierdo",
+    "Vuelve con el pie derecho a la posición inicial y repite el movimiento con el pie izquierdo hacia el codo derecho",
+    "Continúa alternando lados, moviéndote a un ritmo controlado",
+    "Mantén las caderas niveladas y evita levantar las caderas demasiado alto o hundirlas demasiado bajo",
+    "Mantén un patrón de respiración constante durante todo el ejercicio",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "puente mountain climber cruzado cuerpo"
+  ],
+  "sourceHash": {
+    "name": "db58059c837152acac6bc27b770f218b7034e2dbba1815d19743bfa5c49123c4",
+    "instructions": "e56d5647290f83c77b74c7b56424bcd0435989e1f75f0c03f03c5064d689360d"
+  }
+}

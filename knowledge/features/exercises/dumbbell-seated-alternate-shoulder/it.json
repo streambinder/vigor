@@ -1,0 +1,17 @@
+{
+  "name": "Spalle alternate da seduto con manubri",
+  "instructions": [
+    "Siediti su una panca con la schiena dritta e i piedi piatti sul pavimento",
+    "Tieni un manubrio in ciascuna mano, palmi rivolti verso l'interno, e sollevali all'altezza delle spalle",
+    "Spingi un manubrio sopra la testa mantenendo l'altro manubrio all'altezza delle spalle",
+    "Abbassa il manubrio sollevato tornando all'altezza delle spalle mentre contemporaneamente spingi l'altro manubrio sopra la testa",
+    "Continua ad alternare le braccia per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "manubrio seduto alternato spalla"
+  ],
+  "sourceHash": {
+    "name": "36e031210148d00d5fde26ae8be89a496727a88dc87e31e36b564fdf0697b2ef",
+    "instructions": "6382f111c4d814d733eff57cb358a98ff2228d3aa4e318a6e5249b5a2adf8f2e"
+  }
+}

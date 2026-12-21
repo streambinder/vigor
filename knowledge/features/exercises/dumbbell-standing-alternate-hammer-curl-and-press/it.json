@@ -1,0 +1,18 @@
+{
+  "name": "Curl a martello e press alternato in piedi con manubri",
+  "instructions": [
+    "Stai eretto con un manubrio in ciascuna mano, palmi rivolti verso il corpo, gomiti stretti lungo i fianchi e schiena dritta.",
+    "Espira e fai il curl con il manubrio destro verso la spalla senza oscillare il peso, mantenendo il braccio fermo, finché i bicipiti sono completamente contratti all'altezza delle spalle; contrai in alto.",
+    "Inspira e abbassa lentamente il manubrio alla posizione di partenza, poi ripeti il curl con la mano sinistra.",
+    "Dopo il curl sinistro, espira e spingi il manubrio destro sopra la testa, distendi completamente il braccio e mantieni la tenuta per un momento in alto.",
+    "Inspira e abbassa lentamente il manubrio alla posizione di partenza, poi ripeti la spinta con la mano sinistra.",
+    "Continua alternando curl e spinte."
+  ],
+  "aliases": [
+    "manubrio in piedi alternato a martello curl spinta"
+  ],
+  "sourceHash": {
+    "name": "cd97bf234341993c956459e79b026d23f87c6ea9e1b335e03597602c503206da",
+    "instructions": "7009e3140f2211279be7d146c8bb42f21353c68db2024088cea2e161f07f7953"
+  }
+}

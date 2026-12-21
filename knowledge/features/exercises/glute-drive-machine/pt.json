@@ -1,0 +1,16 @@
+{
+  "name": "Máquina glute drive",
+  "instructions": [
+    "Sente-se com as costas encostadas na almofada, pés na plataforma",
+    "Empurre pelos calcanhares para levantar o peso",
+    "Contraia os glúteos no topo",
+    "Abaixe com controle"
+  ],
+  "aliases": [
+    "glúteo impulsão máquina"
+  ],
+  "sourceHash": {
+    "name": "6f1f0ca548c080f87dc0d508887b71ca0cea151ba24f056a09f9f610986cb1ac",
+    "instructions": "302119ac6751a10442d9ec6ec758fcd61c4f6eb3b1ac773599b540fc61b3e277"
+  }
+}

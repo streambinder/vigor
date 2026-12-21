@@ -1,0 +1,18 @@
+{
+  "name": "Développé épaules assis Smith",
+  "instructions": [
+    "Réglez la hauteur de l'assise pour que les poignées soient au niveau des épaules.",
+    "Asseyez-vous dos contre le coussin et pieds à plat au sol, en gainant la sangle abdominale et en contractant fort les fessiers.",
+    "Saisissez les poignées en prise en pronation et soulevez-les de leurs supports, en tendant complètement les bras.",
+    "Abaissez les poignées au niveau des épaules, en gardant les coudes légèrement fléchis et en contrôlant la descente.",
+    "Poussez les poignées tout droit au-dessus de la tête jusqu'à ce que vos bras soient complètement tendus.",
+    "Marquez une pause en haut, puis abaissez lentement les poignées jusqu'au niveau des épaules de façon contrôlée."
+  ],
+  "aliases": [
+    "smith assis épaule développé"
+  ],
+  "sourceHash": {
+    "name": "46743701df2add3281589db0a7e1b0fd209ae1dd9cfe81eaf122aa08535c8cbe",
+    "instructions": "2de4e2e436969c62dff40c01328c71f74d5688539255a90caffa268d3cea1c41"
+  }
+}

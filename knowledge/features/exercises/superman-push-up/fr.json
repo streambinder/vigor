@@ -1,0 +1,17 @@
+{
+  "name": "Pompe superman",
+  "instructions": [
+    "Commencez en planche haute avec les mains légèrement plus écartées qu'à largeur d'épaules, les pieds joints et le corps en ligne droite.",
+    "Engagez la sangle abdominale et descendez le corps vers le sol, en gardant les coudes près du corps.",
+    "En descendant, levez simultanément le bras droit et la jambe gauche du sol, en les tendant complètement.",
+    "Faites une pause un instant en haut, puis reposez le bras et la jambe en poussant pour revenir à la position de départ.",
+    "Répétez le mouvement, cette fois en levant le bras gauche et la jambe droite, et continuez en alternance."
+  ],
+  "aliases": [
+    "superman poussée haut"
+  ],
+  "sourceHash": {
+    "name": "b884615baff2dd4eb4487aa647829905bdd1c58338070cae64bb9d6ff7354ee2",
+    "instructions": "211b12b3824fbf411f62faa4ecf8d063df5192334b2b7f5ab7dad13e06a1d1ad"
+  }
+}

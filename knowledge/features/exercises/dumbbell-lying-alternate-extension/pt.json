@@ -1,0 +1,17 @@
+{
+  "name": "Extensão alternada deitado com halteres",
+  "instructions": [
+    "Deite-se reto em um banco com um haltere em cada mão, palmas viradas uma para a outra",
+    "Estenda os braços retos para cima sobre o peitoral, mantendo uma leve flexão nos cotovelos",
+    "Abaixe um haltere em direção à cabeça, flexionando pelo cotovelo, enquanto mantém o outro braço estendido",
+    "Faça uma pausa por um momento na posição inferior, depois eleve o haltere de volta à posição inicial",
+    "Repita com o outro braço, alternando os lados pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter deitado alternado extensão"
+  ],
+  "sourceHash": {
+    "name": "6b95c77a3dcf23fe6508ec502e9e12a809286d2a9a086ef57497c19970824a94",
+    "instructions": "6beb5752209d0ca794df6333a7f98965fdd42d1484cba9ec47c09e5fdca520f8"
+  }
+}

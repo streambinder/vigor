@@ -1,0 +1,18 @@
+{
+  "name": "Dips à un bras",
+  "instructions": [
+    "Debout dos à un banc ou à une chaise, les pieds écartés à largeur d'épaules.",
+    "Placez une main sur le banc ou la chaise derrière vous, les doigts pointant vers votre corps.",
+    "Tendez vos jambes devant vous, en gardant les talons au sol.",
+    "Fléchissez le coude, en le gardant dirigé vers l'arrière, et abaissez votre corps vers le sol jusqu'à ce que le bras soit parallèle, en gardant le dos près du banc ou de la chaise.",
+    "Faites une pause un instant en bas, puis poussez dans votre paume pour tendre le bras et revenir à la position de départ.",
+    "Changez de côté et répétez avec l'autre bras."
+  ],
+  "aliases": [
+    "un bras dips"
+  ],
+  "sourceHash": {
+    "name": "f687e5ac761b3a00deeb0cbdec58c7c4322eb3a842c0b9a38aef01ab39fb04a8",
+    "instructions": "2a7f2043f4e543102a5730796cf209857380b76bfdabc76932abfd457179c4c2"
+  }
+}

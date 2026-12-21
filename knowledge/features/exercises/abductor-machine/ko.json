@@ -1,0 +1,16 @@
+{
+  "name": "어브덕터 머신",
+  "instructions": [
+    "다리를 모은 채 패드에 앉으세요",
+    "저항에 맞서 다리를 벌리세요",
+    "완전히 벌린 상태에서 둔근을 쥐어짜세요",
+    "컨트롤하며 돌아가세요"
+  ],
+  "aliases": [
+    "앱덕터 머신"
+  ],
+  "sourceHash": {
+    "name": "2f67bb9f2582e779e76252ee198562abefe01ad15eab71816ecf42838bc700f1",
+    "instructions": "f00dbfd1fc8b536f77d0f4ed5b68453441e5843458793bfe5f3b66cf45f100b5"
+  }
+}

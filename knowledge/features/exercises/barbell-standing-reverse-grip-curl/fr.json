@@ -1,0 +1,17 @@
+{
+  "name": "Curl prise inversée debout avec barre",
+  "instructions": [
+    "Tenez-vous droit, les pieds écartés à largeur d'épaules, et tenez une barre avec une prise en supination, les paumes vers le haut.",
+    "Gardez vos coudes collés près de votre buste et vos bras immobiles.",
+    "Expirez et faites un curl avec la charge sans élan, en contractant vos biceps et en amenant la barre aussi près que possible de vos épaules.",
+    "Tenez la position contractée pendant une brève pause en contractant fort vos biceps.",
+    "Inspirez et descendez lentement la barre jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "barre debout inversé prise curl"
+  ],
+  "sourceHash": {
+    "name": "b8e2ee85baa38c3fdb2ab29b263eb8891d281290d37d9a8b59239bdd4afd401f",
+    "instructions": "cfb484f7cbe3c0d661ce2be5cfb4e811a6c4d32532f5a695de6b41b2b5f76cd3"
+  }
+}

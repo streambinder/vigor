@@ -1,0 +1,18 @@
+{
+  "name": "Press de pecho con giro con un brazo y banda elástica",
+  "instructions": [
+    "Fija la banda elástica a un punto de anclaje resistente a la altura del pecho.",
+    "Ponte de pie con el costado frente al anclaje, agarra la banda elástica con una mano y aléjate para crear tensión.",
+    "Coloca los pies a la anchura de los hombros, flexiona ligeramente las rodillas y mantén los omóplatos retraídos.",
+    "Lleva la mano que sujeta la banda elástica cruzando el cuerpo, hacia el hombro opuesto.",
+    "Manteniendo la tensión en la banda elástica, empuja con el pecho mientras llevas la mano hacia adelante y lejos del cuerpo, extendiendo el brazo.",
+    "Vuelve lentamente a la posición inicial, luego cambia de lado y repite con la otra mano."
+  ],
+  "aliases": [
+    "banda un brazo con giro pecho press"
+  ],
+  "sourceHash": {
+    "name": "c5a00ac6f8e8621d14fcba77efae75bff6e5461ef2658bca38ab8c8b5df44beb",
+    "instructions": "41d0f6887f1d9eacb24493c0e6a2b16447f4a059cc264fc972d13a379ba2c179"
+  }
+}

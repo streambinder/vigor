@@ -1,0 +1,16 @@
+{
+  "name": "Sentadilla frontal con barra y banco",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y la barra apoyada en el pecho superior, justo debajo de la clavícula.",
+    "Sujeta la barra con agarre prono, manteniendo los codos arriba y la parte superior de los brazos paralela al suelo.",
+    "Activa el core y baja a una sentadilla flexionando las rodillas y las caderas, empujando las rodillas hacia afuera sobre los dedos de los pies y manteniendo la espalda recta y el pecho erguido.",
+    "Pausa brevemente en la parte inferior, luego empuja con los talones para volver a la posición inicial."
+  ],
+  "aliases": [
+    "barra banco frontal sentadilla"
+  ],
+  "sourceHash": {
+    "name": "1d24090eb5e221f4e0f01e30bd7b6a4133f0c34d87a2a94e09abd51e793cacbc",
+    "instructions": "7fd649fe5cbf467233cb990941ef6b0667b56b0a15c971e8497595b60033cbab"
+  }
+}

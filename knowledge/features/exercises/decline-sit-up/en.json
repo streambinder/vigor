@@ -1,0 +1,34 @@
+{
+  "id": "decline-sit-up",
+  "name": "Decline Sit-Up",
+  "equipment": [
+    "bench"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "back"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Lie on a decline bench with your feet secured and your knees bent",
+    "Place your hands behind your head or across your chest",
+    "Engage your abs and lift your upper body off the bench, curling forward towards your knees",
+    "Pause for a moment at the top, then slowly lower your upper body back down to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

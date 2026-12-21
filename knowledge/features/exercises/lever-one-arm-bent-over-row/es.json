@@ -1,0 +1,17 @@
+{
+  "name": "Remo inclinado a un brazo en máquina de palanca",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, las rodillas ligeramente flexionadas, y sujeta una barra con agarre prono.",
+    "Haz bisagra de cadera hacia adelante con la espalda plana y la cabeza levantada, dejando que la barra cuelgue al frente de ti con los brazos totalmente extendido.",
+    "Tira de la barra hacia arriba hacia el pecho, manteniendo los codos pegados al cuerpo.",
+    "Aprieta los omóplatos entre sí en la parte superior del movimiento.",
+    "Baja la barra de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "máquina un brazo flexionado remo"
+  ],
+  "sourceHash": {
+    "name": "84b3a2644cf6602215bb158e9fb37f25ee34c64964b244ec249991480c8a9171",
+    "instructions": "a53079964efc515c434c89386423bddac303acdf22e2ebc6ec012fb01dc2fe7b"
+  }
+}

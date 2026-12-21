@@ -1,0 +1,33 @@
+{
+  "id": "dumbbell-incline-shrug",
+  "name": "Dumbbell Incline Shrug",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Set an incline bench to a 45-degree angle and sit on it with a dumbbell in each hand.",
+    "Place your feet flat on the ground and let your arms hang straight down with your palms facing your body.",
+    "Keeping your arms straight, shrug your shoulders straight up towards your ears as high as possible, without rolling them.",
+    "Hold the contraction for a moment, then slowly lower your shoulders back down to the starting position."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

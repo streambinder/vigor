@@ -1,0 +1,19 @@
+{
+  "name": "Curl prono su panca inclinata con manubri",
+  "instructions": [
+    "Regola la panca a un'inclinazione di 45 gradi.",
+    "Sdraiati a faccia in giù sulla panca con il petto e lo stomaco appoggiati contro di essa.",
+    "Tieni un manubrio in ciascuna mano con i palmi rivolti in basso e le braccia completamente distese.",
+    "Mantenendo ferma la parte superiore delle braccia, espira e solleva i pesi senza farli oscillare contraendo i bicipiti.",
+    "Continua a sollevare i pesi finché i bicipiti sono completamente contratti e i manubri sono all'altezza delle spalle.",
+    "Mantieni la posizione contratta per una breve pausa mentre contrai i bicipiti.",
+    "Inspira e abbassa lentamente i manubri tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "manubrio prono inclinato curl"
+  ],
+  "sourceHash": {
+    "name": "a3a42345f5d25ecfd8131cbe4f0abb62fa5221f3c7a9242add1294b64503e796",
+    "instructions": "2ba3abd8e797d83c746fb992a910f987087a35f81cd2c241b4bce1d92ecc0caa"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Flexão de braço com pegada fechada na bola medicinal",
+  "instructions": [
+    "Comece em posição de prancha alta.",
+    "Coloque as mãos na bola medicinal, afastadas na largura dos ombros, e mantenha o corpo em linha reta.",
+    "Abaixe o corpo em direção ao chão dobrando os cotovelos, mantendo-os próximos ao lado do corpo.",
+    "Empurre de volta à posição inicial, estendendo totalmente os braços."
+  ],
+  "aliases": [
+    "bola medicinal bola fechado pegada empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "1b0eb490079b1a6e98e227a01cf5a188b943c0fd2574e901c366f50d4471a33a",
+    "instructions": "bdcec4cca56c7dd8261255fee0f08dc7de6d1276eaee34f30a777a926e2ac8a3"
+  }
+}

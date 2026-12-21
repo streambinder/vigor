@@ -1,0 +1,33 @@
+{
+  "id": "push-up-close-grip-off-dumbbell",
+  "name": "Push-Up Close-Grip Off Dumbbell",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "chest",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Start in a push-up position with your hands close together, directly under your shoulders.",
+    "Hold a dumbbell in each hand, resting them on the ground, and keep your body in a straight line.",
+    "Lower your body toward the ground by bending your elbows, keeping them close to your sides, until your chest touches the floor.",
+    "Push through your palms to extend your arms and return to the starting position."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Piegamenti sulle braccia con sollevamento a un braccio",
+  "instructions": [
+    "Parti in posizione di piegamenti sulle braccia con le mani leggermente più larghe della larghezza spalle, i piedi uniti e il corpo in linea dritta.",
+    "Estendi un braccio dritto di lato, parallelo al pavimento.",
+    "Abbassa il corpo verso il pavimento flettendo il gomito di supporto a 45 gradi, mantenendo la schiena dritta e il core contratto finché il petto tocca il pavimento.",
+    "Spingi per tornare alla posizione di partenza, usando i muscoli del petto per sollevare il corpo.",
+    "Ripeti con l'altro braccio disteso."
+  ],
+  "aliases": [
+    "alzata singolo braccio spinta su"
+  ],
+  "sourceHash": {
+    "name": "cc712df44832eb4fb86d86f6122940e88665c45546c89fe5b86803a5322b3768",
+    "instructions": "8170dc3e39d73a50c22c6ca4bc582d764b4ae1b6d7d1cfc4826191810af9e49a"
+  }
+}

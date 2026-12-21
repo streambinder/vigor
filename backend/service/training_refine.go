@@ -149,6 +149,16 @@ func refineTraining(userID uuid.UUID, trainingID string, critique string, reques
 		refined.Muscles = append(refined.Muscles, muscle)
 	}
 
+	var snapshotIDs []string
+	for i := range refined.Routines {
+		for j := range refined.Routines[i].Blocks {
+			for k := range refined.Routines[i].Blocks[j].Activities {
+				snapshotIDs = append(snapshotIDs,
+					refined.Routines[i].Blocks[j].Activities[k].ExerciseID)
+			}
+		}
+	}
+	localizer := newExerciseLocalizer(ownerProfile.Language, snapshotIDs)
 	for i := range refined.Routines {
 		refined.Routines[i].ID = ""
 		refined.Routines[i].TrainingID = ""
@@ -163,8 +173,9 @@ func refineTraining(userID uuid.UUID, trainingID string, critique string, reques
 				activity.BlockID = ""
 				activity.Position = k
 				if exercise, ok := exerciseByID[activity.ExerciseID]; ok {
-					activity.Name = exercise.Name
-					if exerciseJSON, err := json.Marshal(exercise); err == nil {
+					snapshot := localizer.localize(exercise)
+					activity.Name = snapshot.Name
+					if exerciseJSON, err := json.Marshal(snapshot); err == nil {
 						activity.Detail = exerciseJSON
 					}
 				}

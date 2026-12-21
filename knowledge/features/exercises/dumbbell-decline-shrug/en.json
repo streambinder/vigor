@@ -1,0 +1,34 @@
+{
+  "id": "dumbbell-decline-shrug",
+  "name": "Dumbbell Decline Shrug",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Set up a decline bench at a 45-degree angle.",
+    "Lie face down on the bench with your chest and stomach resting against it.",
+    "Hold a dumbbell in each hand with your arms fully extended towards the floor.",
+    "Keeping your arms straight, shrug your shoulders straight up towards your ears as high as possible, without rolling them.",
+    "Hold the squeeze at the top for a moment, then control the descent as you slowly lower the dumbbells back to the starting position."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

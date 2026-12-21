@@ -1,0 +1,16 @@
+{
+  "name": "Swing com kettlebell com um braço",
+  "instructions": [
+    "Segure o kettlebell com uma mão.",
+    "Balance o kettlebell entre as pernas dobrando pelo quadril, sem agachar.",
+    "Empurre os quadris para a frente explosivamente para balançar o kettlebell até a altura do peitoral, mantendo o braço relaxado.",
+    "Controle a descida e repita."
+  ],
+  "aliases": [
+    "kettlebell unilateral braço swing"
+  ],
+  "sourceHash": {
+    "name": "fdd40d12cc4dd546951afc60f9c3c2e2341cc86c8a71826959d1a7f3297d5541",
+    "instructions": "e5565ddde6864cb3d2d99e56daafb194befa9ae52718c2ab92406c45616143d1"
+  }
+}

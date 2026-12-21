@@ -1,0 +1,16 @@
+{
+  "name": "弹力带弯举",
+  "instructions": [
+    "双脚与髋同宽，踩在弹力带上。",
+    "掌心向上握住把手。",
+    "肘部固定在身体两侧，不要摆动，将双手弯举向肩部，并在顶部收紧。",
+    "受控地放下。"
+  ],
+  "aliases": [
+    "弹力带 弯举"
+  ],
+  "sourceHash": {
+    "name": "d69684dc181cadd9149ec631263349eb4fdbcb0f8e8c819fc01b30221d253e5c",
+    "instructions": "e72c7e27be003f423f9b7744a128eb8fc2ccb0507741c4ba4be7a1d8090b3219"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Elevación de gemelos sentado con mancuerna",
+  "instructions": [
+    "Siéntate en un banco o una silla con los pies planos en el suelo y una mancuerna apoyada sobre los muslos, sujetándola para mantener la estabilidad.",
+    "Coloca la parte delantera de los pies sobre una superficie elevada como un step o un bloque, con los talones colgando del borde.",
+    "Eleva los talones lo más alto posible, levantando el peso del cuerpo sobre la parte delantera de los pies.",
+    "Haz una pausa un momento en la parte superior y aprieta los gemelos.",
+    "Baja lentamente los talones con control de vuelta a la posición inicial, alcanzando un estiramiento completo en la parte inferior."
+  ],
+  "aliases": [
+    "mancuerna sentado pantorrilla elevación"
+  ],
+  "sourceHash": {
+    "name": "500e55e0cb5a18702f0c527c751587500e7e9607a89d4cf1798975374a51dfb2",
+    "instructions": "a81934bd94bf9b5235299dbab82db108571e31d96961702f3f5f837b9a657b92"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Étirement des extenseurs du poignet",
+  "instructions": [
+    "Tends le bras, paume vers le bas",
+    "Utilise la main opposée pour tirer la main vers le bas",
+    "Sens l'étirement sur le dessus de l'avant-bras",
+    "Tiens puis change de bras"
+  ],
+  "aliases": [
+    "poignet extenseur étirement"
+  ],
+  "sourceHash": {
+    "name": "4a109a342f2800f9670dac6632e4b8860de9dabcc56fee9d7ecc2411d772ad79",
+    "instructions": "41541465f370c5dffdcd2581a65340a949a57425e8553ccd80fb36333b506c48"
+  }
+}

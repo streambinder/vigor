@@ -1,0 +1,29 @@
+{
+  "id": "neck-side-bend",
+  "name": "Neck Side Bend",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand or sit upright with shoulders relaxed and head in neutral position",
+    "Slowly tilt your head to one side, bringing your ear toward your shoulder",
+    "Hold the stretch for 15-30 seconds while breathing normally",
+    "Return to center and then tilt to the opposite side",
+    "Avoid rotating your head or lifting your shoulders during the stretch"
+  ],
+  "difficulty": 15,
+  "is_mobility": true,
+  "mode": "either"
+}

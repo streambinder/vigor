@@ -1,0 +1,16 @@
+{
+  "name": "Rowing deltoïdes postérieurs à la machine Smith",
+  "instructions": [
+    "Réglez la hauteur de l'assise et placez-vous avec les pectoraux contre le coussin et les pieds à plat au sol.",
+    "Saisissez les poignées en prise en pronation, légèrement plus large que la largeur des épaules.",
+    "Gardez le dos droit et la sangle abdominale engagée pendant que vous tirez les poignées vers vos pectoraux, en contractant fort vos omoplates l'une vers l'autre.",
+    "Marquez une pause en haut, puis relâchez lentement les poignées pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "smith arrière deltoïde tirage"
+  ],
+  "sourceHash": {
+    "name": "7c324a3e7ba3e9ecba3651e78561d60faea87fa121129e3410e39a86f15329d3",
+    "instructions": "f1b5931e8c54a46cd4929e30a696da6d6b5bec3e8d31d23501d0cb1f9fdae1a3"
+  }
+}

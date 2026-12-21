@@ -1,0 +1,16 @@
+{
+  "name": "Relevé de jambes assis en alternance avec barre",
+  "instructions": [
+    "Asseyez-vous sur un banc, le dos droit, et tenez une barre sur les cuisses",
+    "En gardant les jambes tendues, levez une jambe aussi haut que possible en gardant l'autre jambe au sol",
+    "Abaissez la jambe levée et répétez avec l'autre jambe",
+    "Continuez en alternance des jambes pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "barre assis alterné jambe élévation"
+  ],
+  "sourceHash": {
+    "name": "883f0656abbadef3ca2500742334d06af0abb4758398b71400511a0fd0a80565",
+    "instructions": "81e1f8a9f5603163aa715b0ae48f6ba58949418f43c87e90ad1b17538d4ba8b3"
+  }
+}

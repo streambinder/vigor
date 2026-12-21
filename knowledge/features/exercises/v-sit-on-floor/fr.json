@@ -1,0 +1,17 @@
+{
+  "name": "V-Sit au sol",
+  "instructions": [
+    "S'asseoir au sol, jambes tendues devant",
+    "Se pencher légèrement en arrière et soulever les jambes du sol, en les gardant tendues",
+    "Simultanément, soulever le haut du corps du sol et tendre les bras vers les jambes",
+    "Tenir cette position pendant quelques secondes, puis abaisser lentement le haut du corps et les jambes pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "v assis sol"
+  ],
+  "sourceHash": {
+    "name": "18c786567e3fabcac8da0b12652925ad9dad156a3b5b759a978eb6f2027af4a0",
+    "instructions": "db8f22acec059459c90552ac991a2f5aca49b54ad8c56ad2361dc88152ee8ea6"
+  }
+}

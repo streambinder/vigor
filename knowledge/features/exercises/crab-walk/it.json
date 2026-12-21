@@ -1,0 +1,16 @@
+{
+  "name": "Camminata del granchio",
+  "instructions": [
+    "Siediti e posiziona le mani dietro, solleva le anche dal pavimento",
+    "Cammina in avanti o all'indietro sulle mani e sui piedi",
+    "Mantieni le anche sollevate per tutto l'esercizio",
+    "Continua per la distanza"
+  ],
+  "aliases": [
+    "crab camminata"
+  ],
+  "sourceHash": {
+    "name": "6b96058fef2ec1c3d94d853e8f0426ceb7428239d76a9e46c7655f9905da2e92",
+    "instructions": "ffd36e5469378ac999f4869f6e488a4b30bdbcd4d0fd71c8de65c5d5634dc768"
+  }
+}

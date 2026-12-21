@@ -1,0 +1,18 @@
+{
+  "name": "Curl à la poulie",
+  "instructions": [
+    "Tenez-vous debout face à la poulie, les pieds écartés à largeur d'épaules.",
+    "Saisissez l'accessoire du câble avec une prise en supination, paumes vers le haut.",
+    "Gardez vos coudes près du corps et le haut de vos bras immobile.",
+    "Expirez et fléchissez l'accessoire du câble vers vos épaules, en contractant vos biceps.",
+    "Faites une pause un instant en haut du mouvement, en contractant fort vos biceps.",
+    "Inspirez et abaissez lentement l'accessoire du câble jusqu'à la position de départ, en contrôlant la phase négative tout au long du mouvement."
+  ],
+  "aliases": [
+    "poulie curl"
+  ],
+  "sourceHash": {
+    "name": "5db018fbbe53488bbaa21037ad187e87153bc993dd3e067b69289a116b1ff99e",
+    "instructions": "1f0b830e89d760d7fc413ac775ede4f00edf2ff48b1f4e927591555ddccc4d1a"
+  }
+}

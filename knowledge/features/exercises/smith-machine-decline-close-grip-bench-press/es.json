@@ -1,0 +1,18 @@
+{
+  "name": "Press de banca declinado con agarre cerrado en máquina Smith",
+  "instructions": [
+    "Ajusta el banco en la máquina Smith a una posición declinada.",
+    "Túmbate en el banco con los pies firmes en el suelo y los omóplatos retraídos.",
+    "Agarra la barra con un agarre cerrado, ligeramente más estrecho que la anchura de los hombros.",
+    "Desengancha la barra y bájala lentamente hacia el pecho, manteniendo los codos cerca del cuerpo a unos 45 grados.",
+    "Haz una pausa breve con la barra justo encima del pecho.",
+    "Empuja la barra de vuelta a la posición inicial, empujando con el pecho y extendiendo totalmente los brazos."
+  ],
+  "aliases": [
+    "smith máquina declinado cerrado agarre banco press"
+  ],
+  "sourceHash": {
+    "name": "623b7ca649339f0c2acfe4a145f2c8a0d416921c991d1a1aee6cd474840b58e5",
+    "instructions": "638440777802b101804273618a16e96c652a8e5973e8edebb23be8d3c2181842"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "cable-tuck-reverse-crunch",
+  "name": "Cable Tuck Reverse Crunch",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Attach a cable to a low pulley and lie down on a mat facing up.",
+    "Hold the cable with both hands and extend your arms straight up above your chest.",
+    "Bend your knees and lift your legs up, bringing your knees towards your chest.",
+    "At the same time, exhale and curl your pelvis up towards your chest, lifting your hips off the ground.",
+    "Pause for a moment at the top, then slowly lower your legs and hips back down to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

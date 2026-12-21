@@ -1,0 +1,31 @@
+{
+  "id": "dumbbell-incline-rear-lateral-raise",
+  "name": "Dumbbell Incline Rear Lateral Raise",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Set up an incline bench at a 45-degree angle.",
+    "Sit on the bench with your chest against the backrest and hold a dumbbell in each hand.",
+    "Extend your arms straight down with your palms facing each other.",
+    "Keeping a slight bend in your elbows, lead with your elbows, not your hands, and raise your arms out to the sides until they are parallel to the ground at shoulder height.",
+    "Pause for a moment at the top, then control the descent as you slowly lower your arms back down to the starting position."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

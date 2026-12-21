@@ -1,0 +1,18 @@
+{
+  "name": "Face Press auf der Negativbank mit EZ-Langhantel und engem Griff",
+  "instructions": [
+    "Lege dich auf eine Negativbank mit deinem Kopf tiefer als deine Füße",
+    "Greife die EZ-Langhantel mit engem Griff, Handflächen zueinander",
+    "Strecke deine Arme gerade über deiner Brust nach oben und halte deine Ellenbogen eng an deinem Körper",
+    "Senke die Langhantel zu deiner Stirn ab, indem du deine Ellenbogen beugst",
+    "Mache eine kurze Pause und drücke die Langhantel dann zurück nach oben in die Startposition",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "ez Langhantel negativ eng Griff Gesicht Drücken"
+  ],
+  "sourceHash": {
+    "name": "adb8a4ce81a1124672345801269b5dcf8b2c4cc455cb3a56ce9a1f8238ef7acc",
+    "instructions": "6efc48be7d8eb9a3d30edb29923abb03b203b83e6a71d7871ee1292aadbd490a"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Développé épaules à levier",
+  "instructions": [
+    "Réglez la hauteur de l'assise et asseyez-vous sur la machine avec le dos contre le dossier.",
+    "Saisissez les poignées avec une prise en pronation et placez les mains à hauteur des épaules.",
+    "Poussez les poignées droit vers le haut jusqu'à ce que les bras soient complètement tendus, mais ne verrouillez pas les coudes.",
+    "Faites une pause un instant en haut, puis contrôlez la descente en abaissant lentement les poignées jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "machine épaule développé"
+  ],
+  "sourceHash": {
+    "name": "4814560f0dc34d0668f3d32b70410e71e8d0c7cf54555280a3d0282390a978d0",
+    "instructions": "3a6973a65673e856fc1d85e665d732950c12b3820103452d200d46b03259a62e"
+  }
+}

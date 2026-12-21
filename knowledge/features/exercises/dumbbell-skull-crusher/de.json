@@ -1,0 +1,16 @@
+{
+  "name": "Skull Crusher mit Kurzhanteln",
+  "instructions": [
+    "Liege auf einer Bank und halte Kurzhanteln über deinem Gesicht.",
+    "Halte deine Oberarme senkrecht.",
+    "Senke die Kurzhanteln zu deiner Stirn, indem du deine Ellenbogen beugst.",
+    "Strecke deine Ellenbogen mit deinem Trizeps, um zum Start zurückzukehren."
+  ],
+  "aliases": [
+    "Kurzhantel skull crusher"
+  ],
+  "sourceHash": {
+    "name": "d0d22524cb31f22e5fdfad8a1e621f4432471e7e71a0ae45bae1cb1d38162772",
+    "instructions": "1da2fea5c34dadf52763565dd013811d92a2f3de2a83bfc81e39c983876e14c5"
+  }
+}

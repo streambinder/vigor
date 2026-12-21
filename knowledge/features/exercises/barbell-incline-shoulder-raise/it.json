@@ -1,0 +1,19 @@
+{
+  "name": "Sollevamento spalle su panca inclinata con bilanciere",
+  "instructions": [
+    "Imposta una panca inclinata a un angolo di 45 gradi",
+    "Siediti sulla panca con la schiena contro il cuscinetto e i piedi piatti sul suolo",
+    "Tieni un bilanciere con presa prona, leggermente più larga della larghezza spalle",
+    "Solleva il bilanciere fino all'altezza delle spalle, mantenendo i gomiti leggermente flessi",
+    "Solleva lentamente il bilanciere sopra la testa, distendendo completamente le braccia",
+    "Pausa per un momento in alto, poi abbassa lentamente il bilanciere all'altezza delle spalle",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "bilanciere inclinato spalla alzata"
+  ],
+  "sourceHash": {
+    "name": "0702e5935de8a97aa614455d3b80407fc7bf9a963d00c87c1544c3614f1860f7",
+    "instructions": "63e628cde72a508c210574b44f9e7f60895a8882f9f4c253ff9fde3177dd09a7"
+  }
+}

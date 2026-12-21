@@ -1,0 +1,17 @@
+{
+  "name": "Remo en banco inclinado con extensión de cuerda en polea",
+  "instructions": [
+    "Coloca un banco inclinado en un ángulo de 45 grados, conecta un agarre de cuerda a la polea baja y siéntate en el banco frente a la máquina.",
+    "Agarra la cuerda con agarre prono e inclínate hacia adelante, manteniendo la espalda recta y el pecho erguido.",
+    "Extiende totalmente los brazos, luego tira de la cuerda hacia tu pecho superior manteniendo los codos cerca de tu cuerpo.",
+    "Aprieta los omóplatos juntos al final del movimiento.",
+    "Suelta lentamente la tensión y controla el regreso a la posición inicial."
+  ],
+  "aliases": [
+    "polea cuerda extensión inclinado banco remo"
+  ],
+  "sourceHash": {
+    "name": "51d40b161239ea78c99ab924e3bafcffb45118d6e24b14b9c441bb2ff885328a",
+    "instructions": "86c73d5d1bf300aef5843f435986aa40cc810a20a0c6f77311a53cc9a0a2e9e9"
+  }
+}

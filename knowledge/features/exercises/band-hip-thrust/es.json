@@ -1,0 +1,16 @@
+{
+  "name": "Hip thrust con banda elástica",
+  "instructions": [
+    "Siéntate con la espalda contra el banco, la banda elástica sobre las caderas y mantén la barbilla recogida.",
+    "Ancla la banda elástica bajo los pies o a un punto fijo.",
+    "Empuja con los talones para elevar las caderas.",
+    "Aprieta los glúteos en la posición superior."
+  ],
+  "aliases": [
+    "banda cadera empuje"
+  ],
+  "sourceHash": {
+    "name": "544883be5c4e16b435e376832ab0440f4cd7052b9653179078dda8c0368d3040",
+    "instructions": "e00cf343ccdadb019a036c7ed1a26ad0ca463494651303596f9890267755e967"
+  }
+}

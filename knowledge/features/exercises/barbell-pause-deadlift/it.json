@@ -1,0 +1,16 @@
+{
+  "name": "Stacco da terra con pausa con bilanciere",
+  "instructions": [
+    "Spingi le anche indietro con il dorso piatto e inizia lo stacco da terra, mantenendo il bilanciere vicino al corpo.",
+    "Fai una pausa sotto le ginocchia.",
+    "Mantieni la pausa per 2-3 secondi.",
+    "Completa il sollevamento fino al lockout, contraendo i glutei."
+  ],
+  "aliases": [
+    "bilanciere pausa stacco da terra"
+  ],
+  "sourceHash": {
+    "name": "2d0da91aed05bb1e9a97477006f25c0eda78fb2c7f6c641da98ac9fd9c43e1df",
+    "instructions": "8a95a4bd2d3d53219133da549ab0fc3ee9d56fc7b2aff96ea0be2cd88a5790fa"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "dumbbell-incline-row",
+  "name": "Dumbbell Incline Row",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms",
+    "shoulders"
+  ],
+  "instructions": [
+    "Set up an incline bench at a 45-degree angle.",
+    "Grab a dumbbell in each hand and sit on the bench with your chest against the incline.",
+    "Extend your arms fully, allowing the dumbbells to hang straight down from your shoulders.",
+    "Pull the dumbbells up towards your chest, squeezing your shoulder blades together.",
+    "Pause for a moment at the top, then slowly lower the dumbbells back to the starting position."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

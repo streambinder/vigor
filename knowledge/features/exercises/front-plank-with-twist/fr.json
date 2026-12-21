@@ -1,0 +1,17 @@
+{
+  "name": "Planche frontale avec rotation",
+  "instructions": [
+    "Commencez en position de planche haute avec les mains directement sous vos épaules et votre corps en ligne droite de la tête aux orteils.",
+    "Contractez fort vos fessiers et gainer la sangle abdominale, en empêchant vos hanches de s'affaisser.",
+    "Tournez votre torse vers la droite, en levant votre bras droit et en le tendant vers le plafond tout en gardant vos hanches et vos jambes stables.",
+    "Tenez un moment, puis revenez à la position de départ.",
+    "Répétez la rotation du côté gauche et continuez en alternance des côtés."
+  ],
+  "aliases": [
+    "avant planche rotation"
+  ],
+  "sourceHash": {
+    "name": "e29d1f7ed13d2178cce8b105b57dd16641ddbc2bfc548d3cda62d16b5f714516",
+    "instructions": "6eaa2ee01b95b621f8d6ac115613299b4936c41d5ebfd0e0f399fd4316b392bc"
+  }
+}

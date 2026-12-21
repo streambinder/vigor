@@ -1,0 +1,35 @@
+{
+  "id": "toes-to-bar",
+  "name": "Toes To Bar",
+  "equipment": [
+    "pull-up bar"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "back",
+    "arms",
+    "shoulders",
+    "legs"
+  ],
+  "instructions": [
+    "Hang from a pull-up bar with arms fully extended",
+    "Engage core and raise straight legs",
+    "Touch toes to the bar",
+    "Lower legs with control to starting position"
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "either"
+}

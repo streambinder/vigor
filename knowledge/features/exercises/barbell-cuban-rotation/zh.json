@@ -1,0 +1,16 @@
+{
+  "name": "杠铃古巴旋转",
+  "instructions": [
+    "以直立划船握法握住杠铃",
+    "划船至下巴高度",
+    "向上旋转前臂，直到杠铃过头",
+    "反向动作回到起始位置"
+  ],
+  "aliases": [
+    "杠铃 cuban 旋转"
+  ],
+  "sourceHash": {
+    "name": "8b1f55be9e6475316d8bbd55714aaf1388238ee8d47f4c7d13e4b26ca62978d6",
+    "instructions": "78e595c5ecf6e8ca0d767ef25c3021e525edf233ac95dbd11f2ede7a7b28c199"
+  }
+}

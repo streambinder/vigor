@@ -1,0 +1,16 @@
+{
+  "name": "Patada de tríceps con banda elástica",
+  "instructions": [
+    "Písate la banda elástica en postura escalonada",
+    "Haz bisagra hacia adelante sujetando la banda elástica con el codo alto",
+    "Extiende el codo empujando la mano hacia atrás",
+    "Vuelve y repite"
+  ],
+  "aliases": [
+    "banda tríceps patada"
+  ],
+  "sourceHash": {
+    "name": "f420dcfa48eed0aaefe2e2f2950d8e2ed3a94a32055194b3f52577299376212b",
+    "instructions": "7bd874c2004519b1e4132298fdc0440f8a3b0c6f38b346ec76d07901bdf4c6a3"
+  }
+}

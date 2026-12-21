@@ -1,0 +1,16 @@
+{
+  "name": "Rotazione landmine",
+  "instructions": [
+    "Tieni il bilanciere con entrambe le mani distese",
+    "Ruota la barra da un'anca a sopra la testa sul lato opposto",
+    "Controlla l'arco del movimento",
+    "Inverti e ripeti"
+  ],
+  "aliases": [
+    "landmine rotazione"
+  ],
+  "sourceHash": {
+    "name": "27af2524258d6193cacd9c2b2d9eeaffd6e6f3d0916bb8a77c026c9956ff7866",
+    "instructions": "0f2302687b602d34c6a3c60fecb3eca81f924f8305922ce5e6e733edaea80844"
+  }
+}

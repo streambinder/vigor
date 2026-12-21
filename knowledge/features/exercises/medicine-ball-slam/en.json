@@ -1,0 +1,36 @@
+{
+  "id": "medicine-ball-slam",
+  "name": "Medicine Ball Slam",
+  "equipment": [
+    "medicine ball"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "core",
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders",
+    "back"
+  ],
+  "instructions": [
+    "Hold medicine ball overhead",
+    "Slam ball down to ground with full force",
+    "Squat to pick up ball",
+    "Return to standing and repeat"
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "either"
+}

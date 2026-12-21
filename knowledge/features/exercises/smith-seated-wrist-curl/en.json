@@ -1,0 +1,31 @@
+{
+  "id": "smith-seated-wrist-curl",
+  "name": "Smith Seated Wrist Curl",
+  "equipment": [
+    "smith machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench in front of a Smith machine with your feet flat on the ground.",
+    "Grasp the barbell with an underhand grip, hands shoulder-width apart.",
+    "Rest your forearms on your thighs with your wrists hanging off, keeping your elbows pinned at your sides.",
+    "Slowly curl your wrists upward, bringing the barbell towards your forearms without swinging the weight.",
+    "Pause and squeeze at the top, then slowly lower the barbell back down to the starting position."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

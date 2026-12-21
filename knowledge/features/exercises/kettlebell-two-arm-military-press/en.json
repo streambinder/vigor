@@ -1,0 +1,33 @@
+{
+  "id": "kettlebell-two-arm-military-press",
+  "name": "Kettlebell Two Arm Military Press",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a kettlebell in each hand at shoulder level with your palms facing forward.",
+    "Brace your core and squeeze your glutes.",
+    "Press the kettlebells straight up overhead, fully extending your arms.",
+    "Pause for a moment at the top, then slowly lower the kettlebells back to the starting position with control."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

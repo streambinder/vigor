@@ -1,0 +1,18 @@
+{
+  "name": "Squat barre basse à la machine Smith",
+  "instructions": [
+    "Placez la barre de la machine Smith à une hauteur qui lui permet de reposer confortablement sur le haut de votre dos, pieds écartés à largeur d'épaules et orteils légèrement tournés vers l'extérieur.",
+    "Passez sous la barre, placez-la en travers du haut de votre dos sur vos trapèzes, et saisissez-la légèrement plus large que la largeur des épaules.",
+    "Décrochez la barre en tendant les jambes et en reculant, puis prenez une grande inspiration et gainez la sangle abdominale.",
+    "Initiez le squat en poussant les hanches vers l'arrière et en pliant les genoux, en poussant les genoux vers l'extérieur au-dessus des orteils.",
+    "Descendez jusqu'à ce que vos cuisses soient parallèles au sol ou légèrement en dessous, en gardant la poitrine sortie et le dos droit.",
+    "Poussez dans les talons pour vous relever, en tendant les hanches et les genoux."
+  ],
+  "aliases": [
+    "smith bas barre squat"
+  ],
+  "sourceHash": {
+    "name": "d41595d967fd27392f3c3538a5dc2c0e0aa38997d87a89a805dc24f73207268e",
+    "instructions": "7544db4dc7cc942513647c108d7085aa47e70fe266f766bc4806fa9ec1ab36db"
+  }
+}

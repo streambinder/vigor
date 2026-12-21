@@ -1,0 +1,16 @@
+{
+  "name": "Drehung sitzend",
+  "instructions": [
+    "Sitze mit einem Bein ausgestreckt, der andere Fuß außerhalb des gegenüberliegenden Knies",
+    "Drehe den Oberkörper zum gebeugten Knie",
+    "Nutze den gegenüberliegenden Ellenbogen gegen das Knie als Hebel",
+    "Halte und wechsle die Seiten"
+  ],
+  "aliases": [
+    "sitzend Drehung"
+  ],
+  "sourceHash": {
+    "name": "b95d103655f1dbc04f201e6d6be2fdf37430d21f40390b308cf555c4b9a42161",
+    "instructions": "33a8fbe742e7258d718037e52894a891b1ca61c5eae86602fb83428d8911c2f4"
+  }
+}

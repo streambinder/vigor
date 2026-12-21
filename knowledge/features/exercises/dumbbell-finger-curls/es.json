@@ -1,0 +1,16 @@
+{
+  "name": "Curl de dedos con mancuerna",
+  "instructions": [
+    "Siéntate en un banco o silla con los pies planos en el suelo y la espalda recta.",
+    "Mantén una mancuerna en una mano con agarre supino, apoyando el antebrazo en el muslo, palma hacia arriba.",
+    "Deja que la mancuerna ruede hasta las puntas de los dedos, controlando la apertura lentamente, luego súbela de nuevo flexionando los dedos para cerrar el agarre.",
+    "Cambia a la otra mano y repite."
+  ],
+  "aliases": [
+    "mancuerna dedo curl"
+  ],
+  "sourceHash": {
+    "name": "3efa7535666cfc7791974e8be5ee28b42fc61fd19d57bb8906f55d4a07d0c876",
+    "instructions": "b7446669b925773ea21256c409b90a2fb6d8429c07b100b76271af3d04467d31"
+  }
+}

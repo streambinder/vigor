@@ -1,0 +1,16 @@
+{
+  "name": "Reverse fly à la poulie sur le dos",
+  "instructions": [
+    "Fixez une poignée en D à une poulie basse et allongez-vous sur le ventre sur un banc plat.",
+    "Saisissez la poignée en D avec chaque main, paumes vers le bas, et tendez les bras devant vous avec une légère flexion des coudes.",
+    "En gardant cette légère flexion, levez les bras sur les côtés jusqu'à ce qu'ils soient parallèles au sol.",
+    "Faites une pause un instant en haut, puis descendez lentement les bras, en contrôlant l'étirement à la descente."
+  ],
+  "aliases": [
+    "poulie dorsal inversé écarté"
+  ],
+  "sourceHash": {
+    "name": "9db5ebc1d91463518b397edac78d9e8432cc597c34609de17b221d1cf75ca2f2",
+    "instructions": "829ccc4c7bf717d0abdee88775e7eb125b416c5cd60a0ee329bdc085a4622b4d"
+  }
+}

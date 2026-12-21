@@ -1,0 +1,16 @@
+{
+  "name": "Curl martillo boca abajo a un brazo con mancuerna",
+  "instructions": [
+    "Túmbate boca abajo en un banco plano con una mancuerna en una mano, palma hacia el cuerpo y brazo totalmente extendido.",
+    "Mantén la parte superior del brazo inmóvil con el codo pegado al lado y haz curl con la mancuerna hacia el hombro sin balancearla, contrayendo los bíceps.",
+    "Haz una pausa y aprieta en la parte superior, luego baja lentamente la mancuerna de vuelta a la posición inicial.",
+    "Repite, luego cambia de brazo."
+  ],
+  "aliases": [
+    "mancuerna un brazo prono martillo curl"
+  ],
+  "sourceHash": {
+    "name": "aa79341f1a2c808fc24010da661a370ea0ad2c0b09822a229703f0d9ba336fe8",
+    "instructions": "cf0d1d9c91541514b430ee4920768cc6101c1fbc3f7e0716749d1edea9f861b7"
+  }
+}

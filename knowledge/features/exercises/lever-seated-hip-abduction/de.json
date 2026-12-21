@@ -1,0 +1,17 @@
+{
+  "name": "Lever Hüftabduktion sitzend",
+  "instructions": [
+    "Stelle die Sitzhöhe so ein, dass deine Knie in einem 90-Grad-Winkel sind.",
+    "Sitze mit deinem Rücken gegen die Rückenlehne, Füße auf den Fußstützen und Hände an den Seitengriffen für Stabilität.",
+    "Spanne deine Abduktoren an und drücke deine Knie langsam gegen die Polster nach außen, wobei du deine Beine auseinander und weg von der Mittellinie deines Körpers bewegst.",
+    "Mache am weitesten Punkt eine Pause und spanne deine Glutes an.",
+    "Bringe deine Beine langsam wieder zusammen in die Startposition und kontrolliere die Rückführung, damit sie nicht zurückschnappt."
+  ],
+  "aliases": [
+    "Maschine sitzend Hüfte Abduktion"
+  ],
+  "sourceHash": {
+    "name": "5e039d9df54cac2321323c6051503fdd2c811059c1c4180a60d8a15c3651d2c4",
+    "instructions": "ed7b13365d79d14ed42ced9bb47e23987f4fcf1027b8532d8dbc516398c0f9cf"
+  }
+}

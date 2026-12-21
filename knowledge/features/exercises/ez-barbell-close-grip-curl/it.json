@@ -1,0 +1,16 @@
+{
+  "name": "Curl con presa stretta con bilanciere EZ",
+  "instructions": [
+    "Stai in piedi eretto con i piedi larghezza spalle e tieni il bilanciere EZ con una presa supina, mani larghezza spalle.",
+    "Mantieni i gomiti stretti al busto e la parte superiore delle braccia ferma per tutto il movimento.",
+    "Fai il curl con il bilanciere verso le spalle, contraendo i bicipiti senza far oscillare il peso.",
+    "Fai una pausa per un momento in alto e contrai i bicipiti, poi abbassa lentamente il bilanciere alla posizione di partenza."
+  ],
+  "aliases": [
+    "ez bilanciere stretto presa curl"
+  ],
+  "sourceHash": {
+    "name": "7f6d96a01b398343004855223dfe37f864c1ef7b6f7880756b0bf34c2221995a",
+    "instructions": "614d3ac13cb92ffb647bcfc85f2ad1572a8dd16681d76dbcdbeae3700f3c76ad"
+  }
+}

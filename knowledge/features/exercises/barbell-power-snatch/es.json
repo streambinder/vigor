@@ -1,0 +1,16 @@
+{
+  "name": "Arrancada de potencia con barra",
+  "instructions": [
+    "Colócate con la barra en el suelo y toma un agarre de arrancada.",
+    "Tira explosivamente, manteniendo la barra cerca del cuerpo mientras extiendes las caderas explosivamente y haces un encogimiento de hombros fuerte.",
+    "Recibe la barra por encima de la cabeza con los brazos bloqueados en una posición de sentadilla parcial.",
+    "Ponte de pie para completar el levantamiento."
+  ],
+  "aliases": [
+    "barra potencia arrancada"
+  ],
+  "sourceHash": {
+    "name": "4fb29e42a940da9b301f0b3cb6e2f8986d4dc54be73f4d32e7dfb1c0657bcd7f",
+    "instructions": "41e45b8f90aed0e89fde5674379f6377466848ce4ccdc0e31dacf88aa9189c02"
+  }
+}

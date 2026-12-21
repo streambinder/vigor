@@ -1,0 +1,16 @@
+{
+  "name": "Leg curl con banda elastica",
+  "instructions": [
+    "Sdraiati a faccia in giù con la banda elastica intorno alla caviglia.",
+    "Ancora l'altra estremità della banda elastica a un punto fisso.",
+    "Porta il tallone verso i glutei senza oscillare la gamba, e contrai in alto.",
+    "Abbassa il tallone in modo controllato."
+  ],
+  "aliases": [
+    "elastico gamba curl"
+  ],
+  "sourceHash": {
+    "name": "6bddedb596766d5760796509bc8a78f449b03a734a05b36c009bea40156cb819",
+    "instructions": "e52f53ae3953571a8b792b772ed8cc28f19ecbf5bc7622a5defffad0131d2dac"
+  }
+}

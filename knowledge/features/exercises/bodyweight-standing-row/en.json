@@ -1,0 +1,33 @@
+{
+  "id": "bodyweight-standing-row",
+  "name": "Bodyweight Standing Row",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and knees slightly bent.",
+    "Grasp a bar or handles with an overhand grip, palms facing down.",
+    "Keep your back straight, chest tall, and core engaged.",
+    "Pull the bar or handles towards your body, squeezing your shoulder blades together.",
+    "Pause for a moment at the top of the movement.",
+    "Slowly release and extend your arms back to the starting position, controlling the return."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

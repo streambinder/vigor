@@ -1,0 +1,34 @@
+{
+  "id": "resistance-band-hip-thrusts-on-knees",
+  "name": "Resistance Band Hip Thrusts On Knees",
+  "equipment": [
+    "resistance band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Kneel on the ground with your knees hip-width apart and your feet flexed, with the resistance band wrapped around your thighs just above your knees.",
+    "Place your hands on your hips or extend them out in front of you for balance.",
+    "Engage your glutes and core muscles, keeping your chin tucked.",
+    "Push your hips forward and lift your knees off the ground, extending your hips until your thighs are parallel to the ground.",
+    "Hold the position for a moment, squeezing your glutes at the top, then slowly lower your knees back down to the starting position."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "either"
+}

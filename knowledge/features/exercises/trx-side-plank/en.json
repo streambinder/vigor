@@ -1,0 +1,32 @@
+{
+  "id": "trx-side-plank",
+  "name": "TRX Side Plank",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [
+    "isometric"
+  ],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Place your feet in the straps and assume a side plank.",
+    "Stack your feet or stagger them for balance.",
+    "Keep your body in a straight line, squeezing your glutes and bracing your core without letting your hips sag.",
+    "Hold for the desired duration, then switch sides."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "duration"
+}

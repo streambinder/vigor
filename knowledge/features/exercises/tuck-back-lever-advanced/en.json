@@ -1,0 +1,40 @@
+{
+  "id": "tuck-back-lever-advanced",
+  "name": "Tuck Back Lever Advanced",
+  "equipment": [
+    "pull-up bar",
+    "rings"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "shoulders",
+    "core"
+  ],
+  "movementPattern": [
+    "Core",
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "shoulders",
+    "core"
+  ],
+  "instructions": [
+    "Hang from bar or rings",
+    "Rotate body backward into inverted hang",
+    "Lower into back lever with knees tucked at 90 degrees to torso",
+    "Hold with back parallel to the ground"
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "either",
+  "patterns": [
+    "overhead-hanging"
+  ]
+}

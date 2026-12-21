@@ -1,0 +1,16 @@
+{
+  "name": "Élévation frontale assis avec haltères",
+  "instructions": [
+    "Asseyez-vous sur un banc, les pieds à plat au sol et un haltère dans chaque main, posé sur les cuisses.",
+    "Gardez le dos droit et la sangle abdominale engagée.",
+    "Levez les haltères devant vous, les paumes vers le bas et les bras légèrement fléchis, sans balancer les poids, jusqu'à hauteur d'épaules.",
+    "Faites une pause un instant en haut, puis redescendez lentement les haltères à la position de départ."
+  ],
+  "aliases": [
+    "haltère assis avant élévation"
+  ],
+  "sourceHash": {
+    "name": "a3e1529fc1de471d1ab191cf66e0648433e32560493a8d1fcd063481dc08ab58",
+    "instructions": "c58bdb3b2ee81c1b1429179b79e217f74144225ff94cd2f1e8de7d59dfb649e2"
+  }
+}

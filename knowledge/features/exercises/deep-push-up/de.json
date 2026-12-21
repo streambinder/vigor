@@ -1,0 +1,16 @@
+{
+  "name": "Tiefer Liegestütz",
+  "instructions": [
+    "Starte in einer hohen Plank-Position mit deinen Händen etwas weiter als schulterbreit auseinander.",
+    "Halte deinen Körper in einer geraden Linie.",
+    "Senke deine Brust zum Boden ab, indem du deine Ellenbogen bei 45 Grad beugst und sie eng am Körper hältst, bis deine Brust den Boden berührt.",
+    "Drücke über deine Handflächen, um deine Arme zu strecken und zur Startposition zurückzukehren."
+  ],
+  "aliases": [
+    "tief Drücken hoch"
+  ],
+  "sourceHash": {
+    "name": "165ca99646881b8a169cfbcc648c9cb934ba28dd0761bc54eb807fe4dcc7df42",
+    "instructions": "0012ef14ec9b9587ff612d9f1c87846ca3086e4b83abad970c69549323aafb0f"
+  }
+}

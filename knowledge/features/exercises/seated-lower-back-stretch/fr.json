@@ -1,0 +1,17 @@
+{
+  "name": "Étirement des lombaires assis",
+  "instructions": [
+    "S'asseoir au bord d'une chaise avec les pieds à plat au sol",
+    "Placer les mains sur les cuisses ou sur les côtés de la chaise pour le soutien",
+    "Se pencher lentement en avant à partir des hanches, en gardant le dos droit",
+    "Sentir l'étirement dans les lombaires et tenir pendant 20-30 secondes",
+    "Revenir lentement à la position de départ et répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "assis inférieur dos étirement"
+  ],
+  "sourceHash": {
+    "name": "d6370030f5f1923b2f2a61c6bc64ae16472dac7b935bcb5817d29cdcf5503eb7",
+    "instructions": "3a0c844e640f5bfa12055b58dc048c92ff4fee3974a4e81d8f177afe2859828b"
+  }
+}

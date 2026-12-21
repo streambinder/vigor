@@ -1,0 +1,16 @@
+{
+  "name": "Saltos de patinador",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros",
+    "Flexiona ligeramente las rodillas y salta hacia la derecha, aterrizando sobre el pie derecho",
+    "Al aterrizar, balancea la pierna izquierda detrás de la pierna derecha y toca el suelo con los dedos del pie izquierdo",
+    "Inmediatamente salta hacia la izquierda, aterrizando sobre el pie izquierdo",
+    "Al aterrizar, balancea la pierna derecha detrás de la pierna izquierda y toca el suelo con los dedos del pie derecho",
+    "Sigue alternando lados, saltando y tocando el suelo con cada pierna",
+    "Repite el número deseado de repeticiones"
+  ],
+  "sourceHash": {
+    "name": "3db5cd96f52fe0ab85d5bf34bc2281980e0c73b434a469b6db0d316927e2a680",
+    "instructions": "290441fed7964cc9c1340a67787d0dc0229c62b797994ae1f46f422fa08b29be"
+  }
+}

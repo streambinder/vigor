@@ -1,0 +1,16 @@
+{
+  "name": "Extension triceps à la barre olympique",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules et tenir la barre en prise en pronation.",
+    "Lever la barre au-dessus de la tête, en tendant complètement les bras.",
+    "En gardant les bras près de la tête, descendre lentement la barre derrière la tête en fléchissant les coudes, en contrôlant le retour.",
+    "Faire une pause un instant, puis tendre à nouveau les bras au-dessus de la tête, en contractant fort les triceps en extension complète."
+  ],
+  "aliases": [
+    "olympique barre triceps extension"
+  ],
+  "sourceHash": {
+    "name": "a00613dec66956b49df9632c099bc3d8e087b14a5e855df94b3eb6289d7c8c6e",
+    "instructions": "96b5bdfad4523d76e125587f634044e5cab7def42ea89a0cc8e4f69699c9be34"
+  }
+}

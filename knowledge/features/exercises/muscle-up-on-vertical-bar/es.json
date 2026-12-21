@@ -1,0 +1,18 @@
+{
+  "name": "Muscle-up (en barra vertical)",
+  "instructions": [
+    "Empieza colgando de una barra vertical con las palmas hacia afuera y los brazos totalmente extendidos",
+    "Activa el core y sube el cuerpo hacia la barra, guiando con el pecho",
+    "Al subir, inclínate ligeramente hacia atrás y lleva los codos hacia los lados del cuerpo",
+    "Sigue tirando hasta que el pecho llegue a la barra y los codos estén totalmente flexionados",
+    "Haz una pausa un momento arriba, luego baja lentamente hasta la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "muscle arriba vertical barra"
+  ],
+  "sourceHash": {
+    "name": "4bd431d49e2a0fb66a5b3dd227aa1c30f4b6c217e98e23967f42e5e8a98bb14a",
+    "instructions": "0615e020730c64a9c4b9530044d2fe3f19ed38a2b44fd88154b6cba5c89c6e1c"
+  }
+}

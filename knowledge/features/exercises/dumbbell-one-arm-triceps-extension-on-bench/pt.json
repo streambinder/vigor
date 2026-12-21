@@ -1,0 +1,17 @@
+{
+  "name": "Extensão de tríceps com um braço com haltere (no banco)",
+  "instructions": [
+    "Sente-se em um banco com as costas retas e os pés apoiados no chão.",
+    "Segure um haltere em uma mão e coloque a outra mão no banco para apoio.",
+    "Eleve o haltere acima da cabeça, mantendo o braço superior próximo à cabeça e o cotovelo apontando para a frente.",
+    "Abaixe o haltere atrás da cabeça dobrando o cotovelo, controlando o retorno e mantendo o braço superior imóvel.",
+    "Estenda o braço de volta para cima, esticando totalmente o cotovelo e contraindo o tríceps na extensão total, depois troque os braços."
+  ],
+  "aliases": [
+    "halter um braço tríceps extensão banco"
+  ],
+  "sourceHash": {
+    "name": "c002634cff1ccc03f541d60e847288c8d85a6b53c87b0055bdc1a772f48938ac",
+    "instructions": "85658e272d860bec8499c070a46f3424304531364f669bede3ef3f28b5c12f24"
+  }
+}

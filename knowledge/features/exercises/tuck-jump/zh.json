@@ -1,0 +1,16 @@
+{
+  "name": "抱膝跳",
+  "instructions": [
+    "双脚与肩同宽站立",
+    "爆发性地跳起，膝盖提向胸部",
+    "用前脚掌轻柔落地",
+    "立即再次跳起"
+  ],
+  "aliases": [
+    "团身 跳"
+  ],
+  "sourceHash": {
+    "name": "e9c8378ae2e22ce5685791aedda9971c922eda6ce7bbdde56e1170f62f859938",
+    "instructions": "b06dd2bfa95fe8cb0e9bd308bcdfb3590e667f54df33e141304e0a8f4e989f29"
+  }
+}

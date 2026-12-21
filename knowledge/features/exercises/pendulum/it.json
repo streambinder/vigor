@@ -1,0 +1,16 @@
+{
+  "name": "Pendolo",
+  "instructions": [
+    "Sdraiati sulla schiena con le gambe sollevate e le ginocchia flesse a 90 gradi",
+    "Mantieni le spalle appoggiate sul pavimento",
+    "Abbassa entrambe le ginocchia da un lato con un arco controllato",
+    "Torna al centro e abbassale dall'altro lato"
+  ],
+  "aliases": [
+    "pendolo"
+  ],
+  "sourceHash": {
+    "name": "0ea95b826d8d13a5521d55f45b278561ca78d59a882b25a7da74a741b3b30ba8",
+    "instructions": "6df2f6d9ae4970b928c5949c7a45db1d701268c36bde19f8382c7439754d0be3"
+  }
+}

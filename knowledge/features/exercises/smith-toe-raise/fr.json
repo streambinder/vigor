@@ -1,0 +1,20 @@
+{
+  "name": "Relevé d'orteils Smith",
+  "instructions": [
+    "Réglez la barre de la machine Smith à une hauteur qui vous permet de vous tenir debout confortablement, pieds à plat au sol",
+    "Placez-vous sous la barre, épaules directement en dessous, pieds écartés à largeur d'épaules",
+    "Tenez-vous debout, talons à plat au sol et orteils pointant vers l'avant",
+    "Saisissez la barre en prise en pronation, légèrement plus écartée que la largeur d'épaules",
+    "Engagez la sangle abdominale et gardez le dos droit pendant tout l'exercice",
+    "Soulevez lentement les orteils aussi haut que possible, en décollant l'avant des pieds du sol tout en gardant les talons ancrés",
+    "Marquez une pause un instant en haut, puis abaissez lentement les orteils jusqu'à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "smith pointe de pied élévation"
+  ],
+  "sourceHash": {
+    "name": "c1933624c09d54bc99dce05a0ba74ac18de4a9629ec5aa20813c206a155bf140",
+    "instructions": "02950cf8ba7bc47cef78be5947bbd5c5c668dd69114e8680cc612429c89396a2"
+  }
+}

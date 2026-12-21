@@ -1,0 +1,17 @@
+{
+  "name": "Kurzhantel Step-up",
+  "instructions": [
+    "Stelle dich vor eine Bank oder einen Step mit einer Kurzhantel in jeder Hand, Handflächen zum Körper gerichtet.",
+    "Platziere deinen rechten Fuß auf der Bank oder dem Step und stelle sicher, dass dein gesamter Fuß Kontakt mit der Oberfläche hat.",
+    "Drücke über deinen oberen Fuß und deine rechte Ferse, um deinen Körper auf die Bank zu heben, strecke dein rechtes Bein und halte deinen Oberkörper aufrecht.",
+    "Bringe deinen linken Fuß ebenfalls auf die Bank und stehe vollständig aufrecht.",
+    "Kontrolliere das Absenken, während du mit deinem linken Fuß zurück nach unten steigst, gefolgt von deinem rechten Fuß, wiederhole dann und wechsle die Beine."
+  ],
+  "aliases": [
+    "Kurzhantel Step hoch"
+  ],
+  "sourceHash": {
+    "name": "b2569875885f90a2b28b6bdfe24ea8b51ce7663b6fd9cdbbf3ae8b104ec266ef",
+    "instructions": "63f58869b708a143047c715dea884b1c830053658bde740daac9e72192668d36"
+  }
+}

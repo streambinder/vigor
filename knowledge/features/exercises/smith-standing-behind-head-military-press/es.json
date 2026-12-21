@@ -1,0 +1,18 @@
+{
+  "name": "Press militar de pie tras la cabeza en máquina Smith",
+  "instructions": [
+    "Ajusta la máquina Smith para que la barra quede al nivel de los hombros.",
+    "Ponte de pie con los pies a la anchura de los hombros y las rodillas ligeramente flexionadas, y agarra la barra con agarre prono ligeramente más ancho que la anchura de los hombros.",
+    "Levanta la barra del rack, da un paso atrás a una postura estable y colócala detrás de la cabeza sobre los trapecios superiores.",
+    "Activa el core, aprieta los glúteos y mantén el pecho erguido durante todo el ejercicio.",
+    "Empuja la barra recta hacia arriba por encima de la cabeza extendiendo los brazos hasta que estén totalmente rectos.",
+    "Haz una pausa breve en la parte superior y luego controla el descenso mientras bajas lentamente la barra a la posición inicial."
+  ],
+  "aliases": [
+    "smith de pie detrás cabeza militar press"
+  ],
+  "sourceHash": {
+    "name": "42ca0d9cb924efcad4f30fe3e273663e3d93819652ad2b5b2cb277e9cea4bc2d",
+    "instructions": "7192dae5f59a8b093b7b3544c19156a8ca554d5e2397805576cc0553c2b50f06"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Macchina per rotazione del busto",
+  "instructions": [
+    "Siediti nella macchina con il petto contro il cuscinetto",
+    "Ruota il busto da un lato contro la resistenza",
+    "Controlla la rotazione",
+    "Torna e ruota dall'altro lato"
+  ],
+  "aliases": [
+    "rotatorio tronco macchina"
+  ],
+  "sourceHash": {
+    "name": "3214f83147ba9b722133e487342dd54f2c49865df8f3255ae3d5901c77076e1c",
+    "instructions": "f5c847325176bfe3497d62134b32646bb6939b4700bfd9401e10c7d483f87925"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Strappo a un braccio con bilanciere",
+  "instructions": [
+    "Stai in piedi con i piedi larghezza spalle, punte dei piedi leggermente rivolte in fuori.",
+    "Tieni il bilanciere con una presa prona, mani leggermente più larghe della larghezza spalle.",
+    "Fletti le ginocchia e abbassa le anche in posizione di squat, mantenendo la schiena dritta e il petto in fuori.",
+    "Esplodi con anche, ginocchia e caviglie per spingere il bilanciere verso l'alto, mantenendo il bilanciere vicino al corpo.",
+    "Quando il bilanciere raggiunge il livello del petto, tiralo verso l'alto con il braccio e scendi sotto di esso, ruotando il gomito sotto il bilanciere.",
+    "Distendi completamente il braccio sopra la testa e blocca sopra la testa, poi abbassa il bilanciere in modo controllato e cambia braccio."
+  ],
+  "aliases": [
+    "bilanciere un braccio strappo"
+  ],
+  "sourceHash": {
+    "name": "b8ccc7dadc2458d4808fd616b4ea9df3b79f1166e95adaa46b28904f7e7c5f32",
+    "instructions": "1c6fd69e75d86ba746f1e5263347a186266b6f55c136cc2725dfb1b0d7c01c54"
+  }
+}

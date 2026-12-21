@@ -1,0 +1,17 @@
+{
+  "name": "Rowing penché avec barre",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules et genoux légèrement fléchis.",
+    "Se pencher en avant aux hanches, charnière aux hanches, dos plat et droit, poitrine sortie.",
+    "Saisir la barre en prise en pronation, mains légèrement plus écartées que la largeur d'épaules.",
+    "Tirer la barre vers le bas des pectoraux ou le haut du ventre en rétractant les omoplates et en contractant fort les muscles du dos.",
+    "Faire une pause en haut, omoplates contractées fort, puis descendre lentement la barre jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "barre fléchi tirage"
+  ],
+  "sourceHash": {
+    "name": "cc800f893599d89372d5aa8647df26229c78d8833cf055a628a504e361b994f3",
+    "instructions": "4dd3deb950d3db4c9abe0dde639dfa1e93d4e95bbfc7538b39a3a3e81dc24987"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "cable-y-raise",
+  "name": "Cable Y Raise",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Set cable low and face machine",
+    "Raise arms up in Y shape overhead",
+    "Squeeze shoulder blades at top",
+    "Lower with control"
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

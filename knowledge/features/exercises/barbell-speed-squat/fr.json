@@ -1,0 +1,17 @@
+{
+  "name": "Squat vitesse avec barre",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, les orteils légèrement tournés vers l'extérieur.",
+    "Tenez la barre sur le haut de votre dos, en la posant sur vos trapèzes ou vos deltoïdes postérieurs.",
+    "Engagez votre sangle abdominale et gardez la poitrine sortie pendant que vous descendez vos hanches vers l'arrière et vers le bas, comme si vous vous asseyiez sur une chaise, en poussant vos genoux vers l'extérieur au-dessus de vos orteils.",
+    "Descendez jusqu'à ce que vos cuisses soient parallèles au sol, ou aussi bas que vous le pouvez confortablement.",
+    "Poussez dans vos talons pour vous relever, en contractant fort vos fessiers en haut."
+  ],
+  "aliases": [
+    "barre vitesse squat"
+  ],
+  "sourceHash": {
+    "name": "a2d709a62db69d15c05f2e18acc517abf06d7769672112cffcec265777ac5a52",
+    "instructions": "1fc6fe6f966a1b0581df89010602341546089dae758c9d6e27cd5aa9b6d2c7dc"
+  }
+}

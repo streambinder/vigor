@@ -1,0 +1,16 @@
+{
+  "name": "Prancha reversa",
+  "instructions": [
+    "Sente-se com as pernas estendidas e as mãos atrás dos quadris.",
+    "Empurre para cima, levantando os quadris até seu corpo formar uma linha reta.",
+    "Mantenha os braços retos, contraia os glúteos e trave o abdômen, e não deixe os quadris cederem.",
+    "Segure pelo tempo determinado."
+  ],
+  "aliases": [
+    "inverso prancha"
+  ],
+  "sourceHash": {
+    "name": "3d133432d26e346179de3188bb0e153b86160f72b1c045f612c42ed929263e05",
+    "instructions": "7e3ac4d170cbb83fa1100b614018c3ab4a149d329bccf3e9c2c6554e6d9da526"
+  }
+}

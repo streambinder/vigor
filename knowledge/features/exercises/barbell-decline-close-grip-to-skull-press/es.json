@@ -1,0 +1,16 @@
+{
+  "name": "Press francés declinado con barra y agarre cerrado",
+  "instructions": [
+    "Túmbate en un banco declinado con la cabeza más baja que los pies.",
+    "Sujeta una barra con un agarre cerrado.",
+    "Baja la barra hacia la frente flexionando los codos, manteniendo la parte superior de los brazos inmóvil.",
+    "Haz una pausa un momento y luego extiende los brazos con los tríceps, no con el pecho, para empujar la barra de nuevo hacia arriba hasta la posición inicial."
+  ],
+  "aliases": [
+    "barra declinado cerrado agarre skull press"
+  ],
+  "sourceHash": {
+    "name": "78765985f2e839ecb95eb8c6e94f916ae117be80d6d5ef825837da5822150064",
+    "instructions": "c1002066d401c8f60db568703375cf31a8589dfcd87b3e0b806e9bb22d650614"
+  }
+}

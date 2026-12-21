@@ -1,0 +1,18 @@
+{
+  "name": "Back lever",
+  "instructions": [
+    "Commencez suspendu à une barre de traction en prise en pronation, mains légèrement plus écartées à largeur d'épaules",
+    "Engagez la sangle abdominale et tirez les omoplates vers le bas et en arrière",
+    "Fléchissez les genoux et ramenez-les vers les pectoraux",
+    "Soulevez lentement les jambes, en les gardant tendues, jusqu'à ce que le corps soit parallèle au sol",
+    "Tenez cette position quelques secondes, puis redescendez lentement les jambes à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "dos machine"
+  ],
+  "sourceHash": {
+    "name": "c82530e4c06681eab3103323afb4265dafeadbc5e3ccc6c860c5c81f655bdecc",
+    "instructions": "21bd31bf7c1342de32a8e52137ef5d800fc786666eb925c24c430743b4513259"
+  }
+}

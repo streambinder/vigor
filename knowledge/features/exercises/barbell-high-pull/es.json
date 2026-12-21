@@ -1,0 +1,16 @@
+{
+  "name": "Tirón alto con barra",
+  "instructions": [
+    "Mantén la barra en posición colgante",
+    "Tira explosivamente liderando con los codos",
+    "Lleva la barra a la altura del mentón",
+    "Baja con control"
+  ],
+  "aliases": [
+    "barra alto jalón"
+  ],
+  "sourceHash": {
+    "name": "0a022bd6b3003d578ec2fb29eb49260be69dc2b67d4554d1c1bc738b831d2d11",
+    "instructions": "3053de6439710eb6dbd586b1c3906645b61160b7d2465b093faf0789f88aecdf"
+  }
+}

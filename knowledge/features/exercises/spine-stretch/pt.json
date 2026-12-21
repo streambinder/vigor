@@ -1,0 +1,18 @@
+{
+  "name": "Alongamento da coluna",
+  "instructions": [
+    "Sente-se no chão com as pernas estendidas na frente de você",
+    "Coloque as mãos no chão atrás de você, dedos apontando em direção ao seu corpo",
+    "Contraia o core e incline-se lentamente para trás, mantendo as costas retas",
+    "Continue inclinando-se para trás até sentir um alongamento na coluna",
+    "Segure o alongamento por alguns segundos, depois volte lentamente à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "coluna alongamento"
+  ],
+  "sourceHash": {
+    "name": "355cb884fff8a801a0877dcbf38a7c53d746576227f78f384c953b05b3086664",
+    "instructions": "a2ad99a1fe72297ffa9ab69e5007f3e6e7d3862e62bd2754e622180a41be9744"
+  }
+}

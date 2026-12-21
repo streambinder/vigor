@@ -1,0 +1,16 @@
+{
+  "name": "Planche agrupada avanzada",
+  "instructions": [
+    "Apoya el cuerpo sobre las manos con los brazos rectos",
+    "Agrupa las rodillas con los muslos a 90 grados respecto al torso (menos agrupado que el básico)",
+    "Inclínate hacia adelante manteniendo las caderas a la altura de las manos",
+    "Mantén durante el tiempo prescrito"
+  ],
+  "aliases": [
+    "agrupado plancha avanzado"
+  ],
+  "sourceHash": {
+    "name": "a3eb0d65da5b28e88b4e6e72f2d95100057927044446a7e6893100d7dcfb8a20",
+    "instructions": "a2fac1cd98f9904e20adb38855033d1e55725c7ab80b2eabee81da149b998ce1"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Skater-Sprung",
+  "instructions": [
+    "Stehe auf einem Bein",
+    "Springe seitlich und lande auf dem gegenüberliegenden Fuß",
+    "Schwinge das hintere Bein hinter das Landebein",
+    "Springe sofort zur anderen Seite"
+  ],
+  "aliases": [
+    "skater Sprung"
+  ],
+  "sourceHash": {
+    "name": "0cfc52d60781393fe534bd44ad152845c83076153e05613141805e8780689e5a",
+    "instructions": "0cae08a2f64eb90dae276a50c7e50b60f98bb3946c5090fd822c2c2bcb3b0caf"
+  }
+}

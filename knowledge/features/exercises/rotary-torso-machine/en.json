@@ -1,0 +1,30 @@
+{
+  "id": "rotary-torso-machine",
+  "name": "Rotary Torso Machine",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Rotation"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit in machine with chest against pad",
+    "Rotate torso to one side against resistance",
+    "Control the rotation",
+    "Return and rotate to other side"
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "either"
+}

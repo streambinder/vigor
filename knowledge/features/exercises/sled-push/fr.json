@@ -1,0 +1,19 @@
+{
+  "name": "Poussée de traîneau",
+  "instructions": [
+    "Charger le traîneau avec le poids souhaité",
+    "Se tenir debout derrière le traîneau et saisir les poignées à hauteur des pectoraux ou de la taille",
+    "Se pencher contre le traîneau à un angle de 45 degrés, bras tendus",
+    "Pousser avec les jambes, en faisant avancer le traîneau",
+    "Faire des pas courts et puissants, en gardant la sangle abdominale engagée",
+    "Continuer à pousser sur la distance souhaitée",
+    "Se reposer et répéter pour le nombre de séries souhaité"
+  ],
+  "aliases": [
+    "traîneau poussée"
+  ],
+  "sourceHash": {
+    "name": "07db9240a8fa403a543ea7e96ecc137852d2dbf96b84e1f4d747fa3af67adc85",
+    "instructions": "d54405ae7e425467ed919f76bb77f7df81a18cf9d909471d0982f8fda1926e8a"
+  }
+}

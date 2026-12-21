@@ -1,0 +1,17 @@
+{
+  "name": "Langhantel Side Split Squat",
+  "instructions": [
+    "Stehe mit den Füßen weiter als schulterbreit auseinander, die Zehen leicht nach außen gerichtet.",
+    "Halte eine Langhantel quer über deinen oberen Rücken, auf deinen Traps ruhend.",
+    "Spanne deinen Core an und halte deine Brust raus, während du dich in eine Kniebeuge senkst, indem du Knie und Hüften beugst.",
+    "Drücke deine Knie beim Senken über deine Zehen nach außen zu den Seiten und halte dein Gewicht auf deinen Fersen.",
+    "Senke dich ab, bis deine Oberschenkel parallel zum Boden sind, und drücke dann über deine Fersen, um zur Startposition zurückzukehren."
+  ],
+  "aliases": [
+    "Langhantel seitig geteilt Kniebeuge"
+  ],
+  "sourceHash": {
+    "name": "ede38a0d34ea1061bab4e647b335025a821ce65e0b840e9ae46bdbe7b3c9d35f",
+    "instructions": "2615990f8fa34e17e828187e396b56676e399292aef933453b9818c8dee53c65"
+  }
+}

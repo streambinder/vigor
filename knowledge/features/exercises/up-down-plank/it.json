@@ -1,0 +1,16 @@
+{
+  "name": "Plank Su e Giù",
+  "instructions": [
+    "Parti in un plank sugli avambracci con il corpo in linea dritta.",
+    "Contrai i glutei e contrai il core, impedendo alle anche di cedere.",
+    "Spingi verso l'alto fino a un plank alto un braccio alla volta.",
+    "Abbassati tornando a un plank sugli avambracci un braccio alla volta, poi alterna il braccio guida."
+  ],
+  "aliases": [
+    "su giù plank"
+  ],
+  "sourceHash": {
+    "name": "512b584ad29556e07dbb7bd41788e2c79b17cd256f0ab3caec8a92ad8592788d",
+    "instructions": "67037fbbe8fb3d000f31232545cf7e78dc8117c132bb3e44b4604465ecaef419"
+  }
+}

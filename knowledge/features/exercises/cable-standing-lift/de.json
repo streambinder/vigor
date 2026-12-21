@@ -1,0 +1,18 @@
+{
+  "name": "Lift stehend am Kabelzug",
+  "instructions": [
+    "Stehe vor dem Kabelzug mit den Füßen schulterbreit auseinander",
+    "Halte den Kabelgriff mit beiden Händen und positioniere ihn auf Hüfthöhe",
+    "Spanne deinen Core an und halte deinen Rücken gerade während der gesamten Übung",
+    "Halte deine Arme gerade, atme aus und hebe den Kabelgriff nach oben zu deiner gegenüberliegenden Schulter, rotiere deinen Oberkörper",
+    "Mache eine Pause am oberen Punkt, dann atme ein und senke den Kabelgriff langsam zur Startposition zurück",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen, dann die Seite wechseln"
+  ],
+  "aliases": [
+    "Kabelzug stehend Heben"
+  ],
+  "sourceHash": {
+    "name": "54b3159788125faea81db3a19fa58bac76fdbcfa5ef5631ec0ae83e00b20c4ff",
+    "instructions": "ff68f03cbbda2ee6f401f6d7d81afa68511ec676ff6b23c63f5d153dfcf07652"
+  }
+}

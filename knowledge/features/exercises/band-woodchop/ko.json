@@ -1,0 +1,16 @@
+{
+  "name": "밴드 우드찹",
+  "instructions": [
+    "밴드를 한쪽 낮은 위치에 고정하세요",
+    "고관절 높이에서 양손으로 잡으세요",
+    "몸을 회전하며 밴드를 몸을 가로질러 대각선으로 당기세요",
+    "컨트롤하며 돌아온 뒤 반복하세요"
+  ],
+  "aliases": [
+    "밴드 woodchop"
+  ],
+  "sourceHash": {
+    "name": "d88880bf16a11be28882c5da9df61e429d2906b045ab94e1b07a3f4c52426bba",
+    "instructions": "02c1ba4cf25ed76ee9c2492cf0eb3e01964589b0f81f2821fa8649e7b62cefbd"
+  }
+}

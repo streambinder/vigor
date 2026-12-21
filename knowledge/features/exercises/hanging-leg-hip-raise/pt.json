@@ -1,0 +1,16 @@
+{
+  "name": "Elevação de Pernas e Quadril Suspenso",
+  "instructions": [
+    "Pendure-se em uma barra fixa com os braços totalmente estendidos e as palmas das mãos viradas para longe de você",
+    "Contraia o core e eleve as pernas flexionando os quadris e os joelhos até que as coxas fiquem paralelas ao chão",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente as pernas de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "pendurado perna quadril elevação"
+  ],
+  "sourceHash": {
+    "name": "084e60afc09cfc22682e12eef0e5856043ca6fa08fbe783a86717f3c26682b27",
+    "instructions": "7ba6b099ff92db6f0245a5dddfac480263eb892f9c5b6c8863f5f5b8064f527e"
+  }
+}

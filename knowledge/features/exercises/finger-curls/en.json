@@ -1,0 +1,30 @@
+{
+  "id": "finger-curls",
+  "name": "Finger Curls",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench with your feet flat on the ground and hold a barbell with an underhand grip, palms facing up.",
+    "Rest your forearms on your thighs, allowing your wrists to hang off the edge.",
+    "Slowly curl your fingers towards your palms, squeezing the barbell tightly without swinging the weight.",
+    "Hold the contraction for a moment, then slowly release your fingers back to the starting position."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "either"
+}

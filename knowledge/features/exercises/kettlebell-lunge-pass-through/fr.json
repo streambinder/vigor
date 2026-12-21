@@ -1,0 +1,17 @@
+{
+  "name": "Fente kettlebell avec passage",
+  "instructions": [
+    "Tenez-vous debout les pieds écartés à largeur d'épaules, tenant un kettlebell devant vos pectoraux à deux mains.",
+    "Avancez le pied droit et descendez en fente, en gardant le buste droit, le genou avant au-dessus de la cheville, et en descendant le genou arrière directement vers le bas.",
+    "Lorsque vous avancez en fente, passez le kettlebell sous votre cuisse droite et transférez-le dans votre main gauche.",
+    "Poussez sur le pied droit pour revenir à la position de départ, en repassant le kettlebell dans votre main droite.",
+    "Répétez la fente du côté opposé, en passant le kettlebell sous votre cuisse gauche, et continuez en alternance des côtés."
+  ],
+  "aliases": [
+    "kettlebell fente"
+  ],
+  "sourceHash": {
+    "name": "4474bf70eb7858ce168c81f93f37baf0f307e0632abe7a992eb177662034f7b5",
+    "instructions": "f4afb949b4292ff8472c2e2e6e3d74306739aefcbff1f8de3e4e6baf342b3c46"
+  }
+}

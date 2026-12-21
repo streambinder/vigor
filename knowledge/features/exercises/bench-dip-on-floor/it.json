@@ -1,0 +1,16 @@
+{
+  "name": "Dip alla panca sul pavimento",
+  "instructions": [
+    "Siediti sul bordo di una panca o di una sedia con le mani che afferrano il bordo, le dita rivolte in avanti.",
+    "Fai scivolare i glutei fuori dalla panca, sostenendo il peso con le mani.",
+    "Abbassa il corpo flettendo i gomiti, mantenendoli rivolti indietro, finché le braccia sono parallele al pavimento.",
+    "Spingiti di nuovo fino alla posizione di partenza distendendo le braccia."
+  ],
+  "aliases": [
+    "panca dip a terra"
+  ],
+  "sourceHash": {
+    "name": "f5254f52c761231bc70cbe843c107716ebbf2b4b2209da9c2eeb4fe089fb7660",
+    "instructions": "b53685b470640f4e9d7b3c43bb0e0e981b144421381708ef73dfcd6e869044e0"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Corda per saltare",
+  "instructions": [
+    "Tieni le maniglie della corda per saltare con le mani, palmi rivolti verso l'interno",
+    "Stai in piedi con i piedi alla larghezza spalle e le ginocchia leggermente flesse",
+    "Fai oscillare la corda sopra la testa e saltala mentre arriva verso i piedi",
+    "Atterra dolcemente sugli avampiedi e ripeti il salto mentre la corda gira di nuovo",
+    "Continua a saltare per la durata o il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "salto corda"
+  ],
+  "sourceHash": {
+    "name": "e5490dc61a0e70dfc528e69b271fbfbe70bbb00e6a489eaa14a84b6d342971db",
+    "instructions": "2b10ea826ef4a311a72f7ee9a59c5d30068d12dfcff1c904a24498d04fda0d09"
+  }
+}

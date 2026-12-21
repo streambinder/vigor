@@ -1,0 +1,17 @@
+{
+  "name": "W-press avec haltères",
+  "instructions": [
+    "Asseyez-vous sur un banc, un haltère dans chaque main, paumes vers l'avant",
+    "Levez les haltères à hauteur d'épaules, coudes fléchis et paumes vers l'avant",
+    "Poussez les haltères vers le haut jusqu'à ce que les bras soient complètement tendus au-dessus de la tête",
+    "Abaissez les haltères jusqu'à hauteur d'épaules",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère w développé"
+  ],
+  "sourceHash": {
+    "name": "7deaf3ef8228e7a7a63756509845688f94215d45b0e68d0b447a06c8fe725913",
+    "instructions": "92b27d8a5053bf2e974efccf9df459b72f22e49f23e38e00d98aca07e6739aee"
+  }
+}

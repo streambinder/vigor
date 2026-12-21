@@ -1,0 +1,13 @@
+{
+  "name": "カリオカ",
+  "instructions": [
+    "足を交差させ、前と後ろにステップしながら横に移動します",
+    "肩を正面に向けたまま股関節を回転させます",
+    "腕を振りながら素早く移動します",
+    "方向を逆にします"
+  ],
+  "sourceHash": {
+    "name": "3b9b06dc0a2b2d8b2e23185ca34dd3ce0e0dbca02c1bb72c8a4f53a0b086a821",
+    "instructions": "83a24a86b20ea86cfd51838804008721e5d934b3a938cbee21aecfde3b9dc771"
+  }
+}

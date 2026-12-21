@@ -1,0 +1,30 @@
+{
+  "id": "decline-crunch",
+  "name": "Decline Crunch",
+  "equipment": [
+    "bench"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie on a decline bench with your feet secured and your knees bent at a 90-degree angle.",
+    "Place your hands behind your head or across your chest.",
+    "Exhale as you engage your abs and curl your shoulders and upper body towards your knees, keeping your lower back on the bench.",
+    "Pause for a moment at the top, then slowly lower your upper body back down to the starting position."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

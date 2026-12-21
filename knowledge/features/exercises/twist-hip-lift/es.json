@@ -1,0 +1,18 @@
+{
+  "name": "Elevación de cadera con giro",
+  "instructions": [
+    "Túmbate boca arriba con las rodillas flexionadas y los pies planos en el suelo",
+    "Coloca las manos a los lados del cuerpo como apoyo",
+    "Activa los glúteos y levanta las caderas del suelo, formando una línea recta desde las rodillas hasta los hombros",
+    "Manteniendo las caderas elevadas, gira la parte inferior del cuerpo hacia el lado derecho, llevando las rodillas hacia el suelo",
+    "Vuelve a la posición inicial y repite el giro hacia el lado izquierdo",
+    "Continúa alternando los giros el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "giro cadera levantamiento"
+  ],
+  "sourceHash": {
+    "name": "1e5038da5c06afab1520a8c53d05a8044405a9c70d9e7bd1e83809eded151cef",
+    "instructions": "98f1057234842c09d4f380358f8d717221582e1f0db84cffbb015eea1926818c"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Dominada supina a un brazo",
+  "instructions": [
+    "Colócate de pie frente a una barra de dominadas con los pies a la anchura de los hombros.",
+    "Levanta los brazos y agarra la barra con agarre supino, una mano en la barra y la otra sujetando tu muñeca como apoyo.",
+    "Cuélgate de la barra con el brazo totalmente extendido, manteniendo el cuerpo recto y el core activado.",
+    "Súbete flexionando el codo y apretando los músculos de la espalda, llevando el pecho hacia la barra.",
+    "Continúa hasta que tu barbilla esté por encima de la barra, luego baja lentamente de vuelta a la posición inicial.",
+    "Cambia de brazo y repite."
+  ],
+  "aliases": [
+    "un brazo barbilla arriba"
+  ],
+  "sourceHash": {
+    "name": "df36b0ec002cae65aed6ce2bc40a7d3a2e95b6932e1ddd13bf514b6d7cc4d139",
+    "instructions": "11cd2002de729c1893cb6d55e9eeb9e367af50b53a701c467342201dbc67ae41"
+  }
+}

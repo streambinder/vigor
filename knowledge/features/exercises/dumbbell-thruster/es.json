@@ -1,0 +1,16 @@
+{
+  "name": "Thruster con mancuernas",
+  "instructions": [
+    "Mantén las mancuernas en los hombros.",
+    "Haz una sentadilla a profundidad completa, manteniendo el pecho erguido y las mancuernas en los hombros.",
+    "Sal de la sentadilla hacia el press, empujando las mancuernas por encima de la cabeza.",
+    "Bloquea por encima de la cabeza, luego baja las mancuernas de vuelta a los hombros y repite."
+  ],
+  "aliases": [
+    "mancuerna thruster"
+  ],
+  "sourceHash": {
+    "name": "49d4b71a579df85360c402ac2d8fcd33a383c395842b0673a685880a3f602c8c",
+    "instructions": "e6d06d1720decf52d54aa34601382054b326038353c436a3b987e694529d69fa"
+  }
+}

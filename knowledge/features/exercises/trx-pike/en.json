@@ -1,0 +1,33 @@
+{
+  "id": "trx-pike",
+  "name": "TRX Pike",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Start in TRX plank with feet in straps",
+    "Keep legs straight and lift hips toward ceiling",
+    "Form inverted V with body",
+    "Lower with control back to plank"
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "either"
+}

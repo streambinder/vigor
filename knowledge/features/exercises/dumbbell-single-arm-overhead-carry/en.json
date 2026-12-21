@@ -1,0 +1,36 @@
+{
+  "id": "dumbbell-single-arm-overhead-carry",
+  "name": "Dumbbell Single Arm Overhead Carry",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Carry"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand tall with your feet shoulder-width apart, holding a dumbbell in one hand",
+    "Raise the dumbbell overhead, fully extending your arm",
+    "Engage your core and keep your back straight as you walk forward, maintaining the dumbbell overhead",
+    "Continue walking for the desired distance or time",
+    "Switch hands and repeat the exercise"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "duration"
+}

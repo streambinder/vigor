@@ -1,0 +1,16 @@
+{
+  "name": "서서 사타구니 스트레칭",
+  "instructions": [
+    "발을 넓게 벌리고 서세요",
+    "체중을 한쪽으로 옮기며 그쪽 무릎을 굽히세요",
+    "반대쪽 다리는 곧게 유지하세요",
+    "유지한 뒤 측면을 바꾸세요"
+  ],
+  "aliases": [
+    "스탠딩 그로인 스트레칭"
+  ],
+  "sourceHash": {
+    "name": "abb9ac704c41af68a5054e2957811aa26433e7bf5d8795506ff2b94afbc7bf95",
+    "instructions": "29200e8ffa75ed489266147ef0b8913d0a0abcca8ca54fe79bbaafd1d043ba52"
+  }
+}

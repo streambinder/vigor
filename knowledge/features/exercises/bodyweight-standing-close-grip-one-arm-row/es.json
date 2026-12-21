@@ -1,0 +1,17 @@
+{
+  "name": "Remo a un brazo de pie con agarre cerrado con peso corporal",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, las rodillas ligeramente flexionadas, y sostén una mancuerna en una mano con un agarre neutro.",
+    "Inclínate hacia adelante desde las caderas, manteniendo el pecho erguido, la espalda recta y el core activado.",
+    "Tira de la mancuerna hacia el pecho, manteniendo el codo cerca del cuerpo y apretando los omóplatos.",
+    "Haz una pausa un momento en la posición superior y luego baja lentamente la mancuerna de nuevo a la posición inicial.",
+    "Cambia de lado y repite."
+  ],
+  "aliases": [
+    "peso corporal de pie cerrado agarre un brazo remo"
+  ],
+  "sourceHash": {
+    "name": "71d02d861cebb08e2220bc038ce44ba6c9d408a92c87189c5a204c2f3a2b3855",
+    "instructions": "28001df0f54bf1498dedf0cab6b09ef94e99cbc5c30e38da111362752e0f3187"
+  }
+}

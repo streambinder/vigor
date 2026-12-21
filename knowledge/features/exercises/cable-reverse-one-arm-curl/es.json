@@ -1,0 +1,16 @@
+{
+  "name": "Curl inverso a un brazo en polea",
+  "instructions": [
+    "Ponte de pie frente a una máquina de polea con los pies a la anchura de los hombros.",
+    "Agarra el agarre de la polea con agarre supino, palma hacia abajo, y mantén la muñeca neutra.",
+    "Mantén el codo pegado cerca del lado del cuerpo y haz curl lentamente con el antebrazo hacia arriba hacia tu hombro, controlando el movimiento.",
+    "Haz una pausa por un momento en la parte superior, luego baja lentamente el antebrazo de nuevo a la posición inicial bajo control."
+  ],
+  "aliases": [
+    "polea inverso un brazo curl"
+  ],
+  "sourceHash": {
+    "name": "8f2c0c760831c5a0615780833a49bfe11b419ae515be570fdb201d7fda348041",
+    "instructions": "0ae3bdc6a999e90ad98bf10f6043830dedb621ef70509050a8d64829ccc21f51"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Liegestütz (Wand)",
+  "instructions": [
+    "Stehe etwa eine Armlänge von einer Wand entfernt mit dem Gesicht zur Wand, Hände an der Wand auf Schulterhöhe und etwas weiter als schulterbreit auseinander.",
+    "Tritt einige Fuß zurück, Füße hüftbreit auseinander, und halte deinen Körper gerade.",
+    "Beuge deine Ellenbogen bei etwa 45 Grad und senke deine Brust zur Wand, während du deinen Körper in einer geraden Linie hältst.",
+    "Drücke dich zurück zur Startposition und strecke deine Arme."
+  ],
+  "aliases": [
+    "Drücken hoch Wand"
+  ],
+  "sourceHash": {
+    "name": "1b5e6d7acb668ac586029f2e9987ac0707c79a42d8d7f6dac6152ef110bc0c6c",
+    "instructions": "3dfcfee67f5e2ecb07c05ebe355c59e72da992ca75323977398589ee1dfd9ffd"
+  }
+}

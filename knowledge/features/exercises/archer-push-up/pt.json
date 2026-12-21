@@ -1,0 +1,17 @@
+{
+  "name": "Flexão de braço de arqueiro",
+  "instructions": [
+    "Comece em posição de flexão de braço com as mãos um pouco mais afastadas que a largura dos ombros.",
+    "Estenda um braço reto para o lado, paralelo ao chão.",
+    "Desça o corpo flexionando o cotovelo de apoio a cerca de 45 graus, mantendo as costas retas e o core contraído.",
+    "Empurre de volta à posição inicial.",
+    "Repita do outro lado, estendendo o braço oposto, e continue alternando os lados."
+  ],
+  "aliases": [
+    "archer empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "8da9f847d10e49bbc753b7cbc724acb04365a2948bc17cf216c7ccd32ec59217",
+    "instructions": "92de9958628da6fe46957d46487c35d6df5493fb9797dab6abcdd3782c57ab76"
+  }
+}

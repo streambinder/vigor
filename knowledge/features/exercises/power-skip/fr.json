@@ -1,0 +1,16 @@
+{
+  "name": "Skipping en puissance",
+  "instructions": [
+    "Fais du skipping vers l'avant avec une hauteur exagérée",
+    "Monte le genou avec force",
+    "Obtiens une hauteur maximale à chaque skipping",
+    "Balance les bras avec puissance"
+  ],
+  "aliases": [
+    "puissance saut"
+  ],
+  "sourceHash": {
+    "name": "6cb565392fa13fced5167c34a8dc7df6554aae247fb523ba63bea5dc98924464",
+    "instructions": "b72427e11cc2b7d4110db27688d5a2673ca6bc0fc73c84592b886cb717b90e26"
+  }
+}

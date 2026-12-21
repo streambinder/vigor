@@ -1,0 +1,16 @@
+{
+  "name": "Flexão lateral com haltere",
+  "instructions": [
+    "Fique em pé ereto com os pés afastados na largura dos ombros e segure um haltere em uma mão, deixando-o pendurado ao lado do corpo",
+    "Mantendo as costas retas e o core contraído, dobre lentamente para o lado pela cintura em direção ao lado oposto ao do haltere, abaixando o peso o máximo que conseguir confortavelmente",
+    "Faça uma pausa por um momento, depois volte lentamente à posição inicial",
+    "Repita pelo número desejado de repetições, depois troque de lado e repita"
+  ],
+  "aliases": [
+    "halter lateral flexão"
+  ],
+  "sourceHash": {
+    "name": "aa026b0ccf2d6d13b4f3de4ee1acfe27c543fd5006a58f279f9e111151d8a0b6",
+    "instructions": "f7e99405708eea78d2a6ea7066268d48045781e45abdf4d48a5ea27c72a4cc70"
+  }
+}

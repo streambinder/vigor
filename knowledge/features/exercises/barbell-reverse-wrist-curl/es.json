@@ -1,0 +1,16 @@
+{
+  "name": "Curl de muñeca inverso con barra",
+  "instructions": [
+    "Siéntate en un banco con los pies planos en el suelo y sujeta una barra con un agarre prono, las palmas hacia abajo.",
+    "Apoya tus antebrazos sobre tus muslos, permitiendo que tus muñecas cuelguen del borde.",
+    "Haz curl lentamente con tus muñecas hacia arriba, llevando la barra hacia tu cuerpo sin balancear el peso.",
+    "Haz una pausa y aprieta en la parte superior, luego baja lentamente la barra de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "barra inverso muñeca curl"
+  ],
+  "sourceHash": {
+    "name": "420709a31f0d5c966d610acff1968e478ccff0468bf54e8e83b46ff5448795c7",
+    "instructions": "bd332dda726611001b58e9acc230c3217f75e8276d4666437cb7919f6934707c"
+  }
+}

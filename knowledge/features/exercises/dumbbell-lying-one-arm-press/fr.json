@@ -1,0 +1,17 @@
+{
+  "name": "Développé couché à un bras avec haltère",
+  "instructions": [
+    "Allongez-vous à plat sur un banc avec un haltère dans une main et les pieds à plat au sol",
+    "Tenez l'haltère à hauteur d'épaule, paume vers l'avant",
+    "Poussez l'haltère vers le haut jusqu'à ce que votre bras soit complètement tendu",
+    "Faites une pause un instant en haut, puis abaissez lentement l'haltère pour revenir à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité, puis passez à l'autre bras"
+  ],
+  "aliases": [
+    "haltère allongé un bras développé"
+  ],
+  "sourceHash": {
+    "name": "b723245cee0e1056bf86c8d8852538013fadc054e540f310a682512cd54c2eee",
+    "instructions": "918a7acba6ba71776775706a99dd1136b0a1a143c42ea27bc052c605d2c8f152"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Curl inversé à la barre EZ",
+  "instructions": [
+    "Tenez-vous debout bien droit, les pieds écartés à largeur d'épaules, et tenez la barre EZ avec une prise en supination.",
+    "Gardez vos coudes près de votre torse et le haut des bras immobile pendant tout l'exercice.",
+    "Montez la barre en curl sans balancer la charge en contractant vos biceps, tout en expirant.",
+    "Continuez à lever la barre jusqu'à ce que vos biceps soient complètement contractés et que la barre soit à hauteur d'épaules.",
+    "Tenez la position contractée pendant une brève pause en contractant fort vos biceps.",
+    "Commencez lentement à ramener la barre à la position de départ en inspirant."
+  ],
+  "aliases": [
+    "ez barre inversé prise curl"
+  ],
+  "sourceHash": {
+    "name": "f4e0cbff4ed973e98c44d23b87113abaacbfc90d416fec2031facd63997ab74c",
+    "instructions": "4bf244d2a41967537bb99172a2f70cb71635dfff6057076d9edee68ada2a5292"
+  }
+}

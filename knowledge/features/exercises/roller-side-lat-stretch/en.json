@@ -1,0 +1,34 @@
+{
+  "id": "roller-side-lat-stretch",
+  "name": "Roller Side Lat Stretch",
+  "equipment": [
+    "roller"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and hold the roller with both hands in front of your body",
+    "Bend your knees slightly and hinge forward at the hips, keeping your back straight",
+    "Extend your arms forward and roll the roller down towards your feet, feeling a stretch in your lats",
+    "Hold the stretch for a few seconds, then slowly roll the roller back up to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 30,
+  "is_mobility": true,
+  "mode": "duration"
+}

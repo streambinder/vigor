@@ -1,0 +1,13 @@
+{
+  "name": "B-Skip",
+  "instructions": [
+    "Fai skip con ginocchia alte",
+    "Al culmine della spinta del ginocchio, distendi la gamba in avanti",
+    "Riporta la gamba verso il basso e indietro con un movimento di raschiamento",
+    "Alterna le gambe nel movimento di skip"
+  ],
+  "sourceHash": {
+    "name": "111ccfee0118f6ac41b0e4b73d5749be4a0ba15e9f86afce55b05533668ce43c",
+    "instructions": "1122588a13973b80c88256f9f84d725a42a0d0d95a968e92f199c8065b5aebce"
+  }
+}

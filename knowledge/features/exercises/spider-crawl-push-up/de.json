@@ -1,0 +1,16 @@
+{
+  "name": "Spider Crawl Liegestütz",
+  "instructions": [
+    "Beginne in einer Liegestütz-Position mit Händen etwas weiter als schulterbreit auseinander, Füße zusammen und Körper in einer geraden Linie.",
+    "Bringe dein rechtes Knie zu deinem rechten Ellenbogen, halte es dabei vom Boden weg.",
+    "Während du dein rechtes Knie zurückbringst, senke deinen Körper zum Boden ab, indem du deine Ellenbogen bei 45 Grad beugst, bis deine Brust den Boden berührt.",
+    "Drücke dich zurück zur Startposition und wiederhole mit deinem linken Knie zu deinem linken Ellenbogen, wechsle dabei weiterhin die Seiten."
+  ],
+  "aliases": [
+    "spider Krabbeln Drücken hoch"
+  ],
+  "sourceHash": {
+    "name": "103a1230d761a0608b9683fbac57b4cb6a85dea181675d294e1b7fbfca1ca988",
+    "instructions": "bfb8197cef2b2ee37ea450438c78ef3810db6bb665b50b86f8520c3157ec9b0b"
+  }
+}

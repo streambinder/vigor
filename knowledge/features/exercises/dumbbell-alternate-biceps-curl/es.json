@@ -1,0 +1,17 @@
+{
+  "name": "Curl de bíceps alterno con mancuernas",
+  "instructions": [
+    "Ponte de pie erguido con una mancuerna en cada mano, las palmas hacia adelante y los brazos totalmente extendidos.",
+    "Manteniendo la parte superior de los brazos inmóvil y los codos pegados a los lados del cuerpo, exhala y haz curl con un peso sin balancearlo, contrayendo los bíceps.",
+    "Sigue levantando la mancuerna hasta que los bíceps estén totalmente contraídos y la mancuerna esté a la altura del hombro.",
+    "Mantén la posición contraída durante una breve pausa mientras aprietas los bíceps.",
+    "Inhala y baja lentamente la mancuerna de nuevo a la posición inicial, luego repite con el otro brazo, alternando los brazos."
+  ],
+  "aliases": [
+    "mancuerna alternado bíceps curl"
+  ],
+  "sourceHash": {
+    "name": "3415ca5a46beb7e36d26458aeb176107e1c81daae9a68719e5a176bd3c20cc3d",
+    "instructions": "f956bfbf7edf8e71810a5e3afa163168fd363a21b5f153a01241255f22ebfaac"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Étirement bretzel",
+  "instructions": [
+    "Allongez-vous sur le côté avec la jambe du dessus fléchie à la hanche",
+    "Saisissez la cheville de la jambe du dessous derrière vous",
+    "Tournez le torse vers le plafond",
+    "Tenez en respirant profondément"
+  ],
+  "aliases": [
+    "bretzel étirement"
+  ],
+  "sourceHash": {
+    "name": "c8adfa6f0840146ae9de01fe10cc6a47a06b5bd8948ad4c6e5797812bd21fc7c",
+    "instructions": "d8e44e86cee5de458ca8122b74228191b42e4f4866f3981a925f103dd21cf6c3"
+  }
+}

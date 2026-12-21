@@ -1,0 +1,17 @@
+{
+  "name": "Press sentado en banco con mancuernas",
+  "instructions": [
+    "Siéntate en un banco con una mancuerna en cada mano, apoyadas en los muslos",
+    "Inclínate hacia atrás y coloca las mancuernas a los lados del pecho, con las palmas hacia adelante",
+    "Empuja las mancuernas hacia arriba hasta que los brazos estén totalmente extendidos",
+    "Haz una pausa de un momento en la posición superior y luego baja lentamente las mancuernas de nuevo a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna banco sentado press"
+  ],
+  "sourceHash": {
+    "name": "8ff69d5c32be0f4601081baafc9dd1baa3b2cda2560c8c8be44bea887f486022",
+    "instructions": "70c868f925530afd0bbca50da6eb580be3691142deeab97a0e1d416a97badaaf"
+  }
+}

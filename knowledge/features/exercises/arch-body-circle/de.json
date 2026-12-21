@@ -1,0 +1,16 @@
+{
+  "name": "Arch-Body Circle",
+  "instructions": [
+    "Liege mit dem Gesicht nach unten in einem Arch Hold (Superman-Position)",
+    "Drehe den Körper in einem Kreis, während du den Arch beibehältst",
+    "Nutze Arme und Beine, um die kreisförmige Bewegung anzutreiben",
+    "Schließe Kreise in beide Richtungen ab"
+  ],
+  "aliases": [
+    "Bogen Körper Kreis"
+  ],
+  "sourceHash": {
+    "name": "cbef649ca9f003701a9159641a63c789190f68cacbfb1635a3e3cf6ae2ff0eaa",
+    "instructions": "07d85baa9bb8cd0f5478ec50f89d029247471004aba6e0e4342cd283e78f9f8c"
+  }
+}

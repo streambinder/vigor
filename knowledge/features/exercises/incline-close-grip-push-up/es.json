@@ -1,0 +1,16 @@
+{
+  "name": "Flexión inclinada con agarre cerrado",
+  "instructions": [
+    "Coloca las manos sobre una superficie elevada, como un banco o un step, ligeramente más anchas que a la anchura de los hombros.",
+    "Extiende las piernas detrás de ti, apoyándote en la punta de los pies, con el cuerpo formando una línea recta de la cabeza a los talones.",
+    "Baja el pecho hacia la superficie elevada flexionando los codos, manteniéndolos pegados a los lados del cuerpo.",
+    "Haz una pausa por un momento en la parte inferior y luego empújate de nuevo hasta la posición inicial estirando los brazos."
+  ],
+  "aliases": [
+    "inclinado cerrado agarre empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "9149b0b59439ab95b003ea53aa20a0b7aa6c70f9b7567bb1f2bd6b40a28ad616",
+    "instructions": "e5595879219c2546f3602e0589963864b80b59246f0d8bf1f0d4b9dc6dc43cdc"
+  }
+}

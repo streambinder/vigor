@@ -1,0 +1,17 @@
+{
+  "name": "Remada Sentado com Rotação com Um Braço com Faixa Elástica",
+  "instructions": [
+    "Sente-se em um banco ou cadeira com os pés retos no chão, as costas retas e o peito alto.",
+    "Segure a faixa elástica com uma mão e estenda totalmente o braço na frente de você.",
+    "Mantendo as costas retas, puxe a faixa elástica em direção ao corpo dobrando o cotovelo e contraindo as escápulas juntas, girando o tronco para o lado do braço que puxa.",
+    "Faça uma pausa por um momento no topo, depois solte lentamente a tensão na faixa elástica com um retorno controlado à posição inicial.",
+    "Troque para o outro braço e repita."
+  ],
+  "aliases": [
+    "elástico um braço com rotação sentado remada"
+  ],
+  "sourceHash": {
+    "name": "2f712c1cdcad82926f065258924537698b1afed08425d8ffc2c88fe22b14dded",
+    "instructions": "6997deaf37a5dd8fd390cdd23ae3b9aac2fdaa1250a9deb4a07d325294b2d136"
+  }
+}

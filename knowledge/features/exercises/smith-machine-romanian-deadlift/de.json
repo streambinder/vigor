@@ -1,0 +1,16 @@
+{
+  "name": "Rumänisches Kreuzheben an der Smith-Maschine",
+  "instructions": [
+    "Halte die Stange an deinen Hüften in der Smith-Maschine.",
+    "Beuge dich nach vorne, indem du deine Hüften mit flachem Rücken nach hinten schiebst und die Stange eng an deinem Körper hältst.",
+    "Senke dich ab, bis du eine Dehnung in deinen Hamstrings spürst.",
+    "Schiebe deine Hüften nach vorne, um zurückzukehren, und spanne deine Glutes beim Lockout an."
+  ],
+  "aliases": [
+    "smith Maschine rumänisch Kreuzheben"
+  ],
+  "sourceHash": {
+    "name": "b1c03ca1b575e560dfd4a5c8249499a280a4e703bc77d6cac20e71832ccf072e",
+    "instructions": "f6fc48b226f0c0484a1b8d64add57e6e4b13aa46fe8c02f8c6c185a11bab6acf"
+  }
+}

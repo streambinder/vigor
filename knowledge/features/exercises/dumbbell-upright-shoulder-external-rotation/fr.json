@@ -1,0 +1,17 @@
+{
+  "name": "Rotation externe des épaules debout avec haltères",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, et tenez un haltère dans chaque main, paumes face au corps",
+    "Levez les bras sur les côtés jusqu'à ce qu'ils soient parallèles au sol, en gardant les coudes légèrement fléchis",
+    "Tournez les bras vers l'extérieur, en amenant les haltères vers la tête tout en gardant les coudes dans la même position",
+    "Faites une pause un instant en haut, puis abaissez lentement les haltères jusqu'à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère vertical épaule externe rotation"
+  ],
+  "sourceHash": {
+    "name": "dbb219614179ae066c2c3905b628761241f184366012aa72796c031d2b8b2a1c",
+    "instructions": "9dae0ba62995714c29f4304a245489e93c1a9545016aee09b204722031b0995b"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Salto em profundidade para salto em distância parado",
+  "instructions": [
+    "Fique em pé sobre uma caixa ou plataforma resistente, dedos dos pés perto da borda",
+    "Saia da caixa e aterrisse suavemente com os dois pés, joelhos dobrados",
+    "Imediatamente ao aterrissar, exploda para a frente em um salto em distância parado máximo",
+    "Aterrisse suavemente com os joelhos dobrados e absorva o impacto",
+    "Volte caminhando para a caixa e repita pelas repetições desejadas"
+  ],
+  "aliases": [
+    "profundo salto amplo salto"
+  ],
+  "sourceHash": {
+    "name": "d72aca18d248326a136984e0625dbad4510b45fc44ffe8b7c765d1efe5187061",
+    "instructions": "e22ead1391711a4b84d63d44b2499db9281d98991209f1937647ad3fcb9fa687"
+  }
+}

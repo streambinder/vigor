@@ -1,0 +1,16 @@
+{
+  "name": "Développé épaules à un bras avec haltère",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules, et tenez un haltère dans une main au niveau de l'épaule, paume vers l'avant, en gainant votre sangle abdominale pour éviter l'inclinaison latérale.",
+    "Poussez l'haltère droit vers le haut jusqu'à ce que votre bras soit complètement tendu au-dessus de la tête.",
+    "Faites une pause un instant en haut, puis abaissez lentement l'haltère pour revenir à la position de départ.",
+    "Répétez, puis passez à l'autre bras."
+  ],
+  "aliases": [
+    "haltère un bras épaule développé"
+  ],
+  "sourceHash": {
+    "name": "5e88ba7a8bcc6be810f76cef9cc6006caddac53daefe044c87bb398ccc90d659",
+    "instructions": "d5c2a9490b15d7fb06412c1abd482342951e2ea6422ed921a1b25459f065da83"
+  }
+}

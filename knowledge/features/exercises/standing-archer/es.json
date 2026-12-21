@@ -1,0 +1,19 @@
+{
+  "name": "Arquero de pie",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y las rodillas ligeramente flexionadas",
+    "Extiende los brazos rectos al frente de ti a la altura de los hombros, paralelos al suelo",
+    "Gira el torso hacia la derecha, manteniendo los brazos extendidos y la espalda recta",
+    "Al girar, extiende el brazo derecho hacia adelante y el brazo izquierdo hacia atrás, imitando el movimiento de tensar la cuerda de un arco",
+    "Mantén la posición un momento, luego vuelve a la posición inicial",
+    "Repite el movimiento, esta vez girando el torso hacia la izquierda y extendiendo el brazo izquierdo hacia adelante y el brazo derecho hacia atrás",
+    "Continúa alternando lados el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "de pie archer"
+  ],
+  "sourceHash": {
+    "name": "cf19def2e722b81dd9b65dee2631f8a145d030d659d7d02fd3fa823d83c6c7df",
+    "instructions": "c73294e12ae8553cd06d6707828012d187031621aa5e05db7d984cce93940e24"
+  }
+}

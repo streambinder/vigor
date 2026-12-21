@@ -1,0 +1,17 @@
+{
+  "name": "Apertura inversa con rotación con mancuernas",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y sostén una mancuerna en cada mano, palmas hacia adentro.",
+    "Flexiona ligeramente las rodillas y haz bisagra de cadera hacia adelante, manteniendo la espalda recta y el pecho erguido.",
+    "Eleva los brazos hacia los lados, manteniendo una ligera flexión en los codos, hasta que estén paralelos al suelo.",
+    "Gira los brazos para que las palmas queden hacia abajo.",
+    "Baja lentamente los brazos de nuevo a la posición inicial, controlando el estiramiento en el descenso."
+  ],
+  "aliases": [
+    "mancuerna rotación inverso aperturas"
+  ],
+  "sourceHash": {
+    "name": "9028a07ef49ae844627cf213bd6029457225b9ef5cfd255d9b2d088c2c826d39",
+    "instructions": "915d8dc913c22da23138352005cb188efc0280f06890975eae51b55333c154de"
+  }
+}

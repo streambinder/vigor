@@ -1,0 +1,17 @@
+{
+  "name": "Meadows row con bilanciere",
+  "instructions": [
+    "Posiziona il bilanciere in un landmine o in un angolo.",
+    "Stai in piedi perpendicolare a esso e fletti le anche in avanti, mantenendo il petto alto.",
+    "Tira l'estremità del bilanciere verso l'anca con il braccio esterno, contraendo le scapole.",
+    "Controlla il ritorno alla posizione di partenza.",
+    "Cambia lato dopo le tue ripetizioni."
+  ],
+  "aliases": [
+    "bilanciere meadows rematore"
+  ],
+  "sourceHash": {
+    "name": "d96ac682233219c2c53903c7719850fba2398173cb8cbced394817503d952475",
+    "instructions": "c4f121f13460300e0a4b295c5346446b6795da21f4428f02fcc232ae6b85feba"
+  }
+}

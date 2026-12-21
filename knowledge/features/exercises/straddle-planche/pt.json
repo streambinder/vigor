@@ -1,0 +1,17 @@
+{
+  "name": "Planche Afastado",
+  "instructions": [
+    "Comece em posição de flexão de braço com as mãos afastadas na largura dos ombros e os pés bem afastados",
+    "Contraia o core e transfira lentamente o peso para a frente, levando os ombros sobre as mãos",
+    "Flexione os cotovelos e desça o corpo em direção ao chão, mantendo os cotovelos junto ao corpo",
+    "Faça uma pausa por um momento na parte inferior, depois empurre pelas mãos para estender os braços e levantar o corpo de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "afastado planche"
+  ],
+  "sourceHash": {
+    "name": "8d403e4c7de18e73d87a06317e796784238708226f225b32b1d09934c2608080",
+    "instructions": "812a38317d4d6bd5047c3b8c0eb20c16708bbefa7947432e546362def1e48363"
+  }
+}

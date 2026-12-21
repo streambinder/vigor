@@ -1,0 +1,16 @@
+{
+  "name": "펙 덱 머신",
+  "instructions": [
+    "팔을 가슴 높이에 있는 패드에 올린 상태로 앉으세요",
+    "팔을 가슴 앞에서 함께 쥐어짜세요",
+    "수축을 잠시 유지하세요",
+    "컨트롤하며 돌아가세요"
+  ],
+  "aliases": [
+    "펙 데크 머신"
+  ],
+  "sourceHash": {
+    "name": "7e5464dafcbb9a06b76be82f39599be0ef8ad7133dd1afac26db2d6ad6732013",
+    "instructions": "77973599ddf794834d401b07514d9035b1f4be6a6385cc7562cf2bba9335c692"
+  }
+}

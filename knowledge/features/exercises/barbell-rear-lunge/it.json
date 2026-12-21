@@ -1,0 +1,17 @@
+{
+  "name": "Affondo all'indietro con bilanciere",
+  "instructions": [
+    "Mettiti in piedi con i piedi alla larghezza spalle e un bilanciere appoggiato sulla parte superiore della schiena, mantenendo il busto eretto.",
+    "Fai un passo indietro con il piede destro, atterrando sull'avampiede.",
+    "Fletti entrambe le ginocchia per abbassare il corpo finché la coscia sinistra è parallela a terra, mantenendo il ginocchio anteriore sopra la caviglia e abbassando il ginocchio posteriore dritto verso il basso.",
+    "Spingi dal tallone sinistro per tornare alla posizione di partenza.",
+    "Ripeti con l'altra gamba."
+  ],
+  "aliases": [
+    "bilanciere posteriore affondo"
+  ],
+  "sourceHash": {
+    "name": "388d6a8b8c755c2cb63588a15442b506df34912212f8ccae7c44b062ccf8ef9c",
+    "instructions": "ac74f1573d9956a8b95a7e13b69582a0c5710c6e0a9fed9edb9c00ee7f824dca"
+  }
+}

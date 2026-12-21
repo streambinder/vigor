@@ -1,0 +1,13 @@
+{
+  "name": "TRX 스프린터 스타트",
+  "instructions": [
+    "런지 자세에서 TRX 핸들을 잡으세요",
+    "앞다리에 체중을 싣고 앞으로 기울이세요",
+    "뒷무릎을 가슴 쪽으로 폭발적으로 들어 올리세요",
+    "런지로 돌아가 반복하세요"
+  ],
+  "sourceHash": {
+    "name": "a8f45be1604cd79858b4272cada6ccf05dae1ee1542b9deb2e298a7aaa7eb14b",
+    "instructions": "ef69ca7af29c48b2129f3a4b19ad29c7549445b8c150e7dfc9dc7d37bb65f82d"
+  }
+}

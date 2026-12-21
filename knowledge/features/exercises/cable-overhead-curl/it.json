@@ -1,0 +1,18 @@
+{
+  "name": "Curl ai cavi sopra la testa",
+  "instructions": [
+    "Collega una barra dritta a una macchina ai cavi con carrucola alta.",
+    "Stai in piedi davanti alla macchina con i piedi alla larghezza spalle e afferra la barra con presa supina, mani alla larghezza spalle.",
+    "Mantieni i gomiti fermi vicino ai fianchi e le braccia superiori ferme.",
+    "Espira e solleva la barra in basso verso la fronte senza oscillare il peso, mantenendo le braccia superiori ferme.",
+    "Fai una pausa per un momento nella parte bassa del movimento, contraendo i bicipiti.",
+    "Inspira e riporta lentamente la barra alla posizione di partenza, distendendo completamente le braccia."
+  ],
+  "aliases": [
+    "cavo sopra la testa curl"
+  ],
+  "sourceHash": {
+    "name": "b1ac015b0f6f5675dd93aa1972c905bb4257580f9c528587a1b8f1921ec2d83e",
+    "instructions": "f886153c4b956ded900b6ab9a2e062423836597a6ee6b4889e4887ad7918b0a6"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Extensão sentado no banco com haltere",
+  "instructions": [
+    "Sente-se em um banco com as costas retas e os pés planos no chão",
+    "Segure um haltere com as duas mãos e estenda os braços retos para cima acima da cabeça",
+    "Abaixe lentamente o haltere atrás da cabeça, mantendo os cotovelos próximos às orelhas",
+    "Faça uma pausa por um momento, depois eleve o haltere de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter sentado banco extensão"
+  ],
+  "sourceHash": {
+    "name": "8792d25660c3a98158f47fd060541e411b5419299cb0031f3ec6777b7e7e648f",
+    "instructions": "e1a1bd439300d4e3c8c8a1578c84d6463873d03ceb599edea7104eac9ae98a6e"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Back lever",
+  "instructions": [
+    "Inizia appeso a una sbarra per trazioni con una presa prona, mani leggermente più larghe della larghezza spalle",
+    "Contrai il core e tira le scapole verso il basso e indietro",
+    "Piega le ginocchia e raccoglile verso il petto",
+    "Solleva lentamente le gambe, mantenendole dritte, fino a portare il corpo parallelo al pavimento",
+    "Mantieni questa posizione per alcuni secondi, poi abbassa lentamente le gambe tornando alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "schiena macchina"
+  ],
+  "sourceHash": {
+    "name": "c82530e4c06681eab3103323afb4265dafeadbc5e3ccc6c860c5c81f655bdecc",
+    "instructions": "21bd31bf7c1342de32a8e52137ef5d800fc786666eb925c24c430743b4513259"
+  }
+}

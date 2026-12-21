@@ -1,0 +1,18 @@
+{
+  "name": "Flexión a Plancha Lateral",
+  "instructions": [
+    "Comienza en posición de flexión con las manos a la anchura de los hombros y el cuerpo en línea recta.",
+    "Baja el cuerpo flexionando los codos a 45 grados, manteniendo el core activado hasta que el pecho toque el suelo.",
+    "Empuja de vuelta a la posición inicial.",
+    "Desplaza tu peso sobre la mano izquierda y rota el cuerpo hacia la derecha, levantando el brazo derecho hacia el techo.",
+    "Mantén la posición de plancha lateral durante unos segundos, luego vuelve a la posición inicial.",
+    "Repite la flexión y la plancha lateral en el lado opuesto, continuando alternando lados."
+  ],
+  "aliases": [
+    "empuje arriba lateral plancha"
+  ],
+  "sourceHash": {
+    "name": "b607bd26cb7b8bbb18c49b318654d168fb39452dfb8ce46ee898db5a90f9dfd4",
+    "instructions": "0c0225e4bacfdc8ffed180c397b11a18fc3f459ac5ca2eb3873e75fbc1995931"
+  }
+}

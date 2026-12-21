@@ -1,0 +1,18 @@
+{
+  "name": "Tirage latéral à la poulie avec barre en V",
+  "instructions": [
+    "Assis sur la machine de tirage à la poulie, saisis l'accessoire barre en V en prise en pronation.",
+    "Ajuste le coussin de genoux pour que tes cuisses soient bloquées dessous.",
+    "Garder le dos droit et penche-toi légèrement en arrière.",
+    "Tire la barre en V vers le bas vers le haut des pectoraux, en gardant tes coudes près du corps.",
+    "Contracte fort tes grands dorsaux en bas du mouvement.",
+    "Reviens lentement avec la barre en V à la position de départ."
+  ],
+  "aliases": [
+    "poulie latéral tirage vertical v barre"
+  ],
+  "sourceHash": {
+    "name": "fd0a33583ec22ee53421343d7e362eaf14ec8272cb2ebf65eb23dec3bcbb0515",
+    "instructions": "63e5877145d98273f30673f337a1c972d412b16138ed81d8f550ddf3d6a810a1"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "standing-calf-stretch",
+  "name": "Standing Calf Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand facing a wall or sturdy object, about an arm's length away",
+    "Place your hands on the wall or object at shoulder height",
+    "Step back with one foot, keeping your heel flat on the ground",
+    "Bend your front knee slightly and lean forward, keeping your back leg straight",
+    "You should feel a stretch in your calf muscle",
+    "Hold the stretch for 20-30 seconds",
+    "Repeat on the other leg"
+  ],
+  "difficulty": 30,
+  "is_mobility": true,
+  "mode": "duration"
+}

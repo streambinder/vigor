@@ -1,0 +1,19 @@
+{
+  "name": "L-Sit au sol",
+  "instructions": [
+    "Asseyez-vous au sol avec vos jambes tendues devant vous",
+    "Placez vos mains au sol à côté de vos hanches, doigts pointés vers l'avant",
+    "Engagez votre sangle abdominale et levez vos jambes du sol, en les gardant tendues",
+    "Essayez d'amener vos jambes parallèles au sol, en formant un « L » avec votre corps",
+    "Tenez cette position aussi longtemps que vous le pouvez",
+    "Descendez lentement vos jambes jusqu'à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "l assis sol"
+  ],
+  "sourceHash": {
+    "name": "3bc274766d81a8e111ba6935846791e19f911c20eb99795632a12691dcdd0f7d",
+    "instructions": "d2562dd71e3f5f41f1e7322f9a549199a6b4adbaa2f43e5af5314ec07ae614de"
+  }
+}

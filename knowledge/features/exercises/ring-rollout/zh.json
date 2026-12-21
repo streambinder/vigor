@@ -1,0 +1,16 @@
+{
+  "name": "吊环前推伸展",
+  "instructions": [
+    "跪姿在身前握住吊环",
+    "将吊环向前滚动，伸展身体",
+    "保持核心收紧，背部平坦",
+    "将吊环拉回跪姿"
+  ],
+  "aliases": [
+    "吊环 rollout"
+  ],
+  "sourceHash": {
+    "name": "e446be8a5ae4fe16b1c74151b8da4fb6adba47c269606f06430e9d703c409ae3",
+    "instructions": "f5479d2077ccffd605b2dcb07379f34833b4d06527643a62e1630bdd9caba31e"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Chest Press TRX",
+  "instructions": [
+    "Dos à l'ancrage, en tenant les poignées à hauteur des pectoraux.",
+    "Penchez-vous en avant bras tendus et corps incliné, en gardant les omoplates resserrées.",
+    "Descendez vos pectoraux en pliant les coudes, en contrôlant le retour.",
+    "Repoussez avec vos pectoraux pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "trx poitrine développé"
+  ],
+  "sourceHash": {
+    "name": "32fcdfa30fe3008581664fcee5d4b4666818678a43c5ebfe06dde2f8c7fef069",
+    "instructions": "263bcb57dd1564aa63fa47e7959f9d04ecf4dba1dde2cccfec3ae3319fa41417"
+  }
+}

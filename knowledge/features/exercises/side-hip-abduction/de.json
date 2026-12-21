@@ -1,0 +1,16 @@
+{
+  "name": "Seitliche Hüftabduktion",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und deinen Händen auf deinen Hüften.",
+    "Verlagere dein Gewicht auf ein Bein und hebe das gegenüberliegende Bein zur Seite, halte es gerade.",
+    "Mache eine Pause und spanne am weitesten Punkt an, dann kontrolliere die Rückkehr, während du dein Bein langsam zurück zur Startposition senkst.",
+    "Wiederhole auf der anderen Seite, abwechselnd die Seiten."
+  ],
+  "aliases": [
+    "seitig Hüfte Abduktion"
+  ],
+  "sourceHash": {
+    "name": "60710f0034d204f4f86ade15c8c371c6e719de5a6834136db3f94b82f5555e38",
+    "instructions": "42c94c7f5a1c44267da666bb240cd33b1efad6d029fedfb9e295a252fe00e00c"
+  }
+}

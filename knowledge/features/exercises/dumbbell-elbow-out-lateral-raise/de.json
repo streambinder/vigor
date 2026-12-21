@@ -1,0 +1,16 @@
+{
+  "name": "Kurzhantel Seitheben mit Ellenbogen außen",
+  "instructions": [
+    "Stehe und halte Kurzhanteln mit Ellenbogen bei 90 Grad gebeugt",
+    "Hebe die Ellenbogen zu den Seiten auf Schulterhöhe",
+    "Halte die 90-Grad-Beugung in den Ellenbogen durchgehend",
+    "Senke kontrolliert"
+  ],
+  "aliases": [
+    "Kurzhantel Ellbogen aus seitlich Heben"
+  ],
+  "sourceHash": {
+    "name": "4e97edf3648910f03ccc66c96b7918b4df2459e55c62601803e391c4d061a0fa",
+    "instructions": "f5d2795b20725ce5bd36d2798a17778cf697fc8ada55e1b65e5a1a48a5303fd2"
+  }
+}

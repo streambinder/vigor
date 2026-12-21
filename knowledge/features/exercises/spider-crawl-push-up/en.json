@@ -1,0 +1,31 @@
+{
+  "id": "spider-crawl-push-up",
+  "name": "Spider Crawl Push Up",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "chest",
+    "core"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Start in a push-up position with your hands slightly wider than shoulder-width apart, feet together, and body in a straight line.",
+    "Bring your right knee towards your right elbow, keeping it off the ground.",
+    "As you bring your right knee back, lower your body towards the ground by bending your elbows at 45 degrees until your chest touches the floor.",
+    "Push back up to the starting position and repeat with your left knee towards your left elbow, continuing to alternate sides."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

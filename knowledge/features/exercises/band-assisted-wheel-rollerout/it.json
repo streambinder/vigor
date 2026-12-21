@@ -1,0 +1,17 @@
+{
+  "name": "Rollout con ruota assistito con banda elastica",
+  "instructions": [
+    "Inginocchiati sul pavimento e tieni le maniglie della banda elastica con entrambe le mani, con i palmi rivolti in basso",
+    "Posiziona la banda elastica a terra davanti a te e metti le mani alla larghezza spalle",
+    "Contrai il core e fai rotolare lentamente la ruota in avanti, distendendo il corpo il più possibile mantenendo il controllo",
+    "Fai una pausa per un momento nel punto più lontano, poi fai rotolare lentamente la ruota indietro verso le ginocchia per tornare alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "elastico assistito ruota"
+  ],
+  "sourceHash": {
+    "name": "15fe76e1b90fc765183bdef6066e280563111768b66320c98736b42c7e89c82b",
+    "instructions": "a88af8fe7d715a0efb05d30bf613fb0443e0e73776f5adcd83fe2194b1310382"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Passada",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros.",
+    "Dê um passo à frente com a perna direita, abaixando o corpo em posição de afundo e descendo o joelho de trás reto.",
+    "Mantenha o torso ereto e o joelho da frente alinhado com o tornozelo.",
+    "Empurre com o pé direito e leve o pé esquerdo à frente, entrando em posição de afundo com a perna esquerda.",
+    "Continue alternando as pernas e caminhando para a frente, mantendo um ritmo controlado e constante."
+  ],
+  "aliases": [
+    "caminhando avanço"
+  ],
+  "sourceHash": {
+    "name": "55ca5ecdf48ef48668043cca06c5a15e61088aa61d093ff0626fc996d41cdb13",
+    "instructions": "94e1133a236aef5a00e3795d8f5d3d7ab4d01ca2dea4bf95522ddb4171e16b77"
+  }
+}

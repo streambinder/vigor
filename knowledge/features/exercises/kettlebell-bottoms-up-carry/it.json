@@ -1,0 +1,16 @@
+{
+  "name": "Trasporto kettlebell bottoms up",
+  "instructions": [
+    "Tieni il kettlebell alla spalla con la base rivolta in alto",
+    "Cammina in avanti mantenendo la posizione in equilibrio",
+    "Mantieni il polso dritto e il core contratto",
+    "Cambia lato dopo la distanza"
+  ],
+  "aliases": [
+    "kettlebell su trasporto"
+  ],
+  "sourceHash": {
+    "name": "9cfa17ab451850f6a4685d42db3d4d59d1f3b31d82213b8fd901618af08110c6",
+    "instructions": "0f380b55617c9693d9028c3dea34239b605f12ff37baa6324f3a66933128f36a"
+  }
+}

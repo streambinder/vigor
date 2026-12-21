@@ -1,0 +1,16 @@
+{
+  "name": "アームサークル",
+  "instructions": [
+    "腕を肩の高さで横に伸ばす",
+    "小さな円を描き、徐々に大きくする",
+    "方向を逆にする",
+    "腕を前に持ってきて繰り返す"
+  ],
+  "aliases": [
+    "アーム サークル"
+  ],
+  "sourceHash": {
+    "name": "8d22b4d4fe0fe327bb163335a8dc3f096bc0f82b07b49afad8134ba16bf757b4",
+    "instructions": "1e8076ee0d51ea738a75f1181d3441801571cde4b0eb5386853929d69bb0b38d"
+  }
+}

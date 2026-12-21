@@ -1,0 +1,16 @@
+{
+  "name": "地雷管梅多斯划船",
+  "instructions": [
+    "以交错站姿垂直于杠铃站立。",
+    "屈髋，胸部挺起，用外侧手抓住杠铃一端。",
+    "将杠铃划向髋部，保持肘部贴近身体，并收紧肩胛骨。",
+    "受控地放下杠铃并重复，然后换侧。"
+  ],
+  "aliases": [
+    "landmine meadows 划船"
+  ],
+  "sourceHash": {
+    "name": "ef2cb973f39b02873b2010c2a97c038bf128cc36d72a3ddd9ddd7b882b5b3f11",
+    "instructions": "2c4d95e751626eaa6cef41dfe0ffe1561fdc1afe67fde22b3d90dcfb6c475359"
+  }
+}

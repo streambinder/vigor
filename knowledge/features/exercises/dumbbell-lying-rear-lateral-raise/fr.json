@@ -1,0 +1,16 @@
+{
+  "name": "Élévation latérale postérieure couché avec haltères",
+  "instructions": [
+    "Allongez-vous face vers le bas sur un banc plat avec un haltère dans chaque main, paumes face à face.",
+    "Tendez les bras droits vers le sol, en gardant les coudes légèrement fléchis.",
+    "En engageant les muscles des épaules, menez avec les coudes, pas avec les mains, et levez les bras sur les côtés jusqu'à ce qu'ils soient parallèles au sol.",
+    "Faites une pause un instant en haut, puis abaissez lentement les bras pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "haltère allongé arrière latéral élévation"
+  ],
+  "sourceHash": {
+    "name": "93dff229e2cc59c6b2ad0d5e002c14a14a0addabfdf9762aa7f931f231a81c88",
+    "instructions": "672a0bf3dae7ab8ff2fd79623d463146215a523ac7b8f4868382fde8ec4d4efb"
+  }
+}

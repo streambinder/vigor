@@ -1,0 +1,16 @@
+{
+  "name": "Presse triceps TRX",
+  "instructions": [
+    "Faire face au point d'ancrage avec les mains au niveau du front.",
+    "Se pencher en avant avec les coudes fléchis.",
+    "Pousser le corps en l'éloignant en tendant les coudes, en contracter fort les triceps en extension complète.",
+    "Contrôler la descente pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "trx triceps développé"
+  ],
+  "sourceHash": {
+    "name": "1a5d453212aa8e4f4cf6d32bfb6b14cf397f4acf6ea865df69c48c150ae447b8",
+    "instructions": "cdd073d9c1b10adc10e9dd10ca7c73d18f38252453794e6777b340ca9a8a4024"
+  }
+}

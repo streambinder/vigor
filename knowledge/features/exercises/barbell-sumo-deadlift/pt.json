@@ -1,0 +1,18 @@
+{
+  "name": "Levantamento Terra Sumô com Barra",
+  "instructions": [
+    "Fique em pé com os pés mais afastados que a largura dos ombros, dedos dos pés apontando para fora.",
+    "Coloque uma barra no chão na sua frente, centralizada entre os pés.",
+    "Flexione os joelhos e abaixe os quadris, empurrando os joelhos para fora sobre os dedos dos pés, mantendo as costas retas e o peito alto, para segurar a barra com pegada por cima.",
+    "Contraia o core e empurre pelos calcanhares para levantar a barra do chão, estendendo os quadris e os joelhos simultaneamente enquanto mantém o peito alto e as costas retas.",
+    "Empurre os quadris para a frente e contraia os glúteos no lockout, depois faça uma pausa por um momento no topo.",
+    "Abaixe lentamente a barra de volta à posição inicial, mantendo o controle durante todo o movimento."
+  ],
+  "aliases": [
+    "barra sumo levantamento terra"
+  ],
+  "sourceHash": {
+    "name": "9e7bf9b7adfcb2fffb955ab819aa77532fba6322d15f20647731e00631e21d3b",
+    "instructions": "ab58b5e66b4ed1b0ffc041583fc14ac7b5622a3d7acdbea43e698121afa858b5"
+  }
+}

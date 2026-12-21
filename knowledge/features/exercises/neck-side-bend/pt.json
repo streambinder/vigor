@@ -1,0 +1,17 @@
+{
+  "name": "Inclinação lateral do pescoço",
+  "instructions": [
+    "Fique em pé ou sentado ereto com os ombros relaxados e a cabeça em posição neutra",
+    "Incline lentamente a cabeça para um lado, levando a orelha em direção ao ombro",
+    "Segure o alongamento por 15-30 segundos respirando normalmente",
+    "Volte ao centro e depois incline para o lado oposto",
+    "Evite girar a cabeça ou elevar os ombros durante o alongamento"
+  ],
+  "aliases": [
+    "pescoço lateral flexão"
+  ],
+  "sourceHash": {
+    "name": "90cd349de658562293ea7fc26cb31e9f5778c93ad061804809f6c68e09338512",
+    "instructions": "d4f83abd74e36817afddfffbee118a3a3e37eb014ebce26ac6e76af8e2de6e9e"
+  }
+}

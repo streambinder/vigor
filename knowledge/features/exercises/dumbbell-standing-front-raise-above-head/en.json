@@ -1,0 +1,33 @@
+{
+  "id": "dumbbell-standing-front-raise-above-head",
+  "name": "Dumbbell Standing Front Raise Above Head",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a dumbbell in each hand with an overhand grip.",
+    "Keep your arms straight and lift the dumbbells in front of you without swinging the weight, raising them above your head.",
+    "Pause for a moment at the top.",
+    "Slowly lower the dumbbells back to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "cable-two-arm-curl-on-incline-bench",
+  "name": "Cable Two Arm Curl On Incline Bench",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on an incline bench with your back against the pad and your feet flat on the ground.",
+    "Grasp the cable handles with an underhand grip, palms facing up, and your arms fully extended.",
+    "Keeping your upper arms stationary and elbows pinned at your sides, exhale and curl the handles towards your shoulders without swinging, contracting your biceps.",
+    "Pause for a moment at the top of the movement, squeezing your biceps.",
+    "Inhale and slowly lower the handles back to the starting position, fully extending your arms."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

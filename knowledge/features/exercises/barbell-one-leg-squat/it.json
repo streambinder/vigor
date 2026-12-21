@@ -1,0 +1,16 @@
+{
+  "name": "Squat a una gamba con bilanciere",
+  "instructions": [
+    "Stai in piedi con i piedi larghezza spalle e tieni un bilanciere sulla parte alta del dorso, contraendo il core.",
+    "Solleva un piede dal pavimento e distendilo in avanti, mantenendolo parallelo al pavimento.",
+    "Fletti la gamba in appoggio e scendi come se ti sedessi indietro su una sedia, mantenendo il petto in fuori e la schiena dritta e spingendo il ginocchio in fuori sopra le punte dei piedi.",
+    "Scendi finché la coscia è parallela al pavimento, poi spingi dal tallone per tornare in piedi. Cambia gamba e ripeti."
+  ],
+  "aliases": [
+    "bilanciere un gamba squat"
+  ],
+  "sourceHash": {
+    "name": "30ae8650e2c0c26a5002b2c844095fb842453160ce753548a3468a69599b3620",
+    "instructions": "18d224b57707b0b5b6dd6fe6fcad5fb8ee637743925173d5e75068fd37547578"
+  }
+}

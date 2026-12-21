@@ -1,0 +1,16 @@
+{
+  "name": "Panca declinata con bilanciere",
+  "instructions": [
+    "Sdraiati su una panca declinata con i piedi fissati e la testa più bassa delle anche, retraendo le scapole e piantando la parte superiore della schiena.",
+    "Afferra il bilanciere con presa prona leggermente più larga della larghezza spalle.",
+    "Togli il bilanciere dal rack e abbassalo lentamente verso il petto basso, mantenendo i gomiti stretti al corpo a circa 45 gradi.",
+    "Fai una pausa per un momento in basso, poi spingi il bilanciere di nuovo in alto alla posizione di partenza, spingendo dal petto, non dalle spalle."
+  ],
+  "aliases": [
+    "bilanciere declinato panca spinta"
+  ],
+  "sourceHash": {
+    "name": "9c65bd831e1381c7955ed11784dd23756b8946059f4470abf0b8d1dc9b7d4f16",
+    "instructions": "0fddc0370bbb91d291bfee4232bf1a313c272bad9196bb9bd567af910777e934"
+  }
+}

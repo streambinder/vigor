@@ -1,0 +1,16 @@
+{
+  "name": "Rosca bíceps sentado com halteres",
+  "instructions": [
+    "Sente-se em um banco com os pés planos no chão e segure um haltere em cada mão, palmas viradas para cima.",
+    "Mantenha as costas retas e os cotovelos fixos próximos ao torso.",
+    "Expire e faça a rosca elevando os halteres em direção aos ombros sem balançar os pesos, contraindo os bíceps.",
+    "Faça uma pausa e contraia no topo, depois inspire e abaixe lentamente os halteres de volta à posição inicial."
+  ],
+  "aliases": [
+    "halter sentado bíceps rosca"
+  ],
+  "sourceHash": {
+    "name": "6b48ac041d903b1d648b4092eca6ab3b3fbcd20e1500345d19aa8165a34cb800",
+    "instructions": "a60626416e6f462ab899bbfd723e2c0193551d0a8ff2772120e0c9f3c8e5a85f"
+  }
+}

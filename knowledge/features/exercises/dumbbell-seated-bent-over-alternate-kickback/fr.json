@@ -1,0 +1,18 @@
+{
+  "name": "Kickback triceps alterné penché en avant assis avec haltères",
+  "instructions": [
+    "Asseyez-vous sur un banc avec un haltère dans chaque main, les paumes vers l'intérieur",
+    "Penchez-vous en avant à la taille, en gardant le dos droit et parallèle au sol",
+    "Tendez un bras droit vers l'arrière, en le gardant près du corps, jusqu'à ce que le bras soit complètement tendu",
+    "Faites une pause un instant, puis redescendez lentement l'haltère à la position de départ",
+    "Répétez avec l'autre bras",
+    "Continuez en alternance entre les bras pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère assis fléchi alterné kickback"
+  ],
+  "sourceHash": {
+    "name": "580d3c4c11b6cc1d67fcaf25a470cb8fbf8e25be6bfa22c7a19731142be6a321",
+    "instructions": "dd123abff6cb12dd6255477b4b8ee267574e9162fd617827b3232ca59e961b9a"
+  }
+}

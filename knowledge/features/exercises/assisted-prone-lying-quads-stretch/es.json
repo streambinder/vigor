@@ -1,0 +1,17 @@
+{
+  "name": "Estiramiento de cuádriceps tumbado boca abajo asistido",
+  "instructions": [
+    "Túmbate boca abajo en el suelo con las piernas extendidas",
+    "Flexiona la rodilla izquierda y alcanza hacia atrás con la mano izquierda para agarrar el pie o tobillo izquierdo",
+    "Tira suavemente del pie izquierdo hacia los glúteos, sintiendo un estiramiento en el cuádriceps izquierdo",
+    "Mantén el estiramiento durante 20-30 segundos, luego suelta",
+    "Repite con la pierna derecha"
+  ],
+  "aliases": [
+    "asistido prono tumbado cuádriceps estiramiento"
+  ],
+  "sourceHash": {
+    "name": "0272ec9dc3ad722e33dbb478dd2178402071dd464cf057a95ac29747829de1de",
+    "instructions": "d3e7f4f8a103c284161daf622f6e705e83fa252d3e730bef8fe0250cb4c6ba38"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Iron Man",
+  "instructions": [
+    "Deite-se de bruços com os braços estendidos para a frente",
+    "Levante simultaneamente o peitoral, os braços e as pernas do chão",
+    "Puxe os braços para trás até os lados (como voando)",
+    "Estenda os braços para a frente e desça de volta"
+  ],
+  "aliases": [
+    "ferro homem"
+  ],
+  "sourceHash": {
+    "name": "7b38fca7556b3965de0a21c0f8f677262ab93b858832b3d31f21b8f30dd70abc",
+    "instructions": "29bc9e33d905e5ebf6769517e659a439a4fa6afa8b3f7f74aba917d97b20f3d0"
+  }
+}

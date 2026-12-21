@@ -1,0 +1,16 @@
+{
+  "name": "Elevação lateral na polia",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros e segure as manoplas da polia com pegada por cima.",
+    "Mantenha os braços retos e o core contraído.",
+    "Liderando com os cotovelos, não com as mãos, eleve os braços para os lados até a altura dos ombros, até ficarem paralelos ao chão.",
+    "Faça uma pausa por um momento na posição superior, depois controle a fase negativa ao abaixar lentamente os braços de volta à posição inicial."
+  ],
+  "aliases": [
+    "cabo lateral elevação"
+  ],
+  "sourceHash": {
+    "name": "b57611e23fb89b1528ffe9c038d53d20c98a7fda7183cdcb6088cdbfb6771176",
+    "instructions": "0e3289afd9ee5ed3c6bd5dc774608f732969ebcf5f96b252c59efb0bd9ff3b53"
+  }
+}

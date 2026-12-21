@@ -1,0 +1,17 @@
+{
+  "name": "Calf raise in piedi con manubri",
+  "instructions": [
+    "Stai in piedi con i piedi alla larghezza spalle, tenendo un manubrio in ciascuna mano.",
+    "Abbassa i talloni fino a uno stretching completo in basso.",
+    "Solleva i talloni da terra il più possibile, usando i polpacci.",
+    "Fai una pausa per un momento in alto e contrai i polpacci.",
+    "Abbassa lentamente i talloni, controllando la discesa."
+  ],
+  "aliases": [
+    "manubrio in piedi polpaccio alzata"
+  ],
+  "sourceHash": {
+    "name": "4cebb8ba8a8131753e50ec9856263df8ed8a9e40d4ce2c2ff2469bf365361ce3",
+    "instructions": "4209ab818fe05573db3f078c30193d2717ea5b26cae17bdb7fe266071ee26af3"
+  }
+}

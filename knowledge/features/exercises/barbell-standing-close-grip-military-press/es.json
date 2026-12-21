@@ -1,0 +1,16 @@
+{
+  "name": "Press militar de pie con agarre cerrado con barra",
+  "instructions": [
+    "Colócate de pie con los pies a la anchura de los hombros, activa el core y aprieta los glúteos, y sujeta la barra con agarre prono, manos ligeramente más juntas que la anchura de los hombros.",
+    "Levanta la barra a la altura de los hombros, manteniendo los codos cerca del cuerpo.",
+    "Empuja la barra recta hacia arriba por encima de la cabeza, extendiendo totalmente los brazos.",
+    "Baja la barra de nuevo a la altura de los hombros con control."
+  ],
+  "aliases": [
+    "barra de pie cerrado agarre militar press"
+  ],
+  "sourceHash": {
+    "name": "a1452f434a9e86b244549d6543f2d7041c28e80ac8a3237295036bd2841d7ff5",
+    "instructions": "4a78ff61ff1d54f937e89cd0227ef36fb82de9b3bbafaea352ee073c8201a4e3"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Flexão de braço pike nas argolas",
+  "instructions": [
+    "Ajuste as argolas baixas até o chão e segure-as em posição pike com os quadris altos.",
+    "Mantenha as pernas retas, os quadris elevados e o core tenso durante todo o movimento.",
+    "Abaixe a cabeça entre as argolas dobrando os cotovelos, mantendo-os a cerca de 45 graus.",
+    "Empurre de volta à posição inicial pike com controle."
+  ],
+  "aliases": [
+    "argola pica empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "f7f2e49de3b77a560d56589462a54ea9e7158a475b3f15006835a37820adab7c",
+    "instructions": "95123766d161753d197da5ca5c8af09270c55686aa39ce74a290d4f2038e9424"
+  }
+}

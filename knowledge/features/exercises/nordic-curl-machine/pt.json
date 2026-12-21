@@ -1,0 +1,16 @@
+{
+  "name": "Máquina de nórdico",
+  "instructions": [
+    "Ajoelhe-se na máquina com os tornozelos presos.",
+    "Mantenha os quadris estendidos durante todo o movimento.",
+    "Abaixe o tronco para a frente com controle, sem balançar.",
+    "Use os posteriores de coxa para voltar à posição ereta e contraia-os no topo."
+  ],
+  "aliases": [
+    "nordic rosca máquina"
+  ],
+  "sourceHash": {
+    "name": "0d19654ae4ab537e8df1decaf8f25052dcfe96896812becc8f2ad7d527b5d029",
+    "instructions": "ffa4813e8461b01a0394f18888f96f594420f755acc86de7bbae698345d515c3"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Nórdico reverso",
+  "instructions": [
+    "Ajoelhe-se com o tronco ereto e os tornozelos em dorsiflexão.",
+    "Incline-se lentamente para trás mantendo os quadris estendidos.",
+    "Vá para trás apenas até onde conseguir controlar.",
+    "Use seus quadríceps para voltar a ficar ereto e contraia-os no topo."
+  ],
+  "aliases": [
+    "inverso nordic rosca"
+  ],
+  "sourceHash": {
+    "name": "bb2bf3e076255e5915269d7aa545b244e98b5855eefdf2619d55e621ae8efee8",
+    "instructions": "dd0f08d6c9a4f789cd79029204777fa56fc18980d93d9786955de4f27d533bce"
+  }
+}

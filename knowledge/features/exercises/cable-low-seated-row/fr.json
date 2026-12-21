@@ -1,0 +1,17 @@
+{
+  "name": "Rowing bas assis à la poulie",
+  "instructions": [
+    "Assis sur la machine, pieds à plat sur les repose-pieds et genoux légèrement fléchis.",
+    "Saisis les poignées en prise en pronation, paumes vers le bas.",
+    "Garde le dos droit et la poitrine sortie, penche-toi légèrement en avant et maintiens tes coudes légèrement fléchis.",
+    "Tire les poignées vers ton corps, en contractant fort tes omoplates l'une contre l'autre.",
+    "Pause un instant au sommet, puis contrôle le retour en relâchant lentement les poignées jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "poulie bas assis tirage"
+  ],
+  "sourceHash": {
+    "name": "4d4699a3819adac2657105441eab2e656e1ddd91b7765d0ee3f80e40d4820349",
+    "instructions": "c63233ba1070aa32d9c3c8829462b0d61bd285328b40637e951f87348c25c60e"
+  }
+}

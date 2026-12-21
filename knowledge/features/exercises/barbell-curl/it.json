@@ -1,0 +1,17 @@
+{
+  "name": "Curl con bilanciere",
+  "instructions": [
+    "Stai in piedi eretto con i piedi a larghezza spalle e tieni un bilanciere con presa supina, palmi rivolti in avanti.",
+    "Mantieni i gomiti bloccati vicino al busto ed espira mentre fletti il peso contraendo i bicipiti, senza oscillare.",
+    "Continua a sollevare la barra finché i bicipiti sono completamente contratti e la barra è a livello delle spalle.",
+    "Mantieni la posizione contratta per una breve pausa e contrai i bicipiti in alto.",
+    "Inspira mentre abbassi lentamente la barra tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere curl"
+  ],
+  "sourceHash": {
+    "name": "68da6e9cf67bed736fb8301fd2bff7e359c3051ee6e6ef19f5c012556bd8f3d6",
+    "instructions": "94a2130daf302d8954d429292d4603e7c2a2e535f0cb754d64c52ca9802057e7"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Relevé de genoux suspendu assisté",
+  "instructions": [
+    "Suspendez-vous à une barre de traction avec vos bras complètement tendus et vos paumes tournées loin de vous",
+    "Engagez vos muscles de la sangle abdominale et levez vos genoux vers vos pectoraux, en fléchissant aux hanches et aux genoux",
+    "Faites une pause un instant en haut du mouvement, en contractant fort vos abdos",
+    "Descendez lentement vos jambes pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "assisté suspendu genou élévation"
+  ],
+  "sourceHash": {
+    "name": "43be9ce2250ff8b8397d5d561b6f0cdef946f45d54975d0344bf65dbf79c013e",
+    "instructions": "32be9699be42a548353eab425c07a515e3c10bc8ea218fd6329be6be18164485"
+  }
+}

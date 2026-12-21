@@ -1,0 +1,28 @@
+{
+  "id": "lying-knee-raises",
+  "name": "Lying Knee Raises",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie flat on your back with legs extended",
+    "Bend knees and raise them toward your chest",
+    "Lower legs back down without feet touching the floor",
+    "Repeat in a controlled manner"
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "either"
+}

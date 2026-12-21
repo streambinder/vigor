@@ -1,0 +1,18 @@
+{
+  "name": "Salto giù dal box con stabilizzazione a una gamba",
+  "instructions": [
+    "Stai in piedi davanti a un box o a una piattaforma con i piedi larghezza spalle",
+    "Piega le ginocchia e salta sul box, atterrando delicatamente con un piede sul box e l'altro piede sospeso oltre il bordo",
+    "Stabilizzati sul box con il piede che vi è sopra, mantenendo l'altro piede sollevato dal pavimento",
+    "Mantieni questa posizione per alcuni secondi, attivando i polpacci per mantenere l'equilibrio",
+    "Scendi lentamente con il piede che è sul box, tornando alla posizione di partenza",
+    "Ripeti l'esercizio con l'altra gamba"
+  ],
+  "aliases": [
+    "box salto giù un gamba stabilizzazione"
+  ],
+  "sourceHash": {
+    "name": "478ff64d455fab2085d0427cbaf7548e88bab27260aef721a15d4986cf07e2ee",
+    "instructions": "e665a7c0f69163c72d2d82247ff1ee84075ba2401caece843e8b26c818d13dcb"
+  }
+}

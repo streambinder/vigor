@@ -1,0 +1,18 @@
+{
+  "name": "Elevación de gemelos a una pierna sentado con mancuerna",
+  "instructions": [
+    "Siéntate en un banco o una silla con los pies planos en el suelo y una mancuerna apoyada sobre el muslo derecho.",
+    "Extiende la pierna izquierda recta al frente, manteniendo el pie flexionado.",
+    "Coloca la parte delantera del pie derecho sobre una superficie elevada, como un step o un disco, dejando que el talón baje para un estiramiento completo en la parte inferior.",
+    "Usando los músculos de los gemelos, eleva el talón derecho lo más alto posible y aprieta en la parte superior.",
+    "Haz una pausa un momento, luego baja lentamente el talón, controlando el descenso hasta la posición inicial.",
+    "Cambia de pierna."
+  ],
+  "aliases": [
+    "mancuerna sentado un pierna pantorrilla elevación"
+  ],
+  "sourceHash": {
+    "name": "54ed729c42942a0f034a1f086b64d5c37faac23b22216878f43886d26fbae6af",
+    "instructions": "1e1c229fae74e98164966cae3dfacf5ea12bac2e91ede61406b7e8b3fef2ead0"
+  }
+}

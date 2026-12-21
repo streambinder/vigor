@@ -1,0 +1,35 @@
+{
+  "id": "cable-face-pull",
+  "name": "Cable Face Pull",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Set a cable pulley to upper chest or face height and attach a rope handle.",
+    "Grasp the rope with both hands, palms facing each other, and step back to create tension.",
+    "Stand with feet shoulder-width apart and knees slightly bent.",
+    "Pull the rope towards your face, not your chest, separating your hands and rotating your hands and shoulders outward as you pull.",
+    "Squeeze your rear delts and upper back at the end of the movement.",
+    "Slowly return to the starting position with control."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "either"
+}

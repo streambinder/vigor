@@ -1,0 +1,16 @@
+{
+  "name": "Tríceps testa com barra no banco declinado com pegada fechada",
+  "instructions": [
+    "Deite-se em um banco declinado, com a cabeça mais baixa que os pés.",
+    "Segure uma barra com pegada fechada.",
+    "Desça a barra em direção à sua testa, flexionando os cotovelos e mantendo a parte superior dos braços imóvel.",
+    "Faça uma pausa por um momento, depois estenda os braços com os tríceps, não com o peitoral, para empurrar a barra de volta à posição inicial."
+  ],
+  "aliases": [
+    "barra declinado fechado pegada skull press"
+  ],
+  "sourceHash": {
+    "name": "78765985f2e839ecb95eb8c6e94f916ae117be80d6d5ef825837da5822150064",
+    "instructions": "c1002066d401c8f60db568703375cf31a8589dfcd87b3e0b806e9bb22d650614"
+  }
+}

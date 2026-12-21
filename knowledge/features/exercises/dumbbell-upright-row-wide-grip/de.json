@@ -1,0 +1,16 @@
+{
+  "name": "Kurzhantel Aufrechtes Rudern weiter Griff",
+  "instructions": [
+    "Halte Kurzhanteln an deinen Oberschenkeln mit einem weiten Griff und halte deine Brust aufrecht.",
+    "Ziehe die Kurzhanteln an deinem Körper entlang nach oben, wobei deine Ellenbogen weit bleiben.",
+    "Bringe die Kurzhanteln auf Schulterhöhe.",
+    "Senke sie kontrolliert."
+  ],
+  "aliases": [
+    "Kurzhantel aufrecht Rudern breit Griff"
+  ],
+  "sourceHash": {
+    "name": "6b94dae0469fd4a7a8f6207a7ccb460213a603d23c2141934228e5459cb4cb97",
+    "instructions": "be05eb52c948205581facf2853d1d6994d1e749f709d32ff500793f236370066"
+  }
+}

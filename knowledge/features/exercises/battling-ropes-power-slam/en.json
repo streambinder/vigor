@@ -1,0 +1,34 @@
+{
+  "id": "battling-ropes-power-slam",
+  "name": "Battling Ropes Power Slam",
+  "equipment": [
+    "rope"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "core"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Cardio"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Stand with feet shoulder-width apart, knees slightly bent, holding one rope end in each hand",
+    "Raise both arms overhead while keeping your core engaged",
+    "Slam both ropes down forcefully toward the ground",
+    "Immediately raise arms back up and repeat rapidly for the set duration"
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "either"
+}

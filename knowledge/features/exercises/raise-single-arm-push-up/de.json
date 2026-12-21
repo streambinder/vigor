@@ -1,0 +1,17 @@
+{
+  "name": "Liegestütz mit seitlich angehobenem Arm",
+  "instructions": [
+    "Beginne in einer Liegestützposition mit den Händen etwas mehr als schulterbreit auseinander, den Füßen zusammen und dem Körper in einer geraden Linie.",
+    "Strecke einen Arm gerade zur Seite aus, parallel zum Boden.",
+    "Senke deinen Körper zum Boden ab, indem du deinen stützenden Ellenbogen bei 45 Grad beugst, dabei deinen Rücken gerade und deinen Core angespannt hältst, bis deine Brust den Boden berührt.",
+    "Drücke dich zurück in die Startposition und nutze dabei deine Brustmuskeln, um deinen Körper anzuheben.",
+    "Wiederhole mit dem anderen Arm ausgestreckt."
+  ],
+  "aliases": [
+    "Heben einseitig Arm Drücken hoch"
+  ],
+  "sourceHash": {
+    "name": "cc712df44832eb4fb86d86f6122940e88665c45546c89fe5b86803a5322b3768",
+    "instructions": "8170dc3e39d73a50c22c6ca4bc582d764b4ae1b6d7d1cfc4826191810af9e49a"
+  }
+}

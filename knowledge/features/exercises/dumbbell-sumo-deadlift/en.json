@@ -1,0 +1,35 @@
+{
+  "id": "dumbbell-sumo-deadlift",
+  "name": "Dumbbell Sumo Deadlift",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes",
+    "back"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "back"
+  ],
+  "instructions": [
+    "Stand wide with toes pointed out and hold the dumbbell between your legs, close to your body.",
+    "Drive through your heels to stand tall.",
+    "Squeeze your glutes at lockout.",
+    "Push your hips back with a flat back to lower the dumbbell with control, keeping it close to your body."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

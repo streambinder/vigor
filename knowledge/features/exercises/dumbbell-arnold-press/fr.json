@@ -1,0 +1,16 @@
+{
+  "name": "Développé Arnold avec haltères",
+  "instructions": [
+    "Asseyez-vous sur un banc avec dossier et tenez un haltère dans chaque main à hauteur des épaules, paumes vers le corps et coudes fléchis. Gainez la sangle abdominale pendant tout l'exercice.",
+    "Poussez les haltères vers le haut en tournant les poignets pendant la montée, de sorte que vos paumes soient vers l'avant en haut et que vos bras soient complètement tendus.",
+    "Faites une pause un instant en haut.",
+    "Redescendez lentement les haltères à la position de départ, en contrôlant la rotation et la descente pour que vos paumes soient de nouveau vers le corps."
+  ],
+  "aliases": [
+    "haltère arnold développé"
+  ],
+  "sourceHash": {
+    "name": "58cc51620df260feb95fa311e7ea2e9d34da811d7d0b2ad8e4573ac46eafbab2",
+    "instructions": "81a1b2a75762bdc3520b38290aea17fb53e036c0dc172ed9e07f3e7115f76b82"
+  }
+}

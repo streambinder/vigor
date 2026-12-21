@@ -1,0 +1,18 @@
+{
+  "name": "Salti a gambe divaricate",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle",
+    "Piega le ginocchia e abbassa il corpo in posizione di squat",
+    "Salta in modo esplosivo verso l'alto, distendendo gambe e braccia",
+    "Mentre sei in aria, divarica le gambe e porta le braccia ai lati",
+    "Atterra delicatamente con i piedi a larghezza spalle, piegando le ginocchia per assorbire l'impatto",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "a cavalcioni salti"
+  ],
+  "sourceHash": {
+    "name": "4f19b938605f05d66ad29ad0e0bcd9513bda1b90880b8f2990e5282487e628f1",
+    "instructions": "4488e251296926b8a279a7b2e03feaf0d74fcc4a5818470d7851900be93779f1"
+  }
+}

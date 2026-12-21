@@ -1,0 +1,19 @@
+{
+  "name": "Kettlebell Double Windmill",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, segurando um kettlebell na mão direita",
+    "Estenda o braço direito acima da cabeça, mantendo os olhos no kettlebell",
+    "Gire o pé esquerdo 45 graus para a esquerda e o pé direito 90 graus para a direita",
+    "Dobre pela cintura para a esquerda, mantendo o braço direito estendido acima da cabeça",
+    "Abaixe o kettlebell em direção ao chão, alcançando em direção ao pé esquerdo",
+    "Faça uma pausa por um momento, depois contraia o core e empurre pelo pé direito para voltar à posição inicial",
+    "Repita pelo número desejado de repetições, depois troque de lado"
+  ],
+  "aliases": [
+    "kettlebell duplo moinho"
+  ],
+  "sourceHash": {
+    "name": "f059b7dac994805dbace601fa37aa5f411e3c538d3df1147cf769d4e0b4a6db9",
+    "instructions": "0c81d2c4c08d50bebfe4f36951efbd48327cf71bd1fa1ec8501c952bd585cb61"
+  }
+}

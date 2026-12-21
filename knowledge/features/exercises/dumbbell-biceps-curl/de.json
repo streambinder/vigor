@@ -1,0 +1,18 @@
+{
+  "name": "Bizepscurl mit Kurzhanteln",
+  "instructions": [
+    "Stelle dich gerade hin mit einer Kurzhantel in jeder Hand, Handflächen nach vorne, Arme vollständig gestreckt und Ellenbogen seitlich am Körper fixiert.",
+    "Halte deine Oberarme unbeweglich, atme aus und curle die Gewichte ohne Schwung und kontrolliere das Gewicht, während du deinen Bizeps kontrahierst.",
+    "Hebe die Gewichte weiter, bis dein Bizeps vollständig kontrahiert ist und die Kurzhanteln auf Schulterhöhe sind.",
+    "Halte die kontrahierte Position für eine kurze Pause, während du deinen Bizeps anspannst.",
+    "Atme ein und senke die Kurzhanteln langsam zurück zur Startposition."
+  ],
+  "aliases": [
+    "Kurzhantel Bizeps Curl",
+    "Bizepscurls"
+  ],
+  "sourceHash": {
+    "name": "bc3c7286c1332935bb13f342370f638f0603fabbe264f9fa177dec9ba603b607",
+    "instructions": "917558697067f8b98918427dedc42f14dd2bdf386f74ec19825924f532d15f8a"
+  }
+}

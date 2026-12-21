@@ -1,0 +1,17 @@
+{
+  "name": "Elevación lateral a un brazo con mancuerna con apoyo",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y sostén una mancuerna en una mano, con la palma hacia el cuerpo.",
+    "Coloca la otra mano en una superficie estable, como un banco o pared, para apoyo. Mantén la espalda recta y activa el core.",
+    "Eleva la mancuerna hacia el lado, guiando con el codo en lugar de la mano, manteniendo el brazo recto y la palma hacia abajo.",
+    "Sigue elevando hasta que el brazo esté paralelo al suelo, luego haz una pausa por un momento en la parte superior.",
+    "Baja lentamente la mancuerna de vuelta a la posición inicial, luego cambia de lado."
+  ],
+  "aliases": [
+    "mancuerna un brazo lateral elevación apoyo"
+  ],
+  "sourceHash": {
+    "name": "0b35c74ef2253ae6303696b72c8f612a213daa7ca8189b0b2d4ccc504c908aa4",
+    "instructions": "15160e044ea3d7e16a2938e5891c223f3f05eadb687d5878131688e3ce389558"
+  }
+}

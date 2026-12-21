@@ -1,0 +1,16 @@
+{
+  "name": "Pompe prise serrée",
+  "instructions": [
+    "Commencer en position de planche haute avec les mains placées près l'une de l'autre, directement sous les épaules.",
+    "Engager la sangle abdominale et garder le corps en ligne droite.",
+    "Abaisser le corps vers le sol, en gardant les coudes près du corps.",
+    "Pousser dans les paumes pour tendre les bras et revenir à la position de départ."
+  ],
+  "aliases": [
+    "serré prise poussée haut"
+  ],
+  "sourceHash": {
+    "name": "6cf02c74d0bf62a961ff2097ed64c90a458983746622efb2a931c9f7242a9232",
+    "instructions": "2073300440b907363f6d195d1c38e56ac11942c0104b86cfc45da6b5ff72ecf9"
+  }
+}

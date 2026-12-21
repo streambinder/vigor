@@ -1,0 +1,18 @@
+{
+  "name": "Leg curl in ginocchio a leva",
+  "instructions": [
+    "Regola la macchina per adattarla al tuo corpo e seleziona il peso desiderato.",
+    "Inginocchiati sulla macchina rivolto verso il basso, con le ginocchia appoggiate sul cuscinetto e i piedi bloccati sotto i cuscinetti per i piedi.",
+    "Afferra le maniglie o i lati della macchina per la stabilità.",
+    "Mantenendo la parte superiore del corpo ferma, espira e fletti le gambe verso i glutei piegando le ginocchia, senza far oscillare il peso.",
+    "Pausa per un momento in alto nel movimento, contraendo i femorali.",
+    "Inspira e abbassa lentamente le gambe per tornare alla posizione di partenza, distendendo completamente le ginocchia."
+  ],
+  "aliases": [
+    "macchina in ginocchio gamba curl"
+  ],
+  "sourceHash": {
+    "name": "7f050de03a60ea6258c0b08ead92661cf19b6fe665c9b05c99fd3953e4ec242f",
+    "instructions": "7f2b4b7636554e5ae8c004a3193aa0792d6e84929c1cc08a4a9f49b8e3e92047"
+  }
+}

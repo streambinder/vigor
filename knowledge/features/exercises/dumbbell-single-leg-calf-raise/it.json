@@ -1,0 +1,17 @@
+{
+  "name": "Calf raise a una gamba con manubrio",
+  "instructions": [
+    "Stai in piedi sul bordo di uno step o di una piattaforma con le punte dei piedi sullo step e i talloni che pendono fuori.",
+    "Tieni un manubrio in una mano e posiziona l'altra mano su un muro o una ringhiera per supporto.",
+    "Solleva il tallone il più in alto possibile, sollevando il corpo sulle punte dei piedi.",
+    "Pausa e contrai in alto, poi controlla la discesa abbassando lentamente il tallone sotto lo step in uno stretching completo.",
+    "Passa all'altra gamba e ripeti."
+  ],
+  "aliases": [
+    "manubrio singolo gamba polpaccio alzata"
+  ],
+  "sourceHash": {
+    "name": "a9f2725dd03bf2c8f1e055d442f531b34296ecbfe1679a9e833366dccceed92d",
+    "instructions": "103b95a043ab29c285603feb767e1c97fa1afd4b89cf982b6123a21126bf875d"
+  }
+}

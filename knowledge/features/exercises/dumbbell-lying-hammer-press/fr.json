@@ -1,0 +1,16 @@
+{
+  "name": "Développé marteau couché avec haltères",
+  "instructions": [
+    "Allongez-vous à plat sur un banc avec un haltère dans chaque main, paumes face à face et bras tendus droits vers le haut",
+    "Abaissez les haltères sur les côtés de vos pectoraux, en gardant les coudes à un angle de 90 degrés",
+    "Poussez les haltères pour revenir à la position de départ, en tendant complètement les bras",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère allongé marteau développé"
+  ],
+  "sourceHash": {
+    "name": "4311d127919aa8b3444a03dddbc713448344f1f7809fed03146f357ac2bef611",
+    "instructions": "16e606b2a7e575ea45c2d07d5eec73774228a45c904c0580112eb0572781134f"
+  }
+}

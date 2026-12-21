@@ -1,0 +1,17 @@
+{
+  "name": "Panca inclinata al multipower",
+  "instructions": [
+    "Regola la panca a un'inclinazione di 30-45 gradi.",
+    "Siediti sulla panca con le scapole retratte, la schiena piatta contro il cuscinetto e i piedi saldamente a terra.",
+    "Afferra il bilanciere con presa prona leggermente più larga della larghezza spalle.",
+    "Sgancia il bilanciere e abbassalo lentamente verso il petto alto, mantenendo i gomiti leggermente stretti al corpo a 45 gradi.",
+    "Fai una pausa per un momento in basso, poi spingi con il petto per riportare il bilanciere alla posizione di partenza, distendendo completamente le braccia."
+  ],
+  "aliases": [
+    "smith inclinato panca spinta"
+  ],
+  "sourceHash": {
+    "name": "c3bc688d202266ef309e571dd123ceb58399e1559ed751230bf60826586b694e",
+    "instructions": "c09287f8fb5b8c1e55d7b690e6ce64c5e24a46f1911df08f17d9413033982f62"
+  }
+}

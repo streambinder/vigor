@@ -1,0 +1,19 @@
+{
+  "name": "Flexão Pike para Cobra",
+  "instructions": [
+    "Comece em posição de flexão de braço com as mãos um pouco mais afastadas que a largura dos ombros, os pés juntos e o corpo em linha reta.",
+    "Contraia o core e levante os quadris em direção ao teto, formando um V invertido com o corpo.",
+    "Abaixe a parte superior do corpo em direção ao chão flexionando os cotovelos, mantendo-os junto ao corpo.",
+    "Ao abaixar, desloque o peso para a frente e faça a transição para a postura da cobra estendendo os braços e levantando o peito.",
+    "Reverta o movimento flexionando os cotovelos e abaixando o peito de volta em direção ao chão.",
+    "Empurre pelas mãos para voltar à posição de V invertido.",
+    "Abaixe os quadris de volta para retornar à posição inicial de flexão de braço."
+  ],
+  "aliases": [
+    "pica cobra empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "72776f35b2d76ea03ff1e4bfa329d7149bc7067369561190a680d3f686c1f108",
+    "instructions": "1188b372d1db13a095230f0389fef1d86cff595d51b66b493125983f25e3dbfa"
+  }
+}

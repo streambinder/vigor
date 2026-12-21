@@ -1,0 +1,18 @@
+{
+  "name": "Panca piana con presa stretta inversa con bilanciere",
+  "instructions": [
+    "Sdraiati su una panca piana con i piedi piatti a terra, retrai le scapole e premi la schiena contro la panca.",
+    "Afferra il bilanciere con presa inversa, mani alla larghezza spalle.",
+    "Solleva il bilanciere dal rack e tienilo direttamente sopra il petto con le braccia completamente distese.",
+    "Abbassa lentamente il bilanciere verso il petto, mantenendo i gomiti vicino al corpo.",
+    "Fai una pausa per un momento quando il bilanciere è appena sopra il petto.",
+    "Spingi il bilanciere di nuovo in alto fino alla posizione di partenza, spingendo dal petto e distendendo completamente le braccia."
+  ],
+  "aliases": [
+    "bilanciere inverso stretto presa panca spinta"
+  ],
+  "sourceHash": {
+    "name": "f11ff8c4d0f5335fa419fb97b435550ef8bbcb44702c56cb59ddc5cd047b71fc",
+    "instructions": "ce03424b882e7d5fd44f3c8051e28e9e103efd9162feaff94b9b80afc196cb7b"
+  }
+}

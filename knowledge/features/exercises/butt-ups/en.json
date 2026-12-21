@@ -1,0 +1,31 @@
+{
+  "id": "butt-ups",
+  "name": "Butt-Ups",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "back"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie flat on your back with your knees bent and feet flat on the ground",
+    "Place your hands by your sides, palms facing down",
+    "Engaging your abs, lift your legs off the ground, bringing your knees towards your chest",
+    "At the top of the movement, squeeze your abs and pause for a moment",
+    "Slowly lower your legs back down to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

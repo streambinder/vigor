@@ -1,0 +1,13 @@
+{
+  "name": "스피드 래더 드릴",
+  "instructions": [
+    "어질리티 래더를 바닥에 놓습니다",
+    "빠른 발 움직임으로 래더를 통과해 달립니다",
+    "다양한 패턴: 각 박스에 양발, 레터럴, 이키 셔플",
+    "발 속도와 협응력에 집중합니다"
+  ],
+  "sourceHash": {
+    "name": "9cc5ee0064bb6bc7e98aeff031f072e39b435e0ce6617bbbcb212549bdcc2a46",
+    "instructions": "cb4dfae0c9f9f15a8dcfce9f04f7a194c50599b9b2bdc826d9ac9176c796fc5a"
+  }
+}

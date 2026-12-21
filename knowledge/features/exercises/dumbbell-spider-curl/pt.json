@@ -1,0 +1,16 @@
+{
+  "name": "Rosca spider com halteres",
+  "instructions": [
+    "Deite-se de bruços em um banco inclinado.",
+    "Deixe os braços pendurados retos para baixo, segurando um haltere em cada mão.",
+    "Faça a rosca com os halteres em direção aos ombros sem balançar o peso.",
+    "Contraia no topo, depois abaixe com controle."
+  ],
+  "aliases": [
+    "halter spider rosca"
+  ],
+  "sourceHash": {
+    "name": "f6a6b2d92d150e316f2df6595cb65ce1bedb374d997cf8848fb7a3b1ab5858ad",
+    "instructions": "e853ab714851ab9c13526dc4d0421d58c25af92d95986b0145b988a48aeccfe7"
+  }
+}

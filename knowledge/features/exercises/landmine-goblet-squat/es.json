@@ -1,0 +1,16 @@
+{
+  "name": "Sentadilla goblet con landmine",
+  "instructions": [
+    "Sujeta el extremo de la barra en el pecho como un goblet, manteniendo los codos cerca del cuerpo.",
+    "Activa el core y mantén el pecho erguido.",
+    "Baja en sentadilla, empujando las rodillas hacia fuera sobre los dedos de los pies.",
+    "Empuja con los talones para ponerte de pie."
+  ],
+  "aliases": [
+    "landmine goblet sentadilla"
+  ],
+  "sourceHash": {
+    "name": "da0efc059c5e95d48f35bd11d4843a67e90309220e0c1bbfc34737e732a6e9f8",
+    "instructions": "88ddfbe429711c765a646fb26dd119553b91c899025d145cf5c36451b5dfcc4c"
+  }
+}

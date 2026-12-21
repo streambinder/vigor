@@ -1,0 +1,16 @@
+{
+  "name": "Rotación de core arrodillado con landmine",
+  "instructions": [
+    "De rodillas sujetando la barra extendida al frente",
+    "Gira la barra a un lado manteniendo los brazos extendidos",
+    "El core se mantiene firme, las caderas se mantienen alineadas",
+    "Gira al otro lado"
+  ],
+  "aliases": [
+    "landmine de rodillas core rotación"
+  ],
+  "sourceHash": {
+    "name": "2e14e7be6d3251738908e85c619afa61d995b64cc10896b23999f0c4ece07824",
+    "instructions": "37f89758f512be447fa4d408e27b1130e353e38e93eba9d49a942f00577ff9b4"
+  }
+}

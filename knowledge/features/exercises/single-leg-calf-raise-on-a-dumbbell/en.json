@@ -1,0 +1,33 @@
+{
+  "id": "single-leg-calf-raise-on-a-dumbbell",
+  "name": "Single Leg Calf Raise (On A Dumbbell)",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet hip-width apart and hold a dumbbell in one hand.",
+    "Lift one foot off the ground and balance on the other foot.",
+    "Slowly raise your heel as high as possible using your calf muscles.",
+    "Pause at the top and squeeze your calf.",
+    "Control the descent as you slowly lower your heel back down to a full stretch at the bottom, then switch to the other leg."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

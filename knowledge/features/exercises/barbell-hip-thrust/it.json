@@ -1,0 +1,16 @@
+{
+  "name": "Hip Thrust con bilanciere",
+  "instructions": [
+    "Seduto con la schiena contro la panca e il bilanciere sopra le anche.",
+    "Spingi dai talloni per sollevare le anche, mantenendo il mento retratto e il collo non iperesteso.",
+    "Pausa in alto e contrai i glutei.",
+    "Abbassa le anche con controllo."
+  ],
+  "aliases": [
+    "bilanciere anca spinta"
+  ],
+  "sourceHash": {
+    "name": "4d35e9f98b989634a2a016aea1a5fd73e0144c3948feea58f5f1b19677827f6e",
+    "instructions": "0954daf60c94c8285b4b60d5967a8cf6b89a11abff6a73801f1f9a60a388f17c"
+  }
+}

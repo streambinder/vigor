@@ -1,0 +1,39 @@
+{
+  "id": "kettlebell-turkish-get-up-squat-style",
+  "name": "Kettlebell Turkish Get Up (Squat Style)",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "core",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "core",
+    "legs",
+    "arms"
+  ],
+  "instructions": [
+    "Lie on your back, legs extended, kettlebell in your right hand with arm fully extended above your shoulder.",
+    "Bend your right knee and place your right foot flat, keeping your left leg extended.",
+    "Drive through your whole right foot to lift your hips into a bridge.",
+    "Slide your left leg under you, bend that knee, place the foot flat, and rotate left to set your left hand down for support.",
+    "Press through your right foot and left hand into kneeling, chest up and core braced.",
+    "Stand up, kettlebell extended overhead, knees pushed out over toes, driving through your whole foot.",
+    "Reverse to the start, then repeat on the other side with the kettlebell in your left hand."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

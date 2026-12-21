@@ -1,0 +1,16 @@
+{
+  "name": "Extension triceps penché en avant assis avec haltères",
+  "instructions": [
+    "Asseyez-vous sur un banc, les pieds à plat au sol, et tenez un haltère dans chaque main.",
+    "Penchez-vous en avant à la taille, en gardant le dos droit et la tête levée.",
+    "Tendez les bras droit vers l'arrière, en gardant les coudes près de la tête, et contractez fort les triceps en extension complète.",
+    "Faites une pause un instant, puis redescendez lentement les haltères à la position de départ, en contrôlant le retour."
+  ],
+  "aliases": [
+    "haltère assis fléchi triceps extension"
+  ],
+  "sourceHash": {
+    "name": "dc0e205b867f3855baefb4cc90b67351b95b3c3c2d8f1feaf489e763daad7b54",
+    "instructions": "b27c27f731bb60773024c782700e0d419d871c48e13deb50ac613e8dac46a24b"
+  }
+}

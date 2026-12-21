@@ -1,0 +1,17 @@
+{
+  "name": "Squat completo con bilanciere (vista laterale)",
+  "instructions": [
+    "Stai in piedi con i piedi alla larghezza spalle, punte dei piedi leggermente rivolte in fuori, e tieni il bilanciere sulla parte alta della schiena sui trapezi o sui deltoidi posteriori.",
+    "Contrai il core e mantieni il petto in fuori mentre inizi ad abbassare il corpo.",
+    "Fletti le ginocchia e le anche, spingendo le anche indietro e in basso come se ti sedessi su una sedia e spingendo le ginocchia in fuori sopra le punte dei piedi.",
+    "Abbassati finché le cosce sono parallele al suolo o leggermente sotto, mantenendo le ginocchia in linea con le punte dei piedi e il peso sui talloni.",
+    "Spingi dai talloni per tornare in piedi, distendendo le anche e le ginocchia."
+  ],
+  "aliases": [
+    "bilanciere completo squat laterale"
+  ],
+  "sourceHash": {
+    "name": "c8458730979b9b4762721322ae6f520152b1ea987fd70daf64d14abb32b7ca36",
+    "instructions": "9dc1800db38ba911d8d0af5e4b6c2c3f67a5230a2aa193c8740bd843c985ca8e"
+  }
+}

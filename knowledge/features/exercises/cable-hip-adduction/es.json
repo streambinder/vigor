@@ -1,0 +1,16 @@
+{
+  "name": "Aducción de cadera en polea",
+  "instructions": [
+    "Fija la tobillera al tobillo y ponte de pie frente a la máquina de polea, lo suficientemente lejos para que haya tensión en la polea.",
+    "Coloca las manos en la máquina para apoyarte.",
+    "Manteniendo la pierna recta, mueve lentamente la pierna cruzando el cuerpo hacia la línea media, apretando la parte interna de los muslos.",
+    "Haz una pausa y mantén el apretón en el punto máximo, luego controla el regreso mientras vuelves lentamente a la posición inicial."
+  ],
+  "aliases": [
+    "polea cadera aducción"
+  ],
+  "sourceHash": {
+    "name": "60d079877ace17de849ee7861d62016ad3fa820d62258fb710f60210809aeba7",
+    "instructions": "dd9b75e43d0e57c68262f1961b49ac5afaa9c1edf354749e4dbed935a0942339"
+  }
+}

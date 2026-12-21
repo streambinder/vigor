@@ -1,0 +1,32 @@
+{
+  "id": "close-grip-push-up",
+  "name": "Close-Grip Push-Up",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "chest",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [
+    "chest",
+    "shoulders"
+  ],
+  "instructions": [
+    "Start in a high plank position with your hands placed close together, directly under your shoulders.",
+    "Engage your core and keep your body in a straight line.",
+    "Lower your body towards the ground, keeping your elbows tight to your body.",
+    "Push through your palms to extend your arms and return to the starting position."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

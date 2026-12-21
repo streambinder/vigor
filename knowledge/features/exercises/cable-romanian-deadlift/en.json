@@ -1,0 +1,35 @@
+{
+  "id": "cable-romanian-deadlift",
+  "name": "Cable Romanian Deadlift",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "back",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "back",
+    "legs"
+  ],
+  "instructions": [
+    "Set the cable low and hold the handle at your hips, keeping it close to your body.",
+    "Hinge forward by pushing your hips back with a flat back.",
+    "Lower until you feel a stretch in your hamstrings.",
+    "Drive your hips forward to stand and squeeze your glutes at lockout."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

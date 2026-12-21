@@ -1,0 +1,16 @@
+{
+  "name": "TRX 保加利亚分腿蹲",
+  "instructions": [
+    "将后脚放入身后的TRX绑带中。",
+    "将前脚向前跳入分腿站姿，保持挺胸，核心收紧。",
+    "下降直到前大腿与地面平行，将膝盖向外推过脚趾。",
+    "前脚跟发力回到上方。"
+  ],
+  "aliases": [
+    "trx bulgarian 分腿 深蹲"
+  ],
+  "sourceHash": {
+    "name": "1d590faaa10962d74ba3517151e8e51d35b65d5be3bcc3740376d39afa56d846",
+    "instructions": "da24af4613a705f0ba89c689a7d493c8d50113944e9dac17bdf82fb4dc9a1ab5"
+  }
+}

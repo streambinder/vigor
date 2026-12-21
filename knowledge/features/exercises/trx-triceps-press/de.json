@@ -1,0 +1,16 @@
+{
+  "name": "TRX Trizeps Press",
+  "instructions": [
+    "Wende dich dem Ankerpunkt zu, mit deinen Händen auf Stirnhöhe.",
+    "Lehne dich nach vorne, mit gebeugten Ellenbogen.",
+    "Presse deinen Körper weg, indem du deine Ellenbogen streckst, und spanne deinen Trizeps bei vollständiger Streckung an.",
+    "Kontrolliere das Absenken zurück zum Start."
+  ],
+  "aliases": [
+    "trx Trizeps Drücken"
+  ],
+  "sourceHash": {
+    "name": "1a5d453212aa8e4f4cf6d32bfb6b14cf397f4acf6ea865df69c48c150ae447b8",
+    "instructions": "cdd073d9c1b10adc10e9dd10ca7c73d18f38252453794e6777b340ca9a8a4024"
+  }
+}

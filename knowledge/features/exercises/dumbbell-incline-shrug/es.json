@@ -1,0 +1,16 @@
+{
+  "name": "Encogimiento de hombros inclinado con mancuernas",
+  "instructions": [
+    "Coloca un banco inclinado en un ángulo de 45 grados y siéntate en él con una mancuerna en cada mano.",
+    "Coloca los pies planos en el suelo y deja que los brazos cuelguen rectos hacia abajo con las palmas hacia el cuerpo.",
+    "Manteniendo los brazos rectos, encoge los hombros rectos hacia arriba hacia las orejas lo más alto posible, sin rotarlos.",
+    "Mantén la contracción un momento, luego baja lentamente los hombros de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna inclinado encogimiento"
+  ],
+  "sourceHash": {
+    "name": "b7a3f50d7809b423239712e572c7462808d04a0b46ec8a083b836c2190014ee5",
+    "instructions": "8358cdeb3c4a0ea9894af15e275d6dab3f9d9135314b02500324060d3ea63bc2"
+  }
+}

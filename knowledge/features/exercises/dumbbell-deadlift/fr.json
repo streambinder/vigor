@@ -1,0 +1,16 @@
+{
+  "name": "Soulevé de terre avec haltères",
+  "instructions": [
+    "Tiens-toi debout, pieds écartés à largeur d'épaules, orteils pointant vers l'avant.",
+    "Tiens un haltère dans chaque main, paumes face à ton corps, bras tendus vers le bas.",
+    "Pousse les hanches vers l'arrière et fléchis les hanches et les genoux, en abaissant les haltères près des jambes vers le sol tout en gardant le dos à plat et droit.",
+    "Pousse dans les talons et tends les hanches et les genoux, en remontant les haltères jusqu'à la position de départ et en contractant fort les fessiers en haut."
+  ],
+  "aliases": [
+    "haltère soulevé de terre"
+  ],
+  "sourceHash": {
+    "name": "408433275e8d452c0d6ba6a81fad08bfa302975a956b8b859a95cd2e51fa5aa0",
+    "instructions": "319f35c40435c38b67f4640dbd35ccd004ce8088936075aff90c6971a727629d"
+  }
+}

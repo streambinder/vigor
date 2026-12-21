@@ -1,0 +1,16 @@
+{
+  "name": "Supino reto com halteres e pegada neutra",
+  "instructions": [
+    "Deite-se reto em um banco com os pés retos no chão, as costas pressionadas contra o banco e as escápulas retraídas.",
+    "Segure um haltere em cada mão com pegada neutra, palmas viradas uma para a outra, e os braços estendidos retos para cima sobre o peitoral.",
+    "Lentamente abaixe os halteres em direção ao peitoral, mantendo os cotovelos junto ao corpo a cerca de 45 graus.",
+    "Faça uma pausa por um momento na parte inferior, depois empurre pelo peitoral para empurrar os halteres de volta para cima até a posição inicial, estendendo totalmente os braços."
+  ],
+  "aliases": [
+    "halter neutra pegada banco press"
+  ],
+  "sourceHash": {
+    "name": "1b01463a4081d73eaad4d89f98ebf92c1701f7a3b210a3ef3d3f1e7bd7dd097a",
+    "instructions": "191c8987acbcb2c701049ca40e4e77f0ddc5e2c9fca1e5db66a192478cef5409"
+  }
+}

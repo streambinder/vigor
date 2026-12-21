@@ -1,0 +1,16 @@
+{
+  "name": "스케이터 점프",
+  "instructions": [
+    "한 다리로 서세요",
+    "옆으로 뛰어 반대쪽 발로 착지하세요",
+    "뒤따르는 다리를 착지 다리 뒤로 휘두르세요",
+    "즉시 반대쪽으로 뛰세요"
+  ],
+  "aliases": [
+    "skater 점프"
+  ],
+  "sourceHash": {
+    "name": "0cfc52d60781393fe534bd44ad152845c83076153e05613141805e8780689e5a",
+    "instructions": "0cae08a2f64eb90dae276a50c7e50b60f98bb3946c5090fd822c2c2bcb3b0caf"
+  }
+}

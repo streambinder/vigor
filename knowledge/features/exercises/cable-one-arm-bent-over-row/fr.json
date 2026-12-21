@@ -1,0 +1,18 @@
+{
+  "name": "Rowing penché à un bras à la poulie",
+  "instructions": [
+    "Debout face à une poulie, pieds écartés à largeur d'épaules.",
+    "Fléchir légèrement les genoux et faire une charnière aux hanches vers l'avant avec le dos à plat.",
+    "Saisir la poignée du câble d'une main, paume vers l'intérieur, et tendre complètement le bras.",
+    "Tirer la poignée vers le corps, en gardant le coude près du corps, jusqu'à ce que la main atteigne le bas des pectoraux, et contracter fort les omoplates l'une contre l'autre.",
+    "Faire une pause un instant, puis lentement tendre le bras pour revenir à la position de départ.",
+    "Changer de côté et répéter."
+  ],
+  "aliases": [
+    "poulie un bras fléchi tirage"
+  ],
+  "sourceHash": {
+    "name": "763ca5213fe5a24b7a3a32fafc579d893f97c7912a4cdf4f04cab79873684f1f",
+    "instructions": "c038fc1c496fe2999da39f0a9f4a1d6ffe5cf850840a51f79e5afeefb144f1cd"
+  }
+}

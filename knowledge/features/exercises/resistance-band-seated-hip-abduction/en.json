@@ -1,0 +1,34 @@
+{
+  "id": "resistance-band-seated-hip-abduction",
+  "name": "Resistance Band Seated Hip Abduction",
+  "equipment": [
+    "resistance band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hip Abduction"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Sit on a chair or bench with your back straight and feet flat on the ground.",
+    "Wrap the resistance band around your thighs, just above your knees.",
+    "Place your hands on the sides of the chair or bench for support.",
+    "Engage your abductors and slowly push your knees apart against the resistance of the band.",
+    "Pause and squeeze at the widest point, then slowly bring your knees back together."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "either"
+}

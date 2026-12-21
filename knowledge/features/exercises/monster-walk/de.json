@@ -1,0 +1,17 @@
+{
+  "name": "Monster Walk",
+  "instructions": [
+    "Lege ein Widerstandsband um deine Sprunggelenke",
+    "Stehe mit deinen Füßen schulterbreit auseinander und beuge deine Knie leicht",
+    "Mache mit deinem rechten Fuß einen Schritt zur Seite und halte die Spannung auf dem Widerstandsband",
+    "Folge mit deinem linken Fuß und mache einen Schritt zur Seite, um zur Startposition zurückzukehren",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen, dann die Seiten wechseln"
+  ],
+  "aliases": [
+    "Monster Gehen"
+  ],
+  "sourceHash": {
+    "name": "885ade94b49f70ea213db71ff7183bbd4c2f1aa98fd2528fc329636ae294b1e0",
+    "instructions": "6ba416a6d41fb980a388027e877aa11b0b3c379b16208e5402ca66416e779903"
+  }
+}

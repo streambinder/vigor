@@ -1,0 +1,16 @@
+{
+  "name": "Curl im Obergriff stehend mit Kurzhanteln",
+  "instructions": [
+    "Stehe aufrecht mit schulterbreit auseinander stehenden Füßen und halte eine Kurzhantel in jeder Hand, Handflächen zum Körper.",
+    "Halte deine Oberarme still und deine Ellenbogen eng am Körper, atme aus und curl die Gewichte, ohne sie zu schwingen, während du deinen Bizeps kontrahierst, bis dein Bizeps vollständig kontrahiert ist und die Kurzhanteln auf Schulterhöhe sind.",
+    "Halte die kontrahierte Position für eine kurze Pause, während du deinen Bizeps anspannst.",
+    "Atme ein und senke die Kurzhanteln langsam zurück zur Startposition ab."
+  ],
+  "aliases": [
+    "Kurzhantel stehend umgekehrt Curl"
+  ],
+  "sourceHash": {
+    "name": "056d59dff47f5a04d695e0ebc7dd9ad839a1f4100471f4f4d389ddbfce87a99d",
+    "instructions": "06e9e0d5bb374cd72a6cd6d68ccd78fd1df6d25806d3c4d2584cde4b67fa193e"
+  }
+}

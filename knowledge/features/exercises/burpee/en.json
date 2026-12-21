@@ -1,0 +1,35 @@
+{
+  "id": "burpee",
+  "name": "Burpee",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "chest"
+  ],
+  "movementPattern": [
+    "Cardio"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "core",
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Start standing with your feet shoulder-width apart.",
+    "Lower into a squat by bending your knees and placing your hands on the floor in front of you.",
+    "Kick your feet back into a push-up position.",
+    "Perform a push-up with your core tight and your body in a straight line.",
+    "Jump your feet back into the squat position.",
+    "Jump up explosively, reaching your arms overhead.",
+    "Land softly and immediately lower back into a squat to begin the next repetition."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

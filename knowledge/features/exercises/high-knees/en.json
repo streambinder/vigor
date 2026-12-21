@@ -1,0 +1,31 @@
+{
+  "id": "high-knees",
+  "name": "High Knees",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "core"
+  ],
+  "movementPattern": [
+    "Cardio"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Run in place driving knees high",
+    "Bring knees to hip height each step",
+    "Pump arms in running motion",
+    "Maintain quick tempo"
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "either"
+}

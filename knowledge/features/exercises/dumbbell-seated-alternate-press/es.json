@@ -1,0 +1,18 @@
+{
+  "name": "Press alterno sentado con mancuernas",
+  "instructions": [
+    "Siéntate en un banco con una mancuerna en cada mano, palmas hacia adelante",
+    "Eleva las mancuernas a la altura de los hombros, con los codos flexionados y las palmas hacia adelante",
+    "Empuja una mancuerna hacia arriba por encima de la cabeza, extendiendo totalmente el brazo",
+    "Baja la mancuerna de vuelta a la altura de los hombros",
+    "Repite con el otro brazo",
+    "Continúa alternando brazos durante el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna sentado alternado press"
+  ],
+  "sourceHash": {
+    "name": "6d86cb5f7afd710856282f21b01af8fa87589e1c3dfb070c8230d56e483e3348",
+    "instructions": "4721e40cf362a9478dc2e21a688797e972febc0f7deb84f04bf83a8c51ed22bf"
+  }
+}

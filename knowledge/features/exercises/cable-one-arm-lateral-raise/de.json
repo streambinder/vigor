@@ -1,0 +1,16 @@
+{
+  "name": "Kabelzug Einarmiges Seitheben",
+  "instructions": [
+    "Stelle dich mit den Füßen schulterbreit auseinander vor den Kabelzug.",
+    "Halte den Kabelgriff mit einer Hand, Handflächen nach unten, und stelle dich weit genug von der Maschine weg, sodass Spannung auf dem Kabel ist.",
+    "Halte deinen Arm gerade und hebe ihn langsam seitlich an, führe mit deinem Ellenbogen statt mit deiner Hand, bis er parallel zum Boden ist.",
+    "Pause für einen Moment an der oberen Position, dann senke deinen Arm langsam zurück zur Startposition."
+  ],
+  "aliases": [
+    "Kabelzug ein Arm seitlich Heben"
+  ],
+  "sourceHash": {
+    "name": "80675755ad14ab3a0386a4e07e479773ccdad520921814992a843ac1352d0926",
+    "instructions": "00db82ebc0fa05ad6c8e0dee1f09ab6bbfdccbaf8ab9639e454074cfd5fee089"
+  }
+}

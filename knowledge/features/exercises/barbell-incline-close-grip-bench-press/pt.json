@@ -1,0 +1,18 @@
+{
+  "name": "Supino Inclinado com Pegada Fechada com Barra",
+  "instructions": [
+    "Monte um banco inclinado em um ângulo de 45 graus.",
+    "Deite-se no banco com os pés retos no chão e retraia as escápulas no banco.",
+    "Segure a barra com uma pegada fechada, um pouco mais fechada do que a largura dos ombros.",
+    "Retire a barra do suporte e abaixe-a lentamente em direção ao peitoral, mantendo os cotovelos perto do corpo a cerca de 45 graus.",
+    "Faça uma pausa por um momento quando a barra tocar o peitoral.",
+    "Empurre pelo peitoral para empurrar a barra de volta até a posição inicial, estendendo totalmente os braços."
+  ],
+  "aliases": [
+    "barra inclinado fechado pegada banco press"
+  ],
+  "sourceHash": {
+    "name": "f45471404515b8c4acd4ce553c03d4531f98babaa1a3a052ab3e8783b9d80a92",
+    "instructions": "127564f60fa24642b0ddcd1c303d9d8511b9085b034b0e367daac2bea0e7a731"
+  }
+}

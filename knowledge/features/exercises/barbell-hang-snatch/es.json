@@ -1,0 +1,16 @@
+{
+  "name": "Arrancada colgante con barra",
+  "instructions": [
+    "Mantén la barra colgando con agarre de arrancada, manteniendo la barra cerca.",
+    "Explota con las caderas, métete debajo y recibe la barra por encima de la cabeza con los brazos bloqueados.",
+    "Ponte de pie para completar el levantamiento.",
+    "Vuelve a la posición colgante y repite."
+  ],
+  "aliases": [
+    "barra colgado arrancada"
+  ],
+  "sourceHash": {
+    "name": "03a193f165751f8b7aeea0590c8d656059291c8277f7bdb484ae106a6b84cdcb",
+    "instructions": "53e63038944f75ccecfc6e814f74f19a8d4724dd560e3d5a88f4b29723df8372"
+  }
+}

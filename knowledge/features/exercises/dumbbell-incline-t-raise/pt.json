@@ -1,0 +1,17 @@
+{
+  "name": "Elevação em T inclinada com halteres",
+  "instructions": [
+    "Ajuste um banco inclinado em um ângulo de 45 graus e sente-se nele com um haltere em cada mão, palmas viradas para dentro",
+    "Incline-se para a frente e deixe os braços pendurados retos para baixo, perpendiculares ao chão",
+    "Mantendo os braços retos, eleve-os para os lados até ficarem paralelos ao chão, formando um formato de 'T' com o corpo",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente os braços de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter inclinado t elevação"
+  ],
+  "sourceHash": {
+    "name": "8dd1ca34c91a3ca64994e006f65bd5cfb31aaa7cfe8ccb6e7e8e390009829876",
+    "instructions": "a1a55c32bc7fffef4c4a0cdac8326c5e692c1b67978c8688a73b2a0c235e28c2"
+  }
+}

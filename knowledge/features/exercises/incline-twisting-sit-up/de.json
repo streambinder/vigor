@@ -1,0 +1,20 @@
+{
+  "name": "Positiv geneigter Sit-up mit Drehung",
+  "instructions": [
+    "Stelle eine Schrägbank im 45-Grad-Winkel ein",
+    "Lege dich auf die Bank mit deinen Füßen unter den Fußpolstern gesichert",
+    "Platziere deine Hände hinter deinem Kopf oder über deiner Brust",
+    "Spanne deine Abs an und hebe deinen Oberkörper von der Bank, indem du dich nach vorne einrollst",
+    "Während du dich aufrollst, drehe deinen Oberkörper zu einer Seite und bringe deinen Ellenbogen zum gegenüberliegenden Knie",
+    "Mache oben kurz eine Pause, dann senke deinen Oberkörper langsam zurück in die Startposition ab",
+    "Wiederhole die Bewegung, diesmal indem du deinen Oberkörper zur anderen Seite drehst",
+    "Fahre abwechselnd auf den Seiten für die gewünschte Anzahl an Wiederholungen fort"
+  ],
+  "aliases": [
+    "schräg mit Drehung Sitzen hoch"
+  ],
+  "sourceHash": {
+    "name": "dddb88a0d93bda7782892dd12fc67b8abcac22b6864fa8cec673cf623f3850b4",
+    "instructions": "a31eca9686c0d199761d07b668367bcef3fb19b2cbcddd42fb4e88cd339cdc8f"
+  }
+}

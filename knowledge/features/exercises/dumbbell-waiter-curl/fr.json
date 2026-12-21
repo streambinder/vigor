@@ -1,0 +1,17 @@
+{
+  "name": "Curl waiter avec haltère",
+  "instructions": [
+    "Tenir le haut d'un haltère avec les deux paumes sous le disque.",
+    "Garder les coudes près du corps le long du corps.",
+    "Faire un curl de l'haltère vers le menton sans balancer le poids.",
+    "Contracter fort en haut.",
+    "Descendre l'haltère de façon contrôlée."
+  ],
+  "aliases": [
+    "haltère waiter curl"
+  ],
+  "sourceHash": {
+    "name": "a6c55666d13a8810f86e78369ad839d54838993330a8491d8399356c1c243afe",
+    "instructions": "b695f23665a4933c69db51b80d55eaa5d6ac266a0f8bb4b9ce1c460f1159328f"
+  }
+}

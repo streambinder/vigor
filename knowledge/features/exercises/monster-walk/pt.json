@@ -1,0 +1,17 @@
+{
+  "name": "Caminhada monstro",
+  "instructions": [
+    "Coloque uma faixa elástica ao redor dos tornozelos",
+    "Fique em pé com os pés afastados na largura dos ombros e dobre levemente os joelhos",
+    "Dê um passo para o lado com o pé direito, mantendo a tensão na faixa elástica",
+    "Siga com o pé esquerdo, dando um passo para o lado para voltar à posição inicial",
+    "Repita pelo número desejado de repetições, depois troque de lado"
+  ],
+  "aliases": [
+    "monster caminhada"
+  ],
+  "sourceHash": {
+    "name": "885ade94b49f70ea213db71ff7183bbd4c2f1aa98fd2528fc329636ae294b1e0",
+    "instructions": "6ba416a6d41fb980a388027e877aa11b0b3c379b16208e5402ca66416e779903"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Élévation frontale debout avec haltères au-dessus de la tête",
+  "instructions": [
+    "Se tenir debout, pieds écartés à largeur d'épaules, en tenant un haltère dans chaque main en prise en pronation.",
+    "Garder les bras tendus et lever les haltères devant soi sans balancer le poids, en les levant au-dessus de la tête.",
+    "Faire une pause un instant en haut.",
+    "Descendre lentement les haltères jusqu'à la position de départ."
+  ],
+  "sourceHash": {
+    "name": "94f508f1dde06e3cb026d09651d869127ff4abef80d7aa186e492ca1702a686a",
+    "instructions": "2a5a702edb905b56d141498aaaa3ac1c9677d3bec76c549d66c9a312586c3797"
+  }
+}

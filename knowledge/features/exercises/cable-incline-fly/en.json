@@ -1,0 +1,34 @@
+{
+  "id": "cable-incline-fly",
+  "name": "Cable Incline Fly",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Adjust the cable machine to a low position and attach the handles.",
+    "Sit on an incline bench with your back against the pad and feet flat on the floor.",
+    "Grasp the handles with an overhand grip and extend your arms straight out in front of you.",
+    "Keeping a slight bend in your elbows, open your arms out to the sides and control the stretch on the way down.",
+    "Pause for a moment at the fully extended position, then slowly return to the starting position and squeeze your chest at the top."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

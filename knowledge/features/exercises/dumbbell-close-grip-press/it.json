@@ -1,0 +1,18 @@
+{
+  "name": "Press a presa stretta con manubri",
+  "instructions": [
+    "Siediti su una panca piana con un manubrio in ciascuna mano, appoggiati sulle cosce",
+    "Usando le cosce per aiutare a sollevare i manubri, solleva i manubri uno alla volta in modo da poterli tenere davanti a te a larghezza spalle",
+    "Una volta a larghezza spalle, ruota i polsi in avanti in modo che i palmi delle mani siano rivolti lontano da te. Questa sarà la tua posizione di partenza",
+    "Mentre inspiri, abbassa lentamente i manubri lungo i fianchi finché sono circa all'altezza del petto",
+    "Mentre espiri, usa i tricipiti per sollevare i manubri alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "manubrio stretto presa spinta"
+  ],
+  "sourceHash": {
+    "name": "f287e7891fa7700be9aa7e2c3ee9ebec6cf138213242b3a099b42be1ab6c3455",
+    "instructions": "cd5c545caea4e638cf641c2a25a75c9076f91706eebb2ce86b782680490cb63f"
+  }
+}

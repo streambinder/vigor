@@ -1,0 +1,17 @@
+{
+  "name": "Extension alternée allongé avec haltères",
+  "instructions": [
+    "Allonge-toi à plat sur un banc avec un haltère dans chaque main, paumes face à face",
+    "Tends les bras droit au-dessus des pectoraux, en gardant les coudes légèrement fléchis",
+    "Abaisse un haltère vers la tête, en fléchissant au coude, tout en gardant l'autre bras tendu",
+    "Fais une pause un instant en bas, puis relève l'haltère à la position de départ",
+    "Répète avec l'autre bras, en alternant les côtés pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère allongé alterné extension"
+  ],
+  "sourceHash": {
+    "name": "6b95c77a3dcf23fe6508ec502e9e12a809286d2a9a086ef57497c19970824a94",
+    "instructions": "6beb5752209d0ca794df6333a7f98965fdd42d1484cba9ec47c09e5fdca520f8"
+  }
+}

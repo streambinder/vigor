@@ -1,0 +1,33 @@
+{
+  "id": "curtsey-squat",
+  "name": "Curtsey Squat",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart.",
+    "Take a step diagonally behind and across your body with your right foot, crossing it behind your left leg.",
+    "Bend both knees as if you were curtsying, lowering your body towards the ground and pushing your knees out over your toes.",
+    "Keep your torso upright, chest up and core braced, with your weight on your front foot.",
+    "Push through your whole front foot to return to the starting position.",
+    "Repeat on the other side, stepping diagonally behind and across your body with your left foot."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

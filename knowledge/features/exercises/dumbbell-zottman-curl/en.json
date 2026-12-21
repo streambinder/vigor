@@ -1,0 +1,31 @@
+{
+  "id": "dumbbell-zottman-curl",
+  "name": "Dumbbell Zottman Curl",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand up straight with a dumbbell in each hand, palms facing your body.",
+    "Keep your elbows pinned close to your torso and rotate your palms to face forward.",
+    "Curl the dumbbells up to your shoulders without swinging the weight, keeping your upper arms stationary.",
+    "At the top, squeeze, then rotate your wrists so your palms face away from your body.",
+    "Slowly lower the dumbbells back to the starting position, rotating your palms back to facing your body."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

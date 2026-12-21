@@ -1,0 +1,17 @@
+{
+  "name": "Curl supino con manubri da sdraiato",
+  "instructions": [
+    "Sdraiati in posizione piana su una panca con un manubrio in ciascuna mano, palmi rivolti in alto e braccia completamente distese.",
+    "Mantenendo le braccia superiori ferme e i gomiti fissi lungo i fianchi, espira e fai un curl con i pesi senza oscillare, contraendo i bicipiti.",
+    "Continua a sollevare i manubri finché i bicipiti sono completamente contratti e i manubri sono all'altezza delle spalle.",
+    "Mantieni la posizione contratta per una breve pausa mentre contrai i bicipiti.",
+    "Inspira e abbassa lentamente i manubri fino alla posizione di partenza."
+  ],
+  "aliases": [
+    "manubrio sdraiato supino curl"
+  ],
+  "sourceHash": {
+    "name": "092096c3eb63c4a49268b276ff23fb8cef8ec276cc8588f7f40846eafdc840bc",
+    "instructions": "899dc1b017f2ef0743a71cf86db18ab39a4f7bb125d4d5ad631961fc5621f39a"
+  }
+}

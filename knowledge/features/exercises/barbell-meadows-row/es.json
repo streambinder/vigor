@@ -1,0 +1,17 @@
+{
+  "name": "Remo Meadows con barra",
+  "instructions": [
+    "Coloca la barra en un landmine o en una esquina.",
+    "Colócate perpendicular a ella e inclínate hacia adelante, manteniendo el pecho erguido.",
+    "Rema el extremo de la barra hacia la cadera con el brazo exterior, apretando los omóplatos juntos.",
+    "Controla el retorno a la posición inicial.",
+    "Cambia de lado después de tus repeticiones."
+  ],
+  "aliases": [
+    "barra meadows remo"
+  ],
+  "sourceHash": {
+    "name": "d96ac682233219c2c53903c7719850fba2398173cb8cbced394817503d952475",
+    "instructions": "c4f121f13460300e0a4b295c5346446b6795da21f4428f02fcc232ae6b85feba"
+  }
+}

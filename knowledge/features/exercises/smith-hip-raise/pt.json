@@ -1,0 +1,18 @@
+{
+  "name": "Elevação de Quadril na máquina Smith",
+  "instructions": [
+    "Posicione-se na máquina Smith com as costas contra a almofada e os pés afastados na largura dos ombros",
+    "Coloque as mãos na barra, um pouco mais afastadas que a largura dos ombros",
+    "Contraia o core e os glúteos, depois empurre pelos calcanhares para levantar os quadris do chão",
+    "Continue levantando até que seu corpo forme uma linha reta dos joelhos aos ombros",
+    "Segure por um momento na posição superior, depois abaixe lentamente os quadris de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "smith quadril elevação"
+  ],
+  "sourceHash": {
+    "name": "df49ef6a1190a8f52445ce5878468158921e9eddd3b0637a6adb6c95b6ab027f",
+    "instructions": "62ba637c0974a26ad419a0fe1825ba13a31377027fca4b78021dca9cf5fb0915"
+  }
+}

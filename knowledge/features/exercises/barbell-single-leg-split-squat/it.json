@@ -1,0 +1,17 @@
+{
+  "name": "Split squat a una gamba con bilanciere",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle, tenendo un bilanciere sulla parte alta della schiena, petto in fuori e core contratto.",
+    "Fai un ampio passo in avanti con una gamba, mantenendo il busto eretto.",
+    "Abbassa il corpo flettendo il ginocchio e l'anca anteriori, spingendo il ginocchio in fuori sopra le punte dei piedi e mantenendo la gamba posteriore dritta.",
+    "Continua ad abbassarti finché la coscia anteriore è parallela al pavimento.",
+    "Fai una pausa per un momento, poi spingi dal tallone anteriore per tornare alla posizione di partenza. Cambia gamba dopo le ripetizioni."
+  ],
+  "aliases": [
+    "bilanciere singolo gamba divaricato squat"
+  ],
+  "sourceHash": {
+    "name": "c9cf3637dfaf1ca06c657ade89c103e5a0943455df5586bb9473b4f2e26bbd42",
+    "instructions": "e20234f83a2cdd70b84eb9ec4f9b1275cd559d47d273bc51b1aeaa33387ca617"
+  }
+}

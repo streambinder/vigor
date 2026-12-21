@@ -1,0 +1,17 @@
+{
+  "name": "Hack Squat com Barra",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros e os dedos dos pés levemente virados para fora.",
+    "Segure a barra atrás das pernas, apoiando-a na parte superior das coxas.",
+    "Abaixe o corpo dobrando os joelhos e os quadris, mantendo as costas retas e o peito alto e empurrando os joelhos para fora sobre os dedos dos pés.",
+    "Continue abaixando até que as coxas fiquem paralelas ao chão, ou o mais baixo que conseguir confortavelmente.",
+    "Faça uma pausa por um momento, depois empurre pelos calcanhares para voltar à posição inicial."
+  ],
+  "aliases": [
+    "barra hack agachamento"
+  ],
+  "sourceHash": {
+    "name": "4e3f373710cdc5aec998c9826422fe3973ca6343ceb114c02816637d01041294",
+    "instructions": "11825c23353cf07222f334e8aff7e1a9db638b6cd77caad77367738d9e40dacf"
+  }
+}

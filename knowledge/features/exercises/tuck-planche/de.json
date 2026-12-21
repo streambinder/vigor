@@ -1,0 +1,16 @@
+{
+  "name": "Tuck Planche",
+  "instructions": [
+    "Lege die Hände auf den Boden und lehne dich nach vorne",
+    "Hebe die Füße vom Boden, mit den Knien zur Brust angezogen",
+    "Balanciere nur auf den Händen",
+    "Halte für die Dauer"
+  ],
+  "aliases": [
+    "angehockt Planche"
+  ],
+  "sourceHash": {
+    "name": "31ca9bf52ead0332944346bfc5c27e4a8c87379d95406b2ef053492589c44735",
+    "instructions": "e431f244370881c8f6eec45a0c46d78a2d3b5666ab637b58ed811afd0535b2c0"
+  }
+}

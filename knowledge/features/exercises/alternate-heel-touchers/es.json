@@ -1,0 +1,17 @@
+{
+  "name": "Toques alternos de talones",
+  "instructions": [
+    "Túmbate boca arriba con las rodillas flexionadas y los pies planos en el suelo",
+    "Extiende los brazos rectos hacia los lados, paralelos al suelo",
+    "Activando los abdominales, levanta los hombros del suelo y lleva la mano derecha hacia el talón derecho",
+    "Vuelve a la posición inicial y repite en el lado izquierdo, llevando la mano izquierda hacia el talón izquierdo",
+    "Continúa alternando lados durante el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "alternado talón"
+  ],
+  "sourceHash": {
+    "name": "48edc4c4b9f78c16129dc4ceb0b5aa234e3410a3fada15152d93e867f00bdc4c",
+    "instructions": "0d155c41cf50c872eb1ce64777a0a73509dea6177b460d733309ef5cba20fbc2"
+  }
+}

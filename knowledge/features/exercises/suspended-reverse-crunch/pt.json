@@ -1,0 +1,16 @@
+{
+  "name": "Abdominal curto reverso suspenso",
+  "instructions": [
+    "Pendure-se em uma barra fixa com os braços totalmente estendidos e as palmas das mãos viradas para longe de você.",
+    "Contraia o core e expire ao levantar os joelhos em direção ao peitoral.",
+    "Enrole a pelve em direção às costelas ao fazer o abdominal curto para cima.",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente os joelhos de volta à posição inicial."
+  ],
+  "aliases": [
+    "suspenso inverso crunch"
+  ],
+  "sourceHash": {
+    "name": "e115b5f4f9956b755aa1db864d47b878a6f609b6a7dccdc55b1f81ee6e8a2cb0",
+    "instructions": "ff91cf21a4ce987f23f30365907d3e591ef95d48a30d7749ff0861de0be1831c"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "dumbbell-one-arm-upright-row",
+  "name": "Dumbbell One Arm Upright Row",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms",
+    "back"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and chest tall, holding a dumbbell in one hand with an overhand grip.",
+    "Let the dumbbell hang at arm's length in front of your thighs, with your palm facing your body.",
+    "Keeping your back straight and your core engaged, exhale and lift the dumbbell straight up towards your chin, leading with your elbow.",
+    "Pause for a moment at the top, then inhale and slowly lower the dumbbell back down, controlling the return to the starting position.",
+    "Repeat, then switch to the other arm."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

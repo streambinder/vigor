@@ -1,0 +1,16 @@
+{
+  "name": "壶铃侍者行走",
+  "instructions": [
+    "单臂将壶铃保持过头",
+    "向前步行，保持过头锁定",
+    "保持肩部向下收紧",
+    "走完距离后换侧"
+  ],
+  "aliases": [
+    "壶铃 waiters 走"
+  ],
+  "sourceHash": {
+    "name": "07749837999515cb9ae391aef8cb81760e80067b0e024df568b522d5097cca07",
+    "instructions": "324f208c671ed18fb3becc6ae72a0376d70ecea9050c78cdb2d0033a2558ea67"
+  }
+}

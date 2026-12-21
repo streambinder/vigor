@@ -1,0 +1,17 @@
+{
+  "name": "Apertura inversa con banda elástica",
+  "instructions": [
+    "Fija la banda elástica a un objeto fijo a la altura del pecho.",
+    "Ponte de pie con los pies a la anchura de los hombros y sujeta la banda elástica con ambas manos al frente.",
+    "Mantén los brazos rectos y elévalos hacia los lados hasta que estén paralelos al suelo.",
+    "Aprieta los omóplatos entre sí en la parte superior del movimiento.",
+    "Baja lentamente los brazos hasta la posición inicial, controlando el estiramiento durante el descenso."
+  ],
+  "aliases": [
+    "banda inverso aperturas"
+  ],
+  "sourceHash": {
+    "name": "429f55d945e666b07cf19442fbc5ab4739e10717e36abee6b732ff14b215ad8d",
+    "instructions": "6c0bcf75f75ee967f80d8393dab95bcbe80576b073522afd50cefef43bb7f967"
+  }
+}

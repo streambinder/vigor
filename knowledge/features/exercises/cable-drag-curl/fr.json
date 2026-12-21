@@ -1,0 +1,17 @@
+{
+  "name": "Drag curl à la poulie",
+  "instructions": [
+    "Se tenir debout face à une poulie, pieds écartés à largeur d'épaules.",
+    "Saisir l'accessoire de la poulie en prise en supination, paumes vers le haut, bras complètement tendus.",
+    "En gardant les bras immobiles et les coudes collés le long du corps, expirer et relever l'accessoire vers les épaules en contractant les biceps, sans balancer la charge.",
+    "Faire une pause un instant en haut du mouvement, en contractant fort les biceps.",
+    "Inspirer et abaisser lentement l'accessoire vers la position de départ, en tendant complètement les bras."
+  ],
+  "aliases": [
+    "poulie traînée curl"
+  ],
+  "sourceHash": {
+    "name": "57b3748178fb9ff4ebf2324337a9c903d37cedb3fa036d183cd61dd3b4750b76",
+    "instructions": "9036d10b03056d87712d1b4c9fb06983e82952d698e480af3c64909da2768acd"
+  }
+}

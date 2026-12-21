@@ -1,0 +1,16 @@
+{
+  "name": "Péndulo",
+  "instructions": [
+    "Túmbate boca arriba con las piernas elevadas y las rodillas flexionadas a 90 grados",
+    "Mantén los hombros apoyados en el suelo",
+    "Baja ambas rodillas hacia un lado en un arco controlado",
+    "Vuelve al centro y baja hacia el otro lado"
+  ],
+  "aliases": [
+    "péndulo"
+  ],
+  "sourceHash": {
+    "name": "0ea95b826d8d13a5521d55f45b278561ca78d59a882b25a7da74a741b3b30ba8",
+    "instructions": "6df2f6d9ae4970b928c5949c7a45db1d701268c36bde19f8382c7439754d0be3"
+  }
+}

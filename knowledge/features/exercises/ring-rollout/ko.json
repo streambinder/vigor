@@ -1,0 +1,16 @@
+{
+  "name": "링 롤아웃",
+  "instructions": [
+    "몸 앞쪽에 링을 잡고 무릎을 꿇으세요",
+    "몸을 뻗으며 링을 앞으로 굴리세요",
+    "코어에 힘을 유지하고 등을 평평하게 유지하세요",
+    "링을 다시 당겨 무릎 꿇은 자세로 돌아가세요"
+  ],
+  "aliases": [
+    "링 rollout"
+  ],
+  "sourceHash": {
+    "name": "e446be8a5ae4fe16b1c74151b8da4fb6adba47c269606f06430e9d703c409ae3",
+    "instructions": "f5479d2077ccffd605b2dcb07379f34833b4d06527643a62e1630bdd9caba31e"
+  }
+}

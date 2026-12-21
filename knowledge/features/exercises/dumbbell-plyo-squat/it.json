@@ -1,0 +1,17 @@
+{
+  "name": "Squat pliometrico con manubri",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle, tenendo un manubrio in ciascuna mano lungo i fianchi, con il petto in fuori e il core contratto.",
+    "Abbassa il corpo in uno squat flettendo le ginocchia e spingendo le anche indietro, spingendo le ginocchia in fuori sopra le punte dei piedi.",
+    "Quando raggiungi la posizione bassa dello squat, spingi con tutto il piede ed esplodi in salita, saltando dal pavimento.",
+    "Mentre sei in aria, cambia rapidamente la posizione dei piedi, atterrando con il piede opposto in avanti.",
+    "Abbassa immediatamente il corpo di nuovo in uno squat e ripeti il salto, cambiando di nuovo i piedi e alternando a ogni salto."
+  ],
+  "aliases": [
+    "manubrio plyo squat"
+  ],
+  "sourceHash": {
+    "name": "9a7f01035221b93d51249556b306632230dcf159a01992ada2189b98d71ce3d6",
+    "instructions": "ca07725d504079395ef3d113a2da516f28427e84d909ed3fdfa0a44687f70170"
+  }
+}

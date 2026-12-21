@@ -1,0 +1,16 @@
+{
+  "name": "Hang Snatch con bilanciere",
+  "instructions": [
+    "Tieni il bilanciere in hang con presa da strappo, mantenendo il bilanciere vicino.",
+    "Esplodi le anche, tirati sotto e cattura il bilanciere sopra la testa con le braccia distese in lockout.",
+    "Alzati in piedi per completare l'alzata.",
+    "Torna in hang e ripeti."
+  ],
+  "aliases": [
+    "bilanciere sospensione strappo"
+  ],
+  "sourceHash": {
+    "name": "03a193f165751f8b7aeea0590c8d656059291c8277f7bdb484ae106a6b84cdcb",
+    "instructions": "53e63038944f75ccecfc6e814f74f19a8d4724dd560e3d5a88f4b29723df8372"
+  }
+}

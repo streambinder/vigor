@@ -1,0 +1,17 @@
+{
+  "name": "Remo arquero en anillas",
+  "instructions": [
+    "Coloca las anillas a la altura del pecho.",
+    "Tira con un brazo mientras el otro se extiende hacia fuera, manteniendo el pecho erguido.",
+    "Gira ligeramente el cuerpo hacia el brazo que trabaja y aprieta los omóplatos en la parte superior.",
+    "Controla la vuelta a la posición inicial.",
+    "Alterna lados."
+  ],
+  "aliases": [
+    "anilla archer remo"
+  ],
+  "sourceHash": {
+    "name": "2fcd9fe5757bc54f13c0bce4ad7ff787b20977f1b811024629d5429d5b258962",
+    "instructions": "739294cd4a3e62b0a2b357695d5b20e19179a152a0fb54924ebb96651dea6b7a"
+  }
+}

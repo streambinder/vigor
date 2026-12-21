@@ -1,0 +1,16 @@
+{
+  "name": "Medizinball Kniebeuge Throw",
+  "instructions": [
+    "Halte den Ball an deiner Brust in einer Kniebeuge-Position, mit Brust raus, Core angespannt und Knien nach außen über deine Zehen gedrückt.",
+    "Drücke dich explosiv über deinen ganzen Fuß nach oben und wirf den Ball über Kopf.",
+    "Fange den Ball und gehe sofort wieder in die Kniebeuge, mit Brust raus und Knien außen über deinen Zehen.",
+    "Wiederhole in kontinuierlicher Bewegung."
+  ],
+  "aliases": [
+    "Medizinball Ball Kniebeuge Wurf"
+  ],
+  "sourceHash": {
+    "name": "f4031d2b385083db24b40a87d6186d8aa977bc876a2298e6330acec4e341b27b",
+    "instructions": "03f9ac6b7fc615397925efeba97841088f252f1e8079060b7e09a9f3cb5282cb"
+  }
+}

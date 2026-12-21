@@ -1,0 +1,17 @@
+{
+  "name": "Push press com kettlebell com um braço",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, segurando um kettlebell em uma mão na altura dos ombros",
+    "Flexione levemente os joelhos e contraia o core",
+    "Empurre o kettlebell acima da cabeça estendendo o braço e estendendo totalmente as pernas",
+    "Desça o kettlebell de volta à posição inicial flexionando os joelhos e trazendo o kettlebell de volta ao ombro",
+    "Repita pelo número desejado de repetições, depois troque de lado"
+  ],
+  "aliases": [
+    "kettlebell um braço empurrada press"
+  ],
+  "sourceHash": {
+    "name": "990cde0e6e00ea9062d0aebfb5b742b46bd03c1ffd9cc0ad14fe869cb321ec0f",
+    "instructions": "ecc991217f8953931804c065a084107cd6ffa8c2e5ec2d3e45bdb74046b8177f"
+  }
+}

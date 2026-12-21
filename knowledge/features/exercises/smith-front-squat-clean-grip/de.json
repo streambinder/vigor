@@ -1,0 +1,17 @@
+{
+  "name": "Smith Frontkniebeuge (Umsetzen-Griff)",
+  "instructions": [
+    "Stelle die Smith-Maschine mit der Stange auf Schulterhöhe auf und stehe ihr zugewandt mit schulterbreit auseinander stehenden Füßen.",
+    "Greife die Stange mit einem Obergriff etwas weiter als schulterbreit, mache einen Schritt zurück, und positioniere sie auf deinen vorderen Schultern, ruhend auf deinem Schlüsselbein und den Deltas.",
+    "Halte deine Brust raus, Rücken gerade, und Core angespannt.",
+    "Senke deinen Körper, indem du dich in Knien und Hüften beugst, als würdest du dich zurück auf einen Stuhl setzen, und drücke deine Knie über deine Zehen nach außen, bis deine Oberschenkel parallel zum Boden oder leicht darunter sind.",
+    "Mache kurz Pause, dann drücke über deine Fersen, um zur Startposition zurückzukehren."
+  ],
+  "aliases": [
+    "smith vorne Kniebeuge Umsetzen Griff"
+  ],
+  "sourceHash": {
+    "name": "fe1d06e56d7ca8cfa3d17b494516963885c73a649b3439b0c265544916b76b0f",
+    "instructions": "a8f25340e140b8dbc7861a646916ff5ca93de3f6f247dbb0ecef158456e924a8"
+  }
+}

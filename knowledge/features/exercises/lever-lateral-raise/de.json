@@ -1,0 +1,16 @@
+{
+  "name": "Seitheben an der Hebelmaschine",
+  "instructions": [
+    "Stelle die Sitzhöhe ein und sitze mit deinem Rücken gegen das Polster.",
+    "Greife die Griffe im Obergriff und halte deine Arme gerade.",
+    "Atme aus und hebe deine Arme seitlich nach oben, wobei du mit deinen Ellenbogen statt mit deinen Händen führst, bis sie parallel zum Boden sind.",
+    "Halte einen Moment oben inne, atme dann ein und senke deine Arme langsam in die Startposition."
+  ],
+  "aliases": [
+    "Maschine seitlich Heben"
+  ],
+  "sourceHash": {
+    "name": "f3e6c03b5315f9ca009b2d3b1858d89e5d443c6f09db1310ad1974180fe08429",
+    "instructions": "691217312b8a5604794356fb57173e5aedb188920c6904df6006088abc6260d1"
+  }
+}

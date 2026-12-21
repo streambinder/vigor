@@ -1,0 +1,14 @@
+{
+  "name": "Extension triceps couché à un bras en pronation avec haltère",
+  "instructions": [
+    "Allongez-vous à plat sur un banc, dos et tête soutenus, pieds à plat au sol.",
+    "Tenez un haltère dans une main, paume vers le bas, et tendez le bras droit au-dessus de votre épaule.",
+    "En gardant le bras immobile, abaissez lentement l'haltère derrière votre tête en fléchissant le coude.",
+    "Faites une pause un instant en bas, puis contrôlez le retour en tendant le bras pour revenir à la position de départ, en contractant fort vos triceps en extension complète.",
+    "Changez de bras et répétez."
+  ],
+  "sourceHash": {
+    "name": "62f25a390de2b56b8ae37294789bbb6372fb93212b988906ef38a92464e45f42",
+    "instructions": "3384581a72955e9eb1f5380d58d8cb2634edeac2785fb48af7b8b01f24ea3ccf"
+  }
+}

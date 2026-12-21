@@ -1,0 +1,17 @@
+{
+  "name": "Sollevamento con una mano sdraiato sul fianco con manubrio",
+  "instructions": [
+    "Sdraiati sul fianco con le gambe distese e la testa sostenuta dal braccio",
+    "Tieni un manubrio nella mano superiore con il palmo rivolto in basso",
+    "Mantenendo il braccio dritto, solleva il manubrio all'altezza della spalla",
+    "Pausa per un momento in alto, poi abbassa lentamente il manubrio alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato, poi cambia lato"
+  ],
+  "aliases": [
+    "manubrio laterale sdraiato un mano alzata"
+  ],
+  "sourceHash": {
+    "name": "19a4e9d39e3d619b9bba791ce7743597bd59be664b51fcf754d1f9e1f4a1b164",
+    "instructions": "46413b98c30694492f182f276020e88977c747a3ab593e7a6f54434c5a699654"
+  }
+}

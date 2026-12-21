@@ -1,0 +1,17 @@
+{
+  "name": "Panca inclinata con manubri",
+  "instructions": [
+    "Imposta una panca inclinata a un angolo di 45 gradi.",
+    "Siediti sulla panca con i piedi piatti sul pavimento, la schiena premuta saldamente contro la panca e le scapole retratte nella panca.",
+    "Tieni un manubrio in ciascuna mano, palmi rivolti in avanti, e sollevali all'altezza delle spalle.",
+    "Abbassa lentamente i manubri all'altezza del petto alto ai lati del petto, mantenendo i gomiti a un angolo di 90 gradi.",
+    "Spingi i manubri verso l'alto e leggermente verso l'interno fino alla posizione di partenza, distendendo completamente le braccia."
+  ],
+  "aliases": [
+    "manubrio inclinato panca spinta"
+  ],
+  "sourceHash": {
+    "name": "776e7aa4db45ada36822976e2dc89ace838f98d62d6531c06e24418c3b10716c",
+    "instructions": "c5d39508d89102e154157cc78cb14eceb75cc577617fa5d2780f5c860149e0a1"
+  }
+}

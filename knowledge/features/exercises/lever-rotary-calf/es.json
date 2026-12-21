@@ -1,0 +1,18 @@
+{
+  "name": "Elevación de gemelos rotativa en máquina de palanca",
+  "instructions": [
+    "Ajusta la altura del asiento de modo que tus rodillas estén ligeramente flexionadas y tus pies estén planos en la plataforma para pies",
+    "Coloca los dedos de los pies en la plataforma para pies, con los talones colgando del borde",
+    "Agarra los agarres o los lados de la máquina para mayor estabilidad",
+    "Empuja con la parte delantera de los pies, levantando los talones lo más alto posible",
+    "Pausa un momento en la parte superior, luego baja lentamente los talones de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "máquina rotatorio pantorrilla"
+  ],
+  "sourceHash": {
+    "name": "bd03ff9fde4aecf2d270822cae5e36d51338d18c64bf355881e7048b580d440a",
+    "instructions": "df77c157f81da5ac12ad264f4988c54bf4dcb52431f440e5567746bd43e5aa1b"
+  }
+}

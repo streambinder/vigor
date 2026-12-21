@@ -1,0 +1,28 @@
+{
+  "id": "reverse-crunch",
+  "name": "Reverse Crunch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie flat on your back with your arms extended along your sides. Keep your upper back on the floor.",
+    "Bend your knees and lift your feet off the ground, bringing your thighs perpendicular to the floor.",
+    "Contract your abs and curl your hips up off the floor, bringing your knees towards your chest.",
+    "Pause for a moment at the top, then control the descent without swinging as you slowly lower your hips back down."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

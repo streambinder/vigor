@@ -1,0 +1,16 @@
+{
+  "name": "Dominada para bíceps",
+  "instructions": [
+    "Cuelga de una barra de dominadas con las palmas alejadas de ti y las manos a la anchura de los hombros, empezando desde un cuelgue.",
+    "Activa el core y tira hacia arriba flexionando los codos, tirando de los codos hacia abajo y hacia atrás y llevando el pecho hacia la barra.",
+    "Haz una pausa arriba del movimiento.",
+    "Baja lentamente de nuevo a la posición inicial, controlando el descenso."
+  ],
+  "aliases": [
+    "bíceps jalón arriba"
+  ],
+  "sourceHash": {
+    "name": "956fdf36e04aaaf74940556abd0dba16784d12599674b3904939f9fe0bdb4bb4",
+    "instructions": "87bea87d0c4ed6768e8a25a803e43cc6dd52e196911428cc7103b402589cc63b"
+  }
+}

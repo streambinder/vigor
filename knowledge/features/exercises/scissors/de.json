@@ -1,0 +1,13 @@
+{
+  "name": "Schere",
+  "instructions": [
+    "Liege auf deinem Rücken mit den Beinen leicht über dem Boden",
+    "Kreuze abwechselnd ein Bein über das andere in einer Scherenbewegung",
+    "Halte deinen unteren Rücken in den Boden gedrückt",
+    "Halte eine konstante Bewegung aufrecht, ohne dass die Beine den Boden berühren"
+  ],
+  "sourceHash": {
+    "name": "0d30bdfcce4f3f5125745e9085fa5da1fc483ba3ea8262eb9993263788727d25",
+    "instructions": "19933382b679caaafac659d5ad6e9a1069ebe79f5109059dbe158e4d33b124de"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Archer debout",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules et genoux légèrement fléchis",
+    "Tendez les bras droit devant vous à hauteur d'épaules, parallèles au sol",
+    "Faites pivoter le buste vers la droite, bras tendus et dos droit",
+    "En pivotant, tendez le bras droit devant et le bras gauche derrière, en imitant le geste de tirer une corde d'arc",
+    "Tenez la position un instant, puis revenez à la position de départ",
+    "Répétez le mouvement, cette fois en faisant pivoter le buste vers la gauche et en tendant le bras gauche devant et le bras droit derrière",
+    "Continuez en alternance des côtés pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "debout archer"
+  ],
+  "sourceHash": {
+    "name": "cf19def2e722b81dd9b65dee2631f8a145d030d659d7d02fd3fa823d83c6c7df",
+    "instructions": "c73294e12ae8553cd06d6707828012d187031621aa5e05db7d984cce93940e24"
+  }
+}

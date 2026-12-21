@@ -1,0 +1,18 @@
+{
+  "name": "Einarmiges Drücken mit Kurzhantel im umgekehrten Griff",
+  "instructions": [
+    "Sitze auf einer Flachbank mit einer Kurzhantel in einer Hand, Handfläche zu deinem Körper",
+    "Stelle deine Füße flach auf den Boden und halte deinen Rücken gerade",
+    "Hebe die Kurzhantel auf Schulterhöhe und halte deinen Ellenbogen eng am Körper",
+    "Drücke die Kurzhantel nach oben, bis dein Arm vollständig gestreckt ist",
+    "Mache oben eine Pause für einen Moment und senke dann die Kurzhantel langsam zurück in die Startposition",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen, wechsle dann zum anderen Arm"
+  ],
+  "aliases": [
+    "Kurzhantel ein Arm umgekehrt Griff Drücken"
+  ],
+  "sourceHash": {
+    "name": "d5f53bc5b242cadccc0e0c0051ccc123abc58889cfe91e091188ff8a5cebd2c0",
+    "instructions": "dfbae95635c5eec2dfd6efcc5a257e13505d86fff400a9e1cbc8952c3d704b45"
+  }
+}

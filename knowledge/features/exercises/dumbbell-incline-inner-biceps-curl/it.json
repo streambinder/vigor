@@ -1,0 +1,18 @@
+{
+  "name": "Curl per bicipiti interni su panca inclinata con manubri",
+  "instructions": [
+    "Siediti su una panca inclinata con un manubrio in ciascuna mano, palmi uno di fronte all'altro.",
+    "Appoggia le braccia sulla panca, lasciando pendere i gomiti verso il basso e i palmi rivolti in avanti.",
+    "Mantenendo le braccia ferme, espira e solleva i pesi senza dondolarli contraendo i bicipiti.",
+    "Continua a sollevare i manubri finché i bicipiti sono completamente contratti e i manubri sono all'altezza delle spalle.",
+    "Mantieni la posizione contratta per una breve pausa mentre contrai i bicipiti.",
+    "Inspira e abbassa lentamente i manubri alla posizione di partenza."
+  ],
+  "aliases": [
+    "manubrio inclinato interno bicipiti curl"
+  ],
+  "sourceHash": {
+    "name": "d46ffb5395f3631690580a1fc47b9056cbb639207032c8d2d80a601342ae6a57",
+    "instructions": "ed75f8040608ac1a8793664e546ae4636fc992f73ee13539a781280a03f73a6a"
+  }
+}

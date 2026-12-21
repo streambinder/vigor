@@ -1,0 +1,18 @@
+{
+  "name": "Curl marteau croisé avec haltères",
+  "instructions": [
+    "Tenez-vous debout bien droit, un haltère dans chaque main, paumes vers le corps.",
+    "Gardez les coudes près du buste et les bras immobiles.",
+    "Expirez et faites le curl sans balancer les charges, en contractant les biceps et en amenant les haltères en travers du corps vers l'épaule opposée.",
+    "Continuez à monter les haltères jusqu'à ce que les biceps soient complètement contractés et les haltères à hauteur des épaules.",
+    "Tenez la position contractée pendant une brève pause en contractant fort les biceps.",
+    "Inspirez et redescendez lentement les haltères à la position de départ."
+  ],
+  "aliases": [
+    "haltère croisé corps marteau curl"
+  ],
+  "sourceHash": {
+    "name": "0350d2cc4c73cf770ca5428e23d28a023da1469e040e05a9f8d451c22e17eb86",
+    "instructions": "4cf81cbe3098a72f17e8099a62b4424616d6ecb85ebbdee3e022fa3c98b8c30f"
+  }
+}

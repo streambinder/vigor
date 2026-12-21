@@ -1,0 +1,16 @@
+{
+  "name": "Kosakenkniebeuge mit Langhantel",
+  "instructions": [
+    "Halte die Langhantel auf deinem Rücken mit Brust raus und Core angespannt.",
+    "Verlagere dein Gewicht auf ein Bein und mache eine Kniebeuge seitlich, drücke dein Knie über deine Zehen nach außen und drücke über deinen ganzen Fuß.",
+    "Halte das andere Bein gerade mit den Zehen nach oben.",
+    "Kehre zur Mitte zurück und wechsle abwechselnd die Seiten."
+  ],
+  "aliases": [
+    "Langhantel cossack Kniebeuge"
+  ],
+  "sourceHash": {
+    "name": "6d9a0ce15f4580f97bd01ab255d79f50243c65e7f554dad93a24a7226d5f8da4",
+    "instructions": "66f4dd7eca1ff8dae6f233549aece756fcc11d60dc054efe7a79dda5f738dea5"
+  }
+}

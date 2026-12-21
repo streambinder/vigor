@@ -47,6 +47,7 @@ func main() {
 		&model.Equipment{},
 		&model.EquipmentEmbedding{},
 		&model.Exercise{},
+		&model.ExerciseTranslation{},
 		&model.ExerciseEmbedding{},
 		&model.ExerciseType{},
 		&model.ExerciseFlag{},
@@ -114,14 +115,263 @@ func main() {
 	}
 }
 
-func boostrapExercises(gormDB *gorm.DB) error {
-	bytes, err := os.ReadFile(filepath.Join("features", "exercises.json"))
-	if err != nil {
-		return err
-	}
+// exerciseOverlay is one language overlay of an exercise folder,
+// after validation and per-field sanitization against the
+// canonical record: a blank name and instructions whose step
+// count differs from English (or that carry a blank step) are
+// dropped here, so every consumer falls back to English per field
+// and never sees a partial field.
+type exerciseOverlay struct {
+	Name         string
+	Instructions []string
+	Aliases      []string
+}
 
-	var rows []model.Exercise
-	if err := json.Unmarshal(bytes, &rows); err != nil {
+// exerciseBundle is one exercise folder: the canonical English
+// record plus the overlays present, keyed by language code. A
+// missing overlay is a normal state (a new exercise ships
+// English-only), never a bootstrap failure.
+type exerciseBundle struct {
+	Exercise model.Exercise
+	Overlays map[string]exerciseOverlay
+}
+
+// nonExerciseDirs are the local stills working directories the
+// exercises README names; they are not tracked and carry no
+// en.json, so the loader skips them instead of failing on them.
+var nonExerciseDirs = map[string]bool{
+	"samples": true, "samples-render": true,
+	"templates": true, "worklist": true,
+}
+
+// canonicalExerciseKeys is the raw-JSON guard for en.json: struct
+// decoding silently drops unknown keys, so only the raw record
+// proves no leftover or misspelled key ships (cycle 026 lesson).
+var canonicalExerciseKeys = map[string]bool{
+	"id": true, "name": true, "aliases": true, "equipment": true,
+	"muscles": true, "instructions": true, "patterns": true,
+	"movementPattern": true, "mechanic": true, "force": true,
+	"primaryMuscles": true, "secondaryMuscles": true,
+	"difficulty": true, "is_mobility": true, "mode": true,
+	"type": true, "flags": true,
+}
+
+// overlayKeys is the raw-JSON guard for a language overlay: only
+// the translatable fields, the per-language aliases and the
+// English source hash may appear. A structural field in an
+// overlay is an unknown key and fails the bootstrap.
+var overlayKeys = map[string]bool{
+	"name": true, "instructions": true,
+	"aliases": true, "sourceHash": true,
+}
+
+// parseExerciseOverlay validates one overlay file fail-closed:
+// unknown keys and wrong field shapes are errors. The source hash
+// is provenance for the staleness report, a string or a per-field
+// object of strings; it is validated for shape, not stored.
+func parseExerciseOverlay(id, lang string, raw []byte, canonical model.Exercise) (exerciseOverlay, error) {
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &fields); err != nil {
+		return exerciseOverlay{}, fmt.Errorf("exercise %s overlay %s: %w", id, lang, err)
+	}
+	for key := range fields {
+		if !overlayKeys[key] {
+			return exerciseOverlay{}, fmt.Errorf(
+				"exercise %s overlay %s carries key %q, want only name, instructions, aliases, sourceHash",
+				id, lang, key)
+		}
+	}
+	var overlay exerciseOverlay
+	if rawName, ok := fields["name"]; ok {
+		if err := json.Unmarshal(rawName, &overlay.Name); err != nil {
+			return exerciseOverlay{}, fmt.Errorf("exercise %s overlay %s name: %w", id, lang, err)
+		}
+		if strings.TrimSpace(overlay.Name) == "" {
+			overlay.Name = ""
+		}
+	}
+	if rawInstructions, ok := fields["instructions"]; ok {
+		var instructions []string
+		if err := json.Unmarshal(rawInstructions, &instructions); err != nil {
+			return exerciseOverlay{}, fmt.Errorf("exercise %s overlay %s instructions: %w", id, lang, err)
+		}
+		complete := len(instructions) == len(canonical.Instructions) && len(instructions) > 0
+		for _, step := range instructions {
+			if strings.TrimSpace(step) == "" {
+				complete = false
+			}
+		}
+		if complete {
+			overlay.Instructions = instructions
+		}
+	}
+	if rawAliases, ok := fields["aliases"]; ok {
+		var aliases []string
+		if err := json.Unmarshal(rawAliases, &aliases); err != nil {
+			return exerciseOverlay{}, fmt.Errorf("exercise %s overlay %s aliases: %w", id, lang, err)
+		}
+		for _, alias := range aliases {
+			if trimmed := strings.TrimSpace(alias); trimmed != "" {
+				overlay.Aliases = append(overlay.Aliases, trimmed)
+			}
+		}
+	}
+	if rawHash, ok := fields["sourceHash"]; ok && string(rawHash) != "null" {
+		var single string
+		var perField map[string]string
+		if err := json.Unmarshal(rawHash, &single); err != nil {
+			if err := json.Unmarshal(rawHash, &perField); err != nil {
+				return exerciseOverlay{}, fmt.Errorf(
+					"exercise %s overlay %s sourceHash is neither a string nor a per-field object", id, lang)
+			}
+		}
+	}
+	return overlay, nil
+}
+
+// loadExerciseCatalog walks the per-exercise folders: en.json is
+// the canonical record, its id must equal the folder name, and
+// each <lang>.json overlay present is validated. A folder without
+// en.json, an unknown JSON file in a folder, or an empty catalog
+// fails the bootstrap instead of shipping a partial catalog.
+func loadExerciseCatalog(dir string) ([]exerciseBundle, error) {
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return nil, err
+	}
+	var bundles []exerciseBundle
+	for _, entry := range entries {
+		if !entry.IsDir() || strings.HasPrefix(entry.Name(), ".") || nonExerciseDirs[entry.Name()] {
+			continue
+		}
+		id := entry.Name()
+		folder := filepath.Join(dir, id)
+		raw, err := os.ReadFile(filepath.Join(folder, "en.json"))
+		if err != nil {
+			return nil, fmt.Errorf("exercise folder %s: %w", id, err)
+		}
+		var fields map[string]json.RawMessage
+		if err := json.Unmarshal(raw, &fields); err != nil {
+			return nil, fmt.Errorf("exercise %s en.json: %w", id, err)
+		}
+		for key := range fields {
+			if !canonicalExerciseKeys[key] {
+				return nil, fmt.Errorf("exercise %s en.json carries unknown key %q", id, key)
+			}
+		}
+		var exercise model.Exercise
+		if err := json.Unmarshal(raw, &exercise); err != nil {
+			return nil, fmt.Errorf("exercise %s en.json: %w", id, err)
+		}
+		if exercise.ID != id {
+			return nil, fmt.Errorf("exercise folder %s carries record id %q", id, exercise.ID)
+		}
+		bundle := exerciseBundle{Exercise: exercise, Overlays: map[string]exerciseOverlay{}}
+		files, err := os.ReadDir(folder)
+		if err != nil {
+			return nil, err
+		}
+		for _, file := range files {
+			if file.IsDir() || filepath.Ext(file.Name()) != ".json" || file.Name() == "en.json" {
+				continue
+			}
+			lang := strings.TrimSuffix(file.Name(), ".json")
+			known := false
+			for _, overlayLang := range model.OverlayLanguages {
+				if lang == overlayLang {
+					known = true
+				}
+			}
+			if !known {
+				return nil, fmt.Errorf("exercise %s carries unknown overlay file %s", id, file.Name())
+			}
+			overlayRaw, err := os.ReadFile(filepath.Join(folder, file.Name()))
+			if err != nil {
+				return nil, err
+			}
+			overlay, err := parseExerciseOverlay(id, lang, overlayRaw, exercise)
+			if err != nil {
+				return nil, err
+			}
+			bundle.Overlays[lang] = overlay
+		}
+		bundles = append(bundles, bundle)
+	}
+	if len(bundles) == 0 {
+		return nil, fmt.Errorf("exercise catalog in %s is empty", dir)
+	}
+	return bundles, nil
+}
+
+// derivedAliases is the bootstrap-derived aliases column: the
+// union of the English name and aliases with every overlay name
+// and its per-language aliases, deduplicated in a fixed order.
+// The translations are the vocabulary; the matching consumers
+// read the same column as before (cycle 027, R6).
+func derivedAliases(bundle exerciseBundle) []string {
+	seen := make(map[string]bool)
+	var aliases []string
+	add := func(forms ...string) {
+		for _, form := range forms {
+			if trimmed := strings.TrimSpace(form); trimmed != "" && !seen[trimmed] {
+				seen[trimmed] = true
+				aliases = append(aliases, trimmed)
+			}
+		}
+	}
+	add(bundle.Exercise.Name)
+	add(bundle.Exercise.Aliases...)
+	for _, lang := range model.OverlayLanguages {
+		if overlay, ok := bundle.Overlays[lang]; ok {
+			add(overlay.Name)
+			add(overlay.Aliases...)
+		}
+	}
+	return aliases
+}
+
+// exerciseEmbeddingText is one text to embed: an exercise in one
+// language, in the same shape for every language.
+type exerciseEmbeddingText struct {
+	exerciseID string
+	lang       string
+	text       string
+}
+
+// exerciseEmbeddingTexts builds the English text plus one text
+// per overlay that carries a name or instructions, with the
+// localized fields over the English structural labels. A field
+// the overlay lacks falls back to English inside the text, so
+// every row is a complete exercise description.
+func exerciseEmbeddingTexts(bundle exerciseBundle) []exerciseEmbeddingText {
+	texts := []exerciseEmbeddingText{{
+		exerciseID: bundle.Exercise.ID,
+		lang:       "en",
+		text:       rag.GenExercise(bundle.Exercise),
+	}}
+	for _, lang := range model.OverlayLanguages {
+		overlay, ok := bundle.Overlays[lang]
+		if !ok || (overlay.Name == "" && len(overlay.Instructions) == 0) {
+			continue
+		}
+		localized := bundle.Exercise.Localized(&model.ExerciseTranslation{
+			ExerciseID:   bundle.Exercise.ID,
+			Lang:         lang,
+			Name:         overlay.Name,
+			Instructions: overlay.Instructions,
+		})
+		texts = append(texts, exerciseEmbeddingText{
+			exerciseID: bundle.Exercise.ID,
+			lang:       lang,
+			text:       rag.GenExercise(localized),
+		})
+	}
+	return texts
+}
+
+func boostrapExercises(gormDB *gorm.DB) error {
+	bundles, err := loadExerciseCatalog(filepath.Join("features", "exercises"))
+	if err != nil {
 		return err
 	}
 
@@ -187,14 +437,11 @@ func boostrapExercises(gormDB *gorm.DB) error {
 	}
 
 	// first pass: insert all rows, collect texts for embedding
-	type embeddingEntry struct {
-		exerciseID string
-		text       string
-	}
-	var entries []embeddingEntry
+	var entries []exerciseEmbeddingText
 	var texts []string
 
-	for _, row := range rows {
+	for _, bundle := range bundles {
+		row := bundle.Exercise
 		if !validTypes[row.Type] {
 			return fmt.Errorf("exercise %s carries unknown or missing type %q", row.ID, row.Type)
 		}
@@ -240,6 +487,7 @@ func boostrapExercises(gormDB *gorm.DB) error {
 				return fmt.Errorf("exercise %s lists muscle %q as both primary and secondary", row.ID, muscle)
 			}
 		}
+		row.Aliases = derivedAliases(bundle)
 		if err := gormDB.Save(&row).Error; err != nil {
 			return err
 		}
@@ -254,9 +502,33 @@ func boostrapExercises(gormDB *gorm.DB) error {
 			}
 		}
 
-		text := rag.GenExercise(row)
-		entries = append(entries, embeddingEntry{exerciseID: row.ID, text: text})
-		texts = append(texts, text)
+		// translations are image-owned and bootstrap is the only
+		// writer: replace the exercise rows with the overlays
+		// present, so a removed overlay leaves no stale row.
+		if err := gormDB.Where("exercise_id = ?", row.ID).
+			Delete(&model.ExerciseTranslation{}).Error; err != nil {
+			return err
+		}
+		for _, lang := range model.OverlayLanguages {
+			overlay, ok := bundle.Overlays[lang]
+			if !ok || (overlay.Name == "" && len(overlay.Instructions) == 0) {
+				continue
+			}
+			translation := model.ExerciseTranslation{
+				ExerciseID:   row.ID,
+				Lang:         lang,
+				Name:         overlay.Name,
+				Instructions: overlay.Instructions,
+			}
+			if err := gormDB.Create(&translation).Error; err != nil {
+				return err
+			}
+		}
+
+		for _, entry := range exerciseEmbeddingTexts(bundle) {
+			entries = append(entries, entry)
+			texts = append(texts, entry.text)
+		}
 	}
 
 	// batch embed all texts
@@ -265,11 +537,20 @@ func boostrapExercises(gormDB *gorm.DB) error {
 		return err
 	}
 
-	// second pass: insert embeddings
+	// second pass: replace the embedding rows, one per
+	// exercise-language present
+	deleted := make(map[string]bool)
 	for i, entry := range entries {
-		gormDB.Where("exercise_id = ?", entry.exerciseID).Delete(&model.ExerciseEmbedding{})
+		if !deleted[entry.exerciseID] {
+			deleted[entry.exerciseID] = true
+			if err := gormDB.Where("exercise_id = ?", entry.exerciseID).
+				Delete(&model.ExerciseEmbedding{}).Error; err != nil {
+				return err
+			}
+		}
 		if err := gormDB.Create(&model.ExerciseEmbedding{
 			ExerciseID: entry.exerciseID,
+			Lang:       entry.lang,
 			Text:       entry.text,
 			Embedding:  pgvector.NewVector(vectors[i]),
 		}).Error; err != nil {
@@ -515,52 +796,61 @@ func webpDimensions(data []byte) (int, int, error) {
 	}
 }
 
-// bootstrapStills injects the catalog stills held in the stills
-// directory, one WebP blob per catalog file, named
-// <exercise-id>-female.webp or <exercise-id>-male.webp. The
-// directory is a build artifact: when it is absent the catalog
-// ships without stills and the step is skipped. A file that is
-// not a valid WebP, or not named after a catalog variant, fails
-// the bootstrap instead of shipping a broken thumbnail. The
-// re-injection upserts the rows, so the SVG stills it replaces
-// are discarded, not converted. An exercise with only one
-// catalog variant gets one blob; the missing variant simply has
-// no row.
+// bootstrapStills injects the catalog stills held in each
+// exercise folder, at still/female.webp and still/male.webp
+// (cycle 027 co-location). The blob ID stays
+// <exercise-id>-female / <exercise-id>-male, so backend and app
+// are unchanged. A missing exercises directory skips the step,
+// mirroring the animations step; an exercise without a still
+// directory simply has no blobs. A WebP that is not a catalog
+// variant, or that does not decode, fails the bootstrap instead
+// of shipping a broken thumbnail.
 func bootstrapStills(gormDB *gorm.DB) error {
-	entries, err := os.ReadDir("stills")
+	dir := filepath.Join("features", "exercises")
+	entries, err := os.ReadDir(dir)
 	if err != nil {
 		if os.IsNotExist(err) {
-			log.Print("stills directory not found, skipping stills")
+			log.Print("exercises directory not found, skipping stills")
 			return nil
 		}
 		return err
 	}
 	for _, entry := range entries {
-		if entry.IsDir() || filepath.Ext(entry.Name()) != ".webp" {
+		if !entry.IsDir() || strings.HasPrefix(entry.Name(), ".") || nonExerciseDirs[entry.Name()] {
 			continue
 		}
-		bytes, err := os.ReadFile(filepath.Join("stills", entry.Name()))
+		stillDir := filepath.Join(dir, entry.Name(), "still")
+		stills, err := os.ReadDir(stillDir)
 		if err != nil {
+			if os.IsNotExist(err) {
+				continue
+			}
 			return err
 		}
-		if _, _, err := webpDimensions(bytes); err != nil {
-			return fmt.Errorf("stills/%s: %w", entry.Name(), err)
-		}
-		stem := strings.TrimSuffix(entry.Name(), ".webp")
-		exerciseID, ok := strings.CutSuffix(stem, "-female")
-		if !ok {
-			exerciseID, ok = strings.CutSuffix(stem, "-male")
-		}
-		if !ok || exerciseID == "" {
-			return fmt.Errorf("stills/%s is not named <exercise-id>-female.webp or <exercise-id>-male.webp", entry.Name())
-		}
-		blob := exerciseStill{
-			BlobID: stem,
-			Bytes:  bytes,
-			Hash:   fmt.Sprintf("%x", sha256.Sum256(bytes)),
-		}
-		if err := gormDB.Save(&blob).Error; err != nil {
-			return err
+		for _, still := range stills {
+			if still.IsDir() || filepath.Ext(still.Name()) != ".webp" {
+				continue
+			}
+			variant := strings.TrimSuffix(still.Name(), ".webp")
+			if variant != "female" && variant != "male" {
+				return fmt.Errorf("exercise %s still/%s is not female.webp or male.webp",
+					entry.Name(), still.Name())
+			}
+			bytes, err := os.ReadFile(filepath.Join(stillDir, still.Name()))
+			if err != nil {
+				return err
+			}
+			if _, _, err := webpDimensions(bytes); err != nil {
+				return fmt.Errorf("exercise %s still/%s: %w", entry.Name(), still.Name(), err)
+			}
+			blob := exerciseStill{
+				BlobID: entry.Name() + "-" + variant,
+				Bytes:  bytes,
+				Hash:   fmt.Sprintf("%x", sha256.Sum256(bytes)),
+			}
+			if err := gormDB.Save(&blob).Error; err != nil {
+				return err
+			}
 		}
 	}
 	return nil

@@ -1,0 +1,17 @@
+{
+  "name": "Press inclinado con agarre inverso con barra",
+  "instructions": [
+    "Coloca un banco inclinado en un ángulo de 45 grados y túmbate con los pies planos en el suelo, retrayendo los omóplatos.",
+    "Agarra la barra con agarre inverso, con las manos un poco más anchas que la anchura de los hombros.",
+    "Saca la barra del rack y bájala lentamente hacia el pecho, manteniendo los codos pegados al cuerpo a unos 45 grados.",
+    "Haz una pausa por un momento cuando la barra toque el pecho.",
+    "Empuja con el pecho para subir la barra de nuevo hasta la posición inicial, extendiendo totalmente los brazos."
+  ],
+  "aliases": [
+    "barra inverso agarre inclinado banco press"
+  ],
+  "sourceHash": {
+    "name": "fa2e9265a0a6a7e2334126d106457912e9b3ed33649b1ea81f8a84b4a053498f",
+    "instructions": "b79db1df98c68a33df67f268dc625ad6af6a9aaf8b8ffdafe773f49bfe093c62"
+  }
+}

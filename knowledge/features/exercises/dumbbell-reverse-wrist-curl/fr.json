@@ -1,0 +1,17 @@
+{
+  "name": "Curl Poignets Inversé Haltères",
+  "instructions": [
+    "Assis sur un banc ou une chaise, pieds à plat au sol.",
+    "Tenir un haltère dans chaque main en prise en pronation, paumes vers le bas.",
+    "Reposer les avant-bras sur les cuisses, en laissant les poignets dépasser du bord.",
+    "Faire lentement le curl des poignets vers le haut sans balancer les charges, en ramenant les haltères vers le corps.",
+    "Faire une pause et contracter fort en haut, puis redescendre lentement les haltères à la position de départ."
+  ],
+  "aliases": [
+    "haltère inversé poignet curl"
+  ],
+  "sourceHash": {
+    "name": "7cdd16897a91490dc322304a4aa69722d5c98966c043d89fb8b38a4fc9fe6c74",
+    "instructions": "6bf2c9f826e8e6010c64769d62db0de64cdcc280b38ff4f5a98f7ac6bc8a1bcd"
+  }
+}

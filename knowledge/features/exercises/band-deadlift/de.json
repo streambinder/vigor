@@ -1,0 +1,16 @@
+{
+  "name": "Kreuzheben mit Widerstandsband",
+  "instructions": [
+    "Stehe auf dem Widerstandsband, Füße hüftbreit.",
+    "Halte das Widerstandsband mit beiden Händen an den Oberschenkeln und halte es eng an deinem Körper.",
+    "Schiebe die Hüften mit flachem Rücken zurück, beuge dich aus der Hüfte und senke die Hände zum Boden ab.",
+    "Drücke über deine Fersen, um aufzustehen, und spanne deine Glutes im Lockout an."
+  ],
+  "aliases": [
+    "Band Kreuzheben"
+  ],
+  "sourceHash": {
+    "name": "b1b8edc456374a78144ef650a40760cacd83233c292773e2d8830c3785d49e8a",
+    "instructions": "e5e266299fdad0dd76bafd45ec8bdd11cafb2ebddc10e55768cc6ee9611cc4ab"
+  }
+}

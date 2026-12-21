@@ -1,0 +1,16 @@
+{
+  "name": "Remo alto en TRX",
+  "instructions": [
+    "Colócate frente al anclaje e inclínate hacia atrás sujetando los agarres, manteniendo el pecho erguido.",
+    "Comienza con los brazos extendidos por encima de la cabeza en ángulo.",
+    "Tira del cuerpo hacia arriba guiando con los codos altos, apretando los omóplatos.",
+    "Baja con control."
+  ],
+  "aliases": [
+    "trx alto remo"
+  ],
+  "sourceHash": {
+    "name": "e981d786224ae90bdb11fd6ccee4c409dd21990579a0486c3ca9bb6b6007212c",
+    "instructions": "96f89ffe78de77bde5abbb7650f72dbd6bf2dc71ac6e0c989706408abdc235f0"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "L-Sit sul pavimento",
+  "instructions": [
+    "Siediti sul pavimento con le gambe distese davanti a te",
+    "Posiziona le mani sul pavimento accanto alle anche, con le dita rivolte in avanti",
+    "Attiva il core e solleva le gambe da terra, mantenendole dritte",
+    "Cerca di portare le gambe parallele al pavimento, formando una forma a 'L' con il corpo",
+    "Mantieni questa posizione il più a lungo possibile",
+    "Abbassa lentamente le gambe tornando alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "l seduta a terra"
+  ],
+  "sourceHash": {
+    "name": "3bc274766d81a8e111ba6935846791e19f911c20eb99795632a12691dcdd0f7d",
+    "instructions": "d2562dd71e3f5f41f1e7322f9a549199a6b4adbaa2f43e5af5314ec07ae614de"
+  }
+}

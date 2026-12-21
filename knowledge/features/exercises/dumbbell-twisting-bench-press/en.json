@@ -1,0 +1,36 @@
+{
+  "id": "dumbbell-twisting-bench-press",
+  "name": "Dumbbell Twisting Bench Press",
+  "equipment": [
+    "bench",
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "chest",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Lie flat on a bench with your feet flat on the ground, your back pressed against the bench, and your shoulder blades retracted.",
+    "Hold a dumbbell in each hand with an overhand grip, palms facing away from you, and extend your arms straight up over your chest with a slight bend in your elbows.",
+    "Lower the dumbbells towards your chest with your elbows at 45 degrees and close to your body, twisting your wrists so your palms face towards you at the bottom.",
+    "Pause for a moment at the bottom.",
+    "Press the dumbbells back up to the starting position, driving through your chest and twisting your wrists back so your palms face away from you."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

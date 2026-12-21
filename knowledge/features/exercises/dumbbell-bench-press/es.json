@@ -1,0 +1,16 @@
+{
+  "name": "Press de banca con mancuernas",
+  "instructions": [
+    "Túmbate en un banco plano con los pies planos en el suelo, retrae los omóplatos y apoya la parte superior de la espalda contra el banco.",
+    "Sostén una mancuerna en cada mano con las palmas hacia adelante y los brazos extendidos por encima del pecho.",
+    "Baja las mancuernas lentamente a los lados del pecho, manteniendo los codos en un ángulo de 90 grados.",
+    "Haz una pausa de un momento y luego empuja las mancuernas de nuevo hacia arriba y ligeramente hacia adentro hasta la posición inicial, extendiendo totalmente los brazos."
+  ],
+  "aliases": [
+    "mancuerna banco press"
+  ],
+  "sourceHash": {
+    "name": "d8f9ee93377bad12ab6800962f3c8247f82dc2ca0b4e065f60e463b1c740f4fb",
+    "instructions": "130ea3cd1047df0cd27933703a3dcf272b5c86d8902c1e3b70d81bc563eb6e05"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Curl de bíceps a press de hombros sentado con mancuernas",
+  "instructions": [
+    "Siéntate en un banco con la espalda recta y los pies planos en el suelo, con el core activado y los glúteos apretados.",
+    "Sujeta una mancuerna en cada mano con las palmas hacia adelante y los brazos totalmente extendidos.",
+    "Manteniendo los codos pegados a los lados del cuerpo, sube las mancuernas hacia los hombros.",
+    "Una vez que los antebrazos estén verticales, gira las muñecas para que las palmas queden hacia adelante.",
+    "Empuja las mancuernas rectas hacia arriba por encima de la cabeza hasta que los brazos estén totalmente extendidos.",
+    "Controla el descenso mientras bajas las mancuernas de vuelta a la posición inicial invirtiendo el movimiento."
+  ],
+  "aliases": [
+    "mancuerna sentado bíceps curl hombro press"
+  ],
+  "sourceHash": {
+    "name": "2e03146542bfdfbf8f010cb63c9738639dec028d1d4e3ff64b1d0d5347f52e5d",
+    "instructions": "b3dc49002b52fe63a2c202aad9f7ea4b39bd89f6acdd6a433acf3ee429d33543"
+  }
+}

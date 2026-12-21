@@ -1,0 +1,16 @@
+{
+  "name": "Hang Arranco com Barra",
+  "instructions": [
+    "Segure a barra no hang com uma pegada de arranco, mantendo a barra perto.",
+    "Exploda os quadris, puxe por baixo e receba a barra acima da cabeça com os braços travados.",
+    "Fique em pé para completar o levantamento.",
+    "Volte ao hang e repita."
+  ],
+  "aliases": [
+    "barra suspensão arranco"
+  ],
+  "sourceHash": {
+    "name": "03a193f165751f8b7aeea0590c8d656059291c8277f7bdb484ae106a6b84cdcb",
+    "instructions": "53e63038944f75ccecfc6e814f74f19a8d4724dd560e3d5a88f4b29723df8372"
+  }
+}

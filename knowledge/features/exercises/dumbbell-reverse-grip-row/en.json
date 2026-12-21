@@ -1,0 +1,35 @@
+{
+  "id": "dumbbell-reverse-grip-row",
+  "name": "Dumbbell Reverse Grip Row",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and knees slightly bent.",
+    "Hold a dumbbell in each hand with an overhand grip, palms facing your body.",
+    "Bend forward at the waist, keeping your chest tall, back straight, and core engaged.",
+    "Let your arms hang straight down, fully extended, with a slight bend in your elbows.",
+    "Pull the dumbbells up towards your chest, squeezing your shoulder blades together.",
+    "Pause for a moment at the top, then slowly lower the dumbbells back down under control."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

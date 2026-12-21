@@ -1,0 +1,16 @@
+{
+  "name": "Sollevamento gambe e anche alla sbarra",
+  "instructions": [
+    "Appenditi a una sbarra per trazioni con le braccia completamente distese e i palmi rivolti in avanti",
+    "Contrai il core e solleva le gambe flettendo le anche e le ginocchia fino a portare le cosce parallele al pavimento",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente le gambe tornando alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "appeso gamba anca alzata"
+  ],
+  "sourceHash": {
+    "name": "084e60afc09cfc22682e12eef0e5856043ca6fa08fbe783a86717f3c26682b27",
+    "instructions": "7ba6b099ff92db6f0245a5dddfac480263eb892f9c5b6c8863f5f5b8064f527e"
+  }
+}

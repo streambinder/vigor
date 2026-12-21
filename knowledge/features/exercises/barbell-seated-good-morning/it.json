@@ -1,0 +1,16 @@
+{
+  "name": "Good morning da seduto con bilanciere",
+  "instructions": [
+    "Siediti su una panca con i piedi ben appoggiati a terra e un bilanciere appoggiato sul dorso alto.",
+    "Mantieni la schiena dritta e il petto in fuori.",
+    "Fletti lentamente in avanti dalle anche con la schiena piana, abbassando il busto verso terra.",
+    "Fai una pausa per un momento in basso, poi spingi dai talloni per tornare alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere seduto good morning"
+  ],
+  "sourceHash": {
+    "name": "3aa6a75047247c811b637b3ed1b03a04bdf9e8d9e1c289479b05e826b8a41900",
+    "instructions": "a00cf47859b7a6da12173e9f8b78ff7f61dab09b7980d2c97d58c3e6e85fa15b"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Dip da seduto a leva",
+  "instructions": [
+    "Regola l'altezza del sedile in modo che i piedi siano piatti a terra e le ginocchia a un angolo di 90 gradi.",
+    "Afferra le maniglie con i palmi rivolti in basso e le braccia completamente distese.",
+    "Abbassa lentamente il corpo piegando i gomiti, mantenendo i gomiti che si muovono indietro, finché le braccia non sono parallele al suolo.",
+    "Fai una pausa per un momento, quindi spingi il corpo di nuovo in alto fino alla posizione di partenza distendendo le braccia."
+  ],
+  "aliases": [
+    "macchina seduto dip"
+  ],
+  "sourceHash": {
+    "name": "3052151c0bf39bcea696c7b0eb2e8a0a6d02df3e0f6c1d2fcdba69c9b18069f6",
+    "instructions": "4d9aba03aa549573a434281a05403b055504a35b8704e3c5949e52e691b7a9d7"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Supino declinado com pegada reversa com barra",
+  "instructions": [
+    "Deite-se em um banco declinado com os pés presos e a cabeça mais baixa que os quadris, retraindo as escápulas.",
+    "Segure a barra com pegada reversa, um pouco mais afastada que a largura dos ombros.",
+    "Retire a barra do suporte e abaixe-a lentamente em direção ao peitoral, mantendo os cotovelos junto ao corpo a 45 graus.",
+    "Faça uma pausa por um momento na parte inferior, depois empurre pelo peitoral para empurrar a barra de volta à posição inicial."
+  ],
+  "aliases": [
+    "barra inverso pegada declinado banco press"
+  ],
+  "sourceHash": {
+    "name": "0b3a5644f9772080ae793ed52fb13ddcf2a87d320411c7ec4f15cdb9a52724c4",
+    "instructions": "c2107942c90fe473435e247b9874b50a75ff59a5c9e8cfaf017598c618bc3273"
+  }
+}

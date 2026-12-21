@@ -1,0 +1,17 @@
+{
+  "name": "Développé couché prise large avec barre",
+  "instructions": [
+    "Allongez-vous à plat sur un banc avec les pieds à plat au sol, rétractez vos omoplates et pressez votre dos contre le banc.",
+    "Saisissez la barre en prise large, légèrement plus écartée que la largeur d'épaules.",
+    "Soulevez la barre du rack et tenez-la directement au-dessus de vos pectoraux avec les bras complètement tendus.",
+    "Descendez lentement la barre vers vos pectoraux, en gardant les coudes légèrement écartés vers l'extérieur.",
+    "Faites une pause un instant lorsque la barre touche vos pectoraux, puis poussez avec vos pectoraux pour la remonter à la position de départ."
+  ],
+  "aliases": [
+    "barre large banc développé"
+  ],
+  "sourceHash": {
+    "name": "62d1254f86f3f59973d122d2f5f40346f0208998c25cac3e93f00850c7d9d256",
+    "instructions": "cbb68e9b869ccf80d8e640c80a721f4b7ca45da1e24c49667a0e35c4b5996f5a"
+  }
+}

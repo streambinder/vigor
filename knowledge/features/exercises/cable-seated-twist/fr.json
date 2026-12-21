@@ -1,0 +1,18 @@
+{
+  "name": "Twist assis à la poulie",
+  "instructions": [
+    "Asseyez-vous sur une poulie, pieds à plat au sol et genoux légèrement fléchis",
+    "Tenez la poignée de la poulie à deux mains et tendez les bras tendus devant vous",
+    "Gardez la sangle abdominale engagée, faites lentement pivoter le torse d'un côté, en tirant la poulie en travers du corps",
+    "Faites une pause un instant à la fin de l'amplitude de mouvement, puis pivotez lentement pour revenir à la position de départ",
+    "Répétez de l'autre côté",
+    "Continuez en alternant les côtés pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "poulie assis rotation"
+  ],
+  "sourceHash": {
+    "name": "74bfa382025249c16c87c226e14b5ef646522789050ee28a52917460e8f352b9",
+    "instructions": "5a5a19630a791f190867afa07cef9ed32695cac0ada7bbfd86d1259670e5e70b"
+  }
+}

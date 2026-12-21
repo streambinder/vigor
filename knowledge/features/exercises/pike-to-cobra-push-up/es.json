@@ -1,0 +1,19 @@
+{
+  "name": "Flexión de pica a cobra",
+  "instructions": [
+    "Empieza en posición de flexión con las manos ligeramente más anchas que la anchura de los hombros, los pies juntos y el cuerpo en línea recta.",
+    "Activa el core y levanta las caderas hacia el techo, formando una V invertida con el cuerpo.",
+    "Baja la parte superior del cuerpo hacia el suelo flexionando los codos, manteniéndolos cerca del cuerpo.",
+    "Al bajar, desplaza el peso hacia adelante y pasa a la postura de la cobra estirando los brazos y levantando el pecho.",
+    "Invierte el movimiento flexionando los codos y bajando el pecho de nuevo hacia el suelo.",
+    "Empuja con las manos para volver a la posición de V invertida.",
+    "Baja las caderas de nuevo para volver a la posición inicial de flexión."
+  ],
+  "aliases": [
+    "pica cobra empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "72776f35b2d76ea03ff1e4bfa329d7149bc7067369561190a680d3f686c1f108",
+    "instructions": "1188b372d1db13a095230f0389fef1d86cff595d51b66b493125983f25e3dbfa"
+  }
+}

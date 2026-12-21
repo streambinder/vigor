@@ -1,0 +1,16 @@
+{
+  "name": "Supino com faixa elástica",
+  "instructions": [
+    "Ancore a faixa elástica atrás das costas ou envolva-a ao redor das costas.",
+    "Segure as manoplas na altura do peitoral, mantendo as escápulas retraídas.",
+    "Empurre para a frente pelo peitoral até os braços estendidos.",
+    "Volte com controle, controlando o retorno."
+  ],
+  "aliases": [
+    "elástico peito press"
+  ],
+  "sourceHash": {
+    "name": "5fc4f70489f663a38fe2b74770828743d0129e829dcbeb2a5531615815f86f53",
+    "instructions": "18a7f31d04809e3a32d54e3f7da457b8af38ce92ed74bb2ea2f1cc57d18cc56c"
+  }
+}

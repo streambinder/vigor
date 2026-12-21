@@ -1,0 +1,16 @@
+{
+  "name": "Serra corporal com rolo",
+  "instructions": [
+    "Comece em posição de prancha com os antebraços no rolo e o corpo em linha reta",
+    "Contraia o core e role lentamente o rolo para frente, estendendo o corpo o máximo que puder mantendo o controle",
+    "Faça uma pausa por um momento no ponto mais distante e depois role lentamente o rolo de volta em direção à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "rolo corpo serra"
+  ],
+  "sourceHash": {
+    "name": "53442b92b50849408f56d7829b1e303005e38034a7c1162681de21b978ef63b9",
+    "instructions": "8ec4daf09b04876b9b22a664da1e603b909ec7d7aa733ee0b73f54175833c0f6"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Sit-Up avec Développé à la Barre",
+  "instructions": [
+    "Allongez-vous sur le dos sur un tapis, genoux fléchis et pieds à plat au sol.",
+    "Tenez la barre en prise en pronation, posée sur vos pectoraux.",
+    "Gainer la sangle abdominale et engagez vos abdos pendant que vous soulevez lentement le haut du corps du sol, en vous enroulant vers l'avant jusqu'à ce que votre torse soit à un angle de 45 degrés.",
+    "Poussez la barre vers le haut en position haute et faites une pause un instant, puis contrôlez la descente pendant que vous descendez lentement le haut du corps pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "barre développé assis haut"
+  ],
+  "sourceHash": {
+    "name": "7b1300518eef05df7ffe30bb16ab35c8432b120d829f8a95bf03883870d1280d",
+    "instructions": "2c4f5f1f07636aedec701471d6fab85a70618a1756990132c852030e83f6998b"
+  }
+}

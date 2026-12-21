@@ -1,0 +1,17 @@
+{
+  "name": "Flexión en pica con fitball",
+  "instructions": [
+    "Empieza en posición de flexión con las manos en el suelo y las espinillas apoyadas en la pelota de estabilidad.",
+    "Activa el core y eleva las caderas hacia el techo, rodando la pelota hacia las manos.",
+    "Mantén las piernas rectas y el cuerpo en posición de pica, formando una V invertida.",
+    "Flexiona los codos a 45 grados y baja la parte superior del cuerpo hacia el suelo, manteniendo la cabeza en línea con las manos.",
+    "Empuja con las manos y extiende los brazos para volver a la posición inicial."
+  ],
+  "aliases": [
+    "balón pica empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "dc4c1eeaab5e1a7acd5532d0feb4c743d3527af9654dfb2869e3685f41a1f6fb",
+    "instructions": "78a06c2d6f4f6597bccb1cf28e488f961c57d3fd4f600f20fd3e7f028c6ab147"
+  }
+}

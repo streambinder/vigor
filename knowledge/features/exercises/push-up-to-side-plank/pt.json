@@ -1,0 +1,18 @@
+{
+  "name": "Flexão de Braço para Prancha Lateral",
+  "instructions": [
+    "Comece em uma posição de flexão de braço com as mãos afastados na largura dos ombros e o corpo em linha reta.",
+    "Abaixe o corpo flexionando os cotovelos a 45 graus, mantendo o core contraído até o peitoral tocar o chão.",
+    "Empurre de volta à posição inicial.",
+    "Transfira o peso para a mão esquerda e rotacione o corpo para a direita, levantando o braço direito em direção ao teto.",
+    "Segure a posição de prancha lateral por alguns segundos, depois volte à posição inicial.",
+    "Repita a flexão de braço e a prancha lateral no lado oposto, continuando a alternar os lados."
+  ],
+  "aliases": [
+    "empurrada cima lateral prancha"
+  ],
+  "sourceHash": {
+    "name": "b607bd26cb7b8bbb18c49b318654d168fb39452dfb8ce46ee898db5a90f9dfd4",
+    "instructions": "0c0225e4bacfdc8ffed180c397b11a18fc3f459ac5ca2eb3873e75fbc1995931"
+  }
+}

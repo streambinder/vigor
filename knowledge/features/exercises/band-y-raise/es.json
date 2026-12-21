@@ -1,0 +1,17 @@
+{
+  "name": "Elevación en Y con banda elástica",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y sujeta la banda elástica al frente de los muslos con las palmas mirando hacia adentro",
+    "Mantén los brazos rectos y levántalos hacia arriba y hacia afuera a los lados, formando una 'Y' con tu cuerpo",
+    "Aprieta los omóplatos en la parte superior del movimiento",
+    "Baja lentamente los brazos de nuevo a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "banda y elevación"
+  ],
+  "sourceHash": {
+    "name": "43adce6cc86ea77eaf9837b6e4ac417af38fee4dfb27862ba185091992ccd707",
+    "instructions": "60ca9662d5a28fdc65d23044f145b9e1cb935cd4f3da5ea204d977c0c6a934c8"
+  }
+}

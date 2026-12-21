@@ -1,0 +1,16 @@
+{
+  "name": "Frontkniebeuge mit Langhantel und Bank",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und der Langhantel auf deiner oberen Brust, knapp unter deinem Schlüsselbein.",
+    "Halte die Langhantel im Obergriff, halte deine Ellenbogen oben und deine Oberarme parallel zum Boden.",
+    "Spanne deinen Core an und senke dich in eine Kniebeuge, indem du deine Knie und Hüften beugst, deine Knie über deine Zehen nach außen drückst und deinen Rücken gerade und deine Brust raus hältst.",
+    "Mache unten eine kurze Pause, drücke dich dann über deine Fersen zurück zur Startposition."
+  ],
+  "aliases": [
+    "Langhantel Bank vorne Kniebeuge"
+  ],
+  "sourceHash": {
+    "name": "1d24090eb5e221f4e0f01e30bd7b6a4133f0c34d87a2a94e09abd51e793cacbc",
+    "instructions": "7fd649fe5cbf467233cb990941ef6b0667b56b0a15c971e8497595b60033cbab"
+  }
+}

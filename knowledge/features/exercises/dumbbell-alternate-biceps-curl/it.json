@@ -1,0 +1,17 @@
+{
+  "name": "Curl per bicipiti alternato con manubri",
+  "instructions": [
+    "Stai in piedi dritto con un manubrio in ciascuna mano, palmi rivolti in avanti e braccia completamente distese.",
+    "Mantenendo la parte superiore delle braccia ferma e i gomiti bloccati lungo i fianchi, espira e solleva un peso senza oscillarlo, contraendo i bicipiti.",
+    "Continua a sollevare il manubrio finché i bicipiti sono completamente contratti e il manubrio è all'altezza delle spalle.",
+    "Mantieni la posizione contratta per una breve pausa mentre contrai i bicipiti.",
+    "Inspira e abbassa lentamente il manubrio tornando alla posizione di partenza, poi ripeti con l'altro braccio, alternando le braccia."
+  ],
+  "aliases": [
+    "manubrio alternato bicipiti curl"
+  ],
+  "sourceHash": {
+    "name": "3415ca5a46beb7e36d26458aeb176107e1c81daae9a68719e5a176bd3c20cc3d",
+    "instructions": "f956bfbf7edf8e71810a5e3afa163168fd363a21b5f153a01241255f22ebfaac"
+  }
+}

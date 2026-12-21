@@ -1,0 +1,19 @@
+{
+  "name": "Windmill kettlebell double",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules, tenant un kettlebell dans votre main droite",
+    "Tendre votre bras droit au-dessus de la tête, en gardant les yeux sur le kettlebell",
+    "Tourner votre pied gauche de 45 degrés vers la gauche et votre pied droit de 90 degrés vers la droite",
+    "Vous pencher à la taille vers la gauche, en gardant votre bras droit tendu au-dessus de la tête",
+    "Descendre le kettlebell vers le sol, en atteignant vers votre pied gauche",
+    "Pause un instant, puis engager votre sangle abdominale et pousser dans votre pied droit pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité, puis changer de côté"
+  ],
+  "aliases": [
+    "kettlebell double moulin"
+  ],
+  "sourceHash": {
+    "name": "f059b7dac994805dbace601fa37aa5f411e3c538d3df1147cf769d4e0b4a6db9",
+    "instructions": "0c81d2c4c08d50bebfe4f36951efbd48327cf71bd1fa1ec8501c952bd585cb61"
+  }
+}

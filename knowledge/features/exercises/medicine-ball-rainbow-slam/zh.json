@@ -1,0 +1,13 @@
+{
+  "name": "药球彩虹砸球",
+  "instructions": [
+    "将球举过头顶至一侧",
+    "将球以弧线越过头顶，砸向另一侧",
+    "捡起球并反向做弧线动作",
+    "继续交替两侧"
+  ],
+  "sourceHash": {
+    "name": "1098df03a1177ddabdc3c081c0a75af391c7171018f08b6cea51955cee9e1a0c",
+    "instructions": "15623846cfe450d4483d4eda59988b1c93fbe6392b1b2f0d5d394297edf6937b"
+  }
+}

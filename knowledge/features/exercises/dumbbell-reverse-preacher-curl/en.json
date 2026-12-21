@@ -1,0 +1,31 @@
+{
+  "id": "dumbbell-reverse-preacher-curl",
+  "name": "Dumbbell Reverse Preacher Curl",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a preacher bench with your upper arms resting on the pad and your chest against the support.",
+    "Hold a dumbbell in each hand with an underhand grip, palms facing up.",
+    "Keeping your upper arms stationary, exhale and curl the dumbbells without swinging the weight, contracting your biceps until they are fully contracted and the dumbbells are at shoulder level.",
+    "Hold the contracted position for a brief pause as you squeeze your biceps.",
+    "Inhale and slowly lower the dumbbells back to the starting position."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

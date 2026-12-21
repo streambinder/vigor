@@ -1,0 +1,31 @@
+{
+  "id": "resistance-band-seated-biceps-curl",
+  "name": "Resistance Band Seated Biceps Curl",
+  "equipment": [
+    "resistance band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a chair or bench with your back straight and feet flat on the ground.",
+    "Hold the resistance band with an underhand grip, palms facing up, and arms extended down by your sides.",
+    "Keeping your upper arms stationary and elbows pinned at your sides, exhale and curl the resistance band up towards your shoulders without swinging.",
+    "Pause for a moment at the top, squeezing your biceps.",
+    "Inhale and slowly lower the resistance band back to the starting position."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

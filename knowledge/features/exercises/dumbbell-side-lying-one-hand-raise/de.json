@@ -1,0 +1,17 @@
+{
+  "name": "Einarmiges Heben in Seitenlage mit Kurzhantel",
+  "instructions": [
+    "Liege auf deiner Seite mit gestreckten Beinen und deinem Kopf von deinem Arm gestützt",
+    "Halte eine Kurzhantel in deiner oberen Hand mit der Handfläche nach unten",
+    "Halte deinen Arm gerade und hebe die Kurzhantel bis auf Schulterhöhe",
+    "Mache oben eine Pause und senke die Kurzhantel dann langsam zurück zur Startposition",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen, dann die Seite wechseln"
+  ],
+  "aliases": [
+    "Kurzhantel seitig liegend ein Hand Heben"
+  ],
+  "sourceHash": {
+    "name": "19a4e9d39e3d619b9bba791ce7743597bd59be664b51fcf754d1f9e1f4a1b164",
+    "instructions": "46413b98c30694492f182f276020e88977c747a3ab593e7a6f54434c5a699654"
+  }
+}

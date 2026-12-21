@@ -1,0 +1,30 @@
+{
+  "id": "cable-overhead-tricep-extension",
+  "name": "Cable Overhead Tricep Extension",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Set cable high and face away",
+    "Hold rope behind head with elbows bent",
+    "Extend elbows pressing hands forward and up",
+    "Return with control"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

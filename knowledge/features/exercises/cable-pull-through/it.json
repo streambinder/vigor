@@ -1,0 +1,16 @@
+{
+  "name": "Pull through ai cavi",
+  "instructions": [
+    "Imposta il cavo in basso e voltati di spalle alla macchina",
+    "Passa tra le gambe e afferra la maniglia a corda",
+    "Spingi le anche in avanti tirando il cavo tra le gambe",
+    "Fletti le anche indietro con controllo e ripeti"
+  ],
+  "aliases": [
+    "cavo trazione"
+  ],
+  "sourceHash": {
+    "name": "3ba4c09f8dd6b2eebc22c59af4c97223591dd296bfbdd1cc6f5e1714e42df0e4",
+    "instructions": "dcc4e8432da622217d469f61556bd08d963b11611d97cdbe9103932181abcef1"
+  }
+}

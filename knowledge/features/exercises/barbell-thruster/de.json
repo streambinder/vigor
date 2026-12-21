@@ -1,0 +1,17 @@
+{
+  "name": "Langhantel Thruster",
+  "instructions": [
+    "Beginne stehend mit deinen Füßen schulterbreit auseinander und halte eine Langhantel auf Schulterhöhe im Obergriff",
+    "Senke dich in eine Kniebeuge-Position ab, indem du deine Knie beugst und deine Hüften nach hinten drückst",
+    "Wenn du die untere Position der Kniebeuge erreichst, drücke explosiv über deine Fersen, um aufzustehen, und drücke gleichzeitig die Langhantel über Kopf",
+    "Senke die Langhantel zurück auf Schulterhöhe ab, während du dich zurück in die Kniebeuge-Position absenkst",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "Langhantel Thruster"
+  ],
+  "sourceHash": {
+    "name": "df184c6ea997c9f88bea089aa7579869ae27c07e44987ef99a5fc5ded836ac29",
+    "instructions": "ac93f632cd69a5900f4353eb8060208e7de2e92398c0f6b9e2ba2fdd9d259cab"
+  }
+}

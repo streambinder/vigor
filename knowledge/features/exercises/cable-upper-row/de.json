@@ -1,0 +1,19 @@
+{
+  "name": "Upper Row am Kabelzug",
+  "instructions": [
+    "Befestige eine gerade Stange an einem Kabelzug auf Brusthöhe.",
+    "Stehe mit Blick zur Maschine, deine Füße schulterbreit auseinander.",
+    "Greife die Stange im Obergriff, Hände etwas weiter als schulterbreit auseinander.",
+    "Halte deinen Rücken gerade, deine Brust raus und deinen Core angespannt.",
+    "Ziehe die Stange zu deiner oberen Brust und spanne deine Schulterblätter zusammen.",
+    "Mache oben in der Bewegung eine Pause für einen Moment.",
+    "Lasse die Stange langsam zurück zur Startposition und kontrolliere die Rückkehr."
+  ],
+  "aliases": [
+    "Kabelzug oberer Rudern"
+  ],
+  "sourceHash": {
+    "name": "e3e95c763d5e9dd3628b47da4b491a483c5b225128818d3e5d1f6fd46d275c6a",
+    "instructions": "9b7450e5aaf887ccc9febc6df24995f8d0446f054730272b249ef5ccfe32b020"
+  }
+}

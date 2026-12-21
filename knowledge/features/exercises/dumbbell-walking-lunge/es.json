@@ -1,0 +1,16 @@
+{
+  "name": "Zancada caminando con mancuernas",
+  "instructions": [
+    "Sostén las mancuernas a los lados del cuerpo y mantén el torso erguido.",
+    "Da un paso al frente en una zancada, manteniendo la rodilla delantera sobre el tobillo.",
+    "Empuja con el talón delantero para dar el paso a la siguiente zancada, manteniendo la rodilla delantera sobre el tobillo en cada paso.",
+    "Continúa caminando para las repeticiones."
+  ],
+  "aliases": [
+    "mancuerna caminando zancada"
+  ],
+  "sourceHash": {
+    "name": "cd3e65efec98e6102c1b955c8bfc92e32ab265ebf6cf386228f980c543bd9e61",
+    "instructions": "694040b1b7c7f7ae4c9205afc0198da7504de69fbd280a045451a0e436d49cf5"
+  }
+}

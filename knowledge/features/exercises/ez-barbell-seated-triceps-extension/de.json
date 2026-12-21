@@ -1,0 +1,17 @@
+{
+  "name": "Trizepsstrecken sitzend mit EZ-Langhantel",
+  "instructions": [
+    "Setze dich auf eine Bank mit deinem Rücken gerade und den Füßen flach auf dem Boden.",
+    "Halte die EZ-Langhantel im Obergriff, Hände schulterbreit auseinander.",
+    "Hebe die Langhantel über Kopf und strecke deine Arme vollständig.",
+    "Halte deine Oberarme ruhig und kontrolliere die Rückbewegung, während du die Langhantel hinter deinen Kopf absenkst, indem du deine Ellenbogen beugst.",
+    "Mache eine kurze Pause und hebe die Langhantel dann zurück in die Startposition, indem du deine Arme streckst, und spanne deinen Trizeps bei vollständiger Streckung an."
+  ],
+  "aliases": [
+    "ez Langhantel sitzend Trizeps Streckung"
+  ],
+  "sourceHash": {
+    "name": "897b64c615e47537d01481cef8796ccab558fc770e7ecc26cd3b650df669a703",
+    "instructions": "8823e43e42ab3f41c5c407f904eddf8878c46573ec68cf08703815bb275cb06f"
+  }
+}

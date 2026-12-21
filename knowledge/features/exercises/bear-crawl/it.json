@@ -1,0 +1,16 @@
+{
+  "name": "Bear crawl",
+  "instructions": [
+    "Parti a quattro zampe con le mani direttamente sotto le spalle e le ginocchia direttamente sotto le anche.",
+    "Solleva leggermente le ginocchia dal pavimento, mantenendole vicine al pavimento, la schiena piatta e il core contratto.",
+    "Muovi contemporaneamente la mano destra e il piede sinistro in avanti, seguiti dalla mano sinistra e dal piede destro.",
+    "Continua a gattonare in avanti, alternando i movimenti di mani e piedi a ritmo costante e mantenendo il core contratto per la distanza o il tempo desiderato."
+  ],
+  "aliases": [
+    "bear strisciata"
+  ],
+  "sourceHash": {
+    "name": "57a41f0cfec0415377437e8286d000d01cf4565a8f2b95cc87c98de122c9f66f",
+    "instructions": "d44c3b2c4b82feb5a2988241aae3bb7411d98cc39b3f43491e706b57d3bb9aed"
+  }
+}

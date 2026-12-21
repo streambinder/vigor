@@ -1,0 +1,16 @@
+{
+  "name": "Hip thrust à la machine Smith",
+  "instructions": [
+    "Asseyez-vous, le dos contre le banc et la barre au-dessus des hanches, en gardant le menton rentré.",
+    "Poussez dans les talons pour relever vos hanches.",
+    "Contractez fort vos fessiers en haut.",
+    "Descendez de façon contrôlée."
+  ],
+  "aliases": [
+    "smith machine hanche poussée"
+  ],
+  "sourceHash": {
+    "name": "c70987c714408e35d4da27a76f018196e53fabd15c6d8ef2bf1ae4e265f3cc7c",
+    "instructions": "761de7dfe1565922b37269ab81e184560d241e1268f6ef980f0644ae2a3db32d"
+  }
+}

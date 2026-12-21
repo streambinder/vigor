@@ -1,0 +1,17 @@
+{
+  "name": "Développé couché prise serrée avec barre",
+  "instructions": [
+    "Allongé à plat sur un banc, pieds à plat au sol, rétracter les omoplates et plaquer le dos contre le banc.",
+    "Saisir la barre en prise serrée, légèrement plus étroite que la largeur d'épaules.",
+    "Sortir la barre du rack et la descendre lentement jusqu'au milieu des pectoraux, en gardant les coudes près du corps.",
+    "Faire une pause un instant quand la barre touche les pectoraux.",
+    "Repousser la barre jusqu'à la position de départ, en tendant complètement les bras."
+  ],
+  "aliases": [
+    "barre serré prise banc développé"
+  ],
+  "sourceHash": {
+    "name": "8ec28081cf6ad87154c75ebe79e5fe3143c230242983bf757b62f06267d50c42",
+    "instructions": "cd0e734c3c4f51e7885812cec58b519de7f377b013d1937d27b4da32c7b397c3"
+  }
+}

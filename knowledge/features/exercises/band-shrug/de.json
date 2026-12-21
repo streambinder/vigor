@@ -1,0 +1,16 @@
+{
+  "name": "Band Schulterheben",
+  "instructions": [
+    "Stehe mit den Füßen schulterbreit auseinander, lege das Band unter deine Füße und halte die Enden mit deinen Händen.",
+    "Halte deine Arme gerade und entspannt, wobei das Band vor deinen Oberschenkeln hängt.",
+    "Hebe deine Schultern gerade nach oben, ohne sie zu rollen, und hebe das Band so hoch wie möglich.",
+    "Halte oben einen Moment die Anspannung und senke dann deine Schultern kontrolliert zur Startposition."
+  ],
+  "aliases": [
+    "Band Schulterheben"
+  ],
+  "sourceHash": {
+    "name": "f06c866c2847c75da9af56f23180b1a3bb91b1fc5ab130dfc3c1e6b1eb8bbeb5",
+    "instructions": "3ade4d53532dc248a0905e1601713c866e53ffbeabb2ced0e14cfb2b71c4f010"
+  }
+}

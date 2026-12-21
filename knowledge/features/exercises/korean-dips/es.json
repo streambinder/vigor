@@ -1,0 +1,17 @@
+{
+  "name": "Fondos coreanos",
+  "instructions": [
+    "Colócate entre dos barras paralelas.",
+    "Extiende los brazos y soporta el peso corporal.",
+    "Baja el cuerpo flexionando los codos, manteniéndolos hacia atrás, hasta que los brazos superiores estén paralelos al suelo.",
+    "Haz una pausa un momento.",
+    "Empújate de nuevo a la posición inicial estirando los brazos."
+  ],
+  "aliases": [
+    "korean fondos"
+  ],
+  "sourceHash": {
+    "name": "040a5bb09f2a63e2b794fc640f3aa6a12e2f4a32ab623a03a108d760408f6370",
+    "instructions": "7cd8856da0f1c5e3611997ed9df8e3e23e87e857e546ae2f6537cf795d928bd1"
+  }
+}

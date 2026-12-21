@@ -1,0 +1,35 @@
+{
+  "id": "lever-kneeling-leg-curl",
+  "name": "Lever Kneeling Leg Curl",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Adjust the machine to fit your body and select the desired weight.",
+    "Kneel on the machine facing downwards, with your knees resting on the pad and your feet secured under the footpads.",
+    "Grasp the handles or the sides of the machine for stability.",
+    "Keeping your upper body stationary, exhale and curl your legs up towards your glutes by flexing your knees, without swinging the weight.",
+    "Pause for a moment at the top of the movement, squeezing your hamstrings.",
+    "Inhale and slowly lower your legs back to the starting position, fully extending your knees."
+  ],
+  "difficulty": 10,
+  "is_mobility": false,
+  "mode": "reps"
+}

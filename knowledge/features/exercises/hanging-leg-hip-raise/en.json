@@ -1,0 +1,36 @@
+{
+  "id": "hanging-leg-hip-raise",
+  "name": "Hanging Leg Hip Raise",
+  "equipment": [
+    "pull-up bar"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "back"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Hang from a pull-up bar with your arms fully extended and your palms facing away from you",
+    "Engage your core and lift your legs up by flexing your hips and knees until your thighs are parallel to the ground",
+    "Pause for a moment at the top, then slowly lower your legs back down to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps",
+  "patterns": [
+    "overhead-hanging"
+  ]
+}

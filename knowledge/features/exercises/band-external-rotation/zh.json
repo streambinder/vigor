@@ -1,0 +1,16 @@
+{
+  "name": "弹力带外旋",
+  "instructions": [
+    "手臂贴在身体两侧，在肘部处握住弹力带",
+    "肘部弯曲90度",
+    "克服阻力将前臂向外旋转",
+    "受控地返回"
+  ],
+  "aliases": [
+    "弹力带 外侧 旋转"
+  ],
+  "sourceHash": {
+    "name": "efa901439d40e39936abcbbbdebdee22c8ffdd3c644fa96c6efc69c3b0489f34",
+    "instructions": "fccedb7ee7adcc3a40e5caa554204d38075014a6f1ed6988dcad6bc9b1f93bdc"
+  }
+}

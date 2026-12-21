@@ -1,0 +1,16 @@
+{
+  "name": "Plancha larga mantenida",
+  "instructions": [
+    "Colócate en posición de plancha estándar sobre los antebrazos o las manos",
+    "Mantén una línea recta desde la cabeza hasta los talones",
+    "Activa el core y los glúteos en todo momento",
+    "Mantén durante el tiempo prescrito"
+  ],
+  "aliases": [
+    "plancha"
+  ],
+  "sourceHash": {
+    "name": "a0cd36690ca3b4470d74f8f8db44b7c3a79aa04d5371d892ce196509ce9ba219",
+    "instructions": "fb44bf31bc5cd78e8c6e46d2a7c491d0c976cb1de0f65f9159977207d67c59b4"
+  }
+}

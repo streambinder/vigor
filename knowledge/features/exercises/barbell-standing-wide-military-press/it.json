@@ -1,0 +1,16 @@
+{
+  "name": "Military press in piedi con bilanciere presa larga",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle, contrai il core e contrai i glutei, e tieni il bilanciere con presa prona leggermente più larga della larghezza spalle.",
+    "Solleva il bilanciere all'altezza delle spalle, mantenendo i gomiti leggermente davanti alla barra.",
+    "Spingi il bilanciere dritto sopra la testa, distendendo completamente le braccia.",
+    "Controlla la discesa mentre abbassi il bilanciere all'altezza delle spalle."
+  ],
+  "aliases": [
+    "bilanciere in piedi largo militare spinta"
+  ],
+  "sourceHash": {
+    "name": "087949e6262eedcb70b2b15c52d01f8c4b09393c1f6d870861cf3fb6a47fa3a5",
+    "instructions": "ea17b23ca6b491adbe159b91fba3879a0148922b7fb1e2db641cc7b25ea6e125"
+  }
+}

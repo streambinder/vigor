@@ -1,0 +1,19 @@
+{
+  "name": "Pushdown per tricipiti ai cavi (barra a V)",
+  "instructions": [
+    "Collega una barra a V alla macchina ai cavi nella posizione più alta.",
+    "Mettiti in piedi di fronte alla macchina ai cavi con i piedi alla larghezza spalle.",
+    "Afferra la barra a V con una presa prona, palmi rivolti in basso e mani alla larghezza spalle.",
+    "Mantieni i gomiti stretti lungo i fianchi e le braccia superiori ferme durante tutto l'esercizio.",
+    "Attiva i tricipiti ed espira mentre spingi la barra a V verso il basso finché le braccia sono completamente distese.",
+    "Fai una pausa per un momento in basso nel movimento, contraendo i tricipiti in completa estensione.",
+    "Inspira mentre torni lentamente con la barra a V alla posizione di partenza, controllando il ritorno."
+  ],
+  "aliases": [
+    "cavo tricipiti pushdown v sbarra"
+  ],
+  "sourceHash": {
+    "name": "e8e96bc0f1bd1f6d2d64e57fdd472aa946be96999230aa2645b66a9fae99501b",
+    "instructions": "afacf166fb0c9b7dade50b8651565500b59669df626615133f91ba2071790cc3"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Kettlebell Clean",
+  "instructions": [
+    "Comece com o kettlebell entre as pernas.",
+    "Impulsione com os quadris para balançar o kettlebell para cima, mantendo-o próximo ao corpo e usando o impulso do quadril, não a puxada do braço.",
+    "Pegue-o suavemente na posição de rack no ombro.",
+    "Abaixe-o e repita."
+  ],
+  "aliases": [
+    "kettlebell arremesso"
+  ],
+  "sourceHash": {
+    "name": "5e8f1ca24aaf4df7adf4d9ff9bd0d62fe45d2f29c0f80abea4be30b5e462796a",
+    "instructions": "8bad11f3ce2b884cb797e9a49a3f315cb8530ea30d218390738488407f194388"
+  }
+}

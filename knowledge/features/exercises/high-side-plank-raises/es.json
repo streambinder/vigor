@@ -1,0 +1,16 @@
+{
+  "name": "Elevaciones en plancha lateral alta",
+  "instructions": [
+    "Ponte en posición de plancha lateral sobre la mano (no el antebrazo)",
+    "Baja la cadera hacia el suelo",
+    "Levanta la cadera de vuelta a una posición alineada o por encima de la alineación",
+    "Repite las repeticiones indicadas, luego cambia de lado"
+  ],
+  "aliases": [
+    "alto lateral plancha elevaciones"
+  ],
+  "sourceHash": {
+    "name": "5b62923387ef79fbeb09164e2f2e2b8d6d9f95e02729d71dccdd5778c812dd1e",
+    "instructions": "3f7b68c66b290b781858c66030495b536f83bdcd7b75891ddbc7dacd6f5c1bd0"
+  }
+}

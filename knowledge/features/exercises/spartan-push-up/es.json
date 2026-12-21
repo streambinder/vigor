@@ -1,0 +1,16 @@
+{
+  "name": "Flexión espartana",
+  "instructions": [
+    "Empieza con una mano adelantada y una mano atrasada (escalonadas)",
+    "Baja el cuerpo hasta el suelo",
+    "Empuja hacia arriba explosivamente y cambia la posición de las manos en el aire",
+    "Aterriza con la mano contraria escalonada y repite"
+  ],
+  "aliases": [
+    "spartan empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "eaefab52204307e95459fb37d9a4c9e6687c9660952fa10508b31579fc44d06a",
+    "instructions": "aa27d38cff79238c9b174ce04d6a66ce8e8231766bc0d44b6e9ef5cf610156fc"
+  }
+}

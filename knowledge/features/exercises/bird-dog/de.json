@@ -1,0 +1,17 @@
+{
+  "name": "Bird Dog",
+  "instructions": [
+    "Starte im Vierfüßlerstand mit Händen direkt unter Schultern und Knien unter Hüften.",
+    "Halte deine Wirbelsäule neutral und spanne deinen Core durchgehend an.",
+    "Strecke gleichzeitig deinen rechten Arm nach vorne und dein linkes Bein nach hinten, bis beide parallel zum Boden sind.",
+    "Halte kurz, halte deine Hüften und Schultern auf einer Höhe und quadratisch zum Boden, ohne zu drehen.",
+    "Kehre kontrolliert zur Startposition zurück, dann wiederhole auf der gegenüberliegenden Seite, strecke deinen linken Arm und dein rechtes Bein aus und wechsle weiter die Seiten ab."
+  ],
+  "aliases": [
+    "Vogel dog"
+  ],
+  "sourceHash": {
+    "name": "088faa05b0b95d31ae513bf80c4af3d402f5e2e01821fa74e88ee000a08ef1ff",
+    "instructions": "f676f44a3ee209fd134f267a7dad5f94c02dbc2621eb4472ef66aec2dbf3b946"
+  }
+}

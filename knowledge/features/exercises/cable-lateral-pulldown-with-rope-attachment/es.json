@@ -1,0 +1,19 @@
+{
+  "name": "Jalón lateral en polea (con cuerda)",
+  "instructions": [
+    "Conecta una cuerda a la máquina de polea en una posición alta.",
+    "Ponte de pie frente a la máquina con los pies a la anchura de los hombros.",
+    "Agarra la cuerda con agarre prono, palmas enfrentadas.",
+    "Mantén la espalda recta e inclínate ligeramente hacia atrás.",
+    "Tira de la cuerda hacia abajo hacia los lados, aprieta los omóplatos.",
+    "Pausa un momento abajo del movimiento, aprieta los dorsales.",
+    "Suelta lentamente la tensión y permite que la cuerda vuelva a la posición inicial."
+  ],
+  "aliases": [
+    "polea lateral jalón cuerda"
+  ],
+  "sourceHash": {
+    "name": "1266fcca4fece6ed09d56e6eda9d9d1b26248c1c84c44e2dbf20327e97d440e5",
+    "instructions": "ce13f2d2d72aeb24204dfacf4e71ffbb3d340968336d9116fecbc06317aa1c62"
+  }
+}

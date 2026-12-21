@@ -1,0 +1,16 @@
+{
+  "name": "片脚アドバンスドフロントレバー",
+  "instructions": [
+    "フロントレバーの姿勢でバーにぶら下がる",
+    "片脚を完全に伸ばし、もう一方を90度に曲げる",
+    "背中を床と平行に保つ",
+    "指定された時間ホールドする"
+  ],
+  "aliases": [
+    "ワン レッグ アドバンスド フロント マシン"
+  ],
+  "sourceHash": {
+    "name": "b693dfd2d6a77e50723fcaf9f6c39618e90a131346cf71f46589afdfff33ed0a",
+    "instructions": "1d903e44f9c03dd2f620c9bbfe15ceeda6c6bfab54eb89c706dd28b3dd1e0209"
+  }
+}

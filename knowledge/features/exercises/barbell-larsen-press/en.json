@@ -1,0 +1,31 @@
+{
+  "id": "barbell-larsen-press",
+  "name": "Barbell Larsen Press",
+  "equipment": [
+    "barbell",
+    "bench"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "chest"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Bench press with legs extended off floor",
+    "Eliminates leg drive",
+    "Requires greater chest and core activation",
+    "Lower and press with control"
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

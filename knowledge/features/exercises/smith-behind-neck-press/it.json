@@ -1,0 +1,20 @@
+{
+  "name": "Press Dietro la Nuca al Multipower",
+  "instructions": [
+    "Regola l'altezza del sedile del multipower in modo che la barra sia all'altezza delle spalle",
+    "Stai in piedi con i piedi alla larghezza spalle e le ginocchia leggermente flesse",
+    "Afferra la barra con presa prona, leggermente più larga della larghezza spalle",
+    "Solleva la barra dal rack e fai un passo indietro, mantenendo una posizione stabile",
+    "Abbassa la barra dietro la nuca, mantenendo i gomiti rivolti in avanti",
+    "Spingi la barra sopra la testa finché le braccia sono completamente distese",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente la barra e torna alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "smith dietro collo spinta"
+  ],
+  "sourceHash": {
+    "name": "54e10d0d7f6d7aad4446d61c729419008f3ca08e42b7b6268044d19cdb767d28",
+    "instructions": "a4a4c7fb9eb4f43424a9e30f6df529eeae55ace0f4725ba6b072b82187c33cff"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Extension triceps à un bras avec haltère (sur banc)",
+  "instructions": [
+    "Asseyez-vous sur un banc, dos droit et pieds à plat au sol.",
+    "Tenez un haltère dans une main et placez votre autre main sur le banc pour vous soutenir.",
+    "Montez l'haltère au-dessus de la tête, en gardant votre bras près de votre tête et votre coude pointé vers l'avant.",
+    "Abaissez l'haltère derrière votre tête en fléchissant votre coude, en contrôlant le retour et en gardant votre bras immobile.",
+    "Tendez votre bras vers le haut, en tendant complètement votre coude et en contractant fort vos triceps en extension complète, puis changez de bras."
+  ],
+  "aliases": [
+    "haltère un bras triceps extension banc"
+  ],
+  "sourceHash": {
+    "name": "c002634cff1ccc03f541d60e847288c8d85a6b53c87b0055bdc1a772f48938ac",
+    "instructions": "85658e272d860bec8499c070a46f3424304531364f669bede3ef3f28b5c12f24"
+  }
+}

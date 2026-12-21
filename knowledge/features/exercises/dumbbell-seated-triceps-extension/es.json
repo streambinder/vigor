@@ -1,0 +1,16 @@
+{
+  "name": "Extensión de tríceps sentado con mancuerna",
+  "instructions": [
+    "Siéntate en un banco con la espalda recta y los pies planos en el suelo.",
+    "Sostén una mancuerna con ambas manos y extiende tus brazos rectos hacia arriba por encima de la cabeza.",
+    "Flexiona tus codos y baja la mancuerna detrás de tu cabeza, manteniendo tus brazos superiores cerca de tus orejas.",
+    "Haz una pausa por un momento, luego controla el regreso mientras estiras tus brazos a la posición inicial, apretando tus tríceps en extensión completa."
+  ],
+  "aliases": [
+    "mancuerna sentado tríceps extensión"
+  ],
+  "sourceHash": {
+    "name": "bd09aa628f333260e1e19ff6394c80363ab5ed47d910ab47abddec6a6915e755",
+    "instructions": "ca4928cfbf60996e1092c44c2d37228e0078268005f609c58aade34e21f426c6"
+  }
+}

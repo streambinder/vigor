@@ -1,0 +1,16 @@
+{
+  "name": "Leg curl da seduto",
+  "instructions": [
+    "Siediti nella macchina con il cuscinetto sopra le caviglie.",
+    "Fletti i talloni verso i glutei senza oscillare il peso.",
+    "Contrai i femorali in contrazione.",
+    "Torna con controllo."
+  ],
+  "aliases": [
+    "seduto gamba curl"
+  ],
+  "sourceHash": {
+    "name": "3ede8621fc7caad4f68dce8abec88263d65e0de9622faa59ed280358fd9ef305",
+    "instructions": "39b6fc57c60441cfc67cbd72d594e0729e97db1447d13ad7d61adcd3703e0de4"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Flexión inclinada (sobre cajón)",
+  "instructions": [
+    "Coloca las manos sobre el borde de un cajón o superficie elevada, ligeramente más anchas que a la anchura de los hombros.",
+    "Extiende las piernas detrás de ti, apoyándote en la punta de los pies, creando una línea recta de la cabeza a los talones.",
+    "Baja el pecho hacia el cajón flexionando los codos a 45 grados, manteniendo el cuerpo en línea recta.",
+    "Haz una pausa por un momento en la parte inferior y luego empújate de nuevo hasta la posición inicial estirando los brazos."
+  ],
+  "aliases": [
+    "inclinado empuje arriba cajón"
+  ],
+  "sourceHash": {
+    "name": "bc10d4b67f18202680347341d4d45b097d45b409c764203bc97b63ebb307e450",
+    "instructions": "254a492a14d9948a284371f0ac059fd5ff976b633878b28bbe820479cd851965"
+  }
+}

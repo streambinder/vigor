@@ -1,0 +1,16 @@
+{
+  "name": "壶铃阿诺德推举",
+  "instructions": [
+    "站立，双脚与肩同宽，每只手在肩部高度握住一个壶铃，掌心朝向你",
+    "收紧核心并将壶铃推向过头，在伸展手臂时旋转掌心使其向前",
+    "在动作顶部暂停，然后缓慢地将壶铃降低回起始位置",
+    "重复至目标次数"
+  ],
+  "aliases": [
+    "壶铃 arnold 推举"
+  ],
+  "sourceHash": {
+    "name": "acaba7725c3712aea0ee14420c3b8a68873a5e2d77c7e7827595e2905ed8ecd3",
+    "instructions": "ad0081c2cdb2d5fe76d79fc1da3dd81687491b68a0e4f9ad1578accbbe085a60"
+  }
+}

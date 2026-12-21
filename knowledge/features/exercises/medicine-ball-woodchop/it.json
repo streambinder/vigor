@@ -1,0 +1,16 @@
+{
+  "name": "Woodchop con palla medica",
+  "instructions": [
+    "Tieni la palla sopra la testa da un lato",
+    "Taglia in basso in diagonale attraverso il corpo verso l'anca opposta",
+    "Usa la rotazione del core per guidare il movimento",
+    "Torna alla partenza e ripeti"
+  ],
+  "aliases": [
+    "palla medica palla woodchop"
+  ],
+  "sourceHash": {
+    "name": "296dc18cee42d4fe77d0ba1bcb13507f24829a64c5c3ed8ea9080e8b2ba9e84a",
+    "instructions": "5346f04b53359244f54b2507cbc1dde9f9ef5180626ccc8e7c289bcd3901ce24"
+  }
+}

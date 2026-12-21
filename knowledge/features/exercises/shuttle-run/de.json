@@ -1,0 +1,13 @@
+{
+  "name": "Shuttle Run",
+  "instructions": [
+    "Stelle Markierungen in festgelegter Entfernung auf",
+    "Sprinte zur Markierung und berühre den Boden",
+    "Sprinte zurück zum Start",
+    "Für die gewünschten Reps fortfahren"
+  ],
+  "sourceHash": {
+    "name": "60198d239128aa574fd720dc333cd0a7001be3e5dbfb5a76947c9963f127c17e",
+    "instructions": "d32575ba93202e51c46fa6698719879c7d304a92a5ffaaf11be57f41e3921778"
+  }
+}

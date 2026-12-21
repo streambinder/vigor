@@ -1,0 +1,34 @@
+{
+  "id": "suspended-split-squat",
+  "name": "Suspended Split Squat",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand facing away from a suspension trainer with your feet shoulder-width apart.",
+    "Extend one leg forward and place the top of your foot in the foot cradle of the suspension trainer.",
+    "Brace your core and keep your chest up as you bend your standing leg and lower into a lunge, pushing your knee out in line over your toes.",
+    "Push through your heel to return to the starting position.",
+    "Switch legs and repeat."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

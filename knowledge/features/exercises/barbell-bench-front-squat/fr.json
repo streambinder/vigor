@@ -1,0 +1,16 @@
+{
+  "name": "Front squat avec barre sur banc",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules, barre posée sur le haut des pectoraux, juste sous la clavicule.",
+    "Tenir la barre en prise en pronation, coudes hauts et bras parallèles au sol.",
+    "Gainer la sangle abdominale et descendre en squat en fléchissant les genoux et les hanches, en poussant les genoux vers l'extérieur au-dessus des orteils, dos droit et poitrine sortie.",
+    "Faire une brève pause en bas, puis pousser dans les talons pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "barre banc avant squat"
+  ],
+  "sourceHash": {
+    "name": "1d24090eb5e221f4e0f01e30bd7b6a4133f0c34d87a2a94e09abd51e793cacbc",
+    "instructions": "7fd649fe5cbf467233cb990941ef6b0667b56b0a15c971e8497595b60033cbab"
+  }
+}

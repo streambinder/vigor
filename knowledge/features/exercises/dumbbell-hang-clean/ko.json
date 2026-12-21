@@ -1,0 +1,16 @@
+{
+  "name": "덤벨 행 클린",
+  "instructions": [
+    "덤벨을 행 자세로 잡으세요.",
+    "슈러그하며 덤벨을 어깨로 당길 때 고관절로 폭발적으로 움직이세요.",
+    "팔꿈치를 높게 한 프론트 랙 자세로 받으세요.",
+    "행 자세로 돌아가 반복하세요."
+  ],
+  "aliases": [
+    "덤벨 행잉 클린"
+  ],
+  "sourceHash": {
+    "name": "713543c59d27592087c9e002b83cfed439151a8d9ea4b178ecea7b1c6d18a84c",
+    "instructions": "0ba8eea03fdef50a35c5769080c4ceba49dbac4d18b1fe0417023f8a7cdf42eb"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Elevação Pélvica com Barra",
+  "instructions": [
+    "Sente-se com as costas contra o banco e a barra sobre os quadris.",
+    "Empurre pelos calcanhares para levantar os quadris, mantendo o queixo recolhido e o pescoço sem hiperextensão.",
+    "Faça uma pausa no topo e contraia os glúteos.",
+    "Abaixe os quadris com controle."
+  ],
+  "aliases": [
+    "barra quadril empurrão"
+  ],
+  "sourceHash": {
+    "name": "4d35e9f98b989634a2a016aea1a5fd73e0144c3948feea58f5f1b19677827f6e",
+    "instructions": "0954daf60c94c8285b4b60d5967a8cf6b89a11abff6a73801f1f9a60a388f17c"
+  }
+}

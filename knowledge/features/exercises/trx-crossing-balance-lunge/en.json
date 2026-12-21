@@ -1,0 +1,35 @@
+{
+  "id": "trx-crossing-balance-lunge",
+  "name": "TRX Crossing Balance Lunge",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Hold the TRX handles for balance and keep your torso upright.",
+    "Step back and across behind your standing leg into a curtsy lunge.",
+    "Lower by dropping your back knee straight down until it nearly touches the ground, keeping your front knee over your ankle.",
+    "Return to standing and repeat."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

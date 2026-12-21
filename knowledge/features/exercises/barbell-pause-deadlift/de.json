@@ -1,0 +1,16 @@
+{
+  "name": "Langhantel Pause Kreuzheben",
+  "instructions": [
+    "Schiebe deine Hüften mit flachem Rücken nach hinten und beginne das Kreuzheben, halte die Stange eng an deinem Körper.",
+    "Pausiere unter deinen Knien.",
+    "Halte die Pause für 2-3 Sekunden.",
+    "Schließe das Heben bis zum Lockout ab und spanne deine Glutes an."
+  ],
+  "aliases": [
+    "Langhantel Pause Kreuzheben"
+  ],
+  "sourceHash": {
+    "name": "2d0da91aed05bb1e9a97477006f25c0eda78fb2c7f6c641da98ac9fd9c43e1df",
+    "instructions": "8a95a4bd2d3d53219133da549ab0fc3ee9d56fc7b2aff96ea0be2cd88a5790fa"
+  }
+}

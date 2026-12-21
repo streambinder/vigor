@@ -1,0 +1,30 @@
+{
+  "id": "trx-high-row",
+  "name": "TRX High Row",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Face the anchor and lean back holding the handles, keeping your chest tall.",
+    "Start with your arms extended overhead at an angle.",
+    "Pull your body up leading with your elbows high, squeezing your shoulder blades together.",
+    "Lower with control."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

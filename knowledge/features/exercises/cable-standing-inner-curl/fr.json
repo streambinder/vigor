@@ -1,0 +1,18 @@
+{
+  "name": "Curl intérieur debout à la poulie",
+  "instructions": [
+    "Tenez-vous debout face à une poulie, pieds écartés à largeur d'épaules.",
+    "Saisissez la poignée du câble en prise en supination, paumes vers le haut.",
+    "Gardez les coudes près du corps et les bras immobiles.",
+    "Expirez et fléchissez la poignée du câble vers les épaules, en contractant les biceps sans balancer la charge.",
+    "Faites une pause un instant au sommet du mouvement, en contractant fort les biceps.",
+    "Inspirez et redescendez lentement la poignée du câble à la position de départ."
+  ],
+  "aliases": [
+    "poulie debout interne curl"
+  ],
+  "sourceHash": {
+    "name": "e7534e2bff00bbde98ca674e325291ae05aad3cd45458cd6017da970f74b7d87",
+    "instructions": "e33e34d96fb845da58a88211a4e53574c29126d9bece3e4f96a79bdb6a4ff31f"
+  }
+}

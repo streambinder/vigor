@@ -1,0 +1,17 @@
+{
+  "name": "Flexión con toque de pecho",
+  "instructions": [
+    "Empieza en una posición de plancha alta con tus manos ligeramente más anchas que a la anchura de los hombros y tu cuerpo en línea recta.",
+    "Baja tu cuerpo hacia el suelo flexionando tus codos a unos 45 grados, manteniéndolos cerca de tus lados.",
+    "Mientras bajas, toca tu pecho con tu mano derecha.",
+    "Empújate de vuelta a la posición inicial.",
+    "Repite el movimiento, esta vez tocando tu pecho con tu mano izquierda, y continúa alternando lados."
+  ],
+  "aliases": [
+    "pecho toque empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "9bfe92ec1acb9b86a22e162fd3ef4e6dc141bdadd420f37c4074db71f0d98525",
+    "instructions": "31c720f25ca05016dd48ae5bc063d69d689078289d693106f5720049cdc02a00"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Bankdrücken mit Langhantel",
+  "instructions": [
+    "Liege flach auf einer Bank mit deinen Füßen flach auf dem Boden, ziehe deine Schulterblätter zurück und wölbe deinen oberen Rücken.",
+    "Greife die Langhantel im Obergriff etwas weiter als schulterbreit auseinander.",
+    "Hebe die Langhantel aus dem Rack und halte sie direkt über deiner Brust mit vollständig gestreckten Armen.",
+    "Senke die Langhantel langsam zu deiner mittleren Brust, halte deine Ellenbogen eng am Körper bei etwa 45 Grad.",
+    "Mache einen Moment Pause, wenn die Langhantel deine Brust berührt.",
+    "Drücke deine Füße in den Boden und drücke die Langhantel zurück nach oben zur Startposition, indem du deine Arme streckst."
+  ],
+  "aliases": [
+    "barre banc développé",
+    "Bankdrücken",
+    "bankdrucken"
+  ],
+  "sourceHash": {
+    "name": "9903dbd0d62cfc8f1a2486ea5e2b6fc8b8acfeee9627326bdd1d3cab206a51e0",
+    "instructions": "89796f32fe56176b7f18a53c0b3cb8ca20605ebdf694c39dc61178c6aa528dff"
+  }
+}

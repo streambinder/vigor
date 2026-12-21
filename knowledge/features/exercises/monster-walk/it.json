@@ -1,0 +1,17 @@
+{
+  "name": "Monster walk",
+  "instructions": [
+    "Posiziona una banda elastica intorno alle caviglie",
+    "Stai in piedi con i piedi alla larghezza spalle e piega leggermente le ginocchia",
+    "Fai un passo laterale con il piede destro, mantenendo la tensione sulla banda elastica",
+    "Segui con il piede sinistro, facendo un passo laterale per tornare alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato, poi cambia lato"
+  ],
+  "aliases": [
+    "monster camminata"
+  ],
+  "sourceHash": {
+    "name": "885ade94b49f70ea213db71ff7183bbd4c2f1aa98fd2528fc329636ae294b1e0",
+    "instructions": "6ba416a6d41fb980a388027e877aa11b0b3c379b16208e5402ca66416e779903"
+  }
+}

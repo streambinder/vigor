@@ -1,0 +1,16 @@
+{
+  "name": "Rowing alterné avec kettlebell",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules, genoux légèrement fléchis, en tenant un kettlebell dans chaque main, paumes tournées vers votre corps.",
+    "Penchez-vous en avant aux hanches, en gardant le dos droit, la poitrine haute et la sangle abdominale engagée.",
+    "Tirez un kettlebell vers vos pectoraux, en gardant votre coude près du corps et en contractant fort vos omoplates l'une vers l'autre.",
+    "Abaissez le kettlebell de façon contrôlée et répétez avec l'autre bras, en continuant en alternance des bras."
+  ],
+  "aliases": [
+    "kettlebell alterné tirage"
+  ],
+  "sourceHash": {
+    "name": "c4365dcfdb7f81b8da77eef87e31855c32ec26be47e1dccf6eb516fe4be1e559",
+    "instructions": "937e309028e4aeef1e703b5a1968ddecee687fb7048cb927d96b91fc88c6db0f"
+  }
+}

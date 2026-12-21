@@ -1,0 +1,17 @@
+{
+  "name": "Extensión de cadera en banco",
+  "instructions": [
+    "Siéntate en un banco con la espalda contra el banco y los pies planos en el suelo",
+    "Coloca las manos en el banco para apoyarte",
+    "Activa los glúteos e isquiotibiales, luego levanta las caderas del banco hasta que el cuerpo forme una línea recta desde las rodillas hasta los hombros",
+    "Haz una pausa por un momento arriba, luego baja lentamente las caderas de nuevo a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "banco cadera extensión"
+  ],
+  "sourceHash": {
+    "name": "e4f2025c2d1ba63145df420f1b02a84596f2a97bbd000d7880baef4d15154827",
+    "instructions": "f1c45d39d97f5cdceeb5936ca4c2ccbaa0727f71b4f0e7641f9929f7f58e7f0e"
+  }
+}

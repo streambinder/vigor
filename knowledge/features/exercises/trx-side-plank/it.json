@@ -1,0 +1,16 @@
+{
+  "name": "Plank laterale TRX",
+  "instructions": [
+    "Metti i piedi nelle cinghie e assumi un plank laterale.",
+    "Sovrapponi i piedi o sfalsali per l'equilibrio.",
+    "Mantieni il corpo in linea dritta, contraendo i glutei e contraendo il core senza lasciare cedere le anche.",
+    "Mantieni la tenuta per la durata desiderata, poi cambia lato."
+  ],
+  "aliases": [
+    "trx laterale plank"
+  ],
+  "sourceHash": {
+    "name": "fc03bd101182c8ef8f06b6c5fbf07d43db7447557318f3a86cdd489dfa6facac",
+    "instructions": "7917e9cb0cfc9b40b061e8d1a415a9fe24e0d6eb79e99c130b90c4d413ade490"
+  }
+}

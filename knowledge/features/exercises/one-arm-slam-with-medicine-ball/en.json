@@ -1,0 +1,37 @@
+{
+  "id": "one-arm-slam-with-medicine-ball",
+  "name": "One Arm Slam (With Medicine Ball)",
+  "equipment": [
+    "medicine ball"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "core",
+    "back"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding the medicine ball with one hand in front of your waist",
+    "Bend your knees slightly and engage your core",
+    "Raise the medicine ball above your head, fully extending your arm",
+    "Forcefully slam the medicine ball down to the ground, using your core and shoulders to generate power",
+    "Catch the medicine ball on the bounce and repeat for the desired number of repetitions"
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "either"
+}

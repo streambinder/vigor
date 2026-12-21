@@ -1,0 +1,17 @@
+{
+  "name": "Squat pliométrique avec haltères",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules, en tenant un haltère dans chaque main le long du corps, poitrine sortie et sangle abdominale gainée.",
+    "Abaissez votre corps en squat en fléchissant vos genoux et en poussant vos hanches vers l'arrière, en poussant vos genoux vers l'extérieur au-dessus de vos orteils.",
+    "Lorsque vous atteignez le bas du squat, poussez dans tout votre pied et poussez de façon explosive vers le haut, en sautant du sol.",
+    "Pendant que vous êtes en l'air, changez rapidement la position de vos pieds, en atterrissant avec le pied opposé devant.",
+    "Abaissez immédiatement votre corps en squat et répétez le saut, en changeant à nouveau vos pieds et en alternance à chaque saut."
+  ],
+  "aliases": [
+    "haltère plyo squat"
+  ],
+  "sourceHash": {
+    "name": "9a7f01035221b93d51249556b306632230dcf159a01992ada2189b98d71ce3d6",
+    "instructions": "ca07725d504079395ef3d113a2da516f28427e84d909ed3fdfa0a44687f70170"
+  }
+}

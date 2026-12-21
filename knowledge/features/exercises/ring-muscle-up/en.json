@@ -1,0 +1,39 @@
+{
+  "id": "ring-muscle-up",
+  "name": "Ring Muscle Up",
+  "equipment": [
+    "rings"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "chest",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Pull",
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "chest",
+    "shoulders"
+  ],
+  "instructions": [
+    "Grip rings and hang with arms extended",
+    "Pull explosively while leaning forward",
+    "Transition through dip position",
+    "Press to support hold at top"
+  ],
+  "difficulty": 85,
+  "is_mobility": false,
+  "mode": "reps",
+  "patterns": [
+    "overhead-hanging"
+  ]
+}

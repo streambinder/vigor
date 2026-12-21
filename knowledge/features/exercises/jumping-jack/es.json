@@ -1,0 +1,17 @@
+{
+  "name": "Jumping jack",
+  "instructions": [
+    "De pie con los pies juntos y los brazos a los lados del cuerpo",
+    "Salta y separa las piernas a la anchura de los hombros mientras levantas los brazos por encima de la cabeza",
+    "Salta de nuevo para juntar los pies y baja los brazos a los lados del cuerpo",
+    "Repite el movimiento rápidamente y con ritmo durante la duración deseada",
+    "Mantén el core activado y aterriza suavemente sobre las puntas de los pies"
+  ],
+  "aliases": [
+    "saltando jack"
+  ],
+  "sourceHash": {
+    "name": "37e33ccea110183d842bad69ab1ae3bfa959fbbf5fa61f87c3021ce0b341d9d6",
+    "instructions": "40327cb3c30a0fa6b70aae6228ba9fe6dab28b247d8b791b918ca0c39ddb57bd"
+  }
+}

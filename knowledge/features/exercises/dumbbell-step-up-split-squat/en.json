@@ -1,0 +1,36 @@
+{
+  "id": "dumbbell-step-up-split-squat",
+  "name": "Dumbbell Step-Up Split Squat",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand in front of a bench or step with a dumbbell in each hand, palms facing your body, chest up and core braced.",
+    "Place your right foot on the bench or step, ensuring your entire foot is in contact with the surface.",
+    "Step up with your right foot, pushing through your heel and keeping your knee out over your toes, while lifting your left knee towards your chest.",
+    "Pause at the top, then slowly lower your left foot back to the ground while keeping your right foot on the bench or step.",
+    "Repeat with your left foot on the bench or step, continuing to alternate sides."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

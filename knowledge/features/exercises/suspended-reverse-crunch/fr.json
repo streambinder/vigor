@@ -1,0 +1,16 @@
+{
+  "name": "Crunch inversé suspendu",
+  "instructions": [
+    "Se suspendre à une barre de traction avec les bras complètement tendus et les paumes tournées à l'opposé de vous.",
+    "Engager la sangle abdominale et expirer en levant les genoux vers les pectoraux.",
+    "Enrouler le bassin vers la cage thoracique en faisant le crunch vers le haut.",
+    "Faire une pause un instant en haut, puis descendre lentement les genoux jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "suspendu inversé crunch"
+  ],
+  "sourceHash": {
+    "name": "e115b5f4f9956b755aa1db864d47b878a6f609b6a7dccdc55b1f81ee6e8a2cb0",
+    "instructions": "ff91cf21a4ce987f23f30365907d3e591ef95d48a30d7749ff0861de0be1831c"
+  }
+}

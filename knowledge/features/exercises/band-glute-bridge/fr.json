@@ -1,0 +1,16 @@
+{
+  "name": "Pont fessier avec élastique",
+  "instructions": [
+    "Allongé sur le dos, élastique autour des cuisses.",
+    "Placez les pieds à plat au sol, écartés à largeur de hanches.",
+    "Poussez dans les talons pour lever les hanches sans cambrer les lombaires.",
+    "Contractez fort les fessiers en haut contre la résistance de l'élastique."
+  ],
+  "aliases": [
+    "élastique fessier pont"
+  ],
+  "sourceHash": {
+    "name": "ff4c000c4580c2d1518bf84bf512dbf0c001b9c9fd8b9ed3339e668a3fa09480",
+    "instructions": "76ef550732003c4f42d5034595b034243b510c5d5cbedc00186e54cb508cbf16"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Rear drive ai cavi",
+  "instructions": [
+    "Collega una maniglia a una macchina ai cavi con carrucola bassa e mettiti in piedi di spalle alla macchina",
+    "Afferra la maniglia con una presa prona e distendi le braccia dritte davanti a te",
+    "Mantenendo i gomiti fermi, tira la maniglia indietro verso il corpo, contraendo i tricipiti alla fine del movimento",
+    "Torna lentamente con la maniglia alla posizione di partenza e ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "cavo posteriore spinta"
+  ],
+  "sourceHash": {
+    "name": "c72f13ee6e74f2c351f6dab33f130b34b8252c8ce3ecea26f37a69f9ec95e5d8",
+    "instructions": "bccf1461de7e7d09ae6955b666a1ce322a2468c845bdf3173b1df2de59ce1875"
+  }
+}

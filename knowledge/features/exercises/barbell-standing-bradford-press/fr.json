@@ -1,0 +1,16 @@
+{
+  "name": "Développé Bradford debout avec barre",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, et tenez la barre devant vos épaules avec une prise en pronation",
+    "Poussez la barre au-dessus de la tête, en tendant complètement vos bras",
+    "Redescendez la barre à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "barre debout bradford développé"
+  ],
+  "sourceHash": {
+    "name": "289e3993b33723d605c5f5a08525ba4390ed23bdba17e4b77265019a7481dd47",
+    "instructions": "b4658d547c0ca1ed7d3119bb4c85e5289f4601ed12152d707303ce7f0c0bc143"
+  }
+}

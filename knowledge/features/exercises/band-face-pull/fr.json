@@ -1,0 +1,16 @@
+{
+  "name": "Face pull avec élastique",
+  "instructions": [
+    "Ancrer l'élastique à hauteur du visage.",
+    "Tenir les extrémités et reculer jusqu'à sentir la tension.",
+    "Tirer l'élastique vers le visage, pas vers les pectoraux, coudes hauts, et tourner les mains vers l'extérieur en haut.",
+    "Contracter fort les omoplates et les deltoïdes postérieurs à la fin."
+  ],
+  "aliases": [
+    "élastique visage traction"
+  ],
+  "sourceHash": {
+    "name": "fc386cbe7b996d832c09a2ce0332bb2e3a5a5293526c015334a407a6f82c8787",
+    "instructions": "27bef01ca4a75278c0840d9646e9eb7377c5df17912af99d119ee61cd38b3202"
+  }
+}

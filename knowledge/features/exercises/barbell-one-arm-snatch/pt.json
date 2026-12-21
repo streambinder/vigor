@@ -1,0 +1,18 @@
+{
+  "name": "Arranco com Um Braço com Barra",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, dedos dos pés apontando levemente para fora.",
+    "Segure a barra com uma pegada por cima, mãos um pouco mais afastadas do que a largura dos ombros.",
+    "Dobre os joelhos e abaixe os quadris para uma posição de agachamento, mantendo as costas retas e o peito alto.",
+    "Exploda os quadris, joelhos e tornozelos para impulsionar a barra para cima, mantendo a barra perto do corpo.",
+    "Quando a barra atingir o nível do peitoral, puxe-a para cima com o braço e desça por baixo dela, girando o cotovelo sob a barra.",
+    "Estenda totalmente o braço acima da cabeça e trave acima da cabeça, depois abaixe a barra de volta de forma controlada e troque de braço."
+  ],
+  "aliases": [
+    "barra um braço arranco"
+  ],
+  "sourceHash": {
+    "name": "b8ccc7dadc2458d4808fd616b4ea9df3b79f1166e95adaa46b28904f7e7c5f32",
+    "instructions": "1c6fd69e75d86ba746f1e5263347a186266b6f55c136cc2725dfb1b0d7c01c54"
+  }
+}

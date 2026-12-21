@@ -1,0 +1,16 @@
+{
+  "name": "Press Bradford de pie con barra",
+  "instructions": [
+    "Colócate de pie con los pies a la anchura de los hombros y sujeta la barra al frente de los hombros con agarre prono",
+    "Empuja la barra por encima de la cabeza, extendiendo totalmente los brazos",
+    "Baja la barra de nuevo a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "barra de pie bradford press"
+  ],
+  "sourceHash": {
+    "name": "289e3993b33723d605c5f5a08525ba4390ed23bdba17e4b77265019a7481dd47",
+    "instructions": "b4658d547c0ca1ed7d3119bb4c85e5289f4601ed12152d707303ce7f0c0bc143"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Front lever agrupado avanzado",
+  "instructions": [
+    "Cuélgate de una barra y tira hasta una posición invertida",
+    "Lleva las rodillas al pecho con los muslos a 90 grados respecto al torso",
+    "Mantén la espalda paralela al suelo",
+    "Mantén durante el tiempo prescrito"
+  ],
+  "aliases": [
+    "avanzado agrupado frontal máquina"
+  ],
+  "sourceHash": {
+    "name": "f9c19f2c9a69486f1e6d2889a4ef9a79e0f1fd7f53259c6d524e15a50777f076",
+    "instructions": "74995b3d0d58e05eba204cd3858c9e82f2dc5e61276bd482a4969aec9521c5c1"
+  }
+}

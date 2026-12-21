@@ -1,0 +1,19 @@
+{
+  "name": "Curl de bíceps tumbado en polea",
+  "instructions": [
+    "Conecta una barra recta a una máquina de polea baja.",
+    "Túmbate boca arriba en un banco plano con los pies planos en el suelo.",
+    "Agarra la barra con agarre supino, manos a la anchura de los hombros.",
+    "Extiende los brazos por completo, manteniendo los codos pegados a los lados del cuerpo.",
+    "Manteniendo los brazos superiores quietos y sin balancear el peso, exhala y haz curl llevando la barra hacia los hombros.",
+    "Pausa un momento arriba, aprieta los bíceps.",
+    "Inhala y baja lentamente la barra de vuelta a la posición inicial, extendiendo los brazos por completo."
+  ],
+  "aliases": [
+    "polea tumbado bíceps curl"
+  ],
+  "sourceHash": {
+    "name": "1da1aebd98ed26822bc7eb6aab33fddd06935a96c97643610e22a2d6a9c65b23",
+    "instructions": "be6a33b5bfc98159523d2f89c76795732b1a95a5934169634ec76ca7e5f15ddd"
+  }
+}

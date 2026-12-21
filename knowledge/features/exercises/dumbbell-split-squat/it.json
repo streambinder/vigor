@@ -1,0 +1,16 @@
+{
+  "name": "Split squat con manubri",
+  "instructions": [
+    "Tieni i manubri lungo i fianchi in posizione in affondo, mantenendo il petto in fuori e il core contratto.",
+    "Abbassati finché il ginocchio posteriore quasi tocca il pavimento, spingendo le ginocchia in fuori sopra le punte dei piedi.",
+    "Spingi dal tallone anteriore per tornare alla partenza.",
+    "Completa le ripetizioni, poi cambia gamba."
+  ],
+  "aliases": [
+    "manubrio divaricato squat"
+  ],
+  "sourceHash": {
+    "name": "116a8f48651739b7995339c6adb3a54e4f046ce53e0f6dc6e915afe11728b66f",
+    "instructions": "b4dabdbe11702f8408697699cd53ca5e3878bbe9add376f65578dd409f59423b"
+  }
+}

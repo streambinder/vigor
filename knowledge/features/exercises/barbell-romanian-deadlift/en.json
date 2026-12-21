@@ -1,0 +1,38 @@
+{
+  "id": "barbell-romanian-deadlift",
+  "name": "Barbell Romanian Deadlift",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs",
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "core",
+    "back",
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and toes pointing forward, holding the barbell with an overhand grip, hands slightly wider than shoulder-width apart.",
+    "Push your hips back with soft, slightly bent knees, keeping your back straight.",
+    "Lower the barbell toward the ground, keeping it close to your legs and body until you feel a stretch in your hamstrings.",
+    "Push your hips forward and stand up straight.",
+    "Squeeze your glutes at the top."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

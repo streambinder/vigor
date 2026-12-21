@@ -1,0 +1,17 @@
+{
+  "name": "Remo sentado con cuerda en polea",
+  "instructions": [
+    "Siéntate en la máquina de remo con los pies planos en los reposapiés y las rodillas ligeramente flexionadas.",
+    "Agarra las cuerdas de la polea con agarre prono, palmas enfrentadas.",
+    "Mantén la espalda recta y el pecho erguido, inclínate ligeramente hacia adelante y mantén los codos ligeramente flexionados.",
+    "Tira de las cuerdas de la polea hacia tu cuerpo, apretando los omóplatos juntos.",
+    "Haz una pausa por un momento en el punto máximo, luego suelta lentamente la tensión y controla el regreso a la posición inicial."
+  ],
+  "aliases": [
+    "polea cuerda sentado remo"
+  ],
+  "sourceHash": {
+    "name": "08f76d1be8ac007ea811b5e1805b1a5577431e821e97028ebf13b4b2a928d859",
+    "instructions": "9ff8c334a2566548aac4e39df866203b532b44ae132849847e0527ccb5c28a0a"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Torsione della colonna vertebrale",
+  "instructions": [
+    "Siediti a terra con le gambe distese davanti a te",
+    "Piega le ginocchia e posiziona i piedi piatti a terra, a larghezza anche",
+    "Posiziona le mani dietro la testa con i gomiti rivolti verso l'esterno",
+    "Contrai gli addominali e ruota lentamente il busto a destra, portando il gomito destro verso il ginocchio sinistro",
+    "Fai una pausa per un momento alla fine della torsione, poi torna lentamente alla posizione di partenza",
+    "Ripeti la torsione verso il lato sinistro, portando il gomito sinistro verso il ginocchio destro",
+    "Continua alternando i lati per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "colonna torsione"
+  ],
+  "sourceHash": {
+    "name": "8e6f6646980e3fcc4498942f6f1c39ab690dbdfe4a6bb323aec7cf2b0d586fa3",
+    "instructions": "e7d20439b968b51a24a088e4f3b1c9b0c3390f67d72e010388a9917c0fcd40bc"
+  }
+}

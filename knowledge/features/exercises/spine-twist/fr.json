@@ -1,0 +1,19 @@
+{
+  "name": "Rotation de la colonne vertébrale",
+  "instructions": [
+    "Asseyez-vous au sol, jambes tendues devant vous",
+    "Fléchissez les genoux et placez les pieds à plat au sol, écartés à largeur de hanches",
+    "Placez les mains derrière la tête, coudes pointés vers l'extérieur",
+    "Engagez les abdos et faites pivoter lentement le buste vers la droite, en amenant le coude droit vers le genou gauche",
+    "Faites une pause un instant à la fin de la rotation, puis revenez lentement à la position de départ",
+    "Répétez la rotation vers le côté gauche, en amenant le coude gauche vers le genou droit",
+    "Continuez en alternance des côtés pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "colonne rotation"
+  ],
+  "sourceHash": {
+    "name": "8e6f6646980e3fcc4498942f6f1c39ab690dbdfe4a6bb323aec7cf2b0d586fa3",
+    "instructions": "e7d20439b968b51a24a088e4f3b1c9b0c3390f67d72e010388a9917c0fcd40bc"
+  }
+}

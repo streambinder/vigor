@@ -1,0 +1,34 @@
+{
+  "id": "dumbbell-incline-t-raise",
+  "name": "Dumbbell Incline T-Raise",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Set an incline bench to a 45-degree angle and sit on it with a dumbbell in each hand, palms facing inwards",
+    "Lean forward and let your arms hang straight down, perpendicular to the floor",
+    "Keeping your arms straight, raise them out to the sides until they are parallel to the floor, forming a 'T' shape with your body",
+    "Pause for a moment at the top, then slowly lower your arms back down to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

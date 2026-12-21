@@ -1,0 +1,34 @@
+{
+  "id": "sled-lying-squat",
+  "name": "Sled Lying Squat",
+  "equipment": [
+    "sled machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Adjust the sled machine to a comfortable weight.",
+    "Lie on your back on the sled machine with your feet on the footplate.",
+    "Position your feet shoulder-width apart and slightly angled outwards, and grip the handles for stability.",
+    "Engage your glutes and core muscles, then push through your heels and extend your legs to lift the sled, pushing your knees out over your toes.",
+    "Lower the sled back down by bending your knees and hips, keeping your knees out over your toes."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

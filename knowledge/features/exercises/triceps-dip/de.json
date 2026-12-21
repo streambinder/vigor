@@ -1,0 +1,16 @@
+{
+  "name": "Trizeps-Dip",
+  "instructions": [
+    "Setze dich an die Kante einer Bank oder eines Stuhls, deine Hände greifen die Kante, Finger zeigen nach vorne.",
+    "Rutsche mit deinem Gesäß von der Bank, stütze dein Gewicht mit deinen Händen und halte deinen Oberkörper aufrecht.",
+    "Beuge deine Ellenbogen eng am Körper und nach hinten gerichtet und senke dich zum Boden ab, mit deinem Rücken nahe an der Bank, bis deine Oberarme parallel sind.",
+    "Halte in der unteren Position inne und drücke dich dann zurück in die Startposition hoch."
+  ],
+  "aliases": [
+    "Trizeps Dip"
+  ],
+  "sourceHash": {
+    "name": "b69a41586aff17e6d3e6cb8d4e4bfb071ba2b50618e3eb43f70c811a2e579ef5",
+    "instructions": "44cc5aa21c1158c8bda43e55d6c8b5ec880ec25d1c5708c087823b353f72b94d"
+  }
+}

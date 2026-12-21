@@ -1,0 +1,16 @@
+{
+  "name": "Good morning con banda elastica",
+  "instructions": [
+    "Stai in piedi sulla banda elastica tenendola dietro il collo con le ginocchia leggermente flesse.",
+    "Fletti le anche con la schiena piatta, spingendo i glutei indietro.",
+    "Abbassa il busto quasi parallelo al pavimento.",
+    "Spingi le anche in avanti e contrai i glutei per alzarti in piedi."
+  ],
+  "aliases": [
+    "elastico good morning"
+  ],
+  "sourceHash": {
+    "name": "252bb9c039e98b4d03d1931fd0f9c411d90a904d27c4a7828177ee184ed31b4e",
+    "instructions": "ad0efbb91dc5591b6b5fdcd22dc2584c42b643e735aa5df5dea1ccdc7fe123b2"
+  }
+}

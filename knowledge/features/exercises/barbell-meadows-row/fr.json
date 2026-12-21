@@ -1,0 +1,17 @@
+{
+  "name": "Rowing Meadows avec barre",
+  "instructions": [
+    "Placez la barre dans un landmine ou un coin.",
+    "Tenez-vous perpendiculaire à elle et penchez-vous en avant en charnière, en gardant la poitrine sortie.",
+    "Tirez l'extrémité de la barre vers la hanche avec le bras extérieur, en contractant fort les omoplates l'une contre l'autre.",
+    "Contrôlez le retour à la position de départ.",
+    "Changez de côté après vos répétitions."
+  ],
+  "aliases": [
+    "barre meadows tirage"
+  ],
+  "sourceHash": {
+    "name": "d96ac682233219c2c53903c7719850fba2398173cb8cbced394817503d952475",
+    "instructions": "c4f121f13460300e0a4b295c5346446b6795da21f4428f02fcc232ae6b85feba"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Extension triceps au-dessus de la tête debout avec barre",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, et tenez une barre avec une prise en pronation.",
+    "Soulevez la barre au-dessus de la tête, en tendant complètement vos bras et en contractant fort vos triceps.",
+    "En gardant vos bras près de votre tête, descendez lentement la barre derrière votre tête en fléchissant vos coudes.",
+    "Faites une pause un instant, puis soulevez de nouveau la barre au-dessus de la tête de façon contrôlée en tendant vos bras et en contractant fort vos triceps en extension complète."
+  ],
+  "aliases": [
+    "barre debout au-dessus de la tête triceps extension"
+  ],
+  "sourceHash": {
+    "name": "3edad9e7cafb91595c2f28a6158eaa563e3e64e52cd2cfc86a16eb3007fa3b70",
+    "instructions": "fafc7cb5db2d9652195dc0e493350cf94f4c28e21472b7d906649d076716e5f8"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Abdominal completo declinado",
+  "instructions": [
+    "Túmbate en un banco declinado con los pies asegurados y las rodillas flexionadas",
+    "Coloca las manos detrás de la cabeza o cruzadas sobre el pecho",
+    "Activa los abdominales y levanta la parte superior del cuerpo del banco, enrollándote hacia adelante hacia las rodillas",
+    "Pausa un momento arriba, luego baja lentamente la parte superior del cuerpo de nuevo a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "declinado sentado arriba"
+  ],
+  "sourceHash": {
+    "name": "3e3b8d1110186773ef240ff1474862bf9b5afa9dd08db2344b7f42403bbbdb91",
+    "instructions": "23caf4b962c00af08c4984929ef2e0dad794fd054f6dbeedd4ae50a43b098483"
+  }
+}

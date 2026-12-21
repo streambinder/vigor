@@ -1,0 +1,16 @@
+{
+  "name": "파워 스킵",
+  "instructions": [
+    "과장된 높이로 앞으로 스키핑하세요",
+    "무릎을 힘차게 위로 밀어 올리세요",
+    "각 스킵마다 최대 높이를 얻으세요",
+    "팔을 힘차게 휘두르세요"
+  ],
+  "aliases": [
+    "파워 스킵"
+  ],
+  "sourceHash": {
+    "name": "6cb565392fa13fced5167c34a8dc7df6554aae247fb523ba63bea5dc98924464",
+    "instructions": "b72427e11cc2b7d4110db27688d5a2673ca6bc0fc73c84592b886cb717b90e26"
+  }
+}

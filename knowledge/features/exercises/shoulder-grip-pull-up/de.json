@@ -1,0 +1,16 @@
+{
+  "name": "Klimmzug im Schultergriff",
+  "instructions": [
+    "Greife die Klimmzugstange mit schulterbreitem Griff, Handflächen von dir weg zeigend.",
+    "Hänge frei im Dead Hang mit vollständig gestreckten Armen.",
+    "Aktiviere deine Rückenmuskulatur und ziehe deine Ellenbogen nach unten und hinten, um deinen Körper zu heben, bis dein Kinn über der Stange ist.",
+    "Mache oben eine Pause, dann kontrolliere das Absenken, während du dich langsam zur Startposition zurück senkst."
+  ],
+  "aliases": [
+    "Schulter Griff Zug hoch"
+  ],
+  "sourceHash": {
+    "name": "754f2293389757fc2bf4f38325c07d6b430ee7d5bde6cd9e608a4e12d9c91603",
+    "instructions": "89ff5f9089366c7738a3df1dc6b1bc2c7286a769b799d2b35500a12c16132846"
+  }
+}

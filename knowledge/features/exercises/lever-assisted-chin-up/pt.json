@@ -1,0 +1,18 @@
+{
+  "name": "Barra fixa supinada assistida com alavanca",
+  "instructions": [
+    "Ajuste a máquina de alavanca para o nível de resistência desejado.",
+    "Fique em pé na plataforma para os pés e segure as manoplas com pegada por cima, um pouco mais afastadas do que na largura dos ombros.",
+    "Comece a partir de uma suspensão na barra com os braços totalmente estendidos, mantendo o corpo reto.",
+    "Contraia os músculos das costas e puxe o corpo para cima em direção às manoplas, liderando com o peitoral.",
+    "Continue puxando até que o queixo esteja acima das manoplas.",
+    "Faça uma pausa por um momento no topo, depois controle a descida ao abaixar lentamente o corpo de volta à posição inicial."
+  ],
+  "aliases": [
+    "máquina assistido queixo cima"
+  ],
+  "sourceHash": {
+    "name": "7c698d45f533982c4cbde6e2a0a7ba4ae9ccb82c4902cfdc4ede77cb36a45414",
+    "instructions": "26dcb62e7a4a9da65639abc21d268157bbd5fe63d9b158cd0ce5e291094e6037"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Leg curl a una gamba in piedi",
+  "instructions": [
+    "Stai in piedi con i piedi alla larghezza anche e le mani sulle anche.",
+    "Sposta il peso sulla gamba sinistra e solleva il piede destro dal pavimento, piegando il ginocchio.",
+    "Lentamente piega il tallone destro verso i glutei, contraendo i femorali.",
+    "Pausa in alto e contrai, poi lentamente abbassa il piede destro alla posizione di partenza.",
+    "Ripeti, poi cambia gamba."
+  ],
+  "aliases": [
+    "in piedi singolo gamba curl"
+  ],
+  "sourceHash": {
+    "name": "7a753425d805f2cdc12949614f7e4873365d28e75fd0531de3b0297e8b1c9ab2",
+    "instructions": "27883e07d1e8463f7fa7c0c992b6d2ababfcc7d444e99ee6bc01848a29896ee8"
+  }
+}

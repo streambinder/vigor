@@ -1,0 +1,35 @@
+{
+  "id": "barbell-deficit-deadlift",
+  "name": "Barbell Deficit Deadlift",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "legs"
+  ],
+  "instructions": [
+    "Stand on a platform 2-4 inches high and set up for the deadlift.",
+    "Push your hips back with a flat back and keep the barbell close to your body.",
+    "Deadlift from this elevated position through the increased range of motion.",
+    "Squeeze your glutes at lockout, then lower with control."
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps"
+}

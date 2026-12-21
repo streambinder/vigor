@@ -1,0 +1,19 @@
+{
+  "name": "Curl con agarre cerrado en polea",
+  "instructions": [
+    "Coloca una barra recta en una máquina de polea baja.",
+    "Ponte de pie frente a la máquina con los pies a la anchura de los hombros y las rodillas ligeramente flexionadas.",
+    "Agarra la barra con un agarre supino, manos a la anchura de los hombros.",
+    "Mantén los codos pegados a los lados del cuerpo y los brazos superiores inmóviles en todo momento.",
+    "Exhala y flexiona la barra hacia los hombros sin balancearte, contrayendo los bíceps.",
+    "Haz una pausa arriba, apretando los bíceps.",
+    "Inhala y baja lentamente la barra a la posición inicial, extendiendo totalmente los brazos."
+  ],
+  "aliases": [
+    "polea cerrado agarre curl"
+  ],
+  "sourceHash": {
+    "name": "9a9da3af6559680fe83b472dc767d87f9212f415caafb7e75b9c167867263689",
+    "instructions": "644a973ade4897a32618ec40b6957e5271a74f6a71540bdbacb2a713bcf6e164"
+  }
+}

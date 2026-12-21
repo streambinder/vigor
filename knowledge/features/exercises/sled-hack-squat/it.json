@@ -1,0 +1,17 @@
+{
+  "name": "Hack Squat alla Slitta",
+  "instructions": [
+    "Regola la macchina a slitta in una posizione comoda per la tua altezza.",
+    "Stai in piedi con i piedi alla larghezza spalle sulla piattaforma, punte dei piedi leggermente rivolte in fuori, e tieni le maniglie o le barre per la stabilità.",
+    "Abbassa il corpo flettendo le ginocchia e le anche, spingendo le ginocchia in fuori oltre le punte dei piedi mantenendo la schiena dritta, il petto in fuori e il core contratto.",
+    "Continua ad abbassarti finché le cosce sono parallele al suolo o leggermente sotto.",
+    "Fai una pausa per un momento, poi spingi dai talloni per sollevare il corpo e tornare alla posizione di partenza."
+  ],
+  "aliases": [
+    "slitta hack squat"
+  ],
+  "sourceHash": {
+    "name": "be93b8b2d118d491815cb5bddbd3c834d4069d0e0ce28fac82c490a8ee2a78f1",
+    "instructions": "400d992e25210080636c941b8093873017fbf0c62e4e60a9b8d1bda9ce018971"
+  }
+}

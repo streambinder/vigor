@@ -1,0 +1,16 @@
+{
+  "name": "Elevação de Quadril com Uma Perna TRX",
+  "instructions": [
+    "Deite-se de costas com um calcanhar na alça",
+    "Estenda a perna livre em direção ao teto",
+    "Empurre pelo calcanhar para levantar os quadris",
+    "Desça com controle e repita"
+  ],
+  "aliases": [
+    "trx unilateral perna quadril press"
+  ],
+  "sourceHash": {
+    "name": "fb7422e2736f062a9f04af441bb847c57d11403d68420c84f601cd3541749f60",
+    "instructions": "690d55d0d461027d08be7eae0fcdcb08540a5c5101599d0f09bb6bc520bc8801"
+  }
+}

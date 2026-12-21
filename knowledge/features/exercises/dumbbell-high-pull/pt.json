@@ -1,0 +1,16 @@
+{
+  "name": "Puxada Alta com Halteres",
+  "instructions": [
+    "Segure os halteres na altura das coxas",
+    "Puxe para cima explosivamente liderando com os cotovelos",
+    "Traga os halteres até a altura do queixo",
+    "Abaixe com controle"
+  ],
+  "aliases": [
+    "halter alto puxada"
+  ],
+  "sourceHash": {
+    "name": "d164ba0f552fcaad9c8f006f2db57990b1de73642ce614194071883164632c84",
+    "instructions": "a394af579775c9c93e543083313d7942204ee143d24b6c55bd514ee336e53db6"
+  }
+}

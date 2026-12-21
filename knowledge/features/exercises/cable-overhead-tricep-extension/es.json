@@ -1,0 +1,16 @@
+{
+  "name": "Extensión de tríceps por encima de la cabeza en máquina de polea",
+  "instructions": [
+    "Coloca la polea alta y mira en dirección contraria",
+    "Sujeta la cuerda detrás de la cabeza con los codos flexionados",
+    "Extiende los codos empujando las manos hacia adelante y hacia arriba",
+    "Vuelve con control"
+  ],
+  "aliases": [
+    "polea sobre la cabeza tríceps extensión"
+  ],
+  "sourceHash": {
+    "name": "4ddcec16f7e3ba4128a6b97dca7025e1ebfc853fb6f9d2d52c2ccd740e51321e",
+    "instructions": "43272152a8ac09ab93dbb4b3daf8016788eacb197fd33e22bda214cca356be4c"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Scie corporelle au rouleau",
+  "instructions": [
+    "Commencez en position de planche, avant-bras sur le rouleau et corps en ligne droite",
+    "Engagez votre sangle abdominale et roulez lentement le rouleau vers l'avant, en tendant votre corps aussi loin que possible tout en gardant le contrôle",
+    "Faites une pause un instant au point le plus éloigné, puis roulez lentement le rouleau vers votre position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "rouleau corps scie"
+  ],
+  "sourceHash": {
+    "name": "53442b92b50849408f56d7829b1e303005e38034a7c1162681de21b978ef63b9",
+    "instructions": "8ec4daf09b04876b9b22a664da1e603b909ec7d7aa733ee0b73f54175833c0f6"
+  }
+}

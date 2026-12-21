@@ -1,0 +1,17 @@
+{
+  "name": "Traction assistée",
+  "instructions": [
+    "Réglez la machine aux réglages de poids et de hauteur souhaités.",
+    "Saisissez les poignées en prise en pronation, légèrement plus écartées que la largeur d'épaules.",
+    "Suspendez-vous en dead hang avec vos bras complètement tendus, vos épaules engagées et vos pieds décollés du sol.",
+    "Engagez vos muscles du dos et tirez votre corps vers le haut vers les poignées, en tirant vos coudes vers le bas et en arrière près du corps jusqu'à ce que votre menton soit au-dessus des poignées.",
+    "Faites une pause un instant en haut, puis descendez lentement votre corps avec un contrôle complet pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "assisté traction haut"
+  ],
+  "sourceHash": {
+    "name": "c30a0b508cb330a107280929ebee3aee14db7b796b92799f183fa668726c7011",
+    "instructions": "7c434e781260372788766bdd94402213a950178674b7162fed5ac55d23fb53ab"
+  }
+}

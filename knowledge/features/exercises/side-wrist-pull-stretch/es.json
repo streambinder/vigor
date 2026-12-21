@@ -1,0 +1,17 @@
+{
+  "name": "Estiramiento de muñeca lateral con tirón",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y los brazos extendidos al frente",
+    "Extiende el brazo derecho hacia el lado, paralelo al suelo, con la palma hacia abajo",
+    "Con la mano izquierda, agarra la mano derecha y tira suavemente de ella hacia tu cuerpo, sintiendo un estiramiento en el antebrazo derecho",
+    "Mantén el estiramiento durante 15-30 segundos, luego suelta",
+    "Repite en el otro lado"
+  ],
+  "aliases": [
+    "lateral muñeca jalón estiramiento"
+  ],
+  "sourceHash": {
+    "name": "087245f4cca25f943f2ce73e6f3640a266fce944b1d325cc8fd37c8ef504e79d",
+    "instructions": "65f25379bc06990dc5089b40a0eee80d0a3c72ad3a93efa328eaffc8be49f0cc"
+  }
+}

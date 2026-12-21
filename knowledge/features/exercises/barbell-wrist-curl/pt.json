@@ -1,0 +1,16 @@
+{
+  "name": "Rosca de Punho com Barra",
+  "instructions": [
+    "Sente-se em um banco com os pés retos no chão e os antebraços apoiados nas coxas, segurando uma barra com pegada por baixo.",
+    "Permita que a barra role até as pontas dos dedos, mantendo os punhos retos.",
+    "Faça lentamente a rosca com a barra para cima em direção aos antebraços flexionando os punhos, sem balançar o peso.",
+    "Faça uma pausa e contraia no topo, depois abaixe lentamente a barra de volta à posição inicial."
+  ],
+  "aliases": [
+    "barra punho rosca"
+  ],
+  "sourceHash": {
+    "name": "1dfb1c4c0bc763e7b8434f076f6bfb406bff14643ed631814757377f75bd6271",
+    "instructions": "4191ed005b79134480ee68f2f74f3cc422bd96dbc101f8825ae4f7ecb7c187a5"
+  }
+}

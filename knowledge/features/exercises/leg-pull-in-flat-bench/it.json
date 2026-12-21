@@ -1,0 +1,17 @@
+{
+  "name": "Leg pull in su panca piana",
+  "instructions": [
+    "Siediti su una panca piana con le gambe distese dritte davanti a te",
+    "Posiziona le mani sulla panca accanto alle anche per supporto",
+    "Contrai gli addominali e solleva le gambe da terra, portando le ginocchia verso il petto",
+    "Fai una pausa per un momento nella posizione alta, poi abbassa lentamente le gambe tornando alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "gamba trazione piano panca"
+  ],
+  "sourceHash": {
+    "name": "e4b3b6b4bf27f73a4ebc62ffef397530d97daa8408efd06248eb08dc2be57b21",
+    "instructions": "f658bf7053fb87c1e285cdaa4ea2efeacc6de97e6d3fd0298e1ad5ffcb55a8ee"
+  }
+}

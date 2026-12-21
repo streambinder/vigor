@@ -1,0 +1,16 @@
+{
+  "name": "Bayesian Curl am Kabelzug",
+  "instructions": [
+    "Stelle das Kabel niedrig hinter dir ein.",
+    "Halte den Griff mit deinem Arm hinter deinem Körper.",
+    "Beuge deine Hand in Richtung deiner Schulter, halte deinen Ellenbogen hinten und schwinge das Gewicht nicht.",
+    "Spanne oben an und kehre dann kontrolliert zurück."
+  ],
+  "aliases": [
+    "Kabelzug bayesian Curl"
+  ],
+  "sourceHash": {
+    "name": "c1860de48bed46129938405eb7debb698cdbdad8a9822794c5add3e548c81c39",
+    "instructions": "837beb4f676c1dbd5b6c069253137d3c260ccd73eebda6adabf675f5937d8b8c"
+  }
+}

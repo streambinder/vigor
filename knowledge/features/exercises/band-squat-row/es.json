@@ -1,0 +1,17 @@
+{
+  "name": "Sentadilla con remo con banda elástica",
+  "instructions": [
+    "Fija la banda elástica a un punto de anclaje resistente a la altura de la cintura.",
+    "Colócate de pie de frente al anclaje con los pies a la anchura de los hombros, sujetando los agarres con las palmas enfrentadas y los brazos extendidos al frente.",
+    "Flexiona las rodillas y baja a una sentadilla, empujando tus rodillas hacia afuera sobre los dedos de los pies, manteniendo la espalda recta, el pecho erguido y el core activado.",
+    "Desde la posición de sentadilla, tira de los agarres de la banda elástica hacia tu cuerpo, apretando los omóplatos.",
+    "Haz una pausa un momento en la parte superior, luego libera lentamente la tensión, empuja con todo tu pie y vuelve a la posición inicial."
+  ],
+  "aliases": [
+    "banda sentadilla remo"
+  ],
+  "sourceHash": {
+    "name": "b2672cf6f56b883909cd858eb392bcf62bdc0cb044a9b13f3260d7b0f210408d",
+    "instructions": "4213756992ea7dc717860851367845bd63286ab475b515aec5305fa02c37141a"
+  }
+}

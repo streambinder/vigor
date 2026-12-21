@@ -1,0 +1,17 @@
+{
+  "name": "Curl marteau avec élastique",
+  "instructions": [
+    "Debout sur l'élastique, pieds écartés à largeur de hanches.",
+    "Tenez les poignées en prise neutre, coudes près du corps le long du corps.",
+    "Remontez les mains vers les épaules sans balancement.",
+    "Contractez fort en haut.",
+    "Descendez de façon contrôlée."
+  ],
+  "aliases": [
+    "élastique marteau curl"
+  ],
+  "sourceHash": {
+    "name": "6a5db0e25247405d03776b89413306d7e13199de795ce38db62e8f50cad6dd4d",
+    "instructions": "74749da0bdf5bae9a02dc76e7fccee1420cd578cec0bf485b45cd053ad9a96f2"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Soulevé de Terre Roumain Haltères",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules, tenant un haltère dans chaque main en prise en pronation.",
+    "En gardant le dos droit et la sangle abdominale engagée, pousser les hanches en arrière avec les genoux souples et faire la charnière aux hanches, en descendant les haltères près des jambes vers le sol.",
+    "Descendre jusqu'à sentir un étirement des ischio-jambiers en bas.",
+    "Pousser dans les talons et engager les fessiers pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "haltère roumain soulevé de terre"
+  ],
+  "sourceHash": {
+    "name": "33740f79599e3d0580ab08f95d62b2fa68fb1225616b063979552f3862fa8d5d",
+    "instructions": "578383204b7b50716a99ef3892f9bf850a3402ec2a43ba6fa9165b6de86b25fb"
+  }
+}

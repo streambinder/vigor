@@ -1,0 +1,16 @@
+{
+  "name": "Überkopfdrücken an der Smith-Maschine",
+  "instructions": [
+    "Setze oder stelle dich unter die Smith-Maschine, mit der Stange an deinen Schultern.",
+    "Spanne deinen Core an und spanne deine Glutes an.",
+    "Drücke die Stange gerade nach oben bis zum Lockout.",
+    "Senke die Stange kontrolliert zu deinen Schultern ab."
+  ],
+  "aliases": [
+    "smith Maschine über Kopf Drücken"
+  ],
+  "sourceHash": {
+    "name": "0670ed3233435ce63891ad0ae2cec44f589c09006173d045189a1a3d5da93e12",
+    "instructions": "6504f42f88e5e5585c00ac0e5be5724011cb14f63ec346fd21915d42ffbb21ff"
+  }
+}

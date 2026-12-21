@@ -1,0 +1,16 @@
+{
+  "name": "Front lever com uma perna",
+  "instructions": [
+    "Pendure-se em uma barra e puxe para a posição de front lever",
+    "Estenda totalmente uma perna enquanto mantém a outra recolhida junto ao peitoral",
+    "Mantenha as costas paralelas ao chão",
+    "Segure pelo tempo prescrito"
+  ],
+  "aliases": [
+    "um perna frontal máquina"
+  ],
+  "sourceHash": {
+    "name": "d4311917ba174235fec65b2f6917068f85c2e4a50ddee33238239583bfe9b810",
+    "instructions": "20e4ad712c1633be8f8b66e6d909d85edb8cf4e2c429682c257cfa8475851fd9"
+  }
+}

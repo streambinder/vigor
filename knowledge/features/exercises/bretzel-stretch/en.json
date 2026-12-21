@@ -1,0 +1,34 @@
+{
+  "id": "bretzel-stretch",
+  "name": "Bretzel Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Stretch",
+    "Rotation"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "legs"
+  ],
+  "instructions": [
+    "Lie on side with top leg bent at hip",
+    "Grab ankle of bottom leg behind you",
+    "Rotate torso toward ceiling",
+    "Hold breathing deeply"
+  ],
+  "difficulty": 45,
+  "is_mobility": true,
+  "mode": "duration"
+}

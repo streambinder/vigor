@@ -1,0 +1,16 @@
+{
+  "name": "Press Larsen con barra",
+  "instructions": [
+    "Press de banca con las piernas extendidas fuera del suelo",
+    "Elimina el empuje de piernas",
+    "Requiere mayor activación del pecho y del core",
+    "Baja y empuja con control"
+  ],
+  "aliases": [
+    "barra larsen press"
+  ],
+  "sourceHash": {
+    "name": "8003bb16b9b167adc9f7c69f69fa108757bb30619f7d282280e91970ebef6e08",
+    "instructions": "a383712652f009c94a145f7ee0b4e0129604a29045f393d0545fd39a155da6dc"
+  }
+}

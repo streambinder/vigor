@@ -1,0 +1,18 @@
+{
+  "name": "Elevación de piernas rectas y cadera con giro colgado",
+  "instructions": [
+    "Cuélgate de una barra de dominadas con los brazos totalmente extendidos y las piernas rectas",
+    "Activa el core y levanta las piernas hacia el pecho, manteniéndolas rectas",
+    "Una vez que las piernas estén paralelas al suelo, gira las caderas hacia un lado, llevando las piernas hacia ese lado",
+    "Haz una pausa por un momento, luego vuelve a la posición inicial",
+    "Repite el movimiento, pero esta vez gira las caderas hacia el lado opuesto",
+    "Continúa alternando lados el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "colgado recto con giro pierna cadera elevación"
+  ],
+  "sourceHash": {
+    "name": "99fa65624536278e983bfe183c50445ee5169f7fa03ea21328d2d445e73eacd3",
+    "instructions": "b71ec8f7c8d74df0df43453c592697aa92fe0de375e1cc4fea7bd50e1c2642cd"
+  }
+}

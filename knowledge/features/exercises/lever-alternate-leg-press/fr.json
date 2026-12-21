@@ -1,0 +1,18 @@
+{
+  "name": "Presse à cuisses alternée à levier",
+  "instructions": [
+    "Règle l'assise et la plateforme pour les pieds de la machine à levier à la position souhaitée.",
+    "Assieds-toi sur la machine avec le dos contre le dossier, en gardant les lombaires contre le coussin, et les pieds sur la plateforme pour les pieds.",
+    "Place tes mains sur les poignées ou sur les côtés de la machine pour la stabilité.",
+    "Pousse un pied contre la plateforme pour les pieds, en poussant ton genou vers l'extérieur pendant que tu tends ta jambe jusqu'à ce qu'elle soit presque complètement tendue sans verrouiller complètement le genou.",
+    "Fais une pause un instant, puis fléchis lentement ta jambe et reviens à la position de départ.",
+    "Répète avec l'autre jambe, en continuant à alterner les jambes."
+  ],
+  "aliases": [
+    "machine alterné jambe développé"
+  ],
+  "sourceHash": {
+    "name": "36794d6a68b29409e8abb871d91ab1ab5d971476a349990684b92fd516bf6507",
+    "instructions": "ec32c51777583af1d80aa05127199fafa327c2bcb2da5ff0e1a30f95fc627dc0"
+  }
+}

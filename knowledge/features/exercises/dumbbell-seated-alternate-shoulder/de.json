@@ -1,0 +1,17 @@
+{
+  "name": "Abwechselndes Schulterdrücken sitzend mit Kurzhanteln",
+  "instructions": [
+    "Setze dich auf eine Bank mit geradem Rücken und flach auf dem Boden stehenden Füßen",
+    "Halte eine Kurzhantel in jeder Hand, Handflächen nach innen, und hebe sie auf Schulterhöhe",
+    "Drücke eine Kurzhantel über Kopf nach oben, während du die andere Kurzhantel auf Schulterhöhe hältst",
+    "Senke die angehobene Kurzhantel zurück auf Schulterhöhe, während du gleichzeitig die andere Kurzhantel über Kopf nach oben drückst",
+    "Wechsle weiter abwechselnd zwischen den Armen für die gewünschte Anzahl an Wiederholungen"
+  ],
+  "aliases": [
+    "Kurzhantel sitzend abwechselnd Schulter"
+  ],
+  "sourceHash": {
+    "name": "36e031210148d00d5fde26ae8be89a496727a88dc87e31e36b564fdf0697b2ef",
+    "instructions": "6382f111c4d814d733eff57cb358a98ff2228d3aa4e318a6e5249b5a2adf8f2e"
+  }
+}

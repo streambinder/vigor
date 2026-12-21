@@ -1,0 +1,18 @@
+{
+  "name": "Quadriceps",
+  "instructions": [
+    "Tenez-vous debout les pieds écartés à largeur d'épaules",
+    "Abaissez votre corps en pliant les genoux et en poussant les hanches en arrière comme si vous vous asseyiez sur une chaise",
+    "Gardez la poitrine sortie et le dos droit",
+    "Descendez jusqu'à ce que vos cuisses soient parallèles au sol",
+    "Pousser dans les talons pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "quadriceps"
+  ],
+  "sourceHash": {
+    "name": "444ef7eaa4a14bd503241e54e36da16cfcddea9175c02ffd77ad108afd6007bd",
+    "instructions": "a8328bd6fb7f84aa8da67bc636067e7b89ac132931a56f786c1b825f05e29feb"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Curl femoral inverso (apoyo en banco)",
+  "instructions": [
+    "Túmbate boca abajo en un banco con las caderas en el borde y las piernas extendidas rectas detrás de ti.",
+    "Agárrate al banco como apoyo.",
+    "Manteniendo la parte superior del cuerpo quieta, flexiona las rodillas y enrolla las piernas hacia los glúteos.",
+    "Haz una pausa por un momento en la parte superior y aprieta, luego extiende lentamente las piernas de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "inverso pierna curl banco apoyo"
+  ],
+  "sourceHash": {
+    "name": "d9681a26fdbab35fea6e7982c50466e9e943a9a31e3c745b82071e130963f4dd",
+    "instructions": "43cff77e6f00e2dd4fc4ffcc0d948bed9ac17ceb0682d8462d8d0a3e21be7c8d"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Rowing prise étroite à la machine Smith",
+  "instructions": [
+    "Réglez la hauteur de l'assise et placez-vous sur la machine, pieds à plat au sol.",
+    "Saisissez les poignées en prise en pronation, légèrement plus étroite que la largeur des épaules.",
+    "Gardez le dos droit et la poitrine sortie pendant que vous tirez les poignées vers votre corps, en contractant fort vos omoplates l'une vers l'autre.",
+    "Marquez une pause un instant au sommet du mouvement, puis relâchez lentement les poignées pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "smith étroit tirage"
+  ],
+  "sourceHash": {
+    "name": "ee927c04e4f07a5cb581d6b76c6010c47201200304e681f7a54725165d690e19",
+    "instructions": "eed7d11667dbc0be74dc29f70ab8d92d7092ed967711b8ada3aa1d8bbf1bf9d0"
+  }
+}

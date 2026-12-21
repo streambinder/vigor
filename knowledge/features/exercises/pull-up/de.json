@@ -1,0 +1,18 @@
+{
+  "name": "Klimmzug",
+  "instructions": [
+    "Hänge an einer Klimmzugstange mit deinen Handflächen von dir weg zeigend und deinen Armen vollständig gestreckt im Dead Hang.",
+    "Spanne deinen Core an, ziehe deine Schulterblätter zusammen und halte deine Schultern angespannt.",
+    "Ziehe deinen Körper zur Stange nach oben, indem du deine Ellenbogen nach unten und hinten beugst und deine Brust zur Stange bringst, bis dein Kinn darüber ist.",
+    "Mache oben in der Bewegung eine Pause und senke deinen Körper dann langsam zurück zur Startposition."
+  ],
+  "aliases": [
+    "Zug hoch",
+    "Klimmzüge",
+    "klimmzuge"
+  ],
+  "sourceHash": {
+    "name": "85cb219843f034d0227575a5cd24b6b68fa8b2b2b4a07c00fe0840aaf853df5d",
+    "instructions": "c0ebc087192794148502e13c5ffe76ebc7187020dfea296ecb5a828404db7d2b"
+  }
+}

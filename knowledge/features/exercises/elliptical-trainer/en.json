@@ -1,0 +1,39 @@
+{
+  "id": "elliptical-trainer",
+  "name": "Elliptical Trainer",
+  "equipment": [
+    "elliptical machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes",
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Cardio"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "core",
+    "shoulders"
+  ],
+  "instructions": [
+    "Step onto the pedals and grip the moving handles",
+    "Start pedaling with a smooth, even stride",
+    "Keep your torso upright and avoid leaning on the handles",
+    "Push and pull the handles in rhythm with your legs",
+    "Continue for the desired time or distance",
+    "Slow down gradually to cool down before stepping off"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "duration"
+}

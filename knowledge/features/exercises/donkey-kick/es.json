@@ -1,0 +1,17 @@
+{
+  "name": "Patada de burro",
+  "instructions": [
+    "Empieza a cuatro patas con las manos bajo los hombros y las rodillas bajo las caderas",
+    "Manteniendo la rodilla flexionada a 90 grados, levanta una pierna detrás de ti",
+    "Empuja el pie hacia el techo mientras aprietas el glúteo",
+    "Mantén el core activado y evita arquear la zona lumbar",
+    "Baja con control y repite las repeticiones deseadas antes de cambiar de lado"
+  ],
+  "aliases": [
+    "burro patada"
+  ],
+  "sourceHash": {
+    "name": "017144293aae8698010bac0366b948b7016d487e8abef662f3bbbf55667c11ca",
+    "instructions": "0876b6731775ca2efdac5149d341b08aa7f9e431b094e3aa171e35528625455b"
+  }
+}

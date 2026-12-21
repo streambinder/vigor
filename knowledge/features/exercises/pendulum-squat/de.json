@@ -1,0 +1,16 @@
+{
+  "name": "Pendel-Kniebeuge",
+  "instructions": [
+    "Positioniere dich in der Pendel-Kniebeuge-Maschine.",
+    "Gehe in die Kniebeuge und folge dem Bogen der Maschine, wobei du deine Knie über deine Zehen nach außen drückst.",
+    "Halte deine Brust raus und deinen Core angespannt während der gesamten Bewegung.",
+    "Drücke über deinen ganzen Fuß, um zum Start zurückzukehren."
+  ],
+  "aliases": [
+    "Pendel Kniebeuge"
+  ],
+  "sourceHash": {
+    "name": "3364c146480ec2c9e45f66474453d938aba2c8b977955aaeee3ed89ba800c810",
+    "instructions": "27af137f1b748cf6f078e7c65caffd1f4eb876a62a0bb79adedf3f8e478bb844"
+  }
+}

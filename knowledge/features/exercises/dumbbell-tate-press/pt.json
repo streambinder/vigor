@@ -1,0 +1,16 @@
+{
+  "name": "Tate Press com Halteres",
+  "instructions": [
+    "Sente-se em um banco reto com um haltere em cada mão, palmas viradas uma para a outra",
+    "Levante os halteres até a altura dos ombros, depois gire os punhos para que as palmas das mãos fiquem viradas para longe de você",
+    "Empurre os halteres para cima até os braços estarem totalmente estendidos, depois abaixe-os de volta à altura dos ombros",
+    "Gire os punhos de volta à posição inicial e repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter tate press"
+  ],
+  "sourceHash": {
+    "name": "873f75dffa2da3095214d517619357018f83a73ff387b5419069b46dd6aaecbb",
+    "instructions": "d346e5934d2537b1a339099a5b7c24b14827253eaf173ef5849cce3389d492da"
+  }
+}

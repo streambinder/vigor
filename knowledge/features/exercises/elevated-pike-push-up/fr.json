@@ -1,0 +1,16 @@
+{
+  "name": "Pompe pike surélevée",
+  "instructions": [
+    "Placer les pieds sur une surface surélevée (banc ou box)",
+    "Reculer les mains pour former un V inversé avec les hanches hautes",
+    "Plier les coudes et descendre la tête vers le sol",
+    "Pousser pour revenir à la position de départ"
+  ],
+  "aliases": [
+    "surélevé pike poussée haut"
+  ],
+  "sourceHash": {
+    "name": "0652c92d0d88575e927d54a754efee4adc0bc1b8c4066bf44835b81c6d37e980",
+    "instructions": "301a3f14b2fe77f1d259cef840c7a3cdec08b676e2605080a762dab191039167"
+  }
+}

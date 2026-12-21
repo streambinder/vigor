@@ -1,0 +1,16 @@
+{
+  "name": "Tirage assis à la poulie",
+  "instructions": [
+    "Asseyez-vous sur la machine de tirage assis, pieds à plat sur les repose-pieds et genoux légèrement fléchis.",
+    "Saisissez les poignées en prise en pronation, en gardant le dos droit, la poitrine sortie et les épaules détendues.",
+    "Tirez les poignées vers le nombril sans vous pencher excessivement en arrière, en contractant fort les omoplates ensemble.",
+    "Faites une pause un instant au pic du mouvement, puis relâchez lentement les poignées jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "poulie assis tirage"
+  ],
+  "sourceHash": {
+    "name": "a56e92a19cd843c345b173797ff1e7dd33a9a3fff03a25ded24d5e78377d186f",
+    "instructions": "4e65cb5d2d207033836b03af37183d0f3d68f36bf7517927fed8367761b53500"
+  }
+}

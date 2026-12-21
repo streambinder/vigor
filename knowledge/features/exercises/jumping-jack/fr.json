@@ -1,0 +1,17 @@
+{
+  "name": "Jumping jack",
+  "instructions": [
+    "Tenez-vous debout, pieds joints et bras le long du corps",
+    "Sautez et écartez vos jambes à largeur d'épaules tout en levant vos bras au-dessus de la tête",
+    "Sautez à nouveau pour ramener vos pieds joints et abaisser vos bras le long du corps",
+    "Répétez le mouvement rapidement et en rythme pendant la durée souhaitée",
+    "Gardez votre sangle abdominale engagée et atterrissez en douceur sur l'avant de vos pieds"
+  ],
+  "aliases": [
+    "sauté jack"
+  ],
+  "sourceHash": {
+    "name": "37e33ccea110183d842bad69ab1ae3bfa959fbbf5fa61f87c3021ce0b341d9d6",
+    "instructions": "40327cb3c30a0fa6b70aae6228ba9fe6dab28b247d8b791b918ca0c39ddb57bd"
+  }
+}

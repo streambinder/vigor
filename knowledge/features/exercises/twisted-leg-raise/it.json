@@ -1,0 +1,19 @@
+{
+  "name": "Sollevamento Gambe con Rotazione",
+  "instructions": [
+    "Sdraiati supino con le gambe distese e le braccia lungo i fianchi",
+    "Posiziona le mani sotto i glutei per il supporto",
+    "Contrai gli addominali e solleva entrambe le gambe dal pavimento, mantenendole dritte",
+    "Mentre sollevi le gambe, ruota le anche verso un lato, portando le gambe verso la spalla opposta",
+    "Fai una pausa per un momento in alto, poi lentamente abbassa le gambe tornando alla posizione di partenza",
+    "Ripeti il movimento, questa volta ruotando le anche verso l'altro lato",
+    "Continua alternando i lati per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "ritorto gamba alzata"
+  ],
+  "sourceHash": {
+    "name": "80b5f1212ae8292cec1f76a4c84d085055efc893dc2ed02bd2f6163f6893dd7d",
+    "instructions": "c7041f298e9c82b9fc8c13e310dc3b7faf5bd7df5a230b49256ca7bbcdf16cb7"
+  }
+}

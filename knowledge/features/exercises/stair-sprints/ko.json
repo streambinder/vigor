@@ -1,0 +1,13 @@
+{
+  "name": "계단 스프린트",
+  "instructions": [
+    "계단이나 경기장 계단을 찾습니다",
+    "모든 계단 또는 한 칸씩 건너뛰며 계단을 스프린트로 오릅니다",
+    "회복을 위해 걸어 내려갑니다",
+    "원하는 인터벌만큼 반복합니다"
+  ],
+  "sourceHash": {
+    "name": "7dd77dbecd1155fb04ec2bc3d0d1ef73fcac49a94a1df96b875d440a59540a5c",
+    "instructions": "a0d1716929a2c2aae6513caddaa6535f3a2f81bd51fab351dbc42b1c5b0ef20c"
+  }
+}

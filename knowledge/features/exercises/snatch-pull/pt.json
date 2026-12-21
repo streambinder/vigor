@@ -1,0 +1,18 @@
+{
+  "name": "Puxada de arranco",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, barra no chão na frente de você.",
+    "Dobre os joelhos e dobre pelo quadril até um agachamento, segurando a barra com pegada por cima.",
+    "Mantenha as costas retas e o peito alto, empurre pelos calcanhares e estenda os quadris e os joelhos para levantar a barra, mantendo-a perto.",
+    "Na altura do quadril, exploda os quadris, faça um encolhimento de ombros e puxe os cotovelos para cima e para os lados.",
+    "No ponto mais alto, puxe-se rapidamente para baixo até um agachamento profundo e receba a barra acima da cabeça com os braços totalmente estendidos e os joelhos dobrados.",
+    "Fique em pé estendendo os quadris e os joelhos com a barra em lockout acima da cabeça, depois abaixe-a revertendo o movimento."
+  ],
+  "aliases": [
+    "arranco puxada"
+  ],
+  "sourceHash": {
+    "name": "fadaf5266a369ad0fcc91708d40f30d416780df6584c83f65d79531305187709",
+    "instructions": "e87f399a245c8af18b94fa35d83f51d331ea5db6ca4c283f7aae04da12b7cf50"
+  }
+}

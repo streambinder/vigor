@@ -1,0 +1,33 @@
+{
+  "id": "trx-w-fly",
+  "name": "TRX W Fly",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Face the anchor and lean back with your body straight.",
+    "Pull your body up by bending your elbows out to form a W.",
+    "At the top, keep your upper arms parallel to the ground.",
+    "Lower with control, controlling the stretch on the way down."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

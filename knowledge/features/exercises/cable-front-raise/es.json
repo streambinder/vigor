@@ -1,0 +1,17 @@
+{
+  "name": "Elevación frontal en polea",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y agarra el agarre de la polea con agarre prono.",
+    "Mantén la espalda recta y el core activado.",
+    "Eleva el agarre de la polea al frente sin balancear el peso, manteniendo los brazos rectos y las palmas hacia abajo.",
+    "Sigue elevando hasta que los brazos estén paralelo al suelo.",
+    "Haz una pausa por un momento en la parte superior, luego baja lentamente el agarre de la polea a la posición inicial."
+  ],
+  "aliases": [
+    "polea frontal elevación"
+  ],
+  "sourceHash": {
+    "name": "8c99de5f638c16a67f1695c9e8e01600e551ad40dfbcd7f0607c77e11638b680",
+    "instructions": "d747ee547ce27a7152161c675360504c16392f5ef76f393278191f7c684c1e9c"
+  }
+}

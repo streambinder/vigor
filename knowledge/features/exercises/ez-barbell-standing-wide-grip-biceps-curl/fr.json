@@ -1,0 +1,16 @@
+{
+  "name": "Curl biceps debout prise large à la barre EZ",
+  "instructions": [
+    "Tenez-vous debout bien droit, les pieds écartés à largeur d'épaules, et tenez la barre EZ avec une prise en supination, les mains plus larges que la largeur d'épaules.",
+    "Gardez vos coudes collés près de votre torse et le haut des bras immobile pendant tout le mouvement.",
+    "Montez la barre en curl vers vos épaules en contractant vos biceps, sans balancer la charge.",
+    "Faites une pause un instant en haut et contractez fort vos biceps, puis descendez lentement la barre pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "ez barre debout large prise biceps curl"
+  ],
+  "sourceHash": {
+    "name": "911f5c5d9b52ed1ba22417043bc933bd6a6f4754f5958e0076498d1eab1fdf70",
+    "instructions": "484d30c7292a77f1d20b72fba21b60e00b8755d263c7e096c0d1b4308adafc36"
+  }
+}

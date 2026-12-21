@@ -1,0 +1,16 @@
+{
+  "name": "Élévation frontale avec élastique",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules, tenez l'élastique devant vos cuisses, paumes vers le bas.",
+    "Gardez les bras tendus et levez-les lentement devant vous sans balancement jusqu'à ce qu'ils soient parallèles au sol.",
+    "Marquez une pause un instant en haut.",
+    "Descendez lentement les bras pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "élastique avant élévation"
+  ],
+  "sourceHash": {
+    "name": "3b6bb1f44df7c8c48be1659dd5f4506b16a58465e41789b59b1365b61749e391",
+    "instructions": "36fd2f59860d369c72339fa896bec255499aec5e84ac47e98f107e3797ba923f"
+  }
+}

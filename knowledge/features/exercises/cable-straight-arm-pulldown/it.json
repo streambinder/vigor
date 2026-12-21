@@ -1,0 +1,17 @@
+{
+  "name": "Pulldown a braccia dritte ai cavi",
+  "instructions": [
+    "Collega una barra dritta alla carrucola alta di una macchina ai cavi.",
+    "Mettiti in piedi di fronte alla macchina con i piedi alla larghezza spalle.",
+    "Afferra la barra con una presa prona, palmi rivolti in basso e braccia quasi dritte.",
+    "Attiva i dorsali e tira la barra verso il basso in direzione delle cosce, mantenendo le braccia quasi dritte per tutto il movimento.",
+    "Fai una pausa in basso e contrai i dorsali, poi riporta lentamente la barra alla posizione di partenza."
+  ],
+  "aliases": [
+    "cavo teso braccio pulldown"
+  ],
+  "sourceHash": {
+    "name": "815d30360fef668429e208e9b3e8eebe7a737cbf35cd6e13be9171b175cebb78",
+    "instructions": "15f23ca0eb6d5e0671dfa918634d0eeff6e3efdac2b292d6396a045e79689b5d"
+  }
+}

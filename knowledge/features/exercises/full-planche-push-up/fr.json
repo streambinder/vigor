@@ -1,0 +1,17 @@
+{
+  "name": "Pompe en planche complète",
+  "instructions": [
+    "Commencer en position de pompe avec les mains légèrement plus écartées qu'à largeur d'épaules.",
+    "Engager la sangle abdominale et descendre le corps vers le sol, en gardant les coudes près du corps.",
+    "En descendant, se pencher en avant et décoller les pieds du sol, en équilibre sur les mains.",
+    "Continuer à descendre jusqu'à ce que les pectoraux soient juste au-dessus du sol, en maintenant une ligne droite de la tête aux talons.",
+    "Pousser dans les mains et tendre les bras pour relever le corps et revenir à la position de départ."
+  ],
+  "aliases": [
+    "complet planche poussée haut"
+  ],
+  "sourceHash": {
+    "name": "818b69e80b24464d83df7b910c312502035063735bf21ed02feaa04baabed6ef",
+    "instructions": "ece10bd6277d3a374c99b2873160bc2aaf54929853e719a45f13271c4ddaadbd"
+  }
+}

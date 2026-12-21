@@ -1,0 +1,16 @@
+{
+  "name": "Pompe hindoue modifiée",
+  "instructions": [
+    "Commencer en position de pompe, mains légèrement plus écartées que la largeur des épaules et pieds écartés à largeur de hanches.",
+    "Descendre le corps vers le sol, en fléchissant les coudes à 45 degrés et en gardant la sangle abdominale engagée.",
+    "En descendant, déplacer le poids vers l'arrière et lever les hanches vers le plafond, en créant une forme de V inversé avec le corps.",
+    "Continuer à descendre jusqu'à ce que les pectoraux soient juste au-dessus du sol, puis inverser le mouvement, en repoussant les hanches vers le bas et en tendant les bras pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "modifié hindu poussée haut"
+  ],
+  "sourceHash": {
+    "name": "661c7b1996710780c12f71d75aeef71ba1db968a9f5c2b8d69f6913316a9f2c7",
+    "instructions": "39ec150d2ae34891c1c1b4b10b1b99f8f4cd26a3bccfaa0f283dc4f8d277c791"
+  }
+}

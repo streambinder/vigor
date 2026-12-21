@@ -1,0 +1,16 @@
+{
+  "name": "Soulevé de terre valise avec barre",
+  "instructions": [
+    "Tenez-vous debout à côté de la barre et saisissez son centre, en poussant vos hanches vers l'arrière avec le dos à plat.",
+    "Soulevez la barre comme si vous ramassiez une valise, en gardant la charge près de votre corps.",
+    "Tenez-vous bien droit sans vous pencher sur le côté et contractez fort vos fessiers au verrouillage.",
+    "Descendez de façon contrôlée."
+  ],
+  "aliases": [
+    "barre valise soulevé de terre"
+  ],
+  "sourceHash": {
+    "name": "3cacd150bede34ce57ec810dd9a77df3d4f96bea85995a6d4f75516eeab2e6a9",
+    "instructions": "b8607008cb89543bd3a7154b7a1c32254eaddeef8ade2b70f53227ea9bfb9d02"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Buenos días con banda elástica",
+  "instructions": [
+    "Ponte de pie sobre la banda elástica manteniéndola detrás del cuello con las rodillas ligeramente flexionadas.",
+    "Haz bisagra de cadera con la espalda plana, empujando los glúteos hacia atrás.",
+    "Baja el torso hasta casi paralelo.",
+    "Empuja las caderas hacia adelante y aprieta los glúteos para ponerte de pie."
+  ],
+  "aliases": [
+    "banda good morning"
+  ],
+  "sourceHash": {
+    "name": "252bb9c039e98b4d03d1931fd0f9c411d90a904d27c4a7828177ee184ed31b4e",
+    "instructions": "ad0efbb91dc5591b6b5fdcd22dc2584c42b643e735aa5df5dea1ccdc7fe123b2"
+  }
+}

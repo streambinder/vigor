@@ -1,0 +1,17 @@
+{
+  "name": "Curl Scott con agarre cerrado con barra EZ",
+  "instructions": [
+    "Siéntate en un banco Scott y coloca los brazos superiores sobre la almohadilla, agarrando la barra EZ con un agarre supino.",
+    "Apoya los tríceps en la almohadilla, mantén la espalda recta y extiende totalmente los brazos.",
+    "Haz curl lentamente con la barra hacia los hombros sin balancearla, contrayendo los bíceps.",
+    "Haz una pausa un momento en la posición superior, apretando los bíceps.",
+    "Baja la barra de vuelta a la posición inicial, extendiendo totalmente los brazos."
+  ],
+  "aliases": [
+    "ez barra cerrado agarre preacher curl"
+  ],
+  "sourceHash": {
+    "name": "123b64225739ef62f53dc2251f6de060d917711fdada8d82cce6e28655bc117b",
+    "instructions": "2a275c3dad7398a42c74b71d62eec33dfc83f25c3dd6aa5db7d68e0f624fc8bb"
+  }
+}

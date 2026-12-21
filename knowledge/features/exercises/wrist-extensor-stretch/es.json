@@ -1,0 +1,16 @@
+{
+  "name": "Estiramiento de extensores de muñeca",
+  "instructions": [
+    "Extiende el brazo con la palma hacia abajo",
+    "Usa la mano opuesta para tirar de la mano hacia abajo",
+    "Siente el estiramiento en la parte superior del antebrazo",
+    "Mantén y cambia de brazo"
+  ],
+  "aliases": [
+    "muñeca extensor estiramiento"
+  ],
+  "sourceHash": {
+    "name": "4a109a342f2800f9670dac6632e4b8860de9dabcc56fee9d7ecc2411d772ad79",
+    "instructions": "41541465f370c5dffdcd2581a65340a949a57425e8553ccd80fb36333b506c48"
+  }
+}

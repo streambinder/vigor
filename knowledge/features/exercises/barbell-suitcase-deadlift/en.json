@@ -1,0 +1,36 @@
+{
+  "id": "barbell-suitcase-deadlift",
+  "name": "Barbell Suitcase Deadlift",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "core",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Hinge",
+    "Carry"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "core",
+    "glutes"
+  ],
+  "instructions": [
+    "Stand beside the barbell and grip its center, pushing your hips back with a flat back.",
+    "Lift the barbell like picking up a suitcase, keeping the weight close to your body.",
+    "Stand tall without tilting to the side and squeeze your glutes at lockout.",
+    "Lower with control."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

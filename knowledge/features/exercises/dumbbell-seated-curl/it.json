@@ -1,0 +1,16 @@
+{
+  "name": "Curl da seduto con manubri",
+  "instructions": [
+    "Siediti su una panca con i piedi piatti sul pavimento e un manubrio in ciascuna mano, palmi rivolti in avanti.",
+    "Mantieni la schiena dritta e i gomiti stretti vicino al busto.",
+    "Espira e solleva i manubri verso le spalle senza far oscillare il peso, contraendo i bicipiti.",
+    "Fai una pausa e contrai in alto, poi inspira e abbassa lentamente i manubri tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "manubrio seduto curl"
+  ],
+  "sourceHash": {
+    "name": "c61da9243fe4dacc6a60509f7dcce7f0876b45d7522a42f04ff61795e937c910",
+    "instructions": "44cb85f026ff85e6d4b094b32cae80993f1dc1d4188d3763b885102c5d74bbdc"
+  }
+}

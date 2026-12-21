@@ -1,0 +1,17 @@
+{
+  "name": "Sentadilla hack en máquina Smith",
+  "instructions": [
+    "Ajusta la barra de la máquina Smith a una altura adecuada para tu cuerpo.",
+    "Ponte de pie con los pies a la anchura de los hombros y los dedos de los pies ligeramente hacia afuera, colócate bajo la barra apoyada sobre la parte superior de tus trapecios y hombros, y agárrala con agarre prono ligeramente más ancho que la anchura de los hombros.",
+    "Activa el core y mantén el pecho erguido mientras desenganchas la barra, luego da un paso atrás y coloca los pies ligeramente más anchos que la anchura de los hombros.",
+    "Flexiona las rodillas y baja el cuerpo, empujando las rodillas hacia afuera sobre los dedos de los pies y manteniendo el pecho erguido y la espalda recta, hasta que los muslos queden paralelos al suelo o ligeramente por debajo.",
+    "Haz una pausa abajo, luego empuja con los talones para volver a la posición inicial."
+  ],
+  "aliases": [
+    "smith hack sentadilla"
+  ],
+  "sourceHash": {
+    "name": "d11974ad8edfc8afe11acebb1534896214b2795712ce4681ca09593ec6aec3e9",
+    "instructions": "059935bda28b21f45743fb91eef419577e59d2201320adee548e08bd96db61aa"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "band-concentration-curl",
+  "name": "Band Concentration Curl",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench or chair with your legs spread apart and your feet flat on the ground.",
+    "Hold one end of the band in your hand and step on the other end with your foot on the same side.",
+    "Lean forward slightly and rest your elbow on the inside of your thigh, just above the knee.",
+    "With your palm facing up, slowly curl your hand towards your shoulder without swinging, keeping your upper arm stationary.",
+    "Pause and squeeze at the top, then slowly lower your hand back down to the starting position.",
+    "Complete your repetitions, then switch sides."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

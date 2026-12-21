@@ -1,0 +1,20 @@
+{
+  "name": "Burpee con manubri",
+  "instructions": [
+    "Parti in piedi con i piedi a larghezza spalle e un manubrio in ciascuna mano",
+    "Abbassa il corpo in posizione di squat, appoggiando i manubri a terra davanti a te",
+    "Scalcia i piedi all'indietro in posizione di piegamenti sulle braccia, mantenendo il corpo in linea dritta",
+    "Esegui un piegamento sulle braccia, flettendo i gomiti e abbassando il petto verso terra",
+    "Salta con i piedi verso le mani, atterrando in posizione di squat",
+    "Alzati in modo esplosivo, sollevando i manubri da terra e portandoli alle spalle",
+    "Spingi i manubri sopra la testa, distendendo completamente le braccia",
+    "Abbassa i manubri alle spalle e ripeti l'intera sequenza per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "manubrio burpee"
+  ],
+  "sourceHash": {
+    "name": "31b0f58b3b4ff0ce3fa9be768dfb494398b5ad7881450adba9b400799490f986",
+    "instructions": "6f19c1d148a249109ba14a93d9a4d6f7ff7cce3242567e8d57453041291ba267"
+  }
+}

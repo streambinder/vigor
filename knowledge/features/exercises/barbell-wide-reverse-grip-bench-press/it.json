@@ -1,0 +1,17 @@
+{
+  "name": "Panca piana presa inversa larga con bilanciere",
+  "instructions": [
+    "Sdraiati piatto su una panca con i piedi piatti sul pavimento, retrae le scapole e premi il dorso contro la panca.",
+    "Afferra il bilanciere con presa inversa larga, leggermente più larga della larghezza spalle.",
+    "Solleva il bilanciere dal rack e tienilo direttamente sopra il petto con le braccia completamente distese.",
+    "Abbassa lentamente il bilanciere verso il petto, mantenendo i gomiti stretti al corpo a circa 45 gradi e i polsi dritti.",
+    "Fai una pausa per un momento quando il bilanciere tocca il petto, poi spingi dal petto per riportarlo alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere largo inverso presa panca spinta"
+  ],
+  "sourceHash": {
+    "name": "2564d75ddf7c00b19bfe345c7ed3acd616f9313ce4c757d39fea48ecd0f16a92",
+    "instructions": "c670c012295e91794161b5b6ee0faab42d7ce6854b7a8ad5edf716d211cf71d9"
+  }
+}

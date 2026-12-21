@@ -1,0 +1,32 @@
+{
+  "id": "band-leg-curl",
+  "name": "Band Leg Curl",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Lie face down with the band around your ankle.",
+    "Anchor the other end of the band to a fixed point.",
+    "Curl your heel toward your glutes without swinging your leg, and squeeze at the top.",
+    "Lower your heel with control."
+  ],
+  "difficulty": 25,
+  "is_mobility": false,
+  "mode": "reps"
+}

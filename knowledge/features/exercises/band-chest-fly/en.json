@@ -1,0 +1,30 @@
+{
+  "id": "band-chest-fly",
+  "name": "Band Chest Fly",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "chest"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Anchor the band behind you at chest height and hold the handles.",
+    "Extend your arms to your sides with a slight bend in your elbows.",
+    "Bring your hands together in front of your chest and squeeze your chest.",
+    "Return to the start with control, controlling the stretch as your arms open."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

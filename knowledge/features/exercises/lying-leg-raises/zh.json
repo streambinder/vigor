@@ -1,0 +1,16 @@
+{
+  "name": "卧姿抬腿",
+  "instructions": [
+    "平躺仰卧，双腿伸直",
+    "双手放在髋部下方支撑",
+    "双腿一起抬至垂直，保持伸直",
+    "将双腿放下，不要触碰地板"
+  ],
+  "aliases": [
+    "仰卧 腿 举"
+  ],
+  "sourceHash": {
+    "name": "72522dfe1f2e0ba9f757d4f4ab78902c760e7c21998c717ce18666be42196622",
+    "instructions": "532e6aba14f0f60de54ad7ecbedc4877142b72110f64601951ab28ec49a0a6ee"
+  }
+}

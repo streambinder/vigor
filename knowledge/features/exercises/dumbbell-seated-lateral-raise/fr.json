@@ -1,0 +1,16 @@
+{
+  "name": "Élévation latérale assis avec haltères",
+  "instructions": [
+    "Asseyez-vous sur un banc, les pieds à plat au sol et un haltère dans chaque main, posé sur les cuisses.",
+    "Gardez le dos droit et la sangle abdominale engagée.",
+    "Levez les haltères sur les côtés avec une légère flexion des coudes, en menant avec les coudes plutôt qu'avec les mains, jusqu'à ce que les bras soient parallèles au sol.",
+    "Faites une pause un instant en haut, puis redescendez lentement les haltères à la position de départ."
+  ],
+  "aliases": [
+    "haltère assis latéral élévation"
+  ],
+  "sourceHash": {
+    "name": "1e6c42e281114d0d4aa079408acc401ba543ba72027c9b9ddf7c58cf2f6274b2",
+    "instructions": "ab5ecccd481def37d82eb612fe707eea0be4cb652b330c7fa9b4287a79fa3697"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Elevación lateral posterior inclinada con mancuernas",
+  "instructions": [
+    "Coloca un banco inclinado en un ángulo de 45 grados.",
+    "Siéntate en el banco con el pecho contra el respaldo y sostén una mancuerna en cada mano.",
+    "Extiende los brazos rectos hacia abajo con las palmas enfrentadas.",
+    "Manteniendo una ligera flexión en los codos, guía con los codos, no con las manos, y eleva los brazos hacia los lados hasta que queden paralelos al suelo a la altura de los hombros.",
+    "Haz una pausa un momento arriba, luego controla el descenso mientras bajas lentamente los brazos de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna inclinado posterior lateral elevación"
+  ],
+  "sourceHash": {
+    "name": "9c6007da4d5f48991719979b9233acfba65a5bd513dfe3d92ff4b3c9e19362cc",
+    "instructions": "7988e081be1abaa3990f78107d6edbcf6bd2dfd759ea9a3f99e88b48dd374e7c"
+  }
+}

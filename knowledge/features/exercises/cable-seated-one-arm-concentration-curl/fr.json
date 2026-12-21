@@ -1,0 +1,18 @@
+{
+  "name": "Curl concentré assis à la poulie un bras",
+  "instructions": [
+    "Asseyez-vous sur un banc, pieds à plat au sol et dos droit.",
+    "Tenez une poignée de poulie d'une main et placez le coude à l'intérieur de la cuisse, juste au-dessus du genou.",
+    "Gardez le bras immobile et faites un curl de la poignée vers l'épaule en expirant, sans balancer le poids.",
+    "Faites une pause un instant en haut du mouvement, en contractant fort les biceps.",
+    "Abaissez lentement la poignée jusqu'à la position de départ en inspirant.",
+    "Terminez vos répétitions, puis changez de bras."
+  ],
+  "aliases": [
+    "poulie assis un bras concentration curl"
+  ],
+  "sourceHash": {
+    "name": "f30534fdd6808f7bddffd83d6b063de6e847541efa6b18bef1e85602639372b1",
+    "instructions": "b3bea32684958a61d201fe208f3ce49673a84d5666a6a9de40a3b0019b5866b8"
+  }
+}

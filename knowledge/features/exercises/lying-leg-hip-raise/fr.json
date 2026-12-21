@@ -1,0 +1,17 @@
+{
+  "name": "Relevé jambes-hanches allongé",
+  "instructions": [
+    "Allongez-vous à plat sur le dos, jambes tendues et bras le long du corps",
+    "Placez les mains sous les fessiers pour vous soutenir",
+    "Engagez la sangle abdominale et décollez les jambes du sol en les levant vers le plafond",
+    "Faites une pause un instant en haut, puis redescendez lentement les jambes jusqu'à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "allongé jambe hanche élévation"
+  ],
+  "sourceHash": {
+    "name": "a14665cd5d13f187c8e686fa198b16d1f9bbbd4580e6d83db8055150923d1c5d",
+    "instructions": "e4a2fbe94f84238b85a296b1437449c6773b5e120ab3d46d93dc686a65d8d29a"
+  }
+}

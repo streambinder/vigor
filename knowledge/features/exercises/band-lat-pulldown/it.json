@@ -1,0 +1,16 @@
+{
+  "name": "Lat machine con banda elastica",
+  "instructions": [
+    "Ancora la banda elastica sopra la testa.",
+    "Inginocchiati o stai in piedi tenendo le maniglie sopra la testa, inclinándoti leggermente indietro.",
+    "Tira le mani verso il basso all'altezza delle spalle sul petto alto e contrai i dorsali in basso.",
+    "Torna in modo controllato."
+  ],
+  "aliases": [
+    "elastico dorsale pulldown"
+  ],
+  "sourceHash": {
+    "name": "410953623be0fad955203060c05fdf98dd6a63a78ea703ea5cd38e5f88e27a42",
+    "instructions": "61135caaac5b018bdf4799a5af2051e9a5f4599f4a0022a48d7cfcf137e70ac0"
+  }
+}

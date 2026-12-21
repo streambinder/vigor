@@ -1,0 +1,16 @@
+{
+  "name": "Flexão da lombar",
+  "instructions": [
+    "Deite-se de bruços com as pernas estendidas e os braços ao lado do corpo, mantendo os cotovelos fixos ao lado do corpo.",
+    "Contraia os glúteos e os posteriores de coxa e levante lentamente a parte superior do corpo do chão, curvando as costas para cima.",
+    "Faça uma pausa por um momento no topo e contraia os glúteos.",
+    "Baixe lentamente a parte superior do corpo de volta à posição inicial."
+  ],
+  "aliases": [
+    "inferior costas rosca"
+  ],
+  "sourceHash": {
+    "name": "d170c56fd30b5d13b33e60f238733ead00385270e5308104e6811f1bfd9a3756",
+    "instructions": "91378af6d97648b02b350cdd8676ccf6499b7d919f1dab6dc74ebe065bf20835"
+  }
+}

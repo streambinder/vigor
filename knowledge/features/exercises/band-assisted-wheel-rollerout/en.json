@@ -1,0 +1,34 @@
+{
+  "id": "band-assisted-wheel-rollerout",
+  "name": "Band Assisted Wheel Rollerout",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "core",
+    "back"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Kneel on the floor and hold the handles of the band with both hands, palms facing down",
+    "Place the band on the ground in front of you and position your hands shoulder-width apart",
+    "Engage your core and slowly roll the wheel forward, extending your body as far as you can while maintaining control",
+    "Pause for a moment at the furthest point, then slowly roll the wheel back towards your knees to return to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 5,
+  "is_mobility": false,
+  "mode": "either"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Pull Through Sumô com Haltere",
+  "instructions": [
+    "Fique em pé com os pés mais afastados que a largura dos ombros, dedos dos pés apontados para fora",
+    "Segure um haltere com as duas mãos na frente do corpo, braços estendidos",
+    "Flexione os joelhos e abaixe os quadris para uma posição de agachamento, mantendo as costas retas",
+    "Abaixe o haltere entre as pernas, mantendo os braços retos",
+    "Empurre pelos calcanhares e estenda os quadris para a frente, puxando o haltere para cima e na frente do corpo",
+    "Contraia os glúteos no topo do movimento, depois abaixe o haltere de volta entre as pernas",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter sumo puxada"
+  ],
+  "sourceHash": {
+    "name": "5d59b712c6bd066ad4c877d3644f65d36ce4376bad0689f397c603e0f58d234f",
+    "instructions": "cfca497cd996226fa29ee102ee30709e884f38ba2a2bbc3114968656abcdac32"
+  }
+}

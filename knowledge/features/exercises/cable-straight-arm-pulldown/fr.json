@@ -1,0 +1,17 @@
+{
+  "name": "Tirage vertical bras tendus à la poulie",
+  "instructions": [
+    "Fixez une barre droite à la poulie haute d'une poulie.",
+    "Tenez-vous debout face à la machine, pieds écartés à largeur d'épaules.",
+    "Saisissez la barre en prise en pronation, paumes vers le bas et bras presque tendus.",
+    "Engagez les grands dorsaux et tirez la barre vers le bas en direction des cuisses, en gardant les bras presque tendus pendant tout le mouvement.",
+    "Faites une pause en bas et contractez fort les grands dorsaux, puis ramenez lentement la barre à la position de départ."
+  ],
+  "aliases": [
+    "poulie tendu bras tirage vertical"
+  ],
+  "sourceHash": {
+    "name": "815d30360fef668429e208e9b3e8eebe7a737cbf35cd6e13be9171b175cebb78",
+    "instructions": "15f23ca0eb6d5e0671dfa918634d0eeff6e3efdac2b292d6396a045e79689b5d"
+  }
+}

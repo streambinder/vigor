@@ -1,0 +1,18 @@
+{
+  "name": "Supino reto com barra",
+  "instructions": [
+    "Deite-se reto em um banco com os pés retos no chão, retraia as escápulas e arqueie a parte superior das costas.",
+    "Segure a barra com pegada por cima, um pouco mais afastada do que a largura dos ombros.",
+    "Levante a barra do suporte e segure-a diretamente acima do peitoral com os braços totalmente estendidos.",
+    "Abaixe a barra lentamente até o meio do peitoral, mantendo os cotovelos junto ao corpo em cerca de 45 graus.",
+    "Faça uma pausa por um momento quando a barra tocar o peitoral.",
+    "Empurre os pés no chão e empurre a barra de volta para cima até a posição inicial, estendendo os braços."
+  ],
+  "aliases": [
+    "Langhantel Bank Drücken"
+  ],
+  "sourceHash": {
+    "name": "9903dbd0d62cfc8f1a2486ea5e2b6fc8b8acfeee9627326bdd1d3cab206a51e0",
+    "instructions": "89796f32fe56176b7f18a53c0b3cb8ca20605ebdf694c39dc61178c6aa528dff"
+  }
+}

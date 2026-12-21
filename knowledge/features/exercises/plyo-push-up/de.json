@@ -1,0 +1,16 @@
+{
+  "name": "Plyo-Liegestütz",
+  "instructions": [
+    "Beginne in einer hohen Plank-Position, mit den Händen etwas weiter als schulterbreit auseinander.",
+    "Senke deine Brust zum Boden, indem du deine Ellenbogen im 45 Grad Winkel beugst und deinen Körper in einer geraden Linie hältst.",
+    "Drücke dich explosiv vom Boden ab und nutze deine Brustmuskulatur, um deinen Oberkörper vom Boden zu katapultieren.",
+    "Lande sanft mit den Händen wieder in der Startposition."
+  ],
+  "aliases": [
+    "plyo Drücken hoch"
+  ],
+  "sourceHash": {
+    "name": "013991dfced3d6e79c6160294acaaf027a12bd96851d31e554e755d05251a241",
+    "instructions": "370ffc7d7d5ee2f5345b7f3d5b7eea0d0c6203f7f8d17f1900c54cab53f79f69"
+  }
+}

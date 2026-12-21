@@ -1,0 +1,17 @@
+{
+  "name": "Máquina de elevação lateral",
+  "instructions": [
+    "Ajuste a altura do assento para que as almofadas fiquem contra a parte superior dos seus braços.",
+    "Sente-se ereto com as costas contra a almofada e segure as manoplas.",
+    "Levante os braços para os lados empurrando contra as almofadas, liderando com os cotovelos em vez das mãos, até que os braços fiquem paralelos ao chão.",
+    "Contraia no topo do movimento e segure brevemente.",
+    "Abaixe com controle de volta à posição inicial."
+  ],
+  "aliases": [
+    "lateral elevação máquina"
+  ],
+  "sourceHash": {
+    "name": "2d095797a99538f2414f35bb6af78a7dabf3c6bf3c709be21e05f53105bc76ab",
+    "instructions": "2f3256ab2e4b7d0c356628a8317c462375e590a4cec33cc81f26313ffc546c47"
+  }
+}

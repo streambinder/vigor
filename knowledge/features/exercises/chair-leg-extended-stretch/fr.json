@@ -1,0 +1,17 @@
+{
+  "name": "Étirement jambe tendue sur chaise",
+  "instructions": [
+    "Asseyez-vous au bord d'une chaise, le dos droit et les pieds à plat au sol",
+    "Tendez une jambe droite devant vous, en gardant votre talon au sol",
+    "Penchez-vous légèrement en avant, en sentant un étirement dans vos quadriceps",
+    "Tenez cette position pendant 20-30 secondes",
+    "Changez de jambe et répétez l'étirement"
+  ],
+  "aliases": [
+    "chaise jambe étendu étirement"
+  ],
+  "sourceHash": {
+    "name": "f6335fcbfa6e785687c4506b7c8d15c022f7a407ec38a39489fb1201a4a2dc6c",
+    "instructions": "4b614809670c5dc617c290575287063b32f1576a69a8ad0c24b85fa282dede3b"
+  }
+}

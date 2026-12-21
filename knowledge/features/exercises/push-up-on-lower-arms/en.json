@@ -1,0 +1,31 @@
+{
+  "id": "push-up-on-lower-arms",
+  "name": "Push-Up On Lower Arms",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "chest",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Start in a plank position with your forearms on the ground and elbows directly below your shoulders.",
+    "Engage your core and keep your body in a straight line from head to toe.",
+    "Lower your chest to touch the floor by bending your elbows, keeping them close to your body.",
+    "Pause for a moment at the bottom, then push yourself back up to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

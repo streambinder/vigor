@@ -1,0 +1,16 @@
+{
+  "name": "Distensione a martello con manubri da sdraiato",
+  "instructions": [
+    "Sdraiati in posizione piana su una panca con un manubrio in ciascuna mano, palmi uno di fronte all'altro e braccia distese dritte verso l'alto",
+    "Abbassa i manubri ai lati del petto, mantenendo i gomiti a un angolo di 90 gradi",
+    "Spingi i manubri verso l'alto fino alla posizione di partenza, estendendo completamente le braccia",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "manubrio sdraiato a martello spinta"
+  ],
+  "sourceHash": {
+    "name": "4311d127919aa8b3444a03dddbc713448344f1f7809fed03146f357ac2bef611",
+    "instructions": "16e606b2a7e575ea45c2d07d5eec73774228a45c904c0580112eb0572781134f"
+  }
+}

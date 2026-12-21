@@ -1,0 +1,18 @@
+{
+  "name": "Remada com Pegada Invertida com Halteres",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros e os joelhos levemente flexionados.",
+    "Segure um haltere em cada mão com pegada por cima, com as palmas das mãos viradas para o corpo.",
+    "Incline-se para a frente pela cintura, mantendo o peito alto, as costas retas e o core contraído.",
+    "Deixe os braços pendurados retos para baixo, totalmente estendidos, com uma leve flexão nos cotovelos.",
+    "Puxe os halteres para cima em direção ao peitoral, contraindo as escápulas uma em direção à outra.",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente os halteres com controle."
+  ],
+  "aliases": [
+    "halter inverso pegada remada"
+  ],
+  "sourceHash": {
+    "name": "4c2edfbb0f190f26df81064d6216705b83494a54510fcf89729352b9589b599d",
+    "instructions": "b34e52dd1325761d9b1912d8f001437d36fd7ac421a9fd04340c6d64677ca373"
+  }
+}

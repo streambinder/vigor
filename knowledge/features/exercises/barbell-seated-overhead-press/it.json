@@ -1,0 +1,17 @@
+{
+  "name": "Lento avanti da seduto con bilanciere",
+  "instructions": [
+    "Siediti su una panca con la schiena dritta e i piedi ben appoggiati a terra.",
+    "Tieni il bilanciere con presa prona leggermente più larga della larghezza spalle.",
+    "Solleva il bilanciere dal rack all'altezza delle spalle, con i gomiti flessi e i palmi rivolti in avanti.",
+    "Spingi il bilanciere dritto verso l'alto sopra la testa distendendo completamente le braccia, senza allargare eccessivamente i gomiti.",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente il bilanciere all'altezza delle spalle."
+  ],
+  "aliases": [
+    "bilanciere seduto sopra la testa spinta"
+  ],
+  "sourceHash": {
+    "name": "d7a2ed2a84a70699dd27f7589417c501353a0bac99d1db3e2e4709b03cbdabe4",
+    "instructions": "53820b51696da997f241844a3c7e6af6f45748cacb32e9eaa902e601794c1878"
+  }
+}

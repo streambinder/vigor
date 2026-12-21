@@ -1,0 +1,16 @@
+{
+  "name": "V-up con palla medica",
+  "instructions": [
+    "Sdraiati supino tenendo la palla sopra la testa",
+    "Solleva contemporaneamente gambe e busto",
+    "Tocca i piedi con la palla in alto",
+    "Abbassa con controllo"
+  ],
+  "aliases": [
+    "palla medica palla v su"
+  ],
+  "sourceHash": {
+    "name": "a04c545be609e4bef0b751ad56968b3250cd81c2d5ceb6d397c1308aa529ec0b",
+    "instructions": "de3d7b9d90ce0dcf484118b8e5e2d2a443c906e3e744c2bbcb7064f08d7d86b3"
+  }
+}

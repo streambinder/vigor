@@ -1,0 +1,17 @@
+{
+  "name": "Cerchi oscillanti con le anche",
+  "instructions": [
+    "Inizia a quattro zampe con le mani sotto le spalle e le ginocchia sotto le anche",
+    "Mantenendo le braccia stabili, inizia a fare dei cerchi con le anche",
+    "Muoviti in avanti, di lato, indietro e intorno con un movimento circolare fluido",
+    "Esegui i cerchi in una direzione, poi inverti",
+    "Mantieni il core contratto e i movimenti controllati per tutto il tempo"
+  ],
+  "aliases": [
+    "dondolo anca circonduzioni"
+  ],
+  "sourceHash": {
+    "name": "c0c0086320232e05e918ffe699c3fa22b6a3bc3d9167c48b2ab8d1b6fc0114fa",
+    "instructions": "40b40745fd4ef814cf469de37ba9434fff5a298ff15ff5a6bd5afc926981ab1e"
+  }
+}

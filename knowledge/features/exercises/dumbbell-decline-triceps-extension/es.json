@@ -1,0 +1,16 @@
+{
+  "name": "Extensión de tríceps declinada con mancuernas",
+  "instructions": [
+    "Túmbate en un banco declinado con la cabeza más baja que los pies y mantén una mancuerna en cada mano, palmas enfrentadas.",
+    "Extiende totalmente los brazos, manteniendo los codos cerca de la cabeza.",
+    "Baja las mancuernas lentamente detrás de la cabeza, flexionando los codos y controlando el regreso.",
+    "Pausa un momento, luego levanta las mancuernas de vuelta a la posición inicial y aprieta los tríceps en extensión completa."
+  ],
+  "aliases": [
+    "mancuerna declinado tríceps extensión"
+  ],
+  "sourceHash": {
+    "name": "d4bcc67076a4b135c923a334d26face02604922d87995d4f68fe980a7d0b4a8a",
+    "instructions": "882da554a5e7e3f4ae9f53af85026fc123687b87d3776caf0196c6c5f6836410"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Pompe à un bras",
+  "instructions": [
+    "Commencez en position de pompe, les mains écartées à largeur d'épaules et une main légèrement plus écartée que l'autre, en gardant votre corps en ligne droite.",
+    "Engagez votre sangle abdominale, déplacez votre poids d'un côté et décollez le bras opposé du sol, en le tendant droit sur le côté pendant que vous descendez en pliant vos coudes à environ 45 degrés jusqu'à ce que vos pectoraux touchent le sol.",
+    "Poussez avec vos pectoraux et vos triceps pour relever votre corps jusqu'à la position de départ, en reposant votre bras tendu au sol.",
+    "Répétez, en alternant le bras que vous tendez à chaque répétition."
+  ],
+  "aliases": [
+    "unilatéral bras poussée haut"
+  ],
+  "sourceHash": {
+    "name": "0f351ec5e3c39d1f9ec7fa7f93bf7052e18156f74ddc5a263d6cc4d5024798fd",
+    "instructions": "d6dcfb8f6204d6b7e4b26a7eaa9396958916faf5fa19b54e5981d2008f60e253"
+  }
+}

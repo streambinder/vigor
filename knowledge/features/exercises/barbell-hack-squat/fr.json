@@ -1,0 +1,17 @@
+{
+  "name": "Hack Squat à la barre",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules et orteils légèrement tournés vers l'extérieur.",
+    "Tenez la barre derrière vos jambes, en la laissant reposer sur le haut de vos cuisses.",
+    "Abaissez votre corps en pliant aux genoux et aux hanches, en gardant le dos droit et la poitrine sortie et en poussant vos genoux vers l'extérieur au-dessus de vos orteils.",
+    "Continuez à descendre jusqu'à ce que vos cuisses soient parallèles au sol, ou aussi bas que vous le pouvez confortablement.",
+    "Faites une pause un instant, puis poussez dans les talons pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "barre hack squat"
+  ],
+  "sourceHash": {
+    "name": "4e3f373710cdc5aec998c9826422fe3973ca6343ceb114c02816637d01041294",
+    "instructions": "11825c23353cf07222f334e8aff7e1a9db638b6cd77caad77367738d9e40dacf"
+  }
+}

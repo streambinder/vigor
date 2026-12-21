@@ -1,0 +1,16 @@
+{
+  "name": "Abduktorenmaschine",
+  "instructions": [
+    "Sitze mit geschlossenen Beinen an den Polstern",
+    "Drücke die Beine gegen den Widerstand auseinander",
+    "Spanne die Glutes bei voller Spreizung an",
+    "Kehre kontrolliert zurück"
+  ],
+  "aliases": [
+    "Abduktor Maschine"
+  ],
+  "sourceHash": {
+    "name": "2f67bb9f2582e779e76252ee198562abefe01ad15eab71816ecf42838bc700f1",
+    "instructions": "f00dbfd1fc8b536f77d0f4ed5b68453441e5843458793bfe5f3b66cf45f100b5"
+  }
+}

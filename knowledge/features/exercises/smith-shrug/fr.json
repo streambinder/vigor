@@ -1,0 +1,17 @@
+{
+  "name": "Shrug Smith",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules et genoux légèrement fléchis.",
+    "Saisissez la barre en prise en pronation, mains légèrement plus écartées que la largeur d'épaules.",
+    "Gardez les bras tendus et les épaules relâchées.",
+    "Haussez les épaules tout droit vers les oreilles sans les rouler, en contractant fort les trapèzes en haut.",
+    "Maintenez la contraction un instant, puis contrôlez la descente en abaissant lentement les épaules."
+  ],
+  "aliases": [
+    "smith haussement d'épaules"
+  ],
+  "sourceHash": {
+    "name": "5a5f3501634b73fd0e615e257d1042cd50da5d252eb4fcfbfef3230beae3eaba",
+    "instructions": "294ab15991f8a3b6b3aef56c3d2277636dba32eb84643e5eda3b82ba26ead8a3"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Plancha inversa con elevación de pierna",
+  "instructions": [
+    "Siéntate en el suelo con las piernas extendidas al frente y las manos apoyadas en el suelo detrás de ti, con los dedos apuntando hacia los pies.",
+    "Empuja con las manos y eleva las caderas del suelo hasta una plancha inversa, manteniendo el cuerpo en línea recta y apretando los glúteos.",
+    "Activa el core y eleva una pierna del suelo, extendiéndola recta hacia el techo sin dejar que las caderas se hundan.",
+    "Mantén un momento, luego baja la pierna de nuevo.",
+    "Repite con la otra pierna, continuando alternando piernas."
+  ],
+  "aliases": [
+    "inverso plancha pierna levantamiento"
+  ],
+  "sourceHash": {
+    "name": "8fb61e7a2e163ff1d136bc7b430c09ac95829c6996bc10649938c7a8c5e4f427",
+    "instructions": "47c3e4ad888de3c87278cf31fd9c8e1640d57a43cee3d3464626878acafe405d"
+  }
+}

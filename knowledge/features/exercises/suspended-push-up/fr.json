@@ -1,0 +1,17 @@
+{
+  "name": "Pompe en suspension",
+  "instructions": [
+    "Trouver des sangles de suspension et les ajuster à une hauteur appropriée.",
+    "Se tenir debout dos au point d'ancrage et tenir les poignées avec une prise en pronation.",
+    "Avancer les pieds, en penchant le corps en avant jusqu'à ce que votre poids soit soutenu par les sangles de suspension.",
+    "Garder le corps droit de la tête aux talons, engager la sangle abdominale et descendre les pectoraux vers les poignées avec les coudes à 45 degrés.",
+    "Pousser avec les pectoraux et les bras pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "suspendu poussée haut"
+  ],
+  "sourceHash": {
+    "name": "01feb71d57bd481176097616dc0988b8a32847a19d33cc7c1009759bdd77ad5e",
+    "instructions": "bd9466d69ebbcdc616fdcea98177fd04d8814c1ba1fd1614ed72f9063c3619c8"
+  }
+}

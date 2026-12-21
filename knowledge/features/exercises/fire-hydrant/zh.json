@@ -1,0 +1,14 @@
+{
+  "name": "消防栓式",
+  "instructions": [
+    "四肢着地开始，双手位于肩部下方，膝盖位于髋部下方",
+    "保持膝盖弯曲90度，将一条腿向侧面抬起",
+    "抬起腿，直到大腿与地面平行",
+    "在动作顶部收紧臀肌",
+    "受控地放下，重复至目标次数，然后换边"
+  ],
+  "sourceHash": {
+    "name": "9a1eddf903471674f594a0b2a7ca55133cd76d79af81ab95afdc3c36ddfeab07",
+    "instructions": "0473ba154ed8731ad2ac92ac25196cdc3d749b8a1eddbc08a8956754ce9cad3c"
+  }
+}

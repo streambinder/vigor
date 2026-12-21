@@ -1,0 +1,16 @@
+{
+  "name": "Hamstring-Dehnung sitzend",
+  "instructions": [
+    "Sitze mit einem Bein ausgestreckt, der andere Fuß am inneren Oberschenkel",
+    "Greife zum ausgestreckten Fuß",
+    "Halte deinen Rücken so gerade wie möglich",
+    "Halte und wechsle die Beine"
+  ],
+  "aliases": [
+    "sitzend hintere Oberschenkel Dehnung"
+  ],
+  "sourceHash": {
+    "name": "e5fb7f9b7495da5b979ba2f70571dd32b7afc84eecda788434f9e6bdda61c1cb",
+    "instructions": "e1d8ee9e3958a534d73102e9df39d5f555b4b2535f0f022a2195abd42979c26c"
+  }
+}

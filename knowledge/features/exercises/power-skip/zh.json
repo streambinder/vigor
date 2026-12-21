@@ -1,0 +1,16 @@
+{
+  "name": "爆发力垫步跳",
+  "instructions": [
+    "以夸张的高度向前垫步跳",
+    "有力地将膝盖向上抬",
+    "每次垫步跳达到最大高度",
+    "有力地摆动双臂"
+  ],
+  "aliases": [
+    "力量 跳绳"
+  ],
+  "sourceHash": {
+    "name": "6cb565392fa13fced5167c34a8dc7df6554aae247fb523ba63bea5dc98924464",
+    "instructions": "b72427e11cc2b7d4110db27688d5a2673ca6bc0fc73c84592b886cb717b90e26"
+  }
+}

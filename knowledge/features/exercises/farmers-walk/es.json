@@ -1,0 +1,16 @@
+{
+  "name": "Paseo del granjero",
+  "instructions": [
+    "Ponte de pie erguido con una mancuerna en cada mano, palmas hacia los lados del cuerpo, agarrando fuerte.",
+    "Mantén la espalda recta, los hombros hacia atrás y el core activado.",
+    "Da pasos pequeños, cortos, rápidos y controlados hacia adelante, manteniendo una postura erguida.",
+    "Sigue caminando la distancia o el tiempo deseado, luego detente y baja con cuidado las mancuernas a los lados del cuerpo."
+  ],
+  "aliases": [
+    "farmers caminata"
+  ],
+  "sourceHash": {
+    "name": "4d642e57d184649ace4a0526fd9edf666b6550335e0304d8cc395abc49d67e5c",
+    "instructions": "56ad329b7401ed7f73de26a9a1df94c9532beeab62b2d937da954209c58b202a"
+  }
+}

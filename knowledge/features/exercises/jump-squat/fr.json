@@ -1,0 +1,17 @@
+{
+  "name": "Squat sauté",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules.",
+    "Abaissez votre corps en position de squat en fléchissant vos genoux et en poussant vos hanches vers l'arrière.",
+    "Sautez de façon explosive du sol, en tendant vos hanches, vos genoux et vos chevilles tout en gardant la poitrine sortie.",
+    "En l'air, amenez rapidement vos bras vers l'avant pour l'équilibre.",
+    "Atterrissez en douceur sur l'avant de vos pieds, genoux fléchis, et enchaînez immédiatement la répétition suivante."
+  ],
+  "aliases": [
+    "saut squat"
+  ],
+  "sourceHash": {
+    "name": "777496ce2b74520e1af128940113a8b0947f4795ba43d8516b3165f6f673dc49",
+    "instructions": "9d98c920ffa57f5fe1cb50760976a63217471ca6128034e3b46be8964f2c4dcf"
+  }
+}

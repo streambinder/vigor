@@ -1,0 +1,29 @@
+{
+  "id": "biceps-leg-concentration-curl",
+  "name": "Biceps Leg Concentration Curl",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench with your legs spread apart and your feet flat on the ground.",
+    "Hold a dumbbell in one hand and place your elbow on the inside of your thigh, just above the knee.",
+    "With your palm facing up, curl the dumbbell towards your shoulder without swinging the weight, keeping your upper arm stationary.",
+    "Squeeze your biceps at the top of the movement, then slowly lower the dumbbell back to the starting position.",
+    "Switch arms and repeat."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Crucifixo em banco com um braço e haltere",
+  "instructions": [
+    "Sente-se em um banco reto com um haltere em uma mão, apoiando-o sobre a coxa.",
+    "Deite-se de costas no banco, mantendo o haltere pressionado contra a coxa.",
+    "Use a mão livre para ajudar a levantar o haltere, depois segure-o diretamente acima do ombro com o braço estendido e a palma virada para dentro.",
+    "Abaixe o haltere para o lado em um arco amplo, mantendo uma leve flexão no cotovelo e controlando o alongamento na descida.",
+    "Faça uma pausa quando o braço estiver paralelo ao chão, depois reverta o movimento e traga o haltere de volta à posição inicial, contraindo o peitoral no topo.",
+    "Troque de braço e repita."
+  ],
+  "aliases": [
+    "halter um braço banco crucifixo"
+  ],
+  "sourceHash": {
+    "name": "131261303cc9b0a687a2dc65eb6115eb712c878d2b7d9778c2939516561d8489",
+    "instructions": "1cc855a8811db9a84126f6634eefae1cf9293c22482a2ae0972c43a4cf7bf432"
+  }
+}

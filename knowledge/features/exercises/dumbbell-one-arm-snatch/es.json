@@ -1,0 +1,18 @@
+{
+  "name": "Arrancada a un brazo con mancuerna",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, manteniendo una mancuerna en una mano con agarre prono.",
+    "Flexiona ligeramente las rodillas y haz una bisagra de cadera hacia adelante, manteniendo la espalda recta y el pecho erguido.",
+    "Baja la mancuerna hacia el suelo, manteniéndola cerca del cuerpo.",
+    "Extiende explosivamente las caderas, las rodillas y los tobillos, impulsando la mancuerna hacia arriba en línea recta y manteniéndola cerca.",
+    "Cuando alcance la altura de los hombros, gira rápidamente la mano y empújala por encima de la cabeza mientras te metes debajo de ella, extendiendo totalmente el brazo.",
+    "Recíbela y bloquéala por encima de la cabeza con una ligera flexión de las rodillas y las caderas, luego bájala de nuevo de forma controlada y cambia de brazo."
+  ],
+  "aliases": [
+    "mancuerna un brazo arrancada"
+  ],
+  "sourceHash": {
+    "name": "64cbff6586bf55e107458864512c74ee6ec77445f36264964bdec9e4e4a06cc0",
+    "instructions": "faee65593003217086f1bec2b951fd5451bf23bb5da3cfed41b502f9943c207f"
+  }
+}

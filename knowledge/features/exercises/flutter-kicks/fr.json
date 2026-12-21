@@ -1,0 +1,16 @@
+{
+  "name": "Battements de jambes",
+  "instructions": [
+    "Allongez-vous à plat sur le dos avec les jambes tendues et les mains le long du corps",
+    "Engagez votre sangle abdominale et décollez vos jambes du sol d'environ 6 pouces",
+    "En gardant vos jambes tendues, levez en alternance une jambe légèrement plus haut que l'autre",
+    "Continuez ce mouvement de battement pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "battement coups de pied"
+  ],
+  "sourceHash": {
+    "name": "4a4928f6aad1874598cdb2be727f623c0598e6becbaebf76005296033c942a2e",
+    "instructions": "12133d14a84fb0fc0c60961b4c10c50a322e975e4e0f9988d64788e8d9be6c9d"
+  }
+}

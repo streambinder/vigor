@@ -1,0 +1,18 @@
+{
+  "name": "Curl debout à un bras avec haltère",
+  "instructions": [
+    "Tenez-vous debout bien droit avec un haltère dans une main, paume vers l'avant et bras complètement tendu.",
+    "En gardant votre bras immobile et votre coude collé le long du corps, expirez et montez la charge en contractant vos biceps, sans balancer la charge.",
+    "Continuez à monter l'haltère jusqu'à ce que vos biceps soient complètement contractés et que l'haltère soit au niveau de l'épaule.",
+    "Tenez la position contractée pendant une brève pause en contractant fort vos biceps.",
+    "Inspirez et abaissez lentement l'haltère pour revenir à la position de départ.",
+    "Répétez, puis changez de bras."
+  ],
+  "aliases": [
+    "haltère un bras debout curl"
+  ],
+  "sourceHash": {
+    "name": "95b9d87931df7e0d486644a5536f9324c4fb2d89d71a7274d82b22deb9d5cb1f",
+    "instructions": "d28d664d7e112944b1126dda33f71124bc9881987759a84fc3f449aabe79405a"
+  }
+}

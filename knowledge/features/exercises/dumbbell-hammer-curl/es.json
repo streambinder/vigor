@@ -1,0 +1,18 @@
+{
+  "name": "Curl martillo con mancuernas",
+  "instructions": [
+    "Ponte de pie erguido con una mancuerna en cada mano, palmas hacia tu torso.",
+    "Mantén los codos cerca de tu torso y gira las palmas hasta que miren hacia adelante. Esta es tu posición inicial.",
+    "Manteniendo la parte superior de los brazos inmóvil y los codos a los lados del cuerpo, exhala y haz curl con los pesos mientras contraes los bíceps.",
+    "Continúa levantando los pesos hasta que tus bíceps estén totalmente contraídos y las mancuernas estén a la altura de los hombros.",
+    "Mantén la posición contraída durante una breve pausa mientras aprietas los bíceps.",
+    "Luego inhala y baja lentamente las mancuernas de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna martillo curl"
+  ],
+  "sourceHash": {
+    "name": "7c8f1c3cecc6316abb04c09c3d3f486a41379553ffd2540c3eb25502e4ac1652",
+    "instructions": "e9923078a52823c250b6f0195316803d6cb9e98810496393edc9870f92dac7ca"
+  }
+}

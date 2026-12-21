@@ -1,0 +1,34 @@
+{
+  "id": "smith-machine-squat",
+  "name": "Smith Machine Squat",
+  "equipment": [
+    "smith machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "back"
+  ],
+  "instructions": [
+    "Position yourself under the Smith machine bar with it resting on your shoulders.",
+    "Place your feet slightly forward.",
+    "Squat down, keeping your back against the bar and pushing your knees out over your toes.",
+    "Drive through your heels to return to standing."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

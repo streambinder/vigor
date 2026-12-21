@@ -1,0 +1,35 @@
+{
+  "id": "smith-leg-press",
+  "name": "Smith Leg Press",
+  "equipment": [
+    "smith machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Adjust the seat and footplate of the smith machine to a comfortable position.",
+    "Sit on the machine with your back and lower back against the backrest and your feet shoulder-width apart on the footplate.",
+    "Grasp the handles or sides of the machine for stability.",
+    "Push the footplate away from you by extending your legs and pushing your knees out, keeping your back against the backrest.",
+    "Pause for a moment at the fully extended position without locking your knees completely.",
+    "Slowly bend your knees and lower the footplate back towards you, returning to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

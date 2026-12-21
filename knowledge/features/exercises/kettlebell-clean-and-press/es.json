@@ -1,0 +1,16 @@
+{
+  "name": "Cargada y press con pesa rusa",
+  "instructions": [
+    "Haz la cargada de la pesa rusa a la posición de rack, explotando con las caderas y manteniéndola cerca del cuerpo.",
+    "Haz press por encima de la cabeza hasta el bloqueo.",
+    "Bájala de nuevo a la posición de rack.",
+    "Balanceala hacia abajo y repite."
+  ],
+  "aliases": [
+    "kettlebell cargada press"
+  ],
+  "sourceHash": {
+    "name": "61253c53f7d741a45712005a2d2b259eaf055fd31ce14276fce4efefb8ef9eff",
+    "instructions": "79025436ac5f2f51925bdc3e66b98f875872de6d65269c2ce7f455b65db82d33"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Press de hombros sentado con banda elástica",
+  "instructions": [
+    "Siéntate en una silla o banco con la espalda recta y los pies planos en el suelo, activando el core y apretando los glúteos.",
+    "Sujeta la banda elástica con ambas manos, palmas hacia adelante, y llévala a la altura de los hombros.",
+    "Empuja la banda recta hacia arriba por encima de la cabeza, extendiendo los brazos totalmente.",
+    "Pausa un momento en la parte superior, luego controla el descenso mientras bajas lentamente la banda de nuevo a la altura de los hombros."
+  ],
+  "aliases": [
+    "resistencia banda sentado hombro press"
+  ],
+  "sourceHash": {
+    "name": "c562174b2a3e736c88dfb2a9812c089bc41ab52f8c07361ea8a4ad0767819901",
+    "instructions": "6b13833bcc573bb0619853395f9d77e1243a45d0a4bf8f9d193d48ce337bfd62"
+  }
+}

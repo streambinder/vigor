@@ -1,0 +1,17 @@
+{
+  "name": "Zancada hacia adelante",
+  "instructions": [
+    "De pie con los pies a la anchura de las caderas, manos en las caderas, y torso erguido.",
+    "Da un paso grande hacia adelante con el pie derecho, bajando el cuerpo a una posición de zancada y dejando caer la rodilla trasera recta hacia abajo.",
+    "Flexiona la rodilla derecha a unos 90 grados, manteniendo la rodilla alineada con el tobillo.",
+    "Empuja con el pie derecho y vuelve a la posición inicial.",
+    "Repite con la pierna izquierda, alternando lados."
+  ],
+  "aliases": [
+    "adelante zancada"
+  ],
+  "sourceHash": {
+    "name": "57ae836a8e242b7ad3f0b7b716c1182ca9f57141e29b41a92960381ae179a06a",
+    "instructions": "669415ddeefbd8d70cf61106ccb0c464ea05c423f89c73403b290a1d7fa2e37c"
+  }
+}

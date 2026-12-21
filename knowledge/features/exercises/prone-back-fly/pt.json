@@ -1,0 +1,16 @@
+{
+  "name": "Voador de Costas de Bruços",
+  "instructions": [
+    "Deite-se de bruços com os braços estendidos para os lados",
+    "Levante o peito e os braços do chão",
+    "Aperte as escápulas uma contra a outra no topo",
+    "Abaixe de volta com controle"
+  ],
+  "aliases": [
+    "pronado costas crucifixo"
+  ],
+  "sourceHash": {
+    "name": "5a1c86ffadf630b15da1709d4e5bb641e1cba3d55dda02cc5d396bd3144f1edb",
+    "instructions": "1f4fa10041105a4e0df834e86f86fdc21e51354a51d19249f56a20d026cb6660"
+  }
+}

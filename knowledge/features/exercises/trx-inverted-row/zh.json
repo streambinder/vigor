@@ -1,0 +1,16 @@
+{
+  "name": "TRX 反向划船",
+  "instructions": [
+    "躺在TRX下方，把手位于胸部上方。",
+    "抓住把手，将身体伸直至接近水平。",
+    "将胸部拉向把手，保持胸部挺起，将肩胛骨收紧在一起。",
+    "受控地下降到起始位置。"
+  ],
+  "aliases": [
+    "trx 倒置 划船"
+  ],
+  "sourceHash": {
+    "name": "ce5b48ff4ee67c3c12814d7ef0bace49a5a6f819330699c0042be52dffe57e87",
+    "instructions": "39f13b24ffed7f78b1bc5d0ad059787650420de7640fafe3a8735c661b8d2ddb"
+  }
+}

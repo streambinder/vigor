@@ -1,0 +1,16 @@
+{
+  "name": "Innenrotation am Kabelzug",
+  "instructions": [
+    "Stelle den Kabelzug auf Ellenbogenhöhe ein",
+    "Stelle dich seitlich hin und halte ihn mit der inneren Hand",
+    "Halte den Ellenbogen seitlich am Körper und rotiere den Unterarm über den Körper",
+    "Kontrolliere die Rückkehr und wechsle die Seiten"
+  ],
+  "aliases": [
+    "Kabelzug innen Rotation"
+  ],
+  "sourceHash": {
+    "name": "a367516fd00f7bdd079fb52a21db77651fd4d369698e4c1ac2c62aa19e0b1a3e",
+    "instructions": "6ebdbceb8bc12a89503270e2887a0e54ef1043c029d86085196e46b0d23d3cd4"
+  }
+}

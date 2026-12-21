@@ -1,0 +1,16 @@
+{
+  "name": "Dead bug com bola medicinal",
+  "instructions": [
+    "Deite de costas segurando a bola sobre o peitoral",
+    "Levante as pernas com os joelhos a 90 graus",
+    "Abaixe o braço e a perna opostos segurando a bola",
+    "Volte e alterne os lados"
+  ],
+  "aliases": [
+    "bola medicinal bola morto inseto"
+  ],
+  "sourceHash": {
+    "name": "b789fc50b696c7011f9670bf17d8b89dfeb7eb6b00a71600bffe46d804e3cd61",
+    "instructions": "ba22158b7ea3b87e7b298835435fe0984885acb1562c1253d31d018147bb7acb"
+  }
+}

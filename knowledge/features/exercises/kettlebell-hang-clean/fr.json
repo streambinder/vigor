@@ -1,0 +1,18 @@
+{
+  "name": "Hang clean kettlebell",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules, tenant un kettlebell devant vos cuisses.",
+    "Fléchir légèrement vos genoux et pencher en avant aux hanches, en gardant le dos droit.",
+    "Descendre le kettlebell vers le sol, en le laissant balancer entre vos jambes.",
+    "Pousser de façon explosive avec vos hanches et tendre rapidement vos hanches et genoux, en utilisant l'élan pour balancer le kettlebell jusqu'à hauteur d'épaule.",
+    "Quand le kettlebell atteint la hauteur d'épaule, tourner vos poignets et le réceptionner en position rack, coude près du corps et kettlebell reposant sur votre avant-bras.",
+    "Redescendre le kettlebell à la position de départ entre vos jambes."
+  ],
+  "aliases": [
+    "kettlebell suspension épaulé"
+  ],
+  "sourceHash": {
+    "name": "b0bcf1ac78627cf2cf033354f2ec74638b20102112343e427f3624e8e8581004",
+    "instructions": "f63ddcaa25a9ca46837a08d5053cedcb02afd5295bfd7fceb94666423b8233e1"
+  }
+}

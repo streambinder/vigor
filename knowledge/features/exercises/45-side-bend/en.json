@@ -1,0 +1,29 @@
+{
+  "id": "45-side-bend",
+  "name": "45° Side Bend",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and your arms extended straight down by your sides",
+    "Keeping your back straight and your core engaged, slowly bend your torso to one side, lowering your hand towards your knee",
+    "Pause for a moment at the bottom, then slowly return to the starting position",
+    "Repeat on the other side",
+    "Continue alternating sides for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

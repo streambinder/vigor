@@ -1,0 +1,16 @@
+{
+  "name": "Press por encima de la cabeza de pie con barra",
+  "instructions": [
+    "Colócate de pie con los pies a la anchura de los hombros, barra a la altura de los hombros",
+    "Agarra la barra ligeramente más ancha que la anchura de los hombros",
+    "Empuja la barra recta por encima de la cabeza hasta que los brazos estén totalmente extendidos",
+    "Baja de nuevo a los hombros con control"
+  ],
+  "aliases": [
+    "barra de pie sobre la cabeza press"
+  ],
+  "sourceHash": {
+    "name": "ed2d4038c63164d234a0bdf5fcdb678c1b2fe556d8873fa4bfd354f4bead25e6",
+    "instructions": "f0561b95c790685133c788b61e143c52cb1885a9927e05c0d356910e91d3c19e"
+  }
+}

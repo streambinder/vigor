@@ -1,0 +1,16 @@
+{
+  "name": "스미스 머신 인클라인 프레스",
+  "instructions": [
+    "스미스 머신 아래에 벤치를 인클라인으로 설정하세요",
+    "바를 상부 가슴까지 내리세요",
+    "바를 락아웃까지 미세요",
+    "컨트롤하며 내리세요"
+  ],
+  "aliases": [
+    "smith 머신 인클라인 프레스"
+  ],
+  "sourceHash": {
+    "name": "bdb22f8bc4eff646c14ae78b540ca4b7ca0c580d515b9ba5df07ee596db78bfa",
+    "instructions": "2ef86432ed5e93458146fe66872cbd6a016e92fa585426c01002c8685107f5cf"
+  }
+}

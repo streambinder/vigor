@@ -1,0 +1,17 @@
+{
+  "name": "Sentadilla con salto",
+  "instructions": [
+    "De pie con los pies a la anchura de los hombros.",
+    "Baja el cuerpo a una posición de sentadilla flexionando las rodillas y empujando las caderas hacia atrás.",
+    "Salta explosivamente del suelo, extendiendo las caderas, las rodillas y los tobillos manteniendo el pecho erguido.",
+    "En el aire, lleva rápidamente los brazos al frente para el equilibrio.",
+    "Aterriza suavemente sobre las puntas de los pies con las rodillas flexionadas y pasa inmediatamente a la siguiente repetición."
+  ],
+  "aliases": [
+    "salto sentadilla"
+  ],
+  "sourceHash": {
+    "name": "777496ce2b74520e1af128940113a8b0947f4795ba43d8516b3165f6f673dc49",
+    "instructions": "9d98c920ffa57f5fe1cb50760976a63217471ca6128034e3b46be8964f2c4dcf"
+  }
+}

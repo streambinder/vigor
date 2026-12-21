@@ -1,0 +1,16 @@
+{
+  "name": "Piegamenti sulle braccia larghi rialzati",
+  "instructions": [
+    "Metti i piedi su una superficie rialzata (panca o box)",
+    "Posiziona le mani più larghe della larghezza spalle sul pavimento",
+    "Abbassa il petto verso il pavimento, mantenendo il corpo dritto",
+    "Spingi di nuovo alla posizione di partenza"
+  ],
+  "aliases": [
+    "rialzato largo spinta su"
+  ],
+  "sourceHash": {
+    "name": "4b724e9206f06b3d8705b19adb308ae03aabdc319cc0ff66d2e8543e3074ba23",
+    "instructions": "149389ee7a5c32a96fdd3207ed634311141ec5044a6e73ebcc7fa27eb73ab3ed"
+  }
+}

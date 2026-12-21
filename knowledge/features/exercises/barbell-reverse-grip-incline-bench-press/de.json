@@ -1,0 +1,17 @@
+{
+  "name": "Schrägbankdrücken im umgekehrten Griff mit Langhantel",
+  "instructions": [
+    "Stelle eine Schrägbank in einem 45-Grad-Winkel ein und lege dich mit flachen Füßen auf dem Boden hin, ziehe deine Schulterblätter zurück.",
+    "Greife die Langhantel im umgekehrten Griff, Hände etwas weiter als schulterbreit auseinander.",
+    "Nimm die Langhantel aus dem Rack und senke sie langsam zu deiner Brust ab, halte deine Ellenbogen in etwa 45 Grad eng am Körper.",
+    "Mache eine Pause, wenn die Langhantel deine Brust berührt.",
+    "Drücke über deine Brust, um die Langhantel zurück in die Startposition zu drücken, und strecke deine Arme vollständig."
+  ],
+  "aliases": [
+    "Langhantel umgekehrt Griff schräg Bank Drücken"
+  ],
+  "sourceHash": {
+    "name": "fa2e9265a0a6a7e2334126d106457912e9b3ed33649b1ea81f8a84b4a053498f",
+    "instructions": "b79db1df98c68a33df67f268dc625ad6af6a9aaf8b8ffdafe773f49bfe093c62"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Curl femoral inverso asistido en polea",
+  "instructions": [
+    "Ajusta la máquina de polea para que el accesorio para tobillos esté en el ajuste más bajo.",
+    "Túmbate boca abajo en el banco con las piernas rectas y el accesorio para tobillos asegurado a los tobillos.",
+    "Agárrate de los agarres del banco para mayor estabilidad.",
+    "Manteniendo la parte superior del cuerpo inmóvil, exhala y flexiona las piernas hacia arriba hacia los glúteos flexionando las rodillas, sin balancearte.",
+    "Haz una pausa un momento en la parte superior del movimiento, apretando los isquiotibiales.",
+    "Inhala y baja lentamente las piernas de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "polea asistido inverso pierna curl"
+  ],
+  "sourceHash": {
+    "name": "697d538409d655ae641ad9d1ed11d9c1a77d06cd57b75046dc0f8354e2452e4c",
+    "instructions": "df6ca44173a0651dd92d0e3f95b478332648ba0f59119192a62c52dbdab79e7b"
+  }
+}

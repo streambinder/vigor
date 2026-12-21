@@ -1,0 +1,17 @@
+{
+  "name": "Développé assis sur banc avec haltères",
+  "instructions": [
+    "Asseyez-vous sur un banc, un haltère dans chaque main, posés sur les cuisses",
+    "Penchez-vous en arrière et placez les haltères sur les côtés des pectoraux, paumes vers l'avant",
+    "Poussez les haltères vers le haut jusqu'à ce que les bras soient complètement tendus",
+    "Faites une pause un instant en haut, puis redescendez lentement les haltères à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère banc assis développé"
+  ],
+  "sourceHash": {
+    "name": "8ff69d5c32be0f4601081baafc9dd1baa3b2cda2560c8c8be44bea887f486022",
+    "instructions": "70c868f925530afd0bbca50da6eb580be3691142deeab97a0e1d416a97badaaf"
+  }
+}

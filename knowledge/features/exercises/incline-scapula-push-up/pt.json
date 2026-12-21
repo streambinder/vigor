@@ -1,0 +1,17 @@
+{
+  "name": "Flexão de Braço Escapular Inclinada",
+  "instructions": [
+    "Monte um banco inclinado em um ângulo de 45 graus.",
+    "Coloque as mãos no banco um pouco mais afastadas do que a largura dos ombros e os pés no chão afastados na largura do quadril, mantendo o corpo em linha reta.",
+    "Desça o peitoral em direção ao banco, mantendo os cotovelos junto ao corpo a 45 graus.",
+    "Ao descer, retraia as escápulas, contraindo as escápulas uma contra a outra.",
+    "Empurre pelas palmas das mãos para estender os braços e volte à posição inicial."
+  ],
+  "aliases": [
+    "inclinado escápula empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "888e61e618349ae36f8bdb78da7eb2b8211919151c07c3d23fc1a95e049ced72",
+    "instructions": "2dc5c68bc3c07a2384df794d387c75b947be650f54d41cbdb63c6f20809f7cbb"
+  }
+}

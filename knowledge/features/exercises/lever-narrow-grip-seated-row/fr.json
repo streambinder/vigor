@@ -1,0 +1,19 @@
+{
+  "name": "Rowing assis prise serrée à levier",
+  "instructions": [
+    "Réglez la hauteur de l'assise et les repose-pieds pour assurer une bonne posture.",
+    "Asseyez-vous sur la machine avec les pieds à plat sur les repose-pieds et les genoux légèrement fléchis.",
+    "Saisissez les poignées avec une prise serrée, paumes face à face.",
+    "Gardez le dos droit et la poitrine haute, et penchez-vous légèrement en avant.",
+    "Tirez les poignées vers le torse, en contractant fort les omoplates l'une contre l'autre.",
+    "Marquez une pause un instant au sommet du mouvement.",
+    "Relâchez lentement les poignées avec contrôle et revenez à la position de départ."
+  ],
+  "aliases": [
+    "machine étroit prise assis tirage"
+  ],
+  "sourceHash": {
+    "name": "d8cf55696cdcffa09d7aa1158facf6aeee7f995607a89c4d69ef1c4c689dbe12",
+    "instructions": "f6912fedc5ae23092a5b153290e47a6cdb2a220ca3c848e41594f662a436283e"
+  }
+}

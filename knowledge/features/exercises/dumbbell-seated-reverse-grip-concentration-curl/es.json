@@ -1,0 +1,18 @@
+{
+  "name": "Curl concentrado sentado con mancuerna y agarre inverso",
+  "instructions": [
+    "Siéntate en un banco con los pies planos en el suelo y sostén una mancuerna en una mano, palma hacia arriba.",
+    "Apoya el codo en la parte interna del muslo, justo por encima de la rodilla.",
+    "Manteniendo el brazo superior quieto, exhala y haz curl con la mancuerna hacia tu hombro sin balancear el peso.",
+    "Haz una pausa por un momento en la parte superior, apretando tus bíceps.",
+    "Inhala y baja lentamente la mancuerna de vuelta a la posición inicial.",
+    "Cambia de brazo y repite."
+  ],
+  "aliases": [
+    "mancuerna sentado inverso agarre concentración curl"
+  ],
+  "sourceHash": {
+    "name": "5d598afc340acba67c8b2bf115cd4cad5ee1fab3c9ccf26ec047228acc7b732b",
+    "instructions": "df885922dfffd7537edca4038dbc268a7318b05e94e5fac1bfd0b3dd3f99f7b5"
+  }
+}

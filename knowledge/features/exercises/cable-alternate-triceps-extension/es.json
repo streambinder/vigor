@@ -1,0 +1,17 @@
+{
+  "name": "Extensión de tríceps alterna en polea",
+  "instructions": [
+    "Ponte de pie frente a la máquina de polea con los pies a la anchura de los hombros.",
+    "Sostén el agarre de la polea con la mano derecha y levanta el brazo de modo que el brazo superior quede paralelo al suelo y el codo esté flexionado a 90 grados.",
+    "Manteniendo el brazo superior inmóvil, extiende el antebrazo hacia atrás hasta que el brazo esté totalmente recto, apretando los tríceps en la extensión completa.",
+    "Haz una pausa un momento, luego vuelve lentamente a la posición inicial.",
+    "Repite con el brazo izquierdo, continuando alternando los brazos."
+  ],
+  "aliases": [
+    "polea alternado tríceps extensión"
+  ],
+  "sourceHash": {
+    "name": "7327aedccd180ae1e09d1246d1e6939de28391742fc6182400e74d8ce22574f7",
+    "instructions": "93a70897306ba445b16d8c1e6ae25494c84d03eedb43ba550aa946f1a94ede2d"
+  }
+}

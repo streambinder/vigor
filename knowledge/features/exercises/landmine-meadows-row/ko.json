@@ -1,0 +1,16 @@
+{
+  "name": "랜드마인 메도우 로우",
+  "instructions": [
+    "스태거드 스탠스로 바벨에 수직으로 서세요.",
+    "가슴을 편 상태로 고관절 힌지를 하고 바깥쪽 손으로 바 끝을 잡으세요.",
+    "팔꿈치를 가깝게 유지하며 바를 고관절로 당기세요, 그리고 견갑골을 함께 쥐어짜기 하세요.",
+    "컨트롤하며 바를 내리고 반복하세요, 그런 다음 측면을 바꾸세요."
+  ],
+  "aliases": [
+    "landmine meadows 로우"
+  ],
+  "sourceHash": {
+    "name": "ef2cb973f39b02873b2010c2a97c038bf128cc36d72a3ddd9ddd7b882b5b3f11",
+    "instructions": "2c4d95e751626eaa6cef41dfe0ffe1561fdc1afe67fde22b3d90dcfb6c475359"
+  }
+}

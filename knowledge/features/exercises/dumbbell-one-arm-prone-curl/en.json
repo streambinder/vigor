@@ -1,0 +1,33 @@
+{
+  "id": "dumbbell-one-arm-prone-curl",
+  "name": "Dumbbell One Arm Prone Curl",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie face down on a flat bench with a dumbbell in one hand, palm facing down.",
+    "Extend your arm fully, letting it hang straight down towards the floor.",
+    "Keeping your upper arm stationary, curl the dumbbell up towards your shoulder by contracting your biceps, without swinging the weight.",
+    "Pause and squeeze at the top, then slowly lower the dumbbell back down to the starting position.",
+    "Switch arms and repeat."
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "band-one-arm-single-leg-split-squat",
+  "name": "Band One Arm Single Leg Split Squat",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Stand with feet hip-width apart and place a resistance band around your ankles.",
+    "Rest the top of one foot on a bench or step behind you and hold a support with one hand for balance.",
+    "Keeping your chest up and core braced, bend your standing leg and lower into a squat, pushing your knee out over your toes.",
+    "Push through your heel to return to the starting position.",
+    "Repeat, then switch legs."
+  ],
+  "difficulty": 90,
+  "is_mobility": false,
+  "mode": "reps"
+}

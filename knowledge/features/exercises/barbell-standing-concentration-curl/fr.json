@@ -1,0 +1,17 @@
+{
+  "name": "Curl concentré debout avec barre",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, et tenez une barre dans une main, paume vers le haut.",
+    "Posez votre main opposée sur votre cuisse pour vous appuyer.",
+    "En gardant votre bras immobile et votre coude collé le long du corps, expirez et faites un curl avec la charge vers votre épaule sans élan.",
+    "Faites une pause un instant en haut, en contractant fort vos biceps.",
+    "Inspirez et descendez lentement la charge jusqu'à la position de départ. Répétez, puis changez de bras."
+  ],
+  "aliases": [
+    "barre debout concentration curl"
+  ],
+  "sourceHash": {
+    "name": "8607993c354cc563b9f3c19838651d7aaf7de6cf01bca9373c08e527c0e1dbb8",
+    "instructions": "3669f4351018cf60f8855505ab88e8c46342484624047e4a9cafeea6fb019430"
+  }
+}

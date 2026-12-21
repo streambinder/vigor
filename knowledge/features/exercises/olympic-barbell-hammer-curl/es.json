@@ -1,0 +1,18 @@
+{
+  "name": "Curl martillo con barra olímpica",
+  "instructions": [
+    "Ponte de pie recto con los pies a la anchura de los hombros y sujeta una barra olímpica con agarre prono.",
+    "Deja que la barra cuelgue a la longitud del brazo al frente de los muslos, con las palmas hacia el cuerpo.",
+    "Manteniendo la parte superior de los brazos inmóvil y los codos pegados a los lados del cuerpo, exhala y haz curl con la barra sin balancearla mientras contraes los bíceps.",
+    "Sigue elevando la barra hasta que los bíceps estén totalmente contraídos y la barra quede a la altura de los hombros.",
+    "Mantén la posición contraída durante una breve pausa mientras aprietas los bíceps.",
+    "Inhala y baja lentamente la barra hasta la posición inicial."
+  ],
+  "aliases": [
+    "olímpico barra martillo curl"
+  ],
+  "sourceHash": {
+    "name": "d3cb29e553c25aecb39ba38cf78c8b018663e8a64e65f06047095bcd9bfd4957",
+    "instructions": "89652e28a1c6b98a788779f5cf2505bda62aa2bd0c6a51e879f61ecdb1d78b31"
+  }
+}

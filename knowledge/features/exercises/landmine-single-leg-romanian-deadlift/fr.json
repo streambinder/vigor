@@ -1,0 +1,16 @@
+{
+  "name": "Soulevé de terre roumain landmine à une jambe",
+  "instructions": [
+    "Tenez la barre d'une main, en gardant la charge près de votre corps.",
+    "Tenez en équilibre sur la jambe du même côté.",
+    "Poussez vos hanches vers l'arrière avec le dos à plat pendant que vous vous penchez en avant, en tendant votre jambe libre vers l'arrière.",
+    "Revenez debout et contracter fort vos fessiers au verrouillage."
+  ],
+  "aliases": [
+    "landmine unilatéral jambe roumain soulevé de terre"
+  ],
+  "sourceHash": {
+    "name": "bca1638ee1f1d7768ddcafd80a1ba49f919d80522c863146c4ad750c3a89bf1e",
+    "instructions": "1436e3b525394c84c70ec3b8e9da5a2ff9c90ab137b3c7d2391db1f6b83b250a"
+  }
+}

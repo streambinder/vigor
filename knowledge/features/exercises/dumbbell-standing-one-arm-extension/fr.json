@@ -1,0 +1,18 @@
+{
+  "name": "Extension debout à un bras avec haltère",
+  "instructions": [
+    "Se tenir debout, pieds écartés à largeur d'épaules, en tenant un haltère dans une main",
+    "Lever l'haltère au-dessus de la tête, en tendant complètement le bras",
+    "Garder le haut du bras près de la tête et perpendiculaire au sol",
+    "Descendre lentement l'haltère derrière la tête, en fléchissant le coude",
+    "Faire une pause un instant, puis lever l'haltère jusqu'à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère debout un bras extension"
+  ],
+  "sourceHash": {
+    "name": "758c404432f9af0d580cbc57dd220e7386b798849764f94166a611c7b6c1f358",
+    "instructions": "233cad89af1fa54892148f6a1e8e8bac6a0d925f1e8352aff62daa0849b0756b"
+  }
+}

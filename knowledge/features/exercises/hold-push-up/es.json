@@ -1,0 +1,16 @@
+{
+  "name": "Flexión con pausa",
+  "instructions": [
+    "Empieza en posición estándar de flexión",
+    "Baja el cuerpo hasta la parte inferior de la flexión",
+    "Mantén la posición inferior durante el tiempo indicado",
+    "Empuja de vuelta a la posición inicial"
+  ],
+  "aliases": [
+    "isométrico empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "2f4f5e08c24f4135c316e824d4de7265fa971050796b2deb65a65ee0c9ec7337",
+    "instructions": "fefc4869ca496d8a6c598be2b0552ae7a8c7c955c44c5b2157bc61cb74d27f6e"
+  }
+}

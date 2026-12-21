@@ -1,0 +1,17 @@
+{
+  "name": "Desenvolvimento de ombros na polia",
+  "instructions": [
+    "Ajuste a máquina de polia de modo que as manoplas fiquem na altura dos ombros.",
+    "Fique em pé de costas para a máquina com os pés afastados na largura dos ombros, trave o abdômen e contraia os glúteos.",
+    "Segure as manoplas com pegada por cima e traga-as até a altura dos ombros, com os cotovelos flexionados e apontando para fora.",
+    "Empurre as manoplas retas para cima até os braços ficarem totalmente estendidos acima da cabeça.",
+    "Faça uma pausa por um momento no topo e, em seguida, controle a descida enquanto abaixa lentamente as manoplas de volta até a altura dos ombros."
+  ],
+  "aliases": [
+    "cabo ombro press"
+  ],
+  "sourceHash": {
+    "name": "4c36162a126a81e5d98cd2b564bca2ef266e9745b87fe0a54db16ff624d68026",
+    "instructions": "f87bddde5ad32c8a0ce3d9f79d87f3b2d614d23272359c3e9d0d4ca503764e16"
+  }
+}

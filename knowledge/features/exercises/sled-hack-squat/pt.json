@@ -1,0 +1,17 @@
+{
+  "name": "Hack Squat no Trenó",
+  "instructions": [
+    "Ajuste a máquina de trenó para uma posição confortável para a sua altura.",
+    "Fique em pé com os pés afastados na largura dos ombros sobre a plataforma, dedos dos pés levemente virados para fora, e segure as manoplas ou barras para estabilidade.",
+    "Abaixe o corpo dobrando os joelhos e os quadris, empurrando os joelhos para fora sobre os dedos dos pés enquanto mantém as costas retas, o peito alto e o abdômen travado.",
+    "Continue abaixando até que as coxas fiquem paralelas ao chão ou levemente abaixo.",
+    "Faça uma pausa por um momento, depois empurre pelos calcanhares para elevar o corpo de volta à posição inicial."
+  ],
+  "aliases": [
+    "trenó hack agachamento"
+  ],
+  "sourceHash": {
+    "name": "be93b8b2d118d491815cb5bddbd3c834d4069d0e0ce28fac82c490a8ee2a78f1",
+    "instructions": "400d992e25210080636c941b8093873017fbf0c62e4e60a9b8d1bda9ce018971"
+  }
+}

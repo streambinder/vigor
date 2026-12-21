@@ -1,0 +1,16 @@
+{
+  "name": "High Pull mit Kurzhanteln",
+  "instructions": [
+    "Halte die Kurzhanteln an den Oberschenkeln",
+    "Ziehe explosiv nach oben und führe mit den Ellenbogen",
+    "Bringe die Kurzhanteln auf Kinnhöhe",
+    "Senke kontrolliert ab"
+  ],
+  "aliases": [
+    "Kurzhantel hoch Zug"
+  ],
+  "sourceHash": {
+    "name": "d164ba0f552fcaad9c8f006f2db57990b1de73642ce614194071883164632c84",
+    "instructions": "a394af579775c9c93e543083313d7942204ee143d24b6c55bd514ee336e53db6"
+  }
+}

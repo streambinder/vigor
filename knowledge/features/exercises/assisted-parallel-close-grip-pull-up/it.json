@@ -1,0 +1,17 @@
+{
+  "name": "Trazione alla sbarra assistita con presa stretta parallela",
+  "instructions": [
+    "Regola la macchina al peso e all'altezza desiderati.",
+    "Appoggia le mani sulle parallele con presa stretta, palmi uno di fronte all'altro.",
+    "Appenditi alle parallele in dead hang con le braccia completamente distese e i piedi sollevati dal pavimento.",
+    "Attiva i muscoli del dorso e tira il corpo verso le parallele, tirando i gomiti in basso e indietro e mantenendoli vicino al corpo.",
+    "Continua a tirare finché il mento è sopra le parallele, fai una pausa per un momento in alto, poi abbassa lentamente il corpo tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "assistito parallelo stretto presa trazione su"
+  ],
+  "sourceHash": {
+    "name": "60e9b086bdc4c3bd4d7a6f9e7f70a73cabf4733006d843d4d97dd8465f1a6e54",
+    "instructions": "31375b546d2680e8f55cc806fd19a7655ecf12b2987a6bde51f7b5cb6f91179e"
+  }
+}

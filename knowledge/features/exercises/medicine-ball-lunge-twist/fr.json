@@ -1,0 +1,17 @@
+{
+  "name": "Fente avec rotation et medecine ball",
+  "instructions": [
+    "Debout, tenez un medecine ball au niveau des pectoraux à deux mains.",
+    "Avancez en fente en gardant le buste droit et le genou avant au-dessus de la cheville pendant que le genou arrière descend droit vers le sol.",
+    "En bas de la fente, tournez le torse vers la jambe avant en tenant le ballon.",
+    "Revenez au centre et poussez pour revenir debout.",
+    "Alternez les jambes à chaque répétition, en tournant vers la jambe avant à chaque fois."
+  ],
+  "aliases": [
+    "médecine-ball ballon fente rotation"
+  ],
+  "sourceHash": {
+    "name": "96abc2251f3854aa03f03d83231e3f5bff8ddf168a14d48ec0624d90fbbe10b4",
+    "instructions": "79cb88c44302a327dd58067a295681592f090907ad0c88b5ebd2a1975ba6dfc7"
+  }
+}

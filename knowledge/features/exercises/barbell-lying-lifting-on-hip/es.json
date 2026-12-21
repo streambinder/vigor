@@ -1,0 +1,17 @@
+{
+  "name": "Elevación tumbado con barra (en la cadera)",
+  "instructions": [
+    "Túmbate plano boca arriba en un banco con los pies planos en el suelo y las rodillas flexionadas",
+    "Agarra la barra con un agarre prono y colócala sobre las caderas",
+    "Activando los glúteos, levanta las caderas del banco hasta que el cuerpo forme una línea recta desde las rodillas hasta los hombros",
+    "Pausa un momento en la parte superior, luego baja lentamente las caderas de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "barra tumbado levantamiento cadera"
+  ],
+  "sourceHash": {
+    "name": "aab282a9bb6cfcc8718dc337ef0b08c2fa44603ef2f9a1641589755180425fdc",
+    "instructions": "bba3153999f9b02df6021123245568696932a685627dac0dc844f9ddf54f9460"
+  }
+}

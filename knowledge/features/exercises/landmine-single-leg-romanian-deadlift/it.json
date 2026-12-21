@@ -1,0 +1,16 @@
+{
+  "name": "Stacco rumeno a una gamba landmine",
+  "instructions": [
+    "Tieni il bilanciere in una mano, mantenendo il peso vicino al corpo.",
+    "Mantieni l'equilibrio sulla gamba dello stesso lato.",
+    "Spingi le anche indietro con la schiena piatta mentre ti fletti in avanti, distendendo la gamba libera indietro.",
+    "Torna in piedi e contrai i glutei al lockout."
+  ],
+  "aliases": [
+    "landmine singolo gamba rumeno stacco da terra"
+  ],
+  "sourceHash": {
+    "name": "bca1638ee1f1d7768ddcafd80a1ba49f919d80522c863146c4ad750c3a89bf1e",
+    "instructions": "1436e3b525394c84c70ec3b8e9da5a2ff9c90ab137b3c7d2391db1f6b83b250a"
+  }
+}

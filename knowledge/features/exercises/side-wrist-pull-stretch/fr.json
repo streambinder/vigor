@@ -1,0 +1,17 @@
+{
+  "name": "Étirement du poignet tiré sur le côté",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules et les bras tendus devant vous",
+    "Tendez votre bras droit sur le côté, parallèle au sol, paume vers le bas",
+    "Avec votre main gauche, saisissez votre main droite et tirez-la doucement vers votre corps, en ressentant un étirement dans votre avant-bras droit",
+    "Tenez l'étirement pendant 15-30 secondes, puis relâchez",
+    "Répétez de l'autre côté"
+  ],
+  "aliases": [
+    "latéral poignet traction étirement"
+  ],
+  "sourceHash": {
+    "name": "087245f4cca25f943f2ce73e6f3640a266fce944b1d325cc8fd37c8ef504e79d",
+    "instructions": "65f25379bc06990dc5089b40a0eee80d0a3c72ad3a93efa328eaffc8be49f0cc"
+  }
+}

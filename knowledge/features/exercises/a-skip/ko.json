@@ -1,0 +1,16 @@
+{
+  "name": "A-스키핑",
+  "instructions": [
+    "한쪽 무릎을 높이 들어 올리며 앞으로 스키핑하세요",
+    "밀어낼 때 삼중 신전을 강조하세요",
+    "무릎과 반대쪽 팔을 흔드세요",
+    "스키핑 동작으로 다리를 번갈아 움직이세요"
+  ],
+  "aliases": [
+    "스킵"
+  ],
+  "sourceHash": {
+    "name": "e82d6e29c24db2763ed03c885fe07bb494c6389317ed798bfab5616f2b567196",
+    "instructions": "5bcf0aecab7c1fefa579fd3868b8909c3b6dc529bf4fc9d2c9c64d17ce981832"
+  }
+}

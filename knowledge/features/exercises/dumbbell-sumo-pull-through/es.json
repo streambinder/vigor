@@ -1,0 +1,19 @@
+{
+  "name": "Pull through sumo con mancuerna",
+  "instructions": [
+    "Ponte de pie con los pies más anchos que a la anchura de los hombros, con los dedos de los pies hacia fuera",
+    "Mantén una mancuerna con ambas manos al frente del cuerpo, con los brazos extendidos",
+    "Flexiona las rodillas y baja las caderas a una posición de sentadilla, manteniendo la espalda recta",
+    "Baja la mancuerna entre las piernas, manteniendo los brazos rectos",
+    "Empuja con los talones y extiende las caderas hacia adelante, tirando de la mancuerna hacia arriba y al frente del cuerpo",
+    "Aprieta los glúteos en la parte superior del movimiento, luego baja la mancuerna de nuevo entre las piernas",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna sumo jalón"
+  ],
+  "sourceHash": {
+    "name": "5d59b712c6bd066ad4c877d3644f65d36ce4376bad0689f397c603e0f58d234f",
+    "instructions": "cfca497cd996226fa29ee102ee30709e884f38ba2a2bbc3114968656abcdac32"
+  }
+}

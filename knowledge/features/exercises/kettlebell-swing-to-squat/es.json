@@ -1,0 +1,16 @@
+{
+  "name": "Swing con pesa rusa a sentadilla",
+  "instructions": [
+    "Realiza un swing con pesa rusa.",
+    "Cuando la pesa suba, atrápala en posición goblet con el pecho erguido y el core activado.",
+    "Haz inmediatamente una sentadilla, empujando las rodillas hacia fuera sobre los dedos de los pies.",
+    "Levántate empujando con todo el pie y balancea la pesa de nuevo entre las piernas."
+  ],
+  "aliases": [
+    "kettlebell swing sentadilla"
+  ],
+  "sourceHash": {
+    "name": "14cacad13189eda8f7effdacda5f7324eee072ae72adeb395520c1f65e9cf802",
+    "instructions": "c83f46ab13b3c68b4580dcb3003fb49e86f1b9dc4ac02b4ed9e33aebf694f889"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "barbell-front-raise",
+  "name": "Barbell Front Raise",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest",
+    "back"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart.",
+    "Hold a barbell in front of your thighs with an overhand grip.",
+    "Keep your arms straight and lift the barbell forward and upward without swinging it until it reaches shoulder level.",
+    "Pause for a moment at the top, then slowly lower the barbell back down to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Supino reto com pegada fechada reversa com barra",
+  "instructions": [
+    "Deite-se de costas em um banco com os pés apoiados no chão, retraia as escápulas e pressione as costas contra o banco.",
+    "Segure a barra com pegada reversa, mãos afastadas na largura dos ombros.",
+    "Levante a barra do suporte e segure-a diretamente acima do peitoral com os braços totalmente estendidos.",
+    "Abaixe lentamente a barra em direção ao peitoral, mantendo os cotovelos perto do corpo.",
+    "Faça uma pausa por um momento quando a barra estiver logo acima do peitoral.",
+    "Empurre a barra de volta à posição inicial, empurrando pelo peitoral e estendendo totalmente os braços."
+  ],
+  "aliases": [
+    "barra inverso fechado pegada banco press"
+  ],
+  "sourceHash": {
+    "name": "f11ff8c4d0f5335fa419fb97b435550ef8bbcb44702c56cb59ddc5cd047b71fc",
+    "instructions": "ce03424b882e7d5fd44f3c8051e28e9e103efd9162feaff94b9b80afc196cb7b"
+  }
+}

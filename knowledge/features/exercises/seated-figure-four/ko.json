@@ -1,0 +1,16 @@
+{
+  "name": "앉아서 피겨 포",
+  "instructions": [
+    "한쪽 발목을 반대쪽 무릎 위에 교차하여 의자에 앉으세요",
+    "들어 올린 무릎을 부드럽게 아래로 누르세요",
+    "더 깊은 스트레칭을 위해 살짝 앞으로 기울이세요",
+    "유지한 후 측면을 바꾸세요"
+  ],
+  "aliases": [
+    "시티드 피겨 포"
+  ],
+  "sourceHash": {
+    "name": "dc950deaf636cd6865b5bedaff38b4ffd1ec896061bcd620beea872a7bbc6e35",
+    "instructions": "cccd60a394f24588bac151265667e4c8e19d5f33bc133795fa25c1d2442797c6"
+  }
+}

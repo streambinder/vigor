@@ -1,0 +1,33 @@
+{
+  "id": "dumbbell-diagonal-raise",
+  "name": "Dumbbell Diagonal Raise",
+  "equipment": [
+    "dumbbells"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "chest",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand holding dumbbells at hip level on one side",
+    "Raise dumbbells diagonally across body to opposite shoulder height",
+    "Lower with control along the same diagonal path",
+    "Complete reps on one side, then switch"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

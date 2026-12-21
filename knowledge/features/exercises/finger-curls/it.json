@@ -1,0 +1,16 @@
+{
+  "name": "Curl delle dita",
+  "instructions": [
+    "Siediti su una panca con i piedi piatti a terra e tieni un bilanciere con presa supina, palmi rivolti in alto.",
+    "Appoggia gli avambracci sulle cosce, lasciando che i polsi pendano oltre il bordo.",
+    "Lentamente arriccia le dita verso i palmi, stringendo forte il bilanciere senza oscillare il peso.",
+    "Mantieni la contrazione per un momento, poi lentamente rilascia le dita tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "dito curl"
+  ],
+  "sourceHash": {
+    "name": "8ce726076b0406a6d9030142cd36bab737e0597aad0840f93c72e1a6025b412f",
+    "instructions": "e4633a66d9d27cb645492645f5c189ccddfe0045a4d84e11dad4854058c92f20"
+  }
+}

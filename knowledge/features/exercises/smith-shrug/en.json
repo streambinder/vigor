@@ -1,0 +1,32 @@
+{
+  "id": "smith-shrug",
+  "name": "Smith Shrug",
+  "equipment": [
+    "smith machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and your knees slightly bent.",
+    "Grasp the barbell with an overhand grip, hands slightly wider than shoulder-width apart.",
+    "Keep your arms straight and your shoulders relaxed.",
+    "Shrug your shoulders straight up towards your ears without rolling them, squeezing your traps at the top.",
+    "Hold the squeeze for a moment, then control the descent as you slowly lower your shoulders back down."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

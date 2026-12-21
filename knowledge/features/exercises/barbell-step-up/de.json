@@ -1,0 +1,17 @@
+{
+  "name": "Langhantel Step-up",
+  "instructions": [
+    "Stelle dich vor eine Bank oder einen Step mit einer Langhantel auf deinem oberen Rücken und deinem Oberkörper aufrecht.",
+    "Stelle einen Fuß auf die Bank oder den Step und stelle sicher, dass dein gesamter Fuß Kontakt mit der Oberfläche hat.",
+    "Drücke über den oberen Fuß, drücke über deine Ferse, um nach oben zu steigen, und strecke deine Hüfte und dein Knie vollständig, während dein Oberkörper aufrecht bleibt.",
+    "Mache oben kurz eine Pause, dann kontrolliere das Absenken, während du dich zurück in die Startposition absenkst.",
+    "Wiederhole mit dem anderen Bein und wechsle weiterhin die Beine abwechselnd."
+  ],
+  "aliases": [
+    "Langhantel Step hoch"
+  ],
+  "sourceHash": {
+    "name": "3f4e334f024101ba128f2f2b16fa3ced0bced999c78e001ad161eb75452854e0",
+    "instructions": "944779e0c9c099b4f515c8566b6790469b2360aca8cff3fa4002b829d957ccce"
+  }
+}

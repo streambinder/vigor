@@ -1,0 +1,37 @@
+{
+  "id": "kneeling-jump-squat",
+  "name": "Kneeling Jump Squat",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "plyometric"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Kneel on the ground with your feet hip-width apart and toes pointing forward, holding a barbell across your upper back on your shoulders.",
+    "Keep your chest up and core braced, engage your glutes, and explosively jump up, extending your hips and knees.",
+    "As you jump, push through your toes and fully extend your ankles, knees, and hips.",
+    "Land softly, bending your knees and pushing them out over your toes to absorb the impact.",
+    "Immediately repeat the jump squat motion."
+  ],
+  "difficulty": 20,
+  "is_mobility": false,
+  "mode": "reps"
+}

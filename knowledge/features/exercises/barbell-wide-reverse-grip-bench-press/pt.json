@@ -1,0 +1,17 @@
+{
+  "name": "Supino Reto com Barra e Pegada Invertida Afastada",
+  "instructions": [
+    "Deite reto em um banco com os pés retos no chão, retraia as escápulas e pressione as costas contra o banco.",
+    "Segure a barra com pegada invertida afastada, um pouco mais afastada que a largura dos ombros.",
+    "Levante a barra do suporte e segure-a diretamente acima do peitoral com os braços totalmente estendidos.",
+    "Abaixe a barra lentamente em direção ao peitoral, mantendo os cotovelos junto ao corpo em cerca de 45 graus e os punhos retos.",
+    "Faça uma pausa por um momento quando a barra tocar o peitoral, depois empurre pelo peitoral para empurrá-la de volta à posição inicial."
+  ],
+  "aliases": [
+    "barra aberto inverso pegada banco press"
+  ],
+  "sourceHash": {
+    "name": "2564d75ddf7c00b19bfe345c7ed3acd616f9313ce4c757d39fea48ecd0f16a92",
+    "instructions": "c670c012295e91794161b5b6ee0faab42d7ce6854b7a8ad5edf716d211cf71d9"
+  }
+}

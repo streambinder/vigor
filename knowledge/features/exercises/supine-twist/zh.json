@@ -1,0 +1,16 @@
+{
+  "name": "仰卧扭转",
+  "instructions": [
+    "仰卧，手臂向外伸展",
+    "将双膝向一侧放下",
+    "保持肩部平贴地板",
+    "保持并换侧"
+  ],
+  "aliases": [
+    "仰卧 转体"
+  ],
+  "sourceHash": {
+    "name": "d5f45a90d66cbc8e6ff9974618a60920259f98ef2beb4261e9fd3a6a25825220",
+    "instructions": "382effd0aa13d55677bd60db3f8852662ae6c0a0866ea3487a725249f7a3579d"
+  }
+}

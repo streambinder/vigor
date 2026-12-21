@@ -1,0 +1,17 @@
+{
+  "name": "Front Squat al Multipower (Presa da Girata)",
+  "instructions": [
+    "Imposta il multipower con la barra all'altezza delle spalle e stai in piedi di fronte a essa con i piedi alla larghezza spalle.",
+    "Afferra la barra con presa prona leggermente più larga della larghezza spalle, fai un passo indietro e posizionala sulle spalle anteriori, appoggiata sulle clavicole e sui deltoidi.",
+    "Mantieni il petto in fuori, la schiena dritta e il core contratto.",
+    "Abbassa il corpo flettendo le ginocchia e le anche come per sederti indietro su una sedia, spingendo le ginocchia in fuori oltre le punte dei piedi, finché le cosce sono parallele al suolo o leggermente sotto.",
+    "Fai una pausa per un momento, poi spingi dai talloni per tornare alla posizione di partenza."
+  ],
+  "aliases": [
+    "smith frontale squat girata presa"
+  ],
+  "sourceHash": {
+    "name": "fe1d06e56d7ca8cfa3d17b494516963885c73a649b3439b0c265544916b76b0f",
+    "instructions": "a8f25340e140b8dbc7861a646916ff5ca93de3f6f247dbb0ecef158456e924a8"
+  }
+}

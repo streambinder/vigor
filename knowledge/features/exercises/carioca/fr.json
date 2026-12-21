@@ -1,0 +1,13 @@
+{
+  "name": "Carioca",
+  "instructions": [
+    "Déplacez-vous latéralement en croisant les pieds par-dessus et par-derrière",
+    "Faites pivoter les hanches en gardant les épaules de face",
+    "Déplacez-vous rapidement avec un balancement des bras",
+    "Inversez la direction"
+  ],
+  "sourceHash": {
+    "name": "3b9b06dc0a2b2d8b2e23185ca34dd3ce0e0dbca02c1bb72c8a4f53a0b086a821",
+    "instructions": "83a24a86b20ea86cfd51838804008721e5d934b3a938cbee21aecfde3b9dc771"
+  }
+}

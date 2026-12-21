@@ -1,0 +1,18 @@
+{
+  "name": "Élévation latérale penché en avant à un bras à la poulie",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules, face à une poulie",
+    "Saisir la poignée d'une main et reculer pour créer une tension sur le câble",
+    "Se pencher en avant à la taille, en gardant le dos droit et la sangle abdominale engagée",
+    "Tendre le bras sur le côté, parallèle au sol, avec le coude légèrement fléchi",
+    "Lentement ramener le bras à la position de départ, en gardant le contrôle pendant tout le mouvement",
+    "Répéter pour le nombre de répétitions souhaité, puis changer de côté"
+  ],
+  "aliases": [
+    "poulie un bras latéral fléchi"
+  ],
+  "sourceHash": {
+    "name": "64b0f60929adb5eea7f63503525354b504417a78f704d63063b81abf8bdbe51d",
+    "instructions": "74b23481c460b2e3dccf32bf86ec1f11264b6118cb5b88a3fbb7bc571c46a85e"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "dumbbell-cuban-press",
+  "name": "Dumbbell Cuban Press",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back",
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a dumbbell in each hand at shoulder height with your palms facing down",
+    "Keeping your core engaged and your elbows slightly bent, press the dumbbells up and overhead until your arms are fully extended",
+    "Rotate your wrists so that your palms are facing forward",
+    "Slowly lower the dumbbells back to the starting position, rotating your wrists back to the starting position as you do so",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

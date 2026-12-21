@@ -1,0 +1,16 @@
+{
+  "name": "Elevación de piernas tumbado",
+  "instructions": [
+    "Túmbate boca arriba con las piernas extendidas",
+    "Coloca las manos bajo las caderas como apoyo",
+    "Eleva ambas piernas juntas hasta la vertical, manteniéndolas rectas",
+    "Baja las piernas sin tocar el suelo"
+  ],
+  "aliases": [
+    "tumbado pierna elevaciones"
+  ],
+  "sourceHash": {
+    "name": "72522dfe1f2e0ba9f757d4f4ab78902c760e7c21998c717ce18666be42196622",
+    "instructions": "532e6aba14f0f60de54ad7ecbedc4877142b72110f64601951ab28ec49a0a6ee"
+  }
+}

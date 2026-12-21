@@ -1,0 +1,17 @@
+{
+  "name": "Elevación vertical de piernas (en barras paralelas)",
+  "instructions": [
+    "Cuélgate de las barras paralelas con los brazos totalmente extendidos y el cuerpo recto",
+    "Activa el core y levanta las piernas al frente, manteniéndolas rectas",
+    "Continúa levantando hasta que las piernas estén paralelas al suelo o ligeramente más altas",
+    "Haz una pausa un momento en la posición superior y luego baja lentamente las piernas de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "vertical pierna elevación paralelo barras"
+  ],
+  "sourceHash": {
+    "name": "30cb8f2db852a4660748dbbd8e1f8abe5d858c585763dd99f56cfd92ac5329ba",
+    "instructions": "1796b72e6d5206ddd3d1dacf08cfbf1eb290f9329a77a65acc0050c6a6f74eda"
+  }
+}

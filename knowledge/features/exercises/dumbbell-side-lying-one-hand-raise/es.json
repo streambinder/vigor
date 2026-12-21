@@ -1,0 +1,17 @@
+{
+  "name": "Elevación con una mano tumbado de lado con mancuerna",
+  "instructions": [
+    "Túmbate de lado con las piernas extendidas y la cabeza apoyada en tu brazo",
+    "Sostén una mancuerna en tu mano superior con la palma hacia abajo",
+    "Manteniendo tu brazo recto, levanta la mancuerna hasta la altura del hombro",
+    "Haz una pausa por un momento en la parte superior, luego baja lentamente la mancuerna de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones, luego cambia de lado"
+  ],
+  "aliases": [
+    "mancuerna lateral tumbado un mano elevación"
+  ],
+  "sourceHash": {
+    "name": "19a4e9d39e3d619b9bba791ce7743597bd59be664b51fcf754d1f9e1f4a1b164",
+    "instructions": "46413b98c30694492f182f276020e88977c747a3ab593e7a6f54434c5a699654"
+  }
+}

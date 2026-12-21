@@ -1,0 +1,17 @@
+{
+  "name": "Skier mit Langhantel",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und halte eine Langhantel mit Obergriff vor deinen Oberschenkeln",
+    "Beuge deine Knie leicht und beuge dich aus der Hüfte nach vorne, halte deinen Rücken gerade und deine Brust raus",
+    "Hebe gleichzeitig die Langhantel zu deinen Schultern, während du leicht vom Boden abspringst",
+    "Wenn du die obere Position erreichst, kehre die Bewegung schnell um und senke die Langhantel wieder zur Startposition ab",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "Langhantel skier"
+  ],
+  "sourceHash": {
+    "name": "1b123908c358720e2fd49f17d0759d8c63d2d28902e3dc2d87669223e11a8afc",
+    "instructions": "d93c010af392052eab48b716cbcdc66d2a43e8dc05d0b9614193d15456650ab3"
+  }
+}

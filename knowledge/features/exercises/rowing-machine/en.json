@@ -1,0 +1,38 @@
+{
+  "id": "rowing-machine",
+  "name": "Rowing Machine",
+  "equipment": [
+    "rowing machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back",
+    "legs",
+    "arms",
+    "core"
+  ],
+  "movementPattern": [
+    "Cardio"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "legs",
+    "arms",
+    "core"
+  ],
+  "instructions": [
+    "Sit on the rowing machine and secure your feet in the foot straps.",
+    "Grasp the handle with an overhand grip, arms extended, knees bent and shins vertical in the catch position, keeping your chest tall.",
+    "Push through your legs first, then lean back slightly and pull the handle to your lower chest, squeezing your shoulder blades together.",
+    "Reverse the motion with control: extend your arms, lean forward, then bend your knees to return to the catch.",
+    "Maintain a smooth, continuous rhythm for the desired time or distance."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "duration"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Step-up avec barre",
+  "instructions": [
+    "Tenez-vous debout devant un banc ou un step avec une barre posée sur le haut de votre dos et le buste droit.",
+    "Placez un pied sur le banc ou le step, en vous assurant que tout votre pied est en contact avec la surface.",
+    "Poussez dans le pied du haut, en poussant dans votre talon pour monter, en tendant complètement la hanche et le genou tout en gardant le buste droit.",
+    "Faites une brève pause en haut, puis contrôlez la descente en redescendant à la position de départ.",
+    "Répétez avec la jambe opposée, en continuant à alterner les jambes."
+  ],
+  "aliases": [
+    "barre step haut"
+  ],
+  "sourceHash": {
+    "name": "3f4e334f024101ba128f2f2b16fa3ced0bced999c78e001ad161eb75452854e0",
+    "instructions": "944779e0c9c099b4f515c8566b6790469b2360aca8cff3fa4002b829d957ccce"
+  }
+}

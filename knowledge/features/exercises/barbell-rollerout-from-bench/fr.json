@@ -1,0 +1,18 @@
+{
+  "name": "Rollerout avec barre depuis un banc",
+  "instructions": [
+    "Commencez à genoux au sol avec une barre placée sur un banc devant vous",
+    "Saisissez la barre en prise en pronation, légèrement plus large que la largeur d'épaules",
+    "En gardant la sangle abdominale engagée et le dos droit, faites lentement rouler la barre vers l'avant, en tendant les bras devant vous",
+    "Continuez à faire rouler la barre vers l'avant jusqu'à ce que votre corps soit complètement tendu et vos bras au-dessus de la tête",
+    "Faites une pause un instant en position complètement tendue, puis faites lentement rouler la barre vers votre corps, en revenant à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "barre banc"
+  ],
+  "sourceHash": {
+    "name": "41aa7f657d051cfe9fee49bf910bad4fa554ecfcfdded16c8ce08e87bc5ca5eb",
+    "instructions": "9fd8eb8daafc0f5525d5bb16ea8c32efa702fd5f89e2eff0ff7873447747ba00"
+  }
+}

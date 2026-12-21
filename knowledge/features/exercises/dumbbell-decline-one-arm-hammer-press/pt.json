@@ -1,0 +1,17 @@
+{
+  "name": "Supino Declinado Martelo com Um Braço com Haltere",
+  "instructions": [
+    "Deite-se em um banco declinado com um haltere em uma mão, apoiado no peitoral",
+    "Estenda o braço reto para cima, mantendo o cotovelo levemente flexionado",
+    "Baixe o haltere em direção ao ombro, mantendo o cotovelo junto ao corpo",
+    "Empurre o haltere de volta para cima até a posição inicial",
+    "Repita pelo número desejado de repetições, depois troque de braço"
+  ],
+  "aliases": [
+    "halter declinado um braço martelo press"
+  ],
+  "sourceHash": {
+    "name": "6758f3fcf52d29e38b5f339700787cc3604aac26fb350805ea7ad0b12c87ff01",
+    "instructions": "0dc210f89354831cb26ca514348f8bce506c0372c021124513a54c361dacae20"
+  }
+}

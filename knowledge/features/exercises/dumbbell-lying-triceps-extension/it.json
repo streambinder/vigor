@@ -1,0 +1,16 @@
+{
+  "name": "Estensione per tricipiti sdraiato con manubri",
+  "instructions": [
+    "Sdraiati in posizione piana su una panca con un manubrio in ciascuna mano, palmi uno di fronte all'altro.",
+    "Distendi le braccia dritte sopra il petto, mantenendo i gomiti vicini al corpo.",
+    "Abbassa i manubri verso la fronte flettendo i gomiti, controllando il ritorno.",
+    "Fai una pausa per un momento, poi distendi di nuovo le braccia fino alla posizione di partenza e contrai i tricipiti a completa distensione."
+  ],
+  "aliases": [
+    "manubrio sdraiato tricipiti estensione"
+  ],
+  "sourceHash": {
+    "name": "ba0d0297400abc4a68da54381cefb89ac7241e0a97379878f5a3a90d24adf3d1",
+    "instructions": "084070bb3bd0841c46883e9898fb327e130d2fa29074274ee630b00d82e9d8d8"
+  }
+}

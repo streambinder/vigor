@@ -1,0 +1,17 @@
+{
+  "name": "Press de banca con agarre cerrado con barra",
+  "instructions": [
+    "Túmbate plano en un banco con los pies planos en el suelo, retrae los omóplatos y presiona la espalda contra el banco.",
+    "Agarra la barra con agarre cerrado, ligeramente más estrecho que a la anchura de los hombros.",
+    "Saca la barra del rack y bájala lentamente hasta la mitad del pecho, manteniendo los codos cerca del cuerpo.",
+    "Pausa un momento cuando la barra toque el pecho.",
+    "Empuja la barra de nuevo hacia arriba a la posición inicial, extendiendo totalmente los brazos."
+  ],
+  "aliases": [
+    "barra cerrado agarre banco press"
+  ],
+  "sourceHash": {
+    "name": "8ec28081cf6ad87154c75ebe79e5fe3143c230242983bf757b62f06267d50c42",
+    "instructions": "cd0e734c3c4f51e7885812cec58b519de7f377b013d1937d27b4da32c7b397c3"
+  }
+}

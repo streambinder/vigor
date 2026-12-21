@@ -1,0 +1,17 @@
+{
+  "name": "Traction assistée prise serrée parallèle",
+  "instructions": [
+    "Réglez la machine au poids et à la hauteur souhaités.",
+    "Placez vos mains sur les barres parallèles en prise serrée, paumes face à face.",
+    "Suspendez-vous aux barres en dead hang avec vos bras complètement tendus et vos pieds décollés du sol.",
+    "Engagez vos muscles du dos et tirez votre corps vers le haut vers les barres, en tirant vos coudes vers le bas et en arrière et en les gardant près du corps.",
+    "Continuez à tirer jusqu'à ce que votre menton soit au-dessus des barres, faites une pause un instant en haut, puis descendez lentement votre corps pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "assisté parallèle serré prise traction haut"
+  ],
+  "sourceHash": {
+    "name": "60e9b086bdc4c3bd4d7a6f9e7f70a73cabf4733006d843d4d97dd8465f1a6e54",
+    "instructions": "31375b546d2680e8f55cc806fd19a7655ecf12b2987a6bde51f7b5cb6f91179e"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "squat-jerk",
+  "name": "Squat Jerk",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "olympic_weightlifting"
+  ],
+  "muscles": [
+    "legs",
+    "core"
+  ],
+  "movementPattern": [
+    "Squat",
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "shoulders",
+    "arms"
+  ],
+  "instructions": [
+    "Start with the barbell resting on your shoulders, feet shoulder-width apart, chest up and core braced.",
+    "Lower into a squat, keeping your chest up and pushing your knees out over your toes.",
+    "At the bottom, explosively drive through your whole foot and push the barbell overhead.",
+    "As the barbell reaches its peak, quickly drop into a split position, one foot forward and one foot back.",
+    "Catch the barbell overhead with arms fully extended and your back knee slightly touching the ground.",
+    "Stand up from the split, bringing your feet together, then lower the barbell back to your shoulders."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Landmine Rückwärtiger Ausfallschritt",
+  "instructions": [
+    "Halte die Langhantel auf Schulterhöhe mit aufrechtem Oberkörper.",
+    "Mache einen Schritt zurück in einen rückwärtigen Ausfallschritt und halte dein vorderes Knie über deinem Sprunggelenk.",
+    "Senke dich ab, indem du dein hinteres Knie gerade nach unten fallen lässt, bis es fast den Boden berührt.",
+    "Drücke über deine vordere Ferse, um zur Startposition zurückzukehren."
+  ],
+  "aliases": [
+    "landmine umgekehrt Ausfallschritt"
+  ],
+  "sourceHash": {
+    "name": "090c230ccc50c90871d9cafdd938645a9b04fcbf6da033c9c03b79096c4b59d0",
+    "instructions": "aad6a1ed5101b35ea2d9c0ac4cdcb1b8678e3c761b511464986062edf79373a8"
+  }
+}

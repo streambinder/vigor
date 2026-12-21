@@ -1,0 +1,34 @@
+{
+  "id": "barbell-high-bar-squat",
+  "name": "Barbell High Bar Squat",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "core"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and your toes slightly turned out.",
+    "Place the barbell on your upper back, resting it on your traps.",
+    "Engage your core and keep your chest up as you squat down, pushing your hips back, bending your knees, and pushing your knees out over your toes.",
+    "Lower yourself until your thighs are parallel to the ground, or as low as you can comfortably go.",
+    "Drive through your heels to stand back up, extending your hips and knees."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

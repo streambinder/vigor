@@ -1,0 +1,16 @@
+{
+  "name": "卷腹 + 提膝",
+  "instructions": [
+    "仰卧，双腿伸直",
+    "同时卷起上半身并将膝盖带向胸部",
+    "在中间相遇，充分收缩腹肌",
+    "伸展回到起始位置"
+  ],
+  "aliases": [
+    "卷腹 膝 举"
+  ],
+  "sourceHash": {
+    "name": "101e49a6e1c1e0f91ebccd9906f7084ce81fa69bd728c04c281a98d8341e64e9",
+    "instructions": "0794ad80ff844ff576f756c91ecad62e2ac6f28b5fbfba931155206b8dd0699b"
+  }
+}

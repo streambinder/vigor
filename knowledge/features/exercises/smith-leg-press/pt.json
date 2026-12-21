@@ -1,0 +1,18 @@
+{
+  "name": "Leg press na máquina Smith",
+  "instructions": [
+    "Ajuste o assento e a plataforma para os pés da máquina Smith para uma posição confortável.",
+    "Sente-se na máquina com as costas e a lombar contra o encosto e os pés afastados na largura dos ombros na plataforma para os pés.",
+    "Segure as manoplas ou as laterais da máquina para estabilidade.",
+    "Empurre a plataforma para os pés para longe de você estendendo as pernas e empurrando os joelhos para fora, mantendo as costas contra o encosto.",
+    "Faça uma pausa por um momento na posição totalmente estendida sem travar completamente os joelhos.",
+    "Dobre lentamente os joelhos e abaixe a plataforma para os pés de volta em sua direção, voltando à posição inicial."
+  ],
+  "aliases": [
+    "smith perna press"
+  ],
+  "sourceHash": {
+    "name": "7ffe05da7b145f21f4755c38a0bc44add372c9f1d3fe5e036304e1444dd10930",
+    "instructions": "111e35153fc44aa99452f3634879f311d7be1d2f557a3603ed7e5ba7d450eb4d"
+  }
+}

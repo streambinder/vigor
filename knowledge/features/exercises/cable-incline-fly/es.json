@@ -1,0 +1,17 @@
+{
+  "name": "Apertura inclinada en polea",
+  "instructions": [
+    "Ajusta la máquina de polea en posición baja y fija los agarres.",
+    "Siéntate en un banco inclinado con la espalda contra la almohadilla y los pies planos en el suelo.",
+    "Agarra los agarres con agarre prono y extiende los brazos rectos al frente.",
+    "Manteniendo una ligera flexión en los codos, abre los brazos a los lados y controla el estiramiento al bajar.",
+    "Haz una pausa por un momento en la posición totalmente extendida, luego vuelve lentamente a la posición inicial y aprieta el pecho en la parte superior."
+  ],
+  "aliases": [
+    "polea inclinado aperturas"
+  ],
+  "sourceHash": {
+    "name": "2a0c65f48adf65788cc5a8e680e8a28bdfc26ad6a92adfcf279ab2cdf5de7010",
+    "instructions": "66885c72e7a95acac37078d1f02e0d5840de0c7a51e9f4a2d7c829b0fa0bfcc3"
+  }
+}

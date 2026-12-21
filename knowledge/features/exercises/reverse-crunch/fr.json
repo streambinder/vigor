@@ -1,0 +1,16 @@
+{
+  "name": "Crunch inversé",
+  "instructions": [
+    "S'allonger à plat sur le dos avec les bras tendus le long du corps. Garder le haut du dos au sol.",
+    "Plier les genoux et soulever les pieds du sol, en amenant les cuisses perpendiculaires au sol.",
+    "Contracter les abdos et enrouler les hanches vers le haut hors du sol, en amenant les genoux vers les pectoraux.",
+    "Faire une pause un instant en haut, puis contrôler la descente sans balancer en descendant lentement les hanches."
+  ],
+  "aliases": [
+    "inversé crunch"
+  ],
+  "sourceHash": {
+    "name": "91d961515387019e6599bd1e5355bceeb1852a9b6a47994c36712b12f4fb3355",
+    "instructions": "10ec2630e3ff5a0553344c80110fb8039f5c3ea5623432644ca8e7395c5d1c7f"
+  }
+}

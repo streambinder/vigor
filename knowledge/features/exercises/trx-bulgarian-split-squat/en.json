@@ -1,0 +1,35 @@
+{
+  "id": "trx-bulgarian-split-squat",
+  "name": "TRX Bulgarian Split Squat",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Place your rear foot in the TRX strap behind you.",
+    "Hop your front foot forward into a split stance, keeping your chest up and core braced.",
+    "Lower until your front thigh is parallel to the ground, pushing your knee out over your toes.",
+    "Drive through your front heel to return."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

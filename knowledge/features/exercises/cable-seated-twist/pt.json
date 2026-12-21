@@ -1,0 +1,18 @@
+{
+  "name": "Torção sentado na polia",
+  "instructions": [
+    "Sente-se em uma máquina de polia com os pés apoiados no chão e os joelhos levemente flexionados",
+    "Segure a manopla da polia com as duas mãos e estenda os braços retos na sua frente",
+    "Mantendo o core contraído, gire lentamente o tronco para um lado, puxando a polia através do corpo",
+    "Faça uma pausa por um momento no final da amplitude de movimento e, em seguida, gire lentamente de volta à posição inicial",
+    "Repita do outro lado",
+    "Continue alternando os lados pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "cabo sentado rotação"
+  ],
+  "sourceHash": {
+    "name": "74bfa382025249c16c87c226e14b5ef646522789050ee28a52917460e8f352b9",
+    "instructions": "5a5a19630a791f190867afa07cef9ed32695cac0ada7bbfd86d1259670e5e70b"
+  }
+}

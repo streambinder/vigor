@@ -1,0 +1,36 @@
+{
+  "id": "smith-incline-reverse-grip-press",
+  "name": "Smith Incline Reverse-Grip Press",
+  "equipment": [
+    "smith machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Adjust the seat of the smith machine to a comfortable incline angle",
+    "Sit on the machine with your back against the pad and your feet flat on the ground",
+    "Grasp the bar with an overhand grip that is slightly wider than shoulder-width apart",
+    "Unrack the bar and lower it slowly towards your chest, keeping your elbows tucked in",
+    "Pause for a moment when the bar is just above your chest",
+    "Push the bar back up to the starting position, fully extending your arms",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

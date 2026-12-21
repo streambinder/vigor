@@ -1,0 +1,17 @@
+{
+  "name": "Kettlebell einarmiges Umsetzen und Stoßen",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und halte eine Kettlebell in einer Hand im Obergriff.",
+    "Beuge deine Knie leicht und beuge dich aus der Hüfte, senke dabei die Kettlebell zwischen deine Beine ab.",
+    "Explodiere mit deinen Hüften, strecke deine Hüften, Knie und Sprunggelenke, um die Kettlebell auf Schulterhöhe zu schwingen.",
+    "Sobald die Kettlebell Schulterhöhe erreicht, drehe dein Handgelenk und stoße deine Hand gerade nach oben, verriegle dabei deinen Arm über Kopf.",
+    "Senke die Kettlebell zurück zur Startposition ab."
+  ],
+  "aliases": [
+    "Kettlebell ein Arm Umsetzen Stoßen"
+  ],
+  "sourceHash": {
+    "name": "a3c4d9a08bed5d33d0a849774b86967bd16dda498ad0e71dd0aefb1f34323486",
+    "instructions": "2bf8dcba87145bc85d4c55c6d4c7bdcb10e289baeed83ee8d9442649d75f3440"
+  }
+}

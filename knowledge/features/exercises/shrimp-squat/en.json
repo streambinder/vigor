@@ -1,0 +1,31 @@
+{
+  "id": "shrimp-squat",
+  "name": "Shrimp Squat",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand on one leg, with the other leg bent behind you holding its foot.",
+    "Keep your chest up and core braced, and squat down pushing your front knee out over your toes until your rear knee touches the ground.",
+    "Drive through your front heel to stand.",
+    "Complete your reps, then switch legs."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

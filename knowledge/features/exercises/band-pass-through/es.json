@@ -1,0 +1,16 @@
+{
+  "name": "Paso a través con banda elástica",
+  "instructions": [
+    "Sujeta la banda elástica con un agarre ancho a la altura de las caderas",
+    "Manteniendo los brazos rectos, elévala por encima de la cabeza",
+    "Continúa bajándola por detrás de la espalda",
+    "Invierte el movimiento para volver"
+  ],
+  "aliases": [
+    "banda"
+  ],
+  "sourceHash": {
+    "name": "d3fd85a97e36749767b7d1585735c2dbe5ed68fec136b00cb2a884e5fcc06a55",
+    "instructions": "f003045845825b5ae9d94a65c34b8420fb4a42790dd78fbbe48a67c958a75d71"
+  }
+}

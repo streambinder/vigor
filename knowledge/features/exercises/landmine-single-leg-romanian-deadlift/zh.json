@@ -1,0 +1,16 @@
+{
+  "name": "地雷管单腿罗马尼亚硬拉",
+  "instructions": [
+    "单手握住杠铃，保持重量贴近身体。",
+    "在同侧腿上保持平衡。",
+    "背部平直，髋部向后推，同时屈髋向前倾，自由腿向后伸直。",
+    "回到站立姿势，在锁定位置收紧臀肌。"
+  ],
+  "aliases": [
+    "landmine 单侧 腿 罗马尼亚 硬拉"
+  ],
+  "sourceHash": {
+    "name": "bca1638ee1f1d7768ddcafd80a1ba49f919d80522c863146c4ad750c3a89bf1e",
+    "instructions": "1436e3b525394c84c70ec3b8e9da5a2ff9c90ab137b3c7d2391db1f6b83b250a"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "랜드마인 싱글 암 프레스",
+  "instructions": [
+    "바벨 끝을 한 손으로 어깨에 잡으세요",
+    "살짝 회전하며 위로 그리고 앞쪽으로 미세요",
+    "내리는 동작을 컨트롤하세요",
+    "회를 마친 뒤 팔을 바꾸세요"
+  ],
+  "aliases": [
+    "landmine 싱글 암 프레스"
+  ],
+  "sourceHash": {
+    "name": "f1d98ddd4fc2e3855fb1ecb8876d52799878aea5b8b4ea279344cb42762f60a4",
+    "instructions": "91d98fc5acee8a2f84024151e331886b389d30f45ad40266cc6667ca2ab859aa"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Remo gorila con mancuernas",
+  "instructions": [
+    "Coloca dos mancuernas en el suelo y ponte de pie sobre ellas con una postura ancha.",
+    "Haz bisagra de cadera con el pecho erguido y la espalda plana, y agarra las mancuernas con los brazos colgando rectos hacia abajo.",
+    "Apoyándote en la otra mancuerna, rema una mancuerna hacia tu cadera, apretando los omóplatos.",
+    "Bájala con control y rema inmediatamente el lado contrario.",
+    "Alterna los remos manteniendo la espalda plana y el core activado."
+  ],
+  "aliases": [
+    "mancuerna gorilla remo"
+  ],
+  "sourceHash": {
+    "name": "5434f44d7dd34e9be68bfc5f2858cb7c1d8de0b15cc12db66fecf9776f11b173",
+    "instructions": "f08a28abff3e9d5d18387e8a8b7fa7c266b89f4808b822885ffcea1598017a4c"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "cable-rope-elevated-seated-row",
+  "name": "Cable Rope Elevated Seated Row",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Sit on the elevated seat facing the cable machine.",
+    "Grab the cable rope handles with an overhand grip, palms facing each other.",
+    "Keep your back straight and chest tall, lean slightly back, and maintain a slight bend in your knees.",
+    "Pull the cable toward your body, retracting and squeezing your shoulder blades together and squeezing your back muscles.",
+    "Pause for a moment at the fully contracted position.",
+    "Control the return, slowly releasing the tension and extending your arms back to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

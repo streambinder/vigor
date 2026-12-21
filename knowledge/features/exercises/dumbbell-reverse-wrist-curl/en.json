@@ -1,0 +1,31 @@
+{
+  "id": "dumbbell-reverse-wrist-curl",
+  "name": "Dumbbell Reverse Wrist Curl",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench or chair with your feet flat on the ground.",
+    "Hold a dumbbell in each hand with an overhand grip, palms facing down.",
+    "Rest your forearms on your thighs, allowing your wrists to hang off the edge.",
+    "Slowly curl your wrists upward without swinging the weights, bringing the dumbbells towards your body.",
+    "Pause and squeeze at the top, then slowly lower the dumbbells back down to the starting position."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

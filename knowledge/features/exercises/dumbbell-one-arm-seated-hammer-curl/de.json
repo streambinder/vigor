@@ -1,0 +1,18 @@
+{
+  "name": "Einarmiger Hammercurl sitzend mit Kurzhantel",
+  "instructions": [
+    "Sitze auf einer Bank mit deinem Rücken gerade und Füßen flach auf dem Boden.",
+    "Halte eine Kurzhantel in einer Hand mit neutralem Griff (Handflächen zueinander) und lege deinen Ellenbogen auf die Innenseite deines Oberschenkels knapp über dem Knie.",
+    "Halte deinen Oberarm ruhig, atme aus und curle die Kurzhantel zu deiner Schulter nach oben, ohne das Gewicht zu schwingen.",
+    "Mache oben eine Pause für einen Moment und spanne deinen Bizeps an.",
+    "Atme ein und senke die Kurzhantel langsam zurück in die Startposition.",
+    "Wechsle die Arme und wiederhole."
+  ],
+  "aliases": [
+    "Kurzhantel ein Arm sitzend Hammer Curl"
+  ],
+  "sourceHash": {
+    "name": "930e614d7a9b0014ef57a1cd5546ea5ef44421c47fb86b7127cf638388bf23dc",
+    "instructions": "25c2ac8eeb7c9604631900ce8be686c30295e9e800b895161a0d035c81169e21"
+  }
+}

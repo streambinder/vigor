@@ -1,0 +1,19 @@
+{
+  "name": "Schulterheben schräg an der Smith-Maschine",
+  "instructions": [
+    "Stelle die Smith-Maschine auf eine schräge Position ein",
+    "Stehe der Maschine zugewandt, mit deinen Füßen schulterbreit auseinander",
+    "Greife die Stange im Obergriff, etwas weiter als schulterbreit auseinander",
+    "Halte deinen Rücken gerade und deinen Core angespannt",
+    "Hebe die Langhantel zur Decke hin an und führe dabei mit deinen Ellenbogen",
+    "Mache oben einen Moment Pause und senke dann langsam die Langhantel zurück in die Startposition ab",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "smith schräg Schulter Heben"
+  ],
+  "sourceHash": {
+    "name": "c2352af2b0ea7cefb63730d96e72df5536fc07508e860cbef36d691e0c49e3fa",
+    "instructions": "e8234d16040754065d8ed41f7b491a6520a4c2cf5fdca2fc316b0bf79720c7e0"
+  }
+}

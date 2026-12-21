@@ -1,0 +1,13 @@
+{
+  "name": "Seitliches Shuffle",
+  "instructions": [
+    "Nimm einen athletischen Stand ein",
+    "Shuffle seitwärts und bleibe in tiefer Position",
+    "Halte die Füße davon ab, sich zu berühren oder zu kreuzen",
+    "Shuffle zurück in die entgegengesetzte Richtung"
+  ],
+  "sourceHash": {
+    "name": "f9e8d49844775312bbb52e171415c62a1472aadbcb93d2f8e4b010101005e2de",
+    "instructions": "5a6d85f4351af35c09bb9ed3becfa74ae9441fea90d614a2f1948cef6da26de7"
+  }
+}

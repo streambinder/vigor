@@ -1,0 +1,17 @@
+{
+  "name": "Sentadilla con banco con barra",
+  "instructions": [
+    "Coloca una barra en un rack de sentadillas a la altura del pecho y ponte de pie de espaldas al rack, pies a la anchura de los hombros.",
+    "Flexiona las rodillas y baja a una sentadilla con la espalda recta y el pecho erguido, luego agarra la barra con agarre prono ligeramente más ancho que a la anchura de los hombros.",
+    "Levanta la barra del rack y retrocede, manteniendo los pies a la anchura de los hombros, el pecho erguido y el core activado.",
+    "Baja el cuerpo a una sentadilla, empujando las rodillas hacia afuera sobre los dedos de los pies y manteniéndolas en línea con los dedos de los pies.",
+    "Pausa un momento en la parte inferior, luego empuja con todo el pie para volver a la posición inicial."
+  ],
+  "aliases": [
+    "barra banco sentadilla"
+  ],
+  "sourceHash": {
+    "name": "193348c5725411768437263c0da90334a589e9e3ceb1dd5d7ffc5e03e6e77f2b",
+    "instructions": "93a100e3c3c8797cad85dca8461429dd9d2f775d6790ea8871ddf85b86dba212"
+  }
+}

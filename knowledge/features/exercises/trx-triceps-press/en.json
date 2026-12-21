@@ -1,0 +1,30 @@
+{
+  "id": "trx-triceps-press",
+  "name": "TRX Triceps Press",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Face the anchor with your hands at forehead level.",
+    "Lean forward with your elbows bent.",
+    "Press your body away by extending your elbows, squeezing your triceps at full extension.",
+    "Control the descent back to the start."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

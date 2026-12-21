@@ -1,0 +1,17 @@
+{
+  "name": "Thruster con barra",
+  "instructions": [
+    "Comienza de pie con los pies a la anchura de los hombros, agarrando una barra a la altura de los hombros con agarre prono",
+    "Baja a una posición de sentadilla flexionando las rodillas y llevando las caderas hacia atrás",
+    "Cuando llegues a la parte inferior de la sentadilla, empuja explosivamente con los talones para ponerte de pie, empujando simultáneamente la barra por encima de la cabeza",
+    "Baja la barra de vuelta a la altura de los hombros mientras bajas de nuevo a la posición de sentadilla",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "barra thruster"
+  ],
+  "sourceHash": {
+    "name": "df184c6ea997c9f88bea089aa7579869ae27c07e44987ef99a5fc5ded836ac29",
+    "instructions": "ac93f632cd69a5900f4353eb8060208e7de2e92398c0f6b9e2ba2fdd9d259cab"
+  }
+}

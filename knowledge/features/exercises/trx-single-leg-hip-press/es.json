@@ -1,0 +1,16 @@
+{
+  "name": "Press de cadera a una pierna en TRX",
+  "instructions": [
+    "Túmbate boca arriba con un talón en la correa",
+    "Extiende la pierna libre hacia el techo",
+    "Empuja con el talón para elevar las caderas",
+    "Baja con control y repite"
+  ],
+  "aliases": [
+    "trx unilateral pierna cadera press"
+  ],
+  "sourceHash": {
+    "name": "fb7422e2736f062a9f04af441bb847c57d11403d68420c84f601cd3541749f60",
+    "instructions": "690d55d0d461027d08be7eae0fcdcb08540a5c5101599d0f09bb6bc520bc8801"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "medicine-ball-reverse-woodchop",
+  "name": "Medicine Ball Reverse Woodchop",
+  "equipment": [
+    "medicine ball"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Hold ball at one hip",
+    "Rotate and lift ball diagonally to opposite shoulder",
+    "Control the movement through core",
+    "Return and repeat"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

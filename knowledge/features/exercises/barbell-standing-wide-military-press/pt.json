@@ -1,0 +1,16 @@
+{
+  "name": "Desenvolvimento Militar em Pé com Barra e Pegada Afastada",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, trave o abdômen e contraia os glúteos, e segure a barra com pegada por cima um pouco mais afastada que a largura dos ombros.",
+    "Levante a barra até a altura dos ombros, mantendo os cotovelos um pouco na frente da barra.",
+    "Empurre a barra diretamente para cima acima da cabeça, estendendo totalmente os braços.",
+    "Controle a descida enquanto abaixa a barra de volta à altura dos ombros."
+  ],
+  "aliases": [
+    "barra em pé aberto militar press"
+  ],
+  "sourceHash": {
+    "name": "087949e6262eedcb70b2b15c52d01f8c4b09393c1f6d870861cf3fb6a47fa3a5",
+    "instructions": "ea17b23ca6b491adbe159b91fba3879a0148922b7fb1e2db641cc7b25ea6e125"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "折返跑",
+  "instructions": [
+    "在设定距离处设置标记",
+    "冲刺跑到标记处并触地",
+    "冲刺跑回起点",
+    "继续至目标次"
+  ],
+  "sourceHash": {
+    "name": "60198d239128aa574fd720dc333cd0a7001be3e5dbfb5a76947c9963f127c17e",
+    "instructions": "d32575ba93202e51c46fa6698719879c7d304a92a5ffaaf11be57f41e3921778"
+  }
+}

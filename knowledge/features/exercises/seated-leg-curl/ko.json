@@ -1,0 +1,16 @@
+{
+  "name": "앉아서 레그 컬",
+  "instructions": [
+    "패드를 발목 위에 두고 머신에 앉으세요.",
+    "웨이트를 흔들지 않고 뒤꿈치를 둔근 쪽으로 말아 올리세요.",
+    "수축 지점에서 햄스트링을 쥐어짜기하세요.",
+    "컨트롤하며 돌아가세요."
+  ],
+  "aliases": [
+    "시티드 레그 컬"
+  ],
+  "sourceHash": {
+    "name": "3ede8621fc7caad4f68dce8abec88263d65e0de9622faa59ed280358fd9ef305",
+    "instructions": "39b6fc57c60441cfc67cbd72d594e0729e97db1447d13ad7d61adcd3703e0de4"
+  }
+}

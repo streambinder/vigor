@@ -1,0 +1,16 @@
+{
+  "name": "Extensão de Tríceps em Pé Assistida (Com Toalha)",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros e segure uma toalha com as duas mãos atrás da cabeça.",
+    "Mantenha os cotovelos perto das orelhas e os braços imóveis.",
+    "Estenda lentamente os antebraços para cima, contraindo os tríceps no topo.",
+    "Faça uma pausa por um momento, depois abaixe lentamente a toalha de volta, com controle, à posição inicial."
+  ],
+  "aliases": [
+    "assistido em pé tríceps extensão toalha"
+  ],
+  "sourceHash": {
+    "name": "aee4bfefd6c5cf7fcf7c25580fe200d96a03ceeb387023053e452ad93da906a6",
+    "instructions": "d7b09141ae76852f45d38bc8a7cd0d6bfd71e2b5ec39431fabab94b05c3091a5"
+  }
+}

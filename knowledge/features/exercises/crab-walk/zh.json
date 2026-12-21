@@ -1,0 +1,16 @@
+{
+  "name": "蟹式行走",
+  "instructions": [
+    "坐下，双手放在身后，将髋部抬离地面",
+    "用双手和双脚向前或向后行走",
+    "全程保持髋部抬高",
+    "继续移动一定距离"
+  ],
+  "aliases": [
+    "crab 走"
+  ],
+  "sourceHash": {
+    "name": "6b96058fef2ec1c3d94d853e8f0426ceb7428239d76a9e46c7655f9905da2e92",
+    "instructions": "ffd36e5469378ac999f4869f6e488a4b30bdbcd4d0fd71c8de65c5d5634dc768"
+  }
+}

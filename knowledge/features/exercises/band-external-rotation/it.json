@@ -1,0 +1,16 @@
+{
+  "name": "Rotazione esterna con banda elastica",
+  "instructions": [
+    "Tieni la banda elastica all'altezza del gomito con il braccio lungo il fianco",
+    "Gomito flesso a 90 gradi",
+    "Ruota l'avambraccio verso l'esterno contro la resistenza",
+    "Torna indietro con controllo"
+  ],
+  "aliases": [
+    "elastico esterno rotazione"
+  ],
+  "sourceHash": {
+    "name": "efa901439d40e39936abcbbbdebdee22c8ffdd3c644fa96c6efc69c3b0489f34",
+    "instructions": "fccedb7ee7adcc3a40e5caa554204d38075014a6f1ed6988dcad6bc9b1f93bdc"
+  }
+}

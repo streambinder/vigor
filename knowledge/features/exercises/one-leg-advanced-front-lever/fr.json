@@ -1,0 +1,16 @@
+{
+  "name": "Front lever avancé à une jambe",
+  "instructions": [
+    "Suspendez-vous à une barre en position de front lever",
+    "Tendez complètement une jambe, fléchissez l'autre à 90 degrés",
+    "Gardez le dos parallèle au sol",
+    "Tenez pendant le temps prescrit"
+  ],
+  "aliases": [
+    "un jambe avancé avant machine"
+  ],
+  "sourceHash": {
+    "name": "b693dfd2d6a77e50723fcaf9f6c39618e90a131346cf71f46589afdfff33ed0a",
+    "instructions": "1d903e44f9c03dd2f620c9bbfe15ceeda6c6bfab54eb89c706dd28b3dd1e0209"
+  }
+}

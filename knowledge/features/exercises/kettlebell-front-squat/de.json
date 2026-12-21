@@ -1,0 +1,17 @@
+{
+  "name": "Kettlebell Frontkniebeuge",
+  "instructions": [
+    "Stehe mit schulterbreit auseinander gestellten Füßen, Zehen leicht nach außen gedreht.",
+    "Halte die Kettlebell mit beiden Händen vor deiner Brust, nah am Körper.",
+    "Spanne deinen Core an und halte deine Brust raus, während du deine Hüften nach unten und hinten absenkst, als würdest du dich auf einen Stuhl setzen, und drücke deine Knie über deine Zehen nach außen.",
+    "Senke dich ab, bis deine Oberschenkel parallel zum Boden sind, oder so tief, wie du bequem gehen kannst.",
+    "Drücke über deine Fersen, um wieder aufzustehen, und spanne deine Glutes oben an."
+  ],
+  "aliases": [
+    "Kettlebell vorne Kniebeuge"
+  ],
+  "sourceHash": {
+    "name": "53ec8cd3761e6886eb3f0cb16a852e467d2f35a36adbefa1067702103b84075e",
+    "instructions": "7ab8dee4f306fc5b1271712af05cd6e451f7b9ac444cd6698ecbbbfa4ac525c3"
+  }
+}

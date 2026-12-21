@@ -1,0 +1,28 @@
+{
+  "id": "pendulum",
+  "name": "Pendulum",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie on your back with legs raised and knees bent at 90 degrees",
+    "Keep shoulders flat on the ground",
+    "Lower both knees to one side in a controlled arc",
+    "Return to center and lower to the other side"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "either"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Einarmiges Rudern mit Handtuch",
+  "instructions": [
+    "Stehe mit den Füßen schulterbreit auseinander, die Knie leicht gebeugt, und halte ein Handtuch mit einer Hand.",
+    "Beuge dich aus der Taille nach vorne, halte deine Brust aufrecht, deinen Rücken gerade und deinen Core angespannt.",
+    "Strecke deinen Arm vollständig und lasse das Handtuch vor dem Körper hängen.",
+    "Ziehe das Handtuch zu deiner Brust und ziehe deine Schulterblätter zusammen.",
+    "Mache oben eine Pause und kontrolliere dann die Rückkehr, während du das Handtuch langsam zur Startposition zurück senkst.",
+    "Wechsle die Arme."
+  ],
+  "aliases": [
+    "ein Arm Handtuch Rudern"
+  ],
+  "sourceHash": {
+    "name": "789f2a9463380c23ea20d348ddd756d467f66fc6ab99e743c7c70661ad7607eb",
+    "instructions": "f977bf96b286660ed169019db8ae2165c8078b53f24f04753b3379f45baac455"
+  }
+}

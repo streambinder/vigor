@@ -1,0 +1,16 @@
+{
+  "name": "Flexión inclinada",
+  "instructions": [
+    "Coloca las manos sobre una superficie elevada, como un banco o un step, ligeramente más anchas que a la anchura de los hombros.",
+    "Extiende las piernas detrás de ti, apoyándote en la punta de los pies, creando una línea recta de la cabeza a los talones.",
+    "Baja el pecho hacia la superficie elevada flexionando los codos a 45 grados, manteniendo el cuerpo en línea recta.",
+    "Haz una pausa por un momento en la parte inferior y luego empújate de nuevo hasta la posición inicial estirando los brazos."
+  ],
+  "aliases": [
+    "inclinado empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "2a125ebf1a36a38f4cf3460e654185e5660296d65431bd6677fd0b1434400e3b",
+    "instructions": "cf2917960f86827e9bb49580cad2249b3fcccdba978237ac6c38648a89fe8fe9"
+  }
+}

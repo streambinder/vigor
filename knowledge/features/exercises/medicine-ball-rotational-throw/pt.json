@@ -1,0 +1,16 @@
+{
+  "name": "Arremesso rotacional com bola medicinal",
+  "instructions": [
+    "Fique em pé perpendicular a uma parede com o peito alto, segurando a bola no quadril.",
+    "Gire o tronco e arremesse a bola na parede.",
+    "Pegue o rebote com controle e gire de volta imediatamente.",
+    "Repita pelas repetições, depois troque de lado."
+  ],
+  "aliases": [
+    "bola medicinal bola rotacional arremesso"
+  ],
+  "sourceHash": {
+    "name": "e4c64196dc9159c2e82b5d42bb7b3d94b724d70fac9261160b07520a7bcb7c21",
+    "instructions": "448d9a1e0cc1cb3b2bb540486e77a65a50b8e672780caebee41bb304ec98e647"
+  }
+}

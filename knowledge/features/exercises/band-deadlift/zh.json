@@ -1,0 +1,16 @@
+{
+  "name": "弹力带硬拉",
+  "instructions": [
+    "双脚与髋同宽，踩在弹力带上。",
+    "双手在大腿处握住弹力带，使其贴近身体。",
+    "保持背部平直，将髋部向后推，屈髋并将双手向地板方向降低。",
+    "脚跟发力站起，并在锁定位置收紧臀肌。"
+  ],
+  "aliases": [
+    "弹力带 硬拉"
+  ],
+  "sourceHash": {
+    "name": "b1b8edc456374a78144ef650a40760cacd83233c292773e2d8830c3785d49e8a",
+    "instructions": "e5e266299fdad0dd76bafd45ec8bdd11cafb2ebddc10e55768cc6ee9611cc4ab"
+  }
+}

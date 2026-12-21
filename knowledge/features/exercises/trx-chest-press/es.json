@@ -1,0 +1,16 @@
+{
+  "name": "Press de pecho en TRX",
+  "instructions": [
+    "Colócate de espaldas al anclaje, sujetando los agarres a la altura del pecho.",
+    "Inclínate hacia adelante con los brazos extendidos y el cuerpo en ángulo, manteniendo los omóplatos retraídos.",
+    "Baja el pecho flexionando los codos, controlando el regreso.",
+    "Empuja con el pecho para subir de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "trx pecho press"
+  ],
+  "sourceHash": {
+    "name": "32fcdfa30fe3008581664fcee5d4b4666818678a43c5ebfe06dde2f8c7fef069",
+    "instructions": "263bcb57dd1564aa63fa47e7959f9d04ecf4dba1dde2cccfec3ae3319fa41417"
+  }
+}

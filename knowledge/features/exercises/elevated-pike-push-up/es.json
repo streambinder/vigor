@@ -1,0 +1,16 @@
+{
+  "name": "Flexión en pica elevada",
+  "instructions": [
+    "Coloca los pies en una superficie elevada (banco o cajón)",
+    "Camina con las manos hacia atrás para formar una V invertida con las caderas altas",
+    "Flexiona los codos y baja la cabeza hacia el suelo",
+    "Empuja de vuelta hasta la posición inicial"
+  ],
+  "aliases": [
+    "elevado pica empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "0652c92d0d88575e927d54a754efee4adc0bc1b8c4066bf44835b81c6d37e980",
+    "instructions": "301a3f14b2fe77f1d259cef840c7a3cdec08b676e2605080a762dab191039167"
+  }
+}

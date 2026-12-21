@@ -1,0 +1,18 @@
+{
+  "name": "Rowing incliné à la barre",
+  "instructions": [
+    "Installez un banc incliné à un angle de 45 degrés.",
+    "Allongez-vous face vers le bas sur le banc, pectoraux contre le coussin et pieds à plat au sol.",
+    "Saisissez la barre avec une prise en pronation, légèrement plus large que la largeur d'épaules.",
+    "Gardez le dos droit et votre sangle abdominale engagée.",
+    "Tirez la barre vers vos pectoraux, en contractant fort vos omoplates l'une vers l'autre.",
+    "Faites une pause un instant en haut, puis descendez lentement la barre jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "barre incliné tirage"
+  ],
+  "sourceHash": {
+    "name": "fd8328b2133942d28153cddfe801652d4918520f028379d1412b89768d7bc21f",
+    "instructions": "da21ab488f8869a408ce242df85c2a9f8847978ac9542d207d84ed9c39e7cd14"
+  }
+}

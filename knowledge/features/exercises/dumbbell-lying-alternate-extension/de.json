@@ -1,0 +1,17 @@
+{
+  "name": "Kurzhantel Strecken liegend abwechselnd",
+  "instructions": [
+    "Lege dich flach auf eine Bank mit einer Kurzhantel in jeder Hand, Handflächen zueinander",
+    "Strecke deine Arme gerade nach oben über deine Brust, wobei du eine leichte Beugung in deinen Ellenbogen hältst",
+    "Senke eine Kurzhantel nach unten zu deinem Kopf, indem du dich am Ellenbogen beugst, während du den anderen Arm ausgestreckt hältst",
+    "Mache unten eine Pause für einen Moment, hebe dann die Kurzhantel zurück nach oben in die Startposition",
+    "Wiederhole es mit dem anderen Arm, wobei du die Seiten für die gewünschte Anzahl an Wiederholungen abwechselst"
+  ],
+  "aliases": [
+    "Kurzhantel liegend abwechselnd Streckung"
+  ],
+  "sourceHash": {
+    "name": "6b95c77a3dcf23fe6508ec502e9e12a809286d2a9a086ef57497c19970824a94",
+    "instructions": "6beb5752209d0ca794df6333a7f98965fdd42d1484cba9ec47c09e5fdca520f8"
+  }
+}

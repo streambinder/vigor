@@ -1,0 +1,16 @@
+{
+  "name": "Slam avec medecine ball puis sprint",
+  "instructions": [
+    "Se tenir debout, pieds écartés à largeur d'épaules, en tenant un medecine ball au-dessus de la tête",
+    "Claquer le ballon avec force au sol en faisant une charnière aux hanches",
+    "Immédiatement après le slam, sprinter vers l'avant sur 10-20 mètres",
+    "Revenir en marchant à la position de départ et répéter pour les répétitions souhaitées"
+  ],
+  "aliases": [
+    "médecine-ball ballon claquement sprint"
+  ],
+  "sourceHash": {
+    "name": "94fefb41db3a598b97b02bab680fa662b5a3e5ecc3fe09761f8ffb7a96caf6da",
+    "instructions": "c7381e6b6c8b979be5857a18b818610207e0bf02fc37f5ad4b5d4021f887bdd6"
+  }
+}

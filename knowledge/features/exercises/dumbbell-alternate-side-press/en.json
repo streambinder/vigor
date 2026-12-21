@@ -1,0 +1,33 @@
+{
+  "id": "dumbbell-alternate-side-press",
+  "name": "Dumbbell Alternate Side Press",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a dumbbell in each hand at shoulder height",
+    "Press one dumbbell overhead while keeping the other dumbbell at shoulder height",
+    "Lower the pressed dumbbell back to shoulder height while pressing the other dumbbell overhead",
+    "Continue alternating sides for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

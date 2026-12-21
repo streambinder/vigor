@@ -1,0 +1,16 @@
+{
+  "name": "Squat Low Bar con bilanciere",
+  "instructions": [
+    "In piedi con i piedi larghezza spalle e il bilanciere appoggiato sulla parte alta del dorso.",
+    "Mantenendo il petto in fuori e il core contratto, abbassati lentamente flettendo le ginocchia e spingendo le anche indietro, spingendo le ginocchia in fuori oltre le punte dei piedi.",
+    "Continua ad abbassarti finché le cosce sono parallele al suolo o leggermente sotto.",
+    "Pausa per un momento, poi spingi dai talloni per tornare alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere basso sbarra squat"
+  ],
+  "sourceHash": {
+    "name": "4f8baa3357b18abe0485908277af109d49fda9d653773349793b49bb09b64e1d",
+    "instructions": "614b880d5f2041553db6d7d8f5ef0808209826abd7f50cb73870794c79a47a39"
+  }
+}

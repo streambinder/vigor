@@ -1,0 +1,16 @@
+{
+  "name": "Flexión con agarre cerrado sobre balón medicinal",
+  "instructions": [
+    "Comienza en posición de plancha alta.",
+    "Coloca las manos sobre el balón medicinal, a la anchura de los hombros, y mantén el cuerpo en línea recta.",
+    "Baja el cuerpo hacia el suelo flexionando los codos, manteniéndolos pegados a los lados del cuerpo.",
+    "Empuja de vuelta a la posición inicial, extendiendo los brazos por completo."
+  ],
+  "aliases": [
+    "balón medicinal balón cerrado agarre empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "1b0eb490079b1a6e98e227a01cf5a188b943c0fd2574e901c366f50d4471a33a",
+    "instructions": "bdcec4cca56c7dd8261255fee0f08dc7de6d1276eaee34f30a777a926e2ac8a3"
+  }
+}

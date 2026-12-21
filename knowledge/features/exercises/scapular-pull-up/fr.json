@@ -1,0 +1,16 @@
+{
+  "name": "Traction scapulaire",
+  "instructions": [
+    "Commencer en dead hang sur une barre de traction, paumes vers l'extérieur et bras complètement tendus.",
+    "Rétracter les omoplates en les tirant vers le bas et vers l'arrière.",
+    "Engager les muscles du dos et tirer le corps vers le haut vers la barre, en serrant les omoplates l'une contre l'autre.",
+    "Faire une pause en haut, puis contrôler la descente en revenant lentement à la position de départ."
+  ],
+  "aliases": [
+    "scapulaire traction haut"
+  ],
+  "sourceHash": {
+    "name": "a42f087fe27450d8f8e6b1231c09e5208201e68f2159a7eca1edf537caa87ba5",
+    "instructions": "73523574b33e891e8d8448b547e66a379e0dc61258f3aa1b819726302b545f13"
+  }
+}

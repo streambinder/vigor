@@ -1,0 +1,16 @@
+{
+  "name": "High pull con manubri",
+  "instructions": [
+    "Tieni i manubri all'altezza delle cosce",
+    "Tira verso l'alto in modo esplosivo guidando con i gomiti",
+    "Porta i manubri all'altezza del mento",
+    "Abbassa con controllo"
+  ],
+  "aliases": [
+    "manubrio alto trazione"
+  ],
+  "sourceHash": {
+    "name": "d164ba0f552fcaad9c8f006f2db57990b1de73642ce614194071883164632c84",
+    "instructions": "a394af579775c9c93e543083313d7942204ee143d24b6c55bd514ee336e53db6"
+  }
+}

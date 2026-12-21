@@ -1,0 +1,17 @@
+{
+  "name": "Élévation latérale puis frontale avec haltères",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules, en tenant un haltère dans chaque main avec les paumes face au corps, le dos droit et la sangle abdominale engagée.",
+    "Lève les bras sur les côtés jusqu'à ce qu'ils soient parallèles au sol, en gardant les coudes légèrement fléchis et sans balancer les charges.",
+    "Fais une pause un instant en haut, puis abaisse lentement les bras pour revenir à la position de départ.",
+    "Ensuite, lève les bras devant toi jusqu'à ce qu'ils soient parallèles au sol, toujours en gardant les coudes légèrement fléchis et sans balancer les charges.",
+    "Fais une pause un instant en haut, puis abaisse lentement les bras pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "haltère latéral avant élévation"
+  ],
+  "sourceHash": {
+    "name": "e0abcafb810cb5bcbf84a4ccb278f0c4949f36838ef374865cd82e5d75824fa6",
+    "instructions": "a3756e7317b77ad43a6df11a79f7627614b2b32e9c9e3fae84bf28dcf7b47f42"
+  }
+}

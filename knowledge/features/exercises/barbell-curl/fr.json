@@ -1,0 +1,17 @@
+{
+  "name": "Curl biceps avec barre",
+  "instructions": [
+    "Debout, buste droit, pieds écartés à largeur d'épaules, tenir une barre en prise en supination, paumes vers l'avant.",
+    "Garder les coudes collés près du torse et expirer en fléchissant la charge tout en contractant les biceps, sans élan.",
+    "Continuer à lever la barre jusqu'à ce que les biceps soient complètement contractés et que la barre soit à hauteur des épaules.",
+    "Tenir la position contractée le temps d'une brève pause et contracter fort les biceps en haut.",
+    "Inspirer en descendant lentement la barre jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "barre curl"
+  ],
+  "sourceHash": {
+    "name": "68da6e9cf67bed736fb8301fd2bff7e359c3051ee6e6ef19f5c012556bd8f3d6",
+    "instructions": "94a2130daf302d8954d429292d4603e7c2a2e535f0cb754d64c52ca9802057e7"
+  }
+}

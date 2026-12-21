@@ -1,0 +1,17 @@
+{
+  "name": "Rowing penché à un bras avec haltère",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules, en tenant un haltère dans une main, paume face au corps.",
+    "Fléchissez légèrement les genoux et penchez-vous en avant aux hanches, en gardant le dos droit et la sangle abdominale engagée.",
+    "Laissez l'haltère pendre droit vers le sol, bras complètement tendu.",
+    "Tirez l'haltère vers les pectoraux, en gardant le coude près du corps et en serrant les omoplates.",
+    "Faites une pause un instant en haut, puis descendez lentement l'haltère jusqu'à la position de départ. Changez de côté et répétez."
+  ],
+  "aliases": [
+    "haltère un bras fléchi tirage"
+  ],
+  "sourceHash": {
+    "name": "1bc3634233a821aa57a7344e59d7d1756af13840746cab1a123c53570173d7de",
+    "instructions": "ad38aaa8f08e87ed25138aa56c97c24bfe483d05172f3e2c709ff69c7e673d87"
+  }
+}

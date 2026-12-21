@@ -1,0 +1,17 @@
+{
+  "name": "Extension triceps inclinée avec corde à la poulie",
+  "instructions": [
+    "Fixez une corde à une poulie haute et réglez le banc incliné à un angle confortable.",
+    "Tenez-vous debout dos à la poulie, les pieds écartés à largeur d'épaules.",
+    "Saisissez la corde avec une prise en pronation et tendez les bras tendus au-dessus de la tête, en gardant les coudes près de la tête et les bras immobiles.",
+    "Abaissez la corde derrière la tête en fléchissant les coudes jusqu'à ce que les avant-bras touchent les biceps, en contrôlant le retour.",
+    "Faites une pause un instant, puis tendez les bras jusqu'à la position de départ, en contractant fort les triceps en extension complète."
+  ],
+  "aliases": [
+    "poulie corde incliné triceps extension"
+  ],
+  "sourceHash": {
+    "name": "c689c0bec8a0675b70252b975193192f817c6b5e24c36e17cd07a9fbbd993e12",
+    "instructions": "0f45942aee2658dd41100175ef75604401dbb8b6e0c6b4f98e2aa618f3eb52db"
+  }
+}

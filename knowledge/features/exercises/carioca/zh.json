@@ -1,0 +1,13 @@
+{
+  "name": "卡里奥卡步",
+  "instructions": [
+    "侧向移动，双脚交叉跨过并绕到身后",
+    "旋转髋部，同时保持肩部正对前方",
+    "配合手臂摆动快速移动",
+    "反向移动"
+  ],
+  "sourceHash": {
+    "name": "3b9b06dc0a2b2d8b2e23185ca34dd3ce0e0dbca02c1bb72c8a4f53a0b086a821",
+    "instructions": "83a24a86b20ea86cfd51838804008721e5d934b3a938cbee21aecfde3b9dc771"
+  }
+}

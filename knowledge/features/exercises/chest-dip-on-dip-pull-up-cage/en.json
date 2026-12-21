@@ -1,0 +1,37 @@
+{
+  "id": "chest-dip-on-dip-pull-up-cage",
+  "name": "Chest Dip (On Dip-Pull-Up Cage)",
+  "equipment": [
+    "dip station"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "arms",
+    "chest",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "arms",
+    "shoulders"
+  ],
+  "instructions": [
+    "Adjust the dip bars to a height that lets you grip them comfortably.",
+    "Stand between the bars and place your hands on each bar, slightly wider than shoulder-width apart.",
+    "Jump up and straighten your arms, supporting your body weight on the bars, then bend your knees and cross your ankles behind you.",
+    "Lower your body with control by bending your elbows, keeping your chest up and your shoulders down.",
+    "Continue lowering until your shoulders are below your elbows or you feel a stretch in your chest.",
+    "Push through your palms and extend your elbows to raise your body back to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

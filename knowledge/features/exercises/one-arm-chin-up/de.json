@@ -1,0 +1,18 @@
+{
+  "name": "Einarmiger Klimmzug im Untergriff",
+  "instructions": [
+    "Stehe mit den Füßen schulterbreit auseinander vor einer Klimmzugstange.",
+    "Greife nach oben und fasse die Stange im Untergriff, eine Hand an der Stange und die andere hält dein Handgelenk zur Unterstützung.",
+    "Hänge an der Stange mit vollständig gestrecktem Arm, halte deinen Körper gerade und deinen Core angespannt.",
+    "Ziehe dich nach oben, indem du deinen Ellenbogen beugst und deine Rückenmuskeln anspannst und deine Brust zur Stange ziehst.",
+    "Fahre fort, bis dein Kinn über der Stange ist, senke dich dann langsam zur Startposition zurück.",
+    "Wechsle die Arme und wiederhole."
+  ],
+  "aliases": [
+    "ein Arm Kinn hoch"
+  ],
+  "sourceHash": {
+    "name": "df36b0ec002cae65aed6ce2bc40a7d3a2e95b6932e1ddd13bf514b6d7cc4d139",
+    "instructions": "11cd2002de729c1893cb6d55e9eeb9e367af50b53a701c467342201dbc67ae41"
+  }
+}

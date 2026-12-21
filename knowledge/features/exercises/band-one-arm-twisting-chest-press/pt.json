@@ -1,0 +1,18 @@
+{
+  "name": "Supino com Rotação com Um Braço com Faixa Elástica",
+  "instructions": [
+    "Prenda a faixa elástica a um ponto de ancoragem firme na altura do peitoral.",
+    "Fique em pé com o lado virado para a ancoragem, segure a faixa elástica com uma mão e afaste-se para criar tensão.",
+    "Posicione os pés afastados na largura dos ombros, dobre levemente os joelhos e mantenha as escápulas retraídas.",
+    "Traga a mão que segura a faixa elástica cruzando o corpo, em direção ao ombro oposto.",
+    "Mantendo a tensão na faixa elástica, pressione pelo peitoral enquanto empurra a mão para a frente e para longe do corpo, estendendo o braço.",
+    "Volte lentamente à posição inicial, depois troque de lado e repita com a outra mão."
+  ],
+  "aliases": [
+    "elástico um braço com rotação peito press"
+  ],
+  "sourceHash": {
+    "name": "c5a00ac6f8e8621d14fcba77efae75bff6e5461ef2658bca38ab8c8b5df44beb",
+    "instructions": "41d0f6887f1d9eacb24493c0e6a2b16447f4a059cc264fc972d13a379ba2c179"
+  }
+}

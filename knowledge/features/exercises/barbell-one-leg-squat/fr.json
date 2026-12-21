@@ -1,0 +1,16 @@
+{
+  "name": "Squat à une jambe avec barre",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, et tenez une barre sur le haut du dos, en gainant la sangle abdominale.",
+    "Soulevez un pied du sol et tendez-le devant, en le gardant parallèle au sol.",
+    "Fléchissez la jambe d'appui et descendez comme si vous vous asseyiez en arrière sur une chaise, en gardant la poitrine sortie et le dos droit et en poussant le genou vers l'extérieur au-dessus des orteils.",
+    "Descendez jusqu'à ce que la cuisse soit parallèle au sol, puis poussez dans le talon pour revenir debout. Changez de jambe et répétez."
+  ],
+  "aliases": [
+    "barre un jambe squat"
+  ],
+  "sourceHash": {
+    "name": "30ae8650e2c0c26a5002b2c844095fb842453160ce753548a3468a69599b3620",
+    "instructions": "18d224b57707b0b5b6dd6fe6fcad5fb8ee637743925173d5e75068fd37547578"
+  }
+}

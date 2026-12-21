@@ -1,0 +1,16 @@
+{
+  "name": "Scrollata con bilanciere",
+  "instructions": [
+    "Stai in piedi con i piedi alla larghezza spalle e tieni un bilanciere davanti a te con presa prona.",
+    "Mantieni le braccia dritte e la schiena dritta per tutto l'esercizio.",
+    "Solleva le spalle dritte verso le orecchie il più in alto possibile, senza ruotarle, contraendo i trapezi in alto.",
+    "Mantieni la contrazione per un momento, poi controlla la discesa abbassando lentamente le spalle fino alla partenza."
+  ],
+  "aliases": [
+    "bilanciere scrollata"
+  ],
+  "sourceHash": {
+    "name": "bd4dd1d235084c5de069ff17f67fb05731c4776a33c230b0fe07511596b5f30a",
+    "instructions": "24efef404c98eeaa201c50ee14edbc123d6fb2fc260dc992fa166205ee857129"
+  }
+}

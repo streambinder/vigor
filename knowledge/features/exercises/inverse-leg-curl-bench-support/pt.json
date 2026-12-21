@@ -1,0 +1,16 @@
+{
+  "name": "Mesa Flexora Inversa (Apoio no Banco)",
+  "instructions": [
+    "Deite-se de bruços em um banco com os quadris na borda e as pernas estendidas retas atrás de você.",
+    "Segure-se no banco para apoio.",
+    "Mantendo a parte superior do corpo parada, dobre os joelhos e flexione as pernas em direção aos glúteos.",
+    "Faça uma pausa por um momento no topo e contraia, depois estenda lentamente as pernas de volta à posição inicial."
+  ],
+  "aliases": [
+    "inverso perna rosca banco apoio"
+  ],
+  "sourceHash": {
+    "name": "d9681a26fdbab35fea6e7982c50466e9e943a9a31e3c745b82071e130963f4dd",
+    "instructions": "43cff77e6f00e2dd4fc4ffcc0d948bed9ac17ceb0682d8462d8d0a3e21be7c8d"
+  }
+}

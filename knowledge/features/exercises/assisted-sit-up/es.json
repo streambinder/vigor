@@ -1,0 +1,18 @@
+{
+  "name": "Abdominal completo asistido",
+  "instructions": [
+    "Siéntate en el borde de un banco o pide a alguien que te sujete los pies",
+    "Túmbate boca arriba con las rodillas flexionadas y los pies apoyados en el suelo",
+    "Coloca las manos detrás de la cabeza con los codos apuntando hacia fuera",
+    "Activando los abdominales, levanta lentamente la parte superior del cuerpo del suelo, flexionándote hacia adelante hasta que el torso forme un ángulo de 45 grados",
+    "Haz una pausa un momento arriba y luego baja lentamente la parte superior del cuerpo de nuevo a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "asistido sentado arriba"
+  ],
+  "sourceHash": {
+    "name": "68451f0f7774a278052c44ce87b5465e96f5af10c427453500fe7d737bdee466",
+    "instructions": "8d3acdd6db74d3ec9f84877912211b2e0ff9feba7c58b7b732bf42be0b4f7417"
+  }
+}

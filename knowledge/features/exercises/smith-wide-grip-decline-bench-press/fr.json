@@ -1,0 +1,18 @@
+{
+  "name": "Développé décliné Smith prise large",
+  "instructions": [
+    "Réglez le banc décliné à l'angle souhaité.",
+    "Allongez-vous sur le banc, pieds calés sous les coussins repose-pieds et omoplates rétractées.",
+    "Saisissez la barre en prise large, légèrement plus écartée que la largeur d'épaules.",
+    "Dérackez la barre et abaissez-la lentement vers vos pectoraux, en gardant les coudes pointés vers l'extérieur.",
+    "Marquez une pause un instant lorsque la barre touche vos pectoraux.",
+    "Repoussez la barre jusqu'à la position de départ, en poussant avec les pectoraux et en tendant complètement les bras."
+  ],
+  "aliases": [
+    "smith large prise décliné banc développé"
+  ],
+  "sourceHash": {
+    "name": "61e37a6f310bad4acad2ec51fd9832de02edac89cdaa0562f65de31a8b10e51c",
+    "instructions": "872b4376e7483fe426cc7d9f04697d509b6030ff448d33b5f81391566d28cd0a"
+  }
+}

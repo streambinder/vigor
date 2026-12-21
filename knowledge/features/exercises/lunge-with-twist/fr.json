@@ -1,0 +1,17 @@
+{
+  "name": "Fente avec rotation",
+  "instructions": [
+    "Tenez-vous debout avec les pieds écartés à largeur d'épaules.",
+    "Faites un pas en avant avec le pied droit et descendez en fente, en gardant le genou avant au-dessus de la cheville et en descendant le genou arrière droit vers le bas.",
+    "Pendant la fente, tournez le torse vers la droite en le gardant buste droit, en amenant le coude gauche vers le genou droit.",
+    "Faites une pause un instant, puis revenez à la position de départ.",
+    "Répétez de l'autre côté, en faisant un pas en avant avec le pied gauche et en tournant le torse vers la gauche, puis continuez en alternance de chaque côté."
+  ],
+  "aliases": [
+    "fente rotation"
+  ],
+  "sourceHash": {
+    "name": "5238115f263809485cc7e884775e93637f9083e2a3a6fcf811815061d08061c8",
+    "instructions": "1be273b8f8fd04e5b0fd5db1d02869c28b85d1f9454aed9d68b39cb1dc7e54f0"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Bandiera",
+  "instructions": [
+    "Inizia afferrando un palo verticale con entrambe le mani, palmi uno di fronte all'altro e braccia completamente distese",
+    "Attiva il core e solleva le gambe da terra, mantenendole dritte",
+    "Usando la forza del core e della parte superiore del corpo, solleva le gambe finché sono parallele al suolo",
+    "Mantieni questa posizione il più a lungo possibile, conservando una linea corporea dritta",
+    "Lentamente abbassa le gambe tornando alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "bandiera"
+  ],
+  "sourceHash": {
+    "name": "552127973f8424e17198e6078a0a52f1ad6804b2c2dc308a81b220e46a34f089",
+    "instructions": "140425d06417a74f2087bc4979f5680a4687fd2c0db01777d5de1ad85a8c8714"
+  }
+}

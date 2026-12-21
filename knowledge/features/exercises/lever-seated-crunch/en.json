@@ -1,0 +1,31 @@
+{
+  "id": "lever-seated-crunch",
+  "name": "Lever Seated Crunch",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on the leverage machine with your back against the pad and your feet flat on the floor.",
+    "Grasp the handles or place your hands on the side pads for support.",
+    "Engage your abs and slowly lean back, allowing the pad to move with you.",
+    "Once your upper body is at a 45-degree angle, exhale as you contract your abs and crunch forward, bringing your chest towards your knees.",
+    "Pause for a moment at the top, then slowly release and return to the starting position."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

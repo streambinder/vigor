@@ -1,0 +1,17 @@
+{
+  "name": "Shoulder press ai cavi",
+  "instructions": [
+    "Regola la macchina ai cavi in modo che le maniglie siano all'altezza delle spalle.",
+    "Mettiti in piedi dando le spalle alla macchina con i piedi alla larghezza spalle, contrai il core e contrai i glutei.",
+    "Afferra le maniglie con presa prona e portale all'altezza delle spalle, con i gomiti flessi e rivolti verso l'esterno.",
+    "Spingi le maniglie dritte verso l'alto finché le braccia sono completamente distese sopra la testa.",
+    "Fai una pausa per un momento in alto, poi controlla la discesa mentre abbassi lentamente le maniglie fino all'altezza delle spalle."
+  ],
+  "aliases": [
+    "cavo spalla spinta"
+  ],
+  "sourceHash": {
+    "name": "4c36162a126a81e5d98cd2b564bca2ef266e9745b87fe0a54db16ff624d68026",
+    "instructions": "f87bddde5ad32c8a0ce3d9f79d87f3b2d614d23272359c3e9d0d4ca503764e16"
+  }
+}

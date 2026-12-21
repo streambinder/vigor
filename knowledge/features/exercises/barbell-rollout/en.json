@@ -1,0 +1,30 @@
+{
+  "id": "barbell-rollout",
+  "name": "Barbell Rollout",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Kneel holding barbell with plates on floor",
+    "Roll bar forward extending body",
+    "Keep core tight and back flat",
+    "Roll back to kneeling position"
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "either"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Rematore con presa stretta al multipower",
+  "instructions": [
+    "Regola l'altezza del sedile e posizionati sulla macchina con i piedi piatti sul pavimento.",
+    "Afferra le maniglie con presa prona, leggermente più stretta della larghezza spalle.",
+    "Mantieni la schiena dritta e il petto in fuori mentre tiri le maniglie verso il corpo, contraendo le scapole insieme.",
+    "Fai una pausa per un momento al culmine del movimento, poi rilascia lentamente le maniglie tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "smith stretto rematore"
+  ],
+  "sourceHash": {
+    "name": "ee927c04e4f07a5cb581d6b76c6010c47201200304e681f7a54725165d690e19",
+    "instructions": "eed7d11667dbc0be74dc29f70ab8d92d7092ed967711b8ada3aa1d8bbf1bf9d0"
+  }
+}

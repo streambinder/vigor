@@ -1,0 +1,17 @@
+{
+  "name": "Rematore con busto flesso in avanti e presa inversa con bilanciere",
+  "instructions": [
+    "Mettiti in piedi con i piedi alla larghezza spalle e le ginocchia leggermente flesse.",
+    "Tieni un bilanciere con presa prona, palmi rivolti in basso, e mani leggermente più larghe della larghezza spalle.",
+    "Fletti le anche in avanti con la schiena piatta e il petto in fuori finché il busto è quasi parallelo al pavimento.",
+    "Tira il bilanciere verso il petto basso, contraendo le scapole insieme.",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente il bilanciere fino alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere inverso presa piegato rematore"
+  ],
+  "sourceHash": {
+    "name": "536ea1fed7c63cb358de6a48cc82da9b3c08e54ba398ce3efb2784e43c601b73",
+    "instructions": "a6dbcba95e7fa20a3dde2321b22330ad39bab2cc3b21926c6fec38e9ed8853ea"
+  }
+}

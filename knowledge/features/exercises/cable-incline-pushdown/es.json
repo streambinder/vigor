@@ -1,0 +1,19 @@
+{
+  "name": "Extensión inclinada en polea",
+  "instructions": [
+    "Fija una barra recta a una máquina de polea alta",
+    "Ponte de pie de espaldas a la máquina con los pies a la anchura de los hombros",
+    "Agarra la barra con agarre prono, manos ligeramente más anchas que la anchura de los hombros",
+    "Inclínate ligeramente hacia adelante y mantén la espalda recta",
+    "Tira de la barra hacia abajo hacia los muslos extendiendo los codos",
+    "Haz una pausa por un momento en la parte inferior, luego vuelve lentamente la barra a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "polea inclinado pushdown"
+  ],
+  "sourceHash": {
+    "name": "7025a1b789f8843d5859921af898d71c8569658927a3c6a244e708d0d2ad6d70",
+    "instructions": "2c36c8b622759322ed6047d3529c05dded7913adc14a5fc9f854f38545033bdf"
+  }
+}

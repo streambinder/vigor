@@ -1,0 +1,17 @@
+{
+  "name": "Curl biceps en alternance avec haltère",
+  "instructions": [
+    "Tenez-vous debout droit, un haltère dans chaque main, paumes vers l'avant et bras complètement tendus.",
+    "En gardant le haut des bras immobile et les coudes collés le long du corps, expirez et faites un curl avec un poids sans balancement, en contractant vos biceps.",
+    "Continuez à lever l'haltère jusqu'à ce que vos biceps soient complètement contractés et l'haltère à hauteur d'épaule.",
+    "Tenez la position contractée le temps d'une brève pause en contractant fort vos biceps.",
+    "Inspirez et abaissez lentement l'haltère pour revenir à la position de départ, puis répétez avec l'autre bras, en alternance."
+  ],
+  "aliases": [
+    "haltère alterné biceps curl"
+  ],
+  "sourceHash": {
+    "name": "3415ca5a46beb7e36d26458aeb176107e1c81daae9a68719e5a176bd3c20cc3d",
+    "instructions": "f956bfbf7edf8e71810a5e3afa163168fd363a21b5f153a01241255f22ebfaac"
+  }
+}

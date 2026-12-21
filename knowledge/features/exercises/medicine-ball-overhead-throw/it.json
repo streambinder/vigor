@@ -1,0 +1,16 @@
+{
+  "name": "Lancio sopra la testa con palla medica",
+  "instructions": [
+    "Tieni la palla sopra la testa con il petto in fuori.",
+    "Fai un passo avanti e lancia la palla contro un muro o a un partner.",
+    "Usa lo slancio di tutto il corpo per il lancio.",
+    "Prendi la palla, controlla il ritorno e ripeti."
+  ],
+  "aliases": [
+    "palla medica palla sopra la testa lancio"
+  ],
+  "sourceHash": {
+    "name": "71034f155104fb6de9d7f0ad38d691f7cf057abb5ee03c12f3d996df7ea57505",
+    "instructions": "07645609c3dce55f11c05467f64bdfaa16f815ea0a37280d205b4089200f7122"
+  }
+}

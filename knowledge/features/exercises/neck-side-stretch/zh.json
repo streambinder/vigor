@@ -1,0 +1,17 @@
+{
+  "name": "颈部侧面拉伸",
+  "instructions": [
+    "站立或坐直，肩部放松",
+    "将头部向一侧倾斜，使耳朵靠近肩部",
+    "保持拉伸15-30秒",
+    "在另一侧重复",
+    "每侧做2-4组"
+  ],
+  "aliases": [
+    "颈 侧 拉伸"
+  ],
+  "sourceHash": {
+    "name": "c3299bb0e821454ec76946a301bca4db14ec7a1cd593cd4dab23f443e89b06f9",
+    "instructions": "349d2d8a976971c47867a7dd7b36fb91ccbf0d3601f452c2147984fc2d14e418"
+  }
+}

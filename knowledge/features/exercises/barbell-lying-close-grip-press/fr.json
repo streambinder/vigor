@@ -1,0 +1,18 @@
+{
+  "name": "Développé couché prise serrée avec barre",
+  "instructions": [
+    "Allongez-vous à plat sur un banc, les pieds à plat au sol et le dos pressé contre le banc",
+    "Saisissez la barre en prise serrée, les mains écartées à largeur d'épaules, les paumes tournées vers les pieds",
+    "Soulevez la barre du rack et tenez-la directement au-dessus des pectoraux, les bras complètement tendus",
+    "Descendez lentement la barre vers les pectoraux, en gardant les coudes près du corps",
+    "Marquez une pause un instant lorsque la barre touche les pectoraux, puis poussez-la pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "barre allongé serré prise développé"
+  ],
+  "sourceHash": {
+    "name": "be6f21035f42c8eef61c9ce860e96000a3e08eb0a2debce2b79ef660d30c79cc",
+    "instructions": "2c5534e9d6103f448f40608758843014ad18dfa80e2373fb428352a989e45cdb"
+  }
+}

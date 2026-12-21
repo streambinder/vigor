@@ -1,0 +1,17 @@
+{
+  "name": "Press de hombros a un brazo en máquina de palanca",
+  "instructions": [
+    "Ajusta la altura del asiento y colócate en la máquina con la espalda contra la almohadilla, activa el core y aprieta los glúteos.",
+    "Agarra el agarre de la palanca con una mano y coloca el codo en un ángulo de 90 grados.",
+    "Empuja la palanca directamente hacia arriba hasta que el brazo esté totalmente extendido por encima de la cabeza.",
+    "Pausa por un momento en la parte superior, luego baja lentamente la palanca de vuelta a la posición inicial.",
+    "Cambia al otro brazo y repite."
+  ],
+  "aliases": [
+    "máquina un brazo hombro press"
+  ],
+  "sourceHash": {
+    "name": "78fe62ddad57a06d7c50cdb2b8e94ee1f343d8290bb67d577461e8334d0b7305",
+    "instructions": "903d0edef348698788912b2b27d14df3f082478e1becc67c892258e8f7444f54"
+  }
+}

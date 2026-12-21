@@ -1,0 +1,19 @@
+{
+  "name": "Extensión de tríceps en polea (con cuerda)",
+  "instructions": [
+    "Conecta una cuerda a una polea alta en una máquina de polea",
+    "Ponte de pie frente a la máquina con los pies a la anchura de los hombros y las rodillas ligeramente flexionadas",
+    "Agarra la cuerda con agarre prono, palmas enfrentadas",
+    "Mantén los codos cerca de los lados del cuerpo y los brazos superiores inmóviles durante todo el ejercicio",
+    "Exhala y empuja la cuerda hacia abajo extendiendo los codos hasta que los brazos estén totalmente extendidos",
+    "Haz una pausa por un momento, luego inhala y vuelve lentamente a la posición inicial permitiendo que los codos se flexionen",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "polea pushdown cuerda"
+  ],
+  "sourceHash": {
+    "name": "d53d8a30b46826fa2d82dde630855b3ec26e7b798c0748465388350a936f6584",
+    "instructions": "58f90a0b4afc278eed463cdbd82a17490c69b14d6de0717bb56f4c342f80d4ab"
+  }
+}

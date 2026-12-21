@@ -1,0 +1,36 @@
+{
+  "id": "chin-up",
+  "name": "Chin-Up",
+  "equipment": [
+    "pull-up bar"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Hang from a pull-up bar in a dead hang with your palms facing towards you, hands shoulder-width apart, and shoulders engaged.",
+    "Engage your core and pull your chest toward the bar, leading with your chest.",
+    "Continue pulling until your chin is above the bar.",
+    "Pause for a moment at the top, then control the descent fully as you slowly lower your body back down to the starting position."
+  ],
+  "difficulty": 48,
+  "is_mobility": false,
+  "mode": "reps",
+  "patterns": [
+    "overhead-hanging"
+  ]
+}

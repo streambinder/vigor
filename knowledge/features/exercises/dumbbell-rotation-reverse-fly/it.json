@@ -1,0 +1,17 @@
+{
+  "name": "Aperture inverse con rotazione con manubri",
+  "instructions": [
+    "Stai in piedi con i piedi larghezza spalle e tieni un manubrio in ciascuna mano, palmi rivolti verso l'interno.",
+    "Fletti leggermente le ginocchia e fletti le anche in avanti, mantenendo la schiena dritta e il petto in fuori.",
+    "Solleva le braccia lateralmente, mantenendo i gomiti leggermente flessi, finché sono parallele al pavimento.",
+    "Ruota le braccia in modo che i palmi siano rivolti in basso.",
+    "Abbassa lentamente le braccia alla posizione di partenza, controllando lo stretching in discesa."
+  ],
+  "aliases": [
+    "manubrio rotazione inverso croce"
+  ],
+  "sourceHash": {
+    "name": "9028a07ef49ae844627cf213bd6029457225b9ef5cfd255d9b2d088c2c826d39",
+    "instructions": "915d8dc913c22da23138352005cb188efc0280f06890975eae51b55333c154de"
+  }
+}

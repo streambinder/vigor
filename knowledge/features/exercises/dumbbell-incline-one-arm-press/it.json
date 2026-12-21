@@ -1,0 +1,17 @@
+{
+  "name": "Spinta a un braccio su panca inclinata con manubrio",
+  "instructions": [
+    "Siediti su una panca inclinata con un manubrio in una mano, appoggiato sulla coscia",
+    "Sdraiati sulla panca e posiziona il manubrio all'altezza della spalla, palmo rivolto in avanti",
+    "Spingi il manubrio verso l'alto e leggermente verso l'interno, distendendo completamente il braccio",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente il manubrio alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato, poi passa all'altro braccio"
+  ],
+  "aliases": [
+    "manubrio inclinato un braccio spinta"
+  ],
+  "sourceHash": {
+    "name": "347552b3615cc700cb7cc94087a492684b4e33768875f6e09442c31b23563107",
+    "instructions": "162b0aa6218241d8f17521248920c6d1a03679925f6c61f234147f2779cd0760"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Apertura de pecho de pie en polea",
+  "instructions": [
+    "Coloca los agarres en las poleas a la altura del pecho.",
+    "Ponte de pie con los pies a la anchura de los hombros, de espaldas a la máquina de polea, y da un paso adelante ligeramente para crear tensión en las poleas.",
+    "Agarra los agarres con agarre prono, palmas hacia adelante, manteniendo el core activado y la espalda recta durante todo el ejercicio.",
+    "Con una ligera flexión en los codos, lleva lentamente los brazos hacia adelante y júntalos al frente del pecho.",
+    "Aprieta los músculos del pecho en la parte superior del movimiento.",
+    "Controla lentamente el estiramiento al volver, regresando los brazos a la posición inicial."
+  ],
+  "aliases": [
+    "polea de pie aperturas"
+  ],
+  "sourceHash": {
+    "name": "39543bdd51a89315c75ad5999f9c15aa5c819837f15bc227d6bf9a85730468c9",
+    "instructions": "375d88a36fde91db7595eced18b4113f206e04a1cd6e72e8bb7b07276581943f"
+  }
+}

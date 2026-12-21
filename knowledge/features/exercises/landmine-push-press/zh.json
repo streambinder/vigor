@@ -1,0 +1,16 @@
+{
+  "name": "地雷管借力推举",
+  "instructions": [
+    "将杠铃握在肩部",
+    "膝盖微弯下蹲",
+    "爆发地伸直双腿，同时推起杠铃",
+    "放下并重复"
+  ],
+  "aliases": [
+    "landmine 推 推举"
+  ],
+  "sourceHash": {
+    "name": "e854d525409fd097a6cfc44218c928424afaa4e82a039eedb6bf89f22ab53ee6",
+    "instructions": "94186b4ac245efcbd2ee915342729d53997e8add14e00501177f5ab0bbc1eb61"
+  }
+}

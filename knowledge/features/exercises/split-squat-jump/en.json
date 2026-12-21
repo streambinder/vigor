@@ -1,0 +1,35 @@
+{
+  "id": "split-squat-jump",
+  "name": "Split Squat Jump",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "plyometric",
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Start in a lunge position with your chest up and core braced.",
+    "Drive through your whole foot and jump up explosively.",
+    "Switch legs in the air.",
+    "Land in a lunge with the opposite leg forward, pushing your knees out over your toes."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

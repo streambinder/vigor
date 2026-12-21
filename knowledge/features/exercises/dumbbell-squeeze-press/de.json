@@ -1,0 +1,16 @@
+{
+  "name": "Squeeze Press mit Kurzhanteln",
+  "instructions": [
+    "Halte die Kurzhanteln zusammen über der Brust",
+    "Drücke die Kurzhanteln während der gesamten Bewegung fest zusammen",
+    "Senke sie ab und halte dabei das Zusammendrücken",
+    "Drücke nach oben und halte konstanten Druck"
+  ],
+  "aliases": [
+    "Kurzhantel Zusammendrücken Drücken"
+  ],
+  "sourceHash": {
+    "name": "75d31c4edcbf9a6f353ac0ed0f9eddc6bf996396c559412fbf621a52e39454f1",
+    "instructions": "00cd76e083caa61a44928ef3f5db56b9a28148654de5985e9e80ec9a4884f06d"
+  }
+}

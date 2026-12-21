@@ -1,0 +1,17 @@
+{
+  "name": "Extensão de tríceps ajoelhado na polia",
+  "instructions": [
+    "Prenda uma manopla de corda em uma polia alta e ajoelhe-se de frente para a máquina de polia.",
+    "Segure a corda com pegada neutra, palmas viradas uma para a outra, e leve as mãos ao lado da cabeça.",
+    "Mantenha os cotovelos próximos à cabeça e os braços parados durante todo o exercício.",
+    "Estenda os antebraços contraindo os tríceps até os braços ficarem totalmente estendidos, contraindo os tríceps na extensão total.",
+    "Faça uma pausa por um momento, depois controle o retorno ao dobrar lentamente os cotovelos de volta à posição inicial."
+  ],
+  "aliases": [
+    "cabo ajoelhado tríceps extensão"
+  ],
+  "sourceHash": {
+    "name": "e300b3b8d46f5c3f2225d470aea5d2af4b4a03be803f3b1edb4627a4afdb67fa",
+    "instructions": "cf574af9ae97600e7380b68f1a58cc5176eb082ffac43d252a9a4ae623b1c771"
+  }
+}

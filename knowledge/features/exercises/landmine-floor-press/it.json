@@ -1,0 +1,16 @@
+{
+  "name": "Landmine Floor Press",
+  "instructions": [
+    "Sdraiati sul pavimento tenendo l'estremità del bilanciere sopra il petto",
+    "Abbassa il gomito fino al pavimento",
+    "Spingi la barra di nuovo in alto",
+    "Mantieni il core contratto per tutto il movimento"
+  ],
+  "aliases": [
+    "landmine a terra spinta"
+  ],
+  "sourceHash": {
+    "name": "e38b1e04a983ce0ce21f4ccf4d2ffecd9e5d806a579ee057055b4bcfc48668a1",
+    "instructions": "ed8814423d15e76346b8262bc6676e623a2d74381d4d0a04644f1678b50555af"
+  }
+}

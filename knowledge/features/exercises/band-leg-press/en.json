@@ -1,0 +1,33 @@
+{
+  "id": "band-leg-press",
+  "name": "Band Leg Press",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Lie on your back holding the band.",
+    "Place your feet in the band loop.",
+    "Press your feet away to extend your legs, pushing your knees out and stopping before they lock completely.",
+    "Bend your knees to return."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "single-leg-squat-pistol-male",
+  "name": "Single Leg Squat (Pistol) Male",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and arms extended in front of you.",
+    "Lift your right foot off the ground and extend it forward.",
+    "Slowly lower your body by bending your left knee and pushing your hips back, keeping your left knee pushed out over your toes.",
+    "Keep your chest up, your back straight, and your core braced as you lower until your left thigh is parallel to the ground, or as low as you can comfortably go.",
+    "Pause for a moment at the bottom, then push through your left heel to return to the starting position.",
+    "Repeat, then switch legs."
+  ],
+  "difficulty": 85,
+  "is_mobility": false,
+  "mode": "reps"
+}

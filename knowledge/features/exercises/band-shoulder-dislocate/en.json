@@ -1,0 +1,30 @@
+{
+  "id": "band-shoulder-dislocate",
+  "name": "Band Shoulder Dislocate",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Mobility"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Hold band wide with arms in front",
+    "Keeping arms straight, raise overhead and behind",
+    "Continue full rotation back to front",
+    "Narrow grip as flexibility improves"
+  ],
+  "difficulty": 30,
+  "is_mobility": true,
+  "mode": "either"
+}

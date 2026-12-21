@@ -1,0 +1,18 @@
+{
+  "name": "Curl de bíceps de pie a un brazo con mancuerna",
+  "instructions": [
+    "Ponte de pie erguido con una mancuerna en una mano, con la palma hacia adelante y el brazo totalmente extendido.",
+    "Manteniendo el brazo superior inmóvil y el codo pegado al lado del cuerpo, exhala y haz curl con el peso hacia arriba mientras contraes los bíceps, sin balancear el peso.",
+    "Continúa elevando la mancuerna hasta que los bíceps estén totalmente contraídos y la mancuerna esté a la altura de los hombros.",
+    "Mantén la posición contraída durante una breve pausa mientras aprietas los bíceps.",
+    "Inhala y baja lentamente la mancuerna de vuelta a la posición inicial.",
+    "Repite, luego cambia de brazo."
+  ],
+  "aliases": [
+    "mancuerna un brazo de pie curl"
+  ],
+  "sourceHash": {
+    "name": "95b9d87931df7e0d486644a5536f9324c4fb2d89d71a7274d82b22deb9d5cb1f",
+    "instructions": "d28d664d7e112944b1126dda33f71124bc9881987759a84fc3f449aabe79405a"
+  }
+}

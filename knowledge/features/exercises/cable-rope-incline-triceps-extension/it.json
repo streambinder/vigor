@@ -1,0 +1,17 @@
+{
+  "name": "Estensione per tricipiti inclinata ai cavi con corda",
+  "instructions": [
+    "Collega una corda a una carrucola alta e regola la panca inclinata a un angolo comodo.",
+    "Mettiti in piedi dando le spalle alla carrucola con i piedi alla larghezza spalle.",
+    "Afferra la corda con una presa prona e distendi le braccia dritte sopra la testa, mantenendo i gomiti vicini alla testa e le braccia superiori ferme.",
+    "Abbassa la corda dietro la testa flettendo i gomiti finché gli avambracci toccano i bicipiti, controllando il ritorno.",
+    "Fai una pausa per un momento, poi distendi le braccia tornando alla posizione di partenza, contraendo i tricipiti alla completa distensione."
+  ],
+  "aliases": [
+    "cavo corda inclinato tricipiti estensione"
+  ],
+  "sourceHash": {
+    "name": "c689c0bec8a0675b70252b975193192f817c6b5e24c36e17cd07a9fbbd993e12",
+    "instructions": "0f45942aee2658dd41100175ef75604401dbb8b6e0c6b4f98e2aa618f3eb52db"
+  }
+}

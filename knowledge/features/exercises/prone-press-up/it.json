@@ -1,0 +1,16 @@
+{
+  "name": "Press Up da Prono",
+  "instructions": [
+    "Sdraiati a faccia in giù con le mani accanto alle spalle",
+    "Spingi la parte superiore del corpo verso l'alto mantenendo le anche in basso",
+    "Estendi la colonna vertebrale in estensione",
+    "Mantieni brevemente e abbassa"
+  ],
+  "aliases": [
+    "prono spinta su"
+  ],
+  "sourceHash": {
+    "name": "911386c006d1802ec6fc0776b71b4970db8e76feeebf2ec29c3a19cd1fe985b5",
+    "instructions": "afe3a8a7d35ef0c0470ae768ab5cd1b0dabddf828f5d6f5ec6fa1c90f872f7a9"
+  }
+}

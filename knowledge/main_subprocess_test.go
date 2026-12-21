@@ -82,15 +82,15 @@ func TestKnowledgeMainStages(t *testing.T) {
 	server := startFakePGServer(t)
 	server.failOn = `INSERT INTO "facts"`
 	dir := chdirFeatures(t, map[string]string{
-		"methodologies.json": "",
-		"goals.json":         "",
-		"muscles.json":       "",
-		"equipment.json":     "",
-		"types.json":         "",
-		"flags.json":         "",
-		"exercises.json":     "",
-		"modifiers.json":     "",
-		"facts.json":         "",
+		"methodologies.json":           "",
+		"goals.json":                   "",
+		"muscles.json":                 "",
+		"equipment.json":               "",
+		"types.json":                   "",
+		"flags.json":                   "",
+		"exercises/fake-press/en.json": fakeExerciseJSON,
+		"modifiers.json":               "",
+		"facts.json":                   "",
 	})
 	code, out = runKnowledgeChild(t, "TestKnowledgeMainHelper", dir, map[string]string{
 		"KNOWLEDGE_MAIN_HELPER": "1",
@@ -114,15 +114,15 @@ func TestKnowledgeMainStages(t *testing.T) {
 	// indexes via wire failures, the bootstraps via a catalog that
 	// lacks exactly their file
 	fullCatalog := map[string]string{
-		"methodologies.json": "",
-		"goals.json":         "",
-		"muscles.json":       "",
-		"equipment.json":     "",
-		"types.json":         "",
-		"flags.json":         "",
-		"exercises.json":     "",
-		"modifiers.json":     "",
-		"facts.json":         "",
+		"methodologies.json":           "",
+		"goals.json":                   "",
+		"muscles.json":                 "",
+		"equipment.json":               "",
+		"types.json":                   "",
+		"flags.json":                   "",
+		"exercises/fake-press/en.json": fakeExerciseJSON,
+		"modifiers.json":               "",
+		"facts.json":                   "",
 	}
 	stages := []struct {
 		name    string
@@ -138,7 +138,7 @@ func TestKnowledgeMainStages(t *testing.T) {
 		{"equipment", "equipment.json", "", "Failed to inject equipment"},
 		{"exercise types", "", `INSERT INTO "exercise_types"`, "Failed to inject exercise types"},
 		{"exercise flags", "", `INSERT INTO "exercise_flags"`, "Failed to inject exercise flags"},
-		{"exercises", "exercises.json", "", "Failed to inject exercises"},
+		{"exercises", "exercises/fake-press/en.json", "", "Failed to inject exercises"},
 		{"modifiers", "modifiers.json", "", "Failed to inject modifiers"},
 	}
 	for _, stage := range stages {
@@ -164,15 +164,15 @@ func TestKnowledgeMainStages(t *testing.T) {
 	// with the full catalog the run completes
 	server.failOn = ""
 	dir = chdirFeatures(t, map[string]string{
-		"methodologies.json": "",
-		"goals.json":         "",
-		"muscles.json":       "",
-		"equipment.json":     "",
-		"types.json":         "",
-		"flags.json":         "",
-		"exercises.json":     "",
-		"modifiers.json":     "",
-		"facts.json":         "",
+		"methodologies.json":           "",
+		"goals.json":                   "",
+		"muscles.json":                 "",
+		"equipment.json":               "",
+		"types.json":                   "",
+		"flags.json":                   "",
+		"exercises/fake-press/en.json": fakeExerciseJSON,
+		"modifiers.json":               "",
+		"facts.json":                   "",
 	})
 	code, out = runKnowledgeChild(t, "TestKnowledgeMainHelper", dir, map[string]string{
 		"KNOWLEDGE_MAIN_HELPER": "1",

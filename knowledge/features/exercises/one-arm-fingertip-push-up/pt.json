@@ -1,0 +1,16 @@
+{
+  "name": "Flexão de braço com um braço nas pontas dos dedos",
+  "instructions": [
+    "Assuma uma posição de flexão de braço com base afastada",
+    "Coloque uma mão atrás das costas",
+    "Apoie-se nas pontas dos dedos da mão de trabalho",
+    "Desça o peitoral em direção ao chão e empurre de volta para cima"
+  ],
+  "aliases": [
+    "um braço ponta dos dedos empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "c06534d37aa4c2db893850758d8d2ca3b824adcbc0246bbf26deaeee8de466fb",
+    "instructions": "d780d6b59902186f7dfc26f0b6d3f58570fd7b79c278a960c67ca11512794dd1"
+  }
+}

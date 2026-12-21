@@ -1,0 +1,17 @@
+{
+  "name": "Military Press stehend an der Smith-Maschine",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und deinen Knien leicht gebeugt, spanne deinen Core an und spanne deine Glutes an.",
+    "Greife die Langhantel im Obergriff, etwas weiter als schulterbreit auseinander.",
+    "Hebe die Langhantel aus der Ablage und bringe sie auf Schulterhöhe herunter, mit deinen Handflächen nach vorne.",
+    "Drücke die Langhantel gerade nach oben, bis deine Arme über Kopf vollständig gestreckt sind.",
+    "Halte oben einen Moment inne und senke die Langhantel dann langsam zurück auf Schulterhöhe ab, wobei du das Absenken kontrollierst."
+  ],
+  "aliases": [
+    "smith stehend Militär Drücken"
+  ],
+  "sourceHash": {
+    "name": "b60b528189f7ea45a64f4a6c202dff6f6ccc1b9fa10e765b70bf7201bce338ff",
+    "instructions": "2028d3b15a83783ee0af2f29a15db70481901d968bcb965a3fb28dbdb84b39a4"
+  }
+}

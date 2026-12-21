@@ -1,0 +1,16 @@
+{
+  "name": "左右触脚趾",
+  "instructions": [
+    "双脚与肩同宽站立，双臂向两侧伸展",
+    "腰部向右弯，右手向右脚伸展，左手保持向侧面伸展",
+    "回到起始位置，然后腰部向左弯，左手向左脚伸展，右手保持向侧面伸展",
+    "重复左右弯曲动作至目标次数"
+  ],
+  "aliases": [
+    "侧 侧 脚尖 触碰"
+  ],
+  "sourceHash": {
+    "name": "7862f2f9b4f21c74772ac7a504328112e6ef8f3d56b5a92f4766b69d35daef9c",
+    "instructions": "b7cdfd160a0bd92bc1f8ec4c5a2eabc674ce25600b4bb86f15bdf2dac7a4ebf6"
+  }
+}

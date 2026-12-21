@@ -1,0 +1,16 @@
+{
+  "name": "Mergulho nas paralelas reverso",
+  "instructions": [
+    "Posicione-se entre duas barras paralelas com os braços totalmente estendidos e o corpo reto.",
+    "Desça o corpo dobrando os cotovelos, mantendo-os direcionados para trás, até que a parte superior dos braços fique paralela ao chão.",
+    "Faça uma pausa por um momento na parte inferior.",
+    "Empurre-se de volta para a posição inicial estendendo os braços."
+  ],
+  "aliases": [
+    "inverso mergulho"
+  ],
+  "sourceHash": {
+    "name": "84fd24026ad0efc459260166d004aa17627dca4f4edd1a5da60af898347ad766",
+    "instructions": "381fe53f49c88eb817c072df6c835a9e75d6bc8d60850368125c66ff95150f17"
+  }
+}

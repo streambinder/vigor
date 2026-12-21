@@ -1,0 +1,17 @@
+{
+  "name": "Inclinação lateral de 45°",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros e os braços estendidos retos para baixo ao lado do corpo",
+    "Mantendo as costas retas e o core contraído, incline lentamente o tronco para um lado, abaixando a mão em direção ao joelho",
+    "Faça uma pausa por um momento na parte inferior, depois volte lentamente à posição inicial",
+    "Repita do outro lado",
+    "Continue alternando os lados pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "lateral flexão"
+  ],
+  "sourceHash": {
+    "name": "dae1833e959fe9d769b663736ae31fd9fe1bd365f93725209cd6aa888156b835",
+    "instructions": "fe3a8e0328207c2187c8529b8ccdac6c1dae768fcfb7cef0bcf58216d90c7019"
+  }
+}

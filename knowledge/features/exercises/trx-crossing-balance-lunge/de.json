@@ -1,0 +1,16 @@
+{
+  "name": "TRX Crossing Balance Ausfallschritt",
+  "instructions": [
+    "Halte die TRX-Griffe für Balance und halte deinen Oberkörper aufrecht.",
+    "Mache einen Schritt zurück und kreuze hinter deinem Standbein in einen Curtsy-Ausfallschritt.",
+    "Senke dich ab, indem du dein hinteres Knie gerade nach unten fallen lässt, bis es fast den Boden berührt, und halte dein vorderes Knie über deinem Sprunggelenk.",
+    "Kehre zum Stehen zurück und wiederhole."
+  ],
+  "aliases": [
+    "trx Kreuzung Balance Ausfallschritt"
+  ],
+  "sourceHash": {
+    "name": "7d0bd39b15f9a72571bb68cedf4791a318a6f32b8dbd2c5694015fdf4f85bae1",
+    "instructions": "c5333f511b3efe0a0a063a612fb53361d163ee2c82fa2e02c05adb8184f2283f"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Push Press con manubri",
+  "instructions": [
+    "Stai in piedi con i piedi larghezza spalle, tenendo un manubrio in ciascuna mano all'altezza delle spalle",
+    "Fletti leggermente le ginocchia e abbassa il corpo, poi distendi esplosivamente le gambe e spingi i manubri sopra la testa",
+    "Blocca le braccia in alto nel movimento, poi abbassa i manubri all'altezza delle spalle",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "manubrio spinta spinta"
+  ],
+  "sourceHash": {
+    "name": "d333e3bddac7bd43a41441566e8e67a7a54abaed95ad178993c73c138f02725d",
+    "instructions": "52ed5bb6c845d947699cb4c5c3a5b42a5f0968582a22fe30e0a378216f3f6605"
+  }
+}

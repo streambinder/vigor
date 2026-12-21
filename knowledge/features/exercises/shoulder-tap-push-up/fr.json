@@ -1,0 +1,17 @@
+{
+  "name": "Pompe avec touche d'épaule",
+  "instructions": [
+    "Commencer en position de planche haute avec les mains légèrement plus écartées que la largeur d'épaules et le corps en ligne droite de la tête aux talons.",
+    "Abaisser le corps en fléchissant les coudes, en les gardant près du corps à environ 45 degrés, jusqu'à ce que les pectoraux touchent le sol.",
+    "En repoussant vers le haut, lever la main droite du sol et toucher l'épaule gauche.",
+    "Reposer la main droite au sol et répéter la pompe, cette fois en levant la main gauche et en touchant l'épaule droite.",
+    "Continuer les touches d'épaule en alternance à chaque répétition de pompe, en maintenant une sangle abdominale stable et en évitant une rotation excessive des hanches tout au long."
+  ],
+  "aliases": [
+    "épaule touche poussée haut"
+  ],
+  "sourceHash": {
+    "name": "c4b76cfb60821f4b63f42f308511203e636df0f7e39c33e048141cd6e89be060",
+    "instructions": "cca55bcc2d69dcfcad06fffe60818efa5924a4c82af04ad4e35c312a4c206846"
+  }
+}

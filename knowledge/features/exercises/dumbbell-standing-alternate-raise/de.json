@@ -1,0 +1,19 @@
+{
+  "name": "Abwechselndes Seitheben stehend mit Kurzhanteln",
+  "instructions": [
+    "Stehe mit schulterbreit auseinander stehenden Füßen und halte eine Kurzhantel in jeder Hand, Handflächen zum Körper",
+    "Halte deinen Rücken gerade und deinen Core angespannt",
+    "Hebe eine Kurzhantel zur Seite, halte deinen Arm gerade und deine Handfläche nach unten",
+    "Hebe weiter, bis dein Arm parallel zum Boden ist",
+    "Mache oben eine kurze Pause und senke die Kurzhantel dann langsam zurück zur Startposition ab",
+    "Wiederhole mit dem anderen Arm",
+    "Wechsle für die gewünschte Anzahl an Wiederholungen zwischen den Armen ab"
+  ],
+  "aliases": [
+    "Kurzhantel stehend abwechselnd Heben"
+  ],
+  "sourceHash": {
+    "name": "981b28095f570c30426a6ec8c61232853830b4398ff0f3d9c48c639298c82eea",
+    "instructions": "5914b6c1325fe789c7fc96f8c7b010769b76e309d35b140ad04ab7f1e893bb71"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ez-bar-standing-french-press",
+  "name": "Ez Bar Standing French Press",
+  "equipment": [
+    "ez barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and hold the ez barbell with an overhand grip",
+    "Raise the barbell above your head, fully extending your arms",
+    "Keeping your upper arms close to your head, slowly lower the barbell behind your head by bending your elbows",
+    "Pause for a moment, then extend your arms back to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Pull-over bras tendus avec haltère",
+  "instructions": [
+    "Allongez-vous à plat sur un banc, la tête à une extrémité et les pieds fermement ancrés au sol",
+    "Tenez un haltère à deux mains et tendez les bras directement au-dessus de la poitrine",
+    "En gardant les bras tendus, abaissez lentement l'haltère derrière la tête en arc de cercle",
+    "Faites une pause un instant, puis relevez l'haltère jusqu'à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère tendu bras pull-over"
+  ],
+  "sourceHash": {
+    "name": "6dfbc19c4f2cf5d967aaef533e2a17e5ee69a911b90ac46ee514352c688eb7f1",
+    "instructions": "365e2ca3a077817e7b5a8cf1278db262dfa72a5119ebb5d0d48efdeacff9bb4f"
+  }
+}

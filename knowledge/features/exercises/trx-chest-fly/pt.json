@@ -1,0 +1,16 @@
+{
+  "name": "Crucifixo no TRX",
+  "instructions": [
+    "Fique de costas para o ponto de ancoragem com os braços estendidos e uma leve flexão nos cotovelos.",
+    "Incline-se para a frente no ângulo desejado.",
+    "Abra os braços bem afastados, descendo o peitoral entre as mãos, e controle o alongamento na descida.",
+    "Contraia o peitoral no topo para trazer as mãos de volta juntas."
+  ],
+  "aliases": [
+    "trx peito crucifixo"
+  ],
+  "sourceHash": {
+    "name": "830f829516849bb6be9ca246866934440a7d77086959bf1d1412c78b3783a054",
+    "instructions": "a0f6f182a50dc7c76c612bcda034f8a6c12b1c87f6e96067386d738c53e4338c"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Pompe pike sur ballon de gym",
+  "instructions": [
+    "Commencer en position de pompe avec les mains au sol et les tibias posés sur la Swiss ball.",
+    "Engager la sangle abdominale et lever les hanches vers le plafond, en roulant le ballon vers les mains.",
+    "Garder les jambes tendues et le corps en position pike, en formant un V inversé.",
+    "Plier les coudes à 45 degrés et descendre le haut du corps vers le sol, en gardant la tête alignée avec les mains.",
+    "Pousser dans les mains et tendre les bras pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "ballon pike poussée haut"
+  ],
+  "sourceHash": {
+    "name": "dc4c1eeaab5e1a7acd5532d0feb4c743d3527af9654dfb2869e3685f41a1f6fb",
+    "instructions": "78a06c2d6f4f6597bccb1cf28e488f961c57d3fd4f600f20fd3e7f028c6ab147"
+  }
+}

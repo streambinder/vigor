@@ -1,0 +1,19 @@
+{
+  "name": "Curl inclinado boca abajo con mancuernas",
+  "instructions": [
+    "Ajusta el banco a una inclinación de 45 grados.",
+    "Túmbate boca abajo en el banco con el pecho y el estómago apoyados contra él.",
+    "Mantén una mancuerna en cada mano con las palmas hacia abajo y los brazos totalmente extendidos.",
+    "Manteniendo los brazos superiores inmóviles, exhala y haz curl con los pesos sin balancearlos mientras contraes los bíceps.",
+    "Continúa elevando los pesos hasta que los bíceps estén totalmente contraídos y las mancuernas estén a la altura de los hombros.",
+    "Mantén la posición contraída durante una breve pausa mientras aprietas los bíceps.",
+    "Inhala y baja lentamente las mancuernas de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna prono inclinado curl"
+  ],
+  "sourceHash": {
+    "name": "a3a42345f5d25ecfd8131cbe4f0abb62fa5221f3c7a9242add1294b64503e796",
+    "instructions": "2ba3abd8e797d83c746fb992a910f987087a35f81cd2c241b4bce1d92ecc0caa"
+  }
+}

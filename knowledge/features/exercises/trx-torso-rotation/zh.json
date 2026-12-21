@@ -1,0 +1,16 @@
+{
+  "name": "TRX 躯干旋转",
+  "instructions": [
+    "面向锚点，手臂伸直握住把手",
+    "身体稍向后倾，躯干向一侧旋转",
+    "保持手臂伸直，髋部正对前方",
+    "向另一侧旋转"
+  ],
+  "aliases": [
+    "trx 躯干 旋转"
+  ],
+  "sourceHash": {
+    "name": "83606edf9ffb4c93b4fc1408d4d611ffc80e11b9ad3a5d0ad66c2c4ba79ecdd6",
+    "instructions": "8b47b9432657b7475cc58cbf8f04fcc5f491a005e9e81abff4debc92f25115e4"
+  }
+}

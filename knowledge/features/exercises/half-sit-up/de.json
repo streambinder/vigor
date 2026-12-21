@@ -1,0 +1,17 @@
+{
+  "name": "Halber Sit-up",
+  "instructions": [
+    "Lege dich flach auf deinen Rücken mit gebeugten Knien und Füßen flach auf dem Boden",
+    "Lege deine Hände hinter deinen Kopf mit deinen Ellenbogen nach außen zeigend",
+    "Aktiviere deine Abs, hebe langsam deinen Oberkörper vom Boden und rolle dich nach vorne, bis dein Oberkörper in einem 45-Grad-Winkel ist",
+    "Mache oben eine Pause für einen Moment, senke dann langsam deinen Oberkörper zurück in die Startposition",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "halb Sitzen hoch"
+  ],
+  "sourceHash": {
+    "name": "c71090e5760683bfe51d2386bb3d20748218664e02343a79097e80a9a616e51e",
+    "instructions": "0b35ce3e053ca20d33d9f1af123d951b65ff2facf0e4c15adcc886cc9e7c2704"
+  }
+}

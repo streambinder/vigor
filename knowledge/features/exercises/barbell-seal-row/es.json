@@ -1,0 +1,16 @@
+{
+  "name": "Remo seal con barra",
+  "instructions": [
+    "Túmbate boca abajo en un banco elevado.",
+    "Deja que tus brazos cuelguen hacia abajo sujetando la barra.",
+    "Haz remo con la barra hasta el banco sin usar impulso, apretando tus omóplatos juntos.",
+    "Baja con control."
+  ],
+  "aliases": [
+    "barra foca remo"
+  ],
+  "sourceHash": {
+    "name": "32e1a8d337997247938809af96ba7711d1f97b6620aa3219191f7b43f09bf259",
+    "instructions": "7e147315a31b063d252abc4d6c4523e07b56a2de697c02620477240453df0593"
+  }
+}

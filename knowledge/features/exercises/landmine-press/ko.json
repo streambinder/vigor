@@ -1,0 +1,16 @@
+{
+  "name": "랜드마인 프레스",
+  "instructions": [
+    "바벨 끝을 어깨 높이에 잡고 서세요",
+    "코어에 힘을 주고 바를 위로 그리고 앞쪽으로 미세요",
+    "상단에서 팔을 완전히 펴세요",
+    "컨트롤하며 내리고 반복하세요"
+  ],
+  "aliases": [
+    "landmine 프레스"
+  ],
+  "sourceHash": {
+    "name": "679982f6572ab7dbe66b12978709ca55a151f6ef52e7e1343b388abfb0bde8d2",
+    "instructions": "d2996e029c46f2a4d2edd2677e58fd9fe6a3b83c965c64d567b8d160b4025946"
+  }
+}

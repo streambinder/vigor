@@ -1,0 +1,17 @@
+{
+  "name": "Tocco talloni alternato",
+  "instructions": [
+    "Sdraiati supino con le ginocchia flesse e i piedi appoggiati a terra",
+    "Distendi le braccia dritte ai lati, parallele al pavimento",
+    "Contraendo gli addominali, solleva le spalle da terra e porta la mano destra verso il tallone destro",
+    "Torna alla posizione di partenza e ripeti dal lato sinistro, portando la mano sinistra verso il tallone sinistro",
+    "Continua alternando i lati per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "alternato tallone"
+  ],
+  "sourceHash": {
+    "name": "48edc4c4b9f78c16129dc4ceb0b5aa234e3410a3fada15152d93e867f00bdc4c",
+    "instructions": "0d155c41cf50c872eb1ce64777a0a73509dea6177b460d733309ef5cba20fbc2"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Pompe avec touche des pectoraux",
+  "instructions": [
+    "Commencez en position de planche haute, les mains légèrement plus larges que la largeur d'épaules et le corps en ligne droite.",
+    "Descendez votre corps vers le sol en fléchissant vos coudes à environ 45 degrés, en les gardant près du corps.",
+    "En descendant, touchez vos pectoraux avec votre main droite.",
+    "Repoussez-vous jusqu'à la position de départ.",
+    "Répétez le mouvement, cette fois en touchant vos pectoraux avec votre main gauche, et continuez en alternance d'un côté à l'autre."
+  ],
+  "aliases": [
+    "poitrine touche poussée haut"
+  ],
+  "sourceHash": {
+    "name": "9bfe92ec1acb9b86a22e162fd3ef4e6dc141bdadd420f37c4074db71f0d98525",
+    "instructions": "31c720f25ca05016dd48ae5bc063d69d689078289d693106f5720049cdc02a00"
+  }
+}

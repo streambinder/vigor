@@ -1,0 +1,13 @@
+{
+  "name": "스레드 더 니들",
+  "instructions": [
+    "네발 자세로 시작하세요",
+    "한 팔을 몸 아래로 넣어 반대쪽으로 뻗으세요",
+    "어깨를 바닥으로 내리세요",
+    "유지한 뒤 반대쪽도 반복하세요"
+  ],
+  "sourceHash": {
+    "name": "7d13bdf0ccbcae59f616dc95155b8433150f032be58267c9def80d019c0c2dbd",
+    "instructions": "b0d4e189b9cd0dfb083536699f8215a2dee0fb617a1156395362810123d0e5da"
+  }
+}

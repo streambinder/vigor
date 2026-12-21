@@ -1,0 +1,16 @@
+{
+  "name": "Rowing inversé TRX",
+  "instructions": [
+    "Allongez-vous sous le TRX avec les poignées au-dessus de vos pectoraux.",
+    "Saisissez les poignées et tendez votre corps presque à l'horizontale.",
+    "Tirez vos pectoraux vers les poignées, poitrine sortie et en resserrant vos omoplates.",
+    "Descendez avec contrôle jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "trx inversé tirage"
+  ],
+  "sourceHash": {
+    "name": "ce5b48ff4ee67c3c12814d7ef0bace49a5a6f819330699c0042be52dffe57e87",
+    "instructions": "39f13b24ffed7f78b1bc5d0ad059787650420de7640fafe3a8735c661b8d2ddb"
+  }
+}

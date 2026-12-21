@@ -1,0 +1,18 @@
+{
+  "name": "Elevação lateral com halteres",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros e segure um haltere em cada mão, palmas viradas para o corpo, mantendo as costas retas e o core contraído.",
+    "Eleve os braços para os lados, conduzindo com os cotovelos, não com as mãos, com uma leve flexão nos cotovelos, até ficarem paralelos ao chão na altura dos ombros, não mais alto.",
+    "Faça uma pausa por um momento no topo.",
+    "Abaixe lentamente os braços de volta à posição inicial; controle a descida e não deixe os halteres caírem."
+  ],
+  "aliases": [
+    "halter lateral elevação",
+    "elevação lateral",
+    "elevacao lateral"
+  ],
+  "sourceHash": {
+    "name": "92fec2969ceb3a86a19f72b7d1fc24289d39dd63a6954a9ebe3009f827ced51e",
+    "instructions": "d3f052641b98110f062bdad476b1f42a9ad54626a2d1915b7cba6c4c0db4137e"
+  }
+}

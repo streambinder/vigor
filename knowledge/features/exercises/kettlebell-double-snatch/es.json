@@ -1,0 +1,17 @@
+{
+  "name": "Arrancada doble con pesas rusas",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, sosteniendo una pesa rusa en cada mano con los brazos extendidos al frente de los muslos.",
+    "Flexiona ligeramente las rodillas y haz bisagra de cadera hacia adelante, manteniendo la espalda plana y el pecho erguido.",
+    "En un movimiento explosivo, extiende las caderas, las rodillas y los tobillos, y simultáneamente tira de las pesas rusas hacia los hombros, manteniéndolas cerca del cuerpo.",
+    "Cuando las pesas rusas lleguen a la altura de los hombros, rota las muñecas y empújalas por encima de la cabeza, extendiendo totalmente los brazos para bloquear por encima de la cabeza.",
+    "Baja las pesas rusas de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "kettlebell doble arrancada"
+  ],
+  "sourceHash": {
+    "name": "28fc81e91b5af332aecb71d823cfafcfd435c627d9ca9f108254bcd0134479de",
+    "instructions": "31808af844d9c5e70e145f7212ed075a4c6f363566994bb03462a9309168d442"
+  }
+}

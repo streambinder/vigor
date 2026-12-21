@@ -1,0 +1,20 @@
+{
+  "name": "Développé derrière la nuque à la machine Smith",
+  "instructions": [
+    "Régler la hauteur de l'assise de la machine Smith pour que la barre soit au niveau des épaules",
+    "Se tenir debout les pieds écartés à largeur d'épaules et les genoux légèrement fléchis",
+    "Saisir la barre en prise en pronation, légèrement plus large que la largeur d'épaules",
+    "Soulever la barre du rack et reculer d'un pas, en maintenant une position stable",
+    "Descendre la barre jusqu'à l'arrière du cou, en gardant les coudes pointés vers l'avant",
+    "Pousser la barre au-dessus de la tête jusqu'à ce que les bras soient complètement tendus",
+    "Marquer une pause un instant en haut, puis descendre lentement la barre jusqu'à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "smith derrière cou développé"
+  ],
+  "sourceHash": {
+    "name": "54e10d0d7f6d7aad4446d61c729419008f3ca08e42b7b6268044d19cdb767d28",
+    "instructions": "a4a4c7fb9eb4f43424a9e30f6df529eeae55ace0f4725ba6b072b82187c33cff"
+  }
+}

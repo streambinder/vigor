@@ -1,0 +1,38 @@
+{
+  "id": "advanced-tuck-front-lever",
+  "name": "Advanced Tuck Front Lever",
+  "equipment": [
+    "pull-up bar"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "core",
+    "shoulders"
+  ],
+  "instructions": [
+    "Hang from a bar and pull into an inverted position",
+    "Tuck knees to chest with thighs at 90 degrees to torso",
+    "Keep back parallel to the ground",
+    "Hold for the prescribed time"
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "either",
+  "patterns": [
+    "overhead-hanging"
+  ]
+}

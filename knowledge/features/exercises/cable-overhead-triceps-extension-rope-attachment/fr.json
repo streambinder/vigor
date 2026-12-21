@@ -1,0 +1,18 @@
+{
+  "name": "Extension triceps au-dessus de la tête à la poulie (corde de tirage)",
+  "instructions": [
+    "Fixer une corde à une poulie en position haute.",
+    "Debout, dos à la machine, pieds écartés à largeur d'épaules.",
+    "Saisir la corde des deux mains, paumes face à face, et amener les mains au-dessus de la tête.",
+    "Garder le haut des bras près de la tête et les coudes pointés vers l'avant.",
+    "Lentement descendre la corde derrière la tête en fléchissant les coudes, en contrôlant le retour.",
+    "Faire une pause un instant, puis tendre les bras pour revenir à la position de départ, en contractant fort les triceps en extension complète."
+  ],
+  "aliases": [
+    "poulie au-dessus de la tête triceps extension corde"
+  ],
+  "sourceHash": {
+    "name": "05390b0436db9c9c262352ab3d02c409f63ae2ef98f54ba72f6112bd2fce0beb",
+    "instructions": "dd0a814fd688f34bdcdbdbf7aac01bcaaadd323c03467a6be978194f23449c65"
+  }
+}

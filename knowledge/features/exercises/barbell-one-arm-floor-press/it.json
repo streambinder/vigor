@@ -1,0 +1,17 @@
+{
+  "name": "Pressa a terra a un braccio con bilanciere",
+  "instructions": [
+    "Sdraiati supino sul pavimento con le ginocchia flesse e i piedi piatti sul pavimento",
+    "Tieni il bilanciere con una mano, palmo rivolto in alto, e distendi il braccio dritto sopra il petto",
+    "Abbassa lentamente il bilanciere verso il petto, mantenendo il gomito vicino al corpo",
+    "Fai una pausa per un momento in basso, poi spingi il bilanciere di nuovo su fino alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato, poi cambia braccio"
+  ],
+  "aliases": [
+    "bilanciere un braccio a terra spinta"
+  ],
+  "sourceHash": {
+    "name": "0a3016becca0ad9bdaa30c80131422571f6d090051084b8824bbb21f39fc0f3f",
+    "instructions": "b35af449fc29c342e94d0532906bf451550df6c77ee29b5923abb3298bd9945a"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Curl inverso en polea",
+  "instructions": [
+    "Conecta una barra recta a una máquina de polea baja.",
+    "Ponte de pie frente a la máquina con los pies a la anchura de los hombros y las rodillas ligeramente flexionadas.",
+    "Agarra la barra con agarre prono, manos a la anchura de los hombros.",
+    "Mantén los codos pegados a los lados del cuerpo y los brazos superiores inmóviles durante todo el ejercicio.",
+    "Exhala y haz curl con la barra hacia arriba hacia tus hombros sin balancear el peso, contrayendo los bíceps.",
+    "Haz una pausa por un momento en la parte superior, apretando los bíceps.",
+    "Inhala y baja lentamente la barra de nuevo a la posición inicial, extendiendo totalmente los brazos."
+  ],
+  "aliases": [
+    "polea inverso curl"
+  ],
+  "sourceHash": {
+    "name": "89cd465220d4a98ce47b75b267eb7a3dd0f097e5d0d4dac5b846989f510aad2a",
+    "instructions": "91ccdbe0a3ec00a581f38c7884e133b0d61aa57df2e9590e401177146dad6233"
+  }
+}

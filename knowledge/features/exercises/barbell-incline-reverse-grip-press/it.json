@@ -1,0 +1,17 @@
+{
+  "name": "Spinta su panca inclinata presa inversa con bilanciere",
+  "instructions": [
+    "Imposta una panca inclinata a un angolo di 45 gradi",
+    "Sdraiati sulla panca e afferra il bilanciere con presa inversa, mani leggermente più larghe della larghezza spalle",
+    "Stacca il bilanciere e abbassalo verso il petto alto, mantenendo i gomiti stretti al corpo",
+    "Pausa per un momento in basso, poi spingi il bilanciere di nuovo in alto alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "bilanciere inclinato inverso presa spinta"
+  ],
+  "sourceHash": {
+    "name": "fc0235b9c7226334b2be921c1f4edbd48f72388494c5813a981698a48bc2fc69",
+    "instructions": "a2e7a3d255be0b4df3f391aaa27f55bc677462e2b3c76cf54e42fccb4b3bc2b0"
+  }
+}

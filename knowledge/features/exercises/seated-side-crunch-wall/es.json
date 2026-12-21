@@ -1,0 +1,18 @@
+{
+  "name": "Crunch abdominal lateral sentado (pared)",
+  "instructions": [
+    "Siéntate en el suelo con la espalda contra una pared y las piernas extendidas frente a ti.",
+    "Flexiona las rodillas y coloca los pies planos en el suelo, a la anchura de las caderas.",
+    "Coloca las manos detrás de la cabeza con los codos apuntando hacia fuera.",
+    "Activa los abdominales y exhala mientras te inclinas hacia un lado, llevando el codo hacia la cadera.",
+    "Haz una pausa por un momento, luego vuelve a la posición inicial.",
+    "Repite en el otro lado, alternando los lados."
+  ],
+  "aliases": [
+    "sentado lateral crunch pared"
+  ],
+  "sourceHash": {
+    "name": "6feb9f56681ee42b9e926b54bcf63fd3ec5f1eda0fe4ec07f332ebf2811535f6",
+    "instructions": "eba75e40cdd93bfabc1b1e02dfeabf1bc20ae6e709766f397b9717b43441d607"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Lanzamiento con balón medicinal por encima de la cabeza",
+  "instructions": [
+    "Sujeta el balón por encima de la cabeza con el pecho erguido.",
+    "Da un paso al frente y lanza el balón contra una pared o a un compañero.",
+    "Usa el impulso de todo el cuerpo para el lanzamiento.",
+    "Atrapa el balón, controla el regreso y repite."
+  ],
+  "aliases": [
+    "balón medicinal balón sobre la cabeza lanzamiento"
+  ],
+  "sourceHash": {
+    "name": "71034f155104fb6de9d7f0ad38d691f7cf057abb5ee03c12f3d996df7ea57505",
+    "instructions": "07645609c3dce55f11c05467f64bdfaa16f815ea0a37280d205b4089200f7122"
+  }
+}

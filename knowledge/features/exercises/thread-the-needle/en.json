@@ -1,0 +1,32 @@
+{
+  "id": "thread-the-needle",
+  "name": "Thread the Needle",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Stretch",
+    "Rotation"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Start on all fours",
+    "Thread one arm under body reaching across",
+    "Lower shoulder to floor",
+    "Hold and repeat other side"
+  ],
+  "difficulty": 30,
+  "is_mobility": true,
+  "mode": "either"
+}

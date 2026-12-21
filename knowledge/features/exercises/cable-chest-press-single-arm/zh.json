@@ -1,0 +1,16 @@
+{
+  "name": "绳索单臂推胸",
+  "instructions": [
+    "将绳索设置在胸部高度。",
+    "以交错站姿站立，保持肩胛骨后缩，并用单臂通过胸部向前推。",
+    "受控地返回。",
+    "完成你的次，然后换臂。"
+  ],
+  "aliases": [
+    "绳索 胸 推举 单侧 臂"
+  ],
+  "sourceHash": {
+    "name": "58dc37e48e120ea2078fdaf9f370b40a801030717ec5c313a434a31fd3aa52d5",
+    "instructions": "ef7ebd1dd1e905d8feeed17bc316c5e64e653a838fd0b39a5485e9bf36c95211"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "dumbbell-lying-one-arm-press",
+  "name": "Dumbbell Lying One Arm Press",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Lie flat on a bench with a dumbbell in one hand and your feet flat on the ground",
+    "Hold the dumbbell at shoulder level with your palm facing forward",
+    "Press the dumbbell upward until your arm is fully extended",
+    "Pause for a moment at the top, then slowly lower the dumbbell back to the starting position",
+    "Repeat for the desired number of repetitions, then switch to the other arm"
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

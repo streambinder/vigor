@@ -1,0 +1,18 @@
+{
+  "name": "Développé décliné à un bras à la poulie",
+  "instructions": [
+    "Réglez la poulie en position déclinée",
+    "Tenez-vous debout dos à la machine et saisissez la poignée avec une main",
+    "Positionnez-vous le dos contre le banc décliné et le bras tendu droit devant vous",
+    "Fléchissez votre coude et abaissez la poignée vers vos pectoraux en gardant le haut du bras immobile",
+    "Faites une pause un instant en bas, puis poussez la poignée vers le haut jusqu'à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité, puis changez de bras"
+  ],
+  "aliases": [
+    "poulie décliné un bras développé"
+  ],
+  "sourceHash": {
+    "name": "5afd01dbbc4ffb177b743ad5dead89b5d15719a5c98b93203989a377359008ff",
+    "instructions": "c99e219a5838f83407c895f2d23d95739f96d80bb1f52d5251f6734b54520ad7"
+  }
+}

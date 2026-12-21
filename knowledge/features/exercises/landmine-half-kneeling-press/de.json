@@ -1,0 +1,16 @@
+{
+  "name": "Landmine Press im halben Kniestand",
+  "instructions": [
+    "Knie mit einem Knie unten und halte die Langhantel",
+    "Drücke die Stange von der Schulter nach oben und vorne",
+    "Halte den Oberkörper während der gesamten Übung aufrecht",
+    "Wechsle die Seite nach Abschluss der Reps"
+  ],
+  "aliases": [
+    "landmine halb kniend Drücken"
+  ],
+  "sourceHash": {
+    "name": "0db37c4c0b8a0eb4e61c99dc6ecfdc8eb0ca69a743cdd7b171febb3527e53551",
+    "instructions": "0afee078451fbcc4dafc56e2060658f2526d300934bb455d8e251914e1c8e546"
+  }
+}

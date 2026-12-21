@@ -1,0 +1,13 @@
+{
+  "name": "Salto Sapo",
+  "instructions": [
+    "Agache com as mãos tocando o chão",
+    "Salte para a frente explosivamente como um sapo",
+    "Aterrisse em posição de agachamento profundo",
+    "Imediatamente salte novamente"
+  ],
+  "sourceHash": {
+    "name": "c2724b955b2e070f5961dd54834277df845031d112a370dcd96cabcae4ab7602",
+    "instructions": "928089e2e4955893e30ae8eccf1519dea9bbfe2691ed58d1726f062f906fa049"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Zancada lateral con barra",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, manteniendo una barra sobre la parte alta de la espalda.",
+    "Da un paso grande hacia el lado con el pie derecho, manteniendo el pie izquierdo plantado.",
+    "Flexiona la rodilla derecha y baja el cuerpo a posición de zancada, manteniendo la pierna izquierda recta y el torso erguido.",
+    "Empuja con el pie derecho y vuelve a la posición inicial.",
+    "Repite en el otro lado, dando el paso con el pie izquierdo."
+  ],
+  "aliases": [
+    "barra lateral zancada"
+  ],
+  "sourceHash": {
+    "name": "1ad4113afc8853561ce7be49fe270f35729ceae3b41cb9493a0f41a089645158",
+    "instructions": "674abe63aab9a3bce35695b9c3fc8cd369ace458d4af183ad5b04849c54ec7d9"
+  }
+}

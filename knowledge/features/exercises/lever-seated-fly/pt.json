@@ -1,0 +1,17 @@
+{
+  "name": "Crucifixo sentado com alavanca",
+  "instructions": [
+    "Ajuste a altura do assento e sente-se na máquina com as costas contra a almofada.",
+    "Segure as manoplas com uma pegada pronada e mantenha os cotovelos levemente dobrados.",
+    "Expire e empurre as manoplas para a frente, juntando-as na frente do peitoral.",
+    "Faça uma pausa por um momento, contraindo os músculos do peitoral.",
+    "Inspire e volte lentamente à posição inicial com controle, permitindo que os músculos do peitoral alonguem."
+  ],
+  "aliases": [
+    "máquina sentado crucifixo"
+  ],
+  "sourceHash": {
+    "name": "59df9422fdc8430b487245dea9c1daefb8183baf0b9c38a97d03bef219ecaed7",
+    "instructions": "b0a51f83c6ae298962147c5186658ebfd858acc9393134bd28a9912a50855bc8"
+  }
+}

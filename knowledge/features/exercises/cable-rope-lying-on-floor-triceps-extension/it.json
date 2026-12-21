@@ -1,0 +1,17 @@
+{
+  "name": "Estensione per tricipiti ai cavi con corda sdraiato sul pavimento",
+  "instructions": [
+    "Collega una corda a una macchina ai cavi e impostala nella posizione più bassa.",
+    "Sdraiati sul pavimento rivolto verso l'alto, con la testa verso la macchina ai cavi.",
+    "Tieni la corda con entrambe le mani, palmi uno di fronte all'altro, e distendi le braccia dritte verso l'alto verso il soffitto.",
+    "Mantieni le braccia superiori ferme e lentamente abbassa la corda verso la fronte, flettendo i gomiti e controllando il ritorno.",
+    "Fai una pausa per un momento, poi distendi le braccia verso l'alto tornando alla posizione di partenza e contrai i tricipiti alla completa distensione."
+  ],
+  "aliases": [
+    "cavo corda sdraiato a terra tricipiti estensione"
+  ],
+  "sourceHash": {
+    "name": "c2d78b38d9f9dbe5656d978c0f496f34056f20b6b8bc6087639dccaf456c36f4",
+    "instructions": "d8e2bfd2cb973eb496fbca372562dff479177a8b54c98fa5ed996699650b0385"
+  }
+}

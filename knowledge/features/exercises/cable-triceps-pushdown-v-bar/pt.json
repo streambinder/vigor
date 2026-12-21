@@ -1,0 +1,19 @@
+{
+  "name": "Tríceps na polia (barra V)",
+  "instructions": [
+    "Prenda um acessório de barra V à máquina de polia na regulagem mais alta.",
+    "Fique em pé de frente para a máquina de polia com os pés afastados na largura dos ombros.",
+    "Segure a barra V com pegada por cima, palmas viradas para baixo, e as mãos afastadas na largura dos ombros.",
+    "Mantenha os cotovelos junto ao corpo e os braços superiores parados durante todo o exercício.",
+    "Contraia os tríceps e expire ao empurrar a barra V para baixo até os braços ficarem totalmente estendidos.",
+    "Faça uma pausa por um momento na parte inferior do movimento, contraindo os tríceps na extensão total.",
+    "Inspire ao voltar lentamente a barra V à posição inicial, controlando o retorno."
+  ],
+  "aliases": [
+    "cabo tríceps pushdown v barra"
+  ],
+  "sourceHash": {
+    "name": "e8e96bc0f1bd1f6d2d64e57fdd472aa946be96999230aa2645b66a9fae99501b",
+    "instructions": "afacf166fb0c9b7dade50b8651565500b59669df626615133f91ba2071790cc3"
+  }
+}

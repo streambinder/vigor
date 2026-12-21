@@ -1,0 +1,33 @@
+{
+  "id": "assisted-dip-machine",
+  "name": "Assisted Dip Machine",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "chest",
+    "arms"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Kneel on the platform and grip the dip handles.",
+    "Lower your body with assistance from the platform until your upper arms are parallel, keeping your elbows tracking back.",
+    "Press up to straighten your arms.",
+    "Reduce the assistance as your strength improves."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

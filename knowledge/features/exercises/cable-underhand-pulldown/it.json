@@ -1,0 +1,17 @@
+{
+  "name": "Pulldown ai cavi con presa supina",
+  "instructions": [
+    "Regola la macchina ai cavi in modo che la barra per pulldown sia sopra la testa.",
+    "Siediti e afferra la barra con una presa supina, mani leggermente più larghe della larghezza spalle.",
+    "Mantieni la schiena dritta e inclinati leggermente all'indietro.",
+    "Tira la barra verso il basso fino al petto alto, contraendo le scapole l'una verso l'altra.",
+    "Fai una pausa in basso e contrai i dorsali, poi rilascia lentamente la barra verso l'alto fino alla posizione di partenza."
+  ],
+  "aliases": [
+    "cavo supina pulldown"
+  ],
+  "sourceHash": {
+    "name": "4d0248a5ba9f6f2d9831fbb2875e3af76533c2e1bffbd1d64e3d4aaed78251d0",
+    "instructions": "352ada0d2edcd56c054dd7210de007407edec3b17c42f4b02b80ad98ed2fe6d8"
+  }
+}

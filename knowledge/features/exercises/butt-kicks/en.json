@@ -1,0 +1,29 @@
+{
+  "id": "butt-kicks",
+  "name": "Butt Kicks",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Cardio",
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Run in place kicking heels to glutes",
+    "Focus on quick leg turnover",
+    "Keep upper body stable",
+    "Maintain quick tempo"
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "either"
+}

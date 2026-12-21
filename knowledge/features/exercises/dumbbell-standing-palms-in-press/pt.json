@@ -1,0 +1,16 @@
+{
+  "name": "Desenvolvimento com Palmas para Dentro em Pé com Halteres",
+  "instructions": [
+    "Fique com os pés afastados na largura dos ombros, segurando um haltere em cada mão na altura dos ombros com as palmas das mãos viradas para dentro",
+    "Mantendo o core contraído e as costas retas, empurre os halteres para cima até os braços estarem totalmente estendidos acima da cabeça",
+    "Faça uma pausa por um momento no topo, depois desça lentamente os halteres de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter em pé palmas press"
+  ],
+  "sourceHash": {
+    "name": "af39a47d7843d84a526d44accf24aae7bbdcd29403540371babf3a0e1ec26ba1",
+    "instructions": "95a52d83b10e1f54d7bae47b8e3fed3b35f119dd0ad15742fabe28cefbd78d6a"
+  }
+}

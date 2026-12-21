@@ -1,0 +1,16 @@
+{
+  "name": "Viererfigur sitzend",
+  "instructions": [
+    "Sitze auf einem Stuhl mit einem Sprunggelenk über dem gegenüberliegenden Knie gekreuzt",
+    "Drücke sanft auf das angehobene Knie nach unten",
+    "Lehne dich leicht nach vorne für eine tiefere Dehnung",
+    "Halte und wechsle die Seiten"
+  ],
+  "aliases": [
+    "sitzend Figur vier"
+  ],
+  "sourceHash": {
+    "name": "dc950deaf636cd6865b5bedaff38b4ffd1ec896061bcd620beea872a7bbc6e35",
+    "instructions": "cccd60a394f24588bac151265667e4c8e19d5f33bc133795fa25c1d2442797c6"
+  }
+}

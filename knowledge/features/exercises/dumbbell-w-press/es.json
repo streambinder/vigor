@@ -1,0 +1,17 @@
+{
+  "name": "Press en W con mancuernas",
+  "instructions": [
+    "Siéntate en un banco con una mancuerna en cada mano, con las palmas hacia adelante",
+    "Levanta las mancuernas a la altura de los hombros, con los codos flexionados y las palmas hacia adelante",
+    "Empuja las mancuernas hacia arriba hasta que los brazos estén totalmente extendidos por encima de la cabeza",
+    "Baja las mancuernas de vuelta a la altura de los hombros",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna w press"
+  ],
+  "sourceHash": {
+    "name": "7deaf3ef8228e7a7a63756509845688f94215d45b0e68d0b447a06c8fe725913",
+    "instructions": "92b27d8a5053bf2e974efccf9df459b72f22e49f23e38e00d98aca07e6739aee"
+  }
+}

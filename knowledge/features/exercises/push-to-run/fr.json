@@ -1,0 +1,18 @@
+{
+  "name": "Pompe pour Courir",
+  "instructions": [
+    "Commencez en position de pompe, les mains écartées à largeur d'épaules et le corps en ligne droite",
+    "Abaissez vos pectoraux vers le sol en pliant les coudes, en gardant le corps droit",
+    "Poussez dans vos mains pour tendre les bras et revenir à la position de départ",
+    "Amenez rapidement un genou vers vos pectoraux, puis changez rapidement et amenez l'autre genou vers vos pectoraux",
+    "Continuez à alterner les genoux aussi vite que possible tout en maintenant une bonne posture",
+    "Continuez pendant la durée ou le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "poussée course"
+  ],
+  "sourceHash": {
+    "name": "25898fa78b473e69b8f294ed2160fae7074c3ee714648ff1b7e23da1664e1d0b",
+    "instructions": "71df785ac1e1caaf869a21de47d37dbcc2c014900812db735ac2fcf99f0a5081"
+  }
+}

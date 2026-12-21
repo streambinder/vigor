@@ -1,0 +1,17 @@
+{
+  "name": "Sprint-Ausfallschritt an der Smith-Maschine",
+  "instructions": [
+    "Stelle die Stange der Smith-Maschine auf Hüfthöhe ein und stehe mit dem Rücken zu ihr mit deinen Füßen schulterbreit auseinander.",
+    "Trete mit deinem rechten Fuß zurück und lege deinen Fußrücken auf die Stange.",
+    "Halte deinen Oberkörper aufrecht und deinen Rücken gerade, beuge dein linkes Knie und senke dich in einen Ausfallschritt ab, mit deinem vorderen Knie über deinem Sprunggelenk, wobei du dein hinteres Knie gerade nach unten absenkst.",
+    "Drücke über deine linke Ferse, um zur Startposition zurückzukehren.",
+    "Wiederhole auf der anderen Seite und trete mit deinem linken Fuß zurück."
+  ],
+  "aliases": [
+    "smith Sprint Ausfallschritt"
+  ],
+  "sourceHash": {
+    "name": "52174010dccac940c32cc05ad45cd21a03acb78da6bf8d36fa895cb7e5c576f7",
+    "instructions": "1643a127744ae1969af6fabea2981edafb647ff7e04281b10abf8ab129d8da33"
+  }
+}

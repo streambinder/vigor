@@ -1,0 +1,17 @@
+{
+  "name": "Curl alla panca Scott con presa inversa con bilanciere EZ",
+  "instructions": [
+    "Siediti su una panca Scott con il petto contro il cuscinetto e i piedi piatti sul pavimento.",
+    "Afferra il bilanciere EZ con una presa supina, mani larghezza spalle.",
+    "Appoggia la parte superiore delle braccia sul cuscinetto, lasciando pendere gli avambracci.",
+    "Mantenendo la parte superiore delle braccia ferma, espira e fai il curl con il bilanciere verso le spalle senza far oscillare il peso.",
+    "Fai una pausa per un momento in alto e contrai, poi inspira e abbassa lentamente il bilanciere alla posizione di partenza."
+  ],
+  "aliases": [
+    "ez bilanciere inverso presa preacher curl"
+  ],
+  "sourceHash": {
+    "name": "c80763964aa8ce739d5579e6599495d6dc5b8369b2a0789be65c783bc4c4eee0",
+    "instructions": "3466ef7315196c9aaf495063ac8211dbf938cdcc01065fd50bb8ea32f5b92d64"
+  }
+}

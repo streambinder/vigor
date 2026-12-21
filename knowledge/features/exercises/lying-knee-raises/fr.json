@@ -1,0 +1,16 @@
+{
+  "name": "Relevé de genoux allongé",
+  "instructions": [
+    "Allongez-vous à plat sur le dos, jambes tendues",
+    "Pliez les genoux et relevez-les vers les pectoraux",
+    "Redescendez les jambes sans que les pieds touchent le sol",
+    "Répétez de manière contrôlée"
+  ],
+  "aliases": [
+    "allongé genou élévations"
+  ],
+  "sourceHash": {
+    "name": "1bece26b38c32abe42124845a55dfcd7919bd520684fbea2cb1e5ac342a86049",
+    "instructions": "c2c3fe2821be7cc49e3aca751b5bd5c4cdfb5263e57a1b51e2211018abdf0268"
+  }
+}

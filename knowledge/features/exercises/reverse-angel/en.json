@@ -1,0 +1,31 @@
+{
+  "id": "reverse-angel",
+  "name": "Reverse Angel",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Lie face down with arms at your sides",
+    "Lift chest off the ground",
+    "Sweep arms outward and overhead in an arc (reverse snow angel)",
+    "Reverse the arc back to sides and repeat"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

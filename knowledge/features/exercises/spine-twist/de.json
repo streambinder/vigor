@@ -1,0 +1,19 @@
+{
+  "name": "Wirbelsäulen-Twist",
+  "instructions": [
+    "Sitze auf dem Boden mit vor dem Körper ausgestreckten Beinen",
+    "Beuge deine Knie und stelle deine Füße flach auf den Boden, hüftbreit auseinander",
+    "Lege deine Hände hinter deinen Kopf, Ellenbogen zeigen nach außen",
+    "Spanne deine Abs an und rotiere deinen Oberkörper langsam nach rechts, bringe deinen rechten Ellenbogen zu deinem linken Knie",
+    "Mache am Ende der Rotation eine Pause, kehre dann langsam zur Startposition zurück",
+    "Wiederhole die Rotation zur linken Seite, bringe deinen linken Ellenbogen zu deinem rechten Knie",
+    "Fahre für die gewünschte Anzahl an Wiederholungen mit abwechselnden Seiten fort"
+  ],
+  "aliases": [
+    "Wirbelsäule Drehung"
+  ],
+  "sourceHash": {
+    "name": "8e6f6646980e3fcc4498942f6f1c39ab690dbdfe4a6bb323aec7cf2b0d586fa3",
+    "instructions": "e7d20439b968b51a24a088e4f3b1c9b0c3390f67d72e010388a9917c0fcd40bc"
+  }
+}

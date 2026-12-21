@@ -1,0 +1,16 @@
+{
+  "name": "Extensión de tríceps en máquina de palanca",
+  "instructions": [
+    "Ajusta la altura del asiento y colócate en la máquina con la espalda contra la almohadilla.",
+    "Agarra los agarres con agarre prono y extiende totalmente los brazos al frente.",
+    "Manteniendo los brazos superiores inmóviles, controla el regreso mientras bajas lentamente los agarres hacia la frente flexionando los codos.",
+    "Haz una pausa un momento abajo, luego empuja los agarres de vuelta arriba a la posición inicial extendiendo los brazos, apretando los tríceps en extensión completa."
+  ],
+  "aliases": [
+    "máquina tríceps extensión"
+  ],
+  "sourceHash": {
+    "name": "87c6d8d7390d09f0ce1ad1425e72997198aa774b579341bbd03065beb52882ee",
+    "instructions": "bdc94253e38b068fd6d6c06b4671712929cc58be8302df66eeb03133af013cd4"
+  }
+}

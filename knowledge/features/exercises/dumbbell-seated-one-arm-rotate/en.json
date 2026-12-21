@@ -1,0 +1,36 @@
+{
+  "id": "dumbbell-seated-one-arm-rotate",
+  "name": "Dumbbell Seated One Arm Rotate",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "arms",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Rotation"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Sit on a bench with your back straight and hold a dumbbell in one hand, resting it on your thigh",
+    "Raise the dumbbell up to shoulder height, keeping your elbow close to your body",
+    "Rotate your forearm outward, away from your body, while keeping your upper arm stationary",
+    "Pause for a moment at the top, then slowly rotate your forearm back to the starting position",
+    "Repeat for the desired number of repetitions, then switch to the other arm"
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "either"
+}

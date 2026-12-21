@@ -1,0 +1,16 @@
+{
+  "name": "Elevação pélvica com faixa elástica",
+  "instructions": [
+    "Sente-se com as costas contra o banco, a faixa elástica sobre os quadris e mantenha o queixo recolhido.",
+    "Prenda a faixa elástica sob os pés ou em um ponto fixo.",
+    "Empurre pelos calcanhares para levantar os quadris.",
+    "Contraia os glúteos no topo."
+  ],
+  "aliases": [
+    "elástico quadril empurrão"
+  ],
+  "sourceHash": {
+    "name": "544883be5c4e16b435e376832ab0440f4cd7052b9653179078dda8c0368d3040",
+    "instructions": "e00cf343ccdadb019a036c7ed1a26ad0ca463494651303596f9890267755e967"
+  }
+}

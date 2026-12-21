@@ -1,0 +1,30 @@
+{
+  "id": "lever-triceps-extension",
+  "name": "Lever Triceps Extension",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Adjust the seat height and position yourself on the machine with your back against the pad.",
+    "Grasp the handles with an overhand grip and fully extend your arms in front of you.",
+    "Keeping your upper arms stationary, control the return as you slowly lower the handles towards your forehead by bending your elbows.",
+    "Pause for a moment at the bottom, then push the handles back up to the starting position by extending your arms, squeezing your triceps at full extension."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

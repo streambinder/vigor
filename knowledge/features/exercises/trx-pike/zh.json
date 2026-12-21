@@ -1,0 +1,16 @@
+{
+  "name": "TRX 折刀式",
+  "instructions": [
+    "双脚放入吊带，以 TRX 平板支撑开始",
+    "双腿伸直，将髋部向天花板抬起",
+    "身体形成倒 V 形",
+    "受控地回到平板支撑"
+  ],
+  "aliases": [
+    "trx 屈体"
+  ],
+  "sourceHash": {
+    "name": "92ecf71478305b0254476c4a9fd291b59e560d53527292fa37ada9b39c99fc2b",
+    "instructions": "d667a657d58abb4d96003f23d8588d41c3b303b20f960d33910415a9abe17e4c"
+  }
+}

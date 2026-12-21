@@ -1,0 +1,16 @@
+{
+  "name": "Développé latéral alterné avec haltères",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules, en tenant un haltère dans chaque main à hauteur des épaules",
+    "Poussez un haltère au-dessus de la tête en gardant l'autre haltère à hauteur des épaules",
+    "Redescendez l'haltère poussé à hauteur des épaules tout en poussant l'autre haltère au-dessus de la tête",
+    "Continuez en alternance de côté pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère alterné latéral développé"
+  ],
+  "sourceHash": {
+    "name": "83a1188d16d1463ad2590403e6d569e76322253d0abf9e7e85147fa46748ba92",
+    "instructions": "9f900d80c25b7374fe2c48536ed8a0649165de3a0763a5414f4d89e45999f42e"
+  }
+}

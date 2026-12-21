@@ -1,0 +1,35 @@
+{
+  "id": "smith-standing-behind-head-military-press",
+  "name": "Smith Standing Behind Head Military Press",
+  "equipment": [
+    "smith machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Adjust the Smith machine so the bar is at shoulder level.",
+    "Stand with your feet shoulder-width apart and knees slightly bent, and grasp the bar with an overhand grip slightly wider than shoulder-width.",
+    "Lift the bar off the rack, step back into a stable stance, and position it behind your head on your upper traps.",
+    "Brace your core, squeeze your glutes, and keep your chest lifted throughout.",
+    "Press the bar straight up overhead by extending your arms until fully straight.",
+    "Pause briefly at the top, then control the descent as you slowly lower the bar to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

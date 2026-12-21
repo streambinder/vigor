@@ -1,0 +1,16 @@
+{
+  "name": "Abdominal curto oblíquo no TRX",
+  "instructions": [
+    "Comece em uma prancha no TRX com os pés nas alças e mantenha a parte superior do corpo estável.",
+    "Expire ao trazer os joelhos em direção a um cotovelo.",
+    "Volte à prancha.",
+    "Repita para o outro lado."
+  ],
+  "aliases": [
+    "trx oblíquo crunch"
+  ],
+  "sourceHash": {
+    "name": "cdbbe730053459751ac0e9e9f03b67d6f4f57584b5e4fe6ec7d2639b050a9bcc",
+    "instructions": "28849a607c9a4171f8e90fa045b41b9bf23a139432153726477573ca3df1d711"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Plank con palla medica",
+  "instructions": [
+    "Posiziona le mani sulla palla medica e assumi una posizione di plank.",
+    "Contrai i glutei e contrai il core per mantenere il corpo dritto.",
+    "Non lasciare che le anche cadano mentre controlli l'instabilità della palla.",
+    "Mantieni la tenuta per la durata desiderata."
+  ],
+  "aliases": [
+    "palla medica palla plank"
+  ],
+  "sourceHash": {
+    "name": "71b2cd52f348e6e4047ecd46758ac18ef999771413a825fe351045395210fb14",
+    "instructions": "aefe76d71a4a9e18dfd45300961914f9426a046e478a6b8ebe5beda068d78314"
+  }
+}

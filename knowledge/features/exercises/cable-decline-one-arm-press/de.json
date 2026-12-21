@@ -1,0 +1,18 @@
+{
+  "name": "Einarmiges negativ geneigtes Drücken am Kabelzug",
+  "instructions": [
+    "Stelle den Kabelzug in eine negativ geneigte Position ein",
+    "Stehe mit dem Rücken zur Maschine und greife den Griff mit einer Hand",
+    "Positioniere dich mit deinem Rücken gegen die Negativbank und deinem Arm gerade vor dem Körper ausgestreckt",
+    "Beuge deinen Ellenbogen und senke den Griff in Richtung deiner Brust ab, während du deinen Oberarm unbeweglich hältst",
+    "Mache unten eine Pause für einen Moment und drücke den Griff dann wieder zur Startposition nach oben",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen und dann die Arme wechseln"
+  ],
+  "aliases": [
+    "Kabelzug negativ ein Arm Drücken"
+  ],
+  "sourceHash": {
+    "name": "5afd01dbbc4ffb177b743ad5dead89b5d15719a5c98b93203989a377359008ff",
+    "instructions": "c99e219a5838f83407c895f2d23d95739f96d80bb1f52d5251f6734b54520ad7"
+  }
+}

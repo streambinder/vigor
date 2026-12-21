@@ -1,0 +1,16 @@
+{
+  "name": "反向北欧腿弯举",
+  "instructions": [
+    "跪姿，躯干直立，脚踝背屈。",
+    "缓慢地向后倾斜，同时保持髋部伸展。",
+    "只向后倾斜到你能控制的程度。",
+    "使用股四头肌回到直立，并在顶部位置收紧它们。"
+  ],
+  "aliases": [
+    "反向 nordic 弯举"
+  ],
+  "sourceHash": {
+    "name": "bb2bf3e076255e5915269d7aa545b244e98b5855eefdf2619d55e621ae8efee8",
+    "instructions": "dd0f08d6c9a4f789cd79029204777fa56fc18980d93d9786955de4f27d533bce"
+  }
+}

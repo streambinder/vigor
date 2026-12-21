@@ -1,0 +1,36 @@
+{
+  "id": "barbell-jefferson-deadlift",
+  "name": "Barbell Jefferson Deadlift",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes",
+    "back"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "back"
+  ],
+  "instructions": [
+    "Straddle the barbell with one foot in front of the bar and the other behind it.",
+    "Grip the bar with one hand in front of your body and one hand behind.",
+    "Push your hips back with a flat back, then lift the bar while straddling it, keeping it close to your body.",
+    "Stand tall and squeeze your glutes at lockout.",
+    "Alternate your foot position between sets."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

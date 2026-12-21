@@ -1,0 +1,17 @@
+{
+  "name": "Trap Bar Kreuzheben",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander, die Trap Bar auf dem Boden vor dir.",
+    "Schiebe deine Hüften mit flachem Rücken zurück, beuge dich aus Hüften und Knien und greife die Mitte der Griffe im Obergriff.",
+    "Halte deinen Rücken gerade und deine Brust raus, während du die Trap Bar durch Strecken deiner Hüften und Knie hebst und über deinen ganzen Fuß drückst.",
+    "Spanne deine Glutes an und stehe in der oberen Position der Bewegung aufrecht.",
+    "Senke die Trap Bar zurück auf den Boden ab, indem du deine Hüften zurückschiebst und dich aus Hüften und Knien beugst, wobei du deinen Rücken die ganze Zeit gerade hältst."
+  ],
+  "aliases": [
+    "Trap Bar Stange Kreuzheben"
+  ],
+  "sourceHash": {
+    "name": "faba5afe8dc5a33a779bf6a0968bb86e137583280ded9cda1406ffab5469d364",
+    "instructions": "19eb745f289d42463c11d30ec6bc77e9a4159b23d9f15e8ceab3fa54bd608f0c"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Traction biceps",
+  "instructions": [
+    "Suspends-toi à une barre de traction avec les paumes tournées à l'opposé de toi et les mains écartées à largeur d'épaules, en commençant en dead hang.",
+    "Engage ta sangle abdominale et tire-toi en fléchissant les coudes, en tirant les coudes vers le bas et l'arrière et en amenant ta poitrine vers la barre.",
+    "Fais une pause en haut du mouvement.",
+    "Redescends lentement à la position de départ, en contrôlant la descente."
+  ],
+  "aliases": [
+    "biceps traction haut"
+  ],
+  "sourceHash": {
+    "name": "956fdf36e04aaaf74940556abd0dba16784d12599674b3904939f9fe0bdb4bb4",
+    "instructions": "87bea87d0c4ed6768e8a25a803e43cc6dd52e196911428cc7103b402589cc63b"
+  }
+}

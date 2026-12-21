@@ -1,0 +1,16 @@
+{
+  "name": "Curl biceps waiter avec haltères",
+  "instructions": [
+    "Tenez-vous droit, un haltère dans chaque main, paumes vers l'avant.",
+    "Gardez les bras près du corps et les coudes près du corps et calés le long du corps.",
+    "Faites lentement un curl avec les haltères vers les épaules, en gardant les poignets droits et sans balancer les charges.",
+    "Faites une pause un instant en haut et contractez fort, puis abaissez lentement les haltères jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "haltère waiter biceps curl"
+  ],
+  "sourceHash": {
+    "name": "80be1249555bf7d26387908933650bf7805b0db62289d92adb1187800da7b6fc",
+    "instructions": "2b84b34e70ad99e02c51f6e92545a11bdb80d2f46bce1fac1d39f562e14842a0"
+  }
+}

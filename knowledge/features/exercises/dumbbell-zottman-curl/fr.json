@@ -1,0 +1,17 @@
+{
+  "name": "Curl Zottman avec haltères",
+  "instructions": [
+    "Se tenir debout droit avec un haltère dans chaque main, paumes face au corps.",
+    "Garder les coudes près du buste et tourner les paumes vers l'avant.",
+    "Faire un curl des haltères jusqu'aux épaules sans balancer le poids, en gardant les bras immobiles.",
+    "En haut, contracter fort, puis tourner les poignets pour que les paumes soient tournées à l'opposé du corps.",
+    "Lentement descendre les haltères pour revenir à la position de départ, en ramenant les paumes face au corps."
+  ],
+  "aliases": [
+    "haltère zottman curl"
+  ],
+  "sourceHash": {
+    "name": "7c6f9d0767d19da7a56f2d81a42a9ee44110908763b1a005bffeb7563f917c6d",
+    "instructions": "0a8950fa1280a158d5736063f927173bb9f1dc53a475bf8933c379e62cfb993a"
+  }
+}
