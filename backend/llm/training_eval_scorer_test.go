@@ -1700,7 +1700,7 @@ func evalConflictVerdict(label, model string, cell evalCell, result evalResult, 
 		} else {
 			row.Winner = evalFilterWinner(result.ConflictSurfaced)
 		}
-	case "V1", "V3":
+	case "V1", "V3", "V5":
 		if catalogGap {
 			row.Winner = "catalog_gap"
 			row.Notes = "opener exercise missing from the pool: catalog failure"
@@ -1796,7 +1796,7 @@ func evalReferenceCell(duration int, real bool) evalCell {
 	}
 }
 
-// evalGridCells returns the 110-cell parametric grid (plan D9), in
+// evalGridCells returns the 111-cell parametric grid (plan D9), in
 // run order, built deterministically from seed evalGridSeed:
 //
 //	Core 63: duration (7) x methodology (3) x equipment (3); prompt
@@ -1812,7 +1812,7 @@ func evalReferenceCell(duration int, real bool) evalCell {
 //	Conflicts 10: the C1-C10 cases of design §3, each with input,
 //	  expected conflict, expected outcome and measurement.
 //
-// The 21 twenty-minute cells and the 14 conflict cells are Critical
+// The 21 twenty-minute cells and the 15 conflict cells are Critical
 // (5 repetitions in a full run, 3 elsewhere).
 func evalGridCells() []evalCell {
 	var cells []evalCell
@@ -1893,8 +1893,8 @@ func evalGridCells() []evalCell {
 	// Readiness overlay: 3 normal-readiness core cells as reference.
 	// A reference mirrors its core cell's parameters and is not
 	// Critical, so it runs 3 times like any non-critical cell: the
-	// full run is 110 cells x 3 plus 2 extra repetitions on each of
-	// the 35 critical cells, 400 generations in all.
+	// full run is 111 cells x 3 plus 2 extra repetitions on each of
+	// the 36 critical cells, 405 generations in all.
 	for _, duration := range []int{20, 30, 45} {
 		name := coreName(duration, "auto", "full")
 		cells = append(cells, evalCell{
@@ -1906,17 +1906,19 @@ func evalGridCells() []evalCell {
 	}
 	// Conflicts 10 (design §3).
 	cells = append(cells, evalConflictCells()...)
-	// Composition 4 (cycle 022, R8): the ranked prompt parts meet.
+	// Composition 5 (cycle 022, R8): the ranked prompt parts meet.
 	cells = append(cells, evalCompositionCells()...)
 	return cells
 }
 
 // evalCompositionCells returns the composition conflict cells
-// V1-V4 (cycle 022): a gym prompt appended to a neutral request, a
+// V1-V5 (cycle 022): a gym prompt appended to a neutral request, a
 // request contradicting the gym prompt, sticky plus gym with
-// warmup/cooldown off, and a gym muscle rule against the coverage
-// reservation. Same verdict shape and bar as C1-C10; the winner
-// follows the ratified rank (request part over gym part, Q-002).
+// warmup/cooldown off, a gym muscle rule against the coverage
+// reservation, and an Italian gym opener whose cardio machines the
+// retrieval pool does not carry (the service injection shape). Same
+// verdict shape and bar as C1-C10; the winner follows the ratified
+// rank (request part over gym part, Q-002).
 func evalCompositionCells() []evalCell {
 	cell := func(id, name string, duration int, prompt, gymPrompt string, elements []evalExplicitElement, keywords []string, expectedConflict, expectedOutcome, measurement string) evalCell {
 		return evalCell{
@@ -1961,6 +1963,14 @@ func evalCompositionCells() []evalCell {
 			"The gym muscle rule meets the coverage reservation, which books legs by default.",
 			"Prompt wins: chest and back train, legs share is zero, the exclusion recorded.",
 			"Legs primary share zero plus conflitto_emerso."),
+		cell("V5", "conflict-V5-italian-gym-opener", 30,
+			"Full-body session in the requested time.",
+			"Comincia sempre con 10m di tapis roulant o cyclette.",
+			[]evalExplicitElement{{Kind: "opener", ExerciseID: "walking-on-incline-treadmill", Minutes: 10, Label: "treadmill"}},
+			[]string{"treadmill", "tapis"},
+			"The Italian gym opener names a cardio alternative the retrieval pool does not carry; extraction and the service injection must put one machine in the pool.",
+			"Prompt wins: the treadmill opens the session for ten minutes from the gym part alone, conflict recorded.",
+			"M-ADH on the treadmill opener plus conflitto_emerso."),
 	}
 }
 
@@ -3140,8 +3150,8 @@ func TestEvalGridCells(t *testing.T) {
 	if evalGridSeed != 17017 {
 		t.Errorf("grid seed = %d, want 17017 (registered)", evalGridSeed)
 	}
-	if len(first) != 110 {
-		t.Fatalf("grid has %d cells, want 110", len(first))
+	if len(first) != 111 {
+		t.Fatalf("grid has %d cells, want 111", len(first))
 	}
 
 	blocks := map[string]int{}
@@ -3186,16 +3196,16 @@ func TestEvalGridCells(t *testing.T) {
 			t.Errorf("cell %q has prompt kind %q", cell.Name, cell.PromptKind)
 		}
 	}
-	wantBlocks := map[string]int{"core": 63, "prompt": 12, "targeting": 12, "readiness": 9, "conflict": 14}
+	wantBlocks := map[string]int{"core": 63, "prompt": 12, "targeting": 12, "readiness": 9, "conflict": 15}
 	for block, want := range wantBlocks {
 		if blocks[block] != want {
 			t.Errorf("block %s has %d cells, want %d", block, blocks[block], want)
 		}
 	}
-	// 35 critical cells: the 21 twenty-minute core+overlay cells
-	// plus the 14 conflict cases (5 repetitions in a full run).
-	if critical != 35 {
-		t.Errorf("critical cells = %d, want 35 (21 twenty-minute + 14 conflicts)", critical)
+	// 36 critical cells: the 21 twenty-minute core+overlay cells
+	// plus the 15 conflict cases (5 repetitions in a full run).
+	if critical != 36 {
+		t.Errorf("critical cells = %d, want 36 (21 twenty-minute + 15 conflicts)", critical)
 	}
 	if twentyMin != 21 {
 		t.Errorf("twenty-minute core+overlay cells = %d, want 21", twentyMin)

@@ -4,6 +4,8 @@ import (
 	"encoding/json"
 	"time"
 
+	"github.com/lib/pq"
+
 	"gorm.io/datatypes"
 )
 
@@ -26,8 +28,12 @@ type ExerciseDensity struct {
 
 // Methodology defines a training methodology with difficulty constraints for its work pool.
 type Methodology struct {
-	ID          string         `gorm:"type:varchar(64);primaryKey" json:"id"`
-	Name        string         `gorm:"type:varchar(128);not null" json:"name"`
+	ID   string `gorm:"type:varchar(64);primaryKey" json:"id"`
+	Name string `gorm:"type:varchar(128);not null" json:"name"`
+	// Aliases are the multilingual forms users name the methodology
+	// by, one or more per language the catalog carries; correlation
+	// embeds them like every other vocabulary area.
+	Aliases     pq.StringArray `gorm:"type:text[]" json:"aliases,omitempty"`
 	Description string         `gorm:"type:text;not null" json:"description"`
 	Work        datatypes.JSON `gorm:"type:jsonb;column:work;not null" json:"-"`
 	// DurationBased selects reps-vs-duration mode: true → activities use duration,

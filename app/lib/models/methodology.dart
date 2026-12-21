@@ -11,12 +11,15 @@ class Methodology {
   final String id;
   @JsonKey(name: 'name', defaultValue: '')
   final String name;
+  @JsonKey(name: 'aliases')
+  final List<String>? aliases;
   @JsonKey(name: 'description', defaultValue: '')
   final String description;
 
   Methodology({
     required this.id,
     required this.name,
+    this.aliases,
     required this.description,
   });
 

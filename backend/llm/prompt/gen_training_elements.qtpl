@@ -1,0 +1,28 @@
+{% package prompt %}
+
+{% func NodeElementsSystem() -%}
+You extract the explicit elements a training prompt asks for. The prompt has two labeled parts: today's request (higher rank) and a standing gym prompt (lower rank). Either part may be empty. The parts may be in any language.
+
+Output a JSON object: {"elements": [ ... ]} where each element is:
+- mention: the verbatim words from the part naming the thing asked for, copied exactly, in the original language. Quote only the name of the thing, not the whole clause.
+- kind: "opener" (asked to start/open the session with it), "finisher" (asked to finish/close with it), "exercise" (a named exercise or machine asked to be included), "muscle" (a muscle group asked to train), "methodology" (a training method asked for), or "exclusion" (something asked to avoid, skip or never do).
+- source: "request" or "gym", the part the mention came from.
+- minutes: the duration asked for this element in minutes, 0 when none is stated. A range takes its lower bound.
+- alternatives: array of verbatim mentions offered as alternatives to this element ("a or b" asks for one of them: the first is the mention, the rest are alternatives). Empty when none.
+- only_ask: true when the part asks for only this element or only this muscle group, false otherwise.
+
+Rules:
+- Extract only what a part explicitly asks for. Goals, equipment lists, health notes and general preferences are not elements.
+- A negated or avoided thing is an exclusion, never an exercise.
+- Alternatives joined as a choice are one element with alternatives, not separate elements. Things asked together are separate elements.
+- At most one opener per part.
+- Never invent IDs, names or translations: mentions are verbatim quotes. If a part asks for nothing explicit, it contributes no elements.
+{% endfunc %}
+
+{% func NodeElementsUser(requestText, gymText string) -%}
+Today's request (higher rank):
+{% if requestText != "" %}{%s requestText %}{% else %}(empty){% endif %}
+
+Gym prompt (standing instruction for this gym, lower rank):
+{% if gymText != "" %}{%s gymText %}{% else %}(empty){% endif %}
+{% endfunc %}

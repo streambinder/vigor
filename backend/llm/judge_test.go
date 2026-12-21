@@ -140,7 +140,7 @@ func TestDeterministicGateHardConstraints(t *testing.T) {
 	in = judgeFixtureInput()
 	in.Training.Routines[0].Blocks[0].Activities[0].ExerciseID = "treadmill-walk"
 	in.Elements = []pipeline.ExplicitElement{
-		{Kind: "exclusion", Name: "cardio", Source: "request", Rank: 2},
+		{Kind: "exclusion", Mention: "cardio", Name: "Cardio", Pattern: "Cardio", Source: "request", Rank: 2, Matched: true},
 	}
 	gate = DeterministicGate(in)
 	if gate.Passed || len(gate.Violations) != 1 ||

@@ -3,6 +3,7 @@
 package pipeline
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"regexp"
@@ -123,16 +124,60 @@ type DerivedParams struct {
 // Name carries the catalog name for a matched exercise element, the
 // user's own words for an unmatched one; Matched says which.
 type ExplicitElement struct {
-	Kind        string `json:"kind"`
+	Kind string `json:"kind"`
+	// Mention is the verbatim text the extraction model quoted from
+	// the prompt part; Name is the catalog name correlation bound it
+	// to (the mention itself when nothing bound).
+	Mention      string               `json:"mention,omitempty"`
+	Name         string               `json:"name,omitempty"`
+	ExerciseID   string               `json:"exercise_id,omitempty"`
+	EquipmentID  string               `json:"equipment_id,omitempty"`
+	Muscle       string               `json:"muscle,omitempty"`
+	Methodology  string               `json:"methodology,omitempty"`
+	Pattern      string               `json:"pattern,omitempty"`
+	Alternatives []ElementAlternative `json:"alternatives,omitempty"`
+	Source       string               `json:"source"`
+	Rank         int                  `json:"rank"`
+	Minutes      int                  `json:"minutes,omitempty"`
+	OnlyAsk      bool                 `json:"only_ask,omitempty"`
+	Matched      bool                 `json:"matched,omitempty"`
+}
+
+// ElementAlternative is one alternative mention of an element ("a
+// or b"): correlation binds each alternative on its own, resolution
+// pins the first servable one in mention order.
+type ElementAlternative struct {
+	Mention     string `json:"mention"`
 	Name        string `json:"name,omitempty"`
 	ExerciseID  string `json:"exercise_id,omitempty"`
-	Muscle      string `json:"muscle,omitempty"`
-	Methodology string `json:"methodology,omitempty"`
-	Source      string `json:"source"`
-	Rank        int    `json:"rank"`
-	Minutes     int    `json:"minutes,omitempty"`
+	EquipmentID string `json:"equipment_id,omitempty"`
 	Matched     bool   `json:"matched,omitempty"`
 }
+
+// AliasCandidate is one knowledge row a mention correlates with:
+// an exercise, equipment, muscle or methodology alias row with its
+// embedding score. Served carries the exercises an equipment
+// candidate serves (gentlest first, capped), ServedCount their
+// total, so a generic equipment mention can bind to the work it
+// names when it names little enough of it.
+type AliasCandidate struct {
+	Area        string
+	ID          string
+	Name        string
+	Text        string
+	Score       float64
+	Equipment   []string
+	Patterns    []string
+	Muscles     []string
+	Difficulty  int
+	ServedCount int
+	Served      []AliasCandidate
+}
+
+// MentionCorrelator correlates verbatim mentions against the
+// knowledge alias rows, batch-embedding the mentions and returning
+// top candidates per mention across every area.
+type MentionCorrelator func(ctx context.Context, mentions []string) (map[string][]AliasCandidate, error)
 
 // ConflictRecord is one explicit element meeting an opponent
 // mechanism (cycle 022, R5): the Type filter, the contraindication

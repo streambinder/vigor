@@ -321,6 +321,7 @@ func TestMatchMovementsNoisyArticle(t *testing.T) {
 }
 
 func TestDeriveNodeDecision(t *testing.T) {
+	installProviders(t, staticLLM(`{"elements":[]}`))
 	fake := &fakeDecisionClient{answers: map[string]dm.Answer{
 		"methodology":        {Choice: "circuit"},
 		"type":               {Choice: "free_weights"},
@@ -333,6 +334,7 @@ func TestDeriveNodeDecision(t *testing.T) {
 	installFakeDecisionClient(t, fake)
 
 	derived, step, err := DeriveFreeTextParams(context.Background(), DeriveRequest{
+		Correlator:         fixtureCorrelator(nil),
 		FreeText:           "allenamento a circuito con 10 pull-up e 20 push-up",
 		Methodologies:      []model.Methodology{{ID: "circuit", Name: "Circuit", Description: "rounds"}, {ID: "strength", Name: "Strength", Description: "heavy"}},
 		AllGoals:           []model.Goal{{ID: "hypertrophy", Description: "muscle mass"}, {ID: "endurance", Description: "stamina"}},
@@ -592,6 +594,7 @@ func TestPickTypeNodeDecisionError(t *testing.T) {
 // the auto answer to the derivation Type question leaves the Type
 // empty: the pick-type step decides it downstream.
 func TestDeriveNodeAutoType(t *testing.T) {
+	installProviders(t, staticLLM(`{"elements":[]}`))
 	fake := &fakeDecisionClient{answers: map[string]dm.Answer{
 		"methodology": {Choice: "auto"},
 		"type":        {Choice: "auto"},
@@ -599,6 +602,7 @@ func TestDeriveNodeAutoType(t *testing.T) {
 	installFakeDecisionClient(t, fake)
 
 	derived, _, err := DeriveFreeTextParams(context.Background(), DeriveRequest{
+		Correlator:    fixtureCorrelator(nil),
 		FreeText:      "allenamento a corpo libero in casa",
 		Methodologies: []model.Methodology{{ID: "circuit", Name: "Circuit", Description: "rounds"}},
 		ValidTypes:    []model.ExerciseType{{ID: "free_weights", Aliases: []string{"free weights", "pesi liberi"}}, {ID: "bodyweight", Aliases: []string{"bodyweight", "corpo libero"}}},
@@ -830,6 +834,7 @@ da anni con costanza durante tutta la settimana lavorativa.`
 }
 
 func TestDeriveProgramChoice(t *testing.T) {
+	installProviders(t, staticLLM(`{"elements":[]}`))
 	fake := &fakeDecisionClient{answers: map[string]dm.Answer{
 		"methodology":      {Choice: "amrap"},
 		"program":          {Choice: "program_1"},
@@ -838,6 +843,7 @@ func TestDeriveProgramChoice(t *testing.T) {
 	installFakeDecisionClient(t, fake)
 
 	derived, step, err := DeriveFreeTextParams(context.Background(), DeriveRequest{
+		Correlator:         fixtureCorrelator(nil),
 		FreeText:           "voglio replicare l'allenamento di questo articolo",
 		Articles:           []string{twoProgramsArticle},
 		Methodologies:      []model.Methodology{{ID: "amrap", Name: "AMRAP", Description: "rounds against the clock"}},
@@ -894,8 +900,10 @@ func whyQuestionsOf(t *testing.T, fake *fakeDecisionClient) map[string]dm.Questi
 // explain, and their options name only factors visible in the request:
 // the article factor exists only when articles are linked.
 func TestDeriveNodeWhyQuestions(t *testing.T) {
+	installProviders(t, staticLLM(`{"elements":[]}`))
 	deriveReq := func(articles []string) DeriveRequest {
 		return DeriveRequest{
+			Correlator:     fixtureCorrelator(nil),
 			FreeText:       "allenamento a circuito per l'ipertrofia con manubri",
 			Articles:       articles,
 			Methodologies:  []model.Methodology{{ID: "circuit", Name: "Circuit", Description: "rounds"}, {ID: "strength", Name: "Strength", Description: "heavy"}},
@@ -973,6 +981,7 @@ func TestDeriveNodeWhyQuestions(t *testing.T) {
 // a battery past the 32-question chunk cap still carries its
 // why-questions: they ride the chunks with the choices (A-005).
 func TestDeriveBatteryChunkSpill(t *testing.T) {
+	installProviders(t, staticLLM(`{"elements":[]}`))
 	fake := &fakeDecisionClient{noul: 0.1}
 	installFakeDecisionClient(t, fake)
 
@@ -987,6 +996,7 @@ func TestDeriveBatteryChunkSpill(t *testing.T) {
 		equipment = append(equipment, "equipment"+strconv.Itoa(i))
 	}
 	_, step, err := DeriveFreeTextParams(context.Background(), DeriveRequest{
+		Correlator:     fixtureCorrelator(nil),
 		FreeText:       "a long request",
 		Methodologies:  []model.Methodology{{ID: "circuit", Name: "Circuit", Description: "rounds"}},
 		AllGoals:       goals,

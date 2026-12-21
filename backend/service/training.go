@@ -110,13 +110,9 @@ func derivePromptParams(ctx context.Context, promptText, gymPrompt string, artic
 	if err := database.Knowledge.Find(&allFlags).Error; err != nil {
 		return nil, err
 	}
-	var allExercises []model.Exercise
-	if err := database.Knowledge.Select("name", "aliases").Find(&allExercises).Error; err != nil {
+	movementCandidates, err := loadMovementCandidates()
+	if err != nil {
 		return nil, err
-	}
-	movementCandidates := make([]llm.MovementCandidate, len(allExercises))
-	for i, ex := range allExercises {
-		movementCandidates[i] = llm.MovementCandidate{Name: ex.Name, Aliases: ex.Aliases}
 	}
 
 	knowledge, err := loadNodeKnowledge(nil, nil, promptText+" "+gymPrompt)
@@ -151,6 +147,7 @@ func derivePromptParams(ctx context.Context, promptText, gymPrompt string, artic
 		ValidTypes:         derivation.validTypes,
 		ValidFlags:         derivation.validFlags,
 		MovementCandidates: movementCandidates,
+		Correlator:         rag.CorrelateMentions,
 		Knowledge:          derivation.knowledge,
 		Tracker:            derivation.tracker,
 	})
@@ -161,6 +158,22 @@ func derivePromptParams(ctx context.Context, promptText, gymPrompt string, artic
 		onProgress(pipeline.StepDeriveParams)
 	}
 	return derivation, nil
+}
+
+// loadMovementCandidates loads the catalog movements an explicit
+// program can pin: canonical name plus aliases, from the knowledge
+// data. Explicit-element correlation reads the alias embedding
+// rows directly and needs no vocabulary load.
+func loadMovementCandidates() ([]llm.MovementCandidate, error) {
+	var allExercises []model.Exercise
+	if err := database.Knowledge.Select("name", "aliases").Find(&allExercises).Error; err != nil {
+		return nil, err
+	}
+	candidates := make([]llm.MovementCandidate, len(allExercises))
+	for i, ex := range allExercises {
+		candidates[i] = llm.MovementCandidateFor(ex)
+	}
+	return candidates, nil
 }
 
 // promptRetrievalQuery builds the exercise pool retrieval text for a prompted
@@ -176,6 +189,40 @@ func promptRetrievalQuery(summary string, articles []string, prompt string) stri
 		parts = append(parts, prompt)
 	}
 	return strings.Join(parts, "\n\n")
+}
+
+// injectElementExercises joins the catalog exercises behind matched
+// explicit elements to the work pool when the equipment can serve
+// them, so the soft pin has something to pin. An exercise the
+// equipment cannot serve stays out; it remains in the element
+// catalog the DAG receives, so the hard floor records the equipment
+// reason and substitutes same-muscle work. An empty equipment list
+// serves everything, mirroring the retrieval filter.
+func injectElementExercises(pool, catalog []model.Exercise, equipmentIDs []string) []model.Exercise {
+	inPool := make(map[string]bool, len(pool))
+	for _, ex := range pool {
+		inPool[ex.ID] = true
+	}
+	servable := make(map[string]bool, len(equipmentIDs))
+	for _, id := range equipmentIDs {
+		servable[id] = true
+	}
+	for _, ex := range catalog {
+		if inPool[ex.ID] || ex.IsMobility {
+			continue
+		}
+		equipmentOK := true
+		for _, eq := range ex.Equipment {
+			if len(equipmentIDs) > 0 && !servable[eq] {
+				equipmentOK = false
+			}
+		}
+		if equipmentOK {
+			pool = append(pool, ex)
+			inPool[ex.ID] = true
+		}
+	}
+	return pool
 }
 
 // GenerateTraining creates a new training for a user.
@@ -576,39 +623,24 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 	// records the hard floor with a same-muscle substitution.
 	var elementCatalog []model.Exercise
 	if derivation != nil && !explicitProgram {
-		var names []string
+		var ids []string
+		seenID := make(map[string]bool)
 		for _, element := range derivation.derived.Elements {
-			if element.Matched && (element.Kind == "opener" || element.Kind == "exercise") {
-				names = append(names, element.Name)
+			if element.Kind != "opener" && element.Kind != "exercise" && element.Kind != "finisher" {
+				continue
+			}
+			for _, id := range elementExerciseIDs(element) {
+				if !seenID[id] {
+					seenID[id] = true
+					ids = append(ids, id)
+				}
 			}
 		}
-		if len(names) > 0 {
-			if err := database.Knowledge.Where("name IN ?", names).Find(&elementCatalog).Error; err != nil {
+		if len(ids) > 0 {
+			if err := database.Knowledge.Where("id IN ?", ids).Find(&elementCatalog).Error; err != nil {
 				return nil, err
 			}
-			inPool := make(map[string]bool, len(workExercises))
-			for _, ex := range workExercises {
-				inPool[ex.ID] = true
-			}
-			servable := make(map[string]bool, len(equipmentIDs))
-			for _, id := range equipmentIDs {
-				servable[id] = true
-			}
-			for _, ex := range elementCatalog {
-				if inPool[ex.ID] || ex.IsMobility {
-					continue
-				}
-				equipmentOK := true
-				for _, eq := range ex.Equipment {
-					if len(equipmentIDs) > 0 && !servable[eq] {
-						equipmentOK = false
-					}
-				}
-				if equipmentOK {
-					workExercises = append(workExercises, ex)
-					inPool[ex.ID] = true
-				}
-			}
+			workExercises = injectElementExercises(workExercises, elementCatalog, equipmentIDs)
 		}
 	}
 
@@ -811,6 +843,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		RecentExerciseIDs:    recentExerciseIDs,
 		GymPrompt:            gymPrompt,
 		ElementCatalog:       elementCatalog,
+		Correlator:           rag.CorrelateMentions,
 	}
 	if analyze {
 		// the params were derived upfront (before pool retrieval), filling
@@ -825,7 +858,6 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		dagRequest.ValidFlags = derivation.validFlags
 		dagRequest.Derived = &derivation.derived
 		dagRequest.DerivedStep = &derivation.step
-		dagRequest.ElementCandidates = derivation.candidates
 	}
 
 	// the catalog view the deterministic gate and the adversarial
@@ -1762,4 +1794,21 @@ func UserCanAccessTraining(userID uuid.UUID, trainingID string) bool {
 	}
 	var partner model.Partner
 	return database.DB.First(&partner, "training_id = ? AND user_id = ?", trainingID, userID).Error == nil
+}
+
+// elementExerciseIDs returns every catalog exercise an element
+// correlated to: its own reading plus each alternative, in mention
+// order, so the injection can serve whichever reading resolution
+// pins.
+func elementExerciseIDs(element pipeline.ExplicitElement) []string {
+	var ids []string
+	if element.Matched && element.ExerciseID != "" {
+		ids = append(ids, element.ExerciseID)
+	}
+	for _, alt := range element.Alternatives {
+		if alt.Matched && alt.ExerciseID != "" {
+			ids = append(ids, alt.ExerciseID)
+		}
+	}
+	return ids
 }

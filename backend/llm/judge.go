@@ -284,19 +284,12 @@ func DeterministicGate(in JudgeInput) GateResult {
 }
 
 // exclusionMatches reports whether an exclusion element bans the
-// exercise: by name, by a generic cardio exclusion, or by an
-// excluded primary muscle (the gym muscle rule, cycle 022 V4).
+// exercise, by the identity correlation bound it to: exercise,
+// equipment, movement pattern or primary muscle.
 func exclusionMatches(element pipeline.ExplicitElement, ex model.Exercise) bool {
-	if element.Muscle != "" {
-		for _, muscle := range ex.PrimaryMuscles {
-			if muscle == element.Muscle {
-				return true
-			}
-		}
-		return false
-	}
-	if element.Name == "cardio" {
-		return isCardioExercise(ex)
+	if element.ExerciseID != "" || element.EquipmentID != "" ||
+		element.Pattern != "" || element.Muscle != "" {
+		return exclusionBans(element, ex)
 	}
 	name := util.NormalizeIDText(element.Name)
 	return name == util.NormalizeIDText(ex.Name) || name == util.NormalizeIDText(ex.ID)

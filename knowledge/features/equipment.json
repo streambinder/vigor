@@ -2,7 +2,6 @@
   {
     "id": "partner",
     "aliases": [
-      "partner",
       "training partner",
       "workout partner",
       "compagno",
@@ -10,63 +9,75 @@
       "partenaire",
       "Trainingspartner",
       "parceiro",
-      "\u043f\u0430\u0440\u0442\u043d\u0435\u0440"
+      "\u043f\u0430\u0440\u0442\u043d\u0435\u0440",
+      "\u4f19\u4f34",
+      "\u30d1\u30fc\u30c8\u30ca\u30fc",
+      "\ud30c\ud2b8\ub108"
     ]
   },
   {
     "id": "balance board",
     "aliases": [
-      "balance board",
       "tavola di equilibrio",
       "tabla de equilibrio",
       "planche d'\u00e9quilibre",
       "Gleichgewichtsbrett",
       "prancha de equil\u00edbrio",
       "\u0431\u0430\u043b\u0430\u043d\u0441\u0431\u043e\u0440\u0434",
-      "\u0434\u043e\u0441\u043a\u0430 \u0434\u043b\u044f \u0431\u0430\u043b\u0430\u043d\u0441\u0430"
+      "\u0434\u043e\u0441\u043a\u0430 \u0434\u043b\u044f \u0431\u0430\u043b\u0430\u043d\u0441\u0430",
+      "\u5e73\u8861\u677f",
+      "\u30d0\u30e9\u30f3\u30b9\u30dc\u30fc\u30c9",
+      "\ubc38\ub7f0\uc2a4 \ubcf4\ub4dc"
     ]
   },
   {
     "id": "band",
     "aliases": [
-      "band",
       "elastic band",
       "elastico",
       "banda el\u00e1stica",
       "bande \u00e9lastique",
       "Gummiband",
       "banda",
-      "\u0440\u0435\u0437\u0438\u043d\u043a\u0430"
+      "\u0440\u0435\u0437\u0438\u043d\u043a\u0430",
+      "\u5f39\u529b\u5e26",
+      "\u30c1\u30e5\u30fc\u30d6",
+      "\ubc34\ub4dc",
+      "loop band"
     ]
   },
   {
     "id": "barbell",
     "aliases": [
-      "barbell",
       "bilanciere",
       "barra",
       "barre",
       "Langhantel",
       "barra de pesos",
-      "\u0448\u0442\u0430\u043d\u0433\u0430"
+      "\u0448\u0442\u0430\u043d\u0433\u0430",
+      "\u6760\u94c3",
+      "\u30d0\u30fc\u30d9\u30eb",
+      "\ubc14\ubca8"
     ]
   },
   {
     "id": "bench",
     "aliases": [
-      "bench",
       "panca",
       "banco",
       "banc",
       "Hantelbank",
       "banco de muscula\u00e7\u00e3o",
-      "\u0441\u043a\u0430\u043c\u044c\u044f"
+      "\u0441\u043a\u0430\u043c\u044c\u044f",
+      "\u5367\u63a8\u51f3",
+      "\u30d9\u30f3\u30c1",
+      "\ubca4\uce58",
+      "banco supino"
     ]
   },
   {
     "id": "box",
     "aliases": [
-      "box",
       "plyo box",
       "jump box",
       "step box",
@@ -78,42 +89,48 @@
       "Sprungbox",
       "caixa",
       "\u0442\u0443\u043c\u0431\u0430",
-      "\u0431\u043e\u043a\u0441"
+      "\u0431\u043e\u043a\u0441",
+      "\u8df3\u7bb1",
+      "\u30dc\u30c3\u30af\u30b9",
+      "\ubc15\uc2a4"
     ]
   },
   {
     "id": "bosu ball",
     "aliases": [
-      "bosu ball",
       "bosu",
       "palla bosu",
       "pelota bosu",
       "ballon bosu",
       "bola bosu",
-      "\u0431\u043e\u0441\u0443"
+      "\u0431\u043e\u0441\u0443",
+      "\u6ce2\u901f\u7403",
+      "BOSU\u30dc\u30fc\u30eb",
+      "\ubcf4\uc218\ubcfc"
     ]
   },
   {
     "id": "cable",
     "aliases": [
-      "cable",
       "cable machine",
       "cavo",
       "polea",
-      "c\u00e2ble",
       "poulie",
       "Kabelzug",
       "Seilzug",
       "polia",
       "cabo",
       "\u0431\u043b\u043e\u0447\u043d\u044b\u0439 \u0442\u0440\u0435\u043d\u0430\u0436\u0435\u0440",
-      "\u043a\u0430\u0431\u0435\u043b\u044c"
+      "\u043a\u0430\u0431\u0435\u043b\u044c",
+      "\u7ef3\u7d22\u673a",
+      "\u30b1\u30fc\u30d6\u30eb\u30de\u30b7\u30f3",
+      "\ucf00\uc774\ube14 \uba38\uc2e0",
+      "cavi"
     ]
   },
   {
     "id": "dip station",
     "aliases": [
-      "dip station",
       "dip bars",
       "parallele",
       "stazione per dip",
@@ -122,15 +139,16 @@
       "barres \u00e0 dips",
       "station de dips",
       "Dipst\u00e4nder",
-      "Dipstation",
       "esta\u00e7\u00e3o de mergulho",
-      "\u0431\u0440\u0443\u0441\u044c\u044f"
+      "\u0431\u0440\u0443\u0441\u044c\u044f",
+      "\u53cc\u6760",
+      "\u30c7\u30a3\u30c3\u30d7\u30b9\u30bf\u30f3\u30c9",
+      "\ub525 \uc2a4\ud14c\uc774\uc158"
     ]
   },
   {
     "id": "dumbbell",
     "aliases": [
-      "dumbbell",
       "dumbbells",
       "manubrio",
       "manubri",
@@ -141,15 +159,16 @@
       "Kurzhantel",
       "Kurzhanteln",
       "halter",
-      "halteres",
       "\u0433\u0430\u043d\u0442\u0435\u043b\u044c",
-      "\u0433\u0430\u043d\u0442\u0435\u043b\u0438"
+      "\u0433\u0430\u043d\u0442\u0435\u043b\u0438",
+      "\u54d1\u94c3",
+      "\u30c0\u30f3\u30d9\u30eb",
+      "\ub364\ubca8"
     ]
   },
   {
     "id": "elliptical machine",
     "aliases": [
-      "elliptical machine",
       "elliptical",
       "ellittica",
       "el\u00edptica",
@@ -158,13 +177,15 @@
       "Ellipsentrainer",
       "el\u00edptico",
       "\u044d\u043b\u043b\u0438\u043f\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0442\u0440\u0435\u043d\u0430\u0436\u0435\u0440",
-      "\u044d\u043b\u043b\u0438\u043f\u0441\u043e\u0438\u0434"
+      "\u044d\u043b\u043b\u0438\u043f\u0441\u043e\u0438\u0434",
+      "\u692d\u5706\u673a",
+      "\u30a8\u30ea\u30d7\u30c6\u30a3\u30ab\u30eb",
+      "\uc77c\ub9bd\ud2f0\uceec"
     ]
   },
   {
     "id": "ez barbell",
     "aliases": [
-      "ez barbell",
       "ez bar",
       "curl bar",
       "bilanciere ez",
@@ -173,13 +194,17 @@
       "barre ez",
       "EZ-Stange",
       "SZ-Stange",
-      "ez-\u0433\u0440\u0438\u0444"
+      "ez-\u0433\u0440\u0438\u0444",
+      "\u66f2\u6746\u6760\u94c3",
+      "EZ\u30d0\u30fc",
+      "\uc774\uc9c0\ubc14",
+      "bilanciere curvo",
+      "barra curva"
     ]
   },
   {
     "id": "hammer",
     "aliases": [
-      "hammer",
       "sledgehammer",
       "martello",
       "mazza",
@@ -189,36 +214,45 @@
       "Vorschlaghammer",
       "martelo",
       "\u043a\u0443\u0432\u0430\u043b\u0434\u0430",
-      "\u043c\u043e\u043b\u043e\u0442"
+      "\u043c\u043e\u043b\u043e\u0442",
+      "\u5927\u9524",
+      "\u30b9\u30ec\u30c3\u30b8\u30cf\u30f3\u30de\u30fc",
+      "\uc2ac\ub808\uc9c0\ud574\uba38",
+      "marreta"
     ]
   },
   {
     "id": "kettlebell",
     "aliases": [
-      "kettlebell",
       "kettlebells",
       "pesa rusa",
       "Kugelhantel",
-      "\u0433\u0438\u0440\u044f"
+      "\u0433\u0438\u0440\u044f",
+      "\u58f6\u94c3",
+      "\u30b1\u30c8\u30eb\u30d9\u30eb",
+      "\ucf00\ud2c0\ubca8",
+      "pesa russa",
+      "poids russe"
     ]
   },
   {
     "id": "leverage machine",
     "aliases": [
-      "leverage machine",
       "plate loaded machine",
       "macchina a leva",
       "m\u00e1quina de palanca",
       "machine \u00e0 levier",
       "Hebelmaschine",
       "m\u00e1quina de alavanca",
-      "\u0440\u044b\u0447\u0430\u0436\u043d\u044b\u0439 \u0442\u0440\u0435\u043d\u0430\u0436\u0435\u0440"
+      "\u0440\u044b\u0447\u0430\u0436\u043d\u044b\u0439 \u0442\u0440\u0435\u043d\u0430\u0436\u0435\u0440",
+      "\u6760\u6746\u673a",
+      "\u30ec\u30d0\u30ec\u30c3\u30b8\u30de\u30b7\u30f3",
+      "\ub808\ubc84\ub9ac\uc9c0 \uba38\uc2e0"
     ]
   },
   {
     "id": "medicine ball",
     "aliases": [
-      "medicine ball",
       "med ball",
       "palla medica",
       "bal\u00f3n medicinal",
@@ -228,13 +262,16 @@
       "Medizinball",
       "bola medicinal",
       "\u043c\u0435\u0434\u0438\u0446\u0438\u043d\u0431\u043e\u043b",
-      "\u043c\u0435\u0434\u0438\u0446\u0438\u043d\u0441\u043a\u0438\u0439 \u043c\u044f\u0447"
+      "\u043c\u0435\u0434\u0438\u0446\u0438\u043d\u0441\u043a\u0438\u0439 \u043c\u044f\u0447",
+      "\u836f\u7403",
+      "\u30e1\u30c7\u30a3\u30b7\u30f3\u30dc\u30fc\u30eb",
+      "\uba54\ub514\uc2e0\ubcfc",
+      "palla zavorrata"
     ]
   },
   {
     "id": "olympic barbell",
     "aliases": [
-      "olympic barbell",
       "olympic bar",
       "bilanciere olimpico",
       "barra ol\u00edmpica",
@@ -242,26 +279,32 @@
       "Olympiahantel",
       "olympische Langhantel",
       "\u043e\u043b\u0438\u043c\u043f\u0438\u0439\u0441\u043a\u0438\u0439 \u0433\u0440\u0438\u0444",
-      "\u043e\u043b\u0438\u043c\u043f\u0438\u0439\u0441\u043a\u0430\u044f \u0448\u0442\u0430\u043d\u0433\u0430"
+      "\u043e\u043b\u0438\u043c\u043f\u0438\u0439\u0441\u043a\u0430\u044f \u0448\u0442\u0430\u043d\u0433\u0430",
+      "\u5965\u6797\u5339\u514b\u6760\u94c3",
+      "\u30aa\u30ea\u30f3\u30d4\u30c3\u30af\u30d0\u30fc",
+      "\uc62c\ub9bc\ud53d \ubc14\ubca8"
     ]
   },
   {
     "id": "power rack",
     "aliases": [
-      "power rack",
       "power cage",
       "squat rack",
       "gabbia",
       "rack de potencia",
       "cage \u00e0 squat",
-      "rack de pot\u00eancia",
-      "\u0441\u0438\u043b\u043e\u0432\u0430\u044f \u0440\u0430\u043c\u0430"
+      "\u0441\u0438\u043b\u043e\u0432\u0430\u044f \u0440\u0430\u043c\u0430",
+      "\u6df1\u8e72\u67b6",
+      "\u30d1\u30ef\u30fc\u30e9\u30c3\u30af",
+      "\ud30c\uc6cc\ub799",
+      "rack",
+      "gabbia squat",
+      "jaula de potencia"
     ]
   },
   {
     "id": "pull-up bar",
     "aliases": [
-      "pull-up bar",
       "chin-up bar",
       "sbarra",
       "sbarra per trazioni",
@@ -272,13 +315,16 @@
       "barra fixa",
       "barra de pull-up",
       "\u0442\u0443\u0440\u043d\u0438\u043a",
-      "\u043f\u0435\u0440\u0435\u043a\u043b\u0430\u0434\u0438\u043d\u0430"
+      "\u043f\u0435\u0440\u0435\u043a\u043b\u0430\u0434\u0438\u043d\u0430",
+      "\u5355\u6760",
+      "\u61f8\u5782\u30d0\u30fc",
+      "\ud480\uc5c5\ubc14",
+      "barra para dominadas"
     ]
   },
   {
     "id": "resistance band",
     "aliases": [
-      "resistance band",
       "resistance bands",
       "elastico di resistenza",
       "banda de resistencia",
@@ -286,16 +332,19 @@
       "\u00e9lastique de musculation",
       "Widerstandsband",
       "Fitnessband",
-      "banda de resist\u00eancia",
       "el\u00e1stico",
       "\u0440\u0435\u0437\u0438\u043d\u043a\u0430 \u0434\u043b\u044f \u0444\u0438\u0442\u043d\u0435\u0441\u0430",
-      "\u044d\u0441\u043f\u0430\u043d\u0434\u0435\u0440"
+      "\u044d\u0441\u043f\u0430\u043d\u0434\u0435\u0440",
+      "\u963b\u529b\u5e26",
+      "\u30ec\u30b8\u30b9\u30bf\u30f3\u30b9\u30d0\u30f3\u30c9",
+      "\uc800\ud56d \ubc34\ub4dc",
+      "elastici",
+      "bandas el\u00e1sticas"
     ]
   },
   {
     "id": "rings",
     "aliases": [
-      "rings",
       "gymnastic rings",
       "gym rings",
       "anelli",
@@ -309,13 +358,16 @@
       "argolas",
       "argolas de gin\u00e1stica",
       "\u0433\u0438\u043c\u043d\u0430\u0441\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u043a\u043e\u043b\u044c\u0446\u0430",
-      "\u043a\u043e\u043b\u044c\u0446\u0430"
+      "\u043a\u043e\u043b\u044c\u0446\u0430",
+      "\u540a\u73af",
+      "\u4f53\u64cd\u30ea\u30f3\u30b0",
+      "\ub9c1",
+      "an\u00e9is"
     ]
   },
   {
     "id": "roller",
     "aliases": [
-      "roller",
       "foam roller",
       "rullo",
       "rullo in schiuma",
@@ -328,13 +380,15 @@
       "rolo",
       "rolo de espuma",
       "\u0440\u043e\u043b\u0438\u043a",
-      "\u043c\u0430\u0441\u0441\u0430\u0436\u043d\u044b\u0439 \u0440\u043e\u043b\u0438\u043a"
+      "\u043c\u0430\u0441\u0441\u0430\u0436\u043d\u044b\u0439 \u0440\u043e\u043b\u0438\u043a",
+      "\u6ce1\u6cab\u8f74",
+      "\u30d5\u30a9\u30fc\u30e0\u30ed\u30fc\u30e9\u30fc",
+      "\ud3fc\ub864\ub7ec"
     ]
   },
   {
     "id": "rope",
     "aliases": [
-      "rope",
       "jump rope",
       "battle rope",
       "corda",
@@ -347,13 +401,22 @@
       "Springseil",
       "corda de pular",
       "\u0441\u043a\u0430\u043a\u0430\u043b\u043a\u0430",
-      "\u043a\u0430\u043d\u0430\u0442"
+      "\u043a\u0430\u043d\u0430\u0442",
+      "\u6218\u7ef3",
+      "\u8df3\u7ef3",
+      "\u30d0\u30c8\u30eb\u30ed\u30fc\u30d7",
+      "\u7e04\u8df3\u3073",
+      "\ubc30\ud2c0\ub85c\ud504",
+      "\uc904\ub118\uae30",
+      "corda navale",
+      "cuerda de batalla",
+      "corde de combat",
+      "corda naval"
     ]
   },
   {
     "id": "rowing machine",
     "aliases": [
-      "rowing machine",
       "rower",
       "erg",
       "ergometer",
@@ -364,26 +427,32 @@
       "Ruderger\u00e4t",
       "Rudermaschine",
       "remo ergom\u00e9trico",
-      "\u0433\u0440\u0435\u0431\u043d\u043e\u0439 \u0442\u0440\u0435\u043d\u0430\u0436\u0435\u0440"
+      "\u0433\u0440\u0435\u0431\u043d\u043e\u0439 \u0442\u0440\u0435\u043d\u0430\u0436\u0435\u0440",
+      "\u5212\u8239\u673a",
+      "\u30ed\u30fc\u30a4\u30f3\u30b0\u30de\u30b7\u30f3",
+      "\ub85c\uc789\uba38\uc2e0",
+      "remo"
     ]
   },
   {
     "id": "skierg machine",
     "aliases": [
-      "skierg machine",
       "skierg",
-      "ski erg",
       "ski ergometer",
       "m\u00e1quina de esqu\u00ed",
-      "Skiergometer",
       "\u0441\u043a\u0438\u044d\u0440\u0433",
-      "\u043b\u044b\u0436\u043d\u044b\u0439 \u0442\u0440\u0435\u043d\u0430\u0436\u0435\u0440"
+      "\u043b\u044b\u0436\u043d\u044b\u0439 \u0442\u0440\u0435\u043d\u0430\u0436\u0435\u0440",
+      "\u6ed1\u96ea\u673a",
+      "\u30b9\u30ad\u30fc\u30a8\u30eb\u30b0",
+      "\uc2a4\ud0a4\uc5d0\ub974\uadf8",
+      "macchina sci",
+      "machine ski",
+      "m\u00e1quina ski"
     ]
   },
   {
     "id": "sled machine",
     "aliases": [
-      "sled machine",
       "sled",
       "prowler",
       "slitta",
@@ -392,13 +461,17 @@
       "Schlitten",
       "tren\u00f3",
       "\u0441\u0430\u043d\u0438",
-      "\u0441\u0430\u043d\u043a\u0438"
+      "\u0441\u0430\u043d\u043a\u0438",
+      "\u96ea\u6a47\u673a",
+      "\u30b9\u30ec\u30c3\u30c9",
+      "\uc2ac\ub808\ub4dc",
+      "slitta zavorrata",
+      "trineo de empuje"
     ]
   },
   {
     "id": "smith machine",
     "aliases": [
-      "smith machine",
       "multipower",
       "macchina smith",
       "m\u00e1quina smith",
@@ -406,13 +479,16 @@
       "Smith-Maschine",
       "Multipresse",
       "\u0442\u0440\u0435\u043d\u0430\u0436\u0435\u0440 \u0441\u043c\u0438\u0442\u0430",
-      "\u043c\u0430\u0448\u0438\u043d\u0430 \u0441\u043c\u0438\u0442\u0430"
+      "\u043c\u0430\u0448\u0438\u043d\u0430 \u0441\u043c\u0438\u0442\u0430",
+      "\u53f2\u5bc6\u65af\u673a",
+      "\u30b9\u30df\u30b9\u30de\u30b7\u30f3",
+      "\uc2a4\ubbf8\uc2a4 \uba38\uc2e0",
+      "smith"
     ]
   },
   {
     "id": "stability ball",
     "aliases": [
-      "stability ball",
       "swiss ball",
       "exercise ball",
       "fitball",
@@ -425,29 +501,39 @@
       "Pezziball",
       "bola su\u00ed\u00e7a",
       "\u0444\u0438\u0442\u0431\u043e\u043b",
-      "\u0448\u0432\u0435\u0439\u0446\u0430\u0440\u0441\u043a\u0438\u0439 \u043c\u044f\u0447"
+      "\u0448\u0432\u0435\u0439\u0446\u0430\u0440\u0441\u043a\u0438\u0439 \u043c\u044f\u0447",
+      "\u5065\u8eab\u7403",
+      "\u30d0\u30e9\u30f3\u30b9\u30dc\u30fc\u30eb",
+      "\uc9d0\ubcfc",
+      "palla ginnica",
+      "bola de gin\u00e1stica"
     ]
   },
   {
     "id": "stationary bike",
     "aliases": [
-      "stationary bike",
       "exercise bike",
       "spin bike",
+      "bike",
       "cyclette",
+      "bicicletta",
       "bici da camera",
       "bicicleta est\u00e1tica",
       "v\u00e9lo d'appartement",
       "v\u00e9lo stationnaire",
       "Heimtrainer",
       "bicicleta ergom\u00e9trica",
-      "\u0432\u0435\u043b\u043e\u0442\u0440\u0435\u043d\u0430\u0436\u0435\u0440"
+      "\u0432\u0435\u043b\u043e\u0442\u0440\u0435\u043d\u0430\u0436\u0435\u0440",
+      "\u52a8\u611f\u5355\u8f66",
+      "\u30a8\u30a2\u30ed\u30d0\u30a4\u30af",
+      "\uc2e4\ub0b4 \uc790\uc804\uac70",
+      "bicicleta spinning",
+      "Fahrradergometer"
     ]
   },
   {
     "id": "stepmill machine",
     "aliases": [
-      "stepmill machine",
       "stepmill",
       "stair climber",
       "stepper",
@@ -457,13 +543,17 @@
       "Treppensteiger",
       "escada infinita",
       "\u0441\u0442\u0435\u043f\u043f\u0435\u0440",
-      "\u043b\u0435\u0441\u0442\u043d\u0438\u0447\u043d\u044b\u0439 \u0442\u0440\u0435\u043d\u0430\u0436\u0435\u0440"
+      "\u043b\u0435\u0441\u0442\u043d\u0438\u0447\u043d\u044b\u0439 \u0442\u0440\u0435\u043d\u0430\u0436\u0435\u0440",
+      "\u767b\u5c71\u673a",
+      "\u30b9\u30c6\u30a2\u30af\u30e9\u30a4\u30de\u30fc",
+      "\uc2a4\ud15d\ubc00",
+      "simulador de escada",
+      "Treppenmaschine"
     ]
   },
   {
     "id": "tire",
     "aliases": [
-      "tire",
       "tyre",
       "copertone",
       "pneumatico",
@@ -472,37 +562,51 @@
       "pneu",
       "Reifen",
       "\u043f\u043e\u043a\u0440\u044b\u0448\u043a\u0430",
-      "\u0448\u0438\u043d\u0430"
+      "\u0448\u0438\u043d\u0430",
+      "\u8f6e\u80ce",
+      "\u30bf\u30a4\u30e4",
+      "\ud0c0\uc774\uc5b4",
+      "pneu de trator",
+      "\u0442\u0440\u0430\u043a\u0442\u043e\u0440\u043d\u0430\u044f \u043f\u043e\u043a\u0440\u044b\u0448\u043a\u0430"
     ]
   },
   {
     "id": "treadmill",
     "aliases": [
-      "treadmill",
+      "tapis",
       "tapis roulant",
       "cinta de correr",
       "Laufband",
       "esteira",
-      "\u0431\u0435\u0433\u043e\u0432\u0430\u044f \u0434\u043e\u0440\u043e\u0436\u043a\u0430"
+      "\u0431\u0435\u0433\u043e\u0432\u0430\u044f \u0434\u043e\u0440\u043e\u0436\u043a\u0430",
+      "\u8dd1\u6b65\u673a",
+      "\u30c8\u30ec\u30c3\u30c9\u30df\u30eb",
+      "\ud2b8\ub808\ub4dc\ubc00",
+      "cinta",
+      "passadeira",
+      "tapis de course"
     ]
   },
   {
     "id": "trap bar",
     "aliases": [
-      "trap bar",
       "hex bar",
       "bilanciere esagonale",
       "barra hexagonal",
       "barre hexagonale",
       "Hex-Stange",
       "\u0442\u0440\u044d\u043f-\u0433\u0440\u0438\u0444",
-      "\u0433\u0435\u043a\u0441\u0430\u0433\u043e\u043d\u0430\u043b\u044c\u043d\u044b\u0439 \u0433\u0440\u0438\u0444"
+      "\u0433\u0435\u043a\u0441\u0430\u0433\u043e\u043d\u0430\u043b\u044c\u043d\u044b\u0439 \u0433\u0440\u0438\u0444",
+      "\u516d\u89d2\u6760\u94c3",
+      "\u30c8\u30e9\u30c3\u30d7\u30d0\u30fc",
+      "\ud2b8\ub7a9\ubc14",
+      "bilanciere trap",
+      "barra trap"
     ]
   },
   {
     "id": "trx",
     "aliases": [
-      "trx",
       "suspension trainer",
       "suspension straps",
       "suspension training",
@@ -515,28 +619,34 @@
       "Suspensionstrainer",
       "fita de suspens\u00e3o",
       "\u0442\u0440\u0435\u043d\u0430\u0436\u0435\u0440 trx",
-      "\u043f\u0435\u0442\u043b\u0438 trx"
+      "\u043f\u0435\u0442\u043b\u0438 trx",
+      "TRX\u60ac\u6302\u8bad\u7ec3",
+      "cinghie trx",
+      "correas trx",
+      "サスペンショントレーナー",
+      "서스펜션 트레이너"
     ]
   },
   {
     "id": "upper body ergometer",
     "aliases": [
-      "upper body ergometer",
       "arm ergometer",
       "arm bike",
       "UBE",
       "ergometro per braccia",
       "erg\u00f3metro de brazos",
       "ergom\u00e8tre \u00e0 bras",
-      "Armergometer",
       "erg\u00f4metro de bra\u00e7o",
-      "\u0440\u0443\u0447\u043d\u043e\u0439 \u044d\u0440\u0433\u043e\u043c\u0435\u0442\u0440"
+      "\u0440\u0443\u0447\u043d\u043e\u0439 \u044d\u0440\u0433\u043e\u043c\u0435\u0442\u0440",
+      "\u4e0a\u80a2\u529f\u7387\u8f66",
+      "\u30a2\u30fc\u30e0\u30a8\u30eb\u30b4\u30e1\u30fc\u30bf\u30fc",
+      "\uc0c1\uccb4 \uc5d0\ub974\uace0\ubbf8\ud130",
+      "handbike"
     ]
   },
   {
     "id": "wheel roller",
     "aliases": [
-      "wheel roller",
       "ab wheel",
       "ab roller",
       "ruota per addominali",
@@ -544,7 +654,11 @@
       "roue abdominale",
       "Bauchroller",
       "roda abdominal",
-      "\u0440\u043e\u043b\u0438\u043a \u0434\u043b\u044f \u043f\u0440\u0435\u0441\u0441\u0430"
+      "\u0440\u043e\u043b\u0438\u043a \u0434\u043b\u044f \u043f\u0440\u0435\u0441\u0441\u0430",
+      "\u5065\u8179\u8f6e",
+      "\u8179\u7b4b\u30ed\u30fc\u30e9\u30fc",
+      "\ubcf5\uadfc \ub864\ub7ec",
+      "roda de abdominais"
     ]
   }
 ]

@@ -62,10 +62,14 @@ func main() {
 		&model.FactEmbedding{},
 		&model.Methodology{},
 		&model.Muscle{},
+		&model.AliasEmbedding{},
 	); err != nil {
 		log.Fatalf("Failed to migrate database: %s", err)
 	}
 
+	if err := validateAliasCoverage(); err != nil {
+		log.Fatalf("Alias coverage validation failed: %s", err)
+	}
 	if err := validateKnowledgeFiles(); err != nil {
 		log.Fatalf("Knowledge validation failed: %s", err)
 	}
@@ -112,6 +116,9 @@ func main() {
 	}
 	if err := boostrapFacts(gormDB); err != nil {
 		log.Fatalf("Failed to inject facts: %s", err)
+	}
+	if err := bootstrapAliasEmbeddings(gormDB); err != nil {
+		log.Fatalf("Failed to inject alias embeddings: %s", err)
 	}
 }
 
@@ -1102,6 +1109,7 @@ func boostrapFacts(gormDB *gorm.DB) error {
 type methodologyJSON struct {
 	ID               string                 `json:"id"`
 	Name             string                 `json:"name"`
+	Aliases          []string               `json:"aliases"`
 	Description      string                 `json:"description"`
 	DurationBased    bool                   `json:"duration_based"`
 	ExercisesPerHour model.ExerciseDensity  `json:"exercises_per_hour"`
@@ -1124,6 +1132,7 @@ func bootstrapMethodologies(gormDB *gorm.DB) error {
 		methodology := model.Methodology{
 			ID:            row.ID,
 			Name:          row.Name,
+			Aliases:       row.Aliases,
 			Description:   row.Description,
 			DurationBased: row.DurationBased,
 		}
@@ -1213,6 +1222,7 @@ func createVectorIndexes(gormDB *gorm.DB) error {
 		"CREATE INDEX IF NOT EXISTS idx_goal_embedding_hnsw ON goal_embeddings USING hnsw (embedding vector_cosine_ops)",
 		"CREATE INDEX IF NOT EXISTS idx_equipment_embedding_hnsw ON equipment_embeddings USING hnsw (embedding vector_cosine_ops)",
 		"CREATE INDEX IF NOT EXISTS idx_modifier_embedding_hnsw ON modifier_embeddings USING hnsw (embedding vector_cosine_ops)",
+		"CREATE INDEX IF NOT EXISTS idx_alias_embedding_hnsw ON alias_embeddings USING hnsw (embedding vector_cosine_ops)",
 	}
 
 	for _, idx := range indexes {
@@ -1343,6 +1353,145 @@ func validateKnowledgeFiles() error {
 			}
 			return fmt.Errorf("%s %s pairs_with %q is neither an element nor a movement relation",
 				item.kind, item.id, pair)
+		}
+	}
+	return nil
+}
+
+// aliasArea is one knowledge vocabulary whose alias rows feed
+// mention correlation: the file its rows live in and the forms
+// each row contributes (its name or ID plus its aliases).
+type aliasArea struct {
+	area string
+	file string
+}
+
+var aliasAreas = []aliasArea{
+	{"equipment", "equipment.json"},
+	{"muscle", "muscles.json"},
+	{"methodology", "methodologies.json"},
+	{"pattern", "patterns.json"},
+}
+
+// aliasRows reads one area file into entity ID to surface forms.
+func aliasRows(area aliasArea) (map[string][]string, error) {
+	bytes, err := os.ReadFile(filepath.Join("features", area.file))
+	if err != nil {
+		return nil, err
+	}
+	var rows []struct {
+		ID      string   `json:"id"`
+		Name    string   `json:"name"`
+		Aliases []string `json:"aliases"`
+	}
+	if err := json.Unmarshal(bytes, &rows); err != nil {
+		return nil, err
+	}
+	out := make(map[string][]string, len(rows))
+	for _, row := range rows {
+		forms := []string{row.ID}
+		if row.Name != "" {
+			forms = append(forms, row.Name)
+		}
+		forms = append(forms, row.Aliases...)
+		seen := make(map[string]bool, len(forms))
+		unique := forms[:0]
+		for _, form := range forms {
+			form = strings.TrimSpace(form)
+			key := strings.ToLower(form)
+			if form == "" || seen[key] {
+				continue
+			}
+			seen[key] = true
+			unique = append(unique, form)
+		}
+		out[row.ID] = unique
+	}
+	return out, nil
+}
+
+// bootstrapAliasEmbeddings embeds every alias row of every
+// vocabulary area into the generic alias table mention correlation
+// queries. The shipped JSON is canonical: the table is rebuilt
+// whole, like the other embedding tables of the pre-bootstrapped
+// image database.
+func bootstrapAliasEmbeddings(gormDB *gorm.DB) error {
+	type entry struct {
+		area, entityID, text string
+	}
+	var entries []entry
+	var texts []string
+	for _, area := range aliasAreas {
+		rows, err := aliasRows(area)
+		if err != nil {
+			return err
+		}
+		for entityID, forms := range rows {
+			for _, form := range forms {
+				entries = append(entries, entry{area.area, entityID, form})
+				texts = append(texts, form)
+			}
+		}
+	}
+	vectors, err := embedding.GenVectors(texts)
+	if err != nil {
+		return err
+	}
+	if err := gormDB.Where("1 = 1").Delete(&model.AliasEmbedding{}).Error; err != nil {
+		return err
+	}
+	rows := make([]model.AliasEmbedding, len(entries))
+	for i, e := range entries {
+		rows[i] = model.AliasEmbedding{
+			Area: e.area, EntityID: e.entityID, Text: e.text,
+			Embedding: pgvector.NewVector(vectors[i]),
+		}
+	}
+	return gormDB.CreateInBatches(rows, 500).Error
+}
+
+// validateAliasCoverage guards the ten-language alias coverage of
+// the small vocabularies: every equipment, muscle, methodology and
+// pattern row carries at least ten alias forms, including forms in
+// the CJK scripts, so correlation never silently loses a language
+// the catalog claims to carry.
+func validateAliasCoverage() error {
+	for _, area := range aliasAreas {
+		if area.area == "exercise" {
+			continue
+		}
+		rows, err := aliasRows(area)
+		if err != nil {
+			return err
+		}
+		for entityID, forms := range rows {
+			// forms include the entity ID, the English form
+			if len(forms) < 10 {
+				return fmt.Errorf("%s %s carries %d alias forms, want ten-language coverage", area.area, entityID, len(forms))
+			}
+			scripts := map[string]bool{}
+			for _, form := range forms {
+				for _, r := range form {
+					switch {
+					case r >= 0x4E00 && r <= 0x9FFF:
+						// kanji and hanzi share the CJK block: one
+						// form can serve both languages
+						scripts["zh"] = true
+						scripts["ja"] = true
+					case r >= 0x3040 && r <= 0x30FF:
+						scripts["ja"] = true
+					case r >= 0xAC00 && r <= 0xD7AF:
+						scripts["ko"] = true
+					case r >= 0x0400 && r <= 0x04FF:
+						scripts["ru"] = true
+					}
+				}
+			}
+			for _, script := range []string{"zh", "ja", "ko", "ru"} {
+				if !scripts[script] {
+					return fmt.Errorf("%s %s carries no %s alias form", area.area, entityID, script)
+				}
+			}
 		}
 	}
 	return nil
