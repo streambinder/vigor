@@ -29,7 +29,7 @@ Output a JSON object with:
 
 Rules:
 - Use only exercise IDs from the provided lists — never invent IDs
-- Annotations in parentheses are metadata, not part of the ID: weighted, timer-only, reps-only, recent, type and flags, a d-prefixed difficulty (d0 easiest, d100 hardest), equipment, and form cues where present
+- Annotations in parentheses are metadata, not part of the ID: weighted, timer-only, reps-only, recent, type and flags, a d-prefixed difficulty (d0 easiest, d100 hardest), and equipment
 - Difficulty bounds and equipment availability are already enforced before the pool reaches you — use the metadata to judge fit between near-equal options
 `)
 	if exerciseType != "" {

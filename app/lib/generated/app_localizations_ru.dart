@@ -927,9 +927,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get instructions => 'Инструкции';
 
   @override
-  String get cues => 'Подсказки';
-
-  @override
   String get howWasYourTraining => 'Как прошла тренировка?';
 
   @override

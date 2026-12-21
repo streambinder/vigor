@@ -2,8 +2,10 @@ package main
 
 import (
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/streambinder/vigor/model"
@@ -466,5 +468,136 @@ func TestMappedKnowledgeCore(t *testing.T) {
 		if !accounted[id] {
 			t.Errorf("mapped fact %s is not accounted in the ledger", id)
 		}
+	}
+}
+
+// exerciseCatalogViolations checks the raw catalog records for the
+// cycle 026 single-field contract. It reads raw JSON maps on
+// purpose: struct decoding silently drops unknown keys, so only
+// the raw records prove no leftover cues key ships.
+func exerciseCatalogViolations(raw []byte) ([]string, error) {
+	var records []map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &records); err != nil {
+		return nil, err
+	}
+	var violations []string
+	for i, record := range records {
+		id := fmt.Sprintf("record %d", i)
+		var rawID string
+		if err := json.Unmarshal(record["id"], &rawID); err == nil && rawID != "" {
+			id = rawID
+		}
+		if _, ok := record["cues"]; ok {
+			violations = append(violations,
+				fmt.Sprintf("exercise %s still carries a cues key", id))
+		}
+		rawInstructions, ok := record["instructions"]
+		if !ok {
+			violations = append(violations,
+				fmt.Sprintf("exercise %s carries no instructions key", id))
+			continue
+		}
+		var instructions []string
+		if err := json.Unmarshal(rawInstructions, &instructions); err != nil {
+			violations = append(violations,
+				fmt.Sprintf("exercise %s instructions do not decode: %v", id, err))
+			continue
+		}
+		if len(instructions) == 0 {
+			violations = append(violations,
+				fmt.Sprintf("exercise %s carries empty instructions", id))
+		}
+		for step, instruction := range instructions {
+			if strings.TrimSpace(instruction) == "" {
+				violations = append(violations, fmt.Sprintf(
+					"exercise %s instruction step %d is blank", id, step+1))
+			}
+		}
+	}
+	return violations, nil
+}
+
+// TestExerciseCatalogSingleInstructionField guards cycle 026 (R6):
+// every one of the 1,492 catalog records carries non-empty
+// instructions and no cues key. The merged instruction text is the
+// only exercise guidance field.
+func TestExerciseCatalogSingleInstructionField(t *testing.T) {
+	raw, err := os.ReadFile("features/exercises.json")
+	if err != nil {
+		t.Fatalf("read features/exercises.json: %v", err)
+	}
+	var records []json.RawMessage
+	if err := json.Unmarshal(raw, &records); err != nil {
+		t.Fatalf("unmarshal features/exercises.json: %v", err)
+	}
+	if len(records) != 1492 {
+		t.Errorf("catalog carries %d exercises, want 1492", len(records))
+	}
+	violations, err := exerciseCatalogViolations(raw)
+	if err != nil {
+		t.Fatalf("check features/exercises.json: %v", err)
+	}
+	for _, violation := range violations {
+		t.Error(violation)
+	}
+}
+
+// TestExerciseCatalogGuardRejectsLeftoverCues proves the guard
+// above fails on the records it exists to catch: a leftover cues
+// key, missing or empty instructions, and a blank step. A clean
+// record passes.
+func TestExerciseCatalogGuardRejectsLeftoverCues(t *testing.T) {
+	cases := []struct {
+		name string
+		raw  string
+		want string
+	}{
+		{
+			name: "leftover cues key",
+			raw:  `[{"id":"fake-press","instructions":["press up"],"cues":["brace"]}]`,
+			want: "still carries a cues key",
+		},
+		{
+			name: "empty cues key still counts",
+			raw:  `[{"id":"fake-press","instructions":["press up"],"cues":[]}]`,
+			want: "still carries a cues key",
+		},
+		{
+			name: "missing instructions",
+			raw:  `[{"id":"fake-press"}]`,
+			want: "carries no instructions key",
+		},
+		{
+			name: "empty instructions",
+			raw:  `[{"id":"fake-press","instructions":[]}]`,
+			want: "carries empty instructions",
+		},
+		{
+			name: "blank instruction step",
+			raw:  `[{"id":"fake-press","instructions":["press up","  "]}]`,
+			want: "instruction step 2 is blank",
+		},
+		{
+			name: "clean record",
+			raw:  `[{"id":"fake-press","instructions":["brace, then press up"]}]`,
+			want: "",
+		},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			violations, err := exerciseCatalogViolations([]byte(tc.raw))
+			if err != nil {
+				t.Fatalf("check fixture: %v", err)
+			}
+			if tc.want == "" {
+				if len(violations) != 0 {
+					t.Errorf("clean record flagged: %v", violations)
+				}
+				return
+			}
+			if len(violations) != 1 || !strings.Contains(violations[0], tc.want) {
+				t.Errorf("violations = %v, want one containing %q", violations, tc.want)
+			}
+		})
 	}
 }

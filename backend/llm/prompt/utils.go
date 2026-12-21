@@ -136,7 +136,7 @@ func workStructureFacts(load pipeline.LoadProgramming, exercises pipeline.Exerci
 // exerciseParens builds the parenthetical metadata printed after a pool
 // candidate ID: the lead part (the annotations for a work candidate, the
 // primary muscle for a warmup or cooldown candidate), then the difficulty
-// marker, the equipment list, and the form cues, joined by a middle dot.
+// marker and the equipment list, joined by a middle dot.
 // A difficulty of zero is the unrated default and renders no marker. The
 // result is empty when no part has anything to show.
 func exerciseParens(ex model.Exercise, lead string) string {
@@ -149,9 +149,6 @@ func exerciseParens(ex model.Exercise, lead string) string {
 	}
 	if len(ex.Equipment) > 0 {
 		parts = append(parts, strings.Join(ex.Equipment, ", "))
-	}
-	if len(ex.Cues) > 0 {
-		parts = append(parts, "cues: "+strings.Join(ex.Cues, "; "))
 	}
 	return strings.Join(parts, " · ")
 }

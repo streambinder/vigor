@@ -11,10 +11,7 @@ import '../services/service_locator.dart';
 import '../theme/liquid_glass_theme.dart';
 import '../utils/platform_helper.dart';
 import '../widgets/adaptive/adaptive.dart';
-import '../widgets/button_group.dart';
 import '../widgets/exercise_player_view.dart';
-
-enum _ExerciseTab { cues, instructions }
 
 class ExerciseModal {
   static void show(BuildContext context, Exercise exercise) {
@@ -52,7 +49,6 @@ class _ExerciseModalContent extends StatefulWidget {
 }
 
 class _ExerciseModalContentState extends State<_ExerciseModalContent> {
-  late _ExerciseTab _selectedTab;
   late final Future<Map<String, ExerciseStillVariants>> _stillsFuture;
   late final Future<Map<String, String>> _animatedFuture;
   bool _showPlayer = false;
@@ -60,10 +56,6 @@ class _ExerciseModalContentState extends State<_ExerciseModalContent> {
   @override
   void initState() {
     super.initState();
-    // default to cues when available, otherwise instructions
-    _selectedTab = widget.exercise.cues.isNotEmpty
-        ? _ExerciseTab.cues
-        : _ExerciseTab.instructions;
     _stillsFuture = widget.playerService.stills();
     _animatedFuture = widget.playerService.animatedExercises();
   }
@@ -72,9 +64,7 @@ class _ExerciseModalContentState extends State<_ExerciseModalContent> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final exercise = widget.exercise;
-    final hasCues = exercise.cues.isNotEmpty;
     final hasInstructions = exercise.instructions.isNotEmpty;
-    final showTabs = hasCues && hasInstructions;
 
     return Container(
       constraints: const BoxConstraints(maxWidth: 600),
@@ -165,44 +155,10 @@ class _ExerciseModalContentState extends State<_ExerciseModalContent> {
                           ? LiquidGlassTheme.headlineStyle.copyWith(fontSize: 22)
                           : Theme.of(context).textTheme.headlineSmall,
                     ),
-                    if (hasCues || hasInstructions) ...[
+                    if (hasInstructions) ...[
                       const SizedBox(height: 16),
-                      if (showTabs) ...[
-                        SizedBox(
-                          width: double.infinity,
-                          child: ExpressiveButtonGroup<_ExerciseTab>(
-                            items: [
-                              ExpressiveButtonGroupItem(
-                                value: _ExerciseTab.cues,
-                                label: Text(
-                                  l10n.cues,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                              ExpressiveButtonGroupItem(
-                                value: _ExerciseTab.instructions,
-                                label: Text(
-                                  l10n.instructions,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                            ],
-                            selected: _selectedTab,
-                            onSelected: (tab) => setState(() => _selectedTab = tab),
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-                      ],
-                      if (!showTabs && hasInstructions)
-                        _buildSectionHeader(context, l10n.instructions),
-                      if (!showTabs && hasCues)
-                        _buildSectionHeader(context, l10n.cues),
-                      if (_selectedTab == _ExerciseTab.cues && hasCues)
-                        _buildCuesList(exercise.cues, context),
-                      if (_selectedTab == _ExerciseTab.instructions && hasInstructions)
-                        _buildInstructionsList(exercise.instructions, context),
+                      _buildSectionHeader(context, l10n.instructions),
+                      _buildInstructionsList(exercise.instructions, context),
                     ],
                     const SizedBox(height: 16),
                     Align(
@@ -263,38 +219,6 @@ class _ExerciseModalContentState extends State<_ExerciseModalContent> {
                   fontWeight: FontWeight.bold,
                 ),
       ),
-    );
-  }
-
-  Widget _buildCuesList(List<String> cues, BuildContext context) {
-    return Column(
-      children: cues.map((cue) => Padding(
-        padding: const EdgeInsets.only(bottom: 8.0),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(
-              width: 24,
-              child: Text(
-                '•',
-                style: VigorTypography.label.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: VigorColors.indigoAdaptive(context),
-                ),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                cue,
-                style: PlatformHelper.useLiquidGlass
-                    ? LiquidGlassTheme.bodyStyle
-                    : Theme.of(context).textTheme.bodyMedium,
-              ),
-            ),
-          ],
-        ),
-      )).toList(),
     );
   }
 

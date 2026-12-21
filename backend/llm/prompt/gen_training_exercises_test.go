@@ -79,7 +79,7 @@ func TestNodeExercisesUserCandidateMetadata(t *testing.T) {
 	full := model.Exercise{
 		ID: "barbell-bench-press", Muscles: []string{"chest"},
 		Equipment: []string{"barbell", "bench"}, Difficulty: 55,
-		Cues: []string{"touch chest", "pause briefly"}, Mode: "reps",
+		Instructions: []string{"lower the bar to the chest", "press up"}, Mode: "reps",
 		Type: "free_weights", Flags: []string{"unilateral"},
 		Mechanic: "compound", Force: "push", MovementPattern: []string{"Push"},
 		PrimaryMuscles: []string{"chest"}, SecondaryMuscles: []string{"arms"},
@@ -88,7 +88,7 @@ func TestNodeExercisesUserCandidateMetadata(t *testing.T) {
 	bare := model.Exercise{ID: "burpee", Muscles: []string{"full body"}}
 	warmup := model.Exercise{
 		ID: "arm-circles", Muscles: []string{"shoulders"}, Difficulty: 10,
-		Cues: []string{"small circles"},
+		Instructions: []string{"circle the arms slowly"},
 	}
 	cooldown := model.Exercise{ID: "chest-stretch", Muscles: []string{"chest"}, Difficulty: 5}
 
@@ -104,9 +104,9 @@ func TestNodeExercisesUserCandidateMetadata(t *testing.T) {
 	)
 
 	for _, want := range []string{
-		"barbell-bench-press (weighted, reps-only, type:free_weights, compound, push, Push, primary chest, secondary arms, unilateral · d55 · barbell, bench · cues: touch chest; pause briefly)",
+		"barbell-bench-press (weighted, reps-only, type:free_weights, compound, push, Push, primary chest, secondary arms, unilateral · d55 · barbell, bench)",
 		"push-up (d30)",
-		"arm-circles (shoulders · d10 · cues: small circles)",
+		"arm-circles (shoulders · d10)",
 		"chest-stretch (chest · d5)",
 	} {
 		if !strings.Contains(out, want) {
@@ -116,12 +116,25 @@ func TestNodeExercisesUserCandidateMetadata(t *testing.T) {
 	if strings.Contains(out, "burpee (") {
 		t.Errorf("bare candidate gained a parenthetical:\n%s", out)
 	}
+	// Cycle 026 (R7): the selection parenthetical carries no form
+	// guidance segment and no instruction excerpt replaces it, even
+	// for candidates whose instructions are populated.
+	for _, absent := range []string{
+		"cues:", "lower the bar to the chest", "circle the arms slowly",
+	} {
+		if strings.Contains(out, absent) {
+			t.Errorf("selection prompt carries removed segment %q in:\n%s", absent, out)
+		}
+	}
 }
 
 func TestNodeExercisesSystemMetadataRule(t *testing.T) {
 	out := NodeExercisesSystem(false, 5, 8, false, "", "", nil)
 	if !strings.Contains(out, "a d-prefixed difficulty (d0 easiest, d100 hardest)") {
 		t.Fatalf("metadata line missing from exercises system prompt:\n%s", out)
+	}
+	if strings.Contains(out, "form cues") {
+		t.Fatalf("removed cues segment still described in exercises system prompt:\n%s", out)
 	}
 	if !strings.Contains(out, "already enforced before the pool reaches you") {
 		t.Fatalf("metadata role line missing from exercises system prompt:\n%s", out)

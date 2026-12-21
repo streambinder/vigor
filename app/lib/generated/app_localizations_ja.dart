@@ -911,9 +911,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get instructions => '手順';
 
   @override
-  String get cues => 'ポイント';
-
-  @override
   String get howWasYourTraining => 'トレーニングはいかがでしたか？';
 
   @override

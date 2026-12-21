@@ -941,9 +941,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get instructions => 'Anleitung';
 
   @override
-  String get cues => 'Hinweise';
-
-  @override
   String get howWasYourTraining => 'Wie war dein Training?';
 
   @override

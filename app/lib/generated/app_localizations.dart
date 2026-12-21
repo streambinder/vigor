@@ -1812,12 +1812,6 @@ abstract class AppLocalizations {
   /// **'Instructions'**
   String get instructions;
 
-  /// No description provided for @cues.
-  ///
-  /// In en, this message translates to:
-  /// **'Cues'**
-  String get cues;
-
   /// No description provided for @howWasYourTraining.
   ///
   /// In en, this message translates to:

@@ -932,9 +932,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get instructions => 'Instruções';
 
   @override
-  String get cues => 'Dicas';
-
-  @override
   String get howWasYourTraining => 'Como foi o teu treino?';
 
   @override

@@ -940,9 +940,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get instructions => 'Instructions';
 
   @override
-  String get cues => 'Conseils';
-
-  @override
   String get howWasYourTraining => 'Comment s\'est passé ton entraînement ?';
 
   @override
