@@ -1,0 +1,17 @@
+{
+  "name": "Estiramiento de vaca",
+  "instructions": [
+    "Empieza a cuatro patas con las manos bajo los hombros y las rodillas bajo las caderas",
+    "Inhala mientras dejas caer el abdomen hacia el suelo, arqueando la espalda",
+    "Levanta la cabeza y el coxis hacia el techo",
+    "Junta los omóplatos y abre el pecho",
+    "Mantén durante una respiración, luego vuelve a la posición neutra y repite"
+  ],
+  "aliases": [
+    "cow estiramiento"
+  ],
+  "sourceHash": {
+    "name": "f912a5ae7fe7158c078ca856170742e297b2a1866d1c5900c3c0274d927dfa9c",
+    "instructions": "bea54a3f24ec67a9d7d36300173d1559561a56d022c79b3e3358813f44eeb8a4"
+  }
+}

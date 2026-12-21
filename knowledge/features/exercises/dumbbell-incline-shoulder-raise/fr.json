@@ -1,0 +1,18 @@
+{
+  "name": "Élévation des épaules inclinée avec haltères",
+  "instructions": [
+    "Règle un banc incliné à un angle de 45 degrés et assieds-toi dessus avec un haltère dans chaque main, paumes vers le bas",
+    "Pose les haltères sur les cuisses et allonge-toi en arrière sur le banc",
+    "Utilise les cuisses pour aider à lever les haltères à hauteur des épaules, puis tourne les poignets pour que les paumes soient vers l'avant",
+    "Expire et lève lentement les haltères au-dessus de la tête, en gardant les coudes légèrement fléchis",
+    "Fais une pause un instant en haut, puis inspire et abaisse lentement les haltères à hauteur des épaules",
+    "Répète pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère incliné épaule élévation"
+  ],
+  "sourceHash": {
+    "name": "4a92dcd233e525975dee2ae07d32fe2cf4ebb1bf80767536ee58bd1cd5f4a7af",
+    "instructions": "02da3291bb152d9a415f6dad033accba31ec68b2d6e156a56ff5442c55b4f9a7"
+  }
+}

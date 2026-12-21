@@ -1,0 +1,31 @@
+{
+  "id": "dumbbell-high-curl",
+  "name": "Dumbbell High Curl",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand up straight with a dumbbell in each hand, palms facing forward.",
+    "Keep your elbows pinned at your sides and your upper arms stationary.",
+    "Curl the dumbbells as high as possible while contracting your biceps, without swinging the weights.",
+    "Pause for a moment at the top and squeeze your biceps.",
+    "Slowly lower the dumbbells back to the starting position."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

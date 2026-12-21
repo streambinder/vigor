@@ -1,0 +1,18 @@
+{
+  "name": "Alternating Bear Crawl",
+  "instructions": [
+    "Starte im Vierfüßlerstand mit deinen Händen direkt unter deinen Schultern und deinen Knie direkt unter deinen Hüften",
+    "Hebe deine Knie leicht vom Boden ab, halte deinen Rücken flach und deinen Core angespannt",
+    "Bewege deine rechte Hand und deinen linken Fuß gleichzeitig nach vorne, gefolgt von deiner linken Hand und deinem rechten Fuß",
+    "Krieche weiter nach vorne, wechsle deine Hand- und Fußbewegungen ab",
+    "Behalte ein gleichmäßiges Tempo bei und halte deinen Core während der gesamten Übung fest",
+    "(abwechselnde Variante) Fahre für die gewünschte Distanz oder Zeit fort"
+  ],
+  "aliases": [
+    "abwechselnd bear Krabbeln"
+  ],
+  "sourceHash": {
+    "name": "6394fd038e13a3f2f2e51a366ae68d75ec61664c4cb2066aae6cfe3326821317",
+    "instructions": "850629466a227468fc42f5eb4bee95fa645bcd8fe7136f918a4460ba0f3c0a88"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Rollout com roda assistido com faixa elástica",
+  "instructions": [
+    "Ajoelhe-se no chão e segure as manoplas da faixa elástica com as duas mãos, palmas viradas para baixo",
+    "Coloque a faixa elástica no chão na frente de você e posicione as mãos afastados na largura dos ombros",
+    "Contraia o core e role a roda lentamente para a frente, estendendo o corpo o máximo que puder mantendo o controle",
+    "Faça uma pausa por um momento no ponto mais distante, depois role a roda lentamente de volta em direção aos joelhos para volte à posição inicial",
+    "repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "elástico assistido roda"
+  ],
+  "sourceHash": {
+    "name": "15fe76e1b90fc765183bdef6066e280563111768b66320c98736b42c7e89c82b",
+    "instructions": "a88af8fe7d715a0efb05d30bf613fb0443e0e73776f5adcd83fe2194b1310382"
+  }
+}

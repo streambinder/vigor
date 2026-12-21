@@ -1,0 +1,33 @@
+{
+  "id": "rocking-hip-circles",
+  "name": "Rocking Hip Circles",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hip Abduction",
+    "Mobility"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Start on all fours with hands under shoulders and knees under hips",
+    "Keeping your arms stable, begin making circles with your hips",
+    "Move forward, to the side, back, and around in a smooth circular motion",
+    "Perform circles in one direction, then reverse",
+    "Keep your core engaged and movements controlled throughout"
+  ],
+  "difficulty": 20,
+  "is_mobility": true,
+  "mode": "either"
+}

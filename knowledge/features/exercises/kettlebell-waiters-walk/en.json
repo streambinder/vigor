@@ -1,0 +1,33 @@
+{
+  "id": "kettlebell-waiters-walk",
+  "name": "Kettlebell Waiters Walk",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "core"
+  ],
+  "movementPattern": [
+    "Carry"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Hold kettlebell overhead with one arm",
+    "Walk forward maintaining overhead lockout",
+    "Keep shoulder packed down",
+    "Switch sides after distance"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "duration"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Belt squat",
+  "instructions": [
+    "Attacca la cintura al pacco pesi intorno alle anche.",
+    "Stai in piedi sulle piattaforme con i piedi larghi, mantenendo il petto in fuori e il core contratto.",
+    "Scendi in squat con il peso appeso alla cintura, spingendo le ginocchia in fuori sopra le punte dei piedi.",
+    "Spingi da tutto il piede per tornare in piedi, risparmiando alla zona lombare la compressione."
+  ],
+  "aliases": [
+    "cintura squat"
+  ],
+  "sourceHash": {
+    "name": "497c61ffe372bf503f5e346feae76c9335d8fe6c7f6ebe5206f5e73e687b9689",
+    "instructions": "77a9cff1cc9e79f6c8a142595dc23e452a5944b0f4c58050aa28f1a680a94edf"
+  }
+}

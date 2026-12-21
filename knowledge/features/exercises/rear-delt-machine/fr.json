@@ -1,0 +1,16 @@
+{
+  "name": "Machine deltoïdes postérieurs",
+  "instructions": [
+    "S'asseoir face au coussin avec les poignées devant soi.",
+    "Tirer les poignées en arrière dans un mouvement d'écarté inversé, en menant avec les coudes écartés sur les côtés.",
+    "Contracter fort les deltoïdes postérieurs et les omoplates à la contraction.",
+    "Ramener les poignées de façon contrôlée."
+  ],
+  "aliases": [
+    "arrière deltoïde machine"
+  ],
+  "sourceHash": {
+    "name": "71a0ce90da38a84f8dfdb541042124e487c11813aff5108534a191b5f3824526",
+    "instructions": "a93f5cea51abfab4da5776358d83230c306ee6cb04ff97bc3890f00dad47c3c4"
+  }
+}

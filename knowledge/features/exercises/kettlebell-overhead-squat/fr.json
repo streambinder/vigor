@@ -1,0 +1,16 @@
+{
+  "name": "Squat overhead kettlebell",
+  "instructions": [
+    "Poussez le kettlebell au-dessus de la tête avec un bras et verrouillez le coude.",
+    "Gainez la sangle abdominale et gardez la poitrine sortie avec le buste droit.",
+    "Descendez en squat en gardant le bras verrouillé, en poussant les genoux vers l'extérieur au-dessus des orteils.",
+    "Poussez dans tout le pied pour vous relever, en gardant le kettlebell au-dessus de la tête."
+  ],
+  "aliases": [
+    "kettlebell au-dessus de la tête squat"
+  ],
+  "sourceHash": {
+    "name": "f9333273dff36452ea3a3c2b504ae5ca2c48e803edae442319425742a3740e4d",
+    "instructions": "31aef37cda15fa116a5e835865f0b58abf2db39f928ae5799a7b2929fad5e57a"
+  }
+}

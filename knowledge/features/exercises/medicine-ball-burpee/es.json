@@ -1,0 +1,16 @@
+{
+  "name": "Burpee con balón medicinal",
+  "instructions": [
+    "Ponte de pie sujetando el balón en el pecho",
+    "Haz una sentadilla y coloca el balón en el suelo",
+    "Salta con los pies hacia atrás hasta plancha sobre el balón",
+    "Salta con los pies hacia adelante, recoge el balón y salta hacia arriba"
+  ],
+  "aliases": [
+    "balón medicinal balón burpee"
+  ],
+  "sourceHash": {
+    "name": "c3437d9032af6759f838e64c3bd689c77f95c0eb43e6967af94aecd77d966d08",
+    "instructions": "d3f70225a3c8a232d9034b698dccf2ce348aaf898636710613b30c14c5ee66c3"
+  }
+}

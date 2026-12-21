@@ -1,0 +1,29 @@
+{
+  "id": "cow-stretch",
+  "name": "Cow Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Start on all fours with hands under shoulders and knees under hips",
+    "Inhale as you drop your belly toward the floor, arching your back",
+    "Lift your head and tailbone toward the ceiling",
+    "Draw your shoulder blades together and open your chest",
+    "Hold for a breath, then return to neutral and repeat"
+  ],
+  "difficulty": 20,
+  "is_mobility": true,
+  "mode": "duration"
+}

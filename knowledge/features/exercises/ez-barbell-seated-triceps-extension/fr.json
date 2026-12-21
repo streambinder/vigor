@@ -1,0 +1,17 @@
+{
+  "name": "Extension triceps assise à la barre EZ",
+  "instructions": [
+    "Asseyez-vous sur un banc, le dos droit et les pieds à plat au sol.",
+    "Tenez la barre EZ avec une prise en pronation, les mains écartées à largeur d'épaules.",
+    "Levez la barre au-dessus de la tête, en tendant complètement vos bras.",
+    "En gardant le haut des bras immobile, contrôlez le retour en descendant la barre derrière votre tête en fléchissant vos coudes.",
+    "Faites une pause un instant, puis levez la barre pour revenir à la position de départ en tendant vos bras et contractez fort vos triceps en extension complète."
+  ],
+  "aliases": [
+    "ez barre assis triceps extension"
+  ],
+  "sourceHash": {
+    "name": "897b64c615e47537d01481cef8796ccab558fc770e7ecc26cd3b650df669a703",
+    "instructions": "8823e43e42ab3f41c5c407f904eddf8878c46573ec68cf08703815bb275cb06f"
+  }
+}

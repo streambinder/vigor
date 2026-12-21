@@ -1,0 +1,16 @@
+{
+  "name": "Squat haltères sur les orteils",
+  "instructions": [
+    "Tenez-vous debout en tenant des haltères avec les talons surélevés sur un disque ou un bloc",
+    "Descendez en squat en gardant le buste droit",
+    "Poussez dans l'avant de vos pieds pour vous relever",
+    "Maintenez la surélévation des talons pendant tout l'exercice"
+  ],
+  "aliases": [
+    "haltère squat pointes de pied"
+  ],
+  "sourceHash": {
+    "name": "8a9a2e42b153584aef967d2217b3965e51c1836739980e820bc406d4124e0ae2",
+    "instructions": "db0eedb26dae980d18f00e5dcfb5c2dbdb5406991306086a3d910f372b48b651"
+  }
+}

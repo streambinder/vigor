@@ -1,0 +1,16 @@
+{
+  "name": "Curl bayesiano en polea",
+  "instructions": [
+    "Coloca la polea baja detrás de ti.",
+    "Sostén el agarre con el brazo detrás del cuerpo.",
+    "Flexiona la mano hacia el hombro, manteniendo el codo atrás y sin balancear el peso.",
+    "Aprieta arriba, luego vuelve con control."
+  ],
+  "aliases": [
+    "polea bayesian curl"
+  ],
+  "sourceHash": {
+    "name": "c1860de48bed46129938405eb7debb698cdbdad8a9822794c5add3e548c81c39",
+    "instructions": "837beb4f676c1dbd5b6c069253137d3c260ccd73eebda6adabf675f5937d8b8c"
+  }
+}

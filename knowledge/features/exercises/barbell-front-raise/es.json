@@ -1,0 +1,16 @@
+{
+  "name": "Elevación frontal con barra",
+  "instructions": [
+    "Colócate de pie con los pies a la anchura de los hombros.",
+    "Sujeta una barra al frente de los muslos con un agarre prono.",
+    "Mantén los brazos rectos y sube la barra hacia adelante y hacia arriba sin balancearla hasta que alcance la altura de los hombros.",
+    "Haz una pausa un momento en la parte superior y luego baja lentamente la barra de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "barra frontal elevación"
+  ],
+  "sourceHash": {
+    "name": "dc39b5bf19b221b2cd6551769da7651e17a3af9037aa29cd8736bedcb1a85e85",
+    "instructions": "de583a1a78ea29c04fdd974e58ffa6ae02c92e5636910aea51d51d2d20f2bf76"
+  }
+}

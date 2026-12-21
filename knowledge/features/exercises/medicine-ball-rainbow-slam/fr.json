@@ -1,0 +1,13 @@
+{
+  "name": "Slam arc-en-ciel avec medecine ball",
+  "instructions": [
+    "Tenir le ballon au-dessus de la tête d'un côté",
+    "Décrire un arc avec le ballon au-dessus de la tête et le claquer de l'autre côté",
+    "Ramasser et inverser l'arc",
+    "Continuer en alternance d'un côté à l'autre"
+  ],
+  "sourceHash": {
+    "name": "1098df03a1177ddabdc3c081c0a75af391c7171018f08b6cea51955cee9e1a0c",
+    "instructions": "15623846cfe450d4483d4eda59988b1c93fbe6392b1b2f0d5d394297edf6937b"
+  }
+}

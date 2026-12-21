@@ -1,0 +1,16 @@
+{
+  "name": "Shrug à la poulie",
+  "instructions": [
+    "Tenez-vous debout face à la poulie, pieds écartés à largeur d'épaules.",
+    "Saisissez les poignées de la poulie en prise en pronation et laissez les bras pendre devant vous.",
+    "Gardez les bras tendus, haussez les épaules droit vers les oreilles, sans les faire rouler.",
+    "Tenez la contraction forte en haut un instant, puis abaissez lentement les épaules, en contrôlant la descente."
+  ],
+  "aliases": [
+    "poulie haussement d'épaules"
+  ],
+  "sourceHash": {
+    "name": "3aca4ac3c8e4d3520439a7c78f88918da5e9e5b1843631981d8368d5c6763653",
+    "instructions": "5db0e680698214eb36b25dc9c95e9620d11fccd228acf9a0624bc98381559aa6"
+  }
+}

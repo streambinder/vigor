@@ -1,0 +1,16 @@
+{
+  "name": "Dips inversés",
+  "instructions": [
+    "Se placer entre deux barres parallèles avec les bras complètement tendus et le corps droit.",
+    "Descendre le corps en pliant les coudes, en les gardant orientés vers l'arrière, jusqu'à ce que les bras soient parallèles au sol.",
+    "Faire une pause un instant en bas.",
+    "Pousser pour revenir à la position de départ en tendant les bras."
+  ],
+  "aliases": [
+    "inversé dips"
+  ],
+  "sourceHash": {
+    "name": "84fd24026ad0efc459260166d004aa17627dca4f4edd1a5da60af898347ad766",
+    "instructions": "381fe53f49c88eb817c072df6c835a9e75d6bc8d60850368125c66ff95150f17"
+  }
+}

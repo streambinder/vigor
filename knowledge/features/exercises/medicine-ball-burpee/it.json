@@ -1,0 +1,16 @@
+{
+  "name": "Burpee con palla medica",
+  "instructions": [
+    "Stai in piedi tenendo la palla al petto",
+    "Fai uno squat e posiziona la palla a terra",
+    "Salta con i piedi indietro in plank sulla palla",
+    "Salta con i piedi in avanti, raccogli la palla e salta in alto"
+  ],
+  "aliases": [
+    "palla medica palla burpee"
+  ],
+  "sourceHash": {
+    "name": "c3437d9032af6759f838e64c3bd689c77f95c0eb43e6967af94aecd77d966d08",
+    "instructions": "d3f70225a3c8a232d9034b698dccf2ce348aaf898636710613b30c14c5ee66c3"
+  }
+}

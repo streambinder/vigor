@@ -1,0 +1,16 @@
+{
+  "name": "Rowing inversé genoux fléchis",
+  "instructions": [
+    "Installez une barre à hauteur de taille et allongez-vous en dessous.",
+    "Saisissez la barre en prise en pronation, légèrement plus écartée que la largeur d'épaules, avec les talons au sol et le corps droit.",
+    "Tirez les pectoraux vers le haut en direction de la barre, en gardant la poitrine sortie et en contractant fort les omoplates l'une vers l'autre.",
+    "Faites une pause un instant en haut, puis descendez lentement le corps jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "inversé tirage fléchi genoux"
+  ],
+  "sourceHash": {
+    "name": "a4085577b300c43aea0b988371bbd8940c1ffc34dfbcff32df7d39f9ef628143",
+    "instructions": "dff322cb215c381367a84b00630db16c0efd5a899c4b639bb69a849b1d421383"
+  }
+}

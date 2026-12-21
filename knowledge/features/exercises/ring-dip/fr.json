@@ -1,0 +1,16 @@
+{
+  "name": "Dips aux anneaux",
+  "instructions": [
+    "Saisissez les anneaux et soulevez votre corps en maintien en appui.",
+    "Gardez les anneaux et les coudes près du corps.",
+    "Contrôlez la descente en descendant par flexion des coudes jusqu'à 90 degrés ; ne vous laissez pas tomber.",
+    "Repoussez jusqu'au maintien en appui et tournez les anneaux vers l'extérieur en position haute pour un verrouillage complet."
+  ],
+  "aliases": [
+    "anneau dips"
+  ],
+  "sourceHash": {
+    "name": "f89f3e02cc5f6b03125bdb4a3e0af9fb759adb7ec898040d0b1a989f26cc7932",
+    "instructions": "7ef65ddcfcc1770b095fff3c3da81b6fbcbad73c2fb57696b354627246ba6893"
+  }
+}

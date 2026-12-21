@@ -1,0 +1,34 @@
+{
+  "id": "dumbbell-lying-supination-on-floor",
+  "name": "Dumbbell Lying Supination On Floor",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Rotation"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Lie flat on your back on the floor with your legs extended and your arms by your sides, holding a dumbbell in each hand",
+    "Rotate your palms to face up, keeping your elbows close to your sides",
+    "Slowly curl the dumbbells towards your shoulders, squeezing your forearms",
+    "Pause for a moment at the top, then slowly lower the dumbbells back down to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "either"
+}

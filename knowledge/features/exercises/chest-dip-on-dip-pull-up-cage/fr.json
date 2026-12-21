@@ -1,0 +1,18 @@
+{
+  "name": "Dips pectoraux (sur cage à dips et tractions)",
+  "instructions": [
+    "Réglez les barres à dips à une hauteur qui vous permet de les saisir confortablement.",
+    "Tenez-vous debout entre les barres et placez vos mains sur chaque barre, légèrement plus larges que la largeur d'épaules.",
+    "Sautez et tendez vos bras, en soutenant le poids de votre corps sur les barres, puis fléchissez vos genoux et croisez vos chevilles derrière vous.",
+    "Descendez votre corps de manière contrôlée en fléchissant vos coudes, en gardant la poitrine sortie et les épaules basses.",
+    "Continuez à descendre jusqu'à ce que vos épaules soient sous vos coudes ou que vous sentiez un étirement dans vos pectoraux.",
+    "Poussez dans vos paumes et tendez vos coudes pour remonter votre corps jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "poitrine dips dips traction haut cage"
+  ],
+  "sourceHash": {
+    "name": "d5f8c045758716b3730216876c9b616d71688caac83f88c58373319124b87776",
+    "instructions": "1fb446dd3201bd0775e30c2a343a548959951fb465e4252179edef41f877f47f"
+  }
+}

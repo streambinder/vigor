@@ -1,0 +1,17 @@
+{
+  "name": "Rowing Pendlay avec barre",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules et les genoux légèrement fléchis.",
+    "Penchez-vous en avant aux hanches jusqu'à ce que le dos soit parallèle au sol, en gardant le dos droit et la poitrine sortie.",
+    "Saisissez la barre en prise en pronation, légèrement plus écartée qu'à largeur d'épaules.",
+    "Tirez la barre vers le haut de l'abdomen, en contractant fort les omoplates l'une contre l'autre.",
+    "Descendez complètement la barre pour revenir à la position de départ à chaque répétition."
+  ],
+  "aliases": [
+    "barre pendlay tirage"
+  ],
+  "sourceHash": {
+    "name": "25a9bfe0a25b404d4c34bd2c7dbf94a413761624148a8bab2b213d1c33408644",
+    "instructions": "ba4dcd960a9cd364591061e4884e4e04037d4d68e637aada5770c0755888af80"
+  }
+}

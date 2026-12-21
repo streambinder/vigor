@@ -1,0 +1,16 @@
+{
+  "name": "Overhead press debout avec barre",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, la barre à hauteur d'épaules",
+    "Saisissez la barre légèrement plus large que la largeur d'épaules",
+    "Poussez la barre droit au-dessus de la tête jusqu'à ce que les bras soient complètement tendus",
+    "Redescendez jusqu'aux épaules de façon contrôlée"
+  ],
+  "aliases": [
+    "barre debout au-dessus de la tête développé"
+  ],
+  "sourceHash": {
+    "name": "ed2d4038c63164d234a0bdf5fcdb678c1b2fe556d8873fa4bfd354f4bead25e6",
+    "instructions": "f0561b95c790685133c788b61e143c52cb1885a9927e05c0d356910e91d3c19e"
+  }
+}

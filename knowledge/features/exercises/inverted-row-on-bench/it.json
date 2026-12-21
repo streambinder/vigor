@@ -1,0 +1,18 @@
+{
+  "name": "Rematore inverso su panca",
+  "instructions": [
+    "Imposta una panca a un'altezza che permetta al corpo di pendere liberamente sotto di essa.",
+    "Sdraiati supino a terra con la testa verso la panca.",
+    "Allungati in alto e afferra la panca con presa prona, leggermente più larga della larghezza spalle.",
+    "Posiziona il corpo in modo che i talloni siano a terra e le braccia completamente distese.",
+    "Contrai il core, mantieni il petto in fuori e stringi le scapole tra loro mentre tiri il petto in alto verso la panca.",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente il corpo fino alla posizione di partenza."
+  ],
+  "aliases": [
+    "rovesciato rematore panca"
+  ],
+  "sourceHash": {
+    "name": "d0e922deff55f2bf17dc7676c62cb952fc74837897fa9882c4c088f71cd095a0",
+    "instructions": "e9436e0c6d142f45e162d2b8210d5199bb94933cf220d82e3ec9459cb1eb497c"
+  }
+}

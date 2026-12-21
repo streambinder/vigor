@@ -1,0 +1,17 @@
+{
+  "name": "Split squat à une jambe haltères",
+  "instructions": [
+    "Tenez-vous debout avec les pieds écartés à largeur d'épaules, en tenant un haltère dans chaque main, poitrine sortie et sangle abdominale gainée.",
+    "Faites un pas en avant avec un pied, pied avant à plat au sol et pied arrière surélevé sur un banc ou un step.",
+    "Abaissez votre corps en fléchissant votre genou et votre hanche avant, en poussant votre genou avant vers l'extérieur au-dessus de vos orteils, en gardant votre genou arrière légèrement fléchi et votre talon arrière décollé du sol.",
+    "Continuez à descendre jusqu'à ce que votre cuisse avant soit parallèle au sol, puis poussez dans votre talon avant pour revenir à la position de départ.",
+    "Changez de jambe et répétez."
+  ],
+  "aliases": [
+    "haltère unilatéral jambe fendu squat"
+  ],
+  "sourceHash": {
+    "name": "70c6436a93b3d0d6005fc63b1b05c32e28c02adc41dbb323c091a146d86beafe",
+    "instructions": "51504ad255acde0f4655c3c487dc1001383da2564b7a43073cea5fac9b370574"
+  }
+}

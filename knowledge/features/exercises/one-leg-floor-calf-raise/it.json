@@ -1,0 +1,17 @@
+{
+  "name": "Calf raise a pavimento a una gamba",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza anche e posiziona le mani su un muro o un oggetto stabile per l'equilibrio.",
+    "Solleva un piede dal pavimento e mantieni l'equilibrio sull'altro piede.",
+    "Solleva lentamente il tallone dal pavimento, sollevando il corpo sull'avampiede.",
+    "Fai una pausa per un momento in alto e contrai il polpaccio.",
+    "Controlla la discesa mentre abbassi lentamente il tallone fino a uno stretching completo in basso, poi cambia gamba."
+  ],
+  "aliases": [
+    "un gamba a terra polpaccio alzata"
+  ],
+  "sourceHash": {
+    "name": "64c7d0540babf3d6b32f3e21f3c81d22efcbf71a3053daaa36802e7e11ab7008",
+    "instructions": "56a13b11b3655a3ea706d11168bd115f4201b424ef2df8f880c8660d9f5d128d"
+  }
+}

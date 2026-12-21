@@ -1,0 +1,16 @@
+{
+  "name": "Rowing Meadows avec haltère",
+  "instructions": [
+    "Tenez-vous debout perpendiculaire à un banc en tenant un haltère.",
+    "Penchez-vous en avant en charnière, en gardant la poitrine sortie.",
+    "Ramez l'haltère vers la hanche, en serrant les omoplates et en autorisant une légère rotation.",
+    "Contrôlez le retour, terminez vos répétitions, puis changez de côté."
+  ],
+  "aliases": [
+    "haltère meadows tirage"
+  ],
+  "sourceHash": {
+    "name": "5bcd90539dd19ba1228b367bc3dff352ba5fc483bf6be69e5a1e5dff5877b434",
+    "instructions": "f65912e3bd94f562e74c78283e234bb71b64c900958ae429eae8a92f82a00582"
+  }
+}

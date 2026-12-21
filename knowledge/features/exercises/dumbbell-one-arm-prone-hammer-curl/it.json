@@ -1,0 +1,16 @@
+{
+  "name": "Curl a martello prono a un braccio con manubrio",
+  "instructions": [
+    "Sdraiati a faccia in giù su una panca piana con un manubrio in una mano, palmo rivolto verso il corpo e braccio completamente disteso.",
+    "Mantieni la parte superiore del braccio ferma con il gomito bloccato lungo il fianco ed esegui il curl con il manubrio verso la spalla senza oscillarlo, contraendo i bicipiti.",
+    "Fai una pausa e contrai in alto, poi abbassa lentamente il manubrio tornando alla posizione di partenza.",
+    "Ripeti, poi cambia braccio."
+  ],
+  "aliases": [
+    "manubrio un braccio prono a martello curl"
+  ],
+  "sourceHash": {
+    "name": "aa79341f1a2c808fc24010da661a370ea0ad2c0b09822a229703f0d9ba336fe8",
+    "instructions": "cf0d1d9c91541514b430ee4920768cc6101c1fbc3f7e0716749d1edea9f861b7"
+  }
+}

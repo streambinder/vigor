@@ -1,0 +1,34 @@
+{
+  "id": "cable-seated-high-row-v-bar",
+  "name": "Cable Seated High Row (V-Bar)",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Sit on the cable machine with your feet flat on the floor and your knees slightly bent.",
+    "Grasp the v-bar attachment with an overhand grip, palms facing each other, and your hands shoulder-width apart.",
+    "Keep your back straight and chest tall, and lean slightly forward from the hips.",
+    "Pull the v-bar towards your torso by retracting and squeezing your shoulder blades together and squeezing your back muscles.",
+    "Pause for a moment at the peak of the contraction, then slowly release the tension and control the return to the starting position."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

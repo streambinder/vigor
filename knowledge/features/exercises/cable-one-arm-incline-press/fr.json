@@ -1,0 +1,19 @@
+{
+  "name": "Développé incliné à un bras à la poulie",
+  "instructions": [
+    "Régler la poulie en position basse",
+    "S'asseoir sur un banc incliné, dos à la poulie",
+    "Saisir la poignée d'une main et l'amener à hauteur d'épaule",
+    "Placer les pieds fermement au sol et maintenir une position stable",
+    "Pousser la poignée vers l'avant et vers le haut, en tendant complètement le bras",
+    "Faire une pause un instant en haut, puis lentement descendre la poignée pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité, puis changer de côté"
+  ],
+  "aliases": [
+    "poulie un bras incliné développé"
+  ],
+  "sourceHash": {
+    "name": "d7ebf952de4439d0f3e584c0f5b95ab0c8de42c92766d5cfc214080896c1d557",
+    "instructions": "1029119edfc99e6990a43ae0464d60f302685c3c9cc188d5250c56df417241c6"
+  }
+}

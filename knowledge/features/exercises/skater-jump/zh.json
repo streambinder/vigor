@@ -1,0 +1,16 @@
+{
+  "name": "滑冰跳跃",
+  "instructions": [
+    "单腿站立",
+    "向侧面跳跃，用对侧脚落地",
+    "将后摆腿摆到落地腿后方",
+    "立即向另一侧跳跃"
+  ],
+  "aliases": [
+    "skater 跳"
+  ],
+  "sourceHash": {
+    "name": "0cfc52d60781393fe534bd44ad152845c83076153e05613141805e8780689e5a",
+    "instructions": "0cae08a2f64eb90dae276a50c7e50b60f98bb3946c5090fd822c2c2bcb3b0caf"
+  }
+}

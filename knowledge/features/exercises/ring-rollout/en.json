@@ -1,0 +1,30 @@
+{
+  "id": "ring-rollout",
+  "name": "Ring Rollout",
+  "equipment": [
+    "rings"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Kneel holding rings in front",
+    "Roll rings forward extending body",
+    "Keep core tight and back flat",
+    "Pull rings back to kneeling"
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "either"
+}

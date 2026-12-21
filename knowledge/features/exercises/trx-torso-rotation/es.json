@@ -1,0 +1,16 @@
+{
+  "name": "Rotación de torso en TRX",
+  "instructions": [
+    "Ponte frente al anclaje sujetando los agarres con los brazos extendidos",
+    "Inclínate ligeramente hacia atrás y gira el torso hacia un lado",
+    "Mantén los brazos extendidos y las caderas alineadas",
+    "Gira hacia el otro lado"
+  ],
+  "aliases": [
+    "trx torso rotación"
+  ],
+  "sourceHash": {
+    "name": "83606edf9ffb4c93b4fc1408d4d611ffc80e11b9ad3a5d0ad66c2c4ba79ecdd6",
+    "instructions": "8b47b9432657b7475cc58cbf8f04fcc5f491a005e9e81abff4debc92f25115e4"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Panca piana inversa con manubri",
+  "instructions": [
+    "Sdraiati su una panca piana con i piedi piatti sul pavimento, le ginocchia flesse e le scapole retratte.",
+    "Tieni un manubrio in ciascuna mano con presa prona, palmi rivolti verso i piedi.",
+    "Distendi le braccia dritte verso il soffitto, mantenendo i gomiti leggermente flessi.",
+    "Abbassa lentamente i manubri verso il petto, lasciando che i gomiti si aprano lateralmente.",
+    "Fai una pausa per un momento in basso, poi spingi i manubri alla posizione di partenza, spingendo dal petto."
+  ],
+  "aliases": [
+    "manubrio inverso panca spinta"
+  ],
+  "sourceHash": {
+    "name": "610f673e64ae7626045b501febff9aef12916e59f56869df081489c73902d94c",
+    "instructions": "55928e07f3ea96d01cb6c0ec86379c7dd93fec4768e59ea95e2b37284c5f2023"
+  }
+}

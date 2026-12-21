@@ -1,0 +1,18 @@
+{
+  "name": "Kettlebell Sumo High Pull",
+  "instructions": [
+    "Stehe mit deinen Füßen weiter als schulterbreit auseinander, Zehen nach außen gerichtet",
+    "Halte eine Kettlebell mit beiden Händen vor dem Körper, Arme nach unten ausgestreckt",
+    "Beuge deine Knie und senke deine Hüften in eine Kniebeuge-Position, wobei du deinen Rücken gerade hältst",
+    "Drücke über deine Fersen und strecke explosiv deine Hüften und Knie, wobei du die Kettlebell zu deinem Kinn ziehst",
+    "Während du die Kettlebell nach oben ziehst, halte deine Ellenbogen hoch und weit, und spanne deine Schulterblätter zusammen",
+    "Senke die Kettlebell zurück zur Startposition und wiederhole für die gewünschte Anzahl an Wiederholungen"
+  ],
+  "aliases": [
+    "Kettlebell sumo hoch Zug"
+  ],
+  "sourceHash": {
+    "name": "652b54f39bf737ecffa61ef36d072da041b0dc9388bef17d72a16f1a6ce4141b",
+    "instructions": "de9127ab7ec6f2ff36ea04b80a6feb26d106b1ca1768d0e357f3fa59d1525756"
+  }
+}

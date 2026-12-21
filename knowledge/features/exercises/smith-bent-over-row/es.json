@@ -1,0 +1,18 @@
+{
+  "name": "Remo Inclinado en Máquina Smith",
+  "instructions": [
+    "Coloca la barra de la máquina Smith a la altura de las caderas.",
+    "Ponte de pie frente a la barra con los pies a la anchura de los hombros.",
+    "Flexiona ligeramente las rodillas y haz bisagra de cadera hacia adelante, manteniendo la espalda recta.",
+    "Agarra la barra con un agarre prono, manos ligeramente más anchas que la anchura de los hombros.",
+    "Tira de la barra hacia el pecho inferior, apretando los omóplatos.",
+    "Pausa en la parte superior, luego baja lentamente la barra de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "smith flexionado remo"
+  ],
+  "sourceHash": {
+    "name": "6a4adfa2e38faca0ea66c39508315a9f33c8559b3452f1b0cbbf366da9900edb",
+    "instructions": "f2f0579a634cc75bd0e352fa8acd84f25471b668893af08c4a3e47ea4e854afa"
+  }
+}

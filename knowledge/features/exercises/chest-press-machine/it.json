@@ -1,0 +1,16 @@
+{
+  "name": "Chest press",
+  "instructions": [
+    "Siediti nella macchina con le maniglia all'altezza del petto.",
+    "Mantieni le scapole retratte e contratte.",
+    "Spingi le maniglia in avanti con il petto finché le braccia sono distese.",
+    "Torna con controllo."
+  ],
+  "aliases": [
+    "petto spinta macchina"
+  ],
+  "sourceHash": {
+    "name": "7e2f666a64c5106d7e0264a936840246c530d138ac8f8e8e9a19bd71815228dc",
+    "instructions": "ed694243c3949a2e881cdcca60b934a45d442367a8c166bd69afb7ddef786fdc"
+  }
+}

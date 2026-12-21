@@ -1,0 +1,16 @@
+{
+  "name": "할로우 바디 록",
+  "instructions": [
+    "할로우 바디 홀드 자세를 취하세요",
+    "모양을 유지하며 앞뒤로 흔드세요",
+    "허리를 평평하게 누른 상태를 유지하세요",
+    "회 또는 시간만큼 계속하세요"
+  ],
+  "aliases": [
+    "할로우 바디 락"
+  ],
+  "sourceHash": {
+    "name": "0b7a7055dd99a8ad2face1b18d65a29248ca4feeeb49d9eef7eaf7a15ea4895c",
+    "instructions": "f50144fca42853093e79fdceb8fb2515b76471c4c4cd2e009f0b45ec59dd2817"
+  }
+}

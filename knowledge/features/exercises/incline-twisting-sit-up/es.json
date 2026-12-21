@@ -1,0 +1,20 @@
+{
+  "name": "Abdominal completo inclinado con giro",
+  "instructions": [
+    "Coloca un banco inclinado en un ángulo de 45 grados",
+    "Túmbate en el banco con los pies asegurados bajo las almohadillas para pies",
+    "Coloca las manos detrás de la cabeza o cruzadas sobre el pecho",
+    "Activa los abdominales y levanta la parte superior del cuerpo del banco, enrollándote hacia adelante",
+    "Al enrollarte hacia arriba, gira el torso hacia un lado, llevando el codo hacia la rodilla opuesta",
+    "Haz una pausa por un momento en la parte superior y luego baja lentamente la parte superior del cuerpo de nuevo a la posición inicial",
+    "Repite el movimiento, esta vez girando el torso hacia el otro lado",
+    "Continúa alternando lados el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "inclinado con giro sentado arriba"
+  ],
+  "sourceHash": {
+    "name": "dddb88a0d93bda7782892dd12fc67b8abcac22b6864fa8cec673cf623f3850b4",
+    "instructions": "a31eca9686c0d199761d07b668367bcef3fb19b2cbcddd42fb4e88cd339cdc8f"
+  }
+}

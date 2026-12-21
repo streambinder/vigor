@@ -1,0 +1,32 @@
+{
+  "id": "one-leg-donkey-calf-raise",
+  "name": "One Leg Donkey Calf Raise",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, toes pointing forward.",
+    "Place your hands on a stable surface for support, such as a wall or a bar.",
+    "Lift one leg off the ground, keeping your knee slightly bent.",
+    "Raise your supporting heel as high as possible, using your calf muscles.",
+    "Pause at the top and squeeze your calf.",
+    "Control the descent as you slowly lower your heel back down to a full stretch at the bottom, then switch legs after your repetitions."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

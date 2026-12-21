@@ -1,0 +1,16 @@
+{
+  "name": "랜드마인 푸시 프레스",
+  "instructions": [
+    "바벨을 어깨에 잡으세요",
+    "무릎을 살짝 굽히세요",
+    "바를 미는 동안 폭발적으로 다리를 펴세요",
+    "내리고 반복하세요"
+  ],
+  "aliases": [
+    "landmine 푸시 프레스"
+  ],
+  "sourceHash": {
+    "name": "e854d525409fd097a6cfc44218c928424afaa4e82a039eedb6bf89f22ab53ee6",
+    "instructions": "94186b4ac245efcbd2ee915342729d53997e8add14e00501177f5ab0bbc1eb61"
+  }
+}

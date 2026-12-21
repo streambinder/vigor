@@ -1,0 +1,16 @@
+{
+  "name": "L-Sit",
+  "instructions": [
+    "Posiziona le mani sul pavimento o sulle parallettes.",
+    "Blocca le braccia dritte e spingi forte verso il basso per sollevare il corpo.",
+    "Solleva le gambe finché sono parallele al pavimento, mantenendole dritte e unite.",
+    "Contrai il core, punta le punte dei piedi e mantieni la tenuta per la durata."
+  ],
+  "aliases": [
+    "l seduta"
+  ],
+  "sourceHash": {
+    "name": "066abf69a2b468df138ecd9ed79626efbadbc59dbdb0fba277a901ab6dced549",
+    "instructions": "2556b533a0dced24c966742192757bcdbc4880de6680fe3f0854e461ed36281e"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Estiramiento de espalda con rodillo",
+  "instructions": [
+    "Empieza sentado en el suelo con las piernas extendidas al frente",
+    "Coloca el rodillo perpendicular a tu cuerpo, justo debajo de los glúteos",
+    "Rueda lentamente el cuerpo hacia atrás, dejando que el rodillo suba por tu espalda",
+    "Sigue rodando hasta que el rodillo llegue a la parte superior de la espalda",
+    "Pausa un momento y luego rueda lentamente de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "rodillo espalda estiramiento"
+  ],
+  "sourceHash": {
+    "name": "6f624b3bd9caaeeb5888486c96a5f6e012b337a32691d2bee57b9f1a6973fadb",
+    "instructions": "3961fa22977a5d8ab5299ca69d08b825b7d8c365f80e8b472c8fbd92abb73131"
+  }
+}

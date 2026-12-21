@@ -1,0 +1,16 @@
+{
+  "name": "Sauts du patineur",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules",
+    "Pliez légèrement vos genoux et sautez vers la droite, en atterrissant sur votre pied droit",
+    "À l'atterrissage, balancez votre jambe gauche derrière votre jambe droite et touchez le sol avec vos orteils gauches",
+    "Sautez immédiatement vers la gauche, en atterrissant sur votre pied gauche",
+    "À l'atterrissage, balancez votre jambe droite derrière votre jambe gauche et touchez le sol avec vos orteils droits",
+    "Continuez en alternance les côtés, en sautant et en touchant le sol avec chaque jambe",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "sourceHash": {
+    "name": "3db5cd96f52fe0ab85d5bf34bc2281980e0c73b434a469b6db0d316927e2a680",
+    "instructions": "290441fed7964cc9c1340a67787d0dc0229c62b797994ae1f46f422fa08b29be"
+  }
+}

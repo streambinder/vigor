@@ -1,0 +1,18 @@
+{
+  "name": "Calf raise a una gamba da seduto con manubrio",
+  "instructions": [
+    "Siediti su una panca o una sedia con i piedi piatti sul pavimento e un manubrio appoggiato sulla coscia destra.",
+    "Distendi la gamba sinistra dritta davanti a te, mantenendo il piede flesso.",
+    "Posiziona la punta del piede destro su una superficie rialzata, come uno step o un disco, lasciando scendere il tallone per uno stretching completo in basso.",
+    "Usando i muscoli del polpaccio, solleva il tallone destro il più in alto possibile e contrai in alto.",
+    "Fai una pausa per un momento, poi abbassa lentamente il tallone, controllando la discesa fino alla posizione di partenza.",
+    "Cambia gamba."
+  ],
+  "aliases": [
+    "manubrio seduto un gamba polpaccio alzata"
+  ],
+  "sourceHash": {
+    "name": "54ed729c42942a0f034a1f086b64d5c37faac23b22216878f43886d26fbae6af",
+    "instructions": "1e1c229fae74e98164966cae3dfacf5ea12bac2e91ede61406b7e8b3fef2ead0"
+  }
+}

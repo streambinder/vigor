@@ -1,0 +1,30 @@
+{
+  "id": "hamstring-stretch",
+  "name": "Hamstring Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart",
+    "Step forward with your right foot and shift your weight onto your right leg",
+    "Keeping your back straight, slowly bend forward at the hips, reaching towards your right foot with both hands",
+    "Hold the stretch for 20-30 seconds, then return to the starting position",
+    "Repeat on the other side"
+  ],
+  "difficulty": 45,
+  "is_mobility": true,
+  "mode": "duration"
+}

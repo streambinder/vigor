@@ -1,0 +1,28 @@
+{
+  "id": "seated-figure-four",
+  "name": "Seated Figure Four",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit in chair with one ankle crossed over opposite knee",
+    "Gently press down on raised knee",
+    "Lean forward slightly for deeper stretch",
+    "Hold and switch sides"
+  ],
+  "difficulty": 25,
+  "is_mobility": true,
+  "mode": "either"
+}

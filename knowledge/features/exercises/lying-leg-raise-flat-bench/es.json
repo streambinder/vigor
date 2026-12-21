@@ -1,0 +1,17 @@
+{
+  "name": "Elevación de piernas tumbado en banco plano",
+  "instructions": [
+    "Túmbate en un banco plano con la espalda apoyada contra él",
+    "Coloca las manos bajo los glúteos como apoyo",
+    "Mantén las piernas rectas y juntas, y elévalas hacia el techo",
+    "Haz una pausa un momento en la parte superior, luego baja lentamente las piernas hasta la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "tumbado pierna elevación plano banco"
+  ],
+  "sourceHash": {
+    "name": "170bb06b64ceb0aeedef37cf90905c51bd50c43575f4f6819d636e5825fc9069",
+    "instructions": "7d336dade84eef39a284cfd2ce744847aa22a6714bf497268322f4858275b713"
+  }
+}

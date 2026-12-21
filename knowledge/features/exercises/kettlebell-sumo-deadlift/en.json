@@ -1,0 +1,36 @@
+{
+  "id": "kettlebell-sumo-deadlift",
+  "name": "Kettlebell Sumo Deadlift",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes",
+    "back"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "core",
+    "legs"
+  ],
+  "instructions": [
+    "Stand with a wide stance over the kettlebell.",
+    "Push your hips back with a flat back and grip the handle with both hands.",
+    "Keep the weight close to your body and drive through your heels to stand up.",
+    "Squeeze your glutes at lockout.",
+    "Lower the kettlebell with control, pushing your hips back with a flat back."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

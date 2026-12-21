@@ -1,0 +1,18 @@
+{
+  "name": "Beinstrecken an der Hebelmaschine",
+  "instructions": [
+    "Stelle Sitzhöhe und Rückenlehne der Maschine auf deinen Körper ein.",
+    "Sitze an der Maschine mit deinem Rücken gegen die Rückenlehne und deinen Füßen auf dem Fußpolster.",
+    "Greife die Griffe oder Seitenstangen für Stabilität.",
+    "Strecke deine Beine nach vorne, indem du deine Knie streckst und das Gewicht hebst.",
+    "Spanne bei vollständiger Streckung deine Quadrizeps an, ohne oben zu überstrecken, und halte einen Moment inne.",
+    "Senke das Gewicht langsam in die Startposition und kontrolliere das Absenken."
+  ],
+  "aliases": [
+    "Maschine Bein Streckung"
+  ],
+  "sourceHash": {
+    "name": "eb369562587a5ae1107334fc2ba7848fa77fc91abc2e1e11e83b4c8c6bb27a72",
+    "instructions": "1446d3f01c2b01e5f685932eaf771b60c83182e320e4839c9e30ffba8eb95296"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "TRX 交叉平衡弓步蹲",
+  "instructions": [
+    "握住TRX把手保持平衡，保持躯干直立。",
+    "向后并交叉迈到站立腿后方，进入屈膝礼弓步蹲。",
+    "将后膝盖径直向下放低来下降，直到它几乎触及地面，保持前膝盖位于脚踝上方。",
+    "回到站立并重复。"
+  ],
+  "aliases": [
+    "trx 交叉 平衡 弓步"
+  ],
+  "sourceHash": {
+    "name": "7d0bd39b15f9a72571bb68cedf4791a318a6f32b8dbd2c5694015fdf4f85bae1",
+    "instructions": "c5333f511b3efe0a0a063a612fb53361d163ee2c82fa2e02c05adb8184f2283f"
+  }
+}

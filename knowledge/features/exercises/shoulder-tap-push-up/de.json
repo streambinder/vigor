@@ -1,0 +1,17 @@
+{
+  "name": "Liegestütz mit Shoulder Tap",
+  "instructions": [
+    "Starte in einer hohen Plank-Position mit deinen Händen etwas weiter als schulterbreit auseinander und deinem Körper in einer geraden Linie von Kopf bis Fersen.",
+    "Senke deinen Körper durch Beugen deiner Ellenbogen ab, halte sie eng seitlich am Körper in etwa 45 Grad, bis deine Brust den Boden berührt.",
+    "Während du dich wieder nach oben drückst, hebe deine rechte Hand vom Boden und tippe deine linke Schulter an.",
+    "Setze deine rechte Hand wieder auf den Boden und wiederhole den Liegestütz, diesmal hebst du deine linke Hand und tippst deine rechte Schulter an.",
+    "Fahre abwechselnd mit den Schulter-Taps bei jeder Liegestütz-Wiederholung fort, halte einen stabilen Core und vermeide währenddessen eine übermäßige Hüftrotation."
+  ],
+  "aliases": [
+    "Schulter Tipp Drücken hoch"
+  ],
+  "sourceHash": {
+    "name": "c4b76cfb60821f4b63f42f308511203e636df0f7e39c33e048141cd6e89be060",
+    "instructions": "cca55bcc2d69dcfcad06fffe60818efa5924a4c82af04ad4e35c312a4c206846"
+  }
+}

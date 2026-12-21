@@ -1,0 +1,16 @@
+{
+  "name": "Woodchop inversé avec medecine ball",
+  "instructions": [
+    "Tenir le ballon à une hanche",
+    "Tourner et lever le ballon en diagonale jusqu'à l'épaule opposée",
+    "Contrôler le mouvement avec la sangle abdominale",
+    "Revenir et répéter"
+  ],
+  "aliases": [
+    "médecine-ball ballon inversé woodchop"
+  ],
+  "sourceHash": {
+    "name": "0eb95bc2d5053961d7dc32cd3a18f2ae850d757c7d2522caddb35d1190903755",
+    "instructions": "edd64bb1e3c428794aa998e2539e62002a39a8aaa20dd60e8e93b44441ee024f"
+  }
+}

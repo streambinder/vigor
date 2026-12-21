@@ -1,0 +1,16 @@
+{
+  "name": "TRX 腹斜肌卷腹",
+  "instructions": [
+    "以TRX平板支撑开始，双脚在绑带中，保持上半身稳定。",
+    "呼气，将膝盖向一侧肘部驱动。",
+    "回到平板支撑。",
+    "在另一侧重复。"
+  ],
+  "aliases": [
+    "trx 腹斜肌 卷腹"
+  ],
+  "sourceHash": {
+    "name": "cdbbe730053459751ac0e9e9f03b67d6f4f57584b5e4fe6ec7d2639b050a9bcc",
+    "instructions": "28849a607c9a4171f8e90fa045b41b9bf23a139432153726477573ca3df1d711"
+  }
+}

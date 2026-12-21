@@ -1,0 +1,18 @@
+{
+  "name": "Extension triceps au-dessus de la tête avec corde poulie haute",
+  "instructions": [
+    "Fixez une corde à une poulie haute et réglez la charge en conséquence.",
+    "Tenez-vous debout dos à la machine à poulie, les pieds écartés à largeur d'épaules.",
+    "Saisissez la corde avec les deux mains, paumes vers le bas, et amenez les mains au-dessus de la tête.",
+    "Gardez les bras près de la tête et perpendiculaires au sol.",
+    "Abaissez lentement la corde derrière la tête en fléchissant les coudes, en contrôlant le retour.",
+    "Faites une pause un instant, puis tendez les bras jusqu'à la position de départ et contractez fort les triceps en extension complète."
+  ],
+  "aliases": [
+    "poulie corde haut poulie au-dessus de la tête triceps extension"
+  ],
+  "sourceHash": {
+    "name": "16a74c3b6dbddf1ee30b2c5240dda6bea7ed213d02998ad24a3c5ec04c162f40",
+    "instructions": "b620bfeed061d0e96572c83a472d911c94b07cd5a9b751e2aa35b2e8e680fb3b"
+  }
+}

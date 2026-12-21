@@ -1,0 +1,16 @@
+{
+  "name": "Kabelzug Einarmiger Curl",
+  "instructions": [
+    "Stelle dich mit den Füßen schulterbreit auseinander vor den Kabelzug.",
+    "Greife den Kabelgriff im Untergriff, Handfläche nach oben.",
+    "Halte deinen Ellenbogen eng am Körper und curl deinen Unterarm langsam nach oben zu deiner Schulter, ohne das Gewicht zu schwingen.",
+    "Pause und spanne an der oberen Position an, dann senke deinen Unterarm langsam zurück zur Startposition."
+  ],
+  "aliases": [
+    "Kabelzug ein Arm Curl"
+  ],
+  "sourceHash": {
+    "name": "621b470bdf7e90e83ba4a47da55acf1a45149703e87ef7112a62021f2ba6a68d",
+    "instructions": "7fb4a386b89dcde667817620a6adf32cfb21d659067779ffee0c69d19354b1bf"
+  }
+}

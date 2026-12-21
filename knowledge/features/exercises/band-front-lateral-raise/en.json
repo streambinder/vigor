@@ -1,0 +1,30 @@
+{
+  "id": "band-front-lateral-raise",
+  "name": "Band Front Lateral Raise",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and hold the band in front of your thighs with your palms facing down.",
+    "Keep your arms straight and lift the band up in front of you until your arms are parallel to the ground.",
+    "Pause for a moment at the top.",
+    "Slowly lower the band back down to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

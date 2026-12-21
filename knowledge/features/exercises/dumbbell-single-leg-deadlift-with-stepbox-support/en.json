@@ -1,0 +1,38 @@
+{
+  "id": "dumbbell-single-leg-deadlift-with-stepbox-support",
+  "name": "Dumbbell Single Leg Deadlift With Stepbox Support",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "legs"
+  ],
+  "instructions": [
+    "Stand with your feet hip-width apart, holding a dumbbell in your right hand.",
+    "Place your left foot on a stepbox or elevated surface behind you.",
+    "Keeping your back flat and core engaged, push your hips back and hinge forward, lowering the dumbbell close to your body toward the ground.",
+    "As you lower the dumbbell, lift your left leg behind you, maintaining a straight line from head to heel, until you feel a stretch in your right hamstring.",
+    "Return to the starting position, squeezing your glutes at lockout, then switch sides after your repetitions."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

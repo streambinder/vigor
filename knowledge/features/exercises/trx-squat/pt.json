@@ -1,0 +1,16 @@
+{
+  "name": "Agachamento TRX",
+  "instructions": [
+    "Fique em pé de frente para o ponto de ancoragem segurando as manoplas do TRX.",
+    "Incline-se levemente para trás para criar tensão nas alças, mantendo o peito alto e o abdômen travado.",
+    "Sente-se para trás e para baixo em posição de agachamento, empurrando os joelhos para fora sobre os dedos dos pés.",
+    "Empurre por todo o pé, pressionando pelos calcanhares, para voltar a ficar em pé."
+  ],
+  "aliases": [
+    "trx agachamento"
+  ],
+  "sourceHash": {
+    "name": "b6b77d99922b94c0e96f229fd635171cbdee3c825e49018a507fd21e7bc8e955",
+    "instructions": "761c58732b171a52a40c6d1b7d5207c86b7b1597c08411301c9e116916ada591"
+  }
+}

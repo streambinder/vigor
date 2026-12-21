@@ -1,0 +1,30 @@
+{
+  "id": "barbell-reverse-wrist-curl",
+  "name": "Barbell Reverse Wrist Curl",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench with your feet flat on the ground and hold a barbell with an overhand grip, palms facing down.",
+    "Rest your forearms on your thighs, allowing your wrists to hang off the edge.",
+    "Slowly curl your wrists upward, bringing the barbell towards your body without swinging the weight.",
+    "Pause and squeeze at the top, then slowly lower the barbell back down to the starting position."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

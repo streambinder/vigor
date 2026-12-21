@@ -1,0 +1,37 @@
+{
+  "id": "smith-squat",
+  "name": "Smith Squat",
+  "equipment": [
+    "smith machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "core"
+  ],
+  "instructions": [
+    "Set the Smith machine bar at an appropriate height for your squat.",
+    "Stand with your feet shoulder-width apart, toes slightly turned out.",
+    "Position yourself under the bar, resting it on your upper traps and shoulders, and grip it slightly wider than shoulder-width.",
+    "Engage your core, unrack the bar, and step back to clear the rack.",
+    "Keeping your chest up and back straight, bend at the hips and knees while pushing your knees out over your toes.",
+    "Lower until your thighs are parallel to the ground or slightly below.",
+    "Pause briefly at the bottom, then drive through your heels to return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

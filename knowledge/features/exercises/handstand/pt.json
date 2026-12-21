@@ -1,0 +1,19 @@
+{
+  "name": "Parada de mão",
+  "instructions": [
+    "Encontre um espaço aberto com espaço suficiente para fazer uma parada de mão",
+    "Coloque as mãos no chão afastadas na largura dos ombros, dedos apontando para a frente",
+    "Chute as pernas para cima em direção à parede, usando o core e os ombros para manter o equilíbrio",
+    "Uma vez em posição de parada de mão, contraia os tríceps para sustentar o peso corporal",
+    "Segure a parada de mão pelo tempo que conseguir manter o equilíbrio",
+    "Para descer, abaixe lentamente as pernas de volta ao chão",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "parada de mão"
+  ],
+  "sourceHash": {
+    "name": "a3a789086090c6d4c879728cab1c3a4d9b13783df7bafe88ad805532ea674009",
+    "instructions": "88700cff31d0dd81bc7179adfae0f6ea4162d91f9f7aaf404b7b15436e43e70a"
+  }
+}

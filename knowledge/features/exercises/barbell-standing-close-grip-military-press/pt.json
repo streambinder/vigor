@@ -1,0 +1,16 @@
+{
+  "name": "Desenvolvimento militar em pé com pegada fechada com barra",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, trave o abdômen e contraia os glúteos, e segure a barra com pegada por cima, mãos um pouco mais juntas do que a largura dos ombros.",
+    "Levante a barra até a altura dos ombros, mantendo os cotovelos perto do corpo.",
+    "Empurre a barra direto para cima acima da cabeça, estendendo totalmente os braços.",
+    "Abaixe a barra de volta à altura dos ombros com controle."
+  ],
+  "aliases": [
+    "barra em pé fechado pegada militar press"
+  ],
+  "sourceHash": {
+    "name": "a1452f434a9e86b244549d6543f2d7041c28e80ac8a3237295036bd2841d7ff5",
+    "instructions": "4a78ff61ff1d54f937e89cd0227ef36fb82de9b3bbafaea352ee073c8201a4e3"
+  }
+}

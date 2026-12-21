@@ -1,0 +1,19 @@
+{
+  "name": "Bridge - Mountain Climber (Über Kreuz)",
+  "instructions": [
+    "Beginne in einer hohen Plank-Position mit deinen Händen direkt unter deinen Schultern und deinem Körper in einer geraden Linie",
+    "Spanne deinen Core an und hebe deinen rechten Fuß vom Boden, bringe dein rechtes Knie zu deinem linken Ellenbogen",
+    "Bringe deinen rechten Fuß in die Startposition zurück und wiederhole die Bewegung mit deinem linken Fuß zu deinem rechten Ellenbogen",
+    "Wechsle weiter die Seiten und bewege dich in kontrolliertem Tempo",
+    "Halte deine Hüften auf gleicher Höhe und vermeide es, deine Hüften zu hoch zu heben oder zu tief absinken zu lassen",
+    "Halte während der ganzen Übung ein gleichmäßiges Atemmuster",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "Brücke mountain climber gekreuzt Körper"
+  ],
+  "sourceHash": {
+    "name": "db58059c837152acac6bc27b770f218b7034e2dbba1815d19743bfa5c49123c4",
+    "instructions": "e56d5647290f83c77b74c7b56424bcd0435989e1f75f0c03f03c5064d689360d"
+  }
+}

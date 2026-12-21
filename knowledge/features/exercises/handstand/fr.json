@@ -1,0 +1,19 @@
+{
+  "name": "Équilibre sur les mains",
+  "instructions": [
+    "Trouver un espace dégagé avec assez de place pour réaliser un équilibre sur les mains",
+    "Placer les mains au sol écartées à largeur d'épaules, les doigts pointés vers l'avant",
+    "Lancer les jambes vers le mur, en utilisant la sangle abdominale et les épaules pour maintenir l'équilibre",
+    "Une fois en position d'équilibre sur les mains, engager les triceps pour soutenir le poids du corps",
+    "Tenir l'équilibre sur les mains aussi longtemps que l'équilibre peut être maintenu",
+    "Pour redescendre, descendre lentement les jambes au sol",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "poirier"
+  ],
+  "sourceHash": {
+    "name": "a3a789086090c6d4c879728cab1c3a4d9b13783df7bafe88ad805532ea674009",
+    "instructions": "88700cff31d0dd81bc7179adfae0f6ea4162d91f9f7aaf404b7b15436e43e70a"
+  }
+}

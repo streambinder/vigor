@@ -1,0 +1,16 @@
+{
+  "name": "Squat avec extension au-dessus de la tête",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules et orteils légèrement tournés vers l'extérieur.",
+    "Descendez en squat en fléchissant les genoux et en poussant les hanches en arrière, en poussant les genoux vers l'extérieur au-dessus des orteils, poitrine sortie et sangle abdominale gainée.",
+    "Poussez dans tout le pied en remontant du squat, en tendant les bras au-dessus de la tête vers le plafond.",
+    "Revenir à la position de départ en descendant les bras et en fléchissant les genoux pour redescendre en squat."
+  ],
+  "aliases": [
+    "squat au-dessus de la tête portée"
+  ],
+  "sourceHash": {
+    "name": "f16c0a435bec2c3ed391fa05a2bd9a20b2483903bf6d6d509aa870d8c031bcda",
+    "instructions": "6558109c5095ec1750a350df34969d0a96a57c3e33f07eafdc5213afaa3d09e8"
+  }
+}

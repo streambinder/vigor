@@ -1,0 +1,40 @@
+{
+  "id": "barbell-squat-jump-step-rear-lunge",
+  "name": "Barbell Squat Jump Step Rear Lunge",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "plyometric",
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a barbell across your upper back, chest up and core braced.",
+    "Lower into a squat by bending your knees and pushing your hips back, pushing your knees out over your toes.",
+    "Explode upward, driving through your whole foot and jumping as high as you can.",
+    "Land softly on your feet and immediately step back with one leg into a reverse lunge.",
+    "Lower until your front thigh is parallel to the ground, keeping your back straight.",
+    "Push through your front heel to return to the starting position.",
+    "Repeat the jump and lunge sequence on the other leg, continuing to alternate legs."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Apertura en banco a un brazo con mancuerna",
+  "instructions": [
+    "Siéntate en un banco plano con una mancuerna en una mano, apoyándola sobre el muslo.",
+    "Túmbate hacia atrás en el banco, manteniendo la mancuerna presionada contra el muslo.",
+    "Usa la mano libre para ayudar a elevar la mancuerna, luego manténla directamente sobre el hombro con el brazo extendido y la palma hacia adentro.",
+    "Baja la mancuerna hacia el lado en un arco amplio, manteniendo una ligera flexión en el codo y controlando el estiramiento al bajar.",
+    "Haz una pausa cuando el brazo esté paralelo al suelo, luego invierte el movimiento y lleva la mancuerna de vuelta a la posición inicial, apretando el pecho en la parte superior.",
+    "Cambia de brazo y repite."
+  ],
+  "aliases": [
+    "mancuerna un brazo banco aperturas"
+  ],
+  "sourceHash": {
+    "name": "131261303cc9b0a687a2dc65eb6115eb712c878d2b7d9778c2939516561d8489",
+    "instructions": "1cc855a8811db9a84126f6634eefae1cf9293c22482a2ae0972c43a4cf7bf432"
+  }
+}

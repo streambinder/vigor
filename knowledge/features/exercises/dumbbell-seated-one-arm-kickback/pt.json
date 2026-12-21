@@ -1,0 +1,17 @@
+{
+  "name": "Kickback de tríceps sentado com um braço com haltere",
+  "instructions": [
+    "Sente-se em um banco com os pés planos no chão e segure um haltere em uma mão",
+    "Curve o torso para a frente pela cintura, mantendo as costas retas e paralelas ao chão",
+    "Estenda o braço reto para trás, mantendo o cotovelo próximo ao corpo",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente o haltere de volta à posição inicial",
+    "Repita pelo número desejado de repetições, depois troque de braço"
+  ],
+  "aliases": [
+    "halter sentado um braço coice"
+  ],
+  "sourceHash": {
+    "name": "f9b154f9941b460f270748eb74bb893482d634e682843725c7b0fd677179b587",
+    "instructions": "78ce77a6727c9e8cd7f172fa38ccc8598a079fc269bb9aded3890e62f881b392"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Relevé de jambes tendues suspendu",
+  "instructions": [
+    "Se suspendre à une barre de traction avec les bras complètement tendus et les paumes tournées vers l'extérieur",
+    "Engager la sangle abdominale et lever les jambes devant, en les gardant tendues",
+    "Continuer à lever jusqu'à ce que les jambes soient parallèles au sol ou aussi haut que possible confortablement",
+    "Faire une pause un instant en haut, puis descendre lentement les jambes pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "suspendu tendu jambe élévation"
+  ],
+  "sourceHash": {
+    "name": "5051d1b603992b07e8e14cf09520d29eb825c695dbe70f764bc53920b995baed",
+    "instructions": "a37c6107596c131b5262e045256304237f5ddb6f761aa3f17f6f1a75092a690c"
+  }
+}

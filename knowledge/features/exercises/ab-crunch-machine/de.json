@@ -1,0 +1,16 @@
+{
+  "name": "Ab Crunch Maschine",
+  "instructions": [
+    "Sitze in der Maschine mit dem Polster an deiner Brust.",
+    "Ausatmen, während du dich gegen den Widerstand nach vorne einrollst.",
+    "Kontrolliere die Kontraktion.",
+    "Kehre kontrolliert zurück."
+  ],
+  "aliases": [
+    "Bauch Crunch Maschine"
+  ],
+  "sourceHash": {
+    "name": "7ac14a93ab7f9373ddaf4e1b282395c30a1fc064f8354f2716741c3b23d81be4",
+    "instructions": "e250a669f71be5a871ee967653ade8c7fa64fc13458adb7cfaebd1667c767456"
+  }
+}

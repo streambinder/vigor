@@ -1,0 +1,17 @@
+{
+  "name": "Positiv geneigter Scapula-Liegestütz",
+  "instructions": [
+    "Stelle eine Schrägbank im 45-Grad-Winkel ein.",
+    "Platziere deine Hände etwas weiter als schulterbreit auseinander auf der Bank und deine Füße hüftbreit auseinander auf dem Boden und halte deinen Körper in einer geraden Linie.",
+    "Senke deine Brust zur Bank ab und halte deine Ellenbogen im 45 Grad Winkel eng am Körper.",
+    "Während du dich absenkst, ziehe deine Schulterblätter zurück und spanne deine Schulterblätter zusammen.",
+    "Drücke über deine Handflächen, um deine Arme zu strecken und zur Startposition zurückzukehren."
+  ],
+  "aliases": [
+    "schräg Schulterblatt Drücken hoch"
+  ],
+  "sourceHash": {
+    "name": "888e61e618349ae36f8bdb78da7eb2b8211919151c07c3d23fc1a95e049ced72",
+    "instructions": "2dc5c68bc3c07a2384df794d387c75b947be650f54d41cbdb63c6f20809f7cbb"
+  }
+}

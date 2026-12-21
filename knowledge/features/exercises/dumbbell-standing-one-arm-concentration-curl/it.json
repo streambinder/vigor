@@ -1,0 +1,18 @@
+{
+  "name": "Curl di concentrazione a un braccio in piedi con manubrio",
+  "instructions": [
+    "Stai eretto con i piedi alla larghezza spalle, tieni un manubrio in una mano con il palmo rivolto in alto e appoggia la mano libera sulla coscia per supporto.",
+    "Mantenendo il braccio fermo e il gomito stretto lungo il fianco, espira e fai il curl con il manubrio verso la spalla contraendo i bicipiti, senza oscillare il peso.",
+    "Continua a sollevare il manubrio finché i bicipiti sono completamente contratti e il manubrio è all'altezza delle spalle.",
+    "Mantieni la posizione contratta per una breve pausa mentre contrai i bicipiti.",
+    "Inspira e abbassa lentamente il manubrio alla posizione di partenza.",
+    "Cambia braccio e ripeti."
+  ],
+  "aliases": [
+    "manubrio in piedi un braccio concentrazione curl"
+  ],
+  "sourceHash": {
+    "name": "f05e79c58f29b6ab7c3afacec145c8745a19eae3be49a457d0686035cd8f0e0e",
+    "instructions": "f701d975361672319c7f5d4f24109b34db0215f42709f0447275e89d42085484"
+  }
+}

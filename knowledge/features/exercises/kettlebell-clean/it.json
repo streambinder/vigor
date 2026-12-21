@@ -1,0 +1,16 @@
+{
+  "name": "Girata con kettlebell",
+  "instructions": [
+    "Parti con il kettlebell tra le gambe.",
+    "Spingi con le anche per far salire il kettlebell, tenendolo vicino al corpo e usando la spinta delle anche, non la tirata delle braccia.",
+    "Ricevilo dolcemente in posizione rack alla spalla.",
+    "Abbassalo e ripeti."
+  ],
+  "aliases": [
+    "kettlebell girata"
+  ],
+  "sourceHash": {
+    "name": "5e8f1ca24aaf4df7adf4d9ff9bd0d62fe45d2f29c0f80abea4be30b5e462796a",
+    "instructions": "8bad11f3ce2b884cb797e9a49a3f315cb8530ea30d218390738488407f194388"
+  }
+}

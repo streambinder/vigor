@@ -1,0 +1,14 @@
+{
+  "name": "Étirement du coureur",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur de hanches",
+    "Faites un pas en avant avec votre pied droit, en gardant votre pied gauche au sol",
+    "Fléchissez votre genou droit et abaissez votre corps, en gardant votre jambe gauche tendue",
+    "Placez vos mains sur votre cuisse droite pour vous soutenir",
+    "Tenez l'étirement 20-30 secondes, puis changez de côté et répétez"
+  ],
+  "sourceHash": {
+    "name": "00a128993435f187928586fe9e0f73c56983a00a590ded82824839112541fc46",
+    "instructions": "235e65a58f088f132fed3061003578d478aa82408702057c9e6aaab0c24b7694"
+  }
+}

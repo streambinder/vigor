@@ -1,0 +1,14 @@
+{
+  "name": "Dips coréens",
+  "instructions": [
+    "Placez-vous entre deux barres parallèles.",
+    "Tendez les bras et soutenez le poids du corps.",
+    "Descendez le corps en pliant les coudes, en les gardant dirigés vers l'arrière, jusqu'à ce que les bras soient parallèles au sol.",
+    "Faites une pause un instant.",
+    "Poussez pour revenir à la position de départ en tendant les bras."
+  ],
+  "sourceHash": {
+    "name": "040a5bb09f2a63e2b794fc640f3aa6a12e2f4a32ab623a03a108d760408f6370",
+    "instructions": "7cd8856da0f1c5e3611997ed9df8e3e23e87e857e546ae2f6537cf795d928bd1"
+  }
+}

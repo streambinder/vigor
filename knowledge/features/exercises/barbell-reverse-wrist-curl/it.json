@@ -1,0 +1,16 @@
+{
+  "name": "Curl per polsi inverso con bilanciere",
+  "instructions": [
+    "Siediti su una panca con i piedi ben appoggiati a terra e tieni un bilanciere con presa prona, palmi rivolti in basso.",
+    "Appoggia gli avambracci sulle cosce, lasciando che i polsi sporgano dal bordo.",
+    "Fletti lentamente i polsi verso l'alto, portando il bilanciere verso il corpo senza dondolare il peso.",
+    "Fai una pausa e contrai in alto, poi abbassa lentamente il bilanciere tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere inverso polso curl"
+  ],
+  "sourceHash": {
+    "name": "420709a31f0d5c966d610acff1968e478ccff0468bf54e8e83b46ff5448795c7",
+    "instructions": "bd332dda726611001b58e9acc230c3217f75e8276d4666437cb7919f6934707c"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Press de Banca en Máquina Smith",
+  "instructions": [
+    "Ajusta la altura de la barra de la máquina Smith a la altura del pecho.",
+    "Túmbate plano en el banco con los pies firmemente apoyados en el suelo y los omóplatos retraídos.",
+    "Agarra la barra con un agarre prono ligeramente más ancho que la anchura de los hombros.",
+    "Desengancha la barra y bájala hacia el pecho, manteniendo los codos pegados al cuerpo a unos 45 grados.",
+    "Pausa un momento cuando la barra toque el pecho.",
+    "Empuja con el pecho para subir la barra de nuevo a la posición inicial, extendiendo totalmente los brazos."
+  ],
+  "aliases": [
+    "smith banco press"
+  ],
+  "sourceHash": {
+    "name": "682c4be44ee46f46541e2faf385d7a38545e4e05f51026c73cc7df08de3ddf18",
+    "instructions": "f72a68722c25bbc94506d8c0caa1aef95d026ed9079a5bd7dc82b4b654c1a617"
+  }
+}

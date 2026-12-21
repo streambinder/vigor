@@ -1,0 +1,18 @@
+{
+  "name": "Remo sentado elevado con cuerda en polea",
+  "instructions": [
+    "Siéntate en el asiento elevado frente a la máquina de polea.",
+    "Agarra los agarres de cuerda de la polea con agarre prono, palmas enfrentadas.",
+    "Mantén la espalda recta y el pecho erguido, inclínate ligeramente hacia atrás y mantén las rodillas ligeramente flexionadas.",
+    "Tira de la polea hacia tu cuerpo, retrayendo y apretando los omóplatos juntos y apretando los músculos de la espalda.",
+    "Haz una pausa por un momento en la posición totalmente contraída.",
+    "Controla el regreso, soltando lentamente la tensión y extendiendo los brazos de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "polea cuerda elevado sentado remo"
+  ],
+  "sourceHash": {
+    "name": "89d38707e4184bf60365a1a11bdd415fae878fbc05109cee6c9c86fa54e03cae",
+    "instructions": "97c053506f393ed7bf17f010fcdaa135f42cf3846ab5faa3319a74248d51c75d"
+  }
+}

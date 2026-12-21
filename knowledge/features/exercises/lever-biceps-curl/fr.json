@@ -1,0 +1,17 @@
+{
+  "name": "Curl biceps à levier",
+  "instructions": [
+    "Règle la hauteur de l'assise et assieds-toi sur la machine avec le dos contre le coussin.",
+    "Saisis les poignées avec une prise en supination, paumes vers le haut, en gardant les coudes près du corps le long du corps.",
+    "Expire et curl les poignées vers le haut sans balancer la charge, en contractant tes biceps.",
+    "Fais une pause en haut et contracte fort tes biceps.",
+    "Inspire et redescends lentement les poignées jusqu'à revenir à la position de départ, en tendant complètement les bras."
+  ],
+  "aliases": [
+    "machine biceps curl"
+  ],
+  "sourceHash": {
+    "name": "c9d101862369a386e4ee1a717db9264a29246a4ae4d1c2d25b0b442753c6d78e",
+    "instructions": "d009d56a2cfecdcfc23c5f4006d584faf0cbe2962b9d355595de2aa37bc34915"
+  }
+}

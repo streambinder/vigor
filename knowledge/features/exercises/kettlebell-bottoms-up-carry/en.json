@@ -1,0 +1,33 @@
+{
+  "id": "kettlebell-bottoms-up-carry",
+  "name": "Kettlebell Bottoms Up Carry",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "core"
+  ],
+  "movementPattern": [
+    "Carry"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Hold kettlebell at shoulder with bottom up",
+    "Walk forward maintaining balanced position",
+    "Keep wrist straight and core tight",
+    "Switch sides after distance"
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "duration"
+}

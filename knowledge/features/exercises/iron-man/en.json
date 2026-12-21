@@ -1,0 +1,33 @@
+{
+  "id": "iron-man",
+  "name": "Iron Man",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "shoulders"
+  ],
+  "instructions": [
+    "Lie face down with arms extended forward",
+    "Simultaneously lift chest, arms, and legs off the ground",
+    "Pull arms back to sides (like flying)",
+    "Extend arms forward and lower back down"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

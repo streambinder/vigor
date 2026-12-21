@@ -1,0 +1,16 @@
+{
+  "name": "Langhantel Hip Thrust",
+  "instructions": [
+    "Sitze mit deinem Rücken gegen die Bank und der Langhantel über deinen Hüften.",
+    "Drücke über deine Fersen, um deine Hüften zu heben, halte dein Kinn eingezogen und deinen Nacken nicht überstreckt.",
+    "Pause oben und spanne deine Glutes an.",
+    "Senke deine Hüften kontrolliert ab."
+  ],
+  "aliases": [
+    "Langhantel Hüfte Stoß"
+  ],
+  "sourceHash": {
+    "name": "4d35e9f98b989634a2a016aea1a5fd73e0144c3948feea58f5f1b19677827f6e",
+    "instructions": "0954daf60c94c8285b4b60d5967a8cf6b89a11abff6a73801f1f9a60a388f17c"
+  }
+}

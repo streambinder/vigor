@@ -1,0 +1,18 @@
+{
+  "name": "Inclinación lateral en máquina de polea",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y agarra el agarre de la polea con una mano",
+    "Mantén la espalda recta y el core activado",
+    "Inclínate lentamente de lado desde la cintura, bajando el agarre de la polea hacia tu rodilla",
+    "Haz una pausa por un momento, luego vuelve a la posición inicial",
+    "Repite en el otro lado",
+    "Alterna lados el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "polea lateral flexión"
+  ],
+  "sourceHash": {
+    "name": "eb59caa087f644e357d3e7cf6b19932f5d5055fa827d6895d453ddf4d6bd6edc",
+    "instructions": "53dd593ea2431ba49f6a2ef8818bfaffcc6bb6545f997752b5923355d9d2c7c5"
+  }
+}

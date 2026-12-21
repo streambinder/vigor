@@ -1,0 +1,13 @@
+{
+  "name": "카리오카",
+  "instructions": [
+    "발을 교차해 앞뒤로 넘기며 옆으로 이동하세요",
+    "어깨를 정사각형으로 유지하며 고관절을 회전하세요",
+    "팔을 흔들며 빠르게 이동하세요",
+    "방향을 바꾸세요"
+  ],
+  "sourceHash": {
+    "name": "3b9b06dc0a2b2d8b2e23185ca34dd3ce0e0dbca02c1bb72c8a4f53a0b086a821",
+    "instructions": "83a24a86b20ea86cfd51838804008721e5d934b3a938cbee21aecfde3b9dc771"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Elevação de joelhos deitado",
+  "instructions": [
+    "Deite reto de costas com as pernas estendidas",
+    "Dobre os joelhos e eleve-os em direção ao peitoral",
+    "Abaixe as pernas novamente sem que os pés toquem o chão",
+    "Repita de forma controlada"
+  ],
+  "aliases": [
+    "deitado joelho elevações"
+  ],
+  "sourceHash": {
+    "name": "1bece26b38c32abe42124845a55dfcd7919bd520684fbea2cb1e5ac342a86049",
+    "instructions": "c2c3fe2821be7cc49e3aca751b5bd5c4cdfb5263e57a1b51e2211018abdf0268"
+  }
+}

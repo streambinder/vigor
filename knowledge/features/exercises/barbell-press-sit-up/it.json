@@ -1,0 +1,16 @@
+{
+  "name": "Sit-up con bilanciere",
+  "instructions": [
+    "Sdraiati sulla schiena su un tappetino con le ginocchia flesse e i piedi piatti a terra.",
+    "Tieni il bilanciere con presa prona, appoggiandolo sul petto.",
+    "Contrai il core e attiva gli addominali mentre sollevi lentamente la parte superiore del corpo da terra, flettendoti in avanti finché il busto è a un angolo di 45 gradi.",
+    "Distendi il bilanciere in alto nella posizione alta e fai una pausa per un momento, poi controlla la discesa mentre abbassi lentamente la parte superiore del corpo fino alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere spinta seduta su"
+  ],
+  "sourceHash": {
+    "name": "7b1300518eef05df7ffe30bb16ab35c8432b120d829f8a95bf03883870d1280d",
+    "instructions": "2c4f5f1f07636aedec701471d6fab85a70618a1756990132c852030e83f6998b"
+  }
+}

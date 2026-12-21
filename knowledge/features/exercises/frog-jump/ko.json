@@ -1,0 +1,16 @@
+{
+  "name": "프로그 점프",
+  "instructions": [
+    "손이 바닥에 닿게 스쿼트 하세요",
+    "개구리처럼 폭발적으로 앞으로 점프하세요",
+    "깊은 스쿼트 자세로 착지하세요",
+    "즉시 다시 점프하세요"
+  ],
+  "aliases": [
+    "frog 점프"
+  ],
+  "sourceHash": {
+    "name": "c2724b955b2e070f5961dd54834277df845031d112a370dcd96cabcae4ab7602",
+    "instructions": "928089e2e4955893e30ae8eccf1519dea9bbfe2691ed58d1726f062f906fa049"
+  }
+}

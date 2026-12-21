@@ -1,0 +1,14 @@
+{
+  "name": "Carrera de zancada corta",
+  "instructions": [
+    "Busca un espacio abierto o una cinta de correr para realizar el ejercicio",
+    "Ponte de pie erguido con los pies a la anchura de las caderas",
+    "Empieza a trotar en el sitio, elevando las rodillas y moviendo los brazos",
+    "Después de unos segundos, empieza a dar zancadas cortas hacia adelante, manteniendo un ritmo rápido",
+    "Sigue corriendo con zancadas cortas durante la duración o distancia deseada"
+  ],
+  "sourceHash": {
+    "name": "14d4b29f60299b53cd2862c448443b6ab79dbd86c36657459c0f68d5e682908c",
+    "instructions": "117e184374f2ba40fb4dcf00a6629a9dc8241aec0c1f44d905669cdd0977bd40"
+  }
+}

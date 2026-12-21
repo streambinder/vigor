@@ -1,0 +1,18 @@
+{
+  "name": "Maior alongamento do mundo",
+  "instructions": [
+    "Comece em posição de afundo com o pé direito na frente e o pé esquerdo atrás",
+    "Coloque as mãos no chão dos dois lados do pé direito",
+    "Abaixe o joelho esquerdo até o chão e estenda a perna direita, mantendo o pé direito reto no chão",
+    "Gire o tronco para a direita, elevando o braço direito em direção ao teto",
+    "Segure essa posição por alguns segundos e depois volte à posição inicial",
+    "Troque de lado e repita o alongamento com o pé esquerdo na frente"
+  ],
+  "aliases": [
+    "mundo máximo alongamento"
+  ],
+  "sourceHash": {
+    "name": "0c8db135c3ee57fe5e1465e7e1d3fb8d4e14a3039d27228123b0ec2473d3c0e0",
+    "instructions": "df370d3a2c6c42cd88b4adb1032b49c548c9393696fab742a52d603dd326326e"
+  }
+}

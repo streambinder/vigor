@@ -1,0 +1,36 @@
+{
+  "id": "dumbbell-rear-lunge",
+  "name": "Dumbbell Rear Lunge",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a dumbbell in each hand.",
+    "Take a step backward with your right foot, lowering your body into a lunge position.",
+    "Keeping your torso upright and your front knee over your ankle, bend your left knee and lower your body until your left thigh is parallel to the ground, dropping your back knee straight down.",
+    "Pause for a moment, then push through your left heel to return to the starting position.",
+    "Repeat on the other side, stepping back with your left foot."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

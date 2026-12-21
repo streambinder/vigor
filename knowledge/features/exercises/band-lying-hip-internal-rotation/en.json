@@ -1,0 +1,34 @@
+{
+  "id": "band-lying-hip-internal-rotation",
+  "name": "Band Lying Hip Internal Rotation",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Rotation"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Lie on your back with your legs straight and a resistance band looped around your feet",
+    "Bend your knees and bring them towards your chest, keeping your feet together",
+    "Slowly rotate your knees outwards, away from each other, while keeping your feet together",
+    "Pause for a moment at the end of the rotation, then slowly return to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "either"
+}

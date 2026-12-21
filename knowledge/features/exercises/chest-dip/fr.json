@@ -1,0 +1,16 @@
+{
+  "name": "Dips pectoraux",
+  "instructions": [
+    "Placez-vous sur des barres parallèles, les bras complètement tendus et le corps droit.",
+    "Penchez-vous légèrement en avant pour accentuer le travail des pectoraux.",
+    "Descendez votre corps en fléchissant vos coudes, en les gardant dirigés vers l'arrière et non écartés, jusqu'à ce que vos épaules soient sous vos coudes.",
+    "Repoussez-vous jusqu'à la position de départ en tendant vos bras."
+  ],
+  "aliases": [
+    "poitrine dips"
+  ],
+  "sourceHash": {
+    "name": "8d0297567aebe242bdb6489cbc1063c8d0ad2ef0a62f652415103a540d23077e",
+    "instructions": "ede5d9249448c4ccd6dc437f38e0a0907e0b9c6fe9e441215fc5acc88729d4e4"
+  }
+}

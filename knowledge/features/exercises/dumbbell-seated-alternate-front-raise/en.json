@@ -1,0 +1,34 @@
+{
+  "id": "dumbbell-seated-alternate-front-raise",
+  "name": "Dumbbell Seated Alternate Front Raise",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Sit on a bench with your back straight and feet flat on the ground.",
+    "Hold a dumbbell in each hand with your palms facing your body and arms extended down by your sides.",
+    "Keeping your arm straight, raise one dumbbell in front of you without swinging it until it reaches shoulder height and is parallel to the ground.",
+    "Pause for a moment at the top, then slowly lower the dumbbell back down to the starting position.",
+    "Repeat with the other arm, alternating between arms."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Kettlebell High Pull",
+  "instructions": [
+    "Beginne mit der Kugel zwischen den Beinen",
+    "Treibe die Hüften an und ziehe die Kugel auf Kinnhöhe",
+    "Halte den Ellenbogen oben hoch",
+    "Senke ab und wiederhole"
+  ],
+  "aliases": [
+    "Kettlebell hoch Zug"
+  ],
+  "sourceHash": {
+    "name": "f1148510d56a5e89bba1fd0825599f0de40a5c6b77ca1a7cb7a26631cb49c164",
+    "instructions": "b3f3d8cd2a01d58226e72271bb92c432e1d8767143b055f604781fe11e30d857"
+  }
+}

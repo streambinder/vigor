@@ -1,0 +1,16 @@
+{
+  "name": "Frontkniebeuge mit Widerstandsband",
+  "instructions": [
+    "Stehe auf dem Widerstandsband und halte es an deinen Schultern in einer Front-Rack-Position, mit Brust raus und Core angespannt.",
+    "Gehe in die Kniebeuge mit deinen Ellenbogen hoch und drücke deine Knie nach außen über deine Zehen.",
+    "Halte deinen Oberkörper während der gesamten Bewegung aufrecht.",
+    "Drücke über deine Fersen, um aufzustehen."
+  ],
+  "aliases": [
+    "Band vorne Kniebeuge"
+  ],
+  "sourceHash": {
+    "name": "e0f01f3611288b6eff5149bc848552dab91af447adb7617cd2fb4f0c6fa4fba7",
+    "instructions": "fc039227f2d93081a248d8a054752f43e4cf74d20d4ab5f816aac3e8fb13a1aa"
+  }
+}

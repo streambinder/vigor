@@ -1,0 +1,18 @@
+{
+  "name": "Giro de rodillas en máquina de palanca",
+  "instructions": [
+    "Ajusta la altura del asiento y colócate en la máquina con las rodillas apoyadas en las almohadillas y la parte superior del cuerpo mirando hacia adelante",
+    "Agarra los agarres o los laterales de la máquina para mayor estabilidad",
+    "Mantén el core activado, gira el torso hacia un lado hasta donde sea cómodamente posible",
+    "Pausa por un momento, luego vuelve lentamente a la posición inicial",
+    "Repite el giro hacia el lado opuesto",
+    "Continúa alternando lados el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "máquina de rodillas giro"
+  ],
+  "sourceHash": {
+    "name": "f04657361e2076db88bc6aa0e5c69c286d165194de028572ef2fdd0478834e28",
+    "instructions": "e889be0e637bed3f34e4511f38343826fb496e66caa5e95b1079c4b292688e68"
+  }
+}

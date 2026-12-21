@@ -1,0 +1,18 @@
+{
+  "name": "Remo inclinado en máquina de polea a un brazo",
+  "instructions": [
+    "Ponte de pie frente a una máquina de polea con los pies a la anchura de los hombros.",
+    "Flexiona ligeramente las rodillas y haz bisagra de cadera inclinándote hacia adelante con la espalda plana.",
+    "Agarra el agarre de la polea con una mano, palma hacia adentro, y extiende el brazo totalmente.",
+    "Tira del agarre hacia tu cuerpo, manteniendo el codo cerca del costado, hasta que tu mano llegue al pecho inferior, y aprieta los omóplatos.",
+    "Haz una pausa un momento, luego extiende lentamente el brazo de vuelta a la posición inicial.",
+    "Cambia de lado y repite."
+  ],
+  "aliases": [
+    "polea un brazo flexionado remo"
+  ],
+  "sourceHash": {
+    "name": "763ca5213fe5a24b7a3a32fafc579d893f97c7912a4cdf4f04cab79873684f1f",
+    "instructions": "c038fc1c496fe2999da39f0a9f4a1d6ffe5cf850840a51f79e5afeefb144f1cd"
+  }
+}

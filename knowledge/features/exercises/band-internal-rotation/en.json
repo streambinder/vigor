@@ -1,0 +1,30 @@
+{
+  "id": "band-internal-rotation",
+  "name": "Band Internal Rotation",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Rotation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Anchor band to side at elbow height",
+    "Hold with elbow at side bent 90 degrees",
+    "Rotate forearm inward across body",
+    "Return with control"
+  ],
+  "difficulty": 20,
+  "is_mobility": true,
+  "mode": "either"
+}

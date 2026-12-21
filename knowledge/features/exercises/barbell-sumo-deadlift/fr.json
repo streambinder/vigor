@@ -1,0 +1,18 @@
+{
+  "name": "Soulevé de terre sumo avec barre",
+  "instructions": [
+    "Tenez-vous debout avec les pieds plus écartés que la largeur d'épaules, les orteils pointant vers l'extérieur.",
+    "Placez une barre au sol devant vous, centrée entre vos pieds.",
+    "Fléchissez les genoux et descendez vos hanches, en poussant vos genoux vers l'extérieur au-dessus de vos orteils, en gardant le dos droit et la poitrine sortie, pour saisir la barre en prise en pronation.",
+    "Engagez votre sangle abdominale et poussez dans les talons pour soulever la barre du sol, en tendant les hanches et les genoux simultanément tout en gardant la poitrine sortie et le dos à plat.",
+    "Poussez vos hanches vers l'avant et contractez fort vos fessiers au verrouillage, puis faites une pause un instant en haut.",
+    "Descendez lentement la barre pour revenir à la position de départ, en gardant le contrôle pendant tout le mouvement."
+  ],
+  "aliases": [
+    "barre sumo soulevé de terre"
+  ],
+  "sourceHash": {
+    "name": "9e7bf9b7adfcb2fffb955ab819aa77532fba6322d15f20647731e00631e21d3b",
+    "instructions": "ab58b5e66b4ed1b0ffc041583fc14ac7b5622a3d7acdbea43e698121afa858b5"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "korean-dips",
+  "name": "Korean Dips",
+  "equipment": [
+    "dip station"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "arms",
+    "chest",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [
+    "chest",
+    "shoulders"
+  ],
+  "instructions": [
+    "Position yourself between two parallel bars.",
+    "Extend your arms and support your body weight.",
+    "Lower your body by bending your elbows, keeping them tracking back, until your upper arms are parallel to the ground.",
+    "Pause for a moment.",
+    "Push yourself back up to the starting position by straightening your arms."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either",
+  "aliases": [
+    "korean dip"
+  ]
+}

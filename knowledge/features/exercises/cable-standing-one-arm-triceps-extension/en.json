@@ -1,0 +1,34 @@
+{
+  "id": "cable-standing-one-arm-triceps-extension",
+  "name": "Cable Standing One Arm Triceps Extension",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, facing the cable machine.",
+    "Hold the cable handle with your right hand, palm facing down, with your arm fully extended and parallel to the ground.",
+    "Keep your elbow pinned at your side, stationary and close to your body.",
+    "Slowly bend your elbow, controlling the return as you lower the handle towards the back of your head.",
+    "Pause at the bottom, then extend your arm back to the starting position, squeezing your triceps at full extension.",
+    "Switch sides and perform the exercise with your left arm."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

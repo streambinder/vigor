@@ -1,0 +1,17 @@
+{
+  "name": "Relevé de jambes et hanches incliné (jambes tendues)",
+  "instructions": [
+    "Allongez-vous sur un banc incliné avec le dos à plat contre le banc et les jambes tendues droit devant vous",
+    "Placez les mains sur les côtés du banc pour vous soutenir",
+    "En engageant les abdos, soulevez les jambes du banc, en les levant aussi haut que possible tout en les gardant tendues",
+    "Faites une pause un instant en haut, puis descendez lentement les jambes jusqu'à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "incliné jambe hanche élévation jambe tendu"
+  ],
+  "sourceHash": {
+    "name": "1d50e8a0eab479e5b9476876572329a880b40ff116cd95f3ea4c392d5c53697a",
+    "instructions": "8ff1cf13fda9d88c66d271fbfb4834a26be8da45e3ae30f63540889dfcc770ab"
+  }
+}

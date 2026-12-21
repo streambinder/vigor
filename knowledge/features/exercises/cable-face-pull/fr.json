@@ -1,0 +1,18 @@
+{
+  "name": "Face pull à la poulie",
+  "instructions": [
+    "Régler une poulie à hauteur du haut des pectoraux ou du visage et fixer une corde de tirage.",
+    "Saisir la corde à deux mains, paumes face à face, et reculer d'un pas pour créer la tension.",
+    "Se tenir debout pieds écartés à largeur d'épaules et genoux légèrement fléchis.",
+    "Tirer la corde vers le visage, pas vers les pectoraux, en écartant les mains et en tournant les mains et les épaules vers l'extérieur pendant le tirage.",
+    "Contracter fort les deltoïdes postérieurs et le haut du dos à la fin du mouvement.",
+    "Revenir lentement à la position de départ de façon contrôlée."
+  ],
+  "aliases": [
+    "poulie visage traction"
+  ],
+  "sourceHash": {
+    "name": "bcdbd700f3eda5e46004f67e81e3dbe9e601bf73eb98f0a21f5b3d046b428e73",
+    "instructions": "005aefd39dc2b5a77eca4a17fb93fa06697a6ecb7cb4bac9e59ca9b659c57b6e"
+  }
+}

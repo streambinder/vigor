@@ -1,0 +1,16 @@
+{
+  "name": "Military press da seduto con kettlebell a due braccia",
+  "instructions": [
+    "Siediti su una panca con la schiena dritta e i piedi piatti a terra, contraendo il core e contraendo i glutei.",
+    "Tieni un kettlebell in ciascuna mano a livello delle spalle con i palmi rivolti in avanti.",
+    "Spingi i kettlebell dritti sopra la testa distendendo completamente le braccia.",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente i kettlebell di nuovo a livello delle spalle."
+  ],
+  "aliases": [
+    "kettlebell seduto due braccio militare spinta"
+  ],
+  "sourceHash": {
+    "name": "4aacfd6ecccf2676512cab6f6213e8e714a7ae0570d266d8a1adf6d33d0e4055",
+    "instructions": "b0aa4563b8a87d89852e37dead5113a396308cfee1c97514da4a740b98064be3"
+  }
+}

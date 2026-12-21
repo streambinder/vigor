@@ -1,0 +1,18 @@
+{
+  "name": "Saltos con piernas abiertas",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros",
+    "Flexiona las rodillas y baja tu cuerpo a una posición de sentadilla",
+    "Salta explosivamente hacia arriba, extendiendo las piernas y los brazos",
+    "Mientras estás en el aire, separa las piernas y lleva los brazos a los lados del cuerpo",
+    "Aterriza suavemente con los pies a la anchura de los hombros, flexionando las rodillas para absorber el impacto",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "a horcajadas saltos"
+  ],
+  "sourceHash": {
+    "name": "4f19b938605f05d66ad29ad0e0bcd9513bda1b90880b8f2990e5282487e628f1",
+    "instructions": "4488e251296926b8a279a7b2e03feaf0d74fcc4a5818470d7851900be93779f1"
+  }
+}

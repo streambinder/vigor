@@ -1,0 +1,28 @@
+{
+  "id": "cross-body-shoulder-stretch",
+  "name": "Cross Body Shoulder Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Bring one arm across body at shoulder height",
+    "Use opposite hand to pull arm closer",
+    "Feel stretch in rear shoulder",
+    "Hold and switch sides"
+  ],
+  "difficulty": 20,
+  "is_mobility": true,
+  "mode": "duration"
+}

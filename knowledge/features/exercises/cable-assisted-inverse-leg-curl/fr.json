@@ -1,0 +1,18 @@
+{
+  "name": "Leg curl inversé assisté à la poulie",
+  "instructions": [
+    "Réglez la poulie de sorte que l'accessoire de cheville soit au réglage le plus bas.",
+    "Allongez-vous face vers le bas sur le banc, jambes tendues, avec l'accessoire de cheville fixé à vos chevilles.",
+    "Tenez les poignées du banc pour la stabilité.",
+    "En gardant le haut du corps immobile, expirez et fléchissez vos jambes vers vos fessiers en pliant vos genoux, sans balancer.",
+    "Faites une pause un instant en haut du mouvement, en contractant fort vos ischio-jambiers.",
+    "Inspirez et abaissez lentement vos jambes jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "poulie assisté inverse jambe curl"
+  ],
+  "sourceHash": {
+    "name": "697d538409d655ae641ad9d1ed11d9c1a77d06cd57b75046dc0f8354e2452e4c",
+    "instructions": "df6ca44173a0651dd92d0e3f95b478332648ba0f59119192a62c52dbdab79e7b"
+  }
+}

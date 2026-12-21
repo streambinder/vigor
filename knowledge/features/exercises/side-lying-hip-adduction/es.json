@@ -1,0 +1,16 @@
+{
+  "name": "Aducción de cadera tumbado de lado",
+  "instructions": [
+    "Túmbate de lado con las piernas rectas y apiladas una sobre la otra.",
+    "Coloca tu brazo inferior debajo de tu cabeza para apoyarte.",
+    "Activa tus aductores y levanta tu pierna superior lo más alto posible sin rotar tus caderas ni inclinarte hacia atrás.",
+    "Haz una pausa un momento en la parte superior, luego baja lentamente tu pierna de vuelta a la posición inicial, luego cambia de lado."
+  ],
+  "aliases": [
+    "lateral tumbado cadera aducción"
+  ],
+  "sourceHash": {
+    "name": "87bf0c06ef76219b53462cb46f8eba279a385dc087b1774da1118ea18df6f3b5",
+    "instructions": "d750914bf81e37f9e311d270d08f844352c4690490f8f3947db24a9327ff70b6"
+  }
+}

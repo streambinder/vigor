@@ -1,0 +1,18 @@
+{
+  "name": "Extension triceps incliné à la machine Smith",
+  "instructions": [
+    "Réglez l'assise de la machine Smith de façon à ce que la barre soit à hauteur des épaules.",
+    "Asseyez-vous sur le banc, le dos contre le coussin et les pieds à plat au sol.",
+    "Saisissez la barre en prise en pronation, légèrement plus large que la largeur des épaules.",
+    "Tendez complètement les bras, en soulevant la barre du support et en la tenant directement au-dessus de vos pectoraux.",
+    "Descendez lentement la barre vers votre front, en gardant les coudes près de la tête.",
+    "Marquez une pause en bas, puis repoussez la barre à la position de départ et contractez fort vos triceps en extension complète."
+  ],
+  "aliases": [
+    "smith machine incliné triceps extension"
+  ],
+  "sourceHash": {
+    "name": "cde4a56a236e1c223d8635a44bf83f57d91283020f06b4c21ac17c2c13698e75",
+    "instructions": "f83f6366ee3889c5d2089e1f5e60c5a053b8ede3f20ce43352f1be2a30f1935c"
+  }
+}

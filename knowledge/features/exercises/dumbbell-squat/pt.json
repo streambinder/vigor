@@ -1,0 +1,16 @@
+{
+  "name": "Agachamento com halteres",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, segurando um haltere em cada mão ao lado do corpo.",
+    "Mantendo o peito alto e o core contraído, abaixe o corpo dobrando os joelhos e os quadris, como se sentasse em uma cadeira, empurrando os joelhos para fora sobre os dedos dos pés.",
+    "Continue abaixando até as coxas ficarem paralelas ao chão, ou o mais baixo que conseguir confortavelmente.",
+    "Faça uma pausa por um momento na parte inferior, depois empurre pelos calcanhares para voltar à posição inicial."
+  ],
+  "aliases": [
+    "halter agachamento"
+  ],
+  "sourceHash": {
+    "name": "7e887ce60491cac4aaa8ea1deba51d0c317db0b3b499052ddc0e71ba1848d2a9",
+    "instructions": "94e686d877ff095f3296c3ecee3048e5ba1e390cb6ef693b81c00884ed032634"
+  }
+}

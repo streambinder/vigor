@@ -1,0 +1,16 @@
+{
+  "name": "Press de Banca con Agarre Cerrado en Máquina Smith",
+  "instructions": [
+    "Ajusta la altura del asiento y colócate en el banco con los pies planos en el suelo y los omóplatos retraídos.",
+    "Agarra la barra con un agarre cerrado, ligeramente más estrecho que la anchura de los hombros.",
+    "Baja la barra hacia el pecho, manteniendo los codos cerca del cuerpo a 45 grados.",
+    "Pausa un momento en la parte inferior, luego empuja con el pecho para subir la barra de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "smith cerrado agarre banco press"
+  ],
+  "sourceHash": {
+    "name": "2cd51ae36f88f0258782a8c269816416401ec2a31d59016dede807bf4f3e7be9",
+    "instructions": "76809fbd9d2c3f861d18361f095b59bd994abafdab96bd70240d33d4727a8c8b"
+  }
+}

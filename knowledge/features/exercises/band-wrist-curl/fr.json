@@ -1,0 +1,16 @@
+{
+  "name": "Curl poignets avec élastique",
+  "instructions": [
+    "Assis sur un banc ou une chaise, pieds à plat au sol.",
+    "Tenir l'élastique à deux mains, paumes vers le haut, et poser les avant-bras sur les cuisses.",
+    "Fléchir lentement les poignets vers le haut, en contractant fort les avant-bras.",
+    "Faire une pause et contracter fort en haut, puis descendre lentement les poignets jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "élastique poignet curl"
+  ],
+  "sourceHash": {
+    "name": "20d8a6a674108ed2f429fade8e15f322783581b081c82f24b4538610acbe35e7",
+    "instructions": "41cf5bdf6ca06f6201512f15691f1b5fc950f7bd16542fc865ddab963a71b2e1"
+  }
+}

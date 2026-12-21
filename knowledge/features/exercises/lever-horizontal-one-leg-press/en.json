@@ -1,0 +1,36 @@
+{
+  "id": "lever-horizontal-one-leg-press",
+  "name": "Lever Horizontal One Leg Press",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Adjust the seat so your knees are at a 90-degree angle when your feet are on the footplate.",
+    "Sit with your lower back against the pad and your feet shoulder-width apart on the footplate, holding the handles or sides for stability.",
+    "Push the footplate away by extending your leg, keeping your lower back against the pad and pushing your knees out.",
+    "Pause at the extended position without locking your knees completely, then slowly bend your leg to return to the starting position.",
+    "Switch legs and repeat."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Rosca de punho com um braço com haltere",
+  "instructions": [
+    "Sente-se em um banco ou cadeira com os pés apoiados no chão.",
+    "Segure um haltere em uma mão com pegada por baixo, apoiando o antebraço na coxa.",
+    "Permita que o punho se estenda, deixando o haltere rolar para baixo em direção aos dedos.",
+    "Faça lentamente a rosca do punho de volta para cima sem balançar o peso, trazendo o haltere em direção ao antebraço, e contraia no topo.",
+    "Troque para a outra mão e repita."
+  ],
+  "aliases": [
+    "halter um braço punho rosca"
+  ],
+  "sourceHash": {
+    "name": "8013e6f18156898f54787c47a25dd19f821fe5bfaca8dd7f4c68b4d382726cd8",
+    "instructions": "10c02f40387e2136dfb6766714434f607e1d11b2a4e5c5be7d794aa9395124fb"
+  }
+}

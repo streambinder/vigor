@@ -1,0 +1,16 @@
+{
+  "name": "Rosca spider na polia",
+  "instructions": [
+    "Ajuste a polia baixa e deite-se em um banco inclinado virado para trás.",
+    "Deixe os braços pendurados segurando a polia.",
+    "Faça a rosca com as mãos em direção aos ombros sem balançar o peso.",
+    "Contraia no topo e, em seguida, abaixe com controle."
+  ],
+  "aliases": [
+    "cabo spider rosca"
+  ],
+  "sourceHash": {
+    "name": "113b40d82e6123e8040b87b6c1f9e6254d9c3173674ebc35dc0c441868770cdf",
+    "instructions": "70b0feec12be60679bb2ea39117f5b32fa00b1120f581ead6c37bed90c946c1b"
+  }
+}

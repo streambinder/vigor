@@ -1,0 +1,19 @@
+{
+  "name": "Cargada de potencia",
+  "instructions": [
+    "Empieza con la barra en el suelo, pies a la anchura de los hombros.",
+    "Inclínate y agárrala con agarre prono, ligeramente más ancho que la anchura de los hombros.",
+    "Mantén la espalda recta y el pecho erguido, mantén la barra cerca del cuerpo y levanta extendiendo caderas y rodillas.",
+    "A mitad del muslo, explota con las caderas, encoge los hombros y tira de los codos altos y hacia los lados.",
+    "Métete debajo de la barra, gira los codos y recíbela sobre los hombros con los codos altos en posición de sentadilla frontal.",
+    "Ponte de pie, extendiendo totalmente caderas y rodillas.",
+    "Baja la barra con control al inicio."
+  ],
+  "aliases": [
+    "potencia cargada"
+  ],
+  "sourceHash": {
+    "name": "45d054cf039e2f37164acf659b8c918134c99152694872eccfa7fcf525e8623a",
+    "instructions": "9263388fd97df8b3aa877ff29912691104e1b2123b5774bb52b04adcff61caa0"
+  }
+}

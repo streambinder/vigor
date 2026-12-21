@@ -1,0 +1,20 @@
+{
+  "name": "Elevação dos dedos dos pés na máquina Smith",
+  "instructions": [
+    "Ajuste a barra da máquina Smith em uma altura que permita ficar em pé confortavelmente com os pés retos no chão",
+    "Posicione-se sob a barra com os ombros diretamente abaixo dela e os pés afastados na largura dos ombros",
+    "Fique em pé com os calcanhares retos no chão e os dedos dos pés apontando para frente",
+    "Segure a barra com pegada por cima, um pouco mais afastada que a largura dos ombros",
+    "Contraia o core e mantenha as costas retas durante todo o exercício",
+    "Eleve lentamente os dedos dos pés o mais alto possível, levantando a parte anterior dos pés do chão enquanto mantém os calcanhares plantados",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente os dedos dos pés de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "smith ponta do pé elevação"
+  ],
+  "sourceHash": {
+    "name": "c1933624c09d54bc99dce05a0ba74ac18de4a9629ec5aa20813c206a155bf140",
+    "instructions": "02950cf8ba7bc47cef78be5947bbd5c5c668dd69114e8680cc612429c89396a2"
+  }
+}

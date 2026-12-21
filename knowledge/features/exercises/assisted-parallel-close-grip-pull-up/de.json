@@ -1,0 +1,17 @@
+{
+  "name": "Unterstützter paralleler Klimmzug mit engem Griff",
+  "instructions": [
+    "Stelle die Maschine auf dein gewünschtes Gewicht und deine gewünschte Höhe ein.",
+    "Lege deine Hände mit engem Griff auf die Parallelbarren, Handflächen zueinander.",
+    "Hänge in einem Dead Hang an den Stangen mit vollständig gestreckten Armen und deinen Füßen vom Boden abgehoben.",
+    "Spanne deine Rückenmuskeln an und ziehe deinen Körper zu den Stangen hoch, ziehe deine Ellenbogen nach unten und hinten und halte sie eng am Körper.",
+    "Ziehe weiter, bis dein Kinn über den Stangen ist, mache oben einen Moment Pause, senke dann deinen Körper langsam zurück in die Startposition."
+  ],
+  "aliases": [
+    "unterstützt parallel eng Griff Zug hoch"
+  ],
+  "sourceHash": {
+    "name": "60e9b086bdc4c3bd4d7a6f9e7f70a73cabf4733006d843d4d97dd8465f1a6e54",
+    "instructions": "31375b546d2680e8f55cc806fd19a7655ecf12b2987a6bde51f7b5cb6f91179e"
+  }
+}

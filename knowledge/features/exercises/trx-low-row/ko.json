@@ -1,0 +1,16 @@
+{
+  "name": "TRX 로우 로우",
+  "instructions": [
+    "가슴을 편 상태로 거의 수평 자세에서 앵커를 마주 보세요.",
+    "팔을 앵커 쪽으로 뻗으세요.",
+    "손을 허리로 가져오고 견갑골을 모으며 몸을 끌어올리세요.",
+    "컨트롤하며 낮추세요."
+  ],
+  "aliases": [
+    "trx 로우 로우"
+  ],
+  "sourceHash": {
+    "name": "43aa2ff885b6a38090b8bef339028bfa7503d6bf587cb6e6a24c2c74d26c6b74",
+    "instructions": "ea33d1f3261dbf47278e257f5f54fd53bfc9e15a81a9e9d63a6400d74fc7a32f"
+  }
+}

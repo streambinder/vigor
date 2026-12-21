@@ -1,0 +1,16 @@
+{
+  "name": "Dips triceps",
+  "instructions": [
+    "S'asseoir sur le bord d'un banc ou d'une chaise avec les mains agrippant le bord, doigts pointés vers l'avant.",
+    "Glisser les fesses hors du banc, en soutenant votre poids avec les mains et en gardant le buste droit.",
+    "Plier les coudes près du corps et orientés vers l'arrière, en descendant vers le sol avec le dos près du banc jusqu'à ce que le haut des bras soit parallèle.",
+    "Faire une pause en bas, puis se repousser jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "triceps dips"
+  ],
+  "sourceHash": {
+    "name": "b69a41586aff17e6d3e6cb8d4e4bfb071ba2b50618e3eb43f70c811a2e579ef5",
+    "instructions": "44cc5aa21c1158c8bda43e55d6c8b5ec880ec25d1c5708c087823b353f72b94d"
+  }
+}

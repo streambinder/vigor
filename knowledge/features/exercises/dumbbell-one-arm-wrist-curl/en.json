@@ -1,0 +1,33 @@
+{
+  "id": "dumbbell-one-arm-wrist-curl",
+  "name": "Dumbbell One Arm Wrist Curl",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench or chair with your feet flat on the ground.",
+    "Hold a dumbbell in one hand with an underhand grip, resting your forearm on your thigh.",
+    "Allow your wrist to extend, letting the dumbbell roll down towards your fingers.",
+    "Slowly curl your wrist back up without swinging the weight, bringing the dumbbell towards your forearm, and squeeze at the top.",
+    "Switch to the other hand and repeat."
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps"
+}

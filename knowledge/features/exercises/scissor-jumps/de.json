@@ -1,0 +1,14 @@
+{
+  "name": "Scherensprünge",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander",
+    "Springe vom Boden ab und kreuze gleichzeitig dein rechtes Bein vor deinem linken Bein",
+    "Beim Landen wechsle schnell die Beine und kreuze dein linkes Bein vor deinem rechten Bein",
+    "Wechsle weiter die Beine und springe so schnell wie möglich",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "sourceHash": {
+    "name": "fc3ef211646e642f19e660eab72c7ae5b3d54f6f17235f1fe62c01001410d151",
+    "instructions": "20c39037f084b1d79b92e6770c80e28fab07701d0363e9ec688e4be3d9079c1a"
+  }
+}

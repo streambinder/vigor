@@ -1,0 +1,36 @@
+{
+  "id": "smith-single-leg-split-squat",
+  "name": "Smith Single Leg Split Squat",
+  "equipment": [
+    "smith machine"
+  ],
+  "type": "machines_cables",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand in front of the Smith machine with your feet shoulder-width apart and hold the bar for stability.",
+    "Place one foot behind you on a bench or step, with your toes pointing forward.",
+    "Keep your chest up, core braced, and back straight as you bend your front knee and lower into a lunge, pushing your knee out over your toes.",
+    "Pause for a moment at the bottom.",
+    "Push through your whole front foot, driving through the heel, to return to the starting position, then switch legs after your repetitions."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

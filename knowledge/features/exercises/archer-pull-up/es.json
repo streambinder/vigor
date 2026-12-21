@@ -1,0 +1,17 @@
+{
+  "name": "Dominada de arquero",
+  "instructions": [
+    "Cuélgate de una barra de dominadas con un agarre prono ligeramente más ancho que la anchura de los hombros, partiendo de un cuelgue.",
+    "Activa el core y lleva los omóplatos hacia abajo y hacia atrás.",
+    "Tira principalmente con un brazo, flexionándolo y llevando el codo hacia el costado, mientras el otro brazo permanece recto y asiste.",
+    "Sigue tirando hasta que la barbilla esté por encima de la barra y el brazo flexionado esté totalmente flexionado.",
+    "Baja totalmente con control, estirando el brazo flexionado, luego repite en el otro lado, alternando lados en cada repetición."
+  ],
+  "aliases": [
+    "archer jalón arriba"
+  ],
+  "sourceHash": {
+    "name": "a6be93ad14f6a3c6fd8b383cfd2752262406b6e73a6d822d6eff328e620ce470",
+    "instructions": "9e14b24a6edbb83df70df74296178b49ec5545d530b5be0880ec4d62f4775048"
+  }
+}

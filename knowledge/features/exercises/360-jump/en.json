@@ -1,0 +1,33 @@
+{
+  "id": "360-jump",
+  "name": "360 Jump",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "plyometric"
+  ],
+  "muscles": [
+    "legs",
+    "core"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Start in athletic stance",
+    "Jump and rotate full 360 degrees",
+    "Land in starting position",
+    "Immediately continue"
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

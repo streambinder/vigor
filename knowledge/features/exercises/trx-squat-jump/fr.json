@@ -1,0 +1,16 @@
+{
+  "name": "Squat sauté TRX",
+  "instructions": [
+    "Tenir les poignées TRX et descendre en squat, en poussant les genoux vers l'extérieur au-dessus des orteils avec la poitrine sortie et la sangle abdominale gainée.",
+    "Utiliser les sangles pour l'équilibre, pas pour se tirer vers le haut.",
+    "Pousser sur tout le pied et sauter de façon explosive depuis la position basse.",
+    "Atterrir en douceur et descendre immédiatement dans la répétition suivante."
+  ],
+  "aliases": [
+    "trx squat saut"
+  ],
+  "sourceHash": {
+    "name": "c609a9b951680991f1fb3348de21b28e16711e872c9d6db071a2bfbab75fff63",
+    "instructions": "e57322ee5d787da66f444b1a07068f5e6dae9d062084304669668f2c1f073997"
+  }
+}

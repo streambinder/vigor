@@ -1,0 +1,17 @@
+{
+  "name": "Remo inclinado a un brazo con barra",
+  "instructions": [
+    "De pie con los pies a la anchura de los hombros, rodillas ligeramente flexionadas, y agarra una barra con una mano usando un agarre prono.",
+    "Inclínate hacia adelante desde las caderas con la espalda plana y recta y la cabeza en posición neutra.",
+    "Tira de la barra hacia arriba hacia el pecho, manteniendo el codo cerca del cuerpo y apretando los omóplatos juntos.",
+    "Baja la barra de vuelta a la posición inicial de forma controlada.",
+    "Completa tus repeticiones, luego cambia al otro brazo."
+  ],
+  "aliases": [
+    "barra un brazo flexionado remo"
+  ],
+  "sourceHash": {
+    "name": "84983091afa7bb94d809d10ca638254403135474d25fc158f2bbf242ed00c044",
+    "instructions": "4a1fabbf9cffba061a881086fc64beff78f87cd784442929eeb0c78b088d29b0"
+  }
+}

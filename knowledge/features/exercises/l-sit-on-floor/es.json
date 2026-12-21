@@ -1,0 +1,19 @@
+{
+  "name": "L-Sit en el suelo",
+  "instructions": [
+    "Siéntate en el suelo con las piernas extendidas al frente",
+    "Coloca las manos en el suelo junto a las caderas, con los dedos apuntando hacia adelante",
+    "Activa el core y levanta las piernas del suelo, manteniéndolas rectas",
+    "Intenta llevar las piernas paralelas al suelo, formando una 'L' con el cuerpo",
+    "Mantén esta posición todo el tiempo que puedas",
+    "Baja lentamente las piernas hasta la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "l sentado suelo"
+  ],
+  "sourceHash": {
+    "name": "3bc274766d81a8e111ba6935846791e19f911c20eb99795632a12691dcdd0f7d",
+    "instructions": "d2562dd71e3f5f41f1e7322f9a549199a6b4adbaa2f43e5af5314ec07ae614de"
+  }
+}

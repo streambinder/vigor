@@ -1,0 +1,16 @@
+{
+  "name": "Saltos do Patinador",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros",
+    "Dobre levemente os joelhos e salte para a direita, pousando no pé direito",
+    "Ao pousar, balance a perna esquerda para trás da perna direita e toque o chão com os dedos do pé esquerdo",
+    "Salte imediatamente para a esquerda, pousando no pé esquerdo",
+    "Ao pousar, balance a perna direita para trás da perna esquerda e toque o chão com os dedos do pé direito",
+    "Continue alternando os lados, saltando e tocando o chão com cada perna",
+    "Repita pelo número desejado de repetições"
+  ],
+  "sourceHash": {
+    "name": "3db5cd96f52fe0ab85d5bf34bc2281980e0c73b434a469b6db0d316927e2a680",
+    "instructions": "290441fed7964cc9c1340a67787d0dc0229c62b797994ae1f46f422fa08b29be"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Elevación con mancuernas",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y sostén una mancuerna en cada mano, palmas hacia tu cuerpo",
+    "Mantén la espalda recta y activa el core",
+    "Eleva los brazos hacia los lados hasta que estén paralelos al suelo, manteniendo una ligera flexión en los codos",
+    "Pausa un momento en la parte superior, luego baja lentamente los brazos de nuevo a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna elevación"
+  ],
+  "sourceHash": {
+    "name": "08eda5d4121edc66b778b536fc7446f82ee320cbd6694538006305b5511c66ee",
+    "instructions": "44ee8c0d281ae7d4fde9bded9d310a749955bb36ac23c4b31bb4160e036d3336"
+  }
+}

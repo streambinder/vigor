@@ -1,0 +1,17 @@
+{
+  "name": "Abduzione dell'anca da seduto con banda elastica",
+  "instructions": [
+    "Siediti su una sedia o una panca con la schiena dritta e i piedi piatti sul pavimento.",
+    "Avvolgi la banda elastica intorno alle cosce, appena sopra le ginocchia.",
+    "Posiziona le mani ai lati della sedia o della panca per supporto.",
+    "Attiva gli abduttori e spingi lentamente le ginocchia verso l'esterno contro la resistenza della banda.",
+    "Fai una pausa e contrai nel punto più largo, poi riporta lentamente le ginocchia insieme."
+  ],
+  "aliases": [
+    "resistenza elastico seduto anca abduzione"
+  ],
+  "sourceHash": {
+    "name": "96658d3cc965e1e270ea52675c13cf1f22a7870f1058efa8c76aaa8b2b7bcb21",
+    "instructions": "d896b95915927439994a64e10166cba53c44c700b89dac709b792f3abbd4c427"
+  }
+}

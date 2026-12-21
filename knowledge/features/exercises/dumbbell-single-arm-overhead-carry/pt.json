@@ -1,0 +1,17 @@
+{
+  "name": "Carregamento acima da cabeça com um braço e haltere",
+  "instructions": [
+    "Fique em pé ereto com os pés afastados na largura dos ombros, segurando um haltere em uma mão",
+    "Levante o haltere acima da cabeça, estendendo totalmente o braço",
+    "Contraia o core e mantenha as costas retas ao caminhar para a frente, mantendo o haltere acima da cabeça",
+    "Continue caminhando pela distância ou tempo desejado",
+    "Troque de mão e repita o exercício"
+  ],
+  "aliases": [
+    "halter unilateral braço acima da cabeça carregada"
+  ],
+  "sourceHash": {
+    "name": "ca33bed054655b5a401afaeaef1f2344b38030ada5620fdeed4f1c61cbeef33c",
+    "instructions": "0a9953e66e0e608e1e9a10af4c1783aa2f236d8ed61186c348010fc9de7332d7"
+  }
+}

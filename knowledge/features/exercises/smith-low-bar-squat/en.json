@@ -1,0 +1,35 @@
+{
+  "id": "smith-low-bar-squat",
+  "name": "Smith Low Bar Squat",
+  "equipment": [
+    "smith machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Set the Smith machine bar at a height that lets it rest comfortably on your upper back, with your feet shoulder-width apart and toes slightly turned out.",
+    "Step under the bar, position it across your upper back on your traps, and grip it slightly wider than shoulder-width.",
+    "Unrack the bar by straightening your legs and stepping back, then take a deep breath and brace your core.",
+    "Initiate the squat by pushing your hips back and bending your knees, pushing your knees out over your toes.",
+    "Lower until your thighs are parallel to the ground or slightly below, keeping your chest up and back straight.",
+    "Drive through your heels to stand back up, extending your hips and knees."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

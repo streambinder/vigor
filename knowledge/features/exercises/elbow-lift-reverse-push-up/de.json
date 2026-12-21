@@ -1,0 +1,16 @@
+{
+  "name": "Ellenbogenheben - Umgekehrter Liegestütz",
+  "instructions": [
+    "Liege mit dem Gesicht nach unten auf dem Boden mit ausgestreckten Beinen und deinen Händen direkt unter deinen Schultern.",
+    "Spanne deinen Core an und drücke über deine Handflächen, um deinen Oberkörper vom Boden zu heben, halte deine Ellenbogen eng seitlich am Körper.",
+    "Mache in der oberen Position einen Moment Pause und spanne deine oberen Rückenmuskeln an.",
+    "Senke deinen Körper langsam wieder ab, bis deine Brust den Boden berührt."
+  ],
+  "aliases": [
+    "Ellbogen Heben umgekehrt Drücken hoch"
+  ],
+  "sourceHash": {
+    "name": "e93c4fe9421ebf608adb8de383ac97287dd49cbd76d2ba9397768f338d9fd517",
+    "instructions": "f7bf831f4dfcbbae70c872845817b69ab5ced85a85319cedb214dea8838f667e"
+  }
+}

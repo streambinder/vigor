@@ -1,0 +1,16 @@
+{
+  "name": "Crucifixo inclinado com torção com halteres",
+  "instructions": [
+    "Ajuste um banco inclinado em um ângulo de 45 graus e sente-se nele com um haltere em cada mão, palmas viradas uma para a outra.",
+    "Deite-se de costas no banco e empurre os halteres para cima diretamente acima do peitoral, com os braços estendidos e uma leve flexão nos cotovelos.",
+    "Abaixe os halteres para os lados em um arco amplo, controlando o alongamento na descida até sentir um alongamento no peitoral, girando os punhos para que as palmas fiquem viradas para a frente na posição inferior.",
+    "Inverta o movimento e traga os halteres de volta à posição inicial, contraindo os músculos do peitoral um contra o outro no topo."
+  ],
+  "aliases": [
+    "halter inclinado torcido crucifixo"
+  ],
+  "sourceHash": {
+    "name": "71db1754400aefdd3ec9a69790fd14464376411f639979f89257e9a43dfa4b74",
+    "instructions": "24229322d72c742c5aaa8d93c4d8476f09e559861fc22762f18341da836ccff8"
+  }
+}

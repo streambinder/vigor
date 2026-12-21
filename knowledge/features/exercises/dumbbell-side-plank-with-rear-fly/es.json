@@ -1,0 +1,19 @@
+{
+  "name": "Plancha lateral con mancuerna y apertura posterior",
+  "instructions": [
+    "Túmbate de lado con las piernas extendidas y apiladas una sobre otra.",
+    "Coloca tu antebrazo en el suelo directamente debajo de tu hombro, manteniendo tu codo flexionado en un ángulo de 90 grados.",
+    "Sostén una mancuerna en tu mano superior, con tu brazo extendido directamente hacia abajo hacia el suelo y una ligera flexión en tu codo.",
+    "Activa tu core y levanta tus caderas del suelo, creando una línea recta desde tu cabeza hasta tus talones.",
+    "Mientras mantienes la posición de plancha lateral, levanta la mancuerna hacia el techo, apretando tus omóplatos.",
+    "Baja la mancuerna de vuelta a la posición inicial, controlando el estiramiento en el descenso.",
+    "Completa tus repeticiones, luego cambia de lado."
+  ],
+  "aliases": [
+    "mancuerna lateral plancha posterior aperturas"
+  ],
+  "sourceHash": {
+    "name": "bc3d7a8d765123aa87f2025f02c36cbccc56cbb47b99f1e18faa814fa811b9ab",
+    "instructions": "6848e32b1c4d98e63178477d50ae7d4e55c135f2feaccb7aa44be76c9064d8d7"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Schulterpresse",
+  "instructions": [
+    "Setze dich in die Schulterpresse mit den Griffen an deinen Schultern.",
+    "Spanne deinen Core an und spanne deine Glutes an.",
+    "Drücke die Griffe gerade nach oben über Kopf.",
+    "Senke kontrolliert ab und halte deinen Core angespannt."
+  ],
+  "aliases": [
+    "Schulter Drücken Maschine"
+  ],
+  "sourceHash": {
+    "name": "6af5a85e6caf01bba7d9cba468de4c653080007bc56ba153ca36fe5b81e12f7a",
+    "instructions": "8eecac8907f397894fb7780b1bcade01536722432613e61dfacf0f330a206f95"
+  }
+}

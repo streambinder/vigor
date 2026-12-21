@@ -1,0 +1,17 @@
+{
+  "name": "Curl Waiter con manubrio",
+  "instructions": [
+    "Tieni la parte superiore di un manubrio con entrambi i palmi sotto il disco.",
+    "Mantieni i gomiti stretti al corpo lungo i fianchi.",
+    "Solleva il manubrio verso il mento senza oscillare il peso.",
+    "Contrai nella posizione alta.",
+    "Abbassa il manubrio in modo controllato."
+  ],
+  "aliases": [
+    "manubrio waiter curl"
+  ],
+  "sourceHash": {
+    "name": "a6c55666d13a8810f86e78369ad839d54838993330a8491d8399356c1c243afe",
+    "instructions": "b695f23665a4933c69db51b80d55eaa5d6ac266a0f8bb4b9ce1c460f1159328f"
+  }
+}

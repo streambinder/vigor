@@ -1,0 +1,31 @@
+{
+  "id": "cable-standing-crunch",
+  "name": "Cable Standing Crunch",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Attach a cable handle to a high pulley and stand facing away from the machine.",
+    "Hold the handle with both hands behind your head, keeping your elbows bent.",
+    "Stand with your feet shoulder-width apart and your knees slightly bent.",
+    "Keeping your abs engaged, exhale and crunch your torso down toward your knees, bringing your elbows toward your thighs.",
+    "Pause at the bottom, then slowly return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

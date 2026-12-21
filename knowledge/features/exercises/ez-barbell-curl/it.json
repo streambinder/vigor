@@ -1,0 +1,16 @@
+{
+  "name": "Curl con bilanciere EZ",
+  "instructions": [
+    "Stai in piedi eretto con i piedi larghezza spalle e tieni il bilanciere EZ con una presa supina, palmi rivolti in alto.",
+    "Mantieni i gomiti stretti lungo i fianchi e la parte superiore delle braccia ferma per tutto il movimento.",
+    "Espira mentre fai il curl con il bilanciere verso le spalle senza far oscillare il peso, contraendo i bicipiti.",
+    "Fai una pausa per un momento in alto, contraendo i bicipiti, poi inspira mentre abbassi lentamente il bilanciere alla posizione di partenza."
+  ],
+  "aliases": [
+    "ez bilanciere curl"
+  ],
+  "sourceHash": {
+    "name": "24f9365bfbaf1a9f9f07285ac689d7c6283726c63d03b96adfdb79662c45cf0e",
+    "instructions": "fb0173eee1e1cc034a11ce03ca3d144e20b7983a59ac0cc7f9e633b540441e66"
+  }
+}

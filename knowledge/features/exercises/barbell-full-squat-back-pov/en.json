@@ -1,0 +1,34 @@
+{
+  "id": "barbell-full-squat-back-pov",
+  "name": "Barbell Full Squat (Back Pov)",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "core"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, toes slightly turned out, holding the barbell across your upper back on your traps or rear delts.",
+    "Engage your core and keep your chest up as you begin to lower your body down.",
+    "Bend at the knees and hips, pushing your hips back and down as if sitting into a chair and pushing your knees out over your toes.",
+    "Lower until your thighs are parallel to the ground or slightly below, keeping your knees in line with your toes and your weight in your heels.",
+    "Drive through your heels to stand back up, extending your hips and knees."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

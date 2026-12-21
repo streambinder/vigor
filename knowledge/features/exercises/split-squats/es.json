@@ -1,0 +1,18 @@
+{
+  "name": "Sentadillas divididas",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros.",
+    "Da un paso hacia adelante con un pie y colócalo unos dos pies al frente del otro pie.",
+    "Baja el cuerpo flexionando las rodillas y las caderas, manteniendo la espalda recta, el pecho erguido y el core activado, y empuja las rodillas hacia afuera sobre los dedos de los pies.",
+    "Continúa bajando hasta que el muslo delantero esté paralelo al suelo y la rodilla trasera quede flotando justo por encima del suelo.",
+    "Haz una pausa un momento, luego empuja con el talón delantero para volver a la posición inicial.",
+    "Cambia de pierna y repite."
+  ],
+  "aliases": [
+    "dividido sentadillas"
+  ],
+  "sourceHash": {
+    "name": "ef31006661c4eea9eae10d5fd931a9ac4b44f80bb96e065e440337fd4e35b792",
+    "instructions": "a50a9b81bec9ccc94c1d3e2a6e666bdc950bb292f078fc6b45399603bf890687"
+  }
+}

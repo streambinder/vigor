@@ -1,0 +1,17 @@
+{
+  "name": "Smith Schulterheben hinten",
+  "instructions": [
+    "Stehe mit schulterbreit auseinander stehenden Füßen und leicht gebeugten Knien, und greife die Langhantel mit einem Obergriff etwas weiter als schulterbreit.",
+    "Halte deine Arme gerade und lasse die Langhantel vor deinen Oberschenkeln hängen.",
+    "Hebe deine Schultern gerade hoch Richtung deiner Ohren, ohne sie zu rollen, und spanne deine Traps oben an.",
+    "Halte die Anspannung kurz.",
+    "Senke deine Schultern kontrolliert zurück in die Startposition ab."
+  ],
+  "aliases": [
+    "smith Rücken Schulterheben"
+  ],
+  "sourceHash": {
+    "name": "3ac4464424a31308ab86c8bac64432c06758df226d6321096bf6e598d508e591",
+    "instructions": "0b65cf4dc73a1019a0a4721852068ea3fd192181754fc56b98e004e6167bd4bd"
+  }
+}

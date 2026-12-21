@@ -1,0 +1,16 @@
+{
+  "name": "Extensão unilateral deitado com haltere",
+  "instructions": [
+    "Deite-se reto em um banco com um haltere em uma mão e o braço totalmente estendido acima do seu peitoral",
+    "Abaixe o haltere de forma controlada em direção à sua testa, mantendo o braço imóvel",
+    "Faça uma pausa breve na parte inferior do movimento, depois estenda o braço de volta à posição inicial",
+    "Repita pelo número desejado de repetições, depois troque de braço"
+  ],
+  "aliases": [
+    "halter deitado unilateral extensão"
+  ],
+  "sourceHash": {
+    "name": "487aab03275cd13d5aa9a190fbe7ced04cc49a2fdc3313aae9e21320c2f8ddb0",
+    "instructions": "e44e91c536cbe75316c84e31bcc12d3204cd602fa8b2a3579825fa2d4747d610"
+  }
+}

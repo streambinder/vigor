@@ -1,0 +1,16 @@
+{
+  "name": "Pompe inclinée prise inversée",
+  "instructions": [
+    "Placez les mains sur le bord d'un banc ou d'une surface surélevée, légèrement plus écartées que la largeur d'épaules.",
+    "Tendez les jambes derrière vous, en appui sur la pointe des pieds, en créant une ligne droite de la tête aux talons.",
+    "Descendez les pectoraux vers le banc en fléchissant les coudes, en les gardant près du corps.",
+    "Faites une pause un instant en bas, puis repoussez-vous jusqu'à la position de départ en tendant les bras."
+  ],
+  "aliases": [
+    "incliné inversé prise poussée haut"
+  ],
+  "sourceHash": {
+    "name": "73dee7a133fe30afaa254b8bab38ce62029a74a691f593516433e10fd3592fd1",
+    "instructions": "898cc6b15d22a43cb932728a56968d0a615fa5a70ca870aa082cdc984500b655"
+  }
+}

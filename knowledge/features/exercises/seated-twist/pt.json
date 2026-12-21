@@ -1,0 +1,16 @@
+{
+  "name": "Torção Sentado",
+  "instructions": [
+    "Sente-se com uma perna estendida, o outro pé do lado de fora do joelho oposto",
+    "Gire o tronco em direção ao joelho dobrado",
+    "Use o cotovelo oposto contra o joelho como alavanca",
+    "Segure e troque os lados"
+  ],
+  "aliases": [
+    "sentado rotação"
+  ],
+  "sourceHash": {
+    "name": "b95d103655f1dbc04f201e6d6be2fdf37430d21f40390b308cf555c4b9a42161",
+    "instructions": "33a8fbe742e7258d718037e52894a891b1ca61c5eae86602fb83428d8911c2f4"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Curl Scott con agarre inverso con barra EZ",
+  "instructions": [
+    "Siéntate en un banco Scott con el pecho contra la almohadilla y los pies planos en el suelo.",
+    "Agarra la barra EZ con un agarre supino, manos a la anchura de los hombros.",
+    "Apoya los brazos superiores en la almohadilla, dejando que los antebrazos cuelguen.",
+    "Manteniendo los brazos superiores inmóviles, exhala y haz curl con la barra hacia los hombros sin balancear el peso.",
+    "Haz una pausa un momento en la posición superior y aprieta, luego inhala y baja lentamente la barra de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "ez barra inverso agarre preacher curl"
+  ],
+  "sourceHash": {
+    "name": "c80763964aa8ce739d5579e6599495d6dc5b8369b2a0789be65c783bc4c4eee0",
+    "instructions": "3466ef7315196c9aaf495063ac8211dbf938cdcc01065fd50bb8ea32f5b92d64"
+  }
+}

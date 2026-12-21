@@ -1,0 +1,34 @@
+{
+  "id": "ring-tuck-back-lever",
+  "name": "Ring Tuck Back Lever",
+  "equipment": [
+    "rings"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "core"
+  ],
+  "movementPattern": [
+    "Core",
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Start in inverted hang",
+    "Lower body backward with knees tucked",
+    "Hold body horizontal behind rings",
+    "Maintain position with control"
+  ],
+  "difficulty": 75,
+  "is_mobility": false,
+  "mode": "either"
+}

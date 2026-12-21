@@ -1,0 +1,32 @@
+{
+  "id": "bodyweight-standing-close-grip-row",
+  "name": "Bodyweight Standing Close-Grip Row",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and knees slightly bent.",
+    "Bend forward at the waist, keeping your back straight, chest tall, and core engaged.",
+    "Extend your arms straight in front of you, gripping the bar or handles with a close grip.",
+    "Pull the bar or handles towards your body, squeezing your shoulder blades together.",
+    "Pause for a moment at the top, then control the return as you slowly release to the starting position."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

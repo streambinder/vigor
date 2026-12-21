@@ -1,0 +1,37 @@
+{
+  "id": "kettlebell-dead-clean",
+  "name": "Kettlebell Dead Clean",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "olympic_weightlifting"
+  ],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "back"
+  ],
+  "instructions": [
+    "Start with the kettlebell on the ground and set a good hip hinge.",
+    "Explode with your hips to clean the kettlebell from a dead stop, keeping it close to your body.",
+    "Catch it in the rack position.",
+    "Return it to the ground for each rep, maintaining good hip hinge mechanics."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

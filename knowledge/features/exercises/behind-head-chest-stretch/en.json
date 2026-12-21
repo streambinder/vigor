@@ -1,0 +1,34 @@
+{
+  "id": "behind-head-chest-stretch",
+  "name": "Behind Head Chest Stretch",
+  "equipment": [
+    "partner"
+  ],
+  "type": "special",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand tall with your feet shoulder-width apart",
+    "Interlace your fingers behind your head with your elbows pointing outwards",
+    "Slowly squeeze your shoulder blades together and push your chest forward",
+    "Hold the stretch for 15-30 seconds",
+    "Release the stretch and repeat as desired"
+  ],
+  "difficulty": 30,
+  "is_mobility": true,
+  "mode": "duration"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Curl femoral a una pierna de pie",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de las caderas y las manos en las caderas.",
+    "Desplaza el peso sobre la pierna izquierda y levanta el pie derecho del suelo, flexionando la rodilla.",
+    "Lleva lentamente el talón derecho hacia los glúteos, apretando el isquiotibial.",
+    "Pausa en la parte superior y aprieta, luego baja lentamente el pie derecho de vuelta a la posición inicial.",
+    "Repite, luego cambia de pierna."
+  ],
+  "aliases": [
+    "de pie unilateral pierna curl"
+  ],
+  "sourceHash": {
+    "name": "7a753425d805f2cdc12949614f7e4873365d28e75fd0531de3b0297e8b1c9ab2",
+    "instructions": "27883e07d1e8463f7fa7c0c992b6d2ababfcc7d444e99ee6bc01848a29896ee8"
+  }
+}

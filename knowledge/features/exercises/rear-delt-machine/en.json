@@ -1,0 +1,34 @@
+{
+  "id": "rear-delt-machine",
+  "name": "Rear Delt Machine",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Pull",
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Sit facing the pad with the handles in front of you.",
+    "Pull the handles back in a reverse fly motion, leading with your elbows out to the sides.",
+    "Squeeze your rear delts and shoulder blades at the contraction.",
+    "Return the handles with control."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "either"
+}

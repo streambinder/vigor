@@ -1,0 +1,16 @@
+{
+  "name": "Crunch abdominal inverso en suspensión",
+  "instructions": [
+    "Cuélgate de una barra de dominadas con los brazos totalmente extendidos y las palmas mirando en dirección contraria a ti.",
+    "Activa el core y exhala mientras levantas las rodillas hacia el pecho.",
+    "Enrolla la pelvis hacia la caja torácica mientras haces el crunch abdominal hacia arriba.",
+    "Haz una pausa un momento en la posición superior, luego baja lentamente las rodillas de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "suspendido inverso crunch"
+  ],
+  "sourceHash": {
+    "name": "e115b5f4f9956b755aa1db864d47b878a6f609b6a7dccdc55b1f81ee6e8a2cb0",
+    "instructions": "ff91cf21a4ce987f23f30365907d3e591ef95d48a30d7749ff0861de0be1831c"
+  }
+}

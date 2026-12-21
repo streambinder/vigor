@@ -1,0 +1,16 @@
+{
+  "name": "Extension triceps allongé avec haltères",
+  "instructions": [
+    "Allongez-vous à plat sur un banc avec un haltère dans chaque main, paumes face à face.",
+    "Tendez les bras droit vers le haut au-dessus de vos pectoraux, en gardant les coudes près du corps.",
+    "Descendez les haltères vers votre front en fléchissant les coudes, en contrôlant le retour.",
+    "Faites une pause un instant, puis tendez à nouveau les bras vers le haut jusqu'à la position de départ et contractez fort les triceps en extension complète."
+  ],
+  "aliases": [
+    "haltère allongé triceps extension"
+  ],
+  "sourceHash": {
+    "name": "ba0d0297400abc4a68da54381cefb89ac7241e0a97379878f5a3a90d24adf3d1",
+    "instructions": "084070bb3bd0841c46883e9898fb327e130d2fa29074274ee630b00d82e9d8d8"
+  }
+}

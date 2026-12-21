@@ -1,0 +1,16 @@
+{
+  "name": "Band Rudern sitzend",
+  "instructions": [
+    "Sitze mit ausgestreckten Beinen und dem Band um deine Füße und halte deine Brust aufrecht.",
+    "Halte die Griffe mit ausgestreckten Armen.",
+    "Ziehe die Griffe an die Seiten deiner Rippen und drücke deine Schulterblätter zusammen.",
+    "Strecke deine Arme kontrolliert aus."
+  ],
+  "aliases": [
+    "Band sitzend Rudern"
+  ],
+  "sourceHash": {
+    "name": "75128e2b858530842a4e8369f0fc13b72f82d832b1b3dca462af33294754d45b",
+    "instructions": "ba8039b928e99f06eb046b4d57209208b2d72167e2c58df755f3fa2642c865bf"
+  }
+}

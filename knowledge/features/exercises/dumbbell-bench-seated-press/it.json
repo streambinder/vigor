@@ -1,0 +1,17 @@
+{
+  "name": "Press da seduto su panca con manubri",
+  "instructions": [
+    "Siediti su una panca con un manubrio in ciascuna mano, appoggiati sulle cosce",
+    "Inclinati all'indietro e posiziona i manubri ai lati del petto, palmi rivolti in avanti",
+    "Spingi i manubri verso l'alto finché le braccia sono completamente distese",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente i manubri alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "manubrio panca seduto spinta"
+  ],
+  "sourceHash": {
+    "name": "8ff69d5c32be0f4601081baafc9dd1baa3b2cda2560c8c8be44bea887f486022",
+    "instructions": "70c868f925530afd0bbca50da6eb580be3691142deeab97a0e1d416a97badaaf"
+  }
+}

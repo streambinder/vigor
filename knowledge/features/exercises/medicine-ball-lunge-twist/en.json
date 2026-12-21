@@ -1,0 +1,37 @@
+{
+  "id": "medicine-ball-lunge-twist",
+  "name": "Medicine Ball Lunge Twist",
+  "equipment": [
+    "medicine ball"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "core"
+  ],
+  "movementPattern": [
+    "Lunge",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Stand holding a medicine ball at chest level with both hands.",
+    "Step forward into a lunge, keeping your torso upright and your front knee over your ankle as you drop your back knee straight down toward the ground.",
+    "At the bottom of the lunge, rotate your torso toward your front leg while holding the ball.",
+    "Rotate back to center and push off to return to standing.",
+    "Alternate legs with each rep, rotating toward the forward leg each time."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

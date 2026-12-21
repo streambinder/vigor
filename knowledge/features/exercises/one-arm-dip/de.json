@@ -1,0 +1,18 @@
+{
+  "name": "Einarmiger Dip",
+  "instructions": [
+    "Stehe mit dem Rücken zu einer Bank oder einem Stuhl, mit den Füßen schulterbreit auseinander.",
+    "Lege eine Hand auf die Bank oder den Stuhl hinter dir, die Finger zeigen zu deinem Körper.",
+    "Strecke deine Beine vor dem Körper aus und halte deine Fersen auf dem Boden.",
+    "Beuge deinen Ellenbogen, halte ihn nach hinten gerichtet, und senke deinen Körper zum Boden, bis dein Oberarm parallel ist, und halte deinen Rücken nah an der Bank oder dem Stuhl.",
+    "Mache unten eine Pause, drücke dich dann über deine Handfläche nach oben, um deinen Arm zu strecken und zur Startposition zurückzukehren.",
+    "Wechsle die Seite und wiederhole mit dem anderen Arm."
+  ],
+  "aliases": [
+    "ein Arm Dip"
+  ],
+  "sourceHash": {
+    "name": "f687e5ac761b3a00deeb0cbdec58c7c4322eb3a842c0b9a38aef01ab39fb04a8",
+    "instructions": "2a7f2043f4e543102a5730796cf209857380b76bfdabc76932abfd457179c4c2"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Curl biceps aux anneaux",
+  "instructions": [
+    "Réglez les anneaux à hauteur des épaules.",
+    "Penchez-vous en arrière en tenant les anneaux paumes vers le haut, en gardant les coudes plaqués le long du corps.",
+    "Ramenez votre corps vers les anneaux en fléchissant les coudes et contractez fort en position haute.",
+    "Redescendez de façon contrôlée."
+  ],
+  "aliases": [
+    "anneau biceps curl"
+  ],
+  "sourceHash": {
+    "name": "5c9fb7d0d2cfc23b161d942c837cb2e3107d24aea2ad9840cabee9e643af47f7",
+    "instructions": "9658cc2ea810b5c68cd3533884e816c6cdc52d16444dfb56944a029016b57d18"
+  }
+}

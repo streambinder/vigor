@@ -1,0 +1,30 @@
+{
+  "id": "shoulder-circles",
+  "name": "Shoulder Circles",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Mobility"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Stand with arms relaxed at sides",
+    "Circle shoulders forward",
+    "Make large, deliberate movements",
+    "Reverse direction"
+  ],
+  "difficulty": 10,
+  "is_mobility": true,
+  "mode": "either"
+}

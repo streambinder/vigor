@@ -1,0 +1,16 @@
+{
+  "name": "Peso muerto tipo maleta con barra",
+  "instructions": [
+    "Ponte de pie junto a la barra y agarra su centro, llevando las caderas hacia atrás con la espalda plana.",
+    "Eleva la barra como si recogieras una maleta, manteniendo el peso cerca del cuerpo.",
+    "Ponte de pie erguido sin inclinarte hacia el lado y aprieta los glúteos en el bloqueo.",
+    "Baja con control."
+  ],
+  "aliases": [
+    "barra maleta peso muerto"
+  ],
+  "sourceHash": {
+    "name": "3cacd150bede34ce57ec810dd9a77df3d4f96bea85995a6d4f75516eeab2e6a9",
+    "instructions": "b8607008cb89543bd3a7154b7a1c32254eaddeef8ade2b70f53227ea9bfb9d02"
+  }
+}

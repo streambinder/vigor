@@ -1,0 +1,17 @@
+{
+  "name": "Remo de pie con agarre cerrado con peso corporal",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y las rodillas ligeramente flexionadas.",
+    "Inclínate hacia adelante desde la cintura, manteniendo la espalda recta, el pecho erguido y el core activado.",
+    "Extiende los brazos rectos al frente, agarrando la barra o los agarres con un agarre cerrado.",
+    "Tira de la barra o los agarres hacia el cuerpo, apretando los omóplatos.",
+    "Haz una pausa un momento en la posición superior y luego controla el regreso mientras sueltas lentamente hasta la posición inicial."
+  ],
+  "aliases": [
+    "peso corporal de pie cerrado agarre remo"
+  ],
+  "sourceHash": {
+    "name": "2f7d76558dbe2cafb805a095fe4d0dcfab985cfa8ca648561e79f8845181ad1a",
+    "instructions": "4e40396066dd82fe80036986a722982ca29679768cc17a248ce3b7a8767d96d7"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Hip thrust con banda elastica",
+  "instructions": [
+    "Siediti con la schiena contro la panca, la banda elastica sopra le anche, e mantieni il mento rientrato.",
+    "Ancora la banda elastica sotto i piedi o a un punto fisso.",
+    "Spingi dai talloni per sollevare le anche.",
+    "Contrai i glutei in alto."
+  ],
+  "aliases": [
+    "elastico anca spinta"
+  ],
+  "sourceHash": {
+    "name": "544883be5c4e16b435e376832ab0440f4cd7052b9653179078dda8c0368d3040",
+    "instructions": "e00cf343ccdadb019a036c7ed1a26ad0ca463494651303596f9890267755e967"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "oblique-toes-to-bar",
+  "name": "Oblique Toes To Bar",
+  "equipment": [
+    "pull-up bar"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Hang from a pull-up bar with arms fully extended",
+    "Raise legs with a rotational twist",
+    "Touch toes to bar on one side",
+    "Lower and alternate sides"
+  ],
+  "difficulty": 75,
+  "is_mobility": false,
+  "mode": "either"
+}

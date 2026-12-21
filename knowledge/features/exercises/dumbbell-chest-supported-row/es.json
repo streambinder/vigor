@@ -1,0 +1,16 @@
+{
+  "name": "Remo con pecho apoyado con mancuernas",
+  "instructions": [
+    "Túmbate boca abajo en un banco inclinado.",
+    "Deja que los brazos cuelguen sosteniendo las mancuernas.",
+    "Rema las mancuernas hacia los lados del cuerpo, apretando los omóplatos.",
+    "Baja de forma controlada."
+  ],
+  "aliases": [
+    "mancuerna pecho apoyado remo"
+  ],
+  "sourceHash": {
+    "name": "4d3e90d11e2acad2c5c6b83e9b68e77a195d32b1ffdff955beb6cdadf72b7512",
+    "instructions": "666f600a5b8ff39fb25452060dadb7fd60b435e8a62b71964770cbd694fe539f"
+  }
+}

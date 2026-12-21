@@ -1,0 +1,17 @@
+{
+  "name": "Affondo con torsione con palla medica",
+  "instructions": [
+    "Stai in piedi tenendo una palla medica all'altezza del petto con entrambe le mani.",
+    "Fai un passo in avanti in un affondo, mantenendo il tronco eretto e il ginocchio anteriore sopra la caviglia mentre abbassi il ginocchio posteriore dritto verso terra.",
+    "In basso nell'affondo, ruota il tronco verso la gamba anteriore tenendo la palla.",
+    "Ruota di nuovo al centro e spingi per tornare in piedi.",
+    "Alterna le gambe a ogni ripetizione, ruotando verso la gamba in avanti ogni volta."
+  ],
+  "aliases": [
+    "palla medica palla affondo torsione"
+  ],
+  "sourceHash": {
+    "name": "96abc2251f3854aa03f03d83231e3f5bff8ddf168a14d48ec0624d90fbbe10b4",
+    "instructions": "79cb88c44302a327dd58067a295681592f090907ad0c88b5ebd2a1975ba6dfc7"
+  }
+}

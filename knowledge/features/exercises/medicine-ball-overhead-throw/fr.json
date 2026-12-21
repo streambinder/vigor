@@ -1,0 +1,16 @@
+{
+  "name": "Lancer de medecine ball au-dessus de la tête",
+  "instructions": [
+    "Tenir le ballon au-dessus de la tête, poitrine sortie.",
+    "Faire un pas en avant et lancer le ballon contre un mur ou à un partenaire.",
+    "Utiliser l'élan de tout le corps pour le lancer.",
+    "Attraper le ballon, contrôler le retour et répéter."
+  ],
+  "aliases": [
+    "médecine-ball ballon au-dessus de la tête lancer"
+  ],
+  "sourceHash": {
+    "name": "71034f155104fb6de9d7f0ad38d691f7cf057abb5ee03c12f3d996df7ea57505",
+    "instructions": "07645609c3dce55f11c05467f64bdfaa16f815ea0a37280d205b4089200f7122"
+  }
+}

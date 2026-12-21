@@ -1,0 +1,17 @@
+{
+  "name": "Lancio dal petto da supino con palla medica",
+  "instructions": [
+    "Sdraiati supino su una panca con le ginocchia flesse e i piedi piatti a terra, contraendo le scapole una verso l'altra.",
+    "Tieni la palla medica con entrambe le mani, distendendo le braccia dritte in alto sopra il petto.",
+    "Abbassa la palla medica verso il petto, mantenendo i gomiti vicino al corpo e controllando il ritorno.",
+    "Spingi in modo esplosivo la palla medica in alto, distendendo completamente le braccia e lanciando la palla il più in alto possibile.",
+    "Prendi la palla medica e ripeti."
+  ],
+  "aliases": [
+    "palla medica palla supino petto lancio"
+  ],
+  "sourceHash": {
+    "name": "4bda926bb6cae6cb6754575ef5f2f48dc9a188f47166230a8eccc8e92b02f5b0",
+    "instructions": "ff52f73ddf413271ee4a592af5e6cb5b7227f3bac56e0b97ca0c2c265c93d1fe"
+  }
+}

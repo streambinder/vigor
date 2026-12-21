@@ -1,0 +1,30 @@
+{
+  "id": "landmine-lateral-raise",
+  "name": "Landmine Lateral Raise",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and knees slightly bent.",
+    "Hold the barbell with an overhand grip, resting it on the front of your shoulders.",
+    "Keeping your core engaged and back straight, lift the barbell up and away from your body, leading with your elbows, not your hands, to shoulder height.",
+    "Pause for a moment at the top, then slowly lower the barbell back down to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

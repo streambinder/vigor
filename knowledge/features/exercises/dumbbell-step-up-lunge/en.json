@@ -1,0 +1,36 @@
+{
+  "id": "dumbbell-step-up-lunge",
+  "name": "Dumbbell Step-Up Lunge",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand in front of a step or platform with a dumbbell in each hand, palms facing your sides.",
+    "Place your right foot on the step, ensuring your entire foot is on the surface.",
+    "Keeping your torso upright and your front knee over your ankle, push through your right heel and lift your body up onto the step, bringing your left foot up as well.",
+    "Once both feet are on the step, lower your left foot back down to the starting position, keeping your right foot on the step.",
+    "Repeat the movement, alternating which foot you step up with each time."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

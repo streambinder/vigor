@@ -1,0 +1,16 @@
+{
+  "name": "Iron man",
+  "instructions": [
+    "Sdraiati prono con le braccia distese in avanti",
+    "Solleva contemporaneamente petto, braccia e gambe da terra",
+    "Tira le braccia indietro lungo i fianchi (come volando)",
+    "Distendi le braccia in avanti e abbassati di nuovo"
+  ],
+  "aliases": [
+    "ferro uomo"
+  ],
+  "sourceHash": {
+    "name": "7b38fca7556b3965de0a21c0f8f677262ab93b858832b3d31f21b8f30dd70abc",
+    "instructions": "29bc9e33d905e5ebf6769517e659a439a4fa6afa8b3f7f74aba917d97b20f3d0"
+  }
+}

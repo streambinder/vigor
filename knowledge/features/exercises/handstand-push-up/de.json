@@ -1,0 +1,16 @@
+{
+  "name": "Handstand Liegestütz",
+  "instructions": [
+    "Finde eine Wand und drehe dich von ihr weg, stehe einige Fuß entfernt.",
+    "Lege deine Hände schulterbreit auseinander auf den Boden und schwinge deine Füße gegen die Wand hoch, komme in eine Handstandposition mit angespanntem Core und geradem Körper.",
+    "Beuge deine Ellenbogen und senke deinen Kopf zum Boden, bis er den Boden berührt, halte deinen Körper in einer geraden Linie.",
+    "Drücke über deine Hände, drücke gerade nach oben und strecke deine Arme, um zur Startposition zurückzukehren."
+  ],
+  "aliases": [
+    "Handstand Drücken hoch"
+  ],
+  "sourceHash": {
+    "name": "ed8d83d791ffe436b1f2da98d20675e2bb50c9cdd80b011228d0a7a9c0149a6f",
+    "instructions": "80c2f1d88af6df1299a2883cf7ab5284b4b464f56307acd79526dabf68802985"
+  }
+}

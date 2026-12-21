@@ -1,0 +1,30 @@
+{
+  "id": "leg-up-hamstring-stretch",
+  "name": "Leg Up Hamstring Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie flat on your back with your legs extended",
+    "Bend one knee and bring it towards your chest, holding onto your thigh or shin",
+    "Straighten your leg as much as possible while keeping it elevated",
+    "Hold the stretch for 20-30 seconds",
+    "Repeat with the other leg"
+  ],
+  "difficulty": 45,
+  "is_mobility": true,
+  "mode": "duration"
+}

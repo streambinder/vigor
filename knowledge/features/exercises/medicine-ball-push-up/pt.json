@@ -1,0 +1,16 @@
+{
+  "name": "Flexão de braço com bola medicinal",
+  "instructions": [
+    "Coloque uma ou as duas mãos na bola medicinal na posição de flexão de braço, mantendo o corpo em linha reta.",
+    "Abaixe o peito em direção à bola com os cotovelos a 45 graus.",
+    "Empurre para cima mantendo a estabilidade.",
+    "Alterne a bola entre as mãos a cada repetição, se desejar."
+  ],
+  "aliases": [
+    "bola medicinal bola empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "4d6ca748aab281d3b1eed557015b906b4c750682732072c69d01fdd284fd1fe0",
+    "instructions": "b461bdccbf400337a98b324721d70431dbad0d96af38c871ac13d765d81bf158"
+  }
+}

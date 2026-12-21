@@ -1,0 +1,16 @@
+{
+  "name": "TRXチェストプレス",
+  "instructions": [
+    "アンカーに背を向け、ハンドルを胸の高さで持つ。",
+    "腕を伸ばして体に角度をつけて前に傾け、肩甲骨を寄せて保つ。",
+    "肘を曲げて胸を下げ、戻りをコントロールする。",
+    "胸で押してスタートポジションに戻る。"
+  ],
+  "aliases": [
+    "trx チェスト プレス"
+  ],
+  "sourceHash": {
+    "name": "32fcdfa30fe3008581664fcee5d4b4666818678a43c5ebfe06dde2f8c7fef069",
+    "instructions": "263bcb57dd1564aa63fa47e7959f9d04ecf4dba1dde2cccfec3ae3319fa41417"
+  }
+}

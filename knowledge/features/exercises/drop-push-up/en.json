@@ -1,0 +1,32 @@
+{
+  "id": "drop-push-up",
+  "name": "Drop Push Up",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Start in a high plank position with your hands slightly wider than shoulder-width apart, keeping your body in a straight line.",
+    "Lower your chest towards the ground, keeping your elbows close to your body at about 45 degrees.",
+    "Once your chest is just above the ground, quickly drop your knees to the ground.",
+    "Push yourself back up to the starting position by extending your arms."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Alongamento do Peitoral na Parede",
+  "instructions": [
+    "Fique em pé no batente da porta com o antebraço na parede",
+    "Dê um passo à frente alongando o peitoral",
+    "Ajuste a altura do braço para atingir diferentes fibras do peitoral",
+    "Segure e troque de lado"
+  ],
+  "aliases": [
+    "parede peito alongamento"
+  ],
+  "sourceHash": {
+    "name": "1eb7c56a4935e1d2f94fc4ac701d6aab5772e6e6f5499c26d712bded408dd811",
+    "instructions": "2d4e2bd27dab0981028a720e02f53f66066cf4a2cfc4382832261903e7512217"
+  }
+}

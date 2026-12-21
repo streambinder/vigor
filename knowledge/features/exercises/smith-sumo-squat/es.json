@@ -1,0 +1,17 @@
+{
+  "name": "Sentadilla sumo en máquina Smith",
+  "instructions": [
+    "Prepara la máquina Smith con la barra a la altura de las caderas.",
+    "Ponte de pie con los pies más separados que la anchura de los hombros, con los dedos de los pies apuntando hacia afuera, y colócate debajo de la barra, apoyándola en la espalda superior y los hombros.",
+    "Activa el core y mantén el pecho erguido mientras bajas a una sentadilla, empujando las caderas hacia atrás, flexionando las rodillas y empujando las rodillas hacia afuera sobre los dedos de los pies.",
+    "Baja hasta que los muslos estén paralelos al suelo, o tan bajo como puedas cómodamente.",
+    "Haz una pausa por un momento en la parte inferior y luego empuja con todo el pie para volver a la posición inicial."
+  ],
+  "aliases": [
+    "smith sumo sentadilla"
+  ],
+  "sourceHash": {
+    "name": "667574853cdeb49e83832b60ec1893e37af7c5a6af468babbc6ea61831297dc7",
+    "instructions": "25aecfc4cfd78078edde55e971ebb9bbbe9f26e9ec55f10c49b075693472c012"
+  }
+}

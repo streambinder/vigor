@@ -1,0 +1,38 @@
+{
+  "id": "incline-push-up-depth-jump",
+  "name": "Incline Push Up Depth Jump",
+  "equipment": [
+    "bench"
+  ],
+  "type": "bodyweight",
+  "flags": [
+    "plyometric"
+  ],
+  "muscles": [
+    "chest",
+    "arms"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders",
+    "arms"
+  ],
+  "instructions": [
+    "Find an elevated surface, such as a bench or step, and place your hands shoulder-width apart on the edge.",
+    "Step your feet back, keeping your body in a straight line from head to heels.",
+    "Lower your chest towards the edge of the surface, bending your elbows at 45 degrees and keeping your body aligned.",
+    "Push through your palms to extend your arms and return to the starting position.",
+    "Jump off the edge of the surface, landing softly with your knees slightly bent."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

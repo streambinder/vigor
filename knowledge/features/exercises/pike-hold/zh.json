@@ -1,0 +1,16 @@
+{
+  "name": "折刀式保持",
+  "instructions": [
+    "以俯卧撑姿势开始",
+    "双脚向双手走近，抬高髋部形成倒V形",
+    "保持手臂伸直和双腿伸直",
+    "保持该姿势至规定时间"
+  ],
+  "aliases": [
+    "屈体 保持"
+  ],
+  "sourceHash": {
+    "name": "6f13ea8d670b21ca3fbd929ae2f909bf2362d9c52e3714e3a37b82f5b4a1b657",
+    "instructions": "362aeacc793ceb74638486342b3afe99a267bc582f4eb08aa1ab92b23f3bf521"
+  }
+}

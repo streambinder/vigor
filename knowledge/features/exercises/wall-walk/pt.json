@@ -1,0 +1,16 @@
+{
+  "name": "Caminhada na Parede",
+  "instructions": [
+    "Comece em posição de flexão de braço com os pés contra a parede",
+    "Caminhe com os pés para cima na parede enquanto caminha com as mãos para trás",
+    "Continue até ficar em posição de parada de mãos",
+    "Volte descendo com controle"
+  ],
+  "aliases": [
+    "parede caminhada"
+  ],
+  "sourceHash": {
+    "name": "83c396728878aa8403ceac3b7645586034116bdaf909fd608da940525f94c222",
+    "instructions": "e4a0354e4885d2c92c68cc029c7f7a8e5f9bc483cd4f69419833e01600e0abbd"
+  }
+}

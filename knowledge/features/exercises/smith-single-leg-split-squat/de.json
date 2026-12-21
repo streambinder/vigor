@@ -1,0 +1,17 @@
+{
+  "name": "Split Squat einbeinig an der Smith-Maschine",
+  "instructions": [
+    "Stehe vor der Smith-Maschine mit deinen Füßen schulterbreit auseinander und halte die Stange für Stabilität.",
+    "Platziere einen Fuß hinter dir auf einer Bank oder einem Step, mit den Zehen nach vorne zeigend.",
+    "Halte deine Brust raus, deinen Core angespannt und deinen Rücken gerade, während du dein vorderes Knie beugst und dich in einen Ausfallschritt absenkst, wobei du dein Knie über deine Zehen nach außen drückst.",
+    "Halte unten einen Moment inne.",
+    "Drücke über deinen ganzen vorderen Fuß, drücke über die Ferse, um zur Startposition zurückzukehren, und wechsle dann nach deinen Wiederholungen die Beine."
+  ],
+  "aliases": [
+    "smith einseitig Bein geteilt Kniebeuge"
+  ],
+  "sourceHash": {
+    "name": "8a3ae9a2e0f743460bca2f03c55cb7c6c108d94e50170dd6f2e4c5b702452ad3",
+    "instructions": "f307c6d1788bfa6cd8b2db3cf95c5797f5f1377f9bc73a1e51f26e5778bb0829"
+  }
+}

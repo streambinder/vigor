@@ -1,0 +1,17 @@
+{
+  "name": "W-press con manubri",
+  "instructions": [
+    "Siediti su una panca con un manubrio in ciascuna mano, palmi rivolti in avanti",
+    "Solleva i manubri all'altezza delle spalle, gomiti flessi e palmi rivolti in avanti",
+    "Spingi i manubri verso l'alto fino a distendere completamente le braccia sopra la testa",
+    "Abbassa i manubri di nuovo all'altezza delle spalle",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "manubrio w spinta"
+  ],
+  "sourceHash": {
+    "name": "7deaf3ef8228e7a7a63756509845688f94215d45b0e68d0b447a06c8fe725913",
+    "instructions": "92b27d8a5053bf2e974efccf9df459b72f22e49f23e38e00d98aca07e6739aee"
+  }
+}

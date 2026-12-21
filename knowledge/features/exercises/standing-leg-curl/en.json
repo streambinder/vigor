@@ -1,0 +1,30 @@
+{
+  "id": "standing-leg-curl",
+  "name": "Standing Leg Curl",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand facing the machine with your ankle behind the pad.",
+    "Curl your heel toward your glutes without swinging the weight.",
+    "Squeeze your hamstring at the top.",
+    "Lower with control and switch legs."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

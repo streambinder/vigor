@@ -1,0 +1,19 @@
+{
+  "name": "Inclinación pélvica a puente",
+  "instructions": [
+    "Túmbate boca arriba con las rodillas flexionadas y los pies apoyados en el suelo",
+    "Coloca los brazos a los lados del cuerpo con las palmas hacia abajo",
+    "Activa los glúteos y los músculos del core",
+    "Inclina la pelvis hacia arriba, levantando las caderas del suelo",
+    "Mantén la posición de puente durante unos segundos",
+    "Baja lentamente las caderas de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "pélvico inclinación puente"
+  ],
+  "sourceHash": {
+    "name": "ff07cece3196f85006824c1f1424643f2a4dac292a025333d1330c5ecd0e1277",
+    "instructions": "f83c82ac50d50990032d9e9f6ee677f1b7008c93882470009fa903a7291886ec"
+  }
+}

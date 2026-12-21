@@ -1,0 +1,33 @@
+{
+  "id": "dumbbell-one-arm-triceps-extension-on-bench",
+  "name": "Dumbbell One Arm Triceps Extension (On Bench)",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench with your back straight and feet flat on the ground.",
+    "Hold a dumbbell in one hand and place your other hand on the bench for support.",
+    "Raise the dumbbell overhead, keeping your upper arm close to your head and your elbow pointing forward.",
+    "Lower the dumbbell behind your head by bending your elbow, controlling the return and keeping your upper arm stationary.",
+    "Extend your arm back up, fully straightening your elbow and squeezing your triceps at full extension, then switch arms."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

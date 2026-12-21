@@ -1,0 +1,28 @@
+{
+  "id": "wrist-extensor-stretch",
+  "name": "Wrist Extensor Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Extend arm with palm down",
+    "Use opposite hand to pull hand down",
+    "Feel stretch in top of forearm",
+    "Hold and switch arms"
+  ],
+  "difficulty": 15,
+  "is_mobility": true,
+  "mode": "duration"
+}

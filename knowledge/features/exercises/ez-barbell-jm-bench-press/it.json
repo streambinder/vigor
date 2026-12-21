@@ -1,0 +1,16 @@
+{
+  "name": "JM panca piana con bilanciere EZ",
+  "instructions": [
+    "Sdraiati piatto su una panca con i piedi piatti sul pavimento, retraendo le scapole e premendo la schiena contro la panca.",
+    "Afferra il bilanciere EZ con una presa prona, leggermente più larga della larghezza spalle.",
+    "Abbassa il bilanciere al petto con i gomiti stretti al corpo a circa 45 gradi.",
+    "Spingi dal petto per riportare il bilanciere alla posizione di partenza, distendendo completamente le braccia."
+  ],
+  "aliases": [
+    "ez bilanciere jm panca spinta"
+  ],
+  "sourceHash": {
+    "name": "01757d2704792ccbc4fd2879d8d935af578275c6ded124822fab4ef9e2778ba2",
+    "instructions": "34c5614264f38b5290ae1ed5820fe369be2b5c46a24c408e122c2ba36dcb7dd1"
+  }
+}

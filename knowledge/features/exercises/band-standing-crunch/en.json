@@ -1,0 +1,31 @@
+{
+  "id": "band-standing-crunch",
+  "name": "Band Standing Crunch",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Attach the band to a sturdy anchor point at waist height.",
+    "Stand facing away from the anchor point with your feet shoulder-width apart.",
+    "Hold the band with both hands and bring it up to your chest, keeping your elbows bent and close to your body.",
+    "Engage your abs and exhale as you slowly crunch forward, bringing your chest towards your knees.",
+    "Pause for a moment at the top of the crunch, then slowly return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

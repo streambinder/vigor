@@ -1,0 +1,18 @@
+{
+  "name": "Zercher squat completo con bilanciere",
+  "instructions": [
+    "Stai in piedi con i piedi alla larghezza spalle e le punte dei piedi leggermente rivolte in fuori.",
+    "Tieni il bilanciere nelle pieghe dei gomiti, con le mani che afferrano il bilanciere per la stabilità.",
+    "Contrai il core e mantieni il petto sollevato mentre abbassi le anche indietro e in basso in uno squat.",
+    "Spingi le ginocchia in fuori sopra le punte dei piedi, mantenendole in linea con le punte dei piedi e il peso sui talloni.",
+    "Abbassati finché le cosce sono parallele al suolo, o più in basso che puoi comodamente.",
+    "Spingi dai talloni per tornare in piedi, contraendo i glutei in alto."
+  ],
+  "aliases": [
+    "bilanciere completo zercher squat"
+  ],
+  "sourceHash": {
+    "name": "bf8ae5d8b9bdd8dcecaf842ac4ce2bdd0d5a96c52f8454edeb63094b364b6557",
+    "instructions": "d542964c3a43bb85410c99d85b2599e22d11fb2f0eefdf3b37b88e8545ad32ae"
+  }
+}

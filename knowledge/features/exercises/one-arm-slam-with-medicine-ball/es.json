@@ -1,0 +1,17 @@
+{
+  "name": "Slam a un brazo (con balón medicinal)",
+  "instructions": [
+    "Colócate de pie con los pies a la anchura de los hombros, sujetando el balón medicinal con una mano al frente de tu cintura",
+    "Flexiona ligeramente las rodillas y activa el core",
+    "Levanta el balón medicinal por encima de la cabeza, extendiendo totalmente el brazo",
+    "Golpea con fuerza el balón medicinal contra el suelo, usando el core y los hombros para generar potencia",
+    "Atrapa el balón medicinal al rebotar y repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "un brazo azote balón medicinal balón"
+  ],
+  "sourceHash": {
+    "name": "7d76769f16d9b935f2fe4d2f6611ad3596b8fcd7785dd8f7cb0990343d99724f",
+    "instructions": "f39e028dafa3358766856b5288056d46b5b04160964ce5199b8cef951f488c3f"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Kabelzug Pull Through",
+  "instructions": [
+    "Stelle das Kabel niedrig ein und wende dich von der Maschine ab",
+    "Greife zwischen deine Beine und greife den Seilgriff",
+    "Drücke deine Hüften nach vorne und ziehe das Kabel durch deine Beine",
+    "Beuge dich aus der Hüfte kontrolliert zurück und wiederhole"
+  ],
+  "aliases": [
+    "Kabelzug Zug"
+  ],
+  "sourceHash": {
+    "name": "3ba4c09f8dd6b2eebc22c59af4c97223591dd296bfbdd1cc6f5e1714e42df0e4",
+    "instructions": "dcc4e8432da622217d469f61556bd08d963b11611d97cdbe9103932181abcef1"
+  }
+}

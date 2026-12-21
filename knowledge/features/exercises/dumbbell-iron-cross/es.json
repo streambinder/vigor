@@ -1,0 +1,16 @@
+{
+  "name": "Cristo con mancuernas",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, sosteniendo una mancuerna en cada mano a los lados del cuerpo",
+    "Eleva los brazos hacia los lados hasta que queden paralelos al suelo, formando una forma de T con el cuerpo",
+    "Haz una pausa un momento, luego baja lentamente los brazos de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna hierro cruzado"
+  ],
+  "sourceHash": {
+    "name": "1398027f2cb0b23204cf3f6ab914cc390c9a6ab334c40d0dd9b5349000740c47",
+    "instructions": "d35111f0f95f1428748aea8ef43f9e71585cb736b26204dfc4c4cec7875075f1"
+  }
+}

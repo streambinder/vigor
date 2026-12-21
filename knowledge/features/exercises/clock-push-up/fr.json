@@ -1,0 +1,15 @@
+{
+  "name": "Pompe horloge",
+  "instructions": [
+    "Commencer en position de planche haute avec les mains directement sous les épaules et le corps en ligne droite.",
+    "Abaisser le corps vers le sol en fléchissant les coudes à environ 45 degrés, en les gardant près le long du corps.",
+    "En descendant, tourner le corps vers la gauche, en tendant le bras gauche droit sur le côté.",
+    "Pousser pour revenir à la position de départ tout en tournant le corps vers le centre.",
+    "Répéter la pompe, cette fois en tournant le corps vers la droite et en tendant le bras droit sur le côté.",
+    "Continuer en alternance de côté à chaque répétition."
+  ],
+  "sourceHash": {
+    "name": "3c7e16ad9749ac6136334bc14325514aa94e9d4b4d123eb32a410810a4ba4518",
+    "instructions": "b4e87a26257cb3df6eb2688bae5fba301718a95bd7b0af9d3b85d6ee28d977af"
+  }
+}

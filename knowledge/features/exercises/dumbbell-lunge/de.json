@@ -1,0 +1,18 @@
+{
+  "name": "Kurzhantel Ausfallschritt",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander, eine Kurzhantel in jeder Hand haltend.",
+    "Mache einen Schritt nach vorne mit deinem rechten Fuß und senke dich in einen Ausfallschritt, wobei du deinen Rücken gerade, deine Brust raus, dein vorderes Knie über deinem Sprunggelenk und dein hinteres Knie gerade nach unten sinkend hältst.",
+    "Drücke über deine rechte Ferse, um zur Startposition zurückzukehren.",
+    "Wiederhole es mit deinem linken Bein, wobei du die Beine abwechselst."
+  ],
+  "aliases": [
+    "Kurzhantel Ausfallschritt",
+    "Ausfallschritte",
+    "ausfallschritt"
+  ],
+  "sourceHash": {
+    "name": "1b5ff2c8d03d4924843e8a581151a67cf3d8a6a9fcb6c670acecaeada8499dca",
+    "instructions": "2ff944c466eac6216d82334e55dac4fd27198c5042a942d1f91d46a44db15836"
+  }
+}

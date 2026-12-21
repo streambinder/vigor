@@ -1,0 +1,16 @@
+{
+  "name": "Wall ball con palla medica",
+  "instructions": [
+    "Tieni la palla al petto di fronte al muro",
+    "Scendi in squat mantenendo il petto in fuori",
+    "Spingi in alto e lancia la palla verso un bersaglio sul muro",
+    "Prendi la palla e fai subito lo squat"
+  ],
+  "aliases": [
+    "palla medica palla muro palla"
+  ],
+  "sourceHash": {
+    "name": "552d38676c2f7ef347a1bce9229564e9d716949eaef0a39122b8cfa5d12956a4",
+    "instructions": "4a01ba2efd028fd6ab5fc9637d647a39b7407b203ab4b9e4ceee6b93e8b9b845"
+  }
+}

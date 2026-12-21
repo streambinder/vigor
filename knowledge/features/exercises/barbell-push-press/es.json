@@ -1,0 +1,16 @@
+{
+  "name": "Push press con barra",
+  "instructions": [
+    "Sujeta la barra a la altura de los hombros en posición de rack frontal.",
+    "Activa el core y mantén el torso vertical mientras flexionas ligeramente las rodillas.",
+    "Empuja explosivamente extendiendo las piernas mientras empujas por encima de la cabeza hasta el bloqueo, con la barra sobre la parte media del pie.",
+    "Baja la barra hasta los hombros con control."
+  ],
+  "aliases": [
+    "barra empuje press"
+  ],
+  "sourceHash": {
+    "name": "b2cab73dca92fe8ef4b9445e402819889f1132bd208c73be7707911c7d6fb3c7",
+    "instructions": "74cd7f7a7f9d5fbb091449e9c4e9382c191c76c1e0d37cb19cdd1bc28a6b3d0a"
+  }
+}

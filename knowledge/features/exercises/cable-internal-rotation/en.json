@@ -1,0 +1,30 @@
+{
+  "id": "cable-internal-rotation",
+  "name": "Cable Internal Rotation",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Set cable at elbow height",
+    "Stand sideways holding with inside hand",
+    "Keep elbow at side and rotate forearm across body",
+    "Control return and switch sides"
+  ],
+  "difficulty": 25,
+  "is_mobility": true,
+  "mode": "either"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "ez-barbell-seated-triceps-extension",
+  "name": "Ez Barbell Seated Triceps Extension",
+  "equipment": [
+    "ez barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench with your back straight and feet flat on the ground.",
+    "Hold the ez barbell with an overhand grip, hands shoulder-width apart.",
+    "Raise the barbell overhead, fully extending your arms.",
+    "Keeping your upper arms stationary, control the return as you lower the barbell behind your head by bending your elbows.",
+    "Pause for a moment, then raise the barbell back to the starting position by extending your arms and squeeze your triceps at full extension."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

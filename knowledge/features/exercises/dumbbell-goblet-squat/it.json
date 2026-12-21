@@ -1,0 +1,16 @@
+{
+  "name": "Goblet squat con manubrio",
+  "instructions": [
+    "Stai in piedi con i piedi larghezza spalle, tenendo un manubrio in verticale contro il petto con entrambe le mani.",
+    "Mantenendo il petto in fuori e il core contratto, spingi le anche indietro e fletti le ginocchia, spingendo le ginocchia in fuori sopra le punte dei piedi mentre scendi in squat.",
+    "Continua a scendere finché le cosce sono parallele al pavimento, o il più in basso possibile comodamente.",
+    "Fai una pausa per un momento in basso, poi spingi dai talloni per tornare alla posizione di partenza."
+  ],
+  "aliases": [
+    "manubrio goblet squat"
+  ],
+  "sourceHash": {
+    "name": "b8788d77f03bced8d8b5b96e2df3071261a2e2b49bee0331b17a146f67b956fa",
+    "instructions": "f67e96007dfefe13fd1e4e97e4790cbb0ff2bfd830d438ad28ca82106af2006e"
+  }
+}

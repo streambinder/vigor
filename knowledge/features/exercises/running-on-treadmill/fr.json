@@ -1,0 +1,15 @@
+{
+  "name": "Course sur tapis de course",
+  "instructions": [
+    "Réglez la vitesse du tapis de course à une allure de course confortable",
+    "Montez sur la bande en mouvement et trouvez votre foulée",
+    "Gardez le buste droit et les bras balançant naturellement",
+    "Atterrissez sur le milieu du pied sous vos hanches, pas devant votre corps",
+    "Continuez à courir pendant le temps ou la distance souhaité",
+    "Ralentissez jusqu'à la marche pour récupérer avant de vous arrêter"
+  ],
+  "sourceHash": {
+    "name": "421ec1547f50a2011808bcdada9808b9948a12d76fc78d937a770850767fcf08",
+    "instructions": "70ac52fa28fc5f85e30d8605ec92908790b3b023cad8a04fa03631ad5df41cf0"
+  }
+}

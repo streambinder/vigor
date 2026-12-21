@@ -1,0 +1,17 @@
+{
+  "name": "Umgekehrter Plank mit Beinheben",
+  "instructions": [
+    "Setze dich auf den Boden, mit gestreckten Beinen vor dem Körper und den Händen auf dem Boden hinter dir, die Finger zeigen zu deinen Füßen.",
+    "Drücke über deine Hände und hebe deine Hüften vom Boden in einen umgekehrten Plank, halte deinen Körper in einer geraden Linie und spanne deine Glutes an.",
+    "Spanne deinen Core an und hebe ein Bein vom Boden, strecke es gerade nach oben zur Decke, ohne deine Hüften absinken zu lassen.",
+    "Halte einen Moment, dann senke dein Bein wieder ab.",
+    "Wiederhole mit dem anderen Bein und wechsle weiterhin die Beine abwechselnd."
+  ],
+  "aliases": [
+    "umgekehrt Plank Bein Heben"
+  ],
+  "sourceHash": {
+    "name": "8fb61e7a2e163ff1d136bc7b430c09ac95829c6996bc10649938c7a8c5e4f427",
+    "instructions": "47c3e4ad888de3c87278cf31fd9c8e1640d57a43cee3d3464626878acafe405d"
+  }
+}

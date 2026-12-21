@@ -1,0 +1,16 @@
+{
+  "name": "Soulevé de terre avec pause avec barre",
+  "instructions": [
+    "Poussez les hanches en arrière avec le dos à plat et commencez le soulevé de terre, en gardant la barre près du corps.",
+    "Marquez une pause sous les genoux.",
+    "Tenez la pause pendant 2-3 secondes.",
+    "Terminez le soulevé jusqu'au verrouillage, en contractant fort les fessiers."
+  ],
+  "aliases": [
+    "barre pause soulevé de terre"
+  ],
+  "sourceHash": {
+    "name": "2d0da91aed05bb1e9a97477006f25c0eda78fb2c7f6c641da98ac9fd9c43e1df",
+    "instructions": "8a95a4bd2d3d53219133da549ab0fc3ee9d56fc7b2aff96ea0be2cd88a5790fa"
+  }
+}

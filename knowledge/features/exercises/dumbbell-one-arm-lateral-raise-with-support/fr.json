@@ -1,0 +1,17 @@
+{
+  "name": "Élévation latérale à un bras avec haltère et appui",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules, et tenez un haltère dans une main, paume face au corps.",
+    "Placez l'autre main sur une surface stable, comme un banc ou un mur, pour vous appuyer. Gardez le dos droit et engagez la sangle abdominale.",
+    "Levez l'haltère sur le côté, en menant avec le coude plutôt qu'avec la main, bras tendu et paume vers le bas.",
+    "Continuez à lever jusqu'à ce que le bras soit parallèle au sol, puis faites une pause un instant en haut.",
+    "Descendez lentement l'haltère jusqu'à la position de départ, puis changez de côté."
+  ],
+  "aliases": [
+    "haltère un bras latéral élévation appui"
+  ],
+  "sourceHash": {
+    "name": "0b35c74ef2253ae6303696b72c8f612a213daa7ca8189b0b2d4ccc504c908aa4",
+    "instructions": "15160e044ea3d7e16a2938e5891c223f3f05eadb687d5878131688e3ce389558"
+  }
+}

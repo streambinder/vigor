@@ -1,0 +1,16 @@
+{
+  "name": "Étirement des fléchisseurs du poignet",
+  "instructions": [
+    "Tends le bras, paume vers le haut",
+    "Utilise la main opposée pour tirer les doigts vers le corps",
+    "Sens l'étirement dans l'avant-bras",
+    "Tiens puis change de bras"
+  ],
+  "aliases": [
+    "poignet fléchisseur étirement"
+  ],
+  "sourceHash": {
+    "name": "e7353e6ec43d55a4741096e48fd7063f4804038b3161bef3bf6aee4ed24a6a1e",
+    "instructions": "dbd679185585fd620d0fb79f3a984fa2eba717f1db5778846c4e4a4375c2926a"
+  }
+}

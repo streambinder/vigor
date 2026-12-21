@@ -1,0 +1,13 @@
+{
+  "name": "Mountain climber TRX",
+  "instructions": [
+    "Inizia in posizione di plank TRX con i piedi nelle cinghie",
+    "Porta un ginocchio verso il petto mantenendo l'altra gamba distesa",
+    "Alterna le gambe in movimento di corsa",
+    "Mantieni il core stabile per tutto il movimento"
+  ],
+  "sourceHash": {
+    "name": "d95392341eab531db2cb63eb85d289fd418c13777a07f9499022298aa4f54bd9",
+    "instructions": "6ac277e31caf2a829e0457b963fc5f737a4aff57582f4a07457419e2626b0348"
+  }
+}

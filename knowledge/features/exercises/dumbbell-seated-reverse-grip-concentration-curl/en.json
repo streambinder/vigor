@@ -1,0 +1,32 @@
+{
+  "id": "dumbbell-seated-reverse-grip-concentration-curl",
+  "name": "Dumbbell Seated Reverse Grip Concentration Curl",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench with your feet flat on the ground and hold a dumbbell in one hand, palm facing up.",
+    "Rest your elbow on the inside of your thigh, just above the knee.",
+    "Keeping your upper arm stationary, exhale and curl the dumbbell towards your shoulder without swinging the weight.",
+    "Pause for a moment at the top, squeezing your biceps.",
+    "Inhale and slowly lower the dumbbell back to the starting position.",
+    "Switch arms and repeat."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

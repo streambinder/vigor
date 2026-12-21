@@ -1,0 +1,33 @@
+{
+  "id": "forward-lunge",
+  "name": "Forward Lunge",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "glutes",
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet hip-width apart, hands on your hips, and torso upright.",
+    "Take a big step forward with your right foot, lowering your body into a lunge position and dropping your back knee straight down.",
+    "Bend your right knee to about 90 degrees, keeping your knee aligned with your ankle.",
+    "Push off with your right foot and return to the starting position.",
+    "Repeat with your left leg, alternating sides."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

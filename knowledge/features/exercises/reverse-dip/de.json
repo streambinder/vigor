@@ -1,0 +1,16 @@
+{
+  "name": "Reverse Dip",
+  "instructions": [
+    "Positioniere dich zwischen zwei Parallelbarren mit vollständig gestreckten Armen und geradem Körper.",
+    "Senke deinen Körper ab, indem du deine Ellenbogen beugst und sie nach hinten führst, bis deine Oberarme parallel zum Boden sind.",
+    "Mache unten eine kurze Pause.",
+    "Drücke dich zurück in die Startposition, indem du deine Arme streckst."
+  ],
+  "aliases": [
+    "umgekehrt Dip"
+  ],
+  "sourceHash": {
+    "name": "84fd24026ad0efc459260166d004aa17627dca4f4edd1a5da60af898347ad766",
+    "instructions": "381fe53f49c88eb817c072df6c835a9e75d6bc8d60850368125c66ff95150f17"
+  }
+}

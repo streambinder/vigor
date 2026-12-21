@@ -1,0 +1,17 @@
+{
+  "name": "Piegamenti sulle braccia in sospensione",
+  "instructions": [
+    "Trova un trainer in sospensione e regolalo a un'altezza adeguata.",
+    "Stai in piedi di spalle al punto di ancoraggio e tieni le maniglie con presa prona.",
+    "Cammina in avanti con i piedi, inclinando il corpo in avanti finché il tuo peso è supportato dal trainer in sospensione.",
+    "Mantieni il corpo dritto dalla testa ai talloni, contrai il core e abbassa il petto verso le maniglie con i gomiti a 45 gradi.",
+    "Spingi con petto e braccia per tornare alla posizione di partenza."
+  ],
+  "aliases": [
+    "in sospensione spinta su"
+  ],
+  "sourceHash": {
+    "name": "01feb71d57bd481176097616dc0988b8a32847a19d33cc7c1009759bdd77ad5e",
+    "instructions": "bd9466d69ebbcdc616fdcea98177fd04d8814c1ba1fd1614ed72f9063c3619c8"
+  }
+}

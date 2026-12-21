@@ -1,0 +1,16 @@
+{
+  "name": "Thruster con manubri",
+  "instructions": [
+    "Tieni i manubri alle spalle.",
+    "Fai uno squat a profondità completa, mantenendo il petto in fuori e i manubri sulle spalle.",
+    "Esci dallo squat nella spinta, spingendo i manubri sopra la testa.",
+    "Blocca in lockout sopra la testa, poi abbassa i manubri di nuovo alle spalle e ripeti."
+  ],
+  "aliases": [
+    "manubrio thruster"
+  ],
+  "sourceHash": {
+    "name": "49d4b71a579df85360c402ac2d8fcd33a383c395842b0673a685880a3f602c8c",
+    "instructions": "e6d06d1720decf52d54aa34601382054b326038353c436a3b987e694529d69fa"
+  }
+}

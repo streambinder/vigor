@@ -1,0 +1,16 @@
+{
+  "name": "Kurzhantel Negativbankdrücken",
+  "instructions": [
+    "Liege auf einer Negativbank mit gesicherten Füßen und deinem Kopf tiefer als deine Hüften, ziehe deine Schulterblätter zurück und platziere deinen oberen Rücken fest.",
+    "Halte eine Kurzhantel in jeder Hand und strecke deine Arme gerade nach oben über deine Brust, Handflächen nach vorne.",
+    "Senke die Kurzhanteln langsam zu den Seiten deiner Brust auf Höhe der unteren Brust, halte deine Ellenbogen in einem 90-Grad-Winkel.",
+    "Drücke die Kurzhanteln zurück nach oben und leicht nach innen zur Startposition, strecke deine Arme vollständig."
+  ],
+  "aliases": [
+    "Kurzhantel negativ Bank Drücken"
+  ],
+  "sourceHash": {
+    "name": "900a02b0ffda8b64212814e1826d1110bc0328b727c030053e2b4c74a825a550",
+    "instructions": "7ddc41635d4365ac6c859cc0c40be5647130bc403133346e99d24681eb13fded"
+  }
+}

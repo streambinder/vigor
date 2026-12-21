@@ -1,0 +1,18 @@
+{
+  "name": "Rowing T-bar inversé à levier",
+  "instructions": [
+    "Réglez la hauteur de l'assise et la position du repose-pieds sur la machine à levier.",
+    "Asseyez-vous sur la machine, les pectoraux contre le coussin et les pieds à plat sur le repose-pieds.",
+    "Saisissez les poignées avec une prise en pronation, légèrement plus écartées que la largeur des épaules.",
+    "Gardez le dos droit, la poitrine haute, et engagez la sangle abdominale.",
+    "Tirez les poignées vers les pectoraux, en serrant les omoplates l'une contre l'autre.",
+    "Faites une pause un instant en haut, puis relâchez lentement et tendez les bras jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "machine inversé t barre tirage"
+  ],
+  "sourceHash": {
+    "name": "96960f752fe98acd34fda1df67b011baf753c9e205c9a67715db0414115ea3dd",
+    "instructions": "33214004ada65f6623ae3fec75ca56c128875b429f287cf99e6a228078c1dc9e"
+  }
+}

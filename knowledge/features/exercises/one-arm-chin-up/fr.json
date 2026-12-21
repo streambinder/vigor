@@ -1,0 +1,18 @@
+{
+  "name": "Traction supination à un bras",
+  "instructions": [
+    "Debout face à une barre de traction, les pieds écartés à largeur d'épaules.",
+    "Levez les bras et saisissez la barre en prise en supination, une main sur la barre et l'autre tenant votre poignet pour le soutien.",
+    "Suspendez-vous à la barre, le bras complètement tendu, en gardant le corps droit et la sangle abdominale engagée.",
+    "Tirez-vous vers le haut en fléchissant le coude et en contractant fort les muscles du dos, en tirant vos pectoraux vers la barre.",
+    "Continuez jusqu'à ce que votre menton soit au-dessus de la barre, puis redescendez lentement à la position de départ.",
+    "Changez de bras et répétez."
+  ],
+  "aliases": [
+    "un bras menton haut"
+  ],
+  "sourceHash": {
+    "name": "df36b0ec002cae65aed6ce2bc40a7d3a2e95b6932e1ddd13bf514b6d7cc4d139",
+    "instructions": "11cd2002de729c1893cb6d55e9eeb9e367af50b53a701c467342201dbc67ae41"
+  }
+}

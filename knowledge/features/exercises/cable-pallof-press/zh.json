@@ -1,0 +1,16 @@
+{
+  "name": "绳索帕洛夫推",
+  "instructions": [
+    "将绳索调至胸部高度",
+    "垂直站立，在胸前握住把手",
+    "将把手径直推出，抵抗旋转",
+    "回到胸前并重复"
+  ],
+  "aliases": [
+    "绳索 pallof 推举"
+  ],
+  "sourceHash": {
+    "name": "16e324fd34c11087c7abeb12be7eeb3d83d9e3b416ba5d492183ada98bff84d7",
+    "instructions": "87015be9c22070d0dd01a8b72f16fa3090665c85f213350595a0b32e08bd0de9"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "목 돌리기",
+  "instructions": [
+    "바른 자세로 서거나 앉으세요",
+    "천천히 한 방향으로 머리를 돌리세요",
+    "컨트롤하며 신중한 동작을 하세요",
+    "방향을 바꾸세요"
+  ],
+  "aliases": [
+    "넥 서클"
+  ],
+  "sourceHash": {
+    "name": "eae68040102dfbb6a9b9e36f67abdf47067529bac614d0fae7520f696c676e33",
+    "instructions": "2ac0e4c912e12c50beb30cfe1d52f83728584e14b8d4e8e341acc6a220546d92"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Seitheben-Maschine",
+  "instructions": [
+    "Stelle die Sitzhöhe so ein, dass die Polster an deinen Oberarmen anliegen.",
+    "Sitze aufrecht mit deinem Rücken gegen das Polster und greife die Griffe.",
+    "Hebe deine Arme seitlich an, indem du gegen die Polster drückst, wobei du mit deinen Ellenbogen statt mit deinen Händen führst, bis deine Arme parallel zum Boden sind.",
+    "Spanne an der oberen Position der Bewegung an und halte kurz.",
+    "Senke kontrolliert zurück zur Startposition."
+  ],
+  "aliases": [
+    "seitlich Heben Maschine"
+  ],
+  "sourceHash": {
+    "name": "2d095797a99538f2414f35bb6af78a7dabf3c6bf3c709be21e05f53105bc76ab",
+    "instructions": "2f3256ab2e4b7d0c356628a8317c462375e590a4cec33cc81f26313ffc546c47"
+  }
+}

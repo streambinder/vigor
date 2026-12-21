@@ -1,0 +1,17 @@
+{
+  "name": "Langhantel Pin Drücken",
+  "instructions": [
+    "Stelle die Sicherheitssteckstifte in einem Power Rack auf Brusthöhe ein",
+    "Positioniere dich unter der Stange und greife sie leicht weiter als schulterbreit",
+    "Drücke die Stange von den Steckstiften bis zum vollständigen Lockout und spanne oben an",
+    "Senke die Stange kontrolliert zurück auf die Steckstifte und lasse sie zur Ruhe kommen vor der nächsten Rep",
+    "Konzentriere dich auf explosive Schnellkraft aus der Dead-Stop-Position"
+  ],
+  "aliases": [
+    "Langhantel Pin Drücken"
+  ],
+  "sourceHash": {
+    "name": "e64e364b320ad5193e52e9e9f3c407463b2a68076390a118f5629b53fe1422ba",
+    "instructions": "53fc7b43fc89a295f39dadfc4a77513cebc8845c1fcf9e599a5d25ecb91482cf"
+  }
+}

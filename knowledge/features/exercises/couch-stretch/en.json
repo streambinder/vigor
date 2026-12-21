@@ -1,0 +1,28 @@
+{
+  "id": "couch-stretch",
+  "name": "Couch Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Kneel with one foot elevated behind on couch or bench",
+    "Drive hips forward feeling stretch in hip flexor and quad",
+    "Keep torso upright",
+    "Hold and switch sides"
+  ],
+  "difficulty": 40,
+  "is_mobility": true,
+  "mode": "duration"
+}

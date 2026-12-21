@@ -1,0 +1,17 @@
+{
+  "name": "Barra fixa pronada assistida",
+  "instructions": [
+    "Ajuste a máquina para as configurações de peso e altura desejadas.",
+    "Segure as manoplas com pegada por cima, um pouco mais afastadas que a largura dos ombros.",
+    "Pendure-se em suspensão na barra com os braços totalmente estendidos, ombros contraídos e pés fora do chão.",
+    "Contraia os músculos das costas e puxe o corpo para cima em direção às manoplas, puxando os cotovelos para baixo e para trás junto ao corpo até que o queixo esteja acima das manoplas.",
+    "Faça uma pausa por um momento no topo, depois lentamente desça o corpo de volta com controle total à posição inicial."
+  ],
+  "aliases": [
+    "assistido puxada cima"
+  ],
+  "sourceHash": {
+    "name": "c30a0b508cb330a107280929ebee3aee14db7b796b92799f183fa668726c7011",
+    "instructions": "7c434e781260372788766bdd94402213a950178674b7162fed5ac55d23fb53ab"
+  }
+}

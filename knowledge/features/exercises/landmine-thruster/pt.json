@@ -1,0 +1,13 @@
+{
+  "name": "Thruster landmine",
+  "instructions": [
+    "Segure a barra no ombro na posição frontal",
+    "Desça em agachamento com peito alto",
+    "Suba e empurre a barra acima da cabeça",
+    "Desça a barra até o ombro e repita"
+  ],
+  "sourceHash": {
+    "name": "978afc16b59604ce86247a3786903a9a17becfaabbe5a6ebde3fc2695a2e458c",
+    "instructions": "05eea9ddc2db6d3b21f292976c15efe115f8c59295fd45ed4b13a6d3e6b14770"
+  }
+}

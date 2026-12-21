@@ -1,0 +1,16 @@
+{
+  "name": "Rotation de la sangle abdominale à genoux landmine",
+  "instructions": [
+    "Mettez-vous à genoux en tenant la barre tendue devant vous",
+    "Tournez la barre d'un côté en gardant les bras tendus",
+    "La sangle abdominale reste gainée, les hanches restent de face",
+    "Tournez de l'autre côté"
+  ],
+  "aliases": [
+    "landmine à genoux tronc rotation"
+  ],
+  "sourceHash": {
+    "name": "2e14e7be6d3251738908e85c619afa61d995b64cc10896b23999f0c4ece07824",
+    "instructions": "37f89758f512be447fa4d408e27b1130e353e38e93eba9d49a942f00577ff9b4"
+  }
+}

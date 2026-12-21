@@ -1,0 +1,19 @@
+{
+  "name": "Curl tumbado con agarre cerrado en polea",
+  "instructions": [
+    "Conecta una barra recta a una máquina de polea baja.",
+    "Túmbate boca arriba en un banco plano con los pies planos en el suelo.",
+    "Agarra la barra con agarre supino, manos a la anchura de los hombros.",
+    "Extiende los brazos por completo, manteniendo los codos pegados a los lados del cuerpo.",
+    "Manteniendo los brazos superiores quietos y sin balancear el peso, haz curl llevando la barra hacia el pecho contrayendo los bíceps.",
+    "Pausa un momento arriba, aprieta los bíceps.",
+    "Baja lentamente la barra de vuelta a la posición inicial, extendiendo los brazos por completo."
+  ],
+  "aliases": [
+    "polea tumbado cerrado agarre curl"
+  ],
+  "sourceHash": {
+    "name": "f1826264b15f4bc85892d58d130b578e504fd97ede3e265832f47b0aa7ae6456",
+    "instructions": "8e00524d4c6bf2f1aee6ac2f26fe6c4ecfdb350969ca178dbc8b21bc255f4624"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Armkreisen",
+  "instructions": [
+    "Strecke die Arme seitlich auf Schulterhöhe aus",
+    "Mache kleine Kreise und vergrößere sie allmählich",
+    "Wechsle die Richtung",
+    "Bringe die Arme nach vorne und wiederhole"
+  ],
+  "aliases": [
+    "Arm Kreise"
+  ],
+  "sourceHash": {
+    "name": "8d22b4d4fe0fe327bb163335a8dc3f096bc0f82b07b49afad8134ba16bf757b4",
+    "instructions": "1e8076ee0d51ea738a75f1181d3441801571cde4b0eb5386853929d69bb0b38d"
+  }
+}

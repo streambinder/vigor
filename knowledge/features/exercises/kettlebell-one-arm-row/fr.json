@@ -1,0 +1,17 @@
+{
+  "name": "Rowing kettlebell à un bras",
+  "instructions": [
+    "Tenez-vous debout les pieds écartés à largeur d'épaules, tenant un kettlebell dans une main avec une prise en pronation.",
+    "Fléchissez légèrement les genoux et penchez-vous en avant aux hanches, en gardant le dos droit, la poitrine haute et la sangle abdominale engagée.",
+    "Tirez le kettlebell vers vos pectoraux, en gardant le coude près du corps et en serrant les omoplates l'une contre l'autre.",
+    "Faites une pause un instant en haut, puis descendez lentement le kettlebell jusqu'à la position de départ.",
+    "Changez de côté après avoir terminé vos répétitions et répétez avec l'autre bras."
+  ],
+  "aliases": [
+    "kettlebell un bras tirage"
+  ],
+  "sourceHash": {
+    "name": "78e4f7d0ce74312c9b0d2bb3df77cd57b30ba27315798a60e711531b0e291688",
+    "instructions": "c61c798965042f624b18f1dd501c7bd5f46e37f88f9e176c0751bda70f6521f3"
+  }
+}

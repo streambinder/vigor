@@ -1,0 +1,16 @@
+{
+  "name": "Sentadilla con salto con barra",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, manteniendo una barra sobre la parte alta de la espalda, pecho erguido y core activado.",
+    "Baja en sentadilla flexionando las rodillas y empujando las caderas hacia atrás, empujando las rodillas hacia fuera más allá de los dedos de los pies.",
+    "Desde la posición inferior, explota hacia arriba y salta del suelo, empujando con todo el pie y extendiendo las caderas, las rodillas y los tobillos hasta los dedos de los pies.",
+    "Aterriza suavemente de nuevo en posición de sentadilla y repite inmediatamente."
+  ],
+  "aliases": [
+    "barra salto sentadilla"
+  ],
+  "sourceHash": {
+    "name": "bda5923bb1bacf5e38763a904380c41814bf5e2254fbd1c4d229f1940e520622",
+    "instructions": "6aa5d73ce33d5ae7aeb59a400b7c4eea11ce2b70b714310e2d070258485862b9"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Vorgebeugtes Rudern im umgekehrten Griff mit Langhantel",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und leicht gebeugten Knien.",
+    "Halte eine Langhantel im Obergriff, Handflächen nach unten, und Hände etwas weiter als schulterbreit auseinander.",
+    "Beuge dich aus der Hüfte nach vorne, mit flachem Rücken und Brust raus, bis dein Oberkörper fast parallel zum Boden ist.",
+    "Ziehe die Langhantel zu deiner unteren Brust und spanne deine Schulterblätter zusammen.",
+    "Mache oben eine Pause und senke die Langhantel dann langsam zurück in die Startposition ab."
+  ],
+  "aliases": [
+    "Langhantel umgekehrt Griff gebeugt Rudern"
+  ],
+  "sourceHash": {
+    "name": "536ea1fed7c63cb358de6a48cc82da9b3c08e54ba398ce3efb2784e43c601b73",
+    "instructions": "a6dbcba95e7fa20a3dde2321b22330ad39bab2cc3b21926c6fec38e9ed8853ea"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "battling-ropes",
+  "name": "Battling Ropes",
+  "equipment": [
+    "rope"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Cardio"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest",
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and knees slightly bent",
+    "Hold one end of the rope in each hand, with your palms facing each other",
+    "Raise your arms to shoulder height, keeping your elbows slightly bent",
+    "Begin making alternating waves with the ropes by rapidly raising and lowering each arm",
+    "Continue for the desired duration or number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

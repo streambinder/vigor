@@ -1,0 +1,16 @@
+{
+  "name": "Passagem com Faixa Elástica",
+  "instructions": [
+    "Segure a faixa elástica com pegada afastada nos quadris",
+    "Mantendo os braços retos, levante acima da cabeça",
+    "Continue descendo atrás das costas",
+    "Inverta o movimento para voltar"
+  ],
+  "aliases": [
+    "elástico"
+  ],
+  "sourceHash": {
+    "name": "d3fd85a97e36749767b7d1585735c2dbe5ed68fec136b00cb2a884e5fcc06a55",
+    "instructions": "f003045845825b5ae9d94a65c34b8420fb4a42790dd78fbbe48a67c958a75d71"
+  }
+}

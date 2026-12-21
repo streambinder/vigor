@@ -1,0 +1,16 @@
+{
+  "name": "Trazione alla sbarra con presa larghezza spalle",
+  "instructions": [
+    "Afferra la sbarra per trazioni con una presa larghezza spalle, palmi rivolti in direzione opposta a te.",
+    "Rimani appeso liberamente in dead hang con le braccia completamente distese.",
+    "Attiva i muscoli del dorso e tira i gomiti in basso e indietro per sollevare il corpo finché il mento non è sopra la sbarra.",
+    "Fai una pausa per un momento in alto, poi controlla la discesa mentre scendi lentamente alla posizione di partenza."
+  ],
+  "aliases": [
+    "spalla presa trazione su"
+  ],
+  "sourceHash": {
+    "name": "754f2293389757fc2bf4f38325c07d6b430ee7d5bde6cd9e608a4e12d9c91603",
+    "instructions": "89ff5f9089366c7738a3df1dc6b1bc2c7286a769b799d2b35500a12c16132846"
+  }
+}

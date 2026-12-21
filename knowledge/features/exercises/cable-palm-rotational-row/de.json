@@ -1,0 +1,18 @@
+{
+  "name": "Kabelzug Rudern mit Handflächenrotation",
+  "instructions": [
+    "Befestige einen Griff an einem Kabelzug auf Taillenhöhe.",
+    "Stelle dich mit den Füßen schulterbreit auseinander vor die Maschine und halte deine Brust aufrecht.",
+    "Greife den Griff im Obergriff, Handflächen nach unten, und tritt zurück, um Spannung zu erzeugen, halte deinen Rücken gerade und deine Knie leicht gebeugt.",
+    "Ziehe den Griff zu deinem Körper und drehe deine Handflächen nach oben, während du dies tust.",
+    "Ziehe deine Schulterblätter am Ende der Bewegung zusammen.",
+    "Lasse den Griff langsam zurück zur Startposition und kontrolliere die Rückkehr."
+  ],
+  "aliases": [
+    "Kabelzug Handfläche Rotation Rudern"
+  ],
+  "sourceHash": {
+    "name": "f179c803bca02c3be4a1fa4b4d41f4f640d4783aa0f60bd673b40579664c0387",
+    "instructions": "c1a74001685577acf9f62e4466760edf83a3b4e3e30360d0229fdbeb5bc3a473"
+  }
+}

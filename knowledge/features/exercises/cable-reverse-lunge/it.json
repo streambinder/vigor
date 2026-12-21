@@ -1,0 +1,17 @@
+{
+  "name": "Affondo inverso ai cavi",
+  "instructions": [
+    "Collega una maniglia a una carrucola bassa e mettiti in piedi di fronte alla macchina.",
+    "Tieni la maniglia con entrambe le mani all'altezza del petto e fai un passo indietro in un affondo inverso.",
+    "Mantenendo il busto eretto e il ginocchio anteriore sopra la caviglia, abbassa il ginocchio posteriore dritto verso il pavimento.",
+    "Spingi dal tallone anteriore per tornare in piedi.",
+    "Alterna le gambe a ogni ripetizione mantenendo la tensione sul cavo."
+  ],
+  "aliases": [
+    "cavo inverso affondo"
+  ],
+  "sourceHash": {
+    "name": "1dfbed184055f289e2d7242e4d4f034f4d22b75aedc0a10ed6b13b349d0a8981",
+    "instructions": "39f9202fc2cf5e2629ac9842d98ce169a086be468ca3207918d2ac1fdb647d13"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Russian twist",
+  "instructions": [
+    "Asseyez-vous au sol, genoux fléchis et pieds à plat au sol.",
+    "Penchez-vous légèrement en arrière, en gardant le dos droit, la poitrine sortie et la sangle abdominale engagée.",
+    "Tenez vos mains jointes devant votre poitrine, ou tenez un poids si souhaité.",
+    "Soulevez vos pieds du sol et gardez-les hors du sol, en équilibre sur vos ischions.",
+    "Tournez votre buste vers la droite, en pivotant depuis le buste plutôt que seulement les bras, en ramenant vos mains ou le poids vers le côté droit.",
+    "Faites une pause, puis tournez votre buste vers la gauche, en ramenant vos mains ou le poids vers le côté gauche, et continuez en alternance."
+  ],
+  "aliases": [
+    "russian rotation"
+  ],
+  "sourceHash": {
+    "name": "296fe11408b91386b77427ac1a9818b3ed82ac19847b2674f6d5ab35b3b8427e",
+    "instructions": "9c6492f8ebbed93af44c695b315ab5571f70edc68da9d0ba38fae8240961ac4f"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Passada com Halteres",
+  "instructions": [
+    "Segure halteres ao lado do corpo e mantenha o tronco ereto.",
+    "Dê um passo à frente para um afundo, mantendo o joelho da frente sobre o tornozelo.",
+    "Empurre pelo calcanhar da frente para entrar no próximo afundo, mantendo o joelho da frente sobre o tornozelo a cada passo.",
+    "Continue caminhando pelas repetições."
+  ],
+  "aliases": [
+    "halter caminhando avanço"
+  ],
+  "sourceHash": {
+    "name": "cd3e65efec98e6102c1b955c8bfc92e32ab265ebf6cf386228f980c543bd9e61",
+    "instructions": "694040b1b7c7f7ae4c9205afc0198da7504de69fbd280a045451a0e436d49cf5"
+  }
+}

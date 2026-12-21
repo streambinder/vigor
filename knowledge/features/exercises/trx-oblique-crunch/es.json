@@ -1,0 +1,16 @@
+{
+  "name": "Crunch abdominal oblicuo en TRX",
+  "instructions": [
+    "Comienza en plancha en TRX con los pies en las correas y mantén la parte superior del cuerpo estable.",
+    "Exhala mientras llevas las rodillas hacia un codo.",
+    "Vuelve a la plancha.",
+    "Repite hacia el otro lado."
+  ],
+  "aliases": [
+    "trx oblicuo crunch"
+  ],
+  "sourceHash": {
+    "name": "cdbbe730053459751ac0e9e9f03b67d6f4f57584b5e4fe6ec7d2639b050a9bcc",
+    "instructions": "28849a607c9a4171f8e90fa045b41b9bf23a139432153726477573ca3df1d711"
+  }
+}

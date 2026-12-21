@@ -1,0 +1,35 @@
+{
+  "id": "one-leg-squat",
+  "name": "One Leg Squat",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart.",
+    "Extend one leg forward, keeping it off the ground.",
+    "Bend your standing leg and lower your body down as if sitting back into a chair, pushing your knee out over your toes.",
+    "Keep your chest up, your back straight, and your core braced.",
+    "Push through your heel to return to the starting position.",
+    "Repeat with the other leg."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

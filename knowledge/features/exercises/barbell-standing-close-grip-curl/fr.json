@@ -1,0 +1,17 @@
+{
+  "name": "Curl prise serrée debout avec barre",
+  "instructions": [
+    "Tenez-vous droit, les pieds écartés à largeur d'épaules, et tenez une barre avec une prise en supination, les mains rapprochées.",
+    "Gardez vos coudes près de votre buste et vos bras immobiles pendant tout le mouvement.",
+    "Expirez et faites un curl avec la barre sans élan jusqu'à ce que vos biceps soient complètement contractés et que la barre soit au niveau des épaules.",
+    "Tenez la position contractée pendant une brève pause en contractant fort vos biceps.",
+    "Inspirez pendant que vous descendez lentement la barre jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "barre debout serré prise curl"
+  ],
+  "sourceHash": {
+    "name": "fd240e29a70bc816a5bf29f844be321516c467444f126e8acfea0865f134d312",
+    "instructions": "a4d87b8a7e0c53d577018f3c58ab23ae933bf1d47d4f9717a4b8fb20fccba650"
+  }
+}

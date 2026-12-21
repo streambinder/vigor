@@ -1,0 +1,18 @@
+{
+  "name": "Squat Completo al Multipower",
+  "instructions": [
+    "Imposta la barra del multipower all'altezza delle spalle.",
+    "Stai in piedi con i piedi alla larghezza spalle e le punte dei piedi leggermente rivolte in fuori, poi mettiti sotto la barra in modo che si appoggi sulla parte alta della schiena sui trapezi.",
+    "Afferra la barra con le mani leggermente più larghe della larghezza spalle, staccala e fai un passo indietro in una posizione stabile.",
+    "Mantenendo il petto in fuori e il core contratto, spingi le anche indietro e fletti le ginocchia, spingendo le ginocchia in fuori oltre le punte dei piedi.",
+    "Abbassa il corpo finché le cosce sono parallele al suolo, o quanto la tua flessibilità consente.",
+    "Fai una pausa in basso, poi spingi da tutto il piede per tornare alla posizione di partenza."
+  ],
+  "aliases": [
+    "smith completo squat"
+  ],
+  "sourceHash": {
+    "name": "49a80703635e97afdc2420a752688bbf9bdb282628fb69b509067b429b1e04cd",
+    "instructions": "01c90c3ee4a47ea345802fa722e1ec016f9591e06cfea6af6f2730cfd0e116d9"
+  }
+}

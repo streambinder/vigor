@@ -1,0 +1,17 @@
+{
+  "name": "Extensão de tríceps deitado no chão com corda na polia",
+  "instructions": [
+    "Conecte uma corda a uma máquina de polia e ajuste-a na posição mais baixa.",
+    "Deite-se no chão de costas, com a cabeça em direção à máquina de polia.",
+    "Segure a corda com as duas mãos, palmas viradas uma para a outra, e estenda os braços retos para cima em direção ao teto.",
+    "Mantenha os braços superiores imóveis e abaixe lentamente a corda em direção à testa, flexionando os cotovelos e controlando o retorno.",
+    "Faça uma pausa por um momento, depois estenda os braços de volta para cima até a posição inicial e contraia os tríceps na extensão total."
+  ],
+  "aliases": [
+    "cabo corda deitado chão tríceps extensão"
+  ],
+  "sourceHash": {
+    "name": "c2d78b38d9f9dbe5656d978c0f496f34056f20b6b8bc6087639dccaf456c36f4",
+    "instructions": "d8e2bfd2cb973eb496fbca372562dff479177a8b54c98fa5ed996699650b0385"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Sitzendes hinteres Seitheben am Kabelzug",
+  "instructions": [
+    "Setze dich auf eine Bank mit Blick zum Kabelzug mit Füßen flach auf dem Boden.",
+    "Greife die Griffe am Kabelzug im Obergriff und strecke deine Arme gerade vor dem Körper aus.",
+    "Halte deine Arme gerade, führe mit deinen Ellenbogen und hebe deine Arme langsam seitlich bis auf Schulterhöhe, bis sie parallel zum Boden sind.",
+    "Mache oben eine kurze Pause und kontrolliere dann das Absenken, während du deine Arme langsam zurück zur Startposition senkst."
+  ],
+  "aliases": [
+    "Kabelzug sitzend hinten seitlich Heben"
+  ],
+  "sourceHash": {
+    "name": "9013c161efdc9b4c3080b8f81b2c8723d8f4da6f60512c15cc5821efb827f615",
+    "instructions": "f6589301a24d4c9e53cd300f5ccd43a0a3d1c879e51462a38bd7b30569f1b0a1"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Encolhimento de ombros inclinado com halteres",
+  "instructions": [
+    "Ajuste um banco inclinado em um ângulo de 45 graus e sente-se nele com um haltere em cada mão.",
+    "Coloque os pés apoiados no chão e deixe os braços pendurados retos para baixo com as palmas viradas para o corpo.",
+    "Mantendo os braços retos, encolha os ombros retos para cima em direção às orelhas o mais alto possível, sem girá-los.",
+    "Segure a contração por um momento, depois abaixe lentamente os ombros de volta à posição inicial."
+  ],
+  "aliases": [
+    "halter inclinado encolhimento"
+  ],
+  "sourceHash": {
+    "name": "b7a3f50d7809b423239712e572c7462808d04a0b46ec8a083b836c2190014ee5",
+    "instructions": "8358cdeb3c4a0ea9894af15e275d6dab3f9d9135314b02500324060d3ea63bc2"
+  }
+}

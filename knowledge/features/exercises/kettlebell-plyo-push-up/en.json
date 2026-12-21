@@ -1,0 +1,36 @@
+{
+  "id": "kettlebell-plyo-push-up",
+  "name": "Kettlebell Plyo Push-Up",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "plyometric"
+  ],
+  "muscles": [
+    "chest",
+    "arms"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Start in a high plank position with your hands on the kettlebells, shoulder-width apart, keeping your body in a straight line.",
+    "Lower your chest towards the ground, keeping your elbows close to your body at about 45 degrees.",
+    "Push through your hands explosively, lifting your hands off the kettlebells and extending your arms fully.",
+    "Land softly back on the kettlebells and immediately lower your chest back down for the next repetition."
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps"
+}

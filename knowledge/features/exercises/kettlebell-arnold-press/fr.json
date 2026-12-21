@@ -1,0 +1,16 @@
+{
+  "name": "Développé Arnold avec kettlebell",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules, en tenant un kettlebell dans chaque main à hauteur d'épaules, paumes tournées vers vous",
+    "Engagez votre sangle abdominale et poussez les kettlebells au-dessus de la tête, en tournant vos paumes vers l'avant à mesure que vous tendez vos bras",
+    "Faites une pause en haut du mouvement, puis abaissez lentement les kettlebells pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "kettlebell arnold développé"
+  ],
+  "sourceHash": {
+    "name": "acaba7725c3712aea0ee14420c3b8a68873a5e2d77c7e7827595e2905ed8ecd3",
+    "instructions": "ad0081c2cdb2d5fe76d79fc1da3dd81687491b68a0e4f9ad1578accbbe085a60"
+  }
+}

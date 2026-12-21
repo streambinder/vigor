@@ -1,0 +1,17 @@
+{
+  "name": "开合跳",
+  "instructions": [
+    "站立，双脚并拢，手臂放在身体两侧",
+    "跳起并将双腿分开至与肩同宽，同时将手臂举向过头",
+    "再次跳起，将双脚并拢，并将手臂放回身体两侧",
+    "快速而有节奏地重复该动作，持续目标时长",
+    "保持核心收紧，并用前脚掌轻柔落地"
+  ],
+  "aliases": [
+    "跳跃 jack"
+  ],
+  "sourceHash": {
+    "name": "37e33ccea110183d842bad69ab1ae3bfa959fbbf5fa61f87c3021ce0b341d9d6",
+    "instructions": "40327cb3c30a0fa6b70aae6228ba9fe6dab28b247d8b791b918ca0c39ddb57bd"
+  }
+}

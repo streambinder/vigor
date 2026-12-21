@@ -1,0 +1,16 @@
+{
+  "name": "Erhöhter weiter Liegestütz",
+  "instructions": [
+    "Platziere die Füße auf einer erhöhten Oberfläche (Bank oder Box)",
+    "Platziere die Hände weiter als schulterbreit auseinander auf dem Boden",
+    "Senke die Brust in Richtung Boden ab und halte den Körper gerade",
+    "Drücke zurück nach oben zur Startposition"
+  ],
+  "aliases": [
+    "erhöht breit Drücken hoch"
+  ],
+  "sourceHash": {
+    "name": "4b724e9206f06b3d8705b19adb308ae03aabdc319cc0ff66d2e8543e3074ba23",
+    "instructions": "149389ee7a5c32a96fdd3207ed634311141ec5044a6e73ebcc7fa27eb73ab3ed"
+  }
+}

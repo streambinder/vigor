@@ -1,0 +1,18 @@
+{
+  "name": "Rack Pull à la Barre",
+  "instructions": [
+    "Installez une barre sur un rack à hauteur de genoux",
+    "Debout pieds écartés à largeur d'épaules, orteils pointant légèrement vers l'extérieur",
+    "Fléchissez les hanches et les genoux pour vous abaisser et saisissez la barre en prise en pronation, mains écartées à largeur d'épaules",
+    "Engagez votre sangle abdominale et soulevez la barre en tendant les hanches et les genoux, en tirant les épaules vers l'arrière et en contractant fort vos fessiers en haut",
+    "Descendez la barre pour revenir à la position de départ en fléchissant les hanches et les genoux",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "barre rack traction"
+  ],
+  "sourceHash": {
+    "name": "9eb992eaabb8be627a1b0b6fc04e2fbbf2a21c5df240dda7814d5716f380dab5",
+    "instructions": "5033351ab83e6dfff93d7cebbe9bd6dd94b5438cf251dd1f2bf51ec57c1cf184"
+  }
+}

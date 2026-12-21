@@ -1,0 +1,17 @@
+{
+  "name": "Smith Negativbankdrücken",
+  "instructions": [
+    "Stelle die Negativbank auf den gewünschten Winkel ein.",
+    "Lege dich auf die Bank mit deinen Füßen unter den Fußpolstern gesichert und ziehe deine Schulterblätter zurück.",
+    "Greife die Langhantel mit einem Obergriff etwas weiter als schulterbreit auseinander.",
+    "Nimm die Langhantel heraus und senke sie langsam Richtung deiner Brust ab, mit deinen Ellenbogen bei etwa 45 Grad eng am Körper.",
+    "Mache unten kurz Pause, dann drücke über deine Brust, um die Langhantel zurück in die Startposition zu drücken."
+  ],
+  "aliases": [
+    "smith negativ Bank Drücken"
+  ],
+  "sourceHash": {
+    "name": "c276f211d52907c4b5230f1d4c44e55d7dca441e0243dcd590b661e6b8e7828c",
+    "instructions": "64eebe1ca02ebfdd56b0f8ea4e809000a6be88ff3f37144b18887108aea6d9e7"
+  }
+}

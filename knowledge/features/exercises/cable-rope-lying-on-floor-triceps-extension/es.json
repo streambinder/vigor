@@ -1,0 +1,17 @@
+{
+  "name": "Extensión de tríceps tumbado en el suelo con cuerda en polea",
+  "instructions": [
+    "Conecta una cuerda a una máquina de polea y colócala en la posición más baja.",
+    "Túmbate en el suelo boca arriba, con la cabeza hacia la máquina de polea.",
+    "Sujeta la cuerda con ambas manos, palmas enfrentadas, y extiende los brazos rectos hacia el techo.",
+    "Mantén los brazos superiores inmóviles y baja lentamente la cuerda hacia tu frente, flexionando los codos y controlando el regreso.",
+    "Haz una pausa por un momento, luego extiende los brazos de nuevo hasta la posición inicial y aprieta los tríceps en extensión completa."
+  ],
+  "aliases": [
+    "polea cuerda tumbado suelo tríceps extensión"
+  ],
+  "sourceHash": {
+    "name": "c2d78b38d9f9dbe5656d978c0f496f34056f20b6b8bc6087639dccaf456c36f4",
+    "instructions": "d8e2bfd2cb973eb496fbca372562dff479177a8b54c98fa5ed996699650b0385"
+  }
+}

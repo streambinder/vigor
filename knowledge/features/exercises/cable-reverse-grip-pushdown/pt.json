@@ -1,0 +1,19 @@
+{
+  "name": "Tríceps na polia com pegada invertida",
+  "instructions": [
+    "Conecte uma barra reta a uma máquina de polia alta",
+    "Fique em pé de frente para a máquina, com os pés afastados na largura dos ombros",
+    "Segure a barra com pegada por baixo, palmas viradas para cima, e as mãos afastadas na largura dos ombros",
+    "Mantenha os cotovelos junto ao corpo e os braços superiores imóveis durante todo o exercício",
+    "Usando os tríceps, empurre a barra para baixo até os braços ficarem totalmente estendidos e os tríceps contraídos",
+    "Faça uma pausa por um momento, depois volte lentamente a barra à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "cabo inverso pegada pushdown"
+  ],
+  "sourceHash": {
+    "name": "515b2708709f62d07b3ea09d75a8c2a5c17272101e8492115f0aee377791c43c",
+    "instructions": "4d717737613cc454e0ef80b06e88ac2635437f055f87986550c5fcc42a6f82d0"
+  }
+}

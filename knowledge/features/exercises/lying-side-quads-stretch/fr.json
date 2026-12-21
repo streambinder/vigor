@@ -1,0 +1,17 @@
+{
+  "name": "Étirement des quadriceps allongé (sur le côté)",
+  "instructions": [
+    "Allongez-vous sur le côté, jambes tendues",
+    "Pliez la jambe du dessus et attrapez la cheville ou le pied avec la main",
+    "Tirez doucement la cheville ou le pied vers les fessiers jusqu'à sentir un étirement dans les quadriceps",
+    "Tenez l'étirement 20-30 secondes",
+    "Relâchez l'étirement et répétez de l'autre côté"
+  ],
+  "aliases": [
+    "allongé latéral quadriceps étirement"
+  ],
+  "sourceHash": {
+    "name": "9b3667e84f5d109d2a0cd1e6305b3002328ea75cf181c9fea6c95767c781a653",
+    "instructions": "c7b4393c71cf51d91fcbdb8b22595f796532bcc4bd27329003e43bb88409fb8f"
+  }
+}

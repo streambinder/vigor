@@ -1,0 +1,16 @@
+{
+  "name": "Mesa Flexora Sentado",
+  "instructions": [
+    "Sente-se na máquina com a almofada acima dos tornozelos.",
+    "Dobre os calcanhares em direção aos glúteos sem balançar o peso.",
+    "Contraia os posteriores de coxa na contração.",
+    "Volte com controle."
+  ],
+  "aliases": [
+    "sentado perna rosca"
+  ],
+  "sourceHash": {
+    "name": "3ede8621fc7caad4f68dce8abec88263d65e0de9622faa59ed280358fd9ef305",
+    "instructions": "39b6fc57c60441cfc67cbd72d594e0729e97db1447d13ad7d61adcd3703e0de4"
+  }
+}

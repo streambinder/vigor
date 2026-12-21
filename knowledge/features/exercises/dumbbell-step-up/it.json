@@ -1,0 +1,17 @@
+{
+  "name": "Step-up con manubri",
+  "instructions": [
+    "Stai davanti a una panca o uno step con un manubrio in ciascuna mano, palmi rivolti verso il corpo.",
+    "Appoggia il piede destro sulla panca o sullo step, assicurandoti che tutto il piede sia a contatto con la superficie.",
+    "Spingi dal piede superiore e dal tallone destro per sollevare il corpo sulla panca, distendendo la gamba destra e mantenendo il busto eretto.",
+    "Porta il piede sinistro sulla panca, restando completamente eretto.",
+    "Controlla la discesa mentre scendi con il piede sinistro, seguito dal piede destro, poi ripeti e cambia gamba."
+  ],
+  "aliases": [
+    "manubrio step su"
+  ],
+  "sourceHash": {
+    "name": "b2569875885f90a2b28b6bdfe24ea8b51ce7663b6fd9cdbbf3ae8b104ec266ef",
+    "instructions": "63f58869b708a143047c715dea884b1c830053658bde740daac9e72192668d36"
+  }
+}

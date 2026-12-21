@@ -1,0 +1,17 @@
+{
+  "name": "Sospensione attiva",
+  "instructions": [
+    "Appenditi a una sbarra per trazioni con presa prona, braccia completamente distese",
+    "Attiva le spalle tirandole in basso e indietro (deprimendo le scapole)",
+    "Mantieni il core contratto e le gambe dritte o leggermente in avanti",
+    "Mantieni questa posizione attiva respirando in modo regolare",
+    "Mantieni la tenuta per 20-60 secondi o finché riesci con una buona tecnica"
+  ],
+  "aliases": [
+    "attivo sospensione"
+  ],
+  "sourceHash": {
+    "name": "44dd13cbafbd9f7b684dcabc53ed45ba00b004745d8c4f59ec295c08064c2463",
+    "instructions": "f69022cc0c3bb10f8cd20a6c089e583c26a0d4ebef95bf6f88edbb35b33bf95d"
+  }
+}

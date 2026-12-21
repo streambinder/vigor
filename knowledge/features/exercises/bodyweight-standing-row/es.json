@@ -1,0 +1,18 @@
+{
+  "name": "Remo de pie con peso corporal",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y las rodillas ligeramente flexionadas.",
+    "Agarra una barra o los agarres con un agarre prono, con las palmas hacia abajo.",
+    "Mantén la espalda recta, el pecho erguido y el core activado.",
+    "Tira de la barra o los agarres hacia el cuerpo, apretando los omóplatos.",
+    "Haz una pausa un momento en la posición superior del movimiento.",
+    "Suelta lentamente y extiende los brazos de nuevo a la posición inicial, controlando el regreso."
+  ],
+  "aliases": [
+    "peso corporal de pie remo"
+  ],
+  "sourceHash": {
+    "name": "9feda00809e0e264a9a1a2665e779a3b4688161b485d03583ed885d2bb9d3ad6",
+    "instructions": "46c76d8fc04cacb2c4318cf8897fb7f9ef4b3b9e4875ef83a5858927e19d0cdf"
+  }
+}

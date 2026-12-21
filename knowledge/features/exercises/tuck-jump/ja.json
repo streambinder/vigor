@@ -1,0 +1,16 @@
+{
+  "name": "タックジャンプ",
+  "instructions": [
+    "足を肩幅に開いて立つ",
+    "膝を胸へ引き寄せながら爆発的に跳び上がる",
+    "母指球で柔らかく着地する",
+    "すぐに再び跳ぶ"
+  ],
+  "aliases": [
+    "タック ジャンプ"
+  ],
+  "sourceHash": {
+    "name": "e9c8378ae2e22ce5685791aedda9971c922eda6ce7bbdde56e1170f62f859938",
+    "instructions": "b06dd2bfa95fe8cb0e9bd308bcdfb3590e667f54df33e141304e0a8f4e989f29"
+  }
+}

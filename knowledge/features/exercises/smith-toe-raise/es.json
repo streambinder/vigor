@@ -1,0 +1,20 @@
+{
+  "name": "Elevación de dedos de los pies en máquina Smith",
+  "instructions": [
+    "Ajusta la barra de la máquina Smith a una altura que te permita estar de pie cómodamente con los pies planos en el suelo",
+    "Colócate debajo de la barra con los hombros directamente debajo de ella y los pies a la anchura de los hombros",
+    "Ponte de pie con los talones planos en el suelo y los dedos de los pies apuntando hacia adelante",
+    "Agarra la barra con agarre prono, ligeramente más ancho que la anchura de los hombros",
+    "Activa el core y mantén la espalda recta durante todo el ejercicio",
+    "Levanta lentamente los dedos de los pies lo más alto posible, levantando la parte anterior de los pies del suelo mientras mantienes los talones apoyados",
+    "Haz una pausa por un momento en la parte superior y luego baja lentamente los dedos de los pies de nuevo a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "smith punta elevación"
+  ],
+  "sourceHash": {
+    "name": "c1933624c09d54bc99dce05a0ba74ac18de4a9629ec5aa20813c206a155bf140",
+    "instructions": "02950cf8ba7bc47cef78be5947bbd5c5c668dd69114e8680cc612429c89396a2"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "cable-standing-one-leg-calf-raise",
+  "name": "Cable Standing One Leg Calf Raise",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand facing a cable machine with your feet shoulder-width apart and hold onto it for support.",
+    "Lift one leg off the ground and balance on the other leg.",
+    "Slowly raise your heel off the ground, lifting your body up onto your toes.",
+    "Pause and squeeze at the top.",
+    "Control the descent as you slowly lower your heel back down to a full stretch at the bottom.",
+    "Switch legs and repeat on the other side."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

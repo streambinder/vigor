@@ -1,0 +1,19 @@
+{
+  "name": "Squat sauté avec barre et fente arrière",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, en tenant une barre sur le haut de votre dos, poitrine sortie et sangle abdominale gainée.",
+    "Descendez en squat en fléchissant vos genoux et en poussant vos hanches vers l'arrière, en poussant vos genoux vers l'extérieur au-dessus de vos orteils.",
+    "Poussez de façon explosive vers le haut, en poussant dans tout votre pied et en sautant aussi haut que possible.",
+    "Atterrissez en douceur sur vos pieds et reculez immédiatement avec une jambe en fente arrière.",
+    "Descendez jusqu'à ce que votre cuisse avant soit parallèle au sol, en gardant le dos droit.",
+    "Poussez dans votre talon avant pour revenir à la position de départ.",
+    "Répétez la séquence de saut et de fente sur l'autre jambe, en continuant en alternance."
+  ],
+  "aliases": [
+    "barre squat saut step arrière fente"
+  ],
+  "sourceHash": {
+    "name": "43f39d10235e41889fb460d8d34f10d5146a7808c99f1a208b6ad702d0f9ab4b",
+    "instructions": "0aad6f8a5b8bcf205d83920401aa1c0b8a9cb14f0069238996df4454d5353305"
+  }
+}

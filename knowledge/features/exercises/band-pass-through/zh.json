@@ -1,0 +1,16 @@
+{
+  "name": "弹力带绕肩",
+  "instructions": [
+    "在髋部处宽握弹力带",
+    "保持手臂伸直，向上举过头顶",
+    "继续向后放下至背部后方",
+    "反向运动回到起始位置"
+  ],
+  "aliases": [
+    "弹力带"
+  ],
+  "sourceHash": {
+    "name": "d3fd85a97e36749767b7d1585735c2dbe5ed68fec136b00cb2a884e5fcc06a55",
+    "instructions": "f003045845825b5ae9d94a65c34b8420fb4a42790dd78fbbe48a67c958a75d71"
+  }
+}

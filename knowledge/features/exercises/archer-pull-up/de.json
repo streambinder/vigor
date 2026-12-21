@@ -1,0 +1,17 @@
+{
+  "name": "Archer Klimmzug",
+  "instructions": [
+    "Hänge an einer Klimmzugstange im Obergriff, etwas weiter als schulterbreit auseinander, beginnend aus einem Dead Hang.",
+    "Spanne deinen Core an und ziehe deine Schulterblätter nach unten und hinten.",
+    "Ziehe hauptsächlich mit einem Arm, beuge ihn und bringe deinen Ellenbogen seitlich an deinen Körper, während der andere Arm gerade bleibt und unterstützt.",
+    "Ziehe weiter, bis dein Kinn über der Stange ist und dein gebeugter Arm vollständig gebeugt ist.",
+    "Senke dich vollständig kontrolliert ab, strecke den gebeugten Arm, wiederhole dann auf der anderen Seite und wechsle mit jeder Wiederholung die Seite."
+  ],
+  "aliases": [
+    "archer Zug hoch"
+  ],
+  "sourceHash": {
+    "name": "a6be93ad14f6a3c6fd8b383cfd2752262406b6e73a6d822d6eff328e620ce470",
+    "instructions": "9e14b24a6edbb83df70df74296178b49ec5545d530b5be0880ec4d62f4775048"
+  }
+}

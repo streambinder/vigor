@@ -1,0 +1,18 @@
+{
+  "name": "Élévation frontale des épaules à la poulie",
+  "instructions": [
+    "Se tenir debout pieds écartés à largeur d'épaules et saisir la poignée du câble en prise en pronation",
+    "Garder le dos droit et la sangle abdominale engagée",
+    "Lever la poignée du câble devant vous, bras tendus et paumes vers le bas",
+    "Continuer à lever jusqu'à ce que les bras soient parallèles au sol",
+    "Faire une pause un instant en haut, puis abaisser lentement la poignée du câble vers la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "poulie avant épaule élévation"
+  ],
+  "sourceHash": {
+    "name": "0b1e86032a9b8134f6fe86a9e728f1f258d85b9dcc47b318c5bb55d0e41dff16",
+    "instructions": "d418f642efbe6c8ff08f6091d2f28ae10eb554caf54dec2a61e50e4f044a22ae"
+  }
+}

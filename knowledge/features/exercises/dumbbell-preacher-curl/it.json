@@ -1,0 +1,18 @@
+{
+  "name": "Curl alla panca Scott con manubri",
+  "instructions": [
+    "Siediti su una panca Scott con la parte superiore delle braccia piatta contro il cuscinetto e il petto contro di esso.",
+    "Tieni un manubrio in ciascuna mano con i palmi rivolti in alto e le braccia completamente distese.",
+    "Mantenendo ferma la parte superiore delle braccia e i gomiti sul cuscinetto, espira e solleva i pesi contraendo i bicipiti.",
+    "Continua a sollevare i manubri finché i bicipiti sono completamente contratti e i manubri sono all'altezza delle spalle.",
+    "Mantieni la posizione contratta per una breve pausa mentre contrai i bicipiti.",
+    "Inspira e abbassa lentamente i manubri tornando alla posizione di partenza, controllando la fase negativa."
+  ],
+  "aliases": [
+    "manubrio preacher curl"
+  ],
+  "sourceHash": {
+    "name": "14cb7393c678690e576586c5cb6333991bfef67a6a05034ca8d29f81228bba8b",
+    "instructions": "a86068e8274ae2dabfeb01b59c164b9d53d3fa5099f8651976756f608c86699f"
+  }
+}

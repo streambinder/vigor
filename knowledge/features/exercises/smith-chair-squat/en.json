@@ -1,0 +1,35 @@
+{
+  "id": "smith-chair-squat",
+  "name": "Smith Chair Squat",
+  "equipment": [
+    "smith machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Adjust the Smith machine bar to a comfortable height.",
+    "Stand with your feet shoulder-width apart and toes slightly turned out.",
+    "Place the bar across your upper back, resting it on your traps.",
+    "Engage your core and keep your chest up as you slowly lower by bending your knees and hips, pushing your knees out over your toes.",
+    "Continue lowering until your thighs are parallel to the ground, or as low as you can comfortably go.",
+    "Pause for a moment, then drive through your whole foot to return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

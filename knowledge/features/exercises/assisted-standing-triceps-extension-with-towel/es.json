@@ -1,0 +1,16 @@
+{
+  "name": "Extensión de tríceps asistida de pie (con toalla)",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y sujeta una toalla con ambas manos detrás de la cabeza.",
+    "Mantén los codos cerca de las orejas y la parte superior de los brazos inmóvil.",
+    "Extiende lentamente los antebrazos hacia arriba, apretando los tríceps arriba.",
+    "Haz una pausa un momento y luego baja lentamente la toalla de forma controlada a la posición inicial."
+  ],
+  "aliases": [
+    "asistido de pie tríceps extensión toalla"
+  ],
+  "sourceHash": {
+    "name": "aee4bfefd6c5cf7fcf7c25580fe200d96a03ceeb387023053e452ad93da906a6",
+    "instructions": "d7b09141ae76852f45d38bc8a7cd0d6bfd71e2b5ec39431fabab94b05c3091a5"
+  }
+}

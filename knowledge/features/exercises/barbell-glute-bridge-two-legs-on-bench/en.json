@@ -1,0 +1,34 @@
+{
+  "id": "barbell-glute-bridge-two-legs-on-bench",
+  "name": "Barbell Glute Bridge Two Legs On Bench",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "core",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Sit on the edge of a bench with your upper back resting against it and your feet flat on the ground, hip-width apart.",
+    "Place a barbell across your hips, holding it securely with both hands.",
+    "Engage your glutes and core, then press through your heels to lift your hips, creating a straight line from your knees to your shoulders.",
+    "Pause at the top, squeezing your glutes without arching your lower back.",
+    "Slowly lower your hips back down to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Dominada en L",
+  "instructions": [
+    "Agarra la barra de dominadas con agarre prono, un poco más ancho que a la anchura de los hombros.",
+    "Cuélgate en cuelgue con los brazos totalmente extendidos y el cuerpo recto.",
+    "Activa los dorsales y los bíceps para subir el cuerpo hacia la barra, llevando los codos hacia abajo y atrás y manteniéndolos cerca del cuerpo.",
+    "Sigue tirando hasta que la barbilla quede por encima de la barra.",
+    "Haz una pausa un momento arriba y luego baja lentamente el cuerpo hasta la posición inicial con control."
+  ],
+  "aliases": [
+    "l jalón arriba"
+  ],
+  "sourceHash": {
+    "name": "cb0eee656f80a331a808264a6b55fc87be6a3136c56e694837da68de8e39f3fc",
+    "instructions": "8ba71c3f0ed0f19d104aa114943b07dc7aabc4dcb4cbf41f64375462012591c6"
+  }
+}

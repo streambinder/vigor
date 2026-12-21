@@ -1,0 +1,17 @@
+{
+  "name": "Squat position serrée avec barre",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules et les orteils pointant légèrement vers l'extérieur.",
+    "Tenez la barre sur le haut du dos, en la faisant reposer sur les trapèzes ou les deltoïdes postérieurs.",
+    "Gardez la poitrine sortie et la sangle abdominale gainée en descendant lentement, en fléchissant les genoux et en poussant les hanches en arrière, en poussant les genoux vers l'extérieur au-dessus des orteils.",
+    "Continuez à descendre jusqu'à ce que les cuisses soient parallèles au sol ou légèrement en dessous.",
+    "Marquez une pause un instant, puis poussez dans les talons pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "barre étroit position squat"
+  ],
+  "sourceHash": {
+    "name": "6501beaa3741c3352d3a2ca2b49e46e650f296143a8775b436e4694cdfcac81b",
+    "instructions": "d4dc7f555d84ac979fe894fdf86b01745523a81e4b1cfc2502dea568d9349d00"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "ケーブルベイジアンカール",
+  "instructions": [
+    "ケーブルを体の後ろで低く設定する。",
+    "腕を体の後ろに置いてハンドルを持つ。",
+    "肘を後ろに保ち、反動を使わずに手を肩の方へカールする。",
+    "トップで収縮させ、コントロールして戻す。"
+  ],
+  "aliases": [
+    "ケーブル bayesian カール"
+  ],
+  "sourceHash": {
+    "name": "c1860de48bed46129938405eb7debb698cdbdad8a9822794c5add3e548c81c39",
+    "instructions": "837beb4f676c1dbd5b6c069253137d3c260ccd73eebda6adabf675f5937d8b8c"
+  }
+}

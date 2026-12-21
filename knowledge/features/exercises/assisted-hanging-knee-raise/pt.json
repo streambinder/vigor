@@ -1,0 +1,17 @@
+{
+  "name": "Elevação de joelhos suspenso assistida",
+  "instructions": [
+    "Pendure-se em uma barra fixa com os braços totalmente estendidos e as palmas das mãos viradas para longe de você",
+    "Contraia os músculos do core e levante os joelhos em direção ao peitoral, dobrando pelos quadris e joelhos",
+    "Faça uma pausa por um momento no topo do movimento, contraindo o abdômen",
+    "Lentamente desça as pernas de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "assistido pendurado joelho elevação"
+  ],
+  "sourceHash": {
+    "name": "43be9ce2250ff8b8397d5d561b6f0cdef946f45d54975d0344bf65dbf79c013e",
+    "instructions": "32be9699be42a548353eab425c07a515e3c10bc8ea218fd6329be6be18164485"
+  }
+}

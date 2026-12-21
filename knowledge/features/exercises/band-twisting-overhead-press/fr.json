@@ -1,0 +1,17 @@
+{
+  "name": "Overhead press avec rotation et élastique",
+  "instructions": [
+    "Tiens-toi debout, pieds écartés à largeur d'épaules, et place l'élastique sous les pieds, en gainant la sangle abdominale et en contractant fort les fessiers.",
+    "Tiens les poignées de l'élastique à hauteur des épaules, paumes vers l'avant.",
+    "Pousse l'élastique droit au-dessus de la tête, bras complètement tendus, en tournant le buste d'un côté et en gardant les hanches stables.",
+    "Fais une pause un instant en haut, puis contrôle la descente jusqu'à la position de départ.",
+    "Répète la poussée et la rotation de l'autre côté, en continuant en alternance."
+  ],
+  "aliases": [
+    "élastique avec rotation au-dessus de la tête développé"
+  ],
+  "sourceHash": {
+    "name": "a7382dffa0a90d95a4ada414d2c3665ab660632020f206eb0d72088fbaf1bc4f",
+    "instructions": "0d2d4dd4d08df2779db1f4c4e66ab9c09f592794337132a3757b58a5762d1688"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Rowing gorille avec haltères",
+  "instructions": [
+    "Placez deux haltères au sol et tenez-vous debout au-dessus d'eux en position large.",
+    "Faites une charnière aux hanches avec la poitrine sortie et le dos à plat, et attrapez les haltères avec les bras pendant droit vers le bas.",
+    "En vous appuyant sur l'autre haltère, tirez un haltère vers votre hanche, en rapprochant vos omoplates.",
+    "Redescendez-le de façon contrôlée et tirez immédiatement du côté opposé.",
+    "Alternez les tirages en gardant le dos à plat et la sangle abdominale engagée."
+  ],
+  "aliases": [
+    "haltère gorilla tirage"
+  ],
+  "sourceHash": {
+    "name": "5434f44d7dd34e9be68bfc5f2858cb7c1d8de0b15cc12db66fecf9776f11b173",
+    "instructions": "f08a28abff3e9d5d18387e8a8b7fa7c266b89f4808b822885ffcea1598017a4c"
+  }
+}

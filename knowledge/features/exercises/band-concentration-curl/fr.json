@@ -1,0 +1,18 @@
+{
+  "name": "Curl concentré avec élastique",
+  "instructions": [
+    "S'asseoir sur un banc ou une chaise, jambes écartées et pieds à plat au sol.",
+    "Tenir une extrémité de l'élastique dans la main et marcher sur l'autre extrémité avec le pied du même côté.",
+    "Se pencher légèrement en avant et poser le coude à l'intérieur de la cuisse, juste au-dessus du genou.",
+    "Paume vers le haut, fléchir lentement la main vers l'épaule sans balancer, en gardant le haut du bras immobile.",
+    "Faire une pause et contracter fort en haut, puis abaisser lentement la main jusqu'à la position de départ.",
+    "Terminer les répétitions, puis changer de côté."
+  ],
+  "aliases": [
+    "élastique concentration curl"
+  ],
+  "sourceHash": {
+    "name": "2a45c9da2d47d444109a180098511b6ab731494c613e4d3dbd9aa25e8e0bafb3",
+    "instructions": "6e602a48e3149c10b1a9870075bc7862e0e1e0923f7e41a2b6d36b01238e5e15"
+  }
+}

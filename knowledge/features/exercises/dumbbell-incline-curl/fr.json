@@ -1,0 +1,18 @@
+{
+  "name": "Curl incliné avec haltères",
+  "instructions": [
+    "Réglez un banc incliné à un angle de 45 degrés et asseyez-vous dessus avec un haltère dans chaque main, paumes vers l'avant.",
+    "Posez vos bras sur le banc incliné et laissez vos coudes pendre vers le bas, en tendant complètement vos bras.",
+    "En gardant vos bras immobiles, expirez et faites un curl avec les poids sans les balancer en contractant vos biceps.",
+    "Continuez à lever les haltères jusqu'à ce que vos biceps soient complètement contractés et que les haltères soient à hauteur des épaules.",
+    "Tenez la position contractée pendant une brève pause en contractant fort vos biceps.",
+    "Inspirez et redescendez lentement les haltères à la position de départ."
+  ],
+  "aliases": [
+    "haltère incliné curl"
+  ],
+  "sourceHash": {
+    "name": "6d79bbd2ab1aa890e0ea14ae2ff569f343c36a30961d34986fd2d4f1f80d1c70",
+    "instructions": "7bddf59ada1232d27a1799821b1f59aa22f46c710cad227ae311a8d4749ed292"
+  }
+}

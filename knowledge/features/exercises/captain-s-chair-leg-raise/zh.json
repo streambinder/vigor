@@ -1,0 +1,13 @@
+{
+  "name": "队长椅抬腿",
+  "instructions": [
+    "用手臂垫支撑自己，背部靠在支撑上",
+    "将膝盖抬向胸部",
+    "控制动作",
+    "受控地放下"
+  ],
+  "sourceHash": {
+    "name": "a8009e5615d497d08ebb833694ba47703461571070a3a33dbbc37e42b8bca42e",
+    "instructions": "f141bcd387f58ea517ce828fa3c9fe9f367e16e41a2b3c70f847edf69771a34a"
+  }
+}

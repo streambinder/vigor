@@ -1,0 +1,18 @@
+{
+  "name": "Sitzende Drehung am Kabelzug",
+  "instructions": [
+    "Setze dich an einen Kabelzug mit Füßen flach auf dem Boden und Knien leicht gebeugt",
+    "Halte den Griff am Kabelzug mit beiden Händen und strecke deine Arme gerade vor dem Körper aus",
+    "Halte deinen Core angespannt, rotiere deinen Torso langsam zu einer Seite und ziehe das Kabel über deinen Körper",
+    "Mache am Ende der Range of Motion eine kurze Pause und rotiere dann langsam zurück zur Startposition",
+    "Auf der anderen Seite wiederholen",
+    "Wechsle weiterhin abwechselnd die Seiten für die gewünschte Anzahl an Wiederholungen"
+  ],
+  "aliases": [
+    "Kabelzug sitzend Drehung"
+  ],
+  "sourceHash": {
+    "name": "74bfa382025249c16c87c226e14b5ef646522789050ee28a52917460e8f352b9",
+    "instructions": "5a5a19630a791f190867afa07cef9ed32695cac0ada7bbfd86d1259670e5e70b"
+  }
+}

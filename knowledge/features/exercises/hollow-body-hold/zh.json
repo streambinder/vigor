@@ -1,0 +1,16 @@
+{
+  "name": "空心体保持",
+  "instructions": [
+    "仰卧，将下背部压向地板",
+    "将肩部和双腿抬离地面",
+    "双臂过头伸直",
+    "保持姿势，下背部始终压住地板"
+  ],
+  "aliases": [
+    "空心 身体 保持"
+  ],
+  "sourceHash": {
+    "name": "034012d887cc9a176d8dc2c61238836372a4c2cdaadd4d646ad520aad98384a3",
+    "instructions": "cc61458df536c20ef7b683179b5c17151772dffd638c87fab220b3124b66ff89"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Extensión de tríceps de pie con mancuerna",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y mantén una mancuerna en una mano.",
+    "Levanta la mancuerna por encima de la cabeza, manteniendo el brazo recto.",
+    "Flexiona el codo y baja la mancuerna detrás de la cabeza de forma controlada, manteniendo la parte superior del brazo inmóvil.",
+    "Extiende el brazo de vuelta a la posición inicial, apretando los tríceps en la extensión completa."
+  ],
+  "aliases": [
+    "mancuerna de pie tríceps extensión"
+  ],
+  "sourceHash": {
+    "name": "c26ead6d43b0ee3ac199e855dbb6873180a66d4ded1a7988a52a94238abc1c4e",
+    "instructions": "4f63a4a9447dce8f4806a1fb87c83964bacf9ea3cd97ec009107922d6b29ac32"
+  }
+}

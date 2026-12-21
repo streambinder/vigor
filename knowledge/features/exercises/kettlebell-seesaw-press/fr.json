@@ -1,0 +1,14 @@
+{
+  "name": "Développé seesaw kettlebell",
+  "instructions": [
+    "Tenez-vous debout les pieds écartés à largeur d'épaules, tenant un kettlebell dans chaque main à hauteur d'épaules",
+    "Poussez un kettlebell au-dessus de la tête tout en gardant l'autre kettlebell à hauteur d'épaules",
+    "Redescendez le kettlebell poussé jusqu'à hauteur d'épaules tout en poussant simultanément l'autre kettlebell au-dessus de la tête",
+    "Continuez en alternance le mouvement de poussée, en créant un mouvement de balancier",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "sourceHash": {
+    "name": "74e4bf769634012d5a3424c63acdcd00349d884bd4d47c0e732c166a0a135b44",
+    "instructions": "ec106e355e15c22112b6acc046846289511a6552678998439e9673079e6417bd"
+  }
+}

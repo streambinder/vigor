@@ -1,0 +1,18 @@
+{
+  "name": "Développé couché incliné prise serrée à la barre",
+  "instructions": [
+    "Installez un banc incliné à un angle de 45 degrés.",
+    "Allongez-vous sur le banc, pieds à plat au sol, et rétractez vos omoplates dans le banc.",
+    "Saisissez la barre avec une prise serrée, légèrement plus étroite que la largeur d'épaules.",
+    "Sortez la barre du rack et descendez-la lentement vers vos pectoraux, en gardant vos coudes près du corps à environ 45 degrés.",
+    "Faites une pause un instant lorsque la barre touche vos pectoraux.",
+    "Poussez avec vos pectoraux pour repousser la barre vers le haut jusqu'à la position de départ, en tendant complètement vos bras."
+  ],
+  "aliases": [
+    "barre incliné serré prise banc développé"
+  ],
+  "sourceHash": {
+    "name": "f45471404515b8c4acd4ce553c03d4531f98babaa1a3a052ab3e8783b9d80a92",
+    "instructions": "127564f60fa24642b0ddcd1c303d9d8511b9085b034b0e367daac2bea0e7a731"
+  }
+}

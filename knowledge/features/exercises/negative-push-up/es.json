@@ -1,0 +1,16 @@
+{
+  "name": "Flexión negativa",
+  "instructions": [
+    "Empieza en posición estándar de flexión",
+    "Baja el cuerpo lo más lentamente posible (5-10 segundos)",
+    "Deja que el pecho descanse en el suelo",
+    "Vuelve a la posición inicial y repite"
+  ],
+  "aliases": [
+    "negativo empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "41180f4ad5673502ccd559c4e1e2777679aef9d7540d276a1068059a9fa746da",
+    "instructions": "41fd03e441226158d6994ff90c37cf55872d7d080357ae2d2e1700e21a902ed2"
+  }
+}

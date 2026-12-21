@@ -1,0 +1,16 @@
+{
+  "name": "Flexão de braço russa",
+  "instructions": [
+    "Comece na posição padrão de flexão de braço",
+    "Abaixe o corpo até o chão",
+    "Desça para os antebraços (como prancha nos antebraços)",
+    "Empurre de volta para as mãos e volte ao início"
+  ],
+  "aliases": [
+    "russian empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "0dc498ff767eaaf586757f7327e9abcc6c55f8b059ae5b349a1003e90a9e9198",
+    "instructions": "68bc88bae5d2fa88be3cf8f4cb505401fd20f3f5ec5fa80a432b55d1ecd5ecbf"
+  }
+}

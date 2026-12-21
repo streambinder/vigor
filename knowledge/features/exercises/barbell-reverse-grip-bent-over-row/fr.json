@@ -1,0 +1,17 @@
+{
+  "name": "Rowing Penché Prise Inversée à la Barre",
+  "instructions": [
+    "Debout pieds écartés à largeur d'épaules et genoux légèrement fléchis.",
+    "Tenez une barre en prise en pronation, paumes vers le bas, mains légèrement plus larges que la largeur d'épaules.",
+    "Penchez-vous en avant aux hanches dos à plat et poitrine sortie jusqu'à ce que votre torse soit presque parallèle au sol.",
+    "Tirez la barre vers le bas des pectoraux, en serrant vos omoplates l'une contre l'autre.",
+    "Faites une pause un instant en haut, puis descendez lentement la barre pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "barre inversé prise fléchi tirage"
+  ],
+  "sourceHash": {
+    "name": "536ea1fed7c63cb358de6a48cc82da9b3c08e54ba398ce3efb2784e43c601b73",
+    "instructions": "a6dbcba95e7fa20a3dde2321b22330ad39bab2cc3b21926c6fec38e9ed8853ea"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Curl alto con mancuernas",
+  "instructions": [
+    "Ponte de pie erguido con una mancuerna en cada mano, palmas hacia adelante.",
+    "Mantén los codos pegados a los lados del cuerpo y la parte superior de los brazos inmóvil.",
+    "Haz curl con las mancuernas lo más alto posible mientras contraes los bíceps, sin balancear los pesos.",
+    "Haz una pausa por un momento arriba y aprieta los bíceps.",
+    "Baja lentamente las mancuernas de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna alto curl"
+  ],
+  "sourceHash": {
+    "name": "71ff4d6f34e923398197dd8d11ea78a9e363564b63f2f0753378ff5e6497ce5d",
+    "instructions": "3faae299c6826f6b65d78736b66811b9258009f4da358a0c52ed89efb82087a9"
+  }
+}

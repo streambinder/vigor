@@ -1,0 +1,34 @@
+{
+  "id": "bodyweight-standing-close-grip-one-arm-row",
+  "name": "Bodyweight Standing Close-Grip One Arm Row",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, knees slightly bent, and hold a dumbbell in one hand with a neutral grip.",
+    "Bend forward at the hips, keeping your chest tall, your back straight, and your core engaged.",
+    "Pull the dumbbell up towards your chest, keeping your elbow close to your body and squeezing your shoulder blades together.",
+    "Pause for a moment at the top, then slowly lower the dumbbell back down to the starting position.",
+    "Switch sides and repeat."
+  ],
+  "difficulty": 75,
+  "is_mobility": false,
+  "mode": "reps"
+}

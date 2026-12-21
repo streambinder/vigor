@@ -1,0 +1,17 @@
+{
+  "name": "Apertura de pecho media en polea",
+  "instructions": [
+    "Conecta las poleas a ambos lados de una máquina de polea a la altura del pecho.",
+    "Ponte en el centro de la máquina con un pie ligeramente al frente del otro.",
+    "Agarra los agarres con agarre prono y extiende los brazos hacia los lados, manteniendo los codos ligeramente flexionados y una ligera inclinación hacia adelante.",
+    "Activa los músculos del pecho y lleva los brazos hacia adelante en un movimiento amplio.",
+    "Pausa en el centro y aprieta el pecho, luego vuelve lentamente los brazos a la posición inicial, controlando el estiramiento en el retorno."
+  ],
+  "aliases": [
+    "polea medio aperturas"
+  ],
+  "sourceHash": {
+    "name": "5b82b928e0352ed0fe1611a7af279cac6dea5b260d4614745a913c8d126e5a17",
+    "instructions": "a339b16be0e5c3ce0552a4a148676f2069ef1bcee502b6d042ed5f1b53b01f4d"
+  }
+}

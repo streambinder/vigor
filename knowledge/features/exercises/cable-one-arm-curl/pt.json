@@ -1,0 +1,16 @@
+{
+  "name": "Rosca com um braço na máquina de polia",
+  "instructions": [
+    "Fique em pé de frente para a máquina de polia com os pés afastados na largura dos ombros.",
+    "Segure a manopla da polia com pegada por baixo, palmas viradas para cima.",
+    "Mantenha o cotovelo fixo ao lado do corpo e flexione lentamente o antebraço para cima em direção ao ombro sem balançar o peso.",
+    "Faça uma pausa e contraia no topo, depois abaixe lentamente o antebraço de volta à posição inicial."
+  ],
+  "aliases": [
+    "cabo um braço rosca"
+  ],
+  "sourceHash": {
+    "name": "621b470bdf7e90e83ba4a47da55acf1a45149703e87ef7112a62021f2ba6a68d",
+    "instructions": "7fb4a386b89dcde667817620a6adf32cfb21d659067779ffee0c69d19354b1bf"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Desenvolvimento militar sentado com dois braços com kettlebell",
+  "instructions": [
+    "Sente-se em um banco com as costas retas e os pés apoiados no chão, travando o abdômen e contraindo os glúteos.",
+    "Segure um kettlebell em cada mão na altura dos ombros com as palmas viradas para a frente.",
+    "Empurre os kettlebells direto para cima acima da cabeça estendendo totalmente os braços.",
+    "Faça uma pausa por um momento no topo, depois desça lentamente os kettlebells de volta à altura dos ombros."
+  ],
+  "aliases": [
+    "kettlebell sentado dois braço militar press"
+  ],
+  "sourceHash": {
+    "name": "4aacfd6ecccf2676512cab6f6213e8e714a7ae0570d266d8a1adf6d33d0e4055",
+    "instructions": "b0aa4563b8a87d89852e37dead5113a396308cfee1c97514da4a740b98064be3"
+  }
+}

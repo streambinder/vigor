@@ -1,0 +1,17 @@
+{
+  "name": "Press tumbado a un brazo con mancuerna",
+  "instructions": [
+    "Túmbate en un banco plano con una mancuerna en una mano y los pies planos en el suelo",
+    "Sujeta la mancuerna a la altura del hombro con la palma hacia adelante",
+    "Empuja la mancuerna hacia arriba hasta que el brazo quede totalmente extendido",
+    "Haz una pausa un momento arriba y luego baja lentamente la mancuerna de nuevo a la posición inicial",
+    "Repite el número deseado de repeticiones y luego cambia al otro brazo"
+  ],
+  "aliases": [
+    "mancuerna tumbado un brazo press"
+  ],
+  "sourceHash": {
+    "name": "b723245cee0e1056bf86c8d8852538013fadc054e540f310a682512cd54c2eee",
+    "instructions": "918a7acba6ba71776775706a99dd1136b0a1a143c42ea27bc052c605d2c8f152"
+  }
+}

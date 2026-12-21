@@ -1,0 +1,17 @@
+{
+  "name": "Rowing incliné avec haltères",
+  "instructions": [
+    "Installe un banc incliné à un angle de 45 degrés.",
+    "Prends un haltère dans chaque main et assieds-toi sur le banc avec les pectoraux contre l'inclinaison.",
+    "Tends complètement les bras, en laissant les haltères pendre droit vers le bas depuis les épaules.",
+    "Tire les haltères vers le haut en direction des pectoraux, en contractant fort les omoplates l'une contre l'autre.",
+    "Fais une pause un instant en haut, puis abaisse lentement les haltères pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "haltère incliné tirage"
+  ],
+  "sourceHash": {
+    "name": "6e039e87b5a44b9e01ae06eba02b19c6d211dfaa23f1be59b99c9d12f0367fe4",
+    "instructions": "a75426dade4140bf58a2b2ee1b4cdcd0510deef99dcdec60a78d13a80700ed70"
+  }
+}

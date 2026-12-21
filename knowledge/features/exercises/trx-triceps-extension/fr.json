@@ -1,0 +1,13 @@
+{
+  "name": "Extension triceps TRX",
+  "instructions": [
+    "Tourner le dos au point d'ancrage avec les bras tendus au-dessus de la tête.",
+    "Se pencher en avant avec les mains derrière la tête.",
+    "Fléchir les coudes pour abaisser le corps en avant, en contrôlant le retour.",
+    "Tendre les coudes pour pousser et revenir à la position de départ, en contracter fort les triceps en extension complète."
+  ],
+  "sourceHash": {
+    "name": "ddb53a67aa3d75c4b2a87be012abe1cd663d8fa9734bf307d692e962ce80913c",
+    "instructions": "3e5e60c75b82b047b77760c8e2db92d0b871cb7af10a7e0dccd5017472717478"
+  }
+}

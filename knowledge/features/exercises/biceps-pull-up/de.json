@@ -1,0 +1,16 @@
+{
+  "name": "Bizeps-Klimmzug",
+  "instructions": [
+    "Hänge an einer Klimmzugstange mit deinen Handflächen von dir weg zeigend und deinen Händen schulterbreit auseinander, beginnend aus einem Dead Hang.",
+    "Spanne deinen Core an und ziehe dich hoch, indem du deine Ellenbogen beugst, deine Ellenbogen nach unten und hinten ziehst und deine Brust zur Stange bringst.",
+    "Mache eine Pause oben in der Bewegung.",
+    "Senke dich langsam zurück zur Startposition und kontrolliere das Absenken."
+  ],
+  "aliases": [
+    "Bizeps Zug hoch"
+  ],
+  "sourceHash": {
+    "name": "956fdf36e04aaaf74940556abd0dba16784d12599674b3904939f9fe0bdb4bb4",
+    "instructions": "87bea87d0c4ed6768e8a25a803e43cc6dd52e196911428cc7103b402589cc63b"
+  }
+}

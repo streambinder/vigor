@@ -1,0 +1,17 @@
+{
+  "name": "Soulevé de terre roumain avec barre",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules et les orteils vers l'avant, en tenant la barre en prise en pronation, les mains légèrement plus écartées que la largeur d'épaules.",
+    "Poussez les hanches vers l'arrière avec les genoux souples et légèrement fléchis, en gardant le dos droit.",
+    "Abaissez la barre vers le sol, en la gardant près des jambes et du corps jusqu'à sentir un étirement dans les ischio-jambiers.",
+    "Poussez les hanches vers l'avant et redressez-vous debout.",
+    "Contractez fort les fessiers en haut."
+  ],
+  "aliases": [
+    "barre roumain soulevé de terre"
+  ],
+  "sourceHash": {
+    "name": "062bde1a757533ecbe74a842e64277d1a27b532936a26d97fb380e7d26ce8837",
+    "instructions": "ca3424ebe54b2b407ddece31a9b2b8c1aab89bd9ebbd7a6af6c48091255173d3"
+  }
+}

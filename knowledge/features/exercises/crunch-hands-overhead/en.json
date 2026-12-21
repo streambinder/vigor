@@ -1,0 +1,28 @@
+{
+  "id": "crunch-hands-overhead",
+  "name": "Crunch (Hands Overhead)",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie flat on your back with your knees bent and feet flat on the ground.",
+    "Extend your arms straight above your head.",
+    "Exhale and engage your abs to curl your shoulders and upper body off the floor toward your knees, keeping your lower back on the floor.",
+    "Pause for a moment at the top, then slowly lower your upper body back down to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

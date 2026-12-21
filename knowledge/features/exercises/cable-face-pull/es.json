@@ -1,0 +1,18 @@
+{
+  "name": "Face pull en polea",
+  "instructions": [
+    "Coloca una polea a la altura del pecho superior o de la cara y fija una cuerda.",
+    "Agarra la cuerda con ambas manos, palmas enfrentadas, y da un paso atrás para crear tensión.",
+    "Ponte de pie con los pies a la anchura de los hombros y las rodillas ligeramente flexionadas.",
+    "Tira de la cuerda hacia la cara, no hacia el pecho, separando las manos y rotando las manos y los hombros hacia afuera mientras tiras.",
+    "Aprieta los deltoides posterior y la parte superior de la espalda al final del movimiento.",
+    "Vuelve lentamente a la posición inicial con control."
+  ],
+  "aliases": [
+    "polea cara jalón"
+  ],
+  "sourceHash": {
+    "name": "bcdbd700f3eda5e46004f67e81e3dbe9e601bf73eb98f0a21f5b3d046b428e73",
+    "instructions": "005aefd39dc2b5a77eca4a17fb93fa06697a6ecb7cb4bac9e59ca9b659c57b6e"
+  }
+}

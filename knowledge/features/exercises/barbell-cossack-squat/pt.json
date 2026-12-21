@@ -1,0 +1,16 @@
+{
+  "name": "Agachamento cossaco com barra",
+  "instructions": [
+    "Segure a barra nas costas com o peito alto e o abdômen travado.",
+    "Transfira o peso para uma perna e agache lateralmente, empurrando o joelho para fora sobre os dedos dos pés e empurrando por todo o pé.",
+    "Mantenha a outra perna reta com o dedo do pé para cima.",
+    "Volte ao centro e alterne os lados."
+  ],
+  "aliases": [
+    "barra cossack agachamento"
+  ],
+  "sourceHash": {
+    "name": "6d9a0ce15f4580f97bd01ab255d79f50243c65e7f554dad93a24a7226d5f8da4",
+    "instructions": "66f4dd7eca1ff8dae6f233549aece756fcc11d60dc054efe7a79dda5f738dea5"
+  }
+}

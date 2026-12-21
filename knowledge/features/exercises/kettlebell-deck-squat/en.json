@@ -1,0 +1,35 @@
+{
+  "id": "kettlebell-deck-squat",
+  "name": "Kettlebell Deck Squat",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes",
+    "core"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "core"
+  ],
+  "instructions": [
+    "Hold the kettlebell at your chest, keeping your chest up and core braced.",
+    "Roll backward onto your back.",
+    "Roll forward using momentum and drive through your whole foot to stand.",
+    "Immediately squat down, pushing your knees out over your toes, and repeat."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

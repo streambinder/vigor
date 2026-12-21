@@ -1,0 +1,39 @@
+{
+  "id": "biceps-narrow-pull-ups",
+  "name": "Biceps Narrow Pull-Ups",
+  "equipment": [
+    "pull-up bar"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "arms",
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [
+    "back",
+    "shoulders"
+  ],
+  "instructions": [
+    "Hang from a pull-up bar with your palms facing towards you and your hands shoulder-width apart, starting from a dead hang.",
+    "Engage your core.",
+    "Pull yourself up towards the bar, focusing on using your biceps to lift your body and pulling your elbows down and back.",
+    "Pause for a moment at the top.",
+    "Slowly lower yourself back down to the starting position, controlling the descent."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either",
+  "patterns": [
+    "overhead-hanging"
+  ]
+}

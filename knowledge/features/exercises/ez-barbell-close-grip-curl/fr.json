@@ -1,0 +1,16 @@
+{
+  "name": "Curl prise serrée à la barre EZ",
+  "instructions": [
+    "Tenez-vous debout bien droit, les pieds écartés à largeur d'épaules, et tenez la barre EZ avec une prise en supination, les mains écartées à largeur d'épaules.",
+    "Gardez vos coudes collés près de votre torse et le haut des bras immobile pendant tout le mouvement.",
+    "Montez la barre en curl vers vos épaules, en contractant vos biceps sans balancer la charge.",
+    "Faites une pause un instant en haut et contractez fort vos biceps, puis descendez lentement la barre pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "ez barre serré prise curl"
+  ],
+  "sourceHash": {
+    "name": "7f6d96a01b398343004855223dfe37f864c1ef7b6f7880756b0bf34c2221995a",
+    "instructions": "614d3ac13cb92ffb647bcfc85f2ad1572a8dd16681d76dbcdbeae3700f3c76ad"
+  }
+}

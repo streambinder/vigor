@@ -1,0 +1,17 @@
+{
+  "name": "Agachamento sumô na máquina Smith",
+  "instructions": [
+    "Monte a máquina Smith com a barra na altura dos quadris.",
+    "Fique em pé com os pés mais afastados que a largura dos ombros, dedos dos pés apontando para fora, e posicione-se sob a barra, apoiando-a nas costas superiores e nos ombros.",
+    "Contraia o core e mantenha o peito alto enquanto desce em um agachamento, empurrando os quadris para trás, dobrando os joelhos e empurrando os joelhos para fora sobre os dedos dos pés.",
+    "Desça até as coxas ficarem paralelas ao chão, ou o mais baixo que conseguir confortavelmente.",
+    "Faça uma pausa por um momento na parte inferior, depois empurre por todo o pé para voltar à posição inicial."
+  ],
+  "aliases": [
+    "smith sumo agachamento"
+  ],
+  "sourceHash": {
+    "name": "667574853cdeb49e83832b60ec1893e37af7c5a6af468babbc6ea61831297dc7",
+    "instructions": "25aecfc4cfd78078edde55e971ebb9bbbe9f26e9ec55f10c49b075693472c012"
+  }
+}

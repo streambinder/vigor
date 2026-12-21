@@ -1,0 +1,16 @@
+{
+  "name": "Remada em Pé na Máquina de Polia",
+  "instructions": [
+    "Ajuste a polia na altura do quadril.",
+    "Fique de frente para a máquina com o peito alto e puxe as manoplas para ao lado do corpo.",
+    "Contraia as escápulas na contração.",
+    "Volte com controle."
+  ],
+  "aliases": [
+    "cabo em pé remada"
+  ],
+  "sourceHash": {
+    "name": "d0868aadc8ae013ef8e4fbd210becc0497a2176fdf265d0ce5f79d9a640b8a0d",
+    "instructions": "2d09687630f2f57f49c4c0bdede25b9891e934324de5155545ec5299f75c44b2"
+  }
+}

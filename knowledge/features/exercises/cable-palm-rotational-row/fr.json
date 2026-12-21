@@ -1,0 +1,18 @@
+{
+  "name": "Rowing rotatif des paumes à la poulie",
+  "instructions": [
+    "Fixer une poignée à une poulie à hauteur de la taille.",
+    "Debout face à la machine, pieds écartés à largeur d'épaules et poitrine sortie.",
+    "Saisir la poignée en prise en pronation, paumes vers le bas, et reculer pour créer une tension, en gardant le dos droit et les genoux légèrement fléchis.",
+    "Tirer la poignée vers le corps, en tournant les paumes vers le haut pendant le mouvement.",
+    "Contracter fort les omoplates l'une contre l'autre à la fin du mouvement.",
+    "Lentement relâcher la poignée pour revenir à la position de départ, en contrôlant le retour."
+  ],
+  "aliases": [
+    "poulie paume rotationnel tirage"
+  ],
+  "sourceHash": {
+    "name": "f179c803bca02c3be4a1fa4b4d41f4f640d4783aa0f60bd673b40579664c0387",
+    "instructions": "c1a74001685577acf9f62e4466760edf83a3b4e3e30360d0229fdbeb5bc3a473"
+  }
+}

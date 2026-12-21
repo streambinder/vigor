@@ -1,0 +1,16 @@
+{
+  "name": "Dragon flag",
+  "instructions": [
+    "Allongez-vous sur le banc et agrippez-le fermement derrière votre tête, en gainant votre sangle abdominale.",
+    "Levez tout votre corps jusqu'à la verticale, en le gardant rigide comme une planche.",
+    "Abaissez votre corps avec contrôle en ligne droite, sans vous affaisser.",
+    "Arrêtez-vous en bas avec seulement les épaules en contact avec le banc."
+  ],
+  "aliases": [
+    "dragon drapeau"
+  ],
+  "sourceHash": {
+    "name": "7bbe4f03e6faea1d14c267628732b0f67a1d2732337b3bd5e5672dac64eb17e6",
+    "instructions": "1c5a2bc293fd425b98438c6164590d85f78172cdd17f2f10cc4ea1eb29977286"
+  }
+}

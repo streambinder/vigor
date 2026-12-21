@@ -1,0 +1,16 @@
+{
+  "name": "Développé debout paumes vers l'intérieur avec haltères",
+  "instructions": [
+    "Se tenir debout, pieds écartés à largeur d'épaules, en tenant un haltère dans chaque main au niveau des épaules, paumes vers l'intérieur",
+    "En gardant la sangle abdominale engagée et le dos droit, pousser les haltères vers le haut jusqu'à ce que les bras soient complètement tendus au-dessus de la tête",
+    "Faire une pause un instant en haut, puis descendre lentement les haltères jusqu'à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère debout paumes développé"
+  ],
+  "sourceHash": {
+    "name": "af39a47d7843d84a526d44accf24aae7bbdcd29403540371babf3a0e1ec26ba1",
+    "instructions": "95a52d83b10e1f54d7bae47b8e3fed3b35f119dd0ad15742fabe28cefbd78d6a"
+  }
+}

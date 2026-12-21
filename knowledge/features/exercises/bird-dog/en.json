@@ -1,0 +1,35 @@
+{
+  "id": "bird-dog",
+  "name": "Bird Dog",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "back",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core",
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "shoulders"
+  ],
+  "instructions": [
+    "Start on all fours with hands directly under shoulders and knees under hips.",
+    "Keep your spine neutral and brace your core throughout.",
+    "Simultaneously extend your right arm forward and left leg back until both are parallel to the floor.",
+    "Hold briefly, keeping your hips and shoulders level and square to the ground without rotating.",
+    "Return to the starting position with control, then repeat on the opposite side, extending your left arm and right leg, and continue alternating sides."
+  ],
+  "difficulty": 25,
+  "is_mobility": false,
+  "mode": "either"
+}

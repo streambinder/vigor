@@ -1,0 +1,16 @@
+{
+  "name": "Rotação Externa na Polia",
+  "instructions": [
+    "Ajuste a polia na altura do cotovelo",
+    "Fique de lado segurando com a mão de fora",
+    "Mantenha o cotovelo junto ao corpo e gire o antebraço para fora",
+    "Controle o retorno e troque de lado"
+  ],
+  "aliases": [
+    "cabo externo rotação"
+  ],
+  "sourceHash": {
+    "name": "fa051e91c0c2a428a5a62dfb4717e7cd54cf29b00b62c55c1f0fadd5658498ef",
+    "instructions": "922b707341b6a982d54e190cacb03e8d8de7e4f15b950eeea468cdc2b5e34021"
+  }
+}

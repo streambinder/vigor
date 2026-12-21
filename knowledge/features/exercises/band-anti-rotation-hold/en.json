@@ -1,0 +1,32 @@
+{
+  "id": "band-anti-rotation-hold",
+  "name": "Band Anti-Rotation Hold",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [
+    "isometric"
+  ],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Anchor band at chest height",
+    "Hold band with arms extended perpendicular to anchor",
+    "Resist rotation holding position",
+    "Switch sides after duration"
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "duration"
+}

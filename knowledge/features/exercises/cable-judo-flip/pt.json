@@ -1,0 +1,20 @@
+{
+  "name": "Judo flip na polia",
+  "instructions": [
+    "Fique de frente para a máquina de polia com os pés afastados na largura dos ombros",
+    "Segure a manopla da polia com as duas mãos na altura do peitoral, palmas viradas para baixo",
+    "Contraia o core e gire o tronco para a direita, puxando a polia através do corpo",
+    "Ao girar, pivote o pé de trás e deixe os quadris girarem naturalmente",
+    "Estenda totalmente os braços e termine o movimento virando a manopla da polia por cima do ombro",
+    "Volte à posição inicial revertendo o movimento, girando o tronco de volta para o centro",
+    "Repita o movimento do lado oposto",
+    "Continue alternando os lados pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "cabo judo virada"
+  ],
+  "sourceHash": {
+    "name": "9a45f22130bd69bdd897601c59962babe6f2afbcca9f2f19dd6633cd0ab6d309",
+    "instructions": "75a9b5e61d1fc55a151450321f34b6acc2ca5daebe177561b896544386caab3d"
+  }
+}

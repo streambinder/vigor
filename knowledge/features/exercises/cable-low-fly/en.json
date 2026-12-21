@@ -1,0 +1,35 @@
+{
+  "id": "cable-low-fly",
+  "name": "Cable Low Fly",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Attach the handles to the low pulleys of a cable machine and select an appropriate weight.",
+    "Stand in the middle of the machine with your feet shoulder-width apart and a slight bend in your knees.",
+    "Grasp the handles with an overhand grip and extend your arms out to the sides, keeping a slight bend in your elbows.",
+    "Maintaining control, slowly bring your arms forward in a sweeping motion, crossing them in front of your body.",
+    "Pause for a moment at the peak of the movement and squeeze your chest.",
+    "Reverse the motion and slowly return your arms to the starting position, controlling the stretch and keeping tension on your chest throughout."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

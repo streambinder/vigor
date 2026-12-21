@@ -1,0 +1,20 @@
+{
+  "name": "Press con agarre inverso en máquina Smith",
+  "instructions": [
+    "Ajusta la altura de la barra de la máquina Smith al nivel del pecho",
+    "Ponte de pie frente a la barra con los pies a la anchura de los hombros",
+    "Agarra la barra con agarre prono, con las manos ligeramente más separadas que la anchura de los hombros",
+    "Da un paso atrás y colócate con las rodillas ligeramente flexionadas",
+    "Mantén el pecho erguido y el core activado durante todo el ejercicio",
+    "Baja la barra hacia el pecho, manteniendo los codos pegados al cuerpo",
+    "Haz una pausa por un momento en la parte inferior y luego empuja la barra de nuevo hacia arriba a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "smith inverso agarre press"
+  ],
+  "sourceHash": {
+    "name": "c4f8e7144b7dff330c36414517a7d920d7fcf990f0c566a491a1af9e6f78ebcc",
+    "instructions": "94f659163c49a552e25733fa12becd3bbe65478106b97e1a89c1ec1d487ce11d"
+  }
+}

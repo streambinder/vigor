@@ -1,0 +1,16 @@
+{
+  "name": "Estensione per tricipiti TRX",
+  "instructions": [
+    "Dai le spalle all'ancoraggio con le braccia distese sopra la testa.",
+    "Inclinati in avanti con le mani dietro la testa.",
+    "Piega i gomiti per abbassare il corpo in avanti, controllando il ritorno.",
+    "Estendi i gomiti per spingerti indietro alla partenza, contraendo i tricipiti in completa estensione."
+  ],
+  "aliases": [
+    "trx tricipiti estensione"
+  ],
+  "sourceHash": {
+    "name": "ddb53a67aa3d75c4b2a87be012abe1cd663d8fa9734bf307d692e962ce80913c",
+    "instructions": "3e5e60c75b82b047b77760c8e2db92d0b871cb7af10a7e0dccd5017472717478"
+  }
+}

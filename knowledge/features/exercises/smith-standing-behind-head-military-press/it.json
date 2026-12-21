@@ -1,0 +1,18 @@
+{
+  "name": "Military press dietro la testa in piedi al multipower",
+  "instructions": [
+    "Regola il multipower in modo che la barra sia al livello delle spalle.",
+    "Posizionati con i piedi alla larghezza spalle e le ginocchia leggermente flesse, e afferra la barra con presa prona leggermente più larga della larghezza spalle.",
+    "Solleva la barra dal rack, fai un passo indietro in una posizione stabile e posizionala dietro la testa sui trapezi superiori.",
+    "Contrai il core, contrai i glutei e mantieni il petto sollevato durante tutto l'esercizio.",
+    "Spingi la barra dritta sopra la testa distendendo le braccia finché sono completamente dritte.",
+    "Fai una breve pausa in alto, poi controlla la discesa mentre abbassi lentamente la barra alla posizione di partenza."
+  ],
+  "aliases": [
+    "smith in piedi dietro testa militare spinta"
+  ],
+  "sourceHash": {
+    "name": "42ca0d9cb924efcad4f30fe3e273663e3d93819652ad2b5b2cb277e9cea4bc2d",
+    "instructions": "7192dae5f59a8b093b7b3544c19156a8ca554d5e2397805576cc0553c2b50f06"
+  }
+}

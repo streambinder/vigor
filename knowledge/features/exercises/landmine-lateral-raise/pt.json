@@ -1,0 +1,16 @@
+{
+  "name": "Elevação lateral landmine",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros e os joelhos levemente dobrados.",
+    "Segure a barra com pegada por cima, apoiando-a na frente dos ombros.",
+    "Mantendo o core contraído e as costas retas, levante a barra para cima e para longe do corpo, liderando com os cotovelos, não com as mãos, até a altura dos ombros.",
+    "Faça uma pausa por um momento no topo, depois desça lentamente a barra de volta à posição inicial."
+  ],
+  "aliases": [
+    "landmine lateral elevação"
+  ],
+  "sourceHash": {
+    "name": "62a68760464e440534a3c5d0487e52b51b945058ae2ebf3dedf0d95b15aed0b2",
+    "instructions": "753b98f422b71a32706f42762de393a25786137266adfaf4694367bb762b6fb8"
+  }
+}

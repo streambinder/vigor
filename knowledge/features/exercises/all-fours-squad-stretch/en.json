@@ -1,0 +1,32 @@
+{
+  "id": "all-fours-squad-stretch",
+  "name": "All Fours Squad Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Start on all fours with your hands directly under your shoulders and your knees directly under your hips",
+    "Extend one leg straight back, keeping your knee bent and your foot flexed",
+    "Slowly lower your hips towards the ground, feeling a stretch in your quads",
+    "Hold this position for 20-30 seconds",
+    "Switch legs and repeat the stretch on the other side"
+  ],
+  "difficulty": 30,
+  "is_mobility": true,
+  "mode": "duration"
+}

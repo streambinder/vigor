@@ -1,0 +1,17 @@
+{
+  "name": "Développé militaire assis derrière la tête avec barre",
+  "instructions": [
+    "Asseyez-vous sur un banc, le dos droit et les pieds à plat au sol, gainez la sangle abdominale et contractez fort les fessiers.",
+    "Tenez la barre en prise en pronation, légèrement plus large que la largeur d'épaules.",
+    "Sortez la barre du rack et descendez-la au niveau des épaules, derrière la tête.",
+    "Poussez la barre droit vers le haut jusqu'à ce que les bras soient complètement tendus.",
+    "Abaissez la barre pour revenir à la position de départ avec contrôle."
+  ],
+  "aliases": [
+    "barre assis derrière tête militaire développé"
+  ],
+  "sourceHash": {
+    "name": "efe7b4d3c9d21323256fbdda2ffc5738ed005fed324489c5467c7270204e1616",
+    "instructions": "2637a8abf56c1343765ba80e715d5bd44c55b4d1124015a49fb757d48ba190c2"
+  }
+}

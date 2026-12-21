@@ -1,0 +1,18 @@
+{
+  "name": "Jerk en sentadilla",
+  "instructions": [
+    "Empieza con la barra apoyada en los hombros, los pies a la anchura de los hombros, el pecho erguido y el core activado.",
+    "Baja a una sentadilla, manteniendo el pecho erguido y empujando las rodillas hacia afuera sobre los dedos de los pies.",
+    "En la parte inferior, empuja explosivamente con todo el pie y empuja la barra por encima de la cabeza.",
+    "Cuando la barra alcance su punto máximo, baja rápidamente a una posición dividida, un pie al frente y un pie atrás.",
+    "Atrapa la barra por encima de la cabeza con los brazos totalmente extendidos y la rodilla trasera tocando ligeramente el suelo.",
+    "Ponte de pie desde la posición dividida, juntando los pies, luego baja la barra de vuelta a los hombros."
+  ],
+  "aliases": [
+    "sentadilla envión"
+  ],
+  "sourceHash": {
+    "name": "2d9f2ca7aa278a0a28e8d848bac04280e711338d36f1881730a462cc9c60aa10",
+    "instructions": "eb54fc1202a1d197d094378c536a483ff56774f49654e9c5ae59f32a504dc962"
+  }
+}

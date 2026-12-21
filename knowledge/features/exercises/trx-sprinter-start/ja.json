@@ -1,0 +1,13 @@
+{
+  "name": "TRX スプリンター スタート",
+  "instructions": [
+    "ランジの姿勢でTRXのハンドルを持つ",
+    "前脚に体重をかけて前へ傾く",
+    "後ろの膝を胸に向けて爆発的に引き上げる",
+    "ランジに戻って繰り返す"
+  ],
+  "sourceHash": {
+    "name": "a8f45be1604cd79858b4272cada6ccf05dae1ee1542b9deb2e298a7aaa7eb14b",
+    "instructions": "ef69ca7af29c48b2129f3a4b19ad29c7549445b8c150e7dfc9dc7d37bb65f82d"
+  }
+}

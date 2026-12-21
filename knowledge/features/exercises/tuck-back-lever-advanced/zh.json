@@ -1,0 +1,16 @@
+{
+  "name": "团身后水平进阶版",
+  "instructions": [
+    "悬挂在单杠或吊环上",
+    "身体向后旋转进入倒悬",
+    "下降至后水平，膝盖团起与躯干成 90 度",
+    "保持背部与地面平行"
+  ],
+  "aliases": [
+    "团身 背 器械 高级"
+  ],
+  "sourceHash": {
+    "name": "4fa8e306c0f13ac8b88b5fd4e2dbf76b5ccca1e88ff0f27ef77c27ba09b5d823",
+    "instructions": "80dc811f16f0e330e72d24ddff9ca06527309919a58d8c01e63b55f22fec51e2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Elevación de piernas con giro",
+  "instructions": [
+    "Túmbate boca arriba con las piernas extendidas y los brazos a los lados del cuerpo",
+    "Coloca las manos debajo de los glúteos como apoyo",
+    "Activa los abdominales y levanta ambas piernas del suelo, manteniéndolas rectas",
+    "Al levantar las piernas, gira las caderas hacia un lado, llevando las piernas hacia el hombro opuesto",
+    "Haz una pausa un momento en la posición superior y luego baja lentamente las piernas de vuelta a la posición inicial",
+    "Repite el movimiento, esta vez girando las caderas hacia el otro lado",
+    "Continúa alternando lados el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "torcido pierna elevación"
+  ],
+  "sourceHash": {
+    "name": "80b5f1212ae8292cec1f76a4c84d085055efc893dc2ed02bd2f6163f6893dd7d",
+    "instructions": "c7041f298e9c82b9fc8c13e310dc3b7faf5bd7df5a230b49256ca7bbcdf16cb7"
+  }
+}

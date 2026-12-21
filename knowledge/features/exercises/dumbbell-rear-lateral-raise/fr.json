@@ -1,0 +1,16 @@
+{
+  "name": "Élévation Latérale Arrière Haltères",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules et tenir un haltère dans chaque main, paumes face au corps.",
+    "Fléchir légèrement les genoux et pencher en avant aux hanches, en gardant le dos droit et la sangle abdominale engagée.",
+    "Lever les bras sur les côtés, en menant avec les coudes plutôt qu'avec les mains et en gardant une légère flexion des coudes, jusqu'à hauteur des épaules et parallèles au sol.",
+    "Faire une pause un instant en haut, puis redescendre lentement les bras à la position de départ, en contrôlant la descente."
+  ],
+  "aliases": [
+    "haltère arrière latéral élévation"
+  ],
+  "sourceHash": {
+    "name": "c3f1c120c832023709986b9ba9c10b49fafcb38df36dfd9d212481fc3224a00d",
+    "instructions": "1bcc8325eac412e94192044f85b9105333e22b5fac86017d833318d8807c270a"
+  }
+}

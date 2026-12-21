@@ -1,0 +1,17 @@
+{
+  "name": "Peso Muerto en Máquina Smith",
+  "instructions": [
+    "Prepara la máquina Smith con la barra a la altura de las caderas y ponte de pie con los pies a la anchura de los hombros, dedos de los pies apuntando ligeramente hacia afuera.",
+    "Empuja las caderas hacia atrás con la espalda plana mientras flexionas las caderas y las rodillas, manteniendo el pecho erguido, y agarra la barra con un agarre prono ligeramente más ancho que la anchura de los hombros.",
+    "Activa el core y levanta la barra extendiendo las caderas y las rodillas, manteniendo la barra cerca del cuerpo.",
+    "Ponte de pie erguido, extendiendo totalmente las caderas y las rodillas, y aprieta los glúteos en el bloqueo.",
+    "Baja la barra flexionando las caderas y las rodillas, manteniendo el control y la espalda recta."
+  ],
+  "aliases": [
+    "smith peso muerto"
+  ],
+  "sourceHash": {
+    "name": "f930d28f2688ef160e3211610075a4373d0d3df961db4943aac657ce93fce52a",
+    "instructions": "bf930c075606eb8d58db3d5d775ba9c7ab6a76bc5cee412ebc2911ca9a41d130"
+  }
+}

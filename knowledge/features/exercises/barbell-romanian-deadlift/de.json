@@ -1,0 +1,17 @@
+{
+  "name": "Langhantel Rumänisches Kreuzheben",
+  "instructions": [
+    "Stehe mit den Füßen schulterbreit auseinander und den Zehen nach vorne gerichtet und halte die Langhantel im Obergriff, die Hände etwas weiter als schulterbreit auseinander.",
+    "Schiebe deine Hüften mit weichen, leicht gebeugten Knien nach hinten und halte deinen Rücken gerade.",
+    "Senke die Langhantel in Richtung Boden und halte sie nah an deinen Beinen und deinem Körper, bis du eine Dehnung in deinen Hamstrings spürst.",
+    "Schiebe deine Hüften nach vorne und stehe gerade auf.",
+    "Spanne oben deine Glutes an."
+  ],
+  "aliases": [
+    "Langhantel rumänisch Kreuzheben"
+  ],
+  "sourceHash": {
+    "name": "062bde1a757533ecbe74a842e64277d1a27b532936a26d97fb380e7d26ce8837",
+    "instructions": "ca3424ebe54b2b407ddece31a9b2b8c1aab89bd9ebbd7a6af6c48091255173d3"
+  }
+}

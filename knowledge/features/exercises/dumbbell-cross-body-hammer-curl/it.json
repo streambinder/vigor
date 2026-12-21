@@ -1,0 +1,18 @@
+{
+  "name": "Curl a martello incrociato con manubri",
+  "instructions": [
+    "Stai in piedi eretto con un manubrio in ciascuna mano, palmi rivolti verso il corpo.",
+    "Mantieni i gomiti vicini al busto e le braccia ferme.",
+    "Espira ed esegui il curl senza dondolare, contraendo i bicipiti e portando i manubri attraverso il corpo verso la spalla opposta.",
+    "Continua a sollevare i manubri finché i bicipiti sono completamente contratti e i manubri sono all'altezza delle spalle.",
+    "Mantieni la posizione contratta per una breve pausa mentre contrai i bicipiti.",
+    "Inspira e abbassa lentamente i manubri alla posizione di partenza."
+  ],
+  "aliases": [
+    "manubrio incrociato corpo a martello curl"
+  ],
+  "sourceHash": {
+    "name": "0350d2cc4c73cf770ca5428e23d28a023da1469e040e05a9f8d451c22e17eb86",
+    "instructions": "4cf81cbe3098a72f17e8099a62b4424616d6ecb85ebbdee3e022fa3c98b8c30f"
+  }
+}

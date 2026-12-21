@@ -1,0 +1,16 @@
+{
+  "name": "Flexão de Braço Elevada",
+  "instructions": [
+    "Coloque as mãos em uma superfície elevada, como um banco ou caixa.",
+    "Assuma a posição de flexão de braço com o corpo reto.",
+    "Baixe o peitoral com controle até tocar a superfície, mantendo os cotovelos em cerca de 45 graus.",
+    "Empurre de volta à posição inicial."
+  ],
+  "aliases": [
+    "elevado empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "3cc3107f0aaee4084496fb7b477aee84ecdbb209496fa4c4484f98a652c10495",
+    "instructions": "81ed9af7060799e0e9d2ce4280017848bf5315c71769ef4f3a97fcf9799da643"
+  }
+}

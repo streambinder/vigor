@@ -1,0 +1,16 @@
+{
+  "name": "Desenvolvimento meio ajoelhado landmine",
+  "instructions": [
+    "Ajoelhe-se com um joelho no chão segurando a barra",
+    "Empurre a barra para cima e para a frente a partir do ombro",
+    "Mantenha o torso alto durante todo o movimento",
+    "Troque de lado depois de completar as repetições"
+  ],
+  "aliases": [
+    "landmine meio ajoelhado press"
+  ],
+  "sourceHash": {
+    "name": "0db37c4c0b8a0eb4e61c99dc6ecfdc8eb0ca69a743cdd7b171febb3527e53551",
+    "instructions": "0afee078451fbcc4dafc56e2060658f2526d300934bb455d8e251914e1c8e546"
+  }
+}

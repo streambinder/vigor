@@ -1,0 +1,17 @@
+{
+  "name": "Pompe pike",
+  "instructions": [
+    "Commence en position de chien tête en bas avec les hanches hautes, formant un V inversé, et les jambes tendues.",
+    "Place les mains écartées à largeur d'épaules avec les doigts pointés vers l'avant.",
+    "Abaisse le sommet de ta tête vers le sol en fléchissant tes coudes.",
+    "Pousse droit vers le haut jusqu'à la position pike de départ en tendant tes bras.",
+    "Garde ta sangle abdominale gainée et tes hanches levées tout au long du mouvement."
+  ],
+  "aliases": [
+    "pike poussée haut"
+  ],
+  "sourceHash": {
+    "name": "eb68cee75777394a92a8295f77325ccdcbcbf0326fcf25a360d1597193dbb7f8",
+    "instructions": "d779348b9bb889ef0efc1a78ad1b0692c19d0e1502c51ac6a536625137af45c7"
+  }
+}

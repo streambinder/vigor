@@ -1,0 +1,17 @@
+{
+  "name": "Rowing debout prise serrée un bras au poids du corps",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, les genoux légèrement fléchis, et tenez un haltère dans une main en prise neutre.",
+    "Penchez-vous en avant aux hanches, en gardant la poitrine haute, le dos droit et la sangle abdominale engagée.",
+    "Tirez l'haltère vers le haut vers vos pectoraux, en gardant le coude près du corps et en contractant fort les omoplates l'une vers l'autre.",
+    "Faites une pause un instant en haut, puis redescendez lentement l'haltère à la position de départ.",
+    "Changez de côté et répétez."
+  ],
+  "aliases": [
+    "poids du corps debout serré prise un bras tirage"
+  ],
+  "sourceHash": {
+    "name": "71d02d861cebb08e2220bc038ce44ba6c9d408a92c87189c5a204c2f3a2b3855",
+    "instructions": "28001df0f54bf1498dedf0cab6b09ef94e99cbc5c30e38da111362752e0f3187"
+  }
+}

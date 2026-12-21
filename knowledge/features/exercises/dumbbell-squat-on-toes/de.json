@@ -1,0 +1,16 @@
+{
+  "name": "Kniebeuge auf Zehen mit Kurzhanteln",
+  "instructions": [
+    "Stehe und halte Kurzhanteln mit auf einer Hantelscheibe oder einem Block erhöhten Fersen",
+    "Gehe in die Kniebeuge und halte den Oberkörper aufrecht",
+    "Drücke über die Fußballen, um aufzustehen",
+    "Halte die Fersenerhöhung durchgehend bei"
+  ],
+  "aliases": [
+    "Kurzhantel Kniebeuge Zehen"
+  ],
+  "sourceHash": {
+    "name": "8a9a2e42b153584aef967d2217b3965e51c1836739980e820bc406d4124e0ae2",
+    "instructions": "db0eedb26dae980d18f00e5dcfb5c2dbdb5406991306086a3d910f372b48b651"
+  }
+}

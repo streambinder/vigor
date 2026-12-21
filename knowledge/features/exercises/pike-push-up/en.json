@@ -1,0 +1,36 @@
+{
+  "id": "pike-push-up",
+  "name": "Pike Push Up",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest",
+    "arms",
+    "core"
+  ],
+  "instructions": [
+    "Start in a downward dog position with hips high, forming an inverted V, and legs straight.",
+    "Place hands shoulder-width apart with fingers pointing forward.",
+    "Lower the top of your head toward the ground by bending your elbows.",
+    "Press straight up to the starting pike position by extending your arms.",
+    "Keep your core tight and hips elevated throughout the movement."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps",
+  "patterns": [
+    "overhead-pressing"
+  ]
+}

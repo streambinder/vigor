@@ -1,0 +1,35 @@
+{
+  "id": "landmine-reverse-lunge",
+  "name": "Landmine Reverse Lunge",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Hold the barbell at shoulder height with your torso upright.",
+    "Step back into a reverse lunge, keeping your front knee over your ankle.",
+    "Lower by dropping your back knee straight down until it nearly touches the floor.",
+    "Drive through your front heel to return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

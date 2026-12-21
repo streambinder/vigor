@@ -1,0 +1,18 @@
+{
+  "name": "Curl a martello su panca inclinata con manubri",
+  "instructions": [
+    "Siediti su una panca inclinata con un manubrio in ciascuna mano, palmi rivolti verso il busto e braccia completamente distese.",
+    "Tieni la schiena contro la panca e i piedi piatti sul pavimento.",
+    "Mantenendo le braccia ferme e i gomiti bloccati lungo i fianchi, espira e solleva i pesi senza dondolarli contraendo i bicipiti.",
+    "Continua a sollevare i pesi finché i bicipiti sono completamente contratti e i manubri sono all'altezza delle spalle.",
+    "Mantieni la posizione contratta per una breve pausa mentre contrai i bicipiti.",
+    "Inspira e abbassa lentamente i manubri alla posizione di partenza."
+  ],
+  "aliases": [
+    "manubrio inclinato a martello curl"
+  ],
+  "sourceHash": {
+    "name": "6fdc6a75784813108f69c1cc26b7b10bac20a09909263170d30e33a2cfa02a45",
+    "instructions": "8357cf53ee015edfa8f021fd894531114c38d44341a00a359d2331d34bfe236f"
+  }
+}

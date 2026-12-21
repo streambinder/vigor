@@ -1,0 +1,16 @@
+{
+  "name": "Pompe claquée",
+  "instructions": [
+    "Commencez en position de planche haute, les mains légèrement plus larges que la largeur d'épaules et le corps en ligne droite.",
+    "Descendez votre corps vers le sol en fléchissant vos coudes à 45 degrés, en gardant votre sangle abdominale engagée, jusqu'à ce que vos pectoraux touchent le sol.",
+    "Poussez dans vos paumes de façon explosive pour propulser votre corps hors du sol.",
+    "En l'air, claquez vos mains l'une contre l'autre avant d'atterrir à nouveau en position de départ."
+  ],
+  "aliases": [
+    "claquement poussée haut"
+  ],
+  "sourceHash": {
+    "name": "2b06dfca21e13eb9d5312186a40161090486972b0492a2e0393d4a41daa39542",
+    "instructions": "8f2e794bba22d4b9a69d877760f11bb01d89bb6bd6bdced9be19a39ac40fb9e8"
+  }
+}

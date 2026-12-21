@@ -1,0 +1,16 @@
+{
+  "name": "壶铃双臂军事推举",
+  "instructions": [
+    "站立，双脚与肩同宽，每只手在肩部高度握一个壶铃，掌心向前。",
+    "收紧核心并收紧臀肌。",
+    "将壶铃直推过头，完全伸直手臂。",
+    "在顶部暂停片刻，然后缓慢地受控地将壶铃放回起始位置。"
+  ],
+  "aliases": [
+    "壶铃 双 臂 军 推举"
+  ],
+  "sourceHash": {
+    "name": "bf7bd3f5c3bdd6cc3d9773eda6e1af9539421ba623d34808bd9dcc4bc465abe2",
+    "instructions": "88a77a2606e20ff8fa20ee9d1d8bb645cea35dc7ef24bc2de7e1311a9958f016"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Press Inclinado Martelo com Um Braço com Haltere",
+  "instructions": [
+    "Sente-se em um banco inclinado com um haltere em uma mão, apoiado na coxa",
+    "Incline-se para trás no banco e use a coxa para ajudar a levantar o haltere até a altura dos ombros",
+    "Gire o punho para que a palma da mão fique virada para dentro, em direção ao corpo",
+    "Empurre o haltere para cima e para longe do corpo, estendendo o braço totalmente",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente o haltere de volta à posição inicial",
+    "Repita pelo número desejado de repetições, depois troque de braço"
+  ],
+  "aliases": [
+    "halter inclinado um braço martelo press"
+  ],
+  "sourceHash": {
+    "name": "8b2dd3ab88d3425d56f5fa9946bc0626c4d4a28c8f0382c3c765c5acae292064",
+    "instructions": "d7fdcd23fe32924984cfa2b0b79fbc26fccbca0299a022e51fb6e64b93885b49"
+  }
+}

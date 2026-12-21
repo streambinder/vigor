@@ -1,0 +1,16 @@
+{
+  "name": "Liegestütz kniend",
+  "instructions": [
+    "Knie auf dem Boden mit deinen Händen schulterbreit auseinander und Fingern nach vorne gerichtet.",
+    "Strecke deine Beine hinter dir aus, ruhe auf deinen Fußballen, sodass dein Körper eine gerade Linie von Kopf bis Fersen bildet.",
+    "Spanne deinen Core an und halte deinen Körper in einer geraden Linie, während du dich durch Beugen deiner Ellenbogen senkst und sie eng seitlich am Körper bei etwa 45 Grad hältst.",
+    "Senke dich, bis deine Brust knapp über dem Boden ist, und drücke dich dann durch Strecken deiner Arme zurück zur Startposition."
+  ],
+  "aliases": [
+    "kniend Drücken hoch"
+  ],
+  "sourceHash": {
+    "name": "1ae87eef5faac15b134e30dbbe129dd6afc0cfce715c373b90cb529a55d71bab",
+    "instructions": "f8f030df1011e25ec353726f6f1b511e6c3cfa566ccee1857c139bd5186cbd08"
+  }
+}

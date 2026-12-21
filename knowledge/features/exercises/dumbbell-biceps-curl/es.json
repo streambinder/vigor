@@ -1,0 +1,19 @@
+{
+  "name": "Curl de bíceps con mancuernas",
+  "instructions": [
+    "Ponte de pie erguido con una mancuerna en cada mano, las palmas hacia adelante, los brazos totalmente extendidos y los codos pegados a los lados del cuerpo.",
+    "Manteniendo los brazos superiores inmóviles, exhala y haz el curl con los pesos sin balancearte, controlando el peso mientras contraes los bíceps.",
+    "Continúa subiendo los pesos hasta que los bíceps estén totalmente contraídos y las mancuernas estén a la altura de los hombros.",
+    "Mantén la posición contraída durante una breve pausa mientras aprietas los bíceps.",
+    "Inhala y baja lentamente las mancuernas de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna bíceps curl",
+    "curl de bíceps",
+    "curl de biceps"
+  ],
+  "sourceHash": {
+    "name": "bc3c7286c1332935bb13f342370f638f0603fabbe264f9fa177dec9ba603b607",
+    "instructions": "917558697067f8b98918427dedc42f14dd2bdf386f74ec19825924f532d15f8a"
+  }
+}

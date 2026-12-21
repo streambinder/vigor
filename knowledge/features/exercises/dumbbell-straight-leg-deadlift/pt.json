@@ -1,0 +1,16 @@
+{
+  "name": "Levantamento Terra com Pernas Retas com Halteres",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, segurando um haltere em cada mão com pegada por cima.",
+    "Mantendo as costas retas e o core contraído, empurre os quadris para trás e dobre pelo quadril, abaixando os halteres perto do corpo em direção ao chão enquanto o tronco se inclina para a frente.",
+    "Continue abaixando até sentir um alongamento nos posteriores de coxa, mantendo os joelhos levemente flexionados.",
+    "Faça uma pausa na parte inferior, depois contraia os glúteos e os posteriores de coxa para levantar o tronco de volta, contraindo os glúteos no lockout."
+  ],
+  "aliases": [
+    "halter reto perna levantamento terra"
+  ],
+  "sourceHash": {
+    "name": "eddc7b85fe0ef09a397ba74bd0eb75e1bf19d71025818220b248d0a32e14f859",
+    "instructions": "86e84ea0406cd97160b369f16712f8495c3e9e93182e09fb06ca0628f9e8a124"
+  }
+}

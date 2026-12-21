@@ -1,0 +1,16 @@
+{
+  "name": "Curl inversé debout avec haltères",
+  "instructions": [
+    "Se tenir debout, dos droit, pieds écartés à largeur d'épaules, et tenir un haltère dans chaque main, paumes face au corps.",
+    "En gardant le haut des bras immobile et les coudes près du corps, expirer et faire un curl avec les poids sans les balancer tout en contractant les biceps, jusqu'à ce que les biceps soient complètement contractés et que les haltères soient au niveau des épaules.",
+    "Tenir la position contractée pendant une brève pause en contractant fort les biceps.",
+    "Inspirer et descendre lentement les haltères jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "haltère debout inversé curl"
+  ],
+  "sourceHash": {
+    "name": "056d59dff47f5a04d695e0ebc7dd9ad839a1f4100471f4f4d389ddbfce87a99d",
+    "instructions": "06e9e0d5bb374cd72a6cd6d68ccd78fd1df6d25806d3c4d2584cde4b67fa193e"
+  }
+}

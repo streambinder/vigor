@@ -1,0 +1,16 @@
+{
+  "name": "Langhantel Beinheben sitzend abwechselnd",
+  "instructions": [
+    "Setze dich auf eine Bank, mit geradem Rücken, und halte eine Langhantel quer über deine Oberschenkel",
+    "Halte deine Beine gerade und hebe ein Bein so hoch wie möglich, während das andere Bein auf dem Boden bleibt",
+    "Senke das gehobene Bein wieder ab und wiederhole mit dem anderen Bein",
+    "Fahre für die gewünschte Anzahl an Wiederholungen abwechselnd mit den Beinen fort"
+  ],
+  "aliases": [
+    "Langhantel sitzend abwechselnd Bein Heben"
+  ],
+  "sourceHash": {
+    "name": "883f0656abbadef3ca2500742334d06af0abb4758398b71400511a0fd0a80565",
+    "instructions": "81e1f8a9f5603163aa715b0ae48f6ba58949418f43c87e90ad1b17538d4ba8b3"
+  }
+}

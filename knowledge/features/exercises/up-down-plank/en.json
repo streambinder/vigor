@@ -1,0 +1,31 @@
+{
+  "id": "up-down-plank",
+  "name": "Up Down Plank",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "arms"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Start in a forearm plank with your body in a straight line.",
+    "Squeeze your glutes and brace your core, keeping your hips from sagging.",
+    "Press up to a high plank one arm at a time.",
+    "Lower back to a forearm plank one arm at a time, then alternate the leading arm."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "duration"
+}

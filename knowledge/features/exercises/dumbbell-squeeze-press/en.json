@@ -1,0 +1,31 @@
+{
+  "id": "dumbbell-squeeze-press",
+  "name": "Dumbbell Squeeze Press",
+  "equipment": [
+    "dumbbell",
+    "bench"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "chest"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Hold dumbbells together over chest",
+    "Press dumbbells together hard throughout",
+    "Lower while maintaining squeeze",
+    "Press up keeping constant pressure"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

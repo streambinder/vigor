@@ -1,0 +1,17 @@
+{
+  "name": "Écarté assis à levier",
+  "instructions": [
+    "Réglez la hauteur de l'assise et asseyez-vous sur la machine, le dos contre le coussin.",
+    "Saisissez les poignées avec une prise en pronation et gardez les coudes légèrement fléchis.",
+    "Expirez et poussez les poignées vers l'avant, en les rapprochant devant les pectoraux.",
+    "Faites une pause un instant, en contractant fort les muscles des pectoraux.",
+    "Inspirez et revenez lentement à la position de départ sous contrôle, en laissant les muscles des pectoraux s'étirer."
+  ],
+  "aliases": [
+    "machine assis écarté"
+  ],
+  "sourceHash": {
+    "name": "59df9422fdc8430b487245dea9c1daefb8183baf0b9c38a97d03bef219ecaed7",
+    "instructions": "b0a51f83c6ae298962147c5186658ebfd858acc9393134bd28a9912a50855bc8"
+  }
+}

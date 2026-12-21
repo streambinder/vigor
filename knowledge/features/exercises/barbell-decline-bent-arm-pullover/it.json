@@ -1,0 +1,17 @@
+{
+  "name": "Pullover a braccia flesse su panca declinata con bilanciere",
+  "instructions": [
+    "Sdraiati su una panca declinata con la testa più bassa delle anche e i piedi fissati",
+    "Tieni un bilanciere con presa prona (palmi rivolti lontano da te) e distendi le braccia dritte sopra il petto",
+    "Abbassa il bilanciere dietro la testa in modo controllato, mantenendo le braccia leggermente flesse",
+    "Fai una pausa per un momento, poi solleva il bilanciere tornando alla posizione di partenza contraendo i dorsali",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "bilanciere declinato piegato braccio pullover"
+  ],
+  "sourceHash": {
+    "name": "fd269b3a46ac7da070bcb59a84c5a31b38cf5cf32b703c9468bcbcb2a34ecdf3",
+    "instructions": "61ecbab88ca9965e473970777ebbd9eda55b20a4aad089d1ccdb3da190b9ec95"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "dumbbell-curtsy-lunge",
+  "name": "Dumbbell Curtsy Lunge",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Hold dumbbells at your sides and keep your torso upright.",
+    "Step back and across behind your standing leg.",
+    "Lower until your back knee nearly touches the floor, dropping it straight down and keeping your front knee over your ankle.",
+    "Return to standing and alternate sides."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

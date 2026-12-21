@@ -1,0 +1,35 @@
+{
+  "id": "cable-seated-overhead-curl",
+  "name": "Cable Seated Overhead Curl",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "arms",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Sit on a bench facing the cable machine with your feet flat on the ground.",
+    "Grasp the cable attachment with an underhand grip, palms facing up, and your hands shoulder-width apart.",
+    "Keep your upper arms stationary with your elbows pinned close to your sides.",
+    "Exhale and curl the cable attachment toward your shoulders without swinging, contracting your biceps.",
+    "Pause for a moment at the top of the movement, squeezing your biceps.",
+    "Inhale and slowly lower the cable attachment back to the starting position, fully extending your arms."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

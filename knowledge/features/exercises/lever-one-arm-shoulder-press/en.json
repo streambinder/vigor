@@ -1,0 +1,36 @@
+{
+  "id": "lever-one-arm-shoulder-press",
+  "name": "Lever One Arm Shoulder Press",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Adjust the seat height and position yourself on the machine with your back against the pad, bracing your core and squeezing your glutes.",
+    "Grasp the lever handle with one hand and position your elbow at a 90-degree angle.",
+    "Press the lever straight up until your arm is fully extended overhead.",
+    "Pause for a moment at the top, then slowly lower the lever back down to the starting position.",
+    "Switch to the other arm and repeat."
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps"
+}

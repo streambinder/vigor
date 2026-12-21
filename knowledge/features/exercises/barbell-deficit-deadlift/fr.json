@@ -1,0 +1,16 @@
+{
+  "name": "Soulevé de terre en déficit à la barre",
+  "instructions": [
+    "Tenez-vous debout sur une plateforme de 2-4 pouces de haut et mettez-vous en position pour le soulevé de terre.",
+    "Poussez les hanches en arrière avec le dos à plat et gardez la barre près du corps.",
+    "Effectuez le soulevé de terre depuis cette position surélevée sur l'amplitude de mouvement augmentée.",
+    "Contractez fort les fessiers au verrouillage, puis descendez avec contrôle."
+  ],
+  "aliases": [
+    "barre déficit soulevé de terre"
+  ],
+  "sourceHash": {
+    "name": "82051ead03e980f9df2f36b6a5e74add85beb85adc9a3bf53f0337e89663cc78",
+    "instructions": "af6e4d1db60a1664fa8590299b7e533e2032c1a4942a8d014fb1296e6abe5e33"
+  }
+}

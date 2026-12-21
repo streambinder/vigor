@@ -1,0 +1,20 @@
+{
+  "name": "Développé Smith prise inversée",
+  "instructions": [
+    "Réglez la hauteur de la barre de la machine Smith au niveau des pectoraux",
+    "Placez-vous debout face à la barre, pieds écartés à largeur d'épaules",
+    "Saisissez la barre en prise en pronation, mains légèrement plus écartées que la largeur d'épaules",
+    "Reculez d'un pas et placez-vous avec les genoux légèrement fléchis",
+    "Gardez la poitrine sortie et la sangle abdominale engagée pendant tout l'exercice",
+    "Abaissez la barre vers vos pectoraux, en gardant les coudes près du corps",
+    "Marquez une pause un instant en bas, puis repoussez la barre vers le haut jusqu'à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "smith inversé prise développé"
+  ],
+  "sourceHash": {
+    "name": "c4f8e7144b7dff330c36414517a7d920d7fcf990f0c566a491a1af9e6f78ebcc",
+    "instructions": "94f659163c49a552e25733fa12becd3bbe65478106b97e1a89c1ec1d487ce11d"
+  }
+}

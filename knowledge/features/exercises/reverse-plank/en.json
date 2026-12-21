@@ -1,0 +1,37 @@
+{
+  "id": "reverse-plank",
+  "name": "Reverse Plank",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "isometric"
+  ],
+  "muscles": [
+    "back",
+    "core",
+    "glutes",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "core",
+    "glutes",
+    "shoulders"
+  ],
+  "instructions": [
+    "Sit with legs extended and hands behind your hips.",
+    "Press up, lifting your hips until your body forms a straight line.",
+    "Keep your arms straight, squeeze your glutes and brace your core, and do not let your hips sag.",
+    "Hold for the duration."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "duration"
+}

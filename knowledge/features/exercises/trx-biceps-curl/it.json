@@ -1,0 +1,16 @@
+{
+  "name": "Curl per bicipiti TRX",
+  "instructions": [
+    "Rivolgiti verso l'ancoraggio e inclinati indietro con i palmi rivolti in alto.",
+    "Distendi le braccia all'altezza delle spalle.",
+    "Solleva il corpo piegando i gomiti, contraendo in alto.",
+    "Mantieni i gomiti alti per tutto il movimento."
+  ],
+  "aliases": [
+    "trx bicipiti curl"
+  ],
+  "sourceHash": {
+    "name": "6748a9bb6a4f5b1d631fb2e881759e8db226951fc2348630831bb49e77a50074",
+    "instructions": "dde3e6fb1c8d5358df5a8584a49044dcb619a44894e07da458ae8a1ebddf5ab3"
+  }
+}

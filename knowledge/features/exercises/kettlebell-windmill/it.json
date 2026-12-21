@@ -1,0 +1,18 @@
+{
+  "name": "Windmill con kettlebell",
+  "instructions": [
+    "Stai in piedi con i piedi alla larghezza spalle, tenendo un kettlebell nella mano destra sopra la testa",
+    "Ruota il piede sinistro verso l'esterno di circa 45 gradi e mantieni il piede destro rivolto in avanti",
+    "Piega il busto verso il lato sinistro, mantenendo il braccio destro disteso sopra la testa e lo sguardo sul kettlebell",
+    "Abbassa il busto il più possibile mantenendo il braccio destro dritto e il braccio sinistro disteso di lato",
+    "Fai una pausa per un momento, poi torna alla posizione di partenza spingendo con il piede destro e attivando gli obliqui",
+    "Ripeti per il numero di ripetizioni desiderato, poi cambia lato"
+  ],
+  "aliases": [
+    "kettlebell mulino"
+  ],
+  "sourceHash": {
+    "name": "166285bc95a08a6349a39b50f93fabf88cfcaf3a633eff815b23a9f05e4d6526",
+    "instructions": "759dfbb66936a058d551e272439f735fbaa643603d9c40e9ed8982f74c6283ae"
+  }
+}

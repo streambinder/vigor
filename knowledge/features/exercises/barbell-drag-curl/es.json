@@ -1,0 +1,16 @@
+{
+  "name": "Curl drag con barra",
+  "instructions": [
+    "Colócate de pie con los pies a la anchura de los hombros y sujeta una barra con un agarre supino, palmas hacia arriba, dejándola colgar con los brazos extendidos al frente de los muslos.",
+    "Manteniendo la parte superior de los brazos inmóvil y los codos pegados a los lados del cuerpo, sube la barra hacia el pecho contrayendo los bíceps sin balancear el peso.",
+    "Haz una pausa y aprieta en la parte superior.",
+    "Baja lentamente la barra de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "barra arrastre curl"
+  ],
+  "sourceHash": {
+    "name": "d7130787077c4d998fe26528dd510cce6fcda87f4372e6e3cc5be6a37cf2bc7f",
+    "instructions": "7d2fd7bb9c0ba4ef77acc4457507d261744136ea9c97b2f193e268bc4907915c"
+  }
+}

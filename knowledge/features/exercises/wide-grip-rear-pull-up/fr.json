@@ -1,0 +1,16 @@
+{
+  "name": "Traction arrière prise large",
+  "instructions": [
+    "Saisir la barre de traction en prise large en pronation, mains légèrement plus écartées que la largeur d'épaules.",
+    "Se suspendre à la barre, bras complètement tendus et corps droit.",
+    "Engager les muscles du dos et tirer les coudes vers le bas et vers l'arrière, en menant avec les pectoraux, jusqu'à ce que le menton soit au-dessus de la barre.",
+    "Pause un instant en haut, puis abaisser lentement le corps pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "large prise arrière traction haut"
+  ],
+  "sourceHash": {
+    "name": "12299c26d1952556366888c20ef656238eef8d3c16f0f92486812bcc879153c4",
+    "instructions": "adda6d00f6960bb5b72eddaeb4951a9489f3e7b7a0472a61b6c59303eb65c1a3"
+  }
+}

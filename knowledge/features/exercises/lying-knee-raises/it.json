@@ -1,0 +1,16 @@
+{
+  "name": "Sollevamento ginocchia da sdraiato",
+  "instructions": [
+    "Sdraiati sul dorso con le gambe distese",
+    "Piega le ginocchia e sollevale verso il petto",
+    "Abbassa di nuovo le gambe senza che i piedi tocchino il pavimento",
+    "Ripeti in modo controllato"
+  ],
+  "aliases": [
+    "sdraiato ginocchio alzate"
+  ],
+  "sourceHash": {
+    "name": "1bece26b38c32abe42124845a55dfcd7919bd520684fbea2cb1e5ac342a86049",
+    "instructions": "c2c3fe2821be7cc49e3aca751b5bd5c4cdfb5263e57a1b51e2211018abdf0268"
+  }
+}

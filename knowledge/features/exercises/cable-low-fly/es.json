@@ -1,0 +1,18 @@
+{
+  "name": "Apertura de pecho baja en polea",
+  "instructions": [
+    "Conecta los agarres a las poleas bajas de una máquina de polea y selecciona un peso adecuado.",
+    "Ponte en el centro de la máquina con los pies a la anchura de los hombros y las rodillas ligeramente flexionadas.",
+    "Agarra los agarres con agarre prono y extiende los brazos hacia los lados, manteniendo los codos ligeramente flexionados.",
+    "Manteniendo el control, lleva lentamente los brazos hacia adelante en un movimiento amplio, cruzándolos al frente de tu cuerpo.",
+    "Pausa un momento en el punto máximo del movimiento y aprieta el pecho.",
+    "Invierte el movimiento y vuelve lentamente los brazos a la posición inicial, controlando el estiramiento y manteniendo la tensión en el pecho en todo momento."
+  ],
+  "aliases": [
+    "polea bajo aperturas"
+  ],
+  "sourceHash": {
+    "name": "829ebace1064dbe495006954d22bdbf7148b2e87956429000d4cc0edd4c40183",
+    "instructions": "728092f7f188b64794decc8bf8dcb025e1e916dc9b8f452f356fdf44e3099faa"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Sollevamento da sdraiato con bilanciere (sulle anche)",
+  "instructions": [
+    "Sdraiati supino su una panca con i piedi piatti sul pavimento e le ginocchia flesse",
+    "Tieni il bilanciere con una presa prona e posizionalo sulle anche",
+    "Attivando i glutei, solleva le anche dalla panca finché il corpo forma una linea dritta dalle ginocchia alle spalle",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente le anche per tornare alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "bilanciere sdraiato sollevamento anca"
+  ],
+  "sourceHash": {
+    "name": "aab282a9bb6cfcc8718dc337ef0b08c2fa44603ef2f9a1641589755180425fdc",
+    "instructions": "bba3153999f9b02df6021123245568696932a685627dac0dc844f9ddf54f9460"
+  }
+}

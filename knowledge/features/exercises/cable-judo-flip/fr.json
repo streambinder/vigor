@@ -1,0 +1,20 @@
+{
+  "name": "Judo flip à la poulie",
+  "instructions": [
+    "Debout face à la poulie, pieds écartés à largeur d'épaules",
+    "Tiens la poignée de la poulie à deux mains à hauteur de poitrine, paumes vers le bas",
+    "Engage ta sangle abdominale et tourne ton buste vers la droite en tirant la poulie à travers ton corps",
+    "En tournant, pivote sur ton pied arrière et laisse tes hanches tourner naturellement",
+    "Tends complètement tes bras et termine le mouvement en basculant la poignée de la poulie par-dessus ton épaule",
+    "Reviens à la position de départ en inversant le mouvement, en tournant ton buste vers le centre",
+    "Répète le mouvement de l'autre côté",
+    "Continue en alternance pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "poulie judo salto"
+  ],
+  "sourceHash": {
+    "name": "9a45f22130bd69bdd897601c59962babe6f2afbcca9f2f19dd6633cd0ab6d309",
+    "instructions": "75a9b5e61d1fc55a151450321f34b6acc2ca5daebe177561b896544386caab3d"
+  }
+}

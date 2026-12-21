@@ -1,0 +1,16 @@
+{
+  "name": "Máquina de extensión de espalda",
+  "instructions": [
+    "Colócate en la máquina de extensión de espalda con la almohadilla en las caderas y el cuello neutro.",
+    "Haz bisagra de cadera para bajar el torso hacia el suelo, controlando el movimiento.",
+    "Eleva el torso hasta la horizontal o ligeramente por encima sin hiperextender la espalda.",
+    "Aprieta los glúteos arriba, manteniendo el movimiento controlado en todo momento."
+  ],
+  "aliases": [
+    "espalda extensión máquina"
+  ],
+  "sourceHash": {
+    "name": "e13dfed6e08004eddcdcab49c43c1bd58565ec2c8408282f675bf0f417479866",
+    "instructions": "5343a7d4bfa1e5330e8c9072c8041a6edc577d00c9222541e36b06392f5c1dcc"
+  }
+}

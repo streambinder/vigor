@@ -1,0 +1,16 @@
+{
+  "name": "Elevação de Cotovelo - Flexão de Braço Reversa",
+  "instructions": [
+    "Deite-se de bruços no chão com as pernas estendidas e as mãos diretamente sob os ombros.",
+    "Contraia o core e empurre pelas palmas das mãos para elevar a parte superior do corpo do chão, mantendo os cotovelos ao lado do corpo.",
+    "Faça uma pausa no topo por um momento, contraindo os músculos da parte superior das costas.",
+    "Baixe lentamente o corpo de volta até o peitoral tocar o chão."
+  ],
+  "aliases": [
+    "cotovelo levantamento inverso empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "e93c4fe9421ebf608adb8de383ac97287dd49cbd76d2ba9397768f338d9fd517",
+    "instructions": "f7bf831f4dfcbbae70c872845817b69ab5ced85a85319cedb214dea8838f667e"
+  }
+}

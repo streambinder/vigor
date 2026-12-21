@@ -1,0 +1,16 @@
+{
+  "name": "TRX T 플라이",
+  "instructions": [
+    "앵커를 마주 보고 뒤로 기울이세요.",
+    "팔꿈치를 살짝 굽힌 채 팔을 몸 옆으로 뻗어 T자를 만들며 몸을 끌어 올리세요.",
+    "견갑골을 서로 쥐어짜세요.",
+    "컨트롤하며 내리세요."
+  ],
+  "aliases": [
+    "trx t 플라이"
+  ],
+  "sourceHash": {
+    "name": "8df77995aa45059a42ecfaff5c2bb9a6566b698ead1cf65e54b3976ad14fd89a",
+    "instructions": "da21d9724cc6b824616c584c714a0a3a20b018240239c6b0b97687a4d2319bcf"
+  }
+}

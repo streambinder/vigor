@@ -1,0 +1,30 @@
+{
+  "id": "ring-tricep-extension",
+  "name": "Ring Tricep Extension",
+  "equipment": [
+    "rings"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Set rings at forehead height",
+    "Grip rings and lean forward",
+    "Lower head through rings bending elbows",
+    "Extend elbows to press back"
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Planche tuck",
+  "instructions": [
+    "Metti le mani sul pavimento e inclinati in avanti",
+    "Solleva i piedi dal pavimento con le ginocchia raccolte al petto",
+    "Mantieni l'equilibrio solo sulle mani",
+    "Mantieni la tenuta per la durata"
+  ],
+  "aliases": [
+    "raccolto planche"
+  ],
+  "sourceHash": {
+    "name": "31ca9bf52ead0332944346bfc5c27e4a8c87379d95406b2ef053492589c44735",
+    "instructions": "e431f244370881c8f6eec45a0c46d78a2d3b5666ab637b58ed811afd0535b2c0"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Landmine Meadows Row",
+  "instructions": [
+    "Stehe senkrecht zur Langhantel in einem versetzten Stand.",
+    "Beuge dich aus der Hüfte mit aufrechter Brust und greife das Ende der Stange mit deiner äußeren Hand.",
+    "Ziehe die Stange zu deiner Hüfte, halte deinen Ellenbogen eng am Körper und spanne deine Schulterblätter zusammen.",
+    "Senke die Stange kontrolliert ab und wiederhole, wechsle dann die Seite."
+  ],
+  "aliases": [
+    "landmine meadows Rudern"
+  ],
+  "sourceHash": {
+    "name": "ef2cb973f39b02873b2010c2a97c038bf128cc36d72a3ddd9ddd7b882b5b3f11",
+    "instructions": "2c4d95e751626eaa6cef41dfe0ffe1561fdc1afe67fde22b3d90dcfb6c475359"
+  }
+}

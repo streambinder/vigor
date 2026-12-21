@@ -1,0 +1,32 @@
+{
+  "id": "chest-tap-push-up",
+  "name": "Chest Tap Push-Up",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Start in a high plank position with your hands slightly wider than shoulder-width apart and your body in a straight line.",
+    "Lower your body towards the ground by bending your elbows at about 45 degrees, keeping them close to your sides.",
+    "As you lower yourself, tap your chest with your right hand.",
+    "Push yourself back up to the starting position.",
+    "Repeat the movement, this time tapping your chest with your left hand, and continue alternating sides."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

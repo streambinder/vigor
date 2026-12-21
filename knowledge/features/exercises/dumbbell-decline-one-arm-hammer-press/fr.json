@@ -1,0 +1,17 @@
+{
+  "name": "Développé décliné à un bras prise marteau avec haltère",
+  "instructions": [
+    "Allonge-toi sur un banc décliné avec un haltère dans une main, posé sur tes pectoraux",
+    "Tends ton bras droit vers le haut, en gardant le coude légèrement fléchi",
+    "Abaisse l'haltère vers ton épaule, en gardant le coude près du corps",
+    "Pousse l'haltère vers le haut jusqu'à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité, puis change de bras"
+  ],
+  "aliases": [
+    "haltère décliné un bras marteau développé"
+  ],
+  "sourceHash": {
+    "name": "6758f3fcf52d29e38b5f339700787cc3604aac26fb350805ea7ad0b12c87ff01",
+    "instructions": "0dc210f89354831cb26ca514348f8bce506c0372c021124513a54c361dacae20"
+  }
+}

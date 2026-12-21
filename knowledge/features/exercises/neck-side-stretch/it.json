@@ -1,0 +1,17 @@
+{
+  "name": "Stretching laterale del collo",
+  "instructions": [
+    "Stai in piedi o seduto dritto con spalle rilassate",
+    "Inclina la testa da un lato, portando l'orecchio verso la spalla",
+    "Mantieni lo stretching per 15-30 secondi",
+    "Ripeti dall'altro lato",
+    "Esegui 2-4 serie per lato"
+  ],
+  "aliases": [
+    "collo laterale allungamento"
+  ],
+  "sourceHash": {
+    "name": "c3299bb0e821454ec76946a301bca4db14ec7a1cd593cd4dab23f443e89b06f9",
+    "instructions": "349d2d8a976971c47867a7dd7b36fb91ccbf0d3601f452c2147984fc2d14e418"
+  }
+}

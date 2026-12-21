@@ -1,0 +1,16 @@
+{
+  "name": "Press militar ancho de pie con barra",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, activa el core y aprieta los glúteos, y agarra la barra con agarre prono ligeramente más ancho que la anchura de los hombros.",
+    "Eleva la barra a la altura de los hombros, manteniendo los codos ligeramente al frente de la barra.",
+    "Empuja la barra directamente hacia arriba por encima de la cabeza, extendiendo totalmente los brazos.",
+    "Controla el descenso mientras bajas la barra de vuelta a la altura de los hombros."
+  ],
+  "aliases": [
+    "barra de pie ancho militar press"
+  ],
+  "sourceHash": {
+    "name": "087949e6262eedcb70b2b15c52d01f8c4b09393c1f6d870861cf3fb6a47fa3a5",
+    "instructions": "ea17b23ca6b491adbe159b91fba3879a0148922b7fb1e2db641cc7b25ea6e125"
+  }
+}

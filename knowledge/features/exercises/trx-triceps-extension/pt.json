@@ -1,0 +1,16 @@
+{
+  "name": "Extensão de Tríceps TRX",
+  "instructions": [
+    "De costas para a ancoragem com os braços estendidos acima da cabeça.",
+    "Incline-se para frente com as mãos atrás da cabeça.",
+    "Dobre os cotovelos para baixar o corpo para frente, controlando o retorno.",
+    "Estenda os cotovelos para pressionar de volta ao início, contraindo os tríceps na extensão total."
+  ],
+  "aliases": [
+    "trx tríceps extensão"
+  ],
+  "sourceHash": {
+    "name": "ddb53a67aa3d75c4b2a87be012abe1cd663d8fa9734bf307d692e962ce80913c",
+    "instructions": "3e5e60c75b82b047b77760c8e2db92d0b871cb7af10a7e0dccd5017472717478"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Rotation interne à la poulie",
+  "instructions": [
+    "Ajuste la poulie à hauteur de coude",
+    "Mets-toi de côté en tenant avec la main intérieure",
+    "Garde le coude le long du corps et tourne l'avant-bras à travers le corps",
+    "Contrôle le retour et change de côté"
+  ],
+  "aliases": [
+    "poulie interne rotation"
+  ],
+  "sourceHash": {
+    "name": "a367516fd00f7bdd079fb52a21db77651fd4d369698e4c1ac2c62aa19e0b1a3e",
+    "instructions": "6ebdbceb8bc12a89503270e2887a0e54ef1043c029d86085196e46b0d23d3cd4"
+  }
+}

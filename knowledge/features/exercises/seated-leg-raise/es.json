@@ -1,0 +1,17 @@
+{
+  "name": "Elevación de piernas sentado",
+  "instructions": [
+    "Siéntate en un banco plano con la espalda recta y los pies planos en el suelo",
+    "Coloca las manos a los lados del banco como apoyo",
+    "Manteniendo las piernas rectas, elévalas lentamente frente a ti hasta que queden paralelas al suelo",
+    "Haz una pausa por un momento en la parte superior, luego baja lentamente las piernas de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "sentado pierna elevación"
+  ],
+  "sourceHash": {
+    "name": "eeecaf5b40ed90f9bf0fef841f6ae8bcbca2603c7f718393a518f9500ddcfe18",
+    "instructions": "6a8d127f419260bf497eecc72f6f6767b55bbb8acfedeb7182d0dc99ad8e481c"
+  }
+}

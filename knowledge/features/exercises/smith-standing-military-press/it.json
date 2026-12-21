@@ -1,0 +1,17 @@
+{
+  "name": "Military press in piedi al multipower",
+  "instructions": [
+    "Posizionati con i piedi alla larghezza spalle e le ginocchia leggermente flesse, contraendo il core e i glutei.",
+    "Afferra il bilanciere con presa prona, leggermente più larga della larghezza spalle.",
+    "Solleva il bilanciere dal rack e abbassalo al livello delle spalle, con i palmi rivolti in avanti.",
+    "Spingi il bilanciere dritto in alto finché le braccia sono completamente distese sopra la testa.",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente il bilanciere di nuovo al livello delle spalle, controllando la discesa."
+  ],
+  "aliases": [
+    "smith in piedi militare spinta"
+  ],
+  "sourceHash": {
+    "name": "b60b528189f7ea45a64f4a6c202dff6f6ccc1b9fa10e765b70bf7201bce338ff",
+    "instructions": "2028d3b15a83783ee0af2f29a15db70481901d968bcb965a3fb28dbdb84b39a4"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Fly dos sur le ventre",
+  "instructions": [
+    "Allonge-toi face contre le sol avec les bras tendus sur les côtés",
+    "Lève la poitrine et les bras du sol",
+    "Contracte fort les omoplates ensemble en haut",
+    "Redescends de façon contrôlée"
+  ],
+  "aliases": [
+    "ventral dos écarté"
+  ],
+  "sourceHash": {
+    "name": "5a1c86ffadf630b15da1709d4e5bb641e1cba3d55dda02cc5d396bd3144f1edb",
+    "instructions": "1f4fa10041105a4e0df834e86f86fdc21e51354a51d19249f56a20d026cb6660"
+  }
+}

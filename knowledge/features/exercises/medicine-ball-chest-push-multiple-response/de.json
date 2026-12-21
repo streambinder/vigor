@@ -1,0 +1,13 @@
+{
+  "name": "Medizinball Brustdrücken Mehrfache Reaktion",
+  "instructions": [
+    "Stehe mit den Füßen schulterbreit auseinander und halte einen Medizinball auf Brusthöhe",
+    "Strecke deine Arme nach vorne und drücke den Medizinball von deiner Brust weg",
+    "Mache eine Pause, bringe dann den Medizinball langsam zurück zu deiner Brust",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "sourceHash": {
+    "name": "6dda514d1d81e841181ad19f7568121af9aa578ea7070d85c1a0a29e93ad4684",
+    "instructions": "f5cfd003a7eb81a79c60401751100a4e7bc34124f1c3b2f6ce5644d4078e9504"
+  }
+}

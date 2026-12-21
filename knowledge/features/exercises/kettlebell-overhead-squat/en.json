@@ -1,0 +1,35 @@
+{
+  "id": "kettlebell-overhead-squat",
+  "name": "Kettlebell Overhead Squat",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "shoulders"
+  ],
+  "instructions": [
+    "Press the kettlebell overhead with one arm and lock out your elbow.",
+    "Brace your core and keep your chest up with an upright torso.",
+    "Squat down while keeping your arm locked out, pushing your knees out over your toes.",
+    "Drive through your whole foot to stand up, keeping the bell overhead."
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps"
+}

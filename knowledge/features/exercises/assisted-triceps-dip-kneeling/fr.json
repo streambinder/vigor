@@ -1,0 +1,16 @@
+{
+  "name": "Dips triceps assistés (à genoux)",
+  "instructions": [
+    "Réglez la machine au poids et à la hauteur souhaités.",
+    "Agenouillez-vous sur le coussin face à la machine, mains saisissant les poignées.",
+    "Descendez le corps en fléchissant les coudes, en gardant le dos droit et près de la machine et les coudes orientés en arrière, jusqu'à ce que les bras soient parallèles.",
+    "Faites une pause un instant en bas, puis repoussez-vous vers le haut à la position de départ."
+  ],
+  "aliases": [
+    "assisté triceps dips à genoux"
+  ],
+  "sourceHash": {
+    "name": "c0fa102d73d18424f7ad76f808b23570f8a8401322c17196bc2d3edaae9b1995",
+    "instructions": "7ddb4f98cc1fb83e68d746a2db2dbe07c8f1d6ad7e0f2de8ff378705b047b736"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Panca piana con banda elastica",
+  "instructions": [
+    "Sdraiati su una panca con i piedi piatti a terra e la schiena premuta contro la panca, con le scapole retratte.",
+    "Afferra le maniglie della banda elastica con presa prona, leggermente più larghe della larghezza spalle.",
+    "Distendi completamente le braccia, spingendo le bande elastiche lontano dal petto e spingendo con il petto.",
+    "Abbassa lentamente le bande elastiche verso il petto, mantenendo i gomiti a un angolo di 90 gradi."
+  ],
+  "aliases": [
+    "elastico panca spinta"
+  ],
+  "sourceHash": {
+    "name": "fb9c4ff44bcd24012e01af92febe78aaf458595efd685496743a27e5e6371be3",
+    "instructions": "5c277215bbb4414a2457789bfc303b3c43e40b030034c3cc0b872d67c9094d2d"
+  }
+}

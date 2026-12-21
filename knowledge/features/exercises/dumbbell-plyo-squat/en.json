@@ -1,0 +1,36 @@
+{
+  "id": "dumbbell-plyo-squat",
+  "name": "Dumbbell Plyo Squat",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "plyometric"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a dumbbell in each hand at your sides, with your chest up and core braced.",
+    "Lower your body into a squat by bending your knees and pushing your hips back, pushing your knees out over your toes.",
+    "As you reach the bottom of the squat, drive through your whole foot and explode upward, jumping off the ground.",
+    "While in the air, quickly switch the position of your feet, landing with your opposite foot forward.",
+    "Immediately lower your body back into a squat and repeat the jump, switching your feet again and alternating with each jump."
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps"
+}

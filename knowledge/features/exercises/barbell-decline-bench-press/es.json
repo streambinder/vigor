@@ -1,0 +1,16 @@
+{
+  "name": "Press de banca declinado con barra",
+  "instructions": [
+    "Túmbate en un banco declinado con los pies asegurados y la cabeza más baja que las caderas, retrayendo los omóplatos y apoyando la parte superior de la espalda.",
+    "Agarra la barra con agarre prono ligeramente más ancho que a la anchura de los hombros.",
+    "Saca la barra del rack y bájala lentamente hasta el pecho inferior, manteniendo los codos pegados al cuerpo a unos 45 grados.",
+    "Pausa un momento en la parte inferior, luego empuja la barra de nuevo hacia arriba a la posición inicial, empujando con el pecho, no con los hombros."
+  ],
+  "aliases": [
+    "barra declinado banco press"
+  ],
+  "sourceHash": {
+    "name": "9c65bd831e1381c7955ed11784dd23756b8946059f4470abf0b8d1dc9b7d4f16",
+    "instructions": "0fddc0370bbb91d291bfee4232bf1a313c272bad9196bb9bd567af910777e934"
+  }
+}

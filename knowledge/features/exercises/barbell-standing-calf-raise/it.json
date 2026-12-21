@@ -1,0 +1,16 @@
+{
+  "name": "Calf raise in piedi con bilanciere",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle e posiziona un bilanciere sulla parte alta della schiena.",
+    "Solleva i talloni da terra il più in alto possibile, usando solo le punte dei piedi.",
+    "Fai una pausa in alto e contrai.",
+    "Abbassa lentamente i talloni in modo controllato fino alla posizione di partenza, raggiungendo uno stretching completo in basso."
+  ],
+  "aliases": [
+    "bilanciere in piedi polpaccio alzata"
+  ],
+  "sourceHash": {
+    "name": "6106d74bb6b500c69c88c9b6910ed17c57fc4c562fb437109169a760b5c7bcf0",
+    "instructions": "88e09d68ae44fa626b036a505462543cf4ad8e2a157227b52a3748107d6fa04a"
+  }
+}

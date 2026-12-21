@@ -1,0 +1,16 @@
+{
+  "name": "Saltar a la cuerda",
+  "instructions": [
+    "Sostén los agarres de la cuerda a la altura de las caderas",
+    "Balancea la cuerda por encima de la cabeza y salta cuando pase bajo los pies",
+    "Aterriza sobre las puntas de los pies",
+    "Mantén el ritmo"
+  ],
+  "aliases": [
+    "saltando cuerda"
+  ],
+  "sourceHash": {
+    "name": "8c7e9437a48054d260ecae10eb8a6f2b2312d6015030f32edecdc43c985e9187",
+    "instructions": "64e36895f08f83f4fbe52490cc02af8f8e8689ad75077ec884f9210b3f7054c1"
+  }
+}

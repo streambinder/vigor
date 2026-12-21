@@ -1,0 +1,17 @@
+{
+  "name": "Gymnastikball Pike Liegestütz",
+  "instructions": [
+    "Beginne in einer Liegestütz-Position mit deinen Händen auf dem Boden und deinen Schienbeinen auf dem Gymnastikball ruhend.",
+    "Spanne deinen Core an und hebe deine Hüften in Richtung Decke, rolle den Ball in Richtung deiner Hände.",
+    "Halte deine Beine gerade und deinen Körper in einer Pike-Position, die eine umgekehrte V-Form bildet.",
+    "Beuge deine Ellenbogen bei 45 Grad und senke deinen Oberkörper in Richtung Boden ab, halte deinen Kopf in Linie mit deinen Händen.",
+    "Drücke über deine Hände und strecke deine Arme, um zur Startposition zurückzukehren."
+  ],
+  "aliases": [
+    "Ball Pike Drücken hoch"
+  ],
+  "sourceHash": {
+    "name": "dc4c1eeaab5e1a7acd5532d0feb4c743d3527af9654dfb2869e3685f41a1f6fb",
+    "instructions": "78a06c2d6f4f6597bccb1cf28e488f961c57d3fd4f600f20fd3e7f028c6ab147"
+  }
+}

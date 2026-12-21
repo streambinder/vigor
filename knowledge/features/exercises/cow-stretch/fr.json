@@ -1,0 +1,17 @@
+{
+  "name": "Étirement de la vache",
+  "instructions": [
+    "Commencer à quatre pattes avec les mains sous les épaules et les genoux sous les hanches",
+    "Inspirer en laissant le ventre descendre vers le sol, en cambrant le dos",
+    "Lever la tête et le coccyx vers le plafond",
+    "Rapprocher les omoplates et ouvrir les pectoraux",
+    "Tenir le temps d'une respiration, puis revenir au neutre et répéter"
+  ],
+  "aliases": [
+    "cow étirement"
+  ],
+  "sourceHash": {
+    "name": "f912a5ae7fe7158c078ca856170742e297b2a1866d1c5900c3c0274d927dfa9c",
+    "instructions": "bea54a3f24ec67a9d7d36300173d1559561a56d022c79b3e3358813f44eeb8a4"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Extensão Deitado com Barra",
+  "instructions": [
+    "Deite-se reto em um banco com os pés retos no chão e a cabeça na extremidade do banco",
+    "Segure a barra com uma pegada por cima, mãos afastadas na largura dos ombros, e estenda os braços retos para cima sobre o peitoral",
+    "Mantendo os braços superiores parados, abaixe lentamente a barra em direção à testa dobrando os cotovelos",
+    "Faça uma pausa por um momento, depois estenda os braços de volta para cima até a posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "barra deitado extensão"
+  ],
+  "sourceHash": {
+    "name": "62db4a774f7733a333c6baf2b06f0320587cb21de57db090aa68bde01a5cb5b1",
+    "instructions": "bca84f91c53bbb916cb46e5bb50bea15100feff4a54061ad0ae6b1e0efb10b8d"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Rowing machine à la poulie",
+  "instructions": [
+    "Assis sur la machine de rowing, pieds sur la plateforme et poitrine sortie.",
+    "Tire la poignée vers ton buste.",
+    "Contracte fort tes omoplates l'une contre l'autre.",
+    "Contrôle le retour en tendant tes bras."
+  ],
+  "aliases": [
+    "poulie machine tirage"
+  ],
+  "sourceHash": {
+    "name": "c1886637f885bcbe936e86957b2b8055628f88ac9dcb143ba09c0b61e2b65989",
+    "instructions": "37bddd832d1b12a3c5c3d8404157384371f3c82fda17c0c1c0032371c4f9877b"
+  }
+}

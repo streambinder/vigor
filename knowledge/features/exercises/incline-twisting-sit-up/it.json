@@ -1,0 +1,20 @@
+{
+  "name": "Sit-up inclinato con torsione",
+  "instructions": [
+    "Imposta una panca inclinata con un angolo di 45 gradi",
+    "Sdraiati sulla panca con i piedi fissati sotto i cuscinetti per i piedi",
+    "Metti le mani dietro la testa o incrociate sul petto",
+    "Contrai gli addominali e solleva la parte superiore del corpo dalla panca, flettendoti in avanti",
+    "Mentre ti sollevi, ruota il busto da un lato, portando il gomito verso il ginocchio opposto",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente la parte superiore del corpo fino alla posizione di partenza",
+    "Ripeti il movimento, questa volta ruotando il busto dall'altro lato",
+    "Continua ad alternare i lati per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "inclinato con torsione seduta su"
+  ],
+  "sourceHash": {
+    "name": "dddb88a0d93bda7782892dd12fc67b8abcac22b6864fa8cec673cf623f3850b4",
+    "instructions": "a31eca9686c0d199761d07b668367bcef3fb19b2cbcddd42fb4e88cd339cdc8f"
+  }
+}

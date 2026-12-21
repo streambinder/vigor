@@ -1,0 +1,16 @@
+{
+  "name": "Arm Slingers suspenso com pernas retas",
+  "instructions": [
+    "Pendure-se em uma barra fixa com os braços totalmente estendidos e as pernas retas para baixo",
+    "Contraia o core e levante as pernas na frente do corpo até ficarem paralelas ao chão",
+    "Segure por um momento no topo, depois lentamente desça as pernas de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "braço pendurado reto pernas"
+  ],
+  "sourceHash": {
+    "name": "41d0782b348f0dd5496a9d3101643e8c22ce5627f9f123c10bde3eb95d69a83e",
+    "instructions": "b57548d40a2785abb76960bb22485cb43c8357c8aa825dad86b7e69fea430da8"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "绳索Y字抬举",
+  "instructions": [
+    "将绳索设置到低位，面向训练器",
+    "将手臂以Y形抬起过头",
+    "在顶部收紧肩胛骨",
+    "受控地放下"
+  ],
+  "aliases": [
+    "绳索 y 举"
+  ],
+  "sourceHash": {
+    "name": "89532e89f99687d23dd4eb4c2feb6150b6672600f159e6e01cd0673cd18906ad",
+    "instructions": "ad97e9f5a36e4bbb493e15830e1504557b670279476e3ed1bd0dd0dcb577d870"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "弹力带三头下压",
+  "instructions": [
+    "将弹力带固定在过头位置",
+    "握住弹力带，肘部在身体两侧弯曲90度",
+    "伸直肘部，将双手向下推",
+    "受控地返回"
+  ],
+  "aliases": [
+    "弹力带 肱三头肌 下压"
+  ],
+  "sourceHash": {
+    "name": "10d6e6c74f51c01bd07dcf0162f67e003c9f8730d287fb77bb6bcdb752ca4915",
+    "instructions": "b8433caf6a767da0a2a3a6be410e3219701c136c63914d6e8c72043ddbb56c46"
+  }
+}

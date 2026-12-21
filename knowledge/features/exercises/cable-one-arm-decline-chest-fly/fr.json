@@ -1,0 +1,18 @@
+{
+  "name": "Écarté couché décliné à un bras à la poulie",
+  "instructions": [
+    "Fixer une poignée en D à une poulie basse et régler le banc à un angle décliné.",
+    "S'allonger sur le banc, tête vers la machine, et saisir la poignée de la main droite.",
+    "Tendre le bras droit au-dessus des pectoraux, en gardant le coude légèrement fléchi.",
+    "D'un mouvement contrôlé, descendre le bras sur le côté, en contrôlant l'étirement à la descente et en gardant le coude légèrement fléchi, jusqu'à ce que la main soit alignée avec l'épaule.",
+    "Faire une pause un instant, puis inverser le mouvement et ramener le bras à la position de départ, en contractant fort les pectoraux en haut.",
+    "Répéter, puis passer au bras gauche et répéter l'exercice."
+  ],
+  "aliases": [
+    "poulie un bras décliné poitrine écarté"
+  ],
+  "sourceHash": {
+    "name": "bb22e31bf2d5ca72cb784c99a6297ae4c894aef904a27ee38fc88445015d701f",
+    "instructions": "036fa3563dd271893af94e0164da11392b8e7951a14db92f453d936ed84731c6"
+  }
+}

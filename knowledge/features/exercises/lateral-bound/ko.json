@@ -1,0 +1,13 @@
+{
+  "name": "레터럴 바운드",
+  "instructions": [
+    "한 다리로 서세요",
+    "옆으로 밀어 반대쪽 다리로 점프하세요",
+    "한 다리로 부드럽게 착지하세요",
+    "즉시 다시 바운드하세요"
+  ],
+  "sourceHash": {
+    "name": "27258a3664b49099683f5f4e7227230e958ae2cc973bdfb670f6f3260efe7fc3",
+    "instructions": "81f3dae285992805b868870def36d4c45cc16b928e9a4b15d4dacec30fe5be7d"
+  }
+}

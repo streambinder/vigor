@@ -1,0 +1,37 @@
+{
+  "id": "band-straight-leg-deadlift",
+  "name": "Band Straight Leg Deadlift",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "legs"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and place the band around your feet.",
+    "Hold the band with both hands, palms facing your body and arms straight, keeping it close to your body.",
+    "Engage your core and maintain a slight bend in your knees.",
+    "Push your hips back and slowly hinge forward at your hips, keeping your back flat and chest lifted.",
+    "Lower the band towards the ground while keeping your legs straight.",
+    "Pause for a moment at the bottom, then squeeze your glutes and hamstrings to return to the starting position, squeezing your glutes at lockout."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "cable-reverse-crunch",
+  "name": "Cable Reverse Crunch",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Attach a cable to a low pulley and lie face up on a mat.",
+    "Hold the cable with both hands and extend your arms straight up towards the ceiling.",
+    "Bend your knees and lift your legs, bringing your thighs towards your chest.",
+    "Keeping your upper body stable, exhale as you curl your pelvis up towards your chest, lifting your hips off the mat.",
+    "Pause at the top, then slowly lower your hips back down to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

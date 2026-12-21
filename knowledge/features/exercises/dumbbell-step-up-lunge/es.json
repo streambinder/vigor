@@ -1,0 +1,17 @@
+{
+  "name": "Subida al cajón con zancada con mancuernas",
+  "instructions": [
+    "Ponte de pie frente a un step o plataforma con una mancuerna en cada mano, con las palmas hacia los lados del cuerpo.",
+    "Coloca el pie derecho sobre el step, asegurándote de que todo el pie esté sobre la superficie.",
+    "Manteniendo el torso erguido y la rodilla delantera sobre el tobillo, empuja con el talón derecho y levanta el cuerpo sobre el step, subiendo también el pie izquierdo.",
+    "Una vez que ambos pies estén sobre el step, baja el pie izquierdo de vuelta a la posición inicial, manteniendo el pie derecho sobre el step.",
+    "Repite el movimiento, alternando el pie con el que subes cada vez."
+  ],
+  "aliases": [
+    "mancuerna step arriba zancada"
+  ],
+  "sourceHash": {
+    "name": "a5b256a97220328490ced73e629016b31335dbe1c76e7ee3a2617151d38ca6cd",
+    "instructions": "c9f5f7948f3823d85a33d3be632999eb87be1af6b1d37a8e30da8bd1a39c98c3"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Chest press a un braccio ai cavi",
+  "instructions": [
+    "Imposta il cavo all'altezza del petto.",
+    "Stai in piedi in posizione sfalsata, mantieni le scapole ritratte e spingi in avanti con un braccio dal petto.",
+    "Torna con controllo.",
+    "Completa le tue ripetizioni, poi cambia braccio."
+  ],
+  "aliases": [
+    "cavo petto spinta singolo braccio"
+  ],
+  "sourceHash": {
+    "name": "58dc37e48e120ea2078fdaf9f370b40a801030717ec5c313a434a31fd3aa52d5",
+    "instructions": "ef7ebd1dd1e905d8feeed17bc316c5e64e653a838fd0b39a5485e9bf36c95211"
+  }
+}

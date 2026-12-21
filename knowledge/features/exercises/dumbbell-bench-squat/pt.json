@@ -1,0 +1,16 @@
+{
+  "name": "Agachamento no banco com haltere",
+  "instructions": [
+    "Coloque um haltere no chão na frente de um banco.",
+    "Fique em pé de costas para o banco com os pés afastados na largura dos ombros.",
+    "Flexione os joelhos e os quadris para abaixar o corpo em direção ao banco, empurrando os joelhos para fora sobre os dedos dos pés e mantendo o peito alto, as costas retas e o abdômen travado.",
+    "Assim que os glúteos tocarem o banco, empurre pelos calcanhares e por todo o pé para voltar a ficar em pé na posição inicial."
+  ],
+  "aliases": [
+    "halter banco agachamento"
+  ],
+  "sourceHash": {
+    "name": "38e462938237036a15ba940be39bbc4127e044e730cbe797d7a463b578800e9b",
+    "instructions": "a2abe3b74c57dbde11f10b3b149db06b9d898aa90cdfc2f9fc6e98d8ece657ed"
+  }
+}

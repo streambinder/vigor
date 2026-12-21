@@ -1,0 +1,16 @@
+{
+  "name": "壶铃倒置推举",
+  "instructions": [
+    "将壶铃翻站至架式位置，壶底朝上",
+    "过头推举，同时保持壶铃平衡",
+    "全程控制不稳定性",
+    "下放至架式位置"
+  ],
+  "aliases": [
+    "壶铃 上 推举"
+  ],
+  "sourceHash": {
+    "name": "33b16ed2a8179de732e2a0c766b1f6fa05b90b8f4568fca85e18d08228f6a3b8",
+    "instructions": "3cf5e4ec394d2058e565fa534896f8deab72277dd829752dfdc3fe89d572391c"
+  }
+}

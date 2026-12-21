@@ -1,0 +1,16 @@
+{
+  "name": "Gateo del oso",
+  "instructions": [
+    "Empieza a cuatro patas con las manos directamente bajo los hombros y las rodillas directamente bajo las caderas.",
+    "Levanta ligeramente las rodillas del suelo, manteniéndolas cerca del suelo, la espalda plana y el core activado.",
+    "Mueve la mano derecha y el pie izquierdo hacia adelante simultáneamente, seguidos de la mano izquierda y el pie derecho.",
+    "Continúa gateando hacia adelante, alternando los movimientos de manos y pies a un ritmo constante y manteniendo el core firme durante la distancia o el tiempo deseado."
+  ],
+  "aliases": [
+    "bear gateo"
+  ],
+  "sourceHash": {
+    "name": "57a41f0cfec0415377437e8286d000d01cf4565a8f2b95cc87c98de122c9f66f",
+    "instructions": "d44c3b2c4b82feb5a2988241aae3bb7411d98cc39b3f43491e706b57d3bb9aed"
+  }
+}

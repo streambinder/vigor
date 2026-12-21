@@ -1,0 +1,33 @@
+{
+  "id": "crab-walk",
+  "name": "Crab Walk",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "core",
+    "arms"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "core",
+    "arms"
+  ],
+  "instructions": [
+    "Sit and place hands behind, lift hips off ground",
+    "Walk forward or backward on hands and feet",
+    "Keep hips elevated throughout",
+    "Continue for distance"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "duration"
+}

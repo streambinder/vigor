@@ -1,0 +1,28 @@
+{
+  "id": "wrist-flexor-stretch",
+  "name": "Wrist Flexor Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Extend arm with palm up",
+    "Use opposite hand to pull fingers back toward body",
+    "Feel stretch in forearm",
+    "Hold and switch arms"
+  ],
+  "difficulty": 15,
+  "is_mobility": true,
+  "mode": "duration"
+}

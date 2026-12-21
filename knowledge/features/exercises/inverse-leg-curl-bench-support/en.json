@@ -1,0 +1,33 @@
+{
+  "id": "inverse-leg-curl-bench-support",
+  "name": "Inverse Leg Curl (Bench Support)",
+  "equipment": [
+    "bench"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Lie face down on a bench with your hips at the edge and your legs extended straight behind you.",
+    "Hold onto the bench for support.",
+    "Keeping your upper body still, bend your knees and curl your legs towards your glutes.",
+    "Pause for a moment at the top and squeeze, then slowly extend your legs back to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

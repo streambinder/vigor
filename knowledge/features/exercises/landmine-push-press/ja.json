@@ -1,0 +1,16 @@
+{
+  "name": "ランドマインプッシュプレス",
+  "instructions": [
+    "バーベルを肩で持つ",
+    "膝を軽く曲げる",
+    "脚を爆発的に伸ばしながらバーを押す",
+    "下ろして繰り返す"
+  ],
+  "aliases": [
+    "landmine プッシュ プレス"
+  ],
+  "sourceHash": {
+    "name": "e854d525409fd097a6cfc44218c928424afaa4e82a039eedb6bf89f22ab53ee6",
+    "instructions": "94186b4ac245efcbd2ee915342729d53997e8add14e00501177f5ab0bbc1eb61"
+  }
+}

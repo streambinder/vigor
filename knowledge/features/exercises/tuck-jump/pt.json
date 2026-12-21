@@ -1,0 +1,13 @@
+{
+  "name": "Salto Agrupado",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros",
+    "Salte explosivamente trazendo os joelhos ao peitoral",
+    "Aterrisse suavemente nas pontas dos pés",
+    "Salte novamente imediatamente"
+  ],
+  "sourceHash": {
+    "name": "e9c8378ae2e22ce5685791aedda9971c922eda6ce7bbdde56e1170f62f859938",
+    "instructions": "b06dd2bfa95fe8cb0e9bd308bcdfb3590e667f54df33e141304e0a8f4e989f29"
+  }
+}

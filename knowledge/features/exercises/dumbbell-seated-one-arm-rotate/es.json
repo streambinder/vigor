@@ -1,0 +1,14 @@
+{
+  "name": "Rotación a un brazo sentado con mancuerna",
+  "instructions": [
+    "Siéntate en un banco con la espalda recta y sujeta una mancuerna en una mano, apoyándola sobre el muslo",
+    "Eleva la mancuerna hasta la altura de los hombros, manteniendo el codo pegado al cuerpo",
+    "Gira el antebrazo hacia afuera, alejándolo del cuerpo, mientras mantienes inmóvil la parte superior del brazo",
+    "Haz una pausa un momento en la parte superior, luego gira lentamente el antebrazo de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones, luego cambia al otro brazo"
+  ],
+  "sourceHash": {
+    "name": "72bbcb65e8567b99f56a3450b8b44d1753ac01a91cfe1e4c336ff7423150e5df",
+    "instructions": "53bac438375eb04a4031cfa16711b49c1306cda17f92e7998c9dae97944be334"
+  }
+}

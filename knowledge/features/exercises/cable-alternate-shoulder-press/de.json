@@ -1,0 +1,17 @@
+{
+  "name": "Abwechselndes Schulterdrücken am Kabelzug",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und greife die Griffe des Kabelzugs im Obergriff.",
+    "Positioniere deine Hände auf Schulterhöhe mit deinen Handflächen nach vorne, Spanne deinen Core an, spanne deine Glutes an und Halte deinen Rücken gerade.",
+    "Drücke einen Griff nach oben und nach vorne, bis dein Arm vollständig gestreckt ist.",
+    "Mache oben eine Pause für einen Moment und kontrolliere dann die Abwärtsbewegung, während du den Griff langsam zur Startposition absenkst.",
+    "Wiederhole mit dem anderen Arm und wechsle zwischen den Armen ab."
+  ],
+  "aliases": [
+    "Kabelzug abwechselnd Schulter Drücken"
+  ],
+  "sourceHash": {
+    "name": "a7183cb76a36a51fc483a4aea045acca98e40ac7b3a1298ce3771602eb71e33d",
+    "instructions": "f30d0f6ffefd512b00a19711cb8ba3fab62ee51083375ebae47d8f7f61a65c37"
+  }
+}

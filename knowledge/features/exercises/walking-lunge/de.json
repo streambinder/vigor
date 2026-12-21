@@ -1,0 +1,17 @@
+{
+  "name": "Gehender Ausfallschritt",
+  "instructions": [
+    "Stehe mit Füßen schulterbreit auseinander.",
+    "Mache mit dem rechten Bein einen Schritt nach vorne, senke den Körper in eine Ausfallschritt-Position und lasse das hintere Knie gerade nach unten sinken.",
+    "Halte den Oberkörper aufrecht und das vordere Knie ausgerichtet mit dem Sprunggelenk.",
+    "Drücke dich mit dem rechten Fuß ab und bringe den linken Fuß nach vorne, mache einen Ausfallschritt mit dem linken Bein.",
+    "Führe abwechselnd die Beine aus und gehe nach vorne, kontrolliert und in gleichmäßigem Tempo."
+  ],
+  "aliases": [
+    "gehende Ausfallschritt"
+  ],
+  "sourceHash": {
+    "name": "55ca5ecdf48ef48668043cca06c5a15e61088aa61d093ff0626fc996d41cdb13",
+    "instructions": "94e1133a236aef5a00e3795d8f5d3d7ab4d01ca2dea4bf95522ddb4171e16b77"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Extensión de tríceps declinada con barra EZ",
+  "instructions": [
+    "Túmbate en un banco declinado con la cabeza más baja que los pies y los pies asegurados.",
+    "Sujeta la barra EZ con un agarre prono, manos a la anchura de los hombros.",
+    "Extiende totalmente los brazos, manteniendo los codos cerca de la cabeza.",
+    "Baja la barra lentamente hacia la frente, flexionando los codos y controlando el regreso.",
+    "Haz una pausa un momento y luego extiende los brazos de vuelta a la posición inicial, apretando los tríceps en extensión completa."
+  ],
+  "aliases": [
+    "ez barra declinado tríceps extensión"
+  ],
+  "sourceHash": {
+    "name": "9092ff27439e9ba1d03e8ec8a535838cbaba95f6339584927668f7dac589728d",
+    "instructions": "ca4292b53ce1b0fd2a0a61b9f5426caa3c0f0d0bf960b9ea55cd825a5576e315"
+  }
+}

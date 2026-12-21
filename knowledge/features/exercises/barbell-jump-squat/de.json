@@ -1,0 +1,16 @@
+{
+  "name": "Langhantel Sprungkniebeuge",
+  "instructions": [
+    "Stelle dich mit deinen Füßen schulterbreit auseinander hin, halte eine Langhantel über deinen oberen Rücken, Brust raus und Core angespannt.",
+    "Senke dich in eine Kniebeuge ab, indem du deine Knie beugst und deine Hüften nach hinten schiebst und deine Knie über deine Zehen nach außen drückst.",
+    "Explodiere aus der unteren Position nach oben und springe vom Boden ab, drücke über deinen ganzen Fuß und strecke deine Hüften, Knie und Sprunggelenke über deine Zehen.",
+    "Lande weich zurück in der Kniebeugeposition und wiederhole sofort."
+  ],
+  "aliases": [
+    "Langhantel Sprung Kniebeuge"
+  ],
+  "sourceHash": {
+    "name": "bda5923bb1bacf5e38763a904380c41814bf5e2254fbd1c4d229f1940e520622",
+    "instructions": "6aa5d73ce33d5ae7aeb59a400b7c4eea11ce2b70b714310e2d070258485862b9"
+  }
+}

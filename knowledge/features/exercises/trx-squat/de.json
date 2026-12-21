@@ -1,0 +1,16 @@
+{
+  "name": "TRX Kniebeuge",
+  "instructions": [
+    "Stehe mit Blick zum Ankerpunkt und halte die TRX Griffe.",
+    "Lehne dich leicht zurück, um Spannung in den Schlaufen zu erzeugen, mit Brust raus und Core angespannt.",
+    "Setze dich zurück und nach unten in eine Kniebeuge-Position und drücke deine Knie über deine Zehen nach außen.",
+    "Drücke über deinen ganzen Fuß, presse über deine Fersen, um wieder aufzustehen."
+  ],
+  "aliases": [
+    "trx Kniebeuge"
+  ],
+  "sourceHash": {
+    "name": "b6b77d99922b94c0e96f229fd635171cbdee3c825e49018a507fd21e7bc8e955",
+    "instructions": "761c58732b171a52a40c6d1b7d5207c86b7b1597c08411301c9e116916ada591"
+  }
+}

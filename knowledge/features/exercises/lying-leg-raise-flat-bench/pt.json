@@ -1,0 +1,17 @@
+{
+  "name": "Elevação de pernas deitado no banco reto",
+  "instructions": [
+    "Deite reto em um banco reto com as costas pressionadas contra ele",
+    "Coloque as mãos sob os glúteos para apoio",
+    "Mantenha as pernas retas e juntas, e levante-as em direção ao teto",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente as pernas de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "deitado perna elevação plano banco"
+  ],
+  "sourceHash": {
+    "name": "170bb06b64ceb0aeedef37cf90905c51bd50c43575f4f6819d636e5825fc9069",
+    "instructions": "7d336dade84eef39a284cfd2ce744847aa22a6714bf497268322f4858275b713"
+  }
+}

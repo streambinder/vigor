@@ -1,0 +1,16 @@
+{
+  "name": "Calf raise inverso a una gamba con banda elastica",
+  "instructions": [
+    "Stai in piedi con i piedi alla larghezza delle anche e posiziona la banda elastica intorno all'avampiede.",
+    "Tieniti a un oggetto stabile per l'equilibrio.",
+    "Solleva lentamente il tallone dal pavimento, portando il peso del corpo sull'avampiede.",
+    "Fai una pausa e contrai in alto, poi abbassa lentamente il tallone con controllo fino a uno stretching completo in basso."
+  ],
+  "aliases": [
+    "elastico singolo gamba inverso polpaccio alzata"
+  ],
+  "sourceHash": {
+    "name": "2b17fac8ed9505537c8937f27d89ec766ae945f93653532e0af5247d19f4c24a",
+    "instructions": "d22fa7fe525d3087f0184e5179fcfef009ea39ea3b6c6b190c953ee9b5a25cfd"
+  }
+}

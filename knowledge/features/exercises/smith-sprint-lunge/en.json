@@ -1,0 +1,36 @@
+{
+  "id": "smith-sprint-lunge",
+  "name": "Smith Sprint Lunge",
+  "equipment": [
+    "smith machine"
+  ],
+  "type": "machines_cables",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Set the Smith machine bar at hip height and stand facing away from it with your feet shoulder-width apart.",
+    "Step back with your right foot and rest the top of your foot on the bar.",
+    "Keeping your torso upright and your back straight, bend your left knee and lower into a lunge with your front knee over your ankle, dropping your back knee straight down.",
+    "Push through your left heel to return to the starting position.",
+    "Repeat on the other side, stepping back with your left foot."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "duration"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Élévation latérale landmine",
+  "instructions": [
+    "Tenez-vous debout avec vos pieds écartés à largeur d'épaules et les genoux légèrement fléchis.",
+    "Tenez la barre en prise en pronation, en la reposant sur le devant de vos épaules.",
+    "En gardant votre sangle abdominale engagée et le dos droit, levez la barre vers le haut et loin de votre corps, en menant avec vos coudes, pas avec vos mains, jusqu'à hauteur d'épaules.",
+    "Faites une pause un instant en haut, puis descendez lentement la barre jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "landmine latéral élévation"
+  ],
+  "sourceHash": {
+    "name": "62a68760464e440534a3c5d0487e52b51b945058ae2ebf3dedf0d95b15aed0b2",
+    "instructions": "753b98f422b71a32706f42762de393a25786137266adfaf4694367bb762b6fb8"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Rudern sitzend an der Hebelmaschine",
+  "instructions": [
+    "Stelle die Sitzhöhe und die Fußstützen in eine bequeme Position ein.",
+    "Setze dich auf die Maschine mit deiner Brust gegen das Polster und deinen Füßen auf den Fußstützen.",
+    "Greife die Griffe mit einem Obergriff, schulterbreit auseinander.",
+    "Halte deinen Rücken gerade, deinen Core angespannt und deine Brust gegen das Polster.",
+    "Ziehe die Griffe zu deinem Körper, ziehe deine Ellenbogen gerade nach hinten und ziehe deine Schulterblätter zusammen.",
+    "Mache einen Moment Pause am höchsten Punkt der Bewegung.",
+    "Lasse die Griffe langsam los und Kehre zur Startposition zurück."
+  ],
+  "aliases": [
+    "Maschine sitzend Rudern"
+  ],
+  "sourceHash": {
+    "name": "7abee8e6551831bea4a0595ea1ceedb86c156213d262a0e3efde978b81798b43",
+    "instructions": "a7bf6304cb9a35cf950b12a8cba1a371cb221e7fb4b1f48392f7dd3a14f1571d"
+  }
+}

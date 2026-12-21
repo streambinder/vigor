@@ -1,0 +1,19 @@
+{
+  "name": "Elevação de ombros inclinada na máquina Smith",
+  "instructions": [
+    "Ajuste a máquina Smith para uma posição inclinada",
+    "Fique em pé de frente para a máquina com os pés afastados na largura dos ombros",
+    "Segure a barra com pegada por cima, um pouco mais afastada que a largura dos ombros",
+    "Mantenha as costas retas e o core contraído",
+    "Levante a barra em direção ao teto, liderando com os cotovelos",
+    "Faça uma pausa por um momento na posição superior, depois abaixe lentamente a barra de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "smith inclinado ombro elevações"
+  ],
+  "sourceHash": {
+    "name": "c2352af2b0ea7cefb63730d96e72df5536fc07508e860cbef36d691e0c49e3fa",
+    "instructions": "e8234d16040754065d8ed41f7b491a6520a4c2cf5fdca2fc316b0bf79720c7e0"
+  }
+}

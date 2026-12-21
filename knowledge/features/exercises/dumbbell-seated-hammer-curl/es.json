@@ -1,0 +1,17 @@
+{
+  "name": "Curl martillo sentado con mancuernas",
+  "instructions": [
+    "Siéntate en un banco con una mancuerna en cada mano, palmas hacia el torso y brazos extendidos rectos hacia abajo.",
+    "Manteniendo la parte superior de los brazos inmóvil y los codos pegados a los lados del cuerpo, exhala y sube los pesos sin balancearlos mientras contraes los bíceps.",
+    "Continúa elevando las mancuernas hasta que los bíceps estén totalmente contraídos y las mancuernas estén a la altura de los hombros.",
+    "Mantén la posición contraída durante una breve pausa mientras aprietas los bíceps.",
+    "Inhala y baja lentamente las mancuernas de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna sentado martillo curl"
+  ],
+  "sourceHash": {
+    "name": "519df068dfd571129e61d5c861fb27f2c5462e5e55ed5c50a53103ef02870ace",
+    "instructions": "e7de22ba5f0090a9de1724d6afcdf735940750f4b5d2c103229c24323e34a5c1"
+  }
+}

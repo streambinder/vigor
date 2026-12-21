@@ -1,0 +1,16 @@
+{
+  "name": "Toe Crunch",
+  "instructions": [
+    "Lege dich auf deinen Rücken, Beine zur Decke gestreckt",
+    "Greife mit den Händen hoch zu deinen Zehen",
+    "Crunche deinen Oberkörper vom Boden ab und versuche, deine Zehen zu berühren",
+    "Senke dich kontrolliert wieder ab"
+  ],
+  "aliases": [
+    "Zehe Crunch"
+  ],
+  "sourceHash": {
+    "name": "af226ac0e471c02199350c9ca392554ccf8e58624504bdfbcb34893fc449bf0d",
+    "instructions": "6a6e6a6dac4c5386c86e71ffbda416a45faed8d02bef49f09c9842789279946b"
+  }
+}

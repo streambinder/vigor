@@ -1,0 +1,18 @@
+{
+  "name": "Desenvolvimento alternado sentado com halteres",
+  "instructions": [
+    "Sente-se em um banco com um haltere em cada mão, palmas das mãos viradas para a frente",
+    "Eleve os halteres até a altura dos ombros, com os cotovelos flexionados e as palmas das mãos viradas para a frente",
+    "Empurre um haltere para cima acima da cabeça, estendendo totalmente o braço",
+    "Abaixe o haltere de volta até a altura dos ombros",
+    "Repita com o outro braço",
+    "Continue alternando os braços pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter sentado alternado press"
+  ],
+  "sourceHash": {
+    "name": "6d86cb5f7afd710856282f21b01af8fa87589e1c3dfb070c8230d56e483e3348",
+    "instructions": "4721e40cf362a9478dc2e21a688797e972febc0f7deb84f04bf83a8c51ed22bf"
+  }
+}

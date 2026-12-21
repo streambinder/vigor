@@ -1,0 +1,16 @@
+{
+  "name": "Pass-through avec élastique",
+  "instructions": [
+    "Tenez l'élastique en prise large, au niveau des hanches",
+    "En gardant les bras tendus, levez-le au-dessus de la tête",
+    "Continuez en le descendant derrière le dos",
+    "Inversez le mouvement pour revenir"
+  ],
+  "aliases": [
+    "élastique"
+  ],
+  "sourceHash": {
+    "name": "d3fd85a97e36749767b7d1585735c2dbe5ed68fec136b00cb2a884e5fcc06a55",
+    "instructions": "f003045845825b5ae9d94a65c34b8420fb4a42790dd78fbbe48a67c958a75d71"
+  }
+}

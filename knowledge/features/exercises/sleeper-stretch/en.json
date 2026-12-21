@@ -1,0 +1,28 @@
+{
+  "id": "sleeper-stretch",
+  "name": "Sleeper Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie on side with bottom arm extended",
+    "Bend elbow to 90 degrees",
+    "Use top hand to push forearm toward floor",
+    "Feel stretch in back of shoulder"
+  ],
+  "difficulty": 25,
+  "is_mobility": true,
+  "mode": "duration"
+}

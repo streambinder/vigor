@@ -1,0 +1,16 @@
+{
+  "name": "Nuoto a rana",
+  "instructions": [
+    "Sdraiati prono con le braccia distese in avanti",
+    "Solleva petto e gambe da terra",
+    "Porta le braccia indietro con un movimento a rana mentre fletti le ginocchia verso l'esterno",
+    "Distendi di nuovo le braccia in avanti e ripeti"
+  ],
+  "aliases": [
+    "frog nuoto"
+  ],
+  "sourceHash": {
+    "name": "e3e1318ae5167b833b5fb063cfef0c412c90702c2e00124f451d30d8b66b2d2a",
+    "instructions": "ee405960709a286217866f3bf92d270818a3ff6fd251c8badcf5050def2a66d5"
+  }
+}

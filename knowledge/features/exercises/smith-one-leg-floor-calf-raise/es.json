@@ -1,0 +1,17 @@
+{
+  "name": "Elevación de gemelos a una pierna en el suelo en máquina Smith",
+  "instructions": [
+    "Colócate en el suelo bajo la barra de la máquina Smith, mirando en dirección contraria a la máquina.",
+    "Coloca la parte anterior de los pies sobre una superficie elevada, como un disco o un bloque.",
+    "Coloca la barra de la máquina Smith sobre la parte inferior de las piernas, justo encima de los tobillos, y sujeta la barra con las manos para la estabilidad.",
+    "Eleva los talones del suelo extendiendo los tobillos, levantando el cuerpo, luego haz una pausa y aprieta arriba.",
+    "Controla el descenso mientras bajas lentamente los talones de vuelta a la posición inicial, alcanzando un estiramiento completo abajo."
+  ],
+  "aliases": [
+    "smith un pierna suelo pantorrilla elevación"
+  ],
+  "sourceHash": {
+    "name": "b10c87e902dc5c85481ec4b385c251faceaed2366364af59eb0b2e833422278b",
+    "instructions": "aa0c8aba02e8dbf73b8bb5d7c6e08a5f69776240deaa79ac9e63f624fcc4f6fe"
+  }
+}

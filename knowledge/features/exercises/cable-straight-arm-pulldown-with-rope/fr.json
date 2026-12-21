@@ -1,0 +1,17 @@
+{
+  "name": "Tirage vertical bras tendus à la poulie (avec corde)",
+  "instructions": [
+    "Fixez une corde à la poulie au réglage le plus haut.",
+    "Tenez-vous debout face à la machine, pieds écartés à largeur d'épaules.",
+    "Saisissez la corde à deux mains, paumes vers le bas, et tendez complètement les bras devant vous, coudes légèrement fléchis.",
+    "Engagez les grands dorsaux et tirez lentement la corde vers le bas en direction des cuisses, en gardant les bras tendus.",
+    "Faites une pause en bas et contractez fort les grands dorsaux, puis relâchez lentement la tension et revenez à la position de départ."
+  ],
+  "aliases": [
+    "poulie tendu bras tirage vertical corde"
+  ],
+  "sourceHash": {
+    "name": "9a1e92689f17b66e3307c8c1872831af97f675401d1d77469c9bf768cbf9b752",
+    "instructions": "54b3f6d01a987eb18ab1a480ce44cd9c148281527f788659c30e6b9bcb0dcc91"
+  }
+}

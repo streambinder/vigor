@@ -1,0 +1,18 @@
+{
+  "name": "Curl marteau debout à un bras avec haltère",
+  "instructions": [
+    "Tenez-vous debout bien droit avec un haltère dans chaque main, paumes face à votre torse.",
+    "Gardez vos coudes collés près de votre torse et vos bras immobiles.",
+    "Expirez et montez les charges sans les balancer en contractant vos biceps.",
+    "Continuez à monter les charges jusqu'à ce que vos biceps soient complètement contractés et que les haltères soient au niveau des épaules.",
+    "Tenez la position contractée pendant une brève pause en contractant fort vos biceps.",
+    "Inspirez et abaissez lentement les haltères pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "haltère un bras debout marteau curl"
+  ],
+  "sourceHash": {
+    "name": "fcea0f09660fb617308d8872edb5663a42e54e9e60c7128204f63d941c129f05",
+    "instructions": "3f446b98e39022b4fbb6718050cb115a9243361b676909829b71d9715c9e5fa9"
+  }
+}

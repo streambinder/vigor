@@ -1,0 +1,32 @@
+{
+  "id": "dumbbell-preacher-curl",
+  "name": "Dumbbell Preacher Curl",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a preacher curl bench with your upper arms flat against the pad and your chest against it.",
+    "Hold a dumbbell in each hand with your palms facing up and your arms fully extended.",
+    "Keeping your upper arms stationary and your elbows on the pad, exhale and curl the weights while contracting your biceps.",
+    "Continue to raise the dumbbells until your biceps are fully contracted and the dumbbells are at shoulder level.",
+    "Hold the contracted position for a brief pause as you squeeze your biceps.",
+    "Inhale and slowly lower the dumbbells back to the starting position, controlling the negative."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

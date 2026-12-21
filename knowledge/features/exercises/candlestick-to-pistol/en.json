@@ -1,0 +1,32 @@
+{
+  "id": "candlestick-to-pistol",
+  "name": "Candlestick to Pistol",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "core"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Start standing on one leg with the other leg extended in front",
+    "Roll backward onto your back while keeping the extended leg straight",
+    "Rock forward using momentum while keeping one leg extended",
+    "Use your standing leg to push up into a single-leg squat (pistol) position",
+    "Stand fully and repeat, then alternate legs for balanced training"
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

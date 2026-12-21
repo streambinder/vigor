@@ -1,0 +1,20 @@
+{
+  "name": "Développé couché avec barre",
+  "instructions": [
+    "Allongé à plat sur un banc, pieds à plat au sol, rétracter les omoplates et cambrer le haut du dos.",
+    "Saisir la barre en prise en pronation, légèrement plus large que la largeur d'épaules.",
+    "Sortir la barre du rack et la tenir directement au-dessus des pectoraux, bras complètement tendus.",
+    "Descendre lentement la barre jusqu'au milieu des pectoraux, en gardant les coudes près du corps à environ 45 degrés.",
+    "Faire une pause un instant quand la barre touche les pectoraux.",
+    "Pousser les pieds dans le sol et repousser la barre jusqu'à la position de départ en tendant les bras."
+  ],
+  "aliases": [
+    "barra banco press",
+    "développé couché",
+    "developpe couche"
+  ],
+  "sourceHash": {
+    "name": "9903dbd0d62cfc8f1a2486ea5e2b6fc8b8acfeee9627326bdd1d3cab206a51e0",
+    "instructions": "89796f32fe56176b7f18a53c0b3cb8ca20605ebdf694c39dc61178c6aa528dff"
+  }
+}

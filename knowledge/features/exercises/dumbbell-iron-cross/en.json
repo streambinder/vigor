@@ -1,0 +1,33 @@
+{
+  "id": "dumbbell-iron-cross",
+  "name": "Dumbbell Iron Cross",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "chest",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a dumbbell in each hand at your sides",
+    "Raise your arms out to the sides until they are parallel to the ground, forming a T shape with your body",
+    "Pause for a moment, then slowly lower your arms back down to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 100,
+  "is_mobility": false,
+  "mode": "either"
+}

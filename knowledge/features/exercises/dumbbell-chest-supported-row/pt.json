@@ -1,0 +1,16 @@
+{
+  "name": "Remada com apoio do peitoral com halteres",
+  "instructions": [
+    "Deite-se de bruços em um banco inclinado.",
+    "Deixe os braços pendurados segurando os halteres.",
+    "Reme os halteres para os lados do corpo, contraindo as escápulas uma contra a outra.",
+    "Abaixe com controle."
+  ],
+  "aliases": [
+    "halter peito apoiado remada"
+  ],
+  "sourceHash": {
+    "name": "4d3e90d11e2acad2c5c6b83e9b68e77a195d32b1ffdff955beb6cdadf72b7512",
+    "instructions": "666f600a5b8ff39fb25452060dadb7fd60b435e8a62b71964770cbd694fe539f"
+  }
+}

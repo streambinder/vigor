@@ -1,0 +1,32 @@
+{
+  "id": "dumbbell-incline-inner-biceps-curl",
+  "name": "Dumbbell Incline Inner Biceps Curl",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on an incline bench with a dumbbell in each hand, palms facing each other.",
+    "Rest your upper arms on the bench, allowing your elbows to hang down and your palms to face forward.",
+    "Keeping your upper arms stationary, exhale and curl the weights without swinging them while contracting your biceps.",
+    "Continue to raise the dumbbells until your biceps are fully contracted and the dumbbells are at shoulder level.",
+    "Hold the contracted position for a brief pause as you squeeze your biceps.",
+    "Inhale and slowly lower the dumbbells back to the starting position."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

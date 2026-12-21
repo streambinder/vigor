@@ -1,0 +1,17 @@
+{
+  "name": "Salto en estrella",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y los brazos a los lados del cuerpo",
+    "Flexiona ligeramente las rodillas y salta explosivamente",
+    "Al saltar, separa las piernas y extiende los brazos hacia los lados, formando una estrella con tu cuerpo",
+    "Aterriza suavemente sobre la parte anterior de los pies con las rodillas ligeramente flexionadas",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "estrella salto"
+  ],
+  "sourceHash": {
+    "name": "09b7e7a29474c93e32c5a8ff15a80c070f7d6be57cecdda416bda7354db1c4a0",
+    "instructions": "a8aee3aef05d9119f0350d86a3eaa2e590be49502f790a75b6109721f162cd9c"
+  }
+}

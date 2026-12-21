@@ -1,0 +1,18 @@
+{
+  "name": "Estensione per tricipiti inclinata al multipower",
+  "instructions": [
+    "Regola il sedile del multipower in modo che la barra sia all'altezza delle spalle.",
+    "Siediti sulla panca con la schiena contro il cuscinetto e i piedi piatti a terra.",
+    "Afferra la barra con presa prona, leggermente più larga della larghezza spalle.",
+    "Distendi completamente le braccia, sollevando la barra dal rack e tenendola direttamente sopra il petto.",
+    "Abbassa lentamente la barra verso la fronte, mantenendo i gomiti vicini alla testa.",
+    "Fai una pausa in basso, poi spingi la barra di nuovo alla posizione di partenza e contrai i tricipiti a completa distensione."
+  ],
+  "aliases": [
+    "smith macchina inclinato tricipiti estensione"
+  ],
+  "sourceHash": {
+    "name": "cde4a56a236e1c223d8635a44bf83f57d91283020f06b4c21ac17c2c13698e75",
+    "instructions": "f83f6366ee3889c5d2089e1f5e60c5a053b8ede3f20ce43352f1be2a30f1935c"
+  }
+}

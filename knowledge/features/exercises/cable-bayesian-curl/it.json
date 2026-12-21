@@ -1,0 +1,16 @@
+{
+  "name": "Curl bayesiano ai cavi",
+  "instructions": [
+    "Imposta il cavo in basso dietro di te.",
+    "Tieni la maniglia con il braccio dietro il corpo.",
+    "Fletti la mano verso la spalla, mantenendo il gomito indietro e senza oscillare il peso.",
+    "Contrai in alto, poi torna con controllo."
+  ],
+  "aliases": [
+    "cavo bayesian curl"
+  ],
+  "sourceHash": {
+    "name": "c1860de48bed46129938405eb7debb698cdbdad8a9822794c5add3e548c81c39",
+    "instructions": "837beb4f676c1dbd5b6c069253137d3c260ccd73eebda6adabf675f5937d8b8c"
+  }
+}

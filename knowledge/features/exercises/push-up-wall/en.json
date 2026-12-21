@@ -1,0 +1,31 @@
+{
+  "id": "push-up-wall",
+  "name": "Push-Up (Wall)",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Stand facing a wall about an arm's length away, hands on the wall at shoulder height and slightly wider than shoulder-width apart.",
+    "Step back a few feet, feet hip-width apart, keeping your body straight.",
+    "Bend your elbows at about 45 degrees and lower your chest toward the wall, keeping your body in a straight line.",
+    "Push back up to the starting position, straightening your arms."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

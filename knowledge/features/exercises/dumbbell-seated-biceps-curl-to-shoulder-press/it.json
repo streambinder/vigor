@@ -1,0 +1,18 @@
+{
+  "name": "Curl per bicipiti e shoulder press da seduto con manubri",
+  "instructions": [
+    "Siediti su una panca con la schiena dritta e i piedi piatti sul pavimento, contraendo il core e i glutei.",
+    "Tieni un manubrio in ciascuna mano con i palmi rivolti in avanti e le braccia completamente distese.",
+    "Mantenendo i gomiti vicino ai fianchi, solleva i manubri verso le spalle.",
+    "Una volta che gli avambracci sono verticali, ruota i polsi in modo che i palmi siano rivolti in avanti.",
+    "Spingi i manubri dritti sopra la testa finché le braccia sono completamente distese.",
+    "Controlla la discesa mentre abbassi i manubri tornando alla posizione di partenza invertendo il movimento."
+  ],
+  "aliases": [
+    "manubrio seduto bicipiti curl spalla spinta"
+  ],
+  "sourceHash": {
+    "name": "2e03146542bfdfbf8f010cb63c9738639dec028d1d4e3ff64b1d0d5347f52e5d",
+    "instructions": "b3dc49002b52fe63a2c202aad9f7ea4b39bd89f6acdd6a433acf3ee429d33543"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Trazione alla sbarra archer",
+  "instructions": [
+    "Appenditi a una sbarra per trazioni con presa prona leggermente più larga della larghezza spalle, partendo da un dead hang.",
+    "Contrai il core e tira le scapole in basso e indietro.",
+    "Tira principalmente con un braccio, flettendolo e portando il gomito verso il fianco, mentre l'altro braccio resta disteso e assiste.",
+    "Continua a tirare finché il mento è sopra la sbarra e il braccio flesso è completamente flesso.",
+    "Scendi completamente in modo controllato, distendendo il braccio flesso, poi ripeti sull'altro lato, alternando i lati a ogni ripetizione."
+  ],
+  "aliases": [
+    "archer trazione su"
+  ],
+  "sourceHash": {
+    "name": "a6be93ad14f6a3c6fd8b383cfd2752262406b6e73a6d822d6eff328e620ce470",
+    "instructions": "9e14b24a6edbb83df70df74296178b49ec5545d530b5be0880ec4d62f4775048"
+  }
+}

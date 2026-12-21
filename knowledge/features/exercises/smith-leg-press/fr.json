@@ -1,0 +1,18 @@
+{
+  "name": "Presse à cuisses à la machine Smith",
+  "instructions": [
+    "Réglez l'assise et le repose-pieds de la machine Smith dans une position confortable.",
+    "Asseyez-vous sur la machine, le dos et les lombaires contre le dossier et les pieds écartés à largeur d'épaules sur le repose-pieds.",
+    "Saisissez les poignées ou les côtés de la machine pour la stabilité.",
+    "Repoussez le repose-pieds loin de vous en tendant les jambes et en poussant les genoux vers l'extérieur, en gardant le dos contre le dossier.",
+    "Marquez une pause un instant en position complètement tendue, sans verrouiller complètement les genoux.",
+    "Pliez lentement les genoux et ramenez le repose-pieds vers vous, en revenant à la position de départ."
+  ],
+  "aliases": [
+    "smith jambe développé"
+  ],
+  "sourceHash": {
+    "name": "7ffe05da7b145f21f4755c38a0bc44add372c9f1d3fe5e036304e1444dd10930",
+    "instructions": "111e35153fc44aa99452f3634879f311d7be1d2f557a3603ed7e5ba7d450eb4d"
+  }
+}

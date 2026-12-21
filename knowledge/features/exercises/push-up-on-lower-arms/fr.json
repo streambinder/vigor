@@ -1,0 +1,16 @@
+{
+  "name": "Pompe sur les Avant-bras",
+  "instructions": [
+    "Commencez en position de planche, les avant-bras au sol et les coudes directement sous vos épaules.",
+    "Engagez votre sangle abdominale et gardez le corps en ligne droite de la tête aux orteils.",
+    "Abaissez vos pectoraux pour toucher le sol en pliant les coudes, en les gardant près du corps.",
+    "Faites une pause un instant en bas, puis poussez pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "poussée haut inférieur bras"
+  ],
+  "sourceHash": {
+    "name": "0a0a0f1c0480464dfa1b40c37cb232c2a6c5748db718eed05e6863b198e2e6ef",
+    "instructions": "6f2bdf1a790003789eab364da3aed3e79180ce284fb6aeaaae4dafcdc856418c"
+  }
+}

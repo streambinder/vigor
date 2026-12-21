@@ -1,0 +1,16 @@
+{
+  "name": "药球砸球",
+  "instructions": [
+    "将药球举过头顶",
+    "用全力将球砸向地面",
+    "深蹲捡起球",
+    "回到站立并重复"
+  ],
+  "aliases": [
+    "药球 球 砸"
+  ],
+  "sourceHash": {
+    "name": "a9373fc073a13a257a9fdfb2b3a74458f6c430436733fdb80de6a7694d70faff",
+    "instructions": "34d1bb60fc9b016243788b1c2dd395d4f6a0947b6c5be068274a3ebadcde48f8"
+  }
+}

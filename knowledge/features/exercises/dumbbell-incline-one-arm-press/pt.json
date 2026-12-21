@@ -1,0 +1,17 @@
+{
+  "name": "Supino Inclinado com Um Braço com Haltere",
+  "instructions": [
+    "Sente-se em um banco inclinado com um haltere em uma mão, apoiado na coxa",
+    "Deite-se para trás no banco e posicione o haltere na altura dos ombros, palma da mão virada para a frente",
+    "Empurre o haltere para cima e levemente para dentro, estendendo o braço totalmente",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente o haltere de volta à posição inicial",
+    "Repita pelo número desejado de repetições, depois troque para o outro braço"
+  ],
+  "aliases": [
+    "halter inclinado um braço press"
+  ],
+  "sourceHash": {
+    "name": "347552b3615cc700cb7cc94087a492684b4e33768875f6e09442c31b23563107",
+    "instructions": "162b0aa6218241d8f17521248920c6d1a03679925f6c61f234147f2779cd0760"
+  }
+}

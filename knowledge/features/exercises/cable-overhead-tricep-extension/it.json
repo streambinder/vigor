@@ -1,0 +1,16 @@
+{
+  "name": "Estensione per tricipiti ai cavi sopra la testa",
+  "instructions": [
+    "Imposta il cavo in alto e voltati di spalle",
+    "Tieni la corda dietro la testa con i gomiti flessi",
+    "Distendi i gomiti spingendo le mani in avanti e in alto",
+    "Torna indietro con controllo"
+  ],
+  "aliases": [
+    "cavo sopra la testa tricipiti estensione"
+  ],
+  "sourceHash": {
+    "name": "4ddcec16f7e3ba4128a6b97dca7025e1ebfc853fb6f9d2d52c2ccd740e51321e",
+    "instructions": "43272152a8ac09ab93dbb4b3daf8016788eacb197fd33e22bda214cca356be4c"
+  }
+}

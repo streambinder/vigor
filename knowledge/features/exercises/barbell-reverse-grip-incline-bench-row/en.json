@@ -1,0 +1,35 @@
+{
+  "id": "barbell-reverse-grip-incline-bench-row",
+  "name": "Barbell Reverse Grip Incline Bench Row",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Set an incline bench to 45 degrees and sit facing the backrest with your chest against it.",
+    "Grab the barbell with a reverse grip, palms facing down, with your hands slightly wider than shoulder-width apart.",
+    "Keep your back straight and your core engaged.",
+    "Pull the barbell toward your upper abdomen, squeezing your shoulder blades together.",
+    "Pause for a moment at the top of the movement.",
+    "Lower the barbell slowly under control to the starting position."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

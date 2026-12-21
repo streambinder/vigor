@@ -1,0 +1,28 @@
+{
+  "id": "bodyweight-kneeling-triceps-extension",
+  "name": "Bodyweight Kneeling Triceps Extension",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Kneel down with your knees hip-width apart and place your hands on the ground in front of you, shoulder-width apart, fingers pointing forward.",
+    "Extend your legs straight behind you, balancing on your toes and hands, forming a straight line from head to heels.",
+    "Bend your elbows, keeping them pinned at your sides, and lower your upper body toward the ground with control.",
+    "Pause at the bottom, then push through your hands to straighten your arms, squeezing your triceps at full extension as you return to the starting position."
+  ],
+  "difficulty": 20,
+  "is_mobility": false,
+  "mode": "reps"
+}

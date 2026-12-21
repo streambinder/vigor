@@ -1,0 +1,17 @@
+{
+  "name": "Kickback de tríceps com halteres",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros e segure um haltere em cada mão.",
+    "Flexione levemente os joelhos e dobre pelo quadril para a frente, mantendo as costas retas.",
+    "Traga a parte superior dos braços perto do corpo e paralela ao chão, com os cotovelos flexionados em um ângulo de 90 graus.",
+    "Estenda os braços retos para trás, contraindo os tríceps no topo do movimento.",
+    "Faça uma pausa por um momento, depois abaixe lentamente os halteres de volta à posição inicial."
+  ],
+  "aliases": [
+    "halter coice"
+  ],
+  "sourceHash": {
+    "name": "c215e3784a33d5e8331e596a3f6bf4d9d8ee8502df20e8d954d211c5a23de361",
+    "instructions": "a9edbdcc762ffbacbe5ec714066b85709669b23c30d6e2081e7180a0e309f4cb"
+  }
+}

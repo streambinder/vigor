@@ -1,0 +1,17 @@
+{
+  "name": "Toque alternado nos calcanhares",
+  "instructions": [
+    "Deite-se de costas com os joelhos flexionados e os pés apoiados no chão",
+    "Estenda os braços retos para os lados, paralelos ao chão",
+    "Contraindo o abdômen, levante os ombros do chão e leve a mão direita em direção ao calcanhar direito",
+    "Volte à posição inicial e repita do lado esquerdo, levando a mão esquerda em direção ao calcanhar esquerdo",
+    "Continue alternando os lados pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "alternado calcanhar"
+  ],
+  "sourceHash": {
+    "name": "48edc4c4b9f78c16129dc4ceb0b5aa234e3410a3fada15152d93e867f00bdc4c",
+    "instructions": "0d155c41cf50c872eb1ce64777a0a73509dea6177b460d733309ef5cba20fbc2"
+  }
+}

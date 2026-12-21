@@ -1,0 +1,30 @@
+{
+  "id": "cable-seated-rear-lateral-raise",
+  "name": "Cable Seated Rear Lateral Raise",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench facing the cable machine with your feet flat on the ground.",
+    "Grasp the cable handles with an overhand grip and extend your arms straight in front of you.",
+    "Keeping your arms straight, lead with your elbows and slowly raise your arms out to the sides to shoulder height, until they are parallel to the floor.",
+    "Pause for a moment at the top, then control the descent as you slowly lower your arms back to the starting position."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

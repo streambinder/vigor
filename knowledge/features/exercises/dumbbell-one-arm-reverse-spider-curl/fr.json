@@ -1,0 +1,17 @@
+{
+  "name": "Curl spider inversé à un bras avec haltère",
+  "instructions": [
+    "Tenez-vous debout bien droit avec un haltère dans une main, paume vers le bas et bras complètement tendu, coude calé le long du corps.",
+    "En gardant le haut du bras immobile, faites un curl avec l'haltère vers l'épaule en fléchissant le coude sans balancer le poids.",
+    "Faites une pause en haut et contractez fort.",
+    "Descendez lentement l'haltère jusqu'à la position de départ.",
+    "Puis changez de bras."
+  ],
+  "aliases": [
+    "haltère un bras inversé spider curl"
+  ],
+  "sourceHash": {
+    "name": "9a7b0b90e861a84c387e62644f51c869fcf702470fb7566ecf51af52bf85a9af",
+    "instructions": "af5cca8e9d7b0e4e0cba459b830935fe7cb8d61677d0dc02d6052718cffa10f1"
+  }
+}

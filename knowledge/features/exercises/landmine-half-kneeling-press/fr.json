@@ -1,0 +1,16 @@
+{
+  "name": "Développé landmine à demi-genoux",
+  "instructions": [
+    "Mettez-vous à genoux avec un genou au sol en tenant la barre",
+    "Poussez la barre vers le haut et vers l'avant depuis l'épaule",
+    "Gardez le buste droit tout au long",
+    "Changez de côté après avoir terminé les répétitions"
+  ],
+  "aliases": [
+    "landmine demi à genoux développé"
+  ],
+  "sourceHash": {
+    "name": "0db37c4c0b8a0eb4e61c99dc6ecfdc8eb0ca69a743cdd7b171febb3527e53551",
+    "instructions": "0afee078451fbcc4dafc56e2060658f2526d300934bb455d8e251914e1c8e546"
+  }
+}

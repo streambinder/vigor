@@ -1,0 +1,17 @@
+{
+  "name": "Kurzhantel Aufrechtes Rudern mit einem Arm",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und aufrechter Brust und halte eine Kurzhantel in einer Hand im Obergriff.",
+    "Lasse die Kurzhantel auf Armlänge vor deinen Oberschenkeln hängen, mit der Handfläche zu deinem Körper.",
+    "Halte deinen Rücken gerade und deinen Core angespannt, atme aus und hebe die Kurzhantel gerade nach oben in Richtung deines Kinns, wobei dein Ellenbogen führt.",
+    "Mache oben eine kurze Pause, atme dann ein und senke die Kurzhantel langsam wieder ab, wobei du die Rückbewegung in die Startposition kontrollierst.",
+    "Wiederhole die Bewegung und wechsle dann zum anderen Arm."
+  ],
+  "aliases": [
+    "Kurzhantel ein Arm aufrecht Rudern"
+  ],
+  "sourceHash": {
+    "name": "416a5ce7bcfc5aeceb655095def527f8028c0753eb56fa95b8252207f32fce5c",
+    "instructions": "2735445e41a057354bff97eb9d5bc890cd2f4c4f59868546ae8a47a1e803c425"
+  }
+}

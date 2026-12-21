@@ -1,0 +1,16 @@
+{
+  "name": "Tirón alto con mancuernas",
+  "instructions": [
+    "Sostén las mancuernas junto a los muslos",
+    "Tira hacia arriba explosivamente guiando con los codos",
+    "Lleva las mancuernas a la altura de la barbilla",
+    "Baja con control"
+  ],
+  "aliases": [
+    "mancuerna alto jalón"
+  ],
+  "sourceHash": {
+    "name": "d164ba0f552fcaad9c8f006f2db57990b1de73642ce614194071883164632c84",
+    "instructions": "a394af579775c9c93e543083313d7942204ee143d24b6c55bd514ee336e53db6"
+  }
+}

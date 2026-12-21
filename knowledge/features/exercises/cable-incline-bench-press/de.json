@@ -1,0 +1,18 @@
+{
+  "name": "Kabelzug Schrägbankdrücken",
+  "instructions": [
+    "Stelle die Bank auf eine 45-Grad positiv geneigte Position ein.",
+    "Befestige die Kabelzug-Griffe an den hohen Rollen.",
+    "Setze dich auf die Bank mit Blick zum Kabelzug, deine Füße flach auf dem Boden, und ziehe deine Schulterblätter zurück.",
+    "Greife die Griffe im Obergriff und bringe sie auf Schulterhöhe.",
+    "Drücke die Griffe nach vorne und oben, drücke über deine Brust, bis deine Arme vollständig gestreckt sind.",
+    "Mache eine Pause für einen Moment, senke dann die Griffe langsam zur Startposition ab, mit deinen Ellenbogen bei 45 Grad."
+  ],
+  "aliases": [
+    "Kabelzug schräg Bank Drücken"
+  ],
+  "sourceHash": {
+    "name": "712b227fb45a41b3bc50c65b8147bb497e03dba9c77e697afa3765718461f352",
+    "instructions": "3755b8be236e8b3b1da4a111d49638b7db71d6fca3296432519959828804b986"
+  }
+}

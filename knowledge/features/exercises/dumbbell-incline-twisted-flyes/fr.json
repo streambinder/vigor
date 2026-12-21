@@ -1,0 +1,16 @@
+{
+  "name": "Écarté incliné avec rotation avec haltères",
+  "instructions": [
+    "Règle un banc incliné à un angle de 45 degrés et assieds-toi dessus avec un haltère dans chaque main, paumes face à face.",
+    "Allonge-toi en arrière sur le banc et pousse les haltères droit au-dessus des pectoraux, bras tendus et coudes légèrement fléchis.",
+    "Abaisse les haltères sur les côtés en large arc de cercle, en contrôlant l'étirement à la descente jusqu'à sentir un étirement dans les pectoraux, en tournant les poignets pour que les paumes soient vers l'avant en bas.",
+    "Inverse le mouvement et ramène les haltères à la position de départ, en contractant fort les muscles des pectoraux l'un contre l'autre en haut."
+  ],
+  "aliases": [
+    "haltère incliné tordu écartés"
+  ],
+  "sourceHash": {
+    "name": "71db1754400aefdd3ec9a69790fd14464376411f639979f89257e9a43dfa4b74",
+    "instructions": "24229322d72c742c5aaa8d93c4d8476f09e559861fc22762f18341da836ccff8"
+  }
+}

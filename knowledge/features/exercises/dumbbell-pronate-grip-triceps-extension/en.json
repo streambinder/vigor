@@ -1,0 +1,30 @@
+{
+  "id": "dumbbell-pronate-grip-triceps-extension",
+  "name": "Dumbbell Pronate-Grip Triceps Extension",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench or chair with your back straight and feet flat on the ground.",
+    "Hold a dumbbell with both hands, palms facing down, and extend your arms straight up overhead.",
+    "Keeping your upper arms close to your head and elbows pointing forward, slowly lower the dumbbell behind your head by bending your elbows.",
+    "Pause for a moment, then extend your arms back up under control to the starting position, squeezing your triceps at full extension."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

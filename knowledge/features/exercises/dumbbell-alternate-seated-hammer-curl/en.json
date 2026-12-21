@@ -1,0 +1,32 @@
+{
+  "id": "dumbbell-alternate-seated-hammer-curl",
+  "name": "Dumbbell Alternate Seated Hammer Curl",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench with a dumbbell in each hand, palms facing your torso and arms extended down.",
+    "Keep your back straight and your elbows pinned at your sides.",
+    "Exhale and curl the dumbbell in your right hand toward your shoulder without swinging the weight, keeping your upper arm stationary.",
+    "Continue raising it until your biceps are fully contracted and the dumbbell is at shoulder level, and squeeze at the top.",
+    "Pause briefly, then inhale and slowly lower it back to the starting position.",
+    "Repeat the movement with your left arm, continuing to alternate arms."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

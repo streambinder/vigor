@@ -1,0 +1,16 @@
+{
+  "name": "Pompe inclinée",
+  "instructions": [
+    "Placez les mains sur une surface surélevée, comme un banc ou un step, légèrement plus écartées que la largeur d'épaules.",
+    "Tendez les jambes derrière vous, en appui sur la pointe des pieds, en créant une ligne droite de la tête aux talons.",
+    "Descendez les pectoraux vers la surface surélevée en fléchissant les coudes à 45 degrés, en gardant le corps en ligne droite.",
+    "Faites une pause un instant en bas, puis repoussez-vous jusqu'à la position de départ en tendant les bras."
+  ],
+  "aliases": [
+    "incliné poussée haut"
+  ],
+  "sourceHash": {
+    "name": "2a125ebf1a36a38f4cf3460e654185e5660296d65431bd6677fd0b1434400e3b",
+    "instructions": "cf2917960f86827e9bb49580cad2249b3fcccdba978237ac6c38648a89fe8fe9"
+  }
+}

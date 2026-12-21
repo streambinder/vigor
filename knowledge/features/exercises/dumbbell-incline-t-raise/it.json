@@ -1,0 +1,17 @@
+{
+  "name": "T-raise con manubri su panca inclinata",
+  "instructions": [
+    "Regola una panca inclinata a un angolo di 45 gradi e siediti su di essa con un manubrio in ciascuna mano, palmi rivolti verso l'interno",
+    "Piegati in avanti e lascia pendere le braccia dritte verso il basso, perpendicolari al pavimento",
+    "Mantenendo le braccia dritte, sollevale lateralmente finché non sono parallele al pavimento, formando una forma a 'T' con il corpo",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente le braccia fino alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "manubrio inclinato t alzata"
+  ],
+  "sourceHash": {
+    "name": "8dd1ca34c91a3ca64994e006f65bd5cfb31aaa7cfe8ccb6e7e8e390009829876",
+    "instructions": "a1a55c32bc7fffef4c4a0cdac8326c5e692c1b67978c8688a73b2a0c235e28c2"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Curl poignets assis Smith",
+  "instructions": [
+    "Asseyez-vous sur un banc devant une machine Smith, pieds à plat au sol.",
+    "Saisissez la barre en prise en supination, mains écartées à largeur d'épaules.",
+    "Posez vos avant-bras sur vos cuisses, poignets dans le vide, en gardant les coudes collés le long du corps.",
+    "Fléchissez lentement les poignets vers le haut, en amenant la barre vers vos avant-bras sans balancer la charge.",
+    "Marquez une pause et contractez fort en haut, puis abaissez lentement la barre jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "smith assis poignet curl"
+  ],
+  "sourceHash": {
+    "name": "b75ba4b1ba335743831fea1c64a08ef4e212a6af85d4be2d375a744e4903e578",
+    "instructions": "eb22fcbe899bc7c13c6c3028604ac6d798f179408dc1bb262833970fb1c17b9e"
+  }
+}

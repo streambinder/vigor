@@ -1,0 +1,16 @@
+{
+  "name": "Affondi camminati con manubri",
+  "instructions": [
+    "Tieni i manubri lungo i fianchi e mantieni il busto eretto.",
+    "Fai un passo avanti in affondo, mantenendo il ginocchio anteriore sopra la caviglia.",
+    "Spingi dal tallone anteriore per entrare nell'affondo successivo, mantenendo il ginocchio anteriore sopra la caviglia a ogni passo.",
+    "Continua a camminare per le ripetizioni."
+  ],
+  "aliases": [
+    "manubrio in camminata affondo"
+  ],
+  "sourceHash": {
+    "name": "cd3e65efec98e6102c1b955c8bfc92e32ab265ebf6cf386228f980c543bd9e61",
+    "instructions": "694040b1b7c7f7ae4c9205afc0198da7504de69fbd280a045451a0e436d49cf5"
+  }
+}

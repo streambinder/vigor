@@ -1,0 +1,18 @@
+{
+  "name": "Kabelzug Pushdown",
+  "instructions": [
+    "Befestige eine gerade Stange an einem Kabelzug mit hoher Rolle.",
+    "Stelle dich mit den Füßen schulterbreit auseinander und leicht gebeugten Knien vor die Maschine.",
+    "Greife die Stange im Obergriff, Hände schulterbreit auseinander.",
+    "Halte deine Ellenbogen eng am Körper und deine Oberarme still.",
+    "Atme aus und drücke die Stange nach unten, bis deine Ellenbogen vollständig gestreckt sind, und spanne deinen Trizeps bei vollständiger Streckung an.",
+    "Pause für einen Moment, dann atme ein und bringe die Stange langsam zurück zur Startposition und kontrolliere die Rückkehr, sodass sie nicht zurückschnappt."
+  ],
+  "aliases": [
+    "Kabelzug Pushdown"
+  ],
+  "sourceHash": {
+    "name": "c544f95cd662818c090f4075ee18f22191c8c279d926f6e701bcd59d4390fea4",
+    "instructions": "07bd730e91a5164fdfee81020a83feb45aee43b671af6614ed2992a4b80e306b"
+  }
+}

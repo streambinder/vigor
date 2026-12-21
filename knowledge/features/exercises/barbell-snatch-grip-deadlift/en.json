@@ -1,0 +1,35 @@
+{
+  "id": "barbell-snatch-grip-deadlift",
+  "name": "Barbell Snatch Grip Deadlift",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "legs"
+  ],
+  "instructions": [
+    "Take a very wide snatch grip on the barbell.",
+    "Perform the deadlift, keeping the bar close to your body through the greater range of motion than a conventional deadlift.",
+    "Squeeze your glutes at lockout.",
+    "Push your hips back with a flat back and lower the bar with control, keeping it close to your body."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "dumbbell-decline-twist-fly",
+  "name": "Dumbbell Decline Twist Fly",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Isolation",
+    "Rotation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Lie down on a decline bench with your head lower than your hips.",
+    "Hold a dumbbell in each hand with your palms facing each other and your arms extended straight up over your chest, keeping a slight bend in your elbows.",
+    "Lower the dumbbells out to the sides in a wide arc, controlling the stretch on the way down until you feel a stretch in your chest, twisting your wrists so your palms face forward at the bottom.",
+    "Reverse the motion and bring the dumbbells back up to the starting position, squeezing your chest muscles at the top."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Remada sentado na máquina de alavanca",
+  "instructions": [
+    "Ajuste a altura do assento e os apoios para os pés em uma posição confortável.",
+    "Sente-se na máquina com o peitoral contra a almofada e os pés nos apoios para os pés.",
+    "Segure as manoplas com pegada por cima, afastadas na largura dos ombros.",
+    "Mantenha as costas retas, o core contraído e o peitoral contra a almofada.",
+    "Puxe as manoplas em direção ao corpo, puxando os cotovelos diretamente para trás e contraindo as escápulas uma contra a outra.",
+    "Faça uma pausa por um momento no pico do movimento.",
+    "Solte lentamente as manoplas e volte à posição inicial."
+  ],
+  "aliases": [
+    "máquina sentado remada"
+  ],
+  "sourceHash": {
+    "name": "7abee8e6551831bea4a0595ea1ceedb86c156213d262a0e3efde978b81798b43",
+    "instructions": "a7bf6304cb9a35cf950b12a8cba1a371cb221e7fb4b1f48392f7dd3a14f1571d"
+  }
+}

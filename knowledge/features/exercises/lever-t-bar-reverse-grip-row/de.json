@@ -1,0 +1,17 @@
+{
+  "name": "T-Bar-Rudern im umgekehrten Griff an der Hebelmaschine",
+  "instructions": [
+    "Stelle die Sitzhöhe ein und positioniere dich auf der Maschine mit deiner Brust aufrecht gegen das Polster und deinen Füßen flach auf dem Boden.",
+    "Greife die Griffe mit einem Obergriff, etwas weiter als schulterbreit auseinander.",
+    "Halte deinen Rücken gerade und spanne deinen Core an.",
+    "Ziehe die Griffe zu deiner Brust und ziehe deine Schulterblätter zusammen.",
+    "Mache einen Moment Pause am höchsten Punkt der Bewegung, lasse dann langsam los und strecke deine Arme zurück zur Startposition."
+  ],
+  "aliases": [
+    "Maschine t Stange umgekehrt Griff Rudern"
+  ],
+  "sourceHash": {
+    "name": "3ea95fe1cd1c468a6b2902a6626b24f97a160b43c3bc420883f17e72e1f344b4",
+    "instructions": "816ad9054616eae5acc901ed943cce0a1ed5ee7f50d8499d0a26d1f6092945b2"
+  }
+}

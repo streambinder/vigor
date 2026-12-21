@@ -1,0 +1,16 @@
+{
+  "name": "地雷管地板卧推",
+  "instructions": [
+    "卧姿躺在地板上，将杠铃一端握在胸部上方",
+    "将肘部下放到地板",
+    "将杠铃推回上方",
+    "全程保持核心收紧"
+  ],
+  "aliases": [
+    "landmine 地板 推举"
+  ],
+  "sourceHash": {
+    "name": "e38b1e04a983ce0ce21f4ccf4d2ffecd9e5d806a579ee057055b4bcfc48668a1",
+    "instructions": "ed8814423d15e76346b8262bc6676e623a2d74381d4d0a04644f1678b50555af"
+  }
+}

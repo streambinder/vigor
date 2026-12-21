@@ -1,0 +1,17 @@
+{
+  "name": "Extension triceps allongé prise serrée avec barre",
+  "instructions": [
+    "Allongez-vous à plat sur un banc, les pieds à plat au sol et la tête à l'extrémité du banc.",
+    "Saisissez la barre en prise serrée, les mains écartées à largeur d'épaules, les paumes vers le haut.",
+    "Tendez complètement les bras en soulevant la barre au-dessus des pectoraux et en contractant fort les triceps en extension complète.",
+    "En gardant les bras immobiles, descendez lentement la barre vers le front en fléchissant les coudes.",
+    "Marquez une pause un instant en bas, puis tendez les bras pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "barre allongé serré prise triceps extension"
+  ],
+  "sourceHash": {
+    "name": "ed25e17ab180d9c9d6dba429fa2511eb255fb3353bc8e37e23afe8e6352df326",
+    "instructions": "7746cec19f95742525b757f0a2c438b2cf44b66d23b09dc93c4e0d8adcc59dc5"
+  }
+}

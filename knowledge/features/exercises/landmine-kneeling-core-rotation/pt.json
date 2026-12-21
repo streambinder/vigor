@@ -1,0 +1,16 @@
+{
+  "name": "Rotação de core ajoelhado landmine",
+  "instructions": [
+    "Ajoelhe-se segurando a barra estendida na frente",
+    "Gire a barra para um lado mantendo os braços estendidos",
+    "O core fica firme, os quadris ficam alinhados",
+    "Gire para o outro lado"
+  ],
+  "aliases": [
+    "landmine ajoelhado core rotação"
+  ],
+  "sourceHash": {
+    "name": "2e14e7be6d3251738908e85c619afa61d995b64cc10896b23999f0c4ece07824",
+    "instructions": "37f89758f512be447fa4d408e27b1130e353e38e93eba9d49a942f00577ff9b4"
+  }
+}

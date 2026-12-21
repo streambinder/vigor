@@ -1,0 +1,31 @@
+{
+  "id": "seated-calf-stretch",
+  "name": "Seated Calf Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Sit on the edge of a chair or bench with your feet flat on the ground",
+    "Extend one leg straight out in front of you, keeping your heel on the ground",
+    "Lean forward slightly, feeling a stretch in your calf muscle",
+    "Hold the stretch for 20-30 seconds",
+    "Switch legs and repeat the stretch"
+  ],
+  "difficulty": 25,
+  "is_mobility": true,
+  "mode": "duration"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Lanzamiento cuchara con balón medicinal",
+  "instructions": [
+    "Sujeta el balón entre las piernas en posición de sentadilla, manteniendo el pecho erguido.",
+    "Empuja con las caderas y ponte de pie de forma explosiva, lanzando el balón hacia arriba y al frente.",
+    "Atrapa el balón.",
+    "Controla el regreso a la posición de sentadilla y repite."
+  ],
+  "sourceHash": {
+    "name": "d2edae33aea3b5df95d00781cbfcc4ade0840bac440a4f3dd0da2e2ad8bccd34",
+    "instructions": "9667effc24f2b3fa07ad6bc76959ae3f945f576007d367c7c16d65336c1f10a2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Press de Gemelos Tumbado en Trineo",
+  "instructions": [
+    "Ajusta la máquina de trineo a un peso cómodo",
+    "Siéntate en la máquina de trineo con la espalda contra la almohadilla y los pies sobre la plataforma",
+    "Coloca los dedos de los pies y la parte delantera de los pies en el borde de la plataforma, con los talones colgando",
+    "Empuja la plataforma alejándola de ti extendiendo los tobillos, manteniendo las rodillas ligeramente flexionadas",
+    "Continúa empujando hasta que los gemelos estén totalmente contraídos",
+    "Mantén la contracción un momento, luego baja lentamente la plataforma de nuevo a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "trineo tumbado pantorrilla press"
+  ],
+  "sourceHash": {
+    "name": "4008743ccb641180cb3f1be0bd7c6cfb28e6264c629b044611fe20fc4c73e0a9",
+    "instructions": "33b7d8cda616486e46b262d1dd35779c6d1072c6b4360615553ec7f8fdc46058"
+  }
+}

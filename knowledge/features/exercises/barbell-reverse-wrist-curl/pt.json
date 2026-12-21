@@ -1,0 +1,16 @@
+{
+  "name": "Rosca de punho inversa com barra",
+  "instructions": [
+    "Sente-se em um banco com os pés planos no chão e segure uma barra com pegada por cima, palmas viradas para baixo.",
+    "Apoie os antebraços nas coxas, deixando os punhos pendurados para fora da borda.",
+    "Flexione lentamente os punhos para cima, trazendo a barra em direção ao corpo sem balançar o peso.",
+    "Faça uma pausa e contraia no topo, depois abaixe lentamente a barra de volta à posição inicial."
+  ],
+  "aliases": [
+    "barra inverso punho rosca"
+  ],
+  "sourceHash": {
+    "name": "420709a31f0d5c966d610acff1968e478ccff0468bf54e8e83b46ff5448795c7",
+    "instructions": "bd332dda726611001b58e9acc230c3217f75e8276d4666437cb7919f6934707c"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "cable-kneeling-triceps-extension",
+  "name": "Cable Kneeling Triceps Extension",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Attach a rope handle to a high pulley and kneel down facing the cable machine.",
+    "Grasp the rope with a neutral grip, palms facing each other, and bring your hands to the sides of your head.",
+    "Keep your elbows close to your head and your upper arms stationary throughout the exercise.",
+    "Extend your forearms by contracting your triceps until your arms are fully extended, squeezing your triceps at full extension.",
+    "Pause for a moment, then control the return as you slowly bend your elbows back to the starting position."
+  ],
+  "difficulty": 20,
+  "is_mobility": false,
+  "mode": "reps"
+}

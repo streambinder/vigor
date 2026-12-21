@@ -1,0 +1,16 @@
+{
+  "name": "Press de pecho sentado con banda elástica",
+  "instructions": [
+    "Siéntate en una silla o banco con la espalda recta, los pies planos en el suelo y los omóplatos retraídos.",
+    "Sujeta los agarres de la banda elástica en cada mano, con las palmas hacia abajo y los codos flexionados en un ángulo de 90 grados.",
+    "Extiende los brazos hacia adelante, presionando con el pecho para alejar la banda elástica de ti.",
+    "Pausa un momento al final del movimiento, luego vuelve lentamente a la posición inicial."
+  ],
+  "aliases": [
+    "resistencia banda sentado pecho press"
+  ],
+  "sourceHash": {
+    "name": "513494483f2e7f66fb1874b90d78174ec151601aadef44b343effadf2052b348",
+    "instructions": "86c0e3ab68155aa4c6e57ca2986cc958819fbe725f5f039f1c3d2c9bef514464"
+  }
+}

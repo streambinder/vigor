@@ -1,0 +1,16 @@
+{
+  "name": "한 다리 플란체",
+  "instructions": [
+    "팔을 곧게 편 상태로 손으로 몸을 지지하세요",
+    "한 다리를 몸 뒤로 완전히 펴세요",
+    "다른 무릎은 가슴 쪽으로 접어 유지하세요",
+    "수평 자세를 정해진 시간 동안 유지하세요"
+  ],
+  "aliases": [
+    "원 레그 플란체"
+  ],
+  "sourceHash": {
+    "name": "3ddd5df7b3603748367479473bb7be7e54e8584d45b9c2cc25413a13aafa67ba",
+    "instructions": "a9f7b1fe6c44b9e051bcbea269c91e6922bfb415a461305228c790c1cc18fcea"
+  }
+}

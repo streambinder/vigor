@@ -1,0 +1,19 @@
+{
+  "name": "Curl biceps allongé à la poulie",
+  "instructions": [
+    "Attache une barre droite à une poulie basse.",
+    "Allongé sur le dos sur un banc plat, pieds à plat au sol.",
+    "Saisis la barre en prise en supination, mains écartés à largeur d'épaules.",
+    "Tends complètement tes bras, en gardant tes coudes plaqués le long du corps.",
+    "En gardant tes bras immobiles et sans balancer le poids, expire et curl la barre vers tes épaules.",
+    "Pause un instant en haut, en contractant fort tes biceps.",
+    "Inspire et abaisse lentement la barre jusqu'à la position de départ, en tendant complètement tes bras."
+  ],
+  "aliases": [
+    "poulie allongé biceps curl"
+  ],
+  "sourceHash": {
+    "name": "1da1aebd98ed26822bc7eb6aab33fddd06935a96c97643610e22a2d6a9c65b23",
+    "instructions": "be6a33b5bfc98159523d2f89c76795732b1a95a5934169634ec76ca7e5f15ddd"
+  }
+}

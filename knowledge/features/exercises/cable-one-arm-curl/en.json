@@ -1,0 +1,32 @@
+{
+  "id": "cable-one-arm-curl",
+  "name": "Cable One Arm Curl",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand facing the cable machine with your feet shoulder-width apart.",
+    "Grasp the cable handle with an underhand grip, palm facing up.",
+    "Keep your elbow pinned at your side and slowly curl your forearm up towards your shoulder without swinging the weight.",
+    "Pause and squeeze at the top, then slowly lower your forearm back down to the starting position."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

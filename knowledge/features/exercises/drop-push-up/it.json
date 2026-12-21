@@ -1,0 +1,16 @@
+{
+  "name": "Drop Push Up",
+  "instructions": [
+    "Parti in posizione di plank alto con le mani leggermente più larghe della larghezza spalle, mantenendo il corpo in linea dritta.",
+    "Abbassa il petto verso terra, mantenendo i gomiti vicino al corpo a circa 45 gradi.",
+    "Quando il petto è appena sopra terra, lascia cadere rapidamente le ginocchia a terra.",
+    "Spingi per tornare alla posizione di partenza distendendo le braccia."
+  ],
+  "aliases": [
+    "caduta spinta su"
+  ],
+  "sourceHash": {
+    "name": "cb2ba4f5be84ad6907c05da0b232df14224c75b16e4bdda2d421289234af28f1",
+    "instructions": "3f4126f5df85d92669cd3d83d776f50230c29e2c79519def5ba0375d115c24c1"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Remada curvada com um braço e haltere",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, segurando um haltere em uma mão com a palma virada para o corpo.",
+    "Dobre levemente os joelhos e dobre pelo quadril para a frente, mantendo as costas retas e o core contraído.",
+    "Deixe o haltere pendurar reto para baixo em direção ao chão, com o braço totalmente estendido.",
+    "Puxe o haltere para cima em direção ao peitoral, mantendo o cotovelo junto ao corpo e contraindo as escápulas juntas.",
+    "Faça uma pausa por um momento no topo, depois lentamente abaixe o haltere de volta à posição inicial. Troque de lado e repita."
+  ],
+  "aliases": [
+    "halter um braço flexionado remada"
+  ],
+  "sourceHash": {
+    "name": "1bc3634233a821aa57a7344e59d7d1756af13840746cab1a123c53570173d7de",
+    "instructions": "ad38aaa8f08e87ed25138aa56c97c24bfe483d05172f3e2c709ff69c7e673d87"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Remada alta no TRX",
+  "instructions": [
+    "Fique de frente para o ponto de ancoragem e incline-se para trás segurando as manoplas, mantendo o peito alto.",
+    "Comece com os braços estendidos acima da cabeça em ângulo.",
+    "Puxe o corpo para cima liderando com os cotovelos altos, contraindo as escápulas juntas.",
+    "Desça com controle."
+  ],
+  "aliases": [
+    "trx alto remada"
+  ],
+  "sourceHash": {
+    "name": "e981d786224ae90bdb11fd6ccee4c409dd21990579a0486c3ca9bb6b6007212c",
+    "instructions": "96f89ffe78de77bde5abbb7650f72dbd6bf2dc71ac6e0c989706408abdc235f0"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Woodchop na polia de cima para baixo",
+  "instructions": [
+    "Coloque o cabo na posição alta",
+    "Fique de lado para a máquina segurando a manopla com as duas mãos",
+    "Puxe diagonalmente para baixo através do corpo até o quadril oposto",
+    "Controle o retorno e repita"
+  ],
+  "aliases": [
+    "cabo woodchop alto baixo"
+  ],
+  "sourceHash": {
+    "name": "e5171476c46f7ccada7fc0584c159b078fe0bc6f9dbb1f0d2790cdd1c9acad95",
+    "instructions": "92bae7a7b2059e37fb525427b891ee6b31121af609ab7789dbade19f8b843a10"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Rowing haut à la poulie (à genoux)",
+  "instructions": [
+    "Fixer une barre droite à une poulie à hauteur des pectoraux.",
+    "Se mettre à genoux devant la machine et saisir la barre en prise en pronation, mains écartées à largeur d'épaules.",
+    "S'asseoir sur les talons, poitrine sortie, dos droit et sangle abdominale engagée.",
+    "Tirer la barre vers le haut de l'abdomen, en contractant fort les omoplates l'une contre l'autre.",
+    "Faire une pause un instant, puis contrôler le retour en relâchant lentement la barre vers la position de départ."
+  ],
+  "aliases": [
+    "poulie haut tirage à genoux"
+  ],
+  "sourceHash": {
+    "name": "dd9fd1e2014125ab2db2adacbf5e24d24b0653dd7704b569343fef48cfcd5d63",
+    "instructions": "4cfe9e99e662c987cd2c7428f570e8c9d13a5a0e6e1487ec0894b1b6ef44e555"
+  }
+}

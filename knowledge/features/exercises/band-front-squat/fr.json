@@ -1,0 +1,16 @@
+{
+  "name": "Front squat avec élastique",
+  "instructions": [
+    "Debout sur l'élastique, tenez-le au niveau des épaules en position front rack, poitrine sortie et sangle abdominale gainée.",
+    "Descendez en squat avec les coudes hauts, en poussant les genoux vers l'extérieur au-dessus des orteils.",
+    "Gardez le buste droit pendant tout le mouvement.",
+    "Poussez dans les talons pour vous relever."
+  ],
+  "aliases": [
+    "élastique avant squat"
+  ],
+  "sourceHash": {
+    "name": "e0f01f3611288b6eff5149bc848552dab91af447adb7617cd2fb4f0c6fa4fba7",
+    "instructions": "fc039227f2d93081a248d8a054752f43e4cf74d20d4ab5f816aac3e8fb13a1aa"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "elbow-lift-reverse-push-up",
+  "name": "Elbow Lift - Reverse Push-Up",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "chest"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Lie face down on the ground with your legs extended and your hands directly under your shoulders.",
+    "Engage your core and press through your palms to lift your upper body off the ground, keeping your elbows close to your sides.",
+    "Pause at the top for a moment, squeezing your upper back muscles.",
+    "Slowly lower your body back down until your chest touches the floor."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

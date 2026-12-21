@@ -1,0 +1,18 @@
+{
+  "name": "Giro ruso",
+  "instructions": [
+    "Siéntate en el suelo con las rodillas flexionadas y los pies planos en el suelo.",
+    "Inclínate ligeramente hacia atrás, manteniendo la espalda recta, el pecho erguido y el core activado.",
+    "Mantén las manos juntas al frente del pecho, o sujeta un peso si lo deseas.",
+    "Levanta los pies del suelo y mantenlos fuera del suelo, equilibrándote sobre los isquiones.",
+    "Gira el torso a la derecha, rotando desde el torso en lugar de solo los brazos, llevando las manos o el peso hacia el lado derecho.",
+    "Pausa, luego gira el torso a la izquierda, llevando las manos o el peso hacia el lado izquierdo, y sigue alternando lados."
+  ],
+  "aliases": [
+    "russian giro"
+  ],
+  "sourceHash": {
+    "name": "296fe11408b91386b77427ac1a9818b3ed82ac19847b2674f6d5ab35b3b8427e",
+    "instructions": "9c6492f8ebbed93af44c695b315ab5571f70edc68da9d0ba38fae8240961ac4f"
+  }
+}

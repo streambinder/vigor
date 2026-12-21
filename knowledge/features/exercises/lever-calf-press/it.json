@@ -1,0 +1,19 @@
+{
+  "name": "Calf press a leva",
+  "instructions": [
+    "Regola il sedile della macchina a leva in modo che le spalle siano allineate con il cuscinetto della leva",
+    "Posiziona le punte dei piedi sul cuscinetto della leva, con i talloni che pendono oltre il bordo",
+    "Afferra le maniglie o i supporti laterali per la stabilità",
+    "Spingi il cuscinetto della leva verso il basso distendendo le caviglie, contraendo i muscoli dei polpacci",
+    "Fai una pausa per un momento nella posizione bassa del movimento",
+    "Torna lentamente alla posizione di partenza lasciando che i talloni risalgano",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "macchina polpaccio spinta"
+  ],
+  "sourceHash": {
+    "name": "ff5f4f1c477cbb05400e8aae7a47e2cd92b82aa14b11374f5ff6938c47b9e673",
+    "instructions": "79029785d6841dbbdec252b372fb58453135464b5ebda0bd7834d8187a942644"
+  }
+}

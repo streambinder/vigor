@@ -1,0 +1,17 @@
+{
+  "name": "Skier con bilanciere",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle e tieni un bilanciere davanti alle cosce con presa prona",
+    "Fletti leggermente le ginocchia e fletti le anche in avanti, mantenendo la schiena dritta e il petto in fuori",
+    "Solleva contemporaneamente il bilanciere verso le spalle mentre salti leggermente da terra",
+    "Quando raggiungi la parte alta del movimento, inverti rapidamente il movimento e abbassa il bilanciere fino alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "bilanciere skier"
+  ],
+  "sourceHash": {
+    "name": "1b123908c358720e2fd49f17d0759d8c63d2d28902e3dc2d87669223e11a8afc",
+    "instructions": "d93c010af392052eab48b716cbcdc66d2a43e8dc05d0b9614193d15456650ab3"
+  }
+}

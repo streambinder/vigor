@@ -1,0 +1,16 @@
+{
+  "name": "Sollevamento gambe alternato da seduto con bilanciere",
+  "instructions": [
+    "Siediti su una panca con la schiena dritta e tieni un bilanciere sulle cosce",
+    "Mantenendo le gambe dritte, solleva una gamba il più in alto possibile mantenendo l'altra gamba a terra",
+    "Abbassa la gamba sollevata e ripeti con l'altra gamba",
+    "Continua alternando le gambe per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "bilanciere seduto alternato gamba alzata"
+  ],
+  "sourceHash": {
+    "name": "883f0656abbadef3ca2500742334d06af0abb4758398b71400511a0fd0a80565",
+    "instructions": "81e1f8a9f5603163aa715b0ae48f6ba58949418f43c87e90ad1b17538d4ba8b3"
+  }
+}

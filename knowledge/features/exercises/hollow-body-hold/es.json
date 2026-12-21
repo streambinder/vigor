@@ -1,0 +1,16 @@
+{
+  "name": "Hollow body hold",
+  "instructions": [
+    "Túmbate boca arriba presionando la zona lumbar contra el suelo",
+    "Levanta los hombros y las piernas del suelo",
+    "Extiende los brazos por encima de la cabeza",
+    "Mantén la posición con la espalda presionada contra el suelo"
+  ],
+  "aliases": [
+    "hueco cuerpo isométrico"
+  ],
+  "sourceHash": {
+    "name": "034012d887cc9a176d8dc2c61238836372a4c2cdaadd4d646ad520aad98384a3",
+    "instructions": "cc61458df536c20ef7b683179b5c17151772dffd638c87fab220b3124b66ff89"
+  }
+}

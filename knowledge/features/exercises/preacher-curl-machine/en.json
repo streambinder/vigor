@@ -1,0 +1,30 @@
+{
+  "id": "preacher-curl-machine",
+  "name": "Preacher Curl Machine",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit with your arms resting on the preacher pad.",
+    "Curl the handles toward your shoulders without swinging the weight.",
+    "Squeeze your biceps at the top.",
+    "Lower the handles with control."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

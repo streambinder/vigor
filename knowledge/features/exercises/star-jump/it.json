@@ -1,0 +1,17 @@
+{
+  "name": "Salto a stella",
+  "instructions": [
+    "Stai in piedi con i piedi alla larghezza spalle e le braccia lungo i fianchi",
+    "Piega leggermente le ginocchia e salta in alto in modo esplosivo",
+    "Mentre salti, divarica le gambe ed estendi le braccia ai lati, formando una stella con il corpo",
+    "Atterra delicatamente sugli avampiedi con le ginocchia leggermente flesse",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "stella salto"
+  ],
+  "sourceHash": {
+    "name": "09b7e7a29474c93e32c5a8ff15a80c070f7d6be57cecdda416bda7354db1c4a0",
+    "instructions": "a8aee3aef05d9119f0350d86a3eaa2e590be49502f790a75b6109721f162cd9c"
+  }
+}

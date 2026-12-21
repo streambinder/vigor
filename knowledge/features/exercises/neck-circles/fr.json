@@ -1,0 +1,16 @@
+{
+  "name": "Cercles du cou",
+  "instructions": [
+    "Debout ou assis avec une bonne posture",
+    "Faire lentement des cercles avec la tête dans une direction",
+    "Faire des mouvements contrôlés et délibérés",
+    "Inverser la direction"
+  ],
+  "aliases": [
+    "cou cercles"
+  ],
+  "sourceHash": {
+    "name": "eae68040102dfbb6a9b9e36f67abdf47067529bac614d0fae7520f696c676e33",
+    "instructions": "2ac0e4c912e12c50beb30cfe1d52f83728584e14b8d4e8e341acc6a220546d92"
+  }
+}

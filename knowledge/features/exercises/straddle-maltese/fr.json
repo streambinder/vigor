@@ -1,0 +1,17 @@
+{
+  "name": "Maltese écarté",
+  "instructions": [
+    "Commencez suspendu à une paire d'anneaux avec les bras complètement tendus et le corps en ligne droite",
+    "Écartez largement les jambes, en formant une position écartée",
+    "Engagez la sangle abdominale et descendez lentement le corps jusqu'à ce que les bras soient parallèles au sol",
+    "Tenez cette position pendant quelques secondes, puis poussez pour revenir à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "écarté maltais"
+  ],
+  "sourceHash": {
+    "name": "c835b8d57fe3eef16036b7b3855041be459dc02c2fda3530fe51e6d4f6fa3223",
+    "instructions": "199bbe07d1faa793d33c8581db683bfae0ed77549d472d525c5796611a3273b2"
+  }
+}

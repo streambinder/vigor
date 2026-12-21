@@ -1,0 +1,16 @@
+{
+  "name": "Tirage haut avec haltères",
+  "instructions": [
+    "Tenez les haltères au niveau des cuisses",
+    "Tirez vers le haut de façon explosive en menant avec les coudes",
+    "Amenez les haltères à hauteur du menton",
+    "Redescendez de façon contrôlée"
+  ],
+  "aliases": [
+    "haltère haut traction"
+  ],
+  "sourceHash": {
+    "name": "d164ba0f552fcaad9c8f006f2db57990b1de73642ce614194071883164632c84",
+    "instructions": "a394af579775c9c93e543083313d7942204ee143d24b6c55bd514ee336e53db6"
+  }
+}

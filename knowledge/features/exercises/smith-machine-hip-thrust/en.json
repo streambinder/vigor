@@ -1,0 +1,31 @@
+{
+  "id": "smith-machine-hip-thrust",
+  "name": "Smith Machine Hip Thrust",
+  "equipment": [
+    "smith machine",
+    "bench"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "glutes"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit with your back against the bench and the bar over your hips, keeping your chin tucked.",
+    "Drive through your heels to lift your hips.",
+    "Squeeze your glutes at the top.",
+    "Lower with control."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Supino Reto com Pegada Fechada na Máquina Smith",
+  "instructions": [
+    "Ajuste a altura do assento e posicione-se no banco com os pés retos no chão e as escápulas retraídas.",
+    "Segure a barra com uma pegada fechada, um pouco mais fechada que a largura dos ombros.",
+    "Abaixe a barra em direção ao peitoral, mantendo os cotovelos junto ao corpo a 45 graus.",
+    "Faça uma pausa por um momento na posição inferior, depois empurre com o peitoral para empurrar a barra de volta à posição inicial."
+  ],
+  "aliases": [
+    "smith fechado pegada banco press"
+  ],
+  "sourceHash": {
+    "name": "2cd51ae36f88f0258782a8c269816416401ec2a31d59016dede807bf4f3e7be9",
+    "instructions": "76809fbd9d2c3f861d18361f095b59bd994abafdab96bd70240d33d4727a8c8b"
+  }
+}

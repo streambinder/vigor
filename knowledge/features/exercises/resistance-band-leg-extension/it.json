@@ -1,0 +1,18 @@
+{
+  "name": "Leg extension con banda elastica",
+  "instructions": [
+    "Fissa la banda elastica a un punto di ancoraggio solido e assicurarla intorno alla caviglia.",
+    "Stai in piedi rivolto verso il punto di ancoraggio con i piedi larghezza spalle.",
+    "Mantenendo il core contratto e la parte superiore del corpo stabile, estendi la gamba dritta davanti a te senza iperestendere il ginocchio.",
+    "Fai una pausa per un momento in alto e contrai i quadricipiti.",
+    "Riporta lentamente la gamba alla posizione di partenza, controllando la discesa.",
+    "Cambia gamba e ripeti."
+  ],
+  "aliases": [
+    "resistenza elastico gamba estensione"
+  ],
+  "sourceHash": {
+    "name": "6df3a75978d9cadd4535e6492ab2d84e32e50a0c813db6e42a13a6a059410385",
+    "instructions": "01c276db1ee49465e51ee8756431569e7b46ba41d5201e69a2c08638df8becbb"
+  }
+}

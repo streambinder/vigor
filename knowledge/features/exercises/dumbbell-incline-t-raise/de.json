@@ -1,0 +1,17 @@
+{
+  "name": "Kurzhantel-T-Heben auf der Schrägbank",
+  "instructions": [
+    "Stelle eine Schrägbank auf einen 45-Grad-Winkel ein und setze dich darauf mit einer Kurzhantel in jeder Hand, Handflächen nach innen",
+    "Lehne dich vor und lasse deine Arme gerade nach unten hängen, senkrecht zum Boden",
+    "Halte deine Arme gerade, hebe sie seitlich an, bis sie parallel zum Boden sind und eine 'T'-Form mit deinem Körper bilden",
+    "Mache oben eine Pause für einen Moment, senke dann deine Arme langsam zurück nach unten in die Startposition",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "Kurzhantel schräg t Heben"
+  ],
+  "sourceHash": {
+    "name": "8dd1ca34c91a3ca64994e006f65bd5cfb31aaa7cfe8ccb6e7e8e390009829876",
+    "instructions": "a1a55c32bc7fffef4c4a0cdac8326c5e692c1b67978c8688a73b2a0c235e28c2"
+  }
+}

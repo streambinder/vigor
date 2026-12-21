@@ -1,0 +1,17 @@
+{
+  "name": "Squat con bilanciere (in ginocchio)",
+  "instructions": [
+    "Mettiti in ginocchio a terra con le ginocchia a larghezza anche e le punte dei piedi rivolte in avanti.",
+    "Posiziona un bilanciere sulle spalle, impugnandolo con presa prona e le mani leggermente più larghe della larghezza spalle.",
+    "Attiva il core e mantieni il petto sollevato mentre abbassi lentamente il corpo flettendo le ginocchia, mantenendo la schiena dritta.",
+    "Continua ad abbassarti finché le cosce sono parallele al pavimento, o il più in basso possibile in modo confortevole.",
+    "Fai una pausa per un momento in basso, poi spingi dai talloni per tornare alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere squat ginocchia"
+  ],
+  "sourceHash": {
+    "name": "bb153f6cc61d214fcee2f63d6ae65593be16d8ddb80d7229cfc5d8cc8b65bdba",
+    "instructions": "321af71b171efd390f4904dd01b23a73043c0b6ac4e49885359282ad385ceb3c"
+  }
+}

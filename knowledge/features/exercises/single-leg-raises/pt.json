@@ -1,0 +1,16 @@
+{
+  "name": "Elevação com Uma Perna",
+  "instructions": [
+    "Deite-se de costas com as pernas estendidas",
+    "Mantenha uma perna no chão",
+    "Levante a outra perna até a vertical, mantendo-a reta",
+    "Abaixe com controle sem tocar o chão e repita"
+  ],
+  "aliases": [
+    "unilateral perna elevações"
+  ],
+  "sourceHash": {
+    "name": "6e37c13bb11b777e9155e2484aa1a0bee711ba07e03341593e012828a9cfb0bd",
+    "instructions": "2b2266755254516f4e44699a2e8427643d4d195c3c7335a8b908c655ee8c7072"
+  }
+}

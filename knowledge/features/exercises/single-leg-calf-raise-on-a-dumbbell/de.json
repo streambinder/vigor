@@ -1,0 +1,17 @@
+{
+  "name": "Einbeiniges Wadenheben (auf einer Kurzhantel)",
+  "instructions": [
+    "Stehe mit deinen Füßen hüftbreit auseinander und halte eine Kurzhantel in einer Hand.",
+    "Hebe einen Fuß vom Boden ab und balanciere auf dem anderen Fuß.",
+    "Hebe langsam deine Ferse so hoch wie möglich mithilfe deiner Wadenmuskeln.",
+    "Mache oben eine Pause und spanne deine Wade an.",
+    "Kontrolliere das Absenken, während du deine Ferse langsam zurück zu einer vollständigen Dehnung unten absenkst, dann wechsle zum anderen Bein."
+  ],
+  "aliases": [
+    "einseitig Bein Wade Heben Kurzhantel"
+  ],
+  "sourceHash": {
+    "name": "75298afbe554c4696ee5ca8e3604ba8511e4284e25a66b4325eef2b84c65401b",
+    "instructions": "8020f518dda92f83189c2b61584c777d869f63e607f03dd7c20492ae74ff194f"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Supino inclinado com um braço e haltere",
+  "instructions": [
+    "Ajuste o banco inclinado para um ângulo de 45 graus.",
+    "Sente-se no banco com as costas contra a almofada, pés retos no chão e escápulas retraídas.",
+    "Segure um haltere em uma mão com pegada por cima, apoiando-o no ombro.",
+    "Empurre pelo peitoral para empurrar o haltere para cima e para longe do corpo, estendendo totalmente o braço.",
+    "Faça uma pausa por um momento no topo, depois controle o retorno enquanto lentamente abaixa o haltere até a posição inicial.",
+    "Repita pelo número desejado de repetições, depois troque para o outro braço."
+  ],
+  "aliases": [
+    "halter um braço inclinado peito press"
+  ],
+  "sourceHash": {
+    "name": "09ce637d7a525e293b7fce734124b43fccd1087e8e3bb6639727385e36435a8d",
+    "instructions": "f9d6553bfcfb08dc8b8c07cf7af53d19a9a5c8ae40c3fea8661721775903b288"
+  }
+}

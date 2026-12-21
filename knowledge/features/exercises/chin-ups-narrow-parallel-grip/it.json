@@ -1,0 +1,16 @@
+{
+  "name": "Trazione supina (presa parallela stretta)",
+  "instructions": [
+    "Appenditi a una sbarra per trazioni con una presa parallela stretta, palmi rivolti verso di te, partendo da un dead hang.",
+    "Attiva i muscoli del dorso e tira il corpo verso la sbarra, portando il petto verso la sbarra e mantenendo i gomiti vicini al corpo.",
+    "Continua a tirare finché il mento è sopra la sbarra.",
+    "Fai una pausa per un momento in alto, poi controlla la discesa mentre abbassi lentamente il corpo fino alla posizione di partenza."
+  ],
+  "aliases": [
+    "mento su stretto parallelo presa"
+  ],
+  "sourceHash": {
+    "name": "e2b3479bdc6e4ae3ab63e9a7f0c874fa52c475f54867ca9e10dad783be9015a8",
+    "instructions": "bbd926c266263ff51ed0eb19679f6bab9be4bdefcef96ccc9fcb5b1233049b7d"
+  }
+}

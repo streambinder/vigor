@@ -1,0 +1,34 @@
+{
+  "id": "arch-body-circle",
+  "name": "Arch-Body Circle",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "core",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Core",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "core",
+    "glutes"
+  ],
+  "instructions": [
+    "Lie face down in an arch hold (superman position)",
+    "Rotate body in a circle while maintaining the arch",
+    "Use arms and legs to drive the circular motion",
+    "Complete circles in both directions"
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "either"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Relevé de jambes vertical (sur barres parallèles)",
+  "instructions": [
+    "Se suspendre aux barres parallèles, bras complètement tendus et corps droit",
+    "Engager la sangle abdominale et soulever les jambes devant, en les gardant tendues",
+    "Continuer à soulever jusqu'à ce que les jambes soient parallèles au sol ou légèrement plus haut",
+    "Pause un instant en haut, puis abaisser lentement les jambes pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "vertical jambe élévation parallèle barres"
+  ],
+  "sourceHash": {
+    "name": "30cb8f2db852a4660748dbbd8e1f8abe5d858c585763dd99f56cfd92ac5329ba",
+    "instructions": "1796b72e6d5206ddd3d1dacf08cfbf1eb290f9329a77a65acc0050c6a6f74eda"
+  }
+}

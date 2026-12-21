@@ -1,0 +1,31 @@
+{
+  "id": "barbell-standing-wide-grip-biceps-curl",
+  "name": "Barbell Standing Wide Grip Biceps Curl",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and hold a barbell with an underhand grip, hands wider than shoulder-width apart.",
+    "Keep your back straight and your elbows pinned close to your torso.",
+    "Exhale and curl the barbell up toward your shoulders without swinging, keeping your upper arms stationary.",
+    "Pause for a moment at the top, squeezing your biceps.",
+    "Inhale and slowly lower the barbell back to the starting position, fully extending your arms."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

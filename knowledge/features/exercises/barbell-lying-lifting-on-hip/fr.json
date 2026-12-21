@@ -1,0 +1,17 @@
+{
+  "name": "Relevé allongé avec barre (sur les hanches)",
+  "instructions": [
+    "Allongez-vous à plat sur le dos sur un banc, les pieds à plat au sol et les genoux fléchis",
+    "Tenez la barre en prise en pronation et placez-la sur les hanches",
+    "En engageant les fessiers, soulevez les hanches du banc jusqu'à ce que le corps forme une ligne droite des genoux aux épaules",
+    "Marquez une pause un instant en haut, puis descendez lentement les hanches pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "barre allongé soulèvement hanche"
+  ],
+  "sourceHash": {
+    "name": "aab282a9bb6cfcc8718dc337ef0b08c2fa44603ef2f9a1641589755180425fdc",
+    "instructions": "bba3153999f9b02df6021123245568696932a685627dac0dc844f9ddf54f9460"
+  }
+}

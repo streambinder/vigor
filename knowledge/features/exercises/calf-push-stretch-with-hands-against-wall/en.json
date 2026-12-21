@@ -1,0 +1,30 @@
+{
+  "id": "calf-push-stretch-with-hands-against-wall",
+  "name": "Calf Push Stretch With Hands Against Wall",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand facing a wall with your feet hip-width apart",
+    "Place your hands against the wall at shoulder height",
+    "Step back with one foot, keeping your heel on the ground and your leg straight",
+    "Bend your front knee slightly and lean forward, feeling a stretch in your calf",
+    "Hold the stretch for 20-30 seconds",
+    "Switch legs and repeat the stretch"
+  ],
+  "difficulty": 20,
+  "is_mobility": true,
+  "mode": "duration"
+}

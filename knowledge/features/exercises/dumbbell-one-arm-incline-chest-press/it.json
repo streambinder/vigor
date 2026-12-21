@@ -1,0 +1,18 @@
+{
+  "name": "Panca inclinata a un braccio con manubrio",
+  "instructions": [
+    "Regola la panca inclinata a un angolo di 45 gradi.",
+    "Siediti sulla panca con il dorso contro il cuscinetto, i piedi piatti sul pavimento e le scapole retratte.",
+    "Tieni un manubrio in una mano con presa prona, appoggiandolo sulla spalla.",
+    "Spingi dal petto per spingere il manubrio in alto e lontano dal corpo, distendendo completamente il braccio.",
+    "Fai una pausa per un momento in alto, poi controlla il ritorno mentre abbassi lentamente il manubrio alla posizione di partenza.",
+    "Ripeti per le ripetizioni desiderate, poi passa all'altro braccio."
+  ],
+  "aliases": [
+    "manubrio un braccio inclinato petto spinta"
+  ],
+  "sourceHash": {
+    "name": "09ce637d7a525e293b7fce734124b43fccd1087e8e3bb6639727385e36435a8d",
+    "instructions": "f9d6553bfcfb08dc8b8c07cf7af53d19a9a5c8ae40c3fea8661721775903b288"
+  }
+}

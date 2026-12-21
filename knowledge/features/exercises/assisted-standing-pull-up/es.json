@@ -1,0 +1,18 @@
+{
+  "name": "Dominada asistida de pie",
+  "instructions": [
+    "Ajusta la máquina con el peso y la altura deseados.",
+    "Ponte de pie frente a la máquina con los pies a la anchura de los hombros.",
+    "Agarra las asas con agarre prono, un poco más ancho que a la anchura de los hombros.",
+    "Activa los dorsales y los bíceps y elévate hacia las asas, llevando los codos hacia abajo y atrás.",
+    "Haz una pausa un momento arriba, apretando los músculos de la espalda.",
+    "Bájate lentamente de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "asistido de pie jalón arriba"
+  ],
+  "sourceHash": {
+    "name": "ab53ced08133873e5383f3dc9f1b76c2a1ae1a9719e35f454ec8842392da05d9",
+    "instructions": "4f72a25ff2e14e010e9f0c0e94115f36a2a06e385ed8a2cb867fae004bb50e59"
+  }
+}

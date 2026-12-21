@@ -1,0 +1,16 @@
+{
+  "name": "Buenos días con barra",
+  "instructions": [
+    "Colócate de pie con los pies a la anchura de los hombros y la barra apoyada sobre la parte superior de la espalda.",
+    "Manteniendo la espalda plana y el core activado, haz bisagra de cadera con las rodillas ligeramente flexionadas, empujando los glúteos hacia atrás como si intentaras tocar la pared detrás de ti con los glúteos.",
+    "Baja el torso hasta que esté paralelo al suelo, sintiendo un estiramiento en los isquiotibiales.",
+    "Haz una pausa un momento, luego aprieta los glúteos y empuja las caderas hacia adelante para volver a la posición inicial."
+  ],
+  "aliases": [
+    "barra good morning"
+  ],
+  "sourceHash": {
+    "name": "39785822a0d40f74ace6b9e03d150014c159715ef23057aa93a052f4b6d191d0",
+    "instructions": "7c135d1a9747d44e43473054285cdee7c24f95b6aaac5cb5dbb954521934abc2"
+  }
+}

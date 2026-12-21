@@ -1,0 +1,16 @@
+{
+  "name": "Unterstützte Kurzhantel Kniebeuge",
+  "instructions": [
+    "Stelle dich mit schulterbreit auseinander gestellten Füßen hin und halte eine Kurzhantel in jeder Hand seitlich am Körper.",
+    "Halte deine Brust raus und deinen Core angespannt und senke deinen Körper langsam, indem du deine Knie beugst und deine Hüften nach hinten schiebst, wobei du deine Knie über deine Zehen nach außen drückst.",
+    "Senke weiter, bis deine Oberschenkel parallel zum Boden sind, oder so tief, wie du bequem gehen kannst.",
+    "Mache unten einen Moment Pause und drücke dann über deinen gesamten Fuß, um zur Startposition zurückzukehren."
+  ],
+  "aliases": [
+    "Kurzhantel gestützt Kniebeuge"
+  ],
+  "sourceHash": {
+    "name": "30a7972727ec7a504a5d2508042d1e4674919030229626642e839e649754557e",
+    "instructions": "206f587075f9f01127429b6ebd54c65a55babf38dc0f3e6c8e104b05f672361a"
+  }
+}

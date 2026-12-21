@@ -1,0 +1,40 @@
+{
+  "id": "one-arm-chin-up",
+  "name": "One Arm Chin-Up",
+  "equipment": [
+    "pull-up bar"
+  ],
+  "type": "bodyweight",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Stand facing a pull-up bar with your feet shoulder-width apart.",
+    "Reach up and grab the bar with an underhand grip, one hand on the bar and the other holding your wrist for support.",
+    "Hang from the bar with your arm fully extended, keeping your body straight and your core engaged.",
+    "Pull yourself up by bending your elbow and squeezing your back muscles, pulling your chest toward the bar.",
+    "Continue until your chin is above the bar, then slowly lower yourself back to the starting position.",
+    "Switch arms and repeat."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps",
+  "patterns": [
+    "overhead-hanging"
+  ]
+}

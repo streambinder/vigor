@@ -1,0 +1,17 @@
+{
+  "name": "Sprungkniebeuge",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander.",
+    "Senke deinen Körper in eine Kniebeuge-Position, indem du deine Knie beugst und deine Hüften nach hinten schiebst.",
+    "Springe explosiv vom Boden, strecke deine Hüften, Knie und Sprunggelenke, halte dabei deine Brust raus.",
+    "Bringe in der Luft schnell deine Arme nach vorne für Balance.",
+    "Lande sanft auf den Fußballen mit gebeugten Knien und gehe sofort in die nächste Wiederholung."
+  ],
+  "aliases": [
+    "Sprung Kniebeuge"
+  ],
+  "sourceHash": {
+    "name": "777496ce2b74520e1af128940113a8b0947f4795ba43d8516b3165f6f673dc49",
+    "instructions": "9d98c920ffa57f5fe1cb50760976a63217471ca6128034e3b46be8964f2c4dcf"
+  }
+}

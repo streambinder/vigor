@@ -1,0 +1,17 @@
+{
+  "name": "Sentadilla dividida en suspensión",
+  "instructions": [
+    "Ponte de pie de espaldas a un entrenador en suspensión con los pies a la anchura de los hombros.",
+    "Extiende una pierna hacia adelante y coloca la parte superior del pie en el soporte para pies del entrenador en suspensión.",
+    "Activa el core y mantén el pecho erguido mientras flexionas la pierna de apoyo y bajas a una zancada, empujando la rodilla hacia afuera en línea sobre los dedos de los pies.",
+    "Empuja con el talón para volver a la posición inicial.",
+    "Cambia de pierna y repite."
+  ],
+  "aliases": [
+    "suspendido dividido sentadilla"
+  ],
+  "sourceHash": {
+    "name": "693a6f210ea51a5decd355ba0eb769ab0748ac67f7a0cfff574f780631700b11",
+    "instructions": "6df7f651d180da771bcee4b94ce0538222ba12aeba1bddaafd5ab42ed04df05f"
+  }
+}

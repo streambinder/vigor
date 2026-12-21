@@ -1,0 +1,17 @@
+{
+  "name": "Front squat con bilanciere",
+  "instructions": [
+    "Stai in piedi con i piedi alla larghezza spalle, punte dei piedi leggermente rivolte in fuori.",
+    "Tieni il bilanciere davanti alle spalle, appoggiato sulla clavicola e sui deltoidi anteriori con i gomiti alti.",
+    "Contrai il core e mantieni il petto in fuori mentre ti siedi dritto in basso tra le gambe, spingendo le anche indietro e flettendo le ginocchia.",
+    "Abbassati finché le cosce sono parallele al suolo, o più in basso che puoi comodamente.",
+    "Pausa per un momento in basso, poi spingi da tutto il piede per tornare alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere frontale squat"
+  ],
+  "sourceHash": {
+    "name": "7b978ea5873388ba1ad8ea58271b3d3978a692a9b4d89ad566ea7154bb539f2d",
+    "instructions": "f829c22319ca2c09bce3b27c0366f842bd83e08b8b8443a522fd1e0ba045681c"
+  }
+}

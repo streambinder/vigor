@@ -1,0 +1,17 @@
+{
+  "name": "Press de hombros en máquina de polea",
+  "instructions": [
+    "Ajusta la máquina de polea para que los agarres estén a la altura de los hombros.",
+    "Ponte de pie de espaldas a la máquina con los pies a la anchura de los hombros, activa el core y aprieta los glúteos.",
+    "Agarra los agarres con un agarre prono y llévalos hasta el nivel de los hombros, con los codos flexionados y apuntando hacia afuera.",
+    "Empuja los agarres recto hacia arriba hasta que tus brazos estén totalmente extendidos por encima de la cabeza.",
+    "Haz una pausa por un momento en la parte superior, luego controla el descenso mientras bajas lentamente los agarres de vuelta al nivel de los hombros."
+  ],
+  "aliases": [
+    "polea hombro press"
+  ],
+  "sourceHash": {
+    "name": "4c36162a126a81e5d98cd2b564bca2ef266e9745b87fe0a54db16ff624d68026",
+    "instructions": "f87bddde5ad32c8a0ce3d9f79d87f3b2d614d23272359c3e9d0d4ca503764e16"
+  }
+}

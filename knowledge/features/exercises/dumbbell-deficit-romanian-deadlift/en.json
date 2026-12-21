@@ -1,0 +1,35 @@
+{
+  "id": "dumbbell-deficit-romanian-deadlift",
+  "name": "Dumbbell Deficit Romanian Deadlift",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes",
+    "back"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "back"
+  ],
+  "instructions": [
+    "Stand on a platform holding dumbbells close to your body.",
+    "Push your hips back with a flat back to perform the Romanian deadlift with an extended range of motion.",
+    "Lower the dumbbells past your toes, keeping them close to your body.",
+    "Drive your hips forward to return to standing and squeeze your glutes at lockout."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "cable-incline-triceps-extension",
+  "name": "Cable Incline Triceps Extension",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Adjust the cable machine to a low pulley position and attach a straight bar.",
+    "Stand facing away from the machine with your feet shoulder-width apart.",
+    "Grasp the bar with an overhand grip and extend your arms straight overhead.",
+    "Lean forward slightly, keeping your back straight and core engaged.",
+    "Bend your elbows and lower the bar behind your head with control, keeping your upper arms close to your ears.",
+    "Pause for a moment, then extend your arms back to the starting position, squeezing your triceps at full extension."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

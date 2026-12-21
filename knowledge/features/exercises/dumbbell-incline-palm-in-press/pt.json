@@ -1,0 +1,19 @@
+{
+  "name": "Supino inclinado com halteres com palmas viradas uma para a outra",
+  "instructions": [
+    "Ajuste um banco inclinado em um ângulo de 45 graus",
+    "Sente-se no banco com um haltere em cada mão, palmas viradas uma para a outra",
+    "Apoie os pés firmemente no chão e mantenha as costas retas contra o banco",
+    "Comece com os halteres na altura dos ombros, cotovelos flexionados e palmas viradas uma para a outra",
+    "Empurre os halteres para cima e para longe do corpo, estendendo totalmente os braços",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente os halteres de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter inclinado palma press"
+  ],
+  "sourceHash": {
+    "name": "415cc955faee45fd87d2b0d216a6eacd7bc86f648d13c9e7a0387834279f5d16",
+    "instructions": "13fb15c5beb48e38ad13bd348eceaa5c077295e46e3d8c4a574902079a859c91"
+  }
+}

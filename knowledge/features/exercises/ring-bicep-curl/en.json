@@ -1,0 +1,30 @@
+{
+  "id": "ring-bicep-curl",
+  "name": "Ring Bicep Curl",
+  "equipment": [
+    "rings"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Set the rings at shoulder height.",
+    "Lean back holding the rings with palms up, keeping your elbows pinned at your sides.",
+    "Curl your body toward the rings by bending your elbows and squeeze at the top.",
+    "Lower with control."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

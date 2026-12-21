@@ -1,0 +1,36 @@
+{
+  "id": "barbell-one-arm-floor-press",
+  "name": "Barbell One Arm Floor Press",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "chest",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Lie flat on your back on the floor with your knees bent and feet flat on the ground",
+    "Hold the barbell with one hand, palm facing up, and extend your arm straight up over your chest",
+    "Slowly lower the barbell towards your chest, keeping your elbow close to your body",
+    "Pause for a moment at the bottom, then push the barbell back up to the starting position",
+    "Repeat for the desired number of repetitions, then switch arms"
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

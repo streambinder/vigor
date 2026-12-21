@@ -1,0 +1,33 @@
+{
+  "id": "cat-cow-stretch",
+  "name": "Cat-Cow Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "core"
+  ],
+  "movementPattern": [
+    "Mobility"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "back",
+    "core"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Start on all fours with hands under shoulders and knees under hips",
+    "For Cow: Inhale, drop your belly toward the floor, lift your chest and tailbone, and look up",
+    "For Cat: Exhale, round your spine toward the ceiling, tuck your tailbone, and drop your head",
+    "Flow smoothly between the two positions, syncing movement with breath",
+    "Continue for 10-15 repetitions or 30-60 seconds"
+  ],
+  "difficulty": 15,
+  "is_mobility": true,
+  "mode": "duration"
+}

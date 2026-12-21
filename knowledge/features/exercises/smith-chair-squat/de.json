@@ -1,0 +1,18 @@
+{
+  "name": "Smith Stuhl-Kniebeuge",
+  "instructions": [
+    "Stelle die Stange der Smith-Maschine auf eine bequeme Höhe ein.",
+    "Stehe mit schulterbreit auseinander stehenden Füßen und Zehen leicht nach außen gedreht.",
+    "Platziere die Stange über deinen oberen Rücken, auf deinen Traps ruhend.",
+    "Spanne deinen Core an und halte deine Brust raus, während du dich langsam durch Beugen deiner Knie und Hüften absenkst und deine Knie über deine Zehen nach außen drückst.",
+    "Senke dich weiter ab, bis deine Oberschenkel parallel zum Boden sind, oder so tief, wie du bequem gehen kannst.",
+    "Mache kurz Pause, dann drücke über deinen ganzen Fuß, um zur Startposition zurückzukehren."
+  ],
+  "aliases": [
+    "smith Stuhl Kniebeuge"
+  ],
+  "sourceHash": {
+    "name": "682c11b7c45eac9da7931f44ad8d175d75424744614aa45abfc009619c84db2b",
+    "instructions": "52b2a0d6736a30f854361478c081aea896965051aebe5658a23e108aa224546c"
+  }
+}

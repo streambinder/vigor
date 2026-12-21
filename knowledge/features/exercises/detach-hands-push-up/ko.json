@@ -1,0 +1,13 @@
+{
+  "name": "디태치 핸즈 푸시업",
+  "instructions": [
+    "기본 푸시업 자세에서 시작하세요",
+    "몸을 바닥까지 완전히 내리세요",
+    "양손을 바닥에서 잠시 들어 올리세요",
+    "손을 다시 내려놓고 다시 밀어 올리세요"
+  ],
+  "sourceHash": {
+    "name": "a8ccfbcc4a1b87dae1db4ad507a195499e98124a4ccc58d47c3ec803f2f2413d",
+    "instructions": "67e65beb579b1e1fe0dbeb2646105daa9ede60a04496d180066129a4a9d963cb"
+  }
+}

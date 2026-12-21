@@ -1,0 +1,18 @@
+{
+  "name": "Curl interno de pie en polea",
+  "instructions": [
+    "Ponte de pie frente a una máquina de polea con los pies a la anchura de los hombros.",
+    "Agarra el agarre de la polea con agarre supino, palmas hacia arriba.",
+    "Mantén los codos cerca de los lados del cuerpo y la parte superior de los brazos inmóvil.",
+    "Exhala y haz curl con el agarre de la polea hacia los hombros, contrayendo los bíceps sin balancear el peso.",
+    "Haz una pausa por un momento en la parte superior del movimiento, apretando los bíceps.",
+    "Inhala y baja lentamente el agarre de la polea de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "polea de pie interno curl"
+  ],
+  "sourceHash": {
+    "name": "e7534e2bff00bbde98ca674e325291ae05aad3cd45458cd6017da970f74b7d87",
+    "instructions": "e33e34d96fb845da58a88211a4e53574c29126d9bece3e4f96a79bdb6a4ff31f"
+  }
+}

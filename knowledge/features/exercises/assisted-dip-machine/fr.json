@@ -1,0 +1,16 @@
+{
+  "name": "Machine à dips assistés",
+  "instructions": [
+    "Mettez-vous à genoux sur la plateforme et saisissez les poignées à dips.",
+    "Descendez votre corps avec l'assistance de la plateforme jusqu'à ce que vos bras soient parallèles, en gardant vos coudes dirigés en arrière.",
+    "Poussez pour tendre vos bras.",
+    "Réduisez l'assistance à mesure que votre force s'améliore."
+  ],
+  "aliases": [
+    "assisté dips machine"
+  ],
+  "sourceHash": {
+    "name": "bcb71fdd648c8a01c6a13960c0e683628868999e9604ce358c101870617c3af4",
+    "instructions": "b3c673c96eddf614b1a28a09246646d3391288d10c5a52fabc11c25a9557932f"
+  }
+}

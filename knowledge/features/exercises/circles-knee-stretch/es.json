@@ -1,0 +1,16 @@
+{
+  "name": "Estiramiento de rodillas en círculos",
+  "instructions": [
+    "Ponte de pie con tus pies a la anchura de los hombros y tus manos en tus caderas",
+    "Flexiona tus rodillas ligeramente y levanta tus talones del suelo, equilibrándote sobre las puntas de tus pies",
+    "Manteniendo tus rodillas flexionadas, rota tus rodillas en un movimiento circular, primero en sentido horario y luego en sentido antihorario",
+    "Realiza el movimiento el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "círculos rodilla estiramiento"
+  ],
+  "sourceHash": {
+    "name": "ca9148a912dc725c02bc92cd7f13982dc08a566f2c8cfc2efc1fda5bdc452178",
+    "instructions": "dfc2cb00dc018bb0e09a15c7080a73fcb1f455b64fe3a3962a4eb3911961dce8"
+  }
+}

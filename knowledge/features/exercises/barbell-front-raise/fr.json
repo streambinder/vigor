@@ -1,0 +1,16 @@
+{
+  "name": "Élévation frontale à la barre",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules.",
+    "Tenez une barre devant les cuisses avec une prise en pronation.",
+    "Gardez les bras tendus et levez la barre vers l'avant et vers le haut sans la balancer jusqu'à hauteur d'épaules.",
+    "Faites une pause un instant en haut, puis descendez lentement la barre pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "barre avant élévation"
+  ],
+  "sourceHash": {
+    "name": "dc39b5bf19b221b2cd6551769da7651e17a3af9037aa29cd8736bedcb1a85e85",
+    "instructions": "de583a1a78ea29c04fdd974e58ffa6ae02c92e5636910aea51d51d2d20f2bf76"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "elevated-pike-to-planche",
+  "name": "Elevated Pike To Planche",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest",
+    "triceps",
+    "core"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest",
+    "core"
+  ],
+  "instructions": [
+    "Start in elevated pike position with feet on a box",
+    "Lean forward shifting weight over hands",
+    "Transition toward a planche-like horizontal position",
+    "Return to pike position and repeat"
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "either",
+  "patterns": [
+    "overhead-pressing"
+  ]
+}

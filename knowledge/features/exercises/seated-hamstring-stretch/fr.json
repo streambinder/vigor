@@ -1,0 +1,16 @@
+{
+  "name": "Étirement des ischio-jambiers assis",
+  "instructions": [
+    "S'asseoir avec une jambe tendue, l'autre pied contre l'intérieur de la cuisse",
+    "Tendre les mains vers le pied tendu",
+    "Garder le dos aussi droit que possible",
+    "Tenir et changer de jambe"
+  ],
+  "aliases": [
+    "assis ischio-jambier étirement"
+  ],
+  "sourceHash": {
+    "name": "e5fb7f9b7495da5b979ba2f70571dd32b7afc84eecda788434f9e6bdda61c1cb",
+    "instructions": "e1d8ee9e3958a534d73102e9df39d5f555b4b2535f0f022a2195abd42979c26c"
+  }
+}

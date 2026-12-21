@@ -1,0 +1,17 @@
+{
+  "name": "Split squat en suspension",
+  "instructions": [
+    "Se tenir debout dos à des sangles de suspension avec les pieds écartés à largeur d'épaules.",
+    "Tendre une jambe devant et placer le dessus du pied dans l'étrier des sangles de suspension.",
+    "Gainer la sangle abdominale et garder la poitrine sortie en pliant la jambe d'appui et en descendant en fente, en poussant le genou vers l'extérieur dans l'alignement des orteils.",
+    "Pousser dans le talon pour revenir à la position de départ.",
+    "Changer de jambe et répéter."
+  ],
+  "aliases": [
+    "suspendu fendu squat"
+  ],
+  "sourceHash": {
+    "name": "693a6f210ea51a5decd355ba0eb769ab0748ac67f7a0cfff574f780631700b11",
+    "instructions": "6df7f651d180da771bcee4b94ce0538222ba12aeba1bddaafd5ab42ed04df05f"
+  }
+}

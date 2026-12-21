@@ -1,0 +1,17 @@
+{
+  "name": "Développé au sol à un bras avec barre",
+  "instructions": [
+    "Allongez-vous à plat sur le dos au sol, les genoux fléchis et les pieds à plat au sol",
+    "Tenez la barre d'une main, la paume vers le haut, et tendez le bras droit vers le haut au-dessus des pectoraux",
+    "Descendez lentement la barre vers les pectoraux, en gardant le coude près du corps",
+    "Marquez une pause un instant en bas, puis poussez la barre vers le haut pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité, puis changez de bras"
+  ],
+  "aliases": [
+    "barre un bras sol développé"
+  ],
+  "sourceHash": {
+    "name": "0a3016becca0ad9bdaa30c80131422571f6d090051084b8824bbb21f39fc0f3f",
+    "instructions": "b35af449fc29c342e94d0532906bf451550df6c77ee29b5923abb3298bd9945a"
+  }
+}

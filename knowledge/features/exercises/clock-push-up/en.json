@@ -1,0 +1,34 @@
+{
+  "id": "clock-push-up",
+  "name": "Clock Push-Up",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "chest",
+    "arms"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders",
+    "arms"
+  ],
+  "instructions": [
+    "Start in a high plank position with your hands directly under your shoulders and your body in a straight line.",
+    "Lower your body towards the ground by bending your elbows at about 45 degrees, keeping them close to your sides.",
+    "As you lower, rotate your body to the left, extending your left arm straight out to the side.",
+    "Push back up to the starting position while rotating your body to the center.",
+    "Repeat the push-up, this time rotating your body to the right and extending your right arm out to the side.",
+    "Continue alternating sides with each repetition."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "杰弗逊弯举",
+  "instructions": [
+    "站在平台上，在身前握住一个轻重量。",
+    "逐节向前卷动脊柱，让重量悬垂，不要摆动它。",
+    "在底部伸过脚趾，保持重量静止悬垂。",
+    "向上卷回，逐节反向重复该动作。"
+  ],
+  "aliases": [
+    "jefferson 弯举"
+  ],
+  "sourceHash": {
+    "name": "86e097aadbff36e7e34b13972ee725dfbc1cc2da5ed502eaf69601314f193bd9",
+    "instructions": "31c5fe6d30653a5f3b7c7d6aa79d8987b03e2410cab57aa32b7f1416a405b4a4"
+  }
+}

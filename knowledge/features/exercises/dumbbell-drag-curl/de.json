@@ -1,0 +1,16 @@
+{
+  "name": "Kurzhantel Drag Curl",
+  "instructions": [
+    "Halte Kurzhanteln seitlich am Körper.",
+    "Curle, indem du die Kurzhanteln an deinem Körper nach oben ziehst, ohne das Gewicht zu schwingen.",
+    "Lasse deine Ellenbogen sich nach hinten bewegen, während du curlst, und spanne oben an.",
+    "Senke, indem du die Kurzhanteln an deinem Körper nach unten ziehst."
+  ],
+  "aliases": [
+    "Kurzhantel Ziehen Curl"
+  ],
+  "sourceHash": {
+    "name": "62cc4bf4a0a9b113cc287e0603e12268a82a1579d5e941cf751217a78cc4be3a",
+    "instructions": "26e6844a2b6986689c64f3357144bfd0857a8eb093b8b88231511d9c9fafa9b7"
+  }
+}

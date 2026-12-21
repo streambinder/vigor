@@ -1,0 +1,17 @@
+{
+  "name": "Patada de tríceps a un brazo sentado con mancuerna",
+  "instructions": [
+    "Siéntate en un banco con los pies planos en el suelo y sujeta una mancuerna en una mano",
+    "Inclina el torso hacia adelante desde la cintura, mantén la espalda recta y paralela al suelo",
+    "Extiende el brazo recto hacia atrás, manteniendo el codo pegado al cuerpo",
+    "Haz una pausa un momento en la parte superior, luego baja lentamente la mancuerna de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones, luego cambia de brazo"
+  ],
+  "aliases": [
+    "mancuerna sentado un brazo patada"
+  ],
+  "sourceHash": {
+    "name": "f9b154f9941b460f270748eb74bb893482d634e682843725c7b0fd677179b587",
+    "instructions": "78ce77a6727c9e8cd7f172fa38ccc8598a079fc269bb9aded3890e62f881b392"
+  }
+}

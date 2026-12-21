@@ -1,0 +1,16 @@
+{
+  "name": "Pike-Liegestütz an Ringen",
+  "instructions": [
+    "Stelle die Ringe tief zum Boden ein und greife sie in einer Pike-Position mit hohen Hüften.",
+    "Halte deine Beine gerade, deine Hüften erhöht und deinen Core während der gesamten Bewegung angespannt.",
+    "Senke deinen Kopf zwischen den Ringen ab, indem du deine Ellenbogen beugst, und halte sie bei etwa 45 Grad.",
+    "Drücke dich kontrolliert zurück zur Pike-Startposition nach oben."
+  ],
+  "aliases": [
+    "Ring Pike Drücken hoch"
+  ],
+  "sourceHash": {
+    "name": "f7f2e49de3b77a560d56589462a54ea9e7158a475b3f15006835a37820adab7c",
+    "instructions": "95123766d161753d197da5ca5c8af09270c55686aa39ce74a290d4f2038e9424"
+  }
+}

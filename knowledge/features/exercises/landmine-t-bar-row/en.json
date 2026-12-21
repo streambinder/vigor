@@ -1,0 +1,32 @@
+{
+  "id": "landmine-t-bar-row",
+  "name": "Landmine T-Bar Row",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Straddle the barbell facing the anchor point.",
+    "Hinge forward with your chest tall and grab the bar with both hands.",
+    "Row the bar to your chest, squeezing your shoulder blades together.",
+    "Lower the bar with control."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

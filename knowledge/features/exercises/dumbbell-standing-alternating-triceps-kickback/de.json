@@ -1,0 +1,17 @@
+{
+  "name": "Abwechselnder Trizeps-Kickback stehend mit Kurzhanteln",
+  "instructions": [
+    "Stehe mit schulterbreit auseinander stehenden Füßen und halte eine Kurzhantel in jeder Hand.",
+    "Beuge deine Knie leicht und beuge dich aus der Hüfte nach vorne, halte deinen Rücken gerade.",
+    "Halte deine Ellenbogen eng am Körper und strecke einen Arm gerade nach hinten.",
+    "Mache eine Pause und spanne deinen Trizeps bei vollständiger Streckung an, kontrolliere dann die Rückkehr, während du die Kurzhantel langsam zur Startposition absenkst.",
+    "Wiederhole mit dem anderen Arm und wechsle mit jeder Wiederholung die Seite ab."
+  ],
+  "aliases": [
+    "Kurzhantel stehend abwechselnd Trizeps Kickback"
+  ],
+  "sourceHash": {
+    "name": "714bfc45c22978120322d4b621b9b3829a66a346ae5b8625e610ff80081a3ef6",
+    "instructions": "1e81ee857ff4965d7f186d4247894f1d185b221a86a0b4b7c9c387791c2ef755"
+  }
+}

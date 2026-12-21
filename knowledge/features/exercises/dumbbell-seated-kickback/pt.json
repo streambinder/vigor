@@ -1,0 +1,18 @@
+{
+  "name": "Kickback de tríceps sentado com halteres",
+  "instructions": [
+    "Sente-se em um banco com os pés planos no chão e segure um haltere em cada mão",
+    "Flexione levemente os joelhos e incline-se para a frente pelos quadris, mantendo as costas retas",
+    "Traga os braços superiores próximos ao corpo e mantenha os cotovelos flexionados em um ângulo de 90 graus",
+    "Estenda os braços retos para trás, contraindo os tríceps no topo do movimento",
+    "Faça uma pausa por um momento, depois abaixe lentamente os halteres de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter sentado coice"
+  ],
+  "sourceHash": {
+    "name": "835e885f5542dcfb7d673e2fd1819a789e303fc3eac6b1646b392ba8341807cf",
+    "instructions": "c0b88474126f83e696672d82e383ae7cd7f7cc54b2b01128ef994b479fb5cf98"
+  }
+}

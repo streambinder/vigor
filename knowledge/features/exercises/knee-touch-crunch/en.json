@@ -1,0 +1,28 @@
+{
+  "id": "knee-touch-crunch",
+  "name": "Knee Touch Crunch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie flat on your back with your knees bent, feet flat on the ground, and your lower back on the floor.",
+    "Place your hands behind your head with your elbows pointing outwards.",
+    "Engaging your abs, exhale as you curl your shoulders and lift your shoulder blades off the ground, reaching your right hand towards your left knee.",
+    "Return to the starting position, then repeat reaching your left hand towards your right knee, continuing to alternate sides."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

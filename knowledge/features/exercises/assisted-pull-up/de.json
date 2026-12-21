@@ -1,0 +1,17 @@
+{
+  "name": "Unterstützter Klimmzug",
+  "instructions": [
+    "Stelle die Maschine auf deine gewünschten Gewichts- und Höheneinstellungen ein.",
+    "Greife die Griffe im Obergriff, etwas weiter als schulterbreit auseinander.",
+    "Hänge in einem Dead Hang mit vollständig gestreckten Armen, angespannten Schultern und Füßen vom Boden abgehoben.",
+    "Spanne deine Rückenmuskeln an und ziehe deinen Körper zu den Griffen hoch, ziehe deine Ellenbogen nach unten und hinten eng am Körper, bis dein Kinn über den Griffen ist.",
+    "Mache oben einen Moment Pause, senke dann deinen Körper langsam mit voller Kontrolle zurück in die Startposition."
+  ],
+  "aliases": [
+    "unterstützt Zug hoch"
+  ],
+  "sourceHash": {
+    "name": "c30a0b508cb330a107280929ebee3aee14db7b796b92799f183fa668726c7011",
+    "instructions": "7c434e781260372788766bdd94402213a950178674b7162fed5ac55d23fb53ab"
+  }
+}

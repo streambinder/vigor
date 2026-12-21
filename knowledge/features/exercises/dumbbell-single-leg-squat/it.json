@@ -1,0 +1,18 @@
+{
+  "name": "Squat a una gamba con manubri",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle, tenendo un manubrio in ogni mano, e contrai il core per l'equilibrio.",
+    "Distendi una gamba in avanti e mantienila sollevata dal pavimento per tutto l'esercizio.",
+    "Fletti la gamba in appoggio e controlla lentamente la discesa, abbassando il corpo come se ti sedessi indietro su una sedia con il ginocchio in appoggio che segue la direzione delle punte dei piedi.",
+    "Mantieni il petto in fuori e la schiena dritta.",
+    "Pausa per un momento in basso, poi spingi dal tallone per tornare alla posizione di partenza.",
+    "Cambia gamba e ripeti."
+  ],
+  "aliases": [
+    "manubrio singolo gamba squat"
+  ],
+  "sourceHash": {
+    "name": "371a0ef78962bf5663ed80252c03af47772fb9650a8a08e156ddb3fd678daaf8",
+    "instructions": "87d3f1883af17a9d06bbacdadc43162df86cb7770738bad72a5e5b4adaed421c"
+  }
+}

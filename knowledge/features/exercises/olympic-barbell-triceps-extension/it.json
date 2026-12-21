@@ -1,0 +1,16 @@
+{
+  "name": "Estensione per tricipiti con bilanciere olimpico",
+  "instructions": [
+    "Stai in piedi con piedi alla larghezza spalle e afferra il bilanciere con presa prona.",
+    "Solleva il bilanciere sopra la testa, distendendo completamente le braccia.",
+    "Mantenendo le braccia superiori vicino alla testa, lentamente abbassa il bilanciere dietro la testa piegando i gomiti, controllando il ritorno.",
+    "Fai una pausa per un momento, poi distendi le braccia di nuovo sopra la testa, contraendo i tricipiti in completa estensione."
+  ],
+  "aliases": [
+    "olimpico bilanciere tricipiti estensione"
+  ],
+  "sourceHash": {
+    "name": "a00613dec66956b49df9632c099bc3d8e087b14a5e855df94b3eb6289d7c8c6e",
+    "instructions": "96b5bdfad4523d76e125587f634044e5cab7def42ea89a0cc8e4f69699c9be34"
+  }
+}

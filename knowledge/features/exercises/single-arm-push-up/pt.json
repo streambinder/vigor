@@ -1,0 +1,16 @@
+{
+  "name": "Flexão de Braço com Um Braço",
+  "instructions": [
+    "Comece em posição de flexão de braço com as mãos afastadas na largura dos ombros e uma mão um pouco mais afastada que a outra, mantendo o corpo em linha reta.",
+    "Contraia o core, desloque o peso para um lado e levante o braço oposto do chão, estendendo-o reto para o lado enquanto desce dobrando os cotovelos em cerca de 45 graus até o peitoral tocar o chão.",
+    "Empurre pelo peitoral e pelos tríceps para levantar o corpo de volta à posição inicial, abaixando o braço estendido de volta ao chão.",
+    "Repita, alternando o braço que você estende a cada repetição."
+  ],
+  "aliases": [
+    "unilateral braço empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "0f351ec5e3c39d1f9ec7fa7f93bf7052e18156f74ddc5a263d6cc4d5024798fd",
+    "instructions": "d6dcfb8f6204d6b7e4b26a7eaa9396958916faf5fa19b54e5981d2008f60e253"
+  }
+}

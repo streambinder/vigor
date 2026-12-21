@@ -1,0 +1,16 @@
+{
+  "name": "Squat Smith",
+  "instructions": [
+    "Réglez la barre de la machine Smith à une hauteur adaptée à votre squat.",
+    "Tenez-vous debout, pieds écartés à largeur d'épaules, orteils légèrement tournés vers l'extérieur.",
+    "Placez-vous sous la barre, en la posant sur le haut des trapèzes et les épaules, et saisissez-la légèrement plus large que la largeur d'épaules.",
+    "Engagez la sangle abdominale, dérackez la barre et reculez pour dégager le rack.",
+    "En gardant la poitrine sortie et le dos droit, fléchissez au niveau des hanches et des genoux en poussant les genoux vers l'extérieur au-dessus des orteils.",
+    "Descendez jusqu'à ce que vos cuisses soient parallèles au sol ou légèrement en dessous.",
+    "Marquez une brève pause en bas, puis poussez dans les talons pour revenir à la position de départ."
+  ],
+  "sourceHash": {
+    "name": "3effa4181d2f6330a59027c814bfcacfa18c506882bc5c53811ef387fe99e240",
+    "instructions": "4bbabc6fea0ed0b19f97b365ee0c3030b09d70781dde383a09a1512122e53360"
+  }
+}

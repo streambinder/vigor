@@ -1,0 +1,18 @@
+{
+  "name": "Lever Umgekehrtes T-Bar-Rudern",
+  "instructions": [
+    "Stelle die Sitzhöhe und die Position der Fußplatte an der Hebelmaschine ein.",
+    "Setze dich auf die Maschine mit deiner Brust gegen das Polster und deinen Füßen flach auf der Fußplatte.",
+    "Greife die Griffe im Obergriff, etwas weiter als schulterbreit auseinander.",
+    "Halte deinen Rücken gerade, deine Brust aufrecht und spanne deinen Core an.",
+    "Ziehe die Griffe zu deiner Brust und spanne deine Schulterblätter zusammen.",
+    "Mache oben eine Pause für einen Moment, löse dann langsam und strecke deine Arme zurück in die Startposition."
+  ],
+  "aliases": [
+    "Maschine umgekehrt t Stange Rudern"
+  ],
+  "sourceHash": {
+    "name": "96960f752fe98acd34fda1df67b011baf753c9e205c9a67715db0414115ea3dd",
+    "instructions": "33214004ada65f6623ae3fec75ca56c128875b429f287cf99e6a228078c1dc9e"
+  }
+}

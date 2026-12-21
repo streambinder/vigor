@@ -1,0 +1,16 @@
+{
+  "name": "Extension du dos sur ballon de gym bras tendus",
+  "instructions": [
+    "Placer la Swiss ball au sol et s'allonger sur le ventre dessus, avec les hanches posées sur le ballon et les pieds contre un mur pour la stabilité.",
+    "Tendre les bras tendus devant, paumes vers le bas.",
+    "Engager la sangle abdominale et lentement lever le haut du corps du ballon, en charnière aux hanches sans hyperextension et en gardant le dos droit et le cou aligné avec la colonne vertébrale.",
+    "Pause un instant en haut, en contractant fort les fessiers, puis lentement redescendre le haut du corps à la position de départ."
+  ],
+  "aliases": [
+    "ballon dos extension bras étendu"
+  ],
+  "sourceHash": {
+    "name": "0d8cefd2ff3bf7fea6eebd2a1cb738c7a2bc68807dfc83857a71d5ef3ee81617",
+    "instructions": "3425e92a1b5ad50880dd07ad9c89212dc0371ba7ffc8ffabfac0280f0a5757a5"
+  }
+}

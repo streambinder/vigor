@@ -1,0 +1,36 @@
+{
+  "id": "hanging-straight-twisting-leg-hip-raise",
+  "name": "Hanging Straight Twisting Leg Hip Raise",
+  "equipment": [
+    "pull-up bar"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Hang from a pull-up bar with your arms fully extended and your legs straight",
+    "Engage your core and lift your legs up towards your chest, keeping them straight",
+    "Once your legs are parallel to the ground, twist your hips to one side, bringing your legs towards that side",
+    "Pause for a moment, then return to the starting position",
+    "Repeat the movement, but this time twist your hips to the opposite side",
+    "Continue alternating sides for the desired number of repetitions"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps",
+  "patterns": [
+    "overhead-hanging"
+  ]
+}

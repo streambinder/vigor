@@ -1,0 +1,16 @@
+{
+  "name": "Arnold press con kettlebell",
+  "instructions": [
+    "Stai in piedi con i piedi alla larghezza spalle, tenendo un kettlebell in ciascuna mano all'altezza delle spalle con i palmi rivolti verso di te",
+    "Contrai il core e spingi i kettlebell sopra la testa, ruotando i palmi in avanti mentre distendi le braccia",
+    "Fai una pausa in alto nel movimento, poi abbassa lentamente i kettlebell per tornare alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "kettlebell arnold spinta"
+  ],
+  "sourceHash": {
+    "name": "acaba7725c3712aea0ee14420c3b8a68873a5e2d77c7e7827595e2905ed8ecd3",
+    "instructions": "ad0081c2cdb2d5fe76d79fc1da3dd81687491b68a0e4f9ad1578accbbe085a60"
+  }
+}

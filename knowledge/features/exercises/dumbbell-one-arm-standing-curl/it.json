@@ -1,0 +1,18 @@
+{
+  "name": "Curl in piedi con manubrio a un braccio",
+  "instructions": [
+    "Stai eretto con un manubrio in una mano, palmo rivolto in avanti e braccio completamente disteso.",
+    "Mantenendo la parte superiore del braccio ferma e il gomito bloccato lungo il fianco, espira e solleva il peso verso l'alto contraendo i bicipiti, senza far oscillare il peso.",
+    "Continua a sollevare il manubrio finché i bicipiti sono completamente contratti e il manubrio è all'altezza delle spalle.",
+    "Mantieni la posizione contratta per una breve pausa mentre contrai i bicipiti.",
+    "Inspira e abbassa lentamente il manubrio tornando alla posizione di partenza.",
+    "Ripeti, poi cambia braccio."
+  ],
+  "aliases": [
+    "manubrio un braccio in piedi curl"
+  ],
+  "sourceHash": {
+    "name": "95b9d87931df7e0d486644a5536f9324c4fb2d89d71a7274d82b22deb9d5cb1f",
+    "instructions": "d28d664d7e112944b1126dda33f71124bc9881987759a84fc3f449aabe79405a"
+  }
+}

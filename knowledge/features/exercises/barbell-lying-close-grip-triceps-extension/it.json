@@ -1,0 +1,17 @@
+{
+  "name": "Estensione per tricipiti da sdraiato con bilanciere presa stretta",
+  "instructions": [
+    "Sdraiati supino su una panca con i piedi piatti sul pavimento e la testa all'estremità della panca.",
+    "Afferra il bilanciere con una presa stretta, mani larghezza spalle, palmi rivolti in alto.",
+    "Distendi completamente le braccia, sollevando il bilanciere sopra il petto e contraendo i tricipiti a completa estensione.",
+    "Mantenendo le braccia ferme, abbassa lentamente il bilanciere verso la fronte flettendo i gomiti.",
+    "Fai una pausa per un momento in basso, poi distendi le braccia per tornare alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere sdraiato stretto presa tricipiti estensione"
+  ],
+  "sourceHash": {
+    "name": "ed25e17ab180d9c9d6dba429fa2511eb255fb3353bc8e37e23afe8e6352df326",
+    "instructions": "7746cec19f95742525b757f0a2c438b2cf44b66d23b09dc93c4e0d8adcc59dc5"
+  }
+}

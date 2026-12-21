@@ -1,0 +1,17 @@
+{
+  "name": "Hebel-Bizepscurl",
+  "instructions": [
+    "Stelle die Sitzhöhe ein und sitze auf der Maschine mit deinem Rücken gegen das Polster.",
+    "Greife die Griffe mit Untergriff, Handflächen nach oben, halte deine Ellenbogen eng seitlich am Körper.",
+    "Atme aus und curle die Griffe nach oben, ohne das Gewicht zu schwingen, und kontrahiere deinen Bizeps.",
+    "Pausiere an der oberen Position und spanne deinen Bizeps an.",
+    "Atme ein und senke die Griffe langsam zurück zur Startposition, strecke deine Arme vollständig."
+  ],
+  "aliases": [
+    "Maschine Bizeps Curl"
+  ],
+  "sourceHash": {
+    "name": "c9d101862369a386e4ee1a717db9264a29246a4ae4d1c2d25b0b442753c6d78e",
+    "instructions": "d009d56a2cfecdcfc23c5f4006d584faf0cbe2962b9d355595de2aa37bc34915"
+  }
+}

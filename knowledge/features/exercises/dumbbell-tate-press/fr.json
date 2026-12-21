@@ -1,0 +1,16 @@
+{
+  "name": "Tate press avec haltères",
+  "instructions": [
+    "Asseyez-vous sur un banc plat, un haltère dans chaque main, paumes face à face",
+    "Levez les haltères à hauteur d'épaules, puis tournez les poignets de façon à ce que les paumes soient tournées vers l'extérieur",
+    "Poussez les haltères vers le haut jusqu'à ce que les bras soient complètement tendus, puis abaissez-les jusqu'à hauteur d'épaules",
+    "Tournez les poignets pour revenir à la position de départ et répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère tate développé"
+  ],
+  "sourceHash": {
+    "name": "873f75dffa2da3095214d517619357018f83a73ff387b5419069b46dd6aaecbb",
+    "instructions": "d346e5934d2537b1a339099a5b7c24b14827253eaf173ef5849cce3389d492da"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Burpee avec haltères",
+  "instructions": [
+    "Commencez debout, pieds écartés à largeur d'épaules et un haltère dans chaque main",
+    "Descendez le corps en position de squat en plaçant les haltères au sol devant vous",
+    "Lancez les pieds en arrière en position de pompe, en gardant le corps en ligne droite",
+    "Faites une pompe en fléchissant les coudes et en descendant les pectoraux vers le sol",
+    "Sautez pour ramener les pieds vers les mains, en atterrissant en position de squat",
+    "Levez-vous de façon explosive en soulevant les haltères du sol et en les amenant aux épaules",
+    "Poussez les haltères au-dessus de la tête en tendant complètement les bras",
+    "Redescendez les haltères aux épaules et répétez toute la séquence pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère burpee"
+  ],
+  "sourceHash": {
+    "name": "31b0f58b3b4ff0ce3fa9be768dfb494398b5ad7881450adba9b400799490f986",
+    "instructions": "6f19c1d148a249109ba14a93d9a4d6f7ff7cce3242567e8d57453041291ba267"
+  }
+}

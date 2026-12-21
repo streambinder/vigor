@@ -1,0 +1,19 @@
+{
+  "name": "Agachamento com salto e afundo reverso com barra",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, segurando uma barra sobre a parte superior das costas, peito alto e abdômen travado.",
+    "Abaixe para um agachamento flexionando os joelhos e empurrando os quadris para trás, empurrando os joelhos para fora sobre os dedos dos pés.",
+    "Suba explosivamente, empurrando por todo o pé e saltando o mais alto que conseguir.",
+    "Aterrisse suavemente sobre os pés e imediatamente dê um passo para trás com uma perna para um afundo reverso.",
+    "Abaixe até a coxa da frente ficar paralela ao chão, mantendo as costas retas.",
+    "Empurre pelo calcanhar da frente para voltar à posição inicial.",
+    "Repita a sequência de salto e afundo com a outra perna, continuando a alternar as pernas."
+  ],
+  "aliases": [
+    "barra agachamento salto step posterior avanço"
+  ],
+  "sourceHash": {
+    "name": "43f39d10235e41889fb460d8d34f10d5146a7808c99f1a208b6ad702d0f9ab4b",
+    "instructions": "0aad6f8a5b8bcf205d83920401aa1c0b8a9cb14f0069238996df4454d5353305"
+  }
+}

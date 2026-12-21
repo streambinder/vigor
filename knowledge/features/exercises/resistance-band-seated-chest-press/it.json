@@ -1,0 +1,16 @@
+{
+  "name": "Chest press da seduto con banda elastica",
+  "instructions": [
+    "Siediti su una sedia o una panca con la schiena dritta, i piedi piatti sul pavimento e le scapole retratte.",
+    "Tieni le maniglie della banda elastica in ciascuna mano, con i palmi rivolti in basso e i gomiti flessi a un angolo di 90 gradi.",
+    "Estendi le braccia in avanti, spingendo attraverso il petto per allontanare la banda elastica da te.",
+    "Fai una pausa per un momento alla fine del movimento, poi torna lentamente alla posizione di partenza."
+  ],
+  "aliases": [
+    "resistenza elastico seduto petto spinta"
+  ],
+  "sourceHash": {
+    "name": "513494483f2e7f66fb1874b90d78174ec151601aadef44b343effadf2052b348",
+    "instructions": "86c0e3ab68155aa4c6e57ca2986cc958819fbe725f5f039f1c3d2c9bef514464"
+  }
+}

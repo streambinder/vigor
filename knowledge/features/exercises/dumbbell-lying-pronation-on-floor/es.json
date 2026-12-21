@@ -1,0 +1,18 @@
+{
+  "name": "Pronación tumbado en el suelo con mancuernas",
+  "instructions": [
+    "Túmbate en el suelo boca abajo con los brazos extendidos rectos al frente, sujetando una mancuerna en cada mano",
+    "Gira las palmas para que queden hacia abajo, hacia el suelo",
+    "Manteniendo los brazos rectos, levanta las mancuernas del suelo contrayendo los antebrazos",
+    "Sigue levantando hasta que los antebrazos estén totalmente contraídos y las mancuernas estén a la altura de los hombros",
+    "Mantén un momento y luego baja lentamente las mancuernas de nuevo a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna tumbado pronación suelo"
+  ],
+  "sourceHash": {
+    "name": "6e27575ab1c7f57d46ef3b4634130558725b5a3777dd8856971a238aad56c5a1",
+    "instructions": "359f22a548a74a3ef8a2db0aac95cae4bd33a6553b7fa31a9424dcf7703697f8"
+  }
+}

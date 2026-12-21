@@ -1,0 +1,17 @@
+{
+  "name": "Thruster con bilanciere",
+  "instructions": [
+    "Inizia in piedi con i piedi a larghezza spalle, tenendo un bilanciere all'altezza delle spalle con presa prona",
+    "Abbassati in posizione di squat flettendo le ginocchia e spingendo le anche indietro",
+    "Quando raggiungi la posizione bassa dello squat, spingi in modo esplosivo dai talloni per alzarti in piedi, spingendo contemporaneamente il bilanciere sopra la testa",
+    "Abbassa il bilanciere all'altezza delle spalle mentre ti abbassi di nuovo in posizione di squat",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "bilanciere thruster"
+  ],
+  "sourceHash": {
+    "name": "df184c6ea997c9f88bea089aa7579869ae27c07e44987ef99a5fc5ded836ac29",
+    "instructions": "ac93f632cd69a5900f4353eb8060208e7de2e92398c0f6b9e2ba2fdd9d259cab"
+  }
+}

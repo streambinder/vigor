@@ -1,0 +1,16 @@
+{
+  "name": "Étirement des genoux en cercles",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules et les mains sur les hanches",
+    "Fléchissez légèrement vos genoux et décollez vos talons du sol, en équilibre sur l'avant des pieds",
+    "En gardant vos genoux fléchis, faites pivoter vos genoux en mouvement circulaire, d'abord dans le sens des aiguilles d'une montre, puis dans le sens inverse",
+    "Effectuez le mouvement pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "cercles genou étirement"
+  ],
+  "sourceHash": {
+    "name": "ca9148a912dc725c02bc92cd7f13982dc08a566f2c8cfc2efc1fda5bdc452178",
+    "instructions": "dfc2cb00dc018bb0e09a15c7080a73fcb1f455b64fe3a3962a4eb3911961dce8"
+  }
+}

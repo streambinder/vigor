@@ -1,0 +1,16 @@
+{
+  "name": "Flexion latérale haltère",
+  "instructions": [
+    "Tenez-vous debout bien droit avec les pieds écartés à largeur d'épaules et tenez un haltère dans une main, en le laissant pendre le long du corps",
+    "En gardant le dos droit et la sangle abdominale engagée, penchez-vous lentement sur le côté au niveau de la taille vers le côté opposé à l'haltère, en abaissant la charge aussi loin que vous le pouvez confortablement",
+    "Faites une pause un instant, puis revenez lentement à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité, puis changez de côté et répétez"
+  ],
+  "aliases": [
+    "haltère latéral flexion"
+  ],
+  "sourceHash": {
+    "name": "aa026b0ccf2d6d13b4f3de4ee1acfe27c543fd5006a58f279f9e111151d8a0b6",
+    "instructions": "f7e99405708eea78d2a6ea7066268d48045781e45abdf4d48a5ea27c72a4cc70"
+  }
+}

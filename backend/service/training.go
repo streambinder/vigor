@@ -1168,6 +1168,16 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		}
 	}
 
+	var snapshotIDs []string
+	for i := range training.Routines {
+		for j := range training.Routines[i].Blocks {
+			for k := range training.Routines[i].Blocks[j].Activities {
+				snapshotIDs = append(snapshotIDs,
+					training.Routines[i].Blocks[j].Activities[k].ExerciseID)
+			}
+		}
+	}
+	localizer := newExerciseLocalizer(requestorProfile.Language, snapshotIDs)
 	for i := range training.Routines {
 		for j := range training.Routines[i].Blocks {
 			for k := range training.Routines[i].Blocks[j].Activities {
@@ -1176,8 +1186,9 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 				if err := database.Knowledge.First(&exercise, "id = ?", activity.ExerciseID).Error; err != nil {
 					log.Error().Err(err).Str("exercise", activity.ExerciseID).Msg("failed to query exercise from database")
 				}
-				activity.Name = exercise.Name
-				if exerciseJSON, err := json.Marshal(exercise); err == nil {
+				snapshot := localizer.localize(exercise)
+				activity.Name = snapshot.Name
+				if exerciseJSON, err := json.Marshal(snapshot); err == nil {
 					activity.Detail = exerciseJSON
 				}
 			}

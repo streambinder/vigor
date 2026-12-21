@@ -1,0 +1,16 @@
+{
+  "name": "Soulevé de terre avec élastique",
+  "instructions": [
+    "Se tenir debout sur l'élastique, pieds à largeur de hanches.",
+    "Tenir l'élastique à deux mains au niveau des cuisses, en le gardant près du corps.",
+    "Pousser les hanches en arrière avec le dos plat, en faisant la charnière aux hanches et en abaissant les mains vers le sol.",
+    "Pousser dans les talons pour se relever et contracter fort les fessiers au verrouillage."
+  ],
+  "aliases": [
+    "élastique soulevé de terre"
+  ],
+  "sourceHash": {
+    "name": "b1b8edc456374a78144ef650a40760cacd83233c292773e2d8830c3785d49e8a",
+    "instructions": "e5e266299fdad0dd76bafd45ec8bdd11cafb2ebddc10e55768cc6ee9611cc4ab"
+  }
+}

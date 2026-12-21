@@ -1,0 +1,16 @@
+{
+  "name": "Flexión pliométrica",
+  "instructions": [
+    "Empieza en posición de plancha alta con las manos ligeramente más anchas que la anchura de los hombros.",
+    "Baja el pecho hasta tocar el suelo flexionando los codos a 45 grados, manteniendo el cuerpo en línea recta.",
+    "Empuja explosivamente desde el suelo, usando los músculos del pecho para impulsar la parte superior del cuerpo fuera del suelo.",
+    "Aterriza suavemente con las manos de vuelta en la posición inicial."
+  ],
+  "aliases": [
+    "plyo empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "013991dfced3d6e79c6160294acaaf027a12bd96851d31e554e755d05251a241",
+    "instructions": "370ffc7d7d5ee2f5345b7f3d5b7eea0d0c6203f7f8d17f1900c54cab53f79f69"
+  }
+}

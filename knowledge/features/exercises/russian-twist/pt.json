@@ -1,0 +1,18 @@
+{
+  "name": "Torção russa",
+  "instructions": [
+    "Sente-se no chão com os joelhos dobrados e os pés retos no chão.",
+    "Incline-se levemente para trás, mantendo as costas retas, peito alto e core contraído.",
+    "Segure as mãos juntas na frente do peitoral, ou segure um peso se desejar.",
+    "Levante os pés do chão e mantenha-os fora do chão, equilibrando-se nos ossos de sentar.",
+    "Gire o torso para a direita, girando a partir do torso em vez de apenas dos braços, trazendo as mãos ou o peso em direção ao lado direito.",
+    "Faça uma pausa, depois gire o torso para a esquerda, trazendo as mãos ou o peso em direção ao lado esquerdo, e continue alternando os lados."
+  ],
+  "aliases": [
+    "russian rotação"
+  ],
+  "sourceHash": {
+    "name": "296fe11408b91386b77427ac1a9818b3ed82ac19847b2674f6d5ab35b3b8427e",
+    "instructions": "9c6492f8ebbed93af44c695b315ab5571f70edc68da9d0ba38fae8240961ac4f"
+  }
+}

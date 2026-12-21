@@ -1,0 +1,16 @@
+{
+  "name": "Soulevé de terre jambes tendues avec haltères",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, en tenant un haltère dans chaque main en prise en pronation.",
+    "En gardant le dos droit et la sangle abdominale engagée, faites une charnière aux hanches et abaissez les haltères vers le sol, en gardant les jambes presque tendues avec une légère flexion des genoux.",
+    "Abaissez les haltères jusqu'à ressentir un étirement dans les ischio-jambiers.",
+    "Contractez fort les fessiers et poussez dans les talons pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "haltère raide jambe soulevé de terre"
+  ],
+  "sourceHash": {
+    "name": "e2d7e5db7ce915b19d425f9f8da98e98dc33267fbcc6627558eae67d3c4dd0ff",
+    "instructions": "50c35e1b4ae940e98801b0d263095fb4ab883b797ed2652066148305d8bde730"
+  }
+}

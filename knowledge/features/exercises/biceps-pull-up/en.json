@@ -1,0 +1,38 @@
+{
+  "id": "biceps-pull-up",
+  "name": "Biceps Pull-Up",
+  "equipment": [
+    "pull-up bar"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "arms",
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [
+    "back",
+    "shoulders"
+  ],
+  "instructions": [
+    "Hang from a pull-up bar with your palms facing away from you and your hands shoulder-width apart, starting from a dead hang.",
+    "Engage your core and pull yourself up by bending your elbows, pulling your elbows down and back and bringing your chest towards the bar.",
+    "Pause at the top of the movement.",
+    "Slowly lower yourself back down to the starting position, controlling the descent."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps",
+  "patterns": [
+    "overhead-hanging"
+  ]
+}

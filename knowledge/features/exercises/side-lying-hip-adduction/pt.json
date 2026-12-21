@@ -1,0 +1,16 @@
+{
+  "name": "Adução de Quadril Deitado de Lado",
+  "instructions": [
+    "Deite-se de lado com as pernas retas e empilhadas uma sobre a outra.",
+    "Coloque o braço de baixo sob a cabeça para apoio.",
+    "Contraia os adutores e levante a perna de cima o mais alto possível sem girar os quadris ou inclinar para trás.",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente a perna de volta à posição inicial, depois troque de lado."
+  ],
+  "aliases": [
+    "lateral deitado quadril adução"
+  ],
+  "sourceHash": {
+    "name": "87bf0c06ef76219b53462cb46f8eba279a385dc087b1774da1118ea18df6f3b5",
+    "instructions": "d750914bf81e37f9e311d270d08f844352c4690490f8f3947db24a9327ff70b6"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "kettlebell-double-snatch",
+  "name": "Kettlebell Double Snatch",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "olympic_weightlifting"
+  ],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a kettlebell in each hand at arm's length in front of your thighs.",
+    "Bend your knees slightly and hinge forward at the hips, keeping your back flat and chest up.",
+    "In one explosive motion, extend your hips, knees, and ankles, and simultaneously pull the kettlebells up towards your shoulders, keeping them close to your body.",
+    "As the kettlebells reach shoulder level, rotate your wrists and punch them overhead, fully extending your arms to lock out overhead.",
+    "Lower the kettlebells back down to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

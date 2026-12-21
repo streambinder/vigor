@@ -1,0 +1,17 @@
+{
+  "name": "Pullover com haltere",
+  "instructions": [
+    "Deite-se reto em um banco com a cabeça em uma extremidade e os pés no chão",
+    "Segure um haltere com as duas mãos e estenda os braços retos acima do peitoral",
+    "Mantendo uma leve flexão nos cotovelos, abaixe lentamente o haltere atrás da cabeça até sentir um alongamento no peitoral e nos ombros",
+    "Faça uma pausa por um momento, depois eleve o haltere de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter pullover"
+  ],
+  "sourceHash": {
+    "name": "93c9324c3f83c664fb9aefa378d878b81594fe9cc33811f10604b6e1c8d27435",
+    "instructions": "b36b53869ef06d950cc5b5d53d68b902823c159c089010ac984b36f5b293e763"
+  }
+}

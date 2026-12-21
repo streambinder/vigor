@@ -1,0 +1,16 @@
+{
+  "name": "Smith Bankdrücken mit engem Griff",
+  "instructions": [
+    "Stelle die Sitzhöhe ein und positioniere dich auf der Bank mit deinen Füßen flach auf dem Boden und deinen Schulterblättern zurückgezogen.",
+    "Greife die Langhantel mit einem engen Griff, etwas schmaler als schulterbreit auseinander.",
+    "Senke die Langhantel Richtung deiner Brust ab und halte deine Ellenbogen bei 45 Grad eng an deinem Körper.",
+    "Mache unten kurz Pause, dann drücke über deine Brust, um die Langhantel zurück in die Startposition zu drücken."
+  ],
+  "aliases": [
+    "smith eng Griff Bank Drücken"
+  ],
+  "sourceHash": {
+    "name": "2cd51ae36f88f0258782a8c269816416401ec2a31d59016dede807bf4f3e7be9",
+    "instructions": "76809fbd9d2c3f861d18361f095b59bd994abafdab96bd70240d33d4727a8c8b"
+  }
+}

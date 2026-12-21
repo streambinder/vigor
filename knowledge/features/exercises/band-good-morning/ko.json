@@ -1,0 +1,16 @@
+{
+  "name": "밴드 굿모닝",
+  "instructions": [
+    "무릎을 살짝 굽힌 채 목 뒤로 밴드를 잡고 밴드 위에 서세요.",
+    "등을 평평하게 유지한 채 고관절 힌지를 하며 엉덩이를 뒤로 미세요.",
+    "상체를 거의 평행할 때까지 내리세요.",
+    "고관절을 앞으로 밀고 둔근을 쥐어짜며 서세요."
+  ],
+  "aliases": [
+    "밴드 good morning"
+  ],
+  "sourceHash": {
+    "name": "252bb9c039e98b4d03d1931fd0f9c411d90a904d27c4a7828177ee184ed31b4e",
+    "instructions": "ad0efbb91dc5591b6b5fdcd22dc2584c42b643e735aa5df5dea1ccdc7fe123b2"
+  }
+}

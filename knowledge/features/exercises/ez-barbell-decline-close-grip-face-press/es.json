@@ -1,0 +1,18 @@
+{
+  "name": "Press a la cara declinado con agarre cerrado con barra EZ",
+  "instructions": [
+    "Túmbate en un banco declinado con la cabeza más baja que los pies",
+    "Agarra la barra EZ con un agarre cerrado, palmas enfrentadas",
+    "Extiende los brazos rectos hacia arriba por encima del pecho, manteniendo los codos cerca del cuerpo",
+    "Baja la barra hacia la frente flexionando los codos",
+    "Haz una pausa un momento y luego empuja la barra de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "ez barra declinado cerrado agarre cara press"
+  ],
+  "sourceHash": {
+    "name": "adb8a4ce81a1124672345801269b5dcf8b2c4cc455cb3a56ce9a1f8238ef7acc",
+    "instructions": "6efc48be7d8eb9a3d30edb29923abb03b203b83e6a71d7871ee1292aadbd490a"
+  }
+}

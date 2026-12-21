@@ -1,0 +1,17 @@
+{
+  "name": "Relevé de jambes allongé sur banc plat",
+  "instructions": [
+    "Allongez-vous à plat sur un banc plat, dos plaqué contre le banc",
+    "Placez les mains sous les fessiers pour vous soutenir",
+    "Gardez les jambes tendues et jointes, et levez-les vers le plafond",
+    "Faites une pause un instant en haut, puis redescendez lentement les jambes jusqu'à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "allongé jambe élévation plat banc"
+  ],
+  "sourceHash": {
+    "name": "170bb06b64ceb0aeedef37cf90905c51bd50c43575f4f6819d636e5825fc9069",
+    "instructions": "7d336dade84eef39a284cfd2ce744847aa22a6714bf497268322f4858275b713"
+  }
+}

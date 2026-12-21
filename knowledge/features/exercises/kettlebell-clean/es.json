@@ -1,0 +1,16 @@
+{
+  "name": "Cargada con pesa rusa",
+  "instructions": [
+    "Empieza con la pesa rusa entre las piernas.",
+    "Empuja con las caderas para balancear la pesa hacia arriba, manteniéndola cerca del cuerpo y usando el empuje de cadera, no un tirón de brazo.",
+    "Recíbela suavemente en la posición de rack a la altura del hombro.",
+    "Bájala y repite."
+  ],
+  "aliases": [
+    "kettlebell cargada"
+  ],
+  "sourceHash": {
+    "name": "5e8f1ca24aaf4df7adf4d9ff9bd0d62fe45d2f29c0f80abea4be30b5e462796a",
+    "instructions": "8bad11f3ce2b884cb797e9a49a3f315cb8530ea30d218390738488407f194388"
+  }
+}

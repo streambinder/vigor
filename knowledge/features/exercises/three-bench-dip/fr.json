@@ -1,0 +1,16 @@
+{
+  "name": "Dips trois bancs",
+  "instructions": [
+    "S'asseoir sur un banc avec les mains agrippant le bord, doigts pointés vers l'avant.",
+    "Glisser les fesses hors du banc, en soutenant votre poids avec les mains.",
+    "Plier les coudes, en les gardant orientés vers l'arrière, et descendre le corps de façon contrôlée jusqu'à ce que le haut des bras soit parallèle au sol.",
+    "Se repousser jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "trois banc dips"
+  ],
+  "sourceHash": {
+    "name": "fbf191648de029c9f48f3daa38337886c79dab9d59db7b57c0492a3a7d8fbe66",
+    "instructions": "0808f0ab2c8e5a995e8e81750cbcf18baad434948459b6d5b7f094724454f9c7"
+  }
+}

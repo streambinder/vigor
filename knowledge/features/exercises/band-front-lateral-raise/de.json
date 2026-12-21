@@ -1,0 +1,16 @@
+{
+  "name": "Front-Seitheben mit Widerstandsband",
+  "instructions": [
+    "Stehe mit Füßen schulterbreit auseinander und halte das Widerstandsband vor deinen Oberschenkeln, Handflächen nach unten.",
+    "Halte deine Arme gerade und hebe das Widerstandsband vor dir hoch, bis deine Arme parallel zum Boden sind.",
+    "Mache in der oberen Position eine Pause.",
+    "Senke das Widerstandsband langsam zurück zur Startposition ab."
+  ],
+  "aliases": [
+    "Band vorne seitlich Heben"
+  ],
+  "sourceHash": {
+    "name": "c377ed7387b8b785ef6db64759d0ad41082a46b63b0aae160f824a6d6733f005",
+    "instructions": "b70d01f5e7fb1c970e95f6da468aa6ad67c029fef22c9562166b182798108a62"
+  }
+}

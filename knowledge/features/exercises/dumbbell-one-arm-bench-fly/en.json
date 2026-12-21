@@ -1,0 +1,37 @@
+{
+  "id": "dumbbell-one-arm-bench-fly",
+  "name": "Dumbbell One Arm Bench Fly",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Sit on a flat bench with a dumbbell in one hand, resting it on top of your thigh.",
+    "Lie back on the bench, keeping the dumbbell pressed against your thigh.",
+    "Use your free hand to help lift the dumbbell up, then hold it directly above your shoulder with your arm extended and palm facing inward.",
+    "Lower the dumbbell out to the side in a wide arc, keeping a slight bend in your elbow and controlling the stretch on the way down.",
+    "Pause when your arm is parallel to the ground, then reverse the movement and bring the dumbbell back to the starting position, squeezing your chest at the top.",
+    "Switch arms and repeat."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "sprint-intervals",
+  "name": "Sprint Intervals",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "core"
+  ],
+  "movementPattern": [
+    "Cardio"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Sprint at maximum effort for set distance",
+    "Walk or jog for recovery period",
+    "Maintain proper sprint mechanics",
+    "Repeat for desired number of intervals"
+  ],
+  "difficulty": 80,
+  "is_mobility": false,
+  "mode": "duration"
+}

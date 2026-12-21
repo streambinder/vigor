@@ -1,0 +1,16 @@
+{
+  "name": "Dip Knieheben",
+  "instructions": [
+    "Stütze deinen Körper mit ausgestreckten Armen auf Dip-Barren",
+    "Hebe gebeugte Knie zur Brust",
+    "Senke die Beine kontrolliert wieder ab",
+    "Halte den Oberkörper währenddessen stabil"
+  ],
+  "aliases": [
+    "Dip Knie Heben"
+  ],
+  "sourceHash": {
+    "name": "e442231f92ac690028230abe03421b55704e9ff37cda581a0d727efb1ed183e7",
+    "instructions": "9c5ee9e25f4abe52e00c676326e594ef1bb847ade14491886c4962e4288557af"
+  }
+}

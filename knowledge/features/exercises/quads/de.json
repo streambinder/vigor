@@ -1,0 +1,18 @@
+{
+  "name": "Quadrizeps",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander",
+    "Senke deinen Körper, indem du deine Knie beugst und deine Hüften nach hinten schiebst, als würdest du dich auf einen Stuhl setzen",
+    "Halte deine Brust raus und deinen Rücken gerade",
+    "Senke dich, bis deine Oberschenkel parallel zum Boden sind",
+    "Drücke über deine Fersen, um zur Startposition zurückzukehren",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "Quadrizeps"
+  ],
+  "sourceHash": {
+    "name": "444ef7eaa4a14bd503241e54e36da16cfcddea9175c02ffd77ad108afd6007bd",
+    "instructions": "a8328bd6fb7f84aa8da67bc636067e7b89ac132931a56f786c1b825f05e29feb"
+  }
+}

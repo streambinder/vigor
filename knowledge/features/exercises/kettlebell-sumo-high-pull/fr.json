@@ -1,0 +1,18 @@
+{
+  "name": "Sumo high pull avec kettlebell",
+  "instructions": [
+    "Tenez-vous debout avec les pieds plus écartés qu'à largeur d'épaules, orteils pointés vers l'extérieur",
+    "Tenez un kettlebell à deux mains devant le corps, bras tendus vers le bas",
+    "Pliez les genoux et descendez les hanches en position de squat, en gardant le dos droit",
+    "Pousser dans les talons et étendez de façon explosive les hanches et les genoux, en tirant le kettlebell vers le menton",
+    "En tirant le kettlebell vers le haut, gardez les coudes hauts et écartés, et contracter fort les omoplates l'une contre l'autre",
+    "Redescendez le kettlebell à la position de départ et répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "kettlebell sumo haut traction"
+  ],
+  "sourceHash": {
+    "name": "652b54f39bf737ecffa61ef36d072da041b0dc9388bef17d72a16f1a6ce4141b",
+    "instructions": "de9127ab7ec6f2ff36ea04b80a6feb26d106b1ca1768d0e357f3fa59d1525756"
+  }
+}

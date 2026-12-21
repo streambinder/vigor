@@ -1,0 +1,19 @@
+{
+  "name": "Einarmiges Rudern an der Smith-Maschine",
+  "instructions": [
+    "Stelle die Stange der Smith-Maschine auf Hüfthöhe ein.",
+    "Stehe der Maschine zugewandt, mit deinen Füßen schulterbreit auseinander.",
+    "Beuge deine Knie leicht und beuge dich aus der Hüfte nach vorne, wobei du deinen Rücken gerade und deine Brust aufrecht hältst.",
+    "Greife die Stange mit einer Hand im Obergriff, mit der Handfläche nach unten.",
+    "Halte deinen Ellenbogen eng an deinem Körper und ziehe die Stange zu deiner Hüfte, wobei du deine Schulterblätter zusammenziehst.",
+    "Mache oben eine Pause und senke dann die Stange langsam kontrolliert in die Startposition ab.",
+    "Beende deine Wiederholungen und wechsle dann zum anderen Arm."
+  ],
+  "aliases": [
+    "smith ein Arm Rudern"
+  ],
+  "sourceHash": {
+    "name": "8e3e4064bb6dc28de651261211d8a5277e50bc77d45b78c882039ee35a63cd9e",
+    "instructions": "d651ec8029902c8e99d3b968aa595c7ca93f9ce4cdde4d45a990685b75e90316"
+  }
+}

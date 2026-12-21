@@ -1,0 +1,17 @@
+{
+  "name": "Affondo con manubri",
+  "instructions": [
+    "Stai in piedi con i piedi larghezza spalle, tenendo un manubrio in ciascuna mano.",
+    "Fai un passo in avanti con il piede destro e abbassati in un affondo, mantenendo la schiena dritta, il petto in fuori, il ginocchio anteriore sopra la caviglia e il ginocchio posteriore che scende dritto verso il basso.",
+    "Spingi dal tallone destro per tornare alla posizione di partenza.",
+    "Ripeti con la gamba sinistra, alternando le gambe."
+  ],
+  "aliases": [
+    "manubrio affondo",
+    "affondi"
+  ],
+  "sourceHash": {
+    "name": "1b5ff2c8d03d4924843e8a581151a67cf3d8a6a9fcb6c670acecaeada8499dca",
+    "instructions": "2ff944c466eac6216d82334e55dac4fd27198c5042a942d1f91d46a44db15836"
+  }
+}

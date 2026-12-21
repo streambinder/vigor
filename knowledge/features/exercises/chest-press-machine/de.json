@@ -1,0 +1,16 @@
+{
+  "name": "Brustpresse",
+  "instructions": [
+    "Sitze in der Maschine mit den Griffen auf Brusthöhe.",
+    "Halte deine Schulterblätter zurückgezogen und angespannt.",
+    "Drücke die Griffe über deine Brust nach vorne, bis deine Arme gestreckt sind.",
+    "Kehre kontrolliert zurück."
+  ],
+  "aliases": [
+    "Brust Drücken Maschine"
+  ],
+  "sourceHash": {
+    "name": "7e2f666a64c5106d7e0264a936840246c530d138ac8f8e8e9a19bd71815228dc",
+    "instructions": "ed694243c3949a2e881cdcca60b934a45d442367a8c166bd69afb7ddef786fdc"
+  }
+}

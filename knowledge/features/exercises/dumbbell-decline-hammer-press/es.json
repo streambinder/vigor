@@ -1,0 +1,17 @@
+{
+  "name": "Press martillo declinado con mancuernas",
+  "instructions": [
+    "Túmbate en un banco declinado con los pies asegurados y la cabeza más baja que las caderas",
+    "Mantén una mancuerna en cada mano con las palmas enfrentadas y los brazos extendidos por encima del pecho",
+    "Baja las mancuernas a los lados del pecho, manteniendo los codos ligeramente flexionados",
+    "Empuja las mancuernas de vuelta a la posición inicial, extendiendo totalmente los brazos",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna declinado martillo press"
+  ],
+  "sourceHash": {
+    "name": "3b3a03e6609c50f312bc0fefc09a5f1321f9e92c4520b8adbfddda8f11396a0f",
+    "instructions": "6f71c6212e3c98b1fe729300a4f71f3e90525515239816d5893dbee7e8a86177"
+  }
+}

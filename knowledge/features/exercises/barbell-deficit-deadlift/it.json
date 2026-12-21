@@ -1,0 +1,16 @@
+{
+  "name": "Stacco da terra con deficit con bilanciere",
+  "instructions": [
+    "Stai in piedi su una piattaforma alta 2-4 pollici e preparati per lo stacco da terra.",
+    "Spingi le anche indietro con la schiena piatta e mantieni il bilanciere vicino al corpo.",
+    "Esegui lo stacco da terra da questa posizione elevata attraverso il range di movimento aumentato.",
+    "Contrai i glutei al lockout, poi abbassa con controllo."
+  ],
+  "aliases": [
+    "bilanciere deficit stacco da terra"
+  ],
+  "sourceHash": {
+    "name": "82051ead03e980f9df2f36b6a5e74add85beb85adc9a3bf53f0337e89663cc78",
+    "instructions": "af6e4d1db60a1664fa8590299b7e533e2032c1a4942a8d014fb1296e6abe5e33"
+  }
+}

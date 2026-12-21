@@ -1,0 +1,16 @@
+{
+  "name": "Sentadilla hack",
+  "instructions": [
+    "Coloca los hombros bajo las almohadillas de la máquina de sentadilla hack con la espalda plana contra la almohadilla.",
+    "Coloca los pies en la plataforma a la anchura de los hombros.",
+    "Baja flexionando las rodillas y las caderas, empujando las rodillas hacia afuera sobre los dedos de los pies.",
+    "Empuja con los talones para volver a la posición inicial."
+  ],
+  "aliases": [
+    "hack sentadilla"
+  ],
+  "sourceHash": {
+    "name": "390440166430f19f26b8e8ea0f52b08fc3ca28daf2f09ba19e712235628dcd18",
+    "instructions": "426aa6407a6cb925f93f0702a2adb5f1be93fa8d462d0c2f85747d3a8c9cfeae"
+  }
+}

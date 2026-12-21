@@ -1,0 +1,17 @@
+{
+  "name": "Sentadilla dividida a una pierna con un brazo y banda elástica",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de las caderas y coloca una banda elástica alrededor de los tobillos.",
+    "Apoya la parte superior de un pie en un banco o step detrás de ti y sujeta un apoyo con una mano para mantener el equilibrio.",
+    "Manteniendo el pecho erguido y el core activado, flexiona la pierna de apoyo y baja a una sentadilla, empujando la rodilla hacia fuera sobre los dedos de los pies.",
+    "Empuja con el talón para volver a la posición inicial.",
+    "Repite y luego cambia de pierna."
+  ],
+  "aliases": [
+    "banda un brazo unilateral pierna dividido sentadilla"
+  ],
+  "sourceHash": {
+    "name": "bb2531921b0cabb73ff8e5d43fe257fd290c9847657af3b077395735d66d5684",
+    "instructions": "73e24214b9847d04c167115b5cbfc24ae97b42b0266c5c03f58ade4c4756fc16"
+  }
+}

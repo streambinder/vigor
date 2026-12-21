@@ -1,0 +1,34 @@
+{
+  "id": "roller-seated-shoulder-flexor-depresor-retractor",
+  "name": "Roller Seated Shoulder Flexor Depresor Retractor",
+  "equipment": [
+    "roller"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Mobility"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Sit on a flat surface with your legs extended in front of you",
+    "Hold the roller with both hands, palms facing down, and place it on your thighs",
+    "Lean forward slightly and roll the roller away from your body, extending your arms straight in front of you",
+    "Pause for a moment, then slowly roll the roller back towards your body, bending your arms and bringing the roller back to your thighs",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "either"
+}

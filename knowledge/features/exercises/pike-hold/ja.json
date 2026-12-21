@@ -1,0 +1,16 @@
+{
+  "name": "パイクホールド",
+  "instructions": [
+    "腕立て伏せの姿勢から始める",
+    "足を手の方へ歩かせ、股関節を持ち上げて逆V字にする",
+    "腕と脚をまっすぐに保つ",
+    "指示された時間、姿勢をホールドする"
+  ],
+  "aliases": [
+    "パイク ホールド"
+  ],
+  "sourceHash": {
+    "name": "6f13ea8d670b21ca3fbd929ae2f909bf2362d9c52e3714e3a37b82f5b4a1b657",
+    "instructions": "362aeacc793ceb74638486342b3afe99a267bc582f4eb08aa1ab92b23f3bf521"
+  }
+}

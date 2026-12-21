@@ -1,0 +1,18 @@
+{
+  "name": "Körpergewicht Stehendes Rudern",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und Knien leicht gebeugt.",
+    "Greife eine Stange oder Griffe mit Obergriff, Handflächen nach unten.",
+    "Halte deinen Rücken gerade, Brust aufrecht und Core angespannt.",
+    "Ziehe die Stange oder die Griffe zu deinem Körper und spanne deine Schulterblätter zusammen.",
+    "Mache am höchsten Punkt der Bewegung kurz eine Pause.",
+    "Löse langsam und strecke deine Arme wieder in die Startposition, wobei du die Rückkehr kontrollierst."
+  ],
+  "aliases": [
+    "Körpergewicht stehend Rudern"
+  ],
+  "sourceHash": {
+    "name": "9feda00809e0e264a9a1a2665e779a3b4688161b485d03583ed885d2bb9d3ad6",
+    "instructions": "46c76d8fc04cacb2c4318cf8897fb7f9ef4b3b9e4875ef83a5858927e19d0cdf"
+  }
+}

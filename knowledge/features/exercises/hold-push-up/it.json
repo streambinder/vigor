@@ -1,0 +1,16 @@
+{
+  "name": "Tenuta in piegamenti sulle braccia",
+  "instructions": [
+    "Parti nella posizione standard dei piegamenti sulle braccia",
+    "Abbassa il corpo fino alla posizione bassa dei piegamenti sulle braccia",
+    "Mantieni la posizione bassa per il tempo prescritto",
+    "Spingi di nuovo verso l'alto fino alla posizione di partenza"
+  ],
+  "aliases": [
+    "tenuta spinta su"
+  ],
+  "sourceHash": {
+    "name": "2f4f5e08c24f4135c316e824d4de7265fa971050796b2deb65a65ee0c9ec7337",
+    "instructions": "fefc4869ca496d8a6c598be2b0552ae7a8c7c955c44c5b2157bc61cb74d27f6e"
+  }
+}

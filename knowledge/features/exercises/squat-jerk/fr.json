@@ -1,0 +1,18 @@
+{
+  "name": "Squat jerk",
+  "instructions": [
+    "Commencez avec la barre posée sur les épaules, pieds écartés à largeur d'épaules, poitrine sortie et sangle abdominale gainée.",
+    "Descendez en squat, poitrine sortie, en poussant les genoux vers l'extérieur au-dessus des orteils.",
+    "En bas, poussez de façon explosive dans tout le pied et poussez la barre au-dessus de la tête.",
+    "Quand la barre atteint son sommet, descendez rapidement en position fendue, un pied devant et un pied derrière.",
+    "Réceptionnez la barre au-dessus de la tête, bras complètement tendus et genou arrière touchant légèrement le sol.",
+    "Levez-vous depuis la position fendue, en ramenant les pieds joints, puis descendez la barre sur les épaules."
+  ],
+  "aliases": [
+    "squat jeté"
+  ],
+  "sourceHash": {
+    "name": "2d9f2ca7aa278a0a28e8d848bac04280e711338d36f1881730a462cc9c60aa10",
+    "instructions": "eb54fc1202a1d197d094378c536a483ff56774f49654e9c5ae59f32a504dc962"
+  }
+}

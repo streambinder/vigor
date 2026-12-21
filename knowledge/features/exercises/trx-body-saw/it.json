@@ -1,0 +1,16 @@
+{
+  "name": "TRX Body Saw",
+  "instructions": [
+    "Inizia in plank TRX sugli avambracci con i piedi nelle cinghie",
+    "Spingi il corpo indietro premendo attraverso gli avambracci",
+    "Tira il corpo in avanti per tornare alla partenza",
+    "Mantieni il core contratto e le anche livellate per tutto il movimento"
+  ],
+  "aliases": [
+    "trx corpo sega"
+  ],
+  "sourceHash": {
+    "name": "d8798dd7c759ce55eb640e5f89a4e50242f5b641e4f3b11001c452e0dad8d2a3",
+    "instructions": "d07d95997f5be8b007cd74221391f7caff6459075dd3e593c5ded745b24d0733"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "barbell-cossack-squat",
+  "name": "Barbell Cossack Squat",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Hold the barbell on your back with your chest up and core braced.",
+    "Shift your weight to one leg and squat laterally, pushing your knee out over your toes and driving through your whole foot.",
+    "Keep the other leg straight with the toe up.",
+    "Return to center and alternate sides."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

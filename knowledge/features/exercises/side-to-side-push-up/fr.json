@@ -1,0 +1,16 @@
+{
+  "name": "Pompe d'un côté à l'autre",
+  "instructions": [
+    "Commencer en position de pompe large",
+    "Abaisser le corps vers une main, en transférant le poids de ce côté",
+    "Repousser vers le centre",
+    "Abaisser vers l'autre main et répéter"
+  ],
+  "aliases": [
+    "latéral latéral poussée haut"
+  ],
+  "sourceHash": {
+    "name": "ce65ebe07ca74b1be5657dfb1801daa37bd1cf18563202f513f1dc8c8a35e6b0",
+    "instructions": "c4595eef68686192db41c1f951e655529520cbaff1df66bfd3469e79f32ca0d5"
+  }
+}

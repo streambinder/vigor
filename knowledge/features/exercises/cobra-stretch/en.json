@@ -1,0 +1,30 @@
+{
+  "id": "cobra-stretch",
+  "name": "Cobra Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "back"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie face down with palms on the floor under your shoulders",
+    "Press your hands into the floor and slowly lift your chest",
+    "Keep your hips and legs on the ground",
+    "Extend your arms as far as comfortable without pain",
+    "Hold for 20-30 seconds and slowly lower back down"
+  ],
+  "difficulty": 10,
+  "is_mobility": true,
+  "mode": "duration"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Gomito al ginocchio da sdraiato",
+  "instructions": [
+    "Sdraiati piatto sul dorso con le ginocchia flesse e i piedi piatti sul pavimento",
+    "Posiziona le mani dietro la testa con i gomiti rivolti verso l'esterno",
+    "Attiva gli addominali e solleva la parte superiore del corpo dal pavimento, portando il gomito destro verso il ginocchio sinistro",
+    "Allo stesso tempo, distendi la gamba destra dritta e sollevala dal pavimento",
+    "Fai una pausa per un momento, poi torna alla posizione di partenza",
+    "Ripeti il movimento, questa volta portando il gomito sinistro verso il ginocchio destro e distendendo la gamba sinistra",
+    "Continua alternando i lati per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "sdraiato gomito ginocchio"
+  ],
+  "sourceHash": {
+    "name": "148cca7252d34e8a8f75225217e89425e070ae204abbcbc27bf3f2fff1e45d2c",
+    "instructions": "44d1d00efc38b0421d3846c3dd096d9829ff20928448da9d0f49d33c183c3c12"
+  }
+}

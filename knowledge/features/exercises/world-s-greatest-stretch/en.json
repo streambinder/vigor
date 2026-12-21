@@ -1,0 +1,33 @@
+{
+  "id": "world-s-greatest-stretch",
+  "name": "World's Greatest Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Stretch",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Start in lunge position with hands on floor",
+    "Rotate torso opening one arm to ceiling",
+    "Hold and return hand to floor",
+    "Step forward and repeat on other side"
+  ],
+  "difficulty": 40,
+  "is_mobility": true,
+  "mode": "duration"
+}

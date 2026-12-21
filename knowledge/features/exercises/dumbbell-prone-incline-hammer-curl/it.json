@@ -1,0 +1,19 @@
+{
+  "name": "Curl a martello prono su panca inclinata con manubri",
+  "instructions": [
+    "Regola la panca a un'inclinazione di 45 gradi.",
+    "Sdraiati a faccia in giù sulla panca con un manubrio in ciascuna mano, palmi uno di fronte all'altro.",
+    "Lascia pendere le braccia dritte verso il basso verso il pavimento, mantenendo i gomiti leggermente flessi.",
+    "Mantenendo ferma la parte superiore delle braccia, espira e solleva i pesi senza farli oscillare contraendo i bicipiti.",
+    "Continua a sollevare i manubri finché i bicipiti sono completamente contratti e i manubri sono all'altezza delle spalle.",
+    "Mantieni la posizione contratta per una breve pausa mentre contrai i bicipiti.",
+    "Inspira e inizia lentamente ad abbassare i manubri tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "manubrio prono inclinato a martello curl"
+  ],
+  "sourceHash": {
+    "name": "cb623832cf699a6705d1e0259c5d627e98d80e8a5d7a5f28205a5d7c094d51d3",
+    "instructions": "e024e43f2a030bd699e8db31068078ef4f9c21729d224f650cfa5bdfbbfe43c2"
+  }
+}

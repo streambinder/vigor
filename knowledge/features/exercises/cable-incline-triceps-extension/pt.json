@@ -1,0 +1,18 @@
+{
+  "name": "Extensão de Tríceps Inclinado na Polia",
+  "instructions": [
+    "Ajuste a máquina de polia para uma posição de polia baixa e prenda uma barra reta.",
+    "Fique em pé de costas para a máquina com os pés afastados na largura dos ombros.",
+    "Segure a barra com pegada por cima e estenda os braços retos acima da cabeça.",
+    "Incline-se levemente para a frente, mantendo as costas retas e o core contraído.",
+    "Flexione os cotovelos e abaixe a barra atrás da cabeça com controle, mantendo os braços perto das orelhas.",
+    "Faça uma pausa por um momento, depois estenda os braços de volta à posição inicial, contraindo os tríceps na extensão total."
+  ],
+  "aliases": [
+    "cabo inclinado tríceps extensão"
+  ],
+  "sourceHash": {
+    "name": "2e313e76a3ef1b2ade8483f9125cd808a6f9ceeeaf4f4b35087f3ecb318f6d13",
+    "instructions": "944f9f5714ade7acf5f004c677a76e8f6b0248d72e3de2f506641ddbe18bdd8b"
+  }
+}

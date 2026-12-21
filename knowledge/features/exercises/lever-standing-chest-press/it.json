@@ -1,0 +1,16 @@
+{
+  "name": "Chest press in piedi alla macchina a leva",
+  "instructions": [
+    "Regola l'altezza del sedile e posizionati sulla macchina con i piedi piatti sul pavimento e le scapole retratte.",
+    "Afferra le maniglie con presa prona e posiziona le mani all'altezza del petto.",
+    "Spingi con il petto e spingi le maniglie in avanti finché le braccia sono completamente distese, mantenendo i gomiti leggermente flessi.",
+    "Fai una pausa per un momento, poi riporta lentamente le maniglie verso il petto, mantenendo il controllo durante tutto il movimento."
+  ],
+  "aliases": [
+    "macchina in piedi petto spinta"
+  ],
+  "sourceHash": {
+    "name": "38ba35f871ebb805cd5bcdb54295d05168a34b6396b67c0af10b3576eccad979",
+    "instructions": "15c7396753a794e9ee7dcdfff2b1cca0fdb46488215d93b4777f4a07252cb00b"
+  }
+}

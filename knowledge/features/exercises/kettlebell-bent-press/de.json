@@ -1,0 +1,20 @@
+{
+  "name": "Kettlebell Bent Press",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander, halte eine Kettlebell in deiner rechten Hand",
+    "Beuge deine Knie leicht und drücke die Kettlebell mit deinem rechten Arm über Kopf, halte deinen Ellenbogen gestreckt",
+    "Drehe deinen Torso nach links, verlagere dein Gewicht auf deinen linken Fuß",
+    "Beuge dein linkes Knie und senke deinen Torso zum Boden, halte deinen rechten Arm ausgestreckt über Kopf",
+    "Wenn du dich senkst, halte deine Augen auf der Kettlebell und deine Brust angehoben",
+    "Sobald deine linke Hand den Boden berührt, drücke über deinen linken Fuß und strecke dein linkes Bein, treibe deine Hüften nach vorne",
+    "Wenn du deine Hüften nach vorne treibst, nutze deinen Core und rechten Arm, um die Kettlebell zurück zur Startposition zu drücken",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen, dann Seiten wechseln"
+  ],
+  "aliases": [
+    "Kettlebell gebeugt Drücken"
+  ],
+  "sourceHash": {
+    "name": "593818d077c0923c8d0a2c4a05388455c3f3c89e7d76861f53b95eebbe4d19ec",
+    "instructions": "0272321334a67642609e7d67a2de87536668a588d7935225cdd27d753a8d5da6"
+  }
+}

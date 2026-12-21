@@ -1,0 +1,17 @@
+{
+  "name": "Kreuzheben am Kabelzug",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander vor dem Kabelzug.",
+    "Schiebe deine Hüften mit flachem Rücken nach hinten, beuge dich aus den Hüften und Knien und senke deinen Oberkörper ab, bis dein Rücken parallel zum Boden ist.",
+    "Greife die Kabelgriffe im Obergriff und halte deine Arme gerade und deine Schultern zurück.",
+    "Spanne deine Glutes und Hamstrings an, um die Griffe eng an deinem Körper anzuheben, strecke deine Hüften und stehe gerade auf.",
+    "Mache oben eine Pause und spanne deine Glutes im Lockout an, senke die Griffe dann langsam eng an deinem Körper zur Startposition ab."
+  ],
+  "aliases": [
+    "Kabelzug Kreuzheben"
+  ],
+  "sourceHash": {
+    "name": "cf6132b88b613b8e76465487ec775c53ec9719aae75e5664794abcc19453bf17",
+    "instructions": "8acb8417c4c23d9d5cfd6b4c3c588a20799df3c4ad551187f634e5a59c3d256b"
+  }
+}

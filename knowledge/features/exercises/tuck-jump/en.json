@@ -1,0 +1,34 @@
+{
+  "id": "tuck-jump",
+  "name": "Tuck Jump",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "plyometric"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs",
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Stand with feet shoulder width apart",
+    "Jump up explosively bringing knees to chest",
+    "Land softly on balls of feet",
+    "Immediately jump again"
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps"
+}

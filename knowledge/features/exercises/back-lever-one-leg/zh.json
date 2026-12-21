@@ -1,0 +1,16 @@
+{
+  "name": "后水平单腿",
+  "instructions": [
+    "悬挂在杠或吊环上，旋转进入后水平",
+    "完全伸直一条腿，同时保持另一条腿收起",
+    "保持躯干与地面平行",
+    "保持规定时间"
+  ],
+  "aliases": [
+    "背 器械 单 腿"
+  ],
+  "sourceHash": {
+    "name": "043fa66dbf20b0543d7e63cc2791e01d40e658c68df9f3f6950d85750edb8ad7",
+    "instructions": "489d21b7b4a62c7022edf321d53b889a44a99760018f08a5bdeb8d50b6c168bb"
+  }
+}

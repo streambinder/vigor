@@ -1,0 +1,16 @@
+{
+  "name": "Élévation latérale à la poulie",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules, saisis les poignées de la poulie en prise en pronation.",
+    "Garde les bras tendus et la sangle abdominale engagée.",
+    "En menant avec tes coudes, pas tes mains, lève tes bras sur les côtés à hauteur d'épaules, jusqu'à ce qu'ils soient parallèle au sol.",
+    "Pause un instant en haut, puis contrôle la phase négative en abaissant lentement tes bras jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "poulie latéral élévation"
+  ],
+  "sourceHash": {
+    "name": "b57611e23fb89b1528ffe9c038d53d20c98a7fda7183cdcb6088cdbfb6771176",
+    "instructions": "0e3289afd9ee5ed3c6bd5dc774608f732969ebcf5f96b252c59efb0bd9ff3b53"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "dumbbell-decline-one-arm-fly",
+  "name": "Dumbbell Decline One Arm Fly",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Lie down on a decline bench with a dumbbell in one hand, resting it on your thigh.",
+    "Using your thigh to help raise the dumbbell, lift it up to shoulder width with your palm facing your torso, keeping a slight bend in your elbow.",
+    "Rotate your wrist so that the palm of your hand is facing forward.",
+    "As you breathe in, lower the dumbbell slowly to the side, controlling the stretch on the way down until you feel a stretch in your chest.",
+    "Exhale and use your chest muscles to bring the dumbbell back up to the starting position, squeezing your chest at the top.",
+    "Then switch arms."
+  ],
+  "difficulty": 80,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Giro sentado en máquina de polea",
+  "instructions": [
+    "Siéntate en una máquina de polea con los pies planos en el suelo y las rodillas ligeramente flexionadas",
+    "Sujeta el agarre de la polea con ambas manos y extiende los brazos rectos al frente",
+    "Manteniendo el core activado, rota lentamente tu torso hacia un lado, tirando de la polea a través de tu cuerpo",
+    "Haz una pausa por un momento al final del rango de movimiento, luego rota lentamente de vuelta a la posición inicial",
+    "Repite en el otro lado",
+    "Continúa alternando lados el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "polea sentado giro"
+  ],
+  "sourceHash": {
+    "name": "74bfa382025249c16c87c226e14b5ef646522789050ee28a52917460e8f352b9",
+    "instructions": "5a5a19630a791f190867afa07cef9ed32695cac0ada7bbfd86d1259670e5e70b"
+  }
+}

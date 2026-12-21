@@ -1,0 +1,18 @@
+{
+  "name": "Press com pegada inversa com um braço e haltere",
+  "instructions": [
+    "Sente-se em um banco reto com um haltere em uma mão, palma virada para o corpo",
+    "Coloque os pés retos no chão e mantenha as costas retas",
+    "Levante o haltere até a altura dos ombros, mantendo o cotovelo junto ao corpo",
+    "Empurre o haltere para cima até que o braço esteja totalmente estendido",
+    "Faça uma pausa por um momento no topo, depois lentamente abaixe o haltere de volta à posição inicial",
+    "Repita pelo número desejado de repetições, depois troque para o outro braço"
+  ],
+  "aliases": [
+    "halter um braço inverso pegada press"
+  ],
+  "sourceHash": {
+    "name": "d5f53bc5b242cadccc0e0c0051ccc123abc58889cfe91e091188ff8a5cebd2c0",
+    "instructions": "dfbae95635c5eec2dfd6efcc5a257e13505d86fff400a9e1cbc8952c3d704b45"
+  }
+}

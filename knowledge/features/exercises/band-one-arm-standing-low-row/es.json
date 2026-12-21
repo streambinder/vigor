@@ -1,0 +1,18 @@
+{
+  "name": "Remo bajo de pie con un brazo y banda elástica",
+  "instructions": [
+    "Fija la banda elástica a un punto de anclaje estable a la altura de la cintura.",
+    "Ponte de pie frente al anclaje con los pies a la anchura de los hombros.",
+    "Sujeta la banda elástica con una mano, con la palma hacia dentro, y da un paso atrás para crear tensión.",
+    "Flexiona ligeramente las rodillas y haz una bisagra de cadera hacia adelante, manteniendo la espalda recta y el pecho erguido.",
+    "Tira de la banda elástica hacia la cintura, apretando los omóplatos entre sí.",
+    "Haz una pausa y luego suelta lentamente la banda elástica hasta la posición inicial. Repite y luego cambia de lado."
+  ],
+  "aliases": [
+    "banda un brazo de pie bajo remo"
+  ],
+  "sourceHash": {
+    "name": "baec12b330eeea2d526a3c0b8c1ff80cfbb919c10af096e4b5ce859c71c123bc",
+    "instructions": "48d0aed63c318177d50119bf12f9e44b905339b2958f7522b070d8cc301468d2"
+  }
+}

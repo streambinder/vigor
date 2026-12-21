@@ -1,0 +1,18 @@
+{
+  "name": "Sit-up con flessione delle gambe (ginocchia flesse)",
+  "instructions": [
+    "Sdraiati supino con le ginocchia flesse e i piedi piatti a terra",
+    "Metti le mani dietro la testa con i gomiti rivolti verso l'esterno",
+    "Attivando gli addominali, lentamente solleva la parte superiore del corpo da terra, incurvandoti in avanti finché il busto è a un angolo di 45 gradi",
+    "Allo stesso tempo, solleva le gambe da terra, flettendo le ginocchia e portandole verso il petto",
+    "Fai una pausa per un momento in alto, poi lentamente abbassa la parte superiore del corpo e le gambe tornando alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "flessione gamba seduta su piegato ginocchio"
+  ],
+  "sourceHash": {
+    "name": "12f5db8042d14a43e488351203660bccdceb135ac5bea0fd065692a81cbcf823",
+    "instructions": "a34fe37183dfe065de3abf7c97aa16f0d714d285871c44f03f2e1a7f1d69d14e"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "hack-one-leg-calf-raise",
+  "name": "Hack One Leg Calf Raise",
+  "equipment": [
+    "sled machine"
+  ],
+  "type": "machines_cables",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Adjust the sled machine to an appropriate weight.",
+    "Stand on the sled machine with one foot, keeping the other foot off the ground, and hold onto the handles for stability.",
+    "Raise your heel as high as possible, lifting your body up on the ball of your foot.",
+    "Pause for a moment at the top and squeeze your calf.",
+    "Slowly lower your heel with control back to the starting position, reaching a full stretch at the bottom.",
+    "Switch legs and repeat the exercise."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "dumbbell-lying-rear-delt-row",
+  "name": "Dumbbell Lying Rear Delt Row",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Lie face down on a flat bench with a dumbbell in each hand, palms facing inwards.",
+    "Extend your arms straight down towards the floor, keeping a slight bend in your elbows.",
+    "Engaging your back muscles, lift the dumbbells up towards your chest, squeezing your shoulder blades together.",
+    "Pause for a moment at the top, then slowly lower the dumbbells back down to the starting position, controlling the return."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

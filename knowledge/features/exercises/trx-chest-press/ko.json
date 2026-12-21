@@ -1,0 +1,16 @@
+{
+  "name": "TRX 체스트 프레스",
+  "instructions": [
+    "핸들을 가슴 높이에 잡고 앵커 반대쪽을 바라보세요.",
+    "팔을 뻗고 몸을 각도로 유지하며 앞으로 기대고 견갑골을 모은 상태를 유지하세요.",
+    "팔꿈치를 굽혀 가슴을 낮추며 복귀를 컨트롤하세요.",
+    "가슴으로 밀어 시작 자세로 다시 올라가세요."
+  ],
+  "aliases": [
+    "trx 체스트 프레스"
+  ],
+  "sourceHash": {
+    "name": "32fcdfa30fe3008581664fcee5d4b4666818678a43c5ebfe06dde2f8c7fef069",
+    "instructions": "263bcb57dd1564aa63fa47e7959f9d04ecf4dba1dde2cccfec3ae3319fa41417"
+  }
+}

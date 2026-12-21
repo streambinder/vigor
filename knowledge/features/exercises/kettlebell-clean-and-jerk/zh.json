@@ -1,0 +1,16 @@
+{
+  "name": "壶铃翻站挺举",
+  "instructions": [
+    "髋部爆发发力，将壶铃翻站至架式位置。",
+    "下蹲并将壶铃推至过头。",
+    "膝盖微弯，在过头锁定。",
+    "将壶铃下放至架式位置并重复。"
+  ],
+  "aliases": [
+    "壶铃 翻站 挺举"
+  ],
+  "sourceHash": {
+    "name": "8933a74d2e41cd1a03540d26eee4a95ab9bf2c3a53cd970f8a2a36c2eb629df9",
+    "instructions": "ed465b2efc26b673928e9ebe60ece0ddd2e1b99d5ec0005252d94f15ba9a006d"
+  }
+}

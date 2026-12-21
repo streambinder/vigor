@@ -1,0 +1,16 @@
+{
+  "name": "Sentadilla con salto en TRX",
+  "instructions": [
+    "Sujeta los agarres del TRX y baja a sentadilla, empujando las rodillas hacia fuera sobre los dedos de los pies con el pecho erguido y el core activado.",
+    "Usa las correas para el equilibrio, no para tirar de ti hacia arriba.",
+    "Empuja con todo el pie y salta explosivamente hacia arriba desde la posición inferior.",
+    "Aterriza suavemente y baja inmediatamente a la siguiente repetición."
+  ],
+  "aliases": [
+    "trx sentadilla salto"
+  ],
+  "sourceHash": {
+    "name": "c609a9b951680991f1fb3348de21b28e16711e872c9d6db071a2bfbab75fff63",
+    "instructions": "e57322ee5d787da66f444b1a07068f5e6dae9d062084304669668f2c1f073997"
+  }
+}

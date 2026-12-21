@@ -1,0 +1,18 @@
+{
+  "name": "Twist in ginocchio a leva",
+  "instructions": [
+    "Regola l'altezza del sedile e posizionati sulla macchina con le ginocchia appoggiate sui cuscinetti e la parte superiore del corpo rivolta in avanti",
+    "Afferra le maniglie o i lati della macchina per la stabilità",
+    "Mantenendo il core contratto, ruota il busto da un lato il più possibile comodamente",
+    "Pausa per un momento, poi torna lentamente alla posizione di partenza",
+    "Ripeti la rotazione dal lato opposto",
+    "Continua alternando i lati per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "macchina in ginocchio torsione"
+  ],
+  "sourceHash": {
+    "name": "f04657361e2076db88bc6aa0e5c69c286d165194de028572ef2fdd0478834e28",
+    "instructions": "e889be0e637bed3f34e4511f38343826fb496e66caa5e95b1079c4b292688e68"
+  }
+}

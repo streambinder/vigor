@@ -1,0 +1,19 @@
+{
+  "name": "Coude-genou",
+  "instructions": [
+    "Commencer allongé à plat sur le dos avec les genoux pliés et les pieds à plat au sol",
+    "Placer les mains derrière la tête avec les coudes pointés vers l'extérieur",
+    "Engager les abdos et lever le haut du corps du sol, en amenant le coude droit vers le genou gauche",
+    "En même temps, amener le genou gauche vers le coude droit, en créant un mouvement de torsion",
+    "Pause un instant en haut, puis lentement redescendre le haut du corps et tendre les jambes pour revenir à la position de départ",
+    "Répéter le mouvement, cette fois en amenant le coude gauche vers le genou droit et le genou droit vers le coude gauche",
+    "Continuer en alternance des côtés pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "coude genou"
+  ],
+  "sourceHash": {
+    "name": "e452c82c81a08d0a3954db0fcaad2a8c45970072325d29ae94033504a3803cfa",
+    "instructions": "5b0f77fa8ae6592486a6874f81c7dae94f0de5c3969b15d38ec3662e6795856a"
+  }
+}

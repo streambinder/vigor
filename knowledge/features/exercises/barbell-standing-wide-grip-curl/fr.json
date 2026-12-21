@@ -1,0 +1,18 @@
+{
+  "name": "Curl debout avec barre prise large",
+  "instructions": [
+    "Tenez-vous debout bien droit avec les pieds écartés à largeur d'épaules et tenez une barre en prise en pronation, les mains plus écartées que la largeur d'épaules.",
+    "Laissez la barre pendre à bout de bras devant vos cuisses, les paumes tournées à l'opposé de votre corps.",
+    "En gardant les bras immobiles et les coudes collés le long du corps, expirez et montez la barre en curl en contractant vos biceps, sans balancer la charge.",
+    "Continuez à monter la barre jusqu'à ce que vos biceps soient complètement contractés et que la barre soit à hauteur des épaules.",
+    "Tenez la position contractée pendant une brève pause en contractant fort vos biceps en haut.",
+    "Inspirez et commencez lentement à descendre la barre pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "barre debout large prise curl"
+  ],
+  "sourceHash": {
+    "name": "6dc06674632655abfc7f0fe8021bd5d6feaf23ad968224d6cfcfe5229be5218c",
+    "instructions": "d09b2f97a7e06c2f227af94d164d3649d32b609077fcb6a4835678c867230c3e"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "cable-supine-reverse-fly",
+  "name": "Cable Supine Reverse Fly",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Attach a D-handle to a low pulley cable machine and lie face down on a flat bench.",
+    "Grasp the D-handle with each hand, palms facing down, and extend your arms straight out in front of you with a slight bend in your elbows.",
+    "Keeping that slight bend, raise your arms out to the sides until they are parallel to the floor.",
+    "Pause for a moment at the top, then slowly lower your arms back down, controlling the stretch on the way down."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

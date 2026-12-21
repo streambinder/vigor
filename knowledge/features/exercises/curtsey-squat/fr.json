@@ -1,0 +1,15 @@
+{
+  "name": "Squat révérence",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules.",
+    "Faites un pas en diagonale derrière et en travers de votre corps avec votre pied droit, en le croisant derrière votre jambe gauche.",
+    "Fléchissez les deux genoux comme si vous faisiez une révérence, en abaissant votre corps vers le sol et en poussant vos genoux vers l'extérieur au-dessus de vos orteils.",
+    "Gardez le buste droit, poitrine sortie et sangle abdominale gainée, avec votre poids sur votre pied avant.",
+    "Poussez dans tout votre pied avant pour revenir à la position de départ.",
+    "Répétez de l'autre côté, en faisant un pas en diagonale derrière et en travers de votre corps avec votre pied gauche."
+  ],
+  "sourceHash": {
+    "name": "e8202bda623a30fd28669c907fb73f0ca234fbf725eba1b98fb7085edac562e1",
+    "instructions": "da3623f1123eac78d22a2e18cb94b48260539dcfdcce4f29d4e66d4455226d6d"
+  }
+}

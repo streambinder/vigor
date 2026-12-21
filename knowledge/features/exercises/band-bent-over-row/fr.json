@@ -1,0 +1,16 @@
+{
+  "name": "Rowing penché avec élastique",
+  "instructions": [
+    "Se tenir debout sur l'élastique, pieds écartés à largeur de hanches.",
+    "Se pencher en avant en tenant les poignées, en gardant le dos plat.",
+    "Tirer les poignées vers les côtés des côtes, en tirant vers le ventre et en contractant fort les omoplates.",
+    "Abaisser de façon contrôlée."
+  ],
+  "aliases": [
+    "élastique fléchi tirage"
+  ],
+  "sourceHash": {
+    "name": "03809072469fd4240b723ac669cb248667bc1c7c43b0376aa913fe8ff5f361b7",
+    "instructions": "d65d91d2a4d0249c4b0c0e5393ef48a60bfdeb4bc587bb5bfc60289c934cbad7"
+  }
+}

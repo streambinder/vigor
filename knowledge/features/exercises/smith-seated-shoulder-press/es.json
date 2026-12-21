@@ -1,0 +1,18 @@
+{
+  "name": "Press de hombros sentado en máquina Smith",
+  "instructions": [
+    "Ajusta la altura del asiento para que los agarres queden al nivel de los hombros.",
+    "Siéntate con la espalda contra la almohadilla y los pies planos en el suelo, activando el core y apretando los glúteos.",
+    "Agarra los agarres con agarre prono y levántalos de los soportes, extendiendo los brazos por completo.",
+    "Baja los agarres al nivel de los hombros, manteniendo los codos ligeramente flexionados y controlando el descenso.",
+    "Empuja los agarres rectos hacia arriba por encima de la cabeza hasta que los brazos estén totalmente extendidos.",
+    "Haz una pausa en la parte superior y luego baja lentamente los agarres de nuevo al nivel de los hombros con control."
+  ],
+  "aliases": [
+    "smith sentado hombro press"
+  ],
+  "sourceHash": {
+    "name": "46743701df2add3281589db0a7e1b0fd209ae1dd9cfe81eaf122aa08535c8cbe",
+    "instructions": "2de4e2e436969c62dff40c01328c71f74d5688539255a90caffa268d3cea1c41"
+  }
+}

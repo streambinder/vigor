@@ -1,0 +1,18 @@
+{
+  "name": "Curl au-dessus de la tête à la poulie",
+  "instructions": [
+    "Fixer une barre droite à une poulie haute.",
+    "Debout face à la machine, pieds écartés à largeur d'épaules, et saisir la barre en prise en supination, mains écartées à largeur d'épaules.",
+    "Garder les coudes collés le long du corps et le haut des bras immobile.",
+    "Expirer et fléchir la barre vers le bas en direction du front sans balancer la charge, en gardant le haut des bras immobile.",
+    "Faire une pause un instant en bas du mouvement, en contractant fort les biceps.",
+    "Inspirer et lentement ramener la barre à la position de départ, en tendant complètement les bras."
+  ],
+  "aliases": [
+    "poulie au-dessus de la tête curl"
+  ],
+  "sourceHash": {
+    "name": "b1ac015b0f6f5675dd93aa1972c905bb4257580f9c528587a1b8f1921ec2d83e",
+    "instructions": "f886153c4b956ded900b6ab9a2e062423836597a6ee6b4889e4887ad7918b0a6"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Band Hüftinnenrotation sitzend",
+  "instructions": [
+    "Sitze auf einem Stuhl oder einer Bank mit geradem Rücken und den Füßen flach auf dem Boden",
+    "Lege ein Widerstandsband um deine Oberschenkel, knapp über deinen Knien",
+    "Halte deine Knie in einem 90-Grad-Winkel gebeugt und deine Füße schulterbreit auseinander",
+    "Spanne deine Glutes an und drehe langsam deine Knie nach außen, wobei du gegen den Widerstand des Bands drückst",
+    "Mache am Ende der Bewegung einen Moment Pause und kehre dann langsam zur Startposition zurück",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "Band sitzend Hüfte innen Rotation"
+  ],
+  "sourceHash": {
+    "name": "940f9bd71ef013321df841e48e357875547c55b6976932b356fa7f8d5e38e8f9",
+    "instructions": "cd84e4de8b6a38258edebe258ed1e44ddb078fd3c92bae31def4d57834e21eff"
+  }
+}

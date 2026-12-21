@@ -1,0 +1,20 @@
+{
+  "name": "Jerk con due kettlebell",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle, tenendo un kettlebell in ciascuna mano all'altezza delle spalle",
+    "Fletti leggermente le ginocchia e contrai il core",
+    "Spingi i kettlebell sopra la testa, distendendo completamente le braccia",
+    "Fletti le ginocchia e scendi rapidamente in uno squat parziale",
+    "Estendi in modo esplosivo anche e ginocchia, spingendo i kettlebell sopra la testa",
+    "Chiudi le braccia in lockout e ricevi i kettlebell sopra la testa con le ginocchia leggermente flesse",
+    "Alzati dritto e torna alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "kettlebell doppio spinta"
+  ],
+  "sourceHash": {
+    "name": "f318fcc2c2fb47c567f9fb43aad76476452e6d40471acffe656dd2558588868b",
+    "instructions": "4fc620a0c7d8e88f6213ce6cdfca8848bbf4a982b8c3a5dc9e6672b16db71fd7"
+  }
+}

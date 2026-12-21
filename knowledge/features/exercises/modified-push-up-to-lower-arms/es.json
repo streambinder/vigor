@@ -1,0 +1,16 @@
+{
+  "name": "Flexión modificada hasta antebrazos",
+  "instructions": [
+    "Empieza en posición de flexión con las manos justo debajo de los hombros y el cuerpo en línea recta.",
+    "Baja el cuerpo hacia el suelo flexionando los codos, manteniéndolos pegados a los lados del cuerpo.",
+    "Cuando los codos alcancen un ángulo de 90 grados, baja los antebrazos al suelo, manteniendo los codos justo debajo de los hombros.",
+    "Haz una pausa un momento, luego empuja con las palmas para elevar los antebrazos de nuevo hasta la posición inicial."
+  ],
+  "aliases": [
+    "modificado empuje arriba inferior brazos"
+  ],
+  "sourceHash": {
+    "name": "31426df75ae768bb953708a711d0ed55c72e2d2e046ea3bbe1c3881970d4cd2d",
+    "instructions": "472ba4bb2ace5ed751dd1631f23746b42829d9749b099ea403af4034d7afe043"
+  }
+}

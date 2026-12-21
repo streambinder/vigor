@@ -1,0 +1,33 @@
+{
+  "id": "dumbbell-decline-fly",
+  "name": "Dumbbell Decline Fly",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Lie on a decline bench with your feet secured and your head lower than your hips.",
+    "Hold a dumbbell in each hand with your palms facing each other and your arms extended above your chest, keeping a slight bend in your elbows.",
+    "Lower the dumbbells out to the sides in a wide arc, control the stretch on the way down, until you feel a stretch in your chest.",
+    "Pause for a moment, then squeeze your chest muscles to bring the dumbbells back to the starting position and squeeze your chest at the top."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

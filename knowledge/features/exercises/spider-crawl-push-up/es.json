@@ -1,0 +1,16 @@
+{
+  "name": "Flexión con arrastre de araña",
+  "instructions": [
+    "Empieza en posición de flexión con las manos ligeramente más anchas que a la anchura de los hombros, los pies juntos y el cuerpo en línea recta.",
+    "Lleva la rodilla derecha hacia el codo derecho, manteniéndola fuera del suelo.",
+    "Al llevar la rodilla derecha de vuelta, baja el cuerpo hacia el suelo flexionando los codos a 45 grados hasta que el pecho toque el suelo.",
+    "Empuja de vuelta a la posición inicial y repite con la rodilla izquierda hacia el codo izquierdo, continuando alternando lados."
+  ],
+  "aliases": [
+    "spider gateo empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "103a1230d761a0608b9683fbac57b4cb6a85dea181675d294e1b7fbfca1ca988",
+    "instructions": "bfb8197cef2b2ee37ea450438c78ef3810db6bb665b50b86f8520c3157ec9b0b"
+  }
+}

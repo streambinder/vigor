@@ -1,0 +1,16 @@
+{
+  "name": "Beinbeugen mit Widerstandsband",
+  "instructions": [
+    "Lege dich mit dem Gesicht nach unten mit dem Widerstandsband um dein Sprunggelenk.",
+    "Verankere das andere Ende des Widerstandsbandes an einem festen Punkt.",
+    "Curl deine Ferse zu deinen Glutes, ohne dein Bein zu schwingen, und spanne oben an.",
+    "Senke deine Ferse kontrolliert ab."
+  ],
+  "aliases": [
+    "Band Bein Curl"
+  ],
+  "sourceHash": {
+    "name": "6bddedb596766d5760796509bc8a78f449b03a734a05b36c009bea40156cb819",
+    "instructions": "e52f53ae3953571a8b792b772ed8cc28f19ecbf5bc7622a5defffad0131d2dac"
+  }
+}

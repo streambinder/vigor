@@ -1,0 +1,18 @@
+{
+  "name": "Einarmiges Seitheben auf der Schrägbank mit Kurzhantel",
+  "instructions": [
+    "Setze dich auf eine Schrägbank, mit einer Kurzhantel in einer Hand, die auf deinem Oberschenkel ruht.",
+    "Beuge dich nach vorne und positioniere deinen Oberarm gegen die Innenseite deines Oberschenkels.",
+    "Hebe die Kurzhantel zur Seite, führe mit deinem Ellenbogen statt mit deiner Hand, halte deinen Arm leicht gebeugt und deine Handfläche nach unten gerichtet.",
+    "Hebe weiter an, bis dein Arm parallel zum Boden ist.",
+    "Pausiere einen Moment oben und kontrolliere dann das Absenken, während du die Kurzhantel langsam zur Startposition zurück absenkst.",
+    "Wechsle zum anderen Arm und wiederhole."
+  ],
+  "aliases": [
+    "Kurzhantel schräg ein Arm seitlich Heben"
+  ],
+  "sourceHash": {
+    "name": "f4fbf2323bd9022cf2eb146d5d82ef8252385b0d15b66edb8f4b7e0adb09272c",
+    "instructions": "1eeee3e8c2c94d5fc7f2e1800e50e4a587711c2e6692b81d3541de2677a2683a"
+  }
+}

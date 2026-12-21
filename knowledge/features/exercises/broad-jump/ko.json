@@ -1,0 +1,16 @@
+{
+  "name": "제자리 멀리뛰기",
+  "instructions": [
+    "발을 골반 너비로 벌린 상태로 공간 가장자리에 서세요",
+    "팔을 뒤로 흔들고 무릎을 굽히세요",
+    "가능한 한 멀리 폭발적으로 앞으로 점프하세요",
+    "부드럽게 착지하고 리셋하세요"
+  ],
+  "aliases": [
+    "브로드 점프"
+  ],
+  "sourceHash": {
+    "name": "7086761bae2b628aaf17af2dc0a0cfb9d13209f9cbcd76e2405758c124ca5aef",
+    "instructions": "180c100a1bc2acd106b9dff34c21a23f4ef5b883b4483aca1f9a5254ebbdcb3d"
+  }
+}

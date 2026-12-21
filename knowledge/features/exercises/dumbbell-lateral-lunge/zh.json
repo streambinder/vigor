@@ -1,0 +1,16 @@
+{
+  "name": "哑铃侧弓步蹲",
+  "instructions": [
+    "将哑铃置于身体两侧或胸前。",
+    "向一侧大步迈出，进入侧弓步蹲，保持躯干直立，弯曲腿的膝盖位于脚踝上方。",
+    "推回起始位置。",
+    "交替两侧。"
+  ],
+  "aliases": [
+    "哑铃 侧 弓步"
+  ],
+  "sourceHash": {
+    "name": "aa88e25511c4dc243fe71856fce4f54796505d3e81e39db7f2b91f805a02af17",
+    "instructions": "4f3ccea409d7ecd28d43997c8e5d2bc7ef6fe3b486a96d772e83e4d99b7fc35a"
+  }
+}

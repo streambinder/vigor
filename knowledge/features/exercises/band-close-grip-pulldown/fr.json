@@ -1,0 +1,16 @@
+{
+  "name": "Tirage vertical prise serrée avec élastique",
+  "instructions": [
+    "Fixer l'élastique à un point d'ancrage haut, comme une barre de traction ou une poutre solide.",
+    "Se tenir debout face à l'ancrage et saisir l'élastique en prise en supination, mains écartées à largeur d'épaules. Reculer pour créer de la tension, pieds écartés à largeur de hanches.",
+    "Engager la sangle abdominale, garder le dos droit et se pencher légèrement en arrière en tirant l'élastique vers le bas jusqu'au haut des pectoraux, en contractant fort les omoplates.",
+    "Faire une pause en bas et contracter fort les grands dorsaux, puis relâcher lentement l'élastique jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "élastique serré prise tirage vertical"
+  ],
+  "sourceHash": {
+    "name": "aa2bfa53126fefcd2c7338aa65c2f7ca3241f9e68e03d776daf0a52ed950f473",
+    "instructions": "7b365dc752b791f3f41855bc695f89b4a690ae1df0ec81d8b3e4d28d03386a5a"
+  }
+}

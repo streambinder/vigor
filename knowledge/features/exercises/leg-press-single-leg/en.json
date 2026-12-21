@@ -1,0 +1,35 @@
+{
+  "id": "leg-press-single-leg",
+  "name": "Leg Press Single Leg",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Sit in the leg press with one foot on the platform and your lower back against the pad.",
+    "Lower the weight by bending your knee, pushing the knee out.",
+    "Press through your foot to extend your leg, stopping before the knee locks completely.",
+    "Complete your reps, then switch legs."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

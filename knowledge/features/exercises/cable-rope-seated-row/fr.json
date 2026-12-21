@@ -1,0 +1,17 @@
+{
+  "name": "Rowing assis avec corde à la poulie",
+  "instructions": [
+    "Asseyez-vous sur le rameur, les pieds à plat sur les repose-pieds et les genoux légèrement fléchis.",
+    "Saisissez les cordes du câble avec une prise en pronation, paumes face à face.",
+    "Gardez le dos droit et la poitrine sortie, penchez-vous légèrement en avant, et gardez les coudes légèrement fléchis.",
+    "Tirez les cordes du câble vers le corps, en contractant fort les omoplates l'une contre l'autre.",
+    "Faites une pause un instant au sommet, puis relâchez lentement la tension et contrôlez le retour à la position de départ."
+  ],
+  "aliases": [
+    "poulie corde assis tirage"
+  ],
+  "sourceHash": {
+    "name": "08f76d1be8ac007ea811b5e1805b1a5577431e821e97028ebf13b4b2a928d859",
+    "instructions": "9ff8c334a2566548aac4e39df866203b532b44ae132849847e0527ccb5c28a0a"
+  }
+}

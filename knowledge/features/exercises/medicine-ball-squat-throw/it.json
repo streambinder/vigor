@@ -1,0 +1,16 @@
+{
+  "name": "Squat con lancio con palla medica",
+  "instructions": [
+    "Tieni la palla al petto in posizione di squat, mantenendo il petto in fuori, il core contratto e le ginocchia spinte in fuori sopra le punte dei piedi.",
+    "Spingi in alto in modo esplosivo con tutto il piede, lanciando la palla sopra la testa.",
+    "Prendi la palla e fai subito di nuovo lo squat, mantenendo il petto in fuori e le ginocchia in fuori sopra le punte dei piedi.",
+    "Ripeti in movimento continuo."
+  ],
+  "aliases": [
+    "palla medica palla squat lancio"
+  ],
+  "sourceHash": {
+    "name": "f4031d2b385083db24b40a87d6186d8aa977bc876a2298e6330acec4e341b27b",
+    "instructions": "03f9ac6b7fc615397925efeba97841088f252f1e8079060b7e09a9f3cb5282cb"
+  }
+}

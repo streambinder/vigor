@@ -1,0 +1,16 @@
+{
+  "name": "TRX 腘绳肌弯举",
+  "instructions": [
+    "仰卧，脚跟放在TRX绑带中。",
+    "将髋部抬离地面，形成臀桥。",
+    "将脚跟向臀肌弯曲，在顶部收紧。",
+    "伸直双腿。"
+  ],
+  "aliases": [
+    "trx 腘绳肌 弯举"
+  ],
+  "sourceHash": {
+    "name": "8a06b3c3cdf33b4e4111fb3805af35755a5bf4ab750a2501472a93ea4e452990",
+    "instructions": "e8736647a79d4369db3da489cecbce1e4446a66d8d1b3b0f7048e17b50f49a8f"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Planche écartée",
+  "instructions": [
+    "Commencez en position de pompe avec les mains écartées à largeur d'épaules et les pieds largement écartés",
+    "Engagez la sangle abdominale et déplacez lentement votre poids vers l'avant, en amenant les épaules au-dessus des mains",
+    "Pliez les coudes et descendez le corps vers le sol, en gardant les coudes près du corps",
+    "Faites une pause un instant en bas, puis poussez dans les mains pour tendre les bras et relever le corps jusqu'à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "écarté planche"
+  ],
+  "sourceHash": {
+    "name": "8d403e4c7de18e73d87a06317e796784238708226f225b32b1d09934c2608080",
+    "instructions": "812a38317d4d6bd5047c3b8c0eb20c16708bbefa7947432e546362def1e48363"
+  }
+}

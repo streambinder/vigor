@@ -1,0 +1,34 @@
+{
+  "id": "chest-and-front-of-shoulder-stretch",
+  "name": "Chest And Front Of Shoulder Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand tall with your feet shoulder-width apart",
+    "Extend your arms straight out in front of you at shoulder height",
+    "Cross your arms in front of your body, with your right arm on top of your left arm",
+    "Interlace your fingers and press your palms together",
+    "Gently squeeze your shoulder blades together and push your hands forward, feeling a stretch in your chest and front of your shoulders",
+    "Hold the stretch for 20-30 seconds, then release",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 30,
+  "is_mobility": true,
+  "mode": "duration"
+}

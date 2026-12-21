@@ -1,0 +1,17 @@
+{
+  "name": "Remo inclinado con barra",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y las rodillas ligeramente flexionadas.",
+    "Inclínate hacia adelante desde las caderas, haciendo bisagra de cadera con la espalda plana y recta y el pecho erguido.",
+    "Agarra la barra con agarre prono, manos ligeramente más anchas que a la anchura de los hombros.",
+    "Tira de la barra hacia el pecho inferior o la parte superior del abdomen retrayendo los omóplatos y apretando los músculos de la espalda.",
+    "Pausa en la parte superior con los omóplatos apretados, luego baja lentamente la barra a la posición inicial."
+  ],
+  "aliases": [
+    "barra flexionado remo"
+  ],
+  "sourceHash": {
+    "name": "cc800f893599d89372d5aa8647df26229c78d8833cf055a628a504e361b994f3",
+    "instructions": "4dd3deb950d3db4c9abe0dde639dfa1e93d4e95bbfc7538b39a3a3e81dc24987"
+  }
+}

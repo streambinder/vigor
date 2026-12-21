@@ -1,0 +1,16 @@
+{
+  "name": "Flexión de rodillas",
+  "instructions": [
+    "Arrodíllate en el suelo con las manos a la anchura de los hombros y los dedos apuntando hacia adelante.",
+    "Extiende las piernas detrás de ti, apoyándote en las almohadillas de los pies, para que el cuerpo forme una línea recta de la cabeza a los talones.",
+    "Activa el core y mantén el cuerpo en línea recta mientras bajas flexionando los codos, manteniéndolos cerca de los lados a unos 45 grados.",
+    "Baja hasta que el pecho esté justo por encima del suelo y luego empuja de nuevo a la posición inicial estirando los brazos."
+  ],
+  "aliases": [
+    "de rodillas empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "1ae87eef5faac15b134e30dbbe129dd6afc0cfce715c373b90cb529a55d71bab",
+    "instructions": "f8f030df1011e25ec353726f6f1b511e6c3cfa566ccee1857c139bd5186cbd08"
+  }
+}

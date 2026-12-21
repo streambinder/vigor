@@ -1,0 +1,18 @@
+{
+  "name": "Rowing penché avec rotation des paumes avec haltères",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules, en tenant un haltère dans chaque main avec une prise en pronation.",
+    "Penchez-vous en avant aux hanches avec un dos à plat et droit et les genoux légèrement fléchis.",
+    "Laissez vos bras pendre droit vers le bas, paumes face à votre corps, et engagez votre sangle abdominale.",
+    "Tirez les haltères vers vos pectoraux, en gardant vos coudes près de votre corps, en tournant vos paumes pour qu'elles soient face à l'opposé de votre corps pendant que vous tirez.",
+    "Contractez fort vos omoplates l'une contre l'autre en haut du mouvement.",
+    "Abaissez lentement les haltères pour revenir à la position de départ, en tournant vos paumes pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "haltère paume rotationnel fléchi tirage"
+  ],
+  "sourceHash": {
+    "name": "b70ae5c8e0418e1560d1e2d00f66b53ca7abdf20019c9e2f6e1b856e1e12b4b3",
+    "instructions": "619d9c21c5b513c8dbf73c4dcd11c9d6fd4f1020d1b78284d16c48285a24c362"
+  }
+}

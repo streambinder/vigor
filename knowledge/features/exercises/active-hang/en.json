@@ -1,0 +1,38 @@
+{
+  "id": "active-hang",
+  "name": "Active Hang",
+  "equipment": [
+    "pull-up bar"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Pull",
+    "Mobility"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Hang from a pull-up bar with an overhand grip, arms fully extended",
+    "Engage your shoulders by pulling them down and back (depressing the scapulae)",
+    "Keep your core tight and legs straight or slightly forward",
+    "Hold this engaged position while breathing steadily",
+    "Maintain the hold for 20-60 seconds or as long as you can with good form"
+  ],
+  "difficulty": 25,
+  "is_mobility": true,
+  "mode": "duration",
+  "patterns": [
+    "overhead-hanging"
+  ]
+}

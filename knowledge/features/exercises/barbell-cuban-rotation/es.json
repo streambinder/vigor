@@ -1,0 +1,16 @@
+{
+  "name": "Rotación cubana con barra",
+  "instructions": [
+    "Sujeta la barra con agarre de remo al mentón",
+    "Rema hasta la altura de la barbilla",
+    "Gira los antebrazos hacia arriba hasta que la barra esté por encima de la cabeza",
+    "Invierte el movimiento para volver"
+  ],
+  "aliases": [
+    "barra cuban rotación"
+  ],
+  "sourceHash": {
+    "name": "8b1f55be9e6475316d8bbd55714aaf1388238ee8d47f4c7d13e4b26ca62978d6",
+    "instructions": "78e595c5ecf6e8ca0d767ef25c3021e525edf233ac95dbd11f2ede7a7b28c199"
+  }
+}

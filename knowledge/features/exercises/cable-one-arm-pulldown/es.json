@@ -1,0 +1,20 @@
+{
+  "name": "Jalón al pecho en máquina de polea a un brazo",
+  "instructions": [
+    "Conecta un agarre individual a una máquina de polea alta.",
+    "Ponte de pie frente a la máquina con los pies a la anchura de los hombros e inclínate ligeramente hacia atrás.",
+    "Agarra el agarre con agarre prono y extiende el brazo totalmente.",
+    "Mantén la espalda recta y el core activado.",
+    "Tira del agarre hacia abajo hacia tu costado manteniendo el codo cerca del cuerpo.",
+    "Haz una pausa un momento en la parte inferior del movimiento, apretando el dorsal.",
+    "Suelta lentamente el agarre de vuelta a la posición inicial.",
+    "Cambia de lado y repite el ejercicio con el otro brazo."
+  ],
+  "aliases": [
+    "polea un brazo jalón"
+  ],
+  "sourceHash": {
+    "name": "4e095920791df18756392c102edf5110c1748bd70ffb968b802b595bdbe4f3a0",
+    "instructions": "4a287a5cb4b25cd5ad4813e11e3f614c184ae5cdc4bab7e50971a7e275d488b4"
+  }
+}

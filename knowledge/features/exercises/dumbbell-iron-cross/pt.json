@@ -1,0 +1,16 @@
+{
+  "name": "Cruz de ferro com halteres",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, segurando um haltere em cada mão ao lado do corpo",
+    "Eleve os braços para os lados até ficarem paralelos ao chão, formando um formato de T com o corpo",
+    "Faça uma pausa por um momento, depois abaixe lentamente os braços de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter ferro cruzado"
+  ],
+  "sourceHash": {
+    "name": "1398027f2cb0b23204cf3f6ab914cc390c9a6ab334c40d0dd9b5349000740c47",
+    "instructions": "d35111f0f95f1428748aea8ef43f9e71585cb736b26204dfc4c4cec7875075f1"
+  }
+}

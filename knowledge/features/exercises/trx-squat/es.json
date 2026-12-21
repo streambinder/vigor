@@ -1,0 +1,16 @@
+{
+  "name": "Sentadilla en TRX",
+  "instructions": [
+    "Ponte de pie frente al punto de anclaje sujetando los agarres del TRX.",
+    "Inclínate ligeramente hacia atrás para crear tensión en las correas, manteniendo el pecho erguido y el core activado.",
+    "Siéntate hacia atrás y baja a una posición de sentadilla, empujando las rodillas hacia fuera sobre los dedos de los pies.",
+    "Empuja con todo el pie, presionando con los talones, para volver a ponerte de pie."
+  ],
+  "aliases": [
+    "trx sentadilla"
+  ],
+  "sourceHash": {
+    "name": "b6b77d99922b94c0e96f229fd635171cbdee3c825e49018a507fd21e7bc8e955",
+    "instructions": "761c58732b171a52a40c6d1b7d5207c86b7b1597c08411301c9e116916ada591"
+  }
+}

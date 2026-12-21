@@ -1,0 +1,31 @@
+{
+  "id": "barbell-curl",
+  "name": "Barbell Curl",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand up straight with your feet shoulder-width apart and hold a barbell with an underhand grip, palms facing forward.",
+    "Keep your elbows pinned close to your torso and exhale as you curl the weight while contracting your biceps, without swinging.",
+    "Continue to raise the bar until your biceps are fully contracted and the bar is at shoulder level.",
+    "Hold the contracted position for a brief pause and squeeze your biceps at the top.",
+    "Inhale as you slowly lower the bar back to the starting position."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

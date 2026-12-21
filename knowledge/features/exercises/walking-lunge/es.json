@@ -1,0 +1,17 @@
+{
+  "name": "Zancada caminando",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros.",
+    "Da un paso hacia adelante con la pierna derecha, bajando el cuerpo a una posición de zancada y dejando caer la rodilla trasera recta hacia abajo.",
+    "Mantén el torso erguido y la rodilla delantera alineada con el tobillo.",
+    "Empuja con el pie derecho y lleva el pie izquierdo hacia adelante, entrando en posición de zancada con la pierna izquierda.",
+    "Continúa alternando piernas y caminando hacia adelante, manteniendo un ritmo controlado y constante."
+  ],
+  "aliases": [
+    "caminando zancada"
+  ],
+  "sourceHash": {
+    "name": "55ca5ecdf48ef48668043cca06c5a15e61088aa61d093ff0626fc996d41cdb13",
+    "instructions": "94e1133a236aef5a00e3795d8f5d3d7ab4d01ca2dea4bf95522ddb4171e16b77"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "dumbbell-incline-triceps-extension",
+  "name": "Dumbbell Incline Triceps Extension",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on an incline bench with a dumbbell in each hand, palms facing inwards.",
+    "Extend your arms fully overhead, keeping your elbows close to your head.",
+    "Lower the dumbbells behind your head by bending your elbows, keeping your upper arms stationary and controlling the return.",
+    "Pause for a moment, then raise the dumbbells back to the starting position by extending your arms and squeezing your triceps at full extension."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

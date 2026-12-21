@@ -1,0 +1,17 @@
+{
+  "name": "Push press con kettlebell a un braccio",
+  "instructions": [
+    "Stai in piedi con i piedi larghezza spalle, tenendo un kettlebell in una mano a livello delle spalle",
+    "Fletti leggermente le ginocchia e contrai il core",
+    "Spingi il kettlebell sopra la testa distendendo il braccio e distendendo completamente le gambe",
+    "Abbassa il kettlebell alla posizione di partenza flettendo le ginocchia e riportando il kettlebell alla spalla",
+    "Ripeti per il numero di ripetizioni desiderato, poi cambia lato"
+  ],
+  "aliases": [
+    "kettlebell un braccio spinta spinta"
+  ],
+  "sourceHash": {
+    "name": "990cde0e6e00ea9062d0aebfb5b742b46bd03c1ffd9cc0ad14fe869cb321ec0f",
+    "instructions": "ecc991217f8953931804c065a084107cd6ffa8c2e5ec2d3e45bdb74046b8177f"
+  }
+}

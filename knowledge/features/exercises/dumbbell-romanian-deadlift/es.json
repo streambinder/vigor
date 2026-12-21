@@ -1,0 +1,16 @@
+{
+  "name": "Peso muerto rumano con mancuernas",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, sosteniendo una mancuerna en cada mano con agarre prono.",
+    "Manteniendo la espalda recta y el core activado, empuja las caderas hacia atrás con las rodillas suaves y haz bisagra de cadera, bajando las mancuernas cerca de las piernas hacia el suelo.",
+    "Baja hasta que sientas un estiramiento en los isquiotibiales en la parte inferior.",
+    "Empuja con los talones y activa los glúteos para volver a la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna rumano peso muerto"
+  ],
+  "sourceHash": {
+    "name": "33740f79599e3d0580ab08f95d62b2fa68fb1225616b063979552f3862fa8d5d",
+    "instructions": "578383204b7b50716a99ef3892f9bf850a3402ec2a43ba6fa9165b6de86b25fb"
+  }
+}

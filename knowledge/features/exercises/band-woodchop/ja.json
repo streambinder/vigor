@@ -1,0 +1,16 @@
+{
+  "name": "バンドウッドチョップ",
+  "instructions": [
+    "レジスタンスバンドを片側の低い位置に固定する",
+    "両手で股関節の高さで持つ",
+    "回転しながらレジスタンスバンドを体を横切って斜めに引く",
+    "コントロールして戻し、繰り返す"
+  ],
+  "aliases": [
+    "バンド woodchop"
+  ],
+  "sourceHash": {
+    "name": "d88880bf16a11be28882c5da9df61e429d2906b045ab94e1b07a3f4c52426bba",
+    "instructions": "02c1ba4cf25ed76ee9c2492cf0eb3e01964589b0f81f2821fa8649e7b62cefbd"
+  }
+}

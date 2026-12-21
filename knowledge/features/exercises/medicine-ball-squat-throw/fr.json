@@ -1,0 +1,16 @@
+{
+  "name": "Lancer en squat avec medecine ball",
+  "instructions": [
+    "Tenir le ballon contre les pectoraux en position de squat, poitrine sortie, sangle abdominale gainée et genoux poussés vers l'extérieur au-dessus des orteils.",
+    "Pousser vers le haut de façon explosive dans tout le pied, en lançant le ballon au-dessus de la tête.",
+    "Attraper le ballon et refaire immédiatement un squat, poitrine sortie et genoux vers l'extérieur au-dessus des orteils.",
+    "Répéter en mouvement continu."
+  ],
+  "aliases": [
+    "médecine-ball ballon squat lancer"
+  ],
+  "sourceHash": {
+    "name": "f4031d2b385083db24b40a87d6186d8aa977bc876a2298e6330acec4e341b27b",
+    "instructions": "03f9ac6b7fc615397925efeba97841088f252f1e8079060b7e09a9f3cb5282cb"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Sit-Up mit Armen auf der Brust",
+  "instructions": [
+    "Liege flach auf deinem Rücken mit gebeugten Knien und flachen Füßen auf dem Boden",
+    "Verschränke deine Arme über deiner Brust",
+    "Spanne deine Abs an und hebe deinen Oberkörper vom Boden zu deinen Knien ab",
+    "Mache oben einen Moment Pause, dann senke deinen Oberkörper langsam zurück zur Startposition ab",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "Sitzen hoch Arme Brust"
+  ],
+  "sourceHash": {
+    "name": "db85e89efe4802040449b3e8bb814c0b19a1b62cec7f0f654f9f2f2d88b3bd9c",
+    "instructions": "1502fcce2ddcbda00988b68503f93916da7df39492caf92f0dad6f9dfac84a08"
+  }
+}

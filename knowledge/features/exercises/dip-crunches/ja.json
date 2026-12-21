@@ -1,0 +1,16 @@
+{
+  "name": "ディップスクランチ",
+  "instructions": [
+    "腕を伸ばしてディップスバーで体を支える",
+    "膝を曲げて胸に向けてクランチする",
+    "トップで腹筋を収縮させる",
+    "コントロールして脚を下ろす"
+  ],
+  "aliases": [
+    "ディップス クランチ"
+  ],
+  "sourceHash": {
+    "name": "d9fbb54e8b80efcd22ab5e53890f4e994616e6219f78fa49afc4bab621bd0959",
+    "instructions": "b2ae7ccfc9e448ef914583aebcc806e9cb888a3e56fe070e272baf537e97500e"
+  }
+}

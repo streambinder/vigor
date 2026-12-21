@@ -1,0 +1,32 @@
+{
+  "id": "side-push-up",
+  "name": "Side Push-Up",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "chest",
+    "core"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Lie on your side with your legs extended and stacked on top of each other.",
+    "Place your bottom hand on the ground directly under your shoulder, fingers pointing forward.",
+    "Press through your bottom hand to lift your body off the ground, keeping your legs straight and your core engaged.",
+    "Extend your top arm straight up toward the ceiling, creating a straight line from your head to your heels.",
+    "Lower your body back down to the starting position with control, then repeat before switching sides."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

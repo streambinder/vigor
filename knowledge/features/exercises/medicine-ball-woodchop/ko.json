@@ -1,0 +1,16 @@
+{
+  "name": "메디신 볼 우드찹",
+  "instructions": [
+    "볼을 머리 위 한쪽에 들고 있습니다",
+    "몸을 가로질러 대각선으로 반대쪽 고관절까지 내리치세요",
+    "코어 회전을 사용해 동작을 이끄세요",
+    "시작 자세로 돌아가 반복하세요"
+  ],
+  "aliases": [
+    "메디신볼 볼 woodchop"
+  ],
+  "sourceHash": {
+    "name": "296dc18cee42d4fe77d0ba1bcb13507f24829a64c5c3ed8ea9080e8b2ba9e84a",
+    "instructions": "5346f04b53359244f54b2507cbc1dde9f9ef5180626ccc8e7c289bcd3901ce24"
+  }
+}

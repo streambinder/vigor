@@ -1,0 +1,16 @@
+{
+  "name": "Dead bug con palla medica",
+  "instructions": [
+    "Sdraiati sul dorso tenendo la palla sopra il petto",
+    "Solleva le gambe con le ginocchia a 90 gradi",
+    "Abbassa braccio e gamba opposti tenendo la palla",
+    "Torna indietro e alterna i lati"
+  ],
+  "aliases": [
+    "palla medica palla morto insetto"
+  ],
+  "sourceHash": {
+    "name": "b789fc50b696c7011f9670bf17d8b89dfeb7eb6b00a71600bffe46d804e3cd61",
+    "instructions": "ba22158b7ea3b87e7b298835435fe0984885acb1562c1253d31d018147bb7acb"
+  }
+}

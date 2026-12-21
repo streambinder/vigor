@@ -1,0 +1,30 @@
+{
+  "id": "dumbbell-svend-press",
+  "name": "Dumbbell Svend Press",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "chest"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Hold one dumbbell between palms at chest",
+    "Press outward from chest squeezing plates together",
+    "Extend arms fully",
+    "Return to chest"
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

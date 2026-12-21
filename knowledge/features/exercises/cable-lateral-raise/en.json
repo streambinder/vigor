@@ -1,0 +1,33 @@
+{
+  "id": "cable-lateral-raise",
+  "name": "Cable Lateral Raise",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back",
+    "core"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and grasp the cable handles with an overhand grip.",
+    "Keep your arms straight and your core engaged.",
+    "Leading with your elbows, not your hands, raise your arms out to the sides to shoulder height, until they are parallel to the floor.",
+    "Pause for a moment at the top, then control the negative as you slowly lower your arms back down to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "ランドマインプレス",
+  "instructions": [
+    "バーベルの端を肩の高さで持って立つ",
+    "体幹を固め、バーを上と前へ押す",
+    "トップポジションで腕を完全に伸ばす",
+    "コントロールして下ろし、繰り返す"
+  ],
+  "aliases": [
+    "landmine プレス"
+  ],
+  "sourceHash": {
+    "name": "679982f6572ab7dbe66b12978709ca55a151f6ef52e7e1343b388abfb0bde8d2",
+    "instructions": "d2996e029c46f2a4d2edd2677e58fd9fe6a3b83c965c64d567b8d160b4025946"
+  }
+}

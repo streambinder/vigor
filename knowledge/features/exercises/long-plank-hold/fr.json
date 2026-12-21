@@ -1,0 +1,16 @@
+{
+  "name": "Planche longue tenue",
+  "instructions": [
+    "Placez-vous en position de planche standard sur les avant-bras ou les mains",
+    "Maintenez une ligne droite de la tête aux talons",
+    "Engagez la sangle abdominale et les fessiers tout au long",
+    "Tenez pendant le temps prescrit"
+  ],
+  "aliases": [
+    "gainage"
+  ],
+  "sourceHash": {
+    "name": "a0cd36690ca3b4470d74f8f8db44b7c3a79aa04d5371d892ce196509ce9ba219",
+    "instructions": "fb44bf31bc5cd78e8c6e46d2a7c491d0c976cb1de0f65f9159977207d67c59b4"
+  }
+}

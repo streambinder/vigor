@@ -1,0 +1,18 @@
+{
+  "name": "Saut vers l'avant",
+  "instructions": [
+    "Tenez-vous debout avec les pieds écartés à largeur d'épaules",
+    "Fléchissez vos genoux et abaissez votre corps en position de squat",
+    "Balancez vos bras en arrière pour prendre de l'élan",
+    "Sautez vers l'avant de façon explosive, en tendant vos hanches, genoux et chevilles",
+    "Atterrissez doucement sur l'avant de vos pieds et enchaînez immédiatement sur le saut suivant",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "avant saut"
+  ],
+  "sourceHash": {
+    "name": "806a1e6d174e3b678298661696614d9554b5bedec3c506cba62526f0041305b7",
+    "instructions": "16ad4c121f327ba87898fd394ea9737977dffd9e57d7cfb3fcedb5bb8f5e290a"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Kettlebell Arnold Press",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander, halte eine Kettlebell in jeder Hand auf Schulterhöhe mit deinen Handflächen zu dir",
+    "Spanne deinen Core an und drücke die Kettlebells über Kopf, drehe deine Handflächen nach vorne, wenn du deine Arme streckst",
+    "Mache eine Pause oben in der Bewegung, dann senke langsam die Kettlebells zurück zur Startposition",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "Kettlebell arnold Drücken"
+  ],
+  "sourceHash": {
+    "name": "acaba7725c3712aea0ee14420c3b8a68873a5e2d77c7e7827595e2905ed8ecd3",
+    "instructions": "ad0081c2cdb2d5fe76d79fc1da3dd81687491b68a0e4f9ad1578accbbe085a60"
+  }
+}

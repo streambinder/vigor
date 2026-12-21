@@ -1,0 +1,17 @@
+{
+  "name": "Curl Zottman con manubri",
+  "instructions": [
+    "Stai in piedi dritto con un manubrio in ciascuna mano, palmi rivolti verso il corpo.",
+    "Mantieni i gomiti stretti al busto e ruota i palmi rivolti in avanti.",
+    "Solleva i manubri fino alle spalle senza oscillare il peso, mantenendo le braccia superiori ferme.",
+    "Nella posizione alta, contrai, poi ruota i polsi in modo che i palmi siano rivolti lontano dal corpo.",
+    "Abbassa lentamente i manubri alla posizione di partenza, ruotando i palmi di nuovo rivolti verso il corpo."
+  ],
+  "aliases": [
+    "manubrio zottman curl"
+  ],
+  "sourceHash": {
+    "name": "7c6f9d0767d19da7a56f2d81a42a9ee44110908763b1a005bffeb7563f917c6d",
+    "instructions": "0a8950fa1280a158d5736063f927173bb9f1dc53a475bf8933c379e62cfb993a"
+  }
+}

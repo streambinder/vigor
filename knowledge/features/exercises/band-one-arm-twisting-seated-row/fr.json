@@ -1,0 +1,17 @@
+{
+  "name": "Rowing assis avec rotation, un bras, avec élastique",
+  "instructions": [
+    "Asseyez-vous sur un banc ou une chaise, pieds à plat au sol, dos droit et buste droit.",
+    "Tenez l'élastique d'une main et tendez complètement le bras devant vous.",
+    "En gardant le dos droit, tirez l'élastique vers le corps en fléchissant le coude et en contractant fort les omoplates l'une contre l'autre, tout en tournant le torse vers le côté du bras qui tire.",
+    "Faites une pause un instant en position haute, puis relâchez lentement la tension de l'élastique avec un retour contrôlé à la position de départ.",
+    "Changez de bras et répétez."
+  ],
+  "aliases": [
+    "élastique un bras avec rotation assis tirage"
+  ],
+  "sourceHash": {
+    "name": "2f712c1cdcad82926f065258924537698b1afed08425d8ffc2c88fe22b14dded",
+    "instructions": "6997deaf37a5dd8fd390cdd23ae3b9aac2fdaa1250a9deb4a07d325294b2d136"
+  }
+}

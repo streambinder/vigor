@@ -1,0 +1,33 @@
+{
+  "id": "rocky-pull-up-pulldown",
+  "name": "Rocky Pull-Up Pulldown",
+  "equipment": [
+    "pull-up bar"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Stand in front of a pull-up bar with your feet shoulder-width apart and grab the bar with an overhand grip, slightly wider than shoulder-width.",
+    "Start from a dead hang with your arms fully extended and your body straight.",
+    "Engage your back muscles and pull your elbows down and back to pull your body up toward the bar, leading with your chest.",
+    "Pause for a moment at the top, then control the descent as you slowly lower back to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

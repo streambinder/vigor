@@ -1,0 +1,16 @@
+{
+  "name": "Elevação lateral sentado com halteres e braços flexionados",
+  "instructions": [
+    "Sente-se em um banco com as costas retas e os pés planos no chão.",
+    "Segure um haltere em cada mão com as palmas das mãos viradas para o corpo e os braços flexionados em um ângulo de 90 graus.",
+    "Mantendo os cotovelos flexionados, lidere com os cotovelos em vez das mãos e eleve os braços para os lados até a altura dos ombros, até ficarem paralelos ao chão.",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente os braços de volta à posição inicial, controlando a descida durante todo o movimento."
+  ],
+  "aliases": [
+    "halter sentado flexionado braço lateral elevação"
+  ],
+  "sourceHash": {
+    "name": "fb599d375ff59495ad70817e8b2700fd4b92f85a304114ccd7a3914ebb06e34c",
+    "instructions": "4bc7430542cb6aca065a1558b3cb8ff951f687e2046944ab058a9e8ec02cf2af"
+  }
+}

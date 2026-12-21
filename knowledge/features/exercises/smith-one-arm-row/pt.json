@@ -1,0 +1,19 @@
+{
+  "name": "Remada com um braço na máquina Smith",
+  "instructions": [
+    "Ajuste a barra da máquina Smith na altura da cintura.",
+    "Fique em pé de frente para a máquina com os pés afastados na largura dos ombros.",
+    "Dobre levemente os joelhos e dobre pelo quadril para a frente, mantendo as costas retas e o peito alto.",
+    "Segure a barra com uma mão usando pegada por cima, palma virada para baixo.",
+    "Mantenha o cotovelo junto ao corpo e puxe a barra em direção à cintura, contraindo as escápulas uma contra a outra.",
+    "Faça uma pausa na posição superior, depois abaixe a barra lentamente com controle até a posição inicial.",
+    "Complete suas repetições, depois troque para o outro braço."
+  ],
+  "aliases": [
+    "smith um braço remada"
+  ],
+  "sourceHash": {
+    "name": "8e3e4064bb6dc28de651261211d8a5277e50bc77d45b78c882039ee35a63cd9e",
+    "instructions": "d651ec8029902c8e99d3b968aa595c7ca93f9ce4cdde4d45a990685b75e90316"
+  }
+}

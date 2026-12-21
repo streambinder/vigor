@@ -1,0 +1,31 @@
+{
+  "id": "standing-calf-raise",
+  "name": "Standing Calf Raise",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, toes pointing forward.",
+    "Drive up onto your toes, raising your heels as high as possible, and squeeze.",
+    "Hold the position for a moment.",
+    "Control the descent without bouncing, slowly lowering your heels back down to a full stretch at the bottom."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

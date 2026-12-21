@@ -1,0 +1,30 @@
+{
+  "id": "crab-twist-toe-touch",
+  "name": "Crab Twist Toe Touch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Start by sitting on the ground with your knees bent and feet flat on the floor",
+    "Place your hands behind you, fingers pointing towards your feet, and lift your hips off the ground",
+    "Extend one leg straight out in front of you while simultaneously reaching your opposite hand towards your toes",
+    "Return to the starting position and repeat on the other side",
+    "Continue alternating sides for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

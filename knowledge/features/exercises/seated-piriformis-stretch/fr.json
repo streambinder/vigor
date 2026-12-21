@@ -1,0 +1,16 @@
+{
+  "name": "Étirement du piriforme assis",
+  "instructions": [
+    "S'asseoir au sol avec les jambes tendues devant",
+    "Plier le genou droit et placer le pied droit à l'extérieur du genou gauche",
+    "Placer le coude gauche à l'extérieur du genou droit et tourner doucement le torse vers la droite",
+    "Tenir l'étirement pendant 20-30 secondes, puis changer de côté et répéter"
+  ],
+  "aliases": [
+    "assis piriforme étirement"
+  ],
+  "sourceHash": {
+    "name": "e1fa3b36ce1c46c346265222f3fe449ee0e07877256d083a7af30185d2eca98c",
+    "instructions": "88fbf3889bc972859d921aa5f2a210e75da46817be06d68bf5d63b10b49bbeb9"
+  }
+}

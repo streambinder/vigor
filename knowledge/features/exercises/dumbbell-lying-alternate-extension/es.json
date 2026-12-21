@@ -1,0 +1,17 @@
+{
+  "name": "Extensión alterna tumbado con mancuernas",
+  "instructions": [
+    "Túmbate plano en un banco con una mancuerna en cada mano, palmas enfrentadas",
+    "Extiende los brazos rectos hacia arriba sobre el pecho, manteniendo una ligera flexión en los codos",
+    "Baja una mancuerna hacia la cabeza, flexionando por el codo, mientras mantienes el otro brazo extendido",
+    "Haz una pausa un momento abajo, luego vuelve a elevar la mancuerna a la posición inicial",
+    "Repite con el otro brazo, alternando los lados el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna tumbado alternado extensión"
+  ],
+  "sourceHash": {
+    "name": "6b95c77a3dcf23fe6508ec502e9e12a809286d2a9a086ef57497c19970824a94",
+    "instructions": "6beb5752209d0ca794df6333a7f98965fdd42d1484cba9ec47c09e5fdca520f8"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Distensioni a martello a un braccio su panca declinata con manubrio",
+  "instructions": [
+    "Sdraiati su una panca declinata con un manubrio in una mano, appoggiato sul petto",
+    "Distendi il braccio dritto in alto, mantenendo il gomito leggermente flesso",
+    "Abbassa il manubrio verso la spalla, mantenendo il gomito vicino al corpo",
+    "Spingi il manubrio di nuovo in alto fino alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato, poi cambia braccio"
+  ],
+  "aliases": [
+    "manubrio declinato un braccio a martello spinta"
+  ],
+  "sourceHash": {
+    "name": "6758f3fcf52d29e38b5f339700787cc3604aac26fb350805ea7ad0b12c87ff01",
+    "instructions": "0dc210f89354831cb26ca514348f8bce506c0372c021124513a54c361dacae20"
+  }
+}

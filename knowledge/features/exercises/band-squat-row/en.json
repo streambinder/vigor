@@ -1,0 +1,35 @@
+{
+  "id": "band-squat-row",
+  "name": "Band Squat Row",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat",
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Attach the band to a sturdy anchor point at waist height.",
+    "Stand facing the anchor with your feet shoulder-width apart, holding the handles with your palms facing each other and your arms extended in front of you.",
+    "Bend your knees and lower into a squat, pushing your knees out over your toes, keeping your back straight, chest up, and core braced.",
+    "From the squat position, pull the band handles towards your body, squeezing your shoulder blades together.",
+    "Pause for a moment at the top, then slowly release the tension, drive through your whole foot, and return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

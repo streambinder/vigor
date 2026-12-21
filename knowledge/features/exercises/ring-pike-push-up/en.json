@@ -1,0 +1,33 @@
+{
+  "id": "ring-pike-push-up",
+  "name": "Ring Pike Push Up",
+  "equipment": [
+    "rings"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Set the rings low to the ground and grip them in a pike position with your hips high.",
+    "Keep your legs straight, hips elevated, and core tense throughout the movement.",
+    "Lower your head between the rings by bending your elbows, keeping them at about 45 degrees.",
+    "Press back up to the starting pike position with control."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps",
+  "patterns": [
+    "overhead-pressing"
+  ]
+}

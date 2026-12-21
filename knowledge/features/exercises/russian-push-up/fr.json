@@ -1,0 +1,16 @@
+{
+  "name": "Pompe russe",
+  "instructions": [
+    "Commencez en position de pompe standard",
+    "Abaissez le corps au sol",
+    "Descendez sur les avant-bras (comme en planche sur avant-bras)",
+    "Repoussez vers le haut sur les mains et revenez au départ"
+  ],
+  "aliases": [
+    "russian poussée haut"
+  ],
+  "sourceHash": {
+    "name": "0dc498ff767eaaf586757f7327e9abcc6c55f8b059ae5b349a1003e90a9e9198",
+    "instructions": "68bc88bae5d2fa88be3cf8f4cb505401fd20f3f5ec5fa80a432b55d1ecd5ecbf"
+  }
+}

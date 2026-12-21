@@ -1,0 +1,17 @@
+{
+  "name": "Rematore ai cavi con corda su panca inclinata",
+  "instructions": [
+    "Imposta una panca inclinata a un angolo di 45 gradi, collega una maniglia a corda alla carrucola bassa e siediti sulla panca di fronte alla macchina.",
+    "Afferra la corda con una presa prona e inclinati in avanti, mantenendo la schiena dritta e il petto in fuori.",
+    "Distendi completamente le braccia, poi tira la corda verso il petto alto mantenendo i gomiti vicini al corpo.",
+    "Contrai le scapole insieme alla fine del movimento.",
+    "Rilascia lentamente la tensione e controlla il ritorno alla posizione di partenza."
+  ],
+  "aliases": [
+    "cavo corda estensione inclinato panca rematore"
+  ],
+  "sourceHash": {
+    "name": "51d40b161239ea78c99ab924e3bafcffb45118d6e24b14b9c441bb2ff885328a",
+    "instructions": "86c73d5d1bf300aef5843f435986aa40cc810a20a0c6f77311a53cc9a0a2e9e9"
+  }
+}

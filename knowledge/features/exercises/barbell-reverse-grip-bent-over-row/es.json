@@ -1,0 +1,17 @@
+{
+  "name": "Remo inclinado con agarre inverso con barra",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y las rodillas ligeramente flexionadas.",
+    "Sujeta una barra con agarre prono, con las palmas hacia abajo, y las manos un poco más anchas que la anchura de los hombros.",
+    "Inclínate hacia adelante desde las caderas con la espalda plana y el pecho erguido hasta que el torso quede casi paralelo al suelo.",
+    "Tira de la barra hacia el pecho inferior, juntando los omóplatos.",
+    "Haz una pausa por un momento arriba, luego baja lentamente la barra de nuevo hasta la posición inicial."
+  ],
+  "aliases": [
+    "barra inverso agarre flexionado remo"
+  ],
+  "sourceHash": {
+    "name": "536ea1fed7c63cb358de6a48cc82da9b3c08e54ba398ce3efb2784e43c601b73",
+    "instructions": "a6dbcba95e7fa20a3dde2321b22330ad39bab2cc3b21926c6fec38e9ed8853ea"
+  }
+}

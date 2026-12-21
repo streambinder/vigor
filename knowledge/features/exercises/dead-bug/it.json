@@ -1,0 +1,18 @@
+{
+  "name": "Dead bug",
+  "instructions": [
+    "Sdraiati supino con le braccia distese verso il soffitto.",
+    "Piega le ginocchia e solleva le gambe dal pavimento, creando un angolo di 90 gradi alle anche e alle ginocchia.",
+    "Attiva il core per premere la zona lombare contro il pavimento.",
+    "Espira mentre abbassi lentamente il braccio destro e la gamba sinistra contemporaneamente verso il pavimento, mantenendoli dritti, sospesi appena sopra il pavimento e mantenendo la zona lombare premuta contro il pavimento.",
+    "Fai una pausa per un momento, poi torna alla posizione di partenza.",
+    "Ripeti il movimento con il braccio sinistro e la gamba destra, poi continua alternando i lati."
+  ],
+  "aliases": [
+    "morto insetto"
+  ],
+  "sourceHash": {
+    "name": "ed1deeed9629b8093ca91bc2848998a80b667884202d9b8358ed21299c384612",
+    "instructions": "e84a50f6888f91faa76333f4dea217d1e57779f14f8abc6c465994af985d0498"
+  }
+}

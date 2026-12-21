@@ -1,0 +1,16 @@
+{
+  "name": "Overhead press alterné debout avec haltères",
+  "instructions": [
+    "Se tenir debout, pieds écartés à largeur d'épaules, en tenant un haltère dans chaque main au niveau des épaules, paumes vers l'avant. Gainer la sangle abdominale et contracter fort les fessiers.",
+    "Pousser un haltère droit au-dessus de la tête, en tendant complètement le bras.",
+    "Redescendre l'haltère au niveau des épaules, en contrôlant la descente.",
+    "Répéter avec l'autre bras, en continuant en alternance entre les bras."
+  ],
+  "aliases": [
+    "haltère debout alterné au-dessus de la tête développé"
+  ],
+  "sourceHash": {
+    "name": "f98d4254da52669c885649a49cfe7ca952d627db1c3edd4d01e34c2595f45a66",
+    "instructions": "006bea275bd668fea5dcfc50466ed5798921c9d84ada3997b1c4d026797ef8c4"
+  }
+}

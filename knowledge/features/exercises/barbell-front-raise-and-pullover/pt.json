@@ -1,0 +1,17 @@
+{
+  "name": "Elevação frontal e pullover com barra",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros e segure uma barra com pegada por cima, palmas viradas para baixo.",
+    "Mantenha os braços retos e levante a barra na sua frente até a altura dos ombros, sem balançá-la.",
+    "Faça uma pausa no topo, depois desça lentamente a barra de volta à posição inicial.",
+    "Em seguida, desça a barra atrás da cabeça, mantendo os braços retos.",
+    "Faça uma pausa na parte inferior, depois levante a barra de volta à posição inicial."
+  ],
+  "aliases": [
+    "barra frontal elevação pullover"
+  ],
+  "sourceHash": {
+    "name": "dbbfacba3f59e5560e394e4114159b7cf917b6bbfd1e7cb07499e5c01368dc47",
+    "instructions": "8129aa73ada1c09c5d7fd748335e681153f6eb450f501e5b11f59ea5c4ddef52"
+  }
+}

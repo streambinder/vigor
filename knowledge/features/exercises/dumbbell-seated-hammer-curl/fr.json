@@ -1,0 +1,17 @@
+{
+  "name": "Curl marteau assis avec haltères",
+  "instructions": [
+    "Asseyez-vous sur un banc avec un haltère dans chaque main, les paumes face au torse et les bras tendus droit vers le bas.",
+    "En gardant les bras immobiles et les coudes calés le long du corps, expirez et montez les poids en curl sans les balancer tout en contractant les biceps.",
+    "Continuez à lever les haltères jusqu'à ce que les biceps soient complètement contractés et les haltères à hauteur d'épaules.",
+    "Tenez la position contractée pour une brève pause en contractant fort les biceps.",
+    "Inspirez et redescendez lentement les haltères à la position de départ."
+  ],
+  "aliases": [
+    "haltère assis marteau curl"
+  ],
+  "sourceHash": {
+    "name": "519df068dfd571129e61d5c861fb27f2c5462e5e55ed5c50a53103ef02870ace",
+    "instructions": "e7de22ba5f0090a9de1724d6afcdf735940750f4b5d2c103229c24323e34a5c1"
+  }
+}

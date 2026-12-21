@@ -1,0 +1,13 @@
+{
+  "name": "Elevação Lu com halteres",
+  "instructions": [
+    "Segure halteres leves ao lado do corpo",
+    "Eleve até a posição lateral com os cotovelos flexionados a 90 graus",
+    "Gire para empurrar acima da cabeça",
+    "Inverta o movimento para voltar"
+  ],
+  "sourceHash": {
+    "name": "7fce748fe62b8163b8f4800570732e637cfe8334b292e485eab52481891c4990",
+    "instructions": "e400e184a8d6564c20631efcace697f8d2c31b6e0b39144cb96633030d2db50c"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Fondo de tríceps",
+  "instructions": [
+    "Siéntate en el borde de un banco o una silla con las manos agarrando el borde, con los dedos apuntando hacia adelante.",
+    "Desliza el trasero fuera del banco, sosteniendo tu peso con las manos y manteniendo el torso erguido.",
+    "Flexiona los codos pegados al cuerpo y dirigidos hacia atrás, bajando hacia el suelo con la espalda cerca del banco hasta que los brazos superiores queden paralelos.",
+    "Haz una pausa en la posición inferior, luego empuja de nuevo hacia arriba hasta la posición inicial."
+  ],
+  "aliases": [
+    "tríceps fondos"
+  ],
+  "sourceHash": {
+    "name": "b69a41586aff17e6d3e6cb8d4e4bfb071ba2b50618e3eb43f70c811a2e579ef5",
+    "instructions": "44cc5aa21c1158c8bda43e55d6c8b5ec880ec25d1c5708c087823b353f72b94d"
+  }
+}

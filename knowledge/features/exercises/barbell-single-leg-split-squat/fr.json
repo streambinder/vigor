@@ -1,0 +1,17 @@
+{
+  "name": "Split squat à une jambe avec barre",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, en tenant une barre sur le haut de votre dos, poitrine sortie et sangle abdominale gainée.",
+    "Faites un grand pas en avant avec une jambe, en gardant votre buste droit.",
+    "Descendez votre corps en fléchissant votre genou et votre hanche avant, en poussant votre genou vers l'extérieur au-dessus de vos orteils et en gardant votre jambe arrière tendue.",
+    "Continuez à descendre jusqu'à ce que votre cuisse avant soit parallèle au sol.",
+    "Faites une pause un instant, puis poussez dans votre talon avant pour revenir à la position de départ. Changez de jambe après vos répétitions."
+  ],
+  "aliases": [
+    "barre unilatéral jambe fendu squat"
+  ],
+  "sourceHash": {
+    "name": "c9cf3637dfaf1ca06c657ade89c103e5a0943455df5586bb9473b4f2e26bbd42",
+    "instructions": "e20234f83a2cdd70b84eb9ec4f9b1275cd559d47d273bc51b1aeaa33387ca617"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Ciseaux",
+  "instructions": [
+    "S'allonger sur le dos avec les jambes légèrement décollées du sol",
+    "Alterner en croisant une jambe sur l'autre dans un mouvement de ciseaux",
+    "Garder les lombaires plaqués contre le sol",
+    "Maintenir un mouvement constant sans que les jambes touchent le sol"
+  ],
+  "sourceHash": {
+    "name": "0d30bdfcce4f3f5125745e9085fa5da1fc483ba3ea8262eb9993263788727d25",
+    "instructions": "19933382b679caaafac659d5ad6e9a1069ebe79f5109059dbe158e4d33b124de"
+  }
+}

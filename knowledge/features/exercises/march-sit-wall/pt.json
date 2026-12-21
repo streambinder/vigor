@@ -1,0 +1,17 @@
+{
+  "name": "Marcha sentado (parede)",
+  "instructions": [
+    "Fique em pé com as costas contra uma parede e os pés afastados na largura do quadril",
+    "Deslize lentamente as costas pela parede até os joelhos estarem dobrados em um ângulo de 90 graus",
+    "Levante o pé direito do chão e traga o joelho em direção ao peitoral",
+    "Abaixe o pé direito novamente e levante o pé esquerdo do chão, trazendo o joelho em direção ao peitoral",
+    "Continue alternando entre levantar o pé direito e o esquerdo pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "marcha sentado parede"
+  ],
+  "sourceHash": {
+    "name": "ce36b3891f200c7b538a500faf83a6c60f93cdc3ca3eafba5f00be1205893065",
+    "instructions": "9cfdfed3f9743da456472dbfa75839f5b544b1459ce4a9bfdcf7950285efc213"
+  }
+}

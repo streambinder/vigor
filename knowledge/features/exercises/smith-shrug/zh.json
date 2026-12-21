@@ -1,0 +1,17 @@
+{
+  "name": "史密斯机耸肩",
+  "instructions": [
+    "站立，双脚与肩同宽，膝盖微弯。",
+    "用正握握住杠铃，双手略宽于与肩同宽。",
+    "保持手臂伸直，肩部放松。",
+    "将肩部径直向上耸向耳朵，不要转动肩部，在顶部收紧斜方肌。",
+    "保持收紧片刻，然后控制下降，缓慢地将肩部放回。"
+  ],
+  "aliases": [
+    "smith 耸肩"
+  ],
+  "sourceHash": {
+    "name": "5a5f3501634b73fd0e615e257d1042cd50da5d252eb4fcfbfef3230beae3eaba",
+    "instructions": "294ab15991f8a3b6b3aef56c3d2277636dba32eb84643e5eda3b82ba26ead8a3"
+  }
+}

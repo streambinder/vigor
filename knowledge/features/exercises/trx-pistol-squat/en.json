@@ -1,0 +1,33 @@
+{
+  "id": "trx-pistol-squat",
+  "name": "TRX Pistol Squat",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Hold the TRX handles and stand on one leg, keeping your chest up and core braced.",
+    "Extend your free leg in front of you.",
+    "Lower into a single-leg squat as deep as possible, pushing your knee out over your toes and pressing through your whole foot.",
+    "Use the straps for balance assistance as needed."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

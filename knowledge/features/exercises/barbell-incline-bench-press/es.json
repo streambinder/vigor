@@ -1,0 +1,17 @@
+{
+  "name": "Press de banca inclinado con barra",
+  "instructions": [
+    "Ajusta un banco inclinado en un ángulo de 45 grados.",
+    "Túmbate en el banco con los pies planos en el suelo y retrae los omóplatos contra el banco.",
+    "Agarra la barra con agarre prono, ligeramente más ancho que a la anchura de los hombros.",
+    "Saca la barra y bájala lentamente hasta el pecho superior, manteniendo los codos en un ángulo de 45 grados.",
+    "Pausa un momento en la posición inferior, luego empuja con el pecho, no con el deltoides anterior, para subir la barra de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "barra inclinado banco press"
+  ],
+  "sourceHash": {
+    "name": "83edb6bf19b44ccb2aebe15b50a8f455ce906832a46bfebccf56ffc0d1c92d48",
+    "instructions": "d2851dd1ffe4571c71f76167c72e3c13a992d1d384428f80525b7648a053e969"
+  }
+}

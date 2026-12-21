@@ -1,0 +1,18 @@
+{
+  "name": "Curl Incliné sur le Ventre à la Barre",
+  "instructions": [
+    "Installez un banc incliné à un angle de 45 degrés.",
+    "Allongez-vous face vers le bas sur le banc, pectoraux et ventre reposant contre lui.",
+    "Tenez une barre en prise en supination, mains écartées à largeur d'épaules, et tendez complètement les bras pour qu'elle pende vers le sol.",
+    "En gardant les bras supérieurs immobiles, expirez et remontez la barre sans la balancer, en contractant vos biceps jusqu'à ce qu'elle atteigne le niveau des épaules et que vos biceps soient complètement contractés.",
+    "Tenez la position contractée le temps d'une brève pause en contractant fort vos biceps.",
+    "Inspirez et descendez lentement la barre pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "barre ventral incliné curl"
+  ],
+  "sourceHash": {
+    "name": "12eadd76632700712bc9d20e2d6793127da902401d9042c6fb736496958e9ef8",
+    "instructions": "b6c836707dd6f980df5def933be9ab1844c1bfd40bf3338c0edb9597443f02b2"
+  }
+}

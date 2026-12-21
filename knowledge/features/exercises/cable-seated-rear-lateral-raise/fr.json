@@ -1,0 +1,16 @@
+{
+  "name": "Élévation latérale arrière assis à la poulie",
+  "instructions": [
+    "Asseyez-vous sur un banc face à la poulie, pieds à plat au sol.",
+    "Saisissez les poignées de la poulie en prise en pronation et tendez les bras tendus devant vous.",
+    "Gardez les bras tendus, menez avec les coudes et levez lentement les bras sur les côtés à hauteur d'épaules, jusqu'à ce qu'ils soient parallèles au sol.",
+    "Faites une pause un instant en haut, puis contrôlez la descente en abaissant lentement les bras jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "poulie assis arrière latéral élévation"
+  ],
+  "sourceHash": {
+    "name": "9013c161efdc9b4c3080b8f81b2c8723d8f4da6f60512c15cc5821efb827f615",
+    "instructions": "f6589301a24d4c9e53cd300f5ccd43a0a3d1c879e51462a38bd7b30569f1b0a1"
+  }
+}

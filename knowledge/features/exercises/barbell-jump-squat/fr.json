@@ -1,0 +1,16 @@
+{
+  "name": "Squat sauté à la barre",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules, en tenant une barre sur le haut de votre dos, poitrine sortie et sangle abdominale gainée.",
+    "Descendez en squat en pliant vos genoux et en poussant vos hanches vers l'arrière, en poussant vos genoux vers l'extérieur au-dessus de vos orteils.",
+    "Depuis le bas, poussez de façon explosive vers le haut et sautez hors du sol, en poussant dans tout votre pied et en tendant vos hanches, genoux et chevilles jusqu'à vos orteils.",
+    "Atterrissez en douceur en revenant en position de squat et répétez immédiatement."
+  ],
+  "aliases": [
+    "barre saut squat"
+  ],
+  "sourceHash": {
+    "name": "bda5923bb1bacf5e38763a904380c41814bf5e2254fbd1c4d229f1940e520622",
+    "instructions": "6aa5d73ce33d5ae7aeb59a400b7c4eea11ce2b70b714310e2d070258485862b9"
+  }
+}

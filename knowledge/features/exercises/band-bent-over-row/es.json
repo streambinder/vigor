@@ -1,0 +1,16 @@
+{
+  "name": "Remo inclinado con banda elástica",
+  "instructions": [
+    "Pisa la banda elástica con los pies a la anchura de las caderas.",
+    "Inclínate hacia adelante sujetando los agarres, manteniendo la espalda plana.",
+    "Lleva los agarres a los lados de las costillas, tirando hacia el abdomen y apretando los omóplatos.",
+    "Baja con control."
+  ],
+  "aliases": [
+    "banda flexionado remo"
+  ],
+  "sourceHash": {
+    "name": "03809072469fd4240b723ac669cb248667bc1c7c43b0376aa913fe8ff5f361b7",
+    "instructions": "d65d91d2a4d0249c4b0c0e5393ef48a60bfdeb4bc587bb5bfc60289c934cbad7"
+  }
+}

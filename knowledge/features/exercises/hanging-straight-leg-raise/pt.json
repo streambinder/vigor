@@ -1,0 +1,17 @@
+{
+  "name": "Elevação de Pernas Retas Suspenso",
+  "instructions": [
+    "Pendure-se em uma barra fixa com os braços totalmente estendidos e as palmas das mãos viradas para longe de você",
+    "Contraia o core e eleve as pernas na frente, mantendo-as retas",
+    "Continue elevando até que as pernas fiquem paralelas ao chão ou o mais alto que conseguir confortavelmente",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente as pernas de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "pendurado reto perna elevação"
+  ],
+  "sourceHash": {
+    "name": "5051d1b603992b07e8e14cf09520d29eb825c695dbe70f764bc53920b995baed",
+    "instructions": "a37c6107596c131b5262e045256304237f5ddb6f761aa3f17f6f1a75092a690c"
+  }
+}

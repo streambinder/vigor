@@ -1,0 +1,16 @@
+{
+  "name": "Press de pecho a un brazo en polea",
+  "instructions": [
+    "Coloca la polea a la altura del pecho.",
+    "Ponte de pie en postura escalonada, mantén los omóplatos retraídos y empuja hacia adelante con un brazo con el pecho.",
+    "Vuelve con control.",
+    "Completa tus repeticiones, luego cambia de brazo."
+  ],
+  "aliases": [
+    "polea pecho press unilateral brazo"
+  ],
+  "sourceHash": {
+    "name": "58dc37e48e120ea2078fdaf9f370b40a801030717ec5c313a434a31fd3aa52d5",
+    "instructions": "ef7ebd1dd1e905d8feeed17bc316c5e64e653a838fd0b39a5485e9bf36c95211"
+  }
+}

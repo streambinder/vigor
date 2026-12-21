@@ -1,0 +1,16 @@
+{
+  "name": "사이드 투 사이드 푸시업",
+  "instructions": [
+    "넓은 푸시업 자세로 시작하세요",
+    "체중을 그쪽으로 옮기며 한 손 쪽으로 몸을 내리세요",
+    "중앙으로 다시 밀어 올리세요",
+    "다른 손 쪽으로 내리고 반복하세요"
+  ],
+  "aliases": [
+    "사이드 사이드 푸시 업"
+  ],
+  "sourceHash": {
+    "name": "ce65ebe07ca74b1be5657dfb1801daa37bd1cf18563202f513f1dc8c8a35e6b0",
+    "instructions": "c4595eef68686192db41c1f951e655529520cbaff1df66bfd3469e79f32ca0d5"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Unterstützter Russian Twist mit Bewegung",
+  "instructions": [
+    "Setze dich auf den Boden mit gebeugten Knien und Füßen flach auf dem Boden",
+    "Halte den Medizinball mit beiden Händen vor deiner Brust",
+    "Lehne dich leicht zurück, spanne deine Abs an und Halte deinen Rücken gerade",
+    "Drehe deinen Oberkörper langsam nach rechts und bringe den Medizinball zur rechten Seite deines Körpers",
+    "Mache einen Moment Pause, drehe dann deinen Oberkörper nach links und bringe den Medizinball zur linken Seite deines Körpers",
+    "Wechsle weiterhin die Seiten für die gewünschte Anzahl an Wiederholungen"
+  ],
+  "aliases": [
+    "unterstützt Bewegung russian Drehung"
+  ],
+  "sourceHash": {
+    "name": "0a6f8fd6b6973beaa47e9d1241a82e9542400aa7ab6a88c9dcea460a54512919",
+    "instructions": "42cf9bcd007f3ea3141324f90cc78bf496814f65f47b8f4e3d46502a779e157f"
+  }
+}

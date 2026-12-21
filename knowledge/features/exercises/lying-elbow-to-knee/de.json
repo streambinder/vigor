@@ -1,0 +1,19 @@
+{
+  "name": "Ellenbogen zum Knie liegend",
+  "instructions": [
+    "Lege dich flach auf deinen Rücken mit gebeugten Knien und Füßen flach auf dem Boden",
+    "Lege deine Hände hinter deinen Kopf mit deinen Ellenbogen nach außen zeigend",
+    "Spanne deine Abs an und hebe deinen Oberkörper vom Boden, bringe deinen rechten Ellenbogen zu deinem linken Knie",
+    "Strecke gleichzeitig dein rechtes Bein gerade aus und hebe es vom Boden",
+    "Mache einen Moment Pause und Kehre zur Startposition zurück",
+    "Wiederhole die Bewegung, bringe diesmal deinen linken Ellenbogen zu deinem rechten Knie und strecke dein linkes Bein",
+    "Fahre abwechselnd mit den Seiten für die gewünschte Anzahl an Wiederholungen fort"
+  ],
+  "aliases": [
+    "liegend Ellbogen Knie"
+  ],
+  "sourceHash": {
+    "name": "148cca7252d34e8a8f75225217e89425e070ae204abbcbc27bf3f2fff1e45d2c",
+    "instructions": "44d1d00efc38b0421d3846c3dd096d9829ff20928448da9d0f49d33c183c3c12"
+  }
+}

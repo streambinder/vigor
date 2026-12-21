@@ -1,0 +1,16 @@
+{
+  "name": "브레첼 스트레칭",
+  "instructions": [
+    "위쪽 다리를 고관절에서 굽힌 상태로 옆으로 누우세요",
+    "뒤쪽에서 아래쪽 다리의 발목을 잡으세요",
+    "몸통을 천장 쪽으로 회전하세요",
+    "깊게 호흡하며 유지하세요"
+  ],
+  "aliases": [
+    "bretzel 스트레칭"
+  ],
+  "sourceHash": {
+    "name": "c8adfa6f0840146ae9de01fe10cc6a47a06b5bd8948ad4c6e5797812bd21fc7c",
+    "instructions": "d8e44e86cee5de458ca8122b74228191b42e4f4866f3981a925f103dd21cf6c3"
+  }
+}

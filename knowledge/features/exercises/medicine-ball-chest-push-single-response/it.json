@@ -1,0 +1,16 @@
+{
+  "name": "Spinta al petto con palla medica a risposta singola",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle, tenendo la palla medica all'altezza del petto",
+    "Distendi le braccia in avanti, spingendo la palla medica lontano dal petto",
+    "Fai una pausa per un momento, poi riporta lentamente la palla medica al petto",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "palla medica palla petto spinta singolo risposta"
+  ],
+  "sourceHash": {
+    "name": "b4c0d25c34e32ec5c8cf46aeabcdb1dc8ea0979c8f5311baa772d30f8b0dac42",
+    "instructions": "e9d082f704fd4746aea4f7c512fbf0fa4f5f05c78035b279214035977f406671"
+  }
+}

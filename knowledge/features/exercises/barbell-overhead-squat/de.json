@@ -1,0 +1,17 @@
+{
+  "name": "Langhantel Überkopf-Kniebeuge",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und Zehen leicht nach außen gedreht.",
+    "Halte die Langhantel mit weitem Griff über Kopf, Arme vollständig gestreckt und im Lockout, mit der Stange über deiner Fußmitte.",
+    "Spanne deinen Core an, halte deine Brust aufrecht und deinen Core fest und senke dich in eine Kniebeuge, wobei deine Knie über deine Zehen laufen.",
+    "Setze dich tief, während du die Stange nach oben drückst, und pausiere dann einen Moment unten.",
+    "Drücke über deine Fersen, um zur Startposition zurückzukehren."
+  ],
+  "aliases": [
+    "Langhantel über Kopf Kniebeuge"
+  ],
+  "sourceHash": {
+    "name": "296933b25586658dea742ff9038fcbe0ca90cb66f1dc414b0a8e6260957b2d7b",
+    "instructions": "1892865f7c24788329f5f72fbbd7190364215f31ed09678f0b2dff73c26516eb"
+  }
+}

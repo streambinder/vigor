@@ -1,0 +1,32 @@
+{
+  "id": "cable-rope-high-pulley-overhead-triceps-extension",
+  "name": "Cable Rope High Pulley Overhead Triceps Extension",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Attach a rope to a high pulley and adjust the weight accordingly.",
+    "Stand facing away from the pulley machine with your feet shoulder-width apart.",
+    "Grasp the rope with both hands, palms facing down, and bring your hands above your head.",
+    "Keep your upper arms close to your head and perpendicular to the floor.",
+    "Slowly lower the rope behind your head by bending your elbows, controlling the return.",
+    "Pause for a moment, then extend your arms back to the starting position and squeeze your triceps at full extension."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

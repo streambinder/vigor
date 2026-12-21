@@ -1,0 +1,18 @@
+{
+  "name": "Box jump descendant avec stabilisation à une jambe",
+  "instructions": [
+    "Tenez-vous devant une box ou une plateforme, les pieds écartés à largeur d'épaules",
+    "Fléchissez les genoux et sautez sur la box, en atterrissant en douceur avec un pied sur la box et l'autre pied pendant au bord",
+    "Stabilisez-vous sur la box avec le pied qui est dessus, en gardant l'autre pied hors du sol",
+    "Tenez cette position quelques secondes, en engageant vos mollets pour garder l'équilibre",
+    "Descendez lentement avec le pied qui est sur la box, en revenant à la position de départ",
+    "Répétez l'exercice avec l'autre jambe"
+  ],
+  "aliases": [
+    "boîte saut bas un jambe stabilisation"
+  ],
+  "sourceHash": {
+    "name": "478ff64d455fab2085d0427cbaf7548e88bab27260aef721a15d4986cf07e2ee",
+    "instructions": "e665a7c0f69163c72d2d82247ff1ee84075ba2401caece843e8b26c818d13dcb"
+  }
+}

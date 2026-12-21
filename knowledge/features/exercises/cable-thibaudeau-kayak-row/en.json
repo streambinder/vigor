@@ -1,0 +1,36 @@
+{
+  "id": "cable-thibaudeau-kayak-row",
+  "name": "Cable Thibaudeau Kayak Row",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Pull",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Attach a cable handle to a low pulley and sit facing the machine with your feet flat on the floor.",
+    "Grasp the handle with your right hand and extend your arm fully, keeping a slight bend in your elbow.",
+    "Lean forward from your hips with your chest tall, keeping your back straight and your abs engaged.",
+    "Pull the handle towards your torso by retracting your shoulder blade and bending your elbow, keeping your arm close to your body.",
+    "Squeeze your shoulder blades together and your back muscles at the top, then control the slow return to the starting position.",
+    "Switch sides and perform with your left arm."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

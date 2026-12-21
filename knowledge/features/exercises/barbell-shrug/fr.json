@@ -1,0 +1,16 @@
+{
+  "name": "Shrug avec barre",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, et tenez une barre devant vous en prise en pronation.",
+    "Gardez les bras tendus et le dos droit tout au long.",
+    "Levez les épaules droit vers les oreilles aussi haut que possible, sans les rouler, en contractant fort les trapèzes en haut.",
+    "Tenez la contraction un instant, puis contrôlez la descente en abaissant lentement les épaules jusqu'au départ."
+  ],
+  "aliases": [
+    "barre haussement d'épaules"
+  ],
+  "sourceHash": {
+    "name": "bd4dd1d235084c5de069ff17f67fb05731c4776a33c230b0fe07511596b5f30a",
+    "instructions": "24efef404c98eeaa201c50ee14edbc123d6fb2fc260dc992fa166205ee857129"
+  }
+}

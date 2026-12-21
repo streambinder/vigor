@@ -1,0 +1,16 @@
+{
+  "name": "Pull-through à la poulie",
+  "instructions": [
+    "Régler le câble en bas et tourner le dos à la machine",
+    "Passer les mains entre les jambes et saisir la poignée de la corde",
+    "Pousser les hanches vers l'avant en tirant le câble entre les jambes",
+    "Faire une charnière en arrière avec contrôle et répéter"
+  ],
+  "aliases": [
+    "poulie traction"
+  ],
+  "sourceHash": {
+    "name": "3ba4c09f8dd6b2eebc22c59af4c97223591dd296bfbdd1cc6f5e1714e42df0e4",
+    "instructions": "dcc4e8432da622217d469f61556bd08d963b11611d97cdbe9103932181abcef1"
+  }
+}

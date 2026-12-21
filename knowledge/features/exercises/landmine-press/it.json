@@ -1,0 +1,16 @@
+{
+  "name": "Pressa landmine",
+  "instructions": [
+    "Stai in piedi tenendo l'estremità del bilanciere all'altezza della spalla",
+    "Contrai il core e spingi la barra in alto e in avanti",
+    "Distendi completamente il braccio in alto",
+    "Abbassa con controllo e ripeti"
+  ],
+  "aliases": [
+    "landmine spinta"
+  ],
+  "sourceHash": {
+    "name": "679982f6572ab7dbe66b12978709ca55a151f6ef52e7e1343b388abfb0bde8d2",
+    "instructions": "d2996e029c46f2a4d2edd2677e58fd9fe6a3b83c965c64d567b8d160b4025946"
+  }
+}

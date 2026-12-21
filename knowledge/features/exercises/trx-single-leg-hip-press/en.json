@@ -1,0 +1,35 @@
+{
+  "id": "trx-single-leg-hip-press",
+  "name": "TRX Single Leg Hip Press",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Lie on back with one heel in strap",
+    "Extend free leg toward ceiling",
+    "Drive through heel to lift hips",
+    "Lower with control and repeat"
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

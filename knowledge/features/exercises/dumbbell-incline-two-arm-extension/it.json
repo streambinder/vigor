@@ -1,0 +1,17 @@
+{
+  "name": "Estensione a due braccia con manubri su panca inclinata",
+  "instructions": [
+    "Siediti su una panca inclinata con un manubrio in ciascuna mano, appoggiato sulle cosce",
+    "Sdraiati lentamente sulla panca, mantenendo i manubri vicino al petto",
+    "Una volta completamente sdraiato, distendi le braccia dritte verso l'alto verso il soffitto, mantenendo i gomiti leggermente flessi",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente i manubri fino alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "manubrio inclinato due braccio estensione"
+  ],
+  "sourceHash": {
+    "name": "a85ec938874fe7b63403da24a3d9e68c0ec7b02984fadeeb52f683e3897778f3",
+    "instructions": "c1d724ac7112afddc712313332e543b8b20de203393931893452a32a2081a844"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Scrollata con manubri su panca inclinata",
+  "instructions": [
+    "Regola una panca inclinata a un angolo di 45 gradi e siediti su di essa con un manubrio in ciascuna mano.",
+    "Appoggia i piedi piatti al suolo e lascia pendere le braccia dritte verso il basso con i palmi rivolti verso il corpo.",
+    "Mantenendo le braccia dritte, scrolla le spalle dritte verso l'alto verso le orecchie il più possibile, senza ruotarle.",
+    "Mantieni la contrazione per un momento, poi abbassa lentamente le spalle fino alla posizione di partenza."
+  ],
+  "aliases": [
+    "manubrio inclinato scrollata"
+  ],
+  "sourceHash": {
+    "name": "b7a3f50d7809b423239712e572c7462808d04a0b46ec8a083b836c2190014ee5",
+    "instructions": "8358cdeb3c4a0ea9894af15e275d6dab3f9d9135314b02500324060d3ea63bc2"
+  }
+}

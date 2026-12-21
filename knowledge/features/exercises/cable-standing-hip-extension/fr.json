@@ -1,0 +1,19 @@
+{
+  "name": "Extension de hanche debout à la poulie",
+  "instructions": [
+    "Fixez un câble à une poulie basse et tenez-vous debout dos à la machine",
+    "Placez le câble autour de la cheville et tenez-vous debout pieds écartés à largeur d'épaules",
+    "Gardez la sangle abdominale engagée et le dos droit pendant tout l'exercice",
+    "Tendez lentement la jambe droit vers l'arrière, en contractant fort les fessiers au sommet du mouvement",
+    "Faites une pause un instant, puis revenez à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité",
+    "Changez de côté et répétez avec l'autre jambe"
+  ],
+  "aliases": [
+    "poulie debout hanche extension"
+  ],
+  "sourceHash": {
+    "name": "0919471bda20a39accc0ffe5f7a1645388c4571e769ad9ea5600c4f9198ea952",
+    "instructions": "71f6ffda7114cb6cb81fd23784edd79a6a75c71d9d388e0ad51d8c14fb643f2b"
+  }
+}

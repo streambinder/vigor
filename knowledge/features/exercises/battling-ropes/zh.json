@@ -1,0 +1,17 @@
+{
+  "name": "战绳",
+  "instructions": [
+    "双脚与肩同宽站立，膝盖微弯",
+    "双手各握住绳子的一端，掌心相对",
+    "将手臂抬至肩部高度，保持肘部微弯",
+    "通过快速抬起和放下每侧手臂，开始用绳子做交替波浪",
+    "持续至目标时长或目标次数"
+  ],
+  "aliases": [
+    "battling 绳"
+  ],
+  "sourceHash": {
+    "name": "532977857376f83c48ae16670b977ec1f6a324a26d9ad0c8d63bac1da6e9c3ca",
+    "instructions": "5c3b07ccd787262e21ceaf38a64b6a2be259e57463db7ae35ee12d77c4e3ddd2"
+  }
+}

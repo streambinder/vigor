@@ -1,0 +1,18 @@
+{
+  "name": "Kabelzug Overhead Curl",
+  "instructions": [
+    "Befestige eine gerade Stange an einem Kabelzug mit hoher Rolle.",
+    "Stelle dich mit den Füßen schulterbreit auseinander vor die Maschine und greife die Stange im Untergriff, Hände schulterbreit auseinander.",
+    "Halte deine Ellenbogen eng am Körper und deine Oberarme still.",
+    "Atme aus und curl die Stange nach unten zu deiner Stirn, ohne das Gewicht zu schwingen, und halte deine Oberarme still.",
+    "Pause für einen Moment an der unteren Position und spanne deinen Bizeps an.",
+    "Atme ein und bringe die Stange langsam zurück zur Startposition und strecke deine Arme vollständig."
+  ],
+  "aliases": [
+    "Kabelzug über Kopf Curl"
+  ],
+  "sourceHash": {
+    "name": "b1ac015b0f6f5675dd93aa1972c905bb4257580f9c528587a1b8f1921ec2d83e",
+    "instructions": "f886153c4b956ded900b6ab9a2e062423836597a6ee6b4889e4887ad7918b0a6"
+  }
+}

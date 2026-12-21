@@ -1,0 +1,17 @@
+{
+  "name": "Push press kettlebell à un bras",
+  "instructions": [
+    "Tenez-vous debout les pieds écartés à largeur d'épaules, tenant un kettlebell dans une main à hauteur d'épaules",
+    "Fléchissez légèrement les genoux et engagez votre sangle abdominale",
+    "Poussez le kettlebell au-dessus de la tête en tendant le bras et en tendant complètement les jambes",
+    "Redescendez le kettlebell jusqu'à la position de départ en fléchissant les genoux et en ramenant le kettlebell à votre épaule",
+    "Répéter pour le nombre de répétitions souhaité, puis changez de côté"
+  ],
+  "aliases": [
+    "kettlebell un bras poussée développé"
+  ],
+  "sourceHash": {
+    "name": "990cde0e6e00ea9062d0aebfb5b742b46bd03c1ffd9cc0ad14fe869cb321ec0f",
+    "instructions": "ecc991217f8953931804c065a084107cd6ffa8c2e5ec2d3e45bdb74046b8177f"
+  }
+}

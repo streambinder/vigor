@@ -1,0 +1,17 @@
+{
+  "name": "Elevación en T inclinada con mancuernas",
+  "instructions": [
+    "Coloca un banco inclinado en un ángulo de 45 grados y siéntate en él con una mancuerna en cada mano, palmas hacia adentro",
+    "Inclínate hacia adelante y deja que los brazos cuelguen rectos hacia abajo, perpendiculares al suelo",
+    "Manteniendo los brazos rectos, elévalos hacia los lados hasta que queden paralelos al suelo, formando una forma de 'T' con el cuerpo",
+    "Haz una pausa un momento arriba, luego baja lentamente los brazos de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna inclinado t elevación"
+  ],
+  "sourceHash": {
+    "name": "8dd1ca34c91a3ca64994e006f65bd5cfb31aaa7cfe8ccb6e7e8e390009829876",
+    "instructions": "a1a55c32bc7fffef4c4a0cdac8326c5e692c1b67978c8688a73b2a0c235e28c2"
+  }
+}

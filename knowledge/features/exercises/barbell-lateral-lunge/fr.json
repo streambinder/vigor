@@ -1,0 +1,17 @@
+{
+  "name": "Fente latérale à la barre",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules, en tenant une barre sur le haut de votre dos.",
+    "Faites un grand pas sur le côté avec votre pied droit, en gardant votre pied gauche planté.",
+    "Pliez votre genou droit et abaissez votre corps en position de fente, en gardant votre jambe gauche tendue et votre torse buste droit.",
+    "Poussez avec votre pied droit et revenez à la position de départ.",
+    "Répétez de l'autre côté, en faisant un pas avec votre pied gauche."
+  ],
+  "aliases": [
+    "barre latéral fente"
+  ],
+  "sourceHash": {
+    "name": "1ad4113afc8853561ce7be49fe270f35729ceae3b41cb9493a0f41a089645158",
+    "instructions": "674abe63aab9a3bce35695b9c3fc8cd369ace458d4af183ad5b04849c54ec7d9"
+  }
+}

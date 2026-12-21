@@ -1,0 +1,18 @@
+{
+  "name": "Rodillo abdominal con rueda",
+  "instructions": [
+    "Arrodíllate en el suelo y coloca la rueda abdominal al frente",
+    "Coloca las manos en los agarres de la rueda abdominal y extiende los brazos rectos al frente",
+    "Activa los músculos del core y rueda lentamente la rueda hacia adelante, manteniendo la espalda recta y los abdominales firmes",
+    "Continúa rodando hacia adelante hasta que el cuerpo esté totalmente extendido y los brazos estén por encima de la cabeza",
+    "Haz una pausa un momento y luego rueda lentamente la rueda de vuelta hacia las rodillas, manteniendo el control y los abdominales activados",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "rueda"
+  ],
+  "sourceHash": {
+    "name": "330c29cdd446ab4e91b46e982d5d30992f38c62fd7042ed8fdecc7baa274f987",
+    "instructions": "02be3ff1a8af71062420c42a22aeb4088ea114bf8dc6aae2c216d451a5dd5e9e"
+  }
+}

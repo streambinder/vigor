@@ -1,0 +1,18 @@
+{
+  "name": "Salto hacia adelante",
+  "instructions": [
+    "De pie con los pies a la anchura de los hombros",
+    "Flexiona las rodillas y baja el cuerpo a una posición de sentadilla",
+    "Balancea los brazos hacia atrás para tomar impulso",
+    "Salta hacia adelante explosivamente, extendiendo las caderas, las rodillas y los tobillos",
+    "Aterriza suavemente sobre la parte delantera de los pies e inmediatamente pasa al siguiente salto",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "adelante salto"
+  ],
+  "sourceHash": {
+    "name": "806a1e6d174e3b678298661696614d9554b5bedec3c506cba62526f0041305b7",
+    "instructions": "16ad4c121f327ba87898fd394ea9737977dffd9e57d7cfb3fcedb5bb8f5e290a"
+  }
+}

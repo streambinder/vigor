@@ -1,0 +1,17 @@
+{
+  "name": "Step-up con affondo con manubri",
+  "instructions": [
+    "Stai davanti a uno step o a una piattaforma con un manubrio in ciascuna mano, palmi rivolti verso i fianchi.",
+    "Appoggia il piede destro sullo step, assicurandoti che tutto il piede sia sulla superficie.",
+    "Mantenendo il busto eretto e il ginocchio anteriore sopra la caviglia, spingi dal tallone destro e solleva il corpo sullo step, portando su anche il piede sinistro.",
+    "Una volta che entrambi i piedi sono sullo step, abbassa il piede sinistro fino alla posizione di partenza, mantenendo il piede destro sullo step.",
+    "Ripeti il movimento, alternando il piede con cui sali ogni volta."
+  ],
+  "aliases": [
+    "manubrio step su affondo"
+  ],
+  "sourceHash": {
+    "name": "a5b256a97220328490ced73e629016b31335dbe1c76e7ee3a2617151d38ca6cd",
+    "instructions": "c9f5f7948f3823d85a33d3be632999eb87be1af6b1d37a8e30da8bd1a39c98c3"
+  }
+}

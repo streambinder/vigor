@@ -1,0 +1,17 @@
+{
+  "name": "Elevación de piernas y caderas inclinada (pierna recta)",
+  "instructions": [
+    "Túmbate en un banco inclinado con la espalda plana contra el banco y las piernas extendidas rectas frente a ti",
+    "Coloca las manos a los lados del banco como apoyo",
+    "Activando los abdominales, levanta las piernas del banco, elevándolas lo más alto que puedas manteniéndolas rectas",
+    "Haz una pausa por un momento en la parte superior y luego baja lentamente las piernas de nuevo a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "inclinado pierna cadera elevación pierna recto"
+  ],
+  "sourceHash": {
+    "name": "1d50e8a0eab479e5b9476876572329a880b40ff116cd95f3ea4c392d5c53697a",
+    "instructions": "8ff1cf13fda9d88c66d271fbfb4834a26be8da45e3ae30f63540889dfcc770ab"
+  }
+}

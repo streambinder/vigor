@@ -1,0 +1,17 @@
+{
+  "name": "Sit-up con flessione delle gambe (braccia dritte)",
+  "instructions": [
+    "Sdraiati supino con le gambe distese e le braccia dritte sopra la testa",
+    "Attivando gli addominali, solleva la parte superiore del corpo da terra sollevando contemporaneamente le gambe verso il petto",
+    "Allunga le mani verso le punte dei piedi mentre sollevi la parte superiore del corpo e le gambe",
+    "Fai una pausa per un momento in alto, poi lentamente abbassa la parte superiore del corpo e le gambe tornando alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "flessione gamba seduta su teso braccio"
+  ],
+  "sourceHash": {
+    "name": "a8e91ab03d97465c2afd3083186c80ea5d15e33bac41367be1898d7ce59ff77a",
+    "instructions": "11c356a8c8da14591c55b096674e28b9af45b727bc0a2c66d43a5ec9e526230d"
+  }
+}

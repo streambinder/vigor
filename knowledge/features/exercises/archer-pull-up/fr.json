@@ -1,0 +1,17 @@
+{
+  "name": "Traction archer",
+  "instructions": [
+    "Suspendez-vous à une barre de traction en prise en pronation, légèrement plus large que la largeur d'épaules, en partant d'un dead hang.",
+    "Engagez votre sangle abdominale et tirez vos omoplates vers le bas et en arrière.",
+    "Tirez principalement avec un bras, en le fléchissant et en amenant votre coude vers votre côté, tandis que l'autre bras reste tendu et assiste.",
+    "Continuez à tirer jusqu'à ce que votre menton soit au-dessus de la barre et que votre bras fléchi soit complètement fléchi.",
+    "Descendez complètement de façon contrôlée, en tendant le bras fléchi, puis répétez de l'autre côté, en alternant les côtés à chaque répétition."
+  ],
+  "aliases": [
+    "archer traction haut"
+  ],
+  "sourceHash": {
+    "name": "a6be93ad14f6a3c6fd8b383cfd2752262406b6e73a6d822d6eff328e620ce470",
+    "instructions": "9e14b24a6edbb83df70df74296178b49ec5545d530b5be0880ec4d62f4775048"
+  }
+}

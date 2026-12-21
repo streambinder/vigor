@@ -1,0 +1,31 @@
+{
+  "id": "modified-hindu-push-up",
+  "name": "Modified Hindu Push-Up",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "chest",
+    "arms"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Start in a push-up position with your hands slightly wider than shoulder-width apart and your feet hip-width apart.",
+    "Lower your body toward the ground, bending your elbows at 45 degrees and keeping your core engaged.",
+    "As you lower, shift your weight back and lift your hips toward the ceiling, creating an inverted V shape with your body.",
+    "Continue lowering until your chest is just above the ground, then reverse the movement, pushing your hips back down and extending your arms to return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

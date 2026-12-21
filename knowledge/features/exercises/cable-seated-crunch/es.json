@@ -1,0 +1,16 @@
+{
+  "name": "Crunch abdominal sentado en máquina de polea",
+  "instructions": [
+    "Siéntate en una máquina de polea con los pies planos en el suelo y las rodillas flexionadas.",
+    "Sujeta el agarre de la polea con ambas manos y colócalo detrás de tu cabeza.",
+    "Exhala mientras activas los abdominales y enroscas lentamente la parte superior de tu cuerpo hacia adelante, llevando tu pecho hacia tus rodillas.",
+    "Haz una pausa por un momento en la parte superior, luego vuelve lentamente a la posición inicial."
+  ],
+  "aliases": [
+    "polea sentado crunch"
+  ],
+  "sourceHash": {
+    "name": "8cb933ccc547518445bb2f742d7406bb0f1349eb6ccc8b83c7c324811f518f94",
+    "instructions": "947aa906d5a58ecde5be319d097b7c90392556467b53f0a4ee2f765b8ee85d01"
+  }
+}

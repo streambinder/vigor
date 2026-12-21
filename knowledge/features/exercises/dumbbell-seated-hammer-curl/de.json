@@ -1,0 +1,17 @@
+{
+  "name": "Hammercurl sitzend mit Kurzhanteln",
+  "instructions": [
+    "Setze dich auf eine Bank mit einer Kurzhantel in jeder Hand, Handflächen zu deinem Oberkörper und Arme gerade nach unten ausgestreckt.",
+    "Halte deine Oberarme still und deine Ellenbogen eng an deinen Seiten, atme aus und curl die Gewichte ohne Schwung, während du deinen Bizeps kontrahierst.",
+    "Hebe die Kurzhanteln weiter an, bis dein Bizeps vollständig kontrahiert ist und die Kurzhanteln auf Schulterhöhe sind.",
+    "Halte die kontrahierte Position für eine kurze Pause, während du deinen Bizeps anspannst.",
+    "Atme ein und senke die Kurzhanteln langsam zurück in die Startposition."
+  ],
+  "aliases": [
+    "Kurzhantel sitzend Hammer Curl"
+  ],
+  "sourceHash": {
+    "name": "519df068dfd571129e61d5c861fb27f2c5462e5e55ed5c50a53103ef02870ace",
+    "instructions": "e7de22ba5f0090a9de1724d6afcdf735940750f4b5d2c103229c24323e34a5c1"
+  }
+}

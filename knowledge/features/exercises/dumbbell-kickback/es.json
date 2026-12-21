@@ -1,0 +1,17 @@
+{
+  "name": "Patada de tríceps con mancuernas",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y sostén una mancuerna en cada mano.",
+    "Flexiona ligeramente las rodillas y haz bisagra de cadera hacia adelante, manteniendo la espalda recta.",
+    "Lleva la parte superior de los brazos cerca de los lados del cuerpo y paralela al suelo, con los codos flexionados en un ángulo de 90 grados.",
+    "Extiende los brazos rectos hacia atrás, apretando los tríceps en la parte superior del movimiento.",
+    "Haz una pausa un momento, luego baja lentamente las mancuernas de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna patada"
+  ],
+  "sourceHash": {
+    "name": "c215e3784a33d5e8331e596a3f6bf4d9d8ee8502df20e8d954d211c5a23de361",
+    "instructions": "a9edbdcc762ffbacbe5ec714066b85709669b23c30d6e2081e7180a0e309f4cb"
+  }
+}

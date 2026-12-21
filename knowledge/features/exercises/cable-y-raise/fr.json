@@ -1,0 +1,16 @@
+{
+  "name": "Élévation en Y à la poulie",
+  "instructions": [
+    "Réglez le câble en bas et faites face à la machine",
+    "Levez les bras vers le haut en forme de Y au-dessus de la tête",
+    "Serrez les omoplates en haut",
+    "Descendez avec contrôle"
+  ],
+  "aliases": [
+    "poulie y élévation"
+  ],
+  "sourceHash": {
+    "name": "89532e89f99687d23dd4eb4c2feb6150b6672600f159e6e01cd0673cd18906ad",
+    "instructions": "ad97e9f5a36e4bbb493e15830e1504557b670279476e3ed1bd0dd0dcb577d870"
+  }
+}

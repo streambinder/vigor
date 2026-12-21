@@ -1,0 +1,17 @@
+{
+  "name": "Air Bike",
+  "instructions": [
+    "Liege flach auf deinem Rücken mit deinen Händen hinter deinem Kopf platziert",
+    "Hebe deine Beine vom Boden ab und beuge deine Knie in einem 90-Grad-Winkel",
+    "Bringe deinen rechten Ellenbogen in Richtung deines linken Knies, während du gleichzeitig dein rechtes Bein streckst",
+    "Kehre zur Startposition zurück und wiederhole die Bewegung auf der gegenüberliegenden Seite, bringe deinen linken Ellenbogen in Richtung deines rechten Knies, während du dein linkes Bein streckst",
+    "Fahre abwechselnd mit den Seiten in einer Pedalbewegung für die gewünschte Anzahl an Wiederholungen fort"
+  ],
+  "aliases": [
+    "Luft Rad"
+  ],
+  "sourceHash": {
+    "name": "0fff02a8fed9da17b859fcdfe944e2cf90b92b8cbf1644f7abca40f9b48a9f7e",
+    "instructions": "5da346afc145e817ad588c7464de77372be346d45cda02ab4cf290a31d3328bd"
+  }
+}

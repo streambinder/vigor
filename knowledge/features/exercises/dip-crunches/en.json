@@ -1,0 +1,33 @@
+{
+  "id": "dip-crunches",
+  "name": "Dip Crunches",
+  "equipment": [
+    "dip bars"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Support your body on dip bars with arms extended",
+    "Bend knees and crunch them toward your chest",
+    "Squeeze abs at the top",
+    "Lower legs back down with control"
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps",
+  "aliases": [
+    "dip crunch"
+  ]
+}

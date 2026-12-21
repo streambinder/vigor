@@ -1,0 +1,16 @@
+{
+  "name": "Pompe sur medecine ball",
+  "instructions": [
+    "Placer une main ou les deux mains sur le medecine ball en position de pompe, en gardant le corps en ligne droite.",
+    "Abaisser les pectoraux vers le ballon, coudes à 45 degrés.",
+    "Pousser vers le haut en maintenant la stabilité.",
+    "Alterner le ballon entre les mains à chaque répétition si souhaité."
+  ],
+  "aliases": [
+    "médecine-ball ballon poussée haut"
+  ],
+  "sourceHash": {
+    "name": "4d6ca748aab281d3b1eed557015b906b4c750682732072c69d01fdd284fd1fe0",
+    "instructions": "b461bdccbf400337a98b324721d70431dbad0d96af38c871ac13d765d81bf158"
+  }
+}

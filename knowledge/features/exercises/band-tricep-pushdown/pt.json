@@ -1,0 +1,16 @@
+{
+  "name": "Pushdown de tríceps com faixa elástica",
+  "instructions": [
+    "Ancore a faixa elástica acima da cabeça",
+    "Segure com os cotovelos ao lado do corpo dobrados a 90 graus",
+    "Estenda os cotovelos empurrando as mãos para baixo",
+    "Volte com controle"
+  ],
+  "aliases": [
+    "elástico tríceps pushdown"
+  ],
+  "sourceHash": {
+    "name": "10d6e6c74f51c01bd07dcf0162f67e003c9f8730d287fb77bb6bcdb752ca4915",
+    "instructions": "b8433caf6a767da0a2a3a6be410e3219701c136c63914d6e8c72043ddbb56c46"
+  }
+}

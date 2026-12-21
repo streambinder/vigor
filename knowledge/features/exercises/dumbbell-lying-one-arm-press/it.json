@@ -1,0 +1,17 @@
+{
+  "name": "Distensione con un manubrio da sdraiato, un braccio",
+  "instructions": [
+    "Sdraiati in posizione piana su una panca con un manubrio in una mano e i piedi piatti sul pavimento",
+    "Tieni il manubrio all'altezza della spalla con il palmo rivolto in avanti",
+    "Spingi il manubrio verso l'alto finché il braccio è completamente disteso",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente il manubrio fino alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato, poi passa all'altro braccio"
+  ],
+  "aliases": [
+    "manubrio sdraiato un braccio spinta"
+  ],
+  "sourceHash": {
+    "name": "b723245cee0e1056bf86c8d8852538013fadc054e540f310a682512cd54c2eee",
+    "instructions": "918a7acba6ba71776775706a99dd1136b0a1a143c42ea27bc052c605d2c8f152"
+  }
+}

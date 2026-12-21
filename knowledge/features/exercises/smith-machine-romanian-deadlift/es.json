@@ -1,0 +1,16 @@
+{
+  "name": "Peso muerto rumano en máquina Smith",
+  "instructions": [
+    "Sujeta la barra a la altura de las caderas en la máquina Smith.",
+    "Haz bisagra de cadera hacia adelante empujando las caderas hacia atrás con la espalda plana, manteniendo la barra cerca del cuerpo.",
+    "Baja hasta sentir un estiramiento en los isquiotibiales.",
+    "Empuja las caderas hacia adelante para volver, apretando los glúteos en el bloqueo."
+  ],
+  "aliases": [
+    "smith máquina rumano peso muerto"
+  ],
+  "sourceHash": {
+    "name": "b1c03ca1b575e560dfd4a5c8249499a280a4e703bc77d6cac20e71832ccf072e",
+    "instructions": "f6fc48b226f0c0484a1b8d64add57e6e4b13aa46fe8c02f8c6c185a11bab6acf"
+  }
+}

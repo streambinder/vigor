@@ -1,0 +1,18 @@
+{
+  "name": "Rowing assis surélevé avec corde à la poulie",
+  "instructions": [
+    "Asseyez-vous sur l'assise surélevée face à la poulie.",
+    "Saisissez les poignées en corde du câble avec une prise en pronation, paumes face à face.",
+    "Gardez le dos droit et la poitrine sortie, penchez-vous légèrement en arrière, et gardez les genoux légèrement fléchis.",
+    "Tirez le câble vers le corps, en rétractant et en contractant fort les omoplates l'une contre l'autre et en contractant fort les muscles du dos.",
+    "Faites une pause un instant à la position complètement contractée.",
+    "Contrôlez le retour, en relâchant lentement la tension et en tendant les bras jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "poulie corde surélevé assis tirage"
+  ],
+  "sourceHash": {
+    "name": "89d38707e4184bf60365a1a11bdd415fae878fbc05109cee6c9c86fa54e03cae",
+    "instructions": "97c053506f393ed7bf17f010fcdaa135f42cf3846ab5faa3319a74248d51c75d"
+  }
+}

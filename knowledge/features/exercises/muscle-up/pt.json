@@ -1,0 +1,17 @@
+{
+  "name": "Muscle-up",
+  "instructions": [
+    "Fique suspenso em uma barra fixa com as palmas das mãos viradas para longe de você e os braços totalmente estendidos.",
+    "Contraia o core e puxe explosivamente a partir da suspensão na barra em direção à barra, liderando com o peitoral.",
+    "Ao atingir o topo, passe as mãos por cima da barra para que as palmas das mãos fiquem viradas para você.",
+    "Continue puxando até que o peitoral fique acima da barra e os braços estejam totalmente flexionados.",
+    "Abaixe-se lentamente de volta à posição inicial."
+  ],
+  "aliases": [
+    "muscle cima"
+  ],
+  "sourceHash": {
+    "name": "dd1057fcea51a6129d86c0b7b1856fafbf86b43b81770cbe11a1a7cf15244817",
+    "instructions": "571d5e5d3163169c82f27f13e6fc2816c814ba9c2d8fd632a6c9525acdddc6bb"
+  }
+}

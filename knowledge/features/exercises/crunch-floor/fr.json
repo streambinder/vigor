@@ -1,0 +1,16 @@
+{
+  "name": "Crunch au sol",
+  "instructions": [
+    "Allongez-vous à plat sur le dos, genoux fléchis et pieds à plat au sol.",
+    "Placez vos mains derrière votre tête, coudes pointés vers l'extérieur.",
+    "Engagez vos abdos, expirez, et enroulez vos épaules hors du sol vers vos genoux, en gardant vos lombaires au sol.",
+    "Faites une pause un instant en haut, puis abaissez lentement vos épaules pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "crunch sol"
+  ],
+  "sourceHash": {
+    "name": "e43cf05d054613f84ce25ab6bc4b6037b563804d384a0ab719d3f7164be81cd0",
+    "instructions": "246abc1adf19f6add68f7ca7a0c8025a0c594db61631de047b3fdb07983e5a88"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Élévation frontale et pull-over à la barre",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, et tenez une barre avec une prise en pronation, paumes vers le bas.",
+    "Gardez les bras tendus et levez la barre devant vous jusqu'à hauteur d'épaules sans la balancer.",
+    "Faites une pause en haut, puis descendez lentement la barre pour revenir à la position de départ.",
+    "Ensuite, descendez la barre derrière la tête, en gardant les bras tendus.",
+    "Faites une pause en bas, puis relevez la barre pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "barre avant élévation pull-over"
+  ],
+  "sourceHash": {
+    "name": "dbbfacba3f59e5560e394e4114159b7cf917b6bbfd1e7cb07499e5c01368dc47",
+    "instructions": "8129aa73ada1c09c5d7fd748335e681153f6eb450f501e5b11f59ea5c4ddef52"
+  }
+}

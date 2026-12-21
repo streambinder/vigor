@@ -1,0 +1,18 @@
+{
+  "name": "Extensão de tríceps inclinada na máquina Smith",
+  "instructions": [
+    "Ajuste o assento da máquina Smith para que a barra fique na altura dos ombros.",
+    "Sente-se no banco com as costas contra a almofada e os pés apoiados no chão.",
+    "Segure a barra com pegada por cima, um pouco mais afastada que a largura dos ombros.",
+    "Estenda totalmente os braços, levantando a barra do suporte e segurando-a diretamente acima do seu peitoral.",
+    "Abaixe a barra lentamente em direção à testa, mantendo os cotovelos junto à cabeça.",
+    "Faça uma pausa na posição inferior, depois empurre a barra de volta à posição inicial e contraia os tríceps na extensão total."
+  ],
+  "aliases": [
+    "smith máquina inclinado tríceps extensão"
+  ],
+  "sourceHash": {
+    "name": "cde4a56a236e1c223d8635a44bf83f57d91283020f06b4c21ac17c2c13698e75",
+    "instructions": "f83f6366ee3889c5d2089e1f5e60c5a053b8ede3f20ce43352f1be2a30f1935c"
+  }
+}

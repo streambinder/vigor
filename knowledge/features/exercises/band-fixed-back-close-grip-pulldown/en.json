@@ -1,0 +1,35 @@
+{
+  "id": "band-fixed-back-close-grip-pulldown",
+  "name": "Band Fixed Back Close Grip Pulldown",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Attach the band to a fixed point above you, such as a pull-up bar or sturdy beam.",
+    "Sit on a bench or chair facing the band, feet flat on the ground and knees bent.",
+    "Grasp the band with a close grip, palms facing towards you. Keep your back straight, engage your core, and lean back slightly.",
+    "Pull the band down to your upper chest, squeezing your shoulder blades together.",
+    "Pause at the bottom and squeeze your lats.",
+    "Slowly release the band back to the starting position, maintaining control throughout."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

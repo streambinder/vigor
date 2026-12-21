@@ -1,0 +1,33 @@
+{
+  "id": "cable-squat",
+  "name": "Cable Squat",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Hold the low cable handle at your chest, keeping your chest up and core braced.",
+    "Squat down keeping tension on the cable, pushing your knees out over your toes.",
+    "Drive through your whole foot, pressing through your heels, to stand.",
+    "Keep your chest up throughout."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

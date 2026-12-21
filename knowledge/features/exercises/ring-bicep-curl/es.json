@@ -1,0 +1,16 @@
+{
+  "name": "Curl de bíceps en anillas",
+  "instructions": [
+    "Coloca las anillas a la altura de los hombros.",
+    "Inclínate hacia atrás sujetando las anillas con las palmas hacia arriba, manteniendo los codos pegados al cuerpo.",
+    "Eleva tu cuerpo hacia las anillas flexionando los codos y aprieta en la parte superior.",
+    "Baja con control."
+  ],
+  "aliases": [
+    "anilla bíceps curl"
+  ],
+  "sourceHash": {
+    "name": "5c9fb7d0d2cfc23b161d942c837cb2e3107d24aea2ad9840cabee9e643af47f7",
+    "instructions": "9658cc2ea810b5c68cd3533884e816c6cdc52d16444dfb56944a029016b57d18"
+  }
+}

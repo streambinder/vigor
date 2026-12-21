@@ -1,0 +1,16 @@
+{
+  "name": "Squeeze Press com Halteres",
+  "instructions": [
+    "Segure os halteres juntos sobre o peitoral",
+    "Pressione os halteres um contra o outro com força durante todo o movimento",
+    "Desça mantendo a contração",
+    "Empurre para cima mantendo pressão constante"
+  ],
+  "aliases": [
+    "halter aperto press"
+  ],
+  "sourceHash": {
+    "name": "75d31c4edcbf9a6f353ac0ed0f9eddc6bf996396c559412fbf621a52e39454f1",
+    "instructions": "00cd76e083caa61a44928ef3f5db56b9a28148654de5985e9e80ec9a4884f06d"
+  }
+}

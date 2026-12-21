@@ -1,0 +1,17 @@
+{
+  "name": "Panca inclinata con bilanciere",
+  "instructions": [
+    "Imposta una panca inclinata a un angolo di 45 gradi.",
+    "Sdraiati sulla panca con i piedi piatti sul suolo e retra le scapole nella panca.",
+    "Afferra il bilanciere con presa prona, leggermente più larga della larghezza spalle.",
+    "Stacca il bilanciere e abbassalo lentamente verso il petto alto, mantenendo i gomiti a un angolo di 45 gradi.",
+    "Pausa per un momento in basso, poi spingi con il petto, non con i deltoidi anteriori, per riportare il bilanciere in alto alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere inclinato panca spinta"
+  ],
+  "sourceHash": {
+    "name": "83edb6bf19b44ccb2aebe15b50a8f455ce906832a46bfebccf56ffc0d1c92d48",
+    "instructions": "d2851dd1ffe4571c71f76167c72e3c13a992d1d384428f80525b7648a053e969"
+  }
+}

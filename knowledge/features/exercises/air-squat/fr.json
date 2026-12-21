@@ -1,0 +1,16 @@
+{
+  "name": "Air Squat",
+  "instructions": [
+    "Se tenir debout avec les pieds écartés à largeur d'épaules, orteils légèrement vers l'extérieur.",
+    "Pousser les hanches vers l'arrière et fléchir les genoux pour descendre en squat, en poussant les genoux vers l'extérieur au-dessus des orteils.",
+    "Garder la poitrine sortie, la sangle abdominale gainée, et le poids sur tout le pied.",
+    "Pousser dans les talons pour se relever debout."
+  ],
+  "aliases": [
+    "aire sentadilla"
+  ],
+  "sourceHash": {
+    "name": "a43f41a7c868f6261150a8d92b88a6940c2c17791a52b47d64d53ec8f45196b0",
+    "instructions": "2a56f1edc28d442841e9adc792dbd933659df45da21b64dca34c70c1a0f39ea6"
+  }
+}

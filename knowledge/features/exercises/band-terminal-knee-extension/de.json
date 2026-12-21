@@ -1,0 +1,16 @@
+{
+  "name": "Terminale Kniestreckung mit Widerstandsband",
+  "instructions": [
+    "Verankere das Widerstandsband im Stehen hinter dem Knie",
+    "Beginne mit leicht gebeugtem Knie",
+    "Strecke das Knie vollständig gegen den Widerstand",
+    "Beuge das Knie kontrolliert"
+  ],
+  "aliases": [
+    "Band terminal Knie Streckung"
+  ],
+  "sourceHash": {
+    "name": "b0096e7635a1bab2bbaf89aa0e1ade5098a49aaa1cc03fef3f6a13a7dd8314b4",
+    "instructions": "093a154207b3880a16d7028d36f59e34241ced1c7c3de50975136d043f350237"
+  }
+}

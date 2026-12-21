@@ -1,0 +1,35 @@
+{
+  "id": "split-squats",
+  "name": "Split Squats",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart.",
+    "Take a step forward with one foot and place it about two feet in front of the other foot.",
+    "Lower your body by bending your knees and hips, keeping your back straight, chest up, and core braced, and push your knees out over your toes.",
+    "Continue lowering until your front thigh is parallel to the ground and your back knee is hovering just above the ground.",
+    "Pause for a moment, then push through your front heel to return to the starting position.",
+    "Switch legs and repeat."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

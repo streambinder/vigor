@@ -1,0 +1,18 @@
+{
+  "name": "Sentadilla Jefferson con barra",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y los dedos de los pies ligeramente hacia fuera.",
+    "Mantén la barra con agarre prono, apoyándola en la parte frontal del cuerpo justo por debajo de la cintura.",
+    "Da un paso adelante con el pie izquierdo y un paso atrás con el pie derecho, manteniendo los pies a la anchura de los hombros.",
+    "Activa el core, flexiona las rodillas y baja en sentadilla con la espalda recta y el pecho erguido, empujando las rodillas hacia fuera más allá de los dedos de los pies.",
+    "Empuja con los talones para volver a ponerte de pie en la posición inicial.",
+    "Repite, alternando el pie adelantado y el atrasado en cada repetición."
+  ],
+  "aliases": [
+    "barra jefferson sentadilla"
+  ],
+  "sourceHash": {
+    "name": "e8ce92d53d7516819aa7c3e882a64c2b3975519b8d6acdeef43a177fb7128757",
+    "instructions": "0b008c0393288ea744cfa9f55150af4227b4c212398e78ae53875c180687ce9d"
+  }
+}

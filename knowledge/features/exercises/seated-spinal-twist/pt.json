@@ -1,0 +1,17 @@
+{
+  "name": "Torção da Coluna Sentado",
+  "instructions": [
+    "Sente-se no chão com as pernas estendidas na frente",
+    "Dobre o joelho direito e coloque o pé direito do lado de fora da coxa esquerda",
+    "Coloque a mão direita atrás de você para apoio",
+    "Gire o tronco para a direita, pressionando o cotovelo esquerdo contra o joelho direito",
+    "Segure por 20-30 segundos, depois troque os lados"
+  ],
+  "aliases": [
+    "sentado espinhal rotação"
+  ],
+  "sourceHash": {
+    "name": "f716f39b65f47addbf78f686a588ef201769c552bcd6f79c41c36082f6ae0ed2",
+    "instructions": "b59d3a27f8b8da851c052864f8eb309dd58fa5713a214e7f5a78faab2a616338"
+  }
+}

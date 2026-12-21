@@ -1,0 +1,16 @@
+{
+  "name": "Medizinball Dead Bug",
+  "instructions": [
+    "Liege auf dem Rücken und halte den Ball über der Brust",
+    "Hebe die Beine mit den Knien bei 90 Grad",
+    "Senke den gegenüberliegenden Arm und das Bein, während du den Ball hältst",
+    "Kehre zurück und wechsle die Seiten ab"
+  ],
+  "aliases": [
+    "Medizinball Ball tot Käfer"
+  ],
+  "sourceHash": {
+    "name": "b789fc50b696c7011f9670bf17d8b89dfeb7eb6b00a71600bffe46d804e3cd61",
+    "instructions": "ba22158b7ea3b87e7b298835435fe0984885acb1562c1253d31d018147bb7acb"
+  }
+}

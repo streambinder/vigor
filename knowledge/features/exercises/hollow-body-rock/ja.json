@@ -1,0 +1,16 @@
+{
+  "name": "ホローボディロック",
+  "instructions": [
+    "ホローボディホールドのポジションになる",
+    "形を維持しながら前後に揺れる",
+    "腰を平らに押し付け続ける",
+    "レップ数または時間続ける"
+  ],
+  "aliases": [
+    "ホロウ ボディ ロック"
+  ],
+  "sourceHash": {
+    "name": "0b7a7055dd99a8ad2face1b18d65a29248ca4feeeb49d9eef7eaf7a15ea4895c",
+    "instructions": "f50144fca42853093e79fdceb8fb2515b76471c4c4cd2e009f0b45ec59dd2817"
+  }
+}

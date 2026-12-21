@@ -1,0 +1,17 @@
+{
+  "name": "Curl spider inverso a un brazo con mancuerna",
+  "instructions": [
+    "Ponte de pie erguido con una mancuerna en una mano, palma hacia abajo y brazo totalmente extendido, codo pegado al lado.",
+    "Manteniendo la parte superior del brazo inmóvil, haz curl con la mancuerna hacia el hombro flexionando el codo sin balancear el peso.",
+    "Haz una pausa en la parte superior y aprieta.",
+    "Baja lentamente la mancuerna de vuelta a la posición inicial.",
+    "Luego cambia de brazo."
+  ],
+  "aliases": [
+    "mancuerna un brazo inverso spider curl"
+  ],
+  "sourceHash": {
+    "name": "9a7b0b90e861a84c387e62644f51c869fcf702470fb7566ecf51af52bf85a9af",
+    "instructions": "af5cca8e9d7b0e4e0cba459b830935fe7cb8d61677d0dc02d6052718cffa10f1"
+  }
+}

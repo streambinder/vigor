@@ -1,0 +1,16 @@
+{
+  "name": "Curl à la barre EZ",
+  "instructions": [
+    "Tenez-vous debout bien droit, les pieds écartés à largeur d'épaules, et tenez la barre EZ avec une prise en supination, paumes vers le haut.",
+    "Gardez vos coudes collés le long du corps et le haut des bras immobile pendant tout le mouvement.",
+    "Expirez en montant la barre en curl vers vos épaules sans balancer la charge, en contractant vos biceps.",
+    "Faites une pause un instant en haut, en contractant fort vos biceps, puis inspirez en descendant lentement la barre pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "ez barre curl"
+  ],
+  "sourceHash": {
+    "name": "24f9365bfbaf1a9f9f07285ac689d7c6283726c63d03b96adfdb79662c45cf0e",
+    "instructions": "fb0173eee1e1cc034a11ce03ca3d144e20b7983a59ac0cc7f9e633b540441e66"
+  }
+}

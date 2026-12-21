@@ -1,0 +1,17 @@
+{
+  "name": "Curl concentré biceps sur jambe",
+  "instructions": [
+    "Assieds-toi sur un banc avec les jambes écartées et les pieds à plat au sol.",
+    "Tiens un haltère dans une main et place ton coude à l'intérieur de ta cuisse, juste au-dessus du genou.",
+    "Paume vers le haut, fais un curl de l'haltère vers ton épaule sans balancer le poids, en gardant le haut du bras immobile.",
+    "Contracte fort ton biceps en haut du mouvement, puis abaisse lentement l'haltère à la position de départ.",
+    "Change de bras et répète."
+  ],
+  "aliases": [
+    "biceps jambe concentration curl"
+  ],
+  "sourceHash": {
+    "name": "3554a1139569dc34980b069886f1dca70c112576d43aaeb2e42672e5812ffa02",
+    "instructions": "14a703a64de28b80dabbeb9da6de8344e174c5d7cf46a1d5abfb2c818f4357c6"
+  }
+}

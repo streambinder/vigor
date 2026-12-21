@@ -1,0 +1,16 @@
+{
+  "name": "Squat pendule",
+  "instructions": [
+    "Positionne-toi dans la machine de squat pendule.",
+    "Descends en squat en suivant l'arc de la machine, en poussant tes genoux vers l'extérieur au-dessus de tes orteils.",
+    "Garde la poitrine sortie et la sangle abdominale gainée tout au long du mouvement.",
+    "Pousse dans tout ton pied pour revenir au départ."
+  ],
+  "aliases": [
+    "pendule squat"
+  ],
+  "sourceHash": {
+    "name": "3364c146480ec2c9e45f66474453d938aba2c8b977955aaeee3ed89ba800c810",
+    "instructions": "27af137f1b748cf6f078e7c65caffd1f4eb876a62a0bb79adedf3f8e478bb844"
+  }
+}

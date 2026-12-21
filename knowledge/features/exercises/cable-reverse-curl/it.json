@@ -1,0 +1,19 @@
+{
+  "name": "Curl inverso ai cavi",
+  "instructions": [
+    "Collega una barra dritta a una macchina ai cavi con carrucola bassa.",
+    "Mettiti in piedi di fronte alla macchina con i piedi alla larghezza spalle e le ginocchia leggermente flesse.",
+    "Afferra la barra con una presa prona, mani alla larghezza spalle.",
+    "Mantieni i gomiti bloccati lungo i fianchi e le braccia superiori ferme durante tutto l'esercizio.",
+    "Espira e fai il curl con la barra verso le spalle senza oscillare il peso, contraendo i bicipiti.",
+    "Fai una pausa per un momento in alto, contraendo i bicipiti.",
+    "Inspira e abbassa lentamente la barra alla posizione di partenza, distendendo completamente le braccia."
+  ],
+  "aliases": [
+    "cavo inverso curl"
+  ],
+  "sourceHash": {
+    "name": "89cd465220d4a98ce47b75b267eb7a3dd0f097e5d0d4dac5b846989f510aad2a",
+    "instructions": "91ccdbe0a3ec00a581f38c7884e133b0d61aa57df2e9590e401177146dad6233"
+  }
+}

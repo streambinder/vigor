@@ -1,0 +1,16 @@
+{
+  "name": "Pendel",
+  "instructions": [
+    "Lege dich auf den Rücken, mit angehobenen Beinen und Knien im 90 Grad Winkel gebeugt",
+    "Halte die Schultern flach auf dem Boden",
+    "Senke beide Knie in einem kontrollierten Bogen zu einer Seite ab",
+    "Kehre zur Mitte zurück und senke sie zur anderen Seite ab"
+  ],
+  "aliases": [
+    "Pendel"
+  ],
+  "sourceHash": {
+    "name": "0ea95b826d8d13a5521d55f45b278561ca78d59a882b25a7da74a741b3b30ba8",
+    "instructions": "6df2f6d9ae4970b928c5949c7a45db1d701268c36bde19f8382c7439754d0be3"
+  }
+}

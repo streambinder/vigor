@@ -1,0 +1,13 @@
+{
+  "name": "Enhebrar la aguja",
+  "instructions": [
+    "Empieza a cuatro patas",
+    "Pasa un brazo por debajo del cuerpo alcanzando hacia el otro lado",
+    "Baja el hombro al suelo",
+    "Mantén y repite del otro lado"
+  ],
+  "sourceHash": {
+    "name": "7d13bdf0ccbcae59f616dc95155b8433150f032be58267c9def80d019c0c2dbd",
+    "instructions": "b0d4e189b9cd0dfb083536699f8215a2dee0fb617a1156395362810123d0e5da"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "레터럴 셔플",
+  "instructions": [
+    "애슬레틱 스탠스를 취하세요",
+    "낮은 자세를 유지하며 옆으로 셔플하세요",
+    "발이 닿거나 교차하지 않게 하세요",
+    "반대 방향으로 다시 셔플하세요"
+  ],
+  "sourceHash": {
+    "name": "f9e8d49844775312bbb52e171415c62a1472aadbcb93d2f8e4b010101005e2de",
+    "instructions": "5a6d85f4351af35c09bb9ed3becfa74ae9441fea90d614a2f1948cef6da26de7"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "ez-barbell-curl",
+  "name": "Ez Barbell Curl",
+  "equipment": [
+    "ez barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand up straight with your feet shoulder-width apart and hold the ez barbell with an underhand grip, palms facing up.",
+    "Keep your elbows pinned at your sides and your upper arms stationary throughout the movement.",
+    "Exhale as you curl the barbell up towards your shoulders without swinging the weight, contracting your biceps.",
+    "Pause for a moment at the top, squeezing your biceps, then inhale as you slowly lower the barbell back down to the starting position."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

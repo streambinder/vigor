@@ -1,0 +1,17 @@
+{
+  "name": "Körpergewicht Stehendes Rudern mit engem Griff und einem Arm",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander, Knie leicht gebeugt, und halte eine Kurzhantel in einer Hand mit neutralem Griff.",
+    "Beuge dich aus der Hüfte nach vorne, halte deine Brust aufrecht, deinen Rücken gerade und deinen Core angespannt.",
+    "Ziehe die Kurzhantel zu deiner Brust hoch, halte deinen Ellenbogen eng am Körper und spanne deine Schulterblätter zusammen.",
+    "Mache oben kurz eine Pause, senke die Kurzhantel dann langsam wieder in die Startposition.",
+    "Wechsle die Seite und wiederhole."
+  ],
+  "aliases": [
+    "Körpergewicht stehend eng Griff ein Arm Rudern"
+  ],
+  "sourceHash": {
+    "name": "71d02d861cebb08e2220bc038ce44ba6c9d408a92c87189c5a204c2f3a2b3855",
+    "instructions": "28001df0f54bf1498dedf0cab6b09ef94e99cbc5c30e38da111362752e0f3187"
+  }
+}

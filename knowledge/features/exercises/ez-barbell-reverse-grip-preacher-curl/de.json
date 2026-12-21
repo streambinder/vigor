@@ -1,0 +1,17 @@
+{
+  "name": "Scottcurl mit EZ-Langhantel und umgekehrtem Griff",
+  "instructions": [
+    "Setze dich auf eine Scottbank mit deiner Brust gegen das Polster und deinen Füßen flach auf dem Boden.",
+    "Greife die EZ-Langhantel im Untergriff, Hände schulterbreit auseinander.",
+    "Lege deine Oberarme auf das Polster und lasse deine Unterarme nach unten hängen.",
+    "Halte deine Oberarme ruhig, atme aus und curle die Langhantel zu deinen Schultern nach oben, ohne das Gewicht zu schwingen.",
+    "Mache oben eine kurze Pause und spanne an, atme dann ein und senke die Langhantel langsam zurück in die Startposition ab."
+  ],
+  "aliases": [
+    "ez Langhantel umgekehrt Griff preacher Curl"
+  ],
+  "sourceHash": {
+    "name": "c80763964aa8ce739d5579e6599495d6dc5b8369b2a0789be65c783bc4c4eee0",
+    "instructions": "3466ef7315196c9aaf495063ac8211dbf938cdcc01065fd50bb8ea32f5b92d64"
+  }
+}

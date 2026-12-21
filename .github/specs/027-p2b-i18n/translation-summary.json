@@ -1,0 +1,390 @@
+{
+  "it": {
+    "batch_retry_events": 4,
+    "translated": 1492,
+    "missing": 0,
+    "coverage_pct": 100.0,
+    "retries": 0,
+    "check_failed_then_corrected": 0,
+    "name_collisions": 9,
+    "collision_groups": {
+      "rollout con ruota per addominali": [
+        "ab-wheel-rollout",
+        "wheel-rollerout"
+      ],
+      "pin press con bilanciere": ["barbell-pin-press", "barbell-pin-presses"],
+      "piegamenti sulle braccia con battito di mani": [
+        "clap-push-up",
+        "clapping-push-up"
+      ],
+      "aperture inverse con manubri": [
+        "dumbbell-rear-fly",
+        "dumbbell-reverse-fly"
+      ],
+      "stretching dei tricipiti sopra la testa": [
+        "overhead-tricep-stretch",
+        "overhead-triceps-stretch"
+      ],
+      "dip agli anelli": ["ring-dip", "ring-dips"],
+      "panca inclinata al multipower": [
+        "smith-incline-bench-press",
+        "smith-machine-incline-press"
+      ],
+      "squat al multipower": ["smith-machine-squat", "smith-squat"],
+      "stretching migliore al mondo": [
+        "world-greatest-stretch",
+        "world-s-greatest-stretch"
+      ]
+    },
+    "en_duplicate_name_groups": 0,
+    "glossary_presence": "14562/18595",
+    "judge_sample": 30,
+    "judge_fidelity_avg": 4.83,
+    "judge_terminology_avg": 4.27,
+    "judge_inventions": []
+  },
+  "es": {
+    "batch_retry_events": 2,
+    "translated": 1492,
+    "missing": 0,
+    "coverage_pct": 100.0,
+    "retries": 0,
+    "check_failed_then_corrected": 0,
+    "name_collisions": 10,
+    "collision_groups": {
+      "remo inclinado con barra": [
+        "barbell-bent-over-row",
+        "barbell-incline-row"
+      ],
+      "press inclinado con agarre inverso con barra": [
+        "barbell-incline-reverse-grip-press",
+        "barbell-reverse-grip-incline-bench-press"
+      ],
+      "rollout con barra": ["barbell-rollerout", "barbell-rollout"],
+      "flexion con palmada": ["clap-push-up", "clapping-push-up"],
+      "remo inclinado con mancuernas": [
+        "dumbbell-bent-over-row",
+        "dumbbell-incline-row"
+      ],
+      "paseo del granjero": ["farmer-walk", "farmers-walk"],
+      "flexion con balon medicinal": [
+        "medicine-ball-push-up",
+        "push-up-medicine-ball"
+      ],
+      "estiramiento de triceps por encima de la cabeza": [
+        "overhead-tricep-stretch",
+        "overhead-triceps-stretch"
+      ],
+      "sentadilla en maquina smith": ["smith-machine-squat", "smith-squat"],
+      "el mejor estiramiento del mundo": [
+        "world-greatest-stretch",
+        "world-s-greatest-stretch"
+      ]
+    },
+    "en_duplicate_name_groups": 0,
+    "glossary_presence": "15607/18595",
+    "judge_sample": 30,
+    "judge_fidelity_avg": 4.93,
+    "judge_terminology_avg": 4.33,
+    "judge_inventions": []
+  },
+  "fr": {
+    "batch_retry_events": 2,
+    "translated": 1492,
+    "missing": 0,
+    "coverage_pct": 100.0,
+    "retries": 0,
+    "check_failed_then_corrected": 0,
+    "name_collisions": 15,
+    "collision_groups": {
+      "rollout a la roue abdominale": ["ab-wheel-rollout", "wheel-rollerout"],
+      "developpe couche prise serree avec barre": [
+        "barbell-close-grip-bench-press",
+        "barbell-lying-close-grip-press"
+      ],
+      "developpe incline prise inversee a la barre": [
+        "barbell-incline-reverse-grip-press",
+        "barbell-reverse-grip-incline-bench-press"
+      ],
+      "pompe claquee": ["clap-push-up", "clapping-push-up"],
+      "velo elliptique": ["cycle-cross-trainer", "elliptical-trainer"],
+      "ecarte incline avec halteres": [
+        "dumbbell-incline-breeding",
+        "dumbbell-incline-fly"
+      ],
+      "developpe incline a un bras avec haltere": [
+        "dumbbell-incline-one-arm-press",
+        "dumbbell-one-arm-incline-chest-press"
+      ],
+      "souleve de terre jambes tendues avec halteres": [
+        "dumbbell-stiff-leg-deadlift",
+        "dumbbell-straight-leg-deadlift"
+      ],
+      "marche du fermier": ["farmer-walk", "farmers-walk"],
+      "corde a sauter": ["jump-rope", "jumping-rope"],
+      "pompe sur medecine ball": [
+        "medicine-ball-push-up",
+        "push-up-medicine-ball"
+      ],
+      "etirement des triceps au dessus de la tete": [
+        "overhead-tricep-stretch",
+        "overhead-triceps-stretch"
+      ],
+      "dips aux anneaux": ["ring-dip", "ring-dips"],
+      "developpe incline a la machine smith": [
+        "smith-incline-bench-press",
+        "smith-machine-incline-press"
+      ],
+      "le meilleur etirement au monde": [
+        "world-greatest-stretch",
+        "world-s-greatest-stretch"
+      ]
+    },
+    "en_duplicate_name_groups": 0,
+    "glossary_presence": "14980/18595",
+    "judge_sample": 30,
+    "judge_fidelity_avg": 4.87,
+    "judge_terminology_avg": 4.3,
+    "judge_inventions": []
+  },
+  "de": {
+    "batch_retry_events": 2,
+    "translated": 1492,
+    "missing": 0,
+    "coverage_pct": 100.0,
+    "retries": 0,
+    "check_failed_then_corrected": 0,
+    "name_collisions": 6,
+    "collision_groups": {
+      "klimmzug im untergriff": ["chin-up", "reverse-grip-pull-up"],
+      "liegestutz mit klatschen": ["clap-push-up", "clapping-push-up"],
+      "einarmiges schragbankdrucken mit kurzhantel": [
+        "dumbbell-incline-one-arm-press",
+        "dumbbell-one-arm-incline-chest-press"
+      ],
+      "kurzhantel schulterheben auf der schragbank": [
+        "dumbbell-incline-shoulder-raise",
+        "dumbbell-incline-shrug"
+      ],
+      "trizeps dehnung uber kopf": [
+        "overhead-tricep-stretch",
+        "overhead-triceps-stretch"
+      ],
+      "kniebeuge an der smith maschine": ["smith-machine-squat", "smith-squat"]
+    },
+    "en_duplicate_name_groups": 0,
+    "glossary_presence": "15180/18595",
+    "judge_sample": 30,
+    "judge_fidelity_avg": 4.83,
+    "judge_terminology_avg": 3.67,
+    "judge_inventions": []
+  },
+  "pt": {
+    "batch_retry_events": 0,
+    "translated": 1492,
+    "missing": 0,
+    "coverage_pct": 100.0,
+    "retries": 0,
+    "check_failed_then_corrected": 0,
+    "name_collisions": 9,
+    "collision_groups": {
+      "rollout com barra": ["barbell-rollerout", "barbell-rollout"],
+      "remada alta na polia": ["cable-upper-row", "cable-upright-row"],
+      "flexao de braco com palma": ["clap-push-up", "clapping-push-up"],
+      "caminhada do fazendeiro": ["farmer-walk", "farmers-walk"],
+      "abdominal completo parcial": ["half-sit-up", "quarter-sit-up"],
+      "alongamento do triceps acima da cabeca": [
+        "overhead-tricep-stretch",
+        "overhead-triceps-stretch"
+      ],
+      "supino inclinado na maquina smith": [
+        "smith-incline-bench-press",
+        "smith-machine-incline-press"
+      ],
+      "agachamento na maquina smith": ["smith-machine-squat", "smith-squat"],
+      "maior alongamento do mundo": [
+        "world-greatest-stretch",
+        "world-s-greatest-stretch"
+      ]
+    },
+    "en_duplicate_name_groups": 0,
+    "glossary_presence": "15325/18595",
+    "judge_sample": 30,
+    "judge_fidelity_avg": 4.73,
+    "judge_terminology_avg": 3.93,
+    "judge_inventions": ["one-arm-dip"]
+  },
+  "ru": {
+    "batch_retry_events": 4,
+    "translated": 1492,
+    "missing": 0,
+    "coverage_pct": 100.0,
+    "retries": 3,
+    "check_failed_then_corrected": 1,
+    "name_collisions": 13,
+    "collision_groups": {
+      "жим лежа со штангои узким хватом": [
+        "barbell-close-grip-bench-press",
+        "barbell-lying-close-grip-press"
+      ],
+      "роллаут со штангои": ["barbell-rollerout", "barbell-rollout"],
+      "тяга верхнего блока однои рукои на блочном тренажере": [
+        "cable-one-arm-pulldown",
+        "cable-single-arm-lat-pulldown"
+      ],
+      "подтягивание обратным хватом": ["chin-up", "reverse-grip-pull-up"],
+      "отжимание с хлопком": ["clap-push-up", "clapping-push-up"],
+      "шраги с гантелями на наклоннои скамье": [
+        "dumbbell-decline-shrug",
+        "dumbbell-incline-shrug"
+      ],
+      "становая тяга с гантелями на прямых ногах": [
+        "dumbbell-stiff-leg-deadlift",
+        "dumbbell-straight-leg-deadlift"
+      ],
+      "прогулка фермера": ["farmer-walk", "farmers-walk"],
+      "отжимание на медболе": [
+        "medicine-ball-push-up",
+        "push-up-medicine-ball"
+      ],
+      "отжимание на однои руке": ["one-arm-dip", "single-arm-push-up"],
+      "растяжка трицепса над головои": [
+        "overhead-tricep-stretch",
+        "overhead-triceps-stretch"
+      ],
+      "приседание в машине смита": ["smith-machine-squat", "smith-squat"],
+      "лучшая в мире растяжка": [
+        "world-greatest-stretch",
+        "world-s-greatest-stretch"
+      ]
+    },
+    "en_duplicate_name_groups": 0,
+    "glossary_presence": "10732/18595",
+    "judge_sample": 30,
+    "judge_fidelity_avg": 4.7,
+    "judge_terminology_avg": 4.1,
+    "judge_inventions": []
+  },
+  "zh": {
+    "batch_retry_events": 3,
+    "translated": 1492,
+    "missing": 0,
+    "coverage_pct": 100.0,
+    "retries": 0,
+    "check_failed_then_corrected": 0,
+    "name_collisions": 19,
+    "collision_groups": {
+      "弹力带直腿硬拉": [
+        "band-stiff-leg-deadlift",
+        "band-straight-leg-deadlift"
+      ],
+      "绳索前平举": ["cable-forward-raise", "cable-front-raise"],
+      "绳索上斜卧推凳划船": [
+        "cable-incline-bench-row",
+        "cable-rope-extension-incline-bench-row"
+      ],
+      "绳索上斜三头伸展": [
+        "cable-incline-triceps-extension",
+        "cable-rope-incline-triceps-extension"
+      ],
+      "绳索坐姿划船": ["cable-rope-seated-row", "cable-seated-row"],
+      "反握引体向上": ["chin-up", "reverse-grip-pull-up"],
+      "击掌俯卧撑": ["clap-push-up", "clapping-push-up"],
+      "哑铃反握二头弯举": [
+        "dumbbell-biceps-curl-reverse",
+        "dumbbell-reverse-grip-biceps-curl"
+      ],
+      "哑铃反向飞鸟": ["dumbbell-rear-fly", "dumbbell-reverse-fly"],
+      "哑铃坐姿三头伸展": [
+        "dumbbell-seated-triceps-extension",
+        "dumbbells-seated-triceps-extension"
+      ],
+      "农夫行走": ["farmer-walk", "farmers-walk"],
+      "开合跳": ["jack-jump", "jumping-jack"],
+      "跳绳": ["jump-rope", "jumping-rope"],
+      "壶铃交替推举": [
+        "kettlebell-alternating-press",
+        "kettlebell-seesaw-press"
+      ],
+      "药球俯卧撑": ["medicine-ball-push-up", "push-up-medicine-ball"],
+      "过头肱三头肌拉伸": [
+        "overhead-tricep-stretch",
+        "overhead-triceps-stretch"
+      ],
+      "吊环双杠臂屈伸": ["ring-dip", "ring-dips"],
+      "史密斯机深蹲": ["smith-machine-squat", "smith-squat"],
+      "世界上最伟大的拉伸": [
+        "world-greatest-stretch",
+        "world-s-greatest-stretch"
+      ]
+    },
+    "en_duplicate_name_groups": 0,
+    "glossary_presence": "15300/18595",
+    "judge_sample": 30,
+    "judge_fidelity_avg": 4.9,
+    "judge_terminology_avg": 4.2,
+    "judge_inventions": ["one-arm-dip"]
+  },
+  "ja": {
+    "batch_retry_events": 3,
+    "translated": 1492,
+    "missing": 0,
+    "coverage_pct": 100.0,
+    "retries": 2,
+    "check_failed_then_corrected": 2,
+    "name_collisions": 5,
+    "collision_groups": {
+      "ハーヘルヒンフレス": ["barbell-pin-press", "barbell-pin-presses"],
+      "ハーヘルロールアウト": ["barbell-rollerout", "barbell-rollout"],
+      "オーハーヘット上腕三頭筋ストレッチ": [
+        "overhead-tricep-stretch",
+        "overhead-triceps-stretch"
+      ],
+      "リンクティッフス": ["ring-dip", "ring-dips"],
+      "ワールトクレイテストストレッチ": [
+        "world-greatest-stretch",
+        "world-s-greatest-stretch"
+      ]
+    },
+    "en_duplicate_name_groups": 0,
+    "glossary_presence": "14393/18595",
+    "judge_sample": 30,
+    "judge_fidelity_avg": 4.83,
+    "judge_terminology_avg": 4.4,
+    "judge_inventions": []
+  },
+  "ko": {
+    "batch_retry_events": 4,
+    "translated": 1492,
+    "missing": 0,
+    "coverage_pct": 100.0,
+    "retries": 0,
+    "check_failed_then_corrected": 0,
+    "name_collisions": 8,
+    "collision_groups": {
+      "ab 슬라이드 롤아웃": ["ab-wheel-rollout", "wheel-rollerout"],
+      "바벨 핀 프레스": ["barbell-pin-press", "barbell-pin-presses"],
+      "박수 푸시업": ["clap-push-up", "clapping-push-up"],
+      "덤벨 앉아서 트라이셉스 익스텐션": [
+        "dumbbell-seated-triceps-extension",
+        "dumbbells-seated-triceps-extension"
+      ],
+      "줄넘기": ["jump-rope", "jumping-rope"],
+      "오버헤드 삼두 스트레칭": [
+        "overhead-tricep-stretch",
+        "overhead-triceps-stretch"
+      ],
+      "링 딥스": ["ring-dip", "ring-dips"],
+      "월드 그레이티스트 스트레칭": [
+        "world-greatest-stretch",
+        "world-s-greatest-stretch"
+      ]
+    },
+    "en_duplicate_name_groups": 0,
+    "glossary_presence": "15929/18595",
+    "judge_sample": 30,
+    "judge_fidelity_avg": 4.87,
+    "judge_terminology_avg": 4.33,
+    "judge_inventions": []
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Arrancada con mancuerna",
+  "instructions": [
+    "Sostén una mancuerna en una mano en tu cadera.",
+    "Extiende explosivamente tus caderas y tira de la mancuerna por encima de la cabeza, metiéndote debajo de ella mientras sube.",
+    "Recíbela por encima de la cabeza con tu brazo bloqueado.",
+    "Bájala con control."
+  ],
+  "aliases": [
+    "mancuerna arrancada"
+  ],
+  "sourceHash": {
+    "name": "633ddff8a3a72dccd0510092c94b99da971e1ef075f8fbc513133f6fc5f99c51",
+    "instructions": "d3e67bad7b4f64e100c995c5a41ab91c8037711497923e1097d557d399bbde0e"
+  }
+}

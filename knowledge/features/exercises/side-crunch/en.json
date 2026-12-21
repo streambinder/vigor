@@ -1,0 +1,28 @@
+{
+  "id": "side-crunch",
+  "name": "Side Crunch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie on your side with knees slightly bent",
+    "Place top hand behind your head",
+    "Crunch sideways, lifting shoulder toward hip",
+    "Lower with control and repeat, then switch sides"
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

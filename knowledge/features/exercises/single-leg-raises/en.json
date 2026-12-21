@@ -1,0 +1,30 @@
+{
+  "id": "single-leg-raises",
+  "name": "Single-Leg Raises",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie flat on your back with legs extended",
+    "Keep one leg on the ground",
+    "Raise the other leg to vertical, keeping it straight",
+    "Lower with control without touching the floor and repeat"
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "either"
+}

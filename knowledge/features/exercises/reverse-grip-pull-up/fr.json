@@ -1,0 +1,17 @@
+{
+  "name": "Traction en prise inversée",
+  "instructions": [
+    "Saisir la barre de traction en prise en supination, mains écartées à largeur d'épaules.",
+    "Se suspendre en dead hang avec les bras complètement tendus et le corps droit.",
+    "Engager les muscles du dos et tirer le corps vers la barre, en menant avec les pectoraux et en tirant les coudes vers le bas et l'arrière.",
+    "Continuer à tirer jusqu'à ce que le menton soit au-dessus de la barre.",
+    "Faire une pause un instant en haut, puis contrôler la descente en descendant lentement le corps pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "inversé prise traction haut"
+  ],
+  "sourceHash": {
+    "name": "f8e19f0487616c1b1aeb2b650fa396288f9312ff8ec2595274f983dd8f5b07b4",
+    "instructions": "9a4d3c8d845e115bca3873615eb3ff6a34843c17dd44b1a23aaf63d05eb5344d"
+  }
+}

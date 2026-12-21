@@ -1,0 +1,13 @@
+{
+  "name": "Saut à une jambe",
+  "instructions": [
+    "Tenez-vous debout sur une jambe",
+    "Sautez vers l'avant en atterrissant sur la même jambe",
+    "Maintenez l'équilibre et sautez immédiatement à nouveau",
+    "Terminez les répétitions puis changez de jambe"
+  ],
+  "sourceHash": {
+    "name": "eb6f77e331fe1019dfd2a34946e86b872f831db882ab677aa05905e41e75c43a",
+    "instructions": "8e80834adce507c2919266678f2bab9930bde285a4364afcd827d4e76e773b84"
+  }
+}

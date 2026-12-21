@@ -1,0 +1,17 @@
+{
+  "name": "Ausfallschritt mit Sprung",
+  "instructions": [
+    "Beginne stehend mit deinen Füßen schulterbreit auseinander und deinem Oberkörper aufrecht.",
+    "Mache einen Schritt nach vorne mit deinem rechten Fuß und senke dich in einen Ausfallschritt, halte dein vorderes Knie über deinem Sprunggelenk, lasse dein hinteres Knie gerade nach unten sinken und halte deinen Oberkörper aufrecht.",
+    "Drücke dich mit deinem rechten Fuß ab und springe in die Luft, wobei du die Position deiner Füße in der Luft wechselst.",
+    "Lande weich mit deinem linken Fuß vorne und senke dich sofort in einen Ausfallschritt, halte dein vorderes Knie über deinem Sprunggelenk und lasse dein hinteres Knie gerade nach unten sinken.",
+    "Fahre abwechselnd mit Ausfallschritten und Sprüngen fort."
+  ],
+  "aliases": [
+    "Ausfallschritt Sprung"
+  ],
+  "sourceHash": {
+    "name": "53b6e5249ef59533fcd4a4e4181fd17f5ab41fd197de6211255fbc2300c67cd8",
+    "instructions": "7aa3796adc5b18b96d04bf715f88b8e92862db587d34416f2055d701c5c9797d"
+  }
+}

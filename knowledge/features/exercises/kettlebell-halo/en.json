@@ -1,0 +1,34 @@
+{
+  "id": "kettlebell-halo",
+  "name": "Kettlebell Halo",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Mobility"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back",
+    "core",
+    "arms"
+  ],
+  "instructions": [
+    "Hold kettlebell upside down at chest",
+    "Circle bell around head in one direction",
+    "Keep elbows close and core tight",
+    "Reverse direction after reps"
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "either"
+}

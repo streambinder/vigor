@@ -1,0 +1,13 @@
+{
+  "name": "Carrera de ida y vuelta",
+  "instructions": [
+    "Coloca marcadores a una distancia establecida",
+    "Corre en sprint hasta el marcador y toca el suelo",
+    "Corre en sprint de vuelta al inicio",
+    "Continúa durante las repeticiones deseadas"
+  ],
+  "sourceHash": {
+    "name": "60198d239128aa574fd720dc333cd0a7001be3e5dbfb5a76947c9963f127c17e",
+    "instructions": "d32575ba93202e51c46fa6698719879c7d304a92a5ffaaf11be57f41e3921778"
+  }
+}

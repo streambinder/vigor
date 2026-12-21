@@ -1,0 +1,16 @@
+{
+  "name": "Apertura en W en TRX",
+  "instructions": [
+    "Ponte frente al anclaje e inclínate hacia atrás con el cuerpo recto.",
+    "Tira del cuerpo hacia arriba flexionando los codos hacia fuera para formar una W.",
+    "En la parte superior, mantén los brazos superiores paralelos al suelo.",
+    "Baja con control, controlando el estiramiento durante la bajada."
+  ],
+  "aliases": [
+    "trx w aperturas"
+  ],
+  "sourceHash": {
+    "name": "84a50c551ccba968c65aa3619d47635653f0760781dbc67e4fd734ec6d62a7d3",
+    "instructions": "a6ae7cc20c79c619374bce8bd4549585d3db77add116e41e1b5379404b01b0f5"
+  }
+}

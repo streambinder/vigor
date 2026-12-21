@@ -1,0 +1,17 @@
+{
+  "name": "Tracción de piernas en banco plano",
+  "instructions": [
+    "Siéntate en un banco plano con las piernas extendidas rectas al frente",
+    "Coloca las manos en el banco junto a las caderas como apoyo",
+    "Activa los abdominales y eleva las piernas del suelo, llevando las rodillas hacia el pecho",
+    "Haz una pausa de un momento en la posición superior, luego baja lentamente las piernas de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "pierna jalón plano banco"
+  ],
+  "sourceHash": {
+    "name": "e4b3b6b4bf27f73a4ebc62ffef397530d97daa8408efd06248eb08dc2be57b21",
+    "instructions": "f658bf7053fb87c1e285cdaa4ea2efeacc6de97e6d3fd0298e1ad5ffcb55a8ee"
+  }
+}

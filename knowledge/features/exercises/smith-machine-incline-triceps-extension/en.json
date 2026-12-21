@@ -1,0 +1,32 @@
+{
+  "id": "smith-machine-incline-triceps-extension",
+  "name": "Smith Machine Incline Triceps Extension",
+  "equipment": [
+    "smith machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Adjust the seat of the Smith machine so the bar is at shoulder height.",
+    "Sit on the bench with your back against the pad and your feet flat on the ground.",
+    "Grasp the bar with an overhand grip, slightly wider than shoulder-width apart.",
+    "Extend your arms fully, lifting the bar off the rack and holding it directly above your chest.",
+    "Lower the bar slowly toward your forehead, keeping your elbows close to your head.",
+    "Pause at the bottom, then push the bar back up to the starting position and squeeze your triceps at full extension."
+  ],
+  "difficulty": 25,
+  "is_mobility": false,
+  "mode": "reps"
+}

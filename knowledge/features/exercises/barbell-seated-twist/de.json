@@ -1,0 +1,18 @@
+{
+  "name": "Langhantel Twist sitzend",
+  "instructions": [
+    "Setze dich auf eine Flachbank, mit den Füßen flach auf dem Boden und gebeugten Knien",
+    "Halte eine Langhantel mit beiden Händen vor deiner Brust, wobei deine Ellenbogen leicht gebeugt sind",
+    "Spanne deinen Core an und drehe deinen Oberkörper langsam zu einer Seite, wobei du deinen Rücken gerade hältst",
+    "Mache am Ende der Drehung kurz Pause und drehe dich dann langsam zurück zur Startposition",
+    "Wiederhole die Drehung zur anderen Seite",
+    "Fahre für die gewünschte Anzahl an Wiederholungen abwechselnd mit den Seiten fort"
+  ],
+  "aliases": [
+    "Langhantel sitzend Drehung"
+  ],
+  "sourceHash": {
+    "name": "abf240fb7ce5d29a679c9bcc45bbc02f519d677be6d4c38a4d3e5c61be85a87d",
+    "instructions": "9c3d3e0bb45ed287cb68822faae91adcacc6adae2f936bf968fb2e9218b6bfc2"
+  }
+}

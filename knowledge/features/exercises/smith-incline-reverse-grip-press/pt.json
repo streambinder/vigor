@@ -1,0 +1,19 @@
+{
+  "name": "Supino inclinado com pegada invertida na máquina Smith",
+  "instructions": [
+    "Ajuste o assento da máquina Smith para um ângulo de inclinação confortável",
+    "Sente-se na máquina com as costas contra a almofada e os pés apoiados no chão",
+    "Segure a barra com pegada por cima um pouco mais afastada que a largura dos ombros",
+    "Retire a barra do suporte e abaixe-a lentamente em direção ao peitoral, mantendo os cotovelos junto ao corpo",
+    "Faça uma pausa por um momento quando a barra estiver logo acima do seu peitoral",
+    "Empurre a barra de volta à posição inicial, estendendo totalmente os braços",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "smith inclinado inverso pegada press"
+  ],
+  "sourceHash": {
+    "name": "453fabbc4ed4ebf3bea341951cb5091539904734ccbcaf84a798d4a7c4018424",
+    "instructions": "99f8019613f3edfe63e86d4338535d971efee953c3e5f59099304a20f19238b0"
+  }
+}

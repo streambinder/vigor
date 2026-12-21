@@ -1,0 +1,18 @@
+{
+  "name": "Rosca Martelo com Halteres",
+  "instructions": [
+    "Fique em pé ereto com um haltere em cada mão, palmas das mãos viradas para o seu tronco.",
+    "Mantenha os cotovelos junto ao tronco e gire as palmas das mãos até ficarem viradas para a frente. Esta é a sua posição inicial.",
+    "Mantendo os braços superiores parados e os cotovelos ao lado do corpo, expire e faça a rosca com os pesos contraindo os bíceps.",
+    "Continue levantando os pesos até os bíceps estarem totalmente contraídos e os halteres estarem na altura dos ombros.",
+    "Segure a posição contraída por uma breve pausa enquanto contrai os bíceps.",
+    "Depois inspire e abaixe lentamente os halteres de volta à posição inicial."
+  ],
+  "aliases": [
+    "halter martelo rosca"
+  ],
+  "sourceHash": {
+    "name": "7c8f1c3cecc6316abb04c09c3d3f486a41379553ffd2540c3eb25502e4ac1652",
+    "instructions": "e9923078a52823c250b6f0195316803d6cb9e98810496393edc9870f92dac7ca"
+  }
+}

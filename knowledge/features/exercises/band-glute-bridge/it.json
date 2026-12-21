@@ -1,0 +1,16 @@
+{
+  "name": "Ponte per glutei con banda elastica",
+  "instructions": [
+    "Sdraiati sulla schiena con la banda elastica intorno alle cosce.",
+    "Appoggia i piedi piatti sul pavimento, larghezza anche.",
+    "Spingi dai talloni per sollevare le anche senza inarcare la zona lombare.",
+    "Contrai i glutei in alto contro la resistenza della banda elastica."
+  ],
+  "aliases": [
+    "elastico gluteo ponte"
+  ],
+  "sourceHash": {
+    "name": "ff4c000c4580c2d1518bf84bf512dbf0c001b9c9fd8b9ed3339e668a3fa09480",
+    "instructions": "76ef550732003c4f42d5034595b034243b510c5d5cbedc00186e54cb508cbf16"
+  }
+}

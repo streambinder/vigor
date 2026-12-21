@@ -1,0 +1,33 @@
+{
+  "id": "dumbbell-prone-incline-curl",
+  "name": "Dumbbell Prone Incline Curl",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Adjust the bench to a 45-degree incline.",
+    "Lie face down on the bench with your chest and stomach resting against it.",
+    "Hold a dumbbell in each hand with your palms facing down and your arms fully extended.",
+    "Keeping your upper arms stationary, exhale and curl the weights without swinging them while contracting your biceps.",
+    "Continue to raise the weights until your biceps are fully contracted and the dumbbells are at shoulder level.",
+    "Hold the contracted position for a brief pause as you squeeze your biceps.",
+    "Inhale and slowly lower the dumbbells back to the starting position."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

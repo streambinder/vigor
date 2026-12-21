@@ -1,0 +1,13 @@
+{
+  "name": "Medizinball Sit-up Throw",
+  "instructions": [
+    "Lege dich auf den Rücken und halte den Ball an deiner Brust.",
+    "Richte dich explosiv mit aufrechter Brust in einen Sit-up auf und wirf den Ball zu einem Partner oder gegen eine Wand.",
+    "Fange den Ball.",
+    "Senke dich wieder ab und kontrolliere die Rückkehr zum Boden."
+  ],
+  "sourceHash": {
+    "name": "df27d465370db508e14cfb91a3d5fea891f002c6194db20102a4127cf89ac6a4",
+    "instructions": "7b4f2f81e4568e2e4ab8f3981c0bc15e2db5ad9da387a408bcc19b540d8bb29f"
+  }
+}

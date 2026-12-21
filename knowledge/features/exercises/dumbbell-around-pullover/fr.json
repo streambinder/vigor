@@ -1,0 +1,17 @@
+{
+  "name": "Pull-over circulaire avec haltère",
+  "instructions": [
+    "Allongez-vous à plat sur un banc, la tête à une extrémité et les pieds fermement au sol",
+    "Tenez un haltère à deux mains et tendez les bras tendus au-dessus des pectoraux",
+    "En gardant les bras tendus, descendez lentement l'haltère derrière la tête en arc de cercle",
+    "Faites une pause un instant en position basse, puis remontez l'haltère à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère autour pull-over"
+  ],
+  "sourceHash": {
+    "name": "a33d3dbc8a10482f32a1cdf47c88ed9111fb8fdb94f6abd3dd9f3248e6cf9d7f",
+    "instructions": "591d43a417cded57548e5356cc9705cc72008887402ed8b7b32bd889a0852d75"
+  }
+}

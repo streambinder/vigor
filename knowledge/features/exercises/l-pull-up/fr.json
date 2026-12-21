@@ -1,0 +1,17 @@
+{
+  "name": "Traction en L",
+  "instructions": [
+    "Saisissez la barre de traction en prise en pronation, légèrement plus large que la largeur d'épaules.",
+    "Suspendez-vous en dead hang avec les bras complètement tendus et le corps droit.",
+    "Engagez vos grands dorsaux et vos biceps pour tirer votre corps vers le haut en direction de la barre, en tirant vos coudes vers le bas et vers l'arrière et en les gardant près du corps.",
+    "Continuez à tirer jusqu'à ce que votre menton soit au-dessus de la barre.",
+    "Faites une pause un instant en haut, puis descendez lentement votre corps jusqu'à la position de départ, de façon contrôlée."
+  ],
+  "aliases": [
+    "l traction haut"
+  ],
+  "sourceHash": {
+    "name": "cb0eee656f80a331a808264a6b55fc87be6a3136c56e694837da68de8e39f3fc",
+    "instructions": "8ba71c3f0ed0f19d104aa114943b07dc7aabc4dcb4cbf41f64375462012591c6"
+  }
+}

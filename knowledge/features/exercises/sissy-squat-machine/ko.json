@@ -1,0 +1,16 @@
+{
+  "name": "시시 스쿼트 머신",
+  "instructions": [
+    "발과 정강이를 머신에 고정하세요.",
+    "가슴을 펴고 코어에 힘을 준 채 뒤로 기울며 무릎을 바닥 쪽으로 내리면서 발가락 위로 밀어내세요.",
+    "동작 내내 고관절을 편 상태를 유지하세요.",
+    "대퇴사두근으로 밀어 시작 자세로 돌아가세요."
+  ],
+  "aliases": [
+    "sissy 스쿼트 머신"
+  ],
+  "sourceHash": {
+    "name": "9fe4448b40bb9047d8c41bdceb5b8fec1ac668c9fc4733e61d504f8bde5bfaf6",
+    "instructions": "48e5bfd1229b84c9171dce090fe957f607a95e44f7fad9eb77e3ca45b24ed057"
+  }
+}

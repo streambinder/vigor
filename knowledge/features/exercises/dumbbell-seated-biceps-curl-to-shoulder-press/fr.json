@@ -1,0 +1,18 @@
+{
+  "name": "Curl biceps vers développé épaules assis avec haltères",
+  "instructions": [
+    "Asseyez-vous sur un banc, le dos droit et les pieds à plat au sol, en gainant la sangle abdominale et en contractant fort les fessiers.",
+    "Tenez un haltère dans chaque main, les paumes vers l'avant et les bras complètement tendus.",
+    "En gardant les coudes près du corps, montez les haltères en curl vers les épaules.",
+    "Une fois les avant-bras verticaux, tournez les poignets pour que les paumes soient vers l'avant.",
+    "Poussez les haltères droit au-dessus de la tête jusqu'à ce que les bras soient complètement tendus.",
+    "Contrôlez la descente en redescendant les haltères à la position de départ en inversant le mouvement."
+  ],
+  "aliases": [
+    "haltère assis biceps curl épaule développé"
+  ],
+  "sourceHash": {
+    "name": "2e03146542bfdfbf8f010cb63c9738639dec028d1d4e3ff64b1d0d5347f52e5d",
+    "instructions": "b3dc49002b52fe63a2c202aad9f7ea4b39bd89f6acdd6a433acf3ee429d33543"
+  }
+}

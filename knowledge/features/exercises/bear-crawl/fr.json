@@ -1,0 +1,16 @@
+{
+  "name": "Marche de l'ours",
+  "instructions": [
+    "Commence à quatre pattes avec les mains directement sous les épaules et les genoux directement sous les hanches.",
+    "Soulève légèrement les genoux du sol, en les gardant près du sol, le dos à plat et la sangle abdominale engagée.",
+    "Avance simultanément la main droite et le pied gauche, puis la main gauche et le pied droit.",
+    "Continue d'avancer à quatre pattes, en alternant les mouvements des mains et des pieds à un rythme régulier et en gardant la sangle abdominale gainée pendant la distance ou le temps souhaité."
+  ],
+  "aliases": [
+    "bear ramper"
+  ],
+  "sourceHash": {
+    "name": "57a41f0cfec0415377437e8286d000d01cf4565a8f2b95cc87c98de122c9f66f",
+    "instructions": "d44c3b2c4b82feb5a2988241aae3bb7411d98cc39b3f43491e706b57d3bb9aed"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Arremesso em agachamento com bola medicinal",
+  "instructions": [
+    "Segure a bola no peito na posição de agachamento, mantendo o peito alto, abdômen travado e joelhos empurrados para fora sobre os dedos dos pés.",
+    "Suba explosivamente por todo o pé, arremessando a bola acima da cabeça.",
+    "Pegue a bola e agache novamente imediatamente, mantendo o peito alto e os joelhos para fora sobre os dedos dos pés.",
+    "Repita em movimento contínuo."
+  ],
+  "aliases": [
+    "bola medicinal bola agachamento arremesso"
+  ],
+  "sourceHash": {
+    "name": "f4031d2b385083db24b40a87d6186d8aa977bc876a2298e6330acec4e341b27b",
+    "instructions": "03f9ac6b7fc615397925efeba97841088f252f1e8079060b7e09a9f3cb5282cb"
+  }
+}

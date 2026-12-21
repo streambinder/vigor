@@ -1,0 +1,17 @@
+{
+  "name": "Step-up avec haltères",
+  "instructions": [
+    "Tenez-vous debout devant un banc ou un step, un haltère dans chaque main, paumes face au corps.",
+    "Placez le pied droit sur le banc ou le step, en vous assurant que tout le pied est en contact avec la surface.",
+    "Poussez dans le pied supérieur et le talon droit pour soulever le corps sur le banc, en tendant la jambe droite et en gardant le buste droit.",
+    "Amenez le pied gauche sur le banc, en vous tenant complètement droit.",
+    "Contrôlez la descente en redescendant avec le pied gauche, suivi du pied droit, puis répétez et changez de jambe."
+  ],
+  "aliases": [
+    "haltère step haut"
+  ],
+  "sourceHash": {
+    "name": "b2569875885f90a2b28b6bdfe24ea8b51ce7663b6fd9cdbbf3ae8b104ec266ef",
+    "instructions": "63f58869b708a143047c715dea884b1c830053658bde740daac9e72192668d36"
+  }
+}

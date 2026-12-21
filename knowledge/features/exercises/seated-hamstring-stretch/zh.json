@@ -1,0 +1,16 @@
+{
+  "name": "坐姿腘绳肌拉伸",
+  "instructions": [
+    "坐姿，一条腿伸直，另一只脚贴向大腿内侧",
+    "向伸直的脚伸手",
+    "尽可能保持背部挺直",
+    "保持并换腿"
+  ],
+  "aliases": [
+    "坐姿 腘绳肌 拉伸"
+  ],
+  "sourceHash": {
+    "name": "e5fb7f9b7495da5b979ba2f70571dd32b7afc84eecda788434f9e6bdda61c1cb",
+    "instructions": "e1d8ee9e3958a534d73102e9df39d5f555b4b2535f0f022a2195abd42979c26c"
+  }
+}

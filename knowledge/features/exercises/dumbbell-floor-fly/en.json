@@ -1,0 +1,30 @@
+{
+  "id": "dumbbell-floor-fly",
+  "name": "Dumbbell Floor Fly",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "chest"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie on the floor holding dumbbells over your chest.",
+    "Lower the dumbbells to your sides with a slight bend in your elbows, controlling the stretch on the way down.",
+    "Let your upper arms touch the floor at the bottom.",
+    "Bring the dumbbells back together, squeezing your chest at the top."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

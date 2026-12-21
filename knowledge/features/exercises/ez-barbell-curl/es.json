@@ -1,0 +1,16 @@
+{
+  "name": "Curl con barra EZ",
+  "instructions": [
+    "Ponte de pie erguido con los pies a la anchura de los hombros y sujeta la barra EZ con un agarre supino, palmas hacia arriba.",
+    "Mantén los codos pegados a los lados del cuerpo y los brazos superiores inmóviles durante todo el movimiento.",
+    "Exhala mientras haces curl con la barra hacia los hombros sin balancear el peso, contrayendo los bíceps.",
+    "Haz una pausa un momento en la posición superior, apretando los bíceps, luego inhala mientras bajas lentamente la barra de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "ez barra curl"
+  ],
+  "sourceHash": {
+    "name": "24f9365bfbaf1a9f9f07285ac689d7c6283726c63d03b96adfdb79662c45cf0e",
+    "instructions": "fb0173eee1e1cc034a11ce03ca3d144e20b7983a59ac0cc7f9e633b540441e66"
+  }
+}

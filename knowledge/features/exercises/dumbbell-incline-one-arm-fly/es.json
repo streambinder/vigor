@@ -1,0 +1,18 @@
+{
+  "name": "Apertura inclinada a un brazo con mancuerna",
+  "instructions": [
+    "Ajusta el banco inclinado a un ángulo de 30-45 grados y siéntate en él con una mancuerna en una mano, apoyándola en tu muslo.",
+    "Recuéstate en el banco, manteniendo los pies planos en el suelo.",
+    "Sostén la mancuerna con el brazo extendido recto hacia arriba sobre tu pecho.",
+    "Baja la mancuerna hacia el lado en un arco amplio, manteniendo una ligera flexión en el codo y controlando el estiramiento en la bajada.",
+    "Haz una pausa cuando tu brazo esté paralelo al suelo, luego invierte el movimiento para llevar la mancuerna de vuelta a la posición inicial, apretando el pecho arriba.",
+    "Cambia de brazo y repite."
+  ],
+  "aliases": [
+    "mancuerna inclinado un brazo aperturas"
+  ],
+  "sourceHash": {
+    "name": "b6817ec1472b2ec6cdac45a033a18686035d65f362d76c60d6823eb0211f467e",
+    "instructions": "778a05730061fd1f84a23fbe21d50f4b01f2b6a35aaef31e4a5b97b288efa82a"
+  }
+}

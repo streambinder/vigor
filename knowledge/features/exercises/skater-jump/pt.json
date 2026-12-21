@@ -1,0 +1,13 @@
+{
+  "name": "Salto do Patinador",
+  "instructions": [
+    "Fique em pé em uma perna",
+    "Salte lateralmente pousando no pé oposto",
+    "Balance a perna de trás para trás da perna de pouso",
+    "Salte imediatamente para o outro lado"
+  ],
+  "sourceHash": {
+    "name": "0cfc52d60781393fe534bd44ad152845c83076153e05613141805e8780689e5a",
+    "instructions": "0cae08a2f64eb90dae276a50c7e50b60f98bb3946c5090fd822c2c2bcb3b0caf"
+  }
+}

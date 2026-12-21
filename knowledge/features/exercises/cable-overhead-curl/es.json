@@ -1,0 +1,18 @@
+{
+  "name": "Curl por encima de la cabeza en máquina de polea",
+  "instructions": [
+    "Conecta una barra recta a una máquina de polea alta.",
+    "Ponte de pie frente a la máquina con los pies a la anchura de los hombros y agarra la barra con agarre supino, manos a la anchura de los hombros.",
+    "Mantén los codos pegados a los costados y la parte superior de los brazos inmóvil.",
+    "Exhala y flexiona la barra hacia abajo hacia tu frente sin balancear el peso, manteniendo la parte superior de los brazos inmóvil.",
+    "Haz una pausa un momento en la parte inferior del movimiento, apretando los bíceps.",
+    "Inhala y devuelve lentamente la barra a la posición inicial, extendiendo totalmente los brazos."
+  ],
+  "aliases": [
+    "polea sobre la cabeza curl"
+  ],
+  "sourceHash": {
+    "name": "b1ac015b0f6f5675dd93aa1972c905bb4257580f9c528587a1b8f1921ec2d83e",
+    "instructions": "f886153c4b956ded900b6ab9a2e062423836597a6ee6b4889e4887ad7918b0a6"
+  }
+}

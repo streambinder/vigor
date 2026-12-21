@@ -1,0 +1,33 @@
+{
+  "id": "long-plank-hold",
+  "name": "Long Plank Hold",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "isometric"
+  ],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Get into standard plank position on forearms or hands",
+    "Maintain a straight line from head to heels",
+    "Engage core and glutes throughout",
+    "Hold for the prescribed time"
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "duration"
+}

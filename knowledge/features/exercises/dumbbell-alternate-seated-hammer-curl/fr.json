@@ -1,0 +1,18 @@
+{
+  "name": "Curl marteau assis en alternance avec haltère",
+  "instructions": [
+    "Asseyez-vous sur un banc, un haltère dans chaque main, paumes face à votre torse et bras tendus vers le bas.",
+    "Gardez le dos droit et les coudes collés le long du corps.",
+    "Expirez et faites un curl avec l'haltère dans votre main droite vers votre épaule sans balancement, en gardant le haut du bras immobile.",
+    "Continuez à le lever jusqu'à ce que vos biceps soient complètement contractés et l'haltère à hauteur d'épaule, et contractez fort en haut.",
+    "Faites une brève pause, puis inspirez et abaissez-le lentement pour revenir à la position de départ.",
+    "Répétez le mouvement avec votre bras gauche, en continuant en alternance."
+  ],
+  "aliases": [
+    "haltère alterné assis marteau curl"
+  ],
+  "sourceHash": {
+    "name": "f7345e187065940b03004992ab1e1d36f2826adc9474155b19b7e6e736746955",
+    "instructions": "508e424352a00e250e336f99478770242c7db937fc12d4b216abb6d1eadb7296"
+  }
+}

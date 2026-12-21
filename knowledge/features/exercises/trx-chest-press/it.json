@@ -1,0 +1,16 @@
+{
+  "name": "Chest press TRX",
+  "instructions": [
+    "Rivolgiti in direzione opposta all'ancoraggio, tenendo le maniglie all'altezza del petto.",
+    "Inclinati in avanti con le braccia distese e il corpo inclinato, mantenendo le scapole retratte.",
+    "Abbassa il petto piegando i gomiti, controllando il ritorno.",
+    "Spingi attraverso il petto per risalire alla posizione di partenza."
+  ],
+  "aliases": [
+    "trx petto spinta"
+  ],
+  "sourceHash": {
+    "name": "32fcdfa30fe3008581664fcee5d4b4666818678a43c5ebfe06dde2f8c7fef069",
+    "instructions": "263bcb57dd1564aa63fa47e7959f9d04ecf4dba1dde2cccfec3ae3319fa41417"
+  }
+}

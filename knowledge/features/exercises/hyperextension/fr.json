@@ -1,0 +1,16 @@
+{
+  "name": "Hyperextension",
+  "instructions": [
+    "Régler le banc lombaire de façon à ce que le haut des cuisses repose sur le coussin et que les pieds soient fixés.",
+    "Croiser les bras sur les pectoraux ou placer les mains derrière la tête, en gardant le cou neutre.",
+    "Faire la charnière aux hanches pour descendre le haut du corps vers le sol, en gardant le dos droit.",
+    "Faire une brève pause en bas, puis relever le haut du corps jusqu'à ce qu'il soit aligné avec les jambes, en contractant fort les fessiers en haut sans hyperextension."
+  ],
+  "aliases": [
+    "iperestensione"
+  ],
+  "sourceHash": {
+    "name": "60ac8fb184caaa40a602b11f6374c623f96e613ac9ac3a2dbf8345fcf411aadc",
+    "instructions": "647ae314c7166ffb8e641dc42e86d412a9e4cc772cb053904ba0ecd05811b8b9"
+  }
+}

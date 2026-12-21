@@ -1,0 +1,17 @@
+{
+  "name": "Rowing assis dos droit à la poulie",
+  "instructions": [
+    "Asseyez-vous sur la machine de rowing à la poulie, pieds à plat sur les repose-pieds et genoux légèrement fléchis.",
+    "Saisissez les poignées du câble en prise en pronation, paumes vers le bas.",
+    "Gardez le dos droit et la poitrine sortie, et penchez-vous légèrement vers l'avant depuis les hanches.",
+    "Tirez les poignées du câble vers le corps, en contractant fort les omoplates l'une contre l'autre.",
+    "Faites une pause un instant au sommet, puis contrôlez le retour en relâchant lentement les poignées jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "poulie tendu dos assis tirage"
+  ],
+  "sourceHash": {
+    "name": "a5623c8c1a90ac8832b2122c6655032326c15fafb57be0638423755c1d763970",
+    "instructions": "516bfce34fcf242f742746a5cb4447b471b6151f485cc0395e5459f7a52bb4d5"
+  }
+}

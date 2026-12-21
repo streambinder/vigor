@@ -1,0 +1,16 @@
+{
+  "name": "Elevación diagonal con mancuernas",
+  "instructions": [
+    "Ponte de pie manteniendo las mancuernas a la altura de las caderas en un lado",
+    "Levanta las mancuernas en diagonal cruzando el cuerpo hasta la altura del hombro opuesto",
+    "Baja con control por la misma trayectoria diagonal",
+    "Completa las repeticiones en un lado, luego cambia"
+  ],
+  "aliases": [
+    "mancuerna diagonal elevación"
+  ],
+  "sourceHash": {
+    "name": "1b03c6c5ffb544acf26f473c3a976a71602efc566f37597996288e5fcd0c3dc6",
+    "instructions": "dbf9a5cc428f9ab9dd8d93bd18ee138b68af7c601081059b24e9faa850958641"
+  }
+}

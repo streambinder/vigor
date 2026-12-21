@@ -1,0 +1,16 @@
+{
+  "name": "Kreuzheben mit gestreckten Beinen, geradem Rücken und Widerstandsband",
+  "instructions": [
+    "Stelle dich mit schulterbreit auseinander stehenden Füßen hin und lege das Widerstandsband um deine oberen Beine.",
+    "Halte das Widerstandsband mit beiden Händen vor deinen Oberschenkeln, Handflächen zu deinem Körper, und halte es eng am Körper.",
+    "Halte deinen Rücken flach und deine Knie leicht gebeugt, schiebe deine Hüften zurück und beuge dich aus der Hüfte, um das Widerstandsband zum Boden abzusenken, und spüre die Dehnung in deinen Hamstrings.",
+    "Spanne deine Glutes und Hamstrings an, um dich zurück in die Startposition zu heben, und spanne deine Glutes im Lockout an."
+  ],
+  "aliases": [
+    "Band gestreckt Rücken steif Bein Kreuzheben"
+  ],
+  "sourceHash": {
+    "name": "ab81fbda5eabf10b03cb3afe251e7e9d9514eccfd5a2a8b734da1438bf589a9a",
+    "instructions": "bd8d1d8686ca3e85a14a128a4d45e56b8bea640437fe19dd35ab49853a1d47a5"
+  }
+}

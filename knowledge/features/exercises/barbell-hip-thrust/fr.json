@@ -1,0 +1,16 @@
+{
+  "name": "Hip Thrust à la barre",
+  "instructions": [
+    "Asseyez-vous, dos contre le banc et barre au-dessus de vos hanches.",
+    "Poussez dans les talons pour soulever vos hanches, en gardant le menton rentré et le cou non hyperextendu.",
+    "Faites une pause en haut et contractez fort vos fessiers.",
+    "Redescendez vos hanches de façon contrôlée."
+  ],
+  "aliases": [
+    "barre hanche poussée"
+  ],
+  "sourceHash": {
+    "name": "4d35e9f98b989634a2a016aea1a5fd73e0144c3948feea58f5f1b19677827f6e",
+    "instructions": "0954daf60c94c8285b4b60d5967a8cf6b89a11abff6a73801f1f9a60a388f17c"
+  }
+}

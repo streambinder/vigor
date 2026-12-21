@@ -1,0 +1,31 @@
+{
+  "id": "barbell-shrug",
+  "name": "Barbell Shrug",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and hold a barbell in front of you with an overhand grip.",
+    "Keep your arms straight and your back straight throughout.",
+    "Lift your shoulders straight up toward your ears as high as possible, without rolling them, squeezing your traps at the top.",
+    "Hold the squeeze for a moment, then control the descent as you slowly lower your shoulders to the start."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

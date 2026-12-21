@@ -1,0 +1,17 @@
+{
+  "name": "Donkey kick",
+  "instructions": [
+    "Commencez à quatre pattes, mains sous les épaules et genoux sous les hanches",
+    "En gardant le genou fléchi à 90 degrés, levez une jambe derrière vous",
+    "Poussez votre pied vers le plafond en contractant fort votre fessier",
+    "Gardez votre sangle abdominale serrée et évitez de cambrer vos lombaires",
+    "Abaissez avec contrôle et répétez pour les répétitions souhaitées avant de changer de côté"
+  ],
+  "aliases": [
+    "âne coup de pied"
+  ],
+  "sourceHash": {
+    "name": "017144293aae8698010bac0366b948b7016d487e8abef662f3bbbf55667c11ca",
+    "instructions": "0876b6731775ca2efdac5149d341b08aa7f9e431b094e3aa171e35528625455b"
+  }
+}

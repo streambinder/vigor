@@ -1,0 +1,16 @@
+{
+  "name": "Flexão de braço spider crawl",
+  "instructions": [
+    "Comece em posição de flexão de braço com as mãos um pouco mais afastadas que a largura dos ombros, pés juntos e corpo em linha reta.",
+    "Traga o joelho direito em direção ao cotovelo direito, mantendo-o fora do chão.",
+    "Ao trazer o joelho direito de volta, abaixe o corpo em direção ao chão dobrando os cotovelos em 45 graus até o peitoral tocar o chão.",
+    "Empurre de volta à posição inicial e repita com o joelho esquerdo em direção ao cotovelo esquerdo, continuando a alternar os lados."
+  ],
+  "aliases": [
+    "spider engatinhada empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "103a1230d761a0608b9683fbac57b4cb6a85dea181675d294e1b7fbfca1ca988",
+    "instructions": "bfb8197cef2b2ee37ea450438c78ef3810db6bb665b50b86f8520c3157ec9b0b"
+  }
+}

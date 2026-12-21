@@ -1,0 +1,18 @@
+{
+  "name": "Calf press da seduto a leva",
+  "instructions": [
+    "Regola il sedile della macchina in modo che le spalle siano allineate con il cuscinetto della leva",
+    "Posiziona le punte dei piedi sulla parte inferiore della piattaforma e posiziona le ginocchia sotto il cuscinetto della leva",
+    "Afferra le maniglie ai lati del sedile per la stabilità",
+    "Premi il cuscinetto della leva in basso distendendo le caviglie, sollevando i talloni il più in alto possibile",
+    "Fai una pausa per un momento in alto nel movimento, quindi abbassa lentamente i talloni di nuovo alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "macchina seduto polpaccio spinta"
+  ],
+  "sourceHash": {
+    "name": "ebe8bf3a31167ccf4fa79cfddfe3767d769884ff1c1bd5babf8da7658d3b68e0",
+    "instructions": "50825f7e04ab65b690ddc96f24ac2a4139722925049621c64c6f012befc04569"
+  }
+}

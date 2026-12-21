@@ -1,0 +1,16 @@
+{
+  "name": "脚踝绕环",
+  "instructions": [
+    "坐在地面上，双腿在身前伸直",
+    "将一条腿抬离地面，以圆周运动旋转脚踝",
+    "在一个方向完成目标圈数，然后换到另一个方向",
+    "用另一条腿重复"
+  ],
+  "aliases": [
+    "踝 绕环"
+  ],
+  "sourceHash": {
+    "name": "75eea2334177260963d56a4b9803dba592eb5e8ddfca2613f83eafc2b3eb9e94",
+    "instructions": "78c0ceb9fb5c11b5f74b055cb02888a93c93628f2ed7c7e64d3484c6e3b53728"
+  }
+}

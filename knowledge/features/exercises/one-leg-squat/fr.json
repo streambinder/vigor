@@ -1,0 +1,18 @@
+{
+  "name": "Squat à une jambe",
+  "instructions": [
+    "Debout, les pieds écartés à largeur d'épaules.",
+    "Tendez une jambe vers l'avant, en la gardant hors du sol.",
+    "Fléchissez votre jambe d'appui et abaissez votre corps comme si vous vous asseyiez en arrière sur une chaise, en poussant votre genou vers l'extérieur au-dessus de vos orteils.",
+    "Gardez la poitrine sortie, le dos droit et la sangle abdominale gainée.",
+    "Poussez dans votre talon pour revenir à la position de départ.",
+    "Répétez avec l'autre jambe."
+  ],
+  "aliases": [
+    "un jambe squat"
+  ],
+  "sourceHash": {
+    "name": "24a60eba154cca092f5cd6506305606d5b341bb32690a9cf94aeed375b648a7f",
+    "instructions": "09488f323f22442c6e61a1a6f2972c4561aaa9a4ae2be89036e871a278196b66"
+  }
+}

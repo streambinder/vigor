@@ -1,0 +1,16 @@
+{
+  "name": "Press Pallof con banda elástica",
+  "instructions": [
+    "Ancla la banda elástica a la altura del pecho a un lado",
+    "Sujeta la banda elástica en el pecho con tensión",
+    "Empuja las manos directamente al frente",
+    "Resiste la rotación y vuelve al pecho"
+  ],
+  "aliases": [
+    "banda pallof press"
+  ],
+  "sourceHash": {
+    "name": "87d654ded20102e6b9f2d771abf25291589520b1a34281742605a9fad25000ef",
+    "instructions": "b35f11cee5ec17bf5fd26b47cb9ce5a44fd8992eca8f052b122a25cab4a9616c"
+  }
+}

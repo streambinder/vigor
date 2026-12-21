@@ -1,0 +1,17 @@
+{
+  "name": "Sollevamento ginocchia appeso assistito",
+  "instructions": [
+    "Appenditi a una sbarra per trazioni con le braccia completamente distese e i palmi rivolti lontano da te",
+    "Contrai i muscoli del core e solleva le ginocchia verso il petto, flettendo anche e ginocchia",
+    "Fai una pausa per un momento in alto nel movimento, contraendo gli addominali",
+    "Abbassa lentamente le gambe tornando alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "assistito appeso ginocchio alzata"
+  ],
+  "sourceHash": {
+    "name": "43be9ce2250ff8b8397d5d561b6f0cdef946f45d54975d0344bf65dbf79c013e",
+    "instructions": "32be9699be42a548353eab425c07a515e3c10bc8ea218fd6329be6be18164485"
+  }
+}

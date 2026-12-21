@@ -1,0 +1,32 @@
+{
+  "id": "seated-lower-back-stretch",
+  "name": "Seated Lower Back Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Sit on the edge of a chair with your feet flat on the ground",
+    "Place your hands on your thighs or on the sides of the chair for support",
+    "Slowly lean forward from your hips, keeping your back straight",
+    "Feel the stretch in your lower back and hold for 20-30 seconds",
+    "Slowly return to the starting position and repeat for the desired number of repetitions"
+  ],
+  "difficulty": 25,
+  "is_mobility": true,
+  "mode": "duration"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Subida al cajón con sentadilla dividida con mancuernas",
+  "instructions": [
+    "Ponte de pie frente a un banco o step con una mancuerna en cada mano, con las palmas hacia tu cuerpo, el pecho erguido y el core activado.",
+    "Coloca el pie derecho sobre el banco o step, asegurándote de que todo el pie esté en contacto con la superficie.",
+    "Sube con el pie derecho, empujando con el talón y manteniendo la rodilla hacia fuera sobre los dedos de los pies, mientras levantas la rodilla izquierda hacia el pecho.",
+    "Haz una pausa arriba, luego baja lentamente el pie izquierdo de vuelta al suelo manteniendo el pie derecho sobre el banco o step.",
+    "Repite con el pie izquierdo sobre el banco o step, continuando alternando los lados."
+  ],
+  "aliases": [
+    "mancuerna step arriba dividido sentadilla"
+  ],
+  "sourceHash": {
+    "name": "c3260de8004085e46ae4cf0d939037c0f6f91e0a173799fc423390f114354253",
+    "instructions": "85baa37851fd8561f0b5088764a0bea91db80bb6820f70a3eef7925b7cf1ebfd"
+  }
+}

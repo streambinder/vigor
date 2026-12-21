@@ -1,0 +1,17 @@
+{
+  "name": "Step-up split squat avec haltères",
+  "instructions": [
+    "Tenez-vous debout devant un banc ou un step, un haltère dans chaque main, paumes face au corps, poitrine sortie et sangle abdominale gainée.",
+    "Placez le pied droit sur le banc ou le step, en vous assurant que tout le pied est en contact avec la surface.",
+    "Montez avec le pied droit, en poussant dans le talon et en gardant le genou vers l'extérieur au-dessus des orteils, tout en levant le genou gauche vers la poitrine.",
+    "Faites une pause en haut, puis abaissez lentement le pied gauche jusqu'au sol tout en gardant le pied droit sur le banc ou le step.",
+    "Répétez avec le pied gauche sur le banc ou le step, en continuant d'alterner les côtés."
+  ],
+  "aliases": [
+    "haltère step haut fendu squat"
+  ],
+  "sourceHash": {
+    "name": "c3260de8004085e46ae4cf0d939037c0f6f91e0a173799fc423390f114354253",
+    "instructions": "85baa37851fd8561f0b5088764a0bea91db80bb6820f70a3eef7925b7cf1ebfd"
+  }
+}

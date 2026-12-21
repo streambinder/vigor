@@ -1,0 +1,17 @@
+{
+  "name": "Liegend Beinheben",
+  "instructions": [
+    "Liege flach auf dem Rücken mit ausgestreckten Beinen",
+    "Lege die Hände zur Unterstützung unter deine Hüften",
+    "Hebe beide Beine zusammen senkrecht, halte sie gerade",
+    "Senke die Beine wieder ab, ohne den Boden zu berühren"
+  ],
+  "aliases": [
+    "liegend Bein Heben",
+    "Beinheben"
+  ],
+  "sourceHash": {
+    "name": "72522dfe1f2e0ba9f757d4f4ab78902c760e7c21998c717ce18666be42196622",
+    "instructions": "532e6aba14f0f60de54ad7ecbedc4877142b72110f64601951ab28ec49a0a6ee"
+  }
+}

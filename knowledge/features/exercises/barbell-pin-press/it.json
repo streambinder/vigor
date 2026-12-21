@@ -1,0 +1,17 @@
+{
+  "name": "Pin press con bilanciere",
+  "instructions": [
+    "Imposta i perni di sicurezza in un power rack all'altezza del petto",
+    "Posizionati sotto il bilanciere e afferralo leggermente più largo della larghezza spalle",
+    "Spingi il bilanciere dai perni fino al lockout completo, contraendo in alto",
+    "Abbassa il bilanciere di nuovo sui perni con controllo, lasciandolo assestare prima della ripetizione successiva",
+    "Concentrati sulla potenza esplosiva dalla posizione di fermo completo"
+  ],
+  "aliases": [
+    "bilanciere pin spinta"
+  ],
+  "sourceHash": {
+    "name": "e64e364b320ad5193e52e9e9f3c407463b2a68076390a118f5629b53fe1422ba",
+    "instructions": "53fc7b43fc89a295f39dadfc4a77513cebc8845c1fcf9e599a5d25ecb91482cf"
+  }
+}

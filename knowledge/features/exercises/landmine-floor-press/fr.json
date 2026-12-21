@@ -1,0 +1,16 @@
+{
+  "name": "Développé au sol landmine",
+  "instructions": [
+    "Allongez-vous au sol en tenant l'extrémité de la barre au-dessus des pectoraux",
+    "Descendez le coude au sol",
+    "Poussez la barre vers le haut",
+    "Gardez la sangle abdominale gainée tout au long"
+  ],
+  "aliases": [
+    "landmine sol développé"
+  ],
+  "sourceHash": {
+    "name": "e38b1e04a983ce0ce21f4ccf4d2ffecd9e5d806a579ee057055b4bcfc48668a1",
+    "instructions": "ed8814423d15e76346b8262bc6676e623a2d74381d4d0a04644f1678b50555af"
+  }
+}

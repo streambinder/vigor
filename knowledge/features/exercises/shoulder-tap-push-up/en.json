@@ -1,0 +1,32 @@
+{
+  "id": "shoulder-tap-push-up",
+  "name": "Shoulder Tap Push-Up",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "chest"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Start in a high plank position with your hands slightly wider than shoulder-width apart and your body in a straight line from head to heels.",
+    "Lower your body by bending your elbows, keeping them close to your sides at about 45 degrees, until your chest touches the floor.",
+    "As you push back up, lift your right hand off the ground and tap your left shoulder.",
+    "Return your right hand to the ground and repeat the push-up, this time lifting your left hand and tapping your right shoulder.",
+    "Continue alternating shoulder taps with each push-up repetition, maintaining a stable core and avoiding excessive hip rotation throughout."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

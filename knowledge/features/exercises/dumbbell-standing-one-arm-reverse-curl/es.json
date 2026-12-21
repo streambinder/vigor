@@ -1,0 +1,17 @@
+{
+  "name": "Curl Inverso a Un Brazo de Pie con Mancuerna",
+  "instructions": [
+    "Ponte de pie erguido con los pies a la anchura de los hombros y sujeta una mancuerna en una mano con agarre prono.",
+    "Mantén tu brazo totalmente extendido y cerca de tu cuerpo, palma mirando hacia abajo y codo pegado a tu lado.",
+    "Haz curl lentamente con la mancuerna hacia tu hombro sin balancear el peso, manteniendo tu brazo superior inmóvil.",
+    "Haz una pausa un momento en la parte superior y aprieta, luego baja lentamente la mancuerna de nuevo a la posición inicial.",
+    "Cambia al otro brazo y repite."
+  ],
+  "aliases": [
+    "mancuerna de pie un brazo inverso curl"
+  ],
+  "sourceHash": {
+    "name": "0f7f3a383f8024d08603926293722b5c02b8a212f02bf03e841840aac67e0784",
+    "instructions": "4d87f6a896d96ba7154c01e8155c054eecae698849217effd5668e17be56f60a"
+  }
+}

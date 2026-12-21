@@ -1,0 +1,16 @@
+{
+  "name": "Rear Drive am Kabelzug",
+  "instructions": [
+    "Befestige einen Griff an einem Kabelzug mit niedriger Umlenkrolle und stelle dich mit dem Rücken zur Maschine",
+    "Greife den Griff im Obergriff und strecke deine Arme gerade vor dem Körper aus",
+    "Halte deine Ellenbogen ruhig, ziehe den Griff zurück zu deinem Körper und spanne am Ende der Bewegung deinen Trizeps an",
+    "Bringe den Griff langsam zur Startposition zurück und wiederhole für die gewünschte Anzahl an Wiederholungen"
+  ],
+  "aliases": [
+    "Kabelzug hinten Antrieb"
+  ],
+  "sourceHash": {
+    "name": "c72f13ee6e74f2c351f6dab33f130b34b8252c8ce3ecea26f37a69f9ec95e5d8",
+    "instructions": "bccf1461de7e7d09ae6955b666a1ce322a2468c845bdf3173b1df2de59ce1875"
+  }
+}

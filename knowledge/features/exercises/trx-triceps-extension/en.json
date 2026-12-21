@@ -1,0 +1,30 @@
+{
+  "id": "trx-triceps-extension",
+  "name": "TRX Triceps Extension",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Face away from the anchor with your arms extended overhead.",
+    "Lean forward with your hands behind your head.",
+    "Bend your elbows to lower your body forward, controlling the return.",
+    "Extend your elbows to press back to the start, squeezing your triceps at full extension."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

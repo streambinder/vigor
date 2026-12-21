@@ -1,0 +1,17 @@
+{
+  "name": "Desenvolvimento sentado no banco com halteres",
+  "instructions": [
+    "Sente-se em um banco com um haltere em cada mão, apoiados nas coxas",
+    "Incline-se para trás e posicione os halteres ao lado do peitoral, com as palmas das mãos viradas para a frente",
+    "Empurre os halteres para cima até os braços ficarem totalmente estendidos",
+    "Faça uma pausa por um momento no topo e depois abaixe lentamente os halteres de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter banco sentado press"
+  ],
+  "sourceHash": {
+    "name": "8ff69d5c32be0f4601081baafc9dd1baa3b2cda2560c8c8be44bea887f486022",
+    "instructions": "70c868f925530afd0bbca50da6eb580be3691142deeab97a0e1d416a97badaaf"
+  }
+}

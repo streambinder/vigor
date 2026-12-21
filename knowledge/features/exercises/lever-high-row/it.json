@@ -1,0 +1,18 @@
+{
+  "name": "Rematore alto a leva",
+  "instructions": [
+    "Regola l'altezza del sedile e la piattaforma per i piedi in una posizione comoda.",
+    "Siediti sulla macchina con il petto contro il cuscinetto e i piedi piatti sulla piattaforma per i piedi.",
+    "Afferra le maniglie con una presa prona, leggermente più larghe della larghezza spalle.",
+    "Mantieni la schiena dritta e il petto alto contro il cuscinetto, e attiva il core.",
+    "Tira le maniglie verso il corpo, portando i gomiti in basso e indietro e contraendo le scapole.",
+    "Pausa per un momento al picco del movimento, contraendo le scapole, poi rilascia lentamente le maniglie per tornare alla posizione di partenza."
+  ],
+  "aliases": [
+    "macchina alto rematore"
+  ],
+  "sourceHash": {
+    "name": "4700666b2d24b7e7a245d0bd9b30f8c41faaad798aad076a3b9ed335c73e5355",
+    "instructions": "7e7d177430e5969e5325f3b5766a462a649607d1b832b1eed18f343388ad9b3b"
+  }
+}

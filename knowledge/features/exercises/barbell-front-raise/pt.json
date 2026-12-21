@@ -1,0 +1,16 @@
+{
+  "name": "Elevação frontal com barra",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros.",
+    "Segure uma barra na frente das coxas com pegada por cima.",
+    "Mantenha os braços retos e levante a barra para a frente e para cima, sem balançá-la, até ela atingir a altura dos ombros.",
+    "Faça uma pausa por um momento no topo, depois desça lentamente a barra de volta à posição inicial."
+  ],
+  "aliases": [
+    "barra frontal elevação"
+  ],
+  "sourceHash": {
+    "name": "dc39b5bf19b221b2cd6551769da7651e17a3af9037aa29cd8736bedcb1a85e85",
+    "instructions": "de583a1a78ea29c04fdd974e58ffa6ae02c92e5636910aea51d51d2d20f2bf76"
+  }
+}

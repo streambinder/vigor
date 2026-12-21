@@ -1,0 +1,16 @@
+{
+  "name": "Maintien du squat profond",
+  "instructions": [
+    "Descendez en squat aussi profondément que possible, poitrine sortie et sangle abdominale gainée.",
+    "Tenez en bas, coudes à l'intérieur des genoux.",
+    "Poussez doucement vos genoux vers l'extérieur au-dessus de vos orteils.",
+    "Tenez pendant une durée prolongée."
+  ],
+  "aliases": [
+    "profond squat gainage"
+  ],
+  "sourceHash": {
+    "name": "ed62f4b45cf891d6cacfc239ed003e138c7617a9c83de5b9bc4d842c65ce66f3",
+    "instructions": "25d5ab0f7144c08a010af156006068a033e5600cda1fe0742d60c6631911f07b"
+  }
+}

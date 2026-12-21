@@ -1,0 +1,17 @@
+{
+  "name": "Squat complet à la barre",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, orteils légèrement tournés vers l'extérieur, et tenez la barre en travers du haut du dos sur les trapèzes ou les deltoïdes postérieurs.",
+    "Engagez la sangle abdominale et gardez la poitrine sortie en commençant à descendre le corps.",
+    "Fléchissez les genoux et les hanches, en poussant les hanches en arrière et vers le bas comme pour vous asseoir sur une chaise et en poussant les genoux vers l'extérieur au-dessus des orteils.",
+    "Descendez jusqu'à ce que les cuisses soient parallèles au sol ou légèrement en dessous, en gardant les genoux alignés avec les orteils et le poids dans les talons.",
+    "Poussez dans les talons pour vous relever, en tendant les hanches et les genoux."
+  ],
+  "aliases": [
+    "barre complet squat"
+  ],
+  "sourceHash": {
+    "name": "cd9f8f9f58a9925360ee375824c28fe19ef670137d8593a87cb666016697a5af",
+    "instructions": "2b719fbfc323c0841f922164d0a4cd9f0e6b90175149e97b2e5993fd17e06c71"
+  }
+}

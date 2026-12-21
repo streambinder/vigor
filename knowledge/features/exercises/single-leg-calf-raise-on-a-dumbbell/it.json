@@ -1,0 +1,17 @@
+{
+  "name": "Calf raise a una gamba (su un manubrio)",
+  "instructions": [
+    "Stai in piedi con i piedi larghezza anche e tieni un manubrio in una mano.",
+    "Solleva un piede dal suolo e mantieni l'equilibrio sull'altro piede.",
+    "Solleva lentamente il tallone il più in alto possibile usando i muscoli del polpaccio.",
+    "Fai una pausa in alto e contrai il polpaccio.",
+    "Controlla la discesa mentre abbassi lentamente il tallone fino a uno stretching completo in basso, poi passa all'altra gamba."
+  ],
+  "aliases": [
+    "singolo gamba polpaccio alzata manubrio"
+  ],
+  "sourceHash": {
+    "name": "75298afbe554c4696ee5ca8e3604ba8511e4284e25a66b4325eef2b84c65401b",
+    "instructions": "8020f518dda92f83189c2b61584c777d869f63e607f03dd7c20492ae74ff194f"
+  }
+}

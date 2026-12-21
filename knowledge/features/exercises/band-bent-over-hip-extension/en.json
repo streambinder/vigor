@@ -1,0 +1,36 @@
+{
+  "id": "band-bent-over-hip-extension",
+  "name": "Band Bent-Over Hip Extension",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Attach the band to a sturdy anchor point at ankle height",
+    "Stand facing away from the anchor point with your feet shoulder-width apart",
+    "Step back to create tension in the band, keeping your knees slightly bent",
+    "Hinge at the hips and lean forward, maintaining a neutral spine",
+    "Extend your right leg straight back, squeezing your glutes at the top",
+    "Lower your right leg back down and repeat with the left leg",
+    "Continue alternating legs for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

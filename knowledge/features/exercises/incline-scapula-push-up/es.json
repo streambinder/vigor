@@ -1,0 +1,17 @@
+{
+  "name": "Flexión escapular inclinada",
+  "instructions": [
+    "Coloca un banco inclinado en un ángulo de 45 grados.",
+    "Coloca las manos en el banco ligeramente más anchas que a la anchura de los hombros y los pies en el suelo a la anchura de las caderas, manteniendo el cuerpo en línea recta.",
+    "Baja el pecho hacia el banco, manteniendo los codos pegados al cuerpo a 45 grados.",
+    "Al bajar, retrae los omóplatos, apretando las escápulas entre sí.",
+    "Empuja con las palmas para extender los brazos y vuelve a la posición inicial."
+  ],
+  "aliases": [
+    "inclinado escápula empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "888e61e618349ae36f8bdb78da7eb2b8211919151c07c3d23fc1a95e049ced72",
+    "instructions": "2dc5c68bc3c07a2384df794d387c75b947be650f54d41cbdb63c6f20809f7cbb"
+  }
+}

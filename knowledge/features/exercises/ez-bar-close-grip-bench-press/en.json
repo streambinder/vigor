@@ -1,0 +1,35 @@
+{
+  "id": "ez-bar-close-grip-bench-press",
+  "name": "Ez-Bar Close-Grip Bench Press",
+  "equipment": [
+    "bench",
+    "ez barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "chest",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Lie flat on a bench with your feet flat on the ground, retract your shoulder blades, and keep your back pressed against the bench.",
+    "Grasp the ez barbell with a close grip, hands shoulder-width apart, palms facing forward.",
+    "Lift the barbell off the rack and hold it directly above your chest with your arms fully extended.",
+    "Slowly lower the barbell towards your chest, keeping your elbows close to your body at about 45 degrees, and pause for a moment when it touches your chest.",
+    "Push the barbell back up to the starting position, driving through the chest and fully extending your arms."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

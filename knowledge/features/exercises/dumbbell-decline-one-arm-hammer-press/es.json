@@ -1,0 +1,17 @@
+{
+  "name": "Press martillo declinado a un brazo con mancuerna",
+  "instructions": [
+    "Túmbate en un banco declinado con una mancuerna en una mano, apoyada en el pecho",
+    "Extiende el brazo recto hacia arriba, manteniendo el codo ligeramente flexionado",
+    "Baja la mancuerna hacia el hombro, manteniendo el codo cerca del cuerpo",
+    "Empuja la mancuerna de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones, luego cambia de brazo"
+  ],
+  "aliases": [
+    "mancuerna declinado un brazo martillo press"
+  ],
+  "sourceHash": {
+    "name": "6758f3fcf52d29e38b5f339700787cc3604aac26fb350805ea7ad0b12c87ff01",
+    "instructions": "0dc210f89354831cb26ca514348f8bce506c0372c021124513a54c361dacae20"
+  }
+}

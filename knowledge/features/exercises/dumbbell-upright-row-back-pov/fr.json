@@ -1,0 +1,16 @@
+{
+  "name": "Tirage menton avec haltères (vue de dos)",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, en tenant un haltère dans chaque main en prise en pronation, bras complètement tendus et paumes face au corps devant les cuisses.",
+    "En gardant la poitrine haute, le dos droit et la sangle abdominale engagée, expirez et levez les haltères directement vers le menton, en menant avec les coudes.",
+    "Continuez à lever jusqu'à ce que les haltères soient à hauteur d'épaules, coudes pointant sur les côtés, et faites une pause un instant en haut.",
+    "Inspirez et abaissez lentement les haltères jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "haltère vertical tirage dos"
+  ],
+  "sourceHash": {
+    "name": "ac4db038078fb933f1e033114c598070e8d86fb1ae7950ca9e295997b3e581e3",
+    "instructions": "f73bba1c307e3284f61abddb420923d7e6011f6cdcc042bb7a9bb45b1754510b"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "dumbbell-standing-alternate-overhead-press",
+  "name": "Dumbbell Standing Alternate Overhead Press",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a dumbbell in each hand at shoulder level with your palms facing forward. Brace your core and squeeze your glutes.",
+    "Press one dumbbell straight up overhead, fully extending your arm.",
+    "Lower the dumbbell back to shoulder level, controlling the descent.",
+    "Repeat with the other arm, continuing to alternate arms."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

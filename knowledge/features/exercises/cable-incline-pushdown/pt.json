@@ -1,0 +1,19 @@
+{
+  "name": "Tríceps na Polia Inclinado",
+  "instructions": [
+    "Prenda uma barra reta a uma máquina de polia alta",
+    "Fique em pé de costas para a máquina com os pés afastados na largura dos ombros",
+    "Segure a barra com pegada por cima, mãos um pouco mais afastadas que a largura dos ombros",
+    "Incline-se levemente para a frente e mantenha as costas retas",
+    "Puxe a barra para baixo em direção às coxas estendendo os cotovelos",
+    "Faça uma pausa por um momento embaixo, depois volte lentamente com a barra à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "cabo inclinado pushdown"
+  ],
+  "sourceHash": {
+    "name": "7025a1b789f8843d5859921af898d71c8569658927a3c6a244e708d0d2ad6d70",
+    "instructions": "2c36c8b622759322ed6047d3529c05dded7913adc14a5fc9f854f38545033bdf"
+  }
+}

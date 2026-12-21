@@ -1,0 +1,16 @@
+{
+  "name": "ランドマインフロアプレス",
+  "instructions": [
+    "バーベルの端を胸の上に持って床に横になる",
+    "肘を床まで下ろす",
+    "バーを押し戻す",
+    "動作中ずっと体幹に力を入れて保つ"
+  ],
+  "aliases": [
+    "landmine フロア プレス"
+  ],
+  "sourceHash": {
+    "name": "e38b1e04a983ce0ce21f4ccf4d2ffecd9e5d806a579ee057055b4bcfc48668a1",
+    "instructions": "ed8814423d15e76346b8262bc6676e623a2d74381d4d0a04644f1678b50555af"
+  }
+}

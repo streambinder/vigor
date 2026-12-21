@@ -1,0 +1,17 @@
+{
+  "name": "Dominada asistida paralela con agarre cerrado",
+  "instructions": [
+    "Ajusta la máquina al peso y la altura deseados.",
+    "Coloca las manos en las barras paralelas con un agarre cerrado, palmas enfrentadas.",
+    "Cuélgate de las barras en un cuelgue con los brazos totalmente extendidos y los pies fuera del suelo.",
+    "Activa los músculos de la espalda y tira del cuerpo hacia arriba hacia las barras, llevando los codos hacia abajo y hacia atrás y manteniéndolos cerca del cuerpo.",
+    "Sigue tirando hasta que la barbilla esté por encima de las barras, haz una pausa un momento en la parte superior, luego baja lentamente el cuerpo de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "asistido paralelo cerrado agarre jalón arriba"
+  ],
+  "sourceHash": {
+    "name": "60e9b086bdc4c3bd4d7a6f9e7f70a73cabf4733006d843d4d97dd8465f1a6e54",
+    "instructions": "31375b546d2680e8f55cc806fd19a7655ecf12b2987a6bde51f7b5cb6f91179e"
+  }
+}

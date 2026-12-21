@@ -1,0 +1,16 @@
+{
+  "name": "Hollow body hold",
+  "instructions": [
+    "S'allonger sur le dos en pressant les lombaires contre le sol",
+    "Lever les épaules et les jambes du sol",
+    "Tendre les bras au-dessus de la tête",
+    "Tenir la position en maintenant le dos pressé contre le sol"
+  ],
+  "aliases": [
+    "creux corps gainage"
+  ],
+  "sourceHash": {
+    "name": "034012d887cc9a176d8dc2c61238836372a4c2cdaadd4d646ad520aad98384a3",
+    "instructions": "cc61458df536c20ef7b683179b5c17151772dffd638c87fab220b3124b66ff89"
+  }
+}

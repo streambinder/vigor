@@ -1,0 +1,16 @@
+{
+  "name": "Supino Declinado com Halteres",
+  "instructions": [
+    "Deite-se em um banco declinado com os pés presos e a cabeça mais baixa que os quadris, retraindo as escápulas e apoiando a parte superior das costas.",
+    "Segure um haltere em cada mão e estenda os braços retos acima do peitoral, palmas viradas para a frente.",
+    "Baixe os halteres lentamente para os lados do peitoral na altura do peitoral inferior, mantendo os cotovelos em um ângulo de 90 graus.",
+    "Empurre os halteres de volta para cima e levemente para dentro até a posição inicial, estendendo totalmente os braços."
+  ],
+  "aliases": [
+    "halter declinado banco press"
+  ],
+  "sourceHash": {
+    "name": "900a02b0ffda8b64212814e1826d1110bc0328b727c030053e2b4c74a825a550",
+    "instructions": "7ddc41635d4365ac6c859cc0c40be5647130bc403133346e99d24681eb13fded"
+  }
+}

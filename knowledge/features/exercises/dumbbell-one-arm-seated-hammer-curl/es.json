@@ -1,0 +1,18 @@
+{
+  "name": "Curl martillo sentado a un brazo con mancuerna",
+  "instructions": [
+    "Siéntate en un banco con la espalda recta y los pies planos en el suelo.",
+    "Sostén una mancuerna en una mano con agarre neutro (palmas enfrentadas), apoyando el codo en la parte interna del muslo justo por encima de la rodilla.",
+    "Manteniendo la parte superior del brazo inmóvil, exhala y haz curl con la mancuerna hacia el hombro sin balancear el peso.",
+    "Haz una pausa por un momento en la parte superior, apretando los bíceps.",
+    "Inhala y baja lentamente la mancuerna de vuelta a la posición inicial.",
+    "Cambia de brazo y repite."
+  ],
+  "aliases": [
+    "mancuerna un brazo sentado martillo curl"
+  ],
+  "sourceHash": {
+    "name": "930e614d7a9b0014ef57a1cd5546ea5ef44421c47fb86b7127cf638388bf23dc",
+    "instructions": "25c2ac8eeb7c9604631900ce8be686c30295e9e800b895161a0d035c81169e21"
+  }
+}

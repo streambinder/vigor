@@ -1,0 +1,33 @@
+{
+  "id": "jump-squat",
+  "name": "Jump Squat",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "plyometric"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "glutes",
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart.",
+    "Lower your body into a squat position by bending your knees and pushing your hips back.",
+    "Jump explosively off the ground, extending your hips, knees, and ankles while keeping your chest up.",
+    "While in mid-air, quickly bring your arms forward for balance.",
+    "Land softly on the balls of your feet with bent knees and immediately go into the next repetition."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

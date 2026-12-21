@@ -1,0 +1,16 @@
+{
+  "name": "Plancha con balón medicinal",
+  "instructions": [
+    "Coloca las manos sobre el balón medicinal y ponte en posición de plancha.",
+    "Aprieta los glúteos y activa el core para mantener el cuerpo recto.",
+    "No dejes que las caderas se hundan mientras controlas la inestabilidad del balón.",
+    "Mantén durante la duración deseada."
+  ],
+  "aliases": [
+    "balón medicinal balón plancha"
+  ],
+  "sourceHash": {
+    "name": "71b2cd52f348e6e4047ecd46758ac18ef999771413a825fe351045395210fb14",
+    "instructions": "aefe76d71a4a9e18dfd45300961914f9426a046e478a6b8ebe5beda068d78314"
+  }
+}

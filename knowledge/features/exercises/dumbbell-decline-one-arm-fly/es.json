@@ -1,0 +1,18 @@
+{
+  "name": "Apertura de pecho declinada a un brazo con mancuerna",
+  "instructions": [
+    "Túmbate en un banco declinado con una mancuerna en una mano, apoyándola en el muslo.",
+    "Usando el muslo para ayudar a levantar la mancuerna, súbela hasta la anchura de los hombros con la palma hacia el torso, manteniendo el codo ligeramente flexionado.",
+    "Gira la muñeca para que la palma de la mano quede hacia adelante.",
+    "Al inhalar, baja la mancuerna lentamente hacia el lado, controlando el estiramiento al bajar hasta sentir un estiramiento en el pecho.",
+    "Exhala y usa los músculos del pecho para llevar la mancuerna de vuelta a la posición inicial, apretando el pecho arriba.",
+    "Luego cambia de brazo."
+  ],
+  "aliases": [
+    "mancuerna declinado un brazo aperturas"
+  ],
+  "sourceHash": {
+    "name": "9915e5d496045fc4b6f83bb6159128676d1194aa9bc0104da209691a37b72c75",
+    "instructions": "4ac23aecd3362dc53773ee9fc0ed07c460d20b8db61583c26f0507ff4bf6042f"
+  }
+}

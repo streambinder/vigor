@@ -1,0 +1,16 @@
+{
+  "name": "Elevação lateral posterior sentado na polia",
+  "instructions": [
+    "Sente-se em um banco de frente para a máquina de polia com os pés apoiados no chão.",
+    "Segure as manoplas da polia com pegada por cima e estenda os braços retos na sua frente.",
+    "Mantendo os braços retos, lidere com os cotovelos e levante lentamente os braços para os lados até a altura dos ombros, até ficarem paralelos ao chão.",
+    "Faça uma pausa por um momento no topo e, em seguida, controle a descida enquanto abaixa lentamente os braços de volta à posição inicial."
+  ],
+  "aliases": [
+    "cabo sentado posterior lateral elevação"
+  ],
+  "sourceHash": {
+    "name": "9013c161efdc9b4c3080b8f81b2c8723d8f4da6f60512c15cc5821efb827f615",
+    "instructions": "f6589301a24d4c9e53cd300f5ccd43a0a3d1c879e51462a38bd7b30569f1b0a1"
+  }
+}

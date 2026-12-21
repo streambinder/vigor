@@ -1,0 +1,35 @@
+{
+  "id": "walking-high-knees-lunge",
+  "name": "Walking High Knees Lunge",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand with your feet hip-width apart.",
+    "Lift your right knee up towards your chest as high as you can while balancing on your left leg.",
+    "Step forward with your right foot and lower into a lunge, bending both knees to 90 degrees with your front knee over your ankle, back knee dropping straight down, and torso upright.",
+    "Push off with your right foot and bring your left knee up towards your chest.",
+    "Step forward with your left foot and lower into a lunge the same way.",
+    "Continue alternating legs and lunging forward, keeping your core engaged and maintaining a steady pace."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

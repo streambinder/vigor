@@ -1,0 +1,16 @@
+{
+  "name": "Curl des doigts avec haltère",
+  "instructions": [
+    "Assieds-toi sur un banc ou une chaise, pieds à plat au sol et dos droit.",
+    "Tiens un haltère dans une main en prise en supination, avant-bras en appui sur ta cuisse, paume vers le haut.",
+    "Laisse l'haltère rouler jusqu'au bout des doigts, en contrôlant lentement l'ouverture, puis remonte-le en fléchissant les doigts pour fermer la prise.",
+    "Change de main et répète."
+  ],
+  "aliases": [
+    "haltère doigt curl"
+  ],
+  "sourceHash": {
+    "name": "3efa7535666cfc7791974e8be5ee28b42fc61fd19d57bb8906f55d4a07d0c876",
+    "instructions": "b7446669b925773ea21256c409b90a2fb6d8429c07b100b76271af3d04467d31"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "弹力带直立划船",
+  "instructions": [
+    "以窄站距踩在弹力带上，保持胸部挺起。",
+    "在大腿处握住把手。",
+    "沿身体向上拉至下巴高度，收紧肩胛骨。",
+    "受控地放下。"
+  ],
+  "aliases": [
+    "弹力带 直立 划船"
+  ],
+  "sourceHash": {
+    "name": "4342899482a5fd5ab8f3a23daa8c0affbd11c978e68dc7d704de14c6738d7a2d",
+    "instructions": "e7e3556408af64e4bacd6c044e50aa6ae6ed734f9c486a0d9be14ca4ab9bc488"
+  }
+}

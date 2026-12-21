@@ -1,0 +1,17 @@
+{
+  "name": "Press martillo inclinado con mancuernas",
+  "instructions": [
+    "Configura un banco inclinado en un ángulo de 45 grados y siéntate en él con una mancuerna en cada mano, apoyadas en tus muslos",
+    "Recuéstate en el banco y coloca las mancuernas a la altura de los hombros con las palmas enfrentadas",
+    "Empuja las mancuernas hacia arriba y alejándolas de tu cuerpo hasta que tus brazos estén totalmente extendidos",
+    "Haz una pausa por un momento arriba, luego baja lentamente las mancuernas de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna inclinado martillo press"
+  ],
+  "sourceHash": {
+    "name": "7da0da5dfdc07e7d4bb738fd4c5d203f31edda5b8453abbe2482d94e7b4e44dc",
+    "instructions": "2cf708c9124edf778361d2dcb5893e410723889a1047440a87c5004ff4445710"
+  }
+}

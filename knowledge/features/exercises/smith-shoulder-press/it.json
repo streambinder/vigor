@@ -1,0 +1,17 @@
+{
+  "name": "Shoulder press al multipower",
+  "instructions": [
+    "Regola l'altezza del sedile e posizionati sul multipower con i piedi alla larghezza spalle.",
+    "Afferra la barra con presa prona, leggermente più larga della larghezza spalle.",
+    "Solleva la barra dal rack e posizionala al livello delle spalle, con i gomiti flessi e i palmi rivolti in avanti, contraendo il core e i glutei.",
+    "Spingi la barra dritta in alto finché le braccia sono completamente distese sopra la testa.",
+    "Fai una pausa per un momento in alto, poi controlla la discesa mentre abbassi lentamente la barra di nuovo al livello delle spalle."
+  ],
+  "aliases": [
+    "smith spalla spinta"
+  ],
+  "sourceHash": {
+    "name": "123124875d661bb4342dfda18be2e12ec4ce4e1e7e1267013b56d1ecf1992ada",
+    "instructions": "85040ef74e61591a1292352289e59acfdc04b4f468748e8376989776b7fba287"
+  }
+}

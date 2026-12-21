@@ -1,0 +1,34 @@
+{
+  "id": "dumbbell-seated-bench-extension",
+  "name": "Dumbbell Seated Bench Extension",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Sit on a bench with your back straight and feet flat on the ground",
+    "Hold a dumbbell with both hands and extend your arms straight up above your head",
+    "Slowly lower the dumbbell behind your head, keeping your elbows close to your ears",
+    "Pause for a moment, then raise the dumbbell back up to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

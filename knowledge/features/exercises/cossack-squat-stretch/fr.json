@@ -1,0 +1,16 @@
+{
+  "name": "Étirement squat cosaque",
+  "instructions": [
+    "Se tenir debout en position large, garder la poitrine sortie et la sangle abdominale gainée, et déplacer le poids d'un côté.",
+    "Faire un squat sur une jambe, en poussant le genou vers l'extérieur au-dessus des orteils, en gardant l'autre jambe tendue.",
+    "Tenir en bas, en étirant l'adducteur.",
+    "Pousser dans tout le pied pour se relever et changer de côté."
+  ],
+  "aliases": [
+    "cossack squat étirement"
+  ],
+  "sourceHash": {
+    "name": "a3091097a07a7b5821d039ed375fcad61796f66112b1409e889b3d465331067e",
+    "instructions": "b4645c1f765c9108fd87c470281fc05c09df5a159c55f11ffec803de5cc15ca0"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "jack-jump",
+  "name": "Jack Jump",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "plyometric"
+  ],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Cardio"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet together and your arms by your sides",
+    "Jump up, spreading your feet apart and raising your arms above your head",
+    "As you land, quickly jump back to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

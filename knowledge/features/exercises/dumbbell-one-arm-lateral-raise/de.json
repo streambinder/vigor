@@ -1,0 +1,18 @@
+{
+  "name": "Einarmiges Seitheben mit Kurzhantel",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und halte eine Kurzhantel in einer Hand mit deiner Handfläche zu deinem Körper.",
+    "Halte deinen Rücken gerade und deinen Core während der gesamten Übung angespannt.",
+    "Hebe die Kurzhantel zur Seite, führe mit deinem Ellenbogen statt mit deiner Hand, halte deinen Arm gerade und deine Handfläche nach unten.",
+    "Fahre fort zu heben, bis dein Arm parallel zum Boden auf Schulterhöhe ist.",
+    "Mache oben eine Pause für einen Moment und senke dann die Kurzhantel langsam kontrolliert zurück in die Startposition.",
+    "Wechsle zum anderen Arm und wiederhole."
+  ],
+  "aliases": [
+    "Kurzhantel ein Arm seitlich Heben"
+  ],
+  "sourceHash": {
+    "name": "58d196991e662b32f3be03ba0fa5aa991109fce9e59248f2d53c6087ac94d6ec",
+    "instructions": "58a82d8704b832522021d4cf341d15844df09cc0d06140d9dd7171252d9e7a95"
+  }
+}

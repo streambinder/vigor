@@ -1,0 +1,17 @@
+{
+  "name": "Press da seduto con kettlebell",
+  "instructions": [
+    "Siediti su una panca con la schiena dritta e i piedi piatti a terra",
+    "Tieni un kettlebell in ciascuna mano all'altezza delle spalle, palmi rivolti in avanti",
+    "Spingi i kettlebell sopra la testa, distendendo completamente le braccia",
+    "Abbassa i kettlebell di nuovo all'altezza delle spalle",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "kettlebell seduto spinta"
+  ],
+  "sourceHash": {
+    "name": "0d6b801ec109cbbcb724ca0bf168ae47d4b5b37c9c21564edfdc23f71e492b69",
+    "instructions": "d0e24e68d0cd009dc3a7986f3406e29bfd49cfa75a243a18dc72e6fec749d1d4"
+  }
+}

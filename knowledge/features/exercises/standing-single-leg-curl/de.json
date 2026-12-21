@@ -1,0 +1,17 @@
+{
+  "name": "Einbeiniges Beinbeugen stehend",
+  "instructions": [
+    "Stelle dich mit deinen Füßen hüftbreit auseinander und deinen Händen auf deinen Hüften hin.",
+    "Verlagere dein Gewicht auf dein linkes Bein und hebe deinen rechten Fuß vom Boden, wobei du dein Knie beugst.",
+    "Beuge deine rechte Ferse langsam zu deinen Glutes und spanne deine Hamstrings an.",
+    "Mache oben eine Pause und spanne an, senke dann deinen rechten Fuß langsam zurück zur Startposition ab.",
+    "Wiederhole und wechsle dann die Beine."
+  ],
+  "aliases": [
+    "stehend einseitig Bein Curl"
+  ],
+  "sourceHash": {
+    "name": "7a753425d805f2cdc12949614f7e4873365d28e75fd0531de3b0297e8b1c9ab2",
+    "instructions": "27883e07d1e8463f7fa7c0c992b6d2ababfcc7d444e99ee6bc01848a29896ee8"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "self-assisted-inverse-leg-curl-on-floor",
+  "name": "Self Assisted Inverse Leg Curl (On Floor)",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Lie flat on your back with your legs extended and your arms by your sides.",
+    "Bend your knees and place your feet flat on the ground, hip-width apart.",
+    "Lift your hips off the ground, engaging your glutes and hamstrings.",
+    "Slowly curl your legs towards your glutes, keeping your hips lifted.",
+    "Pause and squeeze at the top, then slowly extend your legs back to the starting position.",
+    "Lower your hips back down to the ground."
+  ],
+  "difficulty": 25,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Band Pull Apart",
+  "instructions": [
+    "Halte das Band schulterbreit mit ausgestreckten Armen",
+    "Ziehe die Hände auseinander und dehne das Band quer über die Brust",
+    "Drücke am Ende die Schulterblätter zusammen",
+    "Kehre kontrolliert zurück"
+  ],
+  "aliases": [
+    "Band Zug auseinander"
+  ],
+  "sourceHash": {
+    "name": "b0bff776d3b15a14b3934563a04041bb5b0d43e1b7edd1b46682234cf790386e",
+    "instructions": "84a7b055e624f14a7995135591cf7e0ec0b3e12509fb6d3f93457d595ab84d07"
+  }
+}

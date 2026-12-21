@@ -1,0 +1,34 @@
+{
+  "id": "dumbbell-seated-one-leg-calf-raise",
+  "name": "Dumbbell Seated One Leg Calf Raise",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench or chair with your feet flat on the ground and a dumbbell resting on your right thigh.",
+    "Extend your left leg straight out in front of you, keeping your foot flexed.",
+    "Place the ball of your right foot on an elevated surface, such as a step or weight plate, letting your heel drop for a full stretch at the bottom.",
+    "Using your calf muscles, raise your right heel as high as possible and squeeze at the top.",
+    "Pause for a moment, then slowly lower your heel back down, controlling the descent to the starting position.",
+    "Switch legs."
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Kabelzug Einarmiges Trizepsdrücken",
+  "instructions": [
+    "Stelle dich vor einen Kabelzug mit geradem Griff auf Brusthöhe.",
+    "Greife die Stange im Obergriff und tritt zurück, um Spannung im Kabel zu erzeugen.",
+    "Stelle deine Füße schulterbreit auseinander, beuge deine Knie leicht und halte deinen Rücken gerade und halte deinen Core angespannt.",
+    "Beginne mit deinem Arm vollständig gestreckt und senkrecht zum Boden.",
+    "Halte deinen Oberarm still und deinen Ellenbogen eng am Körper, atme aus und drücke die Stange nach unten, bis dein Arm vollständig gestreckt ist.",
+    "Pause und spanne deinen Trizeps an, dann atme ein und Kehre langsam zur Startposition zurück.",
+    "Wechsle die Arme."
+  ],
+  "aliases": [
+    "Kabelzug ein Arm Trizeps Pushdown"
+  ],
+  "sourceHash": {
+    "name": "c91e99b395420d04fc60681141ef5af5b208fd2a1cdb647aaa317dc7c813412f",
+    "instructions": "b72c94fc2947d882beac55023cbf19ed72775f7e0ef6d0ea38784a5701fe6467"
+  }
+}

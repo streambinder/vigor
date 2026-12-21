@@ -1,0 +1,16 @@
+{
+  "name": "Squat à la poulie",
+  "instructions": [
+    "Tenez la poignée basse de la poulie contre les pectoraux, en gardant la poitrine sortie et la sangle abdominale gainée.",
+    "Descendez en squat en gardant la tension sur la poulie, en poussant les genoux vers l'extérieur au-dessus des orteils.",
+    "Poussez dans tout le pied, en poussant dans les talons, pour vous relever debout.",
+    "Gardez la poitrine sortie tout du long."
+  ],
+  "aliases": [
+    "poulie squat"
+  ],
+  "sourceHash": {
+    "name": "b6fc97ba9159d4260dfe91196e183dcde2ed7f0e897a0e0120504b2e4952f321",
+    "instructions": "e7a52b53cb4f6f3252e64ce386ff00011bec817de5f3965e50fcfcafd5758a0c"
+  }
+}

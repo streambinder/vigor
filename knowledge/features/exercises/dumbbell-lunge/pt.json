@@ -1,0 +1,19 @@
+{
+  "name": "Afundo com halteres",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, segurando um haltere em cada mão.",
+    "Dê um passo para a frente com o pé direito e abaixe em um afundo, mantendo as costas retas, peito alto, joelho da frente sobre o tornozelo e joelho de trás descendo reto para baixo.",
+    "Empurre pelo calcanhar direito para voltar à posição inicial.",
+    "Repita com a perna esquerda, alternando as pernas."
+  ],
+  "aliases": [
+    "halter avanço",
+    "afundos",
+    "avanços",
+    "avancos"
+  ],
+  "sourceHash": {
+    "name": "1b5ff2c8d03d4924843e8a581151a67cf3d8a6a9fcb6c670acecaeada8499dca",
+    "instructions": "2ff944c466eac6216d82334e55dac4fd27198c5042a942d1f91d46a44db15836"
+  }
+}

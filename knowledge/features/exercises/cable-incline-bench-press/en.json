@@ -1,0 +1,36 @@
+{
+  "id": "cable-incline-bench-press",
+  "name": "Cable Incline Bench Press",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "arms",
+    "shoulders"
+  ],
+  "instructions": [
+    "Adjust the bench to a 45-degree incline.",
+    "Attach the cable handles to the high pulleys.",
+    "Sit on the bench facing the cable machine with your feet flat on the ground, retracting your shoulder blades.",
+    "Grasp the handles with an overhand grip and bring them to shoulder height.",
+    "Push the handles forward and upward, driving through your chest, until your arms are fully extended.",
+    "Pause for a moment, then slowly lower the handles back to the starting position with your elbows at 45 degrees."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

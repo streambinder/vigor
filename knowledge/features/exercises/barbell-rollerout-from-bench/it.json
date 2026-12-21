@@ -1,0 +1,18 @@
+{
+  "name": "Rollerout con bilanciere da panca",
+  "instructions": [
+    "Inizia in ginocchio sul pavimento con un bilanciere posizionato su una panca davanti a te",
+    "Afferra il bilanciere con presa prona, leggermente più larga della larghezza spalle",
+    "Mantenendo il core contratto e la schiena dritta, fai rotolare lentamente il bilanciere in avanti, distendendo le braccia davanti a te",
+    "Continua a far rotolare il bilanciere in avanti finché il corpo è completamente disteso e le braccia sono sopra la testa",
+    "Fai una pausa per un momento nella posizione completamente distesa, poi fai rotolare lentamente il bilanciere indietro verso il corpo, tornando alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "bilanciere panca"
+  ],
+  "sourceHash": {
+    "name": "41aa7f657d051cfe9fee49bf910bad4fa554ecfcfdded16c8ce08e87bc5ca5eb",
+    "instructions": "9fd8eb8daafc0f5525d5bb16ea8c32efa702fd5f89e2eff0ff7873447747ba00"
+  }
+}

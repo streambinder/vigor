@@ -1,0 +1,38 @@
+{
+  "id": "one-leg-advanced-front-lever",
+  "name": "One Leg Advanced Front Lever",
+  "equipment": [
+    "pull-up bar"
+  ],
+  "type": "bodyweight",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "back",
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Core",
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "core",
+    "shoulders"
+  ],
+  "instructions": [
+    "Hang from a bar in front lever position",
+    "Extend one leg fully, bend other at 90 degrees",
+    "Keep back parallel to the ground",
+    "Hold for the prescribed time"
+  ],
+  "difficulty": 75,
+  "is_mobility": false,
+  "mode": "either"
+}

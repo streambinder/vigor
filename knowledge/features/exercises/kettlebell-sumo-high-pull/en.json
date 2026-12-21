@@ -1,0 +1,38 @@
+{
+  "id": "kettlebell-sumo-high-pull",
+  "name": "Kettlebell Sumo High Pull",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Pull",
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "legs",
+    "glutes",
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand with your feet wider than shoulder-width apart, toes pointing outwards",
+    "Hold a kettlebell with both hands in front of your body, arms extended downwards",
+    "Bend your knees and lower your hips into a squat position, keeping your back straight",
+    "Drive through your heels and explosively extend your hips and knees, pulling the kettlebell up towards your chin",
+    "As you pull the kettlebell up, keep your elbows high and wide, and squeeze your shoulder blades together",
+    "Lower the kettlebell back down to the starting position and repeat for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

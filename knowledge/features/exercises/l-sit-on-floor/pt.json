@@ -1,0 +1,19 @@
+{
+  "name": "L-Sit no chão",
+  "instructions": [
+    "Sente-se no chão com as pernas estendidas na frente do corpo",
+    "Coloque as mãos no chão ao lado dos quadris, dedos apontando para a frente",
+    "Contraia o core e levante as pernas do chão, mantendo-as retas",
+    "Tente deixar as pernas paralelo ao chão, formando um formato de 'L' com o corpo",
+    "Segure essa posição pelo maior tempo que conseguir",
+    "Desça lentamente as pernas de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "l sentado chão"
+  ],
+  "sourceHash": {
+    "name": "3bc274766d81a8e111ba6935846791e19f911c20eb99795632a12691dcdd0f7d",
+    "instructions": "d2562dd71e3f5f41f1e7322f9a549199a6b4adbaa2f43e5af5314ec07ae614de"
+  }
+}

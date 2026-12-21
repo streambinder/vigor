@@ -1,0 +1,16 @@
+{
+  "name": "Rotação interna com faixa elástica",
+  "instructions": [
+    "Prenda a faixa elástica ao lado, na altura do cotovelo",
+    "Segure com o cotovelo ao lado do corpo, flexionado a 90 graus",
+    "Gire o antebraço para dentro, cruzando o corpo",
+    "Volte com controle"
+  ],
+  "aliases": [
+    "elástico interno rotação"
+  ],
+  "sourceHash": {
+    "name": "443a3a294dd779c2ff13927d1107ae46cb9adc980952962633a8dd86c0611575",
+    "instructions": "564a397b3e0c8438fdfa2cad9747e8c930900b4ca12b3c89f962b90eb51e1209"
+  }
+}

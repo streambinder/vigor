@@ -1,0 +1,18 @@
+{
+  "name": "Squat a una gamba",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle.",
+    "Distendi una gamba in avanti, mantenendola sollevata dal pavimento.",
+    "Fletti la gamba in appoggio e abbassa il corpo come per sederti indietro su una sedia, spingendo il ginocchio in fuori oltre le punte dei piedi.",
+    "Mantieni il petto in fuori, la schiena dritta e il core contratto.",
+    "Spingi dal tallone per tornare alla posizione di partenza.",
+    "Ripeti con l'altra gamba."
+  ],
+  "aliases": [
+    "un gamba squat"
+  ],
+  "sourceHash": {
+    "name": "24a60eba154cca092f5cd6506305606d5b341bb32690a9cf94aeed375b648a7f",
+    "instructions": "09488f323f22442c6e61a1a6f2972c4561aaa9a4ae2be89036e871a278196b66"
+  }
+}

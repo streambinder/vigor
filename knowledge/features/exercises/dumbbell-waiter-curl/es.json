@@ -1,0 +1,17 @@
+{
+  "name": "Curl waiter con mancuerna",
+  "instructions": [
+    "Sostén la parte superior de una mancuerna con ambas palmas debajo del disco.",
+    "Mantén los codos pegados al cuerpo a los lados del cuerpo.",
+    "Haz curl con la mancuerna hacia la barbilla sin balancear el peso.",
+    "Aprieta en la posición superior.",
+    "Baja la mancuerna con control."
+  ],
+  "aliases": [
+    "mancuerna waiter curl"
+  ],
+  "sourceHash": {
+    "name": "a6c55666d13a8810f86e78369ad839d54838993330a8491d8399356c1c243afe",
+    "instructions": "b695f23665a4933c69db51b80d55eaa5d6ac266a0f8bb4b9ce1c460f1159328f"
+  }
+}

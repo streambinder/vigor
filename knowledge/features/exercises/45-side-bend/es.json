@@ -1,0 +1,17 @@
+{
+  "name": "Flexión lateral de 45°",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y los brazos extendidos rectos hacia abajo a los lados del cuerpo",
+    "Manteniendo la espalda recta y el core activado, inclina lentamente el torso hacia un lado, bajando la mano hacia la rodilla",
+    "Haz una pausa un momento en la parte inferior, luego vuelve lentamente a la posición inicial",
+    "Repite en el otro lado",
+    "Continúa alternando lados durante el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "lateral flexión"
+  ],
+  "sourceHash": {
+    "name": "dae1833e959fe9d769b663736ae31fd9fe1bd365f93725209cd6aa888156b835",
+    "instructions": "fe3a8e0328207c2187c8529b8ccdac6c1dae768fcfb7cef0bcf58216d90c7019"
+  }
+}

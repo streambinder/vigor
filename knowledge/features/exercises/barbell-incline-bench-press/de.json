@@ -1,0 +1,17 @@
+{
+  "name": "Langhantel Schrägbankdrücken",
+  "instructions": [
+    "Stelle eine Schrägbank in einem 45-Grad-Winkel ein.",
+    "Lege dich auf die Bank mit deinen Füßen flach auf dem Boden und ziehe deine Schulterblätter in die Bank zurück.",
+    "Greife die Langhantel mit einem Obergriff, etwas weiter als schulterbreit auseinander.",
+    "Nimm die Langhantel aus der Ablage und senke sie langsam zu deiner oberen Brust ab, halte deine Ellenbogen in einem 45-Grad-Winkel.",
+    "Pause für einen Moment unten, dann drücke über deine Brust, nicht deine vorderen Deltas, um die Langhantel zurück nach oben zur Startposition zu drücken."
+  ],
+  "aliases": [
+    "Langhantel schräg Bank Drücken"
+  ],
+  "sourceHash": {
+    "name": "83edb6bf19b44ccb2aebe15b50a8f455ce906832a46bfebccf56ffc0d1c92d48",
+    "instructions": "d2851dd1ffe4571c71f76167c72e3c13a992d1d384428f80525b7648a053e969"
+  }
+}

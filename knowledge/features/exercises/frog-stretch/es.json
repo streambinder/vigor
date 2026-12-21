@@ -1,0 +1,16 @@
+{
+  "name": "Estiramiento de rana",
+  "instructions": [
+    "Empieza a cuatro patas y abre las rodillas todo lo posible",
+    "Gira los pies hacia fuera con la parte interior de los pies en el suelo",
+    "Hunde las caderas hacia atrás y hacia abajo",
+    "Mantén sintiendo el estiramiento en la ingle"
+  ],
+  "aliases": [
+    "frog estiramiento"
+  ],
+  "sourceHash": {
+    "name": "09d7425c681219cb1dff90001ab8aa7a2e7b98ced2bcfc6247641c5b5630cfc0",
+    "instructions": "743585dbd5da1f37ad1c10a5c2313b8f51344c5dfd4a4ae7109c92b0611a54b9"
+  }
+}

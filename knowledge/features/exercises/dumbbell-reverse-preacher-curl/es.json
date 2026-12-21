@@ -1,0 +1,17 @@
+{
+  "name": "Curl Scott inverso con mancuernas",
+  "instructions": [
+    "Siéntate en un banco Scott con la parte superior de los brazos apoyada en la almohadilla y el pecho contra el apoyo.",
+    "Sostén una mancuerna en cada mano con agarre supino, palmas hacia arriba.",
+    "Manteniendo la parte superior de los brazos inmóvil, exhala y haz curl con las mancuernas sin balancear el peso, contrayendo los bíceps hasta que estén totalmente contraídos y las mancuernas estén a la altura de los hombros.",
+    "Mantén la posición contraída durante una breve pausa mientras aprietas los bíceps.",
+    "Inhala y baja lentamente las mancuernas de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna inverso preacher curl"
+  ],
+  "sourceHash": {
+    "name": "7f12a8323e66364d343f6df271baaaf7502c671c10de540d8247eb74b74048d4",
+    "instructions": "9dcfc56b16b5c146a89fda0b0895c98ccdc7b0319758a014208c4f00461ca43e"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Affondo con rotazione",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle.",
+    "Fai un passo in avanti con il piede destro e abbassati in un affondo, mantenendo il ginocchio anteriore sopra la caviglia e abbassando il ginocchio posteriore dritto in basso.",
+    "Mentre fai l'affondo, ruota il busto a destra mantenendolo eretto, portando il gomito sinistro verso il ginocchio destro.",
+    "Fai una pausa per un momento, poi torna alla posizione di partenza.",
+    "Ripeti dall'altro lato, facendo un passo in avanti con il piede sinistro e ruotando il busto a sinistra, poi continua alternando i lati."
+  ],
+  "aliases": [
+    "affondo torsione"
+  ],
+  "sourceHash": {
+    "name": "5238115f263809485cc7e884775e93637f9083e2a3a6fcf811815061d08061c8",
+    "instructions": "1be273b8f8fd04e5b0fd5db1d02869c28b85d1f9454aed9d68b39cb1dc7e54f0"
+  }
+}

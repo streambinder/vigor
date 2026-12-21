@@ -1,0 +1,16 @@
+{
+  "name": "Mergulho no Banco no Chão",
+  "instructions": [
+    "Sente-se na borda de um banco ou cadeira com as mãos segurando a borda, dedos apontando para a frente.",
+    "Deslize o quadril para fora do banco, apoiando o peso nas mãos.",
+    "Abaixe o corpo dobrando os cotovelos, mantendo-os voltados para trás, até que os braços fiquem paralelos ao chão.",
+    "Empurre-se de volta à posição inicial estendendo os braços."
+  ],
+  "aliases": [
+    "banco mergulho chão"
+  ],
+  "sourceHash": {
+    "name": "f5254f52c761231bc70cbe843c107716ebbf2b4b2209da9c2eeb4fe089fb7660",
+    "instructions": "b53685b470640f4e9d7b3c43bb0e0e981b144421381708ef73dfcd6e869044e0"
+  }
+}

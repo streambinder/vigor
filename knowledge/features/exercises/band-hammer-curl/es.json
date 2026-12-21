@@ -1,0 +1,17 @@
+{
+  "name": "Curl martillo con banda elástica",
+  "instructions": [
+    "Ponte de pie sobre la banda elástica con los pies a la anchura de las caderas.",
+    "Mantén los agarres con agarre neutro, manteniendo los codos pegados a los lados del cuerpo.",
+    "Flexiona las manos hacia los hombros sin balancearte.",
+    "Aprieta en la posición superior.",
+    "Baja de forma controlada."
+  ],
+  "aliases": [
+    "banda martillo curl"
+  ],
+  "sourceHash": {
+    "name": "6a5db0e25247405d03776b89413306d7e13199de795ce38db62e8f50cad6dd4d",
+    "instructions": "74749da0bdf5bae9a02dc76e7fccee1420cd578cec0bf485b45cd053ad9a96f2"
+  }
+}

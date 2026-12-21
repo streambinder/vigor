@@ -1,0 +1,16 @@
+{
+  "name": "Einarmiger Liegestütz auf den Fingerspitzen",
+  "instructions": [
+    "Nimm eine Liegestützposition mit breitem Stand ein",
+    "Lege eine Hand hinter deinen Rücken",
+    "Stütze dich auf den Fingerspitzen der arbeitenden Hand ab",
+    "Senke die Brust zum Boden und drücke dich wieder nach oben"
+  ],
+  "aliases": [
+    "ein Arm Fingerspitze Drücken hoch"
+  ],
+  "sourceHash": {
+    "name": "c06534d37aa4c2db893850758d8d2ca3b824adcbc0246bbf26deaeee8de466fb",
+    "instructions": "d780d6b59902186f7dfc26f0b6d3f58570fd7b79c278a960c67ca11512794dd1"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "band-bicycle-crunch",
+  "name": "Band Bicycle Crunch",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie flat on your back with your hands behind your head, knees bent, and your lower back on the floor.",
+    "Lift your feet off the ground and curl your shoulders off the floor, exhaling as you crunch up.",
+    "Bring your right knee towards your chest while twisting your torso to bring your left elbow towards your right knee.",
+    "Straighten your right leg while bringing your left knee towards your chest and twisting your torso to bring your right elbow towards your left knee.",
+    "Continue alternating the twisting motion, as if pedaling a bicycle, keeping your core engaged throughout."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

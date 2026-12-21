@@ -1,0 +1,17 @@
+{
+  "name": "Inclinaison latérale du cou",
+  "instructions": [
+    "Debout ou assis buste droit, épaules détendues et tête en position neutre",
+    "Incliner lentement la tête sur un côté, en amenant l'oreille vers l'épaule",
+    "Tenir l'étirement pendant 15-30 secondes en respirant normalement",
+    "Revenir au centre puis incliner de l'autre côté",
+    "Éviter de tourner la tête ou de lever les épaules pendant l'étirement"
+  ],
+  "aliases": [
+    "cou latéral flexion"
+  ],
+  "sourceHash": {
+    "name": "90cd349de658562293ea7fc26cb31e9f5778c93ad061804809f6c68e09338512",
+    "instructions": "d4f83abd74e36817afddfffbee118a3a3e37eb014ebce26ac6e76af8e2de6e9e"
+  }
+}

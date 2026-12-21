@@ -1,0 +1,16 @@
+{
+  "name": "Curl en máquina de polea a un brazo",
+  "instructions": [
+    "Ponte de pie frente a la máquina de polea con los pies a la anchura de los hombros.",
+    "Agarra el agarre de la polea con agarre supino, palma hacia arriba.",
+    "Mantén el codo pegado al costado y flexiona lentamente el antebrazo hacia el hombro sin balancear el peso.",
+    "Haz una pausa y aprieta arriba, luego baja lentamente el antebrazo de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "polea un brazo curl"
+  ],
+  "sourceHash": {
+    "name": "621b470bdf7e90e83ba4a47da55acf1a45149703e87ef7112a62021f2ba6a68d",
+    "instructions": "7fb4a386b89dcde667817620a6adf32cfb21d659067779ffee0c69d19354b1bf"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "kettlebell-single-arm-swing",
+  "name": "Kettlebell Single Arm Swing",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "legs"
+  ],
+  "instructions": [
+    "Hold the kettlebell with one hand.",
+    "Swing the bell between your legs by hinging at the hips, not squatting.",
+    "Snap your hips forward explosively to swing the bell to chest height, keeping your arm relaxed.",
+    "Control the descent and repeat."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

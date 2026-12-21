@@ -1,0 +1,17 @@
+{
+  "name": "Curl im Obergriff mit Langhantel",
+  "instructions": [
+    "Stehe aufrecht mit deinen Füßen schulterbreit auseinander und halte eine Langhantel im Obergriff, Handflächen nach unten.",
+    "Halte deine Oberarme ruhig und deine Ellenbogen seitlich am Körper, und atme aus, während du die Langhantel nach oben curlst, ohne das Gewicht zu schwingen, wobei du deine Bizeps kontrahierst.",
+    "Hebe die Langhantel weiter, bis deine Bizeps vollständig kontrahiert sind und die Langhantel auf Schulterhöhe ist.",
+    "Halte die kontrahierte Position für eine kurze Pause, während du deine Bizeps anspannst.",
+    "Atme ein, während du die Langhantel langsam zurück in die Startposition absenkst und deine Oberarme ruhig hältst."
+  ],
+  "aliases": [
+    "Langhantel umgekehrt Curl"
+  ],
+  "sourceHash": {
+    "name": "b7d0021d8728f3bbe017ee0c336c4287159d11310d9c35e4830dfad4bb0f041b",
+    "instructions": "c9c7c53de64708ba921f6e7963728b7fa01c16b7ccdde86fe47699b86d09bb7e"
+  }
+}

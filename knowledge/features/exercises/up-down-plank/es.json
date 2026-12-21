@@ -1,0 +1,16 @@
+{
+  "name": "Plancha subiendo y bajando",
+  "instructions": [
+    "Empieza en plancha sobre los antebrazos con el cuerpo en línea recta.",
+    "Aprieta los glúteos y activa el core, evitando que las caderas se hundan.",
+    "Sube a plancha alta un brazo cada vez.",
+    "Baja de vuelta a plancha sobre los antebrazos un brazo cada vez y luego alterna el brazo que lidera."
+  ],
+  "aliases": [
+    "arriba abajo plancha"
+  ],
+  "sourceHash": {
+    "name": "512b584ad29556e07dbb7bd41788e2c79b17cd256f0ab3caec8a92ad8592788d",
+    "instructions": "67037fbbe8fb3d000f31232545cf7e78dc8117c132bb3e44b4604465ecaef419"
+  }
+}

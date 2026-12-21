@@ -1,0 +1,17 @@
+{
+  "name": "Subida al cajón con mancuernas",
+  "instructions": [
+    "Ponte de pie frente a un banco o step con una mancuerna en cada mano, con las palmas hacia tu cuerpo.",
+    "Coloca el pie derecho sobre el banco o step, asegurándote de que todo el pie esté en contacto con la superficie.",
+    "Empuja con el pie superior y el talón derecho para levantar el cuerpo sobre el banco, estirando la pierna derecha y manteniendo el torso erguido.",
+    "Sube el pie izquierdo al banco, quedando totalmente erguido.",
+    "Controla el descenso al bajar de nuevo con el pie izquierdo, seguido del pie derecho, luego repite y cambia de pierna."
+  ],
+  "aliases": [
+    "mancuerna step arriba"
+  ],
+  "sourceHash": {
+    "name": "b2569875885f90a2b28b6bdfe24ea8b51ce7663b6fd9cdbbf3ae8b104ec266ef",
+    "instructions": "63f58869b708a143047c715dea884b1c830053658bde740daac9e72192668d36"
+  }
+}

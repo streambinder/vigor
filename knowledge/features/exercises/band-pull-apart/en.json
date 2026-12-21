@@ -1,0 +1,33 @@
+{
+  "id": "band-pull-apart",
+  "name": "Band Pull Apart",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Hold band at shoulder width with arms extended",
+    "Pull hands apart stretching band across chest",
+    "Squeeze shoulder blades together at end",
+    "Return with control"
+  ],
+  "difficulty": 25,
+  "is_mobility": false,
+  "mode": "either"
+}

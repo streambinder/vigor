@@ -1,0 +1,16 @@
+{
+  "name": "Peso muerto con piernas rígidas con mancuernas",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, manteniendo una mancuerna en cada mano con agarre prono.",
+    "Manteniendo la espalda recta y el core activado, haz bisagra de cadera y baja las mancuernas hacia el suelo, manteniendo las piernas casi rectas con una ligera flexión en las rodillas.",
+    "Baja las mancuernas hasta que sientas un estiramiento en los isquiotibiales.",
+    "Aprieta los glúteos y empuja con los talones para volver a la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna rígido pierna peso muerto"
+  ],
+  "sourceHash": {
+    "name": "e2d7e5db7ce915b19d425f9f8da98e98dc33267fbcc6627558eae67d3c4dd0ff",
+    "instructions": "50c35e1b4ae940e98801b0d263095fb4ab883b797ed2652066148305d8bde730"
+  }
+}

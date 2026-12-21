@@ -1,0 +1,16 @@
+{
+  "name": "Pêndulo TRX",
+  "instructions": [
+    "Comece em posição de prancha TRX com os pés nas alças",
+    "Mantenha as pernas juntas e balance-as para um lado",
+    "Controle o movimento e balance para o outro lado",
+    "Mantenha a parte superior do corpo estável durante todo o movimento"
+  ],
+  "aliases": [
+    "trx pêndulo"
+  ],
+  "sourceHash": {
+    "name": "240334f1d9893585f3d4775c39a0158b0251fe41ccb10c6a404a50f71c0e1eb8",
+    "instructions": "024569e52224d7d930c8cbee6599b3da57d1bfab29b1abe9c954018086090c01"
+  }
+}

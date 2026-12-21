@@ -1,0 +1,16 @@
+{
+  "name": "Push press con bilanciere",
+  "instructions": [
+    "Tieni il bilanciere alle spalle in posizione front rack.",
+    "Contrai il core e mantieni il busto verticale mentre fletti leggermente le ginocchia.",
+    "Spingi in modo esplosivo distendendo le gambe mentre distendi sopra la testa fino al lockout, con il bilanciere sopra la metà del piede.",
+    "Abbassa il bilanciere alle spalle con controllo."
+  ],
+  "aliases": [
+    "bilanciere spinta spinta"
+  ],
+  "sourceHash": {
+    "name": "b2cab73dca92fe8ef4b9445e402819889f1132bd208c73be7707911c7d6fb3c7",
+    "instructions": "74cd7f7a7f9d5fbb091449e9c4e9382c191c76c1e0d37cb19cdd1bc28a6b3d0a"
+  }
+}

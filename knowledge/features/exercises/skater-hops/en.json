@@ -1,0 +1,37 @@
+{
+  "id": "skater-hops",
+  "name": "Skater Hops",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "plyometric"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs",
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart",
+    "Bend your knees slightly and jump to the right, landing on your right foot",
+    "As you land, swing your left leg behind your right leg and tap the ground with your left toes",
+    "Immediately jump to the left, landing on your left foot",
+    "As you land, swing your right leg behind your left leg and tap the ground with your right toes",
+    "Continue alternating sides, jumping and tapping the ground with each leg",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

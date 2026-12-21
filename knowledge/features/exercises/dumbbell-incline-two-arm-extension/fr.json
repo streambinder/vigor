@@ -1,0 +1,17 @@
+{
+  "name": "Extension à deux bras inclinée avec haltères",
+  "instructions": [
+    "Assieds-toi sur un banc incliné avec un haltère dans chaque main, posé sur les cuisses",
+    "Allonge-toi lentement en arrière sur le banc, en gardant les haltères près des pectoraux",
+    "Une fois complètement allongé, tends les bras droit vers le plafond, en gardant les coudes légèrement fléchis",
+    "Fais une pause un instant en haut, puis abaisse lentement les haltères pour revenir à la position de départ",
+    "Répète pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère incliné deux bras extension"
+  ],
+  "sourceHash": {
+    "name": "a85ec938874fe7b63403da24a3d9e68c0ec7b02984fadeeb52f683e3897778f3",
+    "instructions": "c1d724ac7112afddc712313332e543b8b20de203393931893452a32a2081a844"
+  }
+}

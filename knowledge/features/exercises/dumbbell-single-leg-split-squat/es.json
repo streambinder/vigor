@@ -1,0 +1,17 @@
+{
+  "name": "Sentadilla dividida a una pierna con mancuernas",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, sosteniendo una mancuerna en cada mano, pecho erguido y core activado.",
+    "Da un paso hacia adelante con un pie, pie delantero plano en el suelo y pie trasero elevado en un banco o step.",
+    "Baja tu cuerpo flexionando tu rodilla y cadera delanteras, empujando tu rodilla delantera hacia afuera sobre los dedos de los pies, manteniendo tu rodilla trasera ligeramente flexionada y el talón trasero fuera del suelo.",
+    "Continúa bajando hasta que tu muslo delantero esté paralelo al suelo, luego empuja con tu talón delantero para volver a la posición inicial.",
+    "Cambia de pierna y repite."
+  ],
+  "aliases": [
+    "mancuerna unilateral pierna dividido sentadilla"
+  ],
+  "sourceHash": {
+    "name": "70c6436a93b3d0d6005fc63b1b05c32e28c02adc41dbb323c091a146d86beafe",
+    "instructions": "51504ad255acde0f4655c3c487dc1001383da2564b7a43073cea5fac9b370574"
+  }
+}

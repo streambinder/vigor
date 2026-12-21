@@ -1,0 +1,18 @@
+{
+  "name": "Curl au-dessus de la tête assis à la poulie",
+  "instructions": [
+    "Asseyez-vous sur un banc face à la poulie, pieds à plat au sol.",
+    "Saisissez l'accessoire de la poulie en prise en supination, paumes vers le haut, mains écartées à largeur d'épaules.",
+    "Gardez les bras immobiles avec les coudes collés près du corps.",
+    "Expirez et faites un curl de l'accessoire de la poulie vers les épaules sans balancer, en contractant les biceps.",
+    "Faites une pause un instant en haut du mouvement, en contractant fort les biceps.",
+    "Inspirez et abaissez lentement l'accessoire de la poulie jusqu'à la position de départ, en tendant complètement les bras."
+  ],
+  "aliases": [
+    "poulie assis au-dessus de la tête curl"
+  ],
+  "sourceHash": {
+    "name": "cebc02b333c445c8e98e3b02b68f4e7b79159c181cca3242967ea900e7a1ea82",
+    "instructions": "3b7355d5f2c017bc773bad39acd68736b3b9899ffc8605d03522196ea8292dc7"
+  }
+}

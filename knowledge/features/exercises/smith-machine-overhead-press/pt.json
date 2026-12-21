@@ -1,0 +1,16 @@
+{
+  "name": "Desenvolvimento acima da cabeça na máquina Smith",
+  "instructions": [
+    "Sente-se ou fique em pé sob a máquina Smith com a barra nos ombros.",
+    "Trave o abdômen e contraia os glúteos.",
+    "Empurre a barra diretamente para cima até o lockout.",
+    "Abaixe a barra até os ombros com controle."
+  ],
+  "aliases": [
+    "smith máquina acima da cabeça press"
+  ],
+  "sourceHash": {
+    "name": "0670ed3233435ce63891ad0ae2cec44f589c09006173d045189a1a3d5da93e12",
+    "instructions": "6504f42f88e5e5585c00ac0e5be5724011cb14f63ec346fd21915d42ffbb21ff"
+  }
+}

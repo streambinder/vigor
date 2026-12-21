@@ -1,0 +1,18 @@
+{
+  "name": "Military Press stehend hinter dem Kopf an der Smith-Maschine",
+  "instructions": [
+    "Stelle die Smith-Maschine so ein, dass die Stange auf Schulterhöhe ist.",
+    "Stehe mit deinen Füßen schulterbreit auseinander und Knien leicht gebeugt und greife die Stange im Obergriff etwas weiter als schulterbreit.",
+    "Hebe die Stange aus der Ablage, trete in einen stabilen Stand zurück und positioniere sie hinter deinem Kopf auf deinen oberen Traps.",
+    "Spanne deinen Core an, spanne deine Glutes an und halte deine Brust während der gesamten Übung angehoben.",
+    "Drücke die Stange gerade über Kopf nach oben, indem du deine Arme streckst, bis sie vollständig gerade sind.",
+    "Halte oben kurz inne und kontrolliere dann das Absenken, während du die Stange langsam in die Startposition absenkst."
+  ],
+  "aliases": [
+    "smith stehend hinter Kopf Militär Drücken"
+  ],
+  "sourceHash": {
+    "name": "42ca0d9cb924efcad4f30fe3e273663e3d93819652ad2b5b2cb277e9cea4bc2d",
+    "instructions": "7192dae5f59a8b093b7b3544c19156a8ca554d5e2397805576cc0553c2b50f06"
+  }
+}

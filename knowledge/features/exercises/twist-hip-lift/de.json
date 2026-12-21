@@ -1,0 +1,18 @@
+{
+  "name": "Hüftheben mit Drehung",
+  "instructions": [
+    "Lege dich auf den Rücken, Knie gebeugt und Füße flach auf dem Boden",
+    "Lege deine Hände seitlich am Körper zur Unterstützung ab",
+    "Spanne deine Glutes an und hebe die Hüften vom Boden, sodass eine gerade Linie von den Knien zu den Schultern entsteht",
+    "Halte die Hüften gehoben und drehe den Unterkörper zur rechten Seite, bringe die Knie in Richtung Boden",
+    "Kehre zur Startposition zurück und wiederhole die Drehung zur linken Seite",
+    "Führe abwechselnd Drehungen für die gewünschte Anzahl an Wiederholungen aus"
+  ],
+  "aliases": [
+    "Drehung Hüfte Heben"
+  ],
+  "sourceHash": {
+    "name": "1e5038da5c06afab1520a8c53d05a8044405a9c70d9e7bd1e83809eded151cef",
+    "instructions": "98f1057234842c09d4f380358f8d717221582e1f0db84cffbb015eea1926818c"
+  }
+}

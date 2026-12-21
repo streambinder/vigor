@@ -1,0 +1,17 @@
+{
+  "name": "Machine élévation latérale",
+  "instructions": [
+    "Règle la hauteur de l'assise pour que les coussins reposent contre le haut de tes bras.",
+    "Assieds-toi buste droit avec le dos contre le coussin et saisis les poignées.",
+    "Lève les bras sur les côtés en poussant contre les coussins, en menant avec les coudes plutôt qu'avec les mains, jusqu'à ce que tes bras soient parallèles au sol.",
+    "Contracte fort en haut du mouvement et tiens brièvement.",
+    "Redescends de façon contrôlée jusqu'à revenir à la position de départ."
+  ],
+  "aliases": [
+    "latéral élévation machine"
+  ],
+  "sourceHash": {
+    "name": "2d095797a99538f2414f35bb6af78a7dabf3c6bf3c709be21e05f53105bc76ab",
+    "instructions": "2f3256ab2e4b7d0c356628a8317c462375e590a4cec33cc81f26313ffc546c47"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Piegamenti sulle braccia rialzati",
+  "instructions": [
+    "Metti le mani su una superficie rialzata, come una panca o un box.",
+    "Assumi una posizione di piegamenti sulle braccia con il corpo dritto.",
+    "Abbassa il petto in modo controllato finché tocca la superficie, mantenendo i gomiti a circa 45 gradi.",
+    "Spingi di nuovo alla posizione di partenza."
+  ],
+  "aliases": [
+    "rialzato spinta su"
+  ],
+  "sourceHash": {
+    "name": "3cc3107f0aaee4084496fb7b477aee84ecdbb209496fa4c4484f98a652c10495",
+    "instructions": "81ed9af7060799e0e9d2ce4280017848bf5315c71769ef4f3a97fcf9799da643"
+  }
+}

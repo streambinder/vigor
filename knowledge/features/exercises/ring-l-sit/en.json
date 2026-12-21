@@ -1,0 +1,33 @@
+{
+  "id": "ring-l-sit",
+  "name": "Ring L-Sit",
+  "equipment": [
+    "rings"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Grip rings in support position",
+    "Lift legs in front to horizontal",
+    "Keep legs straight and together",
+    "Hold for desired duration"
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "either"
+}

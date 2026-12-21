@@ -1,0 +1,16 @@
+{
+  "name": "Flexão de braço declinada",
+  "instructions": [
+    "Coloque as mãos no chão um pouco mais afastadas do que a largura dos ombros, com os pés elevados em uma superfície estável.",
+    "Mantenha o corpo em linha reta da cabeça aos dedos dos pés, contraindo os músculos do core.",
+    "Abaixe o peitoral em direção ao chão dobrando os cotovelos, mantendo-os junto ao corpo a cerca de 45 graus, até o peitoral tocar o chão.",
+    "Empurre pelas palmas das mãos para estender os braços e volte à posição inicial."
+  ],
+  "aliases": [
+    "declinado empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "cd07df8f1bf3f9a41247ee6793f6a65316e6395b2fdf9a8852e1f451ae8db539",
+    "instructions": "d9079fd6070314de555746bf18a6ed5a2031eaf2333fba354d7dcd91b036e4e7"
+  }
+}

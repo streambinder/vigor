@@ -1,0 +1,14 @@
+{
+  "name": "Sauts ciseaux",
+  "instructions": [
+    "Se tenir debout avec les pieds écartés à largeur d'épaules",
+    "Sauter du sol et croiser simultanément la jambe droite devant la jambe gauche",
+    "À l'atterrissage, changer rapidement de jambes, en croisant la jambe gauche devant la jambe droite",
+    "Continuer en alternance les jambes et en sautant aussi vite que possible",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "sourceHash": {
+    "name": "fc3ef211646e642f19e660eab72c7ae5b3d54f6f17235f1fe62c01001410d151",
+    "instructions": "20c39037f084b1d79b92e6770c80e28fab07701d0363e9ec688e4be3d9079c1a"
+  }
+}

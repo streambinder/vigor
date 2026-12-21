@@ -1,0 +1,34 @@
+{
+  "id": "pigeon-pose",
+  "name": "Pigeon Pose",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Start in a tabletop position on your hands and knees",
+    "Bring your right knee forward and place it behind your right wrist",
+    "Extend your left leg straight back, keeping your hips square",
+    "Lower your hips toward the floor, feeling a stretch in your right glute and hip",
+    "You can stay upright on your hands or fold forward over your front leg for a deeper stretch",
+    "Hold the stretch for 30-60 seconds, breathing deeply",
+    "Repeat on the other side"
+  ],
+  "difficulty": 40,
+  "is_mobility": true,
+  "mode": "duration"
+}

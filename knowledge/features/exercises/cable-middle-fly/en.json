@@ -1,0 +1,34 @@
+{
+  "id": "cable-middle-fly",
+  "name": "Cable Middle Fly",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Attach cables to both sides of a cable machine at chest height.",
+    "Stand in the center of the machine with one foot slightly in front of the other.",
+    "Grasp the handles with an overhand grip and extend your arms out to the sides, keeping a slight bend in your elbows and a slight forward lean.",
+    "Engage your chest muscles and bring your arms forward in a sweeping motion.",
+    "Pause at the center and squeeze your chest, then slowly return your arms to the starting position, controlling the stretch on the way back."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

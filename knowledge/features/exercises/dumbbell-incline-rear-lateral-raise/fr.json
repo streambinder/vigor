@@ -1,0 +1,17 @@
+{
+  "name": "Élévation latérale arrière inclinée avec haltères",
+  "instructions": [
+    "Installe un banc incliné à un angle de 45 degrés.",
+    "Assieds-toi sur le banc avec les pectoraux contre le dossier et tiens un haltère dans chaque main.",
+    "Tends les bras droit vers le bas avec les paumes face à face.",
+    "En gardant les coudes légèrement fléchis, guide le mouvement avec les coudes, pas avec les mains, et lève les bras sur les côtés jusqu'à ce qu'ils soient parallèles au sol à hauteur des épaules.",
+    "Fais une pause un instant en haut, puis contrôle la descente en abaissant lentement les bras pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "haltère incliné arrière latéral élévation"
+  ],
+  "sourceHash": {
+    "name": "9c6007da4d5f48991719979b9233acfba65a5bd513dfe3d92ff4b3c9e19362cc",
+    "instructions": "7988e081be1abaa3990f78107d6edbcf6bd2dfd759ea9a3f99e88b48dd374e7c"
+  }
+}

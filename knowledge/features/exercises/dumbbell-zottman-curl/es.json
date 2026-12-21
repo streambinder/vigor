@@ -1,0 +1,17 @@
+{
+  "name": "Curl Zottman con mancuernas",
+  "instructions": [
+    "Ponte de pie erguido con una mancuerna en cada mano, palmas hacia el cuerpo.",
+    "Mantén los codos pegados al torso y gira las palmas para que miren al frente.",
+    "Haz curl con las mancuernas hasta los hombros sin balancear el peso, manteniendo los brazos inmóviles.",
+    "En la posición superior, aprieta, luego gira las muñecas para que las palmas miren alejadas del cuerpo.",
+    "Baja lentamente las mancuernas de vuelta a la posición inicial, girando las palmas de nuevo hacia el cuerpo."
+  ],
+  "aliases": [
+    "mancuerna zottman curl"
+  ],
+  "sourceHash": {
+    "name": "7c6f9d0767d19da7a56f2d81a42a9ee44110908763b1a005bffeb7563f917c6d",
+    "instructions": "0a8950fa1280a158d5736063f927173bb9f1dc53a475bf8933c379e62cfb993a"
+  }
+}

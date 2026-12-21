@@ -1,0 +1,30 @@
+{
+  "id": "seated-leg-curl",
+  "name": "Seated Leg Curl",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit in the machine with the pad above your ankles.",
+    "Curl your heels toward your glutes without swinging the weight.",
+    "Squeeze your hamstrings at the contraction.",
+    "Return with control."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

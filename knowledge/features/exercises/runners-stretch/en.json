@@ -1,0 +1,29 @@
+{
+  "id": "runners-stretch",
+  "name": "Runners Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet hip-width apart",
+    "Take a step forward with your right foot, keeping your left foot planted",
+    "Bend your right knee and lower your body down, keeping your left leg straight",
+    "Place your hands on your right thigh for support",
+    "Hold the stretch for 20-30 seconds, then switch sides and repeat"
+  ],
+  "difficulty": 30,
+  "is_mobility": true,
+  "mode": "duration"
+}

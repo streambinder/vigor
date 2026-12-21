@@ -1,0 +1,18 @@
+{
+  "name": "Remo alto en máquina de palanca",
+  "instructions": [
+    "Ajusta la altura del asiento y la plataforma para pies a una posición cómoda.",
+    "Siéntate en la máquina con el pecho contra la almohadilla y los pies planos en la plataforma para pies.",
+    "Agarra los agarres con agarre prono, algo más anchos que a la anchura de los hombros.",
+    "Mantén la espalda recta y el pecho erguido contra la almohadilla, y activa el core.",
+    "Tira de los agarres hacia tu cuerpo, llevando los codos hacia abajo y hacia atrás y aprieta los omóplatos entre sí.",
+    "Pausa por un momento en el punto máximo del movimiento, aprieta los omóplatos, luego suelta lentamente los agarres de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "máquina alto remo"
+  ],
+  "sourceHash": {
+    "name": "4700666b2d24b7e7a245d0bd9b30f8c41faaad798aad076a3b9ed335c73e5355",
+    "instructions": "7e7d177430e5969e5325f3b5766a462a649607d1b832b1eed18f343388ad9b3b"
+  }
+}

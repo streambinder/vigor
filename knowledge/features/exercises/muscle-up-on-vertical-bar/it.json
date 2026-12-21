@@ -1,0 +1,18 @@
+{
+  "name": "Muscle-up (su barra verticale)",
+  "instructions": [
+    "Inizia appendendoti a una barra verticale con palmi rivolti lontano da te e braccia completamente distese",
+    "Contrai il core e tira il corpo verso l'alto verso la barra, guidando con il petto",
+    "Mentre ti tiri su, inclinati leggermente indietro e porta i gomiti verso i fianchi",
+    "Continua a tirare finché il petto raggiunge la barra e i gomiti sono completamente piegati",
+    "Fai una pausa per un momento in alto, poi lentamente abbassati tornando alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "muscle su verticale sbarra"
+  ],
+  "sourceHash": {
+    "name": "4bd431d49e2a0fb66a5b3dd227aa1c30f4b6c217e98e23967f42e5e8a98bb14a",
+    "instructions": "0615e020730c64a9c4b9530044d2fe3f19ed38a2b44fd88154b6cba5c89c6e1c"
+  }
+}

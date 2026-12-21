@@ -1,0 +1,18 @@
+{
+  "name": "Chest press décliné à levier",
+  "instructions": [
+    "Règle la hauteur de l'assise et le dossier de la machine à levier à une position confortable.",
+    "Assieds-toi sur la machine avec le dos contre le dossier, les omoplates rétractées, et les pieds à plat au sol.",
+    "Saisis les poignées avec une prise en pronation, mains légèrement plus écartées à largeur d'épaules.",
+    "Pousse avec tes pectoraux pour pousser les poignées devant toi et loin de ton corps jusqu'à ce que tes bras soient complètement tendus.",
+    "Redescends lentement les poignées vers tes pectoraux, en gardant les coudes légèrement fléchis.",
+    "Fais une pause un instant en bas, puis pousse les poignées jusqu'à revenir à la position de départ."
+  ],
+  "aliases": [
+    "machine décliné poitrine développé"
+  ],
+  "sourceHash": {
+    "name": "26e957aabda446526e8fdd2a2211fd5fb1ea1a4450b66a6c2ad93d874f63fe02",
+    "instructions": "a7f1625467a133452d8bfa243f68318a7a341ae78b40ab33ff6666c6f04c2b10"
+  }
+}

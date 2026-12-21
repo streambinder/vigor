@@ -1,0 +1,17 @@
+{
+  "name": "Kurzhantel Seitheben",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und halte eine Kurzhantel in jeder Hand, Handflächen zu deinem Körper, wobei du deinen Rücken gerade und deinen Core angespannt hältst.",
+    "Hebe deine Arme seitlich an, führe mit deinen Ellenbogen, nicht mit deinen Händen, mit einer leichten Beugung in deinen Ellenbogen, bis sie auf Schulterhöhe parallel zum Boden sind, nicht höher.",
+    "Mache oben eine Pause für einen Moment.",
+    "Senke deine Arme langsam zurück nach unten in die Startposition; kontrolliere die Abwärtsbewegung und lasse die Kurzhanteln nicht fallen."
+  ],
+  "aliases": [
+    "Kurzhantel seitlich Heben",
+    "Seitheben"
+  ],
+  "sourceHash": {
+    "name": "92fec2969ceb3a86a19f72b7d1fc24289d39dd63a6954a9ebe3009f827ced51e",
+    "instructions": "d3f052641b98110f062bdad476b1f42a9ad54626a2d1915b7cba6c4c0db4137e"
+  }
+}

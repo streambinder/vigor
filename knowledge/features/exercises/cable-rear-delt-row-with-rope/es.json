@@ -1,0 +1,18 @@
+{
+  "name": "Remo para deltoides posterior en polea (con cuerda)",
+  "instructions": [
+    "Conecta un agarre de cuerda a una máquina de polea baja.",
+    "Ponte de pie frente a la máquina con los pies a la anchura de los hombros.",
+    "Agarra la cuerda con agarre prono, palmas enfrentadas.",
+    "Flexiona ligeramente las rodillas y haz bisagra de cadera hacia adelante, manteniendo la espalda recta y el pecho erguido.",
+    "Mantén los codos ligeramente flexionados y tira de la cuerda hacia tu pecho, apretando los omóplatos juntos.",
+    "Haz una pausa por un momento en la parte superior, luego controla el regreso mientras sueltas lentamente la tensión hasta la posición inicial."
+  ],
+  "aliases": [
+    "polea posterior deltoides remo cuerda"
+  ],
+  "sourceHash": {
+    "name": "426ead6671297f2ebcbf75c9b0cd019159cb1d49c3dba86c8fa6682427319ad7",
+    "instructions": "f4a930d63cd9f3599f223e91395c44ea58a73a3f869b1efa34db02febd0f2366"
+  }
+}

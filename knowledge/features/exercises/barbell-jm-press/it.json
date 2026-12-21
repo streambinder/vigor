@@ -1,0 +1,16 @@
+{
+  "name": "JM Press con bilanciere",
+  "instructions": [
+    "Abbassa il bilanciere verso il mento con i gomiti rivolti in alto",
+    "Ibrido di spinta presa stretta e french press",
+    "Spingi di nuovo fino al lockout",
+    "Enfatizza i tricipiti"
+  ],
+  "aliases": [
+    "bilanciere jm spinta"
+  ],
+  "sourceHash": {
+    "name": "116d6dcc3180712e8d657a63519dc45d1c6bf8319f904b5643be1a4026aa3ddb",
+    "instructions": "d9a655e2cdea8df8c40db8f829ccac32310f1eb14398e846f24981d91d964436"
+  }
+}

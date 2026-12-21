@@ -1,0 +1,17 @@
+{
+  "name": "Un brazo contra la pared",
+  "instructions": [
+    "Ponte de pie frente a una pared con los pies a la anchura de los hombros.",
+    "Extiende un brazo recto al frente y coloca la palma contra la pared, manteniendo el hombro hacia abajo y hacia atrás.",
+    "Activa el core durante todo el movimiento e inclina el cuerpo hacia adelante, manteniendo el brazo recto y la espalda plana.",
+    "Empuja lentamente contra la pared con la palma con fuerza constante, activando los dorsales.",
+    "Mantén la posición durante unos segundos, luego suelta y repite con el otro brazo."
+  ],
+  "aliases": [
+    "un brazo pared"
+  ],
+  "sourceHash": {
+    "name": "e2e3003c7921ef0d2deb1b9bb741075ffa2a43bdacccaa076edd2da90f7b1ace",
+    "instructions": "47c35bece84d9ba871624e77a293a410dc1803e1cfd64ca337d008b8289799ee"
+  }
+}

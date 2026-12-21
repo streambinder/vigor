@@ -1,0 +1,38 @@
+{
+  "id": "band-one-arm-twisting-chest-press",
+  "name": "Band One Arm Twisting Chest Press",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Push",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Attach the band to a sturdy anchor point at chest height.",
+    "Stand with your side facing the anchor, grab the band with one hand, and step away to create tension.",
+    "Position your feet shoulder-width apart, slightly bend your knees, and keep your shoulder blades retracted.",
+    "Bring your hand holding the band across your body, towards the opposite shoulder.",
+    "While maintaining tension in the band, press through your chest as you push your hand forward and away from your body, extending your arm.",
+    "Slowly return to the starting position, then switch sides and repeat with the other hand."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

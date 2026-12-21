@@ -1,0 +1,19 @@
+{
+  "name": "Beinheben mit Drehung",
+  "instructions": [
+    "Lege dich flach auf den Rücken, Beine gestreckt und Arme seitlich am Körper",
+    "Lege deine Hände zur Unterstützung unter deine Glutes",
+    "Spanne deine Abs an und hebe beide Beine vom Boden, halte sie gerade",
+    "Drehe beim Heben der Beine die Hüften zu einer Seite und bringe die Beine in Richtung der gegenüberliegenden Schulter",
+    "Pause kurz oben, senke dann die Beine langsam zur Startposition ab",
+    "Wiederhole die Bewegung und drehe diesmal die Hüften zur anderen Seite",
+    "Führe abwechselnd die Seiten für die gewünschte Anzahl an Wiederholungen aus"
+  ],
+  "aliases": [
+    "verdreht Bein Heben"
+  ],
+  "sourceHash": {
+    "name": "80b5f1212ae8292cec1f76a4c84d085055efc893dc2ed02bd2f6163f6893dd7d",
+    "instructions": "c7041f298e9c82b9fc8c13e310dc3b7faf5bd7df5a230b49256ca7bbcdf16cb7"
+  }
+}

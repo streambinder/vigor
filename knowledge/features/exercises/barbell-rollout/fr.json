@@ -1,0 +1,16 @@
+{
+  "name": "Rollout avec barre",
+  "instructions": [
+    "À genoux, tenez la barre avec des disques au sol",
+    "Faites rouler la barre vers l'avant en tendant le corps",
+    "Gardez la sangle abdominale serrée et le dos à plat",
+    "Roulez en arrière pour revenir à genoux"
+  ],
+  "aliases": [
+    "barre rollout"
+  ],
+  "sourceHash": {
+    "name": "3a3d8cab1e5ff17b31d34020fc8ac253aa08ca114d417ffcc21a3dcd8ea34054",
+    "instructions": "428aa36c0df69a1eb8a4fefded2b6487adf9eccc932bb1f309da9e11c785e30d"
+  }
+}

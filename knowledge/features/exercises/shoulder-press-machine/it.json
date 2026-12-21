@@ -1,0 +1,16 @@
+{
+  "name": "Shoulder press",
+  "instructions": [
+    "Siediti nella shoulder press con le maniglie all'altezza delle spalle.",
+    "Contrai il core e contrai i glutei.",
+    "Spingi le maniglie dritte verso l'alto sopra la testa.",
+    "Abbassa in modo controllato, mantieni il core contratto."
+  ],
+  "aliases": [
+    "spalla spinta macchina"
+  ],
+  "sourceHash": {
+    "name": "6af5a85e6caf01bba7d9cba468de4c653080007bc56ba153ca36fe5b81e12f7a",
+    "instructions": "8eecac8907f397894fb7780b1bcade01536722432613e61dfacf0f330a206f95"
+  }
+}

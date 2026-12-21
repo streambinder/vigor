@@ -1,0 +1,16 @@
+{
+  "name": "L-sit aux anneaux",
+  "instructions": [
+    "Saisissez les anneaux en position d'appui",
+    "Soulevez les jambes devant jusqu'à l'horizontale",
+    "Gardez les jambes tendues et jointes",
+    "Tenez pendant la durée souhaitée"
+  ],
+  "aliases": [
+    "anneau l assis"
+  ],
+  "sourceHash": {
+    "name": "316a641b99b323f31b098e7d778772bdd43a4b604bc4fead49f4c550044063b8",
+    "instructions": "c9221fa56a97b3a2f645bedf66d3a080bd90b0c1b87fb7584600dc96d8e7d224"
+  }
+}

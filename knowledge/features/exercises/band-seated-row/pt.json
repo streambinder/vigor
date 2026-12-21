@@ -1,0 +1,16 @@
+{
+  "name": "Remada Sentado com Faixa Elástica",
+  "instructions": [
+    "Sente-se com as pernas estendidas e a faixa elástica ao redor dos pés, mantendo o peito alto.",
+    "Segure as manoplas com os braços estendidos.",
+    "Puxe as manoplas para os lados das costelas, contraindo as escápulas juntas.",
+    "Estenda os braços com controle."
+  ],
+  "aliases": [
+    "elástico sentado remada"
+  ],
+  "sourceHash": {
+    "name": "75128e2b858530842a4e8369f0fc13b72f82d832b1b3dca462af33294754d45b",
+    "instructions": "ba8039b928e99f06eb046b4d57209208b2d72167e2c58df755f3fa2642c865bf"
+  }
+}

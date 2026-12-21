@@ -1,0 +1,17 @@
+{
+  "name": "Supino no Chão com Um Braço com Barra",
+  "instructions": [
+    "Deite-se reto de costas no chão com os joelhos dobrados e os pés retos no chão",
+    "Segure a barra com uma mão, palma virada para cima, e estenda o braço reto para cima sobre o peitoral",
+    "Abaixe lentamente a barra em direção ao peitoral, mantendo o cotovelo junto ao corpo",
+    "Faça uma pausa por um momento na parte inferior, depois empurre a barra de volta para cima até a posição inicial",
+    "Repita pelo número desejado de repetições, depois troque de braço"
+  ],
+  "aliases": [
+    "barra um braço chão press"
+  ],
+  "sourceHash": {
+    "name": "0a3016becca0ad9bdaa30c80131422571f6d090051084b8824bbb21f39fc0f3f",
+    "instructions": "b35af449fc29c342e94d0532906bf451550df6c77ee29b5923abb3298bd9945a"
+  }
+}

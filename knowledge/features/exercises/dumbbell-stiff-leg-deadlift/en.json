@@ -1,0 +1,36 @@
+{
+  "id": "dumbbell-stiff-leg-deadlift",
+  "name": "Dumbbell Stiff Leg Deadlift",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "back",
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a dumbbell in each hand with an overhand grip.",
+    "Keeping your back straight and your core engaged, hinge at the hips and lower the dumbbells towards the ground, keeping your legs nearly straight with a slight bend in your knees.",
+    "Lower the dumbbells until you feel a stretch in your hamstrings.",
+    "Squeeze your glutes and push through your heels to return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

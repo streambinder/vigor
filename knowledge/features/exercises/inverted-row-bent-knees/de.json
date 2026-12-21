@@ -1,0 +1,16 @@
+{
+  "name": "Umgekehrtes Rudern mit gebeugten Knien",
+  "instructions": [
+    "Stelle eine Stange auf Hüfthöhe ein und lege dich darunter.",
+    "Greife die Stange im Obergriff, etwas weiter als schulterbreit auseinander, mit deinen Fersen auf dem Boden und deinem Körper gerade.",
+    "Ziehe deine Brust nach oben zur Stange, halte deine Brust raus und spanne deine Schulterblätter zusammen.",
+    "Mache oben kurz eine Pause, dann senke deinen Körper langsam zurück in die Startposition ab."
+  ],
+  "aliases": [
+    "umgekehrt Rudern gebeugt Knie"
+  ],
+  "sourceHash": {
+    "name": "a4085577b300c43aea0b988371bbd8940c1ffc34dfbcff32df7d39f9ef628143",
+    "instructions": "dff322cb215c381367a84b00630db16c0efd5a899c4b639bb69a849b1d421383"
+  }
+}

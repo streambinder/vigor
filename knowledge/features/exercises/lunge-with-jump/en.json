@@ -1,0 +1,36 @@
+{
+  "id": "lunge-with-jump",
+  "name": "Lunge With Jump",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "plyometric",
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Start standing with your feet shoulder-width apart and your torso upright.",
+    "Take a step forward with your right foot and lower into a lunge, keeping your front knee over your ankle, dropping your back knee straight down, and keeping your torso upright.",
+    "Push off with your right foot and jump into the air, switching the position of your feet mid-air.",
+    "Land softly with your left foot forward and immediately lower into a lunge, keeping your front knee over your ankle and your back knee dropping straight down.",
+    "Continue alternating between lunges and jumps."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

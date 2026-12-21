@@ -1,0 +1,18 @@
+{
+  "name": "Trazione supina assistita in piedi",
+  "instructions": [
+    "Regola la macchina al livello di assistenza desiderato.",
+    "Stai in piedi sulla piattaforma poggiapiedi e afferra le maniglie con una presa prona, leggermente più larga della larghezza spalle.",
+    "Mantieni il petto in fuori e le spalle indietro, contrai il core e piega leggermente le ginocchia.",
+    "Solleva il corpo flettendo i gomiti e spingendoli verso il basso lungo i fianchi, tirando il petto verso la sbarra.",
+    "Continua a tirare fino a portare il mento sopra la sbarra.",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente il corpo tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "assistito in piedi mento su"
+  ],
+  "sourceHash": {
+    "name": "041bb97d92d9c6b347204b580de73b41c01b9893e48e0ba6ff1b3fc04dd09d5b",
+    "instructions": "e341f079b9c07f843c543f7056972825f3587a81732c88844c21a28b003241d5"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Air Bike",
+  "instructions": [
+    "Sdraiati supino con le mani dietro la testa",
+    "Solleva le gambe da terra e fletti le ginocchia a un angolo di 90 gradi",
+    "Porta il gomito destro verso il ginocchio sinistro distendendo contemporaneamente la gamba destra",
+    "Torna alla posizione di partenza e ripeti il movimento dal lato opposto, portando il gomito sinistro verso il ginocchio destro mentre distendi la gamba sinistra",
+    "Continua alternando i lati con un movimento di pedalata per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "aria bici"
+  ],
+  "sourceHash": {
+    "name": "0fff02a8fed9da17b859fcdfe944e2cf90b92b8cbf1644f7abca40f9b48a9f7e",
+    "instructions": "5da346afc145e817ad588c7464de77372be346d45cda02ab4cf290a31d3328bd"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Curl Scott con mancuernas",
+  "instructions": [
+    "Siéntate en un banco Scott con los brazos superiores planos contra la almohadilla y el pecho contra ella.",
+    "Mantén una mancuerna en cada mano con las palmas hacia arriba y los brazos totalmente extendidos.",
+    "Manteniendo los brazos superiores inmóviles y los codos en la almohadilla, exhala y haz curl con los pesos mientras contraes los bíceps.",
+    "Continúa elevando las mancuernas hasta que los bíceps estén totalmente contraídos y las mancuernas estén a la altura de los hombros.",
+    "Mantén la posición contraída durante una breve pausa mientras aprietas los bíceps.",
+    "Inhala y baja lentamente las mancuernas de vuelta a la posición inicial, controlando la fase negativa."
+  ],
+  "aliases": [
+    "mancuerna preacher curl"
+  ],
+  "sourceHash": {
+    "name": "14cb7393c678690e576586c5cb6333991bfef67a6a05034ca8d29f81228bba8b",
+    "instructions": "a86068e8274ae2dabfeb01b59c164b9d53d3fa5099f8651976756f608c86699f"
+  }
+}

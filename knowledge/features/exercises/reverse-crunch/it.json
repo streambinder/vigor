@@ -1,0 +1,16 @@
+{
+  "name": "Crunch inverso",
+  "instructions": [
+    "Sdraiati sulla schiena con le braccia distese lungo i fianchi. Mantieni la parte superiore della schiena sul pavimento.",
+    "Fletti le ginocchia e solleva i piedi dal pavimento, portando le cosce perpendicolari al pavimento.",
+    "Contrai gli addominali e solleva le anche dal pavimento, portando le ginocchia verso il petto.",
+    "Fai una pausa per un momento in alto, poi controlla la discesa senza oscillare mentre abbassi lentamente le anche."
+  ],
+  "aliases": [
+    "inverso crunch"
+  ],
+  "sourceHash": {
+    "name": "91d961515387019e6599bd1e5355bceeb1852a9b6a47994c36712b12f4fb3355",
+    "instructions": "10ec2630e3ff5a0553344c80110fb8039f5c3ea5623432644ca8e7395c5d1c7f"
+  }
+}

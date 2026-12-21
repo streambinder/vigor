@@ -1,0 +1,17 @@
+{
+  "name": "Toque no Ombro",
+  "instructions": [
+    "Comece em posição de prancha alta com as mãos diretamente abaixo dos ombros e o corpo em linha reta",
+    "Contraia o core e levante a mão direita do chão, alcançando para tocar o ombro esquerdo",
+    "Coloque a mão direita de volta no chão e repita com a mão esquerda tocando o ombro direito",
+    "Continue alternando os toques nos ombros mantendo os quadris e o tronco estáveis",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "ombro toque"
+  ],
+  "sourceHash": {
+    "name": "25acb474c76b8e43c3d325807fccd4802270d69448fa575a2c43f986001b2c21",
+    "instructions": "65816ccc1cbdf77cb46fbd7952c722c2f5b9c25f01b40cb320641796491af95f"
+  }
+}

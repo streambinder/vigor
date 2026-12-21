@@ -1,0 +1,30 @@
+{
+  "id": "cable-bayesian-curl",
+  "name": "Cable Bayesian Curl",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Set the cable low behind you.",
+    "Hold the handle with your arm behind your body.",
+    "Curl your hand toward your shoulder, keeping your elbow back and without swinging the weight.",
+    "Squeeze at the top, then return with control."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "バーベルブラッドフォードプレス",
+  "instructions": [
+    "バーベルを頭のすぐ上にプレスする",
+    "頭の後ろから背中上部に下げる",
+    "頭の上にプレスして戻す",
+    "前に下げて繰り返す"
+  ],
+  "aliases": [
+    "バーベル bradford プレス"
+  ],
+  "sourceHash": {
+    "name": "4ef5f659a853a2fc995724692956750c06a9c2aa45f930d9ecfbb3edaadd46a1",
+    "instructions": "e6c8234502c6f7e6a5f02ddcef85b338fe7276fdd84bea4c758bf052406995bb"
+  }
+}

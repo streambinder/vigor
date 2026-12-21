@@ -1,0 +1,16 @@
+{
+  "name": "Estensione per tricipiti sopra la testa da seduto con bilanciere",
+  "instructions": [
+    "Siediti su una panca con la schiena dritta e i piedi ben appoggiati a terra.",
+    "Tieni un bilanciere con presa prona, mani alla larghezza spalle, e sollevalo sopra la testa.",
+    "Abbassa il bilanciere dietro la testa con controllo flettendo i gomiti, mantenendo la parte superiore delle braccia vicino alla testa.",
+    "Fai una pausa per un momento, poi distendi le braccia per sollevare il bilanciere di nuovo sopra la testa, contraendo i tricipiti a distensione completa."
+  ],
+  "aliases": [
+    "bilanciere seduto sopra la testa tricipiti estensione"
+  ],
+  "sourceHash": {
+    "name": "f8babef1d0de488d2ba8d5958aa7aa307b089b4ac433c49a2c534f051f94e240",
+    "instructions": "6cdc13d85d28f0d7b1bbcf848c4c8d2a1616897fee20c562b53a020326bc43e0"
+  }
+}

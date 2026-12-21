@@ -1,0 +1,16 @@
+{
+  "name": "Elevação lateral sentado com halteres",
+  "instructions": [
+    "Sente-se em um banco com os pés planos no chão e um haltere em cada mão, apoiados nas coxas.",
+    "Mantenha as costas retas e o core contraído.",
+    "Eleve os halteres para os lados com uma leve flexão nos cotovelos, liderando com os cotovelos em vez das mãos, até os braços ficarem paralelos ao chão.",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente os halteres de volta à posição inicial."
+  ],
+  "aliases": [
+    "halter sentado lateral elevação"
+  ],
+  "sourceHash": {
+    "name": "1e6c42e281114d0d4aa079408acc401ba543ba72027c9b9ddf7c58cf2f6274b2",
+    "instructions": "ab5ecccd481def37d82eb612fe707eea0be4cb652b330c7fa9b4287a79fa3697"
+  }
+}

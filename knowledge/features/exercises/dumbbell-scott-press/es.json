@@ -1,0 +1,17 @@
+{
+  "name": "Press Scott con mancuernas",
+  "instructions": [
+    "Siéntate en un banco con una mancuerna en cada mano, palmas hacia adelante",
+    "Eleva las mancuernas a la altura de los hombros, con los codos flexionados y las palmas hacia adelante",
+    "Empuja las mancuernas hacia arriba hasta que los brazos estén totalmente extendidos",
+    "Pausa un momento en la parte superior, luego baja lentamente las mancuernas de nuevo a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna scott press"
+  ],
+  "sourceHash": {
+    "name": "47927313e4d97f620b6c25455b38a96ec8c4e026bbbd01375bbfb310f8beac59",
+    "instructions": "e4f1d2ecb7f10adb78a206b73d452fa298bf9f29f709ebe28dab6175357abbd6"
+  }
+}

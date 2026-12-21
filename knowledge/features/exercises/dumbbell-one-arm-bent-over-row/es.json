@@ -1,0 +1,17 @@
+{
+  "name": "Remo inclinado a un brazo con mancuerna",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, sosteniendo una mancuerna en una mano con la palma hacia el cuerpo.",
+    "Flexiona ligeramente las rodillas y haz bisagra de cadera hacia adelante, manteniendo la espalda recta y el core activado.",
+    "Deja que la mancuerna cuelgue recta hacia el suelo, con el brazo totalmente extendido.",
+    "Tira de la mancuerna hacia arriba hacia el pecho, manteniendo el codo cerca del cuerpo y apretando los omóplatos.",
+    "Haz una pausa por un momento en la parte superior, luego baja lentamente la mancuerna de vuelta a la posición inicial. Cambia de lado y repite."
+  ],
+  "aliases": [
+    "mancuerna un brazo flexionado remo"
+  ],
+  "sourceHash": {
+    "name": "1bc3634233a821aa57a7344e59d7d1756af13840746cab1a123c53570173d7de",
+    "instructions": "ad38aaa8f08e87ed25138aa56c97c24bfe483d05172f3e2c709ff69c7e673d87"
+  }
+}

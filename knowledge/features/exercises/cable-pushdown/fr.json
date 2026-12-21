@@ -1,0 +1,18 @@
+{
+  "name": "Pushdown à la poulie",
+  "instructions": [
+    "Fixer une barre droite à une poulie haute.",
+    "Debout face à la machine, pieds écartés à largeur d'épaules et genoux légèrement fléchis.",
+    "Saisir la barre en prise en pronation, mains écartées à largeur d'épaules.",
+    "Garder les coudes collés le long du corps et le haut des bras immobile.",
+    "Expirer et pousser la barre vers le bas jusqu'à ce que les coudes soient complètement tendus, et contracter fort les triceps en extension complète.",
+    "Faire une pause un instant, puis inspirer et lentement ramener la barre à la position de départ, en contrôlant le retour pour qu'elle ne revienne pas brusquement."
+  ],
+  "aliases": [
+    "poulie pushdown"
+  ],
+  "sourceHash": {
+    "name": "c544f95cd662818c090f4075ee18f22191c8c279d926f6e701bcd59d4390fea4",
+    "instructions": "07bd730e91a5164fdfee81020a83feb45aee43b671af6614ed2992a4b80e306b"
+  }
+}

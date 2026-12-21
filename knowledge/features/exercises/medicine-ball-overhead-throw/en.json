@@ -1,0 +1,35 @@
+{
+  "id": "medicine-ball-overhead-throw",
+  "name": "Medicine Ball Overhead Throw",
+  "equipment": [
+    "medicine ball"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "ballistic"
+  ],
+  "muscles": [
+    "shoulders",
+    "core"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Hold the ball overhead with your chest tall.",
+    "Step forward and throw the ball at a wall or to a partner.",
+    "Use full body momentum for the throw.",
+    "Catch the ball, control the return, and repeat."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

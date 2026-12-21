@@ -1,0 +1,31 @@
+{
+  "id": "band-hammer-curl",
+  "name": "Band Hammer Curl",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand on the band with feet hip width apart.",
+    "Hold the handles with a neutral grip, keeping your elbows pinned at your sides.",
+    "Curl your hands toward your shoulders without swinging.",
+    "Squeeze at the top.",
+    "Lower with control."
+  ],
+  "difficulty": 25,
+  "is_mobility": false,
+  "mode": "reps"
+}

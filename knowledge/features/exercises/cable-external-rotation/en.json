@@ -1,0 +1,30 @@
+{
+  "id": "cable-external-rotation",
+  "name": "Cable External Rotation",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Rotation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Set cable at elbow height",
+    "Stand sideways holding with outside hand",
+    "Keep elbow at side and rotate forearm out",
+    "Control return and switch sides"
+  ],
+  "difficulty": 25,
+  "is_mobility": true,
+  "mode": "either"
+}

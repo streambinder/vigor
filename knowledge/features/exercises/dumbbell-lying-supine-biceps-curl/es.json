@@ -1,0 +1,18 @@
+{
+  "name": "Curl de bíceps supino tumbado con mancuernas",
+  "instructions": [
+    "Túmbate en un banco plano con la espalda y la cabeza apoyadas, y los pies planos en el suelo.",
+    "Sujeta una mancuerna en cada mano con las palmas hacia arriba y los brazos totalmente extendidos, codos pegados a los lados del cuerpo.",
+    "Manteniendo la parte superior de los brazos inmóvil, exhala y haz curl con los pesos sin balancearte mientras contraes los bíceps.",
+    "Sigue levantando los pesos hasta que los bíceps estén totalmente contraídos y las mancuernas estén a la altura de los hombros.",
+    "Mantén la posición contraída durante una breve pausa mientras aprietas los bíceps.",
+    "Inhala y empieza a bajar lentamente las mancuernas de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna tumbado supino bíceps curl"
+  ],
+  "sourceHash": {
+    "name": "4b0022c9fdb629ab7631cebb7c102c304dcd8093fd8690fd2fb77a0e3d165769",
+    "instructions": "71d5fbcf908e6439813ae472c1d30eb4b668e344f3debe131ea616c33cab1179"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Remo sentado bajo en polea",
+  "instructions": [
+    "Siéntate en la máquina con los pies planos en las plataformas para pies y las rodillas ligeramente flexionadas.",
+    "Agarra los agarres con agarre prono, palmas hacia abajo.",
+    "Mantén la espalda recta y el pecho erguido, inclínate ligeramente hacia adelante y mantén los codos ligeramente flexionados.",
+    "Tira de los agarres hacia tu cuerpo, aprieta los omóplatos.",
+    "Pausa un momento en el punto máximo, luego controla el retorno mientras sueltas lentamente los agarres hasta la posición inicial."
+  ],
+  "aliases": [
+    "polea bajo sentado remo"
+  ],
+  "sourceHash": {
+    "name": "4d4699a3819adac2657105441eab2e656e1ddd91b7765d0ee3f80e40d4820349",
+    "instructions": "c63233ba1070aa32d9c3c8829462b0d61bd285328b40637e951f87348c25c60e"
+  }
+}

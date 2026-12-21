@@ -1,0 +1,18 @@
+{
+  "name": "Pronazione con manubri da sdraiato sul pavimento",
+  "instructions": [
+    "Sdraiati in posizione piana sul pavimento prono e con le braccia distese dritte davanti a te, tenendo un manubrio in ciascuna mano",
+    "Ruota i palmi in modo che siano rivolti in basso verso il pavimento",
+    "Mantenendo le braccia dritte, solleva i manubri dal pavimento contraendo gli avambracci",
+    "Continua a sollevarli finché gli avambracci sono completamente contratti e i manubri sono all'altezza delle spalle",
+    "Mantieni la tenuta per un momento, poi abbassa lentamente i manubri fino alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "manubrio sdraiato pronazione a terra"
+  ],
+  "sourceHash": {
+    "name": "6e27575ab1c7f57d46ef3b4634130558725b5a3777dd8856971a238aad56c5a1",
+    "instructions": "359f22a548a74a3ef8a2db0aac95cae4bd33a6553b7fa31a9424dcf7703697f8"
+  }
+}

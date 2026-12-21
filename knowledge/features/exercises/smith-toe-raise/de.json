@@ -1,0 +1,20 @@
+{
+  "name": "Zehenheben an der Smith-Maschine",
+  "instructions": [
+    "Stelle die Stange der Smith-Maschine auf eine Höhe ein, die es dir erlaubt, bequem mit deinen Füßen flach auf dem Boden zu stehen",
+    "Positioniere dich unter der Stange mit deinen Schultern direkt darunter und deinen Füßen schulterbreit auseinander",
+    "Stehe mit deinen Fersen flach auf dem Boden und deinen Zehen nach vorne zeigend",
+    "Greife die Stange im Obergriff, etwas weiter als schulterbreit auseinander",
+    "Spanne deinen Core an und halte deinen Rücken während der gesamten Übung gerade",
+    "Hebe deine Zehen langsam so hoch wie möglich und hebe dabei deine Fußballen vom Boden, während deine Fersen am Boden bleiben",
+    "Halte oben einen Moment inne und senke deine Zehen dann langsam zurück in die Startposition ab",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "smith Zehe Heben"
+  ],
+  "sourceHash": {
+    "name": "c1933624c09d54bc99dce05a0ba74ac18de4a9629ec5aa20813c206a155bf140",
+    "instructions": "02950cf8ba7bc47cef78be5947bbd5c5c668dd69114e8680cc612429c89396a2"
+  }
+}

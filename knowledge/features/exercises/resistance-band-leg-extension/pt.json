@@ -1,0 +1,18 @@
+{
+  "name": "Extensão de perna com faixa elástica",
+  "instructions": [
+    "Prenda a faixa elástica a um ponto de ancoragem firme e fixe-a ao redor do tornozelo.",
+    "Fique em pé de frente para o ponto de ancoragem com os pés afastados na largura dos ombros.",
+    "Mantendo o core contraído e a parte superior do corpo estável, estenda a perna reta na frente de você sem hiperextender o joelho.",
+    "Faça uma pausa por um momento no topo e contraia os quadríceps.",
+    "Retorne lentamente a perna à posição inicial, controlando a descida.",
+    "Troque de perna e repita."
+  ],
+  "aliases": [
+    "resistência elástico perna extensão"
+  ],
+  "sourceHash": {
+    "name": "6df3a75978d9cadd4535e6492ab2d84e32e50a0c813db6e42a13a6a059410385",
+    "instructions": "01c276db1ee49465e51ee8756431569e7b46ba41d5201e69a2c08638df8becbb"
+  }
+}

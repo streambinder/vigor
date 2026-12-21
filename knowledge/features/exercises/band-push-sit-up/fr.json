@@ -1,0 +1,18 @@
+{
+  "name": "Sit-up avec poussée, avec élastique",
+  "instructions": [
+    "Fixez solidement l'élastique à un point d'ancrage stable",
+    "Allongez-vous à plat sur le dos, genoux fléchis et pieds à plat au sol",
+    "Tenez l'élastique à deux mains et tendez les bras tout droit vers le plafond",
+    "En engageant les abdos, soulevez lentement le haut du corps du sol en vous enroulant vers l'avant jusqu'à ce que le torse forme un angle de 45 degrés",
+    "Faites une pause un instant en position haute, puis redescendez lentement le haut du corps à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "élastique poussée assis haut"
+  ],
+  "sourceHash": {
+    "name": "4e71a9f3df060cd6278fd1519ea610045a3a4a44d66336f80f367973c32c661d",
+    "instructions": "0e5b2704258763f0c06d215685f0a1a410bfa7d2b21d1cc4b57abbbd12680129"
+  }
+}

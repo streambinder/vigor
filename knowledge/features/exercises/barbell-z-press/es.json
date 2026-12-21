@@ -1,0 +1,16 @@
+{
+  "name": "Press Z con barra",
+  "instructions": [
+    "Siéntate en el suelo con las piernas extendidas agarrando la barra en los hombros",
+    "Empuja por encima de la cabeza sin usar impulso de piernas",
+    "Requiere una estabilidad significativa del core",
+    "Baja con control"
+  ],
+  "aliases": [
+    "barra z press"
+  ],
+  "sourceHash": {
+    "name": "1000e82b48720da2e239c4b68845e2647848234710384203963a68a0afac7da7",
+    "instructions": "6e42ac3d92f4a451834c3ad4b5b0c199f321593dcb8f71d482d5398936fcac8a"
+  }
+}

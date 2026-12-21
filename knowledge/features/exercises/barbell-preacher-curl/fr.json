@@ -1,0 +1,17 @@
+{
+  "name": "Curl Larry Scott à la Barre",
+  "instructions": [
+    "Asseyez-vous sur un banc Larry Scott, bras supérieurs reposant sur le coussin et pectoraux contre le support.",
+    "Saisissez la barre en prise en supination, légèrement plus large que la largeur d'épaules.",
+    "En gardant les bras supérieurs immobiles, expirez et remontez la barre vers vos épaules sans balancer la charge.",
+    "Faites une pause un instant en haut, en contractant fort vos biceps.",
+    "Inspirez et descendez lentement la barre pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "barre preacher curl"
+  ],
+  "sourceHash": {
+    "name": "dea1b12ba949eeb7f41a5ada86f88051b9afa43bb2e51481980efaa86bd7f06e",
+    "instructions": "c15adc0765db466a42796050adb71030e806a4588197fc7d7adfbcac6ea4fb29"
+  }
+}

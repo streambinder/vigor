@@ -1,0 +1,16 @@
+{
+  "name": "Chest press alla macchina per petto interno",
+  "instructions": [
+    "Regola l'altezza del sedile e posizionati sulla macchina con la schiena piatta contro il cuscinetto e le scapole retratte.",
+    "Afferra le maniglie con presa prona e posiziona i gomiti a un angolo di 90 gradi.",
+    "Spingi le maniglie in avanti con il petto finché le braccia non sono completamente distese, espirando durante il movimento.",
+    "Fai una pausa per un momento alla fine del movimento, poi torna lentamente alla posizione di partenza, inspirando mentre lo fai."
+  ],
+  "aliases": [
+    "macchina interno petto spinta"
+  ],
+  "sourceHash": {
+    "name": "d17ad0e9eef579c0821cd7a80bba853c6855a17c26c3ee4ee25d310e69a5a2cb",
+    "instructions": "e3648952af2d1a41f86c323693ab81062656b6d774ea86a49b68bec99b5f2c7b"
+  }
+}

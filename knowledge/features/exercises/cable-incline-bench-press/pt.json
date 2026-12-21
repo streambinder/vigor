@@ -1,0 +1,18 @@
+{
+  "name": "Supino Inclinado na Polia",
+  "instructions": [
+    "Ajuste o banco em um ângulo inclinado de 45 graus.",
+    "Prenda as manoplas da polia às polias altas.",
+    "Sente-se no banco de frente para a máquina de polia com os pés retos no chão, retraindo as escápulas.",
+    "Segure as manoplas com pegada por cima e traga-as até a altura dos ombros.",
+    "Empurre as manoplas para a frente e para cima, usando o peitoral, até os braços ficarem totalmente estendidos.",
+    "Faça uma pausa por um momento, depois abaixe lentamente as manoplas de volta à posição inicial com os cotovelos a 45 graus."
+  ],
+  "aliases": [
+    "cabo inclinado banco press"
+  ],
+  "sourceHash": {
+    "name": "712b227fb45a41b3bc50c65b8147bb497e03dba9c77e697afa3765718461f352",
+    "instructions": "3755b8be236e8b3b1da4a111d49638b7db71d6fca3296432519959828804b986"
+  }
+}

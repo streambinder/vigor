@@ -1,0 +1,16 @@
+{
+  "name": "高位侧平板支撑抬髋",
+  "instructions": [
+    "进入手掌支撑的侧平板支撑姿势（不是前臂）",
+    "将髋部向地面放低",
+    "将髋部抬回对齐或高于对齐的位置",
+    "重复至规定次数，然后换侧"
+  ],
+  "aliases": [
+    "高 侧 平板支撑 举"
+  ],
+  "sourceHash": {
+    "name": "5b62923387ef79fbeb09164e2f2e2b8d6d9f95e02729d71dccdd5778c812dd1e",
+    "instructions": "3f7b68c66b290b781858c66030495b536f83bdcd7b75891ddbc7dacd6f5c1bd0"
+  }
+}

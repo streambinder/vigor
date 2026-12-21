@@ -1,0 +1,16 @@
+{
+  "name": "Arm Slingers colgado con rodillas flexionadas",
+  "instructions": [
+    "Cuélgate de una barra de dominadas con los brazos totalmente extendidos y las rodillas flexionadas en un ángulo de 90 grados",
+    "Activa el core y eleva las rodillas hacia el pecho, llevándolas lo más cerca posible de los codos",
+    "Baja lentamente las piernas de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "brazo colgado flexionado rodilla piernas"
+  ],
+  "sourceHash": {
+    "name": "e043f9832f95a6fe5d5af1edf17ecd7af4806277c98b2ce54670540fbdc81800",
+    "instructions": "6c9ab4a2bf2d1eb416bb12e808e65020d26fef1063ea2504054cd894698395b8"
+  }
+}

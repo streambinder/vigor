@@ -1,0 +1,16 @@
+{
+  "name": "Peso muerto rumano a una pierna con landmine",
+  "instructions": [
+    "Sujeta la barra con una mano, manteniendo el peso cerca del cuerpo.",
+    "Mantén el equilibrio sobre la pierna del mismo lado.",
+    "Lleva las caderas atrás con la espalda plana mientras haces bisagra hacia adelante, extendiendo la pierna libre atrás.",
+    "Vuelve a estar de pie y aprieta los glúteos en el bloqueo."
+  ],
+  "aliases": [
+    "landmine unilateral pierna rumano peso muerto"
+  ],
+  "sourceHash": {
+    "name": "bca1638ee1f1d7768ddcafd80a1ba49f919d80522c863146c4ad750c3a89bf1e",
+    "instructions": "1436e3b525394c84c70ec3b8e9da5a2ff9c90ab137b3c7d2391db1f6b83b250a"
+  }
+}

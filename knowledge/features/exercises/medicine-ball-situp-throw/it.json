@@ -1,0 +1,13 @@
+{
+  "name": "Sit-up con lancio con palla medica",
+  "instructions": [
+    "Sdraiati sulla schiena tenendo la palla al petto.",
+    "Alzati in sit-up in modo esplosivo con il petto in fuori, lanciando la palla a un partner o contro un muro.",
+    "Prendi la palla.",
+    "Torna giù, controllando il ritorno al pavimento."
+  ],
+  "sourceHash": {
+    "name": "df27d465370db508e14cfb91a3d5fea891f002c6194db20102a4127cf89ac6a4",
+    "instructions": "7b4f2f81e4568e2e4ab8f3981c0bc15e2db5ad9da387a408bcc19b540d8bb29f"
+  }
+}

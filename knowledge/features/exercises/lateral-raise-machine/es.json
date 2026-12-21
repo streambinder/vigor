@@ -1,0 +1,17 @@
+{
+  "name": "Máquina de elevación lateral",
+  "instructions": [
+    "Ajusta la altura del asiento para que las almohadillas queden contra la parte superior de los brazos.",
+    "Siéntate erguido con la espalda contra la almohadilla y agarra los agarres.",
+    "Eleva los brazos hacia los lados empujando contra las almohadillas, guiando con los codos en lugar de con las manos, hasta que los brazos queden paralelos al suelo.",
+    "Aprieta en la posición superior y mantén brevemente.",
+    "Baja con control de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "lateral elevación máquina"
+  ],
+  "sourceHash": {
+    "name": "2d095797a99538f2414f35bb6af78a7dabf3c6bf3c709be21e05f53105bc76ab",
+    "instructions": "2f3256ab2e4b7d0c356628a8317c462375e590a4cec33cc81f26313ffc546c47"
+  }
+}

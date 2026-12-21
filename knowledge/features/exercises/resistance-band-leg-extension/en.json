@@ -1,0 +1,32 @@
+{
+  "id": "resistance-band-leg-extension",
+  "name": "Resistance Band Leg Extension",
+  "equipment": [
+    "resistance band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Attach the resistance band to a sturdy anchor point and secure it around your ankle.",
+    "Stand facing the anchor point with your feet shoulder-width apart.",
+    "Keeping your core engaged and your upper body stable, extend your leg straight out in front of you without hyperextending your knee.",
+    "Pause for a moment at the top and squeeze your quads.",
+    "Slowly return your leg to the starting position, controlling the descent.",
+    "Switch legs and repeat."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

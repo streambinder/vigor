@@ -1,0 +1,32 @@
+{
+  "id": "triceps-stretch",
+  "name": "Triceps Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Stand or sit upright with your back straight.",
+    "Extend one arm overhead, bending it at the elbow.",
+    "Place your opposite hand on the bent elbow and gently pull it towards your head.",
+    "Hold the stretch for 15-30 seconds, feeling a gentle stretch in your triceps.",
+    "Release the stretch and repeat on the other arm."
+  ],
+  "difficulty": 30,
+  "is_mobility": true,
+  "mode": "duration"
+}

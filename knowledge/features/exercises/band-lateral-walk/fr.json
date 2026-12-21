@@ -1,0 +1,16 @@
+{
+  "name": "Marche latérale avec élastique",
+  "instructions": [
+    "Placez l'élastique autour des jambes au-dessus des genoux",
+    "Fléchissez légèrement les genoux en position athlétique",
+    "Faites un pas de côté en maintenant la tension sur l'élastique",
+    "Terminez les pas puis inversez la direction"
+  ],
+  "aliases": [
+    "élastique latéral marche"
+  ],
+  "sourceHash": {
+    "name": "533acb00593578a4ae7a12c6411e25b4babdd9b80e3ed27950d0aa080031d10e",
+    "instructions": "cca4d42b120b40c899f70790e414704801ae2a49e4b87417057210f8fb01ffd2"
+  }
+}

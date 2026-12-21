@@ -1,0 +1,17 @@
+{
+  "name": "Pullover com Braços Retos com Haltere",
+  "instructions": [
+    "Deite-se reto em um banco com a cabeça em uma extremidade e os pés firmemente apoiados no chão",
+    "Segure um haltere com as duas mãos e estenda os braços retos acima do peitoral",
+    "Mantendo os braços retos, abaixe lentamente o haltere atrás da cabeça em um movimento em arco",
+    "Faça uma pausa por um momento, depois levante o haltere de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter reto braço pullover"
+  ],
+  "sourceHash": {
+    "name": "6dfbc19c4f2cf5d967aaef533e2a17e5ee69a911b90ac46ee514352c688eb7f1",
+    "instructions": "365e2ca3a077817e7b5a8cf1278db262dfa72a5119ebb5d0d48efdeacff9bb4f"
+  }
+}

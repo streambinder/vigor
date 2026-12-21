@@ -1,0 +1,16 @@
+{
+  "name": "Extension triceps au-dessus de la tête assis avec barre",
+  "instructions": [
+    "Asseyez-vous sur un banc, le dos droit et les pieds à plat au sol.",
+    "Tenez une barre en prise en pronation, les mains écartées à largeur d'épaules, et levez-la au-dessus de la tête.",
+    "Abaissez la barre derrière la tête avec contrôle en fléchissant les coudes, en gardant le haut des bras près de la tête.",
+    "Faites une pause un instant, puis tendez les bras pour relever la barre au-dessus de la tête, en contractant fort les triceps en extension complète."
+  ],
+  "aliases": [
+    "barre assis au-dessus de la tête triceps extension"
+  ],
+  "sourceHash": {
+    "name": "f8babef1d0de488d2ba8d5958aa7aa307b089b4ac433c49a2c534f051f94e240",
+    "instructions": "6cdc13d85d28f0d7b1bbcf848c4c8d2a1616897fee20c562b53a020326bc43e0"
+  }
+}

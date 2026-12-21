@@ -1,0 +1,16 @@
+{
+  "name": "Épaulé kettlebell depuis le sol",
+  "instructions": [
+    "Commencer avec le kettlebell au sol et adopter une bonne charnière aux hanches.",
+    "Pousser de façon explosive avec vos hanches pour épauler le kettlebell depuis un arrêt complet, en le gardant près de votre corps.",
+    "Le réceptionner en position rack.",
+    "Le reposer au sol à chaque répétition, en gardant une bonne mécanique de charnière aux hanches."
+  ],
+  "aliases": [
+    "kettlebell mort épaulé"
+  ],
+  "sourceHash": {
+    "name": "ebb6aaaee4dcdd050d027a5da5a57b603c496ac8b1b68990c2cf6fb942099f92",
+    "instructions": "db5349fe941fcba74d52d9155138a66ba6f4872353360bb0642042dc28f79261"
+  }
+}

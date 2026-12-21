@@ -1,0 +1,18 @@
+{
+  "name": "Push press kettlebell double",
+  "instructions": [
+    "Commencer debout, pieds écartés à largeur d'épaules, tenant un kettlebell dans chaque main à hauteur d'épaule",
+    "Fléchir légèrement vos genoux et engager votre sangle abdominale",
+    "Initier le mouvement en tendant vos hanches, genoux et chevilles de façon explosive, en poussant les kettlebells au-dessus de la tête",
+    "Quand les kettlebells atteignent le haut, les pousser complètement au-dessus de la tête, en verrouillant vos bras",
+    "Redescendre les kettlebells à la position de départ en fléchissant vos coudes et en les ramenant à hauteur d'épaule",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "kettlebell double poussée développé"
+  ],
+  "sourceHash": {
+    "name": "ef5d17c194455e89d2cd64f1366c1761bb9c121e204a70fdaa420ed722a1701f",
+    "instructions": "12241d00c5d597f4dd028b7bf50d92283f3de334fc81c8de9ac0e3330bbf04bc"
+  }
+}

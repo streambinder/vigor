@@ -1,0 +1,31 @@
+{
+  "id": "dumbbell-waiter-curl",
+  "name": "Dumbbell Waiter Curl",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Hold the top of one dumbbell with both palms under the plate.",
+    "Keep your elbows pinned close to your body at your sides.",
+    "Curl the dumbbell toward your chin without swinging the weight.",
+    "Squeeze at the top.",
+    "Lower the dumbbell with control."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

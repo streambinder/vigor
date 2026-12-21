@@ -1,0 +1,16 @@
+{
+  "name": "Elevação Y com Halteres",
+  "instructions": [
+    "Segure halteres ao lado do corpo ou deite-se no banco inclinado",
+    "Eleve os braços em formato de Y",
+    "Polegares apontando para cima",
+    "Baixe com controle"
+  ],
+  "aliases": [
+    "halter y elevação"
+  ],
+  "sourceHash": {
+    "name": "542ef10e64cd2a2987e49fdc1eb862169d2db6a3401a92d7f055efcaba8b49ea",
+    "instructions": "027731f2f29c68723ab444a25017a95f71536b7420eae4964a22a5c6e04faabf"
+  }
+}

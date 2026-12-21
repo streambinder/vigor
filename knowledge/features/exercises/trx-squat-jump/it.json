@@ -1,0 +1,16 @@
+{
+  "name": "Squat jump TRX",
+  "instructions": [
+    "Tieni le maniglie TRX e scendi in squat, spingendo le ginocchia in fuori sopra le punte dei piedi con petto in fuori e core contratto.",
+    "Usa le cinghie per l'equilibrio, non per tirarti su.",
+    "Spingi con tutto il piede e salta in alto in modo esplosivo dalla posizione bassa.",
+    "Atterra dolcemente e scendi immediatamente nella ripetizione successiva."
+  ],
+  "aliases": [
+    "trx squat salto"
+  ],
+  "sourceHash": {
+    "name": "c609a9b951680991f1fb3348de21b28e16711e872c9d6db071a2bfbab75fff63",
+    "instructions": "e57322ee5d787da66f444b1a07068f5e6dae9d062084304669668f2c1f073997"
+  }
+}

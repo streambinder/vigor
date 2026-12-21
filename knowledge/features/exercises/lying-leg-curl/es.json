@@ -1,0 +1,16 @@
+{
+  "name": "Curl femoral tumbado",
+  "instructions": [
+    "Túmbate boca abajo con los tobillos bajo la almohadilla.",
+    "Lleva los talones hacia los glúteos sin balancear el peso.",
+    "Mantén las caderas abajo durante todo el movimiento y aprieta en la parte superior.",
+    "Baja con control."
+  ],
+  "aliases": [
+    "tumbado pierna curl"
+  ],
+  "sourceHash": {
+    "name": "c505f766a5373375057d6c5dae9cf0f544d19b8be41b3ab1b6ce704e75905097",
+    "instructions": "f2f277229b9577ca9c1505c2f2af4377f6b155ab6d595e5c14fb3ac5853c4253"
+  }
+}

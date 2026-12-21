@@ -1,0 +1,17 @@
+{
+  "name": "L-Klimmzug",
+  "instructions": [
+    "Greife die Klimmzugstange im Obergriff, etwas weiter als schulterbreit auseinander.",
+    "Hänge im Dead Hang mit vollständig gestreckten Armen und geradem Körper.",
+    "Aktiviere deine Lats und deinen Bizeps, um deinen Körper zur Stange hochzuziehen, ziehe deine Ellenbogen nach unten und hinten und halte sie eng am Körper.",
+    "Ziehe weiter, bis dein Kinn über der Stange ist.",
+    "Halte oben kurz inne und senke deinen Körper dann langsam und kontrolliert zurück zur Startposition ab."
+  ],
+  "aliases": [
+    "l Zug hoch"
+  ],
+  "sourceHash": {
+    "name": "cb0eee656f80a331a808264a6b55fc87be6a3136c56e694837da68de8e39f3fc",
+    "instructions": "8ba71c3f0ed0f19d104aa114943b07dc7aabc4dcb4cbf41f64375462012591c6"
+  }
+}

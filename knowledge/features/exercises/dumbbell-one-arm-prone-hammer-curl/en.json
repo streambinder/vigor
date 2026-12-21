@@ -1,0 +1,32 @@
+{
+  "id": "dumbbell-one-arm-prone-hammer-curl",
+  "name": "Dumbbell One Arm Prone Hammer Curl",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie face down on a flat bench with a dumbbell in one hand, palm facing your body and arm fully extended.",
+    "Keep your upper arm stationary with your elbow pinned at your side and curl the dumbbell toward your shoulder without swinging it, contracting your biceps.",
+    "Pause and squeeze at the top, then slowly lower the dumbbell back to the starting position.",
+    "Repeat, then switch arms."
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps"
+}

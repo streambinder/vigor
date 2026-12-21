@@ -1,0 +1,35 @@
+{
+  "id": "cable-crossover",
+  "name": "Cable Crossover",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "chest"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Set both cable pulleys to the highest position and attach single handles",
+    "Grasp a handle in each hand and stand in the center of the cable machine",
+    "Step forward slightly and stagger your stance for balance",
+    "With a slight bend in your elbows, bring your hands together in a wide arc in front of your chest",
+    "Squeeze your chest muscles at the bottom of the movement",
+    "Slowly return to the starting position, feeling a stretch in your chest",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "either"
+}

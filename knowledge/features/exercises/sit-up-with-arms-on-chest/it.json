@@ -1,0 +1,17 @@
+{
+  "name": "Sit-up con le braccia sul petto",
+  "instructions": [
+    "Sdraiati sulla schiena con le ginocchia piegate e i piedi appoggiati al suolo",
+    "Incrocia le braccia sul petto",
+    "Contraendo gli addominali, solleva la parte superiore del corpo dal suolo verso le ginocchia",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente la parte superiore del corpo tornando alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "seduta su braccia petto"
+  ],
+  "sourceHash": {
+    "name": "db85e89efe4802040449b3e8bb814c0b19a1b62cec7f0f654f9f2f2d88b3bd9c",
+    "instructions": "1502fcce2ddcbda00988b68503f93916da7df39492caf92f0dad6f9dfac84a08"
+  }
+}

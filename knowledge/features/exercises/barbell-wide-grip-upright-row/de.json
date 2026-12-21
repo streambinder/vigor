@@ -1,0 +1,16 @@
+{
+  "name": "Langhantel Aufrechtes Rudern mit weitem Griff",
+  "instructions": [
+    "Stelle dich mit deinen Füßen schulterbreit auseinander und halte eine Langhantel im Obergriff, die Hände weiter als schulterbreit auseinander.",
+    "Lasse die Langhantel vor deinen Oberschenkeln hängen, die Arme vollständig gestreckt, und halte deine Brust aufrecht.",
+    "Halte deinen Rücken gerade, atme aus und hebe die Langhantel gerade zu deinem Kinn hoch, wobei du mit deinen Ellenbogen führst.",
+    "Mache oben eine Pause und ziehe deine Schulterblätter zusammen, dann atme ein und senke die Langhantel langsam kontrolliert zurück ab."
+  ],
+  "aliases": [
+    "Langhantel breit Griff aufrecht Rudern"
+  ],
+  "sourceHash": {
+    "name": "d41d75e3a0c617651777cdc56d83f6d9e495096a40486980b894371b1ffe08c8",
+    "instructions": "d1b6e6ddae9c73a233b52077f81e3b100499d6a34d614f51fff1cdb65985728c"
+  }
+}

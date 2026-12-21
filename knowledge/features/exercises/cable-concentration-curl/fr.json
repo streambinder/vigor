@@ -1,0 +1,17 @@
+{
+  "name": "Curl concentré à la poulie",
+  "instructions": [
+    "Asseyez-vous sur un banc ou une chaise, les pieds à plat au sol et les genoux légèrement fléchis.",
+    "Tenez la poignée du câble avec une prise en supination et posez votre coude contre l'intérieur de votre cuisse.",
+    "En gardant le haut du bras immobile, expirez et fléchissez la poignée vers votre épaule sans balancer, en contractant vos biceps.",
+    "Faites une pause et contracter fort en haut, puis inspirez et abaissez lentement la poignée jusqu'à la position de départ.",
+    "Terminez vos répétitions, puis changez de bras."
+  ],
+  "aliases": [
+    "poulie concentration curl"
+  ],
+  "sourceHash": {
+    "name": "0f6d35e77ae4fa19f4f3fc24df9a9fe1f83307a1f678b9a66f15685313bcd33e",
+    "instructions": "85c868c46ceeb6a577daa38ecb17f70122fb8c33af14f5617e812b2d2142bbcf"
+  }
+}

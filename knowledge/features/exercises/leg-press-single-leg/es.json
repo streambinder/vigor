@@ -1,0 +1,16 @@
+{
+  "name": "Prensa de piernas a una pierna",
+  "instructions": [
+    "Siéntate en la prensa de piernas con un pie en la plataforma y la zona lumbar contra la almohadilla.",
+    "Baja el peso flexionando la rodilla, empujando la rodilla hacia afuera.",
+    "Empuja con el pie para extender la pierna, deteniéndote antes de que la rodilla se bloquee completamente.",
+    "Completa tus repeticiones, luego cambia de pierna."
+  ],
+  "aliases": [
+    "pierna press unilateral pierna"
+  ],
+  "sourceHash": {
+    "name": "d5183d0b8d59291a11d67940ba14459233bcf0f1d7bccc6f62bea6c5a62b8d8c",
+    "instructions": "71929954b7987712393134c417297b6fef9e8bad47b09dff89f2612d3c7895af"
+  }
+}

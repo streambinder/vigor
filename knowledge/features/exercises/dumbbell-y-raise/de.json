@@ -1,0 +1,16 @@
+{
+  "name": "Kurzhantel Y Raise",
+  "instructions": [
+    "Halte Kurzhanteln seitlich am Körper oder liege auf einer Schrägbank",
+    "Hebe die Arme in Y-Form nach oben",
+    "Daumen zeigen nach oben",
+    "Senke kontrolliert ab"
+  ],
+  "aliases": [
+    "Kurzhantel y Heben"
+  ],
+  "sourceHash": {
+    "name": "542ef10e64cd2a2987e49fdc1eb862169d2db6a3401a92d7f055efcaba8b49ea",
+    "instructions": "027731f2f29c68723ab444a25017a95f71536b7420eae4964a22a5c6e04faabf"
+  }
+}

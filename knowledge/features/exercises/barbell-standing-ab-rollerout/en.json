@@ -1,0 +1,34 @@
+{
+  "id": "barbell-standing-ab-rollerout",
+  "name": "Barbell Standing Ab Rollerout",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand upright with your feet shoulder-width apart and hold the barbell with both hands in front of your thighs",
+    "Engage your core and slowly roll the barbell down towards the ground, keeping your back straight and your arms extended",
+    "Continue rolling the barbell forward until your body is fully extended and your hands are directly above your head",
+    "Pause for a moment, then slowly roll the barbell back towards your thighs, maintaining control and keeping your core engaged",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

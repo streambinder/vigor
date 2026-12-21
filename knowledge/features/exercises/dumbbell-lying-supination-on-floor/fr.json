@@ -1,0 +1,17 @@
+{
+  "name": "Supination couché au sol avec haltères",
+  "instructions": [
+    "Allongez-vous à plat sur le dos au sol, jambes tendues et bras le long du corps, en tenant un haltère dans chaque main",
+    "Faites pivoter vos paumes vers le haut, en gardant les coudes près du corps",
+    "Faites lentement un curl avec les haltères vers vos épaules, en contractant fort vos avant-bras",
+    "Faites une pause un instant en haut, puis abaissez lentement les haltères pour revenir à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère allongé supination sol"
+  ],
+  "sourceHash": {
+    "name": "a4aa9af5d68b284fc5395e5c164ebc0727903fb58fdd936e6c41b7e0aa60ddff",
+    "instructions": "dd81f4e23b2c4b186c72f5722598d3052df7d8cb874ddb4958b58e6b6a524a3e"
+  }
+}

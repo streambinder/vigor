@@ -1,0 +1,16 @@
+{
+  "name": "Liegestütz mit engem Griff von Kurzhanteln",
+  "instructions": [
+    "Beginne in einer Liegestützposition mit deinen Händen eng zusammen, direkt unter deinen Schultern.",
+    "Halte eine Kurzhantel in jeder Hand, lege sie auf dem Boden ab und halte deinen Körper in einer geraden Linie.",
+    "Senke deinen Körper zum Boden, indem du deine Ellenbogen beugst und sie eng seitlich am Körper hältst, bis deine Brust den Boden berührt.",
+    "Drücke über deine Handflächen, um deine Arme zu strecken und zur Startposition zurückzukehren."
+  ],
+  "aliases": [
+    "Drücken hoch eng Griff Kurzhantel"
+  ],
+  "sourceHash": {
+    "name": "e541c452d36f4b5b67f0f2dfce9eccd1dc37faa13eba87b02d6c5889e7b8d562",
+    "instructions": "bb7f7d8be053feb4482d6e9450d0f60be6b9ce5e1ae86fa9f121cd4c8d4aa2e4"
+  }
+}

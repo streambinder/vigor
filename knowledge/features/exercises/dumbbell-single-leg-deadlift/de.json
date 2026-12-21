@@ -1,0 +1,18 @@
+{
+  "name": "Einbeiniges Kreuzheben mit Kurzhantel",
+  "instructions": [
+    "Stehe mit den Füßen hüftbreit auseinander und halte eine Kurzhantel in deiner rechten Hand.",
+    "Verlagere dein Gewicht auf dein linkes Bein und hebe deinen rechten Fuß leicht vom Boden ab.",
+    "Halte deinen Rücken flach und deine Hüften parallel zum Boden, beuge dich aus der Hüfte und senke die Kurzhantel zum Boden.",
+    "Strecke gleichzeitig dein rechtes Bein gerade hinter dir aus und halte eine leichte Beugung in deinem linken Knie.",
+    "Senke die Kurzhantel, bis dein Oberkörper und dein rechtes Bein parallel zum Boden sind.",
+    "Mache eine Pause und spanne dann deine Glutes und Hamstrings an, um zur Startposition zurückzukehren. Wiederhole, dann wechsle die Seite."
+  ],
+  "aliases": [
+    "Kurzhantel einseitig Bein Kreuzheben"
+  ],
+  "sourceHash": {
+    "name": "67aa5d06cb321eb47fdd5d9c0b9c31139d32e37984d2e14465b25064045669c2",
+    "instructions": "b82e9f070d6e046e925898e90987c41caf600f1886b91b57dd3dfc3237dcafaa"
+  }
+}

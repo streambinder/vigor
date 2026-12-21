@@ -1,0 +1,15 @@
+{
+  "name": "Ski-Step",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander",
+    "Beuge deine Knie leicht und Halte deinen Rücken gerade",
+    "Springe nach rechts, lande auf deinem rechten Fuß, während du dein linkes Bein hinter dein rechtes Bein schwingst",
+    "Springe sofort nach links, lande auf deinem linken Fuß, während du dein rechtes Bein hinter dein linkes Bein schwingst",
+    "Wechsle weiter die Sprünge von Seite zu Seite und ahme eine Skibewegung nach",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "sourceHash": {
+    "name": "4f6d753f0b2859f85ed8a95e88e3717b26c7f9ce00437761916c33055f8341c8",
+    "instructions": "e0efeaa8523e506bb20d55d4239156489d77cd332c018ab68c1de8215236b66a"
+  }
+}

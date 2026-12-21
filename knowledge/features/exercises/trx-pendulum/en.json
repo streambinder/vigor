@@ -1,0 +1,30 @@
+{
+  "id": "trx-pendulum",
+  "name": "TRX Pendulum",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Start in TRX plank position with feet in straps",
+    "Keep legs together and swing them to one side",
+    "Control the movement and swing to the other side",
+    "Keep upper body stable throughout"
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "either"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "March sit (muro)",
+  "instructions": [
+    "Stai in piedi con la schiena contro un muro e i piedi a larghezza anche",
+    "Fai scorrere lentamente la schiena giù lungo il muro finché le ginocchia non sono piegate a un angolo di 90 gradi",
+    "Solleva il piede destro da terra e porta il ginocchio verso il petto",
+    "Abbassa di nuovo il piede destro e solleva il piede sinistro da terra, portando il ginocchio verso il petto",
+    "Continua ad alternare il sollevamento del piede destro e sinistro per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "marcia seduta muro"
+  ],
+  "sourceHash": {
+    "name": "ce36b3891f200c7b538a500faf83a6c60f93cdc3ca3eafba5f00be1205893065",
+    "instructions": "9cfdfed3f9743da456472dbfa75839f5b544b1459ce4a9bfdcf7950285efc213"
+  }
+}

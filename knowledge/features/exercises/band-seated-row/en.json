@@ -1,0 +1,30 @@
+{
+  "id": "band-seated-row",
+  "name": "Band Seated Row",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "back"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit with legs extended and the band around your feet, keeping your chest tall.",
+    "Hold the handles with arms extended.",
+    "Pull the handles to the sides of your ribs, squeezing your shoulder blades together.",
+    "Extend your arms with control."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

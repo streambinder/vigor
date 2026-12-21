@@ -1,0 +1,16 @@
+{
+  "name": "Remada na máquina de polia",
+  "instructions": [
+    "Sente-se na máquina de remo com os pés na plataforma e o peito alto.",
+    "Puxe a manopla até o tronco.",
+    "Contraia as escápulas uma contra a outra.",
+    "Controle o retorno ao estender os braços."
+  ],
+  "aliases": [
+    "cabo máquina remada"
+  ],
+  "sourceHash": {
+    "name": "c1886637f885bcbe936e86957b2b8055628f88ac9dcb143ba09c0b61e2b65989",
+    "instructions": "37bddd832d1b12a3c5c3d8404157384371f3c82fda17c0c1c0032371c4f9877b"
+  }
+}

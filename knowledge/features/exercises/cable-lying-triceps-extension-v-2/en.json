@@ -1,0 +1,31 @@
+{
+  "id": "cable-lying-triceps-extension-v-2",
+  "name": "Cable Lying Triceps Extension V. 2",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Attach a rope handle to a low pulley cable machine.",
+    "Lie down on a flat bench facing up, with your head towards the cable machine.",
+    "Grasp the rope handle with both hands, palms facing each other, and extend your arms straight up over your chest.",
+    "Keeping your upper arms stationary, slowly lower the rope handle towards your forehead by bending your elbows, controlling the return.",
+    "Pause for a moment at the bottom, then extend your arms back up to the starting position, squeezing your triceps at full extension."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "smith-machine-romanian-deadlift",
+  "name": "Smith Machine Romanian Deadlift",
+  "equipment": [
+    "smith machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "back",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "back",
+    "legs"
+  ],
+  "instructions": [
+    "Hold the bar at your hips in the Smith machine.",
+    "Hinge forward by pushing your hips back with a flat back, keeping the bar close to your body.",
+    "Lower until you feel a stretch in your hamstrings.",
+    "Drive your hips forward to return, squeezing your glutes at lockout."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

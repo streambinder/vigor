@@ -1,0 +1,31 @@
+{
+  "id": "kneeling-push-up",
+  "name": "Kneeling Push-Up",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Kneel on the ground with your hands shoulder-width apart and fingers pointing forward.",
+    "Extend your legs behind you, resting on the balls of your feet, so your body forms a straight line from head to heels.",
+    "Engage your core and keep your body in a straight line as you lower by bending your elbows, keeping them close to your sides at about 45 degrees.",
+    "Lower until your chest is just above the ground, then push back up to the starting position by straightening your arms."
+  ],
+  "difficulty": 20,
+  "is_mobility": false,
+  "mode": "reps"
+}

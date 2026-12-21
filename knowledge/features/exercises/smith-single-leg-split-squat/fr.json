@@ -1,0 +1,17 @@
+{
+  "name": "Split squat Smith à une jambe",
+  "instructions": [
+    "Tenez-vous debout devant la machine Smith, pieds écartés à largeur d'épaules, et tenez la barre pour la stabilité.",
+    "Placez un pied derrière vous sur un banc ou un step, orteils pointant vers l'avant.",
+    "Gardez la poitrine sortie, la sangle abdominale gainée et le dos droit en fléchissant le genou avant et en descendant en fente, en poussant le genou vers l'extérieur au-dessus des orteils.",
+    "Marquez une pause un instant en bas.",
+    "Poussez dans tout le pied avant, en poussant dans le talon, pour revenir à la position de départ, puis changez de jambe après vos répétitions."
+  ],
+  "aliases": [
+    "smith unilatéral jambe fendu squat"
+  ],
+  "sourceHash": {
+    "name": "8a3ae9a2e0f743460bca2f03c55cb7c6c108d94e50170dd6f2e4c5b702452ad3",
+    "instructions": "f307c6d1788bfa6cd8b2db3cf95c5797f5f1377f9bc73a1e51f26e5778bb0829"
+  }
+}

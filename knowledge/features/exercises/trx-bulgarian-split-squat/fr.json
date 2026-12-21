@@ -1,0 +1,16 @@
+{
+  "name": "Squat bulgare TRX",
+  "instructions": [
+    "Placez votre pied arrière dans la sangle TRX derrière vous.",
+    "Sautez votre pied avant en avant en position fendue, en gardant la poitrine sortie et la sangle abdominale gainée.",
+    "Descendez jusqu'à ce que votre cuisse avant soit parallèle au sol, en poussant votre genou vers l'extérieur au-dessus de vos orteils.",
+    "Poussez dans votre talon avant pour revenir."
+  ],
+  "aliases": [
+    "trx bulgarian fendu squat"
+  ],
+  "sourceHash": {
+    "name": "1d590faaa10962d74ba3517151e8e51d35b65d5be3bcc3740376d39afa56d846",
+    "instructions": "da24af4613a705f0ba89c689a7d493c8d50113944e9dac17bdf82fb4dc9a1ab5"
+  }
+}

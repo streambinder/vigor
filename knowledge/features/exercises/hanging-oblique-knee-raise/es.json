@@ -1,0 +1,17 @@
+{
+  "name": "Elevación oblicua de rodillas colgado",
+  "instructions": [
+    "Cuélgate de una barra de dominadas con los brazos totalmente extendidos y las palmas orientadas hacia afuera",
+    "Activa el core y levanta las rodillas hacia el pecho, girando el torso hacia un lado mientras lo haces",
+    "Haz una pausa por un momento arriba, luego baja lentamente las piernas de vuelta a la posición inicial",
+    "Repite en el otro lado, girando el torso en la dirección opuesta",
+    "Continúa alternando lados el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "colgado oblicuo rodilla elevación"
+  ],
+  "sourceHash": {
+    "name": "626e0573b4977da5fd0e8492e783ed391a0d390af33a1a92384d9788cfd507cc",
+    "instructions": "7e1de9bfa6c02e38c746b7a84940695a00467c8f43ce7013035dc1c6aaf4cb10"
+  }
+}

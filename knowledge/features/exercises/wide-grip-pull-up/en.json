@@ -1,0 +1,38 @@
+{
+  "id": "wide-grip-pull-up",
+  "name": "Wide Grip Pull-Up",
+  "equipment": [
+    "pull-up bar"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms",
+    "shoulders",
+    "core"
+  ],
+  "instructions": [
+    "Hang from a pull-up bar in a dead hang, palms facing away from you and hands wider than shoulder-width apart.",
+    "Engage your core and squeeze your shoulder blades together.",
+    "Pull your body up toward the bar, driving your elbows down toward your hips, until your chin is above the bar.",
+    "Lower your body back down to the starting position with control."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps",
+  "patterns": [
+    "overhead-hanging"
+  ]
+}

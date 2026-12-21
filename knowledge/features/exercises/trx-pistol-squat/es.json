@@ -1,0 +1,16 @@
+{
+  "name": "Sentadilla pistol en TRX",
+  "instructions": [
+    "Sujeta los agarres del TRX y ponte de pie sobre una pierna, manteniendo el pecho erguido y el core activado.",
+    "Extiende la pierna libre al frente.",
+    "Baja a una sentadilla a una pierna lo más profundo posible, empujando la rodilla hacia fuera sobre los dedos de los pies y presionando con todo el pie.",
+    "Usa las correas como ayuda para el equilibrio según lo necesites."
+  ],
+  "aliases": [
+    "trx pistol sentadilla"
+  ],
+  "sourceHash": {
+    "name": "7a43ac74f7533aa0458327c59276a59126ebafe724d5d7284d526d6f36b616f4",
+    "instructions": "4b998b19ef1009e579b6f0cb4ef7374f21c50e917a3886c39f2b729dd0db85a8"
+  }
+}

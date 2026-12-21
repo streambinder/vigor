@@ -1,0 +1,17 @@
+{
+  "name": "Curl alla panca Scott con bilanciere",
+  "instructions": [
+    "Siediti su una panca Scott con la parte superiore delle braccia appoggiata sul cuscinetto e il petto contro il supporto.",
+    "Afferra il bilanciere con presa supina, leggermente più larga della larghezza spalle.",
+    "Mantenendo la parte superiore delle braccia ferma, espira e solleva il bilanciere verso le spalle senza oscillare il peso.",
+    "Fai una pausa per un momento in alto, contraendo i bicipiti.",
+    "Inspira e abbassa lentamente il bilanciere fino alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere preacher curl"
+  ],
+  "sourceHash": {
+    "name": "dea1b12ba949eeb7f41a5ada86f88051b9afa43bb2e51481980efaa86bd7f06e",
+    "instructions": "c15adc0765db466a42796050adb71030e806a4588197fc7d7adfbcac6ea4fb29"
+  }
+}

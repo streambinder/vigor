@@ -1,0 +1,17 @@
+{
+  "name": "Développé militaire debout Smith",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules et genoux légèrement fléchis, en gainant la sangle abdominale et en contractant fort les fessiers.",
+    "Saisissez la barre en prise en pronation, légèrement plus écartée que la largeur d'épaules.",
+    "Soulevez la barre du rack et descendez-la au niveau des épaules, paumes vers l'avant.",
+    "Poussez la barre tout droit vers le haut jusqu'à ce que vos bras soient complètement tendus au-dessus de la tête.",
+    "Marquez une pause un instant en haut, puis abaissez lentement la barre jusqu'au niveau des épaules, en contrôlant la descente."
+  ],
+  "aliases": [
+    "smith debout militaire développé"
+  ],
+  "sourceHash": {
+    "name": "b60b528189f7ea45a64f4a6c202dff6f6ccc1b9fa10e765b70bf7201bce338ff",
+    "instructions": "2028d3b15a83783ee0af2f29a15db70481901d968bcb965a3fb28dbdb84b39a4"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "cable-chest-press-single-arm",
+  "name": "Cable Chest Press Single Arm",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "chest"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Set the cable at chest height.",
+    "Stand in a staggered stance, keep your shoulder blades retracted, and press forward with one arm through your chest.",
+    "Return with control.",
+    "Complete your reps, then switch arms."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

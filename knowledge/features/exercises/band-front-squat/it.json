@@ -1,0 +1,16 @@
+{
+  "name": "Front squat con banda elastica",
+  "instructions": [
+    "Stai in piedi sulla banda elastica e tienila sulle spalle in posizione di front rack, con il petto in fuori e il core contratto.",
+    "Scendi in squat con i gomiti alti, spingendo le ginocchia in fuori sopra le punte dei piedi.",
+    "Mantieni il busto eretto durante tutto il movimento.",
+    "Spingi dai talloni per alzarti in piedi."
+  ],
+  "aliases": [
+    "elastico frontale squat"
+  ],
+  "sourceHash": {
+    "name": "e0f01f3611288b6eff5149bc848552dab91af447adb7617cd2fb4f0c6fa4fba7",
+    "instructions": "fc039227f2d93081a248d8a054752f43e4cf74d20d4ab5f816aac3e8fb13a1aa"
+  }
+}

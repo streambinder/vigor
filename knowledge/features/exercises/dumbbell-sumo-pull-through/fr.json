@@ -1,0 +1,19 @@
+{
+  "name": "Pull through sumo avec haltère",
+  "instructions": [
+    "Tenez-vous debout, les pieds plus écartés qu'à largeur d'épaules, orteils tournés vers l'extérieur",
+    "Tenez un haltère à deux mains devant le corps, bras tendus",
+    "Fléchissez les genoux et abaissez les hanches en position de squat, en gardant le dos droit",
+    "Abaissez l'haltère entre les jambes, en gardant les bras tendus",
+    "Poussez dans les talons et tendez les hanches vers l'avant, en tirant l'haltère vers le haut et devant le corps",
+    "Contractez fort les fessiers en haut du mouvement, puis abaissez l'haltère entre les jambes",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère sumo traction"
+  ],
+  "sourceHash": {
+    "name": "5d59b712c6bd066ad4c877d3644f65d36ce4376bad0689f397c603e0f58d234f",
+    "instructions": "cfca497cd996226fa29ee102ee30709e884f38ba2a2bbc3114968656abcdac32"
+  }
+}

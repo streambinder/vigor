@@ -1,0 +1,19 @@
+{
+  "name": "Figure 8 kettlebell",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules, tenant un kettlebell dans une main",
+    "Fléchir légèrement vos genoux et pencher en avant aux hanches, en gardant le dos droit",
+    "Passer le kettlebell entre vos jambes, en changeant de main quand il atteint l'arrière de vos jambes",
+    "Quand le kettlebell revient en avant, le passer à l'autre main entre vos jambes",
+    "Continuer à passer le kettlebell entre vos jambes en un mouvement en figure 8",
+    "Garder un rythme régulier et engager votre sangle abdominale tout au long de l'exercice",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "kettlebell figure"
+  ],
+  "sourceHash": {
+    "name": "f8d24d7d84112c4755c17fd81d6b4ac7ef76223c0fc870459b3c8827605eba20",
+    "instructions": "c0952b1b6c00fba388f9141a033edd8be8d6963ad94adde27633b4954a2529c3"
+  }
+}

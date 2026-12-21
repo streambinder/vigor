@@ -1,0 +1,30 @@
+{
+  "id": "lever-standing-calf-raise",
+  "name": "Lever Standing Calf Raise",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Adjust the machine to your height and stand with your feet shoulder-width apart.",
+    "Place your shoulders under the pads and hold onto the handles for stability.",
+    "Raise your heels as high as possible by extending your ankles, then pause and squeeze at the top.",
+    "Control the descent as you slowly lower your heels back down to a full stretch at the bottom."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

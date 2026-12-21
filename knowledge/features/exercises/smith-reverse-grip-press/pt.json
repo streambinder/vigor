@@ -1,0 +1,20 @@
+{
+  "name": "Press na máquina Smith com pegada reversa",
+  "instructions": [
+    "Ajuste a altura da barra da máquina Smith no nível do peitoral",
+    "Fique em pé de frente para a barra com os pés afastados na largura dos ombros",
+    "Segure a barra com pegada por cima, mãos um pouco mais afastadas que a largura dos ombros",
+    "Dê um passo para trás e posicione-se com uma leve flexão nos joelhos",
+    "Mantenha o peito alto e o core contraído durante todo o exercício",
+    "Abaixe a barra em direção ao peitoral, mantendo os cotovelos junto ao corpo",
+    "Faça uma pausa por um momento na parte inferior, depois empurre a barra de volta para cima até a posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "smith inverso pegada press"
+  ],
+  "sourceHash": {
+    "name": "c4f8e7144b7dff330c36414517a7d920d7fcf990f0c566a491a1af9e6f78ebcc",
+    "instructions": "94f659163c49a552e25733fa12becd3bbe65478106b97e1a89c1ec1d487ce11d"
+  }
+}

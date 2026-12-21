@@ -1,0 +1,16 @@
+{
+  "name": "Pendule",
+  "instructions": [
+    "Allonge-toi sur le dos avec les jambes levées et les genoux fléchis à 90 degrés",
+    "Garde les épaules à plat au sol",
+    "Abaisse les deux genoux d'un côté en arc contrôlé",
+    "Reviens au centre et abaisse de l'autre côté"
+  ],
+  "aliases": [
+    "pendule"
+  ],
+  "sourceHash": {
+    "name": "0ea95b826d8d13a5521d55f45b278561ca78d59a882b25a7da74a741b3b30ba8",
+    "instructions": "6df2f6d9ae4970b928c5949c7a45db1d701268c36bde19f8382c7439754d0be3"
+  }
+}

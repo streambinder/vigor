@@ -1,0 +1,16 @@
+{
+  "name": "Flexión lateral con mancuerna",
+  "instructions": [
+    "Ponte de pie erguido con los pies a la anchura de los hombros y sostén una mancuerna en una mano, dejándola colgar a tu lado",
+    "Manteniendo la espalda recta y el core activado, inclínate lentamente de lado por la cintura hacia el lado opuesto de la mancuerna, bajando el peso tan lejos como puedas cómodamente",
+    "Haz una pausa por un momento, luego vuelve lentamente a la posición inicial",
+    "Repite el número deseado de repeticiones, luego cambia de lado y repite"
+  ],
+  "aliases": [
+    "mancuerna lateral flexión"
+  ],
+  "sourceHash": {
+    "name": "aa026b0ccf2d6d13b4f3de4ee1acfe27c543fd5006a58f279f9e111151d8a0b6",
+    "instructions": "f7e99405708eea78d2a6ea7066268d48045781e45abdf4d48a5ea27c72a4cc70"
+  }
+}

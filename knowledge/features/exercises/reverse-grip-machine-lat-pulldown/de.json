@@ -1,0 +1,17 @@
+{
+  "name": "Latzugmaschine im Untergriff",
+  "instructions": [
+    "Stelle die Sitzhöhe ein und positioniere dich mit den Knien unter den Polstern und den Füßen flach auf dem Boden.",
+    "Greife die Griffe im Untergriff, etwas mehr als schulterbreit auseinander.",
+    "Sitze aufrecht mit Brust raus, Schultern zurück und einer leichten Wölbung im unteren Rücken, lehne dich leicht zurück.",
+    "Ziehe die Griffe zu deiner oberen Brust herunter und ziehe deine Schulterblätter zusammen.",
+    "Mache unten eine Pause und spanne deine Lats an, löse dann langsam die Griffe zurück in die Startposition."
+  ],
+  "aliases": [
+    "umgekehrt Griff Maschine Lat Latzug"
+  ],
+  "sourceHash": {
+    "name": "64515a9a97c3ec0ed29673b3a91c95adc2bba82fc092db3a1c243abb3b58bd33",
+    "instructions": "f802f82dac2f809d4c38870ab9bab33841bd1e32cff0eb004d186412cba04d9e"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Développé couché avec rotation avec haltères",
+  "instructions": [
+    "Allongez-vous à plat sur un banc, les pieds à plat au sol, le dos appuyé contre le banc et les omoplates rétractées.",
+    "Tenez un haltère dans chaque main en prise en pronation, paumes tournées vers l'extérieur, et tendez les bras directement au-dessus de la poitrine avec une légère flexion des coudes.",
+    "Abaissez les haltères vers la poitrine, coudes à 45 degrés et près du corps, en tournant les poignets de façon à ce que les paumes soient face à vous en bas.",
+    "Faites une pause un instant en bas.",
+    "Poussez les haltères pour revenir à la position de départ, en poussant avec la poitrine et en tournant les poignets dans l'autre sens de façon à ce que les paumes soient tournées vers l'extérieur."
+  ],
+  "aliases": [
+    "haltère avec rotation banc développé"
+  ],
+  "sourceHash": {
+    "name": "3f3ed1ed6d35a56156933844775914e2b21bd2457c3401f98774a0aacbabe67a",
+    "instructions": "e3e8e2235b46fe04eb70fb5ed53c68bd00425b486de1a6adf99863430b3ddaa9"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "kettlebell-alternating-row",
+  "name": "Kettlebell Alternating Row",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, knees slightly bent, holding a kettlebell in each hand with your palms facing your body.",
+    "Bend forward at the hips, keeping your back straight, chest tall, and core engaged.",
+    "Pull one kettlebell up toward your chest, keeping your elbow close to your body and squeezing your shoulder blades together.",
+    "Lower the kettlebell back down with control and repeat with the other arm, continuing to alternate arms."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

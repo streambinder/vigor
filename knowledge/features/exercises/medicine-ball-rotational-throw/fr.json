@@ -1,0 +1,16 @@
+{
+  "name": "Lancer rotationnel avec medecine ball",
+  "instructions": [
+    "Se tenir debout perpendiculaire à un mur, poitrine sortie, en tenant le ballon à la hanche.",
+    "Tourner le torse et lancer le ballon contre le mur.",
+    "Attraper le rebond sous contrôle et tourner immédiatement en sens inverse.",
+    "Répéter pour les répétitions, puis changer de côté."
+  ],
+  "aliases": [
+    "médecine-ball ballon rotationnel lancer"
+  ],
+  "sourceHash": {
+    "name": "e4c64196dc9159c2e82b5d42bb7b3d94b724d70fac9261160b07520a7bcb7c21",
+    "instructions": "448d9a1e0cc1cb3b2bb540486e77a65a50b8e672780caebee41bb304ec98e647"
+  }
+}

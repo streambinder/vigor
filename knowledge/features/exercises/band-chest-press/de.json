@@ -1,0 +1,16 @@
+{
+  "name": "Brustdrücken mit Widerstandsband",
+  "instructions": [
+    "Verankere das Widerstandsband hinter deinem Rücken oder wickle es um deinen Rücken.",
+    "Halte die Griffe auf Brusthöhe und halte deine Schulterblätter zurückgezogen.",
+    "Drücke über deine Brust nach vorne, bis deine Arme ausgestreckt sind.",
+    "Kehre kontrolliert zurück und kontrolliere die Rückkehr."
+  ],
+  "aliases": [
+    "Band Brust Drücken"
+  ],
+  "sourceHash": {
+    "name": "5fc4f70489f663a38fe2b74770828743d0129e829dcbeb2a5531615815f86f53",
+    "instructions": "18a7f31d04809e3a32d54e3f7da457b8af38ce92ed74bb2ea2f1cc57d18cc56c"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "barbell-jefferson-squat",
+  "name": "Barbell Jefferson Squat",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and toes slightly turned out.",
+    "Hold the barbell with an overhand grip, resting it on the front of your body just below your waist.",
+    "Step your left foot forward and your right foot back, keeping your feet shoulder-width apart.",
+    "Brace your core, bend your knees, and lower into a squat with your back straight and chest up, pushing your knees out over your toes.",
+    "Push through your heels to stand back up to the starting position.",
+    "Repeat, alternating your forward and back foot with each repetition."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

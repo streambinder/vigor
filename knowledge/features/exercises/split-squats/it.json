@@ -1,0 +1,18 @@
+{
+  "name": "Split squat",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle.",
+    "Fai un passo avanti con un piede e posizionalo a circa due piedi davanti all'altro piede.",
+    "Abbassa il corpo piegando ginocchia e anche, mantenendo la schiena dritta, il petto in fuori e il core contratto, e spingi le ginocchia in fuori sopra le punte dei piedi.",
+    "Continua ad abbassarti finché la coscia anteriore è parallela al suolo e il ginocchio posteriore è sospeso appena sopra il suolo.",
+    "Fai una pausa per un momento, poi spingi dal tallone anteriore per tornare alla posizione di partenza.",
+    "Cambia gamba e ripeti."
+  ],
+  "aliases": [
+    "divaricato squat"
+  ],
+  "sourceHash": {
+    "name": "ef31006661c4eea9eae10d5fd931a9ac4b44f80bb96e065e440337fd4e35b792",
+    "instructions": "a50a9b81bec9ccc94c1d3e2a6e666bdc950bb292f078fc6b45399603bf890687"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Afundo com kettlebell e passagem por baixo",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, segurando um kettlebell na frente do peitoral com as duas mãos.",
+    "Dê um passo à frente com o pé direito e desça em um afundo, mantendo o torso ereto, o joelho da frente sobre o tornozelo e descendo o joelho de trás direto para baixo.",
+    "Ao avançar no afundo, passe o kettlebell por baixo da coxa direita e transfira-o para a mão esquerda.",
+    "Empurre com o pé direito para voltar à posição inicial, passando o kettlebell de volta para a mão direita.",
+    "Repita o afundo do lado oposto, passando o kettlebell por baixo da coxa esquerda, e continue alternando os lados."
+  ],
+  "aliases": [
+    "kettlebell avanço"
+  ],
+  "sourceHash": {
+    "name": "4474bf70eb7858ce168c81f93f37baf0f307e0632abe7a992eb177662034f7b5",
+    "instructions": "f4afb949b4292ff8472c2e2e6e3d74306739aefcbff1f8de3e4e6baf342b3c46"
+  }
+}

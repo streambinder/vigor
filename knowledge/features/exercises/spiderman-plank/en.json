@@ -1,0 +1,29 @@
+{
+  "id": "spiderman-plank",
+  "name": "Spiderman Plank",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Start in a high plank position with hands under shoulders and body in a straight line.",
+    "Squeeze your glutes and brace your core as you bring one knee toward the same-side elbow.",
+    "Return the leg to the starting plank position with control.",
+    "Alternate sides, bringing the opposite knee to elbow.",
+    "Continue alternating while maintaining a stable torso throughout, without letting your hips sag."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "duration"
+}

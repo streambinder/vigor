@@ -1,0 +1,16 @@
+{
+  "name": "Cercle en position arquée",
+  "instructions": [
+    "S'allonger sur le ventre en tenue arquée (position superman)",
+    "Tourner le corps en cercle tout en maintenant l'arche",
+    "Utiliser les bras et les jambes pour conduire le mouvement circulaire",
+    "Effectuer des cercles dans les deux directions"
+  ],
+  "aliases": [
+    "arc corps cercle"
+  ],
+  "sourceHash": {
+    "name": "cbef649ca9f003701a9159641a63c789190f68cacbfb1635a3e3cf6ae2ff0eaa",
+    "instructions": "07d85baa9bb8cd0f5478ec50f89d029247471004aba6e0e4342cd283e78f9f8c"
+  }
+}

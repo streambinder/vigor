@@ -1,0 +1,17 @@
+{
+  "name": "Reverse fly avec élastique",
+  "instructions": [
+    "Fixez l'élastique à un objet fixe, à hauteur des pectoraux.",
+    "Tenez-vous debout, pieds écartés à largeur d'épaules, et tenez l'élastique à deux mains devant vous.",
+    "Gardez les bras tendus et levez-les sur les côtés jusqu'à ce qu'ils soient parallèles au sol.",
+    "Contractez fort les omoplates l'une contre l'autre en haut du mouvement.",
+    "Redescendez lentement les bras à la position de départ, en contrôlant l'étirement à la descente."
+  ],
+  "aliases": [
+    "élastique inversé écarté"
+  ],
+  "sourceHash": {
+    "name": "429f55d945e666b07cf19442fbc5ab4739e10717e36abee6b732ff14b215ad8d",
+    "instructions": "6c0bcf75f75ee967f80d8393dab95bcbe80576b073522afd50cefef43bb7f967"
+  }
+}

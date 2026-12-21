@@ -1,0 +1,16 @@
+{
+  "name": "Sentadilla con barra baja",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y la barra apoyada sobre la parte alta de la espalda.",
+    "Manteniendo el pecho erguido y el core activado, baja lentamente flexionando las rodillas y empujando las caderas hacia atrás, empujando las rodillas hacia fuera más allá de los dedos de los pies.",
+    "Continúa bajando hasta que los muslos estén paralelos al suelo o ligeramente por debajo.",
+    "Pausa un momento, luego empuja con los talones para volver a la posición inicial."
+  ],
+  "aliases": [
+    "barra bajo barra sentadilla"
+  ],
+  "sourceHash": {
+    "name": "4f8baa3357b18abe0485908277af109d49fda9d653773349793b49bb09b64e1d",
+    "instructions": "614b880d5f2041553db6d7d8f5ef0808209826abd7f50cb73870794c79a47a39"
+  }
+}

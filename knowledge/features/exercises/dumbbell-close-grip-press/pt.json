@@ -1,0 +1,18 @@
+{
+  "name": "Supino com pegada fechada com halteres",
+  "instructions": [
+    "Sente-se em um banco reto com um haltere em cada mão, apoiados nas coxas",
+    "Usando as coxas para ajudar a levantar os halteres, levante os halteres um de cada vez para poder segurá-los na frente de você na largura dos ombros",
+    "Na largura dos ombros, gire os punhos para a frente para que as palmas das mãos fiquem viradas para longe de você. Esta será sua posição inicial",
+    "Ao puxar o ar, abaixe lentamente os halteres para o lado do corpo até ficarem aproximadamente na altura do peitoral",
+    "Ao expirar, use os tríceps para levantar os halteres de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter fechado pegada press"
+  ],
+  "sourceHash": {
+    "name": "f287e7891fa7700be9aa7e2c3ee9ebec6cf138213242b3a099b42be1ab6c3455",
+    "instructions": "cd5c545caea4e638cf641c2a25a75c9076f91706eebb2ce86b782680490cb63f"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Guillotine-Bankdrücken mit Langhantel",
+  "instructions": [
+    "Lege dich flach auf eine Bank, mit deinen Füßen flach auf dem Boden, ziehe deine Schulterblätter zurück und drücke deinen Rücken gegen die Bank.",
+    "Greife die Langhantel mit einem Obergriff, etwas mehr als schulterbreit auseinander.",
+    "Senke die Langhantel langsam in Richtung deines Nackens ab und halte deine Ellenbogen nach außen zeigend.",
+    "Mache einen Moment Pause, wenn die Langhantel knapp über deinem Nacken ist.",
+    "Drücke über deine Brust, um die Langhantel wieder in die Startposition nach oben zu drücken, und strecke deine Arme vollständig."
+  ],
+  "aliases": [
+    "Langhantel guillotine Bank Drücken"
+  ],
+  "sourceHash": {
+    "name": "27ceb2bc0627b084d6e1a16a4fb222893638200d9c9e95e346f4e1364bd79734",
+    "instructions": "e56b5c9ecf9e508ba330cf45b5562aa899af5cd26342ea6f30f04ec7b72e5a2d"
+  }
+}

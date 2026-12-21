@@ -1,0 +1,31 @@
+{
+  "id": "jefferson-curl",
+  "name": "Jefferson Curl",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Stand on a platform holding a light weight in front of you.",
+    "Roll your spine forward one vertebra at a time, letting the weight hang without swinging it.",
+    "Reach past your toes at the bottom, keeping the weight hanging still.",
+    "Roll back up, reversing the movement one vertebra at a time."
+  ],
+  "difficulty": 40,
+  "is_mobility": true,
+  "mode": "reps"
+}

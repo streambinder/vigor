@@ -1,0 +1,36 @@
+{
+  "id": "arm-slingers-hanging-bent-knee-legs",
+  "name": "Arm Slingers Hanging Bent Knee Legs",
+  "equipment": [
+    "pull-up bar"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "back"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Hang from a pull-up bar with your arms fully extended and your knees bent at a 90-degree angle",
+    "Engage your core and lift your knees towards your chest, bringing them as close to your elbows as possible",
+    "Slowly lower your legs back down to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "either",
+  "patterns": [
+    "overhead-hanging"
+  ]
+}

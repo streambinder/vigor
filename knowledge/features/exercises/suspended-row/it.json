@@ -1,0 +1,18 @@
+{
+  "name": "Rematore in sospensione",
+  "instructions": [
+    "Imposta un trainer in sospensione a un'altezza adeguata.",
+    "Stai in piedi di fronte al punto di ancoraggio con i piedi alla larghezza spalle.",
+    "Tieni le maniglie con presa prona, palmi uno di fronte all'altro.",
+    "Inclinati indietro con il petto alto, mantenendo il corpo dritto e i talloni a terra.",
+    "Tira il petto verso le maniglie, contraendo le scapole insieme.",
+    "Fai una pausa per un momento in alto, poi abbassati lentamente tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "in sospensione rematore"
+  ],
+  "sourceHash": {
+    "name": "cf5574e353a5e40ec7feb06e16fe69392d9ad6a20c2df8a61781c22cecb2b1ba",
+    "instructions": "736fbc39943e7bcf2a20f0f121f4a43ee5321c411849dd7ef2f2545ae764fef9"
+  }
+}

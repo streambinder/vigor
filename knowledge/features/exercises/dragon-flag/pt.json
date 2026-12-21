@@ -1,0 +1,16 @@
+{
+  "name": "dragon flag",
+  "instructions": [
+    "Deite-se no banco e segure-o com força atrás da cabeça, travando o abdômen.",
+    "Levante todo o corpo até ficar vertical, mantendo-o rígido como uma tábua.",
+    "Abaixe o corpo com controle em linha reta, sem desabar.",
+    "Pare na posição inferior com apenas os ombros tocando o banco."
+  ],
+  "aliases": [
+    "dragon bandeira"
+  ],
+  "sourceHash": {
+    "name": "7bbe4f03e6faea1d14c267628732b0f67a1d2732337b3bd5e5672dac64eb17e6",
+    "instructions": "1c5a2bc293fd425b98438c6164590d85f78172cdd17f2f10cc4ea1eb29977286"
+  }
+}

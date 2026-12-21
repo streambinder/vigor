@@ -1,0 +1,16 @@
+{
+  "name": "Abducción de cadera lateral",
+  "instructions": [
+    "De pie con los pies a la anchura de los hombros y las manos en tus caderas.",
+    "Desplaza tu peso a una pierna y levanta la pierna opuesta hacia el lado, manteniéndola recta.",
+    "Haz una pausa y aprieta en el punto más ancho, luego controla el regreso mientras bajas lentamente tu pierna de vuelta a la posición inicial.",
+    "Repite en el otro lado, alternando lados."
+  ],
+  "aliases": [
+    "lateral cadera abducción"
+  ],
+  "sourceHash": {
+    "name": "60710f0034d204f4f86ade15c8c371c6e719de5a6834136db3f94b82f5555e38",
+    "instructions": "42c94c7f5a1c44267da666bb240cd33b1efad6d029fedfb9e295a252fe00e00c"
+  }
+}

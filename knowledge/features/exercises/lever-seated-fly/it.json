@@ -1,0 +1,17 @@
+{
+  "name": "Croci da seduto a leva",
+  "instructions": [
+    "Regola l'altezza del sedile e siediti sulla macchina con la schiena contro il cuscinetto.",
+    "Afferra le maniglie con una presa prona e mantieni i gomiti leggermente flessi.",
+    "Espira e spingi le maniglie in avanti, unendole davanti al petto.",
+    "Fai una pausa per un momento, contraendo i muscoli del petto.",
+    "Inspira e torna lentamente alla posizione di partenza con controllo, lasciando che i muscoli del petto si allunghino."
+  ],
+  "aliases": [
+    "macchina seduto croce"
+  ],
+  "sourceHash": {
+    "name": "59df9422fdc8430b487245dea9c1daefb8183baf0b9c38a97d03bef219ecaed7",
+    "instructions": "b0a51f83c6ae298962147c5186658ebfd858acc9393134bd28a9912a50855bc8"
+  }
+}

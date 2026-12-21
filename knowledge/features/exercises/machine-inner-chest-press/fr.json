@@ -1,0 +1,16 @@
+{
+  "name": "Chest press intérieur à la machine",
+  "instructions": [
+    "Réglez la hauteur de l'assise et placez-vous sur la machine, dos à plat contre le coussin et omoplates rétractées.",
+    "Saisissez les poignées en prise en pronation et placez les coudes à un angle de 90 degrés.",
+    "Poussez les poignées devant vous avec les pectoraux jusqu'à ce que les bras soient complètement tendus, en expirant pendant le mouvement.",
+    "Faites une pause un instant à la fin du mouvement, puis revenez lentement à la position de départ en inspirant."
+  ],
+  "aliases": [
+    "machine interne poitrine développé"
+  ],
+  "sourceHash": {
+    "name": "d17ad0e9eef579c0821cd7a80bba853c6855a17c26c3ee4ee25d310e69a5a2cb",
+    "instructions": "e3648952af2d1a41f86c323693ab81062656b6d774ea86a49b68bec99b5f2c7b"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Sentado con patada hacia fuera",
+  "instructions": [
+    "Siéntate en el borde de un banco o silla con los pies planos en el suelo y las rodillas flexionadas en un ángulo de 90 grados",
+    "Inclínate ligeramente hacia atrás y coloca las manos en el borde del banco o silla como soporte",
+    "Activando los isquiotibiales, levanta los pies del suelo y extiende las piernas rectas al frente",
+    "Haz una pausa un momento arriba y luego flexiona lentamente las rodillas y lleva los pies de nuevo hacia el cuerpo",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "patada fuera sentado"
+  ],
+  "sourceHash": {
+    "name": "c368a36570c61a4598ee24679d3199a96237513650157d4db24c14870db04814",
+    "instructions": "2a21fc09b3530fe46da1a060054edbbd95eaee139bc99b51f28abb2fc525327c"
+  }
+}

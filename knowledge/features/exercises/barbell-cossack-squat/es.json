@@ -1,0 +1,16 @@
+{
+  "name": "Sentadilla cosaca con barra",
+  "instructions": [
+    "Sujeta la barra en la espalda con el pecho erguido y el core activado.",
+    "Desplaza el peso a una pierna y haz una sentadilla lateralmente, empujando la rodilla hacia afuera sobre los dedos de los pies y empujando con todo el pie.",
+    "Mantén la otra pierna recta con el dedo del pie hacia arriba.",
+    "Vuelve al centro y alterna los lados."
+  ],
+  "aliases": [
+    "barra cossack sentadilla"
+  ],
+  "sourceHash": {
+    "name": "6d9a0ce15f4580f97bd01ab255d79f50243c65e7f554dad93a24a7226d5f8da4",
+    "instructions": "66f4dd7eca1ff8dae6f233549aece756fcc11d60dc054efe7a79dda5f738dea5"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Elevación lateral con landmine",
+  "instructions": [
+    "De pie con los pies a la anchura de los hombros y las rodillas ligeramente flexionadas.",
+    "Sujeta la barra con agarre prono, apoyándola en la parte frontal de los hombros.",
+    "Manteniendo el core activado y la espalda recta, levanta la barra hacia arriba y lejos del cuerpo, guiando con los codos, no con las manos, hasta la altura de los hombros.",
+    "Haz una pausa un momento arriba y luego baja lentamente la barra hasta la posición inicial."
+  ],
+  "aliases": [
+    "landmine lateral elevación"
+  ],
+  "sourceHash": {
+    "name": "62a68760464e440534a3c5d0487e52b51b945058ae2ebf3dedf0d95b15aed0b2",
+    "instructions": "753b98f422b71a32706f42762de393a25786137266adfaf4694367bb762b6fb8"
+  }
+}

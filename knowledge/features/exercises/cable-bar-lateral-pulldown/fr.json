@@ -1,0 +1,18 @@
+{
+  "name": "Tirage vertical à la barre à la poulie",
+  "instructions": [
+    "Réglez la poulie en position haute et fixez une barre droite.",
+    "Asseyez-vous face à la poulie, les pieds à plat au sol et les genoux légèrement fléchis.",
+    "Saisissez la barre avec une prise en pronation, légèrement plus large que la largeur d'épaules.",
+    "Penchez-vous légèrement en arrière, gardez la poitrine sortie et maintenez une légère cambrure dans les lombaires.",
+    "Tirez la barre vers le bas jusqu'au haut des pectoraux, en menant avec vos coudes et en serrant vos omoplates l'une contre l'autre.",
+    "Faites une pause en bas et contracter fort vos grands dorsaux, puis ramenez lentement la barre à la position de départ."
+  ],
+  "aliases": [
+    "poulie barre latéral tirage vertical"
+  ],
+  "sourceHash": {
+    "name": "62dc703ab7daebb173131f898679b75c3840deb6c53816a33d8059d9b314c66e",
+    "instructions": "ba201725564cd3eed39220f2f942153188c2ad3f77a31a8ab3d74a4757a904b0"
+  }
+}

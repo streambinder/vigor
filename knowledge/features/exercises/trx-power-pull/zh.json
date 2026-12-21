@@ -1,0 +1,16 @@
+{
+  "name": "TRX 爆发力拉",
+  "instructions": [
+    "一只手握住一个把手",
+    "身体后倾，自由手臂伸向锚点",
+    "爆发性地将身体拉起，同时旋转躯干",
+    "自由手臂向后伸，重复动作"
+  ],
+  "aliases": [
+    "trx 力量 拉"
+  ],
+  "sourceHash": {
+    "name": "d6e707d5d02618dd2ec09496f6ee59a1c57f80b8ada7e96c09204201ff4ef269",
+    "instructions": "988fc8373eb9f6ce4304769c48678e6ec15107c4406f1ca23161c60efbfe3da1"
+  }
+}

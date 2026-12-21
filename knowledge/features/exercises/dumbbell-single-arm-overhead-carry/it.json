@@ -1,0 +1,17 @@
+{
+  "name": "Overhead carry a un braccio con manubrio",
+  "instructions": [
+    "Stai in piedi eretto con i piedi a larghezza spalle, tenendo un manubrio in una mano",
+    "Solleva il manubrio sopra la testa, distendendo completamente il braccio",
+    "Contrai il core e mantieni la schiena dritta mentre cammini in avanti, mantenendo il manubrio sopra la testa",
+    "Continua a camminare per la distanza o il tempo desiderato",
+    "Cambia mano e ripeti l'esercizio"
+  ],
+  "aliases": [
+    "manubrio singolo braccio sopra la testa trasporto"
+  ],
+  "sourceHash": {
+    "name": "ca33bed054655b5a401afaeaef1f2344b38030ada5620fdeed4f1c61cbeef33c",
+    "instructions": "0a9953e66e0e608e1e9a10af4c1783aa2f236d8ed61186c348010fc9de7332d7"
+  }
+}

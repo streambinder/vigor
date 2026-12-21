@@ -1,0 +1,16 @@
+{
+  "name": "ケトルベルプッシュプレス",
+  "instructions": [
+    "ケトルベルをラックポジションで持つ",
+    "膝を軽く沈める",
+    "押し上げながら脚を爆発的に伸ばす",
+    "コントロールしてラックまで下げる"
+  ],
+  "aliases": [
+    "ケトルベル プッシュ プレス"
+  ],
+  "sourceHash": {
+    "name": "d6ceaf5590fa898dff3493bca1bf8aa9b84c417b666f89d23a254a5b939edd03",
+    "instructions": "274ff89d8f2822b25442f7bd39d852a8b332c6eeee89f5d8c5bc54b2d20f2898"
+  }
+}

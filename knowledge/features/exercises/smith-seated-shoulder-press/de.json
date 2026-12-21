@@ -1,0 +1,18 @@
+{
+  "name": "Schulterdrücken sitzend an der Smith-Maschine",
+  "instructions": [
+    "Stelle die Sitzhöhe so ein, dass die Griffe auf Schulterhöhe sind.",
+    "Setze dich mit deinem Rücken gegen das Polster und den Füßen flach auf dem Boden, spanne deinen Core an und spanne deine Glutes an.",
+    "Greife die Griffe im Obergriff und hebe sie von den Halterungen, wobei du deine Arme vollständig streckst.",
+    "Senke die Griffe auf Schulterhöhe ab, halte deine Ellenbogen leicht gebeugt und kontrolliere das Absenken.",
+    "Drücke die Griffe gerade über Kopf nach oben, bis deine Arme vollständig gestreckt sind.",
+    "Halte oben inne und senke die Griffe dann langsam und kontrolliert zurück auf Schulterhöhe ab."
+  ],
+  "aliases": [
+    "smith sitzend Schulter Drücken"
+  ],
+  "sourceHash": {
+    "name": "46743701df2add3281589db0a7e1b0fd209ae1dd9cfe81eaf122aa08535c8cbe",
+    "instructions": "2de4e2e436969c62dff40c01328c71f74d5688539255a90caffa268d3cea1c41"
+  }
+}

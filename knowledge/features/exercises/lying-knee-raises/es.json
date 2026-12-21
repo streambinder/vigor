@@ -1,0 +1,16 @@
+{
+  "name": "Elevación de rodillas tumbado",
+  "instructions": [
+    "Túmbate boca arriba con las piernas extendidas",
+    "Flexiona las rodillas y elévalas hacia el pecho",
+    "Baja las piernas sin que los pies toquen el suelo",
+    "Repite de forma controlada"
+  ],
+  "aliases": [
+    "tumbado rodilla elevaciones"
+  ],
+  "sourceHash": {
+    "name": "1bece26b38c32abe42124845a55dfcd7919bd520684fbea2cb1e5ac342a86049",
+    "instructions": "c2c3fe2821be7cc49e3aca751b5bd5c4cdfb5263e57a1b51e2211018abdf0268"
+  }
+}

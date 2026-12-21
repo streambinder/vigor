@@ -1,0 +1,16 @@
+{
+  "name": "吊环划船",
+  "instructions": [
+    "将吊环设置在腰部高度。",
+    "握住吊环向后倾斜，身体挺直，挺胸。",
+    "将胸部拉向吊环，收紧肩胛骨。",
+    "受控地放下。"
+  ],
+  "aliases": [
+    "吊环 划船"
+  ],
+  "sourceHash": {
+    "name": "fa7b99d4ceefa56e9f50302198771ce3e3c9da3c25669d0771fdafe1cd102b30",
+    "instructions": "38d5b5928019ec58a0ca315675b5585ccb4e28dcbdd7b853119513d3c5331132"
+  }
+}

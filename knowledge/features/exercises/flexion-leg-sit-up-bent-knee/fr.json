@@ -1,0 +1,18 @@
+{
+  "name": "Sit-up jambes fléchies (genoux fléchis)",
+  "instructions": [
+    "Allongez-vous à plat sur le dos avec les genoux fléchis et les pieds à plat au sol",
+    "Placez vos mains derrière votre tête avec les coudes pointés vers l'extérieur",
+    "En engageant vos abdos, soulevez lentement le haut de votre corps du sol, en vous enroulant vers l'avant jusqu'à ce que votre torse soit à un angle de 45 degrés",
+    "En même temps, décollez vos jambes du sol, en fléchissant vos genoux et en les ramenant vers vos pectoraux",
+    "Faites une pause un moment en haut, puis abaissez lentement le haut de votre corps et vos jambes pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "flexion jambe assis haut fléchi genou"
+  ],
+  "sourceHash": {
+    "name": "12f5db8042d14a43e488351203660bccdceb135ac5bea0fd065692a81cbcf823",
+    "instructions": "a34fe37183dfe065de3abf7c97aa16f0d714d285871c44f03f2e1a7f1d69d14e"
+  }
+}

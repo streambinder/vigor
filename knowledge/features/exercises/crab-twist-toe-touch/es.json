@@ -1,0 +1,17 @@
+{
+  "name": "Toque de dedos con giro en cangrejo",
+  "instructions": [
+    "Empieza sentado en el suelo con las rodillas flexionadas y los pies apoyados en el suelo",
+    "Coloca las manos detrás de ti, con los dedos apuntando hacia tus pies, y levanta las caderas del suelo",
+    "Extiende una pierna recta al frente mientras llevas simultáneamente la mano opuesta hacia los dedos de los pies",
+    "Vuelve a la posición inicial y repite en el otro lado",
+    "Continúa alternando lados durante el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "crab giro punta toque"
+  ],
+  "sourceHash": {
+    "name": "918b09da13735374437d5f22511c3013e90a02cbc8985d7fda09c19b1218dfa1",
+    "instructions": "5d4c2afd21b7d07923bee262a35de335cd4752c027ac7341cdae0c20adde5915"
+  }
+}

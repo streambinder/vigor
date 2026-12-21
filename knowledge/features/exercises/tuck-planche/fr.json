@@ -1,0 +1,16 @@
+{
+  "name": "Planche groupée",
+  "instructions": [
+    "Placer les mains au sol et se pencher en avant",
+    "Lever les pieds du sol avec les genoux groupés vers les pectoraux",
+    "Tenir en équilibre sur les mains seulement",
+    "Tenir pendant la durée"
+  ],
+  "aliases": [
+    "groupé planche"
+  ],
+  "sourceHash": {
+    "name": "31ca9bf52ead0332944346bfc5c27e4a8c87379d95406b2ef053492589c44735",
+    "instructions": "e431f244370881c8f6eec45a0c46d78a2d3b5666ab637b58ed811afd0535b2c0"
+  }
+}

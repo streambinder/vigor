@@ -1,0 +1,17 @@
+{
+  "name": "Rematore con bilanciere",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle e le ginocchia leggermente flesse.",
+    "Fletti in avanti dalle anche, flettendo le anche con la schiena piatta e dritta e il petto in fuori.",
+    "Afferra il bilanciere con presa prona, mani leggermente più larghe della larghezza spalle.",
+    "Tira il bilanciere verso il petto basso o la parte superiore della pancia retraendo le scapole e contraendo i muscoli del dorso.",
+    "Fai una pausa in alto con le scapole contratte, poi abbassa lentamente il bilanciere alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere piegato rematore"
+  ],
+  "sourceHash": {
+    "name": "cc800f893599d89372d5aa8647df26229c78d8833cf055a628a504e361b994f3",
+    "instructions": "4dd3deb950d3db4c9abe0dde639dfa1e93d4e95bbfc7538b39a3a3e81dc24987"
+  }
+}

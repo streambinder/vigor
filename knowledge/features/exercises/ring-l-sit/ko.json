@@ -1,0 +1,16 @@
+{
+  "name": "링 L-싯",
+  "instructions": [
+    "서포트 자세에서 링을 잡으세요",
+    "다리를 몸 앞쪽으로 수평까지 들어 올리세요",
+    "다리를 곧게 펴고 모은 상태를 유지하세요",
+    "원하는 시간 동안 유지하세요"
+  ],
+  "aliases": [
+    "링 l 싯"
+  ],
+  "sourceHash": {
+    "name": "316a641b99b323f31b098e7d778772bdd43a4b604bc4fead49f4c550044063b8",
+    "instructions": "c9221fa56a97b3a2f645bedf66d3a080bd90b0c1b87fb7584600dc96d8e7d224"
+  }
+}

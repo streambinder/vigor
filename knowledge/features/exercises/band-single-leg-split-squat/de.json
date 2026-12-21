@@ -1,0 +1,17 @@
+{
+  "name": "Einbeiniger Split Squat mit Widerstandsband",
+  "instructions": [
+    "Stelle dich mit hüftbreit auseinander stehenden Füßen hin und lege ein Widerstandsband um deine Sprunggelenke, mit Brust raus und Core angespannt.",
+    "Mache einen großen Schritt mit deinem rechten Fuß nach vorne und einen kleineren Schritt mit deinem linken Fuß zurück.",
+    "Beuge deine Knie und senke deinen Körper ab, bis dein rechter Oberschenkel parallel zum Boden ist, halte dein linkes Knie leicht über dem Boden und drücke deine Knie über deine Zehen nach außen.",
+    "Drücke über deine rechte Ferse, um zur Startposition zurückzukehren.",
+    "Wiederhole auf der anderen Seite."
+  ],
+  "aliases": [
+    "Band einseitig Bein geteilt Kniebeuge"
+  ],
+  "sourceHash": {
+    "name": "be0b4463719bd7625d3d28c8f6278c41277ab31920f60730bd01ff9e545ce026",
+    "instructions": "cb64fdc58490e048228c205dacfb8220ae5ec1daae9b3dbcf924fab8a02f981c"
+  }
+}

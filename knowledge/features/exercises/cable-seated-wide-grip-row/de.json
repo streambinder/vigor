@@ -1,0 +1,18 @@
+{
+  "name": "Sitzendes Rudern am Kabelzug mit weitem Griff",
+  "instructions": [
+    "Setze dich an die Maschine zum sitzenden Rudern am Kabelzug mit Füßen flach auf den Fußstützen und Knien leicht gebeugt.",
+    "Greife den Griff mit einem weiten Obergriff, Handflächen nach unten.",
+    "Halte deinen Rücken gerade und deine Brust aufrecht und lehne dich leicht aus den Hüften nach vorne.",
+    "Ziehe den Griff in Richtung deiner unteren Brust und spanne deine Schulterblätter zusammen an.",
+    "Mache am Höhepunkt der Kontraktion eine kurze Pause.",
+    "Lasse den Griff langsam zurück zur Startposition, kontrolliere die Rückführung und strecke deine Arme vollständig."
+  ],
+  "aliases": [
+    "Kabelzug sitzend breit Griff Rudern"
+  ],
+  "sourceHash": {
+    "name": "c9f0302ede4648702dbd666840ab99671ad4065f57f9e31811d32fe4ae066e93",
+    "instructions": "1058a1d282563b2f136c5b20c180757a48dd054834d882747ec15cc8ae5a9c88"
+  }
+}

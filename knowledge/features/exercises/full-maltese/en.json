@@ -1,0 +1,32 @@
+{
+  "id": "full-maltese",
+  "name": "Full Maltese",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "chest"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Start by standing with your feet shoulder-width apart and your arms extended straight out to the sides",
+    "Slowly lean forward, keeping your arms straight, until your upper body is parallel to the ground",
+    "Engage your core and hold this position for a few seconds",
+    "Return to the starting position by pushing through your feet and standing back up",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 98,
+  "is_mobility": false,
+  "mode": "either"
+}

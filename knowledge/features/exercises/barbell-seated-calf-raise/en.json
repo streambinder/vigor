@@ -1,0 +1,30 @@
+{
+  "id": "barbell-seated-calf-raise",
+  "name": "Barbell Seated Calf Raise",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench with your feet flat on the floor and a barbell resting on your thighs.",
+    "Place the balls of your feet on a raised platform, such as a block or step.",
+    "Control the descent as you lower your heels as far as possible, reaching a full stretch in your calves at the bottom.",
+    "Raise your heels as high as possible, contracting your calves and squeezing at the top."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

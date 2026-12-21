@@ -1,0 +1,16 @@
+{
+  "name": "Rotation externe à la poulie",
+  "instructions": [
+    "Régler le câble à hauteur du coude",
+    "Se tenir de côté en tenant avec la main extérieure",
+    "Garder le coude le long du corps et tourner l'avant-bras vers l'extérieur",
+    "Contrôler le retour et changer de côté"
+  ],
+  "aliases": [
+    "poulie externe rotation"
+  ],
+  "sourceHash": {
+    "name": "fa051e91c0c2a428a5a62dfb4717e7cd54cf29b00b62c55c1f0fadd5658498ef",
+    "instructions": "922b707341b6a982d54e190cacb03e8d8de7e4f15b950eeea468cdc2b5e34021"
+  }
+}

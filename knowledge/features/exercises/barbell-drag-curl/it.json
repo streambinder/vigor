@@ -1,0 +1,16 @@
+{
+  "name": "Drag curl con bilanciere",
+  "instructions": [
+    "Stai in piedi con i piedi alla larghezza spalle e tieni un bilanciere con una presa supina, palmi rivolti in alto, lasciandolo pendere a braccia distese davanti alle cosce.",
+    "Mantenendo le braccia ferme e i gomiti bloccati lungo i fianchi, solleva il bilanciere verso il petto contraendo i bicipiti senza far oscillare il peso.",
+    "Pausa e contrai in alto.",
+    "Abbassa lentamente il bilanciere di nuovo fino alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere trascinato curl"
+  ],
+  "sourceHash": {
+    "name": "d7130787077c4d998fe26528dd510cce6fcda87f4372e6e3cc5be6a37cf2bc7f",
+    "instructions": "7d2fd7bb9c0ba4ef77acc4457507d261744136ea9c97b2f193e268bc4907915c"
+  }
+}

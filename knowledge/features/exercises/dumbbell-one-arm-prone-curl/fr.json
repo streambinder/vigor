@@ -1,0 +1,17 @@
+{
+  "name": "Curl sur le ventre à un bras avec haltère",
+  "instructions": [
+    "Allongez-vous sur le ventre sur un banc plat avec un haltère dans une main, paume vers le bas.",
+    "Tendez complètement le bras, en le laissant pendre droit vers le sol.",
+    "En gardant le haut du bras immobile, faites un curl avec l'haltère vers l'épaule en contractant les biceps, sans balancer le poids.",
+    "Faites une pause et contractez fort en haut, puis descendez lentement l'haltère jusqu'à la position de départ.",
+    "Changez de bras et répétez."
+  ],
+  "aliases": [
+    "haltère un bras ventral curl"
+  ],
+  "sourceHash": {
+    "name": "e659c8a2ee4dd662a7368c70f488202c1bf8fa05ca9e6584fe91db43baddf3fb",
+    "instructions": "56c548711bbd47f5d4312c85005fe167c5bbe19791ff7655f21ab1a419236416"
+  }
+}

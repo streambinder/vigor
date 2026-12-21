@@ -1,0 +1,17 @@
+{
+  "name": "Rosca Alta com Halteres",
+  "instructions": [
+    "Fique em pé ereto com um haltere em cada mão, palmas das mãos viradas para a frente.",
+    "Mantenha os cotovelos fixos ao lado do corpo e os braços superiores parados.",
+    "Faça a rosca com os halteres o mais alto possível contraindo os bíceps, sem balançar os pesos.",
+    "Faça uma pausa por um momento no topo e contraia os bíceps.",
+    "Abaixe lentamente os halteres de volta à posição inicial."
+  ],
+  "aliases": [
+    "halter alto rosca"
+  ],
+  "sourceHash": {
+    "name": "71ff4d6f34e923398197dd8d11ea78a9e363564b63f2f0753378ff5e6497ce5d",
+    "instructions": "3faae299c6826f6b65d78736b66811b9258009f4da358a0c52ed89efb82087a9"
+  }
+}

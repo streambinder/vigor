@@ -1,0 +1,16 @@
+{
+  "name": "바벨 스포토 프레스",
+  "instructions": [
+    "바벨을 가슴 위 1-2 인치까지 내리세요",
+    "가슴에 닿지 않게 정지하세요",
+    "락아웃까지 다시 미세요",
+    "긴장 상태 유지 시간을 늘립니다"
+  ],
+  "aliases": [
+    "바벨 spoto 프레스"
+  ],
+  "sourceHash": {
+    "name": "0cf28641c2ffa8e801c9d06bac7a0432669aa7a621f36cf764a8bad43eab5fae",
+    "instructions": "1d4a49b83131a54b7f73e7c4c5288915394da16a195fc8994e03c590adf58168"
+  }
+}

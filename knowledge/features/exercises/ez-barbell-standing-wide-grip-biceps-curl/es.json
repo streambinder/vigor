@@ -1,0 +1,16 @@
+{
+  "name": "Curl de bíceps de pie con agarre ancho con barra EZ",
+  "instructions": [
+    "Ponte de pie erguido con los pies a la anchura de los hombros y sujeta la barra EZ con un agarre supino, manos más anchas que la anchura de los hombros.",
+    "Mantén los codos pegados al torso y los brazos superiores inmóviles durante todo el movimiento.",
+    "Haz curl con la barra hacia los hombros contrayendo los bíceps, sin balancear el peso.",
+    "Haz una pausa un momento en la posición superior y aprieta los bíceps, luego baja lentamente la barra de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "ez barra de pie ancho agarre bíceps curl"
+  ],
+  "sourceHash": {
+    "name": "911f5c5d9b52ed1ba22417043bc933bd6a6f4754f5958e0076498d1eab1fdf70",
+    "instructions": "484d30c7292a77f1d20b72fba21b60e00b8755d263c7e096c0d1b4308adafc36"
+  }
+}

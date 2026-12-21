@@ -1,0 +1,18 @@
+{
+  "name": "Curl martillo en polea (con cuerda)",
+  "instructions": [
+    "Ponte de pie erguido con los pies a la anchura de los hombros y una ligera flexión en las rodillas.",
+    "Sujeta la cuerda de la polea con agarre supino, palmas enfrentadas, y los brazos totalmente extendidos.",
+    "Manteniendo los brazos superiores quietos y los codos pegados a los lados del cuerpo, exhala y flexiona el peso contrayendo los bíceps, sin balancearlo.",
+    "Sigue elevando la cuerda hasta que los bíceps estén totalmente contraídos y la cuerda esté a la altura de los hombros.",
+    "Mantén la posición contraída durante una breve pausa, apretando los bíceps en la parte superior.",
+    "Inhala y baja lentamente la cuerda a la posición inicial."
+  ],
+  "aliases": [
+    "polea martillo curl cuerda"
+  ],
+  "sourceHash": {
+    "name": "7f7dad68bcb445c4d5c82385e65f04f717026808c037153fdc7974d32f2aac7a",
+    "instructions": "46ff6c883f32c378bbfbcdc2f4e82ddabef44cc40670360778163210cdf72386"
+  }
+}

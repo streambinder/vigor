@@ -1,0 +1,18 @@
+{
+  "name": "Remo inclinado con rotación de palmas con mancuernas",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, manteniendo una mancuerna en cada mano con agarre prono.",
+    "Haz una bisagra de cadera hacia adelante con la espalda plana y recta y las rodillas ligeramente flexionadas.",
+    "Deja que los brazos cuelguen rectos hacia abajo, con las palmas hacia el cuerpo, y activa el core.",
+    "Tira de las mancuernas hacia arriba hacia el pecho, manteniendo los codos cerca del cuerpo, girando las palmas para que queden alejadas del cuerpo mientras tiras.",
+    "Aprieta los omóplatos juntos en la parte superior del movimiento.",
+    "Baja lentamente las mancuernas de vuelta a la posición inicial, girando las palmas de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna palma rotacional flexionado remo"
+  ],
+  "sourceHash": {
+    "name": "b70ae5c8e0418e1560d1e2d00f66b53ca7abdf20019c9e2f6e1b856e1e12b4b3",
+    "instructions": "619d9c21c5b513c8dbf73c4dcd11c9d6fd4f1020d1b78284d16c48285a24c362"
+  }
+}

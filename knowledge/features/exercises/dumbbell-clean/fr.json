@@ -1,0 +1,18 @@
+{
+  "name": "Épaulé avec haltères",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules, en tenant un haltère dans chaque main en prise en pronation.",
+    "Fléchissez les genoux et descendez les hanches en position de squat, en gardant le dos droit et la poitrine sortie.",
+    "Poussez de façon explosive avec les hanches et tendez les genoux, en poussant dans les talons pour sauter du sol.",
+    "Pendant le saut, haussez les épaules et tirez les haltères vers les épaules en les gardant près du corps.",
+    "Réceptionnez les haltères à hauteur des épaules, coudes hauts pointés vers l'avant et paumes vers le haut.",
+    "Redescendez les haltères à la position de départ en inversant le mouvement."
+  ],
+  "aliases": [
+    "haltère épaulé"
+  ],
+  "sourceHash": {
+    "name": "2c6ed91464622ce723d09894d3da36c63ca9b94c73cca598a4b64bd2d952eced",
+    "instructions": "e21e044ee2f328f0c4fa04ae1c328868d4de694f2ecbc5c6ad4d00aa601710ed"
+  }
+}

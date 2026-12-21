@@ -1,0 +1,35 @@
+{
+  "id": "kettlebell-pistol-squat",
+  "name": "Kettlebell Pistol Squat",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a kettlebell in front of your chest with both hands.",
+    "Lift your left foot off the ground and extend it forward, keeping it parallel to the ground.",
+    "Keeping your chest up and core braced, slowly lower into a squat on your right leg, pushing your right knee out over your toes, with your right foot flat and left leg extended.",
+    "Pause at the bottom, then push through your right heel to return to the starting position.",
+    "Complete your repetitions, then switch legs."
+  ],
+  "difficulty": 85,
+  "is_mobility": false,
+  "mode": "reps"
+}

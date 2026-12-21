@@ -1,0 +1,16 @@
+{
+  "name": "ライイングニーレイズ",
+  "instructions": [
+    "背中を床につけてフラットに横になり、脚を伸ばす",
+    "膝を曲げて胸の方へ上げる",
+    "足が床につかないように脚を下ろす",
+    "コントロールして繰り返す"
+  ],
+  "aliases": [
+    "ライイング ニー レイズ"
+  ],
+  "sourceHash": {
+    "name": "1bece26b38c32abe42124845a55dfcd7919bd520684fbea2cb1e5ac342a86049",
+    "instructions": "c2c3fe2821be7cc49e3aca751b5bd5c4cdfb5263e57a1b51e2211018abdf0268"
+  }
+}

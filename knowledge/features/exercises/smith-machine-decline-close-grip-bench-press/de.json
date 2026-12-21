@@ -1,0 +1,18 @@
+{
+  "name": "Negativbankdrücken mit engem Griff an der Smith-Maschine",
+  "instructions": [
+    "Stelle die Bank an der Smith-Maschine auf eine negativ geneigte Position ein.",
+    "Lege dich auf die Bank, mit deinen Füßen fest auf dem Boden und deinen Schulterblättern zurückgezogen.",
+    "Greife die Stange mit engem Griff, etwas enger als schulterbreit auseinander.",
+    "Hebe die Stange aus und senke sie langsam zu deiner Brust ab, wobei du deine Ellenbogen eng am Körper in einem Winkel von etwa 45 Grad hältst.",
+    "Mache kurz Pause mit der Stange knapp über deiner Brust.",
+    "Drücke die Stange zurück in die Startposition, drücke über deine Brust und strecke deine Arme vollständig."
+  ],
+  "aliases": [
+    "smith Maschine negativ eng Griff Bank Drücken"
+  ],
+  "sourceHash": {
+    "name": "623b7ca649339f0c2acfe4a145f2c8a0d416921c991d1a1aee6cd474840b58e5",
+    "instructions": "638440777802b101804273618a16e96c652a8e5973e8edebb23be8d3c2181842"
+  }
+}

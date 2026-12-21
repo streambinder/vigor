@@ -1,0 +1,18 @@
+{
+  "name": "Jalón posterior en polea",
+  "instructions": [
+    "Ajusta la máquina de polea para que la polea esté en la posición más alta.",
+    "Siéntate frente a la máquina con los pies planos en el suelo y las rodillas ligeramente flexionadas.",
+    "Agarra el accesorio de la polea con agarre prono, manos ligeramente más anchas que la anchura de los hombros.",
+    "Inclínate ligeramente hacia atrás, manteniendo la espalda recta y el pecho erguido.",
+    "Tira del accesorio de la polea hacia abajo hasta tu pecho superior, apretando los omóplatos juntos.",
+    "Haz una pausa en la parte inferior, apretando los dorsales, luego suelta lentamente la polea de nuevo hasta la posición inicial."
+  ],
+  "aliases": [
+    "polea posterior jalón"
+  ],
+  "sourceHash": {
+    "name": "c5d0367cdedfed1043432643a74896636b90f8f3ce65eaef02ebe99af2d456b5",
+    "instructions": "67125b9bda00e585acbd3d6d4c519306dbaa319cb2f90c804b397b5956017bdd"
+  }
+}

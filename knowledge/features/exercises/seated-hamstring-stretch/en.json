@@ -1,0 +1,28 @@
+{
+  "id": "seated-hamstring-stretch",
+  "name": "Seated Hamstring Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit with one leg extended, other foot to inner thigh",
+    "Reach toward extended foot",
+    "Keep back as straight as possible",
+    "Hold and switch legs"
+  ],
+  "difficulty": 25,
+  "is_mobility": true,
+  "mode": "duration"
+}

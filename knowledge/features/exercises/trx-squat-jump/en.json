@@ -1,0 +1,36 @@
+{
+  "id": "trx-squat-jump",
+  "name": "TRX Squat Jump",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [
+    "plyometric"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Hold the TRX handles and squat down, pushing your knees out over your toes with your chest up and core braced.",
+    "Use the straps for balance, not to pull yourself up.",
+    "Drive through your whole foot and explosively jump up from the bottom position.",
+    "Land softly and immediately descend into the next rep."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

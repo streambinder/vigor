@@ -1,0 +1,19 @@
+{
+  "name": "Kickback triceps à la poulie",
+  "instructions": [
+    "Debout face à une poulie, pieds écartés à largeur d'épaules",
+    "Tiens la poignée de la poulie avec ta main droite et recule pour créer une tension dans le câble",
+    "Fléchis légèrement tes genoux et penche-toi en avant par charnière aux hanches, en gardant le dos droit",
+    "Garde ton bras près du corps et ton coude fléchi à un angle de 90 degrés",
+    "Tends ton avant-bras en arrière, en tendant complètement ton bras",
+    "Pause un instant, puis reviens lentement à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité, puis change de côté"
+  ],
+  "aliases": [
+    "poulie kickback"
+  ],
+  "sourceHash": {
+    "name": "2c407b72bc9bd3cbe0aadbd1dd46d4c975e13fdf48449d48bdf9ab9e1cc29a93",
+    "instructions": "385b8a75447763f09438ff2e403c40b2509cfdd9ce64820a47c70eebf46b0fd3"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Rematore basso ai cavi da seduto presa stretta",
+  "instructions": [
+    "Siediti al rematore ai cavi con una maniglia a presa stretta e mantieni il petto alto.",
+    "Tira la maniglia verso il petto basso.",
+    "Stringi le scapole.",
+    "Distendi le braccia in modo controllato."
+  ],
+  "aliases": [
+    "cavo seduto basso rematore stretto presa"
+  ],
+  "sourceHash": {
+    "name": "814ac0205f21d91f9b99779e148fb6915525aae04662818c47992e5e7be1c749",
+    "instructions": "8e1ed4717e449f74cd6428d8f1fc5e20b5b356f2b4c532ed002651b9e5bea455"
+  }
+}

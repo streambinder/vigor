@@ -1,0 +1,31 @@
+{
+  "id": "lateral-shuffle",
+  "name": "Lateral Shuffle",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Cardio"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Assume athletic stance",
+    "Shuffle sideways maintaining low position",
+    "Keep feet from touching or crossing",
+    "Shuffle back in opposite direction"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Remo al mentón con agarre ancho con mancuernas",
+  "instructions": [
+    "Mantén las mancuernas en los muslos con agarre ancho, manteniendo el pecho erguido.",
+    "Tira de las mancuernas hacia arriba a lo largo del cuerpo, manteniendo los codos anchos.",
+    "Lleva las mancuernas al nivel de los hombros.",
+    "Bájalas de forma controlada."
+  ],
+  "aliases": [
+    "mancuerna vertical remo ancho agarre"
+  ],
+  "sourceHash": {
+    "name": "6b94dae0469fd4a7a8f6207a7ccb460213a603d23c2141934228e5459cb4cb97",
+    "instructions": "be05eb52c948205581facf2853d1d6994d1e749f709d32ff500793f236370066"
+  }
+}

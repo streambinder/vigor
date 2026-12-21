@@ -1,0 +1,33 @@
+{
+  "id": "dumbbell-lying-one-arm-pronated-triceps-extension",
+  "name": "Dumbbell Lying One Arm Pronated Triceps Extension",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie flat on a bench with your back and head supported, and your feet flat on the ground.",
+    "Hold a dumbbell in one hand with your palm facing down, and extend your arm straight up above your shoulder.",
+    "Keeping your upper arm stationary, slowly lower the dumbbell behind your head by bending your elbow.",
+    "Pause for a moment at the bottom, then control the return as you extend your arm back up to the starting position, squeezing your triceps at full extension.",
+    "Switch arms and repeat."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

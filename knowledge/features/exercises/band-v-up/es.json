@@ -1,0 +1,16 @@
+{
+  "name": "V-Up con banda elástica",
+  "instructions": [
+    "Túmbate plano boca arriba con las piernas rectas y los brazos extendidos por encima de la cabeza, sujetando la banda elástica",
+    "Activando los abdominales, levanta tus piernas y torso del suelo simultáneamente, llevando tus manos hacia los dedos de los pies",
+    "Haz una pausa un momento en la parte superior, luego baja lentamente tus piernas y torso de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "banda v arriba"
+  ],
+  "sourceHash": {
+    "name": "720f12db915b7f93d8dd22a69c5d2c1e8c94ec9ac612326d5df6515e4f5d76bc",
+    "instructions": "52f04b13d284a1aadb98c51500b82dd03b0081d6336f5da59ff3702551b2b108"
+  }
+}

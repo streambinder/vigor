@@ -1,0 +1,16 @@
+{
+  "name": "Wall ball avec medecine ball",
+  "instructions": [
+    "Tenir le ballon contre les pectoraux face au mur",
+    "Descendre en squat, poitrine sortie",
+    "Pousser vers le haut et lancer le ballon vers une cible sur le mur",
+    "Attraper le ballon et descendre immédiatement en squat"
+  ],
+  "aliases": [
+    "médecine-ball ballon mur ballon"
+  ],
+  "sourceHash": {
+    "name": "552d38676c2f7ef347a1bce9229564e9d716949eaef0a39122b8cfa5d12956a4",
+    "instructions": "4a01ba2efd028fd6ab5fc9637d647a39b7407b203ab4b9e4ceee6b93e8b9b845"
+  }
+}

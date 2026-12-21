@@ -1,0 +1,16 @@
+{
+  "name": "케틀벨 파머스 워크",
+  "instructions": [
+    "케틀벨을 몸 옆에 유지하세요",
+    "컨트롤하며 스텝으로 앞으로 걸으세요",
+    "어깨를 뒤로 유지하고 코어에 힘을 주세요",
+    "원하는 거리만큼 계속하세요"
+  ],
+  "aliases": [
+    "케틀벨 farmers 워크"
+  ],
+  "sourceHash": {
+    "name": "a12e4b94565362cd44f0dbb602c4497dab3240fc53acd5562ae57c67ece43d0f",
+    "instructions": "8beaccb5664a75f1da3ee56aa9403ab2664c66b51b0e018aad26720e2cb72a4a"
+  }
+}

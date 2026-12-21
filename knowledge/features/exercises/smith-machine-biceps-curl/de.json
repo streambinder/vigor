@@ -1,0 +1,19 @@
+{
+  "name": "Bizepscurl an der Smith-Maschine",
+  "instructions": [
+    "Stelle die Stange der Smith-Maschine auf Hüfthöhe ein.",
+    "Stehe der Maschine zugewandt, mit deinen Füßen schulterbreit auseinander.",
+    "Greife die Stange im Untergriff, mit den Händen etwas weiter als schulterbreit auseinander.",
+    "Halte deine Ellenbogen eng seitlich am Körper und deine Oberarme unbeweglich.",
+    "Atme aus und curl die Stange ohne Schwung zu deinen Schultern hoch, wobei du deinen Bizeps kontrahierst.",
+    "Mache oben eine Pause und spanne deinen Bizeps an.",
+    "Atme ein und senke die Stange langsam zurück in die Startposition ab."
+  ],
+  "aliases": [
+    "smith Maschine Bizeps Curl"
+  ],
+  "sourceHash": {
+    "name": "5c2cafa061678cf04b3dbc24f1bd98efec5a16a77f80c8a546efdbe3ed1bf712",
+    "instructions": "b3abeff21bc67352e2017c628803bab9fa398b555dadb5c105c7397da6851aff"
+  }
+}

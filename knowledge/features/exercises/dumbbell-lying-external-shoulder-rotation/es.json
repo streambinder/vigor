@@ -1,0 +1,17 @@
+{
+  "name": "Rotación externa de hombro tumbado con mancuerna",
+  "instructions": [
+    "Túmbate de lado en un banco plano con la parte superior del brazo pegada al costado y el codo flexionado 90 grados",
+    "Sujeta una mancuerna en la mano con la palma hacia abajo",
+    "Manteniendo la parte superior del brazo pegada al costado, gira lentamente el antebrazo hacia arriba todo lo posible",
+    "Haz una pausa un momento arriba y luego baja lentamente el antebrazo de nuevo a la posición inicial",
+    "Repite el número deseado de repeticiones y luego cambia de lado"
+  ],
+  "aliases": [
+    "mancuerna tumbado externo hombro rotación"
+  ],
+  "sourceHash": {
+    "name": "69ebfe47cfa24d9996008306f1b5953c6318e151899185593733d4cbda2d7b73",
+    "instructions": "953d79da8f3bd3e7e4a1e91ad481c9c4966dc36286785010cdfc41680f64fc95"
+  }
+}

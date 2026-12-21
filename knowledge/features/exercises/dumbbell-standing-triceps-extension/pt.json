@@ -1,0 +1,16 @@
+{
+  "name": "Extensão de Tríceps em Pé com Haltere",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros e segure um haltere em uma mão.",
+    "Levante o haltere acima da cabeça, mantendo o braço reto.",
+    "Flexione o cotovelo e abaixe o haltere atrás da cabeça com controle, mantendo a parte superior do braço parada.",
+    "Estenda o braço de volta à posição inicial, contraindo os tríceps na extensão completa."
+  ],
+  "aliases": [
+    "halter em pé tríceps extensão"
+  ],
+  "sourceHash": {
+    "name": "c26ead6d43b0ee3ac199e855dbb6873180a66d4ded1a7988a52a94238abc1c4e",
+    "instructions": "4f63a4a9447dce8f4806a1fb87c83964bacf9ea3cd97ec009107922d6b29ac32"
+  }
+}

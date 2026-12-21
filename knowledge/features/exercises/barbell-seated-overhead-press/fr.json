@@ -1,0 +1,17 @@
+{
+  "name": "Overhead press assis avec barre",
+  "instructions": [
+    "Asseyez-vous sur un banc, le dos droit et les pieds à plat au sol.",
+    "Tenez la barre en prise en pronation légèrement plus large que la largeur d'épaules.",
+    "Sortez la barre du rack au niveau des épaules, les coudes fléchis et les paumes vers l'avant.",
+    "Poussez la barre droit vers le haut au-dessus de la tête en tendant complètement les bras, sans écarter excessivement les coudes.",
+    "Faites une pause un instant en haut, puis abaissez lentement la barre au niveau des épaules."
+  ],
+  "aliases": [
+    "barre assis au-dessus de la tête développé"
+  ],
+  "sourceHash": {
+    "name": "d7a2ed2a84a70699dd27f7589417c501353a0bac99d1db3e2e4709b03cbdabe4",
+    "instructions": "53820b51696da997f241844a3c7e6af6f45748cacb32e9eaa902e601794c1878"
+  }
+}

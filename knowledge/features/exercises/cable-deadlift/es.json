@@ -1,0 +1,17 @@
+{
+  "name": "Peso muerto en polea",
+  "instructions": [
+    "Ponte de pie frente a la máquina de polea con los pies a la anchura de los hombros.",
+    "Empuja las caderas hacia atrás con la espalda plana, flexionando por las caderas y las rodillas y bajando el torso hasta que la espalda quede paralela al suelo.",
+    "Agarra los agarres de la polea con un agarre prono, manteniendo los brazos rectos y los hombros atrás.",
+    "Activa los glúteos e isquiotibiales para levantar los agarres cerca del cuerpo, extendiendo las caderas y poniéndote de pie erguido.",
+    "Haz una pausa arriba y aprieta los glúteos en el bloqueo, luego baja lentamente los agarres cerca del cuerpo de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "polea peso muerto"
+  ],
+  "sourceHash": {
+    "name": "cf6132b88b613b8e76465487ec775c53ec9719aae75e5664794abcc19453bf17",
+    "instructions": "8acb8417c4c23d9d5cfd6b4c3c588a20799df3c4ad551187f634e5a59c3d256b"
+  }
+}

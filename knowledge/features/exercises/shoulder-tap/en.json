@@ -1,0 +1,32 @@
+{
+  "id": "shoulder-tap",
+  "name": "Shoulder Tap",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Start in a high plank position with your hands directly under your shoulders and your body in a straight line",
+    "Engage your core and lift your right hand off the ground, reaching across to tap your left shoulder",
+    "Place your right hand back on the ground and repeat with your left hand tapping your right shoulder",
+    "Continue alternating shoulder taps while keeping your hips and torso stable",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

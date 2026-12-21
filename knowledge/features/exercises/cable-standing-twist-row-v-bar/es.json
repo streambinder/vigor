@@ -1,0 +1,19 @@
+{
+  "name": "Remo con giro de pie en polea (barra en V)",
+  "instructions": [
+    "Coloca una barra en V en una máquina de polea a la altura del pecho.",
+    "Ponte de pie frente a la máquina con los pies a la anchura de los hombros y agarra la barra en V con agarre prono, palmas hacia abajo.",
+    "Da un paso atrás para crear tensión, manteniendo la espalda recta, el pecho erguido y el core activado.",
+    "Tira de la barra en V hacia el torso retrayendo los omóplatos y flexionando los codos.",
+    "Mientras tiras, gira el torso hacia un lado y aprieta los omóplatos.",
+    "Haz una pausa, sintiendo la contracción en la parte superior de la espalda.",
+    "Vuelve lentamente al inicio con control, deshaciendo el giro del torso, y alterna la dirección del giro en cada repetición."
+  ],
+  "aliases": [
+    "polea de pie giro remo v barra"
+  ],
+  "sourceHash": {
+    "name": "3f985624079f243ba15d4e156e900e4c73a2a9669311f43fa2faebf116625167",
+    "instructions": "5213c8165fc93d6b3595c9006af262742874fa960064b41de9d35c74991fac95"
+  }
+}

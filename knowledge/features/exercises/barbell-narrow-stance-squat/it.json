@@ -1,0 +1,17 @@
+{
+  "name": "Squat con bilanciere posizione stretta",
+  "instructions": [
+    "Stai in piedi con i piedi larghezza spalle e le punte dei piedi leggermente rivolte in fuori.",
+    "Tieni il bilanciere sulla parte alta del dorso, appoggiandolo sui trapezi o sui deltoidi posteriori.",
+    "Mantieni il petto in fuori e il core contratto mentre scendi lentamente flettendo le ginocchia e spingendo le anche indietro, spingendo le ginocchia in fuori sopra le punte dei piedi.",
+    "Continua a scendere finché le cosce sono parallele al suolo o leggermente sotto.",
+    "Fai una pausa per un momento, poi spingi dai talloni per tornare alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere stretto posizione squat"
+  ],
+  "sourceHash": {
+    "name": "6501beaa3741c3352d3a2ca2b49e46e650f296143a8775b436e4694cdfcac81b",
+    "instructions": "d4dc7f555d84ac979fe894fdf86b01745523a81e4b1cfc2502dea568d9349d00"
+  }
+}

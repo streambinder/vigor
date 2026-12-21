@@ -1,0 +1,16 @@
+{
+  "name": "Sentadilla búlgara en TRX",
+  "instructions": [
+    "Coloca el pie trasero en la correa del TRX detrás de ti.",
+    "Salta con el pie delantero hacia adelante hasta una postura dividida, manteniendo el pecho erguido y el core activado.",
+    "Baja hasta que el muslo delantero esté paralelo al suelo, empujando la rodilla hacia fuera sobre los dedos de los pies.",
+    "Empuja con el talón delantero para volver."
+  ],
+  "aliases": [
+    "trx bulgarian dividido sentadilla"
+  ],
+  "sourceHash": {
+    "name": "1d590faaa10962d74ba3517151e8e51d35b65d5be3bcc3740376d39afa56d846",
+    "instructions": "da24af4613a705f0ba89c689a7d493c8d50113944e9dac17bdf82fb4dc9a1ab5"
+  }
+}

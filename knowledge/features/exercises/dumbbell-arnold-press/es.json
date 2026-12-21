@@ -1,0 +1,16 @@
+{
+  "name": "Press Arnold con mancuernas",
+  "instructions": [
+    "Siéntate en un banco con respaldo y sostén una mancuerna en cada mano a la altura de los hombros, con las palmas hacia tu cuerpo y los codos flexionados. Activa el core durante todo el ejercicio.",
+    "Empuja las mancuernas hacia arriba, girando las muñecas al subir para que las palmas miren al frente en la posición superior y los brazos queden totalmente extendidos.",
+    "Haz una pausa de un momento en la posición superior.",
+    "Baja lentamente las mancuernas de nuevo a la posición inicial, controlando la rotación y el descenso para que las palmas miren de nuevo hacia tu cuerpo."
+  ],
+  "aliases": [
+    "mancuerna arnold press"
+  ],
+  "sourceHash": {
+    "name": "58cc51620df260feb95fa311e7ea2e9d34da811d7d0b2ad8e4573ac46eafbab2",
+    "instructions": "81a1b2a75762bdc3520b38290aea17fb53e036c0dc172ed9e07f3e7115f76b82"
+  }
+}

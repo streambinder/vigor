@@ -1,0 +1,17 @@
+{
+  "name": "Pull-over avec haltère",
+  "instructions": [
+    "Allongez-vous à plat sur un banc, tête à une extrémité et pieds au sol",
+    "Tenez un haltère à deux mains et tendez vos bras droit au-dessus de vos pectoraux",
+    "En gardant les coudes légèrement fléchis, abaissez lentement l'haltère derrière votre tête jusqu'à sentir un étirement dans vos pectoraux et vos épaules",
+    "Faites une pause un instant, puis montez l'haltère pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère pull-over"
+  ],
+  "sourceHash": {
+    "name": "93c9324c3f83c664fb9aefa378d878b81594fe9cc33811f10604b6e1c8d27435",
+    "instructions": "b36b53869ef06d950cc5b5d53d68b902823c159c089010ac984b36f5b293e763"
+  }
+}

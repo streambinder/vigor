@@ -1,0 +1,16 @@
+{
+  "name": "Alongamento de quadril 90/90",
+  "instructions": [
+    "Sente-se com uma perna na frente a 90 graus, a outra ao lado a 90 graus",
+    "Mantenha os dois joelhos em ângulos de 90 graus",
+    "Incline-se para frente sobre a canela da frente",
+    "Segure e troque de lado"
+  ],
+  "aliases": [
+    "quadril alongamento"
+  ],
+  "sourceHash": {
+    "name": "abdbf39d7183abd8872bdbced4bac820117e21349f05f49a6d93c2508f90731f",
+    "instructions": "4861bbc8c8c36cfcb8c1e1d96cfdda7291b8a96ec3457a99884f6347c6854194"
+  }
+}

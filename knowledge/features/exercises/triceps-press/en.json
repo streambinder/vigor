@@ -1,0 +1,31 @@
+{
+  "id": "triceps-press",
+  "name": "Triceps Press",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and your knees slightly bent.",
+    "Extend your arms straight out in front of you, parallel to the ground.",
+    "Bend your elbows and lower your body towards the ground with control, keeping your elbows pinned at your sides and your upper arms close to your body.",
+    "Pause for a moment at the bottom, then push yourself back up to the starting position and squeeze your triceps at full extension."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

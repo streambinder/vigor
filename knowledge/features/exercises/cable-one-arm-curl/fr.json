@@ -1,0 +1,16 @@
+{
+  "name": "Curl à un bras à la poulie",
+  "instructions": [
+    "Debout face à la poulie, pieds écartés à largeur d'épaules.",
+    "Saisir la poignée du câble en prise en supination, paume vers le haut.",
+    "Garder le coude collé le long du corps et lentement fléchir l'avant-bras vers l'épaule sans balancer la charge.",
+    "Faire une pause et contracter fort en haut, puis lentement descendre l'avant-bras pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "poulie un bras curl"
+  ],
+  "sourceHash": {
+    "name": "621b470bdf7e90e83ba4a47da55acf1a45149703e87ef7112a62021f2ba6a68d",
+    "instructions": "7fb4a386b89dcde667817620a6adf32cfb21d659067779ffee0c69d19354b1bf"
+  }
+}

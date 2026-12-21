@@ -1,0 +1,19 @@
+{
+  "name": "Passo indietro con allungamento sopra la testa",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza anche e le braccia lungo i fianchi",
+    "Fai un passo indietro con il piede destro, atterrando sulla parte anteriore del piede",
+    "Fletti il ginocchio sinistro e abbassa il corpo in posizione di affondo",
+    "Mentre scendi nell'affondo, allunga contemporaneamente le braccia sopra la testa",
+    "Fai una pausa per un momento nella posizione bassa dell'affondo, poi torna alla posizione di partenza spingendo dal tallone sinistro e portando avanti il piede destro",
+    "Ripeti il movimento sull'altro lato, facendo un passo indietro con il piede sinistro e flettendo il ginocchio destro",
+    "Continua alternando i lati per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "posteriore step sopra la testa allungo"
+  ],
+  "sourceHash": {
+    "name": "bdf761af38b55b68ccfb31ae2a934d7651f625a6bc0c15ca15726b4320d844e7",
+    "instructions": "4353f8408add9a227d4de517ac63854de1fb9c44888e0909033b5f330e8576bd"
+  }
+}

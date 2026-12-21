@@ -1,0 +1,18 @@
+{
+  "name": "Hebel-unterstützter Klimmzug im Untergriff",
+  "instructions": [
+    "Stelle die Hebelmaschine auf dein gewünschtes Widerstandsniveau ein.",
+    "Stehe auf der Fußplattform und greife die Griffe mit Obergriff, etwas weiter als schulterbreit auseinander.",
+    "Beginne aus einem Dead Hang mit vollständig gestreckten Armen, halte deinen Körper gerade.",
+    "Aktiviere deine Rückenmuskeln und ziehe deinen Körper zu den Griffen hoch, führe mit deiner Brust.",
+    "Ziehe weiter, bis dein Kinn über den Griffen ist.",
+    "Pausiere kurz an der oberen Position, dann kontrolliere den Abstieg, während du deinen Körper langsam zurück zur Startposition senkst."
+  ],
+  "aliases": [
+    "Maschine unterstützt Kinn hoch"
+  ],
+  "sourceHash": {
+    "name": "7c698d45f533982c4cbde6e2a0a7ba4ae9ccb82c4902cfdc4ede77cb36a45414",
+    "instructions": "26dcb62e7a4a9da65639abc21d268157bbd5fe63d9b158cd0ce5e291094e6037"
+  }
+}

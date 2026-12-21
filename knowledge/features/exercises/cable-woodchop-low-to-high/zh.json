@@ -1,0 +1,16 @@
+{
+  "name": "绳索伐木式（低到高）",
+  "instructions": [
+    "将绳索设置到低位",
+    "侧身站立，双手握住把手",
+    "沿对角线向上拉过身体，至对侧肩部",
+    "控制回程并重复"
+  ],
+  "aliases": [
+    "绳索 woodchop 低 高"
+  ],
+  "sourceHash": {
+    "name": "754924da8cd917ded1830c57718956eea6ff6e0f335eccdec7ef7982b0b6d9a8",
+    "instructions": "2c1013617573eaf83ffe98ec5fac44ff7c05b1255ba6132c8084c222c1a88908"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "dumbbell-lying-one-arm-rear-lateral-raise",
+  "name": "Dumbbell Lying One Arm Rear Lateral Raise",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Lie face down on a flat bench with a dumbbell in one hand, hanging towards the floor.",
+    "Keep your arm straight and lift the dumbbell out to the side, leading with your elbow rather than your hand, until it reaches shoulder height.",
+    "Pause for a moment at the top, then slowly lower the dumbbell back down to the starting position.",
+    "Switch to the other arm and repeat."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

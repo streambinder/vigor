@@ -1,0 +1,33 @@
+{
+  "id": "dumbbell-lying-one-arm-supinated-triceps-extension",
+  "name": "Dumbbell Lying One Arm Supinated Triceps Extension",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie flat on a bench with your back and head supported and your feet flat on the ground.",
+    "Hold a dumbbell in one hand with an underhand grip and extend your arm straight up above your shoulder.",
+    "Keeping your upper arm stationary, slowly lower the dumbbell behind your head by bending your elbow, controlling the return.",
+    "Pause for a moment at the bottom, then extend your arm back up to the starting position, squeezing your triceps at full extension.",
+    "Switch arms and repeat."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

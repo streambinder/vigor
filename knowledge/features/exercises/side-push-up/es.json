@@ -1,0 +1,17 @@
+{
+  "name": "Flexión lateral",
+  "instructions": [
+    "Túmbate de lado con las piernas extendidas y apiladas una sobre la otra.",
+    "Coloca tu mano inferior en el suelo directamente debajo de tu hombro, con los dedos apuntando hacia adelante.",
+    "Empuja con tu mano inferior para levantar tu cuerpo del suelo, manteniendo tus piernas rectas y tu core activado.",
+    "Extiende tu brazo superior recto hacia arriba hacia el techo, creando una línea recta desde tu cabeza hasta tus talones.",
+    "Baja tu cuerpo de vuelta a la posición inicial con control, luego repite antes de cambiar de lado."
+  ],
+  "aliases": [
+    "lateral empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "1d77cd81f4b3ec10d8ac19217e6e9e4771690e1a341ab3170826ae4d4a5779c2",
+    "instructions": "3a15578747078799884d78f284ca00eecf68eb43352ffd9a57e59dd56d0461b0"
+  }
+}

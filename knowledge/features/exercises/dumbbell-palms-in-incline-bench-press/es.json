@@ -1,0 +1,17 @@
+{
+  "name": "Press de banca inclinado con palmas hacia adentro con mancuernas",
+  "instructions": [
+    "Coloca un banco inclinado en un ángulo de 45 grados y siéntate con la espalda contra el respaldo, los pies planos en el suelo y los omóplatos retraídos.",
+    "Mantén una mancuerna en cada mano con agarre prono, con las palmas hacia adentro.",
+    "Extiende los brazos rectos hacia arriba por encima del pecho, manteniendo una ligera flexión en los codos.",
+    "Baja las mancuernas lentamente hacia los hombros, manteniendo los codos cerca del cuerpo a unos 45 grados.",
+    "Haz una pausa por un momento en la parte inferior, luego empuja las mancuernas de nuevo hacia arriba con el pecho hasta la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna palmas inclinado banco press"
+  ],
+  "sourceHash": {
+    "name": "57b07662b468ad6f22cbd9697c6a5d7dedb086d6a7d2ded74c7e5d1361b88094",
+    "instructions": "206b257408fa2549b5e457408607b5314bea12d66f2bac602e634ef74394fdd6"
+  }
+}

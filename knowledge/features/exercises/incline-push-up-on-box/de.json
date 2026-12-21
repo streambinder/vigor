@@ -1,0 +1,16 @@
+{
+  "name": "Positiv geneigter Liegestütz (auf Box)",
+  "instructions": [
+    "Platziere deine Hände an der Kante einer Box oder erhöhten Oberfläche, etwas weiter als schulterbreit auseinander.",
+    "Strecke deine Beine hinter dir aus, ruhe auf deinen Fußballen und bilde eine gerade Linie von deinem Kopf bis zu deinen Fersen.",
+    "Senke deine Brust zur Box ab, indem du deine Ellenbogen im 45 Grad Winkel beugst und deinen Körper in einer geraden Linie hältst.",
+    "Mache unten kurz eine Pause, dann drücke dich durch Strecken deiner Arme zurück in die Startposition."
+  ],
+  "aliases": [
+    "schräg Drücken hoch Box"
+  ],
+  "sourceHash": {
+    "name": "bc10d4b67f18202680347341d4d45b097d45b409c764203bc97b63ebb307e450",
+    "instructions": "254a492a14d9948a284371f0ac059fd5ff976b633878b28bbe820479cd851965"
+  }
+}

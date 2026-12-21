@@ -1,0 +1,16 @@
+{
+  "name": "TRX 햄스트링 컬",
+  "instructions": [
+    "뒤꿈치를 TRX 스트랩에 넣고 등을 대고 누우세요.",
+    "고관절을 바닥에서 들어 올려 브릿지를 만드세요.",
+    "뒤꿈치를 둔근 쪽으로 컬하고 상단에서 쥐어짜세요.",
+    "다리를 뻗으세요."
+  ],
+  "aliases": [
+    "trx 햄스트링 컬"
+  ],
+  "sourceHash": {
+    "name": "8a06b3c3cdf33b4e4111fb3805af35755a5bf4ab750a2501472a93ea4e452990",
+    "instructions": "e8736647a79d4369db3da489cecbce1e4446a66d8d1b3b0f7048e17b50f49a8f"
+  }
+}

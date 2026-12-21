@@ -1,0 +1,30 @@
+{
+  "id": "dumbbell-finger-curls",
+  "name": "Dumbbell Finger Curls",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench or chair with your feet flat on the ground and your back straight.",
+    "Hold a dumbbell in one hand with an underhand grip, resting your forearm on your thigh, palm facing up.",
+    "Let the dumbbell roll down to your fingertips, controlling the opening slowly, then curl it back up by flexing your fingers to close the grip.",
+    "Switch to the other hand and repeat."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "either"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Adduction de hanche allongé sur le côté",
+  "instructions": [
+    "S'allonger sur le côté avec les jambes tendues et empilées l'une sur l'autre.",
+    "Placer le bras du dessous sous la tête pour le soutien.",
+    "Engager les adducteurs et lever la jambe du dessus aussi haut que possible sans tourner les hanches ni se pencher en arrière.",
+    "Marquer une pause un instant en haut, puis redescendre lentement la jambe à la position de départ, puis changer de côté."
+  ],
+  "aliases": [
+    "latéral allongé hanche adduction"
+  ],
+  "sourceHash": {
+    "name": "87bf0c06ef76219b53462cb46f8eba279a385dc087b1774da1118ea18df6f3b5",
+    "instructions": "d750914bf81e37f9e311d270d08f844352c4690490f8f3947db24a9327ff70b6"
+  }
+}

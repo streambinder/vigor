@@ -1,0 +1,16 @@
+{
+  "name": "Einarmiger Liegestütz",
+  "instructions": [
+    "Starte in einer Liegestützposition mit deinen Händen schulterbreit auseinander und einer Hand etwas weiter als der anderen, halte deinen Körper in einer geraden Linie.",
+    "Spanne deinen Core an, verlagere dein Gewicht auf eine Seite und hebe den gegenüberliegenden Arm vom Boden ab, strecke ihn gerade zur Seite aus, während du dich durch Beugen deiner Ellenbogen um etwa 45 Grad absenkst, bis deine Brust den Boden berührt.",
+    "Drücke über deine Brust und deinen Trizeps, um deinen Körper zurück zur Startposition zu heben, und senke deinen ausgestreckten Arm zurück zum Boden ab.",
+    "Wiederhole, abwechselnd mit dem Arm, den du bei jeder Wiederholung ausstreckst."
+  ],
+  "aliases": [
+    "einseitig Arm Drücken hoch"
+  ],
+  "sourceHash": {
+    "name": "0f351ec5e3c39d1f9ec7fa7f93bf7052e18156f74ddc5a263d6cc4d5024798fd",
+    "instructions": "d6dcfb8f6204d6b7e4b26a7eaa9396958916faf5fa19b54e5981d2008f60e253"
+  }
+}

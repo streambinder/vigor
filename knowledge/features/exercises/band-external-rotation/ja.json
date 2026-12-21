@@ -1,0 +1,16 @@
+{
+  "name": "バンドエクスターナルローテーション",
+  "instructions": [
+    "腕を体の横にして肘のところでバンドを持つ",
+    "肘を90度に曲げる",
+    "抵抗に逆らって前腕を外向きに回す",
+    "コントロールして戻る"
+  ],
+  "aliases": [
+    "バンド エクスターナル ローテーション"
+  ],
+  "sourceHash": {
+    "name": "efa901439d40e39936abcbbbdebdee22c8ffdd3c644fa96c6efc69c3b0489f34",
+    "instructions": "fccedb7ee7adcc3a40e5caa554204d38075014a6f1ed6988dcad6bc9b1f93bdc"
+  }
+}

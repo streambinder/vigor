@@ -1,0 +1,18 @@
+{
+  "name": "Squat complet à la machine Smith",
+  "instructions": [
+    "Régler la barre de la machine Smith à hauteur des épaules.",
+    "Se tenir debout les pieds écartés à largeur d'épaules et les orteils légèrement tournés vers l'extérieur, puis passer sous la barre pour qu'elle repose en travers du haut du dos sur les trapèzes.",
+    "Saisir la barre mains légèrement plus larges que la largeur d'épaules, la décrocher, et reculer d'un pas en position stable.",
+    "En gardant la poitrine sortie et la sangle abdominale engagée, pousser les hanches en arrière et fléchir les genoux, en poussant les genoux vers l'extérieur au-dessus des orteils.",
+    "Descendre le corps jusqu'à ce que les cuisses soient parallèles au sol, ou aussi bas que votre souplesse le permet.",
+    "Marquer une pause en bas, puis pousser dans tout le pied pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "smith complet squat"
+  ],
+  "sourceHash": {
+    "name": "49a80703635e97afdc2420a752688bbf9bdb282628fb69b509067b429b1e04cd",
+    "instructions": "01c90c3ee4a47ea345802fa722e1ec016f9591e06cfea6af6f2730cfd0e116d9"
+  }
+}

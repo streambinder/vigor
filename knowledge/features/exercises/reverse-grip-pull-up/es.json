@@ -1,0 +1,17 @@
+{
+  "name": "Dominada con agarre inverso",
+  "instructions": [
+    "Agarra la barra de dominadas con agarre supino, manos a la anchura de los hombros.",
+    "Cuélgate en cuelgue con los brazos totalmente extendidos y el cuerpo recto.",
+    "Activa los músculos de la espalda y tira del cuerpo hacia la barra, guiando con el pecho y llevando los codos hacia abajo y hacia atrás.",
+    "Sigue tirando hasta que la barbilla esté por encima de la barra.",
+    "Pausa un momento en la parte superior, luego controla el descenso mientras bajas lentamente el cuerpo de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "inverso agarre jalón arriba"
+  ],
+  "sourceHash": {
+    "name": "f8e19f0487616c1b1aeb2b650fa396288f9312ff8ec2595274f983dd8f5b07b4",
+    "instructions": "9a4d3c8d845e115bca3873615eb3ff6a34843c17dd44b1a23aaf63d05eb5344d"
+  }
+}

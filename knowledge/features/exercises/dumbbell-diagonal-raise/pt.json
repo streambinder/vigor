@@ -1,0 +1,16 @@
+{
+  "name": "Elevação Diagonal com Halteres",
+  "instructions": [
+    "Fique em pé segurando os halteres na altura do quadril em um lado",
+    "Levante os halteres diagonalmente pelo corpo até a altura do ombro oposto",
+    "Baixe com controle pelo mesmo caminho diagonal",
+    "Complete as repetições em um lado, depois troque"
+  ],
+  "aliases": [
+    "halter diagonal elevação"
+  ],
+  "sourceHash": {
+    "name": "1b03c6c5ffb544acf26f473c3a976a71602efc566f37597996288e5fcd0c3dc6",
+    "instructions": "dbf9a5cc428f9ab9dd8d93bd18ee138b68af7c601081059b24e9faa850958641"
+  }
+}

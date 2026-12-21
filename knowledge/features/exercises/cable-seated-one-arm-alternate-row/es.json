@@ -1,0 +1,18 @@
+{
+  "name": "Remo alterno a un brazo sentado en máquina de polea",
+  "instructions": [
+    "Siéntate en un banco frente a una máquina de polea con el pecho erguido, los pies planos en el suelo y las rodillas ligeramente flexionadas.",
+    "Agarra el agarre con una mano y mantén el brazo totalmente extendido al frente.",
+    "Tira del agarre hacia tu cuerpo, retrayendo tu omóplato, apretando los omóplatos y manteniendo el codo cerca de tu costado.",
+    "Haz una pausa por un momento en la parte superior del movimiento, apretando los músculos de tu espalda.",
+    "Libera lentamente el agarre de vuelta a la posición inicial, controlando el regreso.",
+    "Repite con el otro brazo, alternando entre brazos."
+  ],
+  "aliases": [
+    "polea sentado un brazo alternado remo"
+  ],
+  "sourceHash": {
+    "name": "717cea3163111b334eaadb1ba3c312c503e643789770f07e517689c5837e69d9",
+    "instructions": "baecb5a3951ea3c46eadf62ea598d82e6afefa91154d87c4bc4ad1333dba0f91"
+  }
+}

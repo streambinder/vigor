@@ -1,0 +1,16 @@
+{
+  "name": "钢铁侠式",
+  "instructions": [
+    "俯卧，双臂向前伸直",
+    "同时将胸部、手臂和双腿抬离地面",
+    "将手臂向后拉至身体两侧（像飞行一样）",
+    "向前伸直手臂，降低身体"
+  ],
+  "aliases": [
+    "铁 人"
+  ],
+  "sourceHash": {
+    "name": "7b38fca7556b3965de0a21c0f8f677262ab93b858832b3d31f21b8f30dd70abc",
+    "instructions": "29bc9e33d905e5ebf6769517e659a439a4fa6afa8b3f7f74aba917d97b20f3d0"
+  }
+}

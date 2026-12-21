@@ -1,0 +1,17 @@
+{
+  "name": "Desenvolvimento acima da cabeça sentado com barra",
+  "instructions": [
+    "Sente-se em um banco com as costas retas e os pés planos no chão.",
+    "Segure a barra com pegada por cima um pouco mais afastada que a largura dos ombros.",
+    "Levante a barra do suporte até a altura dos ombros, com os cotovelos flexionados e as palmas viradas para a frente.",
+    "Empurre a barra reta para cima acima da cabeça estendendo totalmente os braços, sem abrir excessivamente os cotovelos.",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente a barra de volta à altura dos ombros."
+  ],
+  "aliases": [
+    "barra sentado acima da cabeça press"
+  ],
+  "sourceHash": {
+    "name": "d7a2ed2a84a70699dd27f7589417c501353a0bac99d1db3e2e4709b03cbdabe4",
+    "instructions": "53820b51696da997f241844a3c7e6af6f45748cacb32e9eaa902e601794c1878"
+  }
+}

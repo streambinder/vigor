@@ -1,0 +1,18 @@
+{
+  "name": "Extension triceps inclinée à la poulie",
+  "instructions": [
+    "Régler la poulie en position basse et fixer une barre droite.",
+    "Se tenir debout dos à la machine, pieds écartés à largeur d'épaules.",
+    "Saisir la barre en prise en pronation et tendre les bras droits au-dessus de la tête.",
+    "Se pencher légèrement en avant, en gardant le dos droit et la sangle abdominale engagée.",
+    "Fléchir les coudes et abaisser la barre derrière la tête de façon contrôlée, en gardant les bras près des oreilles.",
+    "Faire une pause un instant, puis tendre les bras vers la position de départ, en contractant fort les triceps en extension complète."
+  ],
+  "aliases": [
+    "poulie incliné triceps extension"
+  ],
+  "sourceHash": {
+    "name": "2e313e76a3ef1b2ade8483f9125cd808a6f9ceeeaf4f4b35087f3ecb318f6d13",
+    "instructions": "944f9f5714ade7acf5f004c677a76e8f6b0248d72e3de2f506641ddbe18bdd8b"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Hack Squat au traîneau",
+  "instructions": [
+    "Régler la machine à traîneau à une position confortable pour votre taille.",
+    "Se tenir debout les pieds écartés à largeur d'épaules sur la plateforme, orteils légèrement tournés vers l'extérieur, et tenir les poignées ou les barres pour la stabilité.",
+    "Descendre le corps en fléchissant les genoux et les hanches, en poussant les genoux vers l'extérieur au-dessus des orteils tout en gardant le dos droit, la poitrine sortie et la sangle abdominale gainée.",
+    "Continuer à descendre jusqu'à ce que les cuisses soient parallèles au sol ou légèrement en dessous.",
+    "Marquer une pause un instant, puis pousser dans les talons pour remonter le corps jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "traîneau hack squat"
+  ],
+  "sourceHash": {
+    "name": "be93b8b2d118d491815cb5bddbd3c834d4069d0e0ce28fac82c490a8ee2a78f1",
+    "instructions": "400d992e25210080636c941b8093873017fbf0c62e4e60a9b8d1bda9ce018971"
+  }
+}

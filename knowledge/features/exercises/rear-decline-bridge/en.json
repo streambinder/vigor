@@ -1,0 +1,32 @@
+{
+  "id": "rear-decline-bridge",
+  "name": "Rear Decline Bridge",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Lie on your back with your feet flat on the ground and your knees bent",
+    "Place your arms by your sides with your palms facing down",
+    "Engage your glutes and hamstrings, and lift your hips off the ground until your body forms a straight line from your knees to your shoulders",
+    "Hold this position for a few seconds, then slowly lower your hips back down to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "either"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Remo sentado en polea con espalda recta",
+  "instructions": [
+    "Siéntate en la máquina de remo en polea con los pies planos en los apoyapiés y las rodillas ligeramente flexionadas.",
+    "Agarra los agarres de la polea con agarre prono, palmas hacia abajo.",
+    "Mantén la espalda recta y el pecho erguido, e inclínate ligeramente hacia adelante desde las caderas.",
+    "Tira de los agarres de la polea hacia el cuerpo, apretando los omóplatos.",
+    "Haz una pausa por un momento en el punto máximo, luego controla el regreso mientras sueltas lentamente los agarres a la posición inicial."
+  ],
+  "aliases": [
+    "polea recto espalda sentado remo"
+  ],
+  "sourceHash": {
+    "name": "a5623c8c1a90ac8832b2122c6655032326c15fafb57be0638423755c1d763970",
+    "instructions": "516bfce34fcf242f742746a5cb4447b471b6151f485cc0395e5459f7a52bb4d5"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "pendulum-squat",
+  "name": "Pendulum Squat",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "core"
+  ],
+  "instructions": [
+    "Position yourself in the pendulum squat machine.",
+    "Squat down following the machine arc, pushing your knees out over your toes.",
+    "Keep your chest up and core braced throughout.",
+    "Drive through your whole foot to return to the start."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

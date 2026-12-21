@@ -1,0 +1,16 @@
+{
+  "name": "Saut jack",
+  "instructions": [
+    "Tenez-vous debout, pieds joints et bras le long du corps",
+    "Sautez vers le haut, en écartant vos pieds et en levant vos bras au-dessus de votre tête",
+    "À l'atterrissage, sautez rapidement pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "jack saut"
+  ],
+  "sourceHash": {
+    "name": "1308dd3870fcf3c1610f9a801c204a6b02a8e279ca8a2b9dcd295c2c7a5943a0",
+    "instructions": "50bbcbb7054f7f49bd5341d9d71bbc7a9d1aad778cc68b539e05cc960ff39cbe"
+  }
+}

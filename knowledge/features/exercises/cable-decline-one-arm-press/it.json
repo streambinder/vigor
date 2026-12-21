@@ -1,0 +1,18 @@
+{
+  "name": "Spinta declinata a un braccio ai cavi",
+  "instructions": [
+    "Regola la macchina ai cavi in posizione declinata",
+    "Stai in piedi dando le spalle alla macchina e afferra la maniglia con una mano",
+    "Posizionati con la schiena contro la panca declinata e il braccio disteso dritto davanti a te",
+    "Fletti il gomito e abbassa la maniglia verso il petto mantenendo ferma la parte superiore del braccio",
+    "Fai una pausa per un momento in basso, poi spingi la maniglia di nuovo in alto alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato, poi cambia braccio"
+  ],
+  "aliases": [
+    "cavo declinato un braccio spinta"
+  ],
+  "sourceHash": {
+    "name": "5afd01dbbc4ffb177b743ad5dead89b5d15719a5c98b93203989a377359008ff",
+    "instructions": "c99e219a5838f83407c895f2d23d95739f96d80bb1f52d5251f6734b54520ad7"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "dumbbell-one-arm-lateral-raise-with-support",
+  "name": "Dumbbell One Arm Lateral Raise With Support",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and hold a dumbbell in one hand, with your palm facing your body.",
+    "Place your other hand on a stable surface, such as a bench or wall, for support. Keep your back straight and engage your core.",
+    "Raise the dumbbell out to the side, leading with your elbow rather than your hand, keeping your arm straight and your palm facing down.",
+    "Continue lifting until your arm is parallel to the ground, then pause for a moment at the top.",
+    "Slowly lower the dumbbell back down to the starting position, then switch sides."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

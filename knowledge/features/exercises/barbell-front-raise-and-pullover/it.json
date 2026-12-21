@@ -1,0 +1,17 @@
+{
+  "name": "Alzate frontali e pullover con bilanciere",
+  "instructions": [
+    "Stai in piedi con i piedi alla larghezza spalle e tieni un bilanciere con una presa prona, palmi rivolti in basso.",
+    "Mantieni le braccia dritte e solleva il bilanciere davanti a te fino all'altezza delle spalle senza farlo oscillare.",
+    "Pausa in alto, poi abbassa lentamente il bilanciere di nuovo fino alla posizione di partenza.",
+    "Successivamente, abbassa il bilanciere dietro la testa, mantenendo le braccia dritte.",
+    "Pausa in basso, poi solleva il bilanciere di nuovo fino alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere frontale alzata pullover"
+  ],
+  "sourceHash": {
+    "name": "dbbfacba3f59e5560e394e4114159b7cf917b6bbfd1e7cb07499e5c01368dc47",
+    "instructions": "8129aa73ada1c09c5d7fd748335e681153f6eb450f501e5b11f59ea5c4ddef52"
+  }
+}

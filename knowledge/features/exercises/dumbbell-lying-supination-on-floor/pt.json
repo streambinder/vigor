@@ -1,0 +1,17 @@
+{
+  "name": "Supinação deitado no chão com halteres",
+  "instructions": [
+    "Deite-se reto de costas no chão com as pernas estendidas e os braços ao lado do corpo, segurando um haltere em cada mão",
+    "Gire as palmas das mãos para ficarem viradas para cima, mantendo os cotovelos próximos ao corpo",
+    "Faça lentamente a rosca com os halteres em direção aos ombros, contraindo os antebraços",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente os halteres de volta até a posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter deitado supinação chão"
+  ],
+  "sourceHash": {
+    "name": "a4aa9af5d68b284fc5395e5c164ebc0727903fb58fdd936e6c41b7e0aa60ddff",
+    "instructions": "dd81f4e23b2c4b186c72f5722598d3052df7d8cb874ddb4958b58e6b6a524a3e"
+  }
+}

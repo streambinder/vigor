@@ -1,0 +1,16 @@
+{
+  "name": "壶铃翻站推举",
+  "instructions": [
+    "髋部爆发发力，将壶铃翻站至架式位置，使其贴近身体。",
+    "将其过头推举至锁定。",
+    "将其下放回架式位置。",
+    "将其摆回下方并重复。"
+  ],
+  "aliases": [
+    "壶铃 翻站 推举"
+  ],
+  "sourceHash": {
+    "name": "61253c53f7d741a45712005a2d2b259eaf055fd31ce14276fce4efefb8ef9eff",
+    "instructions": "79025436ac5f2f51925bdc3e66b98f875872de6d65269c2ce7f455b65db82d33"
+  }
+}

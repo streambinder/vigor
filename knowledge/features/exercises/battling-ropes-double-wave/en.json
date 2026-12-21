@@ -1,0 +1,34 @@
+{
+  "id": "battling-ropes-double-wave",
+  "name": "Battling Ropes Double Wave",
+  "equipment": [
+    "rope"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "core"
+  ],
+  "movementPattern": [
+    "Cardio",
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Hold rope ends in each hand in athletic stance",
+    "Alternately wave arms up and down rapidly",
+    "Create continuous waves in ropes",
+    "Maintain for timed interval"
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "either"
+}

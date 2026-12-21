@@ -1,0 +1,13 @@
+{
+  "name": "楼梯冲刺跑",
+  "instructions": [
+    "找到楼梯或体育场台阶",
+    "冲刺跑上楼梯，每级都踩或隔一级踩",
+    "步行下楼恢复",
+    "重复至目标间歇组数"
+  ],
+  "sourceHash": {
+    "name": "7dd77dbecd1155fb04ec2bc3d0d1ef73fcac49a94a1df96b875d440a59540a5c",
+    "instructions": "a0d1716929a2c2aae6513caddaa6535f3a2f81bd51fab351dbc42b1c5b0ef20c"
+  }
+}

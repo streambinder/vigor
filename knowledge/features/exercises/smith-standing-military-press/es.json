@@ -1,0 +1,17 @@
+{
+  "name": "Press militar de pie en máquina Smith",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y las rodillas ligeramente flexionadas, activando el core y apretando los glúteos.",
+    "Agarra la barra con agarre prono, ligeramente más ancho que la anchura de los hombros.",
+    "Levanta la barra del rack y bájala al nivel de los hombros, con las palmas hacia adelante.",
+    "Empuja la barra recta hacia arriba hasta que los brazos estén totalmente extendidos por encima de la cabeza.",
+    "Haz una pausa por un momento en la parte superior y luego baja lentamente la barra de nuevo al nivel de los hombros, controlando el descenso."
+  ],
+  "aliases": [
+    "smith de pie militar press"
+  ],
+  "sourceHash": {
+    "name": "b60b528189f7ea45a64f4a6c202dff6f6ccc1b9fa10e765b70bf7201bce338ff",
+    "instructions": "2028d3b15a83783ee0af2f29a15db70481901d968bcb965a3fb28dbdb84b39a4"
+  }
+}

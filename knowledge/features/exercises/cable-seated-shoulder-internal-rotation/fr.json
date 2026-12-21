@@ -1,0 +1,18 @@
+{
+  "name": "Rotation interne de l'épaule assis à la poulie",
+  "instructions": [
+    "Asseyez-vous sur un banc ou une chaise face à la poulie, pieds à plat au sol",
+    "Tenez la poignée de la poulie avec le bras tendu droit devant vous, parallèle au sol",
+    "Gardez le coude légèrement fléchi et les omoplates tirées en arrière et vers le bas",
+    "Faites lentement pivoter le bras vers l'intérieur, en amenant la poignée de la poulie vers le centre du corps",
+    "Faites une pause un instant à la fin du mouvement, puis revenez lentement à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité, puis changez de bras"
+  ],
+  "aliases": [
+    "poulie assis épaule interne rotation"
+  ],
+  "sourceHash": {
+    "name": "95bb82ecb135ffb3f2df582bda4b55275223f8d0859eb54e6138c9a53a6d958c",
+    "instructions": "3dd1597a37f965dab5e51b5bfa77fc1fe3c695dd02b27b91b7cadb99bef3f2a7"
+  }
+}

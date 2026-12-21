@@ -1,0 +1,17 @@
+{
+  "name": "Rowing penché en avant à un bras avec barre",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, les genoux légèrement fléchis, et tenez une barre d'une main en prise en pronation.",
+    "Penchez-vous en avant en charnière aux hanches, le dos à plat et droit et la tête en position neutre.",
+    "Tirez la barre vers le haut en direction des pectoraux, en gardant le coude près du corps et en contractant fort les omoplates l'une contre l'autre.",
+    "Descendez la barre pour revenir à la position de départ de manière contrôlée.",
+    "Terminez vos répétitions, puis changez de bras."
+  ],
+  "aliases": [
+    "barre un bras fléchi tirage"
+  ],
+  "sourceHash": {
+    "name": "84983091afa7bb94d809d10ca638254403135474d25fc158f2bbf242ed00c044",
+    "instructions": "4a1fabbf9cffba061a881086fc64beff78f87cd784442929eeb0c78b088d29b0"
+  }
+}

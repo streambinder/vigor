@@ -1,0 +1,18 @@
+{
+  "name": "Supino declinado com pegada fechada na máquina Smith",
+  "instructions": [
+    "Ajuste o banco na máquina Smith para uma posição declinada.",
+    "Deite-se no banco com os pés firmemente apoiados no chão e as escápulas retraídas.",
+    "Segure a barra com pegada fechada, um pouco mais fechada que a largura dos ombros.",
+    "Retire a barra do suporte e abaixe-a lentamente em direção ao peitoral, mantendo os cotovelos junto ao corpo a cerca de 45 graus.",
+    "Faça uma breve pausa com a barra logo acima do seu peitoral.",
+    "Empurre a barra de volta à posição inicial, empurrando pelo peitoral e estendendo totalmente os braços."
+  ],
+  "aliases": [
+    "smith máquina declinado fechado pegada banco press"
+  ],
+  "sourceHash": {
+    "name": "623b7ca649339f0c2acfe4a145f2c8a0d416921c991d1a1aee6cd474840b58e5",
+    "instructions": "638440777802b101804273618a16e96c652a8e5973e8edebb23be8d3c2181842"
+  }
+}

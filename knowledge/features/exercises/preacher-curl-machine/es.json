@@ -1,0 +1,16 @@
+{
+  "name": "Máquina de curl Scott",
+  "instructions": [
+    "Siéntate con los brazos apoyados en la almohadilla Scott.",
+    "Haz curl con los agarres hacia los hombros sin balancear el peso.",
+    "Aprieta los bíceps arriba.",
+    "Baja los agarres con control."
+  ],
+  "aliases": [
+    "preacher curl máquina"
+  ],
+  "sourceHash": {
+    "name": "17e6b5f1f5fe8fbcaf15c060c53dc7a77d330f69368f41d5a443c8dabfa41d1d",
+    "instructions": "6b9e4115c4f76e33f6523bf3998b1be48580c22fd336a7e02c9eae59c02929c9"
+  }
+}

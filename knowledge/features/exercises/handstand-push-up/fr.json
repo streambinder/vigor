@@ -1,0 +1,16 @@
+{
+  "name": "Pompe en équilibre sur les mains",
+  "instructions": [
+    "Trouver un mur et se placer dos à celui-ci, debout à quelques pieds de distance.",
+    "Placer les mains au sol écartées à largeur d'épaules et lancer les pieds contre le mur, en arrivant en position d'équilibre sur les mains avec la sangle abdominale gainée et le corps droit.",
+    "Fléchir les coudes et descendre la tête vers le sol jusqu'à ce qu'elle touche le sol, en gardant le corps en ligne droite.",
+    "Pousser dans les mains, presser droit vers le haut, et tendre les bras pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "poirier poussée haut"
+  ],
+  "sourceHash": {
+    "name": "ed8d83d791ffe436b1f2da98d20675e2bb50c9cdd80b011228d0a7a9c0149a6f",
+    "instructions": "80c2f1d88af6df1299a2883cf7ab5284b4b464f56307acd79526dabf68802985"
+  }
+}

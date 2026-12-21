@@ -1,0 +1,16 @@
+{
+  "name": "Press de tríceps en TRX",
+  "instructions": [
+    "Ponte frente al anclaje con las manos a la altura de la frente.",
+    "Inclínate hacia adelante con los codos flexionados.",
+    "Aleja el cuerpo extendiendo los codos, apretando los tríceps en extensión completa.",
+    "Controla la bajada de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "trx tríceps press"
+  ],
+  "sourceHash": {
+    "name": "1a5d453212aa8e4f4cf6d32bfb6b14cf397f4acf6ea865df69c48c150ae447b8",
+    "instructions": "cdd073d9c1b10adc10e9dd10ca7c73d18f38252453794e6777b340ca9a8a4024"
+  }
+}

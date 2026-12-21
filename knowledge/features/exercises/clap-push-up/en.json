@@ -1,0 +1,32 @@
+{
+  "id": "clap-push-up",
+  "name": "Clap Push Up",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Start in a high plank position with your hands slightly wider than shoulder-width apart and your body in a straight line.",
+    "Lower your body toward the ground by bending your elbows at 45 degrees, keeping your core engaged, until your chest touches the floor.",
+    "Push through your palms explosively to propel your body off the ground.",
+    "While in mid-air, clap your hands together before landing back in the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

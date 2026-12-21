@@ -1,0 +1,16 @@
+{
+  "name": "Marche au mur",
+  "instructions": [
+    "Commencer en position de pompe, pieds contre le mur",
+    "Faire monter les pieds au mur en reculant les mains",
+    "Continuer jusqu'à la position d'équilibre sur les mains",
+    "Redescendre avec contrôle"
+  ],
+  "aliases": [
+    "mur marche"
+  ],
+  "sourceHash": {
+    "name": "83c396728878aa8403ceac3b7645586034116bdaf909fd608da940525f94c222",
+    "instructions": "e4a0354e4885d2c92c68cc029c7f7a8e5f9bc483cd4f69419833e01600e0abbd"
+  }
+}

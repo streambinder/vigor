@@ -1,0 +1,19 @@
+{
+  "name": "Pont - Mountain climber (croisé)",
+  "instructions": [
+    "Commencez en position de planche haute, les mains directement sous les épaules et le corps en ligne droite",
+    "Engagez votre sangle abdominale et soulevez le pied droit du sol, en ramenant le genou droit vers le coude gauche",
+    "Ramenez le pied droit à la position de départ et répétez le mouvement avec le pied gauche vers le coude droit",
+    "Continuez en alternance de chaque côté, en bougeant à un rythme contrôlé",
+    "Gardez les hanches à niveau et évitez de soulever les hanches trop haut ou de les laisser s'affaisser trop bas",
+    "Gardez un rythme de respiration régulier pendant tout l'exercice",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "pont mountain climber croisé corps"
+  ],
+  "sourceHash": {
+    "name": "db58059c837152acac6bc27b770f218b7034e2dbba1815d19743bfa5c49123c4",
+    "instructions": "e56d5647290f83c77b74c7b56424bcd0435989e1f75f0c03f03c5064d689360d"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Flexão de posteriores de coxa no TRX",
+  "instructions": [
+    "Deite-se de costas com os calcanhares nas alças do TRX.",
+    "Eleve os quadris do chão para formar uma ponte.",
+    "Dobre os calcanhares em direção aos glúteos e contraia no topo.",
+    "Estenda as pernas."
+  ],
+  "aliases": [
+    "trx posterior de coxa rosca"
+  ],
+  "sourceHash": {
+    "name": "8a06b3c3cdf33b4e4111fb3805af35755a5bf4ab750a2501472a93ea4e452990",
+    "instructions": "e8736647a79d4369db3da489cecbce1e4446a66d8d1b3b0f7048e17b50f49a8f"
+  }
+}

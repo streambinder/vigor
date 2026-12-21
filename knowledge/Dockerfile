@@ -20,7 +20,7 @@ WORKDIR /build
 # hadolint ignore=DL3008
 RUN apt-get update && apt-get install -y --no-install-recommends build-essential=12.9 gcc=4:12.2.0-3 gfortran=4:12.2.0-3 pkg-config libopenblas-dev && rm -rf /var/lib/apt/lists/*
 RUN pip install --no-cache-dir numpy==1.26.4 && pip install --no-cache-dir --config-settings=setup-args="-Duse-pythran=false" scipy==1.17.1
-COPY knowledge/features/exercises.json features/exercises.json
+COPY knowledge/features/exercises features/exercises
 COPY knowledge/features/animations features/animations
 COPY knowledge/features/models features/models
 RUN python features/animations/generate.py animations-out
@@ -34,7 +34,6 @@ WORKDIR /build
 COPY --from=bootstrap-builder /build/knowledge/bootstrap /usr/local/bin/bootstrap
 COPY knowledge/features features
 COPY --from=animations-builder /build/animations-out animations
-COPY knowledge/features/stills/*.webp stills/
 RUN --mount=type=secret,id=openrouter_api_key,uid=999 initdb -D /tmp/pgdata && \
   pg_ctl -D /tmp/pgdata -o "-k /tmp" start && \
   pg_isready -t 30 -h /tmp && \

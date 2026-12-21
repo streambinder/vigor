@@ -1,0 +1,16 @@
+{
+  "name": "Burpee avec medecine ball",
+  "instructions": [
+    "Debout, tenez le ballon au niveau des pectoraux",
+    "Faites un squat et posez le ballon au sol",
+    "Sautez les pieds en arrière en planche sur le ballon",
+    "Sautez les pieds en avant, reprenez le ballon et sautez vers le haut"
+  ],
+  "aliases": [
+    "médecine-ball ballon burpee"
+  ],
+  "sourceHash": {
+    "name": "c3437d9032af6759f838e64c3bd689c77f95c0eb43e6967af94aecd77d966d08",
+    "instructions": "d3f70225a3c8a232d9034b698dccf2ce348aaf898636710613b30c14c5ee66c3"
+  }
+}

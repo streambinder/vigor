@@ -1,0 +1,17 @@
+{
+  "name": "Pronación tumbado con mancuernas",
+  "instructions": [
+    "Túmbate en un banco plano con el pecho hacia abajo y los brazos extendidos rectos hacia abajo, sujetando una mancuerna en cada mano",
+    "Gira las palmas para que queden hacia arriba",
+    "Manteniendo la parte superior de los brazos inmóvil, exhala y haz curl con las mancuernas mientras giras las palmas para que queden hacia abajo",
+    "Inhala y baja lentamente las mancuernas de nuevo a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna tumbado pronación"
+  ],
+  "sourceHash": {
+    "name": "d3242e367ef1765f1572556316fc5003fa3370ee16123ea39a57f9a383dcea9a",
+    "instructions": "68d5c0f0a7dfdd593b41fc3ddf25ef6a22e9ad28aae81d8e1f6b96b268dd888c"
+  }
+}

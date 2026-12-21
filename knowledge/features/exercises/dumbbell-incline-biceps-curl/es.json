@@ -1,0 +1,17 @@
+{
+  "name": "Curl de bíceps inclinado con mancuernas",
+  "instructions": [
+    "Siéntate en un banco inclinado con una mancuerna en cada mano, palmas hacia adelante, y deja que tus brazos cuelguen rectos hacia abajo, totalmente extendidos.",
+    "Manteniendo la parte superior de los brazos y los codos inmóviles, exhala y haz curl con los pesos mientras contraes los bíceps.",
+    "Continúa levantando las mancuernas hasta que tus bíceps estén totalmente contraídos y las mancuernas estén a la altura de los hombros.",
+    "Mantén la posición contraída durante una breve pausa mientras aprietas los bíceps.",
+    "Inhala y baja lentamente las mancuernas de vuelta a la posición inicial, controlando la fase negativa."
+  ],
+  "aliases": [
+    "mancuerna inclinado bíceps curl"
+  ],
+  "sourceHash": {
+    "name": "ed45ebda7de88017f9c96ef973ecff584492db2e6bf61968b8c5409ac0ed18d1",
+    "instructions": "eb77d4dcbc073a96f732f5fa7c77a711eb0e2ac1d219239469565b5a63de7ac5"
+  }
+}

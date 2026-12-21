@@ -1,0 +1,17 @@
+{
+  "name": "Medizinball Ausfallschritt Drehung",
+  "instructions": [
+    "Stehe und halte einen Medizinball mit beiden Händen auf Brusthöhe.",
+    "Mache einen Schritt nach vorne in einen Ausfallschritt, halte deinen Oberkörper aufrecht und dein vorderes Knie über deinem Sprunggelenk, während du dein hinteres Knie gerade nach unten zum Boden senkst.",
+    "Rotiere unten im Ausfallschritt deinen Oberkörper zu deinem vorderen Bein, während du den Ball hältst.",
+    "Rotiere zurück zur Mitte und drücke dich ab, um zum Stehen zurückzukehren.",
+    "Wechsle die Beine bei jedem Rep ab und rotiere jedes Mal zum vorderen Bein."
+  ],
+  "aliases": [
+    "Medizinball Ball Ausfallschritt Drehung"
+  ],
+  "sourceHash": {
+    "name": "96abc2251f3854aa03f03d83231e3f5bff8ddf168a14d48ec0624d90fbbe10b4",
+    "instructions": "79cb88c44302a327dd58067a295681592f090907ad0c88b5ebd2a1975ba6dfc7"
+  }
+}

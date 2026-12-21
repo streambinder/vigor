@@ -1,0 +1,17 @@
+{
+  "name": "Développé épaules à la poulie",
+  "instructions": [
+    "Réglez la poulie pour que les poignées soient à hauteur d'épaules.",
+    "Tenez-vous debout dos à la machine, pieds écartés à largeur d'épaules, gainez la sangle abdominale et contractez fort les fessiers.",
+    "Saisissez les poignées en prise en pronation et amenez-les à hauteur d'épaules, coudes fléchis et pointés vers l'extérieur.",
+    "Poussez les poignées droit vers le haut jusqu'à ce que les bras soient complètement tendus au-dessus de la tête.",
+    "Faites une pause un instant en haut, puis contrôlez la descente en abaissant lentement les poignées jusqu'à hauteur d'épaules."
+  ],
+  "aliases": [
+    "poulie épaule développé"
+  ],
+  "sourceHash": {
+    "name": "4c36162a126a81e5d98cd2b564bca2ef266e9745b87fe0a54db16ff624d68026",
+    "instructions": "f87bddde5ad32c8a0ce3d9f79d87f3b2d614d23272359c3e9d0d4ca503764e16"
+  }
+}

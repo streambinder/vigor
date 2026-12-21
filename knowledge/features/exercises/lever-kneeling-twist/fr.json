@@ -1,0 +1,18 @@
+{
+  "name": "Twist à genoux à levier",
+  "instructions": [
+    "Réglez la hauteur de l'assise et placez-vous sur la machine avec les genoux sur les coussins et le haut du corps face devant",
+    "Saisissez les poignées ou les côtés de la machine pour la stabilité",
+    "En gardant la sangle abdominale engagée, tournez le torse d'un côté aussi loin que confortablement possible",
+    "Marquez une pause un instant, puis revenez lentement à la position de départ",
+    "Répétez la rotation de l'autre côté",
+    "Continuez en alternance de chaque côté pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "machine à genoux rotation"
+  ],
+  "sourceHash": {
+    "name": "f04657361e2076db88bc6aa0e5c69c286d165194de028572ef2fdd0478834e28",
+    "instructions": "e889be0e637bed3f34e4511f38343826fb496e66caa5e95b1079c4b292688e68"
+  }
+}

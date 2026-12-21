@@ -1,0 +1,16 @@
+{
+  "name": "Press declinado con agarre inverso con barra",
+  "instructions": [
+    "Túmbate en un banco declinado con los pies asegurados y la cabeza más baja que las caderas, retrayendo los omóplatos.",
+    "Agarra la barra con agarre inverso, un poco más ancho que la anchura de los hombros.",
+    "Saca la barra del rack y bájala lentamente hacia el pecho, manteniendo los codos pegados al cuerpo a 45 grados.",
+    "Haz una pausa por un momento abajo, luego empuja con el pecho para subir la barra de nuevo hasta la posición inicial."
+  ],
+  "aliases": [
+    "barra inverso agarre declinado banco press"
+  ],
+  "sourceHash": {
+    "name": "0b3a5644f9772080ae793ed52fb13ddcf2a87d320411c7ec4f15cdb9a52724c4",
+    "instructions": "c2107942c90fe473435e247b9874b50a75ff59a5c9e8cfaf017598c618bc3273"
+  }
+}

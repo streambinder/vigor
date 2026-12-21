@@ -1,0 +1,18 @@
+{
+  "name": "Kabelzug Einarmiges Seitheben vorgebeugt",
+  "instructions": [
+    "Stelle dich mit den Füßen schulterbreit auseinander vor einen Kabelzug",
+    "Greife den Griff mit einer Hand und tritt zurück, um Spannung auf dem Kabel zu erzeugen",
+    "Beuge dich an der Taille nach vorne, halte deinen Rücken gerade und halte deinen Core angespannt",
+    "Strecke deinen Arm seitlich aus, parallel zum Boden, mit leicht gebeugtem Ellenbogen",
+    "Bringe deinen Arm langsam zurück zur Startposition und behalte während der gesamten Bewegung die Kontrolle",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen, dann die Seite wechseln"
+  ],
+  "aliases": [
+    "Kabelzug ein Arm seitlich gebeugt"
+  ],
+  "sourceHash": {
+    "name": "64b0f60929adb5eea7f63503525354b504417a78f704d63063b81abf8bdbe51d",
+    "instructions": "74b23481c460b2e3dccf32bf86ec1f11264b6118cb5b88a3fbb7bc571c46a85e"
+  }
+}

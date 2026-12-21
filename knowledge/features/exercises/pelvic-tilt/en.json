@@ -1,0 +1,34 @@
+{
+  "id": "pelvic-tilt",
+  "name": "Pelvic Tilt",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "back"
+  ],
+  "movementPattern": [
+    "Mobility"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "back",
+    "glutes"
+  ],
+  "instructions": [
+    "Lie flat on your back with your knees bent and feet flat on the ground",
+    "Place your hands by your sides",
+    "Engage your abs and tilt your pelvis upward, pressing your lower back into the ground",
+    "Hold this position for a few seconds, focusing on contracting your abs",
+    "Release the tilt and return to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

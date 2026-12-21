@@ -1,0 +1,16 @@
+{
+  "name": "Extensión de tríceps sentado inclinado hacia adelante con mancuernas",
+  "instructions": [
+    "Siéntate en un banco con los pies planos en el suelo y sujeta una mancuerna en cada mano.",
+    "Inclínate hacia adelante desde la cintura, mantén la espalda recta y la cabeza erguida.",
+    "Extiende los brazos rectos hacia atrás, manteniendo los codos cerca de la cabeza, y aprieta los tríceps en la extensión completa.",
+    "Haz una pausa un momento, luego baja lentamente las mancuernas de vuelta a la posición inicial, controlando el regreso."
+  ],
+  "aliases": [
+    "mancuerna sentado flexionado tríceps extensión"
+  ],
+  "sourceHash": {
+    "name": "dc0e205b867f3855baefb4cc90b67351b95b3c3c2d8f1feaf489e763daad7b54",
+    "instructions": "b27c27f731bb60773024c782700e0d419d871c48e13deb50ac613e8dac46a24b"
+  }
+}

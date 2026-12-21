@@ -1,0 +1,18 @@
+{
+  "name": "Smith Vorgebeugtes Rudern",
+  "instructions": [
+    "Stelle die Stange der Smith-Maschine auf Hüfthöhe ein.",
+    "Stehe der Stange zugewandt mit schulterbreit auseinander stehenden Füßen.",
+    "Beuge deine Knie leicht und beuge dich aus der Hüfte nach vorne, halte deinen Rücken gerade.",
+    "Greife die Stange mit einem Obergriff, Hände etwas weiter als schulterbreit auseinander.",
+    "Ziehe die Stange Richtung deiner unteren Brust und drücke deine Schulterblätter zusammen.",
+    "Mache oben Pause, dann senke die Stange langsam zurück in die Startposition ab."
+  ],
+  "aliases": [
+    "smith gebeugt Rudern"
+  ],
+  "sourceHash": {
+    "name": "6a4adfa2e38faca0ea66c39508315a9f33c8559b3452f1b0cbbf366da9900edb",
+    "instructions": "f2f0579a634cc75bd0e352fa8acd84f25471b668893af08c4a3e47ea4e854afa"
+  }
+}

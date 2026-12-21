@@ -1,0 +1,17 @@
+{
+  "name": "Pullover a press con barra",
+  "instructions": [
+    "Túmbate en un banco plano con la cabeza en un extremo y los pies en el suelo",
+    "Sujeta la barra con agarre prono (palmas mirando hacia fuera de ti) y extiende los brazos rectos por encima del pecho",
+    "Manteniendo los brazos rectos, baja la barra detrás de la cabeza en un movimiento en arco hasta que sientas un estiramiento en los dorsales",
+    "Haz una pausa por un momento, luego invierte el movimiento y empuja la barra de nuevo hasta la posición inicial por encima del pecho",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "barra pullover press"
+  ],
+  "sourceHash": {
+    "name": "b226dec3f7c367be5d1f88239c7a05b0b5290b79a914198dfb9bd3af714b879d",
+    "instructions": "1795ac866dda2aae078256696c95f21cc88962d9bd264682bbe2dc9872e2d851"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Press de tríceps",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y las rodillas ligeramente flexionadas.",
+    "Extiende los brazos rectos al frente, paralelos al suelo.",
+    "Flexiona los codos y baja el cuerpo hacia el suelo con control, manteniendo los codos pegados a los lados del cuerpo y los brazos superiores cerca del cuerpo.",
+    "Haz una pausa un momento en la posición inferior, luego empújate de nuevo hacia arriba hasta la posición inicial y aprieta los tríceps en extensión completa."
+  ],
+  "aliases": [
+    "tríceps press"
+  ],
+  "sourceHash": {
+    "name": "5a180ba1334b3e60debf02cf3f1b33189f6fead402ac9444a074bd47f9204b7d",
+    "instructions": "6d4793d3afb369d0be258571bb4a889d980537d30fbf66030741254bb6181e0f"
+  }
+}

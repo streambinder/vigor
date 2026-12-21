@@ -1,0 +1,33 @@
+{
+  "id": "landmine-goblet-squat",
+  "name": "Landmine Goblet Squat",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Hold the end of the barbell at your chest like a goblet, keeping your elbows close to your body.",
+    "Brace your core and keep your chest up.",
+    "Squat down, pushing your knees out over your toes.",
+    "Drive through your heels to stand."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

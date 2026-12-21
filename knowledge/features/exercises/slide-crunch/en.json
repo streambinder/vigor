@@ -1,0 +1,28 @@
+{
+  "id": "slide-crunch",
+  "name": "Slide Crunch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie on your back with knees bent",
+    "Slide hands along the floor toward your feet as you crunch up",
+    "Reach as far as possible along your thighs or past your knees",
+    "Slide back down to starting position"
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

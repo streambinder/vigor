@@ -1,0 +1,16 @@
+{
+  "name": "W Fly TRX",
+  "instructions": [
+    "Guarda verso l'ancoraggio e inclinati indietro con il corpo dritto.",
+    "Tira il corpo in alto piegando i gomiti in fuori per formare una W.",
+    "In alto, mantieni le braccia superiori parallele al pavimento.",
+    "Abbassati con controllo, controllando lo stretching in discesa."
+  ],
+  "aliases": [
+    "trx w croce"
+  ],
+  "sourceHash": {
+    "name": "84a50c551ccba968c65aa3619d47635653f0760781dbc67e4fd734ec6d62a7d3",
+    "instructions": "a6ae7cc20c79c619374bce8bd4549585d3db77add116e41e1b5379404b01b0f5"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Liegestütz",
+  "instructions": [
+    "Beginne in einer hohen Plank-Position mit deinen Händen etwas weiter als schulterbreit auseinander und deinen Füßen zusammen.",
+    "Spanne deinen Core an und halte deinen Körper in einer geraden Linie vom Kopf bis zu den Fersen.",
+    "Senke deinen Körper zum Boden, indem du deine Ellenbogen bei 45 Grad beugst, nicht nach außen gespreizt.",
+    "Mache eine Pause für einen Moment, wenn deine Brust knapp über dem Boden ist.",
+    "Drücke dich zurück zur Startposition, indem du deine Arme streckst."
+  ],
+  "aliases": [
+    "Drücken hoch",
+    "Liegestütze",
+    "liegestutze"
+  ],
+  "sourceHash": {
+    "name": "8181ec893c6383f820aeed3582a885e3fd75891030b7a3a9fdc7987e9a4146d8",
+    "instructions": "2e830390dc26656c4f36d94d766b0249bb64d85418dbae02fc3bb569fc52cb57"
+  }
+}

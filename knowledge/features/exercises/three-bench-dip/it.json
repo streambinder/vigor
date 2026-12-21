@@ -1,0 +1,16 @@
+{
+  "name": "Dip su tre panche",
+  "instructions": [
+    "Siediti su una panca con le mani che afferrano il bordo, dita rivolte in avanti.",
+    "Fai scivolare il sedere fuori dalla panca, supportando il peso con le mani.",
+    "Piega i gomiti, mantenendoli diretti all'indietro, e abbassa il corpo con controllo finché le braccia superiori sono parallele al pavimento.",
+    "Spingiti di nuovo in alto alla posizione di partenza."
+  ],
+  "aliases": [
+    "tre panca dip"
+  ],
+  "sourceHash": {
+    "name": "fbf191648de029c9f48f3daa38337886c79dab9d59db7b57c0492a3a7d8fbe66",
+    "instructions": "0808f0ab2c8e5a995e8e81750cbcf18baad434948459b6d5b7f094724454f9c7"
+  }
+}

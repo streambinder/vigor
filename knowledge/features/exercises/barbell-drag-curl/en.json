@@ -1,0 +1,30 @@
+{
+  "id": "barbell-drag-curl",
+  "name": "Barbell Drag Curl",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and hold a barbell with an underhand grip, palms facing up, letting it hang at arm's length in front of your thighs.",
+    "Keeping your upper arms stationary and elbows pinned at your sides, curl the barbell up toward your chest by contracting your biceps without swinging the weight.",
+    "Pause and squeeze at the top.",
+    "Slowly lower the barbell back down to the starting position."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

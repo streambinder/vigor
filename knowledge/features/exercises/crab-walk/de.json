@@ -1,0 +1,16 @@
+{
+  "name": "Krabbengang",
+  "instructions": [
+    "Setze dich hin, platziere die Hände hinter dir und hebe die Hüften vom Boden ab",
+    "Gehe auf Händen und Füßen vorwärts oder rückwärts",
+    "Halte die Hüften währenddessen erhöht",
+    "Fahre über die Distanz fort"
+  ],
+  "aliases": [
+    "crab Gehen"
+  ],
+  "sourceHash": {
+    "name": "6b96058fef2ec1c3d94d853e8f0426ceb7428239d76a9e46c7655f9905da2e92",
+    "instructions": "ffd36e5469378ac999f4869f6e488a4b30bdbcd4d0fd71c8de65c5d5634dc768"
+  }
+}

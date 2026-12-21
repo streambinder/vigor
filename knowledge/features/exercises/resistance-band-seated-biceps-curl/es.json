@@ -1,0 +1,17 @@
+{
+  "name": "Curl de bíceps sentado con banda elástica",
+  "instructions": [
+    "Siéntate en una silla o banco con la espalda recta y los pies planos en el suelo.",
+    "Sujeta la banda elástica con agarre supino, palmas hacia arriba, y los brazos extendidos hacia abajo a los lados del cuerpo.",
+    "Manteniendo los brazos superiores quietos y los codos pegados a los lados del cuerpo, exhala y enrolla la banda elástica hacia los hombros sin balancearte.",
+    "Pausa un momento en la parte superior, apretando los bíceps.",
+    "Inhala y baja lentamente la banda elástica de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "resistencia banda sentado bíceps curl"
+  ],
+  "sourceHash": {
+    "name": "1b21ceffa09a77a4c69cca5ab2575d53c525f1a59522273176c3771f45daeded",
+    "instructions": "6ecd06db0e01880046ccc88064966ee4d1b4610d3d52bd23d0dd38038aeb665b"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Extension triceps à genoux au poids du corps",
+  "instructions": [
+    "Mettez-vous à genoux, les genoux écartés à largeur de hanches, et placez les mains au sol devant vous, écartées à largeur d'épaules, les doigts pointés vers l'avant.",
+    "Tendez les jambes droites derrière vous, en équilibre sur les orteils et les mains, en formant une ligne droite de la tête aux talons.",
+    "Fléchissez les coudes, en les gardant collés le long du corps, et descendez le haut du corps vers le sol de façon contrôlée.",
+    "Faites une pause en bas, puis poussez dans les mains pour tendre les bras, en contractant fort les triceps en extension complète en revenant à la position de départ."
+  ],
+  "aliases": [
+    "poids du corps à genoux triceps extension"
+  ],
+  "sourceHash": {
+    "name": "73e9d52d5edafa1da16346da59cea915697a1fa7edf69d04ead26ec39b47517a",
+    "instructions": "ec3b42d236ce35654caa9b07d486379f891473f007330632a608c70a3b520844"
+  }
+}

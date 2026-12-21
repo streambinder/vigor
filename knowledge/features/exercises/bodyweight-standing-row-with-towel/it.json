@@ -1,0 +1,16 @@
+{
+  "name": "Rematore in piedi a corpo libero (con asciugamano)",
+  "instructions": [
+    "Stai in piedi con i piedi larghezza spalle e tieni un asciugamano davanti a te con entrambe le mani.",
+    "Piega leggermente le ginocchia e fletti le anche in avanti, mantenendo la schiena dritta e il petto alto.",
+    "Tira l'asciugamano verso il petto, contraendo le scapole tra loro.",
+    "Fai una pausa per un momento in alto, poi controlla il ritorno mentre rilasci lentamente la tensione e torni alla posizione di partenza."
+  ],
+  "aliases": [
+    "corpo libero in piedi rematore asciugamano"
+  ],
+  "sourceHash": {
+    "name": "756405d047c7145859511cd989dcb1d9ecf0256268a11f0c2320431d6536f8af",
+    "instructions": "b9e2bb111fdf309edb92bb05307674654f55a13b35b9f645450cb811bdb458be"
+  }
+}

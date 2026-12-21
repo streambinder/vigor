@@ -1,0 +1,16 @@
+{
+  "name": "Rosca de punho com faixa elástica",
+  "instructions": [
+    "Sente-se em um banco ou cadeira com os pés retos no chão.",
+    "Segure a faixa elástica com as duas mãos, palmas viradas para cima, e apoie os antebraços nas coxas.",
+    "Lentamente, flexione os punhos para cima, contraindo os antebraços.",
+    "Faça uma pausa e contraia no topo, depois abaixe lentamente os punhos de volta à posição inicial."
+  ],
+  "aliases": [
+    "elástico punho rosca"
+  ],
+  "sourceHash": {
+    "name": "20d8a6a674108ed2f429fade8e15f322783581b081c82f24b4538610acbe35e7",
+    "instructions": "41cf5bdf6ca06f6201512f15691f1b5fc950f7bd16542fc865ddab963a71b2e1"
+  }
+}

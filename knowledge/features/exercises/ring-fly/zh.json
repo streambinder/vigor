@@ -1,0 +1,16 @@
+{
+  "name": "吊环飞鸟夹胸",
+  "instructions": [
+    "将吊环设置在低处，采取俯卧撑姿势。",
+    "放下身体同时将手臂大幅打开，在下降过程中控制拉伸。",
+    "保持肘部微弯。",
+    "收紧胸部回到起始位置。"
+  ],
+  "aliases": [
+    "吊环 飞鸟"
+  ],
+  "sourceHash": {
+    "name": "447c641a525ea8ccffa937d978ab3b0f20fccf5b58650a9100d72291b3f0b24a",
+    "instructions": "cbb924cd0d759023d0dca69f49fc4e65356fa9f4be46e5a8108dc0a322e89e49"
+  }
+}

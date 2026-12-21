@@ -1,0 +1,16 @@
+{
+  "name": "Press martillo tumbado con mancuernas",
+  "instructions": [
+    "Túmbate en un banco plano con una mancuerna en cada mano, palmas enfrentadas y brazos extendidos rectos hacia arriba",
+    "Baja las mancuernas a los lados del pecho, manteniendo los codos en un ángulo de 90 grados",
+    "Empuja las mancuernas de nuevo hasta la posición inicial, extendiendo totalmente los brazos",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna tumbado martillo press"
+  ],
+  "sourceHash": {
+    "name": "4311d127919aa8b3444a03dddbc713448344f1f7809fed03146f357ac2bef611",
+    "instructions": "16e606b2a7e575ea45c2d07d5eec73774228a45c904c0580112eb0572781134f"
+  }
+}

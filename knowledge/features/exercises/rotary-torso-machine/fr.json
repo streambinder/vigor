@@ -1,0 +1,16 @@
+{
+  "name": "Machine à rotation du buste",
+  "instructions": [
+    "Asseyez-vous dans la machine, poitrine contre le coussin",
+    "Tournez le buste d'un côté contre la résistance",
+    "Contrôlez la rotation",
+    "Revenez et tournez de l'autre côté"
+  ],
+  "aliases": [
+    "rotatif torse machine"
+  ],
+  "sourceHash": {
+    "name": "3214f83147ba9b722133e487342dd54f2c49865df8f3255ae3d5901c77076e1c",
+    "instructions": "f5c847325176bfe3497d62134b32646bb6939b4700bfd9401e10c7d483f87925"
+  }
+}

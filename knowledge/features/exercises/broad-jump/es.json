@@ -1,0 +1,16 @@
+{
+  "name": "Salto horizontal",
+  "instructions": [
+    "Ponte de pie en el borde del espacio con los pies a la anchura de las caderas",
+    "Balancea los brazos hacia atrás y flexiona las rodillas",
+    "Sube explosivamente saltando hacia adelante lo más lejos posible",
+    "Aterriza suavemente y reinicia"
+  ],
+  "aliases": [
+    "amplio salto"
+  ],
+  "sourceHash": {
+    "name": "7086761bae2b628aaf17af2dc0a0cfb9d13209f9cbcd76e2405758c124ca5aef",
+    "instructions": "180c100a1bc2acd106b9dff34c21a23f4ef5b883b4483aca1f9a5254ebbdcb3d"
+  }
+}

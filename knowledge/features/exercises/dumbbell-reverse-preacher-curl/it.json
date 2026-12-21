@@ -1,0 +1,17 @@
+{
+  "name": "Curl alla panca Scott inverso con manubri",
+  "instructions": [
+    "Siediti su una panca Scott con le braccia superiori appoggiate sul cuscinetto e il petto contro il supporto.",
+    "Tieni un manubrio in ciascuna mano con presa supina, palmi rivolti in alto.",
+    "Mantenendo le braccia superiori ferme, espira e solleva i manubri senza oscillare il peso, contraendo i bicipiti finché sono completamente contratti e i manubri sono all'altezza delle spalle.",
+    "Mantieni la posizione contratta per una breve pausa mentre contrai i bicipiti.",
+    "Inspira e abbassa lentamente i manubri alla posizione di partenza."
+  ],
+  "aliases": [
+    "manubrio inverso preacher curl"
+  ],
+  "sourceHash": {
+    "name": "7f12a8323e66364d343f6df271baaaf7502c671c10de540d8247eb74b74048d4",
+    "instructions": "9dcfc56b16b5c146a89fda0b0895c98ccdc7b0319758a014208c4f00461ca43e"
+  }
+}

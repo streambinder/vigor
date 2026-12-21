@@ -1,0 +1,18 @@
+{
+  "name": "Barra Fixa Supinada em Pé Assistida",
+  "instructions": [
+    "Ajuste a máquina para o nível de assistência desejado.",
+    "Fique em pé na plataforma para os pés e segure as manoplas com pegada por cima, um pouco mais afastadas na largura dos ombros.",
+    "Mantenha o peito alto e os ombros para trás, contraia o core e dobre ligeiramente os joelhos.",
+    "Puxe o corpo para cima flexionando os cotovelos e levando-os para baixo em direção ao lado do corpo, puxando o peitoral em direção à barra.",
+    "Continue puxando até o queixo ficar acima da barra.",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente o corpo de volta à posição inicial."
+  ],
+  "aliases": [
+    "assistido em pé queixo cima"
+  ],
+  "sourceHash": {
+    "name": "041bb97d92d9c6b347204b580de73b41c01b9893e48e0ba6ff1b3fc04dd09d5b",
+    "instructions": "e341f079b9c07f843c543f7056972825f3587a81732c88844c21a28b003241d5"
+  }
+}

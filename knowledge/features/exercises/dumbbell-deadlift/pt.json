@@ -1,0 +1,16 @@
+{
+  "name": "Levantamento Terra com Halteres",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, dedos dos pés apontando para a frente.",
+    "Segure um haltere em cada mão, palmas das mãos viradas para o seu corpo, braços estendidos para baixo.",
+    "Empurre os quadris para trás e dobre pelo quadril e pelos joelhos, baixando os halteres perto das pernas em direção ao chão enquanto mantém as costas retas.",
+    "Empurre pelos calcanhares e estenda os quadris e os joelhos, levantando os halteres de volta à posição inicial e contraindo os glúteos no topo."
+  ],
+  "aliases": [
+    "halter levantamento terra"
+  ],
+  "sourceHash": {
+    "name": "408433275e8d452c0d6ba6a81fad08bfa302975a956b8b859a95cd2e51fa5aa0",
+    "instructions": "319f35c40435c38b67f4640dbd35ccd004ce8088936075aff90c6971a727629d"
+  }
+}

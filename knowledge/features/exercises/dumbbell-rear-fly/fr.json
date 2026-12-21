@@ -1,0 +1,17 @@
+{
+  "name": "Écarté Arrière Haltères",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules et tenir un haltère dans chaque main.",
+    "Fléchir légèrement les genoux et pencher en avant aux hanches, en gardant le dos droit.",
+    "Tendre les bras vers le sol, paumes face à face.",
+    "En gardant une légère flexion des coudes, lever les bras sur les côtés et serrer les omoplates.",
+    "Faire une pause un instant en haut, puis redescendre lentement les bras, en contrôlant l'étirement à la descente."
+  ],
+  "aliases": [
+    "haltère arrière écarté"
+  ],
+  "sourceHash": {
+    "name": "c6e40e50a2b3b9c737f3aad5c049164643b66e8f1042bf9943f899ea12f50b19",
+    "instructions": "3b54627a472728171588f79891a56c86bd2a61d7867df69df8b390f4ecdf4db2"
+  }
+}

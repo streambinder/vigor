@@ -1,0 +1,17 @@
+{
+  "name": "Curl biceps alterné avec barre",
+  "instructions": [
+    "Debout, buste droit, pieds écartés à largeur d'épaules, tenir une barre dans chaque main, paumes vers l'avant.",
+    "Garder les bras immobiles, coudes collés le long du corps, et expirer en fléchissant un bras sans élan tout en contractant les biceps.",
+    "Continuer à lever la barre jusqu'à ce que les biceps soient complètement contractés et que la barre soit à hauteur des épaules.",
+    "Tenir la position contractée le temps d'une brève pause et contracter fort les biceps en haut.",
+    "Inspirer en descendant lentement la barre jusqu'à la position de départ, puis répéter en alternance."
+  ],
+  "aliases": [
+    "barre alterné biceps curl"
+  ],
+  "sourceHash": {
+    "name": "d1b0833fc5f177d9228a7aca48489d05a26bf6e3172b965ade916b2432fb4554",
+    "instructions": "cdcd73b7a6c1ae121962e0eb9d5608dd6355274df3c449a30a80e3a7b3d951a5"
+  }
+}

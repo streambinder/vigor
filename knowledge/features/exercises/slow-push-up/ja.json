@@ -1,0 +1,13 @@
+{
+  "name": "スロー腕立て伏せ",
+  "instructions": [
+    "標準的な腕立て伏せの姿勢から始める",
+    "3-5秒かけて体を下げる",
+    "ボトムで短くポーズを入れる",
+    "3-5秒かけて押し上げる"
+  ],
+  "sourceHash": {
+    "name": "11c979e296de3aa5af0febf04ecd7a1ad38d4f0c0f129baa88ab9702bc1d3687",
+    "instructions": "e707e9bf1556b993a50cb77ae03ca869338bf8fcf36b0c40219e05a1855e18d8"
+  }
+}

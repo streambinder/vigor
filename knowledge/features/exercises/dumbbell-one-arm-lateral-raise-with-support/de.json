@@ -1,0 +1,17 @@
+{
+  "name": "Einarmiges Seitheben mit Kurzhantel mit Unterstützung",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und halte eine Kurzhantel in einer Hand, mit deiner Handfläche zu deinem Körper.",
+    "Lege deine andere Hand zur Unterstützung auf eine stabile Oberfläche, wie eine Bank oder Wand. Halte deinen Rücken gerade und spanne deinen Core an.",
+    "Hebe die Kurzhantel zur Seite heraus, führe mit deinem Ellenbogen statt mit deiner Hand, halte deinen Arm gerade und deine Handfläche nach unten.",
+    "Fahre fort zu heben, bis dein Arm parallel zum Boden ist, und mache dann oben eine Pause für einen Moment.",
+    "Senke die Kurzhantel langsam zurück in die Startposition und wechsle dann die Seite."
+  ],
+  "aliases": [
+    "Kurzhantel ein Arm seitlich Heben Stütze"
+  ],
+  "sourceHash": {
+    "name": "0b35c74ef2253ae6303696b72c8f612a213daa7ca8189b0b2d4ccc504c908aa4",
+    "instructions": "15160e044ea3d7e16a2938e5891c223f3f05eadb687d5878131688e3ce389558"
+  }
+}

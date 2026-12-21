@@ -1,0 +1,35 @@
+{
+  "id": "barbell-pause-deadlift",
+  "name": "Barbell Pause Deadlift",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "legs"
+  ],
+  "instructions": [
+    "Push your hips back with a flat back and begin the deadlift, keeping the bar close to your body.",
+    "Pause below your knees.",
+    "Hold the pause for 2-3 seconds.",
+    "Complete the lift to lockout, squeezing your glutes."
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps"
+}

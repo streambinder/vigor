@@ -1,0 +1,18 @@
+{
+  "name": "Arrancada a un brazo con barra",
+  "instructions": [
+    "De pie con los pies a la anchura de los hombros, dedos de los pies apuntando ligeramente hacia afuera.",
+    "Agarra la barra con un agarre prono, manos ligeramente más anchas que la anchura de los hombros.",
+    "Flexiona las rodillas y baja las caderas a una posición de sentadilla, manteniendo la espalda recta y el pecho erguido.",
+    "Extiende explosivamente las caderas, rodillas y tobillos para impulsar la barra hacia arriba, manteniendo la barra cerca del cuerpo.",
+    "Cuando la barra alcance el nivel del pecho, tira de ella hacia arriba con el brazo y métete debajo, girando el codo bajo la barra.",
+    "Extiende el brazo totalmente por encima de la cabeza y bloquea por encima de la cabeza, luego baja la barra de forma controlada y cambia de brazo."
+  ],
+  "aliases": [
+    "barra un brazo arrancada"
+  ],
+  "sourceHash": {
+    "name": "b8ccc7dadc2458d4808fd616b4ea9df3b79f1166e95adaa46b28904f7e7c5f32",
+    "instructions": "1c6fd69e75d86ba746f1e5263347a186266b6f55c136cc2725dfb1b0d7c01c54"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "fire-hydrant",
+  "name": "Fire Hydrant",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes"
+  ],
+  "movementPattern": [
+    "Hip Abduction"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Start on all fours with hands under shoulders and knees under hips",
+    "Keeping the knee bent at 90 degrees, lift one leg out to the side",
+    "Raise the leg until your thigh is parallel to the floor",
+    "Squeeze your glute at the top of the movement",
+    "Lower with control and repeat for desired reps before switching sides"
+  ],
+  "difficulty": 20,
+  "is_mobility": false,
+  "mode": "either"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "dumbbell-upright-row-wide-grip",
+  "name": "Dumbbell Upright Row Wide Grip",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Hold dumbbells at your thighs with a wide grip, keeping your chest tall.",
+    "Pull the dumbbells up along your body, keeping your elbows wide.",
+    "Bring the dumbbells to shoulder level.",
+    "Lower them with control."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

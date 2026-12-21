@@ -1,0 +1,16 @@
+{
+  "name": "Woodchop avec medecine ball",
+  "instructions": [
+    "Tenir le ballon au-dessus de la tête d'un côté",
+    "Couper vers le bas en diagonale à travers le corps jusqu'à la hanche opposée",
+    "Utiliser la rotation de la sangle abdominale pour conduire le mouvement",
+    "Revenir au départ et répéter"
+  ],
+  "aliases": [
+    "médecine-ball ballon woodchop"
+  ],
+  "sourceHash": {
+    "name": "296dc18cee42d4fe77d0ba1bcb13507f24829a64c5c3ed8ea9080e8b2ba9e84a",
+    "instructions": "5346f04b53359244f54b2507cbc1dde9f9ef5180626ccc8e7c289bcd3901ce24"
+  }
+}

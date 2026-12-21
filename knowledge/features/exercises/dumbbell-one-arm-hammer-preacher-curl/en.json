@@ -1,0 +1,33 @@
+{
+  "id": "dumbbell-one-arm-hammer-preacher-curl",
+  "name": "Dumbbell One Arm Hammer Preacher Curl",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a preacher bench with a dumbbell in one hand and your upper arm resting on the pad.",
+    "Hold the dumbbell with a neutral grip, palms facing your body.",
+    "Keeping your upper arm stationary, exhale and curl the dumbbell up towards your shoulder without swinging the weight.",
+    "Pause for a moment at the top, squeezing your biceps.",
+    "Inhale and slowly lower the dumbbell back to the starting position, then switch arms after your repetitions."
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps"
+}

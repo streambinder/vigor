@@ -1,0 +1,16 @@
+{
+  "name": "药球俄罗斯转体",
+  "instructions": [
+    "坐下，膝盖弯曲，将球持于胸前",
+    "身体微微后倾，如能做到则抬起双脚",
+    "转动躯干，使球触碰每侧地板",
+    "全程保持核心收紧"
+  ],
+  "aliases": [
+    "药球 球 russian 转体"
+  ],
+  "sourceHash": {
+    "name": "5f5a4061cdfdfd57dbe60648f53dec9596ac8654c994993e2296d648943434f3",
+    "instructions": "16322797fb61d87852968b1b6656ab55e15b7a5b6fcdd3fe96e2aa1d48b70f53"
+  }
+}

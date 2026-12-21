@@ -1,0 +1,13 @@
+{
+  "name": "药球下手抛球",
+  "instructions": [
+    "在深蹲姿势中将球持于双腿之间，挺胸。",
+    "髋部发力，爆发式站起，将球向上向前抛出。",
+    "接住球。",
+    "控制回到深蹲姿势并重复。"
+  ],
+  "sourceHash": {
+    "name": "d2edae33aea3b5df95d00781cbfcc4ade0840bac440a4f3dd0da2e2ad8bccd34",
+    "instructions": "9667effc24f2b3fa07ad6bc76959ae3f945f576007d367c7c16d65336c1f10a2"
+  }
+}

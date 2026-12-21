@@ -1,0 +1,35 @@
+{
+  "id": "chest-dip-on-straight-bar",
+  "name": "Chest Dip On Straight Bar",
+  "equipment": [
+    "dip station"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "arms",
+    "chest",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "arms",
+    "shoulders"
+  ],
+  "instructions": [
+    "Grab the parallel bars with your palms facing down and your arms fully extended.",
+    "Bend your knees, cross your ankles, and lean forward over the bars.",
+    "Lower your body by bending your arms until your shoulders are below your elbows.",
+    "Press through your chest to push yourself back up by straightening your arms."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

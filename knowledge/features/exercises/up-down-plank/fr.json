@@ -1,0 +1,16 @@
+{
+  "name": "Planche montée-descente",
+  "instructions": [
+    "Commencer en planche sur les avant-bras, corps en ligne droite.",
+    "Contracter fort les fessiers et gainer la sangle abdominale, en empêchant les hanches de s'affaisser.",
+    "Pousser vers une planche haute, un bras à la fois.",
+    "Redescendre en planche sur les avant-bras, un bras à la fois, puis alterner le bras de départ."
+  ],
+  "aliases": [
+    "haut bas planche"
+  ],
+  "sourceHash": {
+    "name": "512b584ad29556e07dbb7bd41788e2c79b17cd256f0ab3caec8a92ad8592788d",
+    "instructions": "67037fbbe8fb3d000f31232545cf7e78dc8117c132bb3e44b4604465ecaef419"
+  }
+}

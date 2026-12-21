@@ -1,0 +1,16 @@
+{
+  "name": "로우 로우 머신",
+  "instructions": [
+    "가슴을 높이 세우고 가슴 지지 로우 로우에 앉으세요.",
+    "핸들을 몸 옆으로 당기세요.",
+    "견갑골을 쥐어짜듯 모으세요.",
+    "컨트롤하며 돌아가세요."
+  ],
+  "aliases": [
+    "로우 로우 머신"
+  ],
+  "sourceHash": {
+    "name": "c5f90687c85fcadb8db2162dca5022645d549c51398f0ed71f6d95ba4ff5c20e",
+    "instructions": "491ed17ccee483a06fc5a5a972e60b7f1354a639b3dd355835f25bd60fa5ac81"
+  }
+}

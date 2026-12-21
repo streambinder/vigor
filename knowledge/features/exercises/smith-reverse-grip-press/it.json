@@ -1,0 +1,20 @@
+{
+  "name": "Distensione presa supina al multipower",
+  "instructions": [
+    "Regola l'altezza della barra del multipower al livello del petto",
+    "Posizionati di fronte alla barra con i piedi alla larghezza spalle",
+    "Afferra la barra con presa prona, mani leggermente più larghe della larghezza spalle",
+    "Fai un passo indietro e posizionati con le ginocchia leggermente flesse",
+    "Mantieni il petto in fuori e il core contratto durante tutto l'esercizio",
+    "Abbassa la barra verso il petto, mantenendo i gomiti stretti al corpo",
+    "Fai una pausa per un momento in basso, poi spingi la barra di nuovo in alto alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "smith inverso presa spinta"
+  ],
+  "sourceHash": {
+    "name": "c4f8e7144b7dff330c36414517a7d920d7fcf990f0c566a491a1af9e6f78ebcc",
+    "instructions": "94f659163c49a552e25733fa12becd3bbe65478106b97e1a89c1ec1d487ce11d"
+  }
+}

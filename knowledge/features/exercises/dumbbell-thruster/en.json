@@ -1,0 +1,35 @@
+{
+  "id": "dumbbell-thruster",
+  "name": "Dumbbell Thruster",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "glutes",
+    "shoulders",
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Hold the dumbbells at your shoulders.",
+    "Squat to full depth, keeping your chest up and the dumbbells on your shoulders.",
+    "Drive out of the squat into the press, pressing the dumbbells overhead.",
+    "Lock out overhead, then lower the dumbbells back to your shoulders and repeat."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "either"
+}

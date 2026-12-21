@@ -1,0 +1,17 @@
+{
+  "name": "Press alterno con pesa rusa",
+  "instructions": [
+    "De pie con los pies a la anchura de los hombros, sosteniendo una pesa rusa en cada mano a la altura de los hombros",
+    "Empuja una pesa rusa por encima de la cabeza, extendiendo totalmente el brazo",
+    "Baja la pesa rusa de vuelta a la altura de los hombros",
+    "Repite con el otro brazo",
+    "Sigue alternando brazos el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "kettlebell alternado press"
+  ],
+  "sourceHash": {
+    "name": "8495f75edae3124e0d7443eba023f2869f5ba5f6611b55dd412dbe3626546079",
+    "instructions": "de48d8d6adbada327c1833df701c137a16c6f567c912723299f78934e2a3723b"
+  }
+}

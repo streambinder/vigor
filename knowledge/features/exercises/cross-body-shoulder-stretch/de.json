@@ -1,0 +1,16 @@
+{
+  "name": "Schulter-Dehnung über Kreuz",
+  "instructions": [
+    "Führe einen Arm auf Schulterhöhe quer vor den Körper",
+    "Ziehe den Arm mit der gegenüberliegenden Hand näher heran",
+    "Spüre die Dehnung in der hinteren Schulter",
+    "Halten und die Seite wechseln"
+  ],
+  "aliases": [
+    "gekreuzt Körper Schulter Dehnung"
+  ],
+  "sourceHash": {
+    "name": "43464993a35cf097eedd89235a24191fb9b6146417f27fd6847cfd243f3bee3f",
+    "instructions": "3637622af86ea665c5319692c0f8007ecf1197f684369b796cf10758853e5e9e"
+  }
+}

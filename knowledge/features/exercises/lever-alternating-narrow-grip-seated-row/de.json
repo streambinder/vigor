@@ -1,0 +1,18 @@
+{
+  "name": "Hebel-Rudern sitzend abwechselnd enger Griff",
+  "instructions": [
+    "Stelle die Sitzhöhe und Position der Fußplatte ein, um die richtige Ausrichtung sicherzustellen.",
+    "Sitze auf der Maschine mit deinem Rücken gerade, Füßen flach auf der Fußplatte, Brust hoch und Schultern zurück.",
+    "Greife die Griffe mit engem Griff, Handflächen zueinander.",
+    "Ziehe einen Griff zu deinem Oberkörper, während du den anderen Griff stationär hältst.",
+    "Drücke deine Schulterblätter am Ende der Bewegung zusammen.",
+    "Kontrolliere die Rückkehr, während du den Griff langsam zur Startposition bringst, dann wiederhole mit der anderen Seite, abwechselnd die Seiten."
+  ],
+  "aliases": [
+    "Maschine abwechselnd eng Griff sitzend Rudern"
+  ],
+  "sourceHash": {
+    "name": "9b561d9b069b1ec2d00e18f40fc78f59b8f91a1645bcd39add9f234606c7cf88",
+    "instructions": "e0195088a957b104d0405dd3a1d60d86530d41036ae82133f3992ef06b5b9d9c"
+  }
+}

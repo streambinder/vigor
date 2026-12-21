@@ -1,0 +1,16 @@
+{
+  "name": "壶铃翻站",
+  "instructions": [
+    "起始时壶铃在双腿之间。",
+    "髋部发力将壶铃摆起，使其贴近身体，利用髋部发力，而不是手臂拉动。",
+    "在肩部架式位置轻柔地接住壶铃。",
+    "下放壶铃并重复。"
+  ],
+  "aliases": [
+    "壶铃 翻站"
+  ],
+  "sourceHash": {
+    "name": "5e8f1ca24aaf4df7adf4d9ff9bd0d62fe45d2f29c0f80abea4be30b5e462796a",
+    "instructions": "8bad11f3ce2b884cb797e9a49a3f315cb8530ea30d218390738488407f194388"
+  }
+}

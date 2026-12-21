@@ -1,0 +1,16 @@
+{
+  "name": "Kettlebell Umsetzen",
+  "instructions": [
+    "Beginne mit der Kettlebell zwischen deinen Beinen.",
+    "Treibe deine Hüften an, um die Kugel nach oben zu schwingen, halte sie nah am Körper und nutze den Hüftantrieb, keinen Armzug.",
+    "Fange sie sanft in der Rack-Position an deiner Schulter.",
+    "Senke sie ab und wiederhole."
+  ],
+  "aliases": [
+    "Kettlebell Umsetzen"
+  ],
+  "sourceHash": {
+    "name": "5e8f1ca24aaf4df7adf4d9ff9bd0d62fe45d2f29c0f80abea4be30b5e462796a",
+    "instructions": "8bad11f3ce2b884cb797e9a49a3f315cb8530ea30d218390738488407f194388"
+  }
+}

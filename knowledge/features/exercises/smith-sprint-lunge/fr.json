@@ -1,0 +1,17 @@
+{
+  "name": "Fente sprint Smith",
+  "instructions": [
+    "Réglez la barre de la machine Smith à hauteur des hanches et placez-vous debout dos à elle, pieds écartés à largeur d'épaules.",
+    "Reculez le pied droit et posez le dessus du pied sur la barre.",
+    "En gardant le buste droit et le dos droit, fléchissez le genou gauche et descendez en fente avec le genou avant au-dessus de la cheville, en laissant descendre le genou arrière tout droit.",
+    "Poussez dans le talon gauche pour revenir à la position de départ.",
+    "Répétez de l'autre côté, en reculant le pied gauche."
+  ],
+  "aliases": [
+    "smith sprint fente"
+  ],
+  "sourceHash": {
+    "name": "52174010dccac940c32cc05ad45cd21a03acb78da6bf8d36fa895cb7e5c576f7",
+    "instructions": "1643a127744ae1969af6fabea2981edafb647ff7e04281b10abf8ab129d8da33"
+  }
+}

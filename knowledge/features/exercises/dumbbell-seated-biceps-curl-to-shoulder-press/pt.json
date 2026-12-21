@@ -1,0 +1,18 @@
+{
+  "name": "Rosca bíceps sentado com halteres para desenvolvimento de ombros",
+  "instructions": [
+    "Sente-se em um banco com as costas retas e os pés planos no chão, travando o abdômen e contraindo os glúteos.",
+    "Segure um haltere em cada mão com as palmas das mãos viradas para a frente e os braços totalmente estendidos.",
+    "Mantendo os cotovelos próximos ao corpo, faça a rosca elevando os halteres em direção aos ombros.",
+    "Quando os antebraços estiverem verticais, gire os punhos para que as palmas das mãos fiquem viradas para a frente.",
+    "Empurre os halteres retos para cima acima da cabeça até os braços ficarem totalmente estendidos.",
+    "Controle a descida ao abaixar os halteres de volta à posição inicial revertendo o movimento."
+  ],
+  "aliases": [
+    "halter sentado bíceps rosca ombro press"
+  ],
+  "sourceHash": {
+    "name": "2e03146542bfdfbf8f010cb63c9738639dec028d1d4e3ff64b1d0d5347f52e5d",
+    "instructions": "b3dc49002b52fe63a2c202aad9f7ea4b39bd89f6acdd6a433acf3ee429d33543"
+  }
+}

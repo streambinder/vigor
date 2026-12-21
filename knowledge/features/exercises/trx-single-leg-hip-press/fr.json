@@ -1,0 +1,16 @@
+{
+  "name": "Hip press à une jambe TRX",
+  "instructions": [
+    "Allongé sur le dos avec un talon dans la sangle",
+    "Tendre la jambe libre vers le plafond",
+    "Pousser dans le talon pour lever les hanches",
+    "Redescendre de façon contrôlée et répéter"
+  ],
+  "aliases": [
+    "trx unilatéral jambe hanche développé"
+  ],
+  "sourceHash": {
+    "name": "fb7422e2736f062a9f04af441bb847c57d11403d68420c84f601cd3541749f60",
+    "instructions": "690d55d0d461027d08be7eae0fcdcb08540a5c5101599d0f09bb6bc520bc8801"
+  }
+}

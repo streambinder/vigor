@@ -1,0 +1,18 @@
+{
+  "name": "Levantamiento de pie en polea",
+  "instructions": [
+    "Ponte de pie frente a la máquina de polea con los pies a la anchura de los hombros",
+    "Sujeta el agarre de la polea con ambas manos y colócalo a la altura de la cintura",
+    "Activa el core y mantén la espalda recta durante todo el ejercicio",
+    "Manteniendo los brazos rectos, exhala y levanta el agarre de la polea hacia el hombro opuesto, girando el torso",
+    "Haz una pausa por un momento arriba, luego inhala y baja lentamente el agarre de la polea de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones, luego cambia de lado"
+  ],
+  "aliases": [
+    "polea de pie levantamiento"
+  ],
+  "sourceHash": {
+    "name": "54b3159788125faea81db3a19fa58bac76fdbcfa5ef5631ec0ae83e00b20c4ff",
+    "instructions": "ff68f03cbbda2ee6f401f6d7d81afa68511ec676ff6b23c63f5d153dfcf07652"
+  }
+}

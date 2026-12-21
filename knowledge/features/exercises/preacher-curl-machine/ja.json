@@ -1,0 +1,16 @@
+{
+  "name": "プリーチャーカールマシン",
+  "instructions": [
+    "腕をプリーチャーパッドに乗せて座る。",
+    "重りを振らずにハンドルを肩に向けてカールする。",
+    "トップで上腕二頭筋を収縮させる。",
+    "ハンドルをコントロールして下ろす。"
+  ],
+  "aliases": [
+    "preacher カール マシン"
+  ],
+  "sourceHash": {
+    "name": "17e6b5f1f5fe8fbcaf15c060c53dc7a77d330f69368f41d5a443c8dabfa41d1d",
+    "instructions": "6b9e4115c4f76e33f6523bf3998b1be48580c22fd336a7e02c9eae59c02929c9"
+  }
+}

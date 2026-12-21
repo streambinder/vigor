@@ -1,0 +1,18 @@
+{
+  "name": "Dominadas en banco",
+  "instructions": [
+    "Colócate bajo una barra o superficie horizontal firme a la altura del pecho.",
+    "Agarra la barra o superficie con agarre prono, un poco más ancho que a la anchura de los hombros.",
+    "Cuelga desde un cuelgue con los brazos totalmente extendido y el cuerpo recto.",
+    "Tira del pecho hacia la barra o superficie apretando los omóplatos, flexionando los codos y tirando de los codos hacia abajo y hacia atrás.",
+    "Continúa tirando hasta que la barbilla esté por encima de la barra o superficie.",
+    "Baja de nuevo a la posición inicial con control."
+  ],
+  "aliases": [
+    "banco jalón arriba"
+  ],
+  "sourceHash": {
+    "name": "2fc5a6e23b02831b5f25a4276461ec0db0e29d37bbd1efcce6b4ccb6f74e9712",
+    "instructions": "0cd58a309e72446442aa6a62b0f590ba90d8e9c9587b6e3b9b4577b22cb81ca0"
+  }
+}

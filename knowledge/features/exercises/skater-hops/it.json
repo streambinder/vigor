@@ -1,0 +1,16 @@
+{
+  "name": "Salti del pattinatore",
+  "instructions": [
+    "Stai in piedi con i piedi larghezza spalle",
+    "Piega leggermente le ginocchia e salta a destra, atterrando sul piede destro",
+    "Mentre atterri, fai oscillare la gamba sinistra dietro la gamba destra e tocca il suolo con le punte dei piedi sinistre",
+    "Salta immediatamente a sinistra, atterrando sul piede sinistro",
+    "Mentre atterri, fai oscillare la gamba destra dietro la gamba sinistra e tocca il suolo con le punte dei piedi destre",
+    "Continua alternando i lati, saltando e toccando il suolo con ciascuna gamba",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "sourceHash": {
+    "name": "3db5cd96f52fe0ab85d5bf34bc2281980e0c73b434a469b6db0d316927e2a680",
+    "instructions": "290441fed7964cc9c1340a67787d0dc0229c62b797994ae1f46f422fa08b29be"
+  }
+}

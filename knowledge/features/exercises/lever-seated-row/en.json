@@ -1,0 +1,36 @@
+{
+  "id": "lever-seated-row",
+  "name": "Lever Seated Row",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Adjust the seat height and footrests to a comfortable position.",
+    "Sit on the machine with your chest against the pad and your feet on the footrests.",
+    "Grasp the handles with an overhand grip, shoulder-width apart.",
+    "Keep your back straight, your core engaged, and your chest against the pad.",
+    "Pull the handles towards your body, pulling your elbows straight back and squeezing your shoulder blades together.",
+    "Pause for a moment at the peak of the movement.",
+    "Slowly release the handles and return to the starting position."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

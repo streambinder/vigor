@@ -1,0 +1,16 @@
+{
+  "name": "Press Tate con mancuernas",
+  "instructions": [
+    "Siéntate en un banco plano con una mancuerna en cada mano, con las palmas enfrentadas",
+    "Levanta las mancuernas a la altura de los hombros, luego gira las muñecas para que las palmas queden hacia fuera, alejadas de ti",
+    "Empuja las mancuernas hacia arriba hasta que los brazos estén totalmente extendidos, luego bájalas de vuelta a la altura de los hombros",
+    "Gira las muñecas de vuelta a la posición inicial y repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna tate press"
+  ],
+  "sourceHash": {
+    "name": "873f75dffa2da3095214d517619357018f83a73ff387b5419069b46dd6aaecbb",
+    "instructions": "d346e5934d2537b1a339099a5b7c24b14827253eaf173ef5849cce3389d492da"
+  }
+}

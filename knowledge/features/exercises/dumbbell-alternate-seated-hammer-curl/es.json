@@ -1,0 +1,18 @@
+{
+  "name": "Curl martillo alterno sentado con mancuernas",
+  "instructions": [
+    "Siéntate en un banco con una mancuerna en cada mano, las palmas hacia el torso y los brazos extendidos hacia abajo.",
+    "Mantén la espalda recta y los codos pegados a los lados del cuerpo.",
+    "Exhala y haz curl con la mancuerna de la mano derecha hacia el hombro sin balancear el peso, manteniendo la parte superior del brazo inmóvil.",
+    "Sigue levantándola hasta que los bíceps estén totalmente contraídos y la mancuerna esté a la altura del hombro, y aprieta arriba.",
+    "Pausa brevemente, luego inhala y bájala lentamente de nuevo a la posición inicial.",
+    "Repite el movimiento con el brazo izquierdo, siguiendo alternando los brazos."
+  ],
+  "aliases": [
+    "mancuerna alternado sentado martillo curl"
+  ],
+  "sourceHash": {
+    "name": "f7345e187065940b03004992ab1e1d36f2826adc9474155b19b7e6e736746955",
+    "instructions": "508e424352a00e250e336f99478770242c7db937fc12d4b216abb6d1eadb7296"
+  }
+}

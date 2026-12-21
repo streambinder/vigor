@@ -102,6 +102,11 @@ var Mechanics = []string{"compound", "isolation"}
 // Forces is the force vocabulary (Free Exercise DB vocabulary).
 var Forces = []string{"push", "pull", "static"}
 
+// ExerciseEmbedding is one embedded exercise text in one language
+// (cycle 027): the canonical English row plus one row per overlay
+// present, each with the localized name and instructions and the
+// English structural labels, in the same text shape. Retrieval
+// deduplicates to the best row per exercise.
 type ExerciseEmbedding struct {
 	ID        uint            `gorm:"primaryKey" json:"id"`
 	Text      string          `gorm:"type:text;not null" json:"text"`
@@ -111,5 +116,6 @@ type ExerciseEmbedding struct {
 	UpdatedAt time.Time `json:"-"`
 
 	ExerciseID string   `gorm:"type:varchar(255);not null;uniqueIndex:idx_exercise_embedding" json:"exercise_id"`
+	Lang       string   `gorm:"type:varchar(8);not null;default:'en';uniqueIndex:idx_exercise_embedding" json:"lang"`
 	Exercise   Exercise `gorm:"foreignKey:ExerciseID;references:ID" json:"exercise"`
 }

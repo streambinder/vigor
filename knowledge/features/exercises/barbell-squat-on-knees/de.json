@@ -1,0 +1,17 @@
+{
+  "name": "Kniebeuge mit Langhantel (auf den Knien)",
+  "instructions": [
+    "Knie auf dem Boden mit deinen Knien hüftbreit auseinander und deinen Zehen nach vorne zeigend.",
+    "Lege eine Langhantel über deine Schultern, greife sie mit Obergriff und deine Hände etwas weiter als schulterbreit auseinander.",
+    "Spanne deinen Core an und halte deine Brust gehoben, während du deinen Körper langsam absenkst, indem du deine Knie beugst, und halte deinen Rücken gerade.",
+    "Senke dich weiter ab, bis deine Oberschenkel parallel zum Boden sind oder so tief, wie du bequem gehen kannst.",
+    "Mache unten kurz eine Pause, dann drücke über deine Fersen, um zur Startposition zurückzukehren."
+  ],
+  "aliases": [
+    "Langhantel Kniebeuge Knie"
+  ],
+  "sourceHash": {
+    "name": "bb153f6cc61d214fcee2f63d6ae65593be16d8ddb80d7229cfc5d8cc8b65bdba",
+    "instructions": "321af71b171efd390f4904dd01b23a73043c0b6ac4e49885359282ad385ceb3c"
+  }
+}

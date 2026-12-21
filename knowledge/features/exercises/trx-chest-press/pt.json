@@ -1,0 +1,16 @@
+{
+  "name": "Press de peitoral no TRX",
+  "instructions": [
+    "Fique de costas para o ponto de ancoragem, segurando as manoplas na altura do peitoral.",
+    "Incline-se para a frente com os braços estendidos e o corpo em ângulo, mantendo as escápulas retraídas.",
+    "Desça o peitoral dobrando os cotovelos, controlando o retorno.",
+    "Empurre pelo peitoral de volta para cima até a posição inicial."
+  ],
+  "aliases": [
+    "trx peito press"
+  ],
+  "sourceHash": {
+    "name": "32fcdfa30fe3008581664fcee5d4b4666818678a43c5ebfe06dde2f8c7fef069",
+    "instructions": "263bcb57dd1564aa63fa47e7959f9d04ecf4dba1dde2cccfec3ae3319fa41417"
+  }
+}

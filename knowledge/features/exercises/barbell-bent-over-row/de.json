@@ -1,0 +1,17 @@
+{
+  "name": "Vorgebeugtes Rudern mit Langhantel",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und leicht gebeugten Knien.",
+    "Beuge dich an den Hüften nach vorne, beuge dich aus der Hüfte mit flachem, geradem Rücken und Brust raus.",
+    "Greife die Langhantel im Obergriff, Hände etwas weiter als schulterbreit auseinander.",
+    "Ziehe die Langhantel zu deiner unteren Brust oder deinem oberen Bauch, indem du deine Schulterblätter zurückziehst und deine Rückenmuskeln anspannst.",
+    "Mache oben eine Pause mit zusammengezogenen Schulterblättern, senke die Langhantel dann langsam zur Startposition."
+  ],
+  "aliases": [
+    "Langhantel gebeugt Rudern"
+  ],
+  "sourceHash": {
+    "name": "cc800f893599d89372d5aa8647df26229c78d8833cf055a628a504e361b994f3",
+    "instructions": "4dd3deb950d3db4c9abe0dde639dfa1e93d4e95bbfc7538b39a3a3e81dc24987"
+  }
+}

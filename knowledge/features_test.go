@@ -34,6 +34,30 @@ func loadFeatureEntries(t *testing.T, path string) []featureEntry {
 	return entries
 }
 
+// loadCatalogBundles reads the per-exercise folder catalog
+// through the production loader, so the feature guards below run
+// on exactly what the bootstrap ships, overlays included.
+func loadCatalogBundles(t *testing.T) []exerciseBundle {
+	t.Helper()
+	bundles, err := loadExerciseCatalog(filepath.Join("features", "exercises"))
+	if err != nil {
+		t.Fatalf("load exercise catalog: %v", err)
+	}
+	return bundles
+}
+
+// loadCatalogExercises is the canonical records of the folder
+// catalog, in folder order.
+func loadCatalogExercises(t *testing.T) []model.Exercise {
+	t.Helper()
+	bundles := loadCatalogBundles(t)
+	exercises := make([]model.Exercise, 0, len(bundles))
+	for _, bundle := range bundles {
+		exercises = append(exercises, bundle.Exercise)
+	}
+	return exercises
+}
+
 // TestFeatureIdentifiersUnique guards the contract that semantic matching
 // relies on: within every feature catalog, ids are unique and every alias
 // identifies exactly one entry, the same way ids do. An alias may repeat
@@ -117,7 +141,7 @@ func TestExercisePatternVocabulary(t *testing.T) {
 		"wrist-weight-bearing": true, "running-impact": true,
 		"neck-loading": true, "single-leg-balance": true,
 	}
-	entries := loadFeatureEntries(t, "features/exercises.json")
+	entries := loadCatalogExercises(t)
 	tagged := 0
 	for _, entry := range entries {
 		for _, p := range entry.Patterns {
@@ -163,19 +187,7 @@ func TestExerciseTypeVocabulary(t *testing.T) {
 	types := loadVocab("features/types.json")
 	flags := loadVocab("features/flags.json")
 
-	type exerciseEntry struct {
-		ID    string   `json:"id"`
-		Type  string   `json:"type"`
-		Flags []string `json:"flags"`
-	}
-	raw, err := os.ReadFile("features/exercises.json")
-	if err != nil {
-		t.Fatalf("read features/exercises.json: %v", err)
-	}
-	var exercises []exerciseEntry
-	if err := json.Unmarshal(raw, &exercises); err != nil {
-		t.Fatalf("unmarshal features/exercises.json: %v", err)
-	}
+	exercises := loadCatalogExercises(t)
 	if len(exercises) == 0 {
 		t.Fatal("exercises catalog is empty")
 	}
@@ -221,14 +233,7 @@ func TestMachineCardioAtAnytimeGym(t *testing.T) {
 		"bosu ball": true, "rope": true, "box": true,
 		"medicine ball": true,
 	}
-	raw, err := os.ReadFile("features/exercises.json")
-	if err != nil {
-		t.Fatalf("read features/exercises.json: %v", err)
-	}
-	var exercises []model.Exercise
-	if err := json.Unmarshal(raw, &exercises); err != nil {
-		t.Fatalf("unmarshal features/exercises.json: %v", err)
-	}
+	exercises := loadCatalogExercises(t)
 	byID := make(map[string]model.Exercise, len(exercises))
 	for _, exercise := range exercises {
 		byID[exercise.ID] = exercise
@@ -292,14 +297,7 @@ func TestExerciseCatalogFields(t *testing.T) {
 		"chest": true, "back": true, "shoulders": true, "arms": true,
 		"core": true, "glutes": true, "legs": true,
 	}
-	raw, err := os.ReadFile("features/exercises.json")
-	if err != nil {
-		t.Fatalf("read features/exercises.json: %v", err)
-	}
-	var exercises []model.Exercise
-	if err := json.Unmarshal(raw, &exercises); err != nil {
-		t.Fatalf("unmarshal features/exercises.json: %v", err)
-	}
+	exercises := loadCatalogExercises(t)
 	if len(exercises) == 0 {
 		t.Fatal("exercises catalog is empty")
 	}
@@ -339,22 +337,28 @@ func TestExerciseCatalogFields(t *testing.T) {
 	}
 }
 
-// TestExerciseAliasCoverage keeps the exercise catalog broadly reachable by
-// non-english movement names, as explicit-program pins resolve through
-// aliases.
+// TestExerciseAliasCoverage keeps every exercise reachable by
+// name through the derived aliases column: the English name is
+// always in the union, and overlay names and per-language
+// aliases join it as translations land. Missing overlays warn on
+// coverage elsewhere and never block here (cycle 027, US5), so
+// the guard is reachability, not a translation quota.
 func TestExerciseAliasCoverage(t *testing.T) {
-	entries := loadFeatureEntries(t, "features/exercises.json")
-	if len(entries) == 0 {
+	bundles := loadCatalogBundles(t)
+	if len(bundles) == 0 {
 		t.Fatal("exercises catalog is empty")
 	}
-	withAliases := 0
-	for _, entry := range entries {
-		if len(entry.Aliases) > 0 {
-			withAliases++
+	for _, bundle := range bundles {
+		aliases := derivedAliases(bundle)
+		found := false
+		for _, alias := range aliases {
+			if alias == bundle.Exercise.Name {
+				found = true
+			}
 		}
-	}
-	if covered := float64(withAliases) / float64(len(entries)); covered < 0.8 {
-		t.Errorf("only %.0f%% of exercises carry aliases, want at least 80%%", covered*100)
+		if !found {
+			t.Errorf("exercise %s derived aliases %v miss its English name", bundle.Exercise.ID, aliases)
+		}
 	}
 }
 
@@ -522,20 +526,26 @@ func exerciseCatalogViolations(raw []byte) ([]string, error) {
 // instructions and no cues key. The merged instruction text is the
 // only exercise guidance field.
 func TestExerciseCatalogSingleInstructionField(t *testing.T) {
-	raw, err := os.ReadFile("features/exercises.json")
+	bundles := loadCatalogBundles(t)
+	if len(bundles) != 1492 {
+		t.Errorf("catalog carries %d exercises, want 1492", len(bundles))
+	}
+	records := make([]json.RawMessage, 0, len(bundles))
+	for _, bundle := range bundles {
+		raw, err := os.ReadFile(filepath.Join(
+			"features", "exercises", bundle.Exercise.ID, "en.json"))
+		if err != nil {
+			t.Fatalf("read en.json for %s: %v", bundle.Exercise.ID, err)
+		}
+		records = append(records, raw)
+	}
+	raw, err := json.Marshal(records)
 	if err != nil {
-		t.Fatalf("read features/exercises.json: %v", err)
-	}
-	var records []json.RawMessage
-	if err := json.Unmarshal(raw, &records); err != nil {
-		t.Fatalf("unmarshal features/exercises.json: %v", err)
-	}
-	if len(records) != 1492 {
-		t.Errorf("catalog carries %d exercises, want 1492", len(records))
+		t.Fatal(err)
 	}
 	violations, err := exerciseCatalogViolations(raw)
 	if err != nil {
-		t.Fatalf("check features/exercises.json: %v", err)
+		t.Fatalf("check exercise catalog: %v", err)
 	}
 	for _, violation := range violations {
 		t.Error(violation)

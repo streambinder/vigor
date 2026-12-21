@@ -1,0 +1,30 @@
+{
+  "id": "cable-spider-curl",
+  "name": "Cable Spider Curl",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Set the cable low and lie on an incline bench facing backward.",
+    "Let your arms hang down holding the cable.",
+    "Curl your hands toward your shoulders without swinging the weight.",
+    "Squeeze at the top, then lower with control."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

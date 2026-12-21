@@ -1,0 +1,17 @@
+{
+  "name": "Squat avant barre devant les pectoraux",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, orteils légèrement tournés vers l'extérieur.",
+    "Tenez la barre devant les pectoraux, les mains écartées à largeur d'épaules, coudes pointés vers l'avant.",
+    "Engagez la sangle abdominale et gardez la poitrine sortie en poussant les hanches en arrière et en fléchissant les genoux, en poussant les genoux vers l'extérieur au-dessus des orteils.",
+    "Descendez jusqu'à ce que les cuisses soient parallèles au sol, ou aussi bas que vous pouvez descendre confortablement.",
+    "Faites une pause un instant en bas, puis poussez dans les talons pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "barre avant poitrine squat"
+  ],
+  "sourceHash": {
+    "name": "95415ab543f6309e9d583f5db6f9c6e4247e9daca55207cd174f9952653af13c",
+    "instructions": "17776af583423d3b6d379be3257d071e7804be25fe982c7f28fd142ee260f79b"
+  }
+}

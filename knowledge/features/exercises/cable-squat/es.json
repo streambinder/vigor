@@ -1,0 +1,16 @@
+{
+  "name": "Sentadilla en máquina de polea",
+  "instructions": [
+    "Sujeta el agarre bajo de la polea en tu pecho, manteniendo el pecho erguido y el core activado.",
+    "Haz una sentadilla manteniendo tensión en la polea, empujando tus rodillas hacia afuera sobre tus dedos de los pies.",
+    "Empuja con todo tu pie, empuja con los talones, para ponerte de pie.",
+    "Mantén el pecho erguido en todo momento."
+  ],
+  "aliases": [
+    "polea sentadilla"
+  ],
+  "sourceHash": {
+    "name": "b6fc97ba9159d4260dfe91196e183dcde2ed7f0e897a0e0120504b2e4952f321",
+    "instructions": "e7a52b53cb4f6f3252e64ce386ff00011bec817de5f3965e50fcfcafd5758a0c"
+  }
+}

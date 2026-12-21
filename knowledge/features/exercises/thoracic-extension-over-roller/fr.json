@@ -1,0 +1,16 @@
+{
+  "name": "Extension thoracique sur rouleau de massage",
+  "instructions": [
+    "S'allonger sur un rouleau de massage placé en travers du haut du dos",
+    "Soutenir la tête avec les mains",
+    "S'étendre en arrière sur le rouleau",
+    "Déplacer le rouleau sur différentes vertèbres et répéter"
+  ],
+  "aliases": [
+    "thoracique extension rouleau"
+  ],
+  "sourceHash": {
+    "name": "c4b5ef0f893eaa67629a348d3b008a229c5abfa8a24d1eebf1c65f129c8cb9a3",
+    "instructions": "640f299c600fad88af8938b7237461f20988706cb029cb4487961471c080a2a8"
+  }
+}

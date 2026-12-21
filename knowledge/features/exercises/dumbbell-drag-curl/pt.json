@@ -1,0 +1,16 @@
+{
+  "name": "Rosca Arrastada com Halteres",
+  "instructions": [
+    "Segure os halteres ao lado do corpo.",
+    "Faça a rosca arrastando os halteres pelo corpo sem balançar o peso.",
+    "Deixe os cotovelos se moverem para trás enquanto faz a rosca e contraia no topo.",
+    "Baixe arrastando os halteres pelo corpo."
+  ],
+  "aliases": [
+    "halter arrasto rosca"
+  ],
+  "sourceHash": {
+    "name": "62cc4bf4a0a9b113cc287e0603e12268a82a1579d5e941cf751217a78cc4be3a",
+    "instructions": "26e6844a2b6986689c64f3357144bfd0857a8eb093b8b88231511d9c9fafa9b7"
+  }
+}

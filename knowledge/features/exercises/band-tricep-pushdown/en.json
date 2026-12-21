@@ -1,0 +1,30 @@
+{
+  "id": "band-tricep-pushdown",
+  "name": "Band Tricep Pushdown",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Anchor band overhead",
+    "Hold with elbows at sides bent 90 degrees",
+    "Extend elbows pressing hands down",
+    "Return with control"
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

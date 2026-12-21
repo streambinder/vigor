@@ -1,0 +1,20 @@
+{
+  "name": "Jeté kettlebell double",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules, tenant un kettlebell dans chaque main à hauteur d'épaule",
+    "Fléchir légèrement vos genoux et engager votre sangle abdominale",
+    "Pousser les kettlebells au-dessus de la tête, bras complètement tendus",
+    "Fléchir vos genoux et descendre rapidement en squat partiel",
+    "Tendre vos hanches et vos genoux de façon explosive, en poussant les kettlebells au-dessus de la tête",
+    "Verrouiller vos bras et réceptionner les kettlebells au-dessus de la tête, genoux légèrement fléchis",
+    "Vous redresser et revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "kettlebell double jeté"
+  ],
+  "sourceHash": {
+    "name": "f318fcc2c2fb47c567f9fb43aad76476452e6d40471acffe656dd2558588868b",
+    "instructions": "4fc620a0c7d8e88f6213ce6cdfca8848bbf4a982b8c3a5dc9e6672b16db71fd7"
+  }
+}

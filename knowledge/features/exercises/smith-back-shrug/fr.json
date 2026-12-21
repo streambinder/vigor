@@ -1,0 +1,17 @@
+{
+  "name": "Shrug dos à la machine Smith",
+  "instructions": [
+    "Se tenir debout les pieds écartés à largeur d'épaules et les genoux légèrement fléchis, et saisir la barre en prise en pronation, légèrement plus large que la largeur d'épaules.",
+    "Garder les bras tendus et laisser la barre pendre devant les cuisses.",
+    "Hausser les épaules tout droit vers les oreilles sans les faire rouler, en contractant fort les trapèzes en haut.",
+    "Tenir la contraction un instant.",
+    "Redescendre les épaules jusqu'à la position de départ, de façon contrôlée."
+  ],
+  "aliases": [
+    "smith dos haussement d'épaules"
+  ],
+  "sourceHash": {
+    "name": "3ac4464424a31308ab86c8bac64432c06758df226d6321096bf6e598d508e591",
+    "instructions": "0b65cf4dc73a1019a0a4721852068ea3fd192181754fc56b98e004e6167bd4bd"
+  }
+}

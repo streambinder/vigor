@@ -1,0 +1,16 @@
+{
+  "name": "Power Pull en TRX",
+  "instructions": [
+    "Sujeta un agarre con una mano",
+    "Inclínate hacia atrás con el brazo libre extendido hacia el anclaje",
+    "Tira del cuerpo hacia arriba explosivamente girando el torso",
+    "Extiende el brazo libre hacia atrás y repite"
+  ],
+  "aliases": [
+    "trx potencia jalón"
+  ],
+  "sourceHash": {
+    "name": "d6e707d5d02618dd2ec09496f6ee59a1c57f80b8ada7e96c09204201ff4ef269",
+    "instructions": "988fc8373eb9f6ce4304769c48678e6ec15107c4406f1ca23161c60efbfe3da1"
+  }
+}

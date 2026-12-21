@@ -1,0 +1,30 @@
+{
+  "id": "nordic-curl-machine",
+  "name": "Nordic Curl Machine",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Kneel in the machine with your ankles secured.",
+    "Keep your hips extended throughout.",
+    "Lower your torso forward with control, without swinging.",
+    "Use your hamstrings to return to upright and squeeze them at the top."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Dips sur banc au sol",
+  "instructions": [
+    "Assieds-toi au bord d'un banc ou d'une chaise avec les mains agrippant le bord, doigts pointés vers l'avant.",
+    "Glisse tes fesses hors du banc, en soutenant ton poids avec tes mains.",
+    "Abaisse ton corps en fléchissant les coudes, en les dirigeant vers l'arrière, jusqu'à ce que tes bras soient parallèles au sol.",
+    "Pousse pour revenir à la position de départ en tendant les bras."
+  ],
+  "aliases": [
+    "banc dips sol"
+  ],
+  "sourceHash": {
+    "name": "f5254f52c761231bc70cbe843c107716ebbf2b4b2209da9c2eeb4fe089fb7660",
+    "instructions": "b53685b470640f4e9d7b3c43bb0e0e981b144421381708ef73dfcd6e869044e0"
+  }
+}

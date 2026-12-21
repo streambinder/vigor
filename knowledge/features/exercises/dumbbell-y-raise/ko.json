@@ -1,0 +1,16 @@
+{
+  "name": "덤벨 Y 레이즈",
+  "instructions": [
+    "덤벨을 몸 옆에 들거나 인클라인 벤치에 누우세요",
+    "팔을 Y 모양으로 위로 올리세요",
+    "엄지손가락이 위를 향하게 하세요",
+    "컨트롤하며 내리세요"
+  ],
+  "aliases": [
+    "덤벨 y 레이즈"
+  ],
+  "sourceHash": {
+    "name": "542ef10e64cd2a2987e49fdc1eb862169d2db6a3401a92d7f055efcaba8b49ea",
+    "instructions": "027731f2f29c68723ab444a25017a95f71536b7420eae4964a22a5c6e04faabf"
+  }
+}

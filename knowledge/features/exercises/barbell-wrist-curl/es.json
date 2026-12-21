@@ -1,0 +1,16 @@
+{
+  "name": "Curl de muñeca con barra",
+  "instructions": [
+    "Siéntate en un banco con los pies planos en el suelo y los antebrazos apoyados en los muslos, agarrando una barra con agarre supino.",
+    "Permite que la barra ruede hasta las puntas de los dedos, manteniendo las muñecas rectas.",
+    "Sube lentamente la barra en curl hacia los antebrazos flexionando las muñecas, sin balancear el peso.",
+    "Haz una pausa y aprieta en la parte superior, luego baja lentamente la barra de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "barra muñeca curl"
+  ],
+  "sourceHash": {
+    "name": "1dfb1c4c0bc763e7b8434f076f6bfb406bff14643ed631814757377f75bd6271",
+    "instructions": "4191ed005b79134480ee68f2f74f3cc422bd96dbc101f8825ae4f7ecb7c187a5"
+  }
+}

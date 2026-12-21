@@ -1,0 +1,13 @@
+{
+  "name": "360 점프",
+  "instructions": [
+    "애슬레틱 스탠스로 시작하세요",
+    "점프하여 360도를 완전히 회전하세요",
+    "시작 자세로 착지하세요",
+    "즉시 계속하세요"
+  ],
+  "sourceHash": {
+    "name": "7f0bc1c8e91e9daec787536fb76d49347a50adec154d816d50ba43f586e72a38",
+    "instructions": "3c25959b3bd7b90eea21315e908ee4b4af6b43f3fc38bf273e20a94fb89f5bc4"
+  }
+}

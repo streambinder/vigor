@@ -1,0 +1,16 @@
+{
+  "name": "Pompe inclinée prise serrée",
+  "instructions": [
+    "Placez les mains sur une surface surélevée, comme un banc ou un step, légèrement plus écartées que la largeur d'épaules.",
+    "Tendez les jambes derrière vous, en appui sur la pointe des pieds, le corps formant une ligne droite de la tête aux talons.",
+    "Descendez les pectoraux vers la surface surélevée en fléchissant les coudes, en les gardant près du corps.",
+    "Faites une pause un instant en bas, puis repoussez-vous jusqu'à la position de départ en tendant les bras."
+  ],
+  "aliases": [
+    "incliné serré prise poussée haut"
+  ],
+  "sourceHash": {
+    "name": "9149b0b59439ab95b003ea53aa20a0b7aa6c70f9b7567bb1f2bd6b40a28ad616",
+    "instructions": "e5595879219c2546f3602e0589963864b80b59246f0d8bf1f0d4b9dc6dc43cdc"
+  }
+}

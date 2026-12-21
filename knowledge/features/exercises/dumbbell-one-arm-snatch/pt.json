@@ -1,0 +1,18 @@
+{
+  "name": "Arranco com um braço com haltere",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, segurando um haltere em uma mão com pegada por cima.",
+    "Dobre levemente os joelhos e dobre pelo quadril para a frente, mantendo as costas retas e o peito alto.",
+    "Abaixe o haltere em direção ao chão, mantendo-o próximo ao corpo.",
+    "Estenda explosivamente os quadris, os joelhos e os tornozelos, empurrando o haltere para cima em linha reta e mantendo-o próximo.",
+    "Quando ele atingir a altura do ombro, gire rapidamente a mão e empurre-o acima da cabeça enquanto se puxa para baixo dele, estendendo totalmente o braço.",
+    "Receba e trave-o acima da cabeça com uma leve flexão nos joelhos e nos quadris, depois abaixe-o de volta de forma controlada e troque os braços."
+  ],
+  "aliases": [
+    "halter um braço arranco"
+  ],
+  "sourceHash": {
+    "name": "64cbff6586bf55e107458864512c74ee6ec77445f36264964bdec9e4e4a06cc0",
+    "instructions": "faee65593003217086f1bec2b951fd5451bf23bb5da3cfed41b502f9943c207f"
+  }
+}

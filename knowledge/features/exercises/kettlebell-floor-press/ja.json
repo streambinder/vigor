@@ -1,0 +1,16 @@
+{
+  "name": "ケトルベルフロアプレス",
+  "instructions": [
+    "床に横になり、胸の上でケトルベルを持つ",
+    "肘を床へ下ろす",
+    "ベルを上へ押し戻す",
+    "終始体幹に力を入れ続ける"
+  ],
+  "aliases": [
+    "ケトルベル フロア プレス"
+  ],
+  "sourceHash": {
+    "name": "20935b8a08dd38cf6aa5ce7093d35c10bbebd5c2a90a2e16a59758df31c974f8",
+    "instructions": "894b392fb620f018cfa7bad28f02871bff02e81b519a4b7e2305daaec09f7d69"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Rosca inversa na polia",
+  "instructions": [
+    "Conecte uma barra reta a uma máquina de polia baixa.",
+    "Fique em pé de frente para a máquina, com os pés afastados na largura dos ombros e os joelhos levemente flexionados.",
+    "Segure a barra com pegada por cima, mãos afastadas na largura dos ombros.",
+    "Mantenha os cotovelos fixos ao lado do corpo e os braços superiores imóveis durante todo o exercício.",
+    "Expire e faça a rosca com a barra para cima em direção aos ombros sem balançar o peso, contraindo os bíceps.",
+    "Faça uma pausa por um momento no topo, contraindo os bíceps.",
+    "Inspire e abaixe lentamente a barra de volta à posição inicial, estendendo totalmente os braços."
+  ],
+  "aliases": [
+    "cabo inverso rosca"
+  ],
+  "sourceHash": {
+    "name": "89cd465220d4a98ce47b75b267eb7a3dd0f097e5d0d4dac5b846989f510aad2a",
+    "instructions": "91ccdbe0a3ec00a581f38c7884e133b0d61aa57df2e9590e401177146dad6233"
+  }
+}

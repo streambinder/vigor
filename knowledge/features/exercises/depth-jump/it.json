@@ -1,0 +1,17 @@
+{
+  "name": "Depth Jump",
+  "instructions": [
+    "Stai in piedi sopra un box o una piattaforma robusta, con le punte dei piedi vicino al bordo",
+    "Scendi dal box e atterra dolcemente su entrambi i piedi con le ginocchia leggermente flesse",
+    "Immediatamente dopo l'atterraggio, esplodi in salita in un salto verticale massimo",
+    "Atterra dolcemente con le ginocchia flesse per assorbire l'impatto",
+    "Risali sul box e ripeti per le ripetizioni desiderate"
+  ],
+  "aliases": [
+    "profondo salto"
+  ],
+  "sourceHash": {
+    "name": "ac0e984269804f4110f260d31788fec17644e100bb8c4c74335d6c6389bd99d0",
+    "instructions": "bcba10dc76a25e3af1059aeca079a0fa7ad072818a3a6772a109717be3cef078"
+  }
+}

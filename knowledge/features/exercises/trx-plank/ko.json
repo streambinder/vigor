@@ -1,0 +1,16 @@
+{
+  "name": "TRX 플랭크",
+  "instructions": [
+    "발을 TRX 스트랩에 넣고 손으로 짚은 플랭크 자세를 취하세요.",
+    "머리부터 뒤꿈치까지 몸을 일직선으로 유지하세요.",
+    "처짐을 방지하기 위해 코어와 둔근에 힘을 주세요.",
+    "원하는 시간 동안 유지하세요."
+  ],
+  "aliases": [
+    "trx 플랭크"
+  ],
+  "sourceHash": {
+    "name": "ef2768e181a6b4da5a3fa70a0d7aaf7310b72d19f8c09e239690b1a115fbbf26",
+    "instructions": "6e483f8ffacb605eb5176c30befb655987592c4bd79f85577318d64a8cfe2996"
+  }
+}

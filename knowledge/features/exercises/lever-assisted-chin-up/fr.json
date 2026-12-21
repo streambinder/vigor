@@ -1,0 +1,18 @@
+{
+  "name": "Traction supination assistée à levier",
+  "instructions": [
+    "Règle la machine à levier au niveau de résistance souhaité.",
+    "Tiens-toi debout sur la plateforme pour les pieds et saisis les poignées avec une prise en pronation, légèrement plus écartées à largeur d'épaules.",
+    "Commence en dead hang avec les bras complètement tendus, en gardant le corps droit.",
+    "Engage les muscles de ton dos et tire ton corps vers le haut vers les poignées, en menant avec tes pectoraux.",
+    "Continue à tirer jusqu'à ce que ton menton soit au-dessus des poignées.",
+    "Fais une pause un instant en haut, puis contrôle la descente pendant que tu redescends lentement ton corps jusqu'à revenir à la position de départ."
+  ],
+  "aliases": [
+    "machine assisté menton haut"
+  ],
+  "sourceHash": {
+    "name": "7c698d45f533982c4cbde6e2a0a7ba4ae9ccb82c4902cfdc4ede77cb36a45414",
+    "instructions": "26dcb62e7a4a9da65639abc21d268157bbd5fe63d9b158cd0ce5e291094e6037"
+  }
+}

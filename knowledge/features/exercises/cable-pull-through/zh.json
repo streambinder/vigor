@@ -1,0 +1,16 @@
+{
+  "name": "绳索胯下前拉",
+  "instructions": [
+    "将绳索调至低位并背对训练器",
+    "将手伸到双腿之间，握住绳索把手",
+    "髋部向前发力，将绳索从双腿之间拉过",
+    "受控地屈髋向后并重复"
+  ],
+  "aliases": [
+    "绳索 拉"
+  ],
+  "sourceHash": {
+    "name": "3ba4c09f8dd6b2eebc22c59af4c97223591dd296bfbdd1cc6f5e1714e42df0e4",
+    "instructions": "dcc4e8432da622217d469f61556bd08d963b11611d97cdbe9103932181abcef1"
+  }
+}

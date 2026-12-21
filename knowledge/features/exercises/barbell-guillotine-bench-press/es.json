@@ -1,0 +1,17 @@
+{
+  "name": "Press de banca guillotina con barra",
+  "instructions": [
+    "Túmbate boca arriba en un banco con los pies planos en el suelo, retrae los omóplatos y presiona la espalda contra el banco.",
+    "Agarra la barra con un agarre prono, ligeramente más ancho que a la anchura de los hombros.",
+    "Baja la barra lentamente hacia el cuello, manteniendo los codos apuntando hacia fuera.",
+    "Haz una pausa un momento cuando la barra esté justo por encima del cuello.",
+    "Empuja con el pecho para subir la barra de nuevo a la posición inicial, extendiendo totalmente los brazos."
+  ],
+  "aliases": [
+    "barra guillotine banco press"
+  ],
+  "sourceHash": {
+    "name": "27ceb2bc0627b084d6e1a16a4fb222893638200d9c9e95e346f4e1364bd79734",
+    "instructions": "e56b5c9ecf9e508ba330cf45b5562aa899af5cd26342ea6f30f04ec7b72e5a2d"
+  }
+}

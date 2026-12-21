@@ -1,0 +1,17 @@
+{
+  "name": "Curl mit Langhantel",
+  "instructions": [
+    "Stehe aufrecht mit deinen Füßen schulterbreit auseinander und halte eine Langhantel im Untergriff, Handflächen nach vorne.",
+    "Halte deine Ellenbogen eng an deinem Oberkörper und atme aus, während du das Gewicht curlst und deinen Bizeps kontrahierst, ohne Schwung.",
+    "Hebe die Stange weiter, bis dein Bizeps vollständig kontrahiert ist und die Stange auf Schulterhöhe ist.",
+    "Halte die kontrahierte Position für eine kurze Pause und spanne deinen Bizeps oben an.",
+    "Atme ein, während du die Stange langsam zurück zur Startposition senkst."
+  ],
+  "aliases": [
+    "Langhantel Curl"
+  ],
+  "sourceHash": {
+    "name": "68da6e9cf67bed736fb8301fd2bff7e359c3051ee6e6ef19f5c012556bd8f3d6",
+    "instructions": "94a2130daf302d8954d429292d4603e7c2a2e535f0cb754d64c52ca9802057e7"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "double-under",
+  "name": "Double Under",
+  "equipment": [
+    "rope"
+  ],
+  "type": "bodyweight",
+  "flags": [
+    "plyometric"
+  ],
+  "muscles": [
+    "legs",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Cardio",
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Swing rope fast enough to pass under feet twice per jump",
+    "Jump slightly higher than single under",
+    "Keep arms close to body",
+    "Maintain rhythm"
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "either"
+}

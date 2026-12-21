@@ -1,0 +1,16 @@
+{
+  "name": "Press a pavimento con kettlebell",
+  "instructions": [
+    "Sdraiati sul pavimento tenendo i kettlebell sopra il petto",
+    "Abbassa i gomiti fino al pavimento",
+    "Spingi i kettlebell di nuovo in alto",
+    "Mantieni il core contratto per tutto il movimento"
+  ],
+  "aliases": [
+    "kettlebell a terra spinta"
+  ],
+  "sourceHash": {
+    "name": "20935b8a08dd38cf6aa5ce7093d35c10bbebd5c2a90a2e16a59758df31c974f8",
+    "instructions": "894b392fb620f018cfa7bad28f02871bff02e81b519a4b7e2305daaec09f7d69"
+  }
+}

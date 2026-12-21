@@ -1,0 +1,16 @@
+{
+  "name": "Dedos dos pés na barra",
+  "instructions": [
+    "Pendure-se em uma barra fixa com os braços totalmente estendidos",
+    "Contraia o core e levante as pernas retas",
+    "Toque os dedos dos pés na barra",
+    "Abaixe as pernas com controle até a posição inicial"
+  ],
+  "aliases": [
+    "pontas dos pés barra"
+  ],
+  "sourceHash": {
+    "name": "9618c1d22968c9128451e23dbacf2c97c759c0a5710feb509578e06e3dec8b72",
+    "instructions": "cb3c7606fbc1a7db95854fddba0ee3383b4f1fb6204ed64efe15dbff84ee4143"
+  }
+}

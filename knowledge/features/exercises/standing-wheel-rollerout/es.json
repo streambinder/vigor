@@ -1,0 +1,17 @@
+{
+  "name": "Rollout con rueda abdominal de pie",
+  "instructions": [
+    "Empieza de pie erguido con los pies a la anchura de los hombros y la rueda abdominal frente a ti",
+    "Flexiónate por la cintura y rueda lentamente la rueda hacia adelante, manteniendo la espalda recta y el core activado",
+    "Sigue rodando hacia adelante hasta que sientas un estiramiento en los abdominales y tu cuerpo esté extendido lo máximo posible",
+    "Pausa un momento, luego rueda lentamente la rueda de vuelta hacia tu cuerpo, volviendo a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "de pie rueda"
+  ],
+  "sourceHash": {
+    "name": "e42da421bc8e9fbb3a61fc30aa5106fd361e1b969590d30ee9363438096fc4dd",
+    "instructions": "14f8c06c9d680b546e4a04c034cfdb501faa410eda5a4389e73ca43a2cdfa46f"
+  }
+}

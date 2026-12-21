@@ -1,0 +1,30 @@
+{
+  "id": "adductor-machine",
+  "name": "Adductor Machine",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit with legs spread on pads",
+    "Squeeze legs together against resistance",
+    "Control the negative portion",
+    "Return to starting position"
+  ],
+  "difficulty": 25,
+  "is_mobility": false,
+  "mode": "either"
+}

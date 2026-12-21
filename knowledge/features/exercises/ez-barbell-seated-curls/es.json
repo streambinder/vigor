@@ -1,0 +1,18 @@
+{
+  "name": "Curl sentado con barra EZ",
+  "instructions": [
+    "Siéntate en un banco con los pies planos en el suelo y la espalda recta.",
+    "Sujeta la barra EZ con un agarre supino, palmas hacia arriba, y las manos a la anchura de los hombros.",
+    "Apoya los brazos superiores en los muslos, dejando que la barra EZ cuelgue al frente.",
+    "Manteniendo los brazos superiores inmóviles, exhala y haz curl con la barra EZ hacia los hombros sin balancear el peso.",
+    "Haz una pausa un momento en la posición superior, apretando los bíceps.",
+    "Inhala y baja lentamente la barra EZ de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "ez barra sentado curl"
+  ],
+  "sourceHash": {
+    "name": "4d22731ee90999e1ff3982d3a388eb5646b4dc891d9715cefaba1fe479d57bfb",
+    "instructions": "114571568a6b67cdbdddb199fefd090417d04b13813d8948f9d1fcd419554d3c"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Dominada gorila",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y las rodillas ligeramente flexionadas",
+    "Agarra una barra de dominadas con agarre prono, ligeramente más ancho que a la anchura de los hombros",
+    "Cuélgate de la barra con los brazos totalmente extendidos y las palmas mirando hacia afuera",
+    "Activa el core y sube el cuerpo hacia la barra, llevando la barbilla por encima de la barra",
+    "Haz una pausa un momento arriba y luego baja lentamente el cuerpo hasta la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "gorilla barbilla"
+  ],
+  "sourceHash": {
+    "name": "b604eaeb33435955a18d0357cc060660e03457c7bb6ee4891752807eb1974e49",
+    "instructions": "4a7c96dd7fbffc1470c31592e88a900ff13569b952713b1ca7f2a11b5f5cf7b1"
+  }
+}

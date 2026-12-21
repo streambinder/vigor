@@ -1,0 +1,16 @@
+{
+  "name": "Élévation latérale à un bras à la poulie",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules, face à la poulie.",
+    "Tenir la poignée du câble d'une main, paume vers le bas, et se tenir assez loin de la machine pour qu'il y ait une tension sur le câble.",
+    "Garder le bras tendu et lentement le lever sur le côté, en menant avec le coude plutôt qu'avec la main, jusqu'à ce qu'il soit parallèle au sol.",
+    "Faire une pause un instant en haut, puis lentement descendre le bras pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "poulie un bras latéral élévation"
+  ],
+  "sourceHash": {
+    "name": "80675755ad14ab3a0386a4e07e479773ccdad520921814992a843ac1352d0926",
+    "instructions": "00db82ebc0fa05ad6c8e0dee1f09ab6bbfdccbaf8ab9639e454074cfd5fee089"
+  }
+}

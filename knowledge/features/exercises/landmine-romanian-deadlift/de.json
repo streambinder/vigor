@@ -1,0 +1,16 @@
+{
+  "name": "Landmine Rumänisches Kreuzheben",
+  "instructions": [
+    "Halte das Ende der Langhantel mit beiden Händen und stehe aufrecht.",
+    "Beuge dich aus der Hüfte, schiebe deinen Po nach hinten mit flachem Rücken.",
+    "Senke die Stange ab und halte sie eng am Körper und deinen Rücken flach.",
+    "Drücke deine Hüften nach vorne, um aufzustehen, und spanne deine Glutes im Lockout an."
+  ],
+  "aliases": [
+    "landmine rumänisch Kreuzheben"
+  ],
+  "sourceHash": {
+    "name": "80eb2e8b23aa450b9a22e1343addaae339266a28789a807d270e94e89fdb4ca7",
+    "instructions": "7db7dbd110d5d1066016cbad9a190670399df1ff907370f14538f5e209a7b5fd"
+  }
+}

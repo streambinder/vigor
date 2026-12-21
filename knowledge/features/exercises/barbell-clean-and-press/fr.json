@@ -1,0 +1,19 @@
+{
+  "name": "Épaulé et développé avec barre",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules, barre au sol devant soi.",
+    "Fléchir les genoux et faire une charnière aux hanches pour saisir la barre en pronation, mains légèrement plus écartées que la largeur d'épaules.",
+    "Pousser dans les talons et tendre les hanches et les genoux pour soulever la barre, en la gardant près du corps.",
+    "Quand la barre atteint les cuisses, pousser de façon explosive avec les hanches, hausser les épaules et la tirer vers les pectoraux.",
+    "À hauteur des pectoraux, passer rapidement sous la barre et la réceptionner à hauteur des épaules, coudes hauts pointant vers l'avant et paumes vers le haut.",
+    "Pousser la barre droit au-dessus de la tête en tendant les bras.",
+    "Redescendre la barre au sol."
+  ],
+  "aliases": [
+    "barre épaulé développé"
+  ],
+  "sourceHash": {
+    "name": "f0f9831ae7cbd3c5c868e89d78db9cc39ec4ce45b99c22609c8154c25a9fa469",
+    "instructions": "499f10cfa5cb777140b722cef753b3f45180576cf352a77bb099c0bac7ee0447"
+  }
+}

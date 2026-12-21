@@ -1,0 +1,17 @@
+{
+  "name": "Extensión inclinada a dos brazos con mancuernas",
+  "instructions": [
+    "Siéntate en un banco inclinado con una mancuerna en cada mano, apoyadas en los muslos",
+    "Recuéstate lentamente en el banco, manteniendo las mancuernas cerca del pecho",
+    "Una vez totalmente tumbado, extiende los brazos rectos hacia arriba hacia el techo, manteniendo los codos ligeramente flexionados",
+    "Haz una pausa un momento arriba, luego baja lentamente las mancuernas de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna inclinado dos brazo extensión"
+  ],
+  "sourceHash": {
+    "name": "a85ec938874fe7b63403da24a3d9e68c0ec7b02984fadeeb52f683e3897778f3",
+    "instructions": "c1d724ac7112afddc712313332e543b8b20de203393931893452a32a2081a844"
+  }
+}

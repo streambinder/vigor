@@ -1,0 +1,17 @@
+{
+  "name": "Extensão concentrada na máquina de polia (no joelho)",
+  "instructions": [
+    "Sente-se em um banco ou cadeira com os joelhos dobrados e os pés retos no chão",
+    "Segure a manopla da polia com a mão direita e coloque o cotovelo na parte interna do joelho direito",
+    "Estenda totalmente o braço, mantendo o cotovelo parado e próximo ao joelho",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente o braço de volta à posição inicial",
+    "Repita pelo número desejado de repetições, depois troque de lado"
+  ],
+  "aliases": [
+    "cabo concentração extensão joelho"
+  ],
+  "sourceHash": {
+    "name": "464324d7a302c019f750cbbf0ae8b2af74a8d39a46cb75f084720729d818216a",
+    "instructions": "644aeff20ffbfa951e33082df871599c1710c606e5326da5a0e5c90dfe6c403f"
+  }
+}

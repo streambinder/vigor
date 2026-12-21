@@ -1,0 +1,16 @@
+{
+  "name": "Extensão de tríceps deitado com halteres",
+  "instructions": [
+    "Deite-se reto em um banco com um haltere em cada mão, palmas viradas uma para a outra.",
+    "Estenda os braços retos para cima sobre o peitoral, mantendo os cotovelos junto ao corpo.",
+    "Abaixe os halteres em direção à testa dobrando os cotovelos, controlando o retorno.",
+    "Faça uma pausa por um momento, depois estenda os braços de volta para cima até a posição inicial e contraia os tríceps na extensão total."
+  ],
+  "aliases": [
+    "halter deitado tríceps extensão"
+  ],
+  "sourceHash": {
+    "name": "ba0d0297400abc4a68da54381cefb89ac7241e0a97379878f5a3a90d24adf3d1",
+    "instructions": "084070bb3bd0841c46883e9898fb327e130d2fa29074274ee630b00d82e9d8d8"
+  }
+}

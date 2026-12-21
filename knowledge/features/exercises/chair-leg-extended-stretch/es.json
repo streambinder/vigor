@@ -1,0 +1,17 @@
+{
+  "name": "Estiramiento con pierna extendida en silla",
+  "instructions": [
+    "Siéntate en el borde de una silla con tu espalda recta y los pies planos en el suelo",
+    "Extiende una pierna recta al frente, manteniendo tu talón en el suelo",
+    "Inclínate ligeramente hacia adelante, sintiendo un estiramiento en tus cuádriceps",
+    "Mantén esta posición durante 20-30 segundos",
+    "Cambia de pierna y repite el estiramiento"
+  ],
+  "aliases": [
+    "silla pierna extendido estiramiento"
+  ],
+  "sourceHash": {
+    "name": "f6335fcbfa6e785687c4506b7c8d15c022f7a407ec38a39489fb1201a4a2dc6c",
+    "instructions": "4b614809670c5dc617c290575287063b32f1576a69a8ad0c24b85fa282dede3b"
+  }
+}

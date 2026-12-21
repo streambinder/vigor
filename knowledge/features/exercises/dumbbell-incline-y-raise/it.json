@@ -1,0 +1,17 @@
+{
+  "name": "Y-raise con manubri su panca inclinata",
+  "instructions": [
+    "Regola una panca inclinata a un angolo di 45 gradi e siediti su di essa con un manubrio in ciascuna mano, palmi rivolti verso l'interno",
+    "Piegati leggermente in avanti e lascia pendere le braccia dritte verso il basso, mantenendo i gomiti leggermente flessi",
+    "Solleva le braccia lateralmente e verso l'alto in una forma a Y finché non sono parallele al suolo",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente le braccia fino alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "manubrio inclinato y alzata"
+  ],
+  "sourceHash": {
+    "name": "58ec0749ac0b6ab8f9eec4a261a2b0a301e2b38624827e153ee0899a950be63f",
+    "instructions": "0855090e1889d029a06406df440c04f034dc0628d1ab5aec8026be74f556416f"
+  }
+}

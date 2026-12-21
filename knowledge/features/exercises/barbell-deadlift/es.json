@@ -1,0 +1,18 @@
+{
+  "name": "Peso muerto con barra",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y la barra en el suelo al frente.",
+    "Empuja las caderas hacia atrás, flexiona las rodillas y haz bisagra de cadera para agarrar la barra con agarre prono, manos ligeramente más anchas que a la anchura de los hombros, manteniendo la espalda plana y el pecho levantado.",
+    "Empuja con los talones para levantar la barra, manteniéndola contra las piernas mientras extiendes las caderas y las rodillas.",
+    "Ponte de pie erguido, aprieta los glúteos en el bloqueo y mantén el core activado.",
+    "Baja la barra al suelo empujando las caderas hacia atrás y flexionando las rodillas, manteniéndola contra las piernas y la espalda plana."
+  ],
+  "aliases": [
+    "barra peso muerto",
+    "peso muerto"
+  ],
+  "sourceHash": {
+    "name": "e9523f4c4b08046167510b712cfa573512f40dfe341b812861e8a0b478f506af",
+    "instructions": "16421fb6a07b0d365191f0606e265dc872e1d73293cb256f216769d4f7cc72e9"
+  }
+}

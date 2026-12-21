@@ -1,0 +1,13 @@
+{
+  "name": "TRX Atomic Liegestütz",
+  "instructions": [
+    "Lege deine Füße in die TRX-Schlaufen und nimm eine Liegestütz-Position mit deinen Händen auf dem Boden und deinem Körper in einer geraden Linie ein.",
+    "Senke deine Brust, bis sie den Boden berührt, mit deinen Ellenbogen bei 45 Grad, dann drücke dich wieder nach oben.",
+    "Ziehe oben im Liegestütz deine Knie in einer Tuck-Bewegung zu deiner Brust.",
+    "Strecke deine Beine kontrolliert zurück in die Startposition."
+  ],
+  "sourceHash": {
+    "name": "54f10c5b4dabb883a1062ac5241b0a52d3fbf4e630022f128c9a4ef4a69c54d7",
+    "instructions": "97669983015524097b8b0917c8cb5a8269ed0d66337ff016bf4f2979ac9d179c"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Piegamenti sulle Braccia (Muro)",
+  "instructions": [
+    "Stai in piedi di fronte a un muro a circa una lunghezza di braccio di distanza, mani sul muro all'altezza delle spalle e leggermente più larghe della larghezza spalle.",
+    "Fai un passo indietro di alcuni piedi, piedi alla larghezza anche, mantenendo il corpo dritto.",
+    "Fletti i gomiti a circa 45 gradi e abbassa il petto verso il muro, mantenendo il corpo in linea dritta.",
+    "Spingi per tornare alla posizione di partenza, raddrizzando le braccia."
+  ],
+  "aliases": [
+    "spinta su muro"
+  ],
+  "sourceHash": {
+    "name": "1b5e6d7acb668ac586029f2e9987ac0707c79a42d8d7f6dac6152ef110bc0c6c",
+    "instructions": "3dfcfee67f5e2ecb07c05ebe355c59e72da992ca75323977398589ee1dfd9ffd"
+  }
+}

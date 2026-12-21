@@ -1,0 +1,17 @@
+{
+  "name": "V-Sit sul Pavimento",
+  "instructions": [
+    "Siediti sul pavimento con le gambe distese davanti a te",
+    "Inclinati leggermente indietro e solleva le gambe dal pavimento, mantenendole dritte",
+    "Contemporaneamente, solleva la parte superiore del corpo dal pavimento e allunga le braccia verso le gambe",
+    "Mantieni questa posizione per alcuni secondi, poi lentamente abbassa la parte superiore del corpo e le gambe tornando alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "v seduta a terra"
+  ],
+  "sourceHash": {
+    "name": "18c786567e3fabcac8da0b12652925ad9dad156a3b5b759a978eb6f2027af4a0",
+    "instructions": "db8f22acec059459c90552ac991a2f5aca49b54ad8c56ad2361dc88152ee8ea6"
+  }
+}

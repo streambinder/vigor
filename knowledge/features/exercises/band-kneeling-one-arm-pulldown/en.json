@@ -1,0 +1,37 @@
+{
+  "id": "band-kneeling-one-arm-pulldown",
+  "name": "Band Kneeling One Arm Pulldown",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Attach the band to a sturdy anchor point above your head.",
+    "Kneel down and hold the band with one hand, palm facing down, leaning back slightly.",
+    "Extend your arm fully overhead, keeping your elbow slightly bent.",
+    "Engage your lat muscles and pull the band down towards your side, bringing your elbow towards your ribcage.",
+    "Pause at the bottom and squeeze your lats, then slowly release the tension and return to the starting position.",
+    "Complete your repetitions, then switch sides."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

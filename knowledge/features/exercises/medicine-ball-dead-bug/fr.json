@@ -1,0 +1,16 @@
+{
+  "name": "Dead bug avec medecine ball",
+  "instructions": [
+    "Allongez-vous sur le dos en tenant le ballon au-dessus des pectoraux",
+    "Levez les jambes avec les genoux à 90 degrés",
+    "Descendez le bras et la jambe opposés en tenant le ballon",
+    "Revenez et alternez les côtés"
+  ],
+  "aliases": [
+    "médecine-ball ballon mort insecte"
+  ],
+  "sourceHash": {
+    "name": "b789fc50b696c7011f9670bf17d8b89dfeb7eb6b00a71600bffe46d804e3cd61",
+    "instructions": "ba22158b7ea3b87e7b298835435fe0984885acb1562c1253d31d018147bb7acb"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Adduzione dell'anca su un fianco",
+  "instructions": [
+    "Sdraiati su un fianco con le gambe dritte e una sopra l'altra.",
+    "Posiziona il braccio inferiore sotto la testa come supporto.",
+    "Attiva gli adduttori e solleva la gamba superiore il più in alto possibile senza ruotare le anche o inclinarti all'indietro.",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente la gamba alla posizione di partenza, poi cambia lato."
+  ],
+  "aliases": [
+    "laterale sdraiato anca adduzione"
+  ],
+  "sourceHash": {
+    "name": "87bf0c06ef76219b53462cb46f8eba279a385dc087b1774da1118ea18df6f3b5",
+    "instructions": "d750914bf81e37f9e311d270d08f844352c4690490f8f3947db24a9327ff70b6"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Chest press con torsione con un braccio con banda elastica",
+  "instructions": [
+    "Fissa la banda elastica a un punto di ancoraggio robusto all'altezza del petto.",
+    "Stai in piedi con il fianco rivolto verso l'ancoraggio, afferra la banda elastica con una mano e allontanati per creare tensione.",
+    "Posiziona i piedi alla larghezza spalle, fletti leggermente le ginocchia e mantieni le scapole retratte.",
+    "Porta la mano che tiene la banda elastica attraverso il corpo, verso la spalla opposta.",
+    "Mantenendo la tensione nella banda elastica, spingi con il petto mentre spingi la mano in avanti e lontano dal corpo, distendendo il braccio.",
+    "Torna lentamente alla posizione di partenza, poi cambia lato e ripeti con l'altra mano."
+  ],
+  "aliases": [
+    "elastico un braccio con torsione petto spinta"
+  ],
+  "sourceHash": {
+    "name": "c5a00ac6f8e8621d14fcba77efae75bff6e5461ef2658bca38ab8c8b5df44beb",
+    "instructions": "41d0f6887f1d9eacb24493c0e6a2b16447f4a059cc264fc972d13a379ba2c179"
+  }
+}

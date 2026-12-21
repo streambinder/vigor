@@ -1,0 +1,17 @@
+{
+  "name": "Apertura inclinada con mancuernas",
+  "instructions": [
+    "Configura un banco inclinado en un ángulo de 45 grados.",
+    "Siéntate en el banco con una mancuerna en cada mano, palmas enfrentadas.",
+    "Recuéstate en el banco y empuja las mancuernas hacia arriba directamente sobre tu pecho, manteniendo una ligera flexión en los codos en todo momento.",
+    "Baja las mancuernas hacia los lados en un arco amplio hasta que sientas un estiramiento en el pecho.",
+    "Haz una pausa por un momento, luego aprieta el pecho superior para llevar las mancuernas de vuelta hacia arriba hasta la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna inclinado aperturas"
+  ],
+  "sourceHash": {
+    "name": "f3d8587216e76d46467df136a8ba5bf6552eaf1f6e6eebc402dd5c34a83fce32",
+    "instructions": "628ba766185de19ccf23f9c773491d6fb18684a2d5842213e52138b4781a5ba2"
+  }
+}

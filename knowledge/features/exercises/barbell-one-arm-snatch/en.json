@@ -1,0 +1,38 @@
+{
+  "id": "barbell-one-arm-snatch",
+  "name": "Barbell One Arm Snatch",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "olympic_weightlifting",
+    "unilateral"
+  ],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, toes pointing slightly outwards.",
+    "Hold the barbell with an overhand grip, hands slightly wider than shoulder-width apart.",
+    "Bend your knees and lower your hips into a squat position, keeping your back straight and chest up.",
+    "Explode your hips, knees, and ankles to drive the barbell upwards, keeping the bar close to your body.",
+    "As the barbell reaches chest level, pull it upwards with your arm and pull under it, rotating your elbow under the barbell.",
+    "Extend your arm fully overhead and lock out overhead, then lower the barbell back down in a controlled manner and switch arms."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

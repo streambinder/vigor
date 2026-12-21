@@ -1,0 +1,34 @@
+{
+  "id": "roller-hip-lat-stretch",
+  "name": "Roller Hip Lat Stretch",
+  "equipment": [
+    "roller"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Start by kneeling on the ground with the roller positioned under your hips",
+    "Place your hands on the roller for support",
+    "Slowly roll the roller forward, extending your hips and stretching your glutes",
+    "Hold the stretch for a few seconds, then roll back to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 30,
+  "is_mobility": true,
+  "mode": "duration"
+}

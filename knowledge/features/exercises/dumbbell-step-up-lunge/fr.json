@@ -1,0 +1,17 @@
+{
+  "name": "Step-up fente avec haltères",
+  "instructions": [
+    "Tenez-vous debout devant un step ou une plateforme, un haltère dans chaque main, paumes face aux côtés.",
+    "Placez le pied droit sur le step, en vous assurant que tout le pied est sur la surface.",
+    "En gardant le buste droit et le genou avant au-dessus de la cheville, poussez dans le talon droit et soulevez le corps sur le step, en amenant aussi le pied gauche.",
+    "Une fois les deux pieds sur le step, abaissez le pied gauche jusqu'à la position de départ, en gardant le pied droit sur le step.",
+    "Répétez le mouvement, en alternant le pied avec lequel vous montez à chaque fois."
+  ],
+  "aliases": [
+    "haltère step haut fente"
+  ],
+  "sourceHash": {
+    "name": "a5b256a97220328490ced73e629016b31335dbe1c76e7ee3a2617151d38ca6cd",
+    "instructions": "c9f5f7948f3823d85a33d3be632999eb87be1af6b1d37a8e30da8bd1a39c98c3"
+  }
+}

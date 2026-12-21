@@ -1,0 +1,16 @@
+{
+  "name": "Half Lay Planche",
+  "instructions": [
+    "Stütze den Körper auf den Händen mit geraden Armen",
+    "Strecke die Beine mit Knien im 90-Grad-Winkel gebeugt",
+    "Halte den Körper horizontal auf Handhöhe",
+    "Halte für die vorgeschriebene Zeit"
+  ],
+  "aliases": [
+    "halb liegend Planche"
+  ],
+  "sourceHash": {
+    "name": "a4bd1d492a2b21055fa100e5bfc391bf7c953115e3caa48d12f0e2d227498dd1",
+    "instructions": "ef8e0d88adc411556c914c558f037eff596350f27b838af456099e95993d2f92"
+  }
+}

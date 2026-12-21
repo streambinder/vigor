@@ -1,0 +1,17 @@
+{
+  "name": "Macchina per alzate laterali",
+  "instructions": [
+    "Regola l'altezza del sedile in modo che i cuscinetti poggino contro le braccia.",
+    "Siediti eretto con la schiena contro il cuscinetto e afferra le maniglie.",
+    "Solleva le braccia lateralmente spingendo contro i cuscinetti, guidando con i gomiti piuttosto che con le mani, finché le braccia sono parallele al pavimento.",
+    "Contrai nella posizione alta del movimento e mantieni brevemente la tenuta.",
+    "Abbassa con controllo tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "laterale alzata macchina"
+  ],
+  "sourceHash": {
+    "name": "2d095797a99538f2414f35bb6af78a7dabf3c6bf3c709be21e05f53105bc76ab",
+    "instructions": "2f3256ab2e4b7d0c356628a8317c462375e590a4cec33cc81f26313ffc546c47"
+  }
+}

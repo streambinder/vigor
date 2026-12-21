@@ -1,0 +1,17 @@
+{
+  "name": "Marcha sentado (pared)",
+  "instructions": [
+    "Ponte de pie con la espalda contra una pared y los pies a la anchura de las caderas",
+    "Desliza lentamente la espalda por la pared hasta que las rodillas estén flexionadas en un ángulo de 90 grados",
+    "Levanta el pie derecho del suelo y lleva la rodilla hacia el pecho",
+    "Baja el pie derecho y levanta el pie izquierdo del suelo, llevando la rodilla hacia el pecho",
+    "Continúa alternando entre levantar el pie derecho y el izquierdo durante el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "marcha sentado pared"
+  ],
+  "sourceHash": {
+    "name": "ce36b3891f200c7b538a500faf83a6c60f93cdc3ca3eafba5f00be1205893065",
+    "instructions": "9cfdfed3f9743da456472dbfa75839f5b544b1459ce4a9bfdcf7950285efc213"
+  }
+}

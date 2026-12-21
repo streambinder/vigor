@@ -1,0 +1,30 @@
+{
+  "id": "trx-biceps-curl",
+  "name": "TRX Biceps Curl",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Face the anchor and lean back with your palms up.",
+    "Extend your arms at shoulder height.",
+    "Curl your body up by bending your elbows, squeezing at the top.",
+    "Keep your elbows high throughout."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

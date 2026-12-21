@@ -1,0 +1,15 @@
+{
+  "name": "登阶机",
+  "instructions": [
+    "登上登阶机，轻轻握住侧扶手",
+    "以舒适的节奏开始登阶",
+    "保持躯干直立，避免靠在扶手上",
+    "每一步都脚跟发力",
+    "继续登阶至目标时间",
+    "逐渐减速放松，然后再下来"
+  ],
+  "sourceHash": {
+    "name": "885fc6633ad98f6588ef30f741618b550a366c9da7bb6097b4e34dc2608e486d",
+    "instructions": "7998deb0904440cdb9cd949f977baac12edaea6d98692bc9afcacd0efe9829fb"
+  }
+}

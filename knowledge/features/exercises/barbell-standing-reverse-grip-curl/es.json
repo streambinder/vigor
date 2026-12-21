@@ -1,0 +1,17 @@
+{
+  "name": "Curl de pie con agarre inverso con barra",
+  "instructions": [
+    "Ponte de pie recto con los pies a la anchura de los hombros y sujeta una barra con agarre supino, palmas hacia arriba.",
+    "Mantén los codos pegados cerca del torso y la parte superior de los brazos quieta.",
+    "Exhala y haz curl con el peso sin balancearlo, contrayendo los bíceps y llevando la barra tan cerca de los hombros como sea posible.",
+    "Mantén la posición contraída durante una breve pausa mientras aprietas los bíceps.",
+    "Inhala y baja lentamente la barra de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "barra de pie inverso agarre curl"
+  ],
+  "sourceHash": {
+    "name": "b8e2ee85baa38c3fdb2ab29b263eb8891d281290d37d9a8b59239bdd4afd401f",
+    "instructions": "cfb484f7cbe3c0d661ce2be5cfb4e811a6c4d32532f5a695de6b41b2b5f76cd3"
+  }
+}

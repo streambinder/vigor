@@ -1,0 +1,16 @@
+{
+  "name": "アイアンマン",
+  "instructions": [
+    "腕を前に伸ばしてうつ伏せになる",
+    "胸、腕、脚を同時に床から持ち上げる",
+    "腕を体の横へ引く（飛ぶように）",
+    "腕を前に伸ばし、腰を下ろす"
+  ],
+  "aliases": [
+    "アイアン マン"
+  ],
+  "sourceHash": {
+    "name": "7b38fca7556b3965de0a21c0f8f677262ab93b858832b3d31f21b8f30dd70abc",
+    "instructions": "29bc9e33d905e5ebf6769517e659a439a4fa6afa8b3f7f74aba917d97b20f3d0"
+  }
+}

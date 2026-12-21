@@ -1,0 +1,17 @@
+{
+  "name": "Flexión superman",
+  "instructions": [
+    "Empieza en plancha alta con las manos ligeramente más anchas que la anchura de los hombros, los pies juntos y el cuerpo en línea recta.",
+    "Activa el core y baja el cuerpo hacia el suelo, manteniendo los codos cerca de los lados del cuerpo.",
+    "Al bajar, levanta simultáneamente el brazo derecho y la pierna izquierda del suelo, extendiéndolos rectos.",
+    "Pausa un momento en la parte superior, luego baja el brazo y la pierna mientras te empujas de vuelta a la posición inicial.",
+    "Repite el movimiento, esta vez levantando el brazo izquierdo y la pierna derecha, y sigue alternando lados."
+  ],
+  "aliases": [
+    "superman empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "b884615baff2dd4eb4487aa647829905bdd1c58338070cae64bb9d6ff7354ee2",
+    "instructions": "211b12b3824fbf411f62faa4ecf8d063df5192334b2b7f5ab7dad13e06a1d1ad"
+  }
+}

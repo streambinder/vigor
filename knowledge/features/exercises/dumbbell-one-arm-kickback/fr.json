@@ -1,0 +1,18 @@
+{
+  "name": "Kickback triceps à un bras avec haltère",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules, et tenez un haltère dans la main droite",
+    "Fléchissez légèrement les genoux et penchez-vous en avant aux hanches, en gardant le dos droit",
+    "Amenez le coude droit le long du corps, en le gardant fléchi à un angle de 90 degrés",
+    "Tendez le bras droit droit vers l'arrière, en contractant fort les triceps en haut du mouvement",
+    "Descendez lentement l'haltère jusqu'à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité, puis changez de côté"
+  ],
+  "aliases": [
+    "haltère un bras kickback"
+  ],
+  "sourceHash": {
+    "name": "27b14781c207d4fe41f8a30a95322ae01e607fe99bea2ed9545d07ee5a5ad147",
+    "instructions": "510d9a5ba2b49c7fc7c9ab8d61ca5e3df35ec97b902073705cce8f523f24a4cb"
+  }
+}

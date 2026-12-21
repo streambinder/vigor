@@ -1,6 +1,6 @@
 # Catalog sources — attribution
 
-The exercise catalog in `features/exercises.json` derives its
+The exercise catalog in `features/exercises/` derives its
 movement-pattern, mechanic, force and primary/secondary-muscle
 fields from two external datasets (cycle 020). The per-exercise
 provenance (which method assigned each field, and from which source)

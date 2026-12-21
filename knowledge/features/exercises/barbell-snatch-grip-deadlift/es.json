@@ -1,0 +1,16 @@
+{
+  "name": "Peso muerto con agarre de arrancada con barra",
+  "instructions": [
+    "Toma un agarre de arrancada muy ancho en la barra.",
+    "Realiza el peso muerto, manteniendo la barra cerca del cuerpo durante el mayor rango de movimiento que un peso muerto convencional.",
+    "Aprieta los glúteos en el bloqueo.",
+    "Empuja las caderas hacia atrás con la espalda plana y baja la barra con control, manteniéndola cerca del cuerpo."
+  ],
+  "aliases": [
+    "barra arrancada agarre peso muerto"
+  ],
+  "sourceHash": {
+    "name": "39bbce4ada62846278b5642fab82d2162a659d659353bfc68d55fb181f735856",
+    "instructions": "4dda93981999cf5133999bd3b21714c396ea5357af3024a3c37ba802dc9e313d"
+  }
+}

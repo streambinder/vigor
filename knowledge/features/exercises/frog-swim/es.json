@@ -1,0 +1,16 @@
+{
+  "name": "Nado de rana",
+  "instructions": [
+    "Túmbate boca abajo con los brazos extendidos hacia adelante",
+    "Levanta el pecho y las piernas del suelo",
+    "Barre los brazos hacia atrás en un movimiento de braza mientras flexionas las rodillas hacia fuera",
+    "Extiende los brazos hacia adelante de nuevo y repite"
+  ],
+  "aliases": [
+    "frog natación"
+  ],
+  "sourceHash": {
+    "name": "e3e1318ae5167b833b5fb063cfef0c412c90702c2e00124f451d30d8b66b2d2a",
+    "instructions": "ee405960709a286217866f3bf92d270818a3ff6fd251c8badcf5050def2a66d5"
+  }
+}

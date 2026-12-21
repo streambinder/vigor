@@ -1,0 +1,18 @@
+{
+  "name": "Développé couché décliné prise serrée à la machine Smith",
+  "instructions": [
+    "Réglez le banc de la machine Smith en position déclinée.",
+    "Allongez-vous sur le banc, pieds fermement ancrés au sol et omoplates rétractées.",
+    "Saisissez la barre en prise serrée, légèrement plus étroite que la largeur des épaules.",
+    "Décrochez la barre et descendez-la lentement vers vos pectoraux, en gardant les coudes près du corps à environ 45 degrés.",
+    "Marquez une brève pause avec la barre juste au-dessus de vos pectoraux.",
+    "Repoussez la barre à la position de départ, en poussant avec les pectoraux et en tendant complètement les bras."
+  ],
+  "aliases": [
+    "smith machine décliné serré prise banc développé"
+  ],
+  "sourceHash": {
+    "name": "623b7ca649339f0c2acfe4a145f2c8a0d416921c991d1a1aee6cd474840b58e5",
+    "instructions": "638440777802b101804273618a16e96c652a8e5973e8edebb23be8d3c2181842"
+  }
+}

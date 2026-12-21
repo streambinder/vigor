@@ -1,0 +1,16 @@
+{
+  "name": "Flexión en parada de manos",
+  "instructions": [
+    "Busca una pared y ponte de espaldas a ella, de pie a unos pies de distancia.",
+    "Coloca las manos en el suelo a la anchura de los hombros y lanza los pies hacia arriba contra la pared, entrando en posición de parada de manos con el core activado y el cuerpo recto.",
+    "Flexiona los codos y baja la cabeza hacia el suelo hasta que toque el suelo, manteniendo el cuerpo en línea recta.",
+    "Empuja con las manos, presiona recto hacia arriba y extiende los brazos para volver a la posición inicial."
+  ],
+  "aliases": [
+    "vertical empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "ed8d83d791ffe436b1f2da98d20675e2bb50c9cdd80b011228d0a7a9c0149a6f",
+    "instructions": "80c2f1d88af6df1299a2883cf7ab5284b4b464f56307acd79526dabf68802985"
+  }
+}

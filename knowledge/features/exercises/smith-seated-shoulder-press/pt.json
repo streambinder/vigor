@@ -1,0 +1,18 @@
+{
+  "name": "Desenvolvimento de ombros sentado na máquina Smith",
+  "instructions": [
+    "Ajuste a altura do assento para que as manoplas fiquem no nível dos ombros.",
+    "Sente-se com as costas contra a almofada e os pés retos no chão, travando o abdômen e contraindo os glúteos.",
+    "Segure as manoplas com pegada por cima e retire-as dos suportes, estendendo totalmente os braços.",
+    "Abaixe as manoplas até o nível dos ombros, mantendo os cotovelos levemente flexionados e controlando a descida.",
+    "Empurre as manoplas direto para cima acima da cabeça até os braços estarem totalmente estendidos.",
+    "Faça uma pausa no topo, depois abaixe lentamente as manoplas de volta ao nível dos ombros com controle."
+  ],
+  "aliases": [
+    "smith sentado ombro press"
+  ],
+  "sourceHash": {
+    "name": "46743701df2add3281589db0a7e1b0fd209ae1dd9cfe81eaf122aa08535c8cbe",
+    "instructions": "2de4e2e436969c62dff40c01328c71f74d5688539255a90caffa268d3cea1c41"
+  }
+}

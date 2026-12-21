@@ -1,0 +1,31 @@
+{
+  "id": "lateral-raise-machine",
+  "name": "Lateral Raise Machine",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Adjust the seat height so the pads rest against your upper arms.",
+    "Sit upright with your back against the pad and grip the handles.",
+    "Raise your arms out to the sides by pushing against the pads, leading with your elbows rather than your hands, until your arms are parallel to the floor.",
+    "Squeeze at the top of the movement and hold briefly.",
+    "Lower with control back to the starting position."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

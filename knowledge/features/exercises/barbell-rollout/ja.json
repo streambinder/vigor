@@ -1,0 +1,16 @@
+{
+  "name": "バーベルロールアウト",
+  "instructions": [
+    "プレート付きバーベルを床で持って膝立ちになる",
+    "バーを前に転がして体を伸ばす",
+    "体幹を固め、背中をフラットに保つ",
+    "膝立ちのポジションに戻す"
+  ],
+  "aliases": [
+    "バーベル rollout"
+  ],
+  "sourceHash": {
+    "name": "3a3d8cab1e5ff17b31d34020fc8ac253aa08ca114d417ffcc21a3dcd8ea34054",
+    "instructions": "428aa36c0df69a1eb8a4fefded2b6487adf9eccc932bb1f309da9e11c785e30d"
+  }
+}

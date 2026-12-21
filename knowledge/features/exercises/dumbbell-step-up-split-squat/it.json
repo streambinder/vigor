@@ -1,0 +1,17 @@
+{
+  "name": "Split squat con step-up e manubri",
+  "instructions": [
+    "Stai davanti a una panca o uno step con un manubrio in ciascuna mano, palmi rivolti verso il corpo, petto in fuori e core contratto.",
+    "Appoggia il piede destro sulla panca o sullo step, assicurandoti che tutto il piede sia a contatto con la superficie.",
+    "Sali con il piede destro, spingendo dal tallone e mantenendo il ginocchio in fuori sopra le punte dei piedi, sollevando il ginocchio sinistro verso il petto.",
+    "Fai una pausa in alto, poi abbassa lentamente il piede sinistro a terra mantenendo il piede destro sulla panca o sullo step.",
+    "Ripeti con il piede sinistro sulla panca o sullo step, continuando ad alternare i lati."
+  ],
+  "aliases": [
+    "manubrio step su divaricato squat"
+  ],
+  "sourceHash": {
+    "name": "c3260de8004085e46ae4cf0d939037c0f6f91e0a173799fc423390f114354253",
+    "instructions": "85baa37851fd8561f0b5088764a0bea91db80bb6820f70a3eef7925b7cf1ebfd"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "dumbbell-one-arm-seated-hammer-curl",
+  "name": "Dumbbell One Arm Seated Hammer Curl",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench with your back straight and feet flat on the ground.",
+    "Hold a dumbbell in one hand with a neutral grip (palms facing each other), resting your elbow on the inside of your thigh just above the knee.",
+    "Keeping your upper arm stationary, exhale and curl the dumbbell up towards your shoulder without swinging the weight.",
+    "Pause for a moment at the top, squeezing your biceps.",
+    "Inhale and slowly lower the dumbbell back to the starting position.",
+    "Switch arms and repeat."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Flag",
+  "instructions": [
+    "Greife eine senkrechte Stange mit beiden Händen, Handflächen zueinander, und vollständig gestreckten Armen",
+    "Spanne deinen Core an und hebe deine Beine vom Boden, halte sie gerade",
+    "Hebe deine Beine mit Kraft aus Core und Oberkörper, bis sie parallel zum Boden sind",
+    "Halte diese Position so lange wie möglich und halte eine gerade Körperlinie",
+    "Senke deine Beine langsam zurück in die Startposition",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "Flagge"
+  ],
+  "sourceHash": {
+    "name": "552127973f8424e17198e6078a0a52f1ad6804b2c2dc308a81b220e46a34f089",
+    "instructions": "140425d06417a74f2087bc4979f5680a4687fd2c0db01777d5de1ad85a8c8714"
+  }
+}

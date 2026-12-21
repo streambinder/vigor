@@ -1,0 +1,18 @@
+{
+  "name": "Spinta a martello a un braccio su panca inclinata con manubrio",
+  "instructions": [
+    "Siediti su una panca inclinata con un manubrio in una mano, appoggiato sulla coscia",
+    "Sdraiati sulla panca e usa la coscia per aiutare a sollevare il manubrio all'altezza della spalla",
+    "Ruota il polso in modo che il palmo sia rivolto verso l'interno, verso il corpo",
+    "Spingi il manubrio verso l'alto e lontano dal corpo, distendendo completamente il braccio",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente il manubrio alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato, poi cambia braccio"
+  ],
+  "aliases": [
+    "manubrio inclinato un braccio a martello spinta"
+  ],
+  "sourceHash": {
+    "name": "8b2dd3ab88d3425d56f5fa9946bc0626c4d4a28c8f0382c3c765c5acae292064",
+    "instructions": "d7fdcd23fe32924984cfa2b0b79fbc26fccbca0299a022e51fb6e64b93885b49"
+  }
+}

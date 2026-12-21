@@ -1,0 +1,18 @@
+{
+  "name": "Extensión de tríceps por encima de la cabeza en máquina de polea (cuerda)",
+  "instructions": [
+    "Conecta una cuerda a una máquina de polea en posición alta.",
+    "Ponte de pie mirando en dirección contraria a la máquina con los pies a la anchura de los hombros.",
+    "Agarra la cuerda con ambas manos, palmas enfrentadas, y lleva las manos por encima de la cabeza.",
+    "Mantén la parte superior de los brazos cerca de la cabeza y los codos apuntando hacia adelante.",
+    "Baja lentamente la cuerda detrás de la cabeza flexionando los codos, controlando el regreso.",
+    "Haz una pausa un momento, luego extiende los brazos de vuelta a la posición inicial, apretando los tríceps en extensión completa."
+  ],
+  "aliases": [
+    "polea sobre la cabeza tríceps extensión cuerda"
+  ],
+  "sourceHash": {
+    "name": "05390b0436db9c9c262352ab3d02c409f63ae2ef98f54ba72f6112bd2fce0beb",
+    "instructions": "dd0a814fd688f34bdcdbdbf7aac01bcaaadd323c03467a6be978194f23449c65"
+  }
+}

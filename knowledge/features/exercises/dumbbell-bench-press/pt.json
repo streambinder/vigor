@@ -1,0 +1,16 @@
+{
+  "name": "Supino reto com halteres",
+  "instructions": [
+    "Deite-se de costas em um banco reto com os pés apoiados no chão, retraia as escápulas e mantenha a parte superior das costas pressionada contra o banco.",
+    "Segure um haltere em cada mão com as palmas das mãos viradas para a frente e os braços estendidos acima do peitoral.",
+    "Abaixe os halteres lentamente para os lados do peitoral, mantendo os cotovelos em um ângulo de 90 graus.",
+    "Faça uma pausa por um momento e depois empurre os halteres de volta para cima e levemente para dentro até a posição inicial, estendendo totalmente os braços."
+  ],
+  "aliases": [
+    "halter banco press"
+  ],
+  "sourceHash": {
+    "name": "d8f9ee93377bad12ab6800962f3c8247f82dc2ca0b4e065f60e463b1c740f4fb",
+    "instructions": "130ea3cd1047df0cd27933703a3dcf272b5c86d8902c1e3b70d81bc563eb6e05"
+  }
+}

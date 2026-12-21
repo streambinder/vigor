@@ -1,0 +1,20 @@
+{
+  "name": "Tirata con rotazione ai cavi",
+  "instructions": [
+    "Collega una maniglia ai cavi a una carrucola bassa e mettiti in piedi di fronte alla macchina",
+    "Afferra la maniglia con la mano sinistra e allontanati dalla macchina, distendendo completamente il braccio",
+    "Posiziona i piedi alla larghezza spalle, con le ginocchia leggermente flesse",
+    "Mantieni la schiena dritta e il core contratto durante tutto l'esercizio",
+    "Tira la maniglia verso il corpo, ruotando il busto verso destra mentre lo fai",
+    "Contrai i muscoli del dorso alla fine del movimento",
+    "Torna lentamente alla posizione di partenza, mantenendo la tensione sul cavo",
+    "Ripeti per il numero di ripetizioni desiderato, poi cambia lato ed esegui con la mano destra"
+  ],
+  "aliases": [
+    "cavo con torsione trazione"
+  ],
+  "sourceHash": {
+    "name": "e835a32446684eb10e49da381dde1df8bb4ba411cdf0c514d0d89e0279542626",
+    "instructions": "8c68586fb0e7aa4cacd7493f81f748ce7f08dc48520ebb24a2f3857a8d2fd4e2"
+  }
+}

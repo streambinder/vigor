@@ -1,0 +1,16 @@
+{
+  "name": "Soulevé de terre prise d'arraché avec barre",
+  "instructions": [
+    "Prenez une prise d'arraché très large sur la barre.",
+    "Effectuez le soulevé de terre, en gardant la barre près de votre corps sur une amplitude de mouvement plus grande que lors d'un soulevé de terre conventionnel.",
+    "Contractez fort vos fessiers au verrouillage.",
+    "Poussez vos hanches vers l'arrière avec le dos à plat et descendez la barre de façon contrôlée, en la gardant près de votre corps."
+  ],
+  "aliases": [
+    "barre arraché prise soulevé de terre"
+  ],
+  "sourceHash": {
+    "name": "39bbce4ada62846278b5642fab82d2162a659d659353bfc68d55fb181f735856",
+    "instructions": "4dda93981999cf5133999bd3b21714c396ea5357af3024a3c37ba802dc9e313d"
+  }
+}

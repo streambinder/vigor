@@ -1,0 +1,29 @@
+{
+  "id": "bottoms-up",
+  "name": "Bottoms-Up",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie flat on your back with your legs extended and your arms by your sides",
+    "Bend your knees and bring them towards your chest, keeping your feet off the ground",
+    "Engaging your abs, lift your hips off the ground, bringing your knees towards your head",
+    "Pause for a moment at the top, then slowly lower your hips back down to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "either"
+}

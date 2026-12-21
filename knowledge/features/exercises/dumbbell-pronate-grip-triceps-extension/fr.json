@@ -1,0 +1,13 @@
+{
+  "name": "Extension triceps prise en pronation avec haltère",
+  "instructions": [
+    "Asseyez-vous sur un banc ou une chaise, dos droit et pieds à plat au sol.",
+    "Tenez un haltère à deux mains, paumes vers le bas, et tendez vos bras droit vers le haut au-dessus de la tête.",
+    "En gardant vos bras près de votre tête et vos coudes pointés vers l'avant, abaissez lentement l'haltère derrière votre tête en fléchissant vos coudes.",
+    "Faites une pause un instant, puis tendez vos bras vers le haut de manière contrôlée pour revenir à la position de départ, en contractant fort vos triceps en extension complète."
+  ],
+  "sourceHash": {
+    "name": "de8e8fa05b3cb3441c67f82e9e0b4e8da4738c8d4e191e60f5271912bad06815",
+    "instructions": "7b4873d192124d8bc2057254362d3269d79bc59451feb2c79151cf681215276e"
+  }
+}

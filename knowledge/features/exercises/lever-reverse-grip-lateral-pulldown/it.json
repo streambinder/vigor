@@ -1,0 +1,17 @@
+{
+  "name": "Lat machine a leva con presa inversa",
+  "instructions": [
+    "Regola l'altezza del sedile e posizionati con le ginocchia sotto i cuscinetti e i piedi piatti a terra.",
+    "Afferra le maniglie con una presa prona, leggermente più larga della larghezza spalle.",
+    "Siediti eretto, inclinato leggermente indietro con il petto in fuori, le spalle indietro e una leggera curva nella zona lombare.",
+    "Tira le maniglie in basso fino al petto alto, guidando con i gomiti e contraendo le scapole insieme.",
+    "Fai una pausa in basso e contrai i dorsali, quindi rilascia lentamente le maniglie di nuovo alla posizione di partenza."
+  ],
+  "aliases": [
+    "macchina inverso presa laterale pulldown"
+  ],
+  "sourceHash": {
+    "name": "b646d43801534624a861f2e65566a37df805f7f803502d33be4e0fd2f1278506",
+    "instructions": "96a352d5a588f9d650dbdb933b8bdca5fd87ddd1c49f5ab4d1f03802072c178d"
+  }
+}

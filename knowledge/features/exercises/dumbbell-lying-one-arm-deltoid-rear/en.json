@@ -1,0 +1,36 @@
+{
+  "id": "dumbbell-lying-one-arm-deltoid-rear",
+  "name": "Dumbbell Lying One Arm Deltoid Rear",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Lie face down on a flat bench with a dumbbell in one hand, palm facing inwards",
+    "Extend your arm straight down towards the floor, keeping it close to your body",
+    "Raise your arm up and back, squeezing your shoulder blade towards your spine",
+    "Pause for a moment at the top, then slowly lower your arm back down to the starting position",
+    "Repeat for the desired number of repetitions, then switch arms"
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "either"
+}

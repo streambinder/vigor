@@ -1,0 +1,16 @@
+{
+  "name": "Développé couché prise serrée à la machine Smith",
+  "instructions": [
+    "Régler la hauteur de l'assise et se placer sur le banc, pieds à plat au sol et omoplates rétractées.",
+    "Saisir la barre en prise serrée, légèrement plus étroite que la largeur d'épaules.",
+    "Descendre la barre vers les pectoraux, en gardant les coudes près du corps à 45 degrés.",
+    "Marquer une pause un instant en bas, puis pousser avec les pectoraux pour remonter la barre jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "smith serré prise banc développé"
+  ],
+  "sourceHash": {
+    "name": "2cd51ae36f88f0258782a8c269816416401ec2a31d59016dede807bf4f3e7be9",
+    "instructions": "76809fbd9d2c3f861d18361f095b59bd994abafdab96bd70240d33d4727a8c8b"
+  }
+}

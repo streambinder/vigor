@@ -1,0 +1,17 @@
+{
+  "name": "Écarté décliné à la poulie",
+  "instructions": [
+    "Réglez la poulie en position déclinée.",
+    "Tenez-vous debout dos à la machine, les pieds écartés à largeur d'épaules.",
+    "Tenez les poignées, paumes vers l'avant et bras tendus droit devant vous, et contracter fort vos pectoraux en haut.",
+    "En gardant une légère flexion de vos coudes, ouvrez vos bras sur les côtés dans un mouvement contrôlé et contrôlez l'étirement à la descente.",
+    "Faites une pause un instant en position complètement tendue, puis revenez lentement à la position de départ."
+  ],
+  "aliases": [
+    "poulie décliné écarté"
+  ],
+  "sourceHash": {
+    "name": "5b5d42d66674959d8da4bcee5bac88652ffac90e6956eef4a3d8605ba53c1ce4",
+    "instructions": "b223067cdb7297ab63b601e6607647b623bdbbe433899af65e0245dd8306e20d"
+  }
+}

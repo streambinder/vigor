@@ -1,0 +1,16 @@
+{
+  "name": "Rosca concentrada sentado com barra EZ e pegada fechada",
+  "instructions": [
+    "Sente-se em um banco com os pés retos no chão e segure uma barra EZ com pegada por baixo.",
+    "Apoie o cotovelo na parte interna da coxa, logo acima do joelho.",
+    "Faça a rosca com a barra para cima em direção ao ombro, mantendo o braço parado e sem balançar o peso.",
+    "Contraia os bíceps no topo e depois abaixe lentamente a barra de volta à posição inicial."
+  ],
+  "aliases": [
+    "ez barra sentado fechado pegada concentração rosca"
+  ],
+  "sourceHash": {
+    "name": "45407a0412ca55cc7f4728b2db0a7de9f7ffd16d9e8d46933a188ef14a60ec73",
+    "instructions": "db8eedca00ce31f07633028a1ee56e1d367d4b8edbe4bd42a1b3f410b13d5870"
+  }
+}

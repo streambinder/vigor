@@ -1,0 +1,16 @@
+{
+  "name": "Tenuta a croce agli anelli",
+  "instructions": [
+    "Dall'appoggio, abbassa lentamente il corpo distendendo le braccia",
+    "Braccia orizzontali e parallele al pavimento",
+    "Mantieni la posizione brevemente",
+    "Avanzato: mantieni la tenuta per durate più lunghe"
+  ],
+  "aliases": [
+    "anello ferro incrociato tenuta"
+  ],
+  "sourceHash": {
+    "name": "af88a74b57c53c5fd7b6f3b66d2c2fbc8297431a438656c3ad9d5ba3be6d84d5",
+    "instructions": "3bcdff03216bcc5b985a30b977026610f127180ddd2a118249287fb9d3ff5469"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Jalón al pecho en máquina de polea",
+  "instructions": [
+    "Ajusta la máquina para que el asiento esté a una altura cómoda y la almohadilla de rodillas esté asegurada.",
+    "Siéntate con la espalda recta y los pies planos en el suelo.",
+    "Agarra la barra con agarre prono, un poco más ancho que la anchura de los hombros.",
+    "Inclínate ligeramente hacia atrás y activa el core.",
+    "Tira de la barra hacia abajo hasta el pecho superior, apretando los omóplatos.",
+    "Haz una pausa abajo, apretando los dorsales, luego suelta lentamente la barra hasta la posición inicial."
+  ],
+  "aliases": [
+    "polea jalón"
+  ],
+  "sourceHash": {
+    "name": "e5fd4fb01e25f44d8106679a39822c5fe78f8e2bf49d634f530ff6e0249c47eb",
+    "instructions": "154880f118093b76f3e803d484d0be33e7fa9746c0253f96cd1c70d9697a71da"
+  }
+}

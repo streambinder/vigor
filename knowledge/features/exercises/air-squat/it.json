@@ -1,0 +1,17 @@
+{
+  "name": "Air Squat",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle, punte dei piedi leggermente in fuori.",
+    "Spingi le anche indietro e fletti le ginocchia per scendere in squat, spingendo le ginocchia in fuori sopra le punte dei piedi.",
+    "Mantieni il petto in fuori, il core contratto e il peso su tutto il piede.",
+    "Spingi dai talloni per tornare in piedi."
+  ],
+  "aliases": [
+    "agachamentos",
+    "squat a corpo libero"
+  ],
+  "sourceHash": {
+    "name": "a43f41a7c868f6261150a8d92b88a6940c2c17791a52b47d64d53ec8f45196b0",
+    "instructions": "2a56f1edc28d442841e9adc792dbd933659df45da21b64dca34c70c1a0f39ea6"
+  }
+}

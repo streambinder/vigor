@@ -1,0 +1,17 @@
+{
+  "name": "Corsa",
+  "instructions": [
+    "Inizia in piedi eretto con i piedi alla larghezza anche",
+    "Contrai il core e mantieni la parte superiore del corpo rilassata",
+    "Inizia a fare jogging sul posto, sollevando le ginocchia verso il petto e atterrando dolcemente sulle piante dei piedi",
+    "Mantieni un ritmo costante e continua a fare jogging per la durata o la distanza desiderate",
+    "Ricorda di respirare profondamente e mantenere una buona postura durante tutto l'esercizio"
+  ],
+  "aliases": [
+    "corsa"
+  ],
+  "sourceHash": {
+    "name": "00d60e31a4e6b8344d4201f25a6a7dee770713107f6d097abb01559d32b17f26",
+    "instructions": "d98401194c669d856dbf4d45ea6f78b82cef82de595da757b04cdf8b31b7d7ec"
+  }
+}

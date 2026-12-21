@@ -1,0 +1,16 @@
+{
+  "name": "Flexión a un brazo con las yemas de los dedos",
+  "instructions": [
+    "Adopta una posición de flexión con postura ancha",
+    "Coloca una mano detrás de la espalda",
+    "Apóyate en las yemas de los dedos de la mano de trabajo",
+    "Baja el pecho hacia el suelo y empuja para volver a subir"
+  ],
+  "aliases": [
+    "un brazo punta de los dedos empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "c06534d37aa4c2db893850758d8d2ca3b824adcbc0246bbf26deaeee8de466fb",
+    "instructions": "d780d6b59902186f7dfc26f0b6d3f58570fd7b79c278a960c67ca11512794dd1"
+  }
+}

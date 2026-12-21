@@ -1,0 +1,19 @@
+{
+  "name": "Curl da sdraiato con presa stretta ai cavi",
+  "instructions": [
+    "Collega una barra dritta a una macchina ai cavi con puleggia bassa.",
+    "Sdraiati supino su una panca piana con i piedi piatti sul pavimento.",
+    "Afferra la barra con presa supina, mani larghezza spalle.",
+    "Distendi completamente le braccia, mantenendo i gomiti bloccati vicino ai fianchi.",
+    "Mantenendo le braccia ferme e senza oscillare il peso, fai un curl con la barra verso il petto contraendo i bicipiti.",
+    "Fai una pausa per un momento in alto, contraendo i bicipiti.",
+    "Abbassa lentamente la barra tornando alla posizione di partenza, distendendo completamente le braccia."
+  ],
+  "aliases": [
+    "cavo sdraiato stretto presa curl"
+  ],
+  "sourceHash": {
+    "name": "f1826264b15f4bc85892d58d130b578e504fd97ede3e265832f47b0aa7ae6456",
+    "instructions": "8e00524d4c6bf2f1aee6ac2f26fe6c4ecfdb350969ca178dbc8b21bc255f4624"
+  }
+}

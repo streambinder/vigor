@@ -1,0 +1,32 @@
+{
+  "id": "dumbbell-scaption",
+  "name": "Dumbbell Scaption",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Hold dumbbells at sides",
+    "Raise arms at 45 degree angle between front and lateral",
+    "Lead with thumbs",
+    "Lower with control"
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "either"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Máquina de mergulho para tríceps",
+  "instructions": [
+    "Sente-se na máquina de mergulho com as mãos nas manoplas.",
+    "Empurre as manoplas para baixo, mantendo os cotovelos apontando para trás ao estendê-los.",
+    "Controle a fase negativa.",
+    "Volte ao início."
+  ],
+  "aliases": [
+    "tríceps mergulho máquina"
+  ],
+  "sourceHash": {
+    "name": "e75dbda37e2aac2a4053d863e66e131953f394423a24df2551e3b2acc76aae4a",
+    "instructions": "45050b6d33169217105fdf4c7fe6da6f1d361dcc5a12cb96ac2fff35a6ec3e14"
+  }
+}

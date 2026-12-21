@@ -1,0 +1,20 @@
+{
+  "name": "Piegamenti sulle Braccia",
+  "instructions": [
+    "Parti in posizione di plank alto con le mani leggermente più larghe della larghezza spalle e i piedi uniti.",
+    "Contrai il core e mantieni il corpo in linea dritta dalla testa ai talloni.",
+    "Abbassa il corpo verso il pavimento flettendo i gomiti a 45 gradi, non allargati.",
+    "Fai una pausa per un momento quando il petto è appena sopra il pavimento.",
+    "Spingi per risalire alla posizione di partenza raddrizzando le braccia."
+  ],
+  "aliases": [
+    "spinta su",
+    "piegamenti",
+    "piegamenti sulle braccia",
+    "flessioni"
+  ],
+  "sourceHash": {
+    "name": "8181ec893c6383f820aeed3582a885e3fd75891030b7a3a9fdc7987e9a4146d8",
+    "instructions": "2e830390dc26656c4f36d94d766b0249bb64d85418dbae02fc3bb569fc52cb57"
+  }
+}

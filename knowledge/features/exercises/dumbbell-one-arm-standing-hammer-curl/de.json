@@ -1,0 +1,18 @@
+{
+  "name": "Kurzhantel Hammercurl stehend mit einem Arm",
+  "instructions": [
+    "Stehe aufrecht mit einer Kurzhantel in jeder Hand, die Handflächen zu deinem Oberkörper.",
+    "Halte deine Ellenbogen eng an deinem Oberkörper und deine Oberarme ruhig.",
+    "Atme aus und curl die Gewichte, ohne sie zu schwingen, während du deinen Bizeps kontrahierst.",
+    "Hebe die Gewichte weiter an, bis dein Bizeps vollständig kontrahiert ist und sich die Kurzhanteln auf Schulterhöhe befinden.",
+    "Halte die kontrahierte Position für eine kurze Pause, während du deinen Bizeps anspannst.",
+    "Atme ein und senke die Kurzhanteln langsam zurück in die Startposition ab."
+  ],
+  "aliases": [
+    "Kurzhantel ein Arm stehend Hammer Curl"
+  ],
+  "sourceHash": {
+    "name": "fcea0f09660fb617308d8872edb5663a42e54e9e60c7128204f63d941c129f05",
+    "instructions": "3f446b98e39022b4fbb6718050cb115a9243361b676909829b71d9715c9e5fa9"
+  }
+}

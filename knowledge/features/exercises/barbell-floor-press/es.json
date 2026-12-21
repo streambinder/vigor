@@ -1,0 +1,17 @@
+{
+  "name": "Press en suelo con barra",
+  "instructions": [
+    "Túmbate boca arriba en el suelo con las rodillas flexionadas y los pies planos",
+    "Sujeta la barra a la altura del pecho con un agarre ligeramente más ancho que a la anchura de los hombros",
+    "Baja la barra hasta que los tríceps toquen el suelo, haciendo una breve pausa",
+    "Empuja la barra de nuevo hacia arriba hasta extender totalmente los brazos con control",
+    "Mantén los omóplatos juntos y el core activado durante todo el ejercicio"
+  ],
+  "aliases": [
+    "barra suelo press"
+  ],
+  "sourceHash": {
+    "name": "7a6a15fe932a61cc67180570a3963596fee93b3a21df3ebc1aab2e7d36d7afcb",
+    "instructions": "eaa4467b5a5f4d0fa6e5c2e7857b254b5f2058610f8a3115cc45fcc5b45a6568"
+  }
+}

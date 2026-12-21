@@ -1,0 +1,35 @@
+{
+  "id": "dumbbell-standing-alternate-hammer-curl-and-press",
+  "name": "Dumbbell Standing Alternate Hammer Curl And Press",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand up straight with a dumbbell in each hand, palms facing your body, elbows pinned at your sides and back straight.",
+    "Exhale and curl the right dumbbell toward your shoulder without swinging the weight, keeping your upper arm stationary, until your biceps are fully contracted at shoulder level; squeeze at the top.",
+    "Inhale and slowly lower the dumbbell to the starting position, then repeat the curl with your left hand.",
+    "After the left curl, exhale and press the right dumbbell overhead, extend your arm fully, and hold for a moment at the top.",
+    "Inhale and slowly lower the dumbbell to the starting position, then repeat the press with your left hand.",
+    "Continue alternating between curls and presses."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

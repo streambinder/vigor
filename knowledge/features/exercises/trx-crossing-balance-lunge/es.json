@@ -1,0 +1,16 @@
+{
+  "name": "Zancada cruzada de equilibrio en TRX",
+  "instructions": [
+    "Sujeta los agarres del TRX para mantener el equilibrio y mantén el torso erguido.",
+    "Da un paso atrás y cruza por detrás de la pierna de apoyo hasta una zancada cruzada.",
+    "Baja dejando caer la rodilla trasera directamente hacia abajo hasta que casi toque el suelo, manteniendo la rodilla delantera sobre el tobillo.",
+    "Vuelve a la posición de pie y repite."
+  ],
+  "aliases": [
+    "trx cruce equilibrio zancada"
+  ],
+  "sourceHash": {
+    "name": "7d0bd39b15f9a72571bb68cedf4791a318a6f32b8dbd2c5694015fdf4f85bae1",
+    "instructions": "c5333f511b3efe0a0a063a612fb53361d163ee2c82fa2e02c05adb8184f2283f"
+  }
+}

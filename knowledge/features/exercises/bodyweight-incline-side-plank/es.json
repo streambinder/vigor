@@ -1,0 +1,17 @@
+{
+  "name": "Plancha lateral inclinada con peso corporal",
+  "instructions": [
+    "Túmbate de lado con las piernas extendidas y una encima de la otra.",
+    "Coloca el antebrazo en el suelo directamente debajo del hombro, con el codo flexionado en un ángulo de 90 grados.",
+    "Activa el core, aprieta los glúteos y levanta las caderas del suelo, creando una línea recta desde la cabeza hasta los pies.",
+    "Mantén esta posición sin dejar que las caderas se hundan.",
+    "Baja las caderas de nuevo al suelo y repite en el otro lado."
+  ],
+  "aliases": [
+    "peso corporal inclinado lateral plancha"
+  ],
+  "sourceHash": {
+    "name": "4dde77cc7eb4950fb0cc5079a70187dc711436d9f812bae9595ea60b985eaf7e",
+    "instructions": "152dc31d46d99fc6603f3a46b3fdccef5e361476376b59bed2bc7cd801c4c36d"
+  }
+}

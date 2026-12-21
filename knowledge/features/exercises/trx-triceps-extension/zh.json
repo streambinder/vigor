@@ -1,0 +1,16 @@
+{
+  "name": "TRX 三头伸展",
+  "instructions": [
+    "背对锚点，手臂过头伸直。",
+    "身体前倾，双手位于头后。",
+    "弯曲肘部使身体向前下降，控制回程。",
+    "伸直肘部推回起始位置，完全伸直时收紧肱三头肌。"
+  ],
+  "aliases": [
+    "trx 肱三头肌 伸展"
+  ],
+  "sourceHash": {
+    "name": "ddb53a67aa3d75c4b2a87be012abe1cd663d8fa9734bf307d692e962ce80913c",
+    "instructions": "3e5e60c75b82b047b77760c8e2db92d0b871cb7af10a7e0dccd5017472717478"
+  }
+}

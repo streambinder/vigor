@@ -1,0 +1,18 @@
+{
+  "name": "Elevación lateral inclinada a un brazo con mancuerna",
+  "instructions": [
+    "Siéntate en un banco inclinado con una mancuerna en una mano, apoyándola en tu muslo.",
+    "Inclínate hacia adelante y coloca la parte superior de tu brazo contra la parte interna de tu muslo.",
+    "Levanta la mancuerna hacia el lado, guiando con el codo en lugar de con la mano, manteniendo el brazo ligeramente flexionado y la palma hacia abajo.",
+    "Continúa levantando hasta que tu brazo esté paralelo al suelo.",
+    "Haz una pausa por un momento arriba, luego controla el descenso mientras bajas lentamente la mancuerna de vuelta a la posición inicial.",
+    "Cambia al otro brazo y repite."
+  ],
+  "aliases": [
+    "mancuerna inclinado un brazo lateral elevación"
+  ],
+  "sourceHash": {
+    "name": "f4fbf2323bd9022cf2eb146d5d82ef8252385b0d15b66edb8f4b7e0adb09272c",
+    "instructions": "1eeee3e8c2c94d5fc7f2e1800e50e4a587711c2e6692b81d3541de2677a2683a"
+  }
+}

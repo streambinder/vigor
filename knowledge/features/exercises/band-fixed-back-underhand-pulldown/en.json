@@ -1,0 +1,36 @@
+{
+  "id": "band-fixed-back-underhand-pulldown",
+  "name": "Band Fixed Back Underhand Pulldown",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Attach the band to a sturdy anchor point above your head.",
+    "Stand facing the anchor point with your feet shoulder-width apart.",
+    "Grasp the band with an underhand grip, hands slightly wider than shoulder-width apart, and step back to create tension with your arms fully extended.",
+    "Engage your core, squeeze your shoulder blades together, and lean back slightly.",
+    "Pull the band down to your upper chest, leading with your elbows.",
+    "Pause at the bottom and squeeze your lats.",
+    "Slowly release the tension and return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

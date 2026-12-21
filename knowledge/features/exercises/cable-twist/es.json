@@ -1,0 +1,19 @@
+{
+  "name": "Giro en polea",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, de cara a la máquina de polea",
+    "Sujeta el agarre de la polea con ambas manos al frente del pecho, manteniendo los brazos ligeramente flexionados",
+    "Activa el core y gira el torso hacia la derecha, tirando de la polea a través del cuerpo",
+    "Pausa un momento al final del movimiento, sintiendo la contracción en los abdominales y los oblicuos",
+    "Vuelve lentamente a la posición inicial, resistiendo la tracción de la polea",
+    "Repite el movimiento hacia el lado izquierdo",
+    "Continúa alternando lados durante el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "polea giro"
+  ],
+  "sourceHash": {
+    "name": "c376953af5964d80bb6ff978f4fce1467b06d0bd8f3d46d9643b719f1870d244",
+    "instructions": "8dde400483e970ae8391fd222d35ec62dc751088f6eb57d51d087ec7175943f3"
+  }
+}

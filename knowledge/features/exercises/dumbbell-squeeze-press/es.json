@@ -1,0 +1,16 @@
+{
+  "name": "Squeeze Press con mancuernas",
+  "instructions": [
+    "Mantén las mancuernas unidas sobre el pecho",
+    "Aprieta fuerte las mancuernas una contra otra durante todo el movimiento",
+    "Baja manteniendo la presión entre las mancuernas",
+    "Empuja hacia arriba manteniendo una presión constante"
+  ],
+  "aliases": [
+    "mancuerna apretón press"
+  ],
+  "sourceHash": {
+    "name": "75d31c4edcbf9a6f353ac0ed0f9eddc6bf996396c559412fbf621a52e39454f1",
+    "instructions": "00cd76e083caa61a44928ef3f5db56b9a28148654de5985e9e80ec9a4884f06d"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "trx-hip-press",
+  "name": "TRX Hip Press",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Lie on back with heels in TRX straps",
+    "Drive through heels to lift hips",
+    "Form straight line from shoulders to knees",
+    "Lower with control"
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

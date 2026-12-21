@@ -1,0 +1,16 @@
+{
+  "name": "北欧腿弯举",
+  "instructions": [
+    "跪姿，固定脚踝。",
+    "整个动作过程中保持髋部伸展。",
+    "缓慢受控地将躯干向前降低。",
+    "撑住自己，推回起始位置。"
+  ],
+  "aliases": [
+    "nordic 弯举"
+  ],
+  "sourceHash": {
+    "name": "c89273c35a0e871ee04d3f3e467aafbe7e4ad1bd1f37833b624f314b963cef21",
+    "instructions": "e2c9ba8c450a99c1b39aab52bf08f2e0905fefa4bbc680873e05dba7712c7dea"
+  }
+}

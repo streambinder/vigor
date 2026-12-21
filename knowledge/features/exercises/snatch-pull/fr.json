@@ -1,0 +1,18 @@
+{
+  "name": "Tirage d'arraché",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules, barre au sol devant vous.",
+    "Fléchissez les genoux et faites une charnière aux hanches pour descendre en squat, en tenant la barre en prise en pronation.",
+    "Garder le dos droit et la poitrine sortie, pousser dans les talons et tendre les hanches et les genoux pour soulever la barre, en la gardant près du corps.",
+    "Au niveau des hanches, poussez les hanches de façon explosive, faites un shrug et tirez les coudes haut et sur les côtés.",
+    "Au point le plus haut, passez rapidement sous la barre en squat profond et réceptionnez la barre au-dessus de la tête, bras complètement tendus et genoux fléchis.",
+    "Levez-vous en tendant les hanches et les genoux, barre verrouillée au-dessus de la tête, puis descendez-la en inversant le mouvement."
+  ],
+  "aliases": [
+    "arraché traction"
+  ],
+  "sourceHash": {
+    "name": "fadaf5266a369ad0fcc91708d40f30d416780df6584c83f65d79531305187709",
+    "instructions": "e87f399a245c8af18b94fa35d83f51d331ea5db6ca4c283f7aae04da12b7cf50"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "弹力带俯身臂屈伸",
+  "instructions": [
+    "以交错站姿踩在弹力带上",
+    "向前屈髋，握住弹力带，肘部抬高",
+    "伸直肘部，将手向后推",
+    "返回并重复"
+  ],
+  "aliases": [
+    "弹力带 肱三头肌 后踢"
+  ],
+  "sourceHash": {
+    "name": "f420dcfa48eed0aaefe2e2f2950d8e2ed3a94a32055194b3f52577299376212b",
+    "instructions": "7bd874c2004519b1e4132298fdc0440f8a3b0c6f38b346ec76d07901bdf4c6a3"
+  }
+}

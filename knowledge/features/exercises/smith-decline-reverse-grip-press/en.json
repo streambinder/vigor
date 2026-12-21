@@ -1,0 +1,35 @@
+{
+  "id": "smith-decline-reverse-grip-press",
+  "name": "Smith Decline Reverse-Grip Press",
+  "equipment": [
+    "smith machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Adjust the smith machine to a decline position",
+    "Lie down on the bench with your feet secured under the foot pads",
+    "Grasp the barbell with a reverse grip, hands slightly wider than shoulder-width apart",
+    "Unrack the barbell and lower it towards your chest, keeping your elbows tucked in",
+    "Pause for a moment at the bottom, then push the barbell back up to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

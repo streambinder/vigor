@@ -14,6 +14,8 @@ class ExerciseEmbedding {
   final String text;
   @JsonKey(name: 'exercise_id', defaultValue: '')
   final String exerciseId;
+  @JsonKey(name: 'lang', defaultValue: '')
+  final String lang;
   @JsonKey(name: 'exercise')
   final Exercise exercise;
 
@@ -21,6 +23,7 @@ class ExerciseEmbedding {
     required this.id,
     required this.text,
     required this.exerciseId,
+    required this.lang,
     required this.exercise,
   });
 

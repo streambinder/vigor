@@ -1,0 +1,17 @@
+{
+  "name": "Affondo laterale con bilanciere",
+  "instructions": [
+    "In piedi con i piedi larghezza spalle, tenendo un bilanciere sulla parte alta del dorso.",
+    "Fai un grande passo di lato con il piede destro, mantenendo il piede sinistro piantato.",
+    "Fletti il ginocchio destro e abbassa il corpo in posizione di affondo, mantenendo la gamba sinistra dritta e il torso eretto.",
+    "Spingi con il piede destro e torna alla posizione di partenza.",
+    "Ripeti sull'altro lato, facendo un passo con il piede sinistro."
+  ],
+  "aliases": [
+    "bilanciere laterale affondo"
+  ],
+  "sourceHash": {
+    "name": "1ad4113afc8853561ce7be49fe270f35729ceae3b41cb9493a0f41a089645158",
+    "instructions": "674abe63aab9a3bce35695b9c3fc8cd369ace458d4af183ad5b04849c54ec7d9"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Pompe pliométrique",
+  "instructions": [
+    "Commence en position de planche haute avec tes mains légèrement plus écartées que la largeur d'épaules.",
+    "Abaisse ta poitrine jusqu'à toucher le sol en fléchissant tes coudes à 45 degrés, en gardant ton corps en ligne droite.",
+    "Pousse de façon explosive depuis le sol, en utilisant tes pectoraux pour propulser ton haut du corps hors du sol.",
+    "Atterris doucement avec tes mains revenues à la position de départ."
+  ],
+  "aliases": [
+    "plyo poussée haut"
+  ],
+  "sourceHash": {
+    "name": "013991dfced3d6e79c6160294acaaf027a12bd96851d31e554e755d05251a241",
+    "instructions": "370ffc7d7d5ee2f5345b7f3d5b7eea0d0c6203f7f8d17f1900c54cab53f79f69"
+  }
+}

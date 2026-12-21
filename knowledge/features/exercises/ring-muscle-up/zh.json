@@ -1,0 +1,16 @@
+{
+  "name": "吊环双力臂",
+  "instructions": [
+    "握住吊环，手臂伸直悬挂",
+    "爆发性拉起同时身体前倾",
+    "过渡经过双杠臂屈伸姿势",
+    "推至顶部位置的支撑保持"
+  ],
+  "aliases": [
+    "吊环 muscle 上"
+  ],
+  "sourceHash": {
+    "name": "748c98af57e81e7021bf9d9da802e54e14826762b1a17821fd0cb11bf29bb44e",
+    "instructions": "7882214c8cc97377f910890d30a4424a317af72d50a5e9c7559d7740be00f926"
+  }
+}

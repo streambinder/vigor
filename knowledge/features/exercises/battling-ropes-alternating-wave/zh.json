@@ -1,0 +1,16 @@
+{
+  "name": "战绳交替波浪",
+  "instructions": [
+    "双手各握住绳端",
+    "一侧手臂向上挥动，另一侧手臂向下",
+    "形成交替波浪",
+    "保持至规定时间"
+  ],
+  "aliases": [
+    "battling 绳 交替 波浪"
+  ],
+  "sourceHash": {
+    "name": "1b9e50d0ece636d1d9aa96158d9d90878994e9742914a9e6d0b267468771e8ea",
+    "instructions": "47edd155e0dde3c06e72da45e13ef4a2d0fb649ad185f1a84db1ff68645122b0"
+  }
+}

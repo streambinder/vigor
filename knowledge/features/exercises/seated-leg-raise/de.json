@@ -1,0 +1,17 @@
+{
+  "name": "Beinheben sitzend",
+  "instructions": [
+    "Setze dich auf eine Flachbank mit deinem Rücken gerade und deinen Füßen flach auf dem Boden",
+    "Platziere deine Hände zur Unterstützung an den Seiten der Bank",
+    "Halte deine Beine gerade und hebe sie langsam vor dem Körper an, bis sie parallel zum Boden sind",
+    "Mache oben einen Moment Pause, dann senke deine Beine langsam zurück in die Startposition",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "sitzend Bein Heben"
+  ],
+  "sourceHash": {
+    "name": "eeecaf5b40ed90f9bf0fef841f6ae8bcbca2603c7f718393a518f9500ddcfe18",
+    "instructions": "6a8d127f419260bf497eecc72f6f6767b55bbb8acfedeb7182d0dc99ad8e481c"
+  }
+}

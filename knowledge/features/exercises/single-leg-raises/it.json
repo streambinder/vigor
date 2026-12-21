@@ -1,0 +1,16 @@
+{
+  "name": "Sollevamenti a una gamba",
+  "instructions": [
+    "Sdraiati sulla schiena con le gambe distese",
+    "Tieni una gamba al suolo",
+    "Solleva l'altra gamba fino alla verticale, mantenendola dritta",
+    "Abbassala con controllo senza toccare il pavimento e ripeti"
+  ],
+  "aliases": [
+    "singolo gamba alzate"
+  ],
+  "sourceHash": {
+    "name": "6e37c13bb11b777e9155e2484aa1a0bee711ba07e03341593e012828a9cfb0bd",
+    "instructions": "2b2266755254516f4e44699a2e8427643d4d195c3c7335a8b908c655ee8c7072"
+  }
+}

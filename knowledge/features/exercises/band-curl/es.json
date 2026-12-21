@@ -1,0 +1,16 @@
+{
+  "name": "Curl con banda elástica",
+  "instructions": [
+    "Pisa la banda elástica con los pies a la anchura de las caderas.",
+    "Sujeta los agarres con las palmas hacia arriba.",
+    "Lleva las manos hacia los hombros con los codos pegados a los lados del cuerpo, sin balancearte, y aprieta en la parte superior.",
+    "Baja con control."
+  ],
+  "aliases": [
+    "banda curl"
+  ],
+  "sourceHash": {
+    "name": "d69684dc181cadd9149ec631263349eb4fdbcb0f8e8c819fc01b30221d253e5c",
+    "instructions": "e72c7e27be003f423f9b7744a128eb8fc2ccb0507741c4ba4be7a1d8090b3219"
+  }
+}

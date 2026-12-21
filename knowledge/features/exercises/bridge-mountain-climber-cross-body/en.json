@@ -1,0 +1,33 @@
+{
+  "id": "bridge-mountain-climber-cross-body",
+  "name": "Bridge - Mountain Climber (Cross Body)",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Core",
+    "Cardio"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Start in a high plank position with your hands directly under your shoulders and your body in a straight line",
+    "Engage your core and lift your right foot off the ground, bringing your right knee towards your left elbow",
+    "Return your right foot to the starting position and repeat the movement with your left foot towards your right elbow",
+    "Continue alternating sides, moving at a controlled pace",
+    "Keep your hips level and avoid lifting your hips too high or sagging them too low",
+    "Maintain a steady breathing pattern throughout the exercise",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "either"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Estiramiento en sentadilla cosaca",
+  "instructions": [
+    "Ponte de pie con una postura ancha, mantén el pecho erguido y el core activado, y desplaza el peso hacia un lado.",
+    "Haz una sentadilla a una pierna, empujando la rodilla hacia fuera por encima de los dedos de los pies, manteniendo la otra pierna recta.",
+    "Mantén abajo, estirando el aductor.",
+    "Empuja con todo el pie para subir y cambia de lado."
+  ],
+  "aliases": [
+    "cossack sentadilla estiramiento"
+  ],
+  "sourceHash": {
+    "name": "a3091097a07a7b5821d039ed375fcad61796f66112b1409e889b3d465331067e",
+    "instructions": "b4645c1f765c9108fd87c470281fc05c09df5a159c55f11ffec803de5cc15ca0"
+  }
+}

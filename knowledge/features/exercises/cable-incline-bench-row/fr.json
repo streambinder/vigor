@@ -1,0 +1,18 @@
+{
+  "name": "Rowing sur banc incliné à la poulie",
+  "instructions": [
+    "Installer un banc incliné à un angle de 45 degrés et fixer une poignée de câble à la poulie basse.",
+    "S'asseoir sur le banc face à la poulie, pieds à plat au sol et genoux légèrement fléchis.",
+    "Saisir la poignée du câble en prise en pronation et tendre complètement les bras devant vous.",
+    "Se pencher en avant à partir des hanches, en gardant la poitrine sortie, le dos droit et la sangle abdominale engagée.",
+    "Tirer la poignée du câble vers les pectoraux en rétractant et en contractant fort les omoplates l'une contre l'autre et en fléchissant les coudes.",
+    "Contracter fort les muscles du dos en haut, puis tendre lentement les bras vers la position de départ, en contrôlant le retour."
+  ],
+  "aliases": [
+    "poulie incliné banc tirage"
+  ],
+  "sourceHash": {
+    "name": "efe0399c9cc91bbcb3c556310dcc679bf94018e1f59e7fc2499aedfd770b81f2",
+    "instructions": "16b9894faa6cef5fcbd04ed077d75295876f66a89f5ef6a7b6cd855e5eadd62e"
+  }
+}

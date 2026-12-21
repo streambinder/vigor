@@ -1,0 +1,41 @@
+{
+  "id": "dumbbell-man-maker",
+  "name": "Dumbbell Man Maker",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "chest",
+    "back",
+    "legs",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push",
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs",
+    "shoulders",
+    "back"
+  ],
+  "secondaryMuscles": [
+    "chest",
+    "arms",
+    "core",
+    "glutes"
+  ],
+  "instructions": [
+    "Start in pushup position on dumbbells",
+    "Do pushup then row each dumbbell",
+    "Jump feet forward to squat",
+    "Stand and press overhead"
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "either"
+}

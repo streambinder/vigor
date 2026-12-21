@@ -1,0 +1,16 @@
+{
+  "name": "Y fly TRX",
+  "instructions": [
+    "Faire face au point d'ancrage et se pencher en arrière.",
+    "Tirer le corps vers le haut en tendant les bras en forme de Y, en gardant les coudes légèrement fléchis.",
+    "Terminer avec les bras au-dessus de la tête et écartés.",
+    "Redescendre de façon contrôlée, en contrôlant l'étirement à la descente."
+  ],
+  "aliases": [
+    "trx y écarté"
+  ],
+  "sourceHash": {
+    "name": "79c7b2e1e5051e2f9082c03109d32ba10f960df392c65cc032e1ca0f5c369212",
+    "instructions": "991f3e8b1f916dc88d0d31e762503bf7b0bc1d6fbaf078e671626f00e53ad86d"
+  }
+}

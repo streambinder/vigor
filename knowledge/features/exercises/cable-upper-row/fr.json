@@ -1,0 +1,19 @@
+{
+  "name": "Rowing haut à la poulie",
+  "instructions": [
+    "Fixez une barre droite à une poulie à hauteur des pectoraux.",
+    "Tenez-vous debout face à la machine, pieds écartés à largeur d'épaules.",
+    "Saisissez la barre en prise en pronation, mains légèrement plus écartées que la largeur d'épaules.",
+    "Gardez le dos droit, la poitrine sortie et la sangle abdominale engagée.",
+    "Tirez la barre vers le haut des pectoraux, en serrant les omoplates ensemble.",
+    "Faites une pause un instant en haut du mouvement.",
+    "Relâchez lentement la barre jusqu'à la position de départ, en contrôlant le retour."
+  ],
+  "aliases": [
+    "poulie supérieur tirage"
+  ],
+  "sourceHash": {
+    "name": "e3e95c763d5e9dd3628b47da4b491a483c5b225128818d3e5d1f6fd46d275c6a",
+    "instructions": "9b7450e5aaf887ccc9febc6df24995f8d0446f054730272b249ef5ccfe32b020"
+  }
+}

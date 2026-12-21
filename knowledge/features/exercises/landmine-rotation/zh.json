@@ -1,0 +1,16 @@
+{
+  "name": "地雷管旋转",
+  "instructions": [
+    "双手伸直握住杠铃",
+    "将杠铃从一侧髋部旋转到另一侧过头位置",
+    "控制动作的弧线",
+    "反转并重复"
+  ],
+  "aliases": [
+    "landmine 旋转"
+  ],
+  "sourceHash": {
+    "name": "27af2524258d6193cacd9c2b2d9eeaffd6e6f3d0916bb8a77c026c9956ff7866",
+    "instructions": "0f2302687b602d34c6a3c60fecb3eca81f924f8305922ce5e6e733edaea80844"
+  }
+}

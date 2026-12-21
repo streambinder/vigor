@@ -1,0 +1,17 @@
+{
+  "name": "Sentadilla frontal con barra",
+  "instructions": [
+    "Colócate de pie con los pies a la anchura de los hombros y los dedos de los pies ligeramente hacia fuera.",
+    "Sujeta la barra al frente de los hombros, apoyada sobre la clavícula y el deltoides anterior, con los codos altos.",
+    "Activa el core y mantén el pecho erguido mientras te sientas directamente entre las piernas, empujando las caderas hacia atrás y flexionando las rodillas.",
+    "Baja hasta que los muslos estén paralelos al suelo, o tan bajo como puedas hacerlo cómodamente.",
+    "Haz una pausa un momento en la parte inferior y luego empuja con todo el pie para volver a la posición inicial."
+  ],
+  "aliases": [
+    "barra frontal sentadilla"
+  ],
+  "sourceHash": {
+    "name": "7b978ea5873388ba1ad8ea58271b3d3978a692a9b4d89ad566ea7154bb539f2d",
+    "instructions": "f829c22319ca2c09bce3b27c0366f842bd83e08b8b8443a522fd1e0ba045681c"
+  }
+}

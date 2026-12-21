@@ -1,0 +1,30 @@
+{
+  "id": "ez-bar-seated-close-grip-concentration-curl",
+  "name": "Ez Bar Seated Close Grip Concentration Curl",
+  "equipment": [
+    "ez barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench with your feet flat on the ground and hold an EZ barbell with an underhand grip.",
+    "Rest your elbow on the inside of your thigh, just above the knee.",
+    "Curl the barbell up towards your shoulder, keeping your upper arm stationary and without swinging the weight.",
+    "Squeeze your biceps at the top, then slowly lower the barbell back to the starting position."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

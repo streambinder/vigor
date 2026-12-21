@@ -1,0 +1,16 @@
+{
+  "name": "Squat haltères",
+  "instructions": [
+    "Tenez-vous debout avec les pieds écartés à largeur d'épaules, en tenant un haltère dans chaque main le long du corps.",
+    "En gardant la poitrine sortie et la sangle abdominale engagée, abaissez votre corps en fléchissant les genoux et les hanches, comme si vous vous asseyiez en arrière sur une chaise, en poussant vos genoux vers l'extérieur au-dessus de vos orteils.",
+    "Continuez à descendre jusqu'à ce que vos cuisses soient parallèles au sol, ou aussi bas que vous le pouvez confortablement.",
+    "Faites une pause un instant en bas, puis poussez dans vos talons pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "haltère squat"
+  ],
+  "sourceHash": {
+    "name": "7e887ce60491cac4aaa8ea1deba51d0c317db0b3b499052ddc0e71ba1848d2a9",
+    "instructions": "94e686d877ff095f3296c3ecee3048e5ba1e390cb6ef693b81c00884ed032634"
+  }
+}

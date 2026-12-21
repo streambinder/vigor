@@ -1,0 +1,16 @@
+{
+  "name": "Planche sur medecine ball",
+  "instructions": [
+    "Placer les mains sur le medecine ball et se mettre en position de planche.",
+    "Contracter fort les fessiers et gainer la sangle abdominale pour garder le corps droit.",
+    "Ne pas laisser les hanches s'affaisser en contrôlant l'instabilité du ballon.",
+    "Tenir pendant la durée souhaitée."
+  ],
+  "aliases": [
+    "médecine-ball ballon planche"
+  ],
+  "sourceHash": {
+    "name": "71b2cd52f348e6e4047ecd46758ac18ef999771413a825fe351045395210fb14",
+    "instructions": "aefe76d71a4a9e18dfd45300961914f9426a046e478a6b8ebe5beda068d78314"
+  }
+}

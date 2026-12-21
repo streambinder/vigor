@@ -1,0 +1,16 @@
+{
+  "name": "Torsion sur le dos",
+  "instructions": [
+    "Allongez-vous sur le dos avec les bras écartés",
+    "Laissez tomber les deux genoux d'un côté",
+    "Gardez les épaules à plat au sol",
+    "Tenez et changez de côté"
+  ],
+  "aliases": [
+    "dorsal rotation"
+  ],
+  "sourceHash": {
+    "name": "d5f45a90d66cbc8e6ff9974618a60920259f98ef2beb4261e9fd3a6a25825220",
+    "instructions": "382effd0aa13d55677bd60db3f8852662ae6c0a0866ea3487a725249f7a3579d"
+  }
+}

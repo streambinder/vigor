@@ -1,0 +1,16 @@
+{
+  "name": "Kurzhantel Diagonales Heben",
+  "instructions": [
+    "Stehe und halte Kurzhanteln auf Hüfthöhe auf einer Seite",
+    "Hebe die Kurzhanteln diagonal über den Körper zur gegenüberliegenden Schulterhöhe",
+    "Senke kontrolliert entlang desselben diagonalen Weges",
+    "Absolviere die Reps auf einer Seite, wechsle dann"
+  ],
+  "aliases": [
+    "Kurzhantel diagonal Heben"
+  ],
+  "sourceHash": {
+    "name": "1b03c6c5ffb544acf26f473c3a976a71602efc566f37597996288e5fcd0c3dc6",
+    "instructions": "dbf9a5cc428f9ab9dd8d93bd18ee138b68af7c601081059b24e9faa850958641"
+  }
+}

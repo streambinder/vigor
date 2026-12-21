@@ -1,0 +1,17 @@
+{
+  "name": "Langhantel Überkopfdrücken sitzend",
+  "instructions": [
+    "Setze dich auf eine Bank, mit geradem Rücken und den Füßen flach auf dem Boden.",
+    "Halte die Langhantel im Obergriff, etwas weiter als schulterbreit auseinander.",
+    "Hebe die Langhantel aus dem Rack auf Schulterhöhe, mit gebeugten Ellenbogen und den Handflächen nach vorne gerichtet.",
+    "Drücke die Langhantel gerade über Kopf nach oben, indem du deine Arme vollständig ausstreckst, ohne deine Ellenbogen übermäßig nach außen zu spreizen.",
+    "Mache oben kurz Pause und senke die Langhantel dann langsam zurück auf Schulterhöhe."
+  ],
+  "aliases": [
+    "Langhantel sitzend über Kopf Drücken"
+  ],
+  "sourceHash": {
+    "name": "d7a2ed2a84a70699dd27f7589417c501353a0bac99d1db3e2e4709b03cbdabe4",
+    "instructions": "53820b51696da997f241844a3c7e6af6f45748cacb32e9eaa902e601794c1878"
+  }
+}

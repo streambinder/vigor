@@ -1,0 +1,17 @@
+{
+  "name": "Élévation frontale au-dessus de la tête debout avec barre",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, en tenant une barre devant vos cuisses avec une prise en pronation.",
+    "Gardez le dos droit et engagez votre sangle abdominale.",
+    "Soulevez lentement la barre devant vous sans élan, en gardant les bras tendus et les paumes vers le bas.",
+    "Continuez à soulever jusqu'à ce que la barre soit légèrement au-dessus du niveau des épaules.",
+    "Faites une pause un instant en haut, puis descendez lentement la barre jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "barre debout avant élévation tête"
+  ],
+  "sourceHash": {
+    "name": "6b76c1ac5aa0cac014ba6675b5f5168219473e140b82356c0740c67a5fac4e21",
+    "instructions": "6196a610c582ef740148957c3a2f009edd9b5c8b5088e084833866f487d80627"
+  }
+}

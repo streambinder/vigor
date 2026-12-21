@@ -1,0 +1,37 @@
+{
+  "id": "dumbbell-romanian-deadlift",
+  "name": "Dumbbell Romanian Deadlift",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs",
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "core",
+    "back",
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a dumbbell in each hand with an overhand grip.",
+    "Keeping your back straight and your core engaged, push your hips back with soft knees and hinge at the hips, lowering the dumbbells close to your legs towards the ground.",
+    "Lower until you feel a stretch in your hamstrings at the bottom.",
+    "Push through your heels and engage your glutes to return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

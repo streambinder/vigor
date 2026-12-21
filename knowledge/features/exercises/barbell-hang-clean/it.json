@@ -1,0 +1,16 @@
+{
+  "name": "Hang Clean con bilanciere",
+  "instructions": [
+    "Tieni il bilanciere in posizione hang sopra le ginocchia con la schiena piatta.",
+    "Esplodi le anche, tirati sotto e cattura il bilanciere in front rack con i gomiti alti.",
+    "Alzati in piedi per completare l'alzata.",
+    "Torna in hang e ripeti."
+  ],
+  "aliases": [
+    "bilanciere sospensione girata"
+  ],
+  "sourceHash": {
+    "name": "9ae945a4ab9d48c4de503f440c92fdd332f2d458059b02b5908f8161965f403c",
+    "instructions": "774fdff3c9fb1a1928d92f7a51d0f8fd45afc3aab9b8c63dda985782533b5689"
+  }
+}

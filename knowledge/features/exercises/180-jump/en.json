@@ -1,0 +1,30 @@
+{
+  "id": "180-jump",
+  "name": "180 Jump",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "plyometric"
+  ],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Start in athletic stance",
+    "Jump and rotate 180 degrees in air",
+    "Land facing opposite direction",
+    "Immediately jump and rotate back"
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

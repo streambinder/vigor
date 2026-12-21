@@ -1,0 +1,33 @@
+{
+  "id": "deep-push-up",
+  "name": "Deep Push Up",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Start in a high plank position with your hands slightly wider than shoulder-width apart.",
+    "Keep your body in a straight line.",
+    "Lower your chest toward the ground by bending your elbows at 45 degrees and keeping them close to your body, until your chest touches the floor.",
+    "Push through your palms to extend your arms and return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

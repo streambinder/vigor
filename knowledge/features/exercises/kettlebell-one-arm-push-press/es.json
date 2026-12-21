@@ -1,0 +1,17 @@
+{
+  "name": "Push press a un brazo con pesa rusa",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, sosteniendo una pesa rusa en una mano a la altura del hombro",
+    "Flexiona ligeramente las rodillas y activa el core",
+    "Presiona la pesa rusa por encima de la cabeza extendiendo el brazo y extendiendo totalmente las piernas",
+    "Baja la pesa rusa de nuevo a la posición inicial flexionando las rodillas y llevando la pesa rusa de nuevo al hombro",
+    "Repite el número deseado de repeticiones, luego cambia de lado"
+  ],
+  "aliases": [
+    "kettlebell un brazo empuje press"
+  ],
+  "sourceHash": {
+    "name": "990cde0e6e00ea9062d0aebfb5b742b46bd03c1ffd9cc0ad14fe869cb321ec0f",
+    "instructions": "ecc991217f8953931804c065a084107cd6ffa8c2e5ec2d3e45bdb74046b8177f"
+  }
+}

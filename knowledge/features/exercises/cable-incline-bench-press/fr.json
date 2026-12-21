@@ -1,0 +1,18 @@
+{
+  "name": "Développé incliné sur banc à la poulie",
+  "instructions": [
+    "Régler le banc en inclinaison à 45 degrés.",
+    "Fixer les poignées du câble aux poulies hautes.",
+    "S'asseoir sur le banc face à la poulie, pieds à plat au sol, en rétractant les omoplates.",
+    "Saisir les poignées en prise en pronation et les amener à hauteur des épaules.",
+    "Pousser les poignées vers l'avant et vers le haut, en poussant avec les pectoraux, jusqu'à ce que les bras soient complètement tendus.",
+    "Faire une pause un instant, puis abaisser lentement les poignées vers la position de départ, coudes à 45 degrés."
+  ],
+  "aliases": [
+    "poulie incliné banc développé"
+  ],
+  "sourceHash": {
+    "name": "712b227fb45a41b3bc50c65b8147bb497e03dba9c77e697afa3765718461f352",
+    "instructions": "3755b8be236e8b3b1da4a111d49638b7db71d6fca3296432519959828804b986"
+  }
+}

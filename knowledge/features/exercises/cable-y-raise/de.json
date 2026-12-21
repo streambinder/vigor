@@ -1,0 +1,16 @@
+{
+  "name": "Y Raise am Kabelzug",
+  "instructions": [
+    "Stelle das Kabel tief ein und blicke zur Maschine",
+    "Hebe die Arme in Y-Form über Kopf an",
+    "Spanne die Schulterblätter oben an",
+    "Senke mit Kontrolle ab"
+  ],
+  "aliases": [
+    "Kabelzug y Heben"
+  ],
+  "sourceHash": {
+    "name": "89532e89f99687d23dd4eb4c2feb6150b6672600f159e6e01cd0673cd18906ad",
+    "instructions": "ad97e9f5a36e4bbb493e15830e1504557b670279476e3ed1bd0dd0dcb577d870"
+  }
+}

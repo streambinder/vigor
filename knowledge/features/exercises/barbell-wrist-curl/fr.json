@@ -1,0 +1,16 @@
+{
+  "name": "Curl poignets avec barre",
+  "instructions": [
+    "Asseyez-vous sur un banc avec les pieds à plat au sol et les avant-bras posés sur vos cuisses, en tenant une barre en prise en supination.",
+    "Laissez la barre rouler jusqu'au bout de vos doigts, en gardant les poignets droits.",
+    "Montez lentement la barre en curl vers vos avant-bras en fléchissant les poignets, sans balancer la charge.",
+    "Faites une pause et contractez fort en haut, puis descendez lentement la barre pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "barre poignet curl"
+  ],
+  "sourceHash": {
+    "name": "1dfb1c4c0bc763e7b8434f076f6bfb406bff14643ed631814757377f75bd6271",
+    "instructions": "4191ed005b79134480ee68f2f74f3cc422bd96dbc101f8825ae4f7ecb7c187a5"
+  }
+}

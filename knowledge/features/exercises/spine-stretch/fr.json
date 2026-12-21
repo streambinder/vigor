@@ -1,0 +1,18 @@
+{
+  "name": "Étirement de la colonne vertébrale",
+  "instructions": [
+    "Asseyez-vous au sol, jambes tendues devant vous",
+    "Placez les mains au sol derrière vous, doigts pointés vers votre corps",
+    "Engagez la sangle abdominale et penchez-vous lentement en arrière, en gardant le dos droit",
+    "Continuez à vous pencher en arrière jusqu'à sentir un étirement dans la colonne vertébrale",
+    "Tenez l'étirement quelques secondes, puis revenez lentement à la position de départ",
+    "répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "colonne étirement"
+  ],
+  "sourceHash": {
+    "name": "355cb884fff8a801a0877dcbf38a7c53d746576227f78f384c953b05b3086664",
+    "instructions": "a2ad99a1fe72297ffa9ab69e5007f3e6e7d3862e62bd2754e622180a41be9744"
+  }
+}

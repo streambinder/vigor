@@ -1,0 +1,34 @@
+{
+  "id": "band-glute-bridge",
+  "name": "Band Glute Bridge",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "glutes"
+  ],
+  "movementPattern": [
+    "Hinge",
+    "Isolation"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs",
+    "core"
+  ],
+  "instructions": [
+    "Lie on your back with the band around your thighs.",
+    "Place your feet flat on the floor, hip-width apart.",
+    "Drive through your heels to lift your hips without arching your lower back.",
+    "Squeeze your glutes at the top against the band resistance."
+  ],
+  "difficulty": 25,
+  "is_mobility": false,
+  "mode": "reps"
+}

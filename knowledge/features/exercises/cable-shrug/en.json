@@ -1,0 +1,31 @@
+{
+  "id": "cable-shrug",
+  "name": "Cable Shrug",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand facing the cable machine with your feet shoulder-width apart.",
+    "Grasp the cable handles with an overhand grip and let your arms hang down in front of you.",
+    "Keeping your arms straight, shrug your shoulders straight up towards your ears, not rolling them.",
+    "Hold the squeeze at the top for a moment, then slowly lower your shoulders back down, controlling the descent."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "dumbbell-one-arm-lateral-raise",
+  "name": "Dumbbell One Arm Lateral Raise",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a dumbbell in one hand with your palm facing your body.",
+    "Keep your back straight and your core engaged throughout the exercise.",
+    "Raise the dumbbell to the side, leading with your elbow rather than your hand, keeping your arm straight and your palm facing down.",
+    "Continue lifting until your arm is parallel to the ground at shoulder height.",
+    "Pause for a moment at the top, then slowly lower the dumbbell with control back to the starting position.",
+    "Switch to the other arm and repeat."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

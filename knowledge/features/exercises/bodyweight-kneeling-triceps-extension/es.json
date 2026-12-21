@@ -1,0 +1,16 @@
+{
+  "name": "Extensión de tríceps de rodillas con peso corporal",
+  "instructions": [
+    "Arrodíllate con las rodillas a la anchura de las caderas y coloca las manos en el suelo al frente, a la anchura de los hombros, con los dedos apuntando hacia adelante.",
+    "Extiende las piernas rectas detrás de ti, equilibrándote sobre los dedos de los pies y las manos, formando una línea recta desde la cabeza hasta los talones.",
+    "Flexiona los codos, manteniéndolos pegados a los lados del cuerpo, y baja la parte superior del cuerpo hacia el suelo con control.",
+    "Haz una pausa en la posición inferior y luego empuja con las manos para estirar los brazos, apretando los tríceps en extensión completa mientras vuelves a la posición inicial."
+  ],
+  "aliases": [
+    "peso corporal de rodillas tríceps extensión"
+  ],
+  "sourceHash": {
+    "name": "73e9d52d5edafa1da16346da59cea915697a1fa7edf69d04ead26ec39b47517a",
+    "instructions": "ec3b42d236ce35654caa9b07d486379f891473f007330632a608c70a3b520844"
+  }
+}

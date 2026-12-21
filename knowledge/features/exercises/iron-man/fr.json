@@ -1,0 +1,16 @@
+{
+  "name": "Iron Man",
+  "instructions": [
+    "Allongez-vous sur le ventre avec les bras tendus vers l'avant",
+    "Soulevez simultanément les pectoraux, les bras et les jambes du sol",
+    "Tirez les bras vers l'arrière le long du corps (comme en volant)",
+    "Tendez les bras vers l'avant et redescendez"
+  ],
+  "aliases": [
+    "fer homme"
+  ],
+  "sourceHash": {
+    "name": "7b38fca7556b3965de0a21c0f8f677262ab93b858832b3d31f21b8f30dd70abc",
+    "instructions": "29bc9e33d905e5ebf6769517e659a439a4fa6afa8b3f7f74aba917d97b20f3d0"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Curl femoral de rodillas en máquina de palanca",
+  "instructions": [
+    "Ajusta la máquina a tu cuerpo y selecciona el peso deseado.",
+    "Arrodíllate en la máquina mirando hacia abajo, con las rodillas apoyadas en la almohadilla y los pies asegurados bajo las almohadillas para pies.",
+    "Agarra los agarres o los laterales de la máquina para mayor estabilidad.",
+    "Manteniendo la parte superior del cuerpo inmóvil, exhala y flexiona las piernas hacia arriba hacia los glúteos flexionando las rodillas, sin balancear el peso.",
+    "Pausa por un momento en la parte superior del movimiento, aprieta los isquiotibiales.",
+    "Inhala y baja lentamente las piernas de vuelta a la posición inicial, extendiendo totalmente las rodillas."
+  ],
+  "aliases": [
+    "máquina de rodillas pierna curl"
+  ],
+  "sourceHash": {
+    "name": "7f050de03a60ea6258c0b08ead92661cf19b6fe665c9b05c99fd3953e4ec242f",
+    "instructions": "7f2b4b7636554e5ae8c004a3193aa0792d6e84929c1cc08a4a9f49b8e3e92047"
+  }
+}

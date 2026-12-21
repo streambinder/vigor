@@ -1,0 +1,16 @@
+{
+  "name": "Hang Clean com Barra",
+  "instructions": [
+    "Segure a barra na posição de hang acima dos joelhos com as costas retas.",
+    "Exploda os quadris, puxe por baixo e receba a barra no front rack com os cotovelos altos.",
+    "Fique em pé para completar o levantamento.",
+    "Volte ao hang e repita."
+  ],
+  "aliases": [
+    "barra suspensão arremesso"
+  ],
+  "sourceHash": {
+    "name": "9ae945a4ab9d48c4de503f440c92fdd332f2d458059b02b5908f8161965f403c",
+    "instructions": "774fdff3c9fb1a1928d92f7a51d0f8fd45afc3aab9b8c63dda985782533b5689"
+  }
+}

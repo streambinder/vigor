@@ -1,0 +1,17 @@
+{
+  "name": "Cuerdas de batalla",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y las rodillas ligeramente flexionadas",
+    "Sujeta un extremo de la cuerda en cada mano, con las palmas enfrentadas",
+    "Levanta los brazos a la altura de los hombros, manteniendo los codos ligeramente flexionados",
+    "Empieza a hacer ondas alternas con las cuerdas subiendo y bajando rápidamente cada brazo",
+    "Continúa durante la duración o el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "battling cuerdas"
+  ],
+  "sourceHash": {
+    "name": "532977857376f83c48ae16670b977ec1f6a324a26d9ad0c8d63bac1da6e9c3ca",
+    "instructions": "5c3b07ccd787262e21ceaf38a64b6a2be259e57463db7ae35ee12d77c4e3ddd2"
+  }
+}

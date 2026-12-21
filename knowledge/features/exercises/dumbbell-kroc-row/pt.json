@@ -1,0 +1,16 @@
+{
+  "name": "Remada Kroc com haltere",
+  "instructions": [
+    "Execute uma remada pesada com um braço com haltere com forma solta, contraindo as escápulas uma contra a outra enquanto puxa.",
+    "Use impulso para completar repetições altas.",
+    "Concentre-se no peso e no volume em vez de na forma estrita.",
+    "Use o exercício para fortalecer a pegada."
+  ],
+  "aliases": [
+    "halter kroc remada"
+  ],
+  "sourceHash": {
+    "name": "4e2d661140f975475585ec1a57867d72b654345b15bc7afa97a1bf6be6b1bbde",
+    "instructions": "1b5dff7beb7f7fdc76818205746349d2af6047328c07af98bc42cd3091d2b3ad"
+  }
+}

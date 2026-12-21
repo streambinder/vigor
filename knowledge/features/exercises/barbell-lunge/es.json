@@ -1,0 +1,17 @@
+{
+  "name": "Zancada con barra",
+  "instructions": [
+    "De pie con los pies a la anchura de los hombros y una barra apoyada en la parte superior de la espalda, manteniendo el torso erguido y el core activado.",
+    "Da un paso adelante con el pie derecho, manteniendo el torso erguido.",
+    "Baja el cuerpo flexionando la rodilla derecha hasta que el muslo esté paralelo al suelo, manteniendo la rodilla delantera sobre el tobillo y bajando la rodilla trasera directamente hacia el suelo.",
+    "Empuja con el talón derecho para volver a la posición inicial.",
+    "Repite con la pierna izquierda, alternando las piernas."
+  ],
+  "aliases": [
+    "barra zancada"
+  ],
+  "sourceHash": {
+    "name": "339a2f2c63bb917b2800049011778b9a18ca34cbac085158b4c276b626410bb4",
+    "instructions": "4d052cdfa6c2853a959b2d8c04116af5d5ee29aed70d3f53e572f498633b0b1f"
+  }
+}

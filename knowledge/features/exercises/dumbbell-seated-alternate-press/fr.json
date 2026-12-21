@@ -1,0 +1,18 @@
+{
+  "name": "Développé alterné assis avec haltères",
+  "instructions": [
+    "Asseyez-vous sur un banc avec un haltère dans chaque main, les paumes vers l'avant",
+    "Levez les haltères à hauteur d'épaules, les coudes fléchis et les paumes vers l'avant",
+    "Poussez un haltère au-dessus de la tête, en tendant complètement le bras",
+    "Redescendez l'haltère à hauteur d'épaules",
+    "Répétez avec l'autre bras",
+    "Continuez en alternance entre les bras pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère assis alterné développé"
+  ],
+  "sourceHash": {
+    "name": "6d86cb5f7afd710856282f21b01af8fa87589e1c3dfb070c8230d56e483e3348",
+    "instructions": "4721e40cf362a9478dc2e21a688797e972febc0f7deb84f04bf83a8c51ed22bf"
+  }
+}

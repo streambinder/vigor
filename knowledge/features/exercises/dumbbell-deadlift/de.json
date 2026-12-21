@@ -1,0 +1,16 @@
+{
+  "name": "Kurzhantel-Kreuzheben",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander, Zehen nach vorne zeigend.",
+    "Halte eine Kurzhantel in jeder Hand, Handflächen zu deinem Körper, Arme nach unten ausgestreckt.",
+    "Drücke deine Hüften nach hinten und beuge dich aus deinen Hüften und Knien, senke die Kurzhanteln nah an deinen Beinen Richtung Boden, während du deinen Rücken flach und gerade hältst.",
+    "Drücke über deine Fersen und strecke deine Hüften und Knie, hebe die Kurzhanteln zurück zur Startposition und spanne deine Glutes oben an."
+  ],
+  "aliases": [
+    "Kurzhantel Kreuzheben"
+  ],
+  "sourceHash": {
+    "name": "408433275e8d452c0d6ba6a81fad08bfa302975a956b8b859a95cd2e51fa5aa0",
+    "instructions": "319f35c40435c38b67f4640dbd35ccd004ce8088936075aff90c6971a727629d"
+  }
+}

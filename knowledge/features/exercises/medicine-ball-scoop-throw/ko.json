@@ -1,0 +1,13 @@
+{
+  "name": "메디신 볼 스쿱 스로우",
+  "instructions": [
+    "가슴을 편 상태로 스쿼트 자세에서 볼을 다리 사이에 들고 있습니다.",
+    "고관절로 밀어 폭발적으로 일어나며 볼을 위와 앞으로 던지세요.",
+    "볼을 잡으세요.",
+    "스쿼트 자세로 돌아오는 동작을 컨트롤하며 반복하세요."
+  ],
+  "sourceHash": {
+    "name": "d2edae33aea3b5df95d00781cbfcc4ade0840bac440a4f3dd0da2e2ad8bccd34",
+    "instructions": "9667effc24f2b3fa07ad6bc76959ae3f945f576007d367c7c16d65336c1f10a2"
+  }
+}

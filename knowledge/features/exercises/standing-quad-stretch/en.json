@@ -1,0 +1,29 @@
+{
+  "id": "standing-quad-stretch",
+  "name": "Standing Quad Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand tall on one leg, using a wall or chair for balance if needed",
+    "Bend your other knee and grab your ankle behind you",
+    "Gently pull your heel toward your glute while keeping your knees together",
+    "Keep your standing leg slightly bent and pelvis tucked",
+    "Hold for 20-30 seconds, feeling the stretch in your quadriceps, then switch sides"
+  ],
+  "difficulty": 20,
+  "is_mobility": true,
+  "mode": "duration"
+}

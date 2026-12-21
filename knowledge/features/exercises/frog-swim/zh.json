@@ -1,0 +1,16 @@
+{
+  "name": "青蛙游泳式",
+  "instructions": [
+    "俯卧，双臂向前伸直",
+    "将胸部和双腿抬离地面",
+    "以蛙泳动作将双臂向后扫，同时向外弯曲膝盖",
+    "再次向前伸直双臂并重复"
+  ],
+  "aliases": [
+    "frog 游泳"
+  ],
+  "sourceHash": {
+    "name": "e3e1318ae5167b833b5fb063cfef0c412c90702c2e00124f451d30d8b66b2d2a",
+    "instructions": "ee405960709a286217866f3bf92d270818a3ff6fd251c8badcf5050def2a66d5"
+  }
+}

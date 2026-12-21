@@ -1,0 +1,16 @@
+{
+  "name": "Curl sitzend mit Kurzhanteln",
+  "instructions": [
+    "Setze dich auf eine Bank mit flach auf dem Boden stehenden Füßen und einer Kurzhantel in jeder Hand, Handflächen nach vorne.",
+    "Halte deinen Rücken gerade und deine Ellenbogen eng an deinem Oberkörper.",
+    "Atme aus und curl die Kurzhanteln ohne Schwung zu deinen Schultern nach oben, wobei du deinen Bizeps kontrahierst.",
+    "Pausiere und spanne oben an, atme dann ein und senke die Kurzhanteln langsam zurück in die Startposition."
+  ],
+  "aliases": [
+    "Kurzhantel sitzend Curl"
+  ],
+  "sourceHash": {
+    "name": "c61da9243fe4dacc6a60509f7dcce7f0876b45d7522a42f04ff61795e937c910",
+    "instructions": "44cb85f026ff85e6d4b094b32cae80993f1dc1d4188d3763b885102c5d74bbdc"
+  }
+}

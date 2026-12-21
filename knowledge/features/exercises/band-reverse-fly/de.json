@@ -1,0 +1,17 @@
+{
+  "name": "Band Reverse Fly",
+  "instructions": [
+    "Befestige das Band an einem festen Objekt auf Brusthöhe.",
+    "Stehe mit den Füßen schulterbreit auseinander und halte das Band mit beiden Händen vor dem Körper.",
+    "Halte deine Arme gerade und hebe sie seitlich an, bis sie parallel zum Boden sind.",
+    "Drücke oben in der Bewegung deine Schulterblätter zusammen.",
+    "Senke deine Arme langsam zurück zur Startposition und kontrolliere die Dehnung auf dem Weg nach unten."
+  ],
+  "aliases": [
+    "Band umgekehrt Fliegende"
+  ],
+  "sourceHash": {
+    "name": "429f55d945e666b07cf19442fbc5ab4739e10717e36abee6b732ff14b215ad8d",
+    "instructions": "6c0bcf75f75ee967f80d8393dab95bcbe80576b073522afd50cefef43bb7f967"
+  }
+}

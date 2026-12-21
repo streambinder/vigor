@@ -1,0 +1,16 @@
+{
+  "name": "Alongamento Sapo",
+  "instructions": [
+    "Comece em quatro apoios e afaste os joelhos o máximo possível",
+    "Vire os pés para fora com a parte interna dos pés no chão",
+    "Afunde os quadris para trás e para baixo",
+    "Segure sentindo o alongamento na virilha"
+  ],
+  "aliases": [
+    "frog alongamento"
+  ],
+  "sourceHash": {
+    "name": "09d7425c681219cb1dff90001ab8aa7a2e7b98ced2bcfc6247641c5b5630cfc0",
+    "instructions": "743585dbd5da1f37ad1c10a5c2313b8f51344c5dfd4a4ae7109c92b0611a54b9"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Press alternato con kettlebell",
+  "instructions": [
+    "Stai in piedi con i piedi alla larghezza spalle, tenendo un kettlebell in ciascuna mano all'altezza delle spalle",
+    "Spingi un kettlebell sopra la testa, distendendo completamente il braccio",
+    "Abbassa il kettlebell di nuovo all'altezza delle spalle",
+    "Ripeti con l'altro braccio",
+    "Continua alternando le braccia per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "kettlebell alternato spinta"
+  ],
+  "sourceHash": {
+    "name": "8495f75edae3124e0d7443eba023f2869f5ba5f6611b55dd412dbe3626546079",
+    "instructions": "de48d8d6adbada327c1833df701c137a16c6f567c912723299f78934e2a3723b"
+  }
+}

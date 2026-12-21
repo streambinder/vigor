@@ -1,0 +1,32 @@
+{
+  "id": "dumbbell-standing-inner-biceps-curl-v-2",
+  "name": "Dumbbell Standing Inner Biceps Curl V. 2",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand up straight with a dumbbell in each hand, palms facing your torso.",
+    "Keep your elbows close to your torso and rotate your palms until they face forward.",
+    "Holding your upper arms stationary, curl the weights without swinging them while contracting your biceps.",
+    "Continue raising the weights until your biceps are fully contracted and the dumbbells are at shoulder level.",
+    "Hold the contracted position for a brief pause as you squeeze your biceps.",
+    "Slowly bring the dumbbells back to the starting position as you breathe in."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

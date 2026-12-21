@@ -1,0 +1,33 @@
+{
+  "id": "cable-pallof-press",
+  "name": "Cable Pallof Press",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "chest",
+    "arms"
+  ],
+  "instructions": [
+    "Set cable at chest height",
+    "Stand perpendicular holding handle at chest",
+    "Press handle straight out resisting rotation",
+    "Return to chest and repeat"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

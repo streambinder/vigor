@@ -1,0 +1,16 @@
+{
+  "name": "Extensão de tríceps acima da cabeça sentado com barra",
+  "instructions": [
+    "Sente-se em um banco com as costas retas e os pés planos no chão.",
+    "Segure uma barra com pegada por cima, mãos afastadas na largura dos ombros, e levante-a acima da cabeça.",
+    "Abaixe a barra atrás da cabeça com controle dobrando os cotovelos, mantendo a parte superior dos braços perto da cabeça.",
+    "Faça uma pausa por um momento, depois estenda os braços para levantar a barra de volta acima da cabeça, contraindo os tríceps na extensão total."
+  ],
+  "aliases": [
+    "barra sentado acima da cabeça tríceps extensão"
+  ],
+  "sourceHash": {
+    "name": "f8babef1d0de488d2ba8d5958aa7aa307b089b4ac433c49a2c534f051f94e240",
+    "instructions": "6cdc13d85d28f0d7b1bbcf848c4c8d2a1616897fee20c562b53a020326bc43e0"
+  }
+}

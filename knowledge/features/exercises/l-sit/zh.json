@@ -1,0 +1,16 @@
+{
+  "name": "L型支撑",
+  "instructions": [
+    "将双手放在地板或双杠支架上。",
+    "手臂伸直锁定，用力下压以抬起身体。",
+    "抬起双腿，直到双腿与地面平行，保持双腿伸直并拢。",
+    "收紧核心，脚趾绷直，保持该姿势至规定时长。"
+  ],
+  "aliases": [
+    "l 坐"
+  ],
+  "sourceHash": {
+    "name": "066abf69a2b468df138ecd9ed79626efbadbc59dbdb0fba277a901ab6dced549",
+    "instructions": "2556b533a0dced24c966742192757bcdbc4880de6680fe3f0854e461ed36281e"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Levantamento terra com barra",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros e a barra no chão na frente.",
+    "Empurre os quadris para trás, dobre os joelhos e dobre pelo quadril para segurar a barra com pegada por cima, mãos um pouco mais afastadas do que a largura dos ombros, mantendo as costas retas e o peitoral elevado.",
+    "Empurre pelos calcanhares para levantar a barra, mantendo-a contra as pernas ao estender os quadris e joelhos.",
+    "Fique em pé, ereto, contraia os glúteos no lockout e mantenha o core contraído.",
+    "Abaixe a barra até o chão empurrando os quadris para trás e dobrando os joelhos, mantendo-a contra as pernas e as costas retas."
+  ],
+  "aliases": [
+    "barra levantamento terra",
+    "levantamento terra"
+  ],
+  "sourceHash": {
+    "name": "e9523f4c4b08046167510b712cfa573512f40dfe341b812861e8a0b478f506af",
+    "instructions": "16421fb6a07b0d365191f0606e265dc872e1d73293cb256f216769d4f7cc72e9"
+  }
+}

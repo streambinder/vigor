@@ -1,0 +1,18 @@
+{
+  "name": "Traction supination debout assistée",
+  "instructions": [
+    "Réglez la machine au niveau d'assistance souhaité.",
+    "Tenez-vous debout sur la plateforme pour les pieds et saisissez les poignées en prise en pronation, légèrement plus écartées à largeur d'épaules.",
+    "Gardez la poitrine sortie et les épaules en arrière, engagez la sangle abdominale et fléchissez légèrement les genoux.",
+    "Tirez le corps vers le haut en fléchissant les coudes et en les poussant vers le bas le long du corps, en tirant les pectoraux vers la barre.",
+    "Continuez à tirer jusqu'à ce que le menton soit au-dessus de la barre.",
+    "Faites une pause un instant en haut, puis redescendez lentement le corps à la position de départ."
+  ],
+  "aliases": [
+    "assisté debout menton haut"
+  ],
+  "sourceHash": {
+    "name": "041bb97d92d9c6b347204b580de73b41c01b9893e48e0ba6ff1b3fc04dd09d5b",
+    "instructions": "e341f079b9c07f843c543f7056972825f3587a81732c88844c21a28b003241d5"
+  }
+}

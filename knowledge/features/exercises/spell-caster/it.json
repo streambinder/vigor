@@ -1,0 +1,14 @@
+{
+  "name": "Spell Caster",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle e tieni un manubrio in una mano",
+    "Piega leggermente le ginocchia e fletti in avanti dalla vita, mantenendo la schiena dritta",
+    "Estendi il braccio con il manubrio verso il piede opposto, ruotando il busto mentre lo fai",
+    "Torna alla posizione di partenza e ripeti dall'altro lato",
+    "Continua alternando i lati per il numero di ripetizioni desiderato"
+  ],
+  "sourceHash": {
+    "name": "286f8fa845668d0586daa2753c1d00953031d5ab70e1639a1a18a3c1d063b26b",
+    "instructions": "851a507b06d0cac3ca10347dec1da14c143939c530434017e29efe4c64d729b9"
+  }
+}

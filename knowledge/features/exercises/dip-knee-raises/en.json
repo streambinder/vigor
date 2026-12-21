@@ -1,0 +1,30 @@
+{
+  "id": "dip-knee-raises",
+  "name": "Dip Knee Raises",
+  "equipment": [
+    "dip bars"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Support your body on dip bars with arms extended",
+    "Raise bent knees toward chest",
+    "Lower legs back down with control",
+    "Keep upper body stable throughout"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

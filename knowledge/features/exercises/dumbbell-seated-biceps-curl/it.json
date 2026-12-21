@@ -1,0 +1,16 @@
+{
+  "name": "Curl per bicipiti da seduto con manubri",
+  "instructions": [
+    "Siediti su una panca con i piedi piatti sul pavimento e tieni un manubrio in ciascuna mano, palmi rivolti in alto.",
+    "Mantieni la schiena dritta e i gomiti stretti vicino al busto.",
+    "Espira e solleva i manubri verso le spalle senza far oscillare i pesi, contraendo i bicipiti.",
+    "Fai una pausa e contrai in alto, poi inspira e abbassa lentamente i manubri tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "manubrio seduto bicipiti curl"
+  ],
+  "sourceHash": {
+    "name": "6b48ac041d903b1d648b4092eca6ab3b3fbcd20e1500345d19aa8165a34cb800",
+    "instructions": "a60626416e6f462ab899bbfd723e2c0193551d0a8ff2772120e0c9f3c8e5a85f"
+  }
+}

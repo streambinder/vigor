@@ -1,0 +1,18 @@
+{
+  "name": "Sentadilla sin peso",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, dedos de los pies ligeramente hacia fuera.",
+    "Empuja las caderas hacia atrás y flexiona las rodillas para bajar a una sentadilla, empujando las rodillas hacia fuera sobre los dedos de los pies.",
+    "Mantén el pecho erguido, el core activado y el peso en todo el pie.",
+    "Empuja con los talones para volver a ponerte de pie."
+  ],
+  "aliases": [
+    "aria squat",
+    "sentadillas",
+    "sentadilla"
+  ],
+  "sourceHash": {
+    "name": "a43f41a7c868f6261150a8d92b88a6940c2c17791a52b47d64d53ec8f45196b0",
+    "instructions": "2a56f1edc28d442841e9adc792dbd933659df45da21b64dca34c70c1a0f39ea6"
+  }
+}

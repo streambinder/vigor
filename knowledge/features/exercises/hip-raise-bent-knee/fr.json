@@ -1,0 +1,17 @@
+{
+  "name": "Relevé de hanches (genoux fléchis)",
+  "instructions": [
+    "S'allonger à plat sur le dos avec les genoux fléchis et les pieds à plat au sol",
+    "Placer les mains le long du corps, paumes vers le bas",
+    "Engager la sangle abdominale et les fessiers, puis lever les hanches du sol jusqu'à ce que le corps forme une ligne droite des genoux aux épaules",
+    "Faire une pause un instant en haut, puis descendre lentement les hanches pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "hanche élévation fléchi genou"
+  ],
+  "sourceHash": {
+    "name": "4f69714e1e68b5fc10e125f5be403e638f0dba43d6659f7b11b0bade91a12520",
+    "instructions": "0a8003f43d92cddb2ed4e108c23edb245ae4192b777bb0da61c29f1c81daf4f9"
+  }
+}

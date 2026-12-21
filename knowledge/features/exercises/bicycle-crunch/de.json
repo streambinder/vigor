@@ -1,0 +1,16 @@
+{
+  "name": "Bicycle Crunch",
+  "instructions": [
+    "Liege auf deinem Rücken mit Händen hinter deinem Kopf",
+    "Hebe Schultern vom Boden ab",
+    "Bringe ein Knie zur Brust, während du den gegenüberliegenden Ellenbogen dazu drehst",
+    "Wechsle die Seiten in einer Radfahrbewegung ab"
+  ],
+  "aliases": [
+    "Fahrrad Crunch"
+  ],
+  "sourceHash": {
+    "name": "611b1b4d4875e6f0332e60b3555b13d59517f4b6024488c7f4693d6feb89c00f",
+    "instructions": "2bb9f0c806593f47102be18bca051aeb5db9e9ac2649e8e677f0467e4d45c956"
+  }
+}

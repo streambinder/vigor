@@ -1,0 +1,16 @@
+{
+  "name": "Redressement sur le Ventre",
+  "instructions": [
+    "Allongez-vous face au sol, les mains à côté des épaules",
+    "Poussez le haut du corps vers le haut en gardant les hanches au sol",
+    "Étendez la colonne vertébrale en extension",
+    "Tenez brièvement et abaissez"
+  ],
+  "aliases": [
+    "ventral développé haut"
+  ],
+  "sourceHash": {
+    "name": "911386c006d1802ec6fc0776b71b4970db8e76feeebf2ec29c3a19cd1fe985b5",
+    "instructions": "afe3a8a7d35ef0c0470ae768ab5cd1b0dabddf828f5d6f5ec6fa1c90f872f7a9"
+  }
+}

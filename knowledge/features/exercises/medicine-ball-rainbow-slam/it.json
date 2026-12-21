@@ -1,0 +1,13 @@
+{
+  "name": "Rainbow slam con palla medica",
+  "instructions": [
+    "Tieni la palla sopra la testa da un lato",
+    "Fai descrivere alla palla un arco sopra la testa e schiantala dall'altro lato",
+    "Raccoglila e inverti l'arco",
+    "Continua alternando i lati"
+  ],
+  "sourceHash": {
+    "name": "1098df03a1177ddabdc3c081c0a75af391c7171018f08b6cea51955cee9e1a0c",
+    "instructions": "15623846cfe450d4483d4eda59988b1c93fbe6392b1b2f0d5d394297edf6937b"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "V-Up con balón medicinal",
+  "instructions": [
+    "Túmbate plano sujetando el balón por encima de la cabeza",
+    "Levanta simultáneamente las piernas y el torso",
+    "Toca los pies con el balón en la parte superior",
+    "Baja con control"
+  ],
+  "aliases": [
+    "balón medicinal balón v arriba"
+  ],
+  "sourceHash": {
+    "name": "a04c545be609e4bef0b751ad56968b3250cd81c2d5ceb6d397c1308aa529ec0b",
+    "instructions": "de3d7b9d90ce0dcf484118b8e5e2d2a443c906e3e744c2bbcb7064f08d7d86b3"
+  }
+}

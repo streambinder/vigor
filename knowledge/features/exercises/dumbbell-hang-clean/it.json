@@ -1,0 +1,16 @@
+{
+  "name": "Hang clean con manubri",
+  "instructions": [
+    "Tieni i manubri in posizione hang.",
+    "Esplodi con le anche mentre fai una scrollata e tiri i manubri alle spalle.",
+    "Ricevili in posizione front rack con i gomiti alti.",
+    "Torna in posizione hang e ripeti."
+  ],
+  "aliases": [
+    "manubrio sospensione girata"
+  ],
+  "sourceHash": {
+    "name": "713543c59d27592087c9e002b83cfed439151a8d9ea4b178ecea7b1c6d18a84c",
+    "instructions": "0ba8eea03fdef50a35c5769080c4ceba49dbac4d18b1fe0417023f8a7cdf42eb"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Extension mollets debout à une jambe haltère",
+  "instructions": [
+    "Tenez-vous debout sur le bord d'un step ou d'une plateforme avec vos orteils sur le step et vos talons dans le vide.",
+    "Tenez un haltère dans une main et placez votre autre main sur un mur ou une rampe pour vous soutenir.",
+    "Levez votre talon aussi haut que possible, en soulevant votre corps sur vos orteils.",
+    "Faites une pause et contractez fort en haut, puis contrôlez la descente en abaissant lentement votre talon sous le step dans un étirement complet.",
+    "Passez à l'autre jambe et répétez."
+  ],
+  "aliases": [
+    "haltère unilatéral jambe mollet élévation"
+  ],
+  "sourceHash": {
+    "name": "a9f2725dd03bf2c8f1e055d442f531b34296ecbfe1679a9e833366dccceed92d",
+    "instructions": "103b95a043ab29c285603feb767e1c97fa1afd4b89cf982b6123a21126bf875d"
+  }
+}

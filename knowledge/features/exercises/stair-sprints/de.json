@@ -1,0 +1,13 @@
+{
+  "name": "Treppen-Sprints",
+  "instructions": [
+    "Finde eine Treppe oder Stadiontreppe",
+    "Sprinte die Treppe hinauf und nimm jede Stufe oder jede zweite",
+    "Gehe zur Erholung hinunter",
+    "Wiederhole für die gewünschten Intervalle"
+  ],
+  "sourceHash": {
+    "name": "7dd77dbecd1155fb04ec2bc3d0d1ef73fcac49a94a1df96b875d440a59540a5c",
+    "instructions": "a0d1716929a2c2aae6513caddaa6535f3a2f81bd51fab351dbc42b1c5b0ef20c"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Afundo lateral com halteres",
+  "instructions": [
+    "Segure halteres ao lado do corpo ou no peitoral.",
+    "Dê um passo largo para um lado em um afundo lateral, mantendo o tronco ereto e o joelho da perna que flexiona sobre o tornozelo.",
+    "Empurre de volta à posição inicial.",
+    "Alterne os lados."
+  ],
+  "aliases": [
+    "halter lateral avanço"
+  ],
+  "sourceHash": {
+    "name": "aa88e25511c4dc243fe71856fce4f54796505d3e81e39db7f2b91f805a02af17",
+    "instructions": "4f3ccea409d7ecd28d43997c8e5d2bc7ef6fe3b486a96d772e83e4d99b7fc35a"
+  }
+}

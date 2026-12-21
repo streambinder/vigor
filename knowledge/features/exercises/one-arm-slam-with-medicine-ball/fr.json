@@ -1,0 +1,17 @@
+{
+  "name": "Slam à un bras (avec medecine ball)",
+  "instructions": [
+    "Debout, les pieds écartés à largeur d'épaules, en tenant le medecine ball d'une main devant votre taille",
+    "Fléchissez légèrement les genoux et engagez votre sangle abdominale",
+    "Levez le medecine ball au-dessus de la tête, en tendant complètement le bras",
+    "Claquez avec force le medecine ball au sol, en utilisant votre sangle abdominale et vos épaules pour générer de la puissance",
+    "Attrapez le medecine ball au rebond et répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "un bras claquement médecine-ball ballon"
+  ],
+  "sourceHash": {
+    "name": "7d76769f16d9b935f2fe4d2f6611ad3596b8fcd7785dd8f7cb0990343d99724f",
+    "instructions": "f39e028dafa3358766856b5288056d46b5b04160964ce5199b8cef951f488c3f"
+  }
+}

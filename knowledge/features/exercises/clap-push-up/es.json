@@ -1,0 +1,16 @@
+{
+  "name": "Flexión con palmada",
+  "instructions": [
+    "Empieza en una posición de plancha alta con tus manos ligeramente más anchas que a la anchura de los hombros y tu cuerpo en línea recta.",
+    "Baja tu cuerpo hacia el suelo flexionando tus codos a 45 grados, manteniendo tu core activado, hasta que tu pecho toque el suelo.",
+    "Empuja a través de tus palmas explosivamente para propulsar tu cuerpo fuera del suelo.",
+    "Mientras estás en el aire, da una palmada con tus manos antes de aterrizar de vuelta en la posición inicial."
+  ],
+  "aliases": [
+    "palmada empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "2b06dfca21e13eb9d5312186a40161090486972b0492a2e0393d4a41daa39542",
+    "instructions": "8f2e794bba22d4b9a69d877760f11bb01d89bb6bd6bdced9be19a39ac40fb9e8"
+  }
+}

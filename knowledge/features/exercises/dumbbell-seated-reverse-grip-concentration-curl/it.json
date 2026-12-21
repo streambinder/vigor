@@ -1,0 +1,18 @@
+{
+  "name": "Curl di concentrazione da seduto con manubrio a presa inversa",
+  "instructions": [
+    "Siediti su una panca con i piedi piatti sul pavimento e tieni un manubrio in una mano, palmo rivolto in alto.",
+    "Appoggia il gomito all'interno della coscia, appena sopra il ginocchio.",
+    "Mantenendo la parte superiore del braccio ferma, espira e fai curl con il manubrio verso la spalla senza oscillare il peso.",
+    "Pausa per un momento in alto, contraendo i bicipiti.",
+    "Inspira e abbassa lentamente il manubrio tornando alla posizione di partenza.",
+    "Cambia braccio e ripeti."
+  ],
+  "aliases": [
+    "manubrio seduto inverso presa concentrazione curl"
+  ],
+  "sourceHash": {
+    "name": "5d598afc340acba67c8b2bf115cd4cad5ee1fab3c9ccf26ec047228acc7b732b",
+    "instructions": "df885922dfffd7537edca4038dbc268a7318b05e94e5fac1bfd0b3dd3f99f7b5"
+  }
+}

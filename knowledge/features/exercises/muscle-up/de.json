@@ -1,0 +1,17 @@
+{
+  "name": "Muscle-up",
+  "instructions": [
+    "Hänge an einer Klimmzugstange mit deinen Handflächen von dir weg gerichtet und deinen Armen vollständig gestreckt.",
+    "Spanne deinen Core an und ziehe dich explosiv aus dem Dead Hang zur Stange, wobei deine Brust führt.",
+    "Bringe deine Hände oben über die Stange, sodass deine Handflächen zu dir zeigen.",
+    "Ziehe weiter, bis deine Brust über der Stange ist und deine Arme vollständig gebeugt sind.",
+    "Senke dich langsam zurück in die Startposition ab."
+  ],
+  "aliases": [
+    "muscle hoch"
+  ],
+  "sourceHash": {
+    "name": "dd1057fcea51a6129d86c0b7b1856fafbf86b43b81770cbe11a1a7cf15244817",
+    "instructions": "571d5e5d3163169c82f27f13e6fc2816c814ba9c2d8fd632a6c9525acdddc6bb"
+  }
+}

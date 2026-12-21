@@ -1,0 +1,17 @@
+{
+  "name": "Flexión con toque de hombro",
+  "instructions": [
+    "Comienza en una posición de plancha alta con las manos ligeramente más anchas que a la anchura de los hombros y tu cuerpo en línea recta desde la cabeza hasta los talones.",
+    "Baja tu cuerpo flexionando los codos, manteniéndolos cerca de los lados del cuerpo a unos 45 grados, hasta que tu pecho toque el suelo.",
+    "Al empujar de vuelta hacia arriba, levanta tu mano derecha del suelo y toca tu hombro izquierdo.",
+    "Vuelve a apoyar tu mano derecha en el suelo y repite la flexión, esta vez levantando tu mano izquierda y tocando tu hombro derecho.",
+    "Continúa alternando toques de hombro con cada repetición de flexión, manteniendo un core estable y evitando una rotación excesiva de las caderas en todo momento."
+  ],
+  "aliases": [
+    "hombro toque empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "c4b76cfb60821f4b63f42f308511203e636df0f7e39c33e048141cd6e89be060",
+    "instructions": "cca55bcc2d69dcfcad06fffe60818efa5924a4c82af04ad4e35c312a4c206846"
+  }
+}

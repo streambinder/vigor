@@ -1,0 +1,16 @@
+{
+  "name": "Alzate frontali da seduto con manubri",
+  "instructions": [
+    "Siediti su una panca con i piedi piatti sul pavimento e un manubrio in ciascuna mano, appoggiato sulle cosce.",
+    "Mantieni la schiena dritta e il core contratto.",
+    "Solleva i manubri davanti a te con i palmi rivolti in basso e le braccia leggermente flesse, senza far oscillare i pesi, finché sono all'altezza delle spalle.",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente i manubri tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "manubrio seduto frontale alzata"
+  ],
+  "sourceHash": {
+    "name": "a3e1529fc1de471d1ab191cf66e0648433e32560493a8d1fcd063481dc08ab58",
+    "instructions": "c58bdb3b2ee81c1b1429179b79e217f74144225ff94cd2f1e8de7d59dfb649e2"
+  }
+}

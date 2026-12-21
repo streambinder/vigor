@@ -1,0 +1,16 @@
+{
+  "name": "Curl per bicipiti waiter con manubri",
+  "instructions": [
+    "Stai in piedi dritto con un manubrio in ciascuna mano, palmi rivolti in avanti.",
+    "Mantieni la parte superiore delle braccia vicino al corpo e i gomiti stretti al corpo e bloccati lungo i fianchi.",
+    "Fai lentamente il curl dei manubri verso le spalle, mantenendo i polsi dritti e senza oscillare i pesi.",
+    "Fai una pausa per un momento in alto e contrai, poi abbassa lentamente i manubri tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "manubrio waiter bicipiti curl"
+  ],
+  "sourceHash": {
+    "name": "80be1249555bf7d26387908933650bf7805b0db62289d92adb1187800da7b6fc",
+    "instructions": "2b84b34e70ad99e02c51f6e92545a11bdb80d2f46bce1fac1d39f562e14842a0"
+  }
+}

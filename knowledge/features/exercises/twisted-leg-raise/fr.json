@@ -1,0 +1,19 @@
+{
+  "name": "Relevé de jambes avec rotation",
+  "instructions": [
+    "S'allonger à plat sur le dos, jambes tendues et bras le long du corps",
+    "Placer les mains sous les fessiers pour le soutien",
+    "Engager les abdos et soulever les deux jambes du sol, en les gardant tendues",
+    "En soulevant les jambes, tourner les hanches d'un côté, en amenant les jambes vers l'épaule opposée",
+    "Pause un instant en haut, puis abaisser lentement les jambes pour revenir à la position de départ",
+    "Répéter le mouvement, cette fois en tournant les hanches de l'autre côté",
+    "Continuer en alternant les côtés pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "tordu jambe élévation"
+  ],
+  "sourceHash": {
+    "name": "80b5f1212ae8292cec1f76a4c84d085055efc893dc2ed02bd2f6163f6893dd7d",
+    "instructions": "c7041f298e9c82b9fc8c13e310dc3b7faf5bd7df5a230b49256ca7bbcdf16cb7"
+  }
+}

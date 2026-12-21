@@ -1,0 +1,16 @@
+{
+  "name": "Extension terminale du genou avec élastique",
+  "instructions": [
+    "Ancre l'élastique derrière le genou en position debout",
+    "Commence avec le genou légèrement plié",
+    "Tends complètement le genou contre la résistance",
+    "Plie le genou de façon contrôlée"
+  ],
+  "aliases": [
+    "élastique terminal genou extension"
+  ],
+  "sourceHash": {
+    "name": "b0096e7635a1bab2bbaf89aa0e1ade5098a49aaa1cc03fef3f6a13a7dd8314b4",
+    "instructions": "093a154207b3880a16d7028d36f59e34241ced1c7c3de50975136d043f350237"
+  }
+}

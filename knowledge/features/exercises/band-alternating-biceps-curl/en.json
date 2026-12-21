@@ -1,0 +1,30 @@
+{
+  "id": "band-alternating-biceps-curl",
+  "name": "Band Alternating Biceps Curl",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and hold the band with an underhand grip, palms facing up.",
+    "Keep your elbows pinned at your sides and slowly curl one arm up toward your shoulder without swinging, squeezing your biceps at the top.",
+    "Lower the arm back down to the starting position and repeat with the other arm.",
+    "Continue alternating arms."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Squat rowing avec élastique",
+  "instructions": [
+    "Fixe l'élastique à un point d'ancrage solide à hauteur de la taille.",
+    "Tiens-toi face au point d'ancrage, pieds écartés à largeur d'épaules, en tenant les poignées paumes face à face et bras tendus devant toi.",
+    "Plie les genoux et descends en squat, en poussant les genoux vers l'extérieur au-dessus des orteils, dos droit, poitrine sortie et sangle abdominale gainée.",
+    "Depuis la position de squat, tire les poignées de l'élastique vers le corps, en rapprochant les omoplates.",
+    "Fais une pause un instant en haut, puis relâche lentement la tension, pousse dans tout le pied et reviens à la position de départ."
+  ],
+  "aliases": [
+    "élastique squat tirage"
+  ],
+  "sourceHash": {
+    "name": "b2672cf6f56b883909cd858eb392bcf62bdc0cb044a9b13f3260d7b0f210408d",
+    "instructions": "4213756992ea7dc717860851367845bd63286ab475b515aec5305fa02c37141a"
+  }
+}

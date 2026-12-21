@@ -1,0 +1,30 @@
+{
+  "id": "dumbbell-full-can-lateral-raise",
+  "name": "Dumbbell Full Can Lateral Raise",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a dumbbell in each hand with your palms facing your body.",
+    "Keep your back straight and engage your core.",
+    "Raise your arms out to the sides, leading with your elbows rather than your hands and keeping a slight bend in your elbows, until they reach shoulder height and are parallel to the ground.",
+    "Pause for a moment at the top, then control the descent as you slowly lower your arms back to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "medicine-ball-chest-pass",
+  "name": "Medicine Ball Chest Pass",
+  "equipment": [
+    "medicine ball"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders",
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding the medicine ball at chest level",
+    "Extend your arms forward, pushing the medicine ball away from your chest with force",
+    "As you release the ball, follow through with your arms and torso, transferring your weight from your back foot to your front foot",
+    "Catch the ball as it rebounds off the wall or partner, and immediately repeat the movement",
+    "Continue for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

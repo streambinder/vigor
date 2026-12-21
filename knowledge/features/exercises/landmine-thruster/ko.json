@@ -1,0 +1,16 @@
+{
+  "name": "랜드마인 쓰러스터",
+  "instructions": [
+    "바벨을 프론트 랙으로 어깨에 잡으세요",
+    "가슴을 편 상태로 스쿼트로 내려가세요",
+    "밀어 올리고 바를 머리 위로 미세요",
+    "바를 어깨로 내리고 반복하세요"
+  ],
+  "aliases": [
+    "landmine 쓰러스터"
+  ],
+  "sourceHash": {
+    "name": "978afc16b59604ce86247a3786903a9a17becfaabbe5a6ebde3fc2695a2e458c",
+    "instructions": "05eea9ddc2db6d3b21f292976c15efe115f8c59295fd45ed4b13a6d3e6b14770"
+  }
+}

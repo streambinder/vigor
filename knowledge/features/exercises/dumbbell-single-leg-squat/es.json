@@ -1,0 +1,18 @@
+{
+  "name": "Sentadilla a una pierna con mancuernas",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, sosteniendo una mancuerna en cada mano, y activa el core para el equilibrio.",
+    "Extiende una pierna hacia adelante y mantenla fuera del suelo durante todo el ejercicio.",
+    "Flexiona tu pierna de apoyo y controla el descenso lentamente, bajando tu cuerpo como si te sentaras hacia atrás en una silla con tu rodilla apoyada siguiendo la dirección de los dedos de los pies.",
+    "Mantén el pecho erguido y la espalda recta.",
+    "Haz una pausa por un momento en la parte inferior, luego empuja con tu talón para volver a la posición inicial.",
+    "Cambia de pierna y repite."
+  ],
+  "aliases": [
+    "mancuerna unilateral pierna sentadilla"
+  ],
+  "sourceHash": {
+    "name": "371a0ef78962bf5663ed80252c03af47772fb9650a8a08e156ddb3fd678daaf8",
+    "instructions": "87d3f1883af17a9d06bbacdadc43162df86cb7770738bad72a5e5b4adaed421c"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "assisted-prone-hamstring",
+  "name": "Assisted Prone Hamstring",
+  "equipment": [
+    "partner"
+  ],
+  "type": "special",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Lie face down on a mat or bench with your legs fully extended",
+    "Have a partner or use a resistance band to secure your ankles",
+    "Engage your hamstrings and lift your legs towards your glutes, keeping your knees straight",
+    "Pause for a moment at the top, then slowly lower your legs back down to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "either"
+}

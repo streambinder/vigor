@@ -1,0 +1,17 @@
+{
+  "name": "Extension mollets debout",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules, orteils pointés vers l'avant.",
+    "Montez sur les orteils, en levant les talons le plus haut possible, et contractez fort.",
+    "Tenez la position un instant.",
+    "Contrôlez la descente sans rebondir, en descendant lentement les talons jusqu'à un étirement complet en bas."
+  ],
+  "aliases": [
+    "debout mollet élévation",
+    "mollets"
+  ],
+  "sourceHash": {
+    "name": "213fa86c35bc4ae94993dd201c53f5e4ab28df1c725b7692061562f6182308e9",
+    "instructions": "e7f167d4a948ebec9eceeb8478c374dd873598869ce5f1886d2d9524834a00d5"
+  }
+}

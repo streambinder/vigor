@@ -1,0 +1,20 @@
+{
+  "name": "Puxada alta com um braço na máquina de polia",
+  "instructions": [
+    "Prenda uma manopla única a uma máquina de polia alta.",
+    "Fique em pé de frente para a máquina com os pés afastados na largura dos ombros e incline-se levemente para trás.",
+    "Segure a manopla com pegada por cima e estenda totalmente o braço.",
+    "Mantenha as costas retas e o core contraído.",
+    "Puxe a manopla para baixo em direção ao lado do corpo mantendo o cotovelo junto ao corpo.",
+    "Faça uma pausa por um momento na parte inferior do movimento, contraindo o dorsal.",
+    "Solte lentamente a manopla de volta à posição inicial.",
+    "Troque de lado e repita o exercício com o outro braço."
+  ],
+  "aliases": [
+    "cabo um braço puxada"
+  ],
+  "sourceHash": {
+    "name": "4e095920791df18756392c102edf5110c1748bd70ffb968b802b595bdbe4f3a0",
+    "instructions": "4a287a5cb4b25cd5ad4813e11e3f614c184ae5cdc4bab7e50971a7e275d488b4"
+  }
+}

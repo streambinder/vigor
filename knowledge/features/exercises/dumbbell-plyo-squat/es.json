@@ -1,0 +1,17 @@
+{
+  "name": "Sentadilla pliométrica con mancuernas",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, manteniendo una mancuerna en cada mano a los lados del cuerpo, con el pecho erguido y el core activado.",
+    "Baja el cuerpo a una sentadilla flexionando las rodillas y empujando las caderas hacia atrás, empujando las rodillas hacia afuera sobre los dedos de los pies.",
+    "Cuando llegues a la parte inferior de la sentadilla, empuja con todo el pie y sube explosivamente, saltando del suelo.",
+    "Mientras estás en el aire, cambia rápidamente la posición de los pies, aterrizando con el pie opuesto al frente.",
+    "Baja inmediatamente el cuerpo de nuevo a una sentadilla y repite el salto, cambiando los pies de nuevo y alternando con cada salto."
+  ],
+  "aliases": [
+    "mancuerna plyo sentadilla"
+  ],
+  "sourceHash": {
+    "name": "9a7f01035221b93d51249556b306632230dcf159a01992ada2189b98d71ce3d6",
+    "instructions": "ca07725d504079395ef3d113a2da516f28427e84d909ed3fdfa0a44687f70170"
+  }
+}

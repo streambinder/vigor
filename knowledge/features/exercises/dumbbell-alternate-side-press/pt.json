@@ -1,0 +1,16 @@
+{
+  "name": "Desenvolvimento lateral alternando com halteres",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, segurando um haltere em cada mão na altura dos ombros",
+    "Empurre um haltere acima da cabeça mantendo o outro haltere na altura dos ombros",
+    "Abaixe o haltere empurrado de volta à altura dos ombros enquanto empurra o outro haltere acima da cabeça",
+    "Continue alternando os lados pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter alternado lateral press"
+  ],
+  "sourceHash": {
+    "name": "83a1188d16d1463ad2590403e6d569e76322253d0abf9e7e85147fa46748ba92",
+    "instructions": "9f900d80c25b7374fe2c48536ed8a0649165de3a0763a5414f4d89e45999f42e"
+  }
+}

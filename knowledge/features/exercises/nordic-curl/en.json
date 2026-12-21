@@ -1,0 +1,31 @@
+{
+  "id": "nordic-curl",
+  "name": "Nordic Curl",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "core"
+  ],
+  "instructions": [
+    "Kneel with your ankles secured.",
+    "Keep your hips extended throughout the movement.",
+    "Lower your torso forward slowly with control.",
+    "Catch yourself and push back up to the start."
+  ],
+  "difficulty": 75,
+  "is_mobility": false,
+  "mode": "reps"
+}

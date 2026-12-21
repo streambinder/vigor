@@ -1,0 +1,16 @@
+{
+  "name": "Pompe avec maintien",
+  "instructions": [
+    "Commencer en position de pompe standard",
+    "Descendre le corps jusqu'en bas de la pompe",
+    "Tenir la position basse pendant le temps prescrit",
+    "Repousser pour revenir à la position de départ"
+  ],
+  "aliases": [
+    "gainage poussée haut"
+  ],
+  "sourceHash": {
+    "name": "2f4f5e08c24f4135c316e824d4de7265fa971050796b2deb65a65ee0c9ec7337",
+    "instructions": "fefc4869ca496d8a6c598be2b0552ae7a8c7c955c44c5b2157bc61cb74d27f6e"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Desenvolvimento Arnold com halteres",
+  "instructions": [
+    "Sente-se em um banco com encosto e segure um haltere em cada mão na altura dos ombros, com as palmas das mãos viradas para o corpo e os cotovelos flexionados. Trave o abdômen durante todo o movimento.",
+    "Empurre os halteres para cima, girando os punhos ao levantar para que as palmas das mãos fiquem viradas para a frente no topo e os braços fiquem totalmente estendidos.",
+    "Faça uma pausa por um momento no topo.",
+    "Abaixe lentamente os halteres de volta à posição inicial, controlando a rotação e a descida para que as palmas das mãos fiquem viradas para o corpo novamente."
+  ],
+  "aliases": [
+    "halter arnold press"
+  ],
+  "sourceHash": {
+    "name": "58cc51620df260feb95fa311e7ea2e9d34da811d7d0b2ad8e4573ac46eafbab2",
+    "instructions": "81a1b2a75762bdc3520b38290aea17fb53e036c0dc172ed9e07f3e7115f76b82"
+  }
+}

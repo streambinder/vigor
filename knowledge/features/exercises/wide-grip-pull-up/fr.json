@@ -1,0 +1,16 @@
+{
+  "name": "Traction prise large",
+  "instructions": [
+    "Se suspendre à une barre de traction en dead hang, paumes tournées loin du corps et mains plus écartées que la largeur d'épaules.",
+    "Engager la sangle abdominale et serrer les omoplates l'une contre l'autre.",
+    "Tirer le corps vers le haut vers la barre, en poussant les coudes vers le bas vers les hanches, jusqu'à ce que le menton soit au-dessus de la barre.",
+    "Abaisser le corps pour revenir à la position de départ avec contrôle."
+  ],
+  "aliases": [
+    "large prise traction haut"
+  ],
+  "sourceHash": {
+    "name": "80ceb85f143e9ffeeac03d9e39065d4928e9990e095d34c7cc6af307925708fd",
+    "instructions": "ca20c7f0ef19e12788806da34f3eafcb58ac38c46b4ab32fee71b75a471437bd"
+  }
+}

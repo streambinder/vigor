@@ -178,13 +178,17 @@ func ShuffleActivity(userID uuid.UUID, activityID string) (model.Activity, error
 		return model.Activity{}, ErrNoAlternativeFound
 	}
 
-	exerciseJSON, err := json.Marshal(newExercise)
+	var actorProfile model.Profile
+	_ = database.DB.First(&actorProfile, "user_id = ?", userID).Error
+	snapshot := newExerciseLocalizer(actorProfile.Language,
+		[]string{newExercise.ID}).localize(newExercise)
+	exerciseJSON, err := json.Marshal(snapshot)
 	if err != nil {
 		return model.Activity{}, err
 	}
 
 	activity.ExerciseID = newExercise.ID
-	activity.Name = newExercise.Name
+	activity.Name = snapshot.Name
 	activity.Detail = exerciseJSON
 	if err := database.DB.Save(&activity).Error; err != nil {
 		return model.Activity{}, err

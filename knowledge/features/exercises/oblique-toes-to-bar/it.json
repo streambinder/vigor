@@ -1,0 +1,16 @@
+{
+  "name": "Punte dei piedi alla sbarra obliquo",
+  "instructions": [
+    "Appenditi a una sbarra per trazioni con braccia completamente distese",
+    "Solleva le gambe con una torsione rotazionale",
+    "Tocca la sbarra con le punte dei piedi da un lato",
+    "Abbassa e alterna i lati"
+  ],
+  "aliases": [
+    "obliquo punte sbarra"
+  ],
+  "sourceHash": {
+    "name": "665cf346d08cb9e0c2a0501c57200143b96eda58931eb131e185184cc46feb96",
+    "instructions": "2d37e9e0a0094c5dec989f2d16cf286096657b062bf2dce9db843648075476e3"
+  }
+}

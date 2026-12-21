@@ -1,0 +1,35 @@
+{
+  "id": "cable-upright-row",
+  "name": "Cable Upright Row",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back",
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, knees slightly bent, and hold the cable attachment with an overhand grip.",
+    "Keep your back straight, chest tall, and core engaged throughout the exercise.",
+    "Pull the cable attachment straight up towards your chin, leading with your elbows.",
+    "Pause for a moment at the top, squeezing your shoulder blades together.",
+    "Slowly lower the cable attachment back down to the starting position, controlling the return."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

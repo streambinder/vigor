@@ -1,0 +1,30 @@
+{
+  "id": "shoulder-press-machine",
+  "name": "Shoulder Press Machine",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit in the shoulder press with the handles at your shoulders.",
+    "Brace your core and squeeze your glutes.",
+    "Press the handles straight up overhead.",
+    "Lower with control, keeping your core engaged."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

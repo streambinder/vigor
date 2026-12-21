@@ -1,0 +1,18 @@
+{
+  "name": "Einarmiges Schrägbankdrücken mit Kurzhantel",
+  "instructions": [
+    "Stelle die Schrägbank auf einen 45-Grad-Winkel ein.",
+    "Sitze auf der Bank mit deinem Rücken gegen das Polster, Füße flach auf dem Boden und Schulterblätter zurückgezogen.",
+    "Halte eine Kurzhantel in einer Hand im Obergriff und lege sie auf deine Schulter.",
+    "Drücke über deine Brust, um die Kurzhantel nach oben und weg von deinem Körper zu drücken, wobei du deinen Arm vollständig streckst.",
+    "Mache oben eine Pause für einen Moment und kontrolliere dann die Rückführung, während du die Kurzhantel langsam in die Startposition senkst.",
+    "Wiederhole für die gewünschten Wiederholungen und wechsle dann zum anderen Arm."
+  ],
+  "aliases": [
+    "Kurzhantel ein Arm schräg Brust Drücken"
+  ],
+  "sourceHash": {
+    "name": "09ce637d7a525e293b7fce734124b43fccd1087e8e3bb6639727385e36435a8d",
+    "instructions": "f9d6553bfcfb08dc8b8c07cf7af53d19a9a5c8ae40c3fea8661721775903b288"
+  }
+}

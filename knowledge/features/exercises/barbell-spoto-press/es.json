@@ -1,0 +1,16 @@
+{
+  "name": "Press Spoto con barra",
+  "instructions": [
+    "Baja la barra hasta 1-2 pulgadas por encima del pecho",
+    "Haz una pausa sin tocar el pecho",
+    "Empuja de nuevo hasta el bloqueo",
+    "Aumenta el tiempo bajo tensión"
+  ],
+  "aliases": [
+    "barra spoto press"
+  ],
+  "sourceHash": {
+    "name": "0cf28641c2ffa8e801c9d06bac7a0432669aa7a621f36cf764a8bad43eab5fae",
+    "instructions": "1d4a49b83131a54b7f73e7c4c5288915394da16a195fc8994e03c590adf58168"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "cable-seated-one-arm-concentration-curl",
+  "name": "Cable Seated One Arm Concentration Curl",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench with your feet flat on the floor and your back straight.",
+    "Hold a cable handle with one hand and place your elbow on the inside of your thigh, just above the knee.",
+    "Keep your upper arm stationary and curl the handle towards your shoulder while exhaling, without swinging the weight.",
+    "Pause for a moment at the top of the movement, squeezing your biceps.",
+    "Slowly lower the handle back to the starting position while inhaling.",
+    "Complete your repetitions, then switch arms."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

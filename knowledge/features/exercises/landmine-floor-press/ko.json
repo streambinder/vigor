@@ -1,0 +1,16 @@
+{
+  "name": "랜드마인 플로어 프레스",
+  "instructions": [
+    "바벨 끝을 가슴 위에 잡고 바닥에 누우세요",
+    "팔꿈치를 바닥으로 내리세요",
+    "바를 다시 위로 미세요",
+    "내내 코어에 힘을 준 상태를 유지하세요"
+  ],
+  "aliases": [
+    "landmine 플로어 프레스"
+  ],
+  "sourceHash": {
+    "name": "e38b1e04a983ce0ce21f4ccf4d2ffecd9e5d806a579ee057055b4bcfc48668a1",
+    "instructions": "ed8814423d15e76346b8262bc6676e623a2d74381d4d0a04644f1678b50555af"
+  }
+}

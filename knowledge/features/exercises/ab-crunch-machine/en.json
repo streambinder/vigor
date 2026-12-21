@@ -1,0 +1,30 @@
+{
+  "id": "ab-crunch-machine",
+  "name": "Ab Crunch Machine",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit in the machine with the pad at your chest.",
+    "Exhale as you crunch forward against the resistance.",
+    "Control the contraction.",
+    "Return with control."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

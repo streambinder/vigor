@@ -1,0 +1,16 @@
+{
+  "name": "Leg curl ischio-jambiers TRX",
+  "instructions": [
+    "Allongez-vous sur le dos avec les talons dans les sangles TRX.",
+    "Soulevez vos hanches du sol pour former un pont.",
+    "Ramenez vos talons vers vos fessiers et contractez fort en haut.",
+    "Tendez vos jambes."
+  ],
+  "aliases": [
+    "trx ischio-jambier curl"
+  ],
+  "sourceHash": {
+    "name": "8a06b3c3cdf33b4e4111fb3805af35755a5bf4ab750a2501472a93ea4e452990",
+    "instructions": "e8736647a79d4369db3da489cecbce1e4446a66d8d1b3b0f7048e17b50f49a8f"
+  }
+}

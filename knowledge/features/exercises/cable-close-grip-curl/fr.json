@@ -1,0 +1,19 @@
+{
+  "name": "Curl prise serrée à la poulie",
+  "instructions": [
+    "Fixez une barre droite à une poulie basse.",
+    "Tenez-vous debout face à la machine, les pieds écartés à largeur d'épaules et les genoux légèrement fléchis.",
+    "Saisissez la barre avec une prise en supination, les mains écartées à largeur d'épaules.",
+    "Gardez vos coudes collés le long du corps et le haut de vos bras immobile tout au long du mouvement.",
+    "Expirez et fléchissez la barre vers vos épaules sans balancer, en contractant vos biceps.",
+    "Faites une pause en haut, en contractant fort vos biceps.",
+    "Inspirez et abaissez lentement la barre jusqu'à la position de départ, en tendant complètement vos bras."
+  ],
+  "aliases": [
+    "poulie serré prise curl"
+  ],
+  "sourceHash": {
+    "name": "9a9da3af6559680fe83b472dc767d87f9212f415caafb7e75b9c167867263689",
+    "instructions": "644a973ade4897a32618ec40b6957e5271a74f6a71540bdbacb2a713bcf6e164"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Elevación de gemelos de pie con barra",
+  "instructions": [
+    "Colócate de pie con los pies a la anchura de los hombros y coloca una barra sobre la parte superior de la espalda.",
+    "Levanta los talones del suelo tan alto como sea posible, usando solo los dedos de los pies.",
+    "Haz una pausa en la parte superior y aprieta.",
+    "Baja lentamente los talones con control de nuevo a la posición inicial, alcanzando un estiramiento completo en la posición inferior."
+  ],
+  "aliases": [
+    "barra de pie pantorrilla elevación"
+  ],
+  "sourceHash": {
+    "name": "6106d74bb6b500c69c88c9b6910ed17c57fc4c562fb437109169a760b5c7bcf0",
+    "instructions": "88e09d68ae44fa626b036a505462543cf4ad8e2a157227b52a3748107d6fa04a"
+  }
+}

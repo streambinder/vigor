@@ -1,0 +1,18 @@
+{
+  "name": "Rowing penché à la machine Smith",
+  "instructions": [
+    "Régler la barre de la machine Smith à hauteur des hanches.",
+    "Se tenir debout face à la barre, pieds écartés à largeur d'épaules.",
+    "Fléchir légèrement les genoux et faire la charnière aux hanches vers l'avant, en gardant le dos droit.",
+    "Saisir la barre en prise en pronation, mains légèrement plus larges que la largeur d'épaules.",
+    "Tirer la barre vers le bas des pectoraux, en contractant fort les omoplates l'une contre l'autre.",
+    "Marquer une pause en haut, puis descendre lentement la barre jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "smith fléchi tirage"
+  ],
+  "sourceHash": {
+    "name": "6a4adfa2e38faca0ea66c39508315a9f33c8559b3452f1b0cbbf366da9900edb",
+    "instructions": "f2f0579a634cc75bd0e352fa8acd84f25471b668893af08c4a3e47ea4e854afa"
+  }
+}

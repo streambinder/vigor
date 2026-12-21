@@ -1,0 +1,31 @@
+{
+  "id": "cable-woodchop-high-to-low",
+  "name": "Cable Woodchop High to Low",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Set cable to high position",
+    "Stand sideways to machine gripping handle with both hands",
+    "Pull diagonally down across body to opposite hip",
+    "Control return and repeat"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

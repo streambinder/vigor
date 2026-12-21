@@ -1,0 +1,19 @@
+{
+  "name": "Ponte - Mountain climber (incrociato)",
+  "instructions": [
+    "Parti in posizione di plank alto con le mani direttamente sotto le spalle e il corpo in linea dritta",
+    "Attiva il core e solleva il piede destro dal pavimento, portando il ginocchio destro verso il gomito sinistro",
+    "Riporta il piede destro alla posizione di partenza e ripeti il movimento con il piede sinistro verso il gomito destro",
+    "Continua alternando i lati, muovendoti a ritmo controllato",
+    "Mantieni le anche in linea ed evita di sollevarle troppo o di lasciarle cedere troppo in basso",
+    "Mantieni un ritmo respiratorio regolare per tutto l'esercizio",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "ponte mountain climber incrociato corpo"
+  ],
+  "sourceHash": {
+    "name": "db58059c837152acac6bc27b770f218b7034e2dbba1815d19743bfa5c49123c4",
+    "instructions": "e56d5647290f83c77b74c7b56424bcd0435989e1f75f0c03f03c5064d689360d"
+  }
+}

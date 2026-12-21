@@ -1,0 +1,18 @@
+{
+  "name": "Twist assis avec barre",
+  "instructions": [
+    "Asseyez-vous sur un banc plat, les pieds à plat au sol et les genoux fléchis",
+    "Tenez une barre à deux mains devant les pectoraux, en gardant les coudes légèrement fléchis",
+    "Engagez la sangle abdominale et tournez lentement le torse d'un côté, en gardant le dos droit",
+    "Faites une pause un instant à la fin de la rotation, puis tournez lentement pour revenir à la position de départ",
+    "Répétez la rotation de l'autre côté",
+    "Continuez en alternance des côtés pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "barre assis rotation"
+  ],
+  "sourceHash": {
+    "name": "abf240fb7ce5d29a679c9bcc45bbc02f519d677be6d4c38a4d3e5c61be85a87d",
+    "instructions": "9c3d3e0bb45ed287cb68822faae91adcacc6adae2f936bf968fb2e9218b6bfc2"
+  }
+}

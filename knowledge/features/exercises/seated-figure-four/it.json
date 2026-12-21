@@ -1,0 +1,16 @@
+{
+  "name": "Figura a quattro da seduto",
+  "instructions": [
+    "Siediti su una sedia con una caviglia incrociata sopra il ginocchio opposto",
+    "Premi delicatamente verso il basso sul ginocchio sollevato",
+    "Inclinati leggermente in avanti per uno stretching più profondo",
+    "Mantieni e cambia lato"
+  ],
+  "aliases": [
+    "seduto figura quattro"
+  ],
+  "sourceHash": {
+    "name": "dc950deaf636cd6865b5bedaff38b4ffd1ec896061bcd620beea872a7bbc6e35",
+    "instructions": "cccd60a394f24588bac151265667e4c8e19d5f33bc133795fa25c1d2442797c6"
+  }
+}

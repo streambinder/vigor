@@ -1,0 +1,16 @@
+{
+  "name": "Agachamento Pêndulo",
+  "instructions": [
+    "Posicione-se na máquina de agachamento pêndulo.",
+    "Agache seguindo o arco da máquina, empurrando os joelhos para fora sobre os dedos dos pés.",
+    "Mantenha o peito alto e o abdômen travado durante todo o movimento.",
+    "Empurre com todo o pé para voltar ao início."
+  ],
+  "aliases": [
+    "pêndulo agachamento"
+  ],
+  "sourceHash": {
+    "name": "3364c146480ec2c9e45f66474453d938aba2c8b977955aaeee3ed89ba800c810",
+    "instructions": "27af137f1b748cf6f078e7c65caffd1f4eb876a62a0bb79adedf3f8e478bb844"
+  }
+}

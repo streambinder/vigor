@@ -1,0 +1,19 @@
+{
+  "name": "Torção da coluna",
+  "instructions": [
+    "Sente-se no chão com as pernas estendidas na frente de você",
+    "Dobre os joelhos e coloque os pés retos no chão, afastados na largura do quadril",
+    "Coloque as mãos atrás da cabeça com os cotovelos apontando para fora",
+    "Contraia o abdômen e gire lentamente o torso para a direita, trazendo o cotovelo direito em direção ao joelho esquerdo",
+    "Faça uma pausa por um momento no fim da torção, depois volte lentamente à posição inicial",
+    "Repita a torção para o lado esquerdo, trazendo o cotovelo esquerdo em direção ao joelho direito",
+    "Continue alternando os lados pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "coluna rotação"
+  ],
+  "sourceHash": {
+    "name": "8e6f6646980e3fcc4498942f6f1c39ab690dbdfe4a6bb323aec7cf2b0d586fa3",
+    "instructions": "e7d20439b968b51a24a088e4f3b1c9b0c3390f67d72e010388a9917c0fcd40bc"
+  }
+}

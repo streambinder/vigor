@@ -1,0 +1,16 @@
+{
+  "name": "Fondo en banco en el suelo",
+  "instructions": [
+    "Siéntate en el borde de un banco o silla con las manos agarrando el borde, los dedos apuntando hacia adelante.",
+    "Desliza los glúteos fuera del banco, soportando tu peso con las manos.",
+    "Baja el cuerpo flexionando los codos, manteniéndolos hacia atrás, hasta que los brazos estén paralelo al suelo.",
+    "Empújate hacia arriba hasta la posición inicial estirando los brazos."
+  ],
+  "aliases": [
+    "banco fondos suelo"
+  ],
+  "sourceHash": {
+    "name": "f5254f52c761231bc70cbe843c107716ebbf2b4b2209da9c2eeb4fe089fb7660",
+    "instructions": "b53685b470640f4e9d7b3c43bb0e0e981b144421381708ef73dfcd6e869044e0"
+  }
+}

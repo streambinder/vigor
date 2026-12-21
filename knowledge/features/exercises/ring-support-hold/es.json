@@ -1,0 +1,16 @@
+{
+  "name": "Mantenimiento de apoyo en anillas",
+  "instructions": [
+    "Agarra las anillas y empuja hasta el apoyo con los brazos rectos",
+    "Gira las anillas ligeramente hacia fuera para mayor estabilidad",
+    "Mantén la posición con el cuerpo recto",
+    "Mantén durante el tiempo deseado"
+  ],
+  "aliases": [
+    "anilla apoyo isométrico"
+  ],
+  "sourceHash": {
+    "name": "d935bb2236d83830a31e5be16fc27f5f2bbe33a01dbe35790303a6e29f29872c",
+    "instructions": "8e55fc7f76c9b515fcd8260c600c5fefba7ca08092f92cf9e53f8534a2479789"
+  }
+}

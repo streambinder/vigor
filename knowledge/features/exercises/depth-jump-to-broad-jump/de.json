@@ -1,0 +1,17 @@
+{
+  "name": "Depth Jump zum Weitsprung aus dem Stand",
+  "instructions": [
+    "Stehe auf einer stabilen Box oder Plattform, Zehen nahe der Kante",
+    "Steige von der Box ab und lande weich auf beiden Füßen mit gebeugten Knien",
+    "Explodiere sofort bei der Landung nach vorne in einen maximalen Weitsprung aus dem Stand",
+    "Lande weich mit gebeugten Knien und fange den Aufprall ab",
+    "Gehe zurück zur Box und wiederhole für die gewünschten Reps"
+  ],
+  "aliases": [
+    "tief Sprung breit Sprung"
+  ],
+  "sourceHash": {
+    "name": "d72aca18d248326a136984e0625dbad4510b45fc44ffe8b7c765d1efe5187061",
+    "instructions": "e22ead1391711a4b84d63d44b2499db9281d98991209f1937647ad3fcb9fa687"
+  }
+}

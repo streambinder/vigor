@@ -1,0 +1,18 @@
+{
+  "name": "Elevação Lateral Inclinada com Um Braço com Haltere",
+  "instructions": [
+    "Sente-se em um banco inclinado com um haltere em uma mão, apoiando-o na coxa.",
+    "Incline-se para a frente e posicione o braço superior contra a parte interna da coxa.",
+    "Levante o haltere para a lateral, liderando com o cotovelo em vez da mão, mantendo o braço levemente flexionado e a palma da mão virada para baixo.",
+    "Continue levantando até o braço estar paralelo ao chão.",
+    "Faça uma pausa por um momento no topo, depois controle a descida enquanto abaixa lentamente o haltere de volta à posição inicial.",
+    "Troque para o outro braço e repita."
+  ],
+  "aliases": [
+    "halter inclinado um braço lateral elevação"
+  ],
+  "sourceHash": {
+    "name": "f4fbf2323bd9022cf2eb146d5d82ef8252385b0d15b66edb8f4b7e0adb09272c",
+    "instructions": "1eeee3e8c2c94d5fc7f2e1800e50e4a587711c2e6692b81d3541de2677a2683a"
+  }
+}

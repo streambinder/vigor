@@ -1,0 +1,20 @@
+{
+  "name": "Abdominal Completo Inclinado com Torção",
+  "instructions": [
+    "Monte um banco inclinado em um ângulo de 45 graus",
+    "Deite-se no banco com os pés presos sob as almofadas para os pés",
+    "Coloque as mãos atrás da cabeça ou cruzadas sobre o peitoral",
+    "Contraia o abdômen e levante a parte superior do corpo do banco, curvando-se para a frente",
+    "Ao subir curvando-se, gire o tronco para um lado, levando o cotovelo em direção ao joelho oposto",
+    "Faça uma pausa por um momento no topo, depois desça lentamente a parte superior do corpo de volta à posição inicial",
+    "Repita o movimento, desta vez girando o tronco para o outro lado",
+    "Continue alternando os lados pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "inclinado com rotação sentado cima"
+  ],
+  "sourceHash": {
+    "name": "dddb88a0d93bda7782892dd12fc67b8abcac22b6864fa8cec673cf623f3850b4",
+    "instructions": "a31eca9686c0d199761d07b668367bcef3fb19b2cbcddd42fb4e88cd339cdc8f"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Einbeinige Kniebeuge mit Kurzhanteln",
+  "instructions": [
+    "Stehe mit den Füßen schulterbreit auseinander, halte eine Kurzhantel in jeder Hand und spanne deinen Core für Balance an.",
+    "Strecke ein Bein nach vorne und halte es während der gesamten Übung vom Boden ab.",
+    "Beuge dein Standbein und kontrolliere das Absenken langsam, senke deinen Körper ab, als würdest du dich auf einen Stuhl zurücksetzen, wobei dein aufgesetztes Knie über deinen Zehen ausgerichtet bleibt.",
+    "Halte deine Brust raus und deinen Rücken gerade.",
+    "Mache unten eine Pause und drücke dann über deine Ferse, um zur Startposition zurückzukehren.",
+    "Wechsle die Beine und wiederhole."
+  ],
+  "aliases": [
+    "Kurzhantel einseitig Bein Kniebeuge"
+  ],
+  "sourceHash": {
+    "name": "371a0ef78962bf5663ed80252c03af47772fb9650a8a08e156ddb3fd678daaf8",
+    "instructions": "87d3f1883af17a9d06bbacdadc43162df86cb7770738bad72a5e5b4adaed421c"
+  }
+}

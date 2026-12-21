@@ -1,0 +1,19 @@
+{
+  "name": "Elevación Alterna de Pie con Mancuernas",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, sujetando una mancuerna en cada mano con las palmas mirando hacia tu cuerpo",
+    "Mantén la espalda recta y el core activado",
+    "Eleva una mancuerna hacia el lado, manteniendo tu brazo recto y tu palma mirando hacia abajo",
+    "Continúa elevando hasta que tu brazo esté paralelo al suelo",
+    "Haz una pausa un momento en la parte superior, luego baja lentamente la mancuerna de nuevo a la posición inicial",
+    "Repite con el otro brazo",
+    "Alterna entre brazos el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna de pie alternado elevación"
+  ],
+  "sourceHash": {
+    "name": "981b28095f570c30426a6ec8c61232853830b4398ff0f3d9c48c639298c82eea",
+    "instructions": "5914b6c1325fe789c7fc96f8c7b010769b76e309d35b140ad04ab7f1e893bb71"
+  }
+}

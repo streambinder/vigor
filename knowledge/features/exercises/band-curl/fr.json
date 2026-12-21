@@ -1,0 +1,16 @@
+{
+  "name": "Curl avec élastique",
+  "instructions": [
+    "Se tenir debout sur l'élastique, pieds écartés à largeur de hanches.",
+    "Tenir les poignées paumes vers le haut.",
+    "Fléchir les mains vers les épaules, coudes collés le long du corps, sans balancer, et contracter fort en haut.",
+    "Abaisser de façon contrôlée."
+  ],
+  "aliases": [
+    "élastique curl"
+  ],
+  "sourceHash": {
+    "name": "d69684dc181cadd9149ec631263349eb4fdbcb0f8e8c819fc01b30221d253e5c",
+    "instructions": "e72c7e27be003f423f9b7744a128eb8fc2ccb0507741c4ba4be7a1d8090b3219"
+  }
+}

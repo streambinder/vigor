@@ -1,0 +1,16 @@
+{
+  "name": "Planche TRX",
+  "instructions": [
+    "Placer les pieds dans les sangles TRX et se mettre en position de planche sur les mains.",
+    "Garder le corps en ligne droite de la tête aux talons.",
+    "Engager la sangle abdominale et les fessiers pour éviter de s'affaisser.",
+    "Tenir pendant la durée souhaitée."
+  ],
+  "aliases": [
+    "trx planche"
+  ],
+  "sourceHash": {
+    "name": "ef2768e181a6b4da5a3fa70a0d7aaf7310b72d19f8c09e239690b1a115fbbf26",
+    "instructions": "6e483f8ffacb605eb5176c30befb655987592c4bd79f85577318d64a8cfe2996"
+  }
+}

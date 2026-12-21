@@ -1,0 +1,30 @@
+{
+  "id": "air-squat",
+  "name": "Air Squat",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "glutes",
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with feet shoulder-width apart, toes slightly out.",
+    "Push hips back and bend knees to lower into a squat, pushing knees out over toes.",
+    "Keep chest up, core braced, and weight through the whole foot.",
+    "Drive through heels to stand back up."
+  ],
+  "difficulty": 25,
+  "is_mobility": false,
+  "mode": "reps"
+}

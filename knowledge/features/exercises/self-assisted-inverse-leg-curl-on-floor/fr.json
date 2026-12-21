@@ -1,0 +1,15 @@
+{
+  "name": "Leg curl inversé auto-assisté (au sol)",
+  "instructions": [
+    "S'allonger à plat sur le dos avec les jambes tendues et les bras le long du corps.",
+    "Plier les genoux et placer les pieds à plat au sol, écartés à largeur de hanches.",
+    "Lever les hanches du sol, en engageant les fessiers et les ischio-jambiers.",
+    "Ramener lentement les jambes vers les fessiers, en gardant les hanches levées.",
+    "Faire une pause et contracter fort en haut, puis tendre lentement les jambes pour revenir à la position de départ.",
+    "Baisser les hanches pour revenir au sol."
+  ],
+  "sourceHash": {
+    "name": "f74ca4fa76743f0f27b298533edb7de9169dbfeb7b31bd6e41b7d8ce0934dbfa",
+    "instructions": "0fec2cd87cb649cb5ac0b62e65c102a507183d18bc8943286d27d749407703ea"
+  }
+}

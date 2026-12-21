@@ -1,0 +1,16 @@
+{
+  "name": "Élévation diagonale avec haltères",
+  "instructions": [
+    "Tiens-toi debout en tenant les haltères au niveau des hanches d'un côté",
+    "Lève les haltères en diagonale à travers le corps jusqu'à hauteur de l'épaule opposée",
+    "Abaisse de façon contrôlée le long du même trajet diagonal",
+    "Termine les répétitions d'un côté, puis change"
+  ],
+  "aliases": [
+    "haltère diagonale élévation"
+  ],
+  "sourceHash": {
+    "name": "1b03c6c5ffb544acf26f473c3a976a71602efc566f37597996288e5fcd0c3dc6",
+    "instructions": "dbf9a5cc428f9ab9dd8d93bd18ee138b68af7c601081059b24e9faa850958641"
+  }
+}

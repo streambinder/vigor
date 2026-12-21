@@ -1,0 +1,16 @@
+{
+  "name": "Pica elevada a planche",
+  "instructions": [
+    "Empieza en posición de pica elevada con los pies en un cajón",
+    "Inclínate al frente desplazando el peso sobre las manos",
+    "Transita hacia una posición horizontal tipo planche",
+    "Vuelve a la posición de pica y repite"
+  ],
+  "aliases": [
+    "elevado pica plancha"
+  ],
+  "sourceHash": {
+    "name": "b12617c67232103bbb1087e158ea1b71b8a8060faf8410ac0a1fbb775a9ed999",
+    "instructions": "ca04c1407baca0583c8d0beb3ce4fa383d85e76ca433659bbac1a62ed3b70ee9"
+  }
+}

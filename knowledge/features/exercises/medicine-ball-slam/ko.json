@@ -1,0 +1,16 @@
+{
+  "name": "메디신 볼 슬램",
+  "instructions": [
+    "메디신 볼을 머리 위로 들고 있습니다",
+    "볼을 온 힘을 다해 바닥에 내리치세요",
+    "스쿼트 해서 볼을 집으세요",
+    "서서 자세로 돌아가 반복하세요"
+  ],
+  "aliases": [
+    "메디신볼 볼 슬램"
+  ],
+  "sourceHash": {
+    "name": "a9373fc073a13a257a9fdfb2b3a74458f6c430436733fdb80de6a7694d70faff",
+    "instructions": "34d1bb60fc9b016243788b1c2dd395d4f6a0947b6c5be068274a3ebadcde48f8"
+  }
+}

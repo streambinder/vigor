@@ -1,0 +1,16 @@
+{
+  "name": "Desenvolvimento Militar com Kettlebell com os Dois Braços",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, segurando um kettlebell em cada mão na altura dos ombros, com as palmas viradas para a frente.",
+    "Trave o abdômen e contraia os glúteos.",
+    "Pressione os kettlebells diretamente para cima acima da cabeça, estendendo totalmente os braços.",
+    "Faça uma pausa por um momento no topo e depois abaixe lentamente os kettlebells de volta à posição inicial com controle."
+  ],
+  "aliases": [
+    "kettlebell dois braço militar press"
+  ],
+  "sourceHash": {
+    "name": "bf7bd3f5c3bdd6cc3d9773eda6e1af9539421ba623d34808bd9dcc4bc465abe2",
+    "instructions": "88a77a2606e20ff8fa20ee9d1d8bb645cea35dc7ef24bc2de7e1311a9958f016"
+  }
+}

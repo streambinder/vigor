@@ -1,0 +1,16 @@
+{
+  "name": "앉아서 햄스트링 스트레칭",
+  "instructions": [
+    "한 다리를 뻗고 다른 발을 허벅지 안쪽에 두고 앉으세요",
+    "뻗은 발 쪽으로 손을 뻗으세요",
+    "등을 가능한 한 곧게 유지하세요",
+    "유지한 후 다리를 바꾸세요"
+  ],
+  "aliases": [
+    "시티드 햄스트링 스트레칭"
+  ],
+  "sourceHash": {
+    "name": "e5fb7f9b7495da5b979ba2f70571dd32b7afc84eecda788434f9e6bdda61c1cb",
+    "instructions": "e1d8ee9e3958a534d73102e9df39d5f555b4b2535f0f022a2195abd42979c26c"
+  }
+}

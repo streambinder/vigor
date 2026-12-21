@@ -1,0 +1,33 @@
+{
+  "id": "seated-spinal-twist",
+  "name": "Seated Spinal Twist",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "back"
+  ],
+  "movementPattern": [
+    "Core",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Sit on the floor with legs extended in front of you",
+    "Bend your right knee and place your right foot outside your left thigh",
+    "Place your right hand behind you for support",
+    "Twist your torso to the right, pressing your left elbow against your right knee",
+    "Hold for 20-30 seconds, then switch sides"
+  ],
+  "difficulty": 15,
+  "is_mobility": true,
+  "mode": "reps"
+}

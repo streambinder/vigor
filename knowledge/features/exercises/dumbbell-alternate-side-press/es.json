@@ -1,0 +1,16 @@
+{
+  "name": "Press lateral alterno con mancuernas",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, sosteniendo una mancuerna en cada mano a la altura de los hombros",
+    "Empuja una mancuerna por encima de la cabeza mientras mantienes la otra mancuerna a la altura de los hombros",
+    "Baja la mancuerna empujada de nuevo a la altura de los hombros mientras empujas la otra mancuerna por encima de la cabeza",
+    "Continúa alternando lados durante el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna alternado lateral press"
+  ],
+  "sourceHash": {
+    "name": "83a1188d16d1463ad2590403e6d569e76322253d0abf9e7e85147fa46748ba92",
+    "instructions": "9f900d80c25b7374fe2c48536ed8a0649165de3a0763a5414f4d89e45999f42e"
+  }
+}

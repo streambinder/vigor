@@ -1,0 +1,31 @@
+{
+  "id": "wall-chest-stretch",
+  "name": "Wall Chest Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "chest",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand in doorway with forearm on wall",
+    "Step forward stretching chest",
+    "Adjust arm height to target different chest fibers",
+    "Hold and switch sides"
+  ],
+  "difficulty": 25,
+  "is_mobility": true,
+  "mode": "duration"
+}

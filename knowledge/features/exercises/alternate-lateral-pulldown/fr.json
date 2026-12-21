@@ -1,0 +1,17 @@
+{
+  "name": "Tirage vertical en alternance",
+  "instructions": [
+    "S'asseoir à la poulie avec le dos droit et les pieds à plat au sol.",
+    "Saisir les poignées en prise en pronation, légèrement plus écartées qu'à largeur d'épaules.",
+    "Se pencher légèrement en arrière et tirer les poignées vers le haut des pectoraux, en serrant les omoplates ensemble.",
+    "Faire une pause en bas et contracter fort les grands dorsaux.",
+    "Relâcher lentement les poignées jusqu'à revenir à la position de départ."
+  ],
+  "aliases": [
+    "alterné latéral tirage vertical"
+  ],
+  "sourceHash": {
+    "name": "b74ed503eb6cae678c0479216b18d97abd9436920d2132da56ef7a197584c4e4",
+    "instructions": "87f1c01947c9497c8f471e8a210d20c36b15de485bc920b0a00cb7ce0068ec9c"
+  }
+}

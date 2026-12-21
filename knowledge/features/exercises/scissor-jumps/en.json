@@ -1,0 +1,31 @@
+{
+  "id": "scissor-jumps",
+  "name": "Scissor Jumps",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "plyometric"
+  ],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart",
+    "Jump off the ground and simultaneously cross your right leg in front of your left leg",
+    "As you land, quickly switch legs, crossing your left leg in front of your right leg",
+    "Continue alternating legs and jumping as quickly as possible",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

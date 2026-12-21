@@ -1,0 +1,17 @@
+{
+  "name": "Planche latérale inclinée au poids du corps",
+  "instructions": [
+    "Allongez-vous sur le côté, les jambes tendues et empilées l'une sur l'autre.",
+    "Placez votre avant-bras au sol directement sous votre épaule, le coude fléchi à un angle de 90 degrés.",
+    "Engagez votre sangle abdominale, contractez fort les fessiers et soulevez les hanches du sol, en créant une ligne droite de la tête aux pieds.",
+    "Tenez cette position sans laisser les hanches s'affaisser.",
+    "Redescendez les hanches au sol et répétez de l'autre côté."
+  ],
+  "aliases": [
+    "poids du corps incliné latéral planche"
+  ],
+  "sourceHash": {
+    "name": "4dde77cc7eb4950fb0cc5079a70187dc711436d9f812bae9595ea60b985eaf7e",
+    "instructions": "152dc31d46d99fc6603f3a46b3fdccef5e361476376b59bed2bc7cd801c4c36d"
+  }
+}

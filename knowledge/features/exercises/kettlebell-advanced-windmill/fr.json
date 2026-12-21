@@ -1,0 +1,21 @@
+{
+  "name": "Windmill avancé avec kettlebell",
+  "instructions": [
+    "Tenez-vous debout, pieds plus écartés qu'à largeur d'épaules, orteils pointés légèrement vers l'extérieur",
+    "Tenez un kettlebell dans votre main droite, bras tendu au-dessus de la tête et paume tournée vers l'avant",
+    "Tournez légèrement votre pied gauche vers la droite et transférez votre poids sur votre jambe gauche",
+    "Fléchissez votre genou gauche et faites une charnière aux hanches, en abaissant votre torse vers le côté gauche",
+    "Gardez votre bras droit tendu au-dessus de la tête et vos yeux sur le kettlebell",
+    "En abaissant votre torse, laissez votre jambe droite se tendre et votre pied droit pivoter légèrement",
+    "Abaissez votre torse jusqu'à sentir un étirement dans votre ischio-jambier gauche et que votre bras droit pointe vers le sol",
+    "Faites une pause un instant, puis engagez votre sangle abdominale et poussez dans votre talon gauche pour revenir à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité, puis changez de côté"
+  ],
+  "aliases": [
+    "kettlebell avancé moulin"
+  ],
+  "sourceHash": {
+    "name": "f0eb5a0dd45acb051683e0a355c434e4d089ef9fb9d294546b298d3b4303cc68",
+    "instructions": "a18eeda5734baf8cc9bea06bef5d3e13b81dc9456d54fa8628995b69433c90b7"
+  }
+}

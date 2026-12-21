@@ -1,0 +1,31 @@
+{
+  "id": "frog-swim",
+  "name": "Frog Swim",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Lie face down with arms extended forward",
+    "Lift chest and legs off the ground",
+    "Sweep arms back in a breaststroke motion while bending knees outward",
+    "Extend arms forward again and repeat"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "either"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "壶铃农夫行走",
+  "instructions": [
+    "在身体两侧保持壶铃",
+    "以受控地步伐向前步行",
+    "保持肩部向后，核心收紧",
+    "继续至目标距离"
+  ],
+  "aliases": [
+    "壶铃 farmers 走"
+  ],
+  "sourceHash": {
+    "name": "a12e4b94565362cd44f0dbb602c4497dab3240fc53acd5562ae57c67ece43d0f",
+    "instructions": "8beaccb5664a75f1da3ee56aa9403ab2664c66b51b0e018aad26720e2cb72a4a"
+  }
+}

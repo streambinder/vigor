@@ -1,0 +1,16 @@
+{
+  "name": "Elevação lateral na alavanca",
+  "instructions": [
+    "Ajuste a altura do assento e sente-se com as costas contra a almofada.",
+    "Segure as manoplas com pegada por cima e mantenha os braços retos.",
+    "Expire e eleve os braços para os lados, liderando com os cotovelos em vez das mãos, até ficarem paralelos ao chão.",
+    "Faça uma pausa por um momento no topo, depois inspire e abaixe lentamente os braços de volta à posição inicial."
+  ],
+  "aliases": [
+    "máquina lateral elevação"
+  ],
+  "sourceHash": {
+    "name": "f3e6c03b5315f9ca009b2d3b1858d89e5d443c6f09db1310ad1974180fe08429",
+    "instructions": "691217312b8a5604794356fb57173e5aedb188920c6904df6006088abc6260d1"
+  }
+}

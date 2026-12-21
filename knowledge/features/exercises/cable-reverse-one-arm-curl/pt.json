@@ -1,0 +1,16 @@
+{
+  "name": "Rosca inversa unilateral na polia",
+  "instructions": [
+    "Fique de frente para uma máquina de polia, com os pés afastados na largura dos ombros.",
+    "Segure a manopla do cabo com pegada por baixo, palma virada para baixo, e mantenha o punho neutro.",
+    "Mantenha o cotovelo fixo junto ao corpo e faça lentamente a rosca com o antebraço para cima em direção ao ombro, controlando o movimento.",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente o antebraço de volta à posição inicial sob controle."
+  ],
+  "aliases": [
+    "cabo inverso um braço rosca"
+  ],
+  "sourceHash": {
+    "name": "8f2c0c760831c5a0615780833a49bfe11b419ae515be570fdb201d7fda348041",
+    "instructions": "0ae3bdc6a999e90ad98bf10f6043830dedb621ef70509050a8d64829ccc21f51"
+  }
+}

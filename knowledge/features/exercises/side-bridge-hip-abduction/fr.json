@@ -1,0 +1,18 @@
+{
+  "name": "Pont latéral avec abduction de hanche",
+  "instructions": [
+    "S'allonger sur le côté avec les jambes tendues et empilées l'une sur l'autre.",
+    "Se soutenir sur l'avant-bras, en gardant le coude directement sous l'épaule.",
+    "Engager la sangle abdominale et lever les hanches du sol, en créant une ligne droite de la tête aux pieds.",
+    "En gardant la sangle abdominale engagée, lever la jambe du dessus aussi haut que possible sans tourner les hanches et contracter fort au point le plus large.",
+    "Marquer une pause un instant en haut, puis contrôler le retour en redescendant la jambe.",
+    "Changer de côté après avoir terminé les répétitions."
+  ],
+  "aliases": [
+    "latéral pont hanche abduction"
+  ],
+  "sourceHash": {
+    "name": "c800e6282303f81b293a6e53cc0568c61f54f94e565b8db556f502f021ffa0f1",
+    "instructions": "bdecae26e53eea049c509cde90c84be4fa01e702fa3e51fcf1ab4fdbbbafe12c"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "cable-one-arm-triceps-pushdown",
+  "name": "Cable One Arm Triceps Pushdown",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand facing a cable machine with a straight bar attachment at chest height.",
+    "Grasp the bar with an overhand grip and step back to create tension in the cable.",
+    "Position your feet shoulder-width apart, slightly bend your knees, and keep your back straight and core engaged.",
+    "Start with your arm fully extended and perpendicular to the floor.",
+    "Keeping your upper arm stationary and elbow pinned at your side, exhale and push the bar down until your arm is fully extended.",
+    "Pause and squeeze your triceps, then inhale and slowly return to the starting position.",
+    "Switch arms."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Développé épaules assis haltères",
+  "instructions": [
+    "Asseyez-vous sur un banc avec un haltère dans chaque main, posés sur vos cuisses.",
+    "Levez les haltères à hauteur des épaules, paumes vers l'avant.",
+    "Poussez les haltères droit vers le haut jusqu'à ce que vos bras soient complètement tendus au-dessus de la tête.",
+    "Faites une pause un instant en haut, puis abaissez lentement les haltères à hauteur des épaules."
+  ],
+  "aliases": [
+    "haltère assis épaule développé"
+  ],
+  "sourceHash": {
+    "name": "7b899333c3b2eff6fad5500cddcf2cc38619a29dbeb76f9478c85ede4322ebfc",
+    "instructions": "4063bce0b034d487457a89ef5b774a34d159be77b1d8d807bc86570da5e30eed"
+  }
+}

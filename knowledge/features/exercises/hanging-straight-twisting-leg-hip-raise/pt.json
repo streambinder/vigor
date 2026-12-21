@@ -1,0 +1,18 @@
+{
+  "name": "Elevação de Pernas Retas e Quadril com Rotação Suspenso",
+  "instructions": [
+    "Pendure-se em uma barra fixa com os braços totalmente estendidos e as pernas retas",
+    "Contraia o core e eleve as pernas em direção ao peitoral, mantendo-as retas",
+    "Quando as pernas estiverem paralelas ao chão, gire os quadris para um lado, levando as pernas para esse lado",
+    "Faça uma pausa por um momento, depois volte à posição inicial",
+    "Repita o movimento, mas desta vez gire os quadris para o lado oposto",
+    "Continue alternando os lados pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "pendurado reto com rotação perna quadril elevação"
+  ],
+  "sourceHash": {
+    "name": "99fa65624536278e983bfe183c50445ee5169f7fa03ea21328d2d445e73eacd3",
+    "instructions": "b71ec8f7c8d74df0df43453c592697aa92fe0de375e1cc4fea7bd50e1c2642cd"
+  }
+}

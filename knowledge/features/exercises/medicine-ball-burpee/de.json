@@ -1,0 +1,16 @@
+{
+  "name": "Medizinball Burpee",
+  "instructions": [
+    "Stehe und halte den Ball an der Brust",
+    "Mache eine Kniebeuge und lege den Ball auf den Boden",
+    "Springe mit den Füßen zurück in den Plank auf dem Ball",
+    "Springe mit den Füßen nach vorne, nimm den Ball auf und springe hoch"
+  ],
+  "aliases": [
+    "Medizinball Ball burpee"
+  ],
+  "sourceHash": {
+    "name": "c3437d9032af6759f838e64c3bd689c77f95c0eb43e6967af94aecd77d966d08",
+    "instructions": "d3f70225a3c8a232d9034b698dccf2ce348aaf898636710613b30c14c5ee66c3"
+  }
+}

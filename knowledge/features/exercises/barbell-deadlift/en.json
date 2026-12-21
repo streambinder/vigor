@@ -1,0 +1,37 @@
+{
+  "id": "barbell-deadlift",
+  "name": "Barbell Deadlift",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "legs",
+    "arms",
+    "glutes"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and the barbell on the ground in front of you.",
+    "Push your hips back, bend your knees, and hinge at the hips to grip the barbell with an overhand grip, hands slightly wider than shoulder-width apart, keeping your back flat and chest lifted.",
+    "Drive through your heels to lift the barbell, keeping it against your legs as you extend your hips and knees.",
+    "Stand up straight, squeeze your glutes at lockout, and keep your core engaged.",
+    "Lower the barbell to the ground by pushing your hips back and bending your knees, keeping it against your legs and your back flat."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

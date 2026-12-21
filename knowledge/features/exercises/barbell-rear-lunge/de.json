@@ -1,0 +1,17 @@
+{
+  "name": "Rückwärtiger Ausfallschritt mit Langhantel",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und einer Langhantel auf deinem oberen Rücken, halte deinen Oberkörper aufrecht.",
+    "Mache mit deinem rechten Fuß einen Schritt nach hinten und lande auf dem Fußballen.",
+    "Beuge beide Knie, um deinen Körper abzusenken, bis dein linker Oberschenkel parallel zum Boden ist, halte dein vorderes Knie über deinem Sprunggelenk und senke dein hinteres Knie gerade nach unten ab.",
+    "Drücke über deine linke Ferse, um zur Startposition zurückzukehren.",
+    "Wiederhole mit dem anderen Bein."
+  ],
+  "aliases": [
+    "Langhantel hinten Ausfallschritt"
+  ],
+  "sourceHash": {
+    "name": "388d6a8b8c755c2cb63588a15442b506df34912212f8ccae7c44b062ccf8ef9c",
+    "instructions": "ac74f1573d9956a8b95a7e13b69582a0c5710c6e0a9fed9edb9c00ee7f824dca"
+  }
+}

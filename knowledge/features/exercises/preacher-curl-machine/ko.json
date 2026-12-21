@@ -1,0 +1,16 @@
+{
+  "name": "프리처 컬 머신",
+  "instructions": [
+    "팔을 프리처 패드에 얹은 채 앉으세요.",
+    "무게를 흔들지 않고 핸들을 어깨 쪽으로 컬하세요.",
+    "상단에서 이두근을 쥐어짜세요.",
+    "컨트롤하며 핸들을 내리세요."
+  ],
+  "aliases": [
+    "preacher 컬 머신"
+  ],
+  "sourceHash": {
+    "name": "17e6b5f1f5fe8fbcaf15c060c53dc7a77d330f69368f41d5a443c8dabfa41d1d",
+    "instructions": "6b9e4115c4f76e33f6523bf3998b1be48580c22fd336a7e02c9eae59c02929c9"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Flexão de Braço Inclinada",
+  "instructions": [
+    "Coloque as mãos em uma superfície elevada, como um banco ou step, um pouco mais afastadas do que a largura dos ombros.",
+    "Estenda as pernas atrás de você, apoiando-se na parte anterior dos pés, criando uma linha reta da cabeça aos calcanhares.",
+    "Desça o peitoral até a superfície elevada dobrando os cotovelos a 45 graus, mantendo o corpo em linha reta.",
+    "Faça uma pausa por um momento na parte inferior, depois empurre-se de volta à posição inicial estendendo os braços."
+  ],
+  "aliases": [
+    "inclinado empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "2a125ebf1a36a38f4cf3460e654185e5660296d65431bd6677fd0b1434400e3b",
+    "instructions": "cf2917960f86827e9bb49580cad2249b3fcccdba978237ac6c38648a89fe8fe9"
+  }
+}

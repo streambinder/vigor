@@ -1,0 +1,13 @@
+{
+  "name": "Flexión despegando las manos",
+  "instructions": [
+    "Empieza en posición estándar de flexión",
+    "Baja el cuerpo hasta el suelo",
+    "Levanta brevemente ambas manos del suelo",
+    "Vuelve a apoyar las manos y empuja para subir"
+  ],
+  "sourceHash": {
+    "name": "a8ccfbcc4a1b87dae1db4ad507a195499e98124a4ccc58d47c3ec803f2f2413d",
+    "instructions": "67e65beb579b1e1fe0dbeb2646105daa9ede60a04496d180066129a4a9d963cb"
+  }
+}

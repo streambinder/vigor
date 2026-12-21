@@ -1,0 +1,17 @@
+{
+  "name": "Smith Kreuzheben",
+  "instructions": [
+    "Stelle die Smith-Maschine mit der Stange auf Hüfthöhe auf und stehe mit schulterbreit auseinander stehenden Füßen, Zehen leicht nach außen zeigend.",
+    "Drücke deine Hüften mit flachem Rücken zurück, während du dich in Hüften und Knien beugst, halte deine Brust raus, und greife die Stange mit einem Obergriff etwas weiter als schulterbreit auseinander.",
+    "Spanne deinen Core an und hebe die Stange, indem du deine Hüften und Knie streckst, und halte die Stange eng an deinem Körper.",
+    "Stehe gerade auf, strecke deine Hüften und Knie vollständig, und spanne deine Glutes im Lockout an.",
+    "Senke die Stange wieder ab, indem du dich in Hüften und Knien beugst, behalte die Kontrolle und halte deinen Rücken gerade."
+  ],
+  "aliases": [
+    "smith Kreuzheben"
+  ],
+  "sourceHash": {
+    "name": "f930d28f2688ef160e3211610075a4373d0d3df961db4943aac657ce93fce52a",
+    "instructions": "bf930c075606eb8d58db3d5d775ba9c7ab6a76bc5cee412ebc2911ca9a41d130"
+  }
+}

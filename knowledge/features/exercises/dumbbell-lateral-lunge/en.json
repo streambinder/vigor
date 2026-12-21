@@ -1,0 +1,36 @@
+{
+  "id": "dumbbell-lateral-lunge",
+  "name": "Dumbbell Lateral Lunge",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "core"
+  ],
+  "instructions": [
+    "Hold dumbbells at your sides or at your chest.",
+    "Step wide to one side into a lateral lunge, keeping your torso upright and the knee of the bending leg over its ankle.",
+    "Push back to the starting position.",
+    "Alternate sides."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

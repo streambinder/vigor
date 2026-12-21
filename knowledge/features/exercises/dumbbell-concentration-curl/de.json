@@ -1,0 +1,18 @@
+{
+  "name": "Konzentrationscurl mit Kurzhantel",
+  "instructions": [
+    "Setze dich auf eine Bank mit deinen Beinen auseinander, halte eine Kurzhantel in einer Hand und stütze deinen Ellenbogen gegen deinen inneren Oberschenkel.",
+    "Strecke deinen Arm vollständig aus und halte die Kurzhantel im Untergriff.",
+    "Halte deinen Oberarm unbeweglich, atme aus und curle die Kurzhantel über ihren vollen Bewegungsradius zu deiner Schulter, während du deinen Bizeps kontrahierst.",
+    "Hebe die Kurzhantel auf Schulterhöhe, bis dein Bizeps vollständig kontrahiert ist, halte dann kurz inne und spanne oben an.",
+    "Atme ein und senke die Kurzhantel langsam zurück zur Startposition.",
+    "Wechsle den Arm und wiederhole."
+  ],
+  "aliases": [
+    "Kurzhantel Konzentration Curl"
+  ],
+  "sourceHash": {
+    "name": "0b84f4214c0958a2a01b5edb4304c90930ea93a2277ac52f0a0961c9670269d7",
+    "instructions": "f78e1e1ad93e947f37db71f03bed6fcaabab1e37375b251d59f4c91ba85cba10"
+  }
+}

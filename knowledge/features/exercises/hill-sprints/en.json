@@ -1,0 +1,31 @@
+{
+  "id": "hill-sprints",
+  "name": "Hill Sprints",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Cardio"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Find hill with moderate incline",
+    "Sprint up hill at maximum effort",
+    "Walk down for recovery",
+    "Repeat for desired intervals"
+  ],
+  "difficulty": 85,
+  "is_mobility": false,
+  "mode": "either"
+}

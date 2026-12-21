@@ -1,0 +1,16 @@
+{
+  "name": "Medizinball V-Up",
+  "instructions": [
+    "Lege dich flach hin und halte den Ball über Kopf",
+    "Hebe gleichzeitig Beine und Rumpf an",
+    "Berühre oben mit dem Ball deine Füße",
+    "Senke dich kontrolliert ab"
+  ],
+  "aliases": [
+    "Medizinball Ball v hoch"
+  ],
+  "sourceHash": {
+    "name": "a04c545be609e4bef0b751ad56968b3250cd81c2d5ceb6d397c1308aa529ec0b",
+    "instructions": "de3d7b9d90ce0dcf484118b8e5e2d2a443c906e3e744c2bbcb7064f08d7d86b3"
+  }
+}

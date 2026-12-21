@@ -1,0 +1,31 @@
+{
+  "id": "band-woodchop",
+  "name": "Band Woodchop",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Anchor band low to one side",
+    "Hold with both hands at hip level",
+    "Rotate and pull band diagonally across body",
+    "Control return and repeat"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

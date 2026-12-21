@@ -1,0 +1,16 @@
+{
+  "name": "Rosca de Dedos",
+  "instructions": [
+    "Sente-se em um banco com os pés apoiados no chão e segure uma barra com pegada por baixo, palmas viradas para cima.",
+    "Apoie os antebraços nas coxas, deixando os punhos pendurados na borda.",
+    "Lentamente enrole os dedos em direção às palmas das mãos, apertando a barra firmemente sem balançar o peso.",
+    "Segure a contração por um momento, depois lentamente solte os dedos de volta à posição inicial."
+  ],
+  "aliases": [
+    "dedo rosca"
+  ],
+  "sourceHash": {
+    "name": "8ce726076b0406a6d9030142cd36bab737e0597aad0840f93c72e1a6025b412f",
+    "instructions": "e4633a66d9d27cb645492645f5c189ccddfe0045a4d84e11dad4854058c92f20"
+  }
+}

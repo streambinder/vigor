@@ -1,0 +1,17 @@
+{
+  "name": "Supino Reto com Pegada Fechada com Barra EZ",
+  "instructions": [
+    "Deite-se de costas em um banco com os pés apoiados no chão, retraia as escápulas e mantenha as costas pressionadas contra o banco.",
+    "Segure a barra EZ com pegada fechada, mãos afastadas na largura dos ombros, palmas das mãos viradas para a frente.",
+    "Eleve a barra do suporte e segure-a diretamente acima do peitoral com os braços totalmente estendidos.",
+    "Baixe lentamente a barra em direção ao peitoral, mantendo os cotovelos junto ao corpo em cerca de 45 graus, e faça uma pausa por um momento quando ela tocar o peitoral.",
+    "Empurre a barra de volta à posição inicial, empurrando pelo peitoral e estendendo totalmente os braços."
+  ],
+  "aliases": [
+    "ez barra fechado pegada banco press"
+  ],
+  "sourceHash": {
+    "name": "9dd08193e280462fbae5595d6c9056f262ee51c340153d157c291aa6407512bb",
+    "instructions": "732260f4a680aa72c62ee5674871b3f7d1b9819e4c9bb542f7a168673bd4895b"
+  }
+}

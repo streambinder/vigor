@@ -1,0 +1,16 @@
+{
+  "name": "Curl poignets inversé avec barre",
+  "instructions": [
+    "Asseyez-vous sur un banc, les pieds à plat au sol, et tenez une barre en prise en pronation, les paumes vers le bas.",
+    "Posez les avant-bras sur les cuisses, en laissant les poignets pendre au bord.",
+    "Faites lentement un curl des poignets vers le haut, en ramenant la barre vers votre corps sans balancer la charge.",
+    "Faites une pause et contractez fort en haut, puis abaissez lentement la barre pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "barre inversé poignet curl"
+  ],
+  "sourceHash": {
+    "name": "420709a31f0d5c966d610acff1968e478ccff0468bf54e8e83b46ff5448795c7",
+    "instructions": "bd332dda726611001b58e9acc230c3217f75e8276d4666437cb7919f6934707c"
+  }
+}

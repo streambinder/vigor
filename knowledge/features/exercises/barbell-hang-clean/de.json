@@ -1,0 +1,16 @@
+{
+  "name": "Langhantel Hang Clean",
+  "instructions": [
+    "Halte die Langhantel in der Hang-Position über deinen Knien mit flachem Rücken.",
+    "Strecke deine Hüften explosiv, ziehe dich darunter und fange die Stange im Front Rack mit hohen Ellenbogen.",
+    "Stelle dich hin, um den Lift abzuschließen.",
+    "Kehre zum Hang zurück und wiederhole."
+  ],
+  "aliases": [
+    "Langhantel Hang Umsetzen"
+  ],
+  "sourceHash": {
+    "name": "9ae945a4ab9d48c4de503f440c92fdd332f2d458059b02b5908f8161965f403c",
+    "instructions": "774fdff3c9fb1a1928d92f7a51d0f8fd45afc3aab9b8c63dda985782533b5689"
+  }
+}

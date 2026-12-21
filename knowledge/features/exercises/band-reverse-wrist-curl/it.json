@@ -1,0 +1,17 @@
+{
+  "name": "Curl inverso per polsi con banda elastica",
+  "instructions": [
+    "Siediti su una panca o una sedia con i piedi piatti sul pavimento.",
+    "Tieni la banda elastica con presa prona, palmi rivolti in basso, e avvolgila intorno alle dita.",
+    "Appoggia gli avambracci sulle cosce con i gomiti bloccati lungo i fianchi e i polsi che pendono oltre il bordo.",
+    "Fletti lentamente i polsi verso l'alto, contraendo gli avambracci.",
+    "Fai una pausa e contrai in alto, poi abbassa lentamente i polsi tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "elastico inverso polso curl"
+  ],
+  "sourceHash": {
+    "name": "dcccabdf795ac79802b0194217541ceee8e83e570671b77cbecf171cfd18cfc7",
+    "instructions": "43b7ab7c2103c5c3ba27c207da0de10a2bccf74a01ddf754c6b94e44ffe246bd"
+  }
+}

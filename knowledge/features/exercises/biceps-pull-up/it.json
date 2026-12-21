@@ -1,0 +1,16 @@
+{
+  "name": "Trazione per bicipiti",
+  "instructions": [
+    "Appenditi a una sbarra per trazioni con i palmi rivolti lontano da te e le mani a larghezza spalle, partendo da dead hang.",
+    "Contrai il core e tirati flettendo i gomiti, tirando i gomiti verso il basso e indietro e portando il petto verso la sbarra.",
+    "Fai una pausa in alto nel movimento.",
+    "Lentamente abbassati di nuovo fino alla posizione di partenza, controllando la discesa."
+  ],
+  "aliases": [
+    "bicipiti trazione su"
+  ],
+  "sourceHash": {
+    "name": "956fdf36e04aaaf74940556abd0dba16784d12599674b3904939f9fe0bdb4bb4",
+    "instructions": "87bea87d0c4ed6768e8a25a803e43cc6dd52e196911428cc7103b402589cc63b"
+  }
+}

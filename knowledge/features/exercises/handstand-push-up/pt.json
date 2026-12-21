@@ -1,0 +1,16 @@
+{
+  "name": "Flexão de braço em parada de mão",
+  "instructions": [
+    "Encontre uma parede e fique de costas para ela, em pé a alguns pés de distância.",
+    "Coloque as mãos no chão afastadas na largura dos ombros e chute os pés para cima contra a parede, entrando em posição de parada de mão com o abdômen travado e o corpo reto.",
+    "Dobre os cotovelos e abaixe a cabeça em direção ao chão até que ela toque o chão, mantendo o corpo em linha reta.",
+    "Empurre pelas mãos, pressione reto para cima e estenda os braços para voltar à posição inicial."
+  ],
+  "aliases": [
+    "parada de mão empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "ed8d83d791ffe436b1f2da98d20675e2bb50c9cdd80b011228d0a7a9c0149a6f",
+    "instructions": "80c2f1d88af6df1299a2883cf7ab5284b4b464f56307acd79526dabf68802985"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "덤벨 체스트 서포티드 로우",
+  "instructions": [
+    "인클라인 벤치에 엎드린 자세로 누우세요.",
+    "덤벨을 든 채 팔을 늘어뜨리세요.",
+    "견갑골을 쥐어짜며 덤벨을 몸 옆으로 로우하세요.",
+    "컨트롤하며 내리세요."
+  ],
+  "aliases": [
+    "덤벨 체스트 서포트 로우"
+  ],
+  "sourceHash": {
+    "name": "4d3e90d11e2acad2c5c6b83e9b68e77a195d32b1ffdff955beb6cdadf72b7512",
+    "instructions": "666f600a5b8ff39fb25452060dadb7fd60b435e8a62b71964770cbd694fe539f"
+  }
+}

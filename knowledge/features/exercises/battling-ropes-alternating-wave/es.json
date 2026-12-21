@@ -1,0 +1,16 @@
+{
+  "name": "Cuerdas de batalla con onda alterna",
+  "instructions": [
+    "Sujeta los extremos de la cuerda en cada mano",
+    "Sube un brazo mientras el otro baja",
+    "Crea ondas alternas",
+    "Mantén durante el intervalo cronometrado"
+  ],
+  "aliases": [
+    "battling cuerdas alternado ola"
+  ],
+  "sourceHash": {
+    "name": "1b9e50d0ece636d1d9aa96158d9d90878994e9742914a9e6d0b267468771e8ea",
+    "instructions": "47edd155e0dde3c06e72da45e13ef4a2d0fb649ad185f1a84db1ff68645122b0"
+  }
+}

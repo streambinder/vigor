@@ -1,0 +1,16 @@
+{
+  "name": "Extensão de Tríceps Ajoelhado com Peso Corporal",
+  "instructions": [
+    "Ajoelhe-se com os joelhos afastados na largura do quadril e coloque as mãos no chão na frente, afastadas na largura dos ombros, dedos apontando para a frente.",
+    "Estenda as pernas retas atrás de você, equilibrando-se nos dedos dos pés e nas mãos, formando uma linha reta da cabeça aos calcanhares.",
+    "Flexione os cotovelos, mantendo-os presos ao lado do corpo, e baixe a parte superior do corpo em direção ao chão com controle.",
+    "Faça uma pausa na parte inferior, depois empurre com as mãos para esticar os braços, contraindo os tríceps na extensão total ao voltar à posição inicial."
+  ],
+  "aliases": [
+    "peso corporal ajoelhado tríceps extensão"
+  ],
+  "sourceHash": {
+    "name": "73e9d52d5edafa1da16346da59cea915697a1fa7edf69d04ead26ec39b47517a",
+    "instructions": "ec3b42d236ce35654caa9b07d486379f891473f007330632a608c70a3b520844"
+  }
+}

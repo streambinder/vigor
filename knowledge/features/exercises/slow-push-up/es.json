@@ -1,0 +1,13 @@
+{
+  "name": "Flexión Lenta",
+  "instructions": [
+    "Empieza en la posición estándar de flexión",
+    "Baja el cuerpo durante 3-5 segundos",
+    "Pausa brevemente en la parte inferior",
+    "Empuja hacia arriba durante 3-5 segundos"
+  ],
+  "sourceHash": {
+    "name": "11c979e296de3aa5af0febf04ecd7a1ad38d4f0c0f129baa88ab9702bc1d3687",
+    "instructions": "e707e9bf1556b993a50cb77ae03ca869338bf8fcf36b0c40219e05a1855e18d8"
+  }
+}

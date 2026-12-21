@@ -1,0 +1,18 @@
+{
+  "name": "Giro tumbado con rodillas flexionadas",
+  "instructions": [
+    "Túmbate boca arriba con las rodillas flexionadas y los pies planos en el suelo",
+    "Extiende los brazos a los lados, perpendicular al cuerpo",
+    "Manteniendo las rodillas juntas, bájalas lentamente hacia un lado, intentando tocar el suelo con las rodillas",
+    "Haz una pausa por un momento, luego activa el core y levanta lentamente las rodillas de nuevo a la posición inicial",
+    "Repite el movimiento hacia el otro lado",
+    "Continúa alternando lados el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "flexionado rodilla tumbado giro"
+  ],
+  "sourceHash": {
+    "name": "0ddba38dea4ab041b127ee80e2d8e91f30a32c6931f56f1eb8d0e2a6199bc97d",
+    "instructions": "ac178c6e5bf5c4110b1110fe1fad5b9e6b65023be9152f38e9d10b0c13959455"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "dumbbell-side-plank-with-rear-fly",
+  "name": "Dumbbell Side Plank With Rear Fly",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Core",
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Lie on your side with your legs extended and stacked on top of each other.",
+    "Place your forearm on the ground directly below your shoulder, keeping your elbow bent at a 90-degree angle.",
+    "Hold a dumbbell in your top hand, with your arm extended straight down toward the ground and a slight bend in your elbow.",
+    "Engage your core and lift your hips off the ground, creating a straight line from your head to your heels.",
+    "While maintaining the side plank position, lift the dumbbell up toward the ceiling, squeezing your shoulder blades together.",
+    "Lower the dumbbell back down to the starting position, controlling the stretch on the way down.",
+    "Complete your repetitions, then switch sides."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "duration"
+}

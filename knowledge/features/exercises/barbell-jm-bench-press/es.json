@@ -1,0 +1,16 @@
+{
+  "name": "Press de banca JM con barra",
+  "instructions": [
+    "Túmbate plano en un banco con los pies planos en el suelo, retrae los omóplatos y presiona la espalda contra el banco.",
+    "Agarra la barra con agarre prono ligeramente más ancho que a la anchura de los hombros.",
+    "Baja la barra hasta el pecho, manteniendo los codos pegados al cuerpo a unos 45 grados.",
+    "Empuja con el pecho para subir la barra de nuevo a la posición inicial, extendiendo totalmente los brazos."
+  ],
+  "aliases": [
+    "barra jm banco press"
+  ],
+  "sourceHash": {
+    "name": "3f716a574d39ed072244be9a1eef24f8f5cebba943f761c24647c7b507066b33",
+    "instructions": "224c50c6a86e52ff5afa731ed8d1878346d23f76912132478c72d14c6418040e"
+  }
+}

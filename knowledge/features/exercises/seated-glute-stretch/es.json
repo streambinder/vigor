@@ -1,0 +1,18 @@
+{
+  "name": "Estiramiento de glúteos sentado",
+  "instructions": [
+    "Siéntate en el suelo con las piernas extendidas frente a ti",
+    "Flexiona la rodilla derecha y cruza el tobillo derecho sobre el muslo izquierdo",
+    "Coloca la mano derecha en el suelo detrás de ti como apoyo",
+    "Con la mano izquierda, presiona suavemente hacia abajo la rodilla derecha para profundizar el estiramiento",
+    "Mantén el estiramiento durante 30 segundos a 1 minuto",
+    "Cambia de lado y repite"
+  ],
+  "aliases": [
+    "sentado glúteo estiramiento"
+  ],
+  "sourceHash": {
+    "name": "a50f10effef9cd6d5623f5aefc8a2565d777037e36c0664f7a3be4106efd8ee2",
+    "instructions": "001988b9a0d679f98f3e15a95214fa8891737f0b68f02ba7c86814a30d58f900"
+  }
+}

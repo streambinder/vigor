@@ -1,0 +1,16 @@
+{
+  "name": "Rowing T-bar landmine",
+  "instructions": [
+    "Placez-vous à cheval sur la barre face au point d'ancrage.",
+    "Penchez-vous en avant avec la poitrine sortie et saisissez la barre à deux mains.",
+    "Tirez la barre vers vos pectoraux, en contractant fort vos omoplates l'une contre l'autre.",
+    "Descendez la barre de façon contrôlée."
+  ],
+  "aliases": [
+    "landmine t barre tirage"
+  ],
+  "sourceHash": {
+    "name": "a9e177a19abf0c24e3687f2e3eb1ba67ac7f15ba9aa83b7e6d01edd0036c74f6",
+    "instructions": "568cff9741b1b5260e1cbb3f36354b4e795f55e90402882df4b788baa535b6ab"
+  }
+}

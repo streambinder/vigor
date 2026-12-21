@@ -1,0 +1,17 @@
+{
+  "name": "Curl alternato per bicipiti con bilanciere",
+  "instructions": [
+    "Stai in piedi eretto con i piedi a larghezza spalle e tieni un bilanciere in ciascuna mano, palmi rivolti in avanti.",
+    "Mantieni le braccia superiori ferme con i gomiti bloccati lungo i fianchi, ed espira mentre fletti un peso senza farlo oscillare contraendo i bicipiti.",
+    "Continua a sollevare il bilanciere finché i bicipiti sono completamente contratti e il bilanciere è a livello delle spalle.",
+    "Mantieni la posizione contratta per una breve pausa e contrai i bicipiti in alto.",
+    "Inspira mentre abbassi lentamente il bilanciere tornando alla posizione di partenza, poi ripeti, alternando le braccia."
+  ],
+  "aliases": [
+    "bilanciere alternato bicipiti curl"
+  ],
+  "sourceHash": {
+    "name": "d1b0833fc5f177d9228a7aca48489d05a26bf6e3172b965ade916b2432fb4554",
+    "instructions": "cdcd73b7a6c1ae121962e0eb9d5608dd6355274df3c449a30a80e3a7b3d951a5"
+  }
+}

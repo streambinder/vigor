@@ -1,0 +1,16 @@
+{
+  "name": "Remo estrecho en máquina Smith",
+  "instructions": [
+    "Ajusta la altura del asiento y colócate en la máquina con los pies planos en el suelo.",
+    "Agarra los agarres con un agarre prono, ligeramente más estrecho que la anchura de los hombros.",
+    "Mantén la espalda recta y el pecho erguido mientras tiras de los agarres hacia el cuerpo, apretando los omóplatos.",
+    "Haz una pausa un momento en el punto máximo del movimiento, luego suelta lentamente los agarres de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "smith estrecho remo"
+  ],
+  "sourceHash": {
+    "name": "ee927c04e4f07a5cb581d6b76c6010c47201200304e681f7a54725165d690e19",
+    "instructions": "eed7d11667dbc0be74dc29f70ab8d92d7092ed967711b8ada3aa1d8bbf1bf9d0"
+  }
+}

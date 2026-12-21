@@ -1,0 +1,16 @@
+{
+  "name": "덤벨 스컬 크러셔",
+  "instructions": [
+    "얼굴 위로 덤벨을 잡고 벤치에 누우세요.",
+    "상완을 수직으로 유지하세요.",
+    "팔꿈치를 굽혀 덤벨을 이마 쪽으로 내리세요.",
+    "삼두근으로 팔꿈치를 펴서 시작 자세로 돌아가세요."
+  ],
+  "aliases": [
+    "덤벨 skull crusher"
+  ],
+  "sourceHash": {
+    "name": "d0d22524cb31f22e5fdfad8a1e621f4432471e7e71a0ae45bae1cb1d38162772",
+    "instructions": "1da2fea5c34dadf52763565dd013811d92a2f3de2a83bfc81e39c983876e14c5"
+  }
+}

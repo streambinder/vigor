@@ -1,0 +1,17 @@
+{
+  "name": "Wadenheben am Boden mit einem Bein",
+  "instructions": [
+    "Stehe mit den Füßen hüftbreit auseinander und lege deine Hände für Balance an eine Wand oder einen stabilen Gegenstand.",
+    "Hebe einen Fuß vom Boden und balanciere auf dem anderen Fuß.",
+    "Hebe deine Ferse langsam vom Boden und hebe deinen Körper auf den Fußballen.",
+    "Mache oben eine Pause und spanne deine Wade an.",
+    "Kontrolliere das Absenken, während du deine Ferse langsam wieder in eine volle Dehnung unten senkst, wechsle dann die Beine."
+  ],
+  "aliases": [
+    "ein Bein Boden Wade Heben"
+  ],
+  "sourceHash": {
+    "name": "64c7d0540babf3d6b32f3e21f3c81d22efcbf71a3053daaa36802e7e11ab7008",
+    "instructions": "56a13b11b3655a3ea706d11168bd115f4201b424ef2df8f880c8660d9f5d128d"
+  }
+}

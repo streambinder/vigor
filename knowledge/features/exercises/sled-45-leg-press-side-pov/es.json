@@ -1,0 +1,17 @@
+{
+  "name": "Prensa de piernas en trineo 45° (vista lateral)",
+  "instructions": [
+    "Ajusta el asiento de la máquina de trineo para que las rodillas estén en un ángulo de 90 grados cuando los pies estén en la plataforma para pies.",
+    "Siéntate con la espalda plana y la zona lumbar contra el respaldo, pies a la anchura de los hombros en la plataforma para pies.",
+    "Agarra los agarres a los lados del asiento para mayor estabilidad.",
+    "Empuja contra la plataforma para pies, empujando las rodillas hacia afuera, para extender las piernas y estirarlas completamente.",
+    "Haz una pausa un momento arriba, luego flexiona lentamente las rodillas para bajar la plataforma para pies de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "trineo pierna press lateral"
+  ],
+  "sourceHash": {
+    "name": "81cb332f3a40164da765748e9842ffe0df65237e7b6e42741a5b5818a5d5a23e",
+    "instructions": "c09ee36a9bf0470c175ccf365b0ee1baaaa7f6ad362ec16e00cd4dc91e44247d"
+  }
+}

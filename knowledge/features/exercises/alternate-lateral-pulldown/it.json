@@ -1,0 +1,17 @@
+{
+  "name": "Lat machine alternata",
+  "instructions": [
+    "Siediti alla macchina ai cavi con la schiena dritta e i piedi appoggiati a terra.",
+    "Afferra le maniglie con presa prona, leggermente più larghe della larghezza spalle.",
+    "Inclinati leggermente indietro e tira le maniglie verso il petto alto, stringendo le scapole insieme.",
+    "Fai una pausa in basso e contrai i dorsali.",
+    "Rilascia lentamente le maniglie tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "alternato laterale pulldown"
+  ],
+  "sourceHash": {
+    "name": "b74ed503eb6cae678c0479216b18d97abd9436920d2132da56ef7a197584c4e4",
+    "instructions": "87f1c01947c9497c8f471e8a210d20c36b15de485bc920b0a00cb7ce0068ec9c"
+  }
+}

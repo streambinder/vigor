@@ -1,0 +1,39 @@
+{
+  "id": "one-arm-dip",
+  "name": "One Arm Dip",
+  "equipment": [
+    "dip station"
+  ],
+  "type": "bodyweight",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "arms",
+    "chest",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [
+    "chest",
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand facing away from a bench or chair, with your feet shoulder-width apart.",
+    "Place one hand on the bench or chair behind you, fingers pointing towards your body.",
+    "Extend your legs out in front of you, keeping your heels on the ground.",
+    "Bend your elbow, keeping it tracking back, and lower your body towards the ground until your upper arm is parallel, keeping your back close to the bench or chair.",
+    "Pause for a moment at the bottom, then push through your palm to straighten your arm and return to the starting position.",
+    "Switch sides and repeat with the other arm."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

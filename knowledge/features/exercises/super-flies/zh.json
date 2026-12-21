@@ -1,0 +1,13 @@
+{
+  "name": "超人飞鸟",
+  "instructions": [
+    "俯卧，手臂向两侧伸展",
+    "同时将胸部、手臂和双腿抬离地面",
+    "做飞行动作，收紧肩胛骨",
+    "受控地放下并重复"
+  ],
+  "sourceHash": {
+    "name": "17e5ed21c3d59bb5704052c3247edca5c1c955413bb3fc191287e538a54f71bd",
+    "instructions": "e87786fef8b487012b9cd48c00213aed344d385573555fd5a72a876ec9dc398e"
+  }
+}

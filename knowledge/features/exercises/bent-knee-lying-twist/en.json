@@ -1,0 +1,34 @@
+{
+  "id": "bent-knee-lying-twist",
+  "name": "Bent Knee Lying Twist",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "core"
+  ],
+  "movementPattern": [
+    "Core",
+    "Rotation"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Lie flat on your back with your knees bent and feet flat on the ground",
+    "Extend your arms out to the sides, perpendicular to your body",
+    "Keeping your knees together, slowly lower them to one side, aiming to touch the ground with your knees",
+    "Pause for a moment, then engage your core and slowly lift your knees back to the starting position",
+    "Repeat the movement to the other side",
+    "Continue alternating sides for the desired number of repetitions"
+  ],
+  "difficulty": 25,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Flexión con caída",
+  "instructions": [
+    "Empieza en posición de plancha alta con las manos ligeramente más separadas que a la anchura de los hombros, manteniendo el cuerpo en línea recta.",
+    "Baja el pecho hacia el suelo, manteniendo los codos cerca del cuerpo a unos 45 grados.",
+    "Una vez que el pecho esté justo por encima del suelo, deja caer rápidamente las rodillas al suelo.",
+    "Empuja para volver a la posición inicial extendiendo los brazos."
+  ],
+  "aliases": [
+    "caída empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "cb2ba4f5be84ad6907c05da0b232df14224c75b16e4bdda2d421289234af28f1",
+    "instructions": "3f4126f5df85d92669cd3d83d776f50230c29e2c79519def5ba0375d115c24c1"
+  }
+}

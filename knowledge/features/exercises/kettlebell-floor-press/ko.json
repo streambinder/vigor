@@ -1,0 +1,16 @@
+{
+  "name": "케틀벨 플로어 프레스",
+  "instructions": [
+    "바닥에 누워 케틀벨을 가슴 위에 유지하세요",
+    "팔꿈치를 바닥으로 내리세요",
+    "벨을 다시 위로 프레스하세요",
+    "내내 코어에 힘을 유지하세요"
+  ],
+  "aliases": [
+    "케틀벨 플로어 프레스"
+  ],
+  "sourceHash": {
+    "name": "20935b8a08dd38cf6aa5ce7093d35c10bbebd5c2a90a2e16a59758df31c974f8",
+    "instructions": "894b392fb620f018cfa7bad28f02871bff02e81b519a4b7e2305daaec09f7d69"
+  }
+}

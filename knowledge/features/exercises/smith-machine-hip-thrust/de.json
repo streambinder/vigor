@@ -1,0 +1,16 @@
+{
+  "name": "Hip Thrust an der Smith-Maschine",
+  "instructions": [
+    "Setze dich mit deinem Rücken gegen die Bank und der Stange über deinen Hüften, wobei du dein Kinn eingezogen hältst.",
+    "Drücke über deine Fersen, um deine Hüften anzuheben.",
+    "Spanne oben deine Glutes an.",
+    "Senke kontrolliert ab."
+  ],
+  "aliases": [
+    "smith Maschine Hüfte Stoß"
+  ],
+  "sourceHash": {
+    "name": "c70987c714408e35d4da27a76f018196e53fabd15c6d8ef2bf1ae4e265f3cc7c",
+    "instructions": "761de7dfe1565922b37269ab81e184560d241e1268f6ef980f0644ae2a3db32d"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "sled-lying-calf-press",
+  "name": "Sled Lying Calf Press",
+  "equipment": [
+    "sled machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Adjust the sled machine to a comfortable weight",
+    "Sit on the sled machine with your back against the pad and your feet on the platform",
+    "Place your toes and the balls of your feet on the edge of the platform, with your heels hanging off",
+    "Push the platform away from you by extending your ankles, keeping your knees slightly bent",
+    "Continue pushing until your calves are fully contracted",
+    "Hold the contraction for a moment, then slowly lower the platform back to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

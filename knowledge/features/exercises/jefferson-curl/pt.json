@@ -1,0 +1,16 @@
+{
+  "name": "Jefferson Curl",
+  "instructions": [
+    "Fique em pé em uma plataforma segurando um peso leve na frente.",
+    "Enrole a coluna para a frente uma vértebra de cada vez, deixando o peso pendurado sem balançá-lo.",
+    "Alcance além dos dedos dos pés na posição inferior, mantendo o peso pendurado parado.",
+    "Desenrole de volta para cima, revertendo o movimento uma vértebra de cada vez."
+  ],
+  "aliases": [
+    "jefferson rosca"
+  ],
+  "sourceHash": {
+    "name": "86e097aadbff36e7e34b13972ee725dfbc1cc2da5ed502eaf69601314f193bd9",
+    "instructions": "31c5fe6d30653a5f3b7c7d6aa79d8987b03e2410cab57aa32b7f1416a405b4a4"
+  }
+}

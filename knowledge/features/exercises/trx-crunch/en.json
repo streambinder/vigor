@@ -1,0 +1,30 @@
+{
+  "id": "trx-crunch",
+  "name": "TRX Crunch",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Start in a TRX plank with your feet in the straps.",
+    "Keep your shoulders stable over your hands.",
+    "Exhale as you drive both knees toward your chest.",
+    "Extend your legs back to the plank position."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

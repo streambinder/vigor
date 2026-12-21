@@ -1,0 +1,17 @@
+{
+  "name": "猫式拉伸",
+  "instructions": [
+    "四肢着地起始，双手在肩部下方，膝盖在髋部下方",
+    "呼气时将脊柱向天花板拱起，如弓背的猫",
+    "下巴收向胸部，肚脐向脊柱收紧",
+    "保持拱起的姿势呼吸一次，感受背部的拉伸",
+    "回到中立位置，重复至目标次数"
+  ],
+  "aliases": [
+    "cat 拉伸"
+  ],
+  "sourceHash": {
+    "name": "eece969330d60a37b0232bb469c00f7da4c5adea4ac6af246dc51b6309b5242d",
+    "instructions": "1c7c24c53fdd2f74a0040a44e7cbe6b3fbb303b6a187eb565a0aa7f0b0d54d5f"
+  }
+}

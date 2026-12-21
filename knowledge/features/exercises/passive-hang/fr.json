@@ -1,0 +1,17 @@
+{
+  "name": "Suspension passive",
+  "instructions": [
+    "Saisissez une barre au-dessus de la tête en prise en pronation, les mains écartées à largeur d'épaules",
+    "Laissez votre corps pendre complètement détendu, les bras complètement tendus",
+    "Laissez le poids de votre corps décompresser naturellement votre colonne vertébrale",
+    "Détendez vos épaules et respirez profondément et régulièrement",
+    "Tenez pendant 30-60 secondes ou aussi longtemps que confortable"
+  ],
+  "aliases": [
+    "passif suspension"
+  ],
+  "sourceHash": {
+    "name": "d0a800968e14d96a4540b8fbdacbf66a2a37b46d5dcd0452ab47068f1b76c14b",
+    "instructions": "2138c86291a480a7ad75b2e0f5f22a47873a955f32813ee3cc44b54b995fdec8"
+  }
+}

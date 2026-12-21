@@ -1,0 +1,16 @@
+{
+  "name": "Lat machine con presa stretta con banda elastica",
+  "instructions": [
+    "Attacca la banda elastica a un punto di ancoraggio alto, come una sbarra per trazioni o una trave solida.",
+    "Stai in piedi rivolto verso l'ancoraggio e afferra la banda elastica con presa supina, con le mani alla larghezza spalle. Fai un passo indietro per creare tensione, mantenendo i piedi alla larghezza anche.",
+    "Contrai il core, mantieni la schiena dritta e inclinati leggermente indietro mentre tiri la banda elastica in basso verso il petto alto, contraendo le scapole.",
+    "Fai una pausa nella posizione bassa e contrai i dorsali, poi rilascia lentamente la banda elastica tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "elastico stretto presa pulldown"
+  ],
+  "sourceHash": {
+    "name": "aa2bfa53126fefcd2c7338aa65c2f7ca3241f9e68e03d776daf0a52ed950f473",
+    "instructions": "7b365dc752b791f3f41855bc695f89b4a690ae1df0ec81d8b3e4d28d03386a5a"
+  }
+}

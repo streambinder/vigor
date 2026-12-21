@@ -1,0 +1,31 @@
+{
+  "id": "dumbbell-standing-calf-raise",
+  "name": "Dumbbell Standing Calf Raise",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a dumbbell in each hand.",
+    "Lower your heels to a full stretch at the bottom.",
+    "Raise your heels off the ground as high as possible, using your calves.",
+    "Pause for a moment at the top and squeeze your calves.",
+    "Slowly lower your heels back down, controlling the descent."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

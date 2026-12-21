@@ -1,0 +1,34 @@
+{
+  "id": "squat-to-overhead-reach-with-twist",
+  "name": "Squat To Overhead Reach With Twist",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Squat",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "legs"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and toes slightly turned out.",
+    "Lower into a squat by bending your knees and pushing your hips back, pushing your knees out over your toes with your chest up and core braced.",
+    "Drive through your whole foot as you come up, raising your arms overhead and twisting your torso to one side.",
+    "Return to the starting position and repeat the squat, twisting your torso to the opposite side, continuing to alternate sides with each repetition."
+  ],
+  "difficulty": 45,
+  "is_mobility": true,
+  "mode": "reps"
+}

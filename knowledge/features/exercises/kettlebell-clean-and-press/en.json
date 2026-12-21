@@ -1,0 +1,38 @@
+{
+  "id": "kettlebell-clean-and-press",
+  "name": "Kettlebell Clean and Press",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "olympic_weightlifting"
+  ],
+  "muscles": [
+    "shoulders",
+    "back",
+    "legs"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back",
+    "legs"
+  ],
+  "instructions": [
+    "Clean the kettlebell to rack position, exploding with your hips and keeping it close to your body.",
+    "Press it overhead to lockout.",
+    "Lower it back to rack position.",
+    "Swing it back down and repeat."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

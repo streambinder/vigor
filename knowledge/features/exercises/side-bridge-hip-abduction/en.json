@@ -1,0 +1,34 @@
+{
+  "id": "side-bridge-hip-abduction",
+  "name": "Side Bridge Hip Abduction",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "core"
+  ],
+  "movementPattern": [
+    "Hip Abduction",
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Lie on your side with your legs extended and stacked on top of each other.",
+    "Prop yourself up on your forearm, keeping your elbow directly below your shoulder.",
+    "Engage your core and lift your hips off the ground, creating a straight line from your head to your feet.",
+    "While keeping your core engaged, lift your top leg as high as possible without rotating your hips and squeeze at the widest point.",
+    "Pause for a moment at the top, then control the return as you lower your leg back down.",
+    "Switch sides after completing your repetitions."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Rotation externe de l'épaule debout à la poulie",
+  "instructions": [
+    "Tenez-vous debout pieds écartés à largeur d'épaules et genoux légèrement fléchis",
+    "Tenez la poignée du câble bras tendu devant vous, parallèle au sol",
+    "Gardez le coude légèrement fléchi et les omoplates tirées vers l'arrière",
+    "Pivotez lentement le bras vers l'extérieur, loin du corps, en gardant le coude dans la même position",
+    "Faites une pause un instant à la fin du mouvement, puis revenez lentement à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "poulie debout épaule externe rotation"
+  ],
+  "sourceHash": {
+    "name": "2c46213a44b3328bf78eb907eae3e61413a78ed71af7f30b736cb63f5c797106",
+    "instructions": "1d3cc690cefb06b04129ae541074f9767fc4ae24cd11d5e15d2d550a8080332d"
+  }
+}

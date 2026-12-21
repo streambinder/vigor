@@ -1,0 +1,17 @@
+{
+  "name": "Arremesso com um braço (com bola medicinal)",
+  "instructions": [
+    "Fique com os pés afastados na largura dos ombros, segurando a bola medicinal com uma mão na frente da cintura",
+    "Dobre levemente os joelhos e contraia o core",
+    "Levante a bola medicinal acima da cabeça, estendendo totalmente o braço",
+    "Arremesse com força a bola medicinal para baixo, no chão, usando o core e os ombros para gerar potência",
+    "Pegue a bola medicinal no quique e repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "um braço batida bola medicinal bola"
+  ],
+  "sourceHash": {
+    "name": "7d76769f16d9b935f2fe4d2f6611ad3596b8fcd7785dd8f7cb0990343d99724f",
+    "instructions": "f39e028dafa3358766856b5288056d46b5b04160964ce5199b8cef951f488c3f"
+  }
+}

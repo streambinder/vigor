@@ -1,0 +1,34 @@
+{
+  "id": "potty-squat",
+  "name": "Potty Squat",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "core",
+    "glutes"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, toes pointing slightly outward.",
+    "Lower your body by bending your knees and pushing your hips back as if sitting on a chair, pushing your knees out over your toes.",
+    "Keep your chest up, your back straight, and your core braced throughout the movement.",
+    "Lower until your thighs are parallel to the ground or as low as you can comfortably go.",
+    "Pause for a moment at the bottom, then push through your heels to return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": true,
+  "mode": "reps"
+}

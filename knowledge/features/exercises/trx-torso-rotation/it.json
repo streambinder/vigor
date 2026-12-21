@@ -1,0 +1,16 @@
+{
+  "name": "Rotazione del torso TRX",
+  "instructions": [
+    "Guarda verso l'ancoraggio tenendo le maniglie con le braccia distese",
+    "Inclinati leggermente indietro e ruota il torso da un lato",
+    "Mantieni le braccia distese e le anche in asse",
+    "Ruota dall'altro lato"
+  ],
+  "aliases": [
+    "trx tronco rotazione"
+  ],
+  "sourceHash": {
+    "name": "83606edf9ffb4c93b4fc1408d4d611ffc80e11b9ad3a5d0ad66c2c4ba79ecdd6",
+    "instructions": "8b47b9432657b7475cc58cbf8f04fcc5f491a005e9e81abff4debc92f25115e4"
+  }
+}

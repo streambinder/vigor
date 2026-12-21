@@ -1,0 +1,16 @@
+{
+  "name": "TRX 单腿深蹲",
+  "instructions": [
+    "握住 TRX 把手，单腿站立，保持挺胸和核心收紧。",
+    "将自由腿伸到身前。",
+    "尽可能深地下降至单腿深蹲，膝盖向外推过脚趾，整个脚掌发力。",
+    "根据需要使用吊带辅助平衡。"
+  ],
+  "aliases": [
+    "trx pistol 深蹲"
+  ],
+  "sourceHash": {
+    "name": "7a43ac74f7533aa0458327c59276a59126ebafe724d5d7284d526d6f36b616f4",
+    "instructions": "4b998b19ef1009e579b6f0cb4ef7374f21c50e917a3886c39f2b729dd0db85a8"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Squat chaise à la machine Smith",
+  "instructions": [
+    "Régler la barre de la machine Smith à une hauteur confortable.",
+    "Se tenir debout les pieds écartés à largeur d'épaules et les orteils légèrement tournés vers l'extérieur.",
+    "Placer la barre en travers du haut du dos, en appui sur les trapèzes.",
+    "Engager la sangle abdominale et garder la poitrine sortie en descendant lentement par flexion des genoux et des hanches, en poussant les genoux vers l'extérieur au-dessus des orteils.",
+    "Continuer à descendre jusqu'à ce que les cuisses soient parallèles au sol, ou aussi bas que vous le pouvez confortablement.",
+    "Marquer une pause un instant, puis pousser dans tout le pied pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "smith chaise squat"
+  ],
+  "sourceHash": {
+    "name": "682c11b7c45eac9da7931f44ad8d175d75424744614aa45abfc009619c84db2b",
+    "instructions": "52b2a0d6736a30f854361478c081aea896965051aebe5658a23e108aa224546c"
+  }
+}

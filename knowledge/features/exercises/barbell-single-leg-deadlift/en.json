@@ -1,0 +1,39 @@
+{
+  "id": "barbell-single-leg-deadlift",
+  "name": "Barbell Single Leg Deadlift",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "legs"
+  ],
+  "instructions": [
+    "Stand with your feet hip-width apart, holding a barbell in front of your thighs with an overhand grip.",
+    "Shift your weight onto your left foot and lift your right foot slightly off the ground.",
+    "Push your hips back and hinge forward, keeping your back flat and your right leg extended behind you for balance.",
+    "Lower the barbell toward the ground, keeping it close to your body and your left leg slightly bent.",
+    "Pause at the bottom, then engage your glutes and hamstrings to lift your torso back up, squeezing your glutes at lockout.",
+    "Complete your repetitions, then switch sides."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

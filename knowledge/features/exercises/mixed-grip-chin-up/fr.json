@@ -1,0 +1,14 @@
+{
+  "name": "Traction supination prise mixte",
+  "instructions": [
+    "Saisir la barre de traction en prise en supination, paumes vers vous, mains légèrement plus écartées que la largeur des épaules.",
+    "Suspendu à la barre en dead hang, bras complètement tendus et pieds décollés du sol.",
+    "Engager les muscles du dos et tirer le corps vers le haut, en amenant les pectoraux vers la barre.",
+    "Continuer à tirer jusqu'à ce que le menton soit au-dessus de la barre et faire une pause un instant en haut.",
+    "Redescendre lentement le corps jusqu'à la position de départ, en contrôlant la descente."
+  ],
+  "sourceHash": {
+    "name": "722170aa6a540f763ca2d907cdf0240719becd3ec911037e4b589f9b18ff8f13",
+    "instructions": "a9547ffedaee62717364b31e35c21c5e17179eb6cd7f2061ce0661d16b1260dc"
+  }
+}

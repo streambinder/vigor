@@ -1,0 +1,16 @@
+{
+  "name": "Rowing assis avec élastique",
+  "instructions": [
+    "Asseyez-vous jambes tendues, l'élastique autour des pieds, en gardant le buste droit.",
+    "Tenez les poignées, bras tendus.",
+    "Tirez les poignées vers les côtés des côtes en contractant fort les omoplates l'une contre l'autre.",
+    "Tendez les bras de façon contrôlée."
+  ],
+  "aliases": [
+    "élastique assis tirage"
+  ],
+  "sourceHash": {
+    "name": "75128e2b858530842a4e8369f0fc13b72f82d832b1b3dca462af33294754d45b",
+    "instructions": "ba8039b928e99f06eb046b4d57209208b2d72167e2c58df755f3fa2642c865bf"
+  }
+}

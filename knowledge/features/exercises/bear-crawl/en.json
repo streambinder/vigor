@@ -1,0 +1,35 @@
+{
+  "id": "bear-crawl",
+  "name": "Bear Crawl",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Cardio",
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders",
+    "legs",
+    "glutes",
+    "back"
+  ],
+  "instructions": [
+    "Start on all fours with your hands directly under your shoulders and your knees directly under your hips.",
+    "Lift your knees slightly off the ground, keeping them close to the ground, your back flat, and your core engaged.",
+    "Move your right hand and left foot forward simultaneously, followed by your left hand and right foot.",
+    "Continue crawling forward, alternating your hand and foot movements at a steady pace and keeping your core tight for the desired distance or time."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "duration"
+}

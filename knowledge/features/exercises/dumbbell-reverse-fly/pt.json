@@ -1,0 +1,17 @@
+{
+  "name": "Crucifixo Inverso com Halteres",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros e segure um haltere em cada mão.",
+    "Dobre levemente os joelhos e dobre pelo quadril para a frente, mantendo as costas retas.",
+    "Estenda os braços retos para baixo na frente do corpo, com as palmas viradas uma para a outra.",
+    "Mantendo uma leve flexão nos cotovelos, eleve os braços para os lados até ficarem paralelos ao chão.",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente os braços, controlando o alongamento na descida."
+  ],
+  "aliases": [
+    "halter inverso crucifixo"
+  ],
+  "sourceHash": {
+    "name": "89583a2771f6d4c8df9a87fc0e447c02d6d02e544ad88b31656c0e45a5c03d08",
+    "instructions": "ed993e06ba178ba154e0c36a82a9c69b873fd5c92083fb329ae514a75bde7e6e"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "dumbbell-heels-elevated-goblet-squat",
+  "name": "Dumbbell Heels Elevated Goblet Squat",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Place your heels on small plates or a wedge.",
+    "Hold a dumbbell in goblet position, keep your chest up and brace your core.",
+    "Squat deep with your heels elevated, pushing your knees out over your toes.",
+    "Drive through your whole foot to stand."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

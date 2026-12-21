@@ -1,0 +1,20 @@
+{
+  "name": "Kabelzug Negativbankdrücken",
+  "instructions": [
+    "Stelle den Kabelzug in eine negativ geneigte Position ein",
+    "Setze dich auf die Negativbank mit Blick zum Kabelzug",
+    "Greife die Griffe im Obergriff und positioniere sie auf Brusthöhe",
+    "Halte deine Füße flach auf dem Boden und deinen Rücken fest gegen die Bank",
+    "Atme aus und drücke die Griffe von deinem Körper weg, wobei du deine Arme vollständig streckst",
+    "Mache eine Pause für einen Moment am Ende der Bewegung und spanne deine Brustmuskeln an",
+    "Atme ein und kehre langsam mit den Griffen zur Startposition zurück",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "Kabelzug negativ Drücken"
+  ],
+  "sourceHash": {
+    "name": "9b14bbc7d179e99948499829e6d051a14e1754aa0540b9f60470fe157edebc07",
+    "instructions": "ed9cc8915b35144fd5800c008c8e5109ef32ea2223a229d88283fd9975f35ed6"
+  }
+}

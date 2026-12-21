@@ -1,0 +1,16 @@
+{
+  "name": "Apertura de pecho con mancuernas",
+  "instructions": [
+    "Túmbate plano en un banco con una mancuerna en cada mano, palmas enfrentadas.",
+    "Extiende los brazos rectos por encima del pecho, manteniendo los codos ligeramente flexionados.",
+    "Manteniendo esa ligera flexión, baja los brazos hacia los lados en un arco amplio hasta sentir un estiramiento en el pecho.",
+    "Pausa un momento, luego aprieta el pecho para llevar las mancuernas de nuevo juntas a la posición inicial, manteniendo la ligera flexión de los codos durante todo el movimiento."
+  ],
+  "aliases": [
+    "mancuerna aperturas"
+  ],
+  "sourceHash": {
+    "name": "fcec7a51a193cbdf25c55179d5023c0a2bc6187af4788c99d87b4adf295e10fe",
+    "instructions": "9584a828881120dc7c6ba77b273fc300015160d4a4eb6b21ac5baf5cd65de62e"
+  }
+}

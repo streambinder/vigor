@@ -1,0 +1,16 @@
+{
+  "name": "杠铃拉森卧推",
+  "instructions": [
+    "双腿伸直离地卧推",
+    "消除腿部发力",
+    "需要更大的胸部和核心激活",
+    "受控地放低和推起"
+  ],
+  "aliases": [
+    "杠铃 larsen 推举"
+  ],
+  "sourceHash": {
+    "name": "8003bb16b9b167adc9f7c69f69fa108757bb30619f7d282280e91970ebef6e08",
+    "instructions": "a383712652f009c94a145f7ee0b4e0129604a29045f393d0545fd39a155da6dc"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Estiramiento de cadera 90/90",
+  "instructions": [
+    "Siéntate con una pierna al frente a 90 grados, la otra al lado a 90 grados",
+    "Mantén ambas rodillas en ángulos de 90 grados",
+    "Inclínate hacia adelante sobre la espinilla delantera",
+    "Mantén y cambia de lado"
+  ],
+  "aliases": [
+    "cadera estiramiento"
+  ],
+  "sourceHash": {
+    "name": "abdbf39d7183abd8872bdbced4bac820117e21349f05f49a6d93c2508f90731f",
+    "instructions": "4861bbc8c8c36cfcb8c1e1d96cfdda7291b8a96ec3457a99884f6347c6854194"
+  }
+}

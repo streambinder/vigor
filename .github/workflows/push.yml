@@ -58,7 +58,12 @@ jobs:
           # the CLI tracks them by hash, so linting them fights every refresh.
           # .github/.specify/memory/ stays linted: the constitution and the decision
           # register are authored content. Spec files live in .github/specs/.
-          FILTER_REGEX_EXCLUDE: "\\.specify/(commands|templates|scripts|workflows|integrations)/.*|\\.specify/[^/]+\\.json|app/assets/player/(three\\.min\\.js|GLTFLoader\\.js)"
+          # The per-exercise catalog JSON (en.json plus language overlays, about
+          # 14920 files at ten languages) is data the knowledge loader validates
+          # fail-closed at image build; linting every record on every push is
+          # unsustainable and proves nothing the loader does not. The motion
+          # recipes beside them stay linted.
+          FILTER_REGEX_EXCLUDE: "\\.specify/(commands|templates|scripts|workflows|integrations)/.*|\\.specify/[^/]+\\.json|app/assets/player/(three\\.min\\.js|GLTFLoader\\.js)|knowledge/features/exercises/[^/]+/[^/]+\\.json"
           SAVE_SUPER_LINTER_OUTPUT: false
           MULTI_STATUS: false
           LOG_LEVEL: WARN

@@ -1,0 +1,18 @@
+{
+  "name": "Remada rotacional de palma na máquina de polia",
+  "instructions": [
+    "Prenda uma manopla a uma máquina de polia na altura da cintura.",
+    "Fique em pé de frente para a máquina com os pés afastados na largura dos ombros e o peito alto.",
+    "Segure a manopla com pegada por cima, palmas viradas para baixo, e dê um passo para trás para criar tensão, mantendo as costas retas e os joelhos levemente dobrados.",
+    "Puxe a manopla em direção ao corpo, girando as palmas das mãos para ficarem viradas para cima ao fazer isso.",
+    "Contraia as escápulas juntas no final do movimento.",
+    "Solte lentamente a manopla de volta à posição inicial, controlando o retorno."
+  ],
+  "aliases": [
+    "cabo palma rotacional remada"
+  ],
+  "sourceHash": {
+    "name": "f179c803bca02c3be4a1fa4b4d41f4f640d4783aa0f60bd673b40579664c0387",
+    "instructions": "c1a74001685577acf9f62e4466760edf83a3b4e3e30360d0229fdbeb5bc3a473"
+  }
+}

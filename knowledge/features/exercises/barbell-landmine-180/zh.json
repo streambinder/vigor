@@ -1,0 +1,16 @@
+{
+  "name": "杠铃地雷管180",
+  "instructions": [
+    "双手在过头位置握住杠铃末端",
+    "以弧线将杠铃旋转到一侧髋部",
+    "旋转回到过头位置再到另一侧髋部",
+    "全程控制动作"
+  ],
+  "aliases": [
+    "杠铃 landmine"
+  ],
+  "sourceHash": {
+    "name": "6c6c2079f07233c59633f5212db214b8a33227d2df6506c05469e631e572b96e",
+    "instructions": "c27bd0c28a501c26f8aacdfca4c07294a9a805c210bcde53b0ca036f40d4633c"
+  }
+}

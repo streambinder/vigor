@@ -1,0 +1,39 @@
+{
+  "id": "band-assisted-pull-up",
+  "name": "Band Assisted Pull-Up",
+  "equipment": [
+    "band",
+    "pull-up bar"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "core",
+    "arms"
+  ],
+  "instructions": [
+    "Attach the band to a pull-up bar or sturdy anchor point.",
+    "Step onto the band and grip the bar with your palms facing away from you, hands slightly wider than shoulder-width apart.",
+    "Hang from a dead hang with your arms fully extended, keeping your core engaged and your shoulders engaged, down and back.",
+    "Pull your body up towards the bar by squeezing your shoulder blades together and driving your elbows down and back towards your hips.",
+    "Continue pulling until your chin is above the bar, then lower yourself back down to the starting position with full control of the descent."
+  ],
+  "difficulty": 5,
+  "is_mobility": false,
+  "mode": "reps",
+  "patterns": [
+    "overhead-hanging"
+  ]
+}

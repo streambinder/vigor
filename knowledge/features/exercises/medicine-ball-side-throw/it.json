@@ -1,0 +1,16 @@
+{
+  "name": "Lancio laterale con palla medica",
+  "instructions": [
+    "Stai in piedi di lato rispetto a un muro tenendo la palla all'anca, mantenendo il petto in fuori.",
+    "Ruota le anche e lancia la palla contro il muro.",
+    "Prendi la palla e lanciala subito di nuovo.",
+    "Completa le tue ripetizioni, poi cambia lato."
+  ],
+  "aliases": [
+    "palla medica palla laterale lancio"
+  ],
+  "sourceHash": {
+    "name": "a0d67f52d27f820dc62f97c88aa2122402c053583e9a0f5070fb2b510585c38f",
+    "instructions": "2e1e562ba18b42a424e986f123a4791ae2ef5eb5c2cee61b7a95c516a1dedeb1"
+  }
+}

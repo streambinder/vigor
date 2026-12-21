@@ -1,0 +1,16 @@
+{
+  "name": "Thruster com Halteres",
+  "instructions": [
+    "Segure os halteres nos ombros.",
+    "Agache até a profundidade total, mantendo o peito alto e os halteres nos ombros.",
+    "Saia do agachamento para o desenvolvimento, empurrando os halteres acima da cabeça.",
+    "Trave acima da cabeça, depois abaixe os halteres de volta aos ombros e repita."
+  ],
+  "aliases": [
+    "halter thruster"
+  ],
+  "sourceHash": {
+    "name": "49d4b71a579df85360c402ac2d8fcd33a383c395842b0673a685880a3f602c8c",
+    "instructions": "e6d06d1720decf52d54aa34601382054b326038353c436a3b987e694529d69fa"
+  }
+}

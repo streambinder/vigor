@@ -1,0 +1,17 @@
+{
+  "name": "Croci inverse con banda elastica",
+  "instructions": [
+    "Fissa la banda elastica a un oggetto stazionario all'altezza del petto.",
+    "Stai in piedi con i piedi alla larghezza spalle e tieni la banda elastica con entrambe le mani davanti a te.",
+    "Mantieni le braccia dritte e sollevale ai lati finché sono parallele al pavimento.",
+    "Contrai le scapole una verso l'altra in alto nel movimento.",
+    "Abbassa lentamente le braccia tornando alla posizione di partenza, controllando lo stretching nella fase di discesa."
+  ],
+  "aliases": [
+    "elastico inverso croce"
+  ],
+  "sourceHash": {
+    "name": "429f55d945e666b07cf19442fbc5ab4739e10717e36abee6b732ff14b215ad8d",
+    "instructions": "6c0bcf75f75ee967f80d8393dab95bcbe80576b073522afd50cefef43bb7f967"
+  }
+}

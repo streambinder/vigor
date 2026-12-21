@@ -1,0 +1,16 @@
+{
+  "name": "Barre au front haltères",
+  "instructions": [
+    "Allongez-vous sur un banc en tenant des haltères au-dessus de votre visage.",
+    "Gardez le haut de vos bras vertical.",
+    "Abaissez les haltères vers votre front en fléchissant vos coudes.",
+    "Tendez vos coudes avec vos triceps pour revenir au départ."
+  ],
+  "aliases": [
+    "haltère skull crusher"
+  ],
+  "sourceHash": {
+    "name": "d0d22524cb31f22e5fdfad8a1e621f4432471e7e71a0ae45bae1cb1d38162772",
+    "instructions": "1da2fea5c34dadf52763565dd013811d92a2f3de2a83bfc81e39c983876e14c5"
+  }
+}

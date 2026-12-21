@@ -1,0 +1,16 @@
+{
+  "name": "Muscle-up en anillas",
+  "instructions": [
+    "Agarra las anillas y cuélgate con los brazos extendidos",
+    "Tira explosivamente mientras te inclinas hacia adelante",
+    "Pasa por la posición de fondo",
+    "Empuja hasta la posición de apoyo en la parte superior"
+  ],
+  "aliases": [
+    "anilla muscle arriba"
+  ],
+  "sourceHash": {
+    "name": "748c98af57e81e7021bf9d9da802e54e14826762b1a17821fd0cb11bf29bb44e",
+    "instructions": "7882214c8cc97377f910890d30a4424a317af72d50a5e9c7559d7740be00f926"
+  }
+}

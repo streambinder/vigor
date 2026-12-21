@@ -1,0 +1,16 @@
+{
+  "name": "Fente latérale avec haltères",
+  "instructions": [
+    "Tiens les haltères le long du corps ou contre les pectoraux.",
+    "Fais un grand pas sur un côté en fente latérale, en gardant le buste droit et le genou de la jambe qui fléchit au-dessus de sa cheville.",
+    "Pousse pour revenir à la position de départ.",
+    "Alterne les côtés."
+  ],
+  "aliases": [
+    "haltère latéral fente"
+  ],
+  "sourceHash": {
+    "name": "aa88e25511c4dc243fe71856fce4f54796505d3e81e39db7f2b91f805a02af17",
+    "instructions": "4f3ccea409d7ecd28d43997c8e5d2bc7ef6fe3b486a96d772e83e4d99b7fc35a"
+  }
+}

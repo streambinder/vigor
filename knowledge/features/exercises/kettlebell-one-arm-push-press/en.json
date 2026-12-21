@@ -1,0 +1,37 @@
+{
+  "id": "kettlebell-one-arm-push-press",
+  "name": "Kettlebell One Arm Push Press",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push",
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a kettlebell in one hand at shoulder level",
+    "Bend your knees slightly and engage your core",
+    "Press the kettlebell overhead by extending your arm and fully extending your legs",
+    "Lower the kettlebell back to the starting position by bending your knees and bringing the kettlebell back to your shoulder",
+    "Repeat for the desired number of repetitions, then switch sides"
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

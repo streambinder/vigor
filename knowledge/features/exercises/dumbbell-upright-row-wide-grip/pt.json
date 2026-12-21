@@ -1,0 +1,16 @@
+{
+  "name": "Remada Alta com Pegada Afastada com Halteres",
+  "instructions": [
+    "Segure os halteres nas coxas com pegada afastada, mantendo o peito alto.",
+    "Puxe os halteres para cima ao longo do corpo, mantendo os cotovelos afastados.",
+    "Traga os halteres até o nível dos ombros.",
+    "Abaixe-os com controle."
+  ],
+  "aliases": [
+    "halter vertical remada aberto pegada"
+  ],
+  "sourceHash": {
+    "name": "6b94dae0469fd4a7a8f6207a7ccb460213a603d23c2141934228e5459cb4cb97",
+    "instructions": "be05eb52c948205581facf2853d1d6994d1e749f709d32ff500793f236370066"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Kickback triceps alterné debout avec haltères",
+  "instructions": [
+    "Se tenir debout, pieds écartés à largeur d'épaules, en tenant un haltère dans chaque main.",
+    "Fléchir légèrement les genoux et se pencher en avant avec une charnière aux hanches, en gardant le dos droit.",
+    "En gardant les coudes près du corps, tendre un bras droit vers l'arrière.",
+    "Faire une pause et contracter fort les triceps en extension complète, puis contrôler le retour en descendant lentement l'haltère jusqu'à la position de départ.",
+    "Répéter avec l'autre bras, en alternant les côtés à chaque répétition."
+  ],
+  "aliases": [
+    "haltère debout alterné triceps kickback"
+  ],
+  "sourceHash": {
+    "name": "714bfc45c22978120322d4b621b9b3829a66a346ae5b8625e610ff80081a3ef6",
+    "instructions": "1e81ee857ff4965d7f186d4247894f1d185b221a86a0b4b7c9c387791c2ef755"
+  }
+}

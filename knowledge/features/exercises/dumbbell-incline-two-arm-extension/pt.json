@@ -1,0 +1,17 @@
+{
+  "name": "Extensão com os dois braços inclinada com halteres",
+  "instructions": [
+    "Sente-se em um banco inclinado com um haltere em cada mão, apoiados nas coxas",
+    "Deite-se lentamente de costas no banco, mantendo os halteres perto do peitoral",
+    "Quando estiver totalmente deitado, estenda os braços retos para cima em direção ao teto, mantendo os cotovelos levemente flexionados",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente os halteres de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter inclinado dois braço extensão"
+  ],
+  "sourceHash": {
+    "name": "a85ec938874fe7b63403da24a3d9e68c0ec7b02984fadeeb52f683e3897778f3",
+    "instructions": "c1d724ac7112afddc712313332e543b8b20de203393931893452a32a2081a844"
+  }
+}

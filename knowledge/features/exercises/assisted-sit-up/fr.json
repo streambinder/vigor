@@ -1,0 +1,18 @@
+{
+  "name": "Sit-up assisté",
+  "instructions": [
+    "Asseyez-vous au bord d'un banc ou demandez à quelqu'un de tenir vos pieds au sol",
+    "Allongez-vous à plat sur le dos, genoux fléchis et pieds à plat au sol",
+    "Placez les mains derrière la tête, coudes pointés vers l'extérieur",
+    "En engageant les abdos, soulevez lentement le haut du corps du sol, en vous enroulant vers l'avant jusqu'à ce que le torse soit à un angle de 45 degrés",
+    "Faites une pause un instant en haut, puis redescendez lentement le haut du corps à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "assisté assis haut"
+  ],
+  "sourceHash": {
+    "name": "68451f0f7774a278052c44ce87b5465e96f5af10c427453500fe7d737bdee466",
+    "instructions": "8d3acdd6db74d3ec9f84877912211b2e0ff9feba7c58b7b732bf42be0b4f7417"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Seitlicher Zug nach unten am Kabelzug (Mit Seilgriff)",
+  "instructions": [
+    "Befestige einen Seilgriff in hoher Position am Kabelzug.",
+    "Stelle dich mit schulterbreit auseinander stehenden Füßen vor die Maschine.",
+    "Greife das Seil mit Obergriff, Handflächen zueinander.",
+    "Halte deinen Rücken gerade und lehne dich leicht zurück.",
+    "Ziehe das Seil nach unten zu deinen Seiten und drücke deine Schulterblätter zusammen.",
+    "Mache unten in der Bewegung eine Pause für einen Moment und spanne deine Lats an.",
+    "Löse die Spannung langsam und lasse das Seil zur Startposition zurückkehren."
+  ],
+  "aliases": [
+    "Kabelzug seitlich Latzug Seil"
+  ],
+  "sourceHash": {
+    "name": "1266fcca4fece6ed09d56e6eda9d9d1b26248c1c84c44e2dbf20327e97d440e5",
+    "instructions": "ce13f2d2d72aeb24204dfacf4e71ffbb3d340968336d9116fecbc06317aa1c62"
+  }
+}

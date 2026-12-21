@@ -1,0 +1,17 @@
+{
+  "name": "Corrida",
+  "instructions": [
+    "Comece em pé ereto com os pés afastados na largura do quadril",
+    "Contraia o core e mantenha a parte superior do corpo relaxada",
+    "Comece a trotar no lugar, levantando os joelhos em direção ao peitoral e pousando suavemente nas pontas dos pés",
+    "Mantenha um ritmo constante e continue trotando pela duração ou distância desejadas",
+    "Lembre-se de respirar profundamente e manter uma boa postura durante todo o exercício"
+  ],
+  "aliases": [
+    "corrida"
+  ],
+  "sourceHash": {
+    "name": "00d60e31a4e6b8344d4201f25a6a7dee770713107f6d097abb01559d32b17f26",
+    "instructions": "d98401194c669d856dbf4d45ea6f78b82cef82de595da757b04cdf8b31b7d7ec"
+  }
+}

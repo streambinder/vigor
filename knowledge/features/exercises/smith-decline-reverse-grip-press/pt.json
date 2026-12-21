@@ -1,0 +1,18 @@
+{
+  "name": "Supino Declinado com Pegada Invertida na Máquina Smith",
+  "instructions": [
+    "Ajuste a máquina Smith para uma posição declinada",
+    "Deite-se no banco com os pés presos sob as almofadas para os pés",
+    "Segure a barra com uma pegada invertida, mãos um pouco mais afastadas que a largura dos ombros",
+    "Retire a barra do suporte e abaixe-a em direção ao peitoral, mantendo os cotovelos junto ao corpo",
+    "Faça uma pausa por um momento na posição inferior, depois empurre a barra de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "smith declinado inverso pegada press"
+  ],
+  "sourceHash": {
+    "name": "8af6932fe957ff9798a497790fe2eb6972d92404c71661e3aad15e17e0180d96",
+    "instructions": "bef2b48852911b949a845b893d472775878bc5c8cf7f007281b1355c6550dd47"
+  }
+}

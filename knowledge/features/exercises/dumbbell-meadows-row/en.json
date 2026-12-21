@@ -1,0 +1,30 @@
+{
+  "id": "dumbbell-meadows-row",
+  "name": "Dumbbell Meadows Row",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand perpendicular to a bench holding one dumbbell.",
+    "Hinge forward, keeping your chest tall.",
+    "Row the dumbbell to your hip, squeezing your shoulder blades together and allowing slight rotation.",
+    "Control the return, complete your reps, then switch sides."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

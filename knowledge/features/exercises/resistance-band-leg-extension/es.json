@@ -1,0 +1,18 @@
+{
+  "name": "Extensión de piernas con banda elástica",
+  "instructions": [
+    "Fija la banda elástica a un punto de anclaje firme y asegúrala alrededor del tobillo.",
+    "Ponte de pie frente al punto de anclaje con los pies a la anchura de los hombros.",
+    "Manteniendo el core activado y la parte superior del cuerpo estable, extiende la pierna recta al frente sin hiperextender la rodilla.",
+    "Pausa un momento en la parte superior y aprieta los cuádriceps.",
+    "Vuelve lentamente con la pierna a la posición inicial, controlando el descenso.",
+    "Cambia de pierna y repite."
+  ],
+  "aliases": [
+    "resistencia banda pierna extensión"
+  ],
+  "sourceHash": {
+    "name": "6df3a75978d9cadd4535e6492ab2d84e32e50a0c813db6e42a13a6a059410385",
+    "instructions": "01c276db1ee49465e51ee8756431569e7b46ba41d5201e69a2c08638df8becbb"
+  }
+}

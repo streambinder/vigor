@@ -1,0 +1,31 @@
+{
+  "id": "ez-barbell-close-grip-preacher-curl",
+  "name": "Ez Barbell Close Grip Preacher Curl",
+  "equipment": [
+    "ez barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a preacher curl bench and place your upper arms on the pad, gripping the EZ barbell with an underhand grip.",
+    "Rest your triceps on the pad, keep your back straight, and fully extend your arms.",
+    "Slowly curl the barbell toward your shoulders without swinging it, contracting your biceps.",
+    "Pause for a moment at the top, squeezing your biceps.",
+    "Lower the barbell back to the starting position, fully extending your arms."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

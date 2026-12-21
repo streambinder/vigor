@@ -1,0 +1,16 @@
+{
+  "name": "Curl femoral de pie",
+  "instructions": [
+    "Ponte de pie frente a la máquina con el tobillo detrás de la almohadilla.",
+    "Lleva el talón hacia los glúteos sin balancear el peso.",
+    "Aprieta el isquiotibial en la parte superior.",
+    "Baja con control y cambia de pierna."
+  ],
+  "aliases": [
+    "de pie pierna curl"
+  ],
+  "sourceHash": {
+    "name": "f5587f3637fbe15cb89582f435b450924cc7a51c08ffd032f0a4a4a77f61404c",
+    "instructions": "1e8dac80170d9e3298401ad4011734733f4797088762a32d41614fa8c0cf2bac"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Estensione da seduto su panca con manubrio",
+  "instructions": [
+    "Siediti su una panca con la schiena dritta e i piedi piatti sul pavimento",
+    "Tieni un manubrio con entrambe le mani e distendi le braccia dritte sopra la testa",
+    "Abbassa lentamente il manubrio dietro la testa, mantenendo i gomiti vicino alle orecchie",
+    "Fai una pausa per un momento, poi solleva il manubrio tornando alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "manubrio seduto panca estensione"
+  ],
+  "sourceHash": {
+    "name": "8792d25660c3a98158f47fd060541e411b5419299cb0031f3ec6777b7e7e648f",
+    "instructions": "e1a1bd439300d4e3c8c8a1578c84d6463873d03ceb599edea7104eac9ae98a6e"
+  }
+}

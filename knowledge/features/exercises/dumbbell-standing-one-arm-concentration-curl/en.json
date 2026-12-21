@@ -1,0 +1,34 @@
+{
+  "id": "dumbbell-standing-one-arm-concentration-curl",
+  "name": "Dumbbell Standing One Arm Concentration Curl",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand up straight with your feet shoulder-width apart, hold a dumbbell in one hand with your palm facing up, and place your free hand on your thigh for support.",
+    "Keeping your upper arm stationary and your elbow pinned at your side, exhale and curl the dumbbell toward your shoulder by contracting your biceps, without swinging the weight.",
+    "Continue raising the dumbbell until your biceps are fully contracted and the dumbbell is at shoulder level.",
+    "Hold the contracted position for a brief pause as you squeeze your biceps.",
+    "Inhale and slowly lower the dumbbell back to the starting position.",
+    "Switch arms and repeat."
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps"
+}

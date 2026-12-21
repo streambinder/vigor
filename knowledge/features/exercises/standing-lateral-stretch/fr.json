@@ -1,0 +1,18 @@
+{
+  "name": "Étirement latéral debout",
+  "instructions": [
+    "Tenez-vous debout avec les pieds écartés à largeur d'épaules et les genoux légèrement fléchis",
+    "Tendez les bras tendus sur les côtés, parallèles au sol",
+    "Penchez lentement le haut du corps d'un côté, en sentant un étirement dans le côté et les grands dorsaux",
+    "Tenez l'étirement pendant 15-30 secondes",
+    "Revenez à la position de départ et répétez de l'autre côté",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "debout latéral étirement"
+  ],
+  "sourceHash": {
+    "name": "c55593d275da38e6b36c9743531a3affac3231bbea36390e57e3f018857327d2",
+    "instructions": "35fc203bf82c8b82be5f4324f1872d0486f4e26b1efce0363ba4faf59ccfb80f"
+  }
+}

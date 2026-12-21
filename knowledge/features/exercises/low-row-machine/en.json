@@ -1,0 +1,30 @@
+{
+  "id": "low-row-machine",
+  "name": "Low Row Machine",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit at the chest-supported low row with your chest tall.",
+    "Pull the handles to your sides.",
+    "Squeeze your shoulder blades together.",
+    "Return with control."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

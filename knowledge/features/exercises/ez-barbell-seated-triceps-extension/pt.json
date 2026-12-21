@@ -1,0 +1,17 @@
+{
+  "name": "Extensão de tríceps sentado com barra EZ",
+  "instructions": [
+    "Sente-se em um banco com as costas retas e os pés retos no chão.",
+    "Segure a barra EZ com pegada por cima, mãos afastadas na largura dos ombros.",
+    "Levante a barra acima da cabeça, estendendo totalmente os braços.",
+    "Mantendo os braços parados, controle o retorno ao abaixar a barra atrás da cabeça flexionando os cotovelos.",
+    "Faça uma pausa por um momento e depois levante a barra de volta à posição inicial estendendo os braços e contraia os tríceps na extensão total."
+  ],
+  "aliases": [
+    "ez barra sentado tríceps extensão"
+  ],
+  "sourceHash": {
+    "name": "897b64c615e47537d01481cef8796ccab558fc770e7ecc26cd3b650df669a703",
+    "instructions": "8823e43e42ab3f41c5c407f904eddf8878c46573ec68cf08703815bb275cb06f"
+  }
+}

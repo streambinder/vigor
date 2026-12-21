@@ -1,0 +1,17 @@
+{
+  "name": "Pompe latérale",
+  "instructions": [
+    "S'allonger sur le côté avec les jambes tendues et empilées l'une sur l'autre.",
+    "Placer la main du dessous au sol directement sous l'épaule, doigts pointés vers l'avant.",
+    "Pousser dans la main du dessous pour lever le corps du sol, en gardant les jambes tendues et la sangle abdominale engagée.",
+    "Tendre le bras du dessus tout droit vers le plafond, en créant une ligne droite de la tête aux talons.",
+    "Redescendre le corps à la position de départ avec contrôle, puis répéter avant de changer de côté."
+  ],
+  "aliases": [
+    "latéral poussée haut"
+  ],
+  "sourceHash": {
+    "name": "1d77cd81f4b3ec10d8ac19217e6e9e4771690e1a341ab3170826ae4d4a5779c2",
+    "instructions": "3a15578747078799884d78f284ca00eecf68eb43352ffd9a57e59dd56d0461b0"
+  }
+}

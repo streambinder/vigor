@@ -1,0 +1,17 @@
+{
+  "name": "Sollevamento Gambe Verticale (alle Parallele)",
+  "instructions": [
+    "Appenditi alle parallele con le braccia completamente distese e il corpo dritto",
+    "Contrai il core e solleva le gambe davanti a te, mantenendole dritte",
+    "Continua a sollevare finché le gambe sono parallele al pavimento o leggermente più in alto",
+    "Fai una pausa per un momento in alto, poi lentamente abbassa le gambe tornando alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "verticale gamba alzata parallelo sbarre"
+  ],
+  "sourceHash": {
+    "name": "30cb8f2db852a4660748dbbd8e1f8abe5d858c585763dd99f56cfd92ac5329ba",
+    "instructions": "1796b72e6d5206ddd3d1dacf08cfbf1eb290f9329a77a65acc0050c6a6f74eda"
+  }
+}

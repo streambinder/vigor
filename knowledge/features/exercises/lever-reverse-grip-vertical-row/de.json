@@ -1,0 +1,18 @@
+{
+  "name": "Lever Vertikales Rudern im umgekehrten Griff",
+  "instructions": [
+    "Stelle die Sitzhöhe und die Position der Fußplatte ein, um eine korrekte Ausrichtung sicherzustellen.",
+    "Setze dich auf die Maschine mit deiner Brust gegen das Polster und deinen Füßen flach auf der Fußplatte.",
+    "Greife die Griffe im Untergriff, Handflächen nach oben.",
+    "Halte deinen Rücken gerade und deine Brust aufrecht und spanne deinen Core an.",
+    "Ziehe die Griffe zu deiner Brust und spanne deine Schulterblätter zusammen.",
+    "Mache am oberen Punkt der Bewegung eine Pause für einen Moment, löse dann langsam und strecke deine Arme zurück in die Startposition, wobei du die Rückführung kontrollierst."
+  ],
+  "aliases": [
+    "Maschine umgekehrt Griff vertikal Rudern"
+  ],
+  "sourceHash": {
+    "name": "4d2739d2e46645601b5c9462629d7f0942ede69d81c1df6afe4048020996d6b6",
+    "instructions": "283faed3ba7c8866fbfd5025956795e93f4c85e0228dd6d8195b964711cec323"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Gomito al ginocchio",
+  "instructions": [
+    "Inizia sdraiato sulla schiena con le ginocchia piegate e i piedi piatti a terra",
+    "Metti le mani dietro la testa con i gomiti rivolti verso l'esterno",
+    "Attiva gli addominali e solleva la parte superiore del corpo da terra, portando il gomito destro verso il ginocchio sinistro",
+    "Allo stesso tempo, porta il ginocchio sinistro verso il gomito destro, creando un movimento di torsione",
+    "Fai una pausa per un momento nella posizione alta, poi abbassa lentamente la parte superiore del corpo e distendi le gambe alla posizione di partenza",
+    "Ripeti il movimento, questa volta portando il gomito sinistro verso il ginocchio destro e il ginocchio destro verso il gomito sinistro",
+    "Continua alternando i lati per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "gomito ginocchio"
+  ],
+  "sourceHash": {
+    "name": "e452c82c81a08d0a3954db0fcaad2a8c45970072325d29ae94033504a3803cfa",
+    "instructions": "5b0f77fa8ae6592486a6874f81c7dae94f0de5c3969b15d38ec3662e6795856a"
+  }
+}

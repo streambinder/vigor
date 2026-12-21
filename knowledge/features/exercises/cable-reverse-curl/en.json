@@ -1,0 +1,33 @@
+{
+  "id": "cable-reverse-curl",
+  "name": "Cable Reverse Curl",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Attach a straight bar to a low pulley cable machine.",
+    "Stand facing the machine with your feet shoulder-width apart and your knees slightly bent.",
+    "Grasp the bar with an overhand grip, hands shoulder-width apart.",
+    "Keep your elbows pinned at your sides and your upper arms stationary throughout the exercise.",
+    "Exhale and curl the bar up towards your shoulders without swinging the weight, contracting your biceps.",
+    "Pause for a moment at the top, squeezing your biceps.",
+    "Inhale and slowly lower the bar back to the starting position, fully extending your arms."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

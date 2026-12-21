@@ -1,0 +1,16 @@
+{
+  "name": "Flexión declinada",
+  "instructions": [
+    "Coloca las manos en el suelo ligeramente más separadas que a la anchura de los hombros, con los pies elevados sobre una superficie estable.",
+    "Mantén el cuerpo en línea recta de la cabeza a los dedos de los pies, activando los músculos del core.",
+    "Baja el pecho hacia el suelo flexionando los codos, manteniéndolos cerca del cuerpo a unos 45 grados, hasta que el pecho toque el suelo.",
+    "Empuja con las palmas para extender los brazos y vuelve a la posición inicial."
+  ],
+  "aliases": [
+    "declinado empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "cd07df8f1bf3f9a41247ee6793f6a65316e6395b2fdf9a8852e1f451ae8db539",
+    "instructions": "d9079fd6070314de555746bf18a6ed5a2031eaf2333fba354d7dcd91b036e4e7"
+  }
+}

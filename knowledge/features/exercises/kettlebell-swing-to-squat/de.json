@@ -1,0 +1,16 @@
+{
+  "name": "Kettlebell Swing zur Kniebeuge",
+  "instructions": [
+    "Führe einen Kettlebell Swing aus.",
+    "Während die Kettlebell nach oben kommt, fange sie in der Goblet-Position mit Brust raus und Core angespannt.",
+    "Gehe sofort in die Kniebeuge, wobei du deine Knie über deine Zehen nach außen drückst.",
+    "Stehe auf, indem du über deinen ganzen Fuß drückst, und schwinge die Kettlebell zurück durch deine Beine."
+  ],
+  "aliases": [
+    "Kettlebell Swing Kniebeuge"
+  ],
+  "sourceHash": {
+    "name": "14cacad13189eda8f7effdacda5f7324eee072ae72adeb395520c1f65e9cf802",
+    "instructions": "c83f46ab13b3c68b4580dcb3003fb49e86f1b9dc4ac02b4ed9e33aebf694f889"
+  }
+}

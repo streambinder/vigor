@@ -1,0 +1,16 @@
+{
+  "name": "Rowing haut TRX",
+  "instructions": [
+    "Faites face à l'ancrage et penchez-vous en arrière en tenant les poignées, poitrine sortie.",
+    "Commencez bras tendus au-dessus de la tête en inclinaison.",
+    "Tirez votre corps vers le haut en menant avec les coudes hauts, en resserrant vos omoplates.",
+    "Descendez avec contrôle."
+  ],
+  "aliases": [
+    "trx haut tirage"
+  ],
+  "sourceHash": {
+    "name": "e981d786224ae90bdb11fd6ccee4c409dd21990579a0486c3ca9bb6b6007212c",
+    "instructions": "96f89ffe78de77bde5abbb7650f72dbd6bf2dc71ac6e0c989706408abdc235f0"
+  }
+}

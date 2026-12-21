@@ -1,0 +1,18 @@
+{
+  "name": "Rowing inversé",
+  "instructions": [
+    "Installez une barre à hauteur de taille ou utilisez des sangles de suspension.",
+    "Tenez-vous face à la barre ou aux sangles de suspension, avec les pieds écartés à largeur d'épaules.",
+    "Saisissez la barre ou les poignées en prise en pronation, légèrement plus écartées que la largeur d'épaules.",
+    "Penchez-vous en arrière avec les talons au sol, en gardant le corps en ligne droite.",
+    "Tirez les pectoraux vers la barre ou les poignées.",
+    "Faites une pause en haut, en contractant fort les omoplates l'une vers l'autre, puis descendez lentement jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "inversé tirage"
+  ],
+  "sourceHash": {
+    "name": "9f78f29e3db3d4aedc584019228a3afddb0b1c439627b4b24539b5d3e9d39e01",
+    "instructions": "1d4fcd49b6c9fce9e8e42ccef58daf42da938eaa83604a0380dc69b8157b9e66"
+  }
+}

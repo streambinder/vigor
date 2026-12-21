@@ -1,0 +1,16 @@
+{
+  "name": "Landmine Core-Rotation kniend",
+  "instructions": [
+    "Knie und halte die Langhantel ausgestreckt vor dem Körper",
+    "Rotiere die Stange zu einer Seite und halte die Arme ausgestreckt",
+    "Der Core bleibt angespannt, die Hüften bleiben gerade ausgerichtet",
+    "Rotiere zur anderen Seite"
+  ],
+  "aliases": [
+    "landmine kniend Rumpf Rotation"
+  ],
+  "sourceHash": {
+    "name": "2e14e7be6d3251738908e85c619afa61d995b64cc10896b23999f0c4ece07824",
+    "instructions": "37f89758f512be447fa4d408e27b1130e353e38e93eba9d49a942f00577ff9b4"
+  }
+}

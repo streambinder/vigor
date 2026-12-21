@@ -1,0 +1,17 @@
+{
+  "name": "Hebel-Vorgebeugtes Rudern",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und Knien leicht gebeugt.",
+    "Halte die Langhantel mit Obergriff, Hände etwas weiter als schulterbreit auseinander.",
+    "Beuge dich aus der Hüfte nach vorne, halte deinen Rücken gerade und Brust raus.",
+    "Ziehe die Langhantel zu deiner unteren Brust und drücke deine Schulterblätter zusammen.",
+    "Pausiere kurz an der oberen Position, dann senke die Langhantel langsam zurück zur Startposition."
+  ],
+  "aliases": [
+    "Maschine gebeugt Rudern"
+  ],
+  "sourceHash": {
+    "name": "ed925f7d5e128c93cb9f3f4aef4bcbd1ed6489d5e8a355b564c34222a2220d6d",
+    "instructions": "ffba54d54996a82ddfdb329cc30e93338d2ffb43a520cab66823773b6e3fa802"
+  }
+}

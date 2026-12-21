@@ -1,0 +1,17 @@
+{
+  "name": "Chest press ai cavi da seduto",
+  "instructions": [
+    "Regola l'altezza del sedile e le maniglie dei cavi in una posizione confortevole.",
+    "Siediti sulla panca con la schiena dritta, i piedi piatti sul pavimento e le scapole retratte.",
+    "Afferra le maniglie dei cavi con presa prona all'altezza delle spalle.",
+    "Spingi con il petto mentre spingi le maniglie in avanti e lontano dal corpo, distendendo completamente le braccia.",
+    "Fai una pausa per un momento, poi controlla il ritorno mentre riporti lentamente le maniglie alla posizione di partenza."
+  ],
+  "aliases": [
+    "cavo seduto petto spinta"
+  ],
+  "sourceHash": {
+    "name": "7ca79d81f9e4684b6c6152d536fbe5fdc482987ac12e4ea40e624d100978449b",
+    "instructions": "3f65377ba4d9363a8d4baaabda35b301658ecd661d4b772a299f155591a303f3"
+  }
+}

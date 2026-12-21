@@ -1,0 +1,28 @@
+{
+  "id": "speed-ladder-drills",
+  "name": "Speed Ladder Drills",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Cardio"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Place agility ladder on ground",
+    "Run through ladder with quick feet",
+    "Various patterns: two feet each box, laterals, ickey shuffle",
+    "Focus on foot speed and coordination"
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "either"
+}

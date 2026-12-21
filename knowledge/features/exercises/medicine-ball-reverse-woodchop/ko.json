@@ -1,0 +1,16 @@
+{
+  "name": "메디신 볼 리버스 우드찹",
+  "instructions": [
+    "볼을 한쪽 고관절에 들고 있습니다",
+    "몸을 회전하며 볼을 대각선으로 반대쪽 어깨까지 들어 올리세요",
+    "코어를 통해 동작을 컨트롤하세요",
+    "돌아가서 반복하세요"
+  ],
+  "aliases": [
+    "메디신볼 볼 리버스 woodchop"
+  ],
+  "sourceHash": {
+    "name": "0eb95bc2d5053961d7dc32cd3a18f2ae850d757c7d2522caddb35d1190903755",
+    "instructions": "edd64bb1e3c428794aa998e2539e62002a39a8aaa20dd60e8e93b44441ee024f"
+  }
+}

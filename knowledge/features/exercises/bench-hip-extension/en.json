@@ -1,0 +1,34 @@
+{
+  "id": "bench-hip-extension",
+  "name": "Bench Hip Extension",
+  "equipment": [
+    "bench"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Sit on a bench with your back against the bench and your feet flat on the ground",
+    "Place your hands on the bench for support",
+    "Engage your glutes and hamstrings, then lift your hips off the bench until your body forms a straight line from your knees to your shoulders",
+    "Pause for a moment at the top, then slowly lower your hips back down to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

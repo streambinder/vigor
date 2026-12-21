@@ -1,0 +1,15 @@
+{
+  "name": "Vélo elliptique",
+  "instructions": [
+    "Monter sur les pédales et agripper les poignées mobiles",
+    "Commencer à pédaler avec une foulée douce et régulière",
+    "Garder le buste droit et éviter de s'appuyer sur les poignées",
+    "Pousser et tirer les poignées en rythme avec les jambes",
+    "Continuer pour le temps ou la distance souhaité",
+    "Ralentir progressivement pour récupérer avant de descendre"
+  ],
+  "sourceHash": {
+    "name": "66069ec4f1f6864d879c3bb76668eb73f4167fe7aa117e0836a1875faea58199",
+    "instructions": "b86774b8dc09d40f500aba0780338d4e920cbe8e7a2c6387b67adfcd580bfcdc"
+  }
+}

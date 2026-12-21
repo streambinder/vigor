@@ -1,0 +1,16 @@
+{
+  "name": "Pêndulo",
+  "instructions": [
+    "Deite-se de costas com as pernas levantadas e os joelhos flexionados a 90 graus",
+    "Mantenha os ombros apoiados no chão",
+    "Abaixe os dois joelhos para um lado em um arco controlado",
+    "Volte ao centro e abaixe para o outro lado"
+  ],
+  "aliases": [
+    "pêndulo"
+  ],
+  "sourceHash": {
+    "name": "0ea95b826d8d13a5521d55f45b278561ca78d59a882b25a7da74a741b3b30ba8",
+    "instructions": "6df2f6d9ae4970b928c5949c7a45db1d701268c36bde19f8382c7439754d0be3"
+  }
+}

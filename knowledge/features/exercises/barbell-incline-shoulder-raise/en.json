@@ -1,0 +1,36 @@
+{
+  "id": "barbell-incline-shoulder-raise",
+  "name": "Barbell Incline Shoulder Raise",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Set up an incline bench at a 45-degree angle",
+    "Sit on the bench with your back against the pad and feet flat on the ground",
+    "Hold a barbell with an overhand grip, slightly wider than shoulder-width apart",
+    "Lift the barbell up to shoulder height, keeping your elbows slightly bent",
+    "Slowly raise the barbell overhead, extending your arms fully",
+    "Pause for a moment at the top, then slowly lower the barbell back to shoulder height",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

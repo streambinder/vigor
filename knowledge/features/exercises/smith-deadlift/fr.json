@@ -1,0 +1,17 @@
+{
+  "name": "Soulevé de terre à la machine Smith",
+  "instructions": [
+    "Installer la machine Smith avec la barre à hauteur des hanches et se tenir debout les pieds écartés à largeur d'épaules, orteils légèrement tournés vers l'extérieur.",
+    "Pousser les hanches en arrière avec le dos à plat en fléchissant les hanches et les genoux, en gardant la poitrine sortie, et saisir la barre en prise en pronation légèrement plus large que la largeur d'épaules.",
+    "Engager la sangle abdominale et soulever la barre en tendant les hanches et les genoux, en gardant la barre près du corps.",
+    "Se redresser complètement, en tendant complètement les hanches et les genoux, et contracter fort les fessiers au verrouillage.",
+    "Redescendre la barre en fléchissant les hanches et les genoux, en maintenant le contrôle et en gardant le dos droit."
+  ],
+  "aliases": [
+    "smith soulevé de terre"
+  ],
+  "sourceHash": {
+    "name": "f930d28f2688ef160e3211610075a4373d0d3df961db4943aac657ce93fce52a",
+    "instructions": "bf930c075606eb8d58db3d5d775ba9c7ab6a76bc5cee412ebc2911ca9a41d130"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Stacco da terra valigia con bilanciere",
+  "instructions": [
+    "Stai in piedi accanto al bilanciere e afferrane il centro, spingendo le anche indietro con la schiena piatta.",
+    "Solleva il bilanciere come per raccogliere una valigia, mantenendo il peso vicino al corpo.",
+    "Stai in piedi eretto senza inclinarti di lato e contrai i glutei in lockout.",
+    "Abbassa con controllo."
+  ],
+  "aliases": [
+    "bilanciere valigia stacco da terra"
+  ],
+  "sourceHash": {
+    "name": "3cacd150bede34ce57ec810dd9a77df3d4f96bea85995a6d4f75516eeab2e6a9",
+    "instructions": "b8607008cb89543bd3a7154b7a1c32254eaddeef8ade2b70f53227ea9bfb9d02"
+  }
+}

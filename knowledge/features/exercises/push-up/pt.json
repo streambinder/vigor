@@ -1,0 +1,19 @@
+{
+  "name": "Flexão de Braço",
+  "instructions": [
+    "Comece em uma posição de prancha alta com as mãos um pouco mais afastadas do que afastados na largura dos ombros e os pés juntos.",
+    "Contraia o core e mantenha o corpo em linha reta da cabeça aos calcanhares.",
+    "Abaixe o corpo em direção ao chão flexionando os cotovelos a 45 graus, não abertos para fora.",
+    "Faça uma pausa por um momento quando o peitoral estiver logo acima do chão.",
+    "Empurre-se de volta à posição inicial esticando os braços."
+  ],
+  "aliases": [
+    "empurrada cima",
+    "flexões",
+    "flexoes"
+  ],
+  "sourceHash": {
+    "name": "8181ec893c6383f820aeed3582a885e3fd75891030b7a3a9fdc7987e9a4146d8",
+    "instructions": "2e830390dc26656c4f36d94d766b0249bb64d85418dbae02fc3bb569fc52cb57"
+  }
+}

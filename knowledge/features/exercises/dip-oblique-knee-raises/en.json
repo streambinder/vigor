@@ -1,0 +1,31 @@
+{
+  "id": "dip-oblique-knee-raises",
+  "name": "Dip Oblique Knee Raises",
+  "equipment": [
+    "dip bars"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Support your body on dip bars with arms extended",
+    "Raise bent knees toward one side of your chest",
+    "Lower with control",
+    "Alternate sides each rep"
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

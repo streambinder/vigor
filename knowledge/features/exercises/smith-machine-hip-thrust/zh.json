@@ -1,0 +1,16 @@
+{
+  "name": "史密斯机臀推",
+  "instructions": [
+    "背靠健身凳坐下，杠铃横放在髋部上方，保持下巴收紧。",
+    "脚跟发力抬高髋部。",
+    "在顶部收紧臀肌。",
+    "受控地降低。"
+  ],
+  "aliases": [
+    "smith 器械 髋 推力"
+  ],
+  "sourceHash": {
+    "name": "c70987c714408e35d4da27a76f018196e53fabd15c6d8ef2bf1ae4e265f3cc7c",
+    "instructions": "761de7dfe1565922b37269ab81e184560d241e1268f6ef980f0644ae2a3db32d"
+  }
+}

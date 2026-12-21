@@ -1,0 +1,36 @@
+{
+  "id": "close-grip-chin-up",
+  "name": "Close Grip Chin-Up",
+  "equipment": [
+    "pull-up bar"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Grab the pull-up bar with your palms facing towards you and your hands shoulder-width apart.",
+    "Hang from the bar in a dead hang with your arms fully extended and your feet off the ground.",
+    "Engage your back muscles and pull your chest toward the bar, keeping your elbows close to your body, until your chin is above the bar.",
+    "Pause for a moment at the top, then control the descent as you slowly lower your body back down to the starting position."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps",
+  "patterns": [
+    "overhead-hanging"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "band-deadlift",
+  "name": "Band Deadlift",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "legs"
+  ],
+  "instructions": [
+    "Stand on band with feet hip width.",
+    "Hold band with both hands at thighs, keeping it close to your body.",
+    "Push hips back with a flat back, hinging at hips and lowering hands toward floor.",
+    "Drive through heels to stand and squeeze glutes at lockout."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

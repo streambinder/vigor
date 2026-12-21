@@ -1,0 +1,19 @@
+{
+  "name": "Kabelzug Pushdown positiv geneigt",
+  "instructions": [
+    "Befestige einen geraden Griff an einem Kabelzug mit hoher Rolle",
+    "Stehe mit dem Rücken zur Maschine, deine Füße schulterbreit auseinander",
+    "Greife die Stange im Obergriff, Hände etwas weiter als schulterbreit auseinander",
+    "Lehne dich leicht nach vorne und halte deinen Rücken gerade",
+    "Ziehe die Stange zu deinen Oberschenkeln nach unten, indem du deine Ellenbogen streckst",
+    "Mache eine Pause für einen Moment unten, führe dann die Stange langsam zur Startposition zurück",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "Kabelzug schräg Pushdown"
+  ],
+  "sourceHash": {
+    "name": "7025a1b789f8843d5859921af898d71c8569658927a3c6a244e708d0d2ad6d70",
+    "instructions": "2c36c8b622759322ed6047d3529c05dded7913adc14a5fc9f854f38545033bdf"
+  }
+}

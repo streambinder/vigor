@@ -1,0 +1,16 @@
+{
+  "name": "Agachamento acima da cabeça no TRX",
+  "instructions": [
+    "Segure as manoplas do TRX e empurre os braços acima da cabeça.",
+    "Mantenha os braços acima da cabeça alinhados com as orelhas ao agachar, empurrando os joelhos para fora sobre os dedos dos pés.",
+    "Mantenha o peito alto e o abdômen travado durante todo o agachamento.",
+    "Empurre pelo pé inteiro para voltar a ficar em pé, mantendo os braços estendidos acima da cabeça."
+  ],
+  "aliases": [
+    "trx acima da cabeça agachamento"
+  ],
+  "sourceHash": {
+    "name": "6103574a578cdf2f6d3d1ec03bcc5373a7a6b658e8294b9b4bf5ffc4d85a13cf",
+    "instructions": "0b1a522bd798a493a3f3327dfcdb2c901a2c517d14049691f63c70f21a4924a7"
+  }
+}

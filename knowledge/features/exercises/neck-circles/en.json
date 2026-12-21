@@ -1,0 +1,28 @@
+{
+  "id": "neck-circles",
+  "name": "Neck Circles",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Mobility"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand or sit with good posture",
+    "Slowly circle head in one direction",
+    "Make controlled, deliberate movements",
+    "Reverse direction"
+  ],
+  "difficulty": 10,
+  "is_mobility": true,
+  "mode": "either"
+}

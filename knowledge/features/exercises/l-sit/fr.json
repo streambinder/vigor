@@ -1,0 +1,16 @@
+{
+  "name": "L-Sit",
+  "instructions": [
+    "Placez vos mains au sol ou sur des parallettes.",
+    "Verrouillez vos bras tendus et poussez fort vers le bas pour soulever votre corps.",
+    "Levez vos jambes jusqu'à ce qu'elles soient parallèles au sol, en les gardant tendues et jointes.",
+    "Gainez votre sangle abdominale, pointez vos orteils et tenez pour la durée."
+  ],
+  "aliases": [
+    "l assis"
+  ],
+  "sourceHash": {
+    "name": "066abf69a2b468df138ecd9ed79626efbadbc59dbdb0fba277a901ab6dced549",
+    "instructions": "2556b533a0dced24c966742192757bcdbc4880de6680fe3f0854e461ed36281e"
+  }
+}

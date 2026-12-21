@@ -1,0 +1,16 @@
+{
+  "name": "Squat al pendulum",
+  "instructions": [
+    "Posizionati nella macchina per squat al pendulum.",
+    "Scendi in squat seguendo l'arco della macchina, spingendo le ginocchia in fuori oltre le punte dei piedi.",
+    "Mantieni il petto in fuori e il core contratto per tutto il movimento.",
+    "Spingi con tutto il piede per tornare alla partenza."
+  ],
+  "aliases": [
+    "pendolo squat"
+  ],
+  "sourceHash": {
+    "name": "3364c146480ec2c9e45f66474453d938aba2c8b977955aaeee3ed89ba800c810",
+    "instructions": "27af137f1b748cf6f078e7c65caffd1f4eb876a62a0bb79adedf3f8e478bb844"
+  }
+}

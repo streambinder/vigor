@@ -1,0 +1,16 @@
+{
+  "name": "Elevación de piernas rectas y cadera colgado",
+  "instructions": [
+    "Cuélgate de una barra de dominadas con los brazos totalmente extendidos y las palmas orientadas hacia afuera",
+    "Activa el core y levanta las piernas al frente hasta que queden paralelas al suelo",
+    "Haz una pausa por un momento arriba, luego baja lentamente las piernas de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "colgado recto pierna cadera elevación"
+  ],
+  "sourceHash": {
+    "name": "0f0400833c5209a9ec9ee135cd4731c32b2fee7c16cc3fd820981c3f964b2515",
+    "instructions": "0f42d41f4558e8d641163d0f0df427c17a9c602a2ee9070e5113c1060fd746dc"
+  }
+}

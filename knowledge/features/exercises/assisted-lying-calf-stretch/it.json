@@ -1,0 +1,17 @@
+{
+  "name": "Stretching dei polpacci sdraiato assistito",
+  "instructions": [
+    "Sdraiati supino con le gambe distese",
+    "Fletti una gamba e appoggia il piede al pavimento",
+    "Con le mani o un asciugamano, tira delicatamente le punte dei piedi verso il corpo, sentendo uno stretching nel polpaccio",
+    "Mantieni lo stretching per 20-30 secondi",
+    "Rilascia lo stretching e ripeti sull'altra gamba"
+  ],
+  "aliases": [
+    "assistito sdraiato polpaccio allungamento"
+  ],
+  "sourceHash": {
+    "name": "bab526d2af5ad98e35a63b0d345e965782c4f7bf8918a29fb6e1695d59a29c48",
+    "instructions": "2a7e08cd42452d29b82064a61470e73b6b1abc260168f1a84bea9756db0b6e6f"
+  }
+}

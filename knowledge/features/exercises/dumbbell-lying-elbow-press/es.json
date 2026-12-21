@@ -1,0 +1,16 @@
+{
+  "name": "Press de codos tumbado con mancuernas",
+  "instructions": [
+    "Túmbate en un banco plano con una mancuerna en cada mano, palmas enfrentadas y brazos extendidos rectos por encima del pecho",
+    "Baja las mancuernas hacia los hombros flexionando los codos, manteniendo la parte superior de los brazos inmóvil",
+    "Haz una pausa un momento en la posición inferior y luego empuja las mancuernas de nuevo hasta la posición inicial extendiendo los codos",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna tumbado codo press"
+  ],
+  "sourceHash": {
+    "name": "ee646197ab879003d3e83059f9b1de9a874fa499712f97cc344a972e80d56450",
+    "instructions": "dc78bd383b4a784df1aba624154dffa44b08d1fb60935e32e8eace926b40cc9b"
+  }
+}

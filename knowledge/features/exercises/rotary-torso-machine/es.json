@@ -1,0 +1,16 @@
+{
+  "name": "Máquina de torso rotatorio",
+  "instructions": [
+    "Siéntate en la máquina con el pecho contra la almohadilla",
+    "Gira el torso hacia un lado contra la resistencia",
+    "Controla la rotación",
+    "Vuelve y gira hacia el otro lado"
+  ],
+  "aliases": [
+    "rotatorio torso máquina"
+  ],
+  "sourceHash": {
+    "name": "3214f83147ba9b722133e487342dd54f2c49865df8f3255ae3d5901c77076e1c",
+    "instructions": "f5c847325176bfe3497d62134b32646bb6939b4700bfd9401e10c7d483f87925"
+  }
+}

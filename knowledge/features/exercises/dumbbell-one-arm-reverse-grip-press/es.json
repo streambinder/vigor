@@ -1,0 +1,18 @@
+{
+  "name": "Press con agarre inverso a un brazo con mancuerna",
+  "instructions": [
+    "Siéntate en un banco plano con una mancuerna en una mano, palma hacia el cuerpo",
+    "Coloca los pies planos en el suelo y mantén la espalda recta",
+    "Eleva la mancuerna a la altura del hombro, manteniendo el codo cerca del cuerpo",
+    "Haz press con la mancuerna hacia arriba hasta que el brazo esté totalmente extendido",
+    "Haz una pausa por un momento en la parte superior, luego baja lentamente la mancuerna de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones, luego cambia al otro brazo"
+  ],
+  "aliases": [
+    "mancuerna un brazo inverso agarre press"
+  ],
+  "sourceHash": {
+    "name": "d5f53bc5b242cadccc0e0c0051ccc123abc58889cfe91e091188ff8a5cebd2c0",
+    "instructions": "dfbae95635c5eec2dfd6efcc5a257e13505d86fff400a9e1cbc8952c3d704b45"
+  }
+}

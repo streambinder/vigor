@@ -1,0 +1,16 @@
+{
+  "name": "Z press con bilanciere",
+  "instructions": [
+    "Siediti sul pavimento con le gambe distese tenendo il bilanciere alle spalle",
+    "Spingi sopra la testa senza usare la spinta delle gambe",
+    "Richiede notevole stabilità del core",
+    "Abbassa con controllo"
+  ],
+  "aliases": [
+    "bilanciere z spinta"
+  ],
+  "sourceHash": {
+    "name": "1000e82b48720da2e239c4b68845e2647848234710384203963a68a0afac7da7",
+    "instructions": "6e42ac3d92f4a451834c3ad4b5b0c199f321593dcb8f71d482d5398936fcac8a"
+  }
+}

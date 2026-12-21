@@ -1,0 +1,35 @@
+{
+  "id": "kettlebell-push-press",
+  "name": "Kettlebell Push Press",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "legs"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms",
+    "chest",
+    "legs"
+  ],
+  "instructions": [
+    "Hold kettlebells in rack position",
+    "Dip knees slightly",
+    "Explosively extend legs while pressing",
+    "Lower to rack with control"
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

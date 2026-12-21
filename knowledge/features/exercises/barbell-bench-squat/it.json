@@ -1,0 +1,17 @@
+{
+  "name": "Squat con bilanciere e panca",
+  "instructions": [
+    "Prepara un bilanciere su un rack per squat all'altezza del petto e stai in piedi rivolto in direzione opposta al rack, piedi a larghezza spalle.",
+    "Fletti le ginocchia e scendi in squat con la schiena dritta e il petto in fuori, poi afferra il bilanciere con presa prona leggermente più larga della larghezza spalle.",
+    "Solleva il bilanciere dal rack e fai un passo indietro, mantenendo i piedi a larghezza spalle, il petto in fuori e il core contratto.",
+    "Abbassa il corpo in squat, spingendo le ginocchia in fuori sopra le punte dei piedi e mantenendole in linea con le punte dei piedi.",
+    "Fai una pausa per un momento in basso, poi spingi da tutto il piede per tornare alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere panca squat"
+  ],
+  "sourceHash": {
+    "name": "193348c5725411768437263c0da90334a589e9e3ceb1dd5d7ffc5e03e6e77f2b",
+    "instructions": "93a100e3c3c8797cad85dca8461429dd9d2f775d6790ea8871ddf85b86dba212"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Mollets assis avec barre",
+  "instructions": [
+    "Asseyez-vous sur un banc, les pieds à plat au sol et une barre posée sur les cuisses.",
+    "Placez l'avant des pieds sur une plateforme surélevée, comme un bloc ou un step.",
+    "Contrôlez la descente en abaissant les talons aussi bas que possible, en atteignant un étirement complet des mollets en bas.",
+    "Levez les talons aussi haut que possible, en contractant les mollets et en contractant fort en haut."
+  ],
+  "aliases": [
+    "barre assis mollet élévation"
+  ],
+  "sourceHash": {
+    "name": "58988d7b8c9e294b50e3c31b177cdc4cf286bbf4ef28eb60607dccbf0f9f5c9c",
+    "instructions": "622d4eccfbe7c9b6745847eac977dc42db5d32674fe2333673dab31bee2efa08"
+  }
+}

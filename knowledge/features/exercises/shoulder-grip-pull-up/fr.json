@@ -1,0 +1,16 @@
+{
+  "name": "Traction prise largeur d'épaules",
+  "instructions": [
+    "Saisir la barre de traction avec une prise à largeur d'épaules, paumes tournées à l'opposé de vous.",
+    "Se suspendre librement en dead hang avec les bras complètement tendus.",
+    "Engager les muscles du dos et tirer les coudes vers le bas et vers l'arrière pour élever le corps jusqu'à ce que le menton soit au-dessus de la barre.",
+    "Marquer une pause un instant en haut, puis contrôler la descente en redescendant lentement à la position de départ."
+  ],
+  "aliases": [
+    "épaule prise traction haut"
+  ],
+  "sourceHash": {
+    "name": "754f2293389757fc2bf4f38325c07d6b430ee7d5bde6cd9e608a4e12d9c91603",
+    "instructions": "89ff5f9089366c7738a3df1dc6b1bc2c7286a769b799d2b35500a12c16132846"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Front squat à la barre",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, orteils légèrement tournés vers l'extérieur.",
+    "Tenez la barre devant les épaules, posée sur les clavicules et les deltoïdes antérieurs, coudes hauts.",
+    "Engagez la sangle abdominale et gardez la poitrine sortie en vous asseyant droit entre les jambes, en poussant les hanches en arrière et en fléchissant les genoux.",
+    "Descendez jusqu'à ce que les cuisses soient parallèles au sol, ou aussi bas que vous pouvez descendre confortablement.",
+    "Faites une pause un instant en bas, puis poussez dans tout le pied pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "barre avant squat"
+  ],
+  "sourceHash": {
+    "name": "7b978ea5873388ba1ad8ea58271b3d3978a692a9b4d89ad566ea7154bb539f2d",
+    "instructions": "f829c22319ca2c09bce3b27c0366f842bd83e08b8b8443a522fd1e0ba045681c"
+  }
+}

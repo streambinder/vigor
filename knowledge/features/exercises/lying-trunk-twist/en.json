@@ -1,0 +1,33 @@
+{
+  "id": "lying-trunk-twist",
+  "name": "Lying Trunk Twist",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "back"
+  ],
+  "movementPattern": [
+    "Core",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Lie on your back with arms extended out to the sides",
+    "Bend both knees and keep feet flat on the floor",
+    "Slowly drop both knees to one side while keeping shoulders on the floor",
+    "Hold for 20-30 seconds, then switch sides",
+    "Keep your core engaged throughout the movement"
+  ],
+  "difficulty": 10,
+  "is_mobility": true,
+  "mode": "reps"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Spider curl ai cavi",
+  "instructions": [
+    "Imposta il cavo in basso e sdraiati su una panca inclinata rivolto all'indietro.",
+    "Lascia pendere le braccia tenendo il cavo.",
+    "Solleva le mani verso le spalle senza oscillare il peso.",
+    "Contrai in alto, poi abbassa in modo controllato."
+  ],
+  "aliases": [
+    "cavo spider curl"
+  ],
+  "sourceHash": {
+    "name": "113b40d82e6123e8040b87b6c1f9e6254d9c3173674ebc35dc0c441868770cdf",
+    "instructions": "70b0feec12be60679bb2ea39117f5b32fa00b1120f581ead6c37bed90c946c1b"
+  }
+}

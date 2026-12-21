@@ -1,0 +1,31 @@
+{
+  "id": "dead-bug",
+  "name": "Dead Bug",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core",
+    "back"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie flat on your back with your arms extended towards the ceiling.",
+    "Bend your knees and lift your legs off the ground, creating a 90-degree angle at your hips and knees.",
+    "Engage your core to press your lower back into the ground.",
+    "Exhale as you slowly lower your right arm and left leg simultaneously towards the ground, keeping them straight, hovering just above the floor, and keeping your lower back pressed into the floor.",
+    "Pause for a moment, then return to the starting position.",
+    "Repeat the movement with your left arm and right leg, then continue alternating sides."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "either"
+}

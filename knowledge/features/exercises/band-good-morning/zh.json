@@ -1,0 +1,16 @@
+{
+  "name": "弹力带早安式体前屈",
+  "instructions": [
+    "站在弹力带上，在颈后握住弹力带，膝盖微弯。",
+    "屈髋，保持背部平直，向后推臀部。",
+    "将躯干放低至接近平行。",
+    "向前推髋并收紧臀肌站起。"
+  ],
+  "aliases": [
+    "弹力带 good morning"
+  ],
+  "sourceHash": {
+    "name": "252bb9c039e98b4d03d1931fd0f9c411d90a904d27c4a7828177ee184ed31b4e",
+    "instructions": "ad0efbb91dc5591b6b5fdcd22dc2584c42b643e735aa5df5dea1ccdc7fe123b2"
+  }
+}

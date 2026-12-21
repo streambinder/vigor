@@ -1,0 +1,35 @@
+{
+  "id": "landmine-romanian-deadlift",
+  "name": "Landmine Romanian Deadlift",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes",
+    "back"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "back"
+  ],
+  "instructions": [
+    "Hold the barbell end with both hands and stand tall.",
+    "Hinge at the hips, pushing your butt back with a flat back.",
+    "Lower the bar while keeping it close to your body and your back flat.",
+    "Drive your hips forward to stand, squeezing your glutes at lockout."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

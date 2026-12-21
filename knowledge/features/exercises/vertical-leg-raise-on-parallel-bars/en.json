@@ -1,0 +1,31 @@
+{
+  "id": "vertical-leg-raise-on-parallel-bars",
+  "name": "Vertical Leg Raise (On Parallel Bars)",
+  "equipment": [
+    "dip station"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Hang from the parallel bars with your arms fully extended and your body straight",
+    "Engage your core and lift your legs up in front of you, keeping them straight",
+    "Continue lifting until your legs are parallel to the ground or slightly higher",
+    "Pause for a moment at the top, then slowly lower your legs back down to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

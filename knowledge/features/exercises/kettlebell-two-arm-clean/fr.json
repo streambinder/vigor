@@ -1,0 +1,17 @@
+{
+  "name": "Épaulé à deux bras avec kettlebell",
+  "instructions": [
+    "Tenez-vous debout avec les pieds écartés à largeur d'épaules, en tenant un kettlebell devant les cuisses à deux mains, paumes tournées vers vous.",
+    "Pliez légèrement les genoux et faites une charnière aux hanches, en descendant le kettlebell vers le sol.",
+    "Poussez de façon explosive avec les hanches, en étendant les hanches et les genoux et en utilisant l'élan pour tirer le kettlebell vers les épaules.",
+    "Quand le kettlebell atteint la hauteur des épaules, tournez les poignets et attrapez-le en position rack, coudes près du corps et kettlebell reposant sur le dos de l'avant-bras.",
+    "Redescendez le kettlebell à la position de départ."
+  ],
+  "aliases": [
+    "kettlebell deux bras épaulé"
+  ],
+  "sourceHash": {
+    "name": "762423473735cc349c697c6338db9deb719246cc9a07be0f9bec67cd951c845a",
+    "instructions": "eee4968f7944e0f950c4a0dd12b9f136201f8f443b33377b322d72e18da15006"
+  }
+}

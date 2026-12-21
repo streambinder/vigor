@@ -1,0 +1,16 @@
+{
+  "name": "Chest press debout à levier",
+  "instructions": [
+    "Réglez la hauteur de l'assise et placez-vous sur la machine avec les pieds à plat au sol et les omoplates rétractées.",
+    "Saisissez les poignées avec une prise en pronation et placez les mains à hauteur des pectoraux.",
+    "Poussez avec les pectoraux et poussez les poignées vers l'avant jusqu'à ce que les bras soient complètement tendus, en gardant les coudes légèrement fléchis.",
+    "Faites une pause un instant, puis ramenez lentement les poignées vers les pectoraux, en maintenant le contrôle tout au long du mouvement."
+  ],
+  "aliases": [
+    "machine debout poitrine développé"
+  ],
+  "sourceHash": {
+    "name": "38ba35f871ebb805cd5bcdb54295d05168a34b6396b67c0af10b3576eccad979",
+    "instructions": "15c7396753a794e9ee7dcdfff2b1cca0fdb46488215d93b4777f4a07252cb00b"
+  }
+}

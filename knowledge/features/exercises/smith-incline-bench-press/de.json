@@ -1,0 +1,17 @@
+{
+  "name": "Schrägbankdrücken an der Smith-Maschine",
+  "instructions": [
+    "Stelle die Bank auf eine Neigung von 30-45 Grad ein.",
+    "Setze dich auf die Bank, mit zurückgezogenen Schulterblättern, flachem Rücken gegen das Polster und den Füßen fest auf dem Boden.",
+    "Greife die Langhantel im Obergriff etwas weiter als schulterbreit auseinander.",
+    "Hebe die Langhantel aus und senke sie langsam zu deiner oberen Brust ab, wobei du deine Ellenbogen leicht eng am Körper in einem Winkel von 45 Grad hältst.",
+    "Mache unten einen Moment Pause und drücke dann über deine Brust, um die Langhantel zurück in die Startposition zu drücken, wobei du deine Arme vollständig streckst."
+  ],
+  "aliases": [
+    "smith schräg Bank Drücken"
+  ],
+  "sourceHash": {
+    "name": "c3bc688d202266ef309e571dd123ceb58399e1559ed751230bf60826586b694e",
+    "instructions": "c09287f8fb5b8c1e55d7b690e6ce64c5e24a46f1911df08f17d9413033982f62"
+  }
+}

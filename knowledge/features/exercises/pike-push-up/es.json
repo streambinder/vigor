@@ -1,0 +1,17 @@
+{
+  "name": "Flexión en pica",
+  "instructions": [
+    "Empieza en posición de perro boca abajo con las caderas altas, formando una V invertida, y las piernas rectas.",
+    "Coloca las manos a la anchura de los hombros con los dedos apuntando hacia adelante.",
+    "Baja la parte superior de la cabeza hacia el suelo flexionando los codos.",
+    "Empuja recto hacia arriba hasta la posición inicial en pica extendiendo los brazos.",
+    "Mantén el core firme y las caderas elevadas durante todo el movimiento."
+  ],
+  "aliases": [
+    "pica empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "eb68cee75777394a92a8295f77325ccdcbcbf0326fcf25a360d1597193dbb7f8",
+    "instructions": "d779348b9bb889ef0efc1a78ad1b0692c19d0e1502c51ac6a536625137af45c7"
+  }
+}

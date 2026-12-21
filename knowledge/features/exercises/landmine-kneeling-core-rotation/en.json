@@ -1,0 +1,31 @@
+{
+  "id": "landmine-kneeling-core-rotation",
+  "name": "Landmine Kneeling Core Rotation",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Kneel holding barbell extended in front",
+    "Rotate bar to one side keeping arms extended",
+    "Core stays tight, hips stay square",
+    "Rotate to other side"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "either"
+}

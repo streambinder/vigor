@@ -1,0 +1,17 @@
+{
+  "name": "Abducción de cadera sentada con banda elástica",
+  "instructions": [
+    "Siéntate en una silla o banco con la espalda recta y los pies planos en el suelo.",
+    "Enrolla la banda elástica alrededor de los muslos, justo por encima de las rodillas.",
+    "Coloca las manos a los lados de la silla o el banco para apoyarte.",
+    "Activa los abductores y empuja lentamente las rodillas separándolas contra la resistencia de la banda.",
+    "Pausa y aprieta en el punto más ancho, luego junta lentamente las rodillas de nuevo."
+  ],
+  "aliases": [
+    "resistencia banda sentado cadera abducción"
+  ],
+  "sourceHash": {
+    "name": "96658d3cc965e1e270ea52675c13cf1f22a7870f1058efa8c76aaa8b2b7bcb21",
+    "instructions": "d896b95915927439994a64e10166cba53c44c700b89dac709b792f3abbd4c427"
+  }
+}

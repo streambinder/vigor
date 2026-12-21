@@ -1,0 +1,16 @@
+{
+  "name": "French press con bilanciere su panca declinata a presa stretta",
+  "instructions": [
+    "Sdraiati su una panca declinata con la testa più in basso dei piedi.",
+    "Tieni un bilanciere con una presa stretta.",
+    "Abbassa il bilanciere verso la fronte flettendo i gomiti, mantenendo le braccia ferme.",
+    "Pausa per un momento, poi distendi le braccia con i tricipiti, non con il petto, per spingere il bilanciere di nuovo in alto fino alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere declinato stretto presa skull spinta"
+  ],
+  "sourceHash": {
+    "name": "78765985f2e839ecb95eb8c6e94f916ae117be80d6d5ef825837da5822150064",
+    "instructions": "c1002066d401c8f60db568703375cf31a8589dfcd87b3e0b806e9bb22d650614"
+  }
+}

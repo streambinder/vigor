@@ -1,0 +1,16 @@
+{
+  "name": "Umgekehrter Nordic Curl",
+  "instructions": [
+    "Knie dich mit aufrechtem Oberkörper hin, die Sprunggelenke in Dorsalflexion.",
+    "Lehne dich langsam zurück, während du deine Hüften gestreckt hältst.",
+    "Gehe nur so weit zurück, wie du es kontrollieren kannst.",
+    "Nutze deine Quadrizeps, um dich wieder aufzurichten, und spanne sie oben an."
+  ],
+  "aliases": [
+    "umgekehrt nordic Curl"
+  ],
+  "sourceHash": {
+    "name": "bb2bf3e076255e5915269d7aa545b244e98b5855eefdf2619d55e621ae8efee8",
+    "instructions": "dd0f08d6c9a4f789cd79029204777fa56fc18980d93d9786955de4f27d533bce"
+  }
+}

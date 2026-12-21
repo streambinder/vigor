@@ -1,0 +1,17 @@
+{
+  "name": "Kettlebell Umsetzen mit beiden Armen",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und halte eine Kettlebell mit beiden Händen vor deinen Oberschenkeln, Handflächen zu dir gerichtet.",
+    "Beuge deine Knie leicht und beuge dich aus der Hüfte, wobei du die Kettlebell zum Boden senkst.",
+    "Explodiere mit deinen Hüften, strecke deine Hüften und Knie und nutze den Schwung, um die Kettlebell zu deinen Schultern zu ziehen.",
+    "Wenn die Kettlebell Schulterhöhe erreicht, drehe deine Handgelenke und fange sie in der Rack-Position, mit deinen Ellenbogen eng am Körper und der Kettlebell auf der Rückseite deines Unterarms ruhend.",
+    "Senke die Kettlebell zurück zur Startposition."
+  ],
+  "aliases": [
+    "Kettlebell zwei Arm Umsetzen"
+  ],
+  "sourceHash": {
+    "name": "762423473735cc349c697c6338db9deb719246cc9a07be0f9bec67cd951c845a",
+    "instructions": "eee4968f7944e0f950c4a0dd12b9f136201f8f443b33377b322d72e18da15006"
+  }
+}

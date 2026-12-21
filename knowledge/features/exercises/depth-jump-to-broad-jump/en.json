@@ -1,0 +1,36 @@
+{
+  "id": "depth-jump-to-broad-jump",
+  "name": "Depth Jump to Broad Jump",
+  "equipment": [
+    "box"
+  ],
+  "type": "bodyweight",
+  "flags": [
+    "plyometric"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand on top of a sturdy box or platform, toes near the edge",
+    "Step off the box and land softly on both feet with knees bent",
+    "Immediately upon landing, explode forward into a maximum broad jump",
+    "Land softly with bent knees and absorb the impact",
+    "Walk back to the box and repeat for desired reps"
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Rotation cubaine avec barre",
+  "instructions": [
+    "Tenir la barre avec une prise de tirage menton",
+    "Tirer jusqu'à hauteur du menton",
+    "Tourner les avant-bras vers le haut jusqu'à ce que la barre soit au-dessus de la tête",
+    "Inverser le mouvement pour revenir"
+  ],
+  "aliases": [
+    "barre cuban rotation"
+  ],
+  "sourceHash": {
+    "name": "8b1f55be9e6475316d8bbd55714aaf1388238ee8d47f4c7d13e4b26ca62978d6",
+    "instructions": "78e595c5ecf6e8ca0d767ef25c3021e525edf233ac95dbd11f2ede7a7b28c199"
+  }
+}

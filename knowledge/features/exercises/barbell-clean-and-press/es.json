@@ -1,0 +1,19 @@
+{
+  "name": "Cargada y press con barra",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y la barra en el suelo al frente.",
+    "Flexiona las rodillas y haz bisagra de cadera para agarrar la barra con agarre prono, manos ligeramente más anchas que a la anchura de los hombros.",
+    "Empuja con los talones y extiende las caderas y las rodillas para levantar la barra, manteniéndola cerca del cuerpo.",
+    "Cuando la barra llegue a los muslos, explota con las caderas, encoge los hombros y tira de ella hacia el pecho.",
+    "A la altura del pecho, baja rápidamente debajo de la barra y recíbela a la altura de los hombros con los codos altos apuntando hacia adelante y las palmas hacia arriba.",
+    "Empuja la barra recta por encima de la cabeza extendiendo los brazos.",
+    "Baja la barra de nuevo al suelo."
+  ],
+  "aliases": [
+    "barra cargada press"
+  ],
+  "sourceHash": {
+    "name": "f0f9831ae7cbd3c5c868e89d78db9cc39ec4ce45b99c22609c8154c25a9fa469",
+    "instructions": "499f10cfa5cb777140b722cef753b3f45180576cf352a77bb099c0bac7ee0447"
+  }
+}

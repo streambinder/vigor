@@ -1,0 +1,33 @@
+{
+  "id": "landmine-cossack-squat",
+  "name": "Landmine Cossack Squat",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Hold the barbell at your chest and stand with a wide stance, chest up and core braced.",
+    "Shift your weight to one leg and squat down, pushing that knee out over your toes.",
+    "Keep the other leg straight with the toe up.",
+    "Drive through the whole foot to push back to center, then alternate sides."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

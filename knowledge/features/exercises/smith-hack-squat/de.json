@@ -1,0 +1,17 @@
+{
+  "name": "Hack Squat an der Smith-Maschine",
+  "instructions": [
+    "Stelle die Stange der Smith-Maschine auf eine für deinen Körper passende Höhe ein.",
+    "Stehe mit den Füßen schulterbreit auseinander und den Zehen leicht nach außen gedreht, positioniere dich unter der Stange, die auf deinen oberen Traps und Schultern aufliegt, und greife sie im Obergriff etwas weiter als schulterbreit.",
+    "Spanne deinen Core an und halte deine Brust raus, während du die Stange aushebst, tritt dann zurück und stelle deine Füße etwas weiter als schulterbreit auseinander.",
+    "Beuge deine Knie und senke deinen Körper ab, drücke deine Knie über deine Zehen nach außen und halte deine Brust raus und deinen Rücken gerade, bis deine Oberschenkel parallel zum Boden oder etwas darunter sind.",
+    "Mache unten eine Pause und drücke dann über deine Fersen, um zur Startposition zurückzukehren."
+  ],
+  "aliases": [
+    "smith hack Kniebeuge"
+  ],
+  "sourceHash": {
+    "name": "d11974ad8edfc8afe11acebb1534896214b2795712ce4681ca09593ec6aec3e9",
+    "instructions": "059935bda28b21f45743fb91eef419577e59d2201320adee548e08bd96db61aa"
+  }
+}

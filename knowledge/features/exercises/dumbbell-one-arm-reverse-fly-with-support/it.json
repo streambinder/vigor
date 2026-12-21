@@ -1,0 +1,18 @@
+{
+  "name": "Croci inverse a un braccio con manubrio (con supporto)",
+  "instructions": [
+    "Siediti su una panca con i piedi piatti sul pavimento e la schiena dritta.",
+    "Tieni un manubrio in una mano con il palmo rivolto verso l'interno.",
+    "Piegati in avanti e posiziona la mano libera sulla panca per supporto.",
+    "Mantieni il braccio leggermente flesso e sollevalo lateralmente finché è parallelo al pavimento.",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente il braccio, controllando lo stretching durante la discesa.",
+    "Cambia braccio e ripeti."
+  ],
+  "aliases": [
+    "manubrio un braccio inverso croce supporto"
+  ],
+  "sourceHash": {
+    "name": "6a2d071faee9439ff8f7bfc0d14798b927dda972cc42035a55ebc49e293ac894",
+    "instructions": "3496f96cb1fca378d52ec402e3c5468f0f7d5296717659e4b3463d5445a20222"
+  }
+}

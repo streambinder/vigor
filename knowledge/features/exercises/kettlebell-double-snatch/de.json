@@ -1,0 +1,17 @@
+{
+  "name": "Kettlebell Double Snatch",
+  "instructions": [
+    "Stehe mit schulterbreit auseinander gestellten Füßen und halte eine Kettlebell in jeder Hand mit gestreckten Armen vor deinen Oberschenkeln.",
+    "Beuge deine Knie leicht und beuge dich aus der Hüfte nach vorne, halte deinen Rücken flach und die Brust raus.",
+    "In einer explosiven Bewegung strecke deine Hüften, Knie und Sprunggelenke und ziehe gleichzeitig die Kettlebells zu deinen Schultern hoch, halte sie nah am Körper.",
+    "Während die Kettlebells Schulterhöhe erreichen, rotiere deine Handgelenke und stoße sie über Kopf, strecke deine Arme vollständig zum Lockout über Kopf.",
+    "Senke die Kettlebells wieder zur Startposition ab."
+  ],
+  "aliases": [
+    "Kettlebell doppelt Reißen"
+  ],
+  "sourceHash": {
+    "name": "28fc81e91b5af332aecb71d823cfafcfd435c627d9ca9f108254bcd0134479de",
+    "instructions": "31808af844d9c5e70e145f7212ed075a4c6f363566994bb03462a9309168d442"
+  }
+}

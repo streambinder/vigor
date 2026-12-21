@@ -1,0 +1,16 @@
+{
+  "name": "Flexión con agarre cerrado",
+  "instructions": [
+    "Empieza en una posición de plancha alta con las manos juntas, directamente bajo los hombros.",
+    "Activa el core y mantén el cuerpo en línea recta.",
+    "Baja el cuerpo hacia el suelo, manteniendo los codos pegados al cuerpo.",
+    "Empuja con las palmas para extender los brazos y vuelve a la posición inicial."
+  ],
+  "aliases": [
+    "cerrado agarre empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "6cf02c74d0bf62a961ff2097ed64c90a458983746622efb2a931c9f7242a9232",
+    "instructions": "2073300440b907363f6d195d1c38e56ac11942c0104b86cfc45da6b5ff72ecf9"
+  }
+}

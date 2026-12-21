@@ -1,0 +1,18 @@
+{
+  "name": "Rosca inclinada de bruços com barra",
+  "instructions": [
+    "Prepare um banco inclinado em um ângulo de 45 graus.",
+    "Deite-se de bruços no banco com o peitoral e o abdômen apoiados nele.",
+    "Segure uma barra com pegada por baixo, afastada na largura dos ombros, e estenda totalmente os braços para que ela fique pendurada em direção ao chão.",
+    "Mantendo os braços superiores imóveis, expire e faça a rosca com a barra sem balançá-la, contraindo os bíceps até ela atingir a altura dos ombros e os bíceps estarem totalmente contraídos.",
+    "Segure a posição contraída por uma breve pausa enquanto contrai os bíceps.",
+    "Inspire e abaixe lentamente a barra de volta à posição inicial."
+  ],
+  "aliases": [
+    "barra pronado inclinado rosca"
+  ],
+  "sourceHash": {
+    "name": "12eadd76632700712bc9d20e2d6793127da902401d9042c6fb736496958e9ef8",
+    "instructions": "b6c836707dd6f980df5def933be9ab1844c1bfd40bf3338c0edb9597443f02b2"
+  }
+}

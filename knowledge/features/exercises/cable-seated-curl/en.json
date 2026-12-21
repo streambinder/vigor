@@ -1,0 +1,31 @@
+{
+  "id": "cable-seated-curl",
+  "name": "Cable Seated Curl",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a cable machine with your feet flat on the ground and your back straight.",
+    "Grasp the cable attachment with an underhand grip, palms facing up, and your arms fully extended.",
+    "Keeping your upper arms stationary and elbows pinned at your sides, exhale and curl the cable attachment towards your shoulders without swinging, contracting your biceps.",
+    "Pause for a moment at the top of the movement, squeezing your biceps.",
+    "Inhale and slowly lower the cable attachment back to the starting position, fully extending your arms."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Kniende Drehung an der Hebelmaschine",
+  "instructions": [
+    "Stelle die Sitzhöhe ein und positioniere dich an der Maschine mit deinen Knien auf den Polstern und deinem Oberkörper nach vorne gerichtet",
+    "Greife die Griffe oder die Seiten der Maschine für Stabilität",
+    "Halte deinen Core angespannt und drehe deinen Oberkörper so weit wie bequem möglich zu einer Seite",
+    "Halte einen Moment inne und kehre dann langsam zur Startposition zurück",
+    "Wiederhole die Drehung zur gegenüberliegenden Seite",
+    "Wechsle weiterhin die Seiten für die gewünschte Anzahl an Wiederholungen"
+  ],
+  "aliases": [
+    "Maschine kniend Drehung"
+  ],
+  "sourceHash": {
+    "name": "f04657361e2076db88bc6aa0e5c69c286d165194de028572ef2fdd0478834e28",
+    "instructions": "e889be0e637bed3f34e4511f38343826fb496e66caa5e95b1079c4b292688e68"
+  }
+}

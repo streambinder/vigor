@@ -1,0 +1,30 @@
+{
+  "id": "trx-inverted-row",
+  "name": "TRX Inverted Row",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie under the TRX with the handles above your chest.",
+    "Grab the handles and extend your body nearly horizontal.",
+    "Pull your chest up to the handles, keeping your chest tall and squeezing your shoulder blades together.",
+    "Lower with control to the starting position."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

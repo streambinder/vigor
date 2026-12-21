@@ -1,0 +1,16 @@
+{
+  "name": "Tap completo",
+  "instructions": [
+    "Parti in posizione di plank",
+    "Tocca la spalla opposta con una mano",
+    "Tocca l'anca, poi tocca il pavimento davanti",
+    "Alterna le mani e ripeti l'intera sequenza"
+  ],
+  "aliases": [
+    "tocco"
+  ],
+  "sourceHash": {
+    "name": "b0318c83c1ef2911f97093b242387dd9de7801ef1879259302bf9d0677c63a06",
+    "instructions": "281293318c0770728fabb3ed1a9ad29dda65016b5d2b43c7f5e467d571e6453b"
+  }
+}

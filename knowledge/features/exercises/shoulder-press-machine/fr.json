@@ -1,0 +1,16 @@
+{
+  "name": "Machine développé épaules",
+  "instructions": [
+    "S'asseoir dans le développé épaules avec les poignées au niveau des épaules.",
+    "Gainer la sangle abdominale et contracter fort les fessiers.",
+    "Pousser les poignées tout droit au-dessus de la tête.",
+    "Redescendre avec contrôle, en gardant la sangle abdominale engagée."
+  ],
+  "aliases": [
+    "épaule développé machine"
+  ],
+  "sourceHash": {
+    "name": "6af5a85e6caf01bba7d9cba468de4c653080007bc56ba153ca36fe5b81e12f7a",
+    "instructions": "8eecac8907f397894fb7780b1bcade01536722432613e61dfacf0f330a206f95"
+  }
+}

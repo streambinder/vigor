@@ -1,0 +1,33 @@
+{
+  "id": "lateral-bound",
+  "name": "Lateral Bound",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "plyometric"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand on one leg",
+    "Push off laterally jumping to opposite leg",
+    "Land softly on single leg",
+    "Immediately bound back"
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "either"
+}

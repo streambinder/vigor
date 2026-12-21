@@ -1,0 +1,18 @@
+{
+  "name": "Patada de tríceps a un brazo con mancuerna",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y sostén una mancuerna en la mano derecha",
+    "Flexiona ligeramente las rodillas y haz bisagra de cadera hacia adelante, manteniendo la espalda recta",
+    "Lleva el codo derecho hacia el lado, manteniéndolo flexionado en un ángulo de 90 grados",
+    "Extiende el brazo derecho recto hacia atrás, apretando los tríceps en la parte superior del movimiento",
+    "Baja lentamente la mancuerna de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones, luego cambia de lado"
+  ],
+  "aliases": [
+    "mancuerna un brazo patada"
+  ],
+  "sourceHash": {
+    "name": "27b14781c207d4fe41f8a30a95322ae01e607fe99bea2ed9545d07ee5a5ad147",
+    "instructions": "510d9a5ba2b49c7fc7c9ab8d61ca5e3df35ec97b902073705cce8f523f24a4cb"
+  }
+}

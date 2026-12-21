@@ -1,0 +1,39 @@
+{
+  "id": "barbell-muscle-snatch",
+  "name": "Barbell Muscle Snatch",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "olympic_weightlifting"
+  ],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Pull",
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders",
+    "glutes",
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "back",
+    "core"
+  ],
+  "instructions": [
+    "Hold the barbell with a snatch grip.",
+    "Pull the bar overhead, keeping it close to your body throughout.",
+    "Use arm and back strength to complete the pull without dropping under.",
+    "Finish with the bar locked out overhead."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

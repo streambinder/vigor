@@ -1,0 +1,16 @@
+{
+  "name": "Drag curl con manubri",
+  "instructions": [
+    "Tieni i manubri lungo i fianchi.",
+    "Fai il curl trascinando i manubri in alto lungo il corpo senza oscillare il peso.",
+    "Lascia che i gomiti si muovano indietro mentre fai il curl e contrai in alto.",
+    "Abbassa trascinando i manubri in basso lungo il corpo."
+  ],
+  "aliases": [
+    "manubrio trascinato curl"
+  ],
+  "sourceHash": {
+    "name": "62cc4bf4a0a9b113cc287e0603e12268a82a1579d5e941cf751217a78cc4be3a",
+    "instructions": "26e6844a2b6986689c64f3357144bfd0857a8eb093b8b88231511d9c9fafa9b7"
+  }
+}

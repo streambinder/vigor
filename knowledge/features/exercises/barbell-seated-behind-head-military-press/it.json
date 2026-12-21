@@ -1,0 +1,17 @@
+{
+  "name": "Military press dietro la testa da seduto con bilanciere",
+  "instructions": [
+    "Siediti su una panca con la schiena dritta e i piedi ben appoggiati a terra, contrai il core e contrai i glutei.",
+    "Tieni il bilanciere con presa prona, leggermente più larga della larghezza spalle.",
+    "Solleva il bilanciere dal rack e portalo all'altezza delle spalle, dietro la testa.",
+    "Spingi il bilanciere dritto verso l'alto finché le braccia sono completamente distese.",
+    "Abbassa il bilanciere tornando alla posizione di partenza con controllo."
+  ],
+  "aliases": [
+    "bilanciere seduto dietro testa militare spinta"
+  ],
+  "sourceHash": {
+    "name": "efe7b4d3c9d21323256fbdda2ffc5738ed005fed324489c5467c7270204e1616",
+    "instructions": "2637a8abf56c1343765ba80e715d5bd44c55b4d1124015a49fb757d48ba190c2"
+  }
+}

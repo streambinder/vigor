@@ -1,0 +1,16 @@
+{
+  "name": "Élévation Latérale Arrière Haltères (Tête Soutenue)",
+  "instructions": [
+    "Debout, pieds écartés à largeur d'épaules et tenir un haltère dans chaque main.",
+    "Fléchir légèrement les genoux et pencher en avant aux hanches, en gardant le dos droit.",
+    "Lever les bras sur les côtés en menant avec les coudes, pas avec les mains, en gardant une légère flexion des coudes, jusqu'à ce qu'ils soient parallèles au sol à hauteur des épaules.",
+    "Faire une pause un instant en haut, puis contrôler la descente en redescendant lentement les bras à la position de départ."
+  ],
+  "aliases": [
+    "haltère arrière latéral élévation appui tête"
+  ],
+  "sourceHash": {
+    "name": "c84c4b953f09414ac50b6f329663a7349501721786615ee935b7a014f8766236",
+    "instructions": "2a755161fba813462e9a35dd878ee733bc67c4ce3c53e5d3898ec61c3b3feb6a"
+  }
+}

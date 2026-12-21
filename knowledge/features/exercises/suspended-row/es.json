@@ -1,0 +1,18 @@
+{
+  "name": "Remo en suspensión",
+  "instructions": [
+    "Prepara un entrenador en suspensión a una altura adecuada.",
+    "Ponte de pie frente al punto de anclaje con los pies a la anchura de los hombros.",
+    "Sujeta los agarres con un agarre prono, con las palmas enfrentadas.",
+    "Inclínate hacia atrás con el pecho erguido, manteniendo el cuerpo recto y los talones en el suelo.",
+    "Tira del pecho hacia los agarres, apretando los omóplatos.",
+    "Haz una pausa un momento en la posición superior, luego baja lentamente de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "suspendido remo"
+  ],
+  "sourceHash": {
+    "name": "cf5574e353a5e40ec7feb06e16fe69392d9ad6a20c2df8a61781c22cecb2b1ba",
+    "instructions": "736fbc39943e7bcf2a20f0f121f4a43ee5321c411849dd7ef2f2545ae764fef9"
+  }
+}

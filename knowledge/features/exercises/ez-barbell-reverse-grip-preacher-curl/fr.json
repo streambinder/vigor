@@ -1,0 +1,17 @@
+{
+  "name": "Curl Larry Scott prise inversée à la barre EZ",
+  "instructions": [
+    "Asseyez-vous sur un banc Larry Scott, les pectoraux contre le coussin et les pieds à plat au sol.",
+    "Saisissez la barre EZ avec une prise en supination, les mains écartées à largeur d'épaules.",
+    "Posez le haut de vos bras sur le coussin, en laissant vos avant-bras pendre vers le bas.",
+    "En gardant le haut des bras immobile, expirez et montez la barre en curl vers vos épaules sans balancer la charge.",
+    "Faites une pause un instant en haut et contractez fort, puis inspirez et descendez lentement la barre pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "ez barre inversé prise preacher curl"
+  ],
+  "sourceHash": {
+    "name": "c80763964aa8ce739d5579e6599495d6dc5b8369b2a0789be65c783bc4c4eee0",
+    "instructions": "3466ef7315196c9aaf495063ac8211dbf938cdcc01065fd50bb8ea32f5b92d64"
+  }
+}

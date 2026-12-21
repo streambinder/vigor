@@ -1,0 +1,16 @@
+{
+  "name": "Medizinball Reverse Woodchop",
+  "instructions": [
+    "Halte den Ball an einer Hüfte",
+    "Drehe dich und hebe den Ball diagonal zur gegenüberliegenden Schulter",
+    "Kontrolliere die Bewegung über den Core",
+    "Kehre zurück und wiederhole"
+  ],
+  "aliases": [
+    "Medizinball Ball umgekehrt woodchop"
+  ],
+  "sourceHash": {
+    "name": "0eb95bc2d5053961d7dc32cd3a18f2ae850d757c7d2522caddb35d1190903755",
+    "instructions": "edd64bb1e3c428794aa998e2539e62002a39a8aaa20dd60e8e93b44441ee024f"
+  }
+}

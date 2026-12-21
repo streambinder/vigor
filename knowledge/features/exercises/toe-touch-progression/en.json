@@ -1,0 +1,31 @@
+{
+  "id": "toe-touch-progression",
+  "name": "Toe Touch Progression",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "back"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Stand with feet together",
+    "Fold forward reaching toward toes",
+    "Let head and arms hang",
+    "Hold feeling stretch in hamstrings and back"
+  ],
+  "difficulty": 25,
+  "is_mobility": true,
+  "mode": "either"
+}

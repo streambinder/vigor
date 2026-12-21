@@ -1,0 +1,30 @@
+{
+  "id": "calf-stretch-with-hands-against-wall",
+  "name": "Calf Stretch With Hands Against Wall",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand facing a wall with your feet hip-width apart",
+    "Place your hands against the wall at shoulder height",
+    "Step your right foot back, keeping your heel on the ground and your leg straight",
+    "Bend your left knee and lean forward, keeping your back leg straight and your heel on the ground",
+    "Hold the stretch for 20-30 seconds",
+    "Switch legs and repeat the stretch"
+  ],
+  "difficulty": 20,
+  "is_mobility": true,
+  "mode": "duration"
+}

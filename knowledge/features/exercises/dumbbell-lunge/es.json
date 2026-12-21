@@ -1,0 +1,17 @@
+{
+  "name": "Zancada con mancuernas",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, sosteniendo una mancuerna en cada mano.",
+    "Da un paso hacia adelante con el pie derecho y baja en una zancada, manteniendo la espalda recta, pecho erguido, rodilla delantera sobre el tobillo y rodilla trasera bajando recta hacia abajo.",
+    "Empuja con el talón derecho para volver a la posición inicial.",
+    "Repite con la pierna izquierda, alternando las piernas."
+  ],
+  "aliases": [
+    "mancuerna zancada",
+    "zancadas"
+  ],
+  "sourceHash": {
+    "name": "1b5ff2c8d03d4924843e8a581151a67cf3d8a6a9fcb6c670acecaeada8499dca",
+    "instructions": "2ff944c466eac6216d82334e55dac4fd27198c5042a942d1f91d46a44db15836"
+  }
+}

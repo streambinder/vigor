@@ -1,0 +1,16 @@
+{
+  "name": "Fly Y TRX",
+  "instructions": [
+    "De frente para a ancoragem e incline-se para trás.",
+    "Puxe o corpo para cima enquanto estende os braços em forma de Y, mantendo uma leve flexão nos cotovelos.",
+    "Termine com os braços acima da cabeça e afastados.",
+    "Desça com controle, controlando o alongamento na descida."
+  ],
+  "aliases": [
+    "trx y crucifixo"
+  ],
+  "sourceHash": {
+    "name": "79c7b2e1e5051e2f9082c03109d32ba10f960df392c65cc032e1ca0f5c369212",
+    "instructions": "991f3e8b1f916dc88d0d31e762503bf7b0bc1d6fbaf078e671626f00e53ad86d"
+  }
+}

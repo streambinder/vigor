@@ -1,0 +1,16 @@
+{
+  "name": "Press de pecho con banda elástica",
+  "instructions": [
+    "Ancla la banda elástica detrás de tu espalda o pásala alrededor de tu espalda.",
+    "Sujeta los agarres a la altura del pecho, manteniendo los omóplatos retraídos.",
+    "Empuja hacia adelante con el pecho hasta que los brazos estén extendidos.",
+    "Vuelve con control, controlando el regreso."
+  ],
+  "aliases": [
+    "banda pecho press"
+  ],
+  "sourceHash": {
+    "name": "5fc4f70489f663a38fe2b74770828743d0129e829dcbeb2a5531615815f86f53",
+    "instructions": "18a7f31d04809e3a32d54e3f7da457b8af38ce92ed74bb2ea2f1cc57d18cc56c"
+  }
+}

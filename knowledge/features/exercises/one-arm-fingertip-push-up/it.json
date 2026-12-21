@@ -1,0 +1,16 @@
+{
+  "name": "Piegamenti sulle braccia a un braccio sulle dita",
+  "instructions": [
+    "Assumi una posizione per piegamenti sulle braccia con posizione larga",
+    "Posiziona una mano dietro la schiena",
+    "Sostieniti sulle dita della mano che lavora",
+    "Abbassa il petto verso il pavimento e spingi per risalire"
+  ],
+  "aliases": [
+    "un braccio punta delle dita spinta su"
+  ],
+  "sourceHash": {
+    "name": "c06534d37aa4c2db893850758d8d2ca3b824adcbc0246bbf26deaeee8de466fb",
+    "instructions": "d780d6b59902186f7dfc26f0b6d3f58570fd7b79c278a960c67ca11512794dd1"
+  }
+}

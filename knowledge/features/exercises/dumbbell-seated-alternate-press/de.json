@@ -1,0 +1,18 @@
+{
+  "name": "Abwechselndes Drücken sitzend mit Kurzhanteln",
+  "instructions": [
+    "Setze dich auf eine Bank mit einer Kurzhantel in jeder Hand, Handflächen nach vorne",
+    "Hebe die Kurzhanteln auf Schulterhöhe, mit gebeugten Ellenbogen und Handflächen nach vorne",
+    "Drücke eine Kurzhantel über Kopf nach oben und strecke deinen Arm vollständig",
+    "Senke die Kurzhantel zurück auf Schulterhöhe",
+    "Wiederhole mit dem anderen Arm",
+    "Wechsle weiter abwechselnd die Arme für die gewünschte Anzahl an Wiederholungen"
+  ],
+  "aliases": [
+    "Kurzhantel sitzend abwechselnd Drücken"
+  ],
+  "sourceHash": {
+    "name": "6d86cb5f7afd710856282f21b01af8fa87589e1c3dfb070c8230d56e483e3348",
+    "instructions": "4721e40cf362a9478dc2e21a688797e972febc0f7deb84f04bf83a8c51ed22bf"
+  }
+}

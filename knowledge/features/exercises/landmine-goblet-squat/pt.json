@@ -1,0 +1,16 @@
+{
+  "name": "Agachamento goblet landmine",
+  "instructions": [
+    "Segure a ponta da barra no peitoral como um cálice, mantendo os cotovelos junto ao corpo.",
+    "Trave o abdômen e mantenha o peito alto.",
+    "Desça em agachamento, empurrando os joelhos para fora sobre os dedos dos pés.",
+    "Empurre pelos calcanhares para ficar em pé."
+  ],
+  "aliases": [
+    "landmine goblet agachamento"
+  ],
+  "sourceHash": {
+    "name": "da0efc059c5e95d48f35bd11d4843a67e90309220e0c1bbfc34737e732a6e9f8",
+    "instructions": "88ddfbe429711c765a646fb26dd119553b91c899025d145cf5c36451b5dfcc4c"
+  }
+}

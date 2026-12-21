@@ -1,0 +1,16 @@
+{
+  "name": "Tirata al mento con manubri a presa larga",
+  "instructions": [
+    "Tieni i manubri alle cosce con presa larga, mantenendo il petto alto.",
+    "Tira i manubri in alto lungo il corpo, mantenendo i gomiti larghi.",
+    "Porta i manubri all'altezza delle spalle.",
+    "Abbassali con controllo."
+  ],
+  "aliases": [
+    "manubrio verticale rematore largo presa"
+  ],
+  "sourceHash": {
+    "name": "6b94dae0469fd4a7a8f6207a7ccb460213a603d23c2141934228e5459cb4cb97",
+    "instructions": "be05eb52c948205581facf2853d1d6994d1e749f709d32ff500793f236370066"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Sierra corporal con rodillo",
+  "instructions": [
+    "Empieza en posición de plancha con los antebrazos en el rodillo y el cuerpo en línea recta",
+    "Activa el core y rueda lentamente el rodillo hacia adelante, extendiendo el cuerpo todo lo que puedas manteniendo el control",
+    "Pausa un momento en el punto más lejano y luego rueda lentamente el rodillo de vuelta hacia la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "rodillo cuerpo sierra"
+  ],
+  "sourceHash": {
+    "name": "53442b92b50849408f56d7829b1e303005e38034a7c1162681de21b978ef63b9",
+    "instructions": "8ec4daf09b04876b9b22a664da1e603b909ec7d7aa733ee0b73f54175833c0f6"
+  }
+}

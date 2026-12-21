@@ -1,0 +1,18 @@
+{
+  "name": "Patada de tríceps alterna sentado inclinado hacia adelante con mancuernas",
+  "instructions": [
+    "Siéntate en un banco con una mancuerna en cada mano, palmas hacia adentro",
+    "Inclínate hacia adelante desde la cintura, mantén la espalda recta y paralela al suelo",
+    "Extiende un brazo recto hacia atrás, manteniéndolo pegado al cuerpo, hasta que el brazo esté totalmente extendido",
+    "Haz una pausa un momento, luego baja lentamente la mancuerna de vuelta a la posición inicial",
+    "Repite con el otro brazo",
+    "Continúa alternando brazos durante el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna sentado flexionado alternado patada"
+  ],
+  "sourceHash": {
+    "name": "580d3c4c11b6cc1d67fcaf25a470cb8fbf8e25be6bfa22c7a19731142be6a321",
+    "instructions": "dd123abff6cb12dd6255477b4b8ee267574e9162fd617827b3232ca59e961b9a"
+  }
+}

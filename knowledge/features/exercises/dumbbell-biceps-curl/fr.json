@@ -1,0 +1,17 @@
+{
+  "name": "Curl biceps avec haltères",
+  "instructions": [
+    "Tenez-vous debout bien droit, un haltère dans chaque main, paumes vers l'avant, bras complètement tendus et coudes collés le long du corps.",
+    "En gardant les bras immobiles, expirez et faites le curl sans balancer, en contrôlant la charge pendant que vous contractez les biceps.",
+    "Continuez à monter les charges jusqu'à ce que les biceps soient complètement contractés et les haltères à hauteur des épaules.",
+    "Tenez la position contractée pendant une brève pause en contractant fort les biceps.",
+    "Inspirez et redescendez lentement les haltères à la position de départ."
+  ],
+  "aliases": [
+    "haltère biceps curl"
+  ],
+  "sourceHash": {
+    "name": "bc3c7286c1332935bb13f342370f638f0603fabbe264f9fa177dec9ba603b607",
+    "instructions": "917558697067f8b98918427dedc42f14dd2bdf386f74ec19825924f532d15f8a"
+  }
+}

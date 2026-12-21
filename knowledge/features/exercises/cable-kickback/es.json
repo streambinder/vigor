@@ -1,0 +1,19 @@
+{
+  "name": "Patada de tríceps en polea",
+  "instructions": [
+    "Ponte de pie frente a una máquina de polea con los pies a la anchura de los hombros",
+    "Sujeta el agarre de la polea con la mano derecha y da un paso atrás para crear tensión en la polea",
+    "Flexiona ligeramente las rodillas y haz bisagra de cadera hacia adelante, mantén la espalda recta",
+    "Mantén el brazo superior pegado al cuerpo y el codo flexionado en un ángulo de 90 grados",
+    "Extiende el antebrazo hacia atrás, estirando el brazo por completo",
+    "Pausa un momento, luego vuelve lentamente a la posición inicial",
+    "Repite el número deseado de repeticiones, luego cambia de lado"
+  ],
+  "aliases": [
+    "polea patada"
+  ],
+  "sourceHash": {
+    "name": "2c407b72bc9bd3cbe0aadbd1dd46d4c975e13fdf48449d48bdf9ab9e1cc29a93",
+    "instructions": "385b8a75447763f09438ff2e403c40b2509cfdd9ce64820a47c70eebf46b0fd3"
+  }
+}

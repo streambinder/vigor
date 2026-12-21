@@ -1,0 +1,32 @@
+{
+  "id": "frog-stretch",
+  "name": "Frog Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Mobility",
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Start on all fours and widen knees as far as possible",
+    "Turn feet out with inside of feet on floor",
+    "Sink hips back and down",
+    "Hold feeling stretch in groin"
+  ],
+  "difficulty": 40,
+  "is_mobility": true,
+  "mode": "duration"
+}

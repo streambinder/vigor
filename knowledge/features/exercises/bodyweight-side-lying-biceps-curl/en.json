@@ -1,0 +1,29 @@
+{
+  "id": "bodyweight-side-lying-biceps-curl",
+  "name": "Bodyweight Side Lying Biceps Curl",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie on your side with your legs extended.",
+    "Support your head with your arm and hold your upper arm against your side with your elbow pinned there.",
+    "Bend your elbow to curl your forearm toward your shoulder.",
+    "Pause at the top and squeeze.",
+    "Slowly lower your forearm back down to the starting position."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

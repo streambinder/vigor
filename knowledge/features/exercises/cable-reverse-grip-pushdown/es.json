@@ -1,0 +1,19 @@
+{
+  "name": "Extensión de tríceps en polea con agarre inverso",
+  "instructions": [
+    "Conecta una barra recta a una máquina de polea alta",
+    "Ponte de pie frente a la máquina con los pies a la anchura de los hombros",
+    "Agarra la barra con agarre supino, palmas hacia arriba, y las manos a la anchura de los hombros",
+    "Mantén los codos cerca de los lados del cuerpo y los brazos superiores inmóviles durante todo el ejercicio",
+    "Usando los tríceps, empuja la barra hacia abajo hasta que los brazos estén totalmente extendidos y los tríceps contraídos",
+    "Haz una pausa por un momento, luego vuelve lentamente la barra a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "polea inverso agarre pushdown"
+  ],
+  "sourceHash": {
+    "name": "515b2708709f62d07b3ea09d75a8c2a5c17272101e8492115f0aee377791c43c",
+    "instructions": "4d717737613cc454e0ef80b06e88ac2635437f055f87986550c5fcc42a6f82d0"
+  }
+}

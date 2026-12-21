@@ -1,0 +1,17 @@
+{
+  "name": "Tirage vertical debout à la poulie (avec corde)",
+  "instructions": [
+    "Fixez une corde à la poulie au réglage le plus haut.",
+    "Tenez-vous debout face à la machine, pieds écartés à largeur d'épaules, et saisissez la corde en prise en pronation, paumes vers le bas.",
+    "Gardez le dos droit et la sangle abdominale engagée pendant tout l'exercice.",
+    "Tirez la corde vers le bas en direction des cuisses, en contractant fort les biceps.",
+    "Faites une pause un instant en bas, en contractant fort les grands dorsaux, puis relâchez lentement la corde vers le haut."
+  ],
+  "aliases": [
+    "poulie debout tirage vertical corde"
+  ],
+  "sourceHash": {
+    "name": "9d1a023fb5a47dacd043ad48eaf9ba5d12656bd2a81f8ef6874838d5b9561e4f",
+    "instructions": "e3e2e4b58524c73c6974b2e8d29f54eb7f463836ac9f1a49ac808009d404ddd5"
+  }
+}

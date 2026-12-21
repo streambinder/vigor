@@ -1,0 +1,16 @@
+{
+  "name": "Flexión (Pared)",
+  "instructions": [
+    "Ponte de pie frente a una pared a aproximadamente la distancia de un brazo, manos en la pared a la altura de los hombros y ligeramente más anchas que la anchura de los hombros.",
+    "Retrocede unos pies, pies a la anchura de las caderas, manteniendo el cuerpo recto.",
+    "Flexiona los codos a unos 45 grados y baja el pecho hacia la pared, manteniendo el cuerpo en línea recta.",
+    "Empuja de vuelta a la posición inicial, estirando los brazos."
+  ],
+  "aliases": [
+    "empuje arriba pared"
+  ],
+  "sourceHash": {
+    "name": "1b5e6d7acb668ac586029f2e9987ac0707c79a42d8d7f6dac6152ef110bc0c6c",
+    "instructions": "3dfcfee67f5e2ecb07c05ebe355c59e72da992ca75323977398589ee1dfd9ffd"
+  }
+}

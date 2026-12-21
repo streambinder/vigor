@@ -1,0 +1,16 @@
+{
+  "name": "Medizinball Slam",
+  "instructions": [
+    "Halte den Medizinball über Kopf",
+    "Schlage den Ball mit voller Kraft auf den Boden",
+    "Gehe in eine Kniebeuge, um den Ball aufzuheben",
+    "Kehre in den Stand zurück und wiederhole"
+  ],
+  "aliases": [
+    "Medizinball Ball Slam"
+  ],
+  "sourceHash": {
+    "name": "a9373fc073a13a257a9fdfb2b3a74458f6c430436733fdb80de6a7694d70faff",
+    "instructions": "34d1bb60fc9b016243788b1c2dd395d4f6a0947b6c5be068274a3ebadcde48f8"
+  }
+}

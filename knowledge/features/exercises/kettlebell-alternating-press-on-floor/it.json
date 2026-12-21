@@ -1,0 +1,17 @@
+{
+  "name": "Press alternato con kettlebell sul pavimento",
+  "instructions": [
+    "Inizia sdraiato supino sul pavimento con le ginocchia flesse e i piedi piatti sul pavimento",
+    "Tieni un kettlebell in ciascuna mano, con i palmi rivolti verso i piedi e le braccia distese dritte verso il soffitto",
+    "Abbassa un kettlebell verso la spalla mantenendo l'altro kettlebell disteso dritto verso l'alto",
+    "Spingi il kettlebell abbassato di nuovo su alla posizione di partenza abbassando contemporaneamente l'altro kettlebell verso la spalla",
+    "Continua alternando il movimento di press con ciascun kettlebell per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "kettlebell alternato spinta a terra"
+  ],
+  "sourceHash": {
+    "name": "eb4566fa547defc9ad3bc1973241b0a9fc1a88e3080829a93eb0aa506a2ba1da",
+    "instructions": "9128041cfa989fac1cf7e107459fbb56d6c5056170c2310e9849680d18b8e950"
+  }
+}

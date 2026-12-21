@@ -1,0 +1,33 @@
+{
+  "id": "hip-circle",
+  "name": "Hip Circle",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "core"
+  ],
+  "movementPattern": [
+    "Hip Abduction",
+    "Mobility"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Start on all fours with hands under shoulders and knees under hips",
+    "Keeping the knee bent at 90 degrees, lift one leg out to the side",
+    "Make large circles with your hip, moving forward and backward",
+    "Perform circles in both directions before switching to the other leg",
+    "Keep your core engaged and hips stable throughout"
+  ],
+  "difficulty": 20,
+  "is_mobility": true,
+  "mode": "either"
+}

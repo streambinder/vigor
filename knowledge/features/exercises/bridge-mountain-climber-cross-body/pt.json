@@ -1,0 +1,19 @@
+{
+  "name": "Ponte - Escalador (Cruzado)",
+  "instructions": [
+    "Comece em posição de prancha alta com as mãos diretamente abaixo dos ombros e o corpo em linha reta",
+    "Contraia o core e levante o pé direito do chão, trazendo o joelho direito em direção ao cotovelo esquerdo",
+    "Volte o pé direito à posição inicial e repita o movimento com o pé esquerdo em direção ao cotovelo direito",
+    "Continue alternando os lados, movendo-se em ritmo controlado",
+    "Mantenha os quadris nivelados e evite levantar os quadris muito alto ou deixá-los cair muito baixo",
+    "Mantenha um padrão de respiração constante durante todo o exercício",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "ponte mountain climber cruzado corpo"
+  ],
+  "sourceHash": {
+    "name": "db58059c837152acac6bc27b770f218b7034e2dbba1815d19743bfa5c49123c4",
+    "instructions": "e56d5647290f83c77b74c7b56424bcd0435989e1f75f0c03f03c5064d689360d"
+  }
+}

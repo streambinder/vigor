@@ -1,0 +1,30 @@
+{
+  "id": "sissy-squat-machine",
+  "name": "Sissy Squat Machine",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lock your feet and shins into the machine.",
+    "Lean back with your chest up and core braced, pushing your knees out over your toes as you lower them toward the floor.",
+    "Keep your hips extended throughout the movement.",
+    "Drive through your quads to return to the starting position."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

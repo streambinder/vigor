@@ -1,0 +1,18 @@
+{
+  "name": "Rosca martelo sentado alternando com halteres",
+  "instructions": [
+    "Sente-se em um banco com um haltere em cada mão, palmas viradas para o tronco e braços estendidos para baixo.",
+    "Mantenha as costas retas e os cotovelos fixos ao lado do corpo.",
+    "Expire e faça a rosca com o haltere na mão direita em direção ao ombro sem balançar o peso, mantendo a parte superior do braço parada.",
+    "Continue levantando-o até o bíceps estar totalmente contraído e o haltere estar na altura do ombro, e contraia no topo.",
+    "Faça uma breve pausa, depois inspire e abaixe-o lentamente de volta à posição inicial.",
+    "Repita o movimento com o braço esquerdo, continuando a alternar os braços."
+  ],
+  "aliases": [
+    "halter alternado sentado martelo rosca"
+  ],
+  "sourceHash": {
+    "name": "f7345e187065940b03004992ab1e1d36f2826adc9474155b19b7e6e736746955",
+    "instructions": "508e424352a00e250e336f99478770242c7db937fc12d4b216abb6d1eadb7296"
+  }
+}

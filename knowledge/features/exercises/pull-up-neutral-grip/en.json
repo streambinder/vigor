@@ -1,0 +1,37 @@
+{
+  "id": "pull-up-neutral-grip",
+  "name": "Pull Up (Neutral Grip)",
+  "equipment": [
+    "pull-up bar"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Hang from a pull-up bar with a neutral grip, palms facing each other, arms fully extended in a dead hang.",
+    "Engage your core and squeeze your shoulder blades together.",
+    "Pull your body up toward the bar by bending your elbows and driving them down and back toward your hips.",
+    "Continue pulling until your chin is above the bar.",
+    "Pause briefly at the top, then slowly lower back to the starting position with control."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps",
+  "patterns": [
+    "overhead-hanging"
+  ]
+}

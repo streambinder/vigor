@@ -1,0 +1,30 @@
+{
+  "id": "dragon-flag",
+  "name": "Dragon Flag",
+  "equipment": [
+    "bench"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie on the bench and grip it hard behind your head, bracing your core.",
+    "Raise your entire body until it is vertical, keeping it rigid as a board.",
+    "Lower your body with control in a straight line, without collapsing.",
+    "Stop at the bottom with only your shoulders touching the bench."
+  ],
+  "difficulty": 85,
+  "is_mobility": false,
+  "mode": "either"
+}

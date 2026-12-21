@@ -1,0 +1,16 @@
+{
+  "name": "Mergulho no Banco (Joelhos Dobrados)",
+  "instructions": [
+    "Sente-se na borda de um banco ou cadeira com as mãos segurando a borda ao lado dos quadris.",
+    "Deslize o quadril para fora do banco e estenda as pernas na frente, mantendo os calcanhares no chão.",
+    "Dobre os cotovelos, levando-os para trás, e abaixe o corpo em direção ao chão com as costas próximas ao banco até que os braços fiquem paralelos.",
+    "Faça uma pausa por um momento na parte inferior, depois empurre-se de volta à posição inicial."
+  ],
+  "aliases": [
+    "banco mergulho joelhos flexionado"
+  ],
+  "sourceHash": {
+    "name": "f0017cb9a840410b5f695f43fb47b2d6ec40cb06e47dbcfcb3fd407147283751",
+    "instructions": "3e603caeae13a75e334535c32471840046a74b14996c829b0578c636b3699a0c"
+  }
+}

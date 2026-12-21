@@ -1,0 +1,16 @@
+{
+  "name": "Remo Meadows con landmine",
+  "instructions": [
+    "De pie perpendicular a la barra en postura escalonada.",
+    "Haz bisagra de cadera con el pecho erguido y agarra el extremo de la barra con la mano exterior.",
+    "Rema la barra hacia la cadera, manteniendo el codo cerca, y aprieta los omóplatos.",
+    "Baja la barra con control y repite, luego cambia de lado."
+  ],
+  "aliases": [
+    "landmine meadows remo"
+  ],
+  "sourceHash": {
+    "name": "ef2cb973f39b02873b2010c2a97c038bf128cc36d72a3ddd9ddd7b882b5b3f11",
+    "instructions": "2c4d95e751626eaa6cef41dfe0ffe1561fdc1afe67fde22b3d90dcfb6c475359"
+  }
+}

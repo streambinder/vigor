@@ -1,0 +1,34 @@
+{
+  "id": "dumbbell-high-pull",
+  "name": "Dumbbell High Pull",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Pull",
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Hold dumbbells at thighs",
+    "Pull up explosively leading with elbows",
+    "Bring dumbbells to chin level",
+    "Lower with control"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "either"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Piegamenti sulle braccia archer",
+  "instructions": [
+    "Parti in posizione di piegamenti sulle braccia con le mani leggermente più larghe della larghezza spalle.",
+    "Distendi un braccio dritto di lato, parallelo al pavimento.",
+    "Abbassa il corpo flettendo il gomito di appoggio a circa 45 gradi, mantenendo la schiena dritta e il core contratto.",
+    "Spingi per tornare alla posizione di partenza.",
+    "Ripeti sull'altro lato, distendendo il braccio opposto, e continua alternando i lati."
+  ],
+  "aliases": [
+    "archer spinta su"
+  ],
+  "sourceHash": {
+    "name": "8da9f847d10e49bbc753b7cbc724acb04365a2948bc17cf216c7ccd32ec59217",
+    "instructions": "92de9958628da6fe46957d46487c35d6df5493fb9797dab6abcdd3782c57ab76"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Press militar sentado tras la cabeza con barra",
+  "instructions": [
+    "Siéntate en un banco con la espalda recta y los pies planos en el suelo, activa el core y aprieta tus glúteos.",
+    "Sujeta la barra con un agarre prono, ligeramente más ancho que a la anchura de los hombros.",
+    "Levanta la barra del rack y bájala hasta la altura de los hombros, detrás de tu cabeza.",
+    "Empuja la barra recta hacia arriba hasta que tus brazos estén totalmente extendidos.",
+    "Baja la barra de vuelta a la posición inicial con control."
+  ],
+  "aliases": [
+    "barra sentado detrás cabeza militar press"
+  ],
+  "sourceHash": {
+    "name": "efe7b4d3c9d21323256fbdda2ffc5738ed005fed324489c5467c7270204e1616",
+    "instructions": "2637a8abf56c1343765ba80e715d5bd44c55b4d1124015a49fb757d48ba190c2"
+  }
+}

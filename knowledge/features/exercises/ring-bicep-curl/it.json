@@ -1,0 +1,16 @@
+{
+  "name": "Curl per bicipiti agli anelli",
+  "instructions": [
+    "Imposta gli anelli all'altezza delle spalle.",
+    "Inclinati indietro tenendo gli anelli con i palmi rivolti in alto, mantenendo i gomiti bloccati lungo i fianchi.",
+    "Porta il corpo verso gli anelli flettendo i gomiti e contrai in alto.",
+    "Abbassati con controllo."
+  ],
+  "aliases": [
+    "anello bicipiti curl"
+  ],
+  "sourceHash": {
+    "name": "5c9fb7d0d2cfc23b161d942c837cb2e3107d24aea2ad9840cabee9e643af47f7",
+    "instructions": "9658cc2ea810b5c68cd3533884e816c6cdc52d16444dfb56944a029016b57d18"
+  }
+}

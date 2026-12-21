@@ -1,0 +1,37 @@
+{
+  "id": "dumbbell-single-leg-squat",
+  "name": "Dumbbell Single Leg Squat",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a dumbbell in each hand, and brace your core for balance.",
+    "Extend one leg forward and keep it off the ground throughout the exercise.",
+    "Bend your standing leg and control the descent slowly, lowering your body as if sitting back into a chair with your planted knee tracking over your toes.",
+    "Keep your chest up and your back straight.",
+    "Pause for a moment at the bottom, then push through your heel to return to the starting position.",
+    "Switch legs and repeat."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

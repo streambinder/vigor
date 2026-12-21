@@ -1,0 +1,31 @@
+{
+  "id": "prone-back-fly",
+  "name": "Prone Back Fly",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Lie face down with arms extended to the sides",
+    "Lift chest and arms off the ground",
+    "Squeeze shoulder blades together at the top",
+    "Lower back down with control"
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

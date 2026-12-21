@@ -1,0 +1,16 @@
+{
+  "name": "Lento avanti al multipower",
+  "instructions": [
+    "Siediti o stai in piedi sotto il multipower con la barra alle spalle.",
+    "Contrai il core e contrai i glutei.",
+    "Spingi la barra dritta verso l'alto fino al lockout.",
+    "Abbassa la barra alle spalle in modo controllato."
+  ],
+  "aliases": [
+    "smith macchina sopra la testa spinta"
+  ],
+  "sourceHash": {
+    "name": "0670ed3233435ce63891ad0ae2cec44f589c09006173d045189a1a3d5da93e12",
+    "instructions": "6504f42f88e5e5585c00ac0e5be5724011cb14f63ec346fd21915d42ffbb21ff"
+  }
+}

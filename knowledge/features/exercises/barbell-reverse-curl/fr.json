@@ -1,0 +1,17 @@
+{
+  "name": "Curl Inversé à la Barre",
+  "instructions": [
+    "Debout bien droit pieds écartés à largeur d'épaules, tenez une barre en prise en pronation, paumes vers le bas.",
+    "Gardez les bras supérieurs immobiles et les coudes collés le long du corps, et expirez pendant que vous remontez la barre vers le haut sans balancer la charge, en contractant vos biceps.",
+    "Continuez à lever la barre jusqu'à ce que vos biceps soient complètement contractés et que la barre soit au niveau des épaules.",
+    "Tenez la position contractée le temps d'une brève pause en contractant fort vos biceps.",
+    "Inspirez pendant que vous descendez lentement la barre pour revenir à la position de départ, en gardant les bras supérieurs immobiles."
+  ],
+  "aliases": [
+    "barre inversé curl"
+  ],
+  "sourceHash": {
+    "name": "b7d0021d8728f3bbe017ee0c336c4287159d11310d9c35e4830dfad4bb0f041b",
+    "instructions": "c9c7c53de64708ba921f6e7963728b7fa01c16b7ccdde86fe47699b86d09bb7e"
+  }
+}

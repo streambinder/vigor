@@ -1,0 +1,18 @@
+{
+  "name": "Curl por encima de la cabeza sentado en máquina de polea",
+  "instructions": [
+    "Siéntate en un banco frente a la máquina de polea con los pies planos en el suelo.",
+    "Agarra el accesorio de la polea con un agarre supino, palmas hacia arriba, y las manos a la anchura de los hombros.",
+    "Mantén los brazos superiores quietos con los codos pegados cerca de los lados del cuerpo.",
+    "Exhala y haz curl con el accesorio de la polea hacia tus hombros sin balancearte, contrayendo tus bíceps.",
+    "Haz una pausa por un momento en la parte superior del movimiento, apretando tus bíceps.",
+    "Inhala y baja lentamente el accesorio de la polea de vuelta a la posición inicial, extendiendo totalmente los brazos."
+  ],
+  "aliases": [
+    "polea sentado sobre la cabeza curl"
+  ],
+  "sourceHash": {
+    "name": "cebc02b333c445c8e98e3b02b68f4e7b79159c181cca3242967ea900e7a1ea82",
+    "instructions": "3b7355d5f2c017bc773bad39acd68736b3b9899ffc8605d03522196ea8292dc7"
+  }
+}

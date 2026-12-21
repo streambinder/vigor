@@ -1,0 +1,16 @@
+{
+  "name": "Hack squat",
+  "instructions": [
+    "Posicione os ombros sob as almofadas da máquina de hack squat com as costas retas encostadas na almofada.",
+    "Coloque os pés na plataforma afastados na largura dos ombros.",
+    "Abaixe dobrando os joelhos e os quadris, empurrando os joelhos para fora sobre os dedos dos pés.",
+    "Empurre pelos calcanhares para voltar à posição inicial."
+  ],
+  "aliases": [
+    "hack agachamento"
+  ],
+  "sourceHash": {
+    "name": "390440166430f19f26b8e8ea0f52b08fc3ca28daf2f09ba19e712235628dcd18",
+    "instructions": "426aa6407a6cb925f93f0702a2adb5f1be93fa8d462d0c2f85747d3a8c9cfeae"
+  }
+}

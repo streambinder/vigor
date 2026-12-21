@@ -1,0 +1,17 @@
+{
+  "name": "Développé Incliné Prise Inversée à la Barre",
+  "instructions": [
+    "Installez un banc incliné à un angle de 45 degrés et allongez-vous pieds à plat au sol, en rétractant vos omoplates.",
+    "Saisissez la barre en prise inversée, mains légèrement plus larges que la largeur d'épaules.",
+    "Déraquez la barre et descendez-la lentement vers vos pectoraux, en gardant les coudes près du corps à environ 45 degrés.",
+    "Faites une pause un instant lorsque la barre touche vos pectoraux.",
+    "Poussez avec vos pectoraux pour repousser la barre vers le haut pour revenir à la position de départ, en tendant complètement les bras."
+  ],
+  "aliases": [
+    "barre inversé prise incliné banc développé"
+  ],
+  "sourceHash": {
+    "name": "fa2e9265a0a6a7e2334126d106457912e9b3ed33649b1ea81f8a84b4a053498f",
+    "instructions": "b79db1df98c68a33df67f268dc625ad6af6a9aaf8b8ffdafe773f49bfe093c62"
+  }
+}

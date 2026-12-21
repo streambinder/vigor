@@ -1,0 +1,13 @@
+{
+  "name": "Pompe avec décollage des mains",
+  "instructions": [
+    "Commencez en position de pompe standard",
+    "Abaissez le corps jusqu'au sol",
+    "Soulevez brièvement les deux mains du sol",
+    "Reposez les mains et poussez pour remonter"
+  ],
+  "sourceHash": {
+    "name": "a8ccfbcc4a1b87dae1db4ad507a195499e98124a4ccc58d47c3ec803f2f2413d",
+    "instructions": "67e65beb579b1e1fe0dbeb2646105daa9ede60a04496d180066129a4a9d963cb"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Squat Jump con bilanciere",
+  "instructions": [
+    "In piedi con i piedi larghezza spalle, tenendo un bilanciere sulla parte alta del dorso, petto in fuori e core contratto.",
+    "Abbassati in squat flettendo le ginocchia e spingendo le anche indietro, spingendo le ginocchia in fuori oltre le punte dei piedi.",
+    "Dal basso, esplodi in salita e salta dal suolo, spingendo da tutto il piede ed estendendo anche, ginocchia e caviglie attraverso le punte dei piedi.",
+    "Atterra dolcemente di nuovo in posizione squat e ripeti immediatamente."
+  ],
+  "aliases": [
+    "bilanciere salto squat"
+  ],
+  "sourceHash": {
+    "name": "bda5923bb1bacf5e38763a904380c41814bf5e2254fbd1c4d229f1940e520622",
+    "instructions": "6aa5d73ce33d5ae7aeb59a400b7c4eea11ce2b70b714310e2d070258485862b9"
+  }
+}

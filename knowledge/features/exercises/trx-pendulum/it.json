@@ -1,0 +1,16 @@
+{
+  "name": "Pendolo TRX",
+  "instructions": [
+    "Parti in posizione plank TRX con i piedi nelle cinghie",
+    "Mantieni le gambe unite e oscillale da un lato",
+    "Controlla il movimento e oscilla dall'altro lato",
+    "Mantieni la parte superiore del corpo stabile per tutto il movimento"
+  ],
+  "aliases": [
+    "trx pendolo"
+  ],
+  "sourceHash": {
+    "name": "240334f1d9893585f3d4775c39a0158b0251fe41ccb10c6a404a50f71c0e1eb8",
+    "instructions": "024569e52224d7d930c8cbee6599b3da57d1bfab29b1abe9c954018086090c01"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Press militar con pesa rusa a dos brazos",
+  "instructions": [
+    "Colócate de pie con los pies a la anchura de los hombros, sujetando una pesa rusa en cada mano a la altura de los hombros con las palmas hacia adelante.",
+    "Activa el core y aprieta los glúteos.",
+    "Presiona las pesas rusas directamente hacia arriba por encima de la cabeza, extendiendo totalmente los brazos.",
+    "Haz una pausa un momento arriba y luego baja lentamente las pesas rusas de nuevo a la posición inicial con control."
+  ],
+  "aliases": [
+    "kettlebell dos brazo militar press"
+  ],
+  "sourceHash": {
+    "name": "bf7bd3f5c3bdd6cc3d9773eda6e1af9539421ba623d34808bd9dcc4bc465abe2",
+    "instructions": "88a77a2606e20ff8fa20ee9d1d8bb645cea35dc7ef24bc2de7e1311a9958f016"
+  }
+}

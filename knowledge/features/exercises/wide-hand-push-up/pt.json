@@ -1,0 +1,16 @@
+{
+  "name": "Flexão de braço com as mãos afastadas",
+  "instructions": [
+    "Comece em posição de prancha alta com as mãos mais afastadas do que a largura dos ombros.",
+    "Mantenha o corpo em linha reta da cabeça aos dedos dos pés.",
+    "Abaixe o peitoral em direção ao solo flexionando os cotovelos, mantendo-os junto ao corpo, até o peitoral tocar o chão.",
+    "Empurre pelas palmas das mãos para estender os braços e volte à posição inicial."
+  ],
+  "aliases": [
+    "aberto mão empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "988ef5233d89346700454c46cfe3ba11b048f681aa87dcce6809cba46b684ee4",
+    "instructions": "0de9b25d1356f1ede0f191f006e8328721164c5daa0c4f824f3c7ccdf3b6a6fd"
+  }
+}

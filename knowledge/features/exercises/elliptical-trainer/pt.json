@@ -1,0 +1,15 @@
+{
+  "name": "Elíptico",
+  "instructions": [
+    "Suba nos pedais e segure as manoplas móveis",
+    "Comece a pedalar com uma passada suave e uniforme",
+    "Mantenha o tronco ereto e evite se apoiar nas manoplas",
+    "Empurre e puxe as manoplas no ritmo das pernas",
+    "Continue pelo tempo ou distância desejados",
+    "Desacelere gradualmente para esfriar antes de descer"
+  ],
+  "sourceHash": {
+    "name": "66069ec4f1f6864d879c3bb76668eb73f4167fe7aa117e0836a1875faea58199",
+    "instructions": "b86774b8dc09d40f500aba0780338d4e920cbe8e7a2c6387b67adfcd580bfcdc"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "push-up-inside-leg-kick",
+  "name": "Push-Up Inside Leg Kick",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "chest",
+    "core"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Start in a push-up position with your hands slightly wider than shoulder-width apart, your feet together, and your core tight.",
+    "Lower your body towards the ground by bending your elbows at 45 degrees, keeping your back straight and your core engaged.",
+    "As you push back up, lift one leg off the ground and kick it out to the side with control, keeping it straight.",
+    "Lower your leg back down and repeat the push-up, then switch to the other leg.",
+    "Continue alternating leg kicks with each push-up repetition, keeping your core tight throughout."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

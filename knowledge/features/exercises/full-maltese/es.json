@@ -1,0 +1,17 @@
+{
+  "name": "Maltese completo",
+  "instructions": [
+    "Empieza de pie con los pies a la anchura de los hombros y los brazos extendidos rectos hacia los lados",
+    "Lentamente inclínate hacia adelante, manteniendo los brazos rectos, hasta que el tren superior esté paralelo al suelo",
+    "Activa el core y mantén esta posición unos segundos",
+    "Vuelve a la posición inicial empujando con los pies y poniéndote de pie de nuevo",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "completo maltés"
+  ],
+  "sourceHash": {
+    "name": "99839979c77c6b55ff6eb0a54d28adbb1f6eb1d30f7310522fb0bddd6946b3e9",
+    "instructions": "f6357c5671a9568be7e458292a468f6c67adeb9292d9e794114be273c717a587"
+  }
+}

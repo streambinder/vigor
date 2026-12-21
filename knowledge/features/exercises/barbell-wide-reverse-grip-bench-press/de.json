@@ -1,0 +1,17 @@
+{
+  "name": "Langhantel Bankdrücken weit mit umgekehrtem Griff",
+  "instructions": [
+    "Lege dich flach auf eine Bank mit deinen Füßen flach auf dem Boden, ziehe deine Schulterblätter zurück und drücke deinen Rücken gegen die Bank.",
+    "Greife die Langhantel mit weitem umgekehrtem Griff, etwas weiter als schulterbreit auseinander.",
+    "Hebe die Langhantel aus dem Rack und halte sie direkt über deiner Brust mit deinen Armen vollständig gestreckt.",
+    "Senke die Langhantel langsam zu deiner Brust ab, wobei deine Ellenbogen bei etwa 45 Grad eng am Körper bleiben und deine Handgelenke gerade bleiben.",
+    "Mache eine Pause für einen Moment, wenn die Langhantel deine Brust berührt, dann drücke über deine Brust, um sie zurück in die Startposition zu drücken."
+  ],
+  "aliases": [
+    "Langhantel breit umgekehrt Griff Bank Drücken"
+  ],
+  "sourceHash": {
+    "name": "2564d75ddf7c00b19bfe345c7ed3acd616f9313ce4c757d39fea48ecd0f16a92",
+    "instructions": "c670c012295e91794161b5b6ee0faab42d7ce6854b7a8ad5edf716d211cf71d9"
+  }
+}

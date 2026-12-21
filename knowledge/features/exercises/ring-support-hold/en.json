@@ -1,0 +1,35 @@
+{
+  "id": "ring-support-hold",
+  "name": "Ring Support Hold",
+  "equipment": [
+    "rings"
+  ],
+  "type": "bodyweight",
+  "flags": [
+    "isometric"
+  ],
+  "muscles": [
+    "shoulders",
+    "core"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Grip rings and press up to straight arm support",
+    "Turn rings out slightly for stability",
+    "Hold position with body straight",
+    "Maintain for desired duration"
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "duration"
+}

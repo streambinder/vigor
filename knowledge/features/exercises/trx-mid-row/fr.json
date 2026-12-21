@@ -1,0 +1,14 @@
+{
+  "name": "Rowing moyen TRX",
+  "instructions": [
+    "Faites face à l'ancrage et penchez-vous en arrière à 45 degrés, poitrine sortie.",
+    "Tendez vos bras à hauteur des pectoraux.",
+    "Tirez votre corps vers le haut, en gardant les coudes le long du corps.",
+    "Resserrez vos omoplates en haut.",
+    "Contrôlez le retour bras tendus."
+  ],
+  "sourceHash": {
+    "name": "14c289f06ce8bb0307f80cf35d35f32d01a819bf4d60440264c8d6a94b018928",
+    "instructions": "8719c7c828ef08792d899f3564fb739a8c3540ab79f362b8597dead1f0042701"
+  }
+}

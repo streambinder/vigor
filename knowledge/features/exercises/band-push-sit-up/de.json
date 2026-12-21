@@ -1,0 +1,18 @@
+{
+  "name": "Band Push Sit-Up",
+  "instructions": [
+    "Befestige das Band sicher an einem stabilen Ankerpunkt",
+    "Liege flach auf deinem Rücken mit gebeugten Knien und den Füßen flach auf dem Boden",
+    "Halte das Band mit beiden Händen und strecke deine Arme gerade nach oben zur Decke",
+    "Spanne deine Abs an, hebe langsam deinen Oberkörper vom Boden und rolle dich nach vorne, bis dein Oberkörper in einem 45-Grad-Winkel ist",
+    "Mache oben einen Moment Pause und senke dann langsam deinen Oberkörper zurück zur Startposition",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "Band Drücken Sitzen hoch"
+  ],
+  "sourceHash": {
+    "name": "4e71a9f3df060cd6278fd1519ea610045a3a4a44d66336f80f367973c32c661d",
+    "instructions": "0e5b2704258763f0c06d215685f0a1a410bfa7d2b21d1cc4b57abbbd12680129"
+  }
+}

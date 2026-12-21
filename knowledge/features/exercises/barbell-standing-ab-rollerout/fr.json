@@ -1,0 +1,17 @@
+{
+  "name": "Roll-out abdos debout avec barre",
+  "instructions": [
+    "Tenez-vous buste droit, les pieds écartés à largeur d'épaules, et tenez la barre à deux mains devant vos cuisses",
+    "Engagez votre sangle abdominale et faites lentement rouler la barre vers le bas en direction du sol, en gardant le dos droit et les bras tendus",
+    "Continuez à faire rouler la barre vers l'avant jusqu'à ce que votre corps soit complètement tendu et que vos mains soient directement au-dessus de votre tête",
+    "Faites une pause un instant, puis faites lentement rouler la barre vers vos cuisses, en gardant le contrôle et votre sangle abdominale engagée",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "barre debout abdominaux"
+  ],
+  "sourceHash": {
+    "name": "2d5204069c943677a4f34571c61503cab777ffbd6c894c392a6d7535bf821c92",
+    "instructions": "f76d819ced4723673e034b55a114300bc36cc9f04082a374726371376c7cd51e"
+  }
+}

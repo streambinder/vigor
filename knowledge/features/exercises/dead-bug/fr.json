@@ -1,0 +1,18 @@
+{
+  "name": "Dead bug",
+  "instructions": [
+    "Allongez-vous à plat sur le dos, bras tendus vers le plafond.",
+    "Fléchissez vos genoux et soulevez vos jambes du sol, en créant un angle de 90 degrés au niveau de vos hanches et de vos genoux.",
+    "Engagez votre sangle abdominale pour plaquer vos lombaires au sol.",
+    "Expirez en abaissant lentement votre bras droit et votre jambe gauche simultanément vers le sol, en les gardant tendus, en les maintenant juste au-dessus du sol, et en gardant vos lombaires plaqués au sol.",
+    "Faites une pause un instant, puis revenez à la position de départ.",
+    "Répétez le mouvement avec votre bras gauche et votre jambe droite, puis continuez en alternance de chaque côté."
+  ],
+  "aliases": [
+    "mort insecte"
+  ],
+  "sourceHash": {
+    "name": "ed1deeed9629b8093ca91bc2848998a80b667884202d9b8358ed21299c384612",
+    "instructions": "e84a50f6888f91faa76333f4dea217d1e57779f14f8abc6c465994af985d0498"
+  }
+}

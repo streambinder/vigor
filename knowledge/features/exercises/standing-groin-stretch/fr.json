@@ -1,0 +1,16 @@
+{
+  "name": "Étirement de l'aine debout",
+  "instructions": [
+    "Tenez-vous debout avec les pieds écartés largement",
+    "Déplacez le poids d'un côté en pliant ce genou",
+    "Gardez l'autre jambe tendue",
+    "Tenez et changez de côté"
+  ],
+  "aliases": [
+    "debout aine étirement"
+  ],
+  "sourceHash": {
+    "name": "abb9ac704c41af68a5054e2957811aa26433e7bf5d8795506ff2b94afbc7bf95",
+    "instructions": "29200e8ffa75ed489266147ef0b8913d0a0abcca8ca54fe79bbaafd1d043ba52"
+  }
+}

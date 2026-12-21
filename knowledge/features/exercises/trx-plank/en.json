@@ -1,0 +1,32 @@
+{
+  "id": "trx-plank",
+  "name": "TRX Plank",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [
+    "isometric"
+  ],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Place your feet in the TRX straps and get into a plank position on your hands.",
+    "Keep your body in a straight line from head to heels.",
+    "Engage your core and glutes to prevent sagging.",
+    "Hold for the desired duration."
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "duration"
+}

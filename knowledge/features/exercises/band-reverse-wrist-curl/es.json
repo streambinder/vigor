@@ -1,0 +1,17 @@
+{
+  "name": "Curl inverso de muñeca con banda elástica",
+  "instructions": [
+    "Siéntate en un banco o una silla con los pies planos en el suelo.",
+    "Sujeta la banda elástica con un agarre prono, con las palmas hacia abajo, y envuélvela alrededor de los dedos.",
+    "Apoya los antebrazos en los muslos con los codos pegados a los lados del cuerpo y las muñecas colgando del borde.",
+    "Flexiona lentamente las muñecas hacia arriba, apretando los antebrazos.",
+    "Haz una pausa y aprieta en la parte superior, luego baja lentamente las muñecas hasta la posición inicial."
+  ],
+  "aliases": [
+    "banda inverso muñeca curl"
+  ],
+  "sourceHash": {
+    "name": "dcccabdf795ac79802b0194217541ceee8e83e570671b77cbecf171cfd18cfc7",
+    "instructions": "43b7ab7c2103c5c3ba27c207da0de10a2bccf74a01ddf754c6b94e44ffe246bd"
+  }
+}

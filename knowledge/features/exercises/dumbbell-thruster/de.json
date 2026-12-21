@@ -1,0 +1,16 @@
+{
+  "name": "Kurzhantel Thruster",
+  "instructions": [
+    "Halte die Kurzhanteln an deinen Schultern.",
+    "Mache eine Kniebeuge bis zur vollen Tiefe, wobei du deine Brust raus hältst und die Kurzhanteln auf deinen Schultern bleiben.",
+    "Drücke dich aus der Kniebeuge in das Drücken und drücke die Kurzhanteln über Kopf.",
+    "Verriegele über Kopf, senke die Kurzhanteln dann zurück auf deine Schultern und wiederhole."
+  ],
+  "aliases": [
+    "Kurzhantel Thruster"
+  ],
+  "sourceHash": {
+    "name": "49d4b71a579df85360c402ac2d8fcd33a383c395842b0673a685880a3f602c8c",
+    "instructions": "e6d06d1720decf52d54aa34601382054b326038353c436a3b987e694529d69fa"
+  }
+}

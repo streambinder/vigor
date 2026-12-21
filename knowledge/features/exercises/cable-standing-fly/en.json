@@ -1,0 +1,35 @@
+{
+  "id": "cable-standing-fly",
+  "name": "Cable Standing Fly",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Attach the handles to the cables at chest height.",
+    "Stand with your feet shoulder-width apart, facing away from the cable machine, and step forward slightly to create tension in the cables.",
+    "Grasp the handles with an overhand grip, palms facing forward, keeping your core engaged and your back straight throughout the exercise.",
+    "With a slight bend in your elbows, slowly bring your arms forward and together in front of your chest.",
+    "Squeeze your chest muscles at the top of the movement.",
+    "Slowly control the stretch on the way back, returning your arms to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

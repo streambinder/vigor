@@ -1,0 +1,16 @@
+{
+  "name": "药球砸球接冲刺跑",
+  "instructions": [
+    "双脚与肩同宽站立，将药球举过头顶",
+    "屈髋的同时用力将球砸向地面",
+    "砸球后立即向前冲刺跑10-20米",
+    "走回起始位置，重复至目标次"
+  ],
+  "aliases": [
+    "药球 球 砸 冲刺"
+  ],
+  "sourceHash": {
+    "name": "94fefb41db3a598b97b02bab680fa662b5a3e5ecc3fe09761f8ffb7a96caf6da",
+    "instructions": "c7381e6b6c8b979be5857a18b818610207e0bf02fc37f5ad4b5d4021f887bdd6"
+  }
+}

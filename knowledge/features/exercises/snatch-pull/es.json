@@ -1,0 +1,18 @@
+{
+  "name": "Tirón de arrancada",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, la barra en el suelo al frente de ti.",
+    "Flexiona las rodillas y haz bisagra de cadera hacia una sentadilla, agarrando la barra con un agarre prono.",
+    "Mantén la espalda recta y el pecho erguido, empuja con los talones y extiende las caderas y las rodillas para levantar la barra, manteniéndola cerca.",
+    "A la altura de la cadera, explota con las caderas, haz un encogimiento de hombros y tira de los codos hacia arriba y hacia los lados.",
+    "En el punto más alto, tira rápidamente de ti hacia abajo hacia una sentadilla profunda y atrapa la barra por encima de la cabeza con los brazos totalmente extendidos y las rodillas flexionadas.",
+    "Ponte de pie extendiendo las caderas y las rodillas con la barra bloqueada por encima de la cabeza, luego bájala invirtiendo el movimiento."
+  ],
+  "aliases": [
+    "arrancada jalón"
+  ],
+  "sourceHash": {
+    "name": "fadaf5266a369ad0fcc91708d40f30d416780df6584c83f65d79531305187709",
+    "instructions": "e87f399a245c8af18b94fa35d83f51d331ea5db6ca4c283f7aae04da12b7cf50"
+  }
+}

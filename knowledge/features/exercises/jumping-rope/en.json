@@ -1,0 +1,36 @@
+{
+  "id": "jumping-rope",
+  "name": "Jumping Rope",
+  "equipment": [
+    "rope"
+  ],
+  "type": "bodyweight",
+  "flags": [
+    "plyometric"
+  ],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Cardio",
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "shoulders",
+    "core"
+  ],
+  "instructions": [
+    "Hold rope handles at hip level",
+    "Swing rope overhead and jump as it passes under feet",
+    "Land on balls of feet",
+    "Maintain rhythm"
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "either"
+}

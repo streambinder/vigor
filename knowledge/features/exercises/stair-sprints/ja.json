@@ -1,0 +1,13 @@
+{
+  "name": "階段スプリント",
+  "instructions": [
+    "階段またはスタジアムの階段を見つける",
+    "一段ずつ、または一段飛ばしで階段をスプリントで上がる",
+    "回復のために歩いて下りる",
+    "目標のインターバル数繰り返す"
+  ],
+  "sourceHash": {
+    "name": "7dd77dbecd1155fb04ec2bc3d0d1ef73fcac49a94a1df96b875d440a59540a5c",
+    "instructions": "a0d1716929a2c2aae6513caddaa6535f3a2f81bd51fab351dbc42b1c5b0ef20c"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Pulldown a braccia dritte ai cavi (con corda)",
+  "instructions": [
+    "Collega una corda alla macchina ai cavi nella posizione più alta.",
+    "Mettiti in piedi di fronte alla macchina con i piedi alla larghezza spalle.",
+    "Afferra la corda con entrambe le mani, palmi rivolti in basso, e distendi completamente le braccia davanti a te con i gomiti leggermente flessi.",
+    "Attiva i dorsali e tira lentamente la corda verso il basso in direzione delle cosce, mantenendo le braccia dritte.",
+    "Fai una pausa in basso e contrai i dorsali, poi rilascia lentamente la tensione e torna alla posizione di partenza."
+  ],
+  "aliases": [
+    "cavo teso braccio pulldown corda"
+  ],
+  "sourceHash": {
+    "name": "9a1e92689f17b66e3307c8c1872831af97f675401d1d77469c9bf768cbf9b752",
+    "instructions": "54b3f6d01a987eb18ab1a480ce44cd9c148281527f788659c30e6b9bcb0dcc91"
+  }
+}

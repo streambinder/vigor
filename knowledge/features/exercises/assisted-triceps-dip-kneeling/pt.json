@@ -1,0 +1,16 @@
+{
+  "name": "Mergulho nas Paralelas para Tríceps Assistido (Ajoelhado)",
+  "instructions": [
+    "Ajuste a máquina para o peso e a altura desejados.",
+    "Ajoelhe-se na almofada de frente para a máquina, com as mãos segurando as manoplas.",
+    "Abaixe o corpo dobrando os cotovelos, mantendo as costas retas e perto da máquina e os cotovelos indo para trás, até os braços ficarem paralelos.",
+    "Faça uma pausa por um momento na parte inferior, depois empurre-se de volta à posição inicial."
+  ],
+  "aliases": [
+    "assistido tríceps mergulho ajoelhado"
+  ],
+  "sourceHash": {
+    "name": "c0fa102d73d18424f7ad76f808b23570f8a8401322c17196bc2d3edaae9b1995",
+    "instructions": "7ddb4f98cc1fb83e68d746a2db2dbe07c8f1d6ad7e0f2de8ff378705b047b736"
+  }
+}

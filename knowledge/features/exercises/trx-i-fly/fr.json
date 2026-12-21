@@ -1,0 +1,13 @@
+{
+  "name": "I Fly TRX",
+  "instructions": [
+    "Faites face à l'ancrage et penchez-vous en arrière.",
+    "Tirez votre corps vers le haut, en tendant les bras tout droit au-dessus de la tête avec une légère flexion des coudes.",
+    "Gardez vos bras près de vos oreilles en haut.",
+    "Descendez avec contrôle, en contrôlant l'étirement à la descente."
+  ],
+  "sourceHash": {
+    "name": "1e836c76c768c87cd88e7260b66bbb3ebbb39c12b68881c16868f470af89fd07",
+    "instructions": "ed56a3f8e5658ee4bcfc01b738c3303524003d06c40cfb0c5983e5437be00f13"
+  }
+}

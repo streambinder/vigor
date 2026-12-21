@@ -1,0 +1,40 @@
+{
+  "id": "farmer-walk",
+  "name": "Farmer Walk",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "core",
+    "back",
+    "arms",
+    "legs"
+  ],
+  "movementPattern": [
+    "Carry"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "back",
+    "arms",
+    "legs"
+  ],
+  "instructions": [
+    "Stand between two heavy dumbbells or kettlebells",
+    "Squat down and grasp a weight in each hand with a firm grip",
+    "Stand up tall with your shoulders back and core engaged",
+    "Walk forward with controlled, even steps",
+    "Keep your posture upright and avoid leaning to either side",
+    "Walk for the desired distance or time",
+    "Carefully set the weights down by squatting, not bending at the waist"
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "duration"
+}

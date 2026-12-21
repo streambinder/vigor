@@ -1,0 +1,16 @@
+{
+  "name": "Tap All",
+  "instructions": [
+    "Commencer en position de planche",
+    "Toucher l'épaule opposée avec une main",
+    "Toucher la hanche, puis toucher le sol devant",
+    "Alterner les mains et répéter toute la séquence"
+  ],
+  "aliases": [
+    "touche"
+  ],
+  "sourceHash": {
+    "name": "b0318c83c1ef2911f97093b242387dd9de7801ef1879259302bf9d0677c63a06",
+    "instructions": "281293318c0770728fabb3ed1a9ad29dda65016b5d2b43c7f5e467d571e6453b"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "reverse-dip",
+  "name": "Reverse Dip",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "arms",
+    "chest",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [
+    "chest",
+    "shoulders"
+  ],
+  "instructions": [
+    "Position yourself between two parallel bars with your arms fully extended and your body straight.",
+    "Lower your body by bending your elbows, keeping them tracking back, until your upper arms are parallel to the ground.",
+    "Pause for a moment at the bottom.",
+    "Push yourself back up to the starting position by straightening your arms."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

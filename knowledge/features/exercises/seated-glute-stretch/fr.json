@@ -1,0 +1,18 @@
+{
+  "name": "Étirement des fessiers assis",
+  "instructions": [
+    "S'asseoir au sol avec les jambes tendues devant",
+    "Plier le genou droit et croiser la cheville droite sur la cuisse gauche",
+    "Placer la main droite au sol derrière pour le soutien",
+    "Avec la main gauche, appuyer doucement sur le genou droit pour approfondir l'étirement",
+    "Tenir l'étirement pendant 30 secondes à 1 minute",
+    "Changer de côté et répéter"
+  ],
+  "aliases": [
+    "assis fessier étirement"
+  ],
+  "sourceHash": {
+    "name": "a50f10effef9cd6d5623f5aefc8a2565d777037e36c0664f7a3be4106efd8ee2",
+    "instructions": "001988b9a0d679f98f3e15a95214fa8891737f0b68f02ba7c86814a30d58f900"
+  }
+}

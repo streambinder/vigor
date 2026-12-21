@@ -1,0 +1,17 @@
+{
+  "name": "Développé incliné prise marteau avec haltères",
+  "instructions": [
+    "Réglez un banc incliné à un angle de 45 degrés et asseyez-vous dessus avec un haltère dans chaque main, posés sur vos cuisses",
+    "Allongez-vous en arrière sur le banc et positionnez les haltères à hauteur des épaules avec les paumes face à face",
+    "Poussez les haltères vers le haut et loin de votre corps jusqu'à ce que vos bras soient complètement tendus",
+    "Faites une pause un instant en haut, puis redescendez lentement les haltères à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère incliné marteau développé"
+  ],
+  "sourceHash": {
+    "name": "7da0da5dfdc07e7d4bb738fd4c5d203f31edda5b8453abbe2482d94e7b4e44dc",
+    "instructions": "2cf708c9124edf778361d2dcb5893e410723889a1047440a87c5004ff4445710"
+  }
+}

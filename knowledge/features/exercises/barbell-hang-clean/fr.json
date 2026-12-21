@@ -1,0 +1,16 @@
+{
+  "name": "Hang Clean à la barre",
+  "instructions": [
+    "Tenez la barre en position hang au-dessus de vos genoux avec le dos à plat.",
+    "Faites exploser vos hanches, tirez sous la barre et réceptionnez la barre en front rack avec les coudes hauts.",
+    "Tenez-vous debout pour terminer le mouvement.",
+    "Revenez en position hang et répétez."
+  ],
+  "aliases": [
+    "barre suspension épaulé"
+  ],
+  "sourceHash": {
+    "name": "9ae945a4ab9d48c4de503f440c92fdd332f2d458059b02b5908f8161965f403c",
+    "instructions": "774fdff3c9fb1a1928d92f7a51d0f8fd45afc3aab9b8c63dda985782533b5689"
+  }
+}

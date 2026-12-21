@@ -1,0 +1,39 @@
+{
+  "id": "kettlebell-swing-to-squat",
+  "name": "Kettlebell Swing to Squat",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes",
+    "back"
+  ],
+  "movementPattern": [
+    "Hinge",
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "back"
+  ],
+  "instructions": [
+    "Perform a kettlebell swing.",
+    "As the bell comes up, catch it in goblet position with your chest up and core braced.",
+    "Immediately squat down, pushing your knees out over your toes.",
+    "Stand by driving through your whole foot and swing the bell back through your legs."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps",
+  "aliases": [
+    "kettlebell swing squat"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "单腿俄式挺身",
+  "instructions": [
+    "用双手支撑身体，手臂伸直",
+    "一条腿在身后完全伸直",
+    "另一条腿的膝盖收向胸部",
+    "保持水平姿势至规定时间"
+  ],
+  "aliases": [
+    "单 腿 俄挺"
+  ],
+  "sourceHash": {
+    "name": "3ddd5df7b3603748367479473bb7be7e54e8584d45b9c2cc25413a13aafa67ba",
+    "instructions": "a9f7b1fe6c44b9e051bcbea269c91e6922bfb415a461305228c790c1cc18fcea"
+  }
+}

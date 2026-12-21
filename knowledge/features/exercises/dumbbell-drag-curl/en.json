@@ -1,0 +1,30 @@
+{
+  "id": "dumbbell-drag-curl",
+  "name": "Dumbbell Drag Curl",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Hold dumbbells at your sides.",
+    "Curl by dragging the dumbbells up your body without swinging the weight.",
+    "Let your elbows move back as you curl and squeeze at the top.",
+    "Lower by dragging the dumbbells down your body."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

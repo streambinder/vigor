@@ -1,0 +1,17 @@
+{
+  "name": "Extensión de tríceps tumbado con agarre cerrado con barra",
+  "instructions": [
+    "Túmbate plano en un banco con los pies planos en el suelo y la cabeza al final del banco.",
+    "Agarra la barra con un agarre cerrado, manos a la anchura de los hombros, palmas hacia arriba.",
+    "Extiende los brazos totalmente, levantando la barra sobre el pecho y apretando los tríceps en extensión completa.",
+    "Manteniendo los brazos superiores inmóviles, baja lentamente la barra hacia la frente flexionando los codos.",
+    "Pausa un momento en la parte inferior, luego extiende los brazos de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "barra tumbado cerrado agarre tríceps extensión"
+  ],
+  "sourceHash": {
+    "name": "ed25e17ab180d9c9d6dba429fa2511eb255fb3353bc8e37e23afe8e6352df326",
+    "instructions": "7746cec19f95742525b757f0a2c438b2cf44b66d23b09dc93c4e0d8adcc59dc5"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Arqueiro em pé",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros e os joelhos levemente dobrados",
+    "Estenda os braços retos na frente de você na altura dos ombros, paralelos ao chão",
+    "Gire o torso para a direita, mantendo os braços estendidos e as costas retas",
+    "Ao girar, estenda o braço direito para a frente e o braço esquerdo para trás, imitando o movimento de puxar a corda de um arco",
+    "Segure a posição por um momento, depois volte à posição inicial",
+    "Repita o movimento, desta vez girando o torso para a esquerda e estendendo o braço esquerdo para a frente e o braço direito para trás",
+    "Continue alternando os lados pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "em pé archer"
+  ],
+  "sourceHash": {
+    "name": "cf19def2e722b81dd9b65dee2631f8a145d030d659d7d02fd3fa823d83c6c7df",
+    "instructions": "c73294e12ae8553cd06d6707828012d187031621aa5e05db7d984cce93940e24"
+  }
+}

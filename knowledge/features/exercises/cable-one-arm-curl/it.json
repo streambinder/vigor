@@ -1,0 +1,16 @@
+{
+  "name": "Curl ai cavi a un braccio",
+  "instructions": [
+    "Stai in piedi davanti alla macchina ai cavi con i piedi alla larghezza spalle.",
+    "Afferra la maniglia del cavo con presa supina, palmo rivolto in alto.",
+    "Mantieni il gomito fermo lungo il fianco e solleva lentamente l'avambraccio verso la spalla senza oscillare il peso.",
+    "Fai una pausa e contrai in alto, poi abbassa lentamente l'avambraccio tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "cavo un braccio curl"
+  ],
+  "sourceHash": {
+    "name": "621b470bdf7e90e83ba4a47da55acf1a45149703e87ef7112a62021f2ba6a68d",
+    "instructions": "7fb4a386b89dcde667817620a6adf32cfb21d659067779ffee0c69d19354b1bf"
+  }
+}

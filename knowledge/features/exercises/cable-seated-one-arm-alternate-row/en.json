@@ -1,0 +1,37 @@
+{
+  "id": "cable-seated-one-arm-alternate-row",
+  "name": "Cable Seated One Arm Alternate Row",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Sit on a bench facing a cable machine with your chest tall, feet flat on the ground, and knees slightly bent.",
+    "Grasp the handle with one hand and keep your arm fully extended in front of you.",
+    "Pull the handle towards your body, retracting your shoulder blade, squeezing your shoulder blades together, and keeping your elbow close to your side.",
+    "Pause for a moment at the top of the movement, squeezing your back muscles.",
+    "Slowly release the handle back to the starting position, controlling the return.",
+    "Repeat with the other arm, alternating between arms."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

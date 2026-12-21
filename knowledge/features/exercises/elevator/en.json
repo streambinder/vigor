@@ -1,0 +1,32 @@
+{
+  "id": "elevator",
+  "name": "Elevator",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Mobility"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and your knees slightly bent",
+    "Place your hands on your hips or cross them in front of your chest",
+    "Keeping your back straight, slowly bend forward at the waist, lowering your upper body towards the ground",
+    "Pause for a moment at the bottom, then slowly raise your upper body back up to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

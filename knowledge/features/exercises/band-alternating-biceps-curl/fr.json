@@ -1,0 +1,16 @@
+{
+  "name": "Curl biceps en alternance avec élastique de musculation",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules, et tenez l'élastique de musculation en prise en supination, paumes vers le haut.",
+    "Gardez les coudes collés le long du corps et enroulez lentement un bras vers l'épaule sans balancement, en contractant fort les biceps en haut.",
+    "Redescendez le bras à la position de départ et répétez avec l'autre bras.",
+    "Continuez en alternance avec les bras."
+  ],
+  "aliases": [
+    "élastique alterné biceps curl"
+  ],
+  "sourceHash": {
+    "name": "6cd625b0055604548b230e43219d5da6b072f37ed7d3326edf8bce3a3f09f914",
+    "instructions": "eba0a33820e90deb30f7a6f20d355c647883ebbb4e19558ffe103cce909f7ae1"
+  }
+}

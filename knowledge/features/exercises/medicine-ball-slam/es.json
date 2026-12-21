@@ -1,0 +1,16 @@
+{
+  "name": "Slam con balón medicinal",
+  "instructions": [
+    "Sujeta el balón medicinal por encima de la cabeza",
+    "Lanza el balón contra el suelo con toda la fuerza",
+    "Haz una sentadilla para recoger el balón",
+    "Vuelve a estar de pie y repite"
+  ],
+  "aliases": [
+    "balón medicinal balón azote"
+  ],
+  "sourceHash": {
+    "name": "a9373fc073a13a257a9fdfb2b3a74458f6c430436733fdb80de6a7694d70faff",
+    "instructions": "34d1bb60fc9b016243788b1c2dd395d4f6a0947b6c5be068274a3ebadcde48f8"
+  }
+}

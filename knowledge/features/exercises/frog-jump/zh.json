@@ -1,0 +1,16 @@
+{
+  "name": "青蛙跳",
+  "instructions": [
+    "深蹲下，双手触摸地板",
+    "像青蛙一样爆发性地向前跳",
+    "以深蹲姿势落地",
+    "立即再次跳跃"
+  ],
+  "aliases": [
+    "frog 跳"
+  ],
+  "sourceHash": {
+    "name": "c2724b955b2e070f5961dd54834277df845031d112a370dcd96cabcae4ab7602",
+    "instructions": "928089e2e4955893e30ae8eccf1519dea9bbfe2691ed58d1726f062f906fa049"
+  }
+}

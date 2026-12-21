@@ -1,0 +1,34 @@
+{
+  "id": "barbell-bench-squat",
+  "name": "Barbell Bench Squat",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Set up a barbell on a squat rack at chest height and stand facing away from the rack, feet shoulder-width apart.",
+    "Bend your knees and lower into a squat with your back straight and chest up, then grasp the barbell with an overhand grip slightly wider than shoulder-width apart.",
+    "Lift the barbell off the rack and step back, keeping your feet shoulder-width apart, chest up, and core braced.",
+    "Lower your body into a squat, pushing your knees out over your toes and keeping them in line with your toes.",
+    "Pause for a moment at the bottom, then drive through your whole foot to return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

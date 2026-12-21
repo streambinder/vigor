@@ -1,0 +1,16 @@
+{
+  "name": "Vogata invertita TRX",
+  "instructions": [
+    "Sdraiati sotto il TRX con le maniglie sopra il petto.",
+    "Afferra le maniglie e distendi il corpo quasi orizzontale.",
+    "Tira il petto in alto verso le maniglie, mantenendo il petto alto e contraendo le scapole insieme.",
+    "Scendi con controllo fino alla posizione di partenza."
+  ],
+  "aliases": [
+    "trx rovesciato rematore"
+  ],
+  "sourceHash": {
+    "name": "ce5b48ff4ee67c3c12814d7ef0bace49a5a6f819330699c0042be52dffe57e87",
+    "instructions": "39f13b24ffed7f78b1bc5d0ad059787650420de7640fafe3a8735c661b8d2ddb"
+  }
+}

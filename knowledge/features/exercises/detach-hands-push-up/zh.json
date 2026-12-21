@@ -1,0 +1,13 @@
+{
+  "name": "离手俯卧撑",
+  "instructions": [
+    "从标准俯卧撑姿势开始",
+    "将身体完全降低到地面",
+    "短暂将双手抬离地板",
+    "将双手放回并推起身体"
+  ],
+  "sourceHash": {
+    "name": "a8ccfbcc4a1b87dae1db4ad507a195499e98124a4ccc58d47c3ec803f2f2413d",
+    "instructions": "67e65beb579b1e1fe0dbeb2646105daa9ede60a04496d180066129a4a9d963cb"
+  }
+}

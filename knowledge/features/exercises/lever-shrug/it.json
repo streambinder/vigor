@@ -1,0 +1,16 @@
+{
+  "name": "Scrollata alla macchina a leva",
+  "instructions": [
+    "Regola l'altezza del sedile e posizionati sulla macchina a leva con il dorso contro il cuscinetto.",
+    "Afferra le maniglie con presa prona e mantieni le braccia dritte.",
+    "Mantenendo la schiena dritta, scrolla le spalle dritte verso l'alto verso le orecchie il più in alto possibile, senza ruotarle.",
+    "Mantieni la contrazione in alto per un momento, poi controlla la discesa mentre abbassi lentamente le spalle alla posizione di partenza."
+  ],
+  "aliases": [
+    "macchina scrollata"
+  ],
+  "sourceHash": {
+    "name": "e6ff648503ee9373eaf25a292cc125bb6d3c60d03a27ec9cbb42dc4a59b0d438",
+    "instructions": "6ad98857a7bc21642caeae6e077242358b3b4bd155a3c546ae90518e0233ceb3"
+  }
+}

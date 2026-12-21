@@ -1,0 +1,16 @@
+{
+  "name": "Máquina de supino",
+  "instructions": [
+    "Sente-se na máquina com as manoplas na altura do peitoral.",
+    "Mantenha as escápulas retraídas e contraídas.",
+    "Pressione as manoplas para a frente pelo peitoral até os braços ficarem estendidos.",
+    "Volte com controle."
+  ],
+  "aliases": [
+    "peito press máquina"
+  ],
+  "sourceHash": {
+    "name": "7e2f666a64c5106d7e0264a936840246c530d138ac8f8e8e9a19bd71815228dc",
+    "instructions": "ed694243c3949a2e881cdcca60b934a45d442367a8c166bd69afb7ddef786fdc"
+  }
+}

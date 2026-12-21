@@ -1,0 +1,17 @@
+{
+  "name": "Curl con barra",
+  "instructions": [
+    "Ponte de pie erguido con los pies a la anchura de los hombros y sujeta una barra con agarre supino, palmas mirando hacia adelante.",
+    "Mantén los codos pegados cerca del torso y exhala mientras flexionas el peso contrayendo los bíceps, sin balancearte.",
+    "Continúa levantando la barra hasta que los bíceps estén totalmente contraídos y la barra esté a la altura de los hombros.",
+    "Mantén la posición contraída durante una breve pausa y aprieta los bíceps en la parte superior.",
+    "Inhala mientras bajas lentamente la barra de nuevo a la posición inicial."
+  ],
+  "aliases": [
+    "barra curl"
+  ],
+  "sourceHash": {
+    "name": "68da6e9cf67bed736fb8301fd2bff7e359c3051ee6e6ef19f5c012556bd8f3d6",
+    "instructions": "94a2130daf302d8954d429292d4603e7c2a2e535f0cb754d64c52ca9802057e7"
+  }
+}

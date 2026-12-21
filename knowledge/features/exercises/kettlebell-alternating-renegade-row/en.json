@@ -1,0 +1,33 @@
+{
+  "id": "kettlebell-alternating-renegade-row",
+  "name": "Kettlebell Alternating Renegade Row",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "core"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Start in a high plank with your hands gripping the kettlebells and your feet hip-width apart.",
+    "Engage your core and keep your body in a straight line from head to heels.",
+    "Pull one kettlebell up towards your chest, keeping your elbow close to your body and squeezing your shoulder blades together.",
+    "Lower the kettlebell back down with control, then repeat with the other arm, alternating sides."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "dumbbell-arnold-press",
+  "name": "Dumbbell Arnold Press",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms",
+    "back",
+    "core"
+  ],
+  "instructions": [
+    "Sit on a bench with back support and hold a dumbbell in each hand at shoulder level, palms facing your body and elbows bent. Brace your core throughout.",
+    "Press the dumbbells upward, rotating your wrists as you lift so your palms face forward at the top and your arms are fully extended.",
+    "Pause for a moment at the top.",
+    "Slowly lower the dumbbells back to the starting position, controlling the rotation and descent so your palms face your body again."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

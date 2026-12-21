@@ -1,0 +1,35 @@
+{
+  "id": "ez-barbell-decline-close-grip-face-press",
+  "name": "Ez Barbell Decline Close Grip Face Press",
+  "equipment": [
+    "ez barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "chest",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Lie on a decline bench with your head lower than your feet",
+    "Grasp the ez barbell with a close grip, palms facing each other",
+    "Extend your arms straight up above your chest, keeping your elbows close to your body",
+    "Lower the barbell towards your forehead by bending your elbows",
+    "Pause for a moment, then press the barbell back up to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps"
+}

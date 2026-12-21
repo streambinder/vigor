@@ -1,0 +1,16 @@
+{
+  "name": "케틀벨 푸시 프레스",
+  "instructions": [
+    "케틀벨을 랙 자세로 잡으세요",
+    "무릎을 살짝 굽히세요",
+    "프레스하면서 다리를 폭발적으로 펴세요",
+    "컨트롤하며 랙으로 내리세요"
+  ],
+  "aliases": [
+    "케틀벨 푸시 프레스"
+  ],
+  "sourceHash": {
+    "name": "d6ceaf5590fa898dff3493bca1bf8aa9b84c417b666f89d23a254a5b939edd03",
+    "instructions": "274ff89d8f2822b25442f7bd39d852a8b332c6eeee89f5d8c5bc54b2d20f2898"
+  }
+}

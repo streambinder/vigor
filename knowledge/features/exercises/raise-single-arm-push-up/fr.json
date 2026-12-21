@@ -1,0 +1,17 @@
+{
+  "name": "Pompe avec un bras levé sur le côté",
+  "instructions": [
+    "Commencer en position de pompe avec les mains légèrement plus écartées qu'à largeur d'épaules, les pieds joints et le corps en ligne droite.",
+    "Tendre un bras droit sur le côté, parallèle au sol.",
+    "Descendre le corps vers le sol en pliant le coude d'appui à 45 degrés, en gardant le dos droit et la sangle abdominale engagée jusqu'à ce que les pectoraux touchent le sol.",
+    "Pousser pour revenir à la position de départ, en utilisant les muscles des pectoraux pour soulever le corps.",
+    "Répéter avec l'autre bras tendu."
+  ],
+  "aliases": [
+    "élévation unilatéral bras poussée haut"
+  ],
+  "sourceHash": {
+    "name": "cc712df44832eb4fb86d86f6122940e88665c45546c89fe5b86803a5322b3768",
+    "instructions": "8170dc3e39d73a50c22c6ca4bc582d764b4ae1b6d7d1cfc4826191810af9e49a"
+  }
+}

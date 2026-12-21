@@ -1,0 +1,33 @@
+{
+  "id": "band-front-raise",
+  "name": "Band Front Raise",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and hold the band in front of your thighs with your palms facing down.",
+    "Keep your arms straight and slowly raise them forward without swinging until they are parallel to the ground.",
+    "Pause for a moment at the top.",
+    "Slowly lower your arms back down to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "dumbbell-seated-shoulder-press-parallel-grip",
+  "name": "Dumbbell Seated Shoulder Press (Parallel Grip)",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Sit on a bench with a dumbbell in each hand, palms facing inward, brace your core and squeeze your glutes.",
+    "Raise the dumbbells to shoulder height, elbows bent and palms facing forward.",
+    "Press the dumbbells straight up until your arms are fully extended overhead.",
+    "Pause for a moment at the top, then slowly lower the dumbbells back to shoulder height."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

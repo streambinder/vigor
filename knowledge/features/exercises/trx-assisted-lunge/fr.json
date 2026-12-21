@@ -1,0 +1,16 @@
+{
+  "name": "Fente assistée TRX",
+  "instructions": [
+    "Tenez les poignées TRX à hauteur des pectoraux et gardez le torse buste droit.",
+    "Reculez en position de fente arrière, en gardant votre genou avant au-dessus de votre cheville.",
+    "Descendez en abaissant votre genou arrière tout droit jusqu'à ce qu'il touche presque le sol.",
+    "Poussez dans votre talon avant pour revenir debout."
+  ],
+  "aliases": [
+    "trx assisté fente"
+  ],
+  "sourceHash": {
+    "name": "f9c69ebfe1ccf7e3ad84be57d084d711aa5da15019fd877e089d1b5d0fa88f86",
+    "instructions": "6950dcf341f851e798ec4965bb857c738ba3e63c2bf253947be6c54a2e4e8e01"
+  }
+}

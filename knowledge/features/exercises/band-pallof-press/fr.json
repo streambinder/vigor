@@ -1,0 +1,16 @@
+{
+  "name": "Pallof press avec élastique",
+  "instructions": [
+    "Ancrez l'élastique à hauteur des pectoraux, sur le côté",
+    "Tenez l'élastique au niveau des pectoraux, sous tension",
+    "Poussez les mains tout droit devant vous",
+    "Résistez à la rotation et revenez aux pectoraux"
+  ],
+  "aliases": [
+    "élastique pallof développé"
+  ],
+  "sourceHash": {
+    "name": "87d654ded20102e6b9f2d771abf25291589520b1a34281742605a9fad25000ef",
+    "instructions": "b35f11cee5ec17bf5fd26b47cb9ce5a44fd8992eca8f052b122a25cab4a9616c"
+  }
+}

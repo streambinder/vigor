@@ -1,0 +1,19 @@
+{
+  "name": "Posture de yoga papillon",
+  "instructions": [
+    "Asseyez-vous au sol, les jambes tendues devant vous.",
+    "Fléchissez les genoux et joignez les plantes des pieds, en laissant vos genoux tomber sur les côtés.",
+    "Tenez vos chevilles ou vos pieds avec vos mains, en gardant une légère flexion des coudes.",
+    "Asseyez-vous buste droit et allongez votre colonne vertébrale.",
+    "Poussez doucement vos genoux vers le sol, contrôlez l'étirement à la descente, et ressentez un étirement à l'intérieur des cuisses.",
+    "Tenez cette position quelques respirations.",
+    "Pour relâcher, ramenez lentement vos genoux vers le haut et tendez les jambes."
+  ],
+  "aliases": [
+    "papillon yoga posture"
+  ],
+  "sourceHash": {
+    "name": "3d834142d15a5ef4765554365d6d315693b6d49e1b2145aac27f2c00ff5f2f56",
+    "instructions": "bd7ab907f21c40d1eec7092c5ba594fae3023004ea2082208b3a266f7594aa6e"
+  }
+}

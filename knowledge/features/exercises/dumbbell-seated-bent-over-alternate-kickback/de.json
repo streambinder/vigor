@@ -1,0 +1,18 @@
+{
+  "name": "Abwechselnder Kickback sitzend vorgebeugt mit Kurzhanteln",
+  "instructions": [
+    "Setze dich auf eine Bank mit einer Kurzhantel in jeder Hand, Handflächen nach innen",
+    "Beuge dich aus der Taille nach vorne, halte deinen Rücken gerade und parallel zum Boden",
+    "Strecke einen Arm gerade nach hinten, halte ihn nah am Körper, bis dein Arm vollständig gestreckt ist",
+    "Mache eine kurze Pause und senke die Kurzhantel dann langsam zurück in die Startposition",
+    "Wiederhole mit dem anderen Arm",
+    "Wechsle weiter abwechselnd die Arme für die gewünschte Anzahl an Wiederholungen"
+  ],
+  "aliases": [
+    "Kurzhantel sitzend gebeugt abwechselnd Kickback"
+  ],
+  "sourceHash": {
+    "name": "580d3c4c11b6cc1d67fcaf25a470cb8fbf8e25be6bfa22c7a19731142be6a321",
+    "instructions": "dd123abff6cb12dd6255477b4b8ee267574e9162fd617827b3232ca59e961b9a"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Press con palmi verso l'interno in piedi con manubri",
+  "instructions": [
+    "Stai in piedi con i piedi alla larghezza spalle, tenendo un manubrio in ciascuna mano all'altezza delle spalle con i palmi rivolti verso l'interno",
+    "Mantenendo il core contratto e la schiena dritta, spingi i manubri in alto finché le braccia sono completamente distese sopra la testa",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente i manubri alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "manubrio in piedi palmi spinta"
+  ],
+  "sourceHash": {
+    "name": "af39a47d7843d84a526d44accf24aae7bbdcd29403540371babf3a0e1ec26ba1",
+    "instructions": "95a52d83b10e1f54d7bae47b8e3fed3b35f119dd0ad15742fabe28cefbd78d6a"
+  }
+}

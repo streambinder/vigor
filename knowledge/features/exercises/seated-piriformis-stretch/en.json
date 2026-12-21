@@ -1,0 +1,31 @@
+{
+  "id": "seated-piriformis-stretch",
+  "name": "Seated Piriformis Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Sit on the ground with your legs extended in front of you",
+    "Bend your right knee and place your right foot on the outside of your left knee",
+    "Place your left elbow on the outside of your right knee and gently twist your torso to the right",
+    "Hold the stretch for 20-30 seconds, then switch sides and repeat"
+  ],
+  "difficulty": 25,
+  "is_mobility": true,
+  "mode": "duration"
+}

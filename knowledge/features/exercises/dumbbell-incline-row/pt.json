@@ -1,0 +1,17 @@
+{
+  "name": "Remada inclinada com halteres",
+  "instructions": [
+    "Ajuste um banco inclinado em um ângulo de 45 graus.",
+    "Pegue um haltere em cada mão e sente-se no banco com o peitoral contra a inclinação.",
+    "Estenda totalmente os braços, deixando os halteres pendurados retos a partir dos ombros.",
+    "Puxe os halteres para cima em direção ao peitoral, contraindo as escápulas uma contra a outra.",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente os halteres de volta à posição inicial."
+  ],
+  "aliases": [
+    "halter inclinado remada"
+  ],
+  "sourceHash": {
+    "name": "6e039e87b5a44b9e01ae06eba02b19c6d211dfaa23f1be59b99c9d12f0367fe4",
+    "instructions": "a75426dade4140bf58a2b2ee1b4cdcd0510deef99dcdec60a78d13a80700ed70"
+  }
+}

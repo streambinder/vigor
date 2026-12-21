@@ -1,0 +1,19 @@
+{
+  "name": "Curl per bicipiti al multipower",
+  "instructions": [
+    "Regola la barra del multipower all'altezza della vita.",
+    "Stai in piedi di fronte alla macchina con i piedi larghezza spalle.",
+    "Afferra la barra con presa supina, mani leggermente più larghe della larghezza spalle.",
+    "Mantieni i gomiti bloccati vicino ai fianchi e le braccia superiori ferme.",
+    "Espira e solleva la barra in curl verso le spalle senza oscillare, contraendo i bicipiti.",
+    "Fai una pausa in alto, contraendo i bicipiti.",
+    "Inspira e abbassa lentamente la barra tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "smith macchina bicipiti curl"
+  ],
+  "sourceHash": {
+    "name": "5c2cafa061678cf04b3dbc24f1bd98efec5a16a77f80c8a546efdbe3ed1bf712",
+    "instructions": "b3abeff21bc67352e2017c628803bab9fa398b555dadb5c105c7397da6851aff"
+  }
+}

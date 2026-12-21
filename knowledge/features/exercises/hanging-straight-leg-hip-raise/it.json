@@ -1,0 +1,16 @@
+{
+  "name": "Sollevamento gambe dritte e anche alla sbarra",
+  "instructions": [
+    "Appenditi a una sbarra per trazioni con le braccia completamente distese e i palmi rivolti in avanti",
+    "Contrai il core e solleva le gambe davanti a te fino a portarle parallele al pavimento",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente le gambe tornando alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "appeso teso gamba anca alzata"
+  ],
+  "sourceHash": {
+    "name": "0f0400833c5209a9ec9ee135cd4731c32b2fee7c16cc3fd820981c3f964b2515",
+    "instructions": "0f42d41f4558e8d641163d0f0df427c17a9c602a2ee9070e5113c1060fd746dc"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Landmine Einbeiniges Rumänisches Kreuzheben",
+  "instructions": [
+    "Halte die Langhantel in einer Hand und halte das Gewicht eng am Körper.",
+    "Balanciere auf dem Bein derselben Seite.",
+    "Schiebe deine Hüften mit flachem Rücken nach hinten, während du dich nach vorne beugst, und strecke dein freies Bein nach hinten aus.",
+    "Kehre in den Stand zurück und spanne deine Glutes im Lockout an."
+  ],
+  "aliases": [
+    "landmine einseitig Bein rumänisch Kreuzheben"
+  ],
+  "sourceHash": {
+    "name": "bca1638ee1f1d7768ddcafd80a1ba49f919d80522c863146c4ad750c3a89bf1e",
+    "instructions": "1436e3b525394c84c70ec3b8e9da5a2ff9c90ab137b3c7d2391db1f6b83b250a"
+  }
+}

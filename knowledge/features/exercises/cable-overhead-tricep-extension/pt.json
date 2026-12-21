@@ -1,0 +1,16 @@
+{
+  "name": "Extensão de tríceps acima da cabeça na máquina de polia",
+  "instructions": [
+    "Ajuste a polia alta e fique de costas",
+    "Segure a corda atrás da cabeça com os cotovelos dobrados",
+    "Estenda os cotovelos empurrando as mãos para a frente e para cima",
+    "Volte com controle"
+  ],
+  "aliases": [
+    "cabo acima da cabeça tríceps extensão"
+  ],
+  "sourceHash": {
+    "name": "4ddcec16f7e3ba4128a6b97dca7025e1ebfc853fb6f9d2d52c2ccd740e51321e",
+    "instructions": "43272152a8ac09ab93dbb4b3daf8016788eacb197fd33e22bda214cca356be4c"
+  }
+}

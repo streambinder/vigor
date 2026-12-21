@@ -1,0 +1,40 @@
+{
+  "id": "passive-hang",
+  "name": "Passive Hang",
+  "equipment": [
+    "pull-up bar"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "back"
+  ],
+  "movementPattern": [
+    "Isolation",
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [
+    "back",
+    "shoulders",
+    "core"
+  ],
+  "instructions": [
+    "Grasp an overhead bar with an overhand grip, hands shoulder-width apart",
+    "Let your body hang completely relaxed with arms fully extended",
+    "Allow your body weight to naturally decompress your spine",
+    "Relax your shoulders and breathe deeply and steadily",
+    "Hold for 30-60 seconds or as long as comfortable"
+  ],
+  "difficulty": 20,
+  "is_mobility": true,
+  "mode": "duration",
+  "patterns": [
+    "overhead-hanging"
+  ]
+}

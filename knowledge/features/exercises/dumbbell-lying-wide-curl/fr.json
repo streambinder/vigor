@@ -1,0 +1,17 @@
+{
+  "name": "Curl large allongé avec haltères",
+  "instructions": [
+    "Allongez-vous à plat sur un banc avec un haltère dans chaque main, paumes vers le haut et bras complètement tendus.",
+    "En gardant le haut des bras immobile, expirez et faites un curl avec les poids sans les balancer tout en contractant les biceps.",
+    "Continuez à lever les poids jusqu'à ce que les biceps soient complètement contractés et que les haltères soient au niveau des épaules.",
+    "Tenir la position contractée pendant une brève pause en contractant fort les biceps.",
+    "Inspirez et commencez lentement à descendre les haltères jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "haltère allongé large curl"
+  ],
+  "sourceHash": {
+    "name": "e2f6666db8509ee5a3e5f696a00a43030fe3eaabccd2cf6ab9b18ca5b4eec18c",
+    "instructions": "00b3ebb0bb2c8fda5ac781173110022a1d3ff260331c144f5cd23722bce18241"
+  }
+}

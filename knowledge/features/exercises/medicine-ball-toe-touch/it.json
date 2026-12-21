@@ -1,0 +1,16 @@
+{
+  "name": "Toe touch con palla medica",
+  "instructions": [
+    "Sdraiati sulla schiena con le gambe verticali tenendo la palla",
+    "Fai un crunch e tocca le punte dei piedi con la palla",
+    "Abbassa con controllo",
+    "Mantieni le gambe dritte per tutto il tempo"
+  ],
+  "aliases": [
+    "palla medica palla punta tocco"
+  ],
+  "sourceHash": {
+    "name": "38da24481cf51a08226480333c632dc05d91a5a90553a6cd830a291d6f6a26a6",
+    "instructions": "4c30eb589ee5db815e03e5fcf2b77978bdaed6d9012b0d0d83af4a2772bb5e04"
+  }
+}

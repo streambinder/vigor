@@ -1,0 +1,18 @@
+{
+  "name": "Curl Larry Scott avec haltères",
+  "instructions": [
+    "Asseyez-vous sur un banc Larry Scott, bras à plat contre le coussin et pectoraux contre celui-ci.",
+    "Tenez un haltère dans chaque main, paumes vers le haut et bras complètement tendus.",
+    "En gardant vos bras immobiles et vos coudes sur le coussin, expirez et montez les charges en contractant vos biceps.",
+    "Continuez à monter les haltères jusqu'à ce que vos biceps soient complètement contractés et que les haltères soient au niveau des épaules.",
+    "Tenez la position contractée pendant une brève pause en contractant fort vos biceps.",
+    "Inspirez et abaissez lentement les haltères pour revenir à la position de départ, en contrôlant la phase négative."
+  ],
+  "aliases": [
+    "haltère preacher curl"
+  ],
+  "sourceHash": {
+    "name": "14cb7393c678690e576586c5cb6333991bfef67a6a05034ca8d29f81228bba8b",
+    "instructions": "a86068e8274ae2dabfeb01b59c164b9d53d3fa5099f8651976756f608c86699f"
+  }
+}

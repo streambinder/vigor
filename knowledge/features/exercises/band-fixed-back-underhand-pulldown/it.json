@@ -1,0 +1,19 @@
+{
+  "name": "Lat machine con presa supina e schiena fissa con banda elastica",
+  "instructions": [
+    "Attacca la banda elastica a un punto di ancoraggio solido sopra la testa.",
+    "Stai in piedi rivolto verso il punto di ancoraggio con i piedi alla larghezza spalle.",
+    "Afferra la banda elastica con presa supina, con le mani leggermente più larghe della larghezza spalle, e fai un passo indietro per creare tensione con le braccia completamente distese.",
+    "Contrai il core, contrai le scapole e inclinati leggermente indietro.",
+    "Tira la banda elastica in basso verso il petto alto, guidando il movimento con i gomiti.",
+    "Fai una pausa nella posizione bassa e contrai i dorsali.",
+    "Rilascia lentamente la tensione e torna alla posizione di partenza."
+  ],
+  "aliases": [
+    "elastico fisso schiena supina pulldown"
+  ],
+  "sourceHash": {
+    "name": "3ceaf0dee309d927e9b09ed320f32b1869d17566874ad7790244405d677aa65a",
+    "instructions": "3a6717cc89f433f62014550f1bd0a1f7bb9348d211ec7829837a615091de9e1a"
+  }
+}

@@ -605,21 +605,28 @@ func filterByProficiencyPerMuscle(exercises []model.Exercise, proficiencies map[
 	return filtered
 }
 
-// retrieveBySimilarity performs hybrid search combining embedding cosine similarity
-// with full-text keyword relevance. When keywordQuery is non-empty, scores are fused
-// (0.7 vector + 0.3 keyword) to surface both semantically and lexically relevant exercises.
-func retrieveBySimilarity(exerciseEmbedding []float32, keywordQuery string, equipment []string, muscles []string, exerciseType string, flags []string, work model.MethodologyWork, excludeIDs []string, maxWork int, unfiltered bool) ([]model.Exercise, error) {
-	var results []struct {
-		ExerciseID string
-		Text       string
-		Distance   float64
-		Exercise   model.Exercise `gorm:"embedded"`
-	}
+// hybridScore is the fused ranking expression over a scored
+// candidate row: vector similarity blended with the keyword rank
+// normalized by the best keyword rank in the candidate set. The
+// weights are the standing 0.7 vector + 0.3 keyword fusion.
+func hybridScore() string {
+	return fmt.Sprintf(
+		"(%f * (1 - distance) + %f * keyword_rank / NULLIF(max_keyword_rank, 0))",
+		vectorWeight, keywordWeight,
+	)
+}
 
-	// hybrid scoring: blend cosine similarity (1 - distance) with keyword ts_rank.
-	// when keywords are present, we compute the hybrid score in a two-step query:
-	// inner query computes raw scores, outer query normalizes and fuses them.
-	selectClause := `DISTINCT exercise_embeddings.exercise_id,
+// similarityQuery builds the hybrid search query. Embeddings carry
+// one row per exercise-language (cycle 027), so both paths
+// deduplicate to the best row per exercise before the pool cut:
+// with keywords the best row is the highest fused score, with the
+// keyword ts_rank computed on that row's own per-language text;
+// without keywords it is the closest vector. The pool then keeps
+// the standing shape: fused order with keywords, equipment-first
+// distance cut then random order without.
+func similarityQuery(db *gorm.DB, exerciseEmbedding []float32, keywordQuery string, equipment []string, muscles []string, exerciseType string, flags []string, work model.MethodologyWork, excludeIDs []string, maxWork int, unfiltered bool) *gorm.DB {
+	selectClause := `exercise_embeddings.exercise_id,
+		        exercise_embeddings.lang,
 		        exercise_embeddings.text,
 		        exercise_embeddings.embedding <=> ? as distance,
 		        EXISTS (SELECT 1 FROM exercise_equipment WHERE exercise_equipment.exercise_id = exercises.id) as has_equipment,
@@ -628,8 +635,10 @@ func retrieveBySimilarity(exerciseEmbedding []float32, keywordQuery string, equi
 
 	hasKeywords := keywordQuery != ""
 	if hasKeywords {
-		// add ts_rank column for keyword relevance
-		selectClause = `DISTINCT exercise_embeddings.exercise_id,
+		// add ts_rank column for keyword relevance, on the same
+		// per-language text the vector embeds
+		selectClause = `exercise_embeddings.exercise_id,
+		        exercise_embeddings.lang,
 		        exercise_embeddings.text,
 		        exercise_embeddings.embedding <=> ? as distance,
 		        ts_rank(to_tsvector('simple', exercise_embeddings.text), plainto_tsquery('simple', ?)) as keyword_rank,
@@ -638,7 +647,7 @@ func retrieveBySimilarity(exerciseEmbedding []float32, keywordQuery string, equi
 		selectArgs = []interface{}{pgvector.NewVector(exerciseEmbedding), keywordQuery}
 	}
 
-	query := database.Knowledge.
+	query := db.
 		Table("exercise_embeddings").
 		Select(selectClause, selectArgs...).
 		Joins("JOIN exercises ON exercises.id = exercise_embeddings.exercise_id")
@@ -683,33 +692,49 @@ func retrieveBySimilarity(exerciseEmbedding []float32, keywordQuery string, equi
 		}
 	}
 
-	// hybrid scoring: fuse vector similarity with keyword relevance, then randomize.
-	// DISTINCT prevents window functions in ORDER BY, so we use a two-layer subquery:
-	// inner = DISTINCT + vector-sorted candidates, outer = hybrid re-ranking.
-	innerQuery := query.Order("has_equipment DESC, distance ASC").Limit(maxWork * 3)
-
 	if hasKeywords {
-		orderClause := fmt.Sprintf(
-			"(%f * (1 - distance) + %f * keyword_rank / NULLIF(MAX(keyword_rank) OVER (), 0)) DESC",
-			vectorWeight, keywordWeight,
-		)
-		if err := database.Knowledge.
-			Table("(?) AS pool", innerQuery).
-			Order(orderClause).
-			Limit(maxWork * 3).
-			Scan(&results).
-			Error; err != nil {
-			return nil, fmt.Errorf("failed to execute similarity search: %w", err)
-		}
-	} else {
-		if err := database.Knowledge.
-			Table("(?) AS pool", innerQuery).
-			Order("RANDOM()").
-			Limit(maxWork * 3).
-			Scan(&results).
-			Error; err != nil {
-			return nil, fmt.Errorf("failed to execute similarity search: %w", err)
-		}
+		scored := db.
+			Table("(?) AS candidates", query).
+			Select("*, MAX(keyword_rank) OVER () AS max_keyword_rank")
+		deduped := db.
+			Table("(?) AS scored", scored).
+			Select("DISTINCT ON (exercise_id) *").
+			Order("exercise_id, " + hybridScore() + " DESC")
+		return db.
+			Table("(?) AS pool", deduped).
+			Order(hybridScore() + " DESC").
+			Limit(maxWork * 3)
+	}
+	deduped := db.
+		Table("(?) AS candidates", query).
+		Select("DISTINCT ON (exercise_id) *").
+		Order("exercise_id, distance ASC")
+	cut := db.
+		Table("(?) AS deduped", deduped).
+		Order("has_equipment DESC, distance ASC").
+		Limit(maxWork * 3)
+	return db.
+		Table("(?) AS pool", cut).
+		Order("RANDOM()").
+		Limit(maxWork * 3)
+}
+
+// retrieveBySimilarity performs hybrid search combining embedding cosine similarity
+// with full-text keyword relevance. When keywordQuery is non-empty, scores are fused
+// (0.7 vector + 0.3 keyword) to surface both semantically and lexically relevant exercises.
+func retrieveBySimilarity(exerciseEmbedding []float32, keywordQuery string, equipment []string, muscles []string, exerciseType string, flags []string, work model.MethodologyWork, excludeIDs []string, maxWork int, unfiltered bool) ([]model.Exercise, error) {
+	var results []struct {
+		ExerciseID string
+		Lang       string
+		Text       string
+		Distance   float64
+		Exercise   model.Exercise `gorm:"embedded"`
+	}
+
+	query := similarityQuery(database.Knowledge, exerciseEmbedding, keywordQuery,
+		equipment, muscles, exerciseType, flags, work, excludeIDs, maxWork, unfiltered)
+	if err := query.Scan(&results).Error; err != nil {
+		return nil, fmt.Errorf("failed to execute similarity search: %w", err)
 	}
 
 	exercises := make([]model.Exercise, 0, len(results))
@@ -839,6 +864,8 @@ func RetrieveFavoriteExercises(favorites []string) ([]model.Exercise, error) {
 		Exercise   model.Exercise `gorm:"embedded"`
 	}
 
+	// DISTINCT ON keeps the best row per exercise across its
+	// per-language embedding rows (cycle 027)
 	matchSQL := strings.Join(matchConditions, " OR ")
 	subquery := database.Knowledge.
 		Table("exercise_embeddings").

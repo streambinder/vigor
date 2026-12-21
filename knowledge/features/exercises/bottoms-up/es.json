@@ -1,0 +1,17 @@
+{
+  "name": "Bottoms-Up",
+  "instructions": [
+    "Túmbate boca arriba con las piernas extendidas y los brazos a los lados del cuerpo",
+    "Flexiona las rodillas y llévalas hacia el pecho, manteniendo los pies fuera del suelo",
+    "Activando los abdominales, levanta las caderas del suelo, llevando las rodillas hacia la cabeza",
+    "Haz una pausa un momento en la posición superior y luego baja lentamente las caderas de nuevo a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "arriba"
+  ],
+  "sourceHash": {
+    "name": "b7952596edd83ba37d83801cbac529d2c7c9a4bfa7ad35939557452ed54c69b5",
+    "instructions": "9b6c7455db2257d7e84148c7328fdf9cf0a46376cc9f16bb5f011f20124c36e7"
+  }
+}

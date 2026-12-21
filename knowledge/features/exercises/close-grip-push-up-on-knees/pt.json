@@ -1,0 +1,16 @@
+{
+  "name": "Flexão de Braço com Pegada Fechada (Ajoelhado)",
+  "instructions": [
+    "Comece apoiado nas mãos e nos joelhos, com as mãos afastadas na largura dos ombros e os joelhos afastados na largura do quadril, mantendo o corpo em linha reta.",
+    "Desça a parte superior do corpo em direção ao chão dobrando os cotovelos, mantendo-os ao lado do corpo.",
+    "Faça uma pausa por um momento quando o peitoral estiver logo acima do chão.",
+    "Empurre pelas palmas das mãos para esticar os braços e volte à posição inicial."
+  ],
+  "aliases": [
+    "fechado pegada empurrada cima joelhos"
+  ],
+  "sourceHash": {
+    "name": "da29831f68316e5cc3993f8ec4596cb308c841eb35b6881a6ba7204789d7c558",
+    "instructions": "6ca3aa2196630e7084f1227a7cc81f66be7c01c41018a1340d3d9f52a00eb331"
+  }
+}

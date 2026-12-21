@@ -5,6 +5,7 @@ package llm
 import (
 	"encoding/json"
 	"os"
+	"path/filepath"
 	"sort"
 	"testing"
 
@@ -29,19 +30,29 @@ import (
 var catalogEquipment = map[string]bool{"dumbbell": true, "bench": true, "pull-up bar": true}
 
 // loadRealCatalog reads the production exercise catalog
-// (knowledge/features/exercises.json, 1489 exercises) and maps it
-// straight onto model.Exercise: the catalog fields carry the same
-// JSON tags as the model, so no translation layer exists to drift.
-// The path is relative to the package directory, where go test runs.
+// (knowledge/features/exercises/<id>/en.json, one folder per
+// exercise) and maps it straight onto model.Exercise: the catalog
+// fields carry the same JSON tags as the model, so no translation
+// layer exists to drift. The path is relative to the package
+// directory, where go test runs.
 func loadRealCatalog(t *testing.T) []model.Exercise {
 	t.Helper()
-	raw, err := os.ReadFile("../../knowledge/features/exercises.json")
+	records, err := filepath.Glob("../../knowledge/features/exercises/*/en.json")
 	if err != nil {
-		t.Fatalf("real catalog: %v", err)
+		t.Fatalf("real catalog glob: %v", err)
 	}
+	sort.Strings(records)
 	var catalog []model.Exercise
-	if err := json.Unmarshal(raw, &catalog); err != nil {
-		t.Fatalf("real catalog unmarshal: %v", err)
+	for _, record := range records {
+		raw, err := os.ReadFile(record)
+		if err != nil {
+			t.Fatalf("real catalog: %v", err)
+		}
+		var exercise model.Exercise
+		if err := json.Unmarshal(raw, &exercise); err != nil {
+			t.Fatalf("real catalog unmarshal %s: %v", record, err)
+		}
+		catalog = append(catalog, exercise)
 	}
 	if len(catalog) < 1000 {
 		t.Fatalf("real catalog has %d exercises, want the full catalog (>= 1000)", len(catalog))

@@ -1,0 +1,16 @@
+{
+  "name": "Mergulho nas paralelas sentado com alavanca",
+  "instructions": [
+    "Ajuste a altura do assento para que os pés estejam retos no chão e os joelhos em um ângulo de 90 graus.",
+    "Segure as manoplas com as palmas viradas para baixo e os braços totalmente estendidos.",
+    "Desça lentamente o corpo dobrando os cotovelos, mantendo os cotovelos direcionados para trás, até que a parte superior dos braços esteja paralelo ao chão.",
+    "Faça uma pausa por um momento, depois empurre seu corpo de volta à posição inicial esticando os braços."
+  ],
+  "aliases": [
+    "máquina sentado mergulho"
+  ],
+  "sourceHash": {
+    "name": "3052151c0bf39bcea696c7b0eb2e8a0a6d02df3e0f6c1d2fcdba69c9b18069f6",
+    "instructions": "4d9aba03aa549573a434281a05403b055504a35b8704e3c5949e52e691b7a9d7"
+  }
+}

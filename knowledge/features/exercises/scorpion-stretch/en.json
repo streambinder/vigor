@@ -1,0 +1,31 @@
+{
+  "id": "scorpion-stretch",
+  "name": "Scorpion Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Lie face down with arms out to sides",
+    "Kick one leg up and across body toward opposite hand",
+    "Allow hips to rotate",
+    "Return and alternate sides"
+  ],
+  "difficulty": 35,
+  "is_mobility": true,
+  "mode": "duration"
+}

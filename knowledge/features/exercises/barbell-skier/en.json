@@ -1,0 +1,34 @@
+{
+  "id": "barbell-skier",
+  "name": "Barbell Skier",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and hold a barbell in front of your thighs with an overhand grip",
+    "Bend your knees slightly and hinge forward at the hips, keeping your back straight and chest up",
+    "Simultaneously lift the barbell up towards your shoulders while jumping slightly off the ground",
+    "As you reach the top of the movement, quickly reverse the motion and lower the barbell back down to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

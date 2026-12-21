@@ -1,0 +1,42 @@
+{
+  "id": "power-clean",
+  "name": "Power Clean",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "olympic_weightlifting"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Hinge",
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "arms",
+    "glutes",
+    "back",
+    "shoulders"
+  ],
+  "instructions": [
+    "Start with the barbell on the ground, feet shoulder-width apart.",
+    "Bend down and grip it overhand, slightly wider than shoulder-width.",
+    "Keep your back straight and chest up, keep the bar close to your body, and lift by extending your hips and knees.",
+    "At mid-thigh, explode with your hips, shrug, and pull your elbows high and to the sides.",
+    "Drop under the bar, rotate your elbows around, and catch it on your shoulders with high elbows in a front squat position.",
+    "Stand up, fully extending your hips and knees.",
+    "Lower the barbell under control to the start."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

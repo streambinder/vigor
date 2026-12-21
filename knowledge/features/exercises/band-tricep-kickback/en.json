@@ -1,0 +1,30 @@
+{
+  "id": "band-tricep-kickback",
+  "name": "Band Tricep Kickback",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand on band in staggered stance",
+    "Hinge forward holding band with elbow high",
+    "Extend elbow pressing hand back",
+    "Return and repeat"
+  ],
+  "difficulty": 25,
+  "is_mobility": false,
+  "mode": "either"
+}

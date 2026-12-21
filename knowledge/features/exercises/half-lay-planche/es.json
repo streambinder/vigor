@@ -1,0 +1,16 @@
+{
+  "name": "Planche half lay",
+  "instructions": [
+    "Apoya el cuerpo sobre las manos con los brazos rectos",
+    "Extiende las piernas con las rodillas flexionadas a 90 grados",
+    "Mantén el cuerpo horizontal a la altura de las manos",
+    "Mantén durante el tiempo prescrito"
+  ],
+  "aliases": [
+    "medio tumbado plancha"
+  ],
+  "sourceHash": {
+    "name": "a4bd1d492a2b21055fa100e5bfc391bf7c953115e3caa48d12f0e2d227498dd1",
+    "instructions": "ef8e0d88adc411556c914c558f037eff596350f27b838af456099e95993d2f92"
+  }
+}

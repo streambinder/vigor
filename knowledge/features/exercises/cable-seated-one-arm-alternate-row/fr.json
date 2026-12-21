@@ -1,0 +1,18 @@
+{
+  "name": "Tirage assis à la poulie un bras en alternance",
+  "instructions": [
+    "Asseyez-vous sur un banc face à une poulie, poitrine sortie, pieds à plat au sol et genoux légèrement fléchis.",
+    "Saisissez la poignée d'une main et gardez le bras complètement tendu devant vous.",
+    "Tirez la poignée vers le corps, en rétractant l'omoplate, en contractant fort les omoplates ensemble et en gardant le coude près du corps.",
+    "Faites une pause un instant en haut du mouvement, en contractant fort les muscles du dos.",
+    "Relâchez lentement la poignée jusqu'à la position de départ, en contrôlant le retour.",
+    "Répétez avec l'autre bras, en alternant les bras."
+  ],
+  "aliases": [
+    "poulie assis un bras alterné tirage"
+  ],
+  "sourceHash": {
+    "name": "717cea3163111b334eaadb1ba3c312c503e643789770f07e517689c5837e69d9",
+    "instructions": "baecb5a3951ea3c46eadf62ea598d82e6afefa91154d87c4bc4ad1333dba0f91"
+  }
+}

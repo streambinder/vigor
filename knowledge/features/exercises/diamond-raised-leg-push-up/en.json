@@ -1,0 +1,32 @@
+{
+  "id": "diamond-raised-leg-push-up",
+  "name": "Diamond Raised Leg Push-Up",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "chest",
+    "triceps",
+    "core"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Form a diamond shape with hands under chest",
+    "Raise one leg off the ground",
+    "Lower chest toward hands while maintaining raised leg",
+    "Push back up and switch legs each rep"
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

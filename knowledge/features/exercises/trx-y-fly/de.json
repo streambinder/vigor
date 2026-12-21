@@ -1,0 +1,16 @@
+{
+  "name": "TRX Y Fly",
+  "instructions": [
+    "Wende dich dem Ankerpunkt zu und lehne dich zurück.",
+    "Ziehe deinen Körper nach oben, während du deine Arme in einer Y-Form streckst, mit leicht gebeugten Ellenbogen.",
+    "Beende mit deinen Armen über Kopf und weit.",
+    "Senke dich kontrolliert ab und kontrolliere die Dehnung auf dem Weg nach unten."
+  ],
+  "aliases": [
+    "trx y Fliegende"
+  ],
+  "sourceHash": {
+    "name": "79c7b2e1e5051e2f9082c03109d32ba10f960df392c65cc032e1ca0f5c369212",
+    "instructions": "991f3e8b1f916dc88d0d31e762503bf7b0bc1d6fbaf078e671626f00e53ad86d"
+  }
+}

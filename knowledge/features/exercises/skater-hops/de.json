@@ -1,0 +1,16 @@
+{
+  "name": "Skater-Sprünge",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander",
+    "Beuge deine Knie leicht und springe nach rechts, lande auf deinem rechten Fuß",
+    "Während du landest, schwinge dein linkes Bein hinter dein rechtes Bein und tippe mit deinen linken Zehen auf den Boden",
+    "Springe sofort nach links und lande auf deinem linken Fuß",
+    "Während du landest, schwinge dein rechtes Bein hinter dein linkes Bein und tippe mit deinen rechten Zehen auf den Boden",
+    "Wechsle weiter die Seiten, springe und tippe mit jedem Bein auf den Boden",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "sourceHash": {
+    "name": "3db5cd96f52fe0ab85d5bf34bc2281980e0c73b434a469b6db0d316927e2a680",
+    "instructions": "290441fed7964cc9c1340a67787d0dc0229c62b797994ae1f46f422fa08b29be"
+  }
+}

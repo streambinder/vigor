@@ -1,0 +1,17 @@
+{
+  "name": "Fente Arrière à la Barre",
+  "instructions": [
+    "Debout pieds écartés à largeur d'épaules, barre reposant sur le haut du dos, en gardant le buste droit.",
+    "Faites un pas en arrière avec le pied droit, en atterrissant sur l'avant du pied.",
+    "Fléchissez les deux genoux pour abaisser votre corps jusqu'à ce que votre cuisse gauche soit parallèle au sol, en gardant le genou avant au-dessus de la cheville et en descendant le genou arrière tout droit.",
+    "Poussez dans votre talon gauche pour revenir à la position de départ.",
+    "Répétez avec l'autre jambe."
+  ],
+  "aliases": [
+    "barre arrière fente"
+  ],
+  "sourceHash": {
+    "name": "388d6a8b8c755c2cb63588a15442b506df34912212f8ccae7c44b062ccf8ef9c",
+    "instructions": "ac74f1573d9956a8b95a7e13b69582a0c5710c6e0a9fed9edb9c00ee7f824dca"
+  }
+}

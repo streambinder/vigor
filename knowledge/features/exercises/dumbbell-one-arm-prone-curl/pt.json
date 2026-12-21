@@ -1,0 +1,17 @@
+{
+  "name": "Rosca de bruços com um braço e haltere",
+  "instructions": [
+    "Deite-se de bruços em um banco reto com um haltere em uma mão, palma virada para baixo.",
+    "Estenda totalmente o braço, deixando-o pendurar reto para baixo em direção ao chão.",
+    "Mantendo o braço superior parado, faça a rosca com o haltere para cima em direção ao ombro contraindo os bíceps, sem balançar o peso.",
+    "Faça uma pausa e contraia no topo, depois lentamente abaixe o haltere de volta à posição inicial.",
+    "Troque de braço e repita."
+  ],
+  "aliases": [
+    "halter um braço pronado rosca"
+  ],
+  "sourceHash": {
+    "name": "e659c8a2ee4dd662a7368c70f488202c1bf8fa05ca9e6584fe91db43baddf3fb",
+    "instructions": "56c548711bbd47f5d4312c85005fe167c5bbe19791ff7655f21ab1a419236416"
+  }
+}

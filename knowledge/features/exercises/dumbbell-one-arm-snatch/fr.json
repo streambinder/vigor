@@ -1,0 +1,18 @@
+{
+  "name": "Arraché à un bras avec haltère",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules, en tenant un haltère dans une main avec une prise en pronation.",
+    "Fléchissez légèrement les genoux et penchez-vous en avant aux hanches, en gardant le dos droit et la poitrine sortie.",
+    "Abaissez l'haltère vers le sol, en le gardant près de votre corps.",
+    "Tendez vos hanches, vos genoux et vos chevilles de façon explosive, en poussant l'haltère vers le haut en ligne droite et en le gardant près du corps.",
+    "Lorsqu'il atteint la hauteur des épaules, tournez rapidement votre main et poussez-le au-dessus de la tête en passant dessous, en tendant complètement votre bras.",
+    "Réceptionnez-le et verrouillez-le au-dessus de la tête avec les genoux et les hanches légèrement fléchis, puis abaissez-le de manière contrôlée et changez de bras."
+  ],
+  "aliases": [
+    "haltère un bras arraché"
+  ],
+  "sourceHash": {
+    "name": "64cbff6586bf55e107458864512c74ee6ec77445f36264964bdec9e4e4a06cc0",
+    "instructions": "faee65593003217086f1bec2b951fd5451bf23bb5da3cfed41b502f9943c207f"
+  }
+}

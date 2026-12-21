@@ -1,0 +1,17 @@
+{
+  "name": "Press Inclinado Martelo com Halteres",
+  "instructions": [
+    "Ajuste um banco inclinado em um ângulo de 45 graus e sente-se nele com um haltere em cada mão, apoiados nas coxas",
+    "Deite-se para trás no banco e posicione os halteres na altura dos ombros com as palmas viradas uma para a outra",
+    "Empurre os halteres para cima e para longe do corpo até os braços estarem totalmente estendidos",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente os halteres de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter inclinado martelo press"
+  ],
+  "sourceHash": {
+    "name": "7da0da5dfdc07e7d4bb738fd4c5d203f31edda5b8453abbe2482d94e7b4e44dc",
+    "instructions": "2cf708c9124edf778361d2dcb5893e410723889a1047440a87c5004ff4445710"
+  }
+}

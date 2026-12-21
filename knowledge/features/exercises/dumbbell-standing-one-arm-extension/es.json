@@ -1,0 +1,18 @@
+{
+  "name": "Extensión a Un Brazo de Pie con Mancuerna",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, sujetando una mancuerna en una mano",
+    "Eleva la mancuerna por encima de la cabeza, extendiendo totalmente tu brazo",
+    "Mantén tu brazo superior cerca de tu cabeza y perpendicular al suelo",
+    "Baja lentamente la mancuerna detrás de tu cabeza, flexionando tu codo",
+    "Haz una pausa un momento, luego eleva la mancuerna de nuevo a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "mancuerna de pie un brazo extensión"
+  ],
+  "sourceHash": {
+    "name": "758c404432f9af0d580cbc57dd220e7386b798849764f94166a611c7b6c1f358",
+    "instructions": "233cad89af1fa54892148f6a1e8e8bac6a0d925f1e8352aff62daa0849b0756b"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Afundo assistido no TRX",
+  "instructions": [
+    "Segure as manoplas do TRX na altura do peitoral e mantenha o tronco ereto.",
+    "Dê um passo para trás para a posição de afundo reverso, mantendo o joelho da frente sobre o tornozelo.",
+    "Desça baixando o joelho de trás em linha reta para baixo até quase tocar o chão.",
+    "Empurre pelo calcanhar da frente para voltar a ficar em pé."
+  ],
+  "aliases": [
+    "trx assistido avanço"
+  ],
+  "sourceHash": {
+    "name": "f9c69ebfe1ccf7e3ad84be57d084d711aa5da15019fd877e089d1b5d0fa88f86",
+    "instructions": "6950dcf341f851e798ec4965bb857c738ba3e63c2bf253947be6c54a2e4e8e01"
+  }
+}

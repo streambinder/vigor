@@ -1,0 +1,16 @@
+{
+  "name": "Ankle Circles",
+  "instructions": [
+    "Sitze auf dem Boden mit deinen Beinen vor dem Körper ausgestreckt",
+    "Hebe ein Bein vom Boden ab und drehe dein Sprunggelenk in einer kreisförmigen Bewegung",
+    "Führe die gewünschte Anzahl an Kreisen in eine Richtung aus, wechsle dann zur anderen Richtung",
+    "Wiederhole mit dem anderen Bein"
+  ],
+  "aliases": [
+    "Knöchel Kreise"
+  ],
+  "sourceHash": {
+    "name": "75eea2334177260963d56a4b9803dba592eb5e8ddfca2613f83eafc2b3eb9e94",
+    "instructions": "78c0ceb9fb5c11b5f74b055cb02888a93c93628f2ed7c7e64d3484c6e3b53728"
+  }
+}

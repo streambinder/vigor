@@ -1,0 +1,30 @@
+{
+  "id": "band-curl",
+  "name": "Band Curl",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand on the band with feet hip-width apart.",
+    "Hold the handles with palms up.",
+    "Curl your hands toward your shoulders with elbows pinned at your sides, without swinging, and squeeze at the top.",
+    "Lower with control."
+  ],
+  "difficulty": 25,
+  "is_mobility": false,
+  "mode": "reps"
+}

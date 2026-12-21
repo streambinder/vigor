@@ -1,0 +1,16 @@
+{
+  "name": "Pressa landmine in seminginocchio",
+  "instructions": [
+    "Inginocchiati con un ginocchio a terra tenendo il bilanciere",
+    "Spingi la barra in alto e in avanti dalla spalla",
+    "Mantieni il busto eretto per tutto il movimento",
+    "Cambia lato dopo aver completato le ripetizioni"
+  ],
+  "aliases": [
+    "landmine mezzo in ginocchio spinta"
+  ],
+  "sourceHash": {
+    "name": "0db37c4c0b8a0eb4e61c99dc6ecfdc8eb0ca69a743cdd7b171febb3527e53551",
+    "instructions": "0afee078451fbcc4dafc56e2060658f2526d300934bb455d8e251914e1c8e546"
+  }
+}

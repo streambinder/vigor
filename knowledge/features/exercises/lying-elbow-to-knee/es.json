@@ -1,0 +1,19 @@
+{
+  "name": "Codo a rodilla tumbado",
+  "instructions": [
+    "Túmbate boca arriba con las rodillas flexionadas y los pies planos en el suelo",
+    "Coloca las manos detrás de la cabeza con los codos apuntando hacia fuera",
+    "Activa los abdominales y eleva la parte superior del cuerpo del suelo, llevando el codo derecho hacia la rodilla izquierda",
+    "Al mismo tiempo, extiende la pierna derecha recta y elévala del suelo",
+    "Haz una pausa un momento, luego vuelve a la posición inicial",
+    "Repite el movimiento, esta vez llevando el codo izquierdo hacia la rodilla derecha y extendiendo la pierna izquierda",
+    "Continúa alternando lados durante el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "tumbado codo rodilla"
+  ],
+  "sourceHash": {
+    "name": "148cca7252d34e8a8f75225217e89425e070ae204abbcbc27bf3f2fff1e45d2c",
+    "instructions": "44d1d00efc38b0421d3846c3dd096d9829ff20928448da9d0f49d33c183c3c12"
+  }
+}

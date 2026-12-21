@@ -1,0 +1,17 @@
+{
+  "name": "Wirbelsäulendrehung sitzend",
+  "instructions": [
+    "Setze dich auf den Boden mit den Beinen vor dem Körper ausgestreckt",
+    "Beuge dein rechtes Knie und platziere deinen rechten Fuß außerhalb deines linken Oberschenkels",
+    "Platziere deine rechte Hand zur Unterstützung hinter dir",
+    "Drehe deinen Oberkörper nach rechts und drücke deinen linken Ellenbogen gegen dein rechtes Knie",
+    "Halte für 20-30 Sekunden, dann wechsle die Seiten"
+  ],
+  "aliases": [
+    "sitzend Wirbelsäule Drehung"
+  ],
+  "sourceHash": {
+    "name": "f716f39b65f47addbf78f686a588ef201769c552bcd6f79c41c36082f6ae0ed2",
+    "instructions": "b59d3a27f8b8da851c052864f8eb309dd58fa5713a214e7f5a78faab2a616338"
+  }
+}

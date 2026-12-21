@@ -1,0 +1,16 @@
+{
+  "name": "Rotação landmine",
+  "instructions": [
+    "Segure a barra com as duas mãos estendidas",
+    "Gire a barra de um quadril até acima da cabeça do lado oposto",
+    "Controle o arco do movimento",
+    "Reverta e repita"
+  ],
+  "aliases": [
+    "landmine rotação"
+  ],
+  "sourceHash": {
+    "name": "27af2524258d6193cacd9c2b2d9eeaffd6e6f3d0916bb8a77c026c9956ff7866",
+    "instructions": "0f2302687b602d34c6a3c60fecb3eca81f924f8305922ce5e6e733edaea80844"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "bodyweight-drop-jump-squat",
+  "name": "Bodyweight Drop Jump Squat",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "plyometric"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, chest up and core braced.",
+    "Lower into a squat by bending your knees and pushing your hips back, pushing your knees out over your toes.",
+    "Drive through your whole foot and jump up explosively, extending your hips, knees, and ankles.",
+    "While in mid-air, quickly bring your feet together.",
+    "Land softly on the balls of your feet and immediately drop back into a squat, knees out over your toes and chest up."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

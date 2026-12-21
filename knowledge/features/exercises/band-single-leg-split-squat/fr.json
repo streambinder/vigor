@@ -1,0 +1,17 @@
+{
+  "name": "Split squat à une jambe avec élastique",
+  "instructions": [
+    "Tiens-toi debout, pieds écartés à largeur de hanches, et place un élastique de musculation autour des chevilles, poitrine sortie et sangle abdominale gainée.",
+    "Fais un grand pas en avant avec le pied droit et un pas plus petit en arrière avec le pied gauche.",
+    "Plie les genoux et abaisse le corps jusqu'à ce que la cuisse droite soit parallèle au sol, en gardant le genou gauche légèrement au-dessus du sol et les genoux poussés vers l'extérieur au-dessus des orteils.",
+    "Pousse dans le talon droit pour revenir à la position de départ.",
+    "Répète de l'autre côté."
+  ],
+  "aliases": [
+    "élastique unilatéral jambe fendu squat"
+  ],
+  "sourceHash": {
+    "name": "be0b4463719bd7625d3d28c8f6278c41277ab31920f60730bd01ff9e545ce026",
+    "instructions": "cb64fdc58490e048228c205dacfb8220ae5ec1daae9b3dbcf924fab8a02f981c"
+  }
+}

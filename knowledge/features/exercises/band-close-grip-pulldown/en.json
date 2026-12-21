@@ -1,0 +1,33 @@
+{
+  "id": "band-close-grip-pulldown",
+  "name": "Band Close-Grip Pulldown",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Attach the band to a high anchor point, such as a pull-up bar or sturdy beam.",
+    "Stand facing the anchor and grab the band with an underhand grip, hands shoulder-width apart. Step back to create tension, keeping your feet hip-width apart.",
+    "Engage your core, keep your back straight, and lean back slightly as you pull the band down to your upper chest, squeezing your shoulder blades together.",
+    "Pause at the bottom and squeeze your lats, then slowly release the band back to the starting position."
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

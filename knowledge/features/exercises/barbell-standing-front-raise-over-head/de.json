@@ -1,0 +1,17 @@
+{
+  "name": "Stehendes Frontheben über Kopf mit Langhantel",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und halte eine Langhantel mit Obergriff vor deinen Oberschenkeln.",
+    "Halte deinen Rücken gerade und spanne deinen Core an.",
+    "Hebe die Langhantel langsam vor dem Körper, ohne das Gewicht zu schwingen, und halte deine Arme gerade und deine Handflächen nach unten.",
+    "Hebe weiter, bis die Langhantel etwas über Schulterhöhe ist.",
+    "Mache oben kurz eine Pause, dann senke die Langhantel langsam wieder zur Startposition ab."
+  ],
+  "aliases": [
+    "Langhantel stehend vorne Heben Kopf"
+  ],
+  "sourceHash": {
+    "name": "6b76c1ac5aa0cac014ba6675b5f5168219473e140b82356c0740c67a5fac4e21",
+    "instructions": "6196a610c582ef740148957c3a2f009edd9b5c8b5088e084833866f487d80627"
+  }
+}

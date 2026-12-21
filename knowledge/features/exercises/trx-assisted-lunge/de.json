@@ -1,0 +1,16 @@
+{
+  "name": "TRX Unterstützter Ausfallschritt",
+  "instructions": [
+    "Halte die TRX-Griffe auf Brusthöhe und halte deinen Oberkörper aufrecht.",
+    "Mache einen Schritt zurück in die Position eines rückwärtigen Ausfallschritts, wobei dein vorderes Knie über deinem Sprunggelenk bleibt.",
+    "Senke dich ab, indem du dein hinteres Knie gerade nach unten fallen lässt, bis es fast den Boden berührt.",
+    "Drücke über deine vordere Ferse, um zum Stehen zurückzukehren."
+  ],
+  "aliases": [
+    "trx unterstützt Ausfallschritt"
+  ],
+  "sourceHash": {
+    "name": "f9c69ebfe1ccf7e3ad84be57d084d711aa5da15019fd877e089d1b5d0fa88f86",
+    "instructions": "6950dcf341f851e798ec4965bb857c738ba3e63c2bf253947be6c54a2e4e8e01"
+  }
+}

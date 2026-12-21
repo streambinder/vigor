@@ -1,0 +1,35 @@
+{
+  "id": "band-romanian-deadlift",
+  "name": "Band Romanian Deadlift",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "glutes",
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Stand on the band holding the handles at your hips.",
+    "Keep your legs nearly straight with a soft knee bend.",
+    "Push your hips back with a flat back, hinging forward and lowering your hands close to your body.",
+    "Drive your hips forward to return and squeeze your glutes at lockout."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

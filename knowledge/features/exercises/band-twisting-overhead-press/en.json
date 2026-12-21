@@ -1,0 +1,35 @@
+{
+  "id": "band-twisting-overhead-press",
+  "name": "Band Twisting Overhead Press",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Push",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and place the band under your feet, bracing your core and squeezing your glutes.",
+    "Hold the band handles at shoulder height with your palms facing forward.",
+    "Press the band straight up overhead, fully extending your arms, while twisting your torso to one side and keeping your hips stable.",
+    "Pause for a moment at the top, then control the descent back to the starting position.",
+    "Repeat the press and twist on the opposite side, continuing to alternate sides."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

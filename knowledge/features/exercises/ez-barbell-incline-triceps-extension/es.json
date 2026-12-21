@@ -1,0 +1,17 @@
+{
+  "name": "Extensión de tríceps inclinada con barra EZ",
+  "instructions": [
+    "Coloca un banco inclinado en un ángulo de 45 grados.",
+    "Siéntate en el banco con la espalda contra la almohadilla y sujeta la barra EZ con un agarre prono.",
+    "Extiende totalmente los brazos por encima de la cabeza, manteniendo los codos cerca de la cabeza y apretando los tríceps en extensión completa.",
+    "Baja la barra detrás de la cabeza flexionando los codos, manteniendo los brazos superiores inmóviles.",
+    "Haz una pausa un momento y luego extiende los brazos de vuelta a la posición inicial con un regreso controlado."
+  ],
+  "aliases": [
+    "ez barra inclinado tríceps extensión"
+  ],
+  "sourceHash": {
+    "name": "54d736bdb6aab3cd151e5f978b17e041ef04bb27a71baa59bfd15c8299dd9dfe",
+    "instructions": "8b88b9d99143b3588d5898f0278a1388df0d145fe0278f7257d72ce02a10034b"
+  }
+}

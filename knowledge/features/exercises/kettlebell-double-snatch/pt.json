@@ -1,0 +1,17 @@
+{
+  "name": "Kettlebell Double Snatch",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, segurando um kettlebell em cada mão com os braços estendidos na frente das coxas.",
+    "Flexione levemente os joelhos e dobre para a frente pelo quadril, mantendo as costas retas e o peito alto.",
+    "Em um movimento explosivo, estenda os quadris, os joelhos e os tornozelos e, simultaneamente, puxe os kettlebells para cima em direção aos ombros, mantendo-os próximos ao corpo.",
+    "Conforme os kettlebells atingem o nível dos ombros, gire os punhos e empurre-os acima da cabeça, estendendo totalmente os braços para travar acima da cabeça.",
+    "Abaixe os kettlebells de volta à posição inicial."
+  ],
+  "aliases": [
+    "kettlebell duplo arranco"
+  ],
+  "sourceHash": {
+    "name": "28fc81e91b5af332aecb71d823cfafcfd435c627d9ca9f108254bcd0134479de",
+    "instructions": "31808af844d9c5e70e145f7212ed075a4c6f363566994bb03462a9309168d442"
+  }
+}

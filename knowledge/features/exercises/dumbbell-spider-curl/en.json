@@ -1,0 +1,31 @@
+{
+  "id": "dumbbell-spider-curl",
+  "name": "Dumbbell Spider Curl",
+  "equipment": [
+    "dumbbell",
+    "bench"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie face down on an incline bench.",
+    "Let your arms hang straight down, holding a dumbbell in each hand.",
+    "Curl the dumbbells toward your shoulders without swinging the weight.",
+    "Squeeze at the top, then lower with control."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

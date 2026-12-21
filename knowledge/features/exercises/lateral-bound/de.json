@@ -1,0 +1,13 @@
+{
+  "name": "Seitlicher Sprung",
+  "instructions": [
+    "Stehe auf einem Bein",
+    "Stoße dich seitlich ab und springe auf das gegenüberliegende Bein",
+    "Lande weich auf einem Bein",
+    "Springe sofort zurück"
+  ],
+  "sourceHash": {
+    "name": "27258a3664b49099683f5f4e7227230e958ae2cc973bdfb670f6f3260efe7fc3",
+    "instructions": "81f3dae285992805b868870def36d4c45cc16b928e9a4b15d4dacec30fe5be7d"
+  }
+}

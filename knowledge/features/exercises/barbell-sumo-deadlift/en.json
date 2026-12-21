@@ -1,0 +1,37 @@
+{
+  "id": "barbell-sumo-deadlift",
+  "name": "Barbell Sumo Deadlift",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "glutes",
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Stand with your feet wider than shoulder-width apart, toes pointing outwards.",
+    "Place a barbell on the ground in front of you, centered between your feet.",
+    "Bend your knees and lower your hips, pushing your knees out over your toes, keeping your back straight and chest up, to grip the barbell with an overhand grip.",
+    "Engage your core and drive through your heels to lift the barbell off the ground, extending your hips and knees simultaneously while keeping your chest up and back flat.",
+    "Push your hips forward and squeeze your glutes at lockout, then pause for a moment at the top.",
+    "Slowly lower the barbell back down to the starting position, maintaining control throughout the movement."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

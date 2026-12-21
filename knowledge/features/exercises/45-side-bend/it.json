@@ -1,0 +1,17 @@
+{
+  "name": "Piegamento laterale 45°",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle e le braccia distese dritte lungo i fianchi",
+    "Mantenendo la schiena dritta e il core contratto, fletti lentamente il busto da un lato, abbassando la mano verso il ginocchio",
+    "Fai una pausa per un momento in basso, poi torna lentamente alla posizione di partenza",
+    "Ripeti dall'altro lato",
+    "Continua alternando i lati per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "laterale flessione"
+  ],
+  "sourceHash": {
+    "name": "dae1833e959fe9d769b663736ae31fd9fe1bd365f93725209cd6aa888156b835",
+    "instructions": "fe3a8e0328207c2187c8529b8ccdac6c1dae768fcfb7cef0bcf58216d90c7019"
+  }
+}

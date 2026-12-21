@@ -1,0 +1,36 @@
+{
+  "id": "downward-dog",
+  "name": "Downward Dog",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "back",
+    "legs"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back",
+    "legs"
+  ],
+  "instructions": [
+    "Start on all fours with hands slightly in front of shoulders",
+    "Tuck your toes and lift your hips up and back, straightening your legs",
+    "Form an inverted V-shape with your body",
+    "Press your hands firmly into the floor and relax your head between your arms",
+    "Work on pressing your heels toward the floor to stretch your calves and hamstrings",
+    "Hold for 30-60 seconds, breathing deeply",
+    "Bend your knees and lower back down to release"
+  ],
+  "difficulty": 25,
+  "is_mobility": true,
+  "mode": "either"
+}

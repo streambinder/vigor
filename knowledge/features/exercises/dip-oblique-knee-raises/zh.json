@@ -1,0 +1,16 @@
+{
+  "name": "双杠腹斜肌提膝",
+  "instructions": [
+    "双臂伸直在双杠上支撑身体",
+    "将弯曲的膝盖向胸部一侧抬起",
+    "受控地放下",
+    "每次交替两侧"
+  ],
+  "aliases": [
+    "双杠臂屈伸 腹斜肌 膝 举"
+  ],
+  "sourceHash": {
+    "name": "5564bb63dfc574707860eb72b0bbeb2f22958f7e214d2e8b5f175df14bd25bda",
+    "instructions": "124940b49551c1bfcd464503595f4b3cdc4e2c37ea6b730aee0da72a67950049"
+  }
+}

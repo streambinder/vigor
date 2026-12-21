@@ -1,0 +1,29 @@
+{
+  "id": "lower-back-curl",
+  "name": "Lower Back Curl",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie flat on your stomach with your legs extended and your arms by your sides, keeping your elbows pinned at your sides.",
+    "Engage your glutes and hamstrings, and slowly lift your upper body off the ground, curling your back upwards.",
+    "Pause for a moment at the top and squeeze your glutes.",
+    "Slowly lower your upper body back down to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

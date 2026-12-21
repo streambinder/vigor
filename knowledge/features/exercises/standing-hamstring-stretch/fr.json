@@ -1,0 +1,16 @@
+{
+  "name": "Étirement des ischio-jambiers debout",
+  "instructions": [
+    "Placez un talon sur une surface surélevée",
+    "Gardez la jambe tendue et faites la charnière aux hanches",
+    "Tendez-vous vers les orteils",
+    "Tenez et changez de jambe"
+  ],
+  "aliases": [
+    "debout ischio-jambier étirement"
+  ],
+  "sourceHash": {
+    "name": "4c17d942cf0da75dbe8f09f8c2324924df4d62c91b080f137b45bbd24c2d9ade",
+    "instructions": "4c9794cd43d9ecf48545df8c91f7e98baa8330a4d4139a2cdb6d59ad076665ea"
+  }
+}

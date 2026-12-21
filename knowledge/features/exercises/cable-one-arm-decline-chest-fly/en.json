@@ -1,0 +1,37 @@
+{
+  "id": "cable-one-arm-decline-chest-fly",
+  "name": "Cable One Arm Decline Chest Fly",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "chest",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Attach a D-handle to a low pulley cable machine and set the bench to a decline angle.",
+    "Lie down on the bench with your head towards the machine and grab the handle with your right hand.",
+    "Extend your arm straight up above your chest, keeping a slight bend in your elbow.",
+    "With a controlled motion, lower your arm out to the side, controlling the stretch on the way down and keeping the slight elbow bend, until your hand is in line with your shoulder.",
+    "Pause for a moment, then reverse the motion and bring your arm back to the starting position, squeezing your chest at the top.",
+    "Repeat, then switch to your left arm and repeat the exercise."
+  ],
+  "difficulty": 80,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Supino declinado com barra EZ, pegada fechada e descida no rosto",
+  "instructions": [
+    "Deite-se em um banco declinado com a cabeça mais baixa que os pés",
+    "Segure a barra EZ com pegada fechada, palmas viradas uma para a outra",
+    "Estenda os braços retos para cima acima do peitoral, mantendo os cotovelos junto ao corpo",
+    "Abaixe a barra em direção à testa flexionando os cotovelos",
+    "Faça uma pausa por um momento e depois empurre a barra de volta para cima até a posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "ez barra declinado fechado pegada rosto press"
+  ],
+  "sourceHash": {
+    "name": "adb8a4ce81a1124672345801269b5dcf8b2c4cc455cb3a56ce9a1f8238ef7acc",
+    "instructions": "6efc48be7d8eb9a3d30edb29923abb03b203b83e6a71d7871ee1292aadbd490a"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Scott Press Haltères",
+  "instructions": [
+    "Assis sur un banc avec un haltère dans chaque main, paumes vers l'avant",
+    "Lever les haltères à hauteur des épaules, coudes fléchis et paumes vers l'avant",
+    "Pousser les haltères vers le haut jusqu'à ce que les bras soient complètement tendus",
+    "Faire une pause un instant en haut, puis redescendre lentement les haltères à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère scott développé"
+  ],
+  "sourceHash": {
+    "name": "47927313e4d97f620b6c25455b38a96ec8c4e026bbbd01375bbfb310f8beac59",
+    "instructions": "e4f1d2ecb7f10adb78a206b73d452fa298bf9f29f709ebe28dab6175357abbd6"
+  }
+}

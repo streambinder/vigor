@@ -1,0 +1,17 @@
+{
+  "name": "Relevé de genoux oblique suspendu",
+  "instructions": [
+    "Se suspendre à une barre de traction avec les bras complètement tendus et les paumes tournées vers l'extérieur",
+    "Engager la sangle abdominale et lever les genoux vers les pectoraux, en tournant le torse sur le côté en même temps",
+    "Faire une pause un instant en haut, puis descendre lentement les jambes pour revenir à la position de départ",
+    "Répéter de l'autre côté, en tournant le torse dans la direction opposée",
+    "Continuer en alternance de chaque côté pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "suspendu oblique genou élévation"
+  ],
+  "sourceHash": {
+    "name": "626e0573b4977da5fd0e8492e783ed391a0d390af33a1a92384d9788cfd507cc",
+    "instructions": "7e1de9bfa6c02e38c746b7a84940695a00467c8f43ce7013035dc1c6aaf4cb10"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "TRX Invertiertes Rudern",
+  "instructions": [
+    "Lege dich unter den TRX mit den Griffen über deiner Brust.",
+    "Greife die Griffe und strecke deinen Körper fast horizontal.",
+    "Ziehe deine Brust zu den Griffen hoch, halte deine Brust hoch und ziehe deine Schulterblätter zusammen.",
+    "Senke dich kontrolliert in die Startposition ab."
+  ],
+  "aliases": [
+    "trx umgekehrt Rudern"
+  ],
+  "sourceHash": {
+    "name": "ce5b48ff4ee67c3c12814d7ef0bace49a5a6f819330699c0042be52dffe57e87",
+    "instructions": "39f13b24ffed7f78b1bc5d0ad059787650420de7640fafe3a8735c661b8d2ddb"
+  }
+}

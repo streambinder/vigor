@@ -1,0 +1,19 @@
+{
+  "name": "Kickback per tricipiti ai cavi",
+  "instructions": [
+    "Mettiti in piedi di fronte a una macchina ai cavi con i piedi larghezza spalle",
+    "Tieni la maniglia del cavo con la mano destra e fai un passo indietro per creare tensione nel cavo",
+    "Fletti leggermente le ginocchia e fletti le anche in avanti, mantenendo la schiena dritta",
+    "Mantieni il braccio vicino al corpo e il gomito flesso a un angolo di 90 gradi",
+    "Distendi l'avambraccio all'indietro, distendendo completamente il braccio",
+    "Fai una pausa per un momento, poi torna lentamente alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato, poi cambia lato"
+  ],
+  "aliases": [
+    "cavo kickback"
+  ],
+  "sourceHash": {
+    "name": "2c407b72bc9bd3cbe0aadbd1dd46d4c975e13fdf48449d48bdf9ab9e1cc29a93",
+    "instructions": "385b8a75447763f09438ff2e403c40b2509cfdd9ce64820a47c70eebf46b0fd3"
+  }
+}

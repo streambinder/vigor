@@ -1,0 +1,20 @@
+{
+  "name": "Burpee com halteres",
+  "instructions": [
+    "Comece em pé com os pés afastados na largura dos ombros e um haltere em cada mão",
+    "Abaixe o corpo para uma posição de agachamento, colocando os halteres no chão na frente de você",
+    "Jogue os pés para trás para uma posição de flexão de braço, mantendo o corpo em linha reta",
+    "Faça uma flexão de braço, flexionando os cotovelos e abaixando o peitoral em direção ao chão",
+    "Salte com os pés de volta em direção às mãos, pousando em uma posição de agachamento",
+    "Levante-se explosivamente, tirando os halteres do chão e levando-os aos ombros",
+    "Empurre os halteres acima da cabeça, estendendo totalmente os braços",
+    "Abaixe os halteres de volta aos ombros e repita toda a sequência pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter burpee"
+  ],
+  "sourceHash": {
+    "name": "31b0f58b3b4ff0ce3fa9be768dfb494398b5ad7881450adba9b400799490f986",
+    "instructions": "6f19c1d148a249109ba14a93d9a4d6f7ff7cce3242567e8d57453041291ba267"
+  }
+}

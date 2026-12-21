@@ -1,0 +1,16 @@
+{
+  "name": "Peso muerto rumano con landmine",
+  "instructions": [
+    "Sujeta el extremo de la barra con ambas manos y ponte de pie erguido.",
+    "Haz bisagra de cadera, llevando los glúteos atrás con la espalda plana.",
+    "Baja la barra manteniéndola cerca del cuerpo y la espalda plana.",
+    "Lleva las caderas adelante para ponerte de pie, apretando los glúteos en el bloqueo."
+  ],
+  "aliases": [
+    "landmine rumano peso muerto"
+  ],
+  "sourceHash": {
+    "name": "80eb2e8b23aa450b9a22e1343addaae339266a28789a807d270e94e89fdb4ca7",
+    "instructions": "7db7dbd110d5d1066016cbad9a190670399df1ff907370f14538f5e209a7b5fd"
+  }
+}

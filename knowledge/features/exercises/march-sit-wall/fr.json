@@ -1,0 +1,17 @@
+{
+  "name": "Chaise au mur avec marche",
+  "instructions": [
+    "Debout, dos contre un mur et pieds écartés à largeur de hanches",
+    "Glissez lentement le dos le long du mur jusqu'à ce que les genoux soient pliés à un angle de 90 degrés",
+    "Décollez le pied droit du sol et amenez le genou vers les pectoraux",
+    "Reposez le pied droit et décollez le pied gauche du sol en amenant le genou vers les pectoraux",
+    "Continuez en alternance entre le pied droit et le pied gauche pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "marche assis mur"
+  ],
+  "sourceHash": {
+    "name": "ce36b3891f200c7b538a500faf83a6c60f93cdc3ca3eafba5f00be1205893065",
+    "instructions": "9cfdfed3f9743da456472dbfa75839f5b544b1459ce4a9bfdcf7950285efc213"
+  }
+}

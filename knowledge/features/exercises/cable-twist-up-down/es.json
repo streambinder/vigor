@@ -1,0 +1,18 @@
+{
+  "name": "Giro en polea (arriba-abajo)",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, de cara a la máquina de polea",
+    "Sujeta el agarre de la polea con ambas manos al frente del pecho, manteniendo los brazos ligeramente flexionados",
+    "Activa el core y gira lentamente el torso hacia un lado, manteniendo las caderas y las piernas estables",
+    "Pausa un momento al final de la rotación, luego vuelve lentamente a la posición inicial",
+    "Repite la rotación hacia el lado opuesto",
+    "Continúa alternando lados durante el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "polea giro arriba abajo"
+  ],
+  "sourceHash": {
+    "name": "4fed6872d78817ed595429c068854fc8e9593d586c30f434897dc28f544cac18",
+    "instructions": "6f11a035ed0ec884e5e351e398b0a2d6d596927d231862700a15dcd30d965e4c"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Flexão de Braço Inclinada com Pegada Fechada",
+  "instructions": [
+    "Coloque as mãos em uma superfície elevada, como um banco ou step, um pouco mais afastadas do que a largura dos ombros.",
+    "Estenda as pernas atrás de você, apoiando-se na parte anterior dos pés, com o corpo formando uma linha reta da cabeça aos calcanhares.",
+    "Desça o peitoral em direção à superfície elevada dobrando os cotovelos, mantendo-os junto ao corpo.",
+    "Faça uma pausa por um momento na parte inferior, depois empurre-se de volta à posição inicial estendendo os braços."
+  ],
+  "aliases": [
+    "inclinado fechado pegada empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "9149b0b59439ab95b003ea53aa20a0b7aa6c70f9b7567bb1f2bd6b40a28ad616",
+    "instructions": "e5595879219c2546f3602e0589963864b80b59246f0d8bf1f0d4b9dc6dc43cdc"
+  }
+}

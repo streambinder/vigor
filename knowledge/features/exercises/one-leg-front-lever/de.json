@@ -1,0 +1,16 @@
+{
+  "name": "Front Lever mit einem Bein",
+  "instructions": [
+    "Hänge an einer Stange und ziehe dich in die Front-Lever-Position",
+    "Strecke ein Bein vollständig, während du das andere zur Brust angezogen hältst",
+    "Halte den Rücken parallel zum Boden",
+    "Halte für die vorgegebene Zeit"
+  ],
+  "aliases": [
+    "ein Bein vorne Maschine"
+  ],
+  "sourceHash": {
+    "name": "d4311917ba174235fec65b2f6917068f85c2e4a50ddee33238239583bfe9b810",
+    "instructions": "20e4ad712c1633be8f8b66e6d909d85edb8cf4e2c429682c257cfa8475851fd9"
+  }
+}

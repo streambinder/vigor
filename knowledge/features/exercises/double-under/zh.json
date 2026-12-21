@@ -1,0 +1,13 @@
+{
+  "name": "双摇",
+  "instructions": [
+    "快速摆动绳子，使其在每次跳跃时从脚下通过两次",
+    "跳得比单摇略高",
+    "保持手臂靠近身体",
+    "保持节奏"
+  ],
+  "sourceHash": {
+    "name": "428d33e95654df72208255460d9b6588cfc954c27ccb017ab316c87c3130c231",
+    "instructions": "c190824daef223fd943872e90ae83e538b9fd2264dadff539b3cb3a26b71eee6"
+  }
+}

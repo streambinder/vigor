@@ -1,0 +1,16 @@
+{
+  "name": "TRX Hip Press",
+  "instructions": [
+    "Lege dich auf den Rücken mit den Fersen in den TRX-Schlaufen",
+    "Drücke über die Fersen, um die Hüften zu heben",
+    "Bilde eine gerade Linie von den Schultern zu den Knien",
+    "Senke dich kontrolliert ab"
+  ],
+  "aliases": [
+    "trx Hüfte Drücken"
+  ],
+  "sourceHash": {
+    "name": "23db44fca242eb4108b42b9ac43b962a60faa2c787f05b060f5db49a4d6c8665",
+    "instructions": "39f48217bc71b69c1898e7826da33841c630e196b3ca56a8697445c229710790"
+  }
+}

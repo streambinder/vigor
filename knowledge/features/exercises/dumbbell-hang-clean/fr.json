@@ -1,0 +1,16 @@
+{
+  "name": "Épaulé suspendu avec haltères",
+  "instructions": [
+    "Tenez les haltères en position suspendue.",
+    "Poussez de façon explosive avec vos hanches en faisant un shrug et en tirant les haltères jusqu'à vos épaules.",
+    "Recevez-les en position front rack avec les coudes hauts.",
+    "Revenez en position suspendue et répétez."
+  ],
+  "aliases": [
+    "haltère suspension épaulé"
+  ],
+  "sourceHash": {
+    "name": "713543c59d27592087c9e002b83cfed439151a8d9ea4b178ecea7b1c6d18a84c",
+    "instructions": "0ba8eea03fdef50a35c5769080c4ceba49dbac4d18b1fe0417023f8a7cdf42eb"
+  }
+}

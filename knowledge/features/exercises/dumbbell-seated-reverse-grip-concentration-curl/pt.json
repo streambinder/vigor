@@ -1,0 +1,18 @@
+{
+  "name": "Rosca concentrada sentado com haltere e pegada inversa",
+  "instructions": [
+    "Sente-se em um banco com os pés retos no chão e segure um haltere em uma mão, com a palma virada para cima.",
+    "Apoie o cotovelo na parte interna da coxa, logo acima do joelho.",
+    "Mantendo o braço parado, expire e faça a rosca com o haltere em direção ao ombro sem balançar o peso.",
+    "Faça uma pausa por um momento no topo, contraindo o bíceps.",
+    "Inspire e abaixe lentamente o haltere de volta à posição inicial.",
+    "Troque de braço e repita."
+  ],
+  "aliases": [
+    "halter sentado inverso pegada concentração rosca"
+  ],
+  "sourceHash": {
+    "name": "5d598afc340acba67c8b2bf115cd4cad5ee1fab3c9ccf26ec047228acc7b732b",
+    "instructions": "df885922dfffd7537edca4038dbc268a7318b05e94e5fac1bfd0b3dd3f99f7b5"
+  }
+}

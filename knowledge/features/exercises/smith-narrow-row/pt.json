@@ -1,0 +1,16 @@
+{
+  "name": "Remada fechada na máquina Smith",
+  "instructions": [
+    "Ajuste a altura do assento e posicione-se na máquina com os pés apoiados no chão.",
+    "Segure as manoplas com pegada por cima, um pouco mais fechada que a largura dos ombros.",
+    "Mantenha as costas retas e o peito alto enquanto puxa as manoplas em direção ao corpo, contraindo as escápulas uma contra a outra.",
+    "Faça uma pausa por um momento no pico do movimento, depois solte lentamente as manoplas de volta à posição inicial."
+  ],
+  "aliases": [
+    "smith fechado remada"
+  ],
+  "sourceHash": {
+    "name": "ee927c04e4f07a5cb581d6b76c6010c47201200304e681f7a54725165d690e19",
+    "instructions": "eed7d11667dbc0be74dc29f70ab8d92d7092ed967711b8ada3aa1d8bbf1bf9d0"
+  }
+}

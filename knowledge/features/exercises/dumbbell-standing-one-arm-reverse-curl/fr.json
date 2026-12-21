@@ -1,0 +1,17 @@
+{
+  "name": "Curl inversé debout à un bras avec haltère",
+  "instructions": [
+    "Se tenir debout, dos droit, pieds écartés à largeur d'épaules, et tenir un haltère dans une main en prise en pronation.",
+    "Garder le bras complètement tendu et près du corps, paume vers le bas et coude près du corps.",
+    "Faire lentement un curl avec l'haltère vers l'épaule sans balancer le poids, en gardant le haut du bras immobile.",
+    "Faire une pause un instant en haut et contracter fort, puis descendre lentement l'haltère jusqu'à la position de départ.",
+    "Passer à l'autre bras et répéter."
+  ],
+  "aliases": [
+    "haltère debout un bras inversé curl"
+  ],
+  "sourceHash": {
+    "name": "0f7f3a383f8024d08603926293722b5c02b8a212f02bf03e841840aac67e0784",
+    "instructions": "4d87f6a896d96ba7154c01e8155c054eecae698849217effd5668e17be56f60a"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Schulterheben an der Hebelmaschine",
+  "instructions": [
+    "Stelle die Sitzhöhe ein und positioniere dich auf der Hebelmaschine mit deinem Rücken gegen das Polster.",
+    "Greife die Griffe mit einem Obergriff und halte gerade Arme.",
+    "Halte deinen Rücken gerade und hebe deine Schultern gerade nach oben zu deinen Ohren, so hoch wie möglich, ohne sie zu rollen.",
+    "Halte die Anspannung oben einen Moment und kontrolliere dann das Absenken, während du deine Schultern langsam zurück zur Startposition senkst."
+  ],
+  "aliases": [
+    "Maschine Schulterheben"
+  ],
+  "sourceHash": {
+    "name": "e6ff648503ee9373eaf25a292cc125bb6d3c60d03a27ec9cbb42dc4a59b0d438",
+    "instructions": "6ad98857a7bc21642caeae6e077242358b3b4bd155a3c546ae90518e0233ceb3"
+  }
+}

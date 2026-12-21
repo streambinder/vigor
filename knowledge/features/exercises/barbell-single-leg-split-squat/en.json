@@ -1,0 +1,36 @@
+{
+  "id": "barbell-single-leg-split-squat",
+  "name": "Barbell Single Leg Split Squat",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Lunge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a barbell across your upper back, chest up and core braced.",
+    "Take a large step forward with one leg, keeping your torso upright.",
+    "Lower your body by bending your front knee and hip, pushing your knee out over your toes and keeping your back leg straight.",
+    "Continue lowering until your front thigh is parallel to the ground.",
+    "Pause for a moment, then push through your front heel to return to the starting position. Switch legs after your repetitions."
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

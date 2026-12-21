@@ -1,0 +1,16 @@
+{
+  "name": "Rotazione interna ai cavi",
+  "instructions": [
+    "Imposta il cavo all'altezza del gomito",
+    "Mettiti di lato tenendolo con la mano interna",
+    "Mantieni il gomito lungo il fianco e ruota l'avambraccio attraverso il corpo",
+    "Controlla il ritorno e cambia lato"
+  ],
+  "aliases": [
+    "cavo interno rotazione"
+  ],
+  "sourceHash": {
+    "name": "a367516fd00f7bdd079fb52a21db77651fd4d369698e4c1ac2c62aa19e0b1a3e",
+    "instructions": "6ebdbceb8bc12a89503270e2887a0e54ef1043c029d86085196e46b0d23d3cd4"
+  }
+}

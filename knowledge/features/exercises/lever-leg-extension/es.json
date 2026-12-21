@@ -1,0 +1,18 @@
+{
+  "name": "Extensión de piernas en máquina de palanca",
+  "instructions": [
+    "Ajusta la altura del asiento y el respaldo de la máquina a tu cuerpo.",
+    "Siéntate en la máquina con la espalda contra el respaldo y los pies en la almohadilla para pies.",
+    "Agarra los agarres o las barras laterales para mayor estabilidad.",
+    "Extiende las piernas hacia adelante estirando las rodillas, levantando el peso.",
+    "En extensión total, aprieta los cuádriceps sin hiperextender en la parte superior, y pausa por un momento.",
+    "Baja lentamente el peso de vuelta a la posición inicial, controlando el descenso."
+  ],
+  "aliases": [
+    "máquina pierna extensión"
+  ],
+  "sourceHash": {
+    "name": "eb369562587a5ae1107334fc2ba7848fa77fc91abc2e1e11e83b4c8c6bb27a72",
+    "instructions": "1446d3f01c2b01e5f685932eaf771b60c83182e320e4839c9e30ffba8eb95296"
+  }
+}

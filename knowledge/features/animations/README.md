@@ -16,19 +16,19 @@ the rig, unsorted or out-of-range key phases, non-unit
 quaternions, an unknown prop, and an exercise identifier that
 is not in the catalog. A failed validation fails the build.
 
-The builder set lives under `recipes/`: `engine.py` holds the
-shared construction machinery (rest-pose constants, the rigid
-trunk frame, the phase solver, the document emitter),
+The shared machinery lives under `recipes/`: `engine.py`
+holds the construction machinery (rest-pose constants, the
+rigid trunk frame, the phase solver, the document emitter),
 `emit_frames.py` turns solved positions into the animation
-document, one module per exercise holds that exercise's
-builder, named after the exercise identifier with hyphens
-replaced by underscores, and the family builders shared by
-several exercises live in the generic modules (`standing.py`,
-`hinge.py`, `lying.py`, `hanging.py`, `upright.py`). The
-orchestration (`build.py`, `generate.py`) and the model
-library (`rig.py`) live beside `recipes/`.
-`build.py` discovers builders from `exercises.json`:
-an exercise without a recipe module produces no document,
+document, and the family builders shared by several exercises
+live in the generic modules (`standing.py`, `hinge.py`,
+`lying.py`, `hanging.py`, `upright.py`). One recipe per
+exercise lives in the exercise folder, at
+`../exercises/<id>/motion/<module>.py`, beside its canonical
+`en.json` record. The orchestration (`build.py`,
+`generate.py`) and the model library (`rig.py`) live beside
+`recipes/`. `build.py` discovers recipes from the exercise
+folders: an exercise without a recipe produces no document,
 and the consumer falls back to that exercise's reference
 media. `rig.py` holds the shared rig math (model loading,
 rest pose, quaternions, IK, swing rotations) and

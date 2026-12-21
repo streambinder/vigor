@@ -1,0 +1,33 @@
+{
+  "id": "resistance-band-seated-shoulder-press",
+  "name": "Resistance Band Seated Shoulder Press",
+  "equipment": [
+    "resistance band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Sit on a chair or bench with your back straight and feet flat on the ground, bracing your core and squeezing your glutes.",
+    "Hold the resistance band with both hands, palms facing forward, and bring it up to shoulder level.",
+    "Press the band straight up overhead, extending your arms fully.",
+    "Pause for a moment at the top, then control the descent as you slowly lower the band back down to shoulder level."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

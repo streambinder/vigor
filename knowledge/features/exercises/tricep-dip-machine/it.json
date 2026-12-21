@@ -1,0 +1,16 @@
+{
+  "name": "Dip alla macchina per tricipiti",
+  "instructions": [
+    "Siediti nella macchina per dip con le mani sulle maniglie.",
+    "Spingi le maniglie in basso, mantenendo i gomiti diretti all'indietro mentre li estendi.",
+    "Controlla la fase negativa.",
+    "Torna alla partenza."
+  ],
+  "aliases": [
+    "tricipiti dip macchina"
+  ],
+  "sourceHash": {
+    "name": "e75dbda37e2aac2a4053d863e66e131953f394423a24df2551e3b2acc76aae4a",
+    "instructions": "45050b6d33169217105fdf4c7fe6da6f1d361dcc5a12cb96ac2fff35a6ec3e14"
+  }
+}

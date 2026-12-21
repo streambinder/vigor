@@ -1,0 +1,17 @@
+{
+  "name": "Archer-Rudern an Ringen",
+  "instructions": [
+    "Stelle die Ringe auf Brusthöhe ein.",
+    "Ziehe mit einem Arm, während sich der andere nach außen streckt, und halte deine Brust aufrecht.",
+    "Drehe deinen Körper leicht zum arbeitenden Arm und ziehe deine Schulterblätter oben zusammen.",
+    "Kontrolliere die Rückkehr zur Startposition.",
+    "Wechsle die Seiten abwechselnd."
+  ],
+  "aliases": [
+    "Ring archer Rudern"
+  ],
+  "sourceHash": {
+    "name": "2fcd9fe5757bc54f13c0bce4ad7ff787b20977f1b811024629d5429d5b258962",
+    "instructions": "739294cd4a3e62b0a2b357695d5b20e19179a152a0fb54924ebb96651dea6b7a"
+  }
+}

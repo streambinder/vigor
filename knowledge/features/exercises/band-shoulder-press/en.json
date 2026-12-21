@@ -1,0 +1,35 @@
+{
+  "id": "band-shoulder-press",
+  "name": "Band Shoulder Press",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms",
+    "core",
+    "back"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, place the band under your feet, brace your core and squeeze your glutes.",
+    "Hold the band with your palms facing forward and raise your hands to shoulder height, elbows bent.",
+    "Press the band straight up overhead, fully extending your arms.",
+    "Pause for a moment at the top, then lower slowly with control back to shoulder height."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

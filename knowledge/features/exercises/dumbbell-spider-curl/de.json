@@ -1,0 +1,16 @@
+{
+  "name": "Spider Curl mit Kurzhanteln",
+  "instructions": [
+    "Liege mit dem Gesicht nach unten auf einer Schrägbank.",
+    "Lasse deine Arme gerade nach unten hängen und halte eine Kurzhantel in jeder Hand.",
+    "Curle die Kurzhanteln zu deinen Schultern, ohne das Gewicht zu schwingen.",
+    "Spanne oben an und senke dann kontrolliert ab."
+  ],
+  "aliases": [
+    "Kurzhantel spider Curl"
+  ],
+  "sourceHash": {
+    "name": "f6a6b2d92d150e316f2df6595cb65ce1bedb374d997cf8848fb7a3b1ab5858ad",
+    "instructions": "e853ab714851ab9c13526dc4d0421d58c25af92d95986b0145b988a48aeccfe7"
+  }
+}

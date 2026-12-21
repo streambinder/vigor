@@ -1,0 +1,17 @@
+{
+  "name": "Sumo-Kniebeuge an der Smith-Maschine",
+  "instructions": [
+    "Richte die Smith-Maschine mit der Langhantel auf Hüfthöhe ein.",
+    "Stehe mit deinen Füßen weiter als schulterbreit auseinander, die Zehen nach außen zeigend, und positioniere dich unter der Langhantel, wobei sie auf deinem oberen Rücken und deinen Schultern liegt.",
+    "Spanne deinen Core an und halte deine Brust raus, während du dich in eine Kniebeuge absenkst, deine Hüften nach hinten drückst, deine Knie beugst und deine Knie über deine Zehen nach außen drückst.",
+    "Senke dich ab, bis deine Oberschenkel parallel zum Boden sind oder so tief, wie du bequem gehen kannst.",
+    "Halte unten einen Moment inne und drücke dann über deinen ganzen Fuß, um zur Startposition zurückzukehren."
+  ],
+  "aliases": [
+    "smith sumo Kniebeuge"
+  ],
+  "sourceHash": {
+    "name": "667574853cdeb49e83832b60ec1893e37af7c5a6af468babbc6ea61831297dc7",
+    "instructions": "25aecfc4cfd78078edde55e971ebb9bbbe9f26e9ec55f10c49b075693472c012"
+  }
+}

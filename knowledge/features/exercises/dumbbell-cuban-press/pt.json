@@ -1,0 +1,17 @@
+{
+  "name": "Desenvolvimento cubano com halteres",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, segurando um haltere em cada mão na altura dos ombros com as palmas viradas para baixo",
+    "Mantendo o core contraído e os cotovelos levemente flexionados, empurre os halteres para cima e acima da cabeça até os braços ficarem totalmente estendidos",
+    "Gire os punhos para que as palmas das mãos fiquem viradas para a frente",
+    "Abaixe lentamente os halteres de volta à posição inicial, girando os punhos de volta à posição inicial ao fazer isso",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter cuban press"
+  ],
+  "sourceHash": {
+    "name": "26dcd18e4b794e0020a17c45c8a7d58a3f208383adbe0319e80f89d3e34823fc",
+    "instructions": "2396e04eac2b8df0df892baa4d5c19d2e6ec23eb3b611fe8dd1c2982dbba526e"
+  }
+}

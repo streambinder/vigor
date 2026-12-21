@@ -1,0 +1,16 @@
+{
+  "name": "Rotation externe avec élastique",
+  "instructions": [
+    "Tenir l'élastique au niveau du coude, bras le long du corps",
+    "Coude fléchi à 90 degrés",
+    "Tourner l'avant-bras vers l'extérieur contre la résistance",
+    "Revenir de façon contrôlée"
+  ],
+  "aliases": [
+    "élastique externe rotation"
+  ],
+  "sourceHash": {
+    "name": "efa901439d40e39936abcbbbdebdee22c8ffdd3c644fa96c6efc69c3b0489f34",
+    "instructions": "fccedb7ee7adcc3a40e5caa554204d38075014a6f1ed6988dcad6bc9b1f93bdc"
+  }
+}

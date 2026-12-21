@@ -1,0 +1,33 @@
+{
+  "id": "deep-squat-hold",
+  "name": "Deep Squat Hold",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "isometric"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Squat down as deep as possible, keeping your chest up and core braced.",
+    "Hold at the bottom with your elbows inside your knees.",
+    "Gently push your knees out over your toes.",
+    "Hold for an extended time."
+  ],
+  "difficulty": 15,
+  "is_mobility": true,
+  "mode": "duration"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "bodyweight-incline-side-plank",
+  "name": "Bodyweight Incline Side Plank",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "isometric"
+  ],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Lie on your side with your legs extended and stacked on top of each other.",
+    "Place your forearm on the ground directly below your shoulder, with your elbow bent at a 90-degree angle.",
+    "Engage your core, squeeze your glutes, and lift your hips off the ground, creating a straight line from your head to your feet.",
+    "Hold this position without letting your hips sag.",
+    "Lower your hips back down to the ground and repeat on the other side."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "duration"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Superman Liegestütz",
+  "instructions": [
+    "Beginne in einem hohen Plank mit deinen Händen etwas weiter als schulterbreit auseinander, Füße zusammen und deinem Körper in einer geraden Linie.",
+    "Spanne deinen Core an und senke deinen Körper zum Boden ab, wobei deine Ellenbogen eng am Körper bleiben.",
+    "Hebe beim Absenken gleichzeitig deinen rechten Arm und dein linkes Bein vom Boden ab und strecke sie gerade aus.",
+    "Mache oben kurz eine Pause und senke dann Arm und Bein wieder ab, während du dich zurück zur Startposition hochdrückst.",
+    "Wiederhole die Bewegung, hebe diesmal deinen linken Arm und dein rechtes Bein und fahre abwechselnd auf beiden Seiten fort."
+  ],
+  "aliases": [
+    "superman Drücken hoch"
+  ],
+  "sourceHash": {
+    "name": "b884615baff2dd4eb4487aa647829905bdd1c58338070cae64bb9d6ff7354ee2",
+    "instructions": "211b12b3824fbf411f62faa4ecf8d063df5192334b2b7f5ab7dad13e06a1d1ad"
+  }
+}

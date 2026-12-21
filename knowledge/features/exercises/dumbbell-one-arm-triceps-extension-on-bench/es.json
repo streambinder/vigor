@@ -1,0 +1,17 @@
+{
+  "name": "Extensión de tríceps a un brazo con mancuerna (en banco)",
+  "instructions": [
+    "Siéntate en un banco con la espalda recta y los pies planos en el suelo.",
+    "Mantén una mancuerna en una mano y coloca la otra mano en el banco como apoyo.",
+    "Eleva la mancuerna por encima de la cabeza, manteniendo el brazo superior cerca de la cabeza y el codo apuntando hacia adelante.",
+    "Baja la mancuerna detrás de la cabeza flexionando el codo, controlando el regreso y manteniendo el brazo superior inmóvil.",
+    "Extiende el brazo de nuevo hacia arriba, estirando totalmente el codo y apretando los tríceps en extensión completa, luego cambia de brazo."
+  ],
+  "aliases": [
+    "mancuerna un brazo tríceps extensión banco"
+  ],
+  "sourceHash": {
+    "name": "c002634cff1ccc03f541d60e847288c8d85a6b53c87b0055bdc1a772f48938ac",
+    "instructions": "85658e272d860bec8499c070a46f3424304531364f669bede3ef3f28b5c12f24"
+  }
+}

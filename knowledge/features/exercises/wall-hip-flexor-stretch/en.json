@@ -1,0 +1,28 @@
+{
+  "id": "wall-hip-flexor-stretch",
+  "name": "Wall Hip Flexor Stretch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Stretch"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Kneel in lunge with rear foot against wall",
+    "Drive hips forward",
+    "Increase stretch by squeezing glute",
+    "Hold and switch sides"
+  ],
+  "difficulty": 35,
+  "is_mobility": true,
+  "mode": "duration"
+}

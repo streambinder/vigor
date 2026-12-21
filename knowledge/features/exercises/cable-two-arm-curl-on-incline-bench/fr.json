@@ -1,0 +1,17 @@
+{
+  "name": "Curl à la poulie à deux bras sur banc incliné",
+  "instructions": [
+    "Asseyez-vous sur un banc incliné, dos contre le coussin et pieds à plat au sol.",
+    "Saisissez les poignées de la poulie en prise en supination, paumes vers le haut, bras complètement tendus.",
+    "En gardant les bras immobiles et les coudes près du corps, expirez et amenez les poignées vers les épaules sans balancer, en contractant les biceps.",
+    "Faites une pause un instant en haut du mouvement, en contractant fort les biceps.",
+    "Inspirez et descendez lentement les poignées jusqu'à la position de départ, en tendant complètement les bras."
+  ],
+  "aliases": [
+    "poulie deux bras curl incliné banc"
+  ],
+  "sourceHash": {
+    "name": "2e521844d075a870e10bdf87818e9647f5e90b67656dbd96e34c59330b48e7ba",
+    "instructions": "9df74ce9570080e01147fd5397701af1541cb96944c95e0d42986b8bcc71dc9a"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "band-external-rotation",
+  "name": "Band External Rotation",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Rotation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back"
+  ],
+  "instructions": [
+    "Hold band at elbow with arm at side",
+    "Elbow bent 90 degrees",
+    "Rotate forearm outward against resistance",
+    "Return with control"
+  ],
+  "difficulty": 20,
+  "is_mobility": true,
+  "mode": "either"
+}

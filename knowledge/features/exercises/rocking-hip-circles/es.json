@@ -1,0 +1,17 @@
+{
+  "name": "Círculos oscilantes de cadera",
+  "instructions": [
+    "Empieza a cuatro patas con las manos bajo los hombros y las rodillas bajo las caderas",
+    "Manteniendo los brazos estables, empieza a hacer círculos con las caderas",
+    "Muévete hacia adelante, hacia un lado, hacia atrás y alrededor en un movimiento circular suave",
+    "Haz círculos en una dirección y luego invierte",
+    "Mantén el core activado y los movimientos controlados en todo momento"
+  ],
+  "aliases": [
+    "balanceo cadera círculos"
+  ],
+  "sourceHash": {
+    "name": "c0c0086320232e05e918ffe699c3fa22b6a3bc3d9167c48b2ab8d1b6fc0114fa",
+    "instructions": "40b40745fd4ef814cf469de37ba9434fff5a298ff15ff5a6bd5afc926981ab1e"
+  }
+}

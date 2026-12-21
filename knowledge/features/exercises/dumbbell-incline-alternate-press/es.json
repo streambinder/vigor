@@ -1,0 +1,18 @@
+{
+  "name": "Press inclinado alterno con mancuernas",
+  "instructions": [
+    "Siéntate en un banco inclinado con una mancuerna en cada mano, apoyadas en tus muslos",
+    "Recuéstate en el banco y usa tus muslos para ayudar a levantar las mancuernas a la altura de los hombros, palmas hacia adelante",
+    "Una vez a la altura de los hombros, gira tus muñecas para que las palmas de tus manos miren hacia adelante",
+    "Empuja las mancuernas hacia arriba con el pecho y los hombros, extendiendo los brazos totalmente",
+    "Baja las mancuernas de vuelta a la posición inicial, manteniendo los codos ligeramente flexionados",
+    "Repite el número deseado de repeticiones, alternando los brazos"
+  ],
+  "aliases": [
+    "mancuerna inclinado alternado press"
+  ],
+  "sourceHash": {
+    "name": "d6dfce788ac85960e4b908b74c8490a358230b44af87f0752d3ad2c7aac32d96",
+    "instructions": "b0cfc49fda2fd1bfdecb8a9ca4f1da5755624fb75bf4e3733fb383524026b105"
+  }
+}

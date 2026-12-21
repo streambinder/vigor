@@ -1,0 +1,37 @@
+{
+  "id": "dumbbell-deadlift",
+  "name": "Dumbbell Deadlift",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs",
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "core",
+    "back",
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, toes pointing forward.",
+    "Hold a dumbbell in each hand, palms facing your body, arms extended downwards.",
+    "Push your hips back and bend at your hips and knees, lowering the dumbbells close to your legs towards the ground while keeping your back flat and straight.",
+    "Push through your heels and extend your hips and knees, lifting the dumbbells back up to the starting position and squeezing your glutes at the top."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

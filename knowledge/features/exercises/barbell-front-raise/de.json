@@ -1,0 +1,16 @@
+{
+  "name": "Frontheben mit Langhantel",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander.",
+    "Halte eine Langhantel vor deinen Oberschenkeln mit einem Obergriff.",
+    "Halte deine Arme gerade und hebe die Langhantel ohne Schwingen nach vorne und oben, bis sie Schulterhöhe erreicht.",
+    "Mache oben einen Moment Pause und senke die Langhantel dann langsam wieder in die Startposition ab."
+  ],
+  "aliases": [
+    "Langhantel vorne Heben"
+  ],
+  "sourceHash": {
+    "name": "dc39b5bf19b221b2cd6551769da7651e17a3af9037aa29cd8736bedcb1a85e85",
+    "instructions": "de583a1a78ea29c04fdd974e58ffa6ae02c92e5636910aea51d51d2d20f2bf76"
+  }
+}

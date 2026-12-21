@@ -1,0 +1,16 @@
+{
+  "name": "Remo en anillas",
+  "instructions": [
+    "Coloca las anillas a la altura de la cintura.",
+    "Agarra las anillas e inclínate hacia atrás con el cuerpo recto y el pecho erguido.",
+    "Tira del pecho hacia las anillas, apretando los omóplatos.",
+    "Baja con control."
+  ],
+  "aliases": [
+    "anilla remo"
+  ],
+  "sourceHash": {
+    "name": "fa7b99d4ceefa56e9f50302198771ce3e3c9da3c25669d0771fdafe1cd102b30",
+    "instructions": "38d5b5928019ec58a0ca315675b5585ccb4e28dcbdd7b853119513d3c5331132"
+  }
+}

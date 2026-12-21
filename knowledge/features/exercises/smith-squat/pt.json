@@ -1,0 +1,19 @@
+{
+  "name": "Agachamento na máquina Smith",
+  "instructions": [
+    "Ajuste a barra da máquina Smith em uma altura adequada para o seu agachamento.",
+    "Fique em pé com os pés afastados na largura dos ombros, dedos dos pés levemente virados para fora.",
+    "Posicione-se sob a barra, apoiando-a no trapézio superior e nos ombros, e segure-a um pouco mais afastada que a largura dos ombros.",
+    "Contraia o core, retire a barra do suporte e dê um passo para trás para sair do suporte.",
+    "Mantendo o peito alto e as costas retas, dobre pelos quadris e joelhos enquanto empurra os joelhos para fora sobre os dedos dos pés.",
+    "Desça até as coxas ficarem paralelas ao chão ou um pouco abaixo.",
+    "Faça uma pausa breve na parte inferior, depois empurre pelos calcanhares para voltar à posição inicial."
+  ],
+  "aliases": [
+    "smith agachamento"
+  ],
+  "sourceHash": {
+    "name": "3effa4181d2f6330a59027c814bfcacfa18c506882bc5c53811ef387fe99e240",
+    "instructions": "4bbabc6fea0ed0b19f97b365ee0c3030b09d70781dde383a09a1512122e53360"
+  }
+}

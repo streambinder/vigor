@@ -1,0 +1,16 @@
+{
+  "name": "Círculo con cuerpo arqueado",
+  "instructions": [
+    "Túmbate boca abajo en una posición arqueada mantenida (posición de superman)",
+    "Gira el cuerpo en un círculo manteniendo el arco",
+    "Usa los brazos y las piernas para impulsar el movimiento circular",
+    "Completa círculos en ambas direcciones"
+  ],
+  "aliases": [
+    "arco cuerpo círculo"
+  ],
+  "sourceHash": {
+    "name": "cbef649ca9f003701a9159641a63c789190f68cacbfb1635a3e3cf6ae2ff0eaa",
+    "instructions": "07d85baa9bb8cd0f5478ec50f89d029247471004aba6e0e4342cd283e78f9f8c"
+  }
+}

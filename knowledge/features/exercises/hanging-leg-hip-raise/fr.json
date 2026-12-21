@@ -1,0 +1,16 @@
+{
+  "name": "Relevé de jambes et de hanches suspendu",
+  "instructions": [
+    "Se suspendre à une barre de traction avec les bras complètement tendus et les paumes tournées vers l'extérieur",
+    "Engager la sangle abdominale et lever les jambes en fléchissant les hanches et les genoux jusqu'à ce que les cuisses soient parallèles au sol",
+    "Faire une pause un instant en haut, puis descendre lentement les jambes pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "suspendu jambe hanche élévation"
+  ],
+  "sourceHash": {
+    "name": "084e60afc09cfc22682e12eef0e5856043ca6fa08fbe783a86717f3c26682b27",
+    "instructions": "7ba6b099ff92db6f0245a5dddfac480263eb892f9c5b6c8863f5f5b8064f527e"
+  }
+}

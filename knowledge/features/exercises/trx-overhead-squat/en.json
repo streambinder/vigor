@@ -1,0 +1,35 @@
+{
+  "id": "trx-overhead-squat",
+  "name": "TRX Overhead Squat",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "shoulders"
+  ],
+  "instructions": [
+    "Hold the TRX handles and press your arms overhead.",
+    "Maintain your arms overhead in line with your ears as you squat, pushing your knees out over your toes.",
+    "Keep your chest up and your core braced throughout the squat.",
+    "Drive through your whole foot to return to standing, keeping your arms extended overhead."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Woodchop inverso con palla medica",
+  "instructions": [
+    "Tieni la palla a un'anca",
+    "Ruota e solleva la palla in diagonale verso la spalla opposta",
+    "Controlla il movimento con il core",
+    "Torna indietro e ripeti"
+  ],
+  "aliases": [
+    "palla medica palla inverso woodchop"
+  ],
+  "sourceHash": {
+    "name": "0eb95bc2d5053961d7dc32cd3a18f2ae850d757c7d2522caddb35d1190903755",
+    "instructions": "edd64bb1e3c428794aa998e2539e62002a39a8aaa20dd60e8e93b44441ee024f"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Étirement des pectoraux au mur",
+  "instructions": [
+    "Se tenir debout dans l'encadrement d'une porte, avant-bras sur le mur",
+    "Avancer d'un pas en étirant les pectoraux",
+    "Ajuster la hauteur du bras pour cibler différentes fibres des pectoraux",
+    "Tenir et changer de côté"
+  ],
+  "aliases": [
+    "mur poitrine étirement"
+  ],
+  "sourceHash": {
+    "name": "1eb7c56a4935e1d2f94fc4ac701d6aab5772e6e6f5499c26d712bded408dd811",
+    "instructions": "2d4e2bd27dab0981028a720e02f53f66066cf4a2cfc4382832261903e7512217"
+  }
+}

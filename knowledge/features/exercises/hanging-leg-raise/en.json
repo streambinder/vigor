@@ -1,0 +1,33 @@
+{
+  "id": "hanging-leg-raise",
+  "name": "Hanging Leg Raise",
+  "equipment": [
+    "pull-up bar"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Hang from a pull-up bar with your arms fully extended and your palms facing away from you.",
+    "Engage your core and lift your legs up in front of you, keeping them straight or slightly bent.",
+    "Continue lifting until your legs are parallel to the ground or as high as you can comfortably go, curling your pelvis up at the top.",
+    "Pause for a moment at the top, then slowly lower your legs back down with control, without swinging."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps",
+  "patterns": [
+    "overhead-hanging"
+  ]
+}

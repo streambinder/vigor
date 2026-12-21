@@ -1,0 +1,17 @@
+{
+  "name": "Dominada",
+  "instructions": [
+    "Cuélgate de una barra de dominadas con las palmas hacia afuera y los brazos totalmente extendidos en cuelgue.",
+    "Activa el core, aprieta los omóplatos y mantén los hombros activados.",
+    "Tira de tu cuerpo hacia la barra flexionando los codos hacia abajo y hacia atrás y llevando el pecho hacia la barra hasta que la barbilla esté por encima de ella.",
+    "Haz una pausa en la parte superior del movimiento, luego baja lentamente el cuerpo de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "jalón arriba",
+    "dominadas"
+  ],
+  "sourceHash": {
+    "name": "85cb219843f034d0227575a5cd24b6b68fa8b2b2b4a07c00fe0840aaf853df5d",
+    "instructions": "c0ebc087192794148502e13c5ffe76ebc7187020dfea296ecb5a828404db7d2b"
+  }
+}

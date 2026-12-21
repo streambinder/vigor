@@ -1,0 +1,16 @@
+{
+  "name": "Développé militaire debout large avec barre",
+  "instructions": [
+    "Tenez-vous debout avec les pieds écartés à largeur d'épaules, gainez la sangle abdominale et contractez fort vos fessiers, et tenez la barre en prise en pronation légèrement plus écartée que la largeur d'épaules.",
+    "Montez la barre à hauteur des épaules, en gardant les coudes légèrement devant la barre.",
+    "Poussez la barre tout droit au-dessus de la tête, en tendant complètement les bras.",
+    "Contrôlez la descente en redescendant la barre à hauteur des épaules."
+  ],
+  "aliases": [
+    "barre debout large militaire développé"
+  ],
+  "sourceHash": {
+    "name": "087949e6262eedcb70b2b15c52d01f8c4b09393c1f6d870861cf3fb6a47fa3a5",
+    "instructions": "ea17b23ca6b491adbe159b91fba3879a0148922b7fb1e2db641cc7b25ea6e125"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Monster walk",
+  "instructions": [
+    "Placer un élastique de musculation autour des chevilles",
+    "Debout, pieds écartés à largeur d'épaules et genoux légèrement fléchis",
+    "Faire un pas sur le côté avec le pied droit, en maintenant la tension sur l'élastique de musculation",
+    "Suivre avec le pied gauche, en faisant un pas sur le côté pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité, puis changer de côté"
+  ],
+  "aliases": [
+    "monster marche"
+  ],
+  "sourceHash": {
+    "name": "885ade94b49f70ea213db71ff7183bbd4c2f1aa98fd2528fc329636ae294b1e0",
+    "instructions": "6ba416a6d41fb980a388027e877aa11b0b3c379b16208e5402ca66416e779903"
+  }
+}

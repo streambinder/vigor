@@ -1,0 +1,16 @@
+{
+  "name": "Dip agli anelli",
+  "instructions": [
+    "Afferra gli anelli e solleva il corpo in una tenuta in appoggio.",
+    "Mantieni gli anelli e i gomiti vicini al corpo.",
+    "Controlla la discesa mentre scendi flettendo i gomiti a 90 gradi; non lasciarti cadere.",
+    "Spingi di nuovo verso l'alto fino alla tenuta in appoggio e ruota gli anelli verso l'esterno in alto per il lockout completo."
+  ],
+  "aliases": [
+    "anello dip"
+  ],
+  "sourceHash": {
+    "name": "f89f3e02cc5f6b03125bdb4a3e0af9fb759adb7ec898040d0b1a989f26cc7932",
+    "instructions": "7ef65ddcfcc1770b095fff3c3da81b6fbcbad73c2fb57696b354627246ba6893"
+  }
+}

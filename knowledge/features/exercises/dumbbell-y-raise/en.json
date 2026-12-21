@@ -1,0 +1,30 @@
+{
+  "id": "dumbbell-y-raise",
+  "name": "Dumbbell Y Raise",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Hold dumbbells at sides or lie on incline bench",
+    "Raise arms up in Y shape",
+    "Thumbs pointing up",
+    "Lower with control"
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

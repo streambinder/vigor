@@ -1,0 +1,16 @@
+{
+  "name": "Leg curl inverso (supporto su panca)",
+  "instructions": [
+    "Sdraiati prono su una panca con le anche sul bordo e le gambe distese dritte dietro di te.",
+    "Tieniti alla panca per supporto.",
+    "Mantenendo ferma la parte superiore del corpo, fletti le ginocchia e porta le gambe verso i glutei.",
+    "Fai una pausa per un momento in alto e contrai, poi distendi lentamente le gambe fino alla posizione di partenza."
+  ],
+  "aliases": [
+    "inverso gamba curl panca supporto"
+  ],
+  "sourceHash": {
+    "name": "d9681a26fdbab35fea6e7982c50466e9e943a9a31e3c745b82071e130963f4dd",
+    "instructions": "43cff77e6f00e2dd4fc4ffcc0d948bed9ac17ceb0682d8462d8d0a3e21be7c8d"
+  }
+}

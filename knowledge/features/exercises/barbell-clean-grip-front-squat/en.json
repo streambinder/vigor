@@ -1,0 +1,33 @@
+{
+  "id": "barbell-clean-grip-front-squat",
+  "name": "Barbell Clean-Grip Front Squat",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "core"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "core"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and the barbell resting on your upper chest, elbows pointing forward.",
+    "Bend your knees and push your hips back as if sitting into a chair, pushing your knees out over your toes.",
+    "Keep your chest up, back straight, and core braced as you lower until your thighs are parallel to the ground, or as low as you can comfortably go.",
+    "Pause at the bottom, then drive through your whole foot to stand back up, extending your hips and knees."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

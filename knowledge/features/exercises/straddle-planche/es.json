@@ -1,0 +1,17 @@
+{
+  "name": "Planche con piernas abiertas",
+  "instructions": [
+    "Empieza en posición de flexión con las manos a la anchura de los hombros y los pies muy separados",
+    "Activa el core y desplaza lentamente el peso hacia adelante, llevando los hombros por encima de las manos",
+    "Flexiona los codos y baja el cuerpo hacia el suelo, manteniendo los codos cerca de los lados del cuerpo",
+    "Pausa un momento en la parte inferior, luego empuja con las manos para estirar los brazos y levantar el cuerpo de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "separado plancha"
+  ],
+  "sourceHash": {
+    "name": "8d403e4c7de18e73d87a06317e796784238708226f225b32b1d09934c2608080",
+    "instructions": "812a38317d4d6bd5047c3b8c0eb20c16708bbefa7947432e546362def1e48363"
+  }
+}

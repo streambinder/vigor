@@ -1,0 +1,17 @@
+{
+  "name": "Abdominal completo con brazos en el pecho",
+  "instructions": [
+    "Túmbate plano boca arriba con las rodillas flexionadas y los pies planos en el suelo",
+    "Cruza los brazos sobre el pecho",
+    "Activando los abdominales, levanta la parte superior del cuerpo del suelo hacia las rodillas",
+    "Haz una pausa un momento arriba, luego baja lentamente la parte superior del cuerpo de vuelta a la posición inicial",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "sentado arriba brazos pecho"
+  ],
+  "sourceHash": {
+    "name": "db85e89efe4802040449b3e8bb814c0b19a1b62cec7f0f654f9f2f2d88b3bd9c",
+    "instructions": "1502fcce2ddcbda00988b68503f93916da7df39492caf92f0dad6f9dfac84a08"
+  }
+}

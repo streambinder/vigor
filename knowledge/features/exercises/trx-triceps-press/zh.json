@@ -1,0 +1,16 @@
+{
+  "name": "TRX 肱三头肌推举",
+  "instructions": [
+    "面向锚点，双手位于额头高度。",
+    "身体前倾，肘部弯曲。",
+    "伸直肘部将身体推开，完全伸直时收紧肱三头肌。",
+    "控制下降回到起始位置。"
+  ],
+  "aliases": [
+    "trx 肱三头肌 推举"
+  ],
+  "sourceHash": {
+    "name": "1a5d453212aa8e4f4cf6d32bfb6b14cf397f4acf6ea865df69c48c150ae447b8",
+    "instructions": "cdd073d9c1b10adc10e9dd10ca7c73d18f38252453794e6777b340ca9a8a4024"
+  }
+}

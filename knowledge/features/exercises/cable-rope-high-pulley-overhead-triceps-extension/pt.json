@@ -1,0 +1,18 @@
+{
+  "name": "Extensão de tríceps acima da cabeça com corda em polia alta",
+  "instructions": [
+    "Conecte uma corda a uma polia alta e ajuste o peso adequadamente.",
+    "Fique em pé de costas para a máquina de polia, com os pés afastados na largura dos ombros.",
+    "Segure a corda com as duas mãos, palmas viradas para baixo, e traga as mãos acima da cabeça.",
+    "Mantenha os braços superiores junto à cabeça e perpendiculares ao chão.",
+    "Abaixe lentamente a corda atrás da cabeça flexionando os cotovelos, controlando o retorno.",
+    "Faça uma pausa por um momento, depois estenda os braços de volta à posição inicial e contraia os tríceps na extensão total."
+  ],
+  "aliases": [
+    "cabo corda alto polia acima da cabeça tríceps extensão"
+  ],
+  "sourceHash": {
+    "name": "16a74c3b6dbddf1ee30b2c5240dda6bea7ed213d02998ad24a3c5ec04c162f40",
+    "instructions": "b620bfeed061d0e96572c83a472d911c94b07cd5a9b751e2aa35b2e8e680fb3b"
+  }
+}

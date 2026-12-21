@@ -1,0 +1,18 @@
+{
+  "name": "Press de banca en polea",
+  "instructions": [
+    "Ajusta la máquina de polea a la altura del pecho y coloca los agarres.",
+    "Ponte de pie de espaldas a la máquina con los pies a la anchura de los hombros, agarra los agarres con un agarre prono y da un paso adelante para crear tensión en los cables.",
+    "Coloca los pies firmemente en el suelo, activa el core y retrae los omóplatos.",
+    "Flexiona los codos y lleva las manos al nivel de los hombros, manteniendo los codos en un ángulo de 90 grados.",
+    "Empuja los agarres hacia adelante, extendiendo los brazos totalmente al frente y empujando con el pecho.",
+    "Haz una pausa un momento, luego invierte lentamente el movimiento, llevando las manos de vuelta al nivel de los hombros."
+  ],
+  "aliases": [
+    "polea banco press"
+  ],
+  "sourceHash": {
+    "name": "2edaadef2f7992c824aab38b4dfe7d6158aaa6d0e4dafc229f967d779210401a",
+    "instructions": "6accbde563cba4bb05ac43c7c8a54ada95597e3e6048696552c56aedaa66a09f"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Trazione supina a presa stretta",
+  "instructions": [
+    "Afferra la sbarra per trazioni con i palmi rivolti verso di te e le mani a larghezza spalle.",
+    "Rimani appeso alla sbarra in dead hang con le braccia completamente distese e i piedi sollevati dal pavimento.",
+    "Attiva i muscoli del dorso e tira il petto verso la sbarra, mantenendo i gomiti vicini al corpo, fino a portare il mento sopra la sbarra.",
+    "Fai una pausa per un momento in alto, poi controlla la discesa mentre abbassi lentamente il corpo tornando alla posizione di partenza."
+  ],
+  "aliases": [
+    "stretto presa mento su"
+  ],
+  "sourceHash": {
+    "name": "447230b0754dfa593d355def0d6e6b5e01206d6c029d6c11ba2fc344ef862bce",
+    "instructions": "555c72e6c9bd7616b2c07afc9c51bf0d40a9b4f5ca2ae11a54dd7c7fb3b1eb9a"
+  }
+}

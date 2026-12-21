@@ -1,0 +1,17 @@
+{
+  "name": "Afundo Reverso com Halteres",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, segurando um haltere em cada mão.",
+    "Dê um passo para trás com o pé direito, abaixando o corpo para uma posição de afundo.",
+    "Mantendo o tronco ereto e o joelho da frente sobre o tornozelo, dobre o joelho esquerdo e abaixe o corpo até a coxa esquerda ficar paralela ao chão, descendo o joelho de trás direto para baixo.",
+    "Faça uma pausa por um momento, depois empurre pelo calcanhar esquerdo para volte à posição inicial.",
+    "Repita do outro lado, dando um passo para trás com o pé esquerdo."
+  ],
+  "aliases": [
+    "halter posterior avanço"
+  ],
+  "sourceHash": {
+    "name": "4cf4213e254e907f5602cb791c44eabb7be4b80a629db80b31c14518f639510d",
+    "instructions": "522979ee0874c05b8ab34080caefbebe042e0656ed2642f193056b33dd81cb4d"
+  }
+}

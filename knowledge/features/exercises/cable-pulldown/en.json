@@ -1,0 +1,35 @@
+{
+  "id": "cable-pulldown",
+  "name": "Cable Pulldown",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Adjust the machine so the seat is at a comfortable height and the knee pad is secured.",
+    "Sit with your back straight and feet flat on the ground.",
+    "Grasp the bar with an overhand grip, slightly wider than shoulder-width apart.",
+    "Lean back slightly and engage your core.",
+    "Pull the bar down to your upper chest, squeezing your shoulder blades together.",
+    "Pause at the bottom, squeezing your lats, then slowly release the bar to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

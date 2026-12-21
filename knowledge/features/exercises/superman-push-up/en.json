@@ -1,0 +1,34 @@
+{
+  "id": "superman-push-up",
+  "name": "Superman Push-Up",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "chest",
+    "arms"
+  ],
+  "movementPattern": [
+    "Core",
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "legs"
+  ],
+  "instructions": [
+    "Start in a high plank with your hands slightly wider than shoulder-width apart, feet together, and your body in a straight line.",
+    "Engage your core and lower your body toward the ground, keeping your elbows close to your sides.",
+    "As you lower, simultaneously lift your right arm and left leg off the ground, extending them straight out.",
+    "Pause for a moment at the top, then lower your arm and leg back down while pushing yourself back up to the starting position.",
+    "Repeat the movement, this time lifting your left arm and right leg, and continue alternating sides."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

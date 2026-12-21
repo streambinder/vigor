@@ -1,0 +1,36 @@
+{
+  "id": "cable-palm-rotational-row",
+  "name": "Cable Palm Rotational Row",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Attach a handle to a cable machine at waist height.",
+    "Stand facing the machine with your feet shoulder-width apart and your chest tall.",
+    "Grasp the handle with an overhand grip, palms facing down, and step back to create tension, keeping your back straight and knees slightly bent.",
+    "Pull the handle towards your body, rotating your palms to face upwards as you do so.",
+    "Squeeze your shoulder blades together at the end of the movement.",
+    "Slowly release the handle back to the starting position, controlling the return."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

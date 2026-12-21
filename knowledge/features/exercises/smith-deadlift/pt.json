@@ -1,0 +1,17 @@
+{
+  "name": "Levantamento Terra na Máquina Smith",
+  "instructions": [
+    "Prepare a máquina Smith com a barra na altura do quadril e fique em pé com os pés afastados na largura dos ombros, dedos dos pés apontados levemente para fora.",
+    "Empurre os quadris para trás com as costas retas enquanto dobra pelo quadril e pelos joelhos, mantendo o peito alto, e segure a barra com uma pegada por cima um pouco mais afastada que a largura dos ombros.",
+    "Contraia o core e levante a barra estendendo os quadris e os joelhos, mantendo a barra junto ao corpo.",
+    "Fique em pé ereto, estendendo totalmente os quadris e os joelhos, e contraia os glúteos no lockout.",
+    "Abaixe a barra de volta dobrando pelo quadril e pelos joelhos, mantendo o controle e mantendo as costas retas."
+  ],
+  "aliases": [
+    "smith levantamento terra"
+  ],
+  "sourceHash": {
+    "name": "f930d28f2688ef160e3211610075a4373d0d3df961db4943aac657ce93fce52a",
+    "instructions": "bf930c075606eb8d58db3d5d775ba9c7ab6a76bc5cee412ebc2911ca9a41d130"
+  }
+}

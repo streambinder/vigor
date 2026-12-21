@@ -1,0 +1,16 @@
+{
+  "name": "Levantamento Terra Romeno com Halteres",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros, segurando um haltere em cada mão com pegada por cima.",
+    "Mantendo as costas retas e o core contraído, empurre os quadris para trás com os joelhos relaxados e dobre pelo quadril, abaixando os halteres perto das pernas em direção ao chão.",
+    "Abaixe até sentir um alongamento nos posteriores de coxa na parte inferior.",
+    "Empurre pelos calcanhares e contraia os glúteos para volte à posição inicial."
+  ],
+  "aliases": [
+    "halter romeno levantamento terra"
+  ],
+  "sourceHash": {
+    "name": "33740f79599e3d0580ab08f95d62b2fa68fb1225616b063979552f3862fa8d5d",
+    "instructions": "578383204b7b50716a99ef3892f9bf850a3402ec2a43ba6fa9165b6de86b25fb"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "dumbbell-lying-alternate-extension",
+  "name": "Dumbbell Lying Alternate Extension",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Lie flat on a bench with a dumbbell in each hand, palms facing each other",
+    "Extend your arms straight up over your chest, keeping a slight bend in your elbows",
+    "Lower one dumbbell down towards your head, bending at the elbow, while keeping the other arm extended",
+    "Pause for a moment at the bottom, then raise the dumbbell back up to the starting position",
+    "Repeat with the other arm, alternating sides for the desired number of repetitions"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "band-pallof-press",
+  "name": "Band Pallof Press",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "chest",
+    "arms"
+  ],
+  "instructions": [
+    "Anchor band at chest height to side",
+    "Hold band at chest with tension",
+    "Press hands straight out in front",
+    "Resist rotation and return to chest"
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

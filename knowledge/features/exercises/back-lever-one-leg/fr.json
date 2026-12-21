@@ -1,0 +1,16 @@
+{
+  "name": "Back lever une jambe",
+  "instructions": [
+    "Suspendez-vous à la barre ou aux anneaux et tournez en back lever",
+    "Tendez complètement une jambe en gardant l'autre repliée",
+    "Gardez le torse parallèle au sol",
+    "Tenez pendant le temps prescrit"
+  ],
+  "aliases": [
+    "dos machine un jambe"
+  ],
+  "sourceHash": {
+    "name": "043fa66dbf20b0543d7e63cc2791e01d40e658c68df9f3f6950d85750edb8ad7",
+    "instructions": "489d21b7b4a62c7022edf321d53b889a44a99760018f08a5bdeb8d50b6c168bb"
+  }
+}

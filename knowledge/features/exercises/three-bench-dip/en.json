@@ -1,0 +1,35 @@
+{
+  "id": "three-bench-dip",
+  "name": "Three Bench Dip",
+  "equipment": [
+    "bench"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "arms",
+    "chest",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [
+    "chest",
+    "shoulders"
+  ],
+  "instructions": [
+    "Sit on a bench with your hands gripping the edge, fingers pointing forward.",
+    "Slide your butt off the bench, supporting your weight with your hands.",
+    "Bend your elbows, keeping them tracking back, and lower your body with control until your upper arms are parallel to the ground.",
+    "Push yourself back up to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

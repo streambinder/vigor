@@ -1,0 +1,17 @@
+{
+  "name": "Press sentado con pesa rusa",
+  "instructions": [
+    "Siéntate en un banco con la espalda recta y los pies planos en el suelo",
+    "Sostén una pesa rusa en cada mano a la altura de los hombros, palmas hacia adelante",
+    "Presiona las pesas rusas por encima de la cabeza, extendiendo totalmente los brazos",
+    "Baja las pesas rusas de nuevo a la altura de los hombros",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "kettlebell sentado press"
+  ],
+  "sourceHash": {
+    "name": "0d6b801ec109cbbcb724ca0bf168ae47d4b5b37c9c21564edfdc23f71e492b69",
+    "instructions": "d0e24e68d0cd009dc3a7986f3406e29bfd49cfa75a243a18dc72e6fec749d1d4"
+  }
+}

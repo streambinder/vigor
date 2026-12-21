@@ -1,0 +1,15 @@
+{
+  "name": "Step de esquí",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros",
+    "Flexiona ligeramente las rodillas y mantén la espalda recta",
+    "Salta hacia la derecha, aterrizando sobre el pie derecho mientras balanceas la pierna izquierda detrás de la pierna derecha",
+    "Inmediatamente salta hacia la izquierda, aterrizando sobre el pie izquierdo mientras balanceas la pierna derecha detrás de la pierna izquierda",
+    "Sigue alternando saltos de lado a lado, imitando un movimiento de esquí",
+    "Repite el número deseado de repeticiones"
+  ],
+  "sourceHash": {
+    "name": "4f6d753f0b2859f85ed8a95e88e3717b26c7f9ce00437761916c33055f8341c8",
+    "instructions": "e0efeaa8523e506bb20d55d4239156489d77cd332c018ab68c1de8215236b66a"
+  }
+}

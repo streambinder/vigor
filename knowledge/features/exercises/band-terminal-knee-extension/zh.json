@@ -1,0 +1,16 @@
+{
+  "name": "弹力带终末伸膝",
+  "instructions": [
+    "站立时将弹力带固定在膝盖后方",
+    "从膝盖微弯开始",
+    "对抗阻力完全伸直膝盖",
+    "受控地弯曲膝盖"
+  ],
+  "aliases": [
+    "弹力带 终端 膝 伸展"
+  ],
+  "sourceHash": {
+    "name": "b0096e7635a1bab2bbaf89aa0e1ade5098a49aaa1cc03fef3f6a13a7dd8314b4",
+    "instructions": "093a154207b3880a16d7028d36f59e34241ced1c7c3de50975136d043f350237"
+  }
+}

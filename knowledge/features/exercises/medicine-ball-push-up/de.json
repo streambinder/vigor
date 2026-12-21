@@ -1,0 +1,16 @@
+{
+  "name": "Medizinball Liegestütz",
+  "instructions": [
+    "Platziere eine oder beide Hände auf dem Medizinball in einer Liegestütz-Position und halte deinen Körper in einer geraden Linie.",
+    "Senke deine Brust zum Ball ab, mit deinen Ellenbogen bei 45 Grad.",
+    "Drücke dich nach oben und halte dabei die Stabilität.",
+    "Wechsle den Ball bei jeder Wiederholung zwischen den Händen, wenn gewünscht."
+  ],
+  "aliases": [
+    "Medizinball Ball Drücken hoch"
+  ],
+  "sourceHash": {
+    "name": "4d6ca748aab281d3b1eed557015b906b4c750682732072c69d01fdd284fd1fe0",
+    "instructions": "b461bdccbf400337a98b324721d70431dbad0d96af38c871ac13d765d81bf158"
+  }
+}

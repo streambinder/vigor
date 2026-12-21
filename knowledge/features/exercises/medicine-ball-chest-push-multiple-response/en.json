@@ -1,0 +1,34 @@
+{
+  "id": "medicine-ball-chest-push-multiple-response",
+  "name": "Medicine Ball Chest Push Multiple Response",
+  "equipment": [
+    "medicine ball"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "chest"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a medicine ball at chest level",
+    "Extend your arms forward, pushing the medicine ball away from your chest",
+    "Pause for a moment, then slowly bring the medicine ball back to your chest",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

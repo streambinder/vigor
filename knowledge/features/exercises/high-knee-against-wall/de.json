@@ -1,0 +1,19 @@
+{
+  "name": "Kniehebelauf an der Wand",
+  "instructions": [
+    "Stelle dich mit den Füßen hüftbreit auseinander mit dem Gesicht zu einer Wand",
+    "Lege deine Hände zur Unterstützung an die Wand",
+    "Spanne deinen Core an und hebe dein rechtes Knie zur Brust, während dein linker Fuß auf dem Boden bleibt",
+    "Wechsle schnell die Beine, bringe dein linkes Knie zur Brust und senke deinen rechten Fuß wieder ab",
+    "Fahre abwechselnd mit den Beinen in einer Laufbewegung fort und bringe deine Knie so hoch wie möglich",
+    "Halte ein schnelles Tempo und deinen Oberkörper während der ganzen Übung stabil",
+    "Wiederhole für die gewünschte Dauer oder Anzahl an Wiederholungen"
+  ],
+  "aliases": [
+    "hoch Knie Wand"
+  ],
+  "sourceHash": {
+    "name": "83617fffc6ae183fb8e0f0e66a59b5d8586a615ec33efd5fa1faa4c8029fd91e",
+    "instructions": "4e6e3fcdfecc0bcc30877ebeab31419ce9a3f4d8214d23e4082ee51a64a0bf64"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Squat sur banc avec haltère",
+  "instructions": [
+    "Placez un haltère au sol devant un banc.",
+    "Tenez-vous debout dos au banc, pieds écartés à largeur d'épaules.",
+    "Fléchissez les genoux et les hanches pour descendre vers le banc, en poussant les genoux vers l'extérieur au-dessus des orteils et en gardant la poitrine sortie, le dos droit et la sangle abdominale gainée.",
+    "Dès que les fessiers touchent le banc, poussez dans les talons et dans tout le pied pour revenir debout à la position de départ."
+  ],
+  "aliases": [
+    "haltère banc squat"
+  ],
+  "sourceHash": {
+    "name": "38e462938237036a15ba940be39bbc4127e044e730cbe797d7a463b578800e9b",
+    "instructions": "a2abe3b74c57dbde11f10b3b149db06b9d898aa90cdfc2f9fc6e98d8ece657ed"
+  }
+}

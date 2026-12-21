@@ -1,0 +1,16 @@
+{
+  "name": "Curl biceps assis avec haltères",
+  "instructions": [
+    "Asseyez-vous sur un banc, les pieds à plat au sol, et tenez un haltère dans chaque main, les paumes vers le haut.",
+    "Gardez le dos droit et les coudes calés près du torse.",
+    "Expirez et montez les haltères en curl vers les épaules sans balancer les poids, en contractant les biceps.",
+    "Faites une pause et contractez fort en haut, puis inspirez et redescendez lentement les haltères à la position de départ."
+  ],
+  "aliases": [
+    "haltère assis biceps curl"
+  ],
+  "sourceHash": {
+    "name": "6b48ac041d903b1d648b4092eca6ab3b3fbcd20e1500345d19aa8165a34cb800",
+    "instructions": "a60626416e6f462ab899bbfd723e2c0193551d0a8ff2772120e0c9f3c8e5a85f"
+  }
+}

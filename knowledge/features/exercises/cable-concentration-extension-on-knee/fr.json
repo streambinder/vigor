@@ -1,0 +1,17 @@
+{
+  "name": "Extension concentrée à la poulie (sur le genou)",
+  "instructions": [
+    "Asseyez-vous sur un banc ou une chaise, les genoux fléchis et les pieds à plat au sol",
+    "Tenez la poignée du câble avec votre main droite et placez votre coude sur l'intérieur de votre genou droit",
+    "Tendez complètement votre bras, en gardant votre coude immobile et près de votre genou",
+    "Faites une pause un instant en haut, puis abaissez lentement votre bras jusqu'à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité, puis changez de côté"
+  ],
+  "aliases": [
+    "poulie concentration extension genou"
+  ],
+  "sourceHash": {
+    "name": "464324d7a302c019f750cbbf0ae8b2af74a8d39a46cb75f084720729d818216a",
+    "instructions": "644aeff20ffbfa951e33082df871599c1710c606e5326da5a0e5c90dfe6c403f"
+  }
+}

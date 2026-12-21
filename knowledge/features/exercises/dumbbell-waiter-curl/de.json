@@ -1,0 +1,17 @@
+{
+  "name": "Kurzhantel Waiter Curl",
+  "instructions": [
+    "Halte die Oberseite einer Kurzhantel mit beiden Handflächen unter der Hantelscheibe.",
+    "Halte deine Ellenbogen eng am Körper seitlich am Körper.",
+    "Curl die Kurzhantel in Richtung deines Kinns, ohne das Gewicht zu schwingen.",
+    "Spanne in der oberen Position an.",
+    "Senke die Kurzhantel kontrolliert ab."
+  ],
+  "aliases": [
+    "Kurzhantel waiter Curl"
+  ],
+  "sourceHash": {
+    "name": "a6c55666d13a8810f86e78369ad839d54838993330a8491d8399356c1c243afe",
+    "instructions": "b695f23665a4933c69db51b80d55eaa5d6ac266a0f8bb4b9ce1c460f1159328f"
+  }
+}

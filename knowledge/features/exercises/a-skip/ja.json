@@ -1,0 +1,16 @@
+{
+  "name": "A-スキップ",
+  "instructions": [
+    "片膝を高く上げて前にスキップする",
+    "押し出しでトリプルエクステンションを強調する",
+    "膝と反対の腕を振る",
+    "スキップの動きで脚を交互に替える"
+  ],
+  "aliases": [
+    "スキップ"
+  ],
+  "sourceHash": {
+    "name": "e82d6e29c24db2763ed03c885fe07bb494c6389317ed798bfab5616f2b567196",
+    "instructions": "5bcf0aecab7c1fefa579fd3868b8909c3b6dc529bf4fc9d2c9c64d17ce981832"
+  }
+}

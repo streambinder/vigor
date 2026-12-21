@@ -1,0 +1,19 @@
+{
+  "name": "Curl im Obergriff am Kabelzug",
+  "instructions": [
+    "Befestige eine gerade Stange an einem Kabelzug mit niedriger Umlenkrolle.",
+    "Stelle dich mit schulterbreit auseinander stehenden Füßen und leicht gebeugten Knien vor die Maschine.",
+    "Greife die Stange im Obergriff, die Hände schulterbreit auseinander.",
+    "Halte deine Ellenbogen seitlich am Körper fixiert und deine Oberarme während der gesamten Übung ruhig.",
+    "Atme aus und curle die Stange zu deinen Schultern hoch, ohne das Gewicht zu schwingen, und kontrahiere deinen Bizeps.",
+    "Mache oben kurz Pause und spanne deinen Bizeps an.",
+    "Atme ein und senke die Stange langsam zur Startposition ab, strecke deine Arme dabei vollständig."
+  ],
+  "aliases": [
+    "Kabelzug umgekehrt Curl"
+  ],
+  "sourceHash": {
+    "name": "89cd465220d4a98ce47b75b267eb7a3dd0f097e5d0d4dac5b846989f510aad2a",
+    "instructions": "91ccdbe0a3ec00a581f38c7884e133b0d61aa57df2e9590e401177146dad6233"
+  }
+}

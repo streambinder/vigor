@@ -1,0 +1,16 @@
+{
+  "name": "Bradford press in piedi con bilanciere",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle e tieni il bilanciere davanti alle spalle con presa prona",
+    "Spingi il bilanciere sopra la testa, distendendo completamente le braccia",
+    "Abbassa il bilanciere fino alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "bilanciere in piedi bradford spinta"
+  ],
+  "sourceHash": {
+    "name": "289e3993b33723d605c5f5a08525ba4390ed23bdba17e4b77265019a7481dd47",
+    "instructions": "b4658d547c0ca1ed7d3119bb4c85e5289f4601ed12152d707303ce7f0c0bc143"
+  }
+}

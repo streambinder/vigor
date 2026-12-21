@@ -1,0 +1,30 @@
+{
+  "id": "cable-high-fly",
+  "name": "Cable High Fly",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "chest"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Set the cables high on both sides.",
+    "Step forward with a slight bend in your elbows.",
+    "Bring the handles down and together, focusing on the lower chest contraction.",
+    "Return with control."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "band-pass-through",
+  "name": "Band Pass Through",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Mobility"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Hold band with wide grip at hips",
+    "Keeping arms straight, raise overhead",
+    "Continue lowering behind back",
+    "Reverse motion to return"
+  ],
+  "difficulty": 25,
+  "is_mobility": true,
+  "mode": "either"
+}

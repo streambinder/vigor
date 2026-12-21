@@ -1,0 +1,18 @@
+{
+  "name": "Elevación de gemelos sentado a una pierna en máquina Smith",
+  "instructions": [
+    "Siéntate en la máquina con la espalda contra la almohadilla y los pies en el reposapiés.",
+    "Coloca una pierna en el reposapiés y mantén la otra pierna fuera del reposapiés.",
+    "Usando los músculos de los gemelos, levanta el talón lo más alto posible.",
+    "Haz una pausa en la parte superior y aprieta el gemelo.",
+    "Baja lentamente el talón con control a la posición inicial, logrando un estiramiento completo en la parte inferior.",
+    "Cambia de pierna y repite."
+  ],
+  "aliases": [
+    "smith sentado un pierna pantorrilla elevación"
+  ],
+  "sourceHash": {
+    "name": "bc19fc96b703069511e5a5989e0e763232ac06622dc1c681f8f20810a764249c",
+    "instructions": "94883f62d6bba0edbc01d8ba0789914bb1c642db8b6c1375215fbc93604c5e12"
+  }
+}

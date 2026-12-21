@@ -1,0 +1,16 @@
+{
+  "name": "Curl per polsi con bilanciere",
+  "instructions": [
+    "Siediti su una panca con i piedi piatti sul pavimento e gli avambracci appoggiati sulle cosce, tenendo un bilanciere con presa supina.",
+    "Lascia rotolare il bilanciere fino alla punta delle dita, mantenendo i polsi dritti.",
+    "Solleva lentamente il bilanciere verso gli avambracci flettendo i polsi, senza oscillare il peso.",
+    "Fai una pausa e contrai in alto, poi abbassa lentamente il bilanciere alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere polso curl"
+  ],
+  "sourceHash": {
+    "name": "1dfb1c4c0bc763e7b8434f076f6bfb406bff14643ed631814757377f75bd6271",
+    "instructions": "4191ed005b79134480ee68f2f74f3cc422bd96dbc101f8825ae4f7ecb7c187a5"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Curl spider inverso a un braccio con manubrio",
+  "instructions": [
+    "Stai in piedi eretto con un manubrio in una mano, palmo rivolto in basso e braccio completamente disteso, gomito bloccato lungo il fianco.",
+    "Mantenendo la parte superiore del braccio ferma, esegui il curl con il manubrio verso la spalla flettendo il gomito senza oscillare il peso.",
+    "Fai una pausa in alto e contrai.",
+    "Abbassa lentamente il manubrio tornando alla posizione di partenza.",
+    "Poi cambia braccio."
+  ],
+  "aliases": [
+    "manubrio un braccio inverso spider curl"
+  ],
+  "sourceHash": {
+    "name": "9a7b0b90e861a84c387e62644f51c869fcf702470fb7566ecf51af52bf85a9af",
+    "instructions": "af5cca8e9d7b0e4e0cba459b830935fe7cb8d61677d0dc02d6052718cffa10f1"
+  }
+}

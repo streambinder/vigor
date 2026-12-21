@@ -1,0 +1,16 @@
+{
+  "name": "Desenvolvimento de ombros com um braço com haltere",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros e segure um haltere em uma mão na altura do ombro, palma virada para a frente, travando o abdômen para evitar a inclinação lateral.",
+    "Empurre o haltere diretamente para cima até o braço ficar totalmente estendido acima da cabeça.",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente o haltere de volta à posição inicial.",
+    "Repita, depois troque para o outro braço."
+  ],
+  "aliases": [
+    "halter um braço ombro press"
+  ],
+  "sourceHash": {
+    "name": "5e88ba7a8bcc6be810f76cef9cc6006caddac53daefe044c87bb398ccc90d659",
+    "instructions": "d5c2a9490b15d7fb06412c1abd482342951e2ea6422ed921a1b25459f065da83"
+  }
+}

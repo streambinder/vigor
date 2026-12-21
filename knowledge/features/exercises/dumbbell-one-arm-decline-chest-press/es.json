@@ -1,0 +1,17 @@
+{
+  "name": "Press de pecho declinado a un brazo con mancuerna",
+  "instructions": [
+    "Túmbate en un banco declinado con una mancuerna en una mano apoyada en el pecho, manteniendo los omóplatos retraídos.",
+    "Coloca los pies planos en el suelo y mantén la espalda presionada contra el banco.",
+    "Extiende el brazo y empuja con el pecho para subir la mancuerna hacia el techo, extendiendo totalmente el codo.",
+    "Haz una pausa por un momento en la parte superior, luego baja lentamente la mancuerna de vuelta a la posición inicial, controlando el regreso.",
+    "Cambia al otro brazo."
+  ],
+  "aliases": [
+    "mancuerna un brazo declinado pecho press"
+  ],
+  "sourceHash": {
+    "name": "03b6b305ee2349d30f8177115a840fa836c2860f105579b97f759258efc7fb8f",
+    "instructions": "6310e4b26b59484cf590062e69479318f561a02a117b630e9be1ba670fc0b4d6"
+  }
+}

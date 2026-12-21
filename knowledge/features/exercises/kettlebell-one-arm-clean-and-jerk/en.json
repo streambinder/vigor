@@ -1,0 +1,38 @@
+{
+  "id": "kettlebell-one-arm-clean-and-jerk",
+  "name": "Kettlebell One Arm Clean And Jerk",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "olympic_weightlifting",
+    "unilateral"
+  ],
+  "muscles": [
+    "core",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Plyometric",
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a kettlebell in one hand with an overhand grip.",
+    "Bend your knees slightly and hinge at the hips, lowering the kettlebell between your legs.",
+    "Explode with your hips, extending your hips, knees, and ankles to swing the kettlebell up to shoulder height.",
+    "As the kettlebell reaches shoulder height, rotate your wrist and punch your hand straight up, locking out your arm overhead.",
+    "Lower the kettlebell back down to the starting position."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Curl concentré assis prise serrée à la barre EZ",
+  "instructions": [
+    "Asseyez-vous sur un banc, les pieds à plat au sol, et tenez une barre EZ avec une prise en supination.",
+    "Posez votre coude sur l'intérieur de votre cuisse, juste au-dessus du genou.",
+    "Montez la barre en curl vers votre épaule, en gardant le haut du bras immobile et sans balancer la charge.",
+    "Contractez fort vos biceps en haut, puis descendez lentement la barre pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "ez barre assis serré prise concentration curl"
+  ],
+  "sourceHash": {
+    "name": "45407a0412ca55cc7f4728b2db0a7de9f7ffd16d9e8d46933a188ef14a60ec73",
+    "instructions": "db8eedca00ce31f07633028a1ee56e1d367d4b8edbe4bd42a1b3f410b13d5870"
+  }
+}

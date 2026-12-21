@@ -1,0 +1,16 @@
+{
+  "name": "Elevación frontal con mancuernas",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros.",
+    "Mantén una mancuerna en cada mano con las palmas hacia los muslos.",
+    "Manteniendo los brazos rectos, exhala y levanta las mancuernas al frente hasta que estén a la altura de los hombros, sin balancear los pesos hacia arriba.",
+    "Pausa un momento arriba, luego inhala y baja lentamente las mancuernas de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna frontal elevación"
+  ],
+  "sourceHash": {
+    "name": "ceb236773f3f4db0acd644798aaee0b8dade64afb20abab41644440aa5717b07",
+    "instructions": "ade0e08312c1adf045dfc8ab0b18d132b47e0eedc47276322a0c65f479d32c54"
+  }
+}

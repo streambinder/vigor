@@ -1,0 +1,16 @@
+{
+  "name": "케이블 우드찹 로우 투 하이",
+  "instructions": [
+    "케이블을 낮은 위치로 설정하세요",
+    "옆으로 서서 양손으로 핸들을 잡으세요",
+    "몸을 가로질러 반대쪽 어깨까지 대각선으로 위로 당기세요",
+    "돌아가는 동작을 컨트롤하고 반복하세요"
+  ],
+  "aliases": [
+    "케이블 woodchop 로우 하이"
+  ],
+  "sourceHash": {
+    "name": "754924da8cd917ded1830c57718956eea6ff6e0f335eccdec7ef7982b0b6d9a8",
+    "instructions": "2c1013617573eaf83ffe98ec5fac44ff7c05b1255ba6132c8084c222c1a88908"
+  }
+}

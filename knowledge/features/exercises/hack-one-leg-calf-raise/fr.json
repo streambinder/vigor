@@ -1,0 +1,18 @@
+{
+  "name": "Extension mollets debout à une jambe au hack squat",
+  "instructions": [
+    "Régler la machine à traîneau à une charge appropriée.",
+    "Se tenir debout sur la machine à traîneau sur un pied, en gardant l'autre pied décollé du sol, et tenir les poignées pour la stabilité.",
+    "Lever le talon aussi haut que possible, en soulevant le corps sur l'avant du pied.",
+    "Faire une pause un instant en haut et contracter fort le mollet.",
+    "Descendre lentement le talon de façon contrôlée pour revenir à la position de départ, en atteignant un étirement complet en bas.",
+    "Changer de jambe et répéter l'exercice."
+  ],
+  "aliases": [
+    "hack un jambe mollet élévation"
+  ],
+  "sourceHash": {
+    "name": "8580caed4c48e516811d6bf9d7ab718be46f1b37d5522bbda8b8e1e68d377812",
+    "instructions": "7c2a7638d3530d988e11f312a99d70e93dc9243cf14e1934a657a41359f1cdaf"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "리버스 엔젤",
+  "instructions": [
+    "팔을 몸 옆에 두고 엎드린 자세로 누우세요",
+    "가슴을 바닥에서 들어 올리세요",
+    "팔을 바깥쪽과 머리 위로 호를 그리며 움직이세요 (리버스 스노우 엔젤)",
+    "호를 거꾸로 몸 옆으로 되돌리고 반복하세요"
+  ],
+  "sourceHash": {
+    "name": "e09a5f6e3a9433a18ec8fa84f00d251ca039c011f91effbdd06f1defe6210ff7",
+    "instructions": "23d9a9e0bb4b0bbd7e1b65a456f66678bd036feeb5b0015b778edfcd1ca870c4"
+  }
+}

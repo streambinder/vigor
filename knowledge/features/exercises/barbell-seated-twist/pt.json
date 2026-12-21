@@ -1,0 +1,18 @@
+{
+  "name": "Torção sentado com barra",
+  "instructions": [
+    "Sente-se em um banco reto com os pés planos no chão e os joelhos flexionados",
+    "Segure uma barra com as duas mãos na frente do peitoral, mantendo os cotovelos levemente flexionados",
+    "Contraia o core e gire lentamente o tronco para um lado, mantendo as costas retas",
+    "Faça uma pausa por um momento no fim da torção, depois gire lentamente de volta à posição inicial",
+    "Repita a torção para o outro lado",
+    "Continue alternando os lados pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "barra sentado rotação"
+  ],
+  "sourceHash": {
+    "name": "abf240fb7ce5d29a679c9bcc45bbc02f519d677be6d4c38a4d3e5c61be85a87d",
+    "instructions": "9c3d3e0bb45ed287cb68822faae91adcacc6adae2f936bf968fb2e9218b6bfc2"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "누워서 니 레이즈",
+  "instructions": [
+    "다리를 뻗은 상태로 등을 대고 플랫하게 누우세요",
+    "무릎을 굽혀 가슴 쪽으로 들어 올리세요",
+    "발이 바닥에 닿지 않게 다리를 다시 내리세요",
+    "컨트롤하며 반복하세요"
+  ],
+  "aliases": [
+    "라잉 니 레이즈"
+  ],
+  "sourceHash": {
+    "name": "1bece26b38c32abe42124845a55dfcd7919bd520684fbea2cb1e5ac342a86049",
+    "instructions": "c2c3fe2821be7cc49e3aca751b5bd5c4cdfb5263e57a1b51e2211018abdf0268"
+  }
+}

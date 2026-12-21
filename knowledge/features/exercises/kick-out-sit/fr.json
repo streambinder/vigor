@@ -1,0 +1,17 @@
+{
+  "name": "Kick out assis",
+  "instructions": [
+    "Asseyez-vous au bord d'un banc ou d'une chaise, pieds à plat au sol et genoux pliés à un angle de 90 degrés",
+    "Penchez-vous légèrement en arrière et placez les mains au bord du banc ou de la chaise en appui",
+    "En engageant les ischio-jambiers, décollez les pieds du sol et tendez les jambes droit devant vous",
+    "Faites une pause un instant en haut, puis pliez lentement les genoux et ramenez les pieds vers le corps",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "coup de pied dehors assis"
+  ],
+  "sourceHash": {
+    "name": "c368a36570c61a4598ee24679d3199a96237513650157d4db24c14870db04814",
+    "instructions": "2a21fc09b3530fe46da1a060054edbbd95eaee139bc99b51f28abb2fc525327c"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Windmill avec kettlebell",
+  "instructions": [
+    "Tenez-vous debout avec les pieds écartés à largeur d'épaules, en tenant un kettlebell dans la main droite au-dessus de la tête",
+    "Tournez le pied gauche vers l'extérieur d'environ 45 degrés et gardez le pied droit pointé vers l'avant",
+    "Inclinez le buste vers le côté gauche, en gardant le bras droit tendu au-dessus de la tête et les yeux sur le kettlebell",
+    "Descendez le buste aussi loin que possible en gardant le bras droit tendu et le bras gauche tendu sur le côté",
+    "Faites une pause un instant, puis revenir à la position de départ en poussant dans le pied droit et en engageant les obliques",
+    "Répéter pour le nombre de répétitions souhaité, puis changez de côté"
+  ],
+  "aliases": [
+    "kettlebell moulin"
+  ],
+  "sourceHash": {
+    "name": "166285bc95a08a6349a39b50f93fabf88cfcaf3a633eff815b23a9f05e4d6526",
+    "instructions": "759dfbb66936a058d551e272439f735fbaa643603d9c40e9ed8982f74c6283ae"
+  }
+}

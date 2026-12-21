@@ -1,0 +1,16 @@
+{
+  "name": "Pompe pike aux anneaux",
+  "instructions": [
+    "Réglez les anneaux bas près du sol et saisissez-les en position pike, hanches hautes.",
+    "Gardez les jambes tendues, les hanches élevées et la sangle abdominale tendue pendant tout le mouvement.",
+    "Descendez la tête entre les anneaux en fléchissant les coudes, en les gardant à environ 45 degrés.",
+    "Repoussez jusqu'à la position pike de départ de façon contrôlée."
+  ],
+  "aliases": [
+    "anneau pike poussée haut"
+  ],
+  "sourceHash": {
+    "name": "f7f2e49de3b77a560d56589462a54ea9e7158a475b3f15006835a37820adab7c",
+    "instructions": "95123766d161753d197da5ca5c8af09270c55686aa39ce74a290d4f2038e9424"
+  }
+}

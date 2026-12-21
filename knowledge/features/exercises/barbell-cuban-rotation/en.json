@@ -1,0 +1,31 @@
+{
+  "id": "barbell-cuban-rotation",
+  "name": "Barbell Cuban Rotation",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Rotation",
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Hold barbell with upright row grip",
+    "Row to chin level",
+    "Rotate forearms up until bar is overhead",
+    "Reverse movement to return"
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "either"
+}

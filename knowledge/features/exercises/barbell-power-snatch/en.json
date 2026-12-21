@@ -1,0 +1,40 @@
+{
+  "id": "barbell-power-snatch",
+  "name": "Barbell Power Snatch",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "olympic_weightlifting"
+  ],
+  "muscles": [
+    "legs",
+    "back",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Pull",
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "glutes",
+    "legs",
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "back",
+    "core"
+  ],
+  "instructions": [
+    "Set up with the barbell on the floor and take a snatch grip.",
+    "Pull explosively, keeping the bar close to your body as you explode your hips and shrug hard.",
+    "Catch the bar overhead with locked arms in a partial squat position.",
+    "Stand to complete the lift."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

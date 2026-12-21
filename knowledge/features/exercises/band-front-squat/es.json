@@ -1,0 +1,16 @@
+{
+  "name": "Sentadilla frontal con banda elástica",
+  "instructions": [
+    "Ponte de pie sobre la banda elástica y manténla en los hombros en posición de rack frontal, con el pecho erguido y el core activado.",
+    "Haz una sentadilla con los codos altos, empujando las rodillas hacia afuera sobre los dedos de los pies.",
+    "Mantén el torso erguido durante todo el movimiento.",
+    "Empuja con los talones para ponerte de pie."
+  ],
+  "aliases": [
+    "banda frontal sentadilla"
+  ],
+  "sourceHash": {
+    "name": "e0f01f3611288b6eff5149bc848552dab91af447adb7617cd2fb4f0c6fa4fba7",
+    "instructions": "fc039227f2d93081a248d8a054752f43e4cf74d20d4ab5f816aac3e8fb13a1aa"
+  }
+}

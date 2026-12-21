@@ -1,0 +1,16 @@
+{
+  "name": "Estensione per tricipiti sopra la testa in piedi con bilanciere",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle e tieni un bilanciere con presa prona.",
+    "Solleva il bilanciere sopra la testa, distendendo completamente le braccia e contraendo i tricipiti.",
+    "Mantenendo la parte alta delle braccia vicino alla testa, abbassa lentamente il bilanciere dietro la testa flettendo i gomiti.",
+    "Fai una pausa per un momento, poi solleva di nuovo il bilanciere sopra la testa in modo controllato distendendo le braccia e contraendo i tricipiti a completa estensione."
+  ],
+  "aliases": [
+    "bilanciere in piedi sopra la testa tricipiti estensione"
+  ],
+  "sourceHash": {
+    "name": "3edad9e7cafb91595c2f28a6158eaa563e3e64e52cd2cfc86a16eb3007fa3b70",
+    "instructions": "fafc7cb5db2d9652195dc0e493350cf94f4c28e21472b7d906649d076716e5f8"
+  }
+}

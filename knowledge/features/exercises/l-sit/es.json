@@ -1,0 +1,16 @@
+{
+  "name": "L-Sit",
+  "instructions": [
+    "Coloca las manos en el suelo o en las paralelas.",
+    "Bloquea los brazos rectos y empuja fuerte hacia abajo para levantar el cuerpo.",
+    "Levanta las piernas hasta que queden paralelas al suelo, manteniéndolas rectas y juntas.",
+    "Activa el core, apunta los dedos de los pies y mantén durante el tiempo indicado."
+  ],
+  "aliases": [
+    "l sentado"
+  ],
+  "sourceHash": {
+    "name": "066abf69a2b468df138ecd9ed79626efbadbc59dbdb0fba277a901ab6dced549",
+    "instructions": "2556b533a0dced24c966742192757bcdbc4880de6680fe3f0854e461ed36281e"
+  }
+}

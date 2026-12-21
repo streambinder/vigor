@@ -1,0 +1,33 @@
+{
+  "id": "kettlebell-arnold-press",
+  "name": "Kettlebell Arnold Press",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, holding a kettlebell in each hand at shoulder height with your palms facing towards you",
+    "Engage your core and press the kettlebells overhead, rotating your palms to face forward as you extend your arms",
+    "Pause at the top of the movement, then slowly lower the kettlebells back to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

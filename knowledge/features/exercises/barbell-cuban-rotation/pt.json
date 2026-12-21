@@ -1,0 +1,16 @@
+{
+  "name": "Rotação cubana com barra",
+  "instructions": [
+    "Segure a barra com pegada de remada alta",
+    "Faça a remada até a altura do queixo",
+    "Gire os antebraços para cima até a barra ficar acima da cabeça",
+    "Inverta o movimento para voltar"
+  ],
+  "aliases": [
+    "barra cuban rotação"
+  ],
+  "sourceHash": {
+    "name": "8b1f55be9e6475316d8bbd55714aaf1388238ee8d47f4c7d13e4b26ca62978d6",
+    "instructions": "78e595c5ecf6e8ca0d767ef25c3021e525edf233ac95dbd11f2ede7a7b28c199"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Développé assis kettlebell",
+  "instructions": [
+    "Asseyez-vous sur un banc, dos droit et pieds à plat au sol",
+    "Tenez un kettlebell dans chaque main à hauteur d'épaules, paumes tournées vers l'avant",
+    "Poussez les kettlebells au-dessus de la tête, en tendant complètement les bras",
+    "Redescendez les kettlebells jusqu'à hauteur d'épaules",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "kettlebell assis développé"
+  ],
+  "sourceHash": {
+    "name": "0d6b801ec109cbbcb724ca0bf168ae47d4b5b37c9c21564edfdc23f71e492b69",
+    "instructions": "d0e24e68d0cd009dc3a7986f3406e29bfd49cfa75a243a18dc72e6fec749d1d4"
+  }
+}

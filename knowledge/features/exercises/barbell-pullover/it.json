@@ -1,0 +1,17 @@
+{
+  "name": "Pullover con bilanciere",
+  "instructions": [
+    "Sdraiati su una panca piana con la testa a un'estremità e i piedi sul pavimento",
+    "Tieni un bilanciere con presa alla larghezza spalle e distendi le braccia dritte sopra il petto",
+    "Mantenendo le braccia dritte, abbassa il bilanciere dietro la testa in modo controllato finché senti uno stretching nei dorsali",
+    "Fai una pausa per un momento, poi solleva il bilanciere fino alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "bilanciere pullover"
+  ],
+  "sourceHash": {
+    "name": "cb6b70bf02e3ba56e37c325cc18e93956868de2cec43f6361bd547ae1c51a887",
+    "instructions": "d65d26cf3dde272ba9bfadcdef93d8d33cc5139fc2eefd9f762781896e91ffab"
+  }
+}

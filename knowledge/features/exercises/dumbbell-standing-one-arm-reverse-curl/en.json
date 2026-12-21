@@ -1,0 +1,33 @@
+{
+  "id": "dumbbell-standing-one-arm-reverse-curl",
+  "name": "Dumbbell Standing One Arm Reverse Curl",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand up straight with your feet shoulder-width apart and hold a dumbbell in one hand with an overhand grip.",
+    "Keep your arm fully extended and close to your body, palm facing down and elbow pinned at your side.",
+    "Slowly curl the dumbbell up towards your shoulder without swinging the weight, keeping your upper arm stationary.",
+    "Pause for a moment at the top and squeeze, then slowly lower the dumbbell back down to the starting position.",
+    "Switch to the other arm and repeat."
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "reps"
+}

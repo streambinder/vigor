@@ -1,0 +1,18 @@
+{
+  "name": "Puxada alta na máquina de polia",
+  "instructions": [
+    "Ajuste a máquina para que o assento fique em uma altura confortável e a almofada dos joelhos fique presa.",
+    "Sente-se com as costas retas e os pés retos no chão.",
+    "Segure a barra com pegada por cima, um pouco mais afastada que a largura dos ombros.",
+    "Incline-se levemente para trás e contraia o core.",
+    "Puxe a barra para baixo até o peitoral superior, contraindo as escápulas juntas.",
+    "Faça uma pausa na parte inferior, contraindo os dorsais, depois solte lentamente a barra até a posição inicial."
+  ],
+  "aliases": [
+    "cabo puxada"
+  ],
+  "sourceHash": {
+    "name": "e5fd4fb01e25f44d8106679a39822c5fe78f8e2bf49d634f530ff6e0249c47eb",
+    "instructions": "154880f118093b76f3e803d484d0be33e7fa9746c0253f96cd1c70d9697a71da"
+  }
+}

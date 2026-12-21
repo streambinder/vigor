@@ -1,0 +1,16 @@
+{
+  "name": "Tiefe Kniebeuge halten",
+  "instructions": [
+    "Gehe so tief wie möglich in die Kniebeuge, mit Brust raus und Core angespannt.",
+    "Halte unten, mit deinen Ellenbogen innerhalb deiner Knie.",
+    "Drücke deine Knie sanft über deine Zehen nach außen.",
+    "Halte für eine längere Zeit."
+  ],
+  "aliases": [
+    "tief Kniebeuge Halten"
+  ],
+  "sourceHash": {
+    "name": "ed62f4b45cf891d6cacfc239ed003e138c7617a9c83de5b9bc4d842c65ce66f3",
+    "instructions": "25d5ab0f7144c08a010af156006068a033e5600cda1fe0742d60c6631911f07b"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "TRX Hamstring Curl",
+  "instructions": [
+    "Lege dich auf deinen Rücken mit deinen Fersen in den TRX-Schlaufen.",
+    "Hebe deine Hüften vom Boden, um eine Brücke zu bilden.",
+    "Ziehe deine Fersen zu deinen Glutes und spanne oben an.",
+    "Strecke deine Beine."
+  ],
+  "aliases": [
+    "trx hintere Oberschenkel Curl"
+  ],
+  "sourceHash": {
+    "name": "8a06b3c3cdf33b4e4111fb3805af35755a5bf4ab750a2501472a93ea4e452990",
+    "instructions": "e8736647a79d4369db3da489cecbce1e4446a66d8d1b3b0f7048e17b50f49a8f"
+  }
+}

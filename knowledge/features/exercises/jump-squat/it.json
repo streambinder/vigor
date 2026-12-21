@@ -1,0 +1,17 @@
+{
+  "name": "Squat jump",
+  "instructions": [
+    "Stai in piedi con i piedi alla larghezza spalle.",
+    "Abbassa il corpo in posizione di squat flettendo le ginocchia e spingendo le anche indietro.",
+    "Salta in modo esplosivo dal pavimento, distendendo anche, ginocchia e caviglie mantenendo il petto in fuori.",
+    "In aria, porta rapidamente le braccia in avanti per l'equilibrio.",
+    "Atterra dolcemente sugli avampiedi con le ginocchia flesse e passa subito alla ripetizione successiva."
+  ],
+  "aliases": [
+    "salto squat"
+  ],
+  "sourceHash": {
+    "name": "777496ce2b74520e1af128940113a8b0947f4795ba43d8516b3165f6f673dc49",
+    "instructions": "9d98c920ffa57f5fe1cb50760976a63217471ca6128034e3b46be8964f2c4dcf"
+  }
+}

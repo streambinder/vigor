@@ -1,0 +1,16 @@
+{
+  "name": "スタンディング鼠径部ストレッチ",
+  "instructions": [
+    "足を大きく開いて立つ",
+    "体重を片側に移し、その膝を曲げる",
+    "もう一方の脚はまっすぐに保つ",
+    "ホールドして左右を交替する"
+  ],
+  "aliases": [
+    "スタンディング グロイン ストレッチ"
+  ],
+  "sourceHash": {
+    "name": "abb9ac704c41af68a5054e2957811aa26433e7bf5d8795506ff2b94afbc7bf95",
+    "instructions": "29200e8ffa75ed489266147ef0b8913d0a0abcca8ca54fe79bbaafd1d043ba52"
+  }
+}

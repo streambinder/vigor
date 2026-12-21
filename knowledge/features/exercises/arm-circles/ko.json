@@ -1,0 +1,16 @@
+{
+  "name": "암 서클",
+  "instructions": [
+    "팔을 어깨 높이에서 몸 옆으로 뻗으세요",
+    "작은 원을 그리며 점차 크기를 키우세요",
+    "방향을 바꾸세요",
+    "팔을 몸 앞으로 가져와 반복하세요"
+  ],
+  "aliases": [
+    "암 서클"
+  ],
+  "sourceHash": {
+    "name": "8d22b4d4fe0fe327bb163335a8dc3f096bc0f82b07b49afad8134ba16bf757b4",
+    "instructions": "1e8076ee0d51ea738a75f1181d3441801571cde4b0eb5386853929d69bb0b38d"
+  }
+}

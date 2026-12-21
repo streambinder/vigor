@@ -1,0 +1,16 @@
+{
+  "name": "Flexão de braço modificada para abaixar os braços",
+  "instructions": [
+    "Comece em posição de flexão de braço com as mãos diretamente sob os ombros e o corpo em linha reta.",
+    "Abaixe o corpo em direção ao chão dobrando os cotovelos, mantendo-os junto ao corpo.",
+    "Quando os cotovelos atingirem um ângulo de 90 graus, abaixe os antebraços até o chão, mantendo os cotovelos diretamente sob os ombros.",
+    "Faça uma pausa por um momento, depois empurre pelas palmas das mãos para elevar os antebraços de volta à posição inicial."
+  ],
+  "aliases": [
+    "modificado empurrada cima inferior braços"
+  ],
+  "sourceHash": {
+    "name": "31426df75ae768bb953708a711d0ed55c72e2d2e046ea3bbe1c3881970d4cd2d",
+    "instructions": "472ba4bb2ace5ed751dd1631f23746b42829d9749b099ea403af4034d7afe043"
+  }
+}

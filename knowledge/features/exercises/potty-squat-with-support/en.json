@@ -1,0 +1,31 @@
+{
+  "id": "potty-squat-with-support",
+  "name": "Potty Squat With Support",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart, toes pointing slightly outward, and hold onto a stable support, such as a chair or wall, for balance.",
+    "Lower your body into a squat by bending your knees and pushing your hips back, pushing your knees out over your toes.",
+    "Keep your chest up, your back straight, and your core braced throughout the movement.",
+    "Pause for a moment at the bottom, then push through your heels to return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

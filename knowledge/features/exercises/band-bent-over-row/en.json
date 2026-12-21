@@ -1,0 +1,30 @@
+{
+  "id": "band-bent-over-row",
+  "name": "Band Bent Over Row",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "back"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand on the band with feet hip-width apart.",
+    "Hinge forward holding the handles, keeping a flat back.",
+    "Row the handles to the sides of your ribs, pulling toward your belly and squeezing your shoulder blades together.",
+    "Lower with control."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

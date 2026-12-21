@@ -1,0 +1,16 @@
+{
+  "name": "Rotationsmaschine für den Oberkörper",
+  "instructions": [
+    "Sitze in der Maschine mit der Brust gegen das Polster",
+    "Rotiere den Oberkörper gegen den Widerstand zu einer Seite",
+    "Kontrolliere die Rotation",
+    "Kehre zurück und rotiere zur anderen Seite"
+  ],
+  "aliases": [
+    "rotierend Torso Maschine"
+  ],
+  "sourceHash": {
+    "name": "3214f83147ba9b722133e487342dd54f2c49865df8f3255ae3d5901c77076e1c",
+    "instructions": "f5c847325176bfe3497d62134b32646bb6939b4700bfd9401e10c7d483f87925"
+  }
+}

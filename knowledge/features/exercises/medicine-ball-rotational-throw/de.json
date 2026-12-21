@@ -1,0 +1,16 @@
+{
+  "name": "Medizinball Rotational Throw",
+  "instructions": [
+    "Stehe senkrecht zu einer Wand mit aufrechter Brust und halte den Ball an deiner Hüfte.",
+    "Drehe deinen Rumpf und wirf den Ball gegen die Wand.",
+    "Fange den Rückprall kontrolliert und drehe dich sofort zurück.",
+    "Wiederhole für Reps und wechsle dann die Seite."
+  ],
+  "aliases": [
+    "Medizinball Ball Rotation Wurf"
+  ],
+  "sourceHash": {
+    "name": "e4c64196dc9159c2e82b5d42bb7b3d94b724d70fac9261160b07520a7bcb7c21",
+    "instructions": "448d9a1e0cc1cb3b2bb540486e77a65a50b8e672780caebee41bb304ec98e647"
+  }
+}

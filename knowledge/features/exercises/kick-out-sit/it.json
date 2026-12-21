@@ -1,0 +1,17 @@
+{
+  "name": "Kick out sit",
+  "instructions": [
+    "Siediti sul bordo di una panca o di una sedia con i piedi piatti sul pavimento e le ginocchia piegate con un angolo di 90 gradi",
+    "Inclinati leggermente indietro e appoggia le mani sul bordo della panca o della sedia come supporto",
+    "Attivando i femorali, solleva i piedi dal pavimento e distendi le gambe dritte davanti a te",
+    "Fai una pausa per un momento in alto, poi piega lentamente le ginocchia e riporta i piedi verso il corpo",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "calcio fuori seduta"
+  ],
+  "sourceHash": {
+    "name": "c368a36570c61a4598ee24679d3199a96237513650157d4db24c14870db04814",
+    "instructions": "2a21fc09b3530fe46da1a060054edbbd95eaee139bc99b51f28abb2fc525327c"
+  }
+}

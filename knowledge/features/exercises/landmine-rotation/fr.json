@@ -1,0 +1,13 @@
+{
+  "name": "Rotation landmine",
+  "instructions": [
+    "Tenez la barre à deux mains, bras tendus",
+    "Tournez la barre d'une hanche jusqu'au-dessus de la tête du côté opposé",
+    "Contrôlez l'arc du mouvement",
+    "Inversez et répétez"
+  ],
+  "sourceHash": {
+    "name": "27af2524258d6193cacd9c2b2d9eeaffd6e6f3d0916bb8a77c026c9956ff7866",
+    "instructions": "0f2302687b602d34c6a3c60fecb3eca81f924f8305922ce5e6e733edaea80844"
+  }
+}

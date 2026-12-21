@@ -1,0 +1,18 @@
+{
+  "name": "Extension mollets debout à une jambe à la poulie",
+  "instructions": [
+    "Tenez-vous debout face à une poulie, pieds écartés à largeur d'épaules, et tenez-la pour vous soutenir.",
+    "Décollez une jambe du sol et gardez l'équilibre sur l'autre jambe.",
+    "Levez lentement le talon du sol, en soulevant le corps sur les orteils.",
+    "Faites une pause et contractez fort au sommet.",
+    "Contrôlez la descente en redescendant lentement le talon jusqu'à un étirement complet en bas.",
+    "Changez de jambe et répétez de l'autre côté."
+  ],
+  "aliases": [
+    "poulie debout un jambe mollet élévation"
+  ],
+  "sourceHash": {
+    "name": "04eaa5dc31444918e18807d8bff7b82b7f79a3753241cc9a1d23ba885908a816",
+    "instructions": "5b23c9bf2b9abf8618dad74dde623f06e87978b69a9a073378b9663ac5cdbe9b"
+  }
+}

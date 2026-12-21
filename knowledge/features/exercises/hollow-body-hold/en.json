@@ -1,0 +1,35 @@
+{
+  "id": "hollow-body-hold",
+  "name": "Hollow Body Hold",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [
+    "isometric"
+  ],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "legs",
+    "glutes",
+    "back",
+    "shoulders"
+  ],
+  "instructions": [
+    "Lie on back pressing lower back to floor",
+    "Raise shoulders and legs off ground",
+    "Extend arms overhead",
+    "Hold position maintaining back pressed to floor"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "duration"
+}

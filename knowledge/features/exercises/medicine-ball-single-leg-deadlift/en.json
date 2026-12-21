@@ -1,0 +1,37 @@
+{
+  "id": "medicine-ball-single-leg-deadlift",
+  "name": "Medicine Ball Single Leg Deadlift",
+  "equipment": [
+    "medicine ball"
+  ],
+  "type": "free_weights",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "legs",
+    "glutes",
+    "back"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "back"
+  ],
+  "instructions": [
+    "Stand on one leg and hold the ball in both hands close to your body.",
+    "Push your hips back with a flat back, hinging forward and lowering the ball toward the ground.",
+    "Extend your free leg behind you for balance as you hinge.",
+    "Drive your hips forward to return to standing, squeezing your glutes at lockout."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

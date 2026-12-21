@@ -1,0 +1,16 @@
+{
+  "name": "Fente arrière landmine",
+  "instructions": [
+    "Tenez la barre à hauteur d'épaule avec le buste droit.",
+    "Reculez dans une fente arrière, en gardant votre genou avant au-dessus de votre cheville.",
+    "Descendez en abaissant votre genou arrière tout droit vers le bas jusqu'à ce qu'il touche presque le sol.",
+    "Poussez dans votre talon avant pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "landmine inversé fente"
+  ],
+  "sourceHash": {
+    "name": "090c230ccc50c90871d9cafdd938645a9b04fcbf6da033c9c03b79096c4b59d0",
+    "instructions": "aad6a1ed5101b35ea2d9c0ac4cdcb1b8678e3c761b511464986062edf79373a8"
+  }
+}

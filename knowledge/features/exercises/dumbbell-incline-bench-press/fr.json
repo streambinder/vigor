@@ -1,0 +1,17 @@
+{
+  "name": "Développé incliné avec haltères",
+  "instructions": [
+    "Réglez un banc incliné à un angle de 45 degrés.",
+    "Asseyez-vous sur le banc avec les pieds à plat au sol, le dos fermement appuyé contre le banc et les omoplates rétractées dans le banc.",
+    "Tenez un haltère dans chaque main, paumes vers l'avant, et levez-les à hauteur des épaules.",
+    "Redescendez lentement les haltères au niveau du haut des pectoraux sur les côtés de votre poitrine, en gardant vos coudes à un angle de 90 degrés.",
+    "Repoussez les haltères vers le haut et légèrement vers l'intérieur jusqu'à la position de départ, en tendant complètement vos bras."
+  ],
+  "aliases": [
+    "haltère incliné banc développé"
+  ],
+  "sourceHash": {
+    "name": "776e7aa4db45ada36822976e2dc89ace838f98d62d6531c06e24418c3b10716c",
+    "instructions": "c5d39508d89102e154157cc78cb14eceb75cc577617fa5d2780f5c860149e0a1"
+  }
+}

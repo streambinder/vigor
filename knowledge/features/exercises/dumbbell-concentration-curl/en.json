@@ -1,0 +1,32 @@
+{
+  "id": "dumbbell-concentration-curl",
+  "name": "Dumbbell Concentration Curl",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a bench with your legs spread apart, holding a dumbbell in one hand and bracing your elbow against your inner thigh.",
+    "Fully extend your arm and hold the dumbbell with an underhand grip.",
+    "Keeping your upper arm stationary, exhale and curl the dumbbell through its full range of motion toward your shoulder while contracting your biceps.",
+    "Raise the dumbbell to shoulder level until your biceps are fully contracted, then hold briefly and squeeze at the top.",
+    "Inhale and slowly lower the dumbbell back to the starting position.",
+    "Switch arms and repeat."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

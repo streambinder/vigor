@@ -1,0 +1,17 @@
+{
+  "name": "平板卧推凳收腿",
+  "instructions": [
+    "坐在平板卧推凳上，双腿在身前伸直",
+    "双手放在健身凳上髋部两侧以支撑",
+    "收紧腹肌，将双腿抬离地面，使膝盖靠近胸部",
+    "在顶部暂停片刻，然后缓慢地将双腿放回起始位置",
+    "重复至目标次数"
+  ],
+  "aliases": [
+    "腿 拉 平 卧凳"
+  ],
+  "sourceHash": {
+    "name": "e4b3b6b4bf27f73a4ebc62ffef397530d97daa8408efd06248eb08dc2be57b21",
+    "instructions": "f658bf7053fb87c1e285cdaa4ea2efeacc6de97e6d3fd0298e1ad5ffcb55a8ee"
+  }
+}

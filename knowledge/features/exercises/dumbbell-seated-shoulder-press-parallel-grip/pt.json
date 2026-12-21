@@ -1,0 +1,16 @@
+{
+  "name": "Desenvolvimento de ombros sentado com halteres (pegada paralela)",
+  "instructions": [
+    "Sente-se em um banco com um haltere em cada mão, com as palmas viradas para dentro, trave o abdômen e contraia os glúteos.",
+    "Levante os halteres até a altura dos ombros, com os cotovelos dobrados e as palmas viradas para a frente.",
+    "Empurre os halteres reto para cima até os braços estarem totalmente estendidos acima da cabeça.",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente os halteres de volta à altura dos ombros."
+  ],
+  "aliases": [
+    "halter sentado ombro press paralelo pegada"
+  ],
+  "sourceHash": {
+    "name": "b7890f72e020ff48cf852e41c3ae46d9b09ab2e5d6663af640ee880f25ff33b9",
+    "instructions": "8d279299018002da1cab797510131d9de545b127d09bcdec0ed142afec4587e2"
+  }
+}

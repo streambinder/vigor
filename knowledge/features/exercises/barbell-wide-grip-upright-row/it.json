@@ -1,0 +1,16 @@
+{
+  "name": "Tirata al mento con bilanciere presa larga",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle e tieni un bilanciere con presa prona, mani più larghe della larghezza spalle.",
+    "Lascia pendere il bilanciere davanti alle cosce, braccia completamente distese, e mantieni il petto alto.",
+    "Mantenendo la schiena dritta, espira e solleva il bilanciere dritto verso il mento, guidando con i gomiti.",
+    "Fai una pausa in alto e unisci le scapole, poi inspira e abbassa lentamente il bilanciere con controllo."
+  ],
+  "aliases": [
+    "bilanciere largo presa verticale rematore"
+  ],
+  "sourceHash": {
+    "name": "d41d75e3a0c617651777cdc56d83f6d9e495096a40486980b894371b1ffe08c8",
+    "instructions": "d1b6e6ddae9c73a233b52077f81e3b100499d6a34d614f51fff1cdb65985728c"
+  }
+}

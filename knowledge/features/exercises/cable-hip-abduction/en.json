@@ -1,0 +1,34 @@
+{
+  "id": "cable-hip-abduction",
+  "name": "Cable Hip Abduction",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "glutes"
+  ],
+  "movementPattern": [
+    "Hip Abduction",
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "core",
+    "legs"
+  ],
+  "instructions": [
+    "Attach the ankle strap to your outside leg and stand sideways to the machine.",
+    "Lift your outside leg away from your body and squeeze your glute at the widest point.",
+    "Control the return as you lower your leg back down.",
+    "Switch sides after completing your reps."
+  ],
+  "difficulty": 25,
+  "is_mobility": false,
+  "mode": "either"
+}

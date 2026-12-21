@@ -1,0 +1,17 @@
+{
+  "name": "Supino declinado com um braço e haltere",
+  "instructions": [
+    "Deite-se em um banco declinado com um haltere em uma mão apoiado no peitoral, mantendo as escápulas retraídas.",
+    "Coloque os pés retos no chão e mantenha as costas pressionadas contra o banco.",
+    "Estenda o braço e empurre pelo peitoral para empurrar o haltere para cima em direção ao teto, estendendo totalmente o cotovelo.",
+    "Faça uma pausa por um momento no topo, depois lentamente abaixe o haltere de volta à posição inicial, controlando o retorno.",
+    "Troque para o outro braço."
+  ],
+  "aliases": [
+    "halter um braço declinado peito press"
+  ],
+  "sourceHash": {
+    "name": "03b6b305ee2349d30f8177115a840fa836c2860f105579b97f759258efc7fb8f",
+    "instructions": "6310e4b26b59484cf590062e69479318f561a02a117b630e9be1ba670fc0b4d6"
+  }
+}

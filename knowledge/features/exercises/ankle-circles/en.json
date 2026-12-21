@@ -1,0 +1,28 @@
+{
+  "id": "ankle-circles",
+  "name": "Ankle Circles",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Mobility"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on the ground with your legs extended in front of you",
+    "Lift one leg off the ground and rotate your ankle in a circular motion",
+    "Perform the desired number of circles in one direction, then switch to the other direction",
+    "Repeat with the other leg"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

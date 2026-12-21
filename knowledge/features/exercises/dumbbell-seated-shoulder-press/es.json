@@ -1,0 +1,17 @@
+{
+  "name": "Press de hombros sentado con mancuernas",
+  "instructions": [
+    "Siéntate en un banco con una mancuerna en cada mano, apoyadas en tus muslos.",
+    "Levanta las mancuernas a la altura de los hombros, palmas hacia adelante.",
+    "Empuja las mancuernas directamente hacia arriba hasta que tus brazos estén totalmente extendidos por encima de la cabeza.",
+    "Haz una pausa por un momento en la parte superior, luego baja lentamente las mancuernas de vuelta a la altura de los hombros."
+  ],
+  "aliases": [
+    "mancuerna sentado hombro press",
+    "press militar"
+  ],
+  "sourceHash": {
+    "name": "7b899333c3b2eff6fad5500cddcf2cc38619a29dbeb76f9478c85ede4322ebfc",
+    "instructions": "4063bce0b034d487457a89ef5b774a34d159be77b1d8d807bc86570da5e30eed"
+  }
+}

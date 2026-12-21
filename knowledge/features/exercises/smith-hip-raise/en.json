@@ -1,0 +1,35 @@
+{
+  "id": "smith-hip-raise",
+  "name": "Smith Hip Raise",
+  "equipment": [
+    "smith machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "core",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Position yourself on the smith machine with your back against the pad and your feet shoulder-width apart",
+    "Place your hands on the barbell, slightly wider than shoulder-width apart",
+    "Engage your core and glutes, then push through your heels to raise your hips off the ground",
+    "Continue lifting until your body forms a straight line from your knees to your shoulders",
+    "Hold for a moment at the top, then slowly lower your hips back down to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

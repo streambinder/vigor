@@ -1,0 +1,17 @@
+{
+  "name": "Touches de talons en alternance",
+  "instructions": [
+    "S'allonger à plat sur le dos avec les genoux fléchis et les pieds à plat au sol",
+    "Tendre les bras droits sur les côtés, parallèle au sol",
+    "En engageant les abdos, soulever les épaules du sol et tendre la main droite vers le talon droit",
+    "Revenir à la position de départ et répéter du côté gauche, en tendant la main gauche vers le talon gauche",
+    "Continuer en alternance des côtés pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "alterné talon"
+  ],
+  "sourceHash": {
+    "name": "48edc4c4b9f78c16129dc4ceb0b5aa234e3410a3fada15152d93e867f00bdc4c",
+    "instructions": "0d155c41cf50c872eb1ce64777a0a73509dea6177b460d733309ef5cba20fbc2"
+  }
+}

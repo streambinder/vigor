@@ -1,0 +1,16 @@
+{
+  "name": "Estensione singola con manubrio da sdraiato",
+  "instructions": [
+    "Sdraiati in posizione piana su una panca con un manubrio in una mano e il braccio completamente disteso sopra il petto",
+    "Abbassa il manubrio in modo controllato verso la fronte, mantenendo la parte superiore del braccio ferma",
+    "Fai una breve pausa in basso, poi estendi il braccio fino alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato, poi cambia braccio"
+  ],
+  "aliases": [
+    "manubrio sdraiato singolo estensione"
+  ],
+  "sourceHash": {
+    "name": "487aab03275cd13d5aa9a190fbe7ced04cc49a2fdc3313aae9e21320c2f8ddb0",
+    "instructions": "e44e91c536cbe75316c84e31bcc12d3204cd602fa8b2a3579825fa2d4747d610"
+  }
+}

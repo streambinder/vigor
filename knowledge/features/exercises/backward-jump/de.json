@@ -1,0 +1,16 @@
+{
+  "name": "Sprung rückwärts",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander",
+    "Beuge deine Knie leicht und springe rückwärts, indem du dich mit beiden Füßen abdrückst",
+    "Lande weich auf deinen Fußballen und beuge deine Knie, um den Aufprall abzufedern",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "rückwärts Sprung"
+  ],
+  "sourceHash": {
+    "name": "23838d7bc71054710281689927f6d0b6e470fbba0b239921e9f2eabb0a1c31fb",
+    "instructions": "6139eb3ce58800eb3e90ffc849330daebce0a7b6381ccd688c364b205bfaeabe"
+  }
+}

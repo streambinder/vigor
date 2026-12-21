@@ -1,0 +1,18 @@
+{
+  "name": "Bicho muerto",
+  "instructions": [
+    "Túmbate boca arriba con los brazos extendidos hacia el techo.",
+    "Flexiona las rodillas y levanta las piernas del suelo, creando un ángulo de 90 grados en las caderas y las rodillas.",
+    "Activa el core para presionar la zona lumbar contra el suelo.",
+    "Exhala mientras bajas lentamente el brazo derecho y la pierna izquierda simultáneamente hacia el suelo, manteniéndolos rectos, suspendidos justo por encima del suelo, y manteniendo la zona lumbar presionada contra el suelo.",
+    "Haz una pausa un momento, luego vuelve a la posición inicial.",
+    "Repite el movimiento con el brazo izquierdo y la pierna derecha, luego continúa alternando lados."
+  ],
+  "aliases": [
+    "muerto bicho"
+  ],
+  "sourceHash": {
+    "name": "ed1deeed9629b8093ca91bc2848998a80b667884202d9b8358ed21299c384612",
+    "instructions": "e84a50f6888f91faa76333f4dea217d1e57779f14f8abc6c465994af985d0498"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "flexion-leg-sit-up-bent-knee",
+  "name": "Flexion Leg Sit Up (Bent Knee)",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie flat on your back with your knees bent and feet flat on the ground",
+    "Place your hands behind your head with your elbows pointing outwards",
+    "Engaging your abs, slowly lift your upper body off the ground, curling forward until your torso is at a 45-degree angle",
+    "At the same time, lift your legs off the ground, bending your knees and bringing them towards your chest",
+    "Pause for a moment at the top, then slowly lower your upper body and legs back down to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 30,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "band-one-arm-overhead-biceps-curl",
+  "name": "Band One Arm Overhead Biceps Curl",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [
+    "unilateral"
+  ],
+  "muscles": [
+    "arms",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and place one end of the band under your foot.",
+    "Hold the other end with your arm fully extended overhead, palm facing forward.",
+    "Keeping your upper arm stationary and without swinging, curl your forearm toward your shoulder, squeezing your biceps.",
+    "Pause at the top and squeeze, then slowly lower your forearm back to the starting position.",
+    "Complete your repetitions, then switch arms."
+  ],
+  "difficulty": 70,
+  "is_mobility": false,
+  "mode": "reps"
+}

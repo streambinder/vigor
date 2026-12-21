@@ -1,0 +1,16 @@
+{
+  "name": "Élévation latérale bras fléchis assis avec haltères",
+  "instructions": [
+    "Asseyez-vous sur un banc, le dos droit et les pieds à plat au sol.",
+    "Tenez un haltère dans chaque main, les paumes face au corps et les bras fléchis à un angle de 90 degrés.",
+    "En gardant les coudes fléchis, menez avec les coudes plutôt qu'avec les mains et levez les bras sur les côtés à hauteur d'épaules, jusqu'à ce qu'ils soient parallèles au sol.",
+    "Faites une pause un instant en haut, puis redescendez lentement les bras à la position de départ, en contrôlant la descente tout du long."
+  ],
+  "aliases": [
+    "haltère assis fléchi bras latéral élévation"
+  ],
+  "sourceHash": {
+    "name": "fb599d375ff59495ad70817e8b2700fd4b92f85a304114ccd7a3914ebb06e34c",
+    "instructions": "4bc7430542cb6aca065a1558b3cb8ff951f687e2046944ab058a9e8ec02cf2af"
+  }
+}

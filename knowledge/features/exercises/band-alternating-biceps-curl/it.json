@@ -1,0 +1,16 @@
+{
+  "name": "Curl per bicipiti alternato con banda elastica",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle e tieni la banda elastica con una presa supina, palmi rivolti in alto.",
+    "Mantieni i gomiti bloccati lungo i fianchi e solleva lentamente un braccio verso la spalla senza oscillare, contraendo i bicipiti in alto.",
+    "Abbassa il braccio tornando alla posizione di partenza e ripeti con l'altro braccio.",
+    "Continua alternando le braccia."
+  ],
+  "aliases": [
+    "elastico alternato bicipiti curl"
+  ],
+  "sourceHash": {
+    "name": "6cd625b0055604548b230e43219d5da6b072f37ed7d3326edf8bce3a3f09f914",
+    "instructions": "eba0a33820e90deb30f7a6f20d355c647883ebbb4e19558ffe103cce909f7ae1"
+  }
+}

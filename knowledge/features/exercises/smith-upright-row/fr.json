@@ -1,0 +1,17 @@
+{
+  "name": "Tirage menton Smith",
+  "instructions": [
+    "Tenez-vous debout face à la machine Smith, pieds écartés à largeur d'épaules.",
+    "Saisissez la barre en prise en pronation, mains légèrement plus écartées que la largeur d'épaules.",
+    "Gardez le dos droit, la poitrine sortie et la sangle abdominale engagée.",
+    "Tirez la barre vers le haut en direction de votre menton, en menant le mouvement avec les coudes.",
+    "Marquez une pause en haut, puis contrôlez le retour en abaissant lentement la barre jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "smith vertical tirage"
+  ],
+  "sourceHash": {
+    "name": "a9e0ba972116f389cc51d363dad765fbb525f14231a1470e71cd6f15119a80fa",
+    "instructions": "f8deaa25a3c3e6489aa7b9b6010988698890f1e40049738da57773d1a9d2a8cc"
+  }
+}

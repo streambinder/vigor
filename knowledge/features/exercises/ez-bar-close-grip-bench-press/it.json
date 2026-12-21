@@ -1,0 +1,17 @@
+{
+  "name": "Panca piana con presa stretta con bilanciere EZ",
+  "instructions": [
+    "Sdraiati su una panca con i piedi piatti a terra, retrae le scapole e mantieni la schiena premuta contro la panca.",
+    "Afferra il bilanciere EZ con presa stretta, mani larghezza spalle, palmi rivolti in avanti.",
+    "Solleva il bilanciere dal rack e tienilo direttamente sopra il petto con le braccia completamente distese.",
+    "Abbassa lentamente il bilanciere verso il petto, mantenendo i gomiti vicino al corpo a circa 45 gradi, e fai una pausa per un momento quando tocca il petto.",
+    "Spingi il bilanciere di nuovo alla posizione di partenza, spingendo dal petto e distendendo completamente le braccia."
+  ],
+  "aliases": [
+    "ez sbarra stretto presa panca spinta"
+  ],
+  "sourceHash": {
+    "name": "9dd08193e280462fbae5595d6c9056f262ee51c340153d157c291aa6407512bb",
+    "instructions": "732260f4a680aa72c62ee5674871b3f7d1b9819e4c9bb542f7a168673bd4895b"
+  }
+}

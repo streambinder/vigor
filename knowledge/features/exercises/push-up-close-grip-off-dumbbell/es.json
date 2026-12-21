@@ -1,0 +1,16 @@
+{
+  "name": "Flexión con Agarre Cerrado sobre Mancuernas",
+  "instructions": [
+    "Comienza en posición de flexión con las manos juntas, directamente bajo los hombros.",
+    "Sostén una mancuerna en cada mano, apoyándolas en el suelo, y mantén el cuerpo en línea recta.",
+    "Baja el cuerpo hacia el suelo flexionando los codos, manteniéndolos cerca de los lados del cuerpo, hasta que el pecho toque el suelo.",
+    "Empuja con las palmas para extender los brazos y vuelve a la posición inicial."
+  ],
+  "aliases": [
+    "empuje arriba cerrado agarre mancuerna"
+  ],
+  "sourceHash": {
+    "name": "e541c452d36f4b5b67f0f2dfce9eccd1dc37faa13eba87b02d6c5889e7b8d562",
+    "instructions": "bb7f7d8be053feb4482d6e9450d0f60be6b9ce5e1ae86fa9f121cd4c8d4aa2e4"
+  }
+}

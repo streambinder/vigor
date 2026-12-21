@@ -1,0 +1,18 @@
+{
+  "name": "Back Lever",
+  "instructions": [
+    "Beginne, indem du mit einem Obergriff an einer Klimmzugstange hängst, Hände etwas weiter als schulterbreit auseinander",
+    "Spanne deinen Core an und ziehe deine Schulterblätter nach unten und hinten",
+    "Beuge deine Knie und ziehe sie zu deiner Brust",
+    "Hebe deine Beine langsam an und halte sie gerade, bis dein Körper parallel zum Boden ist",
+    "Halte diese Position für ein paar Sekunden und senke deine Beine dann langsam zurück in die Startposition ab",
+    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+  ],
+  "aliases": [
+    "Rücken Maschine"
+  ],
+  "sourceHash": {
+    "name": "c82530e4c06681eab3103323afb4265dafeadbc5e3ccc6c860c5c81f655bdecc",
+    "instructions": "21bd31bf7c1342de32a8e52137ef5d800fc786666eb925c24c430743b4513259"
+  }
+}

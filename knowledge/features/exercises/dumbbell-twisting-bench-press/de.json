@@ -1,0 +1,17 @@
+{
+  "name": "Kurzhantel Bankdrücken mit Drehung",
+  "instructions": [
+    "Liege flach auf einer Bank mit deinen Füßen flach auf dem Boden, deinem Rücken gegen die Bank gedrückt und deinen Schulterblättern zurückgezogen.",
+    "Halte eine Kurzhantel in jeder Hand im Obergriff, Handflächen von dir weg gerichtet, und strecke deine Arme gerade über deiner Brust nach oben mit leicht gebeugten Ellenbogen.",
+    "Senke die Kurzhanteln in Richtung deiner Brust mit deinen Ellenbogen bei 45 Grad und nah an deinem Körper, wobei du deine Handgelenke drehst, sodass deine Handflächen unten zu dir zeigen.",
+    "Mache unten einen Moment Pause.",
+    "Drücke die Kurzhanteln zurück nach oben in die Startposition, drücke über deine Brust und drehe deine Handgelenke zurück, sodass deine Handflächen von dir weg zeigen."
+  ],
+  "aliases": [
+    "Kurzhantel mit Drehung Bank Drücken"
+  ],
+  "sourceHash": {
+    "name": "3f3ed1ed6d35a56156933844775914e2b21bd2457c3401f98774a0aacbabe67a",
+    "instructions": "e3e8e2235b46fe04eb70fb5ed53c68bd00425b486de1a6adf99863430b3ddaa9"
+  }
+}

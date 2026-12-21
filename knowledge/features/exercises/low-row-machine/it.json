@@ -1,0 +1,16 @@
+{
+  "name": "Macchina per rematore basso",
+  "instructions": [
+    "Siediti al rematore basso con supporto per il petto con il petto alto.",
+    "Tira le maniglie lungo i fianchi.",
+    "Contrai le scapole avvicinandole.",
+    "Torna con controllo."
+  ],
+  "aliases": [
+    "basso rematore macchina"
+  ],
+  "sourceHash": {
+    "name": "c5f90687c85fcadb8db2162dca5022645d549c51398f0ed71f6d95ba4ff5c20e",
+    "instructions": "491ed17ccee483a06fc5a5a972e60b7f1354a639b3dd355835f25bd60fa5ac81"
+  }
+}

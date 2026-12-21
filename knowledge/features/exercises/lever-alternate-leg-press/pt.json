@@ -1,0 +1,18 @@
+{
+  "name": "Leg press alternado com alavanca",
+  "instructions": [
+    "Ajuste o assento e a plataforma para os pés da máquina de alavanca para a posição desejada.",
+    "Sente-se na máquina com as costas contra o encosto, mantendo a lombar contra a almofada, e os pés na plataforma para os pés.",
+    "Coloque as mãos nas manoplas ou nas laterais da máquina para estabilidade.",
+    "Empurre um pé contra a plataforma para os pés, empurrando o joelho para fora ao estender a perna até que esteja quase totalmente reta sem travar o joelho completamente.",
+    "Faça uma pausa por um momento, depois flexione lentamente a perna e volte à posição inicial.",
+    "Repita com a outra perna, continuando a alternar as pernas."
+  ],
+  "aliases": [
+    "máquina alternado perna press"
+  ],
+  "sourceHash": {
+    "name": "36794d6a68b29409e8abb871d91ab1ab5d971476a349990684b92fd516bf6507",
+    "instructions": "ec32c51777583af1d80aa05127199fafa327c2bcb2da5ff0e1a30f95fc627dc0"
+  }
+}

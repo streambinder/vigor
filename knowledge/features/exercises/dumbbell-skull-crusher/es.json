@@ -1,0 +1,16 @@
+{
+  "name": "Press francés con mancuernas",
+  "instructions": [
+    "Túmbate en un banco sosteniendo mancuernas sobre tu cara.",
+    "Mantén tus brazos superiores verticales.",
+    "Baja las mancuernas hacia tu frente flexionando tus codos.",
+    "Extiende tus codos con tus tríceps para volver al inicio."
+  ],
+  "aliases": [
+    "mancuerna skull crusher"
+  ],
+  "sourceHash": {
+    "name": "d0d22524cb31f22e5fdfad8a1e621f4432471e7e71a0ae45bae1cb1d38162772",
+    "instructions": "1da2fea5c34dadf52763565dd013811d92a2f3de2a83bfc81e39c983876e14c5"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Kettlebell einarmiges Reißen",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und halte eine Kettlebell in einer Hand zwischen deinen Beinen.",
+    "Beuge deine Knie leicht und beuge dich aus der Hüfte, senke dabei die Kettlebell zum Boden ab.",
+    "Strecke deine Hüften und Knie explosiv und nutze den Schwung, um die Kettlebell nach oben zu deiner Schulter zu schwingen.",
+    "Sobald die Kettlebell Schulterhöhe erreicht, drehe deine Hand und stoße sie gerade über Kopf nach oben, verriegle dabei deinen Arm über Kopf.",
+    "Senke die Kettlebell zurück zwischen deine Beine ab."
+  ],
+  "aliases": [
+    "Kettlebell ein Arm Reißen"
+  ],
+  "sourceHash": {
+    "name": "5247f5a045086e945862c354daf27597033eda2fc16ae4eef8983e67e942a632",
+    "instructions": "e7a7beb3a4f615d6ebe5d7436bc4adaa0eb9354a9433ac29dc44fec05dc0b4fd"
+  }
+}

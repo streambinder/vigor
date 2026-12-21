@@ -1,0 +1,17 @@
+{
+  "name": "Étirement du chat",
+  "instructions": [
+    "Commencez à quatre pattes, les mains sous les épaules et les genoux sous les hanches",
+    "Expirez en arrondissant votre colonne vertébrale vers le plafond comme un chat qui fait le dos rond",
+    "Rentrez votre menton vers vos pectoraux et rentrez votre nombril vers votre colonne vertébrale",
+    "Tenez la position arrondie pendant une respiration, en sentant l'étirement dans votre dos",
+    "Revenez en position neutre et répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "cat étirement"
+  ],
+  "sourceHash": {
+    "name": "eece969330d60a37b0232bb469c00f7da4c5adea4ac6af246dc51b6309b5242d",
+    "instructions": "1c7c24c53fdd2f74a0040a44e7cbe6b3fbb303b6a187eb565a0aa7f0b0d54d5f"
+  }
+}

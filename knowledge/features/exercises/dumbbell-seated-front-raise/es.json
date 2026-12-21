@@ -1,0 +1,16 @@
+{
+  "name": "Elevación frontal sentado con mancuernas",
+  "instructions": [
+    "Siéntate en un banco con los pies planos en el suelo y una mancuerna en cada mano, apoyadas sobre los muslos.",
+    "Mantén la espalda recta y el core activado.",
+    "Eleva las mancuernas al frente con las palmas hacia abajo y los brazos ligeramente flexionados, sin balancear los pesos, hasta que estén a la altura de los hombros.",
+    "Haz una pausa un momento en la parte superior, luego baja lentamente las mancuernas de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "mancuerna sentado frontal elevación"
+  ],
+  "sourceHash": {
+    "name": "a3e1529fc1de471d1ab191cf66e0648433e32560493a8d1fcd063481dc08ab58",
+    "instructions": "c58bdb3b2ee81c1b1429179b79e217f74144225ff94cd2f1e8de7d59dfb649e2"
+  }
+}

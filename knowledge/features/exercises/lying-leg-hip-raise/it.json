@@ -1,0 +1,17 @@
+{
+  "name": "Sollevamento gambe e anche da sdraiato",
+  "instructions": [
+    "Sdraiati sul dorso con le gambe distese e le braccia lungo i fianchi",
+    "Posiziona le mani sotto i glutei per supporto",
+    "Contrai il core e solleva le gambe da terra, alzandole verso il soffitto",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente le gambe tornando alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "sdraiato gamba anca alzata"
+  ],
+  "sourceHash": {
+    "name": "a14665cd5d13f187c8e686fa198b16d1f9bbbd4580e6d83db8055150923d1c5d",
+    "instructions": "e4a2fbe94f84238b85a296b1437449c6773b5e120ab3d46d93dc686a65d8d29a"
+  }
+}

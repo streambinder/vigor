@@ -1,0 +1,39 @@
+{
+  "id": "sled-push",
+  "name": "Sled Push",
+  "equipment": [
+    "sled machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes",
+    "core"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "chest",
+    "glutes",
+    "arms"
+  ],
+  "instructions": [
+    "Load the sled with the desired weight",
+    "Stand behind the sled and grasp the handles at chest or waist height",
+    "Lean into the sled at a 45-degree angle with arms extended",
+    "Drive through your legs, pushing the sled forward",
+    "Take short, powerful steps, keeping your core engaged",
+    "Continue pushing for the desired distance",
+    "Rest and repeat for the desired number of sets"
+  ],
+  "difficulty": 60,
+  "is_mobility": false,
+  "mode": "either"
+}

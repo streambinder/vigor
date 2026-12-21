@@ -1,0 +1,16 @@
+{
+  "name": "Maintien en appui aux anneaux",
+  "instructions": [
+    "Saisissez les anneaux et poussez jusqu'à l'appui bras tendus",
+    "Tournez légèrement les anneaux vers l'extérieur pour la stabilité",
+    "Tenez la position corps droit",
+    "Maintenez pendant la durée souhaitée"
+  ],
+  "aliases": [
+    "anneau appui gainage"
+  ],
+  "sourceHash": {
+    "name": "d935bb2236d83830a31e5be16fc27f5f2bbe33a01dbe35790303a6e29f29872c",
+    "instructions": "8e55fc7f76c9b515fcd8260c600c5fefba7ca08092f92cf9e53f8534a2479789"
+  }
+}

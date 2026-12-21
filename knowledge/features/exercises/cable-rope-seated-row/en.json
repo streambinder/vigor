@@ -1,0 +1,34 @@
+{
+  "id": "cable-rope-seated-row",
+  "name": "Cable Rope Seated Row",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Sit on the rowing machine with your feet flat on the footrests and knees slightly bent.",
+    "Grasp the cable ropes with an overhand grip, palms facing each other.",
+    "Keep your back straight and chest tall, lean slightly forward, and maintain a slight bend in your elbows.",
+    "Pull the cable ropes towards your body, squeezing your shoulder blades together.",
+    "Pause for a moment at the peak, then slowly release the tension and control the return to the starting position."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

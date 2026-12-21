@@ -1,0 +1,34 @@
+{
+  "id": "belt-squat",
+  "name": "Belt Squat",
+  "equipment": [
+    "leverage machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "core"
+  ],
+  "instructions": [
+    "Attach the belt to the weight stack around your hips.",
+    "Stand on the platforms with your feet wide, keeping your chest up and core braced.",
+    "Squat down with the weight hanging from the belt, pushing your knees out over your toes.",
+    "Drive through your whole foot to stand back up, sparing your lower back from compression."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

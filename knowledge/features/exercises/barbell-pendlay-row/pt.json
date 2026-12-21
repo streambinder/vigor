@@ -1,0 +1,17 @@
+{
+  "name": "Remada Pendlay com Barra",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros e os joelhos levemente dobrados.",
+    "Dobre para a frente pelo quadril até as costas ficarem paralelas ao chão, mantendo as costas retas e o peito alto.",
+    "Segure a barra com uma pegada por cima, um pouco mais afastada do que a largura dos ombros.",
+    "Puxe a barra em direção à parte superior do abdômen, contraindo as escápulas uma contra a outra.",
+    "Abaixe a barra completamente de volta à posição inicial a cada repetição."
+  ],
+  "aliases": [
+    "barra pendlay remada"
+  ],
+  "sourceHash": {
+    "name": "25a9bfe0a25b404d4c34bd2c7dbf94a413761624148a8bab2b213d1c33408644",
+    "instructions": "ba4dcd960a9cd364591061e4884e4e04037d4d68e637aada5770c0755888af80"
+  }
+}

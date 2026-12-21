@@ -1,0 +1,16 @@
+{
+  "name": "Extensión de tríceps con barra olímpica",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros y sujeta la barra con agarre prono.",
+    "Eleva la barra por encima de la cabeza, extendiendo totalmente los brazos.",
+    "Manteniendo la parte superior de los brazos cerca de la cabeza, baja lentamente la barra detrás de la cabeza flexionando los codos, controlando el regreso.",
+    "Haz una pausa un momento, luego extiende los brazos de nuevo por encima de la cabeza, apretando los tríceps en extensión completa."
+  ],
+  "aliases": [
+    "olímpico barra tríceps extensión"
+  ],
+  "sourceHash": {
+    "name": "a00613dec66956b49df9632c099bc3d8e087b14a5e855df94b3eb6289d7c8c6e",
+    "instructions": "96b5bdfad4523d76e125587f634044e5cab7def42ea89a0cc8e4f69699c9be34"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Croci su panca inclinata con manubri",
+  "instructions": [
+    "Imposta una panca inclinata a un angolo di 45 gradi.",
+    "Siediti sulla panca con un manubrio in ciascuna mano, palmi uno di fronte all'altro.",
+    "Sdraiati sulla panca e spingi i manubri verso l'alto direttamente sopra il petto, mantenendo una leggera flessione dei gomiti per tutto il movimento.",
+    "Abbassa i manubri ai lati con un ampio arco finché senti uno stretching nel petto.",
+    "Fai una pausa per un momento, poi contrai il petto alto per riportare i manubri verso l'alto fino alla posizione di partenza."
+  ],
+  "aliases": [
+    "manubrio inclinato croce"
+  ],
+  "sourceHash": {
+    "name": "f3d8587216e76d46467df136a8ba5bf6552eaf1f6e6eebc402dd5c34a83fce32",
+    "instructions": "628ba766185de19ccf23f9c773491d6fb18684a2d5842213e52138b4781a5ba2"
+  }
+}

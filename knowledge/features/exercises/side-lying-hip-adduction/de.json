@@ -1,0 +1,16 @@
+{
+  "name": "Hüftadduktion liegend auf der Seite",
+  "instructions": [
+    "Liege auf deiner Seite mit geraden Beinen, die übereinander liegen.",
+    "Lege deinen unteren Arm zur Unterstützung unter deinen Kopf.",
+    "Aktiviere deine Adduktoren und hebe dein oberes Bein so hoch wie möglich, ohne deine Hüften zu rotieren oder dich nach hinten zu lehnen.",
+    "Mache oben eine Pause, dann senke dein Bein langsam zurück zur Startposition ab, dann wechsle die Seiten."
+  ],
+  "aliases": [
+    "seitig liegend Hüfte Adduktion"
+  ],
+  "sourceHash": {
+    "name": "87bf0c06ef76219b53462cb46f8eba279a385dc087b1774da1118ea18df6f3b5",
+    "instructions": "d750914bf81e37f9e311d270d08f844352c4690490f8f3947db24a9327ff70b6"
+  }
+}

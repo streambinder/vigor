@@ -1,0 +1,17 @@
+{
+  "name": "Touche d'épaule",
+  "instructions": [
+    "Commencer en position de planche haute avec les mains directement sous les épaules et le corps en ligne droite",
+    "Engager la sangle abdominale et lever la main droite du sol, en l'amenant en croisé pour toucher l'épaule gauche",
+    "Reposer la main droite au sol et répéter avec la main gauche touchant l'épaule droite",
+    "Continuer les touches d'épaule en alternance en gardant les hanches et le buste stables",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "épaule touche"
+  ],
+  "sourceHash": {
+    "name": "25acb474c76b8e43c3d325807fccd4802270d69448fa575a2c43f986001b2c21",
+    "instructions": "65816ccc1cbdf77cb46fbd7952c722c2f5b9c25f01b40cb320641796491af95f"
+  }
+}

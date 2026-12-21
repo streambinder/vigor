@@ -1,0 +1,17 @@
+{
+  "name": "Elevação Vertical de Pernas (Nas Barras Paralelas)",
+  "instructions": [
+    "Pendure-se nas barras paralelas com os braços totalmente estendidos e o corpo reto",
+    "Contraia o core e eleve as pernas na frente, mantendo-as retas",
+    "Continue elevando até as pernas ficarem paralelas ao chão ou um pouco mais altas",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente as pernas de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "vertical perna elevação paralelo barras"
+  ],
+  "sourceHash": {
+    "name": "30cb8f2db852a4660748dbbd8e1f8abe5d858c585763dd99f56cfd92ac5329ba",
+    "instructions": "1796b72e6d5206ddd3d1dacf08cfbf1eb290f9329a77a65acc0050c6a6f74eda"
+  }
+}

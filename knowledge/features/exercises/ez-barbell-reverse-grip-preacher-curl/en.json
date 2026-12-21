@@ -1,0 +1,31 @@
+{
+  "id": "ez-barbell-reverse-grip-preacher-curl",
+  "name": "Ez Barbell Reverse Grip Preacher Curl",
+  "equipment": [
+    "ez barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Sit on a preacher bench with your chest against the pad and your feet flat on the floor.",
+    "Grasp the ez barbell with an underhand grip, hands shoulder-width apart.",
+    "Rest your upper arms on the pad, allowing your forearms to hang down.",
+    "Keeping your upper arms stationary, exhale and curl the barbell up towards your shoulders without swinging the weight.",
+    "Pause for a moment at the top and squeeze, then inhale and slowly lower the barbell back down to the starting position."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

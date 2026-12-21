@@ -1,0 +1,17 @@
+{
+  "name": "Stacco da Terra al Multipower",
+  "instructions": [
+    "Imposta il multipower con la barra all'altezza delle anche e stai in piedi con i piedi alla larghezza spalle, punte dei piedi leggermente rivolte in fuori.",
+    "Spingi le anche indietro con la schiena piatta mentre fletti le anche e le ginocchia, mantenendo il petto in fuori, e afferra la barra con presa prona leggermente più larga della larghezza spalle.",
+    "Contrai il core e solleva la barra estendendo le anche e le ginocchia, mantenendo la barra vicino al corpo.",
+    "Alzati dritto, estendendo completamente le anche e le ginocchia, e contrai i glutei nel lockout.",
+    "Abbassa la barra flettendo le anche e le ginocchia, mantenendo il controllo e la schiena dritta."
+  ],
+  "aliases": [
+    "smith stacco da terra"
+  ],
+  "sourceHash": {
+    "name": "f930d28f2688ef160e3211610075a4373d0d3df961db4943aac657ce93fce52a",
+    "instructions": "bf930c075606eb8d58db3d5d775ba9c7ab6a76bc5cee412ebc2911ca9a41d130"
+  }
+}

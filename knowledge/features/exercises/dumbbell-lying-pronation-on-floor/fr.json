@@ -1,0 +1,18 @@
+{
+  "name": "Pronation couché au sol avec haltères",
+  "instructions": [
+    "Allongez-vous à plat au sol, face vers le bas et bras tendus droits devant vous, en tenant un haltère dans chaque main",
+    "Faites pivoter vos paumes pour qu'elles soient vers le bas, vers le sol",
+    "En gardant les bras tendus, décollez les haltères du sol en contractant vos avant-bras",
+    "Continuez à lever jusqu'à ce que vos avant-bras soient complètement contractés et les haltères à hauteur d'épaules",
+    "Tenez un instant, puis abaissez lentement les haltères pour revenir à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère allongé pronation sol"
+  ],
+  "sourceHash": {
+    "name": "6e27575ab1c7f57d46ef3b4634130558725b5a3777dd8856971a238aad56c5a1",
+    "instructions": "359f22a548a74a3ef8a2db0aac95cae4bd33a6553b7fa31a9424dcf7703697f8"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Pike Suspenso",
+  "instructions": [
+    "Pendure-se em uma barra fixa com os braços totalmente estendidos e as palmas das mãos viradas para longe de você",
+    "Contraia o core e eleve as pernas em direção à barra fixa, mantendo-as retas",
+    "Continue elevando até que o corpo forme um 'V', com as pernas paralelas ao chão",
+    "Segure a posição por um momento, depois abaixe lentamente as pernas de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "pendurado pica"
+  ],
+  "sourceHash": {
+    "name": "b53539654a96ebe1d85f5d40ba1b96fc0b23b6fdb38219a1c9dcae3ec7c41852",
+    "instructions": "9eda14b2438431abb85a5e5828a7ed0320d5ce7c988abbff48a2d5912610fe13"
+  }
+}

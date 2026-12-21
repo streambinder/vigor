@@ -1,0 +1,16 @@
+{
+  "name": "Extensión de tríceps lateral con banda elástica",
+  "instructions": [
+    "Colócate de pie con los pies a la anchura de los hombros y sujeta la banda elástica con ambas manos, palmas hacia abajo.",
+    "Extiende los brazos rectos hacia los lados, manteniéndolos paralelos al suelo y los brazos superiores inmóviles.",
+    "Flexiona lentamente los codos con control y lleva las manos hacia los hombros, manteniendo los brazos superiores quietos.",
+    "Haz una pausa un momento, luego extiende lentamente los brazos por completo de vuelta a la posición inicial y aprieta los tríceps."
+  ],
+  "aliases": [
+    "banda lateral tríceps extensión"
+  ],
+  "sourceHash": {
+    "name": "8f699f2a4d7bbfca04b596ddfd1c21c25700db3a255d0322b06ea30cee3f4495",
+    "instructions": "0d68aa53a98a665aa57fa62e1c78b7bcb7be500ddfb15bd617062248e5499b16"
+  }
+}

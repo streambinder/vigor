@@ -1,0 +1,18 @@
+{
+  "name": "Elevación lateral a un brazo con mancuerna",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, sosteniendo una mancuerna en una mano con la palma hacia el cuerpo.",
+    "Mantén la espalda recta y el core activado durante todo el ejercicio.",
+    "Eleva la mancuerna hacia el lado, guiando con el codo en lugar de la mano, manteniendo el brazo recto y la palma hacia abajo.",
+    "Sigue elevando hasta que el brazo esté paralelo al suelo a la altura del hombro.",
+    "Haz una pausa por un momento en la parte superior, luego baja lentamente la mancuerna con control de vuelta a la posición inicial.",
+    "Cambia al otro brazo y repite."
+  ],
+  "aliases": [
+    "mancuerna un brazo lateral elevación"
+  ],
+  "sourceHash": {
+    "name": "58d196991e662b32f3be03ba0fa5aa991109fce9e59248f2d53c6087ac94d6ec",
+    "instructions": "58a82d8704b832522021d4cf341d15844df09cc0d06140d9dd7171252d9e7a95"
+  }
+}

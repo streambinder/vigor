@@ -1,0 +1,16 @@
+{
+  "name": "Kettlebell High Pull",
+  "instructions": [
+    "Comece com o kettlebell entre as pernas",
+    "Impulsione com os quadris e puxe o kettlebell até o nível do queixo",
+    "Mantenha o cotovelo alto no topo",
+    "Abaixe e repita"
+  ],
+  "aliases": [
+    "kettlebell alto puxada"
+  ],
+  "sourceHash": {
+    "name": "f1148510d56a5e89bba1fd0825599f0de40a5c6b77ca1a7cb7a26631cb49c164",
+    "instructions": "b3f3d8cd2a01d58226e72271bb92c432e1d8767143b055f604781fe11e30d857"
+  }
+}

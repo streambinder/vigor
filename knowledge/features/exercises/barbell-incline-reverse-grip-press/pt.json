@@ -1,0 +1,17 @@
+{
+  "name": "Supino Inclinado com Pegada Invertida com Barra",
+  "instructions": [
+    "Monte um banco inclinado em um ângulo de 45 graus",
+    "Deite-se no banco e segure a barra com uma pegada invertida, mãos um pouco mais afastadas do que a largura dos ombros",
+    "Retire a barra do suporte e abaixe-a em direção ao peitoral superior, mantendo os cotovelos junto ao corpo",
+    "Faça uma pausa por um momento na parte inferior, depois empurre a barra de volta até a posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "barra inclinado inverso pegada press"
+  ],
+  "sourceHash": {
+    "name": "fc0235b9c7226334b2be921c1f4edbd48f72388494c5813a981698a48bc2fc69",
+    "instructions": "a2e7a3d255be0b4df3f391aaa27f55bc677462e2b3c76cf54e42fccb4b3bc2b0"
+  }
+}

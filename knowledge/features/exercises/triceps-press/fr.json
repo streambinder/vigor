@@ -1,0 +1,16 @@
+{
+  "name": "Triceps press",
+  "instructions": [
+    "Se tenir debout avec les pieds écartés à largeur d'épaules et les genoux légèrement fléchis.",
+    "Tendre les bras droit devant vous, parallèles au sol.",
+    "Plier les coudes et descendre le corps vers le sol de façon contrôlée, en gardant les coudes collés le long du corps et le haut des bras près du corps.",
+    "Faire une pause un instant en bas, puis se repousser jusqu'à la position de départ et contracter fort les triceps en extension complète."
+  ],
+  "aliases": [
+    "triceps développé"
+  ],
+  "sourceHash": {
+    "name": "5a180ba1334b3e60debf02cf3f1b33189f6fead402ac9444a074bd47f9204b7d",
+    "instructions": "6d4793d3afb369d0be258571bb4a889d980537d30fbf66030741254bb6181e0f"
+  }
+}

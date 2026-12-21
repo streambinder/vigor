@@ -1,0 +1,16 @@
+{
+  "name": "药球侧抛球",
+  "instructions": [
+    "侧对墙站立，将球持于髋部，挺胸。",
+    "转动髋部，将球抛向墙。",
+    "接住球并立即再次抛出。",
+    "完成目标次，然后换侧。"
+  ],
+  "aliases": [
+    "药球 球 侧 投掷"
+  ],
+  "sourceHash": {
+    "name": "a0d67f52d27f820dc62f97c88aa2122402c053583e9a0f5070fb2b510585c38f",
+    "instructions": "2e1e562ba18b42a424e986f123a4791ae2ef5eb5c2cee61b7a95c516a1dedeb1"
+  }
+}

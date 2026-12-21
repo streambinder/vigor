@@ -1,0 +1,16 @@
+{
+  "name": "Développé militaire à deux bras avec kettlebell",
+  "instructions": [
+    "Tenez-vous debout avec les pieds écartés à largeur d'épaules, en tenant un kettlebell dans chaque main à hauteur d'épaules, paumes vers l'avant.",
+    "Gainer la sangle abdominale et contracter fort les fessiers.",
+    "Poussez les kettlebells droit au-dessus de la tête, en tendant complètement les bras.",
+    "Faites une pause un instant en haut, puis redescendez lentement les kettlebells à la position de départ avec contrôle."
+  ],
+  "aliases": [
+    "kettlebell deux bras militaire développé"
+  ],
+  "sourceHash": {
+    "name": "bf7bd3f5c3bdd6cc3d9773eda6e1af9539421ba623d34808bd9dcc4bc465abe2",
+    "instructions": "88a77a2606e20ff8fa20ee9d1d8bb645cea35dc7ef24bc2de7e1311a9958f016"
+  }
+}

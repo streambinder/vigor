@@ -1,0 +1,16 @@
+{
+  "name": "Pompe (Mur)",
+  "instructions": [
+    "Tenez-vous debout face à un mur à environ une longueur de bras, les mains sur le mur à hauteur d'épaules et légèrement plus écartées que la largeur d'épaules.",
+    "Reculez de quelques pas, les pieds écartés à largeur de hanches, en gardant le corps droit.",
+    "Pliez les coudes à environ 45 degrés et abaissez vos pectoraux vers le mur, en gardant le corps en ligne droite.",
+    "Poussez pour revenir à la position de départ, en tendant les bras."
+  ],
+  "aliases": [
+    "poussée haut mur"
+  ],
+  "sourceHash": {
+    "name": "1b5e6d7acb668ac586029f2e9987ac0707c79a42d8d7f6dac6152ef110bc0c6c",
+    "instructions": "3dfcfee67f5e2ecb07c05ebe355c59e72da992ca75323977398589ee1dfd9ffd"
+  }
+}

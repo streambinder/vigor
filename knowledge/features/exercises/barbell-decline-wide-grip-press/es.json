@@ -1,0 +1,17 @@
+{
+  "name": "Press declinado con barra y agarre ancho",
+  "instructions": [
+    "Túmbate en un banco declinado con los pies asegurados y la cabeza más baja que las caderas",
+    "Agarra la barra con un agarre ancho, ligeramente más separado que a la anchura de los hombros",
+    "Baja la barra hasta el pecho, manteniendo los codos hacia los lados",
+    "Empuja la barra de nuevo hacia arriba hasta la posición inicial, extendiendo totalmente los brazos",
+    "Repite el número deseado de repeticiones"
+  ],
+  "aliases": [
+    "barra declinado ancho agarre press"
+  ],
+  "sourceHash": {
+    "name": "04d116bf16f7477a24fde3486b7a27a5e28e81ae726c6aca578b66da4bef43a5",
+    "instructions": "bd0a94b860597ee668c88938a8610f59e50cb31c40b4138368e44d486cce8f21"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Flexión profunda",
+  "instructions": [
+    "Empieza en posición de plancha alta con las manos ligeramente más separadas que a la anchura de los hombros.",
+    "Mantén el cuerpo en línea recta.",
+    "Baja el pecho hacia el suelo flexionando los codos a 45 grados y manteniéndolos cerca del cuerpo, hasta que el pecho toque el suelo.",
+    "Empuja con las palmas para extender los brazos y vuelve a la posición inicial."
+  ],
+  "aliases": [
+    "profundo empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "165ca99646881b8a169cfbcc648c9cb934ba28dd0761bc54eb807fe4dcc7df42",
+    "instructions": "0012ef14ec9b9587ff612d9f1c87846ca3086e4b83abad970c69549323aafb0f"
+  }
+}

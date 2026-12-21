@@ -1,0 +1,16 @@
+{
+  "name": "Développé couché prise neutre avec haltères",
+  "instructions": [
+    "Allongez-vous à plat sur un banc, pieds à plat au sol, dos pressé contre le banc et omoplates rétractées.",
+    "Tenez un haltère dans chaque main en prise neutre, paumes face à face, bras tendus droit vers le haut au-dessus des pectoraux.",
+    "Descendez lentement les haltères vers les pectoraux, en gardant les coudes près du corps à environ 45 degrés.",
+    "Faites une pause un instant en bas, puis poussez avec les pectoraux pour remonter les haltères jusqu'à la position de départ, en tendant complètement les bras."
+  ],
+  "aliases": [
+    "haltère neutre prise banc développé"
+  ],
+  "sourceHash": {
+    "name": "1b01463a4081d73eaad4d89f98ebf92c1701f7a3b210a3ef3d3f1e7bd7dd097a",
+    "instructions": "191c8987acbcb2c701049ca40e4e77f0ddc5e2c9fca1e5db66a192478cef5409"
+  }
+}

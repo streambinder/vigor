@@ -1,0 +1,16 @@
+{
+  "name": "TRX 辅助弓步蹲",
+  "instructions": [
+    "在胸部高度握住TRX把手，保持躯干直立。",
+    "向后迈步进入后撤弓步蹲姿势，保持前膝盖位于脚踝上方。",
+    "将后膝盖径直向下放低来下降，直到它几乎触及地面。",
+    "前脚跟发力，回到站立。"
+  ],
+  "aliases": [
+    "trx 辅助 弓步"
+  ],
+  "sourceHash": {
+    "name": "f9c69ebfe1ccf7e3ad84be57d084d711aa5da15019fd877e089d1b5d0fa88f86",
+    "instructions": "6950dcf341f851e798ec4965bb857c738ba3e63c2bf253947be6c54a2e4e8e01"
+  }
+}

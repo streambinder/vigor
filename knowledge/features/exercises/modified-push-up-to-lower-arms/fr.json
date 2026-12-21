@@ -1,0 +1,16 @@
+{
+  "name": "Pompe modifiée avec descente sur les avant-bras",
+  "instructions": [
+    "Commencer en position de pompe, mains directement sous les épaules et corps en ligne droite.",
+    "Descendre le corps vers le sol en fléchissant les coudes, en les gardant près du corps.",
+    "Lorsque les coudes atteignent un angle de 90 degrés, poser les avant-bras au sol, en gardant les coudes directement sous les épaules.",
+    "Faire une pause un instant, puis pousser dans les paumes pour relever les avant-bras jusqu'à la position de départ."
+  ],
+  "aliases": [
+    "modifié poussée haut inférieur bras"
+  ],
+  "sourceHash": {
+    "name": "31426df75ae768bb953708a711d0ed55c72e2d2e046ea3bbe1c3881970d4cd2d",
+    "instructions": "472ba4bb2ace5ed751dd1631f23746b42829d9749b099ea403af4034d7afe043"
+  }
+}

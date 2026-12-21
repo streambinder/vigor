@@ -1,0 +1,16 @@
+{
+  "name": "Fondo con tres bancos",
+  "instructions": [
+    "Siéntate en un banco con las manos agarrando el borde, con los dedos apuntando hacia adelante.",
+    "Desliza el trasero fuera del banco, sosteniendo tu peso con las manos.",
+    "Flexiona los codos, manteniéndolos dirigidos hacia atrás, y baja el cuerpo con control hasta que los brazos superiores queden paralelos al suelo.",
+    "Empújate de nuevo hacia arriba hasta la posición inicial."
+  ],
+  "aliases": [
+    "tres banco fondos"
+  ],
+  "sourceHash": {
+    "name": "fbf191648de029c9f48f3daa38337886c79dab9d59db7b57c0492a3a7d8fbe66",
+    "instructions": "0808f0ab2c8e5a995e8e81750cbcf18baad434948459b6d5b7f094724454f9c7"
+  }
+}

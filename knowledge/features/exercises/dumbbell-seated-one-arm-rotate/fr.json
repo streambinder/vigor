@@ -1,0 +1,14 @@
+{
+  "name": "Rotation un bras assis avec haltère",
+  "instructions": [
+    "Asseyez-vous sur un banc, le dos droit, et tenez un haltère dans une main, posé sur la cuisse",
+    "Levez l'haltère à hauteur d'épaules, en gardant le coude près du corps",
+    "Tournez l'avant-bras vers l'extérieur, loin du corps, en gardant le bras immobile",
+    "Faites une pause un instant en haut, puis tournez lentement l'avant-bras pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité, puis passez à l'autre bras"
+  ],
+  "sourceHash": {
+    "name": "72bbcb65e8567b99f56a3450b8b44d1753ac01a91cfe1e4c336ff7423150e5df",
+    "instructions": "53bac438375eb04a4031cfa16711b49c1306cda17f92e7998c9dae97944be334"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Curl da seduto con bilanciere EZ",
+  "instructions": [
+    "Siediti su una panca con i piedi piatti sul pavimento e la schiena dritta.",
+    "Tieni il bilanciere EZ con una presa supina, palmi rivolti in alto e mani larghezza spalle.",
+    "Appoggia la parte superiore delle braccia sulle cosce, lasciando pendere il bilanciere EZ davanti a te.",
+    "Mantenendo la parte superiore delle braccia ferma, espira e fai il curl con il bilanciere EZ verso l'alto verso le spalle senza far oscillare il peso.",
+    "Fai una pausa per un momento in alto, contraendo i bicipiti.",
+    "Inspira e abbassa lentamente il bilanciere EZ alla posizione di partenza."
+  ],
+  "aliases": [
+    "ez bilanciere seduto curl"
+  ],
+  "sourceHash": {
+    "name": "4d22731ee90999e1ff3982d3a388eb5646b4dc891d9715cefaba1fe479d57bfb",
+    "instructions": "114571568a6b67cdbdddb199fefd090417d04b13813d8948f9d1fcd419554d3c"
+  }
+}

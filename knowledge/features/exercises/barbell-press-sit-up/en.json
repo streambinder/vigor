@@ -1,0 +1,33 @@
+{
+  "id": "barbell-press-sit-up",
+  "name": "Barbell Press Sit-Up",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "core",
+    "chest"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [
+    "chest"
+  ],
+  "instructions": [
+    "Lie flat on your back on a mat with your knees bent and feet flat on the ground.",
+    "Hold the barbell with an overhand grip, resting it on your chest.",
+    "Brace your core and engage your abs as you slowly lift your upper body off the ground, curling forward until your torso is at a 45-degree angle.",
+    "Press the bar up at the top and pause for a moment, then control the descent as you slowly lower your upper body back down to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Pulldown ai cavi in piedi (con corda)",
+  "instructions": [
+    "Collega una corda alla macchina ai cavi nella posizione più alta.",
+    "Mettiti in piedi di fronte alla macchina con i piedi alla larghezza spalle e afferra la corda con una presa prona, palmi rivolti in basso.",
+    "Mantieni la schiena dritta e il core contratto per tutto l'esercizio.",
+    "Tira la corda verso il basso in direzione delle cosce, contraendo i bicipiti.",
+    "Fai una pausa per un momento in basso, contraendo i dorsali, poi rilascia lentamente la corda verso l'alto."
+  ],
+  "aliases": [
+    "cavo in piedi pulldown corda"
+  ],
+  "sourceHash": {
+    "name": "9d1a023fb5a47dacd043ad48eaf9ba5d12656bd2a81f8ef6874838d5b9561e4f",
+    "instructions": "e3e2e4b58524c73c6974b2e8d29f54eb7f463836ac9f1a49ac808009d404ddd5"
+  }
+}

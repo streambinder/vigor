@@ -1,0 +1,37 @@
+{
+  "id": "barbell-zercher-squat",
+  "name": "Barbell Zercher Squat",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs",
+    "core"
+  ],
+  "movementPattern": [
+    "Squat"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs",
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "core",
+    "back",
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and toes slightly turned out.",
+    "Hold the barbell in the crooks of your elbows, hands gripping the bar for stability and elbows tight against your body.",
+    "Brace your core hard and keep your chest lifted as you lower your hips back and down into a squat, staying braced throughout.",
+    "Keep your knees in line with your toes and your weight in your heels.",
+    "Pause for a moment at the bottom, then push through your heels to return to the starting position."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

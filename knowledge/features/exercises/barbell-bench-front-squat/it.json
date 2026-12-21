@@ -1,0 +1,16 @@
+{
+  "name": "Front squat con bilanciere e panca",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle e il bilanciere appoggiato sul petto alto, appena sotto la clavicola.",
+    "Tieni il bilanciere con presa prona, mantenendo i gomiti in alto e le braccia superiori parallele al pavimento.",
+    "Contrai il core e scendi in squat flettendo ginocchia e anche, spingendo le ginocchia in fuori sopra le punte dei piedi e mantenendo la schiena dritta e il petto in fuori.",
+    "Fai una breve pausa in basso, poi spingi dai talloni per tornare alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere panca frontale squat"
+  ],
+  "sourceHash": {
+    "name": "1d24090eb5e221f4e0f01e30bd7b6a4133f0c34d87a2a94e09abd51e793cacbc",
+    "instructions": "7fd649fe5cbf467233cb990941ef6b0667b56b0a15c971e8497595b60033cbab"
+  }
+}

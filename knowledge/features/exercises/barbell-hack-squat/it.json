@@ -1,0 +1,17 @@
+{
+  "name": "Hack Squat con bilanciere",
+  "instructions": [
+    "In piedi con i piedi larghezza spalle e le punte dei piedi leggermente rivolte in fuori.",
+    "Tieni il bilanciere dietro le gambe, appoggiandolo sulle cosce alte.",
+    "Abbassa il corpo flettendo ginocchia e anche, mantenendo la schiena dritta e il petto in fuori e spingendo le ginocchia in fuori oltre le punte dei piedi.",
+    "Continua ad abbassarti finché le cosce sono parallele al suolo, o il più in basso possibile in modo confortevole.",
+    "Pausa per un momento, poi spingi dai talloni per tornare alla posizione di partenza."
+  ],
+  "aliases": [
+    "bilanciere hack squat"
+  ],
+  "sourceHash": {
+    "name": "4e3f373710cdc5aec998c9826422fe3973ca6343ceb114c02816637d01041294",
+    "instructions": "11825c23353cf07222f334e8aff7e1a9db638b6cd77caad77367738d9e40dacf"
+  }
+}

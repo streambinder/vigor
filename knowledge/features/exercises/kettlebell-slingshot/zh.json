@@ -1,0 +1,13 @@
+{
+  "name": "壶铃绕身传递",
+  "instructions": [
+    "站立，在身前握住壶铃",
+    "将壶铃从背后由一只手传递到另一只手",
+    "绕回身前，完成一圈",
+    "交替方向"
+  ],
+  "sourceHash": {
+    "name": "df68793b22da370e9c5697f7c8cd9518453b26b5a6be60c64d218befd101fd85",
+    "instructions": "ad9a765eeec6661dd1036ef979783ac25eeaa36ef16c6a9079256b44751da5d6"
+  }
+}

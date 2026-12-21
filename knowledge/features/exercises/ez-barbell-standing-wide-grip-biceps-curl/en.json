@@ -1,0 +1,30 @@
+{
+  "id": "ez-barbell-standing-wide-grip-biceps-curl",
+  "name": "Ez-Barbell Standing Wide Grip Biceps Curl",
+  "equipment": [
+    "ez barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand up straight with your feet shoulder-width apart and hold the ez barbell with an underhand grip, hands wider than shoulder-width apart.",
+    "Keep your elbows pinned close to your torso and your upper arms stationary throughout the movement.",
+    "Curl the barbell up towards your shoulders by contracting your biceps, without swinging the weight.",
+    "Pause for a moment at the top and squeeze your biceps, then slowly lower the barbell back to the starting position."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

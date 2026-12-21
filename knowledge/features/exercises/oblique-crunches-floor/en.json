@@ -1,0 +1,29 @@
+{
+  "id": "oblique-crunches-floor",
+  "name": "Oblique Crunches Floor",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie on your back with your knees bent and feet flat on the floor.",
+    "Place your hands behind your head or cross them over your chest.",
+    "Exhale as you engage your abs and lift your shoulder blades off the floor, rotating your torso to one side and keeping your lower back on the floor.",
+    "Pause for a moment, then lower your shoulder blades back down to the floor.",
+    "Repeat on the other side, alternating sides with each repetition."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "either"
+}

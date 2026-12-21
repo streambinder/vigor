@@ -1,0 +1,17 @@
+{
+  "name": "Sentadilla dividida a una pierna en máquina Smith",
+  "instructions": [
+    "Ponte de pie frente a la máquina Smith con los pies a la anchura de los hombros y sujeta la barra para mantener la estabilidad.",
+    "Coloca un pie detrás de ti en un banco o step, con los dedos de los pies apuntando hacia adelante.",
+    "Mantén el pecho erguido, el core activado y la espalda recta mientras flexionas la rodilla delantera y bajas a una zancada, empujando la rodilla hacia afuera sobre los dedos de los pies.",
+    "Haz una pausa por un momento en la parte inferior.",
+    "Empuja con todo el pie delantero, empujando con el talón, para volver a la posición inicial, luego cambia de pierna después de tus repeticiones."
+  ],
+  "aliases": [
+    "smith unilateral pierna dividido sentadilla"
+  ],
+  "sourceHash": {
+    "name": "8a3ae9a2e0f743460bca2f03c55cb7c6c108d94e50170dd6f2e4c5b702452ad3",
+    "instructions": "f307c6d1788bfa6cd8b2db3cf95c5797f5f1377f9bc73a1e51f26e5778bb0829"
+  }
+}

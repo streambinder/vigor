@@ -1,0 +1,19 @@
+{
+  "name": "Calf Press Sdraiato alla Slitta",
+  "instructions": [
+    "Regola la macchina a slitta a un peso comodo",
+    "Siediti sulla macchina a slitta con la schiena contro il cuscinetto e i piedi sulla piattaforma",
+    "Posiziona le punte dei piedi e gli avampiedi sul bordo della piattaforma, con i talloni che sporgono",
+    "Spingi la piattaforma lontano da te estendendo le caviglie, mantenendo le ginocchia leggermente flesse",
+    "Continua a spingere finché i polpacci sono completamente contratti",
+    "Mantieni la contrazione per un momento, poi abbassa lentamente la piattaforma e torna alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "slitta sdraiato polpaccio spinta"
+  ],
+  "sourceHash": {
+    "name": "4008743ccb641180cb3f1be0bd7c6cfb28e6264c629b044611fe20fc4c73e0a9",
+    "instructions": "33b7d8cda616486e46b262d1dd35779c6d1072c6b4360615553ec7f8fdc46058"
+  }
+}

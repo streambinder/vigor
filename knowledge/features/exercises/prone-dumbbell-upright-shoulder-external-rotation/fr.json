@@ -1,0 +1,17 @@
+{
+  "name": "Rotation Externe des Épaules Buste Droit sur le Ventre avec Haltères",
+  "instructions": [
+    "Tenez-vous debout les pieds écartés à largeur d'épaules et tenez un haltère dans chaque main, les paumes face à votre corps",
+    "Levez les bras sur les côtés jusqu'à ce qu'ils soient parallèles au sol, en gardant les coudes légèrement fléchis. Mettez l'accent sur le contrôle sur le ventre",
+    "Faites pivoter vos bras vers l'extérieur, en amenant les haltères vers votre tête tout en gardant les coudes dans la même position",
+    "Faites une pause un instant en haut, puis abaissez lentement les haltères pour revenir à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "ventral haltère vertical épaule externe rotation"
+  ],
+  "sourceHash": {
+    "name": "0be2fd537a323a489a4076162f697acd96850ba8c956291a046b5bac5c0ceaa8",
+    "instructions": "bc821e0979c3b1133a9ce5b2a9f754ecb73796398cb9726eead8c40117d11322"
+  }
+}

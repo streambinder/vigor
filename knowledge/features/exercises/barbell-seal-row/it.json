@@ -1,0 +1,16 @@
+{
+  "name": "Seal row con bilanciere",
+  "instructions": [
+    "Sdraiati a faccia in giù su una panca rialzata.",
+    "Lascia pendere le braccia tenendo il bilanciere.",
+    "Tira il bilanciere verso la panca senza usare lo slancio, contraendo le scapole una verso l'altra.",
+    "Abbassa con controllo."
+  ],
+  "aliases": [
+    "bilanciere foca rematore"
+  ],
+  "sourceHash": {
+    "name": "32e1a8d337997247938809af96ba7711d1f97b6620aa3219191f7b43f09bf259",
+    "instructions": "7e147315a31b063d252abc4d6c4523e07b56a2de697c02620477240453df0593"
+  }
+}

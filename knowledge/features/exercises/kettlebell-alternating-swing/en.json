@@ -1,0 +1,35 @@
+{
+  "id": "kettlebell-alternating-swing",
+  "name": "Kettlebell Alternating Swing",
+  "equipment": [
+    "kettlebell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "legs"
+  ],
+  "instructions": [
+    "Start with a two-hand swing: hinge at hips — not a squat.",
+    "Snap hips forward explosively to drive the kettlebell up, and keep arms relaxed.",
+    "At the top, release one hand and switch grip.",
+    "Continue swinging, alternating hands while maintaining hip drive throughout."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

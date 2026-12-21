@@ -1,0 +1,29 @@
+{
+  "id": "bicycle-crunch",
+  "name": "Bicycle Crunch",
+  "equipment": [],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core",
+    "Rotation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Lie on your back with hands behind your head",
+    "Lift shoulders off the ground",
+    "Bring one knee toward chest while rotating opposite elbow toward it",
+    "Alternate sides in a cycling motion"
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

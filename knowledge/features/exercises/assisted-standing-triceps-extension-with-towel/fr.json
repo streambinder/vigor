@@ -1,0 +1,16 @@
+{
+  "name": "Extension triceps debout assistée (avec serviette)",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules, et tenez une serviette à deux mains derrière la tête.",
+    "Gardez les coudes près des oreilles et les bras immobiles.",
+    "Tendez lentement les avant-bras vers le haut, en contractant fort les triceps en haut.",
+    "Faites une pause un instant, puis redescendez lentement la serviette de façon contrôlée à la position de départ."
+  ],
+  "aliases": [
+    "assisté debout triceps extension serviette"
+  ],
+  "sourceHash": {
+    "name": "aee4bfefd6c5cf7fcf7c25580fe200d96a03ceeb387023053e452ad93da906a6",
+    "instructions": "d7b09141ae76852f45d38bc8a7cd0d6bfd71e2b5ec39431fabab94b05c3091a5"
+  }
+}

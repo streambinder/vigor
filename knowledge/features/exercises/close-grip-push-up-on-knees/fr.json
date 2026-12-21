@@ -1,0 +1,16 @@
+{
+  "name": "Pompe prise serrée (sur les genoux)",
+  "instructions": [
+    "Commencer à quatre pattes, avec les mains écartés à largeur d'épaules et les genoux écartés à largeur de hanches, en gardant le corps en ligne droite.",
+    "Abaisser le haut du corps vers le sol en fléchissant les coudes, en les gardant près le long du corps.",
+    "Faire une pause un instant lorsque les pectoraux sont juste au-dessus du sol.",
+    "Pousser dans les paumes pour tendre les bras et revenir à la position de départ."
+  ],
+  "aliases": [
+    "serré prise poussée haut genoux"
+  ],
+  "sourceHash": {
+    "name": "da29831f68316e5cc3993f8ec4596cb308c841eb35b6881a6ba7204789d7c558",
+    "instructions": "6ca3aa2196630e7084f1227a7cc81f66be7c01c41018a1340d3d9f52a00eb331"
+  }
+}

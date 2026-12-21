@@ -1,0 +1,16 @@
+{
+  "name": "Girata e slancio con kettlebell",
+  "instructions": [
+    "Esegui una girata portando il kettlebell in rack, esplodendo con le anche.",
+    "Fletti leggermente e spingi il kettlebell sopra la testa.",
+    "Chiudi in lockout sopra la testa con le ginocchia leggermente flesse.",
+    "Abbassa il kettlebell in rack e ripeti."
+  ],
+  "aliases": [
+    "kettlebell girata spinta"
+  ],
+  "sourceHash": {
+    "name": "8933a74d2e41cd1a03540d26eee4a95ab9bf2c3a53cd970f8a2a36c2eb629df9",
+    "instructions": "ed465b2efc26b673928e9ebe60ece0ddd2e1b99d5ec0005252d94f15ba9a006d"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Elevación de codos - flexión inversa",
+  "instructions": [
+    "Túmbate boca abajo en el suelo con las piernas extendidas y las manos directamente debajo de los hombros.",
+    "Activa el core y empuja con las palmas para elevar la parte superior del cuerpo del suelo, manteniendo los codos cerca de los lados del cuerpo.",
+    "Haz una pausa en la posición superior un momento, apretando los músculos de la espalda superior.",
+    "Baja lentamente el cuerpo hasta que el pecho toque el suelo."
+  ],
+  "aliases": [
+    "codo levantamiento inverso empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "e93c4fe9421ebf608adb8de383ac97287dd49cbd76d2ba9397768f338d9fd517",
+    "instructions": "f7bf831f4dfcbbae70c872845817b69ab5ced85a85319cedb214dea8838f667e"
+  }
+}

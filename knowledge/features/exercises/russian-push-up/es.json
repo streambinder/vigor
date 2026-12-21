@@ -1,0 +1,16 @@
+{
+  "name": "Flexión rusa",
+  "instructions": [
+    "Empieza en posición estándar de flexión",
+    "Baja el cuerpo al suelo",
+    "Baja a los antebrazos (como plancha de antebrazos)",
+    "Empuja de vuelta a las manos y vuelve al inicio"
+  ],
+  "aliases": [
+    "russian empuje arriba"
+  ],
+  "sourceHash": {
+    "name": "0dc498ff767eaaf586757f7327e9abcc6c55f8b059ae5b349a1003e90a9e9198",
+    "instructions": "68bc88bae5d2fa88be3cf8f4cb505401fd20f3f5ec5fa80a432b55d1ecd5ecbf"
+  }
+}

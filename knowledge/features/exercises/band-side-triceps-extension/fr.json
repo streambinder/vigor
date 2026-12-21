@@ -1,0 +1,16 @@
+{
+  "name": "Extension triceps latérale avec élastique",
+  "instructions": [
+    "Tiens-toi debout, pieds écartés à largeur d'épaules, et tiens l'élastique à deux mains, paumes vers le bas.",
+    "Tends les bras droits sur les côtés, en les gardant parallèles au sol et le haut des bras immobile.",
+    "Plie lentement les coudes de façon contrôlée et amène les mains vers les épaules, en gardant le haut des bras immobile.",
+    "Fais une pause un instant, puis tends lentement complètement les bras pour revenir à la position de départ et contracte fort les triceps."
+  ],
+  "aliases": [
+    "élastique latéral triceps extension"
+  ],
+  "sourceHash": {
+    "name": "8f699f2a4d7bbfca04b596ddfd1c21c25700db3a255d0322b06ea30cee3f4495",
+    "instructions": "0d68aa53a98a665aa57fa62e1c78b7bcb7be500ddfb15bd617062248e5499b16"
+  }
+}

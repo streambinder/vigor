@@ -1,0 +1,16 @@
+{
+  "name": "Good morning assis avec barre",
+  "instructions": [
+    "Asseyez-vous sur un banc, les pieds à plat au sol et une barre posée sur le haut du dos.",
+    "Gardez le dos droit et la poitrine sortie.",
+    "Faites lentement une charnière vers l'avant aux hanches avec le dos à plat, en abaissant le torse vers le sol.",
+    "Faites une pause un instant en bas, puis pousser dans les talons pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "barre assis good morning"
+  ],
+  "sourceHash": {
+    "name": "3aa6a75047247c811b637b3ed1b03a04bdf9e8d9e1c289479b05e826b8a41900",
+    "instructions": "a00cf47859b7a6da12173e9f8b78ff7f61dab09b7980d2c97d58c3e6e85fa15b"
+  }
+}

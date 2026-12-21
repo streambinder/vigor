@@ -1,0 +1,16 @@
+{
+  "name": "Plancha inversa",
+  "instructions": [
+    "Siéntate con las piernas extendidas y las manos detrás de las caderas.",
+    "Empuja hacia arriba, elevando las caderas hasta que tu cuerpo forme una línea recta.",
+    "Mantén los brazos rectos, aprieta los glúteos y activa el core, y no dejes que las caderas se hundan.",
+    "Mantén la posición durante el tiempo establecido."
+  ],
+  "aliases": [
+    "inverso plancha"
+  ],
+  "sourceHash": {
+    "name": "3d133432d26e346179de3188bb0e153b86160f72b1c045f612c42ed929263e05",
+    "instructions": "7e3ac4d170cbb83fa1100b614018c3ab4a149d329bccf3e9c2c6554e6d9da526"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Développé prise serrée avec haltères",
+  "instructions": [
+    "Asseyez-vous sur un banc plat, un haltère dans chaque main, posés sur les cuisses",
+    "En vous aidant des cuisses pour soulever les haltères, levez les haltères un à la fois pour pouvoir les tenir devant vous à largeur d'épaules",
+    "Une fois à largeur d'épaules, tournez les poignets vers l'avant pour que les paumes des mains soient tournées loin de vous. Ce sera votre position de départ",
+    "En inspirant, descendez lentement les haltères le long du corps jusqu'à ce qu'ils soient environ au niveau des pectoraux",
+    "En expirant, utilisez les triceps pour remonter les haltères à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité"
+  ],
+  "aliases": [
+    "haltère serré prise développé"
+  ],
+  "sourceHash": {
+    "name": "f287e7891fa7700be9aa7e2c3ee9ebec6cf138213242b3a099b42be1ab6c3455",
+    "instructions": "cd5c545caea4e638cf641c2a25a75c9076f91706eebb2ce86b782680490cb63f"
+  }
+}

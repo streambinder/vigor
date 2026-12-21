@@ -1,0 +1,16 @@
+{
+  "name": "Kettlebell Military Press mit beiden Armen",
+  "instructions": [
+    "Stehe mit deinen Füßen schulterbreit auseinander und halte eine Kettlebell in jeder Hand auf Schulterhöhe mit deinen Handflächen nach vorne.",
+    "Spanne deinen Core an und spanne deine Glutes an.",
+    "Drücke die Kettlebells gerade über Kopf nach oben, wobei du deine Arme vollständig streckst.",
+    "Mache oben eine Pause und senke dann die Kettlebells langsam und kontrolliert zurück zur Startposition."
+  ],
+  "aliases": [
+    "Kettlebell zwei Arm Militär Drücken"
+  ],
+  "sourceHash": {
+    "name": "bf7bd3f5c3bdd6cc3d9773eda6e1af9539421ba623d34808bd9dcc4bc465abe2",
+    "instructions": "88a77a2606e20ff8fa20ee9d1d8bb645cea35dc7ef24bc2de7e1311a9958f016"
+  }
+}

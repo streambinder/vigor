@@ -1,0 +1,19 @@
+{
+  "name": "Curl incliné sur le ventre avec haltères",
+  "instructions": [
+    "Réglez le banc à un angle de 45 degrés incliné.",
+    "Allongez-vous face vers le bas sur le banc, pectoraux et ventre reposant contre celui-ci.",
+    "Tenez un haltère dans chaque main, paumes vers le bas et bras complètement tendus.",
+    "En gardant vos bras immobiles, expirez et montez les charges sans les balancer en contractant vos biceps.",
+    "Continuez à monter les charges jusqu'à ce que vos biceps soient complètement contractés et que les haltères soient au niveau des épaules.",
+    "Tenez la position contractée pendant une brève pause en contractant fort vos biceps.",
+    "Inspirez et abaissez lentement les haltères pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "haltère ventral incliné curl"
+  ],
+  "sourceHash": {
+    "name": "a3a42345f5d25ecfd8131cbe4f0abb62fa5221f3c7a9242add1294b64503e796",
+    "instructions": "2ba3abd8e797d83c746fb992a910f987087a35f81cd2c241b4bce1d92ecc0caa"
+  }
+}

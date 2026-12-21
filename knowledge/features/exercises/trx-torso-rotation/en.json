@@ -1,0 +1,31 @@
+{
+  "id": "trx-torso-rotation",
+  "name": "TRX Torso Rotation",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "core"
+  ],
+  "movementPattern": [
+    "Core",
+    "Rotation"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "primaryMuscles": [
+    "core"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Face anchor holding handles with arms extended",
+    "Lean back slightly and rotate torso to one side",
+    "Keep arms extended and hips square",
+    "Rotate to other side"
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "either"
+}

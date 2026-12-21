@@ -1,0 +1,16 @@
+{
+  "name": "Iron cross con manubri",
+  "instructions": [
+    "Stai in piedi con i piedi larghezza spalle, tenendo un manubrio in ciascuna mano lungo i fianchi",
+    "Solleva le braccia lateralmente finché non sono parallele al suolo, formando una forma a T con il corpo",
+    "Fai una pausa per un momento, poi abbassa lentamente le braccia fino alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "manubrio ferro incrociato"
+  ],
+  "sourceHash": {
+    "name": "1398027f2cb0b23204cf3f6ab914cc390c9a6ab334c40d0dd9b5349000740c47",
+    "instructions": "d35111f0f95f1428748aea8ef43f9e71585cb736b26204dfc4c4cec7875075f1"
+  }
+}

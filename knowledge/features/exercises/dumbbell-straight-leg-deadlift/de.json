@@ -1,0 +1,16 @@
+{
+  "name": "Kurzhantel Kreuzheben mit geraden Beinen",
+  "instructions": [
+    "Stelle dich mit schulterbreit auseinander gestellten Füßen hin und halte eine Kurzhantel in jeder Hand im Obergriff.",
+    "Halte deinen Rücken flach und deinen Core angespannt, schiebe deine Hüften nach hinten und beuge dich aus der Hüfte, wobei du die Kurzhanteln nah an deinem Körper in Richtung Boden senkst, während sich dein Oberkörper nach vorne neigt.",
+    "Senke weiter, bis du eine Dehnung in deinen Hamstrings spürst, wobei deine Knie leicht gebeugt bleiben.",
+    "Mache unten eine Pause und spanne dann deine Glutes und Hamstrings an, um deinen Oberkörper wieder nach oben zu heben, wobei du deine Glutes beim Lockout anspannst."
+  ],
+  "aliases": [
+    "Kurzhantel gestreckt Bein Kreuzheben"
+  ],
+  "sourceHash": {
+    "name": "eddc7b85fe0ef09a397ba74bd0eb75e1bf19d71025818220b248d0a32e14f859",
+    "instructions": "86e84ea0406cd97160b369f16712f8495c3e9e93182e09fb06ca0628f9e8a124"
+  }
+}

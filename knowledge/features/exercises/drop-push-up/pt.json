@@ -1,0 +1,16 @@
+{
+  "name": "Flexão de braço com queda",
+  "instructions": [
+    "Comece em posição de prancha alta com as mãos um pouco mais afastadas do que a largura dos ombros, mantendo o corpo em linha reta.",
+    "Abaixe o peitoral em direção ao chão, mantendo os cotovelos junto ao corpo a cerca de 45 graus.",
+    "Quando o peitoral estiver logo acima do chão, solte rapidamente os joelhos no chão.",
+    "Empurre para voltar à posição inicial estendendo os braços."
+  ],
+  "aliases": [
+    "queda empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "cb2ba4f5be84ad6907c05da0b232df14224c75b16e4bdda2d421289234af28f1",
+    "instructions": "3f4126f5df85d92669cd3d83d776f50230c29e2c79519def5ba0375d115c24c1"
+  }
+}

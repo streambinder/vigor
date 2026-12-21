@@ -1,0 +1,17 @@
+{
+  "name": "Rotation externe de l'épaule couché avec haltère",
+  "instructions": [
+    "Allongez-vous sur le côté sur un banc plat avec le bras contre le corps et le coude fléchi à 90 degrés",
+    "Tenez un haltère dans la main, paume vers le bas",
+    "En gardant le bras contre le corps, faites lentement pivoter votre avant-bras vers le haut aussi loin que possible",
+    "Faites une pause un instant en haut, puis abaissez lentement votre avant-bras pour revenir à la position de départ",
+    "Répétez pour le nombre de répétitions souhaité, puis changez de côté"
+  ],
+  "aliases": [
+    "haltère allongé externe épaule rotation"
+  ],
+  "sourceHash": {
+    "name": "69ebfe47cfa24d9996008306f1b5953c6318e151899185593733d4cbda2d7b73",
+    "instructions": "953d79da8f3bd3e7e4a1e91ad481c9c4966dc36286785010cdfc41680f64fc95"
+  }
+}

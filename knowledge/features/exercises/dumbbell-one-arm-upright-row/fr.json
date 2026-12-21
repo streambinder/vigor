@@ -1,0 +1,17 @@
+{
+  "name": "Tirage menton à un bras avec haltère",
+  "instructions": [
+    "Tenez-vous debout, pieds écartés à largeur d'épaules et poitrine sortie, en tenant un haltère dans une main avec une prise en pronation.",
+    "Laissez l'haltère pendre à bout de bras devant vos cuisses, paume face à votre corps.",
+    "En gardant le dos droit et la sangle abdominale engagée, expirez et montez l'haltère droit vers votre menton, en menant avec votre coude.",
+    "Faites une pause un instant en haut, puis inspirez et abaissez lentement l'haltère, en contrôlant le retour à la position de départ.",
+    "Répétez, puis passez à l'autre bras."
+  ],
+  "aliases": [
+    "haltère un bras vertical tirage"
+  ],
+  "sourceHash": {
+    "name": "416a5ce7bcfc5aeceb655095def527f8028c0753eb56fa95b8252207f32fce5c",
+    "instructions": "2735445e41a057354bff97eb9d5bc890cd2f4c4f59868546ae8a47a1e803c425"
+  }
+}

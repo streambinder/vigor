@@ -1,0 +1,16 @@
+{
+  "name": "Lat machine a un braccio ai cavi",
+  "instructions": [
+    "Imposta il cavo in alto e tieni la maniglia con una mano, inclinándoti leggermente all'indietro.",
+    "Tira la maniglia verso la spalla.",
+    "Contrai il dorsale in basso.",
+    "Completa le ripetizioni, poi cambia braccio."
+  ],
+  "aliases": [
+    "cavo singolo braccio dorsale pulldown"
+  ],
+  "sourceHash": {
+    "name": "65ef27b239f896b3f4117725f888bc0e43d8421ed51e4083ae07bf14cd72407b",
+    "instructions": "38f55f4b578ecd3b261018e8c27c32238f597ab4ce957fdd281ec9272f404e08"
+  }
+}

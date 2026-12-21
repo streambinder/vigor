@@ -1,0 +1,30 @@
+{
+  "id": "trx-chest-fly",
+  "name": "TRX Chest Fly",
+  "equipment": [
+    "trx"
+  ],
+  "type": "bodyweight",
+  "flags": [],
+  "muscles": [
+    "chest"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Face away from the anchor with arms extended and a slight bend in your elbows.",
+    "Lean forward at your desired angle.",
+    "Open your arms wide, lowering your chest between your hands, and control the stretch on the way down.",
+    "Squeeze your chest at the top to bring your hands back together."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

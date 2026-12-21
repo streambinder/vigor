@@ -1,0 +1,31 @@
+{
+  "id": "barbell-alternate-biceps-curl",
+  "name": "Barbell Alternate Biceps Curl",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "arms"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "primaryMuscles": [
+    "arms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand up straight with your feet shoulder-width apart and hold a barbell in each hand, palms facing forward.",
+    "Keep your upper arms stationary with your elbows pinned at your sides, and exhale as you curl one weight without swinging it while contracting your biceps.",
+    "Continue to raise the barbell until your biceps are fully contracted and the barbell is at shoulder level.",
+    "Hold the contracted position for a brief pause and squeeze your biceps at the top.",
+    "Inhale as you slowly lower the barbell back to the starting position, then repeat, alternating arms."
+  ],
+  "difficulty": 35,
+  "is_mobility": false,
+  "mode": "reps"
+}

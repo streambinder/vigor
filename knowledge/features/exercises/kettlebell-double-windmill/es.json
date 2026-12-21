@@ -1,0 +1,19 @@
+{
+  "name": "Molino doble con pesa rusa",
+  "instructions": [
+    "Ponte de pie con los pies a la anchura de los hombros, sosteniendo una pesa rusa en la mano derecha",
+    "Extiende el brazo derecho por encima de la cabeza, manteniendo la mirada en la pesa rusa",
+    "Rota el pie izquierdo 45 grados a la izquierda y el pie derecho 90 grados a la derecha",
+    "Flexiónate por la cintura a la izquierda, manteniendo el brazo derecho extendido por encima de la cabeza",
+    "Baja la pesa rusa hacia el suelo, alcanzando hacia el pie izquierdo",
+    "Pausa un momento, luego activa el core y empuja con el pie derecho para volver a la posición inicial",
+    "Repite el número deseado de repeticiones, luego cambia de lado"
+  ],
+  "aliases": [
+    "kettlebell doble molino"
+  ],
+  "sourceHash": {
+    "name": "f059b7dac994805dbace601fa37aa5f411e3c538d3df1147cf769d4e0b4a6db9",
+    "instructions": "0c81d2c4c08d50bebfe4f36951efbd48327cf71bd1fa1ec8501c952bd585cb61"
+  }
+}

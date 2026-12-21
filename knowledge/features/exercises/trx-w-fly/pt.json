@@ -1,0 +1,16 @@
+{
+  "name": "Fly W TRX",
+  "instructions": [
+    "De frente para a ancoragem e incline-se para trás com o corpo reto.",
+    "Puxe o corpo para cima dobrando os cotovelos para fora para formar um W.",
+    "No topo, mantenha a parte superior dos braços paralela ao chão.",
+    "Desça com controle, controlando o alongamento na descida."
+  ],
+  "aliases": [
+    "trx w crucifixo"
+  ],
+  "sourceHash": {
+    "name": "84a50c551ccba968c65aa3619d47635653f0760781dbc67e4fd734ec6d62a7d3",
+    "instructions": "a6ae7cc20c79c619374bce8bd4549585d3db77add116e41e1b5379404b01b0f5"
+  }
+}

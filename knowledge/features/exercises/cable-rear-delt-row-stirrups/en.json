@@ -1,0 +1,36 @@
+{
+  "id": "cable-rear-delt-row-stirrups",
+  "name": "Cable Rear Delt Row (Stirrups)",
+  "equipment": [
+    "cable"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "back",
+    "arms"
+  ],
+  "movementPattern": [
+    "Pull"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "back"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Attach a stirrup handle to a low cable pulley and stand facing the machine.",
+    "Grasp it with your left hand and step back with your right foot, body at a slight angle.",
+    "Bend your knees slightly and hinge forward at the hips, back straight, chest tall, core engaged.",
+    "With your left arm extended and palm facing down, pull the handle towards your chest by retracting your shoulder blade.",
+    "Pause at the top and squeeze your shoulder blades together.",
+    "Slowly release the handle to the starting position and control the return.",
+    "Switch sides and repeat with your right arm."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

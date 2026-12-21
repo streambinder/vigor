@@ -1,0 +1,16 @@
+{
+  "name": "Elevação Frontal com Halteres",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros.",
+    "Segure um haltere em cada mão com as palmas viradas para as coxas.",
+    "Mantendo os braços retos, expire e levante os halteres na frente até ficarem na altura dos ombros, sem balançar os pesos para cima.",
+    "Faça uma pausa por um momento no topo, depois inspire e baixe os halteres lentamente de volta à posição inicial."
+  ],
+  "aliases": [
+    "halter frontal elevação"
+  ],
+  "sourceHash": {
+    "name": "ceb236773f3f4db0acd644798aaee0b8dade64afb20abab41644440aa5717b07",
+    "instructions": "ade0e08312c1adf045dfc8ab0b18d132b47e0eedc47276322a0c65f479d32c54"
+  }
+}

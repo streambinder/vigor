@@ -1,0 +1,16 @@
+{
+  "name": "Marche en crabe",
+  "instructions": [
+    "Asseyez-vous et placez les mains derrière, soulevez les hanches du sol",
+    "Marchez vers l'avant ou vers l'arrière sur les mains et les pieds",
+    "Gardez les hanches levées tout au long",
+    "Continuez sur la distance"
+  ],
+  "aliases": [
+    "crab marche"
+  ],
+  "sourceHash": {
+    "name": "6b96058fef2ec1c3d94d853e8f0426ceb7428239d76a9e46c7655f9905da2e92",
+    "instructions": "ffd36e5469378ac999f4869f6e488a4b30bdbcd4d0fd71c8de65c5d5634dc768"
+  }
+}

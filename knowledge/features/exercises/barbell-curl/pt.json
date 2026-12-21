@@ -1,0 +1,17 @@
+{
+  "name": "Rosca bíceps com barra",
+  "instructions": [
+    "Fique em pé, ereto, com os pés afastados na largura dos ombros e segure uma barra com pegada por baixo, palmas viradas para a frente.",
+    "Mantenha os cotovelos junto ao tronco e expire ao flexionar o peso contraindo os bíceps, sem balançar.",
+    "Continue levantando a barra até os bíceps estarem totalmente contraídos e a barra estar na altura dos ombros.",
+    "Segure a posição contraída por uma breve pausa e contraia os bíceps no topo.",
+    "Inspire ao abaixar lentamente a barra de volta à posição inicial."
+  ],
+  "aliases": [
+    "barra rosca"
+  ],
+  "sourceHash": {
+    "name": "68da6e9cf67bed736fb8301fd2bff7e359c3051ee6e6ef19f5c012556bd8f3d6",
+    "instructions": "94a2130daf302d8954d429292d4603e7c2a2e535f0cb754d64c52ca9802057e7"
+  }
+}

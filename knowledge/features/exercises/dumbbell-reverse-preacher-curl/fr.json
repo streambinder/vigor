@@ -1,0 +1,17 @@
+{
+  "name": "Curl Larry Scott Inversé Haltères",
+  "instructions": [
+    "Assis sur un banc Larry Scott, bras reposant sur le coussin et pectoraux contre le support.",
+    "Tenir un haltère dans chaque main en prise en supination, paumes vers le haut.",
+    "En gardant les bras immobiles, expirer et faire le curl avec les haltères sans balancer la charge, en contractant les biceps jusqu'à ce qu'ils soient complètement contractés et les haltères à hauteur des épaules.",
+    "Tenir la position contractée pour une brève pause en contractant fort les biceps.",
+    "Inspirer et redescendre lentement les haltères à la position de départ."
+  ],
+  "aliases": [
+    "haltère inversé preacher curl"
+  ],
+  "sourceHash": {
+    "name": "7f12a8323e66364d343f6df271baaaf7502c671c10de540d8247eb74b74048d4",
+    "instructions": "9dcfc56b16b5c146a89fda0b0895c98ccdc7b0319758a014208c4f00461ca43e"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Liegestütz mit engem Griff",
+  "instructions": [
+    "Starte in einer hohen Plank-Position mit deinen Händen eng zusammen platziert, direkt unter deinen Schultern.",
+    "Spanne deinen Core an und halte deinen Körper in einer geraden Linie.",
+    "Senke deinen Körper zum Boden und halte deine Ellenbogen eng am Körper.",
+    "Drücke über deine Handflächen, um deine Arme zu strecken und zur Startposition zurückzukehren."
+  ],
+  "aliases": [
+    "eng Griff Drücken hoch"
+  ],
+  "sourceHash": {
+    "name": "6cf02c74d0bf62a961ff2097ed64c90a458983746622efb2a931c9f7242a9232",
+    "instructions": "2073300440b907363f6d195d1c38e56ac11942c0104b86cfc45da6b5ff72ecf9"
+  }
+}

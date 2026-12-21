@@ -1,0 +1,16 @@
+{
+  "name": "Tuck Back Lever Fortgeschritten",
+  "instructions": [
+    "Hänge an Stange oder Ringen",
+    "Rotiere den Körper rückwärts in einen umgekehrten Hang",
+    "Senke dich in den Back Lever ab, mit den Knien bei 90 Grad zum Torso angezogen",
+    "Halte mit dem Rücken parallel zum Boden"
+  ],
+  "aliases": [
+    "angehockt Rücken Maschine fortgeschritten"
+  ],
+  "sourceHash": {
+    "name": "4fa8e306c0f13ac8b88b5fd4e2dbf76b5ccca1e88ff0f27ef77c27ba09b5d823",
+    "instructions": "80dc811f16f0e330e72d24ddff9ca06527309919a58d8c01e63b55f22fec51e2"
+  }
+}

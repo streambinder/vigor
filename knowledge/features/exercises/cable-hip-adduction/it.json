@@ -1,0 +1,16 @@
+{
+  "name": "Adduzione dell'anca ai cavi",
+  "instructions": [
+    "Collega il manicotto alla caviglia e stai in piedi di fronte alla macchina ai cavi, abbastanza lontano da avere tensione sul cavo.",
+    "Appoggia le mani sulla macchina per supporto.",
+    "Mantenendo la gamba dritta, muovi lentamente la gamba attraverso il corpo verso la linea mediana, contraendo le cosce interne tra loro.",
+    "Fai una pausa e mantieni la contrazione al picco, poi controlla il ritorno muovendoti lentamente alla posizione di partenza."
+  ],
+  "aliases": [
+    "cavo anca adduzione"
+  ],
+  "sourceHash": {
+    "name": "60d079877ace17de849ee7861d62016ad3fa820d62258fb710f60210809aeba7",
+    "instructions": "dd9b75e43d0e57c68262f1961b49ac5afaa9c1edf354749e4dbed935a0942339"
+  }
+}

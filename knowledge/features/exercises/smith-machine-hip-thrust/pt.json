@@ -1,0 +1,16 @@
+{
+  "name": "Elevação pélvica na máquina Smith",
+  "instructions": [
+    "Sente-se com as costas contra o banco e a barra sobre os quadris, mantendo o queixo recolhido.",
+    "Empurre pelos calcanhares para levantar os quadris.",
+    "Contraia os glúteos na posição superior.",
+    "Abaixe com controle."
+  ],
+  "aliases": [
+    "smith máquina quadril empurrão"
+  ],
+  "sourceHash": {
+    "name": "c70987c714408e35d4da27a76f018196e53fabd15c6d8ef2bf1ae4e265f3cc7c",
+    "instructions": "761de7dfe1565922b37269ab81e184560d241e1268f6ef980f0644ae2a3db32d"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Jalón al pecho con agarre cerrado y banda elástica",
+  "instructions": [
+    "Fija la banda elástica a un punto de anclaje alto, como una barra de dominadas o una viga firme.",
+    "Ponte de pie frente al anclaje y agarra la banda elástica con un agarre supino, con las manos a la anchura de los hombros. Da un paso atrás para crear tensión, manteniendo los pies a la anchura de las caderas.",
+    "Activa el core, mantén la espalda recta e inclínate ligeramente hacia atrás mientras tiras de la banda elástica hacia abajo hasta el pecho superior, apretando los omóplatos.",
+    "Haz una pausa en la parte inferior y aprieta los dorsales, luego suelta lentamente la banda elástica de vuelta a la posición inicial."
+  ],
+  "aliases": [
+    "banda cerrado agarre jalón"
+  ],
+  "sourceHash": {
+    "name": "aa2bfa53126fefcd2c7338aa65c2f7ca3241f9e68e03d776daf0a52ed950f473",
+    "instructions": "7b365dc752b791f3f41855bc695f89b4a690ae1df0ec81d8b3e4d28d03386a5a"
+  }
+}

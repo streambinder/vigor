@@ -1,0 +1,16 @@
+{
+  "name": "Curl con banda elastica",
+  "instructions": [
+    "Stai in piedi sulla banda elastica con i piedi alla larghezza anche.",
+    "Tieni le maniglie con i palmi rivolti in alto.",
+    "Solleva le mani verso le spalle con i gomiti fermi lungo i fianchi, senza oscillare, e contrai nella posizione alta.",
+    "Abbassa con controllo."
+  ],
+  "aliases": [
+    "elastico curl"
+  ],
+  "sourceHash": {
+    "name": "d69684dc181cadd9149ec631263349eb4fdbcb0f8e8c819fc01b30221d253e5c",
+    "instructions": "e72c7e27be003f423f9b7744a128eb8fc2ccb0507741c4ba4be7a1d8090b3219"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Développé debout à un bras paume vers l'intérieur avec haltère",
+  "instructions": [
+    "Se tenir debout, pieds écartés à largeur d'épaules, en tenant un haltère dans une main à hauteur des épaules, paume vers l'intérieur",
+    "Engager la sangle abdominale et garder le dos droit",
+    "Pousser l'haltère vers le haut jusqu'à ce que le bras soit complètement tendu",
+    "Faire une pause un instant en haut, puis descendre lentement l'haltère jusqu'à la position de départ",
+    "Répéter pour le nombre de répétitions souhaité, puis passer à l'autre bras"
+  ],
+  "aliases": [
+    "haltère debout un bras paume développé"
+  ],
+  "sourceHash": {
+    "name": "f8686044cfadde45b68f5e64582c5a31a6745eb2ebd1e9b4cb23564c11ee63ca",
+    "instructions": "9108beb5548cab57431b096f2fd1bbba564e692ed9284ee44250a306b8193c71"
+  }
+}

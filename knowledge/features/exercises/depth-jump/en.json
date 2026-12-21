@@ -1,0 +1,36 @@
+{
+  "id": "depth-jump",
+  "name": "Depth Jump",
+  "equipment": [
+    "box"
+  ],
+  "type": "bodyweight",
+  "flags": [
+    "plyometric"
+  ],
+  "muscles": [
+    "legs",
+    "glutes"
+  ],
+  "movementPattern": [
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes"
+  ],
+  "instructions": [
+    "Stand on top of a sturdy box or platform, toes near the edge",
+    "Step off the box and land softly on both feet with knees slightly bent",
+    "Immediately upon landing, explode upward into a maximum vertical jump",
+    "Land softly with bent knees to absorb the impact",
+    "Step back onto the box and repeat for desired reps"
+  ],
+  "difficulty": 65,
+  "is_mobility": false,
+  "mode": "reps"
+}

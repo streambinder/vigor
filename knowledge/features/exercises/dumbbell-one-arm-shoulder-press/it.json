@@ -1,0 +1,16 @@
+{
+  "name": "Shoulder press con manubrio a un braccio",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle e tieni un manubrio in una mano all'altezza delle spalle, palmo rivolto in avanti, contraendo il core per prevenire l'inclinazione laterale.",
+    "Spingi il manubrio dritto verso l'alto finché il braccio è completamente disteso sopra la testa.",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente il manubrio tornando alla posizione di partenza.",
+    "Ripeti, poi passa all'altro braccio."
+  ],
+  "aliases": [
+    "manubrio un braccio spalla spinta"
+  ],
+  "sourceHash": {
+    "name": "5e88ba7a8bcc6be810f76cef9cc6006caddac53daefe044c87bb398ccc90d659",
+    "instructions": "d5c2a9490b15d7fb06412c1abd482342951e2ea6422ed921a1b25459f065da83"
+  }
+}

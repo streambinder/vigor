@@ -1,0 +1,18 @@
+{
+  "name": "Curl con presa inversa con bilanciere EZ",
+  "instructions": [
+    "Stai in piedi eretto con i piedi larghezza spalle e tieni il bilanciere EZ con una presa supina.",
+    "Mantieni i gomiti vicino al busto e la parte superiore delle braccia ferma per tutto l'esercizio.",
+    "Fai il curl con il bilanciere verso l'alto senza far oscillare il peso contraendo i bicipiti, mentre espiri.",
+    "Continua a sollevare il bilanciere finché i bicipiti sono completamente contratti e il bilanciere è all'altezza delle spalle.",
+    "Mantieni la posizione contratta per una breve pausa mentre contrai i bicipiti.",
+    "Inizia lentamente a riportare il bilanciere alla posizione di partenza mentre inspiri."
+  ],
+  "aliases": [
+    "ez bilanciere inverso presa curl"
+  ],
+  "sourceHash": {
+    "name": "f4e0cbff4ed973e98c44d23b87113abaacbfc90d416fec2031facd63997ab74c",
+    "instructions": "4bf244d2a41967537bb99172a2f70cb71635dfff6057076d9edee68ada2a5292"
+  }
+}

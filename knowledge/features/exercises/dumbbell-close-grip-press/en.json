@@ -1,0 +1,35 @@
+{
+  "id": "dumbbell-close-grip-press",
+  "name": "Dumbbell Close-Grip Press",
+  "equipment": [
+    "dumbbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "chest",
+    "shoulders"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": [
+    "Sit on a flat bench with a dumbbell in each hand, resting on your thighs",
+    "Using your thighs to help raise the dumbbells, lift the dumbbells one at a time so that you can hold them in front of you at shoulder width",
+    "Once at shoulder width, rotate your wrists forward so that the palms of your hands are facing away from you. This will be your starting position",
+    "As you breathe in, slowly lower the dumbbells to your side until they are about level with your chest",
+    "As you exhale, use your triceps to lift the dumbbells back to the starting position",
+    "Repeat for the desired number of repetitions"
+  ],
+  "difficulty": 50,
+  "is_mobility": false,
+  "mode": "reps"
+}

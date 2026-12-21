@@ -1,0 +1,18 @@
+{
+  "name": "Alzate laterali a un braccio su panca inclinata con manubrio",
+  "instructions": [
+    "Siediti su una panca inclinata con un manubrio in una mano, appoggiandolo sulla coscia.",
+    "Inclinati in avanti e posiziona il braccio contro l'interno della coscia.",
+    "Solleva il manubrio di lato, guidando con il gomito piuttosto che con la mano, mantenendo il braccio leggermente flesso e il palmo rivolto in basso.",
+    "Continua a sollevare finché il braccio è parallelo al pavimento.",
+    "Fai una pausa per un momento in alto, poi controlla la discesa mentre abbassi lentamente il manubrio alla posizione di partenza.",
+    "Passa all'altro braccio e ripeti."
+  ],
+  "aliases": [
+    "manubrio inclinato un braccio laterale alzata"
+  ],
+  "sourceHash": {
+    "name": "f4fbf2323bd9022cf2eb146d5d82ef8252385b0d15b66edb8f4b7e0adb09272c",
+    "instructions": "1eeee3e8c2c94d5fc7f2e1800e50e4a587711c2e6692b81d3541de2677a2683a"
+  }
+}

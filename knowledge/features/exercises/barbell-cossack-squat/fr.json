@@ -1,0 +1,16 @@
+{
+  "name": "Squat cosaque avec barre",
+  "instructions": [
+    "Tenir la barre sur le dos, poitrine sortie et sangle abdominale gainée.",
+    "Transférer le poids sur une jambe et descendre en squat latéral, en poussant le genou vers l'extérieur au-dessus des orteils et en poussant dans tout le pied.",
+    "Garder l'autre jambe tendue, orteils relevés.",
+    "Revenir au centre et alterner les côtés."
+  ],
+  "aliases": [
+    "barre cossack squat"
+  ],
+  "sourceHash": {
+    "name": "6d9a0ce15f4580f97bd01ab255d79f50243c65e7f554dad93a24a7226d5f8da4",
+    "instructions": "66f4dd7eca1ff8dae6f233549aece756fcc11d60dc054efe7a79dda5f738dea5"
+  }
+}

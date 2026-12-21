@@ -1,0 +1,17 @@
+{
+  "name": "Elevação com Halteres",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros e segure um haltere em cada mão, com as palmas das mãos viradas para o corpo",
+    "Mantenha as costas retas e contraia o core",
+    "Eleve os braços para os lados até ficarem paralelos ao chão, mantendo uma leve flexão nos cotovelos",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente os braços de volta à posição inicial",
+    "Repita pelo número desejado de repetições"
+  ],
+  "aliases": [
+    "halter elevação"
+  ],
+  "sourceHash": {
+    "name": "08eda5d4121edc66b778b536fc7446f82ee320cbd6694538006305b5511c66ee",
+    "instructions": "44ee8c0d281ae7d4fde9bded9d310a749955bb36ac23c4b31bb4160e036d3336"
+  }
+}

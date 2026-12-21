@@ -1,0 +1,16 @@
+{
+  "name": "Elevación en Y en polea",
+  "instructions": [
+    "Coloca la polea baja y ponte de cara a la máquina",
+    "Levanta los brazos hacia arriba en forma de Y por encima de la cabeza",
+    "Aprieta los omóplatos en la parte superior",
+    "Baja con control"
+  ],
+  "aliases": [
+    "polea y elevación"
+  ],
+  "sourceHash": {
+    "name": "89532e89f99687d23dd4eb4c2feb6150b6672600f159e6e01cd0673cd18906ad",
+    "instructions": "ad97e9f5a36e4bbb493e15830e1504557b670279476e3ed1bd0dd0dcb577d870"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "L-Sit",
+  "instructions": [
+    "Platziere deine Hände auf dem Boden oder auf Parallettes.",
+    "Strecke deine Arme vollständig durch und drücke kräftig nach unten, um deinen Körper anzuheben.",
+    "Hebe deine Beine, bis sie parallel zum Boden sind, und halte sie gerade und zusammen.",
+    "Spanne deinen Core an, strecke deine Zehen und halte die Position für die Dauer."
+  ],
+  "aliases": [
+    "l Sitzen"
+  ],
+  "sourceHash": {
+    "name": "066abf69a2b468df138ecd9ed79626efbadbc59dbdb0fba277a901ab6dced549",
+    "instructions": "2556b533a0dced24c966742192757bcdbc4880de6680fe3f0854e461ed36281e"
+  }
+}

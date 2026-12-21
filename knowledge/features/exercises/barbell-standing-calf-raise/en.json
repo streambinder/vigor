@@ -1,0 +1,30 @@
+{
+  "id": "barbell-standing-calf-raise",
+  "name": "Barbell Standing Calf Raise",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "legs"
+  ],
+  "movementPattern": [
+    "Isolation"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and place a barbell across your upper back.",
+    "Raise your heels off the ground as high as possible, using only your toes.",
+    "Pause at the top and squeeze.",
+    "Slowly lower your heels with control back to the starting position, reaching a full stretch at the bottom."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

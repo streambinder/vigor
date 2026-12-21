@@ -1,0 +1,16 @@
+{
+  "name": "Soulevé de terre à une jambe avec medecine ball",
+  "instructions": [
+    "Se tenir debout sur une jambe et tenir le ballon à deux mains près du corps.",
+    "Pousser les hanches en arrière, dos à plat, en faisant une charnière aux hanches vers l'avant et en abaissant le ballon vers le sol.",
+    "Tendre la jambe libre derrière vous pour l'équilibre pendant la charnière aux hanches.",
+    "Pousser les hanches vers l'avant pour revenir debout, en contractant fort les fessiers au verrouillage."
+  ],
+  "aliases": [
+    "médecine-ball ballon unilatéral jambe soulevé de terre"
+  ],
+  "sourceHash": {
+    "name": "d14b17406c9b7d985500f3f3a37e007228298c6c10c458ef41d3a169e877a5c5",
+    "instructions": "1fa3862db4fd1a4eedd8edfdf32208f53504134b3a4baa85a76079e54237d8c6"
+  }
+}

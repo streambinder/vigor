@@ -1,0 +1,35 @@
+{
+  "id": "band-good-morning",
+  "name": "Band Good Morning",
+  "equipment": [
+    "band"
+  ],
+  "type": "bands",
+  "flags": [],
+  "muscles": [
+    "back",
+    "glutes",
+    "legs"
+  ],
+  "movementPattern": [
+    "Hinge"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "primaryMuscles": [
+    "legs"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "back"
+  ],
+  "instructions": [
+    "Stand on the band holding it behind your neck with knees slightly bent.",
+    "Hinge at the hips with a flat back, pushing your butt back.",
+    "Lower your torso to near parallel.",
+    "Drive your hips forward and squeeze your glutes to stand."
+  ],
+  "difficulty": 40,
+  "is_mobility": false,
+  "mode": "reps"
+}

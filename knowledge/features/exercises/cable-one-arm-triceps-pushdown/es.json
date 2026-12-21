@@ -1,0 +1,19 @@
+{
+  "name": "Extensión de tríceps en polea a un brazo",
+  "instructions": [
+    "Ponte de pie frente a una máquina de polea con una barra recta a la altura del pecho.",
+    "Agarra la barra con agarre prono y da un paso atrás para crear tensión en la polea.",
+    "Coloca los pies a la anchura de los hombros, flexiona ligeramente las rodillas y mantén la espalda recta y el core activado.",
+    "Empieza con el brazo totalmente extendido y perpendicular al suelo.",
+    "Manteniendo la parte superior del brazo inmóvil y el codo pegado al costado, exhala y empuja la barra hacia abajo hasta que el brazo esté totalmente extendido.",
+    "Haz una pausa y aprieta los tríceps, luego inhala y vuelve lentamente a la posición inicial.",
+    "Cambia de brazo."
+  ],
+  "aliases": [
+    "polea un brazo tríceps pushdown"
+  ],
+  "sourceHash": {
+    "name": "c91e99b395420d04fc60681141ef5af5b208fd2a1cdb647aaa317dc7c813412f",
+    "instructions": "b72c94fc2947d882beac55023cbf19ed72775f7e0ef6d0ea38784a5701fe6467"
+  }
+}

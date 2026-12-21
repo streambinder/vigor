@@ -1,0 +1,16 @@
+{
+  "name": "Face pull con banda elastica",
+  "instructions": [
+    "Ancora la banda elastica all'altezza del viso.",
+    "Tieni le estremità e fai un passo indietro finché c'è tensione.",
+    "Tira la banda elastica verso il viso, non verso il petto, con i gomiti alti e ruota le mani verso l'esterno nella posizione alta.",
+    "Contrai le scapole e i deltoidi posteriori alla fine."
+  ],
+  "aliases": [
+    "elastico viso trazione"
+  ],
+  "sourceHash": {
+    "name": "fc386cbe7b996d832c09a2ce0332bb2e3a5a5293526c015334a407a6f82c8787",
+    "instructions": "27bef01ca4a75278c0840d9646e9eb7377c5df17912af99d119ee61cd38b3202"
+  }
+}

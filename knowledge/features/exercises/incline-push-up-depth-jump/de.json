@@ -1,0 +1,17 @@
+{
+  "name": "Positiv geneigter Liegestütz mit Tiefensprung",
+  "instructions": [
+    "Finde eine erhöhte Oberfläche, wie eine Bank oder einen Step, und platziere deine Hände schulterbreit auseinander an der Kante.",
+    "Tritt mit deinen Füßen zurück und halte deinen Körper in einer geraden Linie vom Kopf bis zu den Fersen.",
+    "Senke deine Brust zur Kante der Oberfläche ab, beuge deine Ellenbogen im 45 Grad Winkel und halte deinen Körper ausgerichtet.",
+    "Drücke über deine Handflächen, um deine Arme zu strecken und zur Startposition zurückzukehren.",
+    "Springe von der Kante der Oberfläche und lande weich mit leicht gebeugten Knien."
+  ],
+  "aliases": [
+    "schräg Drücken hoch tief Sprung"
+  ],
+  "sourceHash": {
+    "name": "d09d952b2d6ca478bd21a200d32713efffc39e17f63d5aaeb5eecbe3c1e37e52",
+    "instructions": "5d55d4ab422ecb5be55965deb1adceff984214fe2bfd8788506125dc1ea498a4"
+  }
+}

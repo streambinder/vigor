@@ -1,0 +1,17 @@
+{
+  "name": "Extension triceps alternée à la poulie",
+  "instructions": [
+    "Tenez-vous debout face à la poulie, les pieds écartés à largeur d'épaules.",
+    "Tenez la poignée du câble avec votre main droite et levez votre bras de sorte que votre bras soit parallèle au sol et votre coude fléchi à 90 degrés.",
+    "En gardant le haut du bras immobile, tendez votre avant-bras vers l'arrière jusqu'à ce que votre bras soit complètement tendu, en contractant fort vos triceps en extension complète.",
+    "Faites une pause un instant, puis revenez lentement à la position de départ.",
+    "Répétez avec votre bras gauche, en continuant en alternance entre les bras."
+  ],
+  "aliases": [
+    "poulie alterné triceps extension"
+  ],
+  "sourceHash": {
+    "name": "7327aedccd180ae1e09d1246d1e6939de28391742fc6182400e74d8ce22574f7",
+    "instructions": "93a70897306ba445b16d8c1e6ae25494c84d03eedb43ba550aa946f1a94ede2d"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Écarté inversé à un bras avec haltère (avec appui)",
+  "instructions": [
+    "Asseyez-vous sur un banc, pieds à plat au sol et dos droit.",
+    "Tenez un haltère dans une main, paume vers l'intérieur.",
+    "Penchez-vous en avant et placez la main libre sur le banc pour vous appuyer.",
+    "Gardez le bras légèrement fléchi et levez-le sur le côté jusqu'à ce qu'il soit parallèle au sol.",
+    "Faites une pause un instant en haut, puis descendez lentement le bras, en contrôlant l'étirement à la descente.",
+    "Changez de bras et répétez."
+  ],
+  "aliases": [
+    "haltère un bras inversé écarté appui"
+  ],
+  "sourceHash": {
+    "name": "6a2d071faee9439ff8f7bfc0d14798b927dda972cc42035a55ebc49e293ac894",
+    "instructions": "3496f96cb1fca378d52ec402e3c5468f0f7d5296717659e4b3463d5445a20222"
+  }
+}

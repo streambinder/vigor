@@ -1,0 +1,16 @@
+{
+  "name": "Salto all'indietro",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle",
+    "Piega leggermente le ginocchia e salta all'indietro, spingendo con entrambi i piedi",
+    "Atterra delicatamente sulle punte dei piedi, piegando le ginocchia per assorbire l'impatto",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "indietro salto"
+  ],
+  "sourceHash": {
+    "name": "23838d7bc71054710281689927f6d0b6e470fbba0b239921e9f2eabb0a1c31fb",
+    "instructions": "6139eb3ce58800eb3e90ffc849330daebce0a7b6381ccd688c364b205bfaeabe"
+  }
+}

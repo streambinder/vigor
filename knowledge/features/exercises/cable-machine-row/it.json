@@ -1,0 +1,16 @@
+{
+  "name": "Rematore alla macchina ai cavi",
+  "instructions": [
+    "Siediti alla macchina per rematore con i piedi sulla piattaforma e il petto in fuori.",
+    "Tira la maniglia verso il busto.",
+    "Contrai le scapole insieme.",
+    "Controlla il ritorno mentre distendi le braccia."
+  ],
+  "aliases": [
+    "cavo macchina rematore"
+  ],
+  "sourceHash": {
+    "name": "c1886637f885bcbe936e86957b2b8055628f88ac9dcb143ba09c0b61e2b65989",
+    "instructions": "37bddd832d1b12a3c5c3d8404157384371f3c82fda17c0c1c0032371c4f9877b"
+  }
+}

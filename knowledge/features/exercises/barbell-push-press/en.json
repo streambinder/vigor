@@ -1,0 +1,34 @@
+{
+  "id": "barbell-push-press",
+  "name": "Barbell Push Press",
+  "equipment": [
+    "barbell"
+  ],
+  "type": "free_weights",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "legs"
+  ],
+  "movementPattern": [
+    "Push",
+    "Plyometric"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "legs"
+  ],
+  "instructions": [
+    "Hold the barbell at your shoulders in a front rack.",
+    "Brace your core and keep your torso vertical as you dip your knees slightly.",
+    "Drive explosively by extending your legs while pressing overhead to lockout, with the bar over your mid-foot.",
+    "Lower the barbell to your shoulders with control."
+  ],
+  "difficulty": 55,
+  "is_mobility": false,
+  "mode": "reps"
+}

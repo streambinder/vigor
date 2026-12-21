@@ -1,0 +1,16 @@
+{
+  "name": "Push press con landmine",
+  "instructions": [
+    "Sujeta la barra en el hombro",
+    "Flexiona ligeramente las rodillas",
+    "Extiende las piernas explosivamente mientras empujas la barra",
+    "Baja y repite"
+  ],
+  "aliases": [
+    "landmine empuje press"
+  ],
+  "sourceHash": {
+    "name": "e854d525409fd097a6cfc44218c928424afaa4e82a039eedb6bf89f22ab53ee6",
+    "instructions": "94186b4ac245efcbd2ee915342729d53997e8add14e00501177f5ab0bbc1eb61"
+  }
+}

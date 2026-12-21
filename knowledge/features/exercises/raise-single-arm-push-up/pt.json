@@ -1,0 +1,17 @@
+{
+  "name": "Flexão de braço com elevação de um braço",
+  "instructions": [
+    "Comece na posição de flexão de braço com as mãos ligeiramente mais afastadas do que a largura dos ombros, os pés juntos e o corpo em linha reta.",
+    "Estenda um braço reto para o lado, paralelo ao chão.",
+    "Desça o corpo em direção ao chão dobrando o cotovelo de apoio em 45 graus, mantendo as costas retas e o core contraído até que o peitoral toque o chão.",
+    "Empurre de volta para a posição inicial, usando os músculos do peitoral para levantar o corpo.",
+    "Repita com o outro braço estendido."
+  ],
+  "aliases": [
+    "elevação unilateral braço empurrada cima"
+  ],
+  "sourceHash": {
+    "name": "cc712df44832eb4fb86d86f6122940e88665c45546c89fe5b86803a5322b3768",
+    "instructions": "8170dc3e39d73a50c22c6ca4bc582d764b4ae1b6d7d1cfc4826191810af9e49a"
+  }
+}

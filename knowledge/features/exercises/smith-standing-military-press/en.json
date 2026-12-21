@@ -1,0 +1,34 @@
+{
+  "id": "smith-standing-military-press",
+  "name": "Smith Standing Military Press",
+  "equipment": [
+    "smith machine"
+  ],
+  "type": "machines_cables",
+  "flags": [],
+  "muscles": [
+    "shoulders",
+    "arms"
+  ],
+  "movementPattern": [
+    "Push"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "arms"
+  ],
+  "instructions": [
+    "Stand with your feet shoulder-width apart and your knees slightly bent, bracing your core and squeezing your glutes.",
+    "Grasp the barbell with an overhand grip, slightly wider than shoulder-width apart.",
+    "Lift the barbell off the rack and bring it down to shoulder level, with your palms facing forward.",
+    "Press the barbell straight up until your arms are fully extended overhead.",
+    "Pause for a moment at the top, then slowly lower the barbell back down to shoulder level, controlling the descent."
+  ],
+  "difficulty": 45,
+  "is_mobility": false,
+  "mode": "reps"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Drag curl à la barre",
+  "instructions": [
+    "Tenez-vous debout, les pieds écartés à largeur d'épaules, et tenez une barre avec une prise en supination, paumes vers le haut, en la laissant pendre à bout de bras devant les cuisses.",
+    "En gardant la partie supérieure des bras immobile et les coudes plaqués le long du corps, enroulez la barre vers les pectoraux en contractant les biceps sans balancer la charge.",
+    "Faites une pause et contractez fort en haut.",
+    "Descendez lentement la barre pour revenir à la position de départ."
+  ],
+  "aliases": [
+    "barre traînée curl"
+  ],
+  "sourceHash": {
+    "name": "d7130787077c4d998fe26528dd510cce6fcda87f4372e6e3cc5be6a37cf2bc7f",
+    "instructions": "7d2fd7bb9c0ba4ef77acc4457507d261744136ea9c97b2f193e268bc4907915c"
+  }
+}

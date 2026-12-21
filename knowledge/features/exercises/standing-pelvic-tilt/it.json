@@ -1,0 +1,17 @@
+{
+  "name": "Inclinazione pelvica in piedi",
+  "instructions": [
+    "Stai in piedi con i piedi alla larghezza spalle e le ginocchia leggermente flesse",
+    "Metti le mani sulle anche o lasciale pendere lungo i fianchi",
+    "Contrai i muscoli del core e inclina il bacino in avanti, spingendo la zona lombare verso il muro dietro di te",
+    "Mantieni la posizione per alcuni secondi, poi rilascia e torna alla posizione di partenza",
+    "Ripeti per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "in piedi pelvico inclinazione"
+  ],
+  "sourceHash": {
+    "name": "2dcf789d7bc63ca4ad88526c893c0c88331caf151ece880bdf8f07f25c7e6e02",
+    "instructions": "6677a0f6ce66f4628697109fe64f2998a411974eeaea1e11bfb8b9a2aa29e090"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Arciere in piedi",
+  "instructions": [
+    "Stai in piedi con i piedi a larghezza spalle e le ginocchia leggermente flesse",
+    "Estendi le braccia dritte davanti a te all'altezza delle spalle, parallele al suolo",
+    "Ruota il busto a destra, mantenendo le braccia distese e la schiena dritta",
+    "Mentre ruoti, estendi il braccio destro in avanti e il braccio sinistro indietro, imitando il movimento di tendere la corda di un arco",
+    "Mantieni la posizione per un momento, poi torna alla posizione di partenza",
+    "Ripeti il movimento, questa volta ruotando il busto a sinistra ed estendendo il braccio sinistro in avanti e il braccio destro indietro",
+    "Continua alternando i lati per il numero di ripetizioni desiderato"
+  ],
+  "aliases": [
+    "in piedi archer"
+  ],
+  "sourceHash": {
+    "name": "cf19def2e722b81dd9b65dee2631f8a145d030d659d7d02fd3fa823d83c6c7df",
+    "instructions": "c73294e12ae8553cd06d6707828012d187031621aa5e05db7d984cce93940e24"
+  }
+}

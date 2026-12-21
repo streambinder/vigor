@@ -1,0 +1,16 @@
+{
+  "name": "Crunch glissé",
+  "instructions": [
+    "S'allonger sur le dos, genoux fléchis",
+    "Faire glisser les mains le long du sol vers les pieds en montant en crunch",
+    "Aller aussi loin que possible le long des cuisses ou au-delà des genoux",
+    "Redescendre en glissant jusqu'à la position de départ"
+  ],
+  "aliases": [
+    "glissement crunch"
+  ],
+  "sourceHash": {
+    "name": "9be51710da90ad831e0b1e5f4bb77f9cfb9526a9bb0a7aa8b600735a602fefd3",
+    "instructions": "5df71969b1b4c39a4b9585b8e3821e24e5ea17a0e19d2a75868d024e4d4fb4e3"
+  }
+}

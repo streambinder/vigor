@@ -1,0 +1,17 @@
+{
+  "name": "Estiramiento de gemelos sentado",
+  "instructions": [
+    "Siéntate en el borde de una silla o banco con los pies planos en el suelo",
+    "Extiende una pierna recta frente a ti, manteniendo el talón en el suelo",
+    "Inclínate ligeramente hacia adelante, sintiendo un estiramiento en el gemelo",
+    "Mantén el estiramiento durante 20-30 segundos",
+    "Cambia de pierna y repite el estiramiento"
+  ],
+  "aliases": [
+    "sentado pantorrilla estiramiento"
+  ],
+  "sourceHash": {
+    "name": "e2b36ba8ebe4f89c742b09ddd41a18fc3e49eb9793510a528002f724e1698235",
+    "instructions": "99fd2dd0751c186338d0ba54fb9befaf59c0bf564ab4c4607ed55ed68d7460b9"
+  }
+}

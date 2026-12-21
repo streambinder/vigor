@@ -1,0 +1,17 @@
+{
+  "name": "Étirement des triceps",
+  "instructions": [
+    "Tenez-vous debout ou assis buste droit avec le dos droit.",
+    "Tendez un bras au-dessus de la tête, en le pliant au coude.",
+    "Placez votre main opposée sur le coude plié et tirez-le doucement vers votre tête.",
+    "Tenez l'étirement pendant 15-30 secondes, en sentant un étirement doux dans vos triceps.",
+    "Relâchez l'étirement et répétez sur l'autre bras."
+  ],
+  "aliases": [
+    "triceps étirement"
+  ],
+  "sourceHash": {
+    "name": "cb49eef6b4ca7ced5a0c148ed188f0ce2346b206d56f8c13ab05149e7d4fec31",
+    "instructions": "441294e3f1c85fad110260922cba6a5a54e965491653dcf38d36bea6430d79fa"
+  }
+}

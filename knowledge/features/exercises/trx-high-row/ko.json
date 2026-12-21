@@ -1,0 +1,16 @@
+{
+  "name": "TRX 하이 로우",
+  "instructions": [
+    "핸들을 잡고 가슴을 편 상태를 유지하며 앵커를 마주 보고 뒤로 기대세요.",
+    "팔을 각도로 머리 위에 뻗은 상태에서 시작하세요.",
+    "팔꿈치를 높이 이끌며 몸을 끌어올리고 견갑골을 모으세요.",
+    "컨트롤하며 낮추세요."
+  ],
+  "aliases": [
+    "trx 하이 로우"
+  ],
+  "sourceHash": {
+    "name": "e981d786224ae90bdb11fd6ccee4c409dd21990579a0486c3ca9bb6b6007212c",
+    "instructions": "96f89ffe78de77bde5abbb7650f72dbd6bf2dc71ac6e0c989706408abdc235f0"
+  }
+}

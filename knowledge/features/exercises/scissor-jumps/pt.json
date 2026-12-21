@@ -1,0 +1,14 @@
+{
+  "name": "Saltos em Tesoura",
+  "instructions": [
+    "Fique em pé com os pés afastados na largura dos ombros",
+    "Salte do chão e simultaneamente cruze a perna direita na frente da perna esquerda",
+    "Ao aterrissar, troque rapidamente as pernas, cruzando a perna esquerda na frente da perna direita",
+    "Continue alternando as pernas e saltando o mais rápido possível",
+    "Repita pelo número desejado de repetições"
+  ],
+  "sourceHash": {
+    "name": "fc3ef211646e642f19e660eab72c7ae5b3d54f6f17235f1fe62c01001410d151",
+    "instructions": "20c39037f084b1d79b92e6770c80e28fab07701d0363e9ec688e4be3d9079c1a"
+  }
+}

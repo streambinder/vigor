@@ -1,0 +1,13 @@
+{
+  "name": "Squat à la machine Smith",
+  "instructions": [
+    "Placez-vous sous la barre de la machine Smith, reposant sur vos épaules.",
+    "Placez vos pieds légèrement en avant.",
+    "Descendez en squat, en gardant le dos contre la barre et en poussant les genoux vers l'extérieur au-dessus des orteils.",
+    "Poussez dans les talons pour revenir debout."
+  ],
+  "sourceHash": {
+    "name": "4573aef5febd884b70b9a0eb6725b78f4191b141adce4853c07c571b312fe510",
+    "instructions": "05e665c3ea347dea88a6a2a2ba6180f151c073a4a1acc94b0836c1193e2da908"
+  }
+}

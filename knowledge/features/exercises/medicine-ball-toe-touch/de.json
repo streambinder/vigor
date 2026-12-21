@@ -1,0 +1,16 @@
+{
+  "name": "Medizinball Toe Touch",
+  "instructions": [
+    "Lege dich auf den Rücken mit senkrechten Beinen und halte den Ball",
+    "Mache einen Crunch nach oben und berühre mit dem Ball deine Zehen",
+    "Senke dich kontrolliert ab",
+    "Halte die Beine während der gesamten Übung gerade"
+  ],
+  "aliases": [
+    "Medizinball Ball Zehe Berührung"
+  ],
+  "sourceHash": {
+    "name": "38da24481cf51a08226480333c632dc05d91a5a90553a6cd830a291d6f6a26a6",
+    "instructions": "4c30eb589ee5db815e03e5fcf2b77978bdaed6d9012b0d0d83af4a2772bb5e04"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Woodchop avec élastique",
+  "instructions": [
+    "Ancrer l'élastique en bas d'un côté",
+    "Le tenir à deux mains à hauteur des hanches",
+    "Tourner et tirer l'élastique en diagonale à travers le corps",
+    "Contrôler le retour et répéter"
+  ],
+  "aliases": [
+    "élastique woodchop"
+  ],
+  "sourceHash": {
+    "name": "d88880bf16a11be28882c5da9df61e429d2906b045ab94e1b07a3f4c52426bba",
+    "instructions": "02c1ba4cf25ed76ee9c2492cf0eb3e01964589b0f81f2821fa8649e7b62cefbd"
+  }
+}

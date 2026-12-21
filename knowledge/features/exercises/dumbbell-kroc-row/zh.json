@@ -1,0 +1,16 @@
+{
+  "name": "哑铃克罗克划船",
+  "instructions": [
+    "以较宽松的动作完成大重量单臂哑铃划船，拉动时收紧肩胛骨。",
+    "借助惯性完成高次数。",
+    "注重重量和训练量，而非严格动作。",
+    "用这个动作增强握力。"
+  ],
+  "aliases": [
+    "哑铃 kroc 划船"
+  ],
+  "sourceHash": {
+    "name": "4e2d661140f975475585ec1a57867d72b654345b15bc7afa97a1bf6be6b1bbde",
+    "instructions": "1b5dff7beb7f7fdc76818205746349d2af6047328c07af98bc42cd3091d2b3ad"
+  }
+}
