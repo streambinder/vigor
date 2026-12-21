@@ -28,7 +28,7 @@ RUN python features/animations/generate.py animations-out
 FROM pgvector/pgvector:1.0.0-pg18 AS data-builder
 ARG OPENROUTER_EMBEDDING_MODELS
 USER root
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates=20230311+deb12u1 && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates=20250419+deb13u1 && rm -rf /var/lib/apt/lists/*
 USER postgres
 WORKDIR /build
 COPY --from=bootstrap-builder /build/knowledge/bootstrap /usr/local/bin/bootstrap
