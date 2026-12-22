@@ -163,7 +163,9 @@ jobs:
           OPENAI_ENDPOINT: http://127.0.0.1:18745
           OPENAI_MODEL: stub
           OPENROUTER_API_KEY: stub-key
-          DM_BASE_URL: http://127.0.0.1:18746
+          DM_ENDPOINT: http://127.0.0.1:18746
+          DM_MODEL: stub
+          DM_TOKEN: stub-key
       - run: go test -race -timeout 300s ./...
         working-directory: knowledge
         env:
@@ -175,7 +177,9 @@ jobs:
           OPENAI_ENDPOINT: http://127.0.0.1:18745
           OPENAI_MODEL: stub
           OPENROUTER_API_KEY: stub-key
-          DM_BASE_URL: http://127.0.0.1:18746
+          DM_ENDPOINT: http://127.0.0.1:18746
+          DM_MODEL: stub
+          DM_TOKEN: stub-key
         # The gate reads the coverprofile of the same run: the
         # streamed summary is unreliable here because application
         # log lines contain the word "coverage:" and corrupt the

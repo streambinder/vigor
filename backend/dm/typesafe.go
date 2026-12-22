@@ -5,7 +5,6 @@ import (
 	"errors"
 	"fmt"
 	"os"
-	"strconv"
 	"strings"
 	"time"
 
@@ -107,11 +106,11 @@ func NewTypeSafeFromEnv() (*TypeSafeClient, error) {
 	if v := os.Getenv("DM_MODEL"); v != "" {
 		cfg.Model = v
 	}
-	if v := os.Getenv("DM_PRICE_PER_M_INPUT"); v != "" {
-		price, err := strconv.ParseFloat(v, 64)
-		if err != nil {
-			return nil, fmt.Errorf("%w: DM_PRICE_PER_M_INPUT %q: %v", ErrUnavailable, v, err)
-		}
+	price, err := envPricePerMInput()
+	if err != nil {
+		return nil, err
+	}
+	if price > 0 {
 		cfg.PricePerMInput = price
 	}
 	return NewTypeSafe(cfg)

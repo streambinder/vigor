@@ -4,6 +4,7 @@ package llm
 
 import (
 	"context"
+	"net/http"
 	"strings"
 	"testing"
 
@@ -22,6 +23,14 @@ import (
 // reads the chosen/unchosen marking and stays clean on adherence.
 func TestGenTrainingDAGAlternativeOpenerDeclaredGoals(t *testing.T) {
 	requireReasoningProvider(t)
+	// release pooled provider connections so goleak in TestMain does
+	// not flag the idle HTTP/2 read loops as leaked goroutines; the
+	// generic Decisions provider rides the default transport
+	defer func() {
+		if transport, ok := http.DefaultTransport.(*http.Transport); ok {
+			transport.CloseIdleConnections()
+		}
+	}()
 	for _, tc := range []struct {
 		name, gymPrompt, chosen, unchosen string
 	}{

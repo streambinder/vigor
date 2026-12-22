@@ -150,10 +150,11 @@ func startHandlerChatStub() net.Listener {
 	return listener
 }
 
-// startHandlerDecisionStub answers TypeSafe decision-model calls with
+// startHandlerDecisionStub answers Decisions decision-model calls with
 // maximally decisive answers: every score question lands on its top
 // level, every choice picks its first declared option. The CI workflow
-// points DM_BASE_URL at this stub and sets a dummy OPENROUTER_API_KEY.
+// points DM_ENDPOINT at this stub, arming the generic
+// Decisions provider path in the full suite.
 func startHandlerDecisionStub() net.Listener {
 	listener, err := listenStubPort(handlerDecisionStubAddr)
 	if err != nil {
@@ -182,10 +183,10 @@ func startHandlerDecisionStub() net.Listener {
 				// marker logic lives in both decision stubs:
 				// SO_REUSEPORT lets either binary answer.
 				noul := 0.1
-				if strings.HasPrefix(id, "judge:") && strings.Contains(req.State, "STUBJUDGE:block") {
+				if strings.HasPrefix(id, "judge_") && strings.Contains(req.State, "STUBJUDGE:block") {
 					noul = 0.9
 				}
-				if strings.HasPrefix(id, "judge:") && strings.Contains(req.State, "STUBJUDGE:fail") {
+				if strings.HasPrefix(id, "judge_") && strings.Contains(req.State, "STUBJUDGE:fail") {
 					noul = 2.0
 				}
 				answers[id] = map[string]any{"type": "noul", "noul": noul}

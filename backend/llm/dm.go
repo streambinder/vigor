@@ -26,7 +26,7 @@ func getDecisionClient() (dm.Client, error) {
 		return decisionClient, nil
 	}
 	decisionClientOnce.Do(func() {
-		decisionClient, decisionClientErr = dm.NewTypeSafeFromEnv()
+		decisionClient, decisionClientErr = dm.NewFromEnv()
 	})
 	if decisionClientErr != nil {
 		return nil, decisionClientErr
