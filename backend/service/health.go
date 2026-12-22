@@ -578,14 +578,25 @@ func enrichTrainings(tx *gorm.DB, userID uuid.UUID) error {
 		}
 
 		if bestIdx >= 0 {
-			tx.Model(&model.HealthExerciseSession{}).
+			if err := tx.Model(&model.HealthExerciseSession{}).
 				Where("id = ?", session.ID).
-				Update("training_id", windows[bestIdx].training.ID)
+				Update("training_id", windows[bestIdx].training.ID).Error; err != nil {
+				return err
+			}
 			matched[windows[bestIdx].training.ID] = true
 		}
 	}
 
 	return nil
+}
+
+// linkHealthSessions retries the external-session link outside a health
+// sync: when a training completes (or its completed_in changes) after the
+// sessions already synced, the link must not wait for the next sync.
+func linkHealthSessions(userID uuid.UUID) error {
+	return database.DB.Transaction(func(tx *gorm.DB) error {
+		return enrichTrainings(tx, userID)
+	})
 }
 
 // DisconnectHealth deletes all health data for a user and sets a disconnected flag.

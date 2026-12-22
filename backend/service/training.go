@@ -1367,6 +1367,12 @@ func CompleteTraining(userID uuid.UUID, trainingID string, quality *bool, qualit
 		return nil, err
 	}
 
+	// external sessions may already be synced: link them now instead of
+	// waiting for the next health sync
+	if err := linkHealthSessions(userID); err != nil {
+		log.Error().Err(err).Msg("failed to link health sessions on completion")
+	}
+
 	// upsert per-user feedback
 	activityFeedbackJSON, _ := json.Marshal(activityFeedback)
 	if err := upsertTrainingFeedback(userID, training.ID, quality, qualityReason, message, activityFeedbackJSON, marshalActivityActuals(activityActuals), muscleChallenge, jointPainMuscles); err != nil {
@@ -1423,7 +1429,13 @@ func UpdateTrainingFeedback(userID uuid.UUID, trainingID string, quality *bool, 
 
 	if completedIn != nil {
 		training.CompletedIn = completedIn
-		database.DB.Model(&training).Update("completed_in", completedIn)
+		if err := database.DB.Model(&training).Update("completed_in", completedIn).Error; err != nil {
+			return nil, err
+		}
+		// the inferred training window moved: retry the external link
+		if err := linkHealthSessions(userID); err != nil {
+			log.Error().Err(err).Msg("failed to link health sessions on feedback update")
+		}
 	}
 
 	// upsert per-user feedback

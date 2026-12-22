@@ -96,6 +96,10 @@ class ExercisePlayerService {
     try {
       final response = await _api.getBytes('/exercises/animated');
       if (!response.isSuccess || response.data == null) {
+        // The real client reports failures as a non-success response,
+        // never by throwing: clear the memo so the next call retries
+        // instead of caching the empty result for the app session.
+        _animatedFuture = null;
         return {};
       }
       final decoded = jsonDecode(utf8.decode(response.data!)) as List<dynamic>;
@@ -120,6 +124,7 @@ class ExercisePlayerService {
     try {
       final response = await _api.getBytes('/exercises/stills');
       if (!response.isSuccess || response.data == null) {
+        _stillsFuture = null;
         return {};
       }
       final decoded = jsonDecode(utf8.decode(response.data!)) as List<dynamic>;
@@ -159,6 +164,7 @@ class ExercisePlayerService {
     try {
       final response = await _api.getBytes('/exercises/models');
       if (!response.isSuccess || response.data == null) {
+        _modelsFuture = null;
         return [];
       }
       final decoded = jsonDecode(utf8.decode(response.data!)) as List<dynamic>;

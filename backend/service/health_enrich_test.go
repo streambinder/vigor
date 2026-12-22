@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/streambinder/vigor/model"
 )
 
 // Cycle 019, R5: the Vigor-to-external link uses time overlap (at least
@@ -195,5 +196,152 @@ func TestIsPlausibleForMethodology(t *testing.T) {
 					tt.exerciseType, tt.methodology, got, tt.want)
 			}
 		})
+	}
+}
+
+// A watch can split one workout into two external records: an excluded
+// walk segment and a counted OTHER segment, both synced before the user
+// completes the Vigor training. Completion itself must link the OTHER
+// segment, leave the walk unlinked, and count the workout once.
+func TestCompleteTraining_LinksSyncedOtherSegmentNotWalk(t *testing.T) {
+	db := setupCoverageDB(t)
+	userID := seedCoverageUser(t, db, "segments@example.com", "")
+
+	training := model.Training{
+		UserID: userID, Name: "Seeded", Description: "seeded",
+		Methodology: "supersets", Duration: 2700,
+	}
+	if err := db.Create(&training).Error; err != nil {
+		t.Fatalf("seed training: %v", err)
+	}
+
+	now := time.Now().UTC()
+	seed := func(exerciseType, recordID string, start time.Time, mins int) uuid.UUID {
+		id := uuid.New()
+		if err := db.Exec(
+			`INSERT INTO health_exercise_sessions
+			 (id, user_id, exercise_type, started_at, ended_at, hc_record_id)
+			 VALUES (?, ?, ?, ?, ?, ?)`,
+			id.String(), userID.String(), exerciseType, start,
+			start.Add(time.Duration(mins)*time.Minute), recordID,
+		).Error; err != nil {
+			t.Fatalf("seed %s session: %v", exerciseType, err)
+		}
+		return id
+	}
+	// walk segment then OTHER segment, together inside the 45-minute
+	// window the completion is about to infer
+	walkID := seed("WALKING", "walk-1", now.Add(-45*time.Minute), 10)
+	otherID := seed("OTHER", "other-1", now.Add(-35*time.Minute), 24)
+
+	completedIn := 2700
+	if _, err := CompleteTraining(userID, training.ID.String(), nil, "", "",
+		nil, nil, nil, &completedIn, nil, nil); err != nil {
+		t.Fatalf("CompleteTraining: %v", err)
+	}
+
+	linkedTo := func(id uuid.UUID) *string {
+		var trainingID *string
+		if err := db.Raw(
+			"SELECT training_id FROM health_exercise_sessions WHERE id = ?",
+			id.String(),
+		).Scan(&trainingID).Error; err != nil {
+			t.Fatalf("reload session: %v", err)
+		}
+		return trainingID
+	}
+	if got := linkedTo(otherID); got == nil || *got != training.ID.String() {
+		t.Fatalf("OTHER segment linked to %v, want the completed training", got)
+	}
+	if got := linkedTo(walkID); got != nil {
+		t.Fatalf("WALKING segment linked to %v, want unlinked", *got)
+	}
+	// no double count: no unlinked counted session remains in the window
+	valid := validExternalSessions(userID, now.Add(-time.Hour), now.Add(time.Hour))
+	if len(valid) != 0 {
+		t.Fatalf("valid external sessions = %d, want 0 after the link", len(valid))
+	}
+}
+
+// A broken health store must not block completing a training: the link
+// failure is logged and the completion stands.
+func TestCompleteTraining_HealthLinkFailureDoesNotBlockCompletion(t *testing.T) {
+	db := setupCoverageDB(t)
+	userID := seedCoverageUser(t, db, "linkfail@example.com", "")
+	training := model.Training{
+		UserID: userID, Name: "Seeded", Description: "seeded",
+		Methodology: "strength", Duration: 1800,
+	}
+	if err := db.Create(&training).Error; err != nil {
+		t.Fatalf("seed training: %v", err)
+	}
+	if err := db.Exec(`DROP TABLE health_exercise_sessions`).Error; err != nil {
+		t.Fatalf("drop health sessions: %v", err)
+	}
+	completed, err := CompleteTraining(userID, training.ID.String(), nil, "", "",
+		nil, nil, nil, nil, nil, nil)
+	if err != nil {
+		t.Fatalf("CompleteTraining with broken health store: %v", err)
+	}
+	if completed.CompletedAt == nil {
+		t.Fatal("training must complete despite the link failure")
+	}
+}
+
+// Changing completed_in moves the inferred window, so the feedback
+// update retries the link against the new window.
+func TestUpdateTrainingFeedback_RelinksOnCompletedInChange(t *testing.T) {
+	db := setupCoverageDB(t)
+	userID := seedCoverageUser(t, db, "relink@example.com", "")
+	now := time.Now().UTC()
+	completedAt := now
+	training := model.Training{
+		UserID: userID, Name: "Seeded", Description: "seeded",
+		Methodology: "supersets", Duration: 2700, CompletedAt: &completedAt,
+	}
+	if err := db.Create(&training).Error; err != nil {
+		t.Fatalf("seed training: %v", err)
+	}
+	sessionID := uuid.New()
+	if err := db.Exec(
+		`INSERT INTO health_exercise_sessions
+		 (id, user_id, exercise_type, started_at, ended_at, hc_record_id)
+		 VALUES (?, ?, 'OTHER', ?, ?, 'other-1')`,
+		sessionID.String(), userID.String(),
+		now.Add(-35*time.Minute), now.Add(-11*time.Minute),
+	).Error; err != nil {
+		t.Fatalf("seed session: %v", err)
+	}
+	completedIn := 2700
+	if _, err := UpdateTrainingFeedback(userID, training.ID.String(), nil, "", "",
+		nil, nil, &completedIn, nil, nil); err != nil {
+		t.Fatalf("UpdateTrainingFeedback: %v", err)
+	}
+	var trainingID *string
+	if err := db.Raw(
+		"SELECT training_id FROM health_exercise_sessions WHERE id = ?",
+		sessionID.String(),
+	).Scan(&trainingID).Error; err != nil {
+		t.Fatalf("reload session: %v", err)
+	}
+	if trainingID == nil || *trainingID != training.ID.String() {
+		t.Fatalf("session linked to %v, want the training after feedback update", trainingID)
+	}
+}
+
+// A failed link write surfaces as an error instead of passing silently.
+func TestEnrichTrainings_LinkWriteFailureSurfaces(t *testing.T) {
+	db := setupWeeklyTargetDB(t)
+	userID := uuid.New()
+	weekStart := startOfWeek(time.Now())
+	insertWeeklyTraining(t, db, userID, "strength", 3600, weekStart.Add(19*time.Hour))
+	insertWeeklyExternal(t, db, userID, "STRENGTH_TRAINING", weekStart.Add(18*time.Hour), 60, nil)
+	if err := db.Exec(`CREATE TRIGGER fail_link
+		BEFORE UPDATE ON health_exercise_sessions
+		BEGIN SELECT RAISE(ABORT, 'link write blocked'); END`).Error; err != nil {
+		t.Fatalf("create trigger: %v", err)
+	}
+	if err := enrichTrainings(db, userID); err == nil {
+		t.Fatal("enrichTrainings must surface the failed link write")
 	}
 }
