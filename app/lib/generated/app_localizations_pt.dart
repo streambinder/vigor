@@ -849,6 +849,9 @@ class AppLocalizationsPt extends AppLocalizations {
       'Um treino já está a ser gerado. Aguarda que termine.';
 
   @override
+  String get stillGenerating => 'O teu treino ainda está a ser gerado...';
+
+  @override
   String get generate => 'Gerar';
 
   @override

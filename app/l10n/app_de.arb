@@ -248,6 +248,7 @@
   "trainingGeneratedSuccessfully": "Training erfolgreich erstellt!",
   "failedToGenerateTraining": "Training konnte nicht erstellt werden",
   "generationAlreadyInProgress": "Ein Training wird bereits generiert. Bitte warte, bis es fertig ist.",
+  "stillGenerating": "Dein Training wird noch erstellt...",
   "generate": "Erstellen",
   "generationStepAnalyzeRecovery": "Erholungsdaten werden analysiert...",
   "generationStepReviewHistory": "Trainingshistorie wird überprüft...",

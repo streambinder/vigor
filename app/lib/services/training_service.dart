@@ -36,6 +36,12 @@ class GenerationCancelledException implements Exception {
   String toString() => 'GenerationCancelledException';
 }
 
+/// Internal control flow for the reattach poll: the training
+/// list answered 401, so the poll ends at once.
+class _PollUnauthorized implements Exception {
+  const _PollUnauthorized();
+}
+
 class TrainingService {
   /// SSE error codes worth retrying. Any other explicit code is a
   /// deterministic rejection; an absent code means a legacy backend, which
@@ -69,10 +75,20 @@ class TrainingService {
   /// flight for the user (backend 409 `generation_in_progress`).
   static const int generationInProgressStatusCode = 409;
 
-  /// Poll cadence and timeout for the reattach phase (ratified A-005):
-  /// measured generations land in 13-18 s, worst 64 s.
+  /// Poll cadence and timeout for the reattach phase (ratified
+  /// A-005, revised when the decision model became LLM-backed):
+  /// one generation attempt measures about 100 s, the backend
+  /// loop-back budget is 150 s, and a served generation lands by
+  /// about 300 s in the worst judged path. The soft timeout sits
+  /// past that; while the backend declares the generation still
+  /// in progress the poll extends to the hard timeout instead of
+  /// declaring a failure the backend has not reached. The hard
+  /// timeout is the never-infinite bound: past it the outcome is
+  /// reported as a failure even if the backend still claims to
+  /// be working.
   static const Duration pollInterval = Duration(seconds: 2);
-  static const Duration pollTimeout = Duration(seconds: 120);
+  static const Duration pollTimeout = Duration(seconds: 360);
+  static const Duration pollHardTimeout = Duration(seconds: 600);
 
   /// Cancels the in-flight generation, if any: the backend is told
   /// explicitly via POST /training/cancel (the only path that aborts
@@ -124,10 +140,15 @@ class TrainingService {
     String? type,
     void Function(int attempt)? onRetry,
     void Function(String step)? onStep,
+    // fired once when the reattach poll learns from the backend
+    // that the generation is still in progress past the dropped
+    // stream, so the UI can say so instead of looking stuck
+    void Function()? onStillGenerating,
     // reattach poll timing, injectable for tests; production uses the
     // ratified defaults (A-005) via [pollInterval]/[pollTimeout]
     Duration? pollIntervalOverride,
     Duration? pollTimeoutOverride,
+    Duration? pollHardTimeoutOverride,
   }) async {
     // a non-empty prompt runs through the backend analyzer, which fills only
     // the tuning parameters left unset: everything rides in one body
@@ -162,6 +183,7 @@ class TrainingService {
     final knownIds = await _snapshotTrainingIds();
     final interval = pollIntervalOverride ?? pollInterval;
     final timeout = pollTimeoutOverride ?? pollTimeout;
+    final hardTimeout = pollHardTimeoutOverride ?? pollHardTimeout;
 
     for (var attempt = 0; attempt <= maxRetries; attempt++) {
       if (_generationCancelled) {
@@ -192,6 +214,8 @@ class TrainingService {
           requestStartedAt,
           interval: interval,
           timeout: timeout,
+          hardTimeout: hardTimeout,
+          onStillGenerating: onStillGenerating,
         );
       } on GenerationCancelledException {
         // the user cancelled: never retry, never surface as a failure
@@ -223,6 +247,8 @@ class TrainingService {
             requestStartedAt,
             interval: interval,
             timeout: timeout,
+            hardTimeout: hardTimeout,
+            onStillGenerating: onStillGenerating,
           );
         }
         AppLogger.warning('[TrainingService] SSE attempt failed: $e');
@@ -252,48 +278,110 @@ class TrainingService {
     }
   }
 
+  /// Asks the backend whether a generation is still in flight
+  /// for this user. True/false is the backend's declared state;
+  /// null means the state is unknown (an older backend without
+  /// the endpoint, or a failed fetch) and the poll falls back to
+  /// its timeout alone.
+  Future<bool?> _generationInProgress() async {
+    try {
+      final response = await _apiService.get('/training/generation-status');
+      if (!response.isSuccess || response.data == null) return null;
+      final inProgress = response.data!['in_progress'];
+      return inProgress is bool ? inProgress : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// Polls GET /training until a training this generation produced
   /// appears: one whose id was not in [knownIds] (or, when the
   /// snapshot failed, created after [requestStartedAt]). A 401 ends
-  /// the poll at once; any other fetch failure just keeps polling
-  /// until [timeout]: the generation may still land. On timeout the
-  /// service errors with no new POST.
+  /// the poll at once. The backend generation state decides the
+  /// wait: while it declares the generation in progress the poll
+  /// keeps waiting (past [timeout], up to [hardTimeout]) and
+  /// reports [onStillGenerating] once, instead of declaring a
+  /// failure the backend has not reached; when it declares no
+  /// generation in progress and no training landed, the outcome
+  /// is known and the poll errors at once. With the state unknown
+  /// the soft [timeout] alone bounds the wait. Every error path
+  /// returns with no new POST.
   Future<ApiResponse<Training>> _pollForTraining(
     Set<String>? knownIds,
     DateTime requestStartedAt, {
     required Duration interval,
     required Duration timeout,
+    required Duration hardTimeout,
+    void Function()? onStillGenerating,
   }) async {
     _isPolling = true;
     try {
-      final deadline = DateTime.now().add(timeout);
-      while (true) {
-        if (_generationCancelled) {
-          return ApiResponse.error('Generation cancelled', cancelledStatusCode);
-        }
+      final pollStartedAt = DateTime.now();
+      var deadline = pollStartedAt.add(timeout);
+      final hardDeadline = pollStartedAt.add(hardTimeout);
+      var stillGeneratingReported = false;
+
+      Future<Training?> landedTraining() async {
         ApiResponse<List<Training>>? list;
         try {
           list = await getTrainings();
         } catch (_) {
           // fetch failure: keep polling, the training may still land
-          list = null;
+          return null;
         }
-        if (list != null) {
-          if (list.statusCode == 401) {
-            return ApiResponse.error(list.error ?? 'Not authenticated', 401);
+        if (list.statusCode == 401) {
+          throw const _PollUnauthorized();
+        }
+        if (list.isSuccess && list.data != null) {
+          for (final training in list.data!) {
+            final isNew = knownIds != null
+                ? !knownIds.contains(training.id)
+                : training.createdAt.isAfter(requestStartedAt);
+            if (isNew) return training;
           }
-          if (list.isSuccess && list.data != null) {
-            for (final training in list.data!) {
-              final isNew = knownIds != null
-                  ? !knownIds.contains(training.id)
-                  : training.createdAt.isAfter(requestStartedAt);
-              if (isNew) {
-                AppLogger.info('[TrainingService] Reattached to training ${training.id}');
-                emitEvent?.call(TrainingListChanged());
-                return ApiResponse.success(training, 200);
-              }
-            }
+        }
+        return null;
+      }
+
+      Future<ApiResponse<Training>?> landedResponse() async {
+        Training? landed;
+        try {
+          landed = await landedTraining();
+        } on _PollUnauthorized {
+          return ApiResponse.error('Not authenticated', 401);
+        }
+        if (landed == null) return null;
+        AppLogger.info('[TrainingService] Reattached to training ${landed.id}');
+        emitEvent?.call(TrainingListChanged());
+        return ApiResponse.success(landed, 200);
+      }
+
+      while (true) {
+        if (_generationCancelled) {
+          return ApiResponse.error('Generation cancelled', cancelledStatusCode);
+        }
+        final landed = await landedResponse();
+        if (landed != null) return landed;
+
+        final inProgress = await _generationInProgress();
+        if (inProgress == true) {
+          // the backend is still working: extend the wait to
+          // the hard bound and say so once, never a premature
+          // failure while the generation runs
+          deadline = hardDeadline;
+          if (!stillGeneratingReported) {
+            stillGeneratingReported = true;
+            AppLogger.info('[TrainingService] Backend still generating, keeping the poll open');
+            onStillGenerating?.call();
           }
+        } else if (inProgress == false) {
+          // known outcome: the generation ended and no training
+          // landed (one last list check closes the race with a
+          // training persisted between the two fetches)
+          final lastCheck = await landedResponse();
+          if (lastCheck != null) return lastCheck;
+          AppLogger.warning('[TrainingService] Generation ended without a training');
+          return ApiResponse.error('Failed to generate training after retries', 500);
         }
         if (DateTime.now().isAfter(deadline)) {
           AppLogger.warning('[TrainingService] Poll timed out waiting for the training');

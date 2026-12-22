@@ -1574,6 +1574,17 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
       type: _isCalibrating ? null : _type,
       onStep: _stepHandler(),
       onRetry: _retryHandler(),
+      // the stream dropped and the backend declares the
+      // generation still in progress: say so in plain words
+      // while the poll keeps waiting for the training to land
+      onStillGenerating: () {
+        if (!mounted || !_isGenerating) return;
+        _stopMessageRotation();
+        setState(() {
+          _showingRetryMessage = false;
+          _currentStepMessage = AppLocalizations.of(context).stillGenerating;
+        });
+      },
     );
 
     _stopMessageRotation();

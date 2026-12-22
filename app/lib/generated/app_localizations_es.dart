@@ -853,6 +853,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Ya se está generando un entrenamiento. Espera a que termine.';
 
   @override
+  String get stillGenerating => 'Tu entrenamiento aún se está generando...';
+
+  @override
   String get generate => 'Generar';
 
   @override

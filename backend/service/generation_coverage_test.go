@@ -647,3 +647,116 @@ func TestGenerateTrainingGateFailureFailsClosed(t *testing.T) {
 		t.Fatalf("GenerateTraining gate failure = %v, %v; want fail-closed error", training, err)
 	}
 }
+
+// judgeResidualNotes joins the residual-violation notes recorded
+// on the served attempt's judge step.
+func judgeResidualNotes(training *model.Training) string {
+	var notes []string
+	for _, step := range training.Trajectory.Steps {
+		if step.Step != string(pipeline.StepAdversarialJudge) {
+			continue
+		}
+		for _, note := range step.DM.Data().Notes {
+			if strings.Contains(note, "residual violation served") {
+				notes = append(notes, note)
+			}
+		}
+	}
+	return strings.Join(notes, "\n")
+}
+
+// countAttempts returns a progress callback counting generation
+// attempts: WRITE_COPY fires once per DAG attempt, so its count
+// is the attempt count the judge loop-back produced.
+func countAttempts(counter *atomic.Int32) func(pipeline.GenerationStep) {
+	return func(step pipeline.GenerationStep) {
+		if step == pipeline.StepWriteCopy {
+			counter.Add(1)
+		}
+	}
+}
+
+// TestGenerateTrainingJudgeMinorServesWithoutLoopBack arms the
+// minor-severity rule: a judge round whose only finding is minor
+// (session coherence) serves the first attempt at once, with the
+// residual and its severity recorded in the trajectory, and no
+// loop-back attempt runs. With an LLM-backed decision model a
+// loop-back costs a whole attempt, so a minor finding must
+// never pay for one.
+func TestGenerateTrainingJudgeMinorServesWithoutLoopBack(t *testing.T) {
+	useFakeDB(t)
+	useFakeKnowledge(t)
+
+	var attempts atomic.Int32
+	training, err := GenerateTraining(context.Background(), fakeDBOwnerID, 30, nil, "",
+		"STUBJUDGE:minor a gentle strength session", nil, false, "", nil, nil, nil, "", nil, false,
+		[]byte("raw request"), time.UTC, countAttempts(&attempts))
+	if err != nil {
+		t.Fatalf("GenerateTraining minor-only: %v", err)
+	}
+	if attempts.Load() != 1 {
+		t.Errorf("attempts = %d, want 1: a minor finding must not loop back", attempts.Load())
+	}
+	residual := judgeResidualNotes(training)
+	if !strings.Contains(residual, "session_coherence (minor") ||
+		!strings.Contains(residual, "minor findings only; served without loop-back") {
+		t.Errorf("residual notes = %q, want the minor coherence finding served without loop-back", residual)
+	}
+}
+
+// TestGenerateTrainingJudgeBlockerLoopsBackToCap arms the blocker
+// rule the minor rule must not weaken: blocker findings loop
+// back to the cap (2 loop-backs, 3 attempts) and the best
+// attempt is served at the cap with its residual recorded.
+func TestGenerateTrainingJudgeBlockerLoopsBackToCap(t *testing.T) {
+	useFakeDB(t)
+	useFakeKnowledge(t)
+
+	var attempts atomic.Int32
+	training, err := GenerateTraining(context.Background(), fakeDBOwnerID, 30, nil, "",
+		"STUBJUDGE:block a gentle strength session", nil, false, "", nil, nil, nil, "", nil, false,
+		[]byte("raw request"), time.UTC, countAttempts(&attempts))
+	if err != nil {
+		t.Fatalf("GenerateTraining blocker: %v", err)
+	}
+	if attempts.Load() != maxGenerationRetries+1 {
+		t.Errorf("attempts = %d, want %d: blocker findings loop back to the cap",
+			attempts.Load(), maxGenerationRetries+1)
+	}
+	residual := judgeResidualNotes(training)
+	if !strings.Contains(residual, "conflict_mitigation (blocker") ||
+		!strings.Contains(residual, "loop-back cap reached") {
+		t.Errorf("residual notes = %q, want the blocker finding served at the cap", residual)
+	}
+}
+
+// TestGenerateTrainingLoopBackBudgetServesBest arms the time
+// budget: once the budget is spent, a blocker finding serves
+// the best judged attempt with its residual instead of starting
+// another attempt, however many loop-backs the cap still
+// allows. The budget is shrunk to a nanosecond so the first
+// judged attempt is already over it; the first attempt still
+// runs to completion and is the one served.
+func TestGenerateTrainingLoopBackBudgetServesBest(t *testing.T) {
+	useFakeDB(t)
+	useFakeKnowledge(t)
+
+	saved := loopBackBudget
+	loopBackBudget = time.Nanosecond
+	t.Cleanup(func() { loopBackBudget = saved })
+
+	var attempts atomic.Int32
+	training, err := GenerateTraining(context.Background(), fakeDBOwnerID, 30, nil, "",
+		"STUBJUDGE:block a gentle strength session", nil, false, "", nil, nil, nil, "", nil, false,
+		[]byte("raw request"), time.UTC, countAttempts(&attempts))
+	if err != nil {
+		t.Fatalf("GenerateTraining over budget: %v", err)
+	}
+	if attempts.Load() != 1 {
+		t.Errorf("attempts = %d, want 1: no loop-back attempt may start over budget", attempts.Load())
+	}
+	residual := judgeResidualNotes(training)
+	if !strings.Contains(residual, "loop-back time budget spent; best attempt served") {
+		t.Errorf("residual notes = %q, want the budget serve recorded", residual)
+	}
+}

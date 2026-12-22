@@ -180,7 +180,8 @@ func startServiceDecisionStub() net.Listener {
 			case "noul":
 				// adversarial judge markers (cycle 023): a request
 				// carrying STUBJUDGE:block fails every judge
-				// criterion, STUBJUDGE:fail answers out of range
+				// criterion, STUBJUDGE:minor fails only the minor
+				// coherence criterion, STUBJUDGE:fail answers out of range
 				// so the judge call itself fails closed. Every
 				// other noul answer stays decisive-low. The
 				// marker logic lives in both decision stubs:
@@ -191,6 +192,12 @@ func startServiceDecisionStub() net.Listener {
 				}
 				if strings.HasPrefix(id, "judge_") && strings.Contains(req.State, "STUBJUDGE:fail") {
 					noul = 2.0
+				}
+				// STUBJUDGE:minor fails only the minor
+				// session_coherence criterion: the attempt
+				// must be served at once, with no loop-back.
+				if strings.HasPrefix(id, "judge_session_coherence") && strings.Contains(req.State, "STUBJUDGE:minor") {
+					noul = 0.9
 				}
 				answers[id] = map[string]any{"type": "noul", "noul": noul}
 			case "choice":

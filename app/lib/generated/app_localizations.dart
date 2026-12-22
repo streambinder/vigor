@@ -1650,6 +1650,12 @@ abstract class AppLocalizations {
   /// **'A training is already being generated. Please wait for it to finish.'**
   String get generationAlreadyInProgress;
 
+  /// No description provided for @stillGenerating.
+  ///
+  /// In en, this message translates to:
+  /// **'Still generating your training...'**
+  String get stillGenerating;
+
   /// No description provided for @generate.
   ///
   /// In en, this message translates to:

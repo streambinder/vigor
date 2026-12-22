@@ -27,6 +27,13 @@ class _ScriptedApiService extends AuthenticatedApiService {
   /// now, for the snapshot-failure test.
   bool serveNewTraining = false;
 
+  /// Scripted answers for GET /training/generation-status, in call
+  /// order; when exhausted, the last answer repeats. Empty means
+  /// the endpoint is unknown (older backend): the poll falls back
+  /// to its timeout alone.
+  final List<bool> generationInProgress = [];
+  int statusCalls = 0;
+
   @override
   Stream<SSEEvent> postSSE(String endpoint, {Map<String, dynamic>? body}) {
     sseCalls++;
@@ -35,6 +42,18 @@ class _ScriptedApiService extends AuthenticatedApiService {
 
   @override
   Future<ApiResponse<Map<String, dynamic>>> get(String endpoint) async {
+    if (endpoint == '/training/generation-status') {
+      statusCalls++;
+      if (generationInProgress.isEmpty) {
+        return ApiResponse.error('not found', 404);
+      }
+      final index = statusCalls - 1;
+      final inProgress = generationInProgress[
+          index < generationInProgress.length
+              ? index
+              : generationInProgress.length - 1];
+      return ApiResponse.success({'in_progress': inProgress}, 200);
+    }
     getCalls++;
     if (failFirstGet && getCalls == 1) throw StateError('snapshot failed');
     if (serveNewTraining) {
@@ -186,5 +205,90 @@ void main() {
     expect(response.isSuccess, isTrue);
     expect(response.data!.id, 't-new');
     expect(api.sseCalls, 1);
+  });
+
+  test('a generation still in progress past the soft timeout keeps '
+      'polling and delivers without a premature failure', () async {
+    final api = _ScriptedApiService();
+    final service = TrainingService(apiService: api);
+    // snapshot empty, then the training lands on a later poll
+    api.trainingLists.add([]);
+    api.trainingLists.add([]);
+    api.trainingLists.add([]);
+    api.trainingLists.add([_trainingJson('t-new')]);
+    // the backend declares the generation in progress throughout
+    api.generationInProgress.add(true);
+    var stillGeneratingCalls = 0;
+
+    final watch = Stopwatch()..start();
+    final future = service.generateTraining(
+      duration: 30,
+      pollIntervalOverride: const Duration(milliseconds: 50),
+      // the soft timeout expires long before the training lands:
+      // only the backend state may keep the poll open
+      pollTimeoutOverride: const Duration(milliseconds: 100),
+      pollHardTimeoutOverride: const Duration(seconds: 5),
+      onStillGenerating: () => stillGeneratingCalls++,
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    expect(api.sseCalls, 1);
+
+    await api.controller.close();
+    final response = await future;
+    watch.stop();
+
+    expect(response.isSuccess, isTrue);
+    expect(response.data!.id, 't-new');
+    expect(api.sseCalls, 1);
+    expect(stillGeneratingCalls, 1);
+    expect(watch.elapsed, greaterThan(const Duration(milliseconds: 100)));
+  });
+
+  test('a generation the backend declares finished with no training '
+      'landed errors at once, without waiting out the timeout', () async {
+    final api = _ScriptedApiService();
+    final service = TrainingService(apiService: api);
+    api.trainingLists.add([]);
+    api.generationInProgress.add(false);
+
+    final watch = Stopwatch()..start();
+    final future = service.generateTraining(
+      duration: 30,
+      pollIntervalOverride: const Duration(milliseconds: 10),
+      pollTimeoutOverride: const Duration(seconds: 30),
+      pollHardTimeoutOverride: const Duration(seconds: 30),
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    await api.controller.close();
+    final response = await future;
+    watch.stop();
+
+    expect(response.isSuccess, isFalse);
+    expect(response.statusCode, 500);
+    expect(api.sseCalls, 1);
+    expect(watch.elapsed, lessThan(const Duration(seconds: 5)));
+  });
+
+  test('a generation still in progress at the hard timeout errors '
+      'instead of polling forever', () async {
+    final api = _ScriptedApiService();
+    final service = TrainingService(apiService: api);
+    api.trainingLists.add([]);
+    api.generationInProgress.add(true);
+
+    final future = service.generateTraining(
+      duration: 30,
+      pollIntervalOverride: const Duration(milliseconds: 20),
+      pollTimeoutOverride: const Duration(milliseconds: 50),
+      pollHardTimeoutOverride: const Duration(milliseconds: 200),
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    await api.controller.close();
+    final response = await future;
+
+    expect(response.isSuccess, isFalse);
+    expect(response.statusCode, 500);
+    expect(api.sseCalls, 1);
+    expect(api.statusCalls, greaterThan(1));
   });
 }

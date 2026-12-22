@@ -830,6 +830,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get generationAlreadyInProgress => 'トレーニングはすでに生成中です。完了するまでお待ちください。';
 
   @override
+  String get stillGenerating => 'トレーニングをまだ生成しています...';
+
+  @override
   String get generate => '生成';
 
   @override
