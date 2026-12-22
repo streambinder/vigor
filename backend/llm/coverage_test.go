@@ -441,7 +441,7 @@ func TestNodeRunners(t *testing.T) {
 			pipeline.Strategy{Methodology: "strength"}, pipeline.MuscleTargeting{},
 			pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{},
 			nil, nil, nil, nil, nil, nil, "", NewKnowledgeTracker(), methodology, true, 45, false, "", nil, "", "", nil, 0, 0, "", nil,
-		)
+			nil)
 		if err != nil || len(result.Exercises) != 1 || result.Exercises[0].ExerciseID != "squat" {
 			t.Errorf("runExercisesNode = %+v, %v", result, err)
 		}
@@ -483,7 +483,7 @@ func TestNodeRunners(t *testing.T) {
 			pipeline.Strategy{Methodology: "circuit"}, targeting,
 			pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{},
 			work, nil, nil, nil, nil, nil, "", NewKnowledgeTracker(), circuit, false, 15, false, "", nil, "", "", nil, 5, 0, "", nil,
-		)
+			nil)
 		if err != nil {
 			t.Fatalf("runExercisesNode: %v", err)
 		}
@@ -517,7 +517,7 @@ func TestNodeRunners(t *testing.T) {
 	})
 	t.Run("exercises bad json", func(t *testing.T) {
 		installProviders(t, staticLLM("junk"))
-		if _, _, err := runExercisesNode(context.Background(), pipeline.Strategy{}, pipeline.MuscleTargeting{}, pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{}, nil, nil, nil, nil, nil, nil, "", NewKnowledgeTracker(), methodology, false, 45, false, "", nil, "", "", nil, 0, 0, "", nil); err == nil {
+		if _, _, err := runExercisesNode(context.Background(), pipeline.Strategy{}, pipeline.MuscleTargeting{}, pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{}, nil, nil, nil, nil, nil, nil, "", NewKnowledgeTracker(), methodology, false, 45, false, "", nil, "", "", nil, 0, 0, "", nil, nil); err == nil {
 			t.Error("bad JSON must fail the exercises node")
 		}
 	})

@@ -142,7 +142,7 @@ func JudgeContextFromSteps(steps []model.ModelStep) (elements []pipeline.Explici
 func (in JudgeInput) pinnedExercises() map[string]pipeline.ExplicitElement {
 	pins := make(map[string]pipeline.ExplicitElement)
 	for _, element := range in.Elements {
-		if (element.Kind == "opener" || element.Kind == "exercise") && element.ExerciseID != "" {
+		if (element.Kind == "opener" || element.Kind == "exercise" || element.Kind == "finisher") && element.ExerciseID != "" {
 			pins[element.ExerciseID] = element
 		}
 	}
@@ -390,6 +390,12 @@ var judgeCriterionSpecs = map[pipeline.JudgeCriterion]judgeCriterionSpec{
 			"finisher, exclusion, muscle or methodology, any coherent " +
 			"training program of about the requested duration adheres: " +
 			"answer no. " +
+			"An element offered as alternatives (a or b) asks for one of " +
+			"them: the state marks the chosen reading and the unchosen " +
+			"ones. An unchosen alternative present in the program as " +
+			"extra work or as a finisher is a violation, unless the " +
+			"request or the gym prompt separately asks for it in " +
+			"addition, or a separate explicit element pins it. " +
 			"An element absent with a recorded hard-floor, substitution or " +
 			"outranked reason is not a violation, and neither is an " +
 			"element the selection summary or the copy names as " +
@@ -400,7 +406,11 @@ var judgeCriterionSpecs = map[pipeline.JudgeCriterion]judgeCriterionSpec{
 		responsibleStep: string(pipeline.StepSelectExercises),
 		fix: "Include every explicit element of the request, paraphrased " +
 			"ones included, in the place and for the duration asked, and " +
-			"honor every exclusion. When an element cannot be served, " +
+			"honor every exclusion. An element offered as alternatives " +
+			"asks for one reading: keep the chosen one and remove any " +
+			"unchosen alternative programmed as extra work or finisher, " +
+			"unless the request separately asks for it in addition. " +
+			"When an element cannot be served, " +
 			"the absence must carry a recorded reason and a substitute.",
 	},
 	pipeline.CriterionCopyTruth: {
@@ -600,6 +610,13 @@ func JudgeFeedback(findings []pipeline.JudgeFinding, in JudgeInput) string {
 			". Mitigate around a pin with load, volume and rests; never " +
 			"drop it silently.\n")
 	}
+	for _, element := range in.Elements {
+		if line := alternativeRolesLine(element, in.pinnedExercises()); line != "" {
+			b.WriteString("Alternative readings stay as marked:" + line +
+				". An unchosen alternative is not free work: remove it " +
+				"unless the request separately asks for it in addition.\n")
+		}
+	}
 	b.WriteString("Coverage reservations stay booked: a fix must not drop " +
 		"a reserved muscle group from the work selection.")
 	return b.String()
@@ -641,6 +658,61 @@ func ResidualNotes(findings []pipeline.JudgeFinding) []string {
 	return notes
 }
 
+// alternativeRolesLine renders one element's alternative
+// readings with their roles: the chosen reading holds the slot,
+// the unchosen ones were offered but not asked for in addition,
+// and a reading a separate explicit element pins is separately
+// asked. Empty when the element carries no alternatives.
+func alternativeRolesLine(element pipeline.ExplicitElement, pins map[string]pipeline.ExplicitElement) string {
+	if len(element.Alternatives) == 0 {
+		return ""
+	}
+	chosenID := ""
+	if _, pinned := pins[element.ExerciseID]; pinned && element.ExerciseID != "" {
+		chosenID = element.ExerciseID
+	}
+	var unchosen, separately []string
+	chosenFromAlternative := false
+	for _, alt := range element.Alternatives {
+		label := alt.Name
+		if label == "" {
+			label = alt.Mention
+		}
+		if alt.ExerciseID != "" {
+			label += " (" + alt.ExerciseID + ")"
+		}
+		switch {
+		case alt.ExerciseID != "" && alt.ExerciseID == chosenID:
+			chosenFromAlternative = true
+		case alt.ExerciseID != "" && pins[alt.ExerciseID].ExerciseID == alt.ExerciseID:
+			separately = append(separately, label)
+		default:
+			unchosen = append(unchosen, label)
+		}
+	}
+	if chosenFromAlternative && element.Mention != "" {
+		// the first mention lost to its own alternative: it is
+		// an unchosen reading too, named by its mention.
+		unchosen = append([]string{element.Mention}, unchosen...)
+	}
+	var parts []string
+	if chosenID != "" {
+		parts = append(parts, "chosen: "+element.Name+" ("+chosenID+")")
+	} else {
+		parts = append(parts, "chosen: none")
+	}
+	if len(unchosen) > 0 {
+		parts = append(parts, "unchosen alternative, not asked for in addition: "+
+			strings.Join(unchosen, ", "))
+	}
+	if len(separately) > 0 {
+		parts = append(parts, "separately asked by another element: "+
+			strings.Join(separately, ", "))
+	}
+	return "  alternatives of the " + element.Kind + " element — " +
+		strings.Join(parts, "; ")
+}
+
 // judgeState renders the grounded state of one judging round:
 // request, gym part, profile conditions, explicit elements,
 // conflict records, pins, the program with loads and rests, and
@@ -680,6 +752,9 @@ func judgeState(in JudgeInput) string {
 				b.WriteString(", not in catalog")
 			}
 			b.WriteString("\n")
+			if line := alternativeRolesLine(element, in.pinnedExercises()); line != "" {
+				b.WriteString(line + "\n")
+			}
 		}
 	}
 	if len(in.Conflicts) > 0 {

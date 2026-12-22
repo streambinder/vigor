@@ -1194,3 +1194,42 @@ func TestCalculateDuration_BlockRestOverridesActivityRest(t *testing.T) {
 		t.Errorf("block rest priority CalculateDuration() = %d, want 140", got)
 	}
 }
+
+// A long-duration bout never gains a repeat from the scaler: its
+// duration extends instead, so one continuous bout stays one
+// bout. Short timed work keeps legitimate repeats, and a
+// protected opener block does not move at all.
+func TestSetDuration_LongBoutExtendsDurationNotRepeats(t *testing.T) {
+	tr := makeTraining("circuit", []Routine{
+		routine("work", 0, []Block{
+			{Repeats: 1, Activities: []Activity{{ExerciseID: "opener", Duration: 600}}},
+			{Repeats: 1, Rest: 180, Activities: []Activity{{ExerciseID: "bout", Duration: 635, Rest: 180}}},
+			block(2, 60, []Activity{act(0, 10, 60)}),
+		}),
+	})
+	tr.SetDurationProtected(45, map[string]bool{"opener": true})
+	blocks := tr.Routines[0].Blocks
+	if blocks[0].Repeats != 1 || blocks[0].Activities[0].Duration != 600 {
+		t.Errorf("protected opener = %+v, want 600s x1 unmoved", blocks[0])
+	}
+	if blocks[1].Repeats != 1 {
+		t.Errorf("long bout repeats = %d, want 1", blocks[1].Repeats)
+	}
+	if !tr.withinDurationBand(45 * 60) {
+		t.Errorf("duration = %d, want within the 45-minute band", tr.CalculateDuration())
+	}
+
+	// short timed sets are legitimate repeats: the scaler may
+	// still multiply a 40-second hold.
+	short := makeTraining("circuit", []Routine{
+		routine("work", 0, []Block{
+			block(1, 30, []Activity{act(40, 0, 30)}),
+			block(2, 60, []Activity{act(0, 10, 60)}),
+		}),
+	})
+	short.SetDuration(20)
+	if short.Routines[0].Blocks[0].Repeats < 2 {
+		t.Errorf("short timed block repeats = %d, want the scaler free to add repeats",
+			short.Routines[0].Blocks[0].Repeats)
+	}
+}

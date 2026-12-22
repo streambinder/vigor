@@ -8,6 +8,7 @@ import (
 	"github.com/glebarez/sqlite"
 	"github.com/google/uuid"
 	"github.com/streambinder/vigor/database"
+	"github.com/streambinder/vigor/llm"
 	"github.com/streambinder/vigor/model"
 	"gorm.io/gorm"
 )
@@ -85,15 +86,15 @@ func TestErrorBranchesCoverage(t *testing.T) {
 	}
 
 	// prompt derivation fails on each unreadable catalog in turn
-	if _, err := derivePromptParams(context.Background(), "prompt", "", nil, nil); err == nil {
+	if _, err := derivePromptParams(context.Background(), "prompt", "", nil, llm.DeclaredParams{}, nil); err == nil {
 		t.Fatal("derive without methodologies must fail")
 	}
 	bareKnowledge(t, &model.Methodology{})
-	if _, err := derivePromptParams(context.Background(), "prompt", "", nil, nil); err == nil {
+	if _, err := derivePromptParams(context.Background(), "prompt", "", nil, llm.DeclaredParams{}, nil); err == nil {
 		t.Fatal("derive without goals must fail")
 	}
 	bareKnowledge(t, &model.Methodology{}, &model.Goal{})
-	if _, err := derivePromptParams(context.Background(), "prompt", "", nil, nil); err == nil {
+	if _, err := derivePromptParams(context.Background(), "prompt", "", nil, llm.DeclaredParams{}, nil); err == nil {
 		t.Fatal("derive without muscles must fail")
 	}
 }

@@ -15,6 +15,14 @@ import (
 
 const WeightActivityDurationPerRep = 4 // NSCA/ACSM controlled tempo (2-0-2-0)
 
+// LongDurationSeconds is the activity duration at which a block
+// reads as one continuous bout rather than a timed set: duration
+// scaling extends such a block's duration instead of multiplying
+// it by another repeat. Short timed work below it (a plank hold,
+// an interval set) keeps its repeats, which are legitimate
+// programming there.
+const LongDurationSeconds = 180
+
 // max acceptable drift between generated and requested duration
 const durationTolerancePct = 0.15
 
@@ -602,6 +610,28 @@ func (t *Training) workBudget(userRequestedMinutes int) int {
 	return userRequestedMinutes*60 - t.calcIntervalDuration("warmup") - t.calcIntervalDuration("cooldown")
 }
 
+// blockHasLongDuration reports whether a block carries a
+// continuous-bout activity (see LongDurationSeconds).
+func blockHasLongDuration(b *Block) bool {
+	for _, activity := range b.Activities {
+		if activity.Duration >= LongDurationSeconds {
+			return true
+		}
+	}
+	return false
+}
+
+// blockProtected reports whether a block carries a protected
+// exercise the scaler must not move.
+func blockProtected(b *Block, protected map[string]bool) bool {
+	for _, activity := range b.Activities {
+		if protected[activity.ExerciseID] {
+			return true
+		}
+	}
+	return false
+}
+
 // scaleRepeats iteratively adjusts the given blocks' repeats ±1 to get
 // CalculateDuration() as close as possible to targetDuration seconds.
 // preserves the proportional ratio between blocks as set by the LLM:
@@ -611,7 +641,7 @@ func (t *Training) workBudget(userRequestedMinutes int) int {
 // structure can't reach the target within that, ValidateDuration will
 // reject it and trigger a retry with a better structure — or, for the
 // finer knobs below, scalePhaseRepeats/scaleFine take over.
-func (t *Training) scaleRepeats(blocks []*Block, targetDuration int) {
+func (t *Training) scaleRepeats(blocks []*Block, targetDuration int, protected map[string]bool) {
 	abs := func(x int) int {
 		if x < 0 {
 			return -x
@@ -643,8 +673,12 @@ func (t *Training) scaleRepeats(blocks []*Block, targetDuration int) {
 			for i, b := range blocks {
 				// don't scale beyond 2× the LLM-assigned repeats — if the structure
 				// can't reach the target within that, ValidateDuration will reject it
-				// and trigger a retry with a better structure
-				if b.Repeats >= 2*original[i] {
+				// and trigger a retry with a better structure. A protected
+				// block never moves, and a long-duration bout never gains
+				// a repeat: the fine scaler extends its duration instead,
+				// so one continuous bout stays one bout.
+				if b.Repeats >= 2*original[i] || blockProtected(b, protected) ||
+					blockHasLongDuration(b) {
 					continue
 				}
 				b.Repeats++
@@ -664,7 +698,7 @@ func (t *Training) scaleRepeats(blocks []*Block, targetDuration int) {
 			}
 		} else {
 			for i, b := range blocks {
-				if b.Repeats <= 1 {
+				if b.Repeats <= 1 || blockProtected(b, protected) {
 					continue
 				}
 				b.Repeats--
@@ -702,7 +736,7 @@ func (t *Training) scaleRepeats(blocks []*Block, targetDuration int) {
 
 // scaleWorkRepeats iteratively adjusts work block repeats ±1 to get
 // CalculateDuration() as close as possible to targetDuration seconds.
-func (t *Training) scaleWorkRepeats(targetDuration int) {
+func (t *Training) scaleWorkRepeats(targetDuration int, protected map[string]bool) {
 	var blocks []*Block
 	for i := range t.Routines {
 		if t.Routines[i].Type != "work" {
@@ -712,7 +746,7 @@ func (t *Training) scaleWorkRepeats(targetDuration int) {
 			blocks = append(blocks, &t.Routines[i].Blocks[j])
 		}
 	}
-	t.scaleRepeats(blocks, targetDuration)
+	t.scaleRepeats(blocks, targetDuration, protected)
 }
 
 // scalePhaseRepeats is the same greedy repeat scaling over the
@@ -732,7 +766,7 @@ func (t *Training) scalePhaseRepeats(targetDuration int) {
 			blocks = append(blocks, &t.Routines[i].Blocks[j])
 		}
 	}
-	t.scaleRepeats(blocks, targetDuration)
+	t.scaleRepeats(blocks, targetDuration, nil)
 }
 
 // withinDurationBand reports whether the computed duration falls in
@@ -771,7 +805,7 @@ func cloneRoutines(routines []Routine) []Routine {
 // both reps and duration set are left to PurgeRepsDuration
 // downstream; for emom the work knobs are no-ops by construction
 // (work is repeats x 60 s) and only the phase repeats move the total.
-func (t *Training) scaleFine(targetDuration int) {
+func (t *Training) scaleFine(targetDuration int, protected map[string]bool) {
 	abs := func(x int) int {
 		if x < 0 {
 			return -x
@@ -798,6 +832,9 @@ func (t *Training) scaleFine(targetDuration int) {
 			}
 			for bi := range t.Routines[ri].Blocks {
 				blk := &t.Routines[ri].Blocks[bi]
+				if blockProtected(blk, protected) {
+					continue
+				}
 				origBlk := original[ri].Blocks[bi]
 				switch kind {
 				case "blockRest":
@@ -908,6 +945,16 @@ func (t *Training) scaleFine(targetDuration int) {
 // userRequestedMinutes is the user's requested total duration in minutes.
 // for non-amrap methodologies, it scales block repeats to match the target duration.
 func (t *Training) SetDuration(userRequestedMinutes int) {
+	t.SetDurationProtected(userRequestedMinutes, nil)
+}
+
+// SetDurationProtected is SetDuration with protected exercises the
+// scaler never moves: an explicit opener pin keeps its asked
+// minutes and its single repeat while the work around it scales.
+// A long-duration block is never protected by identity alone —
+// it only refuses repeat increments (see LongDurationSeconds);
+// its duration still extends through the fine scaler.
+func (t *Training) SetDurationProtected(userRequestedMinutes int, protected map[string]bool) {
 	switch t.Methodology {
 	case "amrap":
 		work := max(t.workBudget(userRequestedMinutes), 60)
@@ -919,12 +966,12 @@ func (t *Training) SetDuration(userRequestedMinutes int) {
 		// structure no repeat count can land in band still gets there
 		// instead of failing ValidateDuration and retrying from scratch.
 		target := userRequestedMinutes * 60
-		t.scaleWorkRepeats(target)
+		t.scaleWorkRepeats(target, protected)
 		if !t.withinDurationBand(target) {
 			t.scalePhaseRepeats(target)
 		}
 		if !t.withinDurationBand(target) {
-			t.scaleFine(target)
+			t.scaleFine(target, protected)
 		}
 		t.Duration = t.CalculateDuration()
 	}

@@ -11,6 +11,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/lib/pq"
 	"github.com/streambinder/vigor/database"
+	"github.com/streambinder/vigor/llm"
 	"github.com/streambinder/vigor/llm/pipeline"
 	"github.com/streambinder/vigor/model"
 )
@@ -81,7 +82,7 @@ func TestGenerateTrainingPromptDeriveCoverage(t *testing.T) {
 			insertProficiency(t, db, userID, uuid.New(), muscle, 10, time.Now())
 		}
 	}
-	derivation, err := derivePromptParams(context.Background(), "a gentle strength session", "", nil, nil)
+	derivation, err := derivePromptParams(context.Background(), "a gentle strength session", "", nil, llm.DeclaredParams{}, nil)
 	if err != nil {
 		t.Fatalf("derivePromptParams: %v", err)
 	}

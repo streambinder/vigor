@@ -396,7 +396,7 @@ func TestFeedbackReservationAndCompensationFilters(t *testing.T) {
 		pipeline.ExerciseSelection{},
 		[]pipeline.ReservationRecord{{Muscle: "chest", Reason: "coverage"}},
 		pool, nil, nil, nil, 1, 0, map[string]bool{"legs": true},
-	)
+		nil)
 	if len(selection.Exercises) != 1 || selection.Exercises[0].ExerciseID != "chest-fly" || !records[0].Filled {
 		t.Fatalf("rest-filtered reservation = %+v records %+v", selection, records)
 	}
@@ -418,7 +418,7 @@ func TestFeedbackReservationAndCompensationFilters(t *testing.T) {
 		selection,
 		[]pipeline.ReservationRecord{{Muscle: "legs", Reason: "challenge-emphasis"}},
 		emphasisPool, nil, nil, nil, 3, 0, nil,
-	)
+		nil)
 	if records[0].Filled || len(got.Exercises) != 3 || got.Exercises[2].ExerciseID != "crunch" {
 		t.Fatalf("emphasis broke coverage at cap: selection %+v records %+v", got, records)
 	}
@@ -435,7 +435,7 @@ func TestFeedbackReservationAndCompensationFilters(t *testing.T) {
 	}
 	got, compensations, injected := compensateConstraints(
 		selection, removed, targeting, pool, nil, nil, nil, 2, map[string]bool{"legs": true},
-	)
+		nil)
 	if len(compensations) != 1 || compensations[0].Kind != "reallocation" ||
 		compensations[0].Muscle != "back" || injected["back"] != "pull-up" {
 		t.Fatalf("rest compensation = %+v injected %v selection %+v", compensations, injected, got)
@@ -760,7 +760,7 @@ func TestEmphasisExtraSlotOnJevPrimary(t *testing.T) {
 		{ExerciseID: "crunch", Phase: "work"},
 		{ExerciseID: "lying-femoral", Phase: "work"},
 	}}
-	got, records, _ := applyReservation(selection, plan, pool, nil, nil, nil, 8, 6, nil)
+	got, records, _ := applyReservation(selection, plan, pool, nil, nil, nil, 8, 6, nil, nil)
 	byID := map[string]model.Exercise{}
 	for _, ex := range pool {
 		byID[ex.ID] = ex
@@ -793,7 +793,7 @@ func TestEmphasisExtraSlotOnJevPrimary(t *testing.T) {
 
 	// A selection already carrying two chest-primary exercises
 	// fills the extra slot by coverage, with no swap.
-	got, records, _ = applyReservation(got, plan, pool, nil, nil, nil, 8, 6, nil)
+	got, records, _ = applyReservation(got, plan, pool, nil, nil, nil, 8, 6, nil, nil)
 	for _, record := range records {
 		if record.Extra && (!record.Filled || record.Note != "extra slot covered by the selection") {
 			t.Fatalf("covered extra record = %+v", record)
@@ -859,12 +859,12 @@ func TestEmphasisExtraSlotDoubleStrongerThanSingle(t *testing.T) {
 		}
 	}
 	_, records, _ := applyReservation(selection, planFor("challenge-emphasis"),
-		pool, nil, nil, nil, 3, 3, nil)
+		pool, nil, nil, nil, 3, 3, nil, nil)
 	if records[3].Filled {
 		t.Fatalf("single zero displaced a Jev primary: %+v", records[3])
 	}
 	got, records, _ := applyReservation(selection, planFor("challenge-primary"),
-		pool, nil, nil, nil, 3, 3, nil)
+		pool, nil, nil, nil, 3, 3, nil, nil)
 	if !records[3].Filled || records[3].ExerciseID != "close-grip-press" {
 		t.Fatalf("double zero extra slot = %+v, want guaranteed fill", records[3])
 	}
@@ -1064,7 +1064,7 @@ func TestEmphasisProtectedFromPrimaryRepair(t *testing.T) {
 	}
 	got, _ := ensureJevPrimaryCoverage(selection,
 		map[string]float64{"chest": 1.8, "legs": 1.7},
-		pool, nil, false, nil, nil, 3, protected)
+		pool, nil, false, nil, nil, 3, protected, nil)
 	if count := primaryExerciseCount(got, byID, "chest"); count != 2 {
 		t.Fatalf("chest primary exercises after repair = %d, want 2 (%+v)", count, got.Exercises)
 	}
@@ -1072,7 +1072,7 @@ func TestEmphasisProtectedFromPrimaryRepair(t *testing.T) {
 	// for the legs primary and undoes the extra slot.
 	unprotected, _ := ensureJevPrimaryCoverage(selection,
 		map[string]float64{"chest": 1.8, "legs": 1.7},
-		pool, nil, false, nil, nil, 3, nil)
+		pool, nil, false, nil, nil, 3, nil, nil)
 	if count := primaryExerciseCount(unprotected, byID, "chest"); count != 1 {
 		t.Fatalf("unprotected chest exercises = %d, want 1 (repair undoes the slot)", count)
 	}
