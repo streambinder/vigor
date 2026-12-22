@@ -1,5 +1,5 @@
 {
-  "name": "Encolhimento de ombros na máquina de alavanca",
+  "name": "Máquina de encolhimento de ombros",
   "instructions": [
     "Ajuste a altura do assento e posicione-se na máquina de alavanca com as costas contra a almofada.",
     "Segure as manoplas com pegada por cima e mantenha os braços retos.",
@@ -7,10 +7,11 @@
     "Segure a contração no topo por um momento, depois controle a descida ao baixar lentamente os ombros de volta à posição inicial."
   ],
   "aliases": [
-    "máquina encolhimento"
+    "máquina encolhimento",
+    "Encolhimento de ombros na máquina de alavanca"
   ],
   "sourceHash": {
-    "name": "e6ff648503ee9373eaf25a292cc125bb6d3c60d03a27ec9cbb42dc4a59b0d438",
+    "name": "a6bf0492cab9ad82298483dd57d0da911181380af9d93fb41f388f9c7dd83309",
     "instructions": "6ad98857a7bc21642caeae6e077242358b3b4bd155a3c546ae90518e0233ceb3"
   }
 }

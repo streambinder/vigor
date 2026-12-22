@@ -1,17 +1,20 @@
 {
-  "name": "Lever Crunch sitzend",
+  "name": "Abdominal-Crunch-Maschine (sitzend)",
   "instructions": [
-    "Setze dich auf die Hebelmaschine mit deinem Rücken gegen das Polster und deinen Füßen flach auf dem Boden.",
-    "Greife die Griffe oder lege deine Hände zur Unterstützung auf die Seitenpolster.",
-    "Spanne deine Abs an und lehne dich langsam zurück, wobei du das Polster mit dir bewegen lässt.",
-    "Sobald dein Oberkörper in einem 45-Grad-Winkel ist, atme aus, während du deine Abs kontrahierst und nach vorne crunchst, wobei du deine Brust zu deinen Knien bringst.",
-    "Mache oben eine Pause für einen Moment, löse dann langsam und kehre zur Startposition zurück."
+    "Stelle die Sitzhöhe und die Position des Brustpolsters für mehr Komfort ein.",
+    "Setze dich auf die Maschine mit deinem Rücken gegen das Brustpolster und deinen Füßen flach auf dem Boden.",
+    "Greife die Griffe oder die Seitenstangen für Stabilität.",
+    "Spanne deine Abs an und lehne dich langsam zurück, wobei du das Brustpolster mit dir bewegen lässt.",
+    "Mache eine Pause für einen Moment bei maximaler Kontraktion und spüre die Spannung in deinen Abs.",
+    "Atme aus, während du langsam zur Startposition zurückkehrst, deine Abs kontrahierst und dich wieder hochziehst."
   ],
   "aliases": [
-    "Maschine sitzend Crunch"
+    "Maschine sitzend Crunch",
+    "Lever Crunch sitzend (Brustpolster)",
+    "Lever Crunch sitzend"
   ],
   "sourceHash": {
-    "name": "fb961f650fa8327a06a2613aced9e7d636e62884dfebc6fbb8b5c0bc6fa33606",
-    "instructions": "e3dbccd94f441285c44343ba419e0f32409fb52cb7908c37d6e6002820074dc8"
+    "name": "5d68cfd356abc8e5b8a00480fa3e580eeac392a7fe7bd9dea1a17b86e48c515b",
+    "instructions": "93678d840892fa3c6d24f6483f0ba158ec6d3cc4401c2917ff614e4c6716730f"
   }
 }

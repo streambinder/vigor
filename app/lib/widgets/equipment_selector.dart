@@ -10,6 +10,7 @@ import 'adaptive/adaptive.dart';
 class EquipmentSelector extends StatefulWidget {
   final List<String> selected;
   final ValueChanged<List<String>> onChanged;
+
   /// called when equipment data loads, exposing which items are weighted
   final ValueChanged<Set<String>>? onWeightedModifiersLoaded;
 
@@ -52,9 +53,23 @@ class _EquipmentSelectorState extends State<EquipmentSelector> {
     setState(() {
       _loading = false;
       if (response.isSuccess && response.data != null) {
-        _allEquipment = response.data!..sort((a, b) => a.id.compareTo(b.id));
+        _allEquipment = response.data!
+          ..sort((a, b) {
+            // dedicated machines group under their generic parent
+            final groupA = a.parent.isEmpty ? a.id : a.parent;
+            final groupB = b.parent.isEmpty ? b.id : b.parent;
+            final byGroup = groupA.compareTo(groupB);
+            if (byGroup != 0) return byGroup;
+            if (a.parent.isEmpty != b.parent.isEmpty) {
+              return a.parent.isEmpty ? -1 : 1;
+            }
+            return a.id.compareTo(b.id);
+          });
         // notify parent about weighted modifiers
-        final weighted = _allEquipment!.where((e) => e.isWeighted).map((e) => e.id).toSet();
+        final weighted = _allEquipment!
+            .where((e) => e.isWeighted)
+            .map((e) => e.id)
+            .toSet();
         widget.onWeightedModifiersLoaded?.call(weighted);
       } else {
         _error = response.error ?? 'Failed to load equipment';
@@ -67,11 +82,18 @@ class _EquipmentSelectorState extends State<EquipmentSelector> {
     if (_searchQuery.isEmpty) return _allEquipment!;
     final query = _searchQuery.toLowerCase();
     final l10n = AppLocalizations.of(context);
-    return _allEquipment!.where((e) =>
-      e.id.toLowerCase().contains(query) ||
-      KnowledgeLabels.equipmentLabel(e.id, l10n).toLowerCase().contains(query) ||
-      e.aliases.any((a) => a.toLowerCase().contains(query)),
-    ).toList();
+    return _allEquipment!
+        .where(
+          (e) =>
+              e.id.toLowerCase().contains(query) ||
+              KnowledgeLabels.equipmentLabel(
+                e.id,
+                l10n,
+              ).toLowerCase().contains(query) ||
+              e.names.values.any((n) => n.toLowerCase().contains(query)) ||
+              e.aliases.any((a) => a.toLowerCase().contains(query)),
+        )
+        .toList();
   }
 
   void _toggle(String equipment) {
@@ -141,7 +163,9 @@ class _EquipmentSelectorState extends State<EquipmentSelector> {
 
     final filtered = _filteredEquipment;
     final selectedSet = Set<String>.from(widget.selected);
-    final allVisibleSelected = filtered.isNotEmpty && filtered.every((e) => selectedSet.contains(e.id));
+    final allVisibleSelected =
+        filtered.isNotEmpty &&
+        filtered.every((e) => selectedSet.contains(e.id));
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -168,7 +192,9 @@ class _EquipmentSelectorState extends State<EquipmentSelector> {
                   size: 20,
                   color: VigorColors.indigo,
                 ),
-                tooltip: allVisibleSelected ? l10n.noEquipment : l10n.addAllEquipment,
+                tooltip: allVisibleSelected
+                    ? l10n.noEquipment
+                    : l10n.addAllEquipment,
               ),
             ],
           ),
@@ -200,13 +226,19 @@ class _EquipmentSelectorState extends State<EquipmentSelector> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         if (isSelected) ...[
-                          const Icon(Icons.check, size: 12, color: Colors.white),
+                          const Icon(
+                            Icons.check,
+                            size: 12,
+                            color: Colors.white,
+                          ),
                           const SizedBox(width: 4),
                         ],
                         Text(
                           label,
                           style: VigorTypography.caption.copyWith(
-                            color: isSelected ? Colors.white : VigorColors.textPrimary(context),
+                            color: isSelected
+                                ? Colors.white
+                                : VigorColors.textPrimary(context),
                           ),
                         ),
                       ],
@@ -217,7 +249,9 @@ class _EquipmentSelectorState extends State<EquipmentSelector> {
                     selectedColor: VigorColors.indigo,
                     visualDensity: VisualDensity.compact,
                     materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    padding: const EdgeInsets.symmetric(horizontal: VigorSpacing.xs),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: VigorSpacing.xs,
+                    ),
                   );
                 }).toList(),
               ),

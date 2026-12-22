@@ -1,16 +1,20 @@
 {
-  "name": "Hack squat",
+  "name": "Máquina hack squat",
   "instructions": [
-    "Posicione os ombros sob as almofadas da máquina de hack squat com as costas retas encostadas na almofada.",
-    "Coloque os pés na plataforma afastados na largura dos ombros.",
-    "Abaixe dobrando os joelhos e os quadris, empurrando os joelhos para fora sobre os dedos dos pés.",
-    "Empurre pelos calcanhares para voltar à posição inicial."
+    "Ajuste a máquina de trenó para uma posição confortável para a sua altura.",
+    "Fique de pé com os pés afastados na largura dos ombros sobre a plataforma, com as pontas ligeiramente voltadas para fora, e segure nas pegas ou barras para estabilidade.",
+    "Abaixe o corpo dobrando os joelhos e os quadris, empurrando os joelhos para fora sobre os dedos dos pés e mantendo as costas retas, o peito elevado e o abdômen contraído.",
+    "Continue a baixar até que as coxas estejam paralelas ao chão ou ligeiramente abaixo.",
+    "Faça uma breve pausa e depois empurre pelos calcanhares para elevar o corpo de volta à posição inicial."
   ],
   "aliases": [
-    "hack agachamento"
+    "hack agachamento",
+    "Hack Squat no Trenó",
+    "trenó hack agachamento",
+    "Hack squat"
   ],
   "sourceHash": {
-    "name": "390440166430f19f26b8e8ea0f52b08fc3ca28daf2f09ba19e712235628dcd18",
-    "instructions": "426aa6407a6cb925f93f0702a2adb5f1be93fa8d462d0c2f85747d3a8c9cfeae"
+    "name": "d0a9cd8fc1161c8dce58f90d8ebef780c88f54267ea7556d8a2cca39d34a3998",
+    "instructions": "400d992e25210080636c941b8093873017fbf0c62e4e60a9b8d1bda9ce018971"
   }
 }

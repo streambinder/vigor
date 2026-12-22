@@ -1,5 +1,5 @@
 {
-  "name": "Laufen auf dem Laufband",
+  "name": "Laufband (Laufen)",
   "instructions": [
     "Stelle die Geschwindigkeit des Laufbands auf ein angenehmes Lauftempo ein",
     "Steige auf das sich bewegende Band und finde deinen Schritt",
@@ -9,7 +9,8 @@
     "Verlangsame zu Gehen, um abzukühlen, bevor du stoppst"
   ],
   "sourceHash": {
-    "name": "421ec1547f50a2011808bcdada9808b9948a12d76fc78d937a770850767fcf08",
+    "name": "16a70e99c2642f0df49f43b133776de503ab5a6af97711d2d9458167f8aed548",
     "instructions": "70ac52fa28fc5f85e30d8605ec92908790b3b023cad8a04fa03631ad5df41cf0"
-  }
+  },
+  "aliases": ["Laufen auf dem Laufband"]
 }

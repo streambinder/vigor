@@ -1,5 +1,5 @@
 {
-  "name": "床での腹斜筋クランチ",
+  "name": "腹斜筋クランチ",
   "instructions": [
     "仰向けに横になり、膝を曲げて足を床に平らに置く。",
     "手を頭の後ろに置くか、胸の前で交差させる。",
@@ -8,10 +8,12 @@
     "反対側でも繰り返し、各レップで交互に行う。"
   ],
   "aliases": [
-    "オブリーク クランチ フロア"
+    "オブリーク クランチ フロア",
+    "腹斜筋クランチ V. 2",
+    "床での腹斜筋クランチ"
   ],
   "sourceHash": {
-    "name": "39d0787881e03d9fd6b92aae6bd9fe1bd601cc50ebca9a7bd2a2d8c1cd10cceb",
+    "name": "ddabdf0fbf359cb520d1a6b38bfeacf4956218c5d2b1e1af8aa8ee5879e30145",
     "instructions": "63cfe3fc333fb6c3f2a5e2b78040f3c1c4ce5e7b31773a8d19589481e50e5539"
   }
 }

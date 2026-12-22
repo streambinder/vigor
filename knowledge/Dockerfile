@@ -10,8 +10,8 @@ COPY knowledge/go.mod knowledge/go.sum ./
 COPY backend/go.mod backend/go.sum ../backend/
 RUN go mod download
 COPY backend ../backend/
-COPY knowledge/main.go ./
-RUN CGO_ENABLED=0 go build -o bootstrap main.go
+COPY knowledge/main.go knowledge/equipment_catalog.go ./
+RUN CGO_ENABLED=0 go build -o bootstrap .
 
 FROM python:3.15.2-slim-bookworm AS animations-builder
 WORKDIR /build

@@ -1,22 +1,14 @@
 {
   "id": "lever-standing-calf-raise",
-  "name": "Lever Standing Calf Raise",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Standing Calf Raise Machine",
+  "equipment": ["standing calf raise machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "legs"
-  ],
-  "movementPattern": [
-    "Isolation"
-  ],
+  "muscles": ["legs"],
+  "movementPattern": ["Isolation"],
   "mechanic": "isolation",
   "force": "push",
-  "primaryMuscles": [
-    "legs"
-  ],
+  "primaryMuscles": ["legs"],
   "secondaryMuscles": [],
   "instructions": [
     "Adjust the machine to your height and stand with your feet shoulder-width apart.",
@@ -26,5 +18,6 @@
   ],
   "difficulty": 35,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever Standing Calf Raise"]
 }

@@ -7,9 +7,7 @@
     "Fai una pausa per un momento in alto, poi lentamente abbassa la parte superiore del corpo e torna alla posizione di partenza",
     "Ripeti per il numero di ripetizioni desiderato"
   ],
-  "aliases": [
-    "mezzo seduta su"
-  ],
+  "aliases": ["mezzo seduta su", "Quarter Sit-Up"],
   "sourceHash": {
     "name": "c71090e5760683bfe51d2386bb3d20748218664e02343a79097e80a9a616e51e",
     "instructions": "0b35ce3e053ca20d33d9f1af123d951b65ff2facf0e4c15adcc886cc9e7c2704"

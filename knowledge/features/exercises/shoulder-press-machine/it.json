@@ -1,16 +1,22 @@
 {
   "name": "Shoulder press",
   "instructions": [
-    "Siediti nella shoulder press con le maniglie all'altezza delle spalle.",
-    "Contrai il core e contrai i glutei.",
-    "Spingi le maniglie dritte verso l'alto sopra la testa.",
-    "Abbassa in modo controllato, mantieni il core contratto."
+    "Regola l'altezza del sedile e dello schienale della macchina a leva in una posizione comoda.",
+    "Siediti con la schiena contro lo schienale e i piedi piatti sul pavimento, contrai il core e contrai i glutei.",
+    "Afferra le maniglie con presa prona, leggermente più larghe della larghezza delle spalle.",
+    "Spingi le maniglie verso l'alto e in avanti finché le braccia sono completamente distese ma non bloccate.",
+    "Fai una breve pausa in alto, poi abbassa lentamente le maniglie fino alla posizione di partenza."
   ],
   "aliases": [
-    "spalla spinta macchina"
+    "spalla spinta macchina",
+    "Shoulder press alla macchina a leva",
+    "macchina spalla spinta",
+    "Shoulder press alla macchina a leva V. 3",
+    "Military press a leva",
+    "macchina militare spinta"
   ],
   "sourceHash": {
     "name": "6af5a85e6caf01bba7d9cba468de4c653080007bc56ba153ca36fe5b81e12f7a",
-    "instructions": "8eecac8907f397894fb7780b1bcade01536722432613e61dfacf0f330a206f95"
+    "instructions": "aec0deabeabd7230aa63e9f61ef50d782d84a7ee4386bfb59d49468a74c34c2f"
   }
 }

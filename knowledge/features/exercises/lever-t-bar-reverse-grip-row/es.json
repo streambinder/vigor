@@ -1,17 +1,21 @@
 {
-  "name": "Remo en barra T en máquina de palanca con agarre inverso",
+  "name": "Máquina de remo en barra T (agarre inverso)",
   "instructions": [
-    "Ajusta la altura del asiento y colócate en la máquina con el pecho erguido contra la almohadilla y los pies planos en el suelo.",
+    "Ajusta la altura del asiento y la posición de la plataforma para los pies en la máquina de palanca.",
+    "Siéntate en la máquina con el pecho contra la almohadilla y los pies planos en la plataforma.",
     "Agarra los agarres con agarre prono, ligeramente más ancho que a la anchura de los hombros.",
-    "Mantén la espalda recta y activa el core.",
+    "Mantén la espalda recta, el pecho erguido y activa el core.",
     "Tira de los agarres hacia el pecho, apretando los omóplatos.",
-    "Haz una pausa un momento arriba del movimiento, luego suelta lentamente y extiende los brazos de vuelta a la posición inicial."
+    "Haz una pausa un momento arriba, luego suelta lentamente y extiende los brazos de vuelta a la posición inicial."
   ],
   "aliases": [
-    "máquina t barra inverso agarre remo"
+    "máquina t barra inverso agarre remo",
+    "Remo en barra T inverso en máquina de palanca",
+    "máquina inverso t barra remo",
+    "Remo en barra T en máquina de palanca con agarre inverso"
   ],
   "sourceHash": {
-    "name": "3ea95fe1cd1c468a6b2902a6626b24f97a160b43c3bc420883f17e72e1f344b4",
-    "instructions": "816ad9054616eae5acc901ed943cce0a1ed5ee7f50d8499d0a26d1f6092945b2"
+    "name": "c78f9a894ba38de2071b4205ac6754b921ad17c6e1070b461ad641c712a3a4aa",
+    "instructions": "33214004ada65f6623ae3fec75ca56c128875b429f287cf99e6a228078c1dc9e"
   }
 }

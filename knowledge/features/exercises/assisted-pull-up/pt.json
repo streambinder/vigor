@@ -1,5 +1,5 @@
 {
-  "name": "Barra fixa pronada assistida",
+  "name": "Máquina de barra fixa pronada assistida",
   "instructions": [
     "Ajuste a máquina para as configurações de peso e altura desejadas.",
     "Segure as manoplas com pegada por cima, um pouco mais afastadas que a largura dos ombros.",
@@ -8,10 +8,13 @@
     "Faça uma pausa por um momento no topo, depois lentamente desça o corpo de volta com controle total à posição inicial."
   ],
   "aliases": [
-    "assistido puxada cima"
+    "assistido puxada cima",
+    "Máquina de barra fixa pronada assistida",
+    "assistido puxada cima máquina",
+    "Barra fixa pronada assistida"
   ],
   "sourceHash": {
-    "name": "c30a0b508cb330a107280929ebee3aee14db7b796b92799f183fa668726c7011",
+    "name": "1d14958b72fa19a8529815792031d245f48b5bea61d175039e47d0f24bc4cf67",
     "instructions": "7c434e781260372788766bdd94402213a950178674b7162fed5ac55d23fb53ab"
   }
 }

@@ -1,26 +1,15 @@
 {
   "id": "lever-hip-extension-v-2",
-  "name": "Lever Hip Extension V. 2",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Hip Extension Machine",
+  "equipment": ["hip extension machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "glutes",
-    "legs"
-  ],
-  "movementPattern": [
-    "Hinge"
-  ],
+  "muscles": ["glutes", "legs"],
+  "movementPattern": ["Hinge"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "glutes"
-  ],
-  "secondaryMuscles": [
-    "legs"
-  ],
+  "primaryMuscles": ["glutes"],
+  "secondaryMuscles": ["legs"],
   "instructions": [
     "Adjust the machine to fit your body and sit on it with your back against the backrest",
     "Place your feet on the footrests and grip the handles for stability",
@@ -30,5 +19,6 @@
   ],
   "difficulty": 35,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever Hip Extension V. 2"]
 }

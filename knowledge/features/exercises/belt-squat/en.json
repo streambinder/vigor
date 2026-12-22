@@ -1,27 +1,15 @@
 {
   "id": "belt-squat",
-  "name": "Belt Squat",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Belt Squat Machine",
+  "equipment": ["belt squat machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "legs",
-    "glutes"
-  ],
-  "movementPattern": [
-    "Squat"
-  ],
+  "muscles": ["legs", "glutes"],
+  "movementPattern": ["Squat"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "legs"
-  ],
-  "secondaryMuscles": [
-    "glutes",
-    "core"
-  ],
+  "primaryMuscles": ["legs"],
+  "secondaryMuscles": ["glutes", "core"],
   "instructions": [
     "Attach the belt to the weight stack around your hips.",
     "Stand on the platforms with your feet wide, keeping your chest up and core braced.",
@@ -30,5 +18,6 @@
   ],
   "difficulty": 55,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Belt Squat"]
 }

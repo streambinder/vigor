@@ -1,5 +1,5 @@
 {
-  "name": "Remo unilateral en máquina de palanca",
+  "name": "Máquina de remo sentado (unilateral)",
   "instructions": [
     "Ajusta la altura del asiento y colócate de frente a la máquina.",
     "Agarra los agarres con agarre prono, mantén la espalda recta y el pecho erguido.",
@@ -7,7 +7,8 @@
     "Haz una pausa un momento en el punto máximo del movimiento, luego suelta lentamente y extiende los brazos de vuelta a la posición inicial, controlando el regreso."
   ],
   "sourceHash": {
-    "name": "ac11ddb23a1282d3f589b9156383ba00c9c8e88edc9166a330b1762c20729d63",
+    "name": "1177d743a053133f398ff4fa3fcd59d1ffd5e64a8fd9d326421f47d21c146799",
     "instructions": "c218c96a0c2c031bd28c46e018e1412e176a8c1a527e444f47de5eb21a165577"
-  }
+  },
+  "aliases": ["Remo unilateral en máquina de palanca"]
 }

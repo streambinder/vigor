@@ -1,26 +1,15 @@
 {
   "id": "alternate-lateral-pulldown",
   "name": "Alternate Lateral Pulldown",
-  "equipment": [
-    "cable"
-  ],
+  "equipment": ["cable lat pulldown machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back",
-    "arms"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back", "arms"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["arms"],
   "instructions": [
     "Sit on the cable machine with your back straight and feet flat on the ground.",
     "Grasp the handles with an overhand grip, slightly wider than shoulder-width apart.",

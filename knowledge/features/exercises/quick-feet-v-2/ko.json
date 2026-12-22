@@ -1,5 +1,5 @@
 {
-  "name": "퀵 피트 V. 2",
+  "name": "퀵 피트",
   "instructions": [
     "발을 어깨너비로 벌린 상태로 서고 팔을 몸 옆에 두세요",
     "제자리에서 달리는 것처럼 발을 빠르게 위아래로 움직이기 시작하세요",
@@ -7,7 +7,8 @@
     "원하는 시간 또는 반복 횟수만큼 계속하세요"
   ],
   "sourceHash": {
-    "name": "32e6976a8df6f726c850b890d42d3ead9014495b5618cda2cd8c23a35954cd41",
+    "name": "7f761d20998110abe41c4e89cbe6f786d767c9a7fa86c8357cf219fcd8c0ffbc",
     "instructions": "270306fef05f02352bd4b459526d92c06bb976abb1962b896f21540f385ce0c9"
-  }
+  },
+  "aliases": ["퀵 피트 V. 2"]
 }

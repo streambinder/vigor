@@ -1,5 +1,5 @@
 {
-  "name": "Apertura inversa sentado en máquina de palanca (agarre paralelo)",
+  "name": "Máquina de deltoides posterior (agarre paralelo)",
   "instructions": [
     "Ajusta la altura del asiento y colócate en la máquina con el pecho contra la almohadilla y los pies planos en el suelo.",
     "Agarra los agarres con un agarre paralelo, palmas enfrentadas, y mantén los brazos ligeramente flexionados.",
@@ -7,10 +7,11 @@
     "Haz una pausa un momento en la contracción máxima, luego inhala y vuelve lentamente a la posición inicial, controlando el estiramiento en el regreso."
   ],
   "aliases": [
-    "máquina sentado inverso aperturas paralelo agarre"
+    "máquina sentado inverso aperturas paralelo agarre",
+    "Apertura inversa sentado en máquina de palanca (agarre paralelo)"
   ],
   "sourceHash": {
-    "name": "11ff722badc3fae36394f004c306fe8c4329748c6aab6e541edcf2237569a9cf",
+    "name": "fe9f23aa61ec951039ac44b8b46aab0e33936f0f9d9cea60a5cd241b31217fca",
     "instructions": "da550ac40cdb58107e7eaba83d1f3cc734addd5e319fda2fbec62b18d604a037"
   }
 }

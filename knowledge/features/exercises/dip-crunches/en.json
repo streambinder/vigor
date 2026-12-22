@@ -1,22 +1,14 @@
 {
   "id": "dip-crunches",
   "name": "Dip Crunches",
-  "equipment": [
-    "dip bars"
-  ],
+  "equipment": ["dip station"],
   "type": "bodyweight",
   "flags": [],
-  "muscles": [
-    "core"
-  ],
-  "movementPattern": [
-    "Core"
-  ],
+  "muscles": ["core"],
+  "movementPattern": ["Core"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "core"
-  ],
+  "primaryMuscles": ["core"],
   "secondaryMuscles": [],
   "instructions": [
     "Support your body on dip bars with arms extended",
@@ -27,7 +19,5 @@
   "difficulty": 50,
   "is_mobility": false,
   "mode": "reps",
-  "aliases": [
-    "dip crunch"
-  ]
+  "aliases": ["dip crunch"]
 }

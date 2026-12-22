@@ -1,5 +1,5 @@
 {
-  "name": "Rematore da seduto alternato a leva con presa stretta",
+  "name": "Macchina per rematore da seduto (alternato, presa stretta)",
   "instructions": [
     "Regola l'altezza del sedile e la posizione della pedana poggiapiedi per garantire un allineamento corretto.",
     "Siediti sulla macchina con la schiena dritta, i piedi piatti sulla pedana poggiapiedi, il petto alto e le spalle indietro.",
@@ -9,10 +9,11 @@
     "Controlla il ritorno riportando lentamente la maniglia alla posizione di partenza, poi ripeti con l'altro lato, alternando i lati."
   ],
   "aliases": [
-    "macchina alternato stretto presa seduto rematore"
+    "macchina alternato stretto presa seduto rematore",
+    "Rematore da seduto alternato a leva con presa stretta"
   ],
   "sourceHash": {
-    "name": "9b561d9b069b1ec2d00e18f40fc78f59b8f91a1645bcd39add9f234606c7cf88",
+    "name": "f111901c4c6506f97ff2fd6b05044d2070252f997b555b7fdef19181c3d53849",
     "instructions": "e0195088a957b104d0405dd3a1d60d86530d41036ae82133f3992ef06b5b9d9c"
   }
 }

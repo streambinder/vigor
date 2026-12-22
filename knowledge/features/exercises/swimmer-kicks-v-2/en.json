@@ -1,24 +1,15 @@
 {
   "id": "swimmer-kicks-v-2",
-  "name": "Swimmer Kicks V. 2",
+  "name": "Swimmer Kicks",
   "equipment": [],
   "type": "bodyweight",
   "flags": [],
-  "muscles": [
-    "legs",
-    "glutes"
-  ],
-  "movementPattern": [
-    "Core"
-  ],
+  "muscles": ["legs", "glutes"],
+  "movementPattern": ["Core"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "legs"
-  ],
-  "secondaryMuscles": [
-    "glutes"
-  ],
+  "primaryMuscles": ["legs"],
+  "secondaryMuscles": ["glutes"],
   "instructions": [
     "Lie face down on a mat with your arms extended overhead",
     "Engage your core and lift your chest and legs off the ground simultaneously",
@@ -28,5 +19,6 @@
   ],
   "difficulty": 45,
   "is_mobility": false,
-  "mode": "either"
+  "mode": "either",
+  "aliases": ["Swimmer Kicks V. 2"]
 }

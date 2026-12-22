@@ -1,5 +1,5 @@
 {
-  "name": "Dips triceps à levier prise en pronation",
+  "name": "Machine à dips assise (prise en pronation)",
   "instructions": [
     "Réglez la machine à la hauteur appropriée et fixez votre corps en position.",
     "Saisissez les poignées avec une prise en pronation et placez votre corps de façon à ce que vos bras soient complètement tendus.",
@@ -8,10 +8,11 @@
     "Faites une pause un instant, puis repoussez-vous jusqu'à la position de départ en tendant les coudes."
   ],
   "aliases": [
-    "machine pronation triceps dips"
+    "machine pronation triceps dips",
+    "Dips triceps à levier prise en pronation"
   ],
   "sourceHash": {
-    "name": "2270980e3966c550efa8247feae32840622ef6c6197f92ed500697111fc15042",
+    "name": "e635c00688a0caa534cdf2e3c01f4e9d8278c1811f22b895f59d6350b02ff542",
     "instructions": "2c88ccb524f480222a9fa1d87f9129a16da138871efb2cdd357c2fe203577df8"
   }
 }

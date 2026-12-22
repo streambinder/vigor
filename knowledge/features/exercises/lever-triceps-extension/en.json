@@ -1,22 +1,14 @@
 {
   "id": "lever-triceps-extension",
-  "name": "Lever Triceps Extension",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Triceps Extension Machine",
+  "equipment": ["triceps extension machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "arms"
-  ],
-  "movementPattern": [
-    "Isolation"
-  ],
+  "muscles": ["arms"],
+  "movementPattern": ["Isolation"],
   "mechanic": "isolation",
   "force": "push",
-  "primaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["arms"],
   "secondaryMuscles": [],
   "instructions": [
     "Adjust the seat height and position yourself on the machine with your back against the pad.",
@@ -26,5 +18,6 @@
   ],
   "difficulty": 35,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever Triceps Extension"]
 }

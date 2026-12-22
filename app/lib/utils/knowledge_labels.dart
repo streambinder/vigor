@@ -1,8 +1,22 @@
 import '../generated/app_localizations.dart';
+import '../models/equipment_info.dart';
 
 /// centralizes ID-to-l10n mapping for knowledge entities (goals, methodologies, families)
 class KnowledgeLabels {
   KnowledgeLabels._();
+
+  /// catalog equipment names registered from the /equipment data
+  /// (cycle 029): labels come from data, the switch below stays as
+  /// the offline and modifier fallback.
+  static final Map<String, Map<String, String>> _equipmentNames = {};
+
+  static void registerEquipment(List<EquipmentInfo> equipment) {
+    for (final item in equipment) {
+      if (item.names.isNotEmpty) {
+        _equipmentNames[item.id] = item.names;
+      }
+    }
+  }
 
   // -- goals --
 
@@ -94,6 +108,14 @@ class KnowledgeLabels {
   // -- equipment --
 
   static String equipmentLabel(String id, AppLocalizations l10n) {
+    final names = _equipmentNames[id];
+    if (names != null) {
+      final language = l10n.localeName.split('_').first;
+      final label = names[language] ?? names['en'];
+      if (label != null && label.isNotEmpty) {
+        return label;
+      }
+    }
     return switch (id) {
       'partner' => l10n.equipmentPartner,
       'balance board' => l10n.equipmentBalanceBoard,

@@ -1,16 +1,19 @@
 {
   "name": "Macchina per curl alla panca Scott",
   "instructions": [
-    "Siediti con le braccia appoggiate sul cuscinetto Scott.",
-    "Porta le maniglie verso le spalle senza dondolare il peso.",
-    "Contrai i bicipiti nella posizione alta.",
-    "Abbassa le maniglie con controllo."
+    "Regola l'altezza del sedile e posizionati sulla macchina a leva.",
+    "Appoggia le braccia sul cuscinetto, tieni la schiena dritta e i gomiti sul cuscinetto, e afferra le maniglie con presa supina.",
+    "Espira e fletti gli avambracci verso le braccia senza dondolare il peso, contraendo i bicipiti.",
+    "Fai una pausa per un momento nella posizione alta del movimento, contraendo i bicipiti.",
+    "Inspira e abbassa lentamente le maniglie tornando alla posizione di partenza."
   ],
   "aliases": [
-    "preacher curl macchina"
+    "preacher curl macchina",
+    "Curl alla panca Scott a leva",
+    "macchina preacher curl"
   ],
   "sourceHash": {
     "name": "17e6b5f1f5fe8fbcaf15c060c53dc7a77d330f69368f41d5a443c8dabfa41d1d",
-    "instructions": "6b9e4115c4f76e33f6523bf3998b1be48580c22fd336a7e02c9eae59c02929c9"
+    "instructions": "18642b754959a058b09a1012483e992ce526801b1fe0a7e49fe35cb137bdc99c"
   }
 }

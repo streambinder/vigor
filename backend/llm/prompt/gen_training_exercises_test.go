@@ -78,7 +78,7 @@ func TestNodeExercisesUserFacts(t *testing.T) {
 func TestNodeExercisesUserCandidateMetadata(t *testing.T) {
 	full := model.Exercise{
 		ID: "barbell-bench-press", Muscles: []string{"chest"},
-		Equipment: []string{"barbell", "bench"}, Difficulty: 55,
+		Equipment: []string{"barbell", "bench"}, Loadable: true, Difficulty: 55,
 		Instructions: []string{"lower the bar to the chest", "press up"}, Mode: "reps",
 		Type: "free_weights", Flags: []string{"unilateral"},
 		Mechanic: "compound", Force: "push", MovementPattern: []string{"Push"},

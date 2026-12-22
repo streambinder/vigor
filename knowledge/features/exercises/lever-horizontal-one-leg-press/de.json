@@ -1,5 +1,5 @@
 {
-  "name": "Horizontale einbeinige Beinpresse an der Hebelmaschine",
+  "name": "Beinpresse (horizontal einbeinig)",
   "instructions": [
     "Stelle den Sitz so ein, dass deine Knie in einem 90-Grad-Winkel sind, wenn deine Füße auf der Fußplatte stehen.",
     "Sitze mit deinem unteren Rücken gegen das Polster und deinen Füßen schulterbreit auseinander auf der Fußplatte und halte die Griffe oder Seiten für Stabilität.",
@@ -8,10 +8,11 @@
     "Wechsle das Bein und wiederhole die Übung."
   ],
   "aliases": [
-    "Maschine horizontal ein Bein Drücken"
+    "Maschine horizontal ein Bein Drücken",
+    "Horizontale einbeinige Beinpresse an der Hebelmaschine"
   ],
   "sourceHash": {
-    "name": "4f08ef2ab698c8a626bd529c28c30bd549d6003ce15bce41e589e1de3a373479",
+    "name": "53e889c274fae82f94ab576adecfb7a61016225561b774614b4c95fdc80c67cd",
     "instructions": "3d733a4bf4ca836915d9b56e2d6724b84472684bf808a4700d1d14a1e0176f31"
   }
 }

@@ -1,22 +1,14 @@
 {
   "id": "dumbbell-lying-supine-biceps-curl",
   "name": "Dumbbell Lying Supine Biceps Curl",
-  "equipment": [
-    "dumbbell"
-  ],
+  "equipment": ["dumbbell"],
   "type": "free_weights",
   "flags": [],
-  "muscles": [
-    "arms"
-  ],
-  "movementPattern": [
-    "Isolation"
-  ],
+  "muscles": ["arms"],
+  "movementPattern": ["Isolation"],
   "mechanic": "isolation",
   "force": "pull",
-  "primaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["arms"],
   "secondaryMuscles": [],
   "instructions": [
     "Lie flat on a bench with your back and head supported, and your feet flat on the ground.",
@@ -28,5 +20,6 @@
   ],
   "difficulty": 30,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Dumbbell Lying Supine Curl"]
 }

@@ -1,5 +1,5 @@
 {
-  "name": "Crunch con sollevamento gambe da seduto a leva",
+  "name": "Macchina per crunch addominali (sollevamento gambe)",
   "instructions": [
     "Siediti sulla macchina a leva con la schiena contro lo schienale e i piedi sui poggiapiedi.",
     "Afferra le maniglie o le barre laterali per la stabilità.",
@@ -7,10 +7,11 @@
     "Fai una pausa per un momento in alto, quindi abbassa lentamente le gambe e il busto di nuovo alla posizione di partenza."
   ],
   "aliases": [
-    "macchina seduto gamba alzata crunch"
+    "macchina seduto gamba alzata crunch",
+    "Crunch con sollevamento gambe da seduto a leva"
   ],
   "sourceHash": {
-    "name": "12967770e36ea50cb38563db58b4d8ef7bf8c7036ca37e5a8dfb36702b8740d4",
+    "name": "8152157ef13e91da29f2e12b2a88bd8c733df78edcf9f4c37bb117652cb6d992",
     "instructions": "76e81d469b208a975804523130f7f4f692bf4ad5fa6744502654c5761e3129ed"
   }
 }

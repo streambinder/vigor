@@ -1,5 +1,5 @@
 {
-  "name": "Trizepsstrecken an der Hebelmaschine",
+  "name": "Trizepsstrecken-Maschine",
   "instructions": [
     "Stelle die Sitzhöhe ein und positioniere dich auf der Maschine mit deinem Rücken gegen das Polster.",
     "Greife die Griffe mit einem Obergriff und strecke deine Arme vollständig vor dem Körper aus.",
@@ -7,10 +7,11 @@
     "Mache einen Moment Pause unten und drücke die Griffe dann zurück nach oben zur Startposition, indem du deine Arme streckst und deinen Trizeps bei voller Streckung anspannst."
   ],
   "aliases": [
-    "Maschine Trizeps Streckung"
+    "Maschine Trizeps Streckung",
+    "Trizepsstrecken an der Hebelmaschine"
   ],
   "sourceHash": {
-    "name": "87c6d8d7390d09f0ce1ad1425e72997198aa774b579341bbd03065beb52882ee",
+    "name": "c9b66e262305ef50230923a5ac10ea1877f4fb1df7789a9d23dc30bd3856c6b8",
     "instructions": "bdc94253e38b068fd6d6c06b4671712929cc58be8302df66eeb03133af013cd4"
   }
 }

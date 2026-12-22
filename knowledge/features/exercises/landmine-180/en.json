@@ -1,27 +1,15 @@
 {
   "id": "landmine-180",
   "name": "Landmine 180",
-  "equipment": [
-    "barbell"
-  ],
+  "equipment": ["barbell"],
   "type": "free_weights",
   "flags": [],
-  "muscles": [
-    "core",
-    "legs"
-  ],
-  "movementPattern": [
-    "Rotation",
-    "Core"
-  ],
+  "muscles": ["core", "legs"],
+  "movementPattern": ["Rotation", "Core"],
   "mechanic": "compound",
   "force": "static",
-  "primaryMuscles": [
-    "core"
-  ],
-  "secondaryMuscles": [
-    "legs"
-  ],
+  "primaryMuscles": ["core"],
+  "secondaryMuscles": ["legs"],
   "instructions": [
     "Stand with your feet shoulder-width apart and hold the barbell with both hands in front of your chest",
     "Bend your knees slightly and rotate your torso to the right, swinging the barbell down towards your right hip",
@@ -31,7 +19,5 @@
   "difficulty": 45,
   "is_mobility": false,
   "mode": "either",
-  "aliases": [
-    "landmine"
-  ]
+  "aliases": ["landmine", "Barbell Landmine 180"]
 }

@@ -85,7 +85,8 @@ func TestKnowledgeMainStages(t *testing.T) {
 		"methodologies.json":           "",
 		"goals.json":                   "",
 		"muscles.json":                 "",
-		"equipment.json":               "",
+		"equipment.json":               fakeEquipmentJSON,
+		"exercise-merges.json":         "[]",
 		"types.json":                   "",
 		"flags.json":                   "",
 		"exercises/fake-press/en.json": fakeExerciseJSON,
@@ -118,7 +119,8 @@ func TestKnowledgeMainStages(t *testing.T) {
 		"methodologies.json":           "",
 		"goals.json":                   "",
 		"muscles.json":                 "",
-		"equipment.json":               "",
+		"equipment.json":               fakeEquipmentJSON,
+		"exercise-merges.json":         "[]",
 		"types.json":                   "",
 		"flags.json":                   "",
 		"exercises/fake-press/en.json": fakeExerciseJSON,
@@ -140,7 +142,7 @@ func TestKnowledgeMainStages(t *testing.T) {
 		{"equipment", "equipment.json", "", "Alias coverage validation failed"},
 		{"exercise types", "", `INSERT INTO "exercise_types"`, "Failed to inject exercise types"},
 		{"exercise flags", "", `INSERT INTO "exercise_flags"`, "Failed to inject exercise flags"},
-		{"exercises", "exercises/fake-press/en.json", "", "Failed to inject exercises"},
+		{"exercises", "exercises/fake-press/en.json", "", "Equipment catalog validation failed"},
 		{"modifiers", "modifiers.json", "", "Failed to inject modifiers"},
 		{"alias embeddings", "patterns.json", "", "Alias coverage validation failed"},
 	}
@@ -164,13 +166,16 @@ func TestKnowledgeMainStages(t *testing.T) {
 		}
 	}
 
-	// with the full catalog the run completes
+	// with the full catalog every bootstrap runs; the fake wire
+	// server stores nothing, so the final bootstrap count
+	// verification (cycle 029) is where the run stops
 	server.failOn = ""
 	dir = chdirFeatures(t, map[string]string{
 		"methodologies.json":           "",
 		"goals.json":                   "",
 		"muscles.json":                 "",
-		"equipment.json":               "",
+		"equipment.json":               fakeEquipmentJSON,
+		"exercise-merges.json":         "[]",
 		"types.json":                   "",
 		"flags.json":                   "",
 		"exercises/fake-press/en.json": fakeExerciseJSON,
@@ -183,7 +188,7 @@ func TestKnowledgeMainStages(t *testing.T) {
 		"DATABASE_URL":          server.dsn("knowledge"),
 		"INFINITY_TIERS":        "http://127.0.0.1:18741",
 	})
-	if code != 0 {
+	if code != 1 || !strings.Contains(out, "Bootstrap count verification failed") {
 		t.Fatalf("full run: code %d, out %s", code, out)
 	}
 }

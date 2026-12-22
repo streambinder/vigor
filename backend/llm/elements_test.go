@@ -23,17 +23,19 @@ import (
 // against the real index in the targeted generations.
 type testVocabularyData struct {
 	areas map[string][]struct {
-		ID      string   `json:"id"`
-		Name    string   `json:"name"`
-		Aliases []string `json:"aliases"`
+		ID      string            `json:"id"`
+		Name    string            `json:"name"`
+		Names   map[string]string `json:"names"`
+		Aliases []string          `json:"aliases"`
 	}
 }
 
 var testVocabulary = sync.OnceValues(func() (testVocabularyData, error) {
 	data := testVocabularyData{areas: map[string][]struct {
-		ID      string   `json:"id"`
-		Name    string   `json:"name"`
-		Aliases []string `json:"aliases"`
+		ID      string            `json:"id"`
+		Name    string            `json:"name"`
+		Names   map[string]string `json:"names"`
+		Aliases []string          `json:"aliases"`
 	}{}}
 	for area, file := range map[string]string{
 		"equipment": "equipment.json", "muscle": "muscles.json",
@@ -44,9 +46,10 @@ var testVocabulary = sync.OnceValues(func() (testVocabularyData, error) {
 			return testVocabularyData{}, err
 		}
 		var rows []struct {
-			ID      string   `json:"id"`
-			Name    string   `json:"name"`
-			Aliases []string `json:"aliases"`
+			ID      string            `json:"id"`
+			Name    string            `json:"name"`
+			Names   map[string]string `json:"names"`
+			Aliases []string          `json:"aliases"`
 		}
 		if err := json.Unmarshal(raw, &rows); err != nil {
 			return testVocabularyData{}, err
@@ -92,7 +95,11 @@ func fixtureCorrelator(catalog []model.Exercise) pipeline.MentionCorrelator {
 			for area, rows := range data.areas {
 				for _, row := range rows {
 					score := 0.0
-					for _, form := range append([]string{row.ID, row.Name}, row.Aliases...) {
+					forms := append([]string{row.ID, row.Name}, row.Aliases...)
+					for _, name := range row.Names {
+						forms = append(forms, name)
+					}
+					for _, form := range forms {
 						if form != "" && normalizeMention(form) == needle {
 							score = 1.0
 						}

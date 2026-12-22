@@ -1,5 +1,5 @@
 {
-  "name": "Encogimiento de hombros sin agarre en máquina de palanca",
+  "name": "Máquina de encogimiento de hombros (sin agarre)",
   "instructions": [
     "Ajusta la altura del asiento y colócate en la máquina de palanca.",
     "Agarra los agarres con las palmas hacia dentro y los brazos totalmente extendido.",
@@ -7,7 +7,8 @@
     "Mantén la contracción por un breve momento, luego inhala y baja lentamente los hombros de vuelta a la posición inicial."
   ],
   "sourceHash": {
-    "name": "82a4f27ab01b1b1a18159c8c0d4f2cb82f2bc5c5357813de62644924d9ee9b10",
+    "name": "fce68ec1ddc6a561374974c287478c052f282af4c46bedbf6ca1028847f9c154",
     "instructions": "51c368baab554330efe494a2147939ac7560812e105150faa09a5348dcc9593c"
-  }
+  },
+  "aliases": ["Encogimiento de hombros sin agarre en máquina de palanca"]
 }

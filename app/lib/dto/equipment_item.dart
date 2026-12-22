@@ -13,11 +13,23 @@ class EquipmentItem {
   final bool isWeighted;
   @JsonKey(name: 'aliases')
   final List<String>? aliases;
+  @JsonKey(name: 'names')
+  final Map<String, String>? names;
+  @JsonKey(name: 'parent')
+  final String? parent;
+  @JsonKey(name: 'dedicated')
+  final bool? dedicated;
+  @JsonKey(name: 'loadable')
+  final bool? loadable;
 
   EquipmentItem({
     required this.id,
     required this.isWeighted,
     this.aliases,
+    this.names,
+    this.parent,
+    this.dedicated,
+    this.loadable,
   });
 
   factory EquipmentItem.fromJson(Map<String, dynamic> json) => _$EquipmentItemFromJson(json);

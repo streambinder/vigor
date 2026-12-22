@@ -1,5 +1,5 @@
 {
-  "name": "Abdominais curtos oblíquos no chão",
+  "name": "Abdominal curto oblíquo",
   "instructions": [
     "Deite-se de costas com os joelhos dobrados e os pés apoiados no chão.",
     "Coloque as mãos atrás da cabeça ou cruze-as sobre o peitoral.",
@@ -8,10 +8,12 @@
     "Repita do outro lado, alternando os lados a cada repetição."
   ],
   "aliases": [
-    "oblíquo crunches chão"
+    "oblíquo crunches chão",
+    "Abdominal curto oblíquo V. 2",
+    "Abdominais curtos oblíquos no chão"
   ],
   "sourceHash": {
-    "name": "39d0787881e03d9fd6b92aae6bd9fe1bd601cc50ebca9a7bd2a2d8c1cd10cceb",
+    "name": "ddabdf0fbf359cb520d1a6b38bfeacf4956218c5d2b1e1af8aa8ee5879e30145",
     "instructions": "63cfe3fc333fb6c3f2a5e2b78040f3c1c4ce5e7b31773a8d19589481e50e5539"
   }
 }

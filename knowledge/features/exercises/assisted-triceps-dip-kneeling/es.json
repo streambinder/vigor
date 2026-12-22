@@ -1,5 +1,5 @@
 {
-  "name": "Fondo de tríceps asistido (de rodillas)",
+  "name": "Máquina de fondos asistidos (tríceps)",
   "instructions": [
     "Ajusta la máquina con el peso y la altura deseados.",
     "Arrodíllate sobre la almohadilla frente a la máquina, con las manos agarrando las asas.",
@@ -7,10 +7,11 @@
     "Haz una pausa un momento abajo y luego empújate de nuevo a la posición inicial."
   ],
   "aliases": [
-    "asistido tríceps fondos de rodillas"
+    "asistido tríceps fondos de rodillas",
+    "Fondo de tríceps asistido (de rodillas)"
   ],
   "sourceHash": {
-    "name": "c0fa102d73d18424f7ad76f808b23570f8a8401322c17196bc2d3edaae9b1995",
+    "name": "40f8084795eb76c790f57440135bad6653bc79203b5d782c42424c37b44bf87b",
     "instructions": "7ddb4f98cc1fb83e68d746a2db2dbe07c8f1d6ad7e0f2de8ff378705b047b736"
   }
 }

@@ -1,16 +1,20 @@
 {
-  "name": "Hack Squat",
+  "name": "Hack Squat Maschine",
   "instructions": [
-    "Positioniere deine Schultern unter den Polstern der Hackenschmidt-Maschine mit deinem Rücken flach gegen das Polster.",
-    "Stelle deine Füße schulterbreit auseinander auf die Plattform.",
-    "Senke dich durch Beugen deiner Knie und Hüften und drücke deine Knie nach außen über deine Zehen.",
-    "Drücke über deine Fersen, um zur Startposition zurückzukehren."
+    "Stelle die Schlittenmaschine auf eine für deine Körpergröße bequeme Position ein.",
+    "Stehe mit schulterbreit auseinanderstehenden Füßen auf der Plattform, die Zehen leicht nach außen gedreht, und halte dich an den Griffen oder Stangen fest, um Stabilität zu erhalten.",
+    "Senke deinen Körper durch Beugen deiner Knie und Hüften und drücke deine Knie nach außen über deine Zehen, während du deinen Rücken gerade, deine Brust aufrecht und deine Körpermitte angespannt hältst.",
+    "Senke dich weiter, bis deine Oberschenkel parallel zum Boden oder leicht darunter sind.",
+    "Halte kurz inne und drücke dich dann über deine Fersen nach oben, um deinen Körper in die Startposition zurückzubringen."
   ],
   "aliases": [
-    "hack Kniebeuge"
+    "hack Kniebeuge",
+    "Schlitten Hack Squat",
+    "Schlitten hack Kniebeuge",
+    "Hack Squat"
   ],
   "sourceHash": {
-    "name": "390440166430f19f26b8e8ea0f52b08fc3ca28daf2f09ba19e712235628dcd18",
-    "instructions": "426aa6407a6cb925f93f0702a2adb5f1be93fa8d462d0c2f85747d3a8c9cfeae"
+    "name": "d0a9cd8fc1161c8dce58f90d8ebef780c88f54267ea7556d8a2cca39d34a3998",
+    "instructions": "400d992e25210080636c941b8093873017fbf0c62e4e60a9b8d1bda9ce018971"
   }
 }

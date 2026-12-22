@@ -1,5 +1,5 @@
 {
-  "name": "侧桥 V. 2",
+  "name": "侧桥",
   "instructions": [
     "侧卧，双腿伸直并叠放",
     "将前臂放在肩部正下方的地面上，肘部弯曲成90度角",
@@ -9,7 +9,8 @@
     "在另一侧重复"
   ],
   "sourceHash": {
-    "name": "72cceb8081fbf319ca69a88f076b3b626cea0f16e7e44cc8f07f852a19e26006",
+    "name": "96113bc88d23fbe81a581cacbb272043deb85efb0f99fbe73e9d88644e1cd6b3",
     "instructions": "35785287a7c631a75e7ce771810f409df4032afbdf1ad0573cf67346603899a9"
-  }
+  },
+  "aliases": ["侧桥 V. 2"]
 }

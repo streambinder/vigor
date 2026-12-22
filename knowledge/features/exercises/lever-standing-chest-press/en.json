@@ -1,26 +1,15 @@
 {
   "id": "lever-standing-chest-press",
-  "name": "Lever Standing Chest Press",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Standing Chest Press Machine",
+  "equipment": ["standing chest press machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "shoulders",
-    "chest"
-  ],
-  "movementPattern": [
-    "Push"
-  ],
+  "muscles": ["shoulders", "chest"],
+  "movementPattern": ["Push"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "chest"
-  ],
-  "secondaryMuscles": [
-    "shoulders"
-  ],
+  "primaryMuscles": ["chest"],
+  "secondaryMuscles": ["shoulders"],
   "instructions": [
     "Adjust the seat height and position yourself on the machine with your feet flat on the ground and your shoulder blades retracted.",
     "Grasp the handles with an overhand grip and position your hands at chest level.",
@@ -29,5 +18,6 @@
   ],
   "difficulty": 35,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever Standing Chest Press"]
 }

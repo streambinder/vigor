@@ -1,5 +1,5 @@
 {
-  "name": "Pressão de Panturrilha no Trenó no Leg Press",
+  "name": "Leg press (pressão de panturrilha)",
   "instructions": [
     "Ajuste o assento para que os joelhos fiquem levemente dobrados quando os pés estiverem no trenó, mantendo a lombar contra a almofada.",
     "Coloque os pés afastados na largura dos ombros no trenó, com os dedos dos pés apontando para a frente.",
@@ -7,10 +7,11 @@
     "Faça uma pausa por um momento no topo, depois abaixe lentamente o trenó de volta dobrando os joelhos e os tornozelos."
   ],
   "aliases": [
-    "trenó panturrilha press perna press"
+    "trenó panturrilha press perna press",
+    "Pressão de Panturrilha no Trenó no Leg Press"
   ],
   "sourceHash": {
-    "name": "dd16551cac5ac1d3d3fe8b26bdb0ed5f1a913aac55ee15682d7504f5e9755c32",
+    "name": "cd08c35b429c8fb827b52985c683330256a31583815cd68f4c04218faee52c5d",
     "instructions": "4a9caf28182aecea9eed544a5ad838b63840aa5f599818b4a89a3884faac09d9"
   }
 }

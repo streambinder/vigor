@@ -1,16 +1,19 @@
 {
   "name": "Poulie haute",
   "instructions": [
-    "Assieds-toi à la poulie haute avec les cuisses bloquées et penche-toi légèrement en arrière.",
-    "Tire la barre vers le haut des pectoraux.",
-    "Contracte fort les grands dorsaux en position basse.",
-    "Tends les bras de façon contrôlée."
+    "Règle la hauteur du siège et installe-toi sur la machine, genoux sous les coussinets et pieds à plat au sol.",
+    "Saisis les poignées en prise pronation, légèrement plus large que les épaules.",
+    "Assieds-toi droit, penche-toi légèrement en arrière, poitrine relevée, épaules en arrière et bas du dos légèrement cambré.",
+    "Engage les grands dorsaux et tire les poignées vers le haut des pectoraux en serrant les omoplates.",
+    "Marque une pause en position basse en contractant les grands dorsaux, puis relâche lentement les poignées jusqu'à la position de départ."
   ],
   "aliases": [
-    "dorsal tirage vertical machine"
+    "dorsal tirage vertical machine",
+    "Tirage vertical frontal à levier",
+    "machine avant tirage vertical"
   ],
   "sourceHash": {
     "name": "8d3dc959b5b421f13861018d318fb3936adfbed190d148e6d8425cba096c2e6e",
-    "instructions": "5bfaeedf2c18ee39b4476ef6a702ac7b29610730f472b30ca5e514bf7f47f692"
+    "instructions": "7173cba52475b355c3e2ac4ec72786ca09794698234a689964ccddc4a2f22335"
   }
 }

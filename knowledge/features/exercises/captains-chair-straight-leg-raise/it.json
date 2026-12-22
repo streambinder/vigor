@@ -1,5 +1,5 @@
 {
-  "name": "Sollevamento gambe dritte alla sedia del capitano",
+  "name": "Sedia del capitano (sollevamento gambe dritte)",
   "instructions": [
     "Siediti sulla sedia del capitano con il dorso contro lo schienale e gli avambracci appoggiati sui cuscinetto per le braccia",
     "Mantieni la parte superiore del corpo stabile e la schiena dritta",
@@ -9,7 +9,8 @@
     "Ripeti per il numero di ripetizioni desiderato"
   ],
   "sourceHash": {
-    "name": "e68e34ccbc94b2d8fa91f7a28d2242f6d6b962d10549dfa113ce69fa800c2810",
+    "name": "d53404fd8c4df351aa2c89091c7e331235d114de5b17febd19610f8781d7d9ec",
     "instructions": "8ec7131d5266e61d5a3edcd19c5c1726259de73af700a7255f0828195b372c21"
-  }
+  },
+  "aliases": ["Sollevamento gambe dritte alla sedia del capitano"]
 }

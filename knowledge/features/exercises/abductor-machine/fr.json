@@ -1,16 +1,19 @@
 {
   "name": "Machine abducteurs",
   "instructions": [
-    "S'asseoir avec les jambes jointes sur les coussins",
-    "Écarter les jambes contre la résistance",
-    "Contracter fort les fessiers en écartement complet",
-    "Revenir avec contrôle"
+    "Régler la hauteur du siège pour que les genoux soient à un angle de 90 degrés",
+    "S'asseoir le dos contre le dossier, les pieds sur les repose-pieds et les mains sur les poignées latérales pour la stabilité",
+    "Engager les abducteurs et pousser lentement les genoux vers l'extérieur contre les coussins, en écartant les jambes de la ligne médiane du corps",
+    "Marquer une pause au point d'écartement maximal et contracter fort les fessiers",
+    "Ramener lentement les jambes à la position de départ, en contrôlant le retour pour éviter qu'elles ne reviennent brusquement"
   ],
   "aliases": [
-    "abducteur machine"
+    "abducteur machine",
+    "Abduction de hanche assise à levier",
+    "machine assis hanche abduction"
   ],
   "sourceHash": {
     "name": "2f67bb9f2582e779e76252ee198562abefe01ad15eab71816ecf42838bc700f1",
-    "instructions": "f00dbfd1fc8b536f77d0f4ed5b68453441e5843458793bfe5f3b66cf45f100b5"
+    "instructions": "ed7b13365d79d14ed42ced9bb47e23987f4fcf1027b8532d8dbc516398c0f9cf"
   }
 }

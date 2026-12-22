@@ -1,5 +1,5 @@
 {
-  "name": "Prensa de piernas horizontal a una pierna en máquina de palanca",
+  "name": "Prensa de piernas (horizontal a una pierna)",
   "instructions": [
     "Ajusta el asiento para que las rodillas queden en un ángulo de 90 grados cuando los pies estén en la plataforma para pies.",
     "Siéntate con la zona lumbar contra la almohadilla y los pies a la anchura de los hombros en la plataforma para pies, sujetando los agarres o los laterales para mayor estabilidad.",
@@ -8,10 +8,11 @@
     "Cambia de pierna y repite."
   ],
   "aliases": [
-    "máquina horizontal un pierna press"
+    "máquina horizontal un pierna press",
+    "Prensa de piernas horizontal a una pierna en máquina de palanca"
   ],
   "sourceHash": {
-    "name": "4f08ef2ab698c8a626bd529c28c30bd549d6003ce15bce41e589e1de3a373479",
+    "name": "53e889c274fae82f94ab576adecfb7a61016225561b774614b4c95fdc80c67cd",
     "instructions": "3d733a4bf4ca836915d9b56e2d6724b84472684bf808a4700d1d14a1e0176f31"
   }
 }

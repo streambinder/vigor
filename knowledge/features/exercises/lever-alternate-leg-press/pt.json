@@ -1,5 +1,5 @@
 {
-  "name": "Leg press alternado com alavanca",
+  "name": "Leg press (alternado)",
   "instructions": [
     "Ajuste o assento e a plataforma para os pés da máquina de alavanca para a posição desejada.",
     "Sente-se na máquina com as costas contra o encosto, mantendo a lombar contra a almofada, e os pés na plataforma para os pés.",
@@ -9,10 +9,11 @@
     "Repita com a outra perna, continuando a alternar as pernas."
   ],
   "aliases": [
-    "máquina alternado perna press"
+    "máquina alternado perna press",
+    "Leg press alternado com alavanca"
   ],
   "sourceHash": {
-    "name": "36794d6a68b29409e8abb871d91ab1ab5d971476a349990684b92fd516bf6507",
+    "name": "be4f788814028657f51af99d236f7ac89f2b7d6ce2a4ea02094c3831f03c65ee",
     "instructions": "ec32c51777583af1d80aa05127199fafa327c2bcb2da5ff0e1a30f95fc627dc0"
   }
 }

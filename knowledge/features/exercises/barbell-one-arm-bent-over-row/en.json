@@ -1,28 +1,15 @@
 {
   "id": "barbell-one-arm-bent-over-row",
   "name": "Barbell One Arm Bent Over Row",
-  "equipment": [
-    "barbell"
-  ],
+  "equipment": ["barbell"],
   "type": "free_weights",
-  "flags": [
-    "unilateral"
-  ],
-  "muscles": [
-    "back",
-    "arms"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "flags": ["unilateral"],
+  "muscles": ["back", "arms"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["arms"],
   "instructions": [
     "Stand with your feet shoulder-width apart, knees slightly bent, and hold a barbell with one hand using an overhand grip.",
     "Hinge forward at the hips with a flat, straight back and your head in a neutral position.",
@@ -32,5 +19,6 @@
   ],
   "difficulty": 70,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever One Arm Bent Over Row"]
 }

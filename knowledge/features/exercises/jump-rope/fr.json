@@ -7,9 +7,7 @@
     "Atterrissez en douceur sur l'avant de vos pieds et répétez le saut lorsque la corde revient",
     "Continuez à sauter pendant la durée ou le nombre de répétitions souhaité"
   ],
-  "aliases": [
-    "saut corde"
-  ],
+  "aliases": ["saut corde", "sauté corde"],
   "sourceHash": {
     "name": "e5490dc61a0e70dfc528e69b271fbfbe70bbb00e6a489eaa14a84b6d342971db",
     "instructions": "2b10ea826ef4a311a72f7ee9a59c5d30068d12dfcff1c904a24498d04fda0d09"

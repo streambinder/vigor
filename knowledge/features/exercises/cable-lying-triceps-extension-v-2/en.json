@@ -1,22 +1,14 @@
 {
   "id": "cable-lying-triceps-extension-v-2",
-  "name": "Cable Lying Triceps Extension V. 2",
-  "equipment": [
-    "cable"
-  ],
+  "name": "Cable Lying Triceps Extension",
+  "equipment": ["cable"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "arms"
-  ],
-  "movementPattern": [
-    "Isolation"
-  ],
+  "muscles": ["arms"],
+  "movementPattern": ["Isolation"],
   "mechanic": "isolation",
   "force": "push",
-  "primaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["arms"],
   "secondaryMuscles": [],
   "instructions": [
     "Attach a rope handle to a low pulley cable machine.",
@@ -27,5 +19,6 @@
   ],
   "difficulty": 40,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Cable Lying Triceps Extension V. 2"]
 }

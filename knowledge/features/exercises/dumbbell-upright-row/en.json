@@ -1,25 +1,15 @@
 {
   "id": "dumbbell-upright-row",
   "name": "Dumbbell Upright Row",
-  "equipment": [
-    "dumbbell"
-  ],
+  "equipment": ["dumbbell"],
   "type": "free_weights",
   "flags": [],
-  "muscles": [
-    "back",
-    "arms"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back", "arms"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "shoulders",
-    "back"
-  ],
-  "secondaryMuscles": [],
+  "primaryMuscles": ["shoulders", "back"],
+  "secondaryMuscles": ["arms"],
   "instructions": [
     "Stand with your feet shoulder-width apart, holding a dumbbell in each hand with an overhand grip.",
     "Let the dumbbells hang in front of your thighs, with your arms fully extended.",
@@ -28,5 +18,6 @@
   ],
   "difficulty": 45,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Dumbbell Upright Row (Back Pov)"]
 }

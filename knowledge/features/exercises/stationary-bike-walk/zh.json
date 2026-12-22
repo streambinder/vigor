@@ -1,5 +1,5 @@
 {
-  "name": "动感单车步行",
+  "name": "动感单车",
   "instructions": [
     "调整动感单车座椅的高度和位置，以确保对齐正确",
     "将脚放在踏板上，如有绑带将其固定",
@@ -10,7 +10,8 @@
     "训练后拉伸腿部肌肉，以防止僵硬并促进恢复"
   ],
   "sourceHash": {
-    "name": "a2f8586c985c1724482107d37232c2b25caafc031e0227d52bd6fee2da9e7edf",
+    "name": "7b335a1afbc073dc28eecd8f209c142a5936d2e422184f1cd1f33a9f6ae97f4a",
     "instructions": "b235b3615b35b9d674a28db574384b340b9b08756da8147a17f7f78ce259968b"
-  }
+  },
+  "aliases": ["动感单车步行"]
 }

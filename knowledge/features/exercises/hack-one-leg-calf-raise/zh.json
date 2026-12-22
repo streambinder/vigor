@@ -1,5 +1,5 @@
 {
-  "name": "哈克单腿提踵",
+  "name": "哈克深蹲机 (单腿提踵)",
   "instructions": [
     "将雪橇机调整到合适的重量。",
     "单脚站在雪橇机上，另一只脚离地，握住把手保持稳定性。",
@@ -8,11 +8,9 @@
     "缓慢地受控地将脚跟降回起始位置，在底部达到完全拉伸。",
     "换腿并重复该练习。"
   ],
-  "aliases": [
-    "hack 单 腿 小腿 举"
-  ],
+  "aliases": ["hack 单 腿 小腿 举", "哈克单腿提踵"],
   "sourceHash": {
-    "name": "8580caed4c48e516811d6bf9d7ab718be46f1b37d5522bbda8b8e1e68d377812",
+    "name": "da38de7a55dc52b16aaf9f127e419cadf3694e9a61bb078fbb0979a96594621e",
     "instructions": "7c2a7638d3530d988e11f312a99d70e93dc9243cf14e1934a657a41359f1cdaf"
   }
 }

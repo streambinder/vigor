@@ -1,26 +1,15 @@
 {
   "id": "assisted-standing-pull-up",
-  "name": "Assisted Standing Pull-Up",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Assisted Pull-Up Machine (Standing)",
+  "equipment": ["assisted pull-up machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back",
-    "arms"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back", "arms"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["arms"],
   "instructions": [
     "Adjust the machine to your desired weight and height settings.",
     "Stand facing the machine with your feet shoulder-width apart.",
@@ -31,5 +20,6 @@
   ],
   "difficulty": 25,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Assisted Standing Pull-Up"]
 }

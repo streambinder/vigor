@@ -1,5 +1,5 @@
 {
-  "name": "Presse à cuisses traîneau 45° (vue de côté)",
+  "name": "Presse à cuisses",
   "instructions": [
     "Réglez l'assise de la machine à traîneau de sorte que vos genoux soient à un angle de 90 degrés lorsque vos pieds sont sur le repose-pieds.",
     "Asseyez-vous, le dos à plat et les lombaires contre le dossier, les pieds écartés à largeur d'épaules sur le repose-pieds.",
@@ -8,10 +8,11 @@
     "Faites une pause un instant en haut, puis pliez lentement vos genoux pour descendre le repose-pieds jusqu'à la position de départ."
   ],
   "aliases": [
-    "traîneau jambe développé latéral"
+    "traîneau jambe développé latéral",
+    "Presse à cuisses traîneau 45° (vue de côté)"
   ],
   "sourceHash": {
-    "name": "81cb332f3a40164da765748e9842ffe0df65237e7b6e42741a5b5818a5d5a23e",
+    "name": "95124485a2a42a873f0705d8db5063a2170552626f4ae11bb26ef63c95832034",
     "instructions": "c09ee36a9bf0470c175ccf365b0ee1baaaa7f6ad362ec16e00cd4dc91e44247d"
   }
 }

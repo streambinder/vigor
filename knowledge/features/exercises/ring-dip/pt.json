@@ -6,9 +6,7 @@
     "Controle a descida enquanto abaixa dobrando os cotovelos a 90 graus; não desça de forma brusca.",
     "Empurre de volta para a sustentação de apoio e gire as argolas para fora no topo para o lockout total."
   ],
-  "aliases": [
-    "argola mergulho"
-  ],
+  "aliases": ["argola mergulho", "Mergulhos nas argolas"],
   "sourceHash": {
     "name": "f89f3e02cc5f6b03125bdb4a3e0af9fb759adb7ec898040d0b1a989f26cc7932",
     "instructions": "7ef65ddcfcc1770b095fff3c3da81b6fbcbad73c2fb57696b354627246ba6893"

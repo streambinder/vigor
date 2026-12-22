@@ -1,5 +1,5 @@
 {
-  "name": "Rematore ai cavi da seduto",
+  "name": "Macchina per rematore ai cavi da seduto",
   "instructions": [
     "Siediti sulla macchina per rematore ai cavi con i piedi piatti sulle pedane poggiapiedi e le ginocchia leggermente flesse.",
     "Afferra le maniglie con presa prona, mantenendo la schiena dritta, il petto alto e le spalle rilassate.",
@@ -7,10 +7,13 @@
     "Fai una pausa per un momento al picco del movimento, poi rilascia lentamente le maniglie fino alla posizione di partenza."
   ],
   "aliases": [
-    "cavo seduto rematore"
+    "cavo seduto rematore",
+    "Rematore alla macchina ai cavi",
+    "cavo macchina rematore",
+    "Rematore ai cavi da seduto"
   ],
   "sourceHash": {
-    "name": "a56e92a19cd843c345b173797ff1e7dd33a9a3fff03a25ded24d5e78377d186f",
+    "name": "d4a2fa26f88fb6941d631cb8e4e6fe0bf296a17edfeeaf3b7e7ea903fd4227d5",
     "instructions": "4e65cb5d2d207033836b03af37183d0f3d68f36bf7517927fed8367761b53500"
   }
 }

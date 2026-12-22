@@ -4,13 +4,18 @@
     "Sdraiati supino su una panca con i piedi piatti sul pavimento e la testa all'estremità della panca.",
     "Tieni il bilanciere con una presa prona, mani larghezza spalle, e distendi le braccia dritte sopra il petto.",
     "Mantenendo le braccia ferme, abbassa lentamente il bilanciere verso la fronte flettendo i gomiti.",
-    "Fai una breve pausa in basso, poi controlla il ritorno mentre distendi le braccia verso l'alto, contraendo i tricipiti a completa estensione."
+    "Fai una breve pausa, poi distendi le braccia per tornare alla posizione di partenza.",
+    "Ripeti per il numero di ripetizioni desiderato."
   ],
   "aliases": [
-    "bilanciere sdraiato tricipiti estensione"
+    "bilanciere sdraiato tricipiti estensione",
+    "Estensione da sdraiato con bilanciere",
+    "bilanciere sdraiato estensione",
+    "Estensione per tricipiti da sdraiato con bilanciere french press",
+    "bilanciere sdraiato tricipiti estensione skull crusher"
   ],
   "sourceHash": {
     "name": "d7bcc422fa2df474b5d982099ee1d8fd087cd88414f6681e03e83d3374605f58",
-    "instructions": "f4b921f571f181b6b5b839e35b44edc76a47bb0f2914e38f03e3801e2aecf6a7"
+    "instructions": "bca84f91c53bbb916cb46e5bb50bea15100feff4a54061ad0ae6b1e0efb10b8d"
   }
 }

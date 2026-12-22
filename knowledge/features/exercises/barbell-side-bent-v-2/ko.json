@@ -1,5 +1,5 @@
 {
-  "name": "바벨 사이드 벤트 V. 2",
+  "name": "바벨 사이드 벤트",
   "instructions": [
     "발을 어깨너비로 벌리고 서서 양손으로 바벨을 잡고 손바닥이 아래를 향하게 하세요",
     "운동 내내 등을 곧게 유지하고 코어에 힘을 유지하세요",
@@ -9,7 +9,8 @@
     "원하는 반복 횟수만큼 양쪽을 번갈아 계속하세요"
   ],
   "sourceHash": {
-    "name": "4bc8dbbb13a04e9b8efd760e6fe20a60500bfeaef39fa4f1f1395065f4c8b7c5",
+    "name": "34fba977cd084d0eb72ecf7893eb49f8288442c0b82ba3a52590f60518ff72ed",
     "instructions": "b4fe4824775d9bca0f9af3d68d7fa79605a818426b601adedddc4fd5a4905212"
-  }
+  },
+  "aliases": ["바벨 사이드 벤트 V. 2"]
 }

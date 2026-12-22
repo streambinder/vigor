@@ -1,5 +1,5 @@
 {
-  "name": "Schlitten Kniebeuge liegend",
+  "name": "Kniebeugenmaschine liegend",
   "instructions": [
     "Stelle die Schlittenmaschine auf ein bequemes Gewicht ein.",
     "Lege dich auf deinen Rücken auf die Schlittenmaschine mit deinen Füßen auf der Fußplatte.",
@@ -7,11 +7,9 @@
     "Spanne deine Glutes und Core-Muskeln an, dann drücke über deine Fersen und strecke deine Beine, um den Schlitten zu heben, und drücke deine Knie über deine Zehen nach außen.",
     "Senke den Schlitten wieder ab, indem du deine Knie und Hüften beugst und deine Knie über deinen Zehen nach außen hältst."
   ],
-  "aliases": [
-    "Schlitten liegend Kniebeuge"
-  ],
+  "aliases": ["Schlitten liegend Kniebeuge", "Schlitten Kniebeuge liegend"],
   "sourceHash": {
-    "name": "8234fdf1065e41033ee43919dbf356e5e29851bfb482f6c824fe03bdebf9a5d2",
+    "name": "2f01d9e9e3fcdb0a517da4f989844c844e8a83ad18360da99a4f712e5c08795b",
     "instructions": "0984ba84dc7e739c6bae3a0966b8ea10de088ff1d37c464a18f8c67b6a2b787c"
   }
 }

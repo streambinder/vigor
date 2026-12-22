@@ -1,26 +1,15 @@
 {
   "id": "cable-bar-lateral-pulldown",
   "name": "Cable Bar Lateral Pulldown",
-  "equipment": [
-    "cable"
-  ],
+  "equipment": ["cable lat pulldown machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back",
-    "shoulders"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back", "shoulders"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "shoulders"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["shoulders"],
   "instructions": [
     "Adjust the cable pulley to a high position and attach a straight bar.",
     "Sit facing the cable machine with your feet flat on the ground and your knees slightly bent.",

@@ -1,22 +1,14 @@
 {
   "id": "sissy-squat-machine",
   "name": "Sissy Squat Machine",
-  "equipment": [
-    "leverage machine"
-  ],
+  "equipment": ["sissy squat machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "legs"
-  ],
-  "movementPattern": [
-    "Squat"
-  ],
+  "muscles": ["legs"],
+  "movementPattern": ["Squat"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "legs"
-  ],
+  "primaryMuscles": ["legs"],
   "secondaryMuscles": [],
   "instructions": [
     "Lock your feet and shins into the machine.",

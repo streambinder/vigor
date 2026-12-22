@@ -1,26 +1,15 @@
 {
   "id": "lever-high-row",
-  "name": "Lever High Row",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "High Row Machine",
+  "equipment": ["high row machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "shoulders",
-    "back"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back", "shoulders", "arms"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "shoulders"
-  ],
-  "secondaryMuscles": [
-    "back"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["shoulders", "arms"],
   "instructions": [
     "Adjust the seat height and foot platform to a comfortable position.",
     "Sit on the machine with your chest against the pad and your feet flat on the foot platform.",
@@ -31,5 +20,6 @@
   ],
   "difficulty": 35,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever High Row"]
 }

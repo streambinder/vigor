@@ -1,22 +1,14 @@
 {
   "id": "rotary-torso-machine",
   "name": "Rotary Torso Machine",
-  "equipment": [
-    "leverage machine"
-  ],
+  "equipment": ["rotary torso machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "core"
-  ],
-  "movementPattern": [
-    "Rotation"
-  ],
+  "muscles": ["core"],
+  "movementPattern": ["Rotation"],
   "mechanic": "isolation",
   "force": "static",
-  "primaryMuscles": [
-    "core"
-  ],
+  "primaryMuscles": ["core"],
   "secondaryMuscles": [],
   "instructions": [
     "Sit in machine with chest against pad",

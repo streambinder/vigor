@@ -1,17 +1,18 @@
 {
   "name": "Développé depuis les goupilles avec barre",
   "instructions": [
-    "Réglez les goupilles de sécurité dans une cage à squat à hauteur des pectoraux",
-    "Placez-vous sous la barre et saisissez-la légèrement plus écartée qu'à largeur d'épaules",
-    "Poussez la barre depuis les goupilles jusqu'au verrouillage complet, en contractant fort en haut",
-    "Descendez la barre sur les goupilles avec contrôle, en la laissant se stabiliser avant la répétition suivante",
-    "Concentrez-vous sur une puissance explosive depuis la position d'arrêt complet"
+    "Installez une barre dans une cage à squat à hauteur des pectoraux",
+    "Placez-vous face à la barre et positionnez-vous en dessous, les pieds écartés à largeur d'épaules",
+    "Saisissez la barre en prise pronation, légèrement plus écartée qu'à largeur d'épaules",
+    "Soulevez la barre hors de la cage et maintenez-la directement au-dessus de votre poitrine, les bras complètement tendus",
+    "Descendez la barre vers votre poitrine en gardant les coudes près du corps",
+    "Marquez une pause un instant lorsque la barre touche votre poitrine",
+    "Poussez la barre vers le haut jusqu'à la position de départ, en tendant complètement les bras",
+    "Répétez le nombre de répétitions souhaité"
   ],
-  "aliases": [
-    "barre pin développé"
-  ],
+  "aliases": ["barre pin développé", "Pin Press à la Barre"],
   "sourceHash": {
     "name": "e64e364b320ad5193e52e9e9f3c407463b2a68076390a118f5629b53fe1422ba",
-    "instructions": "53fc7b43fc89a295f39dadfc4a77513cebc8845c1fcf9e599a5d25ecb91482cf"
+    "instructions": "eff9d5fe67269ac3c23a265dcf8473b1032404eb65e2de36faf1aa67e51f458d"
   }
 }

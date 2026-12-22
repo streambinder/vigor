@@ -1,5 +1,5 @@
 {
-  "name": "Dips triceps assistés (à genoux)",
+  "name": "Machine à dips assistés (triceps)",
   "instructions": [
     "Réglez la machine au poids et à la hauteur souhaités.",
     "Agenouillez-vous sur le coussin face à la machine, mains saisissant les poignées.",
@@ -7,10 +7,11 @@
     "Faites une pause un instant en bas, puis repoussez-vous vers le haut à la position de départ."
   ],
   "aliases": [
-    "assisté triceps dips à genoux"
+    "assisté triceps dips à genoux",
+    "Dips triceps assistés (à genoux)"
   ],
   "sourceHash": {
-    "name": "c0fa102d73d18424f7ad76f808b23570f8a8401322c17196bc2d3edaae9b1995",
+    "name": "40f8084795eb76c790f57440135bad6653bc79203b5d782c42424c37b44bf87b",
     "instructions": "7ddb4f98cc1fb83e68d746a2db2dbe07c8f1d6ad7e0f2de8ff378705b047b736"
   }
 }

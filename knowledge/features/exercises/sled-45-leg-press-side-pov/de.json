@@ -1,5 +1,5 @@
 {
-  "name": "Schlitten 45° Beinpresse (Seitenansicht)",
+  "name": "Beinpresse",
   "instructions": [
     "Stelle den Sitz der Schlittenmaschine so ein, dass deine Knie in einem 90-Grad-Winkel sind, wenn deine Füße auf der Fußplatte sind.",
     "Sitze mit flachem Rücken und unterem Rücken an der Rückenlehne, Füße schulterbreit auseinander auf der Fußplatte.",
@@ -8,10 +8,11 @@
     "Mache oben einen Moment Pause, dann beuge langsam deine Knie, um die Fußplatte zurück zur Startposition abzusenken."
   ],
   "aliases": [
-    "Schlitten Bein Drücken seitig"
+    "Schlitten Bein Drücken seitig",
+    "Schlitten 45° Beinpresse (Seitenansicht)"
   ],
   "sourceHash": {
-    "name": "81cb332f3a40164da765748e9842ffe0df65237e7b6e42741a5b5818a5d5a23e",
+    "name": "95124485a2a42a873f0705d8db5063a2170552626f4ae11bb26ef63c95832034",
     "instructions": "c09ee36a9bf0470c175ccf365b0ee1baaaa7f6ad362ec16e00cd4dc91e44247d"
   }
 }

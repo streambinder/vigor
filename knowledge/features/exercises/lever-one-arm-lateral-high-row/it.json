@@ -1,5 +1,5 @@
 {
-  "name": "Rematore alto laterale a un braccio a leva",
+  "name": "Macchina per rematore alto (un braccio)",
   "instructions": [
     "Regola l'altezza del sedile e posizionati di fronte alla macchina.",
     "Afferra la maniglia con una mano e mantieni la schiena dritta e il petto alto.",
@@ -8,10 +8,11 @@
     "Rilascia lentamente la maniglia per tornare alla posizione di partenza, controllando il ritorno."
   ],
   "aliases": [
-    "macchina un braccio laterale alto rematore"
+    "macchina un braccio laterale alto rematore",
+    "Rematore alto laterale a un braccio a leva"
   ],
   "sourceHash": {
-    "name": "24e5524301a8d2e1a21cbdd83926e88c58d0561b321666595c0562e4725d200c",
+    "name": "cb7d2e74cde64a436aaae0d02dbc7fd62b033f7b11cba7882146217941f89275",
     "instructions": "8e64324a77ed9e928825fbd830cb6408d6c7becee6fa83cb0555634bbb600ab5"
   }
 }

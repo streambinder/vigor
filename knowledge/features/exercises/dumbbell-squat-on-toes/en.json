@@ -1,22 +1,14 @@
 {
   "id": "dumbbell-squat-on-toes",
   "name": "Dumbbell Squat On Toes",
-  "equipment": [
-    "dumbbells"
-  ],
+  "equipment": ["dumbbell"],
   "type": "free_weights",
   "flags": [],
-  "muscles": [
-    "legs"
-  ],
-  "movementPattern": [
-    "Squat"
-  ],
+  "muscles": ["legs"],
+  "movementPattern": ["Squat"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "legs"
-  ],
+  "primaryMuscles": ["legs"],
   "secondaryMuscles": [],
   "instructions": [
     "Stand holding dumbbells with heels elevated on a plate or block",

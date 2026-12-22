@@ -1,17 +1,18 @@
 {
   "name": "Press desde pasadores con barra",
   "instructions": [
-    "Coloca los pasadores de seguridad en una jaula de potencia a la altura del pecho",
-    "Colócate bajo la barra y agárrala ligeramente más ancha que la anchura de los hombros",
-    "Empuja la barra desde los pasadores hasta el bloqueo completo, apretando en la parte superior",
-    "Baja la barra de vuelta a los pasadores con control, dejando que se asiente antes de la siguiente repetición",
-    "Concéntrate en la potencia explosiva desde la posición de parada muerta"
+    "Coloca una barra en una jaula de potencia a la altura del pecho",
+    "Ponte frente a la barra y colócate debajo de ella, con los pies a la anchura de los hombros",
+    "Agarra la barra con un agarre prono, ligeramente más ancho que la anchura de los hombros",
+    "Levanta la barra de la jaula y mantenla directamente sobre tu pecho, con los brazos completamente extendidos",
+    "Baja la barra hacia tu pecho, manteniendo los codos pegados al cuerpo",
+    "Haz una pausa por un momento cuando la barra toque tu pecho",
+    "Empuja la barra de vuelta hacia arriba hasta la posición inicial, extendiendo completamente los brazos",
+    "Repite el número deseado de repeticiones"
   ],
-  "aliases": [
-    "barra pin press"
-  ],
+  "aliases": ["barra pin press", "Press con barra desde pasadores"],
   "sourceHash": {
     "name": "e64e364b320ad5193e52e9e9f3c407463b2a68076390a118f5629b53fe1422ba",
-    "instructions": "53fc7b43fc89a295f39dadfc4a77513cebc8845c1fcf9e599a5d25ecb91482cf"
+    "instructions": "eff9d5fe67269ac3c23a265dcf8473b1032404eb65e2de36faf1aa67e51f458d"
   }
 }

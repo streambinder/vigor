@@ -1,5 +1,5 @@
 {
-  "name": "레버 힙 익스텐션 V. 2",
+  "name": "힙 익스텐션 머신",
   "instructions": [
     "머신을 몸에 맞게 조정하고 등을 등받이에 댄 채 앉으세요",
     "발을 발받침에 올리고 안정성을 위해 핸들을 잡으세요",
@@ -8,7 +8,8 @@
     "원하는 반복 횟수만큼 반복"
   ],
   "sourceHash": {
-    "name": "3b94dea7252b06eee56a02d77b7c474256a71de7a6a8fea8959152885b7d327e",
+    "name": "2fbf2f9652c0fcab8c4d103f5cf45295e65a3a9b2e8edf77a903835a07301166",
     "instructions": "31951c02d007c48e66803908fc36cac74b77859ccfcff113ee861500f7ed4d84"
-  }
+  },
+  "aliases": ["레버 힙 익스텐션 V. 2"]
 }

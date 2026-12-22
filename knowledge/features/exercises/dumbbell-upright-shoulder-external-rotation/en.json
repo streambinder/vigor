@@ -1,26 +1,15 @@
 {
   "id": "dumbbell-upright-shoulder-external-rotation",
   "name": "Dumbbell Upright Shoulder External Rotation",
-  "equipment": [
-    "dumbbell"
-  ],
+  "equipment": ["dumbbell"],
   "type": "free_weights",
   "flags": [],
-  "muscles": [
-    "shoulders",
-    "back"
-  ],
-  "movementPattern": [
-    "Rotation"
-  ],
+  "muscles": ["shoulders", "back"],
+  "movementPattern": ["Rotation"],
   "mechanic": "isolation",
   "force": "pull",
-  "primaryMuscles": [
-    "shoulders"
-  ],
-  "secondaryMuscles": [
-    "back"
-  ],
+  "primaryMuscles": ["shoulders"],
+  "secondaryMuscles": ["back"],
   "instructions": [
     "Stand with your feet shoulder-width apart and hold a dumbbell in each hand with your palms facing your body",
     "Raise your arms out to the sides until they are parallel to the ground, keeping your elbows slightly bent",
@@ -30,5 +19,6 @@
   ],
   "difficulty": 45,
   "is_mobility": false,
-  "mode": "either"
+  "mode": "either",
+  "aliases": ["Prone Dumbbell Upright Shoulder External Rotation"]
 }

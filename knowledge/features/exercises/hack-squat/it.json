@@ -1,13 +1,15 @@
 {
-  "name": "Hack squat",
+  "name": "Macchina hack squat",
   "instructions": [
-    "Posiziona le spalle sotto i cuscinetti della macchina hack squat con la schiena piatta contro il cuscinetto.",
-    "Metti i piedi sulla piattaforma alla larghezza spalle.",
-    "Abbassati flettendo le ginocchia e le anche, spingendo le ginocchia in fuori sopra le punte dei piedi.",
-    "Spingi dai talloni e torna alla posizione di partenza."
+    "Regola la macchina a slitta in una posizione comoda per la tua altezza.",
+    "Stai in piedi con i piedi alla larghezza spalle sulla piattaforma, punte leggermente rivolte in fuori, e tieni le maniglie o le barre per stabilità.",
+    "Abbassa il corpo flettendo le ginocchia e le anche, spingendo le ginocchia in fuori sopra le punte dei piedi e mantenendo schiena dritta, petto in alto e addome contratto.",
+    "Continua ad abbassarti finché le cosce sono parallele al suolo o leggermente sotto.",
+    "Fai una breve pausa, poi spingi dai talloni per sollevare il corpo e tornare alla posizione di partenza."
   ],
   "sourceHash": {
-    "name": "390440166430f19f26b8e8ea0f52b08fc3ca28daf2f09ba19e712235628dcd18",
-    "instructions": "426aa6407a6cb925f93f0702a2adb5f1be93fa8d462d0c2f85747d3a8c9cfeae"
-  }
+    "name": "d0a9cd8fc1161c8dce58f90d8ebef780c88f54267ea7556d8a2cca39d34a3998",
+    "instructions": "400d992e25210080636c941b8093873017fbf0c62e4e60a9b8d1bda9ce018971"
+  },
+  "aliases": ["Hack Squat alla Slitta", "slitta hack squat", "Hack squat"]
 }

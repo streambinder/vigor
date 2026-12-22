@@ -1,30 +1,15 @@
 {
   "id": "jump-rope",
   "name": "Jump Rope",
-  "equipment": [
-    "rope"
-  ],
+  "equipment": ["rope"],
   "type": "bodyweight",
-  "flags": [
-    "plyometric"
-  ],
-  "muscles": [
-    "legs",
-    "glutes"
-  ],
-  "movementPattern": [
-    "Cardio",
-    "Plyometric"
-  ],
+  "flags": ["plyometric"],
+  "muscles": ["legs", "glutes"],
+  "movementPattern": ["Cardio", "Plyometric"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "legs"
-  ],
-  "secondaryMuscles": [
-    "shoulders",
-    "core"
-  ],
+  "primaryMuscles": ["legs"],
+  "secondaryMuscles": ["shoulders", "core"],
   "instructions": [
     "Hold the handles of the jump rope with your hands, palms facing inward",
     "Stand with your feet shoulder-width apart and knees slightly bent",
@@ -34,5 +19,6 @@
   ],
   "difficulty": 40,
   "is_mobility": false,
-  "mode": "duration"
+  "mode": "duration",
+  "aliases": ["Jumping Rope"]
 }

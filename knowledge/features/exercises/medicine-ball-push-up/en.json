@@ -1,26 +1,15 @@
 {
   "id": "medicine-ball-push-up",
   "name": "Medicine Ball Push Up",
-  "equipment": [
-    "medicine ball"
-  ],
+  "equipment": ["medicine ball"],
   "type": "free_weights",
   "flags": [],
-  "muscles": [
-    "chest",
-    "core"
-  ],
-  "movementPattern": [
-    "Push"
-  ],
+  "muscles": ["chest", "core", "arms"],
+  "movementPattern": ["Push"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "chest"
-  ],
-  "secondaryMuscles": [
-    "core"
-  ],
+  "primaryMuscles": ["chest"],
+  "secondaryMuscles": ["core", "arms"],
   "instructions": [
     "Place one or both hands on the medicine ball in a pushup position, keeping your body in a straight line.",
     "Lower your chest toward the ball with your elbows at 45 degrees.",
@@ -29,5 +18,6 @@
   ],
   "difficulty": 45,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Push-Up Medicine Ball"]
 }

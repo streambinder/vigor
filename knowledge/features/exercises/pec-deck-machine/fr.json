@@ -1,16 +1,19 @@
 {
   "name": "Machine pec deck",
   "instructions": [
-    "Assis, les bras sur les coussins à hauteur des pectoraux",
-    "Contractez fort les bras ensemble devant les pectoraux",
-    "Tenez la contraction brièvement",
-    "Revenez avec contrôle"
+    "Réglez la hauteur du siège et asseyez-vous sur la machine, le dos contre le coussin.",
+    "Saisissez les poignées en prise pronée et gardez les coudes légèrement fléchis.",
+    "Expirez et poussez les poignées vers l'avant, en les rapprochant devant la poitrine.",
+    "Marquez une pause un instant, en contractant les muscles pectoraux.",
+    "Inspirez et revenez lentement à la position de départ avec contrôle, en laissant les muscles pectoraux s'étirer."
   ],
   "aliases": [
-    "pectoral pont machine"
+    "pectoral pont machine",
+    "Écarté assis à levier",
+    "machine assis écarté"
   ],
   "sourceHash": {
     "name": "7e5464dafcbb9a06b76be82f39599be0ef8ad7133dd1afac26db2d6ad6732013",
-    "instructions": "77973599ddf794834d401b07514d9035b1f4be6a6385cc7562cf2bba9335c692"
+    "instructions": "b0a51f83c6ae298962147c5186658ebfd858acc9393134bd28a9912a50855bc8"
   }
 }

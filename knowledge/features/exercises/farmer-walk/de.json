@@ -9,9 +9,7 @@
     "Gehe die gewünschte Distanz oder Zeit",
     "Setze die Gewichte vorsichtig ab, indem du in die Kniebeuge gehst, nicht indem du dich aus der Taille beugst"
   ],
-  "aliases": [
-    "farmer Gehen"
-  ],
+  "aliases": ["farmer Gehen", "Farmers Walk", "farmers Gehen"],
   "sourceHash": {
     "name": "9bcb08a45718f0df0586da1a6c78e59898c228236e5da36bd4d221a6224cac5f",
     "instructions": "85503364ef56dcb43b85b8f5d561628b99b421827bcc0f29c341461b5db20029"

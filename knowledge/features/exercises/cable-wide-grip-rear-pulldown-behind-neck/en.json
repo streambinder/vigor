@@ -1,26 +1,15 @@
 {
   "id": "cable-wide-grip-rear-pulldown-behind-neck",
   "name": "Cable Wide Grip Rear Pulldown Behind Neck",
-  "equipment": [
-    "cable"
-  ],
+  "equipment": ["cable lat pulldown machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back",
-    "shoulders"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back", "shoulders"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "shoulders"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["shoulders"],
   "instructions": [
     "Adjust the cable machine so the pulldown bar is above your head.",
     "Sit on the seat and grab the bar with a wide overhand grip.",

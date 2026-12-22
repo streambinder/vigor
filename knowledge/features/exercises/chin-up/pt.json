@@ -1,16 +1,20 @@
 {
   "name": "Barra fixa supinada",
   "instructions": [
-    "Pendure-se em uma barra fixa em suspensão na barra com as palmas viradas para você, mãos afastadas na largura dos ombros e ombros contraídos.",
-    "Contraia o core e puxe o peitoral em direção à barra, liderando com o peitoral.",
+    "Agarre a barra fixa com pegada supinada, mãos afastadas na largura dos ombros.",
+    "Pendure-se em suspensão total com os braços totalmente estendidos e o corpo reto.",
+    "Ative os músculos das costas e puxe o corpo em direção à barra, liderando com o peitoral e puxando os cotovelos para baixo e para trás.",
     "Continue puxando até o queixo ficar acima da barra.",
-    "Faça uma pausa por um momento no topo, depois controle totalmente a descida enquanto abaixa lentamente o corpo de volta à posição inicial."
+    "Faça uma pausa por um momento no topo, depois controle a descida enquanto abaixa lentamente o corpo de volta à posição inicial."
   ],
   "aliases": [
-    "queixo cima"
+    "queixo cima",
+    "Barra Fixa Supinada Pura",
+    "Barra fixa com pegada invertida",
+    "inverso pegada puxada cima"
   ],
   "sourceHash": {
     "name": "0f54f3e8b1aef7f793014960da9c3e8f9b2eedddb0256041ba4f04c5d75ff6ec",
-    "instructions": "05fd2d07a4df6bb33632736ff68ccac149298700a332e4c885076fa3450938f9"
+    "instructions": "9a4d3c8d845e115bca3873615eb3ff6a34843c17dd44b1a23aaf63d05eb5344d"
   }
 }

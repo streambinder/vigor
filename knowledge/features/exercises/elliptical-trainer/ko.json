@@ -1,5 +1,5 @@
 {
-  "name": "일립티컬 트레이너",
+  "name": "일립티컬 머신",
   "instructions": [
     "페달에 올라서서 움직이는 핸들을 잡으세요",
     "부드럽고 고른 보폭으로 페달을 밟기 시작하세요",
@@ -9,7 +9,8 @@
     "내리기 전에 쿨다운을 위해 점차 속도를 줄이세요"
   ],
   "sourceHash": {
-    "name": "66069ec4f1f6864d879c3bb76668eb73f4167fe7aa117e0836a1875faea58199",
+    "name": "cc1c33134ad64fe62ac5ce36a8773e14d31dc12cef956a9affeb08f1a4b69603",
     "instructions": "b86774b8dc09d40f500aba0780338d4e920cbe8e7a2c6387b67adfcd580bfcdc"
-  }
+  },
+  "aliases": ["사이클 크로스 트레이너", "일립티컬 트레이너"]
 }

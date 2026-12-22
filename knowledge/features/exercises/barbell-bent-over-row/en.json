@@ -1,26 +1,15 @@
 {
   "id": "barbell-bent-over-row",
   "name": "Barbell Bent Over Row",
-  "equipment": [
-    "barbell"
-  ],
+  "equipment": ["barbell"],
   "type": "free_weights",
   "flags": [],
-  "muscles": [
-    "back",
-    "arms"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back", "arms"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["arms"],
   "instructions": [
     "Stand with your feet shoulder-width apart and knees slightly bent.",
     "Bend forward at the hips, hinging with a flat, straight back and chest up.",
@@ -30,5 +19,6 @@
   ],
   "difficulty": 45,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever Bent Over Row"]
 }

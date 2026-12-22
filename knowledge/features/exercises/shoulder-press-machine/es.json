@@ -1,16 +1,22 @@
 {
   "name": "Máquina de press de hombros",
   "instructions": [
-    "Siéntate en la máquina de press de hombros con los agarres a la altura de tus hombros.",
-    "Activa el core y aprieta los glúteos.",
-    "Empuja los agarres rectos hacia arriba por encima de la cabeza.",
-    "Baja con control, manteniendo el core activado."
+    "Ajusta la altura del asiento y el respaldo de la máquina de palanca a una posición cómoda.",
+    "Siéntate con la espalda contra el respaldo y los pies planos en el suelo, activa el core y aprieta los glúteos.",
+    "Agarra los agarres con un agarre prono, ligeramente más anchos que el ancho de tus hombros.",
+    "Empuja los agarres hacia arriba y hacia adelante hasta que tus brazos estén completamente extendidos pero no bloqueados.",
+    "Haz una pausa breve arriba, luego baja lentamente los agarres hasta la posición inicial."
   ],
   "aliases": [
-    "hombro press máquina"
+    "hombro press máquina",
+    "Press de hombros en máquina de palanca",
+    "máquina hombro press",
+    "Press de hombros en máquina de palanca V. 3",
+    "Press militar en máquina de palanca",
+    "máquina militar press"
   ],
   "sourceHash": {
     "name": "6af5a85e6caf01bba7d9cba468de4c653080007bc56ba153ca36fe5b81e12f7a",
-    "instructions": "8eecac8907f397894fb7780b1bcade01536722432613e61dfacf0f330a206f95"
+    "instructions": "aec0deabeabd7230aa63e9f61ef50d782d84a7ee4386bfb59d49468a74c34c2f"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "Dominada asistida paralela con agarre cerrado",
+  "name": "Máquina de dominada asistida (agarre cerrado paralelo)",
   "instructions": [
     "Ajusta la máquina al peso y la altura deseados.",
     "Coloca las manos en las barras paralelas con un agarre cerrado, palmas enfrentadas.",
@@ -8,10 +8,11 @@
     "Sigue tirando hasta que la barbilla esté por encima de las barras, haz una pausa un momento en la parte superior, luego baja lentamente el cuerpo de vuelta a la posición inicial."
   ],
   "aliases": [
-    "asistido paralelo cerrado agarre jalón arriba"
+    "asistido paralelo cerrado agarre jalón arriba",
+    "Dominada asistida paralela con agarre cerrado"
   ],
   "sourceHash": {
-    "name": "60e9b086bdc4c3bd4d7a6f9e7f70a73cabf4733006d843d4d97dd8465f1a6e54",
+    "name": "4227866a30a7363bf837525adb4ffcf0290a62cb6c0bb442e9fd7867496a38c7",
     "instructions": "31375b546d2680e8f55cc806fd19a7655ecf12b2987a6bde51f7b5cb6f91179e"
   }
 }

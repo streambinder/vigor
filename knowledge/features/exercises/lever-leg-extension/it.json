@@ -1,5 +1,5 @@
 {
-  "name": "Leg extension a leva",
+  "name": "Leg extension",
   "instructions": [
     "Regola l'altezza del sedile e lo schienale della macchina per adattarli al tuo corpo.",
     "Siediti sulla macchina con la schiena contro lo schienale e i piedi sul cuscinetto per i piedi.",
@@ -8,11 +8,9 @@
     "A completa estensione, contrai i quadricipiti senza iperestendere in alto, e pausa per un momento.",
     "Abbassa lentamente il peso per tornare alla posizione di partenza, controllando la discesa."
   ],
-  "aliases": [
-    "macchina gamba estensione"
-  ],
+  "aliases": ["macchina gamba estensione", "Leg extension a leva"],
   "sourceHash": {
-    "name": "eb369562587a5ae1107334fc2ba7848fa77fc91abc2e1e11e83b4c8c6bb27a72",
+    "name": "2d890a73cc2bab9644169c6fcbee4fa10cb12a3c6bb26d99c87122a9049bb61e",
     "instructions": "1446d3f01c2b01e5f685932eaf771b60c83182e320e4839c9e30ffba8eb95296"
   }
 }

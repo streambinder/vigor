@@ -72,6 +72,19 @@ type Exercise struct {
 	// in knowledge/features/flags.json.
 	Flags pq.StringArray `gorm:"type:text[]" json:"flags"`
 
+	// Loadable reports whether any equipment the exercise needs
+	// carries the loadable trait in the equipment catalog (cycle
+	// 029). The knowledge bootstrap derives it from the equipment
+	// data; it is never authored on the exercise record.
+	Loadable bool `gorm:"not null;default:false" json:"loadable,omitempty"`
+
+	// EquipmentParents lists the generic parents of the dedicated
+	// equipment the exercise needs, derived by the knowledge
+	// bootstrap from the equipment data. Excluding a generic
+	// parent bans the exercise through this list; the exercise's
+	// own Equipment list stays as authored.
+	EquipmentParents pq.StringArray `gorm:"type:text[]" json:"equipmentParents,omitempty"`
+
 	CreatedAt time.Time `json:"-"`
 	UpdatedAt time.Time `json:"-"`
 

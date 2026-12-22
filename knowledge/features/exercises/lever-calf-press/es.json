@@ -1,5 +1,5 @@
 {
-  "name": "Press de gemelos en máquina de palanca",
+  "name": "Máquina de press de gemelos",
   "instructions": [
     "Ajusta el asiento de la máquina de palanca para que los hombros queden alineados con la almohadilla de la palanca",
     "Coloca los dedos de los pies en la almohadilla de la palanca, con los talones colgando del borde",
@@ -10,10 +10,11 @@
     "Repite el número deseado de repeticiones"
   ],
   "aliases": [
-    "máquina pantorrilla press"
+    "máquina pantorrilla press",
+    "Press de gemelos en máquina de palanca"
   ],
   "sourceHash": {
-    "name": "ff5f4f1c477cbb05400e8aae7a47e2cd92b82aa14b11374f5ff6938c47b9e673",
+    "name": "48a8139971cc33b8d7e7b4a81ed16fdeeff17446cb28956e715396d2e2af4a6d",
     "instructions": "79029785d6841dbbdec252b372fb58453135464b5ebda0bd7834d8187a942644"
   }
 }

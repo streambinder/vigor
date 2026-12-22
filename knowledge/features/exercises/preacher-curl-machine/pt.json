@@ -1,16 +1,19 @@
 {
   "name": "Rosca Scott na Máquina",
   "instructions": [
-    "Sente-se com os braços apoiados na almofada Scott.",
-    "Faça a rosca com as manoplas em direção aos ombros sem balançar o peso.",
-    "Contraia os bíceps no topo.",
-    "Abaixe as manoplas com controle."
+    "Ajuste a altura do assento e posicione-se na máquina de alavanca.",
+    "Apoie os braços na almofada, mantenha as costas retas e os cotovelos na almofada, e segure as manoplas com pegada supinada.",
+    "Expire e faça a rosca com os antebraços em direção aos braços sem balançar o peso, contraindo os bíceps.",
+    "Pause por um momento no topo do movimento, contraindo os bíceps.",
+    "Inspire e abaixe lentamente as manoplas de volta à posição inicial."
   ],
   "aliases": [
-    "preacher rosca máquina"
+    "preacher rosca máquina",
+    "Rosca Scott com alavanca",
+    "máquina preacher rosca"
   ],
   "sourceHash": {
     "name": "17e6b5f1f5fe8fbcaf15c060c53dc7a77d330f69368f41d5a443c8dabfa41d1d",
-    "instructions": "6b9e4115c4f76e33f6523bf3998b1be48580c22fd336a7e02c9eae59c02929c9"
+    "instructions": "18642b754959a058b09a1012483e992ce526801b1fe0a7e49fe35cb137bdc99c"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "Gehen auf dem Ergometer",
+  "name": "Ergometer",
   "instructions": [
     "Stelle die Sitzhöhe und -position am Ergometer ein, um eine korrekte Ausrichtung sicherzustellen",
     "Lege deine Füße auf die Pedale und sichere sie mit den Riemen, falls vorhanden",
@@ -10,7 +10,8 @@
     "Dehne deine Beinmuskeln nach dem Training, um Verspannungen zu vermeiden und die Erholung zu fördern"
   ],
   "sourceHash": {
-    "name": "a2f8586c985c1724482107d37232c2b25caafc031e0227d52bd6fee2da9e7edf",
+    "name": "7b335a1afbc073dc28eecd8f209c142a5936d2e422184f1cd1f33a9f6ae97f4a",
     "instructions": "b235b3615b35b9d674a28db574384b340b9b08756da8147a17f7f78ce259968b"
-  }
+  },
+  "aliases": ["Gehen auf dem Ergometer"]
 }

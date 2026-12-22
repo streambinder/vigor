@@ -7,9 +7,7 @@
     "발 앞부분으로 부드럽게 착지하고 줄이 다시 돌아올 때 점프를 반복하세요",
     "원하는 시간이나 반복 횟수만큼 계속 점프하세요"
   ],
-  "aliases": [
-    "점프 로프"
-  ],
+  "aliases": ["점프 로프", "점핑 로프"],
   "sourceHash": {
     "name": "e5490dc61a0e70dfc528e69b271fbfbe70bbb00e6a489eaa14a84b6d342971db",
     "instructions": "2b10ea826ef4a311a72f7ee9a59c5d30068d12dfcff1c904a24498d04fda0d09"

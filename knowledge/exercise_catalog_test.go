@@ -294,6 +294,7 @@ func TestBootstrapExercisesWithOverlays(t *testing.T) {
 		"types.json":                   "",
 		"flags.json":                   "",
 		"muscles.json":                 "",
+		"equipment.json":               fakeEquipmentJSON,
 		"exercises/fake-press/en.json": fakeExerciseJSON,
 		"exercises/fake-press/it.json": fakeOverlayIT,
 		"exercises/fake-press/ja.json": `{"name": "偽プレス"}`,

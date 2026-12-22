@@ -1,5 +1,5 @@
 {
-  "name": "Hebel-Vorgebeugtes Rudern mit V-Griff",
+  "name": "Rudermaschine mit Brustauflage (V-Griff)",
   "instructions": [
     "Stelle die Sitzhöhe ein und positioniere dich mit Blick zur Maschine.",
     "Greife den V-Griff mit Obergriff, beuge dich mit flachem, geradem Rücken und leicht gebeugten Knien nach vorne.",
@@ -7,10 +7,11 @@
     "Pausiere kurz an der oberen Position der Bewegung, dann lasse das Gewicht langsam zurück zur Startposition."
   ],
   "aliases": [
-    "Maschine gebeugt Rudern v Stange"
+    "Maschine gebeugt Rudern v Stange",
+    "Hebel-Vorgebeugtes Rudern mit V-Griff"
   ],
   "sourceHash": {
-    "name": "744eb0a05eef2f85c3d62c869439928b58423c15d09a5b8e549fb152a1646e90",
+    "name": "2ea2c2b18e68cbdc46db2d78b333966bbb56f7f204666f386054fc9b6a9f6d8c",
     "instructions": "ffb65798c5fabe223002bc3cf0be2b03f560f10563b5f4b8012b76b935c3e406"
   }
 }

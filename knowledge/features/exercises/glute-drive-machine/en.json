@@ -1,22 +1,14 @@
 {
   "id": "glute-drive-machine",
   "name": "Glute Drive Machine",
-  "equipment": [
-    "leverage machine"
-  ],
+  "equipment": ["glute drive machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "glutes"
-  ],
-  "movementPattern": [
-    "Hinge"
-  ],
+  "muscles": ["glutes"],
+  "movementPattern": ["Hinge"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "glutes"
-  ],
+  "primaryMuscles": ["glutes"],
   "secondaryMuscles": [],
   "instructions": [
     "Sit with back against pad, feet on platform",

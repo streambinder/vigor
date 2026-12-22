@@ -1,5 +1,5 @@
 {
-  "name": "Jalón ancho lateral a un brazo en máquina de palanca",
+  "name": "Máquina de jalón al pecho (ancho a un brazo)",
   "instructions": [
     "Ajusta la altura del asiento y colócate en la máquina con el pecho contra la almohadilla y los pies planos en el suelo.",
     "Agarra el agarre con agarre prono y extiende totalmente el brazo, manteniendo una ligera flexión en el codo.",
@@ -8,10 +8,11 @@
     "Completa tus repeticiones, luego cambia de lado."
   ],
   "aliases": [
-    "máquina un brazo lateral ancho jalón"
+    "máquina un brazo lateral ancho jalón",
+    "Jalón ancho lateral a un brazo en máquina de palanca"
   ],
   "sourceHash": {
-    "name": "7a763413bfbb24a927180da60e44e61b86d76a120ce08afa8ae30d864ed82859",
+    "name": "6e1cacc039eac76d82f361ecc94f8eaf7c959fea7de1237f145cf9d362afd02a",
     "instructions": "4aefe669b14b9022aa791128703c819aa3a6773dfc61d0ec9e148c3e12515a40"
   }
 }

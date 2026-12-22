@@ -1,16 +1,19 @@
 {
   "name": "Chest press inclinata",
   "instructions": [
-    "Siediti nella macchina per la panca inclinata con le scapole retratte.",
-    "Spingi le maniglie in alto e in avanti, spingendo con il petto.",
-    "Concentrati sulla contrazione del petto alto.",
-    "Torna indietro in modo controllato."
+    "Regola il sedile e lo schienale della macchina a leva in una posizione comoda.",
+    "Siediti nella macchina con la schiena contro lo schienale, i piedi ben appoggiati a terra e le scapole retratte.",
+    "Afferra le maniglie con presa prona, mani leggermente più larghe delle spalle.",
+    "Spingi con il petto per portare le maniglie in avanti e lontano dal corpo finché le braccia sono completamente distese.",
+    "Fai una breve pausa, poi torna indietro in modo controllato piegando lentamente i gomiti e abbassando le maniglie verso il petto."
   ],
   "aliases": [
-    "inclinato petto spinta macchina"
+    "inclinato petto spinta macchina",
+    "Panca inclinata a leva",
+    "macchina inclinato petto spinta"
   ],
   "sourceHash": {
     "name": "745a92e6e0aa44c4cd7e75ccbc7256f48a4c5e13390621f7e3250f51a407e27a",
-    "instructions": "071b819c2cc49e0162c2ee3a2fc9bc7077decec5a001c5254181a2874fd38895"
+    "instructions": "4a1002003ae013b9da57b4f95a16c04a6cfa3513c482fe413e2e529ea452f90d"
   }
 }

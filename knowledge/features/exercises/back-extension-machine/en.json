@@ -1,33 +1,24 @@
 {
   "id": "back-extension-machine",
   "name": "Back Extension Machine",
-  "equipment": [
-    "leverage machine"
-  ],
+  "equipment": ["back extension machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back",
-    "glutes"
-  ],
-  "movementPattern": [
-    "Hinge"
-  ],
+  "muscles": ["back", "glutes"],
+  "movementPattern": ["Hinge"],
   "mechanic": "isolation",
   "force": "push",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "glutes"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["glutes"],
   "instructions": [
-    "Position yourself in the back extension machine with the pad at your hips and your neck neutral.",
-    "Hinge at the hips to lower your torso toward the floor, controlling the movement.",
-    "Raise your torso to horizontal or slightly above without hyperextending your back.",
-    "Squeeze your glutes at the top, keeping the movement controlled throughout."
+    "Adjust the machine to fit your body size and range of motion.",
+    "Sit with your back against the pad and your feet secured, and place your hands on the handles or grip bars.",
+    "Engage your core, keep your neck neutral, and hinge at the hips to slowly lean forward, allowing your back to round slightly.",
+    "Pause for a moment at the bottom position, feeling a stretch in your lower back.",
+    "Using your back muscles, slowly raise your torso back to the starting position without hyperextending, squeezing your glutes at the top."
   ],
   "difficulty": 35,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever Back Extension"]
 }

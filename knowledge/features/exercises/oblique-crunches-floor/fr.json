@@ -1,5 +1,5 @@
 {
-  "name": "Crunchs obliques au sol",
+  "name": "Crunch oblique",
   "instructions": [
     "Allongé sur le dos, genoux fléchis et pieds à plat au sol.",
     "Placer les mains derrière la tête ou les croiser sur les pectoraux.",
@@ -8,10 +8,12 @@
     "Répéter de l'autre côté, en alternant les côtés à chaque répétition."
   ],
   "aliases": [
-    "oblique crunches sol"
+    "oblique crunches sol",
+    "Crunch oblique V. 2",
+    "Crunchs obliques au sol"
   ],
   "sourceHash": {
-    "name": "39d0787881e03d9fd6b92aae6bd9fe1bd601cc50ebca9a7bd2a2d8c1cd10cceb",
+    "name": "ddabdf0fbf359cb520d1a6b38bfeacf4956218c5d2b1e1af8aa8ee5879e30145",
     "instructions": "63cfe3fc333fb6c3f2a5e2b78040f3c1c4ce5e7b31773a8d19589481e50e5539"
   }
 }

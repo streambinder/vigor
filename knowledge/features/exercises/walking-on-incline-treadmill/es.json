@@ -1,5 +1,5 @@
 {
-  "name": "Caminar en cinta de correr inclinada",
+  "name": "Cinta de correr (caminar con inclinación)",
   "instructions": [
     "Ajusta el nivel de inclinación de la cinta de correr a la intensidad deseada",
     "Ponte de pie en la cinta de correr con los pies a la anchura de los hombros",
@@ -9,7 +9,8 @@
     "Reduce gradualmente la inclinación y la velocidad de la cinta de correr para enfriar antes de detenerte"
   ],
   "sourceHash": {
-    "name": "95e38080ce4782ad16850f201556259532298202c816b7d4ef3800494dc7e79e",
+    "name": "b665ef78692c33b5cdb297c294aa58a3e9f7cd9fe98c59fa752acf48ae25d095",
     "instructions": "fb49dd7e4611fb21bc3f17ac8157d0f502271e841884be166157ef6c078bfe35"
-  }
+  },
+  "aliases": ["Caminar en cinta de correr inclinada"]
 }

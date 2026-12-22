@@ -1,5 +1,5 @@
 {
-  "name": "Remo alto lateral a un brazo en máquina de palanca",
+  "name": "Máquina de remo alto (un brazo)",
   "instructions": [
     "Ajusta la altura del asiento y colócate mirando hacia la máquina.",
     "Agarra el agarre con una mano y mantén la espalda recta y el pecho erguido.",
@@ -8,10 +8,11 @@
     "Suelta lentamente el agarre de vuelta a la posición inicial, controlando el regreso."
   ],
   "aliases": [
-    "máquina un brazo lateral alto remo"
+    "máquina un brazo lateral alto remo",
+    "Remo alto lateral a un brazo en máquina de palanca"
   ],
   "sourceHash": {
-    "name": "24e5524301a8d2e1a21cbdd83926e88c58d0561b321666595c0562e4725d200c",
+    "name": "cb7d2e74cde64a436aaae0d02dbc7fd62b033f7b11cba7882146217941f89275",
     "instructions": "8e64324a77ed9e928825fbd830cb6408d6c7becee6fa83cb0555634bbb600ab5"
   }
 }

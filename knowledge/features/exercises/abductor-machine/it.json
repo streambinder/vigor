@@ -1,16 +1,19 @@
 {
   "name": "Abductor machine",
   "instructions": [
-    "Siediti con le gambe unite sui cuscinetti",
-    "Spingi le gambe in fuori contro la resistenza",
-    "Contrai i glutei alla massima apertura",
-    "Torna con controllo"
+    "Regola l'altezza del sedile in modo che le ginocchia siano a un angolo di 90 gradi",
+    "Siediti con la schiena contro lo schienale, i piedi sui poggiapiedi e le mani sulle maniglie laterali per stabilità",
+    "Attiva gli abduttori e spingi lentamente le ginocchia in fuori contro i cuscinetti, allontanando le gambe dalla linea mediana del corpo",
+    "Fermati nel punto di massima apertura e contrai i glutei",
+    "Riavvicina lentamente le gambe alla posizione di partenza, controllando il ritorno in modo che non scattino indietro"
   ],
   "aliases": [
-    "abduttore macchina"
+    "abduttore macchina",
+    "Abduzione dell'anca da seduto a leva",
+    "macchina seduto anca abduzione"
   ],
   "sourceHash": {
     "name": "2f67bb9f2582e779e76252ee198562abefe01ad15eab71816ecf42838bc700f1",
-    "instructions": "f00dbfd1fc8b536f77d0f4ed5b68453441e5843458793bfe5f3b66cf45f100b5"
+    "instructions": "ed7b13365d79d14ed42ced9bb47e23987f4fcf1027b8532d8dbc516398c0f9cf"
   }
 }

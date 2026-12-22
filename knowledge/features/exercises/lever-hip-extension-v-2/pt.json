@@ -1,5 +1,5 @@
 {
-  "name": "Extensão de quadril na alavanca V. 2",
+  "name": "Máquina de extensão de quadril",
   "instructions": [
     "Ajuste a máquina ao seu corpo e sente-se nela com as costas contra o encosto",
     "Coloque os pés nos apoios para os pés e segure as manoplas para estabilidade",
@@ -8,7 +8,8 @@
     "Repita pelo número desejado de repetições"
   ],
   "sourceHash": {
-    "name": "3b94dea7252b06eee56a02d77b7c474256a71de7a6a8fea8959152885b7d327e",
+    "name": "2fbf2f9652c0fcab8c4d103f5cf45295e65a3a9b2e8edf77a903835a07301166",
     "instructions": "31951c02d007c48e66803908fc36cac74b77859ccfcff113ee861500f7ed4d84"
-  }
+  },
+  "aliases": ["Extensão de quadril na alavanca V. 2"]
 }

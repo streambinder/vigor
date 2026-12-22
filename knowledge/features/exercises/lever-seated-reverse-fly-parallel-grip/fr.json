@@ -1,5 +1,5 @@
 {
-  "name": "Écarté inversé assis à levier (prise parallèle)",
+  "name": "Machine à deltoïdes postérieurs (prise parallèle)",
   "instructions": [
     "Réglez la hauteur de l'assise et placez-vous sur la machine avec les pectoraux contre le coussin et les pieds à plat au sol.",
     "Saisissez les poignées avec une prise parallèle, paumes face à face, et gardez les bras légèrement fléchis.",
@@ -7,10 +7,11 @@
     "Faites une pause un instant à la contraction maximale, puis inspirez et revenez lentement à la position de départ, en contrôlant l'étirement au retour."
   ],
   "aliases": [
-    "machine assis inversé écarté parallèle prise"
+    "machine assis inversé écarté parallèle prise",
+    "Écarté inversé assis à levier (prise parallèle)"
   ],
   "sourceHash": {
-    "name": "11ff722badc3fae36394f004c306fe8c4329748c6aab6e541edcf2237569a9cf",
+    "name": "fe9f23aa61ec951039ac44b8b46aab0e33936f0f9d9cea60a5cd241b31217fca",
     "instructions": "da550ac40cdb58107e7eaba83d1f3cc734addd5e319fda2fbec62b18d604a037"
   }
 }

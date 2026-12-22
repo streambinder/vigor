@@ -1,30 +1,24 @@
 {
   "id": "barbell-rollout",
   "name": "Barbell Rollout",
-  "equipment": [
-    "barbell"
-  ],
+  "equipment": ["barbell"],
   "type": "free_weights",
   "flags": [],
-  "muscles": [
-    "core"
-  ],
-  "movementPattern": [
-    "Core"
-  ],
+  "muscles": ["core", "back"],
+  "movementPattern": ["Core"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "core"
-  ],
-  "secondaryMuscles": [],
+  "primaryMuscles": ["core"],
+  "secondaryMuscles": ["back"],
   "instructions": [
-    "Kneel holding barbell with plates on floor",
-    "Roll bar forward extending body",
-    "Keep core tight and back flat",
-    "Roll back to kneeling position"
+    "Kneel on the floor and hold a barbell with both hands, shoulder-width apart",
+    "Roll the barbell forward, extending your arms and keeping your core engaged",
+    "Continue rolling forward until your body is fully extended and your arms are overhead",
+    "Pause for a moment, then slowly roll the barbell back towards your knees, maintaining control",
+    "Repeat for the desired number of repetitions"
   ],
   "difficulty": 60,
   "is_mobility": false,
-  "mode": "either"
+  "mode": "either",
+  "aliases": ["Barbell Rollerout"]
 }

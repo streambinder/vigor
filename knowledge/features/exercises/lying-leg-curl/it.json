@@ -1,16 +1,21 @@
 {
-  "name": "Leg curl da sdraiato",
+  "name": "Leg curl da sdraiato alla macchina",
   "instructions": [
-    "Sdraiati a faccia in giù con le caviglie sotto il cuscinetto.",
-    "Piega i talloni verso i glutei senza far oscillare il peso.",
-    "Mantieni le anche abbassate per tutto il movimento e contrai in alto.",
-    "Abbassa con controllo."
+    "Regola la macchina per adattarla al tuo corpo e seleziona il peso desiderato.",
+    "Sdraiati a faccia in giù sulla macchina con le gambe distese e i talloni contro la leva imbottita.",
+    "Afferra le maniglie o i lati della macchina per stabilità.",
+    "Mantenendo la parte superiore del corpo ferma e le anche sul cuscinetto, espira e piega le gambe il più possibile senza far oscillare il peso.",
+    "Mantieni la posizione contratta per una breve pausa mentre contrai i muscoli posteriori della coscia.",
+    "Inspira e abbassa lentamente la leva fino alla posizione di partenza."
   ],
   "aliases": [
-    "sdraiato gamba curl"
+    "sdraiato gamba curl",
+    "Leg curl sdraiato a leva",
+    "macchina sdraiato gamba curl",
+    "Leg curl da sdraiato"
   ],
   "sourceHash": {
-    "name": "c505f766a5373375057d6c5dae9cf0f544d19b8be41b3ab1b6ce704e75905097",
-    "instructions": "f2f277229b9577ca9c1505c2f2af4377f6b155ab6d595e5c14fb3ac5853c4253"
+    "name": "5144ee822785f4b4a04f5cf269feaeb5a3ea5c6fe62f31160faf4283d815625e",
+    "instructions": "85830d6a1df0c715213e6b9658e9047dfea26dca7460d33d8b45a8ef17979d46"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "Dip per petto assistito con presa larga in ginocchio",
+  "name": "Macchina per dip assistito (petto presa larga)",
   "instructions": [
     "Regola la macchina all'altezza desiderata e fissa le ginocchia sul cuscinetto.",
     "Afferra le maniglie con una presa larga, mantieni i gomiti leggermente piegati e inclinati in avanti per enfatizzare il petto.",
@@ -7,10 +7,11 @@
     "Spingiti di nuovo in alto tornando alla posizione di partenza distendendo le braccia."
   ],
   "aliases": [
-    "assistito largo presa petto dip in ginocchio"
+    "assistito largo presa petto dip in ginocchio",
+    "Dip per petto assistito con presa larga in ginocchio"
   ],
   "sourceHash": {
-    "name": "1196502638df1e7e104fb94c27cfd340af3f2f419c806aa73805875d92bef701",
+    "name": "e208b81663150a60d63542fd840135f8f3ae7f059b83d48542831d5dc1decc92",
     "instructions": "082f611e88a3ffcdb939538467218dd31f0dea73f9c502e9859a37cfef8831b9"
   }
 }

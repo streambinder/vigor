@@ -1,20 +1,14 @@
 {
   "id": "oblique-crunches-floor",
-  "name": "Oblique Crunches Floor",
+  "name": "Oblique Crunch",
   "equipment": [],
   "type": "bodyweight",
   "flags": [],
-  "muscles": [
-    "core"
-  ],
-  "movementPattern": [
-    "Core"
-  ],
+  "muscles": ["core"],
+  "movementPattern": ["Core"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "core"
-  ],
+  "primaryMuscles": ["core"],
   "secondaryMuscles": [],
   "instructions": [
     "Lie on your back with your knees bent and feet flat on the floor.",
@@ -25,5 +19,6 @@
   ],
   "difficulty": 45,
   "is_mobility": false,
-  "mode": "either"
+  "mode": "either",
+  "aliases": ["Oblique Crunch V. 2", "Oblique Crunches Floor"]
 }

@@ -1,5 +1,5 @@
 {
-  "name": "Curl interno per bicipiti in piedi con manubri V. 2",
+  "name": "Curl interno per bicipiti in piedi con manubri",
   "instructions": [
     "Stai eretto con un manubrio in ciascuna mano, palmi rivolti verso il busto.",
     "Mantieni i gomiti vicino al busto e ruota i palmi finché sono rivolti in avanti.",
@@ -9,7 +9,8 @@
     "Riporta lentamente i manubri alla posizione di partenza mentre inspiri."
   ],
   "sourceHash": {
-    "name": "7af1da8195b31e9aa713a5c9357ccdb47f2a354aa99d371cbda50d32ded17e9c",
+    "name": "bf7cd31643920cfa2192eb6febea5d5d7f978281d044d56a497eda6ce1e92dfd",
     "instructions": "268357b85d974db10fef8557ad9ca504e53195806326f4dc1b8f85e9daf0fc09"
-  }
+  },
+  "aliases": ["Curl interno per bicipiti in piedi con manubri V. 2"]
 }

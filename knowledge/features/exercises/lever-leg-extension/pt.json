@@ -1,5 +1,5 @@
 {
-  "name": "Cadeira extensora na alavanca",
+  "name": "Cadeira extensora",
   "instructions": [
     "Ajuste a altura do assento e o encosto da máquina ao seu corpo.",
     "Sente-se na máquina com as costas contra o encosto e os pés na almofada para os pés.",
@@ -8,11 +8,9 @@
     "Na extensão total, contraia os quadríceps sem hiperextender no topo e faça uma pausa por um momento.",
     "Abaixe lentamente o peso de volta à posição inicial, controlando a descida."
   ],
-  "aliases": [
-    "máquina perna extensão"
-  ],
+  "aliases": ["máquina perna extensão", "Cadeira extensora na alavanca"],
   "sourceHash": {
-    "name": "eb369562587a5ae1107334fc2ba7848fa77fc91abc2e1e11e83b4c8c6bb27a72",
+    "name": "2d890a73cc2bab9644169c6fcbee4fa10cb12a3c6bb26d99c87122a9049bb61e",
     "instructions": "1446d3f01c2b01e5f685932eaf771b60c83182e320e4839c9e30ffba8eb95296"
   }
 }

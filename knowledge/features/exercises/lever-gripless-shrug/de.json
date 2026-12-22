@@ -1,5 +1,5 @@
 {
-  "name": "Schulterheben ohne Griff an der Hebelmaschine",
+  "name": "Schulterheben-Maschine (ohne Griff)",
   "instructions": [
     "Stelle die Sitzhöhe ein und positioniere dich an der Hebelmaschine.",
     "Greife die Griffe mit deinen Handflächen nach innen und vollständig gestreckten Armen.",
@@ -7,7 +7,8 @@
     "Halte die Kontraktion einen kurzen Moment, atme dann ein und senke deine Schultern langsam wieder in die Startposition."
   ],
   "sourceHash": {
-    "name": "82a4f27ab01b1b1a18159c8c0d4f2cb82f2bc5c5357813de62644924d9ee9b10",
+    "name": "fce68ec1ddc6a561374974c287478c052f282af4c46bedbf6ca1028847f9c154",
     "instructions": "51c368baab554330efe494a2147939ac7560812e105150faa09a5348dcc9593c"
-  }
+  },
+  "aliases": ["Schulterheben ohne Griff an der Hebelmaschine"]
 }

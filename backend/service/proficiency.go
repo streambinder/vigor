@@ -224,6 +224,13 @@ func RecordProficiencies(userID, trainingID uuid.UUID, activities []*model.Activ
 	muscleMax := make(map[string]float64)
 	for _, activity := range activities {
 		feedback := activityFeedback[activity.ExerciseID]
+		if feedback == "" {
+			// Feedback keyed by a removed duplicate id resolves
+			// to the survivor activity (cycle 029).
+			if ex := exerciseMap[activity.ExerciseID]; ex != nil {
+				feedback = activityFeedback[ex.ID]
+			}
+		}
 		if !IsPositiveFeedback(feedback) {
 			continue
 		}

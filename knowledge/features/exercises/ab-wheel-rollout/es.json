@@ -1,17 +1,20 @@
 {
   "name": "Desplazamiento con rueda abdominal",
   "instructions": [
-    "Ponte de rodillas en el suelo y agarra los agarres de la rueda abdominal con ambas manos, colocando la rueda directamente debajo de los hombros.",
-    "Activa el core y rueda lentamente la rueda hacia adelante, extendiendo el cuerpo.",
-    "Mantén la espalda plana y no dejes que la espalda o las caderas se hundan.",
-    "Rueda hacia adelante todo lo que puedas controlar manteniendo la espalda plana.",
-    "Aprieta los abdominales para tirar de la rueda de vuelta a la posición inicial."
+    "Ponte de rodillas en el suelo y coloca la rueda abdominal frente a ti.",
+    "Coloca las manos en los agarres de la rueda abdominal y extiende los brazos rectos frente a ti.",
+    "Activa el core y rueda lentamente la rueda hacia adelante, manteniendo la espalda recta y los abdominales apretados.",
+    "Sigue rodando hacia adelante hasta que el cuerpo esté completamente extendido y los brazos queden por encima de la cabeza.",
+    "Haz una breve pausa y luego rueda lentamente la rueda de vuelta hacia las rodillas, manteniendo el control y los abdominales activos.",
+    "Repite el número de repeticiones deseado."
   ],
   "aliases": [
-    "abdominales rueda rollout"
+    "abdominales rueda rollout",
+    "Rodillo abdominal con rueda",
+    "rueda"
   ],
   "sourceHash": {
     "name": "da01a81337f075700a5183d5aef1759ce967a4a213fadbe8dcc9ab17f9365f17",
-    "instructions": "59b767b0ed26f11a27e2b9a407b3b3273078e71c4c245b488e6cceecb9f89e53"
+    "instructions": "02be3ff1a8af71062420c42a22aeb4088ea114bf8dc6aae2c216d451a5dd5e9e"
   }
 }

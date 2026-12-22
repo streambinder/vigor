@@ -1,5 +1,5 @@
 {
-  "name": "Empurrar Trenó",
+  "name": "Empurrar trenó prowler",
   "instructions": [
     "Carregue o trenó com o peso desejado",
     "Fique em pé atrás do trenó e segure as manoplas na altura do peitoral ou da cintura",
@@ -9,11 +9,9 @@
     "Continue empurrando pela distância desejada",
     "Descanse e repita pelo número desejado de séries"
   ],
-  "aliases": [
-    "trenó empurrada"
-  ],
+  "aliases": ["trenó empurrada", "Empurrar Trenó"],
   "sourceHash": {
-    "name": "07db9240a8fa403a543ea7e96ecc137852d2dbf96b84e1f4d747fa3af67adc85",
+    "name": "77fd2e2380a882a7b7318581df6aefeac70fa8808fdb87358e01de2ca963dff0",
     "instructions": "d54405ae7e425467ed919f76bb77f7df81a18cf9d909471d0982f8fda1926e8a"
   }
 }

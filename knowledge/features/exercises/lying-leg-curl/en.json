@@ -1,32 +1,25 @@
 {
   "id": "lying-leg-curl",
-  "name": "Lying Leg Curl",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Lying Leg Curl Machine",
+  "equipment": ["lying leg curl machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "legs"
-  ],
-  "movementPattern": [
-    "Isolation"
-  ],
+  "muscles": ["legs"],
+  "movementPattern": ["Isolation"],
   "mechanic": "isolation",
   "force": "pull",
-  "primaryMuscles": [
-    "legs"
-  ],
-  "secondaryMuscles": [
-    "glutes"
-  ],
+  "primaryMuscles": ["legs"],
+  "secondaryMuscles": ["glutes"],
   "instructions": [
-    "Lie face down with your ankles under the pad.",
-    "Curl your heels toward your glutes without swinging the weight.",
-    "Keep your hips down throughout and squeeze at the top.",
-    "Lower with control."
+    "Adjust the machine to fit your body and select the desired weight.",
+    "Lie face down on the machine with your legs straight and your heels against the padded lever.",
+    "Grasp the handles or the sides of the machine for stability.",
+    "Keeping your upper body stationary and your hips on the pad, exhale and curl your legs up as far as possible without swinging the weight.",
+    "Hold the contracted position for a brief pause as you squeeze your hamstrings.",
+    "Inhale and slowly lower the lever back to the starting position."
   ],
   "difficulty": 35,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever Lying Leg Curl", "Lying Leg Curl"]
 }

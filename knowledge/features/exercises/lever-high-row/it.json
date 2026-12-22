@@ -1,5 +1,5 @@
 {
-  "name": "Rematore alto a leva",
+  "name": "Macchina per rematore alto",
   "instructions": [
     "Regola l'altezza del sedile e la piattaforma per i piedi in una posizione comoda.",
     "Siediti sulla macchina con il petto contro il cuscinetto e i piedi piatti sulla piattaforma per i piedi.",
@@ -8,11 +8,9 @@
     "Tira le maniglie verso il corpo, portando i gomiti in basso e indietro e contraendo le scapole.",
     "Pausa per un momento al picco del movimento, contraendo le scapole, poi rilascia lentamente le maniglie per tornare alla posizione di partenza."
   ],
-  "aliases": [
-    "macchina alto rematore"
-  ],
+  "aliases": ["macchina alto rematore", "Rematore alto a leva"],
   "sourceHash": {
-    "name": "4700666b2d24b7e7a245d0bd9b30f8c41faaad798aad076a3b9ed335c73e5355",
+    "name": "9be16059f6f033ba9513278c98c1cb1b9e51b749294f1d94906bd0b9010f1ed3",
     "instructions": "7e7d177430e5969e5325f3b5766a462a649607d1b832b1eed18f343388ad9b3b"
   }
 }

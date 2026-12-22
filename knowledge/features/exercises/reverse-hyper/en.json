@@ -1,34 +1,24 @@
 {
   "id": "reverse-hyper",
-  "name": "Reverse Hyper",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Reverse Hyper Machine",
+  "equipment": ["reverse hyper machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "glutes",
-    "back"
-  ],
-  "movementPattern": [
-    "Hinge"
-  ],
+  "muscles": ["glutes", "back"],
+  "movementPattern": ["Hinge"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "glutes"
-  ],
-  "secondaryMuscles": [
-    "legs",
-    "core"
-  ],
+  "primaryMuscles": ["glutes"],
+  "secondaryMuscles": ["legs", "core"],
   "instructions": [
-    "Lie face down on reverse hyper machine",
-    "Hold handles and swing legs back and up",
-    "Squeeze glutes at top",
-    "Lower with control"
+    "Adjust the leverage machine to fit your body and secure your feet in the foot pads.",
+    "Lie face down on the machine with your upper body hanging off the edge, your hips resting on the pad, and your neck neutral.",
+    "Cross your arms over your chest or place them behind your head.",
+    "Engage your glutes and hamstrings and hinge at the hips to lift your legs upward until they are parallel to the ground, without hyperextending.",
+    "Pause at the top while squeezing your glutes, then slowly lower your legs back down to the starting position."
   ],
   "difficulty": 50,
   "is_mobility": false,
-  "mode": "either"
+  "mode": "either",
+  "aliases": ["Lever Reverse Hyperextension", "Reverse Hyper"]
 }

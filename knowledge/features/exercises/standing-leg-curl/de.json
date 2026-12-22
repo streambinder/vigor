@@ -1,16 +1,14 @@
 {
-  "name": "Beinbeugen stehend",
+  "name": "Beinbeugemaschine stehend",
   "instructions": [
     "Stelle dich vor die Maschine mit deinem Sprunggelenk hinter dem Polster.",
     "Beuge deine Ferse zu deinen Glutes, ohne das Gewicht zu schwingen.",
     "Spanne deine Hamstrings oben an.",
     "Senke kontrolliert ab und wechsle die Beine."
   ],
-  "aliases": [
-    "stehend Bein Curl"
-  ],
+  "aliases": ["stehend Bein Curl", "Beinbeugen stehend"],
   "sourceHash": {
-    "name": "f5587f3637fbe15cb89582f435b450924cc7a51c08ffd032f0a4a4a77f61404c",
+    "name": "143a142e0c87598d7d71d0b2261e2b78b226adc7ac38f6870816d5edfc71a012",
     "instructions": "1e8dac80170d9e3298401ad4011734733f4797088762a32d41614fa8c0cf2bac"
   }
 }

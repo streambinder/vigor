@@ -1,20 +1,14 @@
 {
   "id": "captains-chair-straight-leg-raise",
-  "name": "Captains Chair Straight Leg Raise",
-  "equipment": [],
+  "name": "Captain's Chair (Straight Leg Raise)",
+  "equipment": ["captain's chair"],
   "type": "bodyweight",
   "flags": [],
-  "muscles": [
-    "core"
-  ],
-  "movementPattern": [
-    "Core"
-  ],
+  "muscles": ["core"],
+  "movementPattern": ["Core"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "core"
-  ],
+  "primaryMuscles": ["core"],
   "secondaryMuscles": [],
   "instructions": [
     "Sit on the captain's chair with your back against the backrest and your forearms resting on the arm pads",
@@ -26,5 +20,6 @@
   ],
   "difficulty": 45,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Captains Chair Straight Leg Raise"]
 }

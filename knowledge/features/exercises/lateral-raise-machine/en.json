@@ -1,22 +1,14 @@
 {
   "id": "lateral-raise-machine",
   "name": "Lateral Raise Machine",
-  "equipment": [
-    "leverage machine"
-  ],
+  "equipment": ["lateral raise machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "shoulders"
-  ],
-  "movementPattern": [
-    "Isolation"
-  ],
+  "muscles": ["shoulders"],
+  "movementPattern": ["Isolation"],
   "mechanic": "isolation",
   "force": "push",
-  "primaryMuscles": [
-    "shoulders"
-  ],
+  "primaryMuscles": ["shoulders"],
   "secondaryMuscles": [],
   "instructions": [
     "Adjust the seat height so the pads rest against your upper arms.",
@@ -27,5 +19,6 @@
   ],
   "difficulty": 30,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever Lateral Raise"]
 }

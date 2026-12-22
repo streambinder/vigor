@@ -1,5 +1,5 @@
 {
-  "name": "Lever Good Morning sitzend",
+  "name": "Good-Morning-Maschine sitzend",
   "instructions": [
     "Stelle die Sitzhöhe so ein, dass deine Hüften etwas höher als deine Knie sind.",
     "Setze dich auf die Maschine mit deinem Rücken gegen das Polster und deinen Füßen flach auf den Fußstützen.",
@@ -7,11 +7,9 @@
     "Halte deinen Rücken gerade und lehne dich langsam aus deinen Hüften nach vorne, bis dein Oberkörper parallel zum Boden ist.",
     "Mache eine Pause für einen Moment und kehre dann langsam zur Startposition zurück, indem du über deine Glutes und Hamstrings drückst."
   ],
-  "aliases": [
-    "Maschine sitzend good morning"
-  ],
+  "aliases": ["Maschine sitzend good morning", "Lever Good Morning sitzend"],
   "sourceHash": {
-    "name": "5894074f72d6caa17a45d3e16c22865cd1e4b3650588800d2e5b17dcdaf49097",
+    "name": "b1723bbfd8496d13a7c3784b71579ce1044162a6df5eb9f1fe6170e8ea698d80",
     "instructions": "676556485a661a297add3a80f1ddacef5451ec3deb40e5db6e0df52bf915feaf"
   }
 }

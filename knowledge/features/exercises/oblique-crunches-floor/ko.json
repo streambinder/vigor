@@ -1,5 +1,5 @@
 {
-  "name": "바닥 복사근 크런치",
+  "name": "복사근 크런치",
   "instructions": [
     "무릎을 굽히고 발을 바닥에 평평하게 둔 채 등을 대고 누우세요.",
     "손을 머리 뒤에 두거나 가슴 위로 교차하세요.",
@@ -8,10 +8,12 @@
     "반대쪽도 반복하며 각 반복마다 측면을 번갈아 하세요."
   ],
   "aliases": [
-    "오블리크 크런치 플로어"
+    "오블리크 크런치 플로어",
+    "복사근 크런치 V. 2",
+    "바닥 복사근 크런치"
   ],
   "sourceHash": {
-    "name": "39d0787881e03d9fd6b92aae6bd9fe1bd601cc50ebca9a7bd2a2d8c1cd10cceb",
+    "name": "ddabdf0fbf359cb520d1a6b38bfeacf4956218c5d2b1e1af8aa8ee5879e30145",
     "instructions": "63cfe3fc333fb6c3f2a5e2b78040f3c1c4ce5e7b31773a8d19589481e50e5539"
   }
 }

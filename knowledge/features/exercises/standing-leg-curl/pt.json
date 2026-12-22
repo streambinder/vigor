@@ -1,16 +1,14 @@
 {
-  "name": "Mesa Flexora em Pé",
+  "name": "Mesa flexora em pé",
   "instructions": [
     "Fique em pé de frente para a máquina com o tornozelo atrás da almofada.",
     "Flexione o calcanhar em direção aos glúteos sem balançar o peso.",
     "Contraia os posteriores de coxa no topo.",
     "Desça com controle e troque de perna."
   ],
-  "aliases": [
-    "em pé perna rosca"
-  ],
+  "aliases": ["em pé perna rosca"],
   "sourceHash": {
-    "name": "f5587f3637fbe15cb89582f435b450924cc7a51c08ffd032f0a4a4a77f61404c",
+    "name": "143a142e0c87598d7d71d0b2261e2b78b226adc7ac38f6870816d5edfc71a012",
     "instructions": "1e8dac80170d9e3298401ad4011734733f4797088762a32d41614fa8c0cf2bac"
   }
 }

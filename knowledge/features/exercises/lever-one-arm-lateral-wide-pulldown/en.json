@@ -1,28 +1,15 @@
 {
   "id": "lever-one-arm-lateral-wide-pulldown",
-  "name": "Lever One Arm Lateral Wide Pulldown",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Lat Pulldown Machine (One-Arm Wide)",
+  "equipment": ["lat pulldown machine"],
   "type": "machines_cables",
-  "flags": [
-    "unilateral"
-  ],
-  "muscles": [
-    "back",
-    "shoulders"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "flags": ["unilateral"],
+  "muscles": ["back", "shoulders"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "shoulders"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["shoulders"],
   "instructions": [
     "Adjust the seat height and position yourself on the machine with your chest against the pad and your feet flat on the floor.",
     "Grasp the handle with an overhand grip and fully extend your arm, keeping a slight bend in your elbow.",
@@ -32,5 +19,6 @@
   ],
   "difficulty": 65,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever One Arm Lateral Wide Pulldown"]
 }

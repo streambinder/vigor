@@ -1,17 +1,16 @@
 {
   "name": "Rollout con ruota per addominali",
   "instructions": [
-    "Inginocchiati sul pavimento e afferra le maniglie della ruota per addominali con entrambe le mani, posizionando la ruota direttamente sotto le spalle.",
-    "Contrai il core e fai rotolare lentamente la ruota in avanti, distendendo il corpo.",
-    "Mantieni la schiena piatta e non lasciare che la schiena o le anche cedano.",
-    "Rotola in avanti fin dove riesci a controllare mantenendo la schiena piatta.",
-    "Contrai gli addominali per tirare la ruota indietro alla posizione di partenza."
+    "Inginocchiati sul pavimento e posiziona la ruota per addominali davanti a te.",
+    "Posiziona le mani sulle maniglie della ruota per addominali e distendi le braccia dritte davanti a te.",
+    "Contrai il core e fai rotolare lentamente la ruota in avanti, mantenendo la schiena dritta e gli addominali contratti.",
+    "Continua a rotolare in avanti finché il corpo è completamente disteso e le braccia sono sopra la testa.",
+    "Fai una breve pausa, poi fai rotolare lentamente la ruota indietro verso le ginocchia, mantenendo il controllo e gli addominali contratti.",
+    "Ripeti per il numero di ripetizioni desiderato."
   ],
-  "aliases": [
-    "addominali ruota rollout"
-  ],
+  "aliases": ["addominali ruota rollout", "ruota"],
   "sourceHash": {
     "name": "da01a81337f075700a5183d5aef1759ce967a4a213fadbe8dcc9ab17f9365f17",
-    "instructions": "59b767b0ed26f11a27e2b9a407b3b3273078e71c4c245b488e6cceecb9f89e53"
+    "instructions": "02be3ff1a8af71062420c42a22aeb4088ea114bf8dc6aae2c216d451a5dd5e9e"
   }
 }

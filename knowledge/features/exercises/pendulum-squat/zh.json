@@ -1,16 +1,14 @@
 {
-  "name": "钟摆深蹲",
+  "name": "钟摆深蹲机",
   "instructions": [
     "在钟摆深蹲机中就位。",
     "沿机器的弧线下蹲深蹲，将膝盖向外推过脚趾。",
     "全程挺胸并核心收紧。",
     "全脚发力回到起始位置。"
   ],
-  "aliases": [
-    "钟摆 深蹲"
-  ],
+  "aliases": ["钟摆 深蹲", "钟摆深蹲"],
   "sourceHash": {
-    "name": "3364c146480ec2c9e45f66474453d938aba2c8b977955aaeee3ed89ba800c810",
+    "name": "db18732dcb50d66de8e1e2cead7f0b433d48b985c7282219ca38b2d5841ffcb2",
     "instructions": "27af137f1b748cf6f078e7c65caffd1f4eb876a62a0bb79adedf3f8e478bb844"
   }
 }

@@ -1,26 +1,15 @@
 {
   "id": "cable-cross-over-lateral-pulldown",
   "name": "Cable Cross-Over Lateral Pulldown",
-  "equipment": [
-    "cable"
-  ],
+  "equipment": ["cable lat pulldown machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back",
-    "shoulders"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back", "shoulders"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "shoulders"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["shoulders"],
   "instructions": [
     "Attach a cable handle to each side of a cable machine at shoulder height.",
     "Stand in the middle of the machine with your feet shoulder-width apart.",

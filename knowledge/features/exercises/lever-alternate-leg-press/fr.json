@@ -1,5 +1,5 @@
 {
-  "name": "Presse à cuisses alternée à levier",
+  "name": "Presse à cuisses (alternée)",
   "instructions": [
     "Règle l'assise et la plateforme pour les pieds de la machine à levier à la position souhaitée.",
     "Assieds-toi sur la machine avec le dos contre le dossier, en gardant les lombaires contre le coussin, et les pieds sur la plateforme pour les pieds.",
@@ -9,10 +9,11 @@
     "Répète avec l'autre jambe, en continuant à alterner les jambes."
   ],
   "aliases": [
-    "machine alterné jambe développé"
+    "machine alterné jambe développé",
+    "Presse à cuisses alternée à levier"
   ],
   "sourceHash": {
-    "name": "36794d6a68b29409e8abb871d91ab1ab5d971476a349990684b92fd516bf6507",
+    "name": "be4f788814028657f51af99d236f7ac89f2b7d6ce2a4ea02094c3831f03c65ee",
     "instructions": "ec32c51777583af1d80aa05127199fafa327c2bcb2da5ff0e1a30f95fc627dc0"
   }
 }

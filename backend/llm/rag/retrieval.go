@@ -144,8 +144,11 @@ func RetrieveWorkExercises(
 
 // servableWith scopes a query on exercises to the ones servable with
 // the given equipment: an exercise passes when it needs no equipment
-// or every piece it needs is in the list. It is the one predicate
-// both the work pool and the Type availability share.
+// or every piece it needs is in the list or is a dedicated child of
+// a listed generic parent (cycle 029 footprint: parent expansion is
+// the only semantics, a dedicated machine never satisfies its
+// parent). It is the one predicate both the work pool and the Type
+// availability share.
 func servableWith(equipment []string) func(*gorm.DB) *gorm.DB {
 	return func(db *gorm.DB) *gorm.DB {
 		if len(equipment) > 0 {
@@ -159,8 +162,13 @@ func servableWith(equipment []string) func(*gorm.DB) *gorm.DB {
 					SELECT 1 FROM exercise_equipment ee
 					WHERE ee.exercise_id = exercises.id
 					AND ee.equipment_id NOT IN ?
+					AND NOT EXISTS (
+						SELECT 1 FROM equipment eq
+						WHERE eq.id = ee.equipment_id
+						AND eq.parent IN ?
+					)
 				)
-			)`, equipment)
+			)`, equipment, equipment)
 		}
 		return db.Where(`NOT EXISTS (
 			SELECT 1 FROM exercise_equipment

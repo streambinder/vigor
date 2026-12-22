@@ -1,5 +1,5 @@
 {
-  "name": "Einarmiger seitlicher weiter Latzug an der Hebelmaschine",
+  "name": "Latzugmaschine (einarmig weit)",
   "instructions": [
     "Stelle die Sitzhöhe ein und positioniere dich an der Maschine mit deiner Brust gegen das Polster und deinen Füßen flach auf dem Boden.",
     "Greife den Griff im Obergriff und strecke deinen Arm vollständig, wobei du deinen Ellenbogen leicht gebeugt hältst.",
@@ -8,10 +8,11 @@
     "Schließe deine Wiederholungen ab und wechsle dann die Seite."
   ],
   "aliases": [
-    "Maschine ein Arm seitlich breit Latzug"
+    "Maschine ein Arm seitlich breit Latzug",
+    "Einarmiger seitlicher weiter Latzug an der Hebelmaschine"
   ],
   "sourceHash": {
-    "name": "7a763413bfbb24a927180da60e44e61b86d76a120ce08afa8ae30d864ed82859",
+    "name": "6e1cacc039eac76d82f361ecc94f8eaf7c959fea7de1237f145cf9d362afd02a",
     "instructions": "4aefe669b14b9022aa791128703c819aa3a6773dfc61d0ec9e148c3e12515a40"
   }
 }

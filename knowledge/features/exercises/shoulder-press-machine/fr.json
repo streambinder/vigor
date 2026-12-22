@@ -1,16 +1,22 @@
 {
   "name": "Machine développé épaules",
   "instructions": [
-    "S'asseoir dans le développé épaules avec les poignées au niveau des épaules.",
-    "Gainer la sangle abdominale et contracter fort les fessiers.",
-    "Pousser les poignées tout droit au-dessus de la tête.",
-    "Redescendre avec contrôle, en gardant la sangle abdominale engagée."
+    "Régler la hauteur du siège et du dossier de la machine à levier dans une position confortable.",
+    "S'asseoir le dos contre le dossier et les pieds à plat au sol, gainer la sangle abdominale et contracter fort les fessiers.",
+    "Saisir les poignées en prise pronation, légèrement plus larges que la largeur des épaules.",
+    "Pousser les poignées vers le haut et vers l'avant jusqu'à ce que les bras soient complètement tendus mais non verrouillés.",
+    "Marquer une brève pause en haut, puis redescendre lentement les poignées jusqu'à la position de départ."
   ],
   "aliases": [
-    "épaule développé machine"
+    "épaule développé machine",
+    "Développé épaules à levier",
+    "machine épaule développé",
+    "Développé épaules à levier V. 3",
+    "Développé militaire à levier",
+    "machine militaire développé"
   ],
   "sourceHash": {
     "name": "6af5a85e6caf01bba7d9cba468de4c653080007bc56ba153ca36fe5b81e12f7a",
-    "instructions": "8eecac8907f397894fb7780b1bcade01536722432613e61dfacf0f330a206f95"
+    "instructions": "aec0deabeabd7230aa63e9f61ef50d782d84a7ee4386bfb59d49468a74c34c2f"
   }
 }

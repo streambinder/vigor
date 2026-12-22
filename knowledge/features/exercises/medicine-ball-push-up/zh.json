@@ -6,9 +6,7 @@
     "保持稳定性并推起。",
     "如需要，每次在双手之间交替球。"
   ],
-  "aliases": [
-    "药球 球 推 上"
-  ],
+  "aliases": ["药球 球 推 上", "推 上 药球 球"],
   "sourceHash": {
     "name": "4d6ca748aab281d3b1eed557015b906b4c750682732072c69d01fdd284fd1fe0",
     "instructions": "b461bdccbf400337a98b324721d70431dbad0d96af38c871ac13d765d81bf158"

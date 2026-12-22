@@ -1,5 +1,5 @@
 {
-  "name": "Leg Press 45° no Trenó (Vista Lateral)",
+  "name": "Leg press",
   "instructions": [
     "Ajuste o assento da máquina de trenó para que os joelhos fiquem em um ângulo de 90 graus quando os pés estiverem na plataforma para os pés.",
     "Sente-se com as costas retas e a lombar contra o encosto, pés afastados na largura dos ombros na plataforma para os pés.",
@@ -8,10 +8,11 @@
     "Faça uma pausa por um momento no topo, depois dobre lentamente os joelhos para abaixar a plataforma para os pés de volta à posição inicial."
   ],
   "aliases": [
-    "trenó perna press lateral"
+    "trenó perna press lateral",
+    "Leg Press 45° no Trenó (Vista Lateral)"
   ],
   "sourceHash": {
-    "name": "81cb332f3a40164da765748e9842ffe0df65237e7b6e42741a5b5818a5d5a23e",
+    "name": "95124485a2a42a873f0705d8db5063a2170552626f4ae11bb26ef63c95832034",
     "instructions": "c09ee36a9bf0470c175ccf365b0ee1baaaa7f6ad362ec16e00cd4dc91e44247d"
   }
 }

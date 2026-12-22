@@ -1,16 +1,14 @@
 {
-  "name": "单腿腿举",
+  "name": "腿举机（单腿）",
   "instructions": [
     "坐在腿举机上，一只脚放在平台上，下背部靠在垫子上。",
     "弯曲膝盖降低重量，将膝盖向外推。",
     "通过脚部发力伸直腿部，在膝盖完全锁定前停止。",
     "完成你的次，然后换腿。"
   ],
-  "aliases": [
-    "腿 推举 单侧 腿"
-  ],
+  "aliases": ["腿 推举 单侧 腿", "单腿腿举"],
   "sourceHash": {
-    "name": "d5183d0b8d59291a11d67940ba14459233bcf0f1d7bccc6f62bea6c5a62b8d8c",
+    "name": "f6e29bc18e693ca8beac3d93db1f34ca7b4b2bddbadc5cfe6b5df2646a6fce8b",
     "instructions": "71929954b7987712393134c417297b6fef9e8bad47b09dff89f2612d3c7895af"
   }
 }

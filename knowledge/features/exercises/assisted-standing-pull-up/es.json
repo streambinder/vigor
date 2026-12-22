@@ -1,5 +1,5 @@
 {
-  "name": "Dominada asistida de pie",
+  "name": "Máquina de dominada asistida (de pie)",
   "instructions": [
     "Ajusta la máquina con el peso y la altura deseados.",
     "Ponte de pie frente a la máquina con los pies a la anchura de los hombros.",
@@ -8,11 +8,9 @@
     "Haz una pausa un momento arriba, apretando los músculos de la espalda.",
     "Bájate lentamente de nuevo a la posición inicial."
   ],
-  "aliases": [
-    "asistido de pie jalón arriba"
-  ],
+  "aliases": ["asistido de pie jalón arriba", "Dominada asistida de pie"],
   "sourceHash": {
-    "name": "ab53ced08133873e5383f3dc9f1b76c2a1ae1a9719e35f454ec8842392da05d9",
+    "name": "09ac38837bf38695a1646dd0fee7f02361bd0e964677e6a6747db5e635ba0232",
     "instructions": "4f72a25ff2e14e010e9f0c0e94115f36a2a06e385ed8a2cb867fae004bb50e59"
   }
 }

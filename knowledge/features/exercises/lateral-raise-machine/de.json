@@ -8,7 +8,9 @@
     "Senke kontrolliert zurück zur Startposition."
   ],
   "aliases": [
-    "seitlich Heben Maschine"
+    "seitlich Heben Maschine",
+    "Seitheben an der Hebelmaschine",
+    "Maschine seitlich Heben"
   ],
   "sourceHash": {
     "name": "2d095797a99538f2414f35bb6af78a7dabf3c6bf3c709be21e05f53105bc76ab",

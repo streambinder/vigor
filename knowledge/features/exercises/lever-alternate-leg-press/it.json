@@ -1,5 +1,5 @@
 {
-  "name": "Leg press alternata a leva",
+  "name": "Leg press (alternata)",
   "instructions": [
     "Regola il sedile e la piattaforma poggiapiedi della macchina a leva nella posizione desiderata.",
     "Siediti sulla macchina con la schiena contro lo schienale, mantenendo la zona lombare contro il cuscinetto e i piedi sulla piattaforma poggiapiedi.",
@@ -8,11 +8,9 @@
     "Fai una pausa per un momento, poi piega lentamente la gamba e torna alla posizione di partenza.",
     "Ripeti con l'altra gamba, continuando ad alternare le gambe."
   ],
-  "aliases": [
-    "macchina alternato gamba spinta"
-  ],
+  "aliases": ["macchina alternato gamba spinta", "Leg press alternata a leva"],
   "sourceHash": {
-    "name": "36794d6a68b29409e8abb871d91ab1ab5d971476a349990684b92fd516bf6507",
+    "name": "be4f788814028657f51af99d236f7ac89f2b7d6ce2a4ea02094c3831f03c65ee",
     "instructions": "ec32c51777583af1d80aa05127199fafa327c2bcb2da5ff0e1a30f95fc627dc0"
   }
 }

@@ -1,16 +1,20 @@
 {
   "name": "Dominada supina",
   "instructions": [
-    "Cuélgate de una barra de dominadas en un cuelgue con tus palmas hacia ti, manos a la anchura de los hombros y hombros activados.",
-    "Activa tu core y tira de tu pecho hacia la barra, liderando con tu pecho.",
+    "Agarra la barra de dominadas con un agarre supino, las manos a la anchura de los hombros.",
+    "Cuélgate en un cuelgue muerto con los brazos totalmente extendidos y el cuerpo recto.",
+    "Activa los músculos de la espalda y tira de tu cuerpo hacia la barra, liderando con el pecho y tirando de los codos hacia abajo y hacia atrás.",
     "Continúa tirando hasta que tu barbilla esté por encima de la barra.",
-    "Haz una pausa un momento en la parte superior, luego controla el descenso totalmente mientras bajas lentamente tu cuerpo de vuelta a la posición inicial."
+    "Haz una pausa un momento en la parte superior, luego controla el descenso mientras bajas lentamente tu cuerpo de vuelta a la posición inicial."
   ],
   "aliases": [
-    "barbilla arriba"
+    "barbilla arriba",
+    "Dominada Supina Pura",
+    "Dominada con agarre inverso",
+    "inverso agarre jalón arriba"
   ],
   "sourceHash": {
     "name": "0f54f3e8b1aef7f793014960da9c3e8f9b2eedddb0256041ba4f04c5d75ff6ec",
-    "instructions": "05fd2d07a4df6bb33632736ff68ccac149298700a332e4c885076fa3450938f9"
+    "instructions": "9a4d3c8d845e115bca3873615eb3ff6a34843c17dd44b1a23aaf63d05eb5344d"
   }
 }

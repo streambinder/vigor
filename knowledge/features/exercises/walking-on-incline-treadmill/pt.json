@@ -1,5 +1,5 @@
 {
-  "name": "Caminhada na Esteira Inclinada",
+  "name": "Esteira (caminhada inclinada)",
   "instructions": [
     "Ajuste o nível de inclinação da esteira para a intensidade desejada",
     "Fique em pé na esteira com os pés afastados na largura dos ombros",
@@ -9,7 +9,8 @@
     "Reduza gradualmente a inclinação e a velocidade da esteira para desacelerar antes de parar"
   ],
   "sourceHash": {
-    "name": "95e38080ce4782ad16850f201556259532298202c816b7d4ef3800494dc7e79e",
+    "name": "b665ef78692c33b5cdb297c294aa58a3e9f7cd9fe98c59fa752acf48ae25d095",
     "instructions": "fb49dd7e4611fb21bc3f17ac8157d0f502271e841884be166157ef6c078bfe35"
-  }
+  },
+  "aliases": ["Caminhada na Esteira Inclinada"]
 }

@@ -3,24 +3,13 @@
   "name": "One Arm Towel Row",
   "equipment": [],
   "type": "bodyweight",
-  "flags": [
-    "unilateral"
-  ],
-  "muscles": [
-    "back",
-    "arms"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "flags": ["unilateral"],
+  "muscles": ["back", "arms"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["arms"],
   "instructions": [
     "Stand with your feet shoulder-width apart, knees slightly bent, and hold a towel with one hand.",
     "Bend forward at the waist, keeping your chest tall, your back straight, and your core engaged.",
@@ -31,5 +20,6 @@
   ],
   "difficulty": 70,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Bodyweight Standing One Arm Row (With Towel)"]
 }

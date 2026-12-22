@@ -1,5 +1,5 @@
 {
-  "name": "Schlitten Schieben",
+  "name": "Prowler-Schlitten schieben",
   "instructions": [
     "Belade den Schlitten mit dem gewünschten Gewicht",
     "Stehe hinter dem Schlitten und greife die Griffe auf Brust- oder Hüfthöhe",
@@ -9,11 +9,9 @@
     "Schiebe weiter für die gewünschte Distanz",
     "Ruhe dich aus und wiederhole für die gewünschte Anzahl an Sätzen"
   ],
-  "aliases": [
-    "Schlitten Drücken"
-  ],
+  "aliases": ["Schlitten Drücken", "Schlitten Schieben"],
   "sourceHash": {
-    "name": "07db9240a8fa403a543ea7e96ecc137852d2dbf96b84e1f4d747fa3af67adc85",
+    "name": "77fd2e2380a882a7b7318581df6aefeac70fa8808fdb87358e01de2ca963dff0",
     "instructions": "d54405ae7e425467ed919f76bb77f7df81a18cf9d909471d0982f8fda1926e8a"
   }
 }

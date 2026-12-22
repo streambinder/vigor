@@ -2,15 +2,18 @@
   "name": "Elevación de piernas colgado",
   "instructions": [
     "Cuélgate de una barra de dominadas con los brazos totalmente extendidos y las palmas orientadas hacia afuera.",
-    "Activa el core y levanta las piernas al frente, manteniéndolas rectas o ligeramente flexionadas.",
-    "Continúa levantando hasta que las piernas queden paralelas al suelo o tan alto como puedas cómodamente, enrollando la pelvis hacia arriba en la parte superior.",
-    "Haz una pausa por un momento arriba, luego baja lentamente las piernas con control, sin balancearte."
+    "Activa el core y levanta las piernas al frente, manteniéndolas rectas.",
+    "Continúa levantando hasta que las piernas queden paralelas al suelo o tan alto como puedas cómodamente.",
+    "Haz una pausa por un momento arriba, luego baja lentamente las piernas hasta la posición inicial.",
+    "Repite el número deseado de repeticiones."
   ],
   "aliases": [
-    "colgado pierna elevación"
+    "colgado pierna elevación",
+    "Elevación de piernas rectas colgado",
+    "colgado recto pierna elevación"
   ],
   "sourceHash": {
     "name": "3033c4e8b853e38a648bd1d1525ba11a198a77529c8e3f346699b77b738ab792",
-    "instructions": "25ef0855c32138c6941520cf31ea71737043ed5c1ea10a7408323c257c592681"
+    "instructions": "a37c6107596c131b5262e045256304237f5ddb6f761aa3f17f6f1a75092a690c"
   }
 }

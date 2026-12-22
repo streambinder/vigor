@@ -1,5 +1,5 @@
 {
-  "name": "Flexão lateral com barra V. 2",
+  "name": "Flexão lateral com barra",
   "instructions": [
     "Fique em pé com os pés afastados na largura dos ombros e segure uma barra com as duas mãos, palmas viradas para baixo",
     "Mantenha as costas retas e o core contraído durante todo o exercício",
@@ -9,7 +9,8 @@
     "Continue alternando os lados pelo número desejado de repetições"
   ],
   "sourceHash": {
-    "name": "4bc8dbbb13a04e9b8efd760e6fe20a60500bfeaef39fa4f1f1395065f4c8b7c5",
+    "name": "34fba977cd084d0eb72ecf7893eb49f8288442c0b82ba3a52590f60518ff72ed",
     "instructions": "b4fe4824775d9bca0f9af3d68d7fa79605a818426b601adedddc4fd5a4905212"
-  }
+  },
+  "aliases": ["Flexão lateral com barra V. 2"]
 }

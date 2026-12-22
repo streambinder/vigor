@@ -1,5 +1,5 @@
 {
-  "name": "Flexion latérale avec barre V. 2",
+  "name": "Flexion latérale avec barre",
   "instructions": [
     "Tenez-vous debout, les pieds écartés à largeur d'épaules, et tenez une barre à deux mains, les paumes vers le bas",
     "Gardez le dos droit et la sangle abdominale engagée tout au long de l'exercice",
@@ -9,7 +9,8 @@
     "Continuez en alternance des côtés pour le nombre de répétitions souhaité"
   ],
   "sourceHash": {
-    "name": "4bc8dbbb13a04e9b8efd760e6fe20a60500bfeaef39fa4f1f1395065f4c8b7c5",
+    "name": "34fba977cd084d0eb72ecf7893eb49f8288442c0b82ba3a52590f60518ff72ed",
     "instructions": "b4fe4824775d9bca0f9af3d68d7fa79605a818426b601adedddc4fd5a4905212"
-  }
+  },
+  "aliases": ["Flexion latérale avec barre V. 2"]
 }

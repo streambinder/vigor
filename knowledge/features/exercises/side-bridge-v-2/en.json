@@ -1,24 +1,15 @@
 {
   "id": "side-bridge-v-2",
-  "name": "Side Bridge V. 2",
+  "name": "Side Bridge",
   "equipment": [],
   "type": "bodyweight",
   "flags": [],
-  "muscles": [
-    "core",
-    "glutes"
-  ],
-  "movementPattern": [
-    "Core"
-  ],
+  "muscles": ["core", "glutes"],
+  "movementPattern": ["Core"],
   "mechanic": "isolation",
   "force": "static",
-  "primaryMuscles": [
-    "core"
-  ],
-  "secondaryMuscles": [
-    "glutes"
-  ],
+  "primaryMuscles": ["core"],
+  "secondaryMuscles": ["glutes"],
   "instructions": [
     "Lie on your side with your legs extended and stacked on top of each other",
     "Place your forearm on the ground directly below your shoulder, with your elbow bent at a 90-degree angle",
@@ -29,5 +20,6 @@
   ],
   "difficulty": 45,
   "is_mobility": false,
-  "mode": "either"
+  "mode": "either",
+  "aliases": ["Side Bridge V. 2"]
 }

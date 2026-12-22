@@ -1,26 +1,15 @@
 {
   "id": "cable-decline-seated-wide-grip-row",
   "name": "Cable Decline Seated Wide-Grip Row",
-  "equipment": [
-    "cable"
-  ],
+  "equipment": ["seated cable row machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back",
-    "arms"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back", "arms"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["arms"],
   "instructions": [
     "Sit on the decline bench facing the cable machine with your feet securely placed on the footrests.",
     "Grasp the cable attachment with a wide overhand grip, palms facing down.",

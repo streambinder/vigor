@@ -1,16 +1,19 @@
 {
   "name": "Máquina de abductores",
   "instructions": [
-    "Siéntate con las piernas juntas en las almohadillas",
-    "Empuja las piernas separándolas contra la resistencia",
-    "Aprieta los glúteos en la apertura completa",
-    "Vuelve con control"
+    "Ajusta la altura del asiento para que las rodillas queden en un ángulo de 90 grados",
+    "Siéntate con la espalda contra el respaldo, los pies en los reposapiés y las manos en las asas laterales para mantener la estabilidad",
+    "Activa los abductores y empuja lentamente las rodillas hacia fuera contra las almohadillas, separando las piernas de la línea media del cuerpo",
+    "Haz una pausa en el punto más abierto y aprieta los glúteos",
+    "Junta lentamente las piernas hasta la posición inicial, controlando el regreso para que no vuelvan de golpe"
   ],
   "aliases": [
-    "abductor máquina"
+    "abductor máquina",
+    "Abducción de cadera sentado en máquina de palanca",
+    "máquina sentado cadera abducción"
   ],
   "sourceHash": {
     "name": "2f67bb9f2582e779e76252ee198562abefe01ad15eab71816ecf42838bc700f1",
-    "instructions": "f00dbfd1fc8b536f77d0f4ed5b68453441e5843458793bfe5f3b66cf45f100b5"
+    "instructions": "ed7b13365d79d14ed42ced9bb47e23987f4fcf1027b8532d8dbc516398c0f9cf"
   }
 }

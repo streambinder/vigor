@@ -1,16 +1,20 @@
 {
-  "name": "Hiperextensión inversa",
+  "name": "Máquina de hiperextensión inversa",
   "instructions": [
-    "Túmbate boca abajo en la máquina de hiperextensión inversa",
-    "Sujeta los agarres y balancea las piernas hacia atrás y hacia arriba",
-    "Aprieta los glúteos en la parte superior",
-    "Baja con control"
+    "Ajusta la máquina de palanca a tu cuerpo y asegura los pies en las almohadillas.",
+    "Túmbate boca abajo en la máquina con la parte superior del cuerpo fuera del borde, las caderas apoyadas en la almohadilla y el cuello en posición neutra.",
+    "Cruza los brazos sobre el pecho o colócalos detrás de la cabeza.",
+    "Activa los glúteos y los isquiotibiales y flexiona las caderas para levantar las piernas hasta que queden paralelas al suelo, sin hiperextender.",
+    "Pausa en la parte superior apretando los glúteos y luego baja lentamente las piernas hasta la posición inicial."
   ],
   "aliases": [
-    "inverso hiper"
+    "inverso hiper",
+    "Hiperextensión inversa en máquina de palanca",
+    "máquina inverso hiperextensión",
+    "Hiperextensión inversa"
   ],
   "sourceHash": {
-    "name": "b14bc593100d8db1c474ca09b204f5b4f36f2da29cc9a8f83b55679a18fc6fd6",
-    "instructions": "3d12fce57e2d39da463bf039e67fac393275a522d21cd75e1eedcd1ea5718f3e"
+    "name": "f16ba4e1db217813cccd2cae4330cc4904e29ad8b7de200144cd3e43844c66dc",
+    "instructions": "7bda698d32be2a21013fbbaa9d75a90d80ef399fe6063a8c8fc65f571bb3ebee"
   }
 }

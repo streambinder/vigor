@@ -1,5 +1,5 @@
 {
-  "name": "Crunch abdominal oblicuo en el suelo",
+  "name": "Crunch abdominal oblicuo",
   "instructions": [
     "Túmbate boca arriba con las rodillas flexionadas y los pies planos en el suelo.",
     "Coloca las manos detrás de la cabeza o crúzalas sobre el pecho.",
@@ -8,10 +8,12 @@
     "Repite en el otro lado, alternando los lados en cada repetición."
   ],
   "aliases": [
-    "oblicuo crunches suelo"
+    "oblicuo crunches suelo",
+    "Crunch abdominal oblicuo V. 2",
+    "Crunch abdominal oblicuo en el suelo"
   ],
   "sourceHash": {
-    "name": "39d0787881e03d9fd6b92aae6bd9fe1bd601cc50ebca9a7bd2a2d8c1cd10cceb",
+    "name": "ddabdf0fbf359cb520d1a6b38bfeacf4956218c5d2b1e1af8aa8ee5879e30145",
     "instructions": "63cfe3fc333fb6c3f2a5e2b78040f3c1c4ce5e7b31773a8d19589481e50e5539"
   }
 }

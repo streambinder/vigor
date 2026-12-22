@@ -1,26 +1,15 @@
 {
   "id": "assisted-parallel-close-grip-pull-up",
-  "name": "Assisted Parallel Close Grip Pull-Up",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Assisted Pull-Up Machine (Parallel Close Grip)",
+  "equipment": ["assisted pull-up machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back",
-    "arms"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back", "arms"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["arms"],
   "instructions": [
     "Adjust the machine to your desired weight and height.",
     "Place your hands on the parallel bars with a close grip, palms facing each other.",
@@ -31,7 +20,6 @@
   "difficulty": 30,
   "is_mobility": false,
   "mode": "reps",
-  "patterns": [
-    "overhead-hanging"
-  ]
+  "patterns": ["overhead-hanging"],
+  "aliases": ["Assisted Parallel Close Grip Pull-Up"]
 }

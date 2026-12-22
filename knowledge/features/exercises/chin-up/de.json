@@ -1,16 +1,19 @@
 {
   "name": "Klimmzug im Untergriff",
   "instructions": [
-    "Hänge an einer Klimmzugstange im Dead Hang mit deinen Handflächen zu dir zeigend, Händen schulterbreit auseinander und Schultern aktiviert.",
-    "Spanne deinen Core an und ziehe deine Brust zur Stange, führe mit deiner Brust.",
+    "Greife die Klimmzugstange im Untergriff, die Hände schulterbreit auseinander.",
+    "Hänge im Dead Hang mit vollständig ausgestreckten Armen und geradem Körper.",
+    "Aktiviere deine Rückenmuskulatur und ziehe deinen Körper zur Stange, führe mit der Brust und ziehe die Ellbogen nach unten und hinten.",
     "Ziehe weiter, bis dein Kinn über der Stange ist.",
-    "Mache oben eine Pause für einen Moment, dann kontrolliere den Abstieg vollständig, während du deinen Körper langsam zurück in die Startposition absenkst."
+    "Mache oben eine Pause für einen Moment, dann kontrolliere den Abstieg, während du deinen Körper langsam zurück in die Startposition absenkst."
   ],
   "aliases": [
-    "Kinn hoch"
+    "Kinn hoch",
+    "Reiner Klimmzug im Untergriff",
+    "umgekehrt Griff Zug hoch"
   ],
   "sourceHash": {
     "name": "0f54f3e8b1aef7f793014960da9c3e8f9b2eedddb0256041ba4f04c5d75ff6ec",
-    "instructions": "05fd2d07a4df6bb33632736ff68ccac149298700a332e4c885076fa3450938f9"
+    "instructions": "9a4d3c8d845e115bca3873615eb3ff6a34843c17dd44b1a23aaf63d05eb5344d"
   }
 }

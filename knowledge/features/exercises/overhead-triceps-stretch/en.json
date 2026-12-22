@@ -4,21 +4,12 @@
   "equipment": [],
   "type": "bodyweight",
   "flags": [],
-  "muscles": [
-    "shoulders",
-    "arms"
-  ],
-  "movementPattern": [
-    "Stretch"
-  ],
+  "muscles": ["shoulders", "arms"],
+  "movementPattern": ["Stretch"],
   "mechanic": "isolation",
   "force": "static",
-  "primaryMuscles": [
-    "shoulders"
-  ],
-  "secondaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["shoulders"],
+  "secondaryMuscles": ["arms"],
   "instructions": [
     "Stand or sit upright with your feet shoulder-width apart.",
     "Extend one arm overhead and bend the elbow so your hand reaches toward the opposite shoulder blade.",
@@ -28,5 +19,6 @@
   ],
   "difficulty": 30,
   "is_mobility": true,
-  "mode": "duration"
+  "mode": "duration",
+  "aliases": ["Overhead Tricep Stretch"]
 }

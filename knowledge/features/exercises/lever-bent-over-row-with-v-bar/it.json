@@ -1,5 +1,5 @@
 {
-  "name": "Rematore con busto flesso in avanti a leva con barra a V",
+  "name": "Macchina per rematore con appoggio sul petto (barra a V)",
   "instructions": [
     "Regola l'altezza del sedile e posizionati rivolto verso la macchina.",
     "Afferra la barra a V con una presa prona, flettendo in avanti con la schiena piana e dritta e le ginocchia leggermente flesse.",
@@ -7,10 +7,11 @@
     "Fai una pausa per un momento nella posizione alta del movimento, poi rilascia lentamente il peso tornando alla posizione di partenza."
   ],
   "aliases": [
-    "macchina piegato rematore v sbarra"
+    "macchina piegato rematore v sbarra",
+    "Rematore con busto flesso in avanti a leva con barra a V"
   ],
   "sourceHash": {
-    "name": "744eb0a05eef2f85c3d62c869439928b58423c15d09a5b8e549fb152a1646e90",
+    "name": "2ea2c2b18e68cbdc46db2d78b333966bbb56f7f204666f386054fc9b6a9f6d8c",
     "instructions": "ffb65798c5fabe223002bc3cf0be2b03f560f10563b5f4b8012b76b935c3e406"
   }
 }

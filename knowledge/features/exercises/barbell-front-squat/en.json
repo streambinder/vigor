@@ -1,28 +1,15 @@
 {
   "id": "barbell-front-squat",
   "name": "Barbell Front Squat",
-  "equipment": [
-    "barbell"
-  ],
+  "equipment": ["barbell"],
   "type": "free_weights",
   "flags": [],
-  "muscles": [
-    "legs",
-    "core"
-  ],
-  "movementPattern": [
-    "Squat"
-  ],
+  "muscles": ["legs", "core"],
+  "movementPattern": ["Squat"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "legs"
-  ],
-  "secondaryMuscles": [
-    "glutes",
-    "core",
-    "back"
-  ],
+  "primaryMuscles": ["legs"],
+  "secondaryMuscles": ["glutes", "core", "back"],
   "instructions": [
     "Stand with your feet shoulder-width apart, toes slightly turned out.",
     "Hold the barbell in front of your shoulders, resting on your collarbone and front delts with your elbows high.",
@@ -32,5 +19,6 @@
   ],
   "difficulty": 45,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Barbell Front Chest Squat"]
 }

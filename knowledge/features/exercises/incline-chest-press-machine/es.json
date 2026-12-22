@@ -1,16 +1,19 @@
 {
   "name": "Máquina de press inclinado de pecho",
   "instructions": [
-    "Siéntate en la máquina de press inclinado con los omóplatos retraídos.",
-    "Empuja los agarres hacia arriba y hacia adelante, empujando con el pecho.",
-    "Concéntrate en la contracción del pecho superior.",
-    "Vuelve con control."
+    "Ajusta el asiento y el respaldo de la máquina de palanca a una posición cómoda.",
+    "Siéntate en la máquina con la espalda contra el respaldo, los pies planos en el suelo y los omóplatos retraídos.",
+    "Agarra los agarres con agarre prono, manos ligeramente más anchas que los hombros.",
+    "Empuja con el pecho para llevar los agarres hacia adelante y lejos del cuerpo hasta extender completamente los brazos.",
+    "Pausa un momento y vuelve con control doblando lentamente los codos y bajando los agarres hacia el pecho."
   ],
   "aliases": [
-    "inclinado pecho press máquina"
+    "inclinado pecho press máquina",
+    "Press de pecho inclinado en máquina de palanca",
+    "máquina inclinado pecho press"
   ],
   "sourceHash": {
     "name": "745a92e6e0aa44c4cd7e75ccbc7256f48a4c5e13390621f7e3250f51a407e27a",
-    "instructions": "071b819c2cc49e0162c2ee3a2fc9bc7077decec5a001c5254181a2874fd38895"
+    "instructions": "4a1002003ae013b9da57b4f95a16c04a6cfa3513c482fe413e2e529ea452f90d"
   }
 }

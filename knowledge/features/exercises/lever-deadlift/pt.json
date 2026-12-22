@@ -1,5 +1,5 @@
 {
-  "name": "Levantamento terra com alavanca",
+  "name": "Máquina de levantamento terra",
   "instructions": [
     "Ajuste a altura do assento e a plataforma para os pés para a posição desejada.",
     "Sente-se na máquina com as costas contra a almofada e os pés planos na plataforma para os pés.",
@@ -8,11 +8,9 @@
     "Estenda totalmente os quadris no topo do movimento, contraindo os glúteos.",
     "Abaixe o peso de volta de forma controlada, mantendo a tensão nos glúteos e nos posteriores de coxa."
   ],
-  "aliases": [
-    "máquina levantamento terra"
-  ],
+  "aliases": ["máquina levantamento terra", "Levantamento terra com alavanca"],
   "sourceHash": {
-    "name": "9d1f316e8fdde2649331e62035de8959ce36f7752a3143e474f4ddb59ec9bb2c",
+    "name": "a375a1afedc2cba1525d4d356a29e14cc816daae7f9f1e9480eb0fd840421ba7",
     "instructions": "88bca4d6db449959911abb03ace7ee0ae0c14bd947591278e0e6431673b91147"
   }
 }

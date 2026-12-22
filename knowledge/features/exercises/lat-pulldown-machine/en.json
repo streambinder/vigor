@@ -1,30 +1,24 @@
 {
   "id": "lat-pulldown-machine",
   "name": "Lat Pulldown Machine",
-  "equipment": [
-    "leverage machine"
-  ],
+  "equipment": ["lat pulldown machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back", "shoulders"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["shoulders"],
   "instructions": [
-    "Sit at the lat pulldown with your thighs secured and lean back slightly.",
-    "Pull the bar to your upper chest.",
-    "Squeeze your lats at the bottom.",
-    "Extend your arms with control."
+    "Adjust the seat height and position yourself on the machine with your knees under the pads and your feet flat on the ground.",
+    "Grasp the handles with an overhand grip, slightly wider than shoulder-width apart.",
+    "Sit upright, leaning back slightly, with your chest lifted, shoulders back, and a slight arch in your lower back.",
+    "Engage your lats and pull the handles down to your upper chest, squeezing your shoulder blades together.",
+    "Pause at the bottom while squeezing your lats, then slowly release the handles back to the starting position."
   ],
   "difficulty": 40,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever Front Pulldown"]
 }

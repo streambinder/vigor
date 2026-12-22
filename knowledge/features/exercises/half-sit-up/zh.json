@@ -7,9 +7,7 @@
     "在顶部暂停片刻，然后缓慢地将上半身降回起始位置",
     "重复至目标次数"
   ],
-  "aliases": [
-    "半程 坐 上"
-  ],
+  "aliases": ["半程 坐 上", "四分之一仰卧起坐"],
   "sourceHash": {
     "name": "c71090e5760683bfe51d2386bb3d20748218664e02343a79097e80a9a616e51e",
     "instructions": "0b35ce3e053ca20d33d9f1af123d951b65ff2facf0e4c15adcc886cc9e7c2704"

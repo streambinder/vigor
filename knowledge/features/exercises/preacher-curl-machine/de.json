@@ -1,16 +1,19 @@
 {
   "name": "Scottcurl-Maschine",
   "instructions": [
-    "Setze dich mit den Armen auf dem Scott-Polster ruhend hin.",
-    "Curle die Griffe zu deinen Schultern, ohne das Gewicht zu schwingen.",
-    "Spanne deinen Bizeps am oberen Punkt an.",
-    "Senke die Griffe kontrolliert ab."
+    "Stelle die Sitzhöhe ein und positioniere dich an der Hebelmaschine.",
+    "Lege deine Oberarme auf das Polster, halte deinen Rücken gerade und deine Ellbogen auf dem Polster, und greife die Griffe im Untergriff.",
+    "Atme aus und curle deine Unterarme zu deinen Oberarmen, ohne das Gewicht zu schwingen, und spanne dabei deinen Bizeps an.",
+    "Halte am oberen Punkt der Bewegung einen Moment inne und spanne deinen Bizeps an.",
+    "Atme ein und senke die Griffe langsam in die Ausgangsposition ab."
   ],
   "aliases": [
-    "preacher Curl Maschine"
+    "preacher Curl Maschine",
+    "Lever Scottcurl",
+    "Maschine preacher Curl"
   ],
   "sourceHash": {
     "name": "17e6b5f1f5fe8fbcaf15c060c53dc7a77d330f69368f41d5a443c8dabfa41d1d",
-    "instructions": "6b9e4115c4f76e33f6523bf3998b1be48580c22fd336a7e02c9eae59c02929c9"
+    "instructions": "18642b754959a058b09a1012483e992ce526801b1fe0a7e49fe35cb137bdc99c"
   }
 }

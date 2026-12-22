@@ -1,27 +1,15 @@
 {
   "id": "barbell-full-squat",
   "name": "Barbell Full Squat",
-  "equipment": [
-    "barbell"
-  ],
+  "equipment": ["barbell"],
   "type": "free_weights",
   "flags": [],
-  "muscles": [
-    "legs",
-    "core"
-  ],
-  "movementPattern": [
-    "Squat"
-  ],
+  "muscles": ["legs", "core"],
+  "movementPattern": ["Squat"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "legs"
-  ],
-  "secondaryMuscles": [
-    "glutes",
-    "back"
-  ],
+  "primaryMuscles": ["legs"],
+  "secondaryMuscles": ["glutes", "back", "core"],
   "instructions": [
     "Stand with your feet shoulder-width apart, toes slightly turned out, and hold the barbell across your upper back on your traps or rear delts.",
     "Engage your core and keep your chest up as you begin to lower your body down.",
@@ -31,5 +19,6 @@
   ],
   "difficulty": 45,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Barbell Full Squat (Side Pov)", "Barbell Full Squat (Back Pov)"]
 }

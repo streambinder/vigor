@@ -1,5 +1,5 @@
 {
-  "name": "Hebel-Beinpresse abwechselnd",
+  "name": "Beinpresse (abwechselnd)",
   "instructions": [
     "Stelle den Sitz und die Fußplattform der Hebelmaschine auf deine gewünschte Position ein.",
     "Sitze auf der Maschine mit deinem Rücken gegen die Rückenlehne, halte deinen unteren Rücken gegen das Polster und deine Füße auf der Fußplattform.",
@@ -9,10 +9,11 @@
     "Wiederhole mit dem anderen Bein und fahre fort, die Beine abzuwechseln."
   ],
   "aliases": [
-    "Maschine abwechselnd Bein Drücken"
+    "Maschine abwechselnd Bein Drücken",
+    "Hebel-Beinpresse abwechselnd"
   ],
   "sourceHash": {
-    "name": "36794d6a68b29409e8abb871d91ab1ab5d971476a349990684b92fd516bf6507",
+    "name": "be4f788814028657f51af99d236f7ac89f2b7d6ce2a4ea02094c3831f03c65ee",
     "instructions": "ec32c51777583af1d80aa05127199fafa327c2bcb2da5ff0e1a30f95fc627dc0"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "Mergulho nas Paralelas para Peitoral com Pegada Afastada Assistido (Ajoelhado)",
+  "name": "Máquina de mergulho assistido (peitoral pegada afastada)",
   "instructions": [
     "Ajuste a máquina para a altura desejada e fixe os joelhos na almofada.",
     "Segure as manoplas com pegada afastada, mantenha os cotovelos ligeiramente dobrados e incline-se para frente para enfatizar o peitoral.",
@@ -7,10 +7,11 @@
     "Empurre-se de volta à posição inicial estendendo os braços."
   ],
   "aliases": [
-    "assistido aberto pegada peito mergulho ajoelhado"
+    "assistido aberto pegada peito mergulho ajoelhado",
+    "Mergulho nas Paralelas para Peitoral com Pegada Afastada Assistido (Ajoelhado)"
   ],
   "sourceHash": {
-    "name": "1196502638df1e7e104fb94c27cfd340af3f2f419c806aa73805875d92bef701",
+    "name": "e208b81663150a60d63542fd840135f8f3ae7f059b83d48542831d5dc1decc92",
     "instructions": "082f611e88a3ffcdb939538467218dd31f0dea73f9c502e9859a37cfef8831b9"
   }
 }

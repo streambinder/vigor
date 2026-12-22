@@ -4,17 +4,11 @@
   "equipment": [],
   "type": "bodyweight",
   "flags": [],
-  "muscles": [
-    "legs"
-  ],
-  "movementPattern": [
-    "Stretch"
-  ],
+  "muscles": ["legs"],
+  "movementPattern": ["Stretch"],
   "mechanic": "isolation",
   "force": "static",
-  "primaryMuscles": [
-    "legs"
-  ],
+  "primaryMuscles": ["legs"],
   "secondaryMuscles": [],
   "instructions": [
     "Stand facing a wall with your feet hip-width apart",
@@ -26,5 +20,6 @@
   ],
   "difficulty": 20,
   "is_mobility": true,
-  "mode": "duration"
+  "mode": "duration",
+  "aliases": ["Calf Push Stretch With Hands Against Wall"]
 }

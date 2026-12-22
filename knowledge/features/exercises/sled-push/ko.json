@@ -1,5 +1,5 @@
 {
-  "name": "슬레드 푸시",
+  "name": "프롤러 슬레드 푸시",
   "instructions": [
     "슬레드에 원하는 무게를 실으세요",
     "슬레드 뒤에 서서 가슴이나 허리 높이에서 핸들을 잡으세요",
@@ -9,11 +9,9 @@
     "원하는 거리만큼 계속 미세요",
     "휴식하고 원하는 세트 수만큼 반복하세요"
   ],
-  "aliases": [
-    "슬레드 푸시"
-  ],
+  "aliases": ["슬레드 푸시"],
   "sourceHash": {
-    "name": "07db9240a8fa403a543ea7e96ecc137852d2dbf96b84e1f4d747fa3af67adc85",
+    "name": "77fd2e2380a882a7b7318581df6aefeac70fa8808fdb87358e01de2ca963dff0",
     "instructions": "d54405ae7e425467ed919f76bb77f7df81a18cf9d909471d0982f8fda1926e8a"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "Remada curvada com barra V com alavanca",
+  "name": "Máquina de remada com apoio no peito (barra V)",
   "instructions": [
     "Ajuste a altura do assento e posicione-se de frente para a máquina.",
     "Segure a barra V com pegada por cima, dobrando pelo quadril com as costas retas e planas e os joelhos levemente flexionados.",
@@ -7,10 +7,11 @@
     "Faça uma pausa por um momento no topo do movimento, depois libere lentamente o peso de volta à posição inicial."
   ],
   "aliases": [
-    "máquina flexionado remada v barra"
+    "máquina flexionado remada v barra",
+    "Remada curvada com barra V com alavanca"
   ],
   "sourceHash": {
-    "name": "744eb0a05eef2f85c3d62c869439928b58423c15d09a5b8e549fb152a1646e90",
+    "name": "2ea2c2b18e68cbdc46db2d78b333966bbb56f7f204666f386054fc9b6a9f6d8c",
     "instructions": "ffb65798c5fabe223002bc3cf0be2b03f560f10563b5f4b8012b76b935c3e406"
   }
 }

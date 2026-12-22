@@ -1,5 +1,5 @@
 {
-  "name": "Flexión lateral con barra V. 2",
+  "name": "Flexión lateral con barra",
   "instructions": [
     "Ponte de pie con los pies a la anchura de los hombros y sujeta una barra con ambas manos, las palmas hacia abajo",
     "Mantén la espalda recta y el core activado durante todo el ejercicio",
@@ -9,7 +9,8 @@
     "Continúa alternando lados el número deseado de repeticiones"
   ],
   "sourceHash": {
-    "name": "4bc8dbbb13a04e9b8efd760e6fe20a60500bfeaef39fa4f1f1395065f4c8b7c5",
+    "name": "34fba977cd084d0eb72ecf7893eb49f8288442c0b82ba3a52590f60518ff72ed",
     "instructions": "b4fe4824775d9bca0f9af3d68d7fa79605a818426b601adedddc4fd5a4905212"
-  }
+  },
+  "aliases": ["Flexión lateral con barra V. 2"]
 }

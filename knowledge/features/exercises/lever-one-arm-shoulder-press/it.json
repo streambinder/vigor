@@ -1,5 +1,5 @@
 {
-  "name": "Shoulder press a un braccio a leva",
+  "name": "Macchina per shoulder press (un braccio)",
   "instructions": [
     "Regola l'altezza del sedile e posizionati sulla macchina con la schiena contro il cuscinetto, contraendo il core e i glutei.",
     "Afferra la maniglia della leva con una mano e posiziona il gomito a un angolo di 90 gradi.",
@@ -8,10 +8,11 @@
     "Passa all'altro braccio e ripeti."
   ],
   "aliases": [
-    "macchina un braccio spalla spinta"
+    "macchina un braccio spalla spinta",
+    "Shoulder press a un braccio a leva"
   ],
   "sourceHash": {
-    "name": "78fe62ddad57a06d7c50cdb2b8e94ee1f343d8290bb67d577461e8334d0b7305",
+    "name": "c55526bfa33463b62643584b12902d599a84f020a334b6d7e868502662113148",
     "instructions": "903d0edef348698788912b2b27d14df3f082478e1becc67c892258e8f7444f54"
   }
 }

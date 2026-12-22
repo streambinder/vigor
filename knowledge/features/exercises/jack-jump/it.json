@@ -2,15 +2,14 @@
   "name": "Jack jump",
   "instructions": [
     "Stai in piedi con i piedi uniti e le braccia lungo i fianchi",
-    "Salta in alto, divaricando i piedi e sollevando le braccia sopra la testa",
-    "Mentre atterri, salta rapidamente per tornare alla posizione di partenza",
-    "Ripeti per il numero di ripetizioni desiderato"
+    "Salta divaricando le gambe alla larghezza delle spalle e sollevando le braccia sopra la testa",
+    "Salta di nuovo per riunire i piedi e abbassa le braccia lungo i fianchi",
+    "Ripeti il movimento rapidamente e ritmicamente per la durata desiderata",
+    "Mantieni il core attivo e atterra dolcemente sull'avampiede"
   ],
-  "aliases": [
-    "jack salto"
-  ],
+  "aliases": ["jack salto", "Jumping jack", "saltato jack"],
   "sourceHash": {
     "name": "1308dd3870fcf3c1610f9a801c204a6b02a8e279ca8a2b9dcd295c2c7a5943a0",
-    "instructions": "50bbcbb7054f7f49bd5341d9d71bbc7a9d1aad778cc68b539e05cc960ff39cbe"
+    "instructions": "40327cb3c30a0fa6b70aae6228ba9fe6dab28b247d8b791b918ca0c39ddb57bd"
   }
 }

@@ -4,30 +4,22 @@
   "equipment": [],
   "type": "bodyweight",
   "flags": [],
-  "muscles": [
-    "legs",
-    "core",
-    "shoulders"
-  ],
-  "movementPattern": [
-    "Stretch",
-    "Rotation"
-  ],
+  "muscles": ["legs", "core", "shoulders", "glutes"],
+  "movementPattern": ["Stretch", "Rotation"],
   "mechanic": "compound",
   "force": "static",
-  "primaryMuscles": [
-    "legs"
-  ],
-  "secondaryMuscles": [
-    "glutes"
-  ],
+  "primaryMuscles": ["legs"],
+  "secondaryMuscles": ["glutes"],
   "instructions": [
-    "Start in lunge position with hands on floor",
-    "Rotate torso opening one arm to ceiling",
-    "Hold and return hand to floor",
-    "Step forward and repeat on other side"
+    "Start in a lunge position with your right foot forward and your left foot back",
+    "Place your hands on the ground on either side of your right foot",
+    "Lower your left knee to the ground and extend your right leg, keeping your right foot flat on the ground",
+    "Rotate your torso to the right, reaching your right arm up towards the ceiling",
+    "Hold this position for a few seconds, then return to the starting position",
+    "Switch sides and repeat the stretch with your left foot forward"
   ],
   "difficulty": 40,
   "is_mobility": true,
-  "mode": "duration"
+  "mode": "duration",
+  "aliases": ["World Greatest Stretch"]
 }

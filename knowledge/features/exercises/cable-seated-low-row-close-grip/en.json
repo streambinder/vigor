@@ -1,22 +1,14 @@
 {
   "id": "cable-seated-low-row-close-grip",
   "name": "Cable Seated Low Row Close Grip",
-  "equipment": [
-    "cable"
-  ],
+  "equipment": ["seated cable row machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
+  "primaryMuscles": ["back"],
   "secondaryMuscles": [],
   "instructions": [
     "Sit at the cable row with a close grip handle and keep your chest tall.",

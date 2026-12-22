@@ -1,16 +1,20 @@
 {
-  "name": "Reverse Hyper",
+  "name": "Reverse-Hyper-Maschine",
   "instructions": [
-    "Lege dich mit dem Gesicht nach unten auf die Reverse-Hyper-Maschine",
-    "Halte die Griffe und schwinge die Beine nach hinten und oben",
-    "Spanne oben die Glutes an",
-    "Senke kontrolliert ab"
+    "Stelle die Leverage-Maschine auf deinen Körper ein und sichere deine Füße in den Fußpolstern.",
+    "Lege dich mit dem Gesicht nach unten auf die Maschine, der Oberkörper hängt über die Kante, die Hüften ruhen auf dem Polster und der Nacken bleibt neutral.",
+    "Verschränke die Arme vor der Brust oder lege sie hinter den Kopf.",
+    "Spanne die Glutes und die hintere Oberschenkelmuskulatur an und beuge die Hüften, um die Beine nach oben zu heben, bis sie parallel zum Boden sind, ohne zu überstrecken.",
+    "Halte oben kurz inne, während du die Glutes anspannst, und senke die Beine dann langsam in die Ausgangsposition ab."
   ],
   "aliases": [
-    "umgekehrt Hyper"
+    "umgekehrt Hyper",
+    "Lever Reverse Hyperextension",
+    "Maschine umgekehrt Hyperextension",
+    "Reverse Hyper"
   ],
   "sourceHash": {
-    "name": "b14bc593100d8db1c474ca09b204f5b4f36f2da29cc9a8f83b55679a18fc6fd6",
-    "instructions": "3d12fce57e2d39da463bf039e67fac393275a522d21cd75e1eedcd1ea5718f3e"
+    "name": "f16ba4e1db217813cccd2cae4330cc4904e29ad8b7de200144cd3e43844c66dc",
+    "instructions": "7bda698d32be2a21013fbbaa9d75a90d80ef399fe6063a8c8fc65f571bb3ebee"
   }
 }

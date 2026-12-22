@@ -1,5 +1,5 @@
 {
-  "name": "Rowing assis à levier",
+  "name": "Machine de rowing assis",
   "instructions": [
     "Réglez la hauteur de l'assise et les repose-pieds dans une position confortable.",
     "Asseyez-vous sur la machine avec les pectoraux contre le coussin et les pieds sur les repose-pieds.",
@@ -9,11 +9,9 @@
     "Faites une pause un instant au sommet du mouvement.",
     "Relâchez lentement les poignées et revenez à la position de départ."
   ],
-  "aliases": [
-    "machine assis tirage"
-  ],
+  "aliases": ["machine assis tirage", "Rowing assis à levier"],
   "sourceHash": {
-    "name": "7abee8e6551831bea4a0595ea1ceedb86c156213d262a0e3efde978b81798b43",
+    "name": "4b8169f4f6efa334185f3249b5e756a87536309014ef7fe701096e5efd566d15",
     "instructions": "a7bf6304cb9a35cf950b12a8cba1a371cb221e7fb4b1f48392f7dd3a14f1571d"
   }
 }

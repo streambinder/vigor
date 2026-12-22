@@ -1,16 +1,20 @@
 {
-  "name": "Hyperextension inversée",
+  "name": "Machine à hyperextension inversée",
   "instructions": [
-    "S'allonger sur le ventre sur la machine d'hyperextension inversée",
-    "Tenir les poignées et balancer les jambes en arrière et vers le haut",
-    "Contracter fort les fessiers en haut",
-    "Descendre de façon contrôlée"
+    "Régler la machine à levier à votre corps et fixer les pieds dans les coussinets.",
+    "S'allonger sur le ventre sur la machine, le haut du corps dépassant du bord, les hanches posées sur le coussin et le cou en position neutre.",
+    "Croiser les bras sur la poitrine ou les placer derrière la tête.",
+    "Contracter les fessiers et les ischio-jambiers et fléchir les hanches pour lever les jambes jusqu'à ce qu'elles soient parallèles au sol, sans hyperextension.",
+    "Marquer une pause en haut en contractant les fessiers, puis descendre lentement les jambes jusqu'à la position de départ."
   ],
   "aliases": [
-    "inversé hyper"
+    "inversé hyper",
+    "Hyperextension inversée à levier",
+    "machine inversé hyperextension",
+    "Hyperextension inversée"
   ],
   "sourceHash": {
-    "name": "b14bc593100d8db1c474ca09b204f5b4f36f2da29cc9a8f83b55679a18fc6fd6",
-    "instructions": "3d12fce57e2d39da463bf039e67fac393275a522d21cd75e1eedcd1ea5718f3e"
+    "name": "f16ba4e1db217813cccd2cae4330cc4904e29ad8b7de200144cd3e43844c66dc",
+    "instructions": "7bda698d32be2a21013fbbaa9d75a90d80ef399fe6063a8c8fc65f571bb3ebee"
   }
 }

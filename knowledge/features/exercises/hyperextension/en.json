@@ -1,27 +1,15 @@
 {
   "id": "hyperextension",
   "name": "Hyperextension",
-  "equipment": [
-    "bench"
-  ],
+  "equipment": ["bench"],
   "type": "bodyweight",
   "flags": [],
-  "muscles": [
-    "back",
-    "glutes"
-  ],
-  "movementPattern": [
-    "Hinge"
-  ],
+  "muscles": ["back", "glutes"],
+  "movementPattern": ["Hinge"],
   "mechanic": "isolation",
   "force": "push",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "glutes",
-    "legs"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["glutes", "legs"],
   "instructions": [
     "Adjust the hyperextension bench so your upper thighs rest on the pad and your feet are secured.",
     "Cross your arms over your chest or place your hands behind your head, keeping your neck neutral.",
@@ -30,5 +18,6 @@
   ],
   "difficulty": 35,
   "is_mobility": false,
-  "mode": "either"
+  "mode": "either",
+  "aliases": ["Hyperextension (On Bench)"]
 }

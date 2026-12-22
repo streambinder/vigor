@@ -45,13 +45,12 @@ func GetProgress(userID uuid.UUID) (model.Progress, error) {
 		return model.Progress{}, err
 	}
 
-	exerciseMap := make(map[string]*model.Exercise, len(allExercises))
+	exerciseMap := exerciseMapWithMerges(allExercises)
 	muscleMaxes := make(map[string]int)
 	allMuscles := make(map[string]bool)
 
 	for i := range allExercises {
 		ex := &allExercises[i]
-		exerciseMap[ex.ID] = ex
 		if len(ex.Muscles) > 0 && ex.Difficulty > muscleMaxes[ex.Muscles[0]] {
 			muscleMaxes[ex.Muscles[0]] = ex.Difficulty
 		}

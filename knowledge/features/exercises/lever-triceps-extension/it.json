@@ -1,5 +1,5 @@
 {
-  "name": "Estensione per tricipiti alla macchina a leva",
+  "name": "Macchina per estensione tricipiti",
   "instructions": [
     "Regola l'altezza del sedile e posizionati sulla macchina con il dorso contro il cuscinetto.",
     "Afferra le maniglie con presa prona e distendi completamente le braccia davanti a te.",
@@ -7,10 +7,11 @@
     "Fai una pausa per un momento in basso, poi spingi le maniglie di nuovo su alla posizione di partenza distendendo le braccia, contraendo i tricipiti a completa estensione."
   ],
   "aliases": [
-    "macchina tricipiti estensione"
+    "macchina tricipiti estensione",
+    "Estensione per tricipiti alla macchina a leva"
   ],
   "sourceHash": {
-    "name": "87c6d8d7390d09f0ce1ad1425e72997198aa774b579341bbd03065beb52882ee",
+    "name": "c9b66e262305ef50230923a5ac10ea1877f4fb1df7789a9d23dc30bd3856c6b8",
     "instructions": "bdc94253e38b068fd6d6c06b4671712929cc58be8302df66eeb03133af013cd4"
   }
 }

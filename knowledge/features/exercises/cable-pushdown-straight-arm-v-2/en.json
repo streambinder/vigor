@@ -1,26 +1,15 @@
 {
   "id": "cable-pushdown-straight-arm-v-2",
-  "name": "Cable Pushdown (Straight Arm) V. 2",
-  "equipment": [
-    "cable"
-  ],
+  "name": "Cable Pushdown (Straight Arm)",
+  "equipment": ["cable"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "shoulders",
-    "back"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["shoulders", "back"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "shoulders"
-  ],
-  "secondaryMuscles": [
-    "back"
-  ],
+  "primaryMuscles": ["shoulders"],
+  "secondaryMuscles": ["back"],
   "instructions": [
     "Attach a straight bar to a high pulley cable machine",
     "Stand facing the machine with your feet shoulder-width apart and a slight bend in your knees",
@@ -31,5 +20,6 @@
   ],
   "difficulty": 45,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Cable Pushdown (Straight Arm) V. 2"]
 }

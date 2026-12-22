@@ -1,5 +1,5 @@
 {
-  "name": "Remo sentado en máquina de polea",
+  "name": "Máquina de remo sentado en polea",
   "instructions": [
     "Siéntate en la máquina de remo en polea con los pies planos en las plataformas para pies y las rodillas ligeramente flexionadas.",
     "Agarra los agarres con un agarre prono, manteniendo la espalda recta, el pecho erguido y los hombros relajados.",
@@ -7,10 +7,13 @@
     "Haz una pausa por un momento en el pico del movimiento, luego libera lentamente los agarres de vuelta a la posición inicial."
   ],
   "aliases": [
-    "polea sentado remo"
+    "polea sentado remo",
+    "Remo en máquina de polea",
+    "polea máquina remo",
+    "Remo sentado en máquina de polea"
   ],
   "sourceHash": {
-    "name": "a56e92a19cd843c345b173797ff1e7dd33a9a3fff03a25ded24d5e78377d186f",
+    "name": "d4a2fa26f88fb6941d631cb8e4e6fe0bf296a17edfeeaf3b7e7ea903fd4227d5",
     "instructions": "4e65cb5d2d207033836b03af37183d0f3d68f36bf7517927fed8367761b53500"
   }
 }

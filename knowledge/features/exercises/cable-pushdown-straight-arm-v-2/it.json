@@ -1,5 +1,5 @@
 {
-  "name": "Pushdown ai cavi (braccia dritte) V. 2",
+  "name": "Pushdown ai cavi (braccia dritte)",
   "instructions": [
     "Collega una barra dritta a una macchina ai cavi con carrucola alta",
     "Stai in piedi davanti alla macchina con i piedi alla larghezza spalle e una leggera flessione delle ginocchia",
@@ -9,7 +9,8 @@
     "Ripeti per il numero di ripetizioni desiderato"
   ],
   "sourceHash": {
-    "name": "462ec00812458975aded35cc09c2e7843f1efa28341970a1c67b033ee82739a6",
+    "name": "472c1dfde6667af6dd5ce18839f8fcbece91147a1b930d2c19ab907f4706a593",
     "instructions": "e96f6e51b46425d6f2403e47074b97974a9f26757010e4d49c8ff1d7b32f47d1"
-  }
+  },
+  "aliases": ["Pushdown ai cavi (braccia dritte) V. 2"]
 }

@@ -120,7 +120,7 @@ func getAvailableExerciseTypes(c *fiber.Ctx) error {
 
 func getExerciseAnimation(c *fiber.Ctx) error {
 	var row knowledgeExerciseAnimation
-	err := database.Knowledge.Where("exercise_id = ?", c.Params("id")).First(&row).Error
+	err := database.Knowledge.Where("exercise_id = ?", database.ResolveExerciseID(c.Params("id"))).First(&row).Error
 	if err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return c.Status(http.StatusNotFound).JSON(fiber.Map{"error": "animation not found"})
@@ -145,11 +145,24 @@ func getAnimatedExercises(c *fiber.Ctx) error {
 		return c.Status(http.StatusInternalServerError).JSON(fiber.Map{"error": err.Error()})
 	}
 	rows := make([]animatedExerciseStill, 0, len(blobRows))
+	byID := make(map[string]animatedExerciseStill, len(blobRows))
 	for _, blob := range blobRows {
-		rows = append(rows, animatedExerciseStill{
+		row := animatedExerciseStill{
 			ExerciseID: blob.ExerciseID,
 			Still:      base64.StdEncoding.EncodeToString(blob.Still),
-		})
+		}
+		rows = append(rows, row)
+		byID[blob.ExerciseID] = row
+	}
+	// Historical removed ids resolve to the survivor still
+	// (cycle 029 merge map).
+	if merges, err := database.ExerciseMerges(); err == nil {
+		for removed, survivor := range merges {
+			if row, ok := byID[survivor]; ok {
+				row.ExerciseID = removed
+				rows = append(rows, row)
+			}
+		}
 	}
 	return c.JSON(rows)
 }
@@ -183,6 +196,18 @@ func getExerciseStills(c *fiber.Ctx) error {
 			row.Female = &encoded
 		case "male":
 			row.Male = &encoded
+		}
+	}
+	// Historical removed ids resolve to the survivor stills
+	// (cycle 029 merge map).
+	if merges, err := database.ExerciseMerges(); err == nil {
+		for removed, survivor := range merges {
+			if row, ok := byExercise[survivor]; ok {
+				alias := *row
+				alias.ExerciseID = removed
+				byExercise[removed] = &alias
+				ids = append(ids, removed)
+			}
 		}
 	}
 	sort.Strings(ids)
