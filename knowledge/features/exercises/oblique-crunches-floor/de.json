@@ -1,5 +1,5 @@
 {
-  "name": "Schräge Crunches am Boden",
+  "name": "Schräger Crunch",
   "instructions": [
     "Lege dich auf deinen Rücken mit gebeugten Knien und flachen Füßen auf dem Boden.",
     "Lege deine Hände hinter deinen Kopf oder kreuze sie über deiner Brust.",
@@ -8,10 +8,12 @@
     "Wiederhole auf der anderen Seite und wechsle mit jeder Wiederholung abwechselnd die Seiten."
   ],
   "aliases": [
-    "schräg Bauch Crunches Boden"
+    "schräg Bauch Crunches Boden",
+    "Schräger Crunch V. 2",
+    "Schräge Crunches am Boden"
   ],
   "sourceHash": {
-    "name": "39d0787881e03d9fd6b92aae6bd9fe1bd601cc50ebca9a7bd2a2d8c1cd10cceb",
+    "name": "ddabdf0fbf359cb520d1a6b38bfeacf4956218c5d2b1e1af8aa8ee5879e30145",
     "instructions": "63cfe3fc333fb6c3f2a5e2b78040f3c1c4ce5e7b31773a8d19589481e50e5539"
   }
 }

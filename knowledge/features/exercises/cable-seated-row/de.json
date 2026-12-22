@@ -1,5 +1,5 @@
 {
-  "name": "Sitzendes Rudern am Kabelzug",
+  "name": "Sitzende Kabelzug-Rudermaschine",
   "instructions": [
     "Setze dich an die Maschine zum sitzenden Rudern am Kabelzug mit Füßen flach auf den Fußstützen und Knien leicht gebeugt.",
     "Greife die Griffe im Obergriff und halte deinen Rücken gerade, deine Brust aufrecht und deine Schultern entspannt.",
@@ -7,10 +7,13 @@
     "Mache am Höhepunkt der Bewegung eine kurze Pause und lasse die Griffe dann langsam zurück zur Startposition."
   ],
   "aliases": [
-    "Kabelzug sitzend Rudern"
+    "Kabelzug sitzend Rudern",
+    "Rudern an der Kabelzugmaschine",
+    "Kabelzug Maschine Rudern",
+    "Sitzendes Rudern am Kabelzug"
   ],
   "sourceHash": {
-    "name": "a56e92a19cd843c345b173797ff1e7dd33a9a3fff03a25ded24d5e78377d186f",
+    "name": "d4a2fa26f88fb6941d631cb8e4e6fe0bf296a17edfeeaf3b7e7ea903fd4227d5",
     "instructions": "4e65cb5d2d207033836b03af37183d0f3d68f36bf7517927fed8367761b53500"
   }
 }

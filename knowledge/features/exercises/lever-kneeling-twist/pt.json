@@ -1,5 +1,5 @@
 {
-  "name": "Torção ajoelhado na alavanca",
+  "name": "Máquina de rotação de tronco (torção ajoelhado)",
   "instructions": [
     "Ajuste a altura do assento e posicione-se na máquina com os joelhos apoiados nas almofadas e a parte superior do corpo voltada para frente",
     "Segure as manoplas ou as laterais da máquina para estabilidade",
@@ -8,11 +8,9 @@
     "Repita a torção para o lado oposto",
     "Continue alternando os lados pelo número desejado de repetições"
   ],
-  "aliases": [
-    "máquina ajoelhado rotação"
-  ],
+  "aliases": ["máquina ajoelhado rotação", "Torção ajoelhado na alavanca"],
   "sourceHash": {
-    "name": "f04657361e2076db88bc6aa0e5c69c286d165194de028572ef2fdd0478834e28",
+    "name": "f3fdbc04b9f7ea4dcb8ee2bbf4790b5f055e3a84e8daf7a5d330c7268f640664",
     "instructions": "e889be0e637bed3f34e4511f38343826fb496e66caa5e95b1079c4b292688e68"
   }
 }

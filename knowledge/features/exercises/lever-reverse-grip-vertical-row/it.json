@@ -1,5 +1,5 @@
 {
-  "name": "Remata verticale a leva con presa inversa",
+  "name": "Macchina per rematore con appoggio sul petto (verticale, presa inversa)",
   "instructions": [
     "Regola l'altezza del sedile e la posizione della pedana poggiapiedi per garantire un allineamento corretto.",
     "Siediti sulla macchina con il petto contro il cuscinetto e i piedi piatti sulla pedana poggiapiedi.",
@@ -9,10 +9,11 @@
     "Fai una pausa per un momento in alto nel movimento, quindi rilascia lentamente e distendi le braccia di nuovo alla posizione di partenza, controllando il ritorno."
   ],
   "aliases": [
-    "macchina inverso presa verticale rematore"
+    "macchina inverso presa verticale rematore",
+    "Remata verticale a leva con presa inversa"
   ],
   "sourceHash": {
-    "name": "4d2739d2e46645601b5c9462629d7f0942ede69d81c1df6afe4048020996d6b6",
+    "name": "bc5f6642df81877b3f044fe125abc490b089e31d1eec777e75fdc654b153bfd4",
     "instructions": "283faed3ba7c8866fbfd5025956795e93f4c85e0228dd6d8195b964711cec323"
   }
 }

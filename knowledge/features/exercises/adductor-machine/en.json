@@ -1,23 +1,15 @@
 {
   "id": "adductor-machine",
   "name": "Adductor Machine",
-  "equipment": [
-    "leverage machine"
-  ],
+  "equipment": ["adductor machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "legs"
-  ],
-  "movementPattern": [
-    "Isolation"
-  ],
+  "muscles": ["legs", "glutes"],
+  "movementPattern": ["Isolation"],
   "mechanic": "isolation",
   "force": "static",
-  "primaryMuscles": [
-    "legs"
-  ],
-  "secondaryMuscles": [],
+  "primaryMuscles": ["legs"],
+  "secondaryMuscles": ["glutes"],
   "instructions": [
     "Sit with legs spread on pads",
     "Squeeze legs together against resistance",
@@ -26,5 +18,6 @@
   ],
   "difficulty": 25,
   "is_mobility": false,
-  "mode": "either"
+  "mode": "either",
+  "aliases": ["Lever Seated Hip Adduction"]
 }

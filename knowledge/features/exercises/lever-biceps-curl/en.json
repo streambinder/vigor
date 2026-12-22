@@ -1,22 +1,14 @@
 {
   "id": "lever-biceps-curl",
-  "name": "Lever Biceps Curl",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Biceps Curl Machine",
+  "equipment": ["biceps curl machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "arms"
-  ],
-  "movementPattern": [
-    "Isolation"
-  ],
+  "muscles": ["arms"],
+  "movementPattern": ["Isolation"],
   "mechanic": "isolation",
   "force": "pull",
-  "primaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["arms"],
   "secondaryMuscles": [],
   "instructions": [
     "Adjust the seat height and sit on the machine with your back against the pad.",
@@ -27,5 +19,6 @@
   ],
   "difficulty": 25,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever Biceps Curl"]
 }

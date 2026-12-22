@@ -1,22 +1,14 @@
 {
   "id": "lever-seated-leg-raise-crunch",
-  "name": "Lever Seated Leg Raise Crunch",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Ab Crunch Machine (Leg Raise)",
+  "equipment": ["ab crunch machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "core"
-  ],
-  "movementPattern": [
-    "Core"
-  ],
+  "muscles": ["core"],
+  "movementPattern": ["Core"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "core"
-  ],
+  "primaryMuscles": ["core"],
   "secondaryMuscles": [],
   "instructions": [
     "Sit on the leverage machine with your back against the backrest and your feet on the footrests.",
@@ -26,5 +18,6 @@
   ],
   "difficulty": 30,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever Seated Leg Raise Crunch"]
 }

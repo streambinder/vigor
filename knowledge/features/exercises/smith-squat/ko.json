@@ -9,9 +9,7 @@
     "허벅지가 바닥과 평행하게 되거나 살짝 아래로 내려갈 때까지 내리세요.",
     "하단 자세에서 잠시 정지한 뒤, 뒤꿈치로 밀어 올려 시작 자세로 돌아가세요."
   ],
-  "aliases": [
-    "smith 스쿼트"
-  ],
+  "aliases": ["smith 스쿼트", "스미스 머신 스쿼트", "smith 머신 스쿼트"],
   "sourceHash": {
     "name": "3effa4181d2f6330a59027c814bfcacfa18c506882bc5c53811ef387fe99e240",
     "instructions": "4bbabc6fea0ed0b19f97b365ee0c3030b09d70781dde383a09a1512122e53360"

@@ -1,5 +1,5 @@
 {
-  "name": "Fondo de pecho asistido con agarre ancho (de rodillas)",
+  "name": "Máquina de fondos asistidos (pecho agarre ancho)",
   "instructions": [
     "Ajusta la máquina a la altura deseada y asegura las rodillas sobre la almohadilla.",
     "Agarra las asas con agarre ancho, mantén los codos ligeramente flexionados e inclínate hacia adelante para enfatizar el pecho.",
@@ -7,10 +7,11 @@
     "Empújate de nuevo a la posición inicial extendiendo los brazos."
   ],
   "aliases": [
-    "asistido ancho agarre pecho fondos de rodillas"
+    "asistido ancho agarre pecho fondos de rodillas",
+    "Fondo de pecho asistido con agarre ancho (de rodillas)"
   ],
   "sourceHash": {
-    "name": "1196502638df1e7e104fb94c27cfd340af3f2f419c806aa73805875d92bef701",
+    "name": "e208b81663150a60d63542fd840135f8f3ae7f059b83d48542831d5dc1decc92",
     "instructions": "082f611e88a3ffcdb939538467218dd31f0dea73f9c502e9859a37cfef8831b9"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "Caminar en bicicleta estática",
+  "name": "Bicicleta estática",
   "instructions": [
     "Ajusta la altura y la posición del asiento en la bicicleta estática para asegurar una alineación adecuada",
     "Coloca los pies en los pedales y asegúralos con las correas si están disponibles",
@@ -10,7 +10,8 @@
     "Estira los músculos de las piernas después del entrenamiento para prevenir la rigidez y promover la recuperación"
   ],
   "sourceHash": {
-    "name": "a2f8586c985c1724482107d37232c2b25caafc031e0227d52bd6fee2da9e7edf",
+    "name": "7b335a1afbc073dc28eecd8f209c142a5936d2e422184f1cd1f33a9f6ae97f4a",
     "instructions": "b235b3615b35b9d674a28db574384b340b9b08756da8147a17f7f78ce259968b"
-  }
+  },
+  "aliases": ["Caminar en bicicleta estática"]
 }

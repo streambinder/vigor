@@ -1,5 +1,5 @@
 {
-  "name": "Remo sentado alterno con agarre estrecho en máquina de palanca",
+  "name": "Máquina de remo sentado (alterno, agarre cerrado)",
   "instructions": [
     "Ajusta la altura del asiento y la posición de la plataforma para pies para asegurar una alineación correcta.",
     "Siéntate en la máquina con la espalda recta, los pies planos en la plataforma para pies, el pecho erguido y los hombros hacia atrás.",
@@ -9,10 +9,11 @@
     "Controla el regreso mientras llevas lentamente el agarre de vuelta a la posición inicial, luego repite con el otro lado, alternando lados."
   ],
   "aliases": [
-    "máquina alternado estrecho agarre sentado remo"
+    "máquina alternado estrecho agarre sentado remo",
+    "Remo sentado alterno con agarre estrecho en máquina de palanca"
   ],
   "sourceHash": {
-    "name": "9b561d9b069b1ec2d00e18f40fc78f59b8f91a1645bcd39add9f234606c7cf88",
+    "name": "f111901c4c6506f97ff2fd6b05044d2070252f997b555b7fdef19181c3d53849",
     "instructions": "e0195088a957b104d0405dd3a1d60d86530d41036ae82133f3992ef06b5b9d9c"
   }
 }

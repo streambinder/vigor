@@ -1,29 +1,15 @@
 {
   "id": "lever-seated-good-morning",
-  "name": "Lever Seated Good Morning",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Seated Good Morning Machine",
+  "equipment": ["seated good morning machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back",
-    "glutes",
-    "legs"
-  ],
-  "movementPattern": [
-    "Hinge"
-  ],
+  "muscles": ["back", "glutes", "legs"],
+  "movementPattern": ["Hinge"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "legs"
-  ],
-  "secondaryMuscles": [
-    "core",
-    "glutes",
-    "back"
-  ],
+  "primaryMuscles": ["legs"],
+  "secondaryMuscles": ["core", "glutes", "back"],
   "instructions": [
     "Adjust the seat height so that your hips are slightly higher than your knees.",
     "Sit on the machine with your back against the pad and your feet flat on the footrests.",
@@ -33,5 +19,6 @@
   ],
   "difficulty": 30,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever Seated Good Morning"]
 }

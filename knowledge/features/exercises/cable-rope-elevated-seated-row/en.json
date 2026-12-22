@@ -1,26 +1,15 @@
 {
   "id": "cable-rope-elevated-seated-row",
   "name": "Cable Rope Elevated Seated Row",
-  "equipment": [
-    "cable"
-  ],
+  "equipment": ["seated cable row machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back",
-    "arms"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back", "arms"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["arms"],
   "instructions": [
     "Sit on the elevated seat facing the cable machine.",
     "Grab the cable rope handles with an overhand grip, palms facing each other.",

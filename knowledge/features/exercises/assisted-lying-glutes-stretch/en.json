@@ -1,26 +1,15 @@
 {
   "id": "assisted-lying-glutes-stretch",
   "name": "Assisted Lying Glutes Stretch",
-  "equipment": [
-    "partner"
-  ],
+  "equipment": ["partner"],
   "type": "special",
   "flags": [],
-  "muscles": [
-    "glutes",
-    "legs"
-  ],
-  "movementPattern": [
-    "Stretch"
-  ],
+  "muscles": ["glutes", "legs"],
+  "movementPattern": ["Stretch"],
   "mechanic": "isolation",
   "force": "static",
-  "primaryMuscles": [
-    "glutes"
-  ],
-  "secondaryMuscles": [
-    "legs"
-  ],
+  "primaryMuscles": ["glutes"],
+  "secondaryMuscles": ["legs"],
   "instructions": [
     "Lie on your back with your legs extended",
     "Bend your right knee and place your right ankle on your left thigh, just above the knee",
@@ -30,5 +19,6 @@
   ],
   "difficulty": 5,
   "is_mobility": true,
-  "mode": "duration"
+  "mode": "duration",
+  "aliases": ["Assisted Lying Gluteus And Piriformis Stretch"]
 }

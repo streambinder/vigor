@@ -1,5 +1,5 @@
 {
-  "name": "Unterstützter Brust-Dip mit weitem Griff (kniend)",
+  "name": "Unterstützte Dip-Maschine (Brust weiter Griff)",
   "instructions": [
     "Stelle die Maschine auf deine gewünschte Höhe ein und sichere deine Knie auf dem Polster.",
     "Greife die Griffe mit einem weiten Griff, halte deine Ellenbogen leicht gebeugt und lehne dich für die Betonung der Brust nach vorne.",
@@ -7,10 +7,11 @@
     "Drücke dich durch Strecken deiner Arme zurück in die Startposition hoch."
   ],
   "aliases": [
-    "unterstützt breit Griff Brust Dip kniend"
+    "unterstützt breit Griff Brust Dip kniend",
+    "Unterstützter Brust-Dip mit weitem Griff (kniend)"
   ],
   "sourceHash": {
-    "name": "1196502638df1e7e104fb94c27cfd340af3f2f419c806aa73805875d92bef701",
+    "name": "e208b81663150a60d63542fd840135f8f3ae7f059b83d48542831d5dc1decc92",
     "instructions": "082f611e88a3ffcdb939538467218dd31f0dea73f9c502e9859a37cfef8831b9"
   }
 }

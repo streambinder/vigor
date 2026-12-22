@@ -1,26 +1,15 @@
 {
   "id": "cable-lat-pulldown-full-range-of-motion",
   "name": "Cable Lat Pulldown Full Range Of Motion",
-  "equipment": [
-    "cable"
-  ],
+  "equipment": ["cable lat pulldown machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back",
-    "shoulders"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back", "shoulders"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "shoulders"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["shoulders"],
   "instructions": [
     "Sit on the lat pulldown machine with your knees positioned under the pads.",
     "Grasp the cable bar with an overhand grip, slightly wider than shoulder-width apart.",

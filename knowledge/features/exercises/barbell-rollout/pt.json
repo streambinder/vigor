@@ -1,13 +1,14 @@
 {
   "name": "Rollout com barra",
   "instructions": [
-    "Ajoelhe-se segurando a barra com anilhas no chão",
-    "Role a barra para a frente estendendo o corpo",
-    "Mantenha o core travado e as costas retas",
-    "Role de volta à posição ajoelhada"
+    "Ajoelhe-se no chão e segure uma barra com as duas mãos, na largura dos ombros",
+    "Role a barra para a frente estendendo os braços e mantendo o core travado",
+    "Continue rolando para a frente até o corpo estar completamente estendido e os braços acima da cabeça",
+    "Faça uma breve pausa e depois role lentamente a barra de volta em direção aos joelhos mantendo o controle",
+    "Repita o número de repetições desejado"
   ],
   "sourceHash": {
     "name": "3a3d8cab1e5ff17b31d34020fc8ac253aa08ca114d417ffcc21a3dcd8ea34054",
-    "instructions": "428aa36c0df69a1eb8a4fefded2b6487adf9eccc932bb1f309da9e11c785e30d"
+    "instructions": "397badcb4044ee380350d22d0f4783bad3d4bff7d3630413812c8800adf7b8e0"
   }
 }

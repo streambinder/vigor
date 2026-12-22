@@ -1,14 +1,18 @@
 {
   "name": "Supino a partir dos Pinos com Barra",
   "instructions": [
-    "Posicione os pinos de segurança em um power rack na altura do peitoral",
-    "Posicione-se sob a barra e segure-a um pouco mais afastada do que a largura dos ombros",
-    "Empurre a barra a partir dos pinos até o lockout total, contraindo no topo",
-    "Abaixe a barra de volta aos pinos com controle, deixando-a assentar antes da próxima repetição",
-    "Concentre-se na potência explosiva a partir da posição de parada total"
+    "Posicione uma barra em um power rack na altura do peitoral",
+    "Fique de frente para a barra e posicione-se abaixo dela, com os pés na largura dos ombros",
+    "Segure a barra com pegada pronada, um pouco mais afastada do que a largura dos ombros",
+    "Levante a barra do rack e segure-a diretamente acima do peitoral, com os braços totalmente estendidos",
+    "Abaixe a barra em direção ao peitoral, mantendo os cotovelos próximos ao corpo",
+    "Faça uma pausa por um momento quando a barra tocar o peitoral",
+    "Empurre a barra de volta para cima até a posição inicial, estendendo totalmente os braços",
+    "Repita pelo número desejado de repetições"
   ],
   "sourceHash": {
     "name": "e64e364b320ad5193e52e9e9f3c407463b2a68076390a118f5629b53fe1422ba",
-    "instructions": "53fc7b43fc89a295f39dadfc4a77513cebc8845c1fcf9e599a5d25ecb91482cf"
-  }
+    "instructions": "eff9d5fe67269ac3c23a265dcf8473b1032404eb65e2de36faf1aa67e51f458d"
+  },
+  "aliases": ["Supino com barra nos pinos"]
 }

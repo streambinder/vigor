@@ -1,16 +1,15 @@
 {
   "name": "Langhantel Rollout",
   "instructions": [
-    "Knie dich hin und halte die Langhantel mit den Scheiben auf dem Boden",
-    "Rolle die Stange nach vorne und strecke den Körper aus",
-    "Halte den Core angespannt und den Rücken flach",
-    "Rolle zurück in die kniende Position"
+    "Knie dich auf den Boden und halte eine Langhantel mit beiden Händen schulterbreit",
+    "Rolle die Langhantel nach vorne, strecke die Arme aus und halte den Core angespannt",
+    "Rolle weiter nach vorne, bis der Körper vollständig ausgestreckt ist und die Arme über dem Kopf sind",
+    "Pausiere kurz und rolle die Langhantel dann langsam und kontrolliert zurück zu den Knien",
+    "Wiederhole die gewünschte Anzahl an Wiederholungen"
   ],
-  "aliases": [
-    "Langhantel rollout"
-  ],
+  "aliases": ["Langhantel rollout", "Langhantel Rollerout", "Langhantel"],
   "sourceHash": {
     "name": "3a3d8cab1e5ff17b31d34020fc8ac253aa08ca114d417ffcc21a3dcd8ea34054",
-    "instructions": "428aa36c0df69a1eb8a4fefded2b6487adf9eccc932bb1f309da9e11c785e30d"
+    "instructions": "397badcb4044ee380350d22d0f4783bad3d4bff7d3630413812c8800adf7b8e0"
   }
 }

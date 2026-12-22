@@ -63,6 +63,7 @@ func main() {
 		&model.Methodology{},
 		&model.Muscle{},
 		&model.AliasEmbedding{},
+		&model.ExerciseMerge{},
 	); err != nil {
 		log.Fatalf("Failed to migrate database: %s", err)
 	}
@@ -73,7 +74,13 @@ func main() {
 	if err := validateKnowledgeFiles(); err != nil {
 		log.Fatalf("Knowledge validation failed: %s", err)
 	}
+	if err := validateEquipmentCatalog(); err != nil {
+		log.Fatalf("Equipment catalog validation failed: %s", err)
+	}
 
+	if err := pruneCatalogResidue(gormDB); err != nil {
+		log.Fatalf("Catalog residue prune failed: %s", err)
+	}
 	if err := createVectorIndexes(gormDB); err != nil {
 		log.Fatalf("Failed to create vector indexes: %s", err)
 	}
@@ -119,6 +126,12 @@ func main() {
 	}
 	if err := bootstrapAliasEmbeddings(gormDB); err != nil {
 		log.Fatalf("Failed to inject alias embeddings: %s", err)
+	}
+	if err := bootstrapExerciseMerges(gormDB); err != nil {
+		log.Fatalf("Failed to inject exercise merges: %s", err)
+	}
+	if err := verifyBootstrapCounts(gormDB); err != nil {
+		log.Fatalf("Bootstrap count verification failed: %s", err)
 	}
 }
 
@@ -367,6 +380,11 @@ func exerciseEmbeddingTexts(bundle exerciseBundle) []exerciseEmbeddingText {
 			Name:         overlay.Name,
 			Instructions: overlay.Instructions,
 		})
+		// The overlay aliases are the removed descriptive names
+		// and synonyms of this language (cycle 029): they ride
+		// the embedding text so a mention by a removed name
+		// still correlates to the survivor.
+		localized.Aliases = overlay.Aliases
 		texts = append(texts, exerciseEmbeddingText{
 			exerciseID: bundle.Exercise.ID,
 			lang:       lang,
@@ -380,6 +398,14 @@ func boostrapExercises(gormDB *gorm.DB) error {
 	bundles, err := loadExerciseCatalog(filepath.Join("features", "exercises"))
 	if err != nil {
 		return err
+	}
+	vocabulary, err := loadEquipmentVocabulary()
+	if err != nil {
+		return err
+	}
+	equipmentVocabulary := make(map[string]model.Equipment, len(vocabulary))
+	for _, entry := range vocabulary {
+		equipmentVocabulary[entry.ID] = entry
 	}
 
 	// The Type and Flags vocabularies are files, like the catalog:
@@ -495,18 +521,32 @@ func boostrapExercises(gormDB *gorm.DB) error {
 			}
 		}
 		row.Aliases = derivedAliases(bundle)
+		// Loadable and generic parents derive from the equipment
+		// traits (cycle 029); validation already proved every
+		// reference is in vocabulary.
+		row.Loadable = false
+		row.EquipmentParents = nil
+		for _, equipment := range row.Equipment {
+			entry := equipmentVocabulary[equipment]
+			if entry.Loadable {
+				row.Loadable = true
+			}
+			if entry.Parent != "" {
+				row.EquipmentParents = append(row.EquipmentParents, entry.Parent)
+			}
+		}
 		if err := gormDB.Save(&row).Error; err != nil {
 			return err
 		}
 
+		var equipmentList []model.Equipment
 		if len(row.Equipment) > 0 {
-			var equipmentList []model.Equipment
 			if err := gormDB.Where("id IN ?", []string(row.Equipment)).Find(&equipmentList).Error; err != nil {
 				return err
 			}
-			if err := gormDB.Model(&row).Association("EquipmentList").Replace(&equipmentList); err != nil {
-				return err
-			}
+		}
+		if err := gormDB.Model(&row).Association("EquipmentList").Replace(&equipmentList); err != nil {
+			return err
 		}
 
 		// translations are image-owned and bootstrap is the only
@@ -889,10 +929,27 @@ func bootstrapEquipment(gormDB *gorm.DB) error {
 
 		gormDB.Where("equipment_id = ?", row.ID).Delete(&model.EquipmentEmbedding{})
 
-		aliases := row.Aliases
-		if len(aliases) == 0 {
-			aliases = []string{row.ID}
+		// The structured ten-language names are embedding forms
+		// beside the id and aliases (cycle 029), so a machine
+		// mention in any language correlates to its entry.
+		aliases := []string{row.ID}
+		for _, lang := range model.CatalogLanguages() {
+			if name := row.Names[lang]; name != "" {
+				aliases = append(aliases, name)
+			}
 		}
+		aliases = append(aliases, row.Aliases...)
+		seen := make(map[string]bool, len(aliases))
+		unique := aliases[:0]
+		for _, alias := range aliases {
+			key := strings.ToLower(strings.TrimSpace(alias))
+			if key == "" || seen[key] {
+				continue
+			}
+			seen[key] = true
+			unique = append(unique, alias)
+		}
+		aliases = unique
 
 		for _, alias := range aliases {
 			entries = append(entries, embeddingEntry{equipmentID: row.ID, text: alias})
@@ -1380,9 +1437,10 @@ func aliasRows(area aliasArea) (map[string][]string, error) {
 		return nil, err
 	}
 	var rows []struct {
-		ID      string   `json:"id"`
-		Name    string   `json:"name"`
-		Aliases []string `json:"aliases"`
+		ID      string            `json:"id"`
+		Name    string            `json:"name"`
+		Names   map[string]string `json:"names"`
+		Aliases []string          `json:"aliases"`
 	}
 	if err := json.Unmarshal(bytes, &rows); err != nil {
 		return nil, err
@@ -1392,6 +1450,11 @@ func aliasRows(area aliasArea) (map[string][]string, error) {
 		forms := []string{row.ID}
 		if row.Name != "" {
 			forms = append(forms, row.Name)
+		}
+		for _, lang := range model.CatalogLanguages() {
+			if name := row.Names[lang]; name != "" {
+				forms = append(forms, name)
+			}
 		}
 		forms = append(forms, row.Aliases...)
 		seen := make(map[string]bool, len(forms))

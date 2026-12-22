@@ -1,13 +1,16 @@
 {
   "name": "El mejor estiramiento del mundo",
   "instructions": [
-    "Empieza en posición de zancada con las manos en el suelo",
-    "Gira el torso abriendo un brazo hacia el techo",
-    "Mantén y vuelve a llevar la mano al suelo",
-    "Da un paso al frente y repite en el otro lado"
+    "Empieza en posición de zancada con el pie derecho adelante y el pie izquierdo atrás",
+    "Coloca las manos en el suelo a ambos lados del pie derecho",
+    "Baja la rodilla izquierda al suelo y extiende la pierna derecha, manteniendo el pie derecho plano en el suelo",
+    "Gira el torso a la derecha, estirando el brazo derecho hacia el techo",
+    "Mantén la posición durante unos segundos y luego vuelve a la posición inicial",
+    "Cambia de lado y repite el estiramiento con el pie izquierdo adelante"
   ],
   "sourceHash": {
     "name": "5b7a7db2e0aa2973ef0e82f4d0d8f4c8f30d4887b3600ffed2d43cebb4db9714",
-    "instructions": "12553f748448aee2eedc16a074db80f0903d8477686dffbaf22a31fd9cbc390b"
-  }
+    "instructions": "df370d3a2c6c42cd88b4adb1032b49c548c9393696fab742a52d603dd326326e"
+  },
+  "aliases": ["mundo máximo estiramiento"]
 }

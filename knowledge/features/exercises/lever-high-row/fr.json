@@ -1,5 +1,5 @@
 {
-  "name": "Rowing haut à levier",
+  "name": "Machine de rowing haut",
   "instructions": [
     "Réglez la hauteur de l'assise et la plateforme pour les pieds dans une position confortable.",
     "Asseyez-vous sur la machine avec les pectoraux contre le coussin et les pieds à plat sur la plateforme pour les pieds.",
@@ -8,11 +8,9 @@
     "Tirez les poignées vers le corps, en amenant les coudes vers le bas et en arrière et en contractant fort les omoplates l'une contre l'autre.",
     "Marquez une pause un instant au sommet du mouvement, en contractant fort les omoplates, puis relâchez lentement les poignées pour revenir à la position de départ."
   ],
-  "aliases": [
-    "machine haut tirage"
-  ],
+  "aliases": ["machine haut tirage", "Rowing haut à levier"],
   "sourceHash": {
-    "name": "4700666b2d24b7e7a245d0bd9b30f8c41faaad798aad076a3b9ed335c73e5355",
+    "name": "9be16059f6f033ba9513278c98c1cb1b9e51b749294f1d94906bd0b9010f1ed3",
     "instructions": "7e7d177430e5969e5325f3b5766a462a649607d1b832b1eed18f343388ad9b3b"
   }
 }

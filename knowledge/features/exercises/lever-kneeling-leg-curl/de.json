@@ -1,5 +1,5 @@
 {
-  "name": "Kniendes Beinbeugen an der Hebelmaschine",
+  "name": "Beinbeugemaschine kniend",
   "instructions": [
     "Stelle die Maschine auf deinen Körper ein und wähle das gewünschte Gewicht.",
     "Knie dich auf die Maschine mit dem Gesicht nach unten, mit deinen Knien auf dem Polster und deinen Füßen unter den Fußpolstern gesichert.",
@@ -9,10 +9,11 @@
     "Atme ein und senke deine Beine langsam in die Startposition, wobei du deine Knie vollständig streckst."
   ],
   "aliases": [
-    "Maschine kniend Bein Curl"
+    "Maschine kniend Bein Curl",
+    "Kniendes Beinbeugen an der Hebelmaschine"
   ],
   "sourceHash": {
-    "name": "7f050de03a60ea6258c0b08ead92661cf19b6fe665c9b05c99fd3953e4ec242f",
+    "name": "5cbebb6efb1ed9daf5869f08492b5af7bf654eb0ad2450fb08d3d1867d99faff",
     "instructions": "7f2b4b7636554e5ae8c004a3193aa0792d6e84929c1cc08a4a9f49b8e3e92047"
   }
 }

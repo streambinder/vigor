@@ -7,9 +7,7 @@
     "Faire une pause un instant en haut, puis descendre lentement le haut du corps pour revenir à la position de départ",
     "Répéter pour le nombre de répétitions souhaité"
   ],
-  "aliases": [
-    "demi assis haut"
-  ],
+  "aliases": ["demi assis haut", "Quart de Sit-up"],
   "sourceHash": {
     "name": "c71090e5760683bfe51d2386bb3d20748218664e02343a79097e80a9a616e51e",
     "instructions": "0b35ce3e053ca20d33d9f1af123d951b65ff2facf0e4c15adcc886cc9e7c2704"

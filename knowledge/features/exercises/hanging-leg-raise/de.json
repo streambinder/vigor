@@ -2,15 +2,18 @@
   "name": "Hängendes Beinheben",
   "instructions": [
     "Hänge dich an eine Klimmzugstange, mit vollständig gestreckten Armen und den Handflächen von dir weg gedreht.",
-    "Spanne deinen Core an und hebe deine Beine vor dem Körper hoch, wobei du sie gerade oder leicht gebeugt hältst.",
-    "Hebe sie weiter, bis deine Beine parallel zum Boden sind oder so hoch, wie du bequem kommst, und rolle dabei oben dein Becken ein.",
-    "Mache oben eine Pause für einen Moment und senke dann deine Beine langsam und kontrolliert wieder ab, ohne zu schwingen."
+    "Spanne deinen Core an und hebe deine Beine vor dem Körper hoch, wobei du sie gerade hältst.",
+    "Hebe sie weiter, bis deine Beine parallel zum Boden sind oder so hoch, wie du bequem kommst.",
+    "Mache oben eine Pause für einen Moment und senke dann deine Beine langsam wieder in die Ausgangsposition ab.",
+    "Wiederhole dies für die gewünschte Anzahl an Wiederholungen."
   ],
   "aliases": [
-    "hängend Bein Heben"
+    "hängend Bein Heben",
+    "Hängendes Beinheben mit geraden Beinen",
+    "hängend gestreckt Bein Heben"
   ],
   "sourceHash": {
     "name": "3033c4e8b853e38a648bd1d1525ba11a198a77529c8e3f346699b77b738ab792",
-    "instructions": "25ef0855c32138c6941520cf31ea71737043ed5c1ea10a7408323c257c592681"
+    "instructions": "a37c6107596c131b5262e045256304237f5ddb6f761aa3f17f6f1a75092a690c"
   }
 }

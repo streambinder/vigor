@@ -1,16 +1,20 @@
 {
-  "name": "Sentadilla hack",
+  "name": "Máquina de sentadilla hack",
   "instructions": [
-    "Coloca los hombros bajo las almohadillas de la máquina de sentadilla hack con la espalda plana contra la almohadilla.",
-    "Coloca los pies en la plataforma a la anchura de los hombros.",
-    "Baja flexionando las rodillas y las caderas, empujando las rodillas hacia afuera sobre los dedos de los pies.",
-    "Empuja con los talones para volver a la posición inicial."
+    "Ajusta la máquina de trineo a una posición cómoda para tu altura.",
+    "Colócate de pie con los pies a la anchura de los hombros sobre la plataforma, con las puntas ligeramente hacia afuera, y agárrate a las asas o barras para mayor estabilidad.",
+    "Baja el cuerpo flexionando las rodillas y las caderas, empujando las rodillas hacia afuera sobre los dedos de los pies y manteniendo la espalda recta, el pecho elevado y el abdomen contraído.",
+    "Sigue bajando hasta que los muslos estén paralelos al suelo o ligeramente por debajo.",
+    "Haz una breve pausa y luego empuja con los talones para elevar el cuerpo de vuelta a la posición inicial."
   ],
   "aliases": [
-    "hack sentadilla"
+    "hack sentadilla",
+    "Sentadilla Hack en Trineo",
+    "trineo hack sentadilla",
+    "Sentadilla hack"
   ],
   "sourceHash": {
-    "name": "390440166430f19f26b8e8ea0f52b08fc3ca28daf2f09ba19e712235628dcd18",
-    "instructions": "426aa6407a6cb925f93f0702a2adb5f1be93fa8d462d0c2f85747d3a8c9cfeae"
+    "name": "d0a9cd8fc1161c8dce58f90d8ebef780c88f54267ea7556d8a2cca39d34a3998",
+    "instructions": "400d992e25210080636c941b8093873017fbf0c62e4e60a9b8d1bda9ce018971"
   }
 }

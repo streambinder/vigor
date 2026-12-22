@@ -1,5 +1,5 @@
 {
-  "name": "Pieds Rapides V. 2",
+  "name": "Pieds Rapides",
   "instructions": [
     "Tenez-vous debout les pieds écartés à largeur d'épaules et les bras le long du corps",
     "Commencez par bouger rapidement vos pieds de haut en bas, comme si vous couriez sur place",
@@ -7,7 +7,8 @@
     "Continuez pendant la durée ou le nombre de répétitions souhaité"
   ],
   "sourceHash": {
-    "name": "32e6976a8df6f726c850b890d42d3ead9014495b5618cda2cd8c23a35954cd41",
+    "name": "7f761d20998110abe41c4e89cbe6f786d767c9a7fa86c8357cf219fcd8c0ffbc",
     "instructions": "270306fef05f02352bd4b459526d92c06bb976abb1962b896f21540f385ce0c9"
-  }
+  },
+  "aliases": ["Pieds Rapides V. 2"]
 }

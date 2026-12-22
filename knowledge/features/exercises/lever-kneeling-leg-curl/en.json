@@ -1,26 +1,15 @@
 {
   "id": "lever-kneeling-leg-curl",
-  "name": "Lever Kneeling Leg Curl",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Kneeling Leg Curl Machine",
+  "equipment": ["kneeling leg curl machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "glutes",
-    "legs"
-  ],
-  "movementPattern": [
-    "Isolation"
-  ],
+  "muscles": ["glutes", "legs"],
+  "movementPattern": ["Isolation"],
   "mechanic": "isolation",
   "force": "pull",
-  "primaryMuscles": [
-    "legs"
-  ],
-  "secondaryMuscles": [
-    "glutes"
-  ],
+  "primaryMuscles": ["legs"],
+  "secondaryMuscles": ["glutes"],
   "instructions": [
     "Adjust the machine to fit your body and select the desired weight.",
     "Kneel on the machine facing downwards, with your knees resting on the pad and your feet secured under the footpads.",
@@ -31,5 +20,6 @@
   ],
   "difficulty": 10,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever Kneeling Leg Curl"]
 }

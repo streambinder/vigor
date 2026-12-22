@@ -1,5 +1,5 @@
 {
-  "name": "Sentadilla Tumbada en Trineo",
+  "name": "Máquina de sentadilla tumbada",
   "instructions": [
     "Ajusta la máquina de trineo a un peso cómodo.",
     "Túmbate boca arriba en la máquina de trineo con los pies sobre la plataforma para pies.",
@@ -7,11 +7,9 @@
     "Activa los glúteos y los músculos del core, luego empuja con los talones y extiende las piernas para levantar el trineo, empujando las rodillas hacia afuera por encima de los dedos de los pies.",
     "Baja el trineo flexionando las rodillas y las caderas, manteniendo las rodillas hacia afuera por encima de los dedos de los pies."
   ],
-  "aliases": [
-    "trineo tumbado sentadilla"
-  ],
+  "aliases": ["trineo tumbado sentadilla", "Sentadilla Tumbada en Trineo"],
   "sourceHash": {
-    "name": "8234fdf1065e41033ee43919dbf356e5e29851bfb482f6c824fe03bdebf9a5d2",
+    "name": "2f01d9e9e3fcdb0a517da4f989844c844e8a83ad18360da99a4f712e5c08795b",
     "instructions": "0984ba84dc7e739c6bae3a0966b8ea10de088ff1d37c464a18f8c67b6a2b787c"
   }
 }

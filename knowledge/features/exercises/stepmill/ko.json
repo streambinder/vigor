@@ -1,5 +1,5 @@
 {
-  "name": "스텝밀",
+  "name": "스텝밀 머신",
   "instructions": [
     "스텝밀에 올라서서 사이드 레일을 가볍게 잡으세요",
     "편안한 속도로 스텝을 시작하세요",
@@ -9,7 +9,8 @@
     "내리기 전에 쿨다운을 위해 점차 속도를 줄이세요"
   ],
   "sourceHash": {
-    "name": "885fc6633ad98f6588ef30f741618b550a366c9da7bb6097b4e34dc2608e486d",
+    "name": "77498c3144601ead54bc5895b37a0c0e5ff3a07ab698fd15b1fb79754c01ab47",
     "instructions": "7998deb0904440cdb9cd949f977baac12edaea6d98692bc9afcacd0efe9829fb"
-  }
+  },
+  "aliases": ["스텝밀"]
 }

@@ -1,22 +1,14 @@
 {
   "id": "stationary-bike-walk",
-  "name": "Stationary Bike Walk",
-  "equipment": [
-    "stationary bike"
-  ],
+  "name": "Stationary Bike",
+  "equipment": ["stationary bike"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "legs"
-  ],
-  "movementPattern": [
-    "Cardio"
-  ],
+  "muscles": ["legs"],
+  "movementPattern": ["Cardio"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "legs"
-  ],
+  "primaryMuscles": ["legs"],
   "secondaryMuscles": [],
   "instructions": [
     "Adjust the seat height and position on the stationary bike to ensure proper alignment",
@@ -29,5 +21,6 @@
   ],
   "difficulty": 35,
   "is_mobility": false,
-  "mode": "duration"
+  "mode": "duration",
+  "aliases": ["Stationary Bike Walk"]
 }

@@ -1,16 +1,22 @@
 {
   "name": "Schulterpresse",
   "instructions": [
-    "Setze dich in die Schulterpresse mit den Griffen an deinen Schultern.",
-    "Spanne deinen Core an und spanne deine Glutes an.",
-    "Drücke die Griffe gerade nach oben über Kopf.",
-    "Senke kontrolliert ab und halte deinen Core angespannt."
+    "Stelle die Sitzhöhe und die Rückenlehne der Hebelmaschine auf eine bequeme Position ein.",
+    "Setze dich mit dem Rücken an die Rückenlehne und den Füßen flach auf den Boden, spanne deinen Core an und spanne deine Glutes an.",
+    "Greife die Griffe im Obergriff, etwas weiter als schulterbreit auseinander.",
+    "Drücke die Griffe nach oben und nach vorne, bis deine Arme vollständig gestreckt, aber nicht durchgedrückt sind.",
+    "Halte oben kurz inne und senke die Griffe dann langsam in die Ausgangsposition ab."
   ],
   "aliases": [
-    "Schulter Drücken Maschine"
+    "Schulter Drücken Maschine",
+    "Schulterdrücken an der Hebelmaschine",
+    "Maschine Schulter Drücken",
+    "Schulterdrücken an der Hebelmaschine V. 3",
+    "Military Press an der Hebelmaschine",
+    "Maschine Militär Drücken"
   ],
   "sourceHash": {
     "name": "6af5a85e6caf01bba7d9cba468de4c653080007bc56ba153ca36fe5b81e12f7a",
-    "instructions": "8eecac8907f397894fb7780b1bcade01536722432613e61dfacf0f330a206f95"
+    "instructions": "aec0deabeabd7230aa63e9f61ef50d782d84a7ee4386bfb59d49468a74c34c2f"
   }
 }

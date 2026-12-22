@@ -1,26 +1,15 @@
 {
   "id": "dumbbell-incline-shoulder-raise",
   "name": "Dumbbell Incline Shoulder Raise",
-  "equipment": [
-    "dumbbell"
-  ],
+  "equipment": ["dumbbell"],
   "type": "free_weights",
   "flags": [],
-  "muscles": [
-    "shoulders",
-    "back"
-  ],
-  "movementPattern": [
-    "Isolation"
-  ],
+  "muscles": ["shoulders", "back"],
+  "movementPattern": ["Isolation"],
   "mechanic": "isolation",
   "force": "push",
-  "primaryMuscles": [
-    "shoulders"
-  ],
-  "secondaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["shoulders"],
+  "secondaryMuscles": ["arms", "back"],
   "instructions": [
     "Set an incline bench to a 45-degree angle and sit on it with a dumbbell in each hand, palms facing down",
     "Rest the dumbbells on your thighs and lean back onto the bench",
@@ -31,5 +20,6 @@
   ],
   "difficulty": 40,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Dumbbell Incline Raise"]
 }

@@ -1,5 +1,5 @@
 {
-  "name": "杠杆髋伸展 V. 2",
+  "name": "髋伸展机",
   "instructions": [
     "调整器械以适应身体，坐在器械上，背部抵住靠背",
     "双脚放在脚踏上，握住把手以保持稳定性",
@@ -8,7 +8,8 @@
     "重复至目标次数"
   ],
   "sourceHash": {
-    "name": "3b94dea7252b06eee56a02d77b7c474256a71de7a6a8fea8959152885b7d327e",
+    "name": "2fbf2f9652c0fcab8c4d103f5cf45295e65a3a9b2e8edf77a903835a07301166",
     "instructions": "31951c02d007c48e66803908fc36cac74b77859ccfcff113ee861500f7ed4d84"
-  }
+  },
+  "aliases": ["杠杆髋伸展 V. 2"]
 }

@@ -1,32 +1,24 @@
 {
   "id": "pec-deck-machine",
   "name": "Pec Deck Machine",
-  "equipment": [
-    "leverage machine"
-  ],
+  "equipment": ["pec deck machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "chest"
-  ],
-  "movementPattern": [
-    "Isolation"
-  ],
+  "muscles": ["chest", "shoulders"],
+  "movementPattern": ["Isolation"],
   "mechanic": "isolation",
   "force": "push",
-  "primaryMuscles": [
-    "chest"
-  ],
-  "secondaryMuscles": [
-    "shoulders"
-  ],
+  "primaryMuscles": ["chest"],
+  "secondaryMuscles": ["shoulders"],
   "instructions": [
-    "Sit with arms on pads at chest level",
-    "Squeeze arms together in front of chest",
-    "Hold contraction briefly",
-    "Return with control"
+    "Adjust the seat height and sit on the machine with your back against the pad.",
+    "Grasp the handles with a pronated grip and keep your elbows slightly bent.",
+    "Exhale and push the handles forward, bringing them together in front of your chest.",
+    "Pause for a moment, squeezing your chest muscles.",
+    "Inhale and slowly return to the starting position under control, allowing your chest muscles to stretch."
   ],
   "difficulty": 30,
   "is_mobility": false,
-  "mode": "either"
+  "mode": "either",
+  "aliases": ["Lever Seated Fly"]
 }

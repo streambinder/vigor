@@ -1,5 +1,5 @@
 {
-  "name": "Wadenheben stehend an der Hebelmaschine",
+  "name": "Stehende Wadenheben-Maschine",
   "instructions": [
     "Stelle die Maschine auf deine Größe ein und stehe mit deinen Füßen schulterbreit auseinander.",
     "Lege deine Schultern unter die Polster und halte dich an den Griffen für Stabilität fest.",
@@ -7,10 +7,11 @@
     "Kontrolliere das Absenken, während du deine Fersen langsam zurück in eine volle Dehnung unten senkst."
   ],
   "aliases": [
-    "Maschine stehend Wade Heben"
+    "Maschine stehend Wade Heben",
+    "Wadenheben stehend an der Hebelmaschine"
   ],
   "sourceHash": {
-    "name": "844c967c3af032b3861c96e5b202dcd6ca539802e2074fb6183b005d24008613",
+    "name": "33469f0b77f6c3f08e43e7cc6c5c7c4eba47808be8c62db166ccec023dc49390",
     "instructions": "54f06ff39a19d392b2d8177ad1facd6f24ea10d9b40e8790dc0f7c9316f38b00"
   }
 }

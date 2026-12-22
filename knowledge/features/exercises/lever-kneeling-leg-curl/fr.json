@@ -1,5 +1,5 @@
 {
-  "name": "Leg curl à genoux à levier",
+  "name": "Machine leg curl à genoux",
   "instructions": [
     "Réglez la machine à votre corps et sélectionnez le poids souhaité.",
     "Mettez-vous à genoux sur la machine face vers le bas, avec les genoux sur le coussin et les pieds fixés sous les coussins pour les pieds.",
@@ -8,11 +8,9 @@
     "Marquez une pause un instant au sommet du mouvement, en contractant fort les ischio-jambiers.",
     "Inspirez et abaissez lentement les jambes pour revenir à la position de départ, en tendant complètement les genoux."
   ],
-  "aliases": [
-    "machine à genoux jambe curl"
-  ],
+  "aliases": ["machine à genoux jambe curl", "Leg curl à genoux à levier"],
   "sourceHash": {
-    "name": "7f050de03a60ea6258c0b08ead92661cf19b6fe665c9b05c99fd3953e4ec242f",
+    "name": "5cbebb6efb1ed9daf5869f08492b5af7bf654eb0ad2450fb08d3d1867d99faff",
     "instructions": "7f2b4b7636554e5ae8c004a3193aa0792d6e84929c1cc08a4a9f49b8e3e92047"
   }
 }

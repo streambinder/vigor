@@ -1,5 +1,5 @@
 {
-  "name": "Agachamento split com barra V. 2",
+  "name": "Agachamento split com barra",
   "instructions": [
     "Fique em pé com os pés afastados na largura dos ombros, segurando uma barra sobre a parte superior das costas, peito alto e abdômen travado.",
     "Dê um passo grande para a frente com o pé direito, mantendo o tronco ereto.",
@@ -8,7 +8,8 @@
     "Repita com a perna esquerda à frente."
   ],
   "sourceHash": {
-    "name": "169b2db0433e4fb66ef14d7bea82cc105d1c7706e77d5c2f7cfe35f0e3852c6e",
+    "name": "30d9959072e374b09457928bba75dd711ed198e52859b7aaf1386c6a2cfafa2c",
     "instructions": "3996856c3faa57029b1b07df8828782ce190db3fcd53fb25881ebb3451636d30"
-  }
+  },
+  "aliases": ["Agachamento split com barra V. 2"]
 }

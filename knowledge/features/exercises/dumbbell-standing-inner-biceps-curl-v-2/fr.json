@@ -1,5 +1,5 @@
 {
-  "name": "Curl biceps intérieur debout avec haltères V. 2",
+  "name": "Curl biceps intérieur debout avec haltères",
   "instructions": [
     "Se tenir debout, dos droit, avec un haltère dans chaque main, paumes face au torse.",
     "Garder les coudes près du torse et tourner les paumes jusqu'à ce qu'elles soient face à l'avant.",
@@ -9,7 +9,8 @@
     "Ramener lentement les haltères à la position de départ en inspirant."
   ],
   "sourceHash": {
-    "name": "7af1da8195b31e9aa713a5c9357ccdb47f2a354aa99d371cbda50d32ded17e9c",
+    "name": "bf7cd31643920cfa2192eb6febea5d5d7f978281d044d56a497eda6ce1e92dfd",
     "instructions": "268357b85d974db10fef8557ad9ca504e53195806326f4dc1b8f85e9daf0fc09"
-  }
+  },
+  "aliases": ["Curl biceps intérieur debout avec haltères V. 2"]
 }

@@ -1,13 +1,15 @@
 {
   "name": "Curl Larry Scott à la machine",
   "instructions": [
-    "Assieds-toi avec les bras reposant sur le coussin du banc Larry Scott.",
-    "Fais un curl des poignées vers tes épaules sans balancer le poids.",
-    "Contracte fort tes biceps en haut.",
-    "Abaisse les poignées de façon contrôlée."
+    "Règle la hauteur du siège et installe-toi sur la machine à levier.",
+    "Place tes bras sur le coussin, garde le dos droit et les coudes sur le coussin, et saisis les poignées en prise supination.",
+    "Expire et fléchis tes avant-bras vers tes bras sans balancer le poids, en contractant tes biceps.",
+    "Fais une pause un instant en haut du mouvement, en contractant fort tes biceps.",
+    "Inspire et abaisse lentement les poignées jusqu'à la position de départ."
   ],
   "sourceHash": {
     "name": "17e6b5f1f5fe8fbcaf15c060c53dc7a77d330f69368f41d5a443c8dabfa41d1d",
-    "instructions": "6b9e4115c4f76e33f6523bf3998b1be48580c22fd336a7e02c9eae59c02929c9"
-  }
+    "instructions": "18642b754959a058b09a1012483e992ce526801b1fe0a7e49fe35cb137bdc99c"
+  },
+  "aliases": ["Curl Larry Scott à levier", "machine preacher curl"]
 }

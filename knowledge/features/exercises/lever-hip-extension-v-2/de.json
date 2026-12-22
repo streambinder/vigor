@@ -1,5 +1,5 @@
 {
-  "name": "Hüftstreckung an der Hebelmaschine V. 2",
+  "name": "Hüftstreckmaschine",
   "instructions": [
     "Stelle die Maschine auf deinen Körper ein und setze dich darauf, mit deinem Rücken gegen die Rückenlehne",
     "Stelle deine Füße auf die Fußstützen und greife die Griffe für Stabilität",
@@ -8,7 +8,8 @@
     "Für die gewünschte Anzahl an Wiederholungen wiederholen"
   ],
   "sourceHash": {
-    "name": "3b94dea7252b06eee56a02d77b7c474256a71de7a6a8fea8959152885b7d327e",
+    "name": "2fbf2f9652c0fcab8c4d103f5cf45295e65a3a9b2e8edf77a903835a07301166",
     "instructions": "31951c02d007c48e66803908fc36cac74b77859ccfcff113ee861500f7ed4d84"
-  }
+  },
+  "aliases": ["Hüftstreckung an der Hebelmaschine V. 2"]
 }

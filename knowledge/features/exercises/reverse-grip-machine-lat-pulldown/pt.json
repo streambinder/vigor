@@ -1,5 +1,5 @@
 {
-  "name": "Puxada alta na máquina com pegada invertida",
+  "name": "Máquina de puxada alta (pegada invertida)",
   "instructions": [
     "Ajuste a altura do assento e posicione-se com os joelhos sob as almofadas e os pés apoiados no chão.",
     "Segure as manoplas com pegada por baixo, ligeiramente mais afastadas do que a largura dos ombros.",
@@ -8,10 +8,13 @@
     "Faça uma pausa na parte inferior e contraia os dorsais, depois solte lentamente as manoplas de volta à posição inicial."
   ],
   "aliases": [
-    "inverso pegada máquina dorsal puxada"
+    "inverso pegada máquina dorsal puxada",
+    "Puxada alta lateral com alavanca e pegada invertida",
+    "máquina inverso pegada lateral puxada",
+    "Puxada alta na máquina com pegada invertida"
   ],
   "sourceHash": {
-    "name": "64515a9a97c3ec0ed29673b3a91c95adc2bba82fc092db3a1c243abb3b58bd33",
+    "name": "3f389de0d17447a96b80d946cd724e43aef235e09734781fd553e0f3b0391634",
     "instructions": "f802f82dac2f809d4c38870ab9bab33841bd1e32cff0eb004d186412cba04d9e"
   }
 }

@@ -10,14 +10,26 @@ part 'equipment.g.dart';
 class Equipment {
   @JsonKey(name: 'id', defaultValue: '')
   final String id;
+  @JsonKey(name: 'names')
+  final Map<String, String>? names;
   @JsonKey(name: 'aliases')
   final List<String>? aliases;
+  @JsonKey(name: 'parent')
+  final String? parent;
+  @JsonKey(name: 'dedicated')
+  final bool? dedicated;
+  @JsonKey(name: 'loadable')
+  final bool? loadable;
   @JsonKey(name: 'exercises')
   final List<Exercise>? exercises;
 
   Equipment({
     required this.id,
+    this.names,
     this.aliases,
+    this.parent,
+    this.dedicated,
+    this.loadable,
     this.exercises,
   });
 

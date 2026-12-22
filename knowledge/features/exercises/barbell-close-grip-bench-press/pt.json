@@ -1,17 +1,20 @@
 {
   "name": "Supino reto com pegada fechada com barra",
   "instructions": [
-    "Deite-se reto em um banco com os pés retos no chão, retraia as escápulas e pressione as costas contra o banco.",
-    "Segure a barra com pegada fechada, um pouco mais fechada do que a largura dos ombros.",
-    "Retire a barra do suporte e abaixe-a lentamente até o meio do peitoral, mantendo os cotovelos perto do corpo.",
-    "Faça uma pausa por um momento quando a barra tocar o peitoral.",
-    "Empurre a barra de volta para cima até a posição inicial, estendendo totalmente os braços."
+    "Deite-se reto em um banco com os pés retos no chão e pressione as costas contra o banco.",
+    "Segure a barra com pegada fechada, mãos na largura dos ombros, palmas voltadas para os pés.",
+    "Retire a barra do suporte e mantenha-a diretamente acima do peitoral com os braços totalmente estendidos.",
+    "Abaixe lentamente a barra em direção ao peitoral, mantendo os cotovelos perto do corpo.",
+    "Faça uma pausa por um momento quando a barra tocar o peitoral e depois empurre-a de volta para cima até a posição inicial.",
+    "Repita o número desejado de repetições."
   ],
   "aliases": [
-    "barra fechado pegada banco press"
+    "barra fechado pegada banco press",
+    "Supino Deitado com Pegada Fechada com Barra",
+    "barra deitado fechado pegada press"
   ],
   "sourceHash": {
     "name": "8ec28081cf6ad87154c75ebe79e5fe3143c230242983bf757b62f06267d50c42",
-    "instructions": "cd0e734c3c4f51e7885812cec58b519de7f377b013d1937d27b4da32c7b397c3"
+    "instructions": "2c5534e9d6103f448f40608758843014ad18dfa80e2373fb428352a989e45cdb"
   }
 }

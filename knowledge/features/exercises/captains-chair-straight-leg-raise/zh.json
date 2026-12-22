@@ -1,5 +1,5 @@
 {
-  "name": "队长椅直腿抬腿",
+  "name": "队长椅（直腿抬腿）",
   "instructions": [
     "坐在队长椅上，背部靠着靠背，前臂放在手臂垫上",
     "保持上身稳定，背部挺直",
@@ -9,7 +9,8 @@
     "重复至目标次数"
   ],
   "sourceHash": {
-    "name": "e68e34ccbc94b2d8fa91f7a28d2242f6d6b962d10549dfa113ce69fa800c2810",
+    "name": "d53404fd8c4df351aa2c89091c7e331235d114de5b17febd19610f8781d7d9ec",
     "instructions": "8ec7131d5266e61d5a3edcd19c5c1726259de73af700a7255f0828195b372c21"
-  }
+  },
+  "aliases": ["队长椅直腿抬腿"]
 }

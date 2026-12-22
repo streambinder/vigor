@@ -1,22 +1,14 @@
 {
   "id": "sled-calf-press-on-leg-press",
-  "name": "Sled Calf Press On Leg Press",
-  "equipment": [
-    "sled machine"
-  ],
+  "name": "Leg Press Machine (Calf Press)",
+  "equipment": ["leg press machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "legs"
-  ],
-  "movementPattern": [
-    "Isolation"
-  ],
+  "muscles": ["legs"],
+  "movementPattern": ["Isolation"],
   "mechanic": "isolation",
   "force": "push",
-  "primaryMuscles": [
-    "legs"
-  ],
+  "primaryMuscles": ["legs"],
   "secondaryMuscles": [],
   "instructions": [
     "Adjust the seat so your knees are slightly bent when your feet are on the sled, keeping your lower back against the pad.",
@@ -26,5 +18,6 @@
   ],
   "difficulty": 45,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Sled Calf Press On Leg Press"]
 }

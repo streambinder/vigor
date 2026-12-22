@@ -1,5 +1,5 @@
 {
-  "name": "Tríceps na polia (braço reto) V. 2",
+  "name": "Tríceps na polia (braço reto)",
   "instructions": [
     "Prenda uma barra reta a uma máquina de polia alta",
     "Fique em pé de frente para a máquina com os pés afastados na largura dos ombros e uma leve flexão nos joelhos",
@@ -9,7 +9,8 @@
     "Repita pelo número desejado de repetições"
   ],
   "sourceHash": {
-    "name": "462ec00812458975aded35cc09c2e7843f1efa28341970a1c67b033ee82739a6",
+    "name": "472c1dfde6667af6dd5ce18839f8fcbece91147a1b930d2c19ab907f4706a593",
     "instructions": "e96f6e51b46425d6f2403e47074b97974a9f26757010e4d49c8ff1d7b32f47d1"
-  }
+  },
+  "aliases": ["Tríceps na polia (braço reto) V. 2"]
 }

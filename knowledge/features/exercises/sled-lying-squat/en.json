@@ -1,26 +1,15 @@
 {
   "id": "sled-lying-squat",
-  "name": "Sled Lying Squat",
-  "equipment": [
-    "sled machine"
-  ],
+  "name": "Lying Squat Machine",
+  "equipment": ["lying squat machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "legs",
-    "glutes"
-  ],
-  "movementPattern": [
-    "Squat"
-  ],
+  "muscles": ["legs", "glutes"],
+  "movementPattern": ["Squat"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "legs"
-  ],
-  "secondaryMuscles": [
-    "glutes"
-  ],
+  "primaryMuscles": ["legs"],
+  "secondaryMuscles": ["glutes"],
   "instructions": [
     "Adjust the sled machine to a comfortable weight.",
     "Lie on your back on the sled machine with your feet on the footplate.",
@@ -30,5 +19,6 @@
   ],
   "difficulty": 40,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Sled Lying Squat"]
 }

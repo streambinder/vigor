@@ -1,26 +1,15 @@
 {
   "id": "cable-pulldown",
-  "name": "Cable Pulldown",
-  "equipment": [
-    "cable"
-  ],
+  "name": "Cable Lat Pulldown Machine",
+  "equipment": ["cable lat pulldown machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back",
-    "arms"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back", "arms"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["arms"],
   "instructions": [
     "Adjust the machine so the seat is at a comfortable height and the knee pad is secured.",
     "Sit with your back straight and feet flat on the ground.",
@@ -31,5 +20,6 @@
   ],
   "difficulty": 45,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Cable Pulldown"]
 }

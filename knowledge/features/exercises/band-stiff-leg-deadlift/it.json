@@ -1,17 +1,19 @@
 {
   "name": "Stacco a gambe tese con banda elastica",
   "instructions": [
-    "Stai in piedi con i piedi alla larghezza delle spalle e posiziona la banda elastica intorno alle caviglie.",
-    "Tieni la banda elastica con entrambe le mani davanti alle cosce, palmi rivolti verso il corpo.",
-    "Mantenendo la schiena piatta e dritta e il core contratto, fletti le anche, spingi le anche indietro e abbassa lentamente la parte superiore del corpo verso il pavimento, mantenendo le gambe quasi dritte con solo una leggera flessione delle ginocchia.",
-    "Abbassa la banda elastica verso il pavimento, sentendo uno stretching nei femorali.",
-    "Fai una pausa in basso, poi attiva glutei e femorali per sollevare la parte superiore del corpo tornando alla posizione di partenza, contraendo i glutei in alto."
+    "Stai in piedi con i piedi alla larghezza delle spalle e posiziona la banda elastica intorno ai piedi.",
+    "Tieni la banda elastica con entrambe le mani, palmi rivolti verso il corpo e braccia dritte, mantenendola vicina al corpo.",
+    "Contrai il core e mantieni una leggera flessione delle ginocchia.",
+    "Spingi le anche indietro e fletti lentamente in avanti dalle anche, mantenendo la schiena piatta e il petto sollevato.",
+    "Abbassa la banda elastica verso il pavimento mantenendo le gambe dritte.",
+    "Fai una pausa per un momento in basso, poi contrai glutei e femorali per tornare alla posizione di partenza, contraendo i glutei in alto."
   ],
   "aliases": [
-    "elastico teso gamba stacco da terra"
+    "elastico teso gamba stacco da terra",
+    "Stacco a gambe dritte con banda elastica"
   ],
   "sourceHash": {
     "name": "e1bdd97bc78dab0a546054619708093ba41858e43cc2e04eaf2dba9868307a48",
-    "instructions": "f30afa0f04fcffff21f2f82457f71f8f68c44f292f5e2b221f375d85c1e01cab"
+    "instructions": "8e9598fc66dcb18539f035a5a48b280319a8debab1e2ed8799d669003e201a9c"
   }
 }

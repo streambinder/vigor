@@ -1,22 +1,14 @@
 {
   "id": "dumbbell-reverse-grip-biceps-curl",
   "name": "Dumbbell Reverse Grip Biceps Curl",
-  "equipment": [
-    "dumbbell"
-  ],
+  "equipment": ["dumbbell"],
   "type": "free_weights",
   "flags": [],
-  "muscles": [
-    "arms"
-  ],
-  "movementPattern": [
-    "Isolation"
-  ],
+  "muscles": ["arms"],
+  "movementPattern": ["Isolation"],
   "mechanic": "isolation",
   "force": "pull",
-  "primaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["arms"],
   "secondaryMuscles": [],
   "instructions": [
     "Stand up straight with a dumbbell in each hand, palms facing down and arms fully extended.",
@@ -27,5 +19,6 @@
   ],
   "difficulty": 35,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Dumbbell Biceps Curl Reverse"]
 }

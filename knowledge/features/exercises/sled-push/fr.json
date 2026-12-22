@@ -1,5 +1,5 @@
 {
-  "name": "Poussée de traîneau",
+  "name": "Poussée de traîneau prowler",
   "instructions": [
     "Charger le traîneau avec le poids souhaité",
     "Se tenir debout derrière le traîneau et saisir les poignées à hauteur des pectoraux ou de la taille",
@@ -9,11 +9,9 @@
     "Continuer à pousser sur la distance souhaitée",
     "Se reposer et répéter pour le nombre de séries souhaité"
   ],
-  "aliases": [
-    "traîneau poussée"
-  ],
+  "aliases": ["traîneau poussée", "Poussée de traîneau"],
   "sourceHash": {
-    "name": "07db9240a8fa403a543ea7e96ecc137852d2dbf96b84e1f4d747fa3af67adc85",
+    "name": "77fd2e2380a882a7b7318581df6aefeac70fa8808fdb87358e01de2ca963dff0",
     "instructions": "d54405ae7e425467ed919f76bb77f7df81a18cf9d909471d0982f8fda1926e8a"
   }
 }

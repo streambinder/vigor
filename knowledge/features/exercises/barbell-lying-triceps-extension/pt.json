@@ -4,13 +4,18 @@
     "Deite-se reto em um banco com os pés retos no chão e a cabeça na extremidade do banco.",
     "Segure a barra com uma pegada por cima, mãos afastadas na largura dos ombros, e estenda os braços retos para cima sobre o peitoral.",
     "Mantendo os braços superiores parados, abaixe lentamente a barra em direção à testa dobrando os cotovelos.",
-    "Faça uma pausa breve na parte inferior, depois controle o retorno ao estender os braços de volta para cima, contraindo os tríceps na extensão total."
+    "Faça uma pausa breve, depois estenda os braços de volta à posição inicial.",
+    "Repita o número de repetições desejado."
   ],
   "aliases": [
-    "barra deitado tríceps extensão"
+    "barra deitado tríceps extensão",
+    "Extensão Deitado com Barra",
+    "barra deitado extensão",
+    "Extensão de Tríceps Deitado com Barra Tríceps Testa",
+    "barra deitado tríceps extensão skull crusher"
   ],
   "sourceHash": {
     "name": "d7bcc422fa2df474b5d982099ee1d8fd087cd88414f6681e03e83d3374605f58",
-    "instructions": "f4b921f571f181b6b5b839e35b44edc76a47bb0f2914e38f03e3801e2aecf6a7"
+    "instructions": "bca84f91c53bbb916cb46e5bb50bea15100feff4a54061ad0ae6b1e0efb10b8d"
   }
 }

@@ -1,16 +1,20 @@
 {
-  "name": "Curl femoral sentado",
+  "name": "Máquina de curl femoral sentado",
   "instructions": [
-    "Siéntate en la máquina con la almohadilla por encima de los tobillos.",
-    "Lleva los talones hacia los glúteos sin balancear el peso.",
-    "Aprieta los isquiotibiales en la contracción.",
-    "Vuelve con control."
+    "Ajusta la máquina a tu cuerpo y siéntate con la espalda contra el respaldo.",
+    "Coloca la parte inferior de las piernas bajo la palanca acolchada, justo por encima de los tobillos, y agarra las manijas laterales para apoyarte.",
+    "Manteniendo los muslos inmóviles, exhala y flexiona las piernas lo máximo posible.",
+    "Mantén la posición contraída durante una breve pausa mientras aprietas los isquiotibiales.",
+    "Inhala y baja lentamente la palanca hasta la posición inicial."
   ],
   "aliases": [
-    "sentado pierna curl"
+    "sentado pierna curl",
+    "Curl femoral sentado en máquina de palanca",
+    "máquina sentado pierna curl",
+    "Curl femoral sentado"
   ],
   "sourceHash": {
-    "name": "3ede8621fc7caad4f68dce8abec88263d65e0de9622faa59ed280358fd9ef305",
-    "instructions": "39b6fc57c60441cfc67cbd72d594e0729e97db1447d13ad7d61adcd3703e0de4"
+    "name": "2011a046ed3abb2fa0316343deb3adbf829ae26f41189830927ffe597fa486c5",
+    "instructions": "76503ca077d858d4bc2513332e5072dbe183c615f2b63f472b3ebea95eb278a7"
   }
 }

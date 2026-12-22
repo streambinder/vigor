@@ -7,9 +7,7 @@
     "Aterriza suavemente sobre las puntas de los pies y repite el salto cuando la cuerda vuelva a pasar",
     "Sigue saltando durante la duración o el número deseado de repeticiones"
   ],
-  "aliases": [
-    "salto cuerda"
-  ],
+  "aliases": ["salto cuerda", "Saltar a la cuerda", "saltando cuerda"],
   "sourceHash": {
     "name": "e5490dc61a0e70dfc528e69b271fbfbe70bbb00e6a489eaa14a84b6d342971db",
     "instructions": "2b10ea826ef4a311a72f7ee9a59c5d30068d12dfcff1c904a24498d04fda0d09"

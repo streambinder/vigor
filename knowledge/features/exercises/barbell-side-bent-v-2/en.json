@@ -1,26 +1,15 @@
 {
   "id": "barbell-side-bent-v-2",
-  "name": "Barbell Side Bent V. 2",
-  "equipment": [
-    "barbell"
-  ],
+  "name": "Barbell Side Bend",
+  "equipment": ["barbell"],
   "type": "free_weights",
   "flags": [],
-  "muscles": [
-    "core",
-    "back"
-  ],
-  "movementPattern": [
-    "Core"
-  ],
+  "muscles": ["core", "back"],
+  "movementPattern": ["Core"],
   "mechanic": "isolation",
   "force": "static",
-  "primaryMuscles": [
-    "core"
-  ],
-  "secondaryMuscles": [
-    "back"
-  ],
+  "primaryMuscles": ["core"],
+  "secondaryMuscles": ["back"],
   "instructions": [
     "Stand with your feet shoulder-width apart and hold a barbell with both hands, palms facing down",
     "Keep your back straight and core engaged throughout the exercise",
@@ -31,5 +20,6 @@
   ],
   "difficulty": 45,
   "is_mobility": false,
-  "mode": "either"
+  "mode": "either",
+  "aliases": ["Barbell Side Bent V. 2"]
 }

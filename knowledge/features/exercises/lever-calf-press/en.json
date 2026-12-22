@@ -1,22 +1,14 @@
 {
   "id": "lever-calf-press",
-  "name": "Lever Calf Press",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Calf Press Machine",
+  "equipment": ["calf press machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "legs"
-  ],
-  "movementPattern": [
-    "Isolation"
-  ],
+  "muscles": ["legs"],
+  "movementPattern": ["Isolation"],
   "mechanic": "isolation",
   "force": "push",
-  "primaryMuscles": [
-    "legs"
-  ],
+  "primaryMuscles": ["legs"],
   "secondaryMuscles": [],
   "instructions": [
     "Adjust the seat of the leverage machine so that your shoulders are aligned with the lever pad",
@@ -29,5 +21,6 @@
   ],
   "difficulty": 35,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever Calf Press"]
 }

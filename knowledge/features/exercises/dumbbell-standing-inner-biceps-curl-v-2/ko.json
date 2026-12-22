@@ -1,5 +1,5 @@
 {
-  "name": "덤벨 서서 이너 바이셉스 컬 V. 2",
+  "name": "덤벨 서서 이너 바이셉스 컬",
   "instructions": [
     "양손에 덤벨을 들고 손바닥이 몸통을 향하게 똑바로 서세요.",
     "팔꿈치를 몸통에 가깝게 유지하고 손바닥이 앞을 향할 때까지 회전시키세요.",
@@ -9,7 +9,8 @@
     "숨을 들이쉬며 천천히 덤벨을 시작 자세로 다시 가져오세요."
   ],
   "sourceHash": {
-    "name": "7af1da8195b31e9aa713a5c9357ccdb47f2a354aa99d371cbda50d32ded17e9c",
+    "name": "bf7cd31643920cfa2192eb6febea5d5d7f978281d044d56a497eda6ce1e92dfd",
     "instructions": "268357b85d974db10fef8557ad9ca504e53195806326f4dc1b8f85e9daf0fc09"
-  }
+  },
+  "aliases": ["덤벨 서서 이너 바이셉스 컬 V. 2"]
 }

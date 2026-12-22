@@ -1,16 +1,19 @@
 {
   "name": "Chest press incliné",
   "instructions": [
-    "Asseyez-vous dans la machine de développé incliné avec les omoplates rétractées.",
-    "Poussez les poignées vers le haut et vers l'avant, en poussant avec les pectoraux.",
-    "Concentrez-vous sur la contraction du haut des pectoraux.",
-    "Revenez de façon contrôlée."
+    "Réglez le siège et le dossier de la machine à levier dans une position confortable.",
+    "Asseyez-vous dans la machine, dos contre le dossier, pieds à plat au sol et omoplates rétractées.",
+    "Saisissez les poignées en prise pronation, mains légèrement plus écartées que la largeur des épaules.",
+    "Poussez avec les pectoraux pour avancer les poignées loin du corps jusqu'à l'extension complète des bras.",
+    "Marquez une courte pause, puis revenez de façon contrôlée en pliant lentement les coudes et en ramenant les poignées vers la poitrine."
   ],
   "aliases": [
-    "incliné poitrine développé machine"
+    "incliné poitrine développé machine",
+    "Développé incliné à levier",
+    "machine incliné poitrine développé"
   ],
   "sourceHash": {
     "name": "745a92e6e0aa44c4cd7e75ccbc7256f48a4c5e13390621f7e3250f51a407e27a",
-    "instructions": "071b819c2cc49e0162c2ee3a2fc9bc7077decec5a001c5254181a2874fd38895"
+    "instructions": "4a1002003ae013b9da57b4f95a16c04a6cfa3513c482fe413e2e529ea452f90d"
   }
 }

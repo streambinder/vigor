@@ -1,27 +1,15 @@
 {
   "id": "cable-front-raise",
   "name": "Cable Front Raise",
-  "equipment": [
-    "cable"
-  ],
+  "equipment": ["cable"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "shoulders",
-    "arms"
-  ],
-  "movementPattern": [
-    "Isolation"
-  ],
+  "muscles": ["shoulders", "arms"],
+  "movementPattern": ["Isolation"],
   "mechanic": "isolation",
   "force": "push",
-  "primaryMuscles": [
-    "shoulders"
-  ],
-  "secondaryMuscles": [
-    "back",
-    "core"
-  ],
+  "primaryMuscles": ["shoulders"],
+  "secondaryMuscles": ["back", "core", "arms"],
   "instructions": [
     "Stand with your feet shoulder-width apart and grasp the cable handle with an overhand grip.",
     "Keep your back straight and your core engaged.",
@@ -31,5 +19,6 @@
   ],
   "difficulty": 45,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Cable Forward Raise"]
 }

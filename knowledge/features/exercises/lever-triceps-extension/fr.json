@@ -1,16 +1,14 @@
 {
-  "name": "Extension triceps à levier",
+  "name": "Machine d'extension triceps",
   "instructions": [
     "Réglez la hauteur de l'assise et placez-vous sur la machine avec le dos contre le coussin.",
     "Saisissez les poignées avec une prise en pronation et tendez complètement les bras devant vous.",
     "En gardant les bras immobiles, contrôlez le retour en abaissant lentement les poignées vers le front en fléchissant les coudes.",
     "Faites une pause un instant en bas, puis repoussez les poignées vers le haut jusqu'à la position de départ en tendant les bras, en contractant fort les triceps à extension complète."
   ],
-  "aliases": [
-    "machine triceps extension"
-  ],
+  "aliases": ["machine triceps extension", "Extension triceps à levier"],
   "sourceHash": {
-    "name": "87c6d8d7390d09f0ce1ad1425e72997198aa774b579341bbd03065beb52882ee",
+    "name": "c9b66e262305ef50230923a5ac10ea1877f4fb1df7789a9d23dc30bd3856c6b8",
     "instructions": "bdc94253e38b068fd6d6c06b4671712929cc58be8302df66eeb03133af013cd4"
   }
 }

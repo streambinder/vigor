@@ -1,5 +1,5 @@
 {
-  "name": "杠杆窄握坐姿划船",
+  "name": "坐姿划船机 (窄握)",
   "instructions": [
     "调整座椅高度和脚踏，以确保姿势正确。",
     "坐在器械上，双脚平放在脚踏上，膝盖微弯。",
@@ -9,11 +9,9 @@
     "在动作顶点暂停片刻。",
     "缓慢地受控放开把手，回到起始位置。"
   ],
-  "aliases": [
-    "器械 窄距 握法 坐姿 划船"
-  ],
+  "aliases": ["器械 窄距 握法 坐姿 划船", "杠杆窄握坐姿划船"],
   "sourceHash": {
-    "name": "d8cf55696cdcffa09d7aa1158facf6aeee7f995607a89c4d69ef1c4c689dbe12",
+    "name": "9a354cb453690ed0cb5d199fc1ceba4f950a97739ccde7b80a42ed0d5db6519b",
     "instructions": "f6912fedc5ae23092a5b153290e47a6cdb2a220ca3c848e41594f662a436283e"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "Dominada asistida",
+  "name": "Máquina de dominada asistida",
   "instructions": [
     "Ajusta la máquina a los ajustes de peso y altura deseados.",
     "Agarra los agarres con un agarre prono, ligeramente más separados que la anchura de los hombros.",
@@ -8,10 +8,13 @@
     "Haz una pausa un momento en la parte superior, luego baja lentamente el cuerpo con control total de vuelta a la posición inicial."
   ],
   "aliases": [
-    "asistido jalón arriba"
+    "asistido jalón arriba",
+    "Máquina de dominadas asistidas",
+    "asistido jalón arriba máquina",
+    "Dominada asistida"
   ],
   "sourceHash": {
-    "name": "c30a0b508cb330a107280929ebee3aee14db7b796b92799f183fa668726c7011",
+    "name": "1d14958b72fa19a8529815792031d245f48b5bea61d175039e47d0f24bc4cf67",
     "instructions": "7c434e781260372788766bdd94402213a950178674b7162fed5ac55d23fb53ab"
   }
 }

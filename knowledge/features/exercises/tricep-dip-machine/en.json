@@ -1,26 +1,15 @@
 {
   "id": "tricep-dip-machine",
-  "name": "Tricep Dip Machine",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Seated Dip Machine",
+  "equipment": ["seated dip machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "arms",
-    "chest"
-  ],
-  "movementPattern": [
-    "Push"
-  ],
+  "muscles": ["arms", "chest", "shoulders"],
+  "movementPattern": ["Push"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "arms"
-  ],
-  "secondaryMuscles": [
-    "chest"
-  ],
+  "primaryMuscles": ["arms"],
+  "secondaryMuscles": ["chest", "shoulders"],
   "instructions": [
     "Sit in the dip machine with your hands on the handles.",
     "Press the handles down, keeping your elbows tracking back as you extend them.",
@@ -29,5 +18,6 @@
   ],
   "difficulty": 40,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever Seated Dip", "Tricep Dip Machine"]
 }

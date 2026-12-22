@@ -1,23 +1,14 @@
 {
   "id": "dip-oblique-knee-raises",
   "name": "Dip Oblique Knee Raises",
-  "equipment": [
-    "dip bars"
-  ],
+  "equipment": ["dip station"],
   "type": "bodyweight",
   "flags": [],
-  "muscles": [
-    "core"
-  ],
-  "movementPattern": [
-    "Core",
-    "Rotation"
-  ],
+  "muscles": ["core"],
+  "movementPattern": ["Core", "Rotation"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "core"
-  ],
+  "primaryMuscles": ["core"],
   "secondaryMuscles": [],
   "instructions": [
     "Support your body on dip bars with arms extended",

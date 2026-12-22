@@ -1,17 +1,18 @@
 {
   "name": "Langhantel Pin Drücken",
   "instructions": [
-    "Stelle die Sicherheitssteckstifte in einem Power Rack auf Brusthöhe ein",
-    "Positioniere dich unter der Stange und greife sie leicht weiter als schulterbreit",
-    "Drücke die Stange von den Steckstiften bis zum vollständigen Lockout und spanne oben an",
-    "Senke die Stange kontrolliert zurück auf die Steckstifte und lasse sie zur Ruhe kommen vor der nächsten Rep",
-    "Konzentriere dich auf explosive Schnellkraft aus der Dead-Stop-Position"
+    "Stelle eine Langhantel in einem Power Rack auf Brusthöhe ein",
+    "Stelle dich vor die Langhantel und positioniere dich darunter, mit den Füßen schulterbreit auseinander",
+    "Greife die Langhantel im Obergriff, leicht weiter als schulterbreit",
+    "Hebe die Langhantel aus dem Rack und halte sie direkt über deiner Brust, mit vollständig ausgestreckten Armen",
+    "Senke die Langhantel in Richtung deiner Brust und halte die Ellbogen nah am Körper",
+    "Halte einen Moment inne, wenn die Langhantel deine Brust berührt",
+    "Drücke die Langhantel zurück nach oben in die Ausgangsposition und strecke die Arme vollständig aus",
+    "Wiederhole dies für die gewünschte Anzahl an Wiederholungen"
   ],
-  "aliases": [
-    "Langhantel Pin Drücken"
-  ],
+  "aliases": ["Langhantel Pin Drücken", "Pin Press mit Langhantel"],
   "sourceHash": {
     "name": "e64e364b320ad5193e52e9e9f3c407463b2a68076390a118f5629b53fe1422ba",
-    "instructions": "53fc7b43fc89a295f39dadfc4a77513cebc8845c1fcf9e599a5d25ecb91482cf"
+    "instructions": "eff9d5fe67269ac3c23a265dcf8473b1032404eb65e2de36faf1aa67e51f458d"
   }
 }

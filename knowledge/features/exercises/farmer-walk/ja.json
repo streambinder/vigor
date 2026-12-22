@@ -9,9 +9,7 @@
     "目標の距離または時間歩く",
     "腰を曲げずにスクワットして、慎重にウエイトを下ろす"
   ],
-  "aliases": [
-    "farmer ウォーク"
-  ],
+  "aliases": ["farmer ウォーク", "ファーマーズウォーク", "farmers ウォーク"],
   "sourceHash": {
     "name": "9bcb08a45718f0df0586da1a6c78e59898c228236e5da36bd4d221a6224cac5f",
     "instructions": "85503364ef56dcb43b85b8f5d561628b99b421827bcc0f29c341461b5db20029"

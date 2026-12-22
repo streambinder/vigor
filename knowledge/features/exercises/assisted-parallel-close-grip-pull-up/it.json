@@ -1,5 +1,5 @@
 {
-  "name": "Trazione alla sbarra assistita con presa stretta parallela",
+  "name": "Macchina per trazione alla sbarra assistita (presa stretta parallela)",
   "instructions": [
     "Regola la macchina al peso e all'altezza desiderati.",
     "Appoggia le mani sulle parallele con presa stretta, palmi uno di fronte all'altro.",
@@ -8,10 +8,11 @@
     "Continua a tirare finché il mento è sopra le parallele, fai una pausa per un momento in alto, poi abbassa lentamente il corpo tornando alla posizione di partenza."
   ],
   "aliases": [
-    "assistito parallelo stretto presa trazione su"
+    "assistito parallelo stretto presa trazione su",
+    "Trazione alla sbarra assistita con presa stretta parallela"
   ],
   "sourceHash": {
-    "name": "60e9b086bdc4c3bd4d7a6f9e7f70a73cabf4733006d843d4d97dd8465f1a6e54",
+    "name": "4227866a30a7363bf837525adb4ffcf0290a62cb6c0bb442e9fd7867496a38c7",
     "instructions": "31375b546d2680e8f55cc806fd19a7655ecf12b2987a6bde51f7b5cb6f91179e"
   }
 }

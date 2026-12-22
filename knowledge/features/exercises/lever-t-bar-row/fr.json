@@ -1,5 +1,5 @@
 {
-  "name": "Rowing T-bar à levier",
+  "name": "Machine de rowing T-bar",
   "instructions": [
     "Réglez la hauteur de l'assise et la position du repose-pieds pour assurer un alignement correct.",
     "Asseyez-vous sur la machine avec les pectoraux contre le coussin et les pieds à plat sur le repose-pieds, en gardant les pectoraux contre le coussin tout au long.",
@@ -8,11 +8,9 @@
     "Tirez les poignées vers le torse avec les coudes droit vers l'arrière, en contractant fort les omoplates l'une contre l'autre en haut.",
     "Faites une pause un instant à la contraction maximale, puis relâchez lentement les poignées jusqu'à la position de départ."
   ],
-  "aliases": [
-    "machine t barre tirage"
-  ],
+  "aliases": ["machine t barre tirage", "Rowing T-bar à levier"],
   "sourceHash": {
-    "name": "8bf3d297e2108f4f6a300f3f845b31ef19f69ff52884f156c673f369b2dd5f87",
+    "name": "2d38aa5306bcec522ec314b7d65445ce569b99239452c08721a32f22f939c690",
     "instructions": "67985d24293a0be8fcb212bbdd0e651d41ab64e344e55ecfba4f1670752d0781"
   }
 }

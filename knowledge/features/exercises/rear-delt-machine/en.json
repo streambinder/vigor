@@ -1,27 +1,15 @@
 {
   "id": "rear-delt-machine",
   "name": "Rear Delt Machine",
-  "equipment": [
-    "leverage machine"
-  ],
+  "equipment": ["rear delt machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "shoulders",
-    "back"
-  ],
-  "movementPattern": [
-    "Pull",
-    "Isolation"
-  ],
+  "muscles": ["shoulders", "back"],
+  "movementPattern": ["Pull", "Isolation"],
   "mechanic": "isolation",
   "force": "pull",
-  "primaryMuscles": [
-    "shoulders"
-  ],
-  "secondaryMuscles": [
-    "back"
-  ],
+  "primaryMuscles": ["shoulders"],
+  "secondaryMuscles": ["back"],
   "instructions": [
     "Sit facing the pad with the handles in front of you.",
     "Pull the handles back in a reverse fly motion, leading with your elbows out to the sides.",
@@ -30,5 +18,6 @@
   ],
   "difficulty": 30,
   "is_mobility": false,
-  "mode": "either"
+  "mode": "either",
+  "aliases": ["Lever Seated Reverse Fly"]
 }

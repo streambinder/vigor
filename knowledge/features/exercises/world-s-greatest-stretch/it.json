@@ -1,13 +1,16 @@
 {
   "name": "Stretching migliore al mondo",
   "instructions": [
-    "Inizia in posizione di affondo con le mani sul pavimento",
-    "Ruota il busto aprendo un braccio verso il soffitto",
-    "Mantieni la tenuta e riporta la mano sul pavimento",
-    "Fai un passo avanti e ripeti sull'altro lato"
+    "Inizia in posizione di affondo con il piede destro avanti e il piede sinistro indietro",
+    "Metti le mani sul pavimento ai lati del piede destro",
+    "Abbassa il ginocchio sinistro al pavimento e distendi la gamba destra, tenendo il piede destro piatto sul pavimento",
+    "Ruota il busto a destra, allungando il braccio destro verso il soffitto",
+    "Mantieni la posizione per alcuni secondi, poi torna alla posizione di partenza",
+    "Cambia lato e ripeti l'allungamento con il piede sinistro avanti"
   ],
   "sourceHash": {
     "name": "5b7a7db2e0aa2973ef0e82f4d0d8f4c8f30d4887b3600ffed2d43cebb4db9714",
-    "instructions": "12553f748448aee2eedc16a074db80f0903d8477686dffbaf22a31fd9cbc390b"
-  }
+    "instructions": "df370d3a2c6c42cd88b4adb1032b49c548c9393696fab742a52d603dd326326e"
+  },
+  "aliases": ["mondo massimo allungamento"]
 }

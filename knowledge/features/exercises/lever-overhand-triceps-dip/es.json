@@ -1,5 +1,5 @@
 {
-  "name": "Fondo de tríceps con agarre prono en máquina de palanca",
+  "name": "Máquina de fondos sentado (agarre prono)",
   "instructions": [
     "Ajusta la máquina a la altura adecuada y asegura tu cuerpo en posición.",
     "Agarra los agarres con un agarre prono y coloca tu cuerpo de modo que tus brazos estén totalmente extendidos.",
@@ -8,10 +8,11 @@
     "Pausa un momento, luego empuja tu cuerpo de vuelta a la posición inicial extendiendo los codos."
   ],
   "aliases": [
-    "máquina prono tríceps fondos"
+    "máquina prono tríceps fondos",
+    "Fondo de tríceps con agarre prono en máquina de palanca"
   ],
   "sourceHash": {
-    "name": "2270980e3966c550efa8247feae32840622ef6c6197f92ed500697111fc15042",
+    "name": "e635c00688a0caa534cdf2e3c01f4e9d8278c1811f22b895f59d6350b02ff542",
     "instructions": "2c88ccb524f480222a9fa1d87f9129a16da138871efb2cdd357c2fe203577df8"
   }
 }

@@ -13,6 +13,12 @@ EquipmentItem _$EquipmentItemFromJson(Map<String, dynamic> json) =>
       aliases: (json['aliases'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList(),
+      names: (json['names'] as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, e as String),
+      ),
+      parent: json['parent'] as String?,
+      dedicated: json['dedicated'] as bool?,
+      loadable: json['loadable'] as bool?,
     );
 
 Map<String, dynamic> _$EquipmentItemToJson(EquipmentItem instance) =>
@@ -20,4 +26,8 @@ Map<String, dynamic> _$EquipmentItemToJson(EquipmentItem instance) =>
       'id': instance.id,
       'is_weighted': instance.isWeighted,
       'aliases': instance.aliases,
+      'names': instance.names,
+      'parent': instance.parent,
+      'dedicated': instance.dedicated,
+      'loadable': instance.loadable,
     };

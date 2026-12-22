@@ -1,16 +1,20 @@
 {
-  "name": "Beinbeugen sitzend",
+  "name": "Beinbeugemaschine sitzend",
   "instructions": [
-    "Setze dich in die Maschine mit dem Polster über deinen Sprunggelenken.",
-    "Beuge deine Fersen zu deinen Glutes, ohne das Gewicht zu schwingen.",
-    "Spanne deine Hamstrings bei der Kontraktion an.",
-    "Kehre kontrolliert zurück."
+    "Stelle die Maschine auf deinen Körper ein und setze dich mit dem Rücken an die Rückenlehne.",
+    "Lege deine Unterschenkel unter den gepolsterten Hebel, knapp über deinen Sprunggelenken, und greife die seitlichen Griffe zur Unterstützung.",
+    "Halte deine Oberschenkel still, atme aus und beuge deine Beine so weit wie möglich.",
+    "Halte die kontrahierte Position für eine kurze Pause und spanne dabei deine Hamstrings an.",
+    "Atme ein und senke den Hebel langsam in die Ausgangsposition ab."
   ],
   "aliases": [
-    "sitzend Bein Curl"
+    "sitzend Bein Curl",
+    "Lever Beinbeugen sitzend",
+    "Maschine sitzend Bein Curl",
+    "Beinbeugen sitzend"
   ],
   "sourceHash": {
-    "name": "3ede8621fc7caad4f68dce8abec88263d65e0de9622faa59ed280358fd9ef305",
-    "instructions": "39b6fc57c60441cfc67cbd72d594e0729e97db1447d13ad7d61adcd3703e0de4"
+    "name": "2011a046ed3abb2fa0316343deb3adbf829ae26f41189830927ffe597fa486c5",
+    "instructions": "76503ca077d858d4bc2513332e5072dbe183c615f2b63f472b3ebea95eb278a7"
   }
 }

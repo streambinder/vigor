@@ -1,5 +1,5 @@
 {
-  "name": "Pont latéral V. 2",
+  "name": "Pont latéral",
   "instructions": [
     "S'allonger sur le côté avec les jambes tendues et empilées l'une sur l'autre",
     "Placer l'avant-bras au sol directement sous l'épaule, avec le coude fléchi à un angle de 90 degrés",
@@ -9,7 +9,8 @@
     "Répéter de l'autre côté"
   ],
   "sourceHash": {
-    "name": "72cceb8081fbf319ca69a88f076b3b626cea0f16e7e44cc8f07f852a19e26006",
+    "name": "96113bc88d23fbe81a581cacbb272043deb85efb0f99fbe73e9d88644e1cd6b3",
     "instructions": "35785287a7c631a75e7ce771810f409df4032afbdf1ad0573cf67346603899a9"
-  }
+  },
+  "aliases": ["Pont latéral V. 2"]
 }

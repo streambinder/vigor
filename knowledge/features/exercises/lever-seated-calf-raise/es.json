@@ -1,16 +1,23 @@
 {
-  "name": "Elevación de gemelos sentado en máquina de palanca",
+  "name": "Máquina de elevación de gemelos sentado",
   "instructions": [
-    "Ajusta la altura del asiento de modo que tus rodillas estén ligeramente flexionadas y tus pies estén planos en la plataforma para pies.",
-    "Coloca los dedos de los pies en la plataforma para pies con los talones colgando del borde, y agarra los agarres o los lados del asiento para mayor estabilidad.",
-    "Empuja con la parte delantera de los pies para levantar los talones lo más alto posible.",
-    "Pausa en la parte superior y aprieta, luego baja lentamente los talones de vuelta a la posición inicial para un estiramiento completo en la parte inferior."
+    "Ajusta el asiento de la máquina de modo que tus hombros estén alineados con la almohadilla de la palanca.",
+    "Coloca los dedos de los pies en la parte inferior de la plataforma y posiciona tus rodillas debajo de la almohadilla de la palanca.",
+    "Agarra los agarres a los lados del asiento para mayor estabilidad.",
+    "Presiona la almohadilla de la palanca hacia abajo extendiendo tus tobillos, levantando los talones lo más alto posible.",
+    "Pausa en la parte superior, luego baja lentamente los talones de vuelta a la posición inicial.",
+    "Repite el número de repeticiones deseado."
   ],
   "aliases": [
-    "máquina sentado pantorrilla elevación"
+    "máquina sentado pantorrilla elevación",
+    "Elevación de gemelos rotativa en máquina de palanca",
+    "máquina rotatorio pantorrilla",
+    "Prensa de gemelos sentado en máquina de palanca",
+    "máquina sentado pantorrilla press",
+    "Elevación de gemelos sentado en máquina de palanca"
   ],
   "sourceHash": {
-    "name": "61bbd3760b646ef34be52d987b577ff7ae51a07f6671f553232586db85c02250",
-    "instructions": "3fde04cb05e03e4d8a9890f2926a43e0b411b46b84738db3e02f81d9c752ab57"
+    "name": "15d6ccd54112b41d5ffa8f7d7922719cf5f12b69b45437d8b411d02da5c13e8b",
+    "instructions": "50825f7e04ab65b690ddc96f24ac2a4139722925049621c64c6f012befc04569"
   }
 }

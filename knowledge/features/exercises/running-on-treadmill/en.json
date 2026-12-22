@@ -1,28 +1,15 @@
 {
   "id": "running-on-treadmill",
-  "name": "Running On Treadmill",
-  "equipment": [
-    "treadmill"
-  ],
+  "name": "Treadmill (Running)",
+  "equipment": ["treadmill"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "legs",
-    "glutes",
-    "core"
-  ],
-  "movementPattern": [
-    "Cardio"
-  ],
+  "muscles": ["legs", "glutes", "core"],
+  "movementPattern": ["Cardio"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "legs"
-  ],
-  "secondaryMuscles": [
-    "glutes",
-    "core"
-  ],
+  "primaryMuscles": ["legs"],
+  "secondaryMuscles": ["glutes", "core"],
   "instructions": [
     "Set the treadmill speed to a comfortable running pace",
     "Step onto the moving belt and find your stride",
@@ -33,5 +20,6 @@
   ],
   "difficulty": 55,
   "is_mobility": false,
-  "mode": "duration"
+  "mode": "duration",
+  "aliases": ["Running On Treadmill"]
 }

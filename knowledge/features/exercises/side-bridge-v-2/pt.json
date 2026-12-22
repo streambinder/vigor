@@ -1,5 +1,5 @@
 {
-  "name": "Ponte Lateral V. 2",
+  "name": "Ponte Lateral",
   "instructions": [
     "Deite-se de lado com as pernas estendidas e empilhadas uma sobre a outra",
     "Coloque o antebraço no chão diretamente abaixo do ombro, com o cotovelo dobrado em um ângulo de 90 graus",
@@ -9,7 +9,8 @@
     "Repita do outro lado"
   ],
   "sourceHash": {
-    "name": "72cceb8081fbf319ca69a88f076b3b626cea0f16e7e44cc8f07f852a19e26006",
+    "name": "96113bc88d23fbe81a581cacbb272043deb85efb0f99fbe73e9d88644e1cd6b3",
     "instructions": "35785287a7c631a75e7ce771810f409df4032afbdf1ad0573cf67346603899a9"
-  }
+  },
+  "aliases": ["Ponte Lateral V. 2"]
 }

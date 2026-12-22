@@ -22,6 +22,12 @@ func StreamGenExercise(qw422016 *qt422016.Writer, exercise model.Exercise) {
 	qw422016.N().S(` `)
 	qw422016.E().S(exercise.Name)
 	qw422016.N().S(`. `)
+	if len(exercise.Aliases) > 0 {
+		qw422016.N().S(`Also known as: `)
+		qw422016.E().S(strings.Join(exercise.Aliases, "; "))
+		qw422016.N().S(`.`)
+	}
+	qw422016.N().S(` `)
 	if len(exercise.Equipment) > 0 {
 		qw422016.N().S(`Equipment: `)
 		qw422016.E().S(strings.Join(exercise.Equipment, ", "))

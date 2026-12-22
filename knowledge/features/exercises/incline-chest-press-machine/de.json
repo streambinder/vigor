@@ -1,16 +1,19 @@
 {
   "name": "Schrägbank-Brustpresse",
   "instructions": [
-    "Setze dich in die Schrägbankpresse-Maschine mit zurückgezogenen Schulterblättern.",
-    "Drücke die Griffe nach oben und nach vorne und drücke dabei über deine Brust.",
-    "Konzentriere dich auf die Kontraktion der oberen Brust.",
-    "Kehre kontrolliert zurück."
+    "Stelle den Sitz und die Rückenlehne der Hebelmaschine auf eine bequeme Position ein.",
+    "Setze dich in die Maschine, Rücken an der Lehne, Füße flach auf dem Boden und Schulterblätter zurückgezogen.",
+    "Greife die Griffe im Obergriff, Hände etwas weiter als schulterbreit auseinander.",
+    "Drücke über deine Brust, um die Griffe nach vorne und vom Körper weg zu drücken, bis deine Arme vollständig gestreckt sind.",
+    "Halte kurz inne und kehre kontrolliert zurück, indem du die Ellenbogen langsam beugst und die Griffe zur Brust senkst."
   ],
   "aliases": [
-    "schräg Brust Drücken Maschine"
+    "schräg Brust Drücken Maschine",
+    "Schräg-Brustpresse an der Hebelmaschine",
+    "Maschine schräg Brust Drücken"
   ],
   "sourceHash": {
     "name": "745a92e6e0aa44c4cd7e75ccbc7256f48a4c5e13390621f7e3250f51a407e27a",
-    "instructions": "071b819c2cc49e0162c2ee3a2fc9bc7077decec5a001c5254181a2874fd38895"
+    "instructions": "4a1002003ae013b9da57b4f95a16c04a6cfa3513c482fe413e2e529ea452f90d"
   }
 }

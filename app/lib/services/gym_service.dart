@@ -2,6 +2,7 @@ import '../models/api_response.dart';
 import '../models/available_exercise_type.dart';
 import '../models/equipment_info.dart';
 import '../models/gym.dart';
+import '../utils/knowledge_labels.dart';
 import 'app_event.dart';
 import 'app_logger.dart';
 import 'authenticated_api_service.dart';
@@ -18,9 +19,10 @@ class GymService {
     SecureStorageService? storageService,
     ApiService? publicApiService,
     this.emitEvent,
-  })  : _apiService = apiService ??
-            AuthenticatedApiService(storageService: storageService),
-        _publicApiService = publicApiService ?? ApiService();
+  }) : _apiService =
+           apiService ??
+           AuthenticatedApiService(storageService: storageService),
+       _publicApiService = publicApiService ?? ApiService();
 
   Future<ApiResponse<List<EquipmentInfo>>> getAvailableEquipment() async {
     AppLogger.debug('[GymService] Fetching available equipment');
@@ -30,14 +32,20 @@ class GymService {
         final equipment = (response.data!['equipment'] as List)
             .map((e) => EquipmentInfo.fromJson(e as Map<String, dynamic>))
             .toList();
+        KnowledgeLabels.registerEquipment(equipment);
         AppLogger.info('[GymService] Fetched ${equipment.length} equipment');
         return ApiResponse.success(equipment, response.statusCode);
       } catch (e) {
         AppLogger.error('[GymService] failed to parse equipment', e);
-        return ApiResponse.error('Failed to parse equipment', response.statusCode);
+        return ApiResponse.error(
+          'Failed to parse equipment',
+          response.statusCode,
+        );
       }
     }
-    AppLogger.error('[GymService] Failed to fetch equipment: ${response.error}');
+    AppLogger.error(
+      '[GymService] Failed to fetch equipment: ${response.error}',
+    );
     return ApiResponse.error(
       response.error ?? 'Failed to fetch equipment',
       response.statusCode,
@@ -74,7 +82,10 @@ class GymService {
         return ApiResponse.success(muscles, response.statusCode);
       } catch (e) {
         AppLogger.error('[GymService] failed to parse muscles', e);
-        return ApiResponse.error('Failed to parse muscles', response.statusCode);
+        return ApiResponse.error(
+          'Failed to parse muscles',
+          response.statusCode,
+        );
       }
     }
     AppLogger.error('[GymService] Failed to fetch muscles: ${response.error}');
@@ -89,15 +100,23 @@ class GymService {
     final response = await _publicApiService.get('/methodologies');
     if (response.isSuccess && response.data != null) {
       try {
-        final methodologies = (response.data!['methodologies'] as List).cast<String>();
-        AppLogger.info('[GymService] Fetched ${methodologies.length} methodologies');
+        final methodologies = (response.data!['methodologies'] as List)
+            .cast<String>();
+        AppLogger.info(
+          '[GymService] Fetched ${methodologies.length} methodologies',
+        );
         return ApiResponse.success(methodologies, response.statusCode);
       } catch (e) {
         AppLogger.error('[GymService] failed to parse methodologies', e);
-        return ApiResponse.error('Failed to parse methodologies', response.statusCode);
+        return ApiResponse.error(
+          'Failed to parse methodologies',
+          response.statusCode,
+        );
       }
     }
-    AppLogger.error('[GymService] Failed to fetch methodologies: ${response.error}');
+    AppLogger.error(
+      '[GymService] Failed to fetch methodologies: ${response.error}',
+    );
     return ApiResponse.error(
       response.error ?? 'Failed to fetch methodologies',
       response.statusCode,
@@ -115,16 +134,23 @@ class GymService {
     if (response.isSuccess && response.data != null) {
       try {
         final types = (response.data!['types'] as List)
-            .map((t) => AvailableExerciseType.fromJson(t as Map<String, dynamic>))
+            .map(
+              (t) => AvailableExerciseType.fromJson(t as Map<String, dynamic>),
+            )
             .toList();
         AppLogger.info('[GymService] Fetched ${types.length} available types');
         return ApiResponse.success(types, response.statusCode);
       } catch (e) {
         AppLogger.error('[GymService] failed to parse available types', e);
-        return ApiResponse.error('Failed to parse available types', response.statusCode);
+        return ApiResponse.error(
+          'Failed to parse available types',
+          response.statusCode,
+        );
       }
     }
-    AppLogger.error('[GymService] Failed to fetch available types: ${response.error}');
+    AppLogger.error(
+      '[GymService] Failed to fetch available types: ${response.error}',
+    );
     return ApiResponse.error(
       response.error ?? 'Failed to fetch available types',
       response.statusCode,
@@ -205,7 +231,10 @@ class GymService {
         return ApiResponse.success(gym, response.statusCode);
       } catch (e) {
         AppLogger.error('[GymService] failed to parse created gym', e);
-        return ApiResponse.error('Failed to parse created gym', response.statusCode);
+        return ApiResponse.error(
+          'Failed to parse created gym',
+          response.statusCode,
+        );
       }
     } else {
       AppLogger.error('[GymService] Failed to create gym: ${response.error}');
@@ -242,7 +271,10 @@ class GymService {
         return ApiResponse.success(gym, response.statusCode);
       } catch (e) {
         AppLogger.error('[GymService] failed to parse updated gym', e);
-        return ApiResponse.error('Failed to parse updated gym', response.statusCode);
+        return ApiResponse.error(
+          'Failed to parse updated gym',
+          response.statusCode,
+        );
       }
     } else {
       AppLogger.error('[GymService] Failed to update gym: ${response.error}');

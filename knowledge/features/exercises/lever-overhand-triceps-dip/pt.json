@@ -1,5 +1,5 @@
 {
-  "name": "Mergulho nas paralelas para tríceps com alavanca e pegada por cima",
+  "name": "Máquina de mergulho sentado (pegada por cima)",
   "instructions": [
     "Ajuste a máquina na altura apropriada e fixe seu corpo em posição.",
     "Segure as manoplas com uma pegada por cima e posicione seu corpo de modo que seus braços estejam totalmente estendidos.",
@@ -8,10 +8,11 @@
     "Faça uma pausa por um momento, depois empurre seu corpo de volta à posição inicial estendendo os cotovelos."
   ],
   "aliases": [
-    "máquina pronada tríceps mergulho"
+    "máquina pronada tríceps mergulho",
+    "Mergulho nas paralelas para tríceps com alavanca e pegada por cima"
   ],
   "sourceHash": {
-    "name": "2270980e3966c550efa8247feae32840622ef6c6197f92ed500697111fc15042",
+    "name": "e635c00688a0caa534cdf2e3c01f4e9d8278c1811f22b895f59d6350b02ff542",
     "instructions": "2c88ccb524f480222a9fa1d87f9129a16da138871efb2cdd357c2fe203577df8"
   }
 }

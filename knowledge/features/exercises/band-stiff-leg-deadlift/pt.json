@@ -1,17 +1,20 @@
 {
   "name": "Levantamento terra com pernas rígidas com faixa elástica",
   "instructions": [
-    "Fique em pé com os pés afastados na largura dos ombros e coloque a faixa elástica ao redor dos tornozelos.",
-    "Segure a faixa elástica com as duas mãos na frente das coxas, palmas viradas para o corpo.",
-    "Mantendo as costas retas e o core contraído, dobre pelo quadril, empurre os quadris para trás e lentamente abaixe a parte superior do corpo em direção ao chão, mantendo as pernas quase retas com apenas uma leve flexão nos joelhos.",
-    "Abaixe a faixa elástica em direção ao chão, sentindo um alongamento nos posteriores de coxa.",
-    "Faça uma pausa na parte inferior, depois contraia os glúteos e os posteriores de coxa para levantar a parte superior do corpo de volta à posição inicial, contraindo os glúteos no topo."
+    "Fique em pé com os pés afastados na largura dos ombros e coloque a faixa elástica ao redor dos pés.",
+    "Segure a faixa elástica com as duas mãos, palmas viradas para o corpo e braços retos, mantendo-a perto do corpo.",
+    "Contraia o core e mantenha uma leve flexão nos joelhos.",
+    "Empurre os quadris para trás e dobre lentamente para frente pelo quadril, mantendo as costas retas e o peito levantado.",
+    "Abaixe a faixa elástica em direção ao chão mantendo as pernas retas.",
+    "Faça uma pausa por um momento na parte inferior, depois contraia os glúteos e os posteriores de coxa para voltar à posição inicial, contraindo os glúteos no topo."
   ],
   "aliases": [
-    "elástico rígido perna levantamento terra"
+    "elástico rígido perna levantamento terra",
+    "Levantamento terra com pernas retas com faixa elástica",
+    "elástico reto perna levantamento terra"
   ],
   "sourceHash": {
     "name": "e1bdd97bc78dab0a546054619708093ba41858e43cc2e04eaf2dba9868307a48",
-    "instructions": "f30afa0f04fcffff21f2f82457f71f8f68c44f292f5e2b221f375d85c1e01cab"
+    "instructions": "8e9598fc66dcb18539f035a5a48b280319a8debab1e2ed8799d669003e201a9c"
   }
 }

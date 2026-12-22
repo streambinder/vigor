@@ -1,5 +1,5 @@
 {
-  "name": "Marche sur vélo d'appartement",
+  "name": "Vélo d'appartement",
   "instructions": [
     "Réglez la hauteur et la position de l'assise du vélo d'appartement pour assurer un bon alignement",
     "Placez vos pieds sur les pédales et fixez-les avec les sangles si disponibles",
@@ -10,7 +10,8 @@
     "Étirez les muscles des jambes après la séance pour prévenir les tensions et favoriser la récupération"
   ],
   "sourceHash": {
-    "name": "a2f8586c985c1724482107d37232c2b25caafc031e0227d52bd6fee2da9e7edf",
+    "name": "7b335a1afbc073dc28eecd8f209c142a5936d2e422184f1cd1f33a9f6ae97f4a",
     "instructions": "b235b3615b35b9d674a28db574384b340b9b08756da8147a17f7f78ce259968b"
-  }
+  },
+  "aliases": ["Marche sur vélo d'appartement"]
 }

@@ -1,5 +1,5 @@
 {
-  "name": "Dip per tricipiti a leva con presa prona",
+  "name": "Macchina per dip da seduti (presa prona)",
   "instructions": [
     "Regola la macchina all'altezza appropriata e blocca il corpo in posizione.",
     "Afferra le maniglie con una presa prona e posiziona il corpo in modo che le braccia siano completamente distese.",
@@ -8,10 +8,11 @@
     "Fai una pausa per un momento, quindi spingi il corpo di nuovo in alto fino alla posizione di partenza distendendo i gomiti."
   ],
   "aliases": [
-    "macchina prona tricipiti dip"
+    "macchina prona tricipiti dip",
+    "Dip per tricipiti a leva con presa prona"
   ],
   "sourceHash": {
-    "name": "2270980e3966c550efa8247feae32840622ef6c6197f92ed500697111fc15042",
+    "name": "e635c00688a0caa534cdf2e3c01f4e9d8278c1811f22b895f59d6350b02ff542",
     "instructions": "2c88ccb524f480222a9fa1d87f9129a16da138871efb2cdd357c2fe203577df8"
   }
 }

@@ -8,27 +8,12 @@ import (
 	"github.com/streambinder/vigor/model"
 )
 
-// loadableEquipment is the set of equipment IDs that require selecting a specific weight.
-// apparatus/cardio equipment (pull-up bar, bench, rings, trx, treadmill, etc.) is excluded.
-var loadableEquipment = map[string]bool{
-	"barbell": true, "cable": true, "dumbbell": true, "ez barbell": true,
-	"hammer": true, "kettlebell": true, "leverage machine": true, "medicine ball": true,
-	"olympic barbell": true, "smith machine": true, "sled machine": true, "trap bar": true,
-}
-
-// hasLoadableEquipment returns true if the exercise uses any equipment that requires weight selection.
+// hasLoadableEquipment returns true if the exercise uses any
+// equipment that requires weight selection. The trait lives in the
+// equipment catalog data (cycle 029); the knowledge bootstrap
+// derives the exercise flag from it.
 func hasLoadableEquipment(exercise model.Exercise) bool {
-	for _, eq := range exercise.Equipment {
-		if loadableEquipment[eq] {
-			return true
-		}
-	}
-	return false
-}
-
-// IsLoadableEquipment returns true if the given equipment ID requires weight selection.
-func IsLoadableEquipment(eq string) bool {
-	return loadableEquipment[eq]
+	return exercise.Loadable
 }
 
 // primaryMuscleOf returns the exercise's primary muscle group: the

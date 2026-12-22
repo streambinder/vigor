@@ -1,16 +1,23 @@
 {
-  "name": "Panturrilha sentado com alavanca",
+  "name": "Máquina de panturrilha sentado",
   "instructions": [
-    "Ajuste a altura do assento para que os joelhos estejam levemente dobrados e os pés retos na plataforma para os pés.",
-    "Coloque os dedos dos pés na plataforma para os pés com os calcanhares suspensos para fora da borda, e segure as manoplas ou as laterais do assento para estabilidade.",
-    "Empurre pela parte da frente dos pés para levantar os calcanhares o mais alto possível.",
-    "Faça uma pausa no topo e contraia, depois desça lentamente os calcanhares de volta à posição inicial para um alongamento completo na parte inferior."
+    "Ajuste o assento da máquina para que os ombros estejam alinhados com a almofada da alavanca.",
+    "Coloque os dedos dos pés na parte inferior da plataforma e posicione os joelhos sob a almofada da alavanca.",
+    "Segure as manoplas nas laterais do assento para estabilidade.",
+    "Pressione a almofada da alavanca para baixo estendendo os tornozelos, levantando os calcanhares o mais alto possível.",
+    "Faça uma pausa no topo, depois desça lentamente os calcanhares de volta à posição inicial.",
+    "Repita pelo número de repetições desejado."
   ],
   "aliases": [
-    "máquina sentado panturrilha elevação"
+    "máquina sentado panturrilha elevação",
+    "Panturrilha rotativa com alavanca",
+    "máquina rotativo panturrilha",
+    "Pressão de panturrilha sentado com alavanca",
+    "máquina sentado panturrilha press",
+    "Panturrilha sentado com alavanca"
   ],
   "sourceHash": {
-    "name": "61bbd3760b646ef34be52d987b577ff7ae51a07f6671f553232586db85c02250",
-    "instructions": "3fde04cb05e03e4d8a9890f2926a43e0b411b46b84738db3e02f81d9c752ab57"
+    "name": "15d6ccd54112b41d5ffa8f7d7922719cf5f12b69b45437d8b411d02da5c13e8b",
+    "instructions": "50825f7e04ab65b690ddc96f24ac2a4139722925049621c64c6f012befc04569"
   }
 }

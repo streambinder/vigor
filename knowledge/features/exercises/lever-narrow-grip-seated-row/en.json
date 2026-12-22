@@ -1,26 +1,15 @@
 {
   "id": "lever-narrow-grip-seated-row",
-  "name": "Lever Narrow Grip Seated Row",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Seated Row Machine (Narrow Grip)",
+  "equipment": ["seated row machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back",
-    "arms"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back", "arms"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["arms"],
   "instructions": [
     "Adjust the seat height and footrests to ensure proper form.",
     "Sit on the machine with your feet flat on the footrests and your knees slightly bent.",
@@ -32,5 +21,6 @@
   ],
   "difficulty": 30,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever Narrow Grip Seated Row"]
 }

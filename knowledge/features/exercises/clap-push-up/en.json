@@ -4,22 +4,12 @@
   "equipment": [],
   "type": "bodyweight",
   "flags": [],
-  "muscles": [
-    "shoulders",
-    "chest"
-  ],
-  "movementPattern": [
-    "Plyometric",
-    "Push"
-  ],
+  "muscles": ["shoulders", "chest", "arms"],
+  "movementPattern": ["Plyometric", "Push"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "shoulders"
-  ],
-  "secondaryMuscles": [
-    "chest"
-  ],
+  "primaryMuscles": ["shoulders"],
+  "secondaryMuscles": ["chest", "arms"],
   "instructions": [
     "Start in a high plank position with your hands slightly wider than shoulder-width apart and your body in a straight line.",
     "Lower your body toward the ground by bending your elbows at 45 degrees, keeping your core engaged, until your chest touches the floor.",
@@ -28,5 +18,6 @@
   ],
   "difficulty": 45,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Clapping Push Up"]
 }

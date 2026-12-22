@@ -1,26 +1,15 @@
 {
   "id": "cable-seated-wide-grip-row",
   "name": "Cable Seated Wide-Grip Row",
-  "equipment": [
-    "cable"
-  ],
+  "equipment": ["seated cable row machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back",
-    "arms"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back", "arms"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["arms"],
   "instructions": [
     "Sit on the cable row machine with your feet flat on the footrests and your knees slightly bent.",
     "Grasp the handle with a wide overhand grip, palms facing down.",

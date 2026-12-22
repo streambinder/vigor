@@ -1,5 +1,5 @@
 {
-  "name": "Press de pecho declinado en máquina de palanca",
+  "name": "Máquina de press de pecho declinado",
   "instructions": [
     "Ajusta la altura del asiento y el respaldo de la máquina de palanca a una posición cómoda.",
     "Siéntate en la máquina con la espalda contra el respaldo, los omóplatos retraídos y los pies planos en el suelo.",
@@ -9,10 +9,11 @@
     "Haz una pausa de un momento en la posición inferior, luego empuja los agarres de vuelta a la posición inicial."
   ],
   "aliases": [
-    "máquina declinado pecho press"
+    "máquina declinado pecho press",
+    "Press de pecho declinado en máquina de palanca"
   ],
   "sourceHash": {
-    "name": "26e957aabda446526e8fdd2a2211fd5fb1ea1a4450b66a6c2ad93d874f63fe02",
+    "name": "7834852590c5dfde830aec0dbae01ffb0102d39ac0c6339fce7a291aacab462e",
     "instructions": "a7f1625467a133452d8bfa243f68318a7a341ae78b40ab33ff6666c6f04c2b10"
   }
 }

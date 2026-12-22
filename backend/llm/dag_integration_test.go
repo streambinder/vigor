@@ -7,6 +7,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -360,6 +362,36 @@ func applyCatalogFields(t *testing.T, pool []model.Exercise) {
 			}
 		}
 		pool[i].Muscles = muscles
+	}
+	stampEquipmentTraits(t, pool)
+}
+
+// stampEquipmentTraits stamps the cycle 029 equipment traits
+// (loadable, parent) from the equipment catalog data, exactly as
+// the knowledge bootstrap derives them.
+func stampEquipmentTraits(t *testing.T, pool []model.Exercise) {
+	t.Helper()
+	raw, err := os.ReadFile(filepath.Join("..", "..", "knowledge",
+		"features", "equipment.json"))
+	if err != nil {
+		t.Fatalf("read equipment catalog: %v", err)
+	}
+	var vocabulary []model.Equipment
+	if err := json.Unmarshal(raw, &vocabulary); err != nil {
+		t.Fatalf("parse equipment catalog: %v", err)
+	}
+	loadable := model.LoadableEquipmentIDs(vocabulary)
+	parents := model.EquipmentParents(vocabulary)
+	for i := range pool {
+		for _, equipment := range pool[i].Equipment {
+			if loadable[equipment] {
+				pool[i].Loadable = true
+			}
+			if parent, ok := parents[equipment]; ok {
+				pool[i].EquipmentParents = append(
+					pool[i].EquipmentParents, parent)
+			}
+		}
 	}
 }
 
@@ -1457,5 +1489,63 @@ func TestGenTrainingDAGTrajectories(t *testing.T) {
 
 	t.Run("real catalog 25 minute circuit covers at least 6 of 7 groups in selection", func(t *testing.T) {
 		realCatalogFullBody(t, 25, 6)
+	})
+
+	// Cycle 029 anti-duplicate cell: the prompt names one machine
+	// movement by its machine name and by the descriptive name the
+	// catalog deduplication removed. The session must serve the
+	// movement once, never as two distinct primaries, and no work
+	// exercise may repeat in the session.
+	t.Run("machine movement named twice serves once", func(t *testing.T) {
+		catalog := loadRealCatalog(t)
+		stampEquipmentTraits(t, catalog)
+		var machinePool []model.Exercise
+		for _, ex := range catalog {
+			if ex.IsMobility {
+				continue
+			}
+			for _, equipment := range ex.Equipment {
+				if equipment == "chest press machine" ||
+					equipment == "lat pulldown machine" ||
+					equipment == "leg press machine" ||
+					equipment == "seated row machine" ||
+					equipment == "shoulder press machine" ||
+					equipment == "lying leg curl machine" {
+					machinePool = append(machinePool, ex)
+					break
+				}
+			}
+		}
+		if len(machinePool) < 6 {
+			t.Fatalf("machine pool = %d exercises, want the dedicated stations", len(machinePool))
+		}
+		req := baseRequest()
+		req.Methodology = &strength
+		req.Duration = 45
+		req.WorkExercises = machinePool
+		req.EquipmentIDs = []string{"leverage machine"}
+		req.UserPrompt = "Machine session: chest press machine and lever chest press, " +
+			"lat pulldown machine, leg press machine and seated row machine."
+		training, _ := run(t, req)
+		counts := map[string]int{}
+		for _, routine := range training.Routines {
+			if routine.Type != "work" {
+				continue
+			}
+			for _, block := range routine.Blocks {
+				for _, activity := range block.Activities {
+					counts[activity.ExerciseID]++
+				}
+			}
+		}
+		for id, count := range counts {
+			if count > 1 {
+				t.Errorf("work exercise %q served %d times in one session", id, count)
+			}
+		}
+		if counts["chest-press-machine"] != 1 {
+			t.Errorf("chest-press-machine served %d times, want exactly once (counts %v)",
+				counts["chest-press-machine"], counts)
+		}
 	})
 }

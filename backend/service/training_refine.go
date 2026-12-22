@@ -246,11 +246,8 @@ func refineValidationContext(original *model.Training) (generatedValidationConte
 	for _, ex := range exercises {
 		allExerciseIDs = append(allExerciseIDs, ex.ID)
 		exerciseModes[ex.ID] = ex.Mode
-		for _, eq := range ex.Equipment {
-			if LoadableEquipment[eq] {
-				weightedExerciseIDs[ex.ID] = true
-				break
-			}
+		if ex.Loadable {
+			weightedExerciseIDs[ex.ID] = true
 		}
 	}
 	validModifierIDs := make(map[string]bool, len(modifiers)+1)

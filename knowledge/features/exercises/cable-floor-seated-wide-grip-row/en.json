@@ -1,26 +1,15 @@
 {
   "id": "cable-floor-seated-wide-grip-row",
   "name": "Cable Floor Seated Wide-Grip Row",
-  "equipment": [
-    "cable"
-  ],
+  "equipment": ["seated cable row machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back",
-    "arms"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back", "arms"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["arms"],
   "instructions": [
     "Sit on the floor with your legs extended and your back straight.",
     "Attach a cable handle to a low pulley and position the cable machine behind you.",

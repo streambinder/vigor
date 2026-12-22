@@ -1,5 +1,5 @@
 {
-  "name": "Rosca Bíceps Interna em Pé com Halteres V. 2",
+  "name": "Rosca Bíceps Interna em Pé com Halteres",
   "instructions": [
     "Fique em pé ereto com um haltere em cada mão, palmas das mãos viradas para o tronco.",
     "Mantenha os cotovelos perto do tronco e gire as palmas das mãos até ficarem viradas para a frente.",
@@ -9,7 +9,8 @@
     "Traga lentamente os halteres de volta à posição inicial enquanto puxa o ar."
   ],
   "sourceHash": {
-    "name": "7af1da8195b31e9aa713a5c9357ccdb47f2a354aa99d371cbda50d32ded17e9c",
+    "name": "bf7cd31643920cfa2192eb6febea5d5d7f978281d044d56a497eda6ce1e92dfd",
     "instructions": "268357b85d974db10fef8557ad9ca504e53195806326f4dc1b8f85e9daf0fc09"
-  }
+  },
+  "aliases": ["Rosca Bíceps Interna em Pé com Halteres V. 2"]
 }

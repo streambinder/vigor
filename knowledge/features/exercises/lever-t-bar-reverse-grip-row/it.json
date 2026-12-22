@@ -1,17 +1,21 @@
 {
-  "name": "T-bar row con presa inversa alla macchina a leva",
+  "name": "Macchina per T-bar row (presa inversa)",
   "instructions": [
-    "Regola l'altezza del sedile e posizionati sulla macchina con il petto alto contro il cuscinetto e i piedi piatti sul pavimento.",
+    "Regola l'altezza del sedile e la posizione della pedana sulla macchina a leva.",
+    "Siediti sulla macchina con il petto contro il cuscinetto e i piedi piatti sulla pedana.",
     "Afferra le maniglie con presa prona, leggermente più larghe della larghezza spalle.",
-    "Mantieni la schiena dritta e attiva il core.",
+    "Mantieni la schiena dritta, il petto alto e attiva il core.",
     "Tira le maniglie verso il petto, contraendo le scapole avvicinandole.",
-    "Fai una pausa per un momento in alto nel movimento, poi rilascia lentamente e distendi le braccia alla posizione di partenza."
+    "Fai una pausa per un momento in alto, poi rilascia lentamente e distendi le braccia tornando alla posizione di partenza."
   ],
   "aliases": [
-    "macchina t sbarra inverso presa rematore"
+    "macchina t sbarra inverso presa rematore",
+    "T-bar row inverso a leva",
+    "macchina inverso t sbarra rematore",
+    "T-bar row con presa inversa alla macchina a leva"
   ],
   "sourceHash": {
-    "name": "3ea95fe1cd1c468a6b2902a6626b24f97a160b43c3bc420883f17e72e1f344b4",
-    "instructions": "816ad9054616eae5acc901ed943cce0a1ed5ee7f50d8499d0a26d1f6092945b2"
+    "name": "c78f9a894ba38de2071b4205ac6754b921ad17c6e1070b461ad641c712a3a4aa",
+    "instructions": "33214004ada65f6623ae3fec75ca56c128875b429f287cf99e6a228078c1dc9e"
   }
 }

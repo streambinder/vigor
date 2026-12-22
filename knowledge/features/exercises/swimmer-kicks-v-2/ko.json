@@ -1,5 +1,5 @@
 {
-  "name": "스위머 킥 V. 2",
+  "name": "스위머 킥",
   "instructions": [
     "팔을 머리 위로 뻗은 채 매트에 엎드리세요",
     "코어에 힘을 주고 가슴과 다리를 동시에 바닥에서 들어 올리세요",
@@ -8,7 +8,8 @@
     "가슴과 다리를 시작 자세로 내리세요"
   ],
   "sourceHash": {
-    "name": "7533bb4640ad661db7841dabf2e4e6dbba624f86b7f7125f6ce3907863f30c2f",
+    "name": "c53bfbee05c4fcd532af08bdc5bd831f3cd9c09a2a590e7a56c77569a2160e98",
     "instructions": "f94ca0f5eb366b4065d8729ea93635ae4cd51c38cf19d886e043e6805a2fee29"
-  }
+  },
+  "aliases": ["스위머 킥 V. 2"]
 }

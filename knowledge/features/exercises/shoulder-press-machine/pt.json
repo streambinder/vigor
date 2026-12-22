@@ -1,16 +1,21 @@
 {
   "name": "Máquina de Desenvolvimento",
   "instructions": [
-    "Sente-se no desenvolvimento com as manoplas na altura dos ombros.",
-    "Trave o abdômen e contraia os glúteos.",
-    "Empurre as manoplas direto para cima, acima da cabeça.",
-    "Abaixe com controle, mantendo o core contraído."
+    "Ajuste a altura do assento e do encosto da máquina de alavanca para uma posição confortável.",
+    "Sente-se com as costas contra o encosto e os pés planos no chão, trave o abdômen e contraia os glúteos.",
+    "Segure as manoplas com pegada pronada, um pouco mais afastadas que a largura dos ombros.",
+    "Empurre as manoplas para cima e para frente até os braços ficarem totalmente estendidos, mas não travados.",
+    "Faça uma breve pausa no topo e depois abaixe lentamente as manoplas até a posição inicial."
   ],
   "aliases": [
-    "ombro press máquina"
+    "ombro press máquina",
+    "Desenvolvimento de ombros na máquina de alavanca",
+    "máquina ombro press",
+    "Desenvolvimento de ombros na máquina de alavanca V. 3",
+    "Desenvolvimento militar na alavanca"
   ],
   "sourceHash": {
     "name": "6af5a85e6caf01bba7d9cba468de4c653080007bc56ba153ca36fe5b81e12f7a",
-    "instructions": "8eecac8907f397894fb7780b1bcade01536722432613e61dfacf0f330a206f95"
+    "instructions": "aec0deabeabd7230aa63e9f61ef50d782d84a7ee4386bfb59d49468a74c34c2f"
   }
 }

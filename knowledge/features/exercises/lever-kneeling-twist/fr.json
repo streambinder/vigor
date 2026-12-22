@@ -1,5 +1,5 @@
 {
-  "name": "Twist à genoux à levier",
+  "name": "Machine de rotation du torse (twist à genoux)",
   "instructions": [
     "Réglez la hauteur de l'assise et placez-vous sur la machine avec les genoux sur les coussins et le haut du corps face devant",
     "Saisissez les poignées ou les côtés de la machine pour la stabilité",
@@ -8,11 +8,9 @@
     "Répétez la rotation de l'autre côté",
     "Continuez en alternance de chaque côté pour le nombre de répétitions souhaité"
   ],
-  "aliases": [
-    "machine à genoux rotation"
-  ],
+  "aliases": ["machine à genoux rotation", "Twist à genoux à levier"],
   "sourceHash": {
-    "name": "f04657361e2076db88bc6aa0e5c69c286d165194de028572ef2fdd0478834e28",
+    "name": "f3fdbc04b9f7ea4dcb8ee2bbf4790b5f055e3a84e8daf7a5d330c7268f640664",
     "instructions": "e889be0e637bed3f34e4511f38343826fb496e66caa5e95b1079c4b292688e68"
   }
 }

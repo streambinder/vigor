@@ -1,22 +1,14 @@
 {
   "id": "dumbbell-standing-inner-biceps-curl-v-2",
-  "name": "Dumbbell Standing Inner Biceps Curl V. 2",
-  "equipment": [
-    "dumbbell"
-  ],
+  "name": "Dumbbell Standing Inner Biceps Curl",
+  "equipment": ["dumbbell"],
   "type": "free_weights",
   "flags": [],
-  "muscles": [
-    "arms"
-  ],
-  "movementPattern": [
-    "Isolation"
-  ],
+  "muscles": ["arms"],
+  "movementPattern": ["Isolation"],
   "mechanic": "isolation",
   "force": "pull",
-  "primaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["arms"],
   "secondaryMuscles": [],
   "instructions": [
     "Stand up straight with a dumbbell in each hand, palms facing your torso.",
@@ -28,5 +20,6 @@
   ],
   "difficulty": 35,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Dumbbell Standing Inner Biceps Curl V. 2"]
 }

@@ -1,5 +1,5 @@
 {
-  "name": "Rowing unilatéral à levier",
+  "name": "Machine de rowing assis (unilatéral)",
   "instructions": [
     "Réglez la hauteur de l'assise et placez-vous face à la machine.",
     "Saisissez les poignées avec une prise en pronation, gardez le dos droit et les pectoraux bien droits.",
@@ -7,7 +7,8 @@
     "Faites une pause un instant au sommet du mouvement, puis relâchez lentement et tendez les bras jusqu'à la position de départ, en contrôlant le retour."
   ],
   "sourceHash": {
-    "name": "ac11ddb23a1282d3f589b9156383ba00c9c8e88edc9166a330b1762c20729d63",
+    "name": "1177d743a053133f398ff4fa3fcd59d1ffd5e64a8fd9d326421f47d21c146799",
     "instructions": "c218c96a0c2c031bd28c46e018e1412e176a8c1a527e444f47de5eb21a165577"
-  }
+  },
+  "aliases": ["Rowing unilatéral à levier"]
 }

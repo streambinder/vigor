@@ -1,0 +1,2119 @@
+[
+  {
+    "removed": "assisted-chest-dip-kneeling",
+    "survivor": "assisted-dip-machine",
+    "forms": {
+      "en": ["Assisted Chest Dip (Kneeling)"],
+      "it": [
+        "Dip per il petto assistito (in ginocchio)",
+        "assistito petto dip in ginocchio"
+      ],
+      "es": [
+        "Fondo de pecho asistido (de rodillas)",
+        "asistido pecho fondos de rodillas"
+      ],
+      "fr": [
+        "Dips pectoraux assistés (à genoux)",
+        "assisté poitrine dips à genoux"
+      ],
+      "de": [
+        "Unterstützter Brust-Dip (kniend)",
+        "unterstützt Brust Dip kniend"
+      ],
+      "pt": [
+        "Mergulho nas paralelas assistido para peitoral (ajoelhado)",
+        "assistido peito mergulho ajoelhado"
+      ],
+      "ru": [
+        "Отжимание на брусьях на грудь с помощью (на коленях)",
+        "с помощью грудь отжимания на брусьях на коленях"
+      ],
+      "zh": ["辅助胸部双杠臂屈伸（跪姿）", "辅助 胸 双杠臂屈伸 跪姿"],
+      "ja": [
+        "アシスト付きチェストディップス（膝立ち）",
+        "アシスト チェスト ディップス ニーリング"
+      ],
+      "ko": ["보조 체스트 딥스 (무릎 꿇은 자세)", "어시스트 체스트 딥스 닐링"]
+    }
+  },
+  {
+    "removed": "assisted-lying-gluteus-and-piriformis-stretch",
+    "survivor": "assisted-lying-glutes-stretch",
+    "forms": {
+      "en": ["Assisted Lying Gluteus And Piriformis Stretch"],
+      "it": [
+        "Stretching del gluteo e del piriforme sdraiato assistito",
+        "assistito sdraiato gluteo piriforme allungamento"
+      ],
+      "es": [
+        "Estiramiento de glúteo y piriforme tumbado asistido",
+        "asistido tumbado glúteo piriforme estiramiento"
+      ],
+      "fr": [
+        "Étirement du fessier et du piriforme allongé assisté",
+        "assisté allongé fessier piriforme étirement"
+      ],
+      "de": [
+        "Unterstützte liegende Gluteus- und Piriformis-Dehnung",
+        "unterstützt liegend Gesäßmuskel Piriformis Dehnung"
+      ],
+      "pt": [
+        "Alongamento de glúteo e piriforme deitado assistido",
+        "assistido deitado glúteo piriforme alongamento"
+      ],
+      "ru": [
+        "Растяжка ягодичной и грушевидной мышцы лёжа с помощью",
+        "с помощью лёжа ягодичная грушевидная растяжка"
+      ],
+      "zh": ["辅助卧姿臀肌和梨状肌拉伸", "辅助 仰卧 臀肌 梨状肌 拉伸"],
+      "ja": [
+        "アシスト付きライイング殿筋・梨状筋ストレッチ",
+        "アシスト ライイング グルテウス 梨状筋 ストレッチ"
+      ],
+      "ko": [
+        "보조 누워서 둔근 및 이상근 스트레칭",
+        "어시스트 라잉 글루테우스 이상근 스트레칭"
+      ]
+    }
+  },
+  {
+    "removed": "assisted-pull-up-machine",
+    "survivor": "assisted-pull-up",
+    "forms": {
+      "en": ["Assisted Pull Up Machine"],
+      "it": [
+        "Macchina per trazioni assistite",
+        "assistito trazione su macchina"
+      ],
+      "es": ["Máquina de dominadas asistidas", "asistido jalón arriba máquina"],
+      "fr": ["Machine à traction assistée", "assisté traction haut machine"],
+      "de": ["Unterstützte Klimmzugmaschine", "unterstützt Zug hoch Maschine"],
+      "pt": [
+        "Máquina de barra fixa pronada assistida",
+        "assistido puxada cima máquina"
+      ],
+      "ru": [
+        "Тренажёр для подтягиваний с помощью",
+        "с помощью тяга вверх тренажёр"
+      ],
+      "zh": ["辅助引体向上机", "辅助 拉 上 器械"],
+      "ja": ["アシスト付き懸垂（順手）マシン", "アシスト プル アップ マシン"],
+      "ko": ["보조 풀업 머신", "어시스트 풀 업 머신"]
+    }
+  },
+  {
+    "removed": "assisted-standing-chin-up",
+    "survivor": "lever-assisted-chin-up",
+    "forms": {
+      "en": ["Assisted Standing Chin-Up"],
+      "it": [
+        "Trazione supina assistita in piedi",
+        "assistito in piedi mento su"
+      ],
+      "es": [
+        "Dominada supina asistida de pie",
+        "asistido de pie barbilla arriba"
+      ],
+      "fr": [
+        "Traction supination debout assistée",
+        "assisté debout menton haut"
+      ],
+      "de": [
+        "Unterstützter Klimmzug im Untergriff stehend",
+        "unterstützt stehend Kinn hoch"
+      ],
+      "pt": [
+        "Barra Fixa Supinada em Pé Assistida",
+        "assistido em pé queixo cima"
+      ],
+      "ru": [
+        "Подтягивание обратным хватом стоя с помощью",
+        "с помощью стоя подбородок вверх"
+      ],
+      "zh": ["辅助站姿反握引体向上", "辅助 站姿 下巴 上"],
+      "ja": [
+        "アシスト付きスタンディング懸垂（逆手）",
+        "アシスト スタンディング チン アップ"
+      ],
+      "ko": ["보조 스탠딩 친업", "어시스트 스탠딩 친 업"]
+    }
+  },
+  {
+    "removed": "band-straight-leg-deadlift",
+    "survivor": "band-stiff-leg-deadlift",
+    "forms": {
+      "en": ["Band Straight Leg Deadlift"],
+      "it": ["Stacco a gambe dritte con banda elastica"],
+      "es": [
+        "Peso muerto con piernas rectas con banda elástica",
+        "banda recto pierna peso muerto"
+      ],
+      "fr": [
+        "Soulevé de terre jambes droites avec élastique",
+        "élastique tendu jambe soulevé de terre"
+      ],
+      "de": [
+        "Kreuzheben mit geraden Beinen und Widerstandsband",
+        "Band gestreckt Bein Kreuzheben"
+      ],
+      "pt": [
+        "Levantamento terra com pernas retas com faixa elástica",
+        "elástico reto perna levantamento terra"
+      ],
+      "ru": [
+        "Становая тяга с выпрямленными ногами и резиновой лентой",
+        "резина прямой нога становая тяга"
+      ],
+      "zh": ["弹力带直腿硬拉", "弹力带 直 腿 硬拉"],
+      "ja": [
+        "バンドストレートレッグデッドリフト",
+        "バンド ストレート レッグ デッドリフト"
+      ],
+      "ko": [
+        "밴드 스트레이트 레그 데드리프트",
+        "밴드 스트레이트 레그 데드리프트"
+      ]
+    }
+  },
+  {
+    "removed": "barbell-front-chest-squat",
+    "survivor": "barbell-front-squat",
+    "forms": {
+      "en": ["Barbell Front Chest Squat"],
+      "it": [
+        "Squat frontale al petto con bilanciere",
+        "bilanciere frontale petto squat"
+      ],
+      "es": [
+        "Sentadilla frontal al pecho con barra",
+        "barra frontal pecho sentadilla"
+      ],
+      "fr": [
+        "Squat avant barre devant les pectoraux",
+        "barre avant poitrine squat"
+      ],
+      "de": [
+        "Frontkniebeuge mit Langhantel vor der Brust",
+        "Langhantel vorne Brust Kniebeuge"
+      ],
+      "pt": [
+        "Agachamento frontal com barra no peitoral",
+        "barra frontal peito agachamento"
+      ],
+      "ru": [
+        "Приседание со штангой перед грудью",
+        "штанга передний грудь присед"
+      ],
+      "zh": ["杠铃前胸深蹲", "杠铃 前 胸 深蹲"],
+      "ja": [
+        "バーベル フロントチェスト スクワット",
+        "バーベル フロント チェスト スクワット"
+      ],
+      "ko": ["바벨 프론트 체스트 스쿼트", "바벨 프론트 체스트 스쿼트"]
+    }
+  },
+  {
+    "removed": "barbell-full-squat-back-pov",
+    "survivor": "barbell-full-squat",
+    "forms": {
+      "en": ["Barbell Full Squat (Back Pov)"],
+      "it": [
+        "Squat completo con bilanciere (vista da dietro)",
+        "bilanciere completo squat schiena"
+      ],
+      "es": [
+        "Sentadilla completa con barra (vista trasera)",
+        "barra completo sentadilla espalda"
+      ],
+      "fr": [
+        "Squat complet à la barre (vue de dos)",
+        "barre complet squat dos"
+      ],
+      "de": [
+        "Tiefe Kniebeuge mit Langhantel (Ansicht von hinten)",
+        "Langhantel voll Kniebeuge Rücken"
+      ],
+      "pt": [
+        "Agachamento completo com barra (vista de costas)",
+        "barra completo agachamento costas"
+      ],
+      "ru": [
+        "Полное приседание со штангой (вид сзади)",
+        "штанга полный присед спина"
+      ],
+      "zh": ["杠铃全深蹲（后视角）", "杠铃 全程 深蹲 背"],
+      "ja": [
+        "バーベル フルスクワット（バックPOV）",
+        "バーベル フル スクワット バック"
+      ],
+      "ko": ["바벨 풀 스쿼트 (뒷모습)", "바벨 풀 스쿼트 백"]
+    }
+  },
+  {
+    "removed": "barbell-full-squat-side-pov",
+    "survivor": "barbell-full-squat",
+    "forms": {
+      "en": ["Barbell Full Squat (Side Pov)"],
+      "it": [
+        "Squat completo con bilanciere (vista laterale)",
+        "bilanciere completo squat laterale"
+      ],
+      "es": [
+        "Sentadilla completa con barra (vista lateral)",
+        "barra completo sentadilla lateral"
+      ],
+      "fr": [
+        "Squat complet à la barre (vue de côté)",
+        "barre complet squat latéral"
+      ],
+      "de": [
+        "Tiefe Kniebeuge mit Langhantel (Ansicht von der Seite)",
+        "Langhantel voll Kniebeuge seitig"
+      ],
+      "pt": [
+        "Agachamento completo com barra (vista lateral)",
+        "barra completo agachamento lateral"
+      ],
+      "ru": [
+        "Полное приседание со штангой (вид сбоку)",
+        "штанга полный присед боковой"
+      ],
+      "zh": ["杠铃全深蹲（侧视角）", "杠铃 全程 深蹲 侧"],
+      "ja": [
+        "バーベル フルスクワット（サイドPOV）",
+        "バーベル フル スクワット サイド"
+      ],
+      "ko": ["바벨 풀 스쿼트 (옆모습)", "바벨 풀 스쿼트 사이드"]
+    }
+  },
+  {
+    "removed": "barbell-incline-reverse-grip-press",
+    "survivor": "barbell-reverse-grip-incline-bench-press",
+    "forms": {
+      "en": ["Barbell Incline Reverse-Grip Press"],
+      "it": [
+        "Spinta su panca inclinata presa inversa con bilanciere",
+        "bilanciere inclinato inverso presa spinta"
+      ],
+      "es": [
+        "Press inclinado con agarre inverso con barra",
+        "barra inclinado inverso agarre press"
+      ],
+      "fr": [
+        "Développé incliné prise inversée à la barre",
+        "barre incliné inversé prise développé"
+      ],
+      "de": [
+        "Langhantel Schrägbankdrücken im umgekehrten Griff",
+        "Langhantel schräg umgekehrt Griff Drücken"
+      ],
+      "pt": [
+        "Supino Inclinado com Pegada Invertida com Barra",
+        "barra inclinado inverso pegada press"
+      ],
+      "ru": [
+        "Жим на наклонной скамье обратным хватом со штангой",
+        "штанга наклонный обратный хват жим"
+      ],
+      "zh": ["杠铃上斜反握推举", "杠铃 上斜 反向 握法 推举"],
+      "ja": [
+        "バーベルインクラインリバースグリッププレス",
+        "バーベル インクライン リバース グリップ プレス"
+      ],
+      "ko": [
+        "바벨 인클라인 리버스 그립 프레스",
+        "바벨 인클라인 리버스 그립 프레스"
+      ]
+    }
+  },
+  {
+    "removed": "barbell-landmine-180",
+    "survivor": "landmine-180",
+    "forms": {
+      "en": ["Barbell Landmine 180"],
+      "it": ["Landmine 180 con bilanciere", "bilanciere landmine"],
+      "es": ["Landmine 180 con barra", "barra landmine"],
+      "fr": ["Landmine 180 à la barre", "barre landmine"],
+      "de": ["Langhantel Landmine 180", "Langhantel landmine"],
+      "pt": ["Landmine 180 com Barra"],
+      "ru": ["Лендмайн 180 со штангой", "штанга landmine"],
+      "zh": ["杠铃地雷管180", "杠铃 landmine"],
+      "ja": ["バーベルランドマイン180", "バーベル landmine"],
+      "ko": ["바벨 랜드마인 180", "바벨 landmine"]
+    }
+  },
+  {
+    "removed": "barbell-lying-close-grip-press",
+    "survivor": "barbell-close-grip-bench-press",
+    "forms": {
+      "en": ["Barbell Lying Close-Grip Press"],
+      "it": [
+        "Pressa da sdraiato con bilanciere presa stretta",
+        "bilanciere sdraiato stretto presa spinta"
+      ],
+      "es": [
+        "Press tumbado con agarre cerrado con barra",
+        "barra tumbado cerrado agarre press"
+      ],
+      "fr": [
+        "Développé couché prise serrée avec barre",
+        "barre allongé serré prise développé"
+      ],
+      "de": [
+        "Langhantel liegend Drücken mit engem Griff",
+        "Langhantel liegend eng Griff Drücken"
+      ],
+      "pt": [
+        "Supino Deitado com Pegada Fechada com Barra",
+        "barra deitado fechado pegada press"
+      ],
+      "ru": ["Жим лёжа со штангой узким хватом", "штанга лёжа узкий хват жим"],
+      "zh": ["杠铃卧姿窄握推举", "杠铃 仰卧 窄距 握法 推举"],
+      "ja": [
+        "バーベル横になった状態ナローグリッププレス",
+        "バーベル ライイング クローズ グリップ プレス"
+      ],
+      "ko": ["바벨 누워서 클로즈 그립 프레스", "바벨 라잉 클로즈 그립 프레스"]
+    }
+  },
+  {
+    "removed": "barbell-lying-extension",
+    "survivor": "barbell-lying-triceps-extension",
+    "forms": {
+      "en": ["Barbell Lying Extension"],
+      "it": [
+        "Estensione da sdraiato con bilanciere",
+        "bilanciere sdraiato estensione"
+      ],
+      "es": ["Extensión tumbado con barra", "barra tumbado extensión"],
+      "fr": ["Extension allongé avec barre", "barre allongé extension"],
+      "de": ["Langhantel liegend Strecken", "Langhantel liegend Streckung"],
+      "pt": ["Extensão Deitado com Barra", "barra deitado extensão"],
+      "ru": ["Разгибание лёжа со штангой", "штанга лёжа разгибание"],
+      "zh": ["杠铃卧姿伸展", "杠铃 仰卧 伸展"],
+      "ja": [
+        "バーベル横になった状態エクステンション",
+        "バーベル ライイング エクステンション"
+      ],
+      "ko": ["바벨 누워서 익스텐션", "바벨 라잉 익스텐션"]
+    }
+  },
+  {
+    "removed": "barbell-lying-triceps-extension-skull-crusher",
+    "survivor": "barbell-lying-triceps-extension",
+    "forms": {
+      "en": ["Barbell Lying Triceps Extension Skull Crusher"],
+      "it": [
+        "Estensione per tricipiti da sdraiato con bilanciere french press",
+        "bilanciere sdraiato tricipiti estensione skull crusher"
+      ],
+      "es": [
+        "Extensión de tríceps tumbado con barra press francés",
+        "barra tumbado tríceps extensión skull crusher"
+      ],
+      "fr": [
+        "Extension triceps allongé avec barre barre au front",
+        "barre allongé triceps extension skull crusher"
+      ],
+      "de": [
+        "Langhantel liegend Trizepsstrecken Skull Crusher",
+        "Langhantel liegend Trizeps Streckung skull crusher"
+      ],
+      "pt": [
+        "Extensão de Tríceps Deitado com Barra Tríceps Testa",
+        "barra deitado tríceps extensão skull crusher"
+      ],
+      "ru": [
+        "Разгибание рук на трицепс лёжа со штангой французский жим",
+        "штанга лёжа трицепс разгибание skull crusher"
+      ],
+      "zh": [
+        "杠铃卧姿三头伸展仰卧臂屈伸",
+        "杠铃 仰卧 肱三头肌 伸展 skull crusher"
+      ],
+      "ja": [
+        "バーベル横になった状態トライセプスエクステンションスカルクラッシャー",
+        "バーベル ライイング トライセプス エクステンション skull crusher"
+      ],
+      "ko": [
+        "바벨 누워서 트라이셉스 익스텐션 스컬 크러셔",
+        "바벨 라잉 트라이셉스 익스텐션 skull crusher"
+      ]
+    }
+  },
+  {
+    "removed": "barbell-pin-presses",
+    "survivor": "barbell-pin-press",
+    "forms": {
+      "en": ["Barbell Pin Presses"],
+      "it": ["Pin press con bilanciere", "bilanciere pin spinte"],
+      "es": ["Press con barra desde pasadores"],
+      "fr": ["Pin Press à la Barre"],
+      "de": ["Pin Press mit Langhantel"],
+      "pt": ["Supino com barra nos pinos"],
+      "ru": ["Жим штанги с фиксаторов"],
+      "zh": ["杠铃插销卧推"],
+      "ja": ["バーベルピンプレス"],
+      "ko": ["바벨 핀 프레스"]
+    }
+  },
+  {
+    "removed": "barbell-rollerout",
+    "survivor": "barbell-rollout",
+    "forms": {
+      "en": ["Barbell Rollerout"],
+      "it": ["Rollerout con bilanciere", "bilanciere"],
+      "es": ["Rollout con barra", "barra"],
+      "fr": ["Rollerout avec barre", "barre"],
+      "de": ["Langhantel Rollerout", "Langhantel"],
+      "pt": ["Rollout com barra"],
+      "ru": ["Роллаут со штангой", "штанга"],
+      "zh": ["杠铃滚轮推出", "杠铃"],
+      "ja": ["バーベルロールアウト", "バーベル"],
+      "ko": ["바벨 롤러아웃", "바벨"]
+    }
+  },
+  {
+    "removed": "barbell-upright-row-v-3",
+    "survivor": "barbell-upright-row",
+    "forms": {
+      "en": ["Barbell Upright Row V. 3"],
+      "it": ["Tirata al mento con bilanciere V. 3"],
+      "es": ["Remo al mentón con barra V. 3"],
+      "fr": ["Tirage menton avec barre V. 3"],
+      "de": ["Langhantel Aufrechtes Rudern V. 3"],
+      "pt": ["Remada Alta com Barra V. 3"],
+      "ru": ["Тяга к подбородку со штангой V. 3"],
+      "zh": ["杠铃直立划船 V. 3"],
+      "ja": ["バーベル・アップライトロー V. 3"],
+      "ko": ["바벨 업라이트 로우 V. 3"]
+    }
+  },
+  {
+    "removed": "bodyweight-standing-one-arm-row-with-towel",
+    "survivor": "one-arm-towel-row",
+    "forms": {
+      "en": ["Bodyweight Standing One Arm Row (With Towel)"],
+      "it": [
+        "Rematore a un braccio in piedi a corpo libero (con asciugamano)",
+        "corpo libero in piedi un braccio rematore asciugamano"
+      ],
+      "es": [
+        "Remo a un brazo de pie con peso corporal (con toalla)",
+        "peso corporal de pie un brazo remo toalla"
+      ],
+      "fr": [
+        "Rowing debout un bras au poids du corps (avec serviette)",
+        "poids du corps debout un bras tirage serviette"
+      ],
+      "de": [
+        "Körpergewicht Stehendes Rudern mit einem Arm (Mit Handtuch)",
+        "Körpergewicht stehend ein Arm Rudern Handtuch"
+      ],
+      "pt": [
+        "Remada em Pé com Um Braço com Peso Corporal (Com Toalha)",
+        "peso corporal em pé um braço remada toalha"
+      ],
+      "ru": [
+        "Тяга одной рукой стоя с собственным весом (с полотенцем)",
+        "свой вес стоя один рука тяга полотенце"
+      ],
+      "zh": ["自重站立单臂划船（使用毛巾）", "自重 站姿 单 臂 划船 毛巾"],
+      "ja": [
+        "自重立位片腕ローイング（タオル使用）",
+        "自重 スタンディング ワン アーム ロウ タオル"
+      ],
+      "ko": ["맨몸 서서 한 팔 로잉 (수건 사용)", "맨몸 스탠딩 원 암 로우 타월"]
+    }
+  },
+  {
+    "removed": "cable-forward-raise",
+    "survivor": "cable-front-raise",
+    "forms": {
+      "en": ["Cable Forward Raise"],
+      "it": ["Alzate in avanti ai cavi", "cavo avanti alzata"],
+      "es": ["Elevación hacia adelante en polea", "polea adelante elevación"],
+      "fr": ["Élévation vers l'avant à la poulie", "poulie avant élévation"],
+      "de": ["Kabelzug Vorwärtsheben", "Kabelzug vorwärts Heben"],
+      "pt": ["Elevação para a Frente na Polia", "cabo à frente elevação"],
+      "ru": ["Подъём вперёд на блочном тренажёре", "трос вперёд подъём"],
+      "zh": ["绳索前平举", "绳索 向前 举"],
+      "ja": ["ケーブルフォワードレイズ", "ケーブル フォワード レイズ"],
+      "ko": ["케이블 포워드 레이즈", "케이블 포워드 레이즈"]
+    }
+  },
+  {
+    "removed": "cable-machine-row",
+    "survivor": "cable-seated-row",
+    "forms": {
+      "en": ["Cable Machine Row"],
+      "it": ["Rematore alla macchina ai cavi", "cavo macchina rematore"],
+      "es": ["Remo en máquina de polea", "polea máquina remo"],
+      "fr": ["Rowing machine à la poulie", "poulie machine tirage"],
+      "de": ["Rudern an der Kabelzugmaschine", "Kabelzug Maschine Rudern"],
+      "pt": ["Remada na máquina de polia", "cabo máquina remada"],
+      "ru": ["Тяга на блочном тренажёре", "трос тренажёр тяга"],
+      "zh": ["绳索训练器划船", "绳索 器械 划船"],
+      "ja": ["ケーブルマシンロー", "ケーブル マシン ロウ"],
+      "ko": ["케이블 머신 로우", "케이블 머신 로우"]
+    }
+  },
+  {
+    "removed": "cable-single-arm-lat-pulldown",
+    "survivor": "cable-one-arm-pulldown",
+    "forms": {
+      "en": ["Cable Single Arm Lat Pulldown"],
+      "it": [
+        "Lat machine a un braccio ai cavi",
+        "cavo singolo braccio dorsale pulldown"
+      ],
+      "es": [
+        "Jalón al pecho a un brazo en máquina de polea",
+        "polea unilateral brazo dorsal jalón"
+      ],
+      "fr": [
+        "Tirage vertical à la poulie un bras",
+        "poulie unilatéral bras dorsal tirage vertical"
+      ],
+      "de": [
+        "Latzug am Kabelzug mit einem Arm",
+        "Kabelzug einseitig Arm Lat Latzug"
+      ],
+      "pt": [
+        "Puxada alta na polia com um braço",
+        "cabo unilateral braço dorsal puxada"
+      ],
+      "ru": [
+        "Тяга верхнего блока одной рукой на блочном тренажёре",
+        "трос одной рука широчайшие тяга сверху"
+      ],
+      "zh": ["绳索单臂高位下拉", "绳索 单侧 臂 背阔肌 下拉"],
+      "ja": [
+        "ケーブル片腕ラットプルダウン",
+        "ケーブル 片側 アーム ラット プルダウン"
+      ],
+      "ko": ["케이블 한 팔 랫 풀다운", "케이블 싱글 암 랫 풀다운"]
+    }
+  },
+  {
+    "removed": "calf-push-stretch-with-hands-against-wall",
+    "survivor": "calf-stretch-with-hands-against-wall",
+    "forms": {
+      "en": ["Calf Push Stretch With Hands Against Wall"],
+      "it": [
+        "Stretching dei polpacci con spinta e mani contro il muro",
+        "polpaccio spinta allungamento mani muro"
+      ],
+      "es": [
+        "Estiramiento de gemelos empujando con las manos contra la pared",
+        "pantorrilla empuje estiramiento manos pared"
+      ],
+      "fr": [
+        "Étirement des mollets poussé mains contre le mur",
+        "mollet poussée étirement mains mur"
+      ],
+      "de": [
+        "Waden Push Dehnung mit Händen gegen die Wand",
+        "Wade Drücken Dehnung Hände Wand"
+      ],
+      "pt": [
+        "Alongamento da panturrilha empurrando com as mãos contra a parede",
+        "panturrilha empurrada alongamento mãos parede"
+      ],
+      "ru": [
+        "Растяжка икр с упором рук в стену",
+        "икры жим растяжка руки стена"
+      ],
+      "zh": ["双手扶墙小腿推拉伸", "小腿 推 拉伸 双手 墙"],
+      "ja": [
+        "壁に手を当てたふくらはぎプッシュストレッチ",
+        "カーフ プッシュ ストレッチ ハンズ 壁"
+      ],
+      "ko": [
+        "벽에 손을 대고 종아리 밀기 스트레칭",
+        "카프 푸시 스트레칭 핸드 벽"
+      ]
+    }
+  },
+  {
+    "removed": "clapping-push-up",
+    "survivor": "clap-push-up",
+    "forms": {
+      "en": ["Clapping Push Up"],
+      "it": ["Piegamenti sulle braccia con battito di mani"],
+      "es": ["Flexión con palmada"],
+      "fr": ["Pompe claquée"],
+      "de": ["Liegestütz mit Klatschen"],
+      "pt": ["Flexão de braço com palma"],
+      "ru": ["Отжимание с хлопком"],
+      "zh": ["击掌俯卧撑"],
+      "ja": ["クラッピング腕立て伏せ"],
+      "ko": ["박수 푸시업"]
+    }
+  },
+  {
+    "removed": "cycle-cross-trainer",
+    "survivor": "elliptical-trainer",
+    "forms": {
+      "en": ["Cycle Cross Trainer"],
+      "it": ["Cycle cross trainer"],
+      "es": ["Bicicleta elíptica"],
+      "fr": ["Vélo elliptique"],
+      "de": ["Cycle Cross Trainer"],
+      "pt": ["Cycle Cross Trainer"],
+      "ru": ["Велокросс-тренажёр"],
+      "zh": ["椭圆交叉训练机"],
+      "ja": ["サイクルクロストレーナー"],
+      "ko": ["사이클 크로스 트레이너"]
+    }
+  },
+  {
+    "removed": "dumbbell-biceps-curl-reverse",
+    "survivor": "dumbbell-reverse-grip-biceps-curl",
+    "forms": {
+      "en": ["Dumbbell Biceps Curl Reverse"],
+      "it": [
+        "Curl inverso per bicipiti con manubri",
+        "manubrio bicipiti curl inverso"
+      ],
+      "es": [
+        "Curl de bíceps inverso con mancuernas",
+        "mancuerna bíceps curl inverso"
+      ],
+      "fr": [
+        "Curl biceps inversé avec haltères",
+        "haltère biceps curl inversé"
+      ],
+      "de": [
+        "Umgekehrter Bizepscurl mit Kurzhanteln",
+        "Kurzhantel Bizeps Curl umgekehrt"
+      ],
+      "pt": [
+        "Rosca bíceps inversa com halteres",
+        "halter bíceps rosca inverso"
+      ],
+      "ru": [
+        "Обратное сгибание рук с гантелями на бицепс",
+        "гантель бицепс сгибание обратный"
+      ],
+      "zh": ["哑铃反握二头弯举", "哑铃 肱二头肌 弯举 反向"],
+      "ja": [
+        "ダンベル・リバース・アームカール",
+        "ダンベル バイセプス カール リバース"
+      ],
+      "ko": ["덤벨 바이셉스 컬 리버스", "덤벨 바이셉스 컬 리버스"]
+    }
+  },
+  {
+    "removed": "dumbbell-incline-breeding",
+    "survivor": "dumbbell-incline-fly",
+    "forms": {
+      "en": ["Dumbbell Incline Breeding"],
+      "it": ["Breeding su panca inclinata con manubri"],
+      "es": ["Press inclinado con mancuernas"],
+      "fr": ["Écarté incliné avec haltères"],
+      "de": ["Schrägbankdrücken mit Kurzhanteln im Obergriff"],
+      "pt": ["Breeding Inclinado com Halteres"],
+      "ru": ["Бридинг с гантелями на наклонной скамье"],
+      "zh": ["哑铃上斜Breeding"],
+      "ja": ["ダンベルインクラインブリーディング"],
+      "ko": ["덤벨 인클라인 브리딩"]
+    }
+  },
+  {
+    "removed": "dumbbell-incline-curl",
+    "survivor": "dumbbell-incline-biceps-curl",
+    "forms": {
+      "en": ["Dumbbell Incline Curl"],
+      "it": ["Curl su panca inclinata con manubri", "manubrio inclinato curl"],
+      "es": ["Curl inclinado con mancuernas", "mancuerna inclinado curl"],
+      "fr": ["Curl incliné avec haltères", "haltère incliné curl"],
+      "de": ["Schrägbankcurl mit Kurzhanteln", "Kurzhantel schräg Curl"],
+      "pt": ["Rosca Inclinada com Halteres", "halter inclinado rosca"],
+      "ru": [
+        "Сгибания с гантелями на наклонной скамье",
+        "гантель наклонный сгибание"
+      ],
+      "zh": ["哑铃上斜弯举", "哑铃 上斜 弯举"],
+      "ja": ["ダンベルインクラインカール", "ダンベル インクライン カール"],
+      "ko": ["덤벨 인클라인 컬", "덤벨 인클라인 컬"]
+    }
+  },
+  {
+    "removed": "dumbbell-incline-one-arm-press",
+    "survivor": "dumbbell-one-arm-incline-chest-press",
+    "forms": {
+      "en": ["Dumbbell Incline One Arm Press"],
+      "it": [
+        "Spinta a un braccio su panca inclinata con manubrio",
+        "manubrio inclinato un braccio spinta"
+      ],
+      "es": [
+        "Press inclinado a un brazo con mancuerna",
+        "mancuerna inclinado un brazo press"
+      ],
+      "fr": [
+        "Développé incliné à un bras avec haltère",
+        "haltère incliné un bras développé"
+      ],
+      "de": [
+        "Einarmiges Schrägbankdrücken mit Kurzhantel",
+        "Kurzhantel schräg ein Arm Drücken"
+      ],
+      "pt": [
+        "Supino Inclinado com Um Braço com Haltere",
+        "halter inclinado um braço press"
+      ],
+      "ru": [
+        "Жим одной рукой с гантелью на наклонной скамье",
+        "гантель наклонный один рука жим"
+      ],
+      "zh": ["哑铃上斜单臂卧推", "哑铃 上斜 单 臂 推举"],
+      "ja": [
+        "ダンベルインクライン片腕プレス",
+        "ダンベル インクライン ワン アーム プレス"
+      ],
+      "ko": ["덤벨 인클라인 한 팔 프레스", "덤벨 인클라인 원 암 프레스"]
+    }
+  },
+  {
+    "removed": "dumbbell-incline-raise",
+    "survivor": "dumbbell-incline-shoulder-raise",
+    "forms": {
+      "en": ["Dumbbell Incline Raise"],
+      "it": [
+        "Alzata con manubri su panca inclinata",
+        "manubrio inclinato alzata"
+      ],
+      "es": [
+        "Elevación inclinada con mancuernas",
+        "mancuerna inclinado elevación"
+      ],
+      "fr": ["Élévation inclinée avec haltères", "haltère incliné élévation"],
+      "de": ["Kurzhantel-Heben auf der Schrägbank", "Kurzhantel schräg Heben"],
+      "pt": ["Elevação inclinada com halteres", "halter inclinado elevação"],
+      "ru": ["Подъём гантелей на наклонной скамье", "гантель наклонный подъём"],
+      "zh": ["哑铃上斜上举", "哑铃 上斜 举"],
+      "ja": ["ダンベル・インクライン・レイズ", "ダンベル インクライン レイズ"],
+      "ko": ["덤벨 인클라인 레이즈", "덤벨 인클라인 레이즈"]
+    }
+  },
+  {
+    "removed": "dumbbell-lying-supine-curl",
+    "survivor": "dumbbell-lying-supine-biceps-curl",
+    "forms": {
+      "en": ["Dumbbell Lying Supine Curl"],
+      "it": [
+        "Curl supino con manubri da sdraiato",
+        "manubrio sdraiato supino curl"
+      ],
+      "es": [
+        "Curl supino tumbado con mancuernas",
+        "mancuerna tumbado supino curl"
+      ],
+      "fr": [
+        "Curl couché sur le dos avec haltères",
+        "haltère allongé dorsal curl"
+      ],
+      "de": [
+        "Liegender Curl in Rückenlage mit Kurzhanteln",
+        "Kurzhantel liegend Rückenlage Curl"
+      ],
+      "pt": [
+        "Rosca supina deitado com halteres",
+        "halter deitado supinado rosca"
+      ],
+      "ru": [
+        "Сгибание лёжа на спине с гантелями",
+        "гантель лёжа лёжа на спине сгибание"
+      ],
+      "zh": ["哑铃仰卧弯举", "哑铃 仰卧 仰卧 弯举"],
+      "ja": [
+        "ダンベル ライイング スパインカール",
+        "ダンベル ライイング スパイン カール"
+      ],
+      "ko": ["덤벨 누워서 바로 누운 자세 컬", "덤벨 라잉 수파인 컬"]
+    }
+  },
+  {
+    "removed": "dumbbell-rear-delt-raise",
+    "survivor": "dumbbell-rear-lateral-raise",
+    "forms": {
+      "en": ["Dumbbell Rear Delt Raise"],
+      "it": [
+        "Alzate per deltoidi posteriori con manubri",
+        "manubrio posteriore deltoide alzata"
+      ],
+      "es": [
+        "Elevación de deltoides posterior con mancuernas",
+        "mancuerna posterior deltoides elevación"
+      ],
+      "fr": [
+        "Élévation Deltoïdes Postérieurs Haltères",
+        "haltère arrière deltoïde élévation"
+      ],
+      "de": [
+        "Raise für hintere Deltas mit Kurzhanteln",
+        "Kurzhantel hinten Delta Heben"
+      ],
+      "pt": [
+        "Elevação de Deltoide Posterior com Halteres",
+        "halter posterior deltoide elevação"
+      ],
+      "ru": [
+        "Подъём гантелей на задние дельты",
+        "гантель задний дельта подъём"
+      ],
+      "zh": ["哑铃三角肌后束平举", "哑铃 后 三角肌 举"],
+      "ja": ["ダンベル・リアデルトレイズ", "ダンベル リア デルト レイズ"],
+      "ko": ["덤벨 후면 삼각근 레이즈", "덤벨 리어 델트 레이즈"]
+    }
+  },
+  {
+    "removed": "dumbbell-rear-fly",
+    "survivor": "dumbbell-reverse-fly",
+    "forms": {
+      "en": ["Dumbbell Rear Fly"],
+      "it": ["Aperture inverse con manubri", "manubrio posteriore croce"],
+      "es": [
+        "Apertura posterior con mancuernas",
+        "mancuerna posterior aperturas"
+      ],
+      "fr": ["Écarté Arrière Haltères", "haltère arrière écarté"],
+      "de": [
+        "Reverse Fliegende mit Kurzhanteln",
+        "Kurzhantel hinten Fliegende"
+      ],
+      "pt": ["Crucifixo Posterior com Halteres", "halter posterior crucifixo"],
+      "ru": [
+        "Разведение на задние дельты с гантелями",
+        "гантель задний разведение"
+      ],
+      "zh": ["哑铃反向飞鸟", "哑铃 后 飞鸟"],
+      "ja": ["ダンベル・リアフライ", "ダンベル リア フライ"],
+      "ko": ["덤벨 리어 플라이", "덤벨 리어 플라이"]
+    }
+  },
+  {
+    "removed": "dumbbell-seated-curl",
+    "survivor": "dumbbell-seated-biceps-curl",
+    "forms": {
+      "en": ["Dumbbell Seated Curl"],
+      "it": ["Curl da seduto con manubri", "manubrio seduto curl"],
+      "es": ["Curl sentado con mancuernas", "mancuerna sentado curl"],
+      "fr": ["Curl assis avec haltères", "haltère assis curl"],
+      "de": ["Curl sitzend mit Kurzhanteln", "Kurzhantel sitzend Curl"],
+      "pt": ["Rosca sentado com halteres", "halter sentado rosca"],
+      "ru": ["Сгибание рук сидя с гантелями", "гантель сидя сгибание"],
+      "zh": ["哑铃坐姿弯举", "哑铃 坐姿 弯举"],
+      "ja": ["ダンベル・シーテッド・カール", "ダンベル シーテッド カール"],
+      "ko": ["덤벨 시티드 컬", "덤벨 시티드 컬"]
+    }
+  },
+  {
+    "removed": "dumbbell-standing-one-arm-concentration-curl",
+    "survivor": "dumbbell-standing-concentration-curl",
+    "forms": {
+      "en": ["Dumbbell Standing One Arm Concentration Curl"],
+      "it": [
+        "Curl di concentrazione a un braccio in piedi con manubrio",
+        "manubrio in piedi un braccio concentrazione curl"
+      ],
+      "es": [
+        "Curl Concentrado a Un Brazo de Pie con Mancuerna",
+        "mancuerna de pie un brazo concentración curl"
+      ],
+      "fr": [
+        "Curl concentré debout à un bras avec haltère",
+        "haltère debout un bras concentration curl"
+      ],
+      "de": [
+        "Einarmiger Konzentrationscurl stehend mit Kurzhantel",
+        "Kurzhantel stehend ein Arm Konzentration Curl"
+      ],
+      "pt": [
+        "Rosca Concentrada com Um Braço em Pé com Haltere",
+        "halter em pé um braço concentração rosca"
+      ],
+      "ru": [
+        "Концентрированное сгибание одной рукой с гантелью стоя",
+        "гантель стоя один рука концентрация сгибание"
+      ],
+      "zh": ["哑铃站立单臂集中弯举", "哑铃 站姿 单 臂 集中 弯举"],
+      "ja": [
+        "ダンベル立位片腕コンセントレーションカール",
+        "ダンベル スタンディング ワン アーム コンセントレーション カール"
+      ],
+      "ko": [
+        "덤벨 서서 한 팔 컨센트레이션 컬",
+        "덤벨 스탠딩 원 암 컨센트레이션 컬"
+      ]
+    }
+  },
+  {
+    "removed": "dumbbell-straight-leg-deadlift",
+    "survivor": "dumbbell-stiff-leg-deadlift",
+    "forms": {
+      "en": ["Dumbbell Straight Leg Deadlift"],
+      "it": ["Stacco da terra a gambe dritte con manubri"],
+      "es": [
+        "Peso muerto con piernas rectas con mancuernas",
+        "mancuerna recto pierna peso muerto"
+      ],
+      "fr": [
+        "Soulevé de terre jambes tendues avec haltères",
+        "haltère tendu jambe soulevé de terre"
+      ],
+      "de": [
+        "Kurzhantel Kreuzheben mit geraden Beinen",
+        "Kurzhantel gestreckt Bein Kreuzheben"
+      ],
+      "pt": [
+        "Levantamento Terra com Pernas Retas com Halteres",
+        "halter reto perna levantamento terra"
+      ],
+      "ru": [
+        "Становая тяга с гантелями на прямых ногах",
+        "гантель прямой нога становая тяга"
+      ],
+      "zh": ["哑铃直腿硬拉", "哑铃 直 腿 硬拉"],
+      "ja": [
+        "ダンベルストレートレッグデッドリフト",
+        "ダンベル ストレート レッグ デッドリフト"
+      ],
+      "ko": [
+        "덤벨 스트레이트 레그 데드리프트",
+        "덤벨 스트레이트 레그 데드리프트"
+      ]
+    }
+  },
+  {
+    "removed": "dumbbell-upright-row-back-pov",
+    "survivor": "dumbbell-upright-row",
+    "forms": {
+      "en": ["Dumbbell Upright Row (Back Pov)"],
+      "it": [
+        "Tirata al mento con manubri (vista da dietro)",
+        "manubrio verticale rematore schiena"
+      ],
+      "es": [
+        "Remo al mentón con mancuernas (vista posterior)",
+        "mancuerna vertical remo espalda"
+      ],
+      "fr": [
+        "Tirage menton avec haltères (vue de dos)",
+        "haltère vertical tirage dos"
+      ],
+      "de": [
+        "Kurzhantel Aufrechtes Rudern (Back Pov)",
+        "Kurzhantel aufrecht Rudern Rücken"
+      ],
+      "pt": [
+        "Remada Alta com Halteres (Vista de Trás)",
+        "halter vertical remada costas"
+      ],
+      "ru": [
+        "Тяга к подбородку с гантелями (вид сзади)",
+        "гантель вертикально тяга спина"
+      ],
+      "zh": ["哑铃直立划船（背部视角）", "哑铃 直立 划船 背"],
+      "ja": [
+        "ダンベルアップライトロー（背面視点）",
+        "ダンベル アップライト ロウ バック"
+      ],
+      "ko": ["덤벨 업라이트 로우 (후면 시점)", "덤벨 업라이트 로우 백"]
+    }
+  },
+  {
+    "removed": "dumbbells-seated-triceps-extension",
+    "survivor": "dumbbell-seated-triceps-extension",
+    "forms": {
+      "en": ["Dumbbells Seated Triceps Extension"],
+      "it": [
+        "Estensione per tricipiti da seduto con manubri",
+        "manubri seduto tricipiti estensione"
+      ],
+      "es": [
+        "Extensión de tríceps sentado con mancuernas",
+        "mancuernas sentado tríceps extensión"
+      ],
+      "fr": [
+        "Extension triceps assis avec haltères",
+        "haltères assis triceps extension"
+      ],
+      "de": [
+        "Kurzhanteln Trizepsstrecken sitzend",
+        "Kurzhanteln sitzend Trizeps Streckung"
+      ],
+      "pt": [
+        "Extensão de Tríceps Sentado com Halteres",
+        "halteres sentado tríceps extensão"
+      ],
+      "ru": [
+        "Разгибание рук на трицепс сидя с гантелями",
+        "гантели сидя трицепс разгибание"
+      ],
+      "zh": ["哑铃坐姿三头伸展"],
+      "ja": ["ダンベルシーテッドトライセプスエクステンション"],
+      "ko": ["덤벨 앉아서 트라이셉스 익스텐션"]
+    }
+  },
+  {
+    "removed": "farmers-walk",
+    "survivor": "farmer-walk",
+    "forms": {
+      "en": ["Farmers Walk"],
+      "it": ["Farmers walk", "farmers camminata"],
+      "es": ["Paseo del granjero", "farmers caminata"],
+      "fr": ["Marche du fermier", "farmers marche"],
+      "de": ["Farmers Walk", "farmers Gehen"],
+      "pt": ["Caminhada do fazendeiro", "farmers caminhada"],
+      "ru": ["Прогулка фермера", "farmers ходьба"],
+      "zh": ["农夫行走", "farmers 走"],
+      "ja": ["ファーマーズウォーク", "farmers ウォーク"],
+      "ko": ["파머스 워크", "farmers 워크"]
+    }
+  },
+  {
+    "removed": "hanging-straight-leg-raise",
+    "survivor": "hanging-leg-raise",
+    "forms": {
+      "en": ["Hanging Straight Leg Raise"],
+      "it": [
+        "Sollevamento gambe dritte alla sbarra",
+        "appeso teso gamba alzata"
+      ],
+      "es": [
+        "Elevación de piernas rectas colgado",
+        "colgado recto pierna elevación"
+      ],
+      "fr": [
+        "Relevé de jambes tendues suspendu",
+        "suspendu tendu jambe élévation"
+      ],
+      "de": [
+        "Hängendes Beinheben mit geraden Beinen",
+        "hängend gestreckt Bein Heben"
+      ],
+      "pt": [
+        "Elevação de Pernas Retas Suspenso",
+        "pendurado reto perna elevação"
+      ],
+      "ru": ["Подъём прямых ног в висе", "в висе прямой нога подъём"],
+      "zh": ["悬垂直腿抬腿", "悬挂 直 腿 举"],
+      "ja": [
+        "ハンギングストレートレッグレイズ",
+        "ハンギング ストレート レッグ レイズ"
+      ],
+      "ko": ["행잉 스트레이트 레그 레이즈", "행잉 스트레이트 레그 레이즈"]
+    }
+  },
+  {
+    "removed": "hyperextension-on-bench",
+    "survivor": "hyperextension",
+    "forms": {
+      "en": ["Hyperextension (On Bench)"],
+      "it": ["Iperestensione (su panca)", "iperestensione panca"],
+      "es": ["Hiperextensión (en banco)", "hiperextensión banco"],
+      "fr": ["Hyperextension (sur banc)", "hyperextension banc"],
+      "de": ["Hyperextension (auf der Bank)", "Hyperextension Bank"],
+      "pt": ["Hiperextensão (No Banco)", "hiperextensão banco"],
+      "ru": ["Гиперэкстензия (на скамье)", "гиперэкстензия скамья"],
+      "zh": ["山羊挺身（在健身凳上）", "过伸 卧凳"],
+      "ja": [
+        "バックエクステンション（ベンチ）",
+        "ハイパーエクステンション ベンチ"
+      ],
+      "ko": ["하이퍼익스텐션 (벤치에서)", "하이퍼익스텐션 벤치"]
+    }
+  },
+  {
+    "removed": "jumping-jack",
+    "survivor": "jack-jump",
+    "forms": {
+      "en": ["Jumping Jack"],
+      "it": ["Jumping jack", "saltato jack"],
+      "es": ["Jumping jack", "saltando jack"],
+      "fr": ["Jumping jack", "sauté jack"],
+      "de": ["Hampelmann", "springend jack"],
+      "pt": ["Polichinelo"],
+      "ru": ["Джампинг-джек", "прыгающий jack"],
+      "zh": ["开合跳", "跳跃 jack"],
+      "ja": ["ジャンピングジャック", "ジャンピング jack"],
+      "ko": ["점핑 잭", "점핑 jack"]
+    }
+  },
+  {
+    "removed": "jumping-rope",
+    "survivor": "jump-rope",
+    "forms": {
+      "en": ["Jumping Rope"],
+      "it": ["Salto con la corda", "saltato corda"],
+      "es": ["Saltar a la cuerda", "saltando cuerda"],
+      "fr": ["Corde à sauter", "sauté corde"],
+      "de": ["Seilspringen", "springend Seil"],
+      "pt": ["Pular Corda", "saltando corda"],
+      "ru": ["Прыжки на скакалке", "прыгающий канат"],
+      "zh": ["跳绳", "跳跃 绳"],
+      "ja": ["ジャンピングロープ", "ジャンピング ロープ"],
+      "ko": ["줄넘기", "점핑 로프"]
+    }
+  },
+  {
+    "removed": "kettlebell-alternating-press",
+    "survivor": "kettlebell-seesaw-press",
+    "forms": {
+      "en": ["Kettlebell Alternating Press"],
+      "it": ["Press alternato con kettlebell", "kettlebell alternato spinta"],
+      "es": ["Press alterno con pesa rusa", "kettlebell alternado press"],
+      "fr": [
+        "Développé alterné avec kettlebell",
+        "kettlebell alterné développé"
+      ],
+      "de": [
+        "Kettlebell Abwechselndes Drücken",
+        "Kettlebell abwechselnd Drücken"
+      ],
+      "pt": ["Desenvolvimento Alternando com Kettlebell"],
+      "ru": ["Поочерёдный жим гирь", "гиря поочерёдно жим"],
+      "zh": ["壶铃交替推举", "壶铃 交替 推举"],
+      "ja": ["ケトルベル交互プレス", "ケトルベル オルタネイト プレス"],
+      "ko": ["케틀벨 번갈아 프레스", "케틀벨 얼터네이트 프레스"]
+    }
+  },
+  {
+    "removed": "lever-back-extension",
+    "survivor": "back-extension-machine",
+    "forms": {
+      "en": ["Lever Back Extension"],
+      "it": ["Estensione della schiena a leva", "macchina schiena estensione"],
+      "es": [
+        "Extensión de espalda en máquina de palanca",
+        "máquina espalda extensión"
+      ],
+      "fr": ["Extension du dos à levier", "machine dos extension"],
+      "de": ["Hebel-Rückenstrecken", "Maschine Rücken Streckung"],
+      "pt": ["Extensão lombar com alavanca", "máquina costas extensão"],
+      "ru": ["Рычажное разгибание спины", "тренажёр спина разгибание"],
+      "zh": ["杠杆背部伸展", "器械 背 伸展"],
+      "ja": ["レバーバックエクステンション", "マシン バック エクステンション"],
+      "ko": ["레버 백 익스텐션", "머신 백 익스텐션"]
+    }
+  },
+  {
+    "removed": "lever-bent-over-row",
+    "survivor": "barbell-bent-over-row",
+    "forms": {
+      "en": ["Lever Bent Over Row"],
+      "it": [
+        "Rematore con busto flesso in avanti a leva",
+        "macchina piegato rematore"
+      ],
+      "es": ["Remo inclinado en máquina de palanca", "máquina flexionado remo"],
+      "fr": ["Rowing penché à levier", "machine fléchi tirage"],
+      "de": ["Hebel-Vorgebeugtes Rudern", "Maschine gebeugt Rudern"],
+      "pt": ["Remada curvada com alavanca", "máquina flexionado remada"],
+      "ru": ["Рычажная тяга в наклоне", "тренажёр согнутый тяга"],
+      "zh": ["杠杆俯身划船", "器械 屈 划船"],
+      "ja": ["レバーベントオーバーロー", "マシン ベント ロウ"],
+      "ko": ["레버 벤트오버 로우", "머신 벤트 로우"]
+    }
+  },
+  {
+    "removed": "lever-chest-press",
+    "survivor": "chest-press-machine",
+    "forms": {
+      "en": ["Lever Chest Press"],
+      "it": ["Chest press a leva", "macchina petto spinta"],
+      "es": ["Press de pecho en máquina de palanca", "máquina pecho press"],
+      "fr": ["Chest press à levier", "machine poitrine développé"],
+      "de": ["Hebel-Brustpresse", "Maschine Brust Drücken"],
+      "pt": ["Supino com alavanca", "máquina peito press"],
+      "ru": ["Рычажный жим от груди", "тренажёр грудь жим"],
+      "zh": ["杠杆推胸", "器械 胸 推举"],
+      "ja": ["レバーチェストプレス", "マシン チェスト プレス"],
+      "ko": ["레버 체스트 프레스", "머신 체스트 프레스"]
+    }
+  },
+  {
+    "removed": "lever-front-pulldown",
+    "survivor": "lat-pulldown-machine",
+    "forms": {
+      "en": ["Lever Front Pulldown"],
+      "it": ["Lat machine frontale a leva", "macchina frontale pulldown"],
+      "es": ["Jalón frontal en máquina de palanca", "máquina frontal jalón"],
+      "fr": [
+        "Tirage vertical frontal à levier",
+        "machine avant tirage vertical"
+      ],
+      "de": ["Front-Latzug an der Hebelmaschine", "Maschine vorne Latzug"],
+      "pt": ["Puxada frontal na alavanca", "máquina frontal puxada"],
+      "ru": [
+        "Тяга верхнего блока спереди на рычажном тренажёре",
+        "тренажёр передний тяга сверху"
+      ],
+      "zh": ["杠杆正面下拉", "器械 前 下拉"],
+      "ja": ["レバーフロントプルダウン", "マシン フロント プルダウン"],
+      "ko": ["레버 프론트 풀다운", "머신 프론트 풀다운"]
+    }
+  },
+  {
+    "removed": "lever-incline-chest-press",
+    "survivor": "incline-chest-press-machine",
+    "forms": {
+      "en": ["Lever Incline Chest Press"],
+      "it": ["Panca inclinata a leva", "macchina inclinato petto spinta"],
+      "es": [
+        "Press de pecho inclinado en máquina de palanca",
+        "máquina inclinado pecho press"
+      ],
+      "fr": [
+        "Développé incliné à levier",
+        "machine incliné poitrine développé"
+      ],
+      "de": [
+        "Schräg-Brustpresse an der Hebelmaschine",
+        "Maschine schräg Brust Drücken"
+      ],
+      "pt": ["Supino inclinado na alavanca", "máquina inclinado peito press"],
+      "ru": [
+        "Жим от груди на наклонной скамье на рычажном тренажёре",
+        "тренажёр наклонный грудь жим"
+      ],
+      "zh": ["杠杆上斜推胸", "器械 上斜 胸 推举"],
+      "ja": [
+        "レバーインクラインチェストプレス",
+        "マシン インクライン チェスト プレス"
+      ],
+      "ko": ["레버 인클라인 체스트 프레스", "머신 인클라인 체스트 프레스"]
+    }
+  },
+  {
+    "removed": "lever-lateral-raise",
+    "survivor": "lateral-raise-machine",
+    "forms": {
+      "en": ["Lever Lateral Raise"],
+      "it": ["Alzate laterali a leva", "macchina laterale alzata"],
+      "es": [
+        "Elevación lateral en máquina de palanca",
+        "máquina lateral elevación"
+      ],
+      "fr": ["Élévation latérale à levier", "machine latéral élévation"],
+      "de": ["Seitheben an der Hebelmaschine", "Maschine seitlich Heben"],
+      "pt": ["Elevação lateral na alavanca", "máquina lateral elevação"],
+      "ru": ["Махи в стороны на рычажном тренажёре", "тренажёр боковой подъём"],
+      "zh": ["杠杆侧平举", "器械 侧 举"],
+      "ja": ["レバーサイドレイズ", "マシン ラテラル レイズ"],
+      "ko": ["레버 레터럴 레이즈", "머신 래터럴 레이즈"]
+    }
+  },
+  {
+    "removed": "lever-lying-leg-curl",
+    "survivor": "lying-leg-curl",
+    "forms": {
+      "en": ["Lever Lying Leg Curl"],
+      "it": ["Leg curl sdraiato a leva", "macchina sdraiato gamba curl"],
+      "es": [
+        "Curl femoral tumbado en máquina de palanca",
+        "máquina tumbado pierna curl"
+      ],
+      "fr": ["Leg curl allongé à levier", "machine allongé jambe curl"],
+      "de": [
+        "Liegendes Beinbeugen an der Hebelmaschine",
+        "Maschine liegend Bein Curl"
+      ],
+      "pt": ["Mesa flexora deitado na alavanca", "máquina deitado perna rosca"],
+      "ru": [
+        "Сгибание ног лёжа на рычажном тренажёре",
+        "тренажёр лёжа нога сгибание"
+      ],
+      "zh": ["杠杆卧姿腿弯举", "器械 仰卧 腿 弯举"],
+      "ja": [
+        "レバー横になった状態レッグカール",
+        "マシン ライイング レッグ カール"
+      ],
+      "ko": ["레버 누워서 레그 컬", "머신 라잉 레그 컬"]
+    }
+  },
+  {
+    "removed": "lever-military-press",
+    "survivor": "shoulder-press-machine",
+    "forms": {
+      "en": ["Lever Military Press"],
+      "it": ["Military press a leva", "macchina militare spinta"],
+      "es": ["Press militar en máquina de palanca", "máquina militar press"],
+      "fr": ["Développé militaire à levier", "machine militaire développé"],
+      "de": ["Military Press an der Hebelmaschine", "Maschine Militär Drücken"],
+      "pt": ["Desenvolvimento militar na alavanca"],
+      "ru": ["Армейский жим на рычажном тренажёре", "тренажёр армейский жим"],
+      "zh": ["杠杆军事推举", "器械 军 推举"],
+      "ja": ["レバーミリタリープレス", "マシン ミリタリー プレス"],
+      "ko": ["레버 밀리터리 프레스", "머신 밀리터리 프레스"]
+    }
+  },
+  {
+    "removed": "lever-one-arm-bent-over-row",
+    "survivor": "barbell-one-arm-bent-over-row",
+    "forms": {
+      "en": ["Lever One Arm Bent Over Row"],
+      "it": [
+        "Rematore a un braccio a busto flesso in avanti a leva",
+        "macchina un braccio piegato rematore"
+      ],
+      "es": [
+        "Remo inclinado a un brazo en máquina de palanca",
+        "máquina un brazo flexionado remo"
+      ],
+      "fr": [
+        "Rowing penché à un bras à levier",
+        "machine un bras fléchi tirage"
+      ],
+      "de": [
+        "Einarmiges vorgebeugtes Rudern an der Hebelmaschine",
+        "Maschine ein Arm gebeugt Rudern"
+      ],
+      "pt": [
+        "Remada curvada com um braço na alavanca",
+        "máquina um braço flexionado remada"
+      ],
+      "ru": [
+        "Тяга одной рукой в наклоне на рычажном тренажёре",
+        "тренажёр один рука согнутый тяга"
+      ],
+      "zh": ["杠杆单臂俯身划船", "器械 单 臂 屈 划船"],
+      "ja": ["レバー片腕前傾ロー", "マシン ワン アーム ベント ロウ"],
+      "ko": ["레버 한 팔 벤트오버 로우", "머신 원 암 벤트 로우"]
+    }
+  },
+  {
+    "removed": "lever-preacher-curl",
+    "survivor": "preacher-curl-machine",
+    "forms": {
+      "en": ["Lever Preacher Curl"],
+      "it": ["Curl alla panca Scott a leva", "macchina preacher curl"],
+      "es": ["Curl Scott en máquina de palanca", "máquina preacher curl"],
+      "fr": ["Curl Larry Scott à levier", "machine preacher curl"],
+      "de": ["Lever Scottcurl", "Maschine preacher Curl"],
+      "pt": ["Rosca Scott com alavanca", "máquina preacher rosca"],
+      "ru": [
+        "Сгибание на скамье Скотта на рычажном тренажёре",
+        "тренажёр preacher сгибание"
+      ],
+      "zh": ["杠杆式牧师弯举", "器械 preacher 弯举"],
+      "ja": ["レバープリーチャーカール", "マシン preacher カール"],
+      "ko": ["레버 프리처 컬", "머신 preacher 컬"]
+    }
+  },
+  {
+    "removed": "lever-reverse-grip-lateral-pulldown",
+    "survivor": "reverse-grip-machine-lat-pulldown",
+    "forms": {
+      "en": ["Lever Reverse Grip Lateral Pulldown"],
+      "it": [
+        "Lat machine a leva con presa inversa",
+        "macchina inverso presa laterale pulldown"
+      ],
+      "es": [
+        "Jalón lateral con agarre inverso en máquina de palanca",
+        "máquina inverso agarre lateral jalón"
+      ],
+      "fr": [
+        "Tirage vertical latéral à levier prise inversée",
+        "machine inversé prise latéral tirage vertical"
+      ],
+      "de": [
+        "Lever Latzug im umgekehrten Griff",
+        "Maschine umgekehrt Griff seitlich Latzug"
+      ],
+      "pt": [
+        "Puxada alta lateral com alavanca e pegada invertida",
+        "máquina inverso pegada lateral puxada"
+      ],
+      "ru": [
+        "Тяга верхнего блока на рычажном тренажёре обратным хватом",
+        "тренажёр обратный хват боковой тяга сверху"
+      ],
+      "zh": ["杠杆式反握侧向高位下拉", "器械 反向 握法 侧 下拉"],
+      "ja": [
+        "レバーリバースグリップラテラルプルダウン",
+        "マシン リバース グリップ ラテラル プルダウン"
+      ],
+      "ko": ["레버 리버스 그립 래터럴 풀다운", "머신 리버스 그립 래터럴 풀다운"]
+    }
+  },
+  {
+    "removed": "lever-reverse-hyperextension",
+    "survivor": "reverse-hyper",
+    "forms": {
+      "en": ["Lever Reverse Hyperextension"],
+      "it": [
+        "Iperestensione inversa a leva",
+        "macchina inverso iperestensione"
+      ],
+      "es": [
+        "Hiperextensión inversa en máquina de palanca",
+        "máquina inverso hiperextensión"
+      ],
+      "fr": [
+        "Hyperextension inversée à levier",
+        "machine inversé hyperextension"
+      ],
+      "de": [
+        "Lever Reverse Hyperextension",
+        "Maschine umgekehrt Hyperextension"
+      ],
+      "pt": [
+        "Hiperextensão reversa com alavanca",
+        "máquina inverso hiperextensão"
+      ],
+      "ru": [
+        "Обратная гиперэкстензия на рычажном тренажёре",
+        "тренажёр обратный гиперэкстензия"
+      ],
+      "zh": ["杠杆式反向山羊挺身", "器械 反向 过伸"],
+      "ja": [
+        "レバーリバースハイパーエクステンション",
+        "マシン リバース ハイパーエクステンション"
+      ],
+      "ko": ["레버 리버스 하이퍼익스텐션", "머신 리버스 하이퍼익스텐션"]
+    }
+  },
+  {
+    "removed": "lever-reverse-t-bar-row",
+    "survivor": "lever-t-bar-reverse-grip-row",
+    "forms": {
+      "en": ["Lever Reverse T-Bar Row"],
+      "it": ["T-bar row inverso a leva", "macchina inverso t sbarra rematore"],
+      "es": [
+        "Remo en barra T inverso en máquina de palanca",
+        "máquina inverso t barra remo"
+      ],
+      "fr": ["Rowing T-bar inversé à levier", "machine inversé t barre tirage"],
+      "de": [
+        "Lever Umgekehrtes T-Bar-Rudern",
+        "Maschine umgekehrt t Stange Rudern"
+      ],
+      "pt": [
+        "Remada cavalinho invertida com alavanca",
+        "máquina inverso t barra remada"
+      ],
+      "ru": [
+        "Обратная Т-образная тяга на рычажном тренажёре",
+        "тренажёр обратный t перекладина тяга"
+      ],
+      "zh": ["杠杆式反握T杠划船", "器械 反向 t 单杠 划船"],
+      "ja": ["レバーリバースTバーロー", "マシン リバース t バー ロウ"],
+      "ko": ["레버 리버스 T바 로우", "머신 리버스 t 바 로우"]
+    }
+  },
+  {
+    "removed": "lever-rotary-calf",
+    "survivor": "lever-seated-calf-raise",
+    "forms": {
+      "en": ["Lever Rotary Calf"],
+      "it": ["Calf rotativo a leva", "macchina rotatorio polpaccio"],
+      "es": [
+        "Elevación de gemelos rotativa en máquina de palanca",
+        "máquina rotatorio pantorrilla"
+      ],
+      "fr": ["Mollets rotatifs à levier", "machine rotatif mollet"],
+      "de": ["Lever Rotary Wadenheben", "Maschine rotierend Wade"],
+      "pt": [
+        "Panturrilha rotativa com alavanca",
+        "máquina rotativo panturrilha"
+      ],
+      "ru": [
+        "Ротационный подъём на носки на рычажном тренажёре",
+        "тренажёр ротационный икры"
+      ],
+      "zh": ["杠杆式旋转提踵", "器械 旋转 小腿"],
+      "ja": ["レバーロータリーカーフ", "マシン ロータリー カーフ"],
+      "ko": ["레버 로터리 카프", "머신 로터리 카프"]
+    }
+  },
+  {
+    "removed": "lever-seated-calf-press",
+    "survivor": "lever-seated-calf-raise",
+    "forms": {
+      "en": ["Lever Seated Calf Press"],
+      "it": ["Calf press da seduto a leva", "macchina seduto polpaccio spinta"],
+      "es": [
+        "Prensa de gemelos sentado en máquina de palanca",
+        "máquina sentado pantorrilla press"
+      ],
+      "fr": ["Presse mollets assis à levier", "machine assis mollet développé"],
+      "de": ["Lever Wadenpresse sitzend", "Maschine sitzend Wade Drücken"],
+      "pt": [
+        "Pressão de panturrilha sentado com alavanca",
+        "máquina sentado panturrilha press"
+      ],
+      "ru": [
+        "Жим носками сидя на рычажном тренажёре",
+        "тренажёр сидя икры жим"
+      ],
+      "zh": ["杠杆式坐姿小腿推举", "器械 坐姿 小腿 推举"],
+      "ja": ["レバーシーテッドカーフプレス", "マシン シーテッド カーフ プレス"],
+      "ko": ["레버 시티드 카프 프레스", "머신 시티드 카프 프레스"]
+    }
+  },
+  {
+    "removed": "lever-seated-crunch-chest-pad",
+    "survivor": "lever-seated-crunch",
+    "forms": {
+      "en": ["Lever Seated Crunch (Chest Pad)"],
+      "it": ["Crunch da seduto a leva (cuscinetto per il petto)"],
+      "es": [
+        "Crunch abdominal sentado en máquina de palanca (almohadilla para el pecho)"
+      ],
+      "fr": ["Crunch assis à levier (coussin pectoral)"],
+      "de": ["Lever Crunch sitzend (Brustpolster)"],
+      "pt": ["Abdominal curto sentado com alavanca (almofada para o peitoral)"],
+      "ru": ["Скручивание сидя на рычажном тренажёре (подушка для груди)"],
+      "zh": ["杠杆式坐姿卷腹（胸垫）"],
+      "ja": ["レバーシーテッドクランチ（チェストパッド）"],
+      "ko": ["레버 시티드 크런치 (가슴 패드)"]
+    }
+  },
+  {
+    "removed": "lever-seated-dip",
+    "survivor": "tricep-dip-machine",
+    "forms": {
+      "en": ["Lever Seated Dip"],
+      "it": ["Dip da seduto a leva", "macchina seduto dip"],
+      "es": ["Fondo sentado en máquina de palanca", "máquina sentado fondos"],
+      "fr": ["Dips assis à levier", "machine assis dips"],
+      "de": ["Lever Dip sitzend", "Maschine sitzend Dip"],
+      "pt": [
+        "Mergulho nas paralelas sentado com alavanca",
+        "máquina sentado mergulho"
+      ],
+      "ru": [
+        "Отжимание на брусьях сидя на рычажном тренажёре",
+        "тренажёр сидя отжимания на брусьях"
+      ],
+      "zh": ["杠杆式坐姿双杠臂屈伸", "器械 坐姿 双杠臂屈伸"],
+      "ja": ["レバーシーテッドディップス", "マシン シーテッド ディップス"],
+      "ko": ["레버 시티드 딥스", "머신 시티드 딥스"]
+    }
+  },
+  {
+    "removed": "lever-seated-fly",
+    "survivor": "pec-deck-machine",
+    "forms": {
+      "en": ["Lever Seated Fly"],
+      "it": ["Croci da seduto a leva", "macchina seduto croce"],
+      "es": [
+        "Apertura de pecho sentado en máquina de palanca",
+        "máquina sentado aperturas"
+      ],
+      "fr": ["Écarté assis à levier", "machine assis écarté"],
+      "de": ["Lever Fliegende sitzend", "Maschine sitzend Fliegende"],
+      "pt": ["Crucifixo sentado com alavanca", "máquina sentado crucifixo"],
+      "ru": [
+        "Разведение рук на грудь сидя на рычажном тренажёре",
+        "тренажёр сидя разведение"
+      ],
+      "zh": ["杠杆式坐姿飞鸟夹胸", "器械 坐姿 飞鸟"],
+      "ja": ["レバーシーテッドフライ", "マシン シーテッド フライ"],
+      "ko": ["레버 시티드 플라이", "머신 시티드 플라이"]
+    }
+  },
+  {
+    "removed": "lever-seated-hip-abduction",
+    "survivor": "abductor-machine",
+    "forms": {
+      "en": ["Lever Seated Hip Abduction"],
+      "it": [
+        "Abduzione dell'anca da seduto a leva",
+        "macchina seduto anca abduzione"
+      ],
+      "es": [
+        "Abducción de cadera sentado en máquina de palanca",
+        "máquina sentado cadera abducción"
+      ],
+      "fr": [
+        "Abduction de hanche assise à levier",
+        "machine assis hanche abduction"
+      ],
+      "de": ["Lever Hüftabduktion sitzend", "Maschine sitzend Hüfte Abduktion"],
+      "pt": [
+        "Abdução de quadril sentado com alavanca",
+        "máquina sentado quadril abdução"
+      ],
+      "ru": [
+        "Отведение бедра сидя на рычажном тренажёре",
+        "тренажёр сидя бедро отведение"
+      ],
+      "zh": ["杠杆式坐姿髋外展", "器械 坐姿 髋 外展"],
+      "ja": [
+        "レバーシーテッドヒップアブダクション",
+        "マシン シーテッド ヒップ アブダクション"
+      ],
+      "ko": ["레버 시티드 힙 어브덕션", "머신 시티드 힙 앱덕션"]
+    }
+  },
+  {
+    "removed": "lever-seated-hip-adduction",
+    "survivor": "adductor-machine",
+    "forms": {
+      "en": ["Lever Seated Hip Adduction"],
+      "it": [
+        "Adduzione dell'anca da seduto a leva",
+        "macchina seduto anca adduzione"
+      ],
+      "es": [
+        "Aducción de cadera sentado en máquina de palanca",
+        "máquina sentado cadera aducción"
+      ],
+      "fr": [
+        "Adduction de hanche assise à levier",
+        "machine assis hanche adduction"
+      ],
+      "de": ["Lever Hüftadduktion sitzend", "Maschine sitzend Hüfte Adduktion"],
+      "pt": [
+        "Adução de quadril sentado com alavanca",
+        "máquina sentado quadril adução"
+      ],
+      "ru": [
+        "Приведение бедра сидя на рычажном тренажёре",
+        "тренажёр сидя бедро приведение"
+      ],
+      "zh": ["杠杆式坐姿髋内收", "器械 坐姿 髋 内收"],
+      "ja": [
+        "レバーシーテッドヒップアダクション",
+        "マシン シーテッド ヒップ アダクション"
+      ],
+      "ko": ["레버 시티드 힙 어덕션", "머신 시티드 힙 어덕션"]
+    }
+  },
+  {
+    "removed": "lever-seated-leg-curl",
+    "survivor": "seated-leg-curl",
+    "forms": {
+      "en": ["Lever Seated Leg Curl"],
+      "it": ["Leg curl da seduto a leva", "macchina seduto gamba curl"],
+      "es": [
+        "Curl femoral sentado en máquina de palanca",
+        "máquina sentado pierna curl"
+      ],
+      "fr": ["Leg curl assis à levier", "machine assis jambe curl"],
+      "de": ["Lever Beinbeugen sitzend", "Maschine sitzend Bein Curl"],
+      "pt": [
+        "Mesa flexora sentado com alavanca",
+        "máquina sentado perna rosca"
+      ],
+      "ru": [
+        "Сгибание ног сидя на рычажном тренажёре",
+        "тренажёр сидя нога сгибание"
+      ],
+      "zh": ["杠杆式坐姿腿弯举", "器械 坐姿 腿 弯举"],
+      "ja": ["レバーシーテッドレッグカール", "マシン シーテッド レッグ カール"],
+      "ko": ["레버 시티드 레그 컬", "머신 시티드 레그 컬"]
+    }
+  },
+  {
+    "removed": "lever-seated-reverse-fly",
+    "survivor": "rear-delt-machine",
+    "forms": {
+      "en": ["Lever Seated Reverse Fly"],
+      "it": [
+        "Croci inverse da seduto alla macchina a leva",
+        "macchina seduto inverso croce"
+      ],
+      "es": [
+        "Apertura inversa sentado en máquina de palanca",
+        "máquina sentado inverso aperturas"
+      ],
+      "fr": ["Écarté inversé assis à levier", "machine assis inversé écarté"],
+      "de": [
+        "Reverse Fly sitzend an der Hebelmaschine",
+        "Maschine sitzend umgekehrt Fliegende"
+      ],
+      "pt": [
+        "Voador inverso sentado na máquina de alavanca",
+        "máquina sentado inverso crucifixo"
+      ],
+      "ru": [
+        "Обратная бабочка сидя в рычажном тренажёре",
+        "тренажёр сидя обратный разведение"
+      ],
+      "zh": ["杠杆坐姿反向飞鸟", "器械 坐姿 反向 飞鸟"],
+      "ja": [
+        "レバーシーテッドリバースフライ",
+        "マシン シーテッド リバース フライ"
+      ],
+      "ko": ["레버 시티드 리버스 플라이", "머신 시티드 리버스 플라이"]
+    }
+  },
+  {
+    "removed": "lever-shoulder-press",
+    "survivor": "shoulder-press-machine",
+    "forms": {
+      "en": ["Lever Shoulder Press"],
+      "it": ["Shoulder press alla macchina a leva", "macchina spalla spinta"],
+      "es": ["Press de hombros en máquina de palanca", "máquina hombro press"],
+      "fr": ["Développé épaules à levier", "machine épaule développé"],
+      "de": [
+        "Schulterdrücken an der Hebelmaschine",
+        "Maschine Schulter Drücken"
+      ],
+      "pt": [
+        "Desenvolvimento de ombros na máquina de alavanca",
+        "máquina ombro press"
+      ],
+      "ru": ["Жим плеч в рычажном тренажёре", "тренажёр плечо жим"],
+      "zh": ["杠杆推肩", "器械 肩 推举"],
+      "ja": ["レバーショルダープレス", "マシン ショルダー プレス"],
+      "ko": ["레버 숄더 프레스", "머신 숄더 프레스"]
+    }
+  },
+  {
+    "removed": "lever-shoulder-press-v-3",
+    "survivor": "shoulder-press-machine",
+    "forms": {
+      "en": ["Lever Shoulder Press V. 3"],
+      "it": ["Shoulder press alla macchina a leva V. 3"],
+      "es": ["Press de hombros en máquina de palanca V. 3"],
+      "fr": ["Développé épaules à levier V. 3"],
+      "de": ["Schulterdrücken an der Hebelmaschine V. 3"],
+      "pt": ["Desenvolvimento de ombros na máquina de alavanca V. 3"],
+      "ru": ["Жим плеч в рычажном тренажёре V. 3"],
+      "zh": ["杠杆推肩 V. 3"],
+      "ja": ["レバーショルダープレス V. 3"],
+      "ko": ["레버 숄더 프레스 V. 3"]
+    }
+  },
+  {
+    "removed": "oblique-crunch-v-2",
+    "survivor": "oblique-crunches-floor",
+    "forms": {
+      "en": ["Oblique Crunch V. 2"],
+      "it": ["Crunch obliquo V. 2"],
+      "es": ["Crunch abdominal oblicuo V. 2"],
+      "fr": ["Crunch oblique V. 2"],
+      "de": ["Schräger Crunch V. 2"],
+      "pt": ["Abdominal curto oblíquo V. 2"],
+      "ru": ["Косое скручивание V. 2"],
+      "zh": ["腹斜肌卷腹 V. 2"],
+      "ja": ["腹斜筋クランチ V. 2"],
+      "ko": ["복사근 크런치 V. 2"]
+    }
+  },
+  {
+    "removed": "overhead-tricep-stretch",
+    "survivor": "overhead-triceps-stretch",
+    "forms": {
+      "en": ["Overhead Tricep Stretch"],
+      "it": [
+        "Stretching dei tricipiti sopra la testa",
+        "sopra la testa tricipiti allungamento"
+      ],
+      "es": [
+        "Estiramiento de tríceps por encima de la cabeza",
+        "sobre la cabeza tríceps estiramiento"
+      ],
+      "fr": [
+        "Étirement des triceps au-dessus de la tête",
+        "au-dessus de la tête triceps étirement"
+      ],
+      "de": ["Trizeps-Dehnung über Kopf", "über Kopf Trizeps Dehnung"],
+      "pt": [
+        "Alongamento do tríceps acima da cabeça",
+        "acima da cabeça tríceps alongamento"
+      ],
+      "ru": ["Растяжка трицепса над головой", "над головой трицепс растяжка"],
+      "zh": ["过头肱三头肌拉伸", "过头 肱三头肌 拉伸"],
+      "ja": [
+        "オーバーヘッド上腕三頭筋ストレッチ",
+        "オーバーヘッド トライセプス ストレッチ"
+      ],
+      "ko": ["오버헤드 삼두 스트레칭", "오버헤드 트라이셉스 스트레칭"]
+    }
+  },
+  {
+    "removed": "posterior-tibialis-stretch",
+    "survivor": "peroneals-stretch",
+    "forms": {
+      "en": ["Posterior Tibialis Stretch"],
+      "it": ["Stretching del tibiale posteriore"],
+      "es": ["Estiramiento del tibial posterior"],
+      "fr": ["Étirement du tibial postérieur"],
+      "de": ["Dehnung des hinteren Schienbeinmuskels"],
+      "pt": ["Alongamento do Tibial Posterior"],
+      "ru": ["Растяжка задней большеберцовой мышцы"],
+      "zh": ["胫骨后肌拉伸"],
+      "ja": ["後脛骨筋ストレッチ"],
+      "ko": ["후경골근 스트레칭"]
+    }
+  },
+  {
+    "removed": "prone-dumbbell-upright-shoulder-external-rotation",
+    "survivor": "dumbbell-upright-shoulder-external-rotation",
+    "forms": {
+      "en": ["Prone Dumbbell Upright Shoulder External Rotation"],
+      "it": [
+        "Rotazione Esterna della Spalla con Manubrio da Prono in Posizione Eretta",
+        "prono manubrio verticale spalla esterno rotazione"
+      ],
+      "es": [
+        "Rotación Externa de Hombros Erguido Boca Abajo con Mancuernas",
+        "prono mancuerna vertical hombro externo rotación"
+      ],
+      "fr": [
+        "Rotation Externe des Épaules Buste Droit sur le Ventre avec Haltères",
+        "ventral haltère vertical épaule externe rotation"
+      ],
+      "de": [
+        "Aufrechte Schulter-Außenrotation in Bauchlage mit Kurzhanteln",
+        "Bauchlage Kurzhantel aufrecht Schulter außen Rotation"
+      ],
+      "pt": [
+        "Rotação Externa de Ombro Ereto de Bruços com Haltere",
+        "pronado halter vertical ombro externo rotação"
+      ],
+      "ru": [
+        "Наружная ротация плеч с гантелями лёжа на животе вертикально",
+        "лёжа на животе гантель вертикально плечо внешний вращение"
+      ],
+      "zh": ["俯卧哑铃直立肩外旋", "俯卧 哑铃 直立 肩 外侧 旋转"],
+      "ja": [
+        "うつ伏せダンベル直立肩外旋",
+        "プローン ダンベル アップライト ショルダー エクスターナル ローテーション"
+      ],
+      "ko": [
+        "엎드린 자세 덤벨 업라이트 숄더 익스터널 로테이션",
+        "프론 덤벨 업라이트 숄더 익스터널 로테이션"
+      ]
+    }
+  },
+  {
+    "removed": "prone-medicine-ball-close-grip-push-up",
+    "survivor": "medicine-ball-close-grip-push-up",
+    "forms": {
+      "en": ["Prone Medicine Ball Close Grip Push Up"],
+      "it": [
+        "Piegamenti sulle Braccia con Presa Stretta su Palla Medica da Prono",
+        "prono palla medica palla stretto presa spinta su"
+      ],
+      "es": [
+        "Flexión Boca Abajo con Balón Medicinal y Agarre Cerrado",
+        "prono balón medicinal balón cerrado agarre empuje arriba"
+      ],
+      "fr": [
+        "Pompe Prise Serrée sur Medecine Ball sur le Ventre",
+        "ventral médecine-ball ballon serré prise poussée haut"
+      ],
+      "de": [
+        "Liegestütz in Bauchlage mit Medizinball und engem Griff",
+        "Bauchlage Medizinball Ball eng Griff Drücken hoch"
+      ],
+      "pt": [
+        "Flexão de Braço de Bruços com Pegada Fechada na Bola Medicinal",
+        "pronado bola medicinal bola fechado pegada empurrada cima"
+      ],
+      "ru": [
+        "Отжимание узким хватом на медболе лёжа на животе",
+        "лёжа на животе медбол мяч узкий хват жим вверх"
+      ],
+      "zh": ["俯卧药球窄握俯卧撑", "俯卧 药球 球 窄距 握法 推 上"],
+      "ja": [
+        "うつ伏せメディシンボールナローグリップ腕立て伏せ",
+        "プローン メディシンボール ボール クローズ グリップ プッシュ アップ"
+      ],
+      "ko": [
+        "엎드린 자세 메디신 볼 클로즈 그립 푸시업",
+        "프론 메디신볼 볼 클로즈 그립 푸시 업"
+      ]
+    }
+  },
+  {
+    "removed": "pure-chin-up",
+    "survivor": "chin-up",
+    "forms": {
+      "en": ["Pure Chin-Up"],
+      "it": ["Trazione Supina Pura"],
+      "es": ["Dominada Supina Pura"],
+      "fr": ["Traction Supination Pure"],
+      "de": ["Reiner Klimmzug im Untergriff"],
+      "pt": ["Barra Fixa Supinada Pura"],
+      "ru": ["Чистое подтягивание обратным хватом"],
+      "zh": ["纯反握引体向上"],
+      "ja": ["ピュア懸垂（逆手）"],
+      "ko": ["퓨어 친업"]
+    }
+  },
+  {
+    "removed": "push-up-medicine-ball",
+    "survivor": "medicine-ball-push-up",
+    "forms": {
+      "en": ["Push-Up Medicine Ball"],
+      "it": [
+        "Piegamenti sulle Braccia su Palla Medica",
+        "spinta su palla medica palla"
+      ],
+      "es": [
+        "Flexión con Balón Medicinal",
+        "empuje arriba balón medicinal balón"
+      ],
+      "fr": ["Pompe sur Medecine Ball", "poussée haut médecine-ball ballon"],
+      "de": ["Liegestütz mit Medizinball", "Drücken hoch Medizinball Ball"],
+      "pt": [
+        "Flexão de Braço na Bola Medicinal",
+        "empurrada cima bola medicinal bola"
+      ],
+      "ru": ["Отжимание на медболе", "жим вверх медбол мяч"],
+      "zh": ["药球俯卧撑", "推 上 药球 球"],
+      "ja": [
+        "腕立て伏せメディシンボール",
+        "プッシュ アップ メディシンボール ボール"
+      ],
+      "ko": ["푸시업 메디신 볼", "푸시 업 메디신볼 볼"]
+    }
+  },
+  {
+    "removed": "quarter-sit-up",
+    "survivor": "half-sit-up",
+    "forms": {
+      "en": ["Quarter Sit-Up"],
+      "it": ["Quarter Sit-Up"],
+      "es": ["Abdominal Completo Parcial"],
+      "fr": ["Quart de Sit-up"],
+      "de": ["Viertel-Sit-up"],
+      "pt": ["Abdominal Completo Parcial"],
+      "ru": ["Частичный подъём корпуса"],
+      "zh": ["四分之一仰卧起坐"],
+      "ja": ["クォーターシットアップ"],
+      "ko": ["쿼터 싯업"]
+    }
+  },
+  {
+    "removed": "reverse-grip-pull-up",
+    "survivor": "chin-up",
+    "forms": {
+      "en": ["Reverse Grip Pull-Up"],
+      "it": [
+        "Trazione alla sbarra con presa inversa",
+        "inverso presa trazione su"
+      ],
+      "es": ["Dominada con agarre inverso", "inverso agarre jalón arriba"],
+      "fr": ["Traction en prise inversée", "inversé prise traction haut"],
+      "de": ["Klimmzug im Untergriff", "umgekehrt Griff Zug hoch"],
+      "pt": ["Barra fixa com pegada invertida", "inverso pegada puxada cima"],
+      "ru": ["Подтягивание обратным хватом", "обратный хват тяга вверх"],
+      "zh": ["反握引体向上", "反向 握法 拉 上"],
+      "ja": ["リバースグリップ懸垂（順手）", "リバース グリップ プル アップ"],
+      "ko": ["리버스 그립 풀업", "리버스 그립 풀 업"]
+    }
+  },
+  {
+    "removed": "ring-dips",
+    "survivor": "ring-dip",
+    "forms": {
+      "en": ["Ring Dips"],
+      "it": ["Dip agli anelli"],
+      "es": ["Fondos en anillas"],
+      "fr": ["Dips aux anneaux"],
+      "de": ["Dips an Ringen"],
+      "pt": ["Mergulhos nas argolas"],
+      "ru": ["Отжимания на брусьях на кольцах"],
+      "zh": ["吊环双杠臂屈伸"],
+      "ja": ["リングディップス"],
+      "ko": ["링 딥스"]
+    }
+  },
+  {
+    "removed": "sled-hack-squat",
+    "survivor": "hack-squat",
+    "forms": {
+      "en": ["Sled Hack Squat"],
+      "it": ["Hack Squat alla Slitta", "slitta hack squat"],
+      "es": ["Sentadilla Hack en Trineo", "trineo hack sentadilla"],
+      "fr": ["Hack Squat au traîneau", "traîneau hack squat"],
+      "de": ["Schlitten Hack Squat", "Schlitten hack Kniebeuge"],
+      "pt": ["Hack Squat no Trenó", "trenó hack agachamento"],
+      "ru": ["Гакк-присед с санями", "сани hack присед"],
+      "zh": ["雪橇哈克深蹲", "雪橇 hack 深蹲"],
+      "ja": ["スレッドハックスクワット", "スレッド hack スクワット"],
+      "ko": ["슬레드 핵 스쿼트", "슬레드 hack 스쿼트"]
+    }
+  },
+  {
+    "removed": "smith-incline-bench-press",
+    "survivor": "smith-machine-incline-press",
+    "forms": {
+      "en": ["Smith Incline Bench Press"],
+      "it": ["Panca inclinata al multipower", "smith inclinato panca spinta"],
+      "es": [
+        "Press de banca inclinado en máquina Smith",
+        "smith inclinado banco press"
+      ],
+      "fr": [
+        "Développé incliné à la machine Smith",
+        "smith incliné banc développé"
+      ],
+      "de": [
+        "Schrägbankdrücken an der Smith-Maschine",
+        "smith schräg Bank Drücken"
+      ],
+      "pt": ["Supino inclinado na máquina Smith"],
+      "ru": [
+        "Жим лёжа на наклонной скамье в машине Смита",
+        "smith наклонный скамья жим"
+      ],
+      "zh": ["史密斯机上斜卧推", "smith 上斜 卧凳 推举"],
+      "ja": [
+        "スミス インクラインベンチプレス",
+        "smith インクライン ベンチ プレス"
+      ],
+      "ko": ["스미스 인클라인 벤치프레스", "smith 인클라인 벤치 프레스"]
+    }
+  },
+  {
+    "removed": "smith-machine-squat",
+    "survivor": "smith-squat",
+    "forms": {
+      "en": ["Smith Machine Squat"],
+      "it": ["Squat al multipower", "smith macchina squat"],
+      "es": ["Sentadilla en máquina Smith", "smith máquina sentadilla"],
+      "fr": ["Squat à la machine Smith"],
+      "de": ["Kniebeuge an der Smith-Maschine", "smith Maschine Kniebeuge"],
+      "pt": ["Agachamento na máquina Smith", "smith máquina agachamento"],
+      "ru": ["Приседание в машине Смита", "smith тренажёр присед"],
+      "zh": ["史密斯机深蹲", "smith 器械 深蹲"],
+      "ja": ["スミスマシン スクワット", "smith マシン スクワット"],
+      "ko": ["스미스 머신 스쿼트", "smith 머신 스쿼트"]
+    }
+  },
+  {
+    "removed": "wheel-rollerout",
+    "survivor": "ab-wheel-rollout",
+    "forms": {
+      "en": ["Wheel Rollerout"],
+      "it": ["Rollout con Ruota per Addominali", "ruota"],
+      "es": ["Rodillo abdominal con rueda", "rueda"],
+      "fr": ["Rollout à la roue abdominale", "roue"],
+      "de": ["Rollout mit dem Bauchroller", "Rad"],
+      "pt": ["Roda Abdominal", "roda"],
+      "ru": ["Выкатывание на ролике", "колесо"],
+      "zh": ["健腹轮推出", "健腹轮"],
+      "ja": ["ホイールローラーアウト", "ホイール"],
+      "ko": ["AB 슬라이드 롤아웃", "휠"]
+    }
+  },
+  {
+    "removed": "world-greatest-stretch",
+    "survivor": "world-s-greatest-stretch",
+    "forms": {
+      "en": ["World Greatest Stretch"],
+      "it": ["Stretching migliore al mondo", "mondo massimo allungamento"],
+      "es": ["El mejor estiramiento del mundo", "mundo máximo estiramiento"],
+      "fr": ["Le meilleur étirement au monde", "monde maximum étirement"],
+      "de": ["World Greatest Stretch", "Welt größte Dehnung"],
+      "pt": ["Maior alongamento do mundo", "mundo máximo alongamento"],
+      "ru": ["Лучшая в мире растяжка", "мир максимальный растяжка"],
+      "zh": ["世界上最伟大的拉伸", "世界 最大 拉伸"],
+      "ja": ["ワールドグレイテストストレッチ", "ワールド 最大 ストレッチ"],
+      "ko": ["월드 그레이티스트 스트레칭", "월드 최대 스트레칭"]
+    }
+  }
+]

@@ -1,13 +1,14 @@
 {
   "name": "Supino inclinado na máquina Smith",
   "instructions": [
-    "Posicione o banco inclinado sob a máquina Smith",
-    "Abaixe a barra até o peitoral superior",
-    "Empurre a barra até o lockout",
-    "Abaixe com controle"
+    "Ajuste o banco para uma inclinação de 30-45 graus.",
+    "Sente-se no banco com as escápulas retraídas, as costas planas contra o encosto e os pés firmes no chão.",
+    "Segure a barra com pegada pronada ligeiramente mais larga que os ombros.",
+    "Desencaixe a barra e abaixe-a lentamente em direção ao peitoral superior, mantendo os cotovelos ligeiramente fechados a 45 graus.",
+    "Faça uma breve pausa embaixo e depois empurre com o peito para levar a barra de volta à posição inicial, estendendo completamente os braços."
   ],
   "sourceHash": {
     "name": "bdb22f8bc4eff646c14ae78b540ca4b7ca0c580d515b9ba5df07ee596db78bfa",
-    "instructions": "2ef86432ed5e93458146fe66872cbd6a016e92fa585426c01002c8685107f5cf"
+    "instructions": "c09287f8fb5b8c1e55d7b690e6ce64c5e24a46f1911df08f17d9413033982f62"
   }
 }

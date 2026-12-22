@@ -1,5 +1,5 @@
 {
-  "name": "Innerer Bizepscurl stehend mit Kurzhanteln V. 2",
+  "name": "Innerer Bizepscurl stehend mit Kurzhanteln",
   "instructions": [
     "Stehe aufrecht mit einer Kurzhantel in jeder Hand, Handflächen zum Oberkörper.",
     "Halte deine Ellenbogen nah am Oberkörper und drehe deine Handflächen, bis sie nach vorne zeigen.",
@@ -9,7 +9,8 @@
     "Bringe die Kurzhanteln langsam zurück zur Startposition, während du einatmest."
   ],
   "sourceHash": {
-    "name": "7af1da8195b31e9aa713a5c9357ccdb47f2a354aa99d371cbda50d32ded17e9c",
+    "name": "bf7cd31643920cfa2192eb6febea5d5d7f978281d044d56a497eda6ce1e92dfd",
     "instructions": "268357b85d974db10fef8557ad9ca504e53195806326f4dc1b8f85e9daf0fc09"
-  }
+  },
+  "aliases": ["Innerer Bizepscurl stehend mit Kurzhanteln V. 2"]
 }

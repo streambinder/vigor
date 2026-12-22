@@ -1,26 +1,15 @@
 {
   "id": "lever-gripless-shrug",
-  "name": "Lever Gripless Shrug",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Shrug Machine (Gripless)",
+  "equipment": ["shrug machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back",
-    "shoulders"
-  ],
-  "movementPattern": [
-    "Isolation"
-  ],
+  "muscles": ["back", "shoulders"],
+  "movementPattern": ["Isolation"],
   "mechanic": "isolation",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "shoulders"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["shoulders"],
   "instructions": [
     "Adjust the seat height and position yourself on the leverage machine.",
     "Grasp the handles with your palms facing inwards and your arms fully extended.",
@@ -29,5 +18,6 @@
   ],
   "difficulty": 35,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever Gripless Shrug"]
 }

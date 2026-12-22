@@ -1,5 +1,5 @@
 {
-  "name": "Scrollata senza presa a leva",
+  "name": "Macchina per scrollate (senza presa)",
   "instructions": [
     "Regola l'altezza del sedile e posizionati sulla macchina a leva.",
     "Afferra le maniglie con i palmi rivolti verso l'interno e le braccia completamente distese.",
@@ -7,7 +7,8 @@
     "Mantieni la contrazione per un breve momento, poi inspira e abbassa lentamente le spalle per tornare alla posizione di partenza."
   ],
   "sourceHash": {
-    "name": "82a4f27ab01b1b1a18159c8c0d4f2cb82f2bc5c5357813de62644924d9ee9b10",
+    "name": "fce68ec1ddc6a561374974c287478c052f282af4c46bedbf6ca1028847f9c154",
     "instructions": "51c368baab554330efe494a2147939ac7560812e105150faa09a5348dcc9593c"
-  }
+  },
+  "aliases": ["Scrollata senza presa a leva"]
 }

@@ -1,26 +1,15 @@
 {
   "id": "cable-underhand-pulldown",
   "name": "Cable Underhand Pulldown",
-  "equipment": [
-    "cable"
-  ],
+  "equipment": ["cable lat pulldown machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back",
-    "arms"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back", "arms"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["arms"],
   "instructions": [
     "Adjust the cable machine so the pulldown bar is above your head.",
     "Sit down and grab the bar with an underhand grip, hands slightly wider than shoulder-width apart.",

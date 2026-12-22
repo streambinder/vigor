@@ -1,5 +1,5 @@
 {
-  "name": "Puxada alta lateral afastada com um braço na alavanca",
+  "name": "Máquina de puxada alta (afastada com um braço)",
   "instructions": [
     "Ajuste a altura do assento e posicione-se na máquina com o peitoral contra a almofada e os pés planos no chão.",
     "Segure a manopla com pegada por cima e estenda totalmente o braço, mantendo uma leve flexão no cotovelo.",
@@ -8,10 +8,11 @@
     "Complete as repetições, depois troque de lado."
   ],
   "aliases": [
-    "máquina um braço lateral aberto puxada"
+    "máquina um braço lateral aberto puxada",
+    "Puxada alta lateral afastada com um braço na alavanca"
   ],
   "sourceHash": {
-    "name": "7a763413bfbb24a927180da60e44e61b86d76a120ce08afa8ae30d864ed82859",
+    "name": "6e1cacc039eac76d82f361ecc94f8eaf7c959fea7de1237f145cf9d362afd02a",
     "instructions": "4aefe669b14b9022aa791128703c819aa3a6773dfc61d0ec9e148c3e12515a40"
   }
 }

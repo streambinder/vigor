@@ -1,26 +1,15 @@
 {
   "id": "lever-seated-reverse-fly-parallel-grip",
-  "name": "Lever Seated Reverse Fly (Parallel Grip)",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Rear Delt Machine (Parallel Grip)",
+  "equipment": ["rear delt machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "shoulders",
-    "back"
-  ],
-  "movementPattern": [
-    "Isolation"
-  ],
+  "muscles": ["shoulders", "back"],
+  "movementPattern": ["Isolation"],
   "mechanic": "isolation",
   "force": "pull",
-  "primaryMuscles": [
-    "shoulders"
-  ],
-  "secondaryMuscles": [
-    "back"
-  ],
+  "primaryMuscles": ["shoulders"],
+  "secondaryMuscles": ["back"],
   "instructions": [
     "Adjust the seat height and position yourself on the machine with your chest against the pad and your feet flat on the floor.",
     "Grasp the handles with a parallel grip, palms facing each other, and keep your arms slightly bent.",
@@ -29,5 +18,6 @@
   ],
   "difficulty": 30,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever Seated Reverse Fly (Parallel Grip)"]
 }

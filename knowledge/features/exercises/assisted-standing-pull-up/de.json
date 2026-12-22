@@ -1,5 +1,5 @@
 {
-  "name": "Unterstützter Klimmzug stehend",
+  "name": "Maschine für unterstützte Klimmzüge (stehend)",
   "instructions": [
     "Stelle die Maschine auf deine gewünschten Gewichts- und Höheneinstellungen ein.",
     "Stehe mit deinen Füßen schulterbreit auseinander mit Blick zur Maschine.",
@@ -8,11 +8,9 @@
     "Mache oben eine Pause für einen Moment und spanne deine Rückenmuskeln an.",
     "Senke dich langsam zurück in die Startposition ab."
   ],
-  "aliases": [
-    "unterstützt stehend Zug hoch"
-  ],
+  "aliases": ["unterstützt stehend Zug hoch", "Unterstützter Klimmzug stehend"],
   "sourceHash": {
-    "name": "ab53ced08133873e5383f3dc9f1b76c2a1ae1a9719e35f454ec8842392da05d9",
+    "name": "09ac38837bf38695a1646dd0fee7f02361bd0e964677e6a6747db5e635ba0232",
     "instructions": "4f72a25ff2e14e010e9f0c0e94115f36a2a06e385ed8a2cb867fae004bb50e59"
   }
 }

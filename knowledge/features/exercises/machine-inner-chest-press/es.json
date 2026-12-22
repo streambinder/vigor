@@ -1,5 +1,5 @@
 {
-  "name": "Press de pecho interno en máquina",
+  "name": "Máquina de press de pecho (interno)",
   "instructions": [
     "Ajusta la altura del asiento y colócate en la máquina con la espalda plana contra la almohadilla y los omóplatos retraídos.",
     "Agarra los agarres con agarre prono y coloca los codos en un ángulo de 90 grados.",
@@ -7,10 +7,11 @@
     "Haz una pausa un momento al final del movimiento, luego vuelve lentamente a la posición inicial, inhalando al hacerlo."
   ],
   "aliases": [
-    "máquina interno pecho press"
+    "máquina interno pecho press",
+    "Press de pecho interno en máquina"
   ],
   "sourceHash": {
-    "name": "d17ad0e9eef579c0821cd7a80bba853c6855a17c26c3ee4ee25d310e69a5a2cb",
+    "name": "30143c2c2145fd26f5909e733d0b16a134c97d211f9788d47fef3388cb9c4eff",
     "instructions": "e3648952af2d1a41f86c323693ab81062656b6d774ea86a49b68bec99b5f2c7b"
   }
 }

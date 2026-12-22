@@ -173,6 +173,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["wheel-rollerout"]
     }
   },
   "abductor-machine": {
@@ -195,6 +200,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "movekit"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["lever-seated-hip-abduction"]
     }
   },
   "active-hang": {
@@ -239,6 +249,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "movekit"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["lever-seated-hip-adduction"]
     }
   },
   "advanced-tuck-front-lever": {
@@ -593,28 +608,6 @@
       "source": "limen/tiro-vigor"
     }
   },
-  "assisted-chest-dip-kneeling": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "human",
-      "source": "review"
-    },
-    "secondaryMuscles": {
-      "method": "human",
-      "source": "review"
-    }
-  },
   "assisted-dip-machine": {
     "movementPattern": {
       "method": "llm",
@@ -635,6 +628,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["assisted-chest-dip-kneeling"]
     }
   },
   "assisted-hanging-knee-raise": {
@@ -701,28 +699,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
-    }
-  },
-  "assisted-lying-gluteus-and-piriformis-stretch": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
     },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["assisted-lying-gluteus-and-piriformis-stretch"]
     }
   },
   "assisted-motion-russian-twist": {
@@ -835,28 +816,6 @@
       "source": "limen/tiro-vigor"
     }
   },
-  "assisted-pull-up-machine": {
-    "movementPattern": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "mechanic": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "force": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "primaryMuscles": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "secondaryMuscles": {
-      "method": "crosswalk",
-      "source": "movekit"
-    }
-  },
   "assisted-pull-up": {
     "movementPattern": {
       "method": "llm",
@@ -877,6 +836,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["assisted-pull-up-machine"]
     }
   },
   "assisted-side-lying-adductor-stretch": {
@@ -902,28 +866,6 @@
     }
   },
   "assisted-sit-up": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "assisted-standing-chin-up": {
     "movementPattern": {
       "method": "llm",
       "source": "limen/tiro-vigor"
@@ -1119,6 +1061,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "movekit"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["lever-back-extension"]
     }
   },
   "back-lever": {
@@ -2879,31 +2826,14 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["band-straight-leg-deadlift"]
     }
   },
   "band-straight-back-stiff-leg-deadlift": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "band-straight-leg-deadlift": {
     "movementPattern": {
       "method": "llm",
       "source": "limen/tiro-vigor"
@@ -3297,6 +3227,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "movekit"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["lever-bent-over-row"]
     }
   },
   "barbell-bradford-press": {
@@ -3385,6 +3320,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "movekit"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["barbell-lying-close-grip-press"]
     }
   },
   "barbell-cossack-squat": {
@@ -3673,28 +3613,6 @@
       "source": "movekit"
     }
   },
-  "barbell-front-chest-squat": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
   "barbell-front-raise": {
     "movementPattern": {
       "method": "crosswalk",
@@ -3759,6 +3677,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "movekit"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["barbell-front-chest-squat"]
     }
   },
   "barbell-full-squat": {
@@ -3781,50 +3704,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "free-exercise-db"
-    }
-  },
-  "barbell-full-squat-back-pov": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
     },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "barbell-full-squat-side-pov": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["barbell-full-squat-back-pov", "barbell-full-squat-side-pov"]
     }
   },
   "barbell-full-zercher-squat": {
@@ -4113,28 +3997,6 @@
       "source": "limen/tiro-vigor"
     }
   },
-  "barbell-incline-reverse-grip-press": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
   "barbell-incline-row": {
     "movementPattern": {
       "method": "llm",
@@ -4289,28 +4151,6 @@
       "source": "limen/tiro-vigor"
     }
   },
-  "barbell-landmine-180": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
   "barbell-larsen-press": {
     "movementPattern": {
       "method": "llm",
@@ -4399,28 +4239,6 @@
       "source": "free-exercise-db"
     }
   },
-  "barbell-lying-close-grip-press": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
   "barbell-lying-close-grip-triceps-extension": {
     "movementPattern": {
       "method": "llm",
@@ -4441,28 +4259,6 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
-    }
-  },
-  "barbell-lying-extension": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "human",
-      "source": "review"
-    },
-    "secondaryMuscles": {
-      "method": "human",
-      "source": "review"
     }
   },
   "barbell-lying-lifting-on-hip": {
@@ -4507,28 +4303,14 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "movekit"
-    }
-  },
-  "barbell-lying-triceps-extension-skull-crusher": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
     },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": [
+        "barbell-lying-extension",
+        "barbell-lying-triceps-extension-skull-crusher"
+      ]
     }
   },
   "barbell-meadows-row": {
@@ -4617,6 +4399,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["lever-one-arm-bent-over-row"]
     }
   },
   "barbell-one-arm-floor-press": {
@@ -4793,28 +4580,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
-    }
-  },
-  "barbell-pin-presses": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
     },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["barbell-pin-presses"]
     }
   },
   "barbell-power-snatch": {
@@ -5167,6 +4937,11 @@
     "secondaryMuscles": {
       "method": "human",
       "source": "review"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["barbell-incline-reverse-grip-press"]
     }
   },
   "barbell-reverse-grip-incline-bench-row": {
@@ -5257,28 +5032,6 @@
       "source": "limen/tiro-vigor"
     }
   },
-  "barbell-rollerout": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
   "barbell-rollerout-from-bench": {
     "movementPattern": {
       "method": "llm",
@@ -5321,6 +5074,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["barbell-rollerout"]
     }
   },
   "barbell-romanian-deadlift": {
@@ -6289,28 +6047,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "movekit"
-    }
-  },
-  "barbell-upright-row-v-3": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
     },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["barbell-upright-row-v-3"]
     }
   },
   "barbell-wide-bench-press": {
@@ -7040,28 +6781,6 @@
     }
   },
   "bodyweight-standing-one-arm-row": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "bodyweight-standing-one-arm-row-with-towel": {
     "movementPattern": {
       "method": "llm",
       "source": "limen/tiro-vigor"
@@ -7875,28 +7594,6 @@
       "source": "limen/tiro-vigor"
     }
   },
-  "cable-forward-raise": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
   "cable-front-raise": {
     "movementPattern": {
       "method": "crosswalk",
@@ -7917,6 +7614,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "movekit"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["cable-forward-raise"]
     }
   },
   "cable-front-shoulder-raise": {
@@ -8557,28 +8259,6 @@
       "source": "limen/tiro-vigor"
     }
   },
-  "cable-machine-row": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
   "cable-middle-fly": {
     "movementPattern": {
       "method": "llm",
@@ -8753,6 +8433,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["cable-single-arm-lat-pulldown"]
     }
   },
   "cable-one-arm-triceps-pushdown": {
@@ -9633,6 +9318,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["cable-machine-row"]
     }
   },
   "cable-seated-shoulder-internal-rotation": {
@@ -9768,28 +9458,6 @@
     }
   },
   "cable-side-crunch": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "cable-single-arm-lat-pulldown": {
     "movementPattern": {
       "method": "llm",
       "source": "limen/tiro-vigor"
@@ -10647,28 +10315,6 @@
       "source": "limen/tiro-vigor"
     }
   },
-  "calf-push-stretch-with-hands-against-wall": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
   "calf-stretch-with-hands-against-wall": {
     "movementPattern": {
       "method": "llm",
@@ -10689,6 +10335,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["calf-push-stretch-with-hands-against-wall"]
     }
   },
   "calf-stretch-with-rope": {
@@ -10997,6 +10648,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "movekit"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["lever-chest-press"]
     }
   },
   "chest-tap-push-up": {
@@ -11063,6 +10719,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "free-exercise-db"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["pure-chin-up", "reverse-grip-pull-up"]
     }
   },
   "chin-ups-narrow-parallel-grip": {
@@ -11129,28 +10790,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
-    }
-  },
-  "clapping-push-up": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
     },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["clapping-push-up"]
     }
   },
   "clock-push-up": {
@@ -11528,28 +11172,6 @@
     }
   },
   "curtsey-squat": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "cycle-cross-trainer": {
     "movementPattern": {
       "method": "llm",
       "source": "limen/tiro-vigor"
@@ -12188,28 +11810,6 @@
     }
   },
   "dumbbell-biceps-curl": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "dumbbell-biceps-curl-reverse": {
     "movementPattern": {
       "method": "llm",
       "source": "limen/tiro-vigor"
@@ -13065,50 +12665,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
-    }
-  },
-  "dumbbell-incline-breeding": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
     },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "dumbbell-incline-curl": {
-    "movementPattern": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "mechanic": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "force": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "primaryMuscles": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "secondaryMuscles": {
-      "method": "crosswalk",
-      "source": "movekit"
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["dumbbell-incline-curl"]
     }
   },
   "dumbbell-incline-fly": {
@@ -13131,6 +12692,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["dumbbell-incline-breeding"]
     }
   },
   "dumbbell-incline-hammer-curl": {
@@ -13265,51 +12831,7 @@
       "source": "limen/tiro-vigor"
     }
   },
-  "dumbbell-incline-one-arm-press": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
   "dumbbell-incline-palm-in-press": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "dumbbell-incline-raise": {
     "movementPattern": {
       "method": "llm",
       "source": "limen/tiro-vigor"
@@ -13395,6 +12917,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "free-exercise-db"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["dumbbell-incline-raise"]
     }
   },
   "dumbbell-incline-shrug": {
@@ -14143,28 +13670,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
-    }
-  },
-  "dumbbell-lying-supine-curl": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
     },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["dumbbell-lying-supine-curl"]
     }
   },
   "dumbbell-lying-triceps-extension": {
@@ -14385,6 +13895,11 @@
     "secondaryMuscles": {
       "method": "human",
       "source": "review"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["dumbbell-incline-one-arm-press"]
     }
   },
   "dumbbell-one-arm-kickback": {
@@ -14981,51 +14496,7 @@
       "source": "free-exercise-db"
     }
   },
-  "dumbbell-rear-delt-raise": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
   "dumbbell-rear-delt-row-shoulder": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "dumbbell-rear-fly": {
     "movementPattern": {
       "method": "llm",
       "source": "limen/tiro-vigor"
@@ -15067,6 +14538,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["dumbbell-rear-delt-raise"]
     }
   },
   "dumbbell-rear-lateral-raise-support-head": {
@@ -15155,6 +14631,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["dumbbell-rear-fly"]
     }
   },
   "dumbbell-reverse-grip-biceps-curl": {
@@ -15177,6 +14658,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["dumbbell-biceps-curl-reverse"]
     }
   },
   "dumbbell-reverse-grip-row": {
@@ -15529,6 +15015,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["dumbbell-seated-curl"]
     }
   },
   "dumbbell-seated-biceps-curl-to-shoulder-press": {
@@ -15554,28 +15045,6 @@
     }
   },
   "dumbbell-seated-calf-raise": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "dumbbell-seated-curl": {
     "movementPattern": {
       "method": "llm",
       "source": "limen/tiro-vigor"
@@ -15859,6 +15328,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["dumbbells-seated-triceps-extension"]
     }
   },
   "dumbbell-shrug": {
@@ -16409,6 +15883,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["dumbbell-standing-one-arm-concentration-curl"]
     }
   },
   "dumbbell-standing-front-raise-above-head": {
@@ -16456,28 +15935,6 @@
     }
   },
   "dumbbell-standing-kickback": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "dumbbell-standing-one-arm-concentration-curl": {
     "movementPattern": {
       "method": "llm",
       "source": "limen/tiro-vigor"
@@ -16739,6 +16196,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "movekit"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["dumbbell-straight-leg-deadlift"]
     }
   },
   "dumbbell-straight-arm-pullover": {
@@ -16761,28 +16223,6 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
-    }
-  },
-  "dumbbell-straight-leg-deadlift": {
-    "movementPattern": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "mechanic": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "secondaryMuscles": {
-      "method": "crosswalk",
-      "source": "movekit"
     }
   },
   "dumbbell-sumo-deadlift": {
@@ -16959,28 +16399,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "movekit"
-    }
-  },
-  "dumbbell-upright-row-back-pov": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
     },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["dumbbell-upright-row-back-pov"]
     }
   },
   "dumbbell-upright-row-wide-grip": {
@@ -17025,6 +16448,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["prone-dumbbell-upright-shoulder-external-rotation"]
     }
   },
   "dumbbell-w-press": {
@@ -17157,28 +16585,6 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "movekit"
-    }
-  },
-  "dumbbells-seated-triceps-extension": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
     }
   },
   "dynamic-chest-stretch": {
@@ -17883,28 +17289,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
-    }
-  },
-  "farmers-walk": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
     },
-    "mechanic": {
-      "method": "crosswalk",
-      "source": "free-exercise-db"
-    },
-    "force": {
-      "method": "crosswalk",
-      "source": "free-exercise-db"
-    },
-    "primaryMuscles": {
-      "method": "crosswalk",
-      "source": "free-exercise-db"
-    },
-    "secondaryMuscles": {
-      "method": "crosswalk",
-      "source": "free-exercise-db"
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["farmers-walk"]
     }
   },
   "finger-curls": {
@@ -18587,6 +17976,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "free-exercise-db"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["sled-hack-squat"]
     }
   },
   "half-knee-bends": {
@@ -18675,6 +18069,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["quarter-sit-up"]
     }
   },
   "hamstring-stretch": {
@@ -18829,6 +18228,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "free-exercise-db"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["hanging-straight-leg-raise"]
     }
   },
   "hanging-oblique-knee-raise": {
@@ -18876,28 +18280,6 @@
     }
   },
   "hanging-straight-leg-hip-raise": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "hanging-straight-leg-raise": {
     "movementPattern": {
       "method": "llm",
       "source": "limen/tiro-vigor"
@@ -19203,28 +18585,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "movekit"
-    }
-  },
-  "hyperextension-on-bench": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
     },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["hyperextension-on-bench"]
     }
   },
   "impossible-dips": {
@@ -19291,6 +18656,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "movekit"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["lever-incline-chest-press"]
     }
   },
   "incline-close-grip-push-up": {
@@ -19731,6 +19101,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["jumping-jack"]
     }
   },
   "jackknife-sit-up": {
@@ -19819,53 +19194,14 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "movekit"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["jumping-rope"]
     }
   },
   "jump-squat": {
-    "movementPattern": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "mechanic": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "force": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "primaryMuscles": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "secondaryMuscles": {
-      "method": "crosswalk",
-      "source": "movekit"
-    }
-  },
-  "jumping-jack": {
-    "movementPattern": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "mechanic": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "force": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "primaryMuscles": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "secondaryMuscles": {
-      "method": "crosswalk",
-      "source": "movekit"
-    }
-  },
-  "jumping-rope": {
     "movementPattern": {
       "method": "crosswalk",
       "source": "movekit"
@@ -19910,28 +19246,6 @@
     }
   },
   "kettlebell-alternating-hang-clean": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "kettlebell-alternating-press": {
     "movementPattern": {
       "method": "llm",
       "source": "limen/tiro-vigor"
@@ -20897,6 +20211,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "free-exercise-db"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["kettlebell-alternating-press"]
     }
   },
   "kettlebell-single-arm-swing": {
@@ -21491,6 +20810,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["barbell-landmine-180"]
     }
   },
   "landmine-cossack-squat": {
@@ -21865,6 +21189,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["lever-front-pulldown"]
     }
   },
   "lateral-bound": {
@@ -21909,6 +21238,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "movekit"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["lever-lateral-raise"]
     }
   },
   "lateral-shuffle": {
@@ -22107,50 +21441,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
-    }
-  },
-  "lever-back-extension": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
     },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "lever-bent-over-row": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["assisted-standing-chin-up"]
     }
   },
   "lever-bent-over-row-with-v-bar": {
@@ -22219,28 +21514,6 @@
       "source": "limen/tiro-vigor"
     }
   },
-  "lever-chest-press": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "human",
-      "source": "review"
-    },
-    "secondaryMuscles": {
-      "method": "human",
-      "source": "review"
-    }
-  },
   "lever-deadlift": {
     "movementPattern": {
       "method": "llm",
@@ -22283,28 +21556,6 @@
     "secondaryMuscles": {
       "method": "human",
       "source": "review"
-    }
-  },
-  "lever-front-pulldown": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
     }
   },
   "lever-gripless-shrug": {
@@ -22395,28 +21646,6 @@
       "source": "limen/tiro-vigor"
     }
   },
-  "lever-incline-chest-press": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "human",
-      "source": "review"
-    },
-    "secondaryMuscles": {
-      "method": "human",
-      "source": "review"
-    }
-  },
   "lever-kneeling-leg-curl": {
     "movementPattern": {
       "method": "llm",
@@ -22461,51 +21690,7 @@
       "source": "limen/tiro-vigor"
     }
   },
-  "lever-lateral-raise": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
   "lever-leg-extension": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "lever-lying-leg-curl": {
     "movementPattern": {
       "method": "llm",
       "source": "limen/tiro-vigor"
@@ -22549,51 +21734,7 @@
       "source": "review"
     }
   },
-  "lever-military-press": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
   "lever-narrow-grip-seated-row": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "lever-one-arm-bent-over-row": {
     "movementPattern": {
       "method": "llm",
       "source": "limen/tiro-vigor"
@@ -22703,51 +21844,7 @@
       "source": "limen/tiro-vigor"
     }
   },
-  "lever-preacher-curl": {
-    "movementPattern": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "mechanic": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "force": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "primaryMuscles": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "secondaryMuscles": {
-      "method": "crosswalk",
-      "source": "movekit"
-    }
-  },
   "lever-pullover": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "lever-reverse-grip-lateral-pulldown": {
     "movementPattern": {
       "method": "llm",
       "source": "limen/tiro-vigor"
@@ -22791,94 +21888,6 @@
       "source": "limen/tiro-vigor"
     }
   },
-  "lever-reverse-hyperextension": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "lever-reverse-t-bar-row": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "lever-rotary-calf": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "lever-seated-calf-press": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
   "lever-seated-calf-raise": {
     "movementPattern": {
       "method": "llm",
@@ -22899,6 +21908,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["lever-rotary-calf", "lever-seated-calf-press"]
     }
   },
   "lever-seated-crunch": {
@@ -22921,72 +21935,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
-    }
-  },
-  "lever-seated-crunch-chest-pad": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
     },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "lever-seated-dip": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "lever-seated-fly": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["lever-seated-crunch-chest-pad"]
     }
   },
   "lever-seated-good-morning": {
@@ -23011,95 +21964,7 @@
       "source": "free-exercise-db"
     }
   },
-  "lever-seated-hip-abduction": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "human",
-      "source": "review"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "lever-seated-hip-adduction": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "human",
-      "source": "review"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "lever-seated-leg-curl": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
   "lever-seated-leg-raise-crunch": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "lever-seated-reverse-fly": {
     "movementPattern": {
       "method": "llm",
       "source": "limen/tiro-vigor"
@@ -23163,50 +22028,6 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
-    }
-  },
-  "lever-shoulder-press": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "human",
-      "source": "review"
-    },
-    "secondaryMuscles": {
-      "method": "human",
-      "source": "review"
-    }
-  },
-  "lever-shoulder-press-v-3": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "human",
-      "source": "review"
-    },
-    "secondaryMuscles": {
-      "method": "human",
-      "source": "review"
     }
   },
   "lever-shrug": {
@@ -23317,6 +22138,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["lever-reverse-t-bar-row"]
     }
   },
   "lever-triceps-extension": {
@@ -23625,6 +22451,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "movekit"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["lever-lying-leg-curl"]
     }
   },
   "lying-leg-raise-flat-bench": {
@@ -23933,6 +22764,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["prone-medicine-ball-close-grip-push-up"]
     }
   },
   "medicine-ball-dead-bug": {
@@ -24065,6 +22901,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["push-up-medicine-ball"]
     }
   },
   "medicine-ball-rainbow-slam": {
@@ -24727,28 +23568,6 @@
       "source": "limen/tiro-vigor"
     }
   },
-  "oblique-crunch-v-2": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
   "oblique-crunches-floor": {
     "movementPattern": {
       "method": "llm",
@@ -24769,6 +23588,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["oblique-crunch-v-2"]
     }
   },
   "oblique-toes-to-bar": {
@@ -24945,6 +23769,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["bodyweight-standing-one-arm-row-with-towel"]
     }
   },
   "one-leg-advanced-front-lever": {
@@ -25167,28 +23996,6 @@
       "source": "limen/tiro-vigor"
     }
   },
-  "overhead-tricep-stretch": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
   "overhead-triceps-stretch": {
     "movementPattern": {
       "method": "llm",
@@ -25209,6 +24016,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["overhead-tricep-stretch"]
     }
   },
   "passive-hang": {
@@ -25275,6 +24087,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "movekit"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["lever-seated-fly"]
     }
   },
   "pelvic-tilt": {
@@ -25385,6 +24202,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "free-exercise-db"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["posterior-tibialis-stretch"]
     }
   },
   "pigeon-pose": {
@@ -25541,28 +24363,6 @@
       "source": "limen/tiro-vigor"
     }
   },
-  "posterior-tibialis-stretch": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "crosswalk",
-      "source": "free-exercise-db"
-    },
-    "force": {
-      "method": "crosswalk",
-      "source": "free-exercise-db"
-    },
-    "primaryMuscles": {
-      "method": "crosswalk",
-      "source": "free-exercise-db"
-    },
-    "secondaryMuscles": {
-      "method": "crosswalk",
-      "source": "free-exercise-db"
-    }
-  },
   "potty-squat": {
     "movementPattern": {
       "method": "llm",
@@ -25693,6 +24493,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "movekit"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["lever-preacher-curl"]
     }
   },
   "prisoner-half-sit-up": {
@@ -25718,50 +24523,6 @@
     }
   },
   "prone-back-fly": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "prone-dumbbell-upright-shoulder-external-rotation": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "prone-medicine-ball-close-grip-push-up": {
     "movementPattern": {
       "method": "llm",
       "source": "limen/tiro-vigor"
@@ -25893,28 +24654,6 @@
       "source": "limen/tiro-vigor"
     }
   },
-  "pure-chin-up": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
   "push-to-run": {
     "movementPattern": {
       "method": "llm",
@@ -26025,28 +24764,6 @@
       "source": "limen/tiro-vigor"
     }
   },
-  "push-up-medicine-ball": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
   "push-up-on-lower-arms": {
     "movementPattern": {
       "method": "llm",
@@ -26114,28 +24831,6 @@
     }
   },
   "quads": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
-  "quarter-sit-up": {
     "movementPattern": {
       "method": "llm",
       "source": "limen/tiro-vigor"
@@ -26243,6 +24938,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "movekit"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["lever-seated-reverse-fly"]
     }
   },
   "rear-deltoid-stretch": {
@@ -26551,28 +25251,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
-    }
-  },
-  "reverse-grip-pull-up": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
     },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["lever-reverse-grip-lateral-pulldown"]
     }
   },
   "reverse-hyper": {
@@ -26595,6 +25278,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "movekit"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["lever-reverse-hyperextension"]
     }
   },
   "reverse-hyper-on-flat-bench": {
@@ -26771,28 +25459,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
-    }
-  },
-  "ring-dips": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
     },
-    "mechanic": {
-      "method": "crosswalk",
-      "source": "free-exercise-db"
-    },
-    "force": {
-      "method": "crosswalk",
-      "source": "free-exercise-db"
-    },
-    "primaryMuscles": {
-      "method": "crosswalk",
-      "source": "free-exercise-db"
-    },
-    "secondaryMuscles": {
-      "method": "crosswalk",
-      "source": "free-exercise-db"
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["ring-dips"]
     }
   },
   "ring-face-pull": {
@@ -27695,6 +26366,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "free-exercise-db"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["lever-seated-leg-curl"]
     }
   },
   "seated-leg-raise": {
@@ -27981,6 +26657,15 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": [
+        "lever-military-press",
+        "lever-shoulder-press",
+        "lever-shoulder-press-v-3"
+      ]
     }
   },
   "shoulder-tap": {
@@ -28797,28 +27482,6 @@
       "source": "limen/tiro-vigor"
     }
   },
-  "sled-hack-squat": {
-    "movementPattern": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "mechanic": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "force": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "primaryMuscles": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "secondaryMuscles": {
-      "method": "crosswalk",
-      "source": "movekit"
-    }
-  },
   "sled-lying-calf-press": {
     "movementPattern": {
       "method": "llm",
@@ -29259,28 +27922,6 @@
       "source": "limen/tiro-vigor"
     }
   },
-  "smith-incline-bench-press": {
-    "movementPattern": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "mechanic": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "force": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "primaryMuscles": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "secondaryMuscles": {
-      "method": "crosswalk",
-      "source": "movekit"
-    }
-  },
   "smith-incline-reverse-grip-press": {
     "movementPattern": {
       "method": "llm",
@@ -29455,6 +28096,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "movekit"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["smith-incline-bench-press"]
     }
   },
   "smith-machine-incline-triceps-extension": {
@@ -29521,28 +28167,6 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
-    }
-  },
-  "smith-machine-squat": {
-    "movementPattern": {
-      "method": "crosswalk",
-      "source": "movekit"
-    },
-    "mechanic": {
-      "method": "crosswalk",
-      "source": "free-exercise-db"
-    },
-    "force": {
-      "method": "crosswalk",
-      "source": "free-exercise-db"
-    },
-    "primaryMuscles": {
-      "method": "crosswalk",
-      "source": "free-exercise-db"
-    },
-    "secondaryMuscles": {
-      "method": "crosswalk",
-      "source": "free-exercise-db"
     }
   },
   "smith-narrow-row": {
@@ -29851,6 +28475,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "movekit"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["smith-machine-squat"]
     }
   },
   "smith-standing-behind-head-military-press": {
@@ -31193,6 +29822,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["lever-seated-dip"]
     }
   },
   "triceps-dip": {
@@ -32559,28 +31193,6 @@
       "source": "limen/tiro-vigor"
     }
   },
-  "wheel-rollerout": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
   "wide-grip-pull-up": {
     "movementPattern": {
       "method": "crosswalk",
@@ -32669,28 +31281,6 @@
       "source": "free-exercise-db"
     }
   },
-  "world-greatest-stretch": {
-    "movementPattern": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "mechanic": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "force": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "primaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    },
-    "secondaryMuscles": {
-      "method": "llm",
-      "source": "limen/tiro-vigor"
-    }
-  },
   "world-s-greatest-stretch": {
     "movementPattern": {
       "method": "llm",
@@ -32711,6 +31301,11 @@
     "secondaryMuscles": {
       "method": "crosswalk",
       "source": "free-exercise-db"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["world-greatest-stretch"]
     }
   },
   "wrist-extensor-stretch": {
@@ -32799,6 +31394,11 @@
     "secondaryMuscles": {
       "method": "llm",
       "source": "limen/tiro-vigor"
+    },
+    "mergedFrom": {
+      "method": "adjudicated",
+      "source": "cycle-029",
+      "removed": ["cycle-cross-trainer"]
     }
   },
   "stepmill": {

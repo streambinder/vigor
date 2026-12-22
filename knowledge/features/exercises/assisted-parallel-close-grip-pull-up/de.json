@@ -1,5 +1,5 @@
 {
-  "name": "Unterstützter paralleler Klimmzug mit engem Griff",
+  "name": "Maschine für unterstützte Klimmzüge (paralleler enger Griff)",
   "instructions": [
     "Stelle die Maschine auf dein gewünschtes Gewicht und deine gewünschte Höhe ein.",
     "Lege deine Hände mit engem Griff auf die Parallelbarren, Handflächen zueinander.",
@@ -8,10 +8,11 @@
     "Ziehe weiter, bis dein Kinn über den Stangen ist, mache oben einen Moment Pause, senke dann deinen Körper langsam zurück in die Startposition."
   ],
   "aliases": [
-    "unterstützt parallel eng Griff Zug hoch"
+    "unterstützt parallel eng Griff Zug hoch",
+    "Unterstützter paralleler Klimmzug mit engem Griff"
   ],
   "sourceHash": {
-    "name": "60e9b086bdc4c3bd4d7a6f9e7f70a73cabf4733006d843d4d97dd8465f1a6e54",
+    "name": "4227866a30a7363bf837525adb4ffcf0290a62cb6c0bb442e9fd7867496a38c7",
     "instructions": "31375b546d2680e8f55cc806fd19a7655ecf12b2987a6bde51f7b5cb6f91179e"
   }
 }

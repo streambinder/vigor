@@ -1,5 +1,5 @@
 {
-  "name": "Rowing assis alterné prise serrée à levier",
+  "name": "Machine de rowing assis (alterné, prise serrée)",
   "instructions": [
     "Règle la hauteur de l'assise et la position du repose-pieds pour assurer un bon alignement.",
     "Assieds-toi sur la machine avec le dos droit, les pieds à plat sur le repose-pieds, la poitrine sortie et les épaules en arrière.",
@@ -9,10 +9,11 @@
     "Contrôle le retour pendant que tu ramènes lentement la poignée à la position de départ, puis répète avec l'autre côté, en alternance."
   ],
   "aliases": [
-    "machine alterné étroit prise assis tirage"
+    "machine alterné étroit prise assis tirage",
+    "Rowing assis alterné prise serrée à levier"
   ],
   "sourceHash": {
-    "name": "9b561d9b069b1ec2d00e18f40fc78f59b8f91a1645bcd39add9f234606c7cf88",
+    "name": "f111901c4c6506f97ff2fd6b05044d2070252f997b555b7fdef19181c3d53849",
     "instructions": "e0195088a957b104d0405dd3a1d60d86530d41036ae82133f3992ef06b5b9d9c"
   }
 }

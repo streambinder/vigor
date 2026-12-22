@@ -1,5 +1,5 @@
 {
-  "name": "Brustpresse stehend an der Hebelmaschine",
+  "name": "Stehende Brustpressenmaschine",
   "instructions": [
     "Stelle die Sitzhöhe ein und positioniere dich auf der Maschine mit deinen Füßen flach auf dem Boden und deinen Schulterblättern zurückgezogen.",
     "Greife die Griffe mit einem Obergriff und positioniere deine Hände auf Brusthöhe.",
@@ -7,10 +7,11 @@
     "Mache einen Moment Pause und bringe die Griffe dann langsam zurück zu deiner Brust, wobei du während der gesamten Bewegung die Kontrolle behältst."
   ],
   "aliases": [
-    "Maschine stehend Brust Drücken"
+    "Maschine stehend Brust Drücken",
+    "Brustpresse stehend an der Hebelmaschine"
   ],
   "sourceHash": {
-    "name": "38ba35f871ebb805cd5bcdb54295d05168a34b6396b67c0af10b3576eccad979",
+    "name": "6208c441ec547983c0dc34e78c5d7bdd7ebbc4479605a444c9a3eff454a691c0",
     "instructions": "15c7396753a794e9ee7dcdfff2b1cca0fdb46488215d93b4777f4a07252cb00b"
   }
 }

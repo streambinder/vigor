@@ -1,17 +1,20 @@
 {
   "name": "Press de banca con agarre cerrado con barra",
   "instructions": [
-    "Túmbate plano en un banco con los pies planos en el suelo, retrae los omóplatos y presiona la espalda contra el banco.",
-    "Agarra la barra con agarre cerrado, ligeramente más estrecho que a la anchura de los hombros.",
-    "Saca la barra del rack y bájala lentamente hasta la mitad del pecho, manteniendo los codos cerca del cuerpo.",
-    "Pausa un momento cuando la barra toque el pecho.",
-    "Empuja la barra de nuevo hacia arriba a la posición inicial, extendiendo totalmente los brazos."
+    "Túmbate plano en un banco con los pies planos en el suelo y presiona la espalda contra el banco.",
+    "Agarra la barra con agarre cerrado, manos a la anchura de los hombros, palmas orientadas hacia los pies.",
+    "Levanta la barra del rack y mantenla directamente sobre el pecho con los brazos totalmente extendidos.",
+    "Baja lentamente la barra hacia el pecho, manteniendo los codos cerca del cuerpo.",
+    "Pausa un momento cuando la barra toque el pecho y luego empújala de nuevo hacia arriba a la posición inicial.",
+    "Repite el número deseado de repeticiones."
   ],
   "aliases": [
-    "barra cerrado agarre banco press"
+    "barra cerrado agarre banco press",
+    "Press tumbado con agarre cerrado con barra",
+    "barra tumbado cerrado agarre press"
   ],
   "sourceHash": {
     "name": "8ec28081cf6ad87154c75ebe79e5fe3143c230242983bf757b62f06267d50c42",
-    "instructions": "cd0e734c3c4f51e7885812cec58b519de7f377b013d1937d27b4da32c7b397c3"
+    "instructions": "2c5534e9d6103f448f40608758843014ad18dfa80e2373fb428352a989e45cdb"
   }
 }

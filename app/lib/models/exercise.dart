@@ -41,6 +41,10 @@ class Exercise {
   final String type;
   @JsonKey(name: 'flags', defaultValue: [])
   final List<String> flags;
+  @JsonKey(name: 'loadable')
+  final bool? loadable;
+  @JsonKey(name: 'equipmentParents')
+  final List<String>? equipmentParents;
 
   Exercise({
     required this.id,
@@ -60,6 +64,8 @@ class Exercise {
     required this.mode,
     required this.type,
     required this.flags,
+    this.loadable,
+    this.equipmentParents,
   });
 
   factory Exercise.fromJson(Map<String, dynamic> json) => _$ExerciseFromJson(json);

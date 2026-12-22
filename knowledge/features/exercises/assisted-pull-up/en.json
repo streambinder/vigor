@@ -1,26 +1,15 @@
 {
   "id": "assisted-pull-up",
-  "name": "Assisted Pull-Up",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Assisted Pull-Up Machine",
+  "equipment": ["assisted pull-up machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back",
-    "arms"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back", "arms"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["arms", "shoulders"],
   "instructions": [
     "Adjust the machine to your desired weight and height settings.",
     "Grasp the handles with an overhand grip, slightly wider than shoulder-width apart.",
@@ -31,7 +20,6 @@
   "difficulty": 30,
   "is_mobility": false,
   "mode": "reps",
-  "patterns": [
-    "overhead-hanging"
-  ]
+  "patterns": ["overhead-hanging"],
+  "aliases": ["Assisted Pull Up Machine", "Assisted Pull-Up"]
 }

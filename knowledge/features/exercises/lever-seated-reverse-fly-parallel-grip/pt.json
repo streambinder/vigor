@@ -1,5 +1,5 @@
 {
-  "name": "Voador inverso sentado na máquina de alavanca (pegada paralela)",
+  "name": "Máquina de deltoide posterior (pegada paralela)",
   "instructions": [
     "Ajuste a altura do assento e posicione-se na máquina com o peitoral contra a almofada e os pés planos no chão.",
     "Segure as manoplas com pegada paralela, palmas viradas uma para a outra, e mantenha os braços levemente flexionados.",
@@ -7,10 +7,11 @@
     "Faça uma pausa por um momento na contração máxima, depois inspire e volte lentamente à posição inicial, controlando o alongamento na volta."
   ],
   "aliases": [
-    "máquina sentado inverso crucifixo paralelo pegada"
+    "máquina sentado inverso crucifixo paralelo pegada",
+    "Voador inverso sentado na máquina de alavanca (pegada paralela)"
   ],
   "sourceHash": {
-    "name": "11ff722badc3fae36394f004c306fe8c4329748c6aab6e541edcf2237569a9cf",
+    "name": "fe9f23aa61ec951039ac44b8b46aab0e33936f0f9d9cea60a5cd241b31217fca",
     "instructions": "da550ac40cdb58107e7eaba83d1f3cc734addd5e319fda2fbec62b18d604a037"
   }
 }

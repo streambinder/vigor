@@ -1,26 +1,15 @@
 {
   "id": "sled-closer-hack-squat",
-  "name": "Sled Closer Hack Squat",
-  "equipment": [
-    "sled machine"
-  ],
+  "name": "Hack Squat Machine (Closer Stance)",
+  "equipment": ["hack squat machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "legs",
-    "glutes"
-  ],
-  "movementPattern": [
-    "Squat"
-  ],
+  "muscles": ["legs", "glutes"],
+  "movementPattern": ["Squat"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "legs"
-  ],
-  "secondaryMuscles": [
-    "glutes"
-  ],
+  "primaryMuscles": ["legs"],
+  "secondaryMuscles": ["glutes"],
   "instructions": [
     "Adjust the sled machine to a comfortable weight and position yourself with your back against the pad.",
     "Place your feet shoulder-width apart on the platform, toes slightly pointed outwards, and grip the handles on the sides for stability.",
@@ -30,5 +19,6 @@
   ],
   "difficulty": 45,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Sled Closer Hack Squat"]
 }

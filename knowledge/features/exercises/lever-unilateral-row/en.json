@@ -1,28 +1,15 @@
 {
   "id": "lever-unilateral-row",
-  "name": "Lever Unilateral Row",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Seated Row Machine (Unilateral)",
+  "equipment": ["seated row machine"],
   "type": "machines_cables",
-  "flags": [
-    "unilateral"
-  ],
-  "muscles": [
-    "back",
-    "arms"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "flags": ["unilateral"],
+  "muscles": ["back", "arms"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["arms"],
   "instructions": [
     "Adjust the seat height and position yourself facing the machine.",
     "Grasp the handles with an overhand grip, keep your back straight and chest tall.",
@@ -31,5 +18,6 @@
   ],
   "difficulty": 35,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever Unilateral Row"]
 }

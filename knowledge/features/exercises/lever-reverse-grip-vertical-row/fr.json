@@ -1,5 +1,5 @@
 {
-  "name": "Rowing vertical à levier prise inversée",
+  "name": "Machine de rowing avec appui poitrine (vertical, prise inversée)",
   "instructions": [
     "Réglez la hauteur de l'assise et la position du repose-pieds pour assurer un bon alignement.",
     "Asseyez-vous sur la machine, les pectoraux contre le coussin et les pieds à plat sur le repose-pieds.",
@@ -9,10 +9,11 @@
     "Faites une pause un instant en haut du mouvement, puis relâchez lentement et tendez les bras jusqu'à la position de départ, en contrôlant le retour."
   ],
   "aliases": [
-    "machine inversé prise vertical tirage"
+    "machine inversé prise vertical tirage",
+    "Rowing vertical à levier prise inversée"
   ],
   "sourceHash": {
-    "name": "4d2739d2e46645601b5c9462629d7f0942ede69d81c1df6afe4048020996d6b6",
+    "name": "bc5f6642df81877b3f044fe125abc490b089e31d1eec777e75fdc654b153bfd4",
     "instructions": "283faed3ba7c8866fbfd5025956795e93f4c85e0228dd6d8195b964711cec323"
   }
 }

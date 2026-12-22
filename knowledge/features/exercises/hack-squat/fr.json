@@ -1,13 +1,15 @@
 {
-  "name": "Hack squat",
+  "name": "Machine hack squat",
   "instructions": [
-    "Placer les épaules sous les coussins de la machine hack squat avec le dos à plat contre le coussin.",
-    "Placer les pieds sur la plateforme écartés à largeur d'épaules.",
-    "Descendre en fléchissant les genoux et les hanches, en poussant les genoux vers l'extérieur au-dessus des orteils.",
-    "Pousser dans les talons pour revenir à la position de départ."
+    "Régler la machine à chariot dans une position confortable pour votre taille.",
+    "Se tenir debout les pieds écartés à largeur d'épaules sur la plateforme, pointes légèrement tournées vers l'extérieur, et tenir les poignées ou les barres pour la stabilité.",
+    "Descendre le corps en fléchissant les genoux et les hanches, en poussant les genoux vers l'extérieur au-dessus des orteils tout en gardant le dos droit, la poitrine relevée et le tronc gainé.",
+    "Continuer à descendre jusqu'à ce que les cuisses soient parallèles au sol ou légèrement en dessous.",
+    "Marquer une courte pause, puis pousser dans les talons pour relever le corps jusqu'à la position de départ."
   ],
   "sourceHash": {
-    "name": "390440166430f19f26b8e8ea0f52b08fc3ca28daf2f09ba19e712235628dcd18",
-    "instructions": "426aa6407a6cb925f93f0702a2adb5f1be93fa8d462d0c2f85747d3a8c9cfeae"
-  }
+    "name": "d0a9cd8fc1161c8dce58f90d8ebef780c88f54267ea7556d8a2cca39d34a3998",
+    "instructions": "400d992e25210080636c941b8093873017fbf0c62e4e60a9b8d1bda9ce018971"
+  },
+  "aliases": ["Hack Squat au traîneau", "traîneau hack squat", "Hack squat"]
 }

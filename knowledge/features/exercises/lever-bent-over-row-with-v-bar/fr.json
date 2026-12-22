@@ -1,5 +1,5 @@
 {
-  "name": "Rowing penché avec barre en V à levier",
+  "name": "Machine de rowing avec appui poitrine (barre en V)",
   "instructions": [
     "Règle la hauteur de l'assise et place-toi face à la machine.",
     "Saisis la barre en V avec une prise en pronation, en te penchant en avant avec le dos à plat et droit et les genoux légèrement fléchis.",
@@ -7,10 +7,11 @@
     "Fais une pause un instant en haut du mouvement, puis relâche lentement la charge jusqu'à revenir à la position de départ."
   ],
   "aliases": [
-    "machine fléchi tirage v barre"
+    "machine fléchi tirage v barre",
+    "Rowing penché avec barre en V à levier"
   ],
   "sourceHash": {
-    "name": "744eb0a05eef2f85c3d62c869439928b58423c15d09a5b8e549fb152a1646e90",
+    "name": "2ea2c2b18e68cbdc46db2d78b333966bbb56f7f204666f386054fc9b6a9f6d8c",
     "instructions": "ffb65798c5fabe223002bc3cf0be2b03f560f10563b5f4b8012b76b935c3e406"
   }
 }

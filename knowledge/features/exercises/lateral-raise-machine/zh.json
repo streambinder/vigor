@@ -7,9 +7,7 @@
     "在动作顶部收紧并短暂保持。",
     "受控地降低，回到起始位置。"
   ],
-  "aliases": [
-    "侧 举 器械"
-  ],
+  "aliases": ["侧 举 器械", "杠杆侧平举", "器械 侧 举"],
   "sourceHash": {
     "name": "2d095797a99538f2414f35bb6af78a7dabf3c6bf3c709be21e05f53105bc76ab",
     "instructions": "2f3256ab2e4b7d0c356628a8317c462375e590a4cec33cc81f26313ffc546c47"

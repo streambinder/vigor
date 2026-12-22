@@ -1,5 +1,5 @@
 {
-  "name": "Croci inverse da seduto alla macchina a leva (presa parallela)",
+  "name": "Macchina per deltoidi posteriori (presa parallela)",
   "instructions": [
     "Regola l'altezza del sedile e posizionati sulla macchina con il petto contro il cuscinetto e i piedi piatti sul pavimento.",
     "Afferra le maniglie con presa parallela, palmi uno di fronte all'altro, e mantieni le braccia leggermente flesse.",
@@ -7,10 +7,11 @@
     "Fai una pausa per un momento al picco di contrazione, poi inspira e torna lentamente alla posizione di partenza, controllando lo stretching nel ritorno."
   ],
   "aliases": [
-    "macchina seduto inverso croce parallelo presa"
+    "macchina seduto inverso croce parallelo presa",
+    "Croci inverse da seduto alla macchina a leva (presa parallela)"
   ],
   "sourceHash": {
-    "name": "11ff722badc3fae36394f004c306fe8c4329748c6aab6e541edcf2237569a9cf",
+    "name": "fe9f23aa61ec951039ac44b8b46aab0e33936f0f9d9cea60a5cd241b31217fca",
     "instructions": "da550ac40cdb58107e7eaba83d1f3cc734addd5e319fda2fbec62b18d604a037"
   }
 }

@@ -536,11 +536,8 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		exerciseModes[ex.ID] = ex.Mode
 		workByID[ex.ID] = ex
 		exercisesByID[ex.ID] = ex
-		for _, eq := range ex.Equipment {
-			if prompt.IsLoadableEquipment(eq) {
-				weightedExercises[ex.ID] = true
-				break
-			}
+		if ex.Loadable {
+			weightedExercises[ex.ID] = true
 		}
 	}
 	for _, ex := range req.WarmupExercises {

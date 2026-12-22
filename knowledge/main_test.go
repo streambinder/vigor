@@ -120,6 +120,21 @@ const fakeExerciseJSON = `{
   "mode": "reps"
 }`
 
+// fakeEquipmentJSON is a minimal equipment vocabulary that passes
+// the cycle 029 catalog validation beside fakeExerciseJSON: one
+// generic entry with ten structured names, no dedicated machines.
+const fakeEquipmentJSON = `[{
+  "id": "fake equipment",
+  "names": {"en": "Fake Equipment", "it": "Attrezzo Finto",
+    "es": "Equipo Inventado", "fr": "Équipement Factice",
+    "de": "Falsches Gerät", "pt": "Equipamento Inventado",
+    "ru": "Фальшивое оборудование", "zh": "假器械",
+    "ja": "偽の器具", "ko": "가짜 장비"},
+  "aliases": ["fake gear"],
+  "dedicated": false,
+  "loadable": false
+}]`
+
 // chdirFeatures moves the test into a scratch directory whose
 // features folder holds the given files (name → content, nested
 // names create their folders); empty content copies the real

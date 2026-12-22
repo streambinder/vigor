@@ -1,22 +1,14 @@
 {
   "id": "dumbbell-elbow-out-lateral-raise",
   "name": "Dumbbell Elbow-Out Lateral Raise",
-  "equipment": [
-    "dumbbells"
-  ],
+  "equipment": ["dumbbell"],
   "type": "free_weights",
   "flags": [],
-  "muscles": [
-    "shoulders"
-  ],
-  "movementPattern": [
-    "Isolation"
-  ],
+  "muscles": ["shoulders"],
+  "movementPattern": ["Isolation"],
   "mechanic": "isolation",
   "force": "push",
-  "primaryMuscles": [
-    "shoulders"
-  ],
+  "primaryMuscles": ["shoulders"],
   "secondaryMuscles": [],
   "instructions": [
     "Stand holding dumbbells with elbows bent at 90 degrees",

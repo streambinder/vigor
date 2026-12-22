@@ -9,9 +9,7 @@
     "Baja hasta que los muslos estén paralelos al suelo o ligeramente por debajo.",
     "Haz una pausa breve en la parte inferior y luego empuja con los talones para volver a la posición inicial."
   ],
-  "aliases": [
-    "smith sentadilla"
-  ],
+  "aliases": ["smith sentadilla", "smith máquina sentadilla"],
   "sourceHash": {
     "name": "3effa4181d2f6330a59027c814bfcacfa18c506882bc5c53811ef387fe99e240",
     "instructions": "4bbabc6fea0ed0b19f97b365ee0c3030b09d70781dde383a09a1512122e53360"

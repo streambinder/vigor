@@ -1,16 +1,14 @@
 {
-  "name": "Shrug à levier",
+  "name": "Machine à shrug",
   "instructions": [
     "Réglez la hauteur de l'assise et placez-vous sur la machine à levier avec le dos contre le coussin.",
     "Saisissez les poignées avec une prise en pronation et gardez les bras tendus.",
     "En gardant le dos droit, haussez les épaules droit vers le haut, vers les oreilles, aussi haut que possible, sans les faire rouler.",
     "Tenez la contraction forte en haut un instant, puis contrôlez la descente en abaissant lentement les épaules jusqu'à la position de départ."
   ],
-  "aliases": [
-    "machine haussement d'épaules"
-  ],
+  "aliases": ["machine haussement d'épaules", "Shrug à levier"],
   "sourceHash": {
-    "name": "e6ff648503ee9373eaf25a292cc125bb6d3c60d03a27ec9cbb42dc4a59b0d438",
+    "name": "a6bf0492cab9ad82298483dd57d0da911181380af9d93fb41f388f9c7dd83309",
     "instructions": "6ad98857a7bc21642caeae6e077242358b3b4bd155a3c546ae90518e0233ceb3"
   }
 }

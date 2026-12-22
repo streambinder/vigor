@@ -1,29 +1,18 @@
 {
   "id": "lever-assisted-chin-up",
-  "name": "Lever Assisted Chin-Up",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Assisted Pull-Up Machine (Chin-Up)",
+  "equipment": ["assisted pull-up machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back",
-    "arms"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back", "arms"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["arms"],
   "instructions": [
     "Adjust the leverage machine to your desired resistance level.",
-    "Stand on the foot platform and grip the handles with an overhand grip, slightly wider than shoulder-width apart.",
+    "Stand on the foot platform and grip the handles with an underhand grip, slightly wider than shoulder-width apart.",
     "Start from a dead hang with your arms fully extended, keeping your body straight.",
     "Engage your back muscles and pull your body up toward the handles, leading with your chest.",
     "Continue pulling until your chin is above the handles.",
@@ -31,5 +20,6 @@
   ],
   "difficulty": 15,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Assisted Standing Chin-Up", "Lever Assisted Chin-Up"]
 }

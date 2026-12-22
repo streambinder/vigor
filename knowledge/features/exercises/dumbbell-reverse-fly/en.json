@@ -1,26 +1,15 @@
 {
   "id": "dumbbell-reverse-fly",
   "name": "Dumbbell Reverse Fly",
-  "equipment": [
-    "dumbbell"
-  ],
+  "equipment": ["dumbbell"],
   "type": "free_weights",
   "flags": [],
-  "muscles": [
-    "shoulders",
-    "back"
-  ],
-  "movementPattern": [
-    "Isolation"
-  ],
+  "muscles": ["shoulders", "back"],
+  "movementPattern": ["Isolation"],
   "mechanic": "isolation",
   "force": "pull",
-  "primaryMuscles": [
-    "shoulders"
-  ],
-  "secondaryMuscles": [
-    "back"
-  ],
+  "primaryMuscles": ["shoulders"],
+  "secondaryMuscles": ["back"],
   "instructions": [
     "Stand with your feet shoulder-width apart and hold a dumbbell in each hand.",
     "Bend your knees slightly and hinge forward at the hips, keeping your back straight.",
@@ -30,5 +19,6 @@
   ],
   "difficulty": 45,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Dumbbell Rear Fly"]
 }

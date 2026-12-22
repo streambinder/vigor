@@ -1,5 +1,5 @@
 {
-  "name": "Calf Press Sdraiato alla Slitta",
+  "name": "Macchina calf press (da sdraiato)",
   "instructions": [
     "Regola la macchina a slitta a un peso comodo",
     "Siediti sulla macchina a slitta con la schiena contro il cuscinetto e i piedi sulla piattaforma",
@@ -10,10 +10,11 @@
     "Ripeti per il numero di ripetizioni desiderato"
   ],
   "aliases": [
-    "slitta sdraiato polpaccio spinta"
+    "slitta sdraiato polpaccio spinta",
+    "Calf Press Sdraiato alla Slitta"
   ],
   "sourceHash": {
-    "name": "4008743ccb641180cb3f1be0bd7c6cfb28e6264c629b044611fe20fc4c73e0a9",
+    "name": "aaf85134a513f4783a4e77d4e204d45eb5e750c5e017a4faca1f953a496c96fb",
     "instructions": "33b7d8cda616486e46b262d1dd35779c6d1072c6b4360615553ec7f8fdc46058"
   }
 }

@@ -1,16 +1,20 @@
 {
   "name": "Traction supination",
   "instructions": [
-    "Suspendez-vous à une barre de traction en dead hang, paumes vers vous, mains écartées à largeur d'épaules et épaules engagées.",
-    "Engagez votre sangle abdominale et tirez vos pectoraux vers la barre, en menant avec vos pectoraux.",
+    "Saisissez la barre de traction en prise supination, mains écartées à largeur d'épaules.",
+    "Suspendez-vous en dead hang, bras complètement tendus et corps droit.",
+    "Engagez les muscles du dos et tirez votre corps vers la barre, en menant avec la poitrine et en tirant les coudes vers le bas et vers l'arrière.",
     "Continuez à tirer jusqu'à ce que votre menton soit au-dessus de la barre.",
-    "Faites une pause un instant en haut, puis contrôlez entièrement la descente en redescendant lentement votre corps jusqu'à la position de départ."
+    "Faites une pause un instant en haut, puis contrôlez la descente en redescendant lentement votre corps jusqu'à la position de départ."
   ],
   "aliases": [
-    "menton haut"
+    "menton haut",
+    "Traction Supination Pure",
+    "Traction en prise inversée",
+    "inversé prise traction haut"
   ],
   "sourceHash": {
     "name": "0f54f3e8b1aef7f793014960da9c3e8f9b2eedddb0256041ba4f04c5d75ff6ec",
-    "instructions": "05fd2d07a4df6bb33632736ff68ccac149298700a332e4c885076fa3450938f9"
+    "instructions": "9a4d3c8d845e115bca3873615eb3ff6a34843c17dd44b1a23aaf63d05eb5344d"
   }
 }

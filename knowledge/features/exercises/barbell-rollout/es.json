@@ -1,16 +1,15 @@
 {
   "name": "Rollout con barra",
   "instructions": [
-    "Arrodíllate sujetando la barra con discos en el suelo",
-    "Rueda la barra hacia adelante extendiendo el cuerpo",
-    "Mantén el core firme y la espalda plana",
-    "Rueda de vuelta a la posición de rodillas"
+    "Arrodíllate en el suelo y sujeta una barra con ambas manos, a la anchura de los hombros",
+    "Rueda la barra hacia adelante extendiendo los brazos y manteniendo el core firme",
+    "Sigue rodando hacia adelante hasta que el cuerpo esté completamente extendido y los brazos estén por encima de la cabeza",
+    "Haz una breve pausa y luego rueda lentamente la barra de vuelta hacia las rodillas manteniendo el control",
+    "Repite el número de repeticiones deseado"
   ],
-  "aliases": [
-    "barra rollout"
-  ],
+  "aliases": ["barra rollout", "barra"],
   "sourceHash": {
     "name": "3a3d8cab1e5ff17b31d34020fc8ac253aa08ca114d417ffcc21a3dcd8ea34054",
-    "instructions": "428aa36c0df69a1eb8a4fefded2b6487adf9eccc932bb1f309da9e11c785e30d"
+    "instructions": "397badcb4044ee380350d22d0f4783bad3d4bff7d3630413812c8800adf7b8e0"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "Langhantel Seitbeugen V. 2",
+  "name": "Langhantel Seitbeugen",
   "instructions": [
     "Stehe mit den Füßen schulterbreit auseinander und halte eine Langhantel mit beiden Händen, die Handflächen nach unten",
     "Halte deinen Rücken gerade und deinen Core während der gesamten Übung angespannt",
@@ -9,7 +9,8 @@
     "Fahre für die gewünschte Anzahl an Wiederholungen abwechselnd mit den Seiten fort"
   ],
   "sourceHash": {
-    "name": "4bc8dbbb13a04e9b8efd760e6fe20a60500bfeaef39fa4f1f1395065f4c8b7c5",
+    "name": "34fba977cd084d0eb72ecf7893eb49f8288442c0b82ba3a52590f60518ff72ed",
     "instructions": "b4fe4824775d9bca0f9af3d68d7fa79605a818426b601adedddc4fd5a4905212"
-  }
+  },
+  "aliases": ["Langhantel Seitbeugen V. 2"]
 }

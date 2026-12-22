@@ -522,13 +522,13 @@ func exerciseCatalogViolations(raw []byte) ([]string, error) {
 }
 
 // TestExerciseCatalogSingleInstructionField guards cycle 026 (R6):
-// every one of the 1,492 catalog records carries non-empty
+// every one of the 1,411 catalog records carries non-empty
 // instructions and no cues key. The merged instruction text is the
 // only exercise guidance field.
 func TestExerciseCatalogSingleInstructionField(t *testing.T) {
 	bundles := loadCatalogBundles(t)
-	if len(bundles) != 1492 {
-		t.Errorf("catalog carries %d exercises, want 1492", len(bundles))
+	if len(bundles) != 1411 {
+		t.Errorf("catalog carries %d exercises, want 1411", len(bundles))
 	}
 	records := make([]json.RawMessage, 0, len(bundles))
 	for _, bundle := range bundles {

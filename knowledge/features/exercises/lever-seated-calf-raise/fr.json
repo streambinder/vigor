@@ -1,16 +1,23 @@
 {
-  "name": "Mollets assis à levier",
+  "name": "Machine à mollets assis",
   "instructions": [
-    "Réglez la hauteur de l'assise de façon à ce que vos genoux soient légèrement fléchis et vos pieds à plat sur le repose-pieds.",
-    "Placez les orteils sur le repose-pieds, les talons pendant au-delà du bord, et saisissez les poignées ou les côtés de l'assise pour la stabilité.",
-    "Poussez dans l'avant des pieds pour lever les talons aussi haut que possible.",
-    "Faites une pause en haut et contractez fort, puis descendez lentement les talons jusqu'à la position de départ pour un étirement complet en bas."
+    "Réglez l'assise de la machine de façon à ce que vos épaules soient alignées avec le coussin du levier.",
+    "Placez les orteils sur la partie inférieure de la plateforme et positionnez vos genoux sous le coussin du levier.",
+    "Saisissez les poignées sur les côtés de l'assise pour la stabilité.",
+    "Poussez le coussin du levier vers le bas en étendant vos chevilles, en levant les talons aussi haut que possible.",
+    "Faites une pause en haut, puis descendez lentement les talons jusqu'à la position de départ.",
+    "Répétez pour le nombre de répétitions souhaité."
   ],
   "aliases": [
-    "machine assis mollet élévation"
+    "machine assis mollet élévation",
+    "Mollets rotatifs à levier",
+    "machine rotatif mollet",
+    "Presse mollets assis à levier",
+    "machine assis mollet développé",
+    "Mollets assis à levier"
   ],
   "sourceHash": {
-    "name": "61bbd3760b646ef34be52d987b577ff7ae51a07f6671f553232586db85c02250",
-    "instructions": "3fde04cb05e03e4d8a9890f2926a43e0b411b46b84738db3e02f81d9c752ab57"
+    "name": "15d6ccd54112b41d5ffa8f7d7922719cf5f12b69b45437d8b411d02da5c13e8b",
+    "instructions": "50825f7e04ab65b690ddc96f24ac2a4139722925049621c64c6f012befc04569"
   }
 }

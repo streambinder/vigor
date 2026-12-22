@@ -1,5 +1,5 @@
 {
-  "name": "Crunch obliqui a pavimento",
+  "name": "Crunch obliquo",
   "instructions": [
     "Sdraiati sulla schiena con ginocchia piegate e piedi piatti sul pavimento.",
     "Posiziona le mani dietro la testa o incrociale sul petto.",
@@ -8,10 +8,12 @@
     "Ripeti dall'altro lato, alternando i lati a ogni ripetizione."
   ],
   "aliases": [
-    "obliquo crunch a terra"
+    "obliquo crunch a terra",
+    "Crunch obliquo V. 2",
+    "Crunch obliqui a pavimento"
   ],
   "sourceHash": {
-    "name": "39d0787881e03d9fd6b92aae6bd9fe1bd601cc50ebca9a7bd2a2d8c1cd10cceb",
+    "name": "ddabdf0fbf359cb520d1a6b38bfeacf4956218c5d2b1e1af8aa8ee5879e30145",
     "instructions": "63cfe3fc333fb6c3f2a5e2b78040f3c1c4ce5e7b31773a8d19589481e50e5539"
   }
 }

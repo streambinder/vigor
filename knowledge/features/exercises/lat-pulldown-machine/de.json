@@ -1,16 +1,19 @@
 {
   "name": "Latzugmaschine",
   "instructions": [
-    "Sitze am Latzug mit fixierten Oberschenkeln und lehne dich leicht nach hinten.",
-    "Ziehe die Stange zur oberen Brust.",
-    "Spanne deine Lats in der unteren Position an.",
-    "Strecke deine Arme kontrolliert."
+    "Stelle die Sitzhöhe ein und setze dich auf die Maschine, mit den Knien unter den Polstern und den Füßen flach auf dem Boden.",
+    "Greife die Griffe im Obergriff, etwas weiter als schulterbreit.",
+    "Sitze aufrecht, lehne dich leicht nach hinten, mit angehobener Brust, zurückgezogenen Schultern und leichtem Hohlkreuz.",
+    "Aktiviere deine Lats und ziehe die Griffe zur oberen Brust, wobei du die Schulterblätter zusammenziehst.",
+    "Halte in der unteren Position inne und spanne deine Lats an, dann lasse die Griffe langsam in die Ausgangsposition zurück."
   ],
   "aliases": [
-    "Lat Latzug Maschine"
+    "Lat Latzug Maschine",
+    "Front-Latzug an der Hebelmaschine",
+    "Maschine vorne Latzug"
   ],
   "sourceHash": {
     "name": "8d3dc959b5b421f13861018d318fb3936adfbed190d148e6d8425cba096c2e6e",
-    "instructions": "5bfaeedf2c18ee39b4476ef6a702ac7b29610730f472b30ca5e514bf7f47f692"
+    "instructions": "7173cba52475b355c3e2ac4ec72786ca09794698234a689964ccddc4a2f22335"
   }
 }

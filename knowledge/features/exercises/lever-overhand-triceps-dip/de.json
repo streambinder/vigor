@@ -1,5 +1,5 @@
 {
-  "name": "Lever Trizeps-Dip im Obergriff",
+  "name": "Sitzende Dip-Maschine (Obergriff)",
   "instructions": [
     "Stelle die Maschine auf die passende Höhe ein und sichere deinen Körper in Position.",
     "Greife die Griffe im Obergriff und positioniere deinen Körper so, dass deine Arme vollständig gestreckt sind.",
@@ -8,10 +8,11 @@
     "Mache eine Pause für einen Moment und drücke dich dann durch Strecken deiner Ellenbogen zurück in die Startposition."
   ],
   "aliases": [
-    "Maschine Obergriff Trizeps Dip"
+    "Maschine Obergriff Trizeps Dip",
+    "Lever Trizeps-Dip im Obergriff"
   ],
   "sourceHash": {
-    "name": "2270980e3966c550efa8247feae32840622ef6c6197f92ed500697111fc15042",
+    "name": "e635c00688a0caa534cdf2e3c01f4e9d8278c1811f22b895f59d6350b02ff542",
     "instructions": "2c88ccb524f480222a9fa1d87f9129a16da138871efb2cdd357c2fe203577df8"
   }
 }

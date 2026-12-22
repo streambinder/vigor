@@ -1,5 +1,5 @@
 {
-  "name": "Barra Fixa Pronada em Pé Assistida",
+  "name": "Máquina de barra fixa pronada assistida (em pé)",
   "instructions": [
     "Ajuste a máquina para o peso e a altura desejados.",
     "Fique em pé de frente para a máquina com os pés afastados na largura dos ombros.",
@@ -9,10 +9,11 @@
     "Abaixe-se lentamente de volta à posição inicial."
   ],
   "aliases": [
-    "assistido em pé puxada cima"
+    "assistido em pé puxada cima",
+    "Barra Fixa Pronada em Pé Assistida"
   ],
   "sourceHash": {
-    "name": "ab53ced08133873e5383f3dc9f1b76c2a1ae1a9719e35f454ec8842392da05d9",
+    "name": "09ac38837bf38695a1646dd0fee7f02361bd0e964677e6a6747db5e635ba0232",
     "instructions": "4f72a25ff2e14e010e9f0c0e94115f36a2a06e385ed8a2cb867fae004bb50e59"
   }
 }

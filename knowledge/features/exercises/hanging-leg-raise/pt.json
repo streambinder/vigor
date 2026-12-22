@@ -2,15 +2,18 @@
   "name": "Elevação de pernas suspenso",
   "instructions": [
     "Pendure-se em uma barra fixa com os braços totalmente estendidos e as palmas das mãos viradas para longe de você.",
-    "Contraia o core e eleve as pernas na frente, mantendo-as retas ou levemente flexionadas.",
-    "Continue elevando até que as pernas fiquem paralelas ao chão ou o mais alto que conseguir confortavelmente, enrolando a pelve para cima no topo.",
-    "Faça uma pausa por um momento no topo, depois abaixe lentamente as pernas com controle, sem balançar."
+    "Contraia o core e eleve as pernas na frente, mantendo-as retas.",
+    "Continue elevando até que as pernas fiquem paralelas ao chão ou o mais alto que conseguir confortavelmente.",
+    "Faça uma pausa por um momento no topo, depois abaixe lentamente as pernas até a posição inicial.",
+    "Repita pelo número desejado de repetições."
   ],
   "aliases": [
-    "pendurado perna elevação"
+    "pendurado perna elevação",
+    "Elevação de Pernas Retas Suspenso",
+    "pendurado reto perna elevação"
   ],
   "sourceHash": {
     "name": "3033c4e8b853e38a648bd1d1525ba11a198a77529c8e3f346699b77b738ab792",
-    "instructions": "25ef0855c32138c6941520cf31ea71737043ed5c1ea10a7408323c257c592681"
+    "instructions": "a37c6107596c131b5262e045256304237f5ddb6f761aa3f17f6f1a75092a690c"
   }
 }

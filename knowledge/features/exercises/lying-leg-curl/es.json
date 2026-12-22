@@ -1,16 +1,21 @@
 {
-  "name": "Curl femoral tumbado",
+  "name": "Máquina de curl femoral tumbado",
   "instructions": [
-    "Túmbate boca abajo con los tobillos bajo la almohadilla.",
-    "Lleva los talones hacia los glúteos sin balancear el peso.",
-    "Mantén las caderas abajo durante todo el movimiento y aprieta en la parte superior.",
-    "Baja con control."
+    "Ajusta la máquina a tu cuerpo y selecciona el peso deseado.",
+    "Túmbate boca abajo en la máquina con las piernas rectas y los talones contra la palanca acolchada.",
+    "Agarra las manijas o los lados de la máquina para mayor estabilidad.",
+    "Manteniendo la parte superior del cuerpo quieta y las caderas sobre la almohadilla, exhala y lleva las piernas hacia arriba lo máximo posible sin balancear el peso.",
+    "Mantén la posición contraída durante una breve pausa mientras aprietas los isquiotibiales.",
+    "Inhala y baja lentamente la palanca hasta la posición inicial."
   ],
   "aliases": [
-    "tumbado pierna curl"
+    "tumbado pierna curl",
+    "Curl femoral tumbado en máquina de palanca",
+    "máquina tumbado pierna curl",
+    "Curl femoral tumbado"
   ],
   "sourceHash": {
-    "name": "c505f766a5373375057d6c5dae9cf0f544d19b8be41b3ab1b6ce704e75905097",
-    "instructions": "f2f277229b9577ca9c1505c2f2af4377f6b155ab6d595e5c14fb3ac5853c4253"
+    "name": "5144ee822785f4b4a04f5cf269feaeb5a3ea5c6fe62f31160faf4283d815625e",
+    "instructions": "85830d6a1df0c715213e6b9658e9047dfea26dca7460d33d8b45a8ef17979d46"
   }
 }

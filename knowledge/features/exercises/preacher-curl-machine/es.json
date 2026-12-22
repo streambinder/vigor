@@ -1,16 +1,19 @@
 {
   "name": "Máquina de curl Scott",
   "instructions": [
-    "Siéntate con los brazos apoyados en la almohadilla Scott.",
-    "Haz curl con los agarres hacia los hombros sin balancear el peso.",
-    "Aprieta los bíceps arriba.",
-    "Baja los agarres con control."
+    "Ajusta la altura del asiento y colócate en la máquina de palanca.",
+    "Apoya los brazos en la almohadilla, mantén la espalda recta y los codos en la almohadilla, y agarra las asas con agarre supino.",
+    "Exhala y haz curl con los antebrazos hacia los brazos sin balancear el peso, contrayendo los bíceps.",
+    "Haz una pausa por un momento en la parte alta del movimiento, apretando los bíceps.",
+    "Inhala y baja lentamente las asas de vuelta a la posición inicial."
   ],
   "aliases": [
-    "preacher curl máquina"
+    "preacher curl máquina",
+    "Curl Scott en máquina de palanca",
+    "máquina preacher curl"
   ],
   "sourceHash": {
     "name": "17e6b5f1f5fe8fbcaf15c060c53dc7a77d330f69368f41d5a443c8dabfa41d1d",
-    "instructions": "6b9e4115c4f76e33f6523bf3998b1be48580c22fd336a7e02c9eae59c02929c9"
+    "instructions": "18642b754959a058b09a1012483e992ce526801b1fe0a7e49fe35cb137bdc99c"
   }
 }

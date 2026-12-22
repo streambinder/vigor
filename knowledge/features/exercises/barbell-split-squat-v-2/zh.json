@@ -1,5 +1,5 @@
 {
-  "name": "杠铃分腿蹲 V. 2",
+  "name": "杠铃分腿蹲",
   "instructions": [
     "双脚与肩同宽站立，杠铃置于上背部，挺胸，核心收紧。",
     "右脚向前迈出一大步，保持躯干直立。",
@@ -8,7 +8,8 @@
     "左腿在前重复。"
   ],
   "sourceHash": {
-    "name": "169b2db0433e4fb66ef14d7bea82cc105d1c7706e77d5c2f7cfe35f0e3852c6e",
+    "name": "30d9959072e374b09457928bba75dd711ed198e52859b7aaf1386c6a2cfafa2c",
     "instructions": "3996856c3faa57029b1b07df8828782ce190db3fcd53fb25881ebb3451636d30"
-  }
+  },
+  "aliases": ["杠铃分腿蹲 V. 2"]
 }

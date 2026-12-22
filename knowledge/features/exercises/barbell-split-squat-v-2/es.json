@@ -1,5 +1,5 @@
 {
-  "name": "Sentadilla dividida con barra V. 2",
+  "name": "Sentadilla dividida con barra",
   "instructions": [
     "Colócate de pie con los pies a la anchura de los hombros, sujetando una barra sobre la parte superior de la espalda, pecho erguido y core activado.",
     "Da un paso grande hacia adelante con el pie derecho, manteniendo el torso erguido.",
@@ -8,7 +8,8 @@
     "Repite con la pierna izquierda hacia adelante."
   ],
   "sourceHash": {
-    "name": "169b2db0433e4fb66ef14d7bea82cc105d1c7706e77d5c2f7cfe35f0e3852c6e",
+    "name": "30d9959072e374b09457928bba75dd711ed198e52859b7aaf1386c6a2cfafa2c",
     "instructions": "3996856c3faa57029b1b07df8828782ce190db3fcd53fb25881ebb3451636d30"
-  }
+  },
+  "aliases": ["Sentadilla dividida con barra V. 2"]
 }

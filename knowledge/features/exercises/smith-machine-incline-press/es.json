@@ -1,16 +1,19 @@
 {
   "name": "Press inclinado en máquina Smith",
   "instructions": [
-    "Coloca el banco inclinado bajo la máquina Smith",
-    "Baja la barra al pecho superior",
-    "Empuja la barra hasta el bloqueo",
-    "Baja con control"
+    "Ajusta el banco a una inclinación de 30-45 grados.",
+    "Siéntate en el banco con los omóplatos retraídos, la espalda plana contra el respaldo y los pies firmemente apoyados en el suelo.",
+    "Agarra la barra con un agarre prono ligeramente más ancho que los hombros.",
+    "Desengancha la barra y bájala lentamente hacia el pecho superior, manteniendo los codos ligeramente pegados a 45 grados.",
+    "Haz una pausa breve abajo y luego empuja con el pecho para volver a subir la barra a la posición inicial, extendiendo completamente los brazos."
   ],
   "aliases": [
-    "smith máquina inclinado press"
+    "smith máquina inclinado press",
+    "Press de banca inclinado en máquina Smith",
+    "smith inclinado banco press"
   ],
   "sourceHash": {
     "name": "bdb22f8bc4eff646c14ae78b540ca4b7ca0c580d515b9ba5df07ee596db78bfa",
-    "instructions": "2ef86432ed5e93458146fe66872cbd6a016e92fa585426c01002c8685107f5cf"
+    "instructions": "c09287f8fb5b8c1e55d7b690e6ce64c5e24a46f1911df08f17d9413033982f62"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "Mesa flexora deitado dois-um na alavanca",
+  "name": "Mesa flexora deitado (dois-um)",
   "instructions": [
     "Ajuste a máquina ao seu corpo e sente-se nela com as costas contra o encosto.",
     "Coloque as pernas na almofada da alavanca, logo acima dos tornozelos, e segure as manoplas nas laterais da máquina para apoio.",
@@ -7,10 +7,11 @@
     "Faça uma pausa por um momento no topo, contraindo, depois inspire e abaixe lentamente as pernas de volta à posição inicial."
   ],
   "aliases": [
-    "máquina deitado dois um perna rosca"
+    "máquina deitado dois um perna rosca",
+    "Mesa flexora deitado dois-um na alavanca"
   ],
   "sourceHash": {
-    "name": "03a110b07dfe5e9511b5a4cca5b496c437cb250a017d9a448974fa01d422d569",
+    "name": "fe31aec9f7f77af4c54026fbfff00643a2a1e63817261ecd2762cb48b171a5b5",
     "instructions": "1155fb73dd1833ce931287b4d397679d77f6adf77121ad16df160bb9c55360c5"
   }
 }

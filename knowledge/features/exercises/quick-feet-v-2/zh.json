@@ -1,5 +1,5 @@
 {
-  "name": "快速脚步 V. 2",
+  "name": "快速脚步",
   "instructions": [
     "站立，双脚与肩同宽，手臂位于身体两侧",
     "开始快速上下移动双脚，就像原地跑步一样",
@@ -7,7 +7,8 @@
     "持续目标时长或目标次数"
   ],
   "sourceHash": {
-    "name": "32e6976a8df6f726c850b890d42d3ead9014495b5618cda2cd8c23a35954cd41",
+    "name": "7f761d20998110abe41c4e89cbe6f786d767c9a7fa86c8357cf219fcd8c0ffbc",
     "instructions": "270306fef05f02352bd4b459526d92c06bb976abb1962b896f21540f385ce0c9"
-  }
+  },
+  "aliases": ["快速脚步 V. 2"]
 }

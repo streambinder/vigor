@@ -1,26 +1,15 @@
 {
   "id": "sled-45-leg-press-side-pov",
-  "name": "Sled 45° Leg Press (Side Pov)",
-  "equipment": [
-    "sled machine"
-  ],
+  "name": "Leg Press Machine",
+  "equipment": ["leg press machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "legs",
-    "glutes"
-  ],
-  "movementPattern": [
-    "Squat"
-  ],
+  "muscles": ["legs", "glutes"],
+  "movementPattern": ["Squat"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "legs"
-  ],
-  "secondaryMuscles": [
-    "glutes"
-  ],
+  "primaryMuscles": ["legs"],
+  "secondaryMuscles": ["glutes"],
   "instructions": [
     "Adjust the seat of the sled machine so your knees are at a 90-degree angle when your feet are on the footplate.",
     "Sit with your back flat and lower back against the backrest, feet shoulder-width apart on the footplate.",
@@ -30,5 +19,6 @@
   ],
   "difficulty": 45,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Sled 45° Leg Press (Side Pov)"]
 }

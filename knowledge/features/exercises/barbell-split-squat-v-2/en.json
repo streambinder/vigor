@@ -1,28 +1,15 @@
 {
   "id": "barbell-split-squat-v-2",
-  "name": "Barbell Split Squat V. 2",
-  "equipment": [
-    "barbell"
-  ],
+  "name": "Barbell Split Squat",
+  "equipment": ["barbell"],
   "type": "free_weights",
-  "flags": [
-    "unilateral"
-  ],
-  "muscles": [
-    "legs",
-    "glutes"
-  ],
-  "movementPattern": [
-    "Lunge"
-  ],
+  "flags": ["unilateral"],
+  "muscles": ["legs", "glutes"],
+  "movementPattern": ["Lunge"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "legs"
-  ],
-  "secondaryMuscles": [
-    "glutes"
-  ],
+  "primaryMuscles": ["legs"],
+  "secondaryMuscles": ["glutes"],
   "instructions": [
     "Stand with your feet shoulder-width apart, holding a barbell across your upper back, chest up and core braced.",
     "Take a large step forward with your right foot, keeping your torso upright.",
@@ -32,5 +19,6 @@
   ],
   "difficulty": 45,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Barbell Split Squat V. 2"]
 }

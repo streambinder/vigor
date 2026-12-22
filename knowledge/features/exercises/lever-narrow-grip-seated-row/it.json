@@ -1,5 +1,5 @@
 {
-  "name": "Rematore da seduto a presa stretta a leva",
+  "name": "Macchina per rematore da seduto (presa stretta)",
   "instructions": [
     "Regola l'altezza del sedile e i poggiapiedi per garantire una forma corretta.",
     "Siediti sulla macchina con i piedi piatti sui poggiapiedi e le ginocchia leggermente flesse.",
@@ -10,10 +10,11 @@
     "Rilascia lentamente le maniglie con controllo e torna alla posizione di partenza."
   ],
   "aliases": [
-    "macchina stretto presa seduto rematore"
+    "macchina stretto presa seduto rematore",
+    "Rematore da seduto a presa stretta a leva"
   ],
   "sourceHash": {
-    "name": "d8cf55696cdcffa09d7aa1158facf6aeee7f995607a89c4d69ef1c4c689dbe12",
+    "name": "9a354cb453690ed0cb5d199fc1ceba4f950a97739ccde7b80a42ed0d5db6519b",
     "instructions": "f6912fedc5ae23092a5b153290e47a6cdb2a220ca3c848e41594f662a436283e"
   }
 }

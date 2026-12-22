@@ -1,17 +1,16 @@
 {
   "name": "Ab Wheel Rollout",
   "instructions": [
-    "Knie dich auf den Boden und greife die Griffe des Bauchrollers mit beiden Händen, positioniere das Rad direkt unter deinen Schultern.",
-    "Spanne deinen Core an und rolle das Rad langsam nach vorne, strecke deinen Körper.",
-    "Halte deinen Rücken flach und lasse deinen Rücken oder deine Hüften nicht durchhängen.",
-    "Rolle so weit aus, wie du kontrollieren kannst, während du einen flachen Rücken beibehältst.",
-    "Spanne deine Abs an, um das Rad zurück zur Startposition zu ziehen."
+    "Knie dich auf den Boden und stelle den Bauchroller vor dich.",
+    "Lege deine Hände auf die Griffe des Bauchrollers und strecke deine Arme gerade vor dir aus.",
+    "Spanne deinen Core an und rolle das Rad langsam nach vorne, halte dabei deinen Rücken gerade und deine Abs angespannt.",
+    "Rolle weiter nach vorne, bis dein Körper vollständig gestreckt ist und deine Arme über dem Kopf sind.",
+    "Halte kurz inne und rolle das Rad dann langsam zurück zu deinen Knien, behalte dabei die Kontrolle und halte deine Abs angespannt.",
+    "Wiederhole dies für die gewünschte Anzahl an Wiederholungen."
   ],
-  "aliases": [
-    "Bauch Rad rollout"
-  ],
+  "aliases": ["Bauch Rad rollout", "Rollout mit dem Bauchroller", "Rad"],
   "sourceHash": {
     "name": "da01a81337f075700a5183d5aef1759ce967a4a213fadbe8dcc9ab17f9365f17",
-    "instructions": "59b767b0ed26f11a27e2b9a407b3b3273078e71c4c245b488e6cceecb9f89e53"
+    "instructions": "02be3ff1a8af71062420c42a22aeb4088ea114bf8dc6aae2c216d451a5dd5e9e"
   }
 }

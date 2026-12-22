@@ -1,5 +1,5 @@
 {
-  "name": "Curl per bicipiti a leva",
+  "name": "Macchina curl per bicipiti",
   "instructions": [
     "Regola l'altezza del sedile e siediti sulla macchina con la schiena contro il cuscinetto.",
     "Afferra le maniglie con una presa supina, palmi rivolti in alto, mantenendo i gomiti bloccati vicino ai fianchi.",
@@ -7,11 +7,9 @@
     "Fai una pausa nella posizione alta e contrai i bicipiti.",
     "Inspira e abbassa lentamente le maniglie tornando alla posizione di partenza, distendendo completamente le braccia."
   ],
-  "aliases": [
-    "macchina bicipiti curl"
-  ],
+  "aliases": ["macchina bicipiti curl", "Curl per bicipiti a leva"],
   "sourceHash": {
-    "name": "c9d101862369a386e4ee1a717db9264a29246a4ae4d1c2d25b0b442753c6d78e",
+    "name": "647a982d21437def4e752bc8344167e4c2eb030bc2ec1a82e72bb6d917c5b03b",
     "instructions": "d009d56a2cfecdcfc23c5f4006d584faf0cbe2962b9d355595de2aa37bc34915"
   }
 }

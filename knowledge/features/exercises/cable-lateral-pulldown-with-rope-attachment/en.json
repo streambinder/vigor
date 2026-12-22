@@ -1,26 +1,15 @@
 {
   "id": "cable-lateral-pulldown-with-rope-attachment",
   "name": "Cable Lateral Pulldown (With Rope Attachment)",
-  "equipment": [
-    "cable"
-  ],
+  "equipment": ["cable lat pulldown machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back",
-    "arms"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back", "arms"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["arms"],
   "instructions": [
     "Attach a rope attachment to the cable machine at a high position.",
     "Stand facing the machine with your feet shoulder-width apart.",

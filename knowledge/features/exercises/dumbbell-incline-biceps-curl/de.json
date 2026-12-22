@@ -1,17 +1,20 @@
 {
   "name": "Bizepscurl auf der Schrägbank mit Kurzhanteln",
   "instructions": [
-    "Setze dich auf eine Schrägbank, mit einer Kurzhantel in jeder Hand, die Handflächen nach vorne gerichtet, und lasse deine Arme gerade nach unten hängen, vollständig gestreckt.",
-    "Halte deine Oberarme und Ellenbogen still, atme aus und curle die Gewichte, während du deinen Bizeps kontrahierst.",
+    "Stelle eine Schrägbank auf 45 Grad ein und setze dich mit einer Kurzhantel in jeder Hand darauf, die Handflächen nach vorne gerichtet.",
+    "Lege deine Oberarme auf die Schrägbank und lasse deine Ellenbogen nach unten hängen, wobei du deine Arme vollständig streckst.",
+    "Halte deine Oberarme still, atme aus und curle die Gewichte, ohne sie zu schwingen, während du deinen Bizeps kontrahierst.",
     "Hebe die Kurzhanteln weiter an, bis dein Bizeps vollständig kontrahiert ist und die Kurzhanteln auf Schulterhöhe sind.",
     "Halte die kontrahierte Position für eine kurze Pause, während du deinen Bizeps anspannst.",
-    "Atme ein und senke die Kurzhanteln langsam zur Startposition zurück ab, wobei du die negative Phase kontrollierst."
+    "Atme ein und senke die Kurzhanteln langsam zur Startposition zurück ab."
   ],
   "aliases": [
-    "Kurzhantel schräg Bizeps Curl"
+    "Kurzhantel schräg Bizeps Curl",
+    "Schrägbankcurl mit Kurzhanteln",
+    "Kurzhantel schräg Curl"
   ],
   "sourceHash": {
     "name": "ed45ebda7de88017f9c96ef973ecff584492db2e6bf61968b8c5409ac0ed18d1",
-    "instructions": "eb77d4dcbc073a96f732f5fa7c77a711eb0e2ac1d219239469565b5a63de7ac5"
+    "instructions": "7bddf59ada1232d27a1799821b1f59aa22f46c710cad227ae311a8d4749ed292"
   }
 }

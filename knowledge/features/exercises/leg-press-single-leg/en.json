@@ -1,28 +1,15 @@
 {
   "id": "leg-press-single-leg",
-  "name": "Leg Press Single Leg",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Leg Press Machine (Single Leg)",
+  "equipment": ["leg press machine"],
   "type": "machines_cables",
-  "flags": [
-    "unilateral"
-  ],
-  "muscles": [
-    "legs",
-    "glutes"
-  ],
-  "movementPattern": [
-    "Squat"
-  ],
+  "flags": ["unilateral"],
+  "muscles": ["legs", "glutes"],
+  "movementPattern": ["Squat"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "legs"
-  ],
-  "secondaryMuscles": [
-    "glutes"
-  ],
+  "primaryMuscles": ["legs"],
+  "secondaryMuscles": ["glutes"],
   "instructions": [
     "Sit in the leg press with one foot on the platform and your lower back against the pad.",
     "Lower the weight by bending your knee, pushing the knee out.",
@@ -31,5 +18,6 @@
   ],
   "difficulty": 50,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Leg Press Single Leg"]
 }

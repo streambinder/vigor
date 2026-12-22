@@ -1,5 +1,5 @@
 {
-  "name": "Lat machine con presa inversa",
+  "name": "Lat machine (presa inversa)",
   "instructions": [
     "Regola l'altezza del sedile e posizionati con le ginocchia sotto i cuscinetti e i piedi piatti sul pavimento.",
     "Afferra le maniglie con presa supina, leggermente più larga della larghezza spalle.",
@@ -8,10 +8,13 @@
     "Fai una pausa in basso e contrai i dorsali, poi rilascia lentamente le maniglie tornando alla posizione di partenza."
   ],
   "aliases": [
-    "inverso presa macchina dorsale pulldown"
+    "inverso presa macchina dorsale pulldown",
+    "Lat machine a leva con presa inversa",
+    "macchina inverso presa laterale pulldown",
+    "Lat machine con presa inversa"
   ],
   "sourceHash": {
-    "name": "64515a9a97c3ec0ed29673b3a91c95adc2bba82fc092db3a1c243abb3b58bd33",
+    "name": "3f389de0d17447a96b80d946cd724e43aef235e09734781fd553e0f3b0391634",
     "instructions": "f802f82dac2f809d4c38870ab9bab33841bd1e32cff0eb004d186412cba04d9e"
   }
 }

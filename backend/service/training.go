@@ -595,6 +595,10 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		for _, row := range recentActivityRows {
 			recentExerciseIDs = append(recentExerciseIDs, row.ExerciseID)
 		}
+		// A removed duplicate done recently excludes its survivor
+		// (cycle 029 merge map), or the same movement re-enters
+		// the pool under the surviving name.
+		recentExerciseIDs = database.ResolveExerciseIDs(recentExerciseIDs)
 	}
 
 	// an explicit program retrieves its own pool: the named movements drive the
@@ -669,7 +673,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			if err := database.Knowledge.Where("id IN ?", ids).Find(&elementCatalog).Error; err != nil {
 				return nil, err
 			}
-			workExercises = injectElementExercises(workExercises, elementCatalog, equipmentIDs)
+			workExercises = injectElementExercises(workExercises, elementCatalog, database.ExpandDeclaredEquipment(equipmentIDs))
 		}
 	}
 
@@ -712,7 +716,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 	// strip weight modifier from LLM input — it's auto-attached post-generation
 	llmModifiers := stripWeightModifier(modifiers)
 
-	favoriteExercises, err := rag.RetrieveFavoriteExercises(allFavoriteExercises)
+	favoriteExercises, err := rag.RetrieveFavoriteExercises(database.ResolveExerciseIDs(allFavoriteExercises))
 	if err != nil {
 		return nil, err
 	}
@@ -724,6 +728,9 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 	for _, eq := range favoriteEquipment {
 		favoriteEquipmentIDs = append(favoriteEquipmentIDs, eq.ID)
 	}
+	// A favorite generic parent covers its dedicated children
+	// (cycle 029 footprint expansion).
+	favoriteEquipmentIDs = database.ExpandDeclaredEquipment(favoriteEquipmentIDs)
 
 	var knowledge llm.NodeKnowledge
 	var tracker *llm.KnowledgeTracker
@@ -795,11 +802,8 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 	for _, e := range workExercises {
 		allExerciseIDs = append(allExerciseIDs, e.ID)
 		exerciseModes[e.ID] = e.Mode
-		for _, eq := range e.Equipment {
-			if LoadableEquipment[eq] {
-				weightedExerciseIDs[e.ID] = true
-				break
-			}
+		if e.Loadable {
+			weightedExerciseIDs[e.ID] = true
 		}
 	}
 	for _, e := range warmupExercises {
@@ -1071,7 +1075,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			DurationMinutes:         duration,
 			Training:                training,
 			Exercises:               judgeExercises,
-			EquipmentIDs:            equipmentIDs,
+			EquipmentIDs:            database.ExpandDeclaredEquipment(equipmentIDs),
 			Elements:                elements,
 			Conflicts:               conflicts,
 			DecisionReasons:         decisionReasons,
@@ -1604,10 +1608,7 @@ func recordUserProficiencies(training *model.Training, userID uuid.UUID, activit
 	if err := database.Knowledge.Find(&allExercises).Error; err != nil {
 		return err
 	}
-	exerciseMap := make(map[string]*model.Exercise, len(allExercises))
-	for i := range allExercises {
-		exerciseMap[allExercises[i].ID] = &allExercises[i]
-	}
+	exerciseMap := exerciseMapWithMerges(allExercises)
 
 	var allModifiers []model.Modifier
 	if err := database.Knowledge.Find(&allModifiers).Error; err != nil {
@@ -1755,10 +1756,17 @@ func mergeSelectedExerciseEquipment(training *model.Training, equipmentIDs []str
 		log.Warn().Err(err).Msg("equipment coverage: failed to load selected exercises")
 		return equipmentIDs
 	}
+	// A dedicated machine covered by its declared generic parent
+	// is not missing gear (cycle 029 footprint): the declared list
+	// stays as declared.
+	parents := map[string]string{}
+	if catalog, err := database.EquipmentCatalog(); err == nil {
+		parents = model.EquipmentParents(catalog)
+	}
 	merged := append([]string{}, equipmentIDs...)
 	for _, ex := range exercises {
 		for _, eq := range ex.Equipment {
-			if !declared[eq] {
+			if !declared[eq] && !declared[parents[eq]] {
 				declared[eq] = true
 				merged = append(merged, eq)
 				log.Debug().Str("exercise", ex.ID).Str("equipment", eq).Msg("equipment coverage: merged undeclared gear")

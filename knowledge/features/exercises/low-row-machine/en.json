@@ -1,22 +1,14 @@
 {
   "id": "low-row-machine",
   "name": "Low Row Machine",
-  "equipment": [
-    "leverage machine"
-  ],
+  "equipment": ["low row machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
+  "primaryMuscles": ["back"],
   "secondaryMuscles": [],
   "instructions": [
     "Sit at the chest-supported low row with your chest tall.",

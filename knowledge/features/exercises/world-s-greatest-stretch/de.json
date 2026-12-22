@@ -1,13 +1,16 @@
 {
   "name": "World's Greatest Stretch",
   "instructions": [
-    "Beginne in der Ausfallschritt-Position mit den Händen auf dem Boden",
-    "Drehe den Oberkörper und öffne einen Arm zur Decke",
-    "Halte die Position und führe die Hand zum Boden zurück",
-    "Mache einen Schritt nach vorne und wiederhole auf der anderen Seite"
+    "Beginne in der Ausfallschritt-Position mit dem rechten Fuß vorne und dem linken Fuß hinten",
+    "Setze die Hände auf den Boden auf beiden Seiten des rechten Fußes",
+    "Senke das linke Knie zum Boden und strecke das rechte Bein, wobei der rechte Fuß flach auf dem Boden bleibt",
+    "Drehe den Oberkörper nach rechts und strecke den rechten Arm zur Decke",
+    "Halte die Position für einige Sekunden und kehre dann in die Ausgangsposition zurück",
+    "Wechsle die Seite und wiederhole die Dehnung mit dem linken Fuß vorne"
   ],
   "sourceHash": {
     "name": "5b7a7db2e0aa2973ef0e82f4d0d8f4c8f30d4887b3600ffed2d43cebb4db9714",
-    "instructions": "12553f748448aee2eedc16a074db80f0903d8477686dffbaf22a31fd9cbc390b"
-  }
+    "instructions": "df370d3a2c6c42cd88b4adb1032b49c548c9393696fab742a52d603dd326326e"
+  },
+  "aliases": ["World Greatest Stretch", "Welt größte Dehnung"]
 }

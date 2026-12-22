@@ -1,16 +1,14 @@
 {
-  "name": "Maschine Innere Brustpresse",
+  "name": "Brustpressenmaschine (innere Brust)",
   "instructions": [
     "Stelle die Sitzhöhe ein und positioniere dich auf der Maschine mit flachem Rücken gegen das Polster und zurückgezogenen Schulterblättern.",
     "Greife die Griffe im Obergriff und positioniere deine Ellenbogen in einem 90-Grad-Winkel.",
     "Drücke die Griffe durch deine Brust nach vorne, bis deine Arme vollständig gestreckt sind, und atme während der Bewegung aus.",
     "Mache am Ende der Bewegung eine Pause, kehre dann langsam zur Startposition zurück und atme dabei ein."
   ],
-  "aliases": [
-    "Maschine innen Brust Drücken"
-  ],
+  "aliases": ["Maschine innen Brust Drücken", "Maschine Innere Brustpresse"],
   "sourceHash": {
-    "name": "d17ad0e9eef579c0821cd7a80bba853c6855a17c26c3ee4ee25d310e69a5a2cb",
+    "name": "30143c2c2145fd26f5909e733d0b16a134c97d211f9788d47fef3388cb9c4eff",
     "instructions": "e3648952af2d1a41f86c323693ab81062656b6d774ea86a49b68bec99b5f2c7b"
   }
 }

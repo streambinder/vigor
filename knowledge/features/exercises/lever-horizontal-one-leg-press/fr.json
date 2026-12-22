@@ -1,5 +1,5 @@
 {
-  "name": "Presse à cuisses horizontale à une jambe à levier",
+  "name": "Presse à cuisses (horizontale à une jambe)",
   "instructions": [
     "Réglez l'assise de façon à ce que les genoux soient à un angle de 90 degrés lorsque les pieds sont sur le repose-pieds.",
     "Asseyez-vous avec les lombaires contre le coussin et les pieds écartés à largeur d'épaules sur le repose-pieds, en tenant les poignées ou les côtés pour la stabilité.",
@@ -8,10 +8,11 @@
     "Changez de jambe et répétez."
   ],
   "aliases": [
-    "machine horizontal un jambe développé"
+    "machine horizontal un jambe développé",
+    "Presse à cuisses horizontale à une jambe à levier"
   ],
   "sourceHash": {
-    "name": "4f08ef2ab698c8a626bd529c28c30bd549d6003ce15bce41e589e1de3a373479",
+    "name": "53e889c274fae82f94ab576adecfb7a61016225561b774614b4c95fdc80c67cd",
     "instructions": "3d733a4bf4ca836915d9b56e2d6724b84472684bf808a4700d1d14a1e0176f31"
   }
 }

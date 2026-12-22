@@ -1,5 +1,5 @@
 {
-  "name": "Extensão de tríceps na máquina de alavanca",
+  "name": "Máquina de extensão de tríceps",
   "instructions": [
     "Ajuste a altura do assento e posicione-se na máquina com as costas contra a almofada.",
     "Segure as manoplas com pegada por cima e estenda totalmente os braços na frente.",
@@ -7,10 +7,11 @@
     "Faça uma pausa por um momento na parte inferior, depois empurre as manoplas de volta para cima até a posição inicial estendendo os braços, contraindo os tríceps na extensão total."
   ],
   "aliases": [
-    "máquina tríceps extensão"
+    "máquina tríceps extensão",
+    "Extensão de tríceps na máquina de alavanca"
   ],
   "sourceHash": {
-    "name": "87c6d8d7390d09f0ce1ad1425e72997198aa774b579341bbd03065beb52882ee",
+    "name": "c9b66e262305ef50230923a5ac10ea1877f4fb1df7789a9d23dc30bd3856c6b8",
     "instructions": "bdc94253e38b068fd6d6c06b4671712929cc58be8302df66eeb03133af013cd4"
   }
 }

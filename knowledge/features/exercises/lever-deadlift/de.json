@@ -1,5 +1,5 @@
 {
-  "name": "Hebel-Kreuzheben",
+  "name": "Kreuzheben-Maschine",
   "instructions": [
     "Stelle die Sitzhöhe und Fußplattform auf deine gewünschte Position ein.",
     "Sitze auf der Maschine mit deinem Rücken gegen das Polster und deinen Füßen flach auf der Fußplattform.",
@@ -8,11 +8,9 @@
     "Strecke deine Hüften an der oberen Position der Bewegung vollständig und spanne deine Glutes an.",
     "Senke das Gewicht kontrolliert wieder ab und halte die Spannung auf deinen Glutes und Hamstrings."
   ],
-  "aliases": [
-    "Maschine Kreuzheben"
-  ],
+  "aliases": ["Maschine Kreuzheben", "Hebel-Kreuzheben"],
   "sourceHash": {
-    "name": "9d1f316e8fdde2649331e62035de8959ce36f7752a3143e474f4ddb59ec9bb2c",
+    "name": "a375a1afedc2cba1525d4d356a29e14cc816daae7f9f1e9480eb0fd840421ba7",
     "instructions": "88bca4d6db449959911abb03ace7ee0ae0c14bd947591278e0e6431673b91147"
   }
 }

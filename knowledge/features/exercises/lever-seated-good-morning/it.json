@@ -1,5 +1,5 @@
 {
-  "name": "Good morning da seduto a leva",
+  "name": "Macchina per good morning da seduto",
   "instructions": [
     "Regola l'altezza del sedile in modo che le anche siano leggermente più alte delle ginocchia.",
     "Siediti sulla macchina con la schiena contro il cuscinetto e i piedi piatti sui poggiapiedi.",
@@ -7,11 +7,9 @@
     "Mantenendo la schiena dritta, inclinati lentamente in avanti dalle anche finché la parte superiore del corpo non è parallela al suolo.",
     "Fai una pausa per un momento, quindi torna lentamente alla posizione di partenza spingendo attraverso i glutei e i femorali."
   ],
-  "aliases": [
-    "macchina seduto good morning"
-  ],
+  "aliases": ["macchina seduto good morning", "Good morning da seduto a leva"],
   "sourceHash": {
-    "name": "5894074f72d6caa17a45d3e16c22865cd1e4b3650588800d2e5b17dcdaf49097",
+    "name": "b1723bbfd8496d13a7c3784b71579ce1044162a6df5eb9f1fe6170e8ea698d80",
     "instructions": "676556485a661a297add3a80f1ddacef5451ec3deb40e5db6e0df52bf915feaf"
   }
 }

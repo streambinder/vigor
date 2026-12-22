@@ -1,16 +1,20 @@
 {
-  "name": "Iperestensione inversa",
+  "name": "Macchina per iperestensione inversa",
   "instructions": [
-    "Sdraiati a faccia in giù sulla macchina per iperestensione inversa",
-    "Tieni le maniglie e fai oscillare le gambe indietro e in alto",
-    "Contrai i glutei in alto",
-    "Abbassa in modo controllato"
+    "Regola la macchina leverage in base al tuo corpo e blocca i piedi nei cuscinetti.",
+    "Sdraiati a faccia in giù sulla macchina con la parte superiore del corpo fuori dal bordo, le anche appoggiate al cuscinetto e il collo in posizione neutra.",
+    "Incrocia le braccia sul petto o mettile dietro la testa.",
+    "Attiva glutei e ischiocrurali e fletti le anche per sollevare le gambe verso l'alto finché non sono parallele al suolo, senza iperestendere.",
+    "Fermati in alto contraendo i glutei, poi abbassa lentamente le gambe fino alla posizione di partenza."
   ],
   "aliases": [
-    "inverso iper"
+    "inverso iper",
+    "Iperestensione inversa a leva",
+    "macchina inverso iperestensione",
+    "Iperestensione inversa"
   ],
   "sourceHash": {
-    "name": "b14bc593100d8db1c474ca09b204f5b4f36f2da29cc9a8f83b55679a18fc6fd6",
-    "instructions": "3d12fce57e2d39da463bf039e67fac393275a522d21cd75e1eedcd1ea5718f3e"
+    "name": "f16ba4e1db217813cccd2cae4330cc4904e29ad8b7de200144cd3e43844c66dc",
+    "instructions": "7bda698d32be2a21013fbbaa9d75a90d80ef399fe6063a8c8fc65f571bb3ebee"
   }
 }

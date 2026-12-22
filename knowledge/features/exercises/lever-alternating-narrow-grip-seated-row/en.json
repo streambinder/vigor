@@ -1,26 +1,15 @@
 {
   "id": "lever-alternating-narrow-grip-seated-row",
-  "name": "Lever Alternating Narrow Grip Seated Row",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Seated Row Machine (Alternating Narrow Grip)",
+  "equipment": ["seated row machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back",
-    "arms"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back", "arms"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["arms"],
   "instructions": [
     "Adjust the seat height and footplate position to ensure proper alignment.",
     "Sit on the machine with your back straight, feet flat on the footplate, chest tall and shoulders back.",
@@ -31,5 +20,6 @@
   ],
   "difficulty": 30,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever Alternating Narrow Grip Seated Row"]
 }

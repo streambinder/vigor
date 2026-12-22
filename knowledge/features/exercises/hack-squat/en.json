@@ -1,33 +1,24 @@
 {
   "id": "hack-squat",
-  "name": "Hack Squat",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Hack Squat Machine",
+  "equipment": ["hack squat machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "legs",
-    "glutes"
-  ],
-  "movementPattern": [
-    "Squat"
-  ],
+  "muscles": ["legs", "glutes"],
+  "movementPattern": ["Squat"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "legs"
-  ],
-  "secondaryMuscles": [
-    "glutes"
-  ],
+  "primaryMuscles": ["legs"],
+  "secondaryMuscles": ["glutes", "core"],
   "instructions": [
-    "Position your shoulders under the pads on the hack squat machine with your back flat against the pad.",
-    "Place your feet on the platform shoulder-width apart.",
-    "Lower by bending your knees and hips, pushing your knees out over your toes.",
-    "Drive through your heels to return to the starting position."
+    "Adjust the sled machine to a comfortable position for your height.",
+    "Stand with your feet shoulder-width apart on the platform, toes slightly pointed outwards, and hold onto the handles or bars for stability.",
+    "Lower your body by bending your knees and hips, pushing your knees out over your toes while keeping your back straight, chest up, and core braced.",
+    "Continue lowering until your thighs are parallel to the ground or slightly below.",
+    "Pause for a moment, then push through your heels to raise your body back up to the starting position."
   ],
   "difficulty": 50,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Sled Hack Squat", "Hack Squat"]
 }

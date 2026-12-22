@@ -1,32 +1,24 @@
 {
   "id": "abductor-machine",
   "name": "Abductor Machine",
-  "equipment": [
-    "leverage machine"
-  ],
+  "equipment": ["abductor machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "glutes"
-  ],
-  "movementPattern": [
-    "Hip Abduction"
-  ],
+  "muscles": ["glutes", "legs"],
+  "movementPattern": ["Hip Abduction"],
   "mechanic": "isolation",
   "force": "static",
-  "primaryMuscles": [
-    "glutes"
-  ],
-  "secondaryMuscles": [
-    "core"
-  ],
+  "primaryMuscles": ["glutes"],
+  "secondaryMuscles": ["core", "legs"],
   "instructions": [
-    "Sit with legs together on pads",
-    "Push legs apart against resistance",
-    "Squeeze glutes at full spread",
-    "Return with control"
+    "Adjust the seat height so your knees are at a 90-degree angle.",
+    "Sit with your back against the backrest, feet on the footrests, and hands on the side handles for stability.",
+    "Engage your abductors and slowly push your knees out against the pads, moving your legs apart away from your body's midline.",
+    "Pause at the widest point and squeeze your glutes.",
+    "Slowly bring your legs back together to the starting position, controlling the return so it does not snap back."
   ],
   "difficulty": 25,
   "is_mobility": false,
-  "mode": "either"
+  "mode": "either",
+  "aliases": ["Lever Seated Hip Abduction"]
 }

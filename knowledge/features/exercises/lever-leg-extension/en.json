@@ -1,22 +1,14 @@
 {
   "id": "lever-leg-extension",
-  "name": "Lever Leg Extension",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Leg Extension Machine",
+  "equipment": ["leg extension machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "legs"
-  ],
-  "movementPattern": [
-    "Isolation"
-  ],
+  "muscles": ["legs"],
+  "movementPattern": ["Isolation"],
   "mechanic": "isolation",
   "force": "push",
-  "primaryMuscles": [
-    "legs"
-  ],
+  "primaryMuscles": ["legs"],
   "secondaryMuscles": [],
   "instructions": [
     "Adjust the seat height and backrest of the machine to fit your body.",
@@ -28,5 +20,6 @@
   ],
   "difficulty": 35,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever Leg Extension"]
 }

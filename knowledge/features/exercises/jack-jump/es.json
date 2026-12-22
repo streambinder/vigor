@@ -2,12 +2,14 @@
   "name": "Salto jack",
   "instructions": [
     "De pie con los pies juntos y los brazos a los lados del cuerpo",
-    "Salta, separando los pies y levantando los brazos por encima de la cabeza",
-    "Al aterrizar, salta rápidamente de vuelta a la posición inicial",
-    "Repite el número deseado de repeticiones"
+    "Salta separando las piernas al ancho de los hombros mientras levantas los brazos por encima de la cabeza",
+    "Salta de nuevo para juntar los pies y baja los brazos a los lados del cuerpo",
+    "Repite el movimiento rápidamente y con ritmo durante el tiempo deseado",
+    "Mantén el core activado y aterriza suavemente sobre las puntas de los pies"
   ],
   "sourceHash": {
     "name": "1308dd3870fcf3c1610f9a801c204a6b02a8e279ca8a2b9dcd295c2c7a5943a0",
-    "instructions": "50bbcbb7054f7f49bd5341d9d71bbc7a9d1aad778cc68b539e05cc960ff39cbe"
-  }
+    "instructions": "40327cb3c30a0fa6b70aae6228ba9fe6dab28b247d8b791b918ca0c39ddb57bd"
+  },
+  "aliases": ["Jumping jack", "saltando jack"]
 }

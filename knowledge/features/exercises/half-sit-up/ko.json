@@ -7,9 +7,7 @@
     "상단에서 잠시 정지한 뒤 천천히 상체를 시작 자세로 내리세요",
     "원하는 반복 횟수만큼 반복"
   ],
-  "aliases": [
-    "하프 싯 업"
-  ],
+  "aliases": ["하프 싯 업", "쿼터 싯업"],
   "sourceHash": {
     "name": "c71090e5760683bfe51d2386bb3d20748218664e02343a79097e80a9a616e51e",
     "instructions": "0b35ce3e053ca20d33d9f1af123d951b65ff2facf0e4c15adcc886cc9e7c2704"

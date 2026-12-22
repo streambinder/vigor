@@ -1,5 +1,5 @@
 {
-  "name": "사이드 브릿지 V. 2",
+  "name": "사이드 브릿지",
   "instructions": [
     "다리를 뻗어 서로 포개어 옆으로 누우세요",
     "팔꿈치를 90도 각도로 굽혀 전완근을 어깨 바로 아래 바닥에 놓으세요",
@@ -9,7 +9,8 @@
     "반대쪽도 반복하세요"
   ],
   "sourceHash": {
-    "name": "72cceb8081fbf319ca69a88f076b3b626cea0f16e7e44cc8f07f852a19e26006",
+    "name": "96113bc88d23fbe81a581cacbb272043deb85efb0f99fbe73e9d88644e1cd6b3",
     "instructions": "35785287a7c631a75e7ce771810f409df4032afbdf1ad0573cf67346603899a9"
-  }
+  },
+  "aliases": ["사이드 브릿지 V. 2"]
 }

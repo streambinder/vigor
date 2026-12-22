@@ -1,26 +1,15 @@
 {
   "id": "lever-alternate-leg-press",
-  "name": "Lever Alternate Leg Press",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "Leg Press Machine (Alternating)",
+  "equipment": ["leg press machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "glutes",
-    "legs"
-  ],
-  "movementPattern": [
-    "Squat"
-  ],
+  "muscles": ["glutes", "legs"],
+  "movementPattern": ["Squat"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "legs"
-  ],
-  "secondaryMuscles": [
-    "glutes"
-  ],
+  "primaryMuscles": ["legs"],
+  "secondaryMuscles": ["glutes"],
   "instructions": [
     "Adjust the seat and foot platform of the leverage machine to your desired position.",
     "Sit on the machine with your back against the backrest, keeping your lower back against the pad, and your feet on the foot platform.",
@@ -31,5 +20,6 @@
   ],
   "difficulty": 35,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever Alternate Leg Press"]
 }

@@ -1,5 +1,5 @@
 {
-  "name": "Seitbrücke V. 2",
+  "name": "Seitbrücke",
   "instructions": [
     "Liege auf deiner Seite mit gestreckten Beinen, die übereinander liegen",
     "Lege deinen Unterarm direkt unter deiner Schulter auf den Boden, mit deinem Ellenbogen im 90-Grad-Winkel gebeugt",
@@ -9,7 +9,8 @@
     "Wiederhole auf der anderen Seite"
   ],
   "sourceHash": {
-    "name": "72cceb8081fbf319ca69a88f076b3b626cea0f16e7e44cc8f07f852a19e26006",
+    "name": "96113bc88d23fbe81a581cacbb272043deb85efb0f99fbe73e9d88644e1cd6b3",
     "instructions": "35785287a7c631a75e7ce771810f409df4032afbdf1ad0573cf67346603899a9"
-  }
+  },
+  "aliases": ["Seitbrücke V. 2"]
 }

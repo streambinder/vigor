@@ -1,16 +1,14 @@
 {
-  "name": "Leg press a una gamba",
+  "name": "Leg press (a una gamba)",
   "instructions": [
     "Siediti nella leg press con un piede sulla piattaforma e la zona lombare contro il cuscinetto.",
     "Abbassa il peso piegando il ginocchio, spingendo il ginocchio verso l'esterno.",
     "Spingi con il piede per distendere la gamba, fermandoti prima che il ginocchio si blocchi completamente.",
     "Completa le ripetizioni, poi cambia gamba."
   ],
-  "aliases": [
-    "gamba spinta singolo gamba"
-  ],
+  "aliases": ["gamba spinta singolo gamba", "Leg press a una gamba"],
   "sourceHash": {
-    "name": "d5183d0b8d59291a11d67940ba14459233bcf0f1d7bccc6f62bea6c5a62b8d8c",
+    "name": "f6e29bc18e693ca8beac3d93db1f34ca7b4b2bddbadc5cfe6b5df2646a6fce8b",
     "instructions": "71929954b7987712393134c417297b6fef9e8bad47b09dff89f2612d3c7895af"
   }
 }

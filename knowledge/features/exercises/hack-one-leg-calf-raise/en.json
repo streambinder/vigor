@@ -1,24 +1,14 @@
 {
   "id": "hack-one-leg-calf-raise",
-  "name": "Hack One Leg Calf Raise",
-  "equipment": [
-    "sled machine"
-  ],
+  "name": "Hack Squat Machine (One-Leg Calf Raise)",
+  "equipment": ["hack squat machine"],
   "type": "machines_cables",
-  "flags": [
-    "unilateral"
-  ],
-  "muscles": [
-    "legs"
-  ],
-  "movementPattern": [
-    "Isolation"
-  ],
+  "flags": ["unilateral"],
+  "muscles": ["legs"],
+  "movementPattern": ["Isolation"],
   "mechanic": "isolation",
   "force": "push",
-  "primaryMuscles": [
-    "legs"
-  ],
+  "primaryMuscles": ["legs"],
   "secondaryMuscles": [],
   "instructions": [
     "Adjust the sled machine to an appropriate weight.",
@@ -30,5 +20,6 @@
   ],
   "difficulty": 65,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Hack One Leg Calf Raise"]
 }

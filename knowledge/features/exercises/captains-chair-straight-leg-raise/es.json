@@ -1,5 +1,5 @@
 {
-  "name": "Elevación de piernas rectas en silla de capitán",
+  "name": "Silla de capitán (elevación de piernas rectas)",
   "instructions": [
     "Siéntate en la silla de capitán con tu espalda contra el respaldo y tus antebrazos apoyados en las almohadillas para brazos",
     "Mantén la parte superior de tu cuerpo estable y tu espalda recta",
@@ -9,7 +9,8 @@
     "Repite el número deseado de repeticiones"
   ],
   "sourceHash": {
-    "name": "e68e34ccbc94b2d8fa91f7a28d2242f6d6b962d10549dfa113ce69fa800c2810",
+    "name": "d53404fd8c4df351aa2c89091c7e331235d114de5b17febd19610f8781d7d9ec",
     "instructions": "8ec7131d5266e61d5a3edcd19c5c1726259de73af700a7255f0828195b372c21"
-  }
+  },
+  "aliases": ["Elevación de piernas rectas en silla de capitán"]
 }

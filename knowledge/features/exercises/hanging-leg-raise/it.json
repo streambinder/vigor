@@ -2,15 +2,18 @@
   "name": "Sollevamento gambe alla sbarra",
   "instructions": [
     "Appenditi a una sbarra per trazioni con le braccia completamente distese e i palmi rivolti in avanti.",
-    "Contrai il core e solleva le gambe davanti a te, mantenendole dritte o leggermente flesse.",
-    "Continua a sollevarle fino a portare le gambe parallele al pavimento o il più in alto possibile comodamente, ruotando il bacino in alto nella posizione alta.",
-    "Fai una pausa per un momento in alto, poi abbassa lentamente le gambe con controllo, senza oscillare."
+    "Contrai il core e solleva le gambe davanti a te, mantenendole dritte.",
+    "Continua a sollevarle fino a portare le gambe parallele al pavimento o il più in alto possibile comodamente.",
+    "Fai una pausa per un momento in alto, poi abbassa lentamente le gambe fino alla posizione di partenza.",
+    "Ripeti per il numero desiderato di ripetizioni."
   ],
   "aliases": [
-    "appeso gamba alzata"
+    "appeso gamba alzata",
+    "Sollevamento gambe dritte alla sbarra",
+    "appeso teso gamba alzata"
   ],
   "sourceHash": {
     "name": "3033c4e8b853e38a648bd1d1525ba11a198a77529c8e3f346699b77b738ab792",
-    "instructions": "25ef0855c32138c6941520cf31ea71737043ed5c1ea10a7408323c257c592681"
+    "instructions": "a37c6107596c131b5262e045256304237f5ddb6f761aa3f17f6f1a75092a690c"
   }
 }

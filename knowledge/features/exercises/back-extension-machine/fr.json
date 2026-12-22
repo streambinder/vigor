@@ -1,16 +1,19 @@
 {
   "name": "Machine extension du dos",
   "instructions": [
-    "Placez-vous dans la machine extension du dos avec le coussin aux hanches et le cou neutre.",
-    "Faites une charnière aux hanches pour descendre le torse vers le sol, en contrôlant le mouvement.",
-    "Relevez le torse à l'horizontale ou légèrement au-dessus sans hyperextension du dos.",
-    "Contractez fort les fessiers en haut, en gardant le mouvement contrôlé tout du long."
+    "Réglez la machine selon votre taille et votre amplitude de mouvement.",
+    "Asseyez-vous le dos contre le coussin et les pieds bien calés, et placez les mains sur les poignées ou les barres de prise.",
+    "Engagez votre sangle abdominale, gardez le cou neutre et faites une charnière aux hanches pour vous pencher lentement en avant, en laissant le dos s'arrondir légèrement.",
+    "Marquez une pause un instant en position basse, en ressentant l'étirement dans le bas du dos.",
+    "En utilisant les muscles du dos, relevez lentement le torse jusqu'à la position de départ sans hyperextension, en contractant les fessiers en haut."
   ],
   "aliases": [
-    "dos extension machine"
+    "dos extension machine",
+    "Extension du dos à levier",
+    "machine dos extension"
   ],
   "sourceHash": {
     "name": "e13dfed6e08004eddcdcab49c43c1bd58565ec2c8408282f675bf0f417479866",
-    "instructions": "5343a7d4bfa1e5330e8c9072c8041a6edc577d00c9222541e36b06392f5c1dcc"
+    "instructions": "dca915f29fd41fd13220f4160d1f5f839a92d481c9e80451606862194effdba6"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "バーベルサイドベント V. 2",
+  "name": "バーベルサイドベント",
   "instructions": [
     "足を肩幅に開いて立ち、バーベルを両手で持ち、手のひらを下向きにする",
     "終始、背筋をまっすぐ保ち体幹に力を入れ続ける",
@@ -9,7 +9,8 @@
     "側を交互に目標回数続ける"
   ],
   "sourceHash": {
-    "name": "4bc8dbbb13a04e9b8efd760e6fe20a60500bfeaef39fa4f1f1395065f4c8b7c5",
+    "name": "34fba977cd084d0eb72ecf7893eb49f8288442c0b82ba3a52590f60518ff72ed",
     "instructions": "b4fe4824775d9bca0f9af3d68d7fa79605a818426b601adedddc4fd5a4905212"
-  }
+  },
+  "aliases": ["バーベルサイドベント V. 2"]
 }

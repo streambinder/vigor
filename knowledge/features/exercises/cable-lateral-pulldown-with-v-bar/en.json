@@ -1,26 +1,15 @@
 {
   "id": "cable-lateral-pulldown-with-v-bar",
   "name": "Cable Lateral Pulldown With V-Bar",
-  "equipment": [
-    "cable"
-  ],
+  "equipment": ["cable lat pulldown machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back",
-    "arms"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back", "arms"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["arms"],
   "instructions": [
     "Sit down on the cable pulldown machine and grab the v-bar attachment with an overhand grip.",
     "Adjust the knee pad so your thighs are secured under it.",

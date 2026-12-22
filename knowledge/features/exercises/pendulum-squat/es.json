@@ -1,16 +1,14 @@
 {
-  "name": "Sentadilla péndulo",
+  "name": "Máquina de sentadilla péndulo",
   "instructions": [
     "Colócate en la máquina de sentadilla péndulo.",
     "Baja en sentadilla siguiendo el arco de la máquina, empujando las rodillas hacia fuera por encima de los dedos de los pies.",
     "Mantén el pecho erguido y el core activado en todo momento.",
     "Empuja con todo el pie para volver al inicio."
   ],
-  "aliases": [
-    "péndulo sentadilla"
-  ],
+  "aliases": ["péndulo sentadilla", "Sentadilla péndulo"],
   "sourceHash": {
-    "name": "3364c146480ec2c9e45f66474453d938aba2c8b977955aaeee3ed89ba800c810",
+    "name": "db18732dcb50d66de8e1e2cead7f0b433d48b985c7282219ca38b2d5841ffcb2",
     "instructions": "27af137f1b748cf6f078e7c65caffd1f4eb876a62a0bb79adedf3f8e478bb844"
   }
 }

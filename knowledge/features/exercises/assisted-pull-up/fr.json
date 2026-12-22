@@ -1,5 +1,5 @@
 {
-  "name": "Traction assistée",
+  "name": "Machine à traction assistée",
   "instructions": [
     "Réglez la machine aux réglages de poids et de hauteur souhaités.",
     "Saisissez les poignées en prise en pronation, légèrement plus écartées que la largeur d'épaules.",
@@ -8,10 +8,13 @@
     "Faites une pause un instant en haut, puis descendez lentement votre corps avec un contrôle complet pour revenir à la position de départ."
   ],
   "aliases": [
-    "assisté traction haut"
+    "assisté traction haut",
+    "Machine à traction assistée",
+    "assisté traction haut machine",
+    "Traction assistée"
   ],
   "sourceHash": {
-    "name": "c30a0b508cb330a107280929ebee3aee14db7b796b92799f183fa668726c7011",
+    "name": "1d14958b72fa19a8529815792031d245f48b5bea61d175039e47d0f24bc4cf67",
     "instructions": "7c434e781260372788766bdd94402213a950178674b7162fed5ac55d23fb53ab"
   }
 }

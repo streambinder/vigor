@@ -1,5 +1,5 @@
 {
-  "name": "Remada sentado na polia",
+  "name": "Máquina de remada sentado na polia",
   "instructions": [
     "Sente-se na máquina de remada na polia com os pés apoiados nas plataformas para os pés e os joelhos levemente flexionados.",
     "Segure as manoplas com pegada por cima, mantendo as costas retas, o peito alto e os ombros relaxados.",
@@ -7,10 +7,13 @@
     "Faça uma pausa por um momento no pico do movimento e, em seguida, libere lentamente as manoplas de volta à posição inicial."
   ],
   "aliases": [
-    "cabo sentado remada"
+    "cabo sentado remada",
+    "Remada na máquina de polia",
+    "cabo máquina remada",
+    "Remada sentado na polia"
   ],
   "sourceHash": {
-    "name": "a56e92a19cd843c345b173797ff1e7dd33a9a3fff03a25ded24d5e78377d186f",
+    "name": "d4a2fa26f88fb6941d631cb8e4e6fe0bf296a17edfeeaf3b7e7ea903fd4227d5",
     "instructions": "4e65cb5d2d207033836b03af37183d0f3d68f36bf7517927fed8367761b53500"
   }
 }

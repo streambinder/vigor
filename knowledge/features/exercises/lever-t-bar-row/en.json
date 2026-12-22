@@ -1,26 +1,15 @@
 {
   "id": "lever-t-bar-row",
-  "name": "Lever T Bar Row",
-  "equipment": [
-    "leverage machine"
-  ],
+  "name": "T-Bar Row Machine",
+  "equipment": ["t-bar row machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "back",
-    "arms"
-  ],
-  "movementPattern": [
-    "Pull"
-  ],
+  "muscles": ["back", "arms"],
+  "movementPattern": ["Pull"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "arms"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["arms"],
   "instructions": [
     "Adjust the seat height and footplate position to ensure proper alignment.",
     "Sit on the machine with your chest against the pad and your feet flat on the footplate, keeping your chest against the pad throughout.",
@@ -31,5 +20,6 @@
   ],
   "difficulty": 35,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Lever T Bar Row"]
 }

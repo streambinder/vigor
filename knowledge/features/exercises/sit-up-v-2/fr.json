@@ -1,5 +1,5 @@
 {
-  "name": "Sit-up V. 2",
+  "name": "Sit-up",
   "instructions": [
     "Allongez-vous à plat sur le dos, les genoux pliés et les pieds à plat au sol",
     "Placez vos mains derrière votre tête, les coudes pointant vers l'extérieur",
@@ -8,7 +8,8 @@
     "Répéter pour le nombre de répétitions souhaité"
   ],
   "sourceHash": {
-    "name": "bef4ff4e79fe154bee35ea2697458969cad55369c9699e2c5e48e88b64ee3a63",
+    "name": "4e39cf089b8e15124cb184d056da06106fae88ab8e82debe2ec520b56adfabd1",
     "instructions": "0b35ce3e053ca20d33d9f1af123d951b65ff2facf0e4c15adcc886cc9e7c2704"
-  }
+  },
+  "aliases": ["Sit-up V. 2"]
 }

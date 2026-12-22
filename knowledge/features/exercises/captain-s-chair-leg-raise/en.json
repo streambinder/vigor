@@ -1,22 +1,14 @@
 {
   "id": "captain-s-chair-leg-raise",
   "name": "Captain's Chair Leg Raise",
-  "equipment": [
-    "leverage machine"
-  ],
+  "equipment": ["captain's chair"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "core"
-  ],
-  "movementPattern": [
-    "Core"
-  ],
+  "muscles": ["core"],
+  "movementPattern": ["Core"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "core"
-  ],
+  "primaryMuscles": ["core"],
   "secondaryMuscles": [],
   "instructions": [
     "Support yourself on arm pads with back against support",

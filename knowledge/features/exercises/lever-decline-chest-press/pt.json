@@ -1,5 +1,5 @@
 {
-  "name": "Supino declinado com alavanca",
+  "name": "Máquina de supino declinado",
   "instructions": [
     "Ajuste a altura do assento e o encosto da máquina de alavanca para uma posição confortável.",
     "Sente-se na máquina com as costas contra o encosto, escápulas retraídas e os pés planos no chão.",
@@ -8,11 +8,9 @@
     "Abaixe lentamente as manoplas de volta em direção ao peitoral, mantendo os cotovelos levemente flexionados.",
     "Faça uma pausa por um momento na parte inferior, depois empurre as manoplas de volta à posição inicial."
   ],
-  "aliases": [
-    "máquina declinado peito press"
-  ],
+  "aliases": ["máquina declinado peito press", "Supino declinado com alavanca"],
   "sourceHash": {
-    "name": "26e957aabda446526e8fdd2a2211fd5fb1ea1a4450b66a6c2ad93d874f63fe02",
+    "name": "7834852590c5dfde830aec0dbae01ffb0102d39ac0c6339fce7a291aacab462e",
     "instructions": "a7f1625467a133452d8bfa243f68318a7a341ae78b40ab33ff6666c6f04c2b10"
   }
 }

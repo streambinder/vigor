@@ -1,5 +1,5 @@
 {
-  "name": "Prensa de piernas alterna en máquina de palanca",
+  "name": "Prensa de piernas (alterna)",
   "instructions": [
     "Ajusta el asiento y la plataforma para pies de la máquina de palanca a la posición deseada.",
     "Siéntate en la máquina con la espalda contra el respaldo, manteniendo la zona lumbar contra la almohadilla, y los pies en la plataforma para pies.",
@@ -9,10 +9,11 @@
     "Repite con la otra pierna, continuando alternando las piernas."
   ],
   "aliases": [
-    "máquina alternado pierna press"
+    "máquina alternado pierna press",
+    "Prensa de piernas alterna en máquina de palanca"
   ],
   "sourceHash": {
-    "name": "36794d6a68b29409e8abb871d91ab1ab5d971476a349990684b92fd516bf6507",
+    "name": "be4f788814028657f51af99d236f7ac89f2b7d6ce2a4ea02094c3831f03c65ee",
     "instructions": "ec32c51777583af1d80aa05127199fafa327c2bcb2da5ff0e1a30f95fc627dc0"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "Leg press horizontal com uma perna na alavanca",
+  "name": "Leg press (horizontal com uma perna)",
   "instructions": [
     "Ajuste o assento de modo que os joelhos fiquem em um ângulo de 90 graus quando os pés estiverem na plataforma para os pés.",
     "Sente-se com a lombar contra a almofada e os pés afastados na largura dos ombros na plataforma para os pés, segurando as manoplas ou as laterais para estabilidade.",
@@ -8,10 +8,11 @@
     "Troque de perna e repita."
   ],
   "aliases": [
-    "máquina horizontal um perna press"
+    "máquina horizontal um perna press",
+    "Leg press horizontal com uma perna na alavanca"
   ],
   "sourceHash": {
-    "name": "4f08ef2ab698c8a626bd529c28c30bd549d6003ce15bce41e589e1de3a373479",
+    "name": "53e889c274fae82f94ab576adecfb7a61016225561b774614b4c95fdc80c67cd",
     "instructions": "3d733a4bf4ca836915d9b56e2d6724b84472684bf808a4700d1d14a1e0176f31"
   }
 }

@@ -7,9 +7,7 @@
     "Atterra dolcemente sugli avampiedi e ripeti il salto mentre la corda gira di nuovo",
     "Continua a saltare per la durata o il numero di ripetizioni desiderato"
   ],
-  "aliases": [
-    "salto corda"
-  ],
+  "aliases": ["salto corda", "Salto con la corda", "saltato corda"],
   "sourceHash": {
     "name": "e5490dc61a0e70dfc528e69b271fbfbe70bbb00e6a489eaa14a84b6d342971db",
     "instructions": "2b10ea826ef4a311a72f7ee9a59c5d30068d12dfcff1c904a24498d04fda0d09"

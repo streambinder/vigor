@@ -1,36 +1,25 @@
 {
   "id": "band-stiff-leg-deadlift",
   "name": "Band Stiff Leg Deadlift",
-  "equipment": [
-    "band"
-  ],
+  "equipment": ["band"],
   "type": "bands",
   "flags": [],
-  "muscles": [
-    "back",
-    "glutes",
-    "legs"
-  ],
-  "movementPattern": [
-    "Hinge"
-  ],
+  "muscles": ["back", "glutes", "legs"],
+  "movementPattern": ["Hinge"],
   "mechanic": "compound",
   "force": "pull",
-  "primaryMuscles": [
-    "back"
-  ],
-  "secondaryMuscles": [
-    "glutes",
-    "legs"
-  ],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["glutes", "legs"],
   "instructions": [
-    "Stand with your feet shoulder-width apart and place the band around your ankles.",
-    "Hold the band with both hands in front of your thighs, palms facing your body.",
-    "Keeping your back flat and straight and your core engaged, hinge at the hips, push your hips back, and slowly lower your upper body toward the ground, keeping your legs nearly straight with only a slight knee bend.",
-    "Lower the band toward the ground, feeling a stretch in your hamstrings.",
-    "Pause at the bottom, then engage your glutes and hamstrings to lift your upper body back to the starting position, squeezing your glutes at the top."
+    "Stand with your feet shoulder-width apart and place the band around your feet.",
+    "Hold the band with both hands, palms facing your body and arms straight, keeping it close to your body.",
+    "Engage your core and maintain a slight bend in your knees.",
+    "Push your hips back and slowly hinge forward at your hips, keeping your back flat and chest lifted.",
+    "Lower the band towards the ground while keeping your legs straight.",
+    "Pause for a moment at the bottom, then squeeze your glutes and hamstrings to return to the starting position, squeezing your glutes at lockout."
   ],
   "difficulty": 45,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Band Straight Leg Deadlift"]
 }

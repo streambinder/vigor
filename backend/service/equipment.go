@@ -9,25 +9,24 @@ import (
 // WeightModifier is auto-attached to activities with weight_kg > 0 and should not be user-facing
 const WeightModifier = "weight"
 
-// LoadableEquipment is the set of equipment IDs that require the user to load/select a specific weight.
-// Apparatus equipment (pull-up bar, bench, rings, trx, etc.) is excluded — those are bodyweight by nature.
-var LoadableEquipment = map[string]bool{
-	"barbell": true, "cable": true, "dumbbell": true, "ez barbell": true,
-	"hammer": true, "kettlebell": true, "leverage machine": true, "medicine ball": true,
-	"olympic barbell": true, "smith machine": true, "sled machine": true, "trap bar": true,
-}
-
 // EquipmentItem holds an equipment/modifier ID and whether it supports weight configuration.
+// Equipment entries also carry their localized names, generic
+// parent and dedicated trait from the catalog data (cycle 029), so
+// the app labels and groups them from data.
 type EquipmentItem struct {
 	ID         string
 	IsWeighted bool
 	Aliases    pq.StringArray
+	Names      map[string]string
+	Parent     string
+	Dedicated  bool
+	Loadable   bool
 }
 
 // GetEquipment returns all available equipment and modifier items with metadata.
 func GetEquipment() ([]EquipmentItem, error) {
 	var equipment []model.Equipment
-	if err := database.Knowledge.Select("id", "aliases").Find(&equipment).Error; err != nil {
+	if err := database.Knowledge.Find(&equipment).Error; err != nil {
 		return nil, err
 	}
 
@@ -41,7 +40,11 @@ func GetEquipment() ([]EquipmentItem, error) {
 		if e.ID == PartnerEquipment {
 			continue
 		}
-		items = append(items, EquipmentItem{ID: e.ID, IsWeighted: false, Aliases: e.Aliases})
+		items = append(items, EquipmentItem{
+			ID: e.ID, IsWeighted: false, Aliases: e.Aliases,
+			Names: e.Names, Parent: e.Parent,
+			Dedicated: e.Dedicated, Loadable: e.Loadable,
+		})
 	}
 	for _, m := range modifiers {
 		if m.ID == WeightModifier {
@@ -51,4 +54,23 @@ func GetEquipment() ([]EquipmentItem, error) {
 	}
 
 	return items, nil
+}
+
+// exerciseMapWithMerges indexes the catalog by id and adds every
+// removed id as an alias of its survivor (cycle 029), so historical
+// activities resolve in progress and proficiency readers. The map
+// read is best-effort: without it the catalog stands alone.
+func exerciseMapWithMerges(allExercises []model.Exercise) map[string]*model.Exercise {
+	exerciseMap := make(map[string]*model.Exercise, len(allExercises))
+	for i := range allExercises {
+		exerciseMap[allExercises[i].ID] = &allExercises[i]
+	}
+	if merges, err := database.ExerciseMerges(); err == nil {
+		for removed, survivor := range merges {
+			if ex, ok := exerciseMap[survivor]; ok {
+				exerciseMap[removed] = ex
+			}
+		}
+	}
+	return exerciseMap
 }

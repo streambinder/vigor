@@ -1,27 +1,15 @@
 {
   "id": "smith-squat",
   "name": "Smith Squat",
-  "equipment": [
-    "smith machine"
-  ],
+  "equipment": ["smith machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "legs",
-    "glutes"
-  ],
-  "movementPattern": [
-    "Squat"
-  ],
+  "muscles": ["legs", "glutes"],
+  "movementPattern": ["Squat"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "legs"
-  ],
-  "secondaryMuscles": [
-    "glutes",
-    "core"
-  ],
+  "primaryMuscles": ["legs"],
+  "secondaryMuscles": ["glutes", "core", "back"],
   "instructions": [
     "Set the Smith machine bar at an appropriate height for your squat.",
     "Stand with your feet shoulder-width apart, toes slightly turned out.",
@@ -33,5 +21,6 @@
   ],
   "difficulty": 45,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Smith Machine Squat"]
 }

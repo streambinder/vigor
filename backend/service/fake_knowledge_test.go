@@ -141,7 +141,7 @@ var serviceExerciseColumns = []string{
 	"exercise_id", "text", "distance", "has_equipment",
 	"id", "name", "aliases", "equipment", "muscles", "reference",
 	"instructions", "difficulty", "is_mobility", "mode", "type",
-	"created_at", "updated_at",
+	"created_at", "updated_at", "loadable", "equipment_parents",
 }
 
 func serviceExerciseRow(id, name, muscles string, difficulty int64, mobility bool) []driver.Value {
@@ -156,7 +156,7 @@ func serviceExerciseRow(id, name, muscles string, difficulty int64, mobility boo
 		id, "text for " + id, 0.05, false,
 		id, name, "{}", "{}", muscles, "",
 		"{}", difficulty, mobility, mode, typ,
-		now, now,
+		now, now, false, "{}",
 	}
 }
 
@@ -184,6 +184,7 @@ func (c *serviceFakeKnowledgeConn) QueryContext(_ context.Context, query string,
 		if c.connector != nil && c.connector.barbellOnly {
 			for _, row := range rows[:2] {
 				row[7] = "{barbell}"
+				row[17] = true
 			}
 		}
 		return &serviceFakeKnowledgeRows{columns: serviceExerciseColumns, values: rows}, nil
@@ -213,7 +214,7 @@ func (c *serviceFakeKnowledgeConn) QueryContext(_ context.Context, query string,
 	case strings.Contains(lower, "exercises"):
 		columns := []string{
 			"id", "name", "aliases", "equipment", "muscles", "reference",
-			"instructions", "difficulty", "is_mobility", "mode", "type", "created_at", "updated_at",
+			"instructions", "difficulty", "is_mobility", "mode", "type", "created_at", "updated_at", "loadable", "equipment_parents",
 		}
 		trim := func(row []driver.Value) []driver.Value { return row[4:] }
 		rows := [][]driver.Value{
@@ -225,6 +226,7 @@ func (c *serviceFakeKnowledgeConn) QueryContext(_ context.Context, query string,
 		if c.connector != nil && c.connector.barbellOnly {
 			for _, row := range rows[:2] {
 				row[3] = "{barbell}"
+				row[13] = true
 			}
 		}
 		return &serviceFakeKnowledgeRows{columns: columns, values: rows}, nil

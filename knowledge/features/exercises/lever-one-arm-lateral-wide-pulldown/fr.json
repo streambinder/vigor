@@ -1,5 +1,5 @@
 {
-  "name": "Tirage vertical large latéral à un bras à levier",
+  "name": "Machine de tirage vertical (large à un bras)",
   "instructions": [
     "Réglez la hauteur de l'assise et placez-vous sur la machine avec les pectoraux contre le coussin et les pieds à plat au sol.",
     "Saisissez la poignée avec une prise en pronation et tendez complètement le bras, en gardant le coude légèrement fléchi.",
@@ -8,10 +8,11 @@
     "Terminez vos répétitions, puis changez de côté."
   ],
   "aliases": [
-    "machine un bras latéral large tirage vertical"
+    "machine un bras latéral large tirage vertical",
+    "Tirage vertical large latéral à un bras à levier"
   ],
   "sourceHash": {
-    "name": "7a763413bfbb24a927180da60e44e61b86d76a120ce08afa8ae30d864ed82859",
+    "name": "6e1cacc039eac76d82f361ecc94f8eaf7c959fea7de1237f145cf9d362afd02a",
     "instructions": "4aefe669b14b9022aa791128703c819aa3a6773dfc61d0ec9e148c3e12515a40"
   }
 }

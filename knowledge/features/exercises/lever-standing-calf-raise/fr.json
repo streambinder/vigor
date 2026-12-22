@@ -1,5 +1,5 @@
 {
-  "name": "Extension mollets debout à levier",
+  "name": "Machine d'extension mollets debout",
   "instructions": [
     "Réglez la machine à votre taille et tenez-vous debout avec les pieds écartés à largeur d'épaules.",
     "Placez les épaules sous les coussins et tenez les poignées pour la stabilité.",
@@ -7,10 +7,11 @@
     "Contrôlez la descente en abaissant lentement les talons jusqu'à un étirement complet en bas."
   ],
   "aliases": [
-    "machine debout mollet élévation"
+    "machine debout mollet élévation",
+    "Extension mollets debout à levier"
   ],
   "sourceHash": {
-    "name": "844c967c3af032b3861c96e5b202dcd6ca539802e2074fb6183b005d24008613",
+    "name": "33469f0b77f6c3f08e43e7cc6c5c7c4eba47808be8c62db166ccec023dc49390",
     "instructions": "54f06ff39a19d392b2d8177ad1facd6f24ea10d9b40e8790dc0f7c9316f38b00"
   }
 }

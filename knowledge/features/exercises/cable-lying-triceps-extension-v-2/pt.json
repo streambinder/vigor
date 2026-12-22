@@ -1,5 +1,5 @@
 {
-  "name": "Extensão de tríceps deitado na polia V. 2",
+  "name": "Extensão de tríceps deitado na polia",
   "instructions": [
     "Prenda uma manopla de corda em uma máquina de polia baixa.",
     "Deite-se de costas em um banco reto, com a cabeça em direção à máquina de polia.",
@@ -8,7 +8,8 @@
     "Faça uma pausa por um momento na posição inferior, depois estenda os braços de volta à posição inicial, contraindo os tríceps na extensão total."
   ],
   "sourceHash": {
-    "name": "368b73781634b10a65fd1f9f47338c7494af24bbf440f5384900350a84da7507",
+    "name": "1504cdf60e6c460d2a9dd04a2d7c5d2f8e0bcad6f4340fc1b6898d1344472401",
     "instructions": "fb7ac6696f530705b837c90d00e410aff0898233c9070f75863fd8b4a4dabd02"
-  }
+  },
+  "aliases": ["Extensão de tríceps deitado na polia V. 2"]
 }

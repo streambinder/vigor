@@ -1,16 +1,14 @@
 {
-  "name": "Leg press com uma perna",
+  "name": "Leg press (com uma perna)",
   "instructions": [
     "Sente-se no leg press com um pé na plataforma e a lombar contra a almofada.",
     "Abaixe o peso flexionando o joelho, empurrando o joelho para fora.",
     "Empurre pelo pé para estender a perna, parando antes que o joelho trave completamente.",
     "Complete suas repetições, depois troque de perna."
   ],
-  "aliases": [
-    "perna press unilateral perna"
-  ],
+  "aliases": ["perna press unilateral perna", "Leg press com uma perna"],
   "sourceHash": {
-    "name": "d5183d0b8d59291a11d67940ba14459233bcf0f1d7bccc6f62bea6c5a62b8d8c",
+    "name": "f6e29bc18e693ca8beac3d93db1f34ca7b4b2bddbadc5cfe6b5df2646a6fce8b",
     "instructions": "71929954b7987712393134c417297b6fef9e8bad47b09dff89f2612d3c7895af"
   }
 }

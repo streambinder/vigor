@@ -203,14 +203,11 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 }
 
 func TestPromptUtilsCoverage(t *testing.T) {
-	if !IsLoadableEquipment("barbell") || IsLoadableEquipment("bench") {
-		t.Error("IsLoadableEquipment mismatch")
+	if !hasLoadableEquipment(model.Exercise{Loadable: true}) {
+		t.Error("hasLoadableEquipment must read the derived trait")
 	}
-	if !hasLoadableEquipment(model.Exercise{Equipment: []string{"bench", "cable"}}) {
-		t.Error("hasLoadableEquipment must detect cable")
-	}
-	if hasLoadableEquipment(model.Exercise{Equipment: []string{"bench"}}) {
-		t.Error("hasLoadableEquipment must reject bench-only")
+	if hasLoadableEquipment(model.Exercise{Equipment: []string{"cable"}}) {
+		t.Error("hasLoadableEquipment must not infer from equipment ids")
 	}
 	if formatNumber(999) != "999" || formatNumber(1000) != "1,000" || formatNumber(1234567) != "1,234,567" || formatNumber(-12345) != "-12,345" {
 		t.Error("formatNumber mismatch")
@@ -223,7 +220,7 @@ func TestPromptUtilsCoverage(t *testing.T) {
 	if len(order) != 3 || order[0] != "quads" {
 		t.Errorf("workExerciseMuscleOrder = %v", order)
 	}
-	if ann := exerciseAnnotations(model.Exercise{Equipment: []string{"barbell"}, Mode: "duration"}, map[string]bool{}); ann != "weighted, timer-only" {
+	if ann := exerciseAnnotations(model.Exercise{Equipment: []string{"barbell"}, Loadable: true, Mode: "duration"}, map[string]bool{}); ann != "weighted, timer-only" {
 		t.Errorf("exerciseAnnotations = %q", ann)
 	}
 	if ann := exerciseAnnotations(model.Exercise{Mode: "reps"}, map[string]bool{"x": true}); ann != "reps-only" {

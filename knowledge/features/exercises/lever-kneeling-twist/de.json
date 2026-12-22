@@ -1,5 +1,5 @@
 {
-  "name": "Kniende Drehung an der Hebelmaschine",
+  "name": "Torso-Rotationsmaschine (kniende Drehung)",
   "instructions": [
     "Stelle die Sitzhöhe ein und positioniere dich an der Maschine mit deinen Knien auf den Polstern und deinem Oberkörper nach vorne gerichtet",
     "Greife die Griffe oder die Seiten der Maschine für Stabilität",
@@ -9,10 +9,11 @@
     "Wechsle weiterhin die Seiten für die gewünschte Anzahl an Wiederholungen"
   ],
   "aliases": [
-    "Maschine kniend Drehung"
+    "Maschine kniend Drehung",
+    "Kniende Drehung an der Hebelmaschine"
   ],
   "sourceHash": {
-    "name": "f04657361e2076db88bc6aa0e5c69c286d165194de028572ef2fdd0478834e28",
+    "name": "f3fdbc04b9f7ea4dcb8ee2bbf4790b5f055e3a84e8daf7a5d330c7268f640664",
     "instructions": "e889be0e637bed3f34e4511f38343826fb496e66caa5e95b1079c4b292688e68"
   }
 }

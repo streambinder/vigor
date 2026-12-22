@@ -1,13 +1,19 @@
 {
-  "name": "Hiperextensão reversa",
+  "name": "Máquina de hiperextensão reversa",
   "instructions": [
-    "Deite-se de bruços na máquina de hiperextensão reversa",
-    "Segure as manoplas e balance as pernas para trás e para cima",
-    "Contraia os glúteos no topo",
-    "Desça com controle"
+    "Ajuste a máquina leverage ao seu corpo e prenda os pés nas almofadas.",
+    "Deite-se de bruços na máquina com a parte superior do corpo fora da borda, os quadris apoiados na almofada e o pescoço em posição neutra.",
+    "Cruze os braços sobre o peito ou coloque-os atrás da cabeça.",
+    "Ative os glúteos e os isquiotibiais e flexione os quadris para levantar as pernas até ficarem paralelas ao chão, sem hiperextender.",
+    "Pause no topo contraindo os glúteos e depois desça lentamente as pernas até a posição inicial."
   ],
   "sourceHash": {
-    "name": "b14bc593100d8db1c474ca09b204f5b4f36f2da29cc9a8f83b55679a18fc6fd6",
-    "instructions": "3d12fce57e2d39da463bf039e67fac393275a522d21cd75e1eedcd1ea5718f3e"
-  }
+    "name": "f16ba4e1db217813cccd2cae4330cc4904e29ad8b7de200144cd3e43844c66dc",
+    "instructions": "7bda698d32be2a21013fbbaa9d75a90d80ef399fe6063a8c8fc65f571bb3ebee"
+  },
+  "aliases": [
+    "Hiperextensão reversa com alavanca",
+    "máquina inverso hiperextensão",
+    "Hiperextensão reversa"
+  ]
 }

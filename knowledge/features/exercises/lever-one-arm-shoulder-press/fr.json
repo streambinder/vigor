@@ -1,5 +1,5 @@
 {
-  "name": "Développé épaules à un bras à levier",
+  "name": "Machine de développé épaules (un bras)",
   "instructions": [
     "Réglez la hauteur de l'assise et placez-vous sur la machine avec le dos contre le coussin, en gainant la sangle abdominale et en contractant fort les fessiers.",
     "Saisissez la poignée du levier avec une main et placez le coude à un angle de 90 degrés.",
@@ -8,10 +8,11 @@
     "Passez à l'autre bras et répétez."
   ],
   "aliases": [
-    "machine un bras épaule développé"
+    "machine un bras épaule développé",
+    "Développé épaules à un bras à levier"
   ],
   "sourceHash": {
-    "name": "78fe62ddad57a06d7c50cdb2b8e94ee1f343d8290bb67d577461e8334d0b7305",
+    "name": "c55526bfa33463b62643584b12902d599a84f020a334b6d7e868502662113148",
     "instructions": "903d0edef348698788912b2b27d14df3f082478e1becc67c892258e8f7444f54"
   }
 }

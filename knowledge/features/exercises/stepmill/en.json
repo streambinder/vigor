@@ -1,26 +1,15 @@
 {
   "id": "stepmill",
-  "name": "Stepmill",
-  "equipment": [
-    "stepmill machine"
-  ],
+  "name": "Stepmill Machine",
+  "equipment": ["stepmill machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "legs",
-    "glutes"
-  ],
-  "movementPattern": [
-    "Cardio"
-  ],
+  "muscles": ["legs", "glutes"],
+  "movementPattern": ["Cardio"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": [
-    "legs"
-  ],
-  "secondaryMuscles": [
-    "glutes"
-  ],
+  "primaryMuscles": ["legs"],
+  "secondaryMuscles": ["glutes"],
   "instructions": [
     "Step onto the stepmill and hold the side rails lightly",
     "Start stepping at a comfortable pace",
@@ -32,7 +21,5 @@
   "difficulty": 55,
   "is_mobility": false,
   "mode": "duration",
-  "aliases": [
-    "stairmaster"
-  ]
+  "aliases": ["stairmaster", "Stepmill"]
 }

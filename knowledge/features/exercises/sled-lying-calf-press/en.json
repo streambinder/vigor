@@ -1,26 +1,15 @@
 {
   "id": "sled-lying-calf-press",
-  "name": "Sled Lying Calf Press",
-  "equipment": [
-    "sled machine"
-  ],
+  "name": "Calf Press Machine (Lying)",
+  "equipment": ["calf press machine"],
   "type": "machines_cables",
   "flags": [],
-  "muscles": [
-    "legs",
-    "glutes"
-  ],
-  "movementPattern": [
-    "Isolation"
-  ],
+  "muscles": ["legs", "glutes"],
+  "movementPattern": ["Isolation"],
   "mechanic": "isolation",
   "force": "push",
-  "primaryMuscles": [
-    "legs"
-  ],
-  "secondaryMuscles": [
-    "glutes"
-  ],
+  "primaryMuscles": ["legs"],
+  "secondaryMuscles": ["glutes"],
   "instructions": [
     "Adjust the sled machine to a comfortable weight",
     "Sit on the sled machine with your back against the pad and your feet on the platform",
@@ -32,5 +21,6 @@
   ],
   "difficulty": 40,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "aliases": ["Sled Lying Calf Press"]
 }
