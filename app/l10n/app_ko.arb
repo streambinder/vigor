@@ -248,6 +248,7 @@
   "trainingGeneratedSuccessfully": "트레이닝이 성공적으로 생성되었습니다!",
   "failedToGenerateTraining": "트레이닝 생성 실패",
   "generationAlreadyInProgress": "이미 운동이 생성되고 있습니다. 완료될 때까지 기다려 주세요.",
+  "stillGenerating": "트레이닝을 아직 생성하는 중...",
   "generate": "생성",
   "generationStepAnalyzeRecovery": "회복 데이터 분석 중...",
   "generationStepReviewHistory": "운동 기록 검토 중...",

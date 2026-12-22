@@ -418,3 +418,27 @@ func TestJudgePromptHashStable(t *testing.T) {
 		t.Errorf("judge prompt hash = %q, want stable sha256 hex", hash)
 	}
 }
+
+// TestBlockingFindings arms the severity split: blocker and
+// major findings loop back, a minor finding never blocks on its
+// own and is served as a residual instead.
+func TestBlockingFindings(t *testing.T) {
+	findings := []pipeline.JudgeFinding{
+		{Criterion: pipeline.CriterionConflictMitigation, Severity: "blocker"},
+		{Criterion: pipeline.CriterionExplicitAdherence, Severity: "major"},
+		{Criterion: pipeline.CriterionSessionCoherence, Severity: "minor"},
+	}
+	blocking := BlockingFindings(findings)
+	if len(blocking) != 2 || blocking[0].Severity != "blocker" || blocking[1].Severity != "major" {
+		t.Fatalf("blocking findings = %+v, want blocker and major only", blocking)
+	}
+	minorOnly := []pipeline.JudgeFinding{
+		{Criterion: pipeline.CriterionSessionCoherence, Severity: "minor"},
+	}
+	if got := BlockingFindings(minorOnly); len(got) != 0 {
+		t.Fatalf("minor-only blocking findings = %+v, want none", got)
+	}
+	if got := BlockingFindings(nil); len(got) != 0 {
+		t.Fatalf("clean blocking findings = %+v, want none", got)
+	}
+}

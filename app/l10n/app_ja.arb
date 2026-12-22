@@ -248,6 +248,7 @@
   "trainingGeneratedSuccessfully": "トレーニングが正常に生成されました！",
   "failedToGenerateTraining": "トレーニングの生成に失敗しました",
   "generationAlreadyInProgress": "トレーニングはすでに生成中です。完了するまでお待ちください。",
+  "stillGenerating": "トレーニングをまだ生成しています...",
   "generate": "生成",
   "generationStepAnalyzeRecovery": "回復データを分析中...",
   "generationStepReviewHistory": "トレーニング履歴を確認中...",

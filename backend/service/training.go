@@ -29,6 +29,25 @@ const (
 	maxGenerationRetries     = 2
 )
 
+// generationLoopBackBudget bounds the wall clock a generation may
+// spend before it stops looping back for a correction attempt:
+// past the budget the best judged attempt is served with its
+// residual recorded, as at the retry cap. One attempt with an
+// LLM-backed decision model measures about 100 s (64-72 s of
+// decision calls plus 36-51 s of reasoning calls), so 150 s
+// admits one loop-back after a typical first attempt and cuts
+// the third attempt that used to stretch a generation to about
+// four minutes. The first attempt always runs to completion,
+// however slow: the budget only gates starting another attempt,
+// and only when a judged attempt exists to serve. It is a
+// constant, not configuration: the value follows the measured
+// attempt latency, and a deployment knob would drift from it.
+const generationLoopBackBudget = 150 * time.Second
+
+// loopBackBudget is the budget the generation loop reads; tests
+// shrink it to exercise the over-budget serve without waiting.
+var loopBackBudget = generationLoopBackBudget
+
 const maxPromptLength = 1000
 
 var (
@@ -312,6 +331,10 @@ func validateExerciseFlags(flags []string) error {
 }
 
 func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equipment []string, gymID, prompt string, partners []string, skipWarmupCooldown bool, methodology string, goals []string, muscles []string, stillSoreMuscles []string, exerciseType string, flags []string, disableGymPrompt bool, request []byte, loc *time.Location, onProgress llm.DAGProgressFunc) (*model.Training, error) {
+	// the loop-back budget clock starts with the request, so the
+	// derivation and retrieval time counts against it too: the
+	// budget bounds the wait the user perceives, not one phase.
+	generationStart := time.Now()
 	// the still-sore declaration (cycle 025) validates before any
 	// expensive work: an unknown muscle group is a client error.
 	// It is feedback, not a tuning parameter, so calibration
@@ -938,10 +961,27 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		score         float64
 	}
 	var best *judgedAttempt
-	serveBest := func() {
+	serveBest := func(reason string) {
 		training, steps, actualMuscles = best.training, best.steps, best.actualMuscles
-		appendResidualNotes(steps, llm.MarkResidual(best.findings,
-			"loop-back cap reached; best attempt served, pin and reservation wins stand"))
+		appendResidualNotes(steps, llm.MarkResidual(best.findings, reason))
+	}
+	// serveBestIfOverBudget stops the loop-back once the time
+	// budget is spent and a judged attempt exists to serve: the
+	// generation ends with the best attempt and its residual
+	// instead of starting an attempt the user would wait minutes
+	// for. Without a judged attempt there is nothing to serve, so
+	// the retry cap alone bounds the loop.
+	serveBestIfOverBudget := func() bool {
+		if best == nil || time.Since(generationStart) <= loopBackBudget {
+			return false
+		}
+		log.Warn().
+			Dur("elapsed", time.Since(generationStart)).
+			Dur("budget", loopBackBudget).
+			Int("findings", len(best.findings)).
+			Msg("loop-back time budget spent; serving the best judged attempt with its residual recorded")
+		serveBest("loop-back time budget spent; best attempt served, pin and reservation wins stand")
+		return true
 	}
 
 	for attempt := 0; attempt <= maxGenerationRetries; attempt++ {
@@ -973,6 +1013,9 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			persistFailedTrajectory(request, steps, err.Error())
 			retryFeedback = err.Error()
 			if attempt < maxGenerationRetries {
+				if serveBestIfOverBudget() {
+					break
+				}
 				log.Warn().
 					Interface("event", failureEvent).
 					Int("attempt", attempt+1).
@@ -984,7 +1027,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 				// a judge-blocked but valid attempt beats a
 				// failed generation at the cap (Q-004)
 				log.Warn().Err(err).Msg("DAG failed at the cap; serving the best judged attempt with its residual recorded")
-				serveBest()
+				serveBest("loop-back cap reached; best attempt served, pin and reservation wins stand")
 				break
 			}
 			log.Error().
@@ -1045,6 +1088,9 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			retryFeedback = ve.Reason() + ": " + ve.Error()
 
 			if attempt < maxGenerationRetries {
+				if serveBestIfOverBudget() {
+					break
+				}
 				log.Warn().
 					Interface("event", failureEvent).
 					Int("attempt", attempt+1).
@@ -1054,7 +1100,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			}
 			if best != nil {
 				log.Warn().Err(validationErr).Msg("validation failed at the cap; serving the best judged attempt with its residual recorded")
-				serveBest()
+				serveBest("loop-back cap reached; best attempt served, pin and reservation wins stand")
 				break
 			}
 			log.Error().
@@ -1097,6 +1143,9 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			persistFailedTrajectory(request, steps, gateFailure)
 			retryFeedback = gateFailure
 			if attempt < maxGenerationRetries {
+				if serveBestIfOverBudget() {
+					break
+				}
 				log.Warn().Int("attempt", attempt+1).
 					Int("max_attempts", maxGenerationRetries+1).
 					Str("gate_failure", gateFailure).
@@ -1104,7 +1153,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 				continue
 			}
 			if best != nil {
-				serveBest()
+				serveBest("loop-back cap reached; best attempt served, pin and reservation wins stand")
 				break
 			}
 			log.Error().Str("gate_failure", gateFailure).
@@ -1128,13 +1177,16 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			persistFailedTrajectory(request, steps, judgeErr.Error())
 			retryFeedback = judgeErr.Error()
 			if attempt < maxGenerationRetries {
+				if serveBestIfOverBudget() {
+					break
+				}
 				log.Warn().Int("attempt", attempt+1).
 					Int("max_attempts", maxGenerationRetries+1).
 					Err(judgeErr).Msg("adversarial judge failed, retrying")
 				continue
 			}
 			if best != nil {
-				serveBest()
+				serveBest("loop-back cap reached; best attempt served, pin and reservation wins stand")
 				break
 			}
 			log.Error().Err(judgeErr).Msg("adversarial judge failed after all retries; generation fails closed")
@@ -1143,9 +1195,24 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		if len(judge.Findings) == 0 {
 			break
 		}
+		if len(llm.BlockingFindings(judge.Findings)) == 0 {
+			// minor findings only: the attempt is served at
+			// once with the residual recorded in its judge
+			// step (severity included), never paying a whole
+			// loop-back attempt for a coherence-class defect.
+			appendResidualNotes(steps, llm.MarkResidual(judge.Findings,
+				"minor findings only; served without loop-back"))
+			log.Warn().Int("findings", len(judge.Findings)).
+				Msg("adversarial judge raised minor findings only; serving the attempt with its residual recorded")
+			break
+		}
 
 		// blocked: structured findings loop back to the
-		// responsible steps (Q-003), cap 2 loop-backs (Q-004)
+		// responsible steps (Q-003), cap 2 loop-backs (Q-004),
+		// and the time budget cuts the loop-back earlier when
+		// it is spent. The failed trajectory persists only
+		// when the attempt really loops back: a served attempt
+		// is recorded by its own trajectory, not as a failure.
 		if score := llm.JudgeScore(judge.Findings); best == nil || score < best.score {
 			best = &judgedAttempt{
 				training:      training,
@@ -1155,10 +1222,13 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 				score:         score,
 			}
 		}
-		persistFailedTrajectory(request, steps,
-			"adversarial_judge: "+llm.JudgeFeedback(judge.Findings, judgeInput))
-		retryFeedback = llm.JudgeFeedback(judge.Findings, judgeInput)
 		if attempt < maxGenerationRetries {
+			if serveBestIfOverBudget() {
+				break
+			}
+			persistFailedTrajectory(request, steps,
+				"adversarial_judge: "+llm.JudgeFeedback(judge.Findings, judgeInput))
+			retryFeedback = llm.JudgeFeedback(judge.Findings, judgeInput)
 			log.Warn().Int("attempt", attempt+1).
 				Int("max_attempts", maxGenerationRetries+1).
 				Int("findings", len(judge.Findings)).
@@ -1167,7 +1237,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		}
 		log.Warn().Int("findings", len(best.findings)).
 			Msg("adversarial judge cap reached; serving the best attempt with its residual recorded")
-		serveBest()
+		serveBest("loop-back cap reached; best attempt served, pin and reservation wins stand")
 		break
 	}
 

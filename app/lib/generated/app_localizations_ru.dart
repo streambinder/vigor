@@ -844,6 +844,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Тренировка уже создаётся. Дождитесь её завершения.';
 
   @override
+  String get stillGenerating => 'Тренировка всё ещё создаётся...';
+
+  @override
   String get generate => 'Создать';
 
   @override

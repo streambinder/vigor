@@ -830,6 +830,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get generationAlreadyInProgress => '已有训练正在生成中，请等待其完成。';
 
   @override
+  String get stillGenerating => '仍在生成您的训练...';
+
+  @override
   String get generate => '生成';
 
   @override

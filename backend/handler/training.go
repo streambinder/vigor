@@ -20,6 +20,7 @@ import (
 func initTraining(app *fiber.App) {
 	app.Post("/training", middleware.Authorized(), postTraining)
 	app.Post("/training/cancel", middleware.Authorized(), postTrainingCancel)
+	app.Get("/training/generation-status", middleware.Authorized(), getTrainingGenerationStatus)
 	app.Post("/training/complete/:id", middleware.Authorized(), postTrainingCompleteById)
 	app.Put("/training/feedback/:id", middleware.Authorized(), putTrainingFeedbackById)
 	app.Get("/training/feedback/:id", middleware.Authorized(), getTrainingFeedbackById)
@@ -218,6 +219,24 @@ func postTrainingCancel(c *fiber.Ctx) error {
 		return c.SendStatus(http.StatusOK)
 	}
 	return c.SendStatus(http.StatusNoContent)
+}
+
+// getTrainingGenerationStatus reports whether a generation is in
+// flight for the caller. The reattach poll reads it when the SSE
+// stream dropped: in_progress true means the backend is still
+// working and the client must keep waiting (a generation with an
+// LLM-backed decision model runs minutes, past any fixed poll
+// timeout tuned on faster generations); false with no new
+// training landed is the known outcome the client may report as
+// a failure.
+func getTrainingGenerationStatus(c *fiber.Ctx) error {
+	userID := c.Locals("userID").(uuid.UUID)
+	inProgress, startedAt := trainingGenerations.inProgress(userID)
+	body := fiber.Map{"in_progress": inProgress}
+	if inProgress {
+		body["started_at"] = startedAt.UTC().Format(time.RFC3339)
+	}
+	return c.JSON(body)
 }
 
 // trainingError returns the appropriate HTTP error for a generation failure.

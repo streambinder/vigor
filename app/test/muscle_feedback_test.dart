@@ -654,8 +654,10 @@ class _FakeTrainingService extends TrainingService {
     String? type,
     void Function(int attempt)? onRetry,
     void Function(String step)? onStep,
+    void Function()? onStillGenerating,
     Duration? pollIntervalOverride,
     Duration? pollTimeoutOverride,
+    Duration? pollHardTimeoutOverride,
   }) async {
     generateCalled = true;
     capturedStillSore = stillSoreMuscles;

@@ -47,6 +47,21 @@ func (r *generationRegistry) start(userID uuid.UUID) (context.Context, context.C
 	return ctx, cancel, true
 }
 
+// inProgress reports whether a generation is in flight for
+// userID and when it started. The client reattach poll reads it
+// after a dropped stream: while the backend declares the
+// generation in progress, the client keeps waiting instead of
+// declaring a failure the backend has not reached.
+func (r *generationRegistry) inProgress(userID uuid.UUID) (bool, time.Time) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	handle, ok := r.inFlight[userID]
+	if !ok {
+		return false, time.Time{}
+	}
+	return true, handle.startedAt
+}
+
 // cancel aborts the in-flight generation for userID, if any. It
 // only invokes the cancel function: the entry is removed by
 // finish when the generation returns, so a cancel racing a natural

@@ -625,6 +625,25 @@ func JudgeFeedback(findings []pipeline.JudgeFinding, in JudgeInput) string {
 	return b.String()
 }
 
+// BlockingFindings returns the findings that loop back for a
+// correction attempt: blocker and major. A minor finding never
+// blocks on its own: with an LLM-backed decision model one
+// loop-back costs a whole attempt (tens of seconds of decision
+// calls plus the reasoning calls), and a coherence-class defect
+// is not worth that wait. The attempt is served with the minor
+// finding recorded as a residual instead. The judge stays
+// blocking for blocker findings from the first deploy (cycle
+// 023); only the minor severity stops paying for a retry.
+func BlockingFindings(findings []pipeline.JudgeFinding) []pipeline.JudgeFinding {
+	blocking := make([]pipeline.JudgeFinding, 0, len(findings))
+	for _, finding := range findings {
+		if finding.Severity != "minor" {
+			blocking = append(blocking, finding)
+		}
+	}
+	return blocking
+}
+
 // JudgeScore ranks attempts for the best-attempt fallback at the
 // cap (Q-004): severity-weighted violation probability, lower is
 // better. A clean attempt scores zero.
