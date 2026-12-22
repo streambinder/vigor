@@ -16,6 +16,10 @@ import 'package:vigor/services/preferences_service.dart';
 class _FakeAuthenticatedApi extends AuthenticatedApiService {
   final Map<String, http.Response> responses;
   final Set<String> failingPaths = {};
+
+  /// Paths answered with a non-success response, the shape the real
+  /// client returns on failure (it never throws).
+  final Set<String> errorPaths = {};
   final Map<String, int> counts = {};
 
   _FakeAuthenticatedApi(this.responses);
@@ -25,6 +29,9 @@ class _FakeAuthenticatedApi extends AuthenticatedApiService {
     counts.update(endpoint, (v) => v + 1, ifAbsent: () => 1);
     if (failingPaths.contains(endpoint)) {
       throw Exception('boom');
+    }
+    if (errorPaths.contains(endpoint)) {
+      return ApiResponse.networkError('No internet connection');
     }
     final response = responses[endpoint];
     if (response == null) {
@@ -146,6 +153,35 @@ void main() {
     api.failingPaths.remove('/exercises/stills');
     expect((await service.stills()).keys, {'squat', 'lunge'});
     expect(api.counts['/exercises/stills'], 2);
+  });
+
+  test('stills non-success response clears the memo for retry', () async {
+    final api = _api();
+    api.errorPaths.add('/exercises/stills');
+    final service = ExercisePlayerService(
+      api: api,
+      prefs: await _prefsWith({}),
+    );
+    expect(await service.stills(), isEmpty);
+    api.errorPaths.remove('/exercises/stills');
+    expect((await service.stills()).keys, {'squat', 'lunge'});
+    expect(api.counts['/exercises/stills'], 2);
+  });
+
+  test('animated and models non-success clear the memo for retry', () async {
+    final api = _api();
+    api.errorPaths.addAll(['/exercises/animated', '/exercises/models']);
+    final service = ExercisePlayerService(
+      api: api,
+      prefs: await _prefsWith({}),
+    );
+    expect(await service.animatedExercises(), isEmpty);
+    expect(await service.models(), isEmpty);
+    api.errorPaths.clear();
+    expect(await service.animatedExercises(), {'squat': '<svg></svg>'});
+    expect((await service.models()).single.id, 'quaternius-mannequin');
+    expect(api.counts['/exercises/animated'], 2);
+    expect(api.counts['/exercises/models'], 2);
   });
 
   test('bytesFor follows the profile gender, defaults to male', () {
