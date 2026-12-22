@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:flutter_localizations/flutter_localizations.dart'
     hide GlobalMaterialLocalizations, GlobalCupertinoLocalizations;
@@ -29,14 +30,23 @@ final _redPixel = base64Decode(
 );
 
 class _FakePlayerService extends ExercisePlayerService {
-  final Map<String, ExerciseStillVariants> stillsMap;
+  final Map<String, ({Uint8List? female, Uint8List? male})> stillsMap;
   final Set<String> animated;
 
   _FakePlayerService(this.stillsMap, this.animated, PreferencesService prefs)
     : super(prefs: prefs);
 
   @override
-  Future<Map<String, ExerciseStillVariants>> stills() async => stillsMap;
+  Future<Uint8List?> still(String exerciseId, String gender) async {
+    final variants = stillsMap[exerciseId];
+    if (variants == null) {
+      return null;
+    }
+    // mirrors the backend: preferred variant, else the other one
+    return gender == 'female'
+        ? variants.female ?? variants.male
+        : variants.male ?? variants.female;
+  }
 
   @override
   Future<Map<String, String>> animatedExercises() async => {
@@ -112,7 +122,7 @@ Exercise _exercise({required String id}) {
 Future<void> _openModal(
   WidgetTester tester,
   Exercise exercise,
-  Map<String, ExerciseStillVariants> stills, {
+  Map<String, ({Uint8List? female, Uint8List? male})> stills, {
   Set<String> animated = const {},
   String gender = 'male',
 }) async {
@@ -159,11 +169,7 @@ void main() {
         tester,
         _exercise(id: 'squat'),
         {
-          'squat': ExerciseStillVariants(
-            exerciseId: 'squat',
-            female: _pixel,
-            male: _redPixel,
-          ),
+          'squat': (female: _pixel, male: _redPixel),
         },
         animated: {'squat'},
       );
@@ -177,11 +183,7 @@ void main() {
     'shows the female still for a female profile, no toggle when not animated',
     (tester) async {
       await _openModal(tester, _exercise(id: 'squat'), {
-        'squat': ExerciseStillVariants(
-          exerciseId: 'squat',
-          female: _pixel,
-          male: _redPixel,
-        ),
+        'squat': (female: _pixel, male: _redPixel),
       }, gender: 'female');
       final image = tester.widget<Image>(find.byType(Image));
       expect((image.image as MemoryImage).bytes, _pixel);
@@ -194,7 +196,7 @@ void main() {
     'falls back to the other variant when the preferred one is missing',
     (tester) async {
       await _openModal(tester, _exercise(id: 'lunge'), {
-        'lunge': ExerciseStillVariants(exerciseId: 'lunge', female: _pixel),
+        'lunge': (female: _pixel, male: null),
       });
       expect(find.byType(Image), findsOneWidget);
     },

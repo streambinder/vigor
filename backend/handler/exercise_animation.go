@@ -1,7 +1,9 @@
 package handler
 
 import (
+	"crypto/sha256"
 	"encoding/base64"
+	"encoding/hex"
 	"errors"
 	"net/http"
 	"sort"
@@ -86,6 +88,7 @@ func initExerciseAnimations(app *fiber.App) {
 	app.Get("/exercises/:id/animation", middleware.Authorized(), getExerciseAnimation)
 	app.Get("/exercises/animated", middleware.Authorized(), getAnimatedExercises)
 	app.Get("/exercises/stills", middleware.Authorized(), getExerciseStills)
+	app.Get("/exercises/:id/still", middleware.Authorized(), getExerciseStill)
 	app.Get("/exercises/available-types", getAvailableExerciseTypes)
 	app.Get("/exercises/models", middleware.Authorized(), getExerciseModels)
 	app.Get("/exercises/models/:id", middleware.Authorized(), getExerciseModel)
@@ -188,6 +191,63 @@ func getExerciseStills(c *fiber.Ctx) error {
 		rows = append(rows, *byExercise[id])
 	}
 	return c.JSON(rows)
+}
+
+// getExerciseStill returns one exercise still as binary WebP: the
+// requested variant, or the other variant when the catalog has no still
+// for it. The blob hash is the ETag and the response is immutable, so
+// the app fetches each still once and serves it from its disk cache
+// after that, instead of downloading every still up front. The bulk
+// /exercises/stills route stays for app versions that still call it.
+func getExerciseStill(c *fiber.Ctx) error {
+	variant := c.Query("variant", "male")
+	if variant != "female" && variant != "male" {
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "variant must be female or male"})
+	}
+	other := "male"
+	if variant == "male" {
+		other = "female"
+	}
+	var row knowledgeExerciseStill
+	for _, blobID := range []string{c.Params("id") + "-" + variant, c.Params("id") + "-" + other} {
+		err := database.Knowledge.Where("blob_id = ?", blobID).First(&row).Error
+		if err == nil {
+			break
+		}
+		if !errors.Is(err, gorm.ErrRecordNotFound) {
+			return c.Status(http.StatusInternalServerError).JSON(fiber.Map{"error": err.Error()})
+		}
+	}
+	if row.BlobID == "" {
+		return c.Status(http.StatusNotFound).JSON(fiber.Map{"error": "still not found"})
+	}
+	hash := row.Hash
+	if hash == "" {
+		sum := sha256.Sum256(row.Bytes)
+		hash = hex.EncodeToString(sum[:])
+	}
+	etag := `"` + hash + `"`
+	c.Set(fiber.HeaderETag, etag)
+	c.Set(fiber.HeaderCacheControl, "private, max-age=31536000, immutable")
+	if ifNoneMatch(c.Get(fiber.HeaderIfNoneMatch), etag) {
+		return c.SendStatus(http.StatusNotModified)
+	}
+	c.Set(fiber.HeaderContentType, "image/webp")
+	c.Set(fiber.HeaderContentLength, strconv.Itoa(len(row.Bytes)))
+	return c.Send(row.Bytes)
+}
+
+// ifNoneMatch reports whether an If-None-Match header value matches the
+// current ETag, as a single tag, a weak tag, a list, or the wildcard.
+func ifNoneMatch(header, etag string) bool {
+	for _, candidate := range strings.Split(header, ",") {
+		candidate = strings.TrimSpace(candidate)
+		candidate = strings.TrimPrefix(candidate, "W/")
+		if candidate == "*" || candidate == etag {
+			return true
+		}
+	}
+	return false
 }
 
 // stillVariant splits a blob id into the exercise id and the variant

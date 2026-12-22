@@ -38,9 +38,34 @@ class _FakeAuthenticatedApi extends AuthenticatedApiService {
       return ApiResponse.error('not found', 404);
     }
     if (response.statusCode >= 200 && response.statusCode < 300) {
-      return ApiResponse.success(response.bodyBytes, response.statusCode);
+      return ApiResponse.success(
+        response.bodyBytes,
+        response.statusCode,
+        headers: response.headers,
+      );
     }
     return ApiResponse.error('Request failed', response.statusCode);
+  }
+}
+
+/// In-memory StillDiskCache: stands in for the disk cache across
+/// service instances, as a cold app start would see it.
+class _FakeStillCache implements StillDiskCache {
+  final Map<String, Uint8List> entries = {};
+  final Map<String, String?> etags = {};
+
+  @override
+  Future<Uint8List?> read(String key) async => entries[key];
+
+  @override
+  Future<void> write(
+    String key,
+    String url,
+    Uint8List bytes,
+    String? etag,
+  ) async {
+    entries[key] = bytes;
+    etags[key] = etag;
   }
 }
 
@@ -59,20 +84,15 @@ _FakeAuthenticatedApi _api() {
       ]),
       200,
     ),
-    '/exercises/stills': http.Response(
-      jsonEncode([
-        {
-          'exercise_id': 'squat',
-          'female': base64Encode(utf8.encode('webp-female')),
-          'male': base64Encode(utf8.encode('webp-male')),
-        },
-        {
-          'exercise_id': 'lunge',
-          'female': base64Encode(utf8.encode('webp-female')),
-          'male': null,
-        },
-      ]),
+    '/exercises/squat/still?variant=female': http.Response.bytes(
+      utf8.encode('webp-female'),
       200,
+      headers: {'etag': '"female-hash"'},
+    ),
+    '/exercises/squat/still?variant=male': http.Response.bytes(
+      utf8.encode('webp-male'),
+      200,
+      headers: {'etag': '"male-hash"'},
     ),
     '/exercises/squat/animation': http.Response('{"displayName":"Squat"}', 200),
     '/exercises/models': http.Response(
@@ -125,47 +145,71 @@ void main() {
     expect(api.counts['/exercises/animated'], 2);
   });
 
-  test('stills maps ids to variants and memoizes', () async {
+  test('still loads lazily per exercise and memoizes', () async {
     final api = _api();
+    final cache = _FakeStillCache();
     final service = ExercisePlayerService(
       api: api,
       prefs: await _prefsWith({}),
+      stillCache: cache,
     );
-    final first = await service.stills();
-    final second = await service.stills();
-    expect(first.keys, {'squat', 'lunge'});
-    expect(first['squat']!.female, utf8.encode('webp-female'));
-    expect(first['squat']!.male, utf8.encode('webp-male'));
-    expect(first['lunge']!.female, utf8.encode('webp-female'));
-    expect(first['lunge']!.male, isNull);
-    expect(identical(first, second), isTrue);
-    expect(api.counts['/exercises/stills'], 1);
+    expect(await service.still('squat', 'female'), utf8.encode('webp-female'));
+    expect(await service.still('squat', 'female'), utf8.encode('webp-female'));
+    expect(await service.still('squat', ''), utf8.encode('webp-male'));
+    // only the requested exercise and variants were fetched, once each
+    expect(api.counts['/exercises/squat/still?variant=female'], 1);
+    expect(api.counts['/exercises/squat/still?variant=male'], 1);
+    expect(api.counts.containsKey('/exercises/stills'), isFalse);
+    // bytes and their ETag landed in the disk cache
+    expect(cache.entries['exercise-still/squat/female'],
+        utf8.encode('webp-female'));
+    expect(cache.etags['exercise-still/squat/female'], '"female-hash"');
   });
 
-  test('stills failure clears the memo for retry', () async {
+  test('still serves from the disk cache without a fetch', () async {
+    final cache = _FakeStillCache();
+    final first = ExercisePlayerService(
+      api: _api(),
+      prefs: await _prefsWith({}),
+      stillCache: cache,
+    );
+    expect(await first.still('squat', 'male'), utf8.encode('webp-male'));
+
+    // a fresh service (cold app start) over the same disk cache
     final api = _api();
-    api.failingPaths.add('/exercises/stills');
-    final service = ExercisePlayerService(
+    final second = ExercisePlayerService(
       api: api,
       prefs: await _prefsWith({}),
+      stillCache: cache,
     );
-    await expectLater(service.stills(), throwsException);
-    api.failingPaths.remove('/exercises/stills');
-    expect((await service.stills()).keys, {'squat', 'lunge'});
-    expect(api.counts['/exercises/stills'], 2);
+    expect(await second.still('squat', 'male'), utf8.encode('webp-male'));
+    expect(api.counts, isEmpty);
   });
 
-  test('stills non-success response clears the memo for retry', () async {
+  test('still non-success response clears the memo for retry', () async {
     final api = _api();
-    api.errorPaths.add('/exercises/stills');
+    api.errorPaths.add('/exercises/squat/still?variant=male');
     final service = ExercisePlayerService(
       api: api,
       prefs: await _prefsWith({}),
+      stillCache: _FakeStillCache(),
     );
-    expect(await service.stills(), isEmpty);
-    api.errorPaths.remove('/exercises/stills');
-    expect((await service.stills()).keys, {'squat', 'lunge'});
-    expect(api.counts['/exercises/stills'], 2);
+    expect(await service.still('squat', 'male'), isNull);
+    api.errorPaths.remove('/exercises/squat/still?variant=male');
+    expect(await service.still('squat', 'male'), utf8.encode('webp-male'));
+    expect(api.counts['/exercises/squat/still?variant=male'], 2);
+  });
+
+  test('still reads null when the exercise has no still', () async {
+    final api = _api();
+    final service = ExercisePlayerService(
+      api: api,
+      prefs: await _prefsWith({}),
+      stillCache: _FakeStillCache(),
+    );
+    expect(await service.still('nope', 'male'), isNull);
+    expect(await service.still('nope', 'male'), isNull);
+    expect(api.counts['/exercises/nope/still?variant=male'], 1);
   });
 
   test('animated and models non-success clear the memo for retry', () async {
@@ -182,29 +226,6 @@ void main() {
     expect((await service.models()).single.id, 'quaternius-mannequin');
     expect(api.counts['/exercises/animated'], 2);
     expect(api.counts['/exercises/models'], 2);
-  });
-
-  test('bytesFor follows the profile gender, defaults to male', () {
-    const variants = ExerciseStillVariants(
-      exerciseId: 'squat',
-      female: null,
-      male: null,
-    );
-    final both = ExerciseStillVariants(
-      exerciseId: 'squat',
-      female: Uint8List.fromList([1]),
-      male: Uint8List.fromList([2]),
-    );
-    final femaleOnly = ExerciseStillVariants(
-      exerciseId: 'lunge',
-      female: Uint8List.fromList([1]),
-    );
-    expect(both.bytesFor('female'), [1]);
-    expect(both.bytesFor('male'), [2]);
-    expect(both.bytesFor(''), [2]);
-    expect(femaleOnly.bytesFor('male'), [1]);
-    expect(variants.bytesFor('female'), isNull);
-    expect(variants.bytesFor('male'), isNull);
   });
 
   test('animation returns the document and null on 404', () async {

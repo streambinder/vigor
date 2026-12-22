@@ -4,19 +4,26 @@ class ApiResponse<T> {
   final String? error;
   final int statusCode;
   final bool isSuccess;
+  final Map<String, String> headers;
 
   ApiResponse({
     this.data,
     this.error,
     required this.statusCode,
     required this.isSuccess,
+    this.headers = const {},
   });
 
-  factory ApiResponse.success(T data, int statusCode) {
+  factory ApiResponse.success(
+    T data,
+    int statusCode, {
+    Map<String, String> headers = const {},
+  }) {
     return ApiResponse(
       data: data,
       statusCode: statusCode,
       isSuccess: true,
+      headers: headers,
     );
   }
 

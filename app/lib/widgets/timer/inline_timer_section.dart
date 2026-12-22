@@ -6,7 +6,6 @@ import '../../design/tokens.dart';
 import '../../generated/app_localizations.dart';
 import '../../models/activity_ext.dart';
 import '../../providers/auth_provider.dart';
-import '../../services/exercise_player_service.dart';
 import '../../services/service_locator.dart';
 import '../../timer/base_timer_notifier.dart';
 import '../../timer/amrap_controller.dart';
@@ -134,11 +133,12 @@ class InlineTimerSection extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          FutureBuilder<Map<String, ExerciseStillVariants>>(
-            future: playerService.stills(),
+          FutureBuilder<Uint8List?>(
+            future: interval.exercise == null
+                ? Future.value(null)
+                : playerService.still(interval.exercise!.id, gender),
             builder: (context, snapshot) {
-              final bytes = snapshot.data?[interval.exercise?.id]
-                  ?.bytesFor(gender);
+              final bytes = snapshot.data;
               return _buildMainDisplay(context, controller, interval, mode, bytes, isRest, l10n);
             },
           ),

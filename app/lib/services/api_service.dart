@@ -59,7 +59,11 @@ class ApiService {
         headers: _buildHeaders(headers),
       );
       if (response.statusCode >= 200 && response.statusCode < 300) {
-        return ApiResponse.success(response.bodyBytes, response.statusCode);
+        return ApiResponse.success(
+          response.bodyBytes,
+          response.statusCode,
+          headers: response.headers,
+        );
       }
       return ApiResponse.error('Request failed', response.statusCode);
     } on SocketException {
