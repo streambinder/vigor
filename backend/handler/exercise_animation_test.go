@@ -319,3 +319,91 @@ func TestGetAvailableExerciseTypes(t *testing.T) {
 	check("/exercises/available-types?equipment=barbell,band",
 		map[string]int{"free_weights": 2, "bodyweight": 2, "bands": 1})
 }
+
+func TestGetExerciseStill(t *testing.T) {
+	app := Init()
+	db := setupHandlerDB(t)
+	seedExercisePlayerData(t)
+	userID := seedHandlerUser(t, db, "player@example.com", "")
+	auth := authHeader(t, db, userID)
+
+	get := func(path string, headers map[string]string) (int, http.Header, []byte) {
+		t.Helper()
+		req := httptest.NewRequest(http.MethodGet, path, nil)
+		for k, v := range headers {
+			req.Header.Set(k, v)
+		}
+		resp, err := app.Test(req, 30000)
+		if err != nil {
+			t.Fatalf("still request %s: %v", path, err)
+		}
+		defer resp.Body.Close()
+		body, err := io.ReadAll(resp.Body)
+		if err != nil {
+			t.Fatalf("read still body: %v", err)
+		}
+		return resp.StatusCode, resp.Header, body
+	}
+
+	// binary WebP for the requested variant, with cache headers
+	status, header, body := get("/exercises/squat/still?variant=female", auth)
+	expectStatus(t, status, http.StatusOK, body)
+	if string(body) != exercisePlayerStillFemale {
+		t.Fatalf("still body = %q, want the female variant bytes", body)
+	}
+	if got := header.Get("Content-Type"); got != "image/webp" {
+		t.Fatalf("content type = %s, want image/webp", got)
+	}
+	if got := header.Get("ETag"); got != `"female-hash"` {
+		t.Fatalf("etag = %s, want the blob hash quoted", got)
+	}
+	if got := header.Get("Cache-Control"); got != "private, max-age=31536000, immutable" {
+		t.Fatalf("cache control = %s, want private immutable year", got)
+	}
+
+	// default variant is male; a missing variant falls back to the other
+	_, _, body = get("/exercises/squat/still", auth)
+	if string(body) != exercisePlayerStillMale {
+		t.Fatalf("default still = %q, want the male variant", body)
+	}
+	status, header, body = get("/exercises/lunge/still?variant=male", auth)
+	expectStatus(t, status, http.StatusOK, body)
+	if string(body) != exercisePlayerStillFemale || header.Get("ETag") != `"female-hash"` {
+		t.Fatalf("fallback still = %q etag %s, want the female variant", body, header.Get("ETag"))
+	}
+
+	// matching If-None-Match revalidates to 304 with no body, in its
+	// exact, weak, and list forms
+	for _, inm := range []string{`"female-hash"`, `W/"female-hash"`, `"other", "female-hash"`, "*"} {
+		headers := map[string]string{"If-None-Match": inm}
+		for k, v := range auth {
+			headers[k] = v
+		}
+		status, header, body = get("/exercises/squat/still?variant=female", headers)
+		expectStatus(t, status, http.StatusNotModified, body)
+		if len(body) != 0 {
+			t.Fatalf("304 body = %q, want empty", body)
+		}
+		if header.Get("ETag") != `"female-hash"` || header.Get("Cache-Control") == "" {
+			t.Fatalf("304 headers etag=%s cache=%s, want both set",
+				header.Get("ETag"), header.Get("Cache-Control"))
+		}
+	}
+	// a stale tag gets the full body again
+	headers := map[string]string{"If-None-Match": `"stale-hash"`}
+	for k, v := range auth {
+		headers[k] = v
+	}
+	status, _, body = get("/exercises/squat/still?variant=female", headers)
+	expectStatus(t, status, http.StatusOK, body)
+	if string(body) != exercisePlayerStillFemale {
+		t.Fatalf("stale-tag still = %q, want the full body", body)
+	}
+
+	status, _, body = get("/exercises/nope/still", auth)
+	expectStatus(t, status, http.StatusNotFound, body)
+	status, _, body = get("/exercises/squat/still?variant=side", auth)
+	expectStatus(t, status, http.StatusBadRequest, body)
+	status, _, body = get("/exercises/squat/still", nil)
+	expectStatus(t, status, http.StatusUnauthorized, body)
+}

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,14 +19,23 @@ final _redPixel = base64Decode(
 );
 
 class _FakePlayerService extends ExercisePlayerService {
-  final Map<String, ExerciseStillVariants> stillsMap;
+  final Map<String, ({Uint8List? female, Uint8List? male})> stillsMap;
   final Set<String> animated;
 
   _FakePlayerService(this.stillsMap, this.animated, PreferencesService prefs)
     : super(prefs: prefs);
 
   @override
-  Future<Map<String, ExerciseStillVariants>> stills() async => stillsMap;
+  Future<Uint8List?> still(String exerciseId, String gender) async {
+    final variants = stillsMap[exerciseId];
+    if (variants == null) {
+      return null;
+    }
+    // mirrors the backend: preferred variant, else the other one
+    return gender == 'female'
+        ? variants.female ?? variants.male
+        : variants.male ?? variants.female;
+  }
 
   @override
   Future<bool> isAnimated(String exerciseId) async =>
@@ -53,7 +63,7 @@ Exercise _exercise({required String id}) {
 }
 
 Future<ExercisePlayerService> _service(
-  Map<String, ExerciseStillVariants> stills, [
+  Map<String, ({Uint8List? female, Uint8List? male})> stills, [
   Set<String> animated = const {},
 ]) async {
   SharedPreferences.setMockInitialValues({});
@@ -87,11 +97,7 @@ void main() {
     (tester) async {
       final service = await _service(
         {
-          'squat': ExerciseStillVariants(
-            exerciseId: 'squat',
-            female: _pixel,
-            male: _redPixel,
-          ),
+          'squat': (female: _pixel, male: _redPixel),
         },
         {'squat'},
       );
@@ -107,11 +113,7 @@ void main() {
     'shows the female still for a female profile, no badge when not animated',
     (tester) async {
       final service = await _service({
-        'squat': ExerciseStillVariants(
-          exerciseId: 'squat',
-          female: _pixel,
-          male: _redPixel,
-        ),
+        'squat': (female: _pixel, male: _redPixel),
       });
       await tester.pumpWidget(
         _thumbnail(_exercise(id: 'squat'), service, gender: 'female'),
@@ -128,14 +130,14 @@ void main() {
     (tester) async {
       // female-only still: a male profile still gets an image.
       final femaleOnly = await _service({
-        'lunge': ExerciseStillVariants(exerciseId: 'lunge', female: _pixel),
+        'lunge': (female: _pixel, male: null),
       });
       await tester.pumpWidget(_thumbnail(_exercise(id: 'lunge'), femaleOnly));
       await tester.pumpAndSettle();
       expect(find.byType(Image), findsOneWidget);
       // no still at all: the placeholder.
       final noStill = await _service({
-        'lunge': const ExerciseStillVariants(exerciseId: 'lunge'),
+        'lunge': (female: null, male: null),
       });
       await tester.pumpWidget(_thumbnail(_exercise(id: 'lunge'), noStill));
       await tester.pumpAndSettle();

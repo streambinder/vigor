@@ -1,6 +1,9 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
+
+import '../config/api_config.dart';
 import 'authenticated_api_service.dart';
 import 'preferences_service.dart';
 
@@ -31,61 +34,68 @@ class ExercisePlayerModel {
   }
 }
 
-/// One exercise with its still variants, decoded from the base64 WebP
-/// the backend serves. A null variant means the catalog has no still
-/// for it.
-class ExerciseStillVariants {
-  final String exerciseId;
-  final Uint8List? female;
-  final Uint8List? male;
+/// Disk cache for still bytes, keyed by exercise and variant. The
+/// production implementation is the shared image cache manager; tests
+/// substitute an in-memory map.
+abstract class StillDiskCache {
+  Future<Uint8List?> read(String key);
+  Future<void> write(String key, String url, Uint8List bytes, String? etag);
+}
 
-  const ExerciseStillVariants({
-    required this.exerciseId,
-    this.female,
-    this.male,
-  });
-
-  factory ExerciseStillVariants.fromJson(Map<String, dynamic> json) {
-    return ExerciseStillVariants(
-      exerciseId: json['exercise_id'] as String,
-      female: json['female'] == null
-          ? null
-          : base64Decode(json['female'] as String),
-      male: json['male'] == null ? null : base64Decode(json['male'] as String),
-    );
+class _CacheManagerStillDiskCache implements StillDiskCache {
+  @override
+  Future<Uint8List?> read(String key) async {
+    final cached = await DefaultCacheManager().getFileFromCache(key);
+    if (cached == null || cached.validTill.isBefore(DateTime.now())) {
+      return null;
+    }
+    return cached.file.readAsBytes();
   }
 
-  /// The still for the profile gender, falling back to the other
-  /// variant when the catalog has no still for it. Any gender other
-  /// than female defaults to male (Q-006, decided 2026-12-14).
-  Uint8List? bytesFor(String gender) {
-    final preferred = gender == 'female' ? female : male;
-    return preferred ?? (gender == 'female' ? male : female);
+  @override
+  Future<void> write(
+    String key,
+    String url,
+    Uint8List bytes,
+    String? etag,
+  ) async {
+    await DefaultCacheManager().putFile(
+      url,
+      bytes,
+      key: key,
+      eTag: etag,
+      maxAge: const Duration(days: 365),
+      fileExtension: 'webp',
+    );
   }
 }
 
-/// Serves the exercise player data: animated exercises with their stills,
-/// animation documents, and model bytes, all from the backend API.
+/// Serves the exercise player data: exercise stills, animation
+/// documents, and model bytes, all from the backend API.
 ///
-/// Fetches are memoized per app run: the stills and the model list are
-/// fetched once and cached, and each model is downloaded once per id.
-/// A failed fetch clears its memo so the next call retries instead of
-/// caching the failure. Absent data (404) reads as null so callers fall
-/// back to the GIF, never to an error screen.
+/// Stills load lazily, one exercise at a time, and persist in the disk
+/// cache: a training downloads only its own stills, once. Other fetches
+/// are memoized per app run. A failed fetch clears its memo so the next
+/// call retries instead of caching the failure. Absent data (404) reads
+/// as null so callers fall back to the placeholder, never to an error
+/// screen.
 class ExercisePlayerService {
   final AuthenticatedApiService _api;
   final PreferencesService _prefs;
+  final StillDiskCache _stillCache;
 
   Future<Map<String, String>>? _animatedFuture;
-  Future<Map<String, ExerciseStillVariants>>? _stillsFuture;
+  final Map<String, Future<Uint8List?>> _stillFutures = {};
   Future<List<ExercisePlayerModel>>? _modelsFuture;
   final Map<String, Uint8List> _modelBytes = {};
 
   ExercisePlayerService({
     AuthenticatedApiService? api,
     required PreferencesService prefs,
+    StillDiskCache? stillCache,
   })  : _api = api ?? AuthenticatedApiService(),
-        _prefs = prefs;
+        _prefs = prefs,
+        _stillCache = stillCache ?? _CacheManagerStillDiskCache();
 
   /// Animated exercise ids mapped to their stills (base64 WebP).
   Future<Map<String, String>> animatedExercises() {
@@ -114,29 +124,51 @@ class ExercisePlayerService {
     }
   }
 
-  /// Still variants for every exercise with a still, fetched once per
-  /// app run and shared by every row.
-  Future<Map<String, ExerciseStillVariants>> stills() {
-    return _stillsFuture ??= _fetchStills();
+  /// The still bytes for one exercise, in the profile gender variant
+  /// (any gender other than female defaults to male, Q-006 decided
+  /// 2026-12-14; the backend falls back to the other variant when the
+  /// catalog has no still for the requested one). Null when the
+  /// exercise has no still or the fetch failed; a failure clears the
+  /// memo so the next call retries.
+  Future<Uint8List?> still(String exerciseId, String gender) {
+    final variant = gender == 'female' ? 'female' : 'male';
+    final key = 'exercise-still/$exerciseId/$variant';
+    return _stillFutures[key] ??= _fetchStill(exerciseId, variant, key);
   }
 
-  Future<Map<String, ExerciseStillVariants>> _fetchStills() async {
+  Future<Uint8List?> _fetchStill(
+    String exerciseId,
+    String variant,
+    String key,
+  ) async {
     try {
-      final response = await _api.getBytes('/exercises/stills');
-      if (!response.isSuccess || response.data == null) {
-        _stillsFuture = null;
-        return {};
+      final cached = await _stillCache.read(key);
+      if (cached != null) {
+        return cached;
       }
-      final decoded = jsonDecode(utf8.decode(response.data!)) as List<dynamic>;
-      return {
-        for (final row in decoded)
-          (row as Map<String, dynamic>)['exercise_id'] as String:
-              ExerciseStillVariants.fromJson(row),
-      };
     } catch (_) {
-      _stillsFuture = null;
-      rethrow;
+      // an unreadable disk cache is a miss, never a broken thumbnail
     }
+    final endpoint = '/exercises/$exerciseId/still?variant=$variant';
+    final response = await _api.getBytes(endpoint);
+    if (!response.isSuccess || response.data == null) {
+      if (response.statusCode != 404) {
+        _stillFutures.remove(key);
+      }
+      return null;
+    }
+    final bytes = response.data!;
+    try {
+      await _stillCache.write(
+        key,
+        '${ApiConfig.baseUrl}$endpoint',
+        bytes,
+        response.headers['etag'],
+      );
+    } catch (_) {
+      // the bytes still render; the next app run refetches
+    }
+    return bytes;
   }
 
   /// Whether the exercise has an animation (and therefore a still).

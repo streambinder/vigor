@@ -49,14 +49,15 @@ class _ExerciseModalContent extends StatefulWidget {
 }
 
 class _ExerciseModalContentState extends State<_ExerciseModalContent> {
-  late final Future<Map<String, ExerciseStillVariants>> _stillsFuture;
+  late final Future<Uint8List?> _stillFuture;
   late final Future<Map<String, String>> _animatedFuture;
   bool _showPlayer = false;
 
   @override
   void initState() {
     super.initState();
-    _stillsFuture = widget.playerService.stills();
+    _stillFuture = widget.playerService.still(
+        widget.exercise.id, widget.gender);
     _animatedFuture = widget.playerService.animatedExercises();
   }
 
@@ -87,14 +88,13 @@ class _ExerciseModalContentState extends State<_ExerciseModalContent> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              FutureBuilder<Map<String, ExerciseStillVariants>>(
-                future: _stillsFuture,
+              FutureBuilder<Uint8List?>(
+                future: _stillFuture,
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return _placeholderBox();
                   }
-                  final bytes = snapshot.data?[exercise.id]
-                      ?.bytesFor(widget.gender);
+                  final bytes = snapshot.data;
                   if (bytes == null) {
                     return _placeholderBox();
                   }

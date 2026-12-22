@@ -9,9 +9,9 @@ import '../services/exercise_player_service.dart';
 /// Row thumbnail for an exercise: the still by default, the no-image
 /// placeholder when the exercise has no still.
 ///
-/// The stills are fetched once per app run through the player service and
-/// shared by every row. The variant matches the profile gender; any
-/// gender other than female defaults to male (Q-006, decided
+/// The still loads lazily for this row through the player service and
+/// persists in its disk cache. The variant matches the profile gender;
+/// any gender other than female defaults to male (Q-006, decided
 /// 2026-12-14).
 class ExerciseThumbnail extends StatelessWidget {
   final Exercise? exercise;
@@ -41,10 +41,10 @@ class ExerciseThumbnail extends StatelessWidget {
       height: height,
       child: ex == null
           ? _placeholder()
-          : FutureBuilder<Map<String, ExerciseStillVariants>>(
-              future: playerService.stills(),
+          : FutureBuilder<Uint8List?>(
+              future: playerService.still(ex.id, gender),
               builder: (context, snapshot) {
-                final bytes = snapshot.data?[ex.id]?.bytesFor(gender);
+                final bytes = snapshot.data;
                 if (bytes != null) {
                   return _still(bytes, ex.id);
                 }
