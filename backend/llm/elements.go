@@ -43,13 +43,30 @@ type softPin struct {
 	exercise model.Exercise
 }
 
+// unchosenAlternative is one reading of an "a or b" element that
+// resolution did not pin: the element asked for one of its
+// readings, another reading holds the slot, and this one is not a
+// free work exercise. It stays in the pool and interpretable — a
+// separate explicit element on the same exercise protects it, and
+// the prompt may justify it — but every downstream reader sees it
+// marked unchosen instead of meeting it as ordinary work.
+type unchosenAlternative struct {
+	element  pipeline.ExplicitElement
+	chosenID string
+	mention  string
+	name     string
+	exercise model.Exercise
+}
+
 // elementResolution is the outcome of resolving the explicit
 // elements of one generation: the elements, the soft pins they
-// produced, the conflict records so far, and the exercise IDs a
-// higher-rank exclusion bans from the session.
+// produced, the alternative readings no element chose, the
+// conflict records so far, and the exercise IDs a higher-rank
+// exclusion bans from the session.
 type elementResolution struct {
 	elements        []pipeline.ExplicitElement
 	pins            []softPin
+	unchosen        []unchosenAlternative
 	conflicts       []pipeline.ConflictRecord
 	excludedID      map[string]bool
 	excludedMuscles map[string]bool
@@ -82,6 +99,37 @@ func (r *elementResolution) pinIDs() map[string]bool {
 	ids := make(map[string]bool, len(r.pins))
 	for _, pin := range r.pins {
 		ids[pin.exercise.ID] = true
+	}
+	return ids
+}
+
+// unchosenIDs is the set of pool exercises that are only an
+// unchosen alternative reading of some element: deterministic
+// picks deprioritize them to last resort, so compensation and
+// coverage never silently re-inject what the element did not ask
+// for while another candidate can serve.
+func (r *elementResolution) unchosenIDs() map[string]bool {
+	if len(r.unchosen) == 0 {
+		return nil
+	}
+	ids := make(map[string]bool, len(r.unchosen))
+	for _, alt := range r.unchosen {
+		if alt.exercise.ID != "" {
+			ids[alt.exercise.ID] = true
+		}
+	}
+	return ids
+}
+
+// openerPinIDs is the set of exercises an opener pin holds: the
+// asked opener minutes are explicit, so readiness scaling moves
+// the work around them, never the opener itself.
+func (r *elementResolution) openerPinIDs() map[string]bool {
+	ids := make(map[string]bool)
+	for _, pin := range r.pins {
+		if pin.element.Kind == "opener" {
+			ids[pin.exercise.ID] = true
+		}
 	}
 	return ids
 }
@@ -166,9 +214,11 @@ func exclusionBans(element pipeline.ExplicitElement, ex model.Exercise) bool {
 // the pool cannot serve substitutes same-pattern, same-muscle work
 // when the catalog knows it; an unmatched element records the
 // correlation hard floor with its true reason. Alternatives pin
-// the first servable one in mention order; the unchosen ones are
-// recorded on the element, never as conflicts. Every loss records
-// its conflict.
+// the first servable one in mention order; the unchosen readings
+// are recorded as unchosen alternatives, never as conflicts, so
+// selection, compensation, coverage and the judge all see that
+// the element asked for one reading, not for every reading.
+// Every loss records its conflict.
 func resolveElements(elements []pipeline.ExplicitElement, req TrainingGenerationRequest, explicitProgram bool) elementResolution {
 	resolution := elementResolution{
 		elements: elements, excludedID: make(map[string]bool),
@@ -368,6 +418,34 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 			continue
 		}
 		exercise := resolution.poolByID[chosen.exerciseID]
+		// the readings this element did not choose stay visible
+		// as unchosen alternatives, never as free work: the
+		// element asked for one of them and this slot is taken.
+		// A separate explicit element pinning the same exercise
+		// protects it; that filter runs once every pin is known.
+		for _, r := range readings {
+			if !r.matched || r.exerciseID == chosen.exerciseID {
+				continue
+			}
+			alt := unchosenAlternative{
+				element: element, chosenID: chosen.exerciseID,
+				mention: r.mention, name: r.name,
+			}
+			if r.exerciseID != "" {
+				poolExercise, inPool := resolution.poolByID[r.exerciseID]
+				if !inPool {
+					continue
+				}
+				alt.exercise = poolExercise
+				if alt.name == "" {
+					alt.name = poolExercise.Name
+				}
+			}
+			if alt.name == "" {
+				alt.name = alt.mention
+			}
+			resolution.unchosen = append(resolution.unchosen, alt)
+		}
 		if pinned[exercise.ID] {
 			continue
 		}
@@ -394,6 +472,27 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 		}
 		pinned[exercise.ID] = true
 		resolution.pins = append(resolution.pins, softPin{element: element, exercise: exercise})
+	}
+	// an unchosen reading a separate explicit element pinned is
+	// chosen after all, by that element: the separate ask
+	// protects it and it leaves the unchosen set. Duplicates of
+	// the same reading under one element collapse to one record.
+	if len(resolution.unchosen) > 0 {
+		seen := make(map[string]bool, len(resolution.unchosen))
+		kept := resolution.unchosen[:0]
+		for _, alt := range resolution.unchosen {
+			if alt.exercise.ID != "" && pinned[alt.exercise.ID] {
+				continue
+			}
+			key := alt.element.Kind + ":" + alt.element.Mention + ":" +
+				alt.element.Source + ":" + alt.exercise.ID + ":" + alt.mention
+			if seen[key] {
+				continue
+			}
+			seen[key] = true
+			kept = append(kept, alt)
+		}
+		resolution.unchosen = kept
 	}
 	// the resolved element list carries the exercise IDs the pins
 	// bound, so the trajectory reads element -> exercise directly.
@@ -465,7 +564,8 @@ func substitutionFor(wanted model.Exercise, pool []model.Exercise, pinned map[st
 // must honor, and the prudent-load instruction for a pin that meets
 // a contraindication. Placement stays the model's choice.
 func elementPromptNote(resolution elementResolution, patterns []string) string {
-	if len(resolution.pins) == 0 && len(resolution.excludedID) == 0 && len(resolution.excludedMuscles) == 0 {
+	if len(resolution.pins) == 0 && len(resolution.unchosen) == 0 &&
+		len(resolution.excludedID) == 0 && len(resolution.excludedMuscles) == 0 {
 		return ""
 	}
 	var lines []string
@@ -490,6 +590,19 @@ func elementPromptNote(resolution elementResolution, patterns []string) string {
 				"  %s touches a contraindicated pattern the user explicitly overrode: keep it, program a prudent, moderate load (never maximal), and name the risk in the copy.",
 				pin.exercise.Name))
 		}
+	}
+	for _, alt := range resolution.unchosen {
+		chosenName := alt.chosenID
+		if chosen, ok := resolution.poolByID[alt.chosenID]; ok {
+			chosenName = chosen.Name + " (" + chosen.ID + ")"
+		}
+		label := alt.name
+		if alt.exercise.ID != "" {
+			label += " (" + alt.exercise.ID + ")"
+		}
+		lines = append(lines, fmt.Sprintf(
+			"- Alternative not chosen: %s was offered as an alternative to the %s %s, and %s holds that slot. The element asked for one of them, so %s is not a free work exercise: do not add it as work or as a finisher unless the request itself separately asks for it in addition.",
+			label, alt.element.Kind, chosenName, chosenName, label))
 	}
 	for id := range resolution.excludedID {
 		lines = append(lines, fmt.Sprintf("- Excluded by a higher-rank request: %s must not be in the session and must not be mentioned in the summary or copy as part of it.", id))
@@ -658,13 +771,20 @@ func enforceSoftPinLoad(load *pipeline.LoadProgramming, resolution elementResolu
 			continue
 		}
 		activity := pipeline.ProgrammedActivity{ExerciseID: pin.exercise.ID}
-		if pin.exercise.Mode == "duration" {
+		repeats := 2
+		switch {
+		case pin.element.Minutes > 0:
+			// the asked minutes are one continuous bout, never
+			// a short duration multiplied by repeats.
+			activity.Duration = pin.element.Minutes * 60
+			repeats = 1
+		case pin.exercise.Mode == "duration":
 			activity.Duration = 40
-		} else {
+		default:
 			activity.Reps = 10
 		}
 		appendWorkBlock(load, pipeline.ProgrammedBlock{
-			Activities: []pipeline.ProgrammedActivity{activity}, Repeats: 2, Rest: 60,
+			Activities: []pipeline.ProgrammedActivity{activity}, Repeats: repeats, Rest: 60,
 		})
 		records = append(records, pipeline.ConflictRecord{
 			Element: pin.element.Name, Kind: pin.element.Kind, Source: pin.element.Source,
@@ -783,7 +903,9 @@ func placeOpener(load *pipeline.LoadProgramming, pin softPin) bool {
 // restoreOpenerDuration re-pins the opener block after the duration
 // scaler ran: the opener minutes are the user's explicit ask, so
 // the scaler moves the work around them, never the opener itself.
-// The remaining blocks rebalance toward the target by repeats.
+// The remaining blocks rebalance toward the target: repeats for
+// ordinary work, duration for a long continuous bout, which never
+// gains a repeat here either.
 func restoreOpenerDuration(training *model.Training, resolution elementResolution, targetMinutes int) {
 	for _, pin := range resolution.pins {
 		if pin.element.Kind != "opener" {
@@ -813,18 +935,37 @@ func restoreOpenerDuration(training *model.Training, resolution elementResolutio
 		return
 	}
 	target := targetMinutes * 60
-	// rebalance with non-opener work block repeats only, one step
-	// at a time toward the target, never past it by a whole step
-	// that lands farther than the current distance.
+	// rebalance with non-pin work only, one step at a time toward
+	// the target, never past it by a whole step that lands farther
+	// than the current distance. A long-duration bout moves by
+	// duration steps, bounded by half and twice its entry length;
+	// it never gains a repeat, so one bout stays one bout.
 	pinIDs := resolution.pinIDs()
-	for range 100 {
+	type activityKey struct{ routine, block, activity int }
+	entryDuration := make(map[activityKey]int)
+	for i := range training.Routines {
+		for j := range training.Routines[i].Blocks {
+			for k := range training.Routines[i].Blocks[j].Activities {
+				entryDuration[activityKey{i, j, k}] = training.Routines[i].Blocks[j].Activities[k].Duration
+			}
+		}
+	}
+	for range 200 {
 		current := training.CalculateDuration()
 		if current == target {
 			break
 		}
 		bestDistance := absInt(target - current)
-		var best *model.Block
-		delta := 0
+		var best func()
+		consider := func(apply, revert func()) {
+			apply()
+			distance := absInt(target - training.CalculateDuration())
+			revert()
+			if distance < bestDistance {
+				bestDistance = distance
+				best = apply
+			}
+		}
 		for i := range training.Routines {
 			if training.Routines[i].Type != "work" {
 				continue
@@ -834,17 +975,39 @@ func restoreOpenerDuration(training *model.Training, resolution elementResolutio
 				if len(block.Activities) == 1 && pinIDs[block.Activities[0].ExerciseID] {
 					continue
 				}
+				longBout := false
+				for k := range block.Activities {
+					if block.Activities[k].Duration >= model.LongDurationSeconds {
+						longBout = true
+					}
+				}
 				for _, step := range []int{1, -1} {
-					if block.Repeats+step < 1 {
+					if block.Repeats+step < 1 || (step > 0 && longBout) {
 						continue
 					}
-					block.Repeats += step
-					distance := absInt(target - training.CalculateDuration())
-					block.Repeats -= step
-					if distance < bestDistance {
-						bestDistance = distance
-						best = block
-						delta = step
+					step := step
+					consider(
+						func() { block.Repeats += step },
+						func() { block.Repeats -= step },
+					)
+				}
+				for k := range block.Activities {
+					activity := &block.Activities[k]
+					entry := entryDuration[activityKey{i, j, k}]
+					if entry < model.LongDurationSeconds {
+						continue
+					}
+					for _, step := range []int{30, -30} {
+						next := activity.Duration + step
+						if next < max(model.LongDurationSeconds, entry/2) ||
+							next > 2*entry {
+							continue
+						}
+						step := step
+						consider(
+							func() { activity.Duration += step },
+							func() { activity.Duration -= step },
+						)
 					}
 				}
 			}
@@ -852,7 +1015,7 @@ func restoreOpenerDuration(training *model.Training, resolution elementResolutio
 		if best == nil {
 			break
 		}
-		best.Repeats += delta
+		best()
 	}
 	training.Duration = training.CalculateDuration()
 }

@@ -185,7 +185,7 @@ func TestApplyReservationFillsAndReports(t *testing.T) {
 		{Reason: "pattern"},
 		{Reason: "pattern"},
 	}
-	got, records, injected := applyReservation(selection, plan, pool, nil, nil, nil, 6, 0, nil)
+	got, records, injected := applyReservation(selection, plan, pool, nil, nil, nil, 6, 0, nil, nil)
 	if injected["legs"] != "air-squat" {
 		t.Errorf("injected = %v", injected)
 	}
@@ -228,7 +228,7 @@ func TestApplyReservationSwapAtCap(t *testing.T) {
 		{ExerciseID: "dip", Phase: "work"},
 	}}
 	plan := []pipeline.ReservationRecord{{Muscle: "legs", Reason: "jev-primary"}}
-	got, records, _ := applyReservation(selection, plan, pool, nil, nil, nil, 2, 0, nil)
+	got, records, _ := applyReservation(selection, plan, pool, nil, nil, nil, 2, 0, nil, nil)
 	if !records[0].Filled || records[0].ExerciseID != "air-squat" {
 		t.Fatalf("swap fill = %+v", records)
 	}
@@ -250,7 +250,7 @@ func TestCompensateConstraintsSubstitute(t *testing.T) {
 	removed := []model.Exercise{pool[0]}
 	got, records, injected := compensateConstraints(selection, removed,
 		pipeline.MuscleTargeting{Scores: map[string]float64{"chest": 1.6}},
-		pool, nil, nil, nil, 6, nil)
+		pool, nil, nil, nil, 6, nil, nil)
 	if len(records) != 1 || records[0].Kind != "substitute" || records[0].ExerciseID != "band-fly" {
 		t.Fatalf("compensation = %+v, want exact-pattern substitute band-fly", records)
 	}
@@ -274,7 +274,7 @@ func TestCompensateConstraintsReallocation(t *testing.T) {
 		AvoidMuscles: []string{"chest"},
 		Scores:       map[string]float64{"legs": 1.4, "core": 1.2, "back": 1.0},
 	}
-	_, records, _ := compensateConstraints(selection, removed, targeting, pool, nil, nil, nil, 6, nil)
+	_, records, _ := compensateConstraints(selection, removed, targeting, pool, nil, nil, nil, 6, nil, nil)
 	if len(records) != 1 || records[0].Kind != "reallocation" || records[0].Muscle != "legs" {
 		t.Fatalf("reallocation = %+v, want legs (top surviving score)", records)
 	}
@@ -437,7 +437,7 @@ func TestApplyReservationPrimarySwapRelaxesAnyPos(t *testing.T) {
 		{ExerciseID: "calf-raise", Phase: "work"},
 	}}
 	plan := []pipeline.ReservationRecord{{Muscle: "legs", Reason: "jev-primary"}}
-	got, records, _ := applyReservation(selection, plan, pool, nil, nil, nil, 4, 0, nil)
+	got, records, _ := applyReservation(selection, plan, pool, nil, nil, nil, 4, 0, nil, nil)
 	if !records[0].Filled || records[0].ExerciseID != "air-squat" {
 		t.Fatalf("primary swap = %+v selection %+v", records, got.Exercises)
 	}
@@ -464,7 +464,7 @@ func TestApplyReservationPrimaryOutranksCoverage(t *testing.T) {
 		{Muscle: "arms", Reason: "coverage"},
 		{Muscle: "chest", Reason: "coverage"},
 	}
-	_, records, _ := applyReservation(selection, plan, pool, nil, nil, nil, 4, 0, nil)
+	_, records, _ := applyReservation(selection, plan, pool, nil, nil, nil, 4, 0, nil, nil)
 	if !records[0].Filled || records[0].ExerciseID != "air-squat" {
 		t.Fatalf("priority swap = %+v", records)
 	}

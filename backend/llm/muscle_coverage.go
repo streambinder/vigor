@@ -63,6 +63,7 @@ func ensureJevPrimaryCoverage(
 	avoidExercises []string,
 	maxWorkExercises int,
 	protectedIDs map[string]bool,
+	deprioritized map[string]bool,
 ) (pipeline.ExerciseSelection, map[string]string) {
 	injected := make(map[string]string)
 	if explicitProgram || len(scores) == 0 || len(candidates) == 0 {
@@ -132,17 +133,24 @@ func ensureJevPrimaryCoverage(
 	recompute()
 
 	pick := func(muscle string) (model.Exercise, bool) {
-		for _, ex := range candidates {
-			if !hasPrimaryMuscle(ex, muscle) {
-				continue
+		// an unchosen alternative reading serves only when no
+		// other candidate can: second pass, last resort.
+		for _, allowDeprioritized := range []bool{false, true} {
+			for _, ex := range candidates {
+				if !hasPrimaryMuscle(ex, muscle) {
+					continue
+				}
+				if selected[ex.ID] || excluded[ex.ID] || recent[ex.ID] {
+					continue
+				}
+				if !allowDeprioritized && deprioritized[ex.ID] {
+					continue
+				}
+				if matchesContraindicatedPattern(ex, contraindicatedPatterns) {
+					continue
+				}
+				return ex, true
 			}
-			if selected[ex.ID] || excluded[ex.ID] || recent[ex.ID] {
-				continue
-			}
-			if matchesContraindicatedPattern(ex, contraindicatedPatterns) {
-				continue
-			}
-			return ex, true
 		}
 		return model.Exercise{}, false
 	}
@@ -286,6 +294,7 @@ func ensureMuscleCoverage(
 	explicitProgram bool,
 	contraindicatedPatterns []string,
 	avoidExercises []string,
+	deprioritized map[string]bool,
 ) (pipeline.ExerciseSelection, map[string]string) {
 	injected := make(map[string]string)
 	if explicitProgram || len(gaps) == 0 || len(candidates) == 0 {
@@ -338,26 +347,38 @@ func ensureMuscleCoverage(
 	})
 
 	for _, muscle := range uncovered {
-		for _, ex := range candidates {
-			if !hasPrimaryMuscle(ex, muscle) {
-				continue
+		// an unchosen alternative reading serves only when no
+		// other candidate can: second pass, last resort.
+		for _, allowDeprioritized := range []bool{false, true} {
+			injectedMuscle := false
+			for _, ex := range candidates {
+				if !hasPrimaryMuscle(ex, muscle) {
+					continue
+				}
+				if selected[ex.ID] || excluded[ex.ID] || recent[ex.ID] {
+					continue
+				}
+				if !allowDeprioritized && deprioritized[ex.ID] {
+					continue
+				}
+				if matchesContraindicatedPattern(ex, contraindicatedPatterns) {
+					continue
+				}
+				selection.Exercises = append(selection.Exercises, pipeline.SelectedExercise{
+					ExerciseID: ex.ID,
+					Rationale:  "deterministic calibration coverage for " + muscle,
+					Phase:      "work",
+				})
+				selected[ex.ID] = true
+				covered[muscle] = true
+				injected[muscle] = ex.ID
+				injectedMuscle = true
+				log.Debug().Str("muscle", muscle).Str("exercise_id", ex.ID).Msg("injected calibration coverage exercise")
+				break
 			}
-			if selected[ex.ID] || excluded[ex.ID] || recent[ex.ID] {
-				continue
+			if injectedMuscle {
+				break
 			}
-			if matchesContraindicatedPattern(ex, contraindicatedPatterns) {
-				continue
-			}
-			selection.Exercises = append(selection.Exercises, pipeline.SelectedExercise{
-				ExerciseID: ex.ID,
-				Rationale:  "deterministic calibration coverage for " + muscle,
-				Phase:      "work",
-			})
-			selected[ex.ID] = true
-			covered[muscle] = true
-			injected[muscle] = ex.ID
-			log.Debug().Str("muscle", muscle).Str("exercise_id", ex.ID).Msg("injected calibration coverage exercise")
-			break
 		}
 	}
 	return selection, injected
@@ -405,6 +426,7 @@ func ensureTargetedMuscleCoverage(
 	contraindicatedPatterns []string,
 	avoidExercises []string,
 	maxWorkExercises int,
+	deprioritized map[string]bool,
 ) (pipeline.ExerciseSelection, map[string]string) {
 	injected := make(map[string]string)
 	if explicitProgram || len(requestedMuscles) == 0 || len(candidates) == 0 {
@@ -469,7 +491,7 @@ func ensureTargetedMuscleCoverage(
 
 	selection, injected = ensureMuscleCoverage(
 		selection, gaps, candidates, recentExerciseIDs,
-		explicitProgram, contraindicatedPatterns, avoidExercises,
+		explicitProgram, contraindicatedPatterns, avoidExercises, deprioritized,
 	)
 	for muscle, exerciseID := range injected {
 		for i := range selection.Exercises {

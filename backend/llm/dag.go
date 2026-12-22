@@ -125,7 +125,18 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// upfront — reuse it instead of paying for it again.
 	if req.FreeText != "" || req.GymPrompt != "" {
 		if req.Derived == nil {
+			declared := DeclaredParams{
+				Muscles: req.Muscles, Equipment: req.EquipmentIDs,
+				Type: req.Type, Flags: req.Flags,
+			}
+			for _, goal := range req.Goals {
+				declared.Goals = append(declared.Goals, goal.ID)
+			}
+			if req.Methodology != nil {
+				declared.Methodology = req.Methodology.ID
+			}
 			derived, deriveStep, err := DeriveFreeTextParams(ctx, DeriveRequest{
+				Declared:           declared,
 				FreeText:           req.FreeText,
 				GymPrompt:          req.GymPrompt,
 				Articles:           req.Articles,
@@ -382,7 +393,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		reservationPlan, slotCount+openerSlot(resolution),
 		reservationSoftFloor(workDuration, targeted, feedback.rest),
 		elementPromptNote(resolution, effectivePatterns)+feedbackPromptNote(feedback),
-		feedback.rest,
+		feedback.rest, resolution.unchosenIDs(),
 	)
 	nodes[pipeline.StepSelectExercises] = exerciseStep
 	if err != nil {
@@ -423,7 +434,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 			removedWorkExercises(selectionBeforeFilter, exerciseResult, req.WorkExercises),
 			targetingResult, req.WorkExercises,
 			req.RecentExerciseIDs, historyResult.AvoidExercises,
-			effectivePatterns, slotCount, feedback.rest,
+			effectivePatterns, slotCount, feedback.rest, resolution.unchosenIDs(),
 		)
 		exerciseResult.Compensations = compensations
 	}
@@ -461,7 +472,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		req.RecentExerciseIDs,
 		explicitProgram,
 		constraintResult.ContraindicatedPatterns,
-		historyResult.AvoidExercises,
+		historyResult.AvoidExercises, resolution.unchosenIDs(),
 	)
 
 	// deterministic targeting coverage: a muscle the user requested and
@@ -485,7 +496,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		explicitProgram,
 		effectivePatterns,
 		historyResult.AvoidExercises,
-		slotCount+openerSlot(resolution),
+		slotCount+openerSlot(resolution), resolution.unchosenIDs(),
 	)
 
 	// the element extraction and its conflict records ride the
@@ -684,6 +695,12 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		for id := range cautiousScaled {
 			skipScaling[id] = true
 		}
+		// the opener minutes are the user's explicit ask:
+		// readiness scaling moves the work around them, never
+		// the opener pin itself.
+		for id := range resolution.openerPinIDs() {
+			skipScaling[id] = true
+		}
 		var readinessApplied bool
 		loadResult, readinessDetail, readinessApplied = applyReadinessScaling(
 			loadResult, healthResult, skipScaling)
@@ -861,7 +878,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// and a scaled program has no such step left
 	// (model.TestSetDuration_Idempotent).
 	if req.Duration > 0 && !explicitProgram {
-		training.SetDuration(req.Duration)
+		training.SetDurationProtected(req.Duration, resolution.openerPinIDs())
 		// the opener minutes are the user's explicit ask: the
 		// scaler moves the work around them, never the opener.
 		restoreOpenerDuration(training, resolution, req.Duration)
@@ -906,10 +923,28 @@ func MovementCandidateFor(exercise model.Exercise) MovementCandidate {
 	return MovementCandidate{Name: exercise.Name, Aliases: exercise.Aliases}
 }
 
+// DeclaredParams are the tuning parameters the user already
+// declared outside the prompt text: form choices, and the profile
+// goals a gym-only derivation must not override. A declared field
+// wins over the same field derived from prompt text — in the
+// structured overlay and in the summary text alike, so the
+// summary can never contradict the declared request downstream.
+type DeclaredParams struct {
+	Goals       []string
+	Muscles     []string
+	Equipment   []string
+	Methodology string
+	Type        string
+	Flags       []string
+}
+
 // DeriveRequest carries the inputs of the prompt param derivation, so it
 // can run both as the DAG pre-step and upfront in the service layer (where
 // the derived filters drive exercise retrieval).
 type DeriveRequest struct {
+	// Declared are the parameters already chosen outside the
+	// prompt; the derivation fills only what they leave unset.
+	Declared DeclaredParams
 	FreeText string
 	// GymPrompt is the per-gym prompt part (cycle 022, Q-001),
 	// labeled and ranked below the request part in the derivation
@@ -959,6 +994,13 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 			"\n\nGym prompt (standing instruction for this gym, lower rank): " + req.GymPrompt
 	}
 	state := dmprompt.NodeDeriveParamsUser(deriveText, req.Articles)
+	if len(req.Declared.Goals) > 0 {
+		// the declared goals compete in the open: a goal inferred
+		// from the lower-rank gym prompt must not run unopposed
+		// against goals the user already chose.
+		state += "\n\nDeclared goals (already chosen by the user, higher rank than any goal inferred from the gym prompt): " +
+			strings.Join(req.Declared.Goals, ", ")
+	}
 	tracker := req.Tracker
 	if tracker == nil {
 		tracker = NewKnowledgeTracker()
@@ -1051,17 +1093,31 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 			Options:      options,
 		})
 	}
+	// goal inference reads today's request and the declared
+	// goals only. The gym prompt is gym logistics — how sessions
+	// open in that gym, what equipment stands there — never
+	// evidence of a training goal, so it is excluded from the
+	// goal questions' state. With no request text at all there
+	// is no goal evidence and no goal is derived; the other
+	// questions keep reading the gym prompt for its legitimate
+	// uses (elements, equipment, constraints).
+	var goalQuestions []dm.Question
 	for _, g := range req.AllGoals {
 		description := g.Description
 		if ctx := g.GetContext(); !ctx.IsEmpty() {
 			description += " Context: " + ctx.Compact()
 			tracker.injectContext(pipeline.StepDeriveParams, "goal", g.ID, ctx)
 		}
-		questions = append(questions, dm.Question{
+		goalQuestions = append(goalQuestions, dm.Question{
 			ID:           "goal:" + g.ID,
 			Kind:         dm.KindNoul,
 			Instructions: dmprompt.DeriveGoalInstructions(g.ID, description),
 		})
+	}
+	goalEvidence := strings.TrimSpace(req.FreeText) != "" || len(req.Articles) > 0
+	if req.GymPrompt == "" {
+		questions = append(questions, goalQuestions...)
+		goalQuestions = nil
 	}
 	for _, muscle := range req.ValidMuscles {
 		label := muscle
@@ -1110,6 +1166,29 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 	answers, step, err := decide(ctx, state, questions)
 	if err != nil {
 		return pipeline.DerivedParams{}, step, err
+	}
+	if len(goalQuestions) > 0 && goalEvidence {
+		goalState := dmprompt.NodeDeriveParamsUser(req.FreeText, req.Articles)
+		if len(req.Declared.Goals) > 0 {
+			goalState += "\n\nDeclared goals (already chosen by the user): " +
+				strings.Join(req.Declared.Goals, ", ")
+		}
+		if rendered := RenderFacts(deriveFacts); rendered != "" {
+			goalState += "\n\n" + rendered
+		}
+		goalAnswers, goalStep, goalErr := decide(ctx, goalState, goalQuestions)
+		if goalErr != nil {
+			return pipeline.DerivedParams{}, step, goalErr
+		}
+		for id, answer := range goalAnswers {
+			answers[id] = answer
+		}
+		step = mergeDeriveSteps(step, goalStep)
+	} else if len(goalQuestions) > 0 {
+		payload := step.DM.Data()
+		payload.Notes = append(payload.Notes,
+			"no goal derived: the gym prompt is gym logistics, not goal evidence, and today's request is empty")
+		step.DM = datatypes.NewJSONType(payload)
 	}
 
 	var result pipeline.DerivedParams
@@ -1168,9 +1247,12 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 		return pipeline.DerivedParams{}, step, err
 	}
 	result.Elements = elements
-	result.Summary = deriveSummary(result, req.FreeText, articles)
+	result.Summary = deriveSummary(result, req.FreeText, articles, req.Declared, req.GymPrompt != "")
 	if req.GymPrompt != "" {
-		result.Summary += "\n\nGym prompt (lower rank than today's request): " + req.GymPrompt
+		if result.Summary != "" {
+			result.Summary += "\n\n"
+		}
+		result.Summary += "Gym prompt (lower rank than today's request): " + req.GymPrompt
 		if len(result.Summary) > maxDerivedSummaryLen {
 			result.Summary = result.Summary[:maxDerivedSummaryLen]
 		}
@@ -1758,28 +1840,58 @@ func programFallback(programs []programSegment) programSegment {
 	return best
 }
 
+// gymOnlySummaryLabel prefixes a summary derived from the gym
+// prompt alone: standing instruction, lower rank than today's
+// request and than the declared fields, wherever the summary
+// flows downstream as prompt text.
+const gymOnlySummaryLabel = "Derived from the gym prompt only (standing instruction, lower rank than today's request and than the declared goals): "
+
+// mergeDeriveSteps folds the goal battery's step into the main
+// derivation step: one trajectory step records both states, every
+// question and answer, and the summed usage, so the goal state's
+// exclusion of the gym prompt stays visible in the record.
+func mergeDeriveSteps(main, goal model.ModelStep) model.ModelStep {
+	payload := main.DM.Data()
+	goalPayload := goal.DM.Data()
+	payload.State += "\n\nGOAL INFERENCE STATE (gym prompt excluded; goals read today's request and the declared goals only):\n" +
+		goalPayload.State
+	payload.Questions = append(payload.Questions, goalPayload.Questions...)
+	payload.Answers = append(payload.Answers, goalPayload.Answers...)
+	payload.Usage.InputTokens += goalPayload.Usage.InputTokens
+	payload.Usage.Cost += goalPayload.Usage.Cost
+	payload.LatencyMs += goalPayload.LatencyMs
+	payload.Notes = append(payload.Notes,
+		"goal inference excluded the gym prompt: gym logistics is not goal evidence")
+	main.DM = datatypes.NewJSONType(payload)
+	return main
+}
+
 // deriveSummary renders the derived parameters as the compact program
 // schema downstream nodes design the session from: the structured
 // derivation first, then the request's own words, so an explicit
 // program's scheme reaches downstream verbatim instead of paraphrased.
-func deriveSummary(result pipeline.DerivedParams, freeText string, articles []string) string {
+// A field the user declared renders no derived line: the summary
+// mirrors the structured overlay, which fills only unset fields,
+// so it can never contradict the declared request at prompt rank.
+// A summary derived from the gym prompt alone carries its rank.
+func deriveSummary(result pipeline.DerivedParams, freeText string, articles []string, declared DeclaredParams, gymPrompt bool) string {
 	lines := make([]string, 0, 6)
-	if result.Methodology != "" {
+	if result.Methodology != "" && declared.Methodology == "" {
 		lines = append(lines, "Methodology: "+result.Methodology)
 	}
-	if len(result.Goals) > 0 {
+	if len(result.Goals) > 0 && len(declared.Goals) == 0 {
 		lines = append(lines, "Goals: "+strings.Join(result.Goals, ", "))
 	}
-	if len(result.Muscles) > 0 {
+	if len(result.Muscles) > 0 && len(declared.Muscles) == 0 {
 		lines = append(lines, "Muscles: "+strings.Join(result.Muscles, ", "))
 	}
-	if len(result.Equipment) > 0 {
+	if len(result.Equipment) > 0 && len(declared.Equipment) == 0 {
 		lines = append(lines, "Equipment: "+strings.Join(result.Equipment, ", "))
 	}
-	if result.Type != "" {
+	if result.Type != "" && declared.Type == "" {
 		lines = append(lines, "Type: "+result.Type)
 	}
-	if len(result.Flags) > 0 {
+	if len(result.Flags) > 0 && len(declared.Flags) == 0 {
 		lines = append(lines, "Flags: "+strings.Join(result.Flags, ", "))
 	}
 	if result.SkipWarmupCooldown {
@@ -1790,6 +1902,9 @@ func deriveSummary(result pipeline.DerivedParams, freeText string, articles []st
 	}
 
 	summary := strings.Join(lines, ". ")
+	if summary != "" && gymPrompt && strings.TrimSpace(freeText) == "" && len(articles) == 0 {
+		summary = gymOnlySummaryLabel + summary
+	}
 	source := strings.TrimSpace(freeText)
 	for _, article := range articles {
 		source += "\n\n" + strings.TrimSpace(article)
@@ -1806,12 +1921,116 @@ func deriveSummary(result pipeline.DerivedParams, freeText string, articles []st
 	return summary
 }
 
+// SanitizeDerivedSummary drops the derived-schema segments that
+// contradict a declared field, whatever derivation produced the
+// summary: declared goals, muscles, equipment, methodology, type
+// and flags win over the same field derived from prompt text, in
+// the summary text exactly as in the structured overlay. A
+// segment that restates the declared value stays. The request's
+// own words and the gym prompt tail are untouched.
+func SanitizeDerivedSummary(summary string, declared DeclaredParams) string {
+	if summary == "" {
+		return summary
+	}
+	label := ""
+	body := summary
+	if strings.HasPrefix(body, gymOnlySummaryLabel) {
+		label = gymOnlySummaryLabel
+		body = strings.TrimPrefix(body, gymOnlySummaryLabel)
+	}
+	head, tail, hasTail := strings.Cut(body, "\n\n")
+	sameSet := func(segment string, declared []string) bool {
+		values := strings.Split(segment, ", ")
+		if len(values) != len(declared) {
+			return false
+		}
+		set := make(map[string]bool, len(declared))
+		for _, value := range declared {
+			set[value] = true
+		}
+		for _, value := range values {
+			if !set[value] {
+				return false
+			}
+		}
+		return true
+	}
+	drop := func(segment string) bool {
+		switch {
+		case strings.HasPrefix(segment, "Goals: "):
+			return len(declared.Goals) > 0 &&
+				!sameSet(strings.TrimPrefix(segment, "Goals: "), declared.Goals)
+		case strings.HasPrefix(segment, "Muscles: "):
+			return len(declared.Muscles) > 0 &&
+				!sameSet(strings.TrimPrefix(segment, "Muscles: "), declared.Muscles)
+		case strings.HasPrefix(segment, "Equipment: "):
+			return len(declared.Equipment) > 0 &&
+				!sameSet(strings.TrimPrefix(segment, "Equipment: "), declared.Equipment)
+		case strings.HasPrefix(segment, "Flags: "):
+			return len(declared.Flags) > 0 &&
+				!sameSet(strings.TrimPrefix(segment, "Flags: "), declared.Flags)
+		case strings.HasPrefix(segment, "Methodology: "):
+			return declared.Methodology != "" &&
+				strings.TrimPrefix(segment, "Methodology: ") != declared.Methodology
+		case strings.HasPrefix(segment, "Type: "):
+			return declared.Type != "" &&
+				strings.TrimPrefix(segment, "Type: ") != declared.Type
+		}
+		return false
+	}
+	var kept []string
+	for _, segment := range strings.Split(head, ". ") {
+		if segment != "" && !drop(segment) {
+			kept = append(kept, segment)
+		}
+	}
+	out := label + strings.Join(kept, ". ")
+	if hasTail {
+		if len(kept) > 0 {
+			out += "\n\n"
+		} else {
+			out = label
+		}
+		out += tail
+	}
+	return strings.TrimSpace(out)
+}
+
 // applyDerivedParams overlays the derived tuning parameters on the DAG
 // request, so every downstream layer sees the free text request as a
 // guided one. the raw request (plus the derived program schema) becomes
 // the user prompt driving strategy and muscle targeting.
 func applyDerivedParams(req *TrainingGenerationRequest) {
 	derived := req.Derived
+	// the summary text obeys the same precedence as the
+	// structured overlay below: a segment contradicting a field
+	// the user declared never reaches a downstream prompt, and a
+	// gym-only summary carries its lower rank. The service
+	// composes the user prompt from the summary, so the sanitized
+	// text replaces it there verbatim too.
+	declared := DeclaredParams{
+		Muscles: req.Muscles, Equipment: req.EquipmentIDs,
+		Type: req.Type, Flags: req.Flags,
+	}
+	for _, goal := range req.Goals {
+		declared.Goals = append(declared.Goals, goal.ID)
+	}
+	if req.Methodology != nil {
+		declared.Methodology = req.Methodology.ID
+	}
+	if derived.Summary != "" {
+		sanitized := SanitizeDerivedSummary(derived.Summary, declared)
+		if strings.TrimSpace(req.FreeText) == "" && req.GymPrompt != "" &&
+			sanitized != "" && !strings.HasPrefix(sanitized, gymOnlySummaryLabel) {
+			sanitized = gymOnlySummaryLabel + sanitized
+		}
+		if sanitized != derived.Summary {
+			if req.UserPrompt != "" {
+				req.UserPrompt = strings.Replace(req.UserPrompt, derived.Summary, sanitized, 1)
+			}
+			derived.Summary = sanitized
+		}
+	}
 	if derived.Methodology != "" && req.Methodology == nil {
 		for i := range req.Methodologies {
 			if req.Methodologies[i].ID == derived.Methodology {
@@ -3342,6 +3561,7 @@ func runExercisesNode(
 	softThreshold int,
 	elementNote string,
 	restMuscles map[string]bool,
+	deprioritized map[string]bool,
 ) (pipeline.ExerciseSelection, model.ModelStep, error) {
 	// the priced-slot budget is the selection count (cycle 021,
 	// R1): the density band is only the sanity floor inside the
@@ -3427,7 +3647,7 @@ func runExercisesNode(
 		var records []pipeline.ReservationRecord
 		result, records, _ = applyReservation(result, reservationPlan,
 			workExercises, recentExerciseIDs, history.AvoidExercises,
-			constraints.ContraindicatedPatterns, slotCount, softThreshold, restMuscles)
+			constraints.ContraindicatedPatterns, slotCount, softThreshold, restMuscles, deprioritized)
 		result.Reservations = records
 	}
 
@@ -3447,7 +3667,7 @@ func runExercisesNode(
 	result, _ = ensureJevPrimaryCoverage(result, targeting.Scores,
 		workExercises, recentExerciseIDs, explicitProgram,
 		constraints.ContraindicatedPatterns, history.AvoidExercises,
-		maxExercises, emphasisProtectedIDs(result, result.Reservations, workByID))
+		maxExercises, emphasisProtectedIDs(result, result.Reservations, workByID), deprioritized)
 	// the step output is the deterministic final selection, records
 	// included, not the model's raw answer.
 	if out, err := json.Marshal(result); err == nil {

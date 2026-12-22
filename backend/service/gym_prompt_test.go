@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/streambinder/vigor/llm"
 )
 
 // The per-gym prompt (cycle 022, R1/R7): stored on create, editable
@@ -97,7 +98,7 @@ func TestGymPromptDerivationAndGuards(t *testing.T) {
 	userID := seedCoverageUser(t, db, "gym-derive@example.com", "")
 
 	derivation, err := derivePromptParams(context.Background(), "",
-		"start with 5 minutes on the treadmill", nil, nil)
+		"start with 5 minutes on the treadmill", nil, llm.DeclaredParams{}, nil)
 	if err != nil {
 		t.Fatalf("derivePromptParams gym only: %v", err)
 	}

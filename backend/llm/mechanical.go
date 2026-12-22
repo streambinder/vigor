@@ -463,6 +463,13 @@ type candidateFilter struct {
 	// deterministic pick never trains one as primary, even as the
 	// second primary of a compound booked for another group.
 	restMuscles map[string]bool
+	// deprioritized are the unchosen alternative readings of an
+	// explicit element: the element asked for one reading, so a
+	// deterministic pick takes one only when no other candidate
+	// can serve (allowDeprioritized, the second pass of every
+	// pick), never as ordinary free work.
+	deprioritized      map[string]bool
+	allowDeprioritized bool
 }
 
 func newCandidateFilter(selection pipeline.ExerciseSelection, recent, avoid, patterns []string) candidateFilter {
@@ -487,13 +494,28 @@ func newCandidateFilter(selection pipeline.ExerciseSelection, recent, avoid, pat
 func (f candidateFilter) ok(ex model.Exercise) bool {
 	return !f.selected[ex.ID] && !f.recent[ex.ID] && !f.avoid[ex.ID] &&
 		!matchesContraindicatedPattern(ex, f.patterns) &&
-		!trainsRestedPrimary(ex, f.restMuscles)
+		!trainsRestedPrimary(ex, f.restMuscles) &&
+		(f.allowDeprioritized || !f.deprioritized[ex.ID])
+}
+
+// withDeprioritized is the second-pass filter that admits the
+// deprioritized candidates as a last resort.
+func (f candidateFilter) withDeprioritized() candidateFilter {
+	f.allowDeprioritized = true
+	return f
 }
 
 // pickPrimary returns the first pool candidate training muscle as
 // primary that passes the filter, preferring compound mechanic:
 // short sessions cover more per slot with multi-joint work.
 func pickPrimary(candidates []model.Exercise, muscle string, f candidateFilter) (model.Exercise, bool) {
+	if ex, ok := pickPrimaryPass(candidates, muscle, f); ok {
+		return ex, true
+	}
+	return pickPrimaryPass(candidates, muscle, f.withDeprioritized())
+}
+
+func pickPrimaryPass(candidates []model.Exercise, muscle string, f candidateFilter) (model.Exercise, bool) {
 	var fallback model.Exercise
 	found := false
 	for _, ex := range candidates {
@@ -571,6 +593,7 @@ func applyReservation(
 	slotCount int,
 	softThreshold int,
 	restMuscles map[string]bool,
+	deprioritized map[string]bool,
 ) (pipeline.ExerciseSelection, []pipeline.ReservationRecord, map[string]string) {
 	injected := make(map[string]string)
 	if len(plan) == 0 || len(candidates) == 0 {
@@ -616,6 +639,7 @@ func applyReservation(
 		primary, anyPos, coveredPatterns, workCount := selectionCoverage(selection, byID)
 		filter := newCandidateFilter(selection, recent, avoid, patterns)
 		filter.restMuscles = restMuscles
+		filter.deprioritized = deprioritized
 
 		var candidate model.Exercise
 		var ok bool
@@ -716,6 +740,13 @@ func primaryExerciseCount(selection pipeline.ExerciseSelection, byID map[string]
 // the fractional-series convention counts that position at full
 // weight, so the reallocation is the largest the pool offers.
 func pickEmphasisCandidate(candidates []model.Exercise, muscle string, f candidateFilter) (model.Exercise, bool) {
+	if ex, ok := pickEmphasisCandidatePass(candidates, muscle, f); ok {
+		return ex, true
+	}
+	return pickEmphasisCandidatePass(candidates, muscle, f.withDeprioritized())
+}
+
+func pickEmphasisCandidatePass(candidates []model.Exercise, muscle string, f candidateFilter) (model.Exercise, bool) {
 	var compound, fallback model.Exercise
 	compoundFound, found := false, false
 	for _, ex := range candidates {
@@ -864,6 +895,13 @@ func slotLabel(slot pipeline.ReservationRecord) string {
 // pickPattern returns a candidate carrying a true pattern the
 // selection does not cover yet, preferring compound work.
 func pickPattern(candidates []model.Exercise, covered map[string]bool, f candidateFilter) (model.Exercise, string, bool) {
+	if ex, pattern, ok := pickPatternPass(candidates, covered, f); ok {
+		return ex, pattern, true
+	}
+	return pickPatternPass(candidates, covered, f.withDeprioritized())
+}
+
+func pickPatternPass(candidates []model.Exercise, covered map[string]bool, f candidateFilter) (model.Exercise, string, bool) {
 	var fallback model.Exercise
 	var fallbackPattern string
 	found := false
@@ -1041,6 +1079,7 @@ func compensateConstraints(
 	recent, avoid, patterns []string,
 	slotCount int,
 	restMuscles map[string]bool,
+	deprioritized map[string]bool,
 ) (pipeline.ExerciseSelection, []pipeline.CompensationRecord, map[string]string) {
 	injected := make(map[string]string)
 	if len(removed) == 0 || len(candidates) == 0 {
@@ -1087,6 +1126,7 @@ func compensateConstraints(
 		}
 		filter := newCandidateFilter(selection, recent, avoid, patterns)
 		filter.restMuscles = restMuscles
+		filter.deprioritized = deprioritized
 		// the removed exercise never substitutes for itself.
 		filter.selected[gone.ID] = true
 		var candidate model.Exercise
@@ -1134,6 +1174,13 @@ func compensateConstraints(
 // removed exercise: exact movement pattern first, then the pattern
 // family, then any pattern (Q-005). Compound work wins ties.
 func pickSubstitute(candidates []model.Exercise, gone model.Exercise, muscle string, f candidateFilter) (model.Exercise, string, bool) {
+	if ex, pattern, ok := pickSubstitutePass(candidates, gone, muscle, f); ok {
+		return ex, pattern, true
+	}
+	return pickSubstitutePass(candidates, gone, muscle, f.withDeprioritized())
+}
+
+func pickSubstitutePass(candidates []model.Exercise, gone model.Exercise, muscle string, f candidateFilter) (model.Exercise, string, bool) {
 	// exact matching reads every label, buckets included: an
 	// isolation fly substitutes with isolation work before a
 	// compound press. Family matching reads true patterns only.

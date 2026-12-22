@@ -85,7 +85,7 @@ type promptDerivation struct {
 
 // derivePromptParams runs the DAG derive params node before pool retrieval,
 // so the derivation drives the exercise search rather than following it.
-func derivePromptParams(ctx context.Context, promptText, gymPrompt string, articles []string, onProgress llm.DAGProgressFunc) (*promptDerivation, error) {
+func derivePromptParams(ctx context.Context, promptText, gymPrompt string, articles []string, declared llm.DeclaredParams, onProgress llm.DAGProgressFunc) (*promptDerivation, error) {
 	methodologies, err := rag.RetrieveAllMethodologies()
 	if err != nil {
 		return nil, err
@@ -137,6 +137,7 @@ func derivePromptParams(ctx context.Context, promptText, gymPrompt string, artic
 	}
 
 	derivation.derived, derivation.step, err = llm.DeriveFreeTextParams(ctx, llm.DeriveRequest{
+		Declared:           declared,
 		FreeText:           promptText,
 		GymPrompt:          gymPrompt,
 		Articles:           articles,
@@ -401,8 +402,19 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			articles = append(articles, text)
 		}
 
+		// declared fields win over the same field derived from
+		// prompt text; the gym's own equipment list is declared
+		// too, so a summary naming only the opener machines
+		// never narrows it downstream.
+		declared := llm.DeclaredParams{
+			Goals: goals, Muscles: muscles, Equipment: equipment,
+			Methodology: methodology, Type: exerciseType, Flags: flags,
+		}
+		if len(declared.Equipment) == 0 && gym != nil {
+			declared.Equipment = gym.Equipment
+		}
 		var err error
-		derivation, err = derivePromptParams(ctx, prompt, gymPrompt, articles, onProgress)
+		derivation, err = derivePromptParams(ctx, prompt, gymPrompt, articles, declared, onProgress)
 		if err != nil {
 			return nil, err
 		}
@@ -412,7 +424,11 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		if len(muscles) == 0 && len(derivation.derived.Muscles) > 0 {
 			muscles = derivation.derived.Muscles
 		}
-		if len(goals) == 0 && len(derivation.derived.Goals) > 0 {
+		// goals derive from today's request only: a gym-only
+		// derivation carries no goal evidence, and the profile
+		// goals below stay authoritative for it.
+		if len(goals) == 0 && strings.TrimSpace(originalPrompt) != "" &&
+			len(derivation.derived.Goals) > 0 {
 			goals = derivation.derived.Goals
 		}
 		if methodology == "" && derivation.derived.Methodology != "" {
@@ -433,7 +449,6 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		if derivation.derived.ProgramText != "" {
 			articles = []string{derivation.derived.ProgramText}
 		}
-		prompt = promptRetrievalQuery(derivation.derived.Summary, articles, originalPrompt)
 	}
 
 	var requestorProfile model.Profile
@@ -476,6 +491,20 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 	}
 	// strip partner equipment from user input - it's dynamically added based on partner count
 	equipment = stripPartnerEquipment(equipment)
+
+	if derivation != nil {
+		// the summary enters the retrieval query and, through
+		// it, every downstream prompt: sanitize it against the
+		// effective declared fields first, profile goals
+		// included, so it can never contradict them at prompt
+		// rank. A segment restating the effective value stays.
+		derivation.derived.Summary = llm.SanitizeDerivedSummary(
+			derivation.derived.Summary, llm.DeclaredParams{
+				Goals: effectiveGoals, Muscles: muscles, Equipment: equipment,
+				Methodology: methodology, Type: exerciseType, Flags: flags,
+			})
+		prompt = promptRetrievalQuery(derivation.derived.Summary, articles, originalPrompt)
+	}
 
 	var equipmentIDs []string
 	if len(equipment) > 0 {
