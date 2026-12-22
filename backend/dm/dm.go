@@ -15,9 +15,12 @@
 // computation and business rules in code, and ask one explicit question
 // per judgment.
 //
-// The interface is provider-neutral. The reference implementation
-// (typesafe.go) builds on the TypeSafe Go SDK pointed at OpenRouter,
-// which serves the same contract.
+// The interface is provider-neutral. Two implementations serve it:
+// the generic Decisions provider (decisions.go), any host answering
+// POST /v1/decisions, selected by DM_ENDPOINT/DM_MODEL/DM_TOKEN the
+// way OPENAI_ENDPOINT/OPENAI_MODEL/OPENAI_TOKEN select the reasoning
+// provider; and the TypeSafe SDK client (typesafe.go) pointed at
+// OpenRouter, the default when no generic endpoint is configured.
 package dm
 
 import (
