@@ -21,6 +21,7 @@ import '../services/user_service.dart';
 import '../widgets/adaptive/adaptive.dart';
 import '../widgets/button_group.dart';
 import '../widgets/equipment_selector.dart';
+import '../widgets/segmented_control.dart';
 import '../widgets/user_select_dialog.dart';
 import '../theme/liquid_glass_theme.dart';
 import '../utils/knowledge_labels.dart';
@@ -59,6 +60,7 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
   // starts empty: it holds today's request only.
   String? _storedPrompt;
   bool _useDefaultPrompt = true;
+  AuthProvider? _authProvider;
 
   // the selected gym's prompt composes server-side (cycle 022);
   // the toggle opts out for one generation, default on (Q-004)
@@ -130,6 +132,12 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
         context.read<ServiceLocator>().isCalibratingNotifier.value;
     if (_isCalibrating) _applyCalibrationLocks();
     _loadStoredPrompt();
+    // currentUser loads at login and only refreshes on profile
+    // edits, so it can be stale or still empty when the modal
+    // opens: listen for updates and refresh once on open, so a
+    // stored prompt that arrives late still enables its check
+    _authProvider = context.read<AuthProvider>()..addListener(_onAuthChanged);
+    unawaited(_authProvider!.refreshUserData());
     _refreshCalibrationState();
   }
 
@@ -143,8 +151,14 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
         ?.profile
         .prompt
         .trim();
-    if (stored == null || stored.isEmpty) return;
-    _storedPrompt = stored;
+    _storedPrompt = (stored == null || stored.isEmpty) ? null : stored;
+  }
+
+  void _onAuthChanged() {
+    if (!mounted) return;
+    final previous = _storedPrompt;
+    _loadStoredPrompt();
+    if (_storedPrompt != previous) setState(() {});
   }
 
   /// locks generation to Auto-only: training mode and every tuning
@@ -297,6 +311,7 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
 
   @override
   void dispose() {
+    _authProvider?.removeListener(_onAuthChanged);
     _messageTimer?.cancel();
     _promptController.dispose();
     super.dispose();
@@ -1161,8 +1176,10 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
         ],
 
         // Profile prompt toggle: right under the gym prompt
-        // toggle, shown only with a stored prompt, in training
-        // mode, never during calibration
+        // toggle (or before warmup when there is none), always
+        // shown in training mode outside calibration; without a
+        // stored prompt it stays visible but disabled, with the
+        // reason under it, instead of silently disappearing
         if (_defaultPromptVisible) ...[
           _buildDefaultPromptToggle(),
           const SizedBox(height: VigorSpacing.md),
@@ -1197,9 +1214,9 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
   }
 
   bool get _defaultPromptVisible =>
-      !_isCalibrating &&
-      _sessionMode == _SessionMode.training &&
-      (_storedPrompt?.isNotEmpty ?? false);
+      !_isCalibrating && _sessionMode == _SessionMode.training;
+
+  bool get _hasStoredPrompt => _storedPrompt?.isNotEmpty ?? false;
 
   Widget _buildDefaultPromptToggle() {
     final l10n = AppLocalizations.of(context);
@@ -1211,18 +1228,23 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
             Expanded(
               child: Text(
                 l10n.useDefaultPrompt,
-                style: VigorTypography.body,
+                style: VigorTypography.body.copyWith(
+                  color: _hasStoredPrompt
+                      ? VigorColors.textPrimary(context)
+                      : VigorColors.textSecondary(context),
+                ),
               ),
             ),
             AdaptiveSwitch(
-              value: _useDefaultPrompt,
-              onChanged: (value) =>
-                  setState(() => _useDefaultPrompt = value),
+              value: _hasStoredPrompt && _useDefaultPrompt,
+              onChanged: _hasStoredPrompt
+                  ? (value) => setState(() => _useDefaultPrompt = value)
+                  : null,
             ),
           ],
         ),
         Text(
-          _storedPrompt!,
+          _hasStoredPrompt ? _storedPrompt! : l10n.noProfilePromptSet,
           style: VigorTypography.caption.copyWith(
             color: VigorColors.textSecondary(context),
           ),
@@ -1548,7 +1570,8 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
       disableGymPrompt: _gymPromptVisible && !_useGymPrompt,
       // the sticky prompt is suppressed server-side in
       // calibration; the toggle only opts out of a visible one
-      disableDefaultPrompt: _defaultPromptVisible && !_useDefaultPrompt,
+      disableDefaultPrompt:
+          _hasStoredPrompt && !_useDefaultPrompt && !_isCalibrating,
       methodology: _isCalibrating ? null : _methodology,
       goals: _isCalibrating
           ? null
@@ -1885,56 +1908,39 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
                     const SizedBox(height: VigorSpacing.md),
                   ],
 
-                  // session mode toggle — accent color follows selected mode
-                  // (flow is locked during calibration)
+                  // session mode switch, Activity style: surface
+                  // track, full-tab indicator at radiusSm, orange
+                  // for training and the Generate green for
+                  // mobility (locked during calibration)
                   SizedBox(
                     width: double.infinity,
-                    child: AnimatedTheme(
-                      duration: VigorAnimation.medium,
-                      data: Theme.of(context).copyWith(
-                        colorScheme: Theme.of(context).colorScheme.copyWith(
-                          // Selected segment carries the generate
-                          // button's own accent, green in mobility
-                          // mode, with white label on top.
-                          secondaryContainer: _sessionMode == _SessionMode.flow
-                              ? VigorColors.byakurokuAdaptive(context)
-                              : VigorColors.persimmon,
-                          onSecondaryContainer: Colors.white,
+                    child: VigorSegmentedControl<_SessionMode>(
+                      items: [
+                        VigorSegmentedControlItem(
+                          value: _SessionMode.training,
+                          label: l10n.trainingRoutines,
+                          icon: Icons.fitness_center,
+                          selectedColor: VigorColors.persimmon,
                         ),
-                      ),
-                      child: ExpressiveButtonGroup<_SessionMode>(
-                        items: [
-                          ExpressiveButtonGroupItem(
-                            value: _SessionMode.training,
-                            label: Text(
-                              l10n.trainingRoutines,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          ExpressiveButtonGroupItem(
-                            value: _SessionMode.flow,
-                            enabled: !_isCalibrating,
-                            label: Text(
-                              l10n.sessionModeMobility,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        ],
-                        selected: _sessionMode,
-                        onSelected: (mode) => setState(() {
-                          _sessionMode = mode;
-                          if (_sessionMode == _SessionMode.flow) {
-                            if (_duration > 30) {
-                              _duration = 30;
-                            }
-                            // flow generation is out of scope for the
-                            // default prompt: its toggle hides in flow
-                            // mode and the custom field never held it
-                          }
-                        }),
-                      ),
+                        VigorSegmentedControlItem(
+                          value: _SessionMode.flow,
+                          label: l10n.sessionModeMobility,
+                          icon: Icons.self_improvement,
+                          enabled: !_isCalibrating,
+                          selectedColor: VigorColors.byakurokuAdaptive(context),
+                        ),
+                      ],
+                      selected: _sessionMode,
+                      onSelected: (mode) => setState(() {
+                        _sessionMode = mode;
+                        if (_sessionMode == _SessionMode.flow &&
+                            _duration > 30) {
+                          _duration = 30;
+                        }
+                        // flow generation is out of scope for the
+                        // default prompt: its toggle hides in flow
+                        // mode and the custom field never held it
+                      }),
                     ),
                   ),
                   const SizedBox(height: VigorSpacing.md),

@@ -731,6 +731,7 @@
   "generationNodeProgramLoad": "負荷の設定",
   "generationNodeWriteCopy": "セッションの説明",
   "useDefaultPrompt": "プロフィールプロンプトを使う",
+  "noProfilePromptSet": "プロフィールプロンプトが未設定です。プロフィールで追加すると有効になります。",
   "useGymPrompt": "ジムプロンプトを使う",
   "sessionModeMobility": "モビリティ"
 }

@@ -804,6 +804,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get useDefaultPrompt => 'プロフィールプロンプトを使う';
 
   @override
+  String get noProfilePromptSet => 'プロフィールプロンプトが未設定です。プロフィールで追加すると有効になります。';
+
+  @override
   String get focusOnUpperBody => '例：上半身に集中';
 
   @override

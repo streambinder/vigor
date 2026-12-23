@@ -5,6 +5,7 @@ import 'package:flutter_localizations/flutter_localizations.dart'
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vigor/design/tokens.dart';
 import 'package:vigor/generated/app_localizations.dart';
 import 'package:vigor/models/api_response.dart';
 import 'package:vigor/models/finalization_notice.dart';
@@ -25,6 +26,7 @@ import 'package:vigor/services/service_locator.dart';
 import 'package:vigor/services/training_service.dart';
 import 'package:vigor/widgets/adaptive/adaptive_switch.dart';
 import 'package:vigor/widgets/adaptive/adaptive_text_field.dart';
+import 'package:vigor/widgets/segmented_control.dart';
 import 'package:vigor/widgets/training_generation_modal.dart';
 
 class _FakeGymService extends GymService {
@@ -125,13 +127,18 @@ class _TestServiceLocator extends ServiceLocator {
 }
 
 class _TestAuthProvider extends AuthProvider {
-  final User _user;
+  User _user;
 
   _TestAuthProvider(this._user)
     : super(authService: AuthService(storageService: SecureStorageService()));
 
   @override
   User? get currentUser => _user;
+
+  void updatePrompt(String prompt) {
+    _user = _userWithPrompt(prompt);
+    notifyListeners();
+  }
 }
 
 User _userWithPrompt(String prompt) => User(
@@ -157,6 +164,7 @@ void main() {
   late PreferencesService prefs;
   late _FakeTrainingService trainingService;
   late _TestServiceLocator locator;
+  late _TestAuthProvider authProvider;
 
   setUpAll(() async {
     l10n = await AppLocalizations.delegate.load(const Locale('en'));
@@ -187,12 +195,11 @@ void main() {
     List<Gym> gyms = const [],
   }) async {
     locator.isCalibratingNotifier.value = calibrating;
+    authProvider = _TestAuthProvider(_userWithPrompt(storedPrompt));
     await tester.pumpWidget(
       MultiProvider(
         providers: [
-          ChangeNotifierProvider<AuthProvider>.value(
-            value: _TestAuthProvider(_userWithPrompt(storedPrompt)),
-          ),
+          ChangeNotifierProvider<AuthProvider>.value(value: authProvider),
           ChangeNotifierProvider<ServiceLocator>.value(value: locator),
           Provider<PreferencesService>.value(value: prefs),
         ],
@@ -374,8 +381,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(trainingService.capturedDisableGymPrompt, isFalse);
 
-    final gymToggle = find.byType(AdaptiveSwitch).first;
-    await tester.ensureVisible(gymToggle);
+    // the switch on the gym row itself: the disabled profile
+    // check now sits between it and warmup
+    final gymToggle = find.descendant(
+      of: find.ancestor(
+        of: find.text(l10n.useGymPrompt),
+        matching: find.byType(Row),
+      ),
+      matching: find.byType(AdaptiveSwitch),
+    );
+    // centered, clear of the error banner pinned at the top
+    await Scrollable.ensureVisible(tester.element(gymToggle), alignment: 0.5);
+    await tester.pumpAndSettle();
     await tester.tap(gymToggle);
     await tester.pumpAndSettle();
 
@@ -385,13 +402,56 @@ void main() {
     expect(trainingService.capturedDisableGymPrompt, isTrue);
   });
 
-  testWidgets('no stored prompt leaves the field empty and hides the toggle', (
+  testWidgets('no stored prompt shows the check disabled with its reason', (
     tester,
   ) async {
     await pumpModal(tester, storedPrompt: '');
     await expandAdvanced(tester);
 
     expect(promptText(tester), isEmpty);
+    expect(find.text(l10n.useDefaultPrompt), findsOneWidget);
+    expect(find.text(l10n.noProfilePromptSet), findsOneWidget);
+    final toggle = tester.widget<AdaptiveSwitch>(
+      find.byType(AdaptiveSwitch).first,
+    );
+    expect(toggle.value, isFalse);
+    expect(toggle.onChanged, isNull);
+    // before warmup when there is no gym check above it
+    expect(
+      tester.getTopLeft(find.text(l10n.includeWarmupCooldown)).dy,
+      greaterThan(tester.getTopLeft(find.text(l10n.useDefaultPrompt)).dy),
+    );
+
+    await tester.tap(find.text(l10n.generate));
+    await tester.pump(const Duration(seconds: 10));
+    await tester.pumpAndSettle();
+    expect(trainingService.capturedDisableDefaultPrompt, isFalse);
+  });
+
+  testWidgets('a prompt arriving after open enables the check', (tester) async {
+    await pumpModal(tester, storedPrompt: '');
+    await expandAdvanced(tester);
+    expect(find.text(l10n.noProfilePromptSet), findsOneWidget);
+
+    // the refresh on open lands after the modal is already up
+    authProvider.updatePrompt('avoid high-impact jumps');
+    await tester.pumpAndSettle();
+
+    expect(find.text(l10n.noProfilePromptSet), findsNothing);
+    expect(find.text('avoid high-impact jumps'), findsOneWidget);
+    final toggle = tester.widget<AdaptiveSwitch>(
+      find.byType(AdaptiveSwitch).first,
+    );
+    expect(toggle.value, isTrue);
+    expect(toggle.onChanged, isNotNull);
+  });
+
+  testWidgets('mobility mode hides the profile check', (tester) async {
+    await pumpModal(tester, storedPrompt: 'avoid high-impact jumps');
+    await tester.tap(find.text(l10n.sessionModeMobility));
+    await tester.pumpAndSettle();
+    await expandAdvanced(tester);
+
     expect(find.text(l10n.useDefaultPrompt), findsNothing);
   });
 
@@ -419,9 +479,7 @@ void main() {
     await expandAdvanced(tester);
     final gymY = tester.getTopLeft(find.text(l10n.useGymPrompt)).dy;
     final profileY = tester.getTopLeft(find.text(l10n.useDefaultPrompt)).dy;
-    final warmupY = tester
-        .getTopLeft(find.text(l10n.includeWarmupCooldown))
-        .dy;
+    final warmupY = tester.getTopLeft(find.text(l10n.includeWarmupCooldown)).dy;
     expect(profileY, greaterThan(gymY));
     expect(warmupY, greaterThan(profileY));
 
@@ -440,5 +498,73 @@ void main() {
       final box = element.renderObject as RenderBox;
       expect(box.size.height, greaterThan(60));
     }
+  });
+
+  BoxDecoration indicatorDecoration(WidgetTester tester) {
+    final container = tester.widget<AnimatedContainer>(
+      find.byKey(VigorSegmentedControl.indicatorKey),
+    );
+    return container.decoration! as BoxDecoration;
+  }
+
+  testWidgets('session switch indicator is orange, then Generate green', (
+    tester,
+  ) async {
+    await pumpModal(tester, storedPrompt: '');
+
+    // Activity style: surface track and full-tab indicator, both
+    // radiusSm, never a pill
+    final track = tester.widget<Container>(
+      find.byKey(VigorSegmentedControl.trackKey),
+    );
+    expect(
+      (track.decoration! as BoxDecoration).borderRadius,
+      VigorRadius.radiusSm,
+    );
+    expect(indicatorDecoration(tester).borderRadius, VigorRadius.radiusSm);
+    expect(indicatorDecoration(tester).color, VigorColors.persimmon);
+    final trainingLabel = tester.widget<Text>(find.text(l10n.trainingRoutines));
+    expect(trainingLabel.style!.color, Colors.white);
+    final mobilityLabel = tester.widget<Text>(
+      find.text(l10n.sessionModeMobility),
+    );
+    expect(mobilityLabel.style!.color, isNot(Colors.white));
+    final leftBefore = tester
+        .getTopLeft(find.byKey(VigorSegmentedControl.indicatorKey))
+        .dx;
+
+    await tester.tap(find.text(l10n.sessionModeMobility));
+    await tester.pumpAndSettle();
+
+    expect(
+      indicatorDecoration(tester).color,
+      VigorColors.byakurokuAdaptive(
+        tester.element(find.byKey(VigorSegmentedControl.indicatorKey)),
+      ),
+    );
+    expect(
+      tester.getTopLeft(find.byKey(VigorSegmentedControl.indicatorKey)).dx,
+      greaterThan(leftBefore),
+    );
+    expect(
+      tester.widget<Text>(find.text(l10n.sessionModeMobility)).style!.color,
+      Colors.white,
+    );
+
+    await tester.tap(find.text(l10n.trainingRoutines));
+    await tester.pumpAndSettle();
+    expect(indicatorDecoration(tester).color, VigorColors.persimmon);
+  });
+
+  testWidgets('calibration keeps mobility disabled on the switch', (
+    tester,
+  ) async {
+    await pumpModal(tester, storedPrompt: '', calibrating: true);
+
+    await tester.tap(find.text(l10n.sessionModeMobility));
+    await tester.pumpAndSettle();
+
+    expect(indicatorDecoration(tester).color, VigorColors.persimmon);
+    expect(find.text(l10n.trainingRoutines), findsOneWidget);
   });
 }

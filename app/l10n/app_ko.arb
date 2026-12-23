@@ -731,6 +731,7 @@
   "generationNodeProgramLoad": "부하 프로그래밍",
   "generationNodeWriteCopy": "세션 설명",
   "useDefaultPrompt": "프로필 프롬프트 사용",
+  "noProfilePromptSet": "프로필 프롬프트가 설정되지 않았습니다. 프로필에서 추가하면 활성화됩니다.",
   "useGymPrompt": "체육관 프롬프트 사용",
   "sessionModeMobility": "모빌리티"
 }

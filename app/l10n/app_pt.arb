@@ -731,6 +731,7 @@
   "generationNodeProgramLoad": "programação de carga",
   "generationNodeWriteCopy": "descrição da sessão",
   "useDefaultPrompt": "Usar prompt do perfil",
+  "noProfilePromptSet": "Nenhum prompt de perfil definido. Adicione um no seu perfil para ativar.",
   "useGymPrompt": "Usar prompt da academia",
   "sessionModeMobility": "Mobilidade"
 }
