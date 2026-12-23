@@ -365,7 +365,11 @@ class VigorTheme {
           ? VigorColors.darkSurface
           : VigorColors.lightSurface,
       selectedColor: VigorColors.indigo.withValues(alpha: 0.15),
-      labelStyle: VigorTypography.label,
+      labelStyle: VigorTypography.label.copyWith(
+        color: brightness == Brightness.dark
+            ? VigorColors.darkTextPrimary
+            : VigorColors.lightTextPrimary,
+      ),
       shape: const RoundedRectangleBorder(borderRadius: VigorRadius.chip),
       side: BorderSide(
         color: brightness == Brightness.dark

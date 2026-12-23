@@ -644,10 +644,23 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
               final isSelected = _jointPainMuscles.contains(muscle);
               return FilterChip(
                 key: ValueKey('joint-pain-$muscle'),
-                label: Text(KnowledgeLabels.muscleLabel(muscle, l10n)),
+                label: Text(
+                  KnowledgeLabels.muscleLabel(muscle, l10n),
+                  style: VigorTypography.label.copyWith(
+                    color: isSelected
+                        ? VigorColors.washi
+                        : VigorColors.textPrimary(context),
+                  ),
+                ),
                 selected: isSelected,
-                selectedColor: VigorColors.crimson.withValues(alpha: 0.15),
-                checkmarkColor: VigorColors.crimson,
+                backgroundColor: VigorColors.surface(context),
+                selectedColor: VigorColors.crimson,
+                checkmarkColor: VigorColors.washi,
+                side: BorderSide(
+                  color: isSelected
+                      ? VigorColors.crimson
+                      : VigorColors.border(context),
+                ),
                 onSelected: (selected) => setState(() {
                   if (selected) {
                     _jointPainMuscles.add(muscle);
