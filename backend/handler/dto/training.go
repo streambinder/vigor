@@ -29,6 +29,11 @@ type PostTrainingRequest struct {
 	// gym's stored prompt (cycle 022, Q-004). Default false: the
 	// gym prompt applies.
 	DisableGymPrompt bool `json:"disableGymPrompt"`
+	// DisableDefaultPrompt opts this generation out of the
+	// stored default (sticky) prompt, which otherwise composes
+	// server-side into the request part. Default false: the
+	// sticky prompt applies.
+	DisableDefaultPrompt bool `json:"disableDefaultPrompt"`
 	// StillSoreMuscles are the muscle groups the user declares
 	// still sore at generation start (cycle 025). Each value must
 	// be one of the seven canonical groups; an unknown value is

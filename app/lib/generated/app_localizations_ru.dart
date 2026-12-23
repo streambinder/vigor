@@ -2288,4 +2288,59 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get stillSoreTitle => 'Still sore from last session?';
+
+  @override
+  String finalizationRetryMessage(String reason, String node, int attempt) {
+    return 'Финальная проверка не пройдена: $reason. Перезапуск с этапа «$node» (попытка $attempt)...';
+  }
+
+  @override
+  String get finalizationReasonConflict =>
+      'указанный риск не смягчён в программе';
+
+  @override
+  String get finalizationReasonAdherence =>
+      'явный элемент запроса отсутствует или противоречит программе';
+
+  @override
+  String get finalizationReasonCopyTruth =>
+      'описание утверждает то, чего нет в программе';
+
+  @override
+  String get finalizationReasonCoherence =>
+      'структура тренировки несогласована';
+
+  @override
+  String get finalizationReasonGate =>
+      'программа нарушает жёсткое ограничение (оборудование, исключение или противопоказание)';
+
+  @override
+  String get generationNodeDeriveParams => 'планирование запроса';
+
+  @override
+  String get generationNodeAnalyzeRecovery => 'анализ восстановления';
+
+  @override
+  String get generationNodeReviewHistory => 'обзор истории';
+
+  @override
+  String get generationNodeCheckConstraints => 'проверка ограничений';
+
+  @override
+  String get generationNodePickType => 'выбор типа';
+
+  @override
+  String get generationNodePickStrategy => 'выбор стратегии';
+
+  @override
+  String get generationNodeTargetMuscles => 'определение мышц';
+
+  @override
+  String get generationNodeSelectExercises => 'подбор упражнений';
+
+  @override
+  String get generationNodeProgramLoad => 'программирование нагрузки';
+
+  @override
+  String get generationNodeWriteCopy => 'описание тренировки';
 }

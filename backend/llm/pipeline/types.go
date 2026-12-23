@@ -36,7 +36,36 @@ const (
 	// in the service layer, after the DAG, once per attempt.
 	StepDeterministicGate GenerationStep = "DETERMINISTIC_GATE"
 	StepAdversarialJudge  GenerationStep = "ADVERSARIAL_JUDGE"
+	// StepFinalizationRestart records the decision-model ranking
+	// that picks the DAG node a finalization loop-back restarts
+	// from, with the full probability ranking behind the choice.
+	StepFinalizationRestart GenerationStep = "FINALIZATION_RESTART"
 )
+
+// FinalizationNotice tells the client why a finished attempt went
+// back: the finalization step (deterministic gate or adversarial
+// judge) rejected it, and the generation restarts from RestartStep
+// instead of from the beginning. The app renders the reason in its
+// own language from Criterion; Severity and ResponsibleStep name
+// the finding that blocked, Attempt the attempt that failed and
+// NextAttempt the one about to run. Criterion is a judge criterion
+// or "deterministic_gate" for a gate rejection.
+type FinalizationNotice struct {
+	Criterion       string `json:"criterion"`
+	Severity        string `json:"severity"`
+	ResponsibleStep string `json:"responsible_step"`
+	RestartStep     string `json:"restart_step"`
+	Attempt         int    `json:"attempt"`
+	NextAttempt     int    `json:"next_attempt"`
+}
+
+// ProgressEvent is one generation progress report: a DAG node
+// completed, or a finalization rejection carrying its notice. A
+// notice event names the finalization step that failed in Step.
+type ProgressEvent struct {
+	Step   GenerationStep      `json:"step"`
+	Notice *FinalizationNotice `json:"notice,omitempty"`
+}
 
 // JudgeCriterion identifies one binary criterion of the adversarial
 // judge (cycle 023, Q-002). The judge answers each criterion with

@@ -87,12 +87,12 @@ func TestGenerateTrainingStillSoreValidationAndPersistence(t *testing.T) {
 	userID := seedCoverageUser(t, db, "still-sore@example.com", `{"goals":["build-strength"]}`)
 
 	if _, err := GenerateTraining(context.Background(), userID, 30, nil, "", "", nil, false, "",
-		nil, nil, []string{"quads"}, "", nil, false, nil, time.UTC, nil); !errors.Is(err, ErrInvalidMuscleFeedback) {
+		nil, nil, []string{"quads"}, "", nil, false, false, nil, time.UTC, nil); !errors.Is(err, ErrInvalidMuscleFeedback) {
 		t.Fatalf("invalid still-sore error = %v, want ErrInvalidMuscleFeedback", err)
 	}
 
 	training, err := GenerateTraining(context.Background(), userID, 30, nil, "", "", nil, false, "",
-		nil, nil, []string{"legs", "chest", "legs"}, "", nil, false,
+		nil, nil, []string{"legs", "chest", "legs"}, "", nil, false, false,
 		[]byte("raw request"), time.UTC, nil)
 	if err != nil {
 		t.Fatalf("GenerateTraining with still-sore declaration: %v", err)

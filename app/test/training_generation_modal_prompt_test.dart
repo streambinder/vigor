@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vigor/generated/app_localizations.dart';
 import 'package:vigor/models/api_response.dart';
+import 'package:vigor/models/finalization_notice.dart';
 import 'package:vigor/models/available_exercise_type.dart';
 import 'package:vigor/models/gym.dart';
 import 'package:vigor/models/profile.dart';
@@ -58,6 +59,8 @@ class _FakeProgressService extends ProgressService {
 class _FakeTrainingService extends TrainingService {
   String? capturedPrompt;
   bool? capturedDisableGymPrompt;
+  bool? capturedDisableDefaultPrompt;
+  FinalizationNotice? noticeToEmit;
 
   @override
   Future<ApiResponse<List<Training>>> getTrainings() async =>
@@ -72,13 +75,14 @@ class _FakeTrainingService extends TrainingService {
     List<String>? partners,
     bool? skipWarmupCooldown,
     bool disableGymPrompt = false,
+    bool disableDefaultPrompt = false,
     String? methodology,
     List<String>? goals,
     List<String>? muscles,
     List<String>? stillSoreMuscles,
     String? type,
     void Function(int attempt)? onRetry,
-    void Function(String step)? onStep,
+    void Function(String step, FinalizationNotice? notice)? onStep,
     void Function()? onStillGenerating,
     Duration? pollIntervalOverride,
     Duration? pollTimeoutOverride,
@@ -86,6 +90,12 @@ class _FakeTrainingService extends TrainingService {
   }) async {
     capturedPrompt = prompt;
     capturedDisableGymPrompt = disableGymPrompt;
+    capturedDisableDefaultPrompt = disableDefaultPrompt;
+    final notice = noticeToEmit;
+    if (notice != null) {
+      onStep?.call('ADVERSARIAL_JUDGE', notice);
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
     return ApiResponse.error('no backend', 500);
   }
 }
@@ -214,27 +224,28 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('pre-fills the prompt field with the stored default prompt', (
+  testWidgets('sticky prompt rides its check, custom field starts empty', (
     tester,
   ) async {
     await pumpModal(tester, storedPrompt: 'avoid high-impact jumps');
     await expandAdvanced(tester);
 
     expect(promptField(), findsOneWidget);
-    expect(promptText(tester).trim(), 'avoid high-impact jumps');
-    expect(promptText(tester).startsWith('avoid high-impact jumps'), isTrue);
+    expect(promptText(tester), isEmpty);
+    expect(find.text(l10n.useDefaultPrompt), findsOneWidget);
+    // the stored text shows under the check, like the gym prompt
+    expect(find.text('avoid high-impact jumps'), findsOneWidget);
   });
 
-  testWidgets('toggle off removes the stored block and keeps the request', (
+  testWidgets('toggle opts out per generation, custom text untouched', (
     tester,
   ) async {
     await pumpModal(tester, storedPrompt: 'avoid high-impact jumps');
     await expandAdvanced(tester);
 
-    // the user types a request after the pre-filled sticky text
     await tester.enterText(
       find.descendant(of: promptField(), matching: find.byType(EditableText)),
-      'avoid high-impact jumps\n\nfocus on legs',
+      'focus on legs',
     );
     await tester.pump();
 
@@ -245,16 +256,26 @@ void main() {
     await tester.pumpAndSettle();
     expect(promptText(tester), 'focus on legs');
 
-    // toggling back on appends the stored prompt exactly once
+    await tester.tap(find.text(l10n.generate));
+    await tester.pump(const Duration(seconds: 10));
+    await tester.pumpAndSettle();
+    expect(trainingService.capturedPrompt, 'focus on legs');
+    expect(trainingService.capturedDisableDefaultPrompt, isTrue);
+
+    // toggling back on re-includes the sticky prompt server-side
     await tester.ensureVisible(defaultPromptToggle);
     await tester.tap(defaultPromptToggle);
     await tester.pumpAndSettle();
-    final text = promptText(tester);
-    expect(text, 'focus on legs\n\navoid high-impact jumps');
-    expect('avoid high-impact jumps'.allMatches(text).length, 1);
+    expect(promptText(tester), 'focus on legs');
+
+    await tester.tap(find.text(l10n.generate));
+    await tester.pump(const Duration(seconds: 10));
+    await tester.pumpAndSettle();
+    expect(trainingService.capturedPrompt, 'focus on legs');
+    expect(trainingService.capturedDisableDefaultPrompt, isFalse);
   });
 
-  testWidgets('generate sends the merged prompt exactly as shown', (
+  testWidgets('generate sends the custom prompt only, check on by default', (
     tester,
   ) async {
     await pumpModal(tester, storedPrompt: 'avoid high-impact jumps');
@@ -262,7 +283,7 @@ void main() {
 
     await tester.enterText(
       find.descendant(of: promptField(), matching: find.byType(EditableText)),
-      'avoid high-impact jumps\n\nfocus on legs',
+      'focus on legs',
     );
     await tester.pump();
 
@@ -271,13 +292,44 @@ void main() {
     await tester.pump(const Duration(seconds: 10));
     await tester.pumpAndSettle();
 
-    expect(
-      trainingService.capturedPrompt,
-      'avoid high-impact jumps\n\nfocus on legs',
-    );
+    expect(trainingService.capturedPrompt, 'focus on legs');
+    expect(trainingService.capturedDisableDefaultPrompt, isFalse);
   });
 
-  testWidgets('calibration shows no pre-fill, no toggle, null prompt', (
+  testWidgets('finalization notice shows why and the restart node', (
+    tester,
+  ) async {
+    trainingService.noticeToEmit = const FinalizationNotice(
+      criterion: 'copy_truth',
+      severity: 'major',
+      responsibleStep: 'WRITE_COPY',
+      restartStep: 'SELECT_EXERCISES',
+      attempt: 1,
+      nextAttempt: 2,
+    );
+    await pumpModal(tester, storedPrompt: '');
+
+    await tester.tap(find.text(l10n.generate));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+
+    expect(
+      find.text(
+        l10n.finalizationRetryMessage(
+          l10n.finalizationReasonCopyTruth,
+          l10n.generationNodeSelectExercises,
+          2,
+        ),
+      ),
+      findsOneWidget,
+    );
+
+    // flush the error notification timer before the test ends
+    await tester.pump(const Duration(seconds: 10));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('calibration shows no toggle and sends null prompt', (
     tester,
   ) async {
     await pumpModal(

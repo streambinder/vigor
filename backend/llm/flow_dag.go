@@ -170,7 +170,7 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 	}
 	progress := func(step pipeline.GenerationStep) {
 		if onProgress != nil {
-			onProgress(step)
+			onProgress(pipeline.ProgressEvent{Step: step})
 		}
 	}
 

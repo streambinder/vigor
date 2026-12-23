@@ -209,6 +209,19 @@ func startHandlerDecisionStub() net.Listener {
 				if len(labels) > 0 {
 					option = labels[0]
 				}
+				// restart ranking marker: STUBRESTART:<NODE>
+				// in the state picks that node, STUBRESTART:fail
+				// names no candidate so the ranking fails closed.
+				if strings.HasPrefix(id, "restart_node") {
+					if _, node, found := strings.Cut(req.State, "STUBRESTART:"); found {
+						node = strings.Fields(node)[0]
+						if node == "fail" {
+							option = "NO_SUCH_NODE"
+						} else if _, ok := criteria[node]; ok {
+							option = node
+						}
+					}
+				}
 				answers[id] = map[string]any{
 					"type": "choice", "choice": option, "confidence": 0.9,
 					"probabilities": map[string]any{option: 1.0},

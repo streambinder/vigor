@@ -25,8 +25,10 @@ import (
 	"gorm.io/datatypes"
 )
 
-// DAGProgressFunc is called after each node completes.
-type DAGProgressFunc func(step pipeline.GenerationStep)
+// DAGProgressFunc is called after each node completes, and when
+// finalization rejects an attempt (the event then carries the
+// notice the app shows for the loop-back).
+type DAGProgressFunc func(event pipeline.ProgressEvent)
 
 // dagStepOrder is the canonical DAG round order used to flatten node results
 // into steps: position is assigned compactly across the executed nodes only,
@@ -66,6 +68,77 @@ func orderedStepsIn(order []pipeline.GenerationStep, nodes map[pipeline.Generati
 	return steps
 }
 
+// TrainingDAGResume carries the completed node results of a
+// GenTrainingDAG attempt, so a finalization loop-back resumes
+// from the ranked node instead of restarting the whole DAG.
+// Exercises and Load are the raw node outputs: the deterministic
+// transforms downstream of them re-run on every attempt, so a
+// resumed attempt re-derives the same program state from the
+// reused selection or load. Steps is the recorded trajectory of
+// the completed nodes, the source of truth for which nodes
+// completed and may be reused.
+type TrainingDAGResume struct {
+	// Derived and DerivedStep carry the derivation the last
+	// attempt ran with, so a restart from DERIVE_PARAMS hands
+	// its fresh derivation to the attempts after it instead of
+	// reverting to the one the service derived upfront.
+	Derived     *pipeline.DerivedParams
+	DerivedStep *model.ModelStep
+	Health      pipeline.HealthAssessment
+	History     pipeline.HistoryAnalysis
+	Constraints pipeline.ConstraintExtraction
+	PickedType  string
+	Strategy    pipeline.Strategy
+	Targeting   pipeline.MuscleTargeting
+	Exercises   pipeline.ExerciseSelection
+	Load        pipeline.LoadProgramming
+	Steps       map[pipeline.GenerationStep]model.ModelStep
+}
+
+// restartOrdinal is the position in dagStepOrder from which a
+// loop-back attempt re-runs: the restart node and everything
+// downstream of it. The parallel layers restart as a layer —
+// naming one of ANALYZE_RECOVERY, REVIEW_HISTORY or
+// CHECK_CONSTRAINTS re-runs all three, and likewise
+// PICK_STRATEGY with TARGET_MUSCLES — because their results feed
+// each other through the deterministic glue between layers.
+// -1 means no resume: no restart node, an unknown node, or a nil
+// resume all re-run the whole DAG.
+func restartOrdinal(req TrainingGenerationRequest) int {
+	if req.Resume == nil || req.RestartNode == "" {
+		return -1
+	}
+	for i, step := range dagStepOrder {
+		if step != req.RestartNode {
+			continue
+		}
+		switch step {
+		case pipeline.StepReviewHistory, pipeline.StepCheckConstraints:
+			return 1
+		case pipeline.StepTargetMuscles:
+			return 5
+		default:
+			return i
+		}
+	}
+	return -1
+}
+
+// cloneNodeResult deep-copies a node result through JSON, so the
+// deterministic transforms that mutate a result never reach the
+// copy the resume holds for the next attempt.
+func cloneNodeResult[T any](result T) T {
+	raw, err := json.Marshal(result)
+	if err != nil {
+		return result
+	}
+	var clone T
+	if err := json.Unmarshal(raw, &clone); err != nil {
+		return result
+	}
+	return clone
+}
+
 // retryFeedbackNote renders the correction note a retried generation
 // hands to the nodes that produce exercises and activities: the exact
 // failure the previous attempt was rejected with, and the standing
@@ -92,7 +165,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	}
 	progress := func(step pipeline.GenerationStep) {
 		if onProgress != nil {
-			onProgress(step)
+			onProgress(pipeline.ProgressEvent{Step: step})
 		}
 	}
 
@@ -116,7 +189,43 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	if tracker == nil {
 		tracker = NewKnowledgeTracker()
 	}
-	tracker.resetExcept(pipeline.StepDeriveParams)
+	// a finalization loop-back resumes from the ranked node: the
+	// upstream node results and their provenance stand, the rest
+	// re-runs. Any other attempt re-earns everything but derive.
+	restart := restartOrdinal(req)
+	resume := req.Resume
+	if resume != nil && resume.Steps == nil {
+		resume.Steps = make(map[pipeline.GenerationStep]model.ModelStep)
+	}
+	reuse := func(step pipeline.GenerationStep) bool {
+		if restart < 0 || resume == nil {
+			return false
+		}
+		for i, candidate := range dagStepOrder {
+			if candidate == step {
+				_, done := resume.Steps[step]
+				return done && i < restart
+			}
+		}
+		return false
+	}
+	record := func(step pipeline.GenerationStep, nodeStep model.ModelStep) {
+		nodes[step] = nodeStep
+		if resume != nil {
+			resume.Steps[step] = nodeStep
+		}
+	}
+	if restart >= 0 {
+		tracker.resetFrom(dagStepOrder, restart)
+		if restart == 0 {
+			// the ranking blamed the derivation itself: drop
+			// the cached derivation and derive again.
+			req.Derived = nil
+			req.DerivedStep = nil
+		}
+	} else {
+		tracker.resetExcept(pipeline.StepDeriveParams)
+	}
 
 	// pre-conditional step, prompted requests only: the tuning parameters a
 	// guided request would carry are deduced from the raw prompt (and any
@@ -155,12 +264,18 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 				return nil, orderedSteps(nodes), fmt.Errorf("derive params node: %w", err)
 			}
 			req.Derived = &derived
-			nodes[pipeline.StepDeriveParams] = deriveStep
+			record(pipeline.StepDeriveParams, deriveStep)
 			progress(pipeline.StepDeriveParams)
 		} else if req.DerivedStep != nil {
-			nodes[pipeline.StepDeriveParams] = *req.DerivedStep
+			record(pipeline.StepDeriveParams, *req.DerivedStep)
 		}
 		applyDerivedParams(&req)
+		if resume != nil && req.Derived != nil {
+			resume.Derived = req.Derived
+			if step, ok := nodes[pipeline.StepDeriveParams]; ok {
+				resume.DerivedStep = &step
+			}
+		}
 	}
 
 	// layer 0: parallel fan-out — health, history, constraints are independent
@@ -173,31 +288,47 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	)
 
 	var wg sync.WaitGroup
-	wg.Add(3)
+	if reuse(pipeline.StepAnalyzeRecovery) &&
+		reuse(pipeline.StepReviewHistory) &&
+		reuse(pipeline.StepCheckConstraints) {
+		healthResult = cloneNodeResult(resume.Health)
+		historyResult = cloneNodeResult(resume.History)
+		constraintResult = cloneNodeResult(resume.Constraints)
+		healthStep = resume.Steps[pipeline.StepAnalyzeRecovery]
+		historyStep = resume.Steps[pipeline.StepReviewHistory]
+		constraintStep = resume.Steps[pipeline.StepCheckConstraints]
+	} else {
+		wg.Add(3)
 
-	go func() {
-		defer wg.Done()
-		healthResult, healthStep, healthErr = runHealthNode(ctx, req.HealthSnapshot, req.Knowledge.FactsFor(pipeline.StepAnalyzeRecovery), tracker)
-		progress(pipeline.StepAnalyzeRecovery)
-	}()
+		go func() {
+			defer wg.Done()
+			healthResult, healthStep, healthErr = runHealthNode(ctx, req.HealthSnapshot, req.Knowledge.FactsFor(pipeline.StepAnalyzeRecovery), tracker)
+			progress(pipeline.StepAnalyzeRecovery)
+		}()
 
-	go func() {
-		defer wg.Done()
-		historyResult, historyStep, historyErr = runHistoryNode(ctx, req.RecentTrainings, req.RecentFeedback, req.RecentHR, req.Knowledge.FactsFor(pipeline.StepReviewHistory), tracker)
-		progress(pipeline.StepReviewHistory)
-	}()
+		go func() {
+			defer wg.Done()
+			historyResult, historyStep, historyErr = runHistoryNode(ctx, req.RecentTrainings, req.RecentFeedback, req.RecentHR, req.Knowledge.FactsFor(pipeline.StepReviewHistory), tracker)
+			progress(pipeline.StepReviewHistory)
+		}()
 
-	go func() {
-		defer wg.Done()
-		constraintResult, constraintStep, constraintErr = runConstraintsNode(ctx, req.Profiles, req.Knowledge.FactsFor(pipeline.StepCheckConstraints), tracker)
-		progress(pipeline.StepCheckConstraints)
-	}()
+		go func() {
+			defer wg.Done()
+			constraintResult, constraintStep, constraintErr = runConstraintsNode(ctx, req.Profiles, req.Knowledge.FactsFor(pipeline.StepCheckConstraints), tracker)
+			progress(pipeline.StepCheckConstraints)
+		}()
 
-	wg.Wait()
+		wg.Wait()
+	}
 
-	nodes[pipeline.StepAnalyzeRecovery] = healthStep
-	nodes[pipeline.StepReviewHistory] = historyStep
-	nodes[pipeline.StepCheckConstraints] = constraintStep
+	record(pipeline.StepAnalyzeRecovery, healthStep)
+	record(pipeline.StepReviewHistory, historyStep)
+	record(pipeline.StepCheckConstraints, constraintStep)
+	if resume != nil && healthErr == nil && historyErr == nil && constraintErr == nil {
+		resume.Health = cloneNodeResult(healthResult)
+		resume.History = cloneNodeResult(historyResult)
+		resume.Constraints = cloneNodeResult(constraintResult)
+	}
 
 	if healthErr != nil {
 		return nil, orderedSteps(nodes), fmt.Errorf("health node: %w", healthErr)
@@ -257,12 +388,24 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		workDuration -= openerMinutes
 	}
 
-	pickStep, err := runPickTypeNode(ctx, &req, healthResult, historyResult, constraintResult, explicitProgram, resolution.pinIDs(), tracker)
-	nodes[pipeline.StepPickType] = pickStep
+	var pickStep model.ModelStep
+	var err error
+	if reuse(pipeline.StepPickType) {
+		req.Type = resume.PickedType
+		pickStep = resume.Steps[pipeline.StepPickType]
+	} else {
+		pickStep, err = runPickTypeNode(ctx, &req, healthResult, historyResult, constraintResult, explicitProgram, resolution.pinIDs(), tracker)
+		if err == nil {
+			progress(pipeline.StepPickType)
+		}
+	}
+	record(pipeline.StepPickType, pickStep)
 	if err != nil {
 		return nil, orderedSteps(nodes), fmt.Errorf("pick-type node: %w", err)
 	}
-	progress(pipeline.StepPickType)
+	if resume != nil {
+		resume.PickedType = req.Type
+	}
 	if err := ctx.Err(); err != nil {
 		return nil, orderedSteps(nodes), err
 	}
@@ -290,35 +433,46 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// one; the selection budget is recomputed on the chosen one.
 	strategyBudget := pricedSlotBudget(workDuration, methodologyPreselected)
 
-	wg.Add(2)
+	if reuse(pipeline.StepPickStrategy) && reuse(pipeline.StepTargetMuscles) {
+		strategyResult = cloneNodeResult(resume.Strategy)
+		targetingResult = cloneNodeResult(resume.Targeting)
+		strategyStep = resume.Steps[pipeline.StepPickStrategy]
+		targetingStep = resume.Steps[pipeline.StepTargetMuscles]
+	} else {
+		wg.Add(2)
 
-	go func() {
-		defer wg.Done()
-		strategyResult, strategyStep, strategyErr = runStrategyNode(
-			ctx, req.Goals, req.Methodology, req.Methodologies,
-			methodologyCoverage(req.WorkExercises, req.Methodologies),
-			healthResult, historyResult,
-			req.UserPrompt, req.Duration, req.SkipWarmupCooldown,
-			explicitProgram, strategyBudget,
-			req.Knowledge.FactsFor(pipeline.StepPickStrategy), tracker,
-		)
-		progress(pipeline.StepPickStrategy)
-	}()
+		go func() {
+			defer wg.Done()
+			strategyResult, strategyStep, strategyErr = runStrategyNode(
+				ctx, req.Goals, req.Methodology, req.Methodologies,
+				methodologyCoverage(req.WorkExercises, req.Methodologies),
+				healthResult, historyResult,
+				req.UserPrompt, req.Duration, req.SkipWarmupCooldown,
+				explicitProgram, strategyBudget,
+				req.Knowledge.FactsFor(pipeline.StepPickStrategy), tracker,
+			)
+			progress(pipeline.StepPickStrategy)
+		}()
 
-	go func() {
-		defer wg.Done()
-		targetingResult, targetingStep, targetingErr = runMuscleTargetingNode(
-			ctx, req.Muscles, req.Goals, muscleCoverage(req.WorkExercises),
-			constraintResult, healthResult, historyResult, req.UserPrompt,
-			explicitProgram, req.Knowledge, tracker, feedback.rest,
-		)
-		progress(pipeline.StepTargetMuscles)
-	}()
+		go func() {
+			defer wg.Done()
+			targetingResult, targetingStep, targetingErr = runMuscleTargetingNode(
+				ctx, req.Muscles, req.Goals, muscleCoverage(req.WorkExercises),
+				constraintResult, healthResult, historyResult, req.UserPrompt,
+				explicitProgram, req.Knowledge, tracker, feedback.rest,
+			)
+			progress(pipeline.StepTargetMuscles)
+		}()
 
-	wg.Wait()
+		wg.Wait()
+	}
 
-	nodes[pipeline.StepPickStrategy] = strategyStep
-	nodes[pipeline.StepTargetMuscles] = targetingStep
+	record(pipeline.StepPickStrategy, strategyStep)
+	record(pipeline.StepTargetMuscles, targetingStep)
+	if resume != nil && strategyErr == nil && targetingErr == nil {
+		resume.Strategy = cloneNodeResult(strategyResult)
+		resume.Targeting = cloneNodeResult(targetingResult)
+	}
 
 	if strategyErr != nil {
 		return nil, orderedSteps(nodes), fmt.Errorf("strategy node: %w", strategyErr)
@@ -390,24 +544,36 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	}
 
 	// layer 2: exercise selection
-	exerciseResult, exerciseStep, err := runExercisesNode(
-		ctx, strategyResult, targetingResult, selectionConstraints, historyResult,
-		req.WorkExercises, req.WarmupExercises, req.CooldownExercises,
-		req.FavoriteExercises, req.RecentExerciseIDs,
-		req.Knowledge.FactsFor(pipeline.StepSelectExercises),
-		chosenKnowledgeNote(resolvedMethodology, req.Knowledge, req.Flags), tracker,
-		resolvedMethodology, req.SkipWarmupCooldown, workDuration,
-		explicitProgram, req.Type, req.Flags, derivedSummary, req.RetryFeedback,
-		reservationPlan, slotCount+openerSlot(resolution),
-		reservationSoftFloor(workDuration, targeted, feedback.rest),
-		elementPromptNote(resolution, effectivePatterns)+feedbackPromptNote(feedback),
-		feedback.rest, resolution.unchosenIDs(),
-	)
-	nodes[pipeline.StepSelectExercises] = exerciseStep
+	var exerciseResult pipeline.ExerciseSelection
+	var exerciseStep model.ModelStep
+	if reuse(pipeline.StepSelectExercises) {
+		exerciseResult = cloneNodeResult(resume.Exercises)
+		exerciseStep = resume.Steps[pipeline.StepSelectExercises]
+	} else {
+		exerciseResult, exerciseStep, err = runExercisesNode(
+			ctx, strategyResult, targetingResult, selectionConstraints, historyResult,
+			req.WorkExercises, req.WarmupExercises, req.CooldownExercises,
+			req.FavoriteExercises, req.RecentExerciseIDs,
+			req.Knowledge.FactsFor(pipeline.StepSelectExercises),
+			chosenKnowledgeNote(resolvedMethodology, req.Knowledge, req.Flags), tracker,
+			resolvedMethodology, req.SkipWarmupCooldown, workDuration,
+			explicitProgram, req.Type, req.Flags, derivedSummary, req.RetryFeedback,
+			reservationPlan, slotCount+openerSlot(resolution),
+			reservationSoftFloor(workDuration, targeted, feedback.rest),
+			elementPromptNote(resolution, effectivePatterns)+feedbackPromptNote(feedback),
+			feedback.rest, resolution.unchosenIDs(),
+		)
+		if err == nil {
+			progress(pipeline.StepSelectExercises)
+		}
+	}
+	record(pipeline.StepSelectExercises, exerciseStep)
 	if err != nil {
 		return nil, orderedSteps(nodes), fmt.Errorf("exercises node: %w", err)
 	}
-	progress(pipeline.StepSelectExercises)
+	if resume != nil {
+		resume.Exercises = cloneNodeResult(exerciseResult)
+	}
 
 	// deterministic safety net: the selection LLM can still leak a
 	// contraindicated or avoided exercise into a warmup/cooldown phase, so
@@ -558,22 +724,34 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	}
 
 	// layer 3: load programming
-	loadResult, loadStep, err := runLoadNode(
-		ctx, strategyResult, exerciseResult, historyResult, healthResult,
-		exerciseModes, weightedExercises, resolvedMethodology,
-		req.Modifiers, req.ModifierVariants,
-		req.Knowledge.FactsFor(pipeline.StepProgramLoad),
-		chosenKnowledgeNote(resolvedMethodology, req.Knowledge, nil), tracker,
-		req.EquipmentIDs, req.FavoriteEquipmentIDs,
-		req.SkipWarmupCooldown, req.Duration,
-		explicitProgram, derivedSummary, req.RetryFeedback,
-		elementPromptNote(resolution, effectivePatterns)+feedbackPromptNote(feedback),
-	)
-	nodes[pipeline.StepProgramLoad] = loadStep
+	var loadResult pipeline.LoadProgramming
+	var loadStep model.ModelStep
+	if reuse(pipeline.StepProgramLoad) {
+		loadResult = cloneNodeResult(resume.Load)
+		loadStep = resume.Steps[pipeline.StepProgramLoad]
+	} else {
+		loadResult, loadStep, err = runLoadNode(
+			ctx, strategyResult, exerciseResult, historyResult, healthResult,
+			exerciseModes, weightedExercises, resolvedMethodology,
+			req.Modifiers, req.ModifierVariants,
+			req.Knowledge.FactsFor(pipeline.StepProgramLoad),
+			chosenKnowledgeNote(resolvedMethodology, req.Knowledge, nil), tracker,
+			req.EquipmentIDs, req.FavoriteEquipmentIDs,
+			req.SkipWarmupCooldown, req.Duration,
+			explicitProgram, derivedSummary, req.RetryFeedback,
+			elementPromptNote(resolution, effectivePatterns)+feedbackPromptNote(feedback),
+		)
+		if err == nil {
+			progress(pipeline.StepProgramLoad)
+		}
+	}
+	record(pipeline.StepProgramLoad, loadStep)
 	if err != nil {
 		return nil, orderedSteps(nodes), fmt.Errorf("load node: %w", err)
 	}
-	progress(pipeline.StepProgramLoad)
+	if resume != nil {
+		resume.Load = cloneNodeResult(loadResult)
+	}
 
 	// deterministic cleanup + loud failure on the raw load output
 	// (cycle 021, R6): invented, duplicated and unusable activities
@@ -857,7 +1035,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		readinessDetail != "",
 		programCopyFacts(loadResult, exercisesByID),
 	)
-	nodes[pipeline.StepWriteCopy] = creativeStep
+	record(pipeline.StepWriteCopy, creativeStep)
 	if err != nil {
 		return nil, orderedSteps(nodes), fmt.Errorf("creative node: %w", err)
 	}

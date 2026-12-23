@@ -712,5 +712,22 @@
   "failedToRefineTraining": "トレーニングをリファインできませんでした",
   "stack": "スタック",
   "parentTraining": "親トレーニング",
-  "childTraining": "子トレーニング"
+  "childTraining": "子トレーニング",
+  "finalizationRetryMessage": "最終チェックに失敗しました：{reason}。{node}から再開します（{attempt}回目）...",
+  "@finalizationRetryMessage": {"placeholders": {"reason": {"type": "String"}, "node": {"type": "String"}, "attempt": {"type": "int"}}},
+  "finalizationReasonConflict": "指摘されたリスクがプログラムで軽減されていません",
+  "finalizationReasonAdherence": "リクエストの明示的な要素が欠けているか矛盾しています",
+  "finalizationReasonCopyTruth": "説明がプログラムにない内容を主張しています",
+  "finalizationReasonCoherence": "セッションの構成に一貫性がありません",
+  "finalizationReasonGate": "プログラムが厳格な制約（器具、除外、禁忌）に違反しています",
+  "generationNodeDeriveParams": "リクエストの計画",
+  "generationNodeAnalyzeRecovery": "回復の分析",
+  "generationNodeReviewHistory": "履歴の確認",
+  "generationNodeCheckConstraints": "制約の確認",
+  "generationNodePickType": "タイプの選択",
+  "generationNodePickStrategy": "戦略の選択",
+  "generationNodeTargetMuscles": "対象筋肉の決定",
+  "generationNodeSelectExercises": "エクササイズの選択",
+  "generationNodeProgramLoad": "負荷の設定",
+  "generationNodeWriteCopy": "セッションの説明"
 }

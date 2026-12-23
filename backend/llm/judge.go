@@ -1005,3 +1005,204 @@ func capText(text string, maxLen int) string {
 func ConditionsText(profiles []model.Profile) string {
 	return userConditionsText(profiles)
 }
+
+// Finalization loop-back restart ranking: when the deterministic
+// gate or the adversarial judge rejects a finished attempt, the
+// decision model ranks the generation DAG nodes by how likely
+// each produced the defect, and the next attempt restarts from
+// the top-ranked node, reusing the upstream node results as they
+// stand. Restarting from the beginning re-rolled every node on
+// near-identical prompts and reproduced the same program and the
+// same findings; restarting at the node that failed keeps the
+// valid upstream work and gives the correction a smaller surface.
+//
+// The ranking owns no fallback, like every decision node: a
+// ranking failure, or an answer naming no candidate node, fails
+// the loop-back closed. The caller then serves the best judged
+// attempt with its residual when one exists, and otherwise fails
+// the generation — it never silently restarts from a node code
+// picked instead.
+
+// dagNodeRoles explains what each generation node owns, in the
+// words the ranking question reads. STRUCTURE is deterministic
+// assembly of the load and copy results: it cannot produce a
+// defect of its own, so it is explained but never a candidate.
+var dagNodeRoles = []struct {
+	step pipeline.GenerationStep
+	role string
+}{
+	{pipeline.StepDeriveParams, "derives the tuning parameters (methodology, goals, muscles, equipment, type, flags, explicit elements) from the request text"},
+	{pipeline.StepAnalyzeRecovery, "reads recovery and readiness and scales volume and intensity"},
+	{pipeline.StepReviewHistory, "reads recent trainings and feedback: progression, deload and avoid-list calls"},
+	{pipeline.StepCheckConstraints, "extracts contraindicated movement patterns and accommodations from the profile conditions"},
+	{pipeline.StepPickType, "picks the session type when the request leaves it open"},
+	{pipeline.StepPickStrategy, "picks the methodology and the session strategy against the priced-slot budget"},
+	{pipeline.StepTargetMuscles, "decides which muscle groups are primary, secondary and rested"},
+	{pipeline.StepSelectExercises, "selects the exercises for every phase from the servable pool, honoring pins, exclusions, reservations and contraindications"},
+	{pipeline.StepProgramLoad, "programs blocks, repeats, reps or durations, weights and rests for the selected exercises"},
+	{pipeline.StepWriteCopy, "writes the session name and description from the finished program"},
+	{pipeline.StepStructure, "deterministic assembly of the program and copy into the training; it makes no decision and cannot be the failed node"},
+}
+
+// RestartCandidates are the nodes a loop-back may restart from,
+// in DAG order: every decision node, never the deterministic
+// assembly.
+func RestartCandidates() []pipeline.GenerationStep {
+	candidates := make([]pipeline.GenerationStep, 0, len(dagNodeRoles))
+	for _, node := range dagNodeRoles {
+		if node.step == pipeline.StepStructure {
+			continue
+		}
+		candidates = append(candidates, node.step)
+	}
+	return candidates
+}
+
+// RestartRanking is one ranking round: the node the next attempt
+// restarts from, the full probability ranking behind the choice,
+// and the trajectory step recording the round.
+type RestartRanking struct {
+	Node          pipeline.GenerationStep
+	Probabilities map[string]float64
+	Step          model.ModelStep
+	Cost          float64
+}
+
+// RankRestartNode asks the decision model which DAG node most
+// likely produced the defect finalization rejected: one choice
+// question over the candidate nodes, on the same grounded state
+// the judge read plus the findings or gate violations that
+// blocked the attempt and the role of every node. The answer
+// distribution is the ranking; its top node is the restart.
+func RankRestartNode(ctx context.Context, in JudgeInput, findings []pipeline.JudgeFinding, gateViolations []string) (RestartRanking, error) {
+	options := make(map[string]string, len(dagNodeRoles))
+	for _, node := range dagNodeRoles {
+		if node.step == pipeline.StepStructure {
+			continue
+		}
+		options[string(node.step)] = node.role
+	}
+	question := dm.Question{
+		ID:   "restart:node",
+		Kind: dm.KindChoice,
+		Instructions: "The finalization step rejected this generated training " +
+			"for the defects listed in the state. Which generation node most " +
+			"likely produced the defect, so that re-running that node and the " +
+			"nodes downstream of it — while reusing every upstream result " +
+			"unchanged — can fix it? Rank every node by that likelihood. " +
+			"Blame the earliest node whose own decision is wrong: a wrong " +
+			"exercise in the program is a selection defect even when the copy " +
+			"also describes it falsely, a false copy claim about a correct " +
+			"program is a copy defect, wrong loads, rests or duration are a " +
+			"load-programming defect, a missed explicit element is a " +
+			"derivation or selection defect, and an unmitigated risk is a " +
+			"constraints, selection or load defect depending on where the " +
+			"mitigation should have happened. Do not blame a node for a " +
+			"defect it had no decision over.",
+		Options: options,
+	}
+	answers, step, err := decide(ctx, restartState(in, findings, gateViolations), []dm.Question{question})
+	step.Step = string(pipeline.StepFinalizationRestart)
+	payload := step.DM.Data()
+	ranking := RestartRanking{Step: step, Cost: payload.Usage.Cost}
+	if err != nil {
+		payload.Notes = append(payload.Notes,
+			"restart ranking failure, loop-back fails closed: "+err.Error())
+		ranking.Step.DM = datatypes.NewJSONType(payload)
+		return ranking, fmt.Errorf("restart ranking: %w", err)
+	}
+	answer := answers["restart:node"]
+	node := pipeline.GenerationStep(answer.Choice)
+	valid := false
+	for _, candidate := range RestartCandidates() {
+		if candidate == node {
+			valid = true
+			break
+		}
+	}
+	if !valid {
+		payload.Notes = append(payload.Notes,
+			"restart ranking named no candidate node, loop-back fails closed: "+answer.Choice)
+		ranking.Step.DM = datatypes.NewJSONType(payload)
+		return ranking, fmt.Errorf("restart ranking: decision model named no candidate node (%q)", answer.Choice)
+	}
+	ranking.Node = node
+	ranking.Probabilities = answer.Probabilities
+	payload.Notes = append(payload.Notes, "restart ranking: "+ranking.Line())
+	ranking.Step.DM = datatypes.NewJSONType(payload)
+	return ranking, nil
+}
+
+// Line renders the ranking as the single recorded line the
+// trajectory and the retry feedback share: the restart node
+// first, then the ranked candidates with their probabilities.
+func (r RestartRanking) Line() string {
+	type scored struct {
+		node        string
+		probability float64
+	}
+	ranked := make([]scored, 0, len(r.Probabilities))
+	for node, probability := range r.Probabilities {
+		ranked = append(ranked, scored{node, probability})
+	}
+	sort.Slice(ranked, func(i, j int) bool {
+		if ranked[i].probability != ranked[j].probability {
+			return ranked[i].probability > ranked[j].probability
+		}
+		return ranked[i].node < ranked[j].node
+	})
+	parts := make([]string, 0, len(ranked))
+	for _, entry := range ranked {
+		parts = append(parts, fmt.Sprintf("%s %.2f", entry.node, entry.probability))
+	}
+	return fmt.Sprintf("restart from %s; node ranking: %s",
+		r.Node, strings.Join(parts, ", "))
+}
+
+// restartState renders the grounded state of one ranking round:
+// the judge state, the defects that blocked the attempt, and the
+// role of every DAG node.
+func restartState(in JudgeInput, findings []pipeline.JudgeFinding, gateViolations []string) string {
+	var b strings.Builder
+	b.WriteString(judgeState(in))
+	b.WriteString("\nFINALIZATION DEFECTS (why the attempt was rejected):\n")
+	for _, violation := range gateViolations {
+		b.WriteString("- deterministic gate: " + violation + "\n")
+	}
+	for _, finding := range findings {
+		b.WriteString("- " + findingLine(finding) + "\n")
+	}
+	b.WriteString("\nGENERATION DAG NODES, in order, and what each owns:\n")
+	for _, node := range dagNodeRoles {
+		fmt.Fprintf(&b, "- %s: %s\n", node.step, node.role)
+	}
+	b.WriteString("The next attempt reuses every result upstream of the " +
+		"restart node unchanged and re-runs the restart node and " +
+		"everything downstream of it.\n")
+	return b.String()
+}
+
+// FinalizationNoticeFor builds the client notice of a loop-back:
+// the worst blocking finding names the reason, or the gate when
+// it rejected the attempt before the judge ran.
+func FinalizationNoticeFor(findings []pipeline.JudgeFinding, restart pipeline.GenerationStep, attempt int) pipeline.FinalizationNotice {
+	notice := pipeline.FinalizationNotice{
+		Criterion:       "deterministic_gate",
+		Severity:        "blocker",
+		ResponsibleStep: string(pipeline.StepDeterministicGate),
+		RestartStep:     string(restart),
+		Attempt:         attempt,
+		NextAttempt:     attempt + 1,
+	}
+	weight := map[string]float64{"blocker": 3, "major": 2, "minor": 1}
+	worst := -1.0
+	for _, finding := range BlockingFindings(findings) {
+		if score := weight[finding.Severity] + finding.Probability; score > worst {
+			worst = score
+			notice.Criterion = string(finding.Criterion)
+			notice.Severity = finding.Severity
+			notice.ResponsibleStep = finding.ResponsibleStep
+		}
+	}
+	return notice
+}

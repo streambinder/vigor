@@ -712,5 +712,22 @@
   "failedToRefineTraining": "Échec de l'affinement de l'entraînement",
   "stack": "Pile",
   "parentTraining": "Entraînement parent",
-  "childTraining": "Entraînement enfant"
+  "childTraining": "Entraînement enfant",
+  "finalizationRetryMessage": "Contrôle final échoué : {reason}. Redémarrage depuis {node} (tentative {attempt})...",
+  "@finalizationRetryMessage": {"placeholders": {"reason": {"type": "String"}, "node": {"type": "String"}, "attempt": {"type": "int"}}},
+  "finalizationReasonConflict": "un risque signalé n'est pas atténué dans le programme",
+  "finalizationReasonAdherence": "un élément explicite de ta demande est absent ou contredit",
+  "finalizationReasonCopyTruth": "la description affirme quelque chose que le programme ne contient pas",
+  "finalizationReasonCoherence": "la structure de la séance est incohérente",
+  "finalizationReasonGate": "le programme enfreint une contrainte stricte (équipement, exclusion ou contre-indication)",
+  "generationNodeDeriveParams": "planification de la demande",
+  "generationNodeAnalyzeRecovery": "analyse de la récupération",
+  "generationNodeReviewHistory": "revue de l'historique",
+  "generationNodeCheckConstraints": "vérification des contraintes",
+  "generationNodePickType": "choix du type",
+  "generationNodePickStrategy": "choix de la stratégie",
+  "generationNodeTargetMuscles": "ciblage des muscles",
+  "generationNodeSelectExercises": "sélection des exercices",
+  "generationNodeProgramLoad": "programmation de la charge",
+  "generationNodeWriteCopy": "description de la séance"
 }

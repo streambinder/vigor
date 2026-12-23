@@ -29,8 +29,8 @@ func TestGenerateTrainingSuccessCoverage(t *testing.T) {
 	// the counter is atomic
 	var progress atomic.Int32
 	training, err := GenerateTraining(context.Background(), userID, 30, nil, "", "",
-		[]string{partnerID.String()}, false, "", nil, nil, nil, "", nil, false,
-		[]byte("raw request"), time.UTC, func(step pipeline.GenerationStep) { progress.Add(1) })
+		[]string{partnerID.String()}, false, "", nil, nil, nil, "", nil, false, false,
+		[]byte("raw request"), time.UTC, func(event pipeline.ProgressEvent) { progress.Add(1) })
 	if err != nil {
 		t.Fatalf("GenerateTraining: %v", err)
 	}
@@ -60,7 +60,7 @@ func TestGenerateTrainingSuccessCoverage(t *testing.T) {
 		gymID.String(), userID.String()).Error; err != nil {
 		t.Fatal(err)
 	}
-	second, err := GenerateTraining(context.Background(), userID, 30, nil, gymID.String(), "", nil, false, "strength", nil, []string{"quads"}, nil, "", nil, false, nil, time.UTC, nil)
+	second, err := GenerateTraining(context.Background(), userID, 30, nil, gymID.String(), "", nil, false, "strength", nil, []string{"quads"}, nil, "", nil, false, false, nil, time.UTC, nil)
 	if err != nil {
 		t.Fatalf("GenerateTraining gym: %v", err)
 	}
@@ -428,12 +428,12 @@ func TestGenerateTrainingFailureModesCoverage(t *testing.T) {
 
 	// the strategy stage answers garbage: the DAG fails on every
 	// attempt and the error surfaces
-	if _, err := GenerateTraining(context.Background(), fakeDBOwnerID, 30, nil, "", "STUBFAIL:strategy-bad", nil, false, "", nil, nil, nil, "", nil, false, nil, time.UTC, nil); err == nil {
+	if _, err := GenerateTraining(context.Background(), fakeDBOwnerID, 30, nil, "", "STUBFAIL:strategy-bad", nil, false, "", nil, nil, nil, "", nil, false, false, nil, time.UTC, nil); err == nil {
 		t.Fatalf("strategy failure must surface: %v", err)
 	}
 	// the load stage answers a stub-sized session that cannot scale
 	// to the requested duration: validation rejects every attempt
-	if _, err := GenerateTraining(context.Background(), fakeDBOwnerID, 30, nil, "", "STUBFAIL:load-short", nil, false, "", nil, nil, nil, "", nil, false, nil, time.UTC, nil); !errors.Is(err, ErrMalformedTraining) {
+	if _, err := GenerateTraining(context.Background(), fakeDBOwnerID, 30, nil, "", "STUBFAIL:load-short", nil, false, "", nil, nil, nil, "", nil, false, false, nil, time.UTC, nil); !errors.Is(err, ErrMalformedTraining) {
 		t.Fatalf("load-short err = %v", err)
 	}
 }
@@ -451,7 +451,7 @@ func TestGenerateTrainingFailurePersistsTrajectories(t *testing.T) {
 
 	// the strategy stage answers garbage: the DAG fails on every attempt
 	if _, err := GenerateTraining(context.Background(), userID, 30, nil, "", "STUBFAIL:strategy-bad",
-		nil, false, "", nil, nil, nil, "", nil, false, []byte("raw request"), time.UTC, nil); err == nil {
+		nil, false, "", nil, nil, nil, "", nil, false, false, []byte("raw request"), time.UTC, nil); err == nil {
 		t.Fatal("strategy failure must surface")
 	}
 
@@ -526,7 +526,7 @@ func TestGenerateTrainingCancelled(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
 	if _, err := GenerateTraining(ctx, userID, 30, nil, "", "",
-		nil, false, "", nil, nil, nil, "", nil, false, nil, time.UTC, nil); !errors.Is(err, ErrGenerationCancelled) {
+		nil, false, "", nil, nil, nil, "", nil, false, false, nil, time.UTC, nil); !errors.Is(err, ErrGenerationCancelled) {
 		t.Fatalf("cancelled generation err = %v, want ErrGenerationCancelled", err)
 	}
 }
@@ -581,7 +581,7 @@ func TestGenerateTrainingJudgeBlocksAndServesBestAtCap(t *testing.T) {
 	userID := fakeDBOwnerID
 
 	training, err := GenerateTraining(context.Background(), userID, 30, nil, "",
-		"STUBJUDGE:block a gentle strength session", nil, false, "", nil, nil, nil, "", nil, false,
+		"STUBJUDGE:block a gentle strength session", nil, false, "", nil, nil, nil, "", nil, false, false,
 		[]byte("raw request"), time.UTC, nil)
 	if err != nil {
 		t.Fatalf("GenerateTraining judge-blocked: %v", err)
@@ -624,7 +624,7 @@ func TestGenerateTrainingJudgeFailureFailsClosed(t *testing.T) {
 	userID := fakeDBOwnerID
 
 	training, err := GenerateTraining(context.Background(), userID, 30, nil, "",
-		"STUBJUDGE:fail a gentle strength session", nil, false, "", nil, nil, nil, "", nil, false,
+		"STUBJUDGE:fail a gentle strength session", nil, false, "", nil, nil, nil, "", nil, false, false,
 		nil, time.UTC, nil)
 	if err == nil || training != nil {
 		t.Fatalf("GenerateTraining judge failure = %v, %v; want fail-closed error", training, err)
@@ -642,7 +642,7 @@ func TestGenerateTrainingGateFailureFailsClosed(t *testing.T) {
 	useFakeKnowledgeBarbellOnly(t)
 	training, err := GenerateTraining(context.Background(), fakeDBOwnerID, 30,
 		[]string{"dumbbell"}, "", "a gentle strength session",
-		nil, false, "", nil, nil, nil, "", nil, false, nil, time.UTC, nil)
+		nil, false, "", nil, nil, nil, "", nil, false, false, nil, time.UTC, nil)
 	if err == nil || training != nil {
 		t.Fatalf("GenerateTraining gate failure = %v, %v; want fail-closed error", training, err)
 	}
@@ -668,9 +668,9 @@ func judgeResidualNotes(training *model.Training) string {
 // countAttempts returns a progress callback counting generation
 // attempts: WRITE_COPY fires once per DAG attempt, so its count
 // is the attempt count the judge loop-back produced.
-func countAttempts(counter *atomic.Int32) func(pipeline.GenerationStep) {
-	return func(step pipeline.GenerationStep) {
-		if step == pipeline.StepWriteCopy {
+func countAttempts(counter *atomic.Int32) func(pipeline.ProgressEvent) {
+	return func(event pipeline.ProgressEvent) {
+		if event.Step == pipeline.StepWriteCopy && event.Notice == nil {
 			counter.Add(1)
 		}
 	}
@@ -689,7 +689,7 @@ func TestGenerateTrainingJudgeMinorServesWithoutLoopBack(t *testing.T) {
 
 	var attempts atomic.Int32
 	training, err := GenerateTraining(context.Background(), fakeDBOwnerID, 30, nil, "",
-		"STUBJUDGE:minor a gentle strength session", nil, false, "", nil, nil, nil, "", nil, false,
+		"STUBJUDGE:minor a gentle strength session", nil, false, "", nil, nil, nil, "", nil, false, false,
 		[]byte("raw request"), time.UTC, countAttempts(&attempts))
 	if err != nil {
 		t.Fatalf("GenerateTraining minor-only: %v", err)
@@ -714,7 +714,7 @@ func TestGenerateTrainingJudgeBlockerLoopsBackToCap(t *testing.T) {
 
 	var attempts atomic.Int32
 	training, err := GenerateTraining(context.Background(), fakeDBOwnerID, 30, nil, "",
-		"STUBJUDGE:block a gentle strength session", nil, false, "", nil, nil, nil, "", nil, false,
+		"STUBJUDGE:block a gentle strength session", nil, false, "", nil, nil, nil, "", nil, false, false,
 		[]byte("raw request"), time.UTC, countAttempts(&attempts))
 	if err != nil {
 		t.Fatalf("GenerateTraining blocker: %v", err)
@@ -747,7 +747,7 @@ func TestGenerateTrainingLoopBackBudgetServesBest(t *testing.T) {
 
 	var attempts atomic.Int32
 	training, err := GenerateTraining(context.Background(), fakeDBOwnerID, 30, nil, "",
-		"STUBJUDGE:block a gentle strength session", nil, false, "", nil, nil, nil, "", nil, false,
+		"STUBJUDGE:block a gentle strength session", nil, false, "", nil, nil, nil, "", nil, false, false,
 		[]byte("raw request"), time.UTC, countAttempts(&attempts))
 	if err != nil {
 		t.Fatalf("GenerateTraining over budget: %v", err)
@@ -758,5 +758,129 @@ func TestGenerateTrainingLoopBackBudgetServesBest(t *testing.T) {
 	residual := judgeResidualNotes(training)
 	if !strings.Contains(residual, "loop-back time budget spent; best attempt served") {
 		t.Errorf("residual notes = %q, want the budget serve recorded", residual)
+	}
+}
+
+// TestGenerateTrainingFinalizationNoticeAndRestart arms the
+// loop-back contract: a blocker rejection tells the client why
+// the generation went back (criterion, severity, responsible
+// step) and from which ranked node it restarts, once per
+// loop-back, and the attempts still run to the cap.
+func TestGenerateTrainingFinalizationNoticeAndRestart(t *testing.T) {
+	useFakeDB(t)
+	useFakeKnowledge(t)
+
+	var attempts atomic.Int32
+	var notices []pipeline.FinalizationNotice
+	training, err := GenerateTraining(context.Background(), fakeDBOwnerID, 30, nil, "",
+		"STUBJUDGE:block STUBRESTART:WRITE_COPY a gentle strength session", nil, false, "", nil, nil, nil, "", nil, false, false,
+		[]byte("raw request"), time.UTC, func(event pipeline.ProgressEvent) {
+			if event.Step == pipeline.StepWriteCopy && event.Notice == nil {
+				attempts.Add(1)
+			}
+			if event.Notice != nil {
+				notices = append(notices, *event.Notice)
+			}
+		})
+	if err != nil {
+		t.Fatalf("GenerateTraining blocker with restart: %v", err)
+	}
+	if training == nil {
+		t.Fatal("no training served at the cap")
+	}
+	if attempts.Load() != maxGenerationRetries+1 {
+		t.Errorf("attempts = %d, want %d", attempts.Load(), maxGenerationRetries+1)
+	}
+	if len(notices) != maxGenerationRetries {
+		t.Fatalf("notices = %d, want one per loop-back (%d)", len(notices), maxGenerationRetries)
+	}
+	for i, notice := range notices {
+		if notice.Criterion != "conflict_mitigation" || notice.Severity != "blocker" ||
+			notice.RestartStep != "WRITE_COPY" ||
+			notice.Attempt != i+1 || notice.NextAttempt != i+2 {
+			t.Errorf("notice %d = %+v, want blocker conflict restarting from WRITE_COPY", i, notice)
+		}
+	}
+}
+
+// TestGenerateTrainingRestartRankingFailureServesBest arms the
+// no-fallback rule at the service layer: when the restart
+// ranking names no candidate node, the loop-back does not
+// restart from a node code picked instead; the best judged
+// attempt is served with the ranking failure in its residual.
+func TestGenerateTrainingRestartRankingFailureServesBest(t *testing.T) {
+	useFakeDB(t)
+	useFakeKnowledge(t)
+
+	var attempts atomic.Int32
+	training, err := GenerateTraining(context.Background(), fakeDBOwnerID, 30, nil, "",
+		"STUBJUDGE:block STUBRESTART:fail a gentle strength session", nil, false, "", nil, nil, nil, "", nil, false, false,
+		[]byte("raw request"), time.UTC, countAttempts(&attempts))
+	if err != nil {
+		t.Fatalf("GenerateTraining ranking failure: %v", err)
+	}
+	if attempts.Load() != 1 {
+		t.Errorf("attempts = %d, want 1: no loop-back without a ranking", attempts.Load())
+	}
+	residual := judgeResidualNotes(training)
+	if !strings.Contains(residual, "restart ranking failed; best attempt served") {
+		t.Errorf("residual notes = %q, want the ranking failure recorded", residual)
+	}
+}
+
+// TestGenerateTrainingGateNoticeAndRestart arms the gate
+// loop-back: the client notice names the deterministic gate as
+// the reason and the ranked node as the restart, once per
+// loop-back, and the cap still fails the generation closed.
+func TestGenerateTrainingGateNoticeAndRestart(t *testing.T) {
+	useFakeDB(t)
+	useFakeKnowledgeBarbellOnly(t)
+
+	var notices []pipeline.FinalizationNotice
+	training, err := GenerateTraining(context.Background(), fakeDBOwnerID, 30,
+		[]string{"dumbbell"}, "", "STUBRESTART:PROGRAM_LOAD a gentle strength session",
+		nil, false, "", nil, nil, nil, "", nil, false, false, nil, time.UTC,
+		func(event pipeline.ProgressEvent) {
+			if event.Notice != nil {
+				notices = append(notices, *event.Notice)
+			}
+		})
+	if err == nil || training != nil {
+		t.Fatalf("GenerateTraining gate failure = %v, %v; want fail-closed error", training, err)
+	}
+	if len(notices) != maxGenerationRetries {
+		t.Fatalf("notices = %d, want one per loop-back (%d)", len(notices), maxGenerationRetries)
+	}
+	for i, notice := range notices {
+		if notice.Criterion != "deterministic_gate" || notice.Severity != "blocker" ||
+			notice.ResponsibleStep != "DETERMINISTIC_GATE" ||
+			notice.RestartStep != "PROGRAM_LOAD" ||
+			notice.Attempt != i+1 || notice.NextAttempt != i+2 {
+			t.Errorf("notice %d = %+v, want the gate restarting from PROGRAM_LOAD", i, notice)
+		}
+	}
+}
+
+// TestGenerateTrainingGateRankingFailureFailsClosed arms the
+// no-fallback rule on the gate path: with no judged attempt to
+// serve and no ranking, the generation fails closed at once
+// instead of restarting from a node code picked instead.
+func TestGenerateTrainingGateRankingFailureFailsClosed(t *testing.T) {
+	useFakeDB(t)
+	useFakeKnowledgeBarbellOnly(t)
+
+	var attempts atomic.Int32
+	training, err := GenerateTraining(context.Background(), fakeDBOwnerID, 30,
+		[]string{"dumbbell"}, "", "STUBRESTART:fail a gentle strength session",
+		nil, false, "", nil, nil, nil, "", nil, false, false, nil, time.UTC,
+		countAttempts(&attempts))
+	if err == nil || training != nil {
+		t.Fatalf("GenerateTraining gate ranking failure = %v, %v; want fail-closed error", training, err)
+	}
+	if !strings.Contains(err.Error(), "restart ranking") {
+		t.Errorf("err = %v, want the ranking failure", err)
+	}
+	if attempts.Load() != 1 {
+		t.Errorf("attempts = %d, want 1: no loop-back without a ranking", attempts.Load())
 	}
 }

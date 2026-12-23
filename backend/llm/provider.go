@@ -134,6 +134,19 @@ type TrainingGenerationRequest struct {
 	// re-rolls the same models on the same prompts and repeats the
 	// same failure.
 	RetryFeedback string
+	// Resume carries the completed node results of a previous
+	// attempt, so a finalization loop-back re-runs only the
+	// restart node and the nodes downstream of it, reusing the
+	// upstream results as they stand. The service owns one resume
+	// per generation and passes the same pointer on every attempt;
+	// GenTrainingDAG fills it in as nodes complete, including on
+	// failure, and reads it back when RestartNode is set. Nil
+	// means a fresh generation: every node runs.
+	Resume *TrainingDAGResume
+	// RestartNode names the DAG node a loop-back attempt restarts
+	// from, chosen by the decision model ranking the nodes of the
+	// failed attempt. Empty re-runs the whole DAG.
+	RestartNode pipeline.GenerationStep
 }
 
 // reasoning effort levels, as understood by openrouter.

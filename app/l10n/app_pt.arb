@@ -712,5 +712,22 @@
   "failedToRefineTraining": "Falha ao refinar o treino",
   "stack": "Pilha",
   "parentTraining": "Treino pai",
-  "childTraining": "Treino filho"
+  "childTraining": "Treino filho",
+  "finalizationRetryMessage": "Verificação final falhou: {reason}. Reiniciando a partir de {node} (tentativa {attempt})...",
+  "@finalizationRetryMessage": {"placeholders": {"reason": {"type": "String"}, "node": {"type": "String"}, "attempt": {"type": "int"}}},
+  "finalizationReasonConflict": "um risco sinalizado não é mitigado no programa",
+  "finalizationReasonAdherence": "um elemento explícito do seu pedido está ausente ou contradito",
+  "finalizationReasonCopyTruth": "a descrição afirma algo que o programa não contém",
+  "finalizationReasonCoherence": "a estrutura da sessão é incoerente",
+  "finalizationReasonGate": "o programa viola uma restrição rígida (equipamento, exclusão ou contraindicação)",
+  "generationNodeDeriveParams": "planejamento do pedido",
+  "generationNodeAnalyzeRecovery": "análise de recuperação",
+  "generationNodeReviewHistory": "revisão do histórico",
+  "generationNodeCheckConstraints": "verificação de restrições",
+  "generationNodePickType": "escolha do tipo",
+  "generationNodePickStrategy": "escolha da estratégia",
+  "generationNodeTargetMuscles": "definição de músculos",
+  "generationNodeSelectExercises": "seleção de exercícios",
+  "generationNodeProgramLoad": "programação de carga",
+  "generationNodeWriteCopy": "descrição da sessão"
 }

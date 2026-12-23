@@ -175,7 +175,7 @@ func derivePromptParams(ctx context.Context, promptText, gymPrompt string, artic
 		return nil, err
 	}
 	if onProgress != nil {
-		onProgress(pipeline.StepDeriveParams)
+		onProgress(pipeline.ProgressEvent{Step: pipeline.StepDeriveParams})
 	}
 	return derivation, nil
 }
@@ -194,6 +194,25 @@ func loadMovementCandidates() ([]llm.MovementCandidate, error) {
 		candidates[i] = llm.MovementCandidateFor(ex)
 	}
 	return candidates, nil
+}
+
+// composeStickyPrompt joins the stored default prompt and
+// today's custom prompt into the request text the derivation
+// reads: the sticky part first, the custom part after it, the
+// same composition the modal pre-fill produced when the user
+// typed the request after the stored text. Either part alone
+// stands as itself.
+func composeStickyPrompt(sticky, custom string) string {
+	sticky = strings.TrimSpace(sticky)
+	custom = strings.TrimSpace(custom)
+	switch {
+	case sticky == "":
+		return custom
+	case custom == "":
+		return sticky
+	default:
+		return sticky + "\n\n" + custom
+	}
 }
 
 // promptRetrievalQuery builds the exercise pool retrieval text for a prompted
@@ -330,7 +349,7 @@ func validateExerciseFlags(flags []string) error {
 	return nil
 }
 
-func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equipment []string, gymID, prompt string, partners []string, skipWarmupCooldown bool, methodology string, goals []string, muscles []string, stillSoreMuscles []string, exerciseType string, flags []string, disableGymPrompt bool, request []byte, loc *time.Location, onProgress llm.DAGProgressFunc) (*model.Training, error) {
+func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equipment []string, gymID, prompt string, partners []string, skipWarmupCooldown bool, methodology string, goals []string, muscles []string, stillSoreMuscles []string, exerciseType string, flags []string, disableGymPrompt bool, disableDefaultPrompt bool, request []byte, loc *time.Location, onProgress llm.DAGProgressFunc) (*model.Training, error) {
 	// the loop-back budget clock starts with the request, so the
 	// derivation and retrieval time counts against it too: the
 	// budget bounds the wait the user perceives, not one phase.
@@ -383,6 +402,24 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		analyze = true
 	}
 
+	// the stored default prompt (the sticky prompt) composes
+	// server-side into the request part, ahead of today's custom
+	// prompt, at the rank it always held inside the request text.
+	// The modal check opts out per generation, like the gym
+	// prompt check; calibration suppresses it, and partner
+	// generation composes the owner's sticky prompt once.
+	var requestorProfile model.Profile
+	if err := database.DB.First(&requestorProfile, "user_id = ?", userID).Error; err != nil {
+		return nil, ErrUserNotFound
+	}
+	stickyPrompt := ""
+	if !disableDefaultPrompt && !calibrating {
+		stickyPrompt = strings.TrimSpace(requestorProfile.Prompt)
+	}
+	if stickyPrompt != "" {
+		analyze = true
+	}
+
 	if duration <= 0 {
 		return nil, ErrDurationRequired
 	}
@@ -410,9 +447,9 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 	// filters come from the derivation where the user left gaps
 	var derivation *promptDerivation
 	var articles []string
-	originalPrompt := prompt
+	originalPrompt := composeStickyPrompt(stickyPrompt, prompt)
 	if analyze {
-		for _, url := range util.ExtractURLs(prompt) {
+		for _, url := range util.ExtractURLs(originalPrompt) {
 			text, err := util.FetchResource(url)
 			if err != nil {
 				log.Warn().Err(err).Str("url", url).Msg("prompt resource fetch failed")
@@ -437,7 +474,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			declared.Equipment = gym.Equipment
 		}
 		var err error
-		derivation, err = derivePromptParams(ctx, prompt, gymPrompt, articles, declared, onProgress)
+		derivation, err = derivePromptParams(ctx, originalPrompt, gymPrompt, articles, declared, onProgress)
 		if err != nil {
 			return nil, err
 		}
@@ -472,11 +509,6 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		if derivation.derived.ProgramText != "" {
 			articles = []string{derivation.derived.ProgramText}
 		}
-	}
-
-	var requestorProfile model.Profile
-	if err := database.DB.First(&requestorProfile, "user_id = ?", userID).Error; err != nil {
-		return nil, ErrUserNotFound
 	}
 
 	profiles := []model.Profile{requestorProfile}
@@ -900,6 +932,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		GymPrompt:            gymPrompt,
 		ElementCatalog:       elementCatalog,
 		Correlator:           rag.CorrelateMentions,
+		Resume:               &llm.TrainingDAGResume{},
 	}
 	if analyze {
 		// the params were derived upfront (before pool retrieval), filling
@@ -949,6 +982,10 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 	// the failure the previous attempt ended with, fed back into the
 	// next attempt's prompts (empty on the first attempt)
 	var retryFeedback string
+	// the DAG node the next attempt restarts from, ranked by the
+	// decision model when finalization rejected the previous
+	// attempt; empty re-runs the whole DAG
+	var pendingRestart pipeline.GenerationStep
 	// the best judge-blocked attempt so far (cycle 023, Q-004): at
 	// the cap it is served with its residual violations recorded,
 	// instead of looping or failing a generation the judge only
@@ -984,6 +1021,35 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		return true
 	}
 
+	// rankRestart asks the decision model which DAG node produced
+	// the finalization defect, records the ranking on the attempt
+	// trajectory, arms the restart for the next attempt and tells
+	// the client why the generation went back and from where. A
+	// ranking failure fails the loop-back closed: no node code
+	// picks instead.
+	rankRestart := func(attempt int, judgeInput llm.JudgeInput, findings []pipeline.JudgeFinding, gateViolations []string, failedStep pipeline.GenerationStep) error {
+		ranking, err := llm.RankRestartNode(ctx, judgeInput, findings, gateViolations)
+		ranking.Step.Position = len(steps)
+		steps = append(steps, ranking.Step)
+		usage.Cost += ranking.Cost
+		if err != nil {
+			return err
+		}
+		pendingRestart = ranking.Node
+		retryFeedback += "\n" + ranking.Line() +
+			". The next attempt reuses every upstream result unchanged " +
+			"and re-runs from that node: fix the defect there, do not " +
+			"repeat the rejected program."
+		if onProgress != nil {
+			notice := llm.FinalizationNoticeFor(findings, ranking.Node, attempt+1)
+			onProgress(pipeline.ProgressEvent{Step: failedStep, Notice: &notice})
+		}
+		log.Warn().Int("attempt", attempt+1).
+			Str("restart_node", string(ranking.Node)).
+			Msg("finalization loop-back restarts from the ranked node")
+		return nil
+	}
+
 	for attempt := 0; attempt <= maxGenerationRetries; attempt++ {
 		if ctx.Err() != nil {
 			return nil, ErrGenerationCancelled
@@ -993,7 +1059,13 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		// attached, so the nodes can correct the exact rejection instead
 		// of re-rolling the same prompts and repeating it
 		dagRequest.RetryFeedback = retryFeedback
+		dagRequest.RestartNode = pendingRestart
+		pendingRestart = ""
 		training, steps, err = llm.GenTrainingDAG(ctx, dagRequest, onProgress)
+		if dagRequest.Resume.Derived != nil {
+			dagRequest.Derived = dagRequest.Resume.Derived
+			dagRequest.DerivedStep = dagRequest.Resume.DerivedStep
+		}
 		for _, step := range steps {
 			usage.Add(step.LLM.Data().Usage)
 		}
@@ -1147,18 +1219,28 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			// gate failure routes to correction without the
 			// judge, as validation failure does (R2)
 			gateFailure := "deterministic_gate: " + strings.Join(gate.Violations, "; ")
-			persistFailedTrajectory(request, steps, gateFailure)
 			retryFeedback = gateFailure
 			if attempt < maxGenerationRetries {
 				if serveBestIfOverBudget() {
 					break
 				}
+				if err := rankRestart(attempt, judgeInput, nil, gate.Violations, pipeline.StepDeterministicGate); err != nil {
+					persistFailedTrajectory(request, steps, err.Error())
+					if best != nil {
+						serveBest("restart ranking failed; best attempt served, pin and reservation wins stand")
+						break
+					}
+					log.Error().Err(err).Msg("restart ranking failed after gate rejection; generation fails closed")
+					return nil, err
+				}
+				persistFailedTrajectory(request, steps, gateFailure)
 				log.Warn().Int("attempt", attempt+1).
 					Int("max_attempts", maxGenerationRetries+1).
 					Str("gate_failure", gateFailure).
 					Msg("deterministic gate failed, retrying")
 				continue
 			}
+			persistFailedTrajectory(request, steps, gateFailure)
 			if best != nil {
 				serveBest("loop-back cap reached; best attempt served, pin and reservation wins stand")
 				break
@@ -1233,9 +1315,14 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			if serveBestIfOverBudget() {
 				break
 			}
-			persistFailedTrajectory(request, steps,
-				"adversarial_judge: "+llm.JudgeFeedback(judge.Findings, judgeInput))
 			retryFeedback = llm.JudgeFeedback(judge.Findings, judgeInput)
+			if err := rankRestart(attempt, judgeInput, judge.Findings, nil, pipeline.StepAdversarialJudge); err != nil {
+				persistFailedTrajectory(request, steps, err.Error())
+				serveBest("restart ranking failed; best attempt served, pin and reservation wins stand")
+				break
+			}
+			persistFailedTrajectory(request, steps,
+				"adversarial_judge: "+retryFeedback)
 			log.Warn().Int("attempt", attempt+1).
 				Int("max_attempts", maxGenerationRetries+1).
 				Int("findings", len(judge.Findings)).

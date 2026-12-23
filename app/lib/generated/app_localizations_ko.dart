@@ -2253,4 +2253,54 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get stillSoreTitle => 'Still sore from last session?';
+
+  @override
+  String finalizationRetryMessage(String reason, String node, int attempt) {
+    return '최종 검사를 통과하지 못했습니다: $reason. $node부터 다시 시작합니다($attempt번째 시도)...';
+  }
+
+  @override
+  String get finalizationReasonConflict => '지적된 위험이 프로그램에서 완화되지 않았습니다';
+
+  @override
+  String get finalizationReasonAdherence => '요청의 명시적 요소가 누락되었거나 모순됩니다';
+
+  @override
+  String get finalizationReasonCopyTruth => '설명이 프로그램에 없는 내용을 주장합니다';
+
+  @override
+  String get finalizationReasonCoherence => '세션 구성이 일관되지 않습니다';
+
+  @override
+  String get finalizationReasonGate => '프로그램이 엄격한 제약(장비, 제외 또는 금기)을 위반합니다';
+
+  @override
+  String get generationNodeDeriveParams => '요청 계획';
+
+  @override
+  String get generationNodeAnalyzeRecovery => '회복 분석';
+
+  @override
+  String get generationNodeReviewHistory => '기록 검토';
+
+  @override
+  String get generationNodeCheckConstraints => '제약 확인';
+
+  @override
+  String get generationNodePickType => '유형 선택';
+
+  @override
+  String get generationNodePickStrategy => '전략 선택';
+
+  @override
+  String get generationNodeTargetMuscles => '목표 근육 결정';
+
+  @override
+  String get generationNodeSelectExercises => '운동 선택';
+
+  @override
+  String get generationNodeProgramLoad => '부하 프로그래밍';
+
+  @override
+  String get generationNodeWriteCopy => '세션 설명';
 }

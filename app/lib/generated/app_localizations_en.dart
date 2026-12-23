@@ -2283,4 +2283,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stillSoreTitle => 'Still sore from last session?';
+
+  @override
+  String finalizationRetryMessage(String reason, String node, int attempt) {
+    return 'Final check failed: $reason. Restarting from $node (attempt $attempt)...';
+  }
+
+  @override
+  String get finalizationReasonConflict =>
+      'a signalled risk is not mitigated in the program';
+
+  @override
+  String get finalizationReasonAdherence =>
+      'an explicit element of your request is missing or contradicted';
+
+  @override
+  String get finalizationReasonCopyTruth =>
+      'the session description claims something the program does not deliver';
+
+  @override
+  String get finalizationReasonCoherence =>
+      'the session structure is incoherent';
+
+  @override
+  String get finalizationReasonGate =>
+      'the program breaks a hard constraint (equipment, exclusion or contraindication)';
+
+  @override
+  String get generationNodeDeriveParams => 'request planning';
+
+  @override
+  String get generationNodeAnalyzeRecovery => 'recovery analysis';
+
+  @override
+  String get generationNodeReviewHistory => 'history review';
+
+  @override
+  String get generationNodeCheckConstraints => 'constraint check';
+
+  @override
+  String get generationNodePickType => 'type choice';
+
+  @override
+  String get generationNodePickStrategy => 'strategy choice';
+
+  @override
+  String get generationNodeTargetMuscles => 'muscle targeting';
+
+  @override
+  String get generationNodeSelectExercises => 'exercise selection';
+
+  @override
+  String get generationNodeProgramLoad => 'load programming';
+
+  @override
+  String get generationNodeWriteCopy => 'session description';
 }

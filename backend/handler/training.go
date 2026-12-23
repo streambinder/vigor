@@ -60,7 +60,7 @@ func postTrainingJSON(c *fiber.Ctx) error {
 		c.Locals("userID").(uuid.UUID),
 		req.Duration, req.Equipment, req.Gym, req.Prompt, req.Partners,
 		req.SkipWarmupCooldown, req.Methodology, req.Goals, req.Muscles, req.StillSoreMuscles,
-		req.Type, req.Flags, req.DisableGymPrompt,
+		req.Type, req.Flags, req.DisableGymPrompt, req.DisableDefaultPrompt,
 		rawRequest, loc, nil,
 	)
 	if err != nil {
@@ -71,7 +71,10 @@ func postTrainingJSON(c *fiber.Ctx) error {
 }
 
 // postTrainingSSE streams generation progress via SSE, then sends the final training.
-// events: "step" with {"step":"STEP_NAME"}, "done" with full training JSON,
+// events: "step" with {"step":"STEP_NAME"} (a finalization
+// rejection adds a "notice" object naming the criterion, severity,
+// responsible step, restart step and attempts), "done" with full
+// training JSON,
 // "error" with {"error":"msg","code":"code"} where code is a machine-readable
 // failure class (empty for unknown errors) so clients can decide whether a
 // retry is worthwhile.
@@ -177,16 +180,20 @@ func postTrainingSSE(c *fiber.Ctx) error {
 		defer stopHeartbeat()
 		go heartbeatWrites(stop, sseHeartbeatInterval, func() { writeEvent(": hb\n\n") })
 
-		// progress callback writes SSE step events
-		onProgress := func(step pipeline.GenerationStep) {
-			writeEvent("event: step\ndata: {\"step\":%q}\n\n", step)
+		// progress callback writes SSE step events; a
+		// finalization rejection rides the same event with its
+		// notice, so the app can say why the generation went
+		// back and from which node it restarts
+		onProgress := func(event pipeline.ProgressEvent) {
+			data, _ := json.Marshal(event)
+			writeEvent("event: step\ndata: %s\n\n", data)
 		}
 
 		training, genErr := service.GenerateTraining(
 			ctx, userID,
 			req.Duration, req.Equipment, req.Gym, req.Prompt, req.Partners,
 			req.SkipWarmupCooldown, req.Methodology, req.Goals, req.Muscles, req.StillSoreMuscles,
-			req.Type, req.Flags, req.DisableGymPrompt,
+			req.Type, req.Flags, req.DisableGymPrompt, req.DisableDefaultPrompt,
 			rawRequest, loc, onProgress,
 		)
 		// the generation ended: drop the registry entry before the

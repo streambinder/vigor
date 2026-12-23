@@ -712,5 +712,22 @@
   "failedToRefineTraining": "无法调整训练",
   "stack": "堆叠",
   "parentTraining": "父训练",
-  "childTraining": "子训练"
+  "childTraining": "子训练",
+  "finalizationRetryMessage": "最终检查未通过：{reason}。从{node}重新开始（第{attempt}次尝试）...",
+  "@finalizationRetryMessage": {"placeholders": {"reason": {"type": "String"}, "node": {"type": "String"}, "attempt": {"type": "int"}}},
+  "finalizationReasonConflict": "指出的风险未在计划中得到缓解",
+  "finalizationReasonAdherence": "你的请求中明确的元素缺失或被违背",
+  "finalizationReasonCopyTruth": "描述声称了计划中没有的内容",
+  "finalizationReasonCoherence": "训练结构不连贯",
+  "finalizationReasonGate": "计划违反了硬性约束（器材、排除项或禁忌）",
+  "generationNodeDeriveParams": "请求规划",
+  "generationNodeAnalyzeRecovery": "恢复分析",
+  "generationNodeReviewHistory": "历史回顾",
+  "generationNodeCheckConstraints": "约束检查",
+  "generationNodePickType": "类型选择",
+  "generationNodePickStrategy": "策略选择",
+  "generationNodeTargetMuscles": "目标肌肉确定",
+  "generationNodeSelectExercises": "动作选择",
+  "generationNodeProgramLoad": "负荷编排",
+  "generationNodeWriteCopy": "训练描述"
 }

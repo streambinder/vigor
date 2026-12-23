@@ -441,6 +441,17 @@ func (t *KnowledgeTracker) resetExcept(keep pipeline.GenerationStep) {
 	}
 }
 
+// resetFrom drops the records of the nodes at or after position
+// from in order: a resumed attempt keeps the provenance of the
+// nodes it reuses and re-earns the rest.
+func (t *KnowledgeTracker) resetFrom(order []pipeline.GenerationStep, from int) {
+	for i, node := range order {
+		if i >= from {
+			t.resetNode(node)
+		}
+	}
+}
+
 // mobilityKnowledgeNote renders the shared mobility context for
 // a flow node and records it injected and used by choice: the
 // flow session is a mobility session by construction (Q-010).

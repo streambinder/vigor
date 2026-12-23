@@ -712,5 +712,22 @@
   "failedToRefineTraining": "Не удалось доработать тренировку",
   "stack": "Стек",
   "parentTraining": "Родительская тренировка",
-  "childTraining": "Дочерняя тренировка"
+  "childTraining": "Дочерняя тренировка",
+  "finalizationRetryMessage": "Финальная проверка не пройдена: {reason}. Перезапуск с этапа «{node}» (попытка {attempt})...",
+  "@finalizationRetryMessage": {"placeholders": {"reason": {"type": "String"}, "node": {"type": "String"}, "attempt": {"type": "int"}}},
+  "finalizationReasonConflict": "указанный риск не смягчён в программе",
+  "finalizationReasonAdherence": "явный элемент запроса отсутствует или противоречит программе",
+  "finalizationReasonCopyTruth": "описание утверждает то, чего нет в программе",
+  "finalizationReasonCoherence": "структура тренировки несогласована",
+  "finalizationReasonGate": "программа нарушает жёсткое ограничение (оборудование, исключение или противопоказание)",
+  "generationNodeDeriveParams": "планирование запроса",
+  "generationNodeAnalyzeRecovery": "анализ восстановления",
+  "generationNodeReviewHistory": "обзор истории",
+  "generationNodeCheckConstraints": "проверка ограничений",
+  "generationNodePickType": "выбор типа",
+  "generationNodePickStrategy": "выбор стратегии",
+  "generationNodeTargetMuscles": "определение мышц",
+  "generationNodeSelectExercises": "подбор упражнений",
+  "generationNodeProgramLoad": "программирование нагрузки",
+  "generationNodeWriteCopy": "описание тренировки"
 }

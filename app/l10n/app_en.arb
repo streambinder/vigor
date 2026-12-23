@@ -1060,5 +1060,22 @@
   "muscleChallengeRight": "Just right",
   "muscleChallengeLimit": "At limit",
   "jointPainTitle": "Anything hurt?",
-  "stillSoreTitle": "Still sore from last session?"
+  "stillSoreTitle": "Still sore from last session?",
+  "finalizationRetryMessage": "Final check failed: {reason}. Restarting from {node} (attempt {attempt})...",
+  "@finalizationRetryMessage": {"placeholders": {"reason": {"type": "String"}, "node": {"type": "String"}, "attempt": {"type": "int"}}},
+  "finalizationReasonConflict": "a signalled risk is not mitigated in the program",
+  "finalizationReasonAdherence": "an explicit element of your request is missing or contradicted",
+  "finalizationReasonCopyTruth": "the session description claims something the program does not deliver",
+  "finalizationReasonCoherence": "the session structure is incoherent",
+  "finalizationReasonGate": "the program breaks a hard constraint (equipment, exclusion or contraindication)",
+  "generationNodeDeriveParams": "request planning",
+  "generationNodeAnalyzeRecovery": "recovery analysis",
+  "generationNodeReviewHistory": "history review",
+  "generationNodeCheckConstraints": "constraint check",
+  "generationNodePickType": "type choice",
+  "generationNodePickStrategy": "strategy choice",
+  "generationNodeTargetMuscles": "muscle targeting",
+  "generationNodeSelectExercises": "exercise selection",
+  "generationNodeProgramLoad": "load programming",
+  "generationNodeWriteCopy": "session description"
 }

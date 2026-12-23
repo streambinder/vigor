@@ -2252,4 +2252,54 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get stillSoreTitle => 'Still sore from last session?';
+
+  @override
+  String finalizationRetryMessage(String reason, String node, int attempt) {
+    return '最終チェックに失敗しました：$reason。$nodeから再開します（$attempt回目）...';
+  }
+
+  @override
+  String get finalizationReasonConflict => '指摘されたリスクがプログラムで軽減されていません';
+
+  @override
+  String get finalizationReasonAdherence => 'リクエストの明示的な要素が欠けているか矛盾しています';
+
+  @override
+  String get finalizationReasonCopyTruth => '説明がプログラムにない内容を主張しています';
+
+  @override
+  String get finalizationReasonCoherence => 'セッションの構成に一貫性がありません';
+
+  @override
+  String get finalizationReasonGate => 'プログラムが厳格な制約（器具、除外、禁忌）に違反しています';
+
+  @override
+  String get generationNodeDeriveParams => 'リクエストの計画';
+
+  @override
+  String get generationNodeAnalyzeRecovery => '回復の分析';
+
+  @override
+  String get generationNodeReviewHistory => '履歴の確認';
+
+  @override
+  String get generationNodeCheckConstraints => '制約の確認';
+
+  @override
+  String get generationNodePickType => 'タイプの選択';
+
+  @override
+  String get generationNodePickStrategy => '戦略の選択';
+
+  @override
+  String get generationNodeTargetMuscles => '対象筋肉の決定';
+
+  @override
+  String get generationNodeSelectExercises => 'エクササイズの選択';
+
+  @override
+  String get generationNodeProgramLoad => '負荷の設定';
+
+  @override
+  String get generationNodeWriteCopy => 'セッションの説明';
 }
