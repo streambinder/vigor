@@ -949,7 +949,7 @@ class _HomePageState extends State<HomePage> with AppEventSubscriber<HomePage>, 
     final minTarget = rec.sessionsPerWeek.isNotEmpty ? rec.sessionsPerWeek[0] : 0;
     final maxTarget = rec.sessionsPerWeek.length > 1 ? rec.sessionsPerWeek[1] : minTarget;
     final progress = maxTarget > 0
-        ? (current.sessionsCompleted / maxTarget).clamp(0.0, 1.0)
+        ? (current.daysCompleted / maxTarget).clamp(0.0, 1.0)
         : 0.0;
     final targetAvg = ((minTarget + maxTarget) / 2).round();
 
@@ -977,7 +977,7 @@ class _HomePageState extends State<HomePage> with AppEventSubscriber<HomePage>, 
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                // circular progress on left with sessions count inside
+                // circular progress on left with training days count inside
                 Padding(
                   padding: const EdgeInsets.all(4),
                   child: SizedBox(
@@ -994,20 +994,20 @@ class _HomePageState extends State<HomePage> with AppEventSubscriber<HomePage>, 
                             strokeWidth: 6,
                             backgroundColor: VigorColors.stone.withValues(alpha: 0.2),
                             valueColor: AlwaysStoppedAnimation(
-                              current.sessionsCompleted >= minTarget
+                              current.daysCompleted >= minTarget
                                   ? VigorColors.persimmon
                                   : VigorColors.stone,
                             ),
                           ),
                         ),
-                        if (current.sessionsCompleted > targetAvg)
+                        if (current.daysCompleted > targetAvg)
                           const Icon(Icons.check, size: 28, color: VigorColors.persimmon)
                         else
                           Text.rich(
                             TextSpan(
                               children: [
                                 TextSpan(
-                                  text: '${current.sessionsCompleted}',
+                                  text: '${current.daysCompleted}',
                                   style: VigorTypography.data.copyWith(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w600,
@@ -1825,7 +1825,7 @@ class _WeeklyTargetModal extends StatelessWidget {
     bool isDark,
   ) {
     final progress =
-        maxTarget > 0 ? (week.sessionsCompleted / maxTarget).clamp(0.0, 1.0) : 0.0;
+        maxTarget > 0 ? (week.daysCompleted / maxTarget).clamp(0.0, 1.0) : 0.0;
     final dateStr = _formatWeekDate(week.weekStart);
 
     return Padding(
@@ -1873,7 +1873,7 @@ class _WeeklyTargetModal extends StatelessWidget {
           SizedBox(
             width: 24,
             child: Text(
-              '${week.sessionsCompleted}',
+              '${week.daysCompleted}',
               textAlign: TextAlign.right,
               style: VigorTypography.data.copyWith(
                 color: VigorColors.textPrimary(context),

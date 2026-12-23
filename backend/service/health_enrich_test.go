@@ -28,9 +28,11 @@ func TestEnrichTrainings_MorningRunDoesNotLinkEveningStrength(t *testing.T) {
 	}
 
 	week := computeCurrentWeek(userID, time.UTC, time.Now())
-	// no link: the run still counts as its own external session
-	if week.SessionsCompleted != 2 {
-		t.Fatalf("sessionsCompleted = %d, want 2 (training + unlinked run)", week.SessionsCompleted)
+	// no link: the run still counts as its own external session, but
+	// both sessions fall on Monday, so the weekly counter counts one
+	// training day
+	if week.DaysCompleted != 1 {
+		t.Fatalf("daysCompleted = %d, want 1 (two sessions, one day)", week.DaysCompleted)
 	}
 	if got := sortedInts(week.ExternalDays); len(got) != 1 || got[0] != 0 {
 		t.Fatalf("externalDays = %v, want [0]", week.ExternalDays)
@@ -53,8 +55,13 @@ func TestEnrichTrainings_ShortOverlapDoesNotLink(t *testing.T) {
 	}
 
 	week := computeCurrentWeek(userID, time.UTC, time.Now())
-	if week.SessionsCompleted != 2 {
-		t.Fatalf("sessionsCompleted = %d, want 2 (no link on a 5-minute overlap)", week.SessionsCompleted)
+	// no link on a 5-minute overlap, but same day: one training day,
+	// and the unlinked session still marks the day external
+	if week.DaysCompleted != 1 {
+		t.Fatalf("daysCompleted = %d, want 1 (two sessions, one day)", week.DaysCompleted)
+	}
+	if got := sortedInts(week.ExternalDays); len(got) != 1 || got[0] != 0 {
+		t.Fatalf("externalDays = %v, want [0] (unlinked session)", week.ExternalDays)
 	}
 }
 
@@ -74,15 +81,15 @@ func TestEnrichTrainings_MidnightCrossoverLinks(t *testing.T) {
 	}
 
 	week := computeCurrentWeek(userID, time.UTC, time.Now())
-	if week.SessionsCompleted != 1 {
-		t.Fatalf("sessionsCompleted = %d, want 1 (midnight pair counts once)", week.SessionsCompleted)
+	if week.DaysCompleted != 1 {
+		t.Fatalf("daysCompleted = %d, want 1 (midnight pair counts once)", week.DaysCompleted)
 	}
 	if len(week.ExternalDays) != 0 {
 		t.Fatalf("externalDays = %v, want empty (session linked)", week.ExternalDays)
 	}
 }
 
-func TestEnrichTrainings_TwoTrainingsOneDayCountsTwo(t *testing.T) {
+func TestEnrichTrainings_TwoTrainingsOneDayCountsOneDay(t *testing.T) {
 	db := setupWeeklyTargetDB(t)
 	userID := uuid.New()
 	weekStart := startOfWeek(time.Now())
@@ -107,8 +114,8 @@ func TestEnrichTrainings_TwoTrainingsOneDayCountsTwo(t *testing.T) {
 	}
 
 	week := computeCurrentWeek(userID, time.UTC, time.Now())
-	if week.SessionsCompleted != 2 {
-		t.Fatalf("sessionsCompleted = %d, want 2, not 3", week.SessionsCompleted)
+	if week.DaysCompleted != 1 {
+		t.Fatalf("daysCompleted = %d, want 1 (two trainings, one day)", week.DaysCompleted)
 	}
 	if len(week.ExternalDays) != 0 {
 		t.Fatalf("externalDays = %v, want empty", week.ExternalDays)
@@ -130,8 +137,8 @@ func TestEnrichTrainings_WalkNeverLinks(t *testing.T) {
 	}
 
 	week := computeCurrentWeek(userID, time.UTC, time.Now())
-	if week.SessionsCompleted != 1 {
-		t.Fatalf("sessionsCompleted = %d, want 1 (walk neither links nor counts)", week.SessionsCompleted)
+	if week.DaysCompleted != 1 {
+		t.Fatalf("daysCompleted = %d, want 1 (walk neither links nor counts)", week.DaysCompleted)
 	}
 }
 

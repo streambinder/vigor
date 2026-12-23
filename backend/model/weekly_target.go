@@ -21,7 +21,7 @@ type SynthesizedRecommendation struct {
 // WeekProgress tracks training completion for the current week.
 type WeekProgress struct {
 	WeekStart         time.Time `json:"week_start"`
-	SessionsCompleted int       `json:"sessions_completed"`
+	DaysCompleted     int       `json:"days_completed"` // distinct days with 1+ sessions
 	DaysRemaining     int       `json:"days_remaining"`
 	MethodologiesUsed []string  `json:"methodologies_used"`
 	AvgDurationMins   int       `json:"avg_duration_mins"`
@@ -31,7 +31,7 @@ type WeekProgress struct {
 
 // WeekSummary provides a historical snapshot of a past week's training.
 type WeekSummary struct {
-	WeekStart         time.Time `json:"week_start"`
-	SessionsCompleted int       `json:"sessions_completed"`
-	OnTarget          bool      `json:"on_target"`
+	WeekStart     time.Time `json:"week_start"`
+	DaysCompleted int       `json:"days_completed"` // distinct days with 1+ sessions
+	OnTarget      bool      `json:"on_target"`
 }

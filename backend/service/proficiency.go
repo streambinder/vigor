@@ -114,8 +114,9 @@ func GetProficiencyCalibration(userID uuid.UUID) (map[string]int, error) {
 
 // GetTrainingsCompleteCount returns the number of completed trainings for a user,
 // including trainings they own and trainings where they participated as a partner.
-// Valid unlinked external sessions count too (cycle 019), so the total matches
-// the weekly counts.
+// Valid unlinked external sessions count too (cycle 019). This is a
+// lifetime session total: unlike the weekly counters, which count
+// training days, every session counts here.
 func GetTrainingsCompleteCount(userID uuid.UUID) (int, error) {
 	var ownedCount, partneredCount int64
 	if err := database.DB.Model(&model.Training{}).
