@@ -94,8 +94,8 @@ func sortedInts(in []int) []int {
 func TestComputeCurrentWeek_MondayExternalCase(t *testing.T) {
 	// Davide's Monday case (spec acceptance case): an external
 	// STRENGTH_TRAINING on Monday, no Vigor training that day.
-	// Before the cycle: sessionsCompleted 0, Monday not completed.
-	// After: 1 session, Monday completed and marked external.
+	// Before the cycle: daysCompleted 0, Monday not completed.
+	// After: 1 training day, Monday completed and marked external.
 	db := setupWeeklyTargetDB(t)
 	userID := uuid.New()
 	weekStart := startOfWeek(time.Now())
@@ -104,8 +104,8 @@ func TestComputeCurrentWeek_MondayExternalCase(t *testing.T) {
 	insertWeeklyExternal(t, db, userID, "STRENGTH_TRAINING", monday, 45, nil)
 
 	week := computeCurrentWeek(userID, time.UTC, time.Now())
-	if week.SessionsCompleted != 1 {
-		t.Fatalf("sessionsCompleted = %d, want 1", week.SessionsCompleted)
+	if week.DaysCompleted != 1 {
+		t.Fatalf("daysCompleted = %d, want 1", week.DaysCompleted)
 	}
 	if got := sortedInts(week.CompletedDays); len(got) != 1 || got[0] != 0 {
 		t.Fatalf("completedDays = %v, want [0] (Monday)", week.CompletedDays)
@@ -130,8 +130,8 @@ func TestComputeCurrentWeek_ExternalOnlyWeek(t *testing.T) {
 	insertWeeklyExternal(t, db, userID, "SWIMMING", weekStart.AddDate(0, 0, 2).Add(18*time.Hour), 60, nil)
 
 	week := computeCurrentWeek(userID, time.UTC, time.Now())
-	if week.SessionsCompleted != 2 {
-		t.Fatalf("sessionsCompleted = %d, want 2", week.SessionsCompleted)
+	if week.DaysCompleted != 2 {
+		t.Fatalf("daysCompleted = %d, want 2", week.DaysCompleted)
 	}
 	if got := sortedInts(week.CompletedDays); len(got) != 2 || got[0] != 0 || got[1] != 2 {
 		t.Fatalf("completedDays = %v, want [0 2]", week.CompletedDays)
@@ -154,8 +154,8 @@ func TestComputeCurrentWeek_MixedWeek(t *testing.T) {
 	insertWeeklyExternal(t, db, userID, "RUNNING", weekStart.AddDate(0, 0, 4).Add(8*time.Hour), 30, nil)
 
 	week := computeCurrentWeek(userID, time.UTC, time.Now())
-	if week.SessionsCompleted != 3 {
-		t.Fatalf("sessionsCompleted = %d, want 3", week.SessionsCompleted)
+	if week.DaysCompleted != 3 {
+		t.Fatalf("daysCompleted = %d, want 3", week.DaysCompleted)
 	}
 	if got := sortedInts(week.CompletedDays); len(got) != 3 || got[0] != 1 || got[1] != 3 || got[2] != 4 {
 		t.Fatalf("completedDays = %v, want [1 3 4]", week.CompletedDays)
@@ -183,8 +183,8 @@ func TestComputeCurrentWeek_RecordedWalkCountsZero(t *testing.T) {
 	insertWeeklyExternal(t, db, userID, "WALKING_TREADMILL", weekStart.AddDate(0, 0, 1).Add(9*time.Hour), 30, nil)
 
 	week := computeCurrentWeek(userID, time.UTC, time.Now())
-	if week.SessionsCompleted != 0 {
-		t.Fatalf("sessionsCompleted = %d, want 0 (walks never count)", week.SessionsCompleted)
+	if week.DaysCompleted != 0 {
+		t.Fatalf("daysCompleted = %d, want 0 (walks never count)", week.DaysCompleted)
 	}
 	if len(week.CompletedDays) != 0 {
 		t.Fatalf("completedDays = %v, want empty", week.CompletedDays)
@@ -210,8 +210,8 @@ func TestComputeCurrentWeek_LinkedSessionNotCounted(t *testing.T) {
 	insertWeeklyExternal(t, db, userID, "STRENGTH_TRAINING", monday, 45, &trainingID)
 
 	week := computeCurrentWeek(userID, time.UTC, time.Now())
-	if week.SessionsCompleted != 1 {
-		t.Fatalf("sessionsCompleted = %d, want 1 (linked session counts once, as Vigor)", week.SessionsCompleted)
+	if week.DaysCompleted != 1 {
+		t.Fatalf("daysCompleted = %d, want 1 (linked session counts once, as Vigor)", week.DaysCompleted)
 	}
 	if len(week.ExternalDays) != 0 {
 		t.Fatalf("externalDays = %v, want empty (linked session is not external)", week.ExternalDays)
@@ -230,15 +230,15 @@ func TestComputeHistory_TwentyDayOldSession(t *testing.T) {
 	if len(history) != weeklyTargetHistoryWeeks {
 		t.Fatalf("history weeks = %d, want %d", len(history), weeklyTargetHistoryWeeks)
 	}
-	if history[2].SessionsCompleted != 1 {
-		t.Fatalf("history[2] sessions = %d, want 1 (20-day-old session counts)", history[2].SessionsCompleted)
+	if history[2].DaysCompleted != 1 {
+		t.Fatalf("history[2] days = %d, want 1 (20-day-old session counts)", history[2].DaysCompleted)
 	}
 	if !history[2].OnTarget {
 		t.Error("history[2] onTarget = false, want true (1 >= minTarget 1)")
 	}
 	for i, h := range history {
-		if i != 2 && h.SessionsCompleted != 0 {
-			t.Errorf("history[%d] sessions = %d, want 0", i, h.SessionsCompleted)
+		if i != 2 && h.DaysCompleted != 0 {
+			t.Errorf("history[%d] days = %d, want 0", i, h.DaysCompleted)
 		}
 	}
 }

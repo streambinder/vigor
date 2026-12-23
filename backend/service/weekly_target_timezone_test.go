@@ -25,8 +25,8 @@ func TestComputeCurrentWeek_SundayNightIsMondayInRome(t *testing.T) {
 	nowRome := time.Date(2026, 12, 14, 10, 0, 0, 0, rome)
 
 	week := computeCurrentWeek(userID, rome, nowRome)
-	if week.SessionsCompleted != 1 {
-		t.Fatalf("Rome sessionsCompleted = %d, want 1 (Sunday night UTC is Monday in Rome)", week.SessionsCompleted)
+	if week.DaysCompleted != 1 {
+		t.Fatalf("Rome daysCompleted = %d, want 1 (Sunday night UTC is Monday in Rome)", week.DaysCompleted)
 	}
 	if got := sortedInts(week.CompletedDays); len(got) != 1 || got[0] != 0 {
 		t.Fatalf("Rome completedDays = %v, want [0] (Monday)", week.CompletedDays)
@@ -34,8 +34,8 @@ func TestComputeCurrentWeek_SundayNightIsMondayInRome(t *testing.T) {
 
 	// the same instant in UTC is still Sunday of the previous week
 	weekUTC := computeCurrentWeek(userID, time.UTC, nowRome.In(time.UTC))
-	if weekUTC.SessionsCompleted != 0 {
-		t.Fatalf("UTC sessionsCompleted = %d, want 0 (Sunday night UTC is last week)", weekUTC.SessionsCompleted)
+	if weekUTC.DaysCompleted != 0 {
+		t.Fatalf("UTC daysCompleted = %d, want 0 (Sunday night UTC is last week)", weekUTC.DaysCompleted)
 	}
 }
 
@@ -52,13 +52,13 @@ func TestComputeCurrentWeek_MondayMorningIsSundayInNewYork(t *testing.T) {
 	nowNY := time.Date(2026, 12, 14, 10, 0, 0, 0, ny)
 
 	week := computeCurrentWeek(userID, ny, nowNY)
-	if week.SessionsCompleted != 0 {
-		t.Fatalf("New York sessionsCompleted = %d, want 0 (Monday morning UTC is Sunday in New York)", week.SessionsCompleted)
+	if week.DaysCompleted != 0 {
+		t.Fatalf("New York daysCompleted = %d, want 0 (Monday morning UTC is Sunday in New York)", week.DaysCompleted)
 	}
 
 	weekUTC := computeCurrentWeek(userID, time.UTC, nowNY.In(time.UTC))
-	if weekUTC.SessionsCompleted != 1 {
-		t.Fatalf("UTC sessionsCompleted = %d, want 1 (Monday morning UTC is this week)", weekUTC.SessionsCompleted)
+	if weekUTC.DaysCompleted != 1 {
+		t.Fatalf("UTC daysCompleted = %d, want 1 (Monday morning UTC is this week)", weekUTC.DaysCompleted)
 	}
 }
 
@@ -75,8 +75,8 @@ func TestComputeCurrentWeek_VigorTrainingDayInUserTimezone(t *testing.T) {
 	nowRome := time.Date(2026, 12, 14, 10, 0, 0, 0, rome)
 
 	week := computeCurrentWeek(userID, rome, nowRome)
-	if week.SessionsCompleted != 1 {
-		t.Fatalf("Rome sessionsCompleted = %d, want 1", week.SessionsCompleted)
+	if week.DaysCompleted != 1 {
+		t.Fatalf("Rome daysCompleted = %d, want 1", week.DaysCompleted)
 	}
 	if got := sortedInts(week.CompletedDays); len(got) != 1 || got[0] != 0 {
 		t.Fatalf("Rome completedDays = %v, want [0] (Monday)", week.CompletedDays)
@@ -96,14 +96,14 @@ func TestComputeHistory_WeekBoundaryInUserTimezone(t *testing.T) {
 	nowRome := time.Date(2026, 12, 14, 10, 0, 0, 0, rome)
 
 	week := computeCurrentWeek(userID, rome, nowRome)
-	if week.SessionsCompleted != 0 {
-		t.Fatalf("Rome current week sessions = %d, want 0", week.SessionsCompleted)
+	if week.DaysCompleted != 0 {
+		t.Fatalf("Rome current week days = %d, want 0", week.DaysCompleted)
 	}
 	history := computeHistory(userID, 1, rome, nowRome)
 	if len(history) != weeklyTargetHistoryWeeks {
 		t.Fatalf("history weeks = %d, want %d", len(history), weeklyTargetHistoryWeeks)
 	}
-	if history[0].SessionsCompleted != 1 {
-		t.Fatalf("history[0] sessions = %d, want 1 (Monday 07/12 in Rome)", history[0].SessionsCompleted)
+	if history[0].DaysCompleted != 1 {
+		t.Fatalf("history[0] days = %d, want 1 (Monday 07/12 in Rome)", history[0].DaysCompleted)
 	}
 }

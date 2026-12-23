@@ -9,8 +9,8 @@ part 'week_progress.g.dart';
 class WeekProgress {
   @JsonKey(name: 'week_start', toJson: _dateTimeToJson)
   final DateTime weekStart;
-  @JsonKey(name: 'sessions_completed')
-  final int sessionsCompleted;
+  @JsonKey(name: 'days_completed')
+  final int daysCompleted;
   @JsonKey(name: 'days_remaining')
   final int daysRemaining;
   @JsonKey(name: 'methodologies_used', defaultValue: [])
@@ -24,7 +24,7 @@ class WeekProgress {
 
   WeekProgress({
     required this.weekStart,
-    required this.sessionsCompleted,
+    required this.daysCompleted,
     required this.daysRemaining,
     required this.methodologiesUsed,
     required this.avgDurationMins,

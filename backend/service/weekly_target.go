@@ -174,8 +174,8 @@ func computeCurrentWeek(userID uuid.UUID, loc *time.Location, now time.Time) mod
 	}
 
 	// valid unlinked external sessions count as real sessions (cycle 019):
-	// they add to the count, the completed days, and the average duration,
-	// but never to the methodologies, which stay Vigor-only.
+	// they add to the completed days and the average duration, but never
+	// to the methodologies, which stay Vigor-only.
 	externalSessions := validExternalSessions(userID, weekStartUTC, weekEndUTC)
 	for _, s := range externalSessions {
 		dur := int(s.EndedAt.Sub(s.StartedAt).Seconds())
@@ -203,6 +203,9 @@ func computeCurrentWeek(userID uuid.UUID, loc *time.Location, now time.Time) mod
 		externalDayList = append(externalDayList, d)
 	}
 
+	// the weekly counter counts training days, not sessions: a day with
+	// two or more sessions counts once. The average duration stays per
+	// session.
 	totalSessions := len(trainings) + len(externalSessions)
 	avgDuration := 0
 	if totalSessions > 0 {
@@ -213,7 +216,7 @@ func computeCurrentWeek(userID uuid.UUID, loc *time.Location, now time.Time) mod
 
 	return model.WeekProgress{
 		WeekStart:         weekStart,
-		SessionsCompleted: totalSessions,
+		DaysCompleted:     len(completedDays),
 		DaysRemaining:     daysRemaining,
 		MethodologiesUsed: methodList,
 		AvgDurationMins:   avgDuration,
@@ -262,19 +265,30 @@ func computeHistory(userID uuid.UUID, minTarget int, loc *time.Location, now tim
 		weekEnd := weekStart.AddDate(0, 0, 7)
 		weekStartUTC, weekEndUTC := weekStart.UTC(), weekEnd.UTC()
 
-		var count int64
-		database.DB.Model(&model.Training{}).
+		var trainings []model.Training
+		database.DB.
 			Where("(user_id = ? OR id IN (SELECT training_id FROM partners WHERE user_id = ?)) AND completed_at >= ? AND completed_at < ? AND completed_at IS NOT NULL",
 				userID, userID, weekStartUTC, weekEndUTC).
-			Count(&count)
+			Find(&trainings)
 
-		// valid unlinked external sessions count in history too (cycle 019)
-		total := int(count) + len(validExternalSessions(userID, weekStartUTC, weekEndUTC))
+		// history counts training days too: sessions on the same day
+		// count once, valid unlinked external sessions included
+		// (cycle 019).
+		days := make(map[int]bool)
+		for _, t := range trainings {
+			if t.CompletedAt != nil {
+				days[mondayBasedWeekday(t.CompletedAt.In(loc))] = true
+			}
+		}
+		for _, s := range validExternalSessions(userID, weekStartUTC, weekEndUTC) {
+			days[mondayBasedWeekday(s.StartedAt.In(loc))] = true
+		}
+		total := len(days)
 
 		history = append(history, model.WeekSummary{
-			WeekStart:         weekStart,
-			SessionsCompleted: total,
-			OnTarget:          total >= minTarget,
+			WeekStart:     weekStart,
+			DaysCompleted: total,
+			OnTarget:      total >= minTarget,
 		})
 	}
 

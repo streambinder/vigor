@@ -9,14 +9,14 @@ part 'week_summary.g.dart';
 class WeekSummary {
   @JsonKey(name: 'week_start', toJson: _dateTimeToJson)
   final DateTime weekStart;
-  @JsonKey(name: 'sessions_completed')
-  final int sessionsCompleted;
+  @JsonKey(name: 'days_completed')
+  final int daysCompleted;
   @JsonKey(name: 'on_target')
   final bool onTarget;
 
   WeekSummary({
     required this.weekStart,
-    required this.sessionsCompleted,
+    required this.daysCompleted,
     required this.onTarget,
   });
 
