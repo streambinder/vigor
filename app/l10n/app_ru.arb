@@ -731,6 +731,7 @@
   "generationNodeProgramLoad": "программирование нагрузки",
   "generationNodeWriteCopy": "описание тренировки",
   "useDefaultPrompt": "Использовать промпт профиля",
+  "noProfilePromptSet": "Промпт профиля не задан. Добавьте его в профиле, чтобы включить.",
   "useGymPrompt": "Использовать промпт зала",
   "sessionModeMobility": "Мобильность"
 }

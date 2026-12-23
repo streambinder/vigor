@@ -804,6 +804,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get useDefaultPrompt => '使用个人资料提示';
 
   @override
+  String get noProfilePromptSet => '尚未设置个人资料提示。在个人资料中添加后即可启用。';
+
+  @override
   String get focusOnUpperBody => '例如：专注于上半身';
 
   @override

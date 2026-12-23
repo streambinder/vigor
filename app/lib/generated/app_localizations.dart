@@ -1602,6 +1602,12 @@ abstract class AppLocalizations {
   /// **'Use profile prompt'**
   String get useDefaultPrompt;
 
+  /// No description provided for @noProfilePromptSet.
+  ///
+  /// In en, this message translates to:
+  /// **'No profile prompt set. Add one in your profile to enable this.'**
+  String get noProfilePromptSet;
+
   /// No description provided for @focusOnUpperBody.
   ///
   /// In en, this message translates to:

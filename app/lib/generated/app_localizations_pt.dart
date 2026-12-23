@@ -822,6 +822,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get useDefaultPrompt => 'Usar prompt do perfil';
 
   @override
+  String get noProfilePromptSet =>
+      'Nenhum prompt de perfil definido. Adicione um no seu perfil para ativar.';
+
+  @override
   String get focusOnUpperBody => 'ex. Focar na parte superior do corpo';
 
   @override

@@ -731,6 +731,7 @@
   "generationNodeProgramLoad": "Lastplanung",
   "generationNodeWriteCopy": "Sitzungsbeschreibung",
   "useDefaultPrompt": "Profil-Prompt verwenden",
+  "noProfilePromptSet": "Kein Profil-Prompt festgelegt. Füge einen in deinem Profil hinzu, um dies zu aktivieren.",
   "useGymPrompt": "Gym-Prompt verwenden",
   "sessionModeMobility": "Mobilität"
 }

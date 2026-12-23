@@ -817,6 +817,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get useDefaultPrompt => 'Использовать промпт профиля';
 
   @override
+  String get noProfilePromptSet =>
+      'Промпт профиля не задан. Добавьте его в профиле, чтобы включить.';
+
+  @override
   String get focusOnUpperBody => 'напр. Сосредоточиться на верхней части тела';
 
   @override

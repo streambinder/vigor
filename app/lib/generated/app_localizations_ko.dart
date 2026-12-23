@@ -804,6 +804,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get useDefaultPrompt => '프로필 프롬프트 사용';
 
   @override
+  String get noProfilePromptSet => '프로필 프롬프트가 설정되지 않았습니다. 프로필에서 추가하면 활성화됩니다.';
+
+  @override
   String get focusOnUpperBody => '예: 상체에 집중';
 
   @override

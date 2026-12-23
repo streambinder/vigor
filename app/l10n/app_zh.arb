@@ -731,6 +731,7 @@
   "generationNodeProgramLoad": "负荷编排",
   "generationNodeWriteCopy": "训练描述",
   "useDefaultPrompt": "使用个人资料提示",
+  "noProfilePromptSet": "尚未设置个人资料提示。在个人资料中添加后即可启用。",
   "useGymPrompt": "使用健身房提示",
   "sessionModeMobility": "灵活性"
 }

@@ -818,6 +818,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get useDefaultPrompt => 'Use profile prompt';
 
   @override
+  String get noProfilePromptSet =>
+      'No profile prompt set. Add one in your profile to enable this.';
+
+  @override
   String get focusOnUpperBody => 'e.g., Focus on upper body';
 
   @override

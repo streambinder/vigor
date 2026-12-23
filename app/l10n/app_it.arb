@@ -248,6 +248,7 @@
   "defaultPrompt": "Prompt Predefinito",
   "defaultPromptHint": "Indicazioni fisse aggiunte a ogni allenamento generato, es. evita salti ad alto impatto",
   "useDefaultPrompt": "Usa prompt profilo",
+  "noProfilePromptSet": "Nessun prompt profilo impostato. Aggiungilo nel profilo per attivarlo.",
   "focusOnUpperBody": "es. Concentrati sulla parte superiore del corpo",
   "trainingPartnersOptional": "Partner",
   "generatingTraining": "Generazione allenamento in corso...",
