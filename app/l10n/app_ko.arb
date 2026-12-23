@@ -729,5 +729,8 @@
   "generationNodeTargetMuscles": "목표 근육 결정",
   "generationNodeSelectExercises": "운동 선택",
   "generationNodeProgramLoad": "부하 프로그래밍",
-  "generationNodeWriteCopy": "세션 설명"
+  "generationNodeWriteCopy": "세션 설명",
+  "useDefaultPrompt": "프로필 프롬프트 사용",
+  "useGymPrompt": "체육관 프롬프트 사용",
+  "sessionModeMobility": "모빌리티"
 }

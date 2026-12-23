@@ -729,5 +729,8 @@
   "generationNodeTargetMuscles": "目标肌肉确定",
   "generationNodeSelectExercises": "动作选择",
   "generationNodeProgramLoad": "负荷编排",
-  "generationNodeWriteCopy": "训练描述"
+  "generationNodeWriteCopy": "训练描述",
+  "useDefaultPrompt": "使用个人资料提示",
+  "useGymPrompt": "使用健身房提示",
+  "sessionModeMobility": "灵活性"
 }

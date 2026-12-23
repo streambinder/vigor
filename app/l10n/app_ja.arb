@@ -729,5 +729,8 @@
   "generationNodeTargetMuscles": "対象筋肉の決定",
   "generationNodeSelectExercises": "エクササイズの選択",
   "generationNodeProgramLoad": "負荷の設定",
-  "generationNodeWriteCopy": "セッションの説明"
+  "generationNodeWriteCopy": "セッションの説明",
+  "useDefaultPrompt": "プロフィールプロンプトを使う",
+  "useGymPrompt": "ジムプロンプトを使う",
+  "sessionModeMobility": "モビリティ"
 }

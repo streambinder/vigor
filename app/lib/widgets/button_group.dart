@@ -22,11 +22,12 @@ class ExpressiveButtonGroupItem<T> {
 /// Selection is required: tapping the selected item does nothing, so the
 /// group never has an empty selection.
 ///
-/// The shape morphs with the selection: the outer corners of the selected
-/// item round to a pill while the inner corners square off, and the
-/// unselected items keep a small corner radius. The morph is the button
-/// theme's own style interpolation, the same accepted loss as the press
-/// morph (plan F-2): a tween, not a spring.
+/// The outer corners of the selected item round to a pill while
+/// the inner corners keep a small radius, and the unselected
+/// items keep the small radius on every corner. A plain rounded
+/// rectangle carries the shape: a relative material shape scaled
+/// its rounding against the button box and rendered the selected
+/// item as a blob over its own label.
 class ExpressiveButtonGroup<T> extends StatelessWidget {
   const ExpressiveButtonGroup({
     super.key,
@@ -39,32 +40,21 @@ class ExpressiveButtonGroup<T> extends StatelessWidget {
   final T selected;
   final ValueChanged<T> onSelected;
 
-  static const _outerRadius = 0.5;
-  static const _unselectedRadius = 0.15;
+  static const _outerRadius = Radius.circular(999);
+  static const _innerRadius = Radius.circular(12);
 
-  MaterialShapeBorder _shapeFor({required int index, required bool isSelected}) {
+  RoundedRectangleBorder _shapeFor({
+    required int index,
+    required bool isSelected,
+  }) {
     final isFirst = index == 0;
     final isLast = index == items.length - 1;
-    // RoundedPolygon.rectangle vertices are ordered bottom-right,
-    // bottom-left, top-left, top-right.
-    final rounding = <CornerRounding>[
-      CornerRounding(radius: isLast && isSelected ? _outerRadius : _unselectedRadius),
-      CornerRounding(radius: isFirst && isSelected ? _outerRadius : _unselectedRadius),
-      CornerRounding(radius: isFirst && isSelected ? _outerRadius : _unselectedRadius),
-      CornerRounding(radius: isLast && isSelected ? _outerRadius : _unselectedRadius),
-    ];
-    // A single item rounds all four corners when selected.
-    if (items.length == 1 && isSelected) {
-      for (var i = 0; i < rounding.length; i++) {
-        rounding[i] = const CornerRounding(radius: _outerRadius);
-      }
-    }
-    return MaterialShapeBorder(
-      shape: RoundedPolygon.rectangle(
-        width: 1,
-        height: 1,
-        center: const Offset(0.5, 0.5),
-        perVertexRounding: rounding,
+    return RoundedRectangleBorder(
+      borderRadius: BorderRadius.only(
+        topLeft: isFirst && isSelected ? _outerRadius : _innerRadius,
+        bottomLeft: isFirst && isSelected ? _outerRadius : _innerRadius,
+        topRight: isLast && isSelected ? _outerRadius : _innerRadius,
+        bottomRight: isLast && isSelected ? _outerRadius : _innerRadius,
       ),
     );
   }
@@ -75,15 +65,17 @@ class ExpressiveButtonGroup<T> extends StatelessWidget {
       children: [
         for (var i = 0; i < items.length; i++) ...[
           if (i > 0) const SizedBox(width: 2),
-          Expanded(
-            child: _buildItem(context, items[i], i),
-          ),
+          Expanded(child: _buildItem(context, items[i], i)),
         ],
       ],
     );
   }
 
-  Widget _buildItem(BuildContext context, ExpressiveButtonGroupItem<T> item, int index) {
+  Widget _buildItem(
+    BuildContext context,
+    ExpressiveButtonGroupItem<T> item,
+    int index,
+  ) {
     final isSelected = item.value == selected;
     final shape = _shapeFor(index: index, isSelected: isSelected);
     // Selection is required: the selected item stays enabled-looking and
@@ -91,8 +83,8 @@ class ExpressiveButtonGroup<T> extends StatelessWidget {
     final onPressed = !item.enabled
         ? null
         : isSelected
-            ? () {}
-            : () => onSelected(item.value);
+        ? () {}
+        : () => onSelected(item.value);
     // Reduced-motion gate: the selection morph rides the button's own
     // AnimatedTheme, which has no platform gate of its own, so the
     // transition is made instant by zeroing its animation duration.
@@ -124,10 +116,6 @@ class ExpressiveButtonGroup<T> extends StatelessWidget {
             style: style,
             child: item.label,
           )
-        : OutlinedButton(
-            onPressed: onPressed,
-            style: style,
-            child: item.label,
-          );
+        : OutlinedButton(onPressed: onPressed, style: style, child: item.label);
   }
 }

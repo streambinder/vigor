@@ -1599,7 +1599,7 @@ abstract class AppLocalizations {
   /// No description provided for @useDefaultPrompt.
   ///
   /// In en, this message translates to:
-  /// **'Use default prompt'**
+  /// **'Use profile prompt'**
   String get useDefaultPrompt;
 
   /// No description provided for @focusOnUpperBody.
@@ -4481,6 +4481,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'session description'**
   String get generationNodeWriteCopy;
+
+  /// No description provided for @sessionModeMobility.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobility'**
+  String get sessionModeMobility;
 }
 
 class _AppLocalizationsDelegate

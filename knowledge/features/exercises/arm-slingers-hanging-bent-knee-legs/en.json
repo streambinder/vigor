@@ -30,7 +30,5 @@
   "difficulty": 30,
   "is_mobility": false,
   "mode": "either",
-  "patterns": [
-    "overhead-hanging"
-  ]
+  "patterns": ["deep-spinal-flexion", "overhead-hanging"]
 }

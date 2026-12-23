@@ -143,15 +143,13 @@ func TestExercisePatternVocabulary(t *testing.T) {
 	}
 	entries := loadCatalogExercises(t)
 	tagged := 0
-	spinalExtension := 0
+	families := map[string]int{}
 	for _, entry := range entries {
 		for _, p := range entry.Patterns {
 			if !canonical[p] {
 				t.Errorf("exercise %s carries unknown pattern %q", entry.ID, p)
 			}
-			if p == "spinal-extension" {
-				spinalExtension++
-			}
+			families[p]++
 		}
 		if len(entry.Patterns) > 0 {
 			tagged++
@@ -160,12 +158,16 @@ func TestExercisePatternVocabulary(t *testing.T) {
 	if tagged == 0 {
 		t.Error("no exercise carries pattern tags, want the curated families tagged")
 	}
-	// The spinal-extension family carries its tag in the data:
-	// its exercise names alone do not match the contraindicated
+	// The curated families carry their tag in the data: their
+	// exercise names alone do not match the contraindicated
 	// phrase, so an untagged family passes the deterministic
 	// filter and only the judge can catch it, unreliably.
-	if spinalExtension == 0 {
-		t.Error("no exercise carries the spinal-extension tag")
+	for _, family := range []string{
+		"spinal-extension", "deep-spinal-flexion", "loaded-rotation",
+	} {
+		if families[family] == 0 {
+			t.Errorf("no exercise carries the %s tag", family)
+		}
 	}
 }
 

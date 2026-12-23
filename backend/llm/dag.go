@@ -4405,7 +4405,7 @@ func runCreativeNode(
 	p := model.LLMPrompt{
 		System: prompt.NodeCreativeSystem(language),
 		User: prompt.NodeCreativeUser(
-			strategy, targeting, exercises, copyHistory, constraints, loadResult, copyHealth, history.RecentNames, derivedSummary, calibrationCoverage, uncoveredMuscles, cautionMovements, conditions, whyTrail, usedKnowledge,
+			strategy, targeting, exercises, copyHistory, constraints, loadResult, copyHealth, history.RecentNames, copyFacingDerivedSummary(derivedSummary), calibrationCoverage, uncoveredMuscles, cautionMovements, conditions, copyFacingWhyTrail(whyTrail), usedKnowledge,
 		),
 	}
 

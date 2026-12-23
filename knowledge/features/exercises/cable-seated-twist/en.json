@@ -29,5 +29,6 @@
   ],
   "difficulty": 40,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "patterns": ["loaded-rotation"]
 }

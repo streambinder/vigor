@@ -18,5 +18,6 @@
   ],
   "difficulty": 30,
   "is_mobility": false,
-  "mode": "either"
+  "mode": "either",
+  "patterns": ["loaded-rotation"]
 }

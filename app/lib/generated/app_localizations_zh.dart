@@ -801,7 +801,7 @@ class AppLocalizationsZh extends AppLocalizations {
       'Standing guidance added to every generated training, e.g. avoid high-impact jumps';
 
   @override
-  String get useDefaultPrompt => 'Use default prompt';
+  String get useDefaultPrompt => '使用个人资料提示';
 
   @override
   String get focusOnUpperBody => '例如：专注于上半身';
@@ -2226,7 +2226,7 @@ class AppLocalizationsZh extends AppLocalizations {
       'Standing guidance for this gym, e.g. start with 5 minutes on the treadmill';
 
   @override
-  String get useGymPrompt => 'Use gym prompt';
+  String get useGymPrompt => '使用健身房提示';
 
   @override
   String get muscleChallengeTitle => 'How challenged was each muscle?';
@@ -2295,4 +2295,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get generationNodeWriteCopy => '训练描述';
+
+  @override
+  String get sessionModeMobility => '灵活性';
 }

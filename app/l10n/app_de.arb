@@ -729,5 +729,8 @@
   "generationNodeTargetMuscles": "Muskelzielwahl",
   "generationNodeSelectExercises": "Übungsauswahl",
   "generationNodeProgramLoad": "Lastplanung",
-  "generationNodeWriteCopy": "Sitzungsbeschreibung"
+  "generationNodeWriteCopy": "Sitzungsbeschreibung",
+  "useDefaultPrompt": "Profil-Prompt verwenden",
+  "useGymPrompt": "Gym-Prompt verwenden",
+  "sessionModeMobility": "Mobilität"
 }

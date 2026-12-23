@@ -29,5 +29,6 @@
   ],
   "difficulty": 45,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "patterns": ["deep-spinal-flexion"]
 }

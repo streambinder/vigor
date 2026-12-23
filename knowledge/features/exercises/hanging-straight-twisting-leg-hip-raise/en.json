@@ -30,7 +30,5 @@
   "difficulty": 40,
   "is_mobility": false,
   "mode": "reps",
-  "patterns": [
-    "overhead-hanging"
-  ]
+  "patterns": ["loaded-rotation", "overhead-hanging"]
 }

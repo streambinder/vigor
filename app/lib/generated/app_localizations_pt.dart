@@ -819,7 +819,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Standing guidance added to every generated training, e.g. avoid high-impact jumps';
 
   @override
-  String get useDefaultPrompt => 'Use default prompt';
+  String get useDefaultPrompt => 'Usar prompt do perfil';
 
   @override
   String get focusOnUpperBody => 'ex. Focar na parte superior do corpo';
@@ -2276,7 +2276,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Standing guidance for this gym, e.g. start with 5 minutes on the treadmill';
 
   @override
-  String get useGymPrompt => 'Use gym prompt';
+  String get useGymPrompt => 'Usar prompt da academia';
 
   @override
   String get muscleChallengeTitle => 'How challenged was each muscle?';
@@ -2350,4 +2350,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get generationNodeWriteCopy => 'descrição da sessão';
+
+  @override
+  String get sessionModeMobility => 'Mobilidade';
 }

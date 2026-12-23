@@ -394,4 +394,51 @@ void main() {
     expect(promptText(tester), isEmpty);
     expect(find.text(l10n.useDefaultPrompt), findsNothing);
   });
+
+  testWidgets('profile check under gym check, mobility switch labelled', (
+    tester,
+  ) async {
+    await prefs.setDefaultGymId('gym-1');
+    await pumpModal(
+      tester,
+      storedPrompt: 'avoid high-impact jumps',
+      gyms: [
+        Gym(
+          id: 'gym-1',
+          name: 'Home',
+          equipment: const ['dumbbell'],
+          prompt: 'start with 5 minutes on the treadmill',
+        ),
+      ],
+    );
+
+    // The session switch names mobility, never the raw flow label.
+    expect(find.text(l10n.sessionModeMobility), findsOneWidget);
+    expect(find.text('Flow'), findsNothing);
+
+    await expandAdvanced(tester);
+    final gymY = tester.getTopLeft(find.text(l10n.useGymPrompt)).dy;
+    final profileY = tester.getTopLeft(find.text(l10n.useDefaultPrompt)).dy;
+    final warmupY = tester
+        .getTopLeft(find.text(l10n.includeWarmupCooldown))
+        .dy;
+    expect(profileY, greaterThan(gymY));
+    expect(warmupY, greaterThan(profileY));
+
+    // Warmup check is a plain row like the prompt checks: no
+    // bordered box of its own around the label.
+    final bordered = find.ancestor(
+      of: find.text(l10n.includeWarmupCooldown),
+      matching: find.byWidgetPredicate(
+        (w) =>
+            w is Container &&
+            w.decoration is BoxDecoration &&
+            (w.decoration as BoxDecoration).border != null,
+      ),
+    );
+    for (final element in bordered.evaluate()) {
+      final box = element.renderObject as RenderBox;
+      expect(box.size.height, greaterThan(60));
+    }
+  });
 }
