@@ -729,5 +729,8 @@
   "generationNodeTargetMuscles": "определение мышц",
   "generationNodeSelectExercises": "подбор упражнений",
   "generationNodeProgramLoad": "программирование нагрузки",
-  "generationNodeWriteCopy": "описание тренировки"
+  "generationNodeWriteCopy": "описание тренировки",
+  "useDefaultPrompt": "Использовать промпт профиля",
+  "useGymPrompt": "Использовать промпт зала",
+  "sessionModeMobility": "Мобильность"
 }

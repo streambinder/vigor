@@ -821,7 +821,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Indicazioni fisse aggiunte a ogni allenamento generato, es. evita salti ad alto impatto';
 
   @override
-  String get useDefaultPrompt => 'Usa prompt predefinito';
+  String get useDefaultPrompt => 'Usa prompt profilo';
 
   @override
   String get focusOnUpperBody =>
@@ -2361,4 +2361,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get generationNodeWriteCopy => 'descrizione della sessione';
+
+  @override
+  String get sessionModeMobility => 'Mobilità';
 }

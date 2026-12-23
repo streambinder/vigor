@@ -801,7 +801,7 @@ class AppLocalizationsKo extends AppLocalizations {
       'Standing guidance added to every generated training, e.g. avoid high-impact jumps';
 
   @override
-  String get useDefaultPrompt => 'Use default prompt';
+  String get useDefaultPrompt => '프로필 프롬프트 사용';
 
   @override
   String get focusOnUpperBody => '예: 상체에 집중';
@@ -2234,7 +2234,7 @@ class AppLocalizationsKo extends AppLocalizations {
       'Standing guidance for this gym, e.g. start with 5 minutes on the treadmill';
 
   @override
-  String get useGymPrompt => 'Use gym prompt';
+  String get useGymPrompt => '체육관 프롬프트 사용';
 
   @override
   String get muscleChallengeTitle => 'How challenged was each muscle?';
@@ -2303,4 +2303,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get generationNodeWriteCopy => '세션 설명';
+
+  @override
+  String get sessionModeMobility => '모빌리티';
 }

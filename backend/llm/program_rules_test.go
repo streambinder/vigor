@@ -232,6 +232,33 @@ func TestCopyTruthProgramFacts(t *testing.T) {
 	if strings.Contains(facts, "cable") {
 		t.Errorf("program facts claim unused equipment: %q", facts)
 	}
+	// The pool type label never reaches the copy: paraphrasing
+	// its joined equipment kinds claimed kinds the program
+	// does not use, generation after generation.
+	summary := copyFacingDerivedSummary(
+		"Methodology: strength. Type: machines_cables. Goals: posture")
+	if strings.Contains(summary, "machines_cables") ||
+		!strings.Contains(summary, "Methodology: strength") {
+		t.Errorf("copy summary = %q, want the type segment gone", summary)
+	}
+	trail := copyFacingWhyTrail([]pipeline.DecisionReason{
+		{Decision: "type", Subject: "machines_cables"},
+		{Decision: "methodology", Subject: "strength"},
+	})
+	if len(trail) != 1 || trail[0].Decision != "methodology" {
+		t.Errorf("copy why trail = %+v, want the type line gone", trail)
+	}
+	// A tagged core station matches its contraindicated phrase:
+	// the data tag, not the exercise name, closes the filter.
+	core := model.Exercise{
+		ID: "core-a", Name: "Core A",
+		Patterns: []string{"deep-spinal-flexion", "loaded-rotation"},
+	}
+	for _, phrase := range []string{"deep spinal flexion", "loaded rotation"} {
+		if !matchesContraindicatedPattern(core, []string{phrase}) {
+			t.Errorf("tagged core station does not match %q", phrase)
+		}
+	}
 
 	muscles := []model.Muscle{{ID: "legs", Aliases: []string{"gambe"}}}
 	conflicts := []pipeline.ConflictRecord{

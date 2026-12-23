@@ -247,7 +247,7 @@
   "customPromptOptional": "Prompt Personalizzato (opzionale)",
   "defaultPrompt": "Prompt Predefinito",
   "defaultPromptHint": "Indicazioni fisse aggiunte a ogni allenamento generato, es. evita salti ad alto impatto",
-  "useDefaultPrompt": "Usa prompt predefinito",
+  "useDefaultPrompt": "Usa prompt profilo",
   "focusOnUpperBody": "es. Concentrati sulla parte superiore del corpo",
   "trainingPartnersOptional": "Partner",
   "generatingTraining": "Generazione allenamento in corso...",
@@ -784,5 +784,6 @@
   "generationNodeTargetMuscles": "scelta dei muscoli",
   "generationNodeSelectExercises": "selezione degli esercizi",
   "generationNodeProgramLoad": "programmazione del carico",
-  "generationNodeWriteCopy": "descrizione della sessione"
+  "generationNodeWriteCopy": "descrizione della sessione",
+  "sessionModeMobility": "Mobilità"
 }

@@ -304,10 +304,44 @@ func programCopyFacts(
 		return ""
 	}
 	return "\nProgram facts the copy must match: " + strings.Join(parts, "; ") +
-		". The session type label is a category of the exercise pool, not a claim " +
-		"that every equipment kind it names is present: name an equipment kind " +
-		"only when it is in the used list. Describe the rest density as this " +
-		"structure shows it, never as long rests the transitions do not show.\n"
+		". Name an equipment kind only when it is in the used list: a joined " +
+		"category name claims every kind it joins, so never paraphrase a pool " +
+		"category as the equipment this program uses. Describe the rest " +
+		"density as this structure shows it, never as long rests the " +
+		"transitions do not show.\n"
+}
+
+// copyFacingDerivedSummary removes the pool type segment from
+// the derived summary the copy reads. The type id joins the
+// equipment kinds the pool may draw from; the copy paraphrased
+// it as equipment the program uses even when one joined kind
+// never appears. Selection and load keep the full summary.
+func copyFacingDerivedSummary(summary string) string {
+	parts := strings.Split(summary, ". ")
+	kept := parts[:0]
+	for _, part := range parts {
+		if strings.HasPrefix(part, "Type: ") {
+			continue
+		}
+		kept = append(kept, part)
+	}
+	return strings.Join(kept, ". ")
+}
+
+// copyFacingWhyTrail drops the type decision line for the same
+// reason: its subject is the pool type id, and the copy wove it
+// as an equipment claim. Every other decision line stands.
+func copyFacingWhyTrail(
+	trail []pipeline.DecisionReason,
+) []pipeline.DecisionReason {
+	kept := make([]pipeline.DecisionReason, 0, len(trail))
+	for _, line := range trail {
+		if line.Decision == "type" {
+			continue
+		}
+		kept = append(kept, line)
+	}
+	return kept
 }
 
 // opponentCopyWords are the words a copy that already wove a

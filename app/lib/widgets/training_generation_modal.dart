@@ -1153,17 +1153,18 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
         ),
         const SizedBox(height: VigorSpacing.md),
 
-        // Default prompt toggle: shown only with a stored prompt,
-        // in training mode, never during calibration
-        if (_defaultPromptVisible) ...[
-          _buildDefaultPromptToggle(),
-          const SizedBox(height: VigorSpacing.md),
-        ],
-
         // Gym prompt toggle: shown with a selected gym carrying a
         // prompt, in training mode, never during calibration
         if (_gymPromptVisible) ...[
           _buildGymPromptToggle(),
+          const SizedBox(height: VigorSpacing.md),
+        ],
+
+        // Profile prompt toggle: right under the gym prompt
+        // toggle, shown only with a stored prompt, in training
+        // mode, never during calibration
+        if (_defaultPromptVisible) ...[
+          _buildDefaultPromptToggle(),
           const SizedBox(height: VigorSpacing.md),
         ],
 
@@ -1267,49 +1268,24 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
 
   Widget _buildWarmupToggle() {
     final l10n = AppLocalizations.of(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    return GestureDetector(
-      onTap: () =>
-          setState(() => _includeWarmupCooldown = !_includeWarmupCooldown),
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: VigorSpacing.sm,
-          vertical: VigorSpacing.sm,
+    // Same plain row as the prompt toggles: no border box, no
+    // extra margin around the check.
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            l10n.includeWarmupCooldown,
+            style: VigorTypography.body,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
-        decoration: PlatformHelper.useLiquidGlass
-            ? LiquidGlassTheme.glassDecoration(
-                borderRadius: 12,
-                isDark: isDark,
-                border: Border.all(
-                  color: isDark
-                      ? Colors.white.withValues(alpha: 0.2)
-                      : Colors.black.withValues(alpha: 0.1),
-                  width: 1.5,
-                ),
-              )
-            : BoxDecoration(
-                border: Border.all(color: VigorColors.border(context)),
-                borderRadius: VigorRadius.radiusMd,
-              ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Expanded(
-              child: Text(
-                l10n.includeWarmupCooldown,
-                style: VigorTypography.body,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-            AdaptiveSwitch(
-              value: _includeWarmupCooldown,
-              onChanged: (value) =>
-                  setState(() => _includeWarmupCooldown = value),
-            ),
-          ],
+        AdaptiveSwitch(
+          value: _includeWarmupCooldown,
+          onChanged: (value) =>
+              setState(() => _includeWarmupCooldown = value),
         ),
-      ),
+      ],
     );
   }
 
@@ -1917,15 +1893,13 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
                       duration: VigorAnimation.medium,
                       data: Theme.of(context).copyWith(
                         colorScheme: Theme.of(context).colorScheme.copyWith(
+                          // Selected segment carries the generate
+                          // button's own accent, green in mobility
+                          // mode, with white label on top.
                           secondaryContainer: _sessionMode == _SessionMode.flow
-                              ? VigorColors.byakurokuAdaptive(
-                                  context,
-                                ).withValues(alpha: 0.25)
-                              : VigorColors.persimmon.withValues(alpha: 0.25),
-                          onSecondaryContainer:
-                              _sessionMode == _SessionMode.flow
                               ? VigorColors.byakurokuAdaptive(context)
                               : VigorColors.persimmon,
+                          onSecondaryContainer: Colors.white,
                         ),
                       ),
                       child: ExpressiveButtonGroup<_SessionMode>(
@@ -1941,8 +1915,8 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
                           ExpressiveButtonGroupItem(
                             value: _SessionMode.flow,
                             enabled: !_isCalibrating,
-                            label: const Text(
-                              'Flow',
+                            label: Text(
+                              l10n.sessionModeMobility,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),

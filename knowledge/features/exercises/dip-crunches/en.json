@@ -19,5 +19,6 @@
   "difficulty": 50,
   "is_mobility": false,
   "mode": "reps",
-  "aliases": ["dip crunch"]
+  "aliases": ["dip crunch"],
+  "patterns": ["deep-spinal-flexion"]
 }

@@ -21,5 +21,6 @@
   "difficulty": 45,
   "is_mobility": false,
   "mode": "reps",
-  "aliases": ["Captains Chair Straight Leg Raise"]
+  "aliases": ["Captains Chair Straight Leg Raise"],
+  "patterns": ["deep-spinal-flexion"]
 }

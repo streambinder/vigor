@@ -729,5 +729,8 @@
   "generationNodeTargetMuscles": "definição de músculos",
   "generationNodeSelectExercises": "seleção de exercícios",
   "generationNodeProgramLoad": "programação de carga",
-  "generationNodeWriteCopy": "descrição da sessão"
+  "generationNodeWriteCopy": "descrição da sessão",
+  "useDefaultPrompt": "Usar prompt do perfil",
+  "useGymPrompt": "Usar prompt da academia",
+  "sessionModeMobility": "Mobilidade"
 }

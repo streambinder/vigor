@@ -29,7 +29,5 @@
   "difficulty": 5,
   "is_mobility": false,
   "mode": "reps",
-  "patterns": [
-    "overhead-hanging"
-  ]
+  "patterns": ["deep-spinal-flexion", "overhead-hanging"]
 }

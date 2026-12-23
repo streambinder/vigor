@@ -19,5 +19,6 @@
   "difficulty": 30,
   "is_mobility": false,
   "mode": "reps",
-  "aliases": ["Lever Seated Leg Raise Crunch"]
+  "aliases": ["Lever Seated Leg Raise Crunch"],
+  "patterns": ["deep-spinal-flexion"]
 }

@@ -729,5 +729,8 @@
   "generationNodeTargetMuscles": "ciblage des muscles",
   "generationNodeSelectExercises": "sélection des exercices",
   "generationNodeProgramLoad": "programmation de la charge",
-  "generationNodeWriteCopy": "description de la séance"
+  "generationNodeWriteCopy": "description de la séance",
+  "useDefaultPrompt": "Utiliser le prompt du profil",
+  "useGymPrompt": "Utiliser le prompt de la salle",
+  "sessionModeMobility": "Mobilité"
 }

@@ -20,5 +20,6 @@
   "difficulty": 45,
   "is_mobility": false,
   "mode": "reps",
-  "aliases": ["Quarter Sit-Up"]
+  "aliases": ["Quarter Sit-Up"],
+  "patterns": ["deep-spinal-flexion"]
 }

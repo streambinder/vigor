@@ -815,7 +815,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Standing guidance added to every generated training, e.g. avoid high-impact jumps';
 
   @override
-  String get useDefaultPrompt => 'Use default prompt';
+  String get useDefaultPrompt => 'Use profile prompt';
 
   @override
   String get focusOnUpperBody => 'e.g., Focus on upper body';
@@ -2338,4 +2338,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get generationNodeWriteCopy => 'session description';
+
+  @override
+  String get sessionModeMobility => 'Mobility';
 }

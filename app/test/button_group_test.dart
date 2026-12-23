@@ -47,12 +47,12 @@ class _GroupHarnessState extends State<_GroupHarness> {
   }
 }
 
-MaterialShapeBorder _buttonShape(WidgetTester tester, Type type) {
+RoundedRectangleBorder _buttonShape(WidgetTester tester, Type type) {
   final widget = tester.widget(
     find.byType(type).first,
   ) as dynamic;
   final ButtonStyle style = widget.style as ButtonStyle;
-  return style.shape!.resolve({}) as MaterialShapeBorder;
+  return style.shape!.resolve({}) as RoundedRectangleBorder;
 }
 
 void main() {
@@ -103,7 +103,7 @@ void main() {
       await tester.pumpWidget(const _GroupHarness());
       final selectedShape = _buttonShape(tester, FilledButton);
       final unselectedShape = _buttonShape(tester, OutlinedButton);
-      expect(selectedShape.shape, isNot(unselectedShape.shape));
+      expect(selectedShape.borderRadius, isNot(unselectedShape.borderRadius));
     });
 
     testWidgets('reduced motion makes the morph instant', (tester) async {
@@ -129,18 +129,8 @@ void main() {
       );
       final shape = _buttonShape(tester, FilledButton);
       expect(
-        shape.shape,
-        RoundedPolygon.rectangle(
-          width: 1,
-          height: 1,
-          center: const Offset(0.5, 0.5),
-          perVertexRounding: const [
-            CornerRounding(radius: 0.5),
-            CornerRounding(radius: 0.5),
-            CornerRounding(radius: 0.5),
-            CornerRounding(radius: 0.5),
-          ],
-        ),
+        shape.borderRadius,
+        const BorderRadius.all(Radius.circular(999)),
       );
     });
   });
