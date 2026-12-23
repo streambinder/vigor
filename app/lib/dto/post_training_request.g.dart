@@ -29,6 +29,7 @@ PostTrainingRequest _$PostTrainingRequestFromJson(
   flags:
       (json['flags'] as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
   disableGymPrompt: json['disableGymPrompt'] as bool,
+  disableDefaultPrompt: json['disableDefaultPrompt'] as bool,
   stillSoreMuscles: (json['stillSoreMuscles'] as List<dynamic>?)
       ?.map((e) => e as String)
       .toList(),
@@ -49,5 +50,6 @@ Map<String, dynamic> _$PostTrainingRequestToJson(
   'type': instance.type,
   'flags': instance.flags,
   'disableGymPrompt': instance.disableGymPrompt,
+  'disableDefaultPrompt': instance.disableDefaultPrompt,
   'stillSoreMuscles': instance.stillSoreMuscles,
 };

@@ -767,5 +767,22 @@
   "muscleChallengeRight": "Giusto",
   "muscleChallengeLimit": "Al limite",
   "jointPainTitle": "Qualcosa ti ha fatto male?",
-  "stillSoreTitle": "Ancora indolenziti dall'ultima sessione?"
+  "stillSoreTitle": "Ancora indolenziti dall'ultima sessione?",
+  "finalizationRetryMessage": "Controllo finale non superato: {reason}. Riparto da {node} (tentativo {attempt})...",
+  "@finalizationRetryMessage": {"placeholders": {"reason": {"type": "String"}, "node": {"type": "String"}, "attempt": {"type": "int"}}},
+  "finalizationReasonConflict": "un rischio segnalato non è mitigato nel programma",
+  "finalizationReasonAdherence": "un elemento esplicito della richiesta manca o è contraddetto",
+  "finalizationReasonCopyTruth": "la descrizione dichiara qualcosa che il programma non contiene",
+  "finalizationReasonCoherence": "la struttura della sessione è incoerente",
+  "finalizationReasonGate": "il programma viola un vincolo rigido (attrezzatura, esclusione o controindicazione)",
+  "generationNodeDeriveParams": "pianificazione della richiesta",
+  "generationNodeAnalyzeRecovery": "analisi del recupero",
+  "generationNodeReviewHistory": "revisione dello storico",
+  "generationNodeCheckConstraints": "verifica dei vincoli",
+  "generationNodePickType": "scelta del tipo",
+  "generationNodePickStrategy": "scelta della strategia",
+  "generationNodeTargetMuscles": "scelta dei muscoli",
+  "generationNodeSelectExercises": "selezione degli esercizi",
+  "generationNodeProgramLoad": "programmazione del carico",
+  "generationNodeWriteCopy": "descrizione della sessione"
 }

@@ -2304,4 +2304,59 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stillSoreTitle => 'Still sore from last session?';
+
+  @override
+  String finalizationRetryMessage(String reason, String node, int attempt) {
+    return 'Abschlussprüfung nicht bestanden: $reason. Neustart ab $node (Versuch $attempt)...';
+  }
+
+  @override
+  String get finalizationReasonConflict =>
+      'ein signalisiertes Risiko wird im Programm nicht abgemildert';
+
+  @override
+  String get finalizationReasonAdherence =>
+      'ein ausdrückliches Element deiner Anfrage fehlt oder wird widersprochen';
+
+  @override
+  String get finalizationReasonCopyTruth =>
+      'die Beschreibung behauptet etwas, das das Programm nicht enthält';
+
+  @override
+  String get finalizationReasonCoherence =>
+      'die Sitzungsstruktur ist inkohärent';
+
+  @override
+  String get finalizationReasonGate =>
+      'das Programm verletzt eine harte Vorgabe (Gerät, Ausschluss oder Kontraindikation)';
+
+  @override
+  String get generationNodeDeriveParams => 'Anfrageplanung';
+
+  @override
+  String get generationNodeAnalyzeRecovery => 'Erholungsanalyse';
+
+  @override
+  String get generationNodeReviewHistory => 'Verlaufsprüfung';
+
+  @override
+  String get generationNodeCheckConstraints => 'Vorgabenprüfung';
+
+  @override
+  String get generationNodePickType => 'Typwahl';
+
+  @override
+  String get generationNodePickStrategy => 'Strategiewahl';
+
+  @override
+  String get generationNodeTargetMuscles => 'Muskelzielwahl';
+
+  @override
+  String get generationNodeSelectExercises => 'Übungsauswahl';
+
+  @override
+  String get generationNodeProgramLoad => 'Lastplanung';
+
+  @override
+  String get generationNodeWriteCopy => 'Sitzungsbeschreibung';
 }

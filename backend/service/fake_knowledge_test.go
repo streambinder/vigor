@@ -160,13 +160,28 @@ func serviceExerciseRow(id, name, muscles string, difficulty int64, mobility boo
 	}
 }
 
-func (c *serviceFakeKnowledgeConn) QueryContext(_ context.Context, query string, _ []driver.NamedValue) (driver.Rows, error) {
+func (c *serviceFakeKnowledgeConn) QueryContext(_ context.Context, query string, args []driver.NamedValue) (driver.Rows, error) {
 	lower := strings.ToLower(query)
 	if c.connector != nil && c.connector.failOn != "" && strings.Contains(lower, c.connector.failOn) {
 		return nil, errors.New("fake knowledge failure")
 	}
 	now := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
 	switch {
+	case c.connector != nil && c.connector.barbellOnly &&
+		strings.Contains(lower, `from "equipment"`):
+		// the declared equipment resolves to itself, so the
+		// gate reads a servable set the barbell work violates
+		columns := []string{"id", "names", "aliases", "parent", "dedicated", "loadable", "created_at", "updated_at"}
+		var rows [][]driver.Value
+		for _, arg := range args {
+			text, _ := arg.Value.(string)
+			for _, id := range []string{"dumbbell", "barbell"} {
+				if strings.Contains(text, id) {
+					rows = append(rows, []driver.Value{id, "{}", "{}", "", false, false, now, now})
+				}
+			}
+		}
+		return &serviceFakeKnowledgeRows{columns: columns, values: rows}, nil
 	case strings.Contains(lower, "fact_embeddings"):
 		columns := []string{"id", "text", "embedding", "created_at", "updated_at", "fact_id"}
 		return &serviceFakeKnowledgeRows{columns: columns}, nil
@@ -183,8 +198,10 @@ func (c *serviceFakeKnowledgeConn) QueryContext(_ context.Context, query string,
 		}
 		if c.connector != nil && c.connector.barbellOnly {
 			for _, row := range rows[:2] {
+				// equipment only: loadable stays false, so
+				// validation passes and the gate is the step
+				// that rejects the attempt
 				row[7] = "{barbell}"
-				row[17] = true
 			}
 		}
 		return &serviceFakeKnowledgeRows{columns: serviceExerciseColumns, values: rows}, nil
@@ -226,7 +243,6 @@ func (c *serviceFakeKnowledgeConn) QueryContext(_ context.Context, query string,
 		if c.connector != nil && c.connector.barbellOnly {
 			for _, row := range rows[:2] {
 				row[3] = "{barbell}"
-				row[13] = true
 			}
 		}
 		return &serviceFakeKnowledgeRows{columns: columns, values: rows}, nil

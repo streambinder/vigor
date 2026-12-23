@@ -4385,6 +4385,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Still sore from last session?'**
   String get stillSoreTitle;
+
+  /// No description provided for @finalizationRetryMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Final check failed: {reason}. Restarting from {node} (attempt {attempt})...'**
+  String finalizationRetryMessage(String reason, String node, int attempt);
+
+  /// No description provided for @finalizationReasonConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'a signalled risk is not mitigated in the program'**
+  String get finalizationReasonConflict;
+
+  /// No description provided for @finalizationReasonAdherence.
+  ///
+  /// In en, this message translates to:
+  /// **'an explicit element of your request is missing or contradicted'**
+  String get finalizationReasonAdherence;
+
+  /// No description provided for @finalizationReasonCopyTruth.
+  ///
+  /// In en, this message translates to:
+  /// **'the session description claims something the program does not deliver'**
+  String get finalizationReasonCopyTruth;
+
+  /// No description provided for @finalizationReasonCoherence.
+  ///
+  /// In en, this message translates to:
+  /// **'the session structure is incoherent'**
+  String get finalizationReasonCoherence;
+
+  /// No description provided for @finalizationReasonGate.
+  ///
+  /// In en, this message translates to:
+  /// **'the program breaks a hard constraint (equipment, exclusion or contraindication)'**
+  String get finalizationReasonGate;
+
+  /// No description provided for @generationNodeDeriveParams.
+  ///
+  /// In en, this message translates to:
+  /// **'request planning'**
+  String get generationNodeDeriveParams;
+
+  /// No description provided for @generationNodeAnalyzeRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'recovery analysis'**
+  String get generationNodeAnalyzeRecovery;
+
+  /// No description provided for @generationNodeReviewHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'history review'**
+  String get generationNodeReviewHistory;
+
+  /// No description provided for @generationNodeCheckConstraints.
+  ///
+  /// In en, this message translates to:
+  /// **'constraint check'**
+  String get generationNodeCheckConstraints;
+
+  /// No description provided for @generationNodePickType.
+  ///
+  /// In en, this message translates to:
+  /// **'type choice'**
+  String get generationNodePickType;
+
+  /// No description provided for @generationNodePickStrategy.
+  ///
+  /// In en, this message translates to:
+  /// **'strategy choice'**
+  String get generationNodePickStrategy;
+
+  /// No description provided for @generationNodeTargetMuscles.
+  ///
+  /// In en, this message translates to:
+  /// **'muscle targeting'**
+  String get generationNodeTargetMuscles;
+
+  /// No description provided for @generationNodeSelectExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'exercise selection'**
+  String get generationNodeSelectExercises;
+
+  /// No description provided for @generationNodeProgramLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'load programming'**
+  String get generationNodeProgramLoad;
+
+  /// No description provided for @generationNodeWriteCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'session description'**
+  String get generationNodeWriteCopy;
 }
 
 class _AppLocalizationsDelegate

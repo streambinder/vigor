@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../design/tokens.dart';
 import '../generated/app_localizations.dart';
 import '../models/available_exercise_type.dart';
+import '../models/finalization_notice.dart';
 import '../models/flow_session.dart';
 import '../models/gym.dart';
 import '../models/profile_data.dart' as profile_models;
@@ -52,11 +53,12 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
   final _promptController = TextEditingController();
   final _random = Random();
 
-  // the stored default prompt, when set: pre-filled into the prompt field
-  // on open (training only, never during calibration) and removable
-  // per generation with the toggle below
+  // the stored default (sticky) prompt composes server-side into
+  // the request part, like the gym prompt; the toggle opts out
+  // for one generation, default on. The custom prompt field
+  // starts empty: it holds today's request only.
   String? _storedPrompt;
-  bool _useDefaultPrompt = false;
+  bool _useDefaultPrompt = true;
 
   // the selected gym's prompt composes server-side (cycle 022);
   // the toggle opts out for one generation, default on (Q-004)
@@ -127,15 +129,14 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
     _isCalibrating =
         context.read<ServiceLocator>().isCalibratingNotifier.value;
     if (_isCalibrating) _applyCalibrationLocks();
-    _applyDefaultPrompt();
+    _loadStoredPrompt();
     _refreshCalibrationState();
   }
 
-  /// pre-fills the prompt field with the stored default prompt, so the
-  /// user types the request after it in the same editable field.
-  /// Never during calibration: the prompt must stay empty there.
-  void _applyDefaultPrompt() {
-    if (_isCalibrating) return;
+  /// loads the stored default prompt for its toggle. It never
+  /// enters the custom prompt field: the backend composes it
+  /// into the request part when the check stays on.
+  void _loadStoredPrompt() {
     final stored = context
         .read<AuthProvider>()
         .currentUser
@@ -144,37 +145,6 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
         .trim();
     if (stored == null || stored.isEmpty) return;
     _storedPrompt = stored;
-    _useDefaultPrompt = true;
-    // trailing blank line separates the standing guidance from the
-    // request the user types after it; the send path trims the text
-    _promptController.text = '$stored\n\n';
-  }
-
-  /// removes the stored default prompt from the field when present
-  /// verbatim; user-edited text stays as edited
-  void _removeStoredPromptFromField() {
-    final stored = _storedPrompt;
-    if (stored == null || stored.isEmpty) return;
-    final text = _promptController.text;
-    if (text == stored) {
-      _promptController.text = '';
-    } else if (text.startsWith(stored)) {
-      _promptController.text =
-          text.substring(stored.length).replaceFirst(RegExp(r'^\n+'), '');
-    } else if (text.contains(stored)) {
-      _promptController.text = text.replaceFirst(stored, '').trim();
-    }
-  }
-
-  /// appends the stored default prompt to the field, once, when the
-  /// field does not already contain it verbatim
-  void _appendStoredPromptToField() {
-    final stored = _storedPrompt;
-    if (stored == null || stored.isEmpty) return;
-    final text = _promptController.text;
-    if (text.contains(stored)) return;
-    _promptController.text =
-        text.trim().isEmpty ? stored : '${text.trim()}\n\n$stored';
   }
 
   /// locks generation to Auto-only: training mode and every tuning
@@ -471,6 +441,34 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
       'DERIVE_PARAMS' => l10n.generationStepDeriveParams,
       _ => null,
     };
+  }
+
+  /// renders a finalization rejection in the user's language:
+  /// the criterion that blocked, the node the generation
+  /// restarts from, and the attempt about to run
+  String _noticeMessage(FinalizationNotice notice) {
+    final l10n = AppLocalizations.of(context);
+    final reason = switch (notice.criterion) {
+      'conflict_mitigation' => l10n.finalizationReasonConflict,
+      'explicit_adherence' => l10n.finalizationReasonAdherence,
+      'copy_truth' => l10n.finalizationReasonCopyTruth,
+      'session_coherence' => l10n.finalizationReasonCoherence,
+      _ => l10n.finalizationReasonGate,
+    };
+    final node = switch (notice.restartStep) {
+      'DERIVE_PARAMS' => l10n.generationNodeDeriveParams,
+      'ANALYZE_RECOVERY' => l10n.generationNodeAnalyzeRecovery,
+      'REVIEW_HISTORY' => l10n.generationNodeReviewHistory,
+      'CHECK_CONSTRAINTS' => l10n.generationNodeCheckConstraints,
+      'PICK_TYPE' => l10n.generationNodePickType,
+      'PICK_STRATEGY' => l10n.generationNodePickStrategy,
+      'TARGET_MUSCLES' => l10n.generationNodeTargetMuscles,
+      'SELECT_EXERCISES' => l10n.generationNodeSelectExercises,
+      'PROGRAM_LOAD' => l10n.generationNodeProgramLoad,
+      'WRITE_COPY' => l10n.generationNodeWriteCopy,
+      _ => notice.restartStep,
+    };
+    return l10n.finalizationRetryMessage(reason, node, notice.nextAttempt);
   }
 
   // -- end rotating status messages --
@@ -1157,10 +1155,7 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
 
         // Default prompt toggle: shown only with a stored prompt,
         // in training mode, never during calibration
-        if (_storedPrompt != null &&
-            _storedPrompt!.isNotEmpty &&
-            !_isCalibrating &&
-            _sessionMode == _SessionMode.training) ...[
+        if (_defaultPromptVisible) ...[
           _buildDefaultPromptToggle(),
           const SizedBox(height: VigorSpacing.md),
         ],
@@ -1200,26 +1195,36 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
     );
   }
 
+  bool get _defaultPromptVisible =>
+      !_isCalibrating &&
+      _sessionMode == _SessionMode.training &&
+      (_storedPrompt?.isNotEmpty ?? false);
+
   Widget _buildDefaultPromptToggle() {
     final l10n = AppLocalizations.of(context);
-    return Row(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(
-          child: Text(
-            l10n.useDefaultPrompt,
-            style: VigorTypography.body,
-          ),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.useDefaultPrompt,
+                style: VigorTypography.body,
+              ),
+            ),
+            AdaptiveSwitch(
+              value: _useDefaultPrompt,
+              onChanged: (value) =>
+                  setState(() => _useDefaultPrompt = value),
+            ),
+          ],
         ),
-        AdaptiveSwitch(
-          value: _useDefaultPrompt,
-          onChanged: (value) => setState(() {
-            _useDefaultPrompt = value;
-            if (value) {
-              _appendStoredPromptToField();
-            } else {
-              _removeStoredPromptFromField();
-            }
-          }),
+        Text(
+          _storedPrompt!,
+          style: VigorTypography.caption.copyWith(
+            color: VigorColors.textSecondary(context),
+          ),
         ),
       ],
     );
@@ -1494,9 +1499,15 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
     }
   }
 
-  void Function(String step) _stepHandler() => (step) {
+  void Function(String step, FinalizationNotice? notice) _stepHandler() =>
+      (step, notice) {
         if (!mounted || !_isGenerating) return;
-        final msg = _stepMessage(step);
+        // a finalization rejection says why the generation went
+        // back and from which node it restarts; the restart
+        // node's own step message replaces it when it completes
+        final msg = notice != null
+            ? _noticeMessage(notice)
+            : _stepMessage(step);
         if (msg != null) {
           _stopMessageRotation();
           setState(() {
@@ -1559,6 +1570,9 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
       // the gym prompt is suppressed server-side in calibration;
       // the toggle only opts out of a visible gym prompt
       disableGymPrompt: _gymPromptVisible && !_useGymPrompt,
+      // the sticky prompt is suppressed server-side in
+      // calibration; the toggle only opts out of a visible one
+      disableDefaultPrompt: _defaultPromptVisible && !_useDefaultPrompt,
       methodology: _isCalibrating ? null : _methodology,
       goals: _isCalibrating
           ? null
@@ -1942,10 +1956,8 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
                               _duration = 30;
                             }
                             // flow generation is out of scope for the
-                            // default prompt: strip the stored block so
-                            // a flow never carries it unless typed by hand
-                            _removeStoredPromptFromField();
-                            _useDefaultPrompt = false;
+                            // default prompt: its toggle hides in flow
+                            // mode and the custom field never held it
                           }
                         }),
                       ),

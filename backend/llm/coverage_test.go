@@ -816,9 +816,9 @@ func TestGenTrainingDAGEndToEnd(t *testing.T) {
 	// the recorder is mutex-guarded
 	var progressedMu sync.Mutex
 	var progressed []pipeline.GenerationStep
-	training, steps, err := GenTrainingDAG(context.Background(), dagFixtures(t), func(step pipeline.GenerationStep) {
+	training, steps, err := GenTrainingDAG(context.Background(), dagFixtures(t), func(event pipeline.ProgressEvent) {
 		progressedMu.Lock()
-		progressed = append(progressed, step)
+		progressed = append(progressed, event.Step)
 		progressedMu.Unlock()
 	})
 	if err != nil {

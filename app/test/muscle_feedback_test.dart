@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vigor/generated/app_localizations.dart';
 import 'package:vigor/models/activity.dart';
 import 'package:vigor/models/api_response.dart';
+import 'package:vigor/models/finalization_notice.dart';
 import 'package:vigor/models/available_exercise_type.dart';
 import 'package:vigor/models/block.dart';
 import 'package:vigor/models/profile.dart';
@@ -647,13 +648,14 @@ class _FakeTrainingService extends TrainingService {
     List<String>? partners,
     bool? skipWarmupCooldown,
     bool disableGymPrompt = false,
+    bool disableDefaultPrompt = false,
     String? methodology,
     List<String>? goals,
     List<String>? muscles,
     List<String>? stillSoreMuscles,
     String? type,
     void Function(int attempt)? onRetry,
-    void Function(String step)? onStep,
+    void Function(String step, FinalizationNotice? notice)? onStep,
     void Function()? onStillGenerating,
     Duration? pollIntervalOverride,
     Duration? pollTimeoutOverride,

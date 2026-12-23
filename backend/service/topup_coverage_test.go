@@ -30,7 +30,7 @@ func TestGenerateTrainingDeriveErrors(t *testing.T) {
 			}
 		}
 		if _, err := GenerateTraining(context.Background(), userID, 30, nil, "", "a gentle strength session",
-			nil, false, "", nil, nil, nil, "", nil, false, []byte("req"), time.UTC, nil); err == nil {
+			nil, false, "", nil, nil, nil, "", nil, false, false, []byte("req"), time.UTC, nil); err == nil {
 			t.Fatalf("failOn %s: GenerateTraining must fail", failOn)
 		}
 	}
@@ -49,7 +49,7 @@ func TestGenerateTrainingPoolRetrievalErrors(t *testing.T) {
 		useFakeKnowledgeFailing(t, failOn)
 		userID := seedCoverageUser(t, db, "pool@example.com", `{"goals":["build-strength"]}`)
 		if _, err := GenerateTraining(context.Background(), userID, 30, nil, "", "",
-			nil, false, "", nil, nil, nil, "", nil, false, []byte("req"), time.UTC, nil); err == nil {
+			nil, false, "", nil, nil, nil, "", nil, false, false, []byte("req"), time.UTC, nil); err == nil {
 			t.Fatalf("failOn %s: GenerateTraining must fail", failOn)
 		}
 	}
@@ -145,7 +145,7 @@ func TestGenerationPersistErrors(t *testing.T) {
 		t.Fatal(err)
 	}
 	if _, err := GenerateTraining(context.Background(), userID, 30, nil, "", "",
-		nil, false, "", nil, nil, nil, "", nil, false, []byte("req"), time.UTC, nil); err == nil {
+		nil, false, "", nil, nil, nil, "", nil, false, false, []byte("req"), time.UTC, nil); err == nil {
 		t.Fatal("GenerateTraining must fail when the insert is aborted")
 	}
 

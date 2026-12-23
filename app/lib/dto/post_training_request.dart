@@ -31,6 +31,8 @@ class PostTrainingRequest {
   final List<String> flags;
   @JsonKey(name: 'disableGymPrompt')
   final bool disableGymPrompt;
+  @JsonKey(name: 'disableDefaultPrompt')
+  final bool disableDefaultPrompt;
   @JsonKey(name: 'stillSoreMuscles')
   final List<String>? stillSoreMuscles;
 
@@ -47,6 +49,7 @@ class PostTrainingRequest {
     required this.type,
     required this.flags,
     required this.disableGymPrompt,
+    required this.disableDefaultPrompt,
     this.stillSoreMuscles,
   });
 

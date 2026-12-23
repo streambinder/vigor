@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"strings"
+	"sync"
 	"testing"
 
 	"github.com/streambinder/vigor/dm"
@@ -440,5 +441,238 @@ func TestBlockingFindings(t *testing.T) {
 	}
 	if got := BlockingFindings(nil); len(got) != 0 {
 		t.Fatalf("clean blocking findings = %+v, want none", got)
+	}
+}
+
+// TestRankRestartNodeRanksCandidates arms the restart ranking:
+// one open choice question over the DAG nodes, every node role
+// explained in the state, the findings that blocked the attempt
+// named, and the answer distribution kept as the ranking.
+func TestRankRestartNodeRanksCandidates(t *testing.T) {
+	fake := &fakeDecisionClient{answers: map[string]dm.Answer{
+		"restart:node": {
+			Choice: "SELECT_EXERCISES",
+			Probabilities: map[string]float64{
+				"SELECT_EXERCISES": 0.62,
+				"WRITE_COPY":       0.21,
+				"PROGRAM_LOAD":     0.17,
+			},
+		},
+	}}
+	installFakeDecisionClient(t, fake)
+
+	findings := []pipeline.JudgeFinding{{
+		Criterion:       pipeline.CriterionConflictMitigation,
+		Probability:     0.53,
+		Threshold:       0.30,
+		Severity:        "blocker",
+		ResponsibleStep: string(pipeline.StepProgramLoad),
+		Fix:             "mitigate in the program",
+	}}
+	ranking, err := RankRestartNode(context.Background(), judgeFixtureInput(), findings, nil)
+	if err != nil {
+		t.Fatalf("RankRestartNode: %v", err)
+	}
+	if ranking.Node != pipeline.StepSelectExercises {
+		t.Errorf("restart node = %s, want SELECT_EXERCISES", ranking.Node)
+	}
+	if ranking.Probabilities["WRITE_COPY"] != 0.21 {
+		t.Errorf("ranking probabilities = %v, want the full distribution kept", ranking.Probabilities)
+	}
+	if ranking.Step.Step != string(pipeline.StepFinalizationRestart) {
+		t.Errorf("step = %s, want FINALIZATION_RESTART", ranking.Step.Step)
+	}
+	if len(fake.calls) != 1 || len(fake.calls[0]) != 1 {
+		t.Fatalf("decision calls = %v, want one question in one call", fake.calls)
+	}
+	question := fake.calls[0][0]
+	if question.Kind != dm.KindChoice {
+		t.Errorf("question kind = %s, want choice", question.Kind)
+	}
+	for _, candidate := range RestartCandidates() {
+		if _, ok := question.Options[string(candidate)]; !ok {
+			t.Errorf("candidate %s missing from the ranking options", candidate)
+		}
+	}
+	if _, ok := question.Options[string(pipeline.StepStructure)]; ok {
+		t.Error("STRUCTURE is deterministic assembly and must not be a restart candidate")
+	}
+	state := fake.lastStates[0]
+	for _, want := range []string{
+		"FINALIZATION DEFECTS",
+		"conflict_mitigation (blocker",
+		"GENERATION DAG NODES",
+		"SELECT_EXERCISES: selects the exercises",
+		"WRITE_COPY: writes the session name and description",
+		"STRUCTURE: deterministic assembly",
+		"reuses every result upstream of the restart node",
+	} {
+		if !strings.Contains(state, want) {
+			t.Errorf("ranking state misses %q", want)
+		}
+	}
+	line := ranking.Line()
+	if !strings.Contains(line, "restart from SELECT_EXERCISES") ||
+		!strings.Contains(line, "SELECT_EXERCISES 0.62") {
+		t.Errorf("ranking line = %q, want restart node and ranked probabilities", line)
+	}
+}
+
+// TestRankRestartNodeGateViolations arms the gate path: the
+// violations reach the ranking state as the defects to blame.
+func TestRankRestartNodeGateViolations(t *testing.T) {
+	fake := &fakeDecisionClient{answers: map[string]dm.Answer{
+		"restart:node": {Choice: "PROGRAM_LOAD"},
+	}}
+	installFakeDecisionClient(t, fake)
+
+	ranking, err := RankRestartNode(context.Background(), judgeFixtureInput(), nil,
+		[]string{"equipment: work exercise squat needs barbell, which is not available"})
+	if err != nil {
+		t.Fatalf("RankRestartNode gate: %v", err)
+	}
+	if ranking.Node != pipeline.StepProgramLoad {
+		t.Errorf("restart node = %s, want PROGRAM_LOAD", ranking.Node)
+	}
+	if !strings.Contains(fake.lastStates[0], "deterministic gate: equipment:") {
+		t.Errorf("ranking state misses the gate violation: %s", fake.lastStates[0])
+	}
+}
+
+// TestRankRestartNodeFailsClosed arms the no-fallback rule: a
+// decision-model failure, and an answer naming no candidate
+// node, both fail the ranking instead of restarting from a node
+// code picked instead.
+func TestRankRestartNodeFailsClosed(t *testing.T) {
+	installFakeDecisionClient(t, &fakeDecisionClient{err: errors.New("dm down")})
+	if _, err := RankRestartNode(context.Background(), judgeFixtureInput(), nil, nil); err == nil {
+		t.Error("ranking over a failed decision model must error")
+	}
+
+	installFakeDecisionClient(t, &fakeDecisionClient{answers: map[string]dm.Answer{
+		"restart:node": {Choice: "STRUCTURE"},
+	}})
+	if _, err := RankRestartNode(context.Background(), judgeFixtureInput(), nil, nil); err == nil {
+		t.Error("ranking naming a non-candidate node must error")
+	}
+}
+
+// TestFinalizationNoticeFor arms the client notice: the worst
+// blocking finding names the reason, a minor finding never does,
+// and a gate rejection names the gate.
+func TestFinalizationNoticeFor(t *testing.T) {
+	notice := FinalizationNoticeFor([]pipeline.JudgeFinding{
+		{
+			Criterion: pipeline.CriterionCopyTruth, Severity: "major", Probability: 0.75,
+			ResponsibleStep: string(pipeline.StepWriteCopy),
+		},
+		{
+			Criterion: pipeline.CriterionConflictMitigation, Severity: "blocker", Probability: 0.53,
+			ResponsibleStep: string(pipeline.StepProgramLoad),
+		},
+		{
+			Criterion: pipeline.CriterionSessionCoherence, Severity: "minor", Probability: 0.99,
+			ResponsibleStep: string(pipeline.StepSelectExercises),
+		},
+	}, pipeline.StepSelectExercises, 1)
+	if notice.Criterion != "conflict_mitigation" || notice.Severity != "blocker" ||
+		notice.ResponsibleStep != "PROGRAM_LOAD" || notice.RestartStep != "SELECT_EXERCISES" ||
+		notice.Attempt != 1 || notice.NextAttempt != 2 {
+		t.Errorf("notice = %+v, want the blocker finding and the restart", notice)
+	}
+
+	gate := FinalizationNoticeFor(nil, pipeline.StepProgramLoad, 2)
+	if gate.Criterion != "deterministic_gate" || gate.ResponsibleStep != "DETERMINISTIC_GATE" ||
+		gate.RestartStep != "PROGRAM_LOAD" || gate.NextAttempt != 3 {
+		t.Errorf("gate notice = %+v, want the gate named as the reason", gate)
+	}
+}
+
+// TestGenTrainingDAGResumeRestartsFromRankedNode arms the
+// partial restart: a loop-back attempt reuses the upstream node
+// results and re-runs only the restart node downstream. From
+// WRITE_COPY only the copy re-runs; from SELECT_EXERCISES the
+// selection, load and copy re-run and the layers above stand.
+func TestGenTrainingDAGResumeRestartsFromRankedNode(t *testing.T) {
+	installFakeDecisionClient(t, &fakeDecisionClient{answers: map[string]dm.Answer{
+		"muscle:quads": {Score: 2.0},
+		"muscle:back":  {Score: 1.0},
+		"muscle:core":  {Score: 0.1},
+	}})
+	installProviders(t, dagLLM())
+
+	resume := &TrainingDAGResume{}
+	req := dagFixtures(t)
+	req.Resume = resume
+	if _, _, err := GenTrainingDAG(context.Background(), req, nil); err != nil {
+		t.Fatalf("first attempt: %v", err)
+	}
+	if len(resume.Steps) == 0 {
+		t.Fatal("resume holds no completed nodes after the first attempt")
+	}
+
+	run := func(restart pipeline.GenerationStep) []pipeline.GenerationStep {
+		var mu sync.Mutex
+		var progressed []pipeline.GenerationStep
+		req := dagFixtures(t)
+		req.Resume = resume
+		req.RestartNode = restart
+		req.RetryFeedback = "adversarial judge blocked the previous attempt"
+		training, steps, err := GenTrainingDAG(context.Background(), req,
+			func(event pipeline.ProgressEvent) {
+				mu.Lock()
+				progressed = append(progressed, event.Step)
+				mu.Unlock()
+			})
+		if err != nil {
+			t.Fatalf("restart from %s: %v", restart, err)
+		}
+		if training.Name != "Iron Morning" {
+			t.Errorf("restart from %s training = %+v", restart, training)
+		}
+		// the trajectory still records every node: reused
+		// upstream steps ride along with the re-run ones
+		seen := make(map[string]bool, len(steps))
+		for _, step := range steps {
+			seen[step.Step] = true
+		}
+		for _, want := range []pipeline.GenerationStep{
+			pipeline.StepAnalyzeRecovery, pipeline.StepSelectExercises,
+			pipeline.StepProgramLoad, pipeline.StepWriteCopy,
+		} {
+			if !seen[string(want)] {
+				t.Errorf("restart from %s trajectory misses %s", restart, want)
+			}
+		}
+		return progressed
+	}
+
+	progressed := run(pipeline.StepWriteCopy)
+	for _, step := range progressed {
+		if step != pipeline.StepWriteCopy && step != pipeline.StepStructure {
+			t.Errorf("restart from WRITE_COPY re-ran %s, want copy only", step)
+		}
+	}
+
+	progressed = run(pipeline.StepSelectExercises)
+	reran := make(map[pipeline.GenerationStep]bool, len(progressed))
+	for _, step := range progressed {
+		reran[step] = true
+	}
+	for _, want := range []pipeline.GenerationStep{
+		pipeline.StepSelectExercises, pipeline.StepProgramLoad, pipeline.StepWriteCopy,
+	} {
+		if !reran[want] {
+			t.Errorf("restart from SELECT_EXERCISES did not re-run %s", want)
+		}
+	}
+	for _, reused := range []pipeline.GenerationStep{
+		pipeline.StepAnalyzeRecovery, pipeline.StepReviewHistory,
+		pipeline.StepCheckConstraints, pipeline.StepPickStrategy,
+		pipeline.StepTargetMuscles,
+	} {
+		if reran[reused] {
+			t.Errorf("restart from SELECT_EXERCISES re-ran upstream %s", reused)
+		}
 	}
 }

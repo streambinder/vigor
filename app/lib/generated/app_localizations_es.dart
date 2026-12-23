@@ -2305,4 +2305,59 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stillSoreTitle => 'Still sore from last session?';
+
+  @override
+  String finalizationRetryMessage(String reason, String node, int attempt) {
+    return 'Control final no superado: $reason. Reinicio desde $node (intento $attempt)...';
+  }
+
+  @override
+  String get finalizationReasonConflict =>
+      'un riesgo señalado no está mitigado en el programa';
+
+  @override
+  String get finalizationReasonAdherence =>
+      'falta un elemento explícito de tu solicitud o está contradicho';
+
+  @override
+  String get finalizationReasonCopyTruth =>
+      'la descripción afirma algo que el programa no contiene';
+
+  @override
+  String get finalizationReasonCoherence =>
+      'la estructura de la sesión es incoherente';
+
+  @override
+  String get finalizationReasonGate =>
+      'el programa incumple una restricción estricta (equipo, exclusión o contraindicación)';
+
+  @override
+  String get generationNodeDeriveParams => 'planificación de la solicitud';
+
+  @override
+  String get generationNodeAnalyzeRecovery => 'análisis de recuperación';
+
+  @override
+  String get generationNodeReviewHistory => 'revisión del historial';
+
+  @override
+  String get generationNodeCheckConstraints => 'comprobación de restricciones';
+
+  @override
+  String get generationNodePickType => 'elección de tipo';
+
+  @override
+  String get generationNodePickStrategy => 'elección de estrategia';
+
+  @override
+  String get generationNodeTargetMuscles => 'selección de músculos';
+
+  @override
+  String get generationNodeSelectExercises => 'selección de ejercicios';
+
+  @override
+  String get generationNodeProgramLoad => 'programación de carga';
+
+  @override
+  String get generationNodeWriteCopy => 'descripción de la sesión';
 }

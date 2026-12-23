@@ -143,7 +143,7 @@ func setupTypeGeneration(t *testing.T) uuid.UUID {
 // check fails fast with the typed error instead of an empty pool.
 func TestGenerateTrainingTypeUnavailable(t *testing.T) {
 	userID := setupTypeGeneration(t)
-	_, err := GenerateTraining(context.Background(), userID, 30, nil, "", "", nil, false, "", nil, nil, nil, "bands", nil, false, []byte("req"), time.UTC, nil)
+	_, err := GenerateTraining(context.Background(), userID, 30, nil, "", "", nil, false, "", nil, nil, nil, "bands", nil, false, false, []byte("req"), time.UTC, nil)
 	var unavailable *TypeUnavailableError
 	if !errors.As(err, &unavailable) {
 		t.Fatalf("GenerateTraining(bands) = %v, want TypeUnavailableError", err)
@@ -170,7 +170,7 @@ func TestGenerateTrainingTypeUnavailable(t *testing.T) {
 // methodology instead of the nil guard.
 func TestGenerateTrainingTypeUnavailableWithMethodology(t *testing.T) {
 	userID := setupTypeGeneration(t)
-	_, err := GenerateTraining(context.Background(), userID, 30, nil, "", "", nil, false, "strength", nil, nil, nil, "bands", nil, false, []byte("req"), time.UTC, nil)
+	_, err := GenerateTraining(context.Background(), userID, 30, nil, "", "", nil, false, "strength", nil, nil, nil, "bands", nil, false, false, []byte("req"), time.UTC, nil)
 	var unavailable *TypeUnavailableError
 	if !errors.As(err, &unavailable) {
 		t.Fatalf("GenerateTraining(strength, bands) = %v, want TypeUnavailableError", err)
@@ -197,7 +197,7 @@ func TestGenerateTrainingDerivedTypeAuto(t *testing.T) {
 	// back into time.Time, see TestProficiencyCoverage)
 	useFakeKnowledgeMode(t, true)
 	userID := seedCoverageUser(t, db, "derive-auto@example.com", "")
-	training, err := GenerateTraining(context.Background(), userID, 30, nil, "", "a bands-only strength session", nil, false, "", nil, []string{"quads"}, nil, "", nil, false, []byte("req"), time.UTC, nil)
+	training, err := GenerateTraining(context.Background(), userID, 30, nil, "", "a bands-only strength session", nil, false, "", nil, []string{"quads"}, nil, "", nil, false, false, []byte("req"), time.UTC, nil)
 	if err != nil {
 		t.Fatalf("GenerateTraining(prompt) = %v, want success through the pick-type step", err)
 	}

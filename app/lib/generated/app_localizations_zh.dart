@@ -2245,4 +2245,54 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get stillSoreTitle => 'Still sore from last session?';
+
+  @override
+  String finalizationRetryMessage(String reason, String node, int attempt) {
+    return '最终检查未通过：$reason。从$node重新开始（第$attempt次尝试）...';
+  }
+
+  @override
+  String get finalizationReasonConflict => '指出的风险未在计划中得到缓解';
+
+  @override
+  String get finalizationReasonAdherence => '你的请求中明确的元素缺失或被违背';
+
+  @override
+  String get finalizationReasonCopyTruth => '描述声称了计划中没有的内容';
+
+  @override
+  String get finalizationReasonCoherence => '训练结构不连贯';
+
+  @override
+  String get finalizationReasonGate => '计划违反了硬性约束（器材、排除项或禁忌）';
+
+  @override
+  String get generationNodeDeriveParams => '请求规划';
+
+  @override
+  String get generationNodeAnalyzeRecovery => '恢复分析';
+
+  @override
+  String get generationNodeReviewHistory => '历史回顾';
+
+  @override
+  String get generationNodeCheckConstraints => '约束检查';
+
+  @override
+  String get generationNodePickType => '类型选择';
+
+  @override
+  String get generationNodePickStrategy => '策略选择';
+
+  @override
+  String get generationNodeTargetMuscles => '目标肌肉确定';
+
+  @override
+  String get generationNodeSelectExercises => '动作选择';
+
+  @override
+  String get generationNodeProgramLoad => '负荷编排';
+
+  @override
+  String get generationNodeWriteCopy => '训练描述';
 }

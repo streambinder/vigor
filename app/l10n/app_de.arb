@@ -712,5 +712,22 @@
   "failedToRefineTraining": "Training konnte nicht verfeinert werden",
   "stack": "Stapel",
   "parentTraining": "Übergeordnetes Training",
-  "childTraining": "Untergeordnetes Training"
+  "childTraining": "Untergeordnetes Training",
+  "finalizationRetryMessage": "Abschlussprüfung nicht bestanden: {reason}. Neustart ab {node} (Versuch {attempt})...",
+  "@finalizationRetryMessage": {"placeholders": {"reason": {"type": "String"}, "node": {"type": "String"}, "attempt": {"type": "int"}}},
+  "finalizationReasonConflict": "ein signalisiertes Risiko wird im Programm nicht abgemildert",
+  "finalizationReasonAdherence": "ein ausdrückliches Element deiner Anfrage fehlt oder wird widersprochen",
+  "finalizationReasonCopyTruth": "die Beschreibung behauptet etwas, das das Programm nicht enthält",
+  "finalizationReasonCoherence": "die Sitzungsstruktur ist inkohärent",
+  "finalizationReasonGate": "das Programm verletzt eine harte Vorgabe (Gerät, Ausschluss oder Kontraindikation)",
+  "generationNodeDeriveParams": "Anfrageplanung",
+  "generationNodeAnalyzeRecovery": "Erholungsanalyse",
+  "generationNodeReviewHistory": "Verlaufsprüfung",
+  "generationNodeCheckConstraints": "Vorgabenprüfung",
+  "generationNodePickType": "Typwahl",
+  "generationNodePickStrategy": "Strategiewahl",
+  "generationNodeTargetMuscles": "Muskelzielwahl",
+  "generationNodeSelectExercises": "Übungsauswahl",
+  "generationNodeProgramLoad": "Lastplanung",
+  "generationNodeWriteCopy": "Sitzungsbeschreibung"
 }

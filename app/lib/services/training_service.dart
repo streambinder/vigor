@@ -4,6 +4,7 @@ import '../models/activity.dart';
 import '../models/activity_actual.dart';
 import '../models/activity_actual_ext.dart';
 import '../dto/partner_info.dart';
+import '../models/finalization_notice.dart';
 import '../models/training.dart';
 import '../models/training_feedback.dart';
 import 'api_service.dart';
@@ -133,13 +134,14 @@ class TrainingService {
     List<String>? partners,
     bool? skipWarmupCooldown,
     bool disableGymPrompt = false,
+    bool disableDefaultPrompt = false,
     String? methodology,
     List<String>? goals,
     List<String>? muscles,
     List<String>? stillSoreMuscles,
     String? type,
     void Function(int attempt)? onRetry,
-    void Function(String step)? onStep,
+    void Function(String step, FinalizationNotice? notice)? onStep,
     // fired once when the reattach poll learns from the backend
     // that the generation is still in progress past the dropped
     // stream, so the UI can say so instead of looking stuck
@@ -160,6 +162,9 @@ class TrainingService {
     if (partners != null && partners.isNotEmpty) body['partners'] = partners;
     if (skipWarmupCooldown == true) body['skipWarmupCooldown'] = true;
     if (disableGymPrompt) body['disableGymPrompt'] = true;
+    if (disableDefaultPrompt) {
+      body['disableDefaultPrompt'] = true;
+    }
     if (methodology != null && methodology.isNotEmpty) body['methodology'] = methodology;
     if (goals != null && goals.isNotEmpty) body['goals'] = goals;
     if (muscles != null && muscles.isNotEmpty) body['muscles'] = muscles;
@@ -197,9 +202,9 @@ class TrainingService {
       try {
         final result = await _generateViaSSE(
           body,
-          onStep: (step) {
+          onStep: (step, notice) {
             sawStep = true;
-            onStep?.call(step);
+            onStep?.call(step, notice);
           },
         );
         if (result != null) {
@@ -399,7 +404,7 @@ class TrainingService {
   /// "error", returns null when the stream ends without a result.
   Future<Training?> _generateViaSSE(
     Map<String, dynamic> body, {
-    void Function(String step)? onStep,
+    void Function(String step, FinalizationNotice? notice)? onStep,
   }) async {
     final completer = Completer<Training?>();
     late final StreamSubscription<SSEEvent> sub;
@@ -410,7 +415,10 @@ class TrainingService {
             final step = event.data['step'] as String?;
             if (step != null) {
               AppLogger.debug('[TrainingService] SSE step: $step');
-              onStep?.call(step);
+              onStep?.call(
+                step,
+                FinalizationNotice.fromJson(event.data['notice']),
+              );
             }
           case 'done':
             final training = Training.fromJson(event.data);
