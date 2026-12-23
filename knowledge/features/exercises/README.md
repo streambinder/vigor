@@ -47,6 +47,10 @@ enough: no other step is needed.
    grip hand comes out reversed, and in 3/4 the bar crosses the
    face. From behind, the backs of the hands, the knuckles over the
    bar and the thumbs on the inner sides read unambiguously.
+   Chest-supported machine work is seen from the front-side: the
+   inclined pad sits in front of the torso, under the chest, and
+   the handles are pulled back toward the lower chest. A pad
+   behind the back is the reversed pose and never ships.
 4. Equipment: dark charcoal, with a persimmon `#E65D38` accent on
    the barbell shaft. The equipment must be the one in the catalog
    `equipment` field, and the grip and the body position must match
