@@ -27,5 +27,6 @@
   ],
   "difficulty": 25,
   "is_mobility": true,
-  "mode": "reps"
+  "mode": "reps",
+  "patterns": ["spinal-extension"]
 }

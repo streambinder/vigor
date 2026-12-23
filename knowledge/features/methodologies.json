@@ -2,7 +2,7 @@
   {
     "id": "strength",
     "name": "Strength Training",
-    "description": "Traditional lifting with sets × reps × weight. Create multiple blocks as needed, each grouping exercises with similar rest needs. Repeats = sets per exercise. Activities MUST use reps (never duration). REST RULES: determined by training goal, not exercise type — strength focus (heavy load, <6 reps) → 120-300s; hypertrophy focus (moderate load, 6-12 reps) → 90-180s; muscular endurance (light load, >12 reps) → 30-60s.",
+    "description": "Traditional lifting with sets × reps × weight. Create multiple blocks as needed, each grouping exercises with similar rest needs. Repeats = sets per exercise. Activities MUST use reps (never duration). REST RULES: determined by training goal, not exercise type — strength focus (heavy load, <6 reps) → 120-300s; hypertrophy focus (moderate load, 6-12 reps) → 90-180s; muscular endurance (light load, >12 reps) → 30-60s. Rest is the interval before the same exercise repeats: stations rotating in one block rest while the others work, so a short transition rest stands only when that interval meets the rule.",
     "aliases": [
       "strength training",
       "forza",
@@ -21,7 +21,8 @@
       "max": 8
     },
     "work": {
-      "min_difficulty": 25
+      "min_difficulty": 25,
+      "min_compound_rest_seconds": 90
     },
     "context": {
       "applies_when": [
@@ -125,7 +126,8 @@
       "max": 20
     },
     "work": {
-      "min_difficulty": 20
+      "min_difficulty": 20,
+      "allows_cardio_work": true
     },
     "context": {
       "applies_when": [
@@ -177,7 +179,8 @@
       "max": 16
     },
     "work": {
-      "min_difficulty": 20
+      "min_difficulty": 20,
+      "allows_cardio_work": true
     },
     "context": {
       "applies_when": [
@@ -281,7 +284,8 @@
       "max": 16
     },
     "work": {
-      "min_difficulty": 20
+      "min_difficulty": 20,
+      "allows_cardio_work": true
     },
     "context": {
       "applies_when": [
@@ -384,7 +388,8 @@
       "max": 6
     },
     "work": {
-      "min_difficulty": 15
+      "min_difficulty": 15,
+      "allows_cardio_work": true
     },
     "context": {
       "applies_when": [

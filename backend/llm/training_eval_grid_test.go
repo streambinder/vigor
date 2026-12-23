@@ -409,6 +409,15 @@ func evalRunJudged(t *testing.T, cell evalCell, rep int, req TrainingGenerationR
 			request = cell.Prompt
 		}
 		raw.request = request
+		cardioWorkAllowed := false
+		minCompoundRestSeconds := 0
+		for i := range req.Methodologies {
+			if req.Methodologies[i].ID == training.Methodology {
+				work := req.Methodologies[i].GetWork()
+				cardioWorkAllowed = work.AllowsCardioWork
+				minCompoundRestSeconds = work.MinCompoundRestSeconds
+			}
+		}
 		input := JudgeInput{
 			Request:                 request,
 			GymPrompt:               cell.GymPrompt,
@@ -424,6 +433,8 @@ func evalRunJudged(t *testing.T, cell evalCell, rep int, req TrainingGenerationR
 			SelectionSummary:        summary,
 			Available:               evalAvailableNames(pool),
 			UsedKnowledge:           training.UsedKnowledge,
+			CardioWorkAllowed:       cardioWorkAllowed,
+			MinCompoundRestSeconds:  minCompoundRestSeconds,
 		}
 		gate := DeterministicGate(input)
 		gateStep := gate.Step()

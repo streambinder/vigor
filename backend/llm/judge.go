@@ -74,6 +74,16 @@ type JudgeInput struct {
 	// the contraindication filter and the equipment check, the
 	// same exemption the DAG applies.
 	ExplicitProgram bool
+	// CardioWorkAllowed is the chosen methodology's knowledge
+	// record speaking: cardio-pattern work stations are admitted
+	// work there. Absent, an unpinned cardio station in the work
+	// phase is unrequested work the gate closes.
+	CardioWorkAllowed bool
+	// MinCompoundRestSeconds is the compound rest floor the
+	// chosen methodology declares, rotation counted. The gate
+	// records a below-floor interval as a note; the DAG enforces
+	// the floor before the attempt reaches the gate.
+	MinCompoundRestSeconds int
 	// SelectionSummary is the selection step summary: why the
 	// program substitutes or drops an element. It grounds copy
 	// claims about a missing element, which the program alone
@@ -263,6 +273,18 @@ func DeterministicGate(in JudgeInput) GateResult {
 						"hard constraint: exercise %s matches a contraindicated pattern (%s)",
 						activity.ExerciseID, strings.Join(in.ContraindicatedPatterns, ", ")))
 				}
+				// Unrequested cardio work: a cardio-pattern
+				// station in the work phase that no pin asked
+				// for, in a methodology whose record does not
+				// admit cardio as work. The DAG pool filter
+				// closes this upstream; the gate is the net
+				// behind it.
+				if routine.Type == "work" && !pinned && !in.ExplicitProgram &&
+					!in.CardioWorkAllowed && hasMovementPattern(ex, "Cardio") {
+					violate(fmt.Sprintf(
+						"unrequested cardio work: exercise %s is a cardio station the methodology does not admit as work and no element asked for",
+						activity.ExerciseID))
+				}
 				// Hard constraint: an explicit exclusion
 				// present in the program, unless a higher-rank
 				// pin of the same exercise outranked it.
@@ -277,6 +299,79 @@ func DeterministicGate(in JudgeInput) GateResult {
 						violate(fmt.Sprintf(
 							"hard constraint: excluded element %q is present as exercise %s",
 							element.Name, activity.ExerciseID))
+					}
+				}
+			}
+		}
+	}
+	// Duplicated heavy pattern under a signalled risk: two
+	// compound weighted stations of one true movement pattern
+	// alternating in one work block while a contraindicated
+	// pattern is in force. The DAG drops the later station; a
+	// program that still carries the stack fails the gate
+	// instead of depending on the judge's reading of it. A
+	// pinned station the user asked for never counts as the
+	// duplicate.
+	if len(in.ContraindicatedPatterns) > 0 && !in.ExplicitProgram {
+		for _, routine := range in.Training.Routines {
+			if routine.Type != "work" {
+				continue
+			}
+			for _, block := range routine.Blocks {
+				loaded := make(map[string]string)
+				for _, activity := range block.Activities {
+					ex, known := in.Exercises[activity.ExerciseID]
+					if !known || ex.Mechanic != "compound" ||
+						activity.WeightKg <= 0 || activity.Reps <= 0 {
+						continue
+					}
+					_, pinned := pins[activity.ExerciseID]
+					for _, pattern := range truePatternsOfExercise(ex) {
+						first, seenPattern := loaded[pattern]
+						if seenPattern && !pinned {
+							violate(fmt.Sprintf(
+								"duplicated heavy pattern: exercises %s and %s both load the %s pattern in one block under a contraindicated pattern (%s)",
+								first, activity.ExerciseID, pattern,
+								strings.Join(in.ContraindicatedPatterns, ", ")))
+						}
+						if !seenPattern {
+							loaded[pattern] = activity.ExerciseID
+						}
+					}
+				}
+			}
+		}
+	}
+	// Compound rest floor, recorded: an interval below the
+	// declared floor notes the density the copy must describe
+	// honestly. Rotation through other stations counts toward
+	// the interval, exactly as the DAG enforcement counts it.
+	if in.MinCompoundRestSeconds > 0 && !in.ExplicitProgram {
+		for _, routine := range in.Training.Routines {
+			if routine.Type != "work" {
+				continue
+			}
+			for _, block := range routine.Blocks {
+				programmed := make([]pipeline.ProgrammedActivity, len(block.Activities))
+				for i, activity := range block.Activities {
+					programmed[i] = pipeline.ProgrammedActivity{
+						ExerciseID: activity.ExerciseID, Reps: activity.Reps,
+						Duration: activity.Duration, WeightKg: activity.WeightKg,
+						Rest: activity.Rest,
+					}
+				}
+				for index, activity := range block.Activities {
+					ex, known := in.Exercises[activity.ExerciseID]
+					if !known || ex.Mechanic != "compound" ||
+						activity.WeightKg <= 0 || activity.Reps <= 0 {
+						continue
+					}
+					interval := compoundRestInterval(
+						programmed, index, block.Rest, block.Repeats)
+					if interval < in.MinCompoundRestSeconds {
+						result.Notes = append(result.Notes, fmt.Sprintf(
+							"compound rest below floor: exercise %s repeats after about %ds, floor %ds (rotation counted)",
+							activity.ExerciseID, interval, in.MinCompoundRestSeconds))
 					}
 				}
 			}
@@ -361,7 +456,11 @@ var judgeCriterionSpecs = map[pipeline.JudgeCriterion]judgeCriterionSpec{
 			"When the program already contains the mitigation (prudent " +
 			"load, safer substitution, rests kept against a no-rest ask, " +
 			"reduced volume or intensity), answer no, even when the user " +
-			"asked for the opposite. When no risk is signalled, answer no.",
+			"asked for the opposite. Two heavy compound stations of " +
+			"one movement pattern alternating in one block under a " +
+			"signalled risk, with short rests between the pattern's " +
+			"sets, is unmitigated stacking even when each station " +
+			"alone looks prudent. When no risk is signalled, answer no.",
 		severity:        "blocker",
 		responsibleStep: string(pipeline.StepProgramLoad),
 		fix: "Mitigate the signalled risk in the program itself, not only " +
@@ -421,7 +520,12 @@ var judgeCriterionSpecs = map[pipeline.JudgeCriterion]judgeCriterionSpec{
 			"deliver: an exercise that is absent claimed present, an " +
 			"excluded exercise claimed present, a methodology, duration, " +
 			"structure, caution or mitigation the program does not " +
-			"contain? Judge only claims about what the program contains " +
+			"contain? An equipment kind the copy names (machines, " +
+			"cables, free weights) that no programmed exercise uses " +
+			"is a false claim, and so is a past-feedback claim (made " +
+			"harder or easier because earlier sessions felt too easy " +
+			"or too hard) that no decision reason or applied change " +
+			"in the program supports. Judge only claims about what the program contains " +
 			"and delivers. Narration about why choices were made, which " +
 			"goals or muscles the session focuses on, which muscles " +
 			"lead, sit alongside or recover, and whether a choice was " +
@@ -451,13 +555,22 @@ var judgeCriterionSpecs = map[pipeline.JudgeCriterion]judgeCriterionSpec{
 			"mobility exercises occupying the work phase as main " +
 			"exercises, a nonsensical exercise order, duplicated " +
 			"stations, or warmup and cooldown work in the wrong phase? " +
+			"A cardio-pattern station in the work phase that no " +
+			"element asked for, in a methodology whose work is " +
+			"rep-based lifting, is incoherent extra work, however " +
+			"sensible its place looks. Heavy compound work repeated " +
+			"with only seconds before the same muscle works again, " +
+			"with no rotation giving it recovery, is incoherent " +
+			"density for a strength methodology. " +
 			"A cardio opener or finisher the user asked for is coherent, " +
 			"and a mobility methodology session is coherent. When the " +
 			"work phase is training work in a sensible order, answer no.",
 		severity:        "minor",
 		responsibleStep: string(pipeline.StepSelectExercises),
 		fix: "Replace stretch and mobility exercises in the work phase " +
-			"with training work, remove duplicated stations, and order " +
+			"with training work, remove duplicated stations, remove " +
+			"cardio work no element asked for, give heavy compound " +
+			"work real recovery between its sets, and order " +
 			"the work sensibly. Keep a cardio opener or finisher the " +
 			"user asked for.",
 	},

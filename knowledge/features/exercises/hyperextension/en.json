@@ -19,5 +19,6 @@
   "difficulty": 35,
   "is_mobility": false,
   "mode": "either",
-  "aliases": ["Hyperextension (On Bench)"]
+  "aliases": ["Hyperextension (On Bench)"],
+  "patterns": ["spinal-extension"]
 }
