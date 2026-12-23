@@ -101,6 +101,64 @@ void main() {
       expect(tester.widget<Text>(find.text('B')).style!.color, Colors.white);
     });
 
+    testWidgets('icon and label group is centered in its segment', (
+      tester,
+    ) async {
+      await tester.pumpWidget(const _Harness());
+
+      final track = tester.getRect(find.byKey(VigorSegmentedControl.trackKey));
+      final segmentWidth = track.width / 3;
+      final segments = <(String, IconData?, int)>[
+        ('A', Icons.fitness_center, 0),
+        ('B', Icons.self_improvement, 1),
+        ('C', null, 2),
+      ];
+      for (final (label, icon, index) in segments) {
+        final segmentCenter = Offset(
+          track.left + segmentWidth * (index + 0.5),
+          track.center.dy,
+        );
+        var group = tester.getRect(find.text(label));
+        expect(group.center.dy, closeTo(segmentCenter.dy, 0.5));
+        if (icon != null) {
+          final iconRect = tester.getRect(find.byIcon(icon));
+          expect(iconRect.center.dy, closeTo(segmentCenter.dy, 0.5));
+          group = group.expandToInclude(iconRect);
+        }
+        expect(group.center.dx, closeTo(segmentCenter.dx, 0.5));
+        expect(group.center.dy, closeTo(segmentCenter.dy, 0.5));
+      }
+    });
+
+    testWidgets('whole segment is tappable, edges included', (tester) async {
+      await tester.pumpWidget(const _Harness());
+      final state = tester.state<_HarnessState>(find.byType(_Harness));
+      final track = tester.getRect(find.byKey(VigorSegmentedControl.trackKey));
+      final segmentWidth = track.width / 3;
+
+      // Far from icon and label: bottom and top corners of the
+      // unselected segment, then back on the first segment.
+      final taps = <(Offset, String)>[
+        (Offset(track.left + segmentWidth + 1, track.bottom - 1), 'b'),
+        (Offset(track.left + segmentWidth - 1, track.bottom - 1), 'a'),
+        (Offset(track.left + segmentWidth * 2 - 1, track.top + 1), 'b'),
+        (Offset(track.left + 1, track.top + 1), 'a'),
+        (Offset(track.left + segmentWidth * 1.5, track.bottom - 1), 'b'),
+      ];
+      for (final (point, expected) in taps) {
+        await tester.tapAt(point);
+        await tester.pumpAndSettle();
+        expect(state.selected, expected);
+      }
+      expect(state.calls, taps.length);
+
+      // The disabled segment stays inert even at its edges.
+      await tester.tapAt(Offset(track.right - 1, track.bottom - 1));
+      await tester.pumpAndSettle();
+      expect(state.selected, 'b');
+      expect(state.calls, taps.length);
+    });
+
     testWidgets('selected and disabled items do not fire', (tester) async {
       await tester.pumpWidget(const _Harness());
       final state = tester.state<_HarnessState>(find.byType(_Harness));

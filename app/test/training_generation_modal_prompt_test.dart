@@ -192,6 +192,7 @@ void main() {
     WidgetTester tester, {
     required String storedPrompt,
     bool calibrating = false,
+    bool reduceMotion = false,
     List<Gym> gyms = const [],
   }) async {
     locator.isCalibratingNotifier.value = calibrating;
@@ -212,6 +213,12 @@ void main() {
             GlobalCupertinoLocalizations.delegate,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(disableAnimations: reduceMotion),
+            child: child!,
+          ),
           home: Scaffold(body: TrainingGenerationModal(gyms: gyms)),
         ),
       ),
@@ -554,6 +561,61 @@ void main() {
     await tester.tap(find.text(l10n.trainingRoutines));
     await tester.pumpAndSettle();
     expect(indicatorDecoration(tester).color, VigorColors.persimmon);
+  });
+
+  // Span from the mode switch to the pinned Generate button:
+  // it rides the animated modal height, unlike the scroll
+  // viewport, which takes its final height at once.
+  double formHeight(WidgetTester tester) =>
+      tester.getBottomLeft(find.text(l10n.generate)).dy -
+      tester.getTopLeft(find.byKey(VigorSegmentedControl.trackKey)).dy;
+
+  testWidgets('mode switch animates the modal height, no jump', (tester) async {
+    await pumpModal(tester, storedPrompt: '');
+    final trainingHeight = formHeight(tester);
+
+    // Training content is taller: shrinking to mobility passes
+    // through intermediate heights instead of jumping. The tap
+    // lands on the segment edge, far from icon and label.
+    final track = tester.getRect(find.byKey(VigorSegmentedControl.trackKey));
+    await tester.tapAt(Offset(track.right - 2, track.bottom - 2));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    final shrinking = formHeight(tester);
+    await tester.pumpAndSettle();
+    final mobilityHeight = formHeight(tester);
+    expect(mobilityHeight, lessThan(trainingHeight));
+    expect(shrinking, lessThan(trainingHeight));
+    expect(shrinking, greaterThan(mobilityHeight));
+
+    // And back: lengthening to training animates the same way.
+    final trackBack = tester.getRect(
+      find.byKey(VigorSegmentedControl.trackKey),
+    );
+    await tester.tapAt(Offset(trackBack.left + 2, trackBack.bottom - 2));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    final growing = formHeight(tester);
+    await tester.pumpAndSettle();
+    expect(growing, greaterThan(mobilityHeight));
+    expect(growing, lessThan(trainingHeight));
+    expect(formHeight(tester), closeTo(trainingHeight, 0.5));
+  });
+
+  testWidgets('reduced motion switches the modal height at once', (
+    tester,
+  ) async {
+    await pumpModal(tester, storedPrompt: '', reduceMotion: true);
+    final trainingHeight = formHeight(tester);
+
+    await tester.tap(find.text(l10n.sessionModeMobility));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    final afterTap = formHeight(tester);
+    await tester.pumpAndSettle();
+
+    expect(afterTap, lessThan(trainingHeight));
+    expect(afterTap, closeTo(formHeight(tester), 0.5));
   });
 
   testWidgets('calibration keeps mobility disabled on the switch', (

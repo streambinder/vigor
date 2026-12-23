@@ -81,6 +81,7 @@ class VigorSegmentedControl<T> extends StatelessWidget {
                 ),
               ),
               Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   for (final item in items)
                     Expanded(child: _buildItem(context, item, duration)),
@@ -118,27 +119,34 @@ class VigorSegmentedControl<T> extends StatelessWidget {
           curve: VigorAnimation.defaultCurve,
           tween: ColorTween(end: color),
           builder: (context, animatedColor, _) {
-            return Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                if (item.icon != null) ...[
-                  Icon(item.icon, size: 18, color: animatedColor),
-                  const SizedBox(width: 6),
-                ],
-                Flexible(
-                  child: Text(
-                    item.label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: VigorTypography.label.copyWith(
-                      color: animatedColor,
-                      fontWeight: isSelected
-                          ? FontWeight.w600
-                          : FontWeight.normal,
+            // Expand to the whole segment: the icon and label
+            // group centers in it, and the InkWell above takes
+            // taps on the full segment, edges included, not
+            // only on the icon and label strip.
+            return SizedBox.expand(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  if (item.icon != null) ...[
+                    Icon(item.icon, size: 18, color: animatedColor),
+                    const SizedBox(width: 6),
+                  ],
+                  Flexible(
+                    child: Text(
+                      item.label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: VigorTypography.label.copyWith(
+                        color: animatedColor,
+                        fontWeight: isSelected
+                            ? FontWeight.w600
+                            : FontWeight.normal,
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             );
           },
         ),
