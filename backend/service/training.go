@@ -1042,9 +1042,14 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		// reps-vs-duration mode is a property of the chosen methodology (knowledge data),
 		// resolved from the record rather than a hardcoded map
 		durationBased := false
+		cardioWorkAllowed := false
+		minCompoundRestSeconds := 0
 		for i := range methodologies {
 			if methodologies[i].ID == training.Methodology {
 				durationBased = methodologies[i].DurationBased
+				work := methodologies[i].GetWork()
+				cardioWorkAllowed = work.AllowsCardioWork
+				minCompoundRestSeconds = work.MinCompoundRestSeconds
 				break
 			}
 		}
@@ -1128,6 +1133,8 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			ContraindicatedPatterns: patterns,
 			Accommodations:          accommodations,
 			ExplicitProgram:         explicitProgram,
+			CardioWorkAllowed:       cardioWorkAllowed,
+			MinCompoundRestSeconds:  minCompoundRestSeconds,
 			SelectionSummary:        summary,
 			Available:               judgeAvailable,
 			UsedKnowledge:           training.UsedKnowledge,

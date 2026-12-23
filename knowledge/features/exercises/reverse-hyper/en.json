@@ -20,5 +20,6 @@
   "difficulty": 50,
   "is_mobility": false,
   "mode": "either",
-  "aliases": ["Lever Reverse Hyperextension", "Reverse Hyper"]
+  "aliases": ["Lever Reverse Hyperextension", "Reverse Hyper"],
+  "patterns": ["spinal-extension"]
 }

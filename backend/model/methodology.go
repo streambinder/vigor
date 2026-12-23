@@ -16,6 +16,15 @@ type MethodologyWork struct {
 	MaxDifficulty int `json:"max_difficulty,omitempty"`
 	// MobilityOnly restricts the work pool to mobility exercises.
 	MobilityOnly bool `json:"mobility_only,omitempty"`
+	// AllowsCardioWork admits cardio-pattern exercises as work
+	// stations of the methodology. Absent, cardio reaches the
+	// session only as an asked opener or finisher pin, never as
+	// unrequested work filling a coverage slot.
+	AllowsCardioWork bool `json:"allows_cardio_work,omitempty"`
+	// MinCompoundRestSeconds is the shortest interval before a
+	// compound weighted exercise repeats a set, rotation through
+	// other stations included. Zero declares no floor.
+	MinCompoundRestSeconds int `json:"min_compound_rest_seconds,omitempty"`
 }
 
 // ExerciseDensity is the target count of distinct work exercises per hour of session,

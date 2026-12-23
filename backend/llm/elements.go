@@ -1088,7 +1088,20 @@ func conflictSentence(record pipeline.ConflictRecord, language string) string {
 		return fmt.Sprintf("%s stays out: today's request outranks the gym prompt.", record.Element)
 	default:
 		if italian {
-			return fmt.Sprintf("%s resta in sessione come hai chiesto, nonostante %s.", record.Element, record.Opponent)
+			// the opponent renders in the copy language, never
+			// as the raw internal label.
+			opponent := map[string]string{
+				"recovery":             "il recupero",
+				"coverage threshold":   "la soglia di copertura",
+				"duration budget":      "il budget di durata",
+				"coverage reservation": "la prenotazione di copertura",
+				"type filter":          "il filtro sul tipo",
+				"equipment":            "l'attrezzatura disponibile",
+			}[record.Opponent]
+			if opponent == "" {
+				return fmt.Sprintf("%s resta in sessione come hai chiesto.", record.Element)
+			}
+			return fmt.Sprintf("%s resta in sessione come hai chiesto, nonostante %s.", record.Element, opponent)
 		}
 		return fmt.Sprintf("%s stays in the session as you asked, despite the %s.", record.Element, record.Opponent)
 	}

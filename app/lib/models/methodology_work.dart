@@ -13,11 +13,17 @@ class MethodologyWork {
   final int? maxDifficulty;
   @JsonKey(name: 'mobility_only')
   final bool? mobilityOnly;
+  @JsonKey(name: 'allows_cardio_work')
+  final bool? allowsCardioWork;
+  @JsonKey(name: 'min_compound_rest_seconds')
+  final int? minCompoundRestSeconds;
 
   MethodologyWork({
     required this.minDifficulty,
     this.maxDifficulty,
     this.mobilityOnly,
+    this.allowsCardioWork,
+    this.minCompoundRestSeconds,
   });
 
   factory MethodologyWork.fromJson(Map<String, dynamic> json) => _$MethodologyWorkFromJson(json);

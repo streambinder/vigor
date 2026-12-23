@@ -545,14 +545,14 @@ func TestNodeRunners(t *testing.T) {
 		installProviders(t, staticLLM(`{"name":"Iron Dawn","description":"desc"}`))
 		result, _, err := runCreativeNode(context.Background(), "English", pipeline.Strategy{}, pipeline.MuscleTargeting{},
 			pipeline.ExerciseSelection{}, pipeline.HistoryAnalysis{}, pipeline.ConstraintExtraction{},
-			pipeline.LoadProgramming{}, pipeline.HealthAssessment{}, "", nil, nil, nil, "", nil, "", "", false)
+			pipeline.LoadProgramming{}, pipeline.HealthAssessment{}, "", nil, nil, nil, "", nil, "", "", false, "")
 		if err != nil || result.Name != "Iron Dawn" {
 			t.Errorf("runCreativeNode = %+v, %v", result, err)
 		}
 	})
 	t.Run("creative bad json", func(t *testing.T) {
 		installProviders(t, staticLLM("junk"))
-		if _, _, err := runCreativeNode(context.Background(), "English", pipeline.Strategy{}, pipeline.MuscleTargeting{}, pipeline.ExerciseSelection{}, pipeline.HistoryAnalysis{}, pipeline.ConstraintExtraction{}, pipeline.LoadProgramming{}, pipeline.HealthAssessment{}, "", nil, nil, nil, "", nil, "", "", false); err == nil {
+		if _, _, err := runCreativeNode(context.Background(), "English", pipeline.Strategy{}, pipeline.MuscleTargeting{}, pipeline.ExerciseSelection{}, pipeline.HistoryAnalysis{}, pipeline.ConstraintExtraction{}, pipeline.LoadProgramming{}, pipeline.HealthAssessment{}, "", nil, nil, nil, "", nil, "", "", false, ""); err == nil {
 			t.Error("bad JSON must fail the creative node")
 		}
 	})

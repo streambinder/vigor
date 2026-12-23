@@ -143,10 +143,14 @@ func TestExercisePatternVocabulary(t *testing.T) {
 	}
 	entries := loadCatalogExercises(t)
 	tagged := 0
+	spinalExtension := 0
 	for _, entry := range entries {
 		for _, p := range entry.Patterns {
 			if !canonical[p] {
 				t.Errorf("exercise %s carries unknown pattern %q", entry.ID, p)
+			}
+			if p == "spinal-extension" {
+				spinalExtension++
 			}
 		}
 		if len(entry.Patterns) > 0 {
@@ -155,6 +159,49 @@ func TestExercisePatternVocabulary(t *testing.T) {
 	}
 	if tagged == 0 {
 		t.Error("no exercise carries pattern tags, want the curated families tagged")
+	}
+	// The spinal-extension family carries its tag in the data:
+	// its exercise names alone do not match the contraindicated
+	// phrase, so an untagged family passes the deterministic
+	// filter and only the judge can catch it, unreliably.
+	if spinalExtension == 0 {
+		t.Error("no exercise carries the spinal-extension tag")
+	}
+}
+
+// TestMethodologyWorkRules guards the work rules the deterministic
+// program layer reads from the methodology record: which
+// methodologies admit cardio as work, and the compound rest floor
+// the strength record declares. A record that loses either field
+// silently re-admits unrequested cardio work or drops the floor.
+func TestMethodologyWorkRules(t *testing.T) {
+	raw, err := os.ReadFile(filepath.Join("features", "methodologies.json"))
+	if err != nil {
+		t.Fatalf("read methodologies: %v", err)
+	}
+	var entries []struct {
+		ID   string                `json:"id"`
+		Work model.MethodologyWork `json:"work"`
+	}
+	if err := json.Unmarshal(raw, &entries); err != nil {
+		t.Fatalf("unmarshal methodologies: %v", err)
+	}
+	byID := make(map[string]model.MethodologyWork, len(entries))
+	for _, entry := range entries {
+		byID[entry.ID] = entry.Work
+	}
+	for _, id := range []string{"circuit", "emom", "hiit", "endurance"} {
+		if !byID[id].AllowsCardioWork {
+			t.Errorf("methodology %s does not admit cardio work", id)
+		}
+	}
+	for _, id := range []string{"strength", "supersets", "amrap", "for_time", "mobility"} {
+		if byID[id].AllowsCardioWork {
+			t.Errorf("methodology %s admits cardio work against its description", id)
+		}
+	}
+	if byID["strength"].MinCompoundRestSeconds <= 0 {
+		t.Error("strength declares no compound rest floor")
 	}
 }
 

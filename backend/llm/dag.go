@@ -344,6 +344,14 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		return nil, orderedSteps(nodes), fmt.Errorf("strategy picked unknown methodology: %s", strategyResult.Methodology)
 	}
 
+	// cardio work only where the methodology admits it or the
+	// user pinned it: an unrequested cardio station must not fill
+	// a coverage slot of a rep-based session. The pool narrows
+	// here, before selection, so compensation and coverage
+	// injection read the same pool and cannot re-add it.
+	req.WorkExercises = filterUnrequestedCardioWork(
+		req.WorkExercises, resolvedMethodology, explicitProgram, resolution.pinIDs())
+
 	// the selection budget on the chosen methodology's pace, and the
 	// coverage reservation booked against it (cycle 021, R2/R9):
 	// Jev primaries, user muscles, calibration gaps, coverage to the
@@ -659,6 +667,14 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		req.WorkExercises, req.WarmupExercises, req.CooldownExercises)
 	loadResult = filterRestedLoad(loadResult, feedback.rest,
 		resolution.pinIDs(), req.WorkExercises)
+	// one heavy station per movement pattern per block while a
+	// contraindicated pattern is in force: the duplicated stack
+	// leaves deterministically instead of depending on the
+	// judge's reading of it. Pins stay, recorded upstream.
+	if !explicitProgram {
+		loadResult = dropDuplicateHeavyPatternActivities(loadResult,
+			len(effectivePatterns) > 0, resolution.pinIDs(), exercisesByID)
+	}
 
 	// single-exercise deload (cycle 021, R5): a stalled exercise is
 	// lightened alone; the rest of the session keeps progressing.
@@ -719,6 +735,14 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	}
 	if usableWork == 0 {
 		return nil, orderedSteps(nodes), fmt.Errorf("program load node: %w", ErrDegenerateGeneration)
+	}
+
+	// the compound rest floor the methodology declares, rotation
+	// counted: straight sets gain the rest they lack, a rotating
+	// block whose interval already meets the floor stands.
+	if !explicitProgram {
+		loadResult = enforceCompoundRestFloor(loadResult,
+			resolvedMethodology.GetWork().MinCompoundRestSeconds, exercisesByID)
 	}
 
 	// copy-facing targeting: a muscle with forced calibration coverage is
@@ -831,6 +855,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		cautionMovements, userConditionsText(req.Profiles), whyTrail, req.RetryFeedback,
 		tracker.usedKnowledge().Render(NodeFactCaps[pipeline.StepWriteCopy]),
 		readinessDetail != "",
+		programCopyFacts(loadResult, exercisesByID),
 	)
 	nodes[pipeline.StepWriteCopy] = creativeStep
 	if err != nil {
@@ -842,15 +867,12 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// model's discretion: when the description omitted an element
 	// that met an opponent, the line is appended verbatim.
 	if conflictLine != "" {
-		namesAll := true
-		description := strings.ToLower(creativeResult.Description)
-		for _, record := range conflicts {
-			if !strings.Contains(description, strings.ToLower(record.Element)) {
-				namesAll = false
-				break
-			}
-		}
-		if !namesAll {
+		// the copy may already weave the conflict in its own
+		// language (the muscle alias, the opponent in local
+		// words): appending the raw line then only duplicates
+		// the claim in internal labels.
+		if !copyAlreadyWeavesConflicts(
+			creativeResult.Description, conflicts, req.Knowledge.Muscles) {
 			creativeResult.Description = strings.TrimSpace(creativeResult.Description + " " + conflictLine)
 		}
 	}
@@ -4179,6 +4201,7 @@ func runCreativeNode(
 	retryFeedback string,
 	usedKnowledge string,
 	readinessApplied bool,
+	programFacts string,
 ) (pipeline.CreativeCopy, model.ModelStep, error) {
 	// the copy-facing health assessment (cycle 025, Q-008): the
 	// recovery claim is anchored to the scaling that actually
@@ -4192,6 +4215,11 @@ func runCreativeNode(
 	// readiness reason, the single source for them.
 	copyHealth := health
 	copyHealth.ExtendWarmup = false
+	// progression claims ground on the applied change only: a
+	// signal the load ignored never reaches the copy, so no
+	// past-feedback claim narrates a change the program lacks.
+	copyHistory := history
+	copyHistory.Progressions = appliedProgressions(history.Progressions, loadResult)
 	if !readinessApplied {
 		copyHealth.VolumeModifier = 1
 		copyHealth.IntensityModifier = 1
@@ -4199,13 +4227,14 @@ func runCreativeNode(
 	p := model.LLMPrompt{
 		System: prompt.NodeCreativeSystem(language),
 		User: prompt.NodeCreativeUser(
-			strategy, targeting, exercises, history, constraints, loadResult, copyHealth, history.RecentNames, derivedSummary, calibrationCoverage, uncoveredMuscles, cautionMovements, conditions, whyTrail, usedKnowledge,
+			strategy, targeting, exercises, copyHistory, constraints, loadResult, copyHealth, history.RecentNames, derivedSummary, calibrationCoverage, uncoveredMuscles, cautionMovements, conditions, whyTrail, usedKnowledge,
 		),
 	}
 
 	// the copy node reads the retry feedback too (cycle 023): a
 	// copy-truth finding names WRITE_COPY as the responsible step,
 	// and the fix must reach the node that writes the copy.
+	p.User += programFacts
 	p.User += retryFeedbackNote(retryFeedback)
 
 	// title + description: deliberation buys nothing here and eats the token budget

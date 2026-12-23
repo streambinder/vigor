@@ -20,5 +20,6 @@
   "difficulty": 35,
   "is_mobility": false,
   "mode": "reps",
-  "aliases": ["Lever Back Extension"]
+  "aliases": ["Lever Back Extension"],
+  "patterns": ["spinal-extension"]
 }
