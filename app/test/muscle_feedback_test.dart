@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vigor/design/tokens.dart';
 import 'package:vigor/generated/app_localizations.dart';
 import 'package:vigor/models/activity.dart';
 import 'package:vigor/models/api_response.dart';
@@ -379,8 +380,20 @@ void main() {
       // every group is offered once expanded, secondaries included
       final shoulders = find.byKey(const ValueKey('joint-pain-shoulders'));
       await tester.ensureVisible(shoulders);
+      // pain chip labels stay readable in both states: dark text
+      // on the surface unselected, washi on solid crimson selected
+      final unselected = tester.widget<FilterChip>(shoulders);
+      expect(
+        (unselected.label as Text).style?.color,
+        VigorColors.lightTextPrimary,
+      );
+      expect(unselected.backgroundColor, VigorColors.lightSurface);
       await tester.tap(shoulders);
       await tester.pumpAndSettle();
+      final selected = tester.widget<FilterChip>(shoulders);
+      expect((selected.label as Text).style?.color, VigorColors.washi);
+      expect(selected.selectedColor, VigorColors.crimson);
+      expect(selected.checkmarkColor, VigorColors.washi);
       await completeModal(tester);
 
       expect(captured, isNotNull);
