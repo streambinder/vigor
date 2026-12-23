@@ -70,6 +70,11 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
 
   EquipmentMode _equipmentMode = EquipmentMode.bodyweight;
   _SessionMode _sessionMode = _SessionMode.training;
+
+  // AnimatedSize cannot take a zero duration: a child resize
+  // then restarts its controller synchronously inside layout.
+  // One millisecond is instant and stays clear of that.
+  static const _instantResize = Duration(milliseconds: 1);
   Gym? _selectedGym;
   bool _isGenerating = false;
   bool _generationCancelled = false;
@@ -868,8 +873,8 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
       selectedColor: VigorColors.indigo,
       onSelected: isEnabled
           ? (_) => setState(() {
-                _type = (type == 'auto' || isSelected) ? null : type;
-              })
+              _type = (type == 'auto' || isSelected) ? null : type;
+            })
           : null,
       showCheckmark: false,
     );
@@ -1516,20 +1521,20 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
       };
 
   void Function(int attempt) _retryHandler() => (attempt) {
-        if (!mounted) return;
-        setState(() {
-          _retryAttempt = attempt;
-          _showingRetryMessage = true;
-          _currentStepMessage = null;
-        });
-        _stopMessageRotation();
-        final callbackId = ++_retryCallbackId;
-        Timer(const Duration(seconds: 4), () {
-          if (!mounted || !_isGenerating || callbackId != _retryCallbackId) return;
-          setState(() => _showingRetryMessage = false);
-          _startMessageRotation();
-        });
-      };
+    if (!mounted) return;
+    setState(() {
+      _retryAttempt = attempt;
+      _showingRetryMessage = true;
+      _currentStepMessage = null;
+    });
+    _stopMessageRotation();
+    final callbackId = ++_retryCallbackId;
+    Timer(const Duration(seconds: 4), () {
+      if (!mounted || !_isGenerating || callbackId != _retryCallbackId) return;
+      setState(() => _showingRetryMessage = false);
+      _startMessageRotation();
+    });
+  };
 
   Future<void> _generateTrainingSession() async {
     final trainingService = context.read<ServiceLocator>().trainingService;
@@ -1890,112 +1895,126 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
 
   Widget _buildFormView() {
     final l10n = AppLocalizations.of(context);
+    final resizeDuration = MediaQuery.disableAnimationsOf(context)
+        ? _instantResize
+        : VigorAnimation.medium;
     return Form(
       key: _formKey,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Flexible(
-            child: SingleChildScrollView(
-              padding: VigorSpacing.paddingLg.copyWith(bottom: 0),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // calibration hint — always at the very top while calibrating
-                  if (_isCalibrating) ...[
-                    _buildCalibrationHint(l10n),
-                    const SizedBox(height: VigorSpacing.md),
-                  ],
+            // Across a mode switch the modal lengthens or
+            // shortens with the content instead of jumping:
+            // the switch and duration stay at the top, the
+            // pinned buttons below ride the animated height.
+            child: AnimatedSize(
+              duration: resizeDuration,
+              curve: VigorAnimation.defaultCurve,
+              alignment: Alignment.topCenter,
+              child: SingleChildScrollView(
+                padding: VigorSpacing.paddingLg.copyWith(bottom: 0),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // calibration hint — always at the very top while calibrating
+                    if (_isCalibrating) ...[
+                      _buildCalibrationHint(l10n),
+                      const SizedBox(height: VigorSpacing.md),
+                    ],
 
-                  // session mode switch, Activity style: surface
-                  // track, full-tab indicator at radiusSm, orange
-                  // for training and the Generate green for
-                  // mobility (locked during calibration)
-                  SizedBox(
-                    width: double.infinity,
-                    child: VigorSegmentedControl<_SessionMode>(
-                      items: [
-                        VigorSegmentedControlItem(
-                          value: _SessionMode.training,
-                          label: l10n.trainingRoutines,
-                          icon: Icons.fitness_center,
-                          selectedColor: VigorColors.persimmon,
-                        ),
-                        VigorSegmentedControlItem(
-                          value: _SessionMode.flow,
-                          label: l10n.sessionModeMobility,
-                          icon: Icons.self_improvement,
-                          enabled: !_isCalibrating,
-                          selectedColor: VigorColors.byakurokuAdaptive(context),
-                        ),
-                      ],
-                      selected: _sessionMode,
-                      onSelected: (mode) => setState(() {
-                        _sessionMode = mode;
-                        if (_sessionMode == _SessionMode.flow &&
-                            _duration > 30) {
-                          _duration = 30;
-                        }
-                        // flow generation is out of scope for the
-                        // default prompt: its toggle hides in flow
-                        // mode and the custom field never held it
-                      }),
+                    // session mode switch, Activity style: surface
+                    // track, full-tab indicator at radiusSm, orange
+                    // for training and the Generate green for
+                    // mobility (locked during calibration)
+                    SizedBox(
+                      width: double.infinity,
+                      child: VigorSegmentedControl<_SessionMode>(
+                        items: [
+                          VigorSegmentedControlItem(
+                            value: _SessionMode.training,
+                            label: l10n.trainingRoutines,
+                            icon: Icons.fitness_center,
+                            selectedColor: VigorColors.persimmon,
+                          ),
+                          VigorSegmentedControlItem(
+                            value: _SessionMode.flow,
+                            label: l10n.sessionModeMobility,
+                            icon: Icons.self_improvement,
+                            enabled: !_isCalibrating,
+                            selectedColor: VigorColors.byakurokuAdaptive(
+                              context,
+                            ),
+                          ),
+                        ],
+                        selected: _sessionMode,
+                        onSelected: (mode) => setState(() {
+                          _sessionMode = mode;
+                          if (_sessionMode == _SessionMode.flow &&
+                              _duration > 30) {
+                            _duration = 30;
+                          }
+                          // flow generation is out of scope for the
+                          // default prompt: its toggle hides in flow
+                          // mode and the custom field never held it
+                        }),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: VigorSpacing.md),
-
-                  // Duration slider with recommended range
-                  _buildDurationSlider(l10n),
-                  const SizedBox(height: VigorSpacing.md),
-
-                  // Still-sore ask (training only): shown only
-                  // while the last session is fresh; feedback, not
-                  // tuning, so calibration does not lock it
-                  if (_sessionMode == _SessionMode.training &&
-                      _stillSoreCandidates.isNotEmpty) ...[
-                    _buildStillSoreSection(),
-                    const SizedBox(height: VigorSpacing.md),
-                  ],
-
-                  // Equipment mode selection (training only)
-                  // stays enabled during calibration: gym and custom
-                  // equipment are allowed alongside partner and duration
-                  if (_sessionMode == _SessionMode.training) ...[
-                    _buildEquipmentSection(),
                     const SizedBox(height: VigorSpacing.md),
 
-                    // Partners section — stays enabled during calibration
-                    _buildPartnersSection(),
+                    // Duration slider with recommended range
+                    _buildDurationSlider(l10n),
                     const SizedBox(height: VigorSpacing.md),
-                  ],
 
-                  // Advanced settings collapsible
-                  // (prompt, warmup, muscles, methodology, goals)
-                  // locked during calibration
-                  _buildLockedSection(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _buildAdvancedHeader(),
-                        AnimatedSize(
-                          duration: VigorAnimation.medium,
-                          curve: VigorAnimation.defaultCurve,
-                          alignment: Alignment.topCenter,
-                          child: _advancedExpanded
-                              ? Padding(
-                                  padding: const EdgeInsets.only(
-                                    top: VigorSpacing.md,
-                                  ),
-                                  child: _buildAdvancedContent(),
-                                )
-                              : const SizedBox.shrink(),
-                        ),
-                      ],
+                    // Still-sore ask (training only): shown only
+                    // while the last session is fresh; feedback, not
+                    // tuning, so calibration does not lock it
+                    if (_sessionMode == _SessionMode.training &&
+                        _stillSoreCandidates.isNotEmpty) ...[
+                      _buildStillSoreSection(),
+                      const SizedBox(height: VigorSpacing.md),
+                    ],
+
+                    // Equipment mode selection (training only)
+                    // stays enabled during calibration: gym and custom
+                    // equipment are allowed alongside partner and duration
+                    if (_sessionMode == _SessionMode.training) ...[
+                      _buildEquipmentSection(),
+                      const SizedBox(height: VigorSpacing.md),
+
+                      // Partners section — stays enabled during calibration
+                      _buildPartnersSection(),
+                      const SizedBox(height: VigorSpacing.md),
+                    ],
+
+                    // Advanced settings collapsible
+                    // (prompt, warmup, muscles, methodology, goals)
+                    // locked during calibration
+                    _buildLockedSection(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _buildAdvancedHeader(),
+                          AnimatedSize(
+                            duration: resizeDuration,
+                            curve: VigorAnimation.defaultCurve,
+                            alignment: Alignment.topCenter,
+                            child: _advancedExpanded
+                                ? Padding(
+                                    padding: const EdgeInsets.only(
+                                      top: VigorSpacing.md,
+                                    ),
+                                    child: _buildAdvancedContent(),
+                                  )
+                                : const SizedBox.shrink(),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
