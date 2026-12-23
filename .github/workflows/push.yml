@@ -365,6 +365,7 @@ jobs:
         with:
           name: release-apk
           path: app/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 7
 
   app-docker:
     runs-on: ubuntu-24.04-arm
@@ -420,6 +421,8 @@ jobs:
             echo "tags=ghcr.io/$REPOSITORY/app:$SHA" >> "$GITHUB_OUTPUT"
           fi
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+        env:
+          DOCKER_BUILD_RECORD_RETENTION_DAYS: 7
         with:
           context: app
           platforms: ${{ env.DOCKER_PLATFORMS }}
@@ -474,6 +477,8 @@ jobs:
             echo "tags=ghcr.io/$REPOSITORY/knowledge:$SHA" >> "$GITHUB_OUTPUT"
           fi
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+        env:
+          DOCKER_BUILD_RECORD_RETENTION_DAYS: 7
         with:
           context: .
           file: knowledge/Dockerfile
@@ -531,6 +536,8 @@ jobs:
             echo "tags=ghcr.io/$REPOSITORY/backend:$SHA" >> "$GITHUB_OUTPUT"
           fi
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+        env:
+          DOCKER_BUILD_RECORD_RETENTION_DAYS: 7
         with:
           context: .
           file: backend/Dockerfile
@@ -584,6 +591,8 @@ jobs:
             echo "tags=ghcr.io/$REPOSITORY/cockpit:$SHA" >> "$GITHUB_OUTPUT"
           fi
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+        env:
+          DOCKER_BUILD_RECORD_RETENTION_DAYS: 7
         with:
           context: .
           file: cockpit/Dockerfile
