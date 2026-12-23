@@ -195,19 +195,32 @@ class InlineTimerSection extends StatelessWidget {
     bool isRest,
     AppLocalizations l10n,
   ) {
-    // always use 220px fixed height — image or fallback background
+    // always use 220px fixed height on the dark blue palette token,
+    // the same indigo as the rest-phase controls below. The exercise
+    // still and the break/fallback icon sit above it in transparency,
+    // so the area never falls back to a grey surface.
     final exerciseFallbackIcon = isRest ? Icons.local_drink : fallbackIcon;
-    final background = bytes != null && !isRest
-        ? Image.memory(bytes, fit: BoxFit.cover)
-        : Container(
-            color: VigorColors.stone.withValues(alpha: 0.1),
-            child: Center(child: Icon(exerciseFallbackIcon, size: 120, color: VigorColors.stone.withValues(alpha: 0.3))),
-          );
+    final showStill = bytes != null && !isRest;
 
     return Stack(
       children: [
-        SizedBox(width: double.infinity, height: 220, child: background),
-        // gradient overlay for readability
+        Container(
+          key: const ValueKey('timer-display-background'),
+          width: double.infinity,
+          height: 220,
+          color: VigorColors.indigo,
+        ),
+        if (showStill)
+          SizedBox(
+            width: double.infinity,
+            height: 220,
+            child: Opacity(
+              key: const ValueKey('timer-display-still'),
+              opacity: 0.35,
+              child: Image.memory(bytes, fit: BoxFit.cover),
+            ),
+          ),
+        // gradient overlay for readability of the white overlay text
         Container(
           width: double.infinity,
           height: 220,
@@ -216,12 +229,25 @@ class InlineTimerSection extends StatelessWidget {
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: [
-                Colors.black.withValues(alpha: 0.3),
-                Colors.black.withValues(alpha: 0.7),
+                Colors.black.withValues(alpha: 0.15),
+                Colors.black.withValues(alpha: 0.55),
               ],
             ),
           ),
         ),
+        if (!showStill)
+          SizedBox(
+            width: double.infinity,
+            height: 220,
+            child: Center(
+              child: Icon(
+                exerciseFallbackIcon,
+                key: const ValueKey('timer-display-icon'),
+                size: 120,
+                color: VigorColors.washi.withValues(alpha: 0.4),
+              ),
+            ),
+          ),
         // content on top
         SizedBox(
           width: double.infinity,
