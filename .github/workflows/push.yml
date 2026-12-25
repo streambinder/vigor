@@ -71,10 +71,15 @@ jobs:
   changes:
     runs-on: ubuntu-latest
     outputs:
-      # Master pushes always run the full pipeline.
+      # Master pushes always run the full pipeline, except
+      # knowledge: the knowledge image rebuilds only when the
+      # knowledge features change, on branch and master pushes
+      # alike, or on a manual workflow dispatch. A merge that
+      # touches no feature keeps the current image instead of
+      # re-embedding the catalog.
       go: ${{ steps.filter.outputs.go == 'true' || github.ref == 'refs/heads/master' }}
       app: ${{ steps.filter.outputs.app == 'true' || github.ref == 'refs/heads/master' }}
-      knowledge: ${{ steps.filter.outputs.knowledge == 'true' || github.ref == 'refs/heads/master' }}
+      knowledge: ${{ steps.filter.outputs.knowledge == 'true' || github.event_name == 'workflow_dispatch' }}
       cockpit: ${{ steps.filter.outputs.cockpit == 'true' || github.ref == 'refs/heads/master' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -84,13 +89,17 @@ jobs:
       # workaround: dorny/paths-filter#240 — force pushes break paths-filter.
       # The base is the merge-base with master: a HEAD~1 diff misses
       # multi-commit stacks topped by a docs-only commit, which produced
-      # a vacuous run with all build and deploy jobs skipped.
+      # a vacuous run with all build and deploy jobs skipped. On a
+      # master push the merge-base is HEAD itself and the diff is
+      # empty, so the base is the previous master head instead: the
+      # knowledge output is not forced on master and needs the real
+      # diff of the push.
       - id: parent
         run: echo "sha=$(git merge-base HEAD origin/master)" >> "$GITHUB_OUTPUT"
       - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d
         id: filter
         with:
-          base: ${{ steps.parent.outputs.sha }}
+          base: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/master' && github.event.before) || steps.parent.outputs.sha }}
           filters: |
             go:
               - 'backend/**'
@@ -99,10 +108,7 @@ jobs:
             app:
               - 'app/**'
             knowledge:
-              - 'knowledge/**'
-              - 'backend/model/**'
-              - 'backend/llm/embedding/**'
-              - 'backend/llm/rag/**'
+              - 'knowledge/features/**'
             cockpit:
               - 'cockpit/**'
 
@@ -491,7 +497,6 @@ jobs:
             OPENROUTER_EMBEDDING_MODELS=google/gemini-embedding-001
           secrets: |
             openrouter_api_key=${{ secrets.OPENROUTER_API_KEY }}
-
   backend-docker:
     runs-on: ubuntu-24.04-arm
     environment: deploy
