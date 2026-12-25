@@ -402,6 +402,13 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 	// the why-trail carries every influencing step's reason to the
 	// creative node: it is read out of the recorded trajectory steps,
 	// never recomputed.
+	// recovery load reduction (cycle 031 bubble-up): pose holds scale
+	// deterministically by the recovery volume modifier before
+	// copy, saved seconds return as rest where the rest range
+	// allows, and the applied line is the only recovery claim the
+	// summary may make. Neutral modifiers change nothing.
+	var recoveryDetail string
+	programResult.Poses, recoveryDetail = scaleFlowRecovery(programResult.Poses, healthResult)
 	whyTrail := buildFlowWhyTrail(flowWhyTrailInput{
 		profile:        req.Profile,
 		muscles:        req.Muscles,
@@ -412,6 +419,7 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 		constraints:    constraintResult,
 		constraintStep: nodes[pipeline.StepCheckConstraints],
 		targetingStep:  nodes[pipeline.StepTargetMuscles],
+		recoveryDetail: recoveryDetail,
 	})
 	copyResult, copyStep, err := runFlowCopyNode(
 		ctx, language, targetingResult, selectionResult, programResult,
@@ -430,7 +438,8 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 	// the contraindication filter and the duration trim, so a pose the
 	// program node reintroduced past the selection filter never persists.
 	session, err := assembleFlow(programResult, copyResult,
-		constraintResult.ContraindicatedPatterns, historyResult.AvoidExercises, req.Exercises, req.Duration)
+		constraintResult.ContraindicatedPatterns, historyResult.AvoidExercises,
+		req.Exercises, req.Duration, recoveryDetail != "")
 	if err != nil {
 		return nil, orderedStepsIn(flowStepOrder, nodes), fmt.Errorf("assemble flow: %w", err)
 	}
@@ -669,6 +678,7 @@ func assembleFlow(
 	avoidExercises []string,
 	pool []model.Exercise,
 	durationMinutes int,
+	recoveryScaled bool,
 ) (*model.FlowSession, error) {
 	byID := make(map[string]model.Exercise, len(pool))
 	for _, ex := range pool {
@@ -749,7 +759,7 @@ func assembleFlow(
 		// 60s maximum first, then the rests toward 15s; fail only if
 		// the target stays unreachable even maxed out.
 		low := int(float64(targetSec) * (1 - flowDurationTolerance))
-		if totalSec < low {
+		if totalSec < low && !recoveryScaled {
 			holdSec, restSec := flowHoldRestSeconds(poses)
 			targetHoldSec := targetSec - restSec
 			if targetHoldSec > len(poses)*maxFlowHoldSeconds {
@@ -822,4 +832,44 @@ func flowHoldRestSeconds(poses []model.FlowPose) (hold, rest int) {
 		}
 	}
 	return hold, rest
+}
+
+// scaleFlowRecovery lightens pose holds by the recovery volume
+// modifier (cycle 031): holds scale toward the 10s floor, saved
+// seconds return as rest up to the 15s cap, and the returned
+// detail is the single percentage source the copy may declare.
+// Neutral or raising modifiers, and holds already at the floor,
+// change nothing and return no detail.
+func scaleFlowRecovery(poses []model.FlowPose, health pipeline.HealthAssessment) ([]model.FlowPose, string) {
+	modifier := health.VolumeModifier
+	if modifier <= 0 || modifier >= 1 {
+		return poses, ""
+	}
+	scaled := make([]model.FlowPose, len(poses))
+	copy(scaled, poses)
+	applied := false
+	for i := range scaled {
+		hold := int(float64(scaled[i].Duration)*modifier + 0.5)
+		if hold < minFlowHoldSeconds {
+			hold = minFlowHoldSeconds
+		}
+		if hold >= scaled[i].Duration {
+			continue
+		}
+		saved := scaled[i].Duration - hold
+		scaled[i].Duration = hold
+		if scaled[i].Rest < maxFlowRestSeconds {
+			scaled[i].Rest += saved
+			if scaled[i].Rest > maxFlowRestSeconds {
+				scaled[i].Rest = maxFlowRestSeconds
+			}
+		}
+		applied = true
+	}
+	if !applied {
+		return poses, ""
+	}
+	return scaled, fmt.Sprintf(
+		"pose holds lightened to %d%% for recovery, saved seconds returned as rest",
+		int(modifier*100+0.5))
 }

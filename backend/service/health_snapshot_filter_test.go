@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/streambinder/vigor/model"
 	"gorm.io/gorm"
 )
 
@@ -92,9 +93,9 @@ func TestReadinessLoad_WalkOnlyEqualsEmpty(t *testing.T) {
 		t.Fatalf("valid snapshot: %+v, %v", validSnapshot, err)
 	}
 
-	walkLoad := readinessMetrics(walkSnapshot, nil)
-	emptyLoad := readinessMetrics(emptySnapshot, nil)
-	validLoad := readinessMetrics(validSnapshot, nil)
+	walkLoad := readinessMetrics(walkSnapshot, model.LoadState{})
+	emptyLoad := readinessMetrics(emptySnapshot, model.LoadState{})
+	validLoad := readinessMetrics(validSnapshot, model.LoadState{})
 
 	// a week with only a recorded walk has the same load as a week with nothing
 	if (walkLoad == nil) != (emptyLoad == nil) {

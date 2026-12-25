@@ -396,7 +396,7 @@ func TestAssembleFlow(t *testing.T) {
 			"legs-up-wall", "happy-baby", "sphinx", "thread-needle",
 			"side-bend", "kneeling-lunge", "cobra", "cat-cow",
 		), model.FlowPose{ExerciseID: "overhead-press", Duration: 60, Rest: 10})}
-		session, err := assembleFlow(program, copy, []string{"overhead pressing"}, nil, pool, 20)
+		session, err := assembleFlow(program, copy, []string{"overhead pressing"}, nil, pool, 20, false)
 		if err != nil {
 			t.Fatalf("assembleFlow = %v", err)
 		}
@@ -422,7 +422,7 @@ func TestAssembleFlow(t *testing.T) {
 			}
 			long = append(long, model.FlowPose{ExerciseID: "cat-cow", Duration: 60, Rest: rest})
 		}
-		session, err := assembleFlow(flowLLMOutput{Poses: long}, copy, nil, nil, pool, 20)
+		session, err := assembleFlow(flowLLMOutput{Poses: long}, copy, nil, nil, pool, 20, false)
 		if err != nil {
 			t.Fatalf("assembleFlow = %v", err)
 		}
@@ -455,7 +455,7 @@ func TestAssembleFlow(t *testing.T) {
 			}
 			short = append(short, model.FlowPose{ExerciseID: "cat-cow", Duration: 10, Rest: rest})
 		}
-		session, err := assembleFlow(flowLLMOutput{Poses: short}, copy, nil, nil, pool, 30)
+		session, err := assembleFlow(flowLLMOutput{Poses: short}, copy, nil, nil, pool, 30, false)
 		if err != nil {
 			t.Fatalf("assembleFlow = %v", err)
 		}
@@ -491,7 +491,7 @@ func TestAssembleFlow(t *testing.T) {
 			}
 			short = append(short, model.FlowPose{ExerciseID: "cat-cow", Duration: 30, Rest: rest})
 		}
-		session, err := assembleFlow(flowLLMOutput{Poses: short}, copy, nil, nil, pool, 20)
+		session, err := assembleFlow(flowLLMOutput{Poses: short}, copy, nil, nil, pool, 20, false)
 		if err != nil {
 			t.Fatalf("assembleFlow = %v", err)
 		}
@@ -522,7 +522,7 @@ func TestAssembleFlow(t *testing.T) {
 			}
 			short = append(short, model.FlowPose{ExerciseID: "cat-cow", Duration: 10, Rest: rest})
 		}
-		if _, err := assembleFlow(flowLLMOutput{Poses: short}, copy, nil, nil, pool, 30); err == nil {
+		if _, err := assembleFlow(flowLLMOutput{Poses: short}, copy, nil, nil, pool, 30, false); err == nil {
 			t.Error("assembleFlow must fail when the target is unreachable even stretched")
 		}
 	})
@@ -537,7 +537,7 @@ func TestAssembleFlow(t *testing.T) {
 			{ExerciseID: "seated-twist", Duration: 30, Rest: 10},
 			{ExerciseID: "standing-forward-fold", Duration: 30, Rest: 10},
 		}}
-		session, err := assembleFlow(program, copy, nil, nil, pool, 3)
+		session, err := assembleFlow(program, copy, nil, nil, pool, 3, false)
 		if err != nil {
 			t.Fatalf("assembleFlow = %v", err)
 		}
@@ -555,7 +555,7 @@ func TestAssembleFlow(t *testing.T) {
 			{ExerciseID: "cat-cow", Duration: 30, Rest: 10},
 			{ExerciseID: "overhead-press", Duration: 30, Rest: 10},
 		}}
-		if _, err := assembleFlow(program, copy, []string{"overhead pressing"}, nil, pool, 20); err == nil {
+		if _, err := assembleFlow(program, copy, []string{"overhead pressing"}, nil, pool, 20, false); err == nil {
 			t.Error("assembleFlow must fail when fewer than 4 poses survive")
 		}
 	})
@@ -565,7 +565,7 @@ func TestAssembleFlow(t *testing.T) {
 		for i := 0; i < 45; i++ {
 			poses = append(poses, model.FlowPose{ExerciseID: "cat-cow", Duration: 30, Rest: 5})
 		}
-		session, err := assembleFlow(flowLLMOutput{Poses: poses}, copy, nil, nil, pool, 60)
+		session, err := assembleFlow(flowLLMOutput{Poses: poses}, copy, nil, nil, pool, 60, false)
 		if err != nil {
 			t.Fatalf("assembleFlow = %v", err)
 		}

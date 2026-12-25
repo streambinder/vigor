@@ -64,7 +64,7 @@ func TestGenReadiness(t *testing.T) {
 			"readiness": {Score: 3.9},
 		}}
 		installFakeDecisionClient(t, fake)
-		resp, step, err := GenReadiness(good, nil)
+		resp, step, err := GenReadiness(good, model.LoadState{})
 		if err != nil {
 			t.Fatalf("GenReadiness = %v", err)
 		}
@@ -94,7 +94,7 @@ func TestGenReadiness(t *testing.T) {
 			"readiness": {Score: 0.55},
 		}}
 		installFakeDecisionClient(t, fake)
-		resp, _, err := GenReadiness(poor, nil)
+		resp, _, err := GenReadiness(poor, model.LoadState{})
 		if err != nil {
 			t.Fatalf("GenReadiness = %v", err)
 		}
@@ -109,7 +109,7 @@ func TestGenReadiness(t *testing.T) {
 		}}
 		installFakeDecisionClient(t, fake)
 		snap := &model.HealthSnapshot{SleepPresent: true, SleepHours: 5.4}
-		resp, _, err := GenReadiness(snap, nil)
+		resp, _, err := GenReadiness(snap, model.LoadState{})
 		if err != nil {
 			t.Fatalf("GenReadiness = %v", err)
 		}
@@ -121,7 +121,7 @@ func TestGenReadiness(t *testing.T) {
 	t.Run("decision client error fails the probe", func(t *testing.T) {
 		fake := &fakeDecisionClient{err: errors.New("decision model down")}
 		installFakeDecisionClient(t, fake)
-		if _, _, err := GenReadiness(good, nil); err == nil {
+		if _, _, err := GenReadiness(good, model.LoadState{}); err == nil {
 			t.Error("decision error must fail GenReadiness")
 		}
 	})
@@ -132,7 +132,7 @@ func TestGenReadiness(t *testing.T) {
 				"readiness": {Score: raw},
 			}}
 			installFakeDecisionClient(t, fake)
-			if _, _, err := GenReadiness(good, nil); err == nil {
+			if _, _, err := GenReadiness(good, model.LoadState{}); err == nil {
 				t.Errorf("raw score %v must fail GenReadiness", raw)
 			}
 		}
@@ -141,7 +141,7 @@ func TestGenReadiness(t *testing.T) {
 	t.Run("decision client timeout fails the probe", func(t *testing.T) {
 		fake := &fakeDecisionClient{err: context.DeadlineExceeded}
 		installFakeDecisionClient(t, fake)
-		if _, _, err := GenReadiness(good, nil); err == nil {
+		if _, _, err := GenReadiness(good, model.LoadState{}); err == nil {
 			t.Error("timeout must fail GenReadiness")
 		}
 	})

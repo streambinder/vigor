@@ -525,7 +525,13 @@ var judgeCriterionSpecs = map[pipeline.JudgeCriterion]judgeCriterionSpec{
 			"is a false claim, and so is a past-feedback claim (made " +
 			"harder or easier because earlier sessions felt too easy " +
 			"or too hard) that no decision reason or applied change " +
-			"in the program supports. Judge only claims about what the program contains " +
+			"in the program supports. A load reduction claim (a muscle " +
+			"rested or lightened, load scaled, an exercise deloaded) " +
+			"that no decision reason records is a false claim, and so " +
+			"is a summary that trains a muscle group a decision " +
+			"reason rests, or that omits every rested or lightened " +
+			"group the decision reasons name while claiming the " +
+			"session covers all muscle groups. Judge only claims about what the program contains " +
 			"and delivers. Narration about why choices were made, which " +
 			"goals or muscles the session focuses on, which muscles " +
 			"lead, sit alongside or recover, and whether a choice was " +

@@ -107,21 +107,18 @@ func GetReadinessToday(userID uuid.UUID, loc *time.Location, force bool) (*model
 		return nil, nil
 	}
 
-	var trainings []model.Training
-	if err := database.DB.Where("user_id = ? AND completed_at IS NOT NULL AND completed_at > ?", userID, time.Now().UTC().In(loc).AddDate(0, 0, -3)).
-		Order("completed_at DESC").
-		Limit(5).
-		Find(&trainings).Error; err != nil {
-		return nil, fmt.Errorf("readiness trainings: %w", err)
+	load, err := loadRecentLoadState(userID, snapshot, now)
+	if err != nil {
+		return nil, err
 	}
 
-	resp, _, err := genReadiness(snapshot, trainings)
+	resp, _, err := genReadiness(snapshot, load)
 	if err != nil {
 		// failed probes are not stored: the next homepage open retries once
 		log.Warn().Err(err).Str("user", userID.String()).Msg("readiness probe failed")
 		return nil, fmt.Errorf("readiness inference: %w", err)
 	}
-	resp.Metrics = readinessMetrics(snapshot, trainings)
+	resp.Metrics = readinessMetrics(snapshot, load)
 
 	if err := database.DailySave(database.TableReadiness, userID, now, loc, resp); err != nil {
 		log.Warn().Err(err).Str("user", userID.String()).Msg("daily readiness save failed")
@@ -132,7 +129,7 @@ func GetReadinessToday(userID uuid.UUID, loc *time.Location, force bool) (*model
 // readinessMetrics distills the probe inputs into the user-facing numbers
 // behind the score. a group appears only when its signal was measured, and
 // each status mirrors the thresholds the readiness prompt judges by.
-func readinessMetrics(snapshot *model.HealthSnapshot, trainings []model.Training) *model.ReadinessMetrics {
+func readinessMetrics(snapshot *model.HealthSnapshot, load model.LoadState) *model.ReadinessMetrics {
 	metrics := &model.ReadinessMetrics{}
 
 	if snapshot.SleepPresent {
@@ -192,15 +189,16 @@ func readinessMetrics(snapshot *model.HealthSnapshot, trainings []model.Training
 		metrics.RestingHR = rhr
 	}
 
-	load := &model.ReadinessLoadMetric{
-		VigorSessions:    len(trainings),
+	loadMetric := &model.ReadinessLoadMetric{
+		VigorSessions:    len(load.Sessions),
 		ExternalWorkouts: len(snapshot.ExternalWorkouts),
+		Status:           load.Status,
 	}
 	for _, w := range snapshot.ExternalWorkouts {
-		load.ExternalMinutes += w.DurationMins
+		loadMetric.ExternalMinutes += w.DurationMins
 	}
-	if load.VigorSessions > 0 || load.ExternalWorkouts > 0 {
-		metrics.Load = load
+	if loadMetric.VigorSessions > 0 || loadMetric.ExternalWorkouts > 0 {
+		metrics.Load = loadMetric
 	}
 
 	if metrics.Sleep == nil && metrics.HRV == nil && metrics.RestingHR == nil && metrics.Load == nil {

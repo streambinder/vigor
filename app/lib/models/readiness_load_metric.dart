@@ -13,11 +13,14 @@ class ReadinessLoadMetric {
   final int externalWorkouts;
   @JsonKey(name: 'external_minutes')
   final int? externalMinutes;
+  @JsonKey(name: 'status')
+  final String? status;
 
   ReadinessLoadMetric({
     required this.vigorSessions,
     required this.externalWorkouts,
     this.externalMinutes,
+    this.status,
   });
 
   factory ReadinessLoadMetric.fromJson(Map<String, dynamic> json) => _$ReadinessLoadMetricFromJson(json);

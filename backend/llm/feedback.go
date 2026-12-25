@@ -1,9 +1,10 @@
 package llm
 
-// Per-muscle feedback effects (cycle 025, P1f). The signals are
-// challenge per trained primary muscle at completion, still-sore
-// declared at generation start, and the joint-pain exception
-// flag. Every effect is deterministic code inside the fixed time
+// Per-muscle feedback effects (cycle 025, P1f; load restraint
+// cycle 031). The signals are challenge per trained primary
+// muscle at completion, still-sore declared at generation start,
+// the joint-pain exception flag, and the derived recent-load
+// state. Every effect is deterministic code inside the fixed time
 // budget: rest in targeting and reservation, emphasis as
 // reservation priority, cautious load for joint pain, and
 // readiness scaling post-load. No signal, no change: with no
@@ -33,12 +34,20 @@ import (
 // effect sets the DAG applies.
 type muscleFeedback struct {
 	stillSore []string        // declared at generation start, canonical order
-	rest      map[string]bool // still-sore muscles that rest (no explicit override)
+	rest      map[string]bool // rested muscles, still-sore and load union
+	soreRest  map[string]bool // still-sore muscles that rest (no explicit override)
+	loadRest  map[string]bool // load-rested muscles (no explicit override)
 	override  []string        // still-sore muscles explicitly requested anyway
-	challenge map[string]int  // latest fresh challenge value per muscle (0 or 2)
-	emphasis  map[string]int  // challenge-0 muscles to emphasize: 1 single, 2 twice running
-	jointPain []string        // joint-pain groups of the latest completed session with feedback
-	explicit  map[string]bool // muscles the user explicitly asked to train
+	// loadOverride names load-rested muscles explicitly requested
+	// anyway; loadCautious names groups the load state scales
+	// cautiously; loadState is the derivation reasons render from.
+	loadOverride []string
+	loadCautious []string
+	loadState    model.LoadState
+	challenge    map[string]int  // latest fresh challenge value per muscle (0 or 2)
+	emphasis     map[string]int  // challenge-0 muscles to emphasize: 1 single, 2 twice running
+	jointPain    []string        // joint-pain groups of the latest completed session with feedback
+	explicit     map[string]bool // muscles the user explicitly asked to train
 	// explicitProgram marks the literal user program: absence of
 	// a joint-pain muscle there is the user's schema, never an
 	// avoidance effect. targeted marks a muscle-subset request:
@@ -61,6 +70,8 @@ type muscleFeedback struct {
 func deriveMuscleFeedback(req TrainingGenerationRequest, resolution elementResolution, explicitProgram bool) muscleFeedback {
 	fb := muscleFeedback{
 		rest:      make(map[string]bool),
+		soreRest:  make(map[string]bool),
+		loadRest:  make(map[string]bool),
 		challenge: make(map[string]int),
 		emphasis:  make(map[string]int),
 		explicit:  make(map[string]bool),
@@ -136,12 +147,48 @@ func deriveMuscleFeedback(req TrainingGenerationRequest, resolution elementResol
 		if fb.explicit[muscle] {
 			fb.override = append(fb.override, muscle)
 		} else if !explicitProgram {
+			fb.soreRest[muscle] = true
 			fb.rest[muscle] = true
 		}
 	}
+	// recent-load restraint (cycle 031): the derived state rests
+	// hard-tier groups inside 48 hours through the same channel
+	// as still-sore rest, and scales the lighter windows
+	// cautiously. Partner generation derives no restraint, the
+	// health-snapshot boundary (Q-009). An explicit program is
+	// literal and restrains nothing by rule.
+	if !explicitProgram && !req.PartnerGeneration {
+		catalog := recentCatalogOrPool(req)
+		var external []model.ExternalWorkoutSummary
+		if req.HealthSnapshot != nil {
+			external = req.HealthSnapshot.ExternalWorkouts
+		}
+		fb.loadState = model.DeriveLoadState(time.Now(), req.RecentTrainings,
+			req.RecentFeedback, req.RecentHR, catalog, external)
+		for muscle := range fb.loadState.RestGroups() {
+			if fb.explicit[muscle] {
+				fb.loadOverride = append(fb.loadOverride, muscle)
+			} else {
+				fb.loadRest[muscle] = true
+				fb.rest[muscle] = true
+			}
+		}
+		sort.Strings(fb.loadOverride)
+		for muscle := range fb.loadState.CautiousGroups() {
+			if !fb.rest[muscle] {
+				fb.loadCautious = append(fb.loadCautious, muscle)
+			}
+		}
+		sort.Strings(fb.loadCautious)
+	}
+	loadCautiousSet := make(map[string]bool, len(fb.loadCautious))
+	for _, muscle := range fb.loadCautious {
+		loadCautiousSet[muscle] = true
+	}
 	if !explicitProgram {
 		for muscle, value := range fb.challenge {
-			if value != 0 || fb.rest[muscle] || fb.explicit[muscle] || jointPainSet[muscle] {
+			if value != 0 || fb.rest[muscle] || fb.explicit[muscle] ||
+				jointPainSet[muscle] || loadCautiousSet[muscle] {
 				continue
 			}
 			strength := 1
@@ -213,6 +260,14 @@ func feedbackConflicts(fb muscleFeedback, resolution elementResolution) []pipeli
 			Element: element.Name, Kind: element.Kind, Source: element.Source,
 			Rank: element.Rank, Opponent: "still-sore rest", Winner: "prompt",
 			Reason: "the explicit request prevails over the still-sore declaration; the muscle trains as asked",
+		})
+	}
+	for _, muscle := range fb.loadOverride {
+		element := explicitElementForMuscle(resolution, muscle)
+		records = append(records, pipeline.ConflictRecord{
+			Element: element.Name, Kind: element.Kind, Source: element.Source,
+			Rank: element.Rank, Opponent: "recent-load rest", Winner: "prompt",
+			Reason: "the explicit request prevails over the recent-load rest; the muscle trains as asked",
 		})
 	}
 	for _, muscle := range fb.jointPain {
@@ -348,10 +403,20 @@ func copyFacingConstraints(
 // model from programming against them in the first place.
 func feedbackPromptNote(fb muscleFeedback) string {
 	var lines []string
-	if len(fb.rest) > 0 {
+	if len(fb.soreRest) > 0 {
 		lines = append(lines, fmt.Sprintf(
 			"\nStill-sore rest (the user declared these muscles still sore): no primary work for %s in this session.",
-			strings.Join(sortedMuscles(fb.rest), ", ")))
+			strings.Join(sortedMuscles(fb.soreRest), ", ")))
+	}
+	if len(fb.loadRest) > 0 {
+		lines = append(lines, fmt.Sprintf(
+			"\nRecent-load rest (these muscles trained hard inside the last 48 hours): no primary work for %s in this session.",
+			strings.Join(sortedMuscles(fb.loadRest), ", ")))
+	}
+	for _, muscle := range fb.loadCautious {
+		lines = append(lines, fmt.Sprintf(
+			"\nRecent load for %s: keep %s-primary work at a prudent, moderate load (never maximal).",
+			muscle, muscle))
 	}
 	for _, muscle := range fb.jointPain {
 		lines = append(lines, fmt.Sprintf(
@@ -807,6 +872,8 @@ func feedbackEffectReasons(
 	load pipeline.LoadProgramming,
 	poolByID map[string]model.Exercise,
 	cautiousApplied []string,
+	loadCautiousApplied []string,
+	deloadNotes []string,
 	readinessDetail string,
 ) []pipeline.DecisionReason {
 	covered := loadPrimaryMuscles(load, poolByID)
@@ -815,12 +882,22 @@ func feedbackEffectReasons(
 		if covered[muscle] {
 			continue
 		}
-		reasons = append(reasons, pipeline.DecisionReason{
-			Decision: "feedback-rest",
-			Subject:  muscle,
-			Factor:   "still-sore",
-			Detail:   muscle + " rested: still sore, so no primary " + muscle + " work in this session",
-		})
+		if fb.soreRest[muscle] {
+			reasons = append(reasons, pipeline.DecisionReason{
+				Decision: "feedback-rest",
+				Subject:  muscle,
+				Factor:   "still-sore",
+				Detail:   muscle + " rested: still sore, so no primary " + muscle + " work in this session",
+			})
+		}
+		if fb.loadRest[muscle] {
+			reasons = append(reasons, pipeline.DecisionReason{
+				Decision: "feedback-load-rest",
+				Subject:  muscle,
+				Factor:   "recent-load",
+				Detail:   loadRestDetail(fb, muscle),
+			})
+		}
 	}
 	for _, muscle := range fb.override {
 		if !covered[muscle] {
@@ -831,6 +908,18 @@ func feedbackEffectReasons(
 			Subject:  muscle,
 			Factor:   "explicit-request",
 			Detail:   muscle + " trained as explicitly requested despite the still-sore declaration",
+		})
+	}
+	for _, muscle := range fb.loadOverride {
+		if !covered[muscle] {
+			continue
+		}
+		reasons = append(reasons, pipeline.DecisionReason{
+			Decision: "feedback-load-override",
+			Subject:  muscle,
+			Factor:   "explicit-request",
+			Detail: muscle + " trained as explicitly requested despite the recent-load rest (" +
+				loadGroupSummary(fb, muscle) + ")",
 		})
 	}
 	filled := make(map[string]pipeline.ReservationRecord)
@@ -896,6 +985,24 @@ func feedbackEffectReasons(
 			Detail:   detail,
 		})
 	}
+	for _, muscle := range loadCautiousApplied {
+		reasons = append(reasons, pipeline.DecisionReason{
+			Decision: "feedback-load-cautious",
+			Subject:  muscle,
+			Factor:   "recent-load",
+			Detail: muscle + " load kept cautious: recent load (" +
+				loadGroupSummary(fb, muscle) + "), so primary " + muscle +
+				" work is lightened",
+		})
+	}
+	for _, note := range deloadNotes {
+		reasons = append(reasons, pipeline.DecisionReason{
+			Decision: "feedback-deload",
+			Subject:  "exercise load",
+			Factor:   "stalled-progression",
+			Detail:   note + ": progression stalled, so this exercise is lightened alone",
+		})
+	}
 	if readinessDetail != "" {
 		reasons = append(reasons, pipeline.DecisionReason{
 			Decision: "feedback-readiness",
@@ -905,4 +1012,38 @@ func feedbackEffectReasons(
 		})
 	}
 	return reasons
+}
+
+// loadGroupSummary renders the recorded derivation behind a load
+// restraint: tier, hours since completion, fractional sets, and
+// challenge where recorded. Reasons and conflicts read the same
+// numbers the derivation recorded.
+func loadGroupSummary(fb muscleFeedback, muscle string) string {
+	group, ok := fb.loadState.Group(muscle)
+	if !ok {
+		return "recent hard work"
+	}
+	summary := fmt.Sprintf("%s load %.0f hours ago, %.1f fractional sets",
+		group.Tier, group.HoursAgo, group.FractionalSets)
+	if group.Challenge != nil {
+		summary += fmt.Sprintf(", challenge %d", *group.Challenge)
+	}
+	return summary
+}
+
+// loadRestDetail is the applied load-rest reason line.
+func loadRestDetail(fb muscleFeedback, muscle string) string {
+	return muscle + " rested: " + loadGroupSummary(fb, muscle) +
+		", so no primary " + muscle + " work in this session"
+}
+
+// recentCatalogOrPool resolves recent-session exercises against
+// the catalog the service loaded, falling back to the generation
+// pool for direct DAG callers that resolved none.
+func recentCatalogOrPool(req TrainingGenerationRequest) []model.Exercise {
+	if len(req.RecentCatalog) > 0 {
+		return req.RecentCatalog
+	}
+	return append(append(append([]model.Exercise{},
+		req.WorkExercises...), req.WarmupExercises...), req.CooldownExercises...)
 }

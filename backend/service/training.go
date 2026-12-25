@@ -898,6 +898,15 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		modifierVariants = gym.ModifierVariants.Data()
 	}
 
+	// catalog resolution for the recent-load derivation (cycle
+	// 031): recent sessions count the same work whatever pool
+	// generation retrieved. A resolution failure degrades to the
+	// pool fallback inside the DAG, never blocks generation.
+	recentCatalog, catalogErr := catalogExercisesFor(recentTrainings)
+	if catalogErr != nil {
+		log.Warn().Err(catalogErr).Msg("recent catalog resolution failed")
+	}
+
 	dagRequest := llm.TrainingGenerationRequest{
 		Profiles:             profiles,
 		Goals:                goalData,
@@ -929,6 +938,8 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		HealthSnapshot:       healthSnapshot,
 		RecentHR:             recentHR,
 		RecentExerciseIDs:    recentExerciseIDs,
+		RecentCatalog:        recentCatalog,
+		PartnerGeneration:    len(partnerUserIDs) > 0,
 		GymPrompt:            gymPrompt,
 		ElementCatalog:       elementCatalog,
 		Correlator:           rag.CorrelateMentions,

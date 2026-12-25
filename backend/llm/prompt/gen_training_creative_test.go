@@ -544,3 +544,25 @@ func TestNodeCreativeUserReadinessSinglePercentageSource(t *testing.T) {
 		t.Fatalf("creative system prompt misses the warmup bar:\n%s", system)
 	}
 }
+
+// Cycle 031 bubble-up: every applied load reduction decision renders
+// its detail into the creative why-trail, so the summary can name
+// the rested or lightened group.
+func TestWhyReasonLineLoadReductions(t *testing.T) {
+	for _, decision := range []string{
+		"feedback-load-rest", "feedback-load-cautious",
+		"feedback-load-override", "feedback-deload",
+	} {
+		line := WhyReasonLine(pipeline.DecisionReason{
+			Decision: decision, Subject: "chest", Factor: "recent-load",
+			Detail: "chest rested: hard load 20 hours ago, 8.0 fractional sets",
+		})
+		if !strings.Contains(line, "chest rested") {
+			t.Errorf("%s rendered %q, want the detail", decision, line)
+		}
+	}
+	system := NodeCreativeSystem("English")
+	if !strings.Contains(system, "never omit a rested or lightened group") {
+		t.Fatalf("creative system misses the bubble-up rule:\n%s", system)
+	}
+}

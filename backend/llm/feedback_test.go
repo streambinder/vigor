@@ -583,6 +583,7 @@ func TestFeedbackEffectReasons(t *testing.T) {
 	}
 	fb := muscleFeedback{
 		rest:      map[string]bool{"legs": true},
+		soreRest:  map[string]bool{"legs": true},
 		override:  []string{"chest"},
 		emphasis:  map[string]int{"back": 2},
 		jointPain: []string{"shoulders"},
@@ -595,7 +596,7 @@ func TestFeedbackEffectReasons(t *testing.T) {
 	)
 	reasons := feedbackEffectReasons(fb,
 		[]pipeline.ReservationRecord{{Muscle: "back", Reason: "challenge-primary", Filled: true}},
-		load, poolByID, []string{"shoulders"}, "load scaled for recovery: volume at 85% and intensity at 90%")
+		load, poolByID, []string{"shoulders"}, nil, nil, "load scaled for recovery: volume at 85% and intensity at 90%")
 	var decisions []string
 	for _, reason := range reasons {
 		decisions = append(decisions, reason.Decision+":"+reason.Factor)
@@ -620,7 +621,7 @@ func TestFeedbackEffectReasons(t *testing.T) {
 	load = feedbackLoad(pipeline.ProgrammedActivity{ExerciseID: "air-squat", Reps: 8})
 	reasons = feedbackEffectReasons(fb,
 		[]pipeline.ReservationRecord{{Muscle: "back", Reason: "challenge-primary", Filled: false}},
-		load, poolByID, nil, "")
+		load, poolByID, nil, nil, nil, "")
 	if len(reasons) != 1 || reasons[0].Decision != "feedback-joint-pain" ||
 		!strings.Contains(reasons[0].Detail, "primary work avoided") {
 		t.Fatalf("unapplied effects earned reasons: %+v", reasons)
@@ -805,20 +806,20 @@ func TestEmphasisExtraSlotOnJevPrimary(t *testing.T) {
 	// line.
 	fb := muscleFeedback{emphasis: map[string]int{"chest": 1}}
 	oneChest := feedbackLoad(pipeline.ProgrammedActivity{ExerciseID: "bench-press", Reps: 10})
-	if reasons := feedbackEffectReasons(fb, records, oneChest, byID, nil, ""); len(reasons) != 0 {
+	if reasons := feedbackEffectReasons(fb, records, oneChest, byID, nil, nil, nil, ""); len(reasons) != 0 {
 		t.Fatalf("extra emphasis with one primary exercise earned a reason: %+v", reasons)
 	}
 	twoChest := feedbackLoad(
 		pipeline.ProgrammedActivity{ExerciseID: "bench-press", Reps: 10},
 		pipeline.ProgrammedActivity{ExerciseID: "close-grip-press", Reps: 10},
 	)
-	reasons := feedbackEffectReasons(fb, records, twoChest, byID, nil, "")
+	reasons := feedbackEffectReasons(fb, records, twoChest, byID, nil, nil, nil, "")
 	if len(reasons) != 1 || reasons[0].Decision != "feedback-emphasis" ||
 		!strings.Contains(reasons[0].Detail, "extra primary chest slot") {
 		t.Fatalf("extra emphasis reasons = %+v", reasons)
 	}
 	// No signal earns no line even with the programme in place.
-	if reasons := feedbackEffectReasons(muscleFeedback{}, records, twoChest, byID, nil, ""); len(reasons) != 0 {
+	if reasons := feedbackEffectReasons(muscleFeedback{}, records, twoChest, byID, nil, nil, nil, ""); len(reasons) != 0 {
 		t.Fatalf("no-signal reasons = %+v", reasons)
 	}
 
@@ -896,7 +897,7 @@ func TestJointPainAnchoredEffectForms(t *testing.T) {
 	// reason and the copy-facing accommodation say avoided, and
 	// neither declares a cautious load.
 	avoidedLoad := feedbackLoad(pipeline.ProgrammedActivity{ExerciseID: "push-up", Reps: 10})
-	reasons := feedbackEffectReasons(fb, nil, avoidedLoad, poolByID, nil, "")
+	reasons := feedbackEffectReasons(fb, nil, avoidedLoad, poolByID, nil, nil, nil, "")
 	if len(reasons) != 1 || !strings.Contains(reasons[0].Detail, "legs primary work avoided") ||
 		strings.Contains(reasons[0].Detail, "cautious") {
 		t.Fatalf("avoided joint-pain reasons = %+v", reasons)
@@ -915,7 +916,7 @@ func TestJointPainAnchoredEffectForms(t *testing.T) {
 	// Scaled form: primary legs work present and scaled. The
 	// cautious claim stands, in reason and accommodation alike.
 	scaledLoad := feedbackLoad(pipeline.ProgrammedActivity{ExerciseID: "bench-squat", Reps: 10})
-	reasons = feedbackEffectReasons(fb, nil, scaledLoad, poolByID, []string{"legs"}, "")
+	reasons = feedbackEffectReasons(fb, nil, scaledLoad, poolByID, []string{"legs"}, nil, nil, "")
 	if len(reasons) != 1 || !strings.Contains(reasons[0].Detail, "legs load kept cautious") {
 		t.Fatalf("scaled joint-pain reasons = %+v", reasons)
 	}
@@ -927,7 +928,7 @@ func TestJointPainAnchoredEffectForms(t *testing.T) {
 
 	// No effect: primary work present but unscaled, no explicit
 	// ask. No reason, and the guidance phrase never reaches copy.
-	reasons = feedbackEffectReasons(fb, nil, scaledLoad, poolByID, nil, "")
+	reasons = feedbackEffectReasons(fb, nil, scaledLoad, poolByID, nil, nil, nil, "")
 	if len(reasons) != 0 {
 		t.Fatalf("unscaled joint pain earned a reason: %+v", reasons)
 	}
@@ -943,12 +944,12 @@ func TestJointPainAnchoredEffectForms(t *testing.T) {
 		jointPain: []string{"legs"},
 		explicit:  map[string]bool{"legs": true},
 	}
-	reasons = feedbackEffectReasons(explicitFB, nil, scaledLoad, poolByID, nil, "")
+	reasons = feedbackEffectReasons(explicitFB, nil, scaledLoad, poolByID, nil, nil, nil, "")
 	if len(reasons) != 1 || !strings.Contains(reasons[0].Detail, "load kept cautious") {
 		t.Fatalf("explicit joint-pain reasons = %+v", reasons)
 	}
 	// An explicit ask the programme dropped is not avoidance.
-	if reasons := feedbackEffectReasons(explicitFB, nil, avoidedLoad, poolByID, nil, ""); len(reasons) != 0 {
+	if reasons := feedbackEffectReasons(explicitFB, nil, avoidedLoad, poolByID, nil, nil, nil, ""); len(reasons) != 0 {
 		t.Fatalf("dropped explicit joint pain earned a reason: %+v", reasons)
 	}
 
@@ -956,11 +957,14 @@ func TestJointPainAnchoredEffectForms(t *testing.T) {
 	// still-sore rest owns it, a literal program is the user's
 	// schema, and a targeted request never asked for the muscle.
 	for name, variant := range map[string]muscleFeedback{
-		"rested":           {jointPain: []string{"legs"}, rest: map[string]bool{"legs": true}},
+		"rested": {
+			jointPain: []string{"legs"}, rest: map[string]bool{"legs": true},
+			soreRest: map[string]bool{"legs": true},
+		},
 		"explicit-program": {jointPain: []string{"legs"}, explicitProgram: true},
 		"targeted":         {jointPain: []string{"legs"}, targeted: true},
 	} {
-		if reasons := feedbackEffectReasons(variant, nil, avoidedLoad, poolByID, nil, ""); name != "rested" && len(reasons) != 0 {
+		if reasons := feedbackEffectReasons(variant, nil, avoidedLoad, poolByID, nil, nil, nil, ""); name != "rested" && len(reasons) != 0 {
 			t.Fatalf("%s joint pain earned an avoided reason: %+v", name, reasons)
 		} else if name == "rested" && (len(reasons) != 1 || reasons[0].Decision != "feedback-rest") {
 			t.Fatalf("rested joint pain reasons = %+v, want the rest line only", reasons)

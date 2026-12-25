@@ -339,19 +339,31 @@ func TestBuildFlowWhyTrail(t *testing.T) {
 		constraints:    full.constraints,
 		constraintStep: full.constraintStep,
 		targetingStep:  full.targetingStep,
+		recoveryDetail: "pose holds lightened to 85% for recovery, saved seconds returned as rest",
 	}
 	trail := buildFlowWhyTrail(in)
-	if len(trail) != 3 {
-		t.Fatalf("flow trail = %d lines, want 3: %+v", len(trail), trail)
+	if len(trail) != 4 {
+		t.Fatalf("flow trail = %d lines, want 4: %+v", len(trail), trail)
 	}
 	if trail[0].Decision != "recovery" || trail[0].Factor != "sleep" {
 		t.Errorf("trail[0] = %+v, want the recovery/sleep line", trail[0])
 	}
-	if trail[1].Decision != "pattern" || trail[1].Factor != "injury" {
-		t.Errorf("trail[1] = %+v, want the pattern/injury line", trail[1])
+	if trail[1].Decision != "feedback-readiness" ||
+		!strings.Contains(trail[1].Detail, "85%") {
+		t.Errorf("trail[1] = %+v, want the applied load reduction line", trail[1])
 	}
-	if trail[2].Decision != "targeting" || trail[2].Factor != "goals" {
-		t.Errorf("trail[2] = %+v, want the targeting/goals line", trail[2])
+	if trail[2].Decision != "pattern" || trail[2].Factor != "injury" {
+		t.Errorf("trail[2] = %+v, want the pattern/injury line", trail[2])
+	}
+	if trail[3].Decision != "targeting" || trail[3].Factor != "goals" {
+		t.Errorf("trail[3] = %+v, want the targeting/goals line", trail[3])
+	}
+	// Without an applied load reduction, no recovery line reaches copy.
+	in.recoveryDetail = ""
+	for _, line := range buildFlowWhyTrail(in) {
+		if line.Decision == "recovery" || line.Decision == "feedback-readiness" {
+			t.Errorf("unapplied load reduction earned a line: %+v", line)
+		}
 	}
 }
 

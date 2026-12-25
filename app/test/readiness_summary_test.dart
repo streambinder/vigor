@@ -15,6 +15,24 @@ ReadinessMetrics _goodMetrics() => ReadinessMetrics(
   restingHR: ReadinessRHRMetric(todayBpm: 57, baselineBpm: 57, status: 'good'),
 );
 
+ReadinessMetrics _loadMetrics({
+  String? sleepStatus = 'good',
+  String? hrvStatus = 'good',
+  String? rhrStatus = 'good',
+  String? loadStatus,
+  int vigorSessions = 1,
+  int externalWorkouts = 0,
+}) => ReadinessMetrics(
+  sleep: ReadinessSleepMetric(hours: 8.0, status: sleepStatus),
+  hRV: ReadinessHRVMetric(todayMs: 55, status: hrvStatus),
+  restingHR: ReadinessRHRMetric(todayBpm: 57, status: rhrStatus),
+  load: ReadinessLoadMetric(
+    vigorSessions: vigorSessions,
+    externalWorkouts: externalWorkouts,
+    status: loadStatus,
+  ),
+);
+
 ReadinessMetrics _poorSleepMetrics() => ReadinessMetrics(
   sleep: ReadinessSleepMetric(
     hours: 5.5,
@@ -115,19 +133,112 @@ void main() {
       );
     });
 
-    test('yellow with load and no metric off names the load', () {
-      final load = ReadinessMetrics(
-        sleep: ReadinessSleepMetric(hours: 8.0, status: 'good'),
-        hRV: ReadinessHRVMetric(todayMs: 55, status: 'good'),
-        restingHR: ReadinessRHRMetric(todayBpm: 57, status: 'good'),
-        load: ReadinessLoadMetric(vigorSessions: 1, externalWorkouts: 0),
-      );
+    test('poor load drives over a caution biometric, green included', () {
+      final load = _loadMetrics(sleepStatus: 'caution', loadStatus: 'poor');
       expect(
         readinessSummary(en, 56, load),
         'Take it easy today: the load of the last few days was demanding.',
       );
-      // load never drives a green hint
-      expect(readinessSummary(en, 80, load), contains('ready to train'));
+      expect(
+        readinessSummary(en, 80, load),
+        "You're ready to train today, even though "
+        'the load of the last few days was demanding.',
+      );
+      expect(
+        readinessSummary(it, 56, load),
+        'Oggi allenati con calma: '
+        'il carico degli ultimi giorni è stato impegnativo.',
+      );
+    });
+
+    test('caution load drives when no biometric is worse', () {
+      final load = _loadMetrics(loadStatus: 'caution');
+      expect(
+        readinessSummary(en, 56, load),
+        'Take it easy today: the load of the last few days was demanding.',
+      );
+      expect(
+        readinessSummary(en, 80, load),
+        "You're ready to train today, even though "
+        'the load of the last few days was demanding.',
+      );
+      // a poor biometric still outranks a caution load
+      final poorSleep = _loadMetrics(
+        sleepStatus: 'poor',
+        loadStatus: 'caution',
+      );
+      expect(
+        readinessSummary(en, 56, poorSleep),
+        'Take it easy today: you slept poorly.',
+      );
+    });
+
+    test('load loses every tie against the biometric drivers', () {
+      final cases = <(ReadinessMetrics, String)>[
+        (
+          _loadMetrics(sleepStatus: 'poor', loadStatus: 'poor'),
+          'Take it easy today: you slept poorly.',
+        ),
+        (
+          _loadMetrics(hrvStatus: 'caution', loadStatus: 'caution'),
+          'Take it easy today: heart rate variability is a little low.',
+        ),
+        (
+          _loadMetrics(rhrStatus: 'caution', loadStatus: 'caution'),
+          'Take it easy today: resting heart rate is a little high.',
+        ),
+      ];
+      for (final (metrics, summary) in cases) {
+        expect(readinessSummary(en, 56, metrics), summary);
+      }
+    });
+
+    test('good load never drives, whatever the level', () {
+      final load = _loadMetrics(loadStatus: 'good', vigorSessions: 2);
+      expect(
+        readinessSummary(en, 56, load),
+        'Take it easy today: recovery is not complete.',
+      );
+      expect(
+        readinessSummary(en, 80, load),
+        "You're ready to train today — recovery looks solid.",
+      );
+    });
+
+    test('load without status keeps the old snapshot fallback', () {
+      // a snapshot stored before the load status existed
+      final load = _loadMetrics();
+      expect(
+        readinessSummary(en, 56, load),
+        'Take it easy today: the load of the last few days was demanding.',
+      );
+      // the fallback never drives a green hint
+      expect(
+        readinessSummary(en, 80, load),
+        "You're ready to train today — recovery looks solid.",
+      );
+      // an empty status is the same absence, external work included
+      final external = _loadMetrics(
+        loadStatus: '',
+        vigorSessions: 0,
+        externalWorkouts: 2,
+      );
+      expect(
+        readinessSummary(en, 56, external),
+        'Take it easy today: the load of the last few days was demanding.',
+      );
+      // a biometric off still wins over the fallback
+      final cautionSleep = _loadMetrics(sleepStatus: 'caution');
+      expect(
+        readinessSummary(en, 56, cautionSleep),
+        'Take it easy today: sleep was a little short.',
+      );
+      // no recorded load, no fallback driver
+      final noLoad = _loadMetrics(vigorSessions: 0);
+      expect(
+        readinessSummary(en, 56, noLoad),
+        'Take it easy today: recovery is not complete.',
+      );
     });
 
     test('yellow with no driver states the recovery is incomplete', () {

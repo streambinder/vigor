@@ -16,43 +16,39 @@ var (
 	_ = qt422016.AcquireByteBuffer
 )
 
-func StreamReadinessUser(qw422016 *qt422016.Writer, healthSnapshot *model.HealthSnapshot, recentTrainings []model.Training) {
+func StreamReadinessUser(qw422016 *qt422016.Writer, healthSnapshot *model.HealthSnapshot, load model.LoadState) {
 	qw422016.N().S(`Recovery snapshot:
 `)
 	StreamNodeHealthUser(qw422016, healthSnapshot)
 	qw422016.N().S(`
 
 `)
-	if len(recentTrainings) > 0 {
-		qw422016.N().S(`Recent Vigor sessions (most recent first):
+	if len(load.Sessions) > 0 {
+		qw422016.N().S(`Recent Vigor sessions (most recent first, fractional sets per muscle group):
 `)
-		for _, t := range recentTrainings {
+		for _, session := range load.Sessions {
 			qw422016.N().S(`  - `)
-			qw422016.E().S(t.CreatedAt.Format("2006-01-02"))
-			qw422016.N().S(`: `)
-			qw422016.E().S(t.Name)
-			qw422016.N().S(`, `)
-			qw422016.N().D(t.Duration / 60)
-			qw422016.N().S(`min
+			qw422016.E().S(sessionLoadLine(session))
+			qw422016.N().S(`
 `)
 		}
 	} else {
-		qw422016.N().S(`No Vigor sessions in the last days.
+		qw422016.N().S(`No Vigor sessions in the last 72 hours.
 `)
 	}
 	qw422016.N().S(`
 `)
 }
 
-func WriteReadinessUser(qq422016 qtio422016.Writer, healthSnapshot *model.HealthSnapshot, recentTrainings []model.Training) {
+func WriteReadinessUser(qq422016 qtio422016.Writer, healthSnapshot *model.HealthSnapshot, load model.LoadState) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamReadinessUser(qw422016, healthSnapshot, recentTrainings)
+	StreamReadinessUser(qw422016, healthSnapshot, load)
 	qt422016.ReleaseWriter(qw422016)
 }
 
-func ReadinessUser(healthSnapshot *model.HealthSnapshot, recentTrainings []model.Training) string {
+func ReadinessUser(healthSnapshot *model.HealthSnapshot, load model.LoadState) string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WriteReadinessUser(qb422016, healthSnapshot, recentTrainings)
+	WriteReadinessUser(qb422016, healthSnapshot, load)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016

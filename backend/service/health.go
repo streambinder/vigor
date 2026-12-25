@@ -799,8 +799,11 @@ func GetHealthSnapshot(userID uuid.UUID, loc *time.Location) (*model.HealthSnaps
 		durationMins := int(sess.EndedAt.Sub(sess.StartedAt).Minutes())
 		snapshot.ExternalWorkouts = append(snapshot.ExternalWorkouts, model.ExternalWorkoutSummary{
 			DaysAgo:      daysAgo,
+			HoursAgo:     time.Since(sess.EndedAt).Hours(),
 			ExerciseType: sess.ExerciseType,
 			DurationMins: durationMins,
+			AvgHR:        sess.AvgHR,
+			MaxHR:        sess.MaxHR,
 		})
 	}
 

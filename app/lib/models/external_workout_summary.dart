@@ -9,15 +9,24 @@ part 'external_workout_summary.g.dart';
 class ExternalWorkoutSummary {
   @JsonKey(name: 'days_ago')
   final int daysAgo;
+  @JsonKey(name: 'hours_ago')
+  final double? hoursAgo;
   @JsonKey(name: 'exercise_type', defaultValue: '')
   final String exerciseType;
   @JsonKey(name: 'duration_mins')
   final int durationMins;
+  @JsonKey(name: 'avg_hr')
+  final int? avgHR;
+  @JsonKey(name: 'max_hr')
+  final int? maxHR;
 
   ExternalWorkoutSummary({
     required this.daysAgo,
+    this.hoursAgo,
     required this.exerciseType,
     required this.durationMins,
+    this.avgHR,
+    this.maxHR,
   });
 
   factory ExternalWorkoutSummary.fromJson(Map<String, dynamic> json) => _$ExternalWorkoutSummaryFromJson(json);

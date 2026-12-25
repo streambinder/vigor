@@ -12,7 +12,7 @@
 {% if healthSnapshot.RHRPresent %}Resting HR: {%d healthSnapshot.RestingHR %}bpm (baseline: {%f.0 healthSnapshot.RHRBaseline %}bpm, 3-day average deviation: {%s formatSD(healthSnapshot.RHRDeviationBpm) %} bpm)
 {% endif %}
 {% if len(healthSnapshot.ExternalWorkouts) > 0 %}External workouts (last 7 days):
-{% for _, w := range healthSnapshot.ExternalWorkouts %}  - {%d w.DaysAgo %} day{% if w.DaysAgo != 1 %}s{% endif %} ago: {%s w.ExerciseType %}, {%d w.DurationMins %}min
+{% for _, w := range healthSnapshot.ExternalWorkouts %}  - {%s externalWorkoutLine(w) %}
 {% endfor %}{% endif %}
 Sleep baseline from {%d healthSnapshot.BaselineDays %} days (30-day window); recovery reference from {%d healthSnapshot.RecoveryDays %} days (60-day window).
 {% endif %}
@@ -22,7 +22,7 @@ Sleep baseline from {%d healthSnapshot.BaselineDays %} days (30-day window); rec
    extended-warmup claim the health node asks Jev. #}
 
 {% func HealthRecoveryInstructions() -%}
-Rate the user's overall recovery state for today's training. Sleep under 7 hours implies caution, under 6 strong fatigue, under 5 severe fatigue; sleep deviation at or below -15% from baseline also implies fatigue; HRV 7-day average more than 0.5 SD below the 28-day reference implies fatigue affecting both volume and intensity, more than 1 SD is severe — never judge HRV by an absolute ms value; resting heart rate 3-day average +3 to +5 bpm above baseline implies strain; external workouts in the last 48 hours (especially football, running, cycling) add strong leg fatigue, moderate at 48-72 hours, light at 72-96 hours; multiple negative deviations compound; when baselines are not established, only extreme values count; negligible deviations mean fully recovered. Judge only the metrics present in the state: an absent metric was not measured.{% endfunc %}
+Rate the user's overall recovery state for today's training. Sleep under 7 hours implies caution, under 6 strong fatigue, under 5 severe fatigue; sleep deviation at or below -15% from baseline also implies fatigue; HRV 7-day average more than 0.5 SD below the 28-day reference implies fatigue affecting both volume and intensity, more than 1 SD is severe — never judge HRV by an absolute ms value; resting heart rate 3-day average +3 to +5 bpm above baseline implies strain; external workouts in the last 48 hours add fatigue in proportion to duration and heart rate where recorded, moderate at 48-72 hours, light beyond that; absent heart rate is unmeasured, never light; multiple negative deviations compound; when baselines are not established, only extreme values count; negligible deviations mean fully recovered. Judge only the metrics present in the state: an absent metric was not measured.{% endfunc %}
 
 {# HealthRecoveryLevels is the rubric of the recovery score, from
    fully recovered to severely compromised, one level per line. #}
