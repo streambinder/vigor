@@ -526,9 +526,10 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 			durationMinutes: workDuration,
 			targeted:        targeted,
 			slotCount:       slotCount,
-			weeklySeries:    weeklyFractionalSeries(req.RecentTrainings, req.WorkExercises, time.Now()),
-			restMuscles:     feedback.rest,
-			emphasis:        feedback.emphasis,
+			weeklySeries: weeklyFractionalSeries(req.RecentTrainings,
+				recentCatalogOrPool(req), req.RecentFeedback, time.Now()),
+			restMuscles: feedback.rest,
+			emphasis:    feedback.emphasis,
 		})
 	}
 
@@ -874,16 +875,31 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// explicit program is literal and scales nothing; its joint
 	// pain surfaces as cautions and conflict records instead.
 	var cautiousApplied []string
+	var loadCautiousApplied []string
 	var readinessDetail string
 	if !explicitProgram {
 		var cautiousScaled map[string]bool
 		loadResult, cautiousApplied, cautiousScaled = applyCautiousLoad(
 			loadResult, feedback.jointPain, workByID, deloaded)
-		skipScaling := make(map[string]bool, len(deloaded)+len(cautiousScaled))
+		// recent-load cautious scaling (cycle 031) rides the same
+		// mechanism and skip set: one mechanism owns an exercise,
+		// and each applied scaling earns its own reason line.
+		skipCautious := make(map[string]bool, len(deloaded)+len(cautiousScaled))
 		for id := range deloaded {
-			skipScaling[id] = true
+			skipCautious[id] = true
 		}
 		for id := range cautiousScaled {
+			skipCautious[id] = true
+		}
+		var loadCautiousScaled map[string]bool
+		loadResult, loadCautiousApplied, loadCautiousScaled = applyCautiousLoad(
+			loadResult, feedback.loadCautious, workByID, skipCautious)
+		skipScaling := make(map[string]bool,
+			len(deloaded)+len(cautiousScaled)+len(loadCautiousScaled))
+		for id := range skipCautious {
+			skipScaling[id] = true
+		}
+		for id := range loadCautiousScaled {
 			skipScaling[id] = true
 		}
 		// the opener minutes are the user's explicit ask:
@@ -978,7 +994,8 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// effect that actually applied, recorded in the selection step
 	// so copy and judge read the same record.
 	feedbackReasons := feedbackEffectReasons(feedback, exerciseResult.Reservations,
-		loadResult, workByID, cautiousApplied, readinessDetail)
+		loadResult, workByID, cautiousApplied, loadCautiousApplied,
+		deloadNotes, readinessDetail)
 	exerciseResult.FeedbackReasons = feedbackReasons
 	exerciseResult.Conflicts = conflicts
 	if out, err := json.Marshal(exerciseResult); err == nil {

@@ -20,6 +20,7 @@ import '../utils/knowledge_labels.dart';
 import '../widgets/adaptive/adaptive.dart';
 import '../widgets/animated_number_text.dart';
 import '../widgets/progress/progress.dart';
+import '../widgets/readiness_metric_row.dart';
 import '../models/progress.dart';
 import '../models/readiness_metrics.dart';
 import '../models/readiness_summary.dart';
@@ -2081,7 +2082,7 @@ class _ReadinessModal extends StatelessWidget {
     final rows = <Widget>[];
     final sleep = m.sleep;
     if (sleep != null) {
-      rows.add(_ReadinessMetricRow(
+      rows.add(ReadinessMetricRow(
         icon: Icons.bedtime_outlined,
         label: l10n.readinessMetricSleep,
         detail: sleep.baselineHours != null
@@ -2100,7 +2101,7 @@ class _ReadinessModal extends StatelessWidget {
         if (hrv.baselineMs != null)
           '${l10n.readinessMetricBaseline} ${hrv.baselineMs!.round()} ms',
       ];
-      rows.add(_ReadinessMetricRow(
+      rows.add(ReadinessMetricRow(
         icon: Icons.monitor_heart_outlined,
         label: l10n.readinessMetricHrv,
         detail: detail.isEmpty ? null : detail.join(' · '),
@@ -2111,7 +2112,7 @@ class _ReadinessModal extends StatelessWidget {
     }
     final rhr = m.restingHR;
     if (rhr != null) {
-      rows.add(_ReadinessMetricRow(
+      rows.add(ReadinessMetricRow(
         icon: Icons.favorite_outline,
         label: l10n.readinessMetricRestingHr,
         detail: rhr.baselineBpm != null
@@ -2134,13 +2135,14 @@ class _ReadinessModal extends StatelessWidget {
           ),
         ),
       ));
-      rows.add(_ReadinessMetricRow(
+      rows.add(ReadinessMetricRow(
         icon: Icons.fitness_center,
         label: l10n.readinessLoadVigor,
         detail: l10n.readinessLast3Days,
         value: '${load.vigorSessions}',
+        status: load.status,
       ));
-      rows.add(_ReadinessMetricRow(
+      rows.add(ReadinessMetricRow(
         icon: Icons.directions_run_outlined,
         label: l10n.readinessLoadExternal,
         detail: load.externalMinutes != null && load.externalMinutes! > 0
@@ -2237,83 +2239,6 @@ class _ReadinessModal extends StatelessWidget {
             ),
           ],
           const SizedBox(height: VigorSpacing.lg),
-        ],
-      ),
-    );
-  }
-}
-
-/// One metric row in [_ReadinessModal]: icon and label on the left, the
-/// measured value and an optional deviation chip on the right.
-class _ReadinessMetricRow extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final String? detail;
-  final String value;
-  final String? chip;
-  final String? status;
-
-  const _ReadinessMetricRow({
-    required this.icon,
-    required this.label,
-    this.detail,
-    required this.value,
-    this.chip,
-    this.status,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final chipColor = switch (status) {
-      'good' => VigorColors.success,
-      'caution' => VigorColors.warning,
-      'poor' => VigorColors.error,
-      _ => VigorColors.stone,
-    };
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: VigorSpacing.sm),
-      child: Row(
-        children: [
-          Icon(icon, size: 20, color: VigorColors.stone),
-          const SizedBox(width: VigorSpacing.sm),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  label,
-                  style: VigorTypography.body.copyWith(
-                    color: VigorColors.textPrimary(context),
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                if (detail != null)
-                  Text(
-                    detail!,
-                    style: VigorTypography.caption.copyWith(
-                      color: VigorColors.textSecondary(context),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          Text(
-            value,
-            style: VigorTypography.data.copyWith(
-              color: VigorColors.textPrimary(context),
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          if (chip != null) ...[
-            const SizedBox(width: VigorSpacing.sm),
-            Text(
-              chip!,
-              style: VigorTypography.caption.copyWith(
-                color: chipColor,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ],
         ],
       ),
     );

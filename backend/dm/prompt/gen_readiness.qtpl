@@ -2,12 +2,12 @@
 
 {% import "github.com/streambinder/vigor/model" %}
 
-{% func ReadinessUser(healthSnapshot *model.HealthSnapshot, recentTrainings []model.Training) -%}
+{% func ReadinessUser(healthSnapshot *model.HealthSnapshot, load model.LoadState) -%}
 Recovery snapshot:
 {%= NodeHealthUser(healthSnapshot) %}
 
-{% if len(recentTrainings) > 0 %}Recent Vigor sessions (most recent first):
-{% for _, t := range recentTrainings %}  - {%s t.CreatedAt.Format("2006-01-02") %}: {%s t.Name %}, {%d t.Duration/60 %}min
-{% endfor %}{% else %}No Vigor sessions in the last days.
+{% if len(load.Sessions) > 0 %}Recent Vigor sessions (most recent first, fractional sets per muscle group):
+{% for _, session := range load.Sessions %}  - {%s sessionLoadLine(session) %}
+{% endfor %}{% else %}No Vigor sessions in the last 72 hours.
 {% endif %}
 {% endfunc %}

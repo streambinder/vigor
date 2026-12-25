@@ -94,10 +94,15 @@ func (s *HealthSnapshot) HasRecoverySignal() bool {
 }
 
 // ExternalWorkoutSummary is a condensed view of a non-Vigor exercise session for prompt injection.
+// HoursAgo counts from the session end (cycle 031); heart rate
+// renders only where recorded, absent never reads as light.
 type ExternalWorkoutSummary struct {
-	DaysAgo      int    `json:"days_ago"`
-	ExerciseType string `json:"exercise_type"`
-	DurationMins int    `json:"duration_mins"`
+	DaysAgo      int     `json:"days_ago"`
+	HoursAgo     float64 `json:"hours_ago,omitempty"`
+	ExerciseType string  `json:"exercise_type"`
+	DurationMins int     `json:"duration_mins"`
+	AvgHR        *int    `json:"avg_hr,omitempty"`
+	MaxHR        *int    `json:"max_hr,omitempty"`
 }
 
 // HealthSyncResponse is the response for POST /health/sync.
@@ -176,6 +181,10 @@ type ReadinessLoadMetric struct {
 	VigorSessions    int `json:"vigor_sessions"`
 	ExternalWorkouts int `json:"external_workouts"`
 	ExternalMinutes  int `json:"external_minutes,omitempty"`
+	// Status derives from the load tiers (cycle 031): good,
+	// caution, or poor. Additive; older snapshots decode without
+	// it and older apps ignore it.
+	Status string `json:"status,omitempty"`
 }
 
 // HealthSyncRequest is the DTO for POST /health/sync.

@@ -50,6 +50,7 @@ Description rules:
 - If constraints apply, mention what was worked around in a positive, practical way
 - If accommodations are listed, repeat them literally and neutrally — never reinterpret them as protection, treatment, prevention, diagnosis, or medical advice
 - Never invent reasons for a decision: report only motives stated in the pipeline inputs
+- A load reduction line in the why-trail (pose holds lightened for recovery) states a change already applied: weave it in as given, percentages only from that line; with no such line, claim no recovery load reduction and no extended warmup
 `)
 }
 
@@ -168,19 +169,8 @@ Contraindications:
 	}
 	qw422016.N().S(`
 `)
-	if health.VolumeModifier < 1.0 || health.IntensityModifier < 1.0 || health.ExtendWarmup {
-		qw422016.N().S(`Recovery adjustment applied — volume at `)
-		qw422016.N().D(int(health.VolumeModifier * 100))
-		qw422016.N().S(`%, intensity at `)
-		qw422016.N().D(int(health.IntensityModifier * 100))
-		qw422016.N().S(`%`)
-		if health.ExtendWarmup {
-			qw422016.N().S(`, extended warmup`)
-		}
-		qw422016.N().S(`.
-`)
-	} else {
-		qw422016.N().S(`No recovery adjustment was applied.
+	if health.VolumeModifier >= 1.0 {
+		qw422016.N().S(`No recovery load reduction was applied to the pose holds.
 `)
 	}
 	qw422016.N().S(`

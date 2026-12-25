@@ -676,3 +676,19 @@ func TestGenTrainingDAGResumeRestartsFromRankedNode(t *testing.T) {
 		}
 	}
 }
+
+// Cycle 031 bubble-up: copy-truth blocks invented load reductions and
+// summaries that omit or contradict a recorded rest.
+func TestJudgeCopyTruthLoadReduction(t *testing.T) {
+	question := judgeCriterionSpecs[pipeline.CriterionCopyTruth].question
+	for _, want := range []string{
+		"A load reduction claim",
+		"that no decision reason records is a false claim",
+		"trains a muscle group a decision",
+		"omits every rested or lightened",
+	} {
+		if !strings.Contains(question, want) {
+			t.Errorf("copy-truth question misses %q", want)
+		}
+	}
+}

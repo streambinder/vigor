@@ -90,6 +90,15 @@ type TrainingGenerationRequest struct {
 	HealthSnapshot     *model.HealthSnapshot
 	RecentHR           map[uuid.UUID]*model.HealthExerciseSession
 	RecentExerciseIDs  []string
+	// RecentCatalog resolves the exercises of the recent
+	// trainings against the catalog for the load-state
+	// derivation (cycle 031), whatever pool generation retrieved.
+	// PartnerGeneration marks the request boundary for load
+	// restraint: partner generation derives no restraint, the
+	// same boundary the health snapshot follows (Q-009). Solo
+	// generation restrains by default.
+	RecentCatalog     []model.Exercise
+	PartnerGeneration bool
 
 	// FreeText, when non-empty, marks the request as prompt-analyzed: the derive
 	// params pre-step deduces the tuning parameters from the raw prompt

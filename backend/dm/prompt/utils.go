@@ -50,3 +50,42 @@ func formatSD(sd float64) string {
 	}
 	return fmt.Sprintf("%.1f", sd)
 }
+
+// sessionLoadLine renders one derived session load (cycle 031):
+// hours since completion, duration, fractional sets per group in
+// canonical order, challenge and heart rate only where recorded.
+func sessionLoadLine(session model.SessionLoad) string {
+	line := fmt.Sprintf("%.0f hours ago, %dmin", session.HoursAgo, session.DurationMins)
+	for _, muscle := range model.MuscleGroups {
+		sets := session.FractionalSets[muscle]
+		if sets <= 0 {
+			continue
+		}
+		line += fmt.Sprintf(", %s %.1f sets", muscle, sets)
+		if challenge, recorded := session.Challenge[muscle]; recorded {
+			line += fmt.Sprintf(" (challenge %d)", challenge)
+		}
+	}
+	if session.AvgHR != nil {
+		line += fmt.Sprintf(", avg HR %d", *session.AvgHR)
+	}
+	if session.MaxHR != nil {
+		line += fmt.Sprintf(", max HR %d", *session.MaxHR)
+	}
+	return line
+}
+
+// externalWorkoutLine renders one external session (cycle 031):
+// hours since end, type as data, duration, heart rate only where
+// recorded. Absent heart rate renders as absent, never as light.
+func externalWorkoutLine(workout model.ExternalWorkoutSummary) string {
+	line := fmt.Sprintf("%.0f hours ago: %s, %dmin",
+		workout.HoursAgo, workout.ExerciseType, workout.DurationMins)
+	if workout.AvgHR != nil {
+		line += fmt.Sprintf(", avg HR %d", *workout.AvgHR)
+	}
+	if workout.MaxHR != nil {
+		line += fmt.Sprintf(", max HR %d", *workout.MaxHR)
+	}
+	return line
+}

@@ -76,16 +76,8 @@ func StreamNodeHealthUser(qw422016 *qt422016.Writer, healthSnapshot *model.Healt
 `)
 			for _, w := range healthSnapshot.ExternalWorkouts {
 				qw422016.N().S(`  - `)
-				qw422016.N().D(w.DaysAgo)
-				qw422016.N().S(` day`)
-				if w.DaysAgo != 1 {
-					qw422016.N().S(`s`)
-				}
-				qw422016.N().S(` ago: `)
-				qw422016.E().S(w.ExerciseType)
-				qw422016.N().S(`, `)
-				qw422016.N().D(w.DurationMins)
-				qw422016.N().S(`min
+				qw422016.E().S(externalWorkoutLine(w))
+				qw422016.N().S(`
 `)
 			}
 		}
@@ -120,7 +112,7 @@ func NodeHealthUser(healthSnapshot *model.HealthSnapshot) string {
 //
 
 func StreamHealthRecoveryInstructions(qw422016 *qt422016.Writer) {
-	qw422016.N().S(`Rate the user's overall recovery state for today's training. Sleep under 7 hours implies caution, under 6 strong fatigue, under 5 severe fatigue; sleep deviation at or below -15% from baseline also implies fatigue; HRV 7-day average more than 0.5 SD below the 28-day reference implies fatigue affecting both volume and intensity, more than 1 SD is severe — never judge HRV by an absolute ms value; resting heart rate 3-day average +3 to +5 bpm above baseline implies strain; external workouts in the last 48 hours (especially football, running, cycling) add strong leg fatigue, moderate at 48-72 hours, light at 72-96 hours; multiple negative deviations compound; when baselines are not established, only extreme values count; negligible deviations mean fully recovered. Judge only the metrics present in the state: an absent metric was not measured.`)
+	qw422016.N().S(`Rate the user's overall recovery state for today's training. Sleep under 7 hours implies caution, under 6 strong fatigue, under 5 severe fatigue; sleep deviation at or below -15% from baseline also implies fatigue; HRV 7-day average more than 0.5 SD below the 28-day reference implies fatigue affecting both volume and intensity, more than 1 SD is severe — never judge HRV by an absolute ms value; resting heart rate 3-day average +3 to +5 bpm above baseline implies strain; external workouts in the last 48 hours add fatigue in proportion to duration and heart rate where recorded, moderate at 48-72 hours, light beyond that; absent heart rate is unmeasured, never light; multiple negative deviations compound; when baselines are not established, only extreme values count; negligible deviations mean fully recovered. Judge only the metrics present in the state: an absent metric was not measured.`)
 }
 
 func WriteHealthRecoveryInstructions(qq422016 qtio422016.Writer) {

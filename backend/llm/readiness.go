@@ -45,16 +45,16 @@ func readinessScore(raw float64) int {
 }
 
 // GenReadiness scores how ready the user is to train today, from the recovery
-// snapshot and the recent Vigor sessions. The decision model judges the
+// snapshot and the derived recent-load state (cycle 031). The decision model judges the
 // state against the rubric; code maps the score to 0-100. The response
 // carries the score only: the level mapping and the summary live in the
 // app (cycle 010, A-006). A failed decision call fails the probe: no
 // fallback, no invented score.
-func GenReadiness(snapshot *model.HealthSnapshot, recentTrainings []model.Training) (*model.ReadinessResponse, model.ModelStep, error) {
+func GenReadiness(snapshot *model.HealthSnapshot, load model.LoadState) (*model.ReadinessResponse, model.ModelStep, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
 
-	answers, step, err := decide(ctx, dmprompt.ReadinessUser(snapshot, recentTrainings), []dm.Question{{
+	answers, step, err := decide(ctx, dmprompt.ReadinessUser(snapshot, load), []dm.Question{{
 		ID:           "readiness",
 		Kind:         dm.KindScore,
 		Instructions: dmprompt.ReadinessInstructions(),

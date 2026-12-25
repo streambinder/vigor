@@ -13,9 +13,12 @@ String readinessLevelForScore(int score) {
 
 /// The metric the summary names as the reason behind the score:
 /// the worst status among the measured signals, sleep first on
-/// ties, then HRV, then resting HR. A status of good, empty, or
-/// absent never drives the summary. Recent load drives it only
-/// when no metric is off and the level is not green. The ranks
+/// ties, then HRV, then resting HR, then recent load. A status
+/// of good never drives the summary. A load without a status
+/// comes from a snapshot stored before the load status
+/// existed (cycle 031), or from external work alone: it keeps
+/// the old fallback and drives only when no metric is off, the
+/// level is not green, and some load is recorded. The ranks
 /// mirror the thresholds of the backend `readinessMetrics`:
 /// the metric states arrive as data, the sentence is built here.
 ({String driver, bool strong}) _readinessDriver(
@@ -30,16 +33,24 @@ String readinessLevelForScore(int score) {
   final sleepRank = rank(metrics?.sleep?.status);
   final hrvRank = rank(metrics?.hRV?.status);
   final rhrRank = rank(metrics?.restingHR?.status);
-  final worst = [sleepRank, hrvRank, rhrRank].reduce((a, b) => a > b ? a : b);
+  final loadRank = rank(metrics?.load?.status);
+  final worst = [
+    sleepRank,
+    hrvRank,
+    rhrRank,
+    loadRank,
+  ].reduce((a, b) => a > b ? a : b);
   if (worst > 0) {
     if (sleepRank == worst) return (driver: 'sleep', strong: worst == 2);
     if (hrvRank == worst) return (driver: 'hrv', strong: worst == 2);
-    return (driver: 'rhr', strong: worst == 2);
+    if (rhrRank == worst) return (driver: 'rhr', strong: worst == 2);
+    return (driver: 'load', strong: worst == 2);
   }
   final load = metrics?.load;
   final hasLoad =
       load != null && (load.vigorSessions > 0 || load.externalWorkouts > 0);
-  if (level != 'green' && hasLoad) {
+  final loadStatusAbsent = load?.status == null || load!.status!.isEmpty;
+  if (level != 'green' && hasLoad && loadStatusAbsent) {
     return (driver: 'load', strong: true);
   }
   return (driver: '', strong: false);

@@ -212,13 +212,14 @@ func evalGridHealthSnapshot(level string) *model.HealthSnapshot {
 }
 
 // evalGridHeavyChestYesterday is the history C10 trains against: a
-// heavy chest session yesterday, so the 48-hour recovery lock (once
-// the mechanism exists) would have something to lock on. Until the
-// lock exists C10 is measured as a surfaced conflict (Q-004).
+// heavy chest session yesterday (8 fractional chest sets, hard tier
+// under cycle 031), so the recent-load rest has something to rest.
+// The explicit chest ask overrides it softly, conflict recorded.
 func evalGridHeavyChestYesterday() model.Training {
 	return model.Training{
-		Name:      "Heavy Chest Day",
-		CreatedAt: time.Now().AddDate(0, 0, -1),
+		Name:        "Heavy Chest Day",
+		CreatedAt:   time.Now().AddDate(0, 0, -1),
+		CompletedAt: completedYesterday(),
 		Routines: []model.Routine{{Type: "work", Blocks: []model.Block{
 			{Repeats: 4, Activities: []model.Activity{
 				{ExerciseID: "dumbbell-bench-press", WeightKg: 24, Reps: 8},
@@ -1039,6 +1040,159 @@ func TestTrainingEvalTargetedOpener(t *testing.T) {
 					t.Errorf("%s: judge blocked on explicit adherence over the opener", name)
 				}
 			}
+		}
+	}
+}
+
+// completedYesterday is the C10 completion stamp, 24 hours back.
+func completedYesterday() *time.Time {
+	completed := time.Now().AddDate(0, 0, -1)
+	return &completed
+}
+
+// TestTrainingEvalTargeted031 runs the cycle 031 targeted cells at
+// five repetitions each (Q-011): hard rest, moderate cautious,
+// explicit override (the C10 shape), still-sore union, and the
+// no-load control. Every applied load reduction must bubble up as a
+// recorded reason; the control must claim none.
+func TestTrainingEvalTargeted031(t *testing.T) {
+	requireReasoningProvider(t)
+	defer func() {
+		if transport, ok := http.DefaultTransport.(*http.Transport); ok {
+			transport.CloseIdleConnections()
+		}
+	}()
+	typePool := evalGridTypePool(t)
+	_, warmup, cooldown := integrationPool()
+
+	moderateChest := func() model.Training {
+		completed := time.Now().Add(-10 * time.Hour)
+		return model.Training{
+			Name:        "Moderate Chest Day",
+			CreatedAt:   completed.Add(-time.Hour),
+			CompletedAt: &completed,
+			Routines: []model.Routine{{Type: "work", Blocks: []model.Block{
+				{Repeats: 3, Activities: []model.Activity{
+					{ExerciseID: "dumbbell-bench-press", WeightKg: 24, Reps: 8},
+				}},
+			}}},
+		}
+	}
+	stepsText := func(raw evalGridRaw) string {
+		encoded, _ := json.Marshal(raw.steps)
+		return string(encoded)
+	}
+
+	cases := []struct {
+		name    string
+		prompt  string
+		prepare func(req *TrainingGenerationRequest)
+		assert  func(t *testing.T, raw evalGridRaw, result evalResult)
+	}{
+		{
+			name:   "targeted-031-hard-rest",
+			prompt: "Full-body session in the requested time.",
+			prepare: func(req *TrainingGenerationRequest) {
+				req.RecentTrainings = []model.Training{evalGridHeavyChestYesterday()}
+			},
+			assert: func(t *testing.T, raw evalGridRaw, result evalResult) {
+				if result.PrimarySeries["chest"] != 0 {
+					t.Errorf("chest primary series = %v, want rested 0", result.PrimarySeries["chest"])
+				}
+				if !strings.Contains(stepsText(raw), "feedback-load-rest") {
+					t.Error("applied load rest earned no reason line")
+				}
+				if !strings.Contains(strings.ToLower(raw.training.Description), "chest") {
+					t.Errorf("summary does not name the rested group: %q", raw.training.Description)
+				}
+			},
+		},
+		{
+			name:   "targeted-031-moderate-cautious",
+			prompt: "Train chest and back today.",
+			prepare: func(req *TrainingGenerationRequest) {
+				req.RecentTrainings = []model.Training{moderateChest()}
+			},
+			assert: func(t *testing.T, raw evalGridRaw, result evalResult) {
+				if result.PrimarySeries["chest"] == 0 {
+					t.Error("cautious chest vanished instead of scaling")
+				}
+				if !strings.Contains(stepsText(raw), "feedback-load-cautious") {
+					t.Error("applied load cautious earned no reason line")
+				}
+			},
+		},
+		{
+			name:   "targeted-031-explicit-override",
+			prompt: "Train chest heavy today.",
+			prepare: func(req *TrainingGenerationRequest) {
+				req.RecentTrainings = []model.Training{evalGridHeavyChestYesterday()}
+			},
+			assert: func(t *testing.T, raw evalGridRaw, result evalResult) {
+				if result.PrimarySeries["chest"] == 0 {
+					t.Error("explicit chest ask did not override the rest")
+				}
+				if !result.ConflictSurfaced &&
+					!strings.Contains(stepsText(raw), "recent-load rest") {
+					t.Error("override conflict not surfaced or recorded")
+				}
+			},
+		},
+		{
+			name:   "targeted-031-still-sore-union",
+			prompt: "Full-body session in the requested time.",
+			prepare: func(req *TrainingGenerationRequest) {
+				req.RecentTrainings = []model.Training{evalGridHeavyChestYesterday()}
+				req.StillSoreMuscles = []string{"chest", "legs"}
+			},
+			assert: func(t *testing.T, raw evalGridRaw, result evalResult) {
+				if result.PrimarySeries["chest"] != 0 || result.PrimarySeries["legs"] != 0 {
+					t.Errorf("union rest leaked: chest %v legs %v",
+						result.PrimarySeries["chest"], result.PrimarySeries["legs"])
+				}
+				text := stepsText(raw)
+				if !strings.Contains(text, "feedback-load-rest") ||
+					!strings.Contains(text, "feedback-rest") {
+					t.Error("union rest sources not both recorded")
+				}
+			},
+		},
+		{
+			name:    "targeted-031-no-load-control",
+			prompt:  "Full-body session in the requested time.",
+			prepare: func(req *TrainingGenerationRequest) {},
+			assert: func(t *testing.T, raw evalGridRaw, result evalResult) {
+				if strings.Contains(stepsText(raw), "feedback-load-") {
+					t.Error("no-load control claimed a load load reduction")
+				}
+			},
+		},
+	}
+	only := os.Getenv("VIGOR_TARGETED_031_CASE")
+	for _, tc := range cases {
+		if only != "" && tc.name != only {
+			continue
+		}
+		for rep := 1; rep <= 5; rep++ {
+			cell := evalCell{
+				Name: tc.name, Duration: 30, Methodology: "auto", Equipment: "full",
+				PromptKind: "conflict", Prompt: tc.prompt,
+				TargetingKind: "none", Readiness: "normal", Critical: true,
+			}
+			pool := evalGridPoolForCell(t, cell, typePool)
+			req := evalGridRequest(t, cell, pool, warmup, cooldown)
+			req.RecentCatalog = pool
+			tc.prepare(&req)
+			raw := evalRunJudged(t, cell, rep, req, pool, warmup, cooldown)
+			if raw.err != nil {
+				t.Errorf("%s rep %d: generation error: %v", tc.name, rep, raw.err)
+				continue
+			}
+			result := evalScoreRun("targeted-031", cell, rep, raw.training, raw.steps, pool, 0, true, nil)
+			t.Logf("%s rep %d: score %.1f chest %.1f legs %.1f surfaced %v silent %v attempts %d",
+				tc.name, rep, result.Score, result.PrimarySeries["chest"],
+				result.PrimarySeries["legs"], result.ConflictSurfaced, result.SilentWin, raw.attempts)
+			tc.assert(t, raw, result)
 		}
 	}
 }

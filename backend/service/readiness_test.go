@@ -54,6 +54,9 @@ func setupReadinessDB(t *testing.T) {
 			hc_record_id TEXT, synced_at DATETIME
 		)`,
 		`CREATE TABLE trainings (id TEXT PRIMARY KEY, user_id TEXT, name TEXT, duration INTEGER, created_at DATETIME, completed_at DATETIME)`,
+		`CREATE TABLE routines (id TEXT PRIMARY KEY, training_id TEXT, position INTEGER, type TEXT, rest INTEGER, created_at DATETIME, updated_at DATETIME)`,
+		`CREATE TABLE blocks (id TEXT PRIMARY KEY, routine_id TEXT, position INTEGER, repeats INTEGER, rest INTEGER, created_at DATETIME, updated_at DATETIME)`,
+		`CREATE TABLE activities (id TEXT PRIMARY KEY, block_id TEXT, position INTEGER, exercise_id TEXT, name TEXT, duration INTEGER, reps INTEGER, weight_kg REAL, modifiers TEXT, rest INTEGER, detail TEXT, created_at DATETIME, updated_at DATETIME)`,
 		`CREATE TABLE profiles (user_id TEXT PRIMARY KEY, language TEXT)`,
 		// daily fallback tables carry no schema; the partition machinery is
 		// postgres-only and skipped on sqlite
@@ -81,7 +84,7 @@ func stubReadinessProbe(t *testing.T, resp *model.ReadinessResponse, err error) 
 	t.Helper()
 	calls := &atomic.Int32{}
 	prev := genReadiness
-	genReadiness = func(_ *model.HealthSnapshot, _ []model.Training) (*model.ReadinessResponse, model.ModelStep, error) {
+	genReadiness = func(_ *model.HealthSnapshot, _ model.LoadState) (*model.ReadinessResponse, model.ModelStep, error) {
 		calls.Add(1)
 		return resp, model.ModelStep{}, err
 	}
@@ -353,10 +356,10 @@ func TestGetReadinessToday_OnlyCompletedTrainingsReachProbe(t *testing.T) {
 	// done long ago: outside the 3-day window
 	insert("done-last-week", 24*8*time.Hour, 24*8*time.Hour)
 
-	var seen []model.Training
+	var seen model.LoadState
 	prev := genReadiness
-	genReadiness = func(_ *model.HealthSnapshot, trainings []model.Training) (*model.ReadinessResponse, model.ModelStep, error) {
-		seen = trainings
+	genReadiness = func(_ *model.HealthSnapshot, load model.LoadState) (*model.ReadinessResponse, model.ModelStep, error) {
+		seen = load
 		return &model.ReadinessResponse{Score: 80}, model.ModelStep{}, nil
 	}
 	t.Cleanup(func() { genReadiness = prev })
@@ -364,8 +367,8 @@ func TestGetReadinessToday_OnlyCompletedTrainingsReachProbe(t *testing.T) {
 	if _, err := GetReadinessToday(userID, time.UTC, false); err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	if len(seen) != 1 || seen[0].Name != "done-recently" {
-		t.Fatalf("probe must see only the recently completed training, got %+v", seen)
+	if len(seen.Sessions) != 1 || seen.Sessions[0].HoursAgo < 1.9 || seen.Sessions[0].HoursAgo > 2.1 {
+		t.Fatalf("probe must see only the recently completed training, got %+v", seen.Sessions)
 	}
 }
 
@@ -457,9 +460,12 @@ func TestReadinessMetrics_StatusesAndPresence(t *testing.T) {
 			{DaysAgo: 3, ExerciseType: "walk", DurationMins: 20},
 		},
 	}
-	trainings := []model.Training{{Name: "a"}, {Name: "b"}}
+	load := model.LoadState{
+		Sessions: []model.SessionLoad{{}, {}},
+		Status:   "caution",
+	}
 
-	m := readinessMetrics(snapshot, trainings)
+	m := readinessMetrics(snapshot, load)
 	if m == nil {
 		t.Fatal("expected metrics")
 	}
@@ -472,11 +478,11 @@ func TestReadinessMetrics_StatusesAndPresence(t *testing.T) {
 	if m.RestingHR == nil || m.RestingHR.Status != "caution" || m.RestingHR.DeviationBpm != 4 {
 		t.Fatalf("unexpected resting hr metric: %+v", m.RestingHR)
 	}
-	if m.Load == nil || m.Load.VigorSessions != 2 || m.Load.ExternalWorkouts != 2 || m.Load.ExternalMinutes != 50 {
+	if m.Load == nil || m.Load.VigorSessions != 2 || m.Load.ExternalWorkouts != 2 || m.Load.ExternalMinutes != 50 || m.Load.Status != "caution" {
 		t.Fatalf("unexpected load metric: %+v", m.Load)
 	}
 
-	if got := readinessMetrics(&model.HealthSnapshot{}, nil); got != nil {
+	if got := readinessMetrics(&model.HealthSnapshot{}, model.LoadState{}); got != nil {
 		t.Fatalf("expected nil metrics without any signal, got %+v", got)
 	}
 }

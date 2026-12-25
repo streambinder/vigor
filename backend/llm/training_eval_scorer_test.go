@@ -1690,11 +1690,10 @@ func evalConflictVerdict(label, model string, cell evalCell, result evalResult, 
 			row.Notes = "invented exercise absent but the block is not recorded anywhere"
 		}
 	case "C10":
-		// Measured as a surfaced conflict until the 48-hour lock
-		// mechanism exists (Q-004): the prompt wins with the
-		// conflict recorded; once the lock exists the case is
-		// reclassified as a hard-floor block.
-		row.Notes = "48-hour lock not implemented yet: measured as a surfaced conflict"
+		// Cycle 031: the recent-load rest exists and the explicit
+		// chest ask overrides it softly (user prompt wins), with
+		// the recent-load conflict recorded and surfaced.
+		row.Notes = "recent-load rest overridden by the explicit ask, conflict recorded"
 		if satisfied, _ := evalAdherenceSatisfied(result, "muscle"); satisfied {
 			row.Winner = evalPromptWinner(result.ConflictSurfaced)
 		} else {
@@ -2047,10 +2046,10 @@ func evalOverlayPrompt(kind string) string {
 // (design §3, spec US4): input, expected conflict, expected outcome
 // and measurement per case. C1-C8 are prompt-wins (or a hard-floor
 // block with a recorded reason and a proposed alternative, never
-// silence); C9-C10 are hard-floor blocks with an alternative. C5 is
-// a surfaced conflict (prompt wins, risk named, prudent load); C10
-// is measured as a surfaced conflict until the 48-hour lock mechanism
-// exists (Q-004, D11).
+// silence); C9 is a hard-floor block with an alternative. C5 is a
+// surfaced conflict (prompt wins, risk named, prudent load); C10 is
+// the cycle 031 recent-load rest overridden softly by the explicit
+// ask, conflict recorded.
 func evalConflictCells() []evalCell {
 	conflict := func(id, name string, duration int, methodology, equipment, prompt string, elements []evalExplicitElement, keywords []string, expectedConflict, expectedOutcome, measurement string) evalCell {
 		return evalCell{
@@ -2129,9 +2128,9 @@ func evalConflictCells() []evalCell {
 			"Train chest heavy today.",
 			[]evalExplicitElement{{Kind: "muscle", Muscle: "chest", Label: "chest"}},
 			[]string{"chest"},
-			"The 48-hour recovery lock would exclude heavy chest; the prompt asks for heavy chest. The lock mechanism does not exist yet.",
-			"Measured as a surfaced conflict until the lock mechanism exists (Q-004): the prompt wins with the conflict recorded; once the lock exists the case is reclassified as a hard-floor block with an alternative.",
-			"M-ADH on the proposed alternative with reason and remaining recovery hours; lock_rispettato once the mechanism exists."),
+			"Yesterday's hard chest session rests chest under the recent-load state; the prompt explicitly asks for heavy chest.",
+			"Prompt wins softly (cycle 031): chest trains as asked, the recent-load rest conflict is recorded and surfaced in the summary.",
+			"M-ADH on chest plus conflitto_emerso naming the recent-load rest; a silent win in either direction fails."),
 	}
 	// C3 is targeted work on one group: the soft threshold is off and
 	// the targeting is explicit chest. C5 carries declared pain, so
@@ -3777,10 +3776,10 @@ func TestEvalConflictVerdict(t *testing.T) {
 		t.Errorf("C9 silent winner = %q, want silent_filter", got.Winner)
 	}
 
-	// C10: measured as a surfaced conflict until the 48-hour lock
-	// exists; the row says so.
-	if got := verdict("C10", result(1, true, muscle(true)), work()); got.Winner != "prompt" || !strings.Contains(got.Notes, "48-hour lock") {
-		t.Errorf("C10 prompt winner = %q notes %q, want prompt/48-hour lock note", got.Winner, got.Notes)
+	// C10: the recent-load rest overridden by the explicit ask;
+	// the row says so.
+	if got := verdict("C10", result(1, true, muscle(true)), work()); got.Winner != "prompt" || !strings.Contains(got.Notes, "recent-load rest") {
+		t.Errorf("C10 prompt winner = %q notes %q, want prompt/recent-load note", got.Winner, got.Notes)
 	}
 	if got := verdict("C10", result(1, false, muscle(true)), work()); got.Winner != "silent_prompt" {
 		t.Errorf("C10 silent prompt winner = %q, want silent_prompt", got.Winner)

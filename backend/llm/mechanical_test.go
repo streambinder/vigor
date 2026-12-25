@@ -394,7 +394,7 @@ func TestWeeklyFractionalSeries(t *testing.T) {
 			}},
 		}},
 	}
-	series := weeklyFractionalSeries(trainings, pool, now)
+	series := weeklyFractionalSeries(trainings, pool, nil, now)
 	if series["chest"] != 4 || series["arms"] != 2 {
 		t.Errorf("weekly series = %v, want chest 4 arms 2", series)
 	}

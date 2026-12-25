@@ -222,7 +222,7 @@ func TestGenFlowWriteCopyUser(t *testing.T) {
 		"- overhead-press: contraindicated",
 		"Patterns avoided: overhead pressing",
 		"Accommodations applied: limit overhead range",
-		"No recovery adjustment was applied.",
+		"No recovery load reduction was applied to the pose holds.",
 		"Recent issue: last flow felt too intense",
 		"Do not reuse these names: Old Flow",
 		"Muscle focus follows the user-requested muscles (core)",
@@ -232,18 +232,28 @@ func TestGenFlowWriteCopyUser(t *testing.T) {
 		}
 	}
 
+	// Cycle 031 bubble-up: the copy prompt claims no recovery
+	// load reduction from the modifiers alone; the applied scaling
+	// line in the why-trail is the single claim source, and no
+	// extended warmup is ever claimed for a flow.
 	out = GenFlowWriteCopy(
 		targeting,
 		selection,
-		[]model.FlowPose{{ExerciseID: "cat-cow", Duration: 60, Rest: 15}},
+		[]model.FlowPose{{ExerciseID: "cat-cow", Duration: 48, Rest: 15}},
 		pipeline.ConstraintExtraction{},
 		pipeline.HistoryAnalysis{},
 		pipeline.HealthAssessment{VolumeModifier: 0.8, IntensityModifier: 1.0, ExtendWarmup: true},
 		nil,
-		nil,
+		[]pipeline.DecisionReason{{
+			Decision: "feedback-readiness", Subject: "pose holds", Factor: "recovery",
+			Detail: "pose holds lightened to 80% for recovery, saved seconds returned as rest",
+		}},
 		"",
 	)
-	if !strings.Contains(out, "Recovery adjustment applied — volume at 80%, intensity at 100%, extended warmup.") {
-		t.Errorf("copy user missing recovery line in:\n%s", out)
+	if !strings.Contains(out, "pose holds lightened to 80% for recovery") {
+		t.Errorf("copy user missing applied load reduction line in:\n%s", out)
+	}
+	if strings.Contains(out, "extended warmup.") || strings.Contains(out, "intensity at") {
+		t.Errorf("copy user claims unapplied recovery adjustment:\n%s", out)
 	}
 }

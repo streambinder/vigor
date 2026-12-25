@@ -15,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/google/uuid"
 	"github.com/rs/zerolog/log"
 	"github.com/streambinder/vigor/llm/pipeline"
 	"github.com/streambinder/vigor/model"
@@ -1003,41 +1004,29 @@ func reservationSwapIndex(
 }
 
 // weeklyFractionalSeries counts the last 7 days of fractional
-// series per group from the recent trainings: 1.0 primary, 0.5
-// secondary (Q-005). Exercises outside the pool count nothing.
-func weeklyFractionalSeries(trainings []model.Training, pool []model.Exercise, now time.Time) map[string]float64 {
-	byID := make(map[string]model.Exercise, len(pool))
-	for _, ex := range pool {
+// series per group from the recent trainings. It shares the
+// load-state counting core (cycle 031): catalog resolution by
+// ID, completion time, skipped actuals excluded, 1.0 primary
+// and 0.5 secondary. The catalog falls back to the generation
+// pool when the service resolved none.
+func weeklyFractionalSeries(
+	trainings []model.Training,
+	catalog []model.Exercise,
+	feedback map[uuid.UUID]model.TrainingFeedback,
+	now time.Time,
+) map[string]float64 {
+	byID := make(map[string]model.Exercise, len(catalog))
+	for _, ex := range catalog {
 		byID[ex.ID] = ex
 	}
 	series := make(map[string]float64, len(sevenGroups))
 	cutoff := now.AddDate(0, 0, -7)
 	for _, training := range trainings {
-		if training.CreatedAt.Before(cutoff) {
+		if trainingTime(training).Before(cutoff) {
 			continue
 		}
-		for _, routine := range training.Routines {
-			if routine.Type != "work" {
-				continue
-			}
-			for _, block := range routine.Blocks {
-				for _, activity := range block.Activities {
-					ex, ok := byID[activity.ExerciseID]
-					if !ok {
-						continue
-					}
-					sets := float64(block.Repeats)
-					if sets <= 0 {
-						sets = 1
-					}
-					for _, muscle := range primaryMusclesOf(ex) {
-						series[muscle] += sets
-					}
-					for _, muscle := range ex.SecondaryMuscles {
-						series[muscle] += sets * 0.5
-					}
-				}
-			}
+		for muscle, sets := range model.FractionalSetsOf(training, feedback[training.ID], byID) {
+			series[muscle] += sets
 		}
 	}
 	return series
@@ -1385,8 +1374,11 @@ func applyDeload(load pipeline.LoadProgramming, deloaded map[string]bool) (pipel
 	if len(deloaded) == 0 {
 		return load, nil
 	}
-	var notes []string
-	seen := make(map[string]bool)
+	// Notes record only what actually changed (cycle 031
+	// bubble-up): a shared block keeps its repeats, bodyweight
+	// work has no load to cut, and an unchanged exercise earns
+	// no line.
+	changed := make(map[string][]string)
 	for i := range load.Routines {
 		if load.Routines[i].Type != "work" {
 			continue
@@ -1399,17 +1391,24 @@ func applyDeload(load pipeline.LoadProgramming, deloaded map[string]bool) (pipel
 					continue
 				}
 				if activity.WeightKg > 0 {
-					activity.WeightKg = math.Round(activity.WeightKg*0.9*2) / 2
-				}
-				if !seen[activity.ExerciseID] {
-					seen[activity.ExerciseID] = true
-					notes = append(notes, "deloaded "+activity.ExerciseID+" (-50% sets, -10% load)")
+					scaled := math.Round(activity.WeightKg*0.9*2) / 2
+					if scaled < activity.WeightKg {
+						activity.WeightKg = scaled
+						changed[activity.ExerciseID] = appendUnique(changed[activity.ExerciseID], "-10% load")
+					}
 				}
 			}
 			if len(block.Activities) == 1 && deloaded[block.Activities[0].ExerciseID] && block.Repeats > 1 {
 				block.Repeats = (block.Repeats + 1) / 2
+				id := block.Activities[0].ExerciseID
+				changed[id] = appendUnique(changed[id], "-50% sets")
 			}
 		}
+	}
+	var notes []string
+	for id, parts := range changed {
+		sort.Strings(parts)
+		notes = append(notes, "deloaded "+id+" ("+strings.Join(parts, ", ")+")")
 	}
 	sort.Strings(notes)
 	return load, notes

@@ -70,6 +70,10 @@ type flowWhyTrailInput struct {
 	constraints    pipeline.ConstraintExtraction
 	constraintStep model.ModelStep
 	targetingStep  model.ModelStep
+	// recoveryDetail is the applied pose-hold scaling line
+	// (cycle 031); empty means no load reduction was applied and no
+	// recovery claim may reach the copy.
+	recoveryDetail string
 }
 
 // buildFlowWhyTrail collects the reason lines for the flow copy
@@ -81,9 +85,18 @@ type flowWhyTrailInput struct {
 // itself, the same principle as exercises and load in training.
 func buildFlowWhyTrail(in flowWhyTrailInput) []pipeline.DecisionReason {
 	var trail []pipeline.DecisionReason
-	trail = append(trail, recoveryWhyLine(in.health, in.healthStep, in.healthSnapshot)...)
+	if in.recoveryDetail != "" {
+		trail = append(trail, recoveryWhyLine(in.health, in.healthStep, in.healthSnapshot)...)
+		trail = append(trail, pipeline.DecisionReason{
+			Decision: "feedback-readiness",
+			Subject:  "pose holds",
+			Factor:   "recovery",
+			Detail:   in.recoveryDetail,
+		})
+	}
 	trail = append(trail, constraintWhyLines(in.constraintStep, []model.Profile{in.profile})...)
-	trail = append(trail, targetingWhyLine(in.targetingStep, in.muscles, nil, in.health, in.history, in.constraints, true)...)
+	trail = append(trail, targetingWhyLine(in.targetingStep, in.muscles, nil,
+		in.health, in.history, in.constraints, in.recoveryDetail != "")...)
 	return trail
 }
 
