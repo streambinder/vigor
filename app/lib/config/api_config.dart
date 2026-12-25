@@ -14,14 +14,26 @@ class ApiConfig {
     final windowUrl = getApiUrlFromWindow();
     const compileUrl = String.fromEnvironment('API_URL');
 
-    _cachedBaseUrl = windowUrl ??
-                     (compileUrl.isNotEmpty ? compileUrl : 'http://localhost:8000');
+    _cachedBaseUrl =
+        windowUrl ??
+        (compileUrl.isNotEmpty ? compileUrl : 'http://localhost:8000');
 
     return _cachedBaseUrl!;
   }
 
   // Authentication endpoints
+  static const String authConfigEndpoint = '/auth/config';
   static const String googleAuthEndpoint = '/auth/google';
+  static const String linkGoogleEndpoint = '/auth/google/link';
+  static const String loginEndpoint = '/login';
+  static const String registerEndpoint = '/register';
+  static const String resendVerificationEndpoint = '/auth/email/resend';
+  static const String verifyEmailEndpoint = '/auth/email/verify';
+  static const String resetPasswordEndpoint = '/auth/password/reset';
+  static const String resetPasswordConfirmEndpoint =
+      '/auth/password/reset/confirm';
+  static const String identitiesEndpoint = '/auth/identities';
+  static const String setPasswordEndpoint = '/auth/password';
   static const String refreshEndpoint = '/refresh';
   static const String logoutEndpoint = '/logout';
 

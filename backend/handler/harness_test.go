@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/glebarez/sqlite"
@@ -14,6 +15,19 @@ import (
 // sqlite knowledge DB as the package globals for one test.
 func setupHandlerDB(t *testing.T) *gorm.DB {
 	t.Helper()
+	// The email surface derives from the mandatory mail
+	// configuration; handler tests install a complete fake
+	// configuration so the surface is open, with the kill
+	// switch on so no test reaches the network. A test that
+	// exercises the closed surface clears variables itself.
+	t.Setenv("MAIL_PROVIDER", "resend")
+	t.Setenv("MAIL_API_KEY", "test-key")
+	t.Setenv("MAIL_FROM", "Vigor <no-reply@mail.example.com>")
+	t.Setenv("MAIL_REPLY_TO", "support@example.com")
+	t.Setenv("MAIL_WEBHOOK_SECRET", "whsec_"+strings.Repeat("a", 8))
+	t.Setenv("MAIL_HASH_KEY", strings.Repeat("a", 16))
+	t.Setenv("MAIL_KILL_SWITCH", "1")
+	t.Setenv("FRONTEND_URL", "https://app.example.com")
 	db, err := gorm.Open(sqlite.Open("file:"+uuid.NewString()+"?mode=memory&cache=shared"), &gorm.Config{})
 	if err != nil {
 		t.Fatalf("open sqlite db: %v", err)
@@ -21,17 +35,44 @@ func setupHandlerDB(t *testing.T) *gorm.DB {
 	for _, stmt := range []string{
 		`CREATE TABLE users (
 			id TEXT PRIMARY KEY DEFAULT (substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12)),
-			email TEXT, created_at DATETIME, updated_at DATETIME
+			email TEXT, email_verified_at DATETIME, created_at DATETIME, updated_at DATETIME
 		)`,
 		`CREATE TABLE identities (
 			id TEXT PRIMARY KEY DEFAULT (substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12)),
 			user_id TEXT NOT NULL, provider TEXT NOT NULL, provider_user_id TEXT,
-			password_hash TEXT, created_at DATETIME, updated_at DATETIME
+			password_hash TEXT, email_verified_at DATETIME, created_at DATETIME, updated_at DATETIME
 		)`,
+		`CREATE UNIQUE INDEX idx_identity_user_provider ON identities (user_id, provider)`,
+		`CREATE UNIQUE INDEX idx_identity_provider_subject ON identities (provider, provider_user_id) WHERE provider_user_id <> ''`,
 		`CREATE TABLE tokens (
 			id TEXT PRIMARY KEY DEFAULT (substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12)),
 			user_id TEXT NOT NULL, token TEXT UNIQUE NOT NULL,
-			expires_at DATETIME NOT NULL, revoked BOOLEAN, created_at DATETIME
+			expires_at DATETIME NOT NULL, revoked BOOLEAN, authenticated_at DATETIME, created_at DATETIME
+		)`,
+		`CREATE TABLE pending_registrations (
+			id TEXT PRIMARY KEY DEFAULT (substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12)),
+			email TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL, language TEXT,
+			expires_at DATETIME NOT NULL, created_at DATETIME, updated_at DATETIME
+		)`,
+		`CREATE TABLE email_tokens (
+			id TEXT PRIMARY KEY DEFAULT (substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12)),
+			purpose TEXT NOT NULL, token_hash TEXT UNIQUE NOT NULL, address_key TEXT NOT NULL,
+			pending_id TEXT, user_id TEXT, expires_at DATETIME NOT NULL,
+			consumed_at DATETIME, created_at DATETIME
+		)`,
+		`CREATE TABLE email_send_ledgers (
+			id TEXT PRIMARY KEY DEFAULT (substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12)),
+			address_key TEXT NOT NULL, purpose TEXT NOT NULL, client_ip TEXT NOT NULL,
+			created_at DATETIME
+		)`,
+		`CREATE TABLE email_suppressions (
+			id TEXT PRIMARY KEY DEFAULT (substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12)),
+			address_key TEXT UNIQUE NOT NULL, reason TEXT NOT NULL,
+			created_at DATETIME, updated_at DATETIME
+		)`,
+		`CREATE TABLE auth_attempts (
+			id TEXT PRIMARY KEY DEFAULT (substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12)),
+			address_key TEXT NOT NULL, client_ip TEXT NOT NULL, created_at DATETIME
 		)`,
 		`CREATE TABLE trainings (
 			id TEXT PRIMARY KEY DEFAULT (substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12)),

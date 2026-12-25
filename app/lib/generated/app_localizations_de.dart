@@ -704,16 +704,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get clone => 'Klonen';
 
   @override
-  String get copySummary => 'Copy Summary';
+  String get copySummary => 'Zusammenfassung kopieren';
 
   @override
-  String get summaryCopied => 'Summary copied to clipboard';
+  String get summaryCopied => 'Zusammenfassung in Zwischenablage kopiert';
 
   @override
   String get routineWarmup => 'Warmup';
 
   @override
-  String get routineWork => 'Work';
+  String get routineWork => 'Arbeit';
 
   @override
   String get routineCooldown => 'Cooldown';
@@ -817,11 +817,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get customPromptOptional => 'Benutzerdefinierter Prompt (optional)';
 
   @override
-  String get defaultPrompt => 'Default Prompt';
+  String get defaultPrompt => 'Standard-Prompt';
 
   @override
   String get defaultPromptHint =>
-      'Standing guidance added to every generated training, e.g. avoid high-impact jumps';
+      'Ständige Vorgaben für jedes generierte Training, z. B. Sprünge mit hoher Belastung vermeiden';
 
   @override
   String get useDefaultPrompt => 'Profil-Prompt verwenden';
@@ -957,16 +957,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get actualDuration => 'Tatsächliche Dauer (Min)';
 
   @override
-  String get performedValues => 'Performed values';
+  String get performedValues => 'Tatsächliche Werte';
 
   @override
-  String get notPerformed => 'Not performed';
+  String get notPerformed => 'Nicht ausgeführt';
 
   @override
-  String get repsLabel => 'Reps';
+  String get repsLabel => 'Wiederholungen';
 
   @override
-  String get durationSecondsLabel => 'Duration (s)';
+  String get durationSecondsLabel => 'Dauer (s)';
 
   @override
   String get impossible => 'Unmöglich';
@@ -1789,52 +1789,53 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get readinessSummaryGreen =>
-      'You\'re ready to train today — recovery looks solid.';
+      'Du bist heute trainingsbereit — die Erholung sieht gut aus.';
 
   @override
   String readinessSummaryGreenDriver(String driver) {
-    return 'You\'re ready to train today, even though $driver.';
+    return 'Du bist heute trainingsbereit, auch wenn $driver.';
   }
 
   @override
   String get readinessSummaryYellow =>
-      'Take it easy today: recovery is not complete.';
+      'Heute ruhig angehen: Die Erholung ist nicht vollständig.';
 
   @override
   String readinessSummaryYellowDriver(String driver) {
-    return 'Take it easy today: $driver.';
+    return 'Heute ruhig angehen: $driver.';
   }
 
   @override
   String get readinessSummaryRed =>
-      'Better to rest today: recovery is not enough.';
+      'Heute besser ruhen: Die Erholung reicht nicht.';
 
   @override
   String readinessSummaryRedDriver(String driver) {
-    return 'Better to rest today: $driver.';
+    return 'Heute besser ruhen: $driver.';
   }
 
   @override
-  String get readinessDriverSleepMild => 'sleep was a little short';
+  String get readinessDriverSleepMild => 'der Schlaf war etwas kurz';
 
   @override
-  String get readinessDriverSleepStrong => 'you slept poorly';
+  String get readinessDriverSleepStrong => 'du hast schlecht geschlafen';
 
   @override
-  String get readinessDriverHrvMild => 'heart rate variability is a little low';
+  String get readinessDriverHrvMild =>
+      'die Herzfrequenzvariabilität ist etwas niedrig';
 
   @override
-  String get readinessDriverHrvStrong => 'heart rate variability is low';
+  String get readinessDriverHrvStrong =>
+      'die Herzfrequenzvariabilität ist niedrig';
 
   @override
-  String get readinessDriverRhrMild => 'resting heart rate is a little high';
+  String get readinessDriverRhrMild => 'der Ruhepuls ist etwas hoch';
 
   @override
-  String get readinessDriverRhrStrong => 'resting heart rate is high';
+  String get readinessDriverRhrStrong => 'der Ruhepuls ist hoch';
 
   @override
-  String get readinessDriverLoad =>
-      'the load of the last few days was demanding';
+  String get readinessDriverLoad => 'die Belastung der letzten Tage war hoch';
 
   @override
   String get healthInstallHcTitle => 'Health Connect erforderlich';
@@ -2282,32 +2283,32 @@ class AppLocalizationsDe extends AppLocalizations {
   String get childTraining => 'Untergeordnetes Training';
 
   @override
-  String get gymPrompt => 'Gym Prompt';
+  String get gymPrompt => 'Gym-Prompt';
 
   @override
   String get gymPromptHint =>
-      'Standing guidance for this gym, e.g. start with 5 minutes on the treadmill';
+      'Ständige Vorgaben für dieses Gym, z. B. mit 5 Minuten Laufband beginnen';
 
   @override
   String get useGymPrompt => 'Gym-Prompt verwenden';
 
   @override
-  String get muscleChallengeTitle => 'How challenged was each muscle?';
+  String get muscleChallengeTitle => 'Wie stark wurde jeder Muskel gefordert?';
 
   @override
-  String get muscleChallengeBarely => 'Barely';
+  String get muscleChallengeBarely => 'Kaum';
 
   @override
-  String get muscleChallengeRight => 'Just right';
+  String get muscleChallengeRight => 'Genau richtig';
 
   @override
-  String get muscleChallengeLimit => 'At limit';
+  String get muscleChallengeLimit => 'Am Limit';
 
   @override
-  String get jointPainTitle => 'Anything hurt?';
+  String get jointPainTitle => 'Hat etwas wehgetan?';
 
   @override
-  String get stillSoreTitle => 'Still sore from last session?';
+  String get stillSoreTitle => 'Noch Muskelkater von der letzten Einheit?';
 
   @override
   String finalizationRetryMessage(String reason, String node, int attempt) {
@@ -2366,4 +2367,189 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionModeMobility => 'Mobilität';
+
+  @override
+  String get signInWithEmail => 'Mit E-Mail anmelden';
+
+  @override
+  String get createAccount => 'Konto erstellen';
+
+  @override
+  String get haveAuthLink => 'Ich habe einen Link aus einer E-Mail';
+
+  @override
+  String get emailLabel => 'E-Mail';
+
+  @override
+  String get passwordLabel => 'Passwort';
+
+  @override
+  String get confirmPasswordLabel => 'Passwort bestätigen';
+
+  @override
+  String get currentPasswordLabel => 'Aktuelles Passwort';
+
+  @override
+  String get newPasswordLabel => 'Neues Passwort';
+
+  @override
+  String get signInAction => 'Anmelden';
+
+  @override
+  String get forgotPassword => 'Passwort vergessen?';
+
+  @override
+  String get invalidCredentials => 'E-Mail oder Passwort nicht erkannt.';
+
+  @override
+  String get passwordLengthRule => '12 bis 128 Zeichen verwenden.';
+
+  @override
+  String get passwordMismatch => 'Passwörter stimmen nicht überein.';
+
+  @override
+  String get passwordEqualsEmail =>
+      'Das Passwort muss sich vom E-Mail-Namen unterscheiden.';
+
+  @override
+  String get invalidEmail => 'Gültige E-Mail-Adresse eingeben.';
+
+  @override
+  String get checkMailTitle => 'E-Mail prüfen';
+
+  @override
+  String get checkMailBody =>
+      'Wenn die Adresse E-Mails empfangen kann, ist eine Nachricht unterwegs. Öffnen Sie den Link darin.';
+
+  @override
+  String get resendEmail => 'Erneut senden';
+
+  @override
+  String get resendSent => 'Anfrage gesendet. Bitte einige Minuten warten.';
+
+  @override
+  String get resetPasswordTitle => 'Passwort zurücksetzen';
+
+  @override
+  String get sendResetLink => 'Link zum Zurücksetzen senden';
+
+  @override
+  String get backToSignIn => 'Zurück zur Anmeldung';
+
+  @override
+  String get verifyEmailTitle => 'E-Mail bestätigen';
+
+  @override
+  String get verifyEmailBody =>
+      'Tippen Sie auf die Schaltfläche, um die Adresse zu bestätigen und das Konto fertig zu erstellen.';
+
+  @override
+  String get verifyEmailAction => 'E-Mail bestätigen';
+
+  @override
+  String get verifyEmailDone => 'E-Mail bestätigt. Bitte anmelden.';
+
+  @override
+  String get alreadyRegisteredNotice =>
+      'Diese Adresse hat bereits ein Konto. Bitte anmelden.';
+
+  @override
+  String get resetLinkBody =>
+      'Neues Passwort wählen. Alle Sitzungen werden abgemeldet.';
+
+  @override
+  String get resetPasswordAction => 'Neues Passwort setzen';
+
+  @override
+  String get resetPasswordDone =>
+      'Passwort aktualisiert. Mit neuem Passwort anmelden.';
+
+  @override
+  String get authLinkInvalid =>
+      'Dieser Link ist ungültig oder abgelaufen. Neuen anfordern.';
+
+  @override
+  String get pasteLinkTitle => 'Link einfügen';
+
+  @override
+  String get pasteLinkHint => 'Link aus der E-Mail';
+
+  @override
+  String get pasteLinkAction => 'Link öffnen';
+
+  @override
+  String get pasteLinkInvalid =>
+      'Das sieht nicht nach einem Vigor-E-Mail-Link aus.';
+
+  @override
+  String get showPassword => 'Passwort anzeigen';
+
+  @override
+  String get hidePassword => 'Passwort ausblenden';
+
+  @override
+  String get accountSection => 'Konto';
+
+  @override
+  String get signInMethods => 'Anmeldemethoden';
+
+  @override
+  String get methodGoogle => 'Google';
+
+  @override
+  String get methodEmailPassword => 'E-Mail und Passwort';
+
+  @override
+  String get verifiedLabel => 'Bestätigt';
+
+  @override
+  String get noPasswordSet => 'Kein Passwort gesetzt';
+
+  @override
+  String get passwordSet => 'Passwort gesetzt';
+
+  @override
+  String get setPasswordAction => 'Passwort setzen';
+
+  @override
+  String get changePasswordAction => 'Passwort ändern';
+
+  @override
+  String get linkGoogleAction => 'Google verknüpfen';
+
+  @override
+  String get googleLinked => 'Google verknüpft.';
+
+  @override
+  String get linkDifferentEmailTitle => 'Andere E-Mail-Adresse';
+
+  @override
+  String linkDifferentEmailBody(String googleEmail, String accountEmail) {
+    return 'Das Google-Konto nutzt $googleEmail, dieses Konto nutzt $accountEmail. Trotzdem verknüpfen?';
+  }
+
+  @override
+  String get linkGoogleConflict =>
+      'Dieses Google-Konto ist mit einem anderen Konto verknüpft.';
+
+  @override
+  String get freshSignInRequired =>
+      'Bitte erneut anmelden und dann sofort das Passwort setzen.';
+
+  @override
+  String get passwordUpdated => 'Passwort aktualisiert.';
+
+  @override
+  String get genericAuthError =>
+      'Etwas ist schiefgelaufen. Bitte erneut versuchen.';
+
+  @override
+  String get identitiesLoadError =>
+      'Anmeldemethoden konnten nicht geladen werden.';
+
+  @override
+  String get retryAction => 'Erneut versuchen';
+
+  @override
+  String get linkGoogleConfirmAction => 'Trotzdem verknüpfen';
 }

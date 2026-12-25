@@ -292,11 +292,12 @@ void main() {
       }
     });
 
-    test('an untranslated locale falls back to English', () async {
+    test('a translated locale answers in its own language', () async {
       final fr = await AppLocalizations.delegate.load(const Locale('fr'));
       expect(
         readinessSummary(fr, 93, _goodMetrics()),
-        "You're ready to train today — recovery looks solid.",
+        "Vous êtes prêt à vous entraîner aujourd'hui : "
+        'la récupération est solide.',
       );
     });
   });

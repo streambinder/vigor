@@ -1,7 +1,7 @@
 // stub for web_only.dart — works on all platforms.
 // on web, delegates to the registered GoogleSignInPlugin via dynamic call
 // since conditional imports (dart.library.js_interop) don't resolve on web DDC.
-// on mobile, the kIsWeb guard in google_auth_screen prevents renderButton from being called.
+// on mobile, the kIsWeb guard in the auth screen prevents renderButton from being called.
 
 import 'package:flutter/widgets.dart';
 import 'package:google_sign_in_platform_interface/google_sign_in_platform_interface.dart';
@@ -34,8 +34,13 @@ class GSIButtonConfiguration {
 }
 
 enum GSIButtonType { standard, icon }
+
 enum GSIButtonTheme { outline, filledBlue, filledBlack }
+
 enum GSIButtonSize { large, medium, small }
+
 enum GSIButtonText { signinWith, signupWith, continueWith, signin }
+
 enum GSIButtonShape { rectangular, pill }
+
 enum GSIButtonLogoAlignment { left, center }

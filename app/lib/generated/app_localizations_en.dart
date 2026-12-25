@@ -2345,4 +2345,187 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionModeMobility => 'Mobility';
+
+  @override
+  String get signInWithEmail => 'Sign in with email';
+
+  @override
+  String get createAccount => 'Create account';
+
+  @override
+  String get haveAuthLink => 'I have a link from an email';
+
+  @override
+  String get emailLabel => 'Email';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get confirmPasswordLabel => 'Confirm password';
+
+  @override
+  String get currentPasswordLabel => 'Current password';
+
+  @override
+  String get newPasswordLabel => 'New password';
+
+  @override
+  String get signInAction => 'Sign in';
+
+  @override
+  String get forgotPassword => 'Forgot your password?';
+
+  @override
+  String get invalidCredentials => 'Email or password not recognized.';
+
+  @override
+  String get passwordLengthRule => 'Use 12 to 128 characters.';
+
+  @override
+  String get passwordMismatch => 'Passwords do not match.';
+
+  @override
+  String get passwordEqualsEmail =>
+      'Password must differ from your email name.';
+
+  @override
+  String get invalidEmail => 'Enter a valid email address.';
+
+  @override
+  String get checkMailTitle => 'Check your email';
+
+  @override
+  String get checkMailBody =>
+      'If the address can receive mail, a message is on its way. Open the link in it to continue.';
+
+  @override
+  String get resendEmail => 'Send again';
+
+  @override
+  String get resendSent =>
+      'Request sent. Wait a few minutes before asking again.';
+
+  @override
+  String get resetPasswordTitle => 'Reset password';
+
+  @override
+  String get sendResetLink => 'Send reset link';
+
+  @override
+  String get backToSignIn => 'Back to sign in';
+
+  @override
+  String get verifyEmailTitle => 'Verify your email';
+
+  @override
+  String get verifyEmailBody =>
+      'Tap the button to confirm this address and finish creating your account.';
+
+  @override
+  String get verifyEmailAction => 'Verify email';
+
+  @override
+  String get verifyEmailDone => 'Email verified. Sign in to continue.';
+
+  @override
+  String get alreadyRegisteredNotice =>
+      'This address already has an account. Sign in instead.';
+
+  @override
+  String get resetLinkBody =>
+      'Choose a new password. Every signed-in session will be signed out.';
+
+  @override
+  String get resetPasswordAction => 'Set new password';
+
+  @override
+  String get resetPasswordDone =>
+      'Password updated. Sign in with the new password.';
+
+  @override
+  String get authLinkInvalid =>
+      'This link is invalid or expired. Request a new one.';
+
+  @override
+  String get pasteLinkTitle => 'Paste the link';
+
+  @override
+  String get pasteLinkHint => 'Link from the email';
+
+  @override
+  String get pasteLinkAction => 'Open link';
+
+  @override
+  String get pasteLinkInvalid => 'That does not look like a Vigor email link.';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get accountSection => 'Account';
+
+  @override
+  String get signInMethods => 'Sign-in methods';
+
+  @override
+  String get methodGoogle => 'Google';
+
+  @override
+  String get methodEmailPassword => 'Email and password';
+
+  @override
+  String get verifiedLabel => 'Verified';
+
+  @override
+  String get noPasswordSet => 'No password set';
+
+  @override
+  String get passwordSet => 'Password set';
+
+  @override
+  String get setPasswordAction => 'Set password';
+
+  @override
+  String get changePasswordAction => 'Change password';
+
+  @override
+  String get linkGoogleAction => 'Link Google';
+
+  @override
+  String get googleLinked => 'Google linked.';
+
+  @override
+  String get linkDifferentEmailTitle => 'Different email address';
+
+  @override
+  String linkDifferentEmailBody(String googleEmail, String accountEmail) {
+    return 'The Google account uses $googleEmail, while this account uses $accountEmail. Link it anyway?';
+  }
+
+  @override
+  String get linkGoogleConflict =>
+      'That Google account is linked to another account.';
+
+  @override
+  String get freshSignInRequired =>
+      'Sign in again, then set your password right away.';
+
+  @override
+  String get passwordUpdated => 'Password updated.';
+
+  @override
+  String get genericAuthError => 'Something went wrong. Try again.';
+
+  @override
+  String get identitiesLoadError => 'Sign-in methods could not be loaded.';
+
+  @override
+  String get retryAction => 'Retry';
+
+  @override
+  String get linkGoogleConfirmAction => 'Link anyway';
 }

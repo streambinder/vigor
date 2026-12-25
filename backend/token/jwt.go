@@ -18,29 +18,49 @@ var jwtKey = []byte(os.Getenv("JWT_SECRET"))
 // Claims represents JWT token claims with user identification.
 type Claims struct {
 	UserID uuid.UUID `json:"user_id"`
+	// AuthTime is the sign-in time the session descends from.
+	// Refresh rotation preserves it. Zero means the session
+	// predates the claim and counts as not fresh.
+	AuthTime int64 `json:"auth_time,omitempty"`
 	jwt.RegisteredClaims
 }
 
-// GenerateTokens creates a new access and refresh token pair for a user.
+// GenerateTokens creates a new access and refresh token pair for a
+// fresh sign-in.
 func GenerateTokens(db *gorm.DB, userID uuid.UUID) (string, string, error) {
-	accessClaims := Claims{
+	return generateTokens(db, userID, time.Now())
+}
+
+func generateTokens(db *gorm.DB, userID uuid.UUID, authAt time.Time) (string, string, error) {
+	now := time.Now()
+	claims := Claims{
 		UserID: userID,
 		RegisteredClaims: jwt.RegisteredClaims{
-			ExpiresAt: jwt.NewNumericDate(time.Now().Add(2 * time.Hour)),
+			IssuedAt:  jwt.NewNumericDate(now),
+			ExpiresAt: jwt.NewNumericDate(now.Add(2 * time.Hour)),
 		},
 	}
-	accessToken := jwt.NewWithClaims(jwt.SigningMethodHS256, accessClaims)
+	var authenticatedAt *time.Time
+	if !authAt.IsZero() {
+		claims.AuthTime = authAt.Unix()
+		at := authAt
+		authenticatedAt = &at
+	}
+	accessToken := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
 	accessStr, err := accessToken.SignedString(jwtKey)
 	if err != nil {
 		return "", "", err
 	}
 
 	refreshStr := GenerateRandomString(64)
-	db.Create(&model.RefreshToken{
-		UserID:    userID,
-		Token:     refreshStr,
-		ExpiresAt: time.Now().Add(7 * 24 * time.Hour),
-	})
+	if err := db.Create(&model.RefreshToken{
+		UserID:          userID,
+		Token:           refreshStr,
+		ExpiresAt:       now.Add(7 * 24 * time.Hour),
+		AuthenticatedAt: authenticatedAt,
+	}).Error; err != nil {
+		return "", "", err
+	}
 
 	return accessStr, refreshStr, nil
 }
@@ -57,14 +77,31 @@ func RefreshTokens(db *gorm.DB, oldRefresh string) (string, string, error) {
 
 	// revoke old token
 	rt.Revoked = true
-	db.Save(&rt)
+	if err := db.Save(&rt).Error; err != nil {
+		return "", "", err
+	}
 
-	return GenerateTokens(db, rt.UserID)
+	var authAt time.Time
+	if rt.AuthenticatedAt != nil {
+		authAt = *rt.AuthenticatedAt
+	}
+	return generateTokens(db, rt.UserID, authAt)
 }
 
 // RevokeToken marks a refresh token as revoked in the database.
 func RevokeToken(db *gorm.DB, tokenStr string) error {
 	return db.Model(&model.RefreshToken{}).Where("token = ?", tokenStr).Update("revoked", true).Error
+}
+
+// RevokeAllRefreshTokens revokes every refresh token of a user,
+// except the named token when keepToken is not empty.
+func RevokeAllRefreshTokens(db *gorm.DB, userID uuid.UUID, keepToken string) error {
+	q := db.Model(&model.RefreshToken{}).
+		Where("user_id = ? AND revoked = false", userID)
+	if keepToken != "" {
+		q = q.Where("token <> ?", keepToken)
+	}
+	return q.Update("revoked", true).Error
 }
 
 // VerifyAccessToken validates an access token and extracts its claims.

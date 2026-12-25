@@ -696,19 +696,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get clone => 'Клонировать';
 
   @override
-  String get copySummary => 'Copy Summary';
+  String get copySummary => 'Копировать сводку';
 
   @override
-  String get summaryCopied => 'Summary copied to clipboard';
+  String get summaryCopied => 'Сводка скопирована в буфер обмена';
 
   @override
-  String get routineWarmup => 'Warmup';
+  String get routineWarmup => 'Разминка';
 
   @override
-  String get routineWork => 'Work';
+  String get routineWork => 'Работа';
 
   @override
-  String get routineCooldown => 'Cooldown';
+  String get routineCooldown => 'Заминка';
 
   @override
   String get share => 'Поделиться';
@@ -807,11 +807,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get customPromptOptional => 'Пользовательский Запрос (необязательно)';
 
   @override
-  String get defaultPrompt => 'Default Prompt';
+  String get defaultPrompt => 'Промпт по умолчанию';
 
   @override
   String get defaultPromptHint =>
-      'Standing guidance added to every generated training, e.g. avoid high-impact jumps';
+      'Постоянные указания для каждой сгенерированной тренировки, напр. избегать ударных прыжков';
 
   @override
   String get useDefaultPrompt => 'Использовать промпт профиля';
@@ -943,16 +943,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get actualDuration => 'Фактическая длительность (мин)';
 
   @override
-  String get performedValues => 'Performed values';
+  String get performedValues => 'Фактические значения';
 
   @override
-  String get notPerformed => 'Not performed';
+  String get notPerformed => 'Не выполнено';
 
   @override
-  String get repsLabel => 'Reps';
+  String get repsLabel => 'Повторения';
 
   @override
-  String get durationSecondsLabel => 'Duration (s)';
+  String get durationSecondsLabel => 'Длительность (с)';
 
   @override
   String get impossible => 'Не могу';
@@ -1772,52 +1772,53 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get readinessSummaryGreen =>
-      'You\'re ready to train today — recovery looks solid.';
+      'Вы готовы тренироваться сегодня — восстановление хорошее.';
 
   @override
   String readinessSummaryGreenDriver(String driver) {
-    return 'You\'re ready to train today, even though $driver.';
+    return 'Вы готовы тренироваться сегодня, хотя $driver.';
   }
 
   @override
   String get readinessSummaryYellow =>
-      'Take it easy today: recovery is not complete.';
+      'Сегодня занимайтесь спокойно: восстановление неполное.';
 
   @override
   String readinessSummaryYellowDriver(String driver) {
-    return 'Take it easy today: $driver.';
+    return 'Сегодня занимайтесь спокойно: $driver.';
   }
 
   @override
   String get readinessSummaryRed =>
-      'Better to rest today: recovery is not enough.';
+      'Сегодня лучше отдохнуть: восстановления недостаточно.';
 
   @override
   String readinessSummaryRedDriver(String driver) {
-    return 'Better to rest today: $driver.';
+    return 'Сегодня лучше отдохнуть: $driver.';
   }
 
   @override
-  String get readinessDriverSleepMild => 'sleep was a little short';
+  String get readinessDriverSleepMild => 'сон был немного коротким';
 
   @override
-  String get readinessDriverSleepStrong => 'you slept poorly';
+  String get readinessDriverSleepStrong => 'вы плохо спали';
 
   @override
-  String get readinessDriverHrvMild => 'heart rate variability is a little low';
+  String get readinessDriverHrvMild =>
+      'вариабельность сердечного ритма немного низкая';
 
   @override
-  String get readinessDriverHrvStrong => 'heart rate variability is low';
+  String get readinessDriverHrvStrong =>
+      'вариабельность сердечного ритма низкая';
 
   @override
-  String get readinessDriverRhrMild => 'resting heart rate is a little high';
+  String get readinessDriverRhrMild => 'пульс в покое немного высокий';
 
   @override
-  String get readinessDriverRhrStrong => 'resting heart rate is high';
+  String get readinessDriverRhrStrong => 'пульс в покое высокий';
 
   @override
-  String get readinessDriverLoad =>
-      'the load of the last few days was demanding';
+  String get readinessDriverLoad => 'нагрузка последних дней была высокой';
 
   @override
   String get healthInstallHcTitle => 'Требуется Health Connect';
@@ -2266,32 +2267,32 @@ class AppLocalizationsRu extends AppLocalizations {
   String get childTraining => 'Дочерняя тренировка';
 
   @override
-  String get gymPrompt => 'Gym Prompt';
+  String get gymPrompt => 'Промпт зала';
 
   @override
   String get gymPromptHint =>
-      'Standing guidance for this gym, e.g. start with 5 minutes on the treadmill';
+      'Постоянные указания для этого зала, напр. начинать с 5 минут на дорожке';
 
   @override
   String get useGymPrompt => 'Использовать промпт зала';
 
   @override
-  String get muscleChallengeTitle => 'How challenged was each muscle?';
+  String get muscleChallengeTitle => 'Насколько нагрузилась каждая мышца?';
 
   @override
-  String get muscleChallengeBarely => 'Barely';
+  String get muscleChallengeBarely => 'Слабо';
 
   @override
-  String get muscleChallengeRight => 'Just right';
+  String get muscleChallengeRight => 'В самый раз';
 
   @override
-  String get muscleChallengeLimit => 'At limit';
+  String get muscleChallengeLimit => 'На пределе';
 
   @override
-  String get jointPainTitle => 'Anything hurt?';
+  String get jointPainTitle => 'Что-нибудь болело?';
 
   @override
-  String get stillSoreTitle => 'Still sore from last session?';
+  String get stillSoreTitle => 'Ещё болит после прошлой тренировки?';
 
   @override
   String finalizationRetryMessage(String reason, String node, int attempt) {
@@ -2350,4 +2351,185 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sessionModeMobility => 'Мобильность';
+
+  @override
+  String get signInWithEmail => 'Войти по электронной почте';
+
+  @override
+  String get createAccount => 'Создать аккаунт';
+
+  @override
+  String get haveAuthLink => 'У меня есть ссылка из письма';
+
+  @override
+  String get emailLabel => 'Электронная почта';
+
+  @override
+  String get passwordLabel => 'Пароль';
+
+  @override
+  String get confirmPasswordLabel => 'Подтвердите пароль';
+
+  @override
+  String get currentPasswordLabel => 'Текущий пароль';
+
+  @override
+  String get newPasswordLabel => 'Новый пароль';
+
+  @override
+  String get signInAction => 'Войти';
+
+  @override
+  String get forgotPassword => 'Забыли пароль?';
+
+  @override
+  String get invalidCredentials =>
+      'Электронная почта или пароль не распознаны.';
+
+  @override
+  String get passwordLengthRule => 'Используйте от 12 до 128 символов.';
+
+  @override
+  String get passwordMismatch => 'Пароли не совпадают.';
+
+  @override
+  String get passwordEqualsEmail =>
+      'Пароль должен отличаться от имени в адресе почты.';
+
+  @override
+  String get invalidEmail => 'Введите действительный адрес почты.';
+
+  @override
+  String get checkMailTitle => 'Проверьте почту';
+
+  @override
+  String get checkMailBody =>
+      'Если адрес может получать почту, письмо уже в пути. Откройте ссылку в нём, чтобы продолжить.';
+
+  @override
+  String get resendEmail => 'Отправить снова';
+
+  @override
+  String get resendSent => 'Запрос отправлен. Подождите несколько минут.';
+
+  @override
+  String get resetPasswordTitle => 'Сброс пароля';
+
+  @override
+  String get sendResetLink => 'Отправить ссылку для сброса';
+
+  @override
+  String get backToSignIn => 'Назад ко входу';
+
+  @override
+  String get verifyEmailTitle => 'Подтвердите адрес почты';
+
+  @override
+  String get verifyEmailBody =>
+      'Нажмите кнопку, чтобы подтвердить адрес и завершить создание аккаунта.';
+
+  @override
+  String get verifyEmailAction => 'Подтвердить почту';
+
+  @override
+  String get verifyEmailDone => 'Адрес подтверждён. Войдите, чтобы продолжить.';
+
+  @override
+  String get alreadyRegisteredNotice =>
+      'У этого адреса уже есть аккаунт. Войдите.';
+
+  @override
+  String get resetLinkBody =>
+      'Выберите новый пароль. Все активные сессии будут завершены.';
+
+  @override
+  String get resetPasswordAction => 'Установить новый пароль';
+
+  @override
+  String get resetPasswordDone => 'Пароль обновлён. Войдите с новым паролем.';
+
+  @override
+  String get authLinkInvalid =>
+      'Эта ссылка недействительна или истекла. Запросите новую.';
+
+  @override
+  String get pasteLinkTitle => 'Вставьте ссылку';
+
+  @override
+  String get pasteLinkHint => 'Ссылка из письма';
+
+  @override
+  String get pasteLinkAction => 'Открыть ссылку';
+
+  @override
+  String get pasteLinkInvalid => 'Это не похоже на ссылку из письма Vigor.';
+
+  @override
+  String get showPassword => 'Показать пароль';
+
+  @override
+  String get hidePassword => 'Скрыть пароль';
+
+  @override
+  String get accountSection => 'Аккаунт';
+
+  @override
+  String get signInMethods => 'Способы входа';
+
+  @override
+  String get methodGoogle => 'Google';
+
+  @override
+  String get methodEmailPassword => 'Почта и пароль';
+
+  @override
+  String get verifiedLabel => 'Подтверждено';
+
+  @override
+  String get noPasswordSet => 'Пароль не задан';
+
+  @override
+  String get passwordSet => 'Пароль задан';
+
+  @override
+  String get setPasswordAction => 'Задать пароль';
+
+  @override
+  String get changePasswordAction => 'Изменить пароль';
+
+  @override
+  String get linkGoogleAction => 'Связать Google';
+
+  @override
+  String get googleLinked => 'Google связан.';
+
+  @override
+  String get linkDifferentEmailTitle => 'Другой адрес почты';
+
+  @override
+  String linkDifferentEmailBody(String googleEmail, String accountEmail) {
+    return 'Аккаунт Google использует $googleEmail, а этот аккаунт — $accountEmail. Связать всё равно?';
+  }
+
+  @override
+  String get linkGoogleConflict =>
+      'Этот аккаунт Google связан с другим аккаунтом.';
+
+  @override
+  String get freshSignInRequired => 'Войдите снова и сразу задайте пароль.';
+
+  @override
+  String get passwordUpdated => 'Пароль обновлён.';
+
+  @override
+  String get genericAuthError => 'Что-то пошло не так. Попробуйте снова.';
+
+  @override
+  String get identitiesLoadError => 'Не удалось загрузить способы входа.';
+
+  @override
+  String get retryAction => 'Повторить';
+
+  @override
+  String get linkGoogleConfirmAction => 'Связать всё равно';
 }

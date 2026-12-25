@@ -125,7 +125,7 @@ func TestOAuthUserinfoRoutesCoverage(t *testing.T) {
 	http.DefaultClient = &http.Client{Transport: scriptedTransport{
 		respond: func(req *http.Request) (*http.Response, error) {
 			if strings.Contains(req.URL.Path, "userinfo") {
-				return cannedResponse(http.StatusOK, `{"id":"g-123","email":"gina@example.com"}`), nil
+				return cannedResponse(http.StatusOK, `{"id":"g-123","email":"gina@example.com","verified_email":true}`), nil
 			}
 			return nil, errors.New("no certs")
 		},
@@ -141,7 +141,7 @@ func TestOAuthUserinfoRoutesCoverage(t *testing.T) {
 	http.DefaultClient = &http.Client{Transport: scriptedTransport{
 		respond: func(req *http.Request) (*http.Response, error) {
 			if strings.Contains(req.URL.Path, "userinfo") {
-				return cannedResponse(http.StatusOK, `{"id":"g-999","email":"linked@example.com"}`), nil
+				return cannedResponse(http.StatusOK, `{"id":"g-999","email":"linked@example.com","verified_email":true}`), nil
 			}
 			return nil, errors.New("no certs")
 		},

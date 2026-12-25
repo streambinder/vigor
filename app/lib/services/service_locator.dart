@@ -16,6 +16,7 @@ import 'progress_service.dart';
 import 'user_service.dart';
 import 'secure_storage_service.dart';
 import 'preferences_service.dart';
+import '../utils/auth_link.dart';
 import 'app_logger.dart';
 import 'health_data_service.dart';
 
@@ -38,13 +39,22 @@ class ServiceLocator extends ChangeNotifier {
   final ValueNotifier<List<Gym>?> gymsNotifier = ValueNotifier(null);
   final ValueNotifier<List<Training>?> trainingsNotifier = ValueNotifier(null);
   final ValueNotifier<bool> isCalibratingNotifier = ValueNotifier(false);
-  final ValueNotifier<Map<String, dynamic>?> healthDailyNotifier = ValueNotifier(null);
-  final ValueNotifier<Map<String, dynamic>?> readinessNotifier = ValueNotifier(null);
-  final ValueNotifier<List<FlowSession>?> flowSessionsNotifier = ValueNotifier(null);
+  final ValueNotifier<Map<String, dynamic>?> healthDailyNotifier =
+      ValueNotifier(null);
+  final ValueNotifier<Map<String, dynamic>?> readinessNotifier = ValueNotifier(
+    null,
+  );
+  final ValueNotifier<List<FlowSession>?> flowSessionsNotifier = ValueNotifier(
+    null,
+  );
 
   // pending share token to process after login completes
   String? pendingShareToken;
   bool pendingShareAutoClaim = false;
+
+  // pending verification/reset link; shown whatever the auth
+  // state once initialization settles
+  AuthLink? pendingAuthLink;
 
   // pre-loaded homepage data so splash can stay until ready
   Progress? initialProgress;
@@ -88,9 +98,9 @@ class ServiceLocator extends ChangeNotifier {
   }
 
   TrainingService get trainingService => _trainingService ??= TrainingService(
-        storageService: _storage,
-        emitEvent: emit,
-      );
+    storageService: _storage,
+    emitEvent: emit,
+  );
 
   ExercisePlayerService get exercisePlayerService =>
       _exercisePlayerService ??= ExercisePlayerService(
@@ -98,10 +108,8 @@ class ServiceLocator extends ChangeNotifier {
         prefs: _prefs,
       );
 
-  GymService get gymService => _gymService ??= GymService(
-        storageService: _storage,
-        emitEvent: emit,
-      );
+  GymService get gymService =>
+      _gymService ??= GymService(storageService: _storage, emitEvent: emit);
 
   ProgressService get progressService =>
       _progressService ??= ProgressService(storageService: _storage);
@@ -111,17 +119,18 @@ class ServiceLocator extends ChangeNotifier {
 
   HealthDataService? get healthDataService {
     if (_healthDataService != null) return _healthDataService;
-    _healthDataService = HealthDataService.create(prefs: _prefs, storage: _storage);
+    _healthDataService = HealthDataService.create(
+      prefs: _prefs,
+      storage: _storage,
+    );
     if (_healthDataService is HealthDataServiceMixin) {
       (_healthDataService as HealthDataServiceMixin).emitEvent = emit;
     }
     return _healthDataService;
   }
 
-  FlowService get flowService => _flowService ??= FlowService(
-        storageService: _storage,
-        emitEvent: emit,
-      );
+  FlowService get flowService =>
+      _flowService ??= FlowService(storageService: _storage, emitEvent: emit);
 
   Future<void> refreshGyms() async {
     if (_isRefreshingGyms) return;
@@ -233,7 +242,9 @@ class ServiceLocator extends ChangeNotifier {
       initialProgress = results[0].data as Progress?;
       _updateCalibrationState();
     }
-    if (results[1].isSuccess) initialWeeklyTarget = results[1].data as WeeklyTarget?;
+    if (results[1].isSuccess) {
+      initialWeeklyTarget = results[1].data as WeeklyTarget?;
+    }
     initialDataLoaded = true;
     // fire-and-forget health daily fetch — non-blocking
     trainingService.getHealthDaily().then((response) {
@@ -245,13 +256,19 @@ class ServiceLocator extends ChangeNotifier {
 
   void _updateCalibrationState() {
     if (initialProgress == null) return;
-    final muscles = ProgressService.parseMuscleProficiency(initialProgress!.muscleProficiency);
-    isCalibratingNotifier.value = muscles.values.any((mp) => mp.calibration < 100.0);
+    final muscles = ProgressService.parseMuscleProficiency(
+      initialProgress!.muscleProficiency,
+    );
+    isCalibratingNotifier.value = muscles.values.any(
+      (mp) => mp.calibration < 100.0,
+    );
   }
 
   /// Update calibration state from fresh progress data
   void updateCalibrationFromProgress(Map<String, MuscleProgress> muscles) {
-    isCalibratingNotifier.value = muscles.values.any((mp) => mp.calibration < 100.0);
+    isCalibratingNotifier.value = muscles.values.any(
+      (mp) => mp.calibration < 100.0,
+    );
   }
 
   /// Clear cached services (e.g., on logout)

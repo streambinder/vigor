@@ -11,24 +11,10 @@ import (
 )
 
 func initUser(app *fiber.App) {
-	app.Post("/register", postRegister)
 	app.Post("/unregister", middleware.Authorized(), postUnregister)
 	app.Get("/user", middleware.Authorized(), getUser)
 	app.Get("/users", middleware.Authorized(), getUsers)
 	app.Post("/user/update", middleware.Authorized(), postUserUpdate)
-}
-
-func postRegister(c *fiber.Ctx) error {
-	var req dto.PostRegisterRequest
-	if err := c.BodyParser(&req); err != nil {
-		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "cannot parse JSON"})
-	}
-
-	if err := service.Register(req.Email, req.Password); err != nil {
-		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": err.Error()})
-	}
-
-	return c.JSON(dto.PostRegisterResponse{Message: "user created"})
 }
 
 func postUnregister(c *fiber.Ctx) error {

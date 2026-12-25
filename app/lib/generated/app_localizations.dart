@@ -4493,6 +4493,348 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mobility'**
   String get sessionModeMobility;
+
+  /// No description provided for @signInWithEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with email'**
+  String get signInWithEmail;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get createAccount;
+
+  /// No description provided for @haveAuthLink.
+  ///
+  /// In en, this message translates to:
+  /// **'I have a link from an email'**
+  String get haveAuthLink;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get emailLabel;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get passwordLabel;
+
+  /// No description provided for @confirmPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get confirmPasswordLabel;
+
+  /// No description provided for @currentPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get currentPasswordLabel;
+
+  /// No description provided for @newPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get newPasswordLabel;
+
+  /// No description provided for @signInAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signInAction;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot your password?'**
+  String get forgotPassword;
+
+  /// No description provided for @invalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or password not recognized.'**
+  String get invalidCredentials;
+
+  /// No description provided for @passwordLengthRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 12 to 128 characters.'**
+  String get passwordLengthRule;
+
+  /// No description provided for @passwordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match.'**
+  String get passwordMismatch;
+
+  /// No description provided for @passwordEqualsEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must differ from your email name.'**
+  String get passwordEqualsEmail;
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get invalidEmail;
+
+  /// No description provided for @checkMailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email'**
+  String get checkMailTitle;
+
+  /// No description provided for @checkMailBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If the address can receive mail, a message is on its way. Open the link in it to continue.'**
+  String get checkMailBody;
+
+  /// No description provided for @resendEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get resendEmail;
+
+  /// No description provided for @resendSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. Wait a few minutes before asking again.'**
+  String get resendSent;
+
+  /// No description provided for @resetPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get resetPasswordTitle;
+
+  /// No description provided for @sendResetLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reset link'**
+  String get sendResetLink;
+
+  /// No description provided for @backToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get backToSignIn;
+
+  /// No description provided for @verifyEmailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your email'**
+  String get verifyEmailTitle;
+
+  /// No description provided for @verifyEmailBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the button to confirm this address and finish creating your account.'**
+  String get verifyEmailBody;
+
+  /// No description provided for @verifyEmailAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify email'**
+  String get verifyEmailAction;
+
+  /// No description provided for @verifyEmailDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Email verified. Sign in to continue.'**
+  String get verifyEmailDone;
+
+  /// No description provided for @alreadyRegisteredNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This address already has an account. Sign in instead.'**
+  String get alreadyRegisteredNotice;
+
+  /// No description provided for @resetLinkBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a new password. Every signed-in session will be signed out.'**
+  String get resetLinkBody;
+
+  /// No description provided for @resetPasswordAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Set new password'**
+  String get resetPasswordAction;
+
+  /// No description provided for @resetPasswordDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Password updated. Sign in with the new password.'**
+  String get resetPasswordDone;
+
+  /// No description provided for @authLinkInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This link is invalid or expired. Request a new one.'**
+  String get authLinkInvalid;
+
+  /// No description provided for @pasteLinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the link'**
+  String get pasteLinkTitle;
+
+  /// No description provided for @pasteLinkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Link from the email'**
+  String get pasteLinkHint;
+
+  /// No description provided for @pasteLinkAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open link'**
+  String get pasteLinkAction;
+
+  /// No description provided for @pasteLinkInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That does not look like a Vigor email link.'**
+  String get pasteLinkInvalid;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// No description provided for @accountSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get accountSection;
+
+  /// No description provided for @signInMethods.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in methods'**
+  String get signInMethods;
+
+  /// No description provided for @methodGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google'**
+  String get methodGoogle;
+
+  /// No description provided for @methodEmailPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Email and password'**
+  String get methodEmailPassword;
+
+  /// No description provided for @verifiedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get verifiedLabel;
+
+  /// No description provided for @noPasswordSet.
+  ///
+  /// In en, this message translates to:
+  /// **'No password set'**
+  String get noPasswordSet;
+
+  /// No description provided for @passwordSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Password set'**
+  String get passwordSet;
+
+  /// No description provided for @setPasswordAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Set password'**
+  String get setPasswordAction;
+
+  /// No description provided for @changePasswordAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get changePasswordAction;
+
+  /// No description provided for @linkGoogleAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Link Google'**
+  String get linkGoogleAction;
+
+  /// No description provided for @googleLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Google linked.'**
+  String get googleLinked;
+
+  /// No description provided for @linkDifferentEmailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Different email address'**
+  String get linkDifferentEmailTitle;
+
+  /// No description provided for @linkDifferentEmailBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The Google account uses {googleEmail}, while this account uses {accountEmail}. Link it anyway?'**
+  String linkDifferentEmailBody(String googleEmail, String accountEmail);
+
+  /// No description provided for @linkGoogleConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'That Google account is linked to another account.'**
+  String get linkGoogleConflict;
+
+  /// No description provided for @freshSignInRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again, then set your password right away.'**
+  String get freshSignInRequired;
+
+  /// No description provided for @passwordUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Password updated.'**
+  String get passwordUpdated;
+
+  /// No description provided for @genericAuthError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get genericAuthError;
+
+  /// No description provided for @identitiesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in methods could not be loaded.'**
+  String get identitiesLoadError;
+
+  /// No description provided for @retryAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retryAction;
+
+  /// No description provided for @linkGoogleConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Link anyway'**
+  String get linkGoogleConfirmAction;
 }
 
 class _AppLocalizationsDelegate

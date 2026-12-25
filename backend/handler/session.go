@@ -9,7 +9,10 @@ import (
 )
 
 func initSession(app *fiber.App) {
-	app.Post("/login", postLogin)
+	// Password login belongs to the gated email surface.
+	// Refresh and logout stay open: existing sessions and
+	// Google sign-in never depend on the flag.
+	app.Post("/login", emailAuthGate, postLogin)
 	app.Post("/refresh", postRefresh)
 	app.Post("/logout", postLogout)
 }
@@ -20,7 +23,7 @@ func postLogin(c *fiber.Ctx) error {
 		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "cannot parse JSON"})
 	}
 
-	accessToken, refreshToken, err := service.Login(req.Email, req.Password)
+	accessToken, refreshToken, err := service.Login(req.Email, req.Password, c.IP())
 	if err != nil {
 		return c.Status(http.StatusUnauthorized).JSON(fiber.Map{"error": "invalid credentials"})
 	}

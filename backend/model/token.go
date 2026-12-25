@@ -13,7 +13,10 @@ type RefreshToken struct {
 	Token     string    `gorm:"uniqueIndex;not null"`
 	ExpiresAt time.Time `gorm:"not null"`
 	Revoked   bool      `gorm:"default:false"`
-	CreatedAt time.Time
+	// AuthenticatedAt is the sign-in time the session descends from.
+	// Rotation preserves it. Null rows predate the column.
+	AuthenticatedAt *time.Time
+	CreatedAt       time.Time
 }
 
 func (RefreshToken) TableName() string {

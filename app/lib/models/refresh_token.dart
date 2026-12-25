@@ -17,6 +17,8 @@ class RefreshToken {
   final DateTime expiresAt;
   @JsonKey(name: 'revoked')
   final bool revoked;
+  @JsonKey(name: 'authenticated_at', toJson: _nullableDateTimeToJson)
+  final DateTime? authenticatedAt;
   @JsonKey(name: 'created_at', toJson: _dateTimeToJson)
   final DateTime createdAt;
 
@@ -26,6 +28,7 @@ class RefreshToken {
     required this.token,
     required this.expiresAt,
     required this.revoked,
+    this.authenticatedAt,
     required this.createdAt,
   });
 
@@ -34,4 +37,6 @@ class RefreshToken {
   Map<String, dynamic> toJson() => _$RefreshTokenToJson(this);
 
   static String _dateTimeToJson(DateTime dt) => dt.toUtc().toIso8601String();
+
+  static String? _nullableDateTimeToJson(DateTime? dt) => dt?.toUtc().toIso8601String();
 }

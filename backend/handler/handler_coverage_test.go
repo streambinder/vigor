@@ -14,6 +14,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/streambinder/vigor/database"
 	"github.com/streambinder/vigor/token"
+	"golang.org/x/crypto/bcrypt"
 	"gorm.io/gorm"
 )
 
@@ -67,24 +68,40 @@ func TestStatusAndSessionRoutesCoverage(t *testing.T) {
 	status, _ := doReq(t, app, http.MethodGet, "/status", nil, nil)
 	expectStatus(t, status, http.StatusOK, nil)
 
-	// register: bad JSON, success, duplicate
+	// register: bad JSON, then the generic answer. The kill
+	// switch keeps this route test off the network.
+	t.Setenv("MAIL_KILL_SWITCH", "1")
 	status, body := doReq(t, app, http.MethodPost, "/register", []byte("{"), nil)
 	expectStatus(t, status, http.StatusBadRequest, body)
 	status, body = doReq(t, app, http.MethodPost, "/register",
-		[]byte(`{"email":"routes@example.com","password":"supersecret"}`), nil)
+		[]byte(`{"email":"routes@example.com","password":"supersecret-password"}`), nil)
 	expectStatus(t, status, http.StatusOK, body)
 	status, body = doReq(t, app, http.MethodPost, "/register",
-		[]byte(`{"email":"routes@example.com","password":"supersecret"}`), nil)
-	expectStatus(t, status, http.StatusBadRequest, body)
+		[]byte(`{"email":"routes@example.com","password":"supersecret-password"}`), nil)
+	expectStatus(t, status, http.StatusOK, body)
 
-	// login: bad JSON, wrong password, success
+	// login: bad JSON, wrong password, success on a seeded
+	// verified account
+	routesID := seedHandlerUser(t, db, "routes@example.com", "")
+	hash, err := bcrypt.GenerateFromPassword([]byte("supersecret-password"), bcrypt.MinCost)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := db.Exec(`INSERT INTO identities (id, user_id, provider, password_hash) VALUES (?, ?, 'local', ?)`,
+		uuid.NewString(), routesID.String(), string(hash)).Error; err != nil {
+		t.Fatal(err)
+	}
+	if err := db.Exec(`UPDATE users SET email_verified_at = CURRENT_TIMESTAMP WHERE id = ?`,
+		routesID.String()).Error; err != nil {
+		t.Fatal(err)
+	}
 	status, body = doReq(t, app, http.MethodPost, "/login", []byte("{"), nil)
 	expectStatus(t, status, http.StatusBadRequest, body)
 	status, body = doReq(t, app, http.MethodPost, "/login",
 		[]byte(`{"email":"routes@example.com","password":"wrong-password"}`), nil)
 	expectStatus(t, status, http.StatusUnauthorized, body)
 	status, body = doReq(t, app, http.MethodPost, "/login",
-		[]byte(`{"email":"routes@example.com","password":"supersecret"}`), nil)
+		[]byte(`{"email":"routes@example.com","password":"supersecret-password"}`), nil)
 	expectStatus(t, status, http.StatusOK, body)
 	var tokens struct {
 		AccessToken  string `json:"access_token"`

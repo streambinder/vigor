@@ -11,29 +11,45 @@ import (
 
 func TestSessionCoverage(t *testing.T) {
 	db := setupCoverageDB(t)
+	sent := setMailEnv(t)
 
-	// Register: success, duplicate rejection, login roundtrip.
-	if err := Register("first@example.com", "secret-password"); err != nil {
+	// Register writes a pending row and sends one mail. No
+	// account exists before verification, and a duplicate
+	// registration inside the cooldown answers generically
+	// without a second mail.
+	if err := Register("first@example.com", "secret-password", "en", "192.0.2.1"); err != nil {
 		t.Fatalf("Register: %v", err)
 	}
-	if err := Register("first@example.com", "other-password"); err == nil {
-		t.Fatal("duplicate Register must fail")
+	if len(sent.messages) != 1 {
+		t.Fatalf("register mail count = %d, want 1", len(sent.messages))
 	}
-	access, refresh, err := Login("first@example.com", "secret-password")
+	if err := Register("first@example.com", "other-password", "en", "192.0.2.1"); err != nil {
+		t.Fatalf("duplicate Register must stay generic: %v", err)
+	}
+	if len(sent.messages) != 1 {
+		t.Fatalf("duplicate register sent mail: %d", len(sent.messages))
+	}
+	if _, _, err := Login("first@example.com", "secret-password", "192.0.2.1"); !errors.Is(err, ErrInvalidCredentials) {
+		t.Fatalf("Login before verification err = %v", err)
+	}
+	status, err := VerifyEmail(tokenFromLink(t, sent.messages[0].Link))
+	if err != nil || status != "verified" {
+		t.Fatalf("VerifyEmail = %q, %v", status, err)
+	}
+	access, refresh, err := Login("first@example.com", "secret-password", "192.0.2.1")
 	if err != nil || access == "" || refresh == "" {
 		t.Fatalf("Login = %q, %q, %v", access, refresh, err)
 	}
-	if _, _, err := Login("first@example.com", "wrong-password"); !errors.Is(err, ErrInvalidCredentials) {
+	if _, _, err := Login("first@example.com", "wrong-password", "192.0.2.1"); !errors.Is(err, ErrInvalidCredentials) {
 		t.Fatalf("Login wrong password err = %v", err)
 	}
-	if _, _, err := Login("ghost@example.com", "secret-password"); !errors.Is(err, ErrInvalidCredentials) {
+	if _, _, err := Login("ghost@example.com", "secret-password", "192.0.2.1"); !errors.Is(err, ErrInvalidCredentials) {
 		t.Fatalf("Login unknown email err = %v", err)
 	}
 
 	// a user without a local identity cannot log in
-	orphanID := seedCoverageUser(t, db, "orphan@example.com", "")
-	_ = orphanID
-	if _, _, err := Login("orphan@example.com", "secret-password"); !errors.Is(err, ErrInvalidCredentials) {
+	seedCoverageUser(t, db, "orphan@example.com", "")
+	if _, _, err := Login("orphan@example.com", "secret-password", "192.0.2.1"); !errors.Is(err, ErrInvalidCredentials) {
 		t.Fatalf("Login without identity err = %v", err)
 	}
 
@@ -68,7 +84,8 @@ func TestLoginSeededIdentityCoverage(t *testing.T) {
 		uuid.NewString(), userID.String(), string(hash)).Error; err != nil {
 		t.Fatalf("seed identity: %v", err)
 	}
-	access, _, err := Login("seeded@example.com", "hunter2")
+	markVerified(t, db, userID)
+	access, _, err := Login("seeded@example.com", "hunter2", "192.0.2.2")
 	if err != nil || access == "" {
 		t.Fatalf("Login seeded = %v", err)
 	}
@@ -78,7 +95,7 @@ func TestLoginSeededIdentityCoverage(t *testing.T) {
 		uuid.NewString(), otherID.String()).Error; err != nil {
 		t.Fatal(err)
 	}
-	if _, _, err := Login("oauth@example.com", "hunter2"); !errors.Is(err, ErrInvalidCredentials) {
+	if _, _, err := Login("oauth@example.com", "hunter2", "192.0.2.2"); !errors.Is(err, ErrInvalidCredentials) {
 		t.Fatalf("Login oauth-only err = %v", err)
 	}
 }
@@ -92,7 +109,8 @@ func TestUnregisterCoverage(t *testing.T) {
 		uuid.NewString(), userID.String(), string(hash)).Error; err != nil {
 		t.Fatal(err)
 	}
-	if _, _, err := Login("bye@example.com", "pw"); err != nil {
+	markVerified(t, db, userID)
+	if _, _, err := Login("bye@example.com", "pw", "192.0.2.3"); err != nil {
 		t.Fatalf("login before unregister: %v", err)
 	}
 	if err := db.Exec(`INSERT INTO proficiencies (id, user_id, training_id, muscle, value) VALUES (?, ?, ?, 'quads', 10)`,

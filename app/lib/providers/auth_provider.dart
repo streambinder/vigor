@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
+import '../dto/identity_info.dart';
 import '../models/user.dart';
 import '../services/app_event.dart';
 import '../services/app_logger.dart';
@@ -8,12 +11,7 @@ import '../services/health_data_service.dart';
 import '../services/secure_storage_service.dart';
 
 /// Authentication state
-enum AuthState {
-  initial,
-  authenticated,
-  unauthenticated,
-  loading,
-}
+enum AuthState { initial, authenticated, unauthenticated, loading }
 
 /// Authentication provider for managing auth state
 class AuthProvider with ChangeNotifier {
@@ -22,6 +20,7 @@ class AuthProvider with ChangeNotifier {
   AuthState _state = AuthState.initial;
   User? _currentUser;
   String? _errorMessage;
+  bool _emailAuthEnabled = false;
 
   /// event callback set by ServiceLocator after creation
   void Function(AppEvent)? emitEvent;
@@ -30,10 +29,8 @@ class AuthProvider with ChangeNotifier {
   /// height/weight back to the health platform on profile update
   HealthDataService? healthDataService;
 
-  AuthProvider({
-    AuthService? authService,
-    SecureStorageService? storage,
-  }) : _authService = authService ?? AuthService(storageService: storage);
+  AuthProvider({AuthService? authService, SecureStorageService? storage})
+    : _authService = authService ?? AuthService(storageService: storage);
 
   // Getters
   AuthState get state => _state;
@@ -42,11 +39,29 @@ class AuthProvider with ChangeNotifier {
   bool get isAuthenticated => _state == AuthState.authenticated;
   bool get isLoading => _state == AuthState.loading;
 
+  /// Whether the backend instance exposes the email surface.
+  /// False until the config answer proves otherwise, so the
+  /// interface is Google-only by default.
+  bool get emailAuthEnabled => _emailAuthEnabled;
+
+  /// Refreshes [emailAuthEnabled] from the backend config.
+  /// Screens call it on entry, so turning the flag on reaches
+  /// an open app at the next screen.
+  Future<void> loadEmailAuthConfig() async {
+    final enabled = await _authService.emailAuthEnabled();
+    if (enabled != _emailAuthEnabled) {
+      _emailAuthEnabled = enabled;
+      notifyListeners();
+    }
+  }
+
   /// Initialize authentication state
   /// Checks if user has stored tokens and attempts to refresh them
   Future<void> initialize() async {
     _setState(AuthState.loading);
     _errorMessage = null;
+    // The flag never blocks session restore or Google sign-in.
+    unawaited(loadEmailAuthConfig());
 
     try {
       final hasTokens = await _authService.isAuthenticated();
@@ -76,9 +91,7 @@ class AuthProvider with ChangeNotifier {
   }
 
   /// Login with Google ID token
-  Future<bool> loginWithGoogle({
-    required String idToken,
-  }) async {
+  Future<bool> loginWithGoogle({required String idToken}) async {
     _setState(AuthState.loading);
     _errorMessage = null;
 
@@ -87,15 +100,15 @@ class AuthProvider with ChangeNotifier {
       AppLogger.debug('[AuthProvider] clearing stale tokens before login');
       await _authService.clearTokens();
 
-      final response = await _authService.loginWithGoogle(
-        idToken: idToken,
-      );
+      final response = await _authService.loginWithGoogle(idToken: idToken);
 
       if (response.isSuccess) {
         // Load user data using the access token we just received
         // This avoids reading from storage immediately after writing (web timing issue)
         final accessToken = response.data?.accessToken;
-        AppLogger.debug('[AuthProvider] using token from response for getCurrentUser (len=${accessToken?.length ?? 0})');
+        AppLogger.debug(
+          '[AuthProvider] using token from response for getCurrentUser (len=${accessToken?.length ?? 0})',
+        );
 
         final userResponse = await _authService.getCurrentUser(
           useToken: accessToken,
@@ -104,12 +117,16 @@ class AuthProvider with ChangeNotifier {
         if (userResponse.isSuccess && userResponse.data != null) {
           _currentUser = userResponse.data;
           _setState(AuthState.authenticated);
-          AppLogger.info('[AuthProvider] login successful: user=${_currentUser?.email}');
+          AppLogger.info(
+            '[AuthProvider] login successful: user=${_currentUser?.email}',
+          );
           return true;
         } else {
           _errorMessage = 'Failed to load user data: ${userResponse.error}';
           _setState(AuthState.unauthenticated);
-          AppLogger.error('[AuthProvider] failed to load user after login: ${userResponse.error}');
+          AppLogger.error(
+            '[AuthProvider] failed to load user after login: ${userResponse.error}',
+          );
           return false;
         }
       } else {
@@ -124,6 +141,146 @@ class AuthProvider with ChangeNotifier {
       AppLogger.error('[AuthProvider] exception during login', e);
       return false;
     }
+  }
+
+  /// Login with email and password.
+  Future<AuthFlowResult> loginWithEmail({
+    required String email,
+    required String password,
+  }) async {
+    _errorMessage = null;
+    try {
+      await _authService.clearTokens();
+      final response = await _authService.loginWithEmail(
+        email: email,
+        password: password,
+      );
+      if (!response.isSuccess) {
+        _setState(AuthState.unauthenticated);
+        return AuthFlowResult.invalidCredentials;
+      }
+      final userResponse = await _authService.getCurrentUser(
+        useToken: response.data?.accessToken,
+      );
+      if (userResponse.isSuccess && userResponse.data != null) {
+        _currentUser = userResponse.data;
+        _setState(AuthState.authenticated);
+        return AuthFlowResult.ok;
+      }
+      _setState(AuthState.unauthenticated);
+      return AuthFlowResult.error;
+    } catch (e) {
+      AppLogger.error('[AuthProvider] email login exception', e);
+      _setState(AuthState.unauthenticated);
+      return AuthFlowResult.error;
+    }
+  }
+
+  /// Pending registration. Generic by design: ok means the
+  /// request was accepted, whatever the address state.
+  Future<AuthFlowResult> register({
+    required String email,
+    required String password,
+    required String language,
+  }) async {
+    final response = await _authService.register(
+      email: email,
+      password: password,
+      language: language,
+    );
+    return _mailResult(response.statusCode, response.isSuccess);
+  }
+
+  Future<AuthFlowResult> resendVerification({required String email}) async {
+    final response = await _authService.resendVerification(email: email);
+    return _mailResult(response.statusCode, response.isSuccess);
+  }
+
+  Future<AuthFlowResult> requestPasswordReset({required String email}) async {
+    final response = await _authService.requestPasswordReset(email: email);
+    return _mailResult(response.statusCode, response.isSuccess);
+  }
+
+  AuthFlowResult _mailResult(int statusCode, bool isSuccess) {
+    if (isSuccess) return AuthFlowResult.ok;
+    if (statusCode == 400) return AuthFlowResult.invalidInput;
+    return AuthFlowResult.error;
+  }
+
+  /// Confirms a verification link. Does not sign in.
+  Future<AuthFlowResult> verifyEmail({required String token}) async {
+    final response = await _authService.verifyEmail(token: token);
+    if (response.isSuccess) {
+      return response.data == 'already_registered'
+          ? AuthFlowResult.alreadyRegistered
+          : AuthFlowResult.ok;
+    }
+    if (response.statusCode == 400) return AuthFlowResult.invalidLink;
+    return AuthFlowResult.error;
+  }
+
+  /// Confirms a reset link. On success the local session is
+  /// cleared: the server revoked every refresh token.
+  Future<AuthFlowResult> resetPassword({
+    required String token,
+    required String password,
+  }) async {
+    final response = await _authService.resetPassword(
+      token: token,
+      password: password,
+    );
+    if (response.isSuccess) {
+      await _authService.clearTokens();
+      _currentUser = null;
+      _setState(AuthState.unauthenticated);
+      return AuthFlowResult.ok;
+    }
+    if (response.statusCode == 400) return AuthFlowResult.invalidLink;
+    return AuthFlowResult.error;
+  }
+
+  /// Linked sign-in methods, or null when loading failed.
+  Future<List<IdentityInfo>?> getIdentities() async {
+    final response = await _authService.getIdentities();
+    return response.isSuccess ? response.data : null;
+  }
+
+  Future<AuthFlowResult> setPassword({
+    String? currentPassword,
+    required String newPassword,
+  }) async {
+    final response = await _authService.setPassword(
+      currentPassword: currentPassword,
+      newPassword: newPassword,
+    );
+    if (response.isSuccess) return AuthFlowResult.ok;
+    return switch (response.statusCode) {
+      400 => AuthFlowResult.invalidInput,
+      401 => AuthFlowResult.invalidCredentials,
+      403 => AuthFlowResult.freshSignInRequired,
+      _ => AuthFlowResult.error,
+    };
+  }
+
+  /// Links Google to the signed-in user without touching auth
+  /// state. Confirmation-required carries the Google email.
+  Future<LinkGoogleResult> linkGoogle({
+    required String idToken,
+    bool confirmDifferent = false,
+  }) async {
+    final response = await _authService.linkGoogle(
+      idToken: idToken,
+      confirmDifferent: confirmDifferent,
+    );
+    if (response.isSuccess) return const LinkGoogleResult.linked();
+    final data = response.data;
+    if (response.statusCode == 409 &&
+        data != null &&
+        data.status == 'confirmation_required') {
+      return LinkGoogleResult.confirmationRequired(data.googleEmail ?? '');
+    }
+    if (response.statusCode == 409) return const LinkGoogleResult.conflict();
+    return const LinkGoogleResult.error();
   }
 
   /// Logout user
@@ -206,10 +363,17 @@ class AuthProvider with ChangeNotifier {
         emitEvent?.call(ProfileUpdated());
 
         // write changed height/weight to health platform (fire-and-forget)
-        final changedHeight = height != null && height != prevHeight ? height : null;
-        final changedWeight = weight != null && weight != prevWeight ? weight : null;
+        final changedHeight = height != null && height != prevHeight
+            ? height
+            : null;
+        final changedWeight = weight != null && weight != prevWeight
+            ? weight
+            : null;
         if (changedHeight != null || changedWeight != null) {
-          healthDataService?.writeBodyMetrics(height: changedHeight, weight: changedWeight);
+          healthDataService?.writeBodyMetrics(
+            height: changedHeight,
+            weight: changedWeight,
+          );
         }
 
         return true;
@@ -259,3 +423,37 @@ class AuthProvider with ChangeNotifier {
     notifyListeners();
   }
 }
+
+/// Outcome classes for email authentication flows.
+enum AuthFlowResult {
+  ok,
+  invalidCredentials,
+  invalidInput,
+  invalidLink,
+  alreadyRegistered,
+  freshSignInRequired,
+  error,
+}
+
+/// Outcome of an explicit Google link attempt.
+class LinkGoogleResult {
+  final LinkGoogleOutcome outcome;
+  final String googleEmail;
+
+  const LinkGoogleResult.linked()
+    : outcome = LinkGoogleOutcome.linked,
+      googleEmail = '';
+
+  const LinkGoogleResult.confirmationRequired(this.googleEmail)
+    : outcome = LinkGoogleOutcome.confirmationRequired;
+
+  const LinkGoogleResult.conflict()
+    : outcome = LinkGoogleOutcome.conflict,
+      googleEmail = '';
+
+  const LinkGoogleResult.error()
+    : outcome = LinkGoogleOutcome.error,
+      googleEmail = '';
+}
+
+enum LinkGoogleOutcome { linked, confirmationRequired, conflict, error }

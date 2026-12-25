@@ -10,6 +10,8 @@ import (
 type User struct {
 	ID    uuid.UUID `gorm:"type:uuid;default:gen_random_uuid();primaryKey" json:"id"`
 	Email string    `gorm:"uniqueIndex;not null" json:"email"`
+	// EmailVerifiedAt is null until the address is verified.
+	EmailVerifiedAt *time.Time `json:"-"`
 
 	CreatedAt time.Time `gorm:"type:timestamptz;default:now()" json:"-"`
 	UpdatedAt time.Time `gorm:"type:timestamptz;default:now()" json:"-"`

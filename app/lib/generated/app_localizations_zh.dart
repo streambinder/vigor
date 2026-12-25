@@ -683,19 +683,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get clone => '克隆';
 
   @override
-  String get copySummary => 'Copy Summary';
+  String get copySummary => '复制摘要';
 
   @override
-  String get summaryCopied => 'Summary copied to clipboard';
+  String get summaryCopied => '摘要已复制到剪贴板';
 
   @override
-  String get routineWarmup => 'Warmup';
+  String get routineWarmup => '热身';
 
   @override
-  String get routineWork => 'Work';
+  String get routineWork => '正式';
 
   @override
-  String get routineCooldown => 'Cooldown';
+  String get routineCooldown => '放松';
 
   @override
   String get share => '分享';
@@ -794,11 +794,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get customPromptOptional => '自定义提示（可选）';
 
   @override
-  String get defaultPrompt => 'Default Prompt';
+  String get defaultPrompt => '默认提示';
 
   @override
-  String get defaultPromptHint =>
-      'Standing guidance added to every generated training, e.g. avoid high-impact jumps';
+  String get defaultPromptHint => '添加到每次生成训练的固定指导，例如避免高冲击跳跃';
 
   @override
   String get useDefaultPrompt => '使用个人资料提示';
@@ -926,16 +925,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get actualDuration => '实际时长（分钟）';
 
   @override
-  String get performedValues => 'Performed values';
+  String get performedValues => '实际值';
 
   @override
-  String get notPerformed => 'Not performed';
+  String get notPerformed => '未完成';
 
   @override
-  String get repsLabel => 'Reps';
+  String get repsLabel => '次数';
 
   @override
-  String get durationSecondsLabel => 'Duration (s)';
+  String get durationSecondsLabel => '时长（秒）';
 
   @override
   String get impossible => '做不到';
@@ -1735,53 +1734,49 @@ class AppLocalizationsZh extends AppLocalizations {
   String get readinessLast7Days => '最近7天';
 
   @override
-  String get readinessSummaryGreen =>
-      'You\'re ready to train today — recovery looks solid.';
+  String get readinessSummaryGreen => '您今天可以训练——恢复状态良好。';
 
   @override
   String readinessSummaryGreenDriver(String driver) {
-    return 'You\'re ready to train today, even though $driver.';
+    return '您今天可以训练，尽管$driver。';
   }
 
   @override
-  String get readinessSummaryYellow =>
-      'Take it easy today: recovery is not complete.';
+  String get readinessSummaryYellow => '今天轻松一点：恢复尚未完成。';
 
   @override
   String readinessSummaryYellowDriver(String driver) {
-    return 'Take it easy today: $driver.';
+    return '今天轻松一点：$driver。';
   }
 
   @override
-  String get readinessSummaryRed =>
-      'Better to rest today: recovery is not enough.';
+  String get readinessSummaryRed => '今天最好休息：恢复不足。';
 
   @override
   String readinessSummaryRedDriver(String driver) {
-    return 'Better to rest today: $driver.';
+    return '今天最好休息：$driver。';
   }
 
   @override
-  String get readinessDriverSleepMild => 'sleep was a little short';
+  String get readinessDriverSleepMild => '睡眠略短';
 
   @override
-  String get readinessDriverSleepStrong => 'you slept poorly';
+  String get readinessDriverSleepStrong => '睡眠质量差';
 
   @override
-  String get readinessDriverHrvMild => 'heart rate variability is a little low';
+  String get readinessDriverHrvMild => '心率变异性略低';
 
   @override
-  String get readinessDriverHrvStrong => 'heart rate variability is low';
+  String get readinessDriverHrvStrong => '心率变异性低';
 
   @override
-  String get readinessDriverRhrMild => 'resting heart rate is a little high';
+  String get readinessDriverRhrMild => '静息心率略高';
 
   @override
-  String get readinessDriverRhrStrong => 'resting heart rate is high';
+  String get readinessDriverRhrStrong => '静息心率高';
 
   @override
-  String get readinessDriverLoad =>
-      'the load of the last few days was demanding';
+  String get readinessDriverLoad => '最近几天的负荷较重';
 
   @override
   String get healthInstallHcTitle => '需要Health Connect';
@@ -2222,32 +2217,31 @@ class AppLocalizationsZh extends AppLocalizations {
   String get childTraining => '子训练';
 
   @override
-  String get gymPrompt => 'Gym Prompt';
+  String get gymPrompt => '健身房提示';
 
   @override
-  String get gymPromptHint =>
-      'Standing guidance for this gym, e.g. start with 5 minutes on the treadmill';
+  String get gymPromptHint => '此健身房的固定指导，例如先在跑步机上走 5 分钟';
 
   @override
   String get useGymPrompt => '使用健身房提示';
 
   @override
-  String get muscleChallengeTitle => 'How challenged was each muscle?';
+  String get muscleChallengeTitle => '每块肌肉的挑战程度如何？';
 
   @override
-  String get muscleChallengeBarely => 'Barely';
+  String get muscleChallengeBarely => '轻微';
 
   @override
-  String get muscleChallengeRight => 'Just right';
+  String get muscleChallengeRight => '刚刚好';
 
   @override
-  String get muscleChallengeLimit => 'At limit';
+  String get muscleChallengeLimit => '到极限';
 
   @override
-  String get jointPainTitle => 'Anything hurt?';
+  String get jointPainTitle => '有什么不舒服吗？';
 
   @override
-  String get stillSoreTitle => 'Still sore from last session?';
+  String get stillSoreTitle => '上次训练后还酸痛吗？';
 
   @override
   String finalizationRetryMessage(String reason, String node, int attempt) {
@@ -2301,4 +2295,177 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sessionModeMobility => '灵活性';
+
+  @override
+  String get signInWithEmail => '使用邮箱登录';
+
+  @override
+  String get createAccount => '创建账户';
+
+  @override
+  String get haveAuthLink => '我有邮件中的链接';
+
+  @override
+  String get emailLabel => '邮箱';
+
+  @override
+  String get passwordLabel => '密码';
+
+  @override
+  String get confirmPasswordLabel => '确认密码';
+
+  @override
+  String get currentPasswordLabel => '当前密码';
+
+  @override
+  String get newPasswordLabel => '新密码';
+
+  @override
+  String get signInAction => '登录';
+
+  @override
+  String get forgotPassword => '忘记密码？';
+
+  @override
+  String get invalidCredentials => '邮箱或密码不正确。';
+
+  @override
+  String get passwordLengthRule => '请使用 12 到 128 个字符。';
+
+  @override
+  String get passwordMismatch => '两次密码不一致。';
+
+  @override
+  String get passwordEqualsEmail => '密码不能与邮箱名称相同。';
+
+  @override
+  String get invalidEmail => '请输入有效的邮箱地址。';
+
+  @override
+  String get checkMailTitle => '查看您的邮箱';
+
+  @override
+  String get checkMailBody => '如果该地址可以接收邮件，邮件正在发送中。打开其中的链接继续。';
+
+  @override
+  String get resendEmail => '重新发送';
+
+  @override
+  String get resendSent => '请求已发送。请等待几分钟再重试。';
+
+  @override
+  String get resetPasswordTitle => '重置密码';
+
+  @override
+  String get sendResetLink => '发送重置链接';
+
+  @override
+  String get backToSignIn => '返回登录';
+
+  @override
+  String get verifyEmailTitle => '验证您的邮箱';
+
+  @override
+  String get verifyEmailBody => '点击按钮确认此地址并完成账户创建。';
+
+  @override
+  String get verifyEmailAction => '验证邮箱';
+
+  @override
+  String get verifyEmailDone => '邮箱已验证。登录以继续。';
+
+  @override
+  String get alreadyRegisteredNotice => '此地址已有账户。请直接登录。';
+
+  @override
+  String get resetLinkBody => '选择新密码。所有登录会话都将退出。';
+
+  @override
+  String get resetPasswordAction => '设置新密码';
+
+  @override
+  String get resetPasswordDone => '密码已更新。使用新密码登录。';
+
+  @override
+  String get authLinkInvalid => '此链接无效或已过期。请重新申请。';
+
+  @override
+  String get pasteLinkTitle => '粘贴链接';
+
+  @override
+  String get pasteLinkHint => '邮件中的链接';
+
+  @override
+  String get pasteLinkAction => '打开链接';
+
+  @override
+  String get pasteLinkInvalid => '这看起来不像 Vigor 邮件链接。';
+
+  @override
+  String get showPassword => '显示密码';
+
+  @override
+  String get hidePassword => '隐藏密码';
+
+  @override
+  String get accountSection => '账户';
+
+  @override
+  String get signInMethods => '登录方式';
+
+  @override
+  String get methodGoogle => 'Google';
+
+  @override
+  String get methodEmailPassword => '邮箱和密码';
+
+  @override
+  String get verifiedLabel => '已验证';
+
+  @override
+  String get noPasswordSet => '未设置密码';
+
+  @override
+  String get passwordSet => '已设置密码';
+
+  @override
+  String get setPasswordAction => '设置密码';
+
+  @override
+  String get changePasswordAction => '更改密码';
+
+  @override
+  String get linkGoogleAction => '关联 Google';
+
+  @override
+  String get googleLinked => 'Google 已关联。';
+
+  @override
+  String get linkDifferentEmailTitle => '邮箱地址不同';
+
+  @override
+  String linkDifferentEmailBody(String googleEmail, String accountEmail) {
+    return 'Google 账户使用 $googleEmail，而此账户使用 $accountEmail。仍要关联吗？';
+  }
+
+  @override
+  String get linkGoogleConflict => '该 Google 账户已关联其他账户。';
+
+  @override
+  String get freshSignInRequired => '请重新登录，然后立即设置密码。';
+
+  @override
+  String get passwordUpdated => '密码已更新。';
+
+  @override
+  String get genericAuthError => '出错了。请重试。';
+
+  @override
+  String get identitiesLoadError => '无法加载登录方式。';
+
+  @override
+  String get retryAction => '重试';
+
+  @override
+  String get linkGoogleConfirmAction => '仍要关联';
 }
