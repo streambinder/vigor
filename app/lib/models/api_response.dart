@@ -27,8 +27,9 @@ class ApiResponse<T> {
     );
   }
 
-  factory ApiResponse.error(String error, int statusCode) {
+  factory ApiResponse.error(String error, int statusCode, {T? data}) {
     return ApiResponse(
+      data: data,
       error: error,
       statusCode: statusCode,
       isSuccess: false,
@@ -36,10 +37,6 @@ class ApiResponse<T> {
   }
 
   factory ApiResponse.networkError(String message) {
-    return ApiResponse(
-      error: message,
-      statusCode: 0,
-      isSuccess: false,
-    );
+    return ApiResponse(error: message, statusCode: 0, isSuccess: false);
   }
 }

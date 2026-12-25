@@ -10,10 +10,12 @@ import (
 // A user can have multiple identities (local password, Google OAuth, Apple OAuth, etc.)
 type Identity struct {
 	ID             uuid.UUID `gorm:"type:uuid;default:gen_random_uuid();primaryKey" json:"id"`
-	UserID         uuid.UUID `gorm:"type:uuid;not null;index" json:"user_id"`
-	Provider       string    `gorm:"not null;index" json:"provider"` // local, google, apple
-	ProviderUserID string    `gorm:"index" json:"provider_user_id"`  // Unique ID from OAuth provider (null for local)
-	PasswordHash   string    `gorm:"" json:"-"`                      // Password hash for local auth (null for OAuth)
+	UserID         uuid.UUID `gorm:"type:uuid;not null;uniqueIndex:idx_identity_user_provider" json:"user_id"`
+	Provider       string    `gorm:"not null;uniqueIndex:idx_identity_user_provider;uniqueIndex:idx_identity_provider_subject,where:provider_user_id <> ''" json:"provider"` // local, google
+	ProviderUserID string    `gorm:"uniqueIndex:idx_identity_provider_subject,where:provider_user_id <> ''" json:"-"`                                                        // Subject from the OAuth provider, empty for local
+	PasswordHash   string    `gorm:"" json:"-"`                                                                                                                              // Password hash for local auth, empty for OAuth
+	// EmailVerifiedAt records when this identity proved the address.
+	EmailVerifiedAt *time.Time `json:"-"`
 
 	CreatedAt time.Time `json:"created_at"`
 	UpdatedAt time.Time `json:"updated_at"`

@@ -26,6 +26,7 @@ func setupTestDB(t *testing.T) *gorm.DB {
 		`CREATE TABLE users (
 			id TEXT PRIMARY KEY,
 			email TEXT NOT NULL UNIQUE,
+			email_verified_at DATETIME,
 			created_at DATETIME,
 			updated_at DATETIME
 		)`,
@@ -51,6 +52,7 @@ func setupTestDB(t *testing.T) *gorm.DB {
 			token TEXT NOT NULL UNIQUE,
 			expires_at DATETIME NOT NULL,
 			revoked INTEGER DEFAULT 0,
+			authenticated_at DATETIME,
 			created_at DATETIME,
 			FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 		)`,
@@ -383,5 +385,120 @@ func TestGenerateRandomString(t *testing.T) {
 		if !found {
 			t.Errorf("Found invalid character in generated string: %c", c)
 		}
+	}
+}
+
+func TestRevokeAllRefreshTokens(t *testing.T) {
+	db := setupTestDB(t)
+	userID := uuid.New()
+	otherID := uuid.New()
+	_, keep, err := GenerateTokens(db, userID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, drop, err := GenerateTokens(db, userID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, other, err := GenerateTokens(db, otherID)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if err := RevokeAllRefreshTokens(db, userID, keep); err != nil {
+		t.Fatal(err)
+	}
+	revoked := func(tokenStr string) bool {
+		var rt model.RefreshToken
+		if err := db.First(&rt, "token = ?", tokenStr).Error; err != nil {
+			t.Fatal(err)
+		}
+		return rt.Revoked
+	}
+	if revoked(keep) || !revoked(drop) || revoked(other) {
+		t.Fatal("revoke-all kept the wrong tokens")
+	}
+
+	// Empty keep token revokes everything of the user.
+	if err := RevokeAllRefreshTokens(db, userID, ""); err != nil {
+		t.Fatal(err)
+	}
+	if !revoked(keep) || revoked(other) {
+		t.Fatal("revoke-all without keep failed")
+	}
+}
+
+func TestRefreshPreservesAuthTime(t *testing.T) {
+	db := setupTestDB(t)
+	userID := uuid.New()
+	access, refresh, err := GenerateTokens(db, userID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	claims, err := VerifyAccessToken(access)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if claims.AuthTime == 0 {
+		t.Fatal("fresh sign-in carries no auth_time")
+	}
+
+	// Backdate the stored authentication time: rotation must
+	// preserve it, never refresh it.
+	old := time.Now().Add(-time.Hour)
+	// The harness table has no uuid default; give the row an
+	// ID so rotation updates instead of inserting.
+	if err := db.Model(&model.RefreshToken{}).
+		Where("token = ?", refresh).
+		Updates(map[string]any{
+			"id": uuid.New(), "authenticated_at": old,
+		}).Error; err != nil {
+		t.Fatal(err)
+	}
+	access2, _, err := RefreshTokens(db, refresh)
+	if err != nil {
+		t.Fatal(err)
+	}
+	claims2, err := VerifyAccessToken(access2)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if claims2.AuthTime != old.Unix() {
+		t.Fatalf("auth_time = %d, want %d", claims2.AuthTime, old.Unix())
+	}
+}
+
+func TestRefreshLegacyTokenHasNoAuthTime(t *testing.T) {
+	db := setupTestDB(t)
+	userID := uuid.New()
+	legacy := model.RefreshToken{
+		ID:        uuid.New(),
+		UserID:    userID,
+		Token:     "legacy-refresh-token",
+		ExpiresAt: time.Now().Add(time.Hour),
+	}
+	if err := db.Create(&legacy).Error; err != nil {
+		t.Fatal(err)
+	}
+	access, _, err := RefreshTokens(db, "legacy-refresh-token")
+	if err != nil {
+		t.Fatal(err)
+	}
+	claims, err := VerifyAccessToken(access)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if claims.AuthTime != 0 {
+		t.Fatalf("legacy auth_time = %d, want 0", claims.AuthTime)
+	}
+}
+
+func TestGenerateTokensStoreError(t *testing.T) {
+	db := setupTestDB(t)
+	if err := db.Exec(`DROP TABLE tokens`).Error; err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := GenerateTokens(db, uuid.New()); err == nil {
+		t.Fatal("generate with missing table succeeded")
 	}
 }

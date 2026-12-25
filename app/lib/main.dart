@@ -14,7 +14,11 @@ import 'providers/auth_provider.dart';
 import 'providers/locale_provider.dart';
 import 'providers/theme_provider.dart';
 import 'screens/splash_screen.dart';
-import 'screens/google_auth_screen.dart';
+import 'config/window_location_stub.dart'
+    if (dart.library.js_interop) 'config/window_location_web.dart';
+import 'screens/auth_link_screen.dart';
+import 'screens/auth_screen.dart';
+import 'utils/auth_link.dart';
 import 'screens/home_screen.dart';
 import 'screens/shared_training_screen.dart';
 import 'screens/training_details_screen.dart';
@@ -117,16 +121,12 @@ class VigorApp extends StatelessWidget {
       providers: [
         Provider<SecureStorageService>.value(value: storage),
         Provider<PreferencesService>.value(value: prefs),
-        ChangeNotifierProvider<ServiceLocator>(create: (_) => ServiceLocator(storage, prefs)),
-        ChangeNotifierProvider(
-          create: (_) => AuthProvider(storage: storage),
+        ChangeNotifierProvider<ServiceLocator>(
+          create: (_) => ServiceLocator(storage, prefs),
         ),
-        ChangeNotifierProvider(
-          create: (_) => LocaleProvider(prefs),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => ThemeProvider(prefs),
-        ),
+        ChangeNotifierProvider(create: (_) => AuthProvider(storage: storage)),
+        ChangeNotifierProvider(create: (_) => LocaleProvider(prefs)),
+        ChangeNotifierProvider(create: (_) => ThemeProvider(prefs)),
       ],
       child: Consumer2<LocaleProvider, ThemeProvider>(
         builder: (context, localeProvider, themeProvider, _) => MaterialApp(
@@ -156,7 +156,9 @@ class VigorApp extends StatelessWidget {
 
 /// `/t/<token>` → share token, any other path → null
 String? _shareTokenOf(Uri uri) =>
-    uri.pathSegments.length == 2 && uri.pathSegments[0] == 't' ? uri.pathSegments[1] : null;
+    uri.pathSegments.length == 2 && uri.pathSegments[0] == 't'
+    ? uri.pathSegments[1]
+    : null;
 
 /// Wrapper widget that handles authentication state and navigation
 class AuthenticationWrapper extends StatefulWidget {
@@ -176,21 +178,38 @@ class _AuthenticationWrapperState extends State<AuthenticationWrapper> {
   bool _loadingInitialData = false;
   bool _drainingShare = false;
   String? _coldStartToken;
+  AuthLink? _coldStartAuthLink;
 
   @override
   void initState() {
     super.initState();
     _appLinks = AppLinks();
-    _coldStartToken = _shareTokenOf(Uri.parse(widget.initialRoute ?? '/'));
+    final coldUri = Uri.parse(widget.initialRoute ?? '/');
+    _coldStartToken = _shareTokenOf(coldUri);
+    // The route name may drop the fragment on web; the address
+    // bar still carries it. Read it, then scrub it so the token
+    // does not sit in history.
+    _coldStartAuthLink = parseAuthLink(coldUri);
+    if (_coldStartAuthLink == null) {
+      final hash = getWindowHash();
+      if (hash != null && hash.length > 1) {
+        _coldStartAuthLink = parseAuthLink(
+          coldUri.replace(fragment: hash.substring(1)),
+        );
+      }
+    }
+    if (_coldStartAuthLink != null) scrubWindowHash();
     _initDeepLinks();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       // wire event bus into auth provider so profile updates emit events
       final serviceLocator = context.read<ServiceLocator>();
       context.read<AuthProvider>().emitEvent = serviceLocator.emit;
-      context.read<AuthProvider>().healthDataService = serviceLocator.healthDataService;
+      context.read<AuthProvider>().healthDataService =
+          serviceLocator.healthDataService;
       context.read<AuthProvider>().initialize();
       if (_coldStartToken != null) _queueShare(_coldStartToken!);
+      if (_coldStartAuthLink != null) _queueAuthLink(_coldStartAuthLink!);
     });
   }
 
@@ -228,7 +247,9 @@ class _AuthenticationWrapperState extends State<AuthenticationWrapper> {
     // so ignore the duplicate rather than racing the drain with it
     try {
       final initialLink = await _appLinks.getInitialLink();
-      if (initialLink != null && _shareTokenOf(initialLink) != _coldStartToken) {
+      if (initialLink != null &&
+          _shareTokenOf(initialLink) != _coldStartToken &&
+          parseAuthLink(initialLink) != _coldStartAuthLink) {
         _handleDeepLink(initialLink);
       }
     } catch (_) {}
@@ -240,6 +261,35 @@ class _AuthenticationWrapperState extends State<AuthenticationWrapper> {
   void _handleDeepLink(Uri uri) {
     final token = _shareTokenOf(uri);
     if (token != null) _queueShare(token);
+    final authLink = parseAuthLink(uri);
+    if (authLink != null) _queueAuthLink(authLink);
+  }
+
+  /// Verification/reset links show whatever the auth state,
+  /// once initialization settles. Opening one consumes
+  /// nothing; the confirmation screen owns the tap.
+  void _queueAuthLink(AuthLink link) {
+    if (!mounted) return;
+    context.read<ServiceLocator>().pendingAuthLink = link;
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => _drainPendingAuthLink(),
+    );
+  }
+
+  void _drainPendingAuthLink() {
+    if (!mounted) return;
+    final serviceLocator = context.read<ServiceLocator>();
+    final link = serviceLocator.pendingAuthLink;
+    final state = context.read<AuthProvider>().state;
+    if (link == null ||
+        state == AuthState.initial ||
+        state == AuthState.loading) {
+      return;
+    }
+    serviceLocator.pendingAuthLink = null;
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => AuthLinkScreen(link: link)));
   }
 
   /// single-slot mailbox — the drain decides when the stack can take it, so a
@@ -271,7 +321,8 @@ class _AuthenticationWrapperState extends State<AuthenticationWrapper> {
       if (serviceLocator.pendingShareAutoClaim) {
         // user tapped "login to add" on the share screen — claim before showing it
         try {
-          final response = await serviceLocator.trainingService.claimSharedTraining(token);
+          final response = await serviceLocator.trainingService
+              .claimSharedTraining(token);
           if (response.isSuccess && response.data != null) {
             destination = TrainingDetailsScreen(training: response.data!);
           }
@@ -280,7 +331,9 @@ class _AuthenticationWrapperState extends State<AuthenticationWrapper> {
         }
       }
       if (!mounted) return; // token stays queued — the next trigger retries
-      Navigator.of(context).push(MaterialPageRoute(builder: (_) => destination));
+      Navigator.of(
+        context,
+      ).push(MaterialPageRoute(builder: (_) => destination));
       // consumed only once the route is actually on the stack
       serviceLocator.pendingShareToken = null;
       serviceLocator.pendingShareAutoClaim = false;
@@ -291,17 +344,24 @@ class _AuthenticationWrapperState extends State<AuthenticationWrapper> {
 
   /// post-frame so a provider notification mid-build can't trigger a nested
   /// setState or a push
-  void _onAuthChanged() =>
-      WidgetsBinding.instance.addPostFrameCallback((_) => _syncFromAuth());
+  void _onAuthChanged() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    _drainPendingAuthLink();
+    _syncFromAuth();
+  });
 
   /// reactions to being authenticated: locale, initial data, queued share.
   /// ordered — the drain waits for the data load to finish.
   void _syncFromAuth() {
-    if (!mounted || context.read<AuthProvider>().state != AuthState.authenticated) return;
+    if (!mounted ||
+        context.read<AuthProvider>().state != AuthState.authenticated) {
+      return;
+    }
 
     final user = context.read<AuthProvider>().currentUser;
     if (user != null) {
-      context.read<LocaleProvider>().setFromProfileLanguage(user.profile.language);
+      context.read<LocaleProvider>().setFromProfileLanguage(
+        user.profile.language,
+      );
     }
 
     final serviceLocator = context.read<ServiceLocator>();
@@ -329,7 +389,8 @@ class _AuthenticationWrapperState extends State<AuthenticationWrapper> {
       builder: (context, authProvider, child) {
         if (authProvider.state == AuthState.authenticated) {
           // stay on splash until _loadInitialData has filled the caches
-          return context.read<ServiceLocator>().initialDataLoaded && !_loadingInitialData
+          return context.read<ServiceLocator>().initialDataLoaded &&
+                  !_loadingInitialData
               ? const HomeScreen()
               : const SplashScreen();
         }
@@ -339,7 +400,7 @@ class _AuthenticationWrapperState extends State<AuthenticationWrapper> {
           return const SplashScreen();
         }
 
-        return const GoogleAuthScreen();
+        return const AuthScreen();
       },
     );
   }

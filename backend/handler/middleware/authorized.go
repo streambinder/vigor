@@ -1,6 +1,8 @@
 package middleware
 
 import (
+	"time"
+
 	"github.com/gofiber/fiber/v2"
 	"github.com/streambinder/vigor/token"
 )
@@ -20,6 +22,11 @@ func Authorized() fiber.Handler {
 		}
 
 		c.Locals("userID", claims.UserID)
+		var authTime time.Time
+		if claims.AuthTime > 0 {
+			authTime = time.Unix(claims.AuthTime, 0)
+		}
+		c.Locals("authTime", authTime)
 		return c.Next()
 	}
 }

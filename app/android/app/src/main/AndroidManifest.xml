@@ -67,6 +67,10 @@
                     android:scheme="https"
                     android:host="vigor.davidepucci.it"
                     android:pathPrefix="/t/" />
+                <data
+                    android:scheme="https"
+                    android:host="vigor.davidepucci.it"
+                    android:pathPrefix="/auth/" />
             </intent-filter>
             <!-- Health Connect permissions rationale intent filter -->
             <intent-filter>

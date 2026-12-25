@@ -39,6 +39,10 @@ func runMainChild(t *testing.T, env map[string]string) (int, string) {
 		"METRICS_URL": true, "DATABASE_URL": true, "KNOWLEDGE_URL": true,
 		"OPENAI_ENDPOINT": true, "OPENAI_MODEL": true,
 		"INFINITY_TIERS": true, "OPENROUTER_API_KEY": true, "PORT": true,
+		"MAIL_PROVIDER": true, "MAIL_API_KEY": true,
+		"MAIL_FROM": true, "MAIL_REPLY_TO": true,
+		"MAIL_WEBHOOK_SECRET": true, "MAIL_HASH_KEY": true,
+		"MAIL_KILL_SWITCH": true, "FRONTEND_URL": true,
 	}
 	for _, kv := range os.Environ() {
 		key, _, _ := strings.Cut(kv, "=")
@@ -100,6 +104,64 @@ func TestMainFailureStages(t *testing.T) {
 	code, out = runMainChild(t, tierEnv)
 	if code != 1 || !strings.Contains(out, "Failed to start server") {
 		t.Fatalf("listen stage: code %d, out %s", code, out)
+	}
+
+	// stage 4a: a partial mail configuration logs the missing
+	// variable classes loud, keeps the surface closed, and
+	// keeps starting; the listen failure still ends the process
+	mailEnv := map[string]string{
+		"DATABASE_URL":    server.dsn("vigor"),
+		"KNOWLEDGE_URL":   server.dsn("knowledge"),
+		"OPENAI_ENDPOINT": "http://127.0.0.1:18745",
+		"OPENAI_MODEL":    "stub",
+		"PORT":            "not-a-port",
+		"MAIL_PROVIDER":   "resend",
+		"FRONTEND_URL":    "https://app.example.com",
+	}
+	code, out = runMainChild(t, mailEnv)
+	if code != 1 || !strings.Contains(out, "authentication mail configuration is incomplete") ||
+		!strings.Contains(out, "MAIL_API_KEY") ||
+		!strings.Contains(out, "Failed to start server") {
+		t.Fatalf("partial mail config stage: code %d, out %s", code, out)
+	}
+
+	// stage 4a2: a lone FRONTEND_URL is the expected
+	// pre-configuration state: informative log, no error class
+	frontendEnv := map[string]string{
+		"DATABASE_URL":    server.dsn("vigor"),
+		"KNOWLEDGE_URL":   server.dsn("knowledge"),
+		"OPENAI_ENDPOINT": "http://127.0.0.1:18745",
+		"OPENAI_MODEL":    "stub",
+		"PORT":            "not-a-port",
+		"FRONTEND_URL":    "https://app.example.com",
+	}
+	code, out = runMainChild(t, frontendEnv)
+	if code != 1 || !strings.Contains(out, "email authentication is disabled: mail is not configured") ||
+		strings.Contains(out, "mail_not_configured") ||
+		!strings.Contains(out, "Failed to start server") {
+		t.Fatalf("frontend-only stage: code %d, out %s", code, out)
+	}
+
+	// stage 4a3: a complete mail configuration enables the
+	// surface at startup
+	completeEnv := map[string]string{
+		"DATABASE_URL":        server.dsn("vigor"),
+		"KNOWLEDGE_URL":       server.dsn("knowledge"),
+		"OPENAI_ENDPOINT":     "http://127.0.0.1:18745",
+		"OPENAI_MODEL":        "stub",
+		"PORT":                "not-a-port",
+		"MAIL_PROVIDER":       "resend",
+		"MAIL_API_KEY":        "test-key",
+		"MAIL_FROM":           "Vigor <no-reply@mail.example.com>",
+		"MAIL_REPLY_TO":       "support@example.com",
+		"MAIL_WEBHOOK_SECRET": "whsec_" + strings.Repeat("a", 8),
+		"MAIL_HASH_KEY":       strings.Repeat("a", 16),
+		"FRONTEND_URL":        "https://app.example.com",
+	}
+	code, out = runMainChild(t, completeEnv)
+	if code != 1 || !strings.Contains(out, "email authentication is enabled") ||
+		!strings.Contains(out, "Failed to start server") {
+		t.Fatalf("complete mail config stage: code %d, out %s", code, out)
 	}
 
 	// stage 4b: with PORT unset the default 8000 applies; occupying

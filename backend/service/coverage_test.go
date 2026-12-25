@@ -21,17 +21,44 @@ func setupCoverageDB(t *testing.T) *gorm.DB {
 	for _, stmt := range []string{
 		`CREATE TABLE users (
 			id TEXT PRIMARY KEY DEFAULT (substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12)),
-			email TEXT, created_at DATETIME, updated_at DATETIME
+			email TEXT, email_verified_at DATETIME, created_at DATETIME, updated_at DATETIME
 		)`,
 		`CREATE TABLE identities (
 			id TEXT PRIMARY KEY DEFAULT (substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12)),
 			user_id TEXT NOT NULL, provider TEXT NOT NULL, provider_user_id TEXT,
-			password_hash TEXT, created_at DATETIME, updated_at DATETIME
+			password_hash TEXT, email_verified_at DATETIME, created_at DATETIME, updated_at DATETIME
 		)`,
+		`CREATE UNIQUE INDEX idx_identity_user_provider ON identities (user_id, provider)`,
+		`CREATE UNIQUE INDEX idx_identity_provider_subject ON identities (provider, provider_user_id) WHERE provider_user_id <> ''`,
 		`CREATE TABLE tokens (
 			id TEXT PRIMARY KEY DEFAULT (substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12)),
 			user_id TEXT NOT NULL, token TEXT UNIQUE NOT NULL,
-			expires_at DATETIME NOT NULL, revoked BOOLEAN, created_at DATETIME
+			expires_at DATETIME NOT NULL, revoked BOOLEAN, authenticated_at DATETIME, created_at DATETIME
+		)`,
+		`CREATE TABLE pending_registrations (
+			id TEXT PRIMARY KEY DEFAULT (substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12)),
+			email TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL, language TEXT,
+			expires_at DATETIME NOT NULL, created_at DATETIME, updated_at DATETIME
+		)`,
+		`CREATE TABLE email_tokens (
+			id TEXT PRIMARY KEY DEFAULT (substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12)),
+			purpose TEXT NOT NULL, token_hash TEXT UNIQUE NOT NULL, address_key TEXT NOT NULL,
+			pending_id TEXT, user_id TEXT, expires_at DATETIME NOT NULL,
+			consumed_at DATETIME, created_at DATETIME
+		)`,
+		`CREATE TABLE email_send_ledgers (
+			id TEXT PRIMARY KEY DEFAULT (substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12)),
+			address_key TEXT NOT NULL, purpose TEXT NOT NULL, client_ip TEXT NOT NULL,
+			created_at DATETIME
+		)`,
+		`CREATE TABLE email_suppressions (
+			id TEXT PRIMARY KEY DEFAULT (substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12)),
+			address_key TEXT UNIQUE NOT NULL, reason TEXT NOT NULL,
+			created_at DATETIME, updated_at DATETIME
+		)`,
+		`CREATE TABLE auth_attempts (
+			id TEXT PRIMARY KEY DEFAULT (substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12)),
+			address_key TEXT NOT NULL, client_ip TEXT NOT NULL, created_at DATETIME
 		)`,
 		`CREATE TABLE trainings (
 			id TEXT PRIMARY KEY DEFAULT (substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12)),

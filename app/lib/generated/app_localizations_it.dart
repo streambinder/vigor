@@ -2368,4 +2368,187 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionModeMobility => 'Mobilità';
+
+  @override
+  String get signInWithEmail => 'Accedi con email';
+
+  @override
+  String get createAccount => 'Crea account';
+
+  @override
+  String get haveAuthLink => 'Ho un link da un\'email';
+
+  @override
+  String get emailLabel => 'Email';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get confirmPasswordLabel => 'Conferma password';
+
+  @override
+  String get currentPasswordLabel => 'Password attuale';
+
+  @override
+  String get newPasswordLabel => 'Nuova password';
+
+  @override
+  String get signInAction => 'Accedi';
+
+  @override
+  String get forgotPassword => 'Password dimenticata?';
+
+  @override
+  String get invalidCredentials => 'Email o password non riconosciuti.';
+
+  @override
+  String get passwordLengthRule => 'Usa da 12 a 128 caratteri.';
+
+  @override
+  String get passwordMismatch => 'Le password non coincidono.';
+
+  @override
+  String get passwordEqualsEmail =>
+      'La password deve differire dal nome nella email.';
+
+  @override
+  String get invalidEmail => 'Inserisci un indirizzo email valido.';
+
+  @override
+  String get checkMailTitle => 'Controlla la tua email';
+
+  @override
+  String get checkMailBody =>
+      'Se l\'indirizzo può ricevere posta, un messaggio è in arrivo. Apri il link contenuto per continuare.';
+
+  @override
+  String get resendEmail => 'Invia di nuovo';
+
+  @override
+  String get resendSent =>
+      'Richiesta inviata. Attendi qualche minuto prima di riprovare.';
+
+  @override
+  String get resetPasswordTitle => 'Reimposta password';
+
+  @override
+  String get sendResetLink => 'Invia link di reset';
+
+  @override
+  String get backToSignIn => 'Torna all\'accesso';
+
+  @override
+  String get verifyEmailTitle => 'Verifica la tua email';
+
+  @override
+  String get verifyEmailBody =>
+      'Tocca il pulsante per confermare questo indirizzo e completare la creazione dell\'account.';
+
+  @override
+  String get verifyEmailAction => 'Verifica email';
+
+  @override
+  String get verifyEmailDone => 'Email verificata. Accedi per continuare.';
+
+  @override
+  String get alreadyRegisteredNotice =>
+      'Questo indirizzo ha già un account. Accedi invece.';
+
+  @override
+  String get resetLinkBody =>
+      'Scegli una nuova password. Tutte le sessioni attive verranno chiuse.';
+
+  @override
+  String get resetPasswordAction => 'Imposta nuova password';
+
+  @override
+  String get resetPasswordDone =>
+      'Password aggiornata. Accedi con la nuova password.';
+
+  @override
+  String get authLinkInvalid =>
+      'Questo link non è valido o è scaduto. Richiedine uno nuovo.';
+
+  @override
+  String get pasteLinkTitle => 'Incolla il link';
+
+  @override
+  String get pasteLinkHint => 'Link dall\'email';
+
+  @override
+  String get pasteLinkAction => 'Apri link';
+
+  @override
+  String get pasteLinkInvalid => 'Non sembra un link email di Vigor.';
+
+  @override
+  String get showPassword => 'Mostra password';
+
+  @override
+  String get hidePassword => 'Nascondi password';
+
+  @override
+  String get accountSection => 'Account';
+
+  @override
+  String get signInMethods => 'Metodi di accesso';
+
+  @override
+  String get methodGoogle => 'Google';
+
+  @override
+  String get methodEmailPassword => 'Email e password';
+
+  @override
+  String get verifiedLabel => 'Verificata';
+
+  @override
+  String get noPasswordSet => 'Nessuna password impostata';
+
+  @override
+  String get passwordSet => 'Password impostata';
+
+  @override
+  String get setPasswordAction => 'Imposta password';
+
+  @override
+  String get changePasswordAction => 'Cambia password';
+
+  @override
+  String get linkGoogleAction => 'Collega Google';
+
+  @override
+  String get googleLinked => 'Google collegato.';
+
+  @override
+  String get linkDifferentEmailTitle => 'Indirizzo email diverso';
+
+  @override
+  String linkDifferentEmailBody(String googleEmail, String accountEmail) {
+    return 'L\'account Google usa $googleEmail, mentre questo account usa $accountEmail. Collegarlo comunque?';
+  }
+
+  @override
+  String get linkGoogleConflict =>
+      'Quell\'account Google è collegato a un altro account.';
+
+  @override
+  String get freshSignInRequired =>
+      'Accedi di nuovo, poi imposta subito la password.';
+
+  @override
+  String get passwordUpdated => 'Password aggiornata.';
+
+  @override
+  String get genericAuthError => 'Qualcosa è andato storto. Riprova.';
+
+  @override
+  String get identitiesLoadError => 'Impossibile caricare i metodi di accesso.';
+
+  @override
+  String get retryAction => 'Riprova';
+
+  @override
+  String get linkGoogleConfirmAction => 'Collega comunque';
 }

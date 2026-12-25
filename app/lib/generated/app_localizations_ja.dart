@@ -683,19 +683,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get clone => '複製';
 
   @override
-  String get copySummary => 'Copy Summary';
+  String get copySummary => 'サマリーをコピー';
 
   @override
-  String get summaryCopied => 'Summary copied to clipboard';
+  String get summaryCopied => 'サマリーをクリップボードにコピーしました';
 
   @override
-  String get routineWarmup => 'Warmup';
+  String get routineWarmup => 'ウォームアップ';
 
   @override
-  String get routineWork => 'Work';
+  String get routineWork => 'ワーク';
 
   @override
-  String get routineCooldown => 'Cooldown';
+  String get routineCooldown => 'クールダウン';
 
   @override
   String get share => '共有';
@@ -794,11 +794,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get customPromptOptional => 'カスタムプロンプト（任意）';
 
   @override
-  String get defaultPrompt => 'Default Prompt';
+  String get defaultPrompt => 'デフォルトプロンプト';
 
   @override
-  String get defaultPromptHint =>
-      'Standing guidance added to every generated training, e.g. avoid high-impact jumps';
+  String get defaultPromptHint => '生成されるすべてのトレーニングに追加される固定の指示（例：高負荷ジャンプを避ける）';
 
   @override
   String get useDefaultPrompt => 'プロフィールプロンプトを使う';
@@ -926,16 +925,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get actualDuration => '実際の所要時間（分）';
 
   @override
-  String get performedValues => 'Performed values';
+  String get performedValues => '実施値';
 
   @override
-  String get notPerformed => 'Not performed';
+  String get notPerformed => '未実施';
 
   @override
-  String get repsLabel => 'Reps';
+  String get repsLabel => '回数';
 
   @override
-  String get durationSecondsLabel => 'Duration (s)';
+  String get durationSecondsLabel => '時間（秒）';
 
   @override
   String get impossible => 'できない';
@@ -1741,53 +1740,49 @@ class AppLocalizationsJa extends AppLocalizations {
   String get readinessLast7Days => '過去7日間';
 
   @override
-  String get readinessSummaryGreen =>
-      'You\'re ready to train today — recovery looks solid.';
+  String get readinessSummaryGreen => '今日はトレーニングの準備ができています。回復は良好です。';
 
   @override
   String readinessSummaryGreenDriver(String driver) {
-    return 'You\'re ready to train today, even though $driver.';
+    return '$driverですが、今日はトレーニングの準備ができています。';
   }
 
   @override
-  String get readinessSummaryYellow =>
-      'Take it easy today: recovery is not complete.';
+  String get readinessSummaryYellow => '今日は軽めにしましょう。回復が完了していません。';
 
   @override
   String readinessSummaryYellowDriver(String driver) {
-    return 'Take it easy today: $driver.';
+    return '今日は軽めにしましょう：$driver。';
   }
 
   @override
-  String get readinessSummaryRed =>
-      'Better to rest today: recovery is not enough.';
+  String get readinessSummaryRed => '今日は休む方がよいでしょう。回復が不十分です。';
 
   @override
   String readinessSummaryRedDriver(String driver) {
-    return 'Better to rest today: $driver.';
+    return '今日は休む方がよいでしょう：$driver。';
   }
 
   @override
-  String get readinessDriverSleepMild => 'sleep was a little short';
+  String get readinessDriverSleepMild => '睡眠が少し短めでした';
 
   @override
-  String get readinessDriverSleepStrong => 'you slept poorly';
+  String get readinessDriverSleepStrong => 'よく眠れませんでした';
 
   @override
-  String get readinessDriverHrvMild => 'heart rate variability is a little low';
+  String get readinessDriverHrvMild => '心拍変動が少し低めです';
 
   @override
-  String get readinessDriverHrvStrong => 'heart rate variability is low';
+  String get readinessDriverHrvStrong => '心拍変動が低めです';
 
   @override
-  String get readinessDriverRhrMild => 'resting heart rate is a little high';
+  String get readinessDriverRhrMild => '安静時心拍数が少し高めです';
 
   @override
-  String get readinessDriverRhrStrong => 'resting heart rate is high';
+  String get readinessDriverRhrStrong => '安静時心拍数が高めです';
 
   @override
-  String get readinessDriverLoad =>
-      'the load of the last few days was demanding';
+  String get readinessDriverLoad => 'ここ数日の負荷が高めでした';
 
   @override
   String get healthInstallHcTitle => 'Health Connectが必要です';
@@ -2229,32 +2224,31 @@ class AppLocalizationsJa extends AppLocalizations {
   String get childTraining => '子トレーニング';
 
   @override
-  String get gymPrompt => 'Gym Prompt';
+  String get gymPrompt => 'ジムプロンプト';
 
   @override
-  String get gymPromptHint =>
-      'Standing guidance for this gym, e.g. start with 5 minutes on the treadmill';
+  String get gymPromptHint => 'このジムの固定の指示（例：トレッドミル5分から開始）';
 
   @override
   String get useGymPrompt => 'ジムプロンプトを使う';
 
   @override
-  String get muscleChallengeTitle => 'How challenged was each muscle?';
+  String get muscleChallengeTitle => '各筋肉はどれくらい使われましたか？';
 
   @override
-  String get muscleChallengeBarely => 'Barely';
+  String get muscleChallengeBarely => '少し';
 
   @override
-  String get muscleChallengeRight => 'Just right';
+  String get muscleChallengeRight => 'ちょうどいい';
 
   @override
-  String get muscleChallengeLimit => 'At limit';
+  String get muscleChallengeLimit => '限界';
 
   @override
-  String get jointPainTitle => 'Anything hurt?';
+  String get jointPainTitle => '痛みはありましたか？';
 
   @override
-  String get stillSoreTitle => 'Still sore from last session?';
+  String get stillSoreTitle => '前回のセッションの筋肉痛はまだありますか？';
 
   @override
   String finalizationRetryMessage(String reason, String node, int attempt) {
@@ -2308,4 +2302,177 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get sessionModeMobility => 'モビリティ';
+
+  @override
+  String get signInWithEmail => 'メールでログイン';
+
+  @override
+  String get createAccount => 'アカウント作成';
+
+  @override
+  String get haveAuthLink => 'メール内のリンクがあります';
+
+  @override
+  String get emailLabel => 'メールアドレス';
+
+  @override
+  String get passwordLabel => 'パスワード';
+
+  @override
+  String get confirmPasswordLabel => 'パスワード確認';
+
+  @override
+  String get currentPasswordLabel => '現在のパスワード';
+
+  @override
+  String get newPasswordLabel => '新しいパスワード';
+
+  @override
+  String get signInAction => 'ログイン';
+
+  @override
+  String get forgotPassword => 'パスワードをお忘れですか？';
+
+  @override
+  String get invalidCredentials => 'メールアドレスまたはパスワードが認識されません。';
+
+  @override
+  String get passwordLengthRule => '12〜128文字で入力してください。';
+
+  @override
+  String get passwordMismatch => 'パスワードが一致しません。';
+
+  @override
+  String get passwordEqualsEmail => 'パスワードはメール名と異なるものにしてください。';
+
+  @override
+  String get invalidEmail => '有効なメールアドレスを入力してください。';
+
+  @override
+  String get checkMailTitle => 'メールを確認してください';
+
+  @override
+  String get checkMailBody => 'アドレスがメールを受信できる場合、メッセージが送信中です。リンクを開いて続けてください。';
+
+  @override
+  String get resendEmail => '再送信';
+
+  @override
+  String get resendSent => 'リクエストを送信しました。数分待ってから再度お試しください。';
+
+  @override
+  String get resetPasswordTitle => 'パスワードリセット';
+
+  @override
+  String get sendResetLink => 'リセットリンクを送信';
+
+  @override
+  String get backToSignIn => 'ログインに戻る';
+
+  @override
+  String get verifyEmailTitle => 'メールアドレスを確認';
+
+  @override
+  String get verifyEmailBody => 'ボタンをタップしてアドレスを確認し、アカウント作成を完了してください。';
+
+  @override
+  String get verifyEmailAction => 'メールを確認';
+
+  @override
+  String get verifyEmailDone => 'メールが確認されました。ログインして続けてください。';
+
+  @override
+  String get alreadyRegisteredNotice => 'このアドレスには既にアカウントがあります。ログインしてください。';
+
+  @override
+  String get resetLinkBody => '新しいパスワードを選んでください。すべてのセッションがサインアウトされます。';
+
+  @override
+  String get resetPasswordAction => '新しいパスワードを設定';
+
+  @override
+  String get resetPasswordDone => 'パスワードが更新されました。新しいパスワードでログインしてください。';
+
+  @override
+  String get authLinkInvalid => 'このリンクは無効か期限切れです。新しいリンクをリクエストしてください。';
+
+  @override
+  String get pasteLinkTitle => 'リンクを貼り付け';
+
+  @override
+  String get pasteLinkHint => 'メール内のリンク';
+
+  @override
+  String get pasteLinkAction => 'リンクを開く';
+
+  @override
+  String get pasteLinkInvalid => 'Vigor のメールリンクではないようです。';
+
+  @override
+  String get showPassword => 'パスワードを表示';
+
+  @override
+  String get hidePassword => 'パスワードを隠す';
+
+  @override
+  String get accountSection => 'アカウント';
+
+  @override
+  String get signInMethods => 'ログイン方法';
+
+  @override
+  String get methodGoogle => 'Google';
+
+  @override
+  String get methodEmailPassword => 'メールとパスワード';
+
+  @override
+  String get verifiedLabel => '確認済み';
+
+  @override
+  String get noPasswordSet => 'パスワード未設定';
+
+  @override
+  String get passwordSet => 'パスワード設定済み';
+
+  @override
+  String get setPasswordAction => 'パスワードを設定';
+
+  @override
+  String get changePasswordAction => 'パスワードを変更';
+
+  @override
+  String get linkGoogleAction => 'Google を連携';
+
+  @override
+  String get googleLinked => 'Google が連携されました。';
+
+  @override
+  String get linkDifferentEmailTitle => '異なるメールアドレス';
+
+  @override
+  String linkDifferentEmailBody(String googleEmail, String accountEmail) {
+    return 'Google アカウントは $googleEmail を使用し、このアカウントは $accountEmail を使用しています。連携しますか？';
+  }
+
+  @override
+  String get linkGoogleConflict => 'その Google アカウントは別のアカウントに連携されています。';
+
+  @override
+  String get freshSignInRequired => '再度ログインして、すぐにパスワードを設定してください。';
+
+  @override
+  String get passwordUpdated => 'パスワードが更新されました。';
+
+  @override
+  String get genericAuthError => '問題が発生しました。もう一度お試しください。';
+
+  @override
+  String get identitiesLoadError => 'ログイン方法を読み込めませんでした。';
+
+  @override
+  String get retryAction => '再試行';
+
+  @override
+  String get linkGoogleConfirmAction => '連携する';
 }

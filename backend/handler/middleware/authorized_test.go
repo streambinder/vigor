@@ -27,6 +27,7 @@ func setupTestDB(t *testing.T) *gorm.DB {
 		`CREATE TABLE users (
 			id TEXT PRIMARY KEY,
 			email TEXT NOT NULL UNIQUE,
+			email_verified_at DATETIME,
 			created_at DATETIME,
 			updated_at DATETIME
 		)`,
@@ -51,6 +52,7 @@ func setupTestDB(t *testing.T) *gorm.DB {
 			token TEXT NOT NULL UNIQUE,
 			expires_at DATETIME NOT NULL,
 			revoked INTEGER DEFAULT 0,
+			authenticated_at DATETIME,
 			created_at DATETIME,
 			FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 		)`,

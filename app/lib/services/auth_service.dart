@@ -1,6 +1,10 @@
 import '../config/api_config.dart';
 import '../models/api_response.dart';
 import '../models/auth_tokens.dart';
+import '../dto/get_auth_config_response.dart';
+import '../dto/get_identities_response.dart';
+import '../dto/identity_info.dart';
+import '../dto/post_link_google_response.dart';
 import '../models/user.dart';
 import 'api_service.dart';
 import 'app_logger.dart';
@@ -20,6 +24,18 @@ class AuthService {
         'Either pass an initialized instance or call storage.initialize() first.',
       );
     }
+  }
+
+  /// Whether the email surface exists on this instance.
+  /// Fail-closed: an old backend without the endpoint, a
+  /// network error, or a malformed answer all read as disabled,
+  /// so the interface stays Google-only.
+  Future<bool> emailAuthEnabled() async {
+    final response = await _apiService.get(ApiConfig.authConfigEndpoint);
+    if (!response.isSuccess || response.data == null) return false;
+    final value = response.data!['email_auth_enabled'];
+    if (value is! bool) return false;
+    return GetAuthConfigResponse.fromJson(response.data!).emailAuthEnabled;
   }
 
   /// Login with Google ID token
@@ -353,6 +369,230 @@ class AuthService {
         response.statusCode,
       );
     }
+  }
+
+  /// Login with email and password. Failure is one generic
+  /// class for unknown, unverified, Google-only, and wrong
+  /// password alike; the interface shows one message.
+  Future<ApiResponse<AuthTokens>> loginWithEmail({
+    required String email,
+    required String password,
+  }) async {
+    final response = await _apiService.post(
+      ApiConfig.loginEndpoint,
+      body: {'email': email, 'password': password},
+    );
+    return _tokensFrom(response);
+  }
+
+  Future<ApiResponse<AuthTokens>> _tokensFrom(
+    ApiResponse<Map<String, dynamic>> response,
+  ) async {
+    if (!response.isSuccess || response.data == null) {
+      return ApiResponse.error(
+        response.error ?? 'Login failed',
+        response.statusCode,
+      );
+    }
+    try {
+      final tokens = AuthTokens.fromJson(response.data!);
+      try {
+        await _storageService.saveTokens(
+          accessToken: tokens.accessToken,
+          refreshToken: tokens.refreshToken,
+        );
+      } catch (e) {
+        AppLogger.warning(
+          '[AuthService] Token storage failed, continuing in memory',
+          e,
+        );
+      }
+      return ApiResponse.success(tokens, response.statusCode);
+    } catch (e) {
+      AppLogger.error('[AuthService] Failed to parse auth tokens', e);
+      return ApiResponse.error('Failed to parse tokens', response.statusCode);
+    }
+  }
+
+  /// Starts a pending registration. The answer is generic for
+  /// every address state; only the status code is meaningful
+  /// (400 invalid input, 500 mail not configured).
+  Future<ApiResponse<String>> register({
+    required String email,
+    required String password,
+    required String language,
+  }) {
+    return _genericMail(ApiConfig.registerEndpoint, {
+      'email': email,
+      'password': password,
+      'language': language,
+    });
+  }
+
+  Future<ApiResponse<String>> resendVerification({required String email}) {
+    return _genericMail(ApiConfig.resendVerificationEndpoint, {'email': email});
+  }
+
+  Future<ApiResponse<String>> requestPasswordReset({required String email}) {
+    return _genericMail(ApiConfig.resetPasswordEndpoint, {'email': email});
+  }
+
+  Future<ApiResponse<String>> _genericMail(
+    String endpoint,
+    Map<String, dynamic> body,
+  ) async {
+    final response = await _apiService.post(endpoint, body: body);
+    if (response.isSuccess) {
+      return ApiResponse.success('ok', response.statusCode);
+    }
+    return ApiResponse.error(
+      response.error ?? 'Request failed',
+      response.statusCode,
+    );
+  }
+
+  /// Confirms a verification link token. Data is the status:
+  /// `verified` or `already_registered`.
+  Future<ApiResponse<String>> verifyEmail({required String token}) async {
+    final response = await _apiService.post(
+      ApiConfig.verifyEmailEndpoint,
+      body: {'token': token},
+    );
+    if (response.isSuccess && response.data != null) {
+      return ApiResponse.success(
+        response.data!['status'] as String? ?? '',
+        response.statusCode,
+      );
+    }
+    return ApiResponse.error(
+      response.error ?? 'Verification failed',
+      response.statusCode,
+    );
+  }
+
+  /// Confirms a reset link token with the new password. The
+  /// server revokes every refresh token; no session is issued.
+  Future<ApiResponse<String>> resetPassword({
+    required String token,
+    required String password,
+  }) {
+    return _genericMail(ApiConfig.resetPasswordConfirmEndpoint, {
+      'token': token,
+      'password': password,
+    });
+  }
+
+  /// Linked sign-in methods for the signed-in user.
+  Future<ApiResponse<List<IdentityInfo>>> getIdentities() async {
+    final response = await _authedGet(ApiConfig.identitiesEndpoint);
+    if (response.isSuccess && response.data != null) {
+      try {
+        final parsed = GetIdentitiesResponse.fromJson(response.data!);
+        return ApiResponse.success(parsed.identities, response.statusCode);
+      } catch (e) {
+        AppLogger.error('[AuthService] Failed to parse identities', e);
+        return ApiResponse.error('Failed to parse identities', 500);
+      }
+    }
+    return ApiResponse.error(
+      response.error ?? 'Failed to load identities',
+      response.statusCode,
+    );
+  }
+
+  /// Sets the first password or changes the current one. The
+  /// current refresh token rides along so this session survives
+  /// while every other session is revoked. Status 403 means a
+  /// fresh sign-in is required first; 401 a wrong current
+  /// password.
+  Future<ApiResponse<String>> setPassword({
+    String? currentPassword,
+    required String newPassword,
+  }) async {
+    final refreshToken = await _storageService.getRefreshToken();
+    final response = await _authedPost(ApiConfig.setPasswordEndpoint, {
+      'current_password': currentPassword ?? '',
+      'new_password': newPassword,
+      'refresh_token': refreshToken ?? '',
+    });
+    if (response.isSuccess) {
+      return ApiResponse.success('ok', response.statusCode);
+    }
+    return ApiResponse.error(
+      response.error ?? 'Failed to set password',
+      response.statusCode,
+    );
+  }
+
+  /// Links a Google identity to the signed-in user. A 409 with
+  /// status `confirmation_required` carries the Google email in
+  /// the data; a 409 without it is a conflict with another
+  /// account.
+  Future<ApiResponse<PostLinkGoogleResponse>> linkGoogle({
+    required String idToken,
+    bool confirmDifferent = false,
+  }) async {
+    final response = await _authedPost(ApiConfig.linkGoogleEndpoint, {
+      'id_token': idToken,
+      'confirm_different': confirmDifferent,
+    });
+    final data = response.data;
+    if (data != null && data['status'] is String) {
+      final parsed = PostLinkGoogleResponse.fromJson(data);
+      if (response.isSuccess) {
+        return ApiResponse.success(parsed, response.statusCode);
+      }
+      return ApiResponse.error(
+        response.error ?? 'Linking failed',
+        response.statusCode,
+        data: parsed,
+      );
+    }
+    return ApiResponse.error(
+      response.error ?? 'Linking failed',
+      response.statusCode,
+    );
+  }
+
+  Future<ApiResponse<Map<String, dynamic>>> _authedGet(String endpoint) {
+    return _authed((headers) => _apiService.get(endpoint, headers: headers));
+  }
+
+  Future<ApiResponse<Map<String, dynamic>>> _authedPost(
+    String endpoint,
+    Map<String, dynamic> body,
+  ) {
+    return _authed(
+      (headers) => _apiService.post(endpoint, headers: headers, body: body),
+    );
+  }
+
+  /// One authenticated call with a single refresh retry on 401.
+  Future<ApiResponse<Map<String, dynamic>>> _authed(
+    Future<ApiResponse<Map<String, dynamic>>> Function(
+      Map<String, String> headers,
+    )
+    call,
+  ) async {
+    final accessToken = await _storageService.getAccessToken();
+    if (accessToken == null) {
+      return ApiResponse.error('Not authenticated', 401);
+    }
+    var response = await call({
+      ApiConfig.authorizationHeader: 'Bearer $accessToken',
+    });
+    if (response.statusCode == 401) {
+      final refreshed = await refreshToken();
+      if (refreshed.isSuccess) {
+        final newToken = await _storageService.getAccessToken();
+        if (newToken != null) {
+          response = await call({
+            ApiConfig.authorizationHeader: 'Bearer $newToken',
+          });
+        }
+      }
+    }
+    return response;
   }
 
   /// Check if user is authenticated (has valid tokens)

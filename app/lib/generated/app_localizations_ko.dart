@@ -683,19 +683,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get clone => '복제';
 
   @override
-  String get copySummary => 'Copy Summary';
+  String get copySummary => '요약 복사';
 
   @override
-  String get summaryCopied => 'Summary copied to clipboard';
+  String get summaryCopied => '요약이 클립보드에 복사되었습니다';
 
   @override
-  String get routineWarmup => 'Warmup';
+  String get routineWarmup => '워밍업';
 
   @override
-  String get routineWork => 'Work';
+  String get routineWork => '본운동';
 
   @override
-  String get routineCooldown => 'Cooldown';
+  String get routineCooldown => '쿨다운';
 
   @override
   String get share => '공유';
@@ -794,11 +794,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get customPromptOptional => '사용자 정의 프롬프트 (선택사항)';
 
   @override
-  String get defaultPrompt => 'Default Prompt';
+  String get defaultPrompt => '기본 프롬프트';
 
   @override
-  String get defaultPromptHint =>
-      'Standing guidance added to every generated training, e.g. avoid high-impact jumps';
+  String get defaultPromptHint => '생성되는 모든 훈련에 추가되는 고정 지침(예: 고충격 점프 피하기)';
 
   @override
   String get useDefaultPrompt => '프로필 프롬프트 사용';
@@ -927,16 +926,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get actualDuration => '실제 소요 시간 (분)';
 
   @override
-  String get performedValues => 'Performed values';
+  String get performedValues => '수행 값';
 
   @override
-  String get notPerformed => 'Not performed';
+  String get notPerformed => '수행하지 않음';
 
   @override
-  String get repsLabel => 'Reps';
+  String get repsLabel => '반복';
 
   @override
-  String get durationSecondsLabel => 'Duration (s)';
+  String get durationSecondsLabel => '시간(초)';
 
   @override
   String get impossible => '못 함';
@@ -1742,53 +1741,49 @@ class AppLocalizationsKo extends AppLocalizations {
   String get readinessLast7Days => '지난 7일';
 
   @override
-  String get readinessSummaryGreen =>
-      'You\'re ready to train today — recovery looks solid.';
+  String get readinessSummaryGreen => '오늘 훈련할 준비가 되었습니다. 회복 상태가 좋습니다.';
 
   @override
   String readinessSummaryGreenDriver(String driver) {
-    return 'You\'re ready to train today, even though $driver.';
+    return '$driver이지만 오늘 훈련할 준비가 되었습니다.';
   }
 
   @override
-  String get readinessSummaryYellow =>
-      'Take it easy today: recovery is not complete.';
+  String get readinessSummaryYellow => '오늘은 가볍게 하세요. 회복이 완료되지 않았습니다.';
 
   @override
   String readinessSummaryYellowDriver(String driver) {
-    return 'Take it easy today: $driver.';
+    return '오늘은 가볍게 하세요: $driver.';
   }
 
   @override
-  String get readinessSummaryRed =>
-      'Better to rest today: recovery is not enough.';
+  String get readinessSummaryRed => '오늘은 쉬는 것이 좋습니다. 회복이 부족합니다.';
 
   @override
   String readinessSummaryRedDriver(String driver) {
-    return 'Better to rest today: $driver.';
+    return '오늘은 쉬는 것이 좋습니다: $driver.';
   }
 
   @override
-  String get readinessDriverSleepMild => 'sleep was a little short';
+  String get readinessDriverSleepMild => '수면이 조금 짧았습니다';
 
   @override
-  String get readinessDriverSleepStrong => 'you slept poorly';
+  String get readinessDriverSleepStrong => '잠을 잘 못 잤습니다';
 
   @override
-  String get readinessDriverHrvMild => 'heart rate variability is a little low';
+  String get readinessDriverHrvMild => '심박 변이도가 조금 낮습니다';
 
   @override
-  String get readinessDriverHrvStrong => 'heart rate variability is low';
+  String get readinessDriverHrvStrong => '심박 변이도가 낮습니다';
 
   @override
-  String get readinessDriverRhrMild => 'resting heart rate is a little high';
+  String get readinessDriverRhrMild => '안정 시 심박수가 조금 높습니다';
 
   @override
-  String get readinessDriverRhrStrong => 'resting heart rate is high';
+  String get readinessDriverRhrStrong => '안정 시 심박수가 높습니다';
 
   @override
-  String get readinessDriverLoad =>
-      'the load of the last few days was demanding';
+  String get readinessDriverLoad => '최근 며칠의 부하가 높았습니다';
 
   @override
   String get healthInstallHcTitle => 'Health Connect 필요';
@@ -2230,32 +2225,31 @@ class AppLocalizationsKo extends AppLocalizations {
   String get childTraining => '하위 트레이닝';
 
   @override
-  String get gymPrompt => 'Gym Prompt';
+  String get gymPrompt => '체육관 프롬프트';
 
   @override
-  String get gymPromptHint =>
-      'Standing guidance for this gym, e.g. start with 5 minutes on the treadmill';
+  String get gymPromptHint => '이 체육관의 고정 지침(예: 러닝머신 5분으로 시작)';
 
   @override
   String get useGymPrompt => '체육관 프롬프트 사용';
 
   @override
-  String get muscleChallengeTitle => 'How challenged was each muscle?';
+  String get muscleChallengeTitle => '각 근육이 얼마나 힘들었나요?';
 
   @override
-  String get muscleChallengeBarely => 'Barely';
+  String get muscleChallengeBarely => '약간';
 
   @override
-  String get muscleChallengeRight => 'Just right';
+  String get muscleChallengeRight => '딱 좋음';
 
   @override
-  String get muscleChallengeLimit => 'At limit';
+  String get muscleChallengeLimit => '한계';
 
   @override
-  String get jointPainTitle => 'Anything hurt?';
+  String get jointPainTitle => '아픈 곳이 있었나요?';
 
   @override
-  String get stillSoreTitle => 'Still sore from last session?';
+  String get stillSoreTitle => '지난 세션의 근육통이 아직 있나요?';
 
   @override
   String finalizationRetryMessage(String reason, String node, int attempt) {
@@ -2309,4 +2303,177 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sessionModeMobility => '모빌리티';
+
+  @override
+  String get signInWithEmail => '이메일로 로그인';
+
+  @override
+  String get createAccount => '계정 만들기';
+
+  @override
+  String get haveAuthLink => '이메일 링크가 있습니다';
+
+  @override
+  String get emailLabel => '이메일';
+
+  @override
+  String get passwordLabel => '비밀번호';
+
+  @override
+  String get confirmPasswordLabel => '비밀번호 확인';
+
+  @override
+  String get currentPasswordLabel => '현재 비밀번호';
+
+  @override
+  String get newPasswordLabel => '새 비밀번호';
+
+  @override
+  String get signInAction => '로그인';
+
+  @override
+  String get forgotPassword => '비밀번호를 잊으셨나요?';
+
+  @override
+  String get invalidCredentials => '이메일 또는 비밀번호를 확인할 수 없습니다.';
+
+  @override
+  String get passwordLengthRule => '12~128자를 사용하세요.';
+
+  @override
+  String get passwordMismatch => '비밀번호가 일치하지 않습니다.';
+
+  @override
+  String get passwordEqualsEmail => '비밀번호는 이메일 이름과 달라야 합니다.';
+
+  @override
+  String get invalidEmail => '유효한 이메일을 입력하세요.';
+
+  @override
+  String get checkMailTitle => '이메일을 확인하세요';
+
+  @override
+  String get checkMailBody => '주소가 메일을 받을 수 있으면 메시지가 전송 중입니다. 링크를 열어 계속하세요.';
+
+  @override
+  String get resendEmail => '다시 보내기';
+
+  @override
+  String get resendSent => '요청을 보냈습니다. 몇 분 기다린 뒤 다시 시도하세요.';
+
+  @override
+  String get resetPasswordTitle => '비밀번호 재설정';
+
+  @override
+  String get sendResetLink => '재설정 링크 보내기';
+
+  @override
+  String get backToSignIn => '로그인으로 돌아가기';
+
+  @override
+  String get verifyEmailTitle => '이메일 인증';
+
+  @override
+  String get verifyEmailBody => '버튼을 눌러 주소를 확인하고 계정 생성을 완료하세요.';
+
+  @override
+  String get verifyEmailAction => '이메일 인증';
+
+  @override
+  String get verifyEmailDone => '이메일이 인증되었습니다. 로그인하여 계속하세요.';
+
+  @override
+  String get alreadyRegisteredNotice => '이 주소에는 이미 계정이 있습니다. 로그인하세요.';
+
+  @override
+  String get resetLinkBody => '새 비밀번호를 선택하세요. 모든 세션이 로그아웃됩니다.';
+
+  @override
+  String get resetPasswordAction => '새 비밀번호 설정';
+
+  @override
+  String get resetPasswordDone => '비밀번호가 업데이트되었습니다. 새 비밀번호로 로그인하세요.';
+
+  @override
+  String get authLinkInvalid => '이 링크는 유효하지 않거나 만료되었습니다. 새 링크를 요청하세요.';
+
+  @override
+  String get pasteLinkTitle => '링크 붙여넣기';
+
+  @override
+  String get pasteLinkHint => '이메일 링크';
+
+  @override
+  String get pasteLinkAction => '링크 열기';
+
+  @override
+  String get pasteLinkInvalid => 'Vigor 이메일 링크가 아닌 것 같습니다.';
+
+  @override
+  String get showPassword => '비밀번호 표시';
+
+  @override
+  String get hidePassword => '비밀번호 숨기기';
+
+  @override
+  String get accountSection => '계정';
+
+  @override
+  String get signInMethods => '로그인 방법';
+
+  @override
+  String get methodGoogle => 'Google';
+
+  @override
+  String get methodEmailPassword => '이메일과 비밀번호';
+
+  @override
+  String get verifiedLabel => '인증됨';
+
+  @override
+  String get noPasswordSet => '비밀번호가 설정되지 않음';
+
+  @override
+  String get passwordSet => '비밀번호 설정됨';
+
+  @override
+  String get setPasswordAction => '비밀번호 설정';
+
+  @override
+  String get changePasswordAction => '비밀번호 변경';
+
+  @override
+  String get linkGoogleAction => 'Google 연결';
+
+  @override
+  String get googleLinked => 'Google이 연결되었습니다.';
+
+  @override
+  String get linkDifferentEmailTitle => '다른 이메일 주소';
+
+  @override
+  String linkDifferentEmailBody(String googleEmail, String accountEmail) {
+    return 'Google 계정은 $googleEmail을(를) 사용하고 이 계정은 $accountEmail을(를) 사용합니다. 그래도 연결할까요?';
+  }
+
+  @override
+  String get linkGoogleConflict => '해당 Google 계정은 다른 계정에 연결되어 있습니다.';
+
+  @override
+  String get freshSignInRequired => '다시 로그인한 뒤 바로 비밀번호를 설정하세요.';
+
+  @override
+  String get passwordUpdated => '비밀번호가 업데이트되었습니다.';
+
+  @override
+  String get genericAuthError => '문제가 발생했습니다. 다시 시도하세요.';
+
+  @override
+  String get identitiesLoadError => '로그인 방법을 불러올 수 없습니다.';
+
+  @override
+  String get retryAction => '다시 시도';
+
+  @override
+  String get linkGoogleConfirmAction => '그래도 연결';
 }

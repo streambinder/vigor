@@ -56,6 +56,13 @@ func main() {
 	// Generate Dart files
 	generator := NewGenerator(absOutputDir, *modelImportPath, localTypes)
 	for _, s := range structs {
+		if len(s.Fields) == 0 {
+			// Server-only struct: every field is json:"-".
+			// An empty Dart class would be noise (and its
+			// generated constructor does not compile).
+			log.Printf("  - Skipped %s (no JSON fields)", s.Name)
+			continue
+		}
 		if err := generator.Generate(s); err != nil {
 			log.Fatalf("Failed to generate Dart for %s: %v", s.Name, err)
 		}

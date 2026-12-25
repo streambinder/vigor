@@ -11,6 +11,7 @@ require (
 	github.com/lib/pq v1.12.3
 	github.com/openai/openai-go v1.12.0
 	github.com/pgvector/pgvector-go v0.4.1
+	github.com/resend/resend-go/v4 v4.20.1
 	github.com/rs/zerolog v1.35.1
 	github.com/valyala/quicktemplate v1.8.0
 	go.uber.org/goleak v1.3.0

@@ -56,7 +56,7 @@ func TestOAuthStoreErrorBranches(t *testing.T) {
 	t.Cleanup(func() { http.DefaultClient = saved })
 	app := Init()
 
-	userinfo := `{"id":"g-store","email":"store@example.com","name":"Store"}`
+	userinfo := `{"id":"g-store","email":"store@example.com","name":"Store","verified_email":true}`
 	script := func(status int, body string) {
 		http.DefaultClient = &http.Client{Transport: scriptedTransport{respond: func(req *http.Request) (*http.Response, error) {
 			return cannedResponse(status, body), nil
@@ -87,7 +87,7 @@ func TestOAuthStoreErrorBranches(t *testing.T) {
 	script(http.StatusOK, userinfo)
 	status, body = post()
 	expectStatus(t, status, http.StatusInternalServerError, body)
-	if !strings.Contains(string(body), "failed to link authentication method") {
+	if !strings.Contains(string(body), "failed to sign in") {
 		t.Fatalf("link body = %s", body)
 	}
 
@@ -100,7 +100,7 @@ func TestOAuthStoreErrorBranches(t *testing.T) {
 	script(http.StatusOK, userinfo)
 	status, body = post()
 	expectStatus(t, status, http.StatusInternalServerError, body)
-	if !strings.Contains(string(body), "failed to create user") {
+	if !strings.Contains(string(body), "failed to sign in") {
 		t.Fatalf("create body = %s", body)
 	}
 

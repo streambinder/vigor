@@ -13,8 +13,6 @@ class Identity {
   final String userId;
   @JsonKey(name: 'provider', defaultValue: '')
   final String provider;
-  @JsonKey(name: 'provider_user_id', defaultValue: '')
-  final String providerUserId;
   @JsonKey(name: 'created_at', toJson: _dateTimeToJson)
   final DateTime createdAt;
   @JsonKey(name: 'updated_at', toJson: _dateTimeToJson)
@@ -24,7 +22,6 @@ class Identity {
     required this.id,
     required this.userId,
     required this.provider,
-    required this.providerUserId,
     required this.createdAt,
     required this.updatedAt,
   });

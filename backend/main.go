@@ -15,6 +15,7 @@ import (
 	"github.com/streambinder/vigor/event"
 	"github.com/streambinder/vigor/handler"
 	"github.com/streambinder/vigor/llm"
+	"github.com/streambinder/vigor/mail"
 )
 
 func main() {
@@ -26,6 +27,28 @@ func main() {
 
 	if err := database.Init(); err != nil {
 		log.Fatal().Err(err).Msg("Failed to initialize database")
+	}
+
+	// The email surface derives from the mandatory mail
+	// configuration. Absent configuration is the expected
+	// state before the mail parameters of the instance exist:
+	// log it and start. A partial configuration is an operator
+	// error: log the variable classes loud, keep the surface
+	// closed, and never take Google sign-in down with it.
+	state := mail.CurrentState()
+	switch {
+	case state.Enabled:
+		log.Info().Msg("email authentication is enabled")
+	case state.Partial:
+		log.Error().Str("class", "mail_not_configured").
+			Strs("variables", state.Invalid).
+			Msg("authentication mail configuration is incomplete; email authentication is disabled")
+	default:
+		log.Info().Msg("email authentication is disabled: mail is not configured")
+	}
+	if state.KillSwitchInvalid {
+		log.Error().Str("class", "mail_kill_switch_invalid").
+			Msg("MAIL_KILL_SWITCH holds an invalid value")
 	}
 
 	if err := llm.ValidateInferenceStrategy(); err != nil {

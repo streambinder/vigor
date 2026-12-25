@@ -44,6 +44,15 @@ class LocaleProvider extends ChangeNotifier {
     if (saved != null) {
       final parts = saved.split('_');
       _locale = Locale(parts[0], parts.length > 1 ? parts[1] : null);
+      return;
+    }
+    // No saved preference: follow the device, so a new user
+    // sees the entry screens and the verification mail in
+    // their own language.
+    final platform = WidgetsBinding.instance.platformDispatcher.locale;
+    final match = Locale(platform.languageCode);
+    if (supportedLocales.contains(match)) {
+      _locale = match;
     }
   }
 

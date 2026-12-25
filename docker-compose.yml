@@ -94,6 +94,15 @@ services:
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       METRICS_URL: /data/metrics.db
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost:8080}
+      MAIL_AUTH_ENABLED: ${MAIL_AUTH_ENABLED:-}
+      MAIL_PROVIDER: ${MAIL_PROVIDER:-}
+      MAIL_API_KEY: ${MAIL_API_KEY:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      MAIL_REPLY_TO: ${MAIL_REPLY_TO:-}
+      MAIL_WEBHOOK_SECRET: ${MAIL_WEBHOOK_SECRET:-}
+      MAIL_HASH_KEY: ${MAIL_HASH_KEY:-}
+      MAIL_KILL_SWITCH: ${MAIL_KILL_SWITCH:-}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
     volumes:
       - metrics_data:/data
     networks:

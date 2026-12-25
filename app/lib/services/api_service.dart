@@ -27,10 +27,7 @@ class ApiService {
     try {
       final url = Uri.parse('${ApiConfig.baseUrl}$endpoint');
       AppLogger.debug('[ApiService] GET ${url.toString()}');
-      final response = await _client.get(
-        url,
-        headers: _buildHeaders(headers),
-      );
+      final response = await _client.get(url, headers: _buildHeaders(headers));
 
       return _handleResponse(response);
     } on SocketException {
@@ -54,10 +51,7 @@ class ApiService {
     try {
       final url = Uri.parse('${ApiConfig.baseUrl}$endpoint');
       AppLogger.debug('[ApiService] GET bytes ${url.toString()}');
-      final response = await _client.get(
-        url,
-        headers: _buildHeaders(headers),
-      );
+      final response = await _client.get(url, headers: _buildHeaders(headers));
       if (response.statusCode >= 200 && response.statusCode < 300) {
         return ApiResponse.success(
           response.bodyBytes,
@@ -169,7 +163,9 @@ class ApiService {
       final url = Uri.parse('${ApiConfig.baseUrl}$endpoint');
       final request = http.MultipartRequest('POST', url);
       if (headers != null) request.headers.addAll(headers);
-      request.files.add(http.MultipartFile.fromBytes(fieldName, bytes, filename: filename));
+      request.files.add(
+        http.MultipartFile.fromBytes(fieldName, bytes, filename: filename),
+      );
       final streamed = await request.send();
       final response = await http.Response.fromStream(streamed);
       return _handleResponse(response);
@@ -222,40 +218,33 @@ class ApiService {
       },
     );
 
-    return _client
-        .send(request)
-        .asStream()
-        .asyncExpand(
-          (response) {
-            if (response.statusCode != 200) {
-              // a non-200 has no SSE body: drain it (never read it)
-              // and surface a single error event instead of an empty
-              // stream, so callers can tell a 409 from a dropped
-              // connection. The 200 path below is untouched.
-              return Stream.fromFuture(response.stream.drain()).map(
-                (_) => SSEEvent('error', {
-                  'error': response.statusCode == 409
-                      ? 'generation_in_progress'
-                      : 'HTTP ${response.statusCode}',
-                  'code': response.statusCode == 409
-                      ? 'generation_in_progress'
-                      : 'http_error',
-                }),
-              );
-            }
-            return response.stream
-                .transform(utf8.decoder)
-                .transform(const LineSplitter())
-                .transform(parser);
-          },
+    return _client.send(request).asStream().asyncExpand((response) {
+      if (response.statusCode != 200) {
+        // a non-200 has no SSE body: drain it (never read it)
+        // and surface a single error event instead of an empty
+        // stream, so callers can tell a 409 from a dropped
+        // connection. The 200 path below is untouched.
+        return Stream.fromFuture(response.stream.drain()).map(
+          (_) => SSEEvent('error', {
+            'error': response.statusCode == 409
+                ? 'generation_in_progress'
+                : 'HTTP ${response.statusCode}',
+            'code': response.statusCode == 409
+                ? 'generation_in_progress'
+                : 'http_error',
+          }),
         );
+      }
+      return response.stream
+          .transform(utf8.decoder)
+          .transform(const LineSplitter())
+          .transform(parser);
+    });
   }
 
   /// Build headers with default values
   Map<String, String> _buildHeaders(Map<String, String>? customHeaders) {
-    final headers = {
-      ApiConfig.contentTypeHeader: ApiConfig.contentTypeJson,
-    };
+    final headers = {ApiConfig.contentTypeHeader: ApiConfig.contentTypeJson};
 
     if (customHeaders != null) {
       headers.addAll(customHeaders);
@@ -275,7 +264,7 @@ class ApiService {
         return ApiResponse.success(jsonData, statusCode);
       } else {
         final error = jsonData['error'] as String? ?? 'Unknown error';
-        return ApiResponse.error(error, statusCode);
+        return ApiResponse.error(error, statusCode, data: jsonData);
       }
     } catch (e) {
       if (statusCode >= 200 && statusCode < 300) {

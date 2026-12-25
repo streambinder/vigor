@@ -11,10 +11,13 @@ class PostRegisterRequest {
   final String email;
   @JsonKey(name: 'password', defaultValue: '')
   final String password;
+  @JsonKey(name: 'language', defaultValue: '')
+  final String language;
 
   PostRegisterRequest({
     required this.email,
     required this.password,
+    required this.language,
   });
 
   factory PostRegisterRequest.fromJson(Map<String, dynamic> json) => _$PostRegisterRequestFromJson(json);

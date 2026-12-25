@@ -2,17 +2,6 @@ package dto
 
 import "github.com/streambinder/vigor/model"
 
-// PostRegisterRequest represents the request for POST /register
-type PostRegisterRequest struct {
-	Email    string `json:"email"`
-	Password string `json:"password"`
-}
-
-// PostRegisterResponse represents the response for POST /register
-type PostRegisterResponse struct {
-	Message string `json:"message"`
-}
-
 // PostUnregisterResponse represents the response for POST /unregister
 type PostUnregisterResponse struct {
 	Message string `json:"message"`
