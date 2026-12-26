@@ -1,16 +1,16 @@
 {
   "name": "Máquina de peso muerto",
   "instructions": [
-    "Ajusta la altura del asiento y la plataforma para pies a la posición deseada.",
-    "Siéntate en la máquina con la espalda contra la almohadilla y los pies planos en la plataforma para pies.",
-    "Agarra los agarres o los lados del asiento para mayor estabilidad.",
-    "Activa los glúteos y los isquiotibiales y empuja con los talones para levantar el peso, manteniendo la espalda recta y evitando redondear los hombros.",
-    "Extiende las caderas totalmente en la posición superior del movimiento, apretando los glúteos.",
-    "Baja el peso de vuelta de forma controlada, manteniendo la tensión en los glúteos y los isquiotibiales."
+    "Carga los discos y colócate de pie en la plataforma entre las asas, con los pies a la anchura de las caderas.",
+    "Flexiona las caderas con la espalda plana y agarra las asas a los lados del cuerpo, con los brazos extendidos.",
+    "Aprieta el abdomen, levanta el pecho y mantén el peso sobre todo el pie.",
+    "Empuja con los pies y extiende las caderas y las rodillas hasta quedar de pie, apretando los glúteos mientras las asas se deslizan junto a los muslos.",
+    "Haz una pausa de pie sin inclinarte hacia atrás.",
+    "Empuja las caderas hacia atrás y flexiónate, deslizando las asas junto a las piernas con la espalda plana, y baja los discos de forma controlada hasta el inicio."
   ],
   "aliases": ["máquina peso muerto", "Peso muerto en máquina de palanca"],
   "sourceHash": {
     "name": "a375a1afedc2cba1525d4d356a29e14cc816daae7f9f1e9480eb0fd840421ba7",
-    "instructions": "88bca4d6db449959911abb03ace7ee0ae0c14bd947591278e0e6431673b91147"
+    "instructions": "b268500161706f10d84ecd52ff30aab1bf063d2a00fc002141519ddfc8526694"
   }
 }

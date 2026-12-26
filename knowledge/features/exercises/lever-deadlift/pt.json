@@ -1,16 +1,16 @@
 {
   "name": "Máquina de levantamento terra",
   "instructions": [
-    "Ajuste a altura do assento e a plataforma para os pés para a posição desejada.",
-    "Sente-se na máquina com as costas contra a almofada e os pés planos na plataforma para os pés.",
-    "Segure as manoplas ou as laterais do assento para estabilidade.",
-    "Contraia os glúteos e os posteriores de coxa e empurre pelos calcanhares para levantar o peso, mantendo as costas retas e evitando arredondar os ombros.",
-    "Estenda totalmente os quadris no topo do movimento, contraindo os glúteos.",
-    "Abaixe o peso de volta de forma controlada, mantendo a tensão nos glúteos e nos posteriores de coxa."
+    "Carrega os discos e fica de pé na plataforma entre as pegas, com os pés à largura das ancas.",
+    "Flete as ancas com as costas planas e agarra as pegas ao lado do corpo, com os braços estendidos.",
+    "Contrai o core, levanta o peito e mantém o peso sobre todo o pé.",
+    "Empurra com os pés e estende as ancas e os joelhos até ficares de pé, contraindo os glúteos enquanto as pegas deslizam junto às coxas.",
+    "Faz uma pausa de pé sem te inclinares para trás.",
+    "Empurra as ancas para trás e flete o tronco, deslizando as pegas junto às pernas com as costas planas, e baixa os discos de forma controlada até ao início."
   ],
   "aliases": ["máquina levantamento terra", "Levantamento terra com alavanca"],
   "sourceHash": {
     "name": "a375a1afedc2cba1525d4d356a29e14cc816daae7f9f1e9480eb0fd840421ba7",
-    "instructions": "88bca4d6db449959911abb03ace7ee0ae0c14bd947591278e0e6431673b91147"
+    "instructions": "b268500161706f10d84ecd52ff30aab1bf063d2a00fc002141519ddfc8526694"
   }
 }

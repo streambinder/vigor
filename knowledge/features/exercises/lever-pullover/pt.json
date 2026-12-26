@@ -1,16 +1,16 @@
 {
   "name": "Máquina de pullover",
   "instructions": [
-    "Ajuste o assento e as manoplas da máquina de alavanca para uma posição confortável",
-    "Sente-se na máquina com as costas contra a almofada e segure as manoplas com uma pegada por cima",
-    "Mantenha os braços levemente dobrados e o core contraído",
-    "Puxe lentamente as manoplas em direção ao peitoral, contraindo os dorsais",
-    "Faça uma pausa por um momento na contração máxima, depois volte lentamente à posição inicial",
-    "Repita pelo número desejado de repetições"
+    "Ajusta o assento para que os ombros fiquem alinhados com o ponto de rotação da máquina e seleciona o peso.",
+    "Senta-te com as costas contra o encosto e os pés planos no chão ou nos apoios para os pés.",
+    "Levanta os braços e agarra a barra longa acima da cabeça, apoiando os cotovelos nas almofadas para cotovelos com os braços fletidos.",
+    "Puxa a barra para baixo descrevendo um arco à frente do corpo, levando os cotovelos em direção às costelas e contraindo os dorsais enquanto o tronco fica contra o encosto.",
+    "Traz a barra até à parte baixa do peito e faz uma pausa na contração máxima.",
+    "Devolve a barra acima da cabeça de forma lenta e controlada até ao alongamento completo, sem deixar a pilha de pesos descansar."
   ],
   "sourceHash": {
     "name": "9603d9ecd990629ab2a9b311d239451021bc8cb07b94533bd68122574b53d4d9",
-    "instructions": "73078d5192c67c77fdd87e8adae0d460eeb86689a9a5c1bf68646f34b872129a"
+    "instructions": "f8bc455f0bcfb7b24984c51a6bf1586eff645f87e9f8054a1c1a3f276197be61"
   },
   "aliases": ["Pullover com alavanca"]
 }

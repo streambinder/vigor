@@ -1,16 +1,16 @@
 {
   "name": "Máquina de pullover",
   "instructions": [
-    "Ajusta el asiento y los agarres de la máquina de palanca a una posición cómoda",
-    "Siéntate en la máquina con la espalda contra la almohadilla y agarra los agarres con un agarre prono",
-    "Mantén los brazos ligeramente flexionados y el core activado",
-    "Tira lentamente de los agarres hacia tu pecho, apretando tus dorsales",
-    "Pausa un momento en la contracción máxima, luego vuelve lentamente a la posición inicial",
-    "Repite el número deseado de repeticiones"
+    "Ajusta el asiento para que los hombros queden alineados con el punto de giro de la máquina y selecciona el peso.",
+    "Siéntate con la espalda contra el respaldo y los pies planos en el suelo o en los reposapiés.",
+    "Levanta los brazos y agarra la barra larga por encima de la cabeza, apoyando los codos en las almohadillas con los brazos flexionados.",
+    "Tira de la barra hacia abajo describiendo un arco frente al cuerpo, llevando los codos hacia las costillas y apretando los dorsales mientras el torso permanece contra el respaldo.",
+    "Lleva la barra hasta la parte baja del pecho y haz una pausa en la contracción máxima.",
+    "Devuelve la barra por encima de la cabeza de forma lenta y controlada hasta el estiramiento completo, sin dejar que la pila de pesos descanse."
   ],
   "aliases": ["máquina pullover", "Pullover en máquina de palanca"],
   "sourceHash": {
     "name": "9603d9ecd990629ab2a9b311d239451021bc8cb07b94533bd68122574b53d4d9",
-    "instructions": "73078d5192c67c77fdd87e8adae0d460eeb86689a9a5c1bf68646f34b872129a"
+    "instructions": "f8bc455f0bcfb7b24984c51a6bf1586eff645f87e9f8054a1c1a3f276197be61"
   }
 }
