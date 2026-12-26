@@ -236,10 +236,10 @@ func integrationTypePool(t *testing.T) []model.Exercise {
 	pool := append(work,
 		// machines and cables
 		model.Exercise{ID: "alternate-lateral-pulldown", Name: "Alternate Lateral Pulldown", Muscles: []string{"back", "arms"}, Equipment: []string{"cable"}, Mode: "reps", Difficulty: 45, Type: "machines_cables", MovementPattern: []string{"Pull"}},
-		model.Exercise{ID: "assisted-dip-machine", Name: "Assisted Dip Machine", Muscles: []string{"chest", "arms"}, Equipment: []string{"leverage machine"}, Mode: "reps", Difficulty: 35, Type: "machines_cables", MovementPattern: []string{"Push"}},
-		model.Exercise{ID: "ab-crunch-machine", Name: "Ab Crunch Machine", Muscles: []string{"core"}, Equipment: []string{"leverage machine"}, Mode: "reps", Difficulty: 30, Type: "machines_cables", MovementPattern: []string{"Core"}},
-		model.Exercise{ID: "adductor-machine", Name: "Adductor Machine", Muscles: []string{"legs"}, Equipment: []string{"leverage machine"}, Mode: "either", Difficulty: 25, Type: "machines_cables", MovementPattern: []string{"Hip Abduction"}},
-		model.Exercise{ID: "assisted-pull-up-machine", Name: "Assisted Pull Up Machine", Muscles: []string{"back"}, Equipment: []string{"leverage machine"}, Mode: "reps", Difficulty: 35, Type: "machines_cables", MovementPattern: []string{"Pull"}},
+		model.Exercise{ID: "assisted-dip-machine", Name: "Assisted Dip Machine", Muscles: []string{"chest", "arms"}, Equipment: []string{"assisted dip machine"}, Mode: "reps", Difficulty: 35, Type: "machines_cables", MovementPattern: []string{"Push"}},
+		model.Exercise{ID: "ab-crunch-machine", Name: "Ab Crunch Machine", Muscles: []string{"core"}, Equipment: []string{"ab crunch machine"}, Mode: "reps", Difficulty: 30, Type: "machines_cables", MovementPattern: []string{"Core"}},
+		model.Exercise{ID: "adductor-machine", Name: "Adductor Machine", Muscles: []string{"legs"}, Equipment: []string{"adductor machine"}, Mode: "either", Difficulty: 25, Type: "machines_cables", MovementPattern: []string{"Hip Abduction"}},
+		model.Exercise{ID: "assisted-pull-up-machine", Name: "Assisted Pull Up Machine", Muscles: []string{"back"}, Equipment: []string{"assisted pull-up machine"}, Mode: "reps", Difficulty: 35, Type: "machines_cables", MovementPattern: []string{"Pull"}},
 		// bands
 		model.Exercise{ID: "band-bench-press", Name: "Band Bench Press", Muscles: []string{"shoulders", "chest"}, Equipment: []string{"band"}, Mode: "reps", Difficulty: 45, Type: "bands", MovementPattern: []string{"Push"}},
 		model.Exercise{ID: "band-bent-over-row", Name: "Band Bent Over Row", Muscles: []string{"back"}, Equipment: []string{"band"}, Mode: "reps", Difficulty: 35, Type: "bands", MovementPattern: []string{"Pull"}},
@@ -366,9 +366,9 @@ func applyCatalogFields(t *testing.T, pool []model.Exercise) {
 	stampEquipmentTraits(t, pool)
 }
 
-// stampEquipmentTraits stamps the cycle 029 equipment traits
-// (loadable, parent) from the equipment catalog data, exactly as
-// the knowledge bootstrap derives them.
+// stampEquipmentTraits stamps the loadable trait from the
+// equipment catalog data, exactly as the knowledge bootstrap
+// derives it.
 func stampEquipmentTraits(t *testing.T, pool []model.Exercise) {
 	t.Helper()
 	raw, err := os.ReadFile(filepath.Join("..", "..", "knowledge",
@@ -381,15 +381,10 @@ func stampEquipmentTraits(t *testing.T, pool []model.Exercise) {
 		t.Fatalf("parse equipment catalog: %v", err)
 	}
 	loadable := model.LoadableEquipmentIDs(vocabulary)
-	parents := model.EquipmentParents(vocabulary)
 	for i := range pool {
 		for _, equipment := range pool[i].Equipment {
 			if loadable[equipment] {
 				pool[i].Loadable = true
-			}
-			if parent, ok := parents[equipment]; ok {
-				pool[i].EquipmentParents = append(
-					pool[i].EquipmentParents, parent)
 			}
 		}
 	}
@@ -1523,7 +1518,7 @@ func TestGenTrainingDAGTrajectories(t *testing.T) {
 		req.Methodology = &strength
 		req.Duration = 45
 		req.WorkExercises = machinePool
-		req.EquipmentIDs = []string{"leverage machine"}
+		req.EquipmentIDs = []string{"chest press machine", "lat pulldown machine", "leg press machine", "seated row machine", "shoulder press machine", "lying leg curl machine"}
 		req.UserPrompt = "Machine session: chest press machine and lever chest press, " +
 			"lat pulldown machine, leg press machine and seated row machine."
 		training, _ := run(t, req)

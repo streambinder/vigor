@@ -77,6 +77,9 @@ func UpdateProfile(userID uuid.UUID, params UpdateProfileParams) (model.Profile,
 		if goals, ok := params.Data["goals"].([]any); ok && len(goals) > MaxGoals {
 			return profile, fmt.Errorf("maximum of %d goals allowed", MaxGoals)
 		}
+		if err := validateFavoriteEquipment(params.Data); err != nil {
+			return profile, err
+		}
 	}
 
 	if params.Prompt != nil && utf8.RuneCountInString(*params.Prompt) > MaxProfilePromptLength {
@@ -127,4 +130,28 @@ func UpdateProfile(userID uuid.UUID, params UpdateProfileParams) (model.Profile,
 		return nil
 	})
 	return profile, err
+}
+
+// validateFavoriteEquipment checks preferences.equipment ids in a
+// profile data update against the canonical vocabulary (cycle
+// 034). An absent or non-list value carries no favorite equipment
+// declaration to validate.
+func validateFavoriteEquipment(data map[string]any) error {
+	preferences, ok := data["preferences"].(map[string]any)
+	if !ok {
+		return nil
+	}
+	raw, ok := preferences["equipment"].([]any)
+	if !ok {
+		return nil
+	}
+	ids := make([]string, 0, len(raw))
+	for _, value := range raw {
+		id, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("%w: %v", ErrUnknownEquipment, value)
+		}
+		ids = append(ids, id)
+	}
+	return ValidateEquipmentIDs(ids)
 }

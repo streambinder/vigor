@@ -5,21 +5,18 @@ import 'package:vigor/generated/app_localizations.dart';
 import 'package:vigor/models/equipment_info.dart';
 import 'package:vigor/utils/knowledge_labels.dart';
 
-// Cycle 029: equipment labels come from the catalog data names,
-// grouped dedicated machines included; the hardcoded switch stays
-// only as the offline and modifier fallback.
+// Equipment labels come from the flat catalog data names; the
+// hardcoded switch stays only as the offline and modifier fallback.
 void main() {
-  test('equipment info parses names, parent and traits', () {
+  test('equipment info parses names and traits', () {
     final item = EquipmentInfo.fromJson({
       'id': 'alpha machine',
       'is_weighted': false,
       'aliases': ['alpha'],
       'names': {'en': 'Alpha Machine', 'it': 'Macchina Alfa'},
-      'parent': 'generic machine',
       'dedicated': true,
       'loadable': true,
     });
-    expect(item.parent, 'generic machine');
     expect(item.dedicated, isTrue);
     expect(item.loadable, isTrue);
     expect(item.labelFor('it'), 'Macchina Alfa');
@@ -32,7 +29,6 @@ void main() {
         id: 'alpha machine',
         isWeighted: false,
         names: {'en': 'Alpha Machine', 'it': 'Macchina Alfa'},
-        parent: 'generic machine',
         dedicated: true,
         loadable: true,
       ),

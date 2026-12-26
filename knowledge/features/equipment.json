@@ -27,7 +27,6 @@
       "腹筋クランチマシン",
       "腹筋 クランチ マシン"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -78,7 +77,6 @@
       "레버 시티드 힙 어브덕션",
       "머신 시티드 힙 앱덕션"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -128,7 +126,6 @@
       "레버 시티드 힙 어덕션",
       "머신 시티드 힙 어덕션"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -180,7 +177,6 @@
       "보조 체스트 딥스 (무릎 꿇은 자세)",
       "어시스트 체스트 딥스 닐링"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -237,7 +233,6 @@
       "어시스트 풀 업 머신",
       "보조 풀업"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -288,7 +283,6 @@
       "레버 백 익스텐션",
       "머신 백 익스텐션"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -378,7 +372,6 @@
       "ベルトスクワット",
       "벨트 스쿼트"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -439,7 +432,6 @@
       "머신 바이셉스 컬",
       "레버 바이셉스 컬"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -558,7 +550,6 @@
       "ケーブルプルダウン",
       "케이블 풀다운"
     ],
-    "parent": "cable",
     "dedicated": true,
     "loadable": true
   },
@@ -601,7 +592,6 @@
       "머신 카프 프레스",
       "레버 카프 프레스"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -631,7 +621,6 @@
       "キャプテンズチェアレッグレイズ",
       "캡틴스 체어 레그 레이즈"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": false
   },
@@ -678,7 +667,6 @@
       "레버 체스트 프레스",
       "머신 체스트 프레스"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -727,7 +715,6 @@
       "머신 리버스 그립 버티컬 로우",
       "레버 리버스 그립 버티컬 로우"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -767,7 +754,6 @@
       "머신 데드리프트",
       "레버 데드리프트"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -895,7 +881,6 @@
       "臀 驱动 器械",
       "グルート ドライブ マシン"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -950,7 +935,6 @@
       "슬레드 hack 스쿼트",
       "핵 스쿼트"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -1016,7 +1000,6 @@
       "머신 하이 로우",
       "레버 하이 로우"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -1046,7 +1029,6 @@
       "レバーヒップエクステンション V. 2",
       "레버 힙 익스텐션 V. 2"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -1111,7 +1093,6 @@
       "머신 닐링 레그 컬",
       "레버 무릎 꿇은 자세 레그 컬"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -1158,7 +1139,6 @@
       "레버 프론트 풀다운",
       "머신 프론트 풀다운"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -1208,7 +1188,6 @@
       "레버 레터럴 레이즈",
       "머신 래터럴 레이즈"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -1249,7 +1228,6 @@
       "머신 레그 익스텐션",
       "레버 레그 익스텐션"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -1290,26 +1268,7 @@
       "슬레드 레그 프레스 사이드",
       "슬레드 45° 레그프레스 (측면 시점)"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
-    "loadable": true
-  },
-  {
-    "id": "leverage machine",
-    "names": {
-      "en": "Leverage Machine",
-      "it": "Macchina a Leva",
-      "es": "Máquina de Palanca",
-      "fr": "Machine à Levier",
-      "de": "Hebelmaschine",
-      "pt": "Máquina de Alavanca",
-      "ru": "Рычажный тренажёр",
-      "zh": "杠杆器械",
-      "ja": "レバレッジマシン",
-      "ko": "레버리지 머신"
-    },
-    "aliases": ["plate loaded machine", "рычажный тренажер", "杠杆机"],
-    "dedicated": false,
     "loadable": true
   },
   {
@@ -1336,7 +1295,6 @@
       "低 划船 器械",
       "ロウ ロウ マシン"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -1394,7 +1352,6 @@
       "레버 누워서 레그 컬",
       "머신 라잉 레그 컬"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -1434,7 +1391,6 @@
       "スレッドライイングスクワット",
       "슬레드 라잉 스쿼트"
     ],
-    "parent": "sled machine",
     "dedicated": true,
     "loadable": true
   },
@@ -1488,7 +1444,6 @@
       "nordic カール マシン",
       "nordic 컬 머신"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": false
   },
@@ -1580,7 +1535,6 @@
       "레버 시티드 플라이",
       "머신 시티드 플라이"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -1620,7 +1574,6 @@
       "ペンデュラムスクワット",
       "펜듈럼 스쿼트"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -1701,7 +1654,6 @@
       "레버 프리처 컬",
       "머신 preacher 컬"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -1749,7 +1701,6 @@
       "프롤러 슬레드 푸시",
       "슬레드 푸시"
     ],
-    "parent": "sled machine",
     "dedicated": true,
     "loadable": true
   },
@@ -1814,7 +1765,6 @@
       "머신 풀오버",
       "레버 풀오버"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -1866,7 +1816,6 @@
       "레버 시티드 리버스 플라이",
       "머신 시티드 리버스 플라이"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -1947,7 +1896,6 @@
       "레버 리버스 하이퍼익스텐션",
       "머신 리버스 하이퍼익스텐션"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -2070,7 +2018,6 @@
       "旋转 躯干 器械",
       "ロータリー トルソ マシン"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -2157,7 +2104,6 @@
       "케이블 시티드 로우",
       "케이블 머신 로우"
     ],
-    "parent": "cable",
     "dedicated": true,
     "loadable": true
   },
@@ -2238,7 +2184,6 @@
       "머신 시티드 카프 프레스",
       "레버 시티드 카프 레이즈"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -2298,7 +2243,6 @@
       "레버 시티드 딥스",
       "머신 시티드 딥스"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -2339,7 +2283,6 @@
       "머신 시티드 good morning",
       "레버 시티드 굿모닝"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -2398,7 +2341,6 @@
       "머신 시티드 레그 컬",
       "앉아서 레그 컬"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -2442,7 +2384,6 @@
       "머신 시티드 로우",
       "레버 시티드 로우"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -2520,7 +2461,6 @@
       "레버 밀리터리 프레스",
       "머신 밀리터리 프레스"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -2564,7 +2504,6 @@
       "머신 슈러그",
       "레버 슈러그"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -2594,7 +2533,6 @@
       "sissy スクワット マシン",
       "sissy 스쿼트 머신"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": false
   },
@@ -2622,33 +2560,6 @@
     ],
     "dedicated": false,
     "loadable": false
-  },
-  {
-    "id": "sled machine",
-    "names": {
-      "en": "Sled Machine",
-      "it": "Slitta",
-      "es": "Trineo",
-      "fr": "Traîneau",
-      "de": "Schlitten",
-      "pt": "Trenó",
-      "ru": "Сани",
-      "zh": "雪橇机",
-      "ja": "スレッドマシン",
-      "ko": "슬레드 머신"
-    },
-    "aliases": [
-      "sled",
-      "prowler",
-      "traineau",
-      "санки",
-      "スレッド",
-      "슬레드",
-      "slitta zavorrata",
-      "trineo de empuje"
-    ],
-    "dedicated": false,
-    "loadable": true
   },
   {
     "id": "smith machine",
@@ -2744,7 +2655,6 @@
       "머신 스탠딩 카프 레이즈",
       "레버 스탠딩 카프 레이즈"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -2786,7 +2696,6 @@
       "머신 스탠딩 체스트 프레스",
       "레버 스탠딩 체스트 프레스"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -2826,7 +2735,6 @@
       "스탠딩 레그 컬",
       "서서 레그 컬"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -2923,7 +2831,6 @@
       "머신 t 바 로우",
       "레버 T바 로우"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },
@@ -3030,7 +2937,6 @@
       "머신 트라이셉스 익스텐션",
       "레버 트라이셉스 익스텐션"
     ],
-    "parent": "leverage machine",
     "dedicated": true,
     "loadable": true
   },

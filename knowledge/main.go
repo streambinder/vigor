@@ -521,18 +521,12 @@ func boostrapExercises(gormDB *gorm.DB) error {
 			}
 		}
 		row.Aliases = derivedAliases(bundle)
-		// Loadable and generic parents derive from the equipment
-		// traits (cycle 029); validation already proved every
-		// reference is in vocabulary.
+		// Loadable derives from the equipment traits; validation
+		// already proved every reference is in vocabulary.
 		row.Loadable = false
-		row.EquipmentParents = nil
 		for _, equipment := range row.Equipment {
-			entry := equipmentVocabulary[equipment]
-			if entry.Loadable {
+			if equipmentVocabulary[equipment].Loadable {
 				row.Loadable = true
-			}
-			if entry.Parent != "" {
-				row.EquipmentParents = append(row.EquipmentParents, entry.Parent)
 			}
 		}
 		if err := gormDB.Save(&row).Error; err != nil {

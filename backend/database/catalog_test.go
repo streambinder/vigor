@@ -8,9 +8,9 @@ import (
 	"gorm.io/gorm"
 )
 
-// Cycle 029: merge-map resolution and footprint expansion read the
-// knowledge catalog; a read failure resolves to the declared ids.
-func TestCatalogMergeAndExpansion(t *testing.T) {
+// Merge-map resolution and the flat equipment catalog read the
+// knowledge database; a read failure resolves to the declared ids.
+func TestCatalogMergeAndEquipment(t *testing.T) {
 	db, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{})
 	if err != nil {
 		t.Fatal(err)
@@ -24,11 +24,7 @@ func TestCatalogMergeAndExpansion(t *testing.T) {
 		t.Fatal(err)
 	}
 	equipment := []model.Equipment{
-		{ID: "generic machine"},
-		{
-			ID: "alpha machine", Parent: "generic machine",
-			Dedicated: true, Loadable: true,
-		},
+		{ID: "alpha machine", Dedicated: true, Loadable: true},
 		{ID: "barbell", Loadable: true},
 	}
 	if err := db.Create(&equipment).Error; err != nil {
@@ -49,21 +45,8 @@ func TestCatalogMergeAndExpansion(t *testing.T) {
 		t.Errorf("ResolveExerciseIDs = %v", got)
 	}
 	catalog, err := EquipmentCatalog()
-	if err != nil || len(catalog) != 3 {
+	if err != nil || len(catalog) != 2 {
 		t.Errorf("EquipmentCatalog = %v, %v", catalog, err)
-	}
-	expanded := ExpandDeclaredEquipment([]string{"generic machine"})
-	found := false
-	for _, id := range expanded {
-		if id == "alpha machine" {
-			found = true
-		}
-	}
-	if !found {
-		t.Errorf("ExpandDeclaredEquipment = %v, want alpha machine served", expanded)
-	}
-	if got := ExpandDeclaredEquipment([]string{"alpha machine"}); len(got) != 1 {
-		t.Errorf("dedicated expansion = %v, want only itself", got)
 	}
 
 	// Read failure: history stays readable, declared stands.
@@ -82,8 +65,5 @@ func TestCatalogMergeAndExpansion(t *testing.T) {
 	}
 	if _, err := EquipmentCatalog(); err == nil {
 		t.Error("EquipmentCatalog on dropped table succeeded, want error")
-	}
-	if got := ExpandDeclaredEquipment([]string{"generic machine"}); len(got) != 1 || got[0] != "generic machine" {
-		t.Errorf("failed expansion = %v, want declared", got)
 	}
 }

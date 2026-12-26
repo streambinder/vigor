@@ -8,18 +8,17 @@ import (
 )
 
 // Equipment defines available exercise equipment with multilingual
-// aliases. A dedicated entry is a machine that serves one movement
-// (cycle 029): it carries structured names in every catalog
-// language, an optional one-level generic parent, and explicit
-// dedicated and loadable traits. Generic equipment serves many
-// movements. Declaring a generic parent in a gym serves its
-// dedicated children too; declaring a dedicated machine serves only
-// that machine.
+// aliases. Equipment is flat (cycle 034): there is no parent, no
+// generic category, and no expansion. An exercise mentions zero or
+// more equipment ids it needs; a gym declares equipment ids; the
+// exercise is servable exactly when every id it mentions is
+// declared. A dedicated entry is a machine that serves one
+// movement, with explicit dedicated and loadable traits from the
+// catalog data.
 type Equipment struct {
 	ID        string            `gorm:"type:varchar(255);primaryKey" json:"id"`
 	Names     map[string]string `gorm:"type:jsonb;serializer:json" json:"names,omitempty"`
 	Aliases   pq.StringArray    `gorm:"type:text[]" json:"aliases,omitempty"`
-	Parent    string            `gorm:"type:varchar(255);not null;default:''" json:"parent,omitempty"`
 	Dedicated bool              `gorm:"not null;default:false" json:"dedicated,omitempty"`
 	Loadable  bool              `gorm:"not null;default:false" json:"loadable,omitempty"`
 
@@ -33,43 +32,6 @@ type Equipment struct {
 // the canonical record language plus the nine overlays.
 func CatalogLanguages() []string {
 	return append([]string{"en"}, OverlayLanguages...)
-}
-
-// ExpandEquipment returns the servable equipment ids for a declared
-// list: the declared ids plus the dedicated children of every
-// declared generic parent. The declared list itself is never
-// rewritten; expansion is a query-time footprint semantic only, and
-// it never runs in reverse (a dedicated machine does not satisfy
-// its generic parent).
-func ExpandEquipment(declared []string, catalog []Equipment) []string {
-	servable := make([]string, 0, len(declared))
-	seen := make(map[string]bool, len(declared))
-	for _, id := range declared {
-		if id != "" && !seen[id] {
-			seen[id] = true
-			servable = append(servable, id)
-		}
-	}
-	for _, entry := range catalog {
-		if entry.Parent != "" && seen[entry.Parent] && !seen[entry.ID] {
-			seen[entry.ID] = true
-			servable = append(servable, entry.ID)
-		}
-	}
-	return servable
-}
-
-// EquipmentParents maps each dedicated equipment id to its generic
-// parent, for exclusion and footprint predicates that read an
-// exercise's equipment list.
-func EquipmentParents(catalog []Equipment) map[string]string {
-	parents := make(map[string]string)
-	for _, entry := range catalog {
-		if entry.Parent != "" {
-			parents[entry.ID] = entry.Parent
-		}
-	}
-	return parents
 }
 
 // LoadableEquipmentIDs is the set of equipment ids whose trait

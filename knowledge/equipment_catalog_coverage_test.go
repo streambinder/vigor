@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-// Cycle 029 coverage: every fail-closed branch of the equipment
+// Equipment catalog coverage: every fail-closed branch of the equipment
 // catalog validation rejects its fixture, and the merge bootstrap,
 // residue prune and count verification run against the fake wire
 // server.
@@ -28,21 +28,11 @@ func TestValidateEquipmentCatalogRejections(t *testing.T) {
 			"missing name", `[{"id": "generic", "names": {"en": "Fake"}}]`,
 			`[]`, "carries no it name",
 		},
-		{"parent missing", `[` + generic + `,
-			{"id": "child", ` + names + `, "parent": "ghost",
-			 "dedicated": true}]`, `[]`, "not in vocabulary"},
-		{"own parent", `[{"id": "generic", ` + names + `,
-			"parent": "generic"}]`, `[]`, "its own parent"},
-		{"dedicated parent", `[
-			{"id": "parent", ` + names + `, "dedicated": true},
-			{"id": "child", ` + names + `, "parent": "parent",
-			 "dedicated": true}]`, `[]`, "want generic"},
-		{"two levels", `[` + generic + `,
-			{"id": "mid", ` + names + `, "parent": "generic"},
-			{"id": "child", ` + names + `, "parent": "mid",
-			 "dedicated": true}]`, `[]`, "want one level"},
-		{"dedicated serves none", `[` + generic + `,
+		{"parent field", `[` + generic + `,
 			{"id": "child", ` + names + `, "parent": "generic",
+			 "dedicated": true}]`, `[]`, "unknown field"},
+		{"dedicated serves none", `[` + generic + `,
+			{"id": "child", ` + names + `,
 			 "dedicated": true}]`, `[]`, "serves no exercise"},
 		{
 			"merge empty", `[` + generic + `]`,
@@ -111,7 +101,7 @@ func TestValidateEquipmentCatalogRejections(t *testing.T) {
 		`"equipment": []`, `"equipment": ["child"]`, 1)
 	chdirFeatures(t, map[string]string{
 		"equipment.json": `[` + generic + `,
-			{"id": "child", ` + names + `, "parent": "generic",
+			{"id": "child", ` + names + `,
 			 "dedicated": true}]`,
 		"exercise-merges.json":         `[]`,
 		"exercises/fake-press/en.json": press,

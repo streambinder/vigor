@@ -1458,9 +1458,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get equipmentKettlebell => '케틀벨';
 
   @override
-  String get equipmentLeverageMachine => '레버리지 머신';
-
-  @override
   String get equipmentMedicineBall => '메디신볼';
 
   @override
@@ -1486,9 +1483,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get equipmentSkiergMachine => '스키에르그';
-
-  @override
-  String get equipmentSledMachine => '슬레드 머신';
 
   @override
   String get equipmentSmithMachine => '스미스 머신';

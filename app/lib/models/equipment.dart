@@ -14,8 +14,6 @@ class Equipment {
   final Map<String, String>? names;
   @JsonKey(name: 'aliases')
   final List<String>? aliases;
-  @JsonKey(name: 'parent')
-  final String? parent;
   @JsonKey(name: 'dedicated')
   final bool? dedicated;
   @JsonKey(name: 'loadable')
@@ -27,7 +25,6 @@ class Equipment {
     required this.id,
     this.names,
     this.aliases,
-    this.parent,
     this.dedicated,
     this.loadable,
     this.exercises,

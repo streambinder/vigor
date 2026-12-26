@@ -141,7 +141,7 @@ var serviceExerciseColumns = []string{
 	"exercise_id", "text", "distance", "has_equipment",
 	"id", "name", "aliases", "equipment", "muscles", "reference",
 	"instructions", "difficulty", "is_mobility", "mode", "type",
-	"created_at", "updated_at", "loadable", "equipment_parents",
+	"created_at", "updated_at", "loadable",
 }
 
 func serviceExerciseRow(id, name, muscles string, difficulty int64, mobility bool) []driver.Value {
@@ -156,7 +156,7 @@ func serviceExerciseRow(id, name, muscles string, difficulty int64, mobility boo
 		id, "text for " + id, 0.05, false,
 		id, name, "{}", "{}", muscles, "",
 		"{}", difficulty, mobility, mode, typ,
-		now, now, false, "{}",
+		now, now, false,
 	}
 }
 
@@ -171,13 +171,13 @@ func (c *serviceFakeKnowledgeConn) QueryContext(_ context.Context, query string,
 		strings.Contains(lower, `from "equipment"`):
 		// the declared equipment resolves to itself, so the
 		// gate reads a servable set the barbell work violates
-		columns := []string{"id", "names", "aliases", "parent", "dedicated", "loadable", "created_at", "updated_at"}
+		columns := []string{"id", "names", "aliases", "dedicated", "loadable", "created_at", "updated_at"}
 		var rows [][]driver.Value
 		for _, arg := range args {
 			text, _ := arg.Value.(string)
 			for _, id := range []string{"dumbbell", "barbell"} {
 				if strings.Contains(text, id) {
-					rows = append(rows, []driver.Value{id, "{}", "{}", "", false, false, now, now})
+					rows = append(rows, []driver.Value{id, "{}", "{}", false, false, now, now})
 				}
 			}
 		}
@@ -231,7 +231,7 @@ func (c *serviceFakeKnowledgeConn) QueryContext(_ context.Context, query string,
 	case strings.Contains(lower, "exercises"):
 		columns := []string{
 			"id", "name", "aliases", "equipment", "muscles", "reference",
-			"instructions", "difficulty", "is_mobility", "mode", "type", "created_at", "updated_at", "loadable", "equipment_parents",
+			"instructions", "difficulty", "is_mobility", "mode", "type", "created_at", "updated_at", "loadable",
 		}
 		trim := func(row []driver.Value) []driver.Value { return row[4:] }
 		rows := [][]driver.Value{

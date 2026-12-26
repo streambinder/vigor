@@ -19,7 +19,7 @@ func getEquipment(c *fiber.Ctx) error {
 	for i, item := range items {
 		dtoItems[i] = dto.EquipmentItem{
 			ID: item.ID, IsWeighted: item.IsWeighted, Aliases: item.Aliases,
-			Names: item.Names, Parent: item.Parent,
+			Names:     item.Names,
 			Dedicated: item.Dedicated, Loadable: item.Loadable,
 		}
 	}

@@ -53,11 +53,9 @@ type JudgeInput struct {
 	// the gate read. An exercise absent from the map is judged
 	// by its ID alone.
 	Exercises map[string]model.Exercise
-	// EquipmentIDs is the servable equipment the session may
-	// use: declared ids plus the dedicated children of declared
-	// generic parents (cycle 029 footprint expansion, applied by
-	// the caller). Empty means unrestricted: the equipment check
-	// does not run.
+	// EquipmentIDs is the declared equipment the session may
+	// use, exact flat ids (cycle 034). Empty means
+	// unrestricted: the equipment check does not run.
 	EquipmentIDs []string
 	Elements     []pipeline.ExplicitElement
 	Conflicts    []pipeline.ConflictRecord

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../design/tokens.dart';
 import '../generated/app_localizations.dart';
 import '../models/equipment_info.dart';
@@ -53,18 +54,8 @@ class _EquipmentSelectorState extends State<EquipmentSelector> {
     setState(() {
       _loading = false;
       if (response.isSuccess && response.data != null) {
-        _allEquipment = response.data!
-          ..sort((a, b) {
-            // dedicated machines group under their generic parent
-            final groupA = a.parent.isEmpty ? a.id : a.parent;
-            final groupB = b.parent.isEmpty ? b.id : b.parent;
-            final byGroup = groupA.compareTo(groupB);
-            if (byGroup != 0) return byGroup;
-            if (a.parent.isEmpty != b.parent.isEmpty) {
-              return a.parent.isEmpty ? -1 : 1;
-            }
-            return a.id.compareTo(b.id);
-          });
+        // equipment is flat (cycle 034): one list, sorted by id
+        _allEquipment = response.data!..sort((a, b) => a.id.compareTo(b.id));
         // notify parent about weighted modifiers
         final weighted = _allEquipment!
             .where((e) => e.isWeighted)

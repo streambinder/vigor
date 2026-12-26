@@ -41,15 +41,3 @@ func EquipmentCatalog() ([]model.Equipment, error) {
 	}
 	return catalog, nil
 }
-
-// ExpandDeclaredEquipment returns the servable ids for a declared
-// equipment list: declared ids plus dedicated children of declared
-// generic parents (cycle 029 footprint). On a knowledge read
-// failure the declared list stands as declared.
-func ExpandDeclaredEquipment(declared []string) []string {
-	catalog, err := EquipmentCatalog()
-	if err != nil {
-		return declared
-	}
-	return model.ExpandEquipment(declared, catalog)
-}

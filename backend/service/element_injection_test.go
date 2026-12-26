@@ -16,16 +16,16 @@ import (
 // the equipment reason instead of a catalog claim.
 func TestInjectElementExercises(t *testing.T) {
 	pool := []model.Exercise{
-		{ID: "adductor-machine", Name: "Adductor Machine", Equipment: []string{"leverage machine"}},
+		{ID: "adductor-machine", Name: "Adductor Machine", Equipment: []string{"adductor machine"}},
 	}
 	catalog := []model.Exercise{
 		{ID: "walking-on-incline-treadmill", Name: "Walking On Incline Treadmill", Equipment: []string{"treadmill"}},
 		{ID: "stationary-bike-walk", Name: "Stationary Bike Walk", Equipment: []string{"stationary bike"}},
-		{ID: "adductor-machine", Name: "Adductor Machine", Equipment: []string{"leverage machine"}},
+		{ID: "adductor-machine", Name: "Adductor Machine", Equipment: []string{"adductor machine"}},
 	}
 
 	// The gym serves the treadmill, not the stationary bike.
-	got := injectElementExercises(pool, catalog, []string{"leverage machine", "treadmill"})
+	got := injectElementExercises(pool, catalog, []string{"adductor machine", "treadmill"})
 	ids := make(map[string]bool, len(got))
 	for _, ex := range got {
 		ids[ex.ID] = true

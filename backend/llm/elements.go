@@ -185,16 +185,10 @@ func exclusionBans(element pipeline.ExplicitElement, ex model.Exercise) bool {
 	case element.ExerciseID != "":
 		return element.ExerciseID == ex.ID
 	case element.EquipmentID != "":
-		// Excluding a generic parent bans its dedicated children
-		// (cycle 029); excluding a dedicated machine bans only
-		// its own exercises.
+		// Equipment is flat (cycle 034): excluding an equipment
+		// id bans exactly the exercises that mention it.
 		for _, equipment := range ex.Equipment {
 			if equipment == element.EquipmentID {
-				return true
-			}
-		}
-		for _, parent := range ex.EquipmentParents {
-			if parent == element.EquipmentID {
 				return true
 			}
 		}

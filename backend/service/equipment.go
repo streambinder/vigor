@@ -1,6 +1,9 @@
 package service
 
 import (
+	"errors"
+	"fmt"
+
 	"github.com/lib/pq"
 	"github.com/streambinder/vigor/database"
 	"github.com/streambinder/vigor/model"
@@ -10,15 +13,14 @@ import (
 const WeightModifier = "weight"
 
 // EquipmentItem holds an equipment/modifier ID and whether it supports weight configuration.
-// Equipment entries also carry their localized names, generic
-// parent and dedicated trait from the catalog data (cycle 029), so
-// the app labels and groups them from data.
+// Equipment entries also carry their localized names and
+// dedicated trait from the catalog data, so the app labels them
+// from data. Equipment is flat (cycle 034): no parent.
 type EquipmentItem struct {
 	ID         string
 	IsWeighted bool
 	Aliases    pq.StringArray
 	Names      map[string]string
-	Parent     string
 	Dedicated  bool
 	Loadable   bool
 }
@@ -42,7 +44,7 @@ func GetEquipment() ([]EquipmentItem, error) {
 		}
 		items = append(items, EquipmentItem{
 			ID: e.ID, IsWeighted: false, Aliases: e.Aliases,
-			Names: e.Names, Parent: e.Parent,
+			Names:     e.Names,
 			Dedicated: e.Dedicated, Loadable: e.Loadable,
 		})
 	}
@@ -73,4 +75,34 @@ func exerciseMapWithMerges(allExercises []model.Exercise) map[string]*model.Exer
 		}
 	}
 	return exerciseMap
+}
+
+// ErrUnknownEquipment rejects an equipment id outside the canonical
+// knowledge vocabulary (cycle 034). Declared equipment is flat ids
+// only; an unknown id is an explicit error, never silently dropped
+// at generation time.
+var ErrUnknownEquipment = errors.New("unknown equipment")
+
+// ValidateEquipmentIDs checks every declared id against the
+// canonical equipment and modifier vocabulary exposed by
+// GetEquipment. The partner and weight system ids are not
+// user-declarable and are absent from that vocabulary.
+func ValidateEquipmentIDs(ids []string) error {
+	if len(ids) == 0 {
+		return nil
+	}
+	items, err := GetEquipment()
+	if err != nil {
+		return err
+	}
+	known := make(map[string]bool, len(items))
+	for _, item := range items {
+		known[item.ID] = true
+	}
+	for _, id := range ids {
+		if !known[id] {
+			return fmt.Errorf("%w: %s", ErrUnknownEquipment, id)
+		}
+	}
+	return nil
 }

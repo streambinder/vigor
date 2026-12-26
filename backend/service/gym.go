@@ -49,6 +49,9 @@ func CreateGym(userID uuid.UUID, name string, equipment []string, modifierVarian
 	if err := validateGymPrompt(prompt); err != nil {
 		return model.Gym{}, err
 	}
+	if err := ValidateEquipmentIDs(stripPartnerEquipment(equipment)); err != nil {
+		return model.Gym{}, err
+	}
 	if err := database.DB.First(&model.Gym{}, "user_id = ? AND name = ?", userID, name).Error; err == nil {
 		return model.Gym{}, ErrGymAlreadyExists
 	}
@@ -94,6 +97,11 @@ type UpdateGymParams struct {
 
 // UpdateGym updates a gym's details.
 func UpdateGym(userID, gymID uuid.UUID, params UpdateGymParams) (model.Gym, error) {
+	if params.Equipment != nil {
+		if err := ValidateEquipmentIDs(stripPartnerEquipment(*params.Equipment)); err != nil {
+			return model.Gym{}, err
+		}
+	}
 	var gym model.Gym
 	if err := database.DB.First(&gym, "id = ? AND user_id = ?", gymID, userID).Error; err != nil {
 		return model.Gym{}, ErrGymNotFound
