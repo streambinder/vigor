@@ -76,19 +76,31 @@ func refineTraining(userID uuid.UUID, trainingID string, critique string, reques
 	if err != nil {
 		return nil, err
 	}
+	var methodologies []model.Methodology
+	if err := database.Knowledge.Find(&methodologies).Error; err != nil {
+		return nil, err
+	}
+	restStepSeconds := 0
+	for i := range methodologies {
+		if methodologies[i].ID == original.Methodology {
+			restStepSeconds = methodologies[i].GetWork().RestStepSeconds
+			break
+		}
+	}
 	var refined *model.Training
 	var refineStep model.ModelStep
 	var correctionHint string
 	for attempt := 0; attempt <= maxGenerationRetries; attempt++ {
 		var stepErr error
 		refined, refineStep, stepErr = step(llm.RefineRequest{
-			Training:       &original,
-			Critique:       critique,
-			Profiles:       []model.Profile{ownerProfile},
-			Candidates:     exercises,
-			CorrectionHint: correctionHint,
-			OriginalUsed:   usedFromReferences(&original),
-			Facts:          knowledge.FactsByNode[pipeline.StepRefineTraining],
+			Training:        &original,
+			Critique:        critique,
+			Profiles:        []model.Profile{ownerProfile},
+			Candidates:      exercises,
+			CorrectionHint:  correctionHint,
+			OriginalUsed:    usedFromReferences(&original),
+			Facts:           knowledge.FactsByNode[pipeline.StepRefineTraining],
+			RestStepSeconds: restStepSeconds,
 		})
 		if stepErr != nil {
 			return nil, stepErr
@@ -97,13 +109,10 @@ func refineTraining(userID uuid.UUID, trainingID string, critique string, reques
 		// durationBased is a property of the (possibly revised)
 		// methodology, resolved from the knowledge record.
 		ctx := validationCtx
-		var methodologies []model.Methodology
-		if err := database.Knowledge.Find(&methodologies).Error; err != nil {
-			return nil, err
-		}
 		for i := range methodologies {
 			if methodologies[i].ID == refined.Methodology {
 				ctx.durationBased = methodologies[i].DurationBased
+				ctx.restStepSeconds = methodologies[i].GetWork().RestStepSeconds
 				break
 			}
 		}

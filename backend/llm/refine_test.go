@@ -4,6 +4,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/streambinder/vigor/llm/pipeline"
 	"github.com/streambinder/vigor/model"
 )
 
@@ -84,7 +85,7 @@ func integrationProfileForRefine() model.Profile {
 
 func TestRefineViewRoundTrip(t *testing.T) {
 	original := refineFixtureTraining()
-	roundTripped := trainingFromRefineView(refineViewOf(original))
+	roundTripped := trainingFromRefineView(refineViewOf(original), 0)
 	if roundTripped.Name != original.Name || roundTripped.Methodology != original.Methodology {
 		t.Errorf("round trip = %q/%q, want %q/%q", roundTripped.Name, roundTripped.Methodology, original.Name, original.Methodology)
 	}
@@ -98,5 +99,28 @@ func TestRefineViewRoundTrip(t *testing.T) {
 	// the view conversion must not mutate the anchored training
 	if original.Routines[0].Blocks[0].Activities[0].Reps != 10 {
 		t.Error("view conversion mutated the original training")
+	}
+}
+
+// Rest step regression: a refine quantizes its rests to the
+// step; it is not an explicit user program.
+func TestRefineQuantizesRests(t *testing.T) {
+	view := refineTrainingView{
+		Name: "Fixture", Methodology: "hiit",
+		Routines: []pipeline.ProgrammedRoutine{
+			{Type: "work", Rest: 7, Blocks: []pipeline.ProgrammedBlock{
+				{Repeats: 8, Rest: 13, Activities: []pipeline.ProgrammedActivity{
+					{ExerciseID: "push-up", Duration: 20, Rest: 10},
+					{ExerciseID: "air-squat", Duration: 20, Rest: 14},
+				}},
+			}},
+		},
+	}
+	training := trainingFromRefineView(view, 10)
+	work := training.Routines[0]
+	if work.Rest != 10 || work.Blocks[0].Rest != 10 ||
+		work.Blocks[0].Activities[0].Rest != 10 ||
+		work.Blocks[0].Activities[1].Rest != 10 {
+		t.Errorf("refined rests = %+v, want every rest on the step", work)
 	}
 }

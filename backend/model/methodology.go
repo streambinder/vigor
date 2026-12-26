@@ -25,6 +25,10 @@ type MethodologyWork struct {
 	// compound weighted exercise repeats a set, rotation through
 	// other stations included. Zero declares no floor.
 	MinCompoundRestSeconds int `json:"min_compound_rest_seconds,omitempty"`
+	// RestStepSeconds is the rest step the methodology declares
+	// in its knowledge record: generated rests land on multiples
+	// of it. Zero declares no step, and rests stand as emitted.
+	RestStepSeconds int `json:"rest_step_seconds,omitempty"`
 }
 
 // ExerciseDensity is the target count of distinct work exercises per hour of session,

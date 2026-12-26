@@ -17,6 +17,8 @@ class MethodologyWork {
   final bool? allowsCardioWork;
   @JsonKey(name: 'min_compound_rest_seconds')
   final int? minCompoundRestSeconds;
+  @JsonKey(name: 'rest_step_seconds')
+  final int? restStepSeconds;
 
   MethodologyWork({
     required this.minDifficulty,
@@ -24,6 +26,7 @@ class MethodologyWork {
     this.mobilityOnly,
     this.allowsCardioWork,
     this.minCompoundRestSeconds,
+    this.restStepSeconds,
   });
 
   factory MethodologyWork.fromJson(Map<String, dynamic> json) => _$MethodologyWorkFromJson(json);

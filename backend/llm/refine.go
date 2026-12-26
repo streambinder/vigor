@@ -38,6 +38,10 @@ type RefineRequest struct {
 	// facts. The critique outranks both.
 	OriginalUsed model.UsedKnowledge
 	Facts        []model.Fact
+	// RestStepSeconds is the rest step the training methodology
+	// declares in its knowledge record, extracted by the caller.
+	// Zero declares no step.
+	RestStepSeconds int
 }
 
 // refineTrainingView is the LLM-facing shape of a training for the refine
@@ -83,8 +87,10 @@ func refineViewOf(training *model.Training) refineTrainingView {
 
 // trainingFromRefineView converts a refine step output back into a
 // training skeleton; the service layer owns identity, ownership and
-// persistence fields.
-func trainingFromRefineView(view refineTrainingView) *model.Training {
+// persistence fields. Rests quantize to the step the
+// methodology declares in its knowledge record, as in
+// generation: a refine is not an explicit user program.
+func trainingFromRefineView(view refineTrainingView, restStepSeconds int) *model.Training {
 	training := &model.Training{
 		Name:        view.Name,
 		Description: view.Description,
@@ -109,6 +115,8 @@ func trainingFromRefineView(view refineTrainingView) *model.Training {
 		}
 		training.Routines = append(training.Routines, out)
 	}
+	training.RestStepSeconds = restStepSeconds
+	training.QuantizeRests()
 	return training
 }
 
@@ -291,7 +299,7 @@ func RefineTraining(req RefineRequest) (*model.Training, model.ModelStep, error)
 	tracker := NewKnowledgeTracker()
 	tracker.seedUsed(req.OriginalUsed)
 	tracker.citeFacts(pipeline.StepRefineTraining, req.Facts, view.FactIDs)
-	refined := trainingFromRefineView(view)
+	refined := trainingFromRefineView(view, req.RestStepSeconds)
 	refined.KnowledgeProvenance = tracker.provenance()
 	refined.UsedKnowledge = tracker.usedKnowledge()
 	if rec, ok := tracker.RecordFor(pipeline.StepRefineTraining); ok {

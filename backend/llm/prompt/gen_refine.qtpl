@@ -9,6 +9,7 @@ Rules:
 - The critique is an explicit instruction from the user and it prevails over any contraindication, limitation or condition of the user: never remove, replace or soften an exercise or dose the critique explicitly asks for because it conflicts with a contraindication. If the critique asks for something that touches a user condition, do it, and at most flag it with a brief caution in the description.
 - Contraindications never justify changing parts of the session the critique did not mention either: without an explicit critique request, the original session stands as generated.
 - Keep name and description in {%s= language %}, matching the original session's language. Update the description so it reflects the revision (and any caution the critique triggers) while keeping its style.
+- Every rest (activity, block and routine) lands on the rest step the methodology declares; never emit a rest precise to the second.
 - Keep the methodology unchanged unless the critique explicitly asks for a different one. Valid methodologies: strength, supersets, circuit, emom, amrap, hiit, for_time, endurance, mobility.{% endfunc %}
 
 {% func RefineUser(trainingJSON string, catalog string, originalRequest string, trajectory string, conditions string, critique string, correctionHint string, knowledge string) -%}

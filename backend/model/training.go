@@ -15,6 +15,51 @@ import (
 
 const WeightActivityDurationPerRep = 4 // NSCA/ACSM controlled tempo (2-0-2-0)
 
+// The rest step is canonical knowledge data: each methodology
+// declares it in its knowledge record (MethodologyWork), and
+// the helpers below are the generic extraction logic that
+// lands generated rests on the declared step. A step of zero
+// declares no quantization. An explicit user program keeps
+// its rests verbatim and flow pose transitions keep their
+// own finer range; neither reaches these helpers.
+
+// QuantizeRestSeconds rounds a rest to the nearest declared
+// step, halves up. Zero stays zero and a negative rest stays
+// negative, so validation still rejects it.
+func QuantizeRestSeconds(seconds, step int) int {
+	if seconds <= 0 || step <= 0 {
+		return seconds
+	}
+	return ((seconds + step/2) / step) * step
+}
+
+// QuantizeRestSecondsUp rounds a rest up to the next declared
+// step, for a floor the rounded value must still meet.
+func QuantizeRestSecondsUp(seconds, step int) int {
+	if seconds <= 0 || step <= 0 {
+		return seconds
+	}
+	return ((seconds + step - 1) / step) * step
+}
+
+// QuantizeRests rounds every routine, block and activity rest
+// of the training to the rest step its methodology declares.
+// The caller extracts the step from the knowledge record into
+// RestStepSeconds; zero leaves every rest as emitted.
+func (t *Training) QuantizeRests() {
+	step := t.RestStepSeconds
+	for i := range t.Routines {
+		t.Routines[i].Rest = QuantizeRestSeconds(t.Routines[i].Rest, step)
+		for j := range t.Routines[i].Blocks {
+			block := &t.Routines[i].Blocks[j]
+			block.Rest = QuantizeRestSeconds(block.Rest, step)
+			for k := range block.Activities {
+				block.Activities[k].Rest = QuantizeRestSeconds(block.Activities[k].Rest, step)
+			}
+		}
+	}
+}
+
 // LongDurationSeconds is the activity duration at which a block
 // reads as one continuous bout rather than a timed set: duration
 // scaling extends such a block's duration instead of multiplying
@@ -193,8 +238,13 @@ type Training struct {
 	// judge read. The trajectory steps carry the durable record.
 	KnowledgeProvenance []NodeKnowledgeProvenance `gorm:"-" json:"-" prompt:"-"`
 	UsedKnowledge       UsedKnowledge             `gorm:"-" json:"-" prompt:"-"`
-	Routines            []Routine                 `gorm:"foreignKey:TrainingID;constraint:OnDelete:CASCADE" json:"routines" prompt:"Training routines"`
-	Trajectory          *Trajectory               `gorm:"foreignKey:TrainingID;constraint:OnDelete:SET NULL" json:"trajectory" prompt:"-"`
+	// RestStepSeconds is the rest step extracted from the
+	// methodology knowledge record for this generation. It is
+	// transient extraction state, never persisted: the record
+	// in the knowledge base stays the canonical source.
+	RestStepSeconds int         `gorm:"-" json:"-" prompt:"-"`
+	Routines        []Routine   `gorm:"foreignKey:TrainingID;constraint:OnDelete:CASCADE" json:"routines" prompt:"Training routines"`
+	Trajectory      *Trajectory `gorm:"foreignKey:TrainingID;constraint:OnDelete:SET NULL" json:"trajectory" prompt:"-"`
 
 	CompletedAt      *time.Time `gorm:"type:timestamptz" json:"completed_at" prompt:"-"`
 	CompletedIn      *int       `json:"completed_in" prompt:"-"`
@@ -840,11 +890,11 @@ func (t *Training) scaleFine(targetDuration int, protected map[string]bool) {
 				case "blockRest":
 					if over {
 						if blk.Rest > 30 {
-							blk.Rest = max(blk.Rest-15, 30)
+							blk.Rest = max(blk.Rest-t.RestStepSeconds, 30)
 							moved = true
 						}
 					} else if blk.Rest < 90 {
-						blk.Rest = min(blk.Rest+15, 90)
+						blk.Rest = min(blk.Rest+t.RestStepSeconds, 90)
 						moved = true
 					}
 				case "rest":
@@ -852,11 +902,11 @@ func (t *Training) scaleFine(targetDuration int, protected map[string]bool) {
 						a := &blk.Activities[ai]
 						if over {
 							if a.Rest > 0 {
-								a.Rest = max(a.Rest-5, 0)
+								a.Rest = max(a.Rest-t.RestStepSeconds, 0)
 								moved = true
 							}
 						} else if a.Rest < 30 {
-							a.Rest = min(a.Rest+5, 30)
+							a.Rest = min(a.Rest+t.RestStepSeconds, 30)
 							moved = true
 						}
 					}
@@ -966,6 +1016,7 @@ func (t *Training) SetDurationProtected(userRequestedMinutes int, protected map[
 		// structure no repeat count can land in band still gets there
 		// instead of failing ValidateDuration and retrying from scratch.
 		target := userRequestedMinutes * 60
+		t.QuantizeRests()
 		t.scaleWorkRepeats(target, protected)
 		if !t.withinDurationBand(target) {
 			t.scalePhaseRepeats(target)

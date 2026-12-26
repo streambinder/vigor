@@ -84,6 +84,10 @@ type JudgeInput struct {
 	// records a below-floor interval as a note; the DAG enforces
 	// the floor before the attempt reaches the gate.
 	MinCompoundRestSeconds int
+	// RestStepSeconds is the rest step the chosen methodology
+	// declares in its knowledge record. Zero declares no step
+	// and the gate checks nothing.
+	RestStepSeconds int
 	// SelectionSummary is the selection step summary: why the
 	// program substitutes or drops an element. It grounds copy
 	// claims about a missing element, which the program alone
@@ -337,6 +341,34 @@ func DeterministicGate(in JudgeInput) GateResult {
 						if !seenPattern {
 							loaded[pattern] = activity.ExerciseID
 						}
+					}
+				}
+			}
+		}
+	}
+	// Rest step: every generated rest lands on the step the
+	// methodology declares in its knowledge record. The DAG
+	// quantizes before the copy reads the program; the gate is
+	// the net behind it. An explicit user program keeps its
+	// rests verbatim.
+	if !in.ExplicitProgram && in.RestStepSeconds > 0 {
+		for _, routine := range in.Training.Routines {
+			if routine.Rest%in.RestStepSeconds != 0 {
+				violate(fmt.Sprintf(
+					"rest off step: routine %s rests %ds, not a multiple of %ds",
+					routine.Type, routine.Rest, in.RestStepSeconds))
+			}
+			for _, block := range routine.Blocks {
+				if block.Rest%in.RestStepSeconds != 0 {
+					violate(fmt.Sprintf(
+						"rest off step: block in routine %s rests %ds, not a multiple of %ds",
+						routine.Type, block.Rest, in.RestStepSeconds))
+				}
+				for _, activity := range block.Activities {
+					if activity.Rest%in.RestStepSeconds != 0 {
+						violate(fmt.Sprintf(
+							"rest off step: exercise %s rests %ds, not a multiple of %ds",
+							activity.ExerciseID, activity.Rest, in.RestStepSeconds))
 					}
 				}
 			}

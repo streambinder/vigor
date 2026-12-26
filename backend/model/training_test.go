@@ -611,10 +611,13 @@ func TestSetDuration_FineScaling_BridgesRepeatGap(t *testing.T) {
 		}),
 	})
 
-	// repeats=2 -> 2044s, repeats=1 -> 1502s, target 20 min (1200s,
-	// band 1020-1380): the repeat scaler stops at 1, the phase
-	// scaler cannot move (a whole 480s phase round overshoots), and
-	// the fine scaler trims rests 15 -> 0 then reps 14 -> 12 for 1356s.
+	// rests quantize to the declared step first (15 -> 20), so
+	// repeats=2 -> 2104s, repeats=1 -> 1532s, target 20 min
+	// (1200s, band 1020-1380): the repeat scaler stops at 1, the
+	// phase scaler cannot move (a whole 480s phase round
+	// overshoots), and the fine scaler trims rests 20 -> 0 by the
+	// step, then reps 14 -> 12, for 1356s.
+	tr.RestStepSeconds = 10
 	tr.SetDuration(20)
 
 	if got := tr.Routines[1].Blocks[0].Repeats; got != 1 {
@@ -650,25 +653,28 @@ func TestSetDuration_FineScaling_ScalesUp(t *testing.T) {
 		}),
 	})
 
-	// repeats=1 -> 426s, repeats=2 -> 912s (2x cap), target 20 min
-	// (1200s, band 1020-1380): the repeat scaler stops at 2, the
-	// fine scaler raises rests 15 -> 25 for 1032s (each rest step
-	// applies per repeat: 6 rests x 2 repeats x 5s = 60s a pass).
+	// rests quantize to the declared step first (15 -> 20), so
+	// repeats=1 -> 516s, repeats=2 -> 972s (2x cap), target
+	// 20 min (1200s, band 1020-1380): the repeat scaler stops
+	// at 2, the fine scaler raises rests 20 -> 30 by the step
+	// for 1092s (each rest step applies per repeat: 6 rests x
+	// 2 repeats x 10s = 120s a pass).
+	tr.RestStepSeconds = 10
 	tr.SetDuration(20)
 
 	if got := tr.Routines[0].Blocks[0].Repeats; got != 2 {
 		t.Errorf("work repeats = %d, want 2", got)
 	}
 	for i, a := range tr.Routines[0].Blocks[0].Activities {
-		if a.Rest != 25 {
-			t.Errorf("work activity %d rest = %ds, want 25s", i, a.Rest)
+		if a.Rest != 30 {
+			t.Errorf("work activity %d rest = %ds, want 30s", i, a.Rest)
 		}
 		if a.Reps != 12 {
 			t.Errorf("work activity %d reps = %d, want 12", i, a.Reps)
 		}
 	}
-	if total := tr.CalculateDuration(); total != 1032 {
-		t.Errorf("total = %ds, want 1032s", total)
+	if total := tr.CalculateDuration(); total != 1092 {
+		t.Errorf("total = %ds, want 1092s", total)
 	}
 	if err := tr.ValidateDuration(20); err != nil {
 		t.Errorf("ValidateDuration(20) after fine scaling: %v", err)
@@ -1231,5 +1237,67 @@ func TestSetDuration_LongBoutExtendsDurationNotRepeats(t *testing.T) {
 	if short.Routines[0].Blocks[0].Repeats < 2 {
 		t.Errorf("short timed block repeats = %d, want the scaler free to add repeats",
 			short.Routines[0].Blocks[0].Repeats)
+	}
+}
+
+// Rest step regression: generated rests land on multiples of
+// the step the methodology declares in its knowledge record;
+// the exact-second values the readiness scaler used to return
+// (saved rep seconds added to a stepped rest) quantize to the
+// nearest declared step, halves up. No declared step, no
+// quantization.
+func TestQuantizeRestSeconds(t *testing.T) {
+	for seconds, want := range map[int]int{
+		0: 0, 4: 0, 5: 10, 10: 10, 15: 20, 30: 30,
+		49: 50, 94: 90, 124: 120, 154: 150, -3: -3,
+	} {
+		if got := QuantizeRestSeconds(seconds, 10); got != want {
+			t.Errorf("QuantizeRestSeconds(%d, 10) = %d, want %d", seconds, got, want)
+		}
+	}
+	for seconds, want := range map[int]int{
+		0: 0, 1: 10, 10: 10, 49: 50, 90: 90, 91: 100, -3: -3,
+	} {
+		if got := QuantizeRestSecondsUp(seconds, 10); got != want {
+			t.Errorf("QuantizeRestSecondsUp(%d, 10) = %d, want %d", seconds, got, want)
+		}
+	}
+	if got := QuantizeRestSeconds(49, 0); got != 49 {
+		t.Errorf("QuantizeRestSeconds(49, 0) = %d, want 49 unquantized", got)
+	}
+	if got := QuantizeRestSecondsUp(49, 0); got != 49 {
+		t.Errorf("QuantizeRestSecondsUp(49, 0) = %d, want 49 unquantized", got)
+	}
+}
+
+func TestQuantizeRestsAndSetDuration(t *testing.T) {
+	tr := makeTraining("hiit", []Routine{
+		routine("work", 7, []Block{
+			block(8, 13, []Activity{act(20, 0, 10), act(20, 0, 14)}),
+		}),
+	})
+	tr.RestStepSeconds = 10
+	tr.QuantizeRests()
+	work := tr.Routines[0]
+	if work.Rest != 10 || work.Blocks[0].Rest != 10 ||
+		work.Blocks[0].Activities[0].Rest != 10 ||
+		work.Blocks[0].Activities[1].Rest != 10 {
+		t.Errorf("quantized hiit rests = %+v, want every rest on the step, 10s exact",
+			work)
+	}
+
+	// The duration scaler quantizes first and its fine steps
+	// move rests by the step, never by five seconds.
+	scaled := makeTraining("strength", []Routine{
+		routine("work", 0, []Block{
+			block(1, 47, []Activity{act(0, 10, 33)}),
+		}),
+	})
+	scaled.RestStepSeconds = 10
+	scaled.SetDuration(20)
+	block := scaled.Routines[0].Blocks[0]
+	if block.Rest%10 != 0 || block.Activities[0].Rest%10 != 0 {
+		t.Errorf("scaled rests = block %ds activity %ds, want multiples of the declared step",
+			block.Rest, block.Activities[0].Rest)
 	}
 }

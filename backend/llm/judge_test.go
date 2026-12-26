@@ -692,3 +692,26 @@ func TestJudgeCopyTruthLoadReduction(t *testing.T) {
 		}
 	}
 }
+
+// Rest step regression: a generated rest off the step fails
+// the gate; an explicit user program keeps its exact rests.
+func TestDeterministicGateRestStep(t *testing.T) {
+	in := judgeFixtureInput()
+	in.RestStepSeconds = 10
+	in.Training.Routines[1].Rest = 7
+	in.Training.Routines[1].Blocks[0].Rest = 45
+	in.Training.Routines[1].Blocks[0].Activities[0].Rest = 34
+	gate := DeterministicGate(in)
+	if gate.Passed ||
+		!strings.Contains(strings.Join(gate.Violations, ";"), "rest off step") {
+		t.Fatalf("gate = %+v, want rest off step violations", gate)
+	}
+	if len(gate.Violations) != 3 {
+		t.Errorf("violations = %v, want routine, block and activity", gate.Violations)
+	}
+
+	in.ExplicitProgram = true
+	if gate := DeterministicGate(in); !gate.Passed {
+		t.Errorf("explicit program gate = %+v, want pass with verbatim rests", gate)
+	}
+}
