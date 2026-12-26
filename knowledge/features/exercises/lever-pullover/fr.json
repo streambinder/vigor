@@ -1,16 +1,16 @@
 {
   "name": "Machine à pull-over",
   "instructions": [
-    "Réglez l'assise et les poignées de la machine à levier dans une position confortable",
-    "Asseyez-vous sur la machine, le dos contre le coussin, et saisissez les poignées avec une prise en pronation",
-    "Gardez les bras légèrement fléchis et la sangle abdominale engagée",
-    "Tirez lentement les poignées vers les pectoraux, en contractant fort les grands dorsaux",
-    "Faites une pause un instant à la contraction maximale, puis revenez lentement à la position de départ",
-    "Répétez pour le nombre de répétitions souhaité"
+    "Règle le siège pour que tes épaules soient alignées avec le point de pivot de la machine et sélectionne la charge.",
+    "Assieds-toi le dos contre le dossier et les pieds à plat sur le sol ou les repose-pieds.",
+    "Lève les bras et saisis la longue barre au-dessus de la tête, en posant les coudes sur les coussinets pour coudes, les bras fléchis.",
+    "Tire la barre vers le bas en décrivant un arc devant le corps, en ramenant les coudes vers les côtes et en contractant les dorsaux pendant que le buste reste contre le dossier.",
+    "Amène la barre jusqu'au bas de la poitrine et marque une pause à la contraction maximale.",
+    "Ramène la barre au-dessus de la tête lentement et de façon contrôlée jusqu'à l'étirement complet, sans laisser la pile de poids reposer."
   ],
   "aliases": ["machine pull-over", "Pull-over à levier"],
   "sourceHash": {
     "name": "9603d9ecd990629ab2a9b311d239451021bc8cb07b94533bd68122574b53d4d9",
-    "instructions": "73078d5192c67c77fdd87e8adae0d460eeb86689a9a5c1bf68646f34b872129a"
+    "instructions": "f8bc455f0bcfb7b24984c51a6bf1586eff645f87e9f8054a1c1a3f276197be61"
   }
 }

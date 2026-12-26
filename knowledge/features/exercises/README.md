@@ -51,6 +51,13 @@ enough: no other step is needed.
    inclined pad sits in front of the torso, under the chest, and
    the handles are pulled back toward the lower chest. A pad
    behind the back is the reversed pose and never ships.
+   A standing hinge machine is drawn standing on its platform,
+   hinged at the hips and gripping the side handles beside the
+   legs, with the plates on the lever arms: a seat or a back pad
+   is the wrong machine and never ships. A pullover machine is
+   drawn with its one long bar pulled down to the lower chest and
+   both elbows resting on the elbow pads: small chest-height
+   handles are the wrong machine and never ship.
 4. Equipment: dark charcoal, with a persimmon `#E65D38` accent on
    the barbell shaft. The equipment must be the one in the catalog
    `equipment` field, and the grip and the body position must match
