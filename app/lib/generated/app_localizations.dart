@@ -3330,6 +3330,30 @@ abstract class AppLocalizations {
   /// **'Rest — you\'re drained'**
   String get readinessRed;
 
+  /// No description provided for @readinessWellDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done today!'**
+  String get readinessWellDone;
+
+  /// No description provided for @readinessSummaryWellDoneGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done — you\'ve already trained today, and recovery looks solid.'**
+  String get readinessSummaryWellDoneGreen;
+
+  /// No description provided for @readinessSummaryWellDoneYellow.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done — you\'ve already trained today. Recovery is not complete yet.'**
+  String get readinessSummaryWellDoneYellow;
+
+  /// No description provided for @readinessSummaryWellDoneRed.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done — you\'ve already trained today. Recovery is low, so rest now.'**
+  String get readinessSummaryWellDoneRed;
+
   /// No description provided for @readinessMetricSleep.
   ///
   /// In en, this message translates to:

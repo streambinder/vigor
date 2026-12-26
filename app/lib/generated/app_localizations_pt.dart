@@ -1748,6 +1748,21 @@ class AppLocalizationsPt extends AppLocalizations {
   String get readinessRed => 'Descanse, você está esgotado';
 
   @override
+  String get readinessWellDone => 'Muito bem hoje!';
+
+  @override
+  String get readinessSummaryWellDoneGreen =>
+      'Muito bem: o treino de hoje já está feito e a recuperação está sólida.';
+
+  @override
+  String get readinessSummaryWellDoneYellow =>
+      'Muito bem: o treino de hoje já está feito. A recuperação ainda não está completa.';
+
+  @override
+  String get readinessSummaryWellDoneRed =>
+      'Muito bem: o treino de hoje já está feito. A recuperação está baixa, descanse agora.';
+
+  @override
   String get readinessMetricSleep => 'Sono';
 
   @override

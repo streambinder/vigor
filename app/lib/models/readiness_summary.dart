@@ -59,13 +59,24 @@ String readinessLevelForScore(int score) {
 /// The readiness summary for a score, in the user's language
 /// (English fallback comes from the generated localizations).
 /// It names the driving signal without naming raw metric values,
-/// and stays one sentence.
+/// and stays one sentence. When the user already trained today the
+/// summary congratulates instead of inviting another session,
+/// whatever the level: the recovery state stays as information,
+/// the driver detail remains in the metric rows.
 String readinessSummary(
   AppLocalizations l10n,
   int score,
-  ReadinessMetrics? metrics,
-) {
+  ReadinessMetrics? metrics, {
+  bool trainedToday = false,
+}) {
   final level = readinessLevelForScore(score);
+  if (trainedToday) {
+    return switch (level) {
+      'green' => l10n.readinessSummaryWellDoneGreen,
+      'yellow' => l10n.readinessSummaryWellDoneYellow,
+      _ => l10n.readinessSummaryWellDoneRed,
+    };
+  }
   final (:driver, :strong) = _readinessDriver(metrics, level);
   final phrase = switch ((driver, strong)) {
     ('sleep', true) => l10n.readinessDriverSleepStrong,

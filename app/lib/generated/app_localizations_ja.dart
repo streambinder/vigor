@@ -1710,6 +1710,20 @@ class AppLocalizationsJa extends AppLocalizations {
   String get readinessRed => '今日は休息を — お疲れ気味です';
 
   @override
+  String get readinessWellDone => '今日はよくできました！';
+
+  @override
+  String get readinessSummaryWellDoneGreen => 'よくできました：今日のトレーニングは完了し、回復も良好です。';
+
+  @override
+  String get readinessSummaryWellDoneYellow =>
+      'よくできました：今日のトレーニングは完了しました。回復はまだ十分ではありません。';
+
+  @override
+  String get readinessSummaryWellDoneRed =>
+      'よくできました：今日のトレーニングは完了しました。回復が低いので、今は休みましょう。';
+
+  @override
   String get readinessMetricSleep => '睡眠';
 
   @override
