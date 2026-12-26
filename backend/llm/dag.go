@@ -431,7 +431,11 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// picks the methodology against the slots, not free minutes.
 	// The pace follows the preselected methodology when there is
 	// one; the selection budget is recomputed on the chosen one.
-	strategyBudget := pricedSlotBudget(workDuration, methodologyPreselected)
+	strategyPace := 0.0
+	if req.Methodology != nil {
+		strategyPace = req.Methodology.GetWork().SlotPace
+	}
+	strategyBudget := pricedSlotBudget(workDuration, strategyPace)
 
 	if reuse(pipeline.StepPickStrategy) && reuse(pipeline.StepTargetMuscles) {
 		strategyResult = cloneNodeResult(resume.Strategy)
@@ -511,7 +515,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// Jev primaries, user muscles, calibration gaps, coverage to the
 	// soft threshold, pattern slots. Explicit programs transcribe
 	// their source and book nothing.
-	selectionBudget := pricedSlotBudget(workDuration, resolvedMethodology.ID)
+	selectionBudget := pricedSlotBudget(workDuration, resolvedMethodology.GetWork().SlotPace)
 	slotCount := selectionBudget.count()
 	if slotCount == 0 {
 		_, slotCount = exerciseCountBand(resolvedMethodology, workDuration)
@@ -3754,59 +3758,49 @@ func exerciseCountBand(methodology *model.Methodology, durationMinutes int) (int
 	return minCount, maxCount
 }
 
-// loadRepeatGuide computes the deterministic round target the load node
-// should aim at: the work budget (requested minutes minus the warmup and
-// cooldown allowance) divided by the estimated cost of one round of the
-// selected work exercises. It is the load-side equivalent of
-// exerciseCountBand: the selection is scaled to the duration, so the
-// load must be too — before this guide the load prompt told the model
-// the duration was adjusted server-side, and it emitted a standard
-// 3-round circuit at any duration (repeats 2-5, never 1, in 25/25
-// quantified runs; median overshoot +36-84%).
+// loadRepeatGuide computes the repeat target the load node
+// should aim at: the work budget (requested minutes minus the
+// warmup and cooldown allowance) divided by the declared cost
+// of one repeat of the selected work exercises, clamped to
+// the repeat range the methodology declares in knowledge
+// (cycle 036). Sets for straight sets and antagonist pairs,
+// rounds for rounds: the shape and its numbers are canonical
+// data, this is extraction arithmetic only. Before the guide
+// the load prompt told the model the duration was adjusted
+// server-side, and it emitted a standard 3-round circuit at
+// any duration (repeats 2-5, never 1, in 25/25 quantified
+// runs; median overshoot +36-84%).
 //
-// Calibration from those 25 runs (16/12/2026, 15/20/25 min, synthetic
-// pool and real catalog): one round costs a median 61 s per work
-// activity (range 51-85 s); warmup+cooldown cost a median 420 s
-// (range 240-570 s). The estimate rounds down unless it clears the
-// next integer by 0.6: the server scaler can double repeats but the
-// observed failure is overshoot, so the guide errs low. The result is
-// clamped to [1, 3] — a 60-minute session still programs 3 rounds.
+// Calibration from those 25 runs (16/12/2026, 15/20/25 min,
+// synthetic pool and real catalog): warmup+cooldown cost a
+// median 420 s (range 240-570 s). The estimate rounds down
+// unless it clears the next integer by 0.6: the server scaler
+// can double repeats but the observed failure is overshoot,
+// so the guide errs low.
 //
-// No guidance (0) for explicit programs (the source schema is the
-// spec), for amrap (duration is a time cap, repeats do not set it),
-// for emom (one repeat is exactly 60 s, so the repeat grid is already
-// finer than the tolerance band), and when the inputs cannot support
-// an estimate.
-func loadRepeatGuide(methodologyID string, durationMinutes, workExercises int, explicitProgram bool) int {
-	if explicitProgram || durationMinutes <= 0 || workExercises <= 0 {
+// No guidance (0) for explicit programs (the source schema is
+// the spec), when the methodology declares no repeat range
+// or no seconds-per-repeat estimate, and when the inputs
+// cannot support an estimate.
+func loadRepeatGuide(methodology *model.Methodology, durationMinutes, workExercises int, explicitProgram bool) int {
+	if explicitProgram || durationMinutes <= 0 || workExercises <= 0 || methodology == nil {
 		return 0
 	}
-	switch methodologyID {
-	case "amrap", "emom":
+	work := methodology.GetWork()
+	if work.Repeats.Max <= 0 || work.SecondsPerRepeat <= 0 {
 		return 0
 	}
-	const (
-		warmupCooldownAllowanceSecs = 420 // median warmup+cooldown, 25 quantified runs
-		secsPerActivityPerRound     = 60  // median one-round cost per work activity
-	)
-	// a targeted session with few exercises spends its slot budget
-	// in rounds, not in more exercises (cycle 021, R1): the round
-	// cap rises so a 45-minute single-muscle session can fill its
-	// duration instead of undershooting it.
-	maxRounds := 3
-	if workExercises <= 3 {
-		maxRounds = 6
-	}
+	const warmupCooldownAllowanceSecs = 420 // median warmup+cooldown, 25 quantified runs
 	workBudget := durationMinutes*60 - warmupCooldownAllowanceSecs
-	estimate := float64(workBudget)/float64(workExercises*secsPerActivityPerRound) + 0.4
-	rounds := int(estimate)
-	if rounds < 1 {
-		rounds = 1
+	estimate := float64(workBudget)/float64(workExercises*work.SecondsPerRepeat) + 0.4
+	repeats := int(estimate)
+	if repeats < work.Repeats.Min {
+		repeats = work.Repeats.Min
 	}
-	if rounds > maxRounds {
-		rounds = maxRounds
+	if repeats > work.Repeats.Max {
+		repeats = work.Repeats.Max
 	}
-	return rounds
+	return repeats
 }
 
 // runExercisesNode executes the exercise selection node.
@@ -4370,7 +4364,7 @@ func runLoadNode(
 			workExercises++
 		}
 	}
-	targetRounds := loadRepeatGuide(methodology.ID, duration, workExercises, explicitProgram)
+	targetRounds := loadRepeatGuide(methodology, duration, workExercises, explicitProgram)
 	p := model.LLMPrompt{
 		System: prompt.NodeLoadSystem(methodology, len(modifiers) > 0, len(modifierVariants) > 0, explicitProgram),
 		User: prompt.NodeLoadUser(

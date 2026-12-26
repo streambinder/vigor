@@ -24,32 +24,37 @@ func mechExercise(id, primary, pattern, mechanic string, secondary ...string) mo
 }
 
 func TestPricedSlotBudget(t *testing.T) {
+	// paces are the slot_pace values the methodology records
+	// declare in knowledge: strength 2.6, circuit 0.85, and a
+	// zero pace is neutral. Cycle 036: a straight-set exercise
+	// costs its sets, so 30 minutes of strength buys four work
+	// exercises, not eight.
 	cases := []struct {
-		duration    int
-		methodology string
-		wantCount   int
-		wantMargin  int
+		duration   int
+		pace       float64
+		wantCount  int
+		wantMargin int
 	}{
-		{0, "circuit", 0, 0},
-		{10, "circuit", 3, 4},
-		{15, "circuit", 4, 4},
-		{20, "strength", 4, 4},
-		{20, "circuit", 6, 4},
-		{20, "", 5, 4},
-		{25, "", 7, 4},
-		{30, "strength", 8, 4},
-		{45, "strength", 8, 2},
-		{60, "circuit", 8, 2},
+		{0, 0.85, 0, 0},
+		{10, 0.85, 3, 4},
+		{15, 0.85, 4, 4},
+		{20, 2.6, 4, 4},
+		{20, 0.85, 6, 4},
+		{20, 0, 5, 4},
+		{25, 0, 7, 4},
+		{30, 2.6, 4, 4},
+		{45, 2.6, 5, 2},
+		{60, 0.85, 8, 2},
 	}
 	for _, tc := range cases {
-		budget := pricedSlotBudget(tc.duration, tc.methodology)
+		budget := pricedSlotBudget(tc.duration, tc.pace)
 		if budget.count() != tc.wantCount || budget.Margin != tc.wantMargin {
-			t.Errorf("pricedSlotBudget(%d, %q) = %d slots margin %d, want %d/%d",
-				tc.duration, tc.methodology, budget.count(), budget.Margin, tc.wantCount, tc.wantMargin)
+			t.Errorf("pricedSlotBudget(%d, %v) = %d slots margin %d, want %d/%d",
+				tc.duration, tc.pace, budget.count(), budget.Margin, tc.wantCount, tc.wantMargin)
 		}
 	}
 	// prices decrease by position and the core slot is cheapest.
-	budget := pricedSlotBudget(20, "circuit")
+	budget := pricedSlotBudget(20, 0.85)
 	for i := 1; i < len(budget.Slots); i++ {
 		if budget.Slots[i] > budget.Slots[i-1] {
 			t.Errorf("slot prices not decreasing: %v", budget.Slots)

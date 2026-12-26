@@ -2,7 +2,7 @@
   {
     "id": "strength",
     "name": "Strength Training",
-    "description": "Traditional lifting with sets × reps × weight. Create multiple blocks as needed, each grouping exercises with similar rest needs. Repeats = sets per exercise. Activities MUST use reps (never duration). REST RULES: determined by training goal, not exercise type — strength focus (heavy load, <6 reps) → 120-300s; hypertrophy focus (moderate load, 6-12 reps) → 90-180s; muscular endurance (light load, >12 reps) → 30-60s. Rest is the interval before the same exercise repeats: stations rotating in one block rest while the others work, so a short transition rest stands only when that interval meets the rule. REST STEP: every rest (activity, block and routine) is a multiple of 10 seconds, 0 allowed; never emit a rest precise to the second. FEEDBACK SEMANTICS: a difficulty rating (impossible, too_hard, ok, easy, too_easy) rates the proposed dose, never the performed dose. When the performed dose is below the proposed dose and the rating is impossible or too_hard, the correction is already applied: anchor at the performed dose, keep the exercise, and never decrease below the performed dose for that rating.",
+    "description": "BLOCK SHAPE: straight sets only. Each work block contains exactly ONE exercise, and repeats are the sets of that exercise, 3 to 4 sets. Complete every set of one exercise before moving to the next exercise. NEVER group several exercises in one block and NEVER rotate stations: rotation through other exercises is not rest and does not count toward the rest interval. Activities MUST use reps (never duration). REST RULES: determined by training goal, not exercise type — strength focus (heavy load, <6 reps) → 120-300s; hypertrophy focus (moderate load, 6-12 reps) → 90-180s; muscular endurance (light load, >12 reps) → 30-60s. Rest is the interval before the same exercise repeats its next set, spent resting, not working another station. REST STEP: every rest (activity, block and routine) is a multiple of 10 seconds, 0 allowed; never emit a rest precise to the second. FEEDBACK SEMANTICS: a difficulty rating (impossible, too_hard, ok, easy, too_easy) rates the proposed dose, never the performed dose. When the performed dose is below the proposed dose and the rating is impossible or too_hard, the correction is already applied: anchor at the performed dose, keep the exercise, and never decrease below the performed dose for that rating.",
     "aliases": [
       "strength training",
       "forza",
@@ -17,13 +17,24 @@
     ],
     "duration_based": false,
     "exercises_per_hour": {
-      "min": 5,
-      "max": 8
+      "min": 4,
+      "max": 7
     },
     "work": {
       "rest_step_seconds": 10,
       "min_difficulty": 25,
-      "min_compound_rest_seconds": 90
+      "min_compound_rest_seconds": 90,
+      "block_shape": "straight_sets",
+      "activities_per_block": {
+        "min": 1,
+        "max": 1
+      },
+      "repeats": {
+        "min": 3,
+        "max": 4
+      },
+      "seconds_per_repeat": 140,
+      "slot_pace": 2.6
     },
     "context": {
       "applies_when": [
@@ -56,7 +67,7 @@
   {
     "id": "supersets",
     "name": "Superset Training",
-    "description": "Pair agonist-antagonist exercises back-to-back with no rest between paired exercises; rest only after both are done. Create blocks where each block contains exactly TWO exercises (the superset pair). Repeats = sets per pair. Activities MUST use reps (never duration). First activity in each block: rest = 0 (immediate transition to second exercise). Second activity: rest = 90-120s (recovery before next pair). Pair examples: bench press / barbell row, bicep curl / tricep pushdown, leg press / leg curl. REST STEP: every rest (activity, block and routine) is a multiple of 10 seconds, 0 allowed; never emit a rest precise to the second. FEEDBACK SEMANTICS: a difficulty rating (impossible, too_hard, ok, easy, too_easy) rates the proposed dose, never the performed dose. When the performed dose is below the proposed dose and the rating is impossible or too_hard, the correction is already applied: anchor at the performed dose, keep the exercise, and never decrease below the performed dose for that rating.",
+    "description": "BLOCK SHAPE: antagonist pairs only. Pair agonist-antagonist exercises back-to-back, never two exercises for the same muscle and never synergists that fatigue each other (no press with press, no row with row, no squat with leg press), with no rest between paired exercises; rest only after both are done. Create blocks where each block contains exactly TWO exercises (the superset pair). Repeats = sets per pair. Activities MUST use reps (never duration). First activity in each block: rest = 0 (immediate transition to second exercise). Second activity: rest = 90-120s (recovery before next pair). Pair examples: bench press / barbell row, bicep curl / tricep pushdown, leg press / leg curl. REST STEP: every rest (activity, block and routine) is a multiple of 10 seconds, 0 allowed; never emit a rest precise to the second. FEEDBACK SEMANTICS: a difficulty rating (impossible, too_hard, ok, easy, too_easy) rates the proposed dose, never the performed dose. When the performed dose is below the proposed dose and the rating is impossible or too_hard, the correction is already applied: anchor at the performed dose, keep the exercise, and never decrease below the performed dose for that rating.",
     "aliases": [
       "superset",
       "superserie",
@@ -76,7 +87,18 @@
     },
     "work": {
       "rest_step_seconds": 10,
-      "min_difficulty": 25
+      "min_difficulty": 25,
+      "block_shape": "antagonist_pairs",
+      "activities_per_block": {
+        "min": 2,
+        "max": 2
+      },
+      "repeats": {
+        "min": 3,
+        "max": 4
+      },
+      "seconds_per_repeat": 75,
+      "slot_pace": 0.95
     },
     "context": {
       "applies_when": [
@@ -130,7 +152,18 @@
     "work": {
       "rest_step_seconds": 10,
       "min_difficulty": 20,
-      "allows_cardio_work": true
+      "allows_cardio_work": true,
+      "block_shape": "rounds",
+      "activities_per_block": {
+        "min": 6,
+        "max": 10
+      },
+      "repeats": {
+        "min": 2,
+        "max": 3
+      },
+      "seconds_per_repeat": 60,
+      "slot_pace": 0.85
     },
     "context": {
       "applies_when": [
@@ -184,7 +217,13 @@
     "work": {
       "rest_step_seconds": 10,
       "min_difficulty": 20,
-      "allows_cardio_work": true
+      "allows_cardio_work": true,
+      "block_shape": "straight_sets",
+      "activities_per_block": {
+        "min": 1,
+        "max": 1
+      },
+      "slot_pace": 0.9
     },
     "context": {
       "applies_when": [
@@ -237,7 +276,17 @@
     },
     "work": {
       "rest_step_seconds": 10,
-      "min_difficulty": 20
+      "min_difficulty": 20,
+      "block_shape": "rounds",
+      "activities_per_block": {
+        "min": 2,
+        "max": 4
+      },
+      "repeats": {
+        "min": 1,
+        "max": 1
+      },
+      "slot_pace": 0.9
     },
     "context": {
       "applies_when": [
@@ -291,7 +340,9 @@
     "work": {
       "rest_step_seconds": 10,
       "min_difficulty": 20,
-      "allows_cardio_work": true
+      "allows_cardio_work": true,
+      "block_shape": "rounds",
+      "slot_pace": 0.9
     },
     "context": {
       "applies_when": [
@@ -343,7 +394,18 @@
     },
     "work": {
       "rest_step_seconds": 10,
-      "min_difficulty": 20
+      "min_difficulty": 20,
+      "block_shape": "rounds",
+      "activities_per_block": {
+        "min": 1,
+        "max": 10
+      },
+      "repeats": {
+        "min": 1,
+        "max": 7
+      },
+      "seconds_per_repeat": 60,
+      "slot_pace": 0.9
     },
     "context": {
       "applies_when": [
@@ -397,7 +459,17 @@
     "work": {
       "rest_step_seconds": 10,
       "min_difficulty": 15,
-      "allows_cardio_work": true
+      "allows_cardio_work": true,
+      "block_shape": "sustained",
+      "activities_per_block": {
+        "min": 1,
+        "max": 2
+      },
+      "repeats": {
+        "min": 1,
+        "max": 2
+      },
+      "slot_pace": 1.4
     },
     "context": {
       "applies_when": [
@@ -450,7 +522,9 @@
     "work": {
       "min_difficulty": 15,
       "max_difficulty": 70,
-      "mobility_only": true
+      "mobility_only": true,
+      "block_shape": "sustained",
+      "slot_pace": 0.6
     },
     "context": {
       "applies_when": [

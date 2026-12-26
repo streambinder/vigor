@@ -29,6 +29,33 @@ type MethodologyWork struct {
 	// in its knowledge record: generated rests land on multiples
 	// of it. Zero declares no step, and rests stand as emitted.
 	RestStepSeconds int `json:"rest_step_seconds,omitempty"`
+	// BlockShape is the canonical block structure the
+	// methodology declares in knowledge: straight_sets,
+	// antagonist_pairs, rounds, or sustained. The description
+	// injected into the load prompt states the same shape in
+	// words; code only extracts the declared fields below.
+	BlockShape string `json:"block_shape,omitempty"`
+	// ActivitiesPerBlock is the declared activity count range
+	// of one work block. Zero declares no fixed count.
+	ActivitiesPerBlock CountRange `json:"activities_per_block,omitempty"`
+	// Repeats is the declared repeat range of one work block:
+	// sets for straight sets and pairs, rounds for rounds.
+	// Zero declares no repeat guidance.
+	Repeats CountRange `json:"repeats,omitempty"`
+	// SecondsPerRepeat is the declared cost of one repeat of
+	// one work activity, work plus its rest or transition.
+	// Zero declares no estimate.
+	SecondsPerRepeat int `json:"seconds_per_repeat,omitempty"`
+	// SlotPace scales priced-slot prices: a methodology whose
+	// exercise costs more minutes declares a higher pace.
+	// Zero declares the neutral pace.
+	SlotPace float64 `json:"slot_pace,omitempty"`
+}
+
+// CountRange is a declared min/max count in knowledge data.
+type CountRange struct {
+	Min int `json:"min"`
+	Max int `json:"max"`
 }
 
 // ExerciseDensity is the target count of distinct work exercises per hour of session,

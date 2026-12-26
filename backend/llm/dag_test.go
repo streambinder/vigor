@@ -60,40 +60,64 @@ func TestExerciseCountBand_MissingDensityFallsBack(t *testing.T) {
 }
 
 func TestLoadRepeatGuide(t *testing.T) {
+	// records mirror the canonical work fields declared in
+	// knowledge/features/methodologies.json (cycle 036): the
+	// guide extracts shape numbers, it knows no methodology ID.
+	withWork := func(work model.MethodologyWork) *model.Methodology {
+		m := &model.Methodology{}
+		_ = m.SetWork(work)
+		return m
+	}
+	rounds := withWork(model.MethodologyWork{
+		BlockShape: "rounds", Repeats: model.CountRange{Min: 2, Max: 3}, SecondsPerRepeat: 60,
+	})
+	straight := withWork(model.MethodologyWork{
+		BlockShape: "straight_sets", ActivitiesPerBlock: model.CountRange{Min: 1, Max: 1},
+		Repeats: model.CountRange{Min: 3, Max: 4}, SecondsPerRepeat: 140,
+	})
+	pairs := withWork(model.MethodologyWork{
+		BlockShape: "antagonist_pairs", ActivitiesPerBlock: model.CountRange{Min: 2, Max: 2},
+		Repeats: model.CountRange{Min: 3, Max: 4}, SecondsPerRepeat: 75,
+	})
+	undeclared := withWork(model.MethodologyWork{BlockShape: "rounds"})
+
 	tests := []struct {
 		name          string
-		methodology   string
+		methodology   *model.Methodology
 		duration      int
 		workExercises int
 		explicit      bool
 		want          int
 	}{
-		// the quantified short durations: the guide must pull the load
-		// off the standard 3-round circuit and onto 2 rounds
-		{"circuit 20m 7 work", "circuit", 20, 7, false, 2},
-		{"circuit 15m 5 work", "circuit", 15, 5, false, 2},
-		{"circuit 25m 7 work", "circuit", 25, 7, false, 2},
-		// longer sessions keep 3 rounds: the 30m production shape
-		// (8 exercises x 3 rounds) and the 60m cap
-		{"circuit 30m 8 work", "circuit", 30, 8, false, 3},
-		{"circuit 60m 8 work", "circuit", 60, 8, false, 3},
-		{"strength 45m 6 work", "strength", 45, 6, false, 3},
-		// a very short session still programs one round, never zero
-		{"circuit 10m 3 work", "circuit", 10, 3, false, 1},
-		// no guidance where repeats do not set the duration or the
-		// source schema is the spec
-		{"explicit program", "circuit", 20, 7, true, 0},
-		{"amrap", "amrap", 20, 7, false, 0},
-		{"emom", "emom", 20, 7, false, 0},
-		{"zero duration", "circuit", 0, 7, false, 0},
-		{"zero work exercises", "circuit", 20, 0, false, 0},
+		// rounds: the quantified short durations pull the load
+		// off the standard 3-round circuit onto 2 rounds
+		{"rounds 20m 7 work", rounds, 20, 7, false, 2},
+		{"rounds 15m 5 work", rounds, 15, 5, false, 2},
+		{"rounds 30m 8 work", rounds, 30, 8, false, 3},
+		{"rounds 60m 8 work", rounds, 60, 8, false, 3},
+		// straight sets: repeats are sets, clamped to the
+		// declared 3-4, never the old universal cap of 3 and
+		// never below 3 however short the session
+		{"straight 45m 5 work", straight, 45, 5, false, 3},
+		{"straight 60m 5 work", straight, 60, 5, false, 4},
+		{"straight 30m 4 work", straight, 30, 4, false, 3},
+		// antagonist pairs: repeats are sets per pair
+		{"pairs 45m 6 work", pairs, 45, 6, false, 4},
+		{"pairs 30m 6 work", pairs, 30, 6, false, 3},
+		// no guidance where the record declares no range or
+		// estimate, for explicit programs, or without inputs
+		{"undeclared range", undeclared, 20, 7, false, 0},
+		{"explicit program", rounds, 20, 7, true, 0},
+		{"zero duration", rounds, 0, 7, false, 0},
+		{"zero work exercises", rounds, 20, 0, false, 0},
+		{"nil methodology", nil, 20, 7, false, 0},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			if got := loadRepeatGuide(tt.methodology, tt.duration, tt.workExercises, tt.explicit); got != tt.want {
-				t.Errorf("loadRepeatGuide(%q, %d, %d, %v) = %d, want %d",
-					tt.methodology, tt.duration, tt.workExercises, tt.explicit, got, tt.want)
+				t.Errorf("loadRepeatGuide(%s, %d, %d, %v) = %d, want %d",
+					tt.name, tt.duration, tt.workExercises, tt.explicit, got, tt.want)
 			}
 		})
 	}
