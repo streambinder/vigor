@@ -153,6 +153,27 @@ func compoundRestInterval(
 	return interval
 }
 
+// quantizeLoadRests rounds every routine, block and activity
+// rest of the programmed load to the rest step the chosen
+// methodology declares in its knowledge record. The load node
+// emits unconstrained rests; this generic extraction pass
+// lands them on the declared step before the copy and the
+// judge read the program. An explicit user program never
+// reaches here: its rests stay verbatim.
+func quantizeLoadRests(load pipeline.LoadProgramming, step int) pipeline.LoadProgramming {
+	for i := range load.Routines {
+		load.Routines[i].Rest = model.QuantizeRestSeconds(load.Routines[i].Rest, step)
+		for j := range load.Routines[i].Blocks {
+			block := &load.Routines[i].Blocks[j]
+			block.Rest = model.QuantizeRestSeconds(block.Rest, step)
+			for k := range block.Activities {
+				block.Activities[k].Rest = model.QuantizeRestSeconds(block.Activities[k].Rest, step)
+			}
+		}
+	}
+	return load
+}
+
 // enforceCompoundRestFloor raises rests until every compound
 // weighted activity's same-exercise interval meets the floor the
 // methodology declares in its knowledge record. Rotation counts:
@@ -164,6 +185,7 @@ func compoundRestInterval(
 func enforceCompoundRestFloor(
 	load pipeline.LoadProgramming,
 	floorSeconds int,
+	restStepSeconds int,
 	byID map[string]model.Exercise,
 ) pipeline.LoadProgramming {
 	if floorSeconds <= 0 {
@@ -191,10 +213,15 @@ func enforceCompoundRestFloor(
 			if deficit == 0 {
 				continue
 			}
+			// the raised rest rounds up to the rest step, so the
+			// interval still meets the floor after quantization:
+			// the deficit alone is second-precise because the
+			// rotation dose it offsets is.
 			if len(block.Activities) == 1 {
-				block.Activities[0].Rest += deficit
+				block.Activities[0].Rest = model.QuantizeRestSecondsUp(
+					block.Activities[0].Rest+deficit, restStepSeconds)
 			} else {
-				block.Rest += deficit
+				block.Rest = model.QuantizeRestSecondsUp(block.Rest+deficit, restStepSeconds)
 			}
 		}
 	}

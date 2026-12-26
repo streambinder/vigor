@@ -101,3 +101,20 @@ func TestNodeLoadExplicitProgramHidesRecipe(t *testing.T) {
 		t.Fatal("non-explicit load system prompt lost the methodology recipe")
 	}
 }
+
+// Rest step rule: the step text lives in the methodology
+// knowledge record and reaches the load prompt through its
+// description; an explicit program reproduces its rests
+// verbatim instead and the description stays background.
+func TestNodeLoadRestStepRule(t *testing.T) {
+	description := "intervals. REST STEP: every rest is a multiple of the declared step."
+	plain := NodeLoadSystem(&model.Methodology{ID: "fixture", Description: description}, false, false, false)
+	if !strings.Contains(plain, description) {
+		t.Fatalf("load system prompt misses the methodology description: %q", plain)
+	}
+	explicit := NodeLoadSystem(&model.Methodology{ID: "fixture", Description: description}, false, false, true)
+	if strings.Contains(explicit, description) ||
+		!strings.Contains(explicit, "Rests reproduce the [REQUESTED PROGRAM] verbatim") {
+		t.Fatalf("explicit load system prompt rest rule = %q", explicit)
+	}
+}

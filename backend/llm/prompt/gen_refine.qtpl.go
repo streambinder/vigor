@@ -25,6 +25,7 @@ Rules:
 - Keep name and description in `)
 	qw422016.N().S(language)
 	qw422016.N().S(`, matching the original session's language. Update the description so it reflects the revision (and any caution the critique triggers) while keeping its style.
+- Every rest (activity, block and routine) lands on the rest step the methodology declares; never emit a rest precise to the second.
 - Keep the methodology unchanged unless the critique explicitly asks for a different one. Valid methodologies: strength, supersets, circuit, emom, amrap, hiit, for_time, endurance, mobility.`)
 }
 

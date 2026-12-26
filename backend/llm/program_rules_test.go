@@ -171,7 +171,7 @@ func TestEnforceCompoundRestFloor(t *testing.T) {
 			}},
 		}}
 	}
-	got := enforceCompoundRestFloor(newStraight(), 90, byID)
+	got := enforceCompoundRestFloor(newStraight(), 90, 10, byID)
 	activity := got.Routines[0].Blocks[0].Activities[0]
 	if activity.Rest+got.Routines[0].Blocks[0].Rest < 90 {
 		t.Errorf("straight-set interval = %ds, want at least the 90s floor",
@@ -189,12 +189,12 @@ func TestEnforceCompoundRestFloor(t *testing.T) {
 	// hinge-b is a second hinge station; the floor accounting
 	// reads each station's own interval, which rotation already
 	// carries past the floor, so no rest moves.
-	got = enforceCompoundRestFloor(rotating, 90, byID)
+	got = enforceCompoundRestFloor(rotating, 90, 10, byID)
 	block := got.Routines[0].Blocks[0]
 	if block.Rest != 60 || block.Activities[0].Rest != 34 {
 		t.Errorf("rotating block rests moved: %+v", block)
 	}
-	if got := enforceCompoundRestFloor(newStraight(), 0, byID); got.Routines[0].Blocks[0].Activities[0].Rest != 30 {
+	if got := enforceCompoundRestFloor(newStraight(), 0, 10, byID); got.Routines[0].Blocks[0].Activities[0].Rest != 30 {
 		t.Error("no declared floor moved a rest")
 	}
 }
@@ -298,5 +298,65 @@ func TestJudgeQuestionsArmProgramDefects(t *testing.T) {
 		if !strings.Contains(copyTruth, want) {
 			t.Errorf("copy truth question missing %q", want)
 		}
+	}
+}
+
+// Rest step regression: the load rests quantize to the step,
+// and the compound floor raises its rest rounded up to the
+// step, so the interval meets the floor on the step instead
+// of precise to the second.
+func TestQuantizeLoadRestsAndFloorRoundsUp(t *testing.T) {
+	load := pipeline.LoadProgramming{Routines: []pipeline.ProgrammedRoutine{
+		{Type: "warmup", Rest: 7, Blocks: []pipeline.ProgrammedBlock{
+			{Repeats: 1, Rest: 13, Activities: []pipeline.ProgrammedActivity{
+				{ExerciseID: "hinge-a", Duration: 20, Rest: 10},
+			}},
+		}},
+		{Type: "work", Rest: 0, Blocks: []pipeline.ProgrammedBlock{
+			{Repeats: 3, Rest: 30, Activities: []pipeline.ProgrammedActivity{
+				{ExerciseID: "hinge-a", Reps: 7, WeightKg: 70, Rest: 34},
+			}},
+		}},
+	}}
+	got := quantizeLoadRests(load, 10)
+	warmup := got.Routines[0]
+	if warmup.Rest != 10 || warmup.Blocks[0].Rest != 10 ||
+		warmup.Blocks[0].Activities[0].Rest != 10 {
+		t.Errorf("quantized warmup = %+v, want rests on the step", warmup)
+	}
+	if got.Routines[1].Blocks[0].Activities[0].Rest != 30 {
+		t.Errorf("quantized work rest = %d, want 30",
+			got.Routines[1].Blocks[0].Activities[0].Rest)
+	}
+
+	byID := programRulesByID(programRulesPool())
+	// Interval 30 + 30 = 60 against a 95s floor: the deficit
+	// is 35, and the raised activity rest rounds up to 70.
+	floored := enforceCompoundRestFloor(got, 95, 10, byID)
+	activity := floored.Routines[1].Blocks[0].Activities[0]
+	if activity.Rest != 70 {
+		t.Errorf("floor-raised rest = %ds, want 70 (deficit rounded up)",
+			activity.Rest)
+	}
+	if interval := activity.Rest + floored.Routines[1].Blocks[0].Rest; interval < 95 {
+		t.Errorf("floored interval = %ds, want at least the 95s floor", interval)
+	}
+
+	// A rotating block raises the shared block rest instead,
+	// also rounded up: each station rests 10 + 21 + 10 + 21 +
+	// 10 + block rest, so a 90s floor needs 18 more seconds
+	// and the block rest lands on 20.
+	rotating := pipeline.LoadProgramming{Routines: []pipeline.ProgrammedRoutine{
+		{Type: "work", Blocks: []pipeline.ProgrammedBlock{
+			{Repeats: 3, Rest: 0, Activities: []pipeline.ProgrammedActivity{
+				{ExerciseID: "hinge-a", Reps: 7, WeightKg: 70, Rest: 10},
+				{ExerciseID: "push-a", Reps: 7, WeightKg: 45, Rest: 10},
+				{ExerciseID: "hinge-b", Reps: 7, WeightKg: 55, Rest: 10},
+			}},
+		}},
+	}}
+	floored = enforceCompoundRestFloor(rotating, 90, 10, byID)
+	if blockRest := floored.Routines[0].Blocks[0].Rest; blockRest != 20 {
+		t.Errorf("rotating floor block rest = %ds, want 20", blockRest)
 	}
 }

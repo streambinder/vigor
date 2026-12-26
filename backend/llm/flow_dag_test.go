@@ -737,3 +737,16 @@ func TestGenFlowDAG_WhyTrailInCopyPrompt(t *testing.T) {
 		}
 	}
 }
+
+// Rest step exemption: flow pose transitions keep their finer
+// range. The recovery scaler returns saved hold seconds as
+// transition rest precise to the second, inside the flow cap.
+func TestFlowTransitionRestExemptFromRestStep(t *testing.T) {
+	poses := []model.FlowPose{{ExerciseID: "pigeon", Duration: 60, Rest: 7}}
+	scaled, detail := scaleFlowRecovery(poses,
+		pipeline.HealthAssessment{VolumeModifier: 0.9})
+	if detail == "" || scaled[0].Duration != 54 || scaled[0].Rest != 13 {
+		t.Errorf("scaled flow pose = %+v (%q), want 54s hold and 13s transition",
+			scaled[0], detail)
+	}
+}
