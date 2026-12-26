@@ -50,6 +50,21 @@ type MethodologyWork struct {
 	// exercise costs more minutes declares a higher pace.
 	// Zero declares the neutral pace.
 	SlotPace float64 `json:"slot_pace,omitempty"`
+	// Load declares the load progression rules of the
+	// methodology (cycle 037). A zero rep range declares no
+	// load targets: duration work programs without them.
+	Load MethodologyLoad `json:"load,omitempty"`
+}
+
+// MethodologyLoad is the declared double-progression rule of
+// one methodology: reps rise inside RepRange first, then load
+// steps by the exercise load class percent and reps reset to
+// the range floor. The increments are the reps an ok and an
+// easy rating add before the load steps.
+type MethodologyLoad struct {
+	RepRange         CountRange `json:"rep_range,omitempty"`
+	OKRepIncrement   int        `json:"ok_rep_increment,omitempty"`
+	EasyRepIncrement int        `json:"easy_rep_increment,omitempty"`
 }
 
 // CountRange is a declared min/max count in knowledge data.

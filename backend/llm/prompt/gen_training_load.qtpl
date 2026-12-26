@@ -40,17 +40,17 @@ Methodology label: {%s methodology.ID %}
 Modifiers: add modifier IDs to activities to push intensity. Triggers: "too_easy" feedback, progressive overload. Never add if feedback shows "too_hard". Never invent modifier IDs.
 {% endif %}
 
-Progression adjustments:
-- "increase_weight": bump weight_kg from the from_weight value
-- "decrease_weight" / "decrease_reps": reduce load
-- "add_modifier": attach the appropriate modifier ID
+Load targets:
+- When the user prompt lists [LOAD TARGETS], each listed exercise has an exact weight_kg and reps: emit them unchanged on every set of that exercise, never invent a different load, and never compare its kilograms with another exercise or machine
+- A "calibration" target is a first-session prior: keep the exact load and reps and leave repetitions in reserve
+- Exercises without a listed target keep the methodology rules above
 {% endfunc %}
 
 {% func NodeLoadUser(
     exercises []pipeline.SelectedExercise,
     exerciseModes map[string]string,
     weightedExercises map[string]bool,
-    progressions []pipeline.ProgressionSignal,
+    targets []pipeline.LoadTarget,
     volumeTarget string,
     intensityTarget string,
     modifiers []model.Modifier,
@@ -76,9 +76,9 @@ Exercises to program:
 {% for _, ex := range exercises %}{% code mode := exerciseModes[ex.ExerciseID] %}- {%s ex.ExerciseID %} ({%s ex.Phase %}{% if mode == "duration" %}, timer-only{% endif %}{% if mode == "reps" %}, reps-only{% endif %}{% if weightedExercises[ex.ExerciseID] %}, weighted{% endif %})
 {% endfor %}
 
-{% if len(progressions) > 0 %}
-Progression signals:
-{% for _, p := range progressions %}- {%s p.ExerciseID %}: {%s p.Action %}{% if p.FromWeight > 0 %} from {%s fmt.Sprintf("%.1f", p.FromWeight) %}kg{% endif %}{% if p.ToWeight > 0 %} to {%s fmt.Sprintf("%.1f", p.ToWeight) %}kg{% endif %}{% if p.FromReps > 0 && p.FromReps != p.ToReps %} from {%d p.FromReps %} reps to {%d p.ToReps %} reps{% endif %}{% if p.FromDuration > 0 && p.FromDuration != p.ToDuration %} from {%d p.FromDuration %}s to {%d p.ToDuration %}s{% endif %} ({%s p.Signal %}, rating the proposed dose)
+{% if len(targets) > 0 %}
+[LOAD TARGETS]
+{% for _, target := range targets %}- {%s target.ExerciseID %}: weight_kg {%s fmt.Sprintf("%g", target.WeightKg) %}, reps {%d target.Reps %} ({%s target.Kind %}, class {%s target.ClassID %})
 {% endfor %}
 {% endif %}
 {% if len(modifiers) > 0 %}

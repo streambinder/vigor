@@ -99,6 +99,10 @@ type TrainingGenerationRequest struct {
 	// generation restrains by default.
 	RecentCatalog     []model.Exercise
 	PartnerGeneration bool
+	// LoadClasses are the declared load classes from the
+	// knowledge database (cycle 037). Empty declares no load
+	// targets; generation proceeds without them.
+	LoadClasses []model.LoadClass
 
 	// FreeText, when non-empty, marks the request as prompt-analyzed: the derive
 	// params pre-step deduces the tuning parameters from the raw prompt

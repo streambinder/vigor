@@ -62,6 +62,7 @@ func main() {
 		&model.FactEmbedding{},
 		&model.Methodology{},
 		&model.Muscle{},
+		&model.LoadClass{},
 		&model.AliasEmbedding{},
 		&model.ExerciseMerge{},
 	); err != nil {
@@ -95,6 +96,10 @@ func main() {
 
 	if err := bootstrapMuscles(gormDB); err != nil {
 		log.Fatalf("Failed to inject muscles: %s", err)
+	}
+
+	if err := bootstrapLoadClasses(gormDB); err != nil {
+		log.Fatalf("Failed to inject load classes: %s", err)
 	}
 
 	if err := bootstrapEquipment(gormDB); err != nil {
@@ -1241,6 +1246,55 @@ func bootstrapExerciseFlags(gormDB *gorm.DB) error {
 		}
 	}
 
+	return nil
+}
+
+// loadLoadClasses reads and validates the declared load
+// classes (cycle 037): unique canonical IDs, every row valid
+// against the model rules. A failure fails the image build,
+// never production.
+func loadLoadClasses() ([]model.LoadClass, error) {
+	bytes, err := os.ReadFile(filepath.Join("features", "load_classes.json"))
+	if err != nil {
+		return nil, err
+	}
+
+	var rows []model.LoadClass
+	if err := json.Unmarshal(bytes, &rows); err != nil {
+		return nil, err
+	}
+	if len(rows) == 0 {
+		return nil, fmt.Errorf("load_classes.json declares no classes")
+	}
+	seen := make(map[string]bool, len(rows))
+	for _, row := range rows {
+		if err := row.Validate(); err != nil {
+			return nil, err
+		}
+		if seen[row.ID] {
+			return nil, fmt.Errorf("duplicate load class %s", row.ID)
+		}
+		seen[row.ID] = true
+	}
+	return rows, nil
+}
+
+// bootstrapLoadClasses seeds the declared load classes as
+// canonical rows, replacing the previous set so a removed
+// class leaves no residue in a reused database.
+func bootstrapLoadClasses(gormDB *gorm.DB) error {
+	rows, err := loadLoadClasses()
+	if err != nil {
+		return err
+	}
+	if err := gormDB.Where("1 = 1").Delete(&model.LoadClass{}).Error; err != nil {
+		return err
+	}
+	for _, row := range rows {
+		if err := gormDB.Save(&row).Error; err != nil {
+			return err
+		}
+	}
 	return nil
 }
 

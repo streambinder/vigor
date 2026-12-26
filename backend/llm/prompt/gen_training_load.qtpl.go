@@ -85,10 +85,10 @@ Modifiers: add modifier IDs to activities to push intensity. Triggers: "too_easy
 	}
 	qw422016.N().S(`
 
-Progression adjustments:
-- "increase_weight": bump weight_kg from the from_weight value
-- "decrease_weight" / "decrease_reps": reduce load
-- "add_modifier": attach the appropriate modifier ID
+Load targets:
+- When the user prompt lists [LOAD TARGETS], each listed exercise has an exact weight_kg and reps: emit them unchanged on every set of that exercise, never invent a different load, and never compare its kilograms with another exercise or machine
+- A "calibration" target is a first-session prior: keep the exact load and reps and leave repetitions in reserve
+- Exercises without a listed target keep the methodology rules above
 `)
 }
 
@@ -110,7 +110,7 @@ func StreamNodeLoadUser(qw422016 *qt422016.Writer,
 	exercises []pipeline.SelectedExercise,
 	exerciseModes map[string]string,
 	weightedExercises map[string]bool,
-	progressions []pipeline.ProgressionSignal,
+	targets []pipeline.LoadTarget,
 	volumeTarget string,
 	intensityTarget string,
 	modifiers []model.Modifier,
@@ -176,42 +176,22 @@ Exercises to program:
 	qw422016.N().S(`
 
 `)
-	if len(progressions) > 0 {
+	if len(targets) > 0 {
 		qw422016.N().S(`
-Progression signals:
+[LOAD TARGETS]
 `)
-		for _, p := range progressions {
+		for _, target := range targets {
 			qw422016.N().S(`- `)
-			qw422016.E().S(p.ExerciseID)
-			qw422016.N().S(`: `)
-			qw422016.E().S(p.Action)
-			if p.FromWeight > 0 {
-				qw422016.N().S(` from `)
-				qw422016.E().S(fmt.Sprintf("%.1f", p.FromWeight))
-				qw422016.N().S(`kg`)
-			}
-			if p.ToWeight > 0 {
-				qw422016.N().S(` to `)
-				qw422016.E().S(fmt.Sprintf("%.1f", p.ToWeight))
-				qw422016.N().S(`kg`)
-			}
-			if p.FromReps > 0 && p.FromReps != p.ToReps {
-				qw422016.N().S(` from `)
-				qw422016.N().D(p.FromReps)
-				qw422016.N().S(` reps to `)
-				qw422016.N().D(p.ToReps)
-				qw422016.N().S(` reps`)
-			}
-			if p.FromDuration > 0 && p.FromDuration != p.ToDuration {
-				qw422016.N().S(` from `)
-				qw422016.N().D(p.FromDuration)
-				qw422016.N().S(`s to `)
-				qw422016.N().D(p.ToDuration)
-				qw422016.N().S(`s`)
-			}
+			qw422016.E().S(target.ExerciseID)
+			qw422016.N().S(`: weight_kg `)
+			qw422016.E().S(fmt.Sprintf("%g", target.WeightKg))
+			qw422016.N().S(`, reps `)
+			qw422016.N().D(target.Reps)
 			qw422016.N().S(` (`)
-			qw422016.E().S(p.Signal)
-			qw422016.N().S(`, rating the proposed dose)
+			qw422016.E().S(target.Kind)
+			qw422016.N().S(`, class `)
+			qw422016.E().S(target.ClassID)
+			qw422016.N().S(`)
 `)
 		}
 		qw422016.N().S(`
@@ -290,7 +270,7 @@ func WriteNodeLoadUser(qq422016 qtio422016.Writer,
 	exercises []pipeline.SelectedExercise,
 	exerciseModes map[string]string,
 	weightedExercises map[string]bool,
-	progressions []pipeline.ProgressionSignal,
+	targets []pipeline.LoadTarget,
 	volumeTarget string,
 	intensityTarget string,
 	modifiers []model.Modifier,
@@ -305,7 +285,7 @@ func WriteNodeLoadUser(qq422016 qtio422016.Writer,
 	targetRounds int,
 ) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamNodeLoadUser(qw422016, exercises, exerciseModes, weightedExercises, progressions, volumeTarget, intensityTarget, modifiers, modifierVariants, facts, knowledgeNote, equipmentIDs, favoriteEquipmentIDs, skipWarmupCooldown, duration, requestedProgram, targetRounds)
+	StreamNodeLoadUser(qw422016, exercises, exerciseModes, weightedExercises, targets, volumeTarget, intensityTarget, modifiers, modifierVariants, facts, knowledgeNote, equipmentIDs, favoriteEquipmentIDs, skipWarmupCooldown, duration, requestedProgram, targetRounds)
 	qt422016.ReleaseWriter(qw422016)
 }
 
@@ -313,7 +293,7 @@ func NodeLoadUser(
 	exercises []pipeline.SelectedExercise,
 	exerciseModes map[string]string,
 	weightedExercises map[string]bool,
-	progressions []pipeline.ProgressionSignal,
+	targets []pipeline.LoadTarget,
 	volumeTarget string,
 	intensityTarget string,
 	modifiers []model.Modifier,
@@ -328,7 +308,7 @@ func NodeLoadUser(
 	targetRounds int,
 ) string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WriteNodeLoadUser(qb422016, exercises, exerciseModes, weightedExercises, progressions, volumeTarget, intensityTarget, modifiers, modifierVariants, facts, knowledgeNote, equipmentIDs, favoriteEquipmentIDs, skipWarmupCooldown, duration, requestedProgram, targetRounds)
+	WriteNodeLoadUser(qb422016, exercises, exerciseModes, weightedExercises, targets, volumeTarget, intensityTarget, modifiers, modifierVariants, facts, knowledgeNote, equipmentIDs, favoriteEquipmentIDs, skipWarmupCooldown, duration, requestedProgram, targetRounds)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016

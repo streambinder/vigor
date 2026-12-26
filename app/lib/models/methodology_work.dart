@@ -3,6 +3,7 @@
 
 import 'package:json_annotation/json_annotation.dart';
 import 'count_range.dart';
+import 'methodology_load.dart';
 
 part 'methodology_work.g.dart';
 
@@ -30,6 +31,8 @@ class MethodologyWork {
   final int? secondsPerRepeat;
   @JsonKey(name: 'slot_pace')
   final double? slotPace;
+  @JsonKey(name: 'load')
+  final MethodologyLoad? load;
 
   MethodologyWork({
     required this.minDifficulty,
@@ -43,6 +46,7 @@ class MethodologyWork {
     this.repeats,
     this.secondsPerRepeat,
     this.slotPace,
+    this.load,
   });
 
   factory MethodologyWork.fromJson(Map<String, dynamic> json) => _$MethodologyWorkFromJson(json);

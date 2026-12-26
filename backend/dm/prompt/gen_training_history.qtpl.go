@@ -24,7 +24,7 @@ func StreamNodeHistoryUser(qw422016 *qt422016.Writer,
 	recentHR map[uuid.UUID]*model.HealthExerciseSession,
 ) {
 	if len(recentTrainings) == 0 {
-		qw422016.N().S(`No training history. Return empty progressions, avoid_exercises, recent_names, and empty notes.
+		qw422016.N().S(`No training history.
 `)
 	} else {
 		qw422016.N().S(`
@@ -109,110 +109,6 @@ func NodeHistoryUser(
 ) string {
 	qb422016 := qt422016.AcquireByteBuffer()
 	WriteNodeHistoryUser(qb422016, recentTrainings, recentFeedback, recentHR)
-	qs422016 := string(qb422016.B)
-	qt422016.ReleaseByteBuffer(qb422016)
-	return qs422016
-}
-
-// {# Progression question: one choice per exercise the user rated in a
-//    recent session. The performed-load clause is present only when the
-//    exercise was actually performed. #}
-//
-
-func StreamProgressionInstructions(qw422016 *qt422016.Writer, exerciseID string, signal string, proposed string, performed bool, weight string, reps int) {
-	qw422016.N().S(`In a recent session the user rated the proposed dose of the exercise `)
-	qw422016.N().Q(exerciseID)
-	qw422016.N().S(` (`)
-	qw422016.N().S(proposed)
-	qw422016.N().S(`) as `)
-	qw422016.N().Q(signal)
-	qw422016.N().S(`. The rating rates the proposed dose, never the performed dose.`)
-	if performed {
-		qw422016.N().S(` It was last performed at `)
-		qw422016.N().S(weight)
-		qw422016.N().S(` for `)
-		qw422016.N().D(reps)
-		qw422016.N().S(` reps.`)
-	}
-	qw422016.N().S(` What is the right progression call for the next session?`)
-}
-
-func WriteProgressionInstructions(qq422016 qtio422016.Writer, exerciseID string, signal string, proposed string, performed bool, weight string, reps int) {
-	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamProgressionInstructions(qw422016, exerciseID, signal, proposed, performed, weight, reps)
-	qt422016.ReleaseWriter(qw422016)
-}
-
-func ProgressionInstructions(exerciseID string, signal string, proposed string, performed bool, weight string, reps int) string {
-	qb422016 := qt422016.AcquireByteBuffer()
-	WriteProgressionInstructions(qb422016, exerciseID, signal, proposed, performed, weight, reps)
-	qs422016 := string(qb422016.B)
-	qt422016.ReleaseByteBuffer(qb422016)
-	return qs422016
-}
-
-// {# Progression options: the calls the history node may pick for each
-//    documented feedback signal, as "action: description" lines. #}
-//
-
-func StreamProgressionOptionsTooEasy(qw422016 *qt422016.Writer) {
-	qw422016.N().S(`increase_weight: The load was too easy: increase the weight
-increase_reps: The load was too easy: increase the repetitions at the same weight
-add_modifier: The load was too easy: keep load and reps, add a difficulty modifier
-maintain: Keep the current load: no progression is warranted`)
-}
-
-func WriteProgressionOptionsTooEasy(qq422016 qtio422016.Writer) {
-	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamProgressionOptionsTooEasy(qw422016)
-	qt422016.ReleaseWriter(qw422016)
-}
-
-func ProgressionOptionsTooEasy() string {
-	qb422016 := qt422016.AcquireByteBuffer()
-	WriteProgressionOptionsTooEasy(qb422016)
-	qs422016 := string(qb422016.B)
-	qt422016.ReleaseByteBuffer(qb422016)
-	return qs422016
-}
-
-func StreamProgressionOptionsTooHard(qw422016 *qt422016.Writer) {
-	qw422016.N().S(`decrease_weight: The load was too hard: decrease the weight
-decrease_reps: The load was too hard: decrease the repetitions at the same weight
-replace: The exercise itself is the problem: replace it
-maintain: Keep the current load: no progression is warranted`)
-}
-
-func WriteProgressionOptionsTooHard(qq422016 qtio422016.Writer) {
-	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamProgressionOptionsTooHard(qw422016)
-	qt422016.ReleaseWriter(qw422016)
-}
-
-func ProgressionOptionsTooHard() string {
-	qb422016 := qt422016.AcquireByteBuffer()
-	WriteProgressionOptionsTooHard(qb422016)
-	qs422016 := string(qb422016.B)
-	qt422016.ReleaseByteBuffer(qb422016)
-	return qs422016
-}
-
-func StreamProgressionOptionsQualityBad(qw422016 *qt422016.Writer) {
-	qw422016.N().S(`decrease_weight: Execution quality was bad: decrease the weight to restore form
-decrease_reps: Execution quality was bad: decrease the repetitions at the same weight
-add_modifier: Execution quality was bad: add a form or tempo modifier
-maintain: Keep the current load: no progression is warranted`)
-}
-
-func WriteProgressionOptionsQualityBad(qq422016 qtio422016.Writer) {
-	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamProgressionOptionsQualityBad(qw422016)
-	qt422016.ReleaseWriter(qw422016)
-}
-
-func ProgressionOptionsQualityBad() string {
-	qb422016 := qt422016.AcquireByteBuffer()
-	WriteProgressionOptionsQualityBad(qb422016)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016

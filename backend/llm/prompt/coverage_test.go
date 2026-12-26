@@ -94,6 +94,9 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 		{ExerciseID: "squat", Action: "increase_weight", FromWeight: 55, ToWeight: 60, Signal: "too_easy"},
 		{ExerciseID: "row", Action: "increase_reps", Signal: "ok"},
 	}
+	targets := []pipeline.LoadTarget{
+		{ExerciseID: "squat", ClassID: "large_compound", Kind: "increase", WeightKg: 63, Reps: 6},
+	}
 	modifiers := []model.Modifier{
 		{ID: "weighted-vest", Patterns: []string{"squat"}, Antipatterns: []string{"plank"}},
 		{ID: "band", Patterns: []string{"row"}},
@@ -101,7 +104,7 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	outputs["loadUserFull"] = NodeLoadUser(selected,
 		map[string]string{"squat": "reps", "plank": "duration"},
 		map[string]bool{"squat": true},
-		progressions, "high", "moderate",
+		targets, "high", "moderate",
 		modifiers, map[string][]float64{"weighted-vest": {5, 10}},
 		facts, "note", []string{"barbell"}, []string{"cable"},
 		false, 45, "requested program text", 2)
@@ -170,7 +173,7 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	StreamNodeExercisesSystem(w, false, 4, 8, true, "schema", "", nil)
 	StreamNodeExercisesUser(w, "strength", []string{"quads"}, []string{"core"}, []string{"shoulders"}, []string{"overhead"}, []string{"burpee"}, exercises, exercises, exercises, exercises, []string{"squat"}, facts, "note", false)
 	StreamNodeLoadSystem(w, methodology, true, true, false)
-	StreamNodeLoadUser(w, selected, map[string]string{"squat": "reps"}, map[string]bool{"squat": true}, progressions, "high", "moderate", modifiers, map[string][]float64{"band": {2.5}}, facts, "note", []string{"barbell"}, nil, false, 45, "program", 2)
+	StreamNodeLoadUser(w, selected, map[string]string{"squat": "reps"}, map[string]bool{"squat": true}, targets, "high", "moderate", modifiers, map[string][]float64{"band": {2.5}}, facts, "note", []string{"barbell"}, nil, false, 45, "program", 2)
 	StreamNodeStrategySystem(w, nil, methodologies, map[string]int{"circuit": 3}, false)
 	StreamNodeStrategyUser(w, []model.Goal{{ID: "g"}}, 0.5, 1, "why", "facts", "prompt", 40, true, facts)
 	StreamRefineSystem(w, "italian")

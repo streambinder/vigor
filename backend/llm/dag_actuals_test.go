@@ -170,9 +170,10 @@ func TestHistoryNodeReducedRepsAndState(t *testing.T) {
 	}
 }
 
-// Unmitigated ratings keep their behavior: impossible at the
-// proposed dose avoids and replaces, two too-hard sessions at
-// the proposed dose avoid.
+// Unmitigated ratings: a first impossible at the proposed
+// dose recalibrates and keeps the exercise (cycle 037), a
+// repeated impossible avoids and replaces, two too-hard
+// sessions at the proposed dose avoid.
 func TestHistoryNodeUnmitigatedRatings(t *testing.T) {
 	installFakeDecisionClient(t, &fakeDecisionClient{
 		answers: map[string]dm.Answer{},
@@ -189,12 +190,36 @@ func TestHistoryNodeUnmitigatedRatings(t *testing.T) {
 	if err != nil {
 		t.Fatalf("runHistoryNode: %v", err)
 	}
+	if len(result.AvoidExercises) != 0 ||
+		len(result.Progressions) != 1 ||
+		result.Progressions[0].Action != "decrease_weight" ||
+		result.Progressions[0].Signal != "impossible" ||
+		float64(result.Progressions[0].FromWeight) != 40 {
+		t.Fatalf("first impossible = %+v, want recalibrate, no avoid", result)
+	}
+
+	// the same impossible rating again after recalibration
+	// avoids and replaces
+	var impossibleTrainings []model.Training
+	impossibleFeedback := map[uuid.UUID]model.TrainingFeedback{}
+	for range 2 {
+		session := actualsTraining()
+		impossibleTrainings = append(impossibleTrainings, session)
+		impossibleFeedback[session.ID] = model.TrainingFeedback{
+			ActivityFeedback: datatypes.JSON(`{"bench-press":"impossible"}`),
+		}
+	}
+	result, _, err = runHistoryNode(
+		context.Background(), impossibleTrainings, impossibleFeedback,
+		nil, nil, NewKnowledgeTracker())
+	if err != nil {
+		t.Fatalf("runHistoryNode: %v", err)
+	}
 	if len(result.AvoidExercises) != 1 ||
 		result.AvoidExercises[0] != "bench-press" ||
-		len(result.Progressions) != 1 ||
-		result.Progressions[0].Action != "replace" ||
-		float64(result.Progressions[0].FromWeight) != 40 {
-		t.Fatalf("result = %+v", result)
+		len(result.Progressions) == 0 ||
+		result.Progressions[0].Action != "replace" {
+		t.Fatalf("repeated impossible = %+v, want avoid and replace", result)
 	}
 
 	var trainings []model.Training

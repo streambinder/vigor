@@ -616,10 +616,7 @@ func TestDeriveNodeAutoType(t *testing.T) {
 }
 
 func TestHistoryNodeProgressions(t *testing.T) {
-	fake := &fakeDecisionClient{answers: map[string]dm.Answer{
-		"progression:bench-press": {Choice: "increase_weight"},
-		"progression:deadlift":    {Choice: "maintain"},
-	}}
+	fake := &fakeDecisionClient{answers: map[string]dm.Answer{}}
 	installFakeDecisionClient(t, fake)
 
 	trainingID := uuid.New()
@@ -646,23 +643,27 @@ func TestHistoryNodeProgressions(t *testing.T) {
 	if err != nil {
 		t.Fatalf("runHistoryNode: %v", err)
 	}
-	if len(result.AvoidExercises) != 1 || result.AvoidExercises[0] != "squat" {
-		t.Errorf("avoid = %v, want [squat]", result.AvoidExercises)
+	if len(result.AvoidExercises) != 0 {
+		t.Errorf("avoid = %v, want none: first impossible recalibrates", result.AvoidExercises)
 	}
 	byExercise := map[string]pipeline.ProgressionSignal{}
 	for _, p := range result.Progressions {
 		byExercise[p.ExerciseID] = p
 	}
 	bench, ok := byExercise["bench-press"]
-	if !ok || bench.Action != "increase_weight" || float64(bench.ToWeight) != 63 {
-		t.Errorf("bench progression = %+v, want increase_weight to 63kg", bench)
+	if !ok || bench.Action != "increase_weight" ||
+		float64(bench.FromWeight) != 60 {
+		t.Errorf("bench progression = %+v, want increase_weight from 60kg", bench)
 	}
 	squat, ok := byExercise["squat"]
-	if !ok || squat.Action != "replace" {
-		t.Errorf("squat progression = %+v, want replace", squat)
+	if !ok || squat.Action != "decrease_weight" ||
+		squat.Signal != "impossible" {
+		t.Errorf("squat progression = %+v, want recalibrate decrease", squat)
 	}
-	if _, ok := byExercise["deadlift"]; ok {
-		t.Errorf("maintain must not produce a progression, got %+v", byExercise["deadlift"])
+	deadlift, ok := byExercise["deadlift"]
+	if !ok || deadlift.Action != "decrease_weight" ||
+		deadlift.Signal != "too_hard" {
+		t.Errorf("deadlift progression = %+v, want decrease_weight", deadlift)
 	}
 	if step.Kind != model.StepKindDM {
 		t.Errorf("step kind = %q, want dm", step.Kind)

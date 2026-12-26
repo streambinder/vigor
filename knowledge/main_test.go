@@ -177,6 +177,9 @@ func TestBootstrapCatalogsCoverage(t *testing.T) {
 	if err := bootstrapMuscles(db); err != nil {
 		t.Fatalf("bootstrapMuscles: %v", err)
 	}
+	if err := bootstrapLoadClasses(db); err != nil {
+		t.Fatalf("bootstrapLoadClasses: %v", err)
+	}
 	if err := bootstrapAliasEmbeddings(db); err != nil {
 		t.Fatalf("bootstrapAliasEmbeddings: %v", err)
 	}
@@ -196,7 +199,7 @@ func TestBootstrapCatalogsCoverage(t *testing.T) {
 		t.Fatalf("bootstrapExerciseFlags: %v", err)
 	}
 	for _, table := range []string{
-		"methodologies", "muscles", "alias_embeddings",
+		"methodologies", "muscles", "load_classes", "alias_embeddings",
 		"equipment", "equipment_embeddings",
 		"goals", "goal_embeddings",
 		"modifiers", "modifier_embeddings",
@@ -320,6 +323,7 @@ func TestBootstrapFileErrorsCoverage(t *testing.T) {
 	for name, fn := range map[string]func(*gorm.DB) error{
 		"methodologies": bootstrapMethodologies,
 		"muscles":       bootstrapMuscles,
+		"loadClasses":   bootstrapLoadClasses,
 		"equipment":     bootstrapEquipment,
 		"goals":         bootstrapGoals,
 		"modifiers":     bootstrapModifiers,
@@ -339,6 +343,7 @@ func TestBootstrapBadJSONCoverage(t *testing.T) {
 	chdirFeatures(t, map[string]string{
 		"methodologies.json":           "{bad",
 		"muscles.json":                 "{bad",
+		"load_classes.json":            "{bad",
 		"equipment.json":               "{bad",
 		"goals.json":                   "{bad",
 		"modifiers.json":               "{bad",
@@ -350,6 +355,7 @@ func TestBootstrapBadJSONCoverage(t *testing.T) {
 	for name, fn := range map[string]func(*gorm.DB) error{
 		"methodologies": bootstrapMethodologies,
 		"muscles":       bootstrapMuscles,
+		"loadClasses":   bootstrapLoadClasses,
 		"equipment":     bootstrapEquipment,
 		"goals":         bootstrapGoals,
 		"modifiers":     bootstrapModifiers,
@@ -370,6 +376,7 @@ func TestBootstrapStoreErrorsCoverage(t *testing.T) {
 	for name, fn := range map[string]func(*gorm.DB) error{
 		"methodologies": bootstrapMethodologies,
 		"muscles":       bootstrapMuscles,
+		"loadClasses":   bootstrapLoadClasses,
 		"equipment":     bootstrapEquipment,
 		"goals":         bootstrapGoals,
 		"modifiers":     bootstrapModifiers,

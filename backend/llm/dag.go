@@ -736,7 +736,10 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		loadStep = resume.Steps[pipeline.StepProgramLoad]
 	} else {
 		loadResult, loadStep, err = runLoadNode(
-			ctx, strategyResult, exerciseResult, historyResult, healthResult,
+			ctx, strategyResult, exerciseResult, historyResult,
+			loadTargetsFor(req, exerciseResult, historyResult,
+				resolvedMethodology, exercisesByID, explicitProgram),
+			healthResult,
 			exerciseModes, weightedExercises, resolvedMethodology,
 			req.Modifiers, req.ModifierVariants,
 			req.Knowledge.FactsFor(pipeline.StepProgramLoad),
@@ -2403,17 +2406,6 @@ func sanitizeMovements(movements []string) []string {
 	return kept
 }
 
-// progressionOptions maps each documented feedback signal to the
-// progression calls the history node may pick for it, plus the standing
-// "maintain" outcome. The signal vocabulary mirrors the rules the
-// free-text analyst used to apply. The option tables live in the
-// prompt templates, as "action: description" lines.
-var progressionOptions = map[string]map[string]string{
-	"too_easy":    parseKeyedLines(dmprompt.ProgressionOptionsTooEasy()),
-	"too_hard":    parseKeyedLines(dmprompt.ProgressionOptionsTooHard()),
-	"quality_bad": parseKeyedLines(dmprompt.ProgressionOptionsQualityBad()),
-}
-
 // parseKeyedLines parses "key: value" lines (one per line) into a map,
 // splitting on the first ": ". It reads the option tables the prompt
 // templates render.
@@ -2456,9 +2448,12 @@ type exerciseSignal struct {
 	// unmitigatedTooHard counts too-hard sessions whose actual
 	// dose was not already below the proposal.
 	unmitigatedTooHard int
-	lastWeight         float64
-	lastReps           int
-	performed          bool
+	// impossibleCount counts unmitigated impossible ratings:
+	// the first recalibrates, a repeat avoids (cycle 037).
+	impossibleCount int
+	lastWeight      float64
+	lastReps        int
+	performed       bool
 	// sessions is the per-session top load, most recent first: the
 	// deload trigger (cycle 021, R5) reads the last two.
 	sessions []performedLoad
@@ -2554,6 +2549,9 @@ func collectExerciseSignals(
 				if rating == "too_hard" && !dose.reduced() {
 					sig.unmitigatedTooHard++
 				}
+				if rating == "impossible" && !dose.reduced() {
+					sig.impossibleCount++
+				}
 			}
 		}
 		for exerciseID, load := range sessionTop {
@@ -2613,21 +2611,14 @@ func recentIssue(
 	return ""
 }
 
-// adjustWeight applies the standard load step to a performed weight:
-// five percent, never less than 2.5kg, rounded to the nearest half kilo.
-func adjustWeight(from float64, increase bool) float64 {
-	delta := math.Round(math.Max(2.5, from*0.05)*2) / 2
-	if increase {
-		return from + delta
-	}
-	return math.Max(0, from-delta)
-}
-
-// runHistoryNode executes the history analysis node. Avoid lists and
-// session facts are deterministic folds of the feedback record; the
-// progression call per signal-bearing exercise — increase, decrease,
-// replace, or maintain — is judged by the decision model against the
-// rendered history state, and any weight change is arithmetic in code.
+// runHistoryNode executes the history analysis node. Avoid
+// lists, anchor facts, and progression calls are extraction
+// over the feedback record and the canonical rating IDs; the
+// rating rules are declared in the methodology knowledge
+// text, and the load target arithmetic reads the declared
+// class and rep-range data at the load node (cycle 037). The
+// step records the rendered history state; no judgment call
+// remains for the decision model here.
 func runHistoryNode(
 	ctx context.Context,
 	recentTrainings []model.Training,
@@ -2647,16 +2638,6 @@ func runHistoryNode(
 	result.RecentIssue = recentIssue(recentTrainings, recentFeedback)
 
 	signals := collectExerciseSignals(recentTrainings, recentFeedback)
-
-	type candidate struct {
-		exerciseID string
-		signal     string
-		proposed   model.Dose
-		weight     float64
-		reps       int
-		performed  bool
-	}
-	var candidates []candidate
 	exerciseIDs := make([]string, 0, len(signals))
 	for exerciseID := range signals {
 		exerciseIDs = append(exerciseIDs, exerciseID)
@@ -2664,6 +2645,27 @@ func runHistoryNode(
 	sort.Strings(exerciseIDs)
 	for _, exerciseID := range exerciseIDs {
 		sig := signals[exerciseID]
+		result.Anchors = append(result.Anchors, pipeline.LoadAnchor{
+			ExerciseID:      exerciseID,
+			Performed:       sig.performed,
+			LastWeight:      sig.lastWeight,
+			LastReps:        sig.lastReps,
+			Rating:          sig.latest,
+			ProposedWeight:  sig.latestProposed.WeightKg,
+			ProposedReps:    sig.latestProposed.Reps,
+			ActualWeight:    sig.latestActual.WeightKg,
+			ActualReps:      sig.latestActual.Reps,
+			Reduced:         sig.latestReduced,
+			ImpossibleCount: sig.impossibleCount,
+		})
+		progression := pipeline.ProgressionSignal{
+			ExerciseID: exerciseID,
+			Signal:     sig.latest,
+		}
+		if sig.performed {
+			progression.FromWeight = pipeline.FlexFloat64(sig.lastWeight)
+			progression.FromReps = sig.lastReps
+		}
 		switch {
 		case (sig.latest == "impossible" || sig.latest == "too_hard") &&
 			sig.latestReduced:
@@ -2673,127 +2675,77 @@ func runHistoryNode(
 			// the performed dose again (cycle 035).
 			result.Progressions = append(result.Progressions,
 				recalibrationProgression(exerciseID, sig))
-		case sig.latest == "impossible":
-			// an impossible proposed dose leaves the pool and is
-			// replaced: no judgment call remains.
+		case sig.latest == "impossible" && sig.impossibleCount >= 2:
+			// impossible again after a recalibration: the
+			// exercise leaves the pool and is replaced.
 			result.AvoidExercises = append(result.AvoidExercises, exerciseID)
-			progression := pipeline.ProgressionSignal{
-				ExerciseID:   exerciseID,
-				Action:       "replace",
-				Signal:       "impossible",
-				FromWeight:   pipeline.FlexFloat64(sig.latestProposed.WeightKg),
-				FromReps:     sig.latestProposed.Reps,
-				FromDuration: sig.latestProposed.Duration,
+			progression.Action = "replace"
+			progression.FromWeight = pipeline.FlexFloat64(sig.latestProposed.WeightKg)
+			progression.FromReps = sig.latestProposed.Reps
+			progression.FromDuration = sig.latestProposed.Duration
+			result.Progressions = append(result.Progressions, progression)
+		case sig.latest == "impossible":
+			// a first impossible rating recalibrates instead of
+			// discarding: the exercise stays and the load target
+			// drops by the declared decrease percent.
+			progression.Action = "decrease_weight"
+			if !sig.performed {
+				progression.FromWeight = pipeline.FlexFloat64(sig.latestProposed.WeightKg)
+				progression.FromReps = sig.latestProposed.Reps
 			}
 			result.Progressions = append(result.Progressions, progression)
 		case sig.unmitigatedTooHard >= 2:
 			// consistently too hard at the proposed dose: the
 			// exercise leaves the pool.
 			result.AvoidExercises = append(result.AvoidExercises, exerciseID)
-		case sig.latest != "too_easy" && deloadSignal(sig.sessions):
+		case sig.latest != "easy" && sig.latest != "too_easy" &&
+			deloadSignal(sig.sessions):
 			// stalled (cycle 021, R5): no progression in the last
 			// two sessions. The deload is deterministic arithmetic,
 			// not a judgment call: -50% sets, -10% load, this
 			// exercise alone.
-			progression := pipeline.ProgressionSignal{
-				ExerciseID: exerciseID,
-				Action:     "deload",
-				Signal:     "stalled",
-			}
+			progression.Action = "deload"
+			progression.Signal = "stalled"
 			if sig.performed {
-				progression.FromWeight = pipeline.FlexFloat64(sig.lastWeight)
 				progression.ToWeight = pipeline.FlexFloat64(math.Round(sig.lastWeight*0.9*2) / 2)
 			}
 			result.Progressions = append(result.Progressions, progression)
-		case sig.latest == "too_easy" || sig.latest == "too_hard" || sig.latest == "quality_bad":
-			candidates = append(candidates, candidate{
-				exerciseID: exerciseID,
-				signal:     sig.latest,
-				proposed:   sig.latestProposed,
-				weight:     sig.lastWeight,
-				reps:       sig.lastReps,
-				performed:  sig.performed,
-			})
+		case sig.latest == "ok":
+			// ok anchors the last performed load; double
+			// progression moves reps first at the load node.
+			progression.Action = "anchor"
+			progression.ToWeight = progression.FromWeight
+			progression.ToReps = progression.FromReps
+			result.Progressions = append(result.Progressions, progression)
+		case sig.latest == "easy":
+			// easy progresses, faster than ok: never ignored.
+			progression.Action = "progress"
+			result.Progressions = append(result.Progressions, progression)
+		case sig.latest == "too_easy":
+			progression.Action = "increase_weight"
+			result.Progressions = append(result.Progressions, progression)
+		case sig.latest == "too_hard":
+			progression.Action = "decrease_weight"
+			result.Progressions = append(result.Progressions, progression)
+		case sig.latest == "quality_bad":
+			progression.Action = "decrease_reps"
+			progression.ToWeight = progression.FromWeight
+			result.Progressions = append(result.Progressions, progression)
 		}
 	}
+	dropProgressionsWithoutSignal(&result)
 
 	state := dmprompt.NodeHistoryUser(recentTrainings, recentFeedback, recentHR)
 	tracker.injectFacts(pipeline.StepReviewHistory, facts)
 	if rendered := RenderFacts(facts); rendered != "" {
 		state += "\n\n" + rendered
 	}
-	if len(candidates) == 0 {
-		_, step, err := decide(ctx, state, nil)
-		result.Summary = historySummary(result)
-		return result, step, err
-	}
-
-	questions := make([]dm.Question, 0, len(candidates))
-	for _, c := range candidates {
-		questions = append(questions, dm.Question{
-			ID:           "progression:" + c.exerciseID,
-			Kind:         dm.KindChoice,
-			Instructions: dmprompt.ProgressionInstructions(c.exerciseID, c.signal, formatDoseText(c.proposed), c.performed, formatWeightText(c.weight), c.reps),
-			Options:      progressionOptions[c.signal],
-		})
-	}
-
-	answers, step, err := decide(ctx, state, questions)
+	_, step, err := decide(ctx, state, nil)
 	if err != nil {
 		return pipeline.HistoryAnalysis{}, step, err
 	}
-	for _, c := range candidates {
-		action := answers["progression:"+c.exerciseID].Choice
-		if action == "" || action == "maintain" {
-			continue
-		}
-		progression := pipeline.ProgressionSignal{
-			ExerciseID: c.exerciseID,
-			Action:     action,
-			Signal:     c.signal,
-		}
-		if c.performed {
-			progression.FromWeight = pipeline.FlexFloat64(c.weight)
-			switch action {
-			case "increase_weight":
-				progression.ToWeight = pipeline.FlexFloat64(adjustWeight(c.weight, true))
-			case "decrease_weight":
-				progression.ToWeight = pipeline.FlexFloat64(adjustWeight(c.weight, false))
-			case "increase_reps", "decrease_reps", "add_modifier":
-				progression.ToWeight = pipeline.FlexFloat64(c.weight)
-			}
-		}
-		result.Progressions = append(result.Progressions, progression)
-	}
-	dropProgressionsWithoutSignal(&result)
 	result.Summary = historySummary(result)
 	return result, step, nil
-}
-
-// formatWeightText renders a weight for decision instructions.
-func formatWeightText(w float64) string {
-	if w == math.Trunc(w) {
-		return fmt.Sprintf("%dkg", int(w))
-	}
-	return fmt.Sprintf("%.1fkg", w)
-}
-
-// formatDoseText renders one extracted dose for decision
-// instructions: weight and reps, duration, or the dimension
-// present.
-func formatDoseText(dose model.Dose) string {
-	switch {
-	case dose.WeightKg > 0 && dose.Reps > 0:
-		return fmt.Sprintf("%s for %d reps", formatWeightText(dose.WeightKg), dose.Reps)
-	case dose.WeightKg > 0:
-		return formatWeightText(dose.WeightKg)
-	case dose.Reps > 0:
-		return fmt.Sprintf("%d reps", dose.Reps)
-	case dose.Duration > 0:
-		return fmt.Sprintf("%ds", dose.Duration)
-	default:
-		return "the proposed dose"
-	}
 }
 
 // historySummary renders the history outcome as the one-liner the
@@ -2836,15 +2788,17 @@ func historyFacts(history pipeline.HistoryAnalysis) string {
 	return strings.Join(parts, "; ")
 }
 
-// validProgressionSignals are the only feedback values a progression may be
-// attributed to: "ok" means the load was right and never triggers one.
+// validProgressionSignals are the only feedback values a
+// progression may be attributed to, plus the stalled deload
+// signal. Ok anchors and easy progresses (cycle 037).
 var validProgressionSignals = map[string]bool{
-	"too_easy": true, "too_hard": true, "impossible": true, "quality_bad": true,
+	"ok": true, "easy": true, "too_easy": true, "too_hard": true,
+	"impossible": true, "quality_bad": true, "stalled": true,
 }
 
-// dropProgressionsWithoutSignal removes progression signals the LLM attributed
-// to anything outside the documented feedback vocabulary (e.g. "ok"), which
-// by definition means the load was appropriate and triggers no progression.
+// dropProgressionsWithoutSignal removes progression signals
+// attributed to anything outside the documented feedback
+// vocabulary.
 func dropProgressionsWithoutSignal(result *pipeline.HistoryAnalysis) {
 	kept := result.Progressions[:0]
 	for _, p := range result.Progressions {
@@ -4337,6 +4291,7 @@ func runLoadNode(
 	strategy pipeline.Strategy,
 	exercises pipeline.ExerciseSelection,
 	history pipeline.HistoryAnalysis,
+	targets []pipeline.LoadTarget,
 	health pipeline.HealthAssessment,
 	exerciseModes map[string]string,
 	weightedExercises map[string]bool,
@@ -4369,7 +4324,7 @@ func runLoadNode(
 		System: prompt.NodeLoadSystem(methodology, len(modifiers) > 0, len(modifierVariants) > 0, explicitProgram),
 		User: prompt.NodeLoadUser(
 			exercises.Exercises, exerciseModes, weightedExercises,
-			history.Progressions,
+			targets,
 			strategy.VolumeTarget, strategy.IntensityTarget,
 			modifiers, modifierVariants, RenderFacts(facts), knowledgeNote,
 			equipmentIDs, favoriteEquipmentIDs,
