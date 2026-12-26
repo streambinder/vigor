@@ -412,7 +412,7 @@ func TestNodeRunners(t *testing.T) {
 
 	t.Run("strategy preselected", func(t *testing.T) {
 		installProviders(t, staticLLM(`{"methodology":"other","volume_target":"high","intensity_target":"low","summary":"s"}`))
-		result, _, err := runStrategyNode(context.Background(), nil, methodology, nil, nil, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{}, "", 45, false, false, pricedSlotBudget(45, "strength"), nil, NewKnowledgeTracker())
+		result, _, err := runStrategyNode(context.Background(), nil, methodology, nil, nil, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{}, "", 45, false, false, pricedSlotBudget(45, 2.6), nil, NewKnowledgeTracker())
 		if err != nil || result.Methodology != "strength" {
 			t.Errorf("runStrategyNode = %+v, %v", result, err)
 		}

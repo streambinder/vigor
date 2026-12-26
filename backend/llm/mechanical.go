@@ -114,34 +114,16 @@ const (
 	slotCoreReserve = 1    // one slot is priced as core work
 )
 
-// methodologyPace scales slot prices by methodology: strength work
-// costs more minutes per exercise than circuit work.
-func methodologyPace(methodologyID string) float64 {
-	switch methodologyID {
-	case "strength":
-		return 1.1
-	case "endurance":
-		return 1.4
-	case "supersets":
-		return 0.95
-	case "circuit":
-		return 0.85
-	case "emom", "amrap", "hiit", "for_time":
-		return 0.9
-	case "mobility":
-		return 0.6
-	default:
-		return 1.0
-	}
-}
-
-// pricedSlotBudget converts a duration to priced slots. The margin
-// is Fitbod's: 4 minutes under 31, 2 minutes from 31 on. Slots fill
-// the remaining budget in price order; one slot is priced as core
-// work. The count never drops below the sanity floor of 3 work
-// exercises and never exceeds the cap of 8. A non-positive duration
-// buys no budget: the caller falls back to the density band.
-func pricedSlotBudget(durationMinutes int, methodologyID string) slotBudget {
+// pricedSlotBudget converts a duration to priced slots at the
+// pace the methodology declares in knowledge (cycle 036: the
+// pace is canonical data, not a per-ID table in code; a zero
+// pace is neutral). The margin is Fitbod's: 4 minutes under
+// 31, 2 minutes from 31 on. Slots fill the remaining budget in
+// price order; one slot is priced as core work. The count
+// never drops below the sanity floor of 3 work exercises and
+// never exceeds the cap of 8. A non-positive duration buys no
+// budget: the caller falls back to the density band.
+func pricedSlotBudget(durationMinutes int, pace float64) slotBudget {
 	if durationMinutes <= 0 {
 		return slotBudget{}
 	}
@@ -150,7 +132,9 @@ func pricedSlotBudget(durationMinutes int, methodologyID string) slotBudget {
 		margin = 4
 	}
 	budget := float64(durationMinutes - margin)
-	pace := methodologyPace(methodologyID)
+	if pace <= 0 {
+		pace = 1.0
+	}
 	price := func(position int) float64 {
 		base := fitbodSlotPrices[len(fitbodSlotPrices)-1]
 		if position < len(fitbodSlotPrices) {
