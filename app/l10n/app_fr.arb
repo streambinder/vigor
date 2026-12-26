@@ -825,5 +825,13 @@
   "routineWarmup": "Échauffement",
   "routineWork": "Travail",
   "stillSoreTitle": "Encore des courbatures de la dernière séance ?",
-  "summaryCopied": "Résumé copié dans le presse-papiers"
+  "summaryCopied": "Résumé copié dans le presse-papiers",
+  "overrideValues": "Modifier les valeurs réalisées",
+  "revertOverride": "Rétablir",
+  "revertAllOverrides": "Tout rétablir",
+  "ratingRefersToProposed": "Évalue la dose proposée au départ, pas celle réalisée.",
+  "proposedDose": "Proposée : {dose}",
+  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "performedDose": "Réalisée : {dose}",
+  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
 }

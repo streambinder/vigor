@@ -28,6 +28,7 @@ import '../widgets/adaptive/adaptive.dart';
 import '../widgets/exercise_thumbnail.dart';
 import '../widgets/marquee_text.dart';
 import '../widgets/user_select_dialog.dart';
+import '../utils/activity_override.dart';
 import '../utils/exercise_modal.dart';
 import '../utils/feedback_modal.dart';
 import '../widgets/timer/inline_timer_section.dart';
@@ -51,6 +52,10 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
   Map<String, dynamic>? _healthSessionData;
   final Set<String> _shufflingActivityIds = {};
 
+  // override draft (cycle 035): anticipated actuals edited
+  // during the workout, persisted per training on the device
+  ActivityOverrideDraft _overrideDraft = ActivityOverrideDraft();
+
   // inline timer state
   WorkoutTimerNotifier? _timerNotifier;
   final ScrollController _scrollController = ScrollController();
@@ -63,6 +68,9 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
   void initState() {
     super.initState();
     _training = widget.training;
+    _overrideDraft = ActivityOverrideDraft.decode(
+      context.read<PreferencesService>().overrideDraft(_training.id),
+    );
     subscribeToEvents(context.read<ServiceLocator>().events, _onAppEvent);
     _loadPartners();
     _loadStackRelatives();
@@ -127,6 +135,119 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
     if (response.isSuccess && mounted) {
       setState(() => _userFeedback = response.data);
     }
+  }
+
+  void _persistOverrideDraft() {
+    context
+        .read<PreferencesService>()
+        .setOverrideDraft(_training.id, _overrideDraft.encode());
+  }
+
+  void _clearOverrideDraft() {
+    setState(() => _overrideDraft.revertAll());
+    _persistOverrideDraft();
+  }
+
+  /// edit the performed values of one activity during the
+  /// workout: the draft prefills feedback, the proposal stands
+  Future<void> _editOverride(Activity activity) async {
+    final l10n = AppLocalizations.of(context);
+    final actual = _overrideDraft.actualFor(activity.id);
+    final repsController = TextEditingController(
+      text: '${actual?.reps ?? activity.reps}',
+    );
+    final durationController = TextEditingController(
+      text: '${actual?.duration ?? activity.duration}',
+    );
+    final weightController = TextEditingController(
+      text: formatWeightForField(actual?.weightKg ?? activity.weightKg),
+    );
+    final proposed = formatDose(
+      reps: activity.reps,
+      duration: activity.duration,
+      weightKg: activity.weightKg,
+    );
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.overrideValues),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(activity.name),
+            if (proposed.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 4, bottom: 12),
+                child: Text(
+                  l10n.proposedDose(proposed),
+                  style: Theme.of(dialogContext).textTheme.bodySmall,
+                ),
+              ),
+            if (activity.reps > 0)
+              TextField(
+                key: const ValueKey('override-reps'),
+                controller: repsController,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(labelText: l10n.repsLabel),
+              ),
+            if (activity.duration > 0)
+              TextField(
+                key: const ValueKey('override-duration'),
+                controller: durationController,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(
+                  labelText: l10n.durationSecondsLabel,
+                ),
+              ),
+            if (activity.weightKg > 0)
+              TextField(
+                key: const ValueKey('override-weight'),
+                controller: weightController,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                decoration: InputDecoration(labelText: l10n.weightKg),
+              ),
+          ],
+        ),
+        actions: [
+          if (_overrideDraft.isOverridden(activity.id))
+            TextButton(
+              onPressed: () {
+                setState(() => _overrideDraft.revert(activity.id));
+                _persistOverrideDraft();
+                Navigator.of(dialogContext).pop(false);
+              },
+              child: Text(l10n.revertOverride),
+            ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.saveChanges),
+          ),
+        ],
+      ),
+    );
+    if (saved == true && mounted) {
+      setState(() {
+        _overrideDraft.set(
+          activity,
+          reps: int.tryParse(repsController.text.trim()),
+          duration: int.tryParse(durationController.text.trim()),
+          weightKg: double.tryParse(
+            weightController.text.trim().replaceAll(',', '.'),
+          ),
+        );
+      });
+      _persistOverrideDraft();
+    }
+    repsController.dispose();
+    durationController.dispose();
+    weightController.dispose();
   }
 
   /// fetch linked health exercise session data (HR samples, avg/max HR, zones)
@@ -226,10 +347,11 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
       _training,
       messagePrefix: _timerNotifier!.methodologyStats,
       elapsedSeconds: _timerNotifier!.accumulatedElapsedSeconds,
+      initialActuals: _overrideDraft.actuals,
     );
     if (result == null || _timerNotifier == null || !mounted) return;
     _timerNotifier!.isSubmitting = true;
-    await _markTrainingComplete(result);
+    if (await _markTrainingComplete(result)) _clearOverrideDraft();
     if (!mounted) return;
     _stopTimer();
     if (navigateOnDone) {
@@ -239,7 +361,7 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
     }
   }
 
-  Future<void> _markTrainingComplete(FeedbackResult result) async {
+  Future<bool> _markTrainingComplete(FeedbackResult result) async {
     final response = await context.read<ServiceLocator>().trainingService.completeTraining(
       _training.id,
       feedback: result.feedback,
@@ -255,6 +377,7 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
         rawError: response.error,
       );
     }
+    return response.isSuccess;
   }
 
   void _confirmStopTimer() {
@@ -390,7 +513,7 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
   Future<void> _completeTraining(BuildContext context) async {
     final l10n = AppLocalizations.of(context);
     final trainingService = context.read<ServiceLocator>().trainingService;
-    final result = await FeedbackModal.show(context, training, elapsedSeconds: training.duration);
+    final result = await FeedbackModal.show(context, training, elapsedSeconds: training.duration, initialActuals: _overrideDraft.actuals);
     if (result == null) return;
 
     final response = await trainingService.completeTraining(
@@ -404,6 +527,7 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
 
     if (context.mounted) {
       if (response.isSuccess) {
+        _clearOverrideDraft();
         _navigateToActivityScreen(context);
         AdaptiveNotification.show(context: context, message: l10n.trainingMarkedAsComplete);
       } else {
@@ -1495,7 +1619,16 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
       children: [
         const Icon(Icons.list_alt, color: VigorColors.stone, size: 24),
         const SizedBox(width: VigorSpacing.sm),
-        Text(l10n.trainingRoutines, style: VigorTypography.headline.copyWith(fontSize: 22, color: VigorColors.textPrimary(context))),
+        Expanded(
+          child: Text(l10n.trainingRoutines, style: VigorTypography.headline.copyWith(fontSize: 22, color: VigorColors.textPrimary(context))),
+        ),
+        if (_overrideDraft.isNotEmpty && training.completedAt == null)
+          TextButton.icon(
+            key: const ValueKey('override-revert-all'),
+            onPressed: _clearOverrideDraft,
+            icon: const Icon(Icons.undo, size: 16),
+            label: Text(l10n.revertAllOverrides),
+          ),
       ],
     );
   }
@@ -1625,7 +1758,8 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
 
   Widget _buildActivityRow(Activity activity, bool isDark, {bool isFirstInBlock = false}) {
     final exercise = _parseExercise(activity.detail);
-    final actual = _userFeedback?.actualsByActivityId[activity.id];
+    final actual = _userFeedback?.actualsByActivityId[activity.id] ??
+        _overrideDraft.actualFor(activity.id);
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1678,17 +1812,41 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
           ValueListenableBuilder<bool>(
             valueListenable: context.read<ServiceLocator>().isCalibratingNotifier,
             builder: (context, isCalibrating, _) {
-              return SizedBox(
-                height: 72,
-                child: Padding(
-                  // move refresh button down if first exercise in single-block routine with chips
-                  padding: EdgeInsets.only(top: isFirstInBlock ? VigorSpacing.xl : 0),
-                  child: Center(
-                    child: _ShuffleButton(
+              return Padding(
+                // move buttons down if first exercise in single-block routine with chips
+                padding: EdgeInsets.only(top: isFirstInBlock ? VigorSpacing.xl : 0),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _ShuffleButton(
                       isLoading: _shufflingActivityIds.contains(activity.id),
                       onTap: () => isCalibrating ? _showCalibrationBlocked() : _shuffleActivity(activity),
                     ),
-                  ),
+                    IconButton(
+                      key: ValueKey('override-edit-${activity.id}'),
+                      icon: Icon(
+                        Icons.edit_outlined,
+                        size: 16,
+                        color: _overrideDraft.isOverridden(activity.id)
+                            ? VigorColors.indigo
+                            : VigorColors.stone,
+                      ),
+                      tooltip: AppLocalizations.of(context).overrideValues,
+                      visualDensity: VisualDensity.compact,
+                      onPressed: () => _editOverride(activity),
+                    ),
+                    if (_overrideDraft.isOverridden(activity.id))
+                      IconButton(
+                        key: ValueKey('override-revert-${activity.id}'),
+                        icon: const Icon(Icons.undo, size: 16, color: VigorColors.indigo),
+                        tooltip: AppLocalizations.of(context).revertOverride,
+                        visualDensity: VisualDensity.compact,
+                        onPressed: () {
+                          setState(() => _overrideDraft.revert(activity.id));
+                          _persistOverrideDraft();
+                        },
+                      ),
+                  ],
                 ),
               );
             },

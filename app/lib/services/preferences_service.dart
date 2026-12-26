@@ -30,6 +30,7 @@ class PreferencesService {
   static const String _healthTileSleepKey = 'health_tile_sleep';
   static const String _healthTileRestingHrKey = 'health_tile_resting_hr';
   static const String _healthTileHrvKey = 'health_tile_hrv';
+  static const String _overrideDraftPrefix = 'override_draft_';
   static const int defaultDurationFallback = 60;
 
   SharedPreferences? _prefs;
@@ -45,6 +46,20 @@ class PreferencesService {
       await _prefs?.remove(_defaultGymIdKey);
     } else {
       await _prefs?.setString(_defaultGymIdKey, id);
+    }
+  }
+
+  /// persisted override draft JSON for one training (cycle
+  /// 035), so an edit during the workout survives leaving the
+  /// screen and restarting the app
+  String? overrideDraft(String trainingId) =>
+      _prefs?.getString('$_overrideDraftPrefix$trainingId');
+
+  Future<void> setOverrideDraft(String trainingId, String? json) async {
+    if (json == null || json.isEmpty || json == '{}') {
+      await _prefs?.remove('$_overrideDraftPrefix$trainingId');
+    } else {
+      await _prefs?.setString('$_overrideDraftPrefix$trainingId', json);
     }
   }
 

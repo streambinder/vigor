@@ -78,7 +78,7 @@ Exercises to program:
 
 {% if len(progressions) > 0 %}
 Progression signals:
-{% for _, p := range progressions %}- {%s p.ExerciseID %}: {%s p.Action %}{% if p.FromWeight > 0 %} from {%s fmt.Sprintf("%.1f", p.FromWeight) %}kg{% endif %}{% if p.ToWeight > 0 %} to {%s fmt.Sprintf("%.1f", p.ToWeight) %}kg{% endif %} ({%s p.Signal %})
+{% for _, p := range progressions %}- {%s p.ExerciseID %}: {%s p.Action %}{% if p.FromWeight > 0 %} from {%s fmt.Sprintf("%.1f", p.FromWeight) %}kg{% endif %}{% if p.ToWeight > 0 %} to {%s fmt.Sprintf("%.1f", p.ToWeight) %}kg{% endif %}{% if p.FromReps > 0 && p.FromReps != p.ToReps %} from {%d p.FromReps %} reps to {%d p.ToReps %} reps{% endif %}{% if p.FromDuration > 0 && p.FromDuration != p.ToDuration %} from {%d p.FromDuration %}s to {%d p.ToDuration %}s{% endif %} ({%s p.Signal %}, rating the proposed dose)
 {% endfor %}
 {% endif %}
 {% if len(modifiers) > 0 %}

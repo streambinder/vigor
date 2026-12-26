@@ -825,5 +825,13 @@
   "routineWarmup": "Calentamiento",
   "routineWork": "Trabajo",
   "stillSoreTitle": "¿Todavía con agujetas de la última sesión?",
-  "summaryCopied": "Resumen copiado al portapapeles"
+  "summaryCopied": "Resumen copiado al portapapeles",
+  "overrideValues": "Editar valores realizados",
+  "revertOverride": "Revertir",
+  "revertAllOverrides": "Revertir todo",
+  "ratingRefersToProposed": "Valora la dosis propuesta inicialmente, no la realizada.",
+  "proposedDose": "Propuesta: {dose}",
+  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "performedDose": "Realizada: {dose}",
+  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
 }

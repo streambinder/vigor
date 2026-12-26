@@ -846,5 +846,13 @@
   "registrationsDisabled": "Le iscrizioni sono chiuse. Accedi con un account esistente.",
   "identitiesLoadError": "Impossibile caricare i metodi di accesso.",
   "retryAction": "Riprova",
-  "linkGoogleConfirmAction": "Collega comunque"
+  "linkGoogleConfirmAction": "Collega comunque",
+  "overrideValues": "Modifica valori effettivi",
+  "revertOverride": "Ripristina",
+  "revertAllOverrides": "Ripristina tutto",
+  "ratingRefersToProposed": "Valuta la dose proposta inizialmente, non quella eseguita.",
+  "proposedDose": "Proposta: {dose}",
+  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "performedDose": "Eseguita: {dose}",
+  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
 }

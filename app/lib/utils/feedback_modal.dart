@@ -14,6 +14,7 @@ import '../models/training_feedback_ext.dart';
 import '../providers/auth_provider.dart';
 import '../services/service_locator.dart';
 import '../theme/liquid_glass_theme.dart';
+import '../utils/activity_override.dart';
 import '../utils/exercise_modal.dart';
 import '../utils/knowledge_labels.dart';
 import '../utils/muscle_feedback.dart';
@@ -137,9 +138,9 @@ String formatWeightForField(double value) => value == value.roundToDouble() ? va
 
 class FeedbackModal {
   /// extracts unique activities from work routines
-  static List<({String id, String exerciseId, String name, Exercise? exercise})> _getWorkActivities(Training training) {
+  static List<({String id, String exerciseId, String name, Exercise? exercise, Activity activity})> _getWorkActivities(Training training) {
     final seen = <String>{};
-    final activities = <({String id, String exerciseId, String name, Exercise? exercise})>[];
+    final activities = <({String id, String exerciseId, String name, Exercise? exercise, Activity activity})>[];
     for (final routine in training.routines) {
       if (routine.type != 'work') continue;
       for (final block in routine.blocks) {
@@ -148,7 +149,7 @@ class FeedbackModal {
             seen.add(activity.exerciseId);
             Exercise? exercise;
             try { exercise = Exercise.fromJson(activity.detail); } catch (_) {}
-            activities.add((id: activity.id, exerciseId: activity.exerciseId, name: activity.displayName, exercise: exercise));
+            activities.add((id: activity.id, exerciseId: activity.exerciseId, name: activity.displayName, exercise: exercise, activity: activity));
           }
         }
       }
@@ -164,6 +165,7 @@ class FeedbackModal {
     Training training, {
     String? messagePrefix,
     int? elapsedSeconds,
+    Map<String, ActivityActual> initialActuals = const {},
   }) async {
     final activities = _getWorkActivities(training);
     if (activities.isEmpty) {
@@ -185,6 +187,7 @@ class FeedbackModal {
         showReports: true,
         messagePrefix: messagePrefix,
         elapsedSeconds: elapsedSeconds,
+        initialActuals: initialActuals,
       ),
     );
   }
@@ -230,7 +233,7 @@ class FeedbackModal {
 }
 
 class _FeedbackDialogContent extends StatefulWidget {
-  final List<({String id, String exerciseId, String name, Exercise? exercise})> activities;
+  final List<({String id, String exerciseId, String name, Exercise? exercise, Activity activity})> activities;
   final List<Activity> actualsActivities;
 
   /// primary muscles trained in this session: the challenge
@@ -241,6 +244,10 @@ class _FeedbackDialogContent extends StatefulWidget {
   final String? messagePrefix;
   final int? elapsedSeconds;
 
+  /// override draft from the workout view (cycle 035): the
+  /// performed values open prefilled with it
+  final Map<String, ActivityActual> initialActuals;
+
   const _FeedbackDialogContent({
     required this.activities,
     required this.actualsActivities,
@@ -249,6 +256,7 @@ class _FeedbackDialogContent extends StatefulWidget {
     this.initialFeedback,
     this.messagePrefix,
     this.elapsedSeconds,
+    this.initialActuals = const {},
   });
 
   @override
@@ -306,7 +314,10 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
     };
     _jointPainMuscles = {...?widget.initialFeedback?.jointPainMuscles};
     _jointPainExpanded = _jointPainMuscles.isNotEmpty;
-    final existingActuals = widget.initialFeedback?.actualsByActivityId ?? const {};
+    final existingActuals = {
+      ...widget.initialActuals,
+      ...?widget.initialFeedback?.actualsByActivityId,
+    };
     _actualNameControllers = {};
     _actualRepsControllers = {};
     _actualDurationControllers = {};
@@ -426,6 +437,21 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
     ));
   }
 
+  /// performed dose text of the first activity instance of an
+  /// exercise, from the current performed-value fields; empty
+  /// when it matches the proposal, so the rating row shows a
+  /// distinct performed dose only when it differs
+  String _performedDoseText(Activity activity) {
+    if (_skippedActivities.contains(activity.id)) return '';
+    final reps = int.tryParse(_actualRepsControllers[activity.id]?.text ?? '') ?? activity.reps;
+    final duration = int.tryParse(_actualDurationControllers[activity.id]?.text ?? '') ?? activity.duration;
+    final weight = double.tryParse((_actualWeightControllers[activity.id]?.text ?? '').replaceAll(',', '.')) ?? activity.weightKg;
+    if (reps == activity.reps && duration == activity.duration && weight == activity.weightKg) {
+      return '';
+    }
+    return formatDose(reps: reps, duration: duration, weightKg: weight);
+  }
+
   Widget _buildActualRow(Activity activity, bool useLiquidGlass) {
     final l10n = AppLocalizations.of(context);
     final skipped = _skippedActivities.contains(activity.id);
@@ -434,6 +460,7 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
         TextField(
           controller: _actualRepsControllers[activity.id],
           keyboardType: TextInputType.number,
+          onChanged: (_) => setState(() {}),
           decoration: InputDecoration(
             labelText: l10n.repsLabel,
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
@@ -443,6 +470,7 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
         TextField(
           controller: _actualDurationControllers[activity.id],
           keyboardType: TextInputType.number,
+          onChanged: (_) => setState(() {}),
           decoration: InputDecoration(
             labelText: l10n.durationSecondsLabel,
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
@@ -452,6 +480,7 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
         TextField(
           controller: _actualWeightControllers[activity.id],
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          onChanged: (_) => setState(() {}),
           decoration: InputDecoration(
             labelText: l10n.weightKg,
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
@@ -854,8 +883,24 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
                               : Theme.of(context).textTheme.titleMedium,
                         ),
                       ),
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: Text(
+                          l10n.ratingRefersToProposed,
+                          style: (useLiquidGlass
+                                  ? LiquidGlassTheme.bodyStyle
+                                  : Theme.of(context).textTheme.bodySmall)
+                              ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                        ),
+                      ),
                       ...widget.activities.map((a) => _ExerciseFeedbackRow(
                             name: a.name,
+                            proposedDose: formatDose(
+                              reps: a.activity.reps,
+                              duration: a.activity.duration,
+                              weightKg: a.activity.weightKg,
+                            ),
+                            performedDose: _performedDoseText(a.activity),
                             exercise: a.exercise,
                             feedback: _exerciseFeedback[a.id]!,
                             isFlagged: _flaggedActivities.contains(a.id),
@@ -923,6 +968,12 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
 
 class _ExerciseFeedbackRow extends StatelessWidget {
   final String name;
+
+  /// the proposed dose the rating rates, always visible
+  final String proposedDose;
+
+  /// the performed dose when it differs from the proposal
+  final String performedDose;
   final Exercise? exercise;
   final ExerciseFeedback feedback;
   final bool isFlagged;
@@ -932,6 +983,8 @@ class _ExerciseFeedbackRow extends StatelessWidget {
 
   const _ExerciseFeedbackRow({
     required this.name,
+    required this.proposedDose,
+    required this.performedDose,
     this.exercise,
     required this.feedback,
     required this.isFlagged,
@@ -985,12 +1038,28 @@ class _ExerciseFeedbackRow extends StatelessWidget {
                   ),
                 ),
               Expanded(
-                child: Text(
-                  name,
-                  style: useLiquidGlass
-                      ? LiquidGlassTheme.bodyStyle
-                      : Theme.of(context).textTheme.bodyMedium,
-                  overflow: TextOverflow.ellipsis,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      name,
+                      style: useLiquidGlass
+                          ? LiquidGlassTheme.bodyStyle
+                          : Theme.of(context).textTheme.bodyMedium,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    if (proposedDose.isNotEmpty)
+                      Text(
+                        performedDose.isEmpty
+                            ? l10n.proposedDose(proposedDose)
+                            : '${l10n.proposedDose(proposedDose)} · ${l10n.performedDose(performedDose)}',
+                        style: (useLiquidGlass
+                                ? LiquidGlassTheme.bodyStyle
+                                : Theme.of(context).textTheme.bodySmall)
+                            ?.copyWith(color: VigorColors.stone),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                  ],
                 ),
               ),
               Text(

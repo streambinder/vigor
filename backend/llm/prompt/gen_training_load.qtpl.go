@@ -195,9 +195,23 @@ Progression signals:
 				qw422016.E().S(fmt.Sprintf("%.1f", p.ToWeight))
 				qw422016.N().S(`kg`)
 			}
+			if p.FromReps > 0 && p.FromReps != p.ToReps {
+				qw422016.N().S(` from `)
+				qw422016.N().D(p.FromReps)
+				qw422016.N().S(` reps to `)
+				qw422016.N().D(p.ToReps)
+				qw422016.N().S(` reps`)
+			}
+			if p.FromDuration > 0 && p.FromDuration != p.ToDuration {
+				qw422016.N().S(` from `)
+				qw422016.N().D(p.FromDuration)
+				qw422016.N().S(`s to `)
+				qw422016.N().D(p.ToDuration)
+				qw422016.N().S(`s`)
+			}
 			qw422016.N().S(` (`)
 			qw422016.E().S(p.Signal)
-			qw422016.N().S(`)
+			qw422016.N().S(`, rating the proposed dose)
 `)
 		}
 		qw422016.N().S(`

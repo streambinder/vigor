@@ -825,5 +825,13 @@
   "routineWarmup": "ウォームアップ",
   "routineWork": "ワーク",
   "stillSoreTitle": "前回のセッションの筋肉痛はまだありますか？",
-  "summaryCopied": "サマリーをクリップボードにコピーしました"
+  "summaryCopied": "サマリーをクリップボードにコピーしました",
+  "overrideValues": "実施値を編集",
+  "revertOverride": "元に戻す",
+  "revertAllOverrides": "すべて元に戻す",
+  "ratingRefersToProposed": "実施した量ではなく、最初に提案された量を評価してください。",
+  "proposedDose": "提案: {dose}",
+  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "performedDose": "実施: {dose}",
+  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
 }

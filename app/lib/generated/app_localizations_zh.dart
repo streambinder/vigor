@@ -2477,4 +2477,26 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get linkGoogleConfirmAction => '仍要关联';
+
+  @override
+  String get overrideValues => '编辑实际值';
+
+  @override
+  String get revertOverride => '恢复';
+
+  @override
+  String get revertAllOverrides => '全部恢复';
+
+  @override
+  String get ratingRefersToProposed => '请评价最初建议的量，而不是实际完成的量。';
+
+  @override
+  String proposedDose(String dose) {
+    return '建议: $dose';
+  }
+
+  @override
+  String performedDose(String dose) {
+    return '实际: $dose';
+  }
 }

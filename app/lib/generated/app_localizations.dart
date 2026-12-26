@@ -4853,6 +4853,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Link anyway'**
   String get linkGoogleConfirmAction;
+
+  /// No description provided for @overrideValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit performed values'**
+  String get overrideValues;
+
+  /// No description provided for @revertOverride.
+  ///
+  /// In en, this message translates to:
+  /// **'Revert'**
+  String get revertOverride;
+
+  /// No description provided for @revertAllOverrides.
+  ///
+  /// In en, this message translates to:
+  /// **'Revert all'**
+  String get revertAllOverrides;
+
+  /// No description provided for @ratingRefersToProposed.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate the initially proposed dose, not the dose you performed.'**
+  String get ratingRefersToProposed;
+
+  /// No description provided for @proposedDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed: {dose}'**
+  String proposedDose(String dose);
+
+  /// No description provided for @performedDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Performed: {dose}'**
+  String performedDose(String dose);
 }
 
 class _AppLocalizationsDelegate

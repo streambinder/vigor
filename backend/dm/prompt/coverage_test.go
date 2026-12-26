@@ -124,7 +124,7 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	outputs["deriveMethodologyWhyOptions"] = DeriveMethodologyWhyOptions()
 	outputs["deriveTypeWhyInstructions"] = DeriveTypeWhyInstructions()
 	outputs["deriveTypeWhyOptions"] = DeriveTypeWhyOptions()
-	outputs["progressionInstructions"] = ProgressionInstructions("bench-press", "too_easy", true, "60kg", 8)
+	outputs["progressionInstructions"] = ProgressionInstructions("bench-press", "too_easy", "60kg for 8 reps", true, "60kg", 8)
 	outputs["progressionOptionsTooEasy"] = ProgressionOptionsTooEasy()
 	outputs["progressionOptionsTooHard"] = ProgressionOptionsTooHard()
 	outputs["progressionOptionsQualityBad"] = ProgressionOptionsQualityBad()
@@ -173,7 +173,7 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	StreamDeriveMethodologyWhyOptions(w)
 	StreamDeriveTypeWhyInstructions(w)
 	StreamDeriveTypeWhyOptions(w)
-	StreamProgressionInstructions(w, "bench-press", "too_easy", true, "60kg", 8)
+	StreamProgressionInstructions(w, "bench-press", "too_easy", "60kg for 8 reps", true, "60kg", 8)
 	StreamProgressionOptionsTooEasy(w)
 	StreamProgressionOptionsTooHard(w)
 	StreamProgressionOptionsQualityBad(w)
@@ -218,7 +218,7 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	WriteDeriveMethodologyWhyOptions(&buf)
 	WriteDeriveTypeWhyInstructions(&buf)
 	WriteDeriveTypeWhyOptions(&buf)
-	WriteProgressionInstructions(&buf, "bench-press", "too_easy", true, "60kg", 8)
+	WriteProgressionInstructions(&buf, "bench-press", "too_easy", "60kg for 8 reps", true, "60kg", 8)
 	WriteProgressionOptionsTooEasy(&buf)
 	WriteProgressionOptionsTooHard(&buf)
 	WriteProgressionOptionsQualityBad(&buf)
@@ -256,9 +256,9 @@ func TestPromptUtilsCoverage(t *testing.T) {
 	if formatSD(1.26) != "+1.3" || formatSD(-1.24) != "-1.2" {
 		t.Error("formatSD mismatch")
 	}
-	weights := activityWeights(coverageTraining())
-	if len(weights) != 1 || weights["squat"].WeightKg != 60 {
-		t.Errorf("activityWeights = %v", weights)
+	lines := historyExerciseLines(coverageTraining(), model.TrainingFeedback{})
+	if len(lines) != 2 || lines[1] != "squat: proposed 60kg×8" {
+		t.Errorf("historyExerciseLines = %v", lines)
 	}
 	if !strings.Contains(NodeHealthUser(coverageSnapshot()), "Sleep last night") {
 		t.Error("health prompt must render the snapshot")

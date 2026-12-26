@@ -2541,4 +2541,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get linkGoogleConfirmAction => 'Link anyway';
+
+  @override
+  String get overrideValues => 'Edit performed values';
+
+  @override
+  String get revertOverride => 'Revert';
+
+  @override
+  String get revertAllOverrides => 'Revert all';
+
+  @override
+  String get ratingRefersToProposed =>
+      'Rate the initially proposed dose, not the dose you performed.';
+
+  @override
+  String proposedDose(String dose) {
+    return 'Proposed: $dose';
+  }
+
+  @override
+  String performedDose(String dose) {
+    return 'Performed: $dose';
+  }
 }
