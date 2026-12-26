@@ -1,16 +1,16 @@
 {
   "name": "Pullover-Maschine",
   "instructions": [
-    "Stelle den Sitz und die Griffe der Hebelmaschine auf eine bequeme Position ein",
-    "Setze dich auf die Maschine mit deinem Rücken gegen das Polster und greife die Griffe im Obergriff",
-    "Halte deine Arme leicht gebeugt und deinen Core angespannt",
-    "Ziehe die Griffe langsam zu deiner Brust und spanne deine Lats an",
-    "Mache am Punkt der maximalen Kontraktion eine Pause für einen Moment und kehre dann langsam zur Startposition zurück",
-    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+    "Stelle den Sitz so ein, dass deine Schultern auf Höhe des Drehpunkts der Maschine sind, und wähle das Gewicht.",
+    "Setze dich mit dem Rücken an das Polster und stelle die Füße flach auf den Boden oder die Fußstützen.",
+    "Greife nach oben und fasse die lange Stange über dem Kopf, lege die Ellbogen mit gebeugten Armen auf die Ellbogenpolster.",
+    "Ziehe die Stange in einem Bogen vor deinem Körper nach unten, führe die Ellbogen zu den Rippen und spanne die Rückenmuskeln an, während der Oberkörper am Polster bleibt.",
+    "Bringe die Stange bis zur unteren Brust und halte kurz bei maximaler Kontraktion inne.",
+    "Führe die Stange langsam und kontrolliert über den Kopf zurück in die volle Dehnung, ohne den Gewichtsblock abzusetzen."
   ],
   "aliases": ["Maschine Pullover", "Lever Pullover"],
   "sourceHash": {
     "name": "9603d9ecd990629ab2a9b311d239451021bc8cb07b94533bd68122574b53d4d9",
-    "instructions": "73078d5192c67c77fdd87e8adae0d460eeb86689a9a5c1bf68646f34b872129a"
+    "instructions": "f8bc455f0bcfb7b24984c51a6bf1586eff645f87e9f8054a1c1a3f276197be61"
   }
 }

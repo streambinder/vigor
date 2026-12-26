@@ -1,16 +1,16 @@
 {
   "name": "Macchina per stacco da terra",
   "instructions": [
-    "Regola l'altezza del sedile e la piattaforma poggiapiedi nella posizione desiderata.",
-    "Siediti sulla macchina con la schiena contro il cuscinetto e i piedi piatti sulla piattaforma poggiapiedi.",
-    "Afferra le maniglie o i lati del sedile per la stabilità.",
-    "Attiva i glutei e i femorali e spingi dai talloni per sollevare il peso, mantenendo la schiena dritta ed evitando di arrotondare le spalle.",
-    "Distendi completamente le anche nella posizione alta del movimento, contraendo i glutei.",
-    "Abbassa il peso in modo controllato, mantenendo la tensione su glutei e femorali."
+    "Carica i dischi e sali sulla piattaforma tra le maniglie, con i piedi alla larghezza delle anche.",
+    "Fletti le anche con la schiena piatta e afferra le maniglie ai lati del corpo, con le braccia tese.",
+    "Contrai il core, solleva il petto e mantieni il peso su tutto il piede.",
+    "Spingi con i piedi e distendi anche e ginocchia fino a stare in piedi, contraendo i glutei mentre le maniglie scorrono accanto alle cosce.",
+    "Fai una pausa in posizione eretta senza inclinarti all'indietro.",
+    "Spingi le anche indietro e fletti il busto in avanti, facendo scorrere le maniglie accanto alle gambe con la schiena piatta, e abbassa i dischi in modo controllato fino alla partenza."
   ],
   "aliases": ["macchina stacco da terra", "Stacco da terra a leva"],
   "sourceHash": {
     "name": "a375a1afedc2cba1525d4d356a29e14cc816daae7f9f1e9480eb0fd840421ba7",
-    "instructions": "88bca4d6db449959911abb03ace7ee0ae0c14bd947591278e0e6431673b91147"
+    "instructions": "b268500161706f10d84ecd52ff30aab1bf063d2a00fc002141519ddfc8526694"
   }
 }
