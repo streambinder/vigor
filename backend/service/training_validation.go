@@ -34,6 +34,10 @@ type generatedValidationContext struct {
 	// computes to — with an AMRAP session still capped at the target,
 	// whose length is a time cap rather than a sum of activities.
 	enforceDuration bool
+	// restStepSeconds is the rest step the methodology declares
+	// in its knowledge record. Zero declares no step and rests
+	// stand as emitted, as an explicit program requires.
+	restStepSeconds int
 }
 
 // prepareGeneratedTraining normalizes a generated training and validates
@@ -76,6 +80,8 @@ func prepareGeneratedTraining(training *model.Training, ctx generatedValidationC
 		}
 	}
 
+	training.RestStepSeconds = ctx.restStepSeconds
+	training.QuantizeRests()
 	training.PurgeRepsDuration(ctx.durationBased)
 
 	if ctx.stripNonWork {

@@ -880,7 +880,8 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	if !explicitProgram {
 		var cautiousScaled map[string]bool
 		loadResult, cautiousApplied, cautiousScaled = applyCautiousLoad(
-			loadResult, feedback.jointPain, workByID, deloaded)
+			loadResult, feedback.jointPain, workByID, deloaded,
+			resolvedMethodology.GetWork().RestStepSeconds)
 		// recent-load cautious scaling (cycle 031) rides the same
 		// mechanism and skip set: one mechanism owns an exercise,
 		// and each applied scaling earns its own reason line.
@@ -893,7 +894,8 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		}
 		var loadCautiousScaled map[string]bool
 		loadResult, loadCautiousApplied, loadCautiousScaled = applyCautiousLoad(
-			loadResult, feedback.loadCautious, workByID, skipCautious)
+			loadResult, feedback.loadCautious, workByID, skipCautious,
+			resolvedMethodology.GetWork().RestStepSeconds)
 		skipScaling := make(map[string]bool,
 			len(deloaded)+len(cautiousScaled)+len(loadCautiousScaled))
 		for id := range skipCautious {
@@ -910,7 +912,8 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		}
 		var readinessApplied bool
 		loadResult, readinessDetail, readinessApplied = applyReadinessScaling(
-			loadResult, healthResult, skipScaling)
+			loadResult, healthResult, skipScaling,
+			resolvedMethodology.GetWork().RestStepSeconds)
 		if !readinessApplied {
 			readinessDetail = ""
 		}
@@ -931,12 +934,17 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		return nil, orderedSteps(nodes), fmt.Errorf("program load node: %w", ErrDegenerateGeneration)
 	}
 
-	// the compound rest floor the methodology declares, rotation
-	// counted: straight sets gain the rest they lack, a rotating
-	// block whose interval already meets the floor stands.
+	// rests land on the step the methodology declares in its
+	// knowledge record first, then the compound rest floor it
+	// declares applies, rotation counted: straight sets gain
+	// the rest they lack, rounded up to the step, and a
+	// rotating block whose interval already meets the floor
+	// stands. An explicit program keeps its rests.
 	if !explicitProgram {
+		work := resolvedMethodology.GetWork()
+		loadResult = quantizeLoadRests(loadResult, work.RestStepSeconds)
 		loadResult = enforceCompoundRestFloor(loadResult,
-			resolvedMethodology.GetWork().MinCompoundRestSeconds, exercisesByID)
+			work.MinCompoundRestSeconds, work.RestStepSeconds, exercisesByID)
 	}
 
 	// copy-facing targeting: a muscle with forced calibration coverage is
@@ -1074,6 +1082,9 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 
 	// assemble training from load programming + creative copy
 	training := assembleTraining(loadResult, creativeResult, strategyResult)
+	if !explicitProgram {
+		training.RestStepSeconds = resolvedMethodology.GetWork().RestStepSeconds
+	}
 	// the still-sore declaration persists on the training it
 	// informed (cycle 025, R2), timestamped by its creation.
 	if len(feedback.stillSore) > 0 {

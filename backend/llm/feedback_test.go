@@ -510,13 +510,13 @@ func TestCautiousAndReadinessScaling(t *testing.T) {
 		pipeline.ProgrammedActivity{ExerciseID: "pull-up", Reps: 10, WeightKg: 20, Rest: 30},
 	)
 	scaled, applied, cautiousScaled := applyCautiousLoad(
-		load, []string{"chest", "shoulders"}, poolByID, map[string]bool{"bench-press": true},
+		load, []string{"chest", "shoulders"}, poolByID, map[string]bool{"bench-press": true}, 10,
 	)
 	work := scaled.Routines[1].Blocks[0].Activities
 	if work[0].Reps != 10 || work[0].WeightKg != 100 {
 		t.Fatalf("deloaded exercise double-scaled: %+v", work[0])
 	}
-	if work[1].Duration != 55 || work[1].Rest != 25 {
+	if work[1].Duration != 55 || work[1].Rest != 30 {
 		t.Fatalf("cautious bodyweight activity = %+v, want 55s and rest returned", work[1])
 	}
 	if work[2].Reps != 10 || work[2].WeightKg != 20 {
@@ -531,12 +531,14 @@ func TestCautiousAndReadinessScaling(t *testing.T) {
 	skip := map[string]bool{"shoulder-hold": true}
 	scaled, detail, ok := applyReadinessScaling(scaled, pipeline.HealthAssessment{
 		VolumeModifier: 0.85, IntensityModifier: 0.9,
-	}, skip)
+	}, skip, 10)
 	work = scaled.Routines[1].Blocks[0].Activities
 	if !ok || !strings.Contains(detail, "volume at 85%") || !strings.Contains(detail, "intensity at 90%") {
 		t.Fatalf("readiness detail = %q applied %v", detail, ok)
 	}
-	if work[0].Reps != 9 || work[0].WeightKg != 90 || work[0].Rest <= 30 {
+	// the saved rep seconds return as rest on the declared
+	// step: 30 + 4 quantizes back to 30.
+	if work[0].Reps != 9 || work[0].WeightKg != 90 || work[0].Rest != 30 {
 		t.Fatalf("readiness-scaled bench = %+v", work[0])
 	}
 	if work[1].Duration != 55 {
@@ -549,27 +551,27 @@ func TestCautiousAndReadinessScaling(t *testing.T) {
 	unchanged := feedbackLoad(pipeline.ProgrammedActivity{ExerciseID: "pull-up", Reps: 10, WeightKg: 20})
 	got, detail, ok := applyReadinessScaling(unchanged, pipeline.HealthAssessment{
 		VolumeModifier: 1, IntensityModifier: 1,
-	}, nil)
+	}, nil, 10)
 	if ok || detail != "" || !reflect.DeepEqual(got, unchanged) {
 		t.Fatalf("neutral readiness = %+v %q %v", got, detail, ok)
 	}
 	got, detail, ok = applyReadinessScaling(unchanged, pipeline.HealthAssessment{
 		VolumeModifier: 0.99, IntensityModifier: 0.99,
-	}, nil)
+	}, nil, 10)
 	if ok || detail != "" || !reflect.DeepEqual(got, unchanged) {
 		t.Fatalf("rounding-only readiness claimed scaling: %+v %q %v", got, detail, ok)
 	}
 
 	activity := pipeline.ProgrammedActivity{Reps: 2, Rest: 179}
-	if !scaleActivity(&activity, 0.1, 1) || activity.Reps != 1 || activity.Rest != 180 {
+	if !scaleActivity(&activity, 0.1, 1, 10) || activity.Reps != 1 || activity.Rest != 180 {
 		t.Fatalf("rep floor/rest cap = %+v", activity)
 	}
 	activity = pipeline.ProgrammedActivity{Duration: 20}
-	if !scaleActivity(&activity, 0.1, 1) || activity.Duration != 15 || activity.Rest != 5 {
+	if !scaleActivity(&activity, 0.1, 1, 10) || activity.Duration != 15 || activity.Rest != 10 {
 		t.Fatalf("duration floor = %+v", activity)
 	}
 	activity = pipeline.ProgrammedActivity{WeightKg: 0.5}
-	if scaleActivity(&activity, 1, 0.9) || activity.WeightKg != 0.5 {
+	if scaleActivity(&activity, 1, 0.9, 10) || activity.WeightKg != 0.5 {
 		t.Fatalf("light weight rounding = %+v", activity)
 	}
 }
@@ -1079,5 +1081,24 @@ func TestEmphasisProtectedFromPrimaryRepair(t *testing.T) {
 		pool, nil, false, nil, nil, 3, nil, nil)
 	if count := primaryExerciseCount(unprotected, byID, "chest"); count != 1 {
 		t.Fatalf("unprotected chest exercises = %d, want 1 (repair undoes the slot)", count)
+	}
+}
+
+// Rest step regression: the saved rep seconds the readiness
+// and cautious scalers return as rest used to land precise to
+// the second (a stepped rest plus four seconds per cut rep).
+// The returned rest now quantizes to the step.
+func TestScaleActivityRestQuantizes(t *testing.T) {
+	// 10 reps cut to 9 saves 4 seconds: 150 + 4 = 154 -> 150.
+	activity := pipeline.ProgrammedActivity{Reps: 10, Rest: 150}
+	if !scaleActivity(&activity, 0.85, 1, 10) || activity.Reps != 9 ||
+		activity.Rest != 150 {
+		t.Errorf("readiness-scaled activity = %+v, want 9 reps and 150s rest",
+			activity)
+	}
+	// 12 reps cut to 10 saves 8 seconds: 45 + 8 = 53 -> 50.
+	activity = pipeline.ProgrammedActivity{Reps: 12, Rest: 45}
+	if !scaleActivity(&activity, 0.85, 1, 10) || activity.Rest != 50 {
+		t.Errorf("readiness-scaled activity = %+v, want 50s rest", activity)
 	}
 }

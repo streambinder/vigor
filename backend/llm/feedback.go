@@ -577,6 +577,7 @@ func applyCautiousLoad(
 	jointPain []string,
 	poolByID map[string]model.Exercise,
 	skip map[string]bool,
+	restStepSeconds int,
 ) (pipeline.LoadProgramming, []string, map[string]bool) {
 	scaled := make(map[string]bool)
 	if len(jointPain) == 0 {
@@ -611,7 +612,7 @@ func applyCautiousLoad(
 				if muscle == "" {
 					continue
 				}
-				if scaleActivity(activity, cautiousLoadFactor, cautiousLoadFactor) {
+				if scaleActivity(activity, cautiousLoadFactor, cautiousLoadFactor, restStepSeconds) {
 					scaled[activity.ExerciseID] = true
 					applied[muscle] = true
 				}
@@ -630,13 +631,14 @@ func applyCautiousLoad(
 // scaleActivity applies a volume factor to reps or duration and
 // an intensity factor to weight, returning whether anything
 // actually changed. The work seconds the volume cut saves come
-// back as activity rest, so the programmed duration holds and
-// the duration scaler does not undo the cut by adding repeats:
+// back as activity rest on the rest step, so the programmed
+// duration holds and the duration scaler does not undo the
+// cut by adding repeats:
 // less work, longer rests, same session length. Floors keep the
 // work recognizable: reps never below half the original (and
 // never below 1), duration never below half or 15 seconds,
 // weight rounded to the half kilo the deload uses.
-func scaleActivity(activity *pipeline.ProgrammedActivity, volume, intensity float64) bool {
+func scaleActivity(activity *pipeline.ProgrammedActivity, volume, intensity float64, restStepSeconds int) bool {
 	changed := false
 	savedSeconds := 0
 	if volume < 1 {
@@ -667,7 +669,7 @@ func scaleActivity(activity *pipeline.ProgrammedActivity, volume, intensity floa
 		}
 	}
 	if changed && savedSeconds > 0 {
-		activity.Rest = min(activity.Rest+savedSeconds, 180)
+		activity.Rest = model.QuantizeRestSeconds(min(activity.Rest+savedSeconds, 180), restStepSeconds)
 	}
 	return changed
 }
@@ -685,6 +687,7 @@ func applyReadinessScaling(
 	load pipeline.LoadProgramming,
 	health pipeline.HealthAssessment,
 	skip map[string]bool,
+	restStepSeconds int,
 ) (pipeline.LoadProgramming, string, bool) {
 	if health.VolumeModifier >= 1 && health.IntensityModifier >= 1 {
 		return load, "", false
@@ -700,7 +703,7 @@ func applyReadinessScaling(
 				if skip[activity.ExerciseID] {
 					continue
 				}
-				if scaleActivity(activity, health.VolumeModifier, health.IntensityModifier) {
+				if scaleActivity(activity, health.VolumeModifier, health.IntensityModifier, restStepSeconds) {
 					changed = true
 				}
 			}

@@ -1127,12 +1127,16 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		durationBased := false
 		cardioWorkAllowed := false
 		minCompoundRestSeconds := 0
+		restStepSeconds := 0
 		for i := range methodologies {
 			if methodologies[i].ID == training.Methodology {
 				durationBased = methodologies[i].DurationBased
 				work := methodologies[i].GetWork()
 				cardioWorkAllowed = work.AllowsCardioWork
 				minCompoundRestSeconds = work.MinCompoundRestSeconds
+				if !explicitProgram {
+					restStepSeconds = work.RestStepSeconds
+				}
 				break
 			}
 		}
@@ -1149,6 +1153,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			requireWarmupCooldown: !skipWarmupCooldown,
 			targetMinutes:         duration,
 			enforceDuration:       !explicitProgram,
+			restStepSeconds:       restStepSeconds,
 		})
 
 		muscleSet := make(map[string]bool)
@@ -1218,6 +1223,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			ExplicitProgram:         explicitProgram,
 			CardioWorkAllowed:       cardioWorkAllowed,
 			MinCompoundRestSeconds:  minCompoundRestSeconds,
+			RestStepSeconds:         restStepSeconds,
 			SelectionSummary:        summary,
 			Available:               judgeAvailable,
 			UsedKnowledge:           training.UsedKnowledge,

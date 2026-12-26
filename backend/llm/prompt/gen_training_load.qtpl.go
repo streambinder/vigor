@@ -52,6 +52,10 @@ Rules:
 - Duration is adjusted server-side only by scaling block repeats within [1, 2×] of what you emit — emit repeats already close to the target rounds in the request, then focus on structure quality
 `)
 	if explicitProgram {
+		qw422016.N().S(`- Rests reproduce the [REQUESTED PROGRAM] verbatim, exact seconds included
+`)
+	}
+	if explicitProgram {
 		qw422016.N().S(`- The [REQUESTED PROGRAM] section is this session's spec, not inspiration: reproduce its rep schemes, progressions and round structure verbatim
 - When reps vary between rounds (pyramids, ladders), emit one block per round with repeats=1 instead of one block with repeats=N, so the block order carries the progression — a "skip every other round" modification given by the source is fine
 - Recovery and health adjustments only scale the scheme at its edges (lower the peak, drop rounds): never flatten it into a uniform rep circuit

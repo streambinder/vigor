@@ -166,7 +166,7 @@ func TestReadinessScalingSkipsOpenerPin(t *testing.T) {
 	}}}
 	scaled, _, applied := applyReadinessScaling(load,
 		pipeline.HealthAssessment{VolumeModifier: 0.76, IntensityModifier: 0.84},
-		resolution.openerPinIDs())
+		resolution.openerPinIDs(), 10)
 	if !applied {
 		t.Fatal("readiness scaling did not apply")
 	}
