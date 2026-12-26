@@ -2565,4 +2565,27 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get linkGoogleConfirmAction => 'Trotzdem verknüpfen';
+
+  @override
+  String get overrideValues => 'Tatsächliche Werte bearbeiten';
+
+  @override
+  String get revertOverride => 'Zurücksetzen';
+
+  @override
+  String get revertAllOverrides => 'Alle zurücksetzen';
+
+  @override
+  String get ratingRefersToProposed =>
+      'Bewerte die ursprünglich vorgeschlagene Dosis, nicht die ausgeführte.';
+
+  @override
+  String proposedDose(String dose) {
+    return 'Vorgeschlagen: $dose';
+  }
+
+  @override
+  String performedDose(String dose) {
+    return 'Ausgeführt: $dose';
+  }
 }

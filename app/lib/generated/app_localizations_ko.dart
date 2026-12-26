@@ -2488,4 +2488,26 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get linkGoogleConfirmAction => '그래도 연결';
+
+  @override
+  String get overrideValues => '수행 값 편집';
+
+  @override
+  String get revertOverride => '되돌리기';
+
+  @override
+  String get revertAllOverrides => '모두 되돌리기';
+
+  @override
+  String get ratingRefersToProposed => '수행한 양이 아니라 처음 제안된 양을 평가하세요.';
+
+  @override
+  String proposedDose(String dose) {
+    return '제안: $dose';
+  }
+
+  @override
+  String performedDose(String dose) {
+    return '수행: $dose';
+  }
 }

@@ -2554,4 +2554,27 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get linkGoogleConfirmAction => 'Vincular mesmo assim';
+
+  @override
+  String get overrideValues => 'Editar valores realizados';
+
+  @override
+  String get revertOverride => 'Reverter';
+
+  @override
+  String get revertAllOverrides => 'Reverter tudo';
+
+  @override
+  String get ratingRefersToProposed =>
+      'Avalie a dose proposta inicialmente, não a realizada.';
+
+  @override
+  String proposedDose(String dose) {
+    return 'Proposta: $dose';
+  }
+
+  @override
+  String performedDose(String dose) {
+    return 'Realizada: $dose';
+  }
 }

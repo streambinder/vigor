@@ -3,8 +3,6 @@
 
 package prompt
 
-import "encoding/json"
-
 import "github.com/google/uuid"
 
 import "github.com/streambinder/vigor/model"
@@ -35,17 +33,6 @@ func StreamNodeHistoryUser(qw422016 *qt422016.Writer,
 			qw422016.N().S(`
 `)
 			fb, hasFb := recentFeedback[training.ID]
-
-			qw422016.N().S(`
-`)
-			var afb map[string]string
-			if hasFb {
-				json.Unmarshal(fb.ActivityFeedback, &afb)
-			}
-
-			qw422016.N().S(`
-`)
-			actWeights := activityWeights(training)
 
 			qw422016.N().S(`
 - "`)
@@ -89,34 +76,11 @@ func StreamNodeHistoryUser(qw422016 *qt422016.Writer,
 			}
 			qw422016.N().S(`
 `)
-			seen := make(map[string]bool)
-
-			for exID, act := range actWeights {
-				seen[exID] = true
-
+			for _, line := range historyExerciseLines(training, fb) {
 				qw422016.N().S(`  `)
-				qw422016.E().S(exID)
-				qw422016.N().S(`: `)
-				qw422016.E().S(formatWeight(act.WeightKg))
-				qw422016.N().S(`×`)
-				qw422016.N().D(act.Reps)
-				if fb := afb[exID]; len(fb) > 0 {
-					qw422016.N().S(` (`)
-					qw422016.E().S(fb)
-					qw422016.N().S(`)`)
-				}
+				qw422016.E().S(line)
 				qw422016.N().S(`
 `)
-			}
-			for exID, exFb := range afb {
-				if !seen[exID] && len(exFb) > 0 {
-					qw422016.N().S(`  `)
-					qw422016.E().S(exID)
-					qw422016.N().S(`: `)
-					qw422016.E().S(exFb)
-					qw422016.N().S(`
-`)
-				}
 			}
 			qw422016.N().S(`
 `)
@@ -155,12 +119,14 @@ func NodeHistoryUser(
 //    exercise was actually performed. #}
 //
 
-func StreamProgressionInstructions(qw422016 *qt422016.Writer, exerciseID string, signal string, performed bool, weight string, reps int) {
-	qw422016.N().S(`In a recent session the user rated the exercise `)
+func StreamProgressionInstructions(qw422016 *qt422016.Writer, exerciseID string, signal string, proposed string, performed bool, weight string, reps int) {
+	qw422016.N().S(`In a recent session the user rated the proposed dose of the exercise `)
 	qw422016.N().Q(exerciseID)
-	qw422016.N().S(` as `)
+	qw422016.N().S(` (`)
+	qw422016.N().S(proposed)
+	qw422016.N().S(`) as `)
 	qw422016.N().Q(signal)
-	qw422016.N().S(`.`)
+	qw422016.N().S(`. The rating rates the proposed dose, never the performed dose.`)
 	if performed {
 		qw422016.N().S(` It was last performed at `)
 		qw422016.N().S(weight)
@@ -171,15 +137,15 @@ func StreamProgressionInstructions(qw422016 *qt422016.Writer, exerciseID string,
 	qw422016.N().S(` What is the right progression call for the next session?`)
 }
 
-func WriteProgressionInstructions(qq422016 qtio422016.Writer, exerciseID string, signal string, performed bool, weight string, reps int) {
+func WriteProgressionInstructions(qq422016 qtio422016.Writer, exerciseID string, signal string, proposed string, performed bool, weight string, reps int) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamProgressionInstructions(qw422016, exerciseID, signal, performed, weight, reps)
+	StreamProgressionInstructions(qw422016, exerciseID, signal, proposed, performed, weight, reps)
 	qt422016.ReleaseWriter(qw422016)
 }
 
-func ProgressionInstructions(exerciseID string, signal string, performed bool, weight string, reps int) string {
+func ProgressionInstructions(exerciseID string, signal string, proposed string, performed bool, weight string, reps int) string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WriteProgressionInstructions(qb422016, exerciseID, signal, performed, weight, reps)
+	WriteProgressionInstructions(qb422016, exerciseID, signal, proposed, performed, weight, reps)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016

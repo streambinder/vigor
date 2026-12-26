@@ -2545,4 +2545,27 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get linkGoogleConfirmAction => 'Связать всё равно';
+
+  @override
+  String get overrideValues => 'Изменить фактические значения';
+
+  @override
+  String get revertOverride => 'Сбросить';
+
+  @override
+  String get revertAllOverrides => 'Сбросить всё';
+
+  @override
+  String get ratingRefersToProposed =>
+      'Оценивайте изначально предложенную дозу, а не выполненную.';
+
+  @override
+  String proposedDose(String dose) {
+    return 'Предложено: $dose';
+  }
+
+  @override
+  String performedDose(String dose) {
+    return 'Выполнено: $dose';
+  }
 }

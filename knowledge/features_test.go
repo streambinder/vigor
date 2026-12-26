@@ -182,8 +182,9 @@ func TestMethodologyWorkRules(t *testing.T) {
 		t.Fatalf("read methodologies: %v", err)
 	}
 	var entries []struct {
-		ID   string                `json:"id"`
-		Work model.MethodologyWork `json:"work"`
+		ID          string                `json:"id"`
+		Description string                `json:"description"`
+		Work        model.MethodologyWork `json:"work"`
 	}
 	if err := json.Unmarshal(raw, &entries); err != nil {
 		t.Fatalf("unmarshal methodologies: %v", err)
@@ -204,6 +205,16 @@ func TestMethodologyWorkRules(t *testing.T) {
 	}
 	if byID["strength"].MinCompoundRestSeconds <= 0 {
 		t.Error("strength declares no compound rest floor")
+	}
+	// cycle 035: every methodology description states the
+	// feedback semantics the load prompt injects, so a rating
+	// is never read against the performed dose.
+	for _, entry := range entries {
+		if !strings.Contains(entry.Description, "FEEDBACK SEMANTICS") ||
+			!strings.Contains(entry.Description,
+				"rates the proposed dose, never the performed dose") {
+			t.Errorf("methodology %s lacks the feedback semantics", entry.ID)
+		}
 	}
 }
 

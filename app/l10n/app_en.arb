@@ -1140,5 +1140,13 @@
   "registrationsDisabled": "Registrations are closed. Sign in with an existing account.",
   "identitiesLoadError": "Sign-in methods could not be loaded.",
   "retryAction": "Retry",
-  "linkGoogleConfirmAction": "Link anyway"
+  "linkGoogleConfirmAction": "Link anyway",
+  "overrideValues": "Edit performed values",
+  "revertOverride": "Revert",
+  "revertAllOverrides": "Revert all",
+  "ratingRefersToProposed": "Rate the initially proposed dose, not the dose you performed.",
+  "proposedDose": "Proposed: {dose}",
+  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "performedDose": "Performed: {dose}",
+  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
 }

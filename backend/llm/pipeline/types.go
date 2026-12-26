@@ -241,12 +241,19 @@ type HealthAssessment struct {
 }
 
 // ProgressionSignal captures a single feedback-driven adjustment from history.
+// From is the proposed dose the rating rates; To is the dose
+// the next proposal anchors at. For a rating the user already
+// corrected in the gym, To is the performed dose (cycle 035).
 type ProgressionSignal struct {
-	ExerciseID string      `json:"exercise_id"`
-	Action     string      `json:"action"` // increase_weight, decrease_weight, increase_reps, decrease_reps, replace, add_modifier
-	FromWeight FlexFloat64 `json:"from_weight,omitempty"`
-	ToWeight   FlexFloat64 `json:"to_weight,omitempty"`
-	Signal     string      `json:"signal"` // the feedback that triggered it (too_easy, too_hard, impossible, quality_bad)
+	ExerciseID   string      `json:"exercise_id"`
+	Action       string      `json:"action"` // increase_weight, decrease_weight, increase_reps, decrease_reps, decrease_duration, replace, add_modifier, deload
+	FromWeight   FlexFloat64 `json:"from_weight,omitempty"`
+	ToWeight     FlexFloat64 `json:"to_weight,omitempty"`
+	FromReps     int         `json:"from_reps,omitempty"`
+	ToReps       int         `json:"to_reps,omitempty"`
+	FromDuration int         `json:"from_duration,omitempty"`
+	ToDuration   int         `json:"to_duration,omitempty"`
+	Signal       string      `json:"signal"` // the feedback that triggered it (too_easy, too_hard, impossible, quality_bad)
 }
 
 var flexFloatPrefix = regexp.MustCompile(`^[+-]?(\d+\.?\d*|\.\d+)`)

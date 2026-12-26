@@ -825,5 +825,13 @@
   "routineWarmup": "热身",
   "routineWork": "正式",
   "stillSoreTitle": "上次训练后还酸痛吗？",
-  "summaryCopied": "摘要已复制到剪贴板"
+  "summaryCopied": "摘要已复制到剪贴板",
+  "overrideValues": "编辑实际值",
+  "revertOverride": "恢复",
+  "revertAllOverrides": "全部恢复",
+  "ratingRefersToProposed": "请评价最初建议的量，而不是实际完成的量。",
+  "proposedDose": "建议: {dose}",
+  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "performedDose": "实际: {dose}",
+  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
 }

@@ -2438,81 +2438,48 @@ func deriveWhyOptions(text string, hasArticles bool) map[string]string {
 }
 
 // exerciseSignal aggregates one exercise's feedback across the recent
-// sessions: the latest rating, the rating counts, and the most recent
-// performed load.
+// sessions: the latest rating with the proposed and actual doses of
+// its session, the unmitigated too-hard count, and the most recent
+// performed load. A rating rates the proposed dose (cycle 035): a
+// session whose actual dose is below the proposal already carries
+// the correction, so its impossible or too-hard rating is mitigated
+// and never charges the performed dose again.
 type exerciseSignal struct {
-	latest     string
-	counts     map[string]int
-	lastWeight float64
-	lastReps   int
-	performed  bool
+	latest         string
+	latestProposed model.Dose
+	latestActual   model.Dose
+	latestReduced  bool
+	// unmitigatedTooHard counts too-hard sessions whose actual
+	// dose was not already below the proposal.
+	unmitigatedTooHard int
+	lastWeight         float64
+	lastReps           int
+	performed          bool
 	// sessions is the per-session top load, most recent first: the
 	// deload trigger (cycle 021, R5) reads the last two.
 	sessions []performedLoad
 }
 
-// applyActuals folds recorded actuals into copies of the recent
-// trainings: a performed value replaces the prescription on the
-// copy, and a skipped activity drops out. The stored prescription
-// never changes; the copy is the performed view that progression
-// and the history prompt read.
-func applyActuals(
-	recentTrainings []model.Training,
-	recentFeedback map[uuid.UUID]model.TrainingFeedback,
-) []model.Training {
-	folded := make([]model.Training, len(recentTrainings))
-	for i, training := range recentTrainings {
-		folded[i] = training
-		fb, ok := recentFeedback[training.ID]
-		if !ok {
-			continue
-		}
-		actuals := fb.Actuals()
-		if len(actuals) == 0 {
-			continue
-		}
-		routines := make([]model.Routine, len(training.Routines))
-		for j, routine := range training.Routines {
-			blocks := make([]model.Block, len(routine.Blocks))
-			for k, block := range routine.Blocks {
-				activities := make([]model.Activity, 0, len(block.Activities))
-				for _, activity := range block.Activities {
-					actual, recorded := actuals[activity.ID]
-					if !recorded {
-						activities = append(activities, activity)
-						continue
-					}
-					if actual.Skipped {
-						continue
-					}
-					if actual.Reps != nil {
-						activity.Reps = *actual.Reps
-					}
-					if actual.Duration != nil {
-						activity.Duration = *actual.Duration
-					}
-					if actual.WeightKg != nil {
-						activity.WeightKg = *actual.WeightKg
-					}
-					if actual.Name != "" {
-						activity.Name = actual.Name
-					}
-					activities = append(activities, activity)
-				}
-				block.Activities = activities
-				blocks[k] = block
-			}
-			routine.Blocks = blocks
-			routines[j] = routine
-		}
-		folded[i].Routines = routines
-	}
-	return folded
+// sessionDose is one exercise's extracted doses inside one
+// session: the top proposed set and the dose performed for it.
+type sessionDose struct {
+	proposed  model.Dose
+	actual    model.Dose
+	performed bool
 }
 
-// collectExerciseSignals folds per-session activity feedback and
-// performed loads into per-exercise signals. Sessions are read most
-// recent first, so the first rating seen for an exercise is its latest.
+// reduced reports whether the performed dose is below the
+// proposed dose. A skipped exercise has no performed dose and
+// is never reduced: its rating still stands at the proposal.
+func (d sessionDose) reduced() bool {
+	return d.performed && d.actual.Below(d.proposed)
+}
+
+// collectExerciseSignals extracts per-exercise signals from the
+// stored proposals and the feedback actuals. Sessions are read
+// most recent first, so the first rating seen for an exercise
+// is its latest. Proposed dose, actual dose, and rating stay
+// separate fields; nothing folds one into another.
 func collectExerciseSignals(
 	recentTrainings []model.Training,
 	recentFeedback map[uuid.UUID]model.TrainingFeedback,
@@ -2521,43 +2488,67 @@ func collectExerciseSignals(
 	get := func(exerciseID string) *exerciseSignal {
 		sig, ok := signals[exerciseID]
 		if !ok {
-			sig = &exerciseSignal{counts: make(map[string]int)}
+			sig = &exerciseSignal{}
 			signals[exerciseID] = sig
 		}
 		return sig
 	}
 	for _, training := range recentTrainings {
+		fb := recentFeedback[training.ID]
+		actuals := fb.Actuals()
+		doses := make(map[string]sessionDose)
 		sessionTop := make(map[string]performedLoad)
-		if fb, ok := recentFeedback[training.ID]; ok {
-			var activityFeedback map[string]string
-			if err := json.Unmarshal(fb.ActivityFeedback, &activityFeedback); err == nil {
-				for exerciseID, rating := range activityFeedback {
-					sig := get(exerciseID)
-					if sig.latest == "" {
-						sig.latest = rating
-					}
-					sig.counts[rating]++
-				}
-			}
-		}
 		for _, routine := range training.Routines {
 			for _, block := range routine.Blocks {
 				for _, activity := range block.Activities {
+					actual, recorded := actuals[activity.ID]
+					performedDose, performed := activity.ActualDose(actual, recorded)
+					proposed := activity.ProposedDose()
+					if current, ok := doses[activity.ExerciseID]; !ok ||
+						proposed.Above(current.proposed) {
+						doses[activity.ExerciseID] = sessionDose{
+							proposed:  proposed,
+							actual:    performedDose,
+							performed: performed,
+						}
+					}
+					if !performed {
+						continue
+					}
 					sig := get(activity.ExerciseID)
-					if !sig.performed && activity.WeightKg > 0 {
-						sig.lastWeight = activity.WeightKg
-						sig.lastReps = activity.Reps
+					if !sig.performed && performedDose.WeightKg > 0 {
+						sig.lastWeight = performedDose.WeightKg
+						sig.lastReps = performedDose.Reps
 						sig.performed = true
 					}
 					// per-session top load for the deload trigger:
 					// one entry per training, the heaviest set.
-					if activity.WeightKg > 0 || activity.Reps > 0 {
-						load := performedLoad{weight: activity.WeightKg, reps: activity.Reps}
+					if performedDose.WeightKg > 0 || performedDose.Reps > 0 {
+						load := performedLoad{
+							weight: performedDose.WeightKg,
+							reps:   performedDose.Reps,
+						}
 						if top, ok := sessionTop[activity.ExerciseID]; !ok ||
 							estimated1RM(load) > estimated1RM(top) {
 							sessionTop[activity.ExerciseID] = load
 						}
 					}
+				}
+			}
+		}
+		var activityFeedback map[string]string
+		if err := json.Unmarshal(fb.ActivityFeedback, &activityFeedback); err == nil {
+			for exerciseID, rating := range activityFeedback {
+				sig := get(exerciseID)
+				dose := doses[exerciseID]
+				if sig.latest == "" {
+					sig.latest = rating
+					sig.latestProposed = dose.proposed
+					sig.latestActual = dose.actual
+					sig.latestReduced = dose.reduced()
+				}
+				if rating == "too_hard" && !dose.reduced() {
+					sig.unmitigatedTooHard++
 				}
 			}
 		}
@@ -2567,6 +2558,36 @@ func collectExerciseSignals(
 		}
 	}
 	return signals
+}
+
+// recalibrationProgression records the correction the user
+// already performed for a mitigated impossible or too-hard
+// rating: decrease from the proposed dose to the actual dose,
+// so the next proposal anchors at the performed dose instead
+// of repeating the proposal or decreasing further.
+func recalibrationProgression(
+	exerciseID string,
+	sig *exerciseSignal,
+) pipeline.ProgressionSignal {
+	progression := pipeline.ProgressionSignal{
+		ExerciseID:   exerciseID,
+		Signal:       sig.latest,
+		FromWeight:   pipeline.FlexFloat64(sig.latestProposed.WeightKg),
+		ToWeight:     pipeline.FlexFloat64(sig.latestActual.WeightKg),
+		FromReps:     sig.latestProposed.Reps,
+		ToReps:       sig.latestActual.Reps,
+		FromDuration: sig.latestProposed.Duration,
+		ToDuration:   sig.latestActual.Duration,
+	}
+	switch {
+	case sig.latestActual.WeightKg < sig.latestProposed.WeightKg:
+		progression.Action = "decrease_weight"
+	case sig.latestActual.Reps < sig.latestProposed.Reps:
+		progression.Action = "decrease_reps"
+	default:
+		progression.Action = "decrease_duration"
+	}
+	return progression
 }
 
 // recentIssue renders the most recent badly rated session as a plain
@@ -2621,12 +2642,12 @@ func runHistoryNode(
 	}
 	result.RecentIssue = recentIssue(recentTrainings, recentFeedback)
 
-	performed := applyActuals(recentTrainings, recentFeedback)
-	signals := collectExerciseSignals(performed, recentFeedback)
+	signals := collectExerciseSignals(recentTrainings, recentFeedback)
 
 	type candidate struct {
 		exerciseID string
 		signal     string
+		proposed   model.Dose
 		weight     float64
 		reps       int
 		performed  bool
@@ -2640,21 +2661,30 @@ func runHistoryNode(
 	for _, exerciseID := range exerciseIDs {
 		sig := signals[exerciseID]
 		switch {
+		case (sig.latest == "impossible" || sig.latest == "too_hard") &&
+			sig.latestReduced:
+			// the rating rates the proposed dose and the user
+			// already performed below it: the correction stands,
+			// the exercise stays, and no further decrease charges
+			// the performed dose again (cycle 035).
+			result.Progressions = append(result.Progressions,
+				recalibrationProgression(exerciseID, sig))
 		case sig.latest == "impossible":
-			// an impossible exercise leaves the pool and is replaced:
-			// no judgment call remains.
+			// an impossible proposed dose leaves the pool and is
+			// replaced: no judgment call remains.
 			result.AvoidExercises = append(result.AvoidExercises, exerciseID)
 			progression := pipeline.ProgressionSignal{
-				ExerciseID: exerciseID,
-				Action:     "replace",
-				Signal:     "impossible",
-			}
-			if sig.performed {
-				progression.FromWeight = pipeline.FlexFloat64(sig.lastWeight)
+				ExerciseID:   exerciseID,
+				Action:       "replace",
+				Signal:       "impossible",
+				FromWeight:   pipeline.FlexFloat64(sig.latestProposed.WeightKg),
+				FromReps:     sig.latestProposed.Reps,
+				FromDuration: sig.latestProposed.Duration,
 			}
 			result.Progressions = append(result.Progressions, progression)
-		case sig.counts["too_hard"] >= 2:
-			// consistently too hard: the exercise leaves the pool.
+		case sig.unmitigatedTooHard >= 2:
+			// consistently too hard at the proposed dose: the
+			// exercise leaves the pool.
 			result.AvoidExercises = append(result.AvoidExercises, exerciseID)
 		case sig.latest != "too_easy" && deloadSignal(sig.sessions):
 			// stalled (cycle 021, R5): no progression in the last
@@ -2675,6 +2705,7 @@ func runHistoryNode(
 			candidates = append(candidates, candidate{
 				exerciseID: exerciseID,
 				signal:     sig.latest,
+				proposed:   sig.latestProposed,
 				weight:     sig.lastWeight,
 				reps:       sig.lastReps,
 				performed:  sig.performed,
@@ -2682,7 +2713,7 @@ func runHistoryNode(
 		}
 	}
 
-	state := dmprompt.NodeHistoryUser(performed, recentFeedback, recentHR)
+	state := dmprompt.NodeHistoryUser(recentTrainings, recentFeedback, recentHR)
 	tracker.injectFacts(pipeline.StepReviewHistory, facts)
 	if rendered := RenderFacts(facts); rendered != "" {
 		state += "\n\n" + rendered
@@ -2698,7 +2729,7 @@ func runHistoryNode(
 		questions = append(questions, dm.Question{
 			ID:           "progression:" + c.exerciseID,
 			Kind:         dm.KindChoice,
-			Instructions: dmprompt.ProgressionInstructions(c.exerciseID, c.signal, c.performed, formatWeightText(c.weight), c.reps),
+			Instructions: dmprompt.ProgressionInstructions(c.exerciseID, c.signal, formatDoseText(c.proposed), c.performed, formatWeightText(c.weight), c.reps),
 			Options:      progressionOptions[c.signal],
 		})
 	}
@@ -2741,6 +2772,24 @@ func formatWeightText(w float64) string {
 		return fmt.Sprintf("%dkg", int(w))
 	}
 	return fmt.Sprintf("%.1fkg", w)
+}
+
+// formatDoseText renders one extracted dose for decision
+// instructions: weight and reps, duration, or the dimension
+// present.
+func formatDoseText(dose model.Dose) string {
+	switch {
+	case dose.WeightKg > 0 && dose.Reps > 0:
+		return fmt.Sprintf("%s for %d reps", formatWeightText(dose.WeightKg), dose.Reps)
+	case dose.WeightKg > 0:
+		return formatWeightText(dose.WeightKg)
+	case dose.Reps > 0:
+		return fmt.Sprintf("%d reps", dose.Reps)
+	case dose.Duration > 0:
+		return fmt.Sprintf("%ds", dose.Duration)
+	default:
+		return "the proposed dose"
+	}
 }
 
 // historySummary renders the history outcome as the one-liner the

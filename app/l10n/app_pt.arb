@@ -825,5 +825,13 @@
   "routineWarmup": "Aquecimento",
   "routineWork": "Trabalho",
   "stillSoreTitle": "Ainda dolorido da última sessão?",
-  "summaryCopied": "Resumo copiado para a área de transferência"
+  "summaryCopied": "Resumo copiado para a área de transferência",
+  "overrideValues": "Editar valores realizados",
+  "revertOverride": "Reverter",
+  "revertAllOverrides": "Reverter tudo",
+  "ratingRefersToProposed": "Avalie a dose proposta inicialmente, não a realizada.",
+  "proposedDose": "Proposta: {dose}",
+  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "performedDose": "Realizada: {dose}",
+  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
 }

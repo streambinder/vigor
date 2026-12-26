@@ -2486,4 +2486,26 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get linkGoogleConfirmAction => '連携する';
+
+  @override
+  String get overrideValues => '実施値を編集';
+
+  @override
+  String get revertOverride => '元に戻す';
+
+  @override
+  String get revertAllOverrides => 'すべて元に戻す';
+
+  @override
+  String get ratingRefersToProposed => '実施した量ではなく、最初に提案された量を評価してください。';
+
+  @override
+  String proposedDose(String dose) {
+    return '提案: $dose';
+  }
+
+  @override
+  String performedDose(String dose) {
+    return '実施: $dose';
+  }
 }

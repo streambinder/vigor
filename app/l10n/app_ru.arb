@@ -825,5 +825,13 @@
   "routineWarmup": "Разминка",
   "routineWork": "Работа",
   "stillSoreTitle": "Ещё болит после прошлой тренировки?",
-  "summaryCopied": "Сводка скопирована в буфер обмена"
+  "summaryCopied": "Сводка скопирована в буфер обмена",
+  "overrideValues": "Изменить фактические значения",
+  "revertOverride": "Сбросить",
+  "revertAllOverrides": "Сбросить всё",
+  "ratingRefersToProposed": "Оценивайте изначально предложенную дозу, а не выполненную.",
+  "proposedDose": "Предложено: {dose}",
+  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "performedDose": "Выполнено: {dose}",
+  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
 }

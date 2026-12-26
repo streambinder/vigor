@@ -5,26 +5,109 @@
 package prompt
 
 import (
+	"encoding/json"
 	"fmt"
 	"math"
+	"sort"
+	"strings"
 
 	"github.com/streambinder/vigor/model"
 )
 
-// activityWeights builds a map of exerciseID → Activity for all weighted activities in a training,
-// used to surface past weight_kg and reps in [HISTORY] for progression context.
-func activityWeights(training model.Training) map[string]model.Activity {
-	result := make(map[string]model.Activity)
+// doseText renders one extracted dose: weight and reps,
+// duration, or the dimensions present.
+func doseText(dose model.Dose) string {
+	var parts []string
+	if dose.WeightKg > 0 {
+		parts = append(parts, formatWeight(dose.WeightKg))
+	}
+	if dose.Reps > 0 {
+		if dose.WeightKg > 0 {
+			parts[len(parts)-1] += fmt.Sprintf("×%d", dose.Reps)
+		} else {
+			parts = append(parts, fmt.Sprintf("%d reps", dose.Reps))
+		}
+	}
+	if dose.Duration > 0 {
+		parts = append(parts, fmt.Sprintf("%ds", dose.Duration))
+	}
+	return strings.Join(parts, " ")
+}
+
+// historyExerciseLines extracts one line per exercise of a
+// recent session: proposed dose, performed dose when it
+// differs or was skipped, and the rating labeled as rating
+// the proposed dose (cycle 035). The three values stay
+// separate so no reader folds the rating onto the performed
+// dose. Lines sort by exercise ID.
+func historyExerciseLines(
+	training model.Training,
+	feedback model.TrainingFeedback,
+) []string {
+	type entry struct {
+		proposed  model.Dose
+		actual    model.Dose
+		performed bool
+	}
+	actuals := feedback.Actuals()
+	entries := make(map[string]entry)
 	for _, routine := range training.Routines {
 		for _, block := range routine.Blocks {
 			for _, activity := range block.Activities {
-				if activity.WeightKg > 0 {
-					result[activity.ExerciseID] = activity
+				actual, recorded := actuals[activity.ID]
+				performedDose, performed := activity.ActualDose(actual, recorded)
+				proposed := activity.ProposedDose()
+				if current, ok := entries[activity.ExerciseID]; !ok ||
+					proposed.Above(current.proposed) {
+					entries[activity.ExerciseID] = entry{
+						proposed:  proposed,
+						actual:    performedDose,
+						performed: performed,
+					}
 				}
 			}
 		}
 	}
-	return result
+	var ratings map[string]string
+	_ = json.Unmarshal(feedback.ActivityFeedback, &ratings)
+	ids := make(map[string]bool)
+	for id, e := range entries {
+		if !e.proposed.IsZero() {
+			ids[id] = true
+		}
+	}
+	for id, rating := range ratings {
+		if rating != "" {
+			ids[id] = true
+		}
+	}
+	sorted := make([]string, 0, len(ids))
+	for id := range ids {
+		sorted = append(sorted, id)
+	}
+	sort.Strings(sorted)
+	lines := make([]string, 0, len(sorted))
+	for _, id := range sorted {
+		e := entries[id]
+		line := id + ":"
+		if !e.proposed.IsZero() {
+			line += " proposed " + doseText(e.proposed)
+			switch {
+			case !e.performed:
+				line += ", performed skipped"
+			case e.actual != e.proposed:
+				line += ", performed " + doseText(e.actual)
+			}
+		}
+		if rating := ratings[id]; rating != "" {
+			if !e.proposed.IsZero() {
+				line += ","
+			}
+			line += " rating " + rating + " (rates the proposed dose)"
+		}
+		lines = append(lines, line)
+	}
+	return lines
 }
 
 // formatWeight renders a weight value as "Xkg", dropping the decimal when it's a whole number.

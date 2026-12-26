@@ -825,5 +825,13 @@
   "routineWarmup": "Warmup",
   "routineWork": "Arbeit",
   "stillSoreTitle": "Noch Muskelkater von der letzten Einheit?",
-  "summaryCopied": "Zusammenfassung in Zwischenablage kopiert"
+  "summaryCopied": "Zusammenfassung in Zwischenablage kopiert",
+  "overrideValues": "Tatsächliche Werte bearbeiten",
+  "revertOverride": "Zurücksetzen",
+  "revertAllOverrides": "Alle zurücksetzen",
+  "ratingRefersToProposed": "Bewerte die ursprünglich vorgeschlagene Dosis, nicht die ausgeführte.",
+  "proposedDose": "Vorgeschlagen: {dose}",
+  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "performedDose": "Ausgeführt: {dose}",
+  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
 }
