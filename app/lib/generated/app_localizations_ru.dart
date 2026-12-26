@@ -1741,6 +1741,21 @@ class AppLocalizationsRu extends AppLocalizations {
   String get readinessRed => 'Отдохни — ты вымотан';
 
   @override
+  String get readinessWellDone => 'Отличная работа сегодня!';
+
+  @override
+  String get readinessSummaryWellDoneGreen =>
+      'Отличная работа: тренировка на сегодня уже сделана, восстановление хорошее.';
+
+  @override
+  String get readinessSummaryWellDoneYellow =>
+      'Отличная работа: тренировка на сегодня уже сделана. Восстановление ещё неполное.';
+
+  @override
+  String get readinessSummaryWellDoneRed =>
+      'Отличная работа: тренировка на сегодня уже сделана. Восстановление низкое, теперь отдохните.';
+
+  @override
   String get readinessMetricSleep => 'Сон';
 
   @override

@@ -1704,6 +1704,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get readinessRed => '今天休息吧，你很疲惫';
 
   @override
+  String get readinessWellDone => '今天做得好！';
+
+  @override
+  String get readinessSummaryWellDoneGreen => '做得好：今天的训练已经完成，恢复状态良好。';
+
+  @override
+  String get readinessSummaryWellDoneYellow => '做得好：今天的训练已经完成。恢复还不完全。';
+
+  @override
+  String get readinessSummaryWellDoneRed => '做得好：今天的训练已经完成。恢复水平较低，现在休息吧。';
+
+  @override
   String get readinessMetricSleep => '睡眠';
 
   @override
