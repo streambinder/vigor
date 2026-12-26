@@ -790,6 +790,7 @@
   "freshSignInRequired": "Bitte erneut anmelden und dann sofort das Passwort setzen.",
   "passwordUpdated": "Passwort aktualisiert.",
   "genericAuthError": "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
+  "registrationsDisabled": "Die Registrierung ist geschlossen. Melde dich mit einem bestehenden Konto an.",
   "identitiesLoadError": "Anmeldemethoden konnten nicht geladen werden.",
   "retryAction": "Erneut versuchen",
   "linkGoogleConfirmAction": "Trotzdem verknüpfen",

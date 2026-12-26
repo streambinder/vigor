@@ -43,6 +43,7 @@ func runMainChild(t *testing.T, env map[string]string) (int, string) {
 		"MAIL_FROM": true, "MAIL_REPLY_TO": true,
 		"MAIL_WEBHOOK_SECRET": true, "MAIL_HASH_KEY": true,
 		"MAIL_KILL_SWITCH": true, "FRONTEND_URL": true,
+		"REGISTRATIONS_ENABLED": true,
 	}
 	for _, kv := range os.Environ() {
 		key, _, _ := strings.Cut(kv, "=")
@@ -162,6 +163,33 @@ func TestMainFailureStages(t *testing.T) {
 	if code != 1 || !strings.Contains(out, "email authentication is enabled") ||
 		!strings.Contains(out, "Failed to start server") {
 		t.Fatalf("complete mail config stage: code %d, out %s", code, out)
+	}
+
+	// stage 4a4: closed registrations log at startup and the
+	// process keeps starting; existing sign-in is untouched
+	closedEnv := map[string]string{
+		"DATABASE_URL":          server.dsn("main"),
+		"KNOWLEDGE_URL":         server.dsn("knowledge"),
+		"OPENAI_ENDPOINT":       "http://127.0.0.1:18745",
+		"OPENAI_MODEL":          "stub",
+		"PORT":                  "not-a-port",
+		"REGISTRATIONS_ENABLED": "false",
+	}
+	code, out = runMainChild(t, closedEnv)
+	if code != 1 || !strings.Contains(out, "registrations are disabled") ||
+		strings.Contains(out, "registrations_env_invalid") ||
+		!strings.Contains(out, "Failed to start server") {
+		t.Fatalf("closed registrations stage: code %d, out %s", code, out)
+	}
+
+	// stage 4a5: an invalid value fails closed with an error
+	// log naming the variable, and the process keeps starting
+	closedEnv["REGISTRATIONS_ENABLED"] = "maybe"
+	code, out = runMainChild(t, closedEnv)
+	if code != 1 || !strings.Contains(out, "registrations_env_invalid") ||
+		!strings.Contains(out, "REGISTRATIONS_ENABLED holds an invalid value") ||
+		!strings.Contains(out, "Failed to start server") {
+		t.Fatalf("invalid registrations stage: code %d, out %s", code, out)
 	}
 
 	// stage 4b: with PORT unset the default 8000 applies; occupying

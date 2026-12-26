@@ -21,8 +21,10 @@ import (
 
 // initOauth registers OAuth authentication routes.
 func initOauth(app *fiber.App) {
-	// Google sign-in itself is never gated; explicit linking
-	// belongs to the email surface and closes with it.
+	// Google sign-in itself is never gated: closed
+	// registrations refuse only a fully new account inside
+	// the service. Explicit linking belongs to the email
+	// surface and closes with it.
 	app.Post("/auth/google", postAuthGoogle)
 	app.Post("/auth/google/link", emailAuthGate, middleware.Authorized(), postLinkGoogle)
 }
@@ -145,6 +147,9 @@ func postAuthGoogle(c *fiber.Ctx) error {
 	user, err := service.GoogleSignIn(identity.subject, identity.email, identity.verified)
 	if err != nil {
 		switch {
+		case errors.Is(err, service.ErrRegistrationsDisabled):
+			return c.Status(http.StatusForbidden).
+				JSON(fiber.Map{"error": "registrations are disabled"})
 		case errors.Is(err, service.ErrGoogleEmailUnverified),
 			errors.Is(err, service.ErrInvalidCredentials):
 			return c.Status(http.StatusUnauthorized).JSON(fiber.Map{"error": "invalid token"})

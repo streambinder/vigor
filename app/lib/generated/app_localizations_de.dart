@@ -2553,6 +2553,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Etwas ist schiefgelaufen. Bitte erneut versuchen.';
 
   @override
+  String get registrationsDisabled =>
+      'Die Registrierung ist geschlossen. Melde dich mit einem bestehenden Konto an.';
+
+  @override
   String get identitiesLoadError =>
       'Anmeldemethoden konnten nicht geladen werden.';
 

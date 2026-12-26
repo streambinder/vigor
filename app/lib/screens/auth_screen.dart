@@ -46,7 +46,7 @@ class _AuthScreenState extends State<AuthScreen> {
   void initState() {
     super.initState();
     _initializeGoogle();
-    context.read<AuthProvider>().loadEmailAuthConfig();
+    context.read<AuthProvider>().loadAuthConfig();
   }
 
   @override
@@ -144,11 +144,12 @@ class _AuthScreenState extends State<AuthScreen> {
     if (!success) {
       await GoogleSignInService.instance.signOut();
       if (mounted) {
+        final l10n = AppLocalizations.of(context);
         setState(() {
           _busy = false;
-          _error =
-              provider.errorMessage ??
-              AppLocalizations.of(context).googleSignInFailed;
+          _error = provider.registrationsDisabledError
+              ? l10n.registrationsDisabled
+              : provider.errorMessage ?? l10n.googleSignInFailed;
         });
       }
     }
@@ -205,9 +206,11 @@ class _AuthScreenState extends State<AuthScreen> {
         _mode = _AuthMode.checkMail;
         _resendSent = false;
       } else {
-        _error = result == AuthFlowResult.invalidInput
-            ? l10n.invalidEmail
-            : l10n.genericAuthError;
+        _error = switch (result) {
+          AuthFlowResult.invalidInput => l10n.invalidEmail,
+          AuthFlowResult.registrationsDisabled => l10n.registrationsDisabled,
+          _ => l10n.genericAuthError,
+        };
       }
     });
   }
@@ -325,15 +328,25 @@ class _AuthScreenState extends State<AuthScreen> {
   }
 
   List<Widget> _modeBody(AppLocalizations l10n) {
+    final provider = context.watch<AuthProvider>();
     // With the email surface gated off on the instance, the
     // entry is Google-only and every email mode is unreachable.
-    if (!context.watch<AuthProvider>().emailAuthEnabled) {
+    if (!provider.emailAuthEnabled) {
       return _entryBody(l10n, emailEnabled: false);
     }
+    // Closed registrations hide create-account and make the
+    // register mode unreachable; sign-in modes stay.
+    final registrationsEnabled = provider.registrationsEnabled;
     return switch (_mode) {
-      _AuthMode.entry => _entryBody(l10n),
+      _AuthMode.entry => _entryBody(
+        l10n,
+        registrationsEnabled: registrationsEnabled,
+      ),
       _AuthMode.login => _loginBody(l10n),
-      _AuthMode.register => _registerBody(l10n),
+      _AuthMode.register =>
+        registrationsEnabled
+            ? _registerBody(l10n)
+            : _entryBody(l10n, registrationsEnabled: false),
       _AuthMode.resetRequest => _resetBody(l10n),
       _AuthMode.checkMail => _checkMailBody(l10n),
     };
@@ -348,7 +361,11 @@ class _AuthScreenState extends State<AuthScreen> {
     );
   }
 
-  List<Widget> _entryBody(AppLocalizations l10n, {bool emailEnabled = true}) {
+  List<Widget> _entryBody(
+    AppLocalizations l10n, {
+    bool emailEnabled = true,
+    bool registrationsEnabled = true,
+  }) {
     return [
       if (!_googleReady)
         const Center(child: AdaptiveLoadingIndicator())
@@ -389,11 +406,13 @@ class _AuthScreenState extends State<AuthScreen> {
           isSecondary: true,
           child: Text(l10n.signInWithEmail),
         ),
-        const SizedBox(height: VigorSpacing.sm),
-        AdaptiveTextButton(
-          onPressed: _busy ? null : () => _switchMode(_AuthMode.register),
-          child: Text(l10n.createAccount),
-        ),
+        if (registrationsEnabled) ...[
+          const SizedBox(height: VigorSpacing.sm),
+          AdaptiveTextButton(
+            onPressed: _busy ? null : () => _switchMode(_AuthMode.register),
+            child: Text(l10n.createAccount),
+          ),
+        ],
         AdaptiveTextButton(
           onPressed: _busy ? null : _pasteLink,
           child: Text(l10n.haveAuthLink),

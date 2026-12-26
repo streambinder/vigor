@@ -790,6 +790,7 @@
   "freshSignInRequired": "Entre novamente e defina sua senha em seguida.",
   "passwordUpdated": "Senha atualizada.",
   "genericAuthError": "Algo deu errado. Tente novamente.",
+  "registrationsDisabled": "Os registos estão fechados. Entra com uma conta existente.",
   "identitiesLoadError": "Não foi possível carregar os métodos de login.",
   "retryAction": "Tentar novamente",
   "linkGoogleConfirmAction": "Vincular mesmo assim",

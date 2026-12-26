@@ -2534,6 +2534,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get genericAuthError => 'Что-то пошло не так. Попробуйте снова.';
 
   @override
+  String get registrationsDisabled =>
+      'Регистрация закрыта. Войдите с существующим аккаунтом.';
+
+  @override
   String get identitiesLoadError => 'Не удалось загрузить способы входа.';
 
   @override

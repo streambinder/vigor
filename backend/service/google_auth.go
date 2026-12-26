@@ -14,6 +14,8 @@ import (
 // GoogleSignIn resolves a verified Google identity to a user,
 // linking or creating under the verified-email rule. An
 // unverified Google email never links and never signs in.
+// Closed registrations refuse only the creation of a fully
+// new account; existing identities and accounts sign in.
 func GoogleSignIn(subject, email string, emailVerified bool) (model.User, error) {
 	email = NormalizeEmail(email)
 	if subject == "" || !validEmail(email) {
@@ -112,6 +114,14 @@ func googleSignInOnce(subject, email string) (model.User, error) {
 				user.EmailVerifiedAt = &now
 			}
 			return nil
+		}
+
+		// Creation is the one Google path closed
+		// registrations refuse. An existing identity and an
+		// existing account resolved above; nothing is
+		// written for a fully new account.
+		if !RegistrationsEnabled() {
+			return ErrRegistrationsDisabled
 		}
 
 		user = model.User{

@@ -44,6 +44,47 @@ void main() {
     }
   });
 
+  test('config reports both surface states', () async {
+    final service = serviceAnswering(
+      http.Response(
+        '{"email_auth_enabled":true,"registrations_enabled":false}',
+        200,
+      ),
+    );
+    final config = await service.authConfig();
+    expect(config.emailAuthEnabled, isTrue);
+    expect(config.registrationsEnabled, isFalse);
+  });
+
+  test('a missing registrations field reads as open', () async {
+    final service = serviceAnswering(
+      http.Response('{"email_auth_enabled":true}', 200),
+    );
+    final config = await service.authConfig();
+    expect(config.emailAuthEnabled, isTrue);
+    expect(config.registrationsEnabled, isTrue);
+  });
+
+  test('a malformed registrations field reads as open', () async {
+    for (final body in [
+      '{"email_auth_enabled":true,"registrations_enabled":"false"}',
+      '{"email_auth_enabled":true,"registrations_enabled":0}',
+      '{"email_auth_enabled":true,"registrations_enabled":null}',
+    ]) {
+      final service = serviceAnswering(http.Response(body, 200));
+      final config = await service.authConfig();
+      expect(config.emailAuthEnabled, isTrue, reason: body);
+      expect(config.registrationsEnabled, isTrue, reason: body);
+    }
+  });
+
+  test('an old backend reads email closed and registrations open', () async {
+    final service = serviceAnswering(http.Response('not found', 404));
+    final config = await service.authConfig();
+    expect(config.emailAuthEnabled, isFalse);
+    expect(config.registrationsEnabled, isTrue);
+  });
+
   test('a network error fails closed', () async {
     final service = AuthService(
       apiService: ApiService(

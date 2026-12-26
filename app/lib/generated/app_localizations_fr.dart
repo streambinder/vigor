@@ -2564,6 +2564,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get genericAuthError => 'Une erreur est survenue. Réessayez.';
 
   @override
+  String get registrationsDisabled =>
+      'Les inscriptions sont fermées. Connecte-toi avec un compte existant.';
+
+  @override
   String get identitiesLoadError =>
       'Impossible de charger les méthodes de connexion.';
 

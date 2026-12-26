@@ -790,6 +790,7 @@
   "freshSignInRequired": "Войдите снова и сразу задайте пароль.",
   "passwordUpdated": "Пароль обновлён.",
   "genericAuthError": "Что-то пошло не так. Попробуйте снова.",
+  "registrationsDisabled": "Регистрация закрыта. Войдите с существующим аккаунтом.",
   "identitiesLoadError": "Не удалось загрузить способы входа.",
   "retryAction": "Повторить",
   "linkGoogleConfirmAction": "Связать всё равно",

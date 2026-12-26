@@ -9,9 +9,12 @@ part 'get_auth_config_response.g.dart';
 class GetAuthConfigResponse {
   @JsonKey(name: 'email_auth_enabled')
   final bool emailAuthEnabled;
+  @JsonKey(name: 'registrations_enabled')
+  final bool registrationsEnabled;
 
   GetAuthConfigResponse({
     required this.emailAuthEnabled,
+    required this.registrationsEnabled,
   });
 
   factory GetAuthConfigResponse.fromJson(Map<String, dynamic> json) => _$GetAuthConfigResponseFromJson(json);

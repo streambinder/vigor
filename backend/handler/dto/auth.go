@@ -4,10 +4,12 @@ import "time"
 
 // GetAuthConfigResponse represents GET /auth/config. The
 // derived mail state tells the app whether the email surface
-// exists on this instance; old clients never call it and keep
-// Google only.
+// exists on this instance, and the registrations state tells
+// it whether new accounts may register; old clients never
+// call it and keep Google only.
 type GetAuthConfigResponse struct {
-	EmailAuthEnabled bool `json:"email_auth_enabled"`
+	EmailAuthEnabled     bool `json:"email_auth_enabled"`
+	RegistrationsEnabled bool `json:"registrations_enabled"`
 }
 
 // PostRegisterRequest represents the request for POST /register

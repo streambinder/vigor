@@ -2476,6 +2476,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get genericAuthError => '問題が発生しました。もう一度お試しください。';
 
   @override
+  String get registrationsDisabled => '登録は締め切られています。既存のアカウントでログインしてください。';
+
+  @override
   String get identitiesLoadError => 'ログイン方法を読み込めませんでした。';
 
   @override
