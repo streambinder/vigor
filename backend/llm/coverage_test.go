@@ -527,7 +527,7 @@ func TestNodeRunners(t *testing.T) {
 		installProviders(t, staticLLM(loadJSON))
 		result, _, err := runLoadNode(context.Background(),
 			pipeline.Strategy{VolumeTarget: "high"}, pipeline.ExerciseSelection{},
-			pipeline.HistoryAnalysis{}, pipeline.HealthAssessment{},
+			pipeline.HistoryAnalysis{}, nil, pipeline.HealthAssessment{},
 			nil, nil, methodology, nil, nil, nil, "", NewKnowledgeTracker(), nil, nil, false, 45, true, "program", "", "",
 		)
 		if err != nil || len(result.Routines) != 1 {
@@ -536,7 +536,7 @@ func TestNodeRunners(t *testing.T) {
 	})
 	t.Run("load bad json", func(t *testing.T) {
 		installProviders(t, staticLLM("junk"))
-		if _, _, err := runLoadNode(context.Background(), pipeline.Strategy{}, pipeline.ExerciseSelection{}, pipeline.HistoryAnalysis{}, pipeline.HealthAssessment{}, nil, nil, methodology, nil, nil, nil, "", NewKnowledgeTracker(), nil, nil, false, 45, false, "", "", ""); err == nil {
+		if _, _, err := runLoadNode(context.Background(), pipeline.Strategy{}, pipeline.ExerciseSelection{}, pipeline.HistoryAnalysis{}, nil, pipeline.HealthAssessment{}, nil, nil, methodology, nil, nil, nil, "", NewKnowledgeTracker(), nil, nil, false, 45, false, "", "", ""); err == nil {
 			t.Error("bad JSON must fail the load node")
 		}
 	})
@@ -1019,11 +1019,8 @@ func TestPureHelpers(t *testing.T) {
 	if got := historySummary(pipeline.HistoryAnalysis{}); !strings.Contains(got, "no actionable") {
 		t.Errorf("historySummary empty = %q", got)
 	}
-	if formatWeightText(60) != "60kg" || formatWeightText(60.5) != "60.5kg" {
-		t.Error("formatWeightText mismatch")
-	}
-	if adjustWeight(60, true) <= 60 || adjustWeight(60, false) >= 60 {
-		t.Error("adjustWeight must move in both directions")
+	if steppedLoad(60, 5, 0.5) <= 60 || steppedLoad(60, -5, 0.5) >= 60 {
+		t.Error("steppedLoad must move in both directions")
 	}
 	if got := constraintSummary(pipeline.ConstraintExtraction{}); got != "no movement restrictions" {
 		t.Errorf("constraintSummary empty = %q", got)

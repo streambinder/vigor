@@ -1,0 +1,62 @@
+[
+  {
+    "id": "small_isolation",
+    "mechanic": "isolation",
+    "primary_muscles": ["arms", "shoulders", "core"],
+    "exercise_types": [],
+    "step_percent_min": 2.5,
+    "step_percent_max": 2.5,
+    "decrease_percent": 5,
+    "bodyweight_fraction": 0.08,
+    "prior_fraction": 0.8,
+    "rounding_kg": 0.25
+  },
+  {
+    "id": "medium_isolation",
+    "mechanic": "isolation",
+    "primary_muscles": ["chest", "back", "glutes", "legs"],
+    "exercise_types": [],
+    "step_percent_min": 5,
+    "step_percent_max": 5,
+    "decrease_percent": 10,
+    "bodyweight_fraction": 0.15,
+    "prior_fraction": 0.8,
+    "rounding_kg": 0.5
+  },
+  {
+    "id": "medium_compound",
+    "mechanic": "compound",
+    "primary_muscles": ["arms", "shoulders", "core"],
+    "exercise_types": [],
+    "step_percent_min": 5,
+    "step_percent_max": 5,
+    "decrease_percent": 10,
+    "bodyweight_fraction": 0.2,
+    "prior_fraction": 0.8,
+    "rounding_kg": 0.5
+  },
+  {
+    "id": "large_compound_machine",
+    "mechanic": "compound",
+    "primary_muscles": ["chest", "back", "glutes", "legs"],
+    "exercise_types": ["machines_cables"],
+    "step_percent_min": 5,
+    "step_percent_max": 7.5,
+    "decrease_percent": 10,
+    "bodyweight_fraction": 0.35,
+    "prior_fraction": 0.8,
+    "rounding_kg": 1
+  },
+  {
+    "id": "large_compound",
+    "mechanic": "compound",
+    "primary_muscles": ["chest", "back", "glutes", "legs"],
+    "exercise_types": [],
+    "step_percent_min": 5,
+    "step_percent_max": 7.5,
+    "decrease_percent": 10,
+    "bodyweight_fraction": 0.35,
+    "prior_fraction": 0.8,
+    "rounding_kg": 0.5
+  }
+]

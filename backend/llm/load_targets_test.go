@@ -1,0 +1,497 @@
+package llm
+
+import (
+	"context"
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"github.com/google/uuid"
+	"github.com/streambinder/vigor/dm"
+	"github.com/streambinder/vigor/llm/pipeline"
+	"github.com/streambinder/vigor/model"
+	"gorm.io/datatypes"
+)
+
+// shippedLoadClasses reads the declared classes from the
+// knowledge features, so regressions run on the shipped data.
+func shippedLoadClasses(t *testing.T) []model.LoadClass {
+	t.Helper()
+	raw, err := os.ReadFile(filepath.Join(
+		"..", "..", "knowledge", "features", "load_classes.json"))
+	if err != nil {
+		t.Fatalf("read load classes: %v", err)
+	}
+	var classes []model.LoadClass
+	if err := json.Unmarshal(raw, &classes); err != nil {
+		t.Fatalf("unmarshal load classes: %v", err)
+	}
+	return classes
+}
+
+func strengthLoadRules() model.MethodologyLoad {
+	return model.MethodologyLoad{
+		RepRange:         model.CountRange{Min: 6, Max: 12},
+		OKRepIncrement:   1,
+		EasyRepIncrement: 2,
+	}
+}
+
+func loadFixtureCatalog() map[string]model.Exercise {
+	return map[string]model.Exercise{
+		"machine-press": {
+			ID: "machine-press", Mechanic: "compound",
+			PrimaryMuscles: []string{"chest"},
+			Equipment:      []string{"chest press machine"},
+			Type:           "machines_cables", Loadable: true, Mode: "reps",
+		},
+		"barbell-press": {
+			ID: "barbell-press", Mechanic: "compound",
+			PrimaryMuscles: []string{"chest"},
+			Equipment:      []string{"barbell"},
+			Type:           "free_weights", Loadable: true, Mode: "reps",
+		},
+		"machine-fly": {
+			ID: "machine-fly", Mechanic: "isolation",
+			PrimaryMuscles: []string{"chest"},
+			Equipment:      []string{"pec deck machine"},
+			Type:           "machines_cables", Loadable: true, Mode: "reps",
+		},
+		"dumbbell-curl": {
+			ID: "dumbbell-curl", Mechanic: "isolation",
+			PrimaryMuscles: []string{"arms"},
+			Equipment:      []string{"dumbbell"},
+			Type:           "free_weights", Loadable: true, Mode: "reps",
+		},
+		"machine-row": {
+			ID: "machine-row", Mechanic: "compound",
+			PrimaryMuscles: []string{"back"},
+			Equipment:      []string{"chest press machine"},
+			Type:           "machines_cables", Loadable: true, Mode: "reps",
+		},
+	}
+}
+
+func targetFor(
+	t *testing.T, targets []pipeline.LoadTarget, exerciseID string,
+) pipeline.LoadTarget {
+	t.Helper()
+	for _, target := range targets {
+		if target.ExerciseID == exerciseID {
+			return target
+		}
+	}
+	t.Fatalf("no target for %s in %+v", exerciseID, targets)
+	return pipeline.LoadTarget{}
+}
+
+// Cycle 037 shipped knowledge: every mechanic and muscle
+// combination matches a declared class, steps are the
+// ratified 2.5, 5, and 5-7.5 percent, and the reps
+// methodologies declare load rules with the load text while
+// duration methodologies declare none.
+func TestShippedLoadKnowledge(t *testing.T) {
+	classes := shippedLoadClasses(t)
+	for _, class := range classes {
+		if err := class.Validate(); err != nil {
+			t.Errorf("shipped class invalid: %v", err)
+		}
+	}
+	raw, err := os.ReadFile(filepath.Join(
+		"..", "..", "knowledge", "features", "muscles.json"))
+	if err != nil {
+		t.Fatalf("read muscles: %v", err)
+	}
+	var muscles []model.Muscle
+	if err := json.Unmarshal(raw, &muscles); err != nil {
+		t.Fatalf("unmarshal muscles: %v", err)
+	}
+	for _, mechanic := range model.Mechanics {
+		for _, muscle := range muscles {
+			ex := model.Exercise{
+				Mechanic: mechanic, PrimaryMuscles: []string{muscle.ID},
+				Type: "free_weights",
+			}
+			if _, ok := loadClassFor(classes, ex); !ok {
+				t.Errorf("no load class for %s %s", mechanic, muscle.ID)
+			}
+		}
+	}
+	steps := make(map[[2]float64]bool)
+	for _, class := range classes {
+		steps[[2]float64{class.StepPercentMin, class.StepPercentMax}] = true
+	}
+	for _, want := range [][2]float64{{2.5, 2.5}, {5, 5}, {5, 7.5}} {
+		if !steps[want] {
+			t.Errorf("ratified step %v not declared in %+v", want, classes)
+		}
+	}
+
+	raw, err = os.ReadFile(filepath.Join(
+		"..", "..", "knowledge", "features", "methodologies.json"))
+	if err != nil {
+		t.Fatalf("read methodologies: %v", err)
+	}
+	var rows []struct {
+		ID          string                `json:"id"`
+		Description string                `json:"description"`
+		Work        model.MethodologyWork `json:"work"`
+	}
+	if err := json.Unmarshal(raw, &rows); err != nil {
+		t.Fatalf("unmarshal methodologies: %v", err)
+	}
+	for _, row := range rows {
+		load := row.Work.Load
+		if load.RepRange.Max > 0 {
+			if load.RepRange.Min <= 0 ||
+				load.RepRange.Min > load.RepRange.Max ||
+				load.OKRepIncrement <= 0 ||
+				load.EasyRepIncrement <= load.OKRepIncrement {
+				t.Errorf("%s load rules = %+v", row.ID, load)
+			}
+			if !strings.Contains(row.Description, "LOAD RULES:") ||
+				!strings.Contains(row.Description, "[LOAD TARGETS]") ||
+				!strings.Contains(row.Description, "calibration") {
+				t.Errorf("%s description does not state load rules", row.ID)
+			}
+		} else if strings.Contains(row.Description, "LOAD RULES:") {
+			t.Errorf("%s states load rules without declaring them", row.ID)
+		}
+	}
+}
+
+// Ok anchors the last performed load and double progression
+// moves reps first; at the rep range top the load steps by
+// the class percent and reps reset to the floor.
+func TestLoadTargetOKAnchorsDoubleProgression(t *testing.T) {
+	classes := shippedLoadClasses(t)
+	catalog := loadFixtureCatalog()
+	selected := []pipeline.SelectedExercise{
+		{ExerciseID: "machine-press", Phase: "work"},
+	}
+	anchor := pipeline.LoadAnchor{
+		ExerciseID: "machine-press", Performed: true,
+		LastWeight: 47, LastReps: 8, Rating: "ok",
+	}
+	targets := extractLoadTargets(selected, catalog,
+		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80)
+	target := targetFor(t, targets, "machine-press")
+	if target.Kind != "anchor" || target.WeightKg != 47 ||
+		target.Reps != 9 {
+		t.Fatalf("ok target = %+v, want anchor 47kg x9", target)
+	}
+
+	anchor.LastReps = 12
+	targets = extractLoadTargets(selected, catalog,
+		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80)
+	target = targetFor(t, targets, "machine-press")
+	// large compound machine: +5 percent, 1kg rounding
+	if target.WeightKg != 49 || target.Reps != 6 {
+		t.Fatalf("ok at rep top = %+v, want 49kg x6", target)
+	}
+}
+
+// Easy progresses faster than ok, too easy steps the load at
+// the top of the class percent range. Easy is never ignored.
+func TestLoadTargetEasyProgresses(t *testing.T) {
+	classes := shippedLoadClasses(t)
+	catalog := loadFixtureCatalog()
+	selected := []pipeline.SelectedExercise{
+		{ExerciseID: "dumbbell-curl", Phase: "work"},
+	}
+	anchor := pipeline.LoadAnchor{
+		ExerciseID: "dumbbell-curl", Performed: true,
+		LastWeight: 10, LastReps: 8, Rating: "easy",
+	}
+	target := targetFor(t, extractLoadTargets(selected, catalog,
+		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80),
+		"dumbbell-curl")
+	if target.Kind != "progress" || target.WeightKg != 10 ||
+		target.Reps != 10 {
+		t.Fatalf("easy target = %+v, want progress 10kg x10", target)
+	}
+
+	anchor.Rating = "too_easy"
+	anchor.LastWeight = 20
+	target = targetFor(t, extractLoadTargets(selected, catalog,
+		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80),
+		"dumbbell-curl")
+	// small isolation: +2.5 percent, 0.25kg rounding
+	if target.Kind != "increase" || target.WeightKg != 20.5 ||
+		target.Reps != 6 {
+		t.Fatalf("too easy target = %+v, want increase 20.5kg x6", target)
+	}
+}
+
+// A first impossible rating recalibrates and keeps the
+// exercise; the target drops by the declared decrease
+// percent. A mitigated rating anchors at the performed dose
+// with no second penalty.
+func TestLoadTargetImpossibleRecalibrates(t *testing.T) {
+	classes := shippedLoadClasses(t)
+	catalog := loadFixtureCatalog()
+	selected := []pipeline.SelectedExercise{
+		{ExerciseID: "machine-press", Phase: "work"},
+	}
+	anchor := pipeline.LoadAnchor{
+		ExerciseID: "machine-press", Performed: true,
+		LastWeight: 50, LastReps: 6, Rating: "impossible",
+		ProposedWeight: 50, ProposedReps: 6, ImpossibleCount: 1,
+	}
+	target := targetFor(t, extractLoadTargets(selected, catalog,
+		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80),
+		"machine-press")
+	if target.Kind != "recalibrate" || target.WeightKg != 45 ||
+		target.Reps != 6 {
+		t.Fatalf("impossible target = %+v, want recalibrate 45kg x6", target)
+	}
+
+	anchor.Reduced = true
+	anchor.LastWeight = 40
+	anchor.ImpossibleCount = 0
+	target = targetFor(t, extractLoadTargets(selected, catalog,
+		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80),
+		"machine-press")
+	if target.Kind != "anchor" || target.WeightKg != 40 {
+		t.Fatalf("mitigated target = %+v, want anchor 40kg", target)
+	}
+
+	// skipped at an impossible proposal recalibrates from it
+	anchor = pipeline.LoadAnchor{
+		ExerciseID: "machine-press", Rating: "impossible",
+		ProposedWeight: 50, ProposedReps: 6, ImpossibleCount: 1,
+	}
+	target = targetFor(t, extractLoadTargets(selected, catalog,
+		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80),
+		"machine-press")
+	if target.Kind != "recalibrate" || target.WeightKg != 45 {
+		t.Fatalf("skipped impossible = %+v, want recalibrate 45kg", target)
+	}
+}
+
+// Percent steps under 25 kg stay inside the 10 percent
+// ceiling, rounding included: no kilogram floor inflates the
+// step on light loads.
+func TestLoadStepPercentUnder25Kg(t *testing.T) {
+	for _, class := range shippedLoadClasses(t) {
+		for _, anchor := range []float64{5, 10, 15, 20, 24} {
+			for _, percent := range []float64{
+				class.StepPercentMin, class.StepPercentMax,
+			} {
+				target := steppedLoad(anchor, percent, class.RoundingKg)
+				if target > anchor*1.10+1e-9 {
+					t.Errorf("%s anchor %g step %g%% = %g, over ceiling",
+						class.ID, anchor, percent, target)
+				}
+				if target < anchor {
+					t.Errorf("%s anchor %g step %g%% = %g, went down",
+						class.ID, anchor, percent, target)
+				}
+			}
+		}
+	}
+}
+
+// A new exercise gets a calibration prior: from a similar
+// performed exercise scaled by the declared fraction, else a
+// declared fraction of bodyweight by class. Without either,
+// no target is invented.
+func TestLoadTargetNewExercisePrior(t *testing.T) {
+	classes := shippedLoadClasses(t)
+	catalog := loadFixtureCatalog()
+	selected := []pipeline.SelectedExercise{
+		{ExerciseID: "machine-row", Phase: "work"},
+		{ExerciseID: "dumbbell-curl", Phase: "work"},
+	}
+	anchors := []pipeline.LoadAnchor{{
+		// same equipment as machine-row, different muscle:
+		// similarity needs the primary muscle too, so this
+		// anchor must not price the row
+		ExerciseID: "machine-press", Performed: true,
+		LastWeight: 50, LastReps: 8, Rating: "ok",
+	}, {
+		ExerciseID: "barbell-press", Performed: true,
+		LastWeight: 60, LastReps: 8, Rating: "ok",
+	}}
+	// machine-row shares no primary muscle with the anchors:
+	// bodyweight prior, large compound fraction of 80kg
+	targets := extractLoadTargets(selected, catalog, anchors,
+		classes, strengthLoadRules(), 80)
+	row := targetFor(t, targets, "machine-row")
+	if row.Kind != "calibration" || row.WeightKg != 28 || row.Reps != 6 {
+		t.Fatalf("row prior = %+v, want calibration 28kg x6", row)
+	}
+	curl := targetFor(t, targets, "dumbbell-curl")
+	if curl.Kind != "calibration" || curl.WeightKg != 6.5 {
+		t.Fatalf("curl prior = %+v, want calibration 6.5kg", curl)
+	}
+
+	// a similar performed exercise prices the prior instead:
+	// machine-fly shares chest and isolation with nothing
+	// performed, barbell-press shares chest but not mechanic;
+	// add a performed isolation chest anchor on the same
+	// equipment family
+	catalog["cable-fly"] = model.Exercise{
+		ID: "cable-fly", Mechanic: "isolation",
+		PrimaryMuscles: []string{"chest"},
+		Equipment:      []string{"pec deck machine"},
+		Type:           "machines_cables", Loadable: true, Mode: "reps",
+	}
+	anchors = append(anchors, pipeline.LoadAnchor{
+		ExerciseID: "cable-fly", Performed: true,
+		LastWeight: 25, LastReps: 10, Rating: "ok",
+	})
+	targets = extractLoadTargets(
+		[]pipeline.SelectedExercise{{ExerciseID: "machine-fly", Phase: "work"}},
+		catalog, anchors, classes, strengthLoadRules(), 80)
+	fly := targetFor(t, targets, "machine-fly")
+	// medium isolation prior fraction 0.8 of 25kg
+	if fly.Kind != "calibration" || fly.WeightKg != 20 || fly.Reps != 6 {
+		t.Fatalf("fly prior = %+v, want calibration 20kg x6", fly)
+	}
+
+	// no bodyweight and no similar anchor: no invented target
+	targets = extractLoadTargets(selected, catalog, nil,
+		classes, strengthLoadRules(), 0)
+	if len(targets) != 0 {
+		t.Fatalf("targets without prior = %+v, want none", targets)
+	}
+}
+
+// Too hard decreases by the class step, quality-bad anchors
+// at fewer reps, unrated history anchors the performed dose,
+// and duration or undeclared methodologies get no targets.
+func TestLoadTargetOtherRatings(t *testing.T) {
+	classes := shippedLoadClasses(t)
+	catalog := loadFixtureCatalog()
+	selected := []pipeline.SelectedExercise{
+		{ExerciseID: "barbell-press", Phase: "work"},
+		{ExerciseID: "machine-press", Phase: "warmup"},
+	}
+	anchor := pipeline.LoadAnchor{
+		ExerciseID: "barbell-press", Performed: true,
+		LastWeight: 60, LastReps: 8, Rating: "too_hard",
+	}
+	targets := extractLoadTargets(selected, catalog,
+		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80)
+	if len(targets) != 1 {
+		t.Fatalf("warmup received a target: %+v", targets)
+	}
+	target := targets[0]
+	// large compound free weights: -5 percent, 0.5kg rounding,
+	// and the machine class must not win for free weights
+	if target.ClassID != "large_compound" ||
+		target.Kind != "decrease" || target.WeightKg != 57 ||
+		target.Reps != 8 {
+		t.Fatalf("too hard target = %+v, want decrease 57kg x8", target)
+	}
+
+	anchor.Rating = "quality_bad"
+	target = targetFor(t, extractLoadTargets(selected, catalog,
+		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80),
+		"barbell-press")
+	if target.WeightKg != 60 || target.Reps != 6 {
+		t.Fatalf("quality bad target = %+v, want 60kg x6", target)
+	}
+
+	anchor.Rating = ""
+	target = targetFor(t, extractLoadTargets(selected, catalog,
+		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80),
+		"barbell-press")
+	if target.Kind != "anchor" || target.WeightKg != 60 ||
+		target.Reps != 8 {
+		t.Fatalf("unrated target = %+v, want anchor 60kg x8", target)
+	}
+
+	if got := extractLoadTargets(selected, catalog,
+		[]pipeline.LoadAnchor{anchor}, classes,
+		model.MethodologyLoad{}, 80); got != nil {
+		t.Fatalf("undeclared load rules gave targets %+v", got)
+	}
+	if got := extractLoadTargets(selected, catalog,
+		[]pipeline.LoadAnchor{anchor}, nil,
+		strengthLoadRules(), 80); got != nil {
+		t.Fatalf("no classes gave targets %+v", got)
+	}
+}
+
+// The generation wiring: an explicit program receives no
+// targets, a guided session extracts them from the request.
+func TestLoadTargetsForGeneration(t *testing.T) {
+	classes := shippedLoadClasses(t)
+	catalog := loadFixtureCatalog()
+	methodology := &model.Methodology{ID: "strength"}
+	if err := methodology.SetWork(model.MethodologyWork{
+		Load: strengthLoadRules(),
+	}); err != nil {
+		t.Fatal(err)
+	}
+	req := TrainingGenerationRequest{
+		Profiles:    []model.Profile{{Weight: 80}},
+		LoadClasses: classes,
+	}
+	selection := pipeline.ExerciseSelection{Exercises: []pipeline.SelectedExercise{
+		{ExerciseID: "machine-press", Phase: "work"},
+	}}
+	history := pipeline.HistoryAnalysis{Anchors: []pipeline.LoadAnchor{{
+		ExerciseID: "machine-press", Performed: true,
+		LastWeight: 47, LastReps: 8, Rating: "ok",
+	}}}
+	targets := loadTargetsFor(req, selection, history,
+		methodology, catalog, false)
+	if len(targets) != 1 || targets[0].WeightKg != 47 {
+		t.Fatalf("guided targets = %+v", targets)
+	}
+	if got := loadTargetsFor(req, selection, history,
+		methodology, catalog, true); got != nil {
+		t.Fatalf("explicit program targets = %+v, want none", got)
+	}
+	if got := loadTargetsFor(req, selection, history,
+		nil, catalog, false); got != nil {
+		t.Fatalf("no methodology targets = %+v, want none", got)
+	}
+}
+
+// History extraction arms the load rules: ok anchors, easy
+// progresses, a first impossible recalibrates without
+// avoiding, and the anchor facts ride the result.
+func TestHistoryNodeLoadRatings(t *testing.T) {
+	installFakeDecisionClient(t, &fakeDecisionClient{
+		answers: map[string]dm.Answer{},
+	})
+	training := actualsTraining()
+	feedback := map[uuid.UUID]model.TrainingFeedback{
+		training.ID: {
+			ActivityFeedback: datatypes.JSON(
+				`{"bench-press":"easy","squat":"ok"}`),
+		},
+	}
+	result, _, err := runHistoryNode(
+		context.Background(), []model.Training{training}, feedback,
+		nil, nil, NewKnowledgeTracker())
+	if err != nil {
+		t.Fatalf("runHistoryNode: %v", err)
+	}
+	byExercise := make(map[string]pipeline.ProgressionSignal)
+	for _, p := range result.Progressions {
+		byExercise[p.ExerciseID] = p
+	}
+	if p := byExercise["bench-press"]; p.Action != "progress" ||
+		p.Signal != "easy" || float64(p.FromWeight) != 40 {
+		t.Fatalf("easy progression = %+v", p)
+	}
+	if p := byExercise["squat"]; p.Action != "anchor" ||
+		p.Signal != "ok" || float64(p.ToWeight) != 60 {
+		t.Fatalf("ok progression = %+v", p)
+	}
+	if len(result.Anchors) != 2 {
+		t.Fatalf("anchors = %+v, want both exercises", result.Anchors)
+	}
+	for _, anchor := range result.Anchors {
+		if !anchor.Performed || anchor.LastWeight <= 0 {
+			t.Fatalf("anchor = %+v", anchor)
+		}
+	}
+}

@@ -904,6 +904,14 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		log.Warn().Err(catalogErr).Msg("recent catalog resolution failed")
 	}
 
+	// declared load classes (cycle 037): a read failure
+	// degrades to no load targets, never blocks generation.
+	var loadClasses []model.LoadClass
+	if err := database.Knowledge.Find(&loadClasses).Error; err != nil {
+		log.Warn().Err(err).Msg("load class resolution failed")
+		loadClasses = nil
+	}
+
 	dagRequest := llm.TrainingGenerationRequest{
 		Profiles:             profiles,
 		Goals:                goalData,
@@ -937,6 +945,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		RecentExerciseIDs:    recentExerciseIDs,
 		RecentCatalog:        recentCatalog,
 		PartnerGeneration:    len(partnerUserIDs) > 0,
+		LoadClasses:          loadClasses,
 		GymPrompt:            gymPrompt,
 		ElementCatalog:       elementCatalog,
 		Correlator:           rag.CorrelateMentions,

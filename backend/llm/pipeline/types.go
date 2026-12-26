@@ -287,11 +287,53 @@ func (f *FlexFloat64) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// LoadAnchor is one exercise's extracted load facts from
+// history (cycle 037): the last performed dose the next
+// proposal anchors at, the latest rating with the proposed
+// dose it rates and the dose performed under it, and how many
+// unmitigated impossible ratings stand. Extraction only; the
+// load target arithmetic reads the declared knowledge rules.
+type LoadAnchor struct {
+	ExerciseID string `json:"exercise_id"`
+	// Performed reports a performed weighted dose exists.
+	Performed  bool    `json:"performed"`
+	LastWeight float64 `json:"last_weight,omitempty"`
+	LastReps   int     `json:"last_reps,omitempty"`
+	// Rating is the latest difficulty rating, empty unrated.
+	// It rates ProposedWeight, never the performed dose.
+	Rating         string  `json:"rating,omitempty"`
+	ProposedWeight float64 `json:"proposed_weight,omitempty"`
+	ProposedReps   int     `json:"proposed_reps,omitempty"`
+	ActualWeight   float64 `json:"actual_weight,omitempty"`
+	ActualReps     int     `json:"actual_reps,omitempty"`
+	// Reduced reports the performed dose was already below
+	// the proposed dose: the rating correction stands and
+	// charges nothing further (cycle 035).
+	Reduced bool `json:"reduced,omitempty"`
+	// ImpossibleCount counts unmitigated impossible ratings:
+	// the first recalibrates, a repeat avoids (cycle 037).
+	ImpossibleCount int `json:"impossible_count,omitempty"`
+}
+
+// LoadTarget is one exact load prescription extracted for the
+// load node (cycle 037): the weight and reps the prompt states
+// unchanged for the exercise, the knowledge load class that
+// priced the step, and the kind of call (anchor, progress,
+// increase, decrease, recalibrate, calibration).
+type LoadTarget struct {
+	ExerciseID string  `json:"exercise_id"`
+	ClassID    string  `json:"class_id"`
+	Kind       string  `json:"kind"`
+	WeightKg   float64 `json:"weight_kg"`
+	Reps       int     `json:"reps"`
+}
+
 // HistoryAnalysis is the output of the history analysis node.
 type HistoryAnalysis struct {
 	Summarizable
 	Progressions   []ProgressionSignal `json:"progressions"`
-	AvoidExercises []string            `json:"avoid_exercises"` // exercises rated impossible or consistently too_hard
+	Anchors        []LoadAnchor        `json:"anchors,omitempty"`
+	AvoidExercises []string            `json:"avoid_exercises"` // exercises rated impossible repeatedly or consistently too_hard
 	RecentNames    []string            `json:"recent_names"`    // training names to avoid reusing
 	RecentIssue    string              `json:"recent_issue"`    // most recent badly rated session, as a plain fact
 }

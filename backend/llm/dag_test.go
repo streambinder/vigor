@@ -766,9 +766,10 @@ func TestDropProgressionsWithoutSignal(t *testing.T) {
 		return pipeline.ProgressionSignal{ExerciseID: exerciseID, Action: action, Signal: signal}
 	}
 
-	t.Run("progressions on ok are dropped", func(t *testing.T) {
+	t.Run("progressions without documented signal are dropped", func(t *testing.T) {
 		result := pipeline.HistoryAnalysis{Progressions: []pipeline.ProgressionSignal{
-			mk("chest-dip", "increase_weight", "ok"),
+			mk("chest-dip", "anchor", "ok"),
+			mk("curl", "progress", "easy"),
 			mk("pull-up", "increase_weight", "too_easy"),
 			mk("air-squat", "decrease_reps", "too_hard"),
 			mk("push-up", "replace", "impossible"),
@@ -780,7 +781,7 @@ func TestDropProgressionsWithoutSignal(t *testing.T) {
 		for _, p := range result.Progressions {
 			ids = append(ids, p.ExerciseID)
 		}
-		if !equalStrings(ids, []string{"pull-up", "air-squat", "push-up", "plank"}) {
+		if !equalStrings(ids, []string{"chest-dip", "curl", "pull-up", "air-squat", "push-up", "plank"}) {
 			t.Errorf("progressions = %v, want only documented signals kept", ids)
 		}
 	})

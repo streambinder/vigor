@@ -118,3 +118,33 @@ func TestNodeLoadRestStepRule(t *testing.T) {
 		t.Fatalf("explicit load system prompt rest rule = %q", explicit)
 	}
 }
+
+// Cycle 037: load targets render exact in the user prompt and
+// the system prompt forbids inventing a different load.
+func TestNodeLoadTargetsExact(t *testing.T) {
+	user := NodeLoadUser(
+		[]pipeline.SelectedExercise{{ExerciseID: "machine-press", Phase: "work"}},
+		map[string]string{}, map[string]bool{},
+		[]pipeline.LoadTarget{{
+			ExerciseID: "machine-press", ClassID: "large_compound_machine",
+			Kind: "calibration", WeightKg: 28, Reps: 6,
+		}},
+		"medium", "high",
+		nil, nil, "", "",
+		nil, nil,
+		false, 45,
+		"",
+		0,
+	)
+	if !strings.Contains(user,
+		"[LOAD TARGETS]\n- machine-press: weight_kg 28, reps 6 (calibration, class large_compound_machine)") {
+		t.Fatalf("load user prompt misses exact target: %q", user)
+	}
+	system := NodeLoadSystem(
+		&model.Methodology{ID: "strength", Description: "strength"},
+		false, false, false)
+	if !strings.Contains(system, "never invent a different load") ||
+		!strings.Contains(system, "calibration") {
+		t.Fatalf("load system prompt misses target rules: %q", system)
+	}
+}
