@@ -2467,6 +2467,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get genericAuthError => '出错了。请重试。';
 
   @override
+  String get registrationsDisabled => '注册已关闭。请使用现有账户登录。';
+
+  @override
   String get identitiesLoadError => '无法加载登录方式。';
 
   @override

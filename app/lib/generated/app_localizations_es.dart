@@ -2555,6 +2555,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get genericAuthError => 'Algo salió mal. Inténtalo de nuevo.';
 
   @override
+  String get registrationsDisabled =>
+      'El registro está cerrado. Inicia sesión con una cuenta existente.';
+
+  @override
   String get identitiesLoadError =>
       'No se pudieron cargar los métodos de inicio de sesión.';
 

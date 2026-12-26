@@ -46,7 +46,7 @@ class _AccountSectionState extends State<AccountSection> {
   Future<void> _load() async {
     setState(() => _loading = true);
     final provider = context.read<AuthProvider>();
-    await provider.loadEmailAuthConfig();
+    await provider.loadAuthConfig();
     if (!mounted) return;
     if (!provider.emailAuthEnabled) {
       // The email surface is gated off on the instance: the

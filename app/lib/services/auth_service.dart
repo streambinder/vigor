@@ -26,17 +26,32 @@ class AuthService {
     }
   }
 
-  /// Whether the email surface exists on this instance.
-  /// Fail-closed: an old backend without the endpoint, a
-  /// network error, or a malformed answer all read as disabled,
-  /// so the interface stays Google-only.
-  Future<bool> emailAuthEnabled() async {
+  /// The auth surface states of this instance. The email
+  /// surface fails closed: an old backend without the
+  /// endpoint, a network error, or a malformed answer all read
+  /// as disabled, so the interface stays Google-only.
+  /// Registrations read open when the field is missing or
+  /// malformed, so an older backend keeps the create-account
+  /// entry; the backend stays authoritative either way.
+  Future<GetAuthConfigResponse> authConfig() async {
     final response = await _apiService.get(ApiConfig.authConfigEndpoint);
-    if (!response.isSuccess || response.data == null) return false;
-    final value = response.data!['email_auth_enabled'];
-    if (value is! bool) return false;
-    return GetAuthConfigResponse.fromJson(response.data!).emailAuthEnabled;
+    if (!response.isSuccess || response.data == null) {
+      return GetAuthConfigResponse(
+        emailAuthEnabled: false,
+        registrationsEnabled: true,
+      );
+    }
+    final email = response.data!['email_auth_enabled'];
+    final registrations = response.data!['registrations_enabled'];
+    return GetAuthConfigResponse(
+      emailAuthEnabled: email is bool ? email : false,
+      registrationsEnabled: registrations is bool ? registrations : true,
+    );
   }
+
+  /// Whether the email surface exists on this instance.
+  Future<bool> emailAuthEnabled() async =>
+      (await authConfig()).emailAuthEnabled;
 
   /// Login with Google ID token
   /// Returns tokens on success, stores them securely

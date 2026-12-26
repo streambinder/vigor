@@ -22,14 +22,19 @@ class _FakeAuthProvider extends AuthProvider {
     : super(authService: AuthService(storageService: SecureStorageService()));
 
   bool emailEnabled = true;
+  bool registrations = true;
 
   @override
   bool get emailAuthEnabled => emailEnabled;
 
   @override
-  Future<void> loadEmailAuthConfig() async {}
+  bool get registrationsEnabled => registrations;
+
+  @override
+  Future<void> loadAuthConfig() async {}
 
   AuthFlowResult loginResult = AuthFlowResult.invalidCredentials;
+  AuthFlowResult registerResult = AuthFlowResult.ok;
   String? loginEmail;
   String? registeredEmail;
   String? registeredLanguage;
@@ -57,7 +62,7 @@ class _FakeAuthProvider extends AuthProvider {
   }) async {
     registeredEmail = email;
     registeredLanguage = language;
-    return AuthFlowResult.ok;
+    return registerResult;
   }
 
   @override
@@ -156,6 +161,32 @@ void main() {
     expect(find.text('Sign in with email'), findsNothing);
     expect(find.text('Create account'), findsNothing);
     expect(find.text('I have a link from an email'), findsNothing);
+  });
+
+  testWidgets('closed registrations hide create-account only', (tester) async {
+    provider.registrations = false;
+    await pump(tester, const AuthScreen());
+    expect(find.text('Create account'), findsNothing);
+    expect(find.text('Sign in with email'), findsOneWidget);
+    expect(find.text('I have a link from an email'), findsOneWidget);
+  });
+
+  testWidgets('closed registrations refusal is one clear message', (
+    tester,
+  ) async {
+    provider.registerResult = AuthFlowResult.registrationsDisabled;
+    await pump(tester, const AuthScreen());
+    await tester.tap(find.text('Create account'));
+    await tester.pump();
+    await enter(tester, 'Email', 'new@example.com');
+    await enter(tester, 'Password', 'long-enough-password');
+    await enter(tester, 'Confirm password', 'long-enough-password');
+    await tester.tap(find.text('Create account'));
+    await tester.pump();
+    expect(
+      find.text('Registrations are closed. Sign in with an existing account.'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('email login failure is one generic message', (tester) async {

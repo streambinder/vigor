@@ -16,6 +16,7 @@ import (
 	"github.com/streambinder/vigor/handler"
 	"github.com/streambinder/vigor/llm"
 	"github.com/streambinder/vigor/mail"
+	"github.com/streambinder/vigor/service"
 )
 
 func main() {
@@ -49,6 +50,18 @@ func main() {
 	if state.KillSwitchInvalid {
 		log.Error().Str("class", "mail_kill_switch_invalid").
 			Msg("MAIL_KILL_SWITCH holds an invalid value")
+	}
+
+	// Closed registrations refuse account creation only.
+	// Existing sign-in never depends on the variable, and an
+	// invalid value fails closed instead of reopening
+	// registrations on a typo.
+	switch {
+	case service.RegistrationsEnvInvalid():
+		log.Error().Str("class", "registrations_env_invalid").
+			Msg("REGISTRATIONS_ENABLED holds an invalid value; registrations are disabled")
+	case !service.RegistrationsEnabled():
+		log.Info().Msg("registrations are disabled")
 	}
 
 	if err := llm.ValidateInferenceStrategy(); err != nil {

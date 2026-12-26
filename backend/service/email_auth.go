@@ -341,8 +341,13 @@ func dispatchMail(cfg mail.Config, req sendRequest, mutate func(tx *gorm.DB) err
 // Register starts a pending registration and sends the
 // verification mail. The answer is generic for every address
 // state; only invalid input and missing mail configuration
-// return an error.
+// return an error. Closed registrations refuse before any
+// validation or lookup, so the refusal separates no address
+// state and sends no mail.
 func Register(email, password, language, clientIP string) error {
+	if !RegistrationsEnabled() {
+		return ErrRegistrationsDisabled
+	}
 	email = NormalizeEmail(email)
 	if !validEmail(email) {
 		return ErrInvalidEmail

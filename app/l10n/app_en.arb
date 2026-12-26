@@ -1137,6 +1137,7 @@
   "freshSignInRequired": "Sign in again, then set your password right away.",
   "passwordUpdated": "Password updated.",
   "genericAuthError": "Something went wrong. Try again.",
+  "registrationsDisabled": "Registrations are closed. Sign in with an existing account.",
   "identitiesLoadError": "Sign-in methods could not be loaded.",
   "retryAction": "Retry",
   "linkGoogleConfirmAction": "Link anyway"

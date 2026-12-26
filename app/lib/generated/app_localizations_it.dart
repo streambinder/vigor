@@ -2553,6 +2553,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get genericAuthError => 'Qualcosa è andato storto. Riprova.';
 
   @override
+  String get registrationsDisabled =>
+      'Le iscrizioni sono chiuse. Accedi con un account esistente.';
+
+  @override
   String get identitiesLoadError => 'Impossibile caricare i metodi di accesso.';
 
   @override

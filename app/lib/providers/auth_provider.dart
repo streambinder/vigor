@@ -21,6 +21,8 @@ class AuthProvider with ChangeNotifier {
   User? _currentUser;
   String? _errorMessage;
   bool _emailAuthEnabled = false;
+  bool _registrationsEnabled = true;
+  bool _registrationsDisabledError = false;
 
   /// event callback set by ServiceLocator after creation
   void Function(AppEvent)? emitEvent;
@@ -44,13 +46,25 @@ class AuthProvider with ChangeNotifier {
   /// interface is Google-only by default.
   bool get emailAuthEnabled => _emailAuthEnabled;
 
-  /// Refreshes [emailAuthEnabled] from the backend config.
-  /// Screens call it on entry, so turning the flag on reaches
-  /// an open app at the next screen.
-  Future<void> loadEmailAuthConfig() async {
-    final enabled = await _authService.emailAuthEnabled();
-    if (enabled != _emailAuthEnabled) {
-      _emailAuthEnabled = enabled;
+  /// Whether new accounts may register on this instance. True
+  /// until the config answer proves otherwise, so an older
+  /// backend keeps the create-account entry.
+  bool get registrationsEnabled => _registrationsEnabled;
+
+  /// Whether the last Google sign-in was refused because
+  /// registrations are closed. The screen renders the
+  /// localized message instead of the raw backend error.
+  bool get registrationsDisabledError => _registrationsDisabledError;
+
+  /// Refreshes the auth surface states from the backend
+  /// config. Screens call it on entry, so a changed state
+  /// reaches an open app at the next screen.
+  Future<void> loadAuthConfig() async {
+    final config = await _authService.authConfig();
+    if (config.emailAuthEnabled != _emailAuthEnabled ||
+        config.registrationsEnabled != _registrationsEnabled) {
+      _emailAuthEnabled = config.emailAuthEnabled;
+      _registrationsEnabled = config.registrationsEnabled;
       notifyListeners();
     }
   }
@@ -61,7 +75,7 @@ class AuthProvider with ChangeNotifier {
     _setState(AuthState.loading);
     _errorMessage = null;
     // The flag never blocks session restore or Google sign-in.
-    unawaited(loadEmailAuthConfig());
+    unawaited(loadAuthConfig());
 
     try {
       final hasTokens = await _authService.isAuthenticated();
@@ -94,6 +108,7 @@ class AuthProvider with ChangeNotifier {
   Future<bool> loginWithGoogle({required String idToken}) async {
     _setState(AuthState.loading);
     _errorMessage = null;
+    _registrationsDisabledError = false;
 
     try {
       // Clear any old tokens first to prevent nil UUID issues
@@ -130,6 +145,13 @@ class AuthProvider with ChangeNotifier {
           return false;
         }
       } else {
+        // A 403 is the closed-registrations refusal of a new
+        // account. Record the kind for the localized message
+        // and close the create-account entry right away.
+        _registrationsDisabledError = response.statusCode == 403;
+        if (_registrationsDisabledError) {
+          _registrationsEnabled = false;
+        }
         _errorMessage = response.error ?? 'Google login failed';
         _setState(AuthState.unauthenticated);
         AppLogger.error('[AuthProvider] login failed: $_errorMessage');
@@ -188,6 +210,11 @@ class AuthProvider with ChangeNotifier {
       password: password,
       language: language,
     );
+    if (response.statusCode == 403) {
+      _registrationsEnabled = false;
+      notifyListeners();
+      return AuthFlowResult.registrationsDisabled;
+    }
     return _mailResult(response.statusCode, response.isSuccess);
   }
 
@@ -432,6 +459,7 @@ enum AuthFlowResult {
   invalidLink,
   alreadyRegistered,
   freshSignInRequired,
+  registrationsDisabled,
   error,
 }
 

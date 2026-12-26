@@ -32,16 +32,33 @@ func emailAuthGate(c *fiber.Ctx) error {
 	return c.Next()
 }
 
+// registrationsGate refuses registration while registrations
+// are closed on this instance. It runs before the mail gate
+// on the register route, so closed registrations answer the
+// same 403 whether the mail surface is open or closed. The
+// service check behind it stays authoritative.
+func registrationsGate(c *fiber.Ctx) error {
+	if !service.RegistrationsEnabled() {
+		return c.Status(http.StatusForbidden).
+			JSON(fiber.Map{"error": "registrations are disabled"})
+	}
+	return c.Next()
+}
+
 // getAuthConfig tells the app whether the email surface
-// exists on this instance. It reports the derived mail state
-// only, never configuration values or completeness detail.
+// exists on this instance and whether new accounts may
+// register. It reports the derived states only, never
+// configuration values or completeness detail.
 func getAuthConfig(c *fiber.Ctx) error {
-	return c.JSON(dto.GetAuthConfigResponse{EmailAuthEnabled: mail.Enabled()})
+	return c.JSON(dto.GetAuthConfigResponse{
+		EmailAuthEnabled:     mail.Enabled(),
+		RegistrationsEnabled: service.RegistrationsEnabled(),
+	})
 }
 
 func initEmailAuth(app *fiber.App) {
 	app.Get("/auth/config", getAuthConfig)
-	app.Post("/register", emailAuthGate, postRegister)
+	app.Post("/register", registrationsGate, emailAuthGate, postRegister)
 	app.Post("/auth/email/resend", emailAuthGate, postResendVerification)
 	app.Post("/auth/email/verify", emailAuthGate, postVerifyEmail)
 	app.Post("/auth/password/reset", emailAuthGate, postResetRequest)
@@ -53,6 +70,9 @@ func initEmailAuth(app *fiber.App) {
 
 func mailErrorResponse(c *fiber.Ctx, err error) error {
 	switch {
+	case errors.Is(err, service.ErrRegistrationsDisabled):
+		return c.Status(http.StatusForbidden).
+			JSON(fiber.Map{"error": "registrations are disabled"})
 	case errors.Is(err, service.ErrInvalidEmail),
 		errors.Is(err, service.ErrInvalidPassword):
 		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "invalid request"})

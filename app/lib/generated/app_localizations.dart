@@ -4830,6 +4830,12 @@ abstract class AppLocalizations {
   /// **'Something went wrong. Try again.'**
   String get genericAuthError;
 
+  /// No description provided for @registrationsDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Registrations are closed. Sign in with an existing account.'**
+  String get registrationsDisabled;
+
   /// No description provided for @identitiesLoadError.
   ///
   /// In en, this message translates to:

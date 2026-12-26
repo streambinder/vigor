@@ -790,6 +790,7 @@
   "freshSignInRequired": "请重新登录，然后立即设置密码。",
   "passwordUpdated": "密码已更新。",
   "genericAuthError": "出错了。请重试。",
+  "registrationsDisabled": "注册已关闭。请使用现有账户登录。",
   "identitiesLoadError": "无法加载登录方式。",
   "retryAction": "重试",
   "linkGoogleConfirmAction": "仍要关联",

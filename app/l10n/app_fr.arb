@@ -790,6 +790,7 @@
   "freshSignInRequired": "Reconnectez-vous, puis définissez votre mot de passe aussitôt.",
   "passwordUpdated": "Mot de passe mis à jour.",
   "genericAuthError": "Une erreur est survenue. Réessayez.",
+  "registrationsDisabled": "Les inscriptions sont fermées. Connecte-toi avec un compte existant.",
   "identitiesLoadError": "Impossible de charger les méthodes de connexion.",
   "retryAction": "Réessayer",
   "linkGoogleConfirmAction": "Lier quand même",

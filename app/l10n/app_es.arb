@@ -790,6 +790,7 @@
   "freshSignInRequired": "Inicia sesión de nuevo y establece tu contraseña enseguida.",
   "passwordUpdated": "Contraseña actualizada.",
   "genericAuthError": "Algo salió mal. Inténtalo de nuevo.",
+  "registrationsDisabled": "El registro está cerrado. Inicia sesión con una cuenta existente.",
   "identitiesLoadError": "No se pudieron cargar los métodos de inicio de sesión.",
   "retryAction": "Reintentar",
   "linkGoogleConfirmAction": "Vincular igualmente",

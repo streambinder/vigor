@@ -42,7 +42,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _warmupCooldown = prefs.warmupCooldown;
     _useRecommendedDuration = prefs.useRecommendedDuration;
     _liveTimerNotification = prefs.liveTimerNotification;
-    context.read<AuthProvider>().loadEmailAuthConfig();
+    context.read<AuthProvider>().loadAuthConfig();
   }
 
   @override

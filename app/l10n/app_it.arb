@@ -843,6 +843,7 @@
   "freshSignInRequired": "Accedi di nuovo, poi imposta subito la password.",
   "passwordUpdated": "Password aggiornata.",
   "genericAuthError": "Qualcosa è andato storto. Riprova.",
+  "registrationsDisabled": "Le iscrizioni sono chiuse. Accedi con un account esistente.",
   "identitiesLoadError": "Impossibile caricare i metodi di accesso.",
   "retryAction": "Riprova",
   "linkGoogleConfirmAction": "Collega comunque"

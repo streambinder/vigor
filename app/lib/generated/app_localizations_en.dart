@@ -2530,6 +2530,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get genericAuthError => 'Something went wrong. Try again.';
 
   @override
+  String get registrationsDisabled =>
+      'Registrations are closed. Sign in with an existing account.';
+
+  @override
   String get identitiesLoadError => 'Sign-in methods could not be loaded.';
 
   @override

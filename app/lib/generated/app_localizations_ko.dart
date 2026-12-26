@@ -2478,6 +2478,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get genericAuthError => '문제가 발생했습니다. 다시 시도하세요.';
 
   @override
+  String get registrationsDisabled => '가입이 마감되었습니다. 기존 계정으로 로그인하세요.';
+
+  @override
   String get identitiesLoadError => '로그인 방법을 불러올 수 없습니다.';
 
   @override

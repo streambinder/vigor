@@ -2542,6 +2542,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get genericAuthError => 'Algo deu errado. Tente novamente.';
 
   @override
+  String get registrationsDisabled =>
+      'Os registos estão fechados. Entra com uma conta existente.';
+
+  @override
   String get identitiesLoadError =>
       'Não foi possível carregar os métodos de login.';
 
