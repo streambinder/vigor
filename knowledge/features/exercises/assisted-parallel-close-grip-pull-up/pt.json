@@ -1,11 +1,11 @@
 {
   "name": "Máquina de barra fixa pronada assistida (pegada fechada paralela)",
   "instructions": [
-    "Ajuste a máquina para o peso e a altura desejados.",
-    "Coloque as mãos nas barras paralelas com pegada fechada, palmas viradas uma para a outra.",
-    "Pendure-se nas barras em suspensão na barra com os braços totalmente estendidos e os pés fora do chão.",
-    "Contraia os músculos das costas e puxe o corpo para cima em direção às barras, puxando os cotovelos para baixo e para trás e mantendo-os junto ao corpo.",
-    "Continue puxando até que o queixo esteja acima das barras, faça uma pausa por um momento no topo, depois lentamente desça o corpo de volta à posição inicial."
+    "Selecione o peso de assistência: mais peso significa mais ajuda da plataforma.",
+    "Ajoelhe-se na plataforma acolchoada e segure as barras paralelas com as palmas voltadas uma para a outra.",
+    "Comece com os braços estendidos, o tronco ereto e os joelhos apoiados na plataforma.",
+    "Puxe o corpo para cima levando os cotovelos para baixo e para trás, perto das costelas.",
+    "Eleve o queixo acima das barras, pause e desça lentamente até estender os braços."
   ],
   "aliases": [
     "assistido paralelo fechado pegada puxada cima",
@@ -13,6 +13,6 @@
   ],
   "sourceHash": {
     "name": "4227866a30a7363bf837525adb4ffcf0290a62cb6c0bb442e9fd7867496a38c7",
-    "instructions": "31375b546d2680e8f55cc806fd19a7655ecf12b2987a6bde51f7b5cb6f91179e"
+    "instructions": "14de96109de06997d079933b5049d961f9712fa4b5ba427f8d76dfb93057aaeb"
   }
 }

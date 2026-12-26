@@ -1,11 +1,11 @@
 {
   "name": "Machine extension du dos",
   "instructions": [
-    "Réglez la machine selon votre taille et votre amplitude de mouvement.",
-    "Asseyez-vous le dos contre le coussin et les pieds bien calés, et placez les mains sur les poignées ou les barres de prise.",
-    "Engagez votre sangle abdominale, gardez le cou neutre et faites une charnière aux hanches pour vous pencher lentement en avant, en laissant le dos s'arrondir légèrement.",
-    "Marquez une pause un instant en position basse, en ressentant l'étirement dans le bas du dos.",
-    "En utilisant les muscles du dos, relevez lentement le torse jusqu'à la position de départ sans hyperextension, en contractant les fessiers en haut."
+    "Règle le siège et le coussin pour qu'il repose contre le haut du dos et choisis la charge.",
+    "Assieds-toi pieds calés, hanches sur le siège, mains sur les poignées ou croisées sur la poitrine.",
+    "Pars à la verticale, dos contre le coussin, nuque neutre.",
+    "Penche-toi lentement vers l'avant depuis les hanches, en laissant le coussin suivre ton dos, jusqu'à sentir l'étirement lombaire.",
+    "Pousse ton dos contre le coussin et reviens à la verticale en contractant les fessiers, sans dépasser la verticale."
   ],
   "aliases": [
     "dos extension machine",
@@ -14,6 +14,6 @@
   ],
   "sourceHash": {
     "name": "e13dfed6e08004eddcdcab49c43c1bd58565ec2c8408282f675bf0f417479866",
-    "instructions": "dca915f29fd41fd13220f4160d1f5f839a92d481c9e80451606862194effdba6"
+    "instructions": "0423cfc189bc274b9828a63383c35483ec8aab235b5abeb75c7932f76db1096c"
   }
 }

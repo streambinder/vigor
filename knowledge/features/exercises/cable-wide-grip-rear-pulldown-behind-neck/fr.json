@@ -1,17 +1,15 @@
 {
   "name": "Tirage vertical arrière à la poulie prise large derrière la nuque",
   "instructions": [
-    "Réglez la poulie de sorte que la barre de tirage soit au-dessus de la tête.",
-    "Asseyez-vous sur l'assise et saisissez la barre en prise large en pronation.",
-    "Gardez le dos droit et la poitrine sortie en vous penchant légèrement en arrière.",
-    "Tirez la barre vers le bas jusqu'au haut des pectoraux, en serrant les omoplates ensemble.",
-    "Faites une pause en bas et contractez fort les grands dorsaux, puis relâchez lentement la barre vers le haut jusqu'à la position de départ."
+    "Assieds-toi à la machine de tirage, cuisses sous les coussins, pieds à plat au sol.",
+    "Saisis la barre en prise pronation large, bien plus large que les épaules.",
+    "Assieds-toi droit, poitrine levée, tête légèrement en avant, pour que la barre passe derrière la nuque.",
+    "Tire la barre vers le bas derrière la nuque jusqu'au haut du dos, coudes vers le bas et l'extérieur.",
+    "Marque une pause barre aux trapèzes, puis relâche-la lentement au-dessus de la tête jusqu'aux bras tendus."
   ],
-  "aliases": [
-    "poulie large prise arrière tirage vertical derrière cou"
-  ],
+  "aliases": ["poulie large prise arrière tirage vertical derrière cou"],
   "sourceHash": {
     "name": "b9bf4bb733a86ad08ea182c485f0be111b35c0da9322c1dbf2f6a483b6a357d4",
-    "instructions": "689580ecb0ba2ee831ae818c73557eeb0b19312b8cd93838f14c41f7526231a7"
+    "instructions": "7be5ee90eaffd32feffe87f844527911ab7937d8c8bbbea541980635a0ca5c7a"
   }
 }

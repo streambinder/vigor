@@ -1,17 +1,15 @@
 {
   "name": "Puxada alta atrás da nuca com pegada afastada na polia",
   "instructions": [
-    "Ajuste a máquina de polia para que a barra de puxada fique acima da cabeça.",
-    "Sente-se no assento e segure a barra com pegada afastada por cima.",
-    "Mantenha as costas retas e o peito alto ao inclinar-se levemente para trás.",
-    "Puxe a barra para baixo em direção ao peitoral superior, contraindo as escápulas juntas.",
-    "Faça uma pausa na parte inferior e contraia os dorsais, depois solte lentamente a barra de volta para cima até a posição inicial."
+    "Sente-se na máquina de puxada com as coxas sob as almofadas e os pés planos no chão.",
+    "Segure a barra com pegada pronada larga, bem mais larga que os ombros.",
+    "Sente-se ereto com o peito levantado e a cabeça levemente à frente, para a barra passar atrás do pescoço.",
+    "Puxe a barra para baixo atrás do pescoço até a parte alta das costas, levando os cotovelos para baixo e para fora.",
+    "Pause com a barra nos trapézios e solte-a lentamente acima da cabeça até estender os braços."
   ],
-  "aliases": [
-    "cabo aberto pegada posterior puxada atrás pescoço"
-  ],
+  "aliases": ["cabo aberto pegada posterior puxada atrás pescoço"],
   "sourceHash": {
     "name": "b9bf4bb733a86ad08ea182c485f0be111b35c0da9322c1dbf2f6a483b6a357d4",
-    "instructions": "689580ecb0ba2ee831ae818c73557eeb0b19312b8cd93838f14c41f7526231a7"
+    "instructions": "7be5ee90eaffd32feffe87f844527911ab7937d8c8bbbea541980635a0ca5c7a"
   }
 }

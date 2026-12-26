@@ -1,11 +1,11 @@
 {
   "name": "Macchina per estensione della schiena",
   "instructions": [
-    "Regola la macchina in base alla tua corporatura e all'ampiezza di movimento.",
-    "Siediti con la schiena contro il cuscinetto e i piedi bloccati, e metti le mani sulle maniglie o sulle barre di presa.",
-    "Attiva il core, mantieni il collo neutro e fletti le anche per inclinarti lentamente in avanti, lasciando che la schiena si arrotondi leggermente.",
-    "Fermati per un momento nella posizione più bassa, sentendo l'allungamento nella parte bassa della schiena.",
-    "Usando i muscoli della schiena, solleva lentamente il busto fino alla posizione iniziale senza iperestendere, contraendo i glutei in alto."
+    "Regola sedile e cuscinetto in modo che il cuscinetto appoggi sulla parte alta della schiena e seleziona il peso.",
+    "Siediti con i piedi bloccati, le anche sul sedile e le mani sulle maniglie o incrociate sul petto.",
+    "Parti in posizione eretta con la schiena contro il cuscinetto e il collo neutro.",
+    "Inclinati lentamente in avanti dalle anche, lasciando che il cuscinetto segua la schiena, fino a sentire l'allungamento nella zona lombare.",
+    "Spingi la schiena contro il cuscinetto e torna in posizione eretta, contraendo i glutei senza andare oltre la verticale."
   ],
   "aliases": [
     "schiena estensione macchina",
@@ -14,6 +14,6 @@
   ],
   "sourceHash": {
     "name": "e13dfed6e08004eddcdcab49c43c1bd58565ec2c8408282f675bf0f417479866",
-    "instructions": "dca915f29fd41fd13220f4160d1f5f839a92d481c9e80451606862194effdba6"
+    "instructions": "0423cfc189bc274b9828a63383c35483ec8aab235b5abeb75c7932f76db1096c"
   }
 }

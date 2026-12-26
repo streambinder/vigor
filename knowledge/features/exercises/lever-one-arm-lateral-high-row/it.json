@@ -1,11 +1,11 @@
 {
   "name": "Macchina per rematore alto (un braccio)",
   "instructions": [
-    "Regola l'altezza del sedile e posizionati di fronte alla macchina.",
-    "Afferra la maniglia con una mano e mantieni la schiena dritta e il petto alto.",
-    "Tira la maniglia verso il corpo, mantenendo il gomito vicino al fianco.",
-    "Contrai i muscoli del dorso e le scapole in alto nel movimento.",
-    "Rilascia lentamente la maniglia per tornare alla posizione di partenza, controllando il ritorno."
+    "Regola sedile e cuscinetto in modo che il petto appoggi sul cuscinetto e i piedi siano piatti sulla pedana.",
+    "Afferra la maniglia con una mano e distendi il braccio in alto e in avanti, con il petto sul cuscinetto.",
+    "Tira la maniglia in basso e indietro verso le costole, portando il gomito in basso accanto al busto.",
+    "Fai una pausa e contrai dorsale e scapola in basso.",
+    "Distendi lentamente il braccio alla partenza, completa la serie, poi cambia lato."
   ],
   "aliases": [
     "macchina un braccio laterale alto rematore",
@@ -13,6 +13,6 @@
   ],
   "sourceHash": {
     "name": "cb7d2e74cde64a436aaae0d02dbc7fd62b033f7b11cba7882146217941f89275",
-    "instructions": "8e64324a77ed9e928825fbd830cb6408d6c7becee6fa83cb0555634bbb600ab5"
+    "instructions": "45af66964cf5a651f42bb64d9abd6ba07a1d77bdbe9c2ba2914cbb12f5c46a56"
   }
 }

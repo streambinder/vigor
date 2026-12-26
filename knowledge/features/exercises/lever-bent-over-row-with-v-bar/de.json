@@ -1,10 +1,10 @@
 {
   "name": "Rudermaschine mit Brustauflage (V-Griff)",
   "instructions": [
-    "Stelle die Sitzhöhe ein und positioniere dich mit Blick zur Maschine.",
-    "Greife den V-Griff mit Obergriff, beuge dich mit flachem, geradem Rücken und leicht gebeugten Knien nach vorne.",
-    "Ziehe den V-Griff zu deinem Bauch und drücke deine Schulterblätter zusammen.",
-    "Pausiere kurz an der oberen Position der Bewegung, dann lasse das Gewicht langsam zurück zur Startposition."
+    "Stelle Sitz und Brustpolster so ein, dass die Brust vollständig am Polster liegt und die Füße flach auf der Fußplatte stehen.",
+    "Greife die V-Stange mit beiden Händen und lasse die Arme nach vorne gestreckt, Brust am Polster.",
+    "Ziehe die V-Stange zu den unteren Rippen, indem du die Ellbogen nach hinten führst und die Schulterblätter zusammenziehst.",
+    "Halte mit der Stange am Oberkörper inne und strecke die Arme langsam, ohne die Brust vom Polster zu heben."
   ],
   "aliases": [
     "Maschine gebeugt Rudern v Stange",
@@ -12,6 +12,6 @@
   ],
   "sourceHash": {
     "name": "2ea2c2b18e68cbdc46db2d78b333966bbb56f7f204666f386054fc9b6a9f6d8c",
-    "instructions": "ffb65798c5fabe223002bc3cf0be2b03f560f10563b5f4b8012b76b935c3e406"
+    "instructions": "5b241b36208848a61a917c0e54c8b1a5a9224fda782950d5368ec9d7347390fc"
   }
 }

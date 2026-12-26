@@ -1,11 +1,11 @@
 {
   "name": "Rückenstrecken-Maschine",
   "instructions": [
-    "Stelle die Maschine auf deine Körpergröße und deinen Bewegungsumfang ein.",
-    "Setze dich mit dem Rücken gegen das Polster und gesicherten Füßen hin und lege deine Hände an die Griffe oder Haltestangen.",
-    "Spanne deine Körpermitte an, halte deinen Nacken neutral und beuge dich aus der Hüfte langsam nach vorne, wobei dein Rücken sich leicht rundet.",
-    "Halte kurz in der untersten Position inne und spüre die Dehnung in deinem unteren Rücken.",
-    "Hebe deinen Oberkörper mit deinen Rückenmuskeln langsam in die Ausgangsposition zurück, ohne zu überstrecken, und spanne oben deine Glutes an."
+    "Stelle Sitz und Rückenpolster so ein, dass das Polster am oberen Rücken anliegt, und wähle das Gewicht.",
+    "Sitze mit gesicherten Füßen, Hüften auf dem Sitz und den Händen an den Griffen oder vor der Brust gekreuzt.",
+    "Beginne aufrecht mit dem Rücken am Polster und neutralem Nacken.",
+    "Neige dich langsam aus den Hüften nach vorne, das Polster folgt deinem Rücken, bis du eine Dehnung im unteren Rücken spürst.",
+    "Drücke den Rücken in das Polster und richte den Oberkörper wieder auf, spanne die Gesäßmuskeln an, ohne über die Senkrechte zu lehnen."
   ],
   "aliases": [
     "Rücken Streckung Maschine",
@@ -14,6 +14,6 @@
   ],
   "sourceHash": {
     "name": "e13dfed6e08004eddcdcab49c43c1bd58565ec2c8408282f675bf0f417479866",
-    "instructions": "dca915f29fd41fd13220f4160d1f5f839a92d481c9e80451606862194effdba6"
+    "instructions": "0423cfc189bc274b9828a63383c35483ec8aab235b5abeb75c7932f76db1096c"
   }
 }

@@ -1,12 +1,12 @@
 {
   "name": "Machine à mollets assis",
   "instructions": [
-    "Réglez l'assise de la machine de façon à ce que vos épaules soient alignées avec le coussin du levier.",
-    "Placez les orteils sur la partie inférieure de la plateforme et positionnez vos genoux sous le coussin du levier.",
-    "Saisissez les poignées sur les côtés de l'assise pour la stabilité.",
-    "Poussez le coussin du levier vers le bas en étendant vos chevilles, en levant les talons aussi haut que possible.",
-    "Faites une pause en haut, puis descendez lentement les talons jusqu'à la position de départ.",
-    "Répétez pour le nombre de répétitions souhaité."
+    "Règle le siège pour que le coussin repose sur le bas des cuisses, juste au-dessus des genoux.",
+    "Assieds-toi avant-pieds sur le bord de la plateforme, talons hors du bord, coussin fixé sur les cuisses.",
+    "Saisis les poignées sur les côtés et libère le levier de sécurité si la machine en a un.",
+    "Monte les talons le plus haut possible en étendant les chevilles, en soulevant le coussin avec les cuisses.",
+    "Marque une pause en haut et contracte les mollets.",
+    "Descends lentement les talons sous le bord de la plateforme jusqu'à l'étirement complet."
   ],
   "aliases": [
     "machine assis mollet élévation",
@@ -18,6 +18,6 @@
   ],
   "sourceHash": {
     "name": "15d6ccd54112b41d5ffa8f7d7922719cf5f12b69b45437d8b411d02da5c13e8b",
-    "instructions": "50825f7e04ab65b690ddc96f24ac2a4139722925049621c64c6f012befc04569"
+    "instructions": "44334bc14cea4098ebb22774706d074ef29f6a29badad3de4e5a257532d1ede9"
   }
 }

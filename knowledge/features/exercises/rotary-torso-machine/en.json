@@ -11,10 +11,10 @@
   "primaryMuscles": ["core"],
   "secondaryMuscles": [],
   "instructions": [
-    "Sit in machine with chest against pad",
-    "Rotate torso to one side against resistance",
-    "Control the rotation",
-    "Return and rotate to other side"
+    "Sit in the machine with your chest against the fixed pad, knees secured, and hands on the handles.",
+    "Keep your upper body still and facing forward.",
+    "Rotate your hips and knees to one side against the resistance, squeezing your obliques.",
+    "Return slowly to the center, then rotate to the other side."
   ],
   "difficulty": 30,
   "is_mobility": false,

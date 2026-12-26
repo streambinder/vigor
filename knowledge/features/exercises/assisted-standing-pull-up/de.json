@@ -1,16 +1,16 @@
 {
   "name": "Maschine für unterstützte Klimmzüge (stehend)",
   "instructions": [
-    "Stelle die Maschine auf deine gewünschten Gewichts- und Höheneinstellungen ein.",
-    "Stehe mit deinen Füßen schulterbreit auseinander mit Blick zur Maschine.",
-    "Greife die Griffe mit einem Obergriff, etwas weiter als schulterbreit auseinander.",
-    "Spanne deine Lats und deinen Bizeps an und ziehe dich zu den Griffen hoch, wobei du deine Ellenbogen nach unten und hinten ziehst.",
-    "Mache oben eine Pause für einen Moment und spanne deine Rückenmuskeln an.",
-    "Senke dich langsam zurück in die Startposition ab."
+    "Wähle das Unterstützungsgewicht: Mehr Gewicht bedeutet mehr Hilfe von der Plattform.",
+    "Stelle dich auf die Plattform vor der Maschine und greife die Griffe im Obergriff, etwas weiter als schulterbreit.",
+    "Beginne mit gestreckten Armen, aufrechtem Oberkörper und den Füßen auf der Plattform.",
+    "Ziehe den Körper nach oben, indem du die Ellbogen nach unten und hinten führst, die Beine gestreckt.",
+    "Heb das Kinn über die Griffe und halte oben inne.",
+    "Senke dich langsam bis zu gestreckten Armen, die Füße bleiben auf der Plattform."
   ],
   "aliases": ["unterstützt stehend Zug hoch", "Unterstützter Klimmzug stehend"],
   "sourceHash": {
     "name": "09ac38837bf38695a1646dd0fee7f02361bd0e964677e6a6747db5e635ba0232",
-    "instructions": "4f72a25ff2e14e010e9f0c0e94115f36a2a06e385ed8a2cb867fae004bb50e59"
+    "instructions": "b1108cafd7ffe9086823d8f05e9afdff120ad90139a90e2f56a402644daa41e6"
   }
 }

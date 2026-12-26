@@ -1,12 +1,12 @@
 {
   "name": "Máquina de crunch abdominal (sentado)",
   "instructions": [
-    "Ajusta la altura del asiento y la posición de la almohadilla para el pecho para mayor comodidad.",
-    "Siéntate en la máquina con la espalda contra la almohadilla para el pecho y los pies planos en el suelo.",
-    "Agarra los agarres o las barras laterales para mayor estabilidad.",
-    "Activa tus abdominales e inclínate lentamente hacia atrás, permitiendo que la almohadilla para el pecho se mueva contigo.",
-    "Pausa un momento en la máxima contracción, sintiendo la tensión en tus abdominales.",
-    "Exhala mientras vuelves lentamente a la posición inicial, contrayendo tus abdominales y levantándote de nuevo."
+    "Ajusta el asiento para que la almohadilla quede contra la parte alta del pecho y selecciona el peso.",
+    "Siéntate con la espalda contra el respaldo, los pies planos en el suelo y la almohadilla frente al pecho.",
+    "Agarra las asas junto a la almohadilla y mantén las caderas quietas en el asiento.",
+    "Exhala y flexiona el tronco hacia adelante, llevando las costillas hacia la pelvis y empujando la almohadilla hacia abajo y adelante.",
+    "Haz una pausa en la flexión máxima y aprieta los abdominales.",
+    "Inhala y vuelve lentamente a la posición erguida, resistiendo la almohadilla en el regreso."
   ],
   "aliases": [
     "máquina sentado crunch",
@@ -15,6 +15,6 @@
   ],
   "sourceHash": {
     "name": "5d68cfd356abc8e5b8a00480fa3e580eeac392a7fe7bd9dea1a17b86e48c515b",
-    "instructions": "93678d840892fa3c6d24f6483f0ba158ec6d3cc4401c2917ff614e4c6716730f"
+    "instructions": "0e0e1c14cbe6c095309bcd99e61de76dc06e39eb47ac63154fc3407228349cd4"
   }
 }

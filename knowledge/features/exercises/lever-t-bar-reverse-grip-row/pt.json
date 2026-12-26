@@ -1,12 +1,12 @@
 {
   "name": "Máquina de remada cavalinho (pegada invertida)",
   "instructions": [
-    "Ajuste a altura do assento e a posição da plataforma para os pés na máquina de alavanca.",
-    "Sente-se na máquina com o peito contra a almofada e os pés planos na plataforma.",
-    "Segure as manoplas com pegada por cima, um pouco mais afastadas do que na largura dos ombros.",
-    "Mantenha as costas retas, o peito alto e contraia o core.",
-    "Puxe as manoplas em direção ao peitoral, contraindo as escápulas uma contra a outra.",
-    "Faça uma pausa por um momento no topo, depois solte lentamente e estenda os braços de volta à posição inicial."
+    "Ajuste o assento e a almofada para que o peito apoie nela e os pés fiquem planos na plataforma.",
+    "Segure as alças com pegada supinada, palmas para cima, na largura dos ombros.",
+    "Deixe os braços estendidos à frente com o peito na almofada e as costas planas.",
+    "Puxe as alças em direção às costelas baixas, levando os cotovelos para trás perto do corpo.",
+    "Pause e junte as escápulas no topo.",
+    "Estenda os braços lentamente ao início sem tirar o peito da almofada."
   ],
   "aliases": [
     "máquina t barra inverso pegada remada",
@@ -16,6 +16,6 @@
   ],
   "sourceHash": {
     "name": "c78f9a894ba38de2071b4205ac6754b921ad17c6e1070b461ad641c712a3a4aa",
-    "instructions": "33214004ada65f6623ae3fec75ca56c128875b429f287cf99e6a228078c1dc9e"
+    "instructions": "2fcc2317d0c634dc441dd9d21ac5e82aa3afdd58ed0798fba11eb3d27db5f5b7"
   }
 }

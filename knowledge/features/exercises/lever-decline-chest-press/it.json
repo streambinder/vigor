@@ -1,12 +1,12 @@
 {
   "name": "Chest press declinata alla macchina",
   "instructions": [
-    "Regola l'altezza del sedile e lo schienale della macchina a leva in una posizione comoda.",
-    "Siediti sulla macchina con la schiena contro lo schienale, le scapole retratte e i piedi piatti sul pavimento.",
-    "Afferra le maniglie con una presa prona, mani leggermente più larghe della larghezza spalle.",
-    "Spingi con il petto per spingere le maniglie in avanti e lontano dal corpo finché le braccia sono completamente distese.",
-    "Abbassa lentamente le maniglie verso il petto, mantenendo i gomiti leggermente flessi.",
-    "Fai una pausa per un momento nella posizione bassa, poi spingi le maniglie tornando alla posizione di partenza."
+    "Regola il sedile in modo che le maniglie siano all'altezza della parte bassa del petto con la schiena contro il cuscinetto.",
+    "Siediti con la schiena contro lo schienale, i piedi piatti sul pavimento e le scapole addotte.",
+    "Afferra le maniglie con presa prona, mani poco più larghe delle spalle.",
+    "Spingi le maniglie in avanti e leggermente in basso con la parte bassa del petto, fino a braccia tese.",
+    "Fai una pausa a braccia tese senza bloccare forte i gomiti.",
+    "Riporta lentamente le maniglie verso la parte bassa del petto, con i gomiti appena piegati."
   ],
   "aliases": [
     "macchina declinato petto spinta",
@@ -14,6 +14,6 @@
   ],
   "sourceHash": {
     "name": "7834852590c5dfde830aec0dbae01ffb0102d39ac0c6339fce7a291aacab462e",
-    "instructions": "a7f1625467a133452d8bfa243f68318a7a341ae78b40ab33ff6666c6f04c2b10"
+    "instructions": "73cc2c26a0ef244d33df8c7114b956716f1714bdb0ca72655c3777b5a6d2b355"
   }
 }

@@ -1,12 +1,12 @@
 {
   "name": "Macchina per trazione alla sbarra assistita (trazione supina)",
   "instructions": [
-    "Regola la macchina a leva al livello di resistenza desiderato.",
-    "Stai in piedi sulla piattaforma poggiapiedi e afferra le maniglie con una presa supina, leggermente più larga della larghezza spalle.",
-    "Inizia da un dead hang con le braccia completamente distese, mantenendo il corpo dritto.",
-    "Attiva i muscoli del dorso e tira il corpo verso l'alto verso le maniglie, guidando con il petto.",
-    "Continua a tirare finché il mento è sopra le maniglie.",
-    "Fai una pausa per un momento nella posizione alta, poi controlla la discesa abbassando lentamente il corpo tornando alla posizione di partenza."
+    "Seleziona il peso di assistenza: più peso significa più aiuto dalla piattaforma.",
+    "Inginocchiati sulla piattaforma imbottita e afferra le maniglie con presa supina, circa alla larghezza delle spalle.",
+    "Parti con le braccia tese, il busto eretto e le ginocchia appoggiate sulla piattaforma.",
+    "Tira il corpo verso l'alto portando i gomiti in basso e indietro, con il petto in avanti.",
+    "Solleva il mento sopra le maniglie e fai una pausa in alto.",
+    "Scendi lentamente fino a braccia tese."
   ],
   "aliases": [
     "macchina assistito mento su",
@@ -16,6 +16,6 @@
   ],
   "sourceHash": {
     "name": "9572673f2a26570e018a43d67242918adbb1e3587d1075ad909a9cc24e7b51c5",
-    "instructions": "7bbbb9cda8af32ae4010a7e48fe363d6b976f1afa6e0a3b657baaf4551e1439b"
+    "instructions": "29bd1e4ff228c1b35d585a919f71f88e6d0b21f3bd554eae805d33afcf975ba0"
   }
 }

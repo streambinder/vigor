@@ -1,12 +1,12 @@
 {
   "name": "Abdominal-Crunch-Maschine (sitzend)",
   "instructions": [
-    "Stelle die Sitzhöhe und die Position des Brustpolsters für mehr Komfort ein.",
-    "Setze dich auf die Maschine mit deinem Rücken gegen das Brustpolster und deinen Füßen flach auf dem Boden.",
-    "Greife die Griffe oder die Seitenstangen für Stabilität.",
-    "Spanne deine Abs an und lehne dich langsam zurück, wobei du das Brustpolster mit dir bewegen lässt.",
-    "Mache eine Pause für einen Moment bei maximaler Kontraktion und spüre die Spannung in deinen Abs.",
-    "Atme aus, während du langsam zur Startposition zurückkehrst, deine Abs kontrahierst und dich wieder hochziehst."
+    "Stelle den Sitz so ein, dass das Brustpolster am oberen Brustkorb anliegt, und wähle das Gewicht.",
+    "Sitze mit dem Rücken an der Lehne, die Füße flach auf dem Boden und das Polster vor der Brust.",
+    "Greife die Griffe neben dem Polster und halte die Hüften still auf dem Sitz.",
+    "Atme aus und beuge den Oberkörper nach vorne, bringe die Rippen zum Becken und drücke das Polster nach unten und vorne.",
+    "Halte in der tiefsten Beugung inne und spanne die Bauchmuskeln an.",
+    "Atme ein und kehre langsam in die aufrechte Position zurück, gegen den Widerstand des Polsters."
   ],
   "aliases": [
     "Maschine sitzend Crunch",
@@ -15,6 +15,6 @@
   ],
   "sourceHash": {
     "name": "5d68cfd356abc8e5b8a00480fa3e580eeac392a7fe7bd9dea1a17b86e48c515b",
-    "instructions": "93678d840892fa3c6d24f6483f0ba158ec6d3cc4401c2917ff614e4c6716730f"
+    "instructions": "0e0e1c14cbe6c095309bcd99e61de76dc06e39eb47ac63154fc3407228349cd4"
   }
 }

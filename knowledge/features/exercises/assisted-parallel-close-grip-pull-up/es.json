@@ -1,11 +1,11 @@
 {
   "name": "Máquina de dominada asistida (agarre cerrado paralelo)",
   "instructions": [
-    "Ajusta la máquina al peso y la altura deseados.",
-    "Coloca las manos en las barras paralelas con un agarre cerrado, palmas enfrentadas.",
-    "Cuélgate de las barras en un cuelgue con los brazos totalmente extendidos y los pies fuera del suelo.",
-    "Activa los músculos de la espalda y tira del cuerpo hacia arriba hacia las barras, llevando los codos hacia abajo y hacia atrás y manteniéndolos cerca del cuerpo.",
-    "Sigue tirando hasta que la barbilla esté por encima de las barras, haz una pausa un momento en la parte superior, luego baja lentamente el cuerpo de vuelta a la posición inicial."
+    "Selecciona el peso de asistencia: más peso significa más ayuda de la plataforma.",
+    "Arrodíllate en la plataforma acolchada y agarra las barras paralelas con las palmas enfrentadas.",
+    "Empieza con los brazos extendidos, el tronco erguido y las rodillas apoyadas en la plataforma.",
+    "Tira del cuerpo hacia arriba llevando los codos hacia abajo y atrás, cerca de las costillas.",
+    "Sube la barbilla por encima de las barras, haz una pausa y baja lentamente hasta extender los brazos."
   ],
   "aliases": [
     "asistido paralelo cerrado agarre jalón arriba",
@@ -13,6 +13,6 @@
   ],
   "sourceHash": {
     "name": "4227866a30a7363bf837525adb4ffcf0290a62cb6c0bb442e9fd7867496a38c7",
-    "instructions": "31375b546d2680e8f55cc806fd19a7655ecf12b2987a6bde51f7b5cb6f91179e"
+    "instructions": "14de96109de06997d079933b5049d961f9712fa4b5ba427f8d76dfb93057aaeb"
   }
 }

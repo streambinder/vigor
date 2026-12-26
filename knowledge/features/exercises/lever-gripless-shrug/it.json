@@ -1,14 +1,14 @@
 {
   "name": "Macchina per scrollate (senza presa)",
   "instructions": [
-    "Regola l'altezza del sedile e posizionati sulla macchina a leva.",
-    "Afferra le maniglie con i palmi rivolti verso l'interno e le braccia completamente distese.",
-    "Mantenendo la schiena dritta, espira e solleva le spalle dritto verso l'alto il più possibile senza ruotarle.",
-    "Mantieni la contrazione per un breve momento, poi inspira e abbassa lentamente le spalle per tornare alla posizione di partenza."
+    "Stai in piedi nella macchina con i cuscinetti appoggiati sulle spalle e le braccia rilassate ai lati, senza afferrare nulla.",
+    "Stai eretto con i piedi sotto le anche e il collo neutro.",
+    "Solleva le spalle dritte verso le orecchie contro i cuscinetti, senza ruotarle e senza piegare i gomiti.",
+    "Fai una pausa in alto, poi abbassa lentamente le spalle alla partenza."
   ],
   "sourceHash": {
     "name": "fce68ec1ddc6a561374974c287478c052f282af4c46bedbf6ca1028847f9c154",
-    "instructions": "51c368baab554330efe494a2147939ac7560812e105150faa09a5348dcc9593c"
+    "instructions": "181b7af51825a1a161de3c3e3f04d192092ce918559309b07548325573d1d042"
   },
   "aliases": ["Scrollata senza presa a leva"]
 }

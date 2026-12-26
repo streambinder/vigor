@@ -1,12 +1,12 @@
 {
   "name": "Máquina de elevación de gemelos sentado",
   "instructions": [
-    "Ajusta el asiento de la máquina de modo que tus hombros estén alineados con la almohadilla de la palanca.",
-    "Coloca los dedos de los pies en la parte inferior de la plataforma y posiciona tus rodillas debajo de la almohadilla de la palanca.",
-    "Agarra los agarres a los lados del asiento para mayor estabilidad.",
-    "Presiona la almohadilla de la palanca hacia abajo extendiendo tus tobillos, levantando los talones lo más alto posible.",
-    "Pausa en la parte superior, luego baja lentamente los talones de vuelta a la posición inicial.",
-    "Repite el número de repeticiones deseado."
+    "Ajusta el asiento para que la almohadilla apoye en la parte baja de los muslos, justo sobre las rodillas.",
+    "Siéntate con las puntas de los pies en el borde de la plataforma y los talones fuera, almohadilla sujeta sobre los muslos.",
+    "Agarra las asas a los lados y suelta la palanca de seguridad si la máquina la tiene.",
+    "Eleva los talones lo más posible extendiendo los tobillos, levantando la almohadilla con los muslos.",
+    "Haz una pausa arriba y aprieta las pantorrillas.",
+    "Baja los talones lentamente bajo el borde de la plataforma hasta el estiramiento completo."
   ],
   "aliases": [
     "máquina sentado pantorrilla elevación",
@@ -18,6 +18,6 @@
   ],
   "sourceHash": {
     "name": "15d6ccd54112b41d5ffa8f7d7922719cf5f12b69b45437d8b411d02da5c13e8b",
-    "instructions": "50825f7e04ab65b690ddc96f24ac2a4139722925049621c64c6f012befc04569"
+    "instructions": "44334bc14cea4098ebb22774706d074ef29f6a29badad3de4e5a257532d1ede9"
   }
 }

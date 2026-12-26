@@ -1,11 +1,11 @@
 {
   "name": "Máquina de mergulho sentado (pegada por cima)",
   "instructions": [
-    "Ajuste a máquina na altura apropriada e fixe seu corpo em posição.",
-    "Segure as manoplas com uma pegada por cima e posicione seu corpo de modo que seus braços estejam totalmente estendidos.",
-    "Desça seu corpo em um movimento controlado dobrando os cotovelos, mantendo a parte superior dos braços junto ao corpo e os cotovelos direcionados para trás.",
-    "Continue descendo até que a parte superior dos seus braços esteja paralelo ao chão.",
-    "Faça uma pausa por um momento, depois empurre seu corpo de volta à posição inicial estendendo os cotovelos."
+    "Sente-se na máquina de mergulho com as costas na almofada, os pés planos no chão e o cinto ou a almofada de coxas presos se houver.",
+    "Segure as alças junto aos quadris com pegada pronada, cotovelos flexionados e junto às costelas.",
+    "Empurre as alças para baixo estendendo os cotovelos, com o tronco ereto e parado.",
+    "Pause com os braços estendidos e contraia os tríceps.",
+    "Deixe as alças subirem lentamente até flexionar de novo os cotovelos, sem encolher os ombros."
   ],
   "aliases": [
     "máquina pronada tríceps mergulho",
@@ -13,6 +13,6 @@
   ],
   "sourceHash": {
     "name": "e635c00688a0caa534cdf2e3c01f4e9d8278c1811f22b895f59d6350b02ff542",
-    "instructions": "2c88ccb524f480222a9fa1d87f9129a16da138871efb2cdd357c2fe203577df8"
+    "instructions": "a3b68a9050737d673df56a8d65762a89b8dddf2bef097bb53a73a7dc0b441869"
   }
 }

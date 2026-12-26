@@ -1,10 +1,10 @@
 {
   "name": "Macchina per rematore con appoggio sul petto (barra a V)",
   "instructions": [
-    "Regola l'altezza del sedile e posizionati rivolto verso la macchina.",
-    "Afferra la barra a V con una presa prona, flettendo in avanti con la schiena piana e dritta e le ginocchia leggermente flesse.",
-    "Tira la barra a V verso l'addome, stringendo le scapole.",
-    "Fai una pausa per un momento nella posizione alta del movimento, poi rilascia lentamente il peso tornando alla posizione di partenza."
+    "Regola sedile e cuscinetto in modo che il petto appoggi del tutto sul cuscinetto e i piedi siano piatti sulla pedana.",
+    "Afferra la barra a V con entrambe le mani e lascia le braccia tese in avanti, con il petto sul cuscinetto.",
+    "Tira la barra a V verso le costole basse, portando i gomiti indietro e stringendo le scapole.",
+    "Fai una pausa con la barra al busto, poi distendi lentamente le braccia senza staccare il petto dal cuscinetto."
   ],
   "aliases": [
     "macchina piegato rematore v sbarra",
@@ -12,6 +12,6 @@
   ],
   "sourceHash": {
     "name": "2ea2c2b18e68cbdc46db2d78b333966bbb56f7f204666f386054fc9b6a9f6d8c",
-    "instructions": "ffb65798c5fabe223002bc3cf0be2b03f560f10563b5f4b8012b76b935c3e406"
+    "instructions": "5b241b36208848a61a917c0e54c8b1a5a9224fda782950d5368ec9d7347390fc"
   }
 }

@@ -11,10 +11,10 @@
   "primaryMuscles": ["chest"],
   "secondaryMuscles": ["shoulders"],
   "instructions": [
-    "Adjust the seat height and position yourself on the machine with your feet flat on the ground and your shoulder blades retracted.",
-    "Grasp the handles with an overhand grip and position your hands at chest level.",
-    "Press through your chest and push the handles forward until your arms are fully extended, keeping your elbows slightly bent.",
-    "Pause for a moment, then slowly bring the handles back towards your chest, maintaining control throughout the movement."
+    "Stand in the machine with your back or chest against the support pad as fitted, feet staggered or shoulder width apart for balance.",
+    "Grip the handles at chest height with an overhand grip and retract your shoulder blades.",
+    "Press the handles forward through your chest until your arms are extended, keeping your torso still.",
+    "Return the handles slowly toward your chest under control."
   ],
   "difficulty": 35,
   "is_mobility": false,

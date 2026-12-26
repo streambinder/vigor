@@ -1,11 +1,11 @@
 {
   "name": "Macchina per trazione alla sbarra assistita",
   "instructions": [
-    "Regola la macchina alle impostazioni di peso e altezza desiderate.",
-    "Afferra le maniglie con presa prona, leggermente più larga della larghezza spalle.",
-    "Appenditi in dead hang con le braccia completamente distese, le spalle attive e i piedi sollevati dal pavimento.",
-    "Attiva i muscoli del dorso e tira il corpo verso le maniglie, tirando i gomiti in basso e indietro vicino al corpo finché il mento è sopra le maniglie.",
-    "Fai una pausa per un momento in alto, poi abbassa lentamente il corpo con controllo completo tornando alla posizione di partenza."
+    "Seleziona il peso di assistenza: più peso significa più aiuto dalla piattaforma.",
+    "Inginocchiati sulla piattaforma imbottita e afferra le maniglie con presa prona, poco più larghe delle spalle.",
+    "Parti con le braccia tese, il busto eretto e le ginocchia appoggiate sulla piattaforma.",
+    "Tira il corpo verso l'alto portando i gomiti in basso e indietro, finché il mento supera le maniglie.",
+    "Fai una pausa in alto, poi scendi lentamente fino a braccia tese."
   ],
   "aliases": [
     "assistito trazione su",
@@ -15,6 +15,6 @@
   ],
   "sourceHash": {
     "name": "1d14958b72fa19a8529815792031d245f48b5bea61d175039e47d0f24bc4cf67",
-    "instructions": "7c434e781260372788766bdd94402213a950178674b7162fed5ac55d23fb53ab"
+    "instructions": "6277fc1b7745a578945d85a5fafcaaee41fc777a72ad9f9a4ca188af25520f9b"
   }
 }

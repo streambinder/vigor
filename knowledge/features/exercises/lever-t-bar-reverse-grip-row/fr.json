@@ -1,12 +1,12 @@
 {
   "name": "Machine de rowing T-bar (prise inversée)",
   "instructions": [
-    "Réglez la hauteur de l'assise et la position de la plateforme pour les pieds sur la machine à levier.",
-    "Asseyez-vous sur la machine avec les pectoraux contre le coussin et les pieds à plat sur la plateforme.",
-    "Saisissez les poignées avec une prise en pronation, légèrement plus écartés à largeur d'épaules.",
-    "Gardez le dos droit, les pectoraux bien droits et engagez la sangle abdominale.",
-    "Tirez les poignées vers les pectoraux, en contractant fort les omoplates l'une contre l'autre.",
-    "Faites une pause un instant au sommet, puis relâchez lentement et tendez les bras jusqu'à la position de départ."
+    "Règle le siège et le coussin pour que la poitrine repose contre le coussin, pieds à plat sur la plateforme.",
+    "Saisis les poignées en prise supination, paumes vers le haut, à largeur d'épaules.",
+    "Laisse les bras tendus devant, poitrine contre le coussin, dos plat.",
+    "Tire les poignées vers les côtes basses en amenant les coudes en arrière, près du corps.",
+    "Marque une pause et serre les omoplates en haut.",
+    "Tends lentement les bras au départ sans décoller la poitrine du coussin."
   ],
   "aliases": [
     "machine t barre inversé prise tirage",
@@ -16,6 +16,6 @@
   ],
   "sourceHash": {
     "name": "c78f9a894ba38de2071b4205ac6754b921ad17c6e1070b461ad641c712a3a4aa",
-    "instructions": "33214004ada65f6623ae3fec75ca56c128875b429f287cf99e6a228078c1dc9e"
+    "instructions": "2fcc2317d0c634dc441dd9d21ac5e82aa3afdd58ed0798fba11eb3d27db5f5b7"
   }
 }

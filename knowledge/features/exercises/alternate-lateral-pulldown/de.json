@@ -1,17 +1,15 @@
 {
   "name": "Alternate Lateral Pulldown",
   "instructions": [
-    "Sitze am Kabelzug mit geradem Rücken und flachen Füßen auf dem Boden.",
-    "Greife die Griffe mit Obergriff, etwas weiter als schulterbreit auseinander.",
-    "Lehne dich leicht zurück und ziehe die Griffe zu deiner oberen Brust, drücke deine Schulterblätter zusammen.",
-    "Mache unten eine Pause und spanne deine Lats an.",
-    "Lasse die Griffe langsam zurück zur Startposition los."
+    "Sitze an der Zugmaschine mit den Oberschenkeln unter den Polstern und den Füßen flach auf dem Boden.",
+    "Greife je einen Griff in jeder Hand im Neutralgriff, Arme über dem Kopf gestreckt.",
+    "Lehne dich leicht zurück, hebe die Brust und halte den Oberkörper still.",
+    "Ziehe einen Griff zur oberen Brust, indem du den Ellbogen nach unten und hinten führst, der andere Arm bleibt gestreckt.",
+    "Führe den Griff langsam zurück und ziehe dann die andere Seite, wechsle die Arme bei jeder Wiederholung."
   ],
-  "aliases": [
-    "abwechselnd seitlich Latzug"
-  ],
+  "aliases": ["abwechselnd seitlich Latzug"],
   "sourceHash": {
     "name": "b74ed503eb6cae678c0479216b18d97abd9436920d2132da56ef7a197584c4e4",
-    "instructions": "87f1c01947c9497c8f471e8a210d20c36b15de485bc920b0a00cb7ce0068ec9c"
+    "instructions": "a9491b19471a77ad7256be5c8b2c25dfbba493a84aa362f5cb602dcc19b32de6"
   }
 }

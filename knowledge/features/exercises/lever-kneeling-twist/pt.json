@@ -1,16 +1,16 @@
 {
   "name": "Máquina de rotação de tronco (torção ajoelhado)",
   "instructions": [
-    "Ajuste a altura do assento e posicione-se na máquina com os joelhos apoiados nas almofadas e a parte superior do corpo voltada para frente",
-    "Segure as manoplas ou as laterais da máquina para estabilidade",
-    "Mantendo o core contraído, gire o tronco para um lado o máximo que for confortável",
-    "Faça uma pausa por um momento, depois volte lentamente à posição inicial",
-    "Repita a torção para o lado oposto",
-    "Continue alternando os lados pelo número desejado de repetições"
+    "Ajoelhe-se na plataforma giratória com os joelhos nas almofadas, de frente para as alças fixas.",
+    "Segure as alças e mantenha a parte alta do corpo voltada para a frente e parada.",
+    "Contraia o core e gire os joelhos e os quadris para um lado contra a resistência.",
+    "Pause no fim da rotação, sentindo o trabalho dos oblíquos.",
+    "Volte lentamente ao centro com controle.",
+    "Gire para o outro lado e continue alternando."
   ],
   "aliases": ["máquina ajoelhado rotação", "Torção ajoelhado na alavanca"],
   "sourceHash": {
     "name": "f3fdbc04b9f7ea4dcb8ee2bbf4790b5f055e3a84e8daf7a5d330c7268f640664",
-    "instructions": "e889be0e637bed3f34e4511f38343826fb496e66caa5e95b1079c4b292688e68"
+    "instructions": "9418c1332d515e4ee15ba2eca3a882f1358e2b10d01a093733727e959af34c7c"
   }
 }

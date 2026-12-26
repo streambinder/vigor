@@ -1,17 +1,15 @@
 {
   "name": "Jalón de pie en polea (con cuerda)",
   "instructions": [
-    "Coloca una cuerda en la máquina de polea en el ajuste más alto.",
-    "Ponte de pie frente a la máquina con los pies a la anchura de los hombros y agarra la cuerda con agarre prono, palmas hacia abajo.",
-    "Mantén la espalda recta y el core activado durante todo el ejercicio.",
-    "Tira de la cuerda hacia abajo hacia los muslos, apretando los bíceps.",
-    "Haz una pausa por un momento abajo, apretando los dorsales, luego suelta lentamente la cuerda de vuelta hacia arriba."
+    "Engancha una cuerda a la polea alta y ponte de pie frente a la máquina, pies al ancho de los hombros.",
+    "Agarra los extremos de la cuerda con las palmas enfrentadas y retrocede hasta extender los brazos sobre la cabeza.",
+    "Flexiona ligeramente las caderas con la espalda plana y mantén los codos apenas flexionados.",
+    "Tira de la cuerda hacia abajo en arco hasta los muslos, con los brazos casi extendidos, apretando los dorsales.",
+    "Haz una pausa en los muslos y deja subir la cuerda lentamente sobre la cabeza hasta el estiramiento completo."
   ],
-  "aliases": [
-    "polea de pie jalón cuerda"
-  ],
+  "aliases": ["polea de pie jalón cuerda"],
   "sourceHash": {
     "name": "9d1a023fb5a47dacd043ad48eaf9ba5d12656bd2a81f8ef6874838d5b9561e4f",
-    "instructions": "e3e2e4b58524c73c6974b2e8d29f54eb7f463836ac9f1a49ac808009d404ddd5"
+    "instructions": "100df09798d6faf5b6f34b9f33c74aeb0489d539b5cb63da61e4915503ff3fba"
   }
 }

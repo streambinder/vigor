@@ -1,12 +1,12 @@
 {
   "name": "Macchina calf raise da seduto",
   "instructions": [
-    "Regola il sedile della macchina in modo che le spalle siano allineate con il cuscinetto della leva.",
-    "Posiziona le punte dei piedi sulla parte inferiore della pedana e le ginocchia sotto il cuscinetto della leva.",
-    "Afferra le maniglie ai lati del sedile per la stabilità.",
-    "Premi il cuscinetto della leva verso il basso estendendo le caviglie, sollevando i talloni il più in alto possibile.",
-    "Fai una pausa in alto, quindi abbassa lentamente i talloni fino alla posizione di partenza.",
-    "Ripeti per il numero di ripetizioni desiderato."
+    "Regola il sedile in modo che il cuscinetto appoggi sulla parte bassa delle cosce, appena sopra le ginocchia.",
+    "Siediti con gli avampiedi sul bordo della piattaforma e i talloni fuori, cuscinetto fissato sulle cosce.",
+    "Afferra le maniglie ai lati e rilascia la leva di sicurezza se la macchina ne ha una.",
+    "Solleva i talloni il più possibile estendendo le caviglie, alzando il cuscinetto con le cosce.",
+    "Fai una pausa in alto e contrai i polpacci.",
+    "Abbassa lentamente i talloni sotto il bordo della piattaforma fino al massimo allungamento."
   ],
   "aliases": [
     "macchina seduto polpaccio alzata",
@@ -18,6 +18,6 @@
   ],
   "sourceHash": {
     "name": "15d6ccd54112b41d5ffa8f7d7922719cf5f12b69b45437d8b411d02da5c13e8b",
-    "instructions": "50825f7e04ab65b690ddc96f24ac2a4139722925049621c64c6f012befc04569"
+    "instructions": "44334bc14cea4098ebb22774706d074ef29f6a29badad3de4e5a257532d1ede9"
   }
 }

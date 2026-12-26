@@ -1,15 +1,15 @@
 {
   "name": "Máquina de extensão de quadril",
   "instructions": [
-    "Ajuste a máquina ao seu corpo e sente-se nela com as costas contra o encosto",
-    "Coloque os pés nos apoios para os pés e segure as manoplas para estabilidade",
-    "Contraia os glúteos e os posteriores de coxa, depois empurre contra os apoios para os pés para estender os quadris e elevar as pernas para trás",
-    "Faça uma pausa por um momento no topo, depois abaixe lentamente as pernas de volta à posição inicial",
-    "Repita pelo número desejado de repetições"
+    "Fique de pé de frente para a máquina com os quadris na almofada de apoio e segure as alças.",
+    "Coloque um pé na plataforma e a parte posterior da outra coxa no rolo, com a perna estendida atrás.",
+    "Mantenha o tronco parado e o joelho quase estendido.",
+    "Empurre o rolo para trás estendendo o quadril e contraindo o glúteo, sem arquear a lombar.",
+    "Volte lentamente ao início, termine a série e troque de perna."
   ],
   "sourceHash": {
     "name": "2fbf2f9652c0fcab8c4d103f5cf45295e65a3a9b2e8edf77a903835a07301166",
-    "instructions": "31951c02d007c48e66803908fc36cac74b77859ccfcff113ee861500f7ed4d84"
+    "instructions": "53bd0f86c8bc5e935f5d72d4d41eba9388304e9ac583ba8bfb6466ad72c91d43"
   },
   "aliases": ["Extensão de quadril na alavanca V. 2"]
 }

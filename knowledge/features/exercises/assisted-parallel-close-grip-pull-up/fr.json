@@ -1,11 +1,11 @@
 {
   "name": "Machine à traction assistée (prise serrée parallèle)",
   "instructions": [
-    "Réglez la machine au poids et à la hauteur souhaités.",
-    "Placez vos mains sur les barres parallèles en prise serrée, paumes face à face.",
-    "Suspendez-vous aux barres en dead hang avec vos bras complètement tendus et vos pieds décollés du sol.",
-    "Engagez vos muscles du dos et tirez votre corps vers le haut vers les barres, en tirant vos coudes vers le bas et en arrière et en les gardant près du corps.",
-    "Continuez à tirer jusqu'à ce que votre menton soit au-dessus des barres, faites une pause un instant en haut, puis descendez lentement votre corps pour revenir à la position de départ."
+    "Choisis la charge d'assistance : plus elle est lourde, plus la plateforme aide.",
+    "Agenouille-toi sur la plateforme rembourrée et saisis les barres parallèles, paumes face à face.",
+    "Pars bras tendus, buste droit, genoux appuyés sur la plateforme.",
+    "Tire le corps vers le haut en amenant les coudes vers le bas et l'arrière, près des côtes.",
+    "Monte le menton au-dessus des barres, marque une pause, puis descends lentement jusqu'aux bras tendus."
   ],
   "aliases": [
     "assisté parallèle serré prise traction haut",
@@ -13,6 +13,6 @@
   ],
   "sourceHash": {
     "name": "4227866a30a7363bf837525adb4ffcf0290a62cb6c0bb442e9fd7867496a38c7",
-    "instructions": "31375b546d2680e8f55cc806fd19a7655ecf12b2987a6bde51f7b5cb6f91179e"
+    "instructions": "14de96109de06997d079933b5049d961f9712fa4b5ba427f8d76dfb93057aaeb"
   }
 }

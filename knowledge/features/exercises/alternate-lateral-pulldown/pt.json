@@ -1,17 +1,15 @@
 {
   "name": "Puxada alta lateral alternada",
   "instructions": [
-    "Sente-se na máquina de polia com as costas retas e os pés apoiados no chão.",
-    "Segure as manoplas com pegada por cima, um pouco mais afastadas do que a largura dos ombros.",
-    "Incline-se levemente para trás e puxe as manoplas até o peitoral superior, contraindo as escápulas uma em direção à outra.",
-    "Faça uma pausa na parte inferior e contraia os dorsais.",
-    "Solte lentamente as manoplas de volta à posição inicial."
+    "Sente-se na máquina de puxada com as coxas sob as almofadas e os pés planos no chão.",
+    "Segure uma alça em cada mão com pegada neutra, braços estendidos acima da cabeça.",
+    "Incline-se levemente para trás, levante o peito e mantenha o tronco parado.",
+    "Puxe uma alça até a parte alta do peito, levando o cotovelo para baixo e para trás, enquanto o outro braço fica estendido.",
+    "Retorne essa alça lentamente e puxe o outro lado, alternando os braços a cada repetição."
   ],
-  "aliases": [
-    "alternado lateral puxada"
-  ],
+  "aliases": ["alternado lateral puxada"],
   "sourceHash": {
     "name": "b74ed503eb6cae678c0479216b18d97abd9436920d2132da56ef7a197584c4e4",
-    "instructions": "87f1c01947c9497c8f471e8a210d20c36b15de485bc920b0a00cb7ce0068ec9c"
+    "instructions": "a9491b19471a77ad7256be5c8b2c25dfbba493a84aa362f5cb602dcc19b32de6"
   }
 }

@@ -1,12 +1,12 @@
 {
   "name": "Máquina de barra fixa pronada assistida (em pé)",
   "instructions": [
-    "Ajuste a máquina para o peso e a altura desejados.",
-    "Fique em pé de frente para a máquina com os pés afastados na largura dos ombros.",
-    "Segure as manoplas com pegada por cima, um pouco mais afastadas na largura dos ombros.",
-    "Contraia os dorsais e os bíceps e puxe-se para cima em direção às manoplas, puxando os cotovelos para baixo e para trás.",
-    "Faça uma pausa por um momento no topo, contraindo os músculos das costas.",
-    "Abaixe-se lentamente de volta à posição inicial."
+    "Selecione o peso de assistência: mais peso significa mais ajuda da plataforma.",
+    "Suba na plataforma de frente para a máquina e segure as alças com pegada pronada, um pouco mais larga que os ombros.",
+    "Comece com os braços estendidos, o tronco ereto e os pés apoiados na plataforma.",
+    "Puxe o corpo para cima levando os cotovelos para baixo e para trás, com as pernas estendidas.",
+    "Eleve o queixo acima das alças e pause no topo.",
+    "Desça lentamente até estender os braços, mantendo os pés na plataforma."
   ],
   "aliases": [
     "assistido em pé puxada cima",
@@ -14,6 +14,6 @@
   ],
   "sourceHash": {
     "name": "09ac38837bf38695a1646dd0fee7f02361bd0e964677e6a6747db5e635ba0232",
-    "instructions": "4f72a25ff2e14e010e9f0c0e94115f36a2a06e385ed8a2cb867fae004bb50e59"
+    "instructions": "b1108cafd7ffe9086823d8f05e9afdff120ad90139a90e2f56a402644daa41e6"
   }
 }

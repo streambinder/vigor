@@ -1,16 +1,16 @@
 {
   "name": "Macchina rotazione busto (twist in ginocchio)",
   "instructions": [
-    "Regola l'altezza del sedile e posizionati sulla macchina con le ginocchia appoggiate sui cuscinetti e la parte superiore del corpo rivolta in avanti",
-    "Afferra le maniglie o i lati della macchina per la stabilità",
-    "Mantenendo il core contratto, ruota il busto da un lato il più possibile comodamente",
-    "Pausa per un momento, poi torna lentamente alla posizione di partenza",
-    "Ripeti la rotazione dal lato opposto",
-    "Continua alternando i lati per il numero di ripetizioni desiderato"
+    "Inginocchiati sulla piattaforma rotante con le ginocchia sui cuscinetti, di fronte alle maniglie fisse.",
+    "Afferra le maniglie e tieni la parte alta del corpo rivolta in avanti e ferma.",
+    "Contrai il core e ruota ginocchia e anche da un lato contro la resistenza.",
+    "Fai una pausa a fine rotazione, sentendo il lavoro degli obliqui.",
+    "Torna lentamente al centro con controllo.",
+    "Ruota dall'altro lato e continua alternando."
   ],
   "aliases": ["macchina in ginocchio torsione", "Twist in ginocchio a leva"],
   "sourceHash": {
     "name": "f3fdbc04b9f7ea4dcb8ee2bbf4790b5f055e3a84e8daf7a5d330c7268f640664",
-    "instructions": "e889be0e637bed3f34e4511f38343826fb496e66caa5e95b1079c4b292688e68"
+    "instructions": "9418c1332d515e4ee15ba2eca3a882f1358e2b10d01a093733727e959af34c7c"
   }
 }

@@ -1,11 +1,11 @@
 {
   "name": "Máquina de Extensão Lombar",
   "instructions": [
-    "Ajuste a máquina ao seu tamanho corporal e à amplitude de movimento.",
-    "Sente-se com as costas contra a almofada e os pés presos, e coloque as mãos nas alças ou barras de pegada.",
-    "Ative o core, mantenha o pescoço neutro e dobre pelo quadril para se inclinar lentamente para a frente, permitindo que as costas arredondem levemente.",
-    "Pause por um momento na posição mais baixa, sentindo o alongamento na lombar.",
-    "Usando os músculos das costas, levante lentamente o tronco de volta à posição inicial sem hiperextender, contraindo os glúteos no topo."
+    "Ajuste o assento e a almofada para que ela apoie na parte alta das costas e selecione o peso.",
+    "Sente-se com os pés presos, os quadris no assento e as mãos nas alças ou cruzadas no peito.",
+    "Comece ereto com as costas na almofada e o pescoço neutro.",
+    "Incline-se lentamente para a frente a partir dos quadris, deixando a almofada acompanhar as costas, até sentir o alongamento lombar.",
+    "Empurre as costas contra a almofada e volte à posição ereta, contraindo os glúteos sem passar da vertical."
   ],
   "aliases": [
     "costas extensão máquina",
@@ -14,6 +14,6 @@
   ],
   "sourceHash": {
     "name": "e13dfed6e08004eddcdcab49c43c1bd58565ec2c8408282f675bf0f417479866",
-    "instructions": "dca915f29fd41fd13220f4160d1f5f839a92d481c9e80451606862194effdba6"
+    "instructions": "0423cfc189bc274b9828a63383c35483ec8aab235b5abeb75c7932f76db1096c"
   }
 }

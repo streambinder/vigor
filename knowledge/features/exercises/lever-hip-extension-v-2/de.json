@@ -1,15 +1,15 @@
 {
   "name": "Hüftstreckmaschine",
   "instructions": [
-    "Stelle die Maschine auf deinen Körper ein und setze dich darauf, mit deinem Rücken gegen die Rückenlehne",
-    "Stelle deine Füße auf die Fußstützen und greife die Griffe für Stabilität",
-    "Spanne deine Glutes und Hamstrings an und drücke dann gegen die Fußstützen, um deine Hüften zu strecken und deine Beine nach hinten zu heben",
-    "Halte einen Moment oben inne und senke deine Beine dann langsam in die Startposition",
-    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+    "Stelle dich vor die Maschine, Hüften am Stützpolster, und greife die Griffe.",
+    "Stelle einen Fuß auf die Plattform und die Rückseite des anderen Oberschenkels an die Rolle, Bein hinter dir gestreckt.",
+    "Halte den Oberkörper still und das Knie fast gestreckt.",
+    "Drücke die Rolle nach hinten, indem du die Hüfte streckst und den Gesäßmuskel anspannst, ohne den unteren Rücken zu überstrecken.",
+    "Kehre langsam zum Start zurück, beende den Satz und wechsle das Bein."
   ],
   "sourceHash": {
     "name": "2fbf2f9652c0fcab8c4d103f5cf45295e65a3a9b2e8edf77a903835a07301166",
-    "instructions": "31951c02d007c48e66803908fc36cac74b77859ccfcff113ee861500f7ed4d84"
+    "instructions": "53bd0f86c8bc5e935f5d72d4d41eba9388304e9ac583ba8bfb6466ad72c91d43"
   },
   "aliases": ["Hüftstreckung an der Hebelmaschine V. 2"]
 }

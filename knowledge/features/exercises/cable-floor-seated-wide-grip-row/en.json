@@ -11,12 +11,12 @@
   "primaryMuscles": ["back"],
   "secondaryMuscles": ["arms"],
   "instructions": [
-    "Sit on the floor with your legs extended and your back straight.",
-    "Attach a cable handle to a low pulley and position the cable machine behind you.",
-    "Grasp the handle with a wide overhand grip, palms facing down.",
-    "Lean back slightly, keeping your back straight and your chest tall and lifted.",
-    "Pull the handle towards your waist, squeezing your shoulder blades together.",
-    "Pause for a moment at the top, then control the return as you slowly release the handle to the starting position."
+    "Sit on the floor facing the low pulley with your legs extended and your feet braced against the machine.",
+    "Grip the wide bar with an overhand grip, palms down, hands wider than shoulder width.",
+    "Sit tall with a flat back and your arms extended toward the pulley in front of you.",
+    "Pull the bar toward your lower chest, driving your elbows back and out.",
+    "Pause and squeeze your shoulder blades together.",
+    "Extend your arms slowly back toward the pulley under control."
   ],
   "difficulty": 45,
   "is_mobility": false,

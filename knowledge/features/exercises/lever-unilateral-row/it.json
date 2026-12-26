@@ -1,14 +1,14 @@
 {
   "name": "Macchina per rematore da seduto (unilaterale)",
   "instructions": [
-    "Regola l'altezza del sedile e posizionati di fronte alla macchina.",
-    "Afferra le maniglie con presa prona, mantieni la schiena dritta e il petto alto.",
-    "Tira le maniglie verso il corpo, contraendo le scapole avvicinandole.",
-    "Fai una pausa per un momento al picco del movimento, poi rilascia lentamente e distendi le braccia alla posizione di partenza, controllando il ritorno."
+    "Regola sedile e cuscinetto in modo che il petto appoggi sul cuscinetto e i piedi siano piatti sulle pedane.",
+    "Afferra una maniglia con una mano e distendi il braccio in avanti, con il petto sul cuscinetto; appoggia l'altra mano sul cuscinetto o sulla coscia.",
+    "Tira la maniglia verso le costole, portando il gomito dritto indietro e stringendo la scapola.",
+    "Fai una pausa al busto, distendi lentamente il braccio, completa la serie, poi cambia lato."
   ],
   "sourceHash": {
     "name": "1177d743a053133f398ff4fa3fcd59d1ffd5e64a8fd9d326421f47d21c146799",
-    "instructions": "c218c96a0c2c031bd28c46e018e1412e176a8c1a527e444f47de5eb21a165577"
+    "instructions": "66ef328e9e0197233da130c87d16b0f645af9b334afd800e83794ec3a919dbbb"
   },
   "aliases": ["Rematore unilaterale alla macchina a leva"]
 }

@@ -1,14 +1,14 @@
 {
   "name": "Máquina de encogimiento de hombros (sin agarre)",
   "instructions": [
-    "Ajusta la altura del asiento y colócate en la máquina de palanca.",
-    "Agarra los agarres con las palmas hacia dentro y los brazos totalmente extendido.",
-    "Mantén la espalda recta, exhala y eleva los hombros directamente hacia arriba lo más alto posible sin girarlos.",
-    "Mantén la contracción por un breve momento, luego inhala y baja lentamente los hombros de vuelta a la posición inicial."
+    "Ponte de pie en la máquina con las almohadillas apoyadas sobre los hombros y los brazos relajados a los lados, sin agarrar nada.",
+    "Mantente erguido con los pies bajo las caderas y el cuello neutro.",
+    "Encoge los hombros rectos hacia las orejas contra las almohadillas, sin girarlos ni flexionar los codos.",
+    "Haz una pausa arriba y baja los hombros lentamente al inicio."
   ],
   "sourceHash": {
     "name": "fce68ec1ddc6a561374974c287478c052f282af4c46bedbf6ca1028847f9c154",
-    "instructions": "51c368baab554330efe494a2147939ac7560812e105150faa09a5348dcc9593c"
+    "instructions": "181b7af51825a1a161de3c3e3f04d192092ce918559309b07548325573d1d042"
   },
   "aliases": ["Encogimiento de hombros sin agarre en máquina de palanca"]
 }

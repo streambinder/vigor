@@ -1,11 +1,11 @@
 {
   "name": "Sitzende Dip-Maschine (Obergriff)",
   "instructions": [
-    "Stelle die Maschine auf die passende Höhe ein und sichere deinen Körper in Position.",
-    "Greife die Griffe im Obergriff und positioniere deinen Körper so, dass deine Arme vollständig gestreckt sind.",
-    "Senke deinen Körper in einer kontrollierten Bewegung ab, indem du deine Ellenbogen beugst, wobei du deine Oberarme eng seitlich am Körper hältst und deine Ellenbogen nach hinten führen.",
-    "Senke dich weiter ab, bis deine Oberarme parallel zum Boden sind.",
-    "Mache eine Pause für einen Moment und drücke dich dann durch Strecken deiner Ellenbogen zurück in die Startposition."
+    "Sitze an der Dip-Maschine mit dem Rücken am Polster, Füße flach auf dem Boden, Gurt oder Oberschenkelpolster gesichert, falls vorhanden.",
+    "Greife die Griffe neben den Hüften im Obergriff, Ellbogen gebeugt und eng an den Rippen.",
+    "Drücke die Griffe nach unten, indem du die Ellbogen streckst, Oberkörper aufrecht und still.",
+    "Halte mit gestreckten Armen inne und spanne die Trizeps an.",
+    "Lasse die Griffe langsam steigen, bis die Ellbogen wieder gebeugt sind, ohne die Schultern zu heben."
   ],
   "aliases": [
     "Maschine Obergriff Trizeps Dip",
@@ -13,6 +13,6 @@
   ],
   "sourceHash": {
     "name": "e635c00688a0caa534cdf2e3c01f4e9d8278c1811f22b895f59d6350b02ff542",
-    "instructions": "2c88ccb524f480222a9fa1d87f9129a16da138871efb2cdd357c2fe203577df8"
+    "instructions": "a3b68a9050737d673df56a8d65762a89b8dddf2bef097bb53a73a7dc0b441869"
   }
 }

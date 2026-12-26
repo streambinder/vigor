@@ -1,12 +1,12 @@
 {
   "name": "Torso-Rotationsmaschine (kniende Drehung)",
   "instructions": [
-    "Stelle die Sitzhöhe ein und positioniere dich an der Maschine mit deinen Knien auf den Polstern und deinem Oberkörper nach vorne gerichtet",
-    "Greife die Griffe oder die Seiten der Maschine für Stabilität",
-    "Halte deinen Core angespannt und drehe deinen Oberkörper so weit wie bequem möglich zu einer Seite",
-    "Halte einen Moment inne und kehre dann langsam zur Startposition zurück",
-    "Wiederhole die Drehung zur gegenüberliegenden Seite",
-    "Wechsle weiterhin die Seiten für die gewünschte Anzahl an Wiederholungen"
+    "Knie dich auf die drehbare Plattform, Knie auf den Polstern, vor den festen Griffen.",
+    "Greife die Griffe und halte den Oberkörper nach vorne gerichtet und still.",
+    "Spanne die Körpermitte an und drehe Knie und Hüften gegen den Widerstand zu einer Seite.",
+    "Halte am Ende der Drehung inne und spüre die Arbeit der schrägen Bauchmuskeln.",
+    "Kehre langsam und kontrolliert zur Mitte zurück.",
+    "Drehe zur anderen Seite und wechsle weiter ab."
   ],
   "aliases": [
     "Maschine kniend Drehung",
@@ -14,6 +14,6 @@
   ],
   "sourceHash": {
     "name": "f3fdbc04b9f7ea4dcb8ee2bbf4790b5f055e3a84e8daf7a5d330c7268f640664",
-    "instructions": "e889be0e637bed3f34e4511f38343826fb496e66caa5e95b1079c4b292688e68"
+    "instructions": "9418c1332d515e4ee15ba2eca3a882f1358e2b10d01a093733727e959af34c7c"
   }
 }

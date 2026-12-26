@@ -1,12 +1,12 @@
 {
   "name": "Máquina de press de pecho declinado",
   "instructions": [
-    "Ajusta la altura del asiento y el respaldo de la máquina de palanca a una posición cómoda.",
-    "Siéntate en la máquina con la espalda contra el respaldo, los omóplatos retraídos y los pies planos en el suelo.",
-    "Agarra los agarres con agarre prono, las manos ligeramente más anchas que a la anchura de los hombros.",
-    "Empuja con el pecho para llevar los agarres hacia adelante y lejos del cuerpo hasta que los brazos queden totalmente extendidos.",
-    "Baja lentamente los agarres de vuelta hacia el pecho, manteniendo los codos ligeramente flexionados.",
-    "Haz una pausa de un momento en la posición inferior, luego empuja los agarres de vuelta a la posición inicial."
+    "Ajusta el asiento para que las asas queden a la altura de la parte baja del pecho con la espalda contra la almohadilla.",
+    "Siéntate con la espalda contra el respaldo, los pies planos en el suelo y los omóplatos retraídos.",
+    "Agarra las asas con agarre prono, manos algo más anchas que los hombros.",
+    "Empuja las asas hacia adelante y ligeramente hacia abajo con la parte baja del pecho hasta extender los brazos.",
+    "Haz una pausa con los brazos extendidos sin bloquear fuerte los codos.",
+    "Baja las asas lentamente hacia la parte baja del pecho, con los codos apenas flexionados."
   ],
   "aliases": [
     "máquina declinado pecho press",
@@ -14,6 +14,6 @@
   ],
   "sourceHash": {
     "name": "7834852590c5dfde830aec0dbae01ffb0102d39ac0c6339fce7a291aacab462e",
-    "instructions": "a7f1625467a133452d8bfa243f68318a7a341ae78b40ab33ff6666c6f04c2b10"
+    "instructions": "73cc2c26a0ef244d33df8c7114b956716f1714bdb0ca72655c3777b5a6d2b355"
   }
 }

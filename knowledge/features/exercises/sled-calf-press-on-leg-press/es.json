@@ -1,10 +1,10 @@
 {
   "name": "Prensa de piernas (press de gemelos)",
   "instructions": [
-    "Ajusta el asiento para que las rodillas estén ligeramente flexionadas cuando los pies estén en el trineo, manteniendo la zona lumbar contra la almohadilla.",
-    "Coloca los pies a la anchura de los hombros en el trineo, con los dedos de los pies apuntando hacia adelante.",
-    "Suelta los agarres de seguridad y empuja el trineo extendiendo las rodillas y los tobillos, sin bloquear completamente las rodillas arriba.",
-    "Haz una pausa un momento arriba, luego baja lentamente el trineo flexionando las rodillas y los tobillos."
+    "Siéntate en la prensa de piernas con la espalda contra la almohadilla y las puntas de los pies en el borde inferior de la plataforma, talones fuera.",
+    "Empuja el trineo hasta que las piernas queden casi extendidas y mantenlo ahí con las rodillas fijas.",
+    "Extiende los tobillos para empujar la plataforma con las puntas de los pies, apretando las pantorrillas, sin flexionar las rodillas.",
+    "Haz una pausa en la flexión plantar completa y deja bajar los talones lentamente bajo el borde de la plataforma hasta el estiramiento."
   ],
   "aliases": [
     "trineo pantorrilla press pierna press",
@@ -12,6 +12,6 @@
   ],
   "sourceHash": {
     "name": "cd08c35b429c8fb827b52985c683330256a31583815cd68f4c04218faee52c5d",
-    "instructions": "4a9caf28182aecea9eed544a5ad838b63840aa5f599818b4a89a3884faac09d9"
+    "instructions": "668c8571dd60171bc9e7da1105140c18c257e79a8fb85fd08979745b20ef218f"
   }
 }

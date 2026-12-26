@@ -11,11 +11,11 @@
   "primaryMuscles": ["back"],
   "secondaryMuscles": ["arms"],
   "instructions": [
-    "Sit on the rowing machine with your feet flat on the footrests and your knees slightly bent.",
-    "Grasp the cable ropes with an overhand grip, palms facing each other.",
-    "Lean back slightly, keeping your back straight, your chest tall, and your core engaged.",
-    "Pull the cable ropes towards your chest, squeezing your shoulder blades together.",
-    "Pause for a moment at the peak of the movement, then slowly release the tension and return to the starting position."
+    "Sit on the row machine with your feet flat on the footrests and your knees slightly bent.",
+    "Take the left rope in your right hand and the right rope in your left hand, so the ropes cross in front of you.",
+    "Sit tall with a flat back and your arms extended forward, ropes crossed.",
+    "Pull the ropes apart toward your sides, driving your elbows back and squeezing your shoulder blades together.",
+    "Pause with your hands beside your ribs, then extend your arms slowly back to the crossed start."
   ],
   "difficulty": 40,
   "is_mobility": false,

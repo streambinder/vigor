@@ -1,10 +1,10 @@
 {
   "name": "Máquina de remo con apoyo en el pecho (barra en V)",
   "instructions": [
-    "Ajusta la altura del asiento y colócate de cara a la máquina.",
-    "Agarra la barra en V con agarre prono, haciendo bisagra hacia adelante con la espalda plana y recta y las rodillas ligeramente flexionadas.",
-    "Tira de la barra en V hacia el abdomen, apretando los omóplatos juntándolos.",
-    "Haz una pausa de un momento en la posición superior del movimiento, luego suelta lentamente el peso de vuelta a la posición inicial."
+    "Ajusta el asiento y la almohadilla para que el pecho apoye por completo en ella y los pies queden planos en la plataforma.",
+    "Agarra la barra en V con ambas manos y deja los brazos extendidos adelante, con el pecho en la almohadilla.",
+    "Tira de la barra en V hacia las costillas bajas, llevando los codos atrás y juntando los omóplatos.",
+    "Haz una pausa con la barra en el tronco y extiende los brazos lentamente sin despegar el pecho de la almohadilla."
   ],
   "aliases": [
     "máquina flexionado remo v barra",
@@ -12,6 +12,6 @@
   ],
   "sourceHash": {
     "name": "2ea2c2b18e68cbdc46db2d78b333966bbb56f7f204666f386054fc9b6a9f6d8c",
-    "instructions": "ffb65798c5fabe223002bc3cf0be2b03f560f10563b5f4b8012b76b935c3e406"
+    "instructions": "5b241b36208848a61a917c0e54c8b1a5a9224fda782950d5368ec9d7347390fc"
   }
 }

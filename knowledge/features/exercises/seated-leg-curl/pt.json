@@ -1,11 +1,11 @@
 {
   "name": "Mesa flexora sentado",
   "instructions": [
-    "Ajuste a máquina ao seu corpo e sente-se com as costas contra o encosto.",
-    "Coloque a parte inferior das pernas sob a alavanca acolchoada, logo acima dos tornozelos, e segure as alças laterais para apoio.",
-    "Mantendo as coxas imóveis, expire e dobre as pernas o máximo possível.",
-    "Mantenha a posição contraída por uma breve pausa enquanto contrai os posteriores de coxa.",
-    "Inspire e abaixe lentamente a alavanca até a posição inicial."
+    "Ajuste o assento e o encosto para alinhar os joelhos com o eixo da máquina.",
+    "Sente-se com as costas no encosto, a almofada de coxas presa e o rolo atrás das pernas acima dos tornozelos.",
+    "Segure as alças nas laterais e mantenha os quadris pressionados no assento.",
+    "Flexione o rolo para baixo e para trás sob o assento dobrando os joelhos, contraindo os posteriores.",
+    "Pause com os joelhos totalmente flexionados e deixe o rolo subir lentamente até as pernas ficarem quase estendidas."
   ],
   "aliases": [
     "sentado perna rosca",
@@ -14,6 +14,6 @@
   ],
   "sourceHash": {
     "name": "2011a046ed3abb2fa0316343deb3adbf829ae26f41189830927ffe597fa486c5",
-    "instructions": "76503ca077d858d4bc2513332e5072dbe183c615f2b63f472b3ebea95eb278a7"
+    "instructions": "a052637be2a7b1d643c009be500514454285131bf3b567ade1df4dcdba59b79f"
   }
 }

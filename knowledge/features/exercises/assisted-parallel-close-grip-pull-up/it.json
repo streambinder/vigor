@@ -1,11 +1,11 @@
 {
   "name": "Macchina per trazione alla sbarra assistita (presa stretta parallela)",
   "instructions": [
-    "Regola la macchina al peso e all'altezza desiderati.",
-    "Appoggia le mani sulle parallele con presa stretta, palmi uno di fronte all'altro.",
-    "Appenditi alle parallele in dead hang con le braccia completamente distese e i piedi sollevati dal pavimento.",
-    "Attiva i muscoli del dorso e tira il corpo verso le parallele, tirando i gomiti in basso e indietro e mantenendoli vicino al corpo.",
-    "Continua a tirare finché il mento è sopra le parallele, fai una pausa per un momento in alto, poi abbassa lentamente il corpo tornando alla posizione di partenza."
+    "Seleziona il peso di assistenza: più peso significa più aiuto dalla piattaforma.",
+    "Inginocchiati sulla piattaforma imbottita e afferra le barre parallele con i palmi rivolti l'uno verso l'altro.",
+    "Parti con le braccia tese, il busto eretto e le ginocchia appoggiate sulla piattaforma.",
+    "Tira il corpo verso l'alto portando i gomiti in basso e indietro, vicini alle costole.",
+    "Solleva il mento sopra le barre, fai una pausa, poi scendi lentamente fino a braccia tese."
   ],
   "aliases": [
     "assistito parallelo stretto presa trazione su",
@@ -13,6 +13,6 @@
   ],
   "sourceHash": {
     "name": "4227866a30a7363bf837525adb4ffcf0290a62cb6c0bb442e9fd7867496a38c7",
-    "instructions": "31375b546d2680e8f55cc806fd19a7655ecf12b2987a6bde51f7b5cb6f91179e"
+    "instructions": "14de96109de06997d079933b5049d961f9712fa4b5ba427f8d76dfb93057aaeb"
   }
 }

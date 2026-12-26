@@ -1,12 +1,12 @@
 {
   "name": "Máquina de rotación de torso (giro de rodillas)",
   "instructions": [
-    "Ajusta la altura del asiento y colócate en la máquina con las rodillas apoyadas en las almohadillas y la parte superior del cuerpo mirando hacia adelante",
-    "Agarra los agarres o los laterales de la máquina para mayor estabilidad",
-    "Mantén el core activado, gira el torso hacia un lado hasta donde sea cómodamente posible",
-    "Pausa por un momento, luego vuelve lentamente a la posición inicial",
-    "Repite el giro hacia el lado opuesto",
-    "Continúa alternando lados el número deseado de repeticiones"
+    "Arrodíllate en la plataforma giratoria con las rodillas en las almohadillas, frente a las asas fijas.",
+    "Agarra las asas y mantén la parte alta del cuerpo mirando al frente y quieta.",
+    "Aprieta el core y gira las rodillas y las caderas hacia un lado contra la resistencia.",
+    "Haz una pausa al final del giro, sintiendo el trabajo de los oblicuos.",
+    "Vuelve lentamente al centro con control.",
+    "Gira hacia el otro lado y sigue alternando."
   ],
   "aliases": [
     "máquina de rodillas giro",
@@ -14,6 +14,6 @@
   ],
   "sourceHash": {
     "name": "f3fdbc04b9f7ea4dcb8ee2bbf4790b5f055e3a84e8daf7a5d330c7268f640664",
-    "instructions": "e889be0e637bed3f34e4511f38343826fb496e66caa5e95b1079c4b292688e68"
+    "instructions": "9418c1332d515e4ee15ba2eca3a882f1358e2b10d01a093733727e959af34c7c"
   }
 }
