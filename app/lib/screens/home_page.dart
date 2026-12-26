@@ -21,7 +21,9 @@ import '../widgets/adaptive/adaptive.dart';
 import '../widgets/animated_number_text.dart';
 import '../widgets/progress/progress.dart';
 import '../widgets/readiness_metric_row.dart';
+import '../models/flow_session.dart';
 import '../models/progress.dart';
+import '../models/trained_today.dart';
 import '../models/readiness_metrics.dart';
 import '../models/readiness_summary.dart';
 import '../services/progress_service.dart';
@@ -48,6 +50,11 @@ class _HomePageState extends State<HomePage> with AppEventSubscriber<HomePage>, 
   bool _consumedInitialData = false;
   bool _subscribedToEvents = false;
   ValueNotifier<Map<String, dynamic>?>? _healthDailyNotifier;
+  List<FlowSession>? _flowSessions;
+  ValueNotifier<List<FlowSession>?>? _flowSessionsNotifier;
+  // in-flight weekly target refetch, shared by the health sync event
+  // and the load cycle so one sync triggers one request
+  Future<void>? _weeklyRefetch;
   // bounded automatic retries for the readiness hint while the backend
   // answers 404 (this morning's sleep has not synced yet)
   Timer? _readinessRetryTimer;
@@ -80,7 +87,19 @@ class _HomePageState extends State<HomePage> with AppEventSubscriber<HomePage>, 
       // listen directly to the notifier so background refreshHealthDaily() updates propagate
       _healthDailyNotifier = serviceLocator.healthDailyNotifier;
       _healthDailyNotifier!.addListener(_onHealthDailyChanged);
+      // a flow completed today counts as trained today: seed from the
+      // shared notifier, keep listening, and refresh in the background
+      _flowSessionsNotifier = serviceLocator.flowSessionsNotifier;
+      _flowSessions = _flowSessionsNotifier!.value;
+      _flowSessionsNotifier!.addListener(_onFlowSessionsChanged);
+      serviceLocator.refreshFlowSessions();
     }
+  }
+
+  void _onFlowSessionsChanged() {
+    if (!mounted) return;
+    final updated = _flowSessionsNotifier?.value;
+    if (updated != _flowSessions) setState(() => _flowSessions = updated);
   }
 
   void _onHealthDailyChanged() {
@@ -131,6 +150,7 @@ class _HomePageState extends State<HomePage> with AppEventSubscriber<HomePage>, 
     WidgetsBinding.instance.removeObserver(this);
     _readinessRetryTimer?.cancel();
     _healthDailyNotifier?.removeListener(_onHealthDailyChanged);
+    _flowSessionsNotifier?.removeListener(_onFlowSessionsChanged);
     super.dispose();
   }
 
@@ -139,6 +159,28 @@ class _HomePageState extends State<HomePage> with AppEventSubscriber<HomePage>, 
     if (event is TrainingCompleted || event is TrainingListChanged) {
       _loadProgress();
     }
+    // an external session synced from the device lands in the weekly
+    // target only on refetch: without it Home keeps inviting a user
+    // who already trained today outside Vigor
+    if (event is HealthSyncCompleted) {
+      _refetchWeeklyTarget();
+    }
+  }
+
+  /// Refetch only the weekly target, e.g. after a health sync may
+  /// have added a valid external session for today. Concurrent
+  /// callers share the in-flight request.
+  Future<void> _refetchWeeklyTarget() {
+    final progressService = context.read<ServiceLocator>().progressService;
+    return _weeklyRefetch ??= () async {
+      try {
+        final response = await progressService.getWeeklyTarget();
+        if (!mounted || !response.isSuccess || response.data == null) return;
+        setState(() => _weeklyTarget = response.data);
+      } finally {
+        _weeklyRefetch = null;
+      }
+    }();
   }
 
   Future<void> _loadProgress({int retryCount = 0, bool userRefresh = false}) async {
@@ -194,11 +236,17 @@ class _HomePageState extends State<HomePage> with AppEventSubscriber<HomePage>, 
         if (!ready && !userRefresh) _scheduleReadinessRetry();
       });
 
+      // a flow completed today counts as trained today
+      locator.refreshFlowSessions();
+
       // trigger incremental health metrics sync (fire-and-forget, server-throttled),
       // then re-probe so the hint reflects the freshly synced data
       if (locator.healthDataService != null) {
         AppLogger.debug('[HomePage] triggering health sync on refresh');
         locator.healthDataService!.syncToBackend().whenComplete(() async {
+          // the sync may have added a valid external session for
+          // today: the weekly target fetched above predates it
+          _refetchWeeklyTarget();
           final ready = await locator.refreshReadiness(force: userRefresh);
           // no recovery data yet: retry on a bounded backoff instead of
           // leaving a manual pull-to-refresh as the only way to see the hint
@@ -263,6 +311,7 @@ class _HomePageState extends State<HomePage> with AppEventSubscriber<HomePage>, 
       if (locator.healthDataService != null) {
         await locator.healthDataService!.syncToBackend();
         if (!mounted) return;
+        _refetchWeeklyTarget();
         await locator.refreshHealthDaily();
       }
       final ready = await locator.refreshReadiness();
@@ -636,7 +685,24 @@ class _HomePageState extends State<HomePage> with AppEventSubscriber<HomePage>, 
               // the backend returns the score and the metric states as
               // data; the level and the summary are built here (A-006)
               final level = readinessLevelForScore(score);
-              final summary = readinessSummary(l10n, score, metrics);
+              // already trained today (internal, valid external, or
+              // flow): congratulate instead of inviting another
+              // session, whatever the readiness level
+              final trainedToday = hasTrainedToday(
+                currentWeek: _weeklyTarget?.currentWeek,
+                flowSessions: _flowSessions,
+              );
+              final summary = readinessSummary(
+                l10n,
+                score,
+                metrics,
+                trainedToday: trainedToday,
+              );
+              final badgeStyle = _readinessStyle(
+                l10n,
+                level,
+                trainedToday: trainedToday,
+              );
               // before readiness lands the effect runs in grey instead of hiding
               final glowColor =
                   readiness == null ? VigorColors.stone : _readinessStyle(l10n, level).$1;
@@ -707,9 +773,10 @@ class _HomePageState extends State<HomePage> with AppEventSubscriber<HomePage>, 
                       ),
                       ),
                     ),
-                    // readiness badge - top right
+                    // readiness badge - top right; the well-done badge
+                    // shows even before readiness lands
                     // (no calibration badge: the dedicated calibration card covers it)
-                    if (readiness != null)
+                    if (readiness != null || trainedToday)
                       Positioned(
                         top: glowPad + 8,
                         right: glowPad + 8,
@@ -722,25 +789,29 @@ class _HomePageState extends State<HomePage> with AppEventSubscriber<HomePage>, 
                           ),
                           child: GestureDetector(
                             behavior: HitTestBehavior.opaque,
-                            onTap: () => _showReadinessModal(context, l10n, score: score, level: level, summary: summary, metrics: metrics),
+                            onTap: readiness == null
+                                ? null
+                                : () => _showReadinessModal(context, l10n, score: score, level: level, summary: summary, metrics: metrics, trainedToday: trainedToday),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Icon(
-                                  _readinessStyle(l10n, level).$2,
+                                  badgeStyle.$2,
                                   size: 14,
-                                  color: _readinessStyle(l10n, level).$1,
+                                  color: badgeStyle.$1,
                                 ),
                                 const SizedBox(width: 4),
                                 Text(
-                                  _readinessStyle(l10n, level).$3,
+                                  badgeStyle.$3,
                                   style: VigorTypography.caption.copyWith(
                                     color: VigorColors.textPrimary(context),
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
-                                const SizedBox(width: 2),
-                                const Icon(Icons.help_outline, size: 12, color: VigorColors.stone),
+                                if (readiness != null) ...[
+                                  const SizedBox(width: 2),
+                                  const Icon(Icons.help_outline, size: 12, color: VigorColors.stone),
+                                ],
                               ],
                             ),
                           ),
@@ -828,6 +899,7 @@ class _HomePageState extends State<HomePage> with AppEventSubscriber<HomePage>, 
     required String level,
     required String summary,
     ReadinessMetrics? metrics,
+    bool trainedToday = false,
   }) {
     showModalBottomSheet(
       context: context,
@@ -839,6 +911,7 @@ class _HomePageState extends State<HomePage> with AppEventSubscriber<HomePage>, 
         level: level,
         summary: summary,
         metrics: metrics,
+        trainedToday: trainedToday,
       ),
     );
   }
@@ -1919,16 +1992,31 @@ class _WeeklyTargetModal extends StatelessWidget {
   }
 }
 
-/// Shared color/icon/shortline mapping for a readiness level.
-(Color, IconData, String) _readinessStyle(AppLocalizations l10n, String level) => switch (level) {
-      'green' => (
-          VigorColors.success,
-          Icons.check_circle_outline,
-          l10n.readinessGreen,
-        ),
-      'yellow' => (VigorColors.warning, Icons.speed, l10n.readinessYellow),
-      _ => (VigorColors.error, Icons.hotel_outlined, l10n.readinessRed),
-    };
+/// Shared color/icon/shortline mapping for a readiness level. A
+/// user who already trained today gets the well-done shortline at
+/// every level instead of an invitation to train again.
+(Color, IconData, String) _readinessStyle(
+  AppLocalizations l10n,
+  String level, {
+  bool trainedToday = false,
+}) {
+  if (trainedToday) {
+    return (
+      VigorColors.success,
+      Icons.check_circle_outline,
+      l10n.readinessWellDone,
+    );
+  }
+  return switch (level) {
+    'green' => (
+        VigorColors.success,
+        Icons.check_circle_outline,
+        l10n.readinessGreen,
+      ),
+    'yellow' => (VigorColors.warning, Icons.speed, l10n.readinessYellow),
+    _ => (VigorColors.error, Icons.hotel_outlined, l10n.readinessRed),
+  };
+}
 
 /// Readiness glow painted around the training counter circle: concentric
 /// rings brighten on the circle edge and fade outward, while a blurred
@@ -2068,6 +2156,7 @@ class _ReadinessModal extends StatelessWidget {
   final String level;
   final String summary;
   final ReadinessMetrics? metrics;
+  final bool trainedToday;
 
   const _ReadinessModal({
     required this.l10n,
@@ -2075,6 +2164,7 @@ class _ReadinessModal extends StatelessWidget {
     required this.level,
     required this.summary,
     this.metrics,
+    this.trainedToday = false,
   });
 
   List<Widget> _metricRows(BuildContext context) {
@@ -2156,7 +2246,11 @@ class _ReadinessModal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (color, icon, label) = _readinessStyle(l10n, level);
+    // the score keeps the level color as information; the shortline
+    // congratulates a user who already trained today
+    final color = _readinessStyle(l10n, level).$1;
+    final (iconColor, icon, label) =
+        _readinessStyle(l10n, level, trainedToday: trainedToday);
 
     return Container(
       margin: const EdgeInsets.all(VigorSpacing.md),
@@ -2173,7 +2267,7 @@ class _ReadinessModal extends StatelessWidget {
             padding: VigorSpacing.paddingMd,
             child: Row(
               children: [
-                Icon(icon, color: color, size: 24),
+                Icon(icon, color: iconColor, size: 24),
                 const SizedBox(width: VigorSpacing.sm),
                 Text(
                   l10n.readinessTitle,

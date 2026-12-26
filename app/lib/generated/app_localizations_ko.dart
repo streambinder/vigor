@@ -1711,6 +1711,21 @@ class AppLocalizationsKo extends AppLocalizations {
   String get readinessRed => '피로가 쌓였어요, 쉬세요';
 
   @override
+  String get readinessWellDone => '오늘 잘했어요!';
+
+  @override
+  String get readinessSummaryWellDoneGreen =>
+      '잘했어요: 오늘 운동을 이미 마쳤고 회복 상태도 좋습니다.';
+
+  @override
+  String get readinessSummaryWellDoneYellow =>
+      '잘했어요: 오늘 운동을 이미 마쳤습니다. 회복이 아직 완전하지 않습니다.';
+
+  @override
+  String get readinessSummaryWellDoneRed =>
+      '잘했어요: 오늘 운동을 이미 마쳤습니다. 회복 수준이 낮으니 이제 쉬세요.';
+
+  @override
   String get readinessMetricSleep => '수면';
 
   @override

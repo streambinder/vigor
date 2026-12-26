@@ -292,6 +292,39 @@ void main() {
       }
     });
 
+    test('trained today congratulates at every level, no invitation', () {
+      expect(
+        readinessSummary(en, 93, _goodMetrics(), trainedToday: true),
+        "Well done — you've already trained today, "
+        'and recovery looks solid.',
+      );
+      expect(
+        readinessSummary(en, 56, _poorSleepMetrics(), trainedToday: true),
+        "Well done — you've already trained today. "
+        'Recovery is not complete yet.',
+      );
+      expect(
+        readinessSummary(en, 18, _poorSleepMetrics(), trainedToday: true),
+        "Well done — you've already trained today. "
+        'Recovery is low, so rest now.',
+      );
+      expect(
+        readinessSummary(it, 93, _goodMetrics(), trainedToday: true),
+        'Ben fatto: hai già fatto il tuo allenamento di oggi '
+        'e il recupero è solido.',
+      );
+      for (final score in [93, 56, 18]) {
+        final summary = readinessSummary(
+          it,
+          score,
+          _poorSleepMetrics(),
+          trainedToday: true,
+        );
+        expect(summary, isNot(contains('Allenati')));
+        expect(summary, isNot(contains('allenarti')));
+      }
+    });
+
     test('a translated locale answers in its own language', () async {
       final fr = await AppLocalizations.delegate.load(const Locale('fr'));
       expect(

@@ -1763,6 +1763,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get readinessRed => 'Repose-toi, tu es vidé';
 
   @override
+  String get readinessWellDone => 'Bravo pour aujourd\'hui !';
+
+  @override
+  String get readinessSummaryWellDoneGreen =>
+      'Bravo : votre entraînement du jour est déjà fait et la récupération est solide.';
+
+  @override
+  String get readinessSummaryWellDoneYellow =>
+      'Bravo : votre entraînement du jour est déjà fait. La récupération n\'est pas encore complète.';
+
+  @override
+  String get readinessSummaryWellDoneRed =>
+      'Bravo : votre entraînement du jour est déjà fait. La récupération est basse, reposez-vous maintenant.';
+
+  @override
   String get readinessMetricSleep => 'Sommeil';
 
   @override

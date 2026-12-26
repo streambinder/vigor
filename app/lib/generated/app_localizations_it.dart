@@ -1756,6 +1756,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get readinessRed => 'Riposa, sei scarico';
 
   @override
+  String get readinessWellDone => 'Ben fatto oggi!';
+
+  @override
+  String get readinessSummaryWellDoneGreen =>
+      'Ben fatto: hai già fatto il tuo allenamento di oggi e il recupero è solido.';
+
+  @override
+  String get readinessSummaryWellDoneYellow =>
+      'Ben fatto: hai già fatto il tuo allenamento di oggi. Il recupero non è ancora completo.';
+
+  @override
+  String get readinessSummaryWellDoneRed =>
+      'Ben fatto: hai già fatto il tuo allenamento di oggi. Il recupero è basso, ora riposa.';
+
+  @override
   String get readinessMetricSleep => 'Sonno';
 
   @override

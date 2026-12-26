@@ -1739,6 +1739,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readinessRed => 'Rest — you\'re drained';
 
   @override
+  String get readinessWellDone => 'Well done today!';
+
+  @override
+  String get readinessSummaryWellDoneGreen =>
+      'Well done — you\'ve already trained today, and recovery looks solid.';
+
+  @override
+  String get readinessSummaryWellDoneYellow =>
+      'Well done — you\'ve already trained today. Recovery is not complete yet.';
+
+  @override
+  String get readinessSummaryWellDoneRed =>
+      'Well done — you\'ve already trained today. Recovery is low, so rest now.';
+
+  @override
   String get readinessMetricSleep => 'Sleep';
 
   @override
