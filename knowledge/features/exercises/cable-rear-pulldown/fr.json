@@ -1,18 +1,16 @@
 {
   "name": "Tirage vertical arrière à la poulie",
   "instructions": [
-    "Réglez la poulie pour que la poulie soit à la position la plus haute.",
-    "Asseyez-vous face à la machine, les pieds à plat au sol et les genoux légèrement fléchis.",
-    "Saisissez l'accessoire de câble avec une prise en pronation, les mains légèrement plus écartées que la largeur d'épaules.",
-    "Penchez-vous légèrement en arrière, en gardant le dos droit et la poitrine sortie.",
-    "Tirez l'accessoire de câble vers le bas jusqu'au haut des pectoraux, en contractant fort les omoplates l'une contre l'autre.",
-    "Faites une pause en bas, en contractant fort les grands dorsaux, puis relâchez lentement le câble vers le haut jusqu'à la position de départ."
+    "Assieds-toi à la machine de tirage, cuisses sous les coussins, pieds à plat au sol.",
+    "Saisis la barre en prise pronation large, plus large que les épaules.",
+    "Assieds-toi droit, poitrine levée, tête légèrement en avant, pour que la barre passe derrière la nuque.",
+    "Tire la barre vers le bas derrière la nuque jusqu'au haut du dos, coudes vers le bas et l'extérieur.",
+    "Marque une pause barre aux trapèzes, omoplates serrées.",
+    "Relâche lentement la barre au-dessus de la tête jusqu'aux bras tendus."
   ],
-  "aliases": [
-    "poulie arrière tirage vertical"
-  ],
+  "aliases": ["poulie arrière tirage vertical"],
   "sourceHash": {
     "name": "c5d0367cdedfed1043432643a74896636b90f8f3ce65eaef02ebe99af2d456b5",
-    "instructions": "67125b9bda00e585acbd3d6d4c519306dbaa319cb2f90c804b397b5956017bdd"
+    "instructions": "f70dfc6d2a9eecd48a02744f3a9dabc5faa43f97dcf06b92165edc12cb7847a9"
   }
 }

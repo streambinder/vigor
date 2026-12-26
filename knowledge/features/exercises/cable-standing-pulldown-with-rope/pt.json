@@ -1,17 +1,15 @@
 {
   "name": "Puxada em Pé na Máquina de Polia (Com Corda)",
   "instructions": [
-    "Fixe uma corda na máquina de polia no ajuste mais alto.",
-    "Fique de frente para a máquina com os pés afastados na largura dos ombros e segure a corda com pegada por cima, palmas viradas para baixo.",
-    "Mantenha as costas retas e o core contraído durante todo o exercício.",
-    "Puxe a corda para baixo em direção às coxas, contraindo os bíceps.",
-    "Faça uma pausa por um momento embaixo, contraindo os dorsais, depois solte lentamente a corda de volta para cima."
+    "Prenda uma corda à polia alta e fique de pé de frente para a máquina, pés na largura dos ombros.",
+    "Segure as pontas da corda com as palmas voltadas uma para a outra e recue até estender os braços acima da cabeça.",
+    "Incline-se levemente a partir dos quadris com as costas planas e mantenha os cotovelos apenas flexionados.",
+    "Puxe a corda para baixo em arco até as coxas, com os braços quase estendidos, contraindo os dorsais.",
+    "Pause nas coxas e deixe a corda subir lentamente acima da cabeça até o alongamento completo."
   ],
-  "aliases": [
-    "cabo em pé puxada corda"
-  ],
+  "aliases": ["cabo em pé puxada corda"],
   "sourceHash": {
     "name": "9d1a023fb5a47dacd043ad48eaf9ba5d12656bd2a81f8ef6874838d5b9561e4f",
-    "instructions": "e3e2e4b58524c73c6974b2e8d29f54eb7f463836ac9f1a49ac808009d404ddd5"
+    "instructions": "100df09798d6faf5b6f34b9f33c74aeb0489d539b5cb63da61e4915503ff3fba"
   }
 }

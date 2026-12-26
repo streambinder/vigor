@@ -8,14 +8,14 @@
   "movementPattern": ["Hinge"],
   "mechanic": "compound",
   "force": "push",
-  "primaryMuscles": ["legs"],
-  "secondaryMuscles": ["core", "glutes", "back"],
+  "primaryMuscles": ["back"],
+  "secondaryMuscles": ["glutes", "legs", "core"],
   "instructions": [
-    "Adjust the seat height so that your hips are slightly higher than your knees.",
-    "Sit on the machine with your back against the pad and your feet flat on the footrests.",
-    "Grasp the handles or the sides of the seat for stability.",
-    "Keeping your back straight, slowly lean forward from your hips until your upper body is parallel to the ground.",
-    "Pause for a moment, then slowly return to the starting position by pushing through your glutes and hamstrings."
+    "Adjust the seat so your hips sit slightly higher than your knees and the pad rests against your upper back.",
+    "Sit with your feet flat on the footrests, the pad behind your shoulders, and your hands on the handles or crossed on your chest.",
+    "Keep your back flat and hinge forward slowly from the hips against the pad, lowering your torso toward your thighs.",
+    "Pause at the deepest hinge with a stretch in your hamstrings and lower back.",
+    "Extend your hips and push your back into the pad to return upright, squeezing your glutes."
   ],
   "difficulty": 30,
   "is_mobility": false,

@@ -1,17 +1,17 @@
 {
   "name": "Wadenpress-Maschine",
   "instructions": [
-    "Stelle den Sitz der Hebelmaschine so ein, dass deine Schultern mit dem Hebelpolster ausgerichtet sind",
-    "Platziere deine Zehen auf dem Hebelpolster, mit deinen Fersen über der Kante hängend",
-    "Greife die Griffe oder seitlichen Stützen für Stabilität",
-    "Drücke das Hebelpolster nach unten, indem du deine Sprunggelenke streckst und deine Wadenmuskeln kontrahierst",
-    "Pausiere kurz in der unteren Position der Bewegung",
-    "Kehre langsam zur Startposition zurück, indem du deine Fersen wieder ansteigen lässt",
-    "Für die gewünschte Anzahl an Wiederholungen wiederholen"
+    "Stelle den Sitz so ein, dass die Beine fast gestreckt sind und die Fußballen auf der unteren Kante der Plattform stehen.",
+    "Sitze mit dem Rücken am Polster und den Fersen über der Plattformkante.",
+    "Greife die Griffe an den Seiten und halte die Knie fast gestreckt.",
+    "Drücke die Plattform weg, indem du die Fußgelenke streckst und dich auf die Fußballen hebst.",
+    "Halte in voller Plantarflexion inne und spanne die Waden an.",
+    "Lasse die Fersen langsam unter die Plattformkante in die Dehnung sinken.",
+    "Wiederhole ohne die Knie zu beugen oder unten zu federn."
   ],
   "aliases": ["Maschine Wade Drücken", "Hebel-Wadenpresse"],
   "sourceHash": {
     "name": "48a8139971cc33b8d7e7b4a81ed16fdeeff17446cb28956e715396d2e2af4a6d",
-    "instructions": "79029785d6841dbbdec252b372fb58453135464b5ebda0bd7834d8187a942644"
+    "instructions": "37c314ece0b8e840fdb625705c4ca263ac90c72cf14f6a4857918b885930cf8a"
   }
 }

@@ -1,11 +1,11 @@
 {
   "name": "Maschine für unterstützte Klimmzüge (paralleler enger Griff)",
   "instructions": [
-    "Stelle die Maschine auf dein gewünschtes Gewicht und deine gewünschte Höhe ein.",
-    "Lege deine Hände mit engem Griff auf die Parallelbarren, Handflächen zueinander.",
-    "Hänge in einem Dead Hang an den Stangen mit vollständig gestreckten Armen und deinen Füßen vom Boden abgehoben.",
-    "Spanne deine Rückenmuskeln an und ziehe deinen Körper zu den Stangen hoch, ziehe deine Ellenbogen nach unten und hinten und halte sie eng am Körper.",
-    "Ziehe weiter, bis dein Kinn über den Stangen ist, mache oben einen Moment Pause, senke dann deinen Körper langsam zurück in die Startposition."
+    "Wähle das Unterstützungsgewicht: Mehr Gewicht bedeutet mehr Hilfe von der Plattform.",
+    "Knie dich auf die gepolsterte Plattform und greife die Parallelgriffe mit den Handflächen zueinander.",
+    "Beginne mit gestreckten Armen, aufrechtem Oberkörper und den Knien auf der Plattform.",
+    "Ziehe den Körper nach oben, indem du die Ellbogen nach unten und hinten führst, nah an den Rippen.",
+    "Heb das Kinn über die Griffe, halte inne und senke dich langsam bis zu gestreckten Armen."
   ],
   "aliases": [
     "unterstützt parallel eng Griff Zug hoch",
@@ -13,6 +13,6 @@
   ],
   "sourceHash": {
     "name": "4227866a30a7363bf837525adb4ffcf0290a62cb6c0bb442e9fd7867496a38c7",
-    "instructions": "31375b546d2680e8f55cc806fd19a7655ecf12b2987a6bde51f7b5cb6f91179e"
+    "instructions": "14de96109de06997d079933b5049d961f9712fa4b5ba427f8d76dfb93057aaeb"
   }
 }

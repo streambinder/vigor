@@ -11,12 +11,12 @@
   "primaryMuscles": ["core"],
   "secondaryMuscles": ["back"],
   "instructions": [
-    "Adjust the seat height and position yourself on the machine with your knees resting on the pads and your upper body facing forward",
-    "Grasp the handles or the sides of the machine for stability",
-    "Keeping your core engaged, twist your torso to one side as far as comfortably possible",
-    "Pause for a moment, then slowly return to the starting position",
-    "Repeat the twist to the opposite side",
-    "Continue alternating sides for the desired number of repetitions"
+    "Kneel on the rotating platform with your knees on the pads, facing the fixed handles.",
+    "Grip the handles and keep your upper body facing forward and still.",
+    "Brace your core and rotate your knees and hips to one side against the resistance.",
+    "Pause at the end of the rotation, feeling your obliques work.",
+    "Return slowly to the center under control.",
+    "Rotate to the other side and continue alternating."
   ],
   "difficulty": 10,
   "is_mobility": false,

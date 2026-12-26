@@ -1,10 +1,10 @@
 {
   "name": "Beinpresse (Wadenpresse)",
   "instructions": [
-    "Stelle den Sitz so ein, dass deine Knie leicht gebeugt sind, wenn deine Füße auf dem Schlitten sind, und halte deinen unteren Rücken am Polster.",
-    "Stelle deine Füße schulterbreit auseinander auf den Schlitten, mit deinen Zehen nach vorne zeigend.",
-    "Löse die Sicherheitsgriffe und drücke den Schlitten weg, indem du deine Knie und Sprunggelenke streckst, ohne deine Knie oben vollständig zu verriegeln.",
-    "Mache oben einen Moment Pause, dann senke den Schlitten langsam zurück ab, indem du deine Knie und Sprunggelenke beugst."
+    "Sitze in der Beinpresse mit dem Rücken am Polster und den Fußballen auf der unteren Kante der Plattform, Fersen darüber hinaus.",
+    "Drücke den Schlitten heraus, bis die Beine fast gestreckt sind, und halte ihn mit festen Knien.",
+    "Strecke die Fußgelenke, um die Plattform mit den Fußballen wegzudrücken und die Waden anzuspannen, ohne die Knie zu beugen.",
+    "Halte in voller Plantarflexion inne und lasse die Fersen langsam unter die Plattformkante in die Dehnung sinken."
   ],
   "aliases": [
     "Schlitten Wade Drücken Bein Drücken",
@@ -12,6 +12,6 @@
   ],
   "sourceHash": {
     "name": "cd08c35b429c8fb827b52985c683330256a31583815cd68f4c04218faee52c5d",
-    "instructions": "4a9caf28182aecea9eed544a5ad838b63840aa5f599818b4a89a3884faac09d9"
+    "instructions": "668c8571dd60171bc9e7da1105140c18c257e79a8fb85fd08979745b20ef218f"
   }
 }

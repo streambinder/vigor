@@ -1,18 +1,16 @@
 {
   "name": "Kabelzug Rudern sitzend auf dem Boden mit weitem Griff",
   "instructions": [
-    "Setze dich auf den Boden mit gestreckten Beinen und geradem Rücken.",
-    "Befestige einen Kabelzug-Griff an einer tiefen Rolle und positioniere den Kabelzug hinter dir.",
-    "Greife den Griff mit weitem Obergriff, Handflächen nach unten.",
-    "Lehne dich leicht zurück, halte deinen Rücken gerade und deine Brust hoch und angehoben.",
-    "Ziehe den Griff zu deiner Taille und drücke deine Schulterblätter zusammen.",
-    "Mache eine Pause für einen Moment oben, kontrolliere dann die Rückkehr, während du den Griff langsam zur Startposition zurückführst."
+    "Sitze auf dem Boden vor dem tiefen Zug, Beine gestreckt, Füße gegen die Maschine gestemmt.",
+    "Greife die breite Stange im Obergriff, Handflächen nach unten, Hände weiter als schulterbreit.",
+    "Sitze aufrecht mit flachem Rücken und den Armen zum Zug vor dir gestreckt.",
+    "Ziehe die Stange zur unteren Brust, indem du die Ellbogen nach hinten und außen führst.",
+    "Halte inne und ziehe die Schulterblätter zusammen.",
+    "Strecke die Arme langsam und kontrolliert zum Zug zurück."
   ],
-  "aliases": [
-    "Kabelzug Boden sitzend breit Griff Rudern"
-  ],
+  "aliases": ["Kabelzug Boden sitzend breit Griff Rudern"],
   "sourceHash": {
     "name": "9897b26d28f200b5fe6e4d7269dd2c0c8685505a64cfeda62325bd037f156e7b",
-    "instructions": "0fba44fa540647249ab4e2f08453a31a71bc054c93e0f3ea61c34d466ef8451f"
+    "instructions": "f65362aebde75a152524fb08e2f9b7b191c28e9a0234e0ee4bf88f85d67209d0"
   }
 }

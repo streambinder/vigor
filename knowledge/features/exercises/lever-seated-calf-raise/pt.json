@@ -1,12 +1,12 @@
 {
   "name": "Máquina de panturrilha sentado",
   "instructions": [
-    "Ajuste o assento da máquina para que os ombros estejam alinhados com a almofada da alavanca.",
-    "Coloque os dedos dos pés na parte inferior da plataforma e posicione os joelhos sob a almofada da alavanca.",
-    "Segure as manoplas nas laterais do assento para estabilidade.",
-    "Pressione a almofada da alavanca para baixo estendendo os tornozelos, levantando os calcanhares o mais alto possível.",
-    "Faça uma pausa no topo, depois desça lentamente os calcanhares de volta à posição inicial.",
-    "Repita pelo número de repetições desejado."
+    "Ajuste o assento para que a almofada apoie na parte baixa das coxas, logo acima dos joelhos.",
+    "Sente-se com a parte da frente dos pés na borda da plataforma e os calcanhares fora, almofada presa sobre as coxas.",
+    "Segure as alças nas laterais e solte a alavanca de segurança se a máquina tiver uma.",
+    "Eleve os calcanhares o máximo possível estendendo os tornozelos, levantando a almofada com as coxas.",
+    "Pause no topo e contraia as panturrilhas.",
+    "Baixe os calcanhares lentamente abaixo da borda da plataforma até o alongamento completo."
   ],
   "aliases": [
     "máquina sentado panturrilha elevação",
@@ -18,6 +18,6 @@
   ],
   "sourceHash": {
     "name": "15d6ccd54112b41d5ffa8f7d7922719cf5f12b69b45437d8b411d02da5c13e8b",
-    "instructions": "50825f7e04ab65b690ddc96f24ac2a4139722925049621c64c6f012befc04569"
+    "instructions": "44334bc14cea4098ebb22774706d074ef29f6a29badad3de4e5a257532d1ede9"
   }
 }

@@ -671,3 +671,57 @@ func TestExerciseCatalogGuardRejectsLeftoverCues(t *testing.T) {
 		})
 	}
 }
+
+// TestDedicatedMachineCatalogComplete guards the cycle 038 audit
+// outcome: every exercise whose equipment carries the dedicated
+// flag in the equipment data ships both still variants and
+// complete instruction overlays. The scope derives from the
+// canonical equipment data; the test names no exercise and no
+// language.
+func TestDedicatedMachineCatalogComplete(t *testing.T) {
+	raw, err := os.ReadFile(filepath.Join("features", "equipment.json"))
+	if err != nil {
+		t.Fatalf("read equipment data: %v", err)
+	}
+	var equipment []model.Equipment
+	if err := json.Unmarshal(raw, &equipment); err != nil {
+		t.Fatalf("unmarshal equipment data: %v", err)
+	}
+	dedicated := make(map[string]bool, len(equipment))
+	for _, entry := range equipment {
+		if entry.Dedicated {
+			dedicated[entry.ID] = true
+		}
+	}
+	if len(dedicated) == 0 {
+		t.Fatal("equipment data carries no dedicated entries")
+	}
+	checked := 0
+	for _, bundle := range loadCatalogBundles(t) {
+		isDedicated := false
+		for _, id := range bundle.Exercise.Equipment {
+			if dedicated[id] {
+				isDedicated = true
+			}
+		}
+		if !isDedicated {
+			continue
+		}
+		checked++
+		for _, variant := range []string{"female", "male"} {
+			path := filepath.Join("features", "exercises", bundle.Exercise.ID, "still", variant+".webp")
+			if _, err := os.Stat(path); err != nil {
+				t.Errorf("dedicated exercise %s misses still %s: %v", bundle.Exercise.ID, path, err)
+			}
+		}
+		for lang, overlay := range bundle.Overlays {
+			if len(overlay.Instructions) != len(bundle.Exercise.Instructions) {
+				t.Errorf("dedicated exercise %s overlay %s instructions incomplete: %d steps, want %d",
+					bundle.Exercise.ID, lang, len(overlay.Instructions), len(bundle.Exercise.Instructions))
+			}
+		}
+	}
+	if checked == 0 {
+		t.Fatal("no dedicated-machine exercises checked")
+	}
+}

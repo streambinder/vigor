@@ -1,16 +1,14 @@
 {
   "name": "Glute Drive Maschine",
   "instructions": [
-    "Sitze mit dem Rücken gegen das Polster, Füße auf der Plattform",
-    "Drücke über die Fersen, um das Gewicht zu heben",
-    "Spanne die Glutes oben an",
-    "Senke kontrolliert ab"
+    "Sitze an der Maschine mit dem oberen Rücken am Polster, Füße flach auf der Plattform, Gurt oder Polster über den Hüften gesichert.",
+    "Beginne mit gesenkten Hüften, gebeugten Knien und fast senkrechten Schienbeinen.",
+    "Drücke aus den Fersen und strecke die Hüften, bis Oberkörper und Oberschenkel eine gerade Linie bilden, und spanne die Gesäßmuskeln an.",
+    "Halte oben inne und senke die Hüften langsam zum Start, ohne das Gewicht abzusetzen."
   ],
-  "aliases": [
-    "Gesäß Antrieb Maschine"
-  ],
+  "aliases": ["Gesäß Antrieb Maschine"],
   "sourceHash": {
     "name": "6f1f0ca548c080f87dc0d508887b71ca0cea151ba24f056a09f9f610986cb1ac",
-    "instructions": "302119ac6751a10442d9ec6ec758fcd61c4f6eb3b1ac773599b540fc61b3e277"
+    "instructions": "c4915060b6f91f86dc7a1f3ac97c483c8e0bf2720b475f9054ce111ec8343958"
   }
 }

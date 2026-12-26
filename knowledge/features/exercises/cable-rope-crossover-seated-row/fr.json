@@ -1,17 +1,15 @@
 {
   "name": "Rowing assis croisé avec corde à la poulie",
   "instructions": [
-    "Asseyez-vous sur le rameur, les pieds à plat sur les repose-pieds et les genoux légèrement fléchis.",
-    "Saisissez les cordes du câble avec une prise en pronation, paumes face à face.",
-    "Penchez-vous légèrement en arrière, en gardant le dos droit, la poitrine sortie et la sangle abdominale engagée.",
-    "Tirez les cordes du câble vers les pectoraux, en contractant fort les omoplates l'une contre l'autre.",
-    "Faites une pause un instant au sommet du mouvement, puis relâchez lentement la tension et revenez à la position de départ."
+    "Assieds-toi à la machine de tirage horizontal, pieds à plat sur les repose-pieds, genoux à peine fléchis.",
+    "Prends la corde gauche dans la main droite et la corde droite dans la main gauche, pour que les cordes se croisent devant toi.",
+    "Assieds-toi droit, dos plat, bras tendus devant, cordes croisées.",
+    "Tire les cordes en les écartant vers les flancs en amenant les coudes en arrière et en serrant les omoplates.",
+    "Marque une pause mains près des côtes, puis tends lentement les bras au départ croisé."
   ],
-  "aliases": [
-    "poulie corde croisement assis tirage"
-  ],
+  "aliases": ["poulie corde croisement assis tirage"],
   "sourceHash": {
     "name": "919c9c57689889c3097842c26ce67c70a41bab7bccabc5f871a2ceb49575da80",
-    "instructions": "2654f6083eca2ca29c256c46da32e29bac6a948c86ca37fdb2f192e57cc51e9d"
+    "instructions": "91c9a7997f58e1a230b9902ed07f904b3ac2fc186f0751614eddb8d10f46f3b3"
   }
 }

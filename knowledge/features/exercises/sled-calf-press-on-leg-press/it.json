@@ -1,10 +1,10 @@
 {
   "name": "Leg press (calf press)",
   "instructions": [
-    "Regola il sedile in modo che le ginocchia siano leggermente piegate quando i piedi sono sulla slitta, mantenendo la zona lombare contro il cuscinetto.",
-    "Posiziona i piedi larghezza spalle sulla slitta, con le punte dei piedi rivolte in avanti.",
-    "Rilascia le maniglie di sicurezza e spingi la slitta lontano distendendo ginocchia e caviglie, senza bloccare completamente le ginocchia in alto.",
-    "Fai una pausa per un momento in alto, poi abbassa lentamente la slitta piegando ginocchia e caviglie."
+    "Siediti alla leg press con la schiena contro il cuscinetto e gli avampiedi sul bordo inferiore della piattaforma, talloni fuori.",
+    "Spingi la slitta finché le gambe sono quasi tese e tienila lì con le ginocchia ferme.",
+    "Estendi le caviglie per spingere la piattaforma con gli avampiedi, contraendo i polpacci, senza piegare le ginocchia.",
+    "Fai una pausa alla massima flessione plantare, poi lascia scendere lentamente i talloni sotto il bordo della piattaforma fino all'allungamento."
   ],
   "aliases": [
     "slitta polpaccio spinta gamba spinta",
@@ -12,6 +12,6 @@
   ],
   "sourceHash": {
     "name": "cd08c35b429c8fb827b52985c683330256a31583815cd68f4c04218faee52c5d",
-    "instructions": "4a9caf28182aecea9eed544a5ad838b63840aa5f599818b4a89a3884faac09d9"
+    "instructions": "668c8571dd60171bc9e7da1105140c18c257e79a8fb85fd08979745b20ef218f"
   }
 }

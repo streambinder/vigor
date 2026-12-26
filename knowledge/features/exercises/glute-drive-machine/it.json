@@ -1,16 +1,14 @@
 {
   "name": "Macchina glute drive",
   "instructions": [
-    "Siediti con la schiena contro il cuscinetto, piedi sulla piattaforma",
-    "Spingi dai talloni per sollevare il peso",
-    "Contrai i glutei in alto",
-    "Abbassa con controllo"
+    "Siediti sulla macchina con la parte alta della schiena contro il cuscinetto, i piedi piatti sulla piattaforma e la cintura o il cuscinetto fissati sulle anche.",
+    "Parti con le anche abbassate, le ginocchia piegate e le tibie quasi verticali.",
+    "Spingi dai talloni e distendi le anche finché busto e cosce formano una linea dritta, contraendo i glutei.",
+    "Fai una pausa in alto, poi abbassa lentamente le anche alla partenza senza far riposare il peso."
   ],
-  "aliases": [
-    "gluteo spinta macchina"
-  ],
+  "aliases": ["gluteo spinta macchina"],
   "sourceHash": {
     "name": "6f1f0ca548c080f87dc0d508887b71ca0cea151ba24f056a09f9f610986cb1ac",
-    "instructions": "302119ac6751a10442d9ec6ec758fcd61c4f6eb3b1ac773599b540fc61b3e277"
+    "instructions": "c4915060b6f91f86dc7a1f3ac97c483c8e0bf2720b475f9054ce111ec8343958"
   }
 }

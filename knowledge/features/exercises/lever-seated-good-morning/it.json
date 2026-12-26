@@ -1,15 +1,15 @@
 {
   "name": "Macchina per good morning da seduto",
   "instructions": [
-    "Regola l'altezza del sedile in modo che le anche siano leggermente più alte delle ginocchia.",
-    "Siediti sulla macchina con la schiena contro il cuscinetto e i piedi piatti sui poggiapiedi.",
-    "Afferra le maniglie o i lati del sedile per la stabilità.",
-    "Mantenendo la schiena dritta, inclinati lentamente in avanti dalle anche finché la parte superiore del corpo non è parallela al suolo.",
-    "Fai una pausa per un momento, quindi torna lentamente alla posizione di partenza spingendo attraverso i glutei e i femorali."
+    "Regola il sedile in modo che le anche siano poco più alte delle ginocchia e il cuscinetto appoggi sulla parte alta della schiena.",
+    "Siediti con i piedi piatti sulle pedane, il cuscinetto dietro le spalle e le mani sulle maniglie o incrociate sul petto.",
+    "Tieni la schiena piatta e fletti lentamente le anche in avanti contro il cuscinetto, abbassando il busto verso le cosce.",
+    "Fai una pausa alla massima flessione, con l'allungamento di femorali e zona lombare.",
+    "Distendi le anche e spingi la schiena contro il cuscinetto per tornare eretto, contraendo i glutei."
   ],
   "aliases": ["macchina seduto good morning", "Good morning da seduto a leva"],
   "sourceHash": {
     "name": "b1723bbfd8496d13a7c3784b71579ce1044162a6df5eb9f1fe6170e8ea698d80",
-    "instructions": "676556485a661a297add3a80f1ddacef5451ec3deb40e5db6e0df52bf915feaf"
+    "instructions": "73b9190d64b458c18a673f9ed587e096b79e22a8f594c4de760fdc5310d99fb3"
   }
 }

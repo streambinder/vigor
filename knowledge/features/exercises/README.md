@@ -57,7 +57,17 @@ enough: no other step is needed.
    is the wrong machine and never ships. A pullover machine is
    drawn with its one long bar pulled down to the lower chest and
    both elbows resting on the elbow pads: small chest-height
-   handles are the wrong machine and never ship.
+   handles are the wrong machine and never ship. An assisted
+   pull-up machine is drawn with the knees or the feet supported
+   on its platform at the peak: a free hang with no platform is
+   the wrong machine and never ships. A seated machine exercise
+   is drawn seated on its seat with its pads in their real
+   places: a standing, lying, or hanging pose for a seated
+   machine, and a seated pose for a standing or lying machine,
+   are the wrong machine and never ship. A crunch machine pad
+   sits in front of the chest and the torso curls forward over
+   it: leaning back against a pad is a back extension, never a
+   crunch.
 4. Equipment: dark charcoal, with a persimmon `#E65D38` accent on
    the barbell shaft. The equipment must be the one in the catalog
    `equipment` field, and the grip and the body position must match

@@ -1,11 +1,11 @@
 {
   "name": "Máquina de dominada asistida",
   "instructions": [
-    "Ajusta la máquina a los ajustes de peso y altura deseados.",
-    "Agarra los agarres con un agarre prono, ligeramente más separados que la anchura de los hombros.",
-    "Cuélgate de un cuelgue con los brazos totalmente extendidos, hombros activados y pies fuera del suelo.",
-    "Activa los músculos de la espalda y tira del cuerpo hacia arriba hacia los agarres, llevando los codos hacia abajo y hacia atrás cerca del cuerpo hasta que la barbilla esté por encima de los agarres.",
-    "Haz una pausa un momento en la parte superior, luego baja lentamente el cuerpo con control total de vuelta a la posición inicial."
+    "Selecciona el peso de asistencia: más peso significa más ayuda de la plataforma.",
+    "Arrodíllate en la plataforma acolchada y agarra las asas con agarre prono, algo más ancho que los hombros.",
+    "Empieza con los brazos extendidos, el tronco erguido y las rodillas apoyadas en la plataforma.",
+    "Tira del cuerpo hacia arriba llevando los codos hacia abajo y atrás hasta que la barbilla supere las asas.",
+    "Haz una pausa arriba y baja lentamente hasta extender los brazos."
   ],
   "aliases": [
     "asistido jalón arriba",
@@ -15,6 +15,6 @@
   ],
   "sourceHash": {
     "name": "1d14958b72fa19a8529815792031d245f48b5bea61d175039e47d0f24bc4cf67",
-    "instructions": "7c434e781260372788766bdd94402213a950178674b7162fed5ac55d23fb53ab"
+    "instructions": "6277fc1b7745a578945d85a5fafcaaee41fc777a72ad9f9a4ca188af25520f9b"
   }
 }

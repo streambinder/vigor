@@ -1,16 +1,16 @@
 {
   "name": "Máquina de abdominal curto (sentado)",
   "instructions": [
-    "Ajuste a altura do assento e a posição da almofada peitoral para maior conforto.",
-    "Sente-se na máquina com as costas contra a almofada peitoral e os pés retos no chão.",
-    "Segure as manoplas ou as barras laterais para estabilidade.",
-    "Contraia o abdômen e incline-se lentamente para trás, permitindo que a almofada peitoral se mova com você.",
-    "Faça uma pausa por um momento na contração máxima, sentindo a tensão no abdômen.",
-    "Expire enquanto volta lentamente à posição inicial, contraindo o abdômen e levantando-se novamente."
+    "Ajuste o assento para que a almofada fique contra a parte alta do peito e selecione o peso.",
+    "Sente-se com as costas no encosto, os pés planos no chão e a almofada em frente ao peito.",
+    "Segure as alças ao lado da almofada e mantenha os quadris parados no assento.",
+    "Expire e flexione o tronco para a frente, levando as costelas em direção à pelve e empurrando a almofada para baixo e para a frente.",
+    "Pause na flexão máxima e contraia os abdominais.",
+    "Inspire e volte lentamente à posição ereta, resistindo à almofada no retorno."
   ],
   "sourceHash": {
     "name": "5d68cfd356abc8e5b8a00480fa3e580eeac392a7fe7bd9dea1a17b86e48c515b",
-    "instructions": "93678d840892fa3c6d24f6483f0ba158ec6d3cc4401c2917ff614e4c6716730f"
+    "instructions": "0e0e1c14cbe6c095309bcd99e61de76dc06e39eb47ac63154fc3407228349cd4"
   },
   "aliases": [
     "Abdominal curto sentado com alavanca (almofada para o peitoral)",

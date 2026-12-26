@@ -1,11 +1,11 @@
 {
   "name": "Machine à traction assistée",
   "instructions": [
-    "Réglez la machine aux réglages de poids et de hauteur souhaités.",
-    "Saisissez les poignées en prise en pronation, légèrement plus écartées que la largeur d'épaules.",
-    "Suspendez-vous en dead hang avec vos bras complètement tendus, vos épaules engagées et vos pieds décollés du sol.",
-    "Engagez vos muscles du dos et tirez votre corps vers le haut vers les poignées, en tirant vos coudes vers le bas et en arrière près du corps jusqu'à ce que votre menton soit au-dessus des poignées.",
-    "Faites une pause un instant en haut, puis descendez lentement votre corps avec un contrôle complet pour revenir à la position de départ."
+    "Choisis la charge d'assistance : plus elle est lourde, plus la plateforme aide.",
+    "Agenouille-toi sur la plateforme rembourrée et saisis les poignées en prise pronation, un peu plus larges que les épaules.",
+    "Pars bras tendus, buste droit, genoux appuyés sur la plateforme.",
+    "Tire le corps vers le haut en amenant les coudes vers le bas et l'arrière jusqu'à passer le menton au-dessus des poignées.",
+    "Marque une pause en haut, puis descends lentement jusqu'aux bras tendus."
   ],
   "aliases": [
     "assisté traction haut",
@@ -15,6 +15,6 @@
   ],
   "sourceHash": {
     "name": "1d14958b72fa19a8529815792031d245f48b5bea61d175039e47d0f24bc4cf67",
-    "instructions": "7c434e781260372788766bdd94402213a950178674b7162fed5ac55d23fb53ab"
+    "instructions": "6277fc1b7745a578945d85a5fafcaaee41fc777a72ad9f9a4ca188af25520f9b"
   }
 }

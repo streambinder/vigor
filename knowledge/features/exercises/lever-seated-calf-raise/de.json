@@ -1,12 +1,12 @@
 {
   "name": "Sitzende Wadenheben-Maschine",
   "instructions": [
-    "Stelle den Sitz der Maschine so ein, dass deine Schultern auf einer Linie mit dem Hebelpolster sind.",
-    "Stelle deine Zehen auf den unteren Teil der Fußplatte und positioniere deine Knie unter dem Hebelpolster.",
-    "Greife die Griffe an den Seiten des Sitzes für Stabilität.",
-    "Drücke das Hebelpolster nach unten, indem du deine Fußgelenke streckst und deine Fersen so hoch wie möglich hebst.",
-    "Mache oben eine Pause und senke dann deine Fersen langsam zurück in die Startposition ab.",
-    "Wiederhole dies für die gewünschte Anzahl an Wiederholungen."
+    "Stelle den Sitz so ein, dass das Polster auf den unteren Oberschenkeln liegt, knapp über den Knien.",
+    "Sitze mit den Fußballen auf der Plattformkante und den Fersen darüber hinaus, Polster über den Oberschenkeln gesichert.",
+    "Greife die Griffe an den Seiten und löse den Sicherheitshebel, falls die Maschine einen hat.",
+    "Heb die Fersen so hoch wie möglich, indem du die Fußgelenke streckst und das Polster mit den Oberschenkeln anhebst.",
+    "Halte oben inne und spanne die Waden an.",
+    "Senke die Fersen langsam unter die Plattformkante in die volle Dehnung."
   ],
   "aliases": [
     "Maschine sitzend Wade Heben",
@@ -18,6 +18,6 @@
   ],
   "sourceHash": {
     "name": "15d6ccd54112b41d5ffa8f7d7922719cf5f12b69b45437d8b411d02da5c13e8b",
-    "instructions": "50825f7e04ab65b690ddc96f24ac2a4139722925049621c64c6f012befc04569"
+    "instructions": "44334bc14cea4098ebb22774706d074ef29f6a29badad3de4e5a257532d1ede9"
   }
 }

@@ -1,11 +1,11 @@
 {
   "name": "Macchina per dip da seduti (presa prona)",
   "instructions": [
-    "Regola la macchina all'altezza appropriata e blocca il corpo in posizione.",
-    "Afferra le maniglie con una presa prona e posiziona il corpo in modo che le braccia siano completamente distese.",
-    "Abbassa il corpo con un movimento controllato piegando i gomiti, mantenendo le braccia strettamente lungo i fianchi e i gomiti che si muovono indietro.",
-    "Continua ad abbassarti finché le braccia non sono parallele al pavimento.",
-    "Fai una pausa per un momento, quindi spingi il corpo di nuovo in alto fino alla posizione di partenza distendendo i gomiti."
+    "Siediti alla macchina per i dip con la schiena contro il cuscinetto, i piedi piatti sul pavimento e la cintura o il cuscinetto sulle cosce fissati se presenti.",
+    "Afferra le maniglie accanto alle anche con presa prona, gomiti piegati e vicini alle costole.",
+    "Spingi le maniglie in basso distendendo i gomiti, con il busto eretto e fermo.",
+    "Fai una pausa a braccia tese e contrai i tricipiti.",
+    "Lascia risalire lentamente le maniglie finché i gomiti sono di nuovo piegati, senza sollevare le spalle."
   ],
   "aliases": [
     "macchina prona tricipiti dip",
@@ -13,6 +13,6 @@
   ],
   "sourceHash": {
     "name": "e635c00688a0caa534cdf2e3c01f4e9d8278c1811f22b895f59d6350b02ff542",
-    "instructions": "2c88ccb524f480222a9fa1d87f9129a16da138871efb2cdd357c2fe203577df8"
+    "instructions": "a3b68a9050737d673df56a8d65762a89b8dddf2bef097bb53a73a7dc0b441869"
   }
 }

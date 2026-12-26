@@ -1,11 +1,11 @@
 {
   "name": "Máquina de curl femoral sentado",
   "instructions": [
-    "Ajusta la máquina a tu cuerpo y siéntate con la espalda contra el respaldo.",
-    "Coloca la parte inferior de las piernas bajo la palanca acolchada, justo por encima de los tobillos, y agarra las manijas laterales para apoyarte.",
-    "Manteniendo los muslos inmóviles, exhala y flexiona las piernas lo máximo posible.",
-    "Mantén la posición contraída durante una breve pausa mientras aprietas los isquiotibiales.",
-    "Inhala y baja lentamente la palanca hasta la posición inicial."
+    "Ajusta el asiento y el respaldo para que las rodillas se alineen con el eje de la máquina.",
+    "Siéntate con la espalda contra el respaldo, la almohadilla sujeta sobre los muslos y el rodillo tras las piernas sobre los tobillos.",
+    "Agarra las asas a los lados y mantén las caderas presionadas en el asiento.",
+    "Flexiona el rodillo hacia abajo y atrás bajo el asiento doblando las rodillas, apretando los isquiotibiales.",
+    "Haz una pausa con las rodillas totalmente flexionadas y deja subir el rodillo lentamente hasta que las piernas queden casi extendidas."
   ],
   "aliases": [
     "sentado pierna curl",
@@ -15,6 +15,6 @@
   ],
   "sourceHash": {
     "name": "2011a046ed3abb2fa0316343deb3adbf829ae26f41189830927ffe597fa486c5",
-    "instructions": "76503ca077d858d4bc2513332e5072dbe183c615f2b63f472b3ebea95eb278a7"
+    "instructions": "a052637be2a7b1d643c009be500514454285131bf3b567ade1df4dcdba59b79f"
   }
 }

@@ -1,10 +1,10 @@
 {
   "name": "Máquina de encolhimento de ombros",
   "instructions": [
-    "Ajuste a altura do assento e posicione-se na máquina de alavanca com as costas contra a almofada.",
-    "Segure as manoplas com pegada por cima e mantenha os braços retos.",
-    "Mantendo as costas retas, encolha os ombros diretamente para cima em direção às orelhas o mais alto possível, sem girá-los.",
-    "Segure a contração no topo por um momento, depois controle a descida ao baixar lentamente os ombros de volta à posição inicial."
+    "Fique de pé na máquina com os pés sob os quadris e segure as alças junto às coxas, braços estendidos.",
+    "Fique ereto com o peito levantado e o pescoço neutro.",
+    "Encolha os ombros retos em direção às orelhas levantando as alças, sem girar os ombros nem flexionar os cotovelos.",
+    "Pause no topo e baixe as alças lentamente ao início."
   ],
   "aliases": [
     "máquina encolhimento",
@@ -12,6 +12,6 @@
   ],
   "sourceHash": {
     "name": "a6bf0492cab9ad82298483dd57d0da911181380af9d93fb41f388f9c7dd83309",
-    "instructions": "6ad98857a7bc21642caeae6e077242358b3b4bd155a3c546ae90518e0233ceb3"
+    "instructions": "a1f3029a651e17f214b330b8a90cd6fbff85fbc7aa9c7c40c5bb3bfb550d936c"
   }
 }

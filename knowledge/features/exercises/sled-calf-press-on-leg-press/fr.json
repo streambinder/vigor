@@ -1,10 +1,10 @@
 {
   "name": "Presse à cuisses (presse mollets)",
   "instructions": [
-    "Réglez l'assise de sorte que vos genoux soient légèrement pliés lorsque vos pieds sont sur le traîneau, en gardant vos lombaires contre le coussin.",
-    "Placez vos pieds écartés à largeur d'épaules sur le traîneau, les orteils pointant vers l'avant.",
-    "Relâchez les poignées de sécurité et poussez le traîneau en tendant vos genoux et vos chevilles, sans verrouiller complètement vos genoux en haut.",
-    "Faites une pause un instant en haut, puis descendez lentement le traîneau en pliant vos genoux et vos chevilles."
+    "Assieds-toi à la presse à jambes, dos contre le coussin, avant-pieds sur le bord inférieur de la plateforme, talons hors du bord.",
+    "Pousse le chariot jusqu'à jambes presque tendues et tiens-le genoux fixes.",
+    "Étends les chevilles pour pousser la plateforme avec les avant-pieds en contractant les mollets, sans fléchir les genoux.",
+    "Marque une pause en flexion plantaire complète, puis laisse les talons descendre lentement sous le bord de la plateforme jusqu'à l'étirement."
   ],
   "aliases": [
     "traîneau mollet développé jambe développé",
@@ -12,6 +12,6 @@
   ],
   "sourceHash": {
     "name": "cd08c35b429c8fb827b52985c683330256a31583815cd68f4c04218faee52c5d",
-    "instructions": "4a9caf28182aecea9eed544a5ad838b63840aa5f599818b4a89a3884faac09d9"
+    "instructions": "668c8571dd60171bc9e7da1105140c18c257e79a8fb85fd08979745b20ef218f"
   }
 }

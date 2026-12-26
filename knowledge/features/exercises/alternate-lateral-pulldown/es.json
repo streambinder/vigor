@@ -1,17 +1,15 @@
 {
   "name": "Jalón lateral alterno",
   "instructions": [
-    "Siéntate en la máquina de polea con la espalda recta y los pies planos en el suelo.",
-    "Agarra los agarres con agarre prono, ligeramente más anchos que a la anchura de los hombros.",
-    "Inclínate ligeramente hacia atrás y tira de los agarres hacia el pecho superior, apretando los omóplatos.",
-    "Haz una pausa en la parte inferior y aprieta los dorsales.",
-    "Suelta lentamente los agarres de vuelta a la posición inicial."
+    "Siéntate en la máquina de jalón con los muslos bajo las almohadillas y los pies planos en el suelo.",
+    "Agarra una asa en cada mano con agarre neutro, brazos extendidos sobre la cabeza.",
+    "Inclínate ligeramente hacia atrás, levanta el pecho y mantén el tronco quieto.",
+    "Tira de una asa hacia la parte alta del pecho, llevando el codo hacia abajo y atrás, mientras el otro brazo sigue extendido.",
+    "Devuelve esa asa lentamente y tira del otro lado, alternando los brazos en cada repetición."
   ],
-  "aliases": [
-    "alternado lateral jalón"
-  ],
+  "aliases": ["alternado lateral jalón"],
   "sourceHash": {
     "name": "b74ed503eb6cae678c0479216b18d97abd9436920d2132da56ef7a197584c4e4",
-    "instructions": "87f1c01947c9497c8f471e8a210d20c36b15de485bc920b0a00cb7ce0068ec9c"
+    "instructions": "a9491b19471a77ad7256be5c8b2c25dfbba493a84aa362f5cb602dcc19b32de6"
   }
 }

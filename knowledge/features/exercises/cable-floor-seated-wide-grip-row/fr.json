@@ -1,18 +1,16 @@
 {
   "name": "Rowing assis au sol prise large à la poulie",
   "instructions": [
-    "S'asseoir au sol jambes tendues et dos droit.",
-    "Fixer une poignée de câble à une poulie basse et placer la poulie derrière vous.",
-    "Saisir la poignée en prise large en pronation, paumes vers le bas.",
-    "Se pencher légèrement en arrière, en gardant le dos droit et la poitrine sortie et relevée.",
-    "Tirer la poignée vers la taille, en contractant fort les omoplates l'une contre l'autre.",
-    "Faire une pause un instant en haut, puis contrôler le retour en relâchant lentement la poignée vers la position de départ."
+    "Assieds-toi au sol face à la poulie basse, jambes tendues, pieds calés contre la machine.",
+    "Saisis la barre large en prise pronation, paumes vers le bas, mains plus larges que les épaules.",
+    "Assieds-toi droit, dos plat, bras tendus vers la poulie devant toi.",
+    "Tire la barre vers le bas de la poitrine en amenant les coudes en arrière et l'extérieur.",
+    "Marque une pause et serre les omoplates.",
+    "Tends lentement les bras vers la poulie avec contrôle."
   ],
-  "aliases": [
-    "poulie sol assis large prise tirage"
-  ],
+  "aliases": ["poulie sol assis large prise tirage"],
   "sourceHash": {
     "name": "9897b26d28f200b5fe6e4d7269dd2c0c8685505a64cfeda62325bd037f156e7b",
-    "instructions": "0fba44fa540647249ab4e2f08453a31a71bc054c93e0f3ea61c34d466ef8451f"
+    "instructions": "f65362aebde75a152524fb08e2f9b7b191c28e9a0234e0ee4bf88f85d67209d0"
   }
 }

@@ -1,12 +1,12 @@
 {
   "name": "Macchina per crunch addominali (da seduto)",
   "instructions": [
-    "Regola l'altezza del sedile e la posizione del cuscinetto toracico per maggiore comfort.",
-    "Siediti sulla macchina con la schiena contro il cuscinetto toracico e i piedi piatti sul pavimento.",
-    "Afferra le maniglie o le barre laterali per stabilità.",
-    "Attiva gli addominali e inclinati lentamente indietro, lasciando che il cuscinetto toracico si muova con te.",
-    "Fai una pausa per un momento alla massima contrazione, sentendo la tensione negli addominali.",
-    "Espira mentre torni lentamente alla posizione di partenza, contraendo gli addominali e sollevandoti di nuovo."
+    "Regola il sedile in modo che il cuscinetto toracico appoggi sulla parte alta del petto e seleziona il peso.",
+    "Siediti con la schiena contro lo schienale, i piedi piatti sul pavimento e il cuscinetto davanti al petto.",
+    "Afferra le maniglie ai lati del cuscinetto e tieni le anche ferme sul sedile.",
+    "Espira e fletti il busto in avanti, portando le costole verso il bacino e spingendo il cuscinetto in basso e in avanti.",
+    "Fai una pausa alla massima flessione e contrai gli addominali.",
+    "Inspira e torna lentamente in posizione eretta, resistendo al cuscinetto nel ritorno."
   ],
   "aliases": [
     "macchina seduto crunch",
@@ -15,6 +15,6 @@
   ],
   "sourceHash": {
     "name": "5d68cfd356abc8e5b8a00480fa3e580eeac392a7fe7bd9dea1a17b86e48c515b",
-    "instructions": "93678d840892fa3c6d24f6483f0ba158ec6d3cc4401c2917ff614e4c6716730f"
+    "instructions": "0e0e1c14cbe6c095309bcd99e61de76dc06e39eb47ac63154fc3407228349cd4"
   }
 }

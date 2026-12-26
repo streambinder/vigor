@@ -1,11 +1,11 @@
 {
   "name": "Maschine für unterstützte Klimmzüge",
   "instructions": [
-    "Stelle die Maschine auf deine gewünschten Gewichts- und Höheneinstellungen ein.",
-    "Greife die Griffe im Obergriff, etwas weiter als schulterbreit auseinander.",
-    "Hänge in einem Dead Hang mit vollständig gestreckten Armen, angespannten Schultern und Füßen vom Boden abgehoben.",
-    "Spanne deine Rückenmuskeln an und ziehe deinen Körper zu den Griffen hoch, ziehe deine Ellenbogen nach unten und hinten eng am Körper, bis dein Kinn über den Griffen ist.",
-    "Mache oben einen Moment Pause, senke dann deinen Körper langsam mit voller Kontrolle zurück in die Startposition."
+    "Wähle das Unterstützungsgewicht: Mehr Gewicht bedeutet mehr Hilfe von der Plattform.",
+    "Knie dich auf die gepolsterte Plattform und greife die Griffe im Obergriff, etwas weiter als schulterbreit.",
+    "Beginne mit gestreckten Armen, aufrechtem Oberkörper und den Knien auf der Plattform.",
+    "Ziehe den Körper nach oben, indem du die Ellbogen nach unten und hinten führst, bis das Kinn über den Griffen ist.",
+    "Halte oben inne und senke dich langsam bis zu gestreckten Armen."
   ],
   "aliases": [
     "unterstützt Zug hoch",
@@ -15,6 +15,6 @@
   ],
   "sourceHash": {
     "name": "1d14958b72fa19a8529815792031d245f48b5bea61d175039e47d0f24bc4cf67",
-    "instructions": "7c434e781260372788766bdd94402213a950178674b7162fed5ac55d23fb53ab"
+    "instructions": "6277fc1b7745a578945d85a5fafcaaee41fc777a72ad9f9a4ca188af25520f9b"
   }
 }

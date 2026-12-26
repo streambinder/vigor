@@ -1,11 +1,11 @@
 {
   "name": "Máquina de remada alta (um braço)",
   "instructions": [
-    "Ajuste a altura do assento e posicione-se voltado para a máquina.",
-    "Segure a manopla com uma mão e mantenha as costas retas e o peito alto.",
-    "Puxe a manopla em direção ao corpo, mantendo o cotovelo junto ao lado do corpo.",
-    "Contraia os músculos das costas e as escápulas uma contra a outra no topo do movimento.",
-    "Solte lentamente a manopla de volta à posição inicial, controlando o retorno."
+    "Ajuste o assento e a almofada para que o peito apoie nela e os pés fiquem planos na plataforma.",
+    "Segure a alça com uma mão e estenda esse braço para cima e para a frente, com o peito na almofada.",
+    "Puxe a alça para baixo e para trás em direção às costelas, levando o cotovelo para baixo junto ao tronco.",
+    "Pause e contraia o dorsal e a escápula embaixo.",
+    "Estenda o braço lentamente ao início, termine a série e troque de lado."
   ],
   "aliases": [
     "máquina um braço lateral alto remada",
@@ -13,6 +13,6 @@
   ],
   "sourceHash": {
     "name": "cb7d2e74cde64a436aaae0d02dbc7fd62b033f7b11cba7882146217941f89275",
-    "instructions": "8e64324a77ed9e928825fbd830cb6408d6c7becee6fa83cb0555634bbb600ab5"
+    "instructions": "45af66964cf5a651f42bb64d9abd6ba07a1d77bdbe9c2ba2914cbb12f5c46a56"
   }
 }

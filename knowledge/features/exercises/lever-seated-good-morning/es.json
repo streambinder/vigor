@@ -1,11 +1,11 @@
 {
   "name": "Máquina de buenos días sentado",
   "instructions": [
-    "Ajusta la altura del asiento de modo que tus caderas estén ligeramente más altas que tus rodillas.",
-    "Siéntate en la máquina con la espalda contra la almohadilla y los pies planos en los reposapiés.",
-    "Agarra los agarres o los lados del asiento para mayor estabilidad.",
-    "Manteniendo la espalda recta, inclínate lentamente hacia adelante desde las caderas hasta que la parte superior de tu cuerpo esté paralela al suelo.",
-    "Pausa un momento, luego vuelve lentamente a la posición inicial empujando con los glúteos y los isquiotibiales."
+    "Ajusta el asiento para que las caderas queden algo más altas que las rodillas y la almohadilla apoye en la parte alta de la espalda.",
+    "Siéntate con los pies planos en los apoyos, la almohadilla tras los hombros y las manos en las asas o cruzadas en el pecho.",
+    "Mantén la espalda plana y flexiona lentamente las caderas hacia adelante contra la almohadilla, bajando el tronco hacia los muslos.",
+    "Haz una pausa en la flexión máxima, con estiramiento en isquiotibiales y zona lumbar.",
+    "Extiende las caderas y empuja la espalda contra la almohadilla para volver erguido, apretando los glúteos."
   ],
   "aliases": [
     "máquina sentado good morning",
@@ -13,6 +13,6 @@
   ],
   "sourceHash": {
     "name": "b1723bbfd8496d13a7c3784b71579ce1044162a6df5eb9f1fe6170e8ea698d80",
-    "instructions": "676556485a661a297add3a80f1ddacef5451ec3deb40e5db6e0df52bf915feaf"
+    "instructions": "73b9190d64b458c18a673f9ed587e096b79e22a8f594c4de760fdc5310d99fb3"
   }
 }

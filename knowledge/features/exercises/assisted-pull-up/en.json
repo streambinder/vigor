@@ -11,11 +11,11 @@
   "primaryMuscles": ["back"],
   "secondaryMuscles": ["arms", "shoulders"],
   "instructions": [
-    "Adjust the machine to your desired weight and height settings.",
-    "Grasp the handles with an overhand grip, slightly wider than shoulder-width apart.",
-    "Hang from a dead hang with your arms fully extended, shoulders engaged, and feet off the ground.",
-    "Engage your back muscles and pull your body up toward the handles, pulling your elbows down and back close to your body until your chin is above the handles.",
-    "Pause for a moment at the top, then slowly lower your body back down with full control to the starting position."
+    "Select the assistance weight: more weight means more help from the platform.",
+    "Kneel on the padded platform and grip the handles with an overhand grip, slightly wider than shoulder width.",
+    "Start with your arms straight, your torso upright, and your knees supported by the platform.",
+    "Pull your body up by driving your elbows down and back until your chin clears the handles.",
+    "Pause at the top, then lower slowly until your arms are straight."
   ],
   "difficulty": 30,
   "is_mobility": false,

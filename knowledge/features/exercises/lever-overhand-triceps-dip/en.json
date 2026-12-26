@@ -11,11 +11,11 @@
   "primaryMuscles": ["arms"],
   "secondaryMuscles": ["chest", "shoulders"],
   "instructions": [
-    "Adjust the machine to the appropriate height and secure your body in position.",
-    "Grasp the handles with an overhand grip and position your body so your arms are fully extended.",
-    "Lower your body in a controlled movement by bending your elbows, keeping your upper arms close to your sides and your elbows tracking back.",
-    "Continue lowering until your upper arms are parallel to the floor.",
-    "Pause for a moment, then push yourself back up to the starting position by extending your elbows."
+    "Sit in the dip machine with your back against the pad, feet flat on the floor, and the seat belt or thigh pad secured if fitted.",
+    "Grip the handles beside your hips with an overhand grip, elbows bent and tucked beside your ribs.",
+    "Press the handles down by extending your elbows, keeping your torso upright and still.",
+    "Pause with your arms extended and squeeze your triceps.",
+    "Let the handles rise slowly until your elbows are bent again, without shrugging your shoulders."
   ],
   "difficulty": 35,
   "is_mobility": false,
