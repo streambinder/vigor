@@ -263,7 +263,7 @@ func TestExerciseTypeVocabulary(t *testing.T) {
 // the six machine-cardio exercises the Anytime Fitness Terni gym has
 // (treadmill walk and run, stationary bike, elliptical, rowing
 // machine, stepmill) are all servable with that gym's equipment, and
-// the two corrected exercises no longer claim leverage machine. The
+// the two corrected exercises claim only their exact equipment. The
 // gym list is the equipment of
 // ~/workspace/anytime-gym/gym-anytime-fitness-terni.json, copied here
 // because the repo cannot read it. Servable means the production
@@ -274,8 +274,8 @@ func TestMachineCardioAtAnytimeGym(t *testing.T) {
 		"treadmill": true, "stationary bike": true,
 		"elliptical machine": true, "stepmill machine": true,
 		"rowing machine": true, "cable": true,
-		"leverage machine": true, "smith machine": true,
-		"dip station": true, "pull-up bar": true, "dumbbell": true,
+		"smith machine": true,
+		"dip station":   true, "pull-up bar": true, "dumbbell": true,
 		"bench": true, "barbell": true, "ez barbell": true,
 		"olympic barbell": true, "power rack": true,
 		"stability ball": true, "roller": true, "kettlebell": true,

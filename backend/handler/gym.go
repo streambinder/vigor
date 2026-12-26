@@ -33,6 +33,9 @@ func postGym(c *fiber.Ctx) error {
 		if errors.Is(err, service.ErrGymPromptTooLong) {
 			return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "gym prompt exceeds maximum length"})
 		}
+		if errors.Is(err, service.ErrUnknownEquipment) {
+			return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": err.Error()})
+		}
 		return c.Status(http.StatusInternalServerError).JSON(fiber.Map{"error": "failed to create gym"})
 	}
 
@@ -89,6 +92,9 @@ func putGym(c *fiber.Ctx) error {
 		}
 		if errors.Is(err, service.ErrGymPromptTooLong) {
 			return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "gym prompt exceeds maximum length"})
+		}
+		if errors.Is(err, service.ErrUnknownEquipment) {
+			return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": err.Error()})
 		}
 		return c.Status(http.StatusInternalServerError).JSON(fiber.Map{"error": "failed to update gym"})
 	}

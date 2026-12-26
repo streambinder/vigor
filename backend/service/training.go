@@ -728,7 +728,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			if err := database.Knowledge.Where("id IN ?", ids).Find(&elementCatalog).Error; err != nil {
 				return nil, err
 			}
-			workExercises = injectElementExercises(workExercises, elementCatalog, database.ExpandDeclaredEquipment(equipmentIDs))
+			workExercises = injectElementExercises(workExercises, elementCatalog, equipmentIDs)
 		}
 	}
 
@@ -783,9 +783,6 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 	for _, eq := range favoriteEquipment {
 		favoriteEquipmentIDs = append(favoriteEquipmentIDs, eq.ID)
 	}
-	// A favorite generic parent covers its dedicated children
-	// (cycle 029 footprint expansion).
-	favoriteEquipmentIDs = database.ExpandDeclaredEquipment(favoriteEquipmentIDs)
 
 	var knowledge llm.NodeKnowledge
 	var tracker *llm.KnowledgeTracker
@@ -1214,7 +1211,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			DurationMinutes:         duration,
 			Training:                training,
 			Exercises:               judgeExercises,
-			EquipmentIDs:            database.ExpandDeclaredEquipment(equipmentIDs),
+			EquipmentIDs:            equipmentIDs,
 			Elements:                elements,
 			Conflicts:               conflicts,
 			DecisionReasons:         decisionReasons,
@@ -1937,17 +1934,10 @@ func mergeSelectedExerciseEquipment(training *model.Training, equipmentIDs []str
 		log.Warn().Err(err).Msg("equipment coverage: failed to load selected exercises")
 		return equipmentIDs
 	}
-	// A dedicated machine covered by its declared generic parent
-	// is not missing gear (cycle 029 footprint): the declared list
-	// stays as declared.
-	parents := map[string]string{}
-	if catalog, err := database.EquipmentCatalog(); err == nil {
-		parents = model.EquipmentParents(catalog)
-	}
 	merged := append([]string{}, equipmentIDs...)
 	for _, ex := range exercises {
 		for _, eq := range ex.Equipment {
-			if !declared[eq] && !declared[parents[eq]] {
+			if !declared[eq] {
 				declared[eq] = true
 				merged = append(merged, eq)
 				log.Debug().Str("exercise", ex.ID).Str("equipment", eq).Msg("equipment coverage: merged undeclared gear")

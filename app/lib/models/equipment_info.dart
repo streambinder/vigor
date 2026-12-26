@@ -7,8 +7,6 @@ class EquipmentInfo {
   /// structured ten-language names from the catalog data (cycle 029)
   final Map<String, String> names;
 
-  /// generic parent id for a dedicated machine, empty otherwise
-  final String parent;
   final bool dedicated;
   final bool loadable;
 
@@ -17,7 +15,6 @@ class EquipmentInfo {
     required this.isWeighted,
     this.aliases = const [],
     this.names = const {},
-    this.parent = '',
     this.dedicated = false,
     this.loadable = false,
   });
@@ -31,7 +28,6 @@ class EquipmentInfo {
           (key, value) => MapEntry(key, value as String),
         ) ??
         const {},
-    parent: json['parent'] as String? ?? '',
     dedicated: json['dedicated'] as bool? ?? false,
     loadable: json['loadable'] as bool? ?? false,
   );

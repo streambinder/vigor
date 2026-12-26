@@ -1453,9 +1453,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get equipmentKettlebell => '壶铃';
 
   @override
-  String get equipmentLeverageMachine => '杠杆器械';
-
-  @override
   String get equipmentMedicineBall => '药球';
 
   @override
@@ -1481,9 +1478,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get equipmentSkiergMachine => '滑雪机';
-
-  @override
-  String get equipmentSledMachine => '雪橇机';
 
   @override
   String get equipmentSmithMachine => '史密斯机';

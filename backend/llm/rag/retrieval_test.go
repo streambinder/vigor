@@ -196,7 +196,7 @@ func TestPinProgramMovements(t *testing.T) {
 
 	t.Run("plainest token match wins over assisted variants", func(t *testing.T) {
 		catalog := []model.Exercise{
-			{ID: "assisted-chest-dip-kneeling", Name: "Assisted Chest Dip (Kneeling)", Equipment: []string{"leverage machine"}},
+			{ID: "assisted-chest-dip-kneeling", Name: "Assisted Chest Dip (Kneeling)", Equipment: []string{"assisted dip machine"}},
 			{ID: "chest-dip", Name: "Chest Dip", Equipment: []string{"dip station"}},
 			{ID: "triceps-dip", Name: "Triceps Dip", Equipment: []string{"dip station"}},
 		}

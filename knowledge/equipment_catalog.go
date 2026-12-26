@@ -28,7 +28,9 @@ func loadEquipmentVocabulary() ([]model.Equipment, error) {
 		return nil, err
 	}
 	var rows []model.Equipment
-	if err := json.Unmarshal(raw, &rows); err != nil {
+	decoder := json.NewDecoder(strings.NewReader(string(raw)))
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(&rows); err != nil {
 		return nil, err
 	}
 	if len(rows) == 0 {
@@ -50,8 +52,9 @@ func loadExerciseMerges() ([]exerciseMergeRecord, error) {
 }
 
 // validateEquipmentCatalog is the fail-closed equipment and merge
-// validation (cycle 029): unique ids, ten structured names on every
-// entry, one-level generic parents, every exercise equipment
+// validation: unique ids, ten structured names on every
+// entry, flat equipment with no parent field (cycle 034, unknown
+// fields rejected at load), every exercise equipment
 // reference in vocabulary, dedicated entries serving one movement
 // (a common pattern or a common primary muscle across their
 // exercises, emphasis variants included), and merge-map parity of
@@ -76,25 +79,6 @@ func validateEquipmentCatalog() error {
 			}
 		}
 	}
-	for _, entry := range vocabulary {
-		if entry.Parent == "" {
-			continue
-		}
-		parent, ok := byID[entry.Parent]
-		if !ok {
-			return fmt.Errorf("equipment %s parent %q not in vocabulary", entry.ID, entry.Parent)
-		}
-		if entry.Parent == entry.ID {
-			return fmt.Errorf("equipment %s is its own parent", entry.ID)
-		}
-		if parent.Dedicated {
-			return fmt.Errorf("equipment %s parent %q is dedicated, want generic", entry.ID, entry.Parent)
-		}
-		if parent.Parent != "" {
-			return fmt.Errorf("equipment %s parent %q has a parent, want one level", entry.ID, entry.Parent)
-		}
-	}
-
 	bundles, err := loadExerciseCatalog(filepath.Join("features", "exercises"))
 	if err != nil {
 		return err

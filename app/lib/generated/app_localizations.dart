@@ -2850,12 +2850,6 @@ abstract class AppLocalizations {
   /// **'Kettlebell'**
   String get equipmentKettlebell;
 
-  /// No description provided for @equipmentLeverageMachine.
-  ///
-  /// In en, this message translates to:
-  /// **'Leverage Machine'**
-  String get equipmentLeverageMachine;
-
   /// No description provided for @equipmentMedicineBall.
   ///
   /// In en, this message translates to:
@@ -2909,12 +2903,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'SkiErg Machine'**
   String get equipmentSkiergMachine;
-
-  /// No description provided for @equipmentSledMachine.
-  ///
-  /// In en, this message translates to:
-  /// **'Sled Machine'**
-  String get equipmentSledMachine;
 
   /// No description provided for @equipmentSmithMachine.
   ///

@@ -1504,9 +1504,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get equipmentKettlebell => 'Kettlebell';
 
   @override
-  String get equipmentLeverageMachine => 'Machine à Levier';
-
-  @override
   String get equipmentMedicineBall => 'Médecine Ball';
 
   @override
@@ -1532,9 +1529,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get equipmentSkiergMachine => 'SkiErg';
-
-  @override
-  String get equipmentSledMachine => 'Traîneau';
 
   @override
   String get equipmentSmithMachine => 'Machine Smith';

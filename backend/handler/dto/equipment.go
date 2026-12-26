@@ -6,7 +6,6 @@ type EquipmentItem struct {
 	IsWeighted bool              `json:"is_weighted"`
 	Aliases    []string          `json:"aliases,omitempty"`
 	Names      map[string]string `json:"names,omitempty"`
-	Parent     string            `json:"parent,omitempty"`
 	Dedicated  bool              `json:"dedicated,omitempty"`
 	Loadable   bool              `json:"loadable,omitempty"`
 }

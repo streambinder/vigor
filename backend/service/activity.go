@@ -164,13 +164,8 @@ func ShuffleActivity(userID uuid.UUID, activityID string) (model.Activity, error
 					SELECT 1 FROM exercise_equipment ee
 					WHERE ee.exercise_id = exercises.id
 					AND ee.equipment_id NOT IN ?
-					AND NOT EXISTS (
-						SELECT 1 FROM equipment eq
-						WHERE eq.id = ee.equipment_id
-						AND eq.parent IN ?
-					)
 				)
-			)`, equipment, equipment)
+			)`, equipment)
 		} else {
 			q = q.Where(`NOT EXISTS (
 				SELECT 1 FROM exercise_equipment WHERE exercise_equipment.exercise_id = exercises.id
