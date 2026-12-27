@@ -59,6 +59,7 @@ func Init() error {
 		&model.Block{},
 		&model.Activity{},
 		&model.Gym{},
+		&model.Scheda{},
 		&model.Partner{},
 		&model.Report{},
 		&model.Proficiency{},

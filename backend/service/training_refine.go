@@ -55,6 +55,9 @@ func refineTraining(userID uuid.UUID, trainingID string, critique string, reques
 	if original.CompletedAt != nil {
 		return nil, ErrTrainingAlreadyCompleted
 	}
+	if original.SchedaID != nil {
+		return nil, ErrAccessDenied
+	}
 
 	var ownerProfile model.Profile
 	if err := database.DB.First(&ownerProfile, "user_id = ?", original.UserID).Error; err != nil {

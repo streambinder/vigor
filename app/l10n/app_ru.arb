@@ -716,7 +716,19 @@
   "parentTraining": "Родительская тренировка",
   "childTraining": "Дочерняя тренировка",
   "finalizationRetryMessage": "Финальная проверка не пройдена: {reason}. Перезапуск с этапа «{node}» (попытка {attempt})...",
-  "@finalizationRetryMessage": {"placeholders": {"reason": {"type": "String"}, "node": {"type": "String"}, "attempt": {"type": "int"}}},
+  "@finalizationRetryMessage": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "node": {
+        "type": "String"
+      },
+      "attempt": {
+        "type": "int"
+      }
+    }
+  },
   "finalizationReasonConflict": "указанный риск не смягчён в программе",
   "finalizationReasonAdherence": "явный элемент запроса отсутствует или противоречит программе",
   "finalizationReasonCopyTruth": "описание утверждает то, чего нет в программе",
@@ -831,7 +843,81 @@
   "revertAllOverrides": "Сбросить всё",
   "ratingRefersToProposed": "Оценивайте изначально предложенную дозу, а не выполненную.",
   "proposedDose": "Предложено: {dose}",
-  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "@proposedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
   "performedDose": "Выполнено: {dose}",
-  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
+  "@performedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "schedeTitle": "Планы тренера",
+  "addScheda": "Добавить план",
+  "noSchedeYet": "Планов пока нет",
+  "schedaArchived": "В архиве",
+  "schedaArchive": "В архив",
+  "schedaUnarchive": "Восстановить",
+  "schedaNextDay": "Следующий: {label}",
+  "schedaDaysCount": "Дней: {count}",
+  "schedaBuilderTitle": "Новый план",
+  "schedaEditTitle": "Изменить план",
+  "schedaName": "Название плана",
+  "schedaNamePlaceholder": "напр. Силовой блок A",
+  "schedaAddDay": "Добавить день",
+  "schedaRemoveDay": "Удалить день",
+  "schedaDayLabel": "Название дня",
+  "schedaDayLabelPlaceholder": "напр. Ноги",
+  "schedaWorkArea": "Работа",
+  "schedaAddWorkSection": "Добавить рабочий раздел",
+  "schedaWorkSectionLabel": "Название раздела (необязательно)",
+  "schedaAddBlock": "Добавить блок",
+  "schedaBlockRepeats": "Повторы блока",
+  "schedaBlockRestSeconds": "Отдых между повторами (с, необязательно)",
+  "schedaAddExercise": "Добавить упражнение",
+  "schedaAddAlternative": "Добавить альтернативу (ИЛИ)",
+  "schedaAlternativeOr": "или",
+  "schedaRemove": "Удалить",
+  "schedaWeightOptional": "Предписанный вес (кг, необязательно)",
+  "schedaRestOptionalSeconds": "Отдых после упражнения (с, необязательно)",
+  "schedaRecapTitle": "Сводка плана",
+  "schedaRecapEdit": "Вернуться к редактированию",
+  "schedaConfirmSave": "Подтвердить и сохранить",
+  "schedaSaved": "План сохранён",
+  "schedaSaveFailed": "Не удалось сохранить план",
+  "schedaValidationName": "Укажите название плана",
+  "schedaValidationGym": "Назначьте залу план",
+  "schedaValidationDayEmpty": "В каждом дне нужен хотя бы один блок",
+  "schedaValidationBlockEmpty": "В каждом блоке нужно хотя бы одно упражнение",
+  "schedaValidationDose": "Укажите повторы или длительность для каждого упражнения",
+  "schedaRestByVigor": "Отдых задаёт Vigor",
+  "schedaMode": "План",
+  "schedaSelectScheda": "План тренера",
+  "schedaNoSchedeAvailable": "Нет активных планов. Создайте план в профиле.",
+  "schedaSelectDay": "День",
+  "schedaProposedDay": "Предложен: {label}",
+  "schedaPostponeTitle": "Отложить этот день плана?",
+  "schedaPostponeMessage": "Готовность низкая ({score}). День плана остаётся в очереди: сегодня попробуйте индивидуальную тренировку или мобильность.",
+  "schedaPostponeCustom": "Индивидуальная тренировка",
+  "schedaPostponeMobility": "Мобильность",
+  "schedaDeviationsTitle": "Отклонения от плана",
+  "schedaDeviationSubstitute": "{exercise} заменено на {replacement}",
+  "schedaDeviationSkip": "{exercise} пропущено",
+  "schedaDeviationSwap": "{exercise} заменено на {replacement}",
+  "schedaDeviationReasonEquipment": "Оборудование недоступно",
+  "schedaDeviationReasonSafety": "Безопасность",
+  "methodologyScheda": "План тренера",
+  "schedaCatalogEmpty": "Нет упражнений по вашему запросу",
+  "schedaCatalogLoadFailed": "Не удалось загрузить каталог упражнений",
+  "schedaEmptyArea": "Пусто",
+  "schedaMoveUp": "Вверх",
+  "schedaMoveDown": "Вниз",
+  "schedaArchivedSuccessfully": "План в архиве",
+  "schedaUnarchivedSuccessfully": "План восстановлен"
 }

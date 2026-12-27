@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import '../models/muscle_progress.dart';
 import '../models/gym.dart';
+import '../models/scheda.dart';
 import '../models/progress.dart';
 import '../models/flow_session.dart';
 import '../models/training.dart';
@@ -12,6 +13,7 @@ import 'exercise_player_service.dart';
 import 'flow_service.dart';
 import 'training_service.dart';
 import 'gym_service.dart';
+import 'scheda_service.dart';
 import 'progress_service.dart';
 import 'user_service.dart';
 import 'secure_storage_service.dart';
@@ -30,6 +32,7 @@ class ServiceLocator extends ChangeNotifier {
   TrainingService? _trainingService;
   ExercisePlayerService? _exercisePlayerService;
   GymService? _gymService;
+  SchedaService? _schedaService;
   ProgressService? _progressService;
   UserService? _userService;
   HealthDataService? _healthDataService;
@@ -37,6 +40,7 @@ class ServiceLocator extends ChangeNotifier {
 
   // shared observable state for cross-screen sync
   final ValueNotifier<List<Gym>?> gymsNotifier = ValueNotifier(null);
+  final ValueNotifier<List<Scheda>?> schedeNotifier = ValueNotifier(null);
   final ValueNotifier<List<Training>?> trainingsNotifier = ValueNotifier(null);
   final ValueNotifier<bool> isCalibratingNotifier = ValueNotifier(false);
   final ValueNotifier<Map<String, dynamic>?> healthDailyNotifier =
@@ -63,6 +67,7 @@ class ServiceLocator extends ChangeNotifier {
 
   // concurrency guards to prevent duplicate refresh requests
   bool _isRefreshingGyms = false;
+  bool _isRefreshingSchede = false;
   bool _isRefreshingTrainings = false;
   bool _isRefreshingFlowSessions = false;
 
@@ -85,6 +90,8 @@ class ServiceLocator extends ChangeNotifier {
         refreshHealthDaily();
       case GymListChanged():
         refreshGyms();
+      case SchedaListChanged():
+        refreshSchede();
       case HealthSyncCompleted():
         refreshHealthDaily();
         refreshTrainings();
@@ -110,6 +117,11 @@ class ServiceLocator extends ChangeNotifier {
 
   GymService get gymService =>
       _gymService ??= GymService(storageService: _storage, emitEvent: emit);
+
+  SchedaService get schedaService => _schedaService ??= SchedaService(
+    storageService: _storage,
+    emitEvent: emit,
+  );
 
   ProgressService get progressService =>
       _progressService ??= ProgressService(storageService: _storage);
@@ -142,6 +154,19 @@ class ServiceLocator extends ChangeNotifier {
       }
     } finally {
       _isRefreshingGyms = false;
+    }
+  }
+
+  Future<void> refreshSchede() async {
+    if (_isRefreshingSchede) return;
+    _isRefreshingSchede = true;
+    try {
+      final response = await schedaService.getSchede();
+      if (response.isSuccess) {
+        schedeNotifier.value = response.data;
+      }
+    } finally {
+      _isRefreshingSchede = false;
     }
   }
 
@@ -275,11 +300,13 @@ class ServiceLocator extends ChangeNotifier {
   void clearServices() {
     _trainingService = null;
     _gymService = null;
+    _schedaService = null;
     _progressService = null;
     _userService = null;
     _healthDataService = null;
     _flowService = null;
     gymsNotifier.value = null;
+    schedeNotifier.value = null;
     trainingsNotifier.value = null;
     isCalibratingNotifier.value = false;
     healthDailyNotifier.value = null;
@@ -300,6 +327,7 @@ class ServiceLocator extends ChangeNotifier {
     _eventSub?.cancel();
     _eventController.close();
     gymsNotifier.dispose();
+    schedeNotifier.dispose();
     trainingsNotifier.dispose();
     isCalibratingNotifier.dispose();
     healthDailyNotifier.dispose();

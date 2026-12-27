@@ -2587,4 +2587,211 @@ class AppLocalizationsIt extends AppLocalizations {
   String performedDose(String dose) {
     return 'Eseguita: $dose';
   }
+
+  @override
+  String get schedeTitle => 'Schede';
+
+  @override
+  String get addScheda => 'Aggiungi scheda';
+
+  @override
+  String get noSchedeYet => 'Nessuna scheda ancora';
+
+  @override
+  String get schedaArchived => 'Archiviata';
+
+  @override
+  String get schedaArchive => 'Archivia';
+
+  @override
+  String get schedaUnarchive => 'Ripristina';
+
+  @override
+  String schedaNextDay(String label) {
+    return 'Prossimo: $label';
+  }
+
+  @override
+  String schedaDaysCount(int count) {
+    return '$count giorni';
+  }
+
+  @override
+  String get schedaBuilderTitle => 'Nuova scheda';
+
+  @override
+  String get schedaEditTitle => 'Modifica scheda';
+
+  @override
+  String get schedaName => 'Nome scheda';
+
+  @override
+  String get schedaNamePlaceholder => 'es. Blocco forza A';
+
+  @override
+  String get schedaAddDay => 'Aggiungi giorno';
+
+  @override
+  String get schedaRemoveDay => 'Rimuovi giorno';
+
+  @override
+  String get schedaDayLabel => 'Etichetta giorno';
+
+  @override
+  String get schedaDayLabelPlaceholder => 'es. Gambe';
+
+  @override
+  String get schedaWorkArea => 'Lavoro';
+
+  @override
+  String get schedaAddWorkSection => 'Aggiungi sezione di lavoro';
+
+  @override
+  String get schedaWorkSectionLabel => 'Etichetta sezione (facoltativa)';
+
+  @override
+  String get schedaAddBlock => 'Aggiungi blocco';
+
+  @override
+  String get schedaBlockRepeats => 'Ripetizioni del blocco';
+
+  @override
+  String get schedaBlockRestSeconds =>
+      'Riposo tra le ripetizioni (s, facoltativo)';
+
+  @override
+  String get schedaAddExercise => 'Aggiungi esercizio';
+
+  @override
+  String get schedaAddAlternative => 'Aggiungi alternativa (OPPURE)';
+
+  @override
+  String get schedaAlternativeOr => 'oppure';
+
+  @override
+  String get schedaRemove => 'Rimuovi';
+
+  @override
+  String get schedaWeightOptional => 'Peso prescritto (kg, facoltativo)';
+
+  @override
+  String get schedaRestOptionalSeconds =>
+      'Riposo dopo l\'esercizio (s, facoltativo)';
+
+  @override
+  String get schedaRecapTitle => 'Riepilogo scheda';
+
+  @override
+  String get schedaRecapEdit => 'Torna a modificare';
+
+  @override
+  String get schedaConfirmSave => 'Conferma e salva';
+
+  @override
+  String get schedaSaved => 'Scheda salvata';
+
+  @override
+  String get schedaSaveFailed => 'Salvataggio scheda non riuscito';
+
+  @override
+  String get schedaValidationName => 'Dai un nome alla scheda';
+
+  @override
+  String get schedaValidationGym => 'Assegna una palestra alla scheda';
+
+  @override
+  String get schedaValidationDayEmpty =>
+      'Ogni giorno richiede almeno un blocco';
+
+  @override
+  String get schedaValidationBlockEmpty =>
+      'Ogni blocco richiede almeno un esercizio';
+
+  @override
+  String get schedaValidationDose =>
+      'Imposta ripetizioni o durata per ogni esercizio';
+
+  @override
+  String get schedaRestByVigor => 'Riposo impostato da Vigor';
+
+  @override
+  String get schedaMode => 'Scheda';
+
+  @override
+  String get schedaSelectScheda => 'Scheda';
+
+  @override
+  String get schedaNoSchedeAvailable =>
+      'Nessuna scheda attiva. Creane una nel profilo.';
+
+  @override
+  String get schedaSelectDay => 'Giorno';
+
+  @override
+  String schedaProposedDay(String label) {
+    return 'Proposto: $label';
+  }
+
+  @override
+  String get schedaPostponeTitle => 'Rimandare questa giornata di scheda?';
+
+  @override
+  String schedaPostponeMessage(int score) {
+    return 'La prontezza è bassa ($score). La giornata di scheda resta in coda: oggi prova una sessione personalizzata o mobilità.';
+  }
+
+  @override
+  String get schedaPostponeCustom => 'Sessione personalizzata';
+
+  @override
+  String get schedaPostponeMobility => 'Mobilità';
+
+  @override
+  String get schedaDeviationsTitle => 'Deviazioni dalla scheda';
+
+  @override
+  String schedaDeviationSubstitute(String exercise, String replacement) {
+    return '$exercise sostituito da $replacement';
+  }
+
+  @override
+  String schedaDeviationSkip(String exercise) {
+    return '$exercise saltato';
+  }
+
+  @override
+  String schedaDeviationSwap(String exercise, String replacement) {
+    return '$exercise scambiato con $replacement';
+  }
+
+  @override
+  String get schedaDeviationReasonEquipment => 'Attrezzatura non disponibile';
+
+  @override
+  String get schedaDeviationReasonSafety => 'Sicurezza';
+
+  @override
+  String get methodologyScheda => 'Scheda';
+
+  @override
+  String get schedaCatalogEmpty => 'Nessun esercizio corrisponde alla ricerca';
+
+  @override
+  String get schedaCatalogLoadFailed =>
+      'Caricamento del catalogo esercizi non riuscito';
+
+  @override
+  String get schedaEmptyArea => 'Vuota';
+
+  @override
+  String get schedaMoveUp => 'Sposta su';
+
+  @override
+  String get schedaMoveDown => 'Sposta giù';
+
+  @override
+  String get schedaArchivedSuccessfully => 'Scheda archiviata';
+
+  @override
+  String get schedaUnarchivedSuccessfully => 'Scheda ripristinata';
 }

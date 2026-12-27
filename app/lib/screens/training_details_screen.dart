@@ -11,6 +11,7 @@ import '../models/training.dart';
 import '../models/routine.dart';
 import '../models/block.dart';
 import '../models/activity.dart';
+import '../models/scheda_deviation.dart';
 import '../models/exercise.dart';
 import '../dto/partner_info.dart';
 import '../models/training_feedback.dart';
@@ -51,6 +52,7 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
   TrainingFeedback? _userFeedback;
   Map<String, dynamic>? _healthSessionData;
   final Set<String> _shufflingActivityIds = {};
+  final Map<String, String> _schedaExerciseNames = {};
 
   // override draft (cycle 035): anticipated actuals edited
   // during the workout, persisted per training on the device
@@ -76,6 +78,87 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
     _loadStackRelatives();
     if (_training.completedAt != null) _loadUserFeedback();
     if (_training.hasHealthSession) _loadHealthSession();
+    if ((_training.schedaDeviations ?? const []).isNotEmpty) {
+      _loadSchedaExerciseNames();
+    }
+  }
+
+  /// deviation rows carry catalog IDs: resolve display names
+  /// from the catalog, activity names cover the replacements
+  Future<void> _loadSchedaExerciseNames() async {
+    final response = await context.read<ServiceLocator>().schedaService.getCatalog();
+    if (!mounted || !response.isSuccess || response.data == null) return;
+    setState(() {
+      for (final item in response.data!) {
+        _schedaExerciseNames[item.id] = item.name;
+      }
+    });
+  }
+
+  String _schedaExerciseName(String exerciseId) {
+    final catalogName = _schedaExerciseNames[exerciseId];
+    if (catalogName != null) return catalogName;
+    for (final routine in training.routines) {
+      for (final block in routine.blocks) {
+        for (final activity in block.activities) {
+          if (activity.exerciseId == exerciseId) return activity.name;
+        }
+      }
+    }
+    return exerciseId;
+  }
+
+  Widget _buildSchedaDeviations(AppLocalizations l10n, bool isDark) {
+    final deviations = training.schedaDeviations ?? const <SchedaDeviation>[];
+    return Container(
+      padding: VigorSpacing.paddingMd,
+      decoration: BoxDecoration(
+        color: isDark ? VigorColors.darkSurface : VigorColors.lightSurface,
+        borderRadius: VigorRadius.radiusLg,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.assignment_outlined, color: VigorColors.stone, size: 20),
+              const SizedBox(width: VigorSpacing.sm),
+              Text(
+                l10n.schedaDeviationsTitle,
+                style: VigorTypography.headline.copyWith(fontSize: 16, color: VigorColors.textPrimary(context)),
+              ),
+            ],
+          ),
+          const SizedBox(height: VigorSpacing.sm),
+          for (final deviation in deviations)
+            Padding(
+              padding: const EdgeInsets.only(bottom: VigorSpacing.xs),
+              child: Text(
+                _schedaDeviationText(l10n, deviation),
+                style: VigorTypography.body.copyWith(color: VigorColors.textSecondary(context)),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  String _schedaDeviationText(AppLocalizations l10n, SchedaDeviation deviation) {
+    final exercise = _schedaExerciseName(deviation.exerciseId);
+    final replacement = deviation.replacementId == null
+        ? ''
+        : _schedaExerciseName(deviation.replacementId!);
+    final text = switch (deviation.kind) {
+      'skip' => l10n.schedaDeviationSkip(exercise),
+      'swap' => l10n.schedaDeviationSwap(exercise, replacement),
+      _ => l10n.schedaDeviationSubstitute(exercise, replacement),
+    };
+    final reason = switch (deviation.reason) {
+      'equipment' => l10n.schedaDeviationReasonEquipment,
+      'safety' => l10n.schedaDeviationReasonSafety,
+      _ => deviation.reason,
+    };
+    return reason.isEmpty ? text : '$text · $reason';
   }
 
   void _onAppEvent(AppEvent event) {
@@ -1087,6 +1170,11 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
                       Padding(
                         padding: const EdgeInsets.only(bottom: VigorSpacing.xl),
                         child: _buildHealthSessionSection(l10n, isDark),
+                      ),
+                    if ((training.schedaDeviations ?? const []).isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: VigorSpacing.xl),
+                        child: _buildSchedaDeviations(l10n, isDark),
                       ),
                     Padding(
                       padding: const EdgeInsets.only(bottom: VigorSpacing.md),

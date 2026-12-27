@@ -716,7 +716,19 @@
   "parentTraining": "Treino pai",
   "childTraining": "Treino filho",
   "finalizationRetryMessage": "Verificação final falhou: {reason}. Reiniciando a partir de {node} (tentativa {attempt})...",
-  "@finalizationRetryMessage": {"placeholders": {"reason": {"type": "String"}, "node": {"type": "String"}, "attempt": {"type": "int"}}},
+  "@finalizationRetryMessage": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "node": {
+        "type": "String"
+      },
+      "attempt": {
+        "type": "int"
+      }
+    }
+  },
   "finalizationReasonConflict": "um risco sinalizado não é mitigado no programa",
   "finalizationReasonAdherence": "um elemento explícito do seu pedido está ausente ou contradito",
   "finalizationReasonCopyTruth": "a descrição afirma algo que o programa não contém",
@@ -831,7 +843,81 @@
   "revertAllOverrides": "Reverter tudo",
   "ratingRefersToProposed": "Avalie a dose proposta inicialmente, não a realizada.",
   "proposedDose": "Proposta: {dose}",
-  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "@proposedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
   "performedDose": "Realizada: {dose}",
-  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
+  "@performedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "schedeTitle": "Planos do treinador",
+  "addScheda": "Adicionar plano",
+  "noSchedeYet": "Ainda sem planos",
+  "schedaArchived": "Arquivado",
+  "schedaArchive": "Arquivar",
+  "schedaUnarchive": "Restaurar",
+  "schedaNextDay": "Seguinte: {label}",
+  "schedaDaysCount": "{count} dias",
+  "schedaBuilderTitle": "Novo plano",
+  "schedaEditTitle": "Editar plano",
+  "schedaName": "Nome do plano",
+  "schedaNamePlaceholder": "ex. Bloco de força A",
+  "schedaAddDay": "Adicionar dia",
+  "schedaRemoveDay": "Remover dia",
+  "schedaDayLabel": "Rótulo do dia",
+  "schedaDayLabelPlaceholder": "ex. Pernas",
+  "schedaWorkArea": "Trabalho",
+  "schedaAddWorkSection": "Adicionar seção de trabalho",
+  "schedaWorkSectionLabel": "Rótulo da seção (opcional)",
+  "schedaAddBlock": "Adicionar bloco",
+  "schedaBlockRepeats": "Repetições do bloco",
+  "schedaBlockRestSeconds": "Descanso entre repetições (s, opcional)",
+  "schedaAddExercise": "Adicionar exercício",
+  "schedaAddAlternative": "Adicionar alternativa (OU)",
+  "schedaAlternativeOr": "ou",
+  "schedaRemove": "Remover",
+  "schedaWeightOptional": "Peso prescrito (kg, opcional)",
+  "schedaRestOptionalSeconds": "Descanso após o exercício (s, opcional)",
+  "schedaRecapTitle": "Resumo do plano",
+  "schedaRecapEdit": "Voltar a editar",
+  "schedaConfirmSave": "Confirmar e salvar",
+  "schedaSaved": "Plano salvo",
+  "schedaSaveFailed": "Falha ao salvar o plano",
+  "schedaValidationName": "Dê um nome ao plano",
+  "schedaValidationGym": "Atribua um ginásio ao plano",
+  "schedaValidationDayEmpty": "Cada dia precisa de pelo menos um bloco",
+  "schedaValidationBlockEmpty": "Cada bloco precisa de pelo menos um exercício",
+  "schedaValidationDose": "Defina repetições ou duração para cada exercício",
+  "schedaRestByVigor": "Descanso definido pelo Vigor",
+  "schedaMode": "Plano",
+  "schedaSelectScheda": "Plano do treinador",
+  "schedaNoSchedeAvailable": "Sem planos ativos. Crie um no seu perfil.",
+  "schedaSelectDay": "Dia",
+  "schedaProposedDay": "Proposto: {label}",
+  "schedaPostponeTitle": "Adiar este dia do plano?",
+  "schedaPostponeMessage": "A prontidão está baixa ({score}). O dia do plano continua na fila: hoje tente uma sessão personalizada ou mobilidade.",
+  "schedaPostponeCustom": "Sessão personalizada",
+  "schedaPostponeMobility": "Mobilidade",
+  "schedaDeviationsTitle": "Desvios do plano",
+  "schedaDeviationSubstitute": "{exercise} substituído por {replacement}",
+  "schedaDeviationSkip": "{exercise} ignorado",
+  "schedaDeviationSwap": "{exercise} trocado por {replacement}",
+  "schedaDeviationReasonEquipment": "Equipamento indisponível",
+  "schedaDeviationReasonSafety": "Segurança",
+  "methodologyScheda": "Plano do treinador",
+  "schedaCatalogEmpty": "Nenhum exercício corresponde à sua busca",
+  "schedaCatalogLoadFailed": "Falha ao carregar o catálogo de exercícios",
+  "schedaEmptyArea": "Vazio",
+  "schedaMoveUp": "Mover para cima",
+  "schedaMoveDown": "Mover para baixo",
+  "schedaArchivedSuccessfully": "Plano arquivado",
+  "schedaUnarchivedSuccessfully": "Plano restaurado"
 }

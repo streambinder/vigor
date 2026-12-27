@@ -56,7 +56,7 @@ func setupReadinessDB(t *testing.T) {
 		`CREATE TABLE trainings (id TEXT PRIMARY KEY, user_id TEXT, name TEXT, duration INTEGER, created_at DATETIME, completed_at DATETIME)`,
 		`CREATE TABLE routines (id TEXT PRIMARY KEY, training_id TEXT, position INTEGER, type TEXT, rest INTEGER, created_at DATETIME, updated_at DATETIME)`,
 		`CREATE TABLE blocks (id TEXT PRIMARY KEY, routine_id TEXT, position INTEGER, repeats INTEGER, rest INTEGER, created_at DATETIME, updated_at DATETIME)`,
-		`CREATE TABLE activities (id TEXT PRIMARY KEY, block_id TEXT, position INTEGER, exercise_id TEXT, name TEXT, duration INTEGER, reps INTEGER, weight_kg REAL, modifiers TEXT, rest INTEGER, detail TEXT, created_at DATETIME, updated_at DATETIME)`,
+		`CREATE TABLE activities (id TEXT PRIMARY KEY, block_id TEXT, position INTEGER, exercise_id TEXT, name TEXT, duration INTEGER, reps INTEGER, weight_kg REAL, modifiers TEXT, rest INTEGER, detail TEXT, scheda_slot_id TEXT, created_at DATETIME, updated_at DATETIME)`,
 		`CREATE TABLE profiles (user_id TEXT PRIMARY KEY, language TEXT)`,
 		// daily fallback tables carry no schema; the partition machinery is
 		// postgres-only and skipped on sqlite

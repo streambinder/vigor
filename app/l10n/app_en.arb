@@ -1065,7 +1065,19 @@
   "jointPainTitle": "Anything hurt?",
   "stillSoreTitle": "Still sore from last session?",
   "finalizationRetryMessage": "Final check failed: {reason}. Restarting from {node} (attempt {attempt})...",
-  "@finalizationRetryMessage": {"placeholders": {"reason": {"type": "String"}, "node": {"type": "String"}, "attempt": {"type": "int"}}},
+  "@finalizationRetryMessage": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "node": {
+        "type": "String"
+      },
+      "attempt": {
+        "type": "int"
+      }
+    }
+  },
   "finalizationReasonConflict": "a signalled risk is not mitigated in the program",
   "finalizationReasonAdherence": "an explicit element of your request is missing or contradicted",
   "finalizationReasonCopyTruth": "the session description claims something the program does not deliver",
@@ -1132,7 +1144,16 @@
   "googleLinked": "Google linked.",
   "linkDifferentEmailTitle": "Different email address",
   "linkDifferentEmailBody": "The Google account uses {googleEmail}, while this account uses {accountEmail}. Link it anyway?",
-  "@linkDifferentEmailBody": {"placeholders": {"googleEmail": {"type": "String"}, "accountEmail": {"type": "String"}}},
+  "@linkDifferentEmailBody": {
+    "placeholders": {
+      "googleEmail": {
+        "type": "String"
+      },
+      "accountEmail": {
+        "type": "String"
+      }
+    }
+  },
   "linkGoogleConflict": "That Google account is linked to another account.",
   "freshSignInRequired": "Sign in again, then set your password right away.",
   "passwordUpdated": "Password updated.",
@@ -1146,7 +1167,136 @@
   "revertAllOverrides": "Revert all",
   "ratingRefersToProposed": "Rate the initially proposed dose, not the dose you performed.",
   "proposedDose": "Proposed: {dose}",
-  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "@proposedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
   "performedDose": "Performed: {dose}",
-  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
+  "@performedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "schedeTitle": "Trainer plans",
+  "addScheda": "Add plan",
+  "noSchedeYet": "No trainer plans yet",
+  "schedaArchived": "Archived",
+  "schedaArchive": "Archive",
+  "schedaUnarchive": "Restore",
+  "schedaNextDay": "Next: {label}",
+  "@schedaNextDay": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "schedaDaysCount": "{count} days",
+  "@schedaDaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "schedaBuilderTitle": "New trainer plan",
+  "schedaEditTitle": "Edit trainer plan",
+  "schedaName": "Plan name",
+  "schedaNamePlaceholder": "e.g. Strength block A",
+  "schedaAddDay": "Add day",
+  "schedaRemoveDay": "Remove day",
+  "schedaDayLabel": "Day label",
+  "schedaDayLabelPlaceholder": "e.g. Legs",
+  "schedaWorkArea": "Work",
+  "schedaAddWorkSection": "Add work section",
+  "schedaWorkSectionLabel": "Section label (optional)",
+  "schedaAddBlock": "Add block",
+  "schedaBlockRepeats": "Repeats",
+  "schedaBlockRestSeconds": "Rest between repeats (s, optional)",
+  "schedaAddExercise": "Add exercise",
+  "schedaAddAlternative": "Add alternative (OR)",
+  "schedaAlternativeOr": "or",
+  "schedaRemove": "Remove",
+  "schedaWeightOptional": "Prescribed weight (kg, optional)",
+  "schedaRestOptionalSeconds": "Rest after exercise (s, optional)",
+  "schedaRecapTitle": "Plan recap",
+  "schedaRecapEdit": "Back to edit",
+  "schedaConfirmSave": "Confirm and save",
+  "schedaSaved": "Plan saved",
+  "schedaSaveFailed": "Failed to save plan",
+  "schedaValidationName": "Give the plan a name",
+  "schedaValidationGym": "Assign a gym to the plan",
+  "schedaValidationDayEmpty": "Every day needs at least one block",
+  "schedaValidationBlockEmpty": "Every block needs at least one exercise",
+  "schedaValidationDose": "Set reps or duration for every exercise",
+  "schedaRestByVigor": "Rest set by Vigor",
+  "schedaMode": "Plan",
+  "schedaSelectScheda": "Trainer plan",
+  "schedaNoSchedeAvailable": "No active trainer plans. Create one in your profile.",
+  "schedaSelectDay": "Day",
+  "schedaProposedDay": "Proposed: {label}",
+  "@schedaProposedDay": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "schedaPostponeTitle": "Postpone this plan day?",
+  "schedaPostponeMessage": "Readiness is low ({score}). The plan day stays queued: try a custom session or mobility today instead.",
+  "@schedaPostponeMessage": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "schedaPostponeCustom": "Custom session",
+  "schedaPostponeMobility": "Mobility",
+  "schedaDeviationsTitle": "Plan deviations",
+  "schedaDeviationSubstitute": "{exercise} replaced by {replacement}",
+  "@schedaDeviationSubstitute": {
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      },
+      "replacement": {
+        "type": "String"
+      }
+    }
+  },
+  "schedaDeviationSkip": "{exercise} skipped",
+  "@schedaDeviationSkip": {
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      }
+    }
+  },
+  "schedaDeviationSwap": "{exercise} swapped for {replacement}",
+  "@schedaDeviationSwap": {
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      },
+      "replacement": {
+        "type": "String"
+      }
+    }
+  },
+  "schedaDeviationReasonEquipment": "Equipment unavailable",
+  "schedaDeviationReasonSafety": "Safety",
+  "methodologyScheda": "Trainer plan",
+  "schedaCatalogEmpty": "No exercises match your search",
+  "schedaCatalogLoadFailed": "Failed to load the exercise catalog",
+  "schedaEmptyArea": "Empty",
+  "schedaMoveUp": "Move up",
+  "schedaMoveDown": "Move down",
+  "schedaArchivedSuccessfully": "Plan archived",
+  "schedaUnarchivedSuccessfully": "Plan restored"
 }

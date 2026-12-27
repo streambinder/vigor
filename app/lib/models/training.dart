@@ -6,6 +6,9 @@ import 'training_reference.dart';
 import 'routine.dart';
 import 'trajectory.dart';
 import 'gym.dart';
+import 'scheda_day.dart';
+import 'scheda_deviation.dart';
+import 'scheda_choice.dart';
 
 part 'training.g.dart';
 
@@ -55,6 +58,16 @@ class Training {
   final String? gymId;
   @JsonKey(name: 'gym')
   final Gym? gym;
+  @JsonKey(name: 'scheda_id')
+  final String? schedaId;
+  @JsonKey(name: 'scheda_day_id')
+  final String? schedaDayId;
+  @JsonKey(name: 'scheda_snapshot')
+  final SchedaDay? schedaSnapshot;
+  @JsonKey(name: 'scheda_deviations')
+  final List<SchedaDeviation>? schedaDeviations;
+  @JsonKey(name: 'scheda_choices')
+  final List<SchedaChoice>? schedaChoices;
 
   Training({
     required this.id,
@@ -79,6 +92,11 @@ class Training {
     this.parentId,
     this.gymId,
     this.gym,
+    this.schedaId,
+    this.schedaDayId,
+    this.schedaSnapshot,
+    this.schedaDeviations,
+    this.schedaChoices,
   });
 
   factory Training.fromJson(Map<String, dynamic> json) => _$TrainingFromJson(json);

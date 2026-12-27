@@ -2590,4 +2590,210 @@ class AppLocalizationsEs extends AppLocalizations {
   String performedDose(String dose) {
     return 'Realizada: $dose';
   }
+
+  @override
+  String get schedeTitle => 'Planes del entrenador';
+
+  @override
+  String get addScheda => 'Añadir plan';
+
+  @override
+  String get noSchedeYet => 'Aún no hay planes';
+
+  @override
+  String get schedaArchived => 'Archivado';
+
+  @override
+  String get schedaArchive => 'Archivar';
+
+  @override
+  String get schedaUnarchive => 'Restaurar';
+
+  @override
+  String schedaNextDay(String label) {
+    return 'Siguiente: $label';
+  }
+
+  @override
+  String schedaDaysCount(int count) {
+    return '$count días';
+  }
+
+  @override
+  String get schedaBuilderTitle => 'Nuevo plan';
+
+  @override
+  String get schedaEditTitle => 'Editar plan';
+
+  @override
+  String get schedaName => 'Nombre del plan';
+
+  @override
+  String get schedaNamePlaceholder => 'p. ej. Bloque de fuerza A';
+
+  @override
+  String get schedaAddDay => 'Añadir día';
+
+  @override
+  String get schedaRemoveDay => 'Eliminar día';
+
+  @override
+  String get schedaDayLabel => 'Etiqueta del día';
+
+  @override
+  String get schedaDayLabelPlaceholder => 'p. ej. Pierna';
+
+  @override
+  String get schedaWorkArea => 'Trabajo';
+
+  @override
+  String get schedaAddWorkSection => 'Añadir sección de trabajo';
+
+  @override
+  String get schedaWorkSectionLabel => 'Etiqueta de sección (opcional)';
+
+  @override
+  String get schedaAddBlock => 'Añadir bloque';
+
+  @override
+  String get schedaBlockRepeats => 'Repeticiones del bloque';
+
+  @override
+  String get schedaBlockRestSeconds =>
+      'Descanso entre repeticiones (s, opcional)';
+
+  @override
+  String get schedaAddExercise => 'Añadir ejercicio';
+
+  @override
+  String get schedaAddAlternative => 'Añadir alternativa (O)';
+
+  @override
+  String get schedaAlternativeOr => 'o';
+
+  @override
+  String get schedaRemove => 'Eliminar';
+
+  @override
+  String get schedaWeightOptional => 'Peso prescrito (kg, opcional)';
+
+  @override
+  String get schedaRestOptionalSeconds =>
+      'Descanso tras el ejercicio (s, opcional)';
+
+  @override
+  String get schedaRecapTitle => 'Resumen del plan';
+
+  @override
+  String get schedaRecapEdit => 'Volver a editar';
+
+  @override
+  String get schedaConfirmSave => 'Confirmar y guardar';
+
+  @override
+  String get schedaSaved => 'Plan guardado';
+
+  @override
+  String get schedaSaveFailed => 'No se pudo guardar el plan';
+
+  @override
+  String get schedaValidationName => 'Pon un nombre al plan';
+
+  @override
+  String get schedaValidationGym => 'Asigna un gimnasio al plan';
+
+  @override
+  String get schedaValidationDayEmpty => 'Cada día necesita al menos un bloque';
+
+  @override
+  String get schedaValidationBlockEmpty =>
+      'Cada bloque necesita al menos un ejercicio';
+
+  @override
+  String get schedaValidationDose =>
+      'Define repeticiones o duración para cada ejercicio';
+
+  @override
+  String get schedaRestByVigor => 'Descanso definido por Vigor';
+
+  @override
+  String get schedaMode => 'Plan';
+
+  @override
+  String get schedaSelectScheda => 'Plan del entrenador';
+
+  @override
+  String get schedaNoSchedeAvailable =>
+      'No hay planes activos. Crea uno en tu perfil.';
+
+  @override
+  String get schedaSelectDay => 'Día';
+
+  @override
+  String schedaProposedDay(String label) {
+    return 'Propuesto: $label';
+  }
+
+  @override
+  String get schedaPostponeTitle => '¿Posponer este día del plan?';
+
+  @override
+  String schedaPostponeMessage(int score) {
+    return 'La preparación es baja ($score). El día del plan sigue en cola: hoy prueba una sesión personalizada o movilidad.';
+  }
+
+  @override
+  String get schedaPostponeCustom => 'Sesión personalizada';
+
+  @override
+  String get schedaPostponeMobility => 'Movilidad';
+
+  @override
+  String get schedaDeviationsTitle => 'Desviaciones del plan';
+
+  @override
+  String schedaDeviationSubstitute(String exercise, String replacement) {
+    return '$exercise sustituido por $replacement';
+  }
+
+  @override
+  String schedaDeviationSkip(String exercise) {
+    return '$exercise omitido';
+  }
+
+  @override
+  String schedaDeviationSwap(String exercise, String replacement) {
+    return '$exercise cambiado por $replacement';
+  }
+
+  @override
+  String get schedaDeviationReasonEquipment => 'Equipamiento no disponible';
+
+  @override
+  String get schedaDeviationReasonSafety => 'Seguridad';
+
+  @override
+  String get methodologyScheda => 'Plan del entrenador';
+
+  @override
+  String get schedaCatalogEmpty => 'Ningún ejercicio coincide con tu búsqueda';
+
+  @override
+  String get schedaCatalogLoadFailed =>
+      'No se pudo cargar el catálogo de ejercicios';
+
+  @override
+  String get schedaEmptyArea => 'Vacío';
+
+  @override
+  String get schedaMoveUp => 'Subir';
+
+  @override
+  String get schedaMoveDown => 'Bajar';
+
+  @override
+  String get schedaArchivedSuccessfully => 'Plan archivado';
+
+  @override
+  String get schedaUnarchivedSuccessfully => 'Plan restaurado';
 }

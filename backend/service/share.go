@@ -7,6 +7,7 @@ import (
 	"github.com/streambinder/vigor/database"
 	"github.com/streambinder/vigor/model"
 	"github.com/streambinder/vigor/token"
+	"gorm.io/datatypes"
 	"gorm.io/gorm"
 )
 
@@ -26,7 +27,7 @@ func ShareTraining(userID uuid.UUID, trainingID string) (*model.SharedLink, erro
 		var partner model.Partner
 		canAccess = database.DB.First(&partner, "training_id = ? AND user_id = ?", trainingID, userID).Error == nil
 	}
-	if !canAccess {
+	if !canAccess || training.SchedaID != nil {
 		return nil, ErrAccessDenied
 	}
 
@@ -72,6 +73,11 @@ func GetSharedTraining(tokenStr string) (*model.Training, *model.Profile, error)
 	// strip sensitive fields
 	training.Request = ""
 	training.Trajectory = nil
+	training.SchedaID = nil
+	training.SchedaDayID = ""
+	training.SchedaSnapshot = datatypes.JSONType[*model.SchedaDay]{}
+	training.SchedaDeviations = datatypes.JSONType[[]model.SchedaDeviation]{}
+	training.SchedaChoices = datatypes.JSONType[[]model.SchedaChoice]{}
 
 	return &training, &profile, nil
 }
@@ -92,7 +98,7 @@ func ClaimSharedTraining(userID uuid.UUID, tokenStr string) (*model.Training, er
 		return nil, ErrTrainingNotFound
 	}
 
-	if training.UserID == userID {
+	if training.UserID == userID || training.SchedaID != nil {
 		return nil, ErrAccessDenied
 	}
 

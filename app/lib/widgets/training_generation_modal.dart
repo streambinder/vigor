@@ -10,6 +10,7 @@ import '../models/available_exercise_type.dart';
 import '../models/finalization_notice.dart';
 import '../models/flow_session.dart';
 import '../models/gym.dart';
+import '../models/scheda.dart';
 import '../models/profile_data.dart' as profile_models;
 import '../models/training.dart';
 import '../providers/auth_provider.dart';
@@ -30,7 +31,7 @@ import '../utils/platform_helper.dart';
 
 enum EquipmentMode { bodyweight, gym, custom }
 
-enum _SessionMode { training, flow }
+enum _SessionMode { training, flow, scheda }
 
 class TrainingGenerationModal extends StatefulWidget {
   final List<Gym> gyms;
@@ -104,6 +105,12 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
   // parameter but partners and duration is locked, and a hint banner explains why
   bool _isCalibrating = false;
 
+  // trainer scheda mode (cycle 028): no default scheda, the
+  // user selects one explicitly; archived schede never list
+  List<Scheda> _schede = [];
+  Scheda? _selectedScheda;
+  String? _selectedSchedaDayId;
+
   // rotating status message state
   Timer? _messageTimer;
   int _currentMessageIndex = 0;
@@ -133,8 +140,8 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
     _loadMethodologies();
     _loadAvailableTypes();
     _loadRecommendedDuration();
-    _isCalibrating =
-        context.read<ServiceLocator>().isCalibratingNotifier.value;
+    _loadSchede();
+    _isCalibrating = context.read<ServiceLocator>().isCalibratingNotifier.value;
     if (_isCalibrating) _applyCalibrationLocks();
     _loadStoredPrompt();
     // currentUser loads at login and only refreshes on profile
@@ -188,7 +195,9 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
     final response = await locator.progressService.getProgress();
     if (!mounted) return;
     if (response.isSuccess && response.data != null) {
-      final muscles = ProgressService.parseMuscleProficiency(response.data!.muscleProficiency);
+      final muscles = ProgressService.parseMuscleProficiency(
+        response.data!.muscleProficiency,
+      );
       locator.updateCalibrationFromProgress(muscles);
       final calibrating = locator.isCalibratingNotifier.value;
       if (calibrating != _isCalibrating) {
@@ -198,6 +207,35 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
         });
       }
     }
+  }
+
+  Future<void> _loadSchede() async {
+    final schedaService = context.read<ServiceLocator>().schedaService;
+    try {
+      final response = await schedaService.getSchede();
+      if (!mounted) return;
+      if (response.isSuccess && response.data != null) {
+        setState(() {
+          _schede = response.data!.where((scheda) => !scheda.archived).toList();
+        });
+      }
+    } catch (_) {
+      // a failed fetch leaves the selector empty, like the
+      // still-sore ask; custom generation stays available
+    }
+  }
+
+  void _selectScheda(Scheda? scheda) {
+    setState(() {
+      _selectedScheda = scheda;
+      // propose the next day in sequence; the user can force
+      // any other day (Q-002)
+      _selectedSchedaDayId = scheda == null || scheda.days.isEmpty
+          ? null
+          : scheda.days.any((day) => day.id == scheda.nextDayId)
+          ? scheda.nextDayId
+          : scheda.days.first.id;
+    });
   }
 
   Future<void> _loadGoals() async {
@@ -244,8 +282,10 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
       if (!mounted) return;
       if (response.isSuccess && response.data != null) {
         setState(() {
-          _stillSoreCandidates =
-              stillSoreCandidates(response.data!, DateTime.now());
+          _stillSoreCandidates = stillSoreCandidates(
+            response.data!,
+            DateTime.now(),
+          );
         });
       }
     } catch (_) {
@@ -1272,10 +1312,7 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
         Row(
           children: [
             Expanded(
-              child: Text(
-                l10n.useGymPrompt,
-                style: VigorTypography.body,
-              ),
+              child: Text(l10n.useGymPrompt, style: VigorTypography.body),
             ),
             AdaptiveSwitch(
               value: _useGymPrompt,
@@ -1309,8 +1346,7 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
         ),
         AdaptiveSwitch(
           value: _includeWarmupCooldown,
-          onChanged: (value) =>
-              setState(() => _includeWarmupCooldown = value),
+          onChanged: (value) => setState(() => _includeWarmupCooldown = value),
         ),
       ],
     );
@@ -1326,9 +1362,7 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
       decoration: BoxDecoration(
         color: VigorColors.indigo.withValues(alpha: 0.12),
         borderRadius: VigorRadius.radiusMd,
-        border: Border.all(
-          color: VigorColors.indigo.withValues(alpha: 0.4),
-        ),
+        border: Border.all(color: VigorColors.indigo.withValues(alpha: 0.4)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1437,6 +1471,8 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
         await _generateFlow();
       case _SessionMode.training:
         await _generateTrainingSession();
+      case _SessionMode.scheda:
+        await _generateSchedaSession();
     }
   }
 
@@ -1535,6 +1571,163 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
       _startMessageRotation();
     });
   };
+
+  /// Fixed-scheda generation: time, gym, type, methodology and
+  /// prompts are blocked by the scheda itself; only the scheda
+  /// and day selection ride the request.
+  Future<void> _generateSchedaSession() async {
+    final scheda = _selectedScheda;
+    if (scheda == null) {
+      _stopMessageRotation();
+      if (mounted) setState(() => _isGenerating = false);
+      return;
+    }
+    final schedaService = context.read<ServiceLocator>().schedaService;
+    final response = await schedaService.generateScheda(
+      schedaId: scheda.id,
+      dayId: _selectedSchedaDayId,
+    );
+    _stopMessageRotation();
+    if (!mounted) return;
+    setState(() => _isGenerating = false);
+    final l10n = AppLocalizations.of(context);
+    if (!response.isSuccess || response.data == null) {
+      AdaptiveNotification.showError(
+        context: context,
+        message: l10n.failedToGenerateTraining,
+        rawError: response.error,
+      );
+      return;
+    }
+    final training = response.data!.training;
+    if (training != null) {
+      Navigator.of(context).pop();
+      AdaptiveNotification.show(
+        context: context,
+        message: l10n.trainingGeneratedSuccessfully,
+      );
+      widget.onSuccess?.call(training);
+      return;
+    }
+    final postpone = response.data!.postpone;
+    if (postpone != null) {
+      // very low readiness: the scheda day stays queued, the
+      // user picks custom generation or mobility instead
+      final choice = await AdaptiveAlertDialog.show<_SessionMode>(
+        context: context,
+        title: l10n.schedaPostponeTitle,
+        content: l10n.schedaPostponeMessage(postpone.readinessScore),
+        actions: [
+          AdaptiveDialogAction(
+            label: l10n.cancel,
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          AdaptiveDialogAction(
+            label: l10n.schedaPostponeMobility,
+            onPressed: () => Navigator.of(context).pop(_SessionMode.flow),
+          ),
+          AdaptiveDialogAction(
+            label: l10n.schedaPostponeCustom,
+            isDefault: true,
+            onPressed: () => Navigator.of(context).pop(_SessionMode.training),
+          ),
+        ],
+      );
+      if (!mounted || choice == null) return;
+      setState(() {
+        _sessionMode = choice;
+        if (_sessionMode == _SessionMode.flow && _duration > 30) {
+          _duration = 30;
+        }
+      });
+    }
+  }
+
+  Widget _buildSchedaSection() {
+    final l10n = AppLocalizations.of(context);
+    if (_schede.isEmpty) {
+      return Text(
+        l10n.schedaNoSchedeAvailable,
+        style: VigorTypography.caption.copyWith(
+          color: VigorColors.textSecondary(context),
+          fontStyle: FontStyle.italic,
+        ),
+      );
+    }
+    final scheda = _selectedScheda;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          l10n.schedaSelectScheda,
+          style: VigorTypography.caption.copyWith(
+            color: VigorColors.textSecondary(context),
+          ),
+        ),
+        const SizedBox(height: VigorSpacing.sm),
+        DropdownButtonFormField<Scheda>(
+          key: const ValueKey('scheda-generation-dropdown'),
+          initialValue: scheda,
+          decoration: const InputDecoration(
+            border: OutlineInputBorder(),
+            isDense: true,
+          ),
+          hint: Text(l10n.schedaSelectScheda),
+          items: _schede
+              .map(
+                (item) => DropdownMenuItem<Scheda>(
+                  value: item,
+                  child: Text(item.name),
+                ),
+              )
+              .toList(),
+          onChanged: _selectScheda,
+        ),
+        if (scheda != null) ...[
+          const SizedBox(height: VigorSpacing.md),
+          Text(
+            l10n.schedaSelectDay,
+            style: VigorTypography.caption.copyWith(
+              color: VigorColors.textSecondary(context),
+            ),
+          ),
+          const SizedBox(height: VigorSpacing.sm),
+          Wrap(
+            spacing: VigorSpacing.sm,
+            runSpacing: VigorSpacing.sm,
+            children: [
+              for (var index = 0; index < scheda.days.length; index++)
+                ChoiceChip(
+                  key: ValueKey('scheda-day-chip-${scheda.days[index].id}'),
+                  label: Text(
+                    scheda.days[index].label.isNotEmpty
+                        ? scheda.days[index].label
+                        : '${l10n.schedaSelectDay} ${index + 1}',
+                  ),
+                  selected: _selectedSchedaDayId == scheda.days[index].id,
+                  onSelected: (_) => setState(
+                    () => _selectedSchedaDayId = scheda.days[index].id,
+                  ),
+                ),
+            ],
+          ),
+          if (scheda.days.any((day) => day.id == scheda.nextDayId)) ...[
+            const SizedBox(height: VigorSpacing.sm),
+            Text(
+              l10n.schedaProposedDay(
+                scheda.days
+                    .firstWhere((day) => day.id == scheda.nextDayId)
+                    .label,
+              ),
+              style: VigorTypography.caption.copyWith(
+                color: VigorColors.textSecondary(context),
+              ),
+            ),
+          ],
+        ],
+      ],
+    );
+  }
 
   Future<void> _generateTrainingSession() async {
     final trainingService = context.read<ServiceLocator>().trainingService;
@@ -1939,6 +2132,13 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
                             selectedColor: VigorColors.persimmon,
                           ),
                           VigorSegmentedControlItem(
+                            value: _SessionMode.scheda,
+                            label: l10n.schedaMode,
+                            icon: Icons.assignment_outlined,
+                            enabled: !_isCalibrating,
+                            selectedColor: VigorColors.indigo,
+                          ),
+                          VigorSegmentedControlItem(
                             value: _SessionMode.flow,
                             label: l10n.sessionModeMobility,
                             icon: Icons.self_improvement,
@@ -1963,9 +2163,17 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
                     ),
                     const SizedBox(height: VigorSpacing.md),
 
-                    // Duration slider with recommended range
-                    _buildDurationSlider(l10n),
-                    const SizedBox(height: VigorSpacing.md),
+                    // Duration slider with recommended range;
+                    // scheda mode blocks time selection, the
+                    // prescription derives the duration
+                    if (_sessionMode != _SessionMode.scheda) ...[
+                      _buildDurationSlider(l10n),
+                      const SizedBox(height: VigorSpacing.md),
+                    ],
+                    if (_sessionMode == _SessionMode.scheda) ...[
+                      _buildSchedaSection(),
+                      const SizedBox(height: VigorSpacing.md),
+                    ],
 
                     // Still-sore ask (training only): shown only
                     // while the last session is fresh; feedback, not
@@ -1990,29 +2198,31 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
 
                     // Advanced settings collapsible
                     // (prompt, warmup, muscles, methodology, goals)
-                    // locked during calibration
-                    _buildLockedSection(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          _buildAdvancedHeader(),
-                          AnimatedSize(
-                            duration: resizeDuration,
-                            curve: VigorAnimation.defaultCurve,
-                            alignment: Alignment.topCenter,
-                            child: _advancedExpanded
-                                ? Padding(
-                                    padding: const EdgeInsets.only(
-                                      top: VigorSpacing.md,
-                                    ),
-                                    child: _buildAdvancedContent(),
-                                  )
-                                : const SizedBox.shrink(),
-                          ),
-                        ],
+                    // locked during calibration; scheda mode
+                    // blocks every tuning surface whole
+                    if (_sessionMode != _SessionMode.scheda)
+                      _buildLockedSection(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            _buildAdvancedHeader(),
+                            AnimatedSize(
+                              duration: resizeDuration,
+                              curve: VigorAnimation.defaultCurve,
+                              alignment: Alignment.topCenter,
+                              child: _advancedExpanded
+                                  ? Padding(
+                                      padding: const EdgeInsets.only(
+                                        top: VigorSpacing.md,
+                                      ),
+                                      child: _buildAdvancedContent(),
+                                    )
+                                  : const SizedBox.shrink(),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
                   ],
                 ),
               ),
@@ -2030,7 +2240,11 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
                 ),
                 const SizedBox(width: VigorSpacing.sm),
                 AdaptiveButton(
-                  onPressed: _generateTraining,
+                  onPressed:
+                      _sessionMode == _SessionMode.scheda &&
+                          _selectedScheda == null
+                      ? null
+                      : _generateTraining,
                   accentColor: _sessionMode == _SessionMode.flow
                       ? VigorColors.byakurokuAdaptive(context)
                       : null,

@@ -2499,4 +2499,204 @@ class AppLocalizationsZh extends AppLocalizations {
   String performedDose(String dose) {
     return '实际: $dose';
   }
+
+  @override
+  String get schedeTitle => '教练计划';
+
+  @override
+  String get addScheda => '添加计划';
+
+  @override
+  String get noSchedeYet => '暂无教练计划';
+
+  @override
+  String get schedaArchived => '已归档';
+
+  @override
+  String get schedaArchive => '归档';
+
+  @override
+  String get schedaUnarchive => '恢复';
+
+  @override
+  String schedaNextDay(String label) {
+    return '下一个：$label';
+  }
+
+  @override
+  String schedaDaysCount(int count) {
+    return '$count 天';
+  }
+
+  @override
+  String get schedaBuilderTitle => '新建教练计划';
+
+  @override
+  String get schedaEditTitle => '编辑教练计划';
+
+  @override
+  String get schedaName => '计划名称';
+
+  @override
+  String get schedaNamePlaceholder => '例如：力量周期 A';
+
+  @override
+  String get schedaAddDay => '添加训练日';
+
+  @override
+  String get schedaRemoveDay => '删除训练日';
+
+  @override
+  String get schedaDayLabel => '训练日标签';
+
+  @override
+  String get schedaDayLabelPlaceholder => '例如：腿部';
+
+  @override
+  String get schedaWorkArea => '正式训练';
+
+  @override
+  String get schedaAddWorkSection => '添加训练部分';
+
+  @override
+  String get schedaWorkSectionLabel => '部分标签（可选）';
+
+  @override
+  String get schedaAddBlock => '添加组块';
+
+  @override
+  String get schedaBlockRepeats => '组块重复';
+
+  @override
+  String get schedaBlockRestSeconds => '重复间休息（秒，可选）';
+
+  @override
+  String get schedaAddExercise => '添加动作';
+
+  @override
+  String get schedaAddAlternative => '添加备选（或）';
+
+  @override
+  String get schedaAlternativeOr => '或';
+
+  @override
+  String get schedaRemove => '删除';
+
+  @override
+  String get schedaWeightOptional => '规定重量（kg，可选）';
+
+  @override
+  String get schedaRestOptionalSeconds => '动作后休息（秒，可选）';
+
+  @override
+  String get schedaRecapTitle => '计划总览';
+
+  @override
+  String get schedaRecapEdit => '返回编辑';
+
+  @override
+  String get schedaConfirmSave => '确认并保存';
+
+  @override
+  String get schedaSaved => '计划已保存';
+
+  @override
+  String get schedaSaveFailed => '计划保存失败';
+
+  @override
+  String get schedaValidationName => '请为计划命名';
+
+  @override
+  String get schedaValidationGym => '请为计划指定健身房';
+
+  @override
+  String get schedaValidationDayEmpty => '每个训练日至少需要一个组块';
+
+  @override
+  String get schedaValidationBlockEmpty => '每个组块至少需要一个动作';
+
+  @override
+  String get schedaValidationDose => '请为每个动作设置次数或时长';
+
+  @override
+  String get schedaRestByVigor => '休息由 Vigor 设定';
+
+  @override
+  String get schedaMode => '计划';
+
+  @override
+  String get schedaSelectScheda => '教练计划';
+
+  @override
+  String get schedaNoSchedeAvailable => '没有进行中的教练计划。请在个人资料中创建。';
+
+  @override
+  String get schedaSelectDay => '训练日';
+
+  @override
+  String schedaProposedDay(String label) {
+    return '建议：$label';
+  }
+
+  @override
+  String get schedaPostponeTitle => '推迟这个计划日？';
+
+  @override
+  String schedaPostponeMessage(int score) {
+    return '准备度较低（$score）。计划日保持排队：今天改为自定义训练或灵活性训练。';
+  }
+
+  @override
+  String get schedaPostponeCustom => '自定义训练';
+
+  @override
+  String get schedaPostponeMobility => '灵活性';
+
+  @override
+  String get schedaDeviationsTitle => '计划偏离';
+
+  @override
+  String schedaDeviationSubstitute(String exercise, String replacement) {
+    return '$exercise 已替换为 $replacement';
+  }
+
+  @override
+  String schedaDeviationSkip(String exercise) {
+    return '已跳过 $exercise';
+  }
+
+  @override
+  String schedaDeviationSwap(String exercise, String replacement) {
+    return '$exercise 已换为 $replacement';
+  }
+
+  @override
+  String get schedaDeviationReasonEquipment => '器械不可用';
+
+  @override
+  String get schedaDeviationReasonSafety => '安全原因';
+
+  @override
+  String get methodologyScheda => '教练计划';
+
+  @override
+  String get schedaCatalogEmpty => '没有符合搜索的动作';
+
+  @override
+  String get schedaCatalogLoadFailed => '动作目录加载失败';
+
+  @override
+  String get schedaEmptyArea => '空';
+
+  @override
+  String get schedaMoveUp => '上移';
+
+  @override
+  String get schedaMoveDown => '下移';
+
+  @override
+  String get schedaArchivedSuccessfully => '计划已归档';
+
+  @override
+  String get schedaUnarchivedSuccessfully => '计划已恢复';
 }

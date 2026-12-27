@@ -10,12 +10,14 @@ import '../widgets/adaptive/adaptive.dart';
 import '../widgets/default_avatar.dart';
 import '../models/injury.dart';
 import '../models/gym.dart';
+import '../models/scheda.dart';
 import '../models/user.dart';
 import '../services/service_locator.dart';
 import '../services/preferences_service.dart';
 import '../widgets/gym_form_dialog.dart';
 import '../utils/knowledge_labels.dart';
 import 'profile_edit_screen.dart';
+import 'scheda_builder_screen.dart';
 import 'settings_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -35,6 +37,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
       final locator = context.read<ServiceLocator>();
       if (locator.gymsNotifier.value == null) {
         locator.refreshGyms();
+      }
+      if (locator.schedeNotifier.value == null) {
+        locator.refreshSchede();
       }
     });
   }
@@ -158,11 +163,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
               onRefresh: () async {
                 await authProvider.refreshUserData();
                 await locator.refreshGyms();
+                await locator.refreshSchede();
               },
               color: VigorColors.persimmon,
               child: ListView.builder(
                 padding: VigorSpacing.paddingLg,
-                itemCount: 5,
+                itemCount: 6,
                 itemBuilder: (context, index) {
                   switch (index) {
                     case 0:
@@ -181,6 +187,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         child: _buildGymsSection(l10n),
                       );
                     case 3:
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: VigorSpacing.xl),
+                        child: _buildSchedeSection(l10n),
+                      );
+                    case 4:
                       return Padding(
                         padding: const EdgeInsets.only(bottom: VigorSpacing.lg),
                         child: _buildOtherSection(l10n),
@@ -636,6 +647,160 @@ class _ProfileScreenState extends State<ProfileScreen> {
       child: Padding(
         padding: const EdgeInsets.all(VigorSpacing.sm),
         child: Icon(icon, size: 20, color: color),
+      ),
+    );
+  }
+
+
+  Future<void> _openSchedaBuilder({Scheda? scheda}) async {
+    final locator = context.read<ServiceLocator>();
+    final gyms = locator.gymsNotifier.value ?? const <Gym>[];
+    await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => SchedaBuilderScreen(scheda: scheda, gyms: gyms),
+      ),
+    );
+  }
+
+  Future<void> _toggleSchedaArchived(Scheda scheda) async {
+    final l10n = AppLocalizations.of(context);
+    final response = await context
+        .read<ServiceLocator>()
+        .schedaService
+        .updateScheda(id: scheda.id, archived: !scheda.archived);
+    if (!mounted) return;
+    if (response.isSuccess) {
+      AdaptiveNotification.show(
+        context: context,
+        message: scheda.archived
+            ? l10n.schedaUnarchivedSuccessfully
+            : l10n.schedaArchivedSuccessfully,
+      );
+    } else {
+      AdaptiveNotification.showError(
+        context: context,
+        message: l10n.schedaSaveFailed,
+        rawError: response.error,
+      );
+    }
+  }
+
+  Widget _buildSchedeSection(AppLocalizations l10n) {
+    final locator = context.read<ServiceLocator>();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            const Icon(Icons.assignment_outlined, color: VigorColors.stone, size: 24),
+            const SizedBox(width: VigorSpacing.sm),
+            Expanded(
+              child: Text(l10n.schedeTitle, style: VigorTypography.headline.copyWith(fontSize: 18, color: VigorColors.textPrimary(context))),
+            ),
+            GestureDetector(
+              key: const ValueKey('profile-add-scheda'),
+              onTap: () => _openSchedaBuilder(),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: VigorSpacing.md, vertical: VigorSpacing.sm),
+                decoration: const BoxDecoration(
+                  color: VigorColors.persimmon,
+                  borderRadius: VigorRadius.radiusFull,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.add, color: Colors.white, size: 16),
+                    const SizedBox(width: VigorSpacing.xs),
+                    Text(l10n.addScheda, style: VigorTypography.label.copyWith(color: Colors.white)),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: VigorSpacing.md),
+        ValueListenableBuilder<List<Scheda>?>(
+          valueListenable: locator.schedeNotifier,
+          builder: (context, schede, _) {
+            if (schede == null) {
+              return const Center(child: AdaptiveLoadingIndicator());
+            }
+            if (schede.isEmpty) {
+              return SizedBox(
+                width: double.infinity,
+                child: Container(
+                  padding: VigorSpacing.paddingLg,
+                  decoration: BoxDecoration(
+                    color: VigorColors.surface(context),
+                    borderRadius: VigorRadius.radiusMd,
+                  ),
+                  child: Column(
+                    children: [
+                      Icon(Icons.assignment_outlined, size: 48, color: VigorColors.stone.withValues(alpha: 0.5)),
+                      const SizedBox(height: VigorSpacing.sm),
+                      Text(l10n.noSchedeYet, style: VigorTypography.body.copyWith(color: VigorColors.textSecondary(context))),
+                    ],
+                  ),
+                ),
+              );
+            }
+            return Column(children: schede.map((scheda) => _buildSchedaCard(scheda, l10n)).toList());
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSchedaCard(Scheda scheda, AppLocalizations l10n) {
+    final nextDay = scheda.days.where((day) => day.id == scheda.nextDayId).firstOrNull;
+    final subtitle = [
+      l10n.schedaDaysCount(scheda.days.length),
+      if (scheda.archived) l10n.schedaArchived,
+      if (!scheda.archived && nextDay != null && nextDay.label.isNotEmpty)
+        l10n.schedaNextDay(nextDay.label),
+    ].join(' · ');
+    return Opacity(
+      opacity: scheda.archived ? 0.5 : 1,
+      child: Container(
+        margin: const EdgeInsets.only(bottom: VigorSpacing.md),
+        decoration: BoxDecoration(
+          color: VigorColors.surface(context),
+          borderRadius: VigorRadius.radiusMd,
+        ),
+        child: Padding(
+          padding: VigorSpacing.paddingMd,
+          child: Row(
+            children: [
+              Container(
+                padding: VigorSpacing.paddingSm,
+                decoration: BoxDecoration(
+                  color: VigorColors.stone.withValues(alpha: 0.1),
+                  borderRadius: VigorRadius.radiusSm,
+                ),
+                child: const Icon(Icons.assignment_outlined, color: VigorColors.stone, size: 20),
+              ),
+              const SizedBox(width: VigorSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(scheda.name, style: VigorTypography.headline.copyWith(fontSize: 16, color: VigorColors.textPrimary(context))),
+                    Text(subtitle, style: VigorTypography.caption.copyWith(color: VigorColors.textSecondary(context))),
+                  ],
+                ),
+              ),
+              _buildGymAction(Icons.edit, VigorColors.stone, () => _openSchedaBuilder(scheda: scheda)),
+              Tooltip(
+                message: scheda.archived ? l10n.schedaUnarchive : l10n.schedaArchive,
+                child: _buildGymAction(
+                  scheda.archived ? Icons.unarchive_outlined : Icons.archive_outlined,
+                  VigorColors.stone,
+                  () => _toggleSchedaArchived(scheda),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

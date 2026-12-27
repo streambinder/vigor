@@ -716,7 +716,19 @@
   "parentTraining": "Übergeordnetes Training",
   "childTraining": "Untergeordnetes Training",
   "finalizationRetryMessage": "Abschlussprüfung nicht bestanden: {reason}. Neustart ab {node} (Versuch {attempt})...",
-  "@finalizationRetryMessage": {"placeholders": {"reason": {"type": "String"}, "node": {"type": "String"}, "attempt": {"type": "int"}}},
+  "@finalizationRetryMessage": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "node": {
+        "type": "String"
+      },
+      "attempt": {
+        "type": "int"
+      }
+    }
+  },
   "finalizationReasonConflict": "ein signalisiertes Risiko wird im Programm nicht abgemildert",
   "finalizationReasonAdherence": "ein ausdrückliches Element deiner Anfrage fehlt oder wird widersprochen",
   "finalizationReasonCopyTruth": "die Beschreibung behauptet etwas, das das Programm nicht enthält",
@@ -831,7 +843,81 @@
   "revertAllOverrides": "Alle zurücksetzen",
   "ratingRefersToProposed": "Bewerte die ursprünglich vorgeschlagene Dosis, nicht die ausgeführte.",
   "proposedDose": "Vorgeschlagen: {dose}",
-  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "@proposedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
   "performedDose": "Ausgeführt: {dose}",
-  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
+  "@performedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "schedeTitle": "Trainerpläne",
+  "addScheda": "Plan hinzufügen",
+  "noSchedeYet": "Noch keine Trainerpläne",
+  "schedaArchived": "Archiviert",
+  "schedaArchive": "Archivieren",
+  "schedaUnarchive": "Wiederherstellen",
+  "schedaNextDay": "Nächster: {label}",
+  "schedaDaysCount": "{count} Tage",
+  "schedaBuilderTitle": "Neuer Trainerplan",
+  "schedaEditTitle": "Trainerplan bearbeiten",
+  "schedaName": "Planname",
+  "schedaNamePlaceholder": "z. B. Kraftblock A",
+  "schedaAddDay": "Tag hinzufügen",
+  "schedaRemoveDay": "Tag entfernen",
+  "schedaDayLabel": "Tagesbezeichnung",
+  "schedaDayLabelPlaceholder": "z. B. Beine",
+  "schedaWorkArea": "Arbeit",
+  "schedaAddWorkSection": "Arbeitsabschnitt hinzufügen",
+  "schedaWorkSectionLabel": "Abschnittsbezeichnung (optional)",
+  "schedaAddBlock": "Block hinzufügen",
+  "schedaBlockRepeats": "Blockwiederholungen",
+  "schedaBlockRestSeconds": "Pause zwischen Wiederholungen (s, optional)",
+  "schedaAddExercise": "Übung hinzufügen",
+  "schedaAddAlternative": "Alternative hinzufügen (ODER)",
+  "schedaAlternativeOr": "oder",
+  "schedaRemove": "Entfernen",
+  "schedaWeightOptional": "Vorgegebenes Gewicht (kg, optional)",
+  "schedaRestOptionalSeconds": "Pause nach der Übung (s, optional)",
+  "schedaRecapTitle": "Planzusammenfassung",
+  "schedaRecapEdit": "Zurück zur Bearbeitung",
+  "schedaConfirmSave": "Bestätigen und speichern",
+  "schedaSaved": "Plan gespeichert",
+  "schedaSaveFailed": "Plan konnte nicht gespeichert werden",
+  "schedaValidationName": "Gib dem Plan einen Namen",
+  "schedaValidationGym": "Weise dem Plan ein Studio zu",
+  "schedaValidationDayEmpty": "Jeder Tag braucht mindestens einen Block",
+  "schedaValidationBlockEmpty": "Jeder Block braucht mindestens eine Übung",
+  "schedaValidationDose": "Lege Wiederholungen oder Dauer für jede Übung fest",
+  "schedaRestByVigor": "Pause von Vigor festgelegt",
+  "schedaMode": "Plan",
+  "schedaSelectScheda": "Trainerplan",
+  "schedaNoSchedeAvailable": "Keine aktiven Trainerpläne. Erstelle einen in deinem Profil.",
+  "schedaSelectDay": "Tag",
+  "schedaProposedDay": "Vorschlag: {label}",
+  "schedaPostponeTitle": "Diesen Plantag verschieben?",
+  "schedaPostponeMessage": "Die Bereitschaft ist niedrig ({score}). Der Plantag bleibt in der Warteschlange: Mache heute stattdessen eine individuelle Einheit oder Mobility.",
+  "schedaPostponeCustom": "Individuelle Einheit",
+  "schedaPostponeMobility": "Mobility",
+  "schedaDeviationsTitle": "Planabweichungen",
+  "schedaDeviationSubstitute": "{exercise} ersetzt durch {replacement}",
+  "schedaDeviationSkip": "{exercise} übersprungen",
+  "schedaDeviationSwap": "{exercise} getauscht gegen {replacement}",
+  "schedaDeviationReasonEquipment": "Gerät nicht verfügbar",
+  "schedaDeviationReasonSafety": "Sicherheit",
+  "methodologyScheda": "Trainerplan",
+  "schedaCatalogEmpty": "Keine Übung entspricht deiner Suche",
+  "schedaCatalogLoadFailed": "Übungskatalog konnte nicht geladen werden",
+  "schedaEmptyArea": "Leer",
+  "schedaMoveUp": "Nach oben",
+  "schedaMoveDown": "Nach unten",
+  "schedaArchivedSuccessfully": "Plan archiviert",
+  "schedaUnarchivedSuccessfully": "Plan wiederhergestellt"
 }

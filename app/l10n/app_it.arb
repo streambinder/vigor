@@ -772,7 +772,19 @@
   "jointPainTitle": "Qualcosa ti ha fatto male?",
   "stillSoreTitle": "Ancora indolenziti dall'ultima sessione?",
   "finalizationRetryMessage": "Controllo finale non superato: {reason}. Riparto da {node} (tentativo {attempt})...",
-  "@finalizationRetryMessage": {"placeholders": {"reason": {"type": "String"}, "node": {"type": "String"}, "attempt": {"type": "int"}}},
+  "@finalizationRetryMessage": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "node": {
+        "type": "String"
+      },
+      "attempt": {
+        "type": "int"
+      }
+    }
+  },
   "finalizationReasonConflict": "un rischio segnalato non è mitigato nel programma",
   "finalizationReasonAdherence": "un elemento esplicito della richiesta manca o è contraddetto",
   "finalizationReasonCopyTruth": "la descrizione dichiara qualcosa che il programma non contiene",
@@ -852,7 +864,81 @@
   "revertAllOverrides": "Ripristina tutto",
   "ratingRefersToProposed": "Valuta la dose proposta inizialmente, non quella eseguita.",
   "proposedDose": "Proposta: {dose}",
-  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "@proposedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
   "performedDose": "Eseguita: {dose}",
-  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
+  "@performedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "schedeTitle": "Schede",
+  "addScheda": "Aggiungi scheda",
+  "noSchedeYet": "Nessuna scheda ancora",
+  "schedaArchived": "Archiviata",
+  "schedaArchive": "Archivia",
+  "schedaUnarchive": "Ripristina",
+  "schedaNextDay": "Prossimo: {label}",
+  "schedaDaysCount": "{count} giorni",
+  "schedaBuilderTitle": "Nuova scheda",
+  "schedaEditTitle": "Modifica scheda",
+  "schedaName": "Nome scheda",
+  "schedaNamePlaceholder": "es. Blocco forza A",
+  "schedaAddDay": "Aggiungi giorno",
+  "schedaRemoveDay": "Rimuovi giorno",
+  "schedaDayLabel": "Etichetta giorno",
+  "schedaDayLabelPlaceholder": "es. Gambe",
+  "schedaWorkArea": "Lavoro",
+  "schedaAddWorkSection": "Aggiungi sezione di lavoro",
+  "schedaWorkSectionLabel": "Etichetta sezione (facoltativa)",
+  "schedaAddBlock": "Aggiungi blocco",
+  "schedaBlockRepeats": "Ripetizioni del blocco",
+  "schedaBlockRestSeconds": "Riposo tra le ripetizioni (s, facoltativo)",
+  "schedaAddExercise": "Aggiungi esercizio",
+  "schedaAddAlternative": "Aggiungi alternativa (OPPURE)",
+  "schedaAlternativeOr": "oppure",
+  "schedaRemove": "Rimuovi",
+  "schedaWeightOptional": "Peso prescritto (kg, facoltativo)",
+  "schedaRestOptionalSeconds": "Riposo dopo l'esercizio (s, facoltativo)",
+  "schedaRecapTitle": "Riepilogo scheda",
+  "schedaRecapEdit": "Torna a modificare",
+  "schedaConfirmSave": "Conferma e salva",
+  "schedaSaved": "Scheda salvata",
+  "schedaSaveFailed": "Salvataggio scheda non riuscito",
+  "schedaValidationName": "Dai un nome alla scheda",
+  "schedaValidationGym": "Assegna una palestra alla scheda",
+  "schedaValidationDayEmpty": "Ogni giorno richiede almeno un blocco",
+  "schedaValidationBlockEmpty": "Ogni blocco richiede almeno un esercizio",
+  "schedaValidationDose": "Imposta ripetizioni o durata per ogni esercizio",
+  "schedaRestByVigor": "Riposo impostato da Vigor",
+  "schedaMode": "Scheda",
+  "schedaSelectScheda": "Scheda",
+  "schedaNoSchedeAvailable": "Nessuna scheda attiva. Creane una nel profilo.",
+  "schedaSelectDay": "Giorno",
+  "schedaProposedDay": "Proposto: {label}",
+  "schedaPostponeTitle": "Rimandare questa giornata di scheda?",
+  "schedaPostponeMessage": "La prontezza è bassa ({score}). La giornata di scheda resta in coda: oggi prova una sessione personalizzata o mobilità.",
+  "schedaPostponeCustom": "Sessione personalizzata",
+  "schedaPostponeMobility": "Mobilità",
+  "schedaDeviationsTitle": "Deviazioni dalla scheda",
+  "schedaDeviationSubstitute": "{exercise} sostituito da {replacement}",
+  "schedaDeviationSkip": "{exercise} saltato",
+  "schedaDeviationSwap": "{exercise} scambiato con {replacement}",
+  "schedaDeviationReasonEquipment": "Attrezzatura non disponibile",
+  "schedaDeviationReasonSafety": "Sicurezza",
+  "methodologyScheda": "Scheda",
+  "schedaCatalogEmpty": "Nessun esercizio corrisponde alla ricerca",
+  "schedaCatalogLoadFailed": "Caricamento del catalogo esercizi non riuscito",
+  "schedaEmptyArea": "Vuota",
+  "schedaMoveUp": "Sposta su",
+  "schedaMoveDown": "Sposta giù",
+  "schedaArchivedSuccessfully": "Scheda archiviata",
+  "schedaUnarchivedSuccessfully": "Scheda ripristinata"
 }

@@ -4889,6 +4889,378 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Performed: {dose}'**
   String performedDose(String dose);
+
+  /// No description provided for @schedeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trainer plans'**
+  String get schedeTitle;
+
+  /// No description provided for @addScheda.
+  ///
+  /// In en, this message translates to:
+  /// **'Add plan'**
+  String get addScheda;
+
+  /// No description provided for @noSchedeYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No trainer plans yet'**
+  String get noSchedeYet;
+
+  /// No description provided for @schedaArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get schedaArchived;
+
+  /// No description provided for @schedaArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get schedaArchive;
+
+  /// No description provided for @schedaUnarchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get schedaUnarchive;
+
+  /// No description provided for @schedaNextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {label}'**
+  String schedaNextDay(String label);
+
+  /// No description provided for @schedaDaysCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days'**
+  String schedaDaysCount(int count);
+
+  /// No description provided for @schedaBuilderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New trainer plan'**
+  String get schedaBuilderTitle;
+
+  /// No description provided for @schedaEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit trainer plan'**
+  String get schedaEditTitle;
+
+  /// No description provided for @schedaName.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan name'**
+  String get schedaName;
+
+  /// No description provided for @schedaNamePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Strength block A'**
+  String get schedaNamePlaceholder;
+
+  /// No description provided for @schedaAddDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Add day'**
+  String get schedaAddDay;
+
+  /// No description provided for @schedaRemoveDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove day'**
+  String get schedaRemoveDay;
+
+  /// No description provided for @schedaDayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Day label'**
+  String get schedaDayLabel;
+
+  /// No description provided for @schedaDayLabelPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Legs'**
+  String get schedaDayLabelPlaceholder;
+
+  /// No description provided for @schedaWorkArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get schedaWorkArea;
+
+  /// No description provided for @schedaAddWorkSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Add work section'**
+  String get schedaAddWorkSection;
+
+  /// No description provided for @schedaWorkSectionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Section label (optional)'**
+  String get schedaWorkSectionLabel;
+
+  /// No description provided for @schedaAddBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Add block'**
+  String get schedaAddBlock;
+
+  /// No description provided for @schedaBlockRepeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get schedaBlockRepeats;
+
+  /// No description provided for @schedaBlockRestSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest between repeats (s, optional)'**
+  String get schedaBlockRestSeconds;
+
+  /// No description provided for @schedaAddExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Add exercise'**
+  String get schedaAddExercise;
+
+  /// No description provided for @schedaAddAlternative.
+  ///
+  /// In en, this message translates to:
+  /// **'Add alternative (OR)'**
+  String get schedaAddAlternative;
+
+  /// No description provided for @schedaAlternativeOr.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get schedaAlternativeOr;
+
+  /// No description provided for @schedaRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get schedaRemove;
+
+  /// No description provided for @schedaWeightOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescribed weight (kg, optional)'**
+  String get schedaWeightOptional;
+
+  /// No description provided for @schedaRestOptionalSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest after exercise (s, optional)'**
+  String get schedaRestOptionalSeconds;
+
+  /// No description provided for @schedaRecapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan recap'**
+  String get schedaRecapTitle;
+
+  /// No description provided for @schedaRecapEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to edit'**
+  String get schedaRecapEdit;
+
+  /// No description provided for @schedaConfirmSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm and save'**
+  String get schedaConfirmSave;
+
+  /// No description provided for @schedaSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan saved'**
+  String get schedaSaved;
+
+  /// No description provided for @schedaSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to save plan'**
+  String get schedaSaveFailed;
+
+  /// No description provided for @schedaValidationName.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the plan a name'**
+  String get schedaValidationName;
+
+  /// No description provided for @schedaValidationGym.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign a gym to the plan'**
+  String get schedaValidationGym;
+
+  /// No description provided for @schedaValidationDayEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day needs at least one block'**
+  String get schedaValidationDayEmpty;
+
+  /// No description provided for @schedaValidationBlockEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Every block needs at least one exercise'**
+  String get schedaValidationBlockEmpty;
+
+  /// No description provided for @schedaValidationDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Set reps or duration for every exercise'**
+  String get schedaValidationDose;
+
+  /// No description provided for @schedaRestByVigor.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest set by Vigor'**
+  String get schedaRestByVigor;
+
+  /// No description provided for @schedaMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get schedaMode;
+
+  /// No description provided for @schedaSelectScheda.
+  ///
+  /// In en, this message translates to:
+  /// **'Trainer plan'**
+  String get schedaSelectScheda;
+
+  /// No description provided for @schedaNoSchedeAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No active trainer plans. Create one in your profile.'**
+  String get schedaNoSchedeAvailable;
+
+  /// No description provided for @schedaSelectDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get schedaSelectDay;
+
+  /// No description provided for @schedaProposedDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed: {label}'**
+  String schedaProposedDay(String label);
+
+  /// No description provided for @schedaPostponeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Postpone this plan day?'**
+  String get schedaPostponeTitle;
+
+  /// No description provided for @schedaPostponeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Readiness is low ({score}). The plan day stays queued: try a custom session or mobility today instead.'**
+  String schedaPostponeMessage(int score);
+
+  /// No description provided for @schedaPostponeCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom session'**
+  String get schedaPostponeCustom;
+
+  /// No description provided for @schedaPostponeMobility.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobility'**
+  String get schedaPostponeMobility;
+
+  /// No description provided for @schedaDeviationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan deviations'**
+  String get schedaDeviationsTitle;
+
+  /// No description provided for @schedaDeviationSubstitute.
+  ///
+  /// In en, this message translates to:
+  /// **'{exercise} replaced by {replacement}'**
+  String schedaDeviationSubstitute(String exercise, String replacement);
+
+  /// No description provided for @schedaDeviationSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'{exercise} skipped'**
+  String schedaDeviationSkip(String exercise);
+
+  /// No description provided for @schedaDeviationSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'{exercise} swapped for {replacement}'**
+  String schedaDeviationSwap(String exercise, String replacement);
+
+  /// No description provided for @schedaDeviationReasonEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment unavailable'**
+  String get schedaDeviationReasonEquipment;
+
+  /// No description provided for @schedaDeviationReasonSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety'**
+  String get schedaDeviationReasonSafety;
+
+  /// No description provided for @methodologyScheda.
+  ///
+  /// In en, this message translates to:
+  /// **'Trainer plan'**
+  String get methodologyScheda;
+
+  /// No description provided for @schedaCatalogEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No exercises match your search'**
+  String get schedaCatalogEmpty;
+
+  /// No description provided for @schedaCatalogLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load the exercise catalog'**
+  String get schedaCatalogLoadFailed;
+
+  /// No description provided for @schedaEmptyArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty'**
+  String get schedaEmptyArea;
+
+  /// No description provided for @schedaMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get schedaMoveUp;
+
+  /// No description provided for @schedaMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get schedaMoveDown;
+
+  /// No description provided for @schedaArchivedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan archived'**
+  String get schedaArchivedSuccessfully;
+
+  /// No description provided for @schedaUnarchivedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan restored'**
+  String get schedaUnarchivedSuccessfully;
 }
 
 class _AppLocalizationsDelegate

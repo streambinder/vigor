@@ -716,7 +716,19 @@
   "parentTraining": "親トレーニング",
   "childTraining": "子トレーニング",
   "finalizationRetryMessage": "最終チェックに失敗しました：{reason}。{node}から再開します（{attempt}回目）...",
-  "@finalizationRetryMessage": {"placeholders": {"reason": {"type": "String"}, "node": {"type": "String"}, "attempt": {"type": "int"}}},
+  "@finalizationRetryMessage": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "node": {
+        "type": "String"
+      },
+      "attempt": {
+        "type": "int"
+      }
+    }
+  },
   "finalizationReasonConflict": "指摘されたリスクがプログラムで軽減されていません",
   "finalizationReasonAdherence": "リクエストの明示的な要素が欠けているか矛盾しています",
   "finalizationReasonCopyTruth": "説明がプログラムにない内容を主張しています",
@@ -831,7 +843,81 @@
   "revertAllOverrides": "すべて元に戻す",
   "ratingRefersToProposed": "実施した量ではなく、最初に提案された量を評価してください。",
   "proposedDose": "提案: {dose}",
-  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "@proposedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
   "performedDose": "実施: {dose}",
-  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
+  "@performedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "schedeTitle": "トレーナープラン",
+  "addScheda": "プランを追加",
+  "noSchedeYet": "プランはまだありません",
+  "schedaArchived": "アーカイブ済み",
+  "schedaArchive": "アーカイブ",
+  "schedaUnarchive": "復元",
+  "schedaNextDay": "次：{label}",
+  "schedaDaysCount": "{count}日",
+  "schedaBuilderTitle": "新しいプラン",
+  "schedaEditTitle": "プランを編集",
+  "schedaName": "プラン名",
+  "schedaNamePlaceholder": "例：筋力ブロックA",
+  "schedaAddDay": "日を追加",
+  "schedaRemoveDay": "日を削除",
+  "schedaDayLabel": "日のラベル",
+  "schedaDayLabelPlaceholder": "例：脚",
+  "schedaWorkArea": "ワーク",
+  "schedaAddWorkSection": "ワークセクションを追加",
+  "schedaWorkSectionLabel": "セクションラベル（任意）",
+  "schedaAddBlock": "ブロックを追加",
+  "schedaBlockRepeats": "ブロック反復",
+  "schedaBlockRestSeconds": "反復間の休憩（秒、任意）",
+  "schedaAddExercise": "エクササイズを追加",
+  "schedaAddAlternative": "代替を追加（または）",
+  "schedaAlternativeOr": "または",
+  "schedaRemove": "削除",
+  "schedaWeightOptional": "指定重量（kg、任意）",
+  "schedaRestOptionalSeconds": "エクササイズ後の休憩（秒、任意）",
+  "schedaRecapTitle": "プラン概要",
+  "schedaRecapEdit": "編集に戻る",
+  "schedaConfirmSave": "確認して保存",
+  "schedaSaved": "プランを保存しました",
+  "schedaSaveFailed": "プランの保存に失敗しました",
+  "schedaValidationName": "プランに名前を付けてください",
+  "schedaValidationGym": "プランにジムを割り当ててください",
+  "schedaValidationDayEmpty": "各日に少なくとも1つのブロックが必要です",
+  "schedaValidationBlockEmpty": "各ブロックに少なくとも1つのエクササイズが必要です",
+  "schedaValidationDose": "各エクササイズに回数または時間を設定してください",
+  "schedaRestByVigor": "休憩はVigorが設定",
+  "schedaMode": "プラン",
+  "schedaSelectScheda": "トレーナープラン",
+  "schedaNoSchedeAvailable": "アクティブなプランがありません。プロフィールで作成してください。",
+  "schedaSelectDay": "日",
+  "schedaProposedDay": "提案：{label}",
+  "schedaPostponeTitle": "このプランの日を延期しますか？",
+  "schedaPostponeMessage": "レディネスが低めです（{score}）。プランの日はそのまま残ります。今日はカスタムセッションかモビリティを試してください。",
+  "schedaPostponeCustom": "カスタムセッション",
+  "schedaPostponeMobility": "モビリティ",
+  "schedaDeviationsTitle": "プランからの変更",
+  "schedaDeviationSubstitute": "{exercise}を{replacement}に置換",
+  "schedaDeviationSkip": "{exercise}をスキップ",
+  "schedaDeviationSwap": "{exercise}を{replacement}に交換",
+  "schedaDeviationReasonEquipment": "器具が利用できません",
+  "schedaDeviationReasonSafety": "安全のため",
+  "methodologyScheda": "トレーナープラン",
+  "schedaCatalogEmpty": "検索に一致するエクササイズがありません",
+  "schedaCatalogLoadFailed": "エクササイズカタログの読み込みに失敗しました",
+  "schedaEmptyArea": "空",
+  "schedaMoveUp": "上へ移動",
+  "schedaMoveDown": "下へ移動",
+  "schedaArchivedSuccessfully": "プランをアーカイブしました",
+  "schedaUnarchivedSuccessfully": "プランを復元しました"
 }

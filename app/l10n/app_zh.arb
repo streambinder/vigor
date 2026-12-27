@@ -716,7 +716,19 @@
   "parentTraining": "父训练",
   "childTraining": "子训练",
   "finalizationRetryMessage": "最终检查未通过：{reason}。从{node}重新开始（第{attempt}次尝试）...",
-  "@finalizationRetryMessage": {"placeholders": {"reason": {"type": "String"}, "node": {"type": "String"}, "attempt": {"type": "int"}}},
+  "@finalizationRetryMessage": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "node": {
+        "type": "String"
+      },
+      "attempt": {
+        "type": "int"
+      }
+    }
+  },
   "finalizationReasonConflict": "指出的风险未在计划中得到缓解",
   "finalizationReasonAdherence": "你的请求中明确的元素缺失或被违背",
   "finalizationReasonCopyTruth": "描述声称了计划中没有的内容",
@@ -831,7 +843,81 @@
   "revertAllOverrides": "全部恢复",
   "ratingRefersToProposed": "请评价最初建议的量，而不是实际完成的量。",
   "proposedDose": "建议: {dose}",
-  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "@proposedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
   "performedDose": "实际: {dose}",
-  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
+  "@performedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "schedeTitle": "教练计划",
+  "addScheda": "添加计划",
+  "noSchedeYet": "暂无教练计划",
+  "schedaArchived": "已归档",
+  "schedaArchive": "归档",
+  "schedaUnarchive": "恢复",
+  "schedaNextDay": "下一个：{label}",
+  "schedaDaysCount": "{count} 天",
+  "schedaBuilderTitle": "新建教练计划",
+  "schedaEditTitle": "编辑教练计划",
+  "schedaName": "计划名称",
+  "schedaNamePlaceholder": "例如：力量周期 A",
+  "schedaAddDay": "添加训练日",
+  "schedaRemoveDay": "删除训练日",
+  "schedaDayLabel": "训练日标签",
+  "schedaDayLabelPlaceholder": "例如：腿部",
+  "schedaWorkArea": "正式训练",
+  "schedaAddWorkSection": "添加训练部分",
+  "schedaWorkSectionLabel": "部分标签（可选）",
+  "schedaAddBlock": "添加组块",
+  "schedaBlockRepeats": "组块重复",
+  "schedaBlockRestSeconds": "重复间休息（秒，可选）",
+  "schedaAddExercise": "添加动作",
+  "schedaAddAlternative": "添加备选（或）",
+  "schedaAlternativeOr": "或",
+  "schedaRemove": "删除",
+  "schedaWeightOptional": "规定重量（kg，可选）",
+  "schedaRestOptionalSeconds": "动作后休息（秒，可选）",
+  "schedaRecapTitle": "计划总览",
+  "schedaRecapEdit": "返回编辑",
+  "schedaConfirmSave": "确认并保存",
+  "schedaSaved": "计划已保存",
+  "schedaSaveFailed": "计划保存失败",
+  "schedaValidationName": "请为计划命名",
+  "schedaValidationGym": "请为计划指定健身房",
+  "schedaValidationDayEmpty": "每个训练日至少需要一个组块",
+  "schedaValidationBlockEmpty": "每个组块至少需要一个动作",
+  "schedaValidationDose": "请为每个动作设置次数或时长",
+  "schedaRestByVigor": "休息由 Vigor 设定",
+  "schedaMode": "计划",
+  "schedaSelectScheda": "教练计划",
+  "schedaNoSchedeAvailable": "没有进行中的教练计划。请在个人资料中创建。",
+  "schedaSelectDay": "训练日",
+  "schedaProposedDay": "建议：{label}",
+  "schedaPostponeTitle": "推迟这个计划日？",
+  "schedaPostponeMessage": "准备度较低（{score}）。计划日保持排队：今天改为自定义训练或灵活性训练。",
+  "schedaPostponeCustom": "自定义训练",
+  "schedaPostponeMobility": "灵活性",
+  "schedaDeviationsTitle": "计划偏离",
+  "schedaDeviationSubstitute": "{exercise} 已替换为 {replacement}",
+  "schedaDeviationSkip": "已跳过 {exercise}",
+  "schedaDeviationSwap": "{exercise} 已换为 {replacement}",
+  "schedaDeviationReasonEquipment": "器械不可用",
+  "schedaDeviationReasonSafety": "安全原因",
+  "methodologyScheda": "教练计划",
+  "schedaCatalogEmpty": "没有符合搜索的动作",
+  "schedaCatalogLoadFailed": "动作目录加载失败",
+  "schedaEmptyArea": "空",
+  "schedaMoveUp": "上移",
+  "schedaMoveDown": "下移",
+  "schedaArchivedSuccessfully": "计划已归档",
+  "schedaUnarchivedSuccessfully": "计划已恢复"
 }

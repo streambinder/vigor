@@ -258,6 +258,17 @@ type Training struct {
 	Parent   *Training  `gorm:"constraint:OnDelete:SET NULL;foreignKey:ParentID" json:"-"`
 	GymID    *uuid.UUID `gorm:"type:uuid" json:"gym_id" prompt:"-"`
 	Gym      *Gym       `gorm:"constraint:OnDelete:SET NULL;" json:"gym,omitempty" prompt:"-"`
+	// SchedaID and SchedaDayID link a scheda-generated
+	// training to its scheda and day identity (cycle 028).
+	// SchedaSnapshot is the day prescription as it was at
+	// generation time; later scheda edits never rewrite it.
+	// SchedaDeviations records every departure from the
+	// snapshot. All four are empty on custom generation.
+	SchedaID         *uuid.UUID                            `gorm:"type:uuid" json:"scheda_id,omitempty" prompt:"-"`
+	SchedaDayID      string                                `json:"scheda_day_id,omitempty" prompt:"-"`
+	SchedaSnapshot   datatypes.JSONType[*SchedaDay]        `gorm:"type:jsonb" json:"scheda_snapshot,omitempty" prompt:"-"`
+	SchedaDeviations datatypes.JSONType[[]SchedaDeviation] `gorm:"type:jsonb" json:"scheda_deviations,omitempty" prompt:"-"`
+	SchedaChoices    datatypes.JSONType[[]SchedaChoice]    `gorm:"type:jsonb" json:"scheda_choices,omitempty" prompt:"-"`
 }
 
 // Routine represents a section of the training with a UUID ID and an explicit FK
@@ -302,6 +313,10 @@ type Activity struct {
 	Modifiers  pq.StringArray `gorm:"type:text[]" json:"modifiers" prompt:"Modifier IDs (empty if none)"`
 	Rest       int            `gorm:"not null" json:"rest" prompt:"Rest after (s)"`
 	Detail     datatypes.JSON `gorm:"type:jsonb,not null" json:"detail" prompt:"-"`
+	// SchedaSlotID links a scheda-generated activity to its
+	// snapshot slot (cycle 028), so an in-session swap draws
+	// from the slot alternatives. Empty on custom generation.
+	SchedaSlotID string `json:"scheda_slot_id,omitempty" prompt:"-"`
 
 	CreatedAt time.Time `json:"-"`
 	UpdatedAt time.Time `json:"-"`
@@ -491,6 +506,12 @@ func (t Training) Clone(newUserID uuid.UUID) Training {
 	clone.CreatedAt = time.Time{}
 	clone.UpdatedAt = time.Time{}
 	clone.GymID = nil // gym belongs to original user
+	// scheda state is owner-only and never transfers to a clone
+	clone.SchedaID = nil
+	clone.SchedaDayID = ""
+	clone.SchedaSnapshot = datatypes.JSONType[*SchedaDay]{}
+	clone.SchedaDeviations = datatypes.JSONType[[]SchedaDeviation]{}
+	clone.SchedaChoices = datatypes.JSONType[[]SchedaChoice]{}
 
 	for i := range clone.Routines {
 		clone.Routines[i].ID = ""
@@ -510,6 +531,7 @@ func (t Training) Clone(newUserID uuid.UUID) Training {
 				clone.Routines[i].Blocks[j].Activities[k].Position = t.Routines[i].Blocks[j].Activities[k].Position
 				clone.Routines[i].Blocks[j].Activities[k].CreatedAt = time.Time{}
 				clone.Routines[i].Blocks[j].Activities[k].UpdatedAt = time.Time{}
+				clone.Routines[i].Blocks[j].Activities[k].SchedaSlotID = ""
 			}
 		}
 	}

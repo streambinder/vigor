@@ -716,7 +716,19 @@
   "parentTraining": "Entraînement parent",
   "childTraining": "Entraînement enfant",
   "finalizationRetryMessage": "Contrôle final échoué : {reason}. Redémarrage depuis {node} (tentative {attempt})...",
-  "@finalizationRetryMessage": {"placeholders": {"reason": {"type": "String"}, "node": {"type": "String"}, "attempt": {"type": "int"}}},
+  "@finalizationRetryMessage": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "node": {
+        "type": "String"
+      },
+      "attempt": {
+        "type": "int"
+      }
+    }
+  },
   "finalizationReasonConflict": "un risque signalé n'est pas atténué dans le programme",
   "finalizationReasonAdherence": "un élément explicite de ta demande est absent ou contredit",
   "finalizationReasonCopyTruth": "la description affirme quelque chose que le programme ne contient pas",
@@ -831,7 +843,81 @@
   "revertAllOverrides": "Tout rétablir",
   "ratingRefersToProposed": "Évalue la dose proposée au départ, pas celle réalisée.",
   "proposedDose": "Proposée : {dose}",
-  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "@proposedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
   "performedDose": "Réalisée : {dose}",
-  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
+  "@performedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "schedeTitle": "Programmes du coach",
+  "addScheda": "Ajouter un programme",
+  "noSchedeYet": "Aucun programme pour le moment",
+  "schedaArchived": "Archivé",
+  "schedaArchive": "Archiver",
+  "schedaUnarchive": "Restaurer",
+  "schedaNextDay": "Suivant : {label}",
+  "schedaDaysCount": "{count} jours",
+  "schedaBuilderTitle": "Nouveau programme",
+  "schedaEditTitle": "Modifier le programme",
+  "schedaName": "Nom du programme",
+  "schedaNamePlaceholder": "ex. Bloc force A",
+  "schedaAddDay": "Ajouter un jour",
+  "schedaRemoveDay": "Supprimer le jour",
+  "schedaDayLabel": "Libellé du jour",
+  "schedaDayLabelPlaceholder": "ex. Jambes",
+  "schedaWorkArea": "Travail",
+  "schedaAddWorkSection": "Ajouter une section de travail",
+  "schedaWorkSectionLabel": "Libellé de section (facultatif)",
+  "schedaAddBlock": "Ajouter un bloc",
+  "schedaBlockRepeats": "Répétitions du bloc",
+  "schedaBlockRestSeconds": "Repos entre répétitions (s, facultatif)",
+  "schedaAddExercise": "Ajouter un exercice",
+  "schedaAddAlternative": "Ajouter une alternative (OU)",
+  "schedaAlternativeOr": "ou",
+  "schedaRemove": "Supprimer",
+  "schedaWeightOptional": "Charge prescrite (kg, facultatif)",
+  "schedaRestOptionalSeconds": "Repos après l'exercice (s, facultatif)",
+  "schedaRecapTitle": "Récapitulatif du programme",
+  "schedaRecapEdit": "Retour à l'édition",
+  "schedaConfirmSave": "Confirmer et enregistrer",
+  "schedaSaved": "Programme enregistré",
+  "schedaSaveFailed": "Échec de l'enregistrement du programme",
+  "schedaValidationName": "Donnez un nom au programme",
+  "schedaValidationGym": "Assignez une salle au programme",
+  "schedaValidationDayEmpty": "Chaque jour requiert au moins un bloc",
+  "schedaValidationBlockEmpty": "Chaque bloc requiert au moins un exercice",
+  "schedaValidationDose": "Définissez répétitions ou durée pour chaque exercice",
+  "schedaRestByVigor": "Repos défini par Vigor",
+  "schedaMode": "Programme",
+  "schedaSelectScheda": "Programme du coach",
+  "schedaNoSchedeAvailable": "Aucun programme actif. Créez-en un dans votre profil.",
+  "schedaSelectDay": "Jour",
+  "schedaProposedDay": "Proposé : {label}",
+  "schedaPostponeTitle": "Reporter ce jour de programme ?",
+  "schedaPostponeMessage": "La forme du jour est basse ({score}). Le jour de programme reste en attente : essayez aujourd'hui une séance personnalisée ou de la mobilité.",
+  "schedaPostponeCustom": "Séance personnalisée",
+  "schedaPostponeMobility": "Mobilité",
+  "schedaDeviationsTitle": "Écarts du programme",
+  "schedaDeviationSubstitute": "{exercise} remplacé par {replacement}",
+  "schedaDeviationSkip": "{exercise} ignoré",
+  "schedaDeviationSwap": "{exercise} échangé contre {replacement}",
+  "schedaDeviationReasonEquipment": "Équipement indisponible",
+  "schedaDeviationReasonSafety": "Sécurité",
+  "methodologyScheda": "Programme du coach",
+  "schedaCatalogEmpty": "Aucun exercice ne correspond à votre recherche",
+  "schedaCatalogLoadFailed": "Échec du chargement du catalogue d'exercices",
+  "schedaEmptyArea": "Vide",
+  "schedaMoveUp": "Monter",
+  "schedaMoveDown": "Descendre",
+  "schedaArchivedSuccessfully": "Programme archivé",
+  "schedaUnarchivedSuccessfully": "Programme restauré"
 }

@@ -2510,4 +2510,204 @@ class AppLocalizationsKo extends AppLocalizations {
   String performedDose(String dose) {
     return '수행: $dose';
   }
+
+  @override
+  String get schedeTitle => '트레이너 플랜';
+
+  @override
+  String get addScheda => '플랜 추가';
+
+  @override
+  String get noSchedeYet => '아직 플랜이 없습니다';
+
+  @override
+  String get schedaArchived => '보관됨';
+
+  @override
+  String get schedaArchive => '보관';
+
+  @override
+  String get schedaUnarchive => '복원';
+
+  @override
+  String schedaNextDay(String label) {
+    return '다음: $label';
+  }
+
+  @override
+  String schedaDaysCount(int count) {
+    return '$count일';
+  }
+
+  @override
+  String get schedaBuilderTitle => '새 플랜';
+
+  @override
+  String get schedaEditTitle => '플랜 편집';
+
+  @override
+  String get schedaName => '플랜 이름';
+
+  @override
+  String get schedaNamePlaceholder => '예: 근력 블록 A';
+
+  @override
+  String get schedaAddDay => '날짜 추가';
+
+  @override
+  String get schedaRemoveDay => '날짜 삭제';
+
+  @override
+  String get schedaDayLabel => '날짜 라벨';
+
+  @override
+  String get schedaDayLabelPlaceholder => '예: 하체';
+
+  @override
+  String get schedaWorkArea => '본운동';
+
+  @override
+  String get schedaAddWorkSection => '본운동 섹션 추가';
+
+  @override
+  String get schedaWorkSectionLabel => '섹션 라벨(선택)';
+
+  @override
+  String get schedaAddBlock => '블록 추가';
+
+  @override
+  String get schedaBlockRepeats => '블록 반복';
+
+  @override
+  String get schedaBlockRestSeconds => '반복 사이 휴식(초, 선택)';
+
+  @override
+  String get schedaAddExercise => '운동 추가';
+
+  @override
+  String get schedaAddAlternative => '대안 추가(또는)';
+
+  @override
+  String get schedaAlternativeOr => '또는';
+
+  @override
+  String get schedaRemove => '삭제';
+
+  @override
+  String get schedaWeightOptional => '처방 무게(kg, 선택)';
+
+  @override
+  String get schedaRestOptionalSeconds => '운동 후 휴식(초, 선택)';
+
+  @override
+  String get schedaRecapTitle => '플랜 요약';
+
+  @override
+  String get schedaRecapEdit => '편집으로 돌아가기';
+
+  @override
+  String get schedaConfirmSave => '확인하고 저장';
+
+  @override
+  String get schedaSaved => '플랜이 저장되었습니다';
+
+  @override
+  String get schedaSaveFailed => '플랜 저장에 실패했습니다';
+
+  @override
+  String get schedaValidationName => '플랜 이름을 입력하세요';
+
+  @override
+  String get schedaValidationGym => '플랜에 체육관을 지정하세요';
+
+  @override
+  String get schedaValidationDayEmpty => '모든 날짜에 블록이 하나 이상 필요합니다';
+
+  @override
+  String get schedaValidationBlockEmpty => '모든 블록에 운동이 하나 이상 필요합니다';
+
+  @override
+  String get schedaValidationDose => '모든 운동에 반복 수 또는 시간을 설정하세요';
+
+  @override
+  String get schedaRestByVigor => '휴식은 Vigor가 설정';
+
+  @override
+  String get schedaMode => '플랜';
+
+  @override
+  String get schedaSelectScheda => '트레이너 플랜';
+
+  @override
+  String get schedaNoSchedeAvailable => '활성 플랜이 없습니다. 프로필에서 만드세요.';
+
+  @override
+  String get schedaSelectDay => '날짜';
+
+  @override
+  String schedaProposedDay(String label) {
+    return '제안: $label';
+  }
+
+  @override
+  String get schedaPostponeTitle => '이 플랜 날짜를 미룰까요?';
+
+  @override
+  String schedaPostponeMessage(int score) {
+    return '준비도가 낮습니다($score). 플랜 날짜는 그대로 유지됩니다. 오늘은 맞춤 세션이나 모빌리티를 해보세요.';
+  }
+
+  @override
+  String get schedaPostponeCustom => '맞춤 세션';
+
+  @override
+  String get schedaPostponeMobility => '모빌리티';
+
+  @override
+  String get schedaDeviationsTitle => '플랜 이탈';
+
+  @override
+  String schedaDeviationSubstitute(String exercise, String replacement) {
+    return '$exercise을(를) $replacement(으)로 교체';
+  }
+
+  @override
+  String schedaDeviationSkip(String exercise) {
+    return '$exercise 건너뜀';
+  }
+
+  @override
+  String schedaDeviationSwap(String exercise, String replacement) {
+    return '$exercise을(를) $replacement(으)로 교체';
+  }
+
+  @override
+  String get schedaDeviationReasonEquipment => '기구 사용 불가';
+
+  @override
+  String get schedaDeviationReasonSafety => '안전';
+
+  @override
+  String get methodologyScheda => '트레이너 플랜';
+
+  @override
+  String get schedaCatalogEmpty => '검색과 일치하는 운동이 없습니다';
+
+  @override
+  String get schedaCatalogLoadFailed => '운동 카탈로그를 불러오지 못했습니다';
+
+  @override
+  String get schedaEmptyArea => '비어 있음';
+
+  @override
+  String get schedaMoveUp => '위로 이동';
+
+  @override
+  String get schedaMoveDown => '아래로 이동';
+
+  @override
+  String get schedaArchivedSuccessfully => '플랜이 보관되었습니다';
+
+  @override
+  String get schedaUnarchivedSuccessfully => '플랜이 복원되었습니다';
 }

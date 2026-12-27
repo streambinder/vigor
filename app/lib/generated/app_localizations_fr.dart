@@ -2599,4 +2599,212 @@ class AppLocalizationsFr extends AppLocalizations {
   String performedDose(String dose) {
     return 'Réalisée : $dose';
   }
+
+  @override
+  String get schedeTitle => 'Programmes du coach';
+
+  @override
+  String get addScheda => 'Ajouter un programme';
+
+  @override
+  String get noSchedeYet => 'Aucun programme pour le moment';
+
+  @override
+  String get schedaArchived => 'Archivé';
+
+  @override
+  String get schedaArchive => 'Archiver';
+
+  @override
+  String get schedaUnarchive => 'Restaurer';
+
+  @override
+  String schedaNextDay(String label) {
+    return 'Suivant : $label';
+  }
+
+  @override
+  String schedaDaysCount(int count) {
+    return '$count jours';
+  }
+
+  @override
+  String get schedaBuilderTitle => 'Nouveau programme';
+
+  @override
+  String get schedaEditTitle => 'Modifier le programme';
+
+  @override
+  String get schedaName => 'Nom du programme';
+
+  @override
+  String get schedaNamePlaceholder => 'ex. Bloc force A';
+
+  @override
+  String get schedaAddDay => 'Ajouter un jour';
+
+  @override
+  String get schedaRemoveDay => 'Supprimer le jour';
+
+  @override
+  String get schedaDayLabel => 'Libellé du jour';
+
+  @override
+  String get schedaDayLabelPlaceholder => 'ex. Jambes';
+
+  @override
+  String get schedaWorkArea => 'Travail';
+
+  @override
+  String get schedaAddWorkSection => 'Ajouter une section de travail';
+
+  @override
+  String get schedaWorkSectionLabel => 'Libellé de section (facultatif)';
+
+  @override
+  String get schedaAddBlock => 'Ajouter un bloc';
+
+  @override
+  String get schedaBlockRepeats => 'Répétitions du bloc';
+
+  @override
+  String get schedaBlockRestSeconds =>
+      'Repos entre répétitions (s, facultatif)';
+
+  @override
+  String get schedaAddExercise => 'Ajouter un exercice';
+
+  @override
+  String get schedaAddAlternative => 'Ajouter une alternative (OU)';
+
+  @override
+  String get schedaAlternativeOr => 'ou';
+
+  @override
+  String get schedaRemove => 'Supprimer';
+
+  @override
+  String get schedaWeightOptional => 'Charge prescrite (kg, facultatif)';
+
+  @override
+  String get schedaRestOptionalSeconds =>
+      'Repos après l\'exercice (s, facultatif)';
+
+  @override
+  String get schedaRecapTitle => 'Récapitulatif du programme';
+
+  @override
+  String get schedaRecapEdit => 'Retour à l\'édition';
+
+  @override
+  String get schedaConfirmSave => 'Confirmer et enregistrer';
+
+  @override
+  String get schedaSaved => 'Programme enregistré';
+
+  @override
+  String get schedaSaveFailed => 'Échec de l\'enregistrement du programme';
+
+  @override
+  String get schedaValidationName => 'Donnez un nom au programme';
+
+  @override
+  String get schedaValidationGym => 'Assignez une salle au programme';
+
+  @override
+  String get schedaValidationDayEmpty =>
+      'Chaque jour requiert au moins un bloc';
+
+  @override
+  String get schedaValidationBlockEmpty =>
+      'Chaque bloc requiert au moins un exercice';
+
+  @override
+  String get schedaValidationDose =>
+      'Définissez répétitions ou durée pour chaque exercice';
+
+  @override
+  String get schedaRestByVigor => 'Repos défini par Vigor';
+
+  @override
+  String get schedaMode => 'Programme';
+
+  @override
+  String get schedaSelectScheda => 'Programme du coach';
+
+  @override
+  String get schedaNoSchedeAvailable =>
+      'Aucun programme actif. Créez-en un dans votre profil.';
+
+  @override
+  String get schedaSelectDay => 'Jour';
+
+  @override
+  String schedaProposedDay(String label) {
+    return 'Proposé : $label';
+  }
+
+  @override
+  String get schedaPostponeTitle => 'Reporter ce jour de programme ?';
+
+  @override
+  String schedaPostponeMessage(int score) {
+    return 'La forme du jour est basse ($score). Le jour de programme reste en attente : essayez aujourd\'hui une séance personnalisée ou de la mobilité.';
+  }
+
+  @override
+  String get schedaPostponeCustom => 'Séance personnalisée';
+
+  @override
+  String get schedaPostponeMobility => 'Mobilité';
+
+  @override
+  String get schedaDeviationsTitle => 'Écarts du programme';
+
+  @override
+  String schedaDeviationSubstitute(String exercise, String replacement) {
+    return '$exercise remplacé par $replacement';
+  }
+
+  @override
+  String schedaDeviationSkip(String exercise) {
+    return '$exercise ignoré';
+  }
+
+  @override
+  String schedaDeviationSwap(String exercise, String replacement) {
+    return '$exercise échangé contre $replacement';
+  }
+
+  @override
+  String get schedaDeviationReasonEquipment => 'Équipement indisponible';
+
+  @override
+  String get schedaDeviationReasonSafety => 'Sécurité';
+
+  @override
+  String get methodologyScheda => 'Programme du coach';
+
+  @override
+  String get schedaCatalogEmpty =>
+      'Aucun exercice ne correspond à votre recherche';
+
+  @override
+  String get schedaCatalogLoadFailed =>
+      'Échec du chargement du catalogue d\'exercices';
+
+  @override
+  String get schedaEmptyArea => 'Vide';
+
+  @override
+  String get schedaMoveUp => 'Monter';
+
+  @override
+  String get schedaMoveDown => 'Descendre';
+
+  @override
+  String get schedaArchivedSuccessfully => 'Programme archivé';
+
+  @override
+  String get schedaUnarchivedSuccessfully => 'Programme restauré';
 }

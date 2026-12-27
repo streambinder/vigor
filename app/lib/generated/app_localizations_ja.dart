@@ -2508,4 +2508,204 @@ class AppLocalizationsJa extends AppLocalizations {
   String performedDose(String dose) {
     return '実施: $dose';
   }
+
+  @override
+  String get schedeTitle => 'トレーナープラン';
+
+  @override
+  String get addScheda => 'プランを追加';
+
+  @override
+  String get noSchedeYet => 'プランはまだありません';
+
+  @override
+  String get schedaArchived => 'アーカイブ済み';
+
+  @override
+  String get schedaArchive => 'アーカイブ';
+
+  @override
+  String get schedaUnarchive => '復元';
+
+  @override
+  String schedaNextDay(String label) {
+    return '次：$label';
+  }
+
+  @override
+  String schedaDaysCount(int count) {
+    return '$count日';
+  }
+
+  @override
+  String get schedaBuilderTitle => '新しいプラン';
+
+  @override
+  String get schedaEditTitle => 'プランを編集';
+
+  @override
+  String get schedaName => 'プラン名';
+
+  @override
+  String get schedaNamePlaceholder => '例：筋力ブロックA';
+
+  @override
+  String get schedaAddDay => '日を追加';
+
+  @override
+  String get schedaRemoveDay => '日を削除';
+
+  @override
+  String get schedaDayLabel => '日のラベル';
+
+  @override
+  String get schedaDayLabelPlaceholder => '例：脚';
+
+  @override
+  String get schedaWorkArea => 'ワーク';
+
+  @override
+  String get schedaAddWorkSection => 'ワークセクションを追加';
+
+  @override
+  String get schedaWorkSectionLabel => 'セクションラベル（任意）';
+
+  @override
+  String get schedaAddBlock => 'ブロックを追加';
+
+  @override
+  String get schedaBlockRepeats => 'ブロック反復';
+
+  @override
+  String get schedaBlockRestSeconds => '反復間の休憩（秒、任意）';
+
+  @override
+  String get schedaAddExercise => 'エクササイズを追加';
+
+  @override
+  String get schedaAddAlternative => '代替を追加（または）';
+
+  @override
+  String get schedaAlternativeOr => 'または';
+
+  @override
+  String get schedaRemove => '削除';
+
+  @override
+  String get schedaWeightOptional => '指定重量（kg、任意）';
+
+  @override
+  String get schedaRestOptionalSeconds => 'エクササイズ後の休憩（秒、任意）';
+
+  @override
+  String get schedaRecapTitle => 'プラン概要';
+
+  @override
+  String get schedaRecapEdit => '編集に戻る';
+
+  @override
+  String get schedaConfirmSave => '確認して保存';
+
+  @override
+  String get schedaSaved => 'プランを保存しました';
+
+  @override
+  String get schedaSaveFailed => 'プランの保存に失敗しました';
+
+  @override
+  String get schedaValidationName => 'プランに名前を付けてください';
+
+  @override
+  String get schedaValidationGym => 'プランにジムを割り当ててください';
+
+  @override
+  String get schedaValidationDayEmpty => '各日に少なくとも1つのブロックが必要です';
+
+  @override
+  String get schedaValidationBlockEmpty => '各ブロックに少なくとも1つのエクササイズが必要です';
+
+  @override
+  String get schedaValidationDose => '各エクササイズに回数または時間を設定してください';
+
+  @override
+  String get schedaRestByVigor => '休憩はVigorが設定';
+
+  @override
+  String get schedaMode => 'プラン';
+
+  @override
+  String get schedaSelectScheda => 'トレーナープラン';
+
+  @override
+  String get schedaNoSchedeAvailable => 'アクティブなプランがありません。プロフィールで作成してください。';
+
+  @override
+  String get schedaSelectDay => '日';
+
+  @override
+  String schedaProposedDay(String label) {
+    return '提案：$label';
+  }
+
+  @override
+  String get schedaPostponeTitle => 'このプランの日を延期しますか？';
+
+  @override
+  String schedaPostponeMessage(int score) {
+    return 'レディネスが低めです（$score）。プランの日はそのまま残ります。今日はカスタムセッションかモビリティを試してください。';
+  }
+
+  @override
+  String get schedaPostponeCustom => 'カスタムセッション';
+
+  @override
+  String get schedaPostponeMobility => 'モビリティ';
+
+  @override
+  String get schedaDeviationsTitle => 'プランからの変更';
+
+  @override
+  String schedaDeviationSubstitute(String exercise, String replacement) {
+    return '$exerciseを$replacementに置換';
+  }
+
+  @override
+  String schedaDeviationSkip(String exercise) {
+    return '$exerciseをスキップ';
+  }
+
+  @override
+  String schedaDeviationSwap(String exercise, String replacement) {
+    return '$exerciseを$replacementに交換';
+  }
+
+  @override
+  String get schedaDeviationReasonEquipment => '器具が利用できません';
+
+  @override
+  String get schedaDeviationReasonSafety => '安全のため';
+
+  @override
+  String get methodologyScheda => 'トレーナープラン';
+
+  @override
+  String get schedaCatalogEmpty => '検索に一致するエクササイズがありません';
+
+  @override
+  String get schedaCatalogLoadFailed => 'エクササイズカタログの読み込みに失敗しました';
+
+  @override
+  String get schedaEmptyArea => '空';
+
+  @override
+  String get schedaMoveUp => '上へ移動';
+
+  @override
+  String get schedaMoveDown => '下へ移動';
+
+  @override
+  String get schedaArchivedSuccessfully => 'プランをアーカイブしました';
+
+  @override
+  String get schedaUnarchivedSuccessfully => 'プランを復元しました';
 }
