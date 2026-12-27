@@ -2564,4 +2564,215 @@ class AppLocalizationsEn extends AppLocalizations {
   String performedDose(String dose) {
     return 'Performed: $dose';
   }
+
+  @override
+  String get plansTitle => 'Trainer plans';
+
+  @override
+  String get addPlan => 'Add plan';
+
+  @override
+  String get noPlansYet => 'No trainer plans yet';
+
+  @override
+  String get planArchived => 'Archived';
+
+  @override
+  String get planArchive => 'Archive';
+
+  @override
+  String get planUnarchive => 'Restore';
+
+  @override
+  String planNextDay(String label) {
+    return 'Next: $label';
+  }
+
+  @override
+  String planDaysCount(int count) {
+    return '$count days';
+  }
+
+  @override
+  String get planBuilderTitle => 'New trainer plan';
+
+  @override
+  String get planEditTitle => 'Edit trainer plan';
+
+  @override
+  String get planName => 'Plan name';
+
+  @override
+  String get planNamePlaceholder => 'e.g. Strength block A';
+
+  @override
+  String get planAddDay => 'Add day';
+
+  @override
+  String get planRemoveDay => 'Remove day';
+
+  @override
+  String get planDayLabel => 'Day label';
+
+  @override
+  String get planDayLabelPlaceholder => 'e.g. Legs';
+
+  @override
+  String get planWorkArea => 'Work';
+
+  @override
+  String get planAddWorkSection => 'Add work section';
+
+  @override
+  String get planWorkSectionLabel => 'Section label (optional)';
+
+  @override
+  String get planAddBlock => 'Add block';
+
+  @override
+  String get planBlockRepeats => 'Repeats';
+
+  @override
+  String get planBlockRestSeconds => 'Rest between repeats (s, optional)';
+
+  @override
+  String get planAddExercise => 'Add exercise';
+
+  @override
+  String get planAddAlternative => 'Add alternative (OR)';
+
+  @override
+  String get planAlternativeOr => 'or';
+
+  @override
+  String get planRemove => 'Remove';
+
+  @override
+  String get planWeightOptional => 'Prescribed weight (kg, optional)';
+
+  @override
+  String get planRestOptionalSeconds => 'Rest after exercise (s, optional)';
+
+  @override
+  String get planRecapTitle => 'Plan recap';
+
+  @override
+  String get planRecapEdit => 'Back to edit';
+
+  @override
+  String get planConfirmSave => 'Confirm and save';
+
+  @override
+  String get planSaved => 'Plan saved';
+
+  @override
+  String get planSaveFailed => 'Failed to save plan';
+
+  @override
+  String get planValidationName => 'Give the plan a name';
+
+  @override
+  String get planValidationDayEmpty => 'Every day needs at least one block';
+
+  @override
+  String get planValidationBlockEmpty =>
+      'Every block needs at least one exercise';
+
+  @override
+  String get planValidationDose => 'Set reps or duration for every exercise';
+
+  @override
+  String get planRestByVigor => 'Rest set by Vigor';
+
+  @override
+  String get planMode => 'Plan';
+
+  @override
+  String get planSelectPlan => 'Trainer plan';
+
+  @override
+  String get planNoPlansAvailable =>
+      'No active trainer plans. Create one in your profile.';
+
+  @override
+  String get planSelectDay => 'Day';
+
+  @override
+  String planProposedDay(String label) {
+    return 'Proposed: $label';
+  }
+
+  @override
+  String get planPostponeTitle => 'Postpone this plan day?';
+
+  @override
+  String planPostponeMessage(int score) {
+    return 'Readiness is low ($score). The plan day stays queued: try a custom session or mobility today instead.';
+  }
+
+  @override
+  String get planPostponeCustom => 'Custom session';
+
+  @override
+  String get planPostponeMobility => 'Mobility';
+
+  @override
+  String get planDeviationsTitle => 'Plan deviations';
+
+  @override
+  String planDeviationSubstitute(String exercise, String replacement) {
+    return '$exercise replaced by $replacement';
+  }
+
+  @override
+  String planDeviationSkip(String exercise) {
+    return '$exercise skipped';
+  }
+
+  @override
+  String planDeviationSwap(String exercise, String replacement) {
+    return '$exercise swapped for $replacement';
+  }
+
+  @override
+  String get planDeviationReasonEquipment => 'Equipment unavailable';
+
+  @override
+  String get planDeviationReasonSafety => 'Safety';
+
+  @override
+  String get methodologyPlan => 'Trainer plan';
+
+  @override
+  String get planCatalogEmpty => 'No exercises match your search';
+
+  @override
+  String get planCatalogLoadFailed => 'Failed to load the exercise catalog';
+
+  @override
+  String get planEmptyArea => 'Empty';
+
+  @override
+  String get planMoveUp => 'Move up';
+
+  @override
+  String get planMoveDown => 'Move down';
+
+  @override
+  String get planArchivedSuccessfully => 'Plan archived';
+
+  @override
+  String get planUnarchivedSuccessfully => 'Plan restored';
+
+  @override
+  String get planImport => 'Import plan';
+
+  @override
+  String get planImportedSuccessfully => 'Plan imported';
+
+  @override
+  String get planImportFailed => 'Failed to import plan';
+
+  @override
+  String get planShareFailed => 'Failed to share plan';
 }

@@ -716,7 +716,19 @@
   "parentTraining": "Entraînement parent",
   "childTraining": "Entraînement enfant",
   "finalizationRetryMessage": "Contrôle final échoué : {reason}. Redémarrage depuis {node} (tentative {attempt})...",
-  "@finalizationRetryMessage": {"placeholders": {"reason": {"type": "String"}, "node": {"type": "String"}, "attempt": {"type": "int"}}},
+  "@finalizationRetryMessage": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "node": {
+        "type": "String"
+      },
+      "attempt": {
+        "type": "int"
+      }
+    }
+  },
   "finalizationReasonConflict": "un risque signalé n'est pas atténué dans le programme",
   "finalizationReasonAdherence": "un élément explicite de ta demande est absent ou contredit",
   "finalizationReasonCopyTruth": "la description affirme quelque chose que le programme ne contient pas",
@@ -831,7 +843,84 @@
   "revertAllOverrides": "Tout rétablir",
   "ratingRefersToProposed": "Évalue la dose proposée au départ, pas celle réalisée.",
   "proposedDose": "Proposée : {dose}",
-  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "@proposedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
   "performedDose": "Réalisée : {dose}",
-  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
+  "@performedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "plansTitle": "Programmes du coach",
+  "addPlan": "Ajouter un programme",
+  "noPlansYet": "Aucun programme pour le moment",
+  "planArchived": "Archivé",
+  "planArchive": "Archiver",
+  "planUnarchive": "Restaurer",
+  "planNextDay": "Suivant : {label}",
+  "planDaysCount": "{count} jours",
+  "planBuilderTitle": "Nouveau programme",
+  "planEditTitle": "Modifier le programme",
+  "planName": "Nom du programme",
+  "planNamePlaceholder": "ex. Bloc force A",
+  "planAddDay": "Ajouter un jour",
+  "planRemoveDay": "Supprimer le jour",
+  "planDayLabel": "Libellé du jour",
+  "planDayLabelPlaceholder": "ex. Jambes",
+  "planWorkArea": "Travail",
+  "planAddWorkSection": "Ajouter une section de travail",
+  "planWorkSectionLabel": "Libellé de section (facultatif)",
+  "planAddBlock": "Ajouter un bloc",
+  "planBlockRepeats": "Répétitions du bloc",
+  "planBlockRestSeconds": "Repos entre répétitions (s, facultatif)",
+  "planAddExercise": "Ajouter un exercice",
+  "planAddAlternative": "Ajouter une alternative (OU)",
+  "planAlternativeOr": "ou",
+  "planRemove": "Supprimer",
+  "planWeightOptional": "Charge prescrite (kg, facultatif)",
+  "planRestOptionalSeconds": "Repos après l'exercice (s, facultatif)",
+  "planRecapTitle": "Récapitulatif du programme",
+  "planRecapEdit": "Retour à l'édition",
+  "planConfirmSave": "Confirmer et enregistrer",
+  "planSaved": "Programme enregistré",
+  "planSaveFailed": "Échec de l'enregistrement du programme",
+  "planValidationName": "Donnez un nom au programme",
+  "planValidationDayEmpty": "Chaque jour requiert au moins un bloc",
+  "planValidationBlockEmpty": "Chaque bloc requiert au moins un exercice",
+  "planValidationDose": "Définissez répétitions ou durée pour chaque exercice",
+  "planRestByVigor": "Repos défini par Vigor",
+  "planMode": "Programme",
+  "planSelectPlan": "Programme du coach",
+  "planNoPlansAvailable": "Aucun programme actif. Créez-en un dans votre profil.",
+  "planSelectDay": "Jour",
+  "planProposedDay": "Proposé : {label}",
+  "planPostponeTitle": "Reporter ce jour de programme ?",
+  "planPostponeMessage": "La forme du jour est basse ({score}). Le jour de programme reste en attente : essayez aujourd'hui une séance personnalisée ou de la mobilité.",
+  "planPostponeCustom": "Séance personnalisée",
+  "planPostponeMobility": "Mobilité",
+  "planDeviationsTitle": "Écarts du programme",
+  "planDeviationSubstitute": "{exercise} remplacé par {replacement}",
+  "planDeviationSkip": "{exercise} ignoré",
+  "planDeviationSwap": "{exercise} échangé contre {replacement}",
+  "planDeviationReasonEquipment": "Équipement indisponible",
+  "planDeviationReasonSafety": "Sécurité",
+  "methodologyPlan": "Programme du coach",
+  "planCatalogEmpty": "Aucun exercice ne correspond à votre recherche",
+  "planCatalogLoadFailed": "Échec du chargement du catalogue d'exercices",
+  "planEmptyArea": "Vide",
+  "planMoveUp": "Monter",
+  "planMoveDown": "Descendre",
+  "planArchivedSuccessfully": "Programme archivé",
+  "planUnarchivedSuccessfully": "Programme restauré",
+  "planImport": "Importer le programme",
+  "planImportedSuccessfully": "Programme importé",
+  "planImportFailed": "Échec de l'import du programme",
+  "planShareFailed": "Échec du partage du programme"
 }

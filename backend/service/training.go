@@ -1815,6 +1815,9 @@ func AddTrainingPartner(userID uuid.UUID, trainingID, partnerStr string) error {
 	if err := database.DB.First(&training, "id = ? AND user_id = ?", trainingID, userID).Error; err != nil {
 		return ErrTrainingNotFound
 	}
+	if training.PlanID != nil {
+		return ErrAccessDenied
+	}
 
 	partnerID, err := uuid.Parse(partnerStr)
 	if err != nil {
@@ -1863,6 +1866,9 @@ func CopyTraining(userID uuid.UUID, trainingID, targetStr string) (*model.Traini
 	targetID, err := uuid.Parse(targetStr)
 	if err != nil {
 		return nil, err
+	}
+	if source.PlanID != nil && targetID != source.UserID {
+		return nil, ErrAccessDenied
 	}
 	var targetUser model.User
 	if err := database.DB.First(&targetUser, "id = ?", targetID).Error; err != nil {

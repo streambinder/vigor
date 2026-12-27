@@ -33,7 +33,9 @@ func setupRefineDB(t *testing.T) *gorm.DB {
 			request TEXT, still_sore_muscles TEXT, "references" TEXT,
 			completed_at DATETIME, completed_in INTEGER,
 			created_at DATETIME, updated_at DATETIME,
-			user_id TEXT NOT NULL, parent_id TEXT, gym_id TEXT
+			user_id TEXT NOT NULL, parent_id TEXT, gym_id TEXT,
+			plan_id TEXT, plan_day_id TEXT, plan_snapshot TEXT,
+			plan_deviations TEXT, plan_choices TEXT
 		)`,
 		`CREATE TABLE routines (
 			id TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
@@ -52,7 +54,7 @@ func setupRefineDB(t *testing.T) *gorm.DB {
 			block_id TEXT NOT NULL, position INTEGER NOT NULL DEFAULT 0,
 			exercise_id TEXT NOT NULL, name TEXT NOT NULL,
 			duration INTEGER NOT NULL, reps INTEGER NOT NULL, weight_kg REAL NOT NULL,
-			modifiers TEXT, rest INTEGER NOT NULL, detail TEXT,
+			modifiers TEXT, rest INTEGER NOT NULL, detail TEXT, plan_slot_id TEXT,
 			created_at DATETIME, updated_at DATETIME
 		)`,
 		`CREATE TABLE partners (

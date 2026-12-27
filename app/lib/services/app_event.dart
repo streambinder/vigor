@@ -12,6 +12,8 @@ class TrainingCompleted extends AppEvent {
 
 class GymListChanged extends AppEvent {}
 
+class PlanListChanged extends AppEvent {}
+
 class HealthSyncCompleted extends AppEvent {}
 
 class ProfileUpdated extends AppEvent {}
@@ -27,7 +29,10 @@ class FlowSessionListChanged extends AppEvent {}
 mixin AppEventSubscriber<T extends StatefulWidget> on State<T> {
   StreamSubscription<AppEvent>? _eventSub;
 
-  void subscribeToEvents(Stream<AppEvent> events, void Function(AppEvent) handler) {
+  void subscribeToEvents(
+    Stream<AppEvent> events,
+    void Function(AppEvent) handler,
+  ) {
     _eventSub = events.listen(handler);
   }
 

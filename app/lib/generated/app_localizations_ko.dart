@@ -2510,4 +2510,213 @@ class AppLocalizationsKo extends AppLocalizations {
   String performedDose(String dose) {
     return '수행: $dose';
   }
+
+  @override
+  String get plansTitle => '트레이너 플랜';
+
+  @override
+  String get addPlan => '플랜 추가';
+
+  @override
+  String get noPlansYet => '아직 플랜이 없습니다';
+
+  @override
+  String get planArchived => '보관됨';
+
+  @override
+  String get planArchive => '보관';
+
+  @override
+  String get planUnarchive => '복원';
+
+  @override
+  String planNextDay(String label) {
+    return '다음: $label';
+  }
+
+  @override
+  String planDaysCount(int count) {
+    return '$count일';
+  }
+
+  @override
+  String get planBuilderTitle => '새 플랜';
+
+  @override
+  String get planEditTitle => '플랜 편집';
+
+  @override
+  String get planName => '플랜 이름';
+
+  @override
+  String get planNamePlaceholder => '예: 근력 블록 A';
+
+  @override
+  String get planAddDay => '날짜 추가';
+
+  @override
+  String get planRemoveDay => '날짜 삭제';
+
+  @override
+  String get planDayLabel => '날짜 라벨';
+
+  @override
+  String get planDayLabelPlaceholder => '예: 하체';
+
+  @override
+  String get planWorkArea => '본운동';
+
+  @override
+  String get planAddWorkSection => '본운동 섹션 추가';
+
+  @override
+  String get planWorkSectionLabel => '섹션 라벨(선택)';
+
+  @override
+  String get planAddBlock => '블록 추가';
+
+  @override
+  String get planBlockRepeats => '블록 반복';
+
+  @override
+  String get planBlockRestSeconds => '반복 사이 휴식(초, 선택)';
+
+  @override
+  String get planAddExercise => '운동 추가';
+
+  @override
+  String get planAddAlternative => '대안 추가(또는)';
+
+  @override
+  String get planAlternativeOr => '또는';
+
+  @override
+  String get planRemove => '삭제';
+
+  @override
+  String get planWeightOptional => '처방 무게(kg, 선택)';
+
+  @override
+  String get planRestOptionalSeconds => '운동 후 휴식(초, 선택)';
+
+  @override
+  String get planRecapTitle => '플랜 요약';
+
+  @override
+  String get planRecapEdit => '편집으로 돌아가기';
+
+  @override
+  String get planConfirmSave => '확인하고 저장';
+
+  @override
+  String get planSaved => '플랜이 저장되었습니다';
+
+  @override
+  String get planSaveFailed => '플랜 저장에 실패했습니다';
+
+  @override
+  String get planValidationName => '플랜 이름을 입력하세요';
+
+  @override
+  String get planValidationDayEmpty => '모든 날짜에 블록이 하나 이상 필요합니다';
+
+  @override
+  String get planValidationBlockEmpty => '모든 블록에 운동이 하나 이상 필요합니다';
+
+  @override
+  String get planValidationDose => '모든 운동에 반복 수 또는 시간을 설정하세요';
+
+  @override
+  String get planRestByVigor => '휴식은 Vigor가 설정';
+
+  @override
+  String get planMode => '플랜';
+
+  @override
+  String get planSelectPlan => '트레이너 플랜';
+
+  @override
+  String get planNoPlansAvailable => '활성 플랜이 없습니다. 프로필에서 만드세요.';
+
+  @override
+  String get planSelectDay => '날짜';
+
+  @override
+  String planProposedDay(String label) {
+    return '제안: $label';
+  }
+
+  @override
+  String get planPostponeTitle => '이 플랜 날짜를 미룰까요?';
+
+  @override
+  String planPostponeMessage(int score) {
+    return '준비도가 낮습니다($score). 플랜 날짜는 그대로 유지됩니다. 오늘은 맞춤 세션이나 모빌리티를 해보세요.';
+  }
+
+  @override
+  String get planPostponeCustom => '맞춤 세션';
+
+  @override
+  String get planPostponeMobility => '모빌리티';
+
+  @override
+  String get planDeviationsTitle => '플랜 이탈';
+
+  @override
+  String planDeviationSubstitute(String exercise, String replacement) {
+    return '$exercise을(를) $replacement(으)로 교체';
+  }
+
+  @override
+  String planDeviationSkip(String exercise) {
+    return '$exercise 건너뜀';
+  }
+
+  @override
+  String planDeviationSwap(String exercise, String replacement) {
+    return '$exercise을(를) $replacement(으)로 교체';
+  }
+
+  @override
+  String get planDeviationReasonEquipment => '기구 사용 불가';
+
+  @override
+  String get planDeviationReasonSafety => '안전';
+
+  @override
+  String get methodologyPlan => '트레이너 플랜';
+
+  @override
+  String get planCatalogEmpty => '검색과 일치하는 운동이 없습니다';
+
+  @override
+  String get planCatalogLoadFailed => '운동 카탈로그를 불러오지 못했습니다';
+
+  @override
+  String get planEmptyArea => '비어 있음';
+
+  @override
+  String get planMoveUp => '위로 이동';
+
+  @override
+  String get planMoveDown => '아래로 이동';
+
+  @override
+  String get planArchivedSuccessfully => '플랜이 보관되었습니다';
+
+  @override
+  String get planUnarchivedSuccessfully => '플랜이 복원되었습니다';
+
+  @override
+  String get planImport => '플랜 가져오기';
+
+  @override
+  String get planImportedSuccessfully => '플랜을 가져왔습니다';
+
+  @override
+  String get planImportFailed => '플랜 가져오기에 실패했습니다';
+
+  @override
+  String get planShareFailed => '플랜 공유에 실패했습니다';
 }

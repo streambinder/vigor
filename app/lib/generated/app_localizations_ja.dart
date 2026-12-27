@@ -2508,4 +2508,213 @@ class AppLocalizationsJa extends AppLocalizations {
   String performedDose(String dose) {
     return '実施: $dose';
   }
+
+  @override
+  String get plansTitle => 'トレーナープラン';
+
+  @override
+  String get addPlan => 'プランを追加';
+
+  @override
+  String get noPlansYet => 'プランはまだありません';
+
+  @override
+  String get planArchived => 'アーカイブ済み';
+
+  @override
+  String get planArchive => 'アーカイブ';
+
+  @override
+  String get planUnarchive => '復元';
+
+  @override
+  String planNextDay(String label) {
+    return '次：$label';
+  }
+
+  @override
+  String planDaysCount(int count) {
+    return '$count日';
+  }
+
+  @override
+  String get planBuilderTitle => '新しいプラン';
+
+  @override
+  String get planEditTitle => 'プランを編集';
+
+  @override
+  String get planName => 'プラン名';
+
+  @override
+  String get planNamePlaceholder => '例：筋力ブロックA';
+
+  @override
+  String get planAddDay => '日を追加';
+
+  @override
+  String get planRemoveDay => '日を削除';
+
+  @override
+  String get planDayLabel => '日のラベル';
+
+  @override
+  String get planDayLabelPlaceholder => '例：脚';
+
+  @override
+  String get planWorkArea => 'ワーク';
+
+  @override
+  String get planAddWorkSection => 'ワークセクションを追加';
+
+  @override
+  String get planWorkSectionLabel => 'セクションラベル（任意）';
+
+  @override
+  String get planAddBlock => 'ブロックを追加';
+
+  @override
+  String get planBlockRepeats => 'ブロック反復';
+
+  @override
+  String get planBlockRestSeconds => '反復間の休憩（秒、任意）';
+
+  @override
+  String get planAddExercise => 'エクササイズを追加';
+
+  @override
+  String get planAddAlternative => '代替を追加（または）';
+
+  @override
+  String get planAlternativeOr => 'または';
+
+  @override
+  String get planRemove => '削除';
+
+  @override
+  String get planWeightOptional => '指定重量（kg、任意）';
+
+  @override
+  String get planRestOptionalSeconds => 'エクササイズ後の休憩（秒、任意）';
+
+  @override
+  String get planRecapTitle => 'プラン概要';
+
+  @override
+  String get planRecapEdit => '編集に戻る';
+
+  @override
+  String get planConfirmSave => '確認して保存';
+
+  @override
+  String get planSaved => 'プランを保存しました';
+
+  @override
+  String get planSaveFailed => 'プランの保存に失敗しました';
+
+  @override
+  String get planValidationName => 'プランに名前を付けてください';
+
+  @override
+  String get planValidationDayEmpty => '各日に少なくとも1つのブロックが必要です';
+
+  @override
+  String get planValidationBlockEmpty => '各ブロックに少なくとも1つのエクササイズが必要です';
+
+  @override
+  String get planValidationDose => '各エクササイズに回数または時間を設定してください';
+
+  @override
+  String get planRestByVigor => '休憩はVigorが設定';
+
+  @override
+  String get planMode => 'プラン';
+
+  @override
+  String get planSelectPlan => 'トレーナープラン';
+
+  @override
+  String get planNoPlansAvailable => 'アクティブなプランがありません。プロフィールで作成してください。';
+
+  @override
+  String get planSelectDay => '日';
+
+  @override
+  String planProposedDay(String label) {
+    return '提案：$label';
+  }
+
+  @override
+  String get planPostponeTitle => 'このプランの日を延期しますか？';
+
+  @override
+  String planPostponeMessage(int score) {
+    return 'レディネスが低めです（$score）。プランの日はそのまま残ります。今日はカスタムセッションかモビリティを試してください。';
+  }
+
+  @override
+  String get planPostponeCustom => 'カスタムセッション';
+
+  @override
+  String get planPostponeMobility => 'モビリティ';
+
+  @override
+  String get planDeviationsTitle => 'プランからの変更';
+
+  @override
+  String planDeviationSubstitute(String exercise, String replacement) {
+    return '$exerciseを$replacementに置換';
+  }
+
+  @override
+  String planDeviationSkip(String exercise) {
+    return '$exerciseをスキップ';
+  }
+
+  @override
+  String planDeviationSwap(String exercise, String replacement) {
+    return '$exerciseを$replacementに交換';
+  }
+
+  @override
+  String get planDeviationReasonEquipment => '器具が利用できません';
+
+  @override
+  String get planDeviationReasonSafety => '安全のため';
+
+  @override
+  String get methodologyPlan => 'トレーナープラン';
+
+  @override
+  String get planCatalogEmpty => '検索に一致するエクササイズがありません';
+
+  @override
+  String get planCatalogLoadFailed => 'エクササイズカタログの読み込みに失敗しました';
+
+  @override
+  String get planEmptyArea => '空';
+
+  @override
+  String get planMoveUp => '上へ移動';
+
+  @override
+  String get planMoveDown => '下へ移動';
+
+  @override
+  String get planArchivedSuccessfully => 'プランをアーカイブしました';
+
+  @override
+  String get planUnarchivedSuccessfully => 'プランを復元しました';
+
+  @override
+  String get planImport => 'プランをインポート';
+
+  @override
+  String get planImportedSuccessfully => 'プランをインポートしました';
+
+  @override
+  String get planImportFailed => 'プランのインポートに失敗しました';
+
+  @override
+  String get planShareFailed => 'プランの共有に失敗しました';
 }

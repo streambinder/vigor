@@ -18,6 +18,7 @@ import (
 
 func initShare(app *fiber.App) {
 	app.Get("/t/:token", getSharedTrainingOG)
+	app.Get("/p/:token", getSharedPlanOG)
 	app.Post("/training/share/:id", middleware.Authorized(), postShareTraining)
 	app.Get("/training/shared/:token", getSharedTraining)
 	app.Post("/training/shared/:token/claim", middleware.Authorized(), postClaimSharedTraining)
@@ -132,4 +133,44 @@ func postClaimSharedTraining(c *fiber.Ctx) error {
 	}
 
 	return c.Status(http.StatusCreated).JSON(clone)
+}
+
+// serves minimal HTML with OG meta tags for plan share links;
+// real browsers get meta-refreshed to the SPA
+func getSharedPlanOG(c *fiber.Ctx) error {
+	token := c.Params("token")
+	frontendURL := os.Getenv("FRONTEND_URL")
+	pageURL := frontendURL + "/p/" + token
+
+	plan, _, err := service.GetSharedPlan(token)
+	if err != nil {
+		return c.Redirect(pageURL, http.StatusFound)
+	}
+
+	title := html.EscapeString(plan.Name)
+	description := html.EscapeString(
+		fmt.Sprintf("%d days", len(plan.Days.Data())))
+	imageURL := frontendURL + "/icons/Icon-192.png"
+
+	page := fmt.Sprintf(`<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="%s">
+<meta property="og:description" content="%s">
+<meta property="og:image" content="%s">
+<meta property="og:image:width" content="192">
+<meta property="og:image:height" content="192">
+<meta property="og:url" content="%s">
+<meta http-equiv="refresh" content="0;url=%s">
+<title>%s</title>
+</head>
+<body>
+<noscript><a href="%s">Open in Vigor</a></noscript>
+</body>
+</html>`, title, description, imageURL, pageURL, pageURL, title, pageURL)
+
+	c.Set("Content-Type", "text/html; charset=utf-8")
+	return c.SendString(page)
 }

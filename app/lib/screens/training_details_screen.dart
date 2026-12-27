@@ -11,6 +11,7 @@ import '../models/training.dart';
 import '../models/routine.dart';
 import '../models/block.dart';
 import '../models/activity.dart';
+import '../models/plan_deviation.dart';
 import '../models/exercise.dart';
 import '../dto/partner_info.dart';
 import '../models/training_feedback.dart';
@@ -51,6 +52,7 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
   TrainingFeedback? _userFeedback;
   Map<String, dynamic>? _healthSessionData;
   final Set<String> _shufflingActivityIds = {};
+  final Map<String, String> _planExerciseNames = {};
 
   // override draft (cycle 035): anticipated actuals edited
   // during the workout, persisted per training on the device
@@ -76,6 +78,87 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
     _loadStackRelatives();
     if (_training.completedAt != null) _loadUserFeedback();
     if (_training.hasHealthSession) _loadHealthSession();
+    if ((_training.planDeviations ?? const []).isNotEmpty) {
+      _loadPlanExerciseNames();
+    }
+  }
+
+  /// deviation rows carry catalog IDs: resolve display names
+  /// from the catalog, activity names cover the replacements
+  Future<void> _loadPlanExerciseNames() async {
+    final response = await context.read<ServiceLocator>().planService.getExercises();
+    if (!mounted || !response.isSuccess || response.data == null) return;
+    setState(() {
+      for (final item in response.data!) {
+        _planExerciseNames[item.id] = item.name;
+      }
+    });
+  }
+
+  String _planExerciseName(String exerciseId) {
+    final catalogName = _planExerciseNames[exerciseId];
+    if (catalogName != null) return catalogName;
+    for (final routine in training.routines) {
+      for (final block in routine.blocks) {
+        for (final activity in block.activities) {
+          if (activity.exerciseId == exerciseId) return activity.name;
+        }
+      }
+    }
+    return exerciseId;
+  }
+
+  Widget _buildPlanDeviations(AppLocalizations l10n, bool isDark) {
+    final deviations = training.planDeviations ?? const <PlanDeviation>[];
+    return Container(
+      padding: VigorSpacing.paddingMd,
+      decoration: BoxDecoration(
+        color: isDark ? VigorColors.darkSurface : VigorColors.lightSurface,
+        borderRadius: VigorRadius.radiusLg,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.assignment_outlined, color: VigorColors.stone, size: 20),
+              const SizedBox(width: VigorSpacing.sm),
+              Text(
+                l10n.planDeviationsTitle,
+                style: VigorTypography.headline.copyWith(fontSize: 16, color: VigorColors.textPrimary(context)),
+              ),
+            ],
+          ),
+          const SizedBox(height: VigorSpacing.sm),
+          for (final deviation in deviations)
+            Padding(
+              padding: const EdgeInsets.only(bottom: VigorSpacing.xs),
+              child: Text(
+                _planDeviationText(l10n, deviation),
+                style: VigorTypography.body.copyWith(color: VigorColors.textSecondary(context)),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  String _planDeviationText(AppLocalizations l10n, PlanDeviation deviation) {
+    final exercise = _planExerciseName(deviation.exerciseId);
+    final replacement = deviation.replacementId == null
+        ? ''
+        : _planExerciseName(deviation.replacementId!);
+    final text = switch (deviation.kind) {
+      'skip' => l10n.planDeviationSkip(exercise),
+      'swap' => l10n.planDeviationSwap(exercise, replacement),
+      _ => l10n.planDeviationSubstitute(exercise, replacement),
+    };
+    final reason = switch (deviation.reason) {
+      'equipment' => l10n.planDeviationReasonEquipment,
+      'safety' => l10n.planDeviationReasonSafety,
+      _ => deviation.reason,
+    };
+    return reason.isEmpty ? text : '$text · $reason';
   }
 
   void _onAppEvent(AppEvent event) {
@@ -1087,6 +1170,11 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
                       Padding(
                         padding: const EdgeInsets.only(bottom: VigorSpacing.xl),
                         child: _buildHealthSessionSection(l10n, isDark),
+                      ),
+                    if ((training.planDeviations ?? const []).isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: VigorSpacing.xl),
+                        child: _buildPlanDeviations(l10n, isDark),
                       ),
                     Padding(
                       padding: const EdgeInsets.only(bottom: VigorSpacing.md),

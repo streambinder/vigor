@@ -10,6 +10,7 @@ import '../models/available_exercise_type.dart';
 import '../models/finalization_notice.dart';
 import '../models/flow_session.dart';
 import '../models/gym.dart';
+import '../models/plan.dart';
 import '../models/profile_data.dart' as profile_models;
 import '../models/training.dart';
 import '../providers/auth_provider.dart';
@@ -30,7 +31,7 @@ import '../utils/platform_helper.dart';
 
 enum EquipmentMode { bodyweight, gym, custom }
 
-enum _SessionMode { training, flow }
+enum _SessionMode { training, flow, plan }
 
 class TrainingGenerationModal extends StatefulWidget {
   final List<Gym> gyms;
@@ -104,6 +105,12 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
   // parameter but partners and duration is locked, and a hint banner explains why
   bool _isCalibrating = false;
 
+  // trainer plan mode (cycle 028): no default plan, the
+  // user selects one explicitly; archived plans never list
+  List<Plan> _plans = [];
+  Plan? _selectedPlan;
+  String? _selectedPlanDayId;
+
   // rotating status message state
   Timer? _messageTimer;
   int _currentMessageIndex = 0;
@@ -133,8 +140,8 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
     _loadMethodologies();
     _loadAvailableTypes();
     _loadRecommendedDuration();
-    _isCalibrating =
-        context.read<ServiceLocator>().isCalibratingNotifier.value;
+    _loadPlans();
+    _isCalibrating = context.read<ServiceLocator>().isCalibratingNotifier.value;
     if (_isCalibrating) _applyCalibrationLocks();
     _loadStoredPrompt();
     // currentUser loads at login and only refreshes on profile
@@ -188,7 +195,9 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
     final response = await locator.progressService.getProgress();
     if (!mounted) return;
     if (response.isSuccess && response.data != null) {
-      final muscles = ProgressService.parseMuscleProficiency(response.data!.muscleProficiency);
+      final muscles = ProgressService.parseMuscleProficiency(
+        response.data!.muscleProficiency,
+      );
       locator.updateCalibrationFromProgress(muscles);
       final calibrating = locator.isCalibratingNotifier.value;
       if (calibrating != _isCalibrating) {
@@ -198,6 +207,35 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
         });
       }
     }
+  }
+
+  Future<void> _loadPlans() async {
+    final planService = context.read<ServiceLocator>().planService;
+    try {
+      final response = await planService.getPlans();
+      if (!mounted) return;
+      if (response.isSuccess && response.data != null) {
+        setState(() {
+          _plans = response.data!.where((plan) => !plan.archived).toList();
+        });
+      }
+    } catch (_) {
+      // a failed fetch leaves the selector empty, like the
+      // still-sore ask; custom generation stays available
+    }
+  }
+
+  void _selectPlan(Plan? plan) {
+    setState(() {
+      _selectedPlan = plan;
+      // propose the next day in sequence; the user can force
+      // any other day (Q-002)
+      _selectedPlanDayId = plan == null || plan.days.isEmpty
+          ? null
+          : plan.days.any((day) => day.id == plan.nextDayId)
+          ? plan.nextDayId
+          : plan.days.first.id;
+    });
   }
 
   Future<void> _loadGoals() async {
@@ -244,8 +282,10 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
       if (!mounted) return;
       if (response.isSuccess && response.data != null) {
         setState(() {
-          _stillSoreCandidates =
-              stillSoreCandidates(response.data!, DateTime.now());
+          _stillSoreCandidates = stillSoreCandidates(
+            response.data!,
+            DateTime.now(),
+          );
         });
       }
     } catch (_) {
@@ -1272,10 +1312,7 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
         Row(
           children: [
             Expanded(
-              child: Text(
-                l10n.useGymPrompt,
-                style: VigorTypography.body,
-              ),
+              child: Text(l10n.useGymPrompt, style: VigorTypography.body),
             ),
             AdaptiveSwitch(
               value: _useGymPrompt,
@@ -1309,8 +1346,7 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
         ),
         AdaptiveSwitch(
           value: _includeWarmupCooldown,
-          onChanged: (value) =>
-              setState(() => _includeWarmupCooldown = value),
+          onChanged: (value) => setState(() => _includeWarmupCooldown = value),
         ),
       ],
     );
@@ -1326,9 +1362,7 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
       decoration: BoxDecoration(
         color: VigorColors.indigo.withValues(alpha: 0.12),
         borderRadius: VigorRadius.radiusMd,
-        border: Border.all(
-          color: VigorColors.indigo.withValues(alpha: 0.4),
-        ),
+        border: Border.all(color: VigorColors.indigo.withValues(alpha: 0.4)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1437,6 +1471,8 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
         await _generateFlow();
       case _SessionMode.training:
         await _generateTrainingSession();
+      case _SessionMode.plan:
+        await _generatePlanSession();
     }
   }
 
@@ -1535,6 +1571,159 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
       _startMessageRotation();
     });
   };
+
+  /// Fixed-plan generation: time, type, methodology and
+  /// prompts are blocked by the plan itself. Gym is session
+  /// context for the training only, never a plan property.
+  Future<void> _generatePlanSession() async {
+    final plan = _selectedPlan;
+    if (plan == null) {
+      _stopMessageRotation();
+      if (mounted) setState(() => _isGenerating = false);
+      return;
+    }
+    final planService = context.read<ServiceLocator>().planService;
+    final response = await planService.generatePlan(
+      planId: plan.id,
+      dayId: _selectedPlanDayId,
+      gymId: _selectedGym?.id,
+    );
+    _stopMessageRotation();
+    if (!mounted) return;
+    setState(() => _isGenerating = false);
+    final l10n = AppLocalizations.of(context);
+    if (!response.isSuccess || response.data == null) {
+      AdaptiveNotification.showError(
+        context: context,
+        message: l10n.failedToGenerateTraining,
+        rawError: response.error,
+      );
+      return;
+    }
+    final training = response.data!.training;
+    if (training != null) {
+      Navigator.of(context).pop();
+      AdaptiveNotification.show(
+        context: context,
+        message: l10n.trainingGeneratedSuccessfully,
+      );
+      widget.onSuccess?.call(training);
+      return;
+    }
+    final postpone = response.data!.postpone;
+    if (postpone != null) {
+      // very low readiness: the plan day stays queued, the
+      // user picks custom generation or mobility instead
+      final choice = await AdaptiveAlertDialog.show<_SessionMode>(
+        context: context,
+        title: l10n.planPostponeTitle,
+        content: l10n.planPostponeMessage(postpone.readinessScore),
+        actions: [
+          AdaptiveDialogAction(
+            label: l10n.cancel,
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          AdaptiveDialogAction(
+            label: l10n.planPostponeMobility,
+            onPressed: () => Navigator.of(context).pop(_SessionMode.flow),
+          ),
+          AdaptiveDialogAction(
+            label: l10n.planPostponeCustom,
+            isDefault: true,
+            onPressed: () => Navigator.of(context).pop(_SessionMode.training),
+          ),
+        ],
+      );
+      if (!mounted || choice == null) return;
+      setState(() {
+        _sessionMode = choice;
+        if (_sessionMode == _SessionMode.flow && _duration > 30) {
+          _duration = 30;
+        }
+      });
+    }
+  }
+
+  Widget _buildPlanSection() {
+    final l10n = AppLocalizations.of(context);
+    if (_plans.isEmpty) {
+      return Text(
+        l10n.planNoPlansAvailable,
+        style: VigorTypography.caption.copyWith(
+          color: VigorColors.textSecondary(context),
+          fontStyle: FontStyle.italic,
+        ),
+      );
+    }
+    final plan = _selectedPlan;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          l10n.planSelectPlan,
+          style: VigorTypography.caption.copyWith(
+            color: VigorColors.textSecondary(context),
+          ),
+        ),
+        const SizedBox(height: VigorSpacing.sm),
+        DropdownButtonFormField<Plan>(
+          key: const ValueKey('plan-generation-dropdown'),
+          initialValue: plan,
+          decoration: const InputDecoration(
+            border: OutlineInputBorder(),
+            isDense: true,
+          ),
+          hint: Text(l10n.planSelectPlan),
+          items: _plans
+              .map(
+                (item) =>
+                    DropdownMenuItem<Plan>(value: item, child: Text(item.name)),
+              )
+              .toList(),
+          onChanged: _selectPlan,
+        ),
+        if (plan != null) ...[
+          const SizedBox(height: VigorSpacing.md),
+          Text(
+            l10n.planSelectDay,
+            style: VigorTypography.caption.copyWith(
+              color: VigorColors.textSecondary(context),
+            ),
+          ),
+          const SizedBox(height: VigorSpacing.sm),
+          Wrap(
+            spacing: VigorSpacing.sm,
+            runSpacing: VigorSpacing.sm,
+            children: [
+              for (var index = 0; index < plan.days.length; index++)
+                ChoiceChip(
+                  key: ValueKey('plan-day-chip-${plan.days[index].id}'),
+                  label: Text(
+                    plan.days[index].label.isNotEmpty
+                        ? plan.days[index].label
+                        : '${l10n.planSelectDay} ${index + 1}',
+                  ),
+                  selected: _selectedPlanDayId == plan.days[index].id,
+                  onSelected: (_) =>
+                      setState(() => _selectedPlanDayId = plan.days[index].id),
+                ),
+            ],
+          ),
+          if (plan.days.any((day) => day.id == plan.nextDayId)) ...[
+            const SizedBox(height: VigorSpacing.sm),
+            Text(
+              l10n.planProposedDay(
+                plan.days.firstWhere((day) => day.id == plan.nextDayId).label,
+              ),
+              style: VigorTypography.caption.copyWith(
+                color: VigorColors.textSecondary(context),
+              ),
+            ),
+          ],
+        ],
+      ],
+    );
+  }
 
   Future<void> _generateTrainingSession() async {
     final trainingService = context.read<ServiceLocator>().trainingService;
@@ -1939,6 +2128,13 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
                             selectedColor: VigorColors.persimmon,
                           ),
                           VigorSegmentedControlItem(
+                            value: _SessionMode.plan,
+                            label: l10n.planMode,
+                            icon: Icons.assignment_outlined,
+                            enabled: !_isCalibrating,
+                            selectedColor: VigorColors.indigo,
+                          ),
+                          VigorSegmentedControlItem(
                             value: _SessionMode.flow,
                             label: l10n.sessionModeMobility,
                             icon: Icons.self_improvement,
@@ -1963,9 +2159,17 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
                     ),
                     const SizedBox(height: VigorSpacing.md),
 
-                    // Duration slider with recommended range
-                    _buildDurationSlider(l10n),
-                    const SizedBox(height: VigorSpacing.md),
+                    // Duration slider with recommended range;
+                    // plan mode blocks time selection, the
+                    // prescription derives the duration
+                    if (_sessionMode != _SessionMode.plan) ...[
+                      _buildDurationSlider(l10n),
+                      const SizedBox(height: VigorSpacing.md),
+                    ],
+                    if (_sessionMode == _SessionMode.plan) ...[
+                      _buildPlanSection(),
+                      const SizedBox(height: VigorSpacing.md),
+                    ],
 
                     // Still-sore ask (training only): shown only
                     // while the last session is fresh; feedback, not
@@ -1990,29 +2194,31 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
 
                     // Advanced settings collapsible
                     // (prompt, warmup, muscles, methodology, goals)
-                    // locked during calibration
-                    _buildLockedSection(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          _buildAdvancedHeader(),
-                          AnimatedSize(
-                            duration: resizeDuration,
-                            curve: VigorAnimation.defaultCurve,
-                            alignment: Alignment.topCenter,
-                            child: _advancedExpanded
-                                ? Padding(
-                                    padding: const EdgeInsets.only(
-                                      top: VigorSpacing.md,
-                                    ),
-                                    child: _buildAdvancedContent(),
-                                  )
-                                : const SizedBox.shrink(),
-                          ),
-                        ],
+                    // locked during calibration; plan mode
+                    // blocks every tuning surface whole
+                    if (_sessionMode != _SessionMode.plan)
+                      _buildLockedSection(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            _buildAdvancedHeader(),
+                            AnimatedSize(
+                              duration: resizeDuration,
+                              curve: VigorAnimation.defaultCurve,
+                              alignment: Alignment.topCenter,
+                              child: _advancedExpanded
+                                  ? Padding(
+                                      padding: const EdgeInsets.only(
+                                        top: VigorSpacing.md,
+                                      ),
+                                      child: _buildAdvancedContent(),
+                                    )
+                                  : const SizedBox.shrink(),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
                   ],
                 ),
               ),
@@ -2030,7 +2236,10 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
                 ),
                 const SizedBox(width: VigorSpacing.sm),
                 AdaptiveButton(
-                  onPressed: _generateTraining,
+                  onPressed:
+                      _sessionMode == _SessionMode.plan && _selectedPlan == null
+                      ? null
+                      : _generateTraining,
                   accentColor: _sessionMode == _SessionMode.flow
                       ? VigorColors.byakurokuAdaptive(context)
                       : null,

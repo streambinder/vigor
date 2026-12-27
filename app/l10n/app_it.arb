@@ -772,7 +772,19 @@
   "jointPainTitle": "Qualcosa ti ha fatto male?",
   "stillSoreTitle": "Ancora indolenziti dall'ultima sessione?",
   "finalizationRetryMessage": "Controllo finale non superato: {reason}. Riparto da {node} (tentativo {attempt})...",
-  "@finalizationRetryMessage": {"placeholders": {"reason": {"type": "String"}, "node": {"type": "String"}, "attempt": {"type": "int"}}},
+  "@finalizationRetryMessage": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "node": {
+        "type": "String"
+      },
+      "attempt": {
+        "type": "int"
+      }
+    }
+  },
   "finalizationReasonConflict": "un rischio segnalato non è mitigato nel programma",
   "finalizationReasonAdherence": "un elemento esplicito della richiesta manca o è contraddetto",
   "finalizationReasonCopyTruth": "la descrizione dichiara qualcosa che il programma non contiene",
@@ -852,7 +864,84 @@
   "revertAllOverrides": "Ripristina tutto",
   "ratingRefersToProposed": "Valuta la dose proposta inizialmente, non quella eseguita.",
   "proposedDose": "Proposta: {dose}",
-  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "@proposedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
   "performedDose": "Eseguita: {dose}",
-  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
+  "@performedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "plansTitle": "Schede",
+  "addPlan": "Aggiungi scheda",
+  "noPlansYet": "Nessuna scheda ancora",
+  "planArchived": "Archiviata",
+  "planArchive": "Archivia",
+  "planUnarchive": "Ripristina",
+  "planNextDay": "Prossimo: {label}",
+  "planDaysCount": "{count} giorni",
+  "planBuilderTitle": "Nuova scheda",
+  "planEditTitle": "Modifica scheda",
+  "planName": "Nome scheda",
+  "planNamePlaceholder": "es. Blocco forza A",
+  "planAddDay": "Aggiungi giorno",
+  "planRemoveDay": "Rimuovi giorno",
+  "planDayLabel": "Etichetta giorno",
+  "planDayLabelPlaceholder": "es. Gambe",
+  "planWorkArea": "Lavoro",
+  "planAddWorkSection": "Aggiungi sezione di lavoro",
+  "planWorkSectionLabel": "Etichetta sezione (facoltativa)",
+  "planAddBlock": "Aggiungi blocco",
+  "planBlockRepeats": "Ripetizioni del blocco",
+  "planBlockRestSeconds": "Riposo tra le ripetizioni (s, facoltativo)",
+  "planAddExercise": "Aggiungi esercizio",
+  "planAddAlternative": "Aggiungi alternativa (OPPURE)",
+  "planAlternativeOr": "oppure",
+  "planRemove": "Rimuovi",
+  "planWeightOptional": "Peso prescritto (kg, facoltativo)",
+  "planRestOptionalSeconds": "Riposo dopo l'esercizio (s, facoltativo)",
+  "planRecapTitle": "Riepilogo scheda",
+  "planRecapEdit": "Torna a modificare",
+  "planConfirmSave": "Conferma e salva",
+  "planSaved": "Scheda salvata",
+  "planSaveFailed": "Salvataggio scheda non riuscito",
+  "planValidationName": "Dai un nome alla scheda",
+  "planValidationDayEmpty": "Ogni giorno richiede almeno un blocco",
+  "planValidationBlockEmpty": "Ogni blocco richiede almeno un esercizio",
+  "planValidationDose": "Imposta ripetizioni o durata per ogni esercizio",
+  "planRestByVigor": "Riposo impostato da Vigor",
+  "planMode": "Scheda",
+  "planSelectPlan": "Scheda",
+  "planNoPlansAvailable": "Nessuna scheda attiva. Creane una nel profilo.",
+  "planSelectDay": "Giorno",
+  "planProposedDay": "Proposto: {label}",
+  "planPostponeTitle": "Rimandare questa giornata di scheda?",
+  "planPostponeMessage": "La prontezza è bassa ({score}). La giornata di scheda resta in coda: oggi prova una sessione personalizzata o mobilità.",
+  "planPostponeCustom": "Sessione personalizzata",
+  "planPostponeMobility": "Mobilità",
+  "planDeviationsTitle": "Deviazioni dalla scheda",
+  "planDeviationSubstitute": "{exercise} sostituito da {replacement}",
+  "planDeviationSkip": "{exercise} saltato",
+  "planDeviationSwap": "{exercise} scambiato con {replacement}",
+  "planDeviationReasonEquipment": "Attrezzatura non disponibile",
+  "planDeviationReasonSafety": "Sicurezza",
+  "methodologyPlan": "Scheda",
+  "planCatalogEmpty": "Nessun esercizio corrisponde alla ricerca",
+  "planCatalogLoadFailed": "Caricamento del catalogo esercizi non riuscito",
+  "planEmptyArea": "Vuota",
+  "planMoveUp": "Sposta su",
+  "planMoveDown": "Sposta giù",
+  "planArchivedSuccessfully": "Scheda archiviata",
+  "planUnarchivedSuccessfully": "Scheda ripristinata",
+  "planImport": "Importa scheda",
+  "planImportedSuccessfully": "Scheda importata",
+  "planImportFailed": "Importazione scheda fallita",
+  "planShareFailed": "Condivisione scheda fallita"
 }

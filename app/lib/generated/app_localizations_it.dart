@@ -2587,4 +2587,219 @@ class AppLocalizationsIt extends AppLocalizations {
   String performedDose(String dose) {
     return 'Eseguita: $dose';
   }
+
+  @override
+  String get plansTitle => 'Schede';
+
+  @override
+  String get addPlan => 'Aggiungi scheda';
+
+  @override
+  String get noPlansYet => 'Nessuna scheda ancora';
+
+  @override
+  String get planArchived => 'Archiviata';
+
+  @override
+  String get planArchive => 'Archivia';
+
+  @override
+  String get planUnarchive => 'Ripristina';
+
+  @override
+  String planNextDay(String label) {
+    return 'Prossimo: $label';
+  }
+
+  @override
+  String planDaysCount(int count) {
+    return '$count giorni';
+  }
+
+  @override
+  String get planBuilderTitle => 'Nuova scheda';
+
+  @override
+  String get planEditTitle => 'Modifica scheda';
+
+  @override
+  String get planName => 'Nome scheda';
+
+  @override
+  String get planNamePlaceholder => 'es. Blocco forza A';
+
+  @override
+  String get planAddDay => 'Aggiungi giorno';
+
+  @override
+  String get planRemoveDay => 'Rimuovi giorno';
+
+  @override
+  String get planDayLabel => 'Etichetta giorno';
+
+  @override
+  String get planDayLabelPlaceholder => 'es. Gambe';
+
+  @override
+  String get planWorkArea => 'Lavoro';
+
+  @override
+  String get planAddWorkSection => 'Aggiungi sezione di lavoro';
+
+  @override
+  String get planWorkSectionLabel => 'Etichetta sezione (facoltativa)';
+
+  @override
+  String get planAddBlock => 'Aggiungi blocco';
+
+  @override
+  String get planBlockRepeats => 'Ripetizioni del blocco';
+
+  @override
+  String get planBlockRestSeconds =>
+      'Riposo tra le ripetizioni (s, facoltativo)';
+
+  @override
+  String get planAddExercise => 'Aggiungi esercizio';
+
+  @override
+  String get planAddAlternative => 'Aggiungi alternativa (OPPURE)';
+
+  @override
+  String get planAlternativeOr => 'oppure';
+
+  @override
+  String get planRemove => 'Rimuovi';
+
+  @override
+  String get planWeightOptional => 'Peso prescritto (kg, facoltativo)';
+
+  @override
+  String get planRestOptionalSeconds =>
+      'Riposo dopo l\'esercizio (s, facoltativo)';
+
+  @override
+  String get planRecapTitle => 'Riepilogo scheda';
+
+  @override
+  String get planRecapEdit => 'Torna a modificare';
+
+  @override
+  String get planConfirmSave => 'Conferma e salva';
+
+  @override
+  String get planSaved => 'Scheda salvata';
+
+  @override
+  String get planSaveFailed => 'Salvataggio scheda non riuscito';
+
+  @override
+  String get planValidationName => 'Dai un nome alla scheda';
+
+  @override
+  String get planValidationDayEmpty => 'Ogni giorno richiede almeno un blocco';
+
+  @override
+  String get planValidationBlockEmpty =>
+      'Ogni blocco richiede almeno un esercizio';
+
+  @override
+  String get planValidationDose =>
+      'Imposta ripetizioni o durata per ogni esercizio';
+
+  @override
+  String get planRestByVigor => 'Riposo impostato da Vigor';
+
+  @override
+  String get planMode => 'Scheda';
+
+  @override
+  String get planSelectPlan => 'Scheda';
+
+  @override
+  String get planNoPlansAvailable =>
+      'Nessuna scheda attiva. Creane una nel profilo.';
+
+  @override
+  String get planSelectDay => 'Giorno';
+
+  @override
+  String planProposedDay(String label) {
+    return 'Proposto: $label';
+  }
+
+  @override
+  String get planPostponeTitle => 'Rimandare questa giornata di scheda?';
+
+  @override
+  String planPostponeMessage(int score) {
+    return 'La prontezza è bassa ($score). La giornata di scheda resta in coda: oggi prova una sessione personalizzata o mobilità.';
+  }
+
+  @override
+  String get planPostponeCustom => 'Sessione personalizzata';
+
+  @override
+  String get planPostponeMobility => 'Mobilità';
+
+  @override
+  String get planDeviationsTitle => 'Deviazioni dalla scheda';
+
+  @override
+  String planDeviationSubstitute(String exercise, String replacement) {
+    return '$exercise sostituito da $replacement';
+  }
+
+  @override
+  String planDeviationSkip(String exercise) {
+    return '$exercise saltato';
+  }
+
+  @override
+  String planDeviationSwap(String exercise, String replacement) {
+    return '$exercise scambiato con $replacement';
+  }
+
+  @override
+  String get planDeviationReasonEquipment => 'Attrezzatura non disponibile';
+
+  @override
+  String get planDeviationReasonSafety => 'Sicurezza';
+
+  @override
+  String get methodologyPlan => 'Scheda';
+
+  @override
+  String get planCatalogEmpty => 'Nessun esercizio corrisponde alla ricerca';
+
+  @override
+  String get planCatalogLoadFailed =>
+      'Caricamento del catalogo esercizi non riuscito';
+
+  @override
+  String get planEmptyArea => 'Vuota';
+
+  @override
+  String get planMoveUp => 'Sposta su';
+
+  @override
+  String get planMoveDown => 'Sposta giù';
+
+  @override
+  String get planArchivedSuccessfully => 'Scheda archiviata';
+
+  @override
+  String get planUnarchivedSuccessfully => 'Scheda ripristinata';
+
+  @override
+  String get planImport => 'Importa scheda';
+
+  @override
+  String get planImportedSuccessfully => 'Scheda importata';
+
+  @override
+  String get planImportFailed => 'Importazione scheda fallita';
+
+  @override
+  String get planShareFailed => 'Condivisione scheda fallita';
 }

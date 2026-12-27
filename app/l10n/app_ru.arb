@@ -716,7 +716,19 @@
   "parentTraining": "Родительская тренировка",
   "childTraining": "Дочерняя тренировка",
   "finalizationRetryMessage": "Финальная проверка не пройдена: {reason}. Перезапуск с этапа «{node}» (попытка {attempt})...",
-  "@finalizationRetryMessage": {"placeholders": {"reason": {"type": "String"}, "node": {"type": "String"}, "attempt": {"type": "int"}}},
+  "@finalizationRetryMessage": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "node": {
+        "type": "String"
+      },
+      "attempt": {
+        "type": "int"
+      }
+    }
+  },
   "finalizationReasonConflict": "указанный риск не смягчён в программе",
   "finalizationReasonAdherence": "явный элемент запроса отсутствует или противоречит программе",
   "finalizationReasonCopyTruth": "описание утверждает то, чего нет в программе",
@@ -831,7 +843,84 @@
   "revertAllOverrides": "Сбросить всё",
   "ratingRefersToProposed": "Оценивайте изначально предложенную дозу, а не выполненную.",
   "proposedDose": "Предложено: {dose}",
-  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "@proposedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
   "performedDose": "Выполнено: {dose}",
-  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
+  "@performedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "plansTitle": "Планы тренера",
+  "addPlan": "Добавить план",
+  "noPlansYet": "Планов пока нет",
+  "planArchived": "В архиве",
+  "planArchive": "В архив",
+  "planUnarchive": "Восстановить",
+  "planNextDay": "Следующий: {label}",
+  "planDaysCount": "Дней: {count}",
+  "planBuilderTitle": "Новый план",
+  "planEditTitle": "Изменить план",
+  "planName": "Название плана",
+  "planNamePlaceholder": "напр. Силовой блок A",
+  "planAddDay": "Добавить день",
+  "planRemoveDay": "Удалить день",
+  "planDayLabel": "Название дня",
+  "planDayLabelPlaceholder": "напр. Ноги",
+  "planWorkArea": "Работа",
+  "planAddWorkSection": "Добавить рабочий раздел",
+  "planWorkSectionLabel": "Название раздела (необязательно)",
+  "planAddBlock": "Добавить блок",
+  "planBlockRepeats": "Повторы блока",
+  "planBlockRestSeconds": "Отдых между повторами (с, необязательно)",
+  "planAddExercise": "Добавить упражнение",
+  "planAddAlternative": "Добавить альтернативу (ИЛИ)",
+  "planAlternativeOr": "или",
+  "planRemove": "Удалить",
+  "planWeightOptional": "Предписанный вес (кг, необязательно)",
+  "planRestOptionalSeconds": "Отдых после упражнения (с, необязательно)",
+  "planRecapTitle": "Сводка плана",
+  "planRecapEdit": "Вернуться к редактированию",
+  "planConfirmSave": "Подтвердить и сохранить",
+  "planSaved": "План сохранён",
+  "planSaveFailed": "Не удалось сохранить план",
+  "planValidationName": "Укажите название плана",
+  "planValidationDayEmpty": "В каждом дне нужен хотя бы один блок",
+  "planValidationBlockEmpty": "В каждом блоке нужно хотя бы одно упражнение",
+  "planValidationDose": "Укажите повторы или длительность для каждого упражнения",
+  "planRestByVigor": "Отдых задаёт Vigor",
+  "planMode": "План",
+  "planSelectPlan": "План тренера",
+  "planNoPlansAvailable": "Нет активных планов. Создайте план в профиле.",
+  "planSelectDay": "День",
+  "planProposedDay": "Предложен: {label}",
+  "planPostponeTitle": "Отложить этот день плана?",
+  "planPostponeMessage": "Готовность низкая ({score}). День плана остаётся в очереди: сегодня попробуйте индивидуальную тренировку или мобильность.",
+  "planPostponeCustom": "Индивидуальная тренировка",
+  "planPostponeMobility": "Мобильность",
+  "planDeviationsTitle": "Отклонения от плана",
+  "planDeviationSubstitute": "{exercise} заменено на {replacement}",
+  "planDeviationSkip": "{exercise} пропущено",
+  "planDeviationSwap": "{exercise} заменено на {replacement}",
+  "planDeviationReasonEquipment": "Оборудование недоступно",
+  "planDeviationReasonSafety": "Безопасность",
+  "methodologyPlan": "План тренера",
+  "planCatalogEmpty": "Нет упражнений по вашему запросу",
+  "planCatalogLoadFailed": "Не удалось загрузить каталог упражнений",
+  "planEmptyArea": "Пусто",
+  "planMoveUp": "Вверх",
+  "planMoveDown": "Вниз",
+  "planArchivedSuccessfully": "План в архиве",
+  "planUnarchivedSuccessfully": "План восстановлен",
+  "planImport": "Импортировать план",
+  "planImportedSuccessfully": "План импортирован",
+  "planImportFailed": "Не удалось импортировать план",
+  "planShareFailed": "Не удалось поделиться планом"
 }

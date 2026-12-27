@@ -62,6 +62,7 @@ class KnowledgeLabels {
       'for_time' => l10n.workoutTypeForTime,
       'endurance' => l10n.workoutTypeEndurance,
       'mobility' => l10n.workoutTypeMobility,
+      'plan' => l10n.methodologyPlan,
       _ => id,
     };
   }

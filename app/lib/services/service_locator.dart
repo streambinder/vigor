@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import '../models/muscle_progress.dart';
 import '../models/gym.dart';
+import '../models/plan.dart';
 import '../models/progress.dart';
 import '../models/flow_session.dart';
 import '../models/training.dart';
@@ -12,6 +13,7 @@ import 'exercise_player_service.dart';
 import 'flow_service.dart';
 import 'training_service.dart';
 import 'gym_service.dart';
+import 'plan_service.dart';
 import 'progress_service.dart';
 import 'user_service.dart';
 import 'secure_storage_service.dart';
@@ -30,6 +32,7 @@ class ServiceLocator extends ChangeNotifier {
   TrainingService? _trainingService;
   ExercisePlayerService? _exercisePlayerService;
   GymService? _gymService;
+  PlanService? _planService;
   ProgressService? _progressService;
   UserService? _userService;
   HealthDataService? _healthDataService;
@@ -37,6 +40,7 @@ class ServiceLocator extends ChangeNotifier {
 
   // shared observable state for cross-screen sync
   final ValueNotifier<List<Gym>?> gymsNotifier = ValueNotifier(null);
+  final ValueNotifier<List<Plan>?> plansNotifier = ValueNotifier(null);
   final ValueNotifier<List<Training>?> trainingsNotifier = ValueNotifier(null);
   final ValueNotifier<bool> isCalibratingNotifier = ValueNotifier(false);
   final ValueNotifier<Map<String, dynamic>?> healthDailyNotifier =
@@ -50,6 +54,7 @@ class ServiceLocator extends ChangeNotifier {
 
   // pending share token to process after login completes
   String? pendingShareToken;
+  String pendingShareKind = 'training';
   bool pendingShareAutoClaim = false;
 
   // pending verification/reset link; shown whatever the auth
@@ -63,6 +68,7 @@ class ServiceLocator extends ChangeNotifier {
 
   // concurrency guards to prevent duplicate refresh requests
   bool _isRefreshingGyms = false;
+  bool _isRefreshingPlans = false;
   bool _isRefreshingTrainings = false;
   bool _isRefreshingFlowSessions = false;
 
@@ -85,6 +91,8 @@ class ServiceLocator extends ChangeNotifier {
         refreshHealthDaily();
       case GymListChanged():
         refreshGyms();
+      case PlanListChanged():
+        refreshPlans();
       case HealthSyncCompleted():
         refreshHealthDaily();
         refreshTrainings();
@@ -110,6 +118,9 @@ class ServiceLocator extends ChangeNotifier {
 
   GymService get gymService =>
       _gymService ??= GymService(storageService: _storage, emitEvent: emit);
+
+  PlanService get planService =>
+      _planService ??= PlanService(storageService: _storage, emitEvent: emit);
 
   ProgressService get progressService =>
       _progressService ??= ProgressService(storageService: _storage);
@@ -142,6 +153,19 @@ class ServiceLocator extends ChangeNotifier {
       }
     } finally {
       _isRefreshingGyms = false;
+    }
+  }
+
+  Future<void> refreshPlans() async {
+    if (_isRefreshingPlans) return;
+    _isRefreshingPlans = true;
+    try {
+      final response = await planService.getPlans();
+      if (response.isSuccess) {
+        plansNotifier.value = response.data;
+      }
+    } finally {
+      _isRefreshingPlans = false;
     }
   }
 
@@ -275,17 +299,20 @@ class ServiceLocator extends ChangeNotifier {
   void clearServices() {
     _trainingService = null;
     _gymService = null;
+    _planService = null;
     _progressService = null;
     _userService = null;
     _healthDataService = null;
     _flowService = null;
     gymsNotifier.value = null;
+    plansNotifier.value = null;
     trainingsNotifier.value = null;
     isCalibratingNotifier.value = false;
     healthDailyNotifier.value = null;
     readinessNotifier.value = null;
     flowSessionsNotifier.value = null;
     pendingShareToken = null;
+    pendingShareKind = 'training';
     pendingShareAutoClaim = false;
     initialProgress = null;
     initialWeeklyTarget = null;
@@ -300,6 +327,7 @@ class ServiceLocator extends ChangeNotifier {
     _eventSub?.cancel();
     _eventController.close();
     gymsNotifier.dispose();
+    plansNotifier.dispose();
     trainingsNotifier.dispose();
     isCalibratingNotifier.dispose();
     healthDailyNotifier.dispose();

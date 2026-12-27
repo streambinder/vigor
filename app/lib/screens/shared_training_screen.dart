@@ -58,7 +58,8 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
 
         setState(() {
           _training = training;
-          _ownerName = '${ownerJson['first_name']} ${ownerJson['last_name']}'.trim();
+          _ownerName = '${ownerJson['first_name']} ${ownerJson['last_name']}'
+              .trim();
           _ownerUserId = ownerUserId;
           _loading = false;
         });
@@ -81,17 +82,21 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
 
     // try to find the training in the cache first
     var cached = serviceLocator.trainingsNotifier.value
-        ?.where((t) => t.id == _training!.id).firstOrNull;
+        ?.where((t) => t.id == _training!.id)
+        .firstOrNull;
 
     if (cached == null) {
       await serviceLocator.refreshTrainings();
       cached = serviceLocator.trainingsNotifier.value
-          ?.where((t) => t.id == _training!.id).firstOrNull;
+          ?.where((t) => t.id == _training!.id)
+          .firstOrNull;
     }
 
     if (!mounted) return;
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => TrainingDetailsScreen(training: cached ?? _training!)),
+      MaterialPageRoute(
+        builder: (_) => TrainingDetailsScreen(training: cached ?? _training!),
+      ),
     );
   }
 
@@ -103,6 +108,7 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
       // store token for post-login auto-claim, then navigate to login
       final serviceLocator = context.read<ServiceLocator>();
       serviceLocator.pendingShareToken = widget.token;
+      serviceLocator.pendingShareKind = 'training';
       serviceLocator.pendingShareAutoClaim = true;
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(builder: (_) => const AuthenticationWrapper()),
@@ -112,18 +118,30 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
 
     setState(() => _claiming = true);
 
-    final response = await context.read<ServiceLocator>().trainingService.claimSharedTraining(widget.token);
+    final response = await context
+        .read<ServiceLocator>()
+        .trainingService
+        .claimSharedTraining(widget.token);
 
     if (!mounted) return;
     setState(() => _claiming = false);
 
     if (response.isSuccess && response.data != null) {
-      AdaptiveNotification.show(context: context, message: l10n.trainingAddedSuccessfully);
+      AdaptiveNotification.show(
+        context: context,
+        message: l10n.trainingAddedSuccessfully,
+      );
       Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (_) => TrainingDetailsScreen(training: response.data!)),
+        MaterialPageRoute(
+          builder: (_) => TrainingDetailsScreen(training: response.data!),
+        ),
       );
     } else {
-      AdaptiveNotification.showError(context: context, message: l10n.failedToAddTraining, rawError: response.error);
+      AdaptiveNotification.showError(
+        context: context,
+        message: l10n.failedToAddTraining,
+        rawError: response.error,
+      );
     }
   }
 
@@ -139,7 +157,9 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
     if (seconds < 60) return '${seconds}s';
     final minutes = seconds ~/ 60;
     final remainingSeconds = seconds % 60;
-    return remainingSeconds == 0 ? '${minutes}m' : '${minutes}m ${remainingSeconds}s';
+    return remainingSeconds == 0
+        ? '${minutes}m'
+        : '${minutes}m ${remainingSeconds}s';
   }
 
   Exercise? _parseExercise(Map<String, dynamic> detail) {
@@ -161,8 +181,8 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
       body: _loading
           ? const AdaptiveLoadingScreen()
           : _error != null
-              ? _buildError(l10n)
-              : _buildContent(l10n, isDark),
+          ? _buildError(l10n)
+          : _buildContent(l10n, isDark),
     );
   }
 
@@ -173,7 +193,12 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
         children: [
           const Icon(Icons.error_outline, size: 64, color: VigorColors.error),
           const SizedBox(height: VigorSpacing.md),
-          Text(l10n.trainingNotFound, style: VigorTypography.title.copyWith(color: VigorColors.textPrimary(context))),
+          Text(
+            l10n.trainingNotFound,
+            style: VigorTypography.title.copyWith(
+              color: VigorColors.textPrimary(context),
+            ),
+          ),
         ],
       ),
     );
@@ -183,7 +208,10 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
     final training = _training!;
     final authState = context.watch<AuthProvider>();
     final isAuthenticated = authState.state == AuthState.authenticated;
-    final isOwner = isAuthenticated && _ownerUserId != null && authState.currentUser?.id == _ownerUserId;
+    final isOwner =
+        isAuthenticated &&
+        _ownerUserId != null &&
+        authState.currentUser?.id == _ownerUserId;
 
     return Column(
       children: [
@@ -200,7 +228,9 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
               Container(
                 padding: VigorSpacing.paddingLg,
                 decoration: BoxDecoration(
-                  color: isDark ? VigorColors.darkSurface : VigorColors.lightSurface,
+                  color: isDark
+                      ? VigorColors.darkSurface
+                      : VigorColors.lightSurface,
                   borderRadius: VigorRadius.radiusLg,
                 ),
                 child: Column(
@@ -211,18 +241,32 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
                       spacing: VigorSpacing.xs,
                       runSpacing: VigorSpacing.xs,
                       children: [
-                        _buildChip(Icons.timer, _formatDuration(training.duration)),
-                        _buildChip(Icons.sports_martial_arts, training.methodology),
+                        _buildChip(
+                          Icons.timer,
+                          _formatDuration(training.duration),
+                        ),
+                        _buildChip(
+                          Icons.sports_martial_arts,
+                          training.methodology,
+                        ),
                       ],
                     ),
                     const SizedBox(height: VigorSpacing.md),
-                    Text(training.description, style: VigorTypography.body.copyWith(color: VigorColors.textPrimary(context), height: 1.5)),
+                    Text(
+                      training.description,
+                      style: VigorTypography.body.copyWith(
+                        color: VigorColors.textPrimary(context),
+                        height: 1.5,
+                      ),
+                    ),
                     if (training.equipment.isNotEmpty) ...[
                       const SizedBox(height: VigorSpacing.md),
                       Wrap(
                         spacing: VigorSpacing.xs,
                         runSpacing: VigorSpacing.xs,
-                        children: training.equipment.map((eq) => _buildChip(Icons.fitness_center, eq)).toList(),
+                        children: training.equipment
+                            .map((eq) => _buildChip(Icons.fitness_center, eq))
+                            .toList(),
                       ),
                     ],
                     if (training.goals.isNotEmpty) ...[
@@ -230,7 +274,9 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
                       Wrap(
                         spacing: VigorSpacing.xs,
                         runSpacing: VigorSpacing.xs,
-                        children: training.goals.map((g) => _buildChip(Icons.track_changes, g)).toList(),
+                        children: training.goals
+                            .map((g) => _buildChip(Icons.track_changes, g))
+                            .toList(),
                       ),
                     ],
                     if (training.muscles.isNotEmpty) ...[
@@ -238,7 +284,9 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
                       Wrap(
                         spacing: VigorSpacing.xs,
                         runSpacing: VigorSpacing.xs,
-                        children: training.muscles.map((m) => _buildChip(Icons.accessibility_new, m)).toList(),
+                        children: training.muscles
+                            .map((m) => _buildChip(Icons.accessibility_new, m))
+                            .toList(),
                       ),
                     ],
                   ],
@@ -263,16 +311,39 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
             child: SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
-                onPressed: _claiming ? null : (isOwner ? _goToOwnTraining : _claimTraining),
+                onPressed: _claiming
+                    ? null
+                    : (isOwner ? _goToOwnTraining : _claimTraining),
                 icon: _claiming
-                    ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                    : Icon(isOwner ? Icons.open_in_new : (isAuthenticated ? Icons.add : Icons.login)),
-                label: Text(isOwner ? l10n.goToTraining : (isAuthenticated ? l10n.addToMyTrainings : l10n.loginToAdd)),
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : Icon(
+                        isOwner
+                            ? Icons.open_in_new
+                            : (isAuthenticated ? Icons.add : Icons.login),
+                      ),
+                label: Text(
+                  isOwner
+                      ? l10n.goToTraining
+                      : (isAuthenticated
+                            ? l10n.addToMyTrainings
+                            : l10n.loginToAdd),
+                ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: VigorColors.persimmon,
                   foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: VigorSpacing.md),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: VigorSpacing.md,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
               ),
             ),
@@ -284,7 +355,10 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
 
   Widget _buildOwnerCard(bool isDark) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: VigorSpacing.md, vertical: VigorSpacing.sm),
+      padding: const EdgeInsets.symmetric(
+        horizontal: VigorSpacing.md,
+        vertical: VigorSpacing.sm,
+      ),
       decoration: BoxDecoration(
         color: isDark ? VigorColors.darkSurface : VigorColors.lightSurface,
         borderRadius: VigorRadius.radiusMd,
@@ -297,25 +371,21 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
             // ignore: deprecated_member_use
             MaterialUiCompatibilityBridge(
               child: CachedNetworkImage(
-              imageUrl: ApiConfig.avatarUrl(_ownerUserId!),
-              imageBuilder: (context, imageProvider) => CircleAvatar(
-                radius: 18,
-                backgroundImage: imageProvider,
-              ),
-              placeholder: (context, url) => const DefaultAvatar(
-                name: '',
-                radius: 18,
-              ),
-              errorWidget: (context, url, error) => DefaultAvatar(
-                name: _ownerName,
-                radius: 18,
-              ),
+                imageUrl: ApiConfig.avatarUrl(_ownerUserId!),
+                imageBuilder: (context, imageProvider) =>
+                    CircleAvatar(radius: 18, backgroundImage: imageProvider),
+                placeholder: (context, url) =>
+                    const DefaultAvatar(name: '', radius: 18),
+                errorWidget: (context, url, error) =>
+                    DefaultAvatar(name: _ownerName, radius: 18),
               ),
             ),
           const SizedBox(width: VigorSpacing.sm),
           Text(
             AppLocalizations.of(context).sharedBy(_ownerName!),
-            style: VigorTypography.label.copyWith(color: VigorColors.textSecondary(context)),
+            style: VigorTypography.label.copyWith(
+              color: VigorColors.textSecondary(context),
+            ),
           ),
         ],
       ),
@@ -324,7 +394,10 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
 
   Widget _buildChip(IconData icon, String label) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: VigorSpacing.sm, vertical: VigorSpacing.xs),
+      padding: const EdgeInsets.symmetric(
+        horizontal: VigorSpacing.sm,
+        vertical: VigorSpacing.xs,
+      ),
       decoration: BoxDecoration(
         color: VigorColors.stone.withValues(alpha: 0.15),
         borderRadius: VigorRadius.radiusSm,
@@ -334,7 +407,12 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
         children: [
           Icon(icon, size: 14, color: VigorColors.stone),
           const SizedBox(width: 4),
-          Text(label, style: VigorTypography.caption.copyWith(color: VigorColors.textSecondary(context))),
+          Text(
+            label,
+            style: VigorTypography.caption.copyWith(
+              color: VigorColors.textSecondary(context),
+            ),
+          ),
         ],
       ),
     );
@@ -357,10 +435,19 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
                 padding: VigorSpacing.paddingMd,
                 decoration: BoxDecoration(
                   color: VigorColors.stone.withValues(alpha: 0.05),
-                  borderRadius: const BorderRadius.only(topLeft: Radius.circular(VigorRadius.lg), topRight: Radius.circular(VigorRadius.lg)),
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(VigorRadius.lg),
+                    topRight: Radius.circular(VigorRadius.lg),
+                  ),
                 ),
                 child: Center(
-                  child: Text(routine.type.toUpperCase(), style: VigorTypography.headline.copyWith(color: VigorColors.stone, fontSize: 14)),
+                  child: Text(
+                    routine.type.toUpperCase(),
+                    style: VigorTypography.headline.copyWith(
+                      color: VigorColors.stone,
+                      fontSize: 14,
+                    ),
+                  ),
                 ),
               ),
               if (routine.rest > 0)
@@ -368,7 +455,10 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
                   top: VigorSpacing.sm,
                   right: VigorSpacing.sm,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: VigorSpacing.sm, vertical: VigorSpacing.xs),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: VigorSpacing.sm,
+                      vertical: VigorSpacing.xs,
+                    ),
                     decoration: BoxDecoration(
                       color: VigorColors.stone.withValues(alpha: 0.1),
                       borderRadius: VigorRadius.radiusFull,
@@ -376,9 +466,19 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.timer, size: 12, color: VigorColors.stone),
+                        const Icon(
+                          Icons.timer,
+                          size: 12,
+                          color: VigorColors.stone,
+                        ),
                         const SizedBox(width: VigorSpacing.xs),
-                        Text('${routine.rest}s', style: VigorTypography.data.copyWith(color: VigorColors.stone, fontWeight: FontWeight.w600)),
+                        Text(
+                          '${routine.rest}s',
+                          style: VigorTypography.data.copyWith(
+                            color: VigorColors.stone,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -387,17 +487,38 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
           ),
           // blocks
           Column(
-            children: routine.blocks.asMap().entries.expand((entry) => [
-              if (entry.key > 0) Divider(height: 1, thickness: 1, color: VigorColors.stone.withValues(alpha: 0.2)),
-              _buildBlockCard(entry.value, entry.key + 1, routine.blocks.length, isDark),
-            ]).toList(),
+            children: routine.blocks
+                .asMap()
+                .entries
+                .expand(
+                  (entry) => [
+                    if (entry.key > 0)
+                      Divider(
+                        height: 1,
+                        thickness: 1,
+                        color: VigorColors.stone.withValues(alpha: 0.2),
+                      ),
+                    _buildBlockCard(
+                      entry.value,
+                      entry.key + 1,
+                      routine.blocks.length,
+                      isDark,
+                    ),
+                  ],
+                )
+                .toList(),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildBlockCard(Block block, int blockNumber, int totalBlocks, bool isDark) {
+  Widget _buildBlockCard(
+    Block block,
+    int blockNumber,
+    int totalBlocks,
+    bool isDark,
+  ) {
     final showBlockLabel = totalBlocks > 1;
     final hasChips = block.repeats > 1 || block.rest > 0;
 
@@ -411,14 +532,31 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
             children: [
               if (showBlockLabel) ...[
                 Center(
-                  child: Text('Block $blockNumber', style: VigorTypography.caption.copyWith(fontWeight: FontWeight.bold, color: VigorColors.stone)),
+                  child: Text(
+                    'Block $blockNumber',
+                    style: VigorTypography.caption.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: VigorColors.stone,
+                    ),
+                  ),
                 ),
                 const SizedBox(height: VigorSpacing.md),
               ],
-              ...block.activities.asMap().entries.map((entry) => Padding(
-                padding: EdgeInsets.only(bottom: entry.key < block.activities.length - 1 ? VigorSpacing.md : 0),
-                child: _buildActivityRow(entry.value, isDark, isFirstInBlock: entry.key == 0 && hasChips && totalBlocks == 1),
-              )),
+              ...block.activities.asMap().entries.map(
+                (entry) => Padding(
+                  padding: EdgeInsets.only(
+                    bottom: entry.key < block.activities.length - 1
+                        ? VigorSpacing.md
+                        : 0,
+                  ),
+                  child: _buildActivityRow(
+                    entry.value,
+                    isDark,
+                    isFirstInBlock:
+                        entry.key == 0 && hasChips && totalBlocks == 1,
+                  ),
+                ),
+              ),
             ],
           ),
         ),
@@ -431,7 +569,10 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
               children: [
                 if (block.repeats > 1)
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: VigorSpacing.sm, vertical: VigorSpacing.xs),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: VigorSpacing.sm,
+                      vertical: VigorSpacing.xs,
+                    ),
                     decoration: BoxDecoration(
                       color: VigorColors.stone.withValues(alpha: 0.1),
                       borderRadius: VigorRadius.radiusSm,
@@ -439,9 +580,19 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.repeat, size: 12, color: VigorColors.stone),
+                        const Icon(
+                          Icons.repeat,
+                          size: 12,
+                          color: VigorColors.stone,
+                        ),
                         const SizedBox(width: VigorSpacing.xs),
-                        Text('${block.repeats}x', style: VigorTypography.data.copyWith(fontWeight: FontWeight.bold, color: VigorColors.stone)),
+                        Text(
+                          '${block.repeats}x',
+                          style: VigorTypography.data.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: VigorColors.stone,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -449,12 +600,21 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
                   const SizedBox(width: VigorSpacing.xs),
                 if (block.rest > 0)
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: VigorSpacing.sm, vertical: VigorSpacing.xs),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: VigorSpacing.sm,
+                      vertical: VigorSpacing.xs,
+                    ),
                     decoration: BoxDecoration(
                       color: VigorColors.stone.withValues(alpha: 0.1),
                       borderRadius: VigorRadius.radiusSm,
                     ),
-                    child: Text('${block.rest}s', style: VigorTypography.data.copyWith(fontWeight: FontWeight.bold, color: VigorColors.stone)),
+                    child: Text(
+                      '${block.rest}s',
+                      style: VigorTypography.data.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: VigorColors.stone,
+                      ),
+                    ),
                   ),
               ],
             ),
@@ -463,11 +623,17 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
     );
   }
 
-  Widget _buildActivityRow(Activity activity, bool isDark, {bool isFirstInBlock = false}) {
+  Widget _buildActivityRow(
+    Activity activity,
+    bool isDark, {
+    bool isFirstInBlock = false,
+  }) {
     final exercise = _parseExercise(activity.detail);
 
     return GestureDetector(
-      onTap: exercise != null ? () => ExerciseModal.show(context, exercise) : null,
+      onTap: exercise != null
+          ? () => ExerciseModal.show(context, exercise)
+          : null,
       behavior: HitTestBehavior.opaque,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -475,10 +641,9 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
           // thumbnail
           ExerciseThumbnail(
             exercise: exercise,
-            playerService:
-                context.read<ServiceLocator>().exercisePlayerService,
-            gender: context.read<AuthProvider>().currentUser?.profile.gender ??
-                '',
+            playerService: context.read<ServiceLocator>().exercisePlayerService,
+            gender:
+                context.read<AuthProvider>().currentUser?.profile.gender ?? '',
             width: 72,
             height: 72,
             borderRadius: VigorRadius.radiusMd,
@@ -488,8 +653,17 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                MarqueeText(text: activity.name, style: VigorTypography.body.copyWith(fontWeight: FontWeight.w600, color: VigorColors.textPrimary(context))),
-                if (exercise != null && (exercise.equipment.isNotEmpty || exercise.muscles.isNotEmpty || activity.modifiers.isNotEmpty)) ...[
+                MarqueeText(
+                  text: activity.name,
+                  style: VigorTypography.body.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: VigorColors.textPrimary(context),
+                  ),
+                ),
+                if (exercise != null &&
+                    (exercise.equipment.isNotEmpty ||
+                        exercise.muscles.isNotEmpty ||
+                        activity.modifiers.isNotEmpty)) ...[
                   const SizedBox(height: VigorSpacing.xs),
                   _buildExerciseDetails(exercise, activity.modifiers),
                 ],
@@ -508,9 +682,18 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
       spacing: VigorSpacing.sm,
       runSpacing: VigorSpacing.sm,
       children: [
-        if (exercise.muscles.isNotEmpty) _buildDetailChip(Icons.accessibility_new, exercise.muscles.take(2).join(' · ')),
-        if (exercise.equipment.isNotEmpty) _buildDetailChip(Icons.fitness_center, exercise.equipment.join(' · ')),
-        if (modifiers.isNotEmpty) _buildDetailChip(Icons.tune, modifiers.join(' · ')),
+        if (exercise.muscles.isNotEmpty)
+          _buildDetailChip(
+            Icons.accessibility_new,
+            exercise.muscles.take(2).join(' · '),
+          ),
+        if (exercise.equipment.isNotEmpty)
+          _buildDetailChip(
+            Icons.fitness_center,
+            exercise.equipment.join(' · '),
+          ),
+        if (modifiers.isNotEmpty)
+          _buildDetailChip(Icons.tune, modifiers.join(' · ')),
       ],
     );
   }
@@ -521,7 +704,15 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
       children: [
         Icon(icon, size: 12, color: VigorColors.stone),
         const SizedBox(width: VigorSpacing.xs),
-        Flexible(child: Text(text, style: VigorTypography.caption.copyWith(color: VigorColors.textSecondary(context)), overflow: TextOverflow.ellipsis)),
+        Flexible(
+          child: Text(
+            text,
+            style: VigorTypography.caption.copyWith(
+              color: VigorColors.textSecondary(context),
+            ),
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
       ],
     );
   }
@@ -532,16 +723,22 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
       runSpacing: VigorSpacing.xs,
       children: [
         if (activity.reps > 0) _buildTag(Icons.repeat, '${activity.reps}'),
-        if (activity.weightKg > 0) _buildTag(Icons.fitness_center, '${activity.weightKgDisplay}kg'),
-        if (activity.duration > 0) _buildTag(Icons.timer, _formatTime(activity.duration)),
-        if (activity.rest > 0) _buildTag(Icons.hourglass_bottom, '${activity.rest}s'),
+        if (activity.weightKg > 0)
+          _buildTag(Icons.fitness_center, '${activity.weightKgDisplay}kg'),
+        if (activity.duration > 0)
+          _buildTag(Icons.timer, _formatTime(activity.duration)),
+        if (activity.rest > 0)
+          _buildTag(Icons.hourglass_bottom, '${activity.rest}s'),
       ],
     );
   }
 
   Widget _buildTag(IconData icon, String label) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: VigorSpacing.sm, vertical: VigorSpacing.xs),
+      padding: const EdgeInsets.symmetric(
+        horizontal: VigorSpacing.sm,
+        vertical: VigorSpacing.xs,
+      ),
       decoration: BoxDecoration(
         color: VigorColors.stone.withValues(alpha: 0.1),
         borderRadius: VigorRadius.radiusSm,
@@ -551,7 +748,14 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
         children: [
           Icon(icon, size: 11, color: VigorColors.stone),
           const SizedBox(width: VigorSpacing.xs),
-          Text(label, style: VigorTypography.data.copyWith(fontSize: 11, fontWeight: FontWeight.w600, color: VigorColors.stone)),
+          Text(
+            label,
+            style: VigorTypography.data.copyWith(
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+              color: VigorColors.stone,
+            ),
+          ),
         ],
       ),
     );

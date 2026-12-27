@@ -2568,4 +2568,217 @@ class AppLocalizationsRu extends AppLocalizations {
   String performedDose(String dose) {
     return 'Выполнено: $dose';
   }
+
+  @override
+  String get plansTitle => 'Планы тренера';
+
+  @override
+  String get addPlan => 'Добавить план';
+
+  @override
+  String get noPlansYet => 'Планов пока нет';
+
+  @override
+  String get planArchived => 'В архиве';
+
+  @override
+  String get planArchive => 'В архив';
+
+  @override
+  String get planUnarchive => 'Восстановить';
+
+  @override
+  String planNextDay(String label) {
+    return 'Следующий: $label';
+  }
+
+  @override
+  String planDaysCount(int count) {
+    return 'Дней: $count';
+  }
+
+  @override
+  String get planBuilderTitle => 'Новый план';
+
+  @override
+  String get planEditTitle => 'Изменить план';
+
+  @override
+  String get planName => 'Название плана';
+
+  @override
+  String get planNamePlaceholder => 'напр. Силовой блок A';
+
+  @override
+  String get planAddDay => 'Добавить день';
+
+  @override
+  String get planRemoveDay => 'Удалить день';
+
+  @override
+  String get planDayLabel => 'Название дня';
+
+  @override
+  String get planDayLabelPlaceholder => 'напр. Ноги';
+
+  @override
+  String get planWorkArea => 'Работа';
+
+  @override
+  String get planAddWorkSection => 'Добавить рабочий раздел';
+
+  @override
+  String get planWorkSectionLabel => 'Название раздела (необязательно)';
+
+  @override
+  String get planAddBlock => 'Добавить блок';
+
+  @override
+  String get planBlockRepeats => 'Повторы блока';
+
+  @override
+  String get planBlockRestSeconds => 'Отдых между повторами (с, необязательно)';
+
+  @override
+  String get planAddExercise => 'Добавить упражнение';
+
+  @override
+  String get planAddAlternative => 'Добавить альтернативу (ИЛИ)';
+
+  @override
+  String get planAlternativeOr => 'или';
+
+  @override
+  String get planRemove => 'Удалить';
+
+  @override
+  String get planWeightOptional => 'Предписанный вес (кг, необязательно)';
+
+  @override
+  String get planRestOptionalSeconds =>
+      'Отдых после упражнения (с, необязательно)';
+
+  @override
+  String get planRecapTitle => 'Сводка плана';
+
+  @override
+  String get planRecapEdit => 'Вернуться к редактированию';
+
+  @override
+  String get planConfirmSave => 'Подтвердить и сохранить';
+
+  @override
+  String get planSaved => 'План сохранён';
+
+  @override
+  String get planSaveFailed => 'Не удалось сохранить план';
+
+  @override
+  String get planValidationName => 'Укажите название плана';
+
+  @override
+  String get planValidationDayEmpty => 'В каждом дне нужен хотя бы один блок';
+
+  @override
+  String get planValidationBlockEmpty =>
+      'В каждом блоке нужно хотя бы одно упражнение';
+
+  @override
+  String get planValidationDose =>
+      'Укажите повторы или длительность для каждого упражнения';
+
+  @override
+  String get planRestByVigor => 'Отдых задаёт Vigor';
+
+  @override
+  String get planMode => 'План';
+
+  @override
+  String get planSelectPlan => 'План тренера';
+
+  @override
+  String get planNoPlansAvailable =>
+      'Нет активных планов. Создайте план в профиле.';
+
+  @override
+  String get planSelectDay => 'День';
+
+  @override
+  String planProposedDay(String label) {
+    return 'Предложен: $label';
+  }
+
+  @override
+  String get planPostponeTitle => 'Отложить этот день плана?';
+
+  @override
+  String planPostponeMessage(int score) {
+    return 'Готовность низкая ($score). День плана остаётся в очереди: сегодня попробуйте индивидуальную тренировку или мобильность.';
+  }
+
+  @override
+  String get planPostponeCustom => 'Индивидуальная тренировка';
+
+  @override
+  String get planPostponeMobility => 'Мобильность';
+
+  @override
+  String get planDeviationsTitle => 'Отклонения от плана';
+
+  @override
+  String planDeviationSubstitute(String exercise, String replacement) {
+    return '$exercise заменено на $replacement';
+  }
+
+  @override
+  String planDeviationSkip(String exercise) {
+    return '$exercise пропущено';
+  }
+
+  @override
+  String planDeviationSwap(String exercise, String replacement) {
+    return '$exercise заменено на $replacement';
+  }
+
+  @override
+  String get planDeviationReasonEquipment => 'Оборудование недоступно';
+
+  @override
+  String get planDeviationReasonSafety => 'Безопасность';
+
+  @override
+  String get methodologyPlan => 'План тренера';
+
+  @override
+  String get planCatalogEmpty => 'Нет упражнений по вашему запросу';
+
+  @override
+  String get planCatalogLoadFailed => 'Не удалось загрузить каталог упражнений';
+
+  @override
+  String get planEmptyArea => 'Пусто';
+
+  @override
+  String get planMoveUp => 'Вверх';
+
+  @override
+  String get planMoveDown => 'Вниз';
+
+  @override
+  String get planArchivedSuccessfully => 'План в архиве';
+
+  @override
+  String get planUnarchivedSuccessfully => 'План восстановлен';
+
+  @override
+  String get planImport => 'Импортировать план';
+
+  @override
+  String get planImportedSuccessfully => 'План импортирован';
+
+  @override
+  String get planImportFailed => 'Не удалось импортировать план';
+
+  @override
+  String get planShareFailed => 'Не удалось поделиться планом';
 }
