@@ -716,7 +716,19 @@
   "parentTraining": "Entrenamiento padre",
   "childTraining": "Entrenamiento hijo",
   "finalizationRetryMessage": "Control final no superado: {reason}. Reinicio desde {node} (intento {attempt})...",
-  "@finalizationRetryMessage": {"placeholders": {"reason": {"type": "String"}, "node": {"type": "String"}, "attempt": {"type": "int"}}},
+  "@finalizationRetryMessage": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "node": {
+        "type": "String"
+      },
+      "attempt": {
+        "type": "int"
+      }
+    }
+  },
   "finalizationReasonConflict": "un riesgo señalado no está mitigado en el programa",
   "finalizationReasonAdherence": "falta un elemento explícito de tu solicitud o está contradicho",
   "finalizationReasonCopyTruth": "la descripción afirma algo que el programa no contiene",
@@ -831,7 +843,84 @@
   "revertAllOverrides": "Revertir todo",
   "ratingRefersToProposed": "Valora la dosis propuesta inicialmente, no la realizada.",
   "proposedDose": "Propuesta: {dose}",
-  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "@proposedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
   "performedDose": "Realizada: {dose}",
-  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
+  "@performedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "plansTitle": "Planes del entrenador",
+  "addPlan": "Añadir plan",
+  "noPlansYet": "Aún no hay planes",
+  "planArchived": "Archivado",
+  "planArchive": "Archivar",
+  "planUnarchive": "Restaurar",
+  "planNextDay": "Siguiente: {label}",
+  "planDaysCount": "{count} días",
+  "planBuilderTitle": "Nuevo plan",
+  "planEditTitle": "Editar plan",
+  "planName": "Nombre del plan",
+  "planNamePlaceholder": "p. ej. Bloque de fuerza A",
+  "planAddDay": "Añadir día",
+  "planRemoveDay": "Eliminar día",
+  "planDayLabel": "Etiqueta del día",
+  "planDayLabelPlaceholder": "p. ej. Pierna",
+  "planWorkArea": "Trabajo",
+  "planAddWorkSection": "Añadir sección de trabajo",
+  "planWorkSectionLabel": "Etiqueta de sección (opcional)",
+  "planAddBlock": "Añadir bloque",
+  "planBlockRepeats": "Repeticiones del bloque",
+  "planBlockRestSeconds": "Descanso entre repeticiones (s, opcional)",
+  "planAddExercise": "Añadir ejercicio",
+  "planAddAlternative": "Añadir alternativa (O)",
+  "planAlternativeOr": "o",
+  "planRemove": "Eliminar",
+  "planWeightOptional": "Peso prescrito (kg, opcional)",
+  "planRestOptionalSeconds": "Descanso tras el ejercicio (s, opcional)",
+  "planRecapTitle": "Resumen del plan",
+  "planRecapEdit": "Volver a editar",
+  "planConfirmSave": "Confirmar y guardar",
+  "planSaved": "Plan guardado",
+  "planSaveFailed": "No se pudo guardar el plan",
+  "planValidationName": "Pon un nombre al plan",
+  "planValidationDayEmpty": "Cada día necesita al menos un bloque",
+  "planValidationBlockEmpty": "Cada bloque necesita al menos un ejercicio",
+  "planValidationDose": "Define repeticiones o duración para cada ejercicio",
+  "planRestByVigor": "Descanso definido por Vigor",
+  "planMode": "Plan",
+  "planSelectPlan": "Plan del entrenador",
+  "planNoPlansAvailable": "No hay planes activos. Crea uno en tu perfil.",
+  "planSelectDay": "Día",
+  "planProposedDay": "Propuesto: {label}",
+  "planPostponeTitle": "¿Posponer este día del plan?",
+  "planPostponeMessage": "La preparación es baja ({score}). El día del plan sigue en cola: hoy prueba una sesión personalizada o movilidad.",
+  "planPostponeCustom": "Sesión personalizada",
+  "planPostponeMobility": "Movilidad",
+  "planDeviationsTitle": "Desviaciones del plan",
+  "planDeviationSubstitute": "{exercise} sustituido por {replacement}",
+  "planDeviationSkip": "{exercise} omitido",
+  "planDeviationSwap": "{exercise} cambiado por {replacement}",
+  "planDeviationReasonEquipment": "Equipamiento no disponible",
+  "planDeviationReasonSafety": "Seguridad",
+  "methodologyPlan": "Plan del entrenador",
+  "planCatalogEmpty": "Ningún ejercicio coincide con tu búsqueda",
+  "planCatalogLoadFailed": "No se pudo cargar el catálogo de ejercicios",
+  "planEmptyArea": "Vacío",
+  "planMoveUp": "Subir",
+  "planMoveDown": "Bajar",
+  "planArchivedSuccessfully": "Plan archivado",
+  "planUnarchivedSuccessfully": "Plan restaurado",
+  "planImport": "Importar plan",
+  "planImportedSuccessfully": "Plan importado",
+  "planImportFailed": "Error al importar el plan",
+  "planShareFailed": "Error al compartir el plan"
 }

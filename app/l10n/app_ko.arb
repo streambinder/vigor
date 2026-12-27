@@ -716,7 +716,19 @@
   "parentTraining": "상위 트레이닝",
   "childTraining": "하위 트레이닝",
   "finalizationRetryMessage": "최종 검사를 통과하지 못했습니다: {reason}. {node}부터 다시 시작합니다({attempt}번째 시도)...",
-  "@finalizationRetryMessage": {"placeholders": {"reason": {"type": "String"}, "node": {"type": "String"}, "attempt": {"type": "int"}}},
+  "@finalizationRetryMessage": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "node": {
+        "type": "String"
+      },
+      "attempt": {
+        "type": "int"
+      }
+    }
+  },
   "finalizationReasonConflict": "지적된 위험이 프로그램에서 완화되지 않았습니다",
   "finalizationReasonAdherence": "요청의 명시적 요소가 누락되었거나 모순됩니다",
   "finalizationReasonCopyTruth": "설명이 프로그램에 없는 내용을 주장합니다",
@@ -831,7 +843,84 @@
   "revertAllOverrides": "모두 되돌리기",
   "ratingRefersToProposed": "수행한 양이 아니라 처음 제안된 양을 평가하세요.",
   "proposedDose": "제안: {dose}",
-  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "@proposedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
   "performedDose": "수행: {dose}",
-  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
+  "@performedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "plansTitle": "트레이너 플랜",
+  "addPlan": "플랜 추가",
+  "noPlansYet": "아직 플랜이 없습니다",
+  "planArchived": "보관됨",
+  "planArchive": "보관",
+  "planUnarchive": "복원",
+  "planNextDay": "다음: {label}",
+  "planDaysCount": "{count}일",
+  "planBuilderTitle": "새 플랜",
+  "planEditTitle": "플랜 편집",
+  "planName": "플랜 이름",
+  "planNamePlaceholder": "예: 근력 블록 A",
+  "planAddDay": "날짜 추가",
+  "planRemoveDay": "날짜 삭제",
+  "planDayLabel": "날짜 라벨",
+  "planDayLabelPlaceholder": "예: 하체",
+  "planWorkArea": "본운동",
+  "planAddWorkSection": "본운동 섹션 추가",
+  "planWorkSectionLabel": "섹션 라벨(선택)",
+  "planAddBlock": "블록 추가",
+  "planBlockRepeats": "블록 반복",
+  "planBlockRestSeconds": "반복 사이 휴식(초, 선택)",
+  "planAddExercise": "운동 추가",
+  "planAddAlternative": "대안 추가(또는)",
+  "planAlternativeOr": "또는",
+  "planRemove": "삭제",
+  "planWeightOptional": "처방 무게(kg, 선택)",
+  "planRestOptionalSeconds": "운동 후 휴식(초, 선택)",
+  "planRecapTitle": "플랜 요약",
+  "planRecapEdit": "편집으로 돌아가기",
+  "planConfirmSave": "확인하고 저장",
+  "planSaved": "플랜이 저장되었습니다",
+  "planSaveFailed": "플랜 저장에 실패했습니다",
+  "planValidationName": "플랜 이름을 입력하세요",
+  "planValidationDayEmpty": "모든 날짜에 블록이 하나 이상 필요합니다",
+  "planValidationBlockEmpty": "모든 블록에 운동이 하나 이상 필요합니다",
+  "planValidationDose": "모든 운동에 반복 수 또는 시간을 설정하세요",
+  "planRestByVigor": "휴식은 Vigor가 설정",
+  "planMode": "플랜",
+  "planSelectPlan": "트레이너 플랜",
+  "planNoPlansAvailable": "활성 플랜이 없습니다. 프로필에서 만드세요.",
+  "planSelectDay": "날짜",
+  "planProposedDay": "제안: {label}",
+  "planPostponeTitle": "이 플랜 날짜를 미룰까요?",
+  "planPostponeMessage": "준비도가 낮습니다({score}). 플랜 날짜는 그대로 유지됩니다. 오늘은 맞춤 세션이나 모빌리티를 해보세요.",
+  "planPostponeCustom": "맞춤 세션",
+  "planPostponeMobility": "모빌리티",
+  "planDeviationsTitle": "플랜 이탈",
+  "planDeviationSubstitute": "{exercise}을(를) {replacement}(으)로 교체",
+  "planDeviationSkip": "{exercise} 건너뜀",
+  "planDeviationSwap": "{exercise}을(를) {replacement}(으)로 교체",
+  "planDeviationReasonEquipment": "기구 사용 불가",
+  "planDeviationReasonSafety": "안전",
+  "methodologyPlan": "트레이너 플랜",
+  "planCatalogEmpty": "검색과 일치하는 운동이 없습니다",
+  "planCatalogLoadFailed": "운동 카탈로그를 불러오지 못했습니다",
+  "planEmptyArea": "비어 있음",
+  "planMoveUp": "위로 이동",
+  "planMoveDown": "아래로 이동",
+  "planArchivedSuccessfully": "플랜이 보관되었습니다",
+  "planUnarchivedSuccessfully": "플랜이 복원되었습니다",
+  "planImport": "플랜 가져오기",
+  "planImportedSuccessfully": "플랜을 가져왔습니다",
+  "planImportFailed": "플랜 가져오기에 실패했습니다",
+  "planShareFailed": "플랜 공유에 실패했습니다"
 }

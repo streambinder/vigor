@@ -716,7 +716,19 @@
   "parentTraining": "親トレーニング",
   "childTraining": "子トレーニング",
   "finalizationRetryMessage": "最終チェックに失敗しました：{reason}。{node}から再開します（{attempt}回目）...",
-  "@finalizationRetryMessage": {"placeholders": {"reason": {"type": "String"}, "node": {"type": "String"}, "attempt": {"type": "int"}}},
+  "@finalizationRetryMessage": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "node": {
+        "type": "String"
+      },
+      "attempt": {
+        "type": "int"
+      }
+    }
+  },
   "finalizationReasonConflict": "指摘されたリスクがプログラムで軽減されていません",
   "finalizationReasonAdherence": "リクエストの明示的な要素が欠けているか矛盾しています",
   "finalizationReasonCopyTruth": "説明がプログラムにない内容を主張しています",
@@ -831,7 +843,84 @@
   "revertAllOverrides": "すべて元に戻す",
   "ratingRefersToProposed": "実施した量ではなく、最初に提案された量を評価してください。",
   "proposedDose": "提案: {dose}",
-  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "@proposedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
   "performedDose": "実施: {dose}",
-  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
+  "@performedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "plansTitle": "トレーナープラン",
+  "addPlan": "プランを追加",
+  "noPlansYet": "プランはまだありません",
+  "planArchived": "アーカイブ済み",
+  "planArchive": "アーカイブ",
+  "planUnarchive": "復元",
+  "planNextDay": "次：{label}",
+  "planDaysCount": "{count}日",
+  "planBuilderTitle": "新しいプラン",
+  "planEditTitle": "プランを編集",
+  "planName": "プラン名",
+  "planNamePlaceholder": "例：筋力ブロックA",
+  "planAddDay": "日を追加",
+  "planRemoveDay": "日を削除",
+  "planDayLabel": "日のラベル",
+  "planDayLabelPlaceholder": "例：脚",
+  "planWorkArea": "ワーク",
+  "planAddWorkSection": "ワークセクションを追加",
+  "planWorkSectionLabel": "セクションラベル（任意）",
+  "planAddBlock": "ブロックを追加",
+  "planBlockRepeats": "ブロック反復",
+  "planBlockRestSeconds": "反復間の休憩（秒、任意）",
+  "planAddExercise": "エクササイズを追加",
+  "planAddAlternative": "代替を追加（または）",
+  "planAlternativeOr": "または",
+  "planRemove": "削除",
+  "planWeightOptional": "指定重量（kg、任意）",
+  "planRestOptionalSeconds": "エクササイズ後の休憩（秒、任意）",
+  "planRecapTitle": "プラン概要",
+  "planRecapEdit": "編集に戻る",
+  "planConfirmSave": "確認して保存",
+  "planSaved": "プランを保存しました",
+  "planSaveFailed": "プランの保存に失敗しました",
+  "planValidationName": "プランに名前を付けてください",
+  "planValidationDayEmpty": "各日に少なくとも1つのブロックが必要です",
+  "planValidationBlockEmpty": "各ブロックに少なくとも1つのエクササイズが必要です",
+  "planValidationDose": "各エクササイズに回数または時間を設定してください",
+  "planRestByVigor": "休憩はVigorが設定",
+  "planMode": "プラン",
+  "planSelectPlan": "トレーナープラン",
+  "planNoPlansAvailable": "アクティブなプランがありません。プロフィールで作成してください。",
+  "planSelectDay": "日",
+  "planProposedDay": "提案：{label}",
+  "planPostponeTitle": "このプランの日を延期しますか？",
+  "planPostponeMessage": "レディネスが低めです（{score}）。プランの日はそのまま残ります。今日はカスタムセッションかモビリティを試してください。",
+  "planPostponeCustom": "カスタムセッション",
+  "planPostponeMobility": "モビリティ",
+  "planDeviationsTitle": "プランからの変更",
+  "planDeviationSubstitute": "{exercise}を{replacement}に置換",
+  "planDeviationSkip": "{exercise}をスキップ",
+  "planDeviationSwap": "{exercise}を{replacement}に交換",
+  "planDeviationReasonEquipment": "器具が利用できません",
+  "planDeviationReasonSafety": "安全のため",
+  "methodologyPlan": "トレーナープラン",
+  "planCatalogEmpty": "検索に一致するエクササイズがありません",
+  "planCatalogLoadFailed": "エクササイズカタログの読み込みに失敗しました",
+  "planEmptyArea": "空",
+  "planMoveUp": "上へ移動",
+  "planMoveDown": "下へ移動",
+  "planArchivedSuccessfully": "プランをアーカイブしました",
+  "planUnarchivedSuccessfully": "プランを復元しました",
+  "planImport": "プランをインポート",
+  "planImportedSuccessfully": "プランをインポートしました",
+  "planImportFailed": "プランのインポートに失敗しました",
+  "planShareFailed": "プランの共有に失敗しました"
 }

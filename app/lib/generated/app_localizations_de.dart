@@ -2588,4 +2588,219 @@ class AppLocalizationsDe extends AppLocalizations {
   String performedDose(String dose) {
     return 'Ausgeführt: $dose';
   }
+
+  @override
+  String get plansTitle => 'Trainerpläne';
+
+  @override
+  String get addPlan => 'Plan hinzufügen';
+
+  @override
+  String get noPlansYet => 'Noch keine Trainerpläne';
+
+  @override
+  String get planArchived => 'Archiviert';
+
+  @override
+  String get planArchive => 'Archivieren';
+
+  @override
+  String get planUnarchive => 'Wiederherstellen';
+
+  @override
+  String planNextDay(String label) {
+    return 'Nächster: $label';
+  }
+
+  @override
+  String planDaysCount(int count) {
+    return '$count Tage';
+  }
+
+  @override
+  String get planBuilderTitle => 'Neuer Trainerplan';
+
+  @override
+  String get planEditTitle => 'Trainerplan bearbeiten';
+
+  @override
+  String get planName => 'Planname';
+
+  @override
+  String get planNamePlaceholder => 'z. B. Kraftblock A';
+
+  @override
+  String get planAddDay => 'Tag hinzufügen';
+
+  @override
+  String get planRemoveDay => 'Tag entfernen';
+
+  @override
+  String get planDayLabel => 'Tagesbezeichnung';
+
+  @override
+  String get planDayLabelPlaceholder => 'z. B. Beine';
+
+  @override
+  String get planWorkArea => 'Arbeit';
+
+  @override
+  String get planAddWorkSection => 'Arbeitsabschnitt hinzufügen';
+
+  @override
+  String get planWorkSectionLabel => 'Abschnittsbezeichnung (optional)';
+
+  @override
+  String get planAddBlock => 'Block hinzufügen';
+
+  @override
+  String get planBlockRepeats => 'Blockwiederholungen';
+
+  @override
+  String get planBlockRestSeconds =>
+      'Pause zwischen Wiederholungen (s, optional)';
+
+  @override
+  String get planAddExercise => 'Übung hinzufügen';
+
+  @override
+  String get planAddAlternative => 'Alternative hinzufügen (ODER)';
+
+  @override
+  String get planAlternativeOr => 'oder';
+
+  @override
+  String get planRemove => 'Entfernen';
+
+  @override
+  String get planWeightOptional => 'Vorgegebenes Gewicht (kg, optional)';
+
+  @override
+  String get planRestOptionalSeconds => 'Pause nach der Übung (s, optional)';
+
+  @override
+  String get planRecapTitle => 'Planzusammenfassung';
+
+  @override
+  String get planRecapEdit => 'Zurück zur Bearbeitung';
+
+  @override
+  String get planConfirmSave => 'Bestätigen und speichern';
+
+  @override
+  String get planSaved => 'Plan gespeichert';
+
+  @override
+  String get planSaveFailed => 'Plan konnte nicht gespeichert werden';
+
+  @override
+  String get planValidationName => 'Gib dem Plan einen Namen';
+
+  @override
+  String get planValidationDayEmpty =>
+      'Jeder Tag braucht mindestens einen Block';
+
+  @override
+  String get planValidationBlockEmpty =>
+      'Jeder Block braucht mindestens eine Übung';
+
+  @override
+  String get planValidationDose =>
+      'Lege Wiederholungen oder Dauer für jede Übung fest';
+
+  @override
+  String get planRestByVigor => 'Pause von Vigor festgelegt';
+
+  @override
+  String get planMode => 'Plan';
+
+  @override
+  String get planSelectPlan => 'Trainerplan';
+
+  @override
+  String get planNoPlansAvailable =>
+      'Keine aktiven Trainerpläne. Erstelle einen in deinem Profil.';
+
+  @override
+  String get planSelectDay => 'Tag';
+
+  @override
+  String planProposedDay(String label) {
+    return 'Vorschlag: $label';
+  }
+
+  @override
+  String get planPostponeTitle => 'Diesen Plantag verschieben?';
+
+  @override
+  String planPostponeMessage(int score) {
+    return 'Die Bereitschaft ist niedrig ($score). Der Plantag bleibt in der Warteschlange: Mache heute stattdessen eine individuelle Einheit oder Mobility.';
+  }
+
+  @override
+  String get planPostponeCustom => 'Individuelle Einheit';
+
+  @override
+  String get planPostponeMobility => 'Mobility';
+
+  @override
+  String get planDeviationsTitle => 'Planabweichungen';
+
+  @override
+  String planDeviationSubstitute(String exercise, String replacement) {
+    return '$exercise ersetzt durch $replacement';
+  }
+
+  @override
+  String planDeviationSkip(String exercise) {
+    return '$exercise übersprungen';
+  }
+
+  @override
+  String planDeviationSwap(String exercise, String replacement) {
+    return '$exercise getauscht gegen $replacement';
+  }
+
+  @override
+  String get planDeviationReasonEquipment => 'Gerät nicht verfügbar';
+
+  @override
+  String get planDeviationReasonSafety => 'Sicherheit';
+
+  @override
+  String get methodologyPlan => 'Trainerplan';
+
+  @override
+  String get planCatalogEmpty => 'Keine Übung entspricht deiner Suche';
+
+  @override
+  String get planCatalogLoadFailed =>
+      'Übungskatalog konnte nicht geladen werden';
+
+  @override
+  String get planEmptyArea => 'Leer';
+
+  @override
+  String get planMoveUp => 'Nach oben';
+
+  @override
+  String get planMoveDown => 'Nach unten';
+
+  @override
+  String get planArchivedSuccessfully => 'Plan archiviert';
+
+  @override
+  String get planUnarchivedSuccessfully => 'Plan wiederhergestellt';
+
+  @override
+  String get planImport => 'Plan importieren';
+
+  @override
+  String get planImportedSuccessfully => 'Plan importiert';
+
+  @override
+  String get planImportFailed => 'Plan konnte nicht importiert werden';
+
+  @override
+  String get planShareFailed => 'Plan konnte nicht geteilt werden';
 }

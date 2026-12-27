@@ -8,6 +8,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/streambinder/vigor/database"
 	"github.com/streambinder/vigor/model"
+	"gorm.io/datatypes"
 	"gorm.io/gorm"
 )
 
@@ -65,6 +66,16 @@ func ShuffleActivity(userID uuid.UUID, activityID string) (model.Activity, error
 
 	if training.CompletedAt != nil {
 		return model.Activity{}, ErrTrainingCompleted
+	}
+
+	// a plan training swaps inside the slot alternatives of
+	// its generation-time snapshot (cycle 028), owner only: the
+	// plan is never shared, and the swap records a deviation.
+	if training.PlanID != nil {
+		if training.UserID != userID {
+			return model.Activity{}, ErrNotParticipant
+		}
+		return shufflePlanActivity(training, activity)
 	}
 
 	// reject shuffle when any participant has uncalibrated muscles: shuffling
@@ -199,4 +210,82 @@ func ShuffleActivity(userID uuid.UUID, activityID string) (model.Activity, error
 	}
 
 	return activity, nil
+}
+
+// shufflePlanActivity swaps one activity to the next
+// alternative of its snapshot slot and records the deviation.
+func shufflePlanActivity(training model.Training, activity model.Activity) (model.Activity, error) {
+	snapshot := training.PlanSnapshot.Data()
+	if snapshot == nil || activity.PlanSlotID == "" {
+		return model.Activity{}, ErrNoAlternativeFound
+	}
+	var slot *model.PlanSlot
+	blocks := append([]model.PlanBlock{}, snapshot.Warmup...)
+	for _, section := range snapshot.Work {
+		blocks = append(blocks, section.Blocks...)
+	}
+	blocks = append(blocks, snapshot.Cooldown...)
+	for i := range blocks {
+		for j := range blocks[i].Slots {
+			if blocks[i].Slots[j].ID == activity.PlanSlotID {
+				slot = &blocks[i].Slots[j]
+			}
+		}
+	}
+	if slot == nil {
+		return model.Activity{}, ErrNoAlternativeFound
+	}
+	current := -1
+	for i, alt := range slot.Alternatives {
+		if alt.ExerciseID == activity.ExerciseID {
+			current = i
+		}
+	}
+	for step := 1; step <= len(slot.Alternatives); step++ {
+		alt := slot.Alternatives[(current+step)%len(slot.Alternatives)]
+		if alt.ExerciseID == activity.ExerciseID {
+			continue
+		}
+		var exercise model.Exercise
+		if err := database.Knowledge.First(&exercise, "id = ?", alt.ExerciseID).Error; err != nil {
+			continue
+		}
+		var profile model.Profile
+		_ = database.DB.First(&profile, "user_id = ?", training.UserID).Error
+		localized := newExerciseLocalizer(profile.Language,
+			[]string{exercise.ID}).localize(exercise)
+		exerciseJSON, err := json.Marshal(localized)
+		if err != nil {
+			return model.Activity{}, err
+		}
+		deviations := append(training.PlanDeviations.Data(), model.PlanDeviation{
+			SlotID: slot.ID, ExerciseID: activity.ExerciseID,
+			Kind: model.PlanDeviationSwap, Reason: "user",
+			ReplacementID: alt.ExerciseID,
+		})
+		activity.ExerciseID = alt.ExerciseID
+		activity.Name = localized.Name
+		activity.Detail = exerciseJSON
+		activity.Reps = alt.Reps
+		activity.Duration = alt.Duration
+		activity.Modifiers = alt.Modifiers
+		if alt.Rest != nil {
+			activity.Rest = *alt.Rest
+		}
+		if alt.WeightKg != nil {
+			activity.WeightKg = *alt.WeightKg
+		} else if !exercise.Loadable {
+			activity.WeightKg = 0
+		}
+		if err := database.DB.Save(&activity).Error; err != nil {
+			return model.Activity{}, err
+		}
+		if err := database.DB.Model(&model.Training{}).
+			Where("id = ?", training.ID).
+			Update("plan_deviations", datatypes.NewJSONType(deviations)).Error; err != nil {
+			return model.Activity{}, err
+		}
+		return activity, nil
+	}
+	return model.Activity{}, ErrNoAlternativeFound
 }

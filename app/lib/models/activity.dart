@@ -27,6 +27,8 @@ class Activity {
   final int rest;
   @JsonKey(name: 'detail', defaultValue: {})
   final Map<String, dynamic> detail;
+  @JsonKey(name: 'plan_slot_id')
+  final String? planSlotId;
 
   Activity({
     required this.id,
@@ -39,6 +41,7 @@ class Activity {
     required this.modifiers,
     required this.rest,
     required this.detail,
+    this.planSlotId,
   });
 
   factory Activity.fromJson(Map<String, dynamic> json) => _$ActivityFromJson(json);

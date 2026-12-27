@@ -258,6 +258,17 @@ type Training struct {
 	Parent   *Training  `gorm:"constraint:OnDelete:SET NULL;foreignKey:ParentID" json:"-"`
 	GymID    *uuid.UUID `gorm:"type:uuid" json:"gym_id" prompt:"-"`
 	Gym      *Gym       `gorm:"constraint:OnDelete:SET NULL;" json:"gym,omitempty" prompt:"-"`
+	// PlanID and PlanDayID link a plan-generated
+	// training to its plan and day identity (cycle 028).
+	// PlanSnapshot is the day prescription as it was at
+	// generation time; later plan edits never rewrite it.
+	// PlanDeviations records every departure from the
+	// snapshot. All four are empty on custom generation.
+	PlanID         *uuid.UUID                          `gorm:"type:uuid" json:"plan_id,omitempty" prompt:"-"`
+	PlanDayID      string                              `json:"plan_day_id,omitempty" prompt:"-"`
+	PlanSnapshot   datatypes.JSONType[*PlanDay]        `gorm:"type:jsonb" json:"plan_snapshot,omitempty" prompt:"-"`
+	PlanDeviations datatypes.JSONType[[]PlanDeviation] `gorm:"type:jsonb" json:"plan_deviations,omitempty" prompt:"-"`
+	PlanChoices    datatypes.JSONType[[]PlanChoice]    `gorm:"type:jsonb" json:"plan_choices,omitempty" prompt:"-"`
 }
 
 // Routine represents a section of the training with a UUID ID and an explicit FK
@@ -302,6 +313,10 @@ type Activity struct {
 	Modifiers  pq.StringArray `gorm:"type:text[]" json:"modifiers" prompt:"Modifier IDs (empty if none)"`
 	Rest       int            `gorm:"not null" json:"rest" prompt:"Rest after (s)"`
 	Detail     datatypes.JSON `gorm:"type:jsonb,not null" json:"detail" prompt:"-"`
+	// PlanSlotID links a plan-generated activity to its
+	// snapshot slot (cycle 028), so an in-session swap draws
+	// from the slot alternatives. Empty on custom generation.
+	PlanSlotID string `json:"plan_slot_id,omitempty" prompt:"-"`
 
 	CreatedAt time.Time `json:"-"`
 	UpdatedAt time.Time `json:"-"`
@@ -491,6 +506,12 @@ func (t Training) Clone(newUserID uuid.UUID) Training {
 	clone.CreatedAt = time.Time{}
 	clone.UpdatedAt = time.Time{}
 	clone.GymID = nil // gym belongs to original user
+	// plan state is owner-only and never transfers to a clone
+	clone.PlanID = nil
+	clone.PlanDayID = ""
+	clone.PlanSnapshot = datatypes.JSONType[*PlanDay]{}
+	clone.PlanDeviations = datatypes.JSONType[[]PlanDeviation]{}
+	clone.PlanChoices = datatypes.JSONType[[]PlanChoice]{}
 
 	for i := range clone.Routines {
 		clone.Routines[i].ID = ""
@@ -510,6 +531,7 @@ func (t Training) Clone(newUserID uuid.UUID) Training {
 				clone.Routines[i].Blocks[j].Activities[k].Position = t.Routines[i].Blocks[j].Activities[k].Position
 				clone.Routines[i].Blocks[j].Activities[k].CreatedAt = time.Time{}
 				clone.Routines[i].Blocks[j].Activities[k].UpdatedAt = time.Time{}
+				clone.Routines[i].Blocks[j].Activities[k].PlanSlotID = ""
 			}
 		}
 	}

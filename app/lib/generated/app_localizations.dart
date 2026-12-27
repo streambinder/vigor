@@ -4889,6 +4889,396 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Performed: {dose}'**
   String performedDose(String dose);
+
+  /// No description provided for @plansTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trainer plans'**
+  String get plansTitle;
+
+  /// No description provided for @addPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Add plan'**
+  String get addPlan;
+
+  /// No description provided for @noPlansYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No trainer plans yet'**
+  String get noPlansYet;
+
+  /// No description provided for @planArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get planArchived;
+
+  /// No description provided for @planArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get planArchive;
+
+  /// No description provided for @planUnarchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get planUnarchive;
+
+  /// No description provided for @planNextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {label}'**
+  String planNextDay(String label);
+
+  /// No description provided for @planDaysCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days'**
+  String planDaysCount(int count);
+
+  /// No description provided for @planBuilderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New trainer plan'**
+  String get planBuilderTitle;
+
+  /// No description provided for @planEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit trainer plan'**
+  String get planEditTitle;
+
+  /// No description provided for @planName.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan name'**
+  String get planName;
+
+  /// No description provided for @planNamePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Strength block A'**
+  String get planNamePlaceholder;
+
+  /// No description provided for @planAddDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Add day'**
+  String get planAddDay;
+
+  /// No description provided for @planRemoveDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove day'**
+  String get planRemoveDay;
+
+  /// No description provided for @planDayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Day label'**
+  String get planDayLabel;
+
+  /// No description provided for @planDayLabelPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Legs'**
+  String get planDayLabelPlaceholder;
+
+  /// No description provided for @planWorkArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get planWorkArea;
+
+  /// No description provided for @planAddWorkSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Add work section'**
+  String get planAddWorkSection;
+
+  /// No description provided for @planWorkSectionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Section label (optional)'**
+  String get planWorkSectionLabel;
+
+  /// No description provided for @planAddBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Add block'**
+  String get planAddBlock;
+
+  /// No description provided for @planBlockRepeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get planBlockRepeats;
+
+  /// No description provided for @planBlockRestSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest between repeats (s, optional)'**
+  String get planBlockRestSeconds;
+
+  /// No description provided for @planAddExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Add exercise'**
+  String get planAddExercise;
+
+  /// No description provided for @planAddAlternative.
+  ///
+  /// In en, this message translates to:
+  /// **'Add alternative (OR)'**
+  String get planAddAlternative;
+
+  /// No description provided for @planAlternativeOr.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get planAlternativeOr;
+
+  /// No description provided for @planRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get planRemove;
+
+  /// No description provided for @planWeightOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescribed weight (kg, optional)'**
+  String get planWeightOptional;
+
+  /// No description provided for @planRestOptionalSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest after exercise (s, optional)'**
+  String get planRestOptionalSeconds;
+
+  /// No description provided for @planRecapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan recap'**
+  String get planRecapTitle;
+
+  /// No description provided for @planRecapEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to edit'**
+  String get planRecapEdit;
+
+  /// No description provided for @planConfirmSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm and save'**
+  String get planConfirmSave;
+
+  /// No description provided for @planSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan saved'**
+  String get planSaved;
+
+  /// No description provided for @planSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to save plan'**
+  String get planSaveFailed;
+
+  /// No description provided for @planValidationName.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the plan a name'**
+  String get planValidationName;
+
+  /// No description provided for @planValidationDayEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day needs at least one block'**
+  String get planValidationDayEmpty;
+
+  /// No description provided for @planValidationBlockEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Every block needs at least one exercise'**
+  String get planValidationBlockEmpty;
+
+  /// No description provided for @planValidationDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Set reps or duration for every exercise'**
+  String get planValidationDose;
+
+  /// No description provided for @planRestByVigor.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest set by Vigor'**
+  String get planRestByVigor;
+
+  /// No description provided for @planMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get planMode;
+
+  /// No description provided for @planSelectPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Trainer plan'**
+  String get planSelectPlan;
+
+  /// No description provided for @planNoPlansAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No active trainer plans. Create one in your profile.'**
+  String get planNoPlansAvailable;
+
+  /// No description provided for @planSelectDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get planSelectDay;
+
+  /// No description provided for @planProposedDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed: {label}'**
+  String planProposedDay(String label);
+
+  /// No description provided for @planPostponeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Postpone this plan day?'**
+  String get planPostponeTitle;
+
+  /// No description provided for @planPostponeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Readiness is low ({score}). The plan day stays queued: try a custom session or mobility today instead.'**
+  String planPostponeMessage(int score);
+
+  /// No description provided for @planPostponeCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom session'**
+  String get planPostponeCustom;
+
+  /// No description provided for @planPostponeMobility.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobility'**
+  String get planPostponeMobility;
+
+  /// No description provided for @planDeviationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan deviations'**
+  String get planDeviationsTitle;
+
+  /// No description provided for @planDeviationSubstitute.
+  ///
+  /// In en, this message translates to:
+  /// **'{exercise} replaced by {replacement}'**
+  String planDeviationSubstitute(String exercise, String replacement);
+
+  /// No description provided for @planDeviationSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'{exercise} skipped'**
+  String planDeviationSkip(String exercise);
+
+  /// No description provided for @planDeviationSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'{exercise} swapped for {replacement}'**
+  String planDeviationSwap(String exercise, String replacement);
+
+  /// No description provided for @planDeviationReasonEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment unavailable'**
+  String get planDeviationReasonEquipment;
+
+  /// No description provided for @planDeviationReasonSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety'**
+  String get planDeviationReasonSafety;
+
+  /// No description provided for @methodologyPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Trainer plan'**
+  String get methodologyPlan;
+
+  /// No description provided for @planCatalogEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No exercises match your search'**
+  String get planCatalogEmpty;
+
+  /// No description provided for @planCatalogLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load the exercise catalog'**
+  String get planCatalogLoadFailed;
+
+  /// No description provided for @planEmptyArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty'**
+  String get planEmptyArea;
+
+  /// No description provided for @planMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get planMoveUp;
+
+  /// No description provided for @planMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get planMoveDown;
+
+  /// No description provided for @planArchivedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan archived'**
+  String get planArchivedSuccessfully;
+
+  /// No description provided for @planUnarchivedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan restored'**
+  String get planUnarchivedSuccessfully;
+
+  /// No description provided for @planImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import plan'**
+  String get planImport;
+
+  /// No description provided for @planImportedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan imported'**
+  String get planImportedSuccessfully;
+
+  /// No description provided for @planImportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to import plan'**
+  String get planImportFailed;
+
+  /// No description provided for @planShareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to share plan'**
+  String get planShareFailed;
 }
 
 class _AppLocalizationsDelegate

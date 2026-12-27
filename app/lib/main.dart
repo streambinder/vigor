@@ -20,6 +20,7 @@ import 'screens/auth_link_screen.dart';
 import 'screens/auth_screen.dart';
 import 'utils/auth_link.dart';
 import 'screens/home_screen.dart';
+import 'screens/shared_plan_screen.dart';
 import 'screens/shared_training_screen.dart';
 import 'screens/training_details_screen.dart';
 import 'services/secure_storage_service.dart';
@@ -154,10 +155,12 @@ class VigorApp extends StatelessWidget {
   }
 }
 
-/// `/t/<token>` → share token, any other path → null
-String? _shareTokenOf(Uri uri) =>
-    uri.pathSegments.length == 2 && uri.pathSegments[0] == 't'
-    ? uri.pathSegments[1]
+/// `/t/<token>` training share, `/p/<token>` plan share,
+/// any other path → null
+(String, String)? _shareTokenOf(Uri uri) =>
+    uri.pathSegments.length == 2 &&
+        (uri.pathSegments[0] == 't' || uri.pathSegments[0] == 'p')
+    ? (uri.pathSegments[0] == 'p' ? 'plan' : 'training', uri.pathSegments[1])
     : null;
 
 /// Wrapper widget that handles authentication state and navigation
@@ -177,7 +180,7 @@ class _AuthenticationWrapperState extends State<AuthenticationWrapper> {
   AuthProvider? _authProvider;
   bool _loadingInitialData = false;
   bool _drainingShare = false;
-  String? _coldStartToken;
+  (String, String)? _coldStartToken;
   AuthLink? _coldStartAuthLink;
 
   @override
@@ -208,7 +211,9 @@ class _AuthenticationWrapperState extends State<AuthenticationWrapper> {
       context.read<AuthProvider>().healthDataService =
           serviceLocator.healthDataService;
       context.read<AuthProvider>().initialize();
-      if (_coldStartToken != null) _queueShare(_coldStartToken!);
+      if (_coldStartToken != null) {
+        _queueShare(_coldStartToken!.$2, kind: _coldStartToken!.$1);
+      }
       if (_coldStartAuthLink != null) _queueAuthLink(_coldStartAuthLink!);
     });
   }
@@ -259,8 +264,8 @@ class _AuthenticationWrapperState extends State<AuthenticationWrapper> {
   }
 
   void _handleDeepLink(Uri uri) {
-    final token = _shareTokenOf(uri);
-    if (token != null) _queueShare(token);
+    final share = _shareTokenOf(uri);
+    if (share != null) _queueShare(share.$2, kind: share.$1);
     final authLink = parseAuthLink(uri);
     if (authLink != null) _queueAuthLink(authLink);
   }
@@ -294,9 +299,11 @@ class _AuthenticationWrapperState extends State<AuthenticationWrapper> {
 
   /// single-slot mailbox — the drain decides when the stack can take it, so a
   /// link that lands mid-auth is never pushed onto a navigator about to be torn down
-  void _queueShare(String token) {
+  void _queueShare(String token, {String kind = 'training'}) {
     if (!mounted) return;
-    context.read<ServiceLocator>().pendingShareToken = token;
+    final locator = context.read<ServiceLocator>();
+    locator.pendingShareToken = token;
+    locator.pendingShareKind = kind;
     _scheduleDrain();
   }
 
@@ -317,7 +324,9 @@ class _AuthenticationWrapperState extends State<AuthenticationWrapper> {
 
     _drainingShare = true;
     try {
-      Widget destination = SharedTrainingScreen(token: token);
+      Widget destination = serviceLocator.pendingShareKind == 'plan'
+          ? SharedPlanScreen(token: token)
+          : SharedTrainingScreen(token: token);
       if (serviceLocator.pendingShareAutoClaim) {
         // user tapped "login to add" on the share screen — claim before showing it
         try {
@@ -336,6 +345,7 @@ class _AuthenticationWrapperState extends State<AuthenticationWrapper> {
       ).push(MaterialPageRoute(builder: (_) => destination));
       // consumed only once the route is actually on the stack
       serviceLocator.pendingShareToken = null;
+      serviceLocator.pendingShareKind = 'training';
       serviceLocator.pendingShareAutoClaim = false;
     } finally {
       _drainingShare = false;

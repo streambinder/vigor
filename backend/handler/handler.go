@@ -70,6 +70,7 @@ func Init() *fiber.App {
 	initEmailAuth(app)
 	initUser(app)
 	initGym(app)
+	initPlan(app)
 	initEquipment(app)
 	initGoal(app)
 	initMuscle(app)

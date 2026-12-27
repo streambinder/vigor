@@ -2499,4 +2499,213 @@ class AppLocalizationsZh extends AppLocalizations {
   String performedDose(String dose) {
     return '实际: $dose';
   }
+
+  @override
+  String get plansTitle => '教练计划';
+
+  @override
+  String get addPlan => '添加计划';
+
+  @override
+  String get noPlansYet => '暂无教练计划';
+
+  @override
+  String get planArchived => '已归档';
+
+  @override
+  String get planArchive => '归档';
+
+  @override
+  String get planUnarchive => '恢复';
+
+  @override
+  String planNextDay(String label) {
+    return '下一个：$label';
+  }
+
+  @override
+  String planDaysCount(int count) {
+    return '$count 天';
+  }
+
+  @override
+  String get planBuilderTitle => '新建教练计划';
+
+  @override
+  String get planEditTitle => '编辑教练计划';
+
+  @override
+  String get planName => '计划名称';
+
+  @override
+  String get planNamePlaceholder => '例如：力量周期 A';
+
+  @override
+  String get planAddDay => '添加训练日';
+
+  @override
+  String get planRemoveDay => '删除训练日';
+
+  @override
+  String get planDayLabel => '训练日标签';
+
+  @override
+  String get planDayLabelPlaceholder => '例如：腿部';
+
+  @override
+  String get planWorkArea => '正式训练';
+
+  @override
+  String get planAddWorkSection => '添加训练部分';
+
+  @override
+  String get planWorkSectionLabel => '部分标签（可选）';
+
+  @override
+  String get planAddBlock => '添加组块';
+
+  @override
+  String get planBlockRepeats => '组块重复';
+
+  @override
+  String get planBlockRestSeconds => '重复间休息（秒，可选）';
+
+  @override
+  String get planAddExercise => '添加动作';
+
+  @override
+  String get planAddAlternative => '添加备选（或）';
+
+  @override
+  String get planAlternativeOr => '或';
+
+  @override
+  String get planRemove => '删除';
+
+  @override
+  String get planWeightOptional => '规定重量（kg，可选）';
+
+  @override
+  String get planRestOptionalSeconds => '动作后休息（秒，可选）';
+
+  @override
+  String get planRecapTitle => '计划总览';
+
+  @override
+  String get planRecapEdit => '返回编辑';
+
+  @override
+  String get planConfirmSave => '确认并保存';
+
+  @override
+  String get planSaved => '计划已保存';
+
+  @override
+  String get planSaveFailed => '计划保存失败';
+
+  @override
+  String get planValidationName => '请为计划命名';
+
+  @override
+  String get planValidationDayEmpty => '每个训练日至少需要一个组块';
+
+  @override
+  String get planValidationBlockEmpty => '每个组块至少需要一个动作';
+
+  @override
+  String get planValidationDose => '请为每个动作设置次数或时长';
+
+  @override
+  String get planRestByVigor => '休息由 Vigor 设定';
+
+  @override
+  String get planMode => '计划';
+
+  @override
+  String get planSelectPlan => '教练计划';
+
+  @override
+  String get planNoPlansAvailable => '没有进行中的教练计划。请在个人资料中创建。';
+
+  @override
+  String get planSelectDay => '训练日';
+
+  @override
+  String planProposedDay(String label) {
+    return '建议：$label';
+  }
+
+  @override
+  String get planPostponeTitle => '推迟这个计划日？';
+
+  @override
+  String planPostponeMessage(int score) {
+    return '准备度较低（$score）。计划日保持排队：今天改为自定义训练或灵活性训练。';
+  }
+
+  @override
+  String get planPostponeCustom => '自定义训练';
+
+  @override
+  String get planPostponeMobility => '灵活性';
+
+  @override
+  String get planDeviationsTitle => '计划偏离';
+
+  @override
+  String planDeviationSubstitute(String exercise, String replacement) {
+    return '$exercise 已替换为 $replacement';
+  }
+
+  @override
+  String planDeviationSkip(String exercise) {
+    return '已跳过 $exercise';
+  }
+
+  @override
+  String planDeviationSwap(String exercise, String replacement) {
+    return '$exercise 已换为 $replacement';
+  }
+
+  @override
+  String get planDeviationReasonEquipment => '器械不可用';
+
+  @override
+  String get planDeviationReasonSafety => '安全原因';
+
+  @override
+  String get methodologyPlan => '教练计划';
+
+  @override
+  String get planCatalogEmpty => '没有符合搜索的动作';
+
+  @override
+  String get planCatalogLoadFailed => '动作目录加载失败';
+
+  @override
+  String get planEmptyArea => '空';
+
+  @override
+  String get planMoveUp => '上移';
+
+  @override
+  String get planMoveDown => '下移';
+
+  @override
+  String get planArchivedSuccessfully => '计划已归档';
+
+  @override
+  String get planUnarchivedSuccessfully => '计划已恢复';
+
+  @override
+  String get planImport => '导入计划';
+
+  @override
+  String get planImportedSuccessfully => '计划已导入';
+
+  @override
+  String get planImportFailed => '导入计划失败';
+
+  @override
+  String get planShareFailed => '分享计划失败';
 }

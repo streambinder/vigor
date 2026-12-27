@@ -716,7 +716,19 @@
   "parentTraining": "Übergeordnetes Training",
   "childTraining": "Untergeordnetes Training",
   "finalizationRetryMessage": "Abschlussprüfung nicht bestanden: {reason}. Neustart ab {node} (Versuch {attempt})...",
-  "@finalizationRetryMessage": {"placeholders": {"reason": {"type": "String"}, "node": {"type": "String"}, "attempt": {"type": "int"}}},
+  "@finalizationRetryMessage": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "node": {
+        "type": "String"
+      },
+      "attempt": {
+        "type": "int"
+      }
+    }
+  },
   "finalizationReasonConflict": "ein signalisiertes Risiko wird im Programm nicht abgemildert",
   "finalizationReasonAdherence": "ein ausdrückliches Element deiner Anfrage fehlt oder wird widersprochen",
   "finalizationReasonCopyTruth": "die Beschreibung behauptet etwas, das das Programm nicht enthält",
@@ -831,7 +843,84 @@
   "revertAllOverrides": "Alle zurücksetzen",
   "ratingRefersToProposed": "Bewerte die ursprünglich vorgeschlagene Dosis, nicht die ausgeführte.",
   "proposedDose": "Vorgeschlagen: {dose}",
-  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "@proposedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
   "performedDose": "Ausgeführt: {dose}",
-  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
+  "@performedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "plansTitle": "Trainerpläne",
+  "addPlan": "Plan hinzufügen",
+  "noPlansYet": "Noch keine Trainerpläne",
+  "planArchived": "Archiviert",
+  "planArchive": "Archivieren",
+  "planUnarchive": "Wiederherstellen",
+  "planNextDay": "Nächster: {label}",
+  "planDaysCount": "{count} Tage",
+  "planBuilderTitle": "Neuer Trainerplan",
+  "planEditTitle": "Trainerplan bearbeiten",
+  "planName": "Planname",
+  "planNamePlaceholder": "z. B. Kraftblock A",
+  "planAddDay": "Tag hinzufügen",
+  "planRemoveDay": "Tag entfernen",
+  "planDayLabel": "Tagesbezeichnung",
+  "planDayLabelPlaceholder": "z. B. Beine",
+  "planWorkArea": "Arbeit",
+  "planAddWorkSection": "Arbeitsabschnitt hinzufügen",
+  "planWorkSectionLabel": "Abschnittsbezeichnung (optional)",
+  "planAddBlock": "Block hinzufügen",
+  "planBlockRepeats": "Blockwiederholungen",
+  "planBlockRestSeconds": "Pause zwischen Wiederholungen (s, optional)",
+  "planAddExercise": "Übung hinzufügen",
+  "planAddAlternative": "Alternative hinzufügen (ODER)",
+  "planAlternativeOr": "oder",
+  "planRemove": "Entfernen",
+  "planWeightOptional": "Vorgegebenes Gewicht (kg, optional)",
+  "planRestOptionalSeconds": "Pause nach der Übung (s, optional)",
+  "planRecapTitle": "Planzusammenfassung",
+  "planRecapEdit": "Zurück zur Bearbeitung",
+  "planConfirmSave": "Bestätigen und speichern",
+  "planSaved": "Plan gespeichert",
+  "planSaveFailed": "Plan konnte nicht gespeichert werden",
+  "planValidationName": "Gib dem Plan einen Namen",
+  "planValidationDayEmpty": "Jeder Tag braucht mindestens einen Block",
+  "planValidationBlockEmpty": "Jeder Block braucht mindestens eine Übung",
+  "planValidationDose": "Lege Wiederholungen oder Dauer für jede Übung fest",
+  "planRestByVigor": "Pause von Vigor festgelegt",
+  "planMode": "Plan",
+  "planSelectPlan": "Trainerplan",
+  "planNoPlansAvailable": "Keine aktiven Trainerpläne. Erstelle einen in deinem Profil.",
+  "planSelectDay": "Tag",
+  "planProposedDay": "Vorschlag: {label}",
+  "planPostponeTitle": "Diesen Plantag verschieben?",
+  "planPostponeMessage": "Die Bereitschaft ist niedrig ({score}). Der Plantag bleibt in der Warteschlange: Mache heute stattdessen eine individuelle Einheit oder Mobility.",
+  "planPostponeCustom": "Individuelle Einheit",
+  "planPostponeMobility": "Mobility",
+  "planDeviationsTitle": "Planabweichungen",
+  "planDeviationSubstitute": "{exercise} ersetzt durch {replacement}",
+  "planDeviationSkip": "{exercise} übersprungen",
+  "planDeviationSwap": "{exercise} getauscht gegen {replacement}",
+  "planDeviationReasonEquipment": "Gerät nicht verfügbar",
+  "planDeviationReasonSafety": "Sicherheit",
+  "methodologyPlan": "Trainerplan",
+  "planCatalogEmpty": "Keine Übung entspricht deiner Suche",
+  "planCatalogLoadFailed": "Übungskatalog konnte nicht geladen werden",
+  "planEmptyArea": "Leer",
+  "planMoveUp": "Nach oben",
+  "planMoveDown": "Nach unten",
+  "planArchivedSuccessfully": "Plan archiviert",
+  "planUnarchivedSuccessfully": "Plan wiederhergestellt",
+  "planImport": "Plan importieren",
+  "planImportedSuccessfully": "Plan importiert",
+  "planImportFailed": "Plan konnte nicht importiert werden",
+  "planShareFailed": "Plan konnte nicht geteilt werden"
 }

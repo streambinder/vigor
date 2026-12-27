@@ -1,7 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
+import 'package:share_plus/share_plus.dart';
 import '../config/api_config.dart';
 import '../design/tokens.dart';
 import '../generated/app_localizations.dart';
@@ -10,12 +12,14 @@ import '../widgets/adaptive/adaptive.dart';
 import '../widgets/default_avatar.dart';
 import '../models/injury.dart';
 import '../models/gym.dart';
+import '../models/plan.dart';
 import '../models/user.dart';
 import '../services/service_locator.dart';
 import '../services/preferences_service.dart';
 import '../widgets/gym_form_dialog.dart';
 import '../utils/knowledge_labels.dart';
 import 'profile_edit_screen.dart';
+import 'plan_builder_screen.dart';
 import 'settings_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -35,6 +39,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
       final locator = context.read<ServiceLocator>();
       if (locator.gymsNotifier.value == null) {
         locator.refreshGyms();
+      }
+      if (locator.plansNotifier.value == null) {
+        locator.refreshPlans();
       }
     });
   }
@@ -158,11 +165,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
               onRefresh: () async {
                 await authProvider.refreshUserData();
                 await locator.refreshGyms();
+                await locator.refreshPlans();
               },
               color: VigorColors.persimmon,
               child: ListView.builder(
                 padding: VigorSpacing.paddingLg,
-                itemCount: 5,
+                itemCount: 6,
                 itemBuilder: (context, index) {
                   switch (index) {
                     case 0:
@@ -181,6 +189,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         child: _buildGymsSection(l10n),
                       );
                     case 3:
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: VigorSpacing.xl),
+                        child: _buildPlansSection(l10n),
+                      );
+                    case 4:
                       return Padding(
                         padding: const EdgeInsets.only(bottom: VigorSpacing.lg),
                         child: _buildOtherSection(l10n),
@@ -636,6 +649,193 @@ class _ProfileScreenState extends State<ProfileScreen> {
       child: Padding(
         padding: const EdgeInsets.all(VigorSpacing.sm),
         child: Icon(icon, size: 20, color: color),
+      ),
+    );
+  }
+
+
+  Future<void> _openPlanBuilder({Plan? plan}) async {
+    await Navigator.of(context).push<bool>(
+      MaterialPageRoute(builder: (_) => PlanBuilderScreen(plan: plan)),
+    );
+  }
+
+  Future<void> _sharePlan(Plan plan) async {
+    final l10n = AppLocalizations.of(context);
+    final response = await context
+        .read<ServiceLocator>()
+        .planService
+        .sharePlan(plan.id);
+    if (!mounted) return;
+    if (response.isSuccess && response.data != null) {
+      final url = response.data!.url;
+      try {
+        await SharePlus.instance.share(ShareParams(text: url));
+      } catch (_) {
+        await Clipboard.setData(ClipboardData(text: url));
+        if (mounted) {
+          AdaptiveNotification.show(
+            context: context,
+            message: l10n.linkCopied,
+          );
+        }
+      }
+    } else {
+      AdaptiveNotification.showError(
+        context: context,
+        message: l10n.planShareFailed,
+        rawError: response.error,
+      );
+    }
+  }
+
+  Future<void> _togglePlanArchived(Plan plan) async {
+    final l10n = AppLocalizations.of(context);
+    final response = await context
+        .read<ServiceLocator>()
+        .planService
+        .updatePlan(id: plan.id, archived: !plan.archived);
+    if (!mounted) return;
+    if (response.isSuccess) {
+      AdaptiveNotification.show(
+        context: context,
+        message: plan.archived
+            ? l10n.planUnarchivedSuccessfully
+            : l10n.planArchivedSuccessfully,
+      );
+    } else {
+      AdaptiveNotification.showError(
+        context: context,
+        message: l10n.planSaveFailed,
+        rawError: response.error,
+      );
+    }
+  }
+
+  Widget _buildPlansSection(AppLocalizations l10n) {
+    final locator = context.read<ServiceLocator>();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            const Icon(Icons.assignment_outlined, color: VigorColors.stone, size: 24),
+            const SizedBox(width: VigorSpacing.sm),
+            Expanded(
+              child: Text(l10n.plansTitle, style: VigorTypography.headline.copyWith(fontSize: 18, color: VigorColors.textPrimary(context))),
+            ),
+            GestureDetector(
+              key: const ValueKey('profile-add-plan'),
+              onTap: () => _openPlanBuilder(),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: VigorSpacing.md, vertical: VigorSpacing.sm),
+                decoration: const BoxDecoration(
+                  color: VigorColors.persimmon,
+                  borderRadius: VigorRadius.radiusFull,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.add, color: Colors.white, size: 16),
+                    const SizedBox(width: VigorSpacing.xs),
+                    Text(l10n.addPlan, style: VigorTypography.label.copyWith(color: Colors.white)),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: VigorSpacing.md),
+        ValueListenableBuilder<List<Plan>?>(
+          valueListenable: locator.plansNotifier,
+          builder: (context, plans, _) {
+            if (plans == null) {
+              return const Center(child: AdaptiveLoadingIndicator());
+            }
+            if (plans.isEmpty) {
+              return SizedBox(
+                width: double.infinity,
+                child: Container(
+                  padding: VigorSpacing.paddingLg,
+                  decoration: BoxDecoration(
+                    color: VigorColors.surface(context),
+                    borderRadius: VigorRadius.radiusMd,
+                  ),
+                  child: Column(
+                    children: [
+                      Icon(Icons.assignment_outlined, size: 48, color: VigorColors.stone.withValues(alpha: 0.5)),
+                      const SizedBox(height: VigorSpacing.sm),
+                      Text(l10n.noPlansYet, style: VigorTypography.body.copyWith(color: VigorColors.textSecondary(context))),
+                    ],
+                  ),
+                ),
+              );
+            }
+            return Column(children: plans.map((plan) => _buildPlanCard(plan, l10n)).toList());
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _buildPlanCard(Plan plan, AppLocalizations l10n) {
+    final nextDay = plan.days.where((day) => day.id == plan.nextDayId).firstOrNull;
+    final subtitle = [
+      l10n.planDaysCount(plan.days.length),
+      if (plan.archived) l10n.planArchived,
+      if (!plan.archived && nextDay != null && nextDay.label.isNotEmpty)
+        l10n.planNextDay(nextDay.label),
+    ].join(' · ');
+    return Opacity(
+      opacity: plan.archived ? 0.5 : 1,
+      child: Container(
+        margin: const EdgeInsets.only(bottom: VigorSpacing.md),
+        decoration: BoxDecoration(
+          color: VigorColors.surface(context),
+          borderRadius: VigorRadius.radiusMd,
+        ),
+        child: Padding(
+          padding: VigorSpacing.paddingMd,
+          child: Row(
+            children: [
+              Container(
+                padding: VigorSpacing.paddingSm,
+                decoration: BoxDecoration(
+                  color: VigorColors.stone.withValues(alpha: 0.1),
+                  borderRadius: VigorRadius.radiusSm,
+                ),
+                child: const Icon(Icons.assignment_outlined, color: VigorColors.stone, size: 20),
+              ),
+              const SizedBox(width: VigorSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(plan.name, style: VigorTypography.headline.copyWith(fontSize: 16, color: VigorColors.textPrimary(context))),
+                    Text(subtitle, style: VigorTypography.caption.copyWith(color: VigorColors.textSecondary(context))),
+                  ],
+                ),
+              ),
+              Tooltip(
+                message: l10n.shareByLink,
+                child: _buildGymAction(
+                  Icons.share_outlined,
+                  VigorColors.stone,
+                  () => _sharePlan(plan),
+                ),
+              ),
+              _buildGymAction(Icons.edit, VigorColors.stone, () => _openPlanBuilder(plan: plan)),
+              Tooltip(
+                message: plan.archived ? l10n.planUnarchive : l10n.planArchive,
+                child: _buildGymAction(
+                  plan.archived ? Icons.unarchive_outlined : Icons.archive_outlined,
+                  VigorColors.stone,
+                  () => _togglePlanArchived(plan),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

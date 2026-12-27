@@ -716,7 +716,19 @@
   "parentTraining": "父训练",
   "childTraining": "子训练",
   "finalizationRetryMessage": "最终检查未通过：{reason}。从{node}重新开始（第{attempt}次尝试）...",
-  "@finalizationRetryMessage": {"placeholders": {"reason": {"type": "String"}, "node": {"type": "String"}, "attempt": {"type": "int"}}},
+  "@finalizationRetryMessage": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "node": {
+        "type": "String"
+      },
+      "attempt": {
+        "type": "int"
+      }
+    }
+  },
   "finalizationReasonConflict": "指出的风险未在计划中得到缓解",
   "finalizationReasonAdherence": "你的请求中明确的元素缺失或被违背",
   "finalizationReasonCopyTruth": "描述声称了计划中没有的内容",
@@ -831,7 +843,84 @@
   "revertAllOverrides": "全部恢复",
   "ratingRefersToProposed": "请评价最初建议的量，而不是实际完成的量。",
   "proposedDose": "建议: {dose}",
-  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "@proposedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
   "performedDose": "实际: {dose}",
-  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
+  "@performedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "plansTitle": "教练计划",
+  "addPlan": "添加计划",
+  "noPlansYet": "暂无教练计划",
+  "planArchived": "已归档",
+  "planArchive": "归档",
+  "planUnarchive": "恢复",
+  "planNextDay": "下一个：{label}",
+  "planDaysCount": "{count} 天",
+  "planBuilderTitle": "新建教练计划",
+  "planEditTitle": "编辑教练计划",
+  "planName": "计划名称",
+  "planNamePlaceholder": "例如：力量周期 A",
+  "planAddDay": "添加训练日",
+  "planRemoveDay": "删除训练日",
+  "planDayLabel": "训练日标签",
+  "planDayLabelPlaceholder": "例如：腿部",
+  "planWorkArea": "正式训练",
+  "planAddWorkSection": "添加训练部分",
+  "planWorkSectionLabel": "部分标签（可选）",
+  "planAddBlock": "添加组块",
+  "planBlockRepeats": "组块重复",
+  "planBlockRestSeconds": "重复间休息（秒，可选）",
+  "planAddExercise": "添加动作",
+  "planAddAlternative": "添加备选（或）",
+  "planAlternativeOr": "或",
+  "planRemove": "删除",
+  "planWeightOptional": "规定重量（kg，可选）",
+  "planRestOptionalSeconds": "动作后休息（秒，可选）",
+  "planRecapTitle": "计划总览",
+  "planRecapEdit": "返回编辑",
+  "planConfirmSave": "确认并保存",
+  "planSaved": "计划已保存",
+  "planSaveFailed": "计划保存失败",
+  "planValidationName": "请为计划命名",
+  "planValidationDayEmpty": "每个训练日至少需要一个组块",
+  "planValidationBlockEmpty": "每个组块至少需要一个动作",
+  "planValidationDose": "请为每个动作设置次数或时长",
+  "planRestByVigor": "休息由 Vigor 设定",
+  "planMode": "计划",
+  "planSelectPlan": "教练计划",
+  "planNoPlansAvailable": "没有进行中的教练计划。请在个人资料中创建。",
+  "planSelectDay": "训练日",
+  "planProposedDay": "建议：{label}",
+  "planPostponeTitle": "推迟这个计划日？",
+  "planPostponeMessage": "准备度较低（{score}）。计划日保持排队：今天改为自定义训练或灵活性训练。",
+  "planPostponeCustom": "自定义训练",
+  "planPostponeMobility": "灵活性",
+  "planDeviationsTitle": "计划偏离",
+  "planDeviationSubstitute": "{exercise} 已替换为 {replacement}",
+  "planDeviationSkip": "已跳过 {exercise}",
+  "planDeviationSwap": "{exercise} 已换为 {replacement}",
+  "planDeviationReasonEquipment": "器械不可用",
+  "planDeviationReasonSafety": "安全原因",
+  "methodologyPlan": "教练计划",
+  "planCatalogEmpty": "没有符合搜索的动作",
+  "planCatalogLoadFailed": "动作目录加载失败",
+  "planEmptyArea": "空",
+  "planMoveUp": "上移",
+  "planMoveDown": "下移",
+  "planArchivedSuccessfully": "计划已归档",
+  "planUnarchivedSuccessfully": "计划已恢复",
+  "planImport": "导入计划",
+  "planImportedSuccessfully": "计划已导入",
+  "planImportFailed": "导入计划失败",
+  "planShareFailed": "分享计划失败"
 }

@@ -1065,7 +1065,19 @@
   "jointPainTitle": "Anything hurt?",
   "stillSoreTitle": "Still sore from last session?",
   "finalizationRetryMessage": "Final check failed: {reason}. Restarting from {node} (attempt {attempt})...",
-  "@finalizationRetryMessage": {"placeholders": {"reason": {"type": "String"}, "node": {"type": "String"}, "attempt": {"type": "int"}}},
+  "@finalizationRetryMessage": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "node": {
+        "type": "String"
+      },
+      "attempt": {
+        "type": "int"
+      }
+    }
+  },
   "finalizationReasonConflict": "a signalled risk is not mitigated in the program",
   "finalizationReasonAdherence": "an explicit element of your request is missing or contradicted",
   "finalizationReasonCopyTruth": "the session description claims something the program does not deliver",
@@ -1132,7 +1144,16 @@
   "googleLinked": "Google linked.",
   "linkDifferentEmailTitle": "Different email address",
   "linkDifferentEmailBody": "The Google account uses {googleEmail}, while this account uses {accountEmail}. Link it anyway?",
-  "@linkDifferentEmailBody": {"placeholders": {"googleEmail": {"type": "String"}, "accountEmail": {"type": "String"}}},
+  "@linkDifferentEmailBody": {
+    "placeholders": {
+      "googleEmail": {
+        "type": "String"
+      },
+      "accountEmail": {
+        "type": "String"
+      }
+    }
+  },
   "linkGoogleConflict": "That Google account is linked to another account.",
   "freshSignInRequired": "Sign in again, then set your password right away.",
   "passwordUpdated": "Password updated.",
@@ -1146,7 +1167,139 @@
   "revertAllOverrides": "Revert all",
   "ratingRefersToProposed": "Rate the initially proposed dose, not the dose you performed.",
   "proposedDose": "Proposed: {dose}",
-  "@proposedDose": {"placeholders": {"dose": {"type": "String"}}},
+  "@proposedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
   "performedDose": "Performed: {dose}",
-  "@performedDose": {"placeholders": {"dose": {"type": "String"}}}
+  "@performedDose": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "plansTitle": "Trainer plans",
+  "addPlan": "Add plan",
+  "noPlansYet": "No trainer plans yet",
+  "planArchived": "Archived",
+  "planArchive": "Archive",
+  "planUnarchive": "Restore",
+  "planNextDay": "Next: {label}",
+  "@planNextDay": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "planDaysCount": "{count} days",
+  "@planDaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planBuilderTitle": "New trainer plan",
+  "planEditTitle": "Edit trainer plan",
+  "planName": "Plan name",
+  "planNamePlaceholder": "e.g. Strength block A",
+  "planAddDay": "Add day",
+  "planRemoveDay": "Remove day",
+  "planDayLabel": "Day label",
+  "planDayLabelPlaceholder": "e.g. Legs",
+  "planWorkArea": "Work",
+  "planAddWorkSection": "Add work section",
+  "planWorkSectionLabel": "Section label (optional)",
+  "planAddBlock": "Add block",
+  "planBlockRepeats": "Repeats",
+  "planBlockRestSeconds": "Rest between repeats (s, optional)",
+  "planAddExercise": "Add exercise",
+  "planAddAlternative": "Add alternative (OR)",
+  "planAlternativeOr": "or",
+  "planRemove": "Remove",
+  "planWeightOptional": "Prescribed weight (kg, optional)",
+  "planRestOptionalSeconds": "Rest after exercise (s, optional)",
+  "planRecapTitle": "Plan recap",
+  "planRecapEdit": "Back to edit",
+  "planConfirmSave": "Confirm and save",
+  "planSaved": "Plan saved",
+  "planSaveFailed": "Failed to save plan",
+  "planValidationName": "Give the plan a name",
+  "planValidationDayEmpty": "Every day needs at least one block",
+  "planValidationBlockEmpty": "Every block needs at least one exercise",
+  "planValidationDose": "Set reps or duration for every exercise",
+  "planRestByVigor": "Rest set by Vigor",
+  "planMode": "Plan",
+  "planSelectPlan": "Trainer plan",
+  "planNoPlansAvailable": "No active trainer plans. Create one in your profile.",
+  "planSelectDay": "Day",
+  "planProposedDay": "Proposed: {label}",
+  "@planProposedDay": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "planPostponeTitle": "Postpone this plan day?",
+  "planPostponeMessage": "Readiness is low ({score}). The plan day stays queued: try a custom session or mobility today instead.",
+  "@planPostponeMessage": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "planPostponeCustom": "Custom session",
+  "planPostponeMobility": "Mobility",
+  "planDeviationsTitle": "Plan deviations",
+  "planDeviationSubstitute": "{exercise} replaced by {replacement}",
+  "@planDeviationSubstitute": {
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      },
+      "replacement": {
+        "type": "String"
+      }
+    }
+  },
+  "planDeviationSkip": "{exercise} skipped",
+  "@planDeviationSkip": {
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      }
+    }
+  },
+  "planDeviationSwap": "{exercise} swapped for {replacement}",
+  "@planDeviationSwap": {
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      },
+      "replacement": {
+        "type": "String"
+      }
+    }
+  },
+  "planDeviationReasonEquipment": "Equipment unavailable",
+  "planDeviationReasonSafety": "Safety",
+  "methodologyPlan": "Trainer plan",
+  "planCatalogEmpty": "No exercises match your search",
+  "planCatalogLoadFailed": "Failed to load the exercise catalog",
+  "planEmptyArea": "Empty",
+  "planMoveUp": "Move up",
+  "planMoveDown": "Move down",
+  "planArchivedSuccessfully": "Plan archived",
+  "planUnarchivedSuccessfully": "Plan restored",
+  "planImport": "Import plan",
+  "planImportedSuccessfully": "Plan imported",
+  "planImportFailed": "Failed to import plan",
+  "planShareFailed": "Failed to share plan"
 }

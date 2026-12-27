@@ -81,7 +81,9 @@ func setupHandlerDB(t *testing.T) *gorm.DB {
 			request TEXT, still_sore_muscles TEXT, "references" TEXT,
 			completed_at DATETIME, completed_in INTEGER,
 			created_at DATETIME, updated_at DATETIME,
-			user_id TEXT NOT NULL, parent_id TEXT, gym_id TEXT
+			user_id TEXT NOT NULL, parent_id TEXT, gym_id TEXT,
+			plan_id TEXT, plan_day_id TEXT, plan_snapshot TEXT,
+			plan_deviations TEXT, plan_choices TEXT
 		)`,
 		`CREATE TABLE routines (
 			id TEXT PRIMARY KEY DEFAULT (substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12)),
@@ -100,7 +102,7 @@ func setupHandlerDB(t *testing.T) *gorm.DB {
 			block_id TEXT NOT NULL, position INTEGER NOT NULL DEFAULT 0,
 			exercise_id TEXT NOT NULL, name TEXT NOT NULL,
 			duration INTEGER NOT NULL, reps INTEGER NOT NULL, weight_kg REAL NOT NULL,
-			modifiers TEXT, rest INTEGER NOT NULL, detail TEXT,
+			modifiers TEXT, rest INTEGER NOT NULL, detail TEXT, plan_slot_id TEXT,
 			created_at DATETIME, updated_at DATETIME
 		)`,
 		`CREATE TABLE partners (
@@ -109,6 +111,7 @@ func setupHandlerDB(t *testing.T) *gorm.DB {
 			UNIQUE (training_id, user_id)
 		)`,
 		`CREATE TABLE gyms (id TEXT PRIMARY KEY, user_id TEXT, name TEXT, equipment TEXT, modifier_variants TEXT, prompt TEXT, created_at DATETIME, updated_at DATETIME)`,
+		`CREATE TABLE plans (id TEXT PRIMARY KEY DEFAULT (substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12)), name TEXT NOT NULL, archived BOOLEAN NOT NULL DEFAULT 0, days TEXT NOT NULL, created_at DATETIME, updated_at DATETIME, user_id TEXT NOT NULL)`,
 		`CREATE TABLE trajectories (
 			id TEXT PRIMARY KEY DEFAULT (substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12)),
 			training_id TEXT, flow_session_id TEXT, request TEXT, error TEXT,
@@ -142,6 +145,10 @@ func setupHandlerDB(t *testing.T) *gorm.DB {
 		)`,
 		`CREATE TABLE shared_links (
 			token TEXT PRIMARY KEY, training_id TEXT NOT NULL UNIQUE, created_at DATETIME
+		)`,
+		`CREATE TABLE shared_plan_links (
+			token TEXT PRIMARY KEY, plan_id TEXT NOT NULL UNIQUE,
+			created_at DATETIME
 		)`,
 		`CREATE TABLE training_feedbacks (
 			id TEXT PRIMARY KEY DEFAULT (substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12)),
@@ -205,7 +212,7 @@ func setupHandlerKnowledge(t *testing.T) *gorm.DB {
 	if err != nil {
 		t.Fatalf("open knowledge db: %v", err)
 	}
-	if err := knowledge.AutoMigrate(&model.Exercise{}, &model.Modifier{}, &model.Methodology{}, &model.Goal{}, &model.Muscle{}, &model.Equipment{}, &model.ExerciseType{}, &model.ExerciseFlag{}); err != nil {
+	if err := knowledge.AutoMigrate(&model.Exercise{}, &model.Modifier{}, &model.Methodology{}, &model.Goal{}, &model.Muscle{}, &model.Equipment{}, &model.ExerciseType{}, &model.ExerciseFlag{}, &model.LoadClass{}); err != nil {
 		t.Fatalf("migrate knowledge: %v", err)
 	}
 	// The mapped-fact tables use Postgres array and vector types
