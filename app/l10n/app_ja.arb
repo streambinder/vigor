@@ -353,7 +353,7 @@
   "goalFlexibilityDescription": "ストレッチとモビリティで可動域を改善",
   "goalSports": "スポーツパフォーマンス",
   "goalSportsDescription": "パワーと俊敏性のトレーニングで運動能力を向上",
-  "thisWeek": "今週",
+  "lastSevenDays": "直近7日間",
   "trainingPlan": "トレーニングプラン",
   "sessionsPerWeek": "週あたりのセッション数",
   "sessionDuration": "セッション時間",

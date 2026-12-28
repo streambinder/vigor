@@ -1198,7 +1198,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Улучшите атлетические способности с силой и ловкостью';
 
   @override
-  String get thisWeek => 'Эта неделя';
+  String get lastSevenDays => 'Последние 7 дней';
 
   @override
   String get trainingPlan => 'План тренировок';

@@ -92,18 +92,17 @@ func sortedInts(in []int) []int {
 }
 
 func TestComputeCurrentWeek_MondayExternalCase(t *testing.T) {
-	// Davide's Monday case (spec acceptance case): an external
-	// STRENGTH_TRAINING on Monday, no Vigor training that day.
-	// Before the cycle: daysCompleted 0, Monday not completed.
-	// After: 1 training day, Monday completed and marked external.
+	// The Monday acceptance case: an external STRENGTH_TRAINING
+	// on Monday, no Vigor training that day. The day counts and
+	// is marked external.
 	db := setupWeeklyTargetDB(t)
 	userID := uuid.New()
-	weekStart := startOfWeek(time.Now())
-	monday := weekStart.Add(10 * time.Hour)
+	now := time.Date(2026, 12, 28, 10, 0, 0, 0, time.UTC) // Monday
+	monday := now.Add(-time.Hour)
 
 	insertWeeklyExternal(t, db, userID, "STRENGTH_TRAINING", monday, 45, nil)
 
-	week := computeCurrentWeek(userID, time.UTC, time.Now())
+	week := computeCurrentWeek(userID, time.UTC, now)
 	if week.DaysCompleted != 1 {
 		t.Fatalf("daysCompleted = %d, want 1", week.DaysCompleted)
 	}
@@ -124,20 +123,21 @@ func TestComputeCurrentWeek_MondayExternalCase(t *testing.T) {
 func TestComputeCurrentWeek_ExternalOnlyWeek(t *testing.T) {
 	db := setupWeeklyTargetDB(t)
 	userID := uuid.New()
-	weekStart := startOfWeek(time.Now())
+	now := time.Date(2026, 12, 28, 10, 0, 0, 0, time.UTC) // Monday
+	weekStart := rollingWeekStart(now)                    // Tuesday 22/12
 
 	insertWeeklyExternal(t, db, userID, "RUNNING", weekStart.Add(8*time.Hour), 30, nil)
 	insertWeeklyExternal(t, db, userID, "SWIMMING", weekStart.AddDate(0, 0, 2).Add(18*time.Hour), 60, nil)
 
-	week := computeCurrentWeek(userID, time.UTC, time.Now())
+	week := computeCurrentWeek(userID, time.UTC, now)
 	if week.DaysCompleted != 2 {
 		t.Fatalf("daysCompleted = %d, want 2", week.DaysCompleted)
 	}
-	if got := sortedInts(week.CompletedDays); len(got) != 2 || got[0] != 0 || got[1] != 2 {
-		t.Fatalf("completedDays = %v, want [0 2]", week.CompletedDays)
+	if got := sortedInts(week.CompletedDays); len(got) != 2 || got[0] != 1 || got[1] != 3 {
+		t.Fatalf("completedDays = %v, want [1 3] (Tuesday, Thursday)", week.CompletedDays)
 	}
-	if got := sortedInts(week.ExternalDays); len(got) != 2 || got[0] != 0 || got[1] != 2 {
-		t.Fatalf("externalDays = %v, want [0 2]", week.ExternalDays)
+	if got := sortedInts(week.ExternalDays); len(got) != 2 || got[0] != 1 || got[1] != 3 {
+		t.Fatalf("externalDays = %v, want [1 3]", week.ExternalDays)
 	}
 	if week.AvgDurationMins != 45 {
 		t.Fatalf("avgDurationMins = %d, want 45", week.AvgDurationMins)
@@ -147,21 +147,22 @@ func TestComputeCurrentWeek_ExternalOnlyWeek(t *testing.T) {
 func TestComputeCurrentWeek_MixedWeek(t *testing.T) {
 	db := setupWeeklyTargetDB(t)
 	userID := uuid.New()
-	weekStart := startOfWeek(time.Now())
+	now := time.Date(2026, 12, 28, 10, 0, 0, 0, time.UTC) // Monday
+	weekStart := rollingWeekStart(now)                    // Tuesday 22/12
 
 	insertWeeklyTraining(t, db, userID, "strength", 1800, weekStart.AddDate(0, 0, 1).Add(18*time.Hour))
 	insertWeeklyTraining(t, db, userID, "endurance", 1800, weekStart.AddDate(0, 0, 3).Add(18*time.Hour))
 	insertWeeklyExternal(t, db, userID, "RUNNING", weekStart.AddDate(0, 0, 4).Add(8*time.Hour), 30, nil)
 
-	week := computeCurrentWeek(userID, time.UTC, time.Now())
+	week := computeCurrentWeek(userID, time.UTC, now)
 	if week.DaysCompleted != 3 {
 		t.Fatalf("daysCompleted = %d, want 3", week.DaysCompleted)
 	}
-	if got := sortedInts(week.CompletedDays); len(got) != 3 || got[0] != 1 || got[1] != 3 || got[2] != 4 {
-		t.Fatalf("completedDays = %v, want [1 3 4]", week.CompletedDays)
+	if got := sortedInts(week.CompletedDays); len(got) != 3 || got[0] != 2 || got[1] != 4 || got[2] != 5 {
+		t.Fatalf("completedDays = %v, want [2 4 5]", week.CompletedDays)
 	}
-	if got := sortedInts(week.ExternalDays); len(got) != 1 || got[0] != 4 {
-		t.Fatalf("externalDays = %v, want [4]", week.ExternalDays)
+	if got := sortedInts(week.ExternalDays); len(got) != 1 || got[0] != 5 {
+		t.Fatalf("externalDays = %v, want [5]", week.ExternalDays)
 	}
 	if week.AvgDurationMins != 30 {
 		t.Fatalf("avgDurationMins = %d, want 30", week.AvgDurationMins)
@@ -177,12 +178,13 @@ func TestComputeCurrentWeek_MixedWeek(t *testing.T) {
 func TestComputeCurrentWeek_RecordedWalkCountsZero(t *testing.T) {
 	db := setupWeeklyTargetDB(t)
 	userID := uuid.New()
-	weekStart := startOfWeek(time.Now())
+	now := time.Date(2026, 12, 28, 10, 0, 0, 0, time.UTC) // Monday
+	weekStart := rollingWeekStart(now)                    // Tuesday 22/12
 
 	insertWeeklyExternal(t, db, userID, "WALKING", weekStart.Add(9*time.Hour), 40, nil)
 	insertWeeklyExternal(t, db, userID, "WALKING_TREADMILL", weekStart.AddDate(0, 0, 1).Add(9*time.Hour), 30, nil)
 
-	week := computeCurrentWeek(userID, time.UTC, time.Now())
+	week := computeCurrentWeek(userID, time.UTC, now)
 	if week.DaysCompleted != 0 {
 		t.Fatalf("daysCompleted = %d, want 0 (walks never count)", week.DaysCompleted)
 	}
@@ -203,13 +205,13 @@ func TestComputeCurrentWeek_RecordedWalkCountsZero(t *testing.T) {
 func TestComputeCurrentWeek_LinkedSessionNotCounted(t *testing.T) {
 	db := setupWeeklyTargetDB(t)
 	userID := uuid.New()
-	weekStart := startOfWeek(time.Now())
-	monday := weekStart.Add(10 * time.Hour)
+	now := time.Date(2026, 12, 28, 10, 0, 0, 0, time.UTC) // Monday
+	monday := now.Add(-time.Hour)
 
 	trainingID := insertWeeklyTraining(t, db, userID, "strength", 2700, monday)
 	insertWeeklyExternal(t, db, userID, "STRENGTH_TRAINING", monday, 45, &trainingID)
 
-	week := computeCurrentWeek(userID, time.UTC, time.Now())
+	week := computeCurrentWeek(userID, time.UTC, now)
 	if week.DaysCompleted != 1 {
 		t.Fatalf("daysCompleted = %d, want 1 (linked session counts once, as Vigor)", week.DaysCompleted)
 	}
@@ -221,12 +223,13 @@ func TestComputeCurrentWeek_LinkedSessionNotCounted(t *testing.T) {
 func TestComputeHistory_TwentyDayOldSession(t *testing.T) {
 	db := setupWeeklyTargetDB(t)
 	userID := uuid.New()
-	weekStart := startOfWeek(time.Now())
-	// Wednesday of the week starting 3 weeks ago: 19-21 days old.
+	now := time.Date(2026, 12, 28, 10, 0, 0, 0, time.UTC) // Monday
+	weekStart := rollingWeekStart(now)                    // Tuesday 22/12
+	// 19 days before today: inside the third history window.
 	sessionAt := weekStart.AddDate(0, 0, -21).AddDate(0, 0, 2).Add(8 * time.Hour)
 	insertWeeklyExternal(t, db, userID, "RUNNING", sessionAt, 30, nil)
 
-	history := computeHistory(userID, 1, time.UTC, time.Now())
+	history := computeHistory(userID, 1, time.UTC, now)
 	if len(history) != weeklyTargetHistoryWeeks {
 		t.Fatalf("history weeks = %d, want %d", len(history), weeklyTargetHistoryWeeks)
 	}
@@ -246,8 +249,9 @@ func TestComputeHistory_TwentyDayOldSession(t *testing.T) {
 func TestGetTrainingsCompleteCount_IncludesExternal(t *testing.T) {
 	db := setupWeeklyTargetDB(t)
 	userID := uuid.New()
-	weekStart := startOfWeek(time.Now())
-	monday := weekStart.Add(10 * time.Hour)
+	now := time.Date(2026, 12, 28, 10, 0, 0, 0, time.UTC) // Monday
+	weekStart := rollingWeekStart(now)                    // Tuesday 22/12
+	monday := now.Add(-time.Hour)
 
 	trainingID := insertWeeklyTraining(t, db, userID, "strength", 2700, monday)
 	insertWeeklyExternal(t, db, userID, "STRENGTH_TRAINING", monday, 45, &trainingID)

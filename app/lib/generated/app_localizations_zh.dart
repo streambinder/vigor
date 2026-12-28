@@ -1167,7 +1167,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get goalSportsDescription => '通过力量和敏捷训练提升运动能力';
 
   @override
-  String get thisWeek => '本周';
+  String get lastSevenDays => '最近7天';
 
   @override
   String get trainingPlan => '训练计划';

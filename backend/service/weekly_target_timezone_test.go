@@ -7,10 +7,12 @@ import (
 	"github.com/google/uuid"
 )
 
-// Cycle 019, R8: the week is computed in the user timezone. A session on
-// Sunday night UTC is Monday in Europe/Rome; a session on Monday morning
-// UTC is still Sunday in America/New_York. Monday 2026-12-14 is the
-// reference week (Davide's Monday case).
+// The rolling window is computed in the user timezone. A session
+// on Sunday night UTC is Monday in Europe/Rome; a session on
+// Monday morning UTC is still Sunday in America/New_York. The
+// window contains both days either way; the timezone decides
+// which local day the session belongs to. Monday 2026-12-14 is
+// the reference day.
 
 func TestComputeCurrentWeek_SundayNightIsMondayInRome(t *testing.T) {
 	db := setupWeeklyTargetDB(t)
@@ -32,10 +34,13 @@ func TestComputeCurrentWeek_SundayNightIsMondayInRome(t *testing.T) {
 		t.Fatalf("Rome completedDays = %v, want [0] (Monday)", week.CompletedDays)
 	}
 
-	// the same instant in UTC is still Sunday of the previous week
+	// the same instant in UTC is Sunday, still inside the window
 	weekUTC := computeCurrentWeek(userID, time.UTC, nowRome.In(time.UTC))
-	if weekUTC.DaysCompleted != 0 {
-		t.Fatalf("UTC daysCompleted = %d, want 0 (Sunday night UTC is last week)", weekUTC.DaysCompleted)
+	if weekUTC.DaysCompleted != 1 {
+		t.Fatalf("UTC daysCompleted = %d, want 1 (Sunday is in the window)", weekUTC.DaysCompleted)
+	}
+	if got := sortedInts(weekUTC.CompletedDays); len(got) != 1 || got[0] != 6 {
+		t.Fatalf("UTC completedDays = %v, want [6] (Sunday)", weekUTC.CompletedDays)
 	}
 }
 
@@ -52,13 +57,19 @@ func TestComputeCurrentWeek_MondayMorningIsSundayInNewYork(t *testing.T) {
 	nowNY := time.Date(2026, 12, 14, 10, 0, 0, 0, ny)
 
 	week := computeCurrentWeek(userID, ny, nowNY)
-	if week.DaysCompleted != 0 {
-		t.Fatalf("New York daysCompleted = %d, want 0 (Monday morning UTC is Sunday in New York)", week.DaysCompleted)
+	if week.DaysCompleted != 1 {
+		t.Fatalf("New York daysCompleted = %d, want 1 (Sunday is in the window)", week.DaysCompleted)
+	}
+	if got := sortedInts(week.CompletedDays); len(got) != 1 || got[0] != 6 {
+		t.Fatalf("New York completedDays = %v, want [6] (Sunday)", week.CompletedDays)
 	}
 
 	weekUTC := computeCurrentWeek(userID, time.UTC, nowNY.In(time.UTC))
 	if weekUTC.DaysCompleted != 1 {
-		t.Fatalf("UTC daysCompleted = %d, want 1 (Monday morning UTC is this week)", weekUTC.DaysCompleted)
+		t.Fatalf("UTC daysCompleted = %d, want 1 (Monday morning UTC is Monday)", weekUTC.DaysCompleted)
+	}
+	if got := sortedInts(weekUTC.CompletedDays); len(got) != 1 || got[0] != 0 {
+		t.Fatalf("UTC completedDays = %v, want [0] (Monday)", weekUTC.CompletedDays)
 	}
 }
 
@@ -90,14 +101,15 @@ func TestComputeHistory_WeekBoundaryInUserTimezone(t *testing.T) {
 	if err != nil {
 		t.Fatalf("load location: %v", err)
 	}
-	// Sunday 06/12 23:30 UTC = Monday 07/12 00:30 in Rome: last week, not this one
+	// Sunday 06/12 23:30 UTC = Monday 07/12 00:30 in Rome: the
+	// last day of the previous window, not the current one
 	insertWeeklyExternal(t, db, userID, "RUNNING",
 		time.Date(2026, 12, 6, 23, 30, 0, 0, time.UTC), 30, nil)
 	nowRome := time.Date(2026, 12, 14, 10, 0, 0, 0, rome)
 
 	week := computeCurrentWeek(userID, rome, nowRome)
 	if week.DaysCompleted != 0 {
-		t.Fatalf("Rome current week days = %d, want 0", week.DaysCompleted)
+		t.Fatalf("Rome current window days = %d, want 0", week.DaysCompleted)
 	}
 	history := computeHistory(userID, 1, rome, nowRome)
 	if len(history) != weeklyTargetHistoryWeeks {

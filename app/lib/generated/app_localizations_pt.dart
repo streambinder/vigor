@@ -1203,7 +1203,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Melhore a capacidade atlética com treino de potência e agilidade';
 
   @override
-  String get thisWeek => 'Esta Semana';
+  String get lastSevenDays => 'Últimos 7 dias';
 
   @override
   String get trainingPlan => 'Plano de Treino';

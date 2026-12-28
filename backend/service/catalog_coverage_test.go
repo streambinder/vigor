@@ -420,13 +420,13 @@ func TestProgressAndWeeklyTargetCoverage(t *testing.T) {
 	if got := parseMethodologyWeights(map[string]any{"a": 1.5, "b": "x"}); len(got) != 1 || got["a"] != 1.5 {
 		t.Fatalf("parseMethodologyWeights = %v", got)
 	}
-	monday := startOfWeek(time.Date(2026, 10, 7, 15, 0, 0, 0, time.UTC)) // Wednesday
-	if monday.Weekday() != time.Monday || monday.Day() != 5 {
-		t.Fatalf("startOfWeek Wed = %v", monday)
+	thursday := rollingWeekStart(time.Date(2026, 10, 7, 15, 0, 0, 0, time.UTC)) // Wednesday
+	if thursday.Weekday() != time.Thursday || thursday.Day() != 1 {
+		t.Fatalf("rollingWeekStart Wed = %v", thursday)
 	}
-	sunday := startOfWeek(time.Date(2026, 10, 11, 15, 0, 0, 0, time.UTC))
-	if sunday.Weekday() != time.Monday || sunday.Day() != 5 {
-		t.Fatalf("startOfWeek Sun = %v", sunday)
+	monday := rollingWeekStart(time.Date(2026, 10, 11, 15, 0, 0, 0, time.UTC)) // Sunday
+	if monday.Weekday() != time.Monday || monday.Day() != 5 {
+		t.Fatalf("rollingWeekStart Sun = %v", monday)
 	}
 
 	impact := CalculateMuscleImpact(userID, map[string]*model.Exercise{
