@@ -28,7 +28,7 @@ func TestNodeLoadExplicitProgramBullets(t *testing.T) {
 
 func TestNodeLoadRequestedProgramSection(t *testing.T) {
 	user := NodeLoadUser(
-		[]pipeline.SelectedExercise{}, map[string]string{}, map[string]bool{},
+		[]pipeline.SelectedExercise{}, map[string]string{}, map[string]bool{}, map[string]int{},
 		nil,
 		"medium", "high",
 		nil, nil, "", "",
@@ -43,7 +43,7 @@ func TestNodeLoadRequestedProgramSection(t *testing.T) {
 	}
 
 	plain := NodeLoadUser(
-		[]pipeline.SelectedExercise{}, map[string]string{}, map[string]bool{},
+		[]pipeline.SelectedExercise{}, map[string]string{}, map[string]bool{}, map[string]int{},
 		nil,
 		"medium", "high",
 		nil, nil, "", "",
@@ -60,7 +60,7 @@ func TestNodeLoadRequestedProgramSection(t *testing.T) {
 
 func TestNodeLoadTargetRoundsLine(t *testing.T) {
 	guided := NodeLoadUser(
-		[]pipeline.SelectedExercise{}, map[string]string{}, map[string]bool{},
+		[]pipeline.SelectedExercise{}, map[string]string{}, map[string]bool{}, map[string]int{},
 		nil,
 		"medium", "high",
 		nil, nil, "", "",
@@ -78,7 +78,7 @@ func TestNodeLoadTargetRoundsLine(t *testing.T) {
 	}
 
 	unguided := NodeLoadUser(
-		[]pipeline.SelectedExercise{}, map[string]string{}, map[string]bool{},
+		[]pipeline.SelectedExercise{}, map[string]string{}, map[string]bool{}, map[string]int{},
 		nil,
 		"medium", "high",
 		nil, nil, "", "",
@@ -134,7 +134,7 @@ func TestNodeLoadRestStepRule(t *testing.T) {
 func TestNodeLoadTargetsExact(t *testing.T) {
 	user := NodeLoadUser(
 		[]pipeline.SelectedExercise{{ExerciseID: "machine-press", Phase: "work"}},
-		map[string]string{}, map[string]bool{},
+		map[string]string{}, map[string]bool{}, map[string]int{},
 		[]pipeline.LoadTarget{{
 			ExerciseID: "machine-press", ClassID: "large_compound_machine",
 			Kind: "calibration", WeightKg: 28, Reps: 6,
@@ -157,5 +157,39 @@ func TestNodeLoadTargetsExact(t *testing.T) {
 	if !strings.Contains(system, "never invent a different load") ||
 		!strings.Contains(system, "calibration") {
 		t.Fatalf("load system prompt misses target rules: %q", system)
+	}
+}
+
+// Cycle 042: the load lines carry the declared difficulty and the
+// system prompt binds every exercise to its selected phase.
+func TestNodeLoadDifficultyAndPhaseBinding(t *testing.T) {
+	user := NodeLoadUser(
+		[]pipeline.SelectedExercise{
+			{ExerciseID: "advanced-pull", Phase: "work"},
+			{ExerciseID: "light-curl", Phase: "work"},
+			{ExerciseID: "neck-stretch", Phase: "cooldown"},
+		},
+		map[string]string{}, map[string]bool{},
+		map[string]int{"advanced-pull": 70, "light-curl": 25, "neck-stretch": 15},
+		nil, "medium", "high",
+		nil, nil, "", "",
+		nil, nil,
+		false, 25, "",
+		0, model.CountRange{}, model.CountRange{},
+	)
+	for _, line := range []string{
+		"- advanced-pull (work, d70)",
+		"- light-curl (work, d25)",
+		"- neck-stretch (cooldown, d15)",
+	} {
+		if !strings.Contains(user, line) {
+			t.Fatalf("load user prompt misses %q: %q", line, user)
+		}
+	}
+	system := NodeLoadSystem(
+		&model.Methodology{ID: "supersets", Description: "pairs"},
+		false, false, false)
+	if !strings.Contains(system, "Never move an exercise to a different phase") {
+		t.Fatalf("load system prompt misses the phase-binding rule: %q", system)
 	}
 }

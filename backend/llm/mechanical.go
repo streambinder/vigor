@@ -1263,17 +1263,32 @@ func poolIDSet(pool []model.Exercise) map[string]bool {
 	return set
 }
 
-// cleanupLoad removes invented and duplicated activities from the
-// load and drops blocks and routines left empty. An activity with
-// no dose (no reps and no duration) is unusable and goes too. It
-// records every removal and returns the usable work count: zero
-// usable work exercises is a loud failure, never a degraded
-// session returned in silence.
-func cleanupLoad(load pipeline.LoadProgramming, pools ...[]model.Exercise) (pipeline.LoadProgramming, []string, int) {
+// cleanupLoad removes invented, phase-migrated, and duplicated
+// activities from the load and drops blocks and routines left
+// empty. Invented means outside every pool. Phase migration is
+// the mobility leak: a mobility exercise the selection did not
+// place in work can never serve inside a work block, however
+// the load node re-emits it, while mobility work the selection
+// did place (mobility methodology, explicit program) stands.
+// An activity with no dose (no reps and no duration) is
+// unusable and goes too. It records every removal and returns
+// the usable work count: zero usable work exercises is a loud
+// failure, never a degraded session returned in silence.
+func cleanupLoad(load pipeline.LoadProgramming, selection pipeline.ExerciseSelection, pools ...[]model.Exercise) (pipeline.LoadProgramming, []string, int) {
 	known := make(map[string]bool)
+	mobility := make(map[string]bool)
 	for _, pool := range pools {
 		for _, ex := range pool {
 			known[ex.ID] = true
+			if ex.IsMobility {
+				mobility[ex.ID] = true
+			}
+		}
+	}
+	selectedWork := make(map[string]bool)
+	for _, selected := range selection.Exercises {
+		if selected.Phase == "work" {
+			selectedWork[selected.ExerciseID] = true
 		}
 	}
 	var notes []string
@@ -1288,6 +1303,8 @@ func cleanupLoad(load pipeline.LoadProgramming, pools ...[]model.Exercise) (pipe
 				switch {
 				case len(known) > 0 && !known[activity.ExerciseID]:
 					notes = append(notes, "removed invented activity "+activity.ExerciseID)
+				case routine.Type == "work" && mobility[activity.ExerciseID] && !selectedWork[activity.ExerciseID]:
+					notes = append(notes, "removed phase-migrated activity "+activity.ExerciseID)
 				case seen[activity.ExerciseID]:
 					notes = append(notes, "removed duplicate activity "+activity.ExerciseID)
 				case activity.Reps <= 0 && activity.Duration <= 0:

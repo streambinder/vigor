@@ -13,7 +13,7 @@ Output a JSON object with:
 - fact_ids: array of [FACTS] IDs you used (empty array if none)
 - summary: one-sentence plain-language description of the programming approach (e.g. "emphasizes weighted pushing movements with moderate volume and longer rest periods for strength"), written conversationally without technical jargon
 
-Produce one routine per phase present in the exercise list (warmup, work, cooldown). Routine type must be one of "warmup", "work", "cooldown" — never the methodology name.
+Produce one routine per phase present in the exercise list (warmup, work, cooldown). Routine type must be one of "warmup", "work", "cooldown" — never the methodology name. Never move an exercise to a different phase than the one listed beside it: a cooldown exercise never serves inside a work block.
 
 Rules:
 - Each activity: exactly one of reps or duration > 0, never both
@@ -50,6 +50,7 @@ Load targets:
     exercises []pipeline.SelectedExercise,
     exerciseModes map[string]string,
     weightedExercises map[string]bool,
+    exerciseDifficulty map[string]int,
     targets []pipeline.LoadTarget,
     volumeTarget string,
     intensityTarget string,
@@ -76,7 +77,7 @@ Duration: {%d duration %} minutes. Volume: {%s volumeTarget %}. Intensity: {%s i
 {% endif %}
 
 Exercises to program:
-{% for _, ex := range exercises %}{% code mode := exerciseModes[ex.ExerciseID] %}- {%s ex.ExerciseID %} ({%s ex.Phase %}{% if mode == "duration" %}, timer-only{% endif %}{% if mode == "reps" %}, reps-only{% endif %}{% if weightedExercises[ex.ExerciseID] %}, weighted{% endif %})
+{% for _, ex := range exercises %}{% code mode := exerciseModes[ex.ExerciseID] %}- {%s ex.ExerciseID %} ({%s ex.Phase %}, d{%d exerciseDifficulty[ex.ExerciseID] %}{% if mode == "duration" %}, timer-only{% endif %}{% if mode == "reps" %}, reps-only{% endif %}{% if weightedExercises[ex.ExerciseID] %}, weighted{% endif %})
 {% endfor %}
 
 {% if len(targets) > 0 %}

@@ -171,6 +171,29 @@ func TestExercisePatternVocabulary(t *testing.T) {
 	}
 }
 
+// TestStretchPatternDeclaresMobility guards the single eligibility
+// truth for stretch work (cycle 042): every Stretch-pattern record
+// declares is_mobility, so no stretch is selectable as work in a
+// methodology that does not admit mobility work. Dynamic
+// Mobility-pattern records keep their own declaration.
+func TestStretchPatternDeclaresMobility(t *testing.T) {
+	stretch := 0
+	for _, entry := range loadCatalogExercises(t) {
+		for _, pattern := range entry.MovementPattern {
+			if pattern != "Stretch" {
+				continue
+			}
+			stretch++
+			if !entry.IsMobility {
+				t.Errorf("exercise %s is Stretch-pattern but is_mobility is false", entry.ID)
+			}
+		}
+	}
+	if stretch == 0 {
+		t.Error("no Stretch-pattern exercise in catalog, want the stretch family present")
+	}
+}
+
 // TestMethodologyWorkRules guards the work rules the deterministic
 // program layer reads from the methodology record: which
 // methodologies admit cardio as work, and the compound rest floor
@@ -455,6 +478,7 @@ func TestMappedKnowledgeCore(t *testing.T) {
 		"weekly-volume-dose-response-fractional",
 		"superset-pairing-subgroup-effects",
 		"static-stretching-acute-performance",
+		"work-tier-coherence",
 	} {
 		if _, ok := byID[id]; !ok {
 			t.Errorf("ratified fact %s missing from the mapped core", id)
@@ -462,6 +486,13 @@ func TestMappedKnowledgeCore(t *testing.T) {
 	}
 	if got := byID["static-stretching-acute-performance"].Reference; got != "https://doi.org/10.1111/j.1600-0838.2012.01444.x" {
 		t.Errorf("Simic reference = %q", got)
+	}
+	// Cycle 042: the tier-coherence rule is pinned at selection,
+	// so it injects unconditionally inside the selection cap.
+	if coherence := byID["work-tier-coherence"]; !coherence.Pinned ||
+		coherence.PrimaryNode != "SELECT_EXERCISES" {
+		t.Errorf("work-tier-coherence = pinned %v primary %q, want pinned SELECT_EXERCISES",
+			coherence.Pinned, coherence.PrimaryNode)
 	}
 
 	contexts := 0

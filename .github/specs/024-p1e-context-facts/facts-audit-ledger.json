@@ -2854,6 +2854,13 @@
       "reason": "Ratified addition, source-checked before authoring.",
       "primary_node": "TARGET_MUSCLES",
       "secondary_nodes": ["PROGRAM_LOAD", "PICK_STRATEGY"]
+    },
+    {
+      "fact_id": "work-tier-coherence",
+      "reference": "https://doi.org/10.1007/s40279-022-01784-y",
+      "reason": "Cycle 042 addition, derived selection rule from the proximity-to-failure reference.",
+      "primary_node": "SELECT_EXERCISES",
+      "secondary_nodes": ["PROGRAM_LOAD"]
     }
   ]
 }
