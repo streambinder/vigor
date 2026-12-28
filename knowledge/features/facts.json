@@ -908,16 +908,16 @@
     "reference": "https://doi.org/10.1111/cpf.12622",
     "area": "mobility",
     "tags": ["loaded-stretching", "hypertrophy", "flexibility"],
-    "content": "Passive low-intensity stretching does not induce muscle hypertrophy. Loaded stretching or stretching between resistance training sets may promote growth when sufficient tensile strain is applied. Animal models show sarcomere addition under loaded stretch.",
+    "content": "Passive low-intensity stretching does not appear to induce muscle hypertrophy. Loaded stretching or stretching between resistance training sets may promote growth when sufficient tensile strain is applied, but the human evidence is limited.",
     "primary_node": "SELECT_POSES",
     "secondary_nodes": ["SELECT_EXERCISES"],
     "applicability": [
       "mobility goal with hypertrophy interest",
       "loaded stretch available"
     ],
-    "evidence_level": "meta_analysis",
+    "evidence_level": "review",
     "population": "adults in stretching trials",
-    "limits": "Passive low-intensity stretching alone does not induce hypertrophy.",
+    "limits": "Passive low-intensity stretching alone does not induce hypertrophy; loaded-stretch evidence is limited.",
     "pinned": false
   },
   {
@@ -925,13 +925,13 @@
     "reference": "https://doi.org/10.1002/jor.24043",
     "area": "injury",
     "tags": ["ACL", "injury-prevention", "neuromuscular"],
-    "content": "Neuromuscular training programs reduce ACL injury risk by 50% overall and by 67% for non-contact ACL injuries in female athletes. Programs should include plyometrics, balance, and strength components for maximum protective effect.",
+    "content": "Neuromuscular training programs reduce ACL injury risk by 50% overall in athletes and by 67% for non-contact ACL injuries in female athletes.",
     "primary_node": "CHECK_CONSTRAINTS",
     "secondary_nodes": ["SELECT_EXERCISES"],
     "applicability": ["female athlete user", "knee-injury prevention goal"],
     "evidence_level": "meta_analysis",
-    "population": "female athletes",
-    "limits": "Programme includes plyometrics, balance and strength; risk reduction is not elimination.",
+    "population": "athletes, mostly female in the underlying meta-analyses",
+    "limits": "Risk reduction is not elimination; data are insufficient for male athletes.",
     "pinned": false
   },
   {
@@ -971,7 +971,7 @@
     "primary_node": "PICK_STRATEGY",
     "secondary_nodes": ["DERIVE_PARAMS"],
     "applicability": ["same-day cardio and strength", "interference concern"],
-    "evidence_level": "meta_analysis",
+    "evidence_level": "review",
     "population": "adults in concurrent-training trials",
     "limits": "Effect depends on status, order and modality, not combination alone.",
     "pinned": false
@@ -1013,12 +1013,12 @@
     "reference": "https://doi.org/10.1007/s40279-013-0071-8",
     "area": "recovery",
     "tags": ["HRV", "RMSSD", "recovery", "autonomic"],
-    "content": "Heart rate variability has no universal cutoff: a low RMSSD reading alone is not a recovery verdict. Track HRV against your own longitudinal baseline, since both rises and falls can signal adaptation or fatigue depending on the individual.",
+    "content": "Heart rate variability has no universal cutoff: a single vagal HRV reading alone is not a recovery verdict. Track HRV against your own longitudinal baseline, since both rises and falls can signal adaptation or fatigue depending on the individual.",
     "primary_node": "ANALYZE_RECOVERY",
     "secondary_nodes": ["REVIEW_HISTORY"],
     "applicability": ["HRV data available", "readiness decision"],
     "evidence_level": "review",
-    "population": "athletes and trained adults",
+    "population": "elite endurance athletes",
     "limits": "Track against individual longitudinal baseline; rises and falls both need context."
   },
   {
@@ -1030,7 +1030,7 @@
     "primary_node": "ANALYZE_RECOVERY",
     "secondary_nodes": ["PROGRAM_LOAD"],
     "applicability": ["short or poor sleep reported", "hard session planned"],
-    "evidence_level": "systematic_review",
+    "evidence_level": "review",
     "population": "adults and athletes",
     "limits": "Strength, power and endurance impaired; adjust load rather than only advising sleep.",
     "pinned": false
@@ -1057,16 +1057,13 @@
     "reference": "https://doi.org/10.1007/s00421-017-3725-7",
     "area": "recovery",
     "tags": ["DOMS", "fatigue", "external-load"],
-    "content": "After resistance training, especially to failure or with unfamiliar or eccentric work, neuromuscular performance can remain depressed for 24-48 hours. Avoid training the same muscle group hard again within this window.",
+    "content": "After resistance training to failure, neuromuscular performance recovery can remain slowed for 24-48 hours compared with the same volume stopped short of failure. Avoid training the same muscle group hard again within this window after failure work.",
     "primary_node": "ANALYZE_RECOVERY",
     "secondary_nodes": ["TARGET_MUSCLES", "PICK_STRATEGY"],
-    "applicability": [
-      "same muscle trained recently",
-      "failure or eccentric work done"
-    ],
-    "evidence_level": "meta_analysis",
-    "population": "adults after resistance training",
-    "limits": "Performance can stay depressed 24-48 hours after unfamiliar or failure work.",
+    "applicability": ["same muscle trained recently", "failure work done"],
+    "evidence_level": "randomized_trial",
+    "population": "resistance-trained men",
+    "limits": "Failure slowed recovery up to 24-48 hours versus volume-matched non-failure work.",
     "pinned": true
   },
   {
@@ -1074,12 +1071,12 @@
     "reference": "https://doi.org/10.1249/mss.0000000000003671",
     "area": "recovery",
     "tags": ["HRV", "training-load", "monitoring"],
-    "content": "Heart rate variability-guided training does not outperform fixed race-pace or heart-rate prescription: all approaches improved VO2max, economy and time-trial performance equally over six weeks. HRV-guided prescription only reduced between-athlete response variation.",
+    "content": "Heart rate variability-guided training does not outperform fixed race-pace or heart-rate prescription: all approaches improved VO2max, economy and time-trial performance over six weeks. Race-pace prescription had the lowest time-trial response variation; HRV guidance had lower variation in VO2max and second ventilatory threshold speed.",
     "primary_node": "ANALYZE_RECOVERY",
     "secondary_nodes": ["PICK_STRATEGY"],
     "applicability": ["endurance goal", "HRV-guided plan considered"],
     "evidence_level": "randomized_trial",
-    "population": "endurance-trained adults",
+    "population": "recreational distance runners",
     "limits": "HRV guidance did not outperform fixed prescription in this comparison.",
     "pinned": false
   },
@@ -1088,13 +1085,13 @@
     "reference": "https://doi.org/10.1007/s42978-020-00092-z",
     "area": "programming",
     "tags": ["supersets", "strength", "1RM", "hypertrophy", "trade-off"],
-    "content": "Agonist-antagonist supersets produce equivalent hypertrophy to traditional sets but attenuate maximal strength gains: bench 1RM increased ~7.8% with traditional sets vs ~0% with supersets over 8 weeks. Supersets are time-efficient and superior for muscular endurance, but are not the optimal choice when 1RM strength is the primary goal.",
+    "content": "In an 8-week low-load elastic-band trial to failure, agonist-antagonist supersets produced similar arm hypertrophy to traditional sets but no significant bench press 1RM increase, while traditional sets gained about 7.8%. Supersets enhanced muscular endurance in that protocol, but low-load supersets are not the optimal choice when 1RM strength is the primary goal.",
     "primary_node": "PICK_STRATEGY",
     "secondary_nodes": ["PROGRAM_LOAD"],
     "applicability": ["maximal strength goal", "supersets considered"],
     "evidence_level": "randomized_trial",
-    "population": "trained adults",
-    "limits": "Hypertrophy equivalent; bench 1RM gains attenuated versus traditional sets.",
+    "population": "young athletes in a low-load elastic-band trial",
+    "limits": "Low-load supersets to failure studied; hypertrophy similar, bench 1RM gains attenuated versus traditional sets.",
     "pinned": false
   },
   {
@@ -1110,7 +1107,7 @@
       "setting proximity to failure"
     ],
     "evidence_level": "randomized_trial",
-    "population": "trained adults",
+    "population": "untrained men",
     "limits": "Failure helps at 30 percent 1RM, adds nothing at 80 percent 1RM.",
     "pinned": false
   },
@@ -1159,12 +1156,12 @@
     "reference": "https://doi.org/10.3389/fspor.2024.1507957",
     "area": "conditioning",
     "tags": ["VO2max", "intervals", "HIIT", "endurance", "protocol"],
-    "content": "4 x 3-minute intervals at 95% vVO2max produce about 63% more time above 90% VO2max than 24 x 30-second sprints at 100% intensity, at the same session duration. Longer intervals (3-4 min) are superior to short sprints for VO2max development.",
+    "content": "4 x 3-minute intervals at 95% vVO2max produced about 63% more time above 90% VO2max than 24 x 30-second intervals at 100% vVO2max. Longer intervals (3-4 min) accumulate more time above 90% VO2max than short intervals in this comparison.",
     "primary_node": "PROGRAM_LOAD",
     "secondary_nodes": ["PICK_STRATEGY"],
     "applicability": ["HIIT methodology", "VO2max goal"],
     "evidence_level": "randomized_trial",
-    "population": "trained endurance adults",
+    "population": "highly trained middle-distance runners",
     "limits": "4 x 3-minute intervals at 95 percent vVO2max studied.",
     "pinned": false
   },
@@ -1179,13 +1176,13 @@
       "strength",
       "flexibility"
     ],
-    "content": "Adding a post-stretch activation (PSA) contraction of the target muscle after PNF stretching eliminates the typical ~4-5% acute strength deficit that PNF alone causes, while fully preserving ROM gains. Protocol: 4 x 30s PNF contract-relax followed by a brief target-muscle activation contraction. Use this sequence when mobility work precedes performance training.",
+    "content": "Adding post-stretch activation after PNF stretching preserved plantar-flexor torque while ROM gains were maintained, whereas PNF alone reduced MVIC peak torque by about 4%. Protocol studied: 4 x 30s PNF stretching followed by two sets of three fast ground-contact exercises. Use this sequence when mobility work precedes performance training.",
     "primary_node": "SELECT_POSES",
     "secondary_nodes": ["PROGRAM_FLOW"],
     "applicability": ["PNF stretching selected", "strength work follows"],
     "evidence_level": "randomized_trial",
-    "population": "adults in PNF trials",
-    "limits": "Post-stretch activation removes the typical acute strength deficit.",
+    "population": "physically active males, plantar flexors",
+    "limits": "Single-session plantar-flexor study; post-stretch activation prevented the acute torque drop.",
     "pinned": false
   },
   {
@@ -1193,13 +1190,13 @@
     "reference": "https://doi.org/10.1519/JSC.0000000000004258",
     "area": "programming",
     "tags": ["exercise variation", "exercise selection", "hypertrophy"],
-    "content": "Systematic review: varying resistance exercises does not produce superior hypertrophy or strength versus a fixed, well-chosen selection. If exercises are varied, vary systematically to target different muscle regions; random session-to-session rotation can blunt some gains.",
+    "content": "Systematic review: some systematic exercise variation seems to enhance regional hypertrophy and maximize dynamic strength, whereas excessive random variation may compromise gains. Vary exercises systematically to target different muscle regions; avoid redundant exercises and high-frequency random rotation.",
     "primary_node": "SELECT_EXERCISES",
     "secondary_nodes": ["REVIEW_HISTORY"],
     "applicability": ["changing exercises for novelty", "progress tracking"],
     "evidence_level": "systematic_review",
-    "population": "adults in variation studies",
-    "limits": "Fixed well-chosen selection matches varied selection for hypertrophy and strength.",
+    "population": "young men in variation studies",
+    "limits": "Systematic variation can help regional gains; excessive random rotation may hinder adaptations.",
     "pinned": false
   },
   {
@@ -1211,7 +1208,7 @@
     "primary_node": "REVIEW_HISTORY",
     "secondary_nodes": ["DERIVE_PARAMS", "PICK_STRATEGY"],
     "applicability": ["busy period", "maintenance goal"],
-    "evidence_level": "meta_analysis",
+    "evidence_level": "review",
     "population": "younger and older adults in maintenance studies",
     "limits": "One weekly session and one set per exercise can maintain size and strength if intensity holds.",
     "pinned": true
@@ -1227,7 +1224,7 @@
     "applicability": ["pregnant user", "resistance training considered"],
     "evidence_level": "meta_analysis",
     "population": "47,619 pregnant participants across 50 studies",
-    "limits": "Lower odds of gestational hypertension and diabetes; obstetric guidance still governs.",
+    "limits": "Lower odds of gestational hypertension and diabetes; 90 percent of studies were multicomponent with low-to-moderate resistance dosage, and obstetric guidance still governs.",
     "pinned": false
   },
   {
@@ -1273,13 +1270,13 @@
       "endurance",
       "training-load"
     ],
-    "content": "Elite endurance athletes typically accumulate about 80% of training time at low intensity below the first lactate threshold. Best practice limits high-intensity sessions to two or three per week, with most volume kept easy.",
+    "content": "Elite endurance athletes typically perform about 80% of training sessions at low intensity below about 2 mM blood lactate, with about 20% dominated by high-intensity work. Keep most volume easy and limit high-intensity sessions.",
     "primary_node": "PICK_STRATEGY",
     "secondary_nodes": ["DERIVE_PARAMS"],
     "applicability": ["endurance goal", "weekly intensity balance"],
-    "evidence_level": "cohort",
+    "evidence_level": "review",
     "population": "elite endurance athletes",
-    "limits": "About 80 percent low intensity; high-intensity sessions limited to two or three weekly.",
+    "limits": "About 80 percent of sessions are low intensity in descriptive elite-athlete studies.",
     "pinned": false
   },
   {
@@ -1287,13 +1284,13 @@
     "reference": "https://doi.org/10.1007/s40279-015-0365-0",
     "area": "conditioning",
     "tags": ["HIIT", "VO2max", "MICT", "meta-analysis"],
-    "content": "Meta-analysis of controlled trials: HIIT raised VO2max by about 5.5 mL/kg/min versus no-exercise controls, slightly more than continuous endurance training (about 4.9). Intensity, not just volume, drives aerobic adaptation.",
+    "content": "Meta-analysis of controlled trials: HIIT raised VO2max by about 5.5 mL/kg/min versus no-exercise controls, with a possibly small additional benefit over continuous endurance training. Intensity, not just volume, drives aerobic adaptation.",
     "primary_node": "PICK_STRATEGY",
     "secondary_nodes": ["DERIVE_PARAMS"],
     "applicability": ["aerobic fitness goal", "short session"],
     "evidence_level": "meta_analysis",
     "population": "adults in HIIT trials",
-    "limits": "VO2max gain slightly above continuous training; intensity drives adaptation.",
+    "limits": "VO2max benefit over continuous training is possibly small; baseline fitness and duration modify gains.",
     "pinned": false
   },
   {
@@ -1323,7 +1320,7 @@
       "plyometrics",
       "endurance"
     ],
-    "content": "Heavy weight training and explosive or plyometric training both improve running economy in endurance athletes. Benefits grow with program length: improvement is already measurable after 6-8 weeks and larger after longer programs.",
+    "content": "Heavy weight training and explosive or plyometric training both improve running economy in endurance athletes. Benefits appear within a few weeks, and longer programs seem necessary for the largest improvement.",
     "primary_node": "PICK_STRATEGY",
     "secondary_nodes": ["SELECT_EXERCISES"],
     "applicability": ["runner user", "endurance plus strength goal"],
