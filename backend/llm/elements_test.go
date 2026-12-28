@@ -835,3 +835,133 @@ func TestResolveEquipmentAmbiguousAndFinisher(t *testing.T) {
 		t.Errorf("pins = %+v, want the finisher pinned", resolution.pins)
 	}
 }
+
+// TestConflictSentenceSemantics proves the cycle 041 rendering:
+// an exclusion stays out in the user's own words, the hard
+// floor carries no internal reason, and a filter win never
+// renders as presence.
+func TestConflictSentenceSemantics(t *testing.T) {
+	exclusion := conflictSentence(pipeline.ConflictRecord{
+		Element: "Barbell Wrist Curl", Mention: "curl per i polsi", Kind: "exclusion",
+		Opponent: "coverage reservation", Winner: "prompt",
+	}, "italian")
+	if !strings.Contains(exclusion, "curl per i polsi resta fuori") ||
+		strings.Contains(exclusion, "resta in sessione") {
+		t.Errorf("exclusion sentence = %q, want stays-out in the user's words", exclusion)
+	}
+
+	hardFloor := conflictSentence(pipeline.ConflictRecord{
+		Element: "warmup", Kind: "exercise", Opponent: "catalog", Winner: "hard_floor",
+		Reason: "not in the catalog, blocked by the hard floor",
+	}, "italian")
+	if strings.Contains(hardFloor, "hard floor") || strings.Contains(hardFloor, "not in the catalog") {
+		t.Errorf("hard floor sentence leaks the internal reason: %q", hardFloor)
+	}
+	if !strings.Contains(hardFloor, "non è disponibile") {
+		t.Errorf("hard floor sentence = %q, want the localized absence", hardFloor)
+	}
+
+	filterWin := conflictSentence(pipeline.ConflictRecord{
+		Element: "Stationary Bike Walk", Mention: "cyclette", Kind: "opener",
+		Opponent: "explicit-program", Winner: "filter",
+	}, "italian")
+	if strings.Contains(filterWin, "resta in sessione") {
+		t.Errorf("filter-win sentence = %q, want no presence claim", filterWin)
+	}
+
+	demoted := conflictSentence(pipeline.ConflictRecord{
+		Element: "Stationary Bike Walk", Mention: "cyclette", Kind: "opener",
+		Opponent: "higher-rank element", Winner: "filter",
+	}, "italian")
+	if !strings.Contains(demoted, "resta in sessione come esercizio") {
+		t.Errorf("demoted opener sentence = %q", demoted)
+	}
+}
+
+// TestReconcileConflictsForCopy proves presence records survive
+// only when the final program contains the exercise or muscle,
+// while absence records stand.
+func TestReconcileConflictsForCopy(t *testing.T) {
+	load := pipeline.LoadProgramming{Routines: []pipeline.ProgrammedRoutine{{
+		Type: "work",
+		Blocks: []pipeline.ProgrammedBlock{
+			{Repeats: 3, Activities: []pipeline.ProgrammedActivity{{ExerciseID: "push-up", Reps: 10}}},
+		},
+	}}}
+	byID := map[string]model.Exercise{
+		"push-up": {ID: "push-up", PrimaryMuscles: []string{"chest"}},
+	}
+	records := []pipeline.ConflictRecord{
+		{Element: "Push-Up", Kind: "exercise", Opponent: "selection", Winner: "prompt", ExerciseID: "push-up"},
+		{Element: "Barbell Row", Kind: "exercise", Opponent: "load", Winner: "prompt", ExerciseID: "barbell-row"},
+		{Element: "chest", Kind: "muscle", Muscle: "chest", Opponent: "recovery", Winner: "prompt"},
+		{Element: "legs", Kind: "muscle", Muscle: "legs", Opponent: "recovery", Winner: "prompt"},
+		{Element: "Barbell Wrist Curl", Kind: "exclusion", Opponent: "coverage reservation", Winner: "prompt"},
+		{Element: "supersets", Kind: "methodology", Opponent: "duration budget", Winner: "prompt"},
+		{Element: "strength", Kind: "methodology", Opponent: "duration budget", Winner: "prompt"},
+	}
+	kept := reconcileConflictsForCopy(records, load, byID, "supersets")
+	var elements []string
+	for _, record := range kept {
+		elements = append(elements, record.Element)
+	}
+	want := "Push-Up,chest,Barbell Wrist Curl,supersets"
+	if strings.Join(elements, ",") != want {
+		t.Errorf("kept = %v, want %s", elements, want)
+	}
+}
+
+// TestElementContextExclusionMuscleOnly proves a named-exercise
+// exclusion records no coverage-reservation presence claim,
+// while a muscle-only exclusion still does.
+func TestElementContextExclusionMuscleOnly(t *testing.T) {
+	req := TrainingGenerationRequest{}
+	resolution := elementResolution{elements: []pipeline.ExplicitElement{
+		{Kind: "exclusion", Name: "Barbell Wrist Curl", ExerciseID: "barbell-wrist-curl", Muscle: "arms"},
+		{Kind: "exclusion", Name: "legs", Muscle: "legs"},
+	}}
+	records := elementContextConflicts(req, resolution)
+	if len(records) != 1 || records[0].Element != "legs" {
+		t.Errorf("context records = %+v, want only the muscle-only exclusion", records)
+	}
+}
+
+// TestSameRankExclusionBansPin proves today's exclusion beats
+// today's ask for the same exercise, aligning resolution with
+// the gate; a higher-rank pin still outranks a gym exclusion.
+func TestSameRankExclusionBansPin(t *testing.T) {
+	pool := []model.Exercise{{ID: "push-up", Name: "Push-Up", PrimaryMuscles: []string{"chest"}}}
+	req := TrainingGenerationRequest{WorkExercises: pool}
+
+	resolution := resolveElements([]pipeline.ExplicitElement{
+		{Kind: "exercise", Name: "Push-Up", ExerciseID: "push-up", Source: "request", Rank: 2, Matched: true},
+		{Kind: "exclusion", Name: "Push-Up", ExerciseID: "push-up", Source: "request", Rank: 2, Matched: true},
+	}, req, false)
+	if len(resolution.pins) != 0 {
+		t.Errorf("same-rank pins = %+v, want the exclusion to ban the pin", resolution.pins)
+	}
+
+	resolution = resolveElements([]pipeline.ExplicitElement{
+		{Kind: "exercise", Name: "Push-Up", ExerciseID: "push-up", Source: "request", Rank: 2, Matched: true},
+		{Kind: "exclusion", Name: "Push-Up", ExerciseID: "push-up", Source: "gym", Rank: 1, Matched: true},
+	}, req, false)
+	if len(resolution.pins) != 1 {
+		t.Errorf("higher-rank pins = %+v, want the pin to stand", resolution.pins)
+	}
+}
+
+// TestDerivedMuscleExcludedNeverJoins proves a derived muscle
+// the user excluded as a muscle does not join as an ask.
+func TestDerivedMuscleExcludedNeverJoins(t *testing.T) {
+	req := TrainingGenerationRequest{Derived: &pipeline.DerivedParams{
+		Elements: []pipeline.ExplicitElement{
+			{Kind: "exclusion", Name: "legs", Muscle: "legs", Source: "request", Rank: 2},
+		},
+		Muscles: []string{"legs", "chest"},
+	}}
+	for _, element := range derivedElements(req) {
+		if element.Kind == "muscle" && element.Muscle == "legs" {
+			t.Errorf("derived elements = %+v, want no legs ask", derivedElements(req))
+		}
+	}
+}

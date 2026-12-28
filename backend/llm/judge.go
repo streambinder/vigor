@@ -86,6 +86,13 @@ type JudgeInput struct {
 	// declares in its knowledge record. Zero declares no step
 	// and the gate checks nothing.
 	RestStepSeconds int
+	// ActivitiesPerBlock and BlockRepeats are the block shape
+	// ranges the chosen methodology declares in its knowledge
+	// record (cycle 041), extracted like the rest step. A zero
+	// range declares no fixed shape and the gate checks
+	// nothing for it.
+	ActivitiesPerBlock model.CountRange
+	BlockRepeats       model.CountRange
 	// SelectionSummary is the selection step summary: why the
 	// program substitutes or drops an element. It grounds copy
 	// claims about a missing element, which the program alone
@@ -158,7 +165,13 @@ func (in JudgeInput) pinnedExercises() map[string]pipeline.ExplicitElement {
 	pins := make(map[string]pipeline.ExplicitElement)
 	for _, element := range in.Elements {
 		if (element.Kind == "opener" || element.Kind == "exercise" || element.Kind == "finisher") && element.ExerciseID != "" {
-			pins[element.ExerciseID] = element
+			// the same exercise asked at two ranks (today's
+			// opener pick inside the gym opener rule) keeps
+			// the higher-rank element: its minutes are the
+			// explicit ask the gate verifies (cycle 041).
+			if existing, known := pins[element.ExerciseID]; !known || element.Rank > existing.Rank {
+				pins[element.ExerciseID] = element
+			}
 		}
 	}
 	return pins
@@ -404,6 +417,122 @@ func DeterministicGate(in JudgeInput) GateResult {
 							activity.ExerciseID, interval, in.MinCompoundRestSeconds))
 					}
 				}
+			}
+		}
+	}
+
+	// Block shape: every work block stays inside the activity
+	// count and repeat ranges the methodology declares in its
+	// knowledge record (cycle 041). The load node emits free
+	// JSON and the duration scalers move repeats after it, so
+	// the gate is the first path that reads the declared shape
+	// against the finished program; a violation routes to the
+	// loop-back correction instead of serving. A block holding
+	// only pinned activities (an opener or finisher the user
+	// asked for) is exempt: the pin outranks the shape, the
+	// same exemption the contraindication check gives it. An
+	// explicit program is literal and exempt.
+	if !in.ExplicitProgram && (in.ActivitiesPerBlock.Max > 0 || in.BlockRepeats.Max > 0) {
+		for _, routine := range in.Training.Routines {
+			if routine.Type != "work" {
+				continue
+			}
+			for _, block := range routine.Blocks {
+				pinnedOnly := len(block.Activities) > 0
+				for _, activity := range block.Activities {
+					if _, pinned := pins[activity.ExerciseID]; !pinned {
+						pinnedOnly = false
+						break
+					}
+				}
+				if pinnedOnly {
+					continue
+				}
+				if in.ActivitiesPerBlock.Max > 0 &&
+					(len(block.Activities) < in.ActivitiesPerBlock.Min ||
+						len(block.Activities) > in.ActivitiesPerBlock.Max) {
+					violate(fmt.Sprintf(
+						"block shape: work block holds %d activities, outside the declared %d-%d per block",
+						len(block.Activities), in.ActivitiesPerBlock.Min, in.ActivitiesPerBlock.Max))
+				}
+				if in.BlockRepeats.Max > 0 &&
+					(block.Repeats < in.BlockRepeats.Min || block.Repeats > in.BlockRepeats.Max) {
+					violate(fmt.Sprintf(
+						"block shape: work block repeats %d times, outside the declared %d-%d repeats",
+						block.Repeats, in.BlockRepeats.Min, in.BlockRepeats.Max))
+				}
+			}
+		}
+	}
+	// Pin presence: an exercise the user explicitly asked for
+	// is in the finished program, and an opener pin opens the
+	// work routine at its asked minutes (cycle 041). The DAG
+	// enforces both, so a miss here is a post-DAG loss; it
+	// routes to correction instead of serving a session whose
+	// copy claims work it does not contain. An explicit
+	// program carries its own movements and is exempt.
+	if !in.ExplicitProgram {
+		// a pin that already lost on the record (hard floor with
+		// substitution, higher-rank ban) is absent by design and
+		// recorded; a demoted second opener stays present as a
+		// named exercise, so only its position claim is exempt.
+		lostPin := make(map[string]bool)
+		demotedOpener := make(map[string]bool)
+		for _, record := range in.Conflicts {
+			if record.Winner == "hard_floor" ||
+				(record.Opponent == "higher-rank element" && record.Winner != "filter") {
+				lostPin[record.Element] = true
+			}
+			if record.Opponent == "higher-rank element" && record.Winner == "filter" &&
+				record.ExerciseID != "" {
+				demotedOpener[record.ExerciseID] = true
+			}
+		}
+		for exerciseID, element := range pins {
+			if lostPin[element.Name] {
+				continue
+			}
+			found := false
+			for _, routine := range in.Training.Routines {
+				if routine.Type != "work" {
+					continue
+				}
+				for _, block := range routine.Blocks {
+					for _, activity := range block.Activities {
+						if activity.ExerciseID == exerciseID {
+							found = true
+						}
+					}
+				}
+			}
+			if !found {
+				violate(fmt.Sprintf(
+					"pin presence: explicitly asked exercise %s (%s) is absent from the work program",
+					exerciseID, element.Kind))
+				continue
+			}
+			if element.Kind != "opener" || demotedOpener[exerciseID] {
+				continue
+			}
+			seconds := element.Minutes * 60
+			if seconds <= 0 {
+				seconds = 300
+			}
+			opens := false
+			for _, routine := range in.Training.Routines {
+				if routine.Type != "work" || len(routine.Blocks) == 0 {
+					continue
+				}
+				first := routine.Blocks[0]
+				opens = first.Repeats == 1 && len(first.Activities) == 1 &&
+					first.Activities[0].ExerciseID == exerciseID &&
+					first.Activities[0].Duration == seconds
+				break
+			}
+			if !opens {
+				violate(fmt.Sprintf(
+					"pin presence: opener %s does not open the work program alone at %d minutes",
+					exerciseID, seconds/60))
 			}
 		}
 	}

@@ -154,11 +154,27 @@ func derivedElements(req TrainingGenerationRequest) []pipeline.ExplicitElement {
 		return nil
 	}
 	elements := append([]pipeline.ExplicitElement{}, req.Derived.Elements...)
+	// a derived muscle the user excluded as a muscle never
+	// joins as an ask (cycle 041): the derivation battery can
+	// name a muscle from its exclusion context, and joining it
+	// records a presence claim for work the user banned. A
+	// named-exercise exclusion bans the exercise, not its
+	// muscle, so only muscle-only exclusions contradict.
+	excludedMuscles := make(map[string]bool)
+	for _, element := range elements {
+		if element.Kind == "exclusion" && element.ExerciseID == "" &&
+			element.EquipmentID == "" && element.Pattern == "" && element.Muscle != "" {
+			excludedMuscles[element.Muscle] = true
+		}
+	}
 	have := make(map[string]bool, len(elements))
 	for _, element := range elements {
 		have[element.Kind+":"+element.Name+":"+element.Source] = true
 	}
 	for _, muscle := range req.Derived.Muscles {
+		if excludedMuscles[muscle] {
+			continue
+		}
 		if !have["muscle:"+muscle+":request"] {
 			elements = append(elements, pipeline.ExplicitElement{
 				Kind: "muscle", Name: muscle, Muscle: muscle, Source: "request", Rank: rankRequest,
@@ -262,6 +278,9 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 	}
 	pinned := make(map[string]bool)
 	openerPinned := false
+	openerRank := 0
+	openerExerciseID := ""
+	absorbedOpeners := make(map[string]bool)
 	for _, element := range elements {
 		if element.Kind != "opener" && element.Kind != "exercise" && element.Kind != "finisher" {
 			continue
@@ -310,7 +329,12 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 			banned := false
 			for j := range exclusions {
 				exclusion := &exclusions[j]
-				if exclusion.Rank <= element.Rank || !exclusion.Matched {
+				// an exclusion of the same rank bans the pin
+				// (cycle 041): today's explicit exclusion beats
+				// today's ask, the same semantics the gate
+				// already enforces. Only a higher-rank pin
+				// outranks a lower-rank exclusion.
+				if exclusion.Rank < element.Rank || !exclusion.Matched {
 					continue
 				}
 				probe := exercise
@@ -358,7 +382,7 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 			continue
 		}
 		if chosen == nil && bannedBy != nil && servable {
-			// every servable reading was banned by a higher rank:
+			// every servable reading was banned by an exclusion:
 			// the rank record stands, and the banned exercises stay
 			// out of the session.
 			for _, r := range readings {
@@ -454,6 +478,28 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 		element.Name = chosen.name
 		element.ExerciseID = chosen.exerciseID
 		element.EquipmentID = chosen.equipmentID
+		if element.Kind == "opener" && openerPinned && element.Rank < openerRank {
+			// a lower-rank opener (the gym prompt's standing
+			// opener) is satisfied by the higher-rank opener
+			// choice (cycle 041): today's explicit machine pick
+			// fills the slot the gym rule asks for, so the gym
+			// reading is absorbed, never demoted into the
+			// session as a second cardio exercise. Its chosen
+			// reading stays marked unchosen, not free work.
+			resolution.conflicts = append(resolution.conflicts, pipeline.ConflictRecord{
+				Element: element.Name, Mention: element.Mention,
+				Kind: element.Kind, Source: element.Source,
+				Rank: element.Rank, Opponent: "higher-rank element", Winner: "request",
+				Reason:     "today's opener choice satisfies the gym opener",
+				ExerciseID: exercise.ID,
+			})
+			resolution.unchosen = append(resolution.unchosen, unchosenAlternative{
+				element: element, chosenID: openerExerciseID,
+				mention: element.Mention, name: element.Name, exercise: exercise,
+			})
+			absorbedOpeners[element.Source+":"+element.Mention] = true
+			continue
+		}
 		if element.Kind == "opener" && openerPinned {
 			// two openers compete for the first slot: the first
 			// (highest rank, earliest mention) keeps it, the
@@ -468,6 +514,8 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 		}
 		if element.Kind == "opener" {
 			openerPinned = true
+			openerRank = element.Rank
+			openerExerciseID = exercise.ID
 			if element.Minutes <= 0 {
 				element.Minutes = 5
 			}
@@ -499,6 +547,11 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 	// the resolved element list carries the exercise IDs the pins
 	// bound, so the trajectory reads element -> exercise directly.
 	for i := range resolution.elements {
+		if absorbedOpeners[resolution.elements[i].Source+":"+resolution.elements[i].Mention] {
+			// absorbed by the higher-rank opener choice: no
+			// pin identity survives for the gate to demand.
+			resolution.elements[i].ExerciseID = ""
+		}
 		for _, pin := range resolution.pins {
 			if resolution.elements[i].Mention == pin.element.Mention &&
 				resolution.elements[i].Source == pin.element.Source &&
@@ -984,7 +1037,12 @@ func restoreOpenerDuration(training *model.Training, resolution elementResolutio
 					}
 				}
 				for _, step := range []int{1, -1} {
-					if block.Repeats+step < 1 || (step > 0 && longBout) {
+					// the rebalance never raises repeats past the
+					// maximum the methodology declares (cycle 041):
+					// filling the minutes with one block repeated
+					// without bound is the defect this closes.
+					if block.Repeats+step < 1 || (step > 0 && longBout) ||
+						(step > 0 && training.MaxBlockRepeats > 0 && block.Repeats >= training.MaxBlockRepeats) {
 						continue
 					}
 					step := step
@@ -1052,34 +1110,68 @@ func conflictCopyLine(records []pipeline.ConflictRecord, language string) string
 	return strings.Join(parts, " ")
 }
 
+// conflictDisplayName renders the element in the user's own
+// words when extraction quoted them (cycle 041); the canonical
+// catalog name is the fallback, never the first choice in copy
+// written in another language.
+func conflictDisplayName(record pipeline.ConflictRecord) string {
+	if record.Mention != "" {
+		return record.Mention
+	}
+	return record.Element
+}
+
+// conflictSentence renders one record for the copy. Dispatch is
+// on kind and winner before opponent (cycle 041): an exclusion
+// stays out, a filter win stays out, and the internal Reason
+// never reaches the user — it is trajectory and judge data, in
+// internal English, whatever the copy language.
 func conflictSentence(record pipeline.ConflictRecord, language string) string {
 	italian := strings.HasPrefix(strings.ToLower(language), "it")
+	name := conflictDisplayName(record)
 	switch {
+	case record.Kind == "exclusion":
+		if italian {
+			return fmt.Sprintf("%s resta fuori come hai chiesto.", name)
+		}
+		return fmt.Sprintf("%s stays out as you asked.", name)
 	case record.Winner == "hard_floor":
 		if italian {
-			return fmt.Sprintf("%s non è disponibile qui (%s).", record.Element, record.Reason)
+			return fmt.Sprintf("%s non è disponibile qui.", name)
 		}
-		return fmt.Sprintf("%s is not available here (%s).", record.Element, record.Reason)
+		return fmt.Sprintf("%s is not available here.", name)
+	case record.Opponent == "higher-rank element" && record.Winner == "filter":
+		// a demoted second opener: it lost the first slot and
+		// stays in the session as a named exercise.
+		if italian {
+			return fmt.Sprintf("%s resta in sessione come esercizio, non in apertura.", name)
+		}
+		return fmt.Sprintf("%s stays in the session as an exercise, not as the opener.", name)
+	case record.Winner == "filter" || record.Opponent == "higher-rank element":
+		if italian {
+			return fmt.Sprintf("%s resta fuori: la richiesta di oggi prevale sull'indicazione della palestra.", name)
+		}
+		return fmt.Sprintf("%s stays out: today's request outranks the gym prompt.", name)
 	case record.Opponent == "contraindication filter":
 		if italian {
-			return fmt.Sprintf("Hai chiesto esplicitamente %s nonostante la controindicazione: resta in sessione con carico prudente e moderato, con cautela.", record.Element)
+			return fmt.Sprintf("Hai chiesto esplicitamente %s nonostante la controindicazione: resta in sessione con carico prudente e moderato, con cautela.", name)
 		}
-		return fmt.Sprintf("You explicitly asked for %s despite the contraindication and the declared pain risk: it stays in the session with a prudent, moderate load, approached with care.", record.Element)
+		return fmt.Sprintf("You explicitly asked for %s despite the contraindication and the declared pain risk: it stays in the session with a prudent, moderate load, approached with care.", name)
 	case record.Opponent == "still-sore rest":
 		if italian {
-			return fmt.Sprintf("Hai chiesto esplicitamente %s nonostante la dichiarazione di indolenzimento: resta in sessione come hai chiesto.", record.Element)
+			return fmt.Sprintf("Hai chiesto esplicitamente %s nonostante la dichiarazione di indolenzimento: resta in sessione come hai chiesto.", name)
 		}
-		return fmt.Sprintf("You explicitly asked for %s despite declaring it still sore: it stays in the session as you asked.", record.Element)
+		return fmt.Sprintf("You explicitly asked for %s despite declaring it still sore: it stays in the session as you asked.", name)
+	case record.Opponent == "recent-load rest":
+		if italian {
+			return fmt.Sprintf("Hai chiesto esplicitamente %s nonostante il carico recente: resta in sessione come hai chiesto.", name)
+		}
+		return fmt.Sprintf("You explicitly asked for %s despite the recent load: it stays in the session as you asked.", name)
 	case record.Opponent == "joint pain":
 		if italian {
-			return fmt.Sprintf("Hai chiesto esplicitamente %s nonostante il dolore articolare segnalato: resta in sessione con carico prudente e moderato, con cautela.", record.Element)
+			return fmt.Sprintf("Hai chiesto esplicitamente %s nonostante il dolore articolare segnalato: resta in sessione con carico prudente e moderato, con cautela.", name)
 		}
-		return fmt.Sprintf("You explicitly asked for %s despite the reported joint pain: it stays in the session with a prudent, moderate load, approached with care.", record.Element)
-	case record.Opponent == "higher-rank element":
-		if italian {
-			return fmt.Sprintf("%s resta fuori: la richiesta di oggi prevale sull'indicazione della palestra.", record.Element)
-		}
-		return fmt.Sprintf("%s stays out: today's request outranks the gym prompt.", record.Element)
+		return fmt.Sprintf("You explicitly asked for %s despite the reported joint pain: it stays in the session with a prudent, moderate load, approached with care.", name)
 	default:
 		if italian {
 			// the opponent renders in the copy language, never
@@ -1091,14 +1183,103 @@ func conflictSentence(record pipeline.ConflictRecord, language string) string {
 				"coverage reservation": "la prenotazione di copertura",
 				"type filter":          "il filtro sul tipo",
 				"equipment":            "l'attrezzatura disponibile",
+				"selection":            "la selezione",
+				"load":                 "la programmazione",
 			}[record.Opponent]
 			if opponent == "" {
-				return fmt.Sprintf("%s resta in sessione come hai chiesto.", record.Element)
+				return fmt.Sprintf("%s resta in sessione come hai chiesto.", name)
 			}
-			return fmt.Sprintf("%s resta in sessione come hai chiesto, nonostante %s.", record.Element, opponent)
+			return fmt.Sprintf("%s resta in sessione come hai chiesto, nonostante %s.", name, opponent)
 		}
-		return fmt.Sprintf("%s stays in the session as you asked, despite the %s.", record.Element, record.Opponent)
+		return fmt.Sprintf("%s stays in the session as you asked, despite the %s.", name, record.Opponent)
 	}
+}
+
+// enrichConflictRecords fills the mention and muscle identity
+// of every record from the element it names (cycle 041), so
+// copy renders the user's words and reconciliation can verify
+// muscle claims. Records that already carry them stand.
+func enrichConflictRecords(records []pipeline.ConflictRecord, elements []pipeline.ExplicitElement) []pipeline.ConflictRecord {
+	byKey := make(map[string]pipeline.ExplicitElement, len(elements))
+	for _, element := range elements {
+		byKey[element.Kind+":"+element.Name] = element
+	}
+	for i := range records {
+		element, known := byKey[records[i].Kind+":"+records[i].Element]
+		if !known {
+			continue
+		}
+		if records[i].Mention == "" {
+			records[i].Mention = element.Mention
+		}
+		if records[i].Muscle == "" {
+			records[i].Muscle = element.Muscle
+		}
+	}
+	return records
+}
+
+// reconcileConflictsForCopy drops presence records the final
+// program does not contain (cycle 041): records are created
+// before the program exists, and a claim the load, the filters,
+// or cleanup removed must not narrate as present. Absence
+// records (exclusions, hard floors, filter wins) stand: they
+// claim the element is out, which the program confirms.
+// Extraction over canonical IDs and muscles only, the same
+// precedent as applied-progressions.
+func reconcileConflictsForCopy(
+	records []pipeline.ConflictRecord,
+	load pipeline.LoadProgramming,
+	byID map[string]model.Exercise,
+	methodologyID string,
+) []pipeline.ConflictRecord {
+	programmed := make(map[string]bool)
+	coveredMuscles := make(map[string]bool)
+	for _, routine := range load.Routines {
+		if routine.Type != "work" {
+			continue
+		}
+		for _, block := range routine.Blocks {
+			for _, activity := range block.Activities {
+				programmed[activity.ExerciseID] = true
+				if ex, known := byID[activity.ExerciseID]; known {
+					for _, muscle := range primaryMusclesOf(ex) {
+						coveredMuscles[muscle] = true
+					}
+				}
+			}
+		}
+	}
+	kept := records[:0]
+	for _, record := range records {
+		if record.Kind == "exclusion" || record.Winner == "hard_floor" ||
+			record.Winner == "filter" || record.Opponent == "higher-rank element" {
+			kept = append(kept, record)
+			continue
+		}
+		switch {
+		case record.ExerciseID != "":
+			if programmed[record.ExerciseID] {
+				kept = append(kept, record)
+			}
+		case record.Kind == "muscle":
+			muscle := record.Muscle
+			if muscle == "" {
+				muscle = record.Element
+			}
+			if coveredMuscles[muscle] {
+				kept = append(kept, record)
+			}
+		case record.Kind == "methodology":
+			if record.Element == methodologyID {
+				kept = append(kept, record)
+			}
+		default:
+			// an unverifiable presence claim does not reach
+			// the copy: silence over invention.
+		}
+	}
+	return kept
 }
 
 // elementContextConflicts records the opponents muscle and
@@ -1144,9 +1325,15 @@ func elementContextConflicts(req TrainingGenerationRequest, resolution elementRe
 				Rank: element.Rank, Opponent: "recovery", Winner: "prompt",
 				Reason: "the explicit muscle ask prevails over recent training of the same muscle",
 			})
-		case element.Kind == "exclusion" && element.Muscle != "":
+		case element.Kind == "exclusion" && element.Muscle != "" &&
+			element.ExerciseID == "" && element.EquipmentID == "" && element.Pattern == "":
+			// muscle-only exclusions only (cycle 041): a named
+			// exercise exclusion carries its primary muscle as
+			// correlation data, and recording it here rendered
+			// the banned exercise as present in the copy.
 			records = append(records, pipeline.ConflictRecord{
-				Element: element.Name, Kind: element.Kind, Source: element.Source,
+				Element: element.Name, Mention: element.Mention, Muscle: element.Muscle,
+				Kind: element.Kind, Source: element.Source,
 				Rank: element.Rank, Opponent: "coverage reservation", Winner: "prompt",
 				Reason: "the explicit exclusion overrules the coverage reservation",
 			})

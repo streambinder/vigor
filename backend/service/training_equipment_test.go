@@ -131,3 +131,37 @@ func TestUsedActivityModifiers(t *testing.T) {
 		}
 	}
 }
+
+// TestServedMusclesEqualsExerciseUnion pins cycle 041 label
+// truth: the impacted-muscle labels are exactly the union of
+// the served work exercises' catalogued muscles, third muscle
+// included, with no intent leaking in and warmup work excluded.
+func TestServedMusclesEqualsExerciseUnion(t *testing.T) {
+	training := &model.Training{Routines: []model.Routine{
+		{Type: "warmup", Blocks: []model.Block{
+			{Activities: []model.Activity{{ExerciseID: "warmup-move"}}},
+		}},
+		{Type: "work", Blocks: []model.Block{
+			{Activities: []model.Activity{
+				{ExerciseID: "hinge-move"},
+				{ExerciseID: "press-move"},
+				{ExerciseID: "hinge-move"},
+			}},
+		}},
+	}}
+	exerciseMuscles := map[string][]string{
+		"warmup-move": {"core"},
+		"hinge-move":  {"glutes", "back", "legs"},
+		"press-move":  {"chest", "shoulders"},
+	}
+	got := servedMuscles(training, exerciseMuscles)
+	want := []string{"back", "chest", "glutes", "legs", "shoulders"}
+	if len(got) != len(want) {
+		t.Fatalf("servedMuscles = %v, want %v", got, want)
+	}
+	for i := range want {
+		if got[i] != want[i] {
+			t.Fatalf("servedMuscles = %v, want %v", got, want)
+		}
+	}
+}

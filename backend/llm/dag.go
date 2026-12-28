@@ -154,6 +154,23 @@ func retryFeedbackNote(feedback string) string {
 		"If the failure names the copy, make every copy claim match the program."
 }
 
+// preselectedProvenance reports the methodology and type the
+// user set before generation. When the service captured
+// declared provenance (cycle 041), only declared values count:
+// a methodology its upfront derivation filled is derived, not
+// preselected, and Auto never narrates as a user choice.
+// Callers without the capture keep the legacy request fields.
+func preselectedProvenance(req TrainingGenerationRequest) (string, string) {
+	if req.DeclaredKnown {
+		return req.DeclaredMethodology, req.DeclaredType
+	}
+	methodology := ""
+	if req.Methodology != nil {
+		methodology = req.Methodology.ID
+	}
+	return methodology, req.Type
+}
+
 // GenTrainingDAG generates a training using a multi-node DAG instead of a single monolith.
 // onProgress is called after each node completes (may be nil). The
 // context carries the caller's cancellation: it is checked between
@@ -178,11 +195,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// generation: the derivation and the pick-type step may set the
 	// same fields afterwards, so the preselected values are captured
 	// here, before any node runs.
-	methodologyPreselected := ""
-	if req.Methodology != nil {
-		methodologyPreselected = req.Methodology.ID
-	}
-	typePreselected := req.Type
+	methodologyPreselected, typePreselected := preselectedProvenance(req)
 
 	nodes := make(map[pipeline.GenerationStep]model.ModelStep)
 	tracker := req.Tracker
@@ -727,6 +740,22 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		exerciseModes[ex.ID] = ex.Mode
 		exercisesByID[ex.ID] = ex
 	}
+	// the element and pinned catalogs join the metadata view
+	// (cycle 041): a pinned exercise the pool did not carry
+	// still prices its load target, the same catalog view the
+	// gate and judge already read.
+	for _, pool := range [][]model.Exercise{req.ElementCatalog, req.PinnedExercises} {
+		for _, ex := range pool {
+			if _, known := exercisesByID[ex.ID]; known {
+				continue
+			}
+			exerciseModes[ex.ID] = ex.Mode
+			exercisesByID[ex.ID] = ex
+			if ex.Loadable {
+				weightedExercises[ex.ID] = true
+			}
+		}
+	}
 
 	// layer 3: load programming
 	var loadResult pipeline.LoadProgramming
@@ -792,34 +821,8 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// and for the reservation fills and compensation substitutes
 	// (cycle 021, R2/R3): a booked slot the load drops is re-added,
 	// so the coverage the reservation promised survives programming.
-	injectedBooked := make(map[string]string)
-	for _, record := range exerciseResult.Reservations {
-		if record.Filled && record.Muscle != "" && record.ExerciseID != "" {
-			injectedBooked[record.Muscle] = record.ExerciseID
-		}
-	}
-	for muscle, exerciseID := range injectedCompensation {
-		injectedBooked[muscle] = exerciseID
-	}
-	// a challenge-emphasis slot the selection already covered
-	// (cycle 025) survives the load the same way: the booked
-	// muscle keeps a primary exercise, or the emphasis was a
-	// booking the programme never honored.
-	for _, record := range exerciseResult.Reservations {
-		if !record.Filled || record.ExerciseID != "" ||
-			(record.Reason != "challenge-emphasis" && record.Reason != "challenge-primary") {
-			continue
-		}
-		for _, sel := range exerciseResult.Exercises {
-			if sel.Phase != "work" {
-				continue
-			}
-			if ex, ok := workByID[sel.ExerciseID]; ok && hasPrimaryMuscle(ex, record.Muscle) {
-				injectedBooked[record.Muscle] = sel.ExerciseID
-				break
-			}
-		}
-	}
+	injectedBooked := bookedSurvivalExercises(
+		exerciseResult.Reservations, exerciseResult, injectedCompensation, workByID)
 	loadResult = enforceMuscleCoverage(loadResult, injectedBooked, workByID, exerciseModes)
 	// an extra emphasis slot keeps its second primary exercise
 	// through the load the same way (cycle 025): one surviving
@@ -970,9 +973,26 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	for muscle, exerciseID := range injectedTargeted {
 		injectedAll[muscle] = exerciseID
 	}
-	copyExercises := reconcileSelectionForCopy(exerciseResult, injectedAll, exercisesByID)
+	copyExercises := filterSelectionToLoadForCopy(
+		reconcileSelectionForCopy(exerciseResult, injectedAll, exercisesByID), loadResult)
 	calibrationCoverage := sortedCalibrationCoverage(injectedCoverage)
 	uncoveredMuscles := uncoveredPrimaryMuscles(targetingResult, loadResult, workByID)
+	// the copy focus names only primaries the program covers
+	// (cycle 041); the uncovered list still reaches the copy
+	// node as the explicit do-not-claim record.
+	if len(uncoveredMuscles) > 0 {
+		uncovered := make(map[string]bool, len(uncoveredMuscles))
+		for _, muscle := range uncoveredMuscles {
+			uncovered[muscle] = true
+		}
+		kept := make([]string, 0, len(copyTargeting.PrimaryMuscles))
+		for _, muscle := range copyTargeting.PrimaryMuscles {
+			if !uncovered[muscle] {
+				kept = append(kept, muscle)
+			}
+		}
+		copyTargeting.PrimaryMuscles = kept
+	}
 
 	// layer 4: creative copy (language-native)
 	language := "English"
@@ -1012,6 +1032,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		loadResult, workByID, cautiousApplied, loadCautiousApplied,
 		deloadNotes, readinessDetail)
 	exerciseResult.FeedbackReasons = feedbackReasons
+	conflicts = enrichConflictRecords(conflicts, resolution.elements)
 	exerciseResult.Conflicts = conflicts
 	if out, err := json.Marshal(exerciseResult); err == nil {
 		payload := exerciseStep.LLM.Data()
@@ -1050,7 +1071,10 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// one why-trail line carries the conflict records to the copy
 	// (cycle 022, R5): every element that met an opponent is named
 	// with who won, so no win is silent.
-	conflictLine := conflictCopyLine(conflicts, language)
+	copyConflicts := reconcileConflictsForCopy(
+		append([]pipeline.ConflictRecord{}, conflicts...),
+		loadResult, exercisesByID, strategyResult.Methodology)
+	conflictLine := conflictCopyLine(copyConflicts, language)
 	if conflictLine != "" {
 		whyTrail = append(whyTrail, pipeline.DecisionReason{
 			Decision: "explicit-element",
@@ -1082,7 +1106,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		// words): appending the raw line then only duplicates
 		// the claim in internal labels.
 		if !copyAlreadyWeavesConflicts(
-			creativeResult.Description, conflicts, req.Knowledge.Muscles) {
+			creativeResult.Description, copyConflicts, req.Knowledge.Muscles) {
 			creativeResult.Description = strings.TrimSpace(creativeResult.Description + " " + conflictLine)
 		}
 	}
@@ -1091,6 +1115,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	training := assembleTraining(loadResult, creativeResult, strategyResult)
 	if !explicitProgram {
 		training.RestStepSeconds = resolvedMethodology.GetWork().RestStepSeconds
+		training.MaxBlockRepeats = resolvedMethodology.GetWork().Repeats.Max
 	}
 	// the still-sore declaration persists on the training it
 	// informed (cycle 025, R2), timestamped by its creation.
@@ -4320,6 +4345,11 @@ func runLoadNode(
 		}
 	}
 	targetRounds := loadRepeatGuide(methodology, duration, workExercises, explicitProgram)
+	var activitiesPerBlock, blockRepeats model.CountRange
+	if methodology != nil && !explicitProgram {
+		work := methodology.GetWork()
+		activitiesPerBlock, blockRepeats = work.ActivitiesPerBlock, work.Repeats
+	}
 	p := model.LLMPrompt{
 		System: prompt.NodeLoadSystem(methodology, len(modifiers) > 0, len(modifierVariants) > 0, explicitProgram),
 		User: prompt.NodeLoadUser(
@@ -4329,6 +4359,7 @@ func runLoadNode(
 			modifiers, modifierVariants, RenderFacts(facts), knowledgeNote,
 			equipmentIDs, favoriteEquipmentIDs,
 			skipWarmupCooldown, duration, requestedProgram, targetRounds,
+			activitiesPerBlock, blockRepeats,
 		),
 	}
 	p.User += elementNote

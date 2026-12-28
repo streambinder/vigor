@@ -311,9 +311,15 @@ func loadTargetsFor(
 	for id, ex := range poolByID {
 		catalog[id] = ex
 	}
-	for _, ex := range req.RecentCatalog {
-		if _, known := catalog[ex.ID]; !known {
-			catalog[ex.ID] = ex
+	// the recent, element, and pinned catalogs complete the
+	// view (cycle 041): a pinned exercise the retrieved pool
+	// did not carry still prices its target instead of leaving
+	// its load to invention.
+	for _, pool := range [][]model.Exercise{req.RecentCatalog, req.ElementCatalog, req.PinnedExercises} {
+		for _, ex := range pool {
+			if _, known := catalog[ex.ID]; !known {
+				catalog[ex.ID] = ex
+			}
 		}
 	}
 	bodyweight := 0.0

@@ -1230,8 +1230,10 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
           const SizedBox(height: VigorSpacing.md),
         ],
 
-        if (_sessionMode == _SessionMode.training) ...[
-          // Warmup/cooldown toggle
+        // Warmup/cooldown toggle: never during calibration,
+        // where the send path discards it — a visible control
+        // must not silently lie (cycle 041).
+        if (!_isCalibrating && _sessionMode == _SessionMode.training) ...[
           _buildWarmupToggle(),
           const SizedBox(height: VigorSpacing.md),
         ],
@@ -1346,7 +1348,14 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
         ),
         AdaptiveSwitch(
           value: _includeWarmupCooldown,
-          onChanged: (value) => setState(() => _includeWarmupCooldown = value),
+          // The choice persists to the same preference Settings
+          // owns (cycle 041): warmup/cooldown is a standing
+          // binary preference, so switching it off once sticks
+          // instead of reverting at the next modal open.
+          onChanged: (value) {
+            setState(() => _includeWarmupCooldown = value);
+            context.read<PreferencesService>().setWarmupCooldown(value);
+          },
         ),
       ],
     );

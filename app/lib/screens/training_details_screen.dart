@@ -1949,7 +1949,7 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
       spacing: VigorSpacing.sm,
       runSpacing: VigorSpacing.sm,
       children: [
-        if (exercise.muscles.isNotEmpty) _buildDetailChip(Icons.accessibility_new, exercise.muscles.take(2).map((m) => KnowledgeLabels.muscleLabel(m, l10n)).join(' · ')),
+        if (exercise.muscles.isNotEmpty) _buildDetailChip(Icons.accessibility_new, exercise.muscles.map((m) => KnowledgeLabels.muscleLabel(m, l10n)).join(' · ')),
         if (exercise.equipment.isNotEmpty) _buildDetailChip(Icons.fitness_center, exercise.equipment.map((e) => KnowledgeLabels.equipmentLabel(e, l10n)).join(' · ')),
         if (modifiers.isNotEmpty) _buildDetailChip(Icons.tune, modifiers.map((m) => KnowledgeLabels.modifierLabel(m, l10n)).join(' · ')),
       ],

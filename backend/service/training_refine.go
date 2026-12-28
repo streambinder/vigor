@@ -116,6 +116,7 @@ func refineTraining(userID uuid.UUID, trainingID string, critique string, reques
 			if methodologies[i].ID == refined.Methodology {
 				ctx.durationBased = methodologies[i].DurationBased
 				ctx.restStepSeconds = methodologies[i].GetWork().RestStepSeconds
+				ctx.maxBlockRepeats = methodologies[i].GetWork().Repeats.Max
 				break
 			}
 		}
@@ -150,16 +151,7 @@ func refineTraining(userID uuid.UUID, trainingID string, critique string, reques
 	refined.Request = critique
 	refined.Equipment = mergeSelectedExerciseEquipment(refined, usedActivityModifiers(refined))
 
-	muscleSet := make(map[string]bool)
-	for _, activity := range refined.Activities() {
-		for _, muscle := range exerciseMuscles[activity.ExerciseID] {
-			muscleSet[muscle] = true
-		}
-	}
-	refined.Muscles = nil
-	for muscle := range muscleSet {
-		refined.Muscles = append(refined.Muscles, muscle)
-	}
+	refined.Muscles = servedMuscles(refined, exerciseMuscles)
 
 	var snapshotIDs []string
 	for i := range refined.Routines {

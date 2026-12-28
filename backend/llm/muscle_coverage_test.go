@@ -795,3 +795,40 @@ func TestReconcileSelectionForCopy(t *testing.T) {
 		}
 	})
 }
+
+// TestFilterSelectionToLoadForCopy pins cycle 041 copy truth:
+// the copy-facing selection names only exercises the final
+// program carries, so a selected-but-dropped movement never
+// narrates as present.
+func TestFilterSelectionToLoadForCopy(t *testing.T) {
+	selection := pipeline.ExerciseSelection{
+		Exercises: []pipeline.SelectedExercise{
+			{ExerciseID: "push-up", Phase: "work"},
+			{ExerciseID: "pull-up", Phase: "work"},
+			{ExerciseID: "air-squat", Phase: "warmup"},
+		},
+	}
+	load := pipeline.LoadProgramming{
+		Routines: []pipeline.ProgrammedRoutine{
+			{Type: "work", Blocks: []pipeline.ProgrammedBlock{
+				{Repeats: 3, Activities: []pipeline.ProgrammedActivity{
+					{ExerciseID: "push-up"},
+				}},
+			}},
+			{Type: "warmup", Blocks: []pipeline.ProgrammedBlock{
+				{Repeats: 1, Activities: []pipeline.ProgrammedActivity{
+					{ExerciseID: "air-squat"},
+				}},
+			}},
+		},
+	}
+	got := filterSelectionToLoadForCopy(selection, load)
+	if len(got.Exercises) != 2 ||
+		got.Exercises[0].ExerciseID != "push-up" ||
+		got.Exercises[1].ExerciseID != "air-squat" {
+		t.Errorf("exercises = %v, want push-up and air-squat", got.Exercises)
+	}
+	if len(selection.Exercises) != 3 {
+		t.Errorf("original exercises = %d, want 3 untouched", len(selection.Exercises))
+	}
+}

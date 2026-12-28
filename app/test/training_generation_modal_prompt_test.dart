@@ -62,6 +62,7 @@ class _FakeTrainingService extends TrainingService {
   String? capturedPrompt;
   bool? capturedDisableGymPrompt;
   bool? capturedDisableDefaultPrompt;
+  bool? capturedSkipWarmupCooldown;
   FinalizationNotice? noticeToEmit;
 
   @override
@@ -93,6 +94,7 @@ class _FakeTrainingService extends TrainingService {
     capturedPrompt = prompt;
     capturedDisableGymPrompt = disableGymPrompt;
     capturedDisableDefaultPrompt = disableDefaultPrompt;
+    capturedSkipWarmupCooldown = skipWarmupCooldown;
     final notice = noticeToEmit;
     if (notice != null) {
       onStep?.call('ADVERSARIAL_JUDGE', notice);
@@ -360,6 +362,55 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(trainingService.capturedPrompt, isNull);
+  });
+
+  testWidgets('warmup toggle persists and hides during calibration', (
+    tester,
+  ) async {
+    await pumpModal(tester, storedPrompt: '');
+    await expandAdvanced(tester);
+
+    // default on; switching off persists to the preference
+    // Settings owns, so the next open keeps it off (cycle 041)
+    expect(prefs.warmupCooldown, isTrue);
+    final warmupToggle = find.descendant(
+      of: find.ancestor(
+        of: find.text(l10n.includeWarmupCooldown),
+        matching: find.byType(Row),
+      ),
+      matching: find.byType(AdaptiveSwitch),
+    );
+    await tester.ensureVisible(warmupToggle);
+    await tester.tap(warmupToggle);
+    await tester.pumpAndSettle();
+    expect(prefs.warmupCooldown, isFalse);
+
+    await tester.tap(find.text(l10n.generate));
+    await tester.pump(const Duration(seconds: 10));
+    await tester.pumpAndSettle();
+    expect(trainingService.capturedSkipWarmupCooldown, isTrue);
+
+    // reopening reads the persisted choice
+    await pumpModal(tester, storedPrompt: '');
+    await expandAdvanced(tester);
+    final reopened = tester.widget<AdaptiveSwitch>(
+      find.descendant(
+        of: find.ancestor(
+          of: find.text(l10n.includeWarmupCooldown),
+          matching: find.byType(Row),
+        ),
+        matching: find.byType(AdaptiveSwitch),
+      ),
+    );
+    expect(reopened.value, isFalse);
+  });
+
+  testWidgets('calibration hides the warmup toggle it would discard', (
+    tester,
+  ) async {
+    await pumpModal(tester, storedPrompt: '', calibrating: true);
+    await expandAdvanced(tester);
+    expect(find.text(l10n.includeWarmupCooldown), findsNothing);
   });
 
   testWidgets('gym prompt toggle defaults on and opts out per generation', (

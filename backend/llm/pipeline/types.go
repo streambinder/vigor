@@ -214,7 +214,14 @@ type MentionCorrelator func(ctx context.Context, mentions []string) (map[string]
 // Winner is prompt, filter or hard_floor. A win or loss without a
 // record is a defect, measured as a silent win.
 type ConflictRecord struct {
-	Element    string `json:"element"`
+	Element string `json:"element"`
+	// Mention is the user's own words for the element, when
+	// extraction quoted them (cycle 041): copy renders the
+	// mention, never the canonical catalog name alone. Muscle
+	// is the canonical muscle identity a muscle record claims,
+	// so copy reconciliation can verify it against the program.
+	Mention    string `json:"mention,omitempty"`
+	Muscle     string `json:"muscle,omitempty"`
 	Kind       string `json:"kind"`
 	Source     string `json:"source"`
 	Rank       int    `json:"rank"`

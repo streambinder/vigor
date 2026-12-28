@@ -253,6 +253,16 @@ func setupCoverageKnowledge(t *testing.T) *gorm.DB {
 			t.Fatalf("seed equipment %s: %v", e, err)
 		}
 	}
+	// one declared load class: generation fails loud on an
+	// empty table since cycle 041, so the fixture seeds the
+	// knowledge state production bootstrap guarantees.
+	if err := knowledge.Create(&model.LoadClass{
+		ID: "fixture", Mechanic: "compound",
+		StepPercentMin: 5, StepPercentMax: 5, DecreasePercent: 10,
+		BodyweightFraction: 0.2, PriorFraction: 0.8, RoundingKg: 1,
+	}).Error; err != nil {
+		t.Fatalf("seed load class: %v", err)
+	}
 	for _, mod := range []model.Modifier{
 		{ID: "weight", IsWeighted: true, ProgressionImpact: 0.5},
 		{ID: "weighted vest", IsWeighted: true, ProgressionImpact: 2, Patterns: []string{"squat"}, Antipatterns: []string{"deadlift"}},

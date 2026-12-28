@@ -68,8 +68,18 @@ type TrainingGenerationRequest struct {
 	FavoriteExercises    []model.Exercise
 	FavoriteEquipmentIDs []string
 	Methodology          *model.Methodology
-	Methodologies        []model.Methodology
-	Muscles              []string // user-selected target muscles, empty when not specified
+	// DeclaredMethodology and DeclaredType are what the user
+	// set outside the prompt, captured before derivation filled
+	// the gaps (cycle 041). DeclaredKnown marks the capture: a
+	// caller that supplies it owns provenance, and an empty
+	// declared value means Auto, never preselected. Callers
+	// that do not supply it keep the legacy capture from the
+	// request fields at DAG entry.
+	DeclaredMethodology string
+	DeclaredType        string
+	DeclaredKnown       bool
+	Methodologies       []model.Methodology
+	Muscles             []string // user-selected target muscles, empty when not specified
 	// StillSoreMuscles are the muscle groups the user declared
 	// still sore at generation start (cycle 025), canonical group
 	// IDs. Empty means no declaration: the generation behaves
@@ -100,8 +110,9 @@ type TrainingGenerationRequest struct {
 	RecentCatalog     []model.Exercise
 	PartnerGeneration bool
 	// LoadClasses are the declared load classes from the
-	// knowledge database (cycle 037). Empty declares no load
-	// targets; generation proceeds without them.
+	// knowledge database (cycle 037). The service fails loud
+	// when the table cannot be read or is empty (cycle 041);
+	// an empty slice here declares no load targets.
 	LoadClasses []model.LoadClass
 
 	// FreeText, when non-empty, marks the request as prompt-analyzed: the derive

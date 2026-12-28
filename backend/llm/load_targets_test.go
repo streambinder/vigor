@@ -495,3 +495,27 @@ func TestHistoryNodeLoadRatings(t *testing.T) {
 		}
 	}
 }
+
+// TestLoadTargetsForElementCatalog proves a selected exercise
+// known only through the element catalog still prices its
+// target (cycle 041) instead of leaving the load to invention.
+func TestLoadTargetsForElementCatalog(t *testing.T) {
+	catalog := loadFixtureCatalog()
+	pinned := catalog["machine-press"]
+	methodology := &model.Methodology{ID: "strength"}
+	methodology.SetWork(model.MethodologyWork{Load: strengthLoadRules()})
+	req := TrainingGenerationRequest{
+		Profiles:       []model.Profile{{Weight: 80}},
+		LoadClasses:    shippedLoadClasses(t),
+		ElementCatalog: []model.Exercise{pinned},
+	}
+	selection := pipeline.ExerciseSelection{Exercises: []pipeline.SelectedExercise{
+		{ExerciseID: "machine-press", Phase: "work"},
+	}}
+	targets := loadTargetsFor(req, selection, pipeline.HistoryAnalysis{},
+		methodology, map[string]model.Exercise{}, false)
+	target := targetFor(t, targets, "machine-press")
+	if target.WeightKg <= 0 {
+		t.Errorf("element catalog target = %+v, want a priced load", target)
+	}
+}

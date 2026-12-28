@@ -1397,3 +1397,46 @@ func applyDeload(load pipeline.LoadProgramming, deloaded map[string]bool) (pipel
 	sort.Strings(notes)
 	return load, notes
 }
+
+// bookedSurvivalExercises resolves every filled reservation
+// slot to the exercise that must survive the load node (cycle
+// 039): a deterministically injected fill carries its exercise
+// ID, a slot the selection already covered carries none and
+// resolves through the covering selected primary exercise.
+// Compensation substitutes join last, as before. Without the
+// selection lookup, booked coverage the load dropped stayed
+// dropped and the session collapsed onto whatever survived.
+func bookedSurvivalExercises(
+	reservations []pipeline.ReservationRecord,
+	selection pipeline.ExerciseSelection,
+	compensation map[string]string,
+	workByID map[string]model.Exercise,
+) map[string]string {
+	booked := make(map[string]string)
+	for _, record := range reservations {
+		if record.Filled && record.Muscle != "" && record.ExerciseID != "" {
+			booked[record.Muscle] = record.ExerciseID
+		}
+	}
+	for muscle, exerciseID := range compensation {
+		booked[muscle] = exerciseID
+	}
+	for _, record := range reservations {
+		if !record.Filled || record.ExerciseID != "" || record.Muscle == "" {
+			continue
+		}
+		if _, already := booked[record.Muscle]; already {
+			continue
+		}
+		for _, sel := range selection.Exercises {
+			if sel.Phase != "work" {
+				continue
+			}
+			if ex, ok := workByID[sel.ExerciseID]; ok && hasPrimaryMuscle(ex, record.Muscle) {
+				booked[record.Muscle] = sel.ExerciseID
+				break
+			}
+		}
+	}
+	return booked
+}

@@ -242,7 +242,13 @@ type Training struct {
 	// methodology knowledge record for this generation. It is
 	// transient extraction state, never persisted: the record
 	// in the knowledge base stays the canonical source.
-	RestStepSeconds int         `gorm:"-" json:"-" prompt:"-"`
+	RestStepSeconds int `gorm:"-" json:"-" prompt:"-"`
+	// MaxBlockRepeats is the repeat maximum the methodology
+	// declares in its knowledge record, extracted the same way
+	// as the rest step (cycle 041). Transient extraction state,
+	// never persisted. Zero declares no maximum and the scaler
+	// keeps its relative cap alone.
+	MaxBlockRepeats int         `gorm:"-" json:"-" prompt:"-"`
 	Routines        []Routine   `gorm:"foreignKey:TrainingID;constraint:OnDelete:CASCADE" json:"routines" prompt:"Training routines"`
 	Trajectory      *Trajectory `gorm:"foreignKey:TrainingID;constraint:OnDelete:SET NULL" json:"trajectory" prompt:"-"`
 
@@ -709,11 +715,14 @@ func blockProtected(b *Block, protected map[string]bool) bool {
 // preserves the proportional ratio between blocks as set by the LLM:
 // when scaling up, prefers the block with the lowest current/original ratio;
 // when scaling down, prefers the block with the highest ratio.
-// Each block stays within [1, 2x its original repeats]: if the
-// structure can't reach the target within that, ValidateDuration will
+// Each block stays within [1, 2x its original repeats] and, when
+// the methodology declares a repeat maximum, never past it
+// (cycle 041): duration compliance is never bought by inflating
+// a block outside its declared shape. If the structure can't
+// reach the target within that, ValidateDuration will
 // reject it and trigger a retry with a better structure — or, for the
 // finer knobs below, scalePhaseRepeats/scaleFine take over.
-func (t *Training) scaleRepeats(blocks []*Block, targetDuration int, protected map[string]bool) {
+func (t *Training) scaleRepeats(blocks []*Block, targetDuration int, protected map[string]bool, maxRepeats int) {
 	abs := func(x int) int {
 		if x < 0 {
 			return -x
@@ -749,8 +758,8 @@ func (t *Training) scaleRepeats(blocks []*Block, targetDuration int, protected m
 				// block never moves, and a long-duration bout never gains
 				// a repeat: the fine scaler extends its duration instead,
 				// so one continuous bout stays one bout.
-				if b.Repeats >= 2*original[i] || blockProtected(b, protected) ||
-					blockHasLongDuration(b) {
+				if b.Repeats >= 2*original[i] || (maxRepeats > 0 && b.Repeats >= maxRepeats) ||
+					blockProtected(b, protected) || blockHasLongDuration(b) {
 					continue
 				}
 				b.Repeats++
@@ -818,7 +827,7 @@ func (t *Training) scaleWorkRepeats(targetDuration int, protected map[string]boo
 			blocks = append(blocks, &t.Routines[i].Blocks[j])
 		}
 	}
-	t.scaleRepeats(blocks, targetDuration, protected)
+	t.scaleRepeats(blocks, targetDuration, protected, t.MaxBlockRepeats)
 }
 
 // scalePhaseRepeats is the same greedy repeat scaling over the
@@ -838,7 +847,7 @@ func (t *Training) scalePhaseRepeats(targetDuration int) {
 			blocks = append(blocks, &t.Routines[i].Blocks[j])
 		}
 	}
-	t.scaleRepeats(blocks, targetDuration, nil)
+	t.scaleRepeats(blocks, targetDuration, nil, 0)
 }
 
 // withinDurationBand reports whether the computed duration falls in

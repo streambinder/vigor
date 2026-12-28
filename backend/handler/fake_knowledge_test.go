@@ -158,6 +158,13 @@ func (c *handlerFakeKnowledgeConn) QueryContext(_ context.Context, query string,
 		columns := []string{"id", "name", "description", "work", "duration_based", "exercises_per_hour", "context", "created_at", "updated_at"}
 		row := []driver.Value{"strength", "Strength", "progressive overload", `{"minDifficulty":20,"maxDifficulty":90}`, false, `{"min":4,"max":8}`, `{"applies_when":["fixture"],"best_for":["strength"],"avoid_when":[],"tradeoffs":["fixture tradeoff"],"pairs_with":[],"evidence":[{"product_rule":"fixture"}]}`, now, now}
 		return &handlerFakeKnowledgeRows{columns: columns, values: [][]driver.Value{row}}, nil
+	case strings.Contains(lower, `from "load_classes"`):
+		// generation fails loud on an empty load-class table
+		// since cycle 041: the fixture declares one class, as
+		// the production bootstrap guarantees
+		columns := []string{"id", "mechanic", "primary_muscles", "exercise_types", "step_percent_min", "step_percent_max", "decrease_percent", "bodyweight_fraction", "prior_fraction", "rounding_kg", "created_at", "updated_at"}
+		row := []driver.Value{"fixture", "compound", "{quads,glutes,back}", "{}", 5.0, 5.0, 10.0, 0.2, 0.8, 1.0, now, now}
+		return &handlerFakeKnowledgeRows{columns: columns, values: [][]driver.Value{row}}, nil
 	case strings.Contains(lower, `from "goals"`):
 		columns := []string{"id", "description", "aliases", "sessions_per_week", "session_duration_mins", "methodology_weights", "preferred_hours", "context", "created_at", "updated_at"}
 		row := []driver.Value{"build-strength", "Build strength", "{}", "{2,3}", "{30,60}", `{"strength":1}`, "{0,24}", `{"applies_when":["fixture"],"best_for":["strength"],"avoid_when":[],"tradeoffs":[],"pairs_with":[],"evidence":[{"product_rule":"fixture"}]}`, now, now}
