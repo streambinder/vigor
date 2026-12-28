@@ -6,6 +6,37 @@ import '../design/tokens.dart';
 import '../models/exercise.dart';
 import '../services/exercise_player_service.dart';
 
+/// Minimal exercise carrying only what a thumbnail and a
+/// muscle line render, for a performed identity known by
+/// catalog ID and snapshot name (cycle 043). Instructions and
+/// detail stay with the proposed exercise record.
+Exercise thumbnailExercise({
+  required String id,
+  required String name,
+  List<String> equipment = const [],
+  List<String> muscles = const [],
+  String mode = '',
+  String type = '',
+  bool? loadable,
+}) => Exercise(
+  id: id,
+  name: name,
+  equipment: equipment,
+  muscles: muscles,
+  instructions: const [],
+  movementPattern: const [],
+  mechanic: '',
+  force: '',
+  primaryMuscles: muscles,
+  secondaryMuscles: const [],
+  difficulty: 0,
+  isMobility: false,
+  mode: mode,
+  type: type,
+  flags: const [],
+  loadable: loadable,
+);
+
 /// Row thumbnail for an exercise: the still by default, the no-image
 /// placeholder when the exercise has no still.
 ///

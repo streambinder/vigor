@@ -7,6 +7,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../design/tokens.dart';
 import '../generated/app_localizations.dart';
+import '../dto/exercise_catalog_item.dart';
 import '../models/training.dart';
 import '../models/routine.dart';
 import '../models/block.dart';
@@ -54,6 +55,10 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
   final Set<String> _shufflingActivityIds = {};
   final Map<String, String> _planExerciseNames = {};
 
+  // catalog records by ID, for the muscles and equipment of an
+  // exercise performed by feedback swap (cycle 043)
+  final Map<String, ExerciseCatalogItem> _catalogById = {};
+
   // override draft (cycle 035): anticipated actuals edited
   // during the workout, persisted per training on the device
   ActivityOverrideDraft _overrideDraft = ActivityOverrideDraft();
@@ -84,13 +89,15 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
   }
 
   /// deviation rows carry catalog IDs: resolve display names
-  /// from the catalog, activity names cover the replacements
+  /// from the catalog, activity names cover the replacements.
+  /// The same load resolves a swapped performed exercise.
   Future<void> _loadPlanExerciseNames() async {
     final response = await context.read<ServiceLocator>().planService.getExercises();
     if (!mounted || !response.isSuccess || response.data == null) return;
     setState(() {
       for (final item in response.data!) {
         _planExerciseNames[item.id] = item.name;
+        _catalogById[item.id] = item;
       }
     });
   }
@@ -156,6 +163,7 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
     final reason = switch (deviation.reason) {
       'equipment' => l10n.planDeviationReasonEquipment,
       'safety' => l10n.planDeviationReasonSafety,
+      'feedback' => l10n.planDeviationReasonFeedback,
       _ => deviation.reason,
     };
     return reason.isEmpty ? text : '$text · $reason';
@@ -217,6 +225,12 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
     final response = await context.read<ServiceLocator>().trainingService.getUserFeedback(training.id);
     if (response.isSuccess && mounted) {
       setState(() => _userFeedback = response.data);
+      // a swapped performed exercise resolves its muscles from
+      // the catalog (cycle 043)
+      final actuals = response.data?.actualsByActivityId ?? const {};
+      if (_catalogById.isEmpty && actuals.values.any((a) => a.exerciseId != null)) {
+        _loadPlanExerciseNames();
+      }
     }
   }
 
@@ -1845,16 +1859,35 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
   }
 
   Widget _buildActivityRow(Activity activity, bool isDark, {bool isFirstInBlock = false}) {
-    final exercise = _parseExercise(activity.detail);
+    final l10n = AppLocalizations.of(context);
+    final proposedExercise = _parseExercise(activity.detail);
     final actual = _userFeedback?.actualsByActivityId[activity.id] ??
         _overrideDraft.actualFor(activity.id);
+    // a feedback swap shows the performed identity (cycle 043):
+    // name snapshot, thumbnail and muscles by catalog ID, proposed
+    // exercise still named beside it. The detail modal stays with
+    // the proposal, so a swapped row does not open it under the
+    // performed name.
+    final swapped = actual?.isSwapped(activity.exerciseId) ?? false;
+    final performedItem = swapped ? _catalogById[actual!.exerciseId] : null;
+    final exercise = swapped
+        ? thumbnailExercise(
+            id: actual!.exerciseId!,
+            name: actual.name ?? actual.exerciseId!,
+            equipment: performedItem?.equipment ?? const [],
+            muscles: performedItem?.primaryMuscles ?? const [],
+            mode: performedItem?.mode ?? '',
+            type: performedItem?.type ?? '',
+            loadable: performedItem?.loadable,
+          )
+        : proposedExercise;
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
           child: GestureDetector(
-            onTap: exercise != null ? () => ExerciseModal.show(context, exercise) : null,
+            onTap: !swapped && exercise != null ? () => ExerciseModal.show(context, exercise) : null,
             behavior: HitTestBehavior.opaque,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1883,9 +1916,17 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
                             color: VigorColors.textPrimary(context),
                             decoration: (actual?.isSkipped ?? false) ? TextDecoration.lineThrough : null,
                           )),
-                      if (exercise != null && (exercise.equipment.isNotEmpty || exercise.muscles.isNotEmpty || activity.modifiers.isNotEmpty)) ...[
+                      if (swapped) ...[
                         const SizedBox(height: VigorSpacing.xs),
-                        _buildExerciseDetails(exercise, activity.modifiers),
+                        Text(
+                          l10n.proposedExercise(activity.name),
+                          style: VigorTypography.caption.copyWith(color: VigorColors.textSecondary(context)),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                      if (exercise != null && (exercise.equipment.isNotEmpty || exercise.muscles.isNotEmpty || (!swapped && activity.modifiers.isNotEmpty))) ...[
+                        const SizedBox(height: VigorSpacing.xs),
+                        _buildExerciseDetails(exercise, swapped ? const [] : activity.modifiers),
                       ],
                       const SizedBox(height: VigorSpacing.sm),
                       _buildActivityTags(activity, actual),
@@ -1979,19 +2020,21 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
         ],
       );
     }
-    final reps = actual?.reps ?? activity.reps;
-    final duration = actual?.duration ?? activity.duration;
-    final weight = actual?.weightKg ?? activity.weightKg;
+    // a swapped dose never inherits proposed dimensions
+    final swapped = actual?.isSwapped(activity.exerciseId) ?? false;
+    final reps = actual?.reps ?? (swapped ? 0 : activity.reps);
+    final duration = actual?.duration ?? (swapped ? 0 : activity.duration);
+    final weight = actual?.weightKg ?? (swapped ? 0 : activity.weightKg);
     return Wrap(
       spacing: VigorSpacing.xs,
       runSpacing: VigorSpacing.xs,
       children: [
-        if (reps > 0) _buildTag(Icons.repeat, '$reps', deviating: actual?.reps != null && actual!.reps != activity.reps),
+        if (reps > 0) _buildTag(Icons.repeat, '$reps', deviating: swapped || (actual?.reps != null && actual!.reps != activity.reps)),
         if (weight > 0)
           _buildTag(Icons.fitness_center, '${formatWeightValue(weight)}kg',
-              deviating: actual?.weightKg != null && actual!.weightKg != activity.weightKg),
+              deviating: swapped || (actual?.weightKg != null && actual!.weightKg != activity.weightKg)),
         if (duration > 0)
-          _buildTag(Icons.timer, _formatTime(duration), deviating: actual?.duration != null && actual!.duration != activity.duration),
+          _buildTag(Icons.timer, _formatTime(duration), deviating: swapped || (actual?.duration != null && actual!.duration != activity.duration)),
         if (activity.rest > 0) _buildTag(Icons.hourglass_bottom, '${activity.rest}s'),
       ],
     );

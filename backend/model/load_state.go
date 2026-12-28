@@ -297,7 +297,9 @@ func trainingCompletedAt(training Training) time.Time {
 // FractionalSetsOf counts one session's fractional sets per
 // muscle group from its work routines: 1.0 primary, 0.5
 // secondary, block repeats as sets, skipped actuals excluded.
-// It is the one counting core the load derivation and the weekly
+// A swapped actual counts the performed exercise's muscles
+// (cycle 043): the accounting follows the work done. It is the
+// one counting core the load derivation and the weekly
 // reservation counter share (cycle 031).
 func FractionalSetsOf(
 	training Training,
@@ -316,10 +318,11 @@ func FractionalSetsOf(
 				repeats = 1
 			}
 			for _, activity := range block.Activities {
-				if actual, recorded := actuals[activity.ID]; recorded && actual.Skipped {
+				actual, recorded := actuals[activity.ID]
+				if recorded && actual.Skipped {
 					continue
 				}
-				ex, ok := byID[activity.ExerciseID]
+				ex, ok := byID[actual.PerformedExerciseID(activity.ExerciseID)]
 				if !ok {
 					continue
 				}

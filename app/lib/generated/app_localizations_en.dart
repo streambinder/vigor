@@ -2741,6 +2741,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planDeviationReasonSafety => 'Safety';
 
   @override
+  String get swapExercise => 'Swap exercise';
+
+  @override
+  String get revertSwap => 'Revert swap';
+
+  @override
+  String proposedExercise(String exercise) {
+    return 'Proposed: $exercise';
+  }
+
+  @override
+  String get planDeviationReasonFeedback => 'Feedback swap';
+
+  @override
   String get methodologyPlan => 'Trainer plan';
 
   @override

@@ -19,21 +19,33 @@ import (
 // retrieves.
 
 // catalogExercisesFor resolves every exercise ID the trainings
-// reference against the knowledge catalog. Unknown IDs stay
-// absent and count zero in the derivation, never an error.
-func catalogExercisesFor(trainings []model.Training) ([]model.Exercise, error) {
+// reference against the knowledge catalog, proposed and swapped
+// performed alike (cycle 043): the muscle accounting follows
+// the performed identity, so its catalog record must resolve.
+// Unknown IDs stay absent and count zero in the derivation,
+// never an error.
+func catalogExercisesFor(
+	trainings []model.Training,
+	feedback map[uuid.UUID]model.TrainingFeedback,
+) ([]model.Exercise, error) {
 	seen := make(map[string]bool)
 	var ids []string
+	add := func(id string) {
+		if id != "" && !seen[id] {
+			seen[id] = true
+			ids = append(ids, id)
+		}
+	}
 	for _, training := range trainings {
 		for _, routine := range training.Routines {
 			for _, block := range routine.Blocks {
 				for _, activity := range block.Activities {
-					if activity.ExerciseID != "" && !seen[activity.ExerciseID] {
-						seen[activity.ExerciseID] = true
-						ids = append(ids, activity.ExerciseID)
-					}
+					add(activity.ExerciseID)
 				}
 			}
+		}
+		for _, actual := range feedback[training.ID].Actuals() {
+			add(actual.ExerciseID)
 		}
 	}
 	if len(ids) == 0 {
@@ -108,7 +120,8 @@ func loadRecentLoadState(
 		Find(&trainings).Error; err != nil {
 		return model.LoadState{}, fmt.Errorf("readiness trainings: %w", err)
 	}
-	catalog, err := catalogExercisesFor(trainings)
+	feedback := batchFeedback(userID, trainings)
+	catalog, err := catalogExercisesFor(trainings, feedback)
 	if err != nil {
 		return model.LoadState{}, err
 	}
@@ -117,7 +130,7 @@ func loadRecentLoadState(
 		external = snapshot.ExternalWorkouts
 	}
 	return model.DeriveLoadState(now, trainings,
-		batchFeedback(userID, trainings),
+		feedback,
 		batchHeartRate(userID, trainings),
 		catalog, external), nil
 }

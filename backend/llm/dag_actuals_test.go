@@ -242,3 +242,164 @@ func TestHistoryNodeUnmitigatedRatings(t *testing.T) {
 		t.Fatalf("avoid = %v, want [bench-press]", result.AvoidExercises)
 	}
 }
+
+// Cycle 043: a swap splits the identities. The performed
+// exercise learns the performed dose as an anchor with no
+// rating; the proposed exercise keeps the rating, unmitigated,
+// because it was not performed below the proposal, it was
+// replaced.
+func TestCollectExerciseSignalsSwapSplit(t *testing.T) {
+	training := actualsTraining()
+	feedback := map[uuid.UUID]model.TrainingFeedback{
+		training.ID: {
+			ActivityFeedback: datatypes.JSON(`{"bench-press":"impossible"}`),
+			ActivityActuals: datatypes.JSON(
+				`{"act-bench":{"exerciseId":"dumbbell-press","reps":10,"weightKg":20}}`),
+		},
+	}
+	signals := collectExerciseSignals([]model.Training{training}, feedback)
+
+	performed := signals["dumbbell-press"]
+	if performed == nil || !performed.performed ||
+		performed.lastWeight != 20 || performed.lastReps != 10 {
+		t.Fatalf("performed signal = %+v, want anchor 20kgx10", performed)
+	}
+	if performed.latest != "" {
+		t.Fatalf("rating transferred to performed: %+v", performed)
+	}
+	if len(performed.sessions) != 1 {
+		t.Fatalf("performed sessions = %+v, want one deload entry", performed.sessions)
+	}
+
+	proposed := signals["bench-press"]
+	if proposed == nil || proposed.latest != "impossible" ||
+		proposed.latestReduced || !proposed.latestSwapped ||
+		proposed.impossibleCount != 1 {
+		t.Fatalf("proposed signal = %+v, want unmitigated impossible", proposed)
+	}
+	if proposed.performed {
+		t.Fatalf("proposed credited with performed load: %+v", proposed)
+	}
+	if proposed.latestProposed.WeightKg != 40 ||
+		!proposed.latestActual.IsZero() {
+		t.Fatalf("proposed doses = %+v/%+v, want 40 and absent",
+			proposed.latestProposed, proposed.latestActual)
+	}
+
+	// the anchor facts carry the same split for plan resolution
+	anchors := CollectLoadAnchors([]model.Training{training}, feedback)
+	byID := make(map[string]bool)
+	for _, anchor := range anchors {
+		byID[anchor.ExerciseID] = anchor.Performed
+		if anchor.ExerciseID == "dumbbell-press" &&
+			(anchor.LastWeight != 20 || anchor.Rating != "") {
+			t.Fatalf("performed anchor = %+v", anchor)
+		}
+		if anchor.ExerciseID == "bench-press" &&
+			(anchor.Performed || anchor.Rating != "impossible" ||
+				anchor.ProposedWeight != 40 || anchor.Reduced) {
+			t.Fatalf("proposed anchor = %+v", anchor)
+		}
+	}
+	if !byID["dumbbell-press"] {
+		t.Fatalf("anchors = %+v, want performed dumbbell-press", anchors)
+	}
+}
+
+// Cycle 043: impossible with a swap counts toward the avoid
+// fold like an unmitigated impossible; twice swapped away and
+// rated impossible, the proposed exercise leaves the pool. An
+// easy rating with a swap progresses the proposed exercise
+// from the proposed dose.
+func TestHistoryNodeSwapRatings(t *testing.T) {
+	installFakeDecisionClient(t, &fakeDecisionClient{
+		answers: map[string]dm.Answer{},
+	})
+	var trainings []model.Training
+	feedback := map[uuid.UUID]model.TrainingFeedback{}
+	for range 2 {
+		session := actualsTraining()
+		trainings = append(trainings, session)
+		feedback[session.ID] = model.TrainingFeedback{
+			ActivityFeedback: datatypes.JSON(`{"bench-press":"impossible"}`),
+			ActivityActuals: datatypes.JSON(
+				`{"act-bench":{"exerciseId":"push-up","reps":12}}`),
+		}
+	}
+	result, _, err := runHistoryNode(
+		context.Background(), trainings, feedback,
+		nil, nil, NewKnowledgeTracker())
+	if err != nil {
+		t.Fatalf("runHistoryNode: %v", err)
+	}
+	if len(result.AvoidExercises) != 1 ||
+		result.AvoidExercises[0] != "bench-press" {
+		t.Fatalf("avoid = %v, want [bench-press]", result.AvoidExercises)
+	}
+
+	training := actualsTraining()
+	feedback = map[uuid.UUID]model.TrainingFeedback{
+		training.ID: {
+			ActivityFeedback: datatypes.JSON(`{"bench-press":"easy"}`),
+			ActivityActuals: datatypes.JSON(
+				`{"act-bench":{"exerciseId":"push-up","reps":12}}`),
+		},
+	}
+	result, step, err := runHistoryNode(
+		context.Background(), []model.Training{training}, feedback,
+		nil, nil, NewKnowledgeTracker())
+	if err != nil {
+		t.Fatalf("runHistoryNode: %v", err)
+	}
+	found := false
+	for _, p := range result.Progressions {
+		if p.ExerciseID == "bench-press" {
+			found = true
+			if p.Action != "progress" || float64(p.FromWeight) != 40 ||
+				p.FromReps != 8 {
+				t.Fatalf("progression = %+v, want progress from proposed 40kgx8", p)
+			}
+		}
+	}
+	if !found {
+		t.Fatalf("progressions = %+v, want bench-press", result.Progressions)
+	}
+	state := step.DM.Data().State
+	if !strings.Contains(state,
+		"bench-press: proposed 40kg×8, performed push-up instead 12 reps, "+
+			"rating easy (rates the proposed dose)") {
+		t.Fatalf("history state missing proposed swap line: %q", state)
+	}
+	if !strings.Contains(state, "push-up: performed 12 reps (substitute)") {
+		t.Fatalf("history state missing performed line: %q", state)
+	}
+}
+
+// Cycle 043: an exercise also performed unswapped in the
+// session stands as performed; a swapped sibling instance
+// does not unmitigate its rating.
+func TestCollectExerciseSignalsSwapSiblingPerformed(t *testing.T) {
+	training := actualsTraining()
+	training.Routines[0].Blocks[0].Activities = append(
+		training.Routines[0].Blocks[0].Activities,
+		model.Activity{
+			ID: "act-bench-2", ExerciseID: "bench-press",
+			Name: "Bench Press", Reps: 8, WeightKg: 40,
+		})
+	feedback := map[uuid.UUID]model.TrainingFeedback{
+		training.ID: {
+			ActivityFeedback: datatypes.JSON(`{"bench-press":"impossible"}`),
+			ActivityActuals: datatypes.JSON(
+				`{"act-bench":{"exerciseId":"push-up","reps":12},` +
+					`"act-bench-2":{"weightKg":30}}`),
+		},
+	}
+	sig := collectExerciseSignals([]model.Training{training}, feedback)["bench-press"]
+	if sig == nil || !sig.latestReduced || sig.latestSwapped ||
+		sig.impossibleCount != 0 {
+		t.Fatalf("sibling signal = %+v, want mitigated performed", sig)
+	}
+	if !sig.performed || sig.lastWeight != 30 {
+		t.Fatalf("sibling performed = %+v, want 30kg anchor", sig)
+	}
+}

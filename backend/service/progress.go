@@ -101,7 +101,11 @@ func GetProgress(userID uuid.UUID) (model.Progress, error) {
 	}, nil
 }
 
-// CalculateMuscleImpact computes recency-weighted training stress for each muscle group.
+// CalculateMuscleImpact computes recency-weighted training stress
+// for each muscle group. The stress follows the performed work
+// (cycle 043): feedback actuals resolve the performed identity,
+// a skipped activity stresses nothing, and a swapped activity
+// heats the performed exercise's muscles.
 func CalculateMuscleImpact(userID uuid.UUID, exercises map[string]*model.Exercise, allMuscles map[string]bool) map[string]model.MuscleImpact {
 	now := time.Now()
 	cutoff := now.Add(-time.Hour * 24 * MuscleImpactDays)
@@ -111,6 +115,7 @@ func CalculateMuscleImpact(userID uuid.UUID, exercises map[string]*model.Exercis
 		Preload("Routines.Blocks.Activities").
 		Where("user_id = ? AND completed_at > ?", userID, cutoff).
 		Find(&history)
+	feedback := batchFeedback(userID, history)
 
 	heat := make(map[string]float64)
 	for _, training := range history {
@@ -120,23 +125,31 @@ func CalculateMuscleImpact(userID uuid.UUID, exercises map[string]*model.Exercis
 
 		daysSince := now.Sub(*training.CompletedAt).Hours() / 24
 		decay := math.Pow(0.5, daysSince/MuscleImpactHalfLife)
+		actuals := feedback[training.ID].Actuals()
 
 		for _, routine := range training.Routines {
 			for _, block := range routine.Blocks {
 				for _, activity := range block.Activities {
-					exercise := exercises[activity.ExerciseID]
+					actual, recorded := actuals[activity.ID]
+					if recorded && actual.Skipped {
+						continue
+					}
+					exercise := exercises[actual.PerformedExerciseID(activity.ExerciseID)]
 					if exercise == nil {
 						continue
 					}
 
-					var detail struct {
-						Muscles []string `json:"muscles"`
-					}
-					if err := json.Unmarshal(activity.Detail, &detail); err != nil {
-						detail.Muscles = exercise.Muscles
+					muscles := exercise.Muscles
+					if !actual.Swapped(activity.ExerciseID) {
+						var detail struct {
+							Muscles []string `json:"muscles"`
+						}
+						if err := json.Unmarshal(activity.Detail, &detail); err == nil {
+							muscles = detail.Muscles
+						}
 					}
 
-					for _, muscle := range detail.Muscles {
+					for _, muscle := range muscles {
 						heat[muscle] += decay
 					}
 				}

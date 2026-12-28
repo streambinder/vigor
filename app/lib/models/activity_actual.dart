@@ -17,6 +17,8 @@ class ActivityActual {
   final String? name;
   @JsonKey(name: 'skipped')
   final bool? skipped;
+  @JsonKey(name: 'exerciseId')
+  final String? exerciseId;
 
   ActivityActual({
     this.reps,
@@ -24,6 +26,7 @@ class ActivityActual {
     this.weightKg,
     this.name,
     this.skipped,
+    this.exerciseId,
   });
 
   factory ActivityActual.fromJson(Map<String, dynamic> json) => _$ActivityActualFromJson(json);

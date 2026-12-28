@@ -2674,6 +2674,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String get planDeviationReasonSafety => '安全原因';
 
   @override
+  String get swapExercise => '更换动作';
+
+  @override
+  String get revertSwap => '撤销更换';
+
+  @override
+  String proposedExercise(String exercise) {
+    return '原计划：$exercise';
+  }
+
+  @override
+  String get planDeviationReasonFeedback => '反馈中更换';
+
+  @override
   String get methodologyPlan => '教练计划';
 
   @override
