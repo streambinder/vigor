@@ -108,14 +108,18 @@ Plan _plan({required String id, required bool archived}) => Plan(
 
 class _FakePlanService extends PlanService {
   bool postponeNext = false;
+  bool failFetch = false;
+  List<Plan> plans = [
+    _plan(id: 'plan-1', archived: false),
+    _plan(id: 'plan-2', archived: true),
+  ];
   String? generatedPlanId;
   String? generatedDayId;
 
   @override
-  Future<ApiResponse<List<Plan>>> getPlans() async => ApiResponse.success([
-    _plan(id: 'plan-1', archived: false),
-    _plan(id: 'plan-2', archived: true),
-  ], 200);
+  Future<ApiResponse<List<Plan>>> getPlans() async => failFetch
+      ? ApiResponse.error('no backend', 500)
+      : ApiResponse.success(plans, 200);
 
   @override
   Future<ApiResponse<PostPlanGenerateResponse>> generatePlan({
@@ -333,6 +337,51 @@ void main() {
 
     // back in custom mode: duration slider returns
     expect(find.text(l10n.duration), findsOneWidget);
+  });
+
+  testWidgets('no plan on the profile hides the plan tab', (tester) async {
+    planService.plans = [];
+    await pumpModal(tester);
+
+    expect(find.text(l10n.planMode), findsNothing);
+    expect(find.text(l10n.trainingRoutines), findsOneWidget);
+    expect(find.text(l10n.sessionModeMobility), findsOneWidget);
+  });
+
+  testWidgets('archived-only plans hide the plan tab', (tester) async {
+    planService.plans = [_plan(id: 'plan-2', archived: true)];
+    await pumpModal(tester);
+
+    expect(find.text(l10n.planMode), findsNothing);
+    expect(find.text(l10n.trainingRoutines), findsOneWidget);
+    expect(find.text(l10n.sessionModeMobility), findsOneWidget);
+  });
+
+  testWidgets('an active plan shows the plan tab', (tester) async {
+    await pumpModal(tester);
+
+    expect(find.text(l10n.planMode), findsOneWidget);
+    expect(find.text(l10n.trainingRoutines), findsOneWidget);
+    expect(find.text(l10n.sessionModeMobility), findsOneWidget);
+  });
+
+  testWidgets('a failed plan fetch hides the plan tab', (tester) async {
+    planService.failFetch = true;
+    await pumpModal(tester);
+
+    expect(find.text(l10n.planMode), findsNothing);
+  });
+
+  testWidgets('a cached active plan seeds the plan tab', (tester) async {
+    locator.plansNotifier.value = [
+      _plan(id: 'plan-1', archived: false),
+      _plan(id: 'plan-2', archived: true),
+    ];
+    planService.failFetch = true;
+    await pumpModal(tester);
+
+    // the seed shows the tab and a failed refresh keeps it
+    expect(find.text(l10n.planMode), findsOneWidget);
   });
 
   testWidgets('calibration disables plan mode', (tester) async {

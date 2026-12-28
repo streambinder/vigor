@@ -140,6 +140,13 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
     _loadMethodologies();
     _loadAvailableTypes();
     _loadRecommendedDuration();
+    // seed from the shared cache when it is already loaded, so
+    // the plan tab does not pop in after the fetch for users
+    // who have a plan; the fetch below stays authoritative
+    final cachedPlans = context.read<ServiceLocator>().plansNotifier.value;
+    if (cachedPlans != null) {
+      _plans = cachedPlans.where((plan) => !plan.archived).toList();
+    }
     _loadPlans();
     _isCalibrating = context.read<ServiceLocator>().isCalibratingNotifier.value;
     if (_isCalibrating) _applyCalibrationLocks();
@@ -217,6 +224,14 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
       if (response.isSuccess && response.data != null) {
         setState(() {
           _plans = response.data!.where((plan) => !plan.archived).toList();
+          // the cached seed may have let the user enter plan
+          // mode before this fetch landed: if no active plan
+          // remains, the tab goes away and so does the mode
+          if (_plans.isEmpty && _sessionMode == _SessionMode.plan) {
+            _sessionMode = _SessionMode.training;
+            _selectedPlan = null;
+            _selectedPlanDayId = null;
+          }
         });
       }
     } catch (_) {
@@ -2127,13 +2142,17 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
                             icon: Icons.fitness_center,
                             selectedColor: VigorColors.persimmon,
                           ),
-                          VigorSegmentedControlItem(
-                            value: _SessionMode.plan,
-                            label: l10n.planMode,
-                            icon: Icons.assignment_outlined,
-                            enabled: !_isCalibrating,
-                            selectedColor: VigorColors.indigo,
-                          ),
+                          // the plan tab exists only for users
+                          // with at least one active plan on the
+                          // profile; archived-only counts as none
+                          if (_plans.isNotEmpty)
+                            VigorSegmentedControlItem(
+                              value: _SessionMode.plan,
+                              label: l10n.planMode,
+                              icon: Icons.assignment_outlined,
+                              enabled: !_isCalibrating,
+                              selectedColor: VigorColors.indigo,
+                            ),
                           VigorSegmentedControlItem(
                             value: _SessionMode.flow,
                             label: l10n.sessionModeMobility,
