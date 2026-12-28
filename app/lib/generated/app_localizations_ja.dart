@@ -1170,7 +1170,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get goalSportsDescription => 'パワーと俊敏性のトレーニングで運動能力を向上';
 
   @override
-  String get thisWeek => '今週';
+  String get lastSevenDays => '直近7日間';
 
   @override
   String get trainingPlan => 'トレーニングプラン';

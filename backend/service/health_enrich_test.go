@@ -10,13 +10,13 @@ import (
 
 // Cycle 019, R5: the Vigor-to-external link uses time overlap (at least
 // 50% of the shorter window) or a gap of at most 30 minutes, plus type
-// plausibility for the training methodology. Seeds use Monday of the
-// current week so the week counts are deterministic.
+// plausibility for the training methodology. Seeds use the first
+// day of the rolling window so the counts are deterministic.
 
 func TestEnrichTrainings_MorningRunDoesNotLinkEveningStrength(t *testing.T) {
 	db := setupWeeklyTargetDB(t)
 	userID := uuid.New()
-	weekStart := startOfWeek(time.Now())
+	weekStart := rollingWeekStart(time.Now())
 
 	// evening Vigor strength training, window 18:00-19:00
 	insertWeeklyTraining(t, db, userID, "strength", 3600, weekStart.Add(19*time.Hour))
@@ -29,20 +29,20 @@ func TestEnrichTrainings_MorningRunDoesNotLinkEveningStrength(t *testing.T) {
 
 	week := computeCurrentWeek(userID, time.UTC, time.Now())
 	// no link: the run still counts as its own external session, but
-	// both sessions fall on Monday, so the weekly counter counts one
+	// both sessions fall on the same day, so the counter counts one
 	// training day
 	if week.DaysCompleted != 1 {
 		t.Fatalf("daysCompleted = %d, want 1 (two sessions, one day)", week.DaysCompleted)
 	}
-	if got := sortedInts(week.ExternalDays); len(got) != 1 || got[0] != 0 {
-		t.Fatalf("externalDays = %v, want [0]", week.ExternalDays)
+	if got := sortedInts(week.ExternalDays); len(got) != 1 || got[0] != mondayBasedWeekday(weekStart) {
+		t.Fatalf("externalDays = %v, want [%d]", week.ExternalDays, mondayBasedWeekday(weekStart))
 	}
 }
 
 func TestEnrichTrainings_ShortOverlapDoesNotLink(t *testing.T) {
 	db := setupWeeklyTargetDB(t)
 	userID := uuid.New()
-	weekStart := startOfWeek(time.Now())
+	weekStart := rollingWeekStart(time.Now())
 
 	// Vigor strength training, window 18:00-19:00
 	insertWeeklyTraining(t, db, userID, "strength", 3600, weekStart.Add(19*time.Hour))
@@ -60,19 +60,19 @@ func TestEnrichTrainings_ShortOverlapDoesNotLink(t *testing.T) {
 	if week.DaysCompleted != 1 {
 		t.Fatalf("daysCompleted = %d, want 1 (two sessions, one day)", week.DaysCompleted)
 	}
-	if got := sortedInts(week.ExternalDays); len(got) != 1 || got[0] != 0 {
-		t.Fatalf("externalDays = %v, want [0] (unlinked session)", week.ExternalDays)
+	if got := sortedInts(week.ExternalDays); len(got) != 1 || got[0] != mondayBasedWeekday(weekStart) {
+		t.Fatalf("externalDays = %v, want [%d] (unlinked session)", week.ExternalDays, mondayBasedWeekday(weekStart))
 	}
 }
 
 func TestEnrichTrainings_MidnightCrossoverLinks(t *testing.T) {
 	db := setupWeeklyTargetDB(t)
 	userID := uuid.New()
-	weekStart := startOfWeek(time.Now())
+	weekStart := rollingWeekStart(time.Now())
 
-	// Vigor strength training completed Monday 23:40, window 22:40-23:40
+	// Vigor strength training completed 23:40, window 22:40-23:40
 	insertWeeklyTraining(t, db, userID, "strength", 3600, weekStart.Add(23*time.Hour+40*time.Minute))
-	// its Health Connect record starts Tuesday 00:05: a 25-minute gap,
+	// its Health Connect record starts next day 00:05: a 25-minute gap,
 	// across midnight, so the old same-day rule would miss it
 	insertWeeklyExternal(t, db, userID, "STRENGTH_TRAINING", weekStart.AddDate(0, 0, 1).Add(5*time.Minute), 45, nil)
 
@@ -92,9 +92,9 @@ func TestEnrichTrainings_MidnightCrossoverLinks(t *testing.T) {
 func TestEnrichTrainings_TwoTrainingsOneDayCountsOneDay(t *testing.T) {
 	db := setupWeeklyTargetDB(t)
 	userID := uuid.New()
-	weekStart := startOfWeek(time.Now())
+	weekStart := rollingWeekStart(time.Now())
 
-	// two Vigor strength trainings on Monday
+	// two Vigor strength trainings on the same day
 	morningID := insertWeeklyTraining(t, db, userID, "strength", 3600, weekStart.Add(9*time.Hour))
 	insertWeeklyTraining(t, db, userID, "strength", 2700, weekStart.Add(19*time.Hour))
 	// one external session overlapping the morning training only
@@ -125,7 +125,7 @@ func TestEnrichTrainings_TwoTrainingsOneDayCountsOneDay(t *testing.T) {
 func TestEnrichTrainings_WalkNeverLinks(t *testing.T) {
 	db := setupWeeklyTargetDB(t)
 	userID := uuid.New()
-	weekStart := startOfWeek(time.Now())
+	weekStart := rollingWeekStart(time.Now())
 
 	// a recorded walk exactly over the training window must not link:
 	// excluded types have no family and never count
@@ -340,7 +340,7 @@ func TestUpdateTrainingFeedback_RelinksOnCompletedInChange(t *testing.T) {
 func TestEnrichTrainings_LinkWriteFailureSurfaces(t *testing.T) {
 	db := setupWeeklyTargetDB(t)
 	userID := uuid.New()
-	weekStart := startOfWeek(time.Now())
+	weekStart := rollingWeekStart(time.Now())
 	insertWeeklyTraining(t, db, userID, "strength", 3600, weekStart.Add(19*time.Hour))
 	insertWeeklyExternal(t, db, userID, "STRENGTH_TRAINING", weekStart.Add(18*time.Hour), 60, nil)
 	if err := db.Exec(`CREATE TRIGGER fail_link

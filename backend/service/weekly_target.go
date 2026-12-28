@@ -11,7 +11,7 @@ import (
 const weeklyTargetHistoryWeeks = 4
 
 // GetWeeklyTarget computes the weekly target for a user based on their goals and history.
-// loc is the user's timezone: the week and the session days are computed in it.
+// loc is the user's timezone: the rolling window and the session days are computed in it.
 func GetWeeklyTarget(userID uuid.UUID, loc *time.Location) (model.WeeklyTarget, error) {
 	var profile model.Profile
 	if err := database.DB.Where("user_id = ?", userID).First(&profile).Error; err != nil {
@@ -147,7 +147,7 @@ func parseMethodologyWeights(weights map[string]any) map[string]float64 {
 }
 
 func computeCurrentWeek(userID uuid.UUID, loc *time.Location, now time.Time) model.WeekProgress {
-	weekStart := startOfWeek(now)
+	weekStart := rollingWeekStart(now)
 	weekEnd := weekStart.AddDate(0, 0, 7)
 	// the window bounds go to the database as UTC instants: the stored
 	// timestamps are UTC, and comparing across representations (e.g. a
@@ -212,12 +212,12 @@ func computeCurrentWeek(userID uuid.UUID, loc *time.Location, now time.Time) mod
 		avgDuration = (totalDuration / totalSessions) / 60
 	}
 
-	daysRemaining := max(int(weekEnd.Sub(now).Hours()/24), 0)
-
 	return model.WeekProgress{
-		WeekStart:         weekStart,
-		DaysCompleted:     len(completedDays),
-		DaysRemaining:     daysRemaining,
+		WeekStart:     weekStart,
+		DaysCompleted: len(completedDays),
+		// a rolling window ends today, so it has no days left;
+		// the field stays in the payload for older apps
+		DaysRemaining:     0,
 		MethodologiesUsed: methodList,
 		AvgDurationMins:   avgDuration,
 		CompletedDays:     dayList,
@@ -256,7 +256,7 @@ func mondayBasedWeekday(t time.Time) int {
 }
 
 func computeHistory(userID uuid.UUID, minTarget int, loc *time.Location, now time.Time) []model.WeekSummary {
-	currentWeekStart := startOfWeek(now)
+	currentWeekStart := rollingWeekStart(now)
 
 	var history []model.WeekSummary
 
@@ -295,11 +295,8 @@ func computeHistory(userID uuid.UUID, minTarget int, loc *time.Location, now tim
 	return history
 }
 
-// startOfWeek returns Monday 00:00:00 of the week containing t.
-func startOfWeek(t time.Time) time.Time {
-	weekday := int(t.Weekday())
-	if weekday == 0 {
-		weekday = 7
-	}
-	return time.Date(t.Year(), t.Month(), t.Day()-weekday+1, 0, 0, 0, 0, t.Location())
+// rollingWeekStart returns midnight 6 days before t: the first
+// day of the rolling 7-day window that ends today (cycle 040).
+func rollingWeekStart(t time.Time) time.Time {
+	return time.Date(t.Year(), t.Month(), t.Day()-6, 0, 0, 0, 0, t.Location())
 }

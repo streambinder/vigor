@@ -230,7 +230,7 @@ func TestWeeklyExternalNegativeDuration(t *testing.T) {
 	db := setupCoverageDB(t)
 	userID := seedCoverageUser(t, db, "margin@example.com", "")
 	now := time.Date(2026, 10, 7, 12, 0, 0, 0, time.UTC)
-	started := startOfWeek(now).AddDate(0, 0, 2).Add(10 * time.Hour)
+	started := rollingWeekStart(now).AddDate(0, 0, 2).Add(10 * time.Hour)
 	if err := db.Exec(`INSERT INTO health_exercise_sessions
 		(id, user_id, exercise_type, started_at, ended_at, hc_record_id)
 		VALUES (?, ?, 'RUNNING', ?, ?, 'margin-run')`,

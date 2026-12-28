@@ -18,18 +18,19 @@ type SynthesizedRecommendation struct {
 	PreferredHours      [2]int             `json:"preferred_hours"`
 }
 
-// WeekProgress tracks training completion for the current week.
+// WeekProgress tracks training completion for the rolling
+// 7-day window that ends today (cycle 040).
 type WeekProgress struct {
-	WeekStart         time.Time `json:"week_start"`
+	WeekStart         time.Time `json:"week_start"`     // first day of the window
 	DaysCompleted     int       `json:"days_completed"` // distinct days with 1+ sessions
-	DaysRemaining     int       `json:"days_remaining"`
+	DaysRemaining     int       `json:"days_remaining"` // always 0, kept for older apps
 	MethodologiesUsed []string  `json:"methodologies_used"`
 	AvgDurationMins   int       `json:"avg_duration_mins"`
 	CompletedDays     []int     `json:"completed_days"` // 0=Mon, 6=Sun
 	ExternalDays      []int     `json:"external_days"`  // 0=Mon, 6=Sun, days with a counted external session
 }
 
-// WeekSummary provides a historical snapshot of a past week's training.
+// WeekSummary provides a snapshot of one past rolling window.
 type WeekSummary struct {
 	WeekStart     time.Time `json:"week_start"`
 	DaysCompleted int       `json:"days_completed"` // distinct days with 1+ sessions

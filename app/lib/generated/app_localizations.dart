@@ -2310,11 +2310,11 @@ abstract class AppLocalizations {
   /// **'Boost athletic ability with power and agility training'**
   String get goalSportsDescription;
 
-  /// No description provided for @thisWeek.
+  /// No description provided for @lastSevenDays.
   ///
   /// In en, this message translates to:
-  /// **'This Week'**
-  String get thisWeek;
+  /// **'Last 7 days'**
+  String get lastSevenDays;
 
   /// No description provided for @trainingPlan.
   ///

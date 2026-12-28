@@ -23,6 +23,7 @@ import '../widgets/progress/progress.dart';
 import '../widgets/readiness_metric_row.dart';
 import '../models/flow_session.dart';
 import '../models/progress.dart';
+import '../models/rolling_week_days.dart';
 import '../models/trained_today.dart';
 import '../models/readiness_metrics.dart';
 import '../models/readiness_summary.dart';
@@ -1158,20 +1159,22 @@ class _HomePageState extends State<HomePage> with AppEventSubscriber<HomePage>, 
 
   Widget _buildWeekDays(BuildContext context, List<int> completedDays) {
     final locale = Localizations.localeOf(context).toString();
-    // generate localized single-letter weekday labels starting from Monday
+    // generate localized single-letter weekday labels by weekday index
     final dayLetters = List.generate(7, (i) {
       // DateTime weekday: 1=Mon...7=Sun; find a known Monday and offset
       final monday = DateTime(2024, 1, 1); // 2024-01-01 is a Monday
       return DateFormat.E(locale).format(monday.add(Duration(days: i)))[0].toUpperCase();
     });
-    final today = (DateTime.now().weekday - 1) % 7;
+    // rolling window, oldest first, today last (cycle 040)
+    final order = rollingWeekDayIndexes(DateTime.now());
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: List.generate(7, (i) {
+      children: List.generate(7, (position) {
+        final i = order[position];
         final isCompleted = completedDays.contains(i);
-        final isToday = i == today;
-        final isPast = i < today;
+        final isToday = position == 6;
+        final isPast = position < 6;
 
         return Container(
           width: 24,
@@ -1681,14 +1684,14 @@ class _WeeklyTargetModal extends StatelessWidget {
           Divider(height: 1, color: VigorColors.border(context)),
           const SizedBox(height: VigorSpacing.md),
 
-          // current week
+          // rolling window
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: VigorSpacing.md),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  l10n.thisWeek,
+                  l10n.lastSevenDays,
                   style: VigorTypography.caption.copyWith(
                     color: VigorColors.textSecondary(context),
                   ),
@@ -1831,17 +1834,19 @@ class _WeeklyTargetModal extends StatelessWidget {
     final locale = Localizations.localeOf(context).toString();
     final monday = DateTime(2024, 1, 1);
     final days = List.generate(7, (i) => DateFormat.E(locale).format(monday.add(Duration(days: i))));
-    final today = (DateTime.now().weekday - 1) % 7;
+    // rolling window, oldest first, today last (cycle 040)
+    final order = rollingWeekDayIndexes(DateTime.now());
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: List.generate(7, (i) {
+      children: List.generate(7, (position) {
+        final i = order[position];
         final isCompleted = week.completedDays.contains(i);
         // days with a counted external session (cycle 019): always
         // completed days too, marked with a dot so the user can tell a
         // Vigor session from an external one.
         final isExternal = week.externalDays.contains(i);
-        final isToday = i == today;
+        final isToday = position == 6;
 
         return Column(
           children: [

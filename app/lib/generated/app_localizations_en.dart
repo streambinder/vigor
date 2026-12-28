@@ -1199,7 +1199,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Boost athletic ability with power and agility training';
 
   @override
-  String get thisWeek => 'This Week';
+  String get lastSevenDays => 'Last 7 days';
 
   @override
   String get trainingPlan => 'Training Plan';

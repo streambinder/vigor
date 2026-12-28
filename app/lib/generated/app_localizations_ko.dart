@@ -1171,7 +1171,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get goalSportsDescription => '파워와 민첩성 훈련으로 운동 능력 향상';
 
   @override
-  String get thisWeek => '이번 주';
+  String get lastSevenDays => '최근 7일';
 
   @override
   String get trainingPlan => '트레이닝 플랜';
