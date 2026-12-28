@@ -9,7 +9,7 @@ RUN go mod download
 COPY backend/ /build/backend/
 COPY cockpit/ .
 # hadolint ignore=DL3062
-RUN go run github.com/a-h/templ/cmd/templ@v0.3.977 generate ./view/ \
+RUN go run github.com/a-h/templ/cmd/templ@v0.3.1118 generate ./view/ \
     && CGO_ENABLED=1 go build -o cockpit main.go
 
 FROM alpine:3.25
