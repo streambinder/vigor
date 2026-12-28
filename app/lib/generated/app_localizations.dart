@@ -5208,6 +5208,30 @@ abstract class AppLocalizations {
   /// **'Safety'**
   String get planDeviationReasonSafety;
 
+  /// No description provided for @swapExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap exercise'**
+  String get swapExercise;
+
+  /// No description provided for @revertSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Revert swap'**
+  String get revertSwap;
+
+  /// No description provided for @proposedExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed: {exercise}'**
+  String proposedExercise(String exercise);
+
+  /// No description provided for @planDeviationReasonFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback swap'**
+  String get planDeviationReasonFeedback;
+
   /// No description provided for @methodologyPlan.
   ///
   /// In en, this message translates to:

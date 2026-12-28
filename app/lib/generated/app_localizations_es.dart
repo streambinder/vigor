@@ -2770,6 +2770,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get planDeviationReasonSafety => 'Seguridad';
 
   @override
+  String get swapExercise => 'Cambiar ejercicio';
+
+  @override
+  String get revertSwap => 'Deshacer el cambio';
+
+  @override
+  String proposedExercise(String exercise) {
+    return 'Propuesto: $exercise';
+  }
+
+  @override
+  String get planDeviationReasonFeedback => 'Cambio en la valoración';
+
+  @override
   String get methodologyPlan => 'Plan del entrenador';
 
   @override

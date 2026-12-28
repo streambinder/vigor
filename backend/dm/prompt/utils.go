@@ -39,31 +39,71 @@ func doseText(dose model.Dose) string {
 // differs or was skipped, and the rating labeled as rating
 // the proposed dose (cycle 035). The three values stay
 // separate so no reader folds the rating onto the performed
-// dose. Lines sort by exercise ID.
+// dose. A swapped actual names both identities (cycle 043):
+// the proposed line records the swap and keeps the rating,
+// and the performed exercise gets its own line with the
+// performed dose and no rating. Lines sort by exercise ID.
 func historyExerciseLines(
 	training model.Training,
 	feedback model.TrainingFeedback,
 ) []string {
 	type entry struct {
-		proposed  model.Dose
-		actual    model.Dose
-		performed bool
+		proposed    model.Dose
+		actual      model.Dose
+		performed   bool
+		performedID string
 	}
 	actuals := feedback.Actuals()
 	entries := make(map[string]entry)
+	performedEntries := make(map[string]model.Dose)
 	for _, routine := range training.Routines {
 		for _, block := range routine.Blocks {
 			for _, activity := range block.Activities {
 				actual, recorded := actuals[activity.ID]
 				performedDose, performed := activity.ActualDose(actual, recorded)
 				proposed := activity.ProposedDose()
+				swapped := recorded && actual.Swapped(activity.ExerciseID)
 				if current, ok := entries[activity.ExerciseID]; !ok ||
 					proposed.Above(current.proposed) {
-					entries[activity.ExerciseID] = entry{
+					e := entry{
 						proposed:  proposed,
 						actual:    performedDose,
 						performed: performed,
 					}
+					if swapped {
+						e.actual = model.Dose{}
+						e.performed = false
+						e.performedID = actual.ExerciseID
+					}
+					entries[activity.ExerciseID] = e
+				}
+				if swapped && performed {
+					if current, ok := performedEntries[actual.ExerciseID]; !ok ||
+						performedDose.Above(current) {
+						performedEntries[actual.ExerciseID] = performedDose
+					}
+				}
+			}
+		}
+	}
+	// an exercise also performed unswapped stands as performed
+	// on its own line, whatever a swapped sibling instance did
+	for _, routine := range training.Routines {
+		for _, block := range routine.Blocks {
+			for _, activity := range block.Activities {
+				actual, recorded := actuals[activity.ID]
+				if recorded && actual.Swapped(activity.ExerciseID) {
+					continue
+				}
+				performedDose, performed := activity.ActualDose(actual, recorded)
+				if !performed {
+					continue
+				}
+				if e, ok := entries[activity.ExerciseID]; ok && e.performedID != "" {
+					e.actual = performedDose
+					e.performed = true
+					e.performedID = ""
+					entries[activity.ExerciseID] = e
 				}
 			}
 		}
@@ -75,6 +115,9 @@ func historyExerciseLines(
 		if !e.proposed.IsZero() {
 			ids[id] = true
 		}
+	}
+	for id := range performedEntries {
+		ids[id] = true
 	}
 	for id, rating := range ratings {
 		if rating != "" {
@@ -93,11 +136,21 @@ func historyExerciseLines(
 		if !e.proposed.IsZero() {
 			line += " proposed " + doseText(e.proposed)
 			switch {
+			case e.performedID != "":
+				line += ", performed " + e.performedID + " instead"
+				if dose, ok := performedEntries[e.performedID]; ok &&
+					!dose.IsZero() {
+					line += " " + doseText(dose)
+				}
 			case !e.performed:
 				line += ", performed skipped"
 			case e.actual != e.proposed:
 				line += ", performed " + doseText(e.actual)
 			}
+		} else if dose, ok := performedEntries[id]; ok && !dose.IsZero() {
+			// performed by swap, never proposed in this session:
+			// its dose stands alone, no rating rates it
+			line += " performed " + doseText(dose) + " (substitute)"
 		}
 		if rating := ratings[id]; rating != "" {
 			if !e.proposed.IsZero() {

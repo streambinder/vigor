@@ -78,9 +78,12 @@ String _activityLine(
 }) {
   final actual = actuals[activity.id];
   final name = actual?.name ?? activity.name;
-  final reps = actual?.reps ?? activity.reps;
-  final duration = actual?.duration ?? activity.duration;
-  final weight = actual?.weightKg ?? activity.weightKg;
+  // a swapped dose never inherits proposed dimensions: the
+  // summary names the performed exercise at its own dose
+  final swapped = actual?.isSwapped(activity.exerciseId) ?? false;
+  final reps = actual?.reps ?? (swapped ? 0 : activity.reps);
+  final duration = actual?.duration ?? (swapped ? 0 : activity.duration);
+  final weight = actual?.weightKg ?? (swapped ? 0 : activity.weightKg);
 
   final sets = inlineSets && block.repeats > 1 ? '${block.repeats}×' : '';
   final volume = reps > 0 ? '$sets$reps' : '$sets${_formatDuration(duration)}';

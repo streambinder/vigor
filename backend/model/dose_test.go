@@ -60,3 +60,38 @@ func TestDoseAboveAndZero(t *testing.T) {
 		t.Fatal("zero check wrong")
 	}
 }
+
+// Cycle 043: a swapped actual performed a different exercise,
+// so unrecorded dimensions are absent, never inherited from
+// the proposal. A swap back to the proposed exercise is no
+// swap and keeps the unswapped extraction.
+func TestActualDoseSwappedNoInherit(t *testing.T) {
+	activity := Activity{ExerciseID: "bench-press", Reps: 8, WeightKg: 40}
+	reps := 12
+	actual, performed := activity.ActualDose(ActivityActual{
+		ExerciseID: "push-up", Reps: &reps,
+	}, true)
+	if !performed || actual != (Dose{Reps: 12}) {
+		t.Fatalf("swapped actual = %+v performed %v, want reps only", actual, performed)
+	}
+	if !(ActivityActual{ExerciseID: "push-up"}).Swapped("bench-press") {
+		t.Fatal("different performed ID must read swapped")
+	}
+	if (ActivityActual{ExerciseID: "bench-press"}).Swapped("bench-press") {
+		t.Fatal("same ID must not read swapped")
+	}
+	if got := (ActivityActual{}).PerformedExerciseID("bench-press"); got != "bench-press" {
+		t.Fatalf("unswapped performed ID = %q", got)
+	}
+	if got := (ActivityActual{ExerciseID: "push-up"}).
+		PerformedExerciseID("bench-press"); got != "push-up" {
+		t.Fatalf("swapped performed ID = %q", got)
+	}
+	weight := 30.0
+	actual, performed = activity.ActualDose(ActivityActual{
+		ExerciseID: "bench-press", WeightKg: &weight,
+	}, true)
+	if !performed || actual != (Dose{WeightKg: 30, Reps: 8}) {
+		t.Fatalf("swap-to-proposed actual = %+v, want inherited reps", actual)
+	}
+}

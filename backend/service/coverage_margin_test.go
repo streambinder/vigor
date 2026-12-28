@@ -111,11 +111,11 @@ func TestStoreErrorsSurface(t *testing.T) {
 	}
 
 	// proficiency recording propagates catalog failures
-	if err := recordUserProficiencies(training, userID, nil); err == nil {
+	if err := recordUserProficiencies(training, userID, nil, nil); err == nil {
 		t.Fatal("recordUserProficiencies without a catalog must fail")
 	}
 	bareKnowledge(t, &model.Exercise{})
-	if err := recordUserProficiencies(training, userID, nil); err == nil {
+	if err := recordUserProficiencies(training, userID, nil, nil); err == nil {
 		t.Fatal("recordUserProficiencies without modifiers must fail")
 	}
 }
@@ -523,7 +523,7 @@ func TestFeedbackValidationErrors(t *testing.T) {
 	actuals := map[string]model.ActivityActual{
 		"activity-1": {WeightKg: &negative},
 	}
-	if err := validateActivityActuals(training, actuals); !errors.Is(err, ErrInvalidActivityActuals) {
+	if _, err := validateActivityActuals(training, actuals); !errors.Is(err, ErrInvalidActivityActuals) {
 		t.Fatalf("validateActivityActuals negative weight = %v", err)
 	}
 }

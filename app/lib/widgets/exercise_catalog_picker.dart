@@ -5,22 +5,33 @@ import '../design/tokens.dart';
 import '../dto/exercise_catalog_item.dart';
 import '../generated/app_localizations.dart';
 import '../models/api_response.dart';
+import '../providers/auth_provider.dart';
 import '../services/service_locator.dart';
 import '../utils/knowledge_labels.dart';
 import 'adaptive/adaptive.dart';
+import 'exercise_thumbnail.dart';
 
 /// Catalog-only exercise picker (cycle 028): search by name,
 /// alias or muscle, tap to choose. Free-text exercises never
-/// enter a plan.
-Future<ExerciseCatalogItem?> showExerciseCatalogPicker(BuildContext context) {
+/// enter a plan or a performed record (cycle 043). The title
+/// and key prefix belong to the caller: the plan builder and
+/// the feedback swap share the selector, not the wording.
+Future<ExerciseCatalogItem?> showExerciseCatalogPicker(
+  BuildContext context, {
+  String? title,
+  String keyPrefix = 'plan',
+}) {
   return showDialog<ExerciseCatalogItem>(
     context: context,
-    builder: (_) => const ExerciseCatalogPicker(),
+    builder: (_) => ExerciseCatalogPicker(title: title, keyPrefix: keyPrefix),
   );
 }
 
 class ExerciseCatalogPicker extends StatefulWidget {
-  const ExerciseCatalogPicker({super.key});
+  final String? title;
+  final String keyPrefix;
+
+  const ExerciseCatalogPicker({super.key, this.title, this.keyPrefix = 'plan'});
 
   @override
   State<ExerciseCatalogPicker> createState() => _ExerciseCatalogPickerState();
@@ -63,6 +74,16 @@ class _ExerciseCatalogPickerState extends State<ExerciseCatalogPicker> {
     });
   }
 
+  /// profile gender for the still variant; the picker also
+  /// opens where no auth provider is in scope
+  String _gender(BuildContext context) {
+    try {
+      return context.read<AuthProvider>().currentUser?.profile.gender ?? '';
+    } catch (_) {
+      return '';
+    }
+  }
+
   List<ExerciseCatalogItem> get _filtered {
     final catalog = _catalog ?? const [];
     final query = _query.trim().toLowerCase();
@@ -98,7 +119,7 @@ class _ExerciseCatalogPickerState extends State<ExerciseCatalogPicker> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                l10n.planAddExercise,
+                widget.title ?? l10n.planAddExercise,
                 style: VigorTypography.headline.copyWith(
                   fontSize: 18,
                   color: VigorColors.textPrimary(context),
@@ -106,7 +127,7 @@ class _ExerciseCatalogPickerState extends State<ExerciseCatalogPicker> {
               ),
               const SizedBox(height: VigorSpacing.md),
               AdaptiveTextField(
-                key: const ValueKey('plan-catalog-search'),
+                key: ValueKey('${widget.keyPrefix}-catalog-search'),
                 controller: _searchController,
                 placeholder: l10n.searchByName,
                 prefix: const Icon(Icons.search, size: 20),
@@ -179,8 +200,25 @@ class _ExerciseCatalogPickerState extends State<ExerciseCatalogPicker> {
           ),
         ].join(' · ');
         return ListTile(
-          key: ValueKey('plan-catalog-item-${item.id}'),
+          key: ValueKey('${widget.keyPrefix}-catalog-item-${item.id}'),
           contentPadding: EdgeInsets.zero,
+          leading: ExerciseThumbnail(
+            exercise: thumbnailExercise(
+              id: item.id,
+              name: item.name,
+              equipment: item.equipment,
+              muscles: item.primaryMuscles,
+              mode: item.mode,
+              type: item.type,
+              loadable: item.loadable,
+            ),
+            playerService: context.read<ServiceLocator>().exercisePlayerService,
+            gender: _gender(context),
+            showPlayBadge: false,
+            width: 40,
+            height: 40,
+            borderRadius: BorderRadius.circular(8),
+          ),
           title: Text(
             item.name,
             style: VigorTypography.body.copyWith(

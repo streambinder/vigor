@@ -655,6 +655,14 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		for _, row := range recentActivityRows {
 			recentExerciseIDs = append(recentExerciseIDs, row.ExerciseID)
 		}
+		// A swapped exercise was performed recently too (cycle
+		// 043): its performed ID joins the exclusion list. The
+		// proposed exercise swapped away stays recent as well,
+		// because it was proposed and the exclusion guards
+		// against re-proposing what the user just declined.
+		recentExerciseIDs = append(recentExerciseIDs,
+			recentPerformedExerciseIDs(requestorProfile.UserID,
+				time.Now().Add(-time.Hour*24*recentTrainingDays))...)
 		// A removed duplicate done recently excludes its survivor
 		// (cycle 029 merge map), or the same movement re-enters
 		// the pool under the surviving name.
@@ -909,7 +917,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 	// 031): recent sessions count the same work whatever pool
 	// generation retrieved. A resolution failure degrades to the
 	// pool fallback inside the DAG, never blocks generation.
-	recentCatalog, catalogErr := catalogExercisesFor(recentTrainings)
+	recentCatalog, catalogErr := catalogExercisesFor(recentTrainings, recentFeedback)
 	if catalogErr != nil {
 		log.Warn().Err(catalogErr).Msg("recent catalog resolution failed")
 	}
@@ -1585,7 +1593,8 @@ func CompleteTraining(userID uuid.UUID, trainingID string, quality *bool, qualit
 		return nil, ErrTrainingNotFound
 	}
 
-	if err := validateActivityActuals(&training, activityActuals); err != nil {
+	activityActuals, err := validateActivityActuals(&training, activityActuals)
+	if err != nil {
 		return nil, err
 	}
 	if _, err := model.NormalizeMuscleChallenge(muscleChallenge); err != nil {
@@ -1614,6 +1623,9 @@ func CompleteTraining(userID uuid.UUID, trainingID string, quality *bool, qualit
 	if err := upsertTrainingFeedback(userID, training.ID, quality, qualityReason, message, activityFeedbackJSON, marshalActivityActuals(activityActuals), muscleChallenge, jointPainMuscles); err != nil {
 		return nil, err
 	}
+	if err := recordFeedbackSwapDeviations(&training, userID, activityActuals); err != nil {
+		return nil, err
+	}
 
 	if len(activityReports) > 0 {
 		for _, activityID := range activityReports {
@@ -1628,7 +1640,7 @@ func CompleteTraining(userID uuid.UUID, trainingID string, quality *bool, qualit
 	}
 
 	// record proficiencies for submitting user only
-	if err := recordUserProficiencies(&training, userID, activityFeedback); err != nil {
+	if err := recordUserProficiencies(&training, userID, activityFeedback, activityActuals); err != nil {
 		log.Error().Err(err).Msg("failed to record proficiencies")
 	}
 
@@ -1653,7 +1665,8 @@ func UpdateTrainingFeedback(userID uuid.UUID, trainingID string, quality *bool, 
 		return nil, ErrTrainingNotCompleted
 	}
 
-	if err := validateActivityActuals(&training, activityActuals); err != nil {
+	activityActuals, err := validateActivityActuals(&training, activityActuals)
+	if err != nil {
 		return nil, err
 	}
 	if _, err := model.NormalizeMuscleChallenge(muscleChallenge); err != nil {
@@ -1679,10 +1692,21 @@ func UpdateTrainingFeedback(userID uuid.UUID, trainingID string, quality *bool, 
 	if err := upsertTrainingFeedback(userID, training.ID, quality, qualityReason, message, activityFeedbackJSON, marshalActivityActuals(activityActuals), muscleChallenge, jointPainMuscles); err != nil {
 		return nil, err
 	}
+	if err := recordFeedbackSwapDeviations(&training, userID, activityActuals); err != nil {
+		return nil, err
+	}
 
-	// delete old proficiencies for this user+training, then re-record
+	// delete old proficiencies for this user+training, then re-record.
+	// An update without actuals leaves the stored record standing,
+	// so proficiency re-reads it instead of losing a recorded swap.
+	proficiencyActuals := activityActuals
+	if proficiencyActuals == nil {
+		if stored, err := GetUserFeedback(userID, training.ID.String()); err == nil && stored != nil {
+			proficiencyActuals = stored.Actuals()
+		}
+	}
 	database.DB.Where("training_id = ? AND user_id = ?", training.ID, userID).Delete(&model.Proficiency{})
-	if err := recordUserProficiencies(&training, userID, activityFeedback); err != nil {
+	if err := recordUserProficiencies(&training, userID, activityFeedback, proficiencyActuals); err != nil {
 		log.Error().Err(err).Msg("failed to record proficiencies")
 	}
 
@@ -1708,33 +1732,181 @@ func loadTrainingTrajectory(training *model.Training) {
 }
 
 // validateActivityActuals checks that every recorded actual names
-// an activity of the training and carries no negative value.
-func validateActivityActuals(training *model.Training, actuals map[string]model.ActivityActual) error {
+// an activity of the training and carries no negative value. A
+// swapped actual (cycle 043) names a performed catalog exercise:
+// the ID must exist in the knowledge catalog, a swap never
+// combines with skipped, and the performed dose is explicit, so
+// reps or duration must be present. A swap to the proposed
+// exercise itself normalizes away. The returned map is the
+// record to store; the input is never mutated.
+func validateActivityActuals(
+	training *model.Training,
+	actuals map[string]model.ActivityActual,
+) (map[string]model.ActivityActual, error) {
 	if len(actuals) == 0 {
-		return nil
+		return actuals, nil
 	}
-	ids := make(map[string]bool)
+	proposed := make(map[string]string)
 	for _, routine := range training.Routines {
 		for _, block := range routine.Blocks {
 			for _, activity := range block.Activities {
-				ids[activity.ID] = true
+				proposed[activity.ID] = activity.ExerciseID
 			}
 		}
 	}
+	normalized := make(map[string]model.ActivityActual, len(actuals))
+	var swappedIDs []string
 	for activityID, actual := range actuals {
-		if !ids[activityID] {
-			return ErrInvalidActivityActuals
+		proposedID, known := proposed[activityID]
+		if !known {
+			return nil, ErrInvalidActivityActuals
 		}
 		if actual.Reps != nil && *actual.Reps < 0 {
-			return ErrInvalidActivityActuals
+			return nil, ErrInvalidActivityActuals
 		}
 		if actual.Duration != nil && *actual.Duration < 0 {
-			return ErrInvalidActivityActuals
+			return nil, ErrInvalidActivityActuals
 		}
 		if actual.WeightKg != nil && *actual.WeightKg < 0 {
-			return ErrInvalidActivityActuals
+			return nil, ErrInvalidActivityActuals
+		}
+		if actual.ExerciseID == proposedID {
+			actual.ExerciseID = ""
+		}
+		if actual.ExerciseID != "" {
+			if actual.Skipped {
+				return nil, ErrInvalidActivityActuals
+			}
+			if actual.Reps == nil && actual.Duration == nil {
+				return nil, ErrInvalidActivityActuals
+			}
+			swappedIDs = append(swappedIDs, actual.ExerciseID)
+		}
+		normalized[activityID] = actual
+	}
+	if len(swappedIDs) > 0 {
+		var found []string
+		if err := database.Knowledge.Model(&model.Exercise{}).
+			Where("id IN ?", swappedIDs).Pluck("id", &found).Error; err != nil {
+			return nil, fmt.Errorf("validate performed exercises: %w", err)
+		}
+		known := make(map[string]bool, len(found))
+		for _, id := range found {
+			known[id] = true
+		}
+		for _, id := range swappedIDs {
+			if !known[id] {
+				return nil, ErrInvalidActivityActuals
+			}
 		}
 	}
+	return normalized, nil
+}
+
+// recentPerformedExerciseIDs extracts the swapped performed
+// exercise IDs from the user's recent feedback actuals
+// (cycle 043), so a substitute performed recently is excluded
+// from retrieval like any recent exercise.
+func recentPerformedExerciseIDs(userID uuid.UUID, since time.Time) []string {
+	var rows []struct{ ActivityActuals []byte }
+	database.DB.Raw(`
+		SELECT tf.activity_actuals
+		FROM training_feedbacks tf
+		JOIN trainings t ON t.id = tf.training_id
+		WHERE tf.user_id = ? AND t.completed_at > ? AND t.completed_at IS NOT NULL
+	`, userID, since).Scan(&rows)
+	seen := make(map[string]bool)
+	var ids []string
+	for _, row := range rows {
+		var actuals map[string]model.ActivityActual
+		if err := json.Unmarshal(row.ActivityActuals, &actuals); err != nil {
+			continue
+		}
+		for _, actual := range actuals {
+			if actual.ExerciseID != "" && !seen[actual.ExerciseID] {
+				seen[actual.ExerciseID] = true
+				ids = append(ids, actual.ExerciseID)
+			}
+		}
+	}
+	sort.Strings(ids)
+	return ids
+}
+
+// feedbackSwapReason marks the plan deviations derived from
+// owner feedback (cycle 043), so a re-save replaces exactly
+// that set and never the shuffle or safety record.
+const feedbackSwapReason = "feedback"
+
+// deriveFeedbackSwapDeviations recomputes the feedback-derived
+// swap deviations of a plan training from the owner's actuals:
+// one deviation per swapped slot, deduplicated, in slot order.
+// Deviations recorded at generation or shuffle stand.
+func deriveFeedbackSwapDeviations(
+	training *model.Training,
+	actuals map[string]model.ActivityActual,
+) []model.PlanDeviation {
+	kept := make([]model.PlanDeviation, 0, len(training.PlanDeviations.Data()))
+	for _, deviation := range training.PlanDeviations.Data() {
+		if deviation.Reason != feedbackSwapReason {
+			kept = append(kept, deviation)
+		}
+	}
+	seen := make(map[string]bool)
+	var derived []model.PlanDeviation
+	for _, routine := range training.Routines {
+		for _, block := range routine.Blocks {
+			for _, activity := range block.Activities {
+				actual, recorded := actuals[activity.ID]
+				if !recorded || activity.PlanSlotID == "" ||
+					!actual.Swapped(activity.ExerciseID) {
+					continue
+				}
+				key := activity.PlanSlotID + "\x00" + actual.ExerciseID
+				if seen[key] {
+					continue
+				}
+				seen[key] = true
+				derived = append(derived, model.PlanDeviation{
+					SlotID:        activity.PlanSlotID,
+					ExerciseID:    activity.ExerciseID,
+					Kind:          model.PlanDeviationSwap,
+					Reason:        feedbackSwapReason,
+					ReplacementID: actual.ExerciseID,
+				})
+			}
+		}
+	}
+	sort.Slice(derived, func(i, j int) bool {
+		if derived[i].SlotID != derived[j].SlotID {
+			return derived[i].SlotID < derived[j].SlotID
+		}
+		return derived[i].ReplacementID < derived[j].ReplacementID
+	})
+	return append(kept, derived...)
+}
+
+// recordFeedbackSwapDeviations stores the derived deviations
+// for a plan training. Only the owner's feedback writes them,
+// mirroring the owner-only plan shuffle: the plan is never
+// shared, and a partner's performed record is their own. A nil
+// actuals payload leaves the stored record untouched, as the
+// feedback upsert does.
+func recordFeedbackSwapDeviations(
+	training *model.Training,
+	userID uuid.UUID,
+	actuals map[string]model.ActivityActual,
+) error {
+	if training.PlanID == nil || training.UserID != userID || actuals == nil {
+		return nil
+	}
+	deviations := deriveFeedbackSwapDeviations(training, actuals)
+	if err := database.DB.Model(&model.Training{}).
+		Where("id = ?", training.ID).
+		Update("plan_deviations", datatypes.NewJSONType(deviations)).Error; err != nil {
+		return err
+	}
+	training.PlanDeviations = datatypes.NewJSONType(deviations)
 	return nil
 }
 
@@ -1806,7 +1978,7 @@ func GetUserFeedback(userID uuid.UUID, trainingID string) (*model.TrainingFeedba
 	return &fb, nil
 }
 
-func recordUserProficiencies(training *model.Training, userID uuid.UUID, activityFeedback map[string]string) error {
+func recordUserProficiencies(training *model.Training, userID uuid.UUID, activityFeedback map[string]string, activityActuals map[string]model.ActivityActual) error {
 	var allExercises []model.Exercise
 	if err := database.Knowledge.Find(&allExercises).Error; err != nil {
 		return err
@@ -1822,7 +1994,7 @@ func recordUserProficiencies(training *model.Training, userID uuid.UUID, activit
 		modifierMap[allModifiers[i].ID] = &allModifiers[i]
 	}
 
-	return RecordProficiencies(userID, training.ID, training.Activities(), activityFeedback, exerciseMap, modifierMap)
+	return RecordProficiencies(userID, training.ID, training.Activities(), activityFeedback, activityActuals, exerciseMap, modifierMap)
 }
 
 // AddTrainingPartner adds a partner to an existing training.

@@ -23,7 +23,7 @@ func TestLoadRecentLoadStateEmpty(t *testing.T) {
 	if got := batchHeartRate(userID, nil); len(got) != 0 {
 		t.Fatalf("batchHeartRate empty = %v", got)
 	}
-	if got, err := catalogExercisesFor(nil); err != nil || got != nil {
+	if got, err := catalogExercisesFor(nil, nil); err != nil || got != nil {
 		t.Fatalf("catalogExercisesFor empty = %v, %v", got, err)
 	}
 

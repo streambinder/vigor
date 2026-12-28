@@ -1290,6 +1290,17 @@
   },
   "planDeviationReasonEquipment": "Equipment unavailable",
   "planDeviationReasonSafety": "Safety",
+  "swapExercise": "Swap exercise",
+  "revertSwap": "Revert swap",
+  "proposedExercise": "Proposed: {exercise}",
+  "@proposedExercise": {
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      }
+    }
+  },
+  "planDeviationReasonFeedback": "Feedback swap",
   "methodologyPlan": "Trainer plan",
   "planCatalogEmpty": "No exercises match your search",
   "planCatalogLoadFailed": "Failed to load the exercise catalog",

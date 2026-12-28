@@ -2747,6 +2747,20 @@ class AppLocalizationsRu extends AppLocalizations {
   String get planDeviationReasonSafety => 'Безопасность';
 
   @override
+  String get swapExercise => 'Заменить упражнение';
+
+  @override
+  String get revertSwap => 'Отменить замену';
+
+  @override
+  String proposedExercise(String exercise) {
+    return 'Предложено: $exercise';
+  }
+
+  @override
+  String get planDeviationReasonFeedback => 'Замена в отзыве';
+
+  @override
   String get methodologyPlan => 'План тренера';
 
   @override

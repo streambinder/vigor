@@ -335,7 +335,7 @@ func TestRecordProficienciesCoverage(t *testing.T) {
 		{ExerciseID: "missing"},
 	}
 	feedback := map[string]string{"squat": model.FeedbackEasy, "push-up": model.FeedbackTooHard}
-	if err := RecordProficiencies(userID, trainingID, activities, feedback, exerciseMap, modifierMap); err != nil {
+	if err := RecordProficiencies(userID, trainingID, activities, feedback, nil, exerciseMap, modifierMap); err != nil {
 		t.Fatalf("RecordProficiencies: %v", err)
 	}
 	var rows []model.Proficiency
@@ -346,7 +346,7 @@ func TestRecordProficienciesCoverage(t *testing.T) {
 		t.Fatalf("proficiency rows = %+v", rows)
 	}
 	// no positive activities: nothing written, no error
-	if err := RecordProficiencies(userID, trainingID, activities, map[string]string{}, exerciseMap, modifierMap); err != nil {
+	if err := RecordProficiencies(userID, trainingID, activities, map[string]string{}, nil, exerciseMap, modifierMap); err != nil {
 		t.Fatalf("RecordProficiencies empty: %v", err)
 	}
 }

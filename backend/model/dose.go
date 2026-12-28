@@ -19,7 +19,10 @@ func (a Activity) ProposedDose() Dose {
 // ActualDose extracts the dose the user performed for the
 // activity: recorded actual fields replace the proposed
 // values, unrecorded fields keep them. A skipped activity
-// was not performed and reports no actual dose.
+// was not performed and reports no actual dose. A swapped
+// actual performed a different exercise (cycle 043): its
+// unrecorded dimensions are absent, never inherited from
+// the proposal it replaced.
 func (a Activity) ActualDose(actual ActivityActual, recorded bool) (Dose, bool) {
 	dose := a.ProposedDose()
 	if !recorded {
@@ -27,6 +30,9 @@ func (a Activity) ActualDose(actual ActivityActual, recorded bool) (Dose, bool) 
 	}
 	if actual.Skipped {
 		return Dose{}, false
+	}
+	if actual.Swapped(a.ExerciseID) {
+		dose = Dose{}
 	}
 	if actual.Reps != nil {
 		dose.Reps = *actual.Reps

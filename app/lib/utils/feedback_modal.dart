@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../design/tokens.dart';
+import '../dto/exercise_catalog_item.dart';
 import '../generated/app_localizations.dart';
 import '../models/activity.dart';
 import '../models/activity_actual.dart';
@@ -12,6 +13,7 @@ import '../models/training.dart';
 import '../models/training_feedback.dart';
 import '../models/training_feedback_ext.dart';
 import '../providers/auth_provider.dart';
+import '../services/exercise_player_service.dart';
 import '../services/service_locator.dart';
 import '../theme/liquid_glass_theme.dart';
 import '../utils/activity_override.dart';
@@ -20,6 +22,7 @@ import '../utils/knowledge_labels.dart';
 import '../utils/muscle_feedback.dart';
 import '../utils/platform_helper.dart';
 import '../widgets/adaptive/adaptive.dart';
+import '../widgets/exercise_catalog_picker.dart';
 import '../widgets/exercise_thumbnail.dart';
 
 // matches backend model.Feedback* constants, maps to -2..+2 slider
@@ -107,7 +110,10 @@ class FeedbackResult {
 
 /// folds one activity draft into an actual record: a field enters
 /// the record only when it deviates from the prescription, so an
-/// untouched activity records nothing
+/// untouched activity records nothing. A swapped draft (cycle
+/// 043) records the performed catalog identity with its explicit
+/// performed dose: dimensions derive from the performed mode and
+/// loadability, never from the proposal it replaced.
 ActivityActual? activityActualFromDraft({
   required Activity activity,
   required String name,
@@ -115,11 +121,21 @@ ActivityActual? activityActualFromDraft({
   required String duration,
   required String weight,
   required bool skipped,
+  ExerciseCatalogItem? performed,
 }) {
   if (skipped) return ActivityActual(skipped: true);
   final parsedReps = int.tryParse(reps.trim());
   final parsedDuration = int.tryParse(duration.trim());
   final parsedWeight = double.tryParse(weight.trim().replaceAll(',', '.'));
+  if (performed != null && performed.id != activity.exerciseId) {
+    return ActivityActual(
+      reps: performed.mode != 'duration' && parsedReps != null && parsedReps > 0 ? parsedReps : null,
+      duration: performed.mode != 'reps' && parsedDuration != null && parsedDuration > 0 ? parsedDuration : null,
+      weightKg: performed.loadable == true && parsedWeight != null && parsedWeight > 0 ? parsedWeight : null,
+      name: performed.name,
+      exerciseId: performed.id,
+    );
+  }
   final trimmedName = name.trim();
   final actual = ActivityActual(
     reps: activity.reps > 0 && parsedReps != null && parsedReps != activity.reps ? parsedReps : null,
@@ -277,6 +293,14 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
   late final Map<String, TextEditingController> _actualWeightControllers;
   late final Set<String> _skippedActivities;
 
+  // performed catalog exercise per activity when the user swapped
+  // the proposal at feedback time (cycle 043); the name and dose
+  // snapshots from before the first swap in this session, so
+  // revert restores them exactly
+  late final Map<String, ExerciseCatalogItem> _performedItems;
+  final Map<String, String?> _nameBeforeSwap = {};
+  final Map<String, ({String reps, String duration, String weight})> _doseBeforeSwap = {};
+
   // per-muscle challenge, neutral by default: only a deviation
   // from 1 costs a gesture and reaches the payload
   late final Map<String, int> _muscleChallenge;
@@ -325,6 +349,7 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
     _actualDurationControllers = {};
     _actualWeightControllers = {};
     _skippedActivities = {};
+    _performedItems = {};
     for (final a in widget.actualsActivities) {
       final actual = existingActuals[a.id];
       if (actual?.name != null) _storedActualNames[a.id] = actual!.name!;
@@ -332,7 +357,121 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
       _actualDurationControllers[a.id] = TextEditingController(text: '${actual?.duration ?? a.duration}');
       _actualWeightControllers[a.id] = TextEditingController(text: formatWeightForField(actual?.weightKg ?? a.weightKg));
       if (actual?.isSkipped ?? false) _skippedActivities.add(a.id);
+      if (actual != null && actual.isSwapped(a.exerciseId)) {
+        // identity and snapshot name are stored; mode and muscles
+        // enrich from the catalog below
+        _performedItems[a.id] = ExerciseCatalogItem(
+          id: actual.exerciseId!,
+          name: actual.name ?? actual.exerciseId!,
+          equipment: const [],
+          primaryMuscles: const [],
+          mode: actual.reps == null && actual.duration != null ? 'duration' : 'reps',
+          type: '',
+          loadable: actual.weightKg != null,
+        );
+      }
     }
+    if (_performedItems.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _enrichPerformed());
+    }
+  }
+
+  /// replaces the stored-snapshot performed items with their
+  /// catalog records, so mode, loadability, and muscles are the
+  /// catalog truth on re-edit
+  Future<void> _enrichPerformed() async {
+    final ServiceLocator locator;
+    try {
+      locator = context.read<ServiceLocator>();
+    } catch (_) {
+      return;
+    }
+    final response = await locator.planService.getExercises();
+    if (!mounted || !response.isSuccess || response.data == null) return;
+    final byId = {for (final item in response.data!) item.id: item};
+    setState(() {
+      for (final entry in _performedItems.entries.toList()) {
+        final catalogItem = byId[entry.value.id];
+        if (catalogItem != null) _performedItems[entry.key] = catalogItem;
+      }
+    });
+  }
+
+  ExercisePlayerService? get _playerService {
+    try {
+      return context.read<ServiceLocator>().exercisePlayerService;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  String get _gender {
+    try {
+      return context.read<AuthProvider>().currentUser?.profile.gender ?? '';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  /// opens the catalog selector for one activity and records the
+  /// performed identity; picking the proposed exercise itself
+  /// reverts the swap
+  Future<void> _swapActivity(Activity activity) async {
+    final l10n = AppLocalizations.of(context);
+    final item = await showExerciseCatalogPicker(context, title: l10n.swapExercise, keyPrefix: 'feedback');
+    if (item == null || !mounted) return;
+    setState(() {
+      if (!_performedItems.containsKey(activity.id)) {
+        _nameBeforeSwap[activity.id] = _storedActualNames[activity.id];
+        _doseBeforeSwap[activity.id] = (
+          reps: _actualRepsControllers[activity.id]!.text,
+          duration: _actualDurationControllers[activity.id]!.text,
+          weight: _actualWeightControllers[activity.id]!.text,
+        );
+      }
+      if (item.id == activity.exerciseId) {
+        _revertSwap(activity);
+        return;
+      }
+      _performedItems[activity.id] = item;
+      _skippedActivities.remove(activity.id);
+      _prefillSwappedDose(activity, item);
+    });
+  }
+
+  /// dose fields prefill from the current values where the
+  /// performed dimension exists; a dimension the proposal never
+  /// carried starts from the catalog-picker default
+  void _prefillSwappedDose(Activity activity, ExerciseCatalogItem item) {
+    final reps = _actualRepsControllers[activity.id]!;
+    if (item.mode != 'duration' && (int.tryParse(reps.text) ?? 0) <= 0) {
+      reps.text = '${activity.reps > 0 ? activity.reps : 10}';
+    }
+    final duration = _actualDurationControllers[activity.id]!;
+    if (item.mode != 'reps' && (int.tryParse(duration.text) ?? 0) <= 0) {
+      duration.text = '${activity.duration > 0 ? activity.duration : 30}';
+    }
+  }
+
+  /// returns the row to the proposed exercise, restoring the name
+  /// and dose from before the swap in this session; a swap stored
+  /// by an earlier save clears its snapshot name
+  void _revertSwap(Activity activity) {
+    _performedItems.remove(activity.id);
+    if (_nameBeforeSwap.containsKey(activity.id)) {
+      final prior = _nameBeforeSwap.remove(activity.id);
+      if (prior != null) {
+        _storedActualNames[activity.id] = prior;
+      } else {
+        _storedActualNames.remove(activity.id);
+      }
+    } else {
+      _storedActualNames.remove(activity.id);
+    }
+    final dose = _doseBeforeSwap.remove(activity.id);
+    _actualRepsControllers[activity.id]!.text = dose?.reps ?? '${activity.reps}';
+    _actualDurationControllers[activity.id]!.text = dose?.duration ?? '${activity.duration}';
+    _actualWeightControllers[activity.id]!.text = dose?.weight ?? formatWeightForField(activity.weightKg);
   }
 
   @override
@@ -352,6 +491,16 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
   }
 
   bool get _isValid {
+    // a swapped row needs its explicit performed dose, or the
+    // backend rejects the record
+    for (final entry in _performedItems.entries) {
+      if (_skippedActivities.contains(entry.key)) continue;
+      final item = entry.value;
+      final reps = int.tryParse(_actualRepsControllers[entry.key]?.text ?? '') ?? 0;
+      final duration = int.tryParse(_actualDurationControllers[entry.key]?.text ?? '') ?? 0;
+      final hasDose = (item.mode != 'duration' && reps > 0) || (item.mode != 'reps' && duration > 0);
+      if (!hasDose) return false;
+    }
     if (_trainingQuality == null) return false;
     // bad quality requires a reason
     if (_trainingQuality == false && _qualityReasonController.text.trim().isEmpty) return false;
@@ -397,6 +546,7 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
         duration: _actualDurationControllers[a.id]!.text,
         weight: _actualWeightControllers[a.id]!.text,
         skipped: _skippedActivities.contains(a.id),
+        performed: _performedItems[a.id],
       );
       if (actual != null) activityActuals[a.id] = actual;
     }
@@ -445,6 +595,17 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
     final reps = int.tryParse(_actualRepsControllers[activity.id]?.text ?? '') ?? activity.reps;
     final duration = int.tryParse(_actualDurationControllers[activity.id]?.text ?? '') ?? activity.duration;
     final weight = double.tryParse((_actualWeightControllers[activity.id]?.text ?? '').replaceAll(',', '.')) ?? activity.weightKg;
+    final performed = _performedItems[activity.id];
+    if (performed != null) {
+      // the substitute names itself beside its dose: the rating
+      // row keeps rating the proposal above it
+      final dose = formatDose(
+        reps: performed.mode != 'duration' ? reps : 0,
+        duration: performed.mode != 'reps' ? duration : 0,
+        weightKg: performed.loadable == true ? weight : 0,
+      );
+      return dose.isEmpty ? performed.name : '${performed.name} $dose';
+    }
     if (reps == activity.reps && duration == activity.duration && weight == activity.weightKg) {
       return '';
     }
@@ -454,8 +615,14 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
   Widget _buildActualRow(Activity activity, bool useLiquidGlass) {
     final l10n = AppLocalizations.of(context);
     final skipped = _skippedActivities.contains(activity.id);
+    final performed = _performedItems[activity.id];
+    // dose dimensions follow the performed exercise when swapped,
+    // the proposal otherwise (cycle 043)
+    final showReps = performed == null ? activity.reps > 0 : performed.mode != 'duration';
+    final showDuration = performed == null ? activity.duration > 0 : performed.mode != 'reps';
+    final showWeight = performed == null ? activity.weightKg > 0 : performed.loadable == true;
     final fields = <Widget>[
-      if (activity.reps > 0)
+      if (showReps)
         TextField(
           controller: _actualRepsControllers[activity.id],
           keyboardType: TextInputType.number,
@@ -465,7 +632,7 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
           ),
         ),
-      if (activity.duration > 0)
+      if (showDuration)
         TextField(
           controller: _actualDurationControllers[activity.id],
           keyboardType: TextInputType.number,
@@ -475,7 +642,7 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
           ),
         ),
-      if (activity.weightKg > 0)
+      if (showWeight)
         TextField(
           controller: _actualWeightControllers[activity.id],
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
@@ -494,13 +661,61 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
         children: [
           Row(
             children: [
-              Expanded(
-                child: Text(
-                  _storedActualNames[activity.id] ?? activity.displayName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodyMedium,
+              if (performed != null && _playerService != null) ...[
+                ExerciseThumbnail(
+                  exercise: thumbnailExercise(
+                    id: performed.id,
+                    name: performed.name,
+                    equipment: performed.equipment,
+                    muscles: performed.primaryMuscles,
+                    mode: performed.mode,
+                    type: performed.type,
+                    loadable: performed.loadable,
+                  ),
+                  playerService: _playerService!,
+                  gender: _gender,
+                  showPlayBadge: false,
+                  width: 36,
+                  height: 36,
+                  borderRadius: BorderRadius.circular(8),
                 ),
+                const SizedBox(width: 8),
+              ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      performed?.name ?? _storedActualNames[activity.id] ?? activity.displayName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                    if (performed != null)
+                      Text(
+                        [
+                          ...performed.primaryMuscles.map((muscle) => KnowledgeLabels.muscleLabel(muscle, l10n)),
+                          l10n.proposedExercise(activity.displayName),
+                        ].join(' · '),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(color: VigorColors.stone),
+                      ),
+                  ],
+                ),
+              ),
+              if (performed != null)
+                IconButton(
+                  key: ValueKey('feedback-swap-revert-${activity.id}'),
+                  icon: const Icon(Icons.undo, size: 20, color: VigorColors.indigo),
+                  tooltip: l10n.revertSwap,
+                  onPressed: () => setState(() => _revertSwap(activity)),
+                ),
+              IconButton(
+                key: ValueKey('feedback-swap-${activity.id}'),
+                icon: Icon(Icons.swap_horiz, size: 20, color: performed != null ? VigorColors.indigo : VigorColors.stone),
+                tooltip: l10n.swapExercise,
+                onPressed: () => _swapActivity(activity),
               ),
               IconButton(
                 icon: Icon(

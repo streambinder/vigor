@@ -2474,11 +2474,23 @@ func deriveWhyOptions(text string, hasArticles bool) map[string]string {
 // session whose actual dose is below the proposal already carries
 // the correction, so its impossible or too-hard rating is mitigated
 // and never charges the performed dose again.
+//
+// A feedback swap splits the identities (cycle 043). The performed
+// exercise learns the performed dose as an anchor fact with no
+// rating attached: the rating rated the proposal, so it never
+// transfers. The proposed exercise keeps the rating with the
+// proposed dose, and swapping away is a deviation, not a
+// correction: an impossible or too-hard rating with a swap counts
+// unmitigated, because the mitigated reading needs the proposed
+// exercise itself performed below the proposal.
 type exerciseSignal struct {
 	latest         string
 	latestProposed model.Dose
 	latestActual   model.Dose
 	latestReduced  bool
+	// latestSwapped marks a latest rating whose session swapped
+	// the proposed exercise away without performing it.
+	latestSwapped bool
 	// unmitigatedTooHard counts too-hard sessions whose actual
 	// dose was not already below the proposal.
 	unmitigatedTooHard int
@@ -2493,19 +2505,24 @@ type exerciseSignal struct {
 	sessions []performedLoad
 }
 
-// sessionDose is one exercise's extracted doses inside one
-// session: the top proposed set and the dose performed for it.
+// sessionDose is one proposed exercise's extracted doses inside
+// one session: the top proposed set and the dose performed for
+// it. A swapped top set the user never performed unswapped
+// reports performed false and swapped true: the proposed
+// exercise was not done, a different one was (cycle 043).
 type sessionDose struct {
 	proposed  model.Dose
 	actual    model.Dose
 	performed bool
+	swapped   bool
 }
 
 // reduced reports whether the performed dose is below the
-// proposed dose. A skipped exercise has no performed dose and
-// is never reduced: its rating still stands at the proposal.
+// proposed dose. A skipped or swapped-away exercise has no
+// performed dose of its own and is never reduced: its rating
+// still stands at the proposal, unmitigated.
 func (d sessionDose) reduced() bool {
-	return d.performed && d.actual.Below(d.proposed)
+	return d.performed && !d.swapped && d.actual.Below(d.proposed)
 }
 
 // collectExerciseSignals extracts per-exercise signals from the
@@ -2530,6 +2547,7 @@ func collectExerciseSignals(
 		fb := recentFeedback[training.ID]
 		actuals := fb.Actuals()
 		doses := make(map[string]sessionDose)
+		unswapped := make(map[string]sessionDose)
 		sessionTop := make(map[string]performedLoad)
 		for _, routine := range training.Routines {
 			for _, block := range routine.Blocks {
@@ -2537,18 +2555,42 @@ func collectExerciseSignals(
 					actual, recorded := actuals[activity.ID]
 					performedDose, performed := activity.ActualDose(actual, recorded)
 					proposed := activity.ProposedDose()
+					swapped := recorded && actual.Swapped(activity.ExerciseID)
 					if current, ok := doses[activity.ExerciseID]; !ok ||
 						proposed.Above(current.proposed) {
-						doses[activity.ExerciseID] = sessionDose{
+						dose := sessionDose{
 							proposed:  proposed,
 							actual:    performedDose,
 							performed: performed,
+							swapped:   swapped,
+						}
+						if swapped {
+							// the proposed exercise was not
+							// performed; its actual dose is
+							// absent, not the substitute's
+							dose.actual = model.Dose{}
+							dose.performed = false
+						}
+						doses[activity.ExerciseID] = dose
+					}
+					if performed && !swapped {
+						if current, ok := unswapped[activity.ExerciseID]; !ok ||
+							proposed.Above(current.proposed) {
+							unswapped[activity.ExerciseID] = sessionDose{
+								proposed:  proposed,
+								actual:    performedDose,
+								performed: true,
+							}
 						}
 					}
 					if !performed {
 						continue
 					}
-					sig := get(activity.ExerciseID)
+					// the performed load credits the performed
+					// identity (cycle 043), never the proposal
+					// it replaced
+					performedID := actual.PerformedExerciseID(activity.ExerciseID)
+					sig := get(performedID)
 					if !sig.performed && performedDose.WeightKg > 0 {
 						sig.lastWeight = performedDose.WeightKg
 						sig.lastReps = performedDose.Reps
@@ -2561,13 +2603,23 @@ func collectExerciseSignals(
 							weight: performedDose.WeightKg,
 							reps:   performedDose.Reps,
 						}
-						if top, ok := sessionTop[activity.ExerciseID]; !ok ||
+						if top, ok := sessionTop[performedID]; !ok ||
 							estimated1RM(load) > estimated1RM(top) {
-							sessionTop[activity.ExerciseID] = load
+							sessionTop[performedID] = load
 						}
 					}
 				}
 			}
+		}
+		// an exercise also performed unswapped in the session was
+		// performed: that performance stands for the rating, and
+		// a swapped sibling instance does not unmitigate it
+		for exerciseID, dose := range unswapped {
+			entry := doses[exerciseID]
+			entry.actual = dose.actual
+			entry.performed = true
+			entry.swapped = false
+			doses[exerciseID] = entry
 		}
 		var activityFeedback map[string]string
 		if err := json.Unmarshal(fb.ActivityFeedback, &activityFeedback); err == nil {
@@ -2579,6 +2631,7 @@ func collectExerciseSignals(
 					sig.latestProposed = dose.proposed
 					sig.latestActual = dose.actual
 					sig.latestReduced = dose.reduced()
+					sig.latestSwapped = dose.swapped
 				}
 				if rating == "too_hard" && !dose.reduced() {
 					sig.unmitigatedTooHard++
@@ -2699,6 +2752,15 @@ func runHistoryNode(
 		if sig.performed {
 			progression.FromWeight = pipeline.FlexFloat64(sig.lastWeight)
 			progression.FromReps = sig.lastReps
+		} else if sig.latestSwapped &&
+			(sig.latest == "easy" || sig.latest == "too_easy" ||
+				sig.latest == "too_hard") {
+			// swapped away and never performed: the rating
+			// progresses the proposed exercise from the
+			// proposed dose it rated (cycle 043)
+			progression.FromWeight = pipeline.FlexFloat64(sig.latestProposed.WeightKg)
+			progression.FromReps = sig.latestProposed.Reps
+			progression.FromDuration = sig.latestProposed.Duration
 		}
 		switch {
 		case (sig.latest == "impossible" || sig.latest == "too_hard") &&

@@ -157,3 +157,22 @@ func TestLoadTierString(t *testing.T) {
 		t.Fatal("tier strings changed")
 	}
 }
+
+// Cycle 043: fractional sets follow the performed exercise. A
+// press swapped for a row counts back, not chest.
+func TestFractionalSetsOfSwappedMuscles(t *testing.T) {
+	now := time.Date(2026, 12, 25, 12, 0, 0, 0, time.UTC)
+	training := loadTraining(now, 10, "press", 4)
+	byID := make(map[string]Exercise)
+	for _, ex := range loadCatalog() {
+		byID[ex.ID] = ex
+	}
+	feedback := TrainingFeedback{
+		ActivityActuals: datatypes.JSON(
+			`{"a1":{"exerciseId":"row","reps":10}}`),
+	}
+	sets := FractionalSetsOf(training, feedback, byID)
+	if sets["back"] != 4 || sets["arms"] != 2 || sets["chest"] != 0 {
+		t.Fatalf("swapped fractional sets = %v, want back 4 arms 2", sets)
+	}
+}

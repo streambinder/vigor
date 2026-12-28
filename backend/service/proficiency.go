@@ -219,11 +219,23 @@ func IsPositiveFeedback(feedback string) bool {
 		feedback != model.FeedbackTooHard
 }
 
-// RecordProficiencies writes proficiency records for a user based on training activities.
-func RecordProficiencies(userID, trainingID uuid.UUID, activities []*model.Activity, activityFeedback map[string]string, exerciseMap map[string]*model.Exercise, modifierMap map[string]*model.Modifier) error {
+// RecordProficiencies writes proficiency records for a user based
+// on training activities. The record follows the performed
+// identity (cycle 043): a swapped activity credits the performed
+// exercise's difficulty and primary muscle at the actual weight,
+// deduplicated by performed identity, and the proposed modifiers
+// do not transfer to a different exercise. A skipped activity
+// demonstrates nothing and records nothing. The rating still
+// gates on the proposed exercise, whose dose it rates.
+func RecordProficiencies(userID, trainingID uuid.UUID, activities []*model.Activity, activityFeedback map[string]string, activityActuals map[string]model.ActivityActual, exerciseMap map[string]*model.Exercise, modifierMap map[string]*model.Modifier) error {
 	// process activities — collect max effective difficulty per primary muscle within this training
 	muscleMax := make(map[string]float64)
+	seen := make(map[string]bool)
 	for _, activity := range activities {
+		actual, recorded := activityActuals[activity.ID]
+		if recorded && actual.Skipped {
+			continue
+		}
 		feedback := activityFeedback[activity.ExerciseID]
 		if feedback == "" {
 			// Feedback keyed by a removed duplicate id resolves
@@ -236,13 +248,25 @@ func RecordProficiencies(userID, trainingID uuid.UUID, activities []*model.Activ
 			continue
 		}
 
-		exercise := exerciseMap[activity.ExerciseID]
+		performedID := actual.PerformedExerciseID(activity.ExerciseID)
+		if seen[performedID] {
+			continue
+		}
+		seen[performedID] = true
+		exercise := exerciseMap[performedID]
 		if exercise == nil || len(exercise.Muscles) == 0 {
 			continue
 		}
 		muscle := exercise.Muscles[0]
 
-		impact := ModifierImpact(activity.Modifiers, activity.WeightKg, modifierMap)
+		impact := 0.0
+		if !actual.Swapped(activity.ExerciseID) {
+			weight := activity.WeightKg
+			if recorded && actual.WeightKg != nil {
+				weight = *actual.WeightKg
+			}
+			impact = ModifierImpact(activity.Modifiers, weight, modifierMap)
+		}
 		effective := float64(exercise.Difficulty) + impact
 		if effective > muscleMax[muscle] {
 			muscleMax[muscle] = effective

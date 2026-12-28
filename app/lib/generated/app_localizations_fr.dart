@@ -2778,6 +2778,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get planDeviationReasonSafety => 'Sécurité';
 
   @override
+  String get swapExercise => 'Remplacer l\'exercice';
+
+  @override
+  String get revertSwap => 'Annuler le remplacement';
+
+  @override
+  String proposedExercise(String exercise) {
+    return 'Proposé : $exercise';
+  }
+
+  @override
+  String get planDeviationReasonFeedback => 'Remplacement au retour';
+
+  @override
   String get methodologyPlan => 'Programme du coach';
 
   @override

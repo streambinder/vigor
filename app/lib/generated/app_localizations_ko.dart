@@ -2685,6 +2685,20 @@ class AppLocalizationsKo extends AppLocalizations {
   String get planDeviationReasonSafety => '안전';
 
   @override
+  String get swapExercise => '운동 교체';
+
+  @override
+  String get revertSwap => '교체 취소';
+
+  @override
+  String proposedExercise(String exercise) {
+    return '제안: $exercise';
+  }
+
+  @override
+  String get planDeviationReasonFeedback => '피드백 교체';
+
+  @override
   String get methodologyPlan => '트레이너 플랜';
 
   @override

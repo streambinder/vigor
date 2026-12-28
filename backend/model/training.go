@@ -146,14 +146,36 @@ type JSONSchema struct {
 // ActivityActual records what the user actually performed for one
 // activity of a completed training, next to the prescription the
 // training carries. A nil field leaves the prescribed value
-// standing. Name is a display label for this training only; the
-// exercise identity never changes.
+// standing. ExerciseID is the canonical performed exercise when
+// the user swapped the proposed exercise for another catalog
+// exercise at feedback time (cycle 043); it is present only when
+// the performed exercise differs from the proposed one, and the
+// dose fields then carry the explicit performed dose. Name is a
+// display label for this training only: the localized catalog
+// snapshot beside a swap, or a rename stored by an earlier
+// version. Identity is the ID, never the name.
 type ActivityActual struct {
-	Reps     *int     `json:"reps,omitempty"`
-	Duration *int     `json:"duration,omitempty"`
-	WeightKg *float64 `json:"weightKg,omitempty"`
-	Name     string   `json:"name,omitempty"`
-	Skipped  bool     `json:"skipped,omitempty"`
+	Reps       *int     `json:"reps,omitempty"`
+	Duration   *int     `json:"duration,omitempty"`
+	WeightKg   *float64 `json:"weightKg,omitempty"`
+	Name       string   `json:"name,omitempty"`
+	Skipped    bool     `json:"skipped,omitempty"`
+	ExerciseID string   `json:"exerciseId,omitempty"`
+}
+
+// Swapped reports whether the actual records a performed
+// exercise different from the proposed one.
+func (a ActivityActual) Swapped(proposedID string) bool {
+	return a.ExerciseID != "" && a.ExerciseID != proposedID
+}
+
+// PerformedExerciseID resolves the identity the work belongs
+// to: the swapped performed exercise, else the proposed one.
+func (a ActivityActual) PerformedExerciseID(proposedID string) string {
+	if a.Swapped(proposedID) {
+		return a.ExerciseID
+	}
+	return proposedID
 }
 
 // TrainingFeedback captures per-user structured feedback for a completed training.
