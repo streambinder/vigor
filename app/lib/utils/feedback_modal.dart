@@ -269,7 +269,9 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
   late double _durationMinutes;
   late final Map<String, ExerciseFeedback> _exerciseFeedback; // keyed by activity id
   late final Set<String> _flaggedActivities; // activity IDs that are flagged
-  late final Map<String, TextEditingController> _actualNameControllers;
+  // rename stored by an earlier version: carried through a
+  // re-save unchanged, never editable here (cycle 042)
+  late final Map<String, String> _storedActualNames;
   late final Map<String, TextEditingController> _actualRepsControllers;
   late final Map<String, TextEditingController> _actualDurationControllers;
   late final Map<String, TextEditingController> _actualWeightControllers;
@@ -318,14 +320,14 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
       ...widget.initialActuals,
       ...?widget.initialFeedback?.actualsByActivityId,
     };
-    _actualNameControllers = {};
+    _storedActualNames = {};
     _actualRepsControllers = {};
     _actualDurationControllers = {};
     _actualWeightControllers = {};
     _skippedActivities = {};
     for (final a in widget.actualsActivities) {
       final actual = existingActuals[a.id];
-      _actualNameControllers[a.id] = TextEditingController(text: actual?.name ?? a.name);
+      if (actual?.name != null) _storedActualNames[a.id] = actual!.name!;
       _actualRepsControllers[a.id] = TextEditingController(text: '${actual?.reps ?? a.reps}');
       _actualDurationControllers[a.id] = TextEditingController(text: '${actual?.duration ?? a.duration}');
       _actualWeightControllers[a.id] = TextEditingController(text: formatWeightForField(actual?.weightKg ?? a.weightKg));
@@ -337,9 +339,6 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
   void dispose() {
     _messageController.dispose();
     _qualityReasonController.dispose();
-    for (final c in _actualNameControllers.values) {
-      c.dispose();
-    }
     for (final c in _actualRepsControllers.values) {
       c.dispose();
     }
@@ -393,7 +392,7 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
     for (final a in widget.actualsActivities) {
       final actual = activityActualFromDraft(
         activity: a,
-        name: _actualNameControllers[a.id]!.text,
+        name: _storedActualNames[a.id] ?? a.name,
         reps: _actualRepsControllers[a.id]!.text,
         duration: _actualDurationControllers[a.id]!.text,
         weight: _actualWeightControllers[a.id]!.text,
@@ -496,13 +495,11 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
           Row(
             children: [
               Expanded(
-                child: TextField(
-                  controller: _actualNameControllers[activity.id],
-                  enabled: !skipped,
+                child: Text(
+                  _storedActualNames[activity.id] ?? activity.displayName,
                   maxLines: 1,
-                  decoration: InputDecoration(
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                  ),
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodyMedium,
                 ),
               ),
               IconButton(

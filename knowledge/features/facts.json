@@ -342,7 +342,7 @@
     "evidence_level": "meta_analysis",
     "population": "adults across 104 stretching studies",
     "limits": "Acute effects only; smallest negative effects at 45 seconds or less per muscle. Reference corrected to Simic 2013 after source check.",
-    "pinned": true
+    "pinned": false
   },
   {
     "id": "warm-up-improves-performance",
@@ -2008,6 +2008,24 @@
     "evidence_level": "meta_analysis",
     "population": "adults across per-session volume trials",
     "limits": "Detectability point, not a proven ceiling; very high per-session volumes are sparsely studied and the 0.5 indirect-set weight is conventional.",
+    "pinned": true
+  },
+  {
+    "id": "work-tier-coherence",
+    "reference": "https://doi.org/10.1007/s40279-022-01784-y",
+    "area": "programming",
+    "tags": ["exercise selection", "difficulty", "stimulus", "bodyweight"],
+    "content": "Every work exercise must be able to reach near-failure at a dose inside the methodology rep range for this user. Do not pair advanced compound work with unloaded isolation that cannot be loaded or progressed to that stimulus: prefer a harder variant of the same muscle or pattern from the pool, and treat a large difficulty gap inside one work session as a selection defect unless a goal declares it.",
+    "primary_node": "SELECT_EXERCISES",
+    "secondary_nodes": ["PROGRAM_LOAD"],
+    "applicability": [
+      "selecting work exercises",
+      "bodyweight sessions",
+      "mixed difficulty pool"
+    ],
+    "evidence_level": "meta_analysis",
+    "population": "adults in proximity-to-failure trials",
+    "limits": "Derived selection rule: the reference establishes the stimulus test, not a numeric difficulty spread.",
     "pinned": true
   }
 ]

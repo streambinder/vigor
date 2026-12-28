@@ -30,7 +30,7 @@ Output a JSON object with:
 - fact_ids: array of [FACTS] IDs you used (empty array if none)
 - summary: one-sentence plain-language description of the programming approach (e.g. "emphasizes weighted pushing movements with moderate volume and longer rest periods for strength"), written conversationally without technical jargon
 
-Produce one routine per phase present in the exercise list (warmup, work, cooldown). Routine type must be one of "warmup", "work", "cooldown" — never the methodology name.
+Produce one routine per phase present in the exercise list (warmup, work, cooldown). Routine type must be one of "warmup", "work", "cooldown" — never the methodology name. Never move an exercise to a different phase than the one listed beside it: a cooldown exercise never serves inside a work block.
 
 Rules:
 - Each activity: exactly one of reps or duration > 0, never both
@@ -110,6 +110,7 @@ func StreamNodeLoadUser(qw422016 *qt422016.Writer,
 	exercises []pipeline.SelectedExercise,
 	exerciseModes map[string]string,
 	weightedExercises map[string]bool,
+	exerciseDifficulty map[string]int,
 	targets []pipeline.LoadTarget,
 	volumeTarget string,
 	intensityTarget string,
@@ -179,6 +180,8 @@ Exercises to program:
 		qw422016.E().S(ex.ExerciseID)
 		qw422016.N().S(` (`)
 		qw422016.E().S(ex.Phase)
+		qw422016.N().S(`, d`)
+		qw422016.N().D(exerciseDifficulty[ex.ExerciseID])
 		if mode == "duration" {
 			qw422016.N().S(`, timer-only`)
 		}
@@ -288,6 +291,7 @@ func WriteNodeLoadUser(qq422016 qtio422016.Writer,
 	exercises []pipeline.SelectedExercise,
 	exerciseModes map[string]string,
 	weightedExercises map[string]bool,
+	exerciseDifficulty map[string]int,
 	targets []pipeline.LoadTarget,
 	volumeTarget string,
 	intensityTarget string,
@@ -305,7 +309,7 @@ func WriteNodeLoadUser(qq422016 qtio422016.Writer,
 	blockRepeats model.CountRange,
 ) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamNodeLoadUser(qw422016, exercises, exerciseModes, weightedExercises, targets, volumeTarget, intensityTarget, modifiers, modifierVariants, facts, knowledgeNote, equipmentIDs, favoriteEquipmentIDs, skipWarmupCooldown, duration, requestedProgram, targetRounds, activitiesPerBlock, blockRepeats)
+	StreamNodeLoadUser(qw422016, exercises, exerciseModes, weightedExercises, exerciseDifficulty, targets, volumeTarget, intensityTarget, modifiers, modifierVariants, facts, knowledgeNote, equipmentIDs, favoriteEquipmentIDs, skipWarmupCooldown, duration, requestedProgram, targetRounds, activitiesPerBlock, blockRepeats)
 	qt422016.ReleaseWriter(qw422016)
 }
 
@@ -313,6 +317,7 @@ func NodeLoadUser(
 	exercises []pipeline.SelectedExercise,
 	exerciseModes map[string]string,
 	weightedExercises map[string]bool,
+	exerciseDifficulty map[string]int,
 	targets []pipeline.LoadTarget,
 	volumeTarget string,
 	intensityTarget string,
@@ -330,7 +335,7 @@ func NodeLoadUser(
 	blockRepeats model.CountRange,
 ) string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WriteNodeLoadUser(qb422016, exercises, exerciseModes, weightedExercises, targets, volumeTarget, intensityTarget, modifiers, modifierVariants, facts, knowledgeNote, equipmentIDs, favoriteEquipmentIDs, skipWarmupCooldown, duration, requestedProgram, targetRounds, activitiesPerBlock, blockRepeats)
+	WriteNodeLoadUser(qb422016, exercises, exerciseModes, weightedExercises, exerciseDifficulty, targets, volumeTarget, intensityTarget, modifiers, modifierVariants, facts, knowledgeNote, equipmentIDs, favoriteEquipmentIDs, skipWarmupCooldown, duration, requestedProgram, targetRounds, activitiesPerBlock, blockRepeats)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016

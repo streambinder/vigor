@@ -722,10 +722,12 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// build exercise metadata maps for the load node (mode tags, weighted flags)
 	exerciseModes := make(map[string]string)
 	weightedExercises := make(map[string]bool)
+	exerciseDifficulty := make(map[string]int)
 	workByID := make(map[string]model.Exercise, len(req.WorkExercises))
 	exercisesByID := make(map[string]model.Exercise, len(req.WorkExercises)+len(req.WarmupExercises)+len(req.CooldownExercises))
 	for _, ex := range req.WorkExercises {
 		exerciseModes[ex.ID] = ex.Mode
+		exerciseDifficulty[ex.ID] = ex.Difficulty
 		workByID[ex.ID] = ex
 		exercisesByID[ex.ID] = ex
 		if ex.Loadable {
@@ -734,10 +736,12 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	}
 	for _, ex := range req.WarmupExercises {
 		exerciseModes[ex.ID] = ex.Mode
+		exerciseDifficulty[ex.ID] = ex.Difficulty
 		exercisesByID[ex.ID] = ex
 	}
 	for _, ex := range req.CooldownExercises {
 		exerciseModes[ex.ID] = ex.Mode
+		exerciseDifficulty[ex.ID] = ex.Difficulty
 		exercisesByID[ex.ID] = ex
 	}
 	// the element and pinned catalogs join the metadata view
@@ -750,6 +754,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 				continue
 			}
 			exerciseModes[ex.ID] = ex.Mode
+			exerciseDifficulty[ex.ID] = ex.Difficulty
 			exercisesByID[ex.ID] = ex
 			if ex.Loadable {
 				weightedExercises[ex.ID] = true
@@ -769,7 +774,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 			loadTargetsFor(req, exerciseResult, historyResult,
 				resolvedMethodology, exercisesByID, explicitProgram),
 			healthResult,
-			exerciseModes, weightedExercises, resolvedMethodology,
+			exerciseModes, weightedExercises, exerciseDifficulty, resolvedMethodology,
 			req.Modifiers, req.ModifierVariants,
 			req.Knowledge.FactsFor(pipeline.StepProgramLoad),
 			chosenKnowledgeNote(resolvedMethodology, req.Knowledge, nil), tracker,
@@ -796,8 +801,12 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// the coverage enforcement below: enforcement recovers a dropped
 	// booked exercise, it never resurrects an empty program.
 	var rawUsableWork int
-	loadResult, _, rawUsableWork = cleanupLoad(loadResult,
-		req.WorkExercises, req.WarmupExercises, req.CooldownExercises)
+	var rawCleanupNotes []string
+	loadResult, rawCleanupNotes, rawUsableWork = cleanupLoad(loadResult, exerciseResult,
+		req.WorkExercises, req.WarmupExercises, req.CooldownExercises, req.ElementCatalog, req.PinnedExercises)
+	for _, note := range rawCleanupNotes {
+		log.Debug().Str("note", note).Msg("load cleanup")
+	}
 	if rawUsableWork == 0 {
 		return nil, orderedSteps(nodes), fmt.Errorf("program load node: %w", ErrDegenerateGeneration)
 	}
@@ -935,8 +944,8 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// session in silence.
 	var cleanupNotes []string
 	var usableWork int
-	loadResult, cleanupNotes, usableWork = cleanupLoad(loadResult,
-		req.WorkExercises, req.WarmupExercises, req.CooldownExercises)
+	loadResult, cleanupNotes, usableWork = cleanupLoad(loadResult, exerciseResult,
+		req.WorkExercises, req.WarmupExercises, req.CooldownExercises, req.ElementCatalog, req.PinnedExercises)
 	for _, note := range cleanupNotes {
 		log.Debug().Str("note", note).Msg("load cleanup")
 	}
@@ -4320,6 +4329,7 @@ func runLoadNode(
 	health pipeline.HealthAssessment,
 	exerciseModes map[string]string,
 	weightedExercises map[string]bool,
+	exerciseDifficulty map[string]int,
 	methodology *model.Methodology,
 	modifiers []model.Modifier,
 	modifierVariants map[string][]float64,
@@ -4353,7 +4363,7 @@ func runLoadNode(
 	p := model.LLMPrompt{
 		System: prompt.NodeLoadSystem(methodology, len(modifiers) > 0, len(modifierVariants) > 0, explicitProgram),
 		User: prompt.NodeLoadUser(
-			exercises.Exercises, exerciseModes, weightedExercises,
+			exercises.Exercises, exerciseModes, weightedExercises, exerciseDifficulty,
 			targets,
 			strategy.VolumeTarget, strategy.IntensityTarget,
 			modifiers, modifierVariants, RenderFacts(facts), knowledgeNote,

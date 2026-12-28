@@ -30,7 +30,8 @@ Output a JSON object with:
 Rules:
 - Use only exercise IDs from the provided lists — never invent IDs
 - Annotations in parentheses are metadata, not part of the ID: weighted, timer-only, reps-only, recent, type and flags, a d-prefixed difficulty (d0 easiest, d100 hardest), and equipment
-- Difficulty bounds and equipment availability are already enforced before the pool reaches you — use the metadata to judge fit between near-equal options
+- Difficulty bounds and equipment availability are already enforced before the pool reaches you. Difficulty still governs fit: keep the work tier coherent, every work exercise able to reach near-failure inside the methodology rep range, never advanced compound work beside unloaded isolation that cannot reach that stimulus when a harder same-muscle alternative is in the pool
+- Each pool binds to its phase: [WORK] exercises serve only as work, warmup and cooldown pool exercises only in their own phase, never as work
 `)
 	if exerciseType != "" {
 		qw422016.N().S(`- The requested training type is `)

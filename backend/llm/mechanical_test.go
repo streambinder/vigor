@@ -307,7 +307,7 @@ func TestCleanupSelectionAndLoad(t *testing.T) {
 			}},
 		}},
 	}}
-	cleaned, notes, usable := cleanupLoad(load, pool)
+	cleaned, notes, usable := cleanupLoad(load, got, pool)
 	if usable != 1 || len(notes) != 3 {
 		t.Errorf("cleanup load usable=%d notes=%v", usable, notes)
 	}
@@ -315,7 +315,7 @@ func TestCleanupSelectionAndLoad(t *testing.T) {
 		t.Errorf("cleaned load = %+v", cleaned)
 	}
 	// zero usable is the loud-failure signal.
-	_, _, usable = cleanupLoad(pipeline.LoadProgramming{}, pool)
+	_, _, usable = cleanupLoad(pipeline.LoadProgramming{}, got, pool)
 	if usable != 0 {
 		t.Errorf("empty load usable = %d", usable)
 	}
@@ -337,12 +337,68 @@ func TestLoadKeepsSelection(t *testing.T) {
 		{Type: "work", Blocks: []pipeline.ProgrammedBlock{{Repeats: 3, Activities: activities}}},
 	}}
 	load, _ = applyDeload(load, map[string]bool{"a-exercise": true})
-	cleaned, notes, usable := cleanupLoad(load, pool)
+	var selected []pipeline.SelectedExercise
+	for _, ex := range pool {
+		selected = append(selected, pipeline.SelectedExercise{ExerciseID: ex.ID, Phase: "work"})
+	}
+	cleaned, notes, usable := cleanupLoad(load, pipeline.ExerciseSelection{Exercises: selected}, pool)
 	if usable != 7 || len(notes) != 0 {
 		t.Errorf("post-load pipeline dropped exercises: usable=%d notes=%v", usable, notes)
 	}
 	if len(cleaned.Routines[0].Blocks[0].Activities) != 7 {
 		t.Errorf("activities = %d, want 7", len(cleaned.Routines[0].Blocks[0].Activities))
+	}
+}
+
+// TestCleanupLoadPhaseIntegrity is the cycle 042 regression: a
+// mobility exercise selected for cooldown and re-emitted by the
+// load node inside a work pair is removed, the same exercise in
+// cooldown stands, and mobility-pool work stands.
+func TestCleanupLoadPhaseIntegrity(t *testing.T) {
+	work := []model.Exercise{mechExercise("pull-up", "back", "Pull", "compound")}
+	stretch := mechExercise("stretch-a", "back", "Stretch", "isolation")
+	stretch.IsMobility = true
+	cooldown := []model.Exercise{stretch}
+	selection := pipeline.ExerciseSelection{Exercises: []pipeline.SelectedExercise{
+		{ExerciseID: "pull-up", Phase: "work"},
+		{ExerciseID: "stretch-a", Phase: "cooldown"},
+	}}
+	load := pipeline.LoadProgramming{Routines: []pipeline.ProgrammedRoutine{
+		{Type: "work", Blocks: []pipeline.ProgrammedBlock{
+			{Repeats: 2, Activities: []pipeline.ProgrammedActivity{
+				{ExerciseID: "pull-up", Reps: 7},
+				{ExerciseID: "stretch-a", Reps: 18},
+			}},
+		}},
+		{Type: "cooldown", Blocks: []pipeline.ProgrammedBlock{
+			{Repeats: 1, Activities: []pipeline.ProgrammedActivity{
+				{ExerciseID: "stretch-a", Duration: 30},
+			}},
+		}},
+	}}
+	cleaned, notes, usable := cleanupLoad(load, selection, work, cooldown)
+	if usable != 1 || len(notes) != 1 {
+		t.Fatalf("usable=%d notes=%v, want 1 and one removal", usable, notes)
+	}
+	if len(cleaned.Routines) != 2 ||
+		len(cleaned.Routines[0].Blocks[0].Activities) != 1 ||
+		cleaned.Routines[0].Blocks[0].Activities[0].ExerciseID != "pull-up" ||
+		len(cleaned.Routines[1].Blocks[0].Activities) != 1 {
+		t.Errorf("cleaned load = %+v", cleaned)
+	}
+	// mobility methodology: the selection placed it in work.
+	mobility := pipeline.LoadProgramming{Routines: []pipeline.ProgrammedRoutine{
+		{Type: "work", Blocks: []pipeline.ProgrammedBlock{
+			{Repeats: 1, Activities: []pipeline.ProgrammedActivity{
+				{ExerciseID: "stretch-a", Duration: 30},
+			}},
+		}},
+	}}
+	mobilitySelection := pipeline.ExerciseSelection{Exercises: []pipeline.SelectedExercise{
+		{ExerciseID: "stretch-a", Phase: "work"},
+	}}
+	if _, notes, usable := cleanupLoad(mobility, mobilitySelection, cooldown); usable != 1 || len(notes) != 0 {
+		t.Errorf("mobility work usable=%d notes=%v, want kept", usable, notes)
 	}
 }
 

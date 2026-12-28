@@ -27,6 +27,6 @@
     "Repeat on the other side."
   ],
   "difficulty": 30,
-  "is_mobility": false,
+  "is_mobility": true,
   "mode": "duration"
 }

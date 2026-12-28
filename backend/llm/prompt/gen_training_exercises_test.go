@@ -147,3 +147,21 @@ func TestNodeExercisesSystemFactsRule(t *testing.T) {
 		t.Fatalf("facts rule missing from exercises system prompt: %q", out)
 	}
 }
+
+// Cycle 042: difficulty governs tier fit, not a near-equal
+// tie-break, and each pool binds to its phase.
+func TestNodeExercisesSystemCoherenceRule(t *testing.T) {
+	out := NodeExercisesSystem(false, 5, 8, false, "", "", nil)
+	for _, want := range []string{
+		"keep the work tier coherent",
+		"near-failure inside the methodology rep range",
+		"Each pool binds to its phase",
+	} {
+		if !strings.Contains(out, want) {
+			t.Fatalf("exercises system prompt misses %q:\\n%s", want, out)
+		}
+	}
+	if strings.Contains(out, "judge fit between near-equal options") {
+		t.Fatalf("difficulty tie-breaker demotion still in exercises system prompt:\\n%s", out)
+	}
+}

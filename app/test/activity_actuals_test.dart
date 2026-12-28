@@ -62,7 +62,9 @@ void main() {
       expect(actual.weightKg, 30.5);
     });
 
-    test('rename records the new name only', () {
+    // cycle 042: the modal no longer edits the name; a rename
+    // stored by an earlier version rides through a re-save
+    test('stored rename is preserved through the draft', () {
       final actual = activityActualFromDraft(
         activity: benchActivity(),
         name: 'Panca piana',

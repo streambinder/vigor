@@ -27,6 +27,6 @@
     "Hold the position for a few seconds, then release and repeat with the other arm."
   ],
   "difficulty": 60,
-  "is_mobility": false,
+  "is_mobility": true,
   "mode": "either"
 }
