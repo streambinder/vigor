@@ -36,6 +36,7 @@ func TestNodeLoadRequestedProgramSection(t *testing.T) {
 		false, 35,
 		"1 pull-up, then 2 pull-ups, up to 10 and back down",
 		0,
+		model.CountRange{}, model.CountRange{},
 	)
 	if !strings.Contains(user, "[REQUESTED PROGRAM]\n1 pull-up, then 2 pull-ups, up to 10 and back down") {
 		t.Fatalf("explicit load user prompt misses the requested program section: %q", user)
@@ -50,6 +51,7 @@ func TestNodeLoadRequestedProgramSection(t *testing.T) {
 		false, 35,
 		"",
 		0,
+		model.CountRange{}, model.CountRange{},
 	)
 	if strings.Contains(plain, "[REQUESTED PROGRAM]") {
 		t.Fatal("non-explicit load user prompt carries the requested program section")
@@ -66,7 +68,11 @@ func TestNodeLoadTargetRoundsLine(t *testing.T) {
 		false, 20,
 		"",
 		2,
+		model.CountRange{Min: 2, Max: 2}, model.CountRange{Min: 3, Max: 4},
 	)
+	if !strings.Contains(guided, "Declared block shape: every work block holds 2-2 activities and repeats 3-4 times") {
+		t.Fatalf("guided load user prompt misses the declared block shape line: %q", guided)
+	}
 	if !strings.Contains(guided, "Target rounds: 2 for the work block(s) — the session must total about 20 minutes. Warmup and cooldown: one round each.") {
 		t.Fatalf("guided load user prompt misses the target rounds line: %q", guided)
 	}
@@ -80,7 +86,11 @@ func TestNodeLoadTargetRoundsLine(t *testing.T) {
 		false, 20,
 		"",
 		0,
+		model.CountRange{}, model.CountRange{},
 	)
+	if strings.Contains(unguided, "Declared block shape:") {
+		t.Fatal("unguided load user prompt carries a declared block shape line")
+	}
 	if strings.Contains(unguided, "Target rounds:") {
 		t.Fatal("unguided load user prompt carries a target rounds line")
 	}
@@ -135,6 +145,7 @@ func TestNodeLoadTargetsExact(t *testing.T) {
 		false, 45,
 		"",
 		0,
+		model.CountRange{}, model.CountRange{},
 	)
 	if !strings.Contains(user,
 		"[LOAD TARGETS]\n- machine-press: weight_kg 28, reps 6 (calibration, class large_compound_machine)") {

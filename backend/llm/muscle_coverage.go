@@ -716,3 +716,31 @@ func enforceMuscleCoverage(
 	}
 	return load
 }
+
+// filterSelectionToLoadForCopy returns the copy-facing selection
+// holding only exercises the final program contains (cycle
+// 039): a selected exercise the load dropped narrates nothing,
+// because its rationale would claim work the session does not
+// deliver. The persisted selection keeps the original.
+func filterSelectionToLoadForCopy(
+	selection pipeline.ExerciseSelection,
+	load pipeline.LoadProgramming,
+) pipeline.ExerciseSelection {
+	programmed := make(map[string]bool)
+	for _, routine := range load.Routines {
+		for _, block := range routine.Blocks {
+			for _, activity := range block.Activities {
+				programmed[activity.ExerciseID] = true
+			}
+		}
+	}
+	kept := make([]pipeline.SelectedExercise, 0, len(selection.Exercises))
+	for _, sel := range selection.Exercises {
+		if programmed[sel.ExerciseID] {
+			kept = append(kept, sel)
+		}
+	}
+	reconciled := selection
+	reconciled.Exercises = kept
+	return reconciled
+}

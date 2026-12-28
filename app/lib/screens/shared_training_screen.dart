@@ -685,7 +685,7 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
         if (exercise.muscles.isNotEmpty)
           _buildDetailChip(
             Icons.accessibility_new,
-            exercise.muscles.take(2).join(' · '),
+            exercise.muscles.join(' · '),
           ),
         if (exercise.equipment.isNotEmpty)
           _buildDetailChip(

@@ -151,8 +151,15 @@ func TestDeterministicGateHardConstraints(t *testing.T) {
 	// a higher-rank pin of the same exercise outranks the
 	// exclusion; a lower-rank pin does not.
 	in.Elements = append(in.Elements, pipeline.ExplicitElement{
-		Kind: "opener", Name: "Walking On Incline Treadmill", ExerciseID: "treadmill-walk", Source: "request", Rank: 2, Matched: true,
+		Kind: "opener", Name: "Walking On Incline Treadmill", ExerciseID: "treadmill-walk", Source: "request", Rank: 2, Matched: true, Minutes: 5,
 	})
+	// the opener pin opens the work program (cycle 041 gate);
+	// the exclusion it outranks still meets it there.
+	in.Training.Routines[0].Blocks[0].Activities[0].ExerciseID = "arm-circles"
+	in.Training.Routines[1].Blocks = append([]model.Block{
+		{Repeats: 1, Activities: []model.Activity{{ExerciseID: "treadmill-walk", Duration: 300}}},
+	}, in.Training.Routines[1].Blocks...)
+	in.EquipmentIDs = append(in.EquipmentIDs, "treadmill")
 	in.Elements[0].Rank = 1
 	in.Elements[0].Source = "gym"
 	if gate := DeterministicGate(in); !gate.Passed {
@@ -713,5 +720,115 @@ func TestDeterministicGateRestStep(t *testing.T) {
 	in.ExplicitProgram = true
 	if gate := DeterministicGate(in); !gate.Passed {
 		t.Errorf("explicit program gate = %+v, want pass with verbatim rests", gate)
+	}
+}
+
+// TestDeterministicGateBlockShape proves the cycle 041 shape
+// gate: a work block outside the declared activity or repeat
+// range fails, a compliant pair passes, a pinned opener block
+// is exempt, and undeclared ranges or explicit programs check
+// nothing.
+func TestDeterministicGateBlockShape(t *testing.T) {
+	shape := func(in *JudgeInput) {
+		in.ActivitiesPerBlock = model.CountRange{Min: 2, Max: 2}
+		in.BlockRepeats = model.CountRange{Min: 3, Max: 4}
+	}
+
+	// one activity repeated far past the declared maximum.
+	in := judgeFixtureInput()
+	shape(&in)
+	in.Training.Routines[1].Blocks[0] = model.Block{
+		Repeats: 17, Activities: []model.Activity{{ExerciseID: "push-up", Reps: 16, Rest: 30}},
+	}
+	gate := DeterministicGate(in)
+	if gate.Passed || len(gate.Violations) != 2 {
+		t.Fatalf("degenerate shape gate = %+v, want activity and repeat violations", gate)
+	}
+
+	// the compliant pair passes.
+	in = judgeFixtureInput()
+	shape(&in)
+	in.Training.Routines[1].Blocks[0].Repeats = 4
+	if gate := DeterministicGate(in); !gate.Passed {
+		t.Errorf("compliant shape gate = %+v, want pass", gate)
+	}
+
+	// a pinned opener block alone at one repeat is exempt.
+	in = judgeFixtureInput()
+	shape(&in)
+	in.Training.Routines[1].Blocks = append([]model.Block{
+		{Repeats: 1, Activities: []model.Activity{{ExerciseID: "treadmill-walk", Duration: 300}}},
+	}, in.Training.Routines[1].Blocks...)
+	in.Elements = []pipeline.ExplicitElement{
+		{Kind: "opener", Name: "Walking On Incline Treadmill", ExerciseID: "treadmill-walk", Minutes: 5},
+	}
+	in.EquipmentIDs = append(in.EquipmentIDs, "treadmill")
+	if gate := DeterministicGate(in); !gate.Passed {
+		t.Errorf("opener shape gate = %+v, want pass", gate)
+	}
+
+	// undeclared ranges and explicit programs check nothing.
+	in = judgeFixtureInput()
+	in.Training.Routines[1].Blocks[0].Repeats = 17
+	if gate := DeterministicGate(in); !gate.Passed {
+		t.Errorf("undeclared shape gate = %+v, want pass", gate)
+	}
+	shape(&in)
+	in.ExplicitProgram = true
+	if gate := DeterministicGate(in); !gate.Passed {
+		t.Errorf("explicit shape gate = %+v, want pass", gate)
+	}
+}
+
+// TestDeterministicGatePinPresence proves the cycle 041 pin
+// gate: an absent asked exercise and a displaced opener fail,
+// while a pin that lost on the record and a demoted second
+// opener pass.
+func TestDeterministicGatePinPresence(t *testing.T) {
+	in := judgeFixtureInput()
+	in.Elements = []pipeline.ExplicitElement{
+		{Kind: "exercise", Name: "Barbell Standing Overhead Press", ExerciseID: "overhead-press"},
+	}
+	if gate := DeterministicGate(in); gate.Passed ||
+		!strings.Contains(strings.Join(gate.Violations, " "), "pin presence") {
+		t.Fatalf("absent pin gate = %+v, want pin presence violation", gate)
+	}
+
+	// the same pin lost to a hard floor on the record: absent
+	// by design, substitution recorded upstream.
+	in.Conflicts = []pipeline.ConflictRecord{
+		{
+			Element: "Barbell Standing Overhead Press", Kind: "exercise",
+			Opponent: "equipment", Winner: "hard_floor",
+		},
+	}
+	if gate := DeterministicGate(in); !gate.Passed {
+		t.Errorf("hard-floor pin gate = %+v, want pass", gate)
+	}
+
+	// an opener present but not opening at its asked minutes.
+	in = judgeFixtureInput()
+	in.Training.Routines[1].Blocks = append(in.Training.Routines[1].Blocks, model.Block{
+		Repeats: 1, Activities: []model.Activity{{ExerciseID: "treadmill-walk", Duration: 300}},
+	})
+	in.Elements = []pipeline.ExplicitElement{
+		{Kind: "opener", Name: "Walking On Incline Treadmill", ExerciseID: "treadmill-walk", Minutes: 5},
+	}
+	in.EquipmentIDs = append(in.EquipmentIDs, "treadmill")
+	if gate := DeterministicGate(in); gate.Passed ||
+		!strings.Contains(strings.Join(gate.Violations, " "), "does not open") {
+		t.Fatalf("displaced opener gate = %+v, want opener violation", gate)
+	}
+
+	// demoted second opener: present as a named exercise, the
+	// position claim is exempt on the record.
+	in.Conflicts = []pipeline.ConflictRecord{
+		{
+			Element: "Walking On Incline Treadmill", Kind: "opener",
+			Opponent: "higher-rank element", Winner: "filter", ExerciseID: "treadmill-walk",
+		},
+	}
+	if gate := DeterministicGate(in); !gate.Passed {
+		t.Errorf("demoted opener gate = %+v, want pass", gate)
 	}
 }

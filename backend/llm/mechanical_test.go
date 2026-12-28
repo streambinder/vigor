@@ -474,3 +474,35 @@ func TestApplyReservationPrimaryOutranksCoverage(t *testing.T) {
 		t.Fatalf("priority swap = %+v", records)
 	}
 }
+
+// TestBookedSurvivalExercises proves every filled reservation
+// slot resolves to a load-survival exercise (cycle 041),
+// including slots the selection covered without an exercise ID.
+func TestBookedSurvivalExercises(t *testing.T) {
+	workByID := map[string]model.Exercise{
+		"push-up": {ID: "push-up", PrimaryMuscles: []string{"chest"}},
+		"row":     {ID: "row", PrimaryMuscles: []string{"back"}},
+		"squat":   {ID: "squat", PrimaryMuscles: []string{"legs"}},
+	}
+	selection := pipeline.ExerciseSelection{Exercises: []pipeline.SelectedExercise{
+		{ExerciseID: "push-up", Phase: "work"},
+		{ExerciseID: "row", Phase: "work"},
+		{ExerciseID: "squat", Phase: "warmup"},
+	}}
+	reservations := []pipeline.ReservationRecord{
+		{Muscle: "chest", Reason: "coverage", Filled: true, Note: "covered by the selection"},
+		{Muscle: "back", Reason: "jev-primary", Filled: true, Note: "covered by the selection"},
+		{Muscle: "legs", Reason: "coverage", Filled: true, ExerciseID: "squat"},
+		{Muscle: "arms", Reason: "coverage", Filled: false},
+	}
+	booked := bookedSurvivalExercises(reservations, selection, nil, workByID)
+	want := map[string]string{"chest": "push-up", "back": "row", "legs": "squat"}
+	if len(booked) != len(want) {
+		t.Fatalf("booked = %v, want %v", booked, want)
+	}
+	for muscle, exerciseID := range want {
+		if booked[muscle] != exerciseID {
+			t.Errorf("booked[%s] = %s, want %s", muscle, booked[muscle], exerciseID)
+		}
+	}
+}

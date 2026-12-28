@@ -1301,3 +1301,36 @@ func TestQuantizeRestsAndSetDuration(t *testing.T) {
 			block.Rest, block.Activities[0].Rest)
 	}
 }
+
+// TestSetDuration_DeclaredRepeatCap proves the cycle 041 cap: a
+// degenerate program (one work block, far under the requested
+// duration) never inflates repeats past the maximum the
+// methodology declares, however many times the pipeline applies
+// SetDuration. Without the cap the relative 2x bound
+// re-snapshots per call and the block doubles toward the
+// minutes instead of failing duration validation.
+func TestSetDuration_DeclaredRepeatCap(t *testing.T) {
+	tr := makeTraining("supersets", []Routine{
+		routine("warmup", 0, []Block{
+			block(1, 0, []Activity{act(120, 0, 0)}),
+		}),
+		routine("work", 0, []Block{
+			block(4, 0, []Activity{act(0, 16, 30)}),
+		}),
+		routine("cooldown", 0, []Block{
+			block(1, 0, []Activity{act(120, 0, 0)}),
+		}),
+	})
+	tr.MaxBlockRepeats = 4
+
+	tr.SetDuration(40)
+	first := tr.Routines[1].Blocks[0].Repeats
+	tr.SetDuration(40)
+	second := tr.Routines[1].Blocks[0].Repeats
+	if first > 4 || second > 4 {
+		t.Errorf("work repeats = %d then %d, want never past the declared maximum 4", first, second)
+	}
+	if second != first {
+		t.Errorf("second SetDuration moved repeats %d -> %d, want convergence", first, second)
+	}
+}

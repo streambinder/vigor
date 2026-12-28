@@ -429,3 +429,91 @@ func TestGenTrainingDAGAlternativeAndDeclaredGoalsRegression(t *testing.T) {
 		t.Error("selection/load prompts never mark the unchosen alternative")
 	}
 }
+
+// Cycle 041 regression: the gym prompt's standing opener, an
+// explicit machine choice for today, and named exercises
+// together. The explicit pick fills the gym opener slot inside
+// the session: one opener pin at the asked minutes, the gym
+// reading absorbed and unchosen (never a second cardio
+// exercise), the named pins intact, and the gate passes the
+// program that opens on the pick within the declared shape.
+func TestGymOpenerExplicitChoiceAndNamedPins(t *testing.T) {
+	pool := alternativeFixturePool()
+	req := TrainingGenerationRequest{WorkExercises: pool, ElementCatalog: pool}
+	elements := []pipeline.ExplicitElement{
+		{
+			Kind: "opener", Mention: "machine b", Name: "Machine B Walk",
+			ExerciseID: "machine-b", EquipmentID: "machine-b",
+			Source: "request", Rank: rankRequest, Minutes: 5, Matched: true,
+		},
+		{
+			Kind: "exercise", Mention: "leg press", Name: "Leg Press",
+			ExerciseID: "leg-press", Source: "request", Rank: rankRequest, Matched: true,
+		},
+		{
+			Kind: "exercise", Mention: "push-up", Name: "Push-Up",
+			ExerciseID: "push-up", Source: "request", Rank: rankRequest, Matched: true,
+		},
+		alternativeOpenerElement(),
+	}
+	resolution := resolveElements(elements, req, false)
+	var opener *softPin
+	pinnedIDs := make(map[string]bool)
+	for i := range resolution.pins {
+		pin := &resolution.pins[i]
+		pinnedIDs[pin.exercise.ID] = true
+		if pin.element.Kind == "opener" {
+			if opener != nil {
+				t.Fatalf("two opener pins: %+v", resolution.pins)
+			}
+			opener = pin
+		}
+	}
+	if opener == nil || opener.exercise.ID != "machine-b" || opener.element.Minutes != 5 {
+		t.Fatalf("opener pin = %+v, want machine-b at the asked 5 minutes", opener)
+	}
+	if pinnedIDs["machine-a"] {
+		t.Errorf("gym reading pinned as a second cardio exercise: %+v", resolution.pins)
+	}
+	if !pinnedIDs["leg-press"] || !pinnedIDs["push-up"] {
+		t.Errorf("named pins = %v, want leg-press and push-up intact", pinnedIDs)
+	}
+	if !resolution.unchosenIDs()["machine-a"] {
+		t.Errorf("unchosen = %+v, want the gym reading marked unchosen", resolution.unchosen)
+	}
+	for _, element := range resolution.elements {
+		if element.Source == "gym" && element.ExerciseID != "" {
+			t.Errorf("absorbed gym opener keeps pin identity %q for the gate", element.ExerciseID)
+		}
+	}
+
+	// the finished program: opener inside the session at its
+	// minutes, then the named pair inside the declared shape.
+	in := JudgeInput{
+		DurationMinutes: 40,
+		Elements:        resolution.elements,
+		Conflicts:       resolution.conflicts,
+		Exercises: map[string]model.Exercise{
+			"machine-a": pool[0], "machine-b": pool[1],
+			"leg-press": pool[2], "push-up": pool[3],
+		},
+		EquipmentIDs:       []string{"machine-a", "machine-b"},
+		ActivitiesPerBlock: model.CountRange{Min: 2, Max: 2},
+		BlockRepeats:       model.CountRange{Min: 3, Max: 4},
+		Training: &model.Training{Routines: []model.Routine{{
+			Type: "work",
+			Blocks: []model.Block{
+				{Repeats: 1, Activities: []model.Activity{
+					{ExerciseID: "machine-b", Duration: 300},
+				}},
+				{Repeats: 3, Activities: []model.Activity{
+					{ExerciseID: "leg-press", Reps: 8},
+					{ExerciseID: "push-up", Reps: 8},
+				}},
+			},
+		}}},
+	}
+	if gate := DeterministicGate(in); !gate.Passed {
+		t.Errorf("gate = %+v, want pass with the opener inside the session", gate)
+	}
+}

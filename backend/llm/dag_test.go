@@ -794,3 +794,26 @@ func TestDropProgressionsWithoutSignal(t *testing.T) {
 		}
 	})
 }
+
+// TestPreselectedProvenance proves declared provenance wins
+// over derivation-filled fields (cycle 041): Auto is not
+// preselected, a declared choice is.
+func TestPreselectedProvenance(t *testing.T) {
+	req := TrainingGenerationRequest{
+		Methodology:   &model.Methodology{ID: "supersets"},
+		Type:          "machines_cables",
+		DeclaredKnown: true,
+	}
+	if methodology, typ := preselectedProvenance(req); methodology != "" || typ != "" {
+		t.Errorf("derived provenance = %q/%q, want empty", methodology, typ)
+	}
+	req.DeclaredMethodology = "strength"
+	req.DeclaredType = "free_weights"
+	if methodology, typ := preselectedProvenance(req); methodology != "strength" || typ != "free_weights" {
+		t.Errorf("declared provenance = %q/%q", methodology, typ)
+	}
+	req.DeclaredKnown = false
+	if methodology, typ := preselectedProvenance(req); methodology != "supersets" || typ != "machines_cables" {
+		t.Errorf("legacy provenance = %q/%q", methodology, typ)
+	}
+}

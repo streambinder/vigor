@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"regexp"
+	"sort"
 	"strings"
 	"time"
 
@@ -350,6 +351,10 @@ func validateExerciseFlags(flags []string) error {
 }
 
 func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equipment []string, gymID, prompt string, partners []string, skipWarmupCooldown bool, methodology string, goals []string, muscles []string, stillSoreMuscles []string, exerciseType string, flags []string, disableGymPrompt bool, disableDefaultPrompt bool, request []byte, loc *time.Location, onProgress llm.DAGProgressFunc) (*model.Training, error) {
+	// declared provenance (cycle 041): what the user set in the
+	// form, captured before derivation fills the gaps, so the
+	// copy never narrates a derived choice as preselected.
+	declaredMethodology, declaredType := methodology, exerciseType
 	// the loop-back budget clock starts with the request, so the
 	// derivation and retrieval time counts against it too: the
 	// budget bounds the wait the user perceives, not one phase.
@@ -884,9 +889,14 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		validRoutineTypes["cooldown"] = true
 	}
 
+	// every pool a served work exercise can come from, so the
+	// impacted-muscle labels equal the union of the served
+	// exercises' catalogued muscles (cycle 041)
 	exerciseMuscles := make(map[string][]string, len(workExercises))
-	for _, ex := range workExercises {
-		exerciseMuscles[ex.ID] = ex.Muscles
+	for _, pool := range [][]model.Exercise{workExercises, elementCatalog, pinnedExercises} {
+		for _, ex := range pool {
+			exerciseMuscles[ex.ID] = ex.Muscles
+		}
 	}
 
 	// extract modifier variants from gym (if present) for LLM prompt
@@ -904,12 +914,16 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		log.Warn().Err(catalogErr).Msg("recent catalog resolution failed")
 	}
 
-	// declared load classes (cycle 037): a read failure
-	// degrades to no load targets, never blocks generation.
+	// declared load classes (cycle 037): a read failure or an
+	// empty table fails loud (cycle 041). Degrading to zero
+	// targets in silence serves invented loads that look
+	// calibrated; the knowledge state is broken, not optional.
 	var loadClasses []model.LoadClass
 	if err := database.Knowledge.Find(&loadClasses).Error; err != nil {
-		log.Warn().Err(err).Msg("load class resolution failed")
-		loadClasses = nil
+		return nil, fmt.Errorf("load class resolution: %w", err)
+	}
+	if len(loadClasses) == 0 {
+		return nil, fmt.Errorf("load class resolution: knowledge table is empty")
 	}
 
 	dagRequest := llm.TrainingGenerationRequest{
@@ -925,6 +939,9 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		FavoriteExercises:    favoriteExercises,
 		FavoriteEquipmentIDs: favoriteEquipmentIDs,
 		Methodology:          methodologyData,
+		DeclaredMethodology:  declaredMethodology,
+		DeclaredType:         declaredType,
+		DeclaredKnown:        true,
 		Methodologies:        methodologies,
 		Muscles:              muscles,
 		StillSoreMuscles:     stillSore,
@@ -1134,6 +1151,8 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		cardioWorkAllowed := false
 		minCompoundRestSeconds := 0
 		restStepSeconds := 0
+		maxBlockRepeats := 0
+		var activitiesPerBlock, blockRepeats model.CountRange
 		for i := range methodologies {
 			if methodologies[i].ID == training.Methodology {
 				durationBased = methodologies[i].DurationBased
@@ -1142,6 +1161,9 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 				minCompoundRestSeconds = work.MinCompoundRestSeconds
 				if !explicitProgram {
 					restStepSeconds = work.RestStepSeconds
+					maxBlockRepeats = work.Repeats.Max
+					activitiesPerBlock = work.ActivitiesPerBlock
+					blockRepeats = work.Repeats
 				}
 				break
 			}
@@ -1160,18 +1182,10 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			targetMinutes:         duration,
 			enforceDuration:       !explicitProgram,
 			restStepSeconds:       restStepSeconds,
+			maxBlockRepeats:       maxBlockRepeats,
 		})
 
-		muscleSet := make(map[string]bool)
-		for _, activity := range training.Activities() {
-			for _, muscle := range exerciseMuscles[activity.ExerciseID] {
-				muscleSet[muscle] = true
-			}
-		}
-		actualMuscles = nil
-		for muscle := range muscleSet {
-			actualMuscles = append(actualMuscles, muscle)
-		}
+		actualMuscles = servedMuscles(training, exerciseMuscles)
 
 		if validationErr != nil {
 			ve := validationErr.(*model.ValidationError)
@@ -1230,6 +1244,8 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			CardioWorkAllowed:       cardioWorkAllowed,
 			MinCompoundRestSeconds:  minCompoundRestSeconds,
 			RestStepSeconds:         restStepSeconds,
+			ActivitiesPerBlock:      activitiesPerBlock,
+			BlockRepeats:            blockRepeats,
 			SelectionSummary:        summary,
 			Available:               judgeAvailable,
 			UsedKnowledge:           training.UsedKnowledge,
@@ -1923,6 +1939,26 @@ func usedActivityModifiers(training *model.Training) []string {
 // training's selected exercises require but the declared list omits, so the
 // persisted record never silently drops equipment the session actually
 // needs. When nothing is missing the list is returned unchanged.
+// servedMuscles is the impacted-muscle label set of a served
+// session: exactly the union of the catalogued muscles (primary
+// and secondary as declared) of its work exercises, sorted for
+// a stable record. Intent never leaks in and no served muscle
+// is dropped (cycle 041).
+func servedMuscles(training *model.Training, exerciseMuscles map[string][]string) []string {
+	set := make(map[string]bool)
+	for _, activity := range training.Activities() {
+		for _, muscle := range exerciseMuscles[activity.ExerciseID] {
+			set[muscle] = true
+		}
+	}
+	muscles := make([]string, 0, len(set))
+	for muscle := range set {
+		muscles = append(muscles, muscle)
+	}
+	sort.Strings(muscles)
+	return muscles
+}
+
 func mergeSelectedExerciseEquipment(training *model.Training, equipmentIDs []string) []string {
 	declared := make(map[string]bool, len(equipmentIDs))
 	for _, id := range equipmentIDs {

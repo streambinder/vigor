@@ -123,6 +123,8 @@ func StreamNodeLoadUser(qw422016 *qt422016.Writer,
 	duration int,
 	requestedProgram string,
 	targetRounds int,
+	activitiesPerBlock model.CountRange,
+	blockRepeats model.CountRange,
 ) {
 	qw422016.N().S(`Duration: `)
 	qw422016.N().D(duration)
@@ -138,6 +140,22 @@ func StreamNodeLoadUser(qw422016 *qt422016.Writer,
 		qw422016.N().S(` for the work block(s) — the session must total about `)
 		qw422016.N().D(duration)
 		qw422016.N().S(` minutes. Warmup and cooldown: one round each.
+`)
+	}
+	if activitiesPerBlock.Max > 0 {
+		qw422016.N().S(`Declared block shape: every work block holds `)
+		qw422016.N().D(activitiesPerBlock.Min)
+		qw422016.N().S(`-`)
+		qw422016.N().D(activitiesPerBlock.Max)
+		qw422016.N().S(` activities`)
+		if blockRepeats.Max > 0 {
+			qw422016.N().S(` and repeats `)
+			qw422016.N().D(blockRepeats.Min)
+			qw422016.N().S(`-`)
+			qw422016.N().D(blockRepeats.Max)
+			qw422016.N().S(` times`)
+		}
+		qw422016.N().S(` — never fewer, never more; fill the duration with more blocks inside the shape, not with repeats past it.
 `)
 	}
 	qw422016.N().S(`
@@ -283,9 +301,11 @@ func WriteNodeLoadUser(qq422016 qtio422016.Writer,
 	duration int,
 	requestedProgram string,
 	targetRounds int,
+	activitiesPerBlock model.CountRange,
+	blockRepeats model.CountRange,
 ) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamNodeLoadUser(qw422016, exercises, exerciseModes, weightedExercises, targets, volumeTarget, intensityTarget, modifiers, modifierVariants, facts, knowledgeNote, equipmentIDs, favoriteEquipmentIDs, skipWarmupCooldown, duration, requestedProgram, targetRounds)
+	StreamNodeLoadUser(qw422016, exercises, exerciseModes, weightedExercises, targets, volumeTarget, intensityTarget, modifiers, modifierVariants, facts, knowledgeNote, equipmentIDs, favoriteEquipmentIDs, skipWarmupCooldown, duration, requestedProgram, targetRounds, activitiesPerBlock, blockRepeats)
 	qt422016.ReleaseWriter(qw422016)
 }
 
@@ -306,9 +326,11 @@ func NodeLoadUser(
 	duration int,
 	requestedProgram string,
 	targetRounds int,
+	activitiesPerBlock model.CountRange,
+	blockRepeats model.CountRange,
 ) string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WriteNodeLoadUser(qb422016, exercises, exerciseModes, weightedExercises, targets, volumeTarget, intensityTarget, modifiers, modifierVariants, facts, knowledgeNote, equipmentIDs, favoriteEquipmentIDs, skipWarmupCooldown, duration, requestedProgram, targetRounds)
+	WriteNodeLoadUser(qb422016, exercises, exerciseModes, weightedExercises, targets, volumeTarget, intensityTarget, modifiers, modifierVariants, facts, knowledgeNote, equipmentIDs, favoriteEquipmentIDs, skipWarmupCooldown, duration, requestedProgram, targetRounds, activitiesPerBlock, blockRepeats)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016

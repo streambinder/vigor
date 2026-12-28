@@ -38,6 +38,9 @@ type generatedValidationContext struct {
 	// in its knowledge record. Zero declares no step and rests
 	// stand as emitted, as an explicit program requires.
 	restStepSeconds int
+	// maxBlockRepeats is the repeat maximum the methodology
+	// declares (cycle 041). Zero declares no maximum.
+	maxBlockRepeats int
 }
 
 // prepareGeneratedTraining normalizes a generated training and validates
@@ -81,6 +84,7 @@ func prepareGeneratedTraining(training *model.Training, ctx generatedValidationC
 	}
 
 	training.RestStepSeconds = ctx.restStepSeconds
+	training.MaxBlockRepeats = ctx.maxBlockRepeats
 	training.QuantizeRests()
 	training.PurgeRepsDuration(ctx.durationBased)
 
