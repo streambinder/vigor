@@ -31,7 +31,7 @@
     "Pause for a moment at the bottom, then push the handle back up to the starting position",
     "Repeat for the desired number of repetitions, then switch arms"
   ],
-  "difficulty": 80,
+  "difficulty": 55,
   "is_mobility": false,
   "mode": "reps"
 }

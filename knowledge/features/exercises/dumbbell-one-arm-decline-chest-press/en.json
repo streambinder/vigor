@@ -30,7 +30,7 @@
     "Pause for a moment at the top, then slowly lower the dumbbell back to the starting position, controlling the return.",
     "Switch to the other arm."
   ],
-  "difficulty": 80,
+  "difficulty": 60,
   "is_mobility": false,
   "mode": "reps"
 }

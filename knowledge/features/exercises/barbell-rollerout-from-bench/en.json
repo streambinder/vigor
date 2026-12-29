@@ -29,7 +29,7 @@
     "Pause for a moment at the fully extended position, then slowly roll the barbell back towards your body, returning to the starting position",
     "Repeat for the desired number of repetitions"
   ],
-  "difficulty": 45,
+  "difficulty": 40,
   "is_mobility": false,
   "mode": "either"
 }

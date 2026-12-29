@@ -26,7 +26,7 @@
     "Hold this position for a moment, then slowly return to the starting position",
     "Repeat for the desired number of repetitions"
   ],
-  "difficulty": 45,
+  "difficulty": 30,
   "is_mobility": true,
   "mode": "either"
 }

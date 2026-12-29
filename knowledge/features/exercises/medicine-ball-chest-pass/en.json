@@ -30,7 +30,7 @@
     "Catch the ball as it rebounds off the wall or partner, and immediately repeat the movement",
     "Continue for the desired number of repetitions"
   ],
-  "difficulty": 45,
+  "difficulty": 50,
   "is_mobility": false,
   "mode": "either"
 }

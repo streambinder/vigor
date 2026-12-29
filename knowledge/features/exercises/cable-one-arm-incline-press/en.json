@@ -32,7 +32,7 @@
     "Pause for a moment at the top, then slowly lower the handle back to the starting position",
     "Repeat for the desired number of repetitions, then switch sides"
   ],
-  "difficulty": 65,
+  "difficulty": 35,
   "is_mobility": false,
   "mode": "reps"
 }

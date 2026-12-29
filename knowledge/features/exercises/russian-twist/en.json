@@ -27,7 +27,7 @@
     "Twist your torso to the right, rotating from the torso rather than just your arms, bringing your hands or weight toward the right side.",
     "Pause, then twist your torso to the left, bringing your hands or weight toward the left side, and continue alternating sides."
   ],
-  "difficulty": 45,
+  "difficulty": 35,
   "is_mobility": false,
   "mode": "reps",
   "patterns": ["loaded-rotation"]

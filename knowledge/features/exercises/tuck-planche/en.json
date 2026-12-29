@@ -25,7 +25,7 @@
     "Balance on hands only",
     "Hold for duration"
   ],
-  "difficulty": 75,
+  "difficulty": 70,
   "is_mobility": false,
   "mode": "either"
 }

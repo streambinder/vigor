@@ -16,7 +16,7 @@
     "Press through your foot to extend your leg, stopping before the knee locks completely.",
     "Complete your reps, then switch legs."
   ],
-  "difficulty": 50,
+  "difficulty": 30,
   "is_mobility": false,
   "mode": "reps",
   "aliases": ["Leg Press Single Leg"]

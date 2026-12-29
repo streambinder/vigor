@@ -17,7 +17,7 @@
     "Pause for a moment when the barbell touches your chest.",
     "Drive through your chest to push the barbell back up to the starting position, fully extending your arms."
   ],
-  "difficulty": 40,
+  "difficulty": 30,
   "is_mobility": false,
   "mode": "reps",
   "aliases": ["Barbell Incline Reverse-Grip Press"]

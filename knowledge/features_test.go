@@ -194,6 +194,167 @@ func TestStretchPatternDeclaresMobility(t *testing.T) {
 	}
 }
 
+// difficultyRule is one entry of features/difficulty.json: the
+// scale declaration, a class cap, a curated anchor, or an
+// ordering pair (cycle 047). The catalog values are authored
+// data; this guard keeps them inside the declared scale.
+type difficultyRule struct {
+	ID            string  `json:"id"`
+	Min           int     `json:"min"`
+	Max           int     `json:"max"`
+	Step          int     `json:"step"`
+	MaxValueShare float64 `json:"max_value_share"`
+	Cap           int     `json:"cap"`
+	Floor         int     `json:"floor"`
+	Exercise      string  `json:"exercise"`
+	Difficulty    int     `json:"difficulty"`
+	Easier        string  `json:"easier"`
+	Harder        string  `json:"harder"`
+	Match         *struct {
+		Mobility   bool   `json:"mobility"`
+		Unilateral bool   `json:"unilateral"`
+		Type       string `json:"type"`
+		Mechanic   string `json:"mechanic"`
+		IDContains string `json:"id_contains"`
+	} `json:"match"`
+}
+
+func difficultyCapMatches(rule difficultyRule, entry model.Exercise) bool {
+	if rule.Match == nil {
+		return false
+	}
+	if rule.Match.Mobility {
+		mobility := entry.IsMobility
+		for _, pattern := range entry.MovementPattern {
+			if pattern == "Stretch" || pattern == "Mobility" {
+				mobility = true
+			}
+		}
+		if !mobility {
+			return false
+		}
+	}
+	if rule.Match.Unilateral {
+		unilateral := false
+		for _, flag := range entry.Flags {
+			if flag == "unilateral" {
+				unilateral = true
+			}
+		}
+		if !unilateral {
+			return false
+		}
+	}
+	if rule.Match.Type != "" && entry.Type != rule.Match.Type {
+		return false
+	}
+	if rule.Match.Mechanic != "" && entry.Mechanic != rule.Match.Mechanic {
+		return false
+	}
+	if rule.Match.IDContains != "" && !strings.Contains(entry.ID, rule.Match.IDContains) {
+		return false
+	}
+	return true
+}
+
+// TestDifficultyScale guards the recalibrated difficulty scale
+// (cycle 047): every value sits on the declared scale, no single
+// value holds more than the declared share of the catalog (the
+// former default bucket held over a third), class caps bound the
+// loadable and mobility classes, curated anchors keep their
+// values, and the known ordering pairs stay ordered. Anchors are
+// exempt from caps: they are the declared exceptions.
+func TestDifficultyScale(t *testing.T) {
+	raw, err := os.ReadFile(filepath.Join("features", "difficulty.json"))
+	if err != nil {
+		t.Fatalf("read difficulty rules: %v", err)
+	}
+	var rules []difficultyRule
+	if err := json.Unmarshal(raw, &rules); err != nil {
+		t.Fatalf("unmarshal difficulty rules: %v", err)
+	}
+	var scale difficultyRule
+	var caps []difficultyRule
+	anchors := map[string]int{}
+	for _, rule := range rules {
+		switch {
+		case rule.MaxValueShare > 0:
+			scale = rule
+		case rule.Match != nil:
+			caps = append(caps, rule)
+		case rule.Exercise != "":
+			anchors[rule.Exercise] = rule.Difficulty
+		}
+	}
+	if scale.Step == 0 || len(caps) == 0 || len(anchors) == 0 {
+		t.Fatalf("difficulty rules incomplete: scale %+v, %d caps, %d anchors", scale, len(caps), len(anchors))
+	}
+	entries := loadCatalogExercises(t)
+	byID := make(map[string]model.Exercise, len(entries))
+	counts := map[int]int{}
+	for _, entry := range entries {
+		byID[entry.ID] = entry
+		counts[entry.Difficulty]++
+		if entry.Difficulty < scale.Min || entry.Difficulty > scale.Max || entry.Difficulty%scale.Step != 0 {
+			t.Errorf("exercise %s difficulty %d outside scale %d-%d step %d", entry.ID, entry.Difficulty, scale.Min, scale.Max, scale.Step)
+		}
+		if anchor, ok := anchors[entry.ID]; ok {
+			if entry.Difficulty != anchor {
+				t.Errorf("anchor exercise %s difficulty %d, want %d", entry.ID, entry.Difficulty, anchor)
+			}
+			continue
+		}
+		for _, rule := range caps {
+			if !difficultyCapMatches(rule, entry) {
+				continue
+			}
+			if entry.Difficulty > rule.Cap {
+				t.Errorf("exercise %s difficulty %d above cap %d of %s", entry.ID, entry.Difficulty, rule.Cap, rule.ID)
+			}
+			if rule.Floor > 0 && entry.Difficulty < rule.Floor {
+				t.Errorf("exercise %s difficulty %d below floor %d of %s", entry.ID, entry.Difficulty, rule.Floor, rule.ID)
+			}
+			break
+		}
+	}
+	for value, count := range counts {
+		if share := float64(count) / float64(len(entries)); share > scale.MaxValueShare {
+			t.Errorf("difficulty %d holds %.1f%% of the catalog, want at most %.1f%%", value, share*100, scale.MaxValueShare*100)
+		}
+	}
+	for _, rule := range rules {
+		if rule.Easier == "" {
+			continue
+		}
+		easier, okEasier := byID[rule.Easier]
+		harder, okHarder := byID[rule.Harder]
+		if !okEasier || !okHarder {
+			t.Errorf("ordering %s references unknown exercise %q or %q", rule.ID, rule.Easier, rule.Harder)
+			continue
+		}
+		if easier.Difficulty >= harder.Difficulty {
+			t.Errorf("ordering %s: %s difficulty %d not below %s difficulty %d", rule.ID, rule.Easier, easier.Difficulty, rule.Harder, harder.Difficulty)
+		}
+	}
+	// Every primary muscle keeps a work pool at and above the
+	// strictest methodology floor, so the recalibration cannot
+	// starve a group out of strength work.
+	pool := map[string]int{}
+	for _, entry := range entries {
+		if entry.IsMobility || len(entry.PrimaryMuscles) == 0 {
+			continue
+		}
+		if entry.Difficulty >= 25 {
+			pool[entry.PrimaryMuscles[0]]++
+		}
+	}
+	for _, muscle := range []string{"arms", "back", "chest", "core", "glutes", "legs", "shoulders"} {
+		if pool[muscle] < 40 {
+			t.Errorf("muscle %s work pool at difficulty >= 25 is %d, want at least 40", muscle, pool[muscle])
+		}
+	}
+}
+
 // TestMethodologyWorkRules guards the work rules the deterministic
 // program layer reads from the methodology record: which
 // methodologies admit cardio as work, and the compound rest floor

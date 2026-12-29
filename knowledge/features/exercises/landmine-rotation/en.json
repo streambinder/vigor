@@ -25,7 +25,7 @@
     "Control the arc of movement",
     "Reverse and repeat"
   ],
-  "difficulty": 45,
+  "difficulty": 40,
   "is_mobility": false,
   "mode": "either",
   "patterns": ["loaded-rotation"]

@@ -25,7 +25,7 @@
     "Repeat the movement, alternating the position of your legs with each repetition",
     "Continue for the desired number of repetitions"
   ],
-  "difficulty": 45,
+  "difficulty": 40,
   "is_mobility": false,
   "mode": "either"
 }

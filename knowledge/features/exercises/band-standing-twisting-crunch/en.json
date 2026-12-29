@@ -26,7 +26,7 @@
     "Pause for a moment, then return to the starting position.",
     "Repeat on the other side, continuing to alternate sides."
   ],
-  "difficulty": 45,
+  "difficulty": 40,
   "is_mobility": false,
   "mode": "reps",
   "patterns": ["deep-spinal-flexion", "loaded-rotation"]

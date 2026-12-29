@@ -25,7 +25,7 @@
     "Control the movement through core",
     "Return and repeat"
   ],
-  "difficulty": 45,
+  "difficulty": 40,
   "is_mobility": false,
   "mode": "reps",
   "patterns": ["loaded-rotation"]

@@ -30,7 +30,7 @@
     "Repeat with the other arm",
     "Alternate between arms for the desired number of repetitions"
   ],
-  "difficulty": 45,
+  "difficulty": 35,
   "is_mobility": false,
   "mode": "reps"
 }

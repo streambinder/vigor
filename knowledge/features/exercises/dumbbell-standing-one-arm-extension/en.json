@@ -31,7 +31,7 @@
     "Pause for a moment, then raise the dumbbell back to the starting position",
     "Repeat for the desired number of repetitions"
   ],
-  "difficulty": 70,
+  "difficulty": 40,
   "is_mobility": false,
   "mode": "reps"
 }

@@ -17,7 +17,7 @@
     "Pause for a moment at the top, then slowly lower the lever back down to the starting position.",
     "Switch to the other arm and repeat."
   ],
-  "difficulty": 60,
+  "difficulty": 40,
   "is_mobility": false,
   "mode": "reps",
   "aliases": ["Lever One Arm Shoulder Press"]

@@ -22,7 +22,7 @@
     "Keep torso upright",
     "Hold and switch sides"
   ],
-  "difficulty": 40,
+  "difficulty": 35,
   "is_mobility": true,
   "mode": "duration"
 }

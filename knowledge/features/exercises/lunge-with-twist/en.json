@@ -29,7 +29,7 @@
     "Pause for a moment, then return to the starting position.",
     "Repeat on the other side, stepping forward with your left foot and twisting your torso to the left, then continue alternating sides."
   ],
-  "difficulty": 45,
+  "difficulty": 35,
   "is_mobility": false,
   "mode": "reps"
 }

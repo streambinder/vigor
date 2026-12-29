@@ -22,7 +22,7 @@
     "Perform the desired number of circles in one direction, then switch to the other direction",
     "Repeat with the other leg"
   ],
-  "difficulty": 45,
+  "difficulty": 15,
   "is_mobility": false,
   "mode": "either"
 }

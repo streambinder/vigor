@@ -30,7 +30,7 @@
     "Pause for a moment at the top, then slowly lower the barbell back to shoulder height",
     "Repeat for the desired number of repetitions"
   ],
-  "difficulty": 40,
+  "difficulty": 30,
   "is_mobility": false,
   "mode": "reps"
 }

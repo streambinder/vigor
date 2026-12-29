@@ -17,7 +17,7 @@
     "Slowly return the handle to the starting position, fully extending your arm.",
     "Complete your repetitions, then switch sides."
   ],
-  "difficulty": 65,
+  "difficulty": 45,
   "is_mobility": false,
   "mode": "reps",
   "aliases": ["Lever One Arm Lateral Wide Pulldown"]

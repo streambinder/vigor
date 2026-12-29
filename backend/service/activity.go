@@ -78,6 +78,20 @@ func loadActivityContext(userID uuid.UUID, activityID string) (activityContext, 
 	return ctx, nil
 }
 
+// shuffleMaxDifficulty prices the shuffle ceiling the way
+// retrieval does (cycle 044): a muscle with no proficiency
+// baseline carries no ceiling, because the ceiling prices
+// demonstrated capability and an undemonstrated muscle has
+// none on record. Reading the absent baseline as zero capped
+// shuffle alternatives at the bare margin.
+func shuffleMaxDifficulty(proficiencies map[string]float64, primaryMuscle string, margin float64) (float64, bool) {
+	baseline, ok := proficiencies[primaryMuscle]
+	if !ok {
+		return 0, false
+	}
+	return baseline + margin, true
+}
+
 // ShuffleActivity replaces an activity's exercise with a random alternative.
 // Training owner or partners can shuffle; alternatives are filtered by average proficiency.
 func ShuffleActivity(userID uuid.UUID, activityID string) (model.Activity, error) {
@@ -128,7 +142,7 @@ func ShuffleActivity(userID uuid.UUID, activityID string) (model.Activity, error
 	margin := ProgressiveMargin(trainingsComplete) * 1.5 // wider margin for shuffle: user explicitly wants alternatives
 
 	// calculate max allowed difficulty based on primary muscle proficiency
-	maxAllowed := proficiencies[primaryMuscle] + margin
+	maxAllowed, capped := shuffleMaxDifficulty(proficiencies, primaryMuscle, margin)
 
 	// collect all exercise IDs from other activities in training
 	var excludeIDs []string
@@ -163,8 +177,10 @@ func ShuffleActivity(userID uuid.UUID, activityID string) (model.Activity, error
 	baseQuery := func() *gorm.DB {
 		q := database.Knowledge.
 			Model(&model.Exercise{}).
-			Where("exercises.muscles[1] = ?", primaryMuscle).
-			Where("exercises.difficulty <= ?", maxAllowed)
+			Where("exercises.muscles[1] = ?", primaryMuscle)
+		if capped {
+			q = q.Where("exercises.difficulty <= ?", maxAllowed)
+		}
 		if len(excludeIDs) > 0 {
 			q = q.Where("id NOT IN ?", excludeIDs)
 		}

@@ -28,7 +28,7 @@
     "Slowly lower the dumbbell back to the starting position",
     "Repeat for the desired number of repetitions, then switch sides"
   ],
-  "difficulty": 70,
+  "difficulty": 40,
   "is_mobility": false,
   "mode": "either"
 }

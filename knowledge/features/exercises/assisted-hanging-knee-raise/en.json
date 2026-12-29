@@ -26,7 +26,7 @@
     "Slowly lower your legs back down to the starting position",
     "Repeat for the desired number of repetitions"
   ],
-  "difficulty": 5,
+  "difficulty": 15,
   "is_mobility": false,
   "mode": "reps",
   "patterns": ["deep-spinal-flexion", "overhead-hanging"]

@@ -32,7 +32,7 @@
     "Lower the barbell as far as you can while maintaining good form.",
     "Pause for a moment, then slowly return to the starting position, squeezing your glutes at lockout."
   ],
-  "difficulty": 70,
+  "difficulty": 50,
   "is_mobility": false,
   "mode": "reps"
 }

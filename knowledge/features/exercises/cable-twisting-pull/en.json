@@ -32,7 +32,7 @@
     "Slowly return to the starting position, keeping tension on the cable",
     "Repeat for the desired number of repetitions, then switch sides and perform with your right hand"
   ],
-  "difficulty": 45,
+  "difficulty": 40,
   "is_mobility": false,
   "mode": "either"
 }
