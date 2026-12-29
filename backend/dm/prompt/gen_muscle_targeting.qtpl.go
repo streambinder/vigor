@@ -20,7 +20,7 @@ var (
 	_ = qt422016.AcquireByteBuffer
 )
 
-func StreamMuscleTargetingState(qw422016 *qt422016.Writer, userMuscles []string, goals []model.Goal, muscles []string, coverage map[string]int, constraints pipeline.ConstraintExtraction, health pipeline.HealthAssessment, historyFacts string, userPrompt string, muscleContext string, facts string) {
+func StreamMuscleTargetingState(qw422016 *qt422016.Writer, userMuscles []string, goals []model.Goal, muscles []string, coverage map[string]int, constraints pipeline.ConstraintExtraction, health pipeline.HealthAssessment, historyFacts string, capacity string, userPrompt string, muscleContext string, facts string) {
 	qw422016.N().S(`Trainable muscles with the available equipment (muscle: exercise count):
 `)
 	for _, muscle := range muscles {
@@ -91,6 +91,14 @@ History: `)
 		qw422016.N().S(`
 `)
 	}
+	if capacity != "" {
+		qw422016.N().S(`
+Per-muscle capacity state (recorded work only; the weekly window and the recent load overlap, never add them):
+`)
+		qw422016.N().S(capacity)
+		qw422016.N().S(`
+`)
+	}
 	if userPrompt != "" {
 		qw422016.N().S(`
 User request: `)
@@ -115,15 +123,15 @@ Muscle context (decision knowledge, never a hard ban):
 	}
 }
 
-func WriteMuscleTargetingState(qq422016 qtio422016.Writer, userMuscles []string, goals []model.Goal, muscles []string, coverage map[string]int, constraints pipeline.ConstraintExtraction, health pipeline.HealthAssessment, historyFacts string, userPrompt string, muscleContext string, facts string) {
+func WriteMuscleTargetingState(qq422016 qtio422016.Writer, userMuscles []string, goals []model.Goal, muscles []string, coverage map[string]int, constraints pipeline.ConstraintExtraction, health pipeline.HealthAssessment, historyFacts string, capacity string, userPrompt string, muscleContext string, facts string) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamMuscleTargetingState(qw422016, userMuscles, goals, muscles, coverage, constraints, health, historyFacts, userPrompt, muscleContext, facts)
+	StreamMuscleTargetingState(qw422016, userMuscles, goals, muscles, coverage, constraints, health, historyFacts, capacity, userPrompt, muscleContext, facts)
 	qt422016.ReleaseWriter(qw422016)
 }
 
-func MuscleTargetingState(userMuscles []string, goals []model.Goal, muscles []string, coverage map[string]int, constraints pipeline.ConstraintExtraction, health pipeline.HealthAssessment, historyFacts string, userPrompt string, muscleContext string, facts string) string {
+func MuscleTargetingState(userMuscles []string, goals []model.Goal, muscles []string, coverage map[string]int, constraints pipeline.ConstraintExtraction, health pipeline.HealthAssessment, historyFacts string, capacity string, userPrompt string, muscleContext string, facts string) string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WriteMuscleTargetingState(qb422016, userMuscles, goals, muscles, coverage, constraints, health, historyFacts, userPrompt, muscleContext, facts)
+	WriteMuscleTargetingState(qb422016, userMuscles, goals, muscles, coverage, constraints, health, historyFacts, capacity, userPrompt, muscleContext, facts)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016
@@ -132,7 +140,7 @@ func MuscleTargetingState(userMuscles []string, goals []model.Goal, muscles []st
 func StreamMuscleTargetingInstructions(qw422016 *qt422016.Writer, muscle string) {
 	qw422016.N().S(`How much should the muscle `)
 	qw422016.N().Q(muscle)
-	qw422016.N().S(` be trained in this session, given the user's goals and request, the recovery status, the constraints, and the recent training history? Rest means deliberately leaving it out to recover, maintenance means a light touch, emphasis means it is a focus of the session. In a full-body session the two or three muscles that lead are emphasis, not maintenance: score emphasis for the session focus even when every trainable muscle receives some work.`)
+	qw422016.N().S(` be trained in this session, given the user's goals and request, the recovery status, the constraints, the recent training history, and the per-muscle capacity state when present? Rest means deliberately leaving it out to recover, maintenance means a light touch, emphasis means it is a focus of the session. In a full-body session the two or three muscles that lead are emphasis, not maintenance: score emphasis for the session focus even when every trainable muscle receives some work. Capacity is remaining stimulus headroom: emphasis prefers a muscle with low weekly fractional sets and no recent hard load, maintenance or rest fits high weekly sets or a recent hard load. A cautious muscle is already lightened downstream, so capacity alone does not rest it. An explicitly requested muscle outranks capacity.`)
 }
 
 func WriteMuscleTargetingInstructions(qq422016 qtio422016.Writer, muscle string) {

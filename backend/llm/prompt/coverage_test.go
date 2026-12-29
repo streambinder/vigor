@@ -138,16 +138,15 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	outputs["creativeSystem"] = NodeCreativeSystem("italian")
 	outputs["creativeUserFull"] = NodeCreativeUser(strategy, targeting, selection, history, constraints, load, health,
 		[]string{"Leg Day"}, "derived summary",
-		[]pipeline.CalibrationCoverage{{Muscle: "shoulders", ExerciseID: "press"}},
 		[]string{"chest"}, []string{"overhead press"}, "knee pain", fullWhyTrail(), "[USED KNOWLEDGE] claim")
 	outputs["creativeUserCautionNoConditions"] = NodeCreativeUser(strategy, targeting, selection, history, constraints, load, health,
-		nil, "", nil, nil, []string{"overhead press"}, "", nil, "")
+		nil, "", nil, []string{"overhead press"}, "", nil, "")
 	outputs["creativeUserBare"] = NodeCreativeUser(pipeline.Strategy{}, pipeline.MuscleTargeting{}, pipeline.ExerciseSelection{},
 		pipeline.HistoryAnalysis{}, pipeline.ConstraintExtraction{}, pipeline.LoadProgramming{},
-		pipeline.HealthAssessment{VolumeModifier: 1, IntensityModifier: 1}, nil, "", nil, nil, nil, "", nil, "")
+		pipeline.HealthAssessment{VolumeModifier: 1, IntensityModifier: 1}, nil, "", nil, nil, "", nil, "")
 	outputs["creativeUserAccommodationsOnly"] = NodeCreativeUser(strategy, targeting, selection, history,
 		pipeline.ConstraintExtraction{Accommodations: []string{"use a chair"}},
-		load, health, nil, "", nil, nil, nil, "", nil, "")
+		load, health, nil, "", nil, nil, "", nil, "")
 	outputs["refineSystem"] = RefineSystem("italian")
 	outputs["refineUser"] = RefineUser("{}", "- push-up", "request", "trajectory", "conditions", "critique", "hint", "knowledge")
 
@@ -169,7 +168,7 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	StreamFlowWriteCopySystem(w, "italian")
 	StreamGenFlowWriteCopy(w, pipeline.MuscleTargeting{}, flowSelection, flowPoses, pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{}, pipeline.HealthAssessment{}, nil, nil, "")
 	StreamNodeCreativeSystem(w, "italian")
-	StreamNodeCreativeUser(w, strategy, targeting, selection, history, constraints, load, health, []string{"Leg Day"}, "derived", []pipeline.CalibrationCoverage{{Muscle: "shoulders", ExerciseID: "press"}}, []string{"chest"}, []string{"overhead press"}, "knee", []pipeline.DecisionReason{{Decision: "methodology", Subject: "strength", Factor: "preselected"}}, "")
+	StreamNodeCreativeUser(w, strategy, targeting, selection, history, constraints, load, health, []string{"Leg Day"}, "derived", []string{"chest"}, []string{"overhead press"}, "knee", []pipeline.DecisionReason{{Decision: "methodology", Subject: "strength", Factor: "preselected"}}, "")
 	StreamNodeExercisesSystem(w, false, 4, 8, true, "schema", "", nil)
 	StreamNodeExercisesUser(w, "strength", []string{"quads"}, []string{"core"}, []string{"shoulders"}, []string{"overhead"}, []string{"burpee"}, exercises, exercises, exercises, exercises, []string{"squat"}, facts, "note", false)
 	StreamNodeLoadSystem(w, methodology, true, true, false)
@@ -191,7 +190,7 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	WriteFlowWriteCopySystem(&buf, "italian")
 	WriteGenFlowWriteCopy(&buf, pipeline.MuscleTargeting{}, flowSelection, flowPoses, pipeline.ConstraintExtraction{}, pipeline.HistoryAnalysis{}, pipeline.HealthAssessment{}, nil, nil, "")
 	WriteNodeCreativeSystem(&buf, "english")
-	WriteNodeCreativeUser(&buf, strategy, targeting, selection, history, constraints, load, health, nil, "", nil, nil, nil, "", nil, "")
+	WriteNodeCreativeUser(&buf, strategy, targeting, selection, history, constraints, load, health, nil, "", nil, nil, "", nil, "")
 	WriteNodeExercisesSystem(&buf, true, 1, 2, false, "", "", nil)
 	WriteNodeExercisesUser(&buf, "mobility", []string{"core"}, nil, nil, nil, nil, exercises, nil, nil, nil, nil, "", "", true)
 	WriteNodeLoadSystem(&buf, methodology, false, false, true)

@@ -629,11 +629,6 @@ func descriptionRestSentence(description, muscle string) (string, bool) {
 			strings.Contains(lower, "instead of rest") || strings.Contains(lower, "not resting") {
 			continue
 		}
-		// a sentence that puts the muscle to calibration work describes
-		// training, not rest, even when resting muscles share the sentence.
-		if strings.Contains(lower, "calibration") {
-			continue
-		}
 		for _, word := range restWords {
 			if strings.Contains(lower, word) {
 				return strings.TrimSpace(sentence), true
@@ -920,12 +915,11 @@ func TestGenTrainingDAGTrajectories(t *testing.T) {
 		}
 	})
 
-	t.Run("calibration gap muscle is covered by construction", func(t *testing.T) {
+	t.Run("requested muscle is covered by construction", func(t *testing.T) {
 		req := baseRequest()
 		req.Methodology = &strength
-		req.Muscles = []string{"chest"}
-		req.CalibrationGaps = map[string]int{"back": 0}
-		req.UserPrompt = "Chest-focused strength session."
+		req.Muscles = []string{"chest", "back"}
+		req.UserPrompt = "Chest and back strength session."
 
 		training, _ := run(t, req)
 
@@ -937,10 +931,10 @@ func TestGenTrainingDAGTrajectories(t *testing.T) {
 			}
 		}
 		if !coversBack {
-			t.Error("calibration gap muscle back is not covered by any work exercise")
+			t.Error("requested muscle back is not covered by any work exercise")
 		}
-		// copy coherence: the forced back work is light calibration work,
-		// so the description must not narrate the back as resting.
+		// copy coherence: the back trains by construction, so the
+		// description must not narrate the back as resting.
 		if coversBack {
 			if sentence, claimsRest := descriptionRestSentence(training.Description, "back"); claimsRest {
 				t.Errorf("description claims back is resting while training it: %q (full description: %s)",

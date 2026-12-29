@@ -87,31 +87,6 @@ func averageProficiencies(allProficiencies []map[string]float64) map[string]floa
 	return result
 }
 
-// GetProficiencyCalibration returns calibration count per muscle group
-// as distinct completed trainings that produced proficiency records for each muscle.
-func GetProficiencyCalibration(userID uuid.UUID) (map[string]int, error) {
-	var counts []struct {
-		Muscle string
-		Count  int
-	}
-
-	err := database.DB.Raw(`
-		SELECT muscle, COUNT(DISTINCT training_id) as count
-		FROM proficiencies
-		WHERE user_id = ?
-		GROUP BY muscle
-	`, userID).Scan(&counts).Error
-	if err != nil {
-		return nil, err
-	}
-
-	result := make(map[string]int)
-	for _, c := range counts {
-		result[c.Muscle] = c.Count
-	}
-	return result, nil
-}
-
 // GetTrainingsCompleteCount returns the number of completed trainings for a user,
 // including trainings they own and trainings where they participated as a partner.
 // Valid unlinked external sessions count too (cycle 019). This is a

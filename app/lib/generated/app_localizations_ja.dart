@@ -1022,39 +1022,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get noProgressYet => 'トレーニングを完了して進捗を確認';
 
   @override
-  String get calibration => 'キャリブレーション';
-
-  @override
-  String get calibrationAutoOnlyHint =>
-      'キャリブレーション中は自動トレーニング生成のみ利用できます — パートナーの追加、時間の変更、ジムや器具の選択は可能です';
-
-  @override
-  String get calibrationGlobal => '全体';
-
-  @override
-  String get calibrationNeeded =>
-      '最初のトレーニングを完了して、Vigorがあなたのレベルに合わせた推奨を調整できるようにしましょう';
-
-  @override
-  String get calibrationDescription =>
-      'キャリブレーション中、プラットフォームはフィードバックからデータを収集し、あなたのフィットネス状態とレベルの初期評価を行います';
-
-  @override
-  String get calibrationInProgress => 'トレーニングを重ねるごとにプランが賢くなります';
-
-  @override
-  String get calibrationTrainingNote =>
-      'このトレーニングは目標と完全に一致しない場合があります — システムはまだあなたのフィットネスレベルを学習中で、完全なプロフィールを構築するために動作の多様性を優先しています';
-
-  @override
-  String calibrationMusclesLearned(int calibrated, int total) {
-    return '$calibrated/$total 筋肉群を調整済み';
-  }
-
-  @override
-  String get capabilities => '能力';
-
-  @override
   String get muscleHeatMap => '筋肉ヒートマップ';
 
   @override
@@ -2214,10 +2181,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get refinePromptHint => '例：スクワットを懸垂に変えて、短くして';
-
-  @override
-  String get aiUnavailableDuringCalibration =>
-      'まだ利用できません — AI機能はキャリブレーション完了後に解放されます';
 
   @override
   String get failedToRefineTraining => 'トレーニングをリファインできませんでした';

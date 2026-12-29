@@ -18,7 +18,6 @@ var (
 	ErrNoAlternativeFound = errors.New("no alternative exercise found")
 	ErrInvalidExercise    = errors.New("activity has no valid exercise")
 	ErrNotParticipant     = errors.New("only training participants can shuffle exercises")
-	ErrCalibrating        = errors.New("shuffle disabled during calibration")
 )
 
 // ShuffleActivity replaces an activity's exercise with a random alternative.
@@ -78,27 +77,9 @@ func ShuffleActivity(userID uuid.UUID, activityID string) (model.Activity, error
 		return shufflePlanActivity(training, activity)
 	}
 
-	// reject shuffle when any participant has uncalibrated muscles: shuffling
-	// undermines calibration-driven muscle coverage by swapping a deliberately
-	// selected gap-filling exercise for an unconstrained alternative.
 	allUserIDs := []uuid.UUID{training.UserID}
 	for _, p := range partners {
 		allUserIDs = append(allUserIDs, p.UserID)
-	}
-	for _, uid := range allUserIDs {
-		calibration, err := GetProficiencyCalibration(uid)
-		if err != nil {
-			return model.Activity{}, err
-		}
-		var allMuscles []model.Muscle
-		if err := database.Knowledge.Find(&allMuscles).Error; err != nil {
-			return model.Activity{}, err
-		}
-		for _, muscle := range allMuscles {
-			if calibration[muscle.ID] < CalibrationThreshold {
-				return model.Activity{}, ErrCalibrating
-			}
-		}
 	}
 
 	var currentExercise struct {

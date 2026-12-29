@@ -957,16 +957,6 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
   /// refine this training from a free-text critique: the backend runs a
   /// single revision step anchored on this training and returns the
   /// revision as a new training, which we navigate to.
-  /// AI actions (refine, exercise shuffle) stay visible during
-  /// calibration but cannot run until it completes: tapping one
-  /// explains why instead of hiding the affordance.
-  void _showCalibrationBlocked() {
-    AdaptiveNotification.show(
-      context: context,
-      message: AppLocalizations.of(context).aiUnavailableDuringCalibration,
-    );
-  }
-
   Future<void> _showRefineDialog(BuildContext context) async {
     final l10n = AppLocalizations.of(context);
     final controller = TextEditingController();
@@ -1140,84 +1130,60 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
             _buildMenuButton(l10n, isOwner),
           ],
         ),
-        body: ValueListenableBuilder<bool>(
-          valueListenable: context.read<ServiceLocator>().isCalibratingNotifier,
-          builder: (context, isCalibrating, _) {
-            return CustomScrollView(
-              slivers: [
-                // pre-timer items: calibration note (if any) + header card
-                SliverPadding(
-                  padding: const EdgeInsets.only(left: VigorSpacing.lg, right: VigorSpacing.lg, top: VigorSpacing.lg),
-                  sliver: SliverList.list(children: [
-                    if (isCalibrating)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: VigorSpacing.md),
-                        child: _buildCalibrationNote(l10n),
-                      ),
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: VigorSpacing.xl),
-                      child: _buildHeaderWithActions(l10n, isDark, isOwner),
-                    ),
-                  ]),
+        body: CustomScrollView(
+          slivers: [
+            // pre-timer items: header card
+            SliverPadding(
+              padding: const EdgeInsets.only(left: VigorSpacing.lg, right: VigorSpacing.lg, top: VigorSpacing.lg),
+              sliver: SliverList.list(children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: VigorSpacing.xl),
+                  child: _buildHeaderWithActions(l10n, isDark, isOwner),
                 ),
-                // sticky timer when active
-                if (timerActive)
-                  SliverPersistentHeader(
-                    pinned: true,
-                    delegate: _SliverTimerDelegate(
-                      height: _timerHeight + VigorSpacing.md + VigorSpacing.xl,
-                      child: Padding(
-                        padding: const EdgeInsets.only(left: VigorSpacing.lg, right: VigorSpacing.lg, top: VigorSpacing.md, bottom: VigorSpacing.xl),
-                        child: InlineTimerSection(
-                          key: _timerKey,
-                          notifier: _timerNotifier!,
-                          onDone: _showFeedbackAndComplete,
-                        ),
-                      ),
+              ]),
+            ),
+            // sticky timer when active
+            if (timerActive)
+              SliverPersistentHeader(
+                pinned: true,
+                delegate: _SliverTimerDelegate(
+                  height: _timerHeight + VigorSpacing.md + VigorSpacing.xl,
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: VigorSpacing.lg, right: VigorSpacing.lg, top: VigorSpacing.md, bottom: VigorSpacing.xl),
+                    child: InlineTimerSection(
+                      key: _timerKey,
+                      notifier: _timerNotifier!,
+                      onDone: _showFeedbackAndComplete,
                     ),
                   ),
-                // post-timer items: health section, routines header, routine cards, bottom spacer
-                SliverPadding(
-                  padding: const EdgeInsets.only(left: VigorSpacing.lg, right: VigorSpacing.lg, bottom: VigorSpacing.lg),
-                  sliver: SliverList.list(children: [
-                    if (_healthSessionData != null)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: VigorSpacing.xl),
-                        child: _buildHealthSessionSection(l10n, isDark),
-                      ),
-                    if ((training.planDeviations ?? const []).isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: VigorSpacing.xl),
-                        child: _buildPlanDeviations(l10n, isDark),
-                      ),
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: VigorSpacing.md),
-                      child: _buildRoutinesHeader(l10n),
-                    ),
-                    ...training.routines.map((routine) => Padding(
-                      padding: const EdgeInsets.only(bottom: VigorSpacing.md),
-                      child: _buildRoutineCard(routine, isDark),
-                    )),
-                    const SizedBox(height: VigorSpacing.lg),
-                  ]),
                 ),
-              ],
-            );
-          },
-        ),
-      ),
-    );
-  }
-
-  Widget _buildCalibrationNote(AppLocalizations l10n) {
-    return AdaptiveCard(
-      glassColor: VigorColors.indigoAdaptive(context).withValues(alpha: 0.08),
-      padding: VigorSpacing.paddingMd,
-      child: Text(
-        l10n.calibrationTrainingNote,
-        style: VigorTypography.caption.copyWith(
-          color: VigorColors.textSecondary(context),
-          height: 1.4,
+              ),
+            // post-timer items: health section, routines header, routine cards, bottom spacer
+            SliverPadding(
+              padding: const EdgeInsets.only(left: VigorSpacing.lg, right: VigorSpacing.lg, bottom: VigorSpacing.lg),
+              sliver: SliverList.list(children: [
+                if (_healthSessionData != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: VigorSpacing.xl),
+                    child: _buildHealthSessionSection(l10n, isDark),
+                  ),
+                if ((training.planDeviations ?? const []).isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: VigorSpacing.xl),
+                    child: _buildPlanDeviations(l10n, isDark),
+                  ),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: VigorSpacing.md),
+                  child: _buildRoutinesHeader(l10n),
+                ),
+                ...training.routines.map((routine) => Padding(
+                  padding: const EdgeInsets.only(bottom: VigorSpacing.md),
+                  child: _buildRoutineCard(routine, isDark),
+                )),
+                const SizedBox(height: VigorSpacing.lg),
+              ]),
+            ),
+          ],
         ),
       ),
     );
@@ -1376,9 +1342,7 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
           const SizedBox(width: VigorSpacing.sm),
           _RefineButton(
             tooltip: l10n.refine,
-            onTap: () => context.read<ServiceLocator>().isCalibratingNotifier.value
-                ? _showCalibrationBlocked()
-                : _showRefineDialog(context),
+            onTap: () => _showRefineDialog(context),
           ),
         ],
       ],
@@ -1938,47 +1902,42 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
           ),
         ),
         if (training.completedAt == null)
-          ValueListenableBuilder<bool>(
-            valueListenable: context.read<ServiceLocator>().isCalibratingNotifier,
-            builder: (context, isCalibrating, _) {
-              return Padding(
-                // move buttons down if first exercise in single-block routine with chips
-                padding: EdgeInsets.only(top: isFirstInBlock ? VigorSpacing.xl : 0),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    _ShuffleButton(
-                      isLoading: _shufflingActivityIds.contains(activity.id),
-                      onTap: () => isCalibrating ? _showCalibrationBlocked() : _shuffleActivity(activity),
-                    ),
-                    IconButton(
-                      key: ValueKey('override-edit-${activity.id}'),
-                      icon: Icon(
-                        Icons.edit_outlined,
-                        size: 16,
-                        color: _overrideDraft.isOverridden(activity.id)
-                            ? VigorColors.indigo
-                            : VigorColors.stone,
-                      ),
-                      tooltip: AppLocalizations.of(context).overrideValues,
-                      visualDensity: VisualDensity.compact,
-                      onPressed: () => _editOverride(activity),
-                    ),
-                    if (_overrideDraft.isOverridden(activity.id))
-                      IconButton(
-                        key: ValueKey('override-revert-${activity.id}'),
-                        icon: const Icon(Icons.undo, size: 16, color: VigorColors.indigo),
-                        tooltip: AppLocalizations.of(context).revertOverride,
-                        visualDensity: VisualDensity.compact,
-                        onPressed: () {
-                          setState(() => _overrideDraft.revert(activity.id));
-                          _persistOverrideDraft();
-                        },
-                      ),
-                  ],
+          Padding(
+            // move buttons down if first exercise in single-block routine with chips
+            padding: EdgeInsets.only(top: isFirstInBlock ? VigorSpacing.xl : 0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _ShuffleButton(
+                  isLoading: _shufflingActivityIds.contains(activity.id),
+                  onTap: () => _shuffleActivity(activity),
                 ),
-              );
-            },
+                IconButton(
+                  key: ValueKey('override-edit-${activity.id}'),
+                  icon: Icon(
+                    Icons.edit_outlined,
+                    size: 16,
+                    color: _overrideDraft.isOverridden(activity.id)
+                        ? VigorColors.indigo
+                        : VigorColors.stone,
+                  ),
+                  tooltip: AppLocalizations.of(context).overrideValues,
+                  visualDensity: VisualDensity.compact,
+                  onPressed: () => _editOverride(activity),
+                ),
+                if (_overrideDraft.isOverridden(activity.id))
+                  IconButton(
+                    key: ValueKey('override-revert-${activity.id}'),
+                    icon: const Icon(Icons.undo, size: 16, color: VigorColors.indigo),
+                    tooltip: AppLocalizations.of(context).revertOverride,
+                    visualDensity: VisualDensity.compact,
+                    onPressed: () {
+                      setState(() => _overrideDraft.revert(activity.id));
+                      _persistOverrideDraft();
+                    },
+                  ),
+              ],
+            ),
           ),
       ],
     );

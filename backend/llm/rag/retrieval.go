@@ -109,7 +109,6 @@ func RetrieveWorkExercises(
 	prompt string,
 	favoriteIDs []string,
 	excludeIDs []string,
-	calibrationGaps map[string]int,
 	durationMin int,
 ) ([]model.Exercise, error) {
 	embeddingText := GenProfile(profiles, goals, equipment, muscles, prompt)
@@ -139,7 +138,7 @@ func RetrieveWorkExercises(
 		}
 	}
 
-	return retrieveBalancedByMuscle(exerciseEmbedding, keywordQuery, methodology, equipment, targetMuscles, exerciseType, flags, work, proficiencies, proficiencyMargin, favoriteIDs, excludeIDs, calibrationGaps, durationMin), nil
+	return retrieveBalancedByMuscle(exerciseEmbedding, keywordQuery, methodology, equipment, targetMuscles, exerciseType, flags, work, proficiencies, proficiencyMargin, favoriteIDs, excludeIDs, durationMin), nil
 }
 
 // servableWith scopes a query on exercises to the ones servable with
@@ -490,7 +489,6 @@ func retrieveBalancedByMuscle(
 	proficiencyMargin float64,
 	favoriteIDs []string,
 	excludeIDs []string,
-	calibrationGaps map[string]int,
 	durationMin int,
 ) []model.Exercise {
 	if len(muscles) == 0 {
@@ -517,7 +515,7 @@ func retrieveBalancedByMuscle(
 			continue
 		}
 
-		filtered := filterByProficiencyPerMuscle(candidates, proficiencies, work, proficiencyMargin, calibrationGaps)
+		filtered := filterByProficiencyPerMuscle(candidates, proficiencies, work, proficiencyMargin)
 
 		var bucket []model.Exercise
 		added := 0
@@ -586,21 +584,21 @@ func interleaveBuckets(buckets [][]model.Exercise, maxWork int) []model.Exercise
 
 // filterByProficiencyPerMuscle applies proficiency filtering for a single muscle group's candidates.
 // Uses the same graceful degradation as the old global filter but with a per-muscle minimum threshold.
-func filterByProficiencyPerMuscle(exercises []model.Exercise, proficiencies map[string]float64, work model.MethodologyWork, margin float64, calibrationGaps map[string]int) []model.Exercise {
+func filterByProficiencyPerMuscle(exercises []model.Exercise, proficiencies map[string]float64, work model.MethodologyWork, margin float64) []model.Exercise {
 	// first pass: full constraints (methodology min + proficiency max)
-	filtered := filterWithConstraints(exercises, proficiencies, work, margin, true, calibrationGaps)
+	filtered := filterWithConstraints(exercises, proficiencies, work, margin, true)
 
 	// drop methodology min if too few
 	if len(filtered) < MinPerMuscleExercises {
 		log.Debug().Int("count", len(filtered)).Msg("per-muscle: too few with methodology min, dropping")
-		filtered = filterWithConstraints(exercises, proficiencies, work, margin, false, calibrationGaps)
+		filtered = filterWithConstraints(exercises, proficiencies, work, margin, false)
 	}
 
 	// progressive margin expansion if still too few
 	for step := 1; len(filtered) < MinPerMuscleExercises && step <= 3; step++ {
 		expandedMargin := margin + float64(step)*15
 		log.Debug().Int("count", len(filtered)).Float64("expanded_margin", expandedMargin).Msg("per-muscle: expanding margin")
-		filtered = filterWithConstraints(exercises, proficiencies, work, expandedMargin, false, calibrationGaps)
+		filtered = filterWithConstraints(exercises, proficiencies, work, expandedMargin, false)
 	}
 
 	return filtered
@@ -892,17 +890,18 @@ func RetrieveFavoriteExercises(favorites []string) ([]model.Exercise, error) {
 }
 
 // filterWithConstraints applies proficiency and optionally methodology min constraints.
-// Muscles listed in calibrationGaps bypass the proficiency max cap so the LLM
-// has actual candidates for uncalibrated muscles (cap starves muscles whose
-// lowest exercise difficulty exceeds margin, and gap muscles have no baseline yet).
-func filterWithConstraints(exercises []model.Exercise, proficiencies map[string]float64, work model.MethodologyWork, margin float64, applyMin bool, calibrationGaps map[string]int) []model.Exercise {
+// A muscle with no proficiency baseline carries no difficulty ceiling:
+// the ceiling prices demonstrated capability, and an undemonstrated
+// muscle has none on record, so capping it at the bare margin would
+// starve it of candidates above that margin whatever the user can do.
+func filterWithConstraints(exercises []model.Exercise, proficiencies map[string]float64, work model.MethodologyWork, margin float64, applyMin bool) []model.Exercise {
 	filtered := make([]model.Exercise, 0, len(exercises))
 	for _, exercise := range exercises {
-		// proficiency max: difficulty must be within the primary muscle's proficiency + margin.
-		// skip cap for muscles being calibrated — they have no proficiency baseline yet.
+		// proficiency max: difficulty must be within the primary
+		// muscle's proficiency + margin, when a baseline exists.
 		if len(exercise.Muscles) > 0 {
-			if _, isGap := calibrationGaps[exercise.Muscles[0]]; !isGap {
-				if float64(exercise.Difficulty) > proficiencies[exercise.Muscles[0]]+margin {
+			if baseline, ok := proficiencies[exercise.Muscles[0]]; ok {
+				if float64(exercise.Difficulty) > baseline+margin {
 					continue
 				}
 			}

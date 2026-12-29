@@ -96,7 +96,6 @@ type TrainingGenerationRequest struct {
 	// pre-step and the DAG; nil creates a fresh one in the DAG.
 	Tracker            *KnowledgeTracker
 	SkipWarmupCooldown bool
-	CalibrationGaps    map[string]int
 	HealthSnapshot     *model.HealthSnapshot
 	RecentHR           map[uuid.UUID]*model.HealthExerciseSession
 	RecentExerciseIDs  []string
@@ -141,8 +140,7 @@ type TrainingGenerationRequest struct {
 	DerivedStep *model.ModelStep
 	// GymPrompt is the per-gym prompt part (cycle 022, Q-001),
 	// composed server-side after the request part and ranked below
-	// it. Empty when no gym prompt applies (none stored, opt-out,
-	// calibration).
+	// it. Empty when no gym prompt applies (none stored, opt-out).
 	GymPrompt string
 	// ElementCatalog carries the catalog exercises behind matched
 	// elements the pool may not serve, so a hard floor can

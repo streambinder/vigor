@@ -1,7 +1,6 @@
 import '../models/api_response.dart';
 import '../models/progress.dart';
 import '../models/weekly_target.dart';
-import '../models/muscle_progress.dart';
 import '../models/muscle_impact.dart';
 import 'app_logger.dart';
 import 'authenticated_api_service.dart';
@@ -37,14 +36,6 @@ class ProgressService {
         response.statusCode,
       );
     }
-  }
-
-  /// Parse muscle proficiency map from dynamic JSON
-  static Map<String, MuscleProgress> parseMuscleProficiency(Map<String, dynamic> muscles) {
-    return muscles.map((key, value) => MapEntry(
-      key,
-      MuscleProgress.fromJson(value as Map<String, dynamic>),
-    ));
   }
 
   /// Parse muscle impact map from dynamic JSON

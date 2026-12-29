@@ -326,7 +326,7 @@ type LoadAnchor struct {
 // load node (cycle 037): the weight and reps the prompt states
 // unchanged for the exercise, the knowledge load class that
 // priced the step, and the kind of call (anchor, progress,
-// increase, decrease, recalibrate, calibration).
+// increase, decrease, recalibrate, prior).
 type LoadTarget struct {
 	ExerciseID string  `json:"exercise_id"`
 	ClassID    string  `json:"class_id"`
@@ -394,15 +394,6 @@ type MuscleTargeting struct {
 	Fallback string `json:"fallback,omitempty"`
 }
 
-// CalibrationCoverage is a deterministically injected gap-muscle exercise.
-// it records which exercise was forced into the program to close a
-// calibration gap, so downstream nodes can narrate it as light calibration
-// work instead of contradicting the targeting rest decision.
-type CalibrationCoverage struct {
-	Muscle     string
-	ExerciseID string
-}
-
 // SelectedExercise is a single exercise picked by the exercise selection node.
 type SelectedExercise struct {
 	ExerciseID string `json:"exercise_id"`
@@ -447,7 +438,7 @@ type ExerciseSelection struct {
 type ReservationRecord struct {
 	Muscle     string `json:"muscle,omitempty"`  // reserved muscle group, "" for a pattern slot
 	Pattern    string `json:"pattern,omitempty"` // reserved movement pattern, "" for a muscle slot
-	Reason     string `json:"reason"`            // jev-primary, user-muscle, challenge-primary, challenge-emphasis, calibration, coverage, pattern
+	Reason     string `json:"reason"`            // jev-primary, user-muscle, challenge-primary, challenge-emphasis, coverage, pattern
 	ExerciseID string `json:"exercise_id,omitempty"`
 	// Extra marks a challenge-emphasis slot booked on top of a
 	// muscle another tier already booked (cycle 025): it is

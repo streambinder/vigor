@@ -14,18 +14,19 @@ func TestFilterByProficiencyPerMuscle(t *testing.T) {
 		{ID: "multi", Muscles: []string{"core", "chest"}, Difficulty: 40},
 	}
 
-	t.Run("new user with margin 45 no methodology", func(t *testing.T) {
+	t.Run("new user with no baseline carries no ceiling", func(t *testing.T) {
 		profs := map[string]float64{}
-		filtered := filterByProficiencyPerMuscle(exercises, profs, model.MethodologyWork{}, 45.0, nil)
-		// max 45 → easy(10), medium(30), multi(40) pass; hard(50) rejected
-		if len(filtered) != 3 {
-			t.Errorf("got %d exercises, want 3", len(filtered))
+		filtered := filterByProficiencyPerMuscle(exercises, profs, model.MethodologyWork{}, 45.0)
+		// no demonstrated capability on record: no ceiling prices
+		// the muscle, so hard(50) passes with the rest
+		if len(filtered) != 4 {
+			t.Errorf("got %d exercises, want 4", len(filtered))
 		}
 	})
 
 	t.Run("experienced user with margin 15 no methodology", func(t *testing.T) {
 		profs := map[string]float64{"core": 30}
-		filtered := filterByProficiencyPerMuscle(exercises, profs, model.MethodologyWork{}, 15.0, nil)
+		filtered := filterByProficiencyPerMuscle(exercises, profs, model.MethodologyWork{}, 15.0)
 		// core max: 45 → easy(10)✓, medium(30)✓, multi(40)✓, hard(50>45)✗
 		if len(filtered) != 3 {
 			t.Errorf("got %d exercises, want 3", len(filtered))
@@ -37,7 +38,7 @@ func TestFilterByProficiencyPerMuscle(t *testing.T) {
 		profs := map[string]float64{"core": 30, "chest": 0}
 		filtered := filterByProficiencyPerMuscle(
 			[]model.Exercise{{ID: "multi", Muscles: []string{"core", "chest"}, Difficulty: 40}},
-			profs, model.MethodologyWork{}, 15.0, nil)
+			profs, model.MethodologyWork{}, 15.0)
 		// core max: 45 → multi(40)✓ despite chest proficiency 0
 		if len(filtered) != 1 {
 			t.Errorf("got %d exercises, want 1", len(filtered))
@@ -47,7 +48,7 @@ func TestFilterByProficiencyPerMuscle(t *testing.T) {
 	t.Run("strict margin triggers degradation", func(t *testing.T) {
 		// only 1 exercise passes with margin 5, degradation expands margin
 		profs := map[string]float64{"core": 5}
-		filtered := filterByProficiencyPerMuscle(exercises, profs, model.MethodologyWork{}, 5.0, nil)
+		filtered := filterByProficiencyPerMuscle(exercises, profs, model.MethodologyWork{}, 5.0)
 		// margin 5: max=10 → only easy(10) passes → 1 < MinPerMuscleExercises(2)
 		// margin 35: max=40 → easy(10), medium(30), multi(40) pass → 3 >= 2, done
 		if len(filtered) < MinPerMuscleExercises {
@@ -58,7 +59,7 @@ func TestFilterByProficiencyPerMuscle(t *testing.T) {
 	t.Run("methodology min filters low-difficulty exercises", func(t *testing.T) {
 		work := model.MethodologyWork{MinDifficulty: 35}
 		profs := map[string]float64{"core": 60}
-		filtered := filterByProficiencyPerMuscle(exercises, profs, work, 15.0, nil)
+		filtered := filterByProficiencyPerMuscle(exercises, profs, work, 15.0)
 		// min 35, max 75 → medium(30)✗, hard(50)✓, multi(40)✓, easy(10)✗
 		if len(filtered) != 2 {
 			t.Errorf("got %d exercises, want 2", len(filtered))
@@ -73,7 +74,7 @@ func TestFilterByProficiencyPerMuscle(t *testing.T) {
 	t.Run("methodology max caps difficulty", func(t *testing.T) {
 		work := model.MethodologyWork{MaxDifficulty: 40}
 		profs := map[string]float64{"core": 60}
-		filtered := filterByProficiencyPerMuscle(exercises, profs, work, 15.0, nil)
+		filtered := filterByProficiencyPerMuscle(exercises, profs, work, 15.0)
 		// max 40 (proficiency) and 40 (methodology) → hard(50)✗, rest pass
 		if len(filtered) != 3 {
 			t.Errorf("got %d exercises, want 3", len(filtered))
@@ -89,20 +90,28 @@ func TestFilterByProficiencyPerMuscle(t *testing.T) {
 		}
 		work := model.MethodologyWork{MinDifficulty: 50}
 		profs := map[string]float64{"core": 30}
-		filtered := filterByProficiencyPerMuscle(testExercises, profs, work, 15.0, nil)
+		filtered := filterByProficiencyPerMuscle(testExercises, profs, work, 15.0)
 		// with min 50 and max 45: empty → drop min → max 45: a(10)✓, b(20)✓, c(30)✓
 		if len(filtered) < MinPerMuscleExercises {
 			t.Errorf("graceful degradation should have kicked in, got %d exercises", len(filtered))
 		}
 	})
 
-	t.Run("calibration gap bypasses proficiency cap", func(t *testing.T) {
-		// hard(50) exceeds core max 45, but core is a calibration gap → passes
-		profs := map[string]float64{"core": 30}
-		gaps := map[string]int{"core": 0}
-		filtered := filterByProficiencyPerMuscle(exercises, profs, model.MethodologyWork{}, 15.0, gaps)
+	t.Run("muscle without baseline bypasses proficiency cap", func(t *testing.T) {
+		// a veteran whose record covers other groups but never
+		// trained core as primary: core has no baseline, so the
+		// bare margin (15) must not cap it — hard(50) passes
+		profs := map[string]float64{"chest": 60, "back": 55}
+		filtered := filterByProficiencyPerMuscle(exercises, profs, model.MethodologyWork{}, 15.0)
 		if len(filtered) != 4 {
-			t.Errorf("gap muscle should bypass proficiency cap, got %d exercises, want 4", len(filtered))
+			t.Errorf("baseline-less muscle should bypass proficiency cap, got %d exercises, want 4", len(filtered))
+		}
+		// the same pool with a core baseline keeps the ceiling:
+		// core max 45 rejects hard(50)
+		profs["core"] = 30
+		filtered = filterByProficiencyPerMuscle(exercises, profs, model.MethodologyWork{}, 15.0)
+		if len(filtered) != 3 {
+			t.Errorf("baselined muscle keeps its ceiling, got %d exercises, want 3", len(filtered))
 		}
 	})
 }
@@ -124,7 +133,7 @@ func TestInterleaveBuckets(t *testing.T) {
 	}
 
 	t.Run("trailing bucket survives trim", func(t *testing.T) {
-		// 7 buckets of 5 like the calibration pool; maxWork 20 must not wipe
+		// 7 buckets of 5 like the balanced pool; maxWork 20 must not wipe
 		// out the trailing muscles the way a plain head trim did.
 		var buckets [][]model.Exercise
 		for _, m := range []string{"chest", "back", "shoulders", "arms", "core", "glutes", "legs"} {

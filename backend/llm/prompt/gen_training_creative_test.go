@@ -24,7 +24,6 @@ func TestNodeCreativeUserRoutineStructure(t *testing.T) {
 		"",
 		nil,
 		nil,
-		nil,
 		"",
 		nil,
 		"[USED KNOWLEDGE] fixture claim",
@@ -52,7 +51,6 @@ func TestNodeCreativeUserBlockRestBeatsRoutineRest(t *testing.T) {
 		pipeline.HealthAssessment{},
 		nil,
 		"",
-		nil,
 		nil,
 		nil,
 		"",
@@ -89,11 +87,12 @@ func TestNodeCreativeSystemLiteralAccommodations(t *testing.T) {
 	}
 }
 
-func TestNodeCreativeUserCalibrationCoverage(t *testing.T) {
+func TestNodeCreativeCarriesNoCalibrationWork(t *testing.T) {
 	out := NodeCreativeUser(
 		pipeline.Strategy{Methodology: "strength"},
 		pipeline.MuscleTargeting{
 			PrimaryMuscles: []string{"chest"},
+			AvoidMuscles:   []string{"back"},
 		},
 		pipeline.ExerciseSelection{},
 		pipeline.HistoryAnalysis{},
@@ -102,56 +101,18 @@ func TestNodeCreativeUserCalibrationCoverage(t *testing.T) {
 		pipeline.HealthAssessment{},
 		nil,
 		"",
-		[]pipeline.CalibrationCoverage{
-			{Muscle: "back", ExerciseID: "inverted-row"},
-		},
 		nil,
 		nil,
 		"",
 		nil,
 		"[USED KNOWLEDGE] fixture claim",
 	)
-	if !strings.Contains(out, "Calibration coverage (required, already in the program):") {
-		t.Fatalf("calibration coverage section missing:\n%s", out)
+	if strings.Contains(out, "alibration") {
+		t.Fatalf("copy user prompt must carry no calibration section:\n%s", out)
 	}
-	if !strings.Contains(out, "- back via inverted-row") {
-		t.Fatalf("calibration coverage line missing muscle/exercise:\n%s", out)
-	}
-	if !strings.Contains(out, "light calibration work, not a rest day for this muscle") {
-		t.Fatalf("calibration coverage line missing guidance:\n%s", out)
-	}
-}
-
-func TestNodeCreativeUserNoCalibrationCoverage(t *testing.T) {
-	out := NodeCreativeUser(
-		pipeline.Strategy{},
-		pipeline.MuscleTargeting{},
-		pipeline.ExerciseSelection{},
-		pipeline.HistoryAnalysis{},
-		pipeline.ConstraintExtraction{},
-		pipeline.LoadProgramming{},
-		pipeline.HealthAssessment{},
-		nil,
-		"",
-		nil,
-		nil,
-		nil,
-		"",
-		nil,
-		"[USED KNOWLEDGE] fixture claim",
-	)
-	if strings.Contains(out, "Calibration coverage") {
-		t.Fatalf("empty coverage must not render the section:\n%s", out)
-	}
-}
-
-func TestNodeCreativeSystemCalibrationCoverageRule(t *testing.T) {
-	out := NodeCreativeSystem("en")
-	if !strings.Contains(out, "never describe a muscle with forced calibration coverage as resting or recovering") {
-		t.Fatalf("copy prompt missing calibration coverage rule:\n%s", out)
-	}
-	if !strings.Contains(out, "light calibration work") {
-		t.Fatalf("copy prompt missing calibration work phrasing:\n%s", out)
+	system := NodeCreativeSystem("en")
+	if strings.Contains(system, "alibration") {
+		t.Fatalf("copy system prompt must carry no calibration rule:\n%s", system)
 	}
 }
 
@@ -197,7 +158,6 @@ func TestNodeCreativeUserWorkStructureFacts(t *testing.T) {
 		"",
 		nil,
 		nil,
-		nil,
 		"",
 		nil,
 		"[USED KNOWLEDGE] fixture claim",
@@ -234,7 +194,6 @@ func TestNodeCreativeUserWorkStructureCountsRepeats(t *testing.T) {
 		"",
 		nil,
 		nil,
-		nil,
 		"",
 		nil,
 		"[USED KNOWLEDGE] fixture claim",
@@ -258,7 +217,6 @@ func TestNodeCreativeUserExplicitProgramCautions(t *testing.T) {
 		pipeline.HealthAssessment{},
 		nil,
 		"",
-		nil,
 		nil,
 		[]string{"Pull-Up", "3/4 Sit-Up"},
 		"Pubalgia (2021), Lussazione della spalla sinistra (2020)",
@@ -290,7 +248,6 @@ func TestNodeCreativeUserUncoveredMuscles(t *testing.T) {
 		pipeline.HealthAssessment{},
 		nil,
 		"",
-		nil,
 		[]string{"core"},
 		nil,
 		"",
@@ -346,7 +303,7 @@ func creativeFullInputs() (pipeline.Strategy, pipeline.MuscleTargeting, pipeline
 func TestNodeCreativeUserWhyTrailFull(t *testing.T) {
 	strategy, targeting, selection, history, constraints, load, health := creativeFullInputs()
 	out := NodeCreativeUser(strategy, targeting, selection, history, constraints, load, health,
-		[]string{"Leg Day"}, "derived summary", nil, nil, nil, "", fullWhyTrail(), "[USED KNOWLEDGE] fixture claim")
+		[]string{"Leg Day"}, "derived summary", nil, nil, "", fullWhyTrail(), "[USED KNOWLEDGE] fixture claim")
 	if !strings.Contains(out, "Why these choices") {
 		t.Fatalf("why section missing:\n%s", out)
 	}
@@ -391,7 +348,7 @@ func TestNodeCreativeUserWhyTrailPartial(t *testing.T) {
 	out := NodeCreativeUser(strategy, targeting, selection, history,
 		pipeline.ConstraintExtraction{}, load,
 		pipeline.HealthAssessment{VolumeModifier: 1.0, IntensityModifier: 1.0},
-		nil, "", nil, nil, nil, "", trail, "[USED KNOWLEDGE] fixture claim")
+		nil, "", nil, nil, "", trail, "[USED KNOWLEDGE] fixture claim")
 	for _, line := range []string{
 		"Methodology strength was preselected by the user",
 		"Training type free_weights was the only type the exercise pool could serve",
@@ -417,7 +374,7 @@ func TestNodeCreativeUserWhyTrailPartial(t *testing.T) {
 func TestNodeCreativeUserWhyTrailEmpty(t *testing.T) {
 	strategy, targeting, selection, history, constraints, load, health := creativeFullInputs()
 	out := NodeCreativeUser(strategy, targeting, selection, history, constraints, load, health,
-		nil, "", nil, nil, nil, "", nil, "[USED KNOWLEDGE] fixture claim")
+		nil, "", nil, nil, "", nil, "[USED KNOWLEDGE] fixture claim")
 	if strings.Contains(out, "Why these choices") {
 		t.Fatalf("empty trail must not render the section:\n%s", out)
 	}
@@ -526,7 +483,7 @@ func TestNodeCreativeUserReadinessSinglePercentageSource(t *testing.T) {
 		},
 	}
 	out := NodeCreativeUser(strategy, targeting, selection, history, constraints, load, health,
-		nil, "", nil, nil, nil, "", trail, "")
+		nil, "", nil, nil, "", trail, "")
 	if strings.Contains(out, "58%") || strings.Contains(out, "71%") {
 		t.Fatalf("creative prompt renders truncated percentages:\n%s", out)
 	}

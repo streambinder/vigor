@@ -42,7 +42,7 @@ func TestEnsureMuscleCoverage(t *testing.T) {
 	})
 
 	t.Run("warmup-only gap muscle still gets a work exercise", func(t *testing.T) {
-		// warmup/cooldown selections never produce proficiency records, so a
+		// warmup/cooldown selections train nothing as primary work, so a
 		// gap muscle appearing only there must still be injected as work.
 		selection := pipeline.ExerciseSelection{
 			Exercises: []pipeline.SelectedExercise{{ExerciseID: "chest-a", Phase: "warmup"}},
@@ -62,7 +62,7 @@ func TestEnsureMuscleCoverage(t *testing.T) {
 
 	t.Run("uncovered gap muscle appends first valid candidate", func(t *testing.T) {
 		// the selection's exclusion list is an LLM opinion: it cannot veto a
-		// calibration requirement, so the excluded-but-safe candidate is used.
+		// coverage requirement, so the excluded-but-safe candidate is used.
 		selection := pipeline.ExerciseSelection{
 			Exercises: []pipeline.SelectedExercise{{ExerciseID: "chest-a", Phase: "work"}},
 			Excluded:  []pipeline.ExcludedExercise{{ExerciseID: "back-a", Reason: "targets resting muscle"}},
@@ -284,102 +284,6 @@ func TestEnsureTargetedMuscleCoverage(t *testing.T) {
 			nil)
 		if len(injected) != 0 {
 			t.Errorf("injected = %v, want none at a full band", injected)
-		}
-	})
-}
-
-func TestReconcileTargetingForCopy(t *testing.T) {
-	t.Run("injected muscle is removed from avoid, others untouched", func(t *testing.T) {
-		targeting := pipeline.MuscleTargeting{
-			PrimaryMuscles:   []string{"chest"},
-			SecondaryMuscles: []string{"arms"},
-			AvoidMuscles:     []string{"back", "legs", "glutes"},
-		}
-		injected := map[string]string{"back": "inverted-row"}
-		got := reconcileTargetingForCopy(targeting, injected)
-		if len(got.AvoidMuscles) != 2 || got.AvoidMuscles[0] != "legs" || got.AvoidMuscles[1] != "glutes" {
-			t.Errorf("avoid = %v, want [legs glutes]", got.AvoidMuscles)
-		}
-		if len(got.PrimaryMuscles) != 1 || got.PrimaryMuscles[0] != "chest" {
-			t.Errorf("primary = %v, want [chest] untouched", got.PrimaryMuscles)
-		}
-		if len(got.SecondaryMuscles) != 1 || got.SecondaryMuscles[0] != "arms" {
-			t.Errorf("secondary = %v, want [arms] untouched", got.SecondaryMuscles)
-		}
-		// the persisted targeting must keep the original rest decision
-		if len(targeting.AvoidMuscles) != 3 {
-			t.Errorf("original avoid mutated = %v, want [back legs glutes]", targeting.AvoidMuscles)
-		}
-	})
-
-	t.Run("no injection leaves targeting untouched", func(t *testing.T) {
-		targeting := pipeline.MuscleTargeting{
-			AvoidMuscles: []string{"back"},
-		}
-		got := reconcileTargetingForCopy(targeting, nil)
-		if len(got.AvoidMuscles) != 1 || got.AvoidMuscles[0] != "back" {
-			t.Errorf("avoid = %v, want [back]", got.AvoidMuscles)
-		}
-	})
-
-	t.Run("multiple injected muscles are all removed", func(t *testing.T) {
-		targeting := pipeline.MuscleTargeting{
-			AvoidMuscles: []string{"back", "legs", "core"},
-		}
-		injected := map[string]string{"back": "inverted-row", "core": "bicycle-crunch"}
-		got := reconcileTargetingForCopy(targeting, injected)
-		if len(got.AvoidMuscles) != 1 || got.AvoidMuscles[0] != "legs" {
-			t.Errorf("avoid = %v, want [legs]", got.AvoidMuscles)
-		}
-	})
-
-	t.Run("empty avoid stays empty", func(t *testing.T) {
-		targeting := pipeline.MuscleTargeting{}
-		got := reconcileTargetingForCopy(targeting, map[string]string{"back": "inverted-row"})
-		if len(got.AvoidMuscles) != 0 {
-			t.Errorf("avoid = %v, want empty", got.AvoidMuscles)
-		}
-	})
-}
-
-func TestSortedCalibrationCoverage(t *testing.T) {
-	t.Run("empty injection yields no coverage", func(t *testing.T) {
-		if got := sortedCalibrationCoverage(nil); len(got) != 0 {
-			t.Errorf("got %v, want empty", got)
-		}
-		if got := sortedCalibrationCoverage(map[string]string{}); len(got) != 0 {
-			t.Errorf("got %v, want empty", got)
-		}
-	})
-
-	t.Run("coverage is ordered by muscle deterministically", func(t *testing.T) {
-		injected := map[string]string{
-			"legs": "air-squat",
-			"back": "inverted-row",
-			"core": "bicycle-crunch",
-		}
-		got := sortedCalibrationCoverage(injected)
-		want := []pipeline.CalibrationCoverage{
-			{Muscle: "back", ExerciseID: "inverted-row"},
-			{Muscle: "core", ExerciseID: "bicycle-crunch"},
-			{Muscle: "legs", ExerciseID: "air-squat"},
-		}
-		if len(got) != len(want) {
-			t.Fatalf("got %v, want %v", got, want)
-		}
-		for i := range want {
-			if got[i] != want[i] {
-				t.Fatalf("got %v, want %v", got, want)
-			}
-		}
-		// repeated calls must agree: map iteration order must not leak
-		for range 5 {
-			again := sortedCalibrationCoverage(injected)
-			for i := range want {
-				if again[i] != want[i] {
-					t.Fatalf("non-deterministic order: got %v, want %v", again, want)
-				}
-			}
 		}
 	})
 }
@@ -729,12 +633,12 @@ func TestReconcileSelectionForCopy(t *testing.T) {
 		"active-hang":      {ID: "active-hang", Muscles: []string{"shoulders", "back"}},
 		"push-up":          {ID: "push-up", Muscles: []string{"chest", "arms"}},
 	}
-	// the calibration scenario: back is injected as pull-up, but the
+	// back is injected as pull-up for a requested muscle, but the
 	// selection excluded the back movements with a stale rest claim.
 	selection := pipeline.ExerciseSelection{
 		Exercises: []pipeline.SelectedExercise{
 			{ExerciseID: "push-up", Phase: "work"},
-			{ExerciseID: "pull-up", Phase: "work", Rationale: "deterministic calibration coverage for back"},
+			{ExerciseID: "pull-up", Phase: "work", Rationale: "deterministic coverage for requested muscle back"},
 		},
 		Excluded: []pipeline.ExcludedExercise{
 			{ExerciseID: "pull-up", Reason: "Back muscles must rest."},

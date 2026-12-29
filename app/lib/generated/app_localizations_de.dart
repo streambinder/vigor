@@ -1055,40 +1055,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Schließe Trainings ab, um deinen Fortschritt zu sehen';
 
   @override
-  String get calibration => 'Kalibrierung';
-
-  @override
-  String get calibrationAutoOnlyHint =>
-      'Während der Kalibrierung ist nur die automatische Trainingsgenerierung verfügbar — du kannst weiterhin einen Partner hinzufügen, die Dauer ändern oder Fitnessstudio und Ausrüstung wählen';
-
-  @override
-  String get calibrationGlobal => 'Gesamt';
-
-  @override
-  String get calibrationNeeded =>
-      'Absolviere dein erstes Training, damit Vigor die Empfehlungen auf dein Level abstimmen kann';
-
-  @override
-  String get calibrationDescription =>
-      'Während der Kalibrierung sammelt die Plattform Daten aus deinem Feedback, um eine erste Einschätzung deines Fitnesszustands und Levels zu machen';
-
-  @override
-  String get calibrationInProgress =>
-      'Deine Trainings werden mit jeder Einheit intelligenter';
-
-  @override
-  String get calibrationTrainingNote =>
-      'Dieses Training stimmt möglicherweise nicht vollständig mit deinen Zielen überein — das System lernt noch dein Fitnesslevel und priorisiert Bewegungsvielfalt, um ein vollständiges Profil aufzubauen';
-
-  @override
-  String calibrationMusclesLearned(int calibrated, int total) {
-    return '$calibrated/$total Muskelgruppen kalibriert';
-  }
-
-  @override
-  String get capabilities => 'Fähigkeiten';
-
-  @override
   String get muscleHeatMap => 'Muskel-Heatmap';
 
   @override
@@ -2273,10 +2239,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refinePromptHint =>
       'z. B. Kniebeugen durch Klimmzüge ersetzen, kürzer machen';
-
-  @override
-  String get aiUnavailableDuringCalibration =>
-      'Noch nicht verfügbar – KI-Funktionen werden nach Abschluss der Kalibrierung freigeschaltet';
 
   @override
   String get failedToRefineTraining =>

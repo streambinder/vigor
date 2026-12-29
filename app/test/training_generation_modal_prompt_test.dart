@@ -193,11 +193,9 @@ void main() {
   Future<void> pumpModal(
     WidgetTester tester, {
     required String storedPrompt,
-    bool calibrating = false,
     bool reduceMotion = false,
     List<Gym> gyms = const [],
   }) async {
-    locator.isCalibratingNotifier.value = calibrating;
     authProvider = _TestAuthProvider(_userWithPrompt(storedPrompt));
     await tester.pumpWidget(
       MultiProvider(
@@ -345,26 +343,23 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('calibration shows no toggle and sends null prompt', (
+  testWidgets('fresh user sees the sticky toggle and it rides generation', (
     tester,
   ) async {
-    await pumpModal(
-      tester,
-      storedPrompt: 'avoid high-impact jumps',
-      calibrating: true,
-    );
+    await pumpModal(tester, storedPrompt: 'avoid high-impact jumps');
+    await expandAdvanced(tester);
 
-    expect(find.text(l10n.useDefaultPrompt), findsNothing);
+    expect(find.text(l10n.useDefaultPrompt), findsOneWidget);
 
     await tester.tap(find.text(l10n.generate));
     // flush the error notification timer before the test ends
     await tester.pump(const Duration(seconds: 10));
     await tester.pumpAndSettle();
 
-    expect(trainingService.capturedPrompt, isNull);
+    expect(trainingService.capturedDisableDefaultPrompt, isFalse);
   });
 
-  testWidgets('warmup toggle persists and hides during calibration', (
+  testWidgets('warmup toggle persists across opens', (
     tester,
   ) async {
     await pumpModal(tester, storedPrompt: '');
@@ -405,12 +400,12 @@ void main() {
     expect(reopened.value, isFalse);
   });
 
-  testWidgets('calibration hides the warmup toggle it would discard', (
+  testWidgets('warmup toggle is visible from the first session', (
     tester,
   ) async {
-    await pumpModal(tester, storedPrompt: '', calibrating: true);
+    await pumpModal(tester, storedPrompt: '');
     await expandAdvanced(tester);
-    expect(find.text(l10n.includeWarmupCooldown), findsNothing);
+    expect(find.text(l10n.includeWarmupCooldown), findsOneWidget);
   });
 
   testWidgets('gym prompt toggle defaults on and opts out per generation', (
@@ -669,15 +664,19 @@ void main() {
     expect(afterTap, closeTo(formHeight(tester), 0.5));
   });
 
-  testWidgets('calibration keeps mobility disabled on the switch', (
+  testWidgets('mobility mode is available from the first session', (
     tester,
   ) async {
-    await pumpModal(tester, storedPrompt: '', calibrating: true);
+    await pumpModal(tester, storedPrompt: '');
 
     await tester.tap(find.text(l10n.sessionModeMobility));
     await tester.pumpAndSettle();
 
-    expect(indicatorDecoration(tester).color, VigorColors.persimmon);
-    expect(find.text(l10n.trainingRoutines), findsOneWidget);
+    expect(
+      indicatorDecoration(tester).color,
+      VigorColors.byakurokuAdaptive(
+        tester.element(find.byKey(VigorSegmentedControl.indicatorKey)),
+      ),
+    );
   });
 }

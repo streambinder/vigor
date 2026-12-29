@@ -38,8 +38,8 @@ const jevPrimaryThreshold = 1.5
 // by another selected exercise). A non-Jev primary muscle may drop to
 // secondary coverage in the swap: the Jev primary outranks it by the
 // targeting node's own scores, and it stays trained. The selection's own
-// exclusion list is an LLM opinion and cannot veto the compensation,
-// exactly as for calibration coverage. Explicit programs are left
+// exclusion list is an LLM opinion and cannot veto the compensation.
+// Explicit programs are left
 // untouched: they must transcribe their source schema faithfully. When
 // no candidate passes the filters, or no exercise can be swapped, the
 // muscle stays unserved.
@@ -49,10 +49,9 @@ const jevPrimaryThreshold = 1.5
 // the repair would undo the reallocation it just made.
 //
 // It returns the updated selection plus the injected muscle -> exercise
-// ID map. The map is for the selection node only: unlike calibration
-// coverage it must not reach the copy node as calibration work, and it
-// needs no load-time enforcement — the selection-to-load drop stays its
-// own metric.
+// ID map. The map is for the selection node only: it must not reach
+// the copy node as forced work, and it needs no load-time
+// enforcement — the selection-to-load drop stays its own metric.
 func ensureJevPrimaryCoverage(
 	selection pipeline.ExerciseSelection,
 	scores map[string]float64,
@@ -273,16 +272,15 @@ func coverageWithout(
 }
 
 // ensureMuscleCoverage deterministically appends one pool exercise per
-// calibration-gap muscle the LLM's work selection does not already cover. It
-// picks the first pool candidate with that primary muscle, skipping
-// already-selected, recently used and deterministically excluded exercises:
-// the selection's own exclusion list is an LLM opinion and cannot veto a
-// calibration requirement, while the same contraindicated-pattern and
-// avoid-list filters that guard the selection itself always apply. Only
-// work-phase selections count as coverage: proficiency is recorded from work
-// activities alone, so a gap muscle appearing only in warmup/cooldown still
-// needs a work exercise to calibrate. Explicit programs are left untouched:
-// they must transcribe their source schema faithfully.
+// gap muscle the LLM's work selection does not already cover as
+// primary. It picks the first pool candidate with that primary
+// muscle, skipping already-selected, recently used and
+// deterministically excluded exercises: the selection's own exclusion
+// list is an LLM opinion and cannot veto a coverage requirement,
+// while the same contraindicated-pattern and avoid-list filters that
+// guard the selection itself always apply. Only work-phase
+// selections count as coverage. Explicit programs are left
+// untouched: they must transcribe their source schema faithfully.
 //
 // It returns the updated selection plus the injected muscle -> exercise ID map,
 // used downstream to enforce that the injected exercises survive program load.
@@ -310,8 +308,8 @@ func ensureMuscleCoverage(
 	covered := make(map[string]bool)
 	for _, s := range selection.Exercises {
 		selected[s.ExerciseID] = true
-		// warmup/cooldown selections never produce proficiency records,
-		// so they cannot close a calibration gap.
+		// warmup/cooldown selections train nothing as primary work,
+		// so they cannot close a coverage gap.
 		if s.Phase != "work" {
 			continue
 		}
@@ -331,8 +329,8 @@ func ensureMuscleCoverage(
 		recent[id] = true
 	}
 
-	// least-calibrated uncovered muscles first; muscle id breaks ties so the
-	// choice is deterministic across runs.
+	// lowest-priority-value uncovered muscles first; muscle id breaks
+	// ties so the choice is deterministic across runs.
 	var uncovered []string
 	for muscle := range gaps {
 		if !covered[muscle] {
@@ -366,14 +364,14 @@ func ensureMuscleCoverage(
 				}
 				selection.Exercises = append(selection.Exercises, pipeline.SelectedExercise{
 					ExerciseID: ex.ID,
-					Rationale:  "deterministic calibration coverage for " + muscle,
+					Rationale:  "deterministic coverage for " + muscle,
 					Phase:      "work",
 				})
 				selected[ex.ID] = true
 				covered[muscle] = true
 				injected[muscle] = ex.ID
 				injectedMuscle = true
-				log.Debug().Str("muscle", muscle).Str("exercise_id", ex.ID).Msg("injected calibration coverage exercise")
+				log.Debug().Str("muscle", muscle).Str("exercise_id", ex.ID).Msg("injected coverage exercise")
 				break
 			}
 			if injectedMuscle {
@@ -391,7 +389,7 @@ func ensureMuscleCoverage(
 // muscle, the session silently collapses onto the surviving muscles
 // (a push-only session for a chest-and-back request). This appends one
 // substitute per such muscle from the work pool, under the same rules
-// as calibration coverage: first pool candidate with that primary
+// as gap coverage: first pool candidate with that primary
 // muscle that is not already selected, not recently used, not on the
 // avoid-list and not contraindicated. When no candidate passes, the
 // muscle stays uncovered and uncoveredPrimaryMuscles reports it to the
@@ -404,9 +402,7 @@ func ensureMuscleCoverage(
 // is trained, so it needs no substitute. The injection is a safety net
 // against total loss after the contraindication filter, not a
 // primary-service guarantee — serving a Jev primary with a primary
-// exercise (M1) stays the selection node's responsibility. Calibration
-// coverage keeps its primary-only definition: proficiency is recorded
-// from primary work alone.
+// exercise (M1) stays the selection node's responsibility.
 //
 // The injection also respects the duration budget: maxWorkExercises is
 // the selection density band's cap for this duration (<= 0: uncapped),
@@ -459,7 +455,7 @@ func ensureTargetedMuscleCoverage(
 		requested[muscle] = true
 	}
 	// targeting order is the priority: the map value orders the
-	// injection exactly like calibration gap counts do.
+	// injection.
 	gaps := make(map[string]int)
 	for i, muscle := range targeting.PrimaryMuscles {
 		if requested[muscle] && !coveredAny[muscle] {
@@ -538,52 +534,6 @@ func uncoveredPrimaryMuscles(
 	return out
 }
 
-// sortedCalibrationCoverage flattens the injected muscle -> exercise map
-// into a deterministically ordered slice (muscle name) for copy generation,
-// where map iteration order must never leak into the prompt.
-func sortedCalibrationCoverage(injected map[string]string) []pipeline.CalibrationCoverage {
-	if len(injected) == 0 {
-		return nil
-	}
-	muscles := make([]string, 0, len(injected))
-	for muscle := range injected {
-		muscles = append(muscles, muscle)
-	}
-	sort.Strings(muscles)
-	coverage := make([]pipeline.CalibrationCoverage, 0, len(muscles))
-	for _, muscle := range muscles {
-		coverage = append(coverage, pipeline.CalibrationCoverage{
-			Muscle:     muscle,
-			ExerciseID: injected[muscle],
-		})
-	}
-	return coverage
-}
-
-// reconcileTargetingForCopy returns the copy-facing view of the muscle
-// targeting: any muscle with forced calibration coverage is removed from
-// AvoidMuscles, because the generated program trains it and the copy must
-// not narrate it as resting. The original targeting is left untouched for
-// step persistence; only the creative node sees the reconciled view.
-func reconcileTargetingForCopy(
-	targeting pipeline.MuscleTargeting,
-	injected map[string]string,
-) pipeline.MuscleTargeting {
-	if len(injected) == 0 || len(targeting.AvoidMuscles) == 0 {
-		return targeting
-	}
-	reconciled := targeting
-	kept := make([]string, 0, len(targeting.AvoidMuscles))
-	for _, muscle := range targeting.AvoidMuscles {
-		if _, forced := injected[muscle]; forced {
-			continue
-		}
-		kept = append(kept, muscle)
-	}
-	reconciled.AvoidMuscles = kept
-	return reconciled
-}
-
 // reconcileSelectionForCopy returns the copy-facing view of the exercise
 // selection: exclusions that contradict what the program actually does
 // are dropped, so the creative node cannot weave them into the copy.
@@ -637,11 +587,11 @@ func reconcileSelectionForCopy(
 }
 
 // enforceMuscleCoverage deterministically guarantees that every gap muscle
-// injected by ensureMuscleCoverage survives program load. The load node is an
+// injected at selection time survives program load. The load node is an
 // LLM and may drop exercises when building routines; any injected muscle left
 // without a work activity in the final program gets its injected exercise
 // appended as a standalone work block with mode-derived defaults, so
-// calibration completes by construction. Muscles the load node already covers
+// coverage completes by construction. Muscles the load node already covers
 // with a different work exercise are left alone. byID resolves exercise
 // primary muscles; modes maps exercise IDs to their mode ("duration" or
 // "reps").
@@ -712,7 +662,7 @@ func enforceMuscleCoverage(
 				Blocks: []pipeline.ProgrammedBlock{block},
 			})
 		}
-		log.Debug().Str("muscle", muscle).Str("exercise_id", exerciseID).Msg("enforced calibration coverage work block")
+		log.Debug().Str("muscle", muscle).Str("exercise_id", exerciseID).Msg("enforced coverage work block")
 	}
 	return load
 }

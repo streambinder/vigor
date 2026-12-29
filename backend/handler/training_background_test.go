@@ -11,7 +11,6 @@ import (
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/google/uuid"
-	"github.com/streambinder/vigor/service"
 	"gorm.io/gorm"
 )
 
@@ -20,9 +19,7 @@ import (
 // and app.Test cannot produce one. Generations carry the STUBSLOW
 // prompt marker, so every chat completion the generation makes sleeps
 // 500 ms in the stub and the generation stays open long enough to
-// close the stream mid-generation deterministically. The marker also
-// needs a fully calibrated user, or the calibration gate rejects the
-// prompt before any LLM call happens.
+// close the stream mid-generation deterministically.
 
 type sseEvent struct {
 	event string
@@ -237,43 +234,17 @@ func countCancelledTrajectories(t *testing.T, db *gorm.DB) int64 {
 	return count
 }
 
-// setupBackgroundTest builds the app, DB and a calibrated user for
-// the background-generation tests and returns the base URL. The user
-// is calibrated by seeding proficiencies (two distinct trainings per
-// catalog muscle), so a prompted generation passes the calibration
-// gate; see seedHandlerCalibration for why created_at stays NULL.
+// setupBackgroundTest builds the app, DB and a fresh user for the
+// background-generation tests and returns the base URL.
 func setupBackgroundTest(t *testing.T, email string) (*fiber.App, *gorm.DB, uuid.UUID, string, map[string]string) {
 	t.Helper()
 	app := Init()
 	db := setupHandlerDB(t)
 	useHandlerFakeKnowledge(t)
 	userID := seedHandlerUser(t, db, email, "")
-	seedHandlerCalibration(t, db, userID)
 	base := startTestListener(t, app)
 	auth := withTZ(authHeader(t, db, userID), "UTC")
 	return app, db, userID, base, auth
-}
-
-// seedHandlerCalibration marks the user as fully calibrated against
-// the fake knowledge muscle catalog (two distinct trainings per
-// catalog muscle), so a prompted generation passes the calibration
-// gate instead of being rejected before any LLM call. created_at
-// stays NULL on purpose: GetProficiencies scans MAX(created_at)
-// into time.Time, and on sqlite the aggregate column carries no
-// declared type, so any non-NULL value surfaces a driver scan error
-// (see TestProficiencyCoverage); a NULL max scans as the zero time
-// and the decay just floors at the minimum retention.
-func seedHandlerCalibration(t *testing.T, db *gorm.DB, userID uuid.UUID) {
-	t.Helper()
-	for _, muscle := range []string{"quads", "glutes", "chest", "back", "core", "shoulders", "arms"} {
-		for i := 0; i < service.CalibrationThreshold; i++ {
-			if err := db.Exec(`INSERT INTO proficiencies (user_id, training_id, muscle, value, created_at)
-				VALUES (?, ?, ?, ?, NULL)`,
-				userID.String(), uuid.NewString(), muscle, 10).Error; err != nil {
-				t.Fatalf("seed proficiency: %v", err)
-			}
-		}
-	}
 }
 
 // TestTrainingDisconnectDoesNotCancelGeneration is SC-001/SC-004: a

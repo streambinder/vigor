@@ -492,11 +492,6 @@ func GeneratePlanTraining(
 	sessionGymID *uuid.UUID,
 	loc *time.Location,
 ) (*model.Training, *model.PlanPostpone, error) {
-	if calibrating, err := isUserCalibrating(userID); err != nil {
-		return nil, nil, err
-	} else if calibrating {
-		return nil, nil, ErrCalibrating
-	}
 	plan, err := GetPlan(userID, planID)
 	if err != nil {
 		return nil, nil, err

@@ -233,7 +233,7 @@ func TestMuscleTargetingStillSoreRest(t *testing.T) {
 	result, step, err := runMuscleTargetingNode(context.Background(),
 		nil, nil, map[string]int{"chest": 2, "back": 2, "core": 2, "legs": 2},
 		pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{},
-		"", false, NodeKnowledge{}, NewKnowledgeTracker(), map[string]bool{"legs": true},
+		"", false, NodeKnowledge{}, NewKnowledgeTracker(), map[string]bool{"legs": true}, nil,
 	)
 	if err != nil {
 		t.Fatalf("runMuscleTargetingNode: %v", err)
@@ -260,7 +260,7 @@ func TestMuscleTargetingStillSoreRest(t *testing.T) {
 	result, _, err = runMuscleTargetingNode(context.Background(),
 		nil, nil, map[string]int{"chest": 2, "back": 2},
 		pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{},
-		"", false, NodeKnowledge{}, NewKnowledgeTracker(), map[string]bool{"legs": true},
+		"", false, NodeKnowledge{}, NewKnowledgeTracker(), map[string]bool{"legs": true}, nil,
 	)
 	if err != nil || !containsString(result.AvoidMuscles, "legs") {
 		t.Fatalf("absent rested targeting = %+v, %v", result, err)
@@ -308,7 +308,6 @@ func TestPlanReservationFeedback(t *testing.T) {
 				"chest": 1.8, "back": 1.2, "core": 1.1, "glutes": 1.0, "arms": 0.9, "legs": 0.8,
 			},
 		},
-		calibrationGaps: map[string]int{"arms": 0},
 		durationMinutes: 20,
 		slotCount:       6,
 	}
@@ -318,16 +317,16 @@ func TestPlanReservationFeedback(t *testing.T) {
 	plan := planReservation(single)
 	reasons := reservationReasons(plan)
 	joined := strings.Join(reasons, " ")
-	for _, want := range []string{"jev-primary:chest", "challenge-emphasis:legs", "calibration:arms", "coverage:back", "coverage:core"} {
+	for _, want := range []string{"jev-primary:chest", "challenge-emphasis:legs", "coverage:back", "coverage:core", "coverage:glutes"} {
 		if !strings.Contains(joined, want) {
 			t.Errorf("single-emphasis plan %q misses %q", joined, want)
 		}
 	}
-	if strings.Contains(joined, "coverage:glutes") {
+	if strings.Contains(joined, "coverage:arms") {
 		t.Errorf("emphasis did not displace coverage inside threshold: %q", joined)
 	}
-	if indexOf(reasons, "challenge-emphasis:legs") > indexOf(reasons, "calibration:arms") {
-		t.Errorf("single emphasis did not outrank calibration: %v", reasons)
+	if indexOf(reasons, "challenge-emphasis:legs") > indexOf(reasons, "coverage:back") {
+		t.Errorf("single emphasis did not outrank coverage: %v", reasons)
 	}
 
 	double := base
@@ -352,7 +351,6 @@ func TestPlanReservationFeedback(t *testing.T) {
 
 	rested := base
 	rested.targeting.AvoidMuscles = []string{"shoulders", "legs", "glutes"}
-	rested.calibrationGaps = map[string]int{"legs": 0}
 	rested.restMuscles = map[string]bool{"legs": true, "glutes": true}
 	plan = planReservation(rested)
 	reasons = reservationReasons(plan)

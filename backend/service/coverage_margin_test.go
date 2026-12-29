@@ -246,21 +246,6 @@ func TestWeeklyExternalNegativeDuration(t *testing.T) {
 // TestProgressStoreErrorsSurface stages the progress readers so
 // each one fails in turn.
 func TestProgressStoreErrorsSurface(t *testing.T) {
-	t.Run("calibration", func(t *testing.T) {
-		db := setupCoverageDB(t)
-		userID := seedCoverageUser(t, db, "margin@example.com", "")
-		// proficiencies without training_id: the decay reader
-		// still works, the calibration count cannot
-		dropMarginTable(t, db, "proficiencies")
-		if err := db.Exec(`CREATE TABLE proficiencies
-			(user_id TEXT, muscle TEXT, value REAL, created_at DATETIME)`).Error; err != nil {
-			t.Fatal(err)
-		}
-		if _, err := GetProgress(userID); err == nil {
-			t.Fatal("progress without a calibration count must fail")
-		}
-	})
-
 	t.Run("complete count", func(t *testing.T) {
 		db := setupCoverageDB(t)
 		userID := seedCoverageUser(t, db, "margin@example.com", "")

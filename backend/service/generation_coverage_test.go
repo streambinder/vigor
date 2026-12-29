@@ -51,9 +51,7 @@ func TestGenerateTrainingSuccessCoverage(t *testing.T) {
 		t.Fatal("progress callback never fired")
 	}
 
-	// a second generation with an explicit methodology and a gym: an
-	// empty muscle catalog reads as fully calibrated, so the
-	// methodology gate stays open
+	// a second generation with an explicit methodology and a gym
 	useFakeKnowledgeMode(t, true)
 	gymID := uuid.New()
 	if err := db.Exec(`INSERT INTO gyms (id, user_id, name, equipment) VALUES (?, ?, 'HQ', '{dumbbell}')`,
@@ -75,13 +73,7 @@ func TestGenerateTrainingSuccessCoverage(t *testing.T) {
 func TestGenerateTrainingPromptDeriveCoverage(t *testing.T) {
 	db := setupCoverageDB(t)
 	useFakeKnowledge(t)
-	// fully calibrated against the fake muscle catalog (quads, glutes, back)
-	userID := seedCoverageUser(t, db, "derive@example.com", "")
-	for _, muscle := range []string{"quads", "glutes", "back"} {
-		for i := 0; i < CalibrationThreshold; i++ {
-			insertProficiency(t, db, userID, uuid.New(), muscle, 10, time.Now())
-		}
-	}
+	_ = seedCoverageUser(t, db, "derive@example.com", "")
 	derivation, err := derivePromptParams(context.Background(), "a gentle strength session", "", nil, llm.DeclaredParams{}, nil)
 	if err != nil {
 		t.Fatalf("derivePromptParams: %v", err)
@@ -241,20 +233,10 @@ func TestShuffleActivityCoverage(t *testing.T) {
 	if _, err := ShuffleActivity(strangerID, activityID); !errors.Is(err, ErrNotParticipant) {
 		t.Fatalf("stranger err = %v", err)
 	}
-	// the owner is still calibrating: every knowledge muscle lacks the
-	// required completed trainings
-	if _, err := ShuffleActivity(ownerID, activityID); !errors.Is(err, ErrCalibrating) {
-		t.Fatalf("calibrating err = %v", err)
-	}
-
-	// calibrate the owner against the sqlite catalog muscles
-	for _, muscle := range []string{"quads", "glutes", "chest", "back", "core", "shoulders", "arms"} {
-		for i := 0; i < CalibrationThreshold; i++ {
-			insertProficiency(t, db, ownerID, uuid.New(), muscle, 10, time.Now())
-		}
-	}
-	// the seeded detail carries muscles: the alternatives query uses
-	// postgres-only array indexing, so sqlite surfaces the raw error
+	// a fresh owner with no proficiency record shuffles ungated:
+	// the seeded detail carries muscles, and the alternatives query
+	// uses postgres-only array indexing, so sqlite surfaces the raw
+	// error instead of any phase rejection
 	if _, err := ShuffleActivity(ownerID, activityID); err == nil {
 		t.Fatal("alternatives query must fail on sqlite")
 	}
@@ -337,26 +319,18 @@ func TestShuffleActivityErrorBranchesCoverage(t *testing.T) {
 		t.Fatalf("missing training err = %v", err)
 	}
 
-	// a partner may shuffle: the partner loop marks them a participant
-	// and the still-uncalibrated owner stops the shuffle
+	// a partner may shuffle ungated: the partner loop marks them a
+	// participant and the shuffle reaches the alternatives query,
+	// which fails on sqlite for the postgres-only array indexing
 	if err := db.Exec(`INSERT INTO partners (id, training_id, user_id) VALUES (?, ?, ?)`,
 		uuid.NewString(), trainingID.String(), partnerID.String()).Error; err != nil {
 		t.Fatal(err)
 	}
-	if _, err := ShuffleActivity(partnerID, activityID); !errors.Is(err, ErrCalibrating) {
-		t.Fatalf("partner calibrating err = %v", err)
+	if _, err := ShuffleActivity(partnerID, activityID); err == nil {
+		t.Fatal("partner alternatives query must fail on sqlite")
 	}
 
-	// calibrate both participants, then corrupt the exercise detail
-	calibrate := func(userID uuid.UUID) {
-		for _, muscle := range []string{"quads", "glutes", "chest", "back", "core", "shoulders", "arms"} {
-			for i := 0; i < CalibrationThreshold; i++ {
-				insertProficiency(t, db, userID, uuid.New(), muscle, 10, time.Now())
-			}
-		}
-	}
-	calibrate(ownerID)
-	calibrate(partnerID)
+	// corrupt the exercise detail
 	if err := db.Exec(`UPDATE activities SET detail = 'not json' WHERE id = ?`, activityID).Error; err != nil {
 		t.Fatal(err)
 	}
@@ -420,9 +394,8 @@ func TestGenerateFlowFailureModesCoverage(t *testing.T) {
 }
 
 func TestGenerateTrainingFailureModesCoverage(t *testing.T) {
-	// both stores fake: the user reads as fully calibrated, so a
-	// prompted generation reaches the DAG with the marker riding the
-	// free-text prompt into the stage prompts
+	// both stores fake: a prompted generation reaches the DAG with
+	// the marker riding the free-text prompt into the stage prompts
 	useFakeDB(t)
 	useFakeKnowledge(t)
 
@@ -444,8 +417,7 @@ func TestGenerateTrainingFailureModesCoverage(t *testing.T) {
 // ended it, so a retry streak stays auditable instead of vanishing.
 func TestGenerateTrainingFailurePersistsTrajectories(t *testing.T) {
 	db := setupCoverageDB(t)
-	// an empty muscle catalog reads as a fully calibrated user to the
-	// generation gates, so the prompted generation reaches the DAG
+	// the prompted generation reaches the DAG
 	useFakeKnowledgeMode(t, true)
 	userID := seedCoverageUser(t, db, "failtraj@example.com", "")
 
@@ -574,8 +546,8 @@ func TestRefineWrapperCoverage(t *testing.T) {
 // is served with its residual violations recorded in the judge
 // step of its trajectory.
 func TestGenerateTrainingJudgeBlocksAndServesBestAtCap(t *testing.T) {
-	// both stores fake: the user reads as fully calibrated, so a
-	// prompted generation reaches the DAG and the judge
+	// both stores fake: a prompted generation reaches the DAG and
+	// the judge
 	useFakeDB(t)
 	useFakeKnowledge(t)
 	userID := fakeDBOwnerID

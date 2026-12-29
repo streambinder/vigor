@@ -25,6 +25,10 @@ type whyTrailInput struct {
 	pickStep               model.ModelStep
 	strategy               pipeline.Strategy
 	targetingStep          model.ModelStep
+	// capacity is the per-muscle capacity state the targeting
+	// vote judged (cycle 044); the single-factor fallback reads
+	// it so a capacity-only state still names its factor.
+	capacity map[string]muscleCapacity
 	// feedbackReasons are the applied per-muscle feedback effects
 	// (cycle 025, R6): the same record the judge reads.
 	feedbackReasons []pipeline.DecisionReason
@@ -52,7 +56,7 @@ func buildWhyTrail(in whyTrailInput) []pipeline.DecisionReason {
 	}
 	trail = append(trail, constraintWhyLines(in.constraintStep, in.req.Profiles)...)
 	trail = append(trail, strategyWhyLine(in)...)
-	trail = append(trail, targetingWhyLine(in.targetingStep, in.req.Muscles, in.req.Goals, in.health, in.history, in.constraints, in.readinessApplied)...)
+	trail = append(trail, targetingWhyLine(in.targetingStep, in.req.Muscles, in.req.Goals, in.health, in.history, in.constraints, in.capacity, in.readinessApplied)...)
 	trail = append(trail, in.feedbackReasons...)
 	return trail
 }
@@ -96,7 +100,7 @@ func buildFlowWhyTrail(in flowWhyTrailInput) []pipeline.DecisionReason {
 	}
 	trail = append(trail, constraintWhyLines(in.constraintStep, []model.Profile{in.profile})...)
 	trail = append(trail, targetingWhyLine(in.targetingStep, in.muscles, nil,
-		in.health, in.history, in.constraints, in.recoveryDetail != "")...)
+		in.health, in.history, in.constraints, nil, in.recoveryDetail != "")...)
 	return trail
 }
 
@@ -293,7 +297,7 @@ func strategyWhyLine(in whyTrailInput) []pipeline.DecisionReason {
 // modulation the programme does not show, and the scaling
 // reason is the single source for its percentages. Flow passes
 // readinessApplied true and keeps its line.
-func targetingWhyLine(targetingStep model.ModelStep, muscles []string, goals []model.Goal, health pipeline.HealthAssessment, history pipeline.HistoryAnalysis, constraints pipeline.ConstraintExtraction, readinessApplied bool) []pipeline.DecisionReason {
+func targetingWhyLine(targetingStep model.ModelStep, muscles []string, goals []model.Goal, health pipeline.HealthAssessment, history pipeline.HistoryAnalysis, constraints pipeline.ConstraintExtraction, capacity map[string]muscleCapacity, readinessApplied bool) []pipeline.DecisionReason {
 	if factor, ok := dmChoiceOf(targetingStep, "targeting:why"); ok {
 		if factor == "recovery" && !readinessApplied {
 			return nil
@@ -310,7 +314,7 @@ func targetingWhyLine(targetingStep model.ModelStep, muscles []string, goals []m
 		health.IntensityModifier = 1
 		health.ExtendWarmup = false
 	}
-	if factor, detail, ok := singleFactor(targetingWhyOptions(muscles, goals, health, history, constraints)); ok {
+	if factor, detail, ok := singleFactor(targetingWhyOptions(muscles, goals, health, history, constraints, capacity)); ok {
 		return []pipeline.DecisionReason{{
 			Decision: "targeting",
 			Factor:   factor,

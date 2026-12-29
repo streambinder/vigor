@@ -117,7 +117,6 @@ func TestPlanReservationOrder(t *testing.T) {
 			Scores:         map[string]float64{"legs": 1.8, "chest": 1.6, "back": 1.2, "core": 1.1, "glutes": 1.0, "arms": 0.9},
 		},
 		userMuscles:     []string{"chest"},
-		calibrationGaps: map[string]int{"arms": 0},
 		durationMinutes: 20,
 		slotCount:       6,
 	})
@@ -126,7 +125,7 @@ func TestPlanReservationOrder(t *testing.T) {
 		reasons = append(reasons, slot.Reason+":"+slot.Muscle)
 	}
 	joined := strings.Join(reasons, " ")
-	for _, want := range []string{"jev-primary:legs", "jev-primary:chest", "calibration:arms", "coverage:back", "pattern:"} {
+	for _, want := range []string{"jev-primary:legs", "jev-primary:chest", "coverage:back", "pattern:"} {
 		if !strings.Contains(joined, want) {
 			t.Errorf("plan %q missing %q", joined, want)
 		}

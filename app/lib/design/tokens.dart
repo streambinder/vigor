@@ -16,7 +16,7 @@ class VigorColors {
   static const Color stone = Color(0xFF888C94); // secondary text, inactive
 
   // Status/Data colors — thermal dynamics
-  static const Color gold = Color(0xFFD4AF37); // kintsugi: achievements, high proficiency
+  static const Color gold = Color(0xFFD4AF37); // kintsugi: achievements
   static const Color indigo = Color(0xFF2B4C5D); // cool: fully recovered, low intensity
   static const Color indigoLight = Color(0xFF5A9ABF); // lighter variant for dark mode contrast
   static const Color persimmon = Color(0xFFE65D38); // warm: active muscle, building heat
@@ -88,12 +88,11 @@ class VigorColors {
 }
 
 // =============================================================================
-// Data Visualization — Heat levels for muscle/proficiency states
+// Data Visualization — Heat levels for muscle states
 // =============================================================================
 
 class VigorHeat {
   static const Color base = VigorColors.persimmon;
-  static const Color mastery = VigorColors.gold; // high proficiency, achievements
 
   /// returns heat color based on 0.0-1.0 intensity value
   static Color fromIntensity(double intensity) =>
@@ -235,7 +234,7 @@ class VigorTypography {
     height: 1.4,
   );
 
-  // Data — JetBrains Mono (calibration scores, rep counts, timers)
+  // Data — JetBrains Mono (load targets, rep counts, timers)
   static const TextStyle data = TextStyle(
     fontFamily: fontFamilyMono,
     fontSize: 14,

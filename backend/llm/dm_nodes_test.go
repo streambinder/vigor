@@ -391,7 +391,7 @@ func TestMuscleTargetingNodeDecision(t *testing.T) {
 		nil, nil,
 		map[string]int{"back": 12, "chest": 10, "legs": 14},
 		pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{VolumeModifier: 1, IntensityModifier: 1},
-		pipeline.HistoryAnalysis{}, "", false, NodeKnowledge{}, NewKnowledgeTracker(), nil,
+		pipeline.HistoryAnalysis{}, "", false, NodeKnowledge{}, NewKnowledgeTracker(), nil, nil,
 	)
 	if err != nil {
 		t.Fatalf("runMuscleTargetingNode: %v", err)
@@ -1196,7 +1196,7 @@ func TestMuscleTargetingNodeWhyQuestions(t *testing.T) {
 			pipeline.ConstraintExtraction{ContraindicatedPatterns: []string{"overhead press"}},
 			pipeline.HealthAssessment{VolumeModifier: 0.8, IntensityModifier: 0.9, Rationale: "tired"},
 			pipeline.HistoryAnalysis{AvoidExercises: []string{"squat"}, RecentIssue: `session "Leg Day" was rated bad`},
-			"build strength", false, NodeKnowledge{}, NewKnowledgeTracker(), nil,
+			"build strength", false, NodeKnowledge{}, NewKnowledgeTracker(), nil, nil,
 		)
 		if err != nil {
 			t.Fatalf("runMuscleTargetingNode: %v", err)
@@ -1242,7 +1242,7 @@ func TestMuscleTargetingNodeWhyQuestions(t *testing.T) {
 			nil, nil,
 			map[string]int{"back": 12, "chest": 10, "legs": 14},
 			pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{VolumeModifier: 1, IntensityModifier: 1},
-			pipeline.HistoryAnalysis{}, "", false, NodeKnowledge{}, NewKnowledgeTracker(), nil,
+			pipeline.HistoryAnalysis{}, "", false, NodeKnowledge{}, NewKnowledgeTracker(), nil, nil,
 		)
 		if err != nil {
 			t.Fatalf("runMuscleTargetingNode: %v", err)

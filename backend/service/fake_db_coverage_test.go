@@ -30,11 +30,6 @@ func TestProficiencyAggregatesOnFakeDB(t *testing.T) {
 		t.Fatalf("GetAverageProficiencies = %v, %v", avg, err)
 	}
 
-	cal, err := GetProficiencyCalibration(fakeDBOwnerID)
-	if err != nil || cal["quads"] != 2 {
-		t.Fatalf("GetProficiencyCalibration = %v, %v", cal, err)
-	}
-
 	complete, err := GetTrainingsCompleteCount(fakeDBOwnerID)
 	if err != nil || complete != 2 {
 		t.Fatalf("GetTrainingsCompleteCount = %d, %v", complete, err)
@@ -45,8 +40,7 @@ func TestProficiencyAggregatesOnFakeDB(t *testing.T) {
 	}
 }
 
-// TestProgressOnFakeDB covers the proficiency percentage clamps, which
-// need real proficiency values from GetProficiencies.
+// TestProgressOnFakeDB covers the progress counts on the fake store.
 func TestProgressOnFakeDB(t *testing.T) {
 	db := setupCoverageDB(t)
 	_ = db
@@ -59,15 +53,8 @@ func TestProgressOnFakeDB(t *testing.T) {
 	if progress.Trainings != 2 || progress.TrainingsPartnered != 2 {
 		t.Fatalf("progress counts = %d, %d", progress.Trainings, progress.TrainingsPartnered)
 	}
-	quads, ok := progress.MuscleProficiency["quads"]
-	if !ok {
-		t.Fatal("quads progress missing")
-	}
-	// decayed proficiency (just under 60) over the catalog max (60 for
-	// deadlift is glutes; quads max is squat at 50) clamps at 100, and
-	// calibration 2/2 clamps at 100 too
-	if quads.Proficiency != 100 || quads.Calibration != 100 {
-		t.Fatalf("quads progress = %+v", quads)
+	if _, ok := progress.Muscles["quads"]; !ok {
+		t.Fatal("quads muscle impact missing")
 	}
 }
 
