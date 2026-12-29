@@ -20,5 +20,6 @@
   "difficulty": 40,
   "is_mobility": false,
   "mode": "reps",
-  "aliases": ["Sled Lying Squat"]
+  "aliases": ["Sled Lying Squat"],
+  "patterns": ["deep-knee-flexion"]
 }

@@ -28,5 +28,8 @@
   ],
   "difficulty": 30,
   "is_mobility": false,
-  "mode": "duration"
+  "mode": "duration",
+  "patterns": [
+    "wrist-weight-bearing"
+  ]
 }

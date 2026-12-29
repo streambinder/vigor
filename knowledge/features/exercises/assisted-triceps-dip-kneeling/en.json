@@ -19,5 +19,6 @@
   "difficulty": 15,
   "is_mobility": false,
   "mode": "reps",
-  "aliases": ["Assisted Triceps Dip (Kneeling)"]
+  "aliases": ["Assisted Triceps Dip (Kneeling)"],
+  "patterns": ["kneeling-pressure"]
 }

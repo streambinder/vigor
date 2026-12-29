@@ -27,5 +27,9 @@
   ],
   "difficulty": 35,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "patterns": [
+    "kneeling-pressure",
+    "wrist-weight-bearing"
+  ]
 }

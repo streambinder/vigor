@@ -27,5 +27,8 @@
   ],
   "difficulty": 75,
   "is_mobility": false,
-  "mode": "either"
+  "mode": "either",
+  "patterns": [
+    "running-impact"
+  ]
 }

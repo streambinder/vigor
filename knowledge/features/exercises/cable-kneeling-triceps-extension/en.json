@@ -27,5 +27,8 @@
   ],
   "difficulty": 20,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "patterns": [
+    "kneeling-pressure"
+  ]
 }

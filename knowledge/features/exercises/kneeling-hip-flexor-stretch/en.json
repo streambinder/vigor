@@ -24,5 +24,8 @@
   ],
   "difficulty": 30,
   "is_mobility": true,
-  "mode": "duration"
+  "mode": "duration",
+  "patterns": [
+    "kneeling-pressure"
+  ]
 }

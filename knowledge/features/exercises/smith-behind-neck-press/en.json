@@ -33,5 +33,8 @@
   ],
   "difficulty": 35,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "patterns": [
+    "neck-loading"
+  ]
 }

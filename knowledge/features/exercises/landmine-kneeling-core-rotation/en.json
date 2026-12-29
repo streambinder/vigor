@@ -28,5 +28,5 @@
   "difficulty": 40,
   "is_mobility": false,
   "mode": "either",
-  "patterns": ["loaded-rotation"]
+  "patterns": ["kneeling-pressure", "loaded-rotation"]
 }

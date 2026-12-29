@@ -28,6 +28,7 @@
   "is_mobility": false,
   "mode": "reps",
   "patterns": [
-    "overhead-pressing"
+    "overhead-pressing",
+    "wrist-weight-bearing"
   ]
 }

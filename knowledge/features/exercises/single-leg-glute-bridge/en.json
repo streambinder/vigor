@@ -28,5 +28,8 @@
   ],
   "difficulty": 35,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "patterns": [
+    "single-leg-balance"
+  ]
 }

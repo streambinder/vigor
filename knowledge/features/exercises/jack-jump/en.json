@@ -20,5 +20,6 @@
   "difficulty": 50,
   "is_mobility": false,
   "mode": "reps",
-  "aliases": ["Jumping Jack"]
+  "aliases": ["Jumping Jack"],
+  "patterns": ["high-impact-jumping"]
 }

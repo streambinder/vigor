@@ -19,5 +19,6 @@
   "difficulty": 50,
   "is_mobility": false,
   "mode": "reps",
-  "aliases": ["Prone Medicine Ball Close Grip Push Up"]
+  "aliases": ["Prone Medicine Ball Close Grip Push Up"],
+  "patterns": ["wrist-weight-bearing"]
 }

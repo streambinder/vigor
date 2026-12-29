@@ -21,5 +21,6 @@
   "difficulty": 35,
   "is_mobility": false,
   "mode": "reps",
-  "aliases": ["Lever Alternate Leg Press"]
+  "aliases": ["Lever Alternate Leg Press"],
+  "patterns": ["deep-knee-flexion"]
 }

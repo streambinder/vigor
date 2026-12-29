@@ -29,5 +29,8 @@
   ],
   "difficulty": 15,
   "is_mobility": true,
-  "mode": "duration"
+  "mode": "duration",
+  "patterns": [
+    "deep-knee-flexion"
+  ]
 }

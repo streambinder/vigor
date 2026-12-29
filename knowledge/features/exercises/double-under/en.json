@@ -32,5 +32,8 @@
   ],
   "difficulty": 70,
   "is_mobility": false,
-  "mode": "either"
+  "mode": "either",
+  "patterns": [
+    "high-impact-jumping"
+  ]
 }

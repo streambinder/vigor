@@ -19,5 +19,6 @@
   "difficulty": 50,
   "is_mobility": false,
   "mode": "reps",
-  "aliases": ["Clapping Push Up"]
+  "aliases": ["Clapping Push Up"],
+  "patterns": ["wrist-weight-bearing"]
 }

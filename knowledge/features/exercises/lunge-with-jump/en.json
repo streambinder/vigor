@@ -32,5 +32,9 @@
   ],
   "difficulty": 50,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "patterns": [
+    "deep-knee-flexion",
+    "high-impact-jumping"
+  ]
 }

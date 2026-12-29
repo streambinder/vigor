@@ -22,5 +22,5 @@
   "is_mobility": false,
   "mode": "reps",
   "aliases": ["Lever Kneeling Twist"],
-  "patterns": ["loaded-rotation"]
+  "patterns": ["kneeling-pressure", "loaded-rotation"]
 }
