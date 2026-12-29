@@ -380,11 +380,16 @@ func TestCompletionPayloadShape(t *testing.T) {
 	if len(pain) != 1 || pain[0] != "shoulders" {
 		t.Errorf("joint pain: %v", pain)
 	}
-	// Slider-only arrives with the challenge already withheld; no
+	// Slider-only arrives with the challenge already withheld;
+	// challenge-only arrives with the slider already withheld; no
 	// submission empties every channel.
 	exec.MuscleChallenge = nil
 	if _, _, challenge, _ := completionPayload(served, exec, true); len(challenge) != 0 {
 		t.Errorf("slider-only challenge: %v", challenge)
+	}
+	exec.ActivityFeedback = nil
+	if feedback, _, _, _ := completionPayload(served, exec, true); len(feedback) != 0 {
+		t.Errorf("challenge-only slider: %v", feedback)
 	}
 	feedback, actuals, challenge, pain = completionPayload(served, exec, false)
 	if len(feedback) != 0 || len(actuals) != 0 || len(challenge) != 0 || len(pain) != 0 {

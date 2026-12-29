@@ -21,7 +21,7 @@ type Manifest struct {
 	Actor   string `json:"actor"`
 	Vigor   string `json:"vigor"`
 	// Feedback is the feedback variant the run submitted: both
-	// channels, or the explicit slider-only variant.
+	// channels, or an explicit single-channel variant.
 	Feedback       string  `json:"feedback"`
 	Seed           int64   `json:"seed"`
 	StartDate      string  `json:"start_date"`

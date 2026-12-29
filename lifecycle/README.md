@@ -48,11 +48,15 @@ retention window. Never point a run at production data.
 
 Feedback submits both channels the app collects, the per-exercise
 slider and the per-muscle challenge. The explicit slider-only
-variant withholds the muscle challenge:
+variant withholds the muscle challenge; the explicit
+challenge-only variant withholds the per-exercise slider, so
+served work stays unrated:
 
 ```sh
 go run ./cmd/lifecycle -profile experienced-hypertrophy-posture \
   -length 1m -seed 42 -feedback slider-only
+go run ./cmd/lifecycle -profile experienced-hypertrophy-posture \
+  -length 1m -seed 42 -feedback challenge-only
 ```
 
 Engine proof without provisioned models, explicitly labelled in
