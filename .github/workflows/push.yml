@@ -72,11 +72,13 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       # Master pushes always run the full pipeline, except
-      # knowledge: the knowledge image rebuilds only when the
-      # knowledge features change, on branch and master pushes
-      # alike, or on a manual workflow dispatch. A merge that
-      # touches no feature keeps the current image instead of
-      # re-embedding the catalog.
+      # knowledge: the knowledge image embeds the catalog only
+      # on master, when the knowledge features change or on a
+      # manual workflow dispatch. Branch pushes that touch the
+      # features build the image stages that need no embedding
+      # and spend nothing. A merge that touches no feature
+      # keeps the current image instead of re-embedding the
+      # catalog.
       go: ${{ steps.filter.outputs.go == 'true' || github.ref == 'refs/heads/master' }}
       app: ${{ steps.filter.outputs.app == 'true' || github.ref == 'refs/heads/master' }}
       knowledge: ${{ steps.filter.outputs.knowledge == 'true' || github.event_name == 'workflow_dispatch' }}
@@ -540,30 +542,33 @@ jobs:
         with:
           persist-credentials: false
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
-      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
+      # Embedding the catalog costs paid API calls, so the full
+      # image builds only on master (push or manual dispatch).
+      # Branch pushes build the stages that need no embedding
+      # and push nothing: loader validation runs in go-test,
+      # and no branch image exists to promote by mistake.
+      - name: Build knowledge stages without embedding (branch)
+        if: github.ref != 'refs/heads/master'
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+        env:
+          DOCKER_BUILD_RECORD_RETENTION_DAYS: 7
+        with:
+          context: .
+          file: knowledge/Dockerfile
+          target: animations-builder
+          platforms: ${{ env.DOCKER_PLATFORMS }}
+          cache-from: type=gha,scope=knowledge
+          cache-to: type=gha,scope=knowledge,mode=max
+          push: false
+      - if: github.ref == 'refs/heads/master'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
         with:
           registry: ghcr.io
           username: ${{ github.repository_owner }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Set docker tags (knowledge)
-        id: tags-knowledge
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          REF: ${{ github.ref }}
-          REPOSITORY: ${{ github.repository }}
-          SHA: ${{ github.sha }}
-        run: |
-          if [ "$EVENT_NAME" = "push" ] && [ "$REF" = "refs/heads/master" ]; then
-            {
-              echo "tags<<EOF"
-              echo "ghcr.io/$REPOSITORY/knowledge:latest"
-              echo "ghcr.io/$REPOSITORY/knowledge:$SHA"
-              echo "EOF"
-            } >> "$GITHUB_OUTPUT"
-          else
-            echo "tags=ghcr.io/$REPOSITORY/knowledge:$SHA" >> "$GITHUB_OUTPUT"
-          fi
-      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+      - name: Build and push knowledge image with embedding (master)
+        if: github.ref == 'refs/heads/master'
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
         env:
           DOCKER_BUILD_RECORD_RETENTION_DAYS: 7
         with:
@@ -572,7 +577,9 @@ jobs:
           platforms: ${{ env.DOCKER_PLATFORMS }}
           cache-from: type=gha,scope=knowledge
           cache-to: type=gha,scope=knowledge,mode=max
-          tags: ${{ steps.tags-knowledge.outputs.tags }}
+          tags: |
+            ghcr.io/${{ github.repository }}/knowledge:latest
+            ghcr.io/${{ github.repository }}/knowledge:${{ github.sha }}
           push: true
           build-args: |
             OPENROUTER_EMBEDDING_MODELS=google/gemini-embedding-001
