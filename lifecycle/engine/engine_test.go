@@ -105,9 +105,10 @@ func TestBudgetCoverageAndCooldown(t *testing.T) {
 	}
 }
 
-// Feedback variants (cycle 051): both channels by default, the
-// explicit slider-only variant withholds the muscle challenge, and
-// sessions evidence persists the served structure.
+// Feedback variants (cycles 051/053): both channels by default,
+// the explicit slider-only variant withholds the muscle challenge,
+// the explicit challenge-only variant withholds the per-exercise
+// slider, and sessions evidence persists the served structure.
 func TestRunFeedbackVariants(t *testing.T) {
 	profile, _ := profiles.ByID("experienced-hypertrophy-posture")
 	profile.FeedbackCompleteness = 1
@@ -155,7 +156,17 @@ func TestRunFeedbackVariants(t *testing.T) {
 	if fake.LastExecution.MuscleChallenge != nil {
 		t.Errorf("slider-only: challenge submitted: %v", fake.LastExecution.MuscleChallenge)
 	}
-	if _, _, err := run("challenge-only"); err == nil {
+	fake, _, err = run(engine.FeedbackChallengeOnly)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if fake.LastExecution.ActivityFeedback != nil {
+		t.Errorf("challenge-only: slider submitted: %v", fake.LastExecution.ActivityFeedback)
+	}
+	if len(fake.LastExecution.MuscleChallenge) == 0 {
+		t.Errorf("challenge-only: muscle challenge withheld")
+	}
+	if _, _, err := run("bogus"); err == nil {
 		t.Fatal("expected unknown feedback variant error")
 	}
 }

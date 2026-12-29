@@ -67,10 +67,13 @@ type Served struct {
 
 // Feedback variants a run can submit. Both channels is the app
 // behaviour and the default; slider-only withholds the per-muscle
-// challenge and submits the per-exercise slider alone.
+// challenge and submits the per-exercise slider alone;
+// challenge-only withholds the per-exercise slider and submits
+// the per-muscle challenge alone.
 const (
-	FeedbackBoth       = "both"
-	FeedbackSliderOnly = "slider-only"
+	FeedbackBoth          = "both"
+	FeedbackSliderOnly    = "slider-only"
+	FeedbackChallengeOnly = "challenge-only"
 )
 
 // ErrGeneration marks a retryable generation failure: Vigor could
@@ -112,7 +115,8 @@ type Config struct {
 	CodeSHA     string
 	FeaturesDir string
 	// Feedback selects the feedback variant: FeedbackBoth (the
-	// default when empty) or FeedbackSliderOnly.
+	// default when empty), FeedbackSliderOnly, or
+	// FeedbackChallengeOnly.
 	Feedback string
 }
 
@@ -138,8 +142,8 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 	if cfg.Feedback == "" {
 		cfg.Feedback = FeedbackBoth
 	}
-	if cfg.Feedback != FeedbackBoth && cfg.Feedback != FeedbackSliderOnly {
-		return report.Manifest{}, fmt.Errorf("unknown feedback variant %q: use both or slider-only", cfg.Feedback)
+	if cfg.Feedback != FeedbackBoth && cfg.Feedback != FeedbackSliderOnly && cfg.Feedback != FeedbackChallengeOnly {
+		return report.Manifest{}, fmt.Errorf("unknown feedback variant %q: use both, slider-only, or challenge-only", cfg.Feedback)
 	}
 	loc, err := time.LoadLocation(cfg.Profile.Timezone)
 	if err != nil {
@@ -335,6 +339,13 @@ func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, da
 		// challenge stays home. The oracle still measures the
 		// latent challenge the athlete felt.
 		submitted.MuscleChallenge = nil
+	}
+	if cfg.Feedback == FeedbackChallengeOnly {
+		// The explicit variant: the muscle challenge rides, the
+		// per-exercise slider stays home, so served work stays
+		// unrated. The oracle still measures the latent slider
+		// the athlete felt.
+		submitted.ActivityFeedback = nil
 	}
 	if err := cfg.Adapter.Complete(served, submitted, intention.Comment, submit); err != nil {
 		return 0, fmt.Errorf("complete day %d: %w", dayIndex, err)
