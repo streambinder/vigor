@@ -21,18 +21,18 @@ The identity bridges the gap between the app’s rigorous backend (RAG, vector e
 ### 2.1 The Naming Strategy
 
 - **Name:** **Vigor**
-- **The Technical Bridge:** In the app’s backend, the AI analyzes "patterns" (Movement Families) and "forms" (Vector Embeddings) to calibrate the user.
+- **The Technical Bridge:** In the app’s backend, the AI analyzes "patterns" (Movement Families) and "forms" (Vector Embeddings) to read the user’s capacity.
 - **The Promise:** By practicing with Vigor (the AI’s plan), the user masters the form.
 
 ### 2.2 Aesthetic Philosophy
 
 The design system is grounded in four specific Japanese principles:
 
-1. **Kanso (Radical Simplicity):** Eliminate visual clutter. If a pixel doesn't convey data (proficiency, heat, time), remove it.
+1. **Kanso (Radical Simplicity):** Eliminate visual clutter. If a pixel doesn't convey data (heat, time), remove it.
 
 2. **Fukinsei (Intentional Asymmetry):** The UI avoids rigid, equal grids. Important elements (e.g., a recovering muscle group) take up more visual weight organically.
 
-3. **Kintsugi (Golden Repair):** The metaphor for hypertrophy. We break muscle fibers to rebuild them stronger. High-proficiency stats are rendered in gold.
+3. **Kintsugi (Golden Repair):** The metaphor for hypertrophy. We break muscle fibers to rebuild them stronger. Achievements are rendered in gold.
 
 4. **Seijaku (Stillness in Motion):** The interface is calm. No flashing lights, confetti, or erratic animations.
 
@@ -44,11 +44,11 @@ The design system is grounded in four specific Japanese principles:
 
 The logo combines the organic _Enso_ (Zen circle) with the precision of vector geometry.
 
-- **The Shape:** An open brush-stroke circle. The gap represents _Fukinsei_—the idea that the work is never finished; there is always room for calibration.
+- **The Shape:** An open brush-stroke circle. The gap represents _Fukinsei_—the idea that the work is never finished; there is always room to grow.
 
 - **The Construction:** The "brush stroke" is actually constructed of distinct vector nodes, representing the **11 Movement Families**.
 
-- **Dynamic Behavior:** In the app, the stroke weight thickens based on the user's "Calibration Confidence." A new user sees a thin line; a veteran sees a bold, solid mark.
+- **Dynamic Behavior:** In the app, the stroke weight thickens with the user's recorded training history. A new user sees a thin line; a veteran sees a bold, solid mark.
 
 ### 3.2 Color Palette: "Elements & Heat"
 
@@ -59,7 +59,7 @@ We avoid artificial neons. The palette is derived from natural materials and the
 | **Sumi Ink**        | `#0F1115`    | Background        | Deep charcoal (OLED optimized).                             |
 | **Washi Paper**     | `#F2F0EB`    | Text / Light Mode | Off-white, natural texture feel.                            |
 | **Stone**           | `#888C94`    | Secondary Text    | Inactive elements, history.                                 |
-| **Gold (Kintsugi)** | `#D4AF37`    | Achievements      | High proficiency, personal records.                         |
+| **Gold (Kintsugi)** | `#D4AF37`    | Achievements      | Personal records, completion.                               |
 | **Indigo Dye**      | `#2B4C5D`    | Data: Cool        | Fully recovered, low intensity.                             |
 | **Persimmon**       | `#E65D38`    | Data: Warm        | Active muscle, building heat.                               |
 | **Crimson**         | `#8F1D21`    | Data: Hot         | Overload, high stress, need recovery.                       |
@@ -80,7 +80,7 @@ A pairing that balances the AI's calculation with the human's reading experience
   - _Vibe:_ Invisible, highly legible on small screens.
 
 - **Data & Code:** **JetBrains Mono**
-  - _Role:_ Calibration scores, Rep counts, Timers, RAG confidence intervals.
+  - _Role:_ Load targets, Rep counts, Timers, RAG confidence intervals.
 
   - _Vibe:_ Reminds the user that a machine is calculating this.
 
@@ -90,11 +90,12 @@ A pairing that balances the AI's calculation with the human's reading experience
 
 ### 4.1 Data Visualization: The "Decay" Model
 
-Most apps only show progress going up. VIGOR visualizes the reality of **Proficiency Decay** (the 30-day half-life).
+Most apps only show progress going up. VIGOR visualizes muscle heat
+decaying after training.
 
-- **The Ink Fill:** Movement Family icons act as vessels. Training fills them with "Ink."
+- **The Heat:** Muscle groups warm with recent work on the muscle map.
 
-- **The Fade:** Over 30 days of inactivity, the ink desaturates and lowers to the 30% floor.
+- **The Fade:** Heat decays over the following days back to resting.
 
 - **Psychology:** This visually enforces the "Use it or lose it" scientific principle without shaming the user.
 
@@ -106,7 +107,7 @@ Using the principle of _Fukinsei_ (Asymmetry):
 
 - If **Leg Recovery** is critical today (high muscle heat), that card expands to take up 50% of the screen.
 
-- If **Calibration** is low, the "Test Yourself" card becomes the focal point.
+- If every group is **resting**, the next-session card becomes the focal point.
 
 ### 4.3 Motion: "Liquid Feedback"
 
@@ -132,13 +133,12 @@ The AI is not a cheerleader. It does not use exclamation points. It is an object
 
 We redefine fitness terms to align with the engineering-meets-biology backend.
 
-| **Standard Term**        | **Vigor Term**  | **Rationale**                                                    |
-| ------------------------ | --------------- | ---------------------------------------------------------------- |
-| **Workout**              | **Session**     | Implies technical practice, not just sweating.                   |
-| **Soreness**             | **Heat**        | Connects to the specific "3-day half-life" logic.                |
-| **Level / Rank**         | **Calibration** | Emphasizes accuracy over status hierarchy.                       |
-| **Injury / Restriction** | **Constraint**  | "Constraints" are engineering variables to solve, not negatives. |
-| **Personal Best**        | **Capacity**    | Focuses on current capability, not past glory.                   |
+| **Standard Term**        | **Vigor Term** | **Rationale**                                                    |
+| ------------------------ | -------------- | ---------------------------------------------------------------- |
+| **Workout**              | **Session**    | Implies technical practice, not just sweating.                   |
+| **Soreness**             | **Heat**       | Connects to the specific "3-day half-life" logic.                |
+| **Injury / Restriction** | **Constraint** | "Constraints" are engineering variables to solve, not negatives. |
+| **Personal Best**        | **Capacity**   | Focuses on current capability, not past glory.                   |
 
 ### 5.3 Dialogue Examples
 

@@ -6,7 +6,6 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../design/tokens.dart';
 import '../generated/app_localizations.dart';
-import '../models/muscle_progress.dart';
 import '../models/muscle_impact.dart';
 import '../models/weekly_target.dart';
 import '../models/week_progress.dart';
@@ -360,17 +359,12 @@ class _HomePageState extends State<HomePage> with AppEventSubscriber<HomePage>, 
       return _buildEmptyState(l10n);
     }
 
-    final muscleProficiency = ProgressService.parseMuscleProficiency(_progress!.muscleProficiency);
     final muscles = ProgressService.parseMuscles(_progress!.muscles);
     final trainings = _progress!.trainings;
 
     if (trainings == 0) {
       return _buildWelcomeState(l10n);
     }
-
-    // check if any muscle is still under 100% calibration
-    final isCalibrating = muscleProficiency.values.any((mp) => mp.calibration < 100.0);
-    context.read<ServiceLocator>().updateCalibrationFromProgress(muscleProficiency);
 
     final sections = <Widget>[
       // hero stats — readiness glows on the counter circle itself
@@ -383,12 +377,6 @@ class _HomePageState extends State<HomePage> with AppEventSubscriber<HomePage>, 
         Padding(
           padding: const EdgeInsets.only(bottom: VigorSpacing.lg),
           child: _buildPendingFeedbackCard(l10n),
-        ),
-      // calibration card — only during calibration phase
-      if (isCalibrating)
-        Padding(
-          padding: const EdgeInsets.only(bottom: VigorSpacing.lg),
-          child: _buildCalibrationCard(l10n, muscleProficiency),
         ),
       // health onboarding card — post-first-training, non-blocking
       if (_shouldShowHealthOnboarding())
@@ -415,11 +403,6 @@ class _HomePageState extends State<HomePage> with AppEventSubscriber<HomePage>, 
       Padding(
         padding: const EdgeInsets.only(bottom: VigorSpacing.lg),
         child: _buildMuscleMapSection(context, l10n, muscles),
-      ),
-      // capabilities section
-      Padding(
-        padding: const EdgeInsets.only(bottom: VigorSpacing.lg),
-        child: _buildCapabilitiesSection(l10n, muscleProficiency),
       ),
     ];
 
@@ -776,7 +759,6 @@ class _HomePageState extends State<HomePage> with AppEventSubscriber<HomePage>, 
                     ),
                     // readiness badge - top right; the well-done badge
                     // shows even before readiness lands
-                    // (no calibration badge: the dedicated calibration card covers it)
                     if (readiness != null || trainedToday)
                       Positioned(
                         top: glowPad + 8,
@@ -824,71 +806,6 @@ class _HomePageState extends State<HomePage> with AppEventSubscriber<HomePage>, 
             },
           );
         },
-      ),
-    );
-  }
-
-  Widget _buildCalibrationCard(AppLocalizations l10n, Map<String, MuscleProgress> muscles) {
-    final total = muscles.length;
-    final calibrated = muscles.values.where((mp) => mp.calibration >= 100.0).length;
-    final fraction = total == 0 ? 0.0 : (calibrated / total).clamp(0.0, 1.0);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            const Icon(Icons.tune, color: VigorColors.stone, size: 24),
-            const SizedBox(width: VigorSpacing.sm),
-            Text(
-              l10n.calibration,
-              style: VigorTypography.headline.copyWith(
-                fontSize: 18,
-                color: VigorColors.textPrimary(context),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: VigorSpacing.sm),
-        AdaptiveCard(
-          onTap: () => _showCalibrationModal(context, l10n, muscles),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                l10n.calibrationDescription,
-                style: VigorTypography.caption.copyWith(
-                  color: VigorColors.textSecondary(context),
-                ),
-              ),
-              const SizedBox(height: VigorSpacing.sm),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(4),
-                child: ExpressiveLinearProgress(
-                  value: fraction,
-                  minHeight: 8,
-                  backgroundColor: Theme.of(context).brightness == Brightness.dark
-                      ? Colors.white.withValues(alpha: 0.1)
-                      : VigorColors.stone.withValues(alpha: 0.2),
-                  color: VigorColors.indigoAdaptive(context),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  void _showCalibrationModal(BuildContext context, AppLocalizations l10n, Map<String, MuscleProgress> muscles) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (context) => _CalibrationModal(
-        l10n: l10n,
-        muscles: muscles,
       ),
     );
   }
@@ -987,32 +904,6 @@ class _HomePageState extends State<HomePage> with AppEventSubscriber<HomePage>, 
           style: VigorTypography.caption.copyWith(
             color: VigorColors.textSecondary(context),
           ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildCapabilitiesSection(AppLocalizations l10n, Map<String, MuscleProgress> muscles) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            const Icon(Icons.show_chart, color: VigorColors.stone, size: 24),
-            const SizedBox(width: VigorSpacing.sm),
-            Text(
-              l10n.capabilities,
-              style: VigorTypography.headline.copyWith(
-                fontSize: 18,
-                color: VigorColors.textPrimary(context),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: VigorSpacing.sm),
-        AdaptiveCard(
-          padding: VigorSpacing.paddingMd,
-          child: MuscleProgressWidget(muscles: muscles),
         ),
       ],
     );
@@ -1303,7 +1194,7 @@ class _HomePageState extends State<HomePage> with AppEventSubscriber<HomePage>, 
         _buildInfoCard(
           icon: Icons.trending_up,
           title: 'Track Progress',
-          description: 'Monitor your capabilities across muscle groups as you train',
+          description: 'Monitor your training across muscle groups as you train',
         ),
         const SizedBox(height: VigorSpacing.md),
         _buildInfoCard(
@@ -1363,188 +1254,6 @@ class _HomePageState extends State<HomePage> with AppEventSubscriber<HomePage>, 
       ),
     );
   }
-}
-
-/// Modal for calibration details
-class _CalibrationModal extends StatelessWidget {
-  final AppLocalizations l10n;
-  final Map<String, MuscleProgress> muscles;
-
-  const _CalibrationModal({
-    required this.l10n,
-    required this.muscles,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final total = muscles.length;
-    final calibrated = muscles.values.where((mp) => mp.calibration >= 100.0).length;
-    final overallCalibration = total == 0 ? 0.0 : calibrated / total * 100.0;
-
-    return Container(
-      margin: const EdgeInsets.all(VigorSpacing.md),
-      decoration: BoxDecoration(
-        color: VigorColors.surface(context),
-        borderRadius: VigorRadius.radiusLg,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // header
-          Padding(
-            padding: VigorSpacing.paddingMd,
-            child: Row(
-              children: [
-                Icon(Icons.tune, color: VigorColors.indigoAdaptive(context), size: 24),
-                const SizedBox(width: VigorSpacing.sm),
-                Text(
-                  l10n.calibration,
-                  style: VigorTypography.headline.copyWith(
-                    color: VigorColors.textPrimary(context),
-                  ),
-                ),
-                const Spacer(),
-                GestureDetector(
-                  onTap: () => Navigator.pop(context),
-                  child: const Icon(Icons.close, color: VigorColors.stone, size: 24),
-                ),
-              ],
-            ),
-          ),
-          Divider(height: 1, color: VigorColors.border(context)),
-          // description
-          Padding(
-            padding: VigorSpacing.paddingMd,
-            child: Text(
-              l10n.calibrationDescription,
-              style: VigorTypography.body.copyWith(
-                color: VigorColors.textSecondary(context),
-              ),
-            ),
-          ),
-          // overall progress bar with Global label
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: VigorSpacing.md),
-            child: Row(
-              children: [
-                SizedBox(
-                  width: 80,
-                  child: Text(
-                    l10n.calibrationGlobal,
-                    style: VigorTypography.caption.copyWith(
-                      color: VigorColors.textSecondary(context),
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: _buildProgressBar(context, overallCalibration, isDark),
-                ),
-                const SizedBox(width: 8),
-                SizedBox(
-                  width: 44,
-                  child: Text(
-                    '$calibrated/$total',
-                    textAlign: TextAlign.right,
-                    style: VigorTypography.data.copyWith(
-                      color: VigorColors.textPrimary(context),
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: VigorSpacing.md),
-          Divider(height: 1, color: VigorColors.border(context)),
-          const SizedBox(height: VigorSpacing.md),
-          // per-muscle bars
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: VigorSpacing.md),
-            child: Column(
-              children: _buildMuscleBars(context, isDark),
-            ),
-          ),
-          const SizedBox(height: VigorSpacing.lg),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildProgressBar(BuildContext context, double value, bool isDark) {
-    return Stack(
-      children: [
-        Container(
-          height: 8,
-          decoration: BoxDecoration(
-            color: isDark ? Colors.white.withValues(alpha: 0.1) : VigorColors.stone.withValues(alpha: 0.2),
-            borderRadius: BorderRadius.circular(4),
-          ),
-        ),
-        FractionallySizedBox(
-          widthFactor: value / 100,
-          child: Container(
-            height: 8,
-            decoration: BoxDecoration(
-              color: VigorColors.indigoAdaptive(context),
-              borderRadius: BorderRadius.circular(4),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  List<Widget> _buildMuscleBars(BuildContext context, bool isDark) {
-    final sortedMuscles = KnowledgeLabels.muscleDisplayOrder
-        .where((m) => muscles.containsKey(m))
-        .map((m) => MapEntry(m, muscles[m]!))
-        .toList();
-
-    // add any muscles not in the predefined order
-    for (final entry in muscles.entries) {
-      if (!KnowledgeLabels.muscleDisplayOrder.contains(entry.key)) {
-        sortedMuscles.add(entry);
-      }
-    }
-
-    return sortedMuscles.map((entry) {
-      final label = KnowledgeLabels.muscleLabel(entry.key, l10n);
-      final cal = entry.value.calibration.clamp(0.0, 100.0);
-
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 80,
-              child: Text(
-                label,
-                style: VigorTypography.caption.copyWith(
-                  color: VigorColors.textSecondary(context),
-                ),
-              ),
-            ),
-            Expanded(
-              child: _buildProgressBar(context, cal, isDark),
-            ),
-            const SizedBox(width: 8),
-            SizedBox(
-              width: 36,
-              child: Text(
-                cal > 0 ? '${cal.toInt()}%' : '–',
-                textAlign: TextAlign.right,
-                style: VigorTypography.data.copyWith(
-                  color: VigorColors.textSecondary(context),
-                ),
-              ),
-            ),
-          ],
-        ),
-      );
-    }).toList();
-  }
-
 }
 
 /// Modal for weekly target details
@@ -2154,7 +1863,7 @@ String? _bpmChip(double? deviationBpm) {
   return rounded > 0 ? '+$rounded bpm' : '$rounded bpm';
 }
 
-/// Modal for readiness details, sibling of [_CalibrationModal]
+/// Modal for readiness details
 class _ReadinessModal extends StatelessWidget {
   final AppLocalizations l10n;
   final int score;

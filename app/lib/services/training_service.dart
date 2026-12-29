@@ -14,8 +14,8 @@ import 'authenticated_api_service.dart';
 import 'secure_storage_service.dart';
 
 /// Thrown when the backend reports a generation failure via an SSE error event.
-/// [retryable] is false for deterministic client-side rejections (e.g. the
-/// calibration gate) that would fail identically on every retry.
+/// [retryable] is false for deterministic client-side rejections
+/// that would fail identically on every retry.
 class TrainingGenerationException implements Exception {
   final String message;
   final bool retryable;
@@ -169,8 +169,7 @@ class TrainingService {
     if (goals != null && goals.isNotEmpty) body['goals'] = goals;
     if (muscles != null && muscles.isNotEmpty) body['muscles'] = muscles;
     // still-sore declaration (cycle 025): feedback, not a tuning
-    // parameter, so it rides even during calibration; absent when
-    // the user selected nothing
+    // parameter; absent when the user selected nothing
     if (stillSoreMuscles != null && stillSoreMuscles.isNotEmpty) {
       body['stillSoreMuscles'] = stillSoreMuscles;
     }
@@ -237,8 +236,8 @@ class TrainingService {
           return ApiResponse.error('generation_in_progress', generationInProgressStatusCode);
         }
         if (!e.retryable) {
-          // deterministic rejection (e.g. calibration gate): fail fast
-          // instead of pointlessly retrying
+          // deterministic rejection: fail fast instead of
+          // pointlessly retrying
           AppLogger.error('[TrainingService] Non-retryable error: ${e.message}');
           return ApiResponse.error(e.message, 422);
         }

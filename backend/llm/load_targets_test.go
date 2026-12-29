@@ -153,7 +153,7 @@ func TestShippedLoadKnowledge(t *testing.T) {
 			}
 			if !strings.Contains(row.Description, "LOAD RULES:") ||
 				!strings.Contains(row.Description, "[LOAD TARGETS]") ||
-				!strings.Contains(row.Description, "calibration") {
+				!strings.Contains(row.Description, "prior target") {
 				t.Errorf("%s description does not state load rules", row.ID)
 			}
 		} else if strings.Contains(row.Description, "LOAD RULES:") {
@@ -294,7 +294,7 @@ func TestLoadStepPercentUnder25Kg(t *testing.T) {
 	}
 }
 
-// A new exercise gets a calibration prior: from a similar
+// A new exercise gets a first-session prior: from a similar
 // performed exercise scaled by the declared fraction, else a
 // declared fraction of bodyweight by class. Without either,
 // no target is invented.
@@ -320,12 +320,12 @@ func TestLoadTargetNewExercisePrior(t *testing.T) {
 	targets := extractLoadTargets(selected, catalog, anchors,
 		classes, strengthLoadRules(), 80)
 	row := targetFor(t, targets, "machine-row")
-	if row.Kind != "calibration" || row.WeightKg != 28 || row.Reps != 6 {
-		t.Fatalf("row prior = %+v, want calibration 28kg x6", row)
+	if row.Kind != "prior" || row.WeightKg != 28 || row.Reps != 6 {
+		t.Fatalf("row prior = %+v, want prior 28kg x6", row)
 	}
 	curl := targetFor(t, targets, "dumbbell-curl")
-	if curl.Kind != "calibration" || curl.WeightKg != 6.5 {
-		t.Fatalf("curl prior = %+v, want calibration 6.5kg", curl)
+	if curl.Kind != "prior" || curl.WeightKg != 6.5 {
+		t.Fatalf("curl prior = %+v, want prior 6.5kg", curl)
 	}
 
 	// a similar performed exercise prices the prior instead:
@@ -348,8 +348,8 @@ func TestLoadTargetNewExercisePrior(t *testing.T) {
 		catalog, anchors, classes, strengthLoadRules(), 80)
 	fly := targetFor(t, targets, "machine-fly")
 	// medium isolation prior fraction 0.8 of 25kg
-	if fly.Kind != "calibration" || fly.WeightKg != 20 || fly.Reps != 6 {
-		t.Fatalf("fly prior = %+v, want calibration 20kg x6", fly)
+	if fly.Kind != "prior" || fly.WeightKg != 20 || fly.Reps != 6 {
+		t.Fatalf("fly prior = %+v, want prior 20kg x6", fly)
 	}
 
 	// no bodyweight and no similar anchor: no invented target

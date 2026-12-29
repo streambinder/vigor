@@ -182,7 +182,7 @@ func TestPlanCRUDAndGeneration(t *testing.T) {
 			t.Fatalf("seed exercise: %v", err)
 		}
 	}
-	// no muscle catalog rows reads as calibrated
+	// the muscle catalog stays empty for this fixture
 	if err := database.Knowledge.Exec("DELETE FROM muscles").Error; err != nil {
 		t.Fatalf("clear muscles: %v", err)
 	}

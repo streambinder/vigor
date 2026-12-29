@@ -274,42 +274,24 @@ func TestModifierFiltersCoverage(t *testing.T) {
 	}
 }
 
-func TestCalibrationGatesCoverage(t *testing.T) {
+// TestGenerateTrainingFreshUserUngated pins cycle 044: a user with
+// no proficiency record generates with every tuning surface open —
+// prompt, methodology, goals, muscles and the warmup/cooldown skip
+// all ride the first generation.
+func TestGenerateTrainingFreshUserUngated(t *testing.T) {
 	db := setupCoverageDB(t)
-	userID := seedCoverageUser(t, db, "cal@example.com", "")
-	calibrating, err := isUserCalibrating(userID)
-	if err != nil || !calibrating {
-		t.Fatalf("isUserCalibrating fresh user = %v, %v", calibrating, err)
+	useFakeKnowledge(t)
+	userID := seedCoverageUser(t, db, "fresh@example.com", `{"goals":["build-strength"]}`)
+
+	training, err := GenerateTraining(context.Background(), userID, 30, nil, "",
+		"a gentle strength session", nil, true, "strength",
+		[]string{"build-strength"}, []string{"quads"}, nil, "", nil,
+		false, false, []byte("raw request"), time.UTC, nil)
+	if err != nil {
+		t.Fatalf("fresh user generation must not be gated: %v", err)
 	}
-	if isCalibrating(map[string]int{"quads": 2}, []model.Muscle{{ID: "quads"}}) {
-		t.Fatal("threshold met must not be calibrating")
-	}
-	if !isCalibrating(map[string]int{}, []model.Muscle{{ID: "quads"}}) {
-		t.Fatal("empty calibration must be calibrating")
-	}
-	if !calibrationGenerationAllowed(false, nil, "", "", "", nil, nil, false, "", nil) {
-		t.Fatal("pure auto generation must be allowed")
-	}
-	if calibrationGenerationAllowed(true, nil, "", "", "", nil, nil, false, "", nil) {
-		t.Fatal("analyze must be blocked")
-	}
-	if calibrationGenerationAllowed(false, nil, "", "", "strength", nil, nil, false, "", nil) {
-		t.Fatal("methodology must be blocked")
-	}
-	if calibrationGenerationAllowed(false, nil, "", "prompt", "", nil, nil, false, "", nil) {
-		t.Fatal("prompt must be blocked")
-	}
-	if calibrationGenerationAllowed(false, nil, "", "", "", []string{"g"}, nil, false, "", nil) {
-		t.Fatal("goals must be blocked")
-	}
-	if calibrationGenerationAllowed(false, nil, "", "", "", nil, []string{"quads"}, false, "", nil) {
-		t.Fatal("muscles must be blocked")
-	}
-	if calibrationGenerationAllowed(false, nil, "", "", "", nil, nil, true, "", nil) {
-		t.Fatal("skip warmup must be blocked")
-	}
-	if !calibrationGenerationAllowed(false, []string{"dumbbell"}, "gym-id", "", "", nil, nil, false, "", nil) {
-		t.Fatal("gym and equipment tuning must be allowed")
+	if training.ID == uuid.Nil || len(training.Routines) == 0 {
+		t.Fatalf("training = %+v", training)
 	}
 	_ = db
 }
@@ -318,10 +300,6 @@ func TestGenerateTrainingValidationCoverage(t *testing.T) {
 	db := setupCoverageDB(t)
 	userID := seedCoverageUser(t, db, "gen@example.com", `{"goals":["build-strength"]}`)
 
-	// fresh users are calibrating: anything beyond Auto is rejected
-	if _, err := GenerateTraining(context.Background(), userID, 30, nil, "", "a prompt", nil, false, "", nil, nil, nil, "", nil, false, false, nil, time.UTC, nil); !errors.Is(err, ErrCalibrationAutoOnly) {
-		t.Fatalf("calibration gate err = %v", err)
-	}
 	if _, err := GenerateTraining(context.Background(), userID, 0, nil, "", "", nil, false, "", nil, nil, nil, "", nil, false, false, nil, time.UTC, nil); !errors.Is(err, ErrDurationRequired) {
 		t.Fatalf("duration required err = %v", err)
 	}
@@ -335,9 +313,8 @@ func TestGenerateTrainingValidationCoverage(t *testing.T) {
 	for i := range longPrompt {
 		longPrompt[i] = 'x'
 	}
-	if _, err := GenerateTraining(context.Background(), userID, 30, nil, "", string(longPrompt), nil, false, "", nil, nil, nil, "", nil, false, false, nil, time.UTC, nil); !errors.Is(err, ErrCalibrationAutoOnly) {
-		// calibration rejects the analyze request before the length check
-		t.Fatalf("long prompt during calibration err = %v", err)
+	if _, err := GenerateTraining(context.Background(), userID, 30, nil, "", string(longPrompt), nil, false, "", nil, nil, nil, "", nil, false, false, nil, time.UTC, nil); !errors.Is(err, ErrPromptTooLong) {
+		t.Fatalf("long prompt err = %v", err)
 	}
 	if _, err := GenerateTraining(context.Background(), uuid.New(), 30, nil, "", "", nil, false, "", nil, nil, nil, "", nil, false, false, nil, time.UTC, nil); !errors.Is(err, ErrUserNotFound) {
 		t.Fatalf("unknown user err = %v", err)
@@ -365,13 +342,7 @@ func TestGenerateTrainingValidationCoverage(t *testing.T) {
 
 func TestGenerateTrainingPromptFetchCoverage(t *testing.T) {
 	db := setupCoverageDB(t)
-	// a fully calibrated user so the analyze path is not gated
 	userID := seedCoverageUser(t, db, "prompt@example.com", "")
-	for _, muscle := range []string{"quads", "glutes", "chest", "back", "core", "shoulders", "arms"} {
-		for i := 0; i < CalibrationThreshold; i++ {
-			insertProficiency(t, db, userID, uuid.New(), muscle, 10, time.Now())
-		}
-	}
 	// the prompt links an unreachable article: the fetch failure is fatal
 	_, err := GenerateTraining(context.Background(), userID, 30, nil, "", "follow https://example.invalid/article please", nil, false, "", nil, nil, nil, "", nil, false, false, nil, time.UTC, nil)
 	if !errors.Is(err, ErrFetchResource) {

@@ -1040,40 +1040,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get noProgressYet => 'Завершите тренировки, чтобы увидеть прогресс';
 
   @override
-  String get calibration => 'Калибровка';
-
-  @override
-  String get calibrationAutoOnlyHint =>
-      'Во время калибровки доступна только автоматическая генерация тренировок — вы по-прежнему можете добавить партнёра, изменить длительность или выбрать зал и оборудование';
-
-  @override
-  String get calibrationGlobal => 'Общий';
-
-  @override
-  String get calibrationNeeded =>
-      'Завершите первую тренировку, чтобы Vigor откалибровал рекомендации под ваш уровень';
-
-  @override
-  String get calibrationDescription =>
-      'Во время калибровки платформа собирает данные из ваших отзывов, чтобы сделать первоначальную оценку вашего физического состояния и уровня';
-
-  @override
-  String get calibrationInProgress =>
-      'Ваши тренировки становятся умнее с каждым занятием';
-
-  @override
-  String get calibrationTrainingNote =>
-      'Эта тренировка может не полностью соответствовать вашим целям — система ещё изучает ваш уровень и отдаёт приоритет разнообразию движений для построения полного профиля';
-
-  @override
-  String calibrationMusclesLearned(int calibrated, int total) {
-    return '$calibrated/$total групп мышц откалибровано';
-  }
-
-  @override
-  String get capabilities => 'Возможности';
-
-  @override
   String get muscleHeatMap => 'Тепловая карта мышц';
 
   @override
@@ -2258,10 +2224,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get refinePromptHint =>
       'например, Замени приседания подтягиваниями, сделай короче';
-
-  @override
-  String get aiUnavailableDuringCalibration =>
-      'Пока недоступно — функции ИИ разблокируются после завершения калибровки';
 
   @override
   String get failedToRefineTraining => 'Не удалось доработать тренировку';

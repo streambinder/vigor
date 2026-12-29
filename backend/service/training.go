@@ -68,7 +68,6 @@ var (
 	ErrCritiqueRequired         = errors.New("critique is required")
 	ErrTrainingAlreadyCompleted = errors.New("training already completed")
 	ErrFetchResource            = errors.New("could not fetch linked resource")
-	ErrCalibrationAutoOnly      = errors.New("non-Auto training generation is blocked during calibration")
 	ErrInvalidMuscleFeedback    = model.ErrInvalidMuscleFeedback
 	ErrInvalidExerciseType      = errors.New("unknown training type")
 	ErrInvalidExerciseFlag      = errors.New("unknown training flag")
@@ -265,51 +264,6 @@ func injectElementExercises(pool, catalog []model.Exercise, equipmentIDs []strin
 	return pool
 }
 
-// GenerateTraining creates a new training for a user.
-// onProgress is called after each DAG node completes (may be nil).
-// isUserCalibrating reports whether any of the user's muscle groups is
-// still below the calibration threshold.
-func isUserCalibrating(userID uuid.UUID) (bool, error) {
-	calibration, err := GetProficiencyCalibration(userID)
-	if err != nil {
-		return false, err
-	}
-	var allMuscles []model.Muscle
-	if err := database.Knowledge.Find(&allMuscles).Error; err != nil {
-		return false, err
-	}
-	return isCalibrating(calibration, allMuscles), nil
-}
-
-// isCalibrating reports whether any muscle group is below the calibration
-// threshold.
-func isCalibrating(calibration map[string]int, muscles []model.Muscle) bool {
-	for _, muscle := range muscles {
-		if calibration[muscle.ID] < CalibrationThreshold {
-			return true
-		}
-	}
-	return false
-}
-
-// calibrationGenerationAllowed reports whether a generation request is
-// allowed during calibration: only Auto generation (no prompt analysis, no
-// explicit methodology) carrying at most partner, duration and gym/equipment
-// tuning.
-func calibrationGenerationAllowed(analyze bool, equipment []string, gymID, prompt, methodology string, goals, muscles []string, skipWarmupCooldown bool, exerciseType string, flags []string) bool {
-	if analyze || strings.TrimSpace(methodology) != "" {
-		return false
-	}
-	// gym and custom equipment are allowed during calibration: only the
-	// remaining tuning parameters are gated.
-	return strings.TrimSpace(prompt) == "" &&
-		len(goals) == 0 &&
-		len(muscles) == 0 &&
-		!skipWarmupCooldown &&
-		strings.TrimSpace(exerciseType) == "" &&
-		len(flags) == 0
-}
-
 // validateExerciseType rejects an unknown training Type. Only the
 // empty string means no preference.
 func validateExerciseType(exerciseType string) error {
@@ -361,8 +315,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 	generationStart := time.Now()
 	// the still-sore declaration (cycle 025) validates before any
 	// expensive work: an unknown muscle group is a client error.
-	// It is feedback, not a tuning parameter, so calibration
-	// generation accepts it like any other generation.
+	// It is feedback, not a tuning parameter.
 	stillSore, err := model.NormalizeMuscleList(stillSoreMuscles)
 	if err != nil {
 		return nil, err
@@ -373,22 +326,11 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 	// authoritative
 	analyze := strings.TrimSpace(prompt) != ""
 
-	// during calibration only Auto generation is allowed, restricted to
-	// partner, duration and gym/equipment tuning: reject anything else before
-	// any expensive work (article fetch, LLM derivation, retrieval) happens.
-	calibrating, err := isUserCalibrating(userID)
-	if err != nil {
-		return nil, err
-	}
-	if calibrating && !calibrationGenerationAllowed(analyze, equipment, gymID, prompt, methodology, goals, muscles, skipWarmupCooldown, exerciseType, flags) {
-		return nil, ErrCalibrationAutoOnly
-	}
-
 	// the selected gym loads before derivation: its stored prompt
 	// composes server-side after the request part (cycle 022,
 	// Q-001), ranked below it. The per-generation opt-out (Q-004)
-	// and calibration (Q-008) suppress the gym part; partner
-	// generation composes the owner's gym prompt once.
+	// suppresses the gym part; partner generation composes the
+	// owner's gym prompt once.
 	var gym *model.Gym
 	if gymID != "" {
 		gymUUID, err := uuid.Parse(gymID)
@@ -400,7 +342,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		}
 	}
 	gymPrompt := ""
-	if gym != nil && !disableGymPrompt && !calibrating {
+	if gym != nil && !disableGymPrompt {
 		gymPrompt = strings.TrimSpace(gym.Prompt)
 	}
 	if gymPrompt != "" {
@@ -411,14 +353,14 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 	// server-side into the request part, ahead of today's custom
 	// prompt, at the rank it always held inside the request text.
 	// The modal check opts out per generation, like the gym
-	// prompt check; calibration suppresses it, and partner
-	// generation composes the owner's sticky prompt once.
+	// prompt check; partner generation composes the owner's
+	// sticky prompt once.
 	var requestorProfile model.Profile
 	if err := database.DB.First(&requestorProfile, "user_id = ?", userID).Error; err != nil {
 		return nil, ErrUserNotFound
 	}
 	stickyPrompt := ""
-	if !disableDefaultPrompt && !calibrating {
+	if !disableDefaultPrompt {
 		stickyPrompt = strings.TrimSpace(requestorProfile.Prompt)
 	}
 	if stickyPrompt != "" {
@@ -593,30 +535,6 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		return nil, err
 	}
 
-	// when methodology is auto, compute calibration gaps to guide LLM toward uncalibrated muscles
-	var calibrationGaps map[string]int
-	if methodology == "" {
-		calibration, err := GetProficiencyCalibration(userID)
-		if err != nil {
-			return nil, err
-		}
-		var allMuscles []model.Muscle
-		if err := database.Knowledge.Find(&allMuscles).Error; err != nil {
-			return nil, err
-		}
-		calibrationGaps = make(map[string]int)
-		for _, muscle := range allMuscles {
-			count := calibration[muscle.ID]
-			if count < CalibrationThreshold {
-				calibrationGaps[muscle.ID] = count
-			}
-		}
-		// nothing to nudge if fully calibrated
-		if len(calibrationGaps) == 0 {
-			calibrationGaps = nil
-		}
-	}
-
 	methodologyData, err := rag.RetrieveMethodology(methodology)
 	if err != nil {
 		return nil, err
@@ -712,7 +630,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 				return nil, &TypeUnavailableError{Requested: exerciseType, Available: availableIDs}
 			}
 		}
-		workExercises, err = rag.RetrieveWorkExercises(profiles, effectiveGoals, equipmentIDs, proficiencies, proficiencyMargin, methodologyData, muscles, exerciseType, flags, prompt, allFavoriteExercises, recentExerciseIDs, calibrationGaps, duration)
+		workExercises, err = rag.RetrieveWorkExercises(profiles, effectiveGoals, equipmentIDs, proficiencies, proficiencyMargin, methodologyData, muscles, exerciseType, flags, prompt, allFavoriteExercises, recentExerciseIDs, duration)
 	}
 	if err != nil {
 		return nil, err
@@ -925,7 +843,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 	// declared load classes (cycle 037): a read failure or an
 	// empty table fails loud (cycle 041). Degrading to zero
 	// targets in silence serves invented loads that look
-	// calibrated; the knowledge state is broken, not optional.
+	// priced; the knowledge state is broken, not optional.
 	var loadClasses []model.LoadClass
 	if err := database.Knowledge.Find(&loadClasses).Error; err != nil {
 		return nil, fmt.Errorf("load class resolution: %w", err)
@@ -964,7 +882,6 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		ValidTypes:           knowledge.Types,
 		ValidFlags:           knowledge.Flags,
 		SkipWarmupCooldown:   skipWarmupCooldown,
-		CalibrationGaps:      calibrationGaps,
 		HealthSnapshot:       healthSnapshot,
 		RecentHR:             recentHR,
 		RecentExerciseIDs:    recentExerciseIDs,

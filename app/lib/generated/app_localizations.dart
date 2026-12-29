@@ -2028,60 +2028,6 @@ abstract class AppLocalizations {
   /// **'Complete trainings to see your progress'**
   String get noProgressYet;
 
-  /// No description provided for @calibration.
-  ///
-  /// In en, this message translates to:
-  /// **'Calibration'**
-  String get calibration;
-
-  /// No description provided for @calibrationAutoOnlyHint.
-  ///
-  /// In en, this message translates to:
-  /// **'During calibration, only Auto training generation is available — you can still add a partner, change the duration, or pick your gym and equipment'**
-  String get calibrationAutoOnlyHint;
-
-  /// No description provided for @calibrationGlobal.
-  ///
-  /// In en, this message translates to:
-  /// **'Global'**
-  String get calibrationGlobal;
-
-  /// No description provided for @calibrationNeeded.
-  ///
-  /// In en, this message translates to:
-  /// **'Complete your first training for Vigor to calibrate recommendations to your level'**
-  String get calibrationNeeded;
-
-  /// No description provided for @calibrationDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'During calibration, the platform collects data from your feedback to make an initial assessment of your fitness level'**
-  String get calibrationDescription;
-
-  /// No description provided for @calibrationInProgress.
-  ///
-  /// In en, this message translates to:
-  /// **'Your trainings are getting smarter with each session'**
-  String get calibrationInProgress;
-
-  /// No description provided for @calibrationTrainingNote.
-  ///
-  /// In en, this message translates to:
-  /// **'This training may not fully match your goals — the system is still learning your fitness level and prioritizing movement variety to build a complete profile'**
-  String get calibrationTrainingNote;
-
-  /// No description provided for @calibrationMusclesLearned.
-  ///
-  /// In en, this message translates to:
-  /// **'{calibrated}/{total} muscle groups calibrated'**
-  String calibrationMusclesLearned(int calibrated, int total);
-
-  /// No description provided for @capabilities.
-  ///
-  /// In en, this message translates to:
-  /// **'Capabilities'**
-  String get capabilities;
-
   /// No description provided for @muscleHeatMap.
   ///
   /// In en, this message translates to:
@@ -4319,12 +4265,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'e.g., Replace the squats with pull-ups, make it shorter'**
   String get refinePromptHint;
-
-  /// No description provided for @aiUnavailableDuringCalibration.
-  ///
-  /// In en, this message translates to:
-  /// **'Not available yet — AI features unlock once calibration is complete'**
-  String get aiUnavailableDuringCalibration;
 
   /// No description provided for @failedToRefineTraining.
   ///

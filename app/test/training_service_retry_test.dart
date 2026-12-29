@@ -13,7 +13,7 @@ void main() {
 
   test('deterministic rejections are not retried', () {
     expect(
-      TrainingService.isRetryableErrorCode('calibration_auto_only'),
+      TrainingService.isRetryableErrorCode('invalid_exercise_type'),
       isFalse,
     );
     expect(TrainingService.isRetryableErrorCode('some_future_code'), isFalse);
@@ -28,13 +28,10 @@ void main() {
 
   test('non-retryable exception carries its message', () {
     const e = TrainingGenerationException(
-      'non-Auto training generation is blocked during calibration',
+      'invalid exercise type',
       retryable: false,
     );
     expect(e.retryable, isFalse);
-    expect(
-      e.message,
-      'non-Auto training generation is blocked during calibration',
-    );
+    expect(e.message, 'invalid exercise type');
   });
 }

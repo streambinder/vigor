@@ -28,7 +28,6 @@ func TestTrainingErrorHelpersDirect(t *testing.T) {
 		{service.ErrMalformedTraining, "malformed_training", "malformed generated training"},
 		{service.ErrDurationRequired, "", "duration is required"},
 		{service.ErrDurationOutOfRange, "", "duration must be between 10 and 180 minutes"},
-		{service.ErrCalibrationAutoOnly, "calibration_auto_only", "non-Auto training generation is blocked during calibration"},
 		{errors.New("boom"), "", "boom"},
 	}
 	for _, tc := range cases {
@@ -329,25 +328,14 @@ func TestTrainingDefaultErrorBranches(t *testing.T) {
 		expectStatus(t, status, http.StatusBadRequest, body)
 	})
 	t.Run("shuffle", func(t *testing.T) {
-		db, auth, _, _, activityID := setupMode(t, "", "", false)
-		// seed full calibration: two distinct trainings per muscle
-		// group, so the shuffle passes the calibration gate and
-		// reaches the alternatives query, whose array-index syntax
-		// sqlite rejects with a raw error
-		var userID string
-		if err := db.Raw("SELECT user_id FROM activities a JOIN blocks b ON b.id = a.block_id JOIN routines r ON r.id = b.routine_id JOIN trainings t ON t.id = r.training_id WHERE a.id = ?", activityID).Scan(&userID).Error; err != nil {
-			t.Fatal(err)
-		}
-		for _, muscle := range []string{"quads", "glutes", "chest", "back", "core", "shoulders", "arms"} {
-			for i := 0; i < 2; i++ {
-				if err := db.Exec(`INSERT INTO proficiencies (user_id, training_id, muscle, value, created_at)
-					VALUES (?, ?, ?, 5, CURRENT_TIMESTAMP)`, userID, uuid.NewString(), muscle).Error; err != nil {
-					t.Fatal(err)
-				}
-			}
-		}
+		_, auth, _, _, activityID := setupMode(t, "", "", false)
+		// the shuffle reaches the alternatives query ungated; the
+		// seeded catalog holds no alternative, so it answers 404
+		// (some sqlite builds reject the array-index syntax raw)
 		status, body := doReq(t, app, http.MethodPost, "/activity/shuffle/"+activityID, nil, auth)
-		expectStatus(t, status, http.StatusInternalServerError, body)
+		if status != http.StatusNotFound && status != http.StatusInternalServerError {
+			t.Fatalf("shuffle status = %d, want 404 or 500 (body: %s)", status, body)
+		}
 	})
 	t.Run("flow delete", func(t *testing.T) {
 		db := setupHandlerDB(t)

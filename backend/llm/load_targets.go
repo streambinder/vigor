@@ -219,9 +219,8 @@ func extractLoadTargets(
 				-class.DecreasePercent, class.RoundingKg)
 		default:
 			// new exercise: prior from a similar performed
-			// exercise, else the declared bodyweight fraction;
-			// either way a calibration session.
-			target.Kind = "calibration"
+			// exercise, else the declared bodyweight fraction.
+			target.Kind = "prior"
 			if prior, ok := similarPriorWeight(
 				ex, byExercise, catalog, class); ok {
 				target.WeightKg = prior

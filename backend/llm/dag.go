@@ -477,6 +477,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 				ctx, req.Muscles, req.Goals, muscleCoverage(req.WorkExercises),
 				constraintResult, healthResult, historyResult, req.UserPrompt,
 				explicitProgram, req.Knowledge, tracker, feedback.rest,
+				feedback.capacity,
 			)
 			progress(pipeline.StepTargetMuscles)
 		}()
@@ -525,8 +526,8 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 
 	// the selection budget on the chosen methodology's pace, and the
 	// coverage reservation booked against it (cycle 021, R2/R9):
-	// Jev primaries, user muscles, calibration gaps, coverage to the
-	// soft threshold, pattern slots. Explicit programs transcribe
+	// Jev primaries, user muscles, coverage to the soft
+	// threshold, pattern slots. Explicit programs transcribe
 	// their source and book nothing.
 	selectionBudget := pricedSlotBudget(workDuration, resolvedMethodology.GetWork().SlotPace)
 	slotCount := selectionBudget.count()
@@ -536,17 +537,23 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	targeted := len(req.Muscles) > 0 && len(req.Muscles) < len(sevenGroups)
 	var reservationPlan []pipeline.ReservationRecord
 	if !explicitProgram {
+		// the capacity derivation already counted the weekly
+		// series on the same boundary; partner generation
+		// derives no capacity and counts here as before.
+		weeklySeries := feedback.weeklySeries
+		if weeklySeries == nil {
+			weeklySeries = weeklyFractionalSeries(req.RecentTrainings,
+				recentCatalogOrPool(req), req.RecentFeedback, time.Now())
+		}
 		reservationPlan = planReservation(reservationInput{
 			targeting:       targetingResult,
 			userMuscles:     req.Muscles,
-			calibrationGaps: req.CalibrationGaps,
 			durationMinutes: workDuration,
 			targeted:        targeted,
 			slotCount:       slotCount,
-			weeklySeries: weeklyFractionalSeries(req.RecentTrainings,
-				recentCatalogOrPool(req), req.RecentFeedback, time.Now()),
-			restMuscles: feedback.rest,
-			emphasis:    feedback.emphasis,
+			weeklySeries:    weeklySeries,
+			restMuscles:     feedback.rest,
+			emphasis:        feedback.emphasis,
 		})
 	}
 
@@ -642,30 +649,6 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		enforceExplicitPins(&exerciseResult, req.PinnedExercises,
 			effectivePatterns, historyResult.AvoidExercises)
 	}
-
-	// deterministic calibration: guarantee gap-muscle coverage by construction.
-	// the work pool is built per muscle with quotas, so gap muscles always have
-	// candidates; this only appends the ones the work selection missed.
-	calibrationGaps := req.CalibrationGaps
-	if len(feedback.rest) > 0 && len(calibrationGaps) > 0 {
-		// a rested muscle is exempt from calibration coverage too:
-		// rest outranks the gap nudge for this session
-		calibrationGaps = make(map[string]int, len(req.CalibrationGaps))
-		for muscle, count := range req.CalibrationGaps {
-			if !feedback.rest[muscle] {
-				calibrationGaps[muscle] = count
-			}
-		}
-	}
-	exerciseResult, injectedCoverage := ensureMuscleCoverage(
-		exerciseResult,
-		calibrationGaps,
-		req.WorkExercises,
-		req.RecentExerciseIDs,
-		explicitProgram,
-		constraintResult.ContraindicatedPatterns,
-		historyResult.AvoidExercises, resolution.unchosenIDs(),
-	)
 
 	// deterministic targeting coverage: a muscle the user requested and
 	// the targeting node made primary must not lose every exercise to
@@ -817,12 +800,9 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		normalizeBlockActivityOrder(&loadResult, exerciseResult)
 	}
 
-	// the load node is an LLM and may drop injected exercises when building
-	// routines; deterministically re-add any gap muscle left without a work
-	// activity so calibration completes by construction.
-	loadResult = enforceMuscleCoverage(loadResult, injectedCoverage, workByID, exerciseModes)
-
-	// the same survival guarantee holds for the targeted substitutes
+	// the load node is an LLM and may drop injected exercises when
+	// building routines; the survival guarantee holds for the targeted
+	// substitutes
 	// injected at selection time: the load node must not drop the only
 	// exercise that trains a requested primary muscle.
 	loadResult = enforceMuscleCoverage(loadResult, injectedTargeted, workByID, exerciseModes)
@@ -966,25 +946,18 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 			work.MinCompoundRestSeconds, work.RestStepSeconds, exercisesByID)
 	}
 
-	// copy-facing targeting: a muscle with forced calibration coverage is
-	// trained by construction, so it must not reach the copy node as a
-	// muscle to rest. The persisted targeting step keeps the original.
-	copyTargeting := reconcileTargetingForCopy(targetingResult, injectedCoverage)
+	copyTargeting := targetingResult
 	// copy-facing selection: the same staleness reaches the copy node
 	// through the selection's excluded list — an injected exercise
 	// listed as set aside, or an exclusion blaming a muscle the
 	// program trains by construction. The persisted selection keeps
 	// the original; only the creative node sees the reconciled view.
-	injectedAll := make(map[string]string, len(injectedCoverage)+len(injectedTargeted))
-	for muscle, exerciseID := range injectedCoverage {
-		injectedAll[muscle] = exerciseID
-	}
+	injectedAll := make(map[string]string, len(injectedTargeted))
 	for muscle, exerciseID := range injectedTargeted {
 		injectedAll[muscle] = exerciseID
 	}
 	copyExercises := filterSelectionToLoadForCopy(
 		reconcileSelectionForCopy(exerciseResult, injectedAll, exercisesByID), loadResult)
-	calibrationCoverage := sortedCalibrationCoverage(injectedCoverage)
 	uncoveredMuscles := uncoveredPrimaryMuscles(targetingResult, loadResult, workByID)
 	// the copy focus names only primaries the program covers
 	// (cycle 041); the uncovered list still reaches the copy
@@ -1074,6 +1047,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		pickStep:               nodes[pipeline.StepPickType],
 		strategy:               strategyResult,
 		targetingStep:          nodes[pipeline.StepTargetMuscles],
+		capacity:               feedback.capacity,
 		feedbackReasons:        feedbackReasons,
 		readinessApplied:       readinessDetail != "",
 	})
@@ -1094,7 +1068,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 
 	creativeResult, creativeStep, err := runCreativeNode(
 		ctx, language, strategyResult, copyTargeting, copyExercises, historyResult, copyConstraints,
-		loadResult, healthResult, derivedSummary, calibrationCoverage, uncoveredMuscles,
+		loadResult, healthResult, derivedSummary, uncoveredMuscles,
 		cautionMovements, userConditionsText(req.Profiles), whyTrail, req.RetryFeedback,
 		tracker.usedKnowledge().Render(NodeFactCaps[pipeline.StepWriteCopy]),
 		readinessDetail != "",
@@ -3278,6 +3252,9 @@ var muscleEmphasisLevels = strings.Split(dmprompt.MuscleEmphasisLevels(), "\n")
 // resolvePrimaryMuscles. A still-sore rested muscle (cycle 025)
 // gets no Jev vote at all: its score is capped below the avoid
 // threshold by rule and it rests, whatever the state would score.
+// The capacity state (cycle 044) renders into the judged state
+// when derived; it informs the vote and changes nothing
+// deterministic.
 func runMuscleTargetingNode(
 	ctx context.Context,
 	userMuscles []string,
@@ -3291,6 +3268,7 @@ func runMuscleTargetingNode(
 	knowledge NodeKnowledge,
 	tracker *KnowledgeTracker,
 	restMuscles map[string]bool,
+	capacity map[string]muscleCapacity,
 ) (pipeline.MuscleTargeting, model.ModelStep, error) {
 	if len(coverage) == 0 {
 		return pipeline.MuscleTargeting{}, model.NewDMStep(model.DMStep{}), fmt.Errorf("no trainable muscles in the exercise pool")
@@ -3319,7 +3297,8 @@ func runMuscleTargetingNode(
 	for _, goal := range goals {
 		tracker.injectContext(pipeline.StepTargetMuscles, "goal", goal.ID, goal.GetContext())
 	}
-	state := muscleTargetingState(userMuscles, goals, muscles, coverage, constraints, health, history, userPrompt,
+	state := muscleTargetingState(userMuscles, goals, muscles, coverage, constraints, health, history,
+		renderMuscleCapacity(muscles, capacity), userPrompt,
 		strings.Join(muscleContextLines, "\n"), RenderFacts(facts))
 	questions := make([]dm.Question, 0, len(muscles)+1)
 	for _, muscle := range muscles {
@@ -3337,7 +3316,7 @@ func runMuscleTargetingNode(
 	// state as the scores: it asks which factor drove the primary
 	// set most. With fewer than two factors present in the state
 	// there is nothing to choose between.
-	if whyOptions := targetingWhyOptions(userMuscles, goals, health, history, constraints); len(whyOptions) >= 2 {
+	if whyOptions := targetingWhyOptions(userMuscles, goals, health, history, constraints, capacity); len(whyOptions) >= 2 {
 		questions = append(questions, dm.Question{
 			ID:           "targeting:why",
 			Kind:         dm.KindChoice,
@@ -3499,7 +3478,7 @@ func runMuscleTargetingNode(
 // targetingWhyOptions builds the targeting why-question options from
 // the factors present in the targeting state. Each description names
 // the state text behind the factor.
-func targetingWhyOptions(userMuscles []string, goals []model.Goal, health pipeline.HealthAssessment, history pipeline.HistoryAnalysis, constraints pipeline.ConstraintExtraction) map[string]string {
+func targetingWhyOptions(userMuscles []string, goals []model.Goal, health pipeline.HealthAssessment, history pipeline.HistoryAnalysis, constraints pipeline.ConstraintExtraction, capacity map[string]muscleCapacity) map[string]string {
 	options := make(map[string]string)
 	if len(userMuscles) > 0 {
 		options["muscles"] = strings.Join(userMuscles, ", ")
@@ -3521,7 +3500,59 @@ func targetingWhyOptions(userMuscles []string, goals []model.Goal, health pipeli
 		parts := append(append([]string{}, constraints.ContraindicatedPatterns...), constraints.Accommodations...)
 		options["constraints"] = strings.Join(parts, ", ")
 	}
+	if detail := capacityWhyDetail(capacity); detail != "" {
+		options["capacity"] = detail
+	}
 	return options
+}
+
+// capacityWhyDetail names the groups carrying a capacity signal:
+// weekly work or a recorded recent load. An all-zero state is
+// no factor, so the why question never offers it.
+func capacityWhyDetail(capacity map[string]muscleCapacity) string {
+	var parts []string
+	for _, muscle := range sevenGroups {
+		entry, ok := capacity[muscle]
+		if !ok || entry.WeeklySets <= 0 && !entry.HasLoad {
+			continue
+		}
+		part := fmt.Sprintf("%s %.1f fractional sets last 7d", muscle, entry.WeeklySets)
+		if entry.HasLoad {
+			part += fmt.Sprintf(", %s load %.0fh ago", entry.Tier, entry.HoursAgo)
+		}
+		parts = append(parts, part)
+	}
+	return strings.Join(parts, "; ")
+}
+
+// renderMuscleCapacity renders the capacity state lines for the
+// trainable muscles, zeros included: an untouched group is the
+// emphasis signal, so its line renders too. Empty capacity
+// renders empty and the state section disappears.
+func renderMuscleCapacity(muscles []string, capacity map[string]muscleCapacity) string {
+	if len(capacity) == 0 {
+		return ""
+	}
+	lines := make([]string, 0, len(muscles))
+	for _, muscle := range muscles {
+		entry := capacity[muscle]
+		line := fmt.Sprintf("- %s: %.1f fractional sets in the last 7 days",
+			muscle, entry.WeeklySets)
+		if entry.HasLoad {
+			line += fmt.Sprintf("; %s load %.0fh ago (%.1f fractional sets)",
+				entry.Tier, entry.HoursAgo, entry.DrivingSets)
+		} else {
+			line += "; no recorded load in the last 72h"
+		}
+		if entry.Cautious {
+			line += "; cautious, load already lightened downstream"
+		}
+		if entry.Requested {
+			line += "; explicitly requested"
+		}
+		lines = append(lines, line)
+	}
+	return strings.Join(lines, "\n")
 }
 
 // muscleTargetingState renders the session facts the targeting scores
@@ -3534,12 +3565,13 @@ func muscleTargetingState(
 	constraints pipeline.ConstraintExtraction,
 	health pipeline.HealthAssessment,
 	history pipeline.HistoryAnalysis,
+	capacity string,
 	userPrompt string,
 	muscleContext string,
 	facts string,
 ) string {
 	return dmprompt.MuscleTargetingState(userMuscles, goals, muscles, coverage,
-		constraints, health, historyFacts(history), userPrompt, muscleContext, facts)
+		constraints, health, historyFacts(history), capacity, userPrompt, muscleContext, facts)
 }
 
 // targetingRationale renders the targeting outcome as the internal
@@ -4500,7 +4532,6 @@ func runCreativeNode(
 	loadResult pipeline.LoadProgramming,
 	health pipeline.HealthAssessment,
 	derivedSummary string,
-	calibrationCoverage []pipeline.CalibrationCoverage,
 	uncoveredMuscles []string,
 	cautionMovements []string,
 	conditions string,
@@ -4534,7 +4565,7 @@ func runCreativeNode(
 	p := model.LLMPrompt{
 		System: prompt.NodeCreativeSystem(language),
 		User: prompt.NodeCreativeUser(
-			strategy, targeting, exercises, copyHistory, constraints, loadResult, copyHealth, history.RecentNames, copyFacingDerivedSummary(derivedSummary), calibrationCoverage, uncoveredMuscles, cautionMovements, conditions, copyFacingWhyTrail(whyTrail), usedKnowledge,
+			strategy, targeting, exercises, copyHistory, constraints, loadResult, copyHealth, history.RecentNames, copyFacingDerivedSummary(derivedSummary), uncoveredMuscles, cautionMovements, conditions, copyFacingWhyTrail(whyTrail), usedKnowledge,
 		),
 	}
 

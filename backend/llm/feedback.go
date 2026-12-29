@@ -1,7 +1,8 @@
 package llm
 
 // Per-muscle feedback effects (cycle 025, P1f; load restraint
-// cycle 031). The signals are challenge per trained primary
+// cycle 031; capacity state cycle 044). The signals are
+// challenge per trained primary
 // muscle at completion, still-sore declared at generation start,
 // the joint-pain exception flag, and the derived recent-load
 // state. Every effect is deterministic code inside the fixed time
@@ -44,6 +45,13 @@ type muscleFeedback struct {
 	loadOverride []string
 	loadCautious []string
 	loadState    model.LoadState
+	// capacity is the per-muscle capacity state targeting
+	// judges (cycle 044): weekly fractional sets plus the
+	// driving recent load. Nil on the load-restraint boundary
+	// (partner generation, explicit program). weeklySeries is
+	// the same derivation the reservation books against.
+	capacity     map[string]muscleCapacity
+	weeklySeries map[string]float64
 	challenge    map[string]int  // latest fresh challenge value per muscle (0 or 2)
 	emphasis     map[string]int  // challenge-0 muscles to emphasize: 1 single, 2 twice running
 	jointPain    []string        // joint-pain groups of the latest completed session with feedback
@@ -55,6 +63,21 @@ type muscleFeedback struct {
 	// request, not avoided by the flag.
 	explicitProgram bool
 	targeted        bool
+}
+
+// muscleCapacity is one group's recorded state for targeting
+// (cycle 044): fractional sets in the last seven days and the
+// driving recent load, when one is recorded inside the load
+// window. It is stimulus headroom evidence, never capability:
+// proficiency stays in retrieval filtering.
+type muscleCapacity struct {
+	WeeklySets  float64
+	HasLoad     bool
+	Tier        model.LoadTier
+	HoursAgo    float64
+	DrivingSets float64
+	Cautious    bool
+	Requested   bool
 }
 
 // deriveMuscleFeedback reads the signals from the request: the
@@ -163,8 +186,11 @@ func deriveMuscleFeedback(req TrainingGenerationRequest, resolution elementResol
 		if req.HealthSnapshot != nil {
 			external = req.HealthSnapshot.ExternalWorkouts
 		}
-		fb.loadState = model.DeriveLoadState(time.Now(), req.RecentTrainings,
+		now := time.Now()
+		fb.loadState = model.DeriveLoadState(now, req.RecentTrainings,
 			req.RecentFeedback, req.RecentHR, catalog, external)
+		fb.weeklySeries = weeklyFractionalSeries(req.RecentTrainings,
+			catalog, req.RecentFeedback, now)
 		for muscle := range fb.loadState.RestGroups() {
 			if fb.explicit[muscle] {
 				fb.loadOverride = append(fb.loadOverride, muscle)
@@ -180,6 +206,25 @@ func deriveMuscleFeedback(req TrainingGenerationRequest, resolution elementResol
 			}
 		}
 		sort.Strings(fb.loadCautious)
+		cautious := make(map[string]bool, len(fb.loadCautious))
+		for _, muscle := range fb.loadCautious {
+			cautious[muscle] = true
+		}
+		fb.capacity = make(map[string]muscleCapacity, len(sevenGroups))
+		for _, muscle := range sevenGroups {
+			entry := muscleCapacity{
+				WeeklySets: fb.weeklySeries[muscle],
+				Cautious:   cautious[muscle],
+				Requested:  fb.explicit[muscle],
+			}
+			if group, ok := fb.loadState.Group(muscle); ok {
+				entry.HasLoad = true
+				entry.Tier = group.Tier
+				entry.HoursAgo = group.HoursAgo
+				entry.DrivingSets = group.FractionalSets
+			}
+			fb.capacity[muscle] = entry
+		}
 	}
 	loadCautiousSet := make(map[string]bool, len(fb.loadCautious))
 	for _, muscle := range fb.loadCautious {

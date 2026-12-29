@@ -137,7 +137,7 @@ func TestNodeLoadTargetsExact(t *testing.T) {
 		map[string]string{}, map[string]bool{}, map[string]int{},
 		[]pipeline.LoadTarget{{
 			ExerciseID: "machine-press", ClassID: "large_compound_machine",
-			Kind: "calibration", WeightKg: 28, Reps: 6,
+			Kind: "prior", WeightKg: 28, Reps: 6,
 		}},
 		"medium", "high",
 		nil, nil, "", "",
@@ -148,14 +148,14 @@ func TestNodeLoadTargetsExact(t *testing.T) {
 		model.CountRange{}, model.CountRange{},
 	)
 	if !strings.Contains(user,
-		"[LOAD TARGETS]\n- machine-press: weight_kg 28, reps 6 (calibration, class large_compound_machine)") {
+		"[LOAD TARGETS]\n- machine-press: weight_kg 28, reps 6 (prior, class large_compound_machine)") {
 		t.Fatalf("load user prompt misses exact target: %q", user)
 	}
 	system := NodeLoadSystem(
 		&model.Methodology{ID: "strength", Description: "strength"},
 		false, false, false)
 	if !strings.Contains(system, "never invent a different load") ||
-		!strings.Contains(system, "calibration") {
+		!strings.Contains(system, `"prior" target is a first-session load`) {
 		t.Fatalf("load system prompt misses target rules: %q", system)
 	}
 }

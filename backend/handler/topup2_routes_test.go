@@ -22,8 +22,9 @@ func TestTrainingErrorMappingsCoverage(t *testing.T) {
 		[]byte(`{"duration":30,"gym":"`+uuid.NewString()+`"}`), auth)
 	expectStatus(t, status, http.StatusNotFound, body)
 
-	// SSE: a prompted request from a calibrating user streams a
-	// calibration error event with its machine-readable code
+	// SSE: a prompted request from a fresh user runs ungated and
+	// streams its outcome; on the sqlite catalog the retrieval
+	// fails, so the stream carries an error event and no phase code
 	sseAuth := map[string]string{"Accept": "text/event-stream"}
 	for k, v := range auth {
 		sseAuth[k] = v
@@ -31,8 +32,9 @@ func TestTrainingErrorMappingsCoverage(t *testing.T) {
 	status, body = doReq(t, app, http.MethodPost, "/training",
 		[]byte(`{"duration":30,"prompt":"harder please"}`), sseAuth)
 	expectStatus(t, status, http.StatusOK, body)
-	if !strings.Contains(string(body), `"code":"calibration_auto_only"`) {
-		t.Fatalf("SSE calibration body = %s", body)
+	if !strings.Contains(string(body), "event: error") ||
+		strings.Contains(string(body), "calibration") {
+		t.Fatalf("SSE prompted body = %s", body)
 	}
 }
 

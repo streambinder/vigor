@@ -72,20 +72,8 @@ func TestErrorBranchesCoverage(t *testing.T) {
 	if _, err := GetPartneredTrainingsCount(userID); err == nil {
 		t.Fatal("partnered count on a bare store must fail")
 	}
-	if _, err := isUserCalibrating(userID); err == nil {
-		t.Fatal("calibration on a bare store must fail")
-	}
-
-	// calibration also fails when the muscle catalog is unreadable
-	db := setupCoverageDB(t)
-	seedCoverageUser(t, db, "calerr@example.com", "")
-	bareKnowledge(t)
-	owner := seedCoverageUser(t, db, "calerr2@example.com", "")
-	if _, err := isUserCalibrating(owner); err == nil {
-		t.Fatal("calibration without a muscle catalog must fail")
-	}
-
 	// prompt derivation fails on each unreadable catalog in turn
+	bareKnowledge(t)
 	if _, err := derivePromptParams(context.Background(), "prompt", "", nil, llm.DeclaredParams{}, nil); err == nil {
 		t.Fatal("derive without methodologies must fail")
 	}

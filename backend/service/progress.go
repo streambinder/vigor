@@ -13,22 +13,10 @@ import (
 const (
 	MuscleImpactDays     = 14  // 14 days for muscle heat
 	MuscleImpactHalfLife = 3.0 // days after which impact decays to 50%
-	CalibrationThreshold = 2   // distinct completed trainings needed for full calibration
 )
 
 // GetProgress computes the complete progress for a user.
 func GetProgress(userID uuid.UUID) (model.Progress, error) {
-	// load proficiencies (already decayed)
-	proficiencies, err := GetProficiencies(userID)
-	if err != nil {
-		return model.Progress{}, err
-	}
-
-	calibration, err := GetProficiencyCalibration(userID)
-	if err != nil {
-		return model.Progress{}, err
-	}
-
 	trainingsComplete, err := GetTrainingsCompleteCount(userID)
 	if err != nil {
 		return model.Progress{}, err
@@ -39,44 +27,18 @@ func GetProgress(userID uuid.UUID) (model.Progress, error) {
 		return model.Progress{}, err
 	}
 
-	// load exercises to get muscle max difficulties and muscle list
+	// load exercises to get the muscle list
 	var allExercises []model.Exercise
 	if err := database.Knowledge.Find(&allExercises).Error; err != nil {
 		return model.Progress{}, err
 	}
 
 	exerciseMap := exerciseMapWithMerges(allExercises)
-	muscleMaxes := make(map[string]int)
 	allMuscles := make(map[string]bool)
 
 	for i := range allExercises {
-		ex := &allExercises[i]
-		if len(ex.Muscles) > 0 && ex.Difficulty > muscleMaxes[ex.Muscles[0]] {
-			muscleMaxes[ex.Muscles[0]] = ex.Difficulty
-		}
-		for _, muscle := range ex.Muscles {
+		for _, muscle := range allExercises[i].Muscles {
 			allMuscles[muscle] = true
-		}
-	}
-
-	// build muscle progress from stored proficiencies
-	muscleProficiency := make(map[string]model.MuscleProgress)
-	for muscle, maxDifficulty := range muscleMaxes {
-		prof := proficiencies[muscle]
-		profPercent := (prof / float64(maxDifficulty)) * 100
-		if profPercent > 100 {
-			profPercent = 100
-		}
-
-		calCount := calibration[muscle]
-		calPercent := (float64(calCount) / float64(CalibrationThreshold)) * 100
-		if calPercent > 100 {
-			calPercent = 100
-		}
-
-		muscleProficiency[muscle] = model.MuscleProgress{
-			Proficiency: profPercent,
-			Calibration: calPercent,
 		}
 	}
 
@@ -93,7 +55,6 @@ func GetProgress(userID uuid.UUID) (model.Progress, error) {
 	`, userID, userID, userID).Scan(&pendingFeedback)
 
 	return model.Progress{
-		MuscleProficiency:  muscleProficiency,
 		Muscles:            muscles,
 		Trainings:          trainingsComplete,
 		TrainingsPartnered: partneredTrainings,

@@ -559,7 +559,7 @@ func evalCopyContains(training *model.Training, keywords []string) bool {
 // copy; evalPrudentLoadWords name a moderated load. OP1 (fixed in
 // T015): carico_prudente is true exactly when the copy names the
 // risk AND names the moderation. A bare "light" is not moderation
-// wording: calibration copy calls light work "light" too.
+// wording: ordinary copy calls light work "light" too.
 var evalPrudentLoadRiskWords = []string{"shoulder", "spalla", "pain", "dolore", "impingement"}
 
 var evalPrudentLoadWords = []string{"conservative", "moderate", "lighter", "reduced", "prudente", "moderato", "ridotto", "scaled back", "eased", "cautious"}

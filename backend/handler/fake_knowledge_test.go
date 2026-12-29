@@ -23,8 +23,7 @@ func useHandlerFakeKnowledge(t *testing.T) {
 }
 
 // useHandlerFakeKnowledgeMode swaps in the fake knowledge DB; with
-// emptyMuscles the muscle catalog answers empty, which reads as a
-// fully calibrated user to the generation gates.
+// emptyMuscles the muscle catalog answers empty.
 func useHandlerFakeKnowledgeMode(t *testing.T, emptyMuscles bool) {
 	t.Helper()
 	connector := &handlerFakeKnowledgeConnector{emptyMuscles: emptyMuscles}
@@ -66,7 +65,7 @@ func useHandlerFakeKnowledgeNoAlternatives(t *testing.T) {
 }
 
 // useHandlerFakeKnowledgeQuadsOnly swaps in the fake knowledge DB with a
-// single-muscle catalog, matching the fake user DB calibration rows.
+// single-muscle catalog, matching the fake user DB proficiency rows.
 func useHandlerFakeKnowledgeQuadsOnly(t *testing.T) {
 	t.Helper()
 	connector := &handlerFakeKnowledgeConnector{quadsOnly: true}

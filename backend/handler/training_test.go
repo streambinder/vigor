@@ -13,7 +13,6 @@ func TestTrainingErrorCode(t *testing.T) {
 		err  error
 		want string
 	}{
-		{"calibration gate", service.ErrCalibrationAutoOnly, "calibration_auto_only"},
 		{"malformed training", service.ErrMalformedTraining, "malformed_training"},
 		{"unknown error", errors.New("boom"), ""},
 		{"nil error", nil, ""},

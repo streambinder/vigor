@@ -51,7 +51,6 @@ Description rules:
 - Every sentence should map to a pipeline step — cover all 7 steps: recovery/health assessment, history-based progression, movement constraints, methodology choice, muscle targeting, exercise selection, and programming approach
 - Always name the session's muscle targets explicitly — never leave them implied by the exercise list alone
 - If muscles to rest are listed, mention what was deliberately left to recover and why
-- If a calibration coverage section is present, those muscles are trained by construction: never describe a muscle with forced calibration coverage as resting or recovering — describe it as light calibration work alongside the session focus. Keep resting muscles and calibration muscles in separate sentences, so the resting ones never read as covering the calibrated ones
 - If targeted muscles with no exercise in the final program are listed, never describe them as trained or as a focus of the session — no exercise for them survived the constraints and the available equipment
 - If a step's summary is empty or states "no adjustment"/"no change", skip it naturally — do NOT invent coverage
 - Write conversationally, as if explaining the workout to the user
@@ -95,7 +94,6 @@ func StreamNodeCreativeUser(qw422016 *qt422016.Writer,
 	health pipeline.HealthAssessment,
 	recentNames []string,
 	derivedSummary string,
-	calibrationCoverage []pipeline.CalibrationCoverage,
 	uncoveredMuscles []string,
 	cautionMovements []string,
 	conditions string,
@@ -129,23 +127,6 @@ Secondary muscles: `)
 		qw422016.N().S(`
 Muscles to rest: `)
 		qw422016.E().S(strings.Join(targeting.AvoidMuscles, ", "))
-		qw422016.N().S(`
-`)
-	}
-	qw422016.N().S(`
-`)
-	if len(calibrationCoverage) > 0 {
-		qw422016.N().S(`
-Calibration coverage (required, already in the program):
-`)
-		for _, c := range calibrationCoverage {
-			qw422016.N().S(`- `)
-			qw422016.E().S(c.Muscle)
-			qw422016.N().S(` via `)
-			qw422016.E().S(c.ExerciseID)
-			qw422016.N().S(` — light calibration work, not a rest day for this muscle
-`)
-		}
 		qw422016.N().S(`
 `)
 	}
@@ -354,7 +335,6 @@ func WriteNodeCreativeUser(qq422016 qtio422016.Writer,
 	health pipeline.HealthAssessment,
 	recentNames []string,
 	derivedSummary string,
-	calibrationCoverage []pipeline.CalibrationCoverage,
 	uncoveredMuscles []string,
 	cautionMovements []string,
 	conditions string,
@@ -362,7 +342,7 @@ func WriteNodeCreativeUser(qq422016 qtio422016.Writer,
 	usedKnowledge string,
 ) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamNodeCreativeUser(qw422016, strategy, targeting, exercises, history, constraints, loadResult, health, recentNames, derivedSummary, calibrationCoverage, uncoveredMuscles, cautionMovements, conditions, whyTrail, usedKnowledge)
+	StreamNodeCreativeUser(qw422016, strategy, targeting, exercises, history, constraints, loadResult, health, recentNames, derivedSummary, uncoveredMuscles, cautionMovements, conditions, whyTrail, usedKnowledge)
 	qt422016.ReleaseWriter(qw422016)
 }
 
@@ -376,7 +356,6 @@ func NodeCreativeUser(
 	health pipeline.HealthAssessment,
 	recentNames []string,
 	derivedSummary string,
-	calibrationCoverage []pipeline.CalibrationCoverage,
 	uncoveredMuscles []string,
 	cautionMovements []string,
 	conditions string,
@@ -384,7 +363,7 @@ func NodeCreativeUser(
 	usedKnowledge string,
 ) string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WriteNodeCreativeUser(qb422016, strategy, targeting, exercises, history, constraints, loadResult, health, recentNames, derivedSummary, calibrationCoverage, uncoveredMuscles, cautionMovements, conditions, whyTrail, usedKnowledge)
+	WriteNodeCreativeUser(qb422016, strategy, targeting, exercises, history, constraints, loadResult, health, recentNames, derivedSummary, uncoveredMuscles, cautionMovements, conditions, whyTrail, usedKnowledge)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016

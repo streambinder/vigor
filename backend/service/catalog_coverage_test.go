@@ -2,9 +2,11 @@ package service
 
 import (
 	"bytes"
+	"encoding/json"
 	"errors"
 	"image"
 	"image/png"
+	"strings"
 	"testing"
 	"time"
 
@@ -250,11 +252,6 @@ func TestProficiencyCoverage(t *testing.T) {
 	otherID := seedCoverageUser(t, db, "prof2@example.com", "")
 	insertProficiency(t, db, otherID, trainingID, "quads", 60, time.Now())
 
-	cal, err := GetProficiencyCalibration(userID)
-	if err != nil || cal["quads"] != 1 || cal["chest"] != 1 {
-		t.Fatalf("GetProficiencyCalibration = %v, %v", cal, err)
-	}
-
 	complete, err := GetTrainingsCompleteCount(userID)
 	if err != nil || complete != 0 {
 		t.Fatalf("GetTrainingsCompleteCount = %d, %v", complete, err)
@@ -366,15 +363,22 @@ func TestProgressAndWeeklyTargetCoverage(t *testing.T) {
 	if _, ok := progress.Muscles["quads"]; !ok {
 		t.Fatal("muscle impact missing quads")
 	}
-	if _, ok := progress.MuscleProficiency["quads"]; !ok {
-		t.Fatal("muscle proficiency missing quads")
+	// the progress payload carries no per-muscle proficiency or
+	// calibration state: both stay internal (cycle 044)
+	payload, err := json.Marshal(progress)
+	if err != nil {
+		t.Fatalf("marshal progress: %v", err)
+	}
+	if strings.Contains(string(payload), "proficiency") ||
+		strings.Contains(string(payload), "calibration") {
+		t.Fatalf("progress payload carries internal state: %s", payload)
 	}
 
 	empty, err := GetProgress(uuid.New())
 	if err != nil {
 		t.Fatalf("GetProgress empty user: %v", err)
 	}
-	if len(empty.MuscleProficiency) == 0 {
+	if len(empty.Muscles) == 0 {
 		t.Fatal("empty user still gets catalog muscles")
 	}
 

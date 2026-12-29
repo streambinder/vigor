@@ -42,7 +42,7 @@ Modifiers: add modifier IDs to activities to push intensity. Triggers: "too_easy
 
 Load targets:
 - When the user prompt lists [LOAD TARGETS], each listed exercise has an exact weight_kg and reps: emit them unchanged on every set of that exercise, never invent a different load, and never compare its kilograms with another exercise or machine
-- A "calibration" target is a first-session prior: keep the exact load and reps and leave repetitions in reserve
+- A "prior" target is a first-session load: keep the exact load and reps and leave repetitions in reserve
 - Exercises without a listed target keep the methodology rules above
 {% endfunc %}
 

@@ -530,25 +530,6 @@
   "muscleActivity": "Muscle Activity",
   "failedToLoadProgress": "Failed to load progress",
   "noProgressYet": "Complete trainings to see your progress",
-  "calibration": "Calibration",
-  "calibrationAutoOnlyHint": "During calibration, only Auto training generation is available — you can still add a partner, change the duration, or pick your gym and equipment",
-  "calibrationGlobal": "Global",
-  "calibrationNeeded": "Complete your first training for Vigor to calibrate recommendations to your level",
-  "calibrationDescription": "During calibration, the platform collects data from your feedback to make an initial assessment of your fitness level",
-  "calibrationInProgress": "Your trainings are getting smarter with each session",
-  "calibrationTrainingNote": "This training may not fully match your goals — the system is still learning your fitness level and prioritizing movement variety to build a complete profile",
-  "calibrationMusclesLearned": "{calibrated}/{total} muscle groups calibrated",
-  "@calibrationMusclesLearned": {
-    "placeholders": {
-      "calibrated": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "capabilities": "Capabilities",
   "muscleHeatMap": "Muscle Heat Map",
   "heatResting": "Resting",
   "heatRecovered": "Recovered",
@@ -1050,7 +1031,6 @@
   "refine": "Refine",
   "refineDescription": "Describe what to change. Everything else stays as it is.",
   "refinePromptHint": "e.g., Replace the squats with pull-ups, make it shorter",
-  "aiUnavailableDuringCalibration": "Not available yet — AI features unlock once calibration is complete",
   "failedToRefineTraining": "Failed to refine training",
   "stack": "Stack",
   "parentTraining": "Parent training",

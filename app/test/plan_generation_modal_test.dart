@@ -228,10 +228,8 @@ void main() {
 
   Future<void> pumpModal(
     WidgetTester tester, {
-    bool calibrating = false,
     void Function(Training)? onSuccess,
   }) async {
-    locator.isCalibratingNotifier.value = calibrating;
     await tester.pumpWidget(
       MultiProvider(
         providers: [
@@ -384,16 +382,14 @@ void main() {
     expect(find.text(l10n.planMode), findsOneWidget);
   });
 
-  testWidgets('calibration disables plan mode', (tester) async {
-    await pumpModal(tester, calibrating: true);
+  testWidgets('plan mode is available from the first session', (tester) async {
+    await pumpModal(tester);
     await tester.tap(find.text(l10n.planMode));
     await tester.pumpAndSettle();
 
-    // still in custom training mode
-    expect(find.text(l10n.duration), findsOneWidget);
     expect(
       find.byKey(const ValueKey('plan-generation-dropdown')),
-      findsNothing,
+      findsOneWidget,
     );
   });
 }

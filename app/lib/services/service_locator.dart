@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
-import '../models/muscle_progress.dart';
 import '../models/gym.dart';
 import '../models/plan.dart';
 import '../models/progress.dart';
@@ -42,7 +41,6 @@ class ServiceLocator extends ChangeNotifier {
   final ValueNotifier<List<Gym>?> gymsNotifier = ValueNotifier(null);
   final ValueNotifier<List<Plan>?> plansNotifier = ValueNotifier(null);
   final ValueNotifier<List<Training>?> trainingsNotifier = ValueNotifier(null);
-  final ValueNotifier<bool> isCalibratingNotifier = ValueNotifier(false);
   final ValueNotifier<Map<String, dynamic>?> healthDailyNotifier =
       ValueNotifier(null);
   final ValueNotifier<Map<String, dynamic>?> readinessNotifier = ValueNotifier(
@@ -264,7 +262,6 @@ class ServiceLocator extends ChangeNotifier {
     ]);
     if (results[0].isSuccess) {
       initialProgress = results[0].data as Progress?;
-      _updateCalibrationState();
     }
     if (results[1].isSuccess) {
       initialWeeklyTarget = results[1].data as WeeklyTarget?;
@@ -276,23 +273,6 @@ class ServiceLocator extends ChangeNotifier {
         healthDailyNotifier.value = response.data;
       }
     });
-  }
-
-  void _updateCalibrationState() {
-    if (initialProgress == null) return;
-    final muscles = ProgressService.parseMuscleProficiency(
-      initialProgress!.muscleProficiency,
-    );
-    isCalibratingNotifier.value = muscles.values.any(
-      (mp) => mp.calibration < 100.0,
-    );
-  }
-
-  /// Update calibration state from fresh progress data
-  void updateCalibrationFromProgress(Map<String, MuscleProgress> muscles) {
-    isCalibratingNotifier.value = muscles.values.any(
-      (mp) => mp.calibration < 100.0,
-    );
   }
 
   /// Clear cached services (e.g., on logout)
@@ -307,7 +287,6 @@ class ServiceLocator extends ChangeNotifier {
     gymsNotifier.value = null;
     plansNotifier.value = null;
     trainingsNotifier.value = null;
-    isCalibratingNotifier.value = false;
     healthDailyNotifier.value = null;
     readinessNotifier.value = null;
     flowSessionsNotifier.value = null;
@@ -329,7 +308,6 @@ class ServiceLocator extends ChangeNotifier {
     gymsNotifier.dispose();
     plansNotifier.dispose();
     trainingsNotifier.dispose();
-    isCalibratingNotifier.dispose();
     healthDailyNotifier.dispose();
     readinessNotifier.dispose();
     flowSessionsNotifier.dispose();

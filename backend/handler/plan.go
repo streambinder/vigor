@@ -36,8 +36,6 @@ func planError(c *fiber.Ctx, err error) error {
 		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "gym not found"})
 	case errors.Is(err, service.ErrPlanArchived):
 		return c.Status(http.StatusConflict).JSON(fiber.Map{"error": "plan is archived"})
-	case errors.Is(err, service.ErrCalibrating):
-		return c.Status(http.StatusConflict).JSON(fiber.Map{"error": "plan generation disabled during calibration"})
 	case errors.As(err, &validation):
 		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": validation.Message})
 	default:

@@ -1045,40 +1045,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get noProgressYet => 'Complete treinos para ver seu progresso';
 
   @override
-  String get calibration => 'Calibração';
-
-  @override
-  String get calibrationAutoOnlyHint =>
-      'Durante a calibração, apenas a geração automática de treinos está disponível — ainda podes adicionar um parceiro, alterar a duração ou escolher o teu ginásio e equipamento';
-
-  @override
-  String get calibrationGlobal => 'Global';
-
-  @override
-  String get calibrationNeeded =>
-      'Complete seu primeiro treino para que o Vigor calibre as recomendações ao seu nível';
-
-  @override
-  String get calibrationDescription =>
-      'Durante a calibração, a plataforma coleta dados dos seus feedbacks para fazer uma avaliação inicial do seu estado físico e nível';
-
-  @override
-  String get calibrationInProgress =>
-      'Seus treinos ficam mais inteligentes a cada sessão';
-
-  @override
-  String get calibrationTrainingNote =>
-      'Este treino pode não corresponder totalmente aos seus objetivos — o sistema ainda está aprendendo seu nível e prioriza a variedade de movimentos para construir um perfil completo';
-
-  @override
-  String calibrationMusclesLearned(int calibrated, int total) {
-    return '$calibrated/$total grupos musculares calibrados';
-  }
-
-  @override
-  String get capabilities => 'Capacidades';
-
-  @override
   String get muscleHeatMap => 'Mapa de Calor Muscular';
 
   @override
@@ -2266,10 +2232,6 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get refinePromptHint =>
       'ex.: Substitui os agachamentos por elevações, torna-o mais curto';
-
-  @override
-  String get aiUnavailableDuringCalibration =>
-      'Ainda não disponível — as funções de IA são desbloqueadas após a conclusão da calibração';
 
   @override
   String get failedToRefineTraining => 'Falha ao refinar o treino';

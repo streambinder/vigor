@@ -1022,37 +1022,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noProgressYet => '完成训练以查看您的进度';
 
   @override
-  String get calibration => '校准';
-
-  @override
-  String get calibrationAutoOnlyHint =>
-      '校准期间仅可使用自动训练生成功能 — 你仍然可以添加伙伴、更改时长或选择健身房和器械';
-
-  @override
-  String get calibrationGlobal => '整体';
-
-  @override
-  String get calibrationNeeded => '完成您的第一次训练，让Vigor根据您的水平校准推荐';
-
-  @override
-  String get calibrationDescription => '在校准期间，平台会收集您的反馈数据，对您的健身状态和水平进行初步评估';
-
-  @override
-  String get calibrationInProgress => '每次训练都让你的计划更智能';
-
-  @override
-  String get calibrationTrainingNote =>
-      '此训练可能与您的目标不完全一致——系统仍在了解您的健身水平，优先考虑运动多样性以建立完整的用户画像';
-
-  @override
-  String calibrationMusclesLearned(int calibrated, int total) {
-    return '$calibrated/$total 肌肉群已校准';
-  }
-
-  @override
-  String get capabilities => '能力';
-
-  @override
   String get muscleHeatMap => '肌肉热力图';
 
   @override
@@ -2206,9 +2175,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get refinePromptHint => '例如：将深蹲换成引体向上，缩短时长';
-
-  @override
-  String get aiUnavailableDuringCalibration => '尚不可用 — AI功能将在校准完成后解锁';
 
   @override
   String get failedToRefineTraining => '无法调整训练';

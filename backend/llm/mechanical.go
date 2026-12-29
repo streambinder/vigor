@@ -274,7 +274,6 @@ func recordStepNote(step *model.ModelStep, note string) {
 type reservationInput struct {
 	targeting       pipeline.MuscleTargeting
 	userMuscles     []string
-	calibrationGaps map[string]int
 	durationMinutes int
 	targeted        bool
 	slotCount       int
@@ -297,7 +296,7 @@ const weeklyMAVCap = 20.0
 // planReservation books the slots in fill order (Q-002): Jev
 // primaries first, then user muscles, challenge emphasis (cycle
 // 025: twice-running zeroes in the primary tier, a single zero
-// with raised priority), calibration gaps, coverage to the soft
+// with raised priority), coverage to the soft
 // threshold, and pattern slots last (at least 3 true patterns at
 // 20 minutes or less). Resting muscles are never booked; a
 // still-sore rested muscle counts as rested toward the soft
@@ -347,7 +346,7 @@ func planReservation(in reservationInput) []pipeline.ReservationRecord {
 	}
 	// challenge emphasis (cycle 025, Q-007): a muscle barely
 	// challenged twice running is guaranteed a primary-tier slot;
-	// a single fresh zero books ahead of calibration and coverage.
+	// a single fresh zero books ahead of coverage.
 	// A muscle an earlier tier already booked books an extra slot
 	// instead of deduplicating into silence. The MAV cap gates
 	// both forms: emphasis never books a group already at its
@@ -370,20 +369,6 @@ func planReservation(in reservationInput) []pipeline.ReservationRecord {
 			}
 			book(muscle, reason)
 		}
-	}
-	// calibration gaps, least calibrated first.
-	gaps := make([]string, 0, len(in.calibrationGaps))
-	for muscle := range in.calibrationGaps {
-		gaps = append(gaps, muscle)
-	}
-	sort.Slice(gaps, func(i, j int) bool {
-		if in.calibrationGaps[gaps[i]] != in.calibrationGaps[gaps[j]] {
-			return in.calibrationGaps[gaps[i]] < in.calibrationGaps[gaps[j]]
-		}
-		return gaps[i] < gaps[j]
-	})
-	for _, muscle := range gaps {
-		book(muscle, "calibration")
 	}
 	// coverage to the soft threshold: surviving groups by Jev score,
 	// honoring the weekly MAV cap. The threshold counts groups the
@@ -563,7 +548,7 @@ func selectionCoverage(selection pipeline.ExerciseSelection, byID map[string]mod
 // coverage at the cap, never below the soft coverage floor
 // softThreshold (any-position groups, rested groups already
 // discounted by the caller). A single fresh zero displaces
-// duplicate, unbooked, calibration or coverage work; two zeroes
+// duplicate, unbooked or coverage work; two zeroes
 // running may also displace a Jev primary's sole exercise, the
 // stronger guarantee. A user muscle's sole exercise and the
 // emphasized muscle's own primary work are never displaced.
@@ -758,7 +743,7 @@ func pickEmphasisCandidatePass(candidates []model.Exercise, muscle string, f can
 // emphasis slot displaces at a full budget, or -1 when nothing
 // may move. Victims rank by what the swap loses: duplicate
 // primary coverage first, then an unbooked group, then the
-// lowest-priority calibration or coverage booking; two zeroes
+// lowest-priority coverage booking; two zeroes
 // running may also displace a Jev primary's sole exercise. A
 // user muscle's sole exercise, another emphasis booking's sole
 // exercise and the emphasized muscle's own primary work never
@@ -785,10 +770,8 @@ func emphasisSwapIndex(
 			return 1
 		case "challenge-primary", "challenge-emphasis":
 			return 2
-		case "calibration":
-			return 3
 		default: // coverage
-			return 4
+			return 3
 		}
 	}
 	for i, booked := range plan {
@@ -849,7 +832,7 @@ func emphasisSwapIndex(
 			case "":
 				tier = max(tier, 1)
 				priority = len(plan)
-			case "calibration", "coverage":
+			case "coverage":
 				tier = max(tier, 2)
 			case "jev-primary":
 				if slot.Reason != "challenge-primary" {

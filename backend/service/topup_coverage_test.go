@@ -22,13 +22,6 @@ func TestGenerateTrainingDeriveErrors(t *testing.T) {
 		db := setupCoverageDB(t)
 		useFakeKnowledgeFailing(t, failOn)
 		userID := seedCoverageUser(t, db, "derive@example.com", `{"goals":["build-strength"]}`)
-		// a prompted generation reaches derivation only for a fully
-		// calibrated user, so seed the fake muscle catalog
-		for _, muscle := range []string{"quads", "glutes", "back"} {
-			for i := 0; i < CalibrationThreshold; i++ {
-				insertProficiency(t, db, userID, uuid.New(), muscle, 10, time.Now())
-			}
-		}
 		if _, err := GenerateTraining(context.Background(), userID, 30, nil, "", "a gentle strength session",
 			nil, false, "", nil, nil, nil, "", nil, false, false, []byte("req"), time.UTC, nil); err == nil {
 			t.Fatalf("failOn %s: GenerateTraining must fail", failOn)
@@ -39,7 +32,7 @@ func TestGenerateTrainingDeriveErrors(t *testing.T) {
 // The pool retrieval stage of GenerateTraining returns one error per
 // knowledge catalog it cannot read, before any LLM work happens.
 // This keeps the unprompted path of the derive-errors test: a
-// calibrated, prompted request fails earlier, inside derivation.
+// prompted request fails earlier, inside derivation.
 func TestGenerateTrainingPoolRetrievalErrors(t *testing.T) {
 	for _, failOn := range []string{
 		`from "methodologies"`, `from "goals"`, `from "muscles"`,
@@ -278,7 +271,7 @@ func TestShuffleStageErrors(t *testing.T) {
 	}
 
 	// persist stage: sqlite user store, fake knowledge answers,
-	// calibration seeded, the activity update is aborted
+	// proficiencies seeded, the activity update is aborted
 	db := setupCoverageDB(t)
 	useFakeKnowledge(t)
 	userID := seedCoverageUser(t, db, "shuffleerr@example.com", "")

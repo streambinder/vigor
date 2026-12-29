@@ -24,8 +24,7 @@ func useFakeKnowledge(t *testing.T) {
 }
 
 // useFakeKnowledgeMode swaps in the fake knowledge DB; with
-// emptyMuscles the muscle catalog answers empty, which reads as a
-// fully calibrated user to the generation gates.
+// emptyMuscles the muscle catalog answers empty.
 func useFakeKnowledgeMode(t *testing.T, emptyMuscles bool) {
 	t.Helper()
 	connector := &serviceFakeKnowledgeConnector{emptyMuscles: emptyMuscles}
@@ -88,7 +87,7 @@ func useFakeKnowledgeFailing(t *testing.T, failOn string) {
 }
 
 // useFakeKnowledgeQuadsOnly swaps in the fake knowledge DB with a
-// single-muscle catalog, matching the fake user DB calibration rows.
+// single-muscle catalog, matching the fake user DB proficiency rows.
 func useFakeKnowledgeQuadsOnly(t *testing.T) {
 	t.Helper()
 	connector := &serviceFakeKnowledgeConnector{quadsOnly: true}

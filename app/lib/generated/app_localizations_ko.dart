@@ -1023,39 +1023,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get noProgressYet => '훈련을 완료하여 진행 상황을 확인하세요';
 
   @override
-  String get calibration => '보정';
-
-  @override
-  String get calibrationAutoOnlyHint =>
-      '캘리브레이션 중에는 자동 운동 생성만 사용할 수 있습니다 — 파트너 추가, 시간 변경, 체육관 및 기구 선택은 계속할 수 있습니다';
-
-  @override
-  String get calibrationGlobal => '전체';
-
-  @override
-  String get calibrationNeeded =>
-      '첫 번째 훈련을 완료하여 Vigor가 당신의 수준에 맞게 추천을 보정할 수 있도록 하세요';
-
-  @override
-  String get calibrationDescription =>
-      '보정 기간 동안 플랫폼은 피드백 데이터를 수집하여 당신의 체력 상태와 수준에 대한 초기 평가를 합니다';
-
-  @override
-  String get calibrationInProgress => '매 세션마다 당신의 운동이 더 스마트해집니다';
-
-  @override
-  String get calibrationTrainingNote =>
-      '이 운동은 목표와 완전히 일치하지 않을 수 있습니다 — 시스템이 아직 당신의 피트니스 수준을 학습 중이며, 완전한 프로필을 구축하기 위해 동작 다양성을 우선시하고 있습니다';
-
-  @override
-  String calibrationMusclesLearned(int calibrated, int total) {
-    return '$calibrated/$total 근육 그룹 보정됨';
-  }
-
-  @override
-  String get capabilities => '능력';
-
-  @override
   String get muscleHeatMap => '근육 히트맵';
 
   @override
@@ -2216,10 +2183,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get refinePromptHint => '예: 스쿼트를 풀업으로 교체하고, 더 짧게';
-
-  @override
-  String get aiUnavailableDuringCalibration =>
-      '아직 사용할 수 없습니다 — AI 기능은 캘리브레이션 완료 후 잠금 해제됩니다';
 
   @override
   String get failedToRefineTraining => '트레이닝을 다듬지 못했습니다';

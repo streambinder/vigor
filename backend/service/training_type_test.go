@@ -120,9 +120,7 @@ func setupTypeGeneration(t *testing.T) uuid.UUID {
 	knowledge := setupCoverageKnowledge(t)
 	seedTypeVocabulary(t, knowledge)
 	seedTypedExercises(t, knowledge)
-	// an empty muscle catalog means the user is never calibrating, so
-	// the calibration gate stays open for a typed or prompted request;
-	// and with no proficiency rows the sqlite MAX(created_at) scan
+	// with no proficiency rows the sqlite MAX(created_at) scan
 	// limitation never triggers (see TestProficiencyCoverage).
 	if err := knowledge.Where("1 = 1").Delete(&model.Muscle{}).Error; err != nil {
 		t.Fatalf("clear muscles: %v", err)
@@ -191,10 +189,9 @@ func TestGenerateTrainingTypeUnavailableWithMethodology(t *testing.T) {
 // search is Postgres-only SQL).
 func TestGenerateTrainingDerivedTypeAuto(t *testing.T) {
 	db := setupCoverageDB(t)
-	// an empty muscle catalog reads as fully calibrated, so the
-	// prompted request passes the calibration gate (proficiency
-	// rows cannot seed it: sqlite cannot scan MAX(created_at)
-	// back into time.Time, see TestProficiencyCoverage)
+	// the muscle catalog answers empty (proficiency rows cannot
+	// seed it: sqlite cannot scan MAX(created_at) back into
+	// time.Time, see TestProficiencyCoverage)
 	useFakeKnowledgeMode(t, true)
 	userID := seedCoverageUser(t, db, "derive-auto@example.com", "")
 	training, err := GenerateTraining(context.Background(), userID, 30, nil, "", "a bands-only strength session", nil, false, "", nil, []string{"quads"}, nil, "", nil, false, false, []byte("req"), time.UTC, nil)

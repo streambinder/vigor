@@ -16,7 +16,6 @@ import '../models/training.dart';
 import '../providers/auth_provider.dart';
 import '../services/service_locator.dart';
 import '../services/training_service.dart';
-import '../services/progress_service.dart';
 import '../services/preferences_service.dart';
 import '../services/user_service.dart';
 import '../widgets/adaptive/adaptive.dart';
@@ -101,10 +100,6 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
   List<int>? _recommendedDurationRange;
   late bool _useRecommendedDuration;
 
-  // during calibration only Auto generation is available: every tuning
-  // parameter but partners and duration is locked, and a hint banner explains why
-  bool _isCalibrating = false;
-
   // trainer plan mode (cycle 028): no default plan, the
   // user selects one explicitly; archived plans never list
   List<Plan> _plans = [];
@@ -148,8 +143,6 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
       _plans = cachedPlans.where((plan) => !plan.archived).toList();
     }
     _loadPlans();
-    _isCalibrating = context.read<ServiceLocator>().isCalibratingNotifier.value;
-    if (_isCalibrating) _applyCalibrationLocks();
     _loadStoredPrompt();
     // currentUser loads at login and only refreshes on profile
     // edits, so it can be stale or still empty when the modal
@@ -157,7 +150,6 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
     // stored prompt that arrives late still enables its check
     _authProvider = context.read<AuthProvider>()..addListener(_onAuthChanged);
     unawaited(_authProvider!.refreshUserData());
-    _refreshCalibrationState();
   }
 
   /// loads the stored default prompt for its toggle. It never
@@ -178,42 +170,6 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
     final previous = _storedPrompt;
     _loadStoredPrompt();
     if (_storedPrompt != previous) setState(() {});
-  }
-
-  /// locks generation to Auto-only: training mode and every tuning
-  /// parameter cleared but partners, duration and gym/equipment
-  void _applyCalibrationLocks() {
-    _sessionMode = _SessionMode.training;
-    _equipmentMode = EquipmentMode.bodyweight;
-    _selectedGym = null;
-    _equipment = [];
-    _methodology = null;
-    _type = null;
-    _selectedGoals.clear();
-    _selectedMuscles.clear();
-    _promptController.clear();
-    _advancedExpanded = false;
-  }
-
-  /// re-checks calibration from fresh progress so the locks never rely on
-  /// stale cached state (e.g. modal opened from the activity tab)
-  Future<void> _refreshCalibrationState() async {
-    final locator = context.read<ServiceLocator>();
-    final response = await locator.progressService.getProgress();
-    if (!mounted) return;
-    if (response.isSuccess && response.data != null) {
-      final muscles = ProgressService.parseMuscleProficiency(
-        response.data!.muscleProficiency,
-      );
-      locator.updateCalibrationFromProgress(muscles);
-      final calibrating = locator.isCalibratingNotifier.value;
-      if (calibrating != _isCalibrating) {
-        setState(() {
-          _isCalibrating = calibrating;
-          if (calibrating) _applyCalibrationLocks();
-        });
-      }
-    }
   }
 
   Future<void> _loadPlans() async {
@@ -1229,7 +1185,7 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
         const SizedBox(height: VigorSpacing.md),
 
         // Gym prompt toggle: shown with a selected gym carrying a
-        // prompt, in training mode, never during calibration
+        // prompt, in training mode
         if (_gymPromptVisible) ...[
           _buildGymPromptToggle(),
           const SizedBox(height: VigorSpacing.md),
@@ -1237,18 +1193,17 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
 
         // Profile prompt toggle: right under the gym prompt
         // toggle (or before warmup when there is none), always
-        // shown in training mode outside calibration; without a
-        // stored prompt it stays visible but disabled, with the
-        // reason under it, instead of silently disappearing
+        // shown in training mode; without a stored prompt it stays
+        // visible but disabled, with the reason under it, instead
+        // of silently disappearing
         if (_defaultPromptVisible) ...[
           _buildDefaultPromptToggle(),
           const SizedBox(height: VigorSpacing.md),
         ],
 
-        // Warmup/cooldown toggle: never during calibration,
-        // where the send path discards it — a visible control
-        // must not silently lie (cycle 041).
-        if (!_isCalibrating && _sessionMode == _SessionMode.training) ...[
+        // Warmup/cooldown toggle: always visible in training
+        // mode and always honored by the send path.
+        if (_sessionMode == _SessionMode.training) ...[
           _buildWarmupToggle(),
           const SizedBox(height: VigorSpacing.md),
         ],
@@ -1275,8 +1230,7 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
     );
   }
 
-  bool get _defaultPromptVisible =>
-      !_isCalibrating && _sessionMode == _SessionMode.training;
+  bool get _defaultPromptVisible => _sessionMode == _SessionMode.training;
 
   bool get _hasStoredPrompt => _storedPrompt?.isNotEmpty ?? false;
 
@@ -1316,7 +1270,6 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
   }
 
   bool get _gymPromptVisible =>
-      !_isCalibrating &&
       _sessionMode == _SessionMode.training &&
       _equipmentMode == EquipmentMode.gym &&
       (_selectedGym?.prompt.trim().isNotEmpty ?? false);
@@ -1373,45 +1326,6 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
           },
         ),
       ],
-    );
-  }
-
-  /// hint banner shown at the top of the modal while calibrating
-  Widget _buildCalibrationHint(AppLocalizations l10n) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: VigorSpacing.md,
-        vertical: VigorSpacing.sm,
-      ),
-      decoration: BoxDecoration(
-        color: VigorColors.indigo.withValues(alpha: 0.12),
-        borderRadius: VigorRadius.radiusMd,
-        border: Border.all(color: VigorColors.indigo.withValues(alpha: 0.4)),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Icon(Icons.info_outline, size: 18, color: VigorColors.indigo),
-          const SizedBox(width: VigorSpacing.sm),
-          Expanded(
-            child: Text(
-              l10n.calibrationAutoOnlyHint,
-              style: VigorTypography.caption.copyWith(
-                color: VigorColors.textPrimary(context),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  /// greys out and disables a section locked during calibration
-  Widget _buildLockedSection({required Widget child}) {
-    if (!_isCalibrating) return child;
-    return IgnorePointer(
-      ignoring: true,
-      child: Opacity(opacity: 0.45, child: child),
     );
   }
 
@@ -1473,12 +1387,6 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
   Future<void> _generateTraining() async {
     if (!_formKey.currentState!.validate()) {
       return;
-    }
-
-    // last-resort guard: the UI locks every non-Auto option during
-    // calibration, but never trust the client alone (the backend rejects too)
-    if (_isCalibrating) {
-      _sessionMode = _SessionMode.training;
     }
 
     setState(() {
@@ -1772,37 +1680,23 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
     final response = await trainingService.generateTraining(
       duration: _duration,
       gym: gymId,
-      // prompt, methodology, goals and muscles are locked during calibration:
-      // send nothing so the backend default applies instead of tripping the
-      // calibration gate (the modal preselects the user's profile goals)
-      prompt: _isCalibrating ? null : (prompt.isEmpty ? null : prompt),
+      prompt: prompt.isEmpty ? null : prompt,
       equipment: equipment,
       partners: _partners.isEmpty ? null : _partners.map((p) => p.id).toList(),
-      // warmup/cooldown tuning is locked during calibration: send nothing so
-      // the backend default applies instead of tripping the calibration gate
-      skipWarmupCooldown: _isCalibrating
-          ? null
-          : (!_includeWarmupCooldown ? true : null),
-      // the gym prompt is suppressed server-side in calibration;
+      skipWarmupCooldown: !_includeWarmupCooldown ? true : null,
       // the toggle only opts out of a visible gym prompt
       disableGymPrompt: _gymPromptVisible && !_useGymPrompt,
-      // the sticky prompt is suppressed server-side in
-      // calibration; the toggle only opts out of a visible one
-      disableDefaultPrompt:
-          _hasStoredPrompt && !_useDefaultPrompt && !_isCalibrating,
-      methodology: _isCalibrating ? null : _methodology,
-      goals: _isCalibrating
-          ? null
-          : (_selectedGoals.isEmpty ? null : _selectedGoals.toList()),
-      muscles: _isCalibrating
-          ? null
-          : (_selectedMuscles.isEmpty ? null : _selectedMuscles.toList()),
-      // still-sore rides even during calibration (feedback, not a
-      // tuning parameter); nothing selected sends nothing
+      // the toggle only opts out of a visible sticky prompt
+      disableDefaultPrompt: _hasStoredPrompt && !_useDefaultPrompt,
+      methodology: _methodology,
+      goals: _selectedGoals.isEmpty ? null : _selectedGoals.toList(),
+      muscles: _selectedMuscles.isEmpty ? null : _selectedMuscles.toList(),
+      // still-sore is feedback, not a tuning parameter; nothing
+      // selected sends nothing
       stillSoreMuscles: _selectedStillSore.isEmpty
           ? null
           : muscleGroups.where(_selectedStillSore.contains).toList(),
-      type: _isCalibrating ? null : _type,
+      type: _type,
       onStep: _stepHandler(),
       onRetry: _retryHandler(),
       // the stream dropped and the backend declares the
@@ -2131,16 +2025,10 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // calibration hint — always at the very top while calibrating
-                    if (_isCalibrating) ...[
-                      _buildCalibrationHint(l10n),
-                      const SizedBox(height: VigorSpacing.md),
-                    ],
-
                     // session mode switch, Activity style: surface
                     // track, full-tab indicator at radiusSm, orange
                     // for training and the Generate green for
-                    // mobility (locked during calibration)
+                    // mobility
                     SizedBox(
                       width: double.infinity,
                       child: VigorSegmentedControl<_SessionMode>(
@@ -2159,14 +2047,12 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
                               value: _SessionMode.plan,
                               label: l10n.planMode,
                               icon: Icons.assignment_outlined,
-                              enabled: !_isCalibrating,
                               selectedColor: VigorColors.indigo,
                             ),
                           VigorSegmentedControlItem(
                             value: _SessionMode.flow,
                             label: l10n.sessionModeMobility,
                             icon: Icons.self_improvement,
-                            enabled: !_isCalibrating,
                             selectedColor: VigorColors.byakurokuAdaptive(
                               context,
                             ),
@@ -2200,8 +2086,7 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
                     ],
 
                     // Still-sore ask (training only): shown only
-                    // while the last session is fresh; feedback, not
-                    // tuning, so calibration does not lock it
+                    // while the last session is fresh
                     if (_sessionMode == _SessionMode.training &&
                         _stillSoreCandidates.isNotEmpty) ...[
                       _buildStillSoreSection(),
@@ -2209,43 +2094,38 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
                     ],
 
                     // Equipment mode selection (training only)
-                    // stays enabled during calibration: gym and custom
-                    // equipment are allowed alongside partner and duration
                     if (_sessionMode == _SessionMode.training) ...[
                       _buildEquipmentSection(),
                       const SizedBox(height: VigorSpacing.md),
 
-                      // Partners section — stays enabled during calibration
+                      // Partners section
                       _buildPartnersSection(),
                       const SizedBox(height: VigorSpacing.md),
                     ],
 
                     // Advanced settings collapsible
-                    // (prompt, warmup, muscles, methodology, goals)
-                    // locked during calibration; plan mode
-                    // blocks every tuning surface whole
+                    // (prompt, warmup, muscles, methodology, goals);
+                    // plan mode blocks every tuning surface whole
                     if (_sessionMode != _SessionMode.plan)
-                      _buildLockedSection(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            _buildAdvancedHeader(),
-                            AnimatedSize(
-                              duration: resizeDuration,
-                              curve: VigorAnimation.defaultCurve,
-                              alignment: Alignment.topCenter,
-                              child: _advancedExpanded
-                                  ? Padding(
-                                      padding: const EdgeInsets.only(
-                                        top: VigorSpacing.md,
-                                      ),
-                                      child: _buildAdvancedContent(),
-                                    )
-                                  : const SizedBox.shrink(),
-                            ),
-                          ],
-                        ),
+                      Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _buildAdvancedHeader(),
+                          AnimatedSize(
+                            duration: resizeDuration,
+                            curve: VigorAnimation.defaultCurve,
+                            alignment: Alignment.topCenter,
+                            child: _advancedExpanded
+                                ? Padding(
+                                    padding: const EdgeInsets.only(
+                                      top: VigorSpacing.md,
+                                    ),
+                                    child: _buildAdvancedContent(),
+                                  )
+                                : const SizedBox.shrink(),
+                          ),
+                        ],
                       ),
                   ],
                 ),
