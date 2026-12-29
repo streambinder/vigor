@@ -850,8 +850,11 @@ func enforceEmphasisLoad(
 	selection pipeline.ExerciseSelection,
 	poolByID map[string]model.Exercise,
 	modes map[string]string,
-) pipeline.LoadProgramming {
+	guard survivalGuard,
+) (pipeline.LoadProgramming, []pipeline.SurvivalRecord) {
+	var records []pipeline.SurvivalRecord
 	for _, record := range reservations {
+		recordMuscle := record.Muscle
 		if !record.Extra || !record.Filled {
 			continue
 		}
@@ -886,26 +889,16 @@ func enforceEmphasisLoad(
 			if present {
 				continue
 			}
-			activity := pipeline.ProgrammedActivity{ExerciseID: exerciseID, Rest: 60}
-			if modes[exerciseID] == "duration" {
-				activity.Duration = 60
-			} else {
-				activity.Reps = 10
+			ex, ok := poolByID[exerciseID]
+			if !ok {
+				ex = model.Exercise{ID: exerciseID, Name: exerciseID}
 			}
-			block := pipeline.ProgrammedBlock{
-				Activities: []pipeline.ProgrammedActivity{activity},
-				Repeats:    1,
-				Rest:       60,
-			}
-			for i := range load.Routines {
-				if load.Routines[i].Type == "work" {
-					load.Routines[i].Blocks = append(load.Routines[i].Blocks, block)
-					break
-				}
-			}
+			var survival pipeline.SurvivalRecord
+			load, survival = appendSurvivalBlock(load, recordMuscle, ex, modes[exerciseID], 1, guard)
+			records = append(records, survival)
 		}
 	}
-	return load
+	return load, records
 }
 
 // feedbackEffectReasons builds the deterministic decision

@@ -805,11 +805,12 @@ func typeFilterConflicts(resolution elementResolution, chosenType string) []pipe
 // minutes, a named exercise the load dropped is re-added. The
 // model placed the session; this repair only restores what the
 // prompt explicitly asked for.
-func enforceSoftPinLoad(load *pipeline.LoadProgramming, resolution elementResolution) []pipeline.ConflictRecord {
+func enforceSoftPinLoad(load *pipeline.LoadProgramming, resolution elementResolution, guard survivalGuard) ([]pipeline.ConflictRecord, []pipeline.SurvivalRecord) {
 	if load == nil || (len(resolution.pins) == 0 && len(resolution.excludedID) == 0 && len(resolution.excludedMuscles) == 0) {
-		return nil
+		return nil, nil
 	}
 	var records []pipeline.ConflictRecord
+	var survivals []pipeline.SurvivalRecord
 	for _, pin := range resolution.pins {
 		if pin.element.Kind == "opener" {
 			if placeOpener(load, pin) {
@@ -825,22 +826,45 @@ func enforceSoftPinLoad(load *pipeline.LoadProgramming, resolution elementResolu
 		if loadHasExercise(load, pin.exercise.ID) {
 			continue
 		}
-		activity := pipeline.ProgrammedActivity{ExerciseID: pin.exercise.ID}
 		repeats := 2
-		switch {
-		case pin.element.Minutes > 0:
+		mode := pin.exercise.Mode
+		if pin.element.Minutes > 0 {
 			// the asked minutes are one continuous bout, never
 			// a short duration multiplied by repeats.
-			activity.Duration = pin.element.Minutes * 60
+			mode = "duration"
 			repeats = 1
-		case pin.exercise.Mode == "duration":
-			activity.Duration = 40
-		default:
-			activity.Reps = 10
 		}
-		appendWorkBlock(load, pipeline.ProgrammedBlock{
-			Activities: []pipeline.ProgrammedActivity{activity}, Repeats: repeats, Rest: 60,
-		})
+		// the pin wins over the contraindication (keepIDs), but
+		// dose validity still applies (cycle 050): a loadable pin
+		// without a load target is refused and recorded, never
+		// appended weightless.
+		var survival pipeline.SurvivalRecord
+		*load, survival = appendSurvivalBlock(*load, "", pin.exercise, mode, repeats, guard)
+		if survival.Kind == "appended" && mode == "duration" {
+			for i := range load.Routines {
+				if load.Routines[i].Type != "work" || len(load.Routines[i].Blocks) == 0 {
+					continue
+				}
+				last := &load.Routines[i].Blocks[len(load.Routines[i].Blocks)-1]
+				if len(last.Activities) > 0 && last.Activities[0].ExerciseID == pin.exercise.ID {
+					if pin.element.Minutes > 0 {
+						last.Activities[0].Duration = pin.element.Minutes * 60
+					} else {
+						last.Activities[0].Duration = 40
+					}
+				}
+			}
+		}
+		survivals = append(survivals, survival)
+		if survival.Kind != "appended" {
+			records = append(records, pipeline.ConflictRecord{
+				Element: pin.element.Name, Kind: pin.element.Kind, Source: pin.element.Source,
+				Rank: pin.element.Rank, Opponent: "load", Winner: "load",
+				Reason:     "the explicit element could not be restored with a valid dose: " + survival.Note,
+				ExerciseID: pin.exercise.ID,
+			})
+			continue
+		}
 		records = append(records, pipeline.ConflictRecord{
 			Element: pin.element.Name, Kind: pin.element.Kind, Source: pin.element.Source,
 			Rank: pin.element.Rank, Opponent: "load", Winner: "prompt",
@@ -867,7 +891,7 @@ func enforceSoftPinLoad(load *pipeline.LoadProgramming, resolution elementResolu
 			}
 		}
 	}
-	return records
+	return records, survivals
 }
 
 func loadHasExercise(load *pipeline.LoadProgramming, exerciseID string) bool {

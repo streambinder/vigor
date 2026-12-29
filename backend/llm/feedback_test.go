@@ -825,11 +825,11 @@ func TestEmphasisExtraSlotOnJevPrimary(t *testing.T) {
 
 	// Load survival: a dropped second exercise returns; a load
 	// already carrying both is untouched.
-	dropped := enforceEmphasisLoad(oneChest, records, got, byID, map[string]string{})
+	dropped, _ := enforceEmphasisLoad(oneChest, records, got, byID, map[string]string{}, survivalGuard{})
 	if count := loadPrimaryExerciseCount(dropped, byID, "chest"); count != 2 {
 		t.Fatalf("enforced load chest exercises = %d, want 2", count)
 	}
-	kept := enforceEmphasisLoad(twoChest, records, got, byID, map[string]string{})
+	kept, _ := enforceEmphasisLoad(twoChest, records, got, byID, map[string]string{}, survivalGuard{})
 	if !reflect.DeepEqual(kept, twoChest) {
 		t.Fatalf("enforceEmphasisLoad changed a complete load: %+v", kept)
 	}
@@ -1068,7 +1068,7 @@ func TestEmphasisProtectedFromPrimaryRepair(t *testing.T) {
 	}
 	got, _ := ensureJevPrimaryCoverage(selection,
 		map[string]float64{"chest": 1.8, "legs": 1.7},
-		pool, nil, false, nil, nil, 3, protected, nil)
+		pool, nil, false, nil, nil, 3, protected, nil, nil)
 	if count := primaryExerciseCount(got, byID, "chest"); count != 2 {
 		t.Fatalf("chest primary exercises after repair = %d, want 2 (%+v)", count, got.Exercises)
 	}
@@ -1076,7 +1076,7 @@ func TestEmphasisProtectedFromPrimaryRepair(t *testing.T) {
 	// for the legs primary and undoes the extra slot.
 	unprotected, _ := ensureJevPrimaryCoverage(selection,
 		map[string]float64{"chest": 1.8, "legs": 1.7},
-		pool, nil, false, nil, nil, 3, nil, nil)
+		pool, nil, false, nil, nil, 3, nil, nil, nil)
 	if count := primaryExerciseCount(unprotected, byID, "chest"); count != 1 {
 		t.Fatalf("unprotected chest exercises = %d, want 1 (repair undoes the slot)", count)
 	}

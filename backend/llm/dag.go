@@ -672,7 +672,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		explicitProgram,
 		effectivePatterns,
 		historyResult.AvoidExercises,
-		slotCount+openerSlot(resolution), resolution.unchosenIDs(),
+		slotCount+openerSlot(resolution), resolution.unchosenIDs(), feedback.rest,
 	)
 
 	// the element extraction and its conflict records ride the
@@ -747,16 +747,18 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	}
 
 	// layer 3: load programming
+	var loadTargets []pipeline.LoadTarget
 	var loadResult pipeline.LoadProgramming
 	var loadStep model.ModelStep
 	if reuse(pipeline.StepProgramLoad) {
 		loadResult = cloneNodeResult(resume.Load)
 		loadStep = resume.Steps[pipeline.StepProgramLoad]
 	} else {
+		loadTargets = loadTargetsFor(req, exerciseResult, historyResult,
+			resolvedMethodology, exercisesByID, explicitProgram)
 		loadResult, loadStep, err = runLoadNode(
 			ctx, strategyResult, exerciseResult, historyResult,
-			loadTargetsFor(req, exerciseResult, historyResult,
-				resolvedMethodology, exercisesByID, explicitProgram),
+			loadTargets,
 			healthResult,
 			exerciseModes, weightedExercises, exerciseDifficulty, resolvedMethodology,
 			req.Modifiers, req.ModifierVariants,
@@ -806,28 +808,54 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// substitutes
 	// injected at selection time: the load node must not drop the only
 	// exercise that trains a requested primary muscle.
-	loadResult = enforceMuscleCoverage(loadResult, injectedTargeted, workByID, exerciseModes)
+	// survival guard (cycle 050): a restored block honors the same
+	// contraindication, avoid-list, rest and dose validity as a
+	// selected exercise; a refused append is recorded.
+	targetByID := make(map[string]pipeline.LoadTarget, len(loadTargets))
+	for _, target := range loadTargets {
+		targetByID[target.ExerciseID] = target
+	}
+	avoidSet := make(map[string]bool, len(historyResult.AvoidExercises))
+	for _, id := range historyResult.AvoidExercises {
+		avoidSet[id] = true
+	}
+	guard := survivalGuard{
+		patterns: effectivePatterns,
+		avoid:    avoidSet,
+		rest:     feedback.rest,
+		targets:  targetByID,
+		keepIDs:  resolution.pinIDs(),
+	}
+	var survivals []pipeline.SurvivalRecord
+	var survivalRecords []pipeline.SurvivalRecord
+	loadResult, survivalRecords = enforceMuscleCoverage(loadResult, injectedTargeted, workByID, exerciseModes, guard)
+	survivals = append(survivals, survivalRecords...)
 
 	// and for the reservation fills and compensation substitutes
 	// (cycle 021, R2/R3): a booked slot the load drops is re-added,
 	// so the coverage the reservation promised survives programming.
 	injectedBooked := bookedSurvivalExercises(
 		exerciseResult.Reservations, exerciseResult, injectedCompensation, workByID)
-	loadResult = enforceMuscleCoverage(loadResult, injectedBooked, workByID, exerciseModes)
+	loadResult, survivalRecords = enforceMuscleCoverage(loadResult, injectedBooked, workByID, exerciseModes, guard)
+	survivals = append(survivals, survivalRecords...)
 	// an extra emphasis slot keeps its second primary exercise
 	// through the load the same way (cycle 025): one surviving
 	// exercise is the first slot's coverage, not the emphasis.
-	loadResult = enforceEmphasisLoad(loadResult, exerciseResult.Reservations,
-		exerciseResult, workByID, exerciseModes)
+	loadResult, survivalRecords = enforceEmphasisLoad(loadResult, exerciseResult.Reservations,
+		exerciseResult, workByID, exerciseModes, guard)
+	survivals = append(survivals, survivalRecords...)
 
 	// soft-pin survival in the load (cycle 022, R4): the opener
 	// opens the work routine at the asked minutes, a dropped named
 	// exercise returns, an excluded exercise leaves. Repairs
 	// record the load as the opponent the prompt beat, and the
 	// selection step is re-recorded with the final records.
-	if records := enforceSoftPinLoad(&loadResult, resolution); len(records) > 0 {
+	records, pinSurvivals := enforceSoftPinLoad(&loadResult, resolution, guard)
+	survivals = append(survivals, pinSurvivals...)
+	if len(records) > 0 || len(survivals) > 0 {
 		conflicts = append(conflicts, records...)
 		exerciseResult.Conflicts = conflicts
+		exerciseResult.Survivals = survivals
 		if out, err := json.Marshal(exerciseResult); err == nil {
 			payload := exerciseStep.LLM.Data()
 			payload.Output = string(out)
@@ -4018,7 +4046,7 @@ func runExercisesNode(
 	result, _ = ensureJevPrimaryCoverage(result, targeting.Scores,
 		workExercises, recentExerciseIDs, explicitProgram,
 		constraints.ContraindicatedPatterns, history.AvoidExercises,
-		maxExercises, emphasisProtectedIDs(result, result.Reservations, workByID), deprioritized)
+		maxExercises, emphasisProtectedIDs(result, result.Reservations, workByID), deprioritized, restMuscles)
 	// the step output is the deterministic final selection, records
 	// included, not the model's raw answer.
 	if out, err := json.Marshal(result); err == nil {

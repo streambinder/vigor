@@ -63,6 +63,7 @@ func ensureJevPrimaryCoverage(
 	maxWorkExercises int,
 	protectedIDs map[string]bool,
 	deprioritized map[string]bool,
+	restMuscles map[string]bool,
 ) (pipeline.ExerciseSelection, map[string]string) {
 	injected := make(map[string]string)
 	if explicitProgram || len(scores) == 0 || len(candidates) == 0 {
@@ -146,6 +147,9 @@ func ensureJevPrimaryCoverage(
 					continue
 				}
 				if matchesContraindicatedPattern(ex, contraindicatedPatterns) {
+					continue
+				}
+				if trainsRestedPrimary(ex, restMuscles) {
 					continue
 				}
 				return ex, true
@@ -293,6 +297,7 @@ func ensureMuscleCoverage(
 	contraindicatedPatterns []string,
 	avoidExercises []string,
 	deprioritized map[string]bool,
+	restMuscles map[string]bool,
 ) (pipeline.ExerciseSelection, map[string]string) {
 	injected := make(map[string]string)
 	if explicitProgram || len(gaps) == 0 || len(candidates) == 0 {
@@ -362,6 +367,9 @@ func ensureMuscleCoverage(
 				if matchesContraindicatedPattern(ex, contraindicatedPatterns) {
 					continue
 				}
+				if trainsRestedPrimary(ex, restMuscles) {
+					continue
+				}
 				selection.Exercises = append(selection.Exercises, pipeline.SelectedExercise{
 					ExerciseID: ex.ID,
 					Rationale:  "deterministic coverage for " + muscle,
@@ -423,6 +431,7 @@ func ensureTargetedMuscleCoverage(
 	avoidExercises []string,
 	maxWorkExercises int,
 	deprioritized map[string]bool,
+	restMuscles map[string]bool,
 ) (pipeline.ExerciseSelection, map[string]string) {
 	injected := make(map[string]string)
 	if explicitProgram || len(requestedMuscles) == 0 || len(candidates) == 0 {
@@ -487,7 +496,7 @@ func ensureTargetedMuscleCoverage(
 
 	selection, injected = ensureMuscleCoverage(
 		selection, gaps, candidates, recentExerciseIDs,
-		explicitProgram, contraindicatedPatterns, avoidExercises, deprioritized,
+		explicitProgram, contraindicatedPatterns, avoidExercises, deprioritized, restMuscles,
 	)
 	for muscle, exerciseID := range injected {
 		for i := range selection.Exercises {
@@ -586,23 +595,116 @@ func reconcileSelectionForCopy(
 	return reconciled
 }
 
+// survivalGuard carries the constraints and the dose source a
+// load-time survival append must honor (cycle 050). The append
+// restores a booked exercise the load node dropped. It must serve
+// the same validity as a selected exercise: no contraindicated,
+// avoided or rested exercise, and a load target weight for every
+// loadable exercise. KeepIDs are the soft-pin exemption: the
+// explicit element wins over the contraindication, recorded
+// upstream, but dose validity still applies.
+type survivalGuard struct {
+	patterns []string
+	avoid    map[string]bool
+	rest     map[string]bool
+	targets  map[string]pipeline.LoadTarget
+	keepIDs  map[string]bool
+}
+
+// appendSurvivalBlock appends one survival block for ex, or
+// refuses with a named record. A refusal serves no invalid
+// activity: the coverage loss is recorded, never silent, and the
+// muscle joins the uncovered report downstream. The dose comes
+// from the load target extracted for the selection; a loadable
+// exercise without a target weight is refused instead of
+// inventing a load. Duration and reps defaults stay the mode
+// defaults when no target prices the exercise.
+func appendSurvivalBlock(
+	load pipeline.LoadProgramming,
+	muscle string,
+	ex model.Exercise,
+	mode string,
+	repeats int,
+	guard survivalGuard,
+) (pipeline.LoadProgramming, pipeline.SurvivalRecord) {
+	record := pipeline.SurvivalRecord{Muscle: muscle, ExerciseID: ex.ID}
+	refuse := func(reason string) (pipeline.LoadProgramming, pipeline.SurvivalRecord) {
+		record.Kind = "unfilled"
+		record.Note = reason
+		log.Debug().Str("muscle", muscle).Str("exercise_id", ex.ID).Str("reason", reason).
+			Msg("survival append refused")
+		return load, record
+	}
+	if !guard.keepIDs[ex.ID] {
+		switch {
+		case matchesContraindicatedPattern(ex, guard.patterns):
+			return refuse("contraindicated exercise")
+		case guard.avoid[ex.ID]:
+			return refuse("avoid-listed exercise")
+		case trainsRestedPrimary(ex, guard.rest):
+			return refuse("rested muscle")
+		}
+	}
+	target, hasTarget := guard.targets[ex.ID]
+	if ex.Loadable && (!hasTarget || target.WeightKg <= 0) {
+		return refuse("no load target for loadable exercise")
+	}
+	activity := pipeline.ProgrammedActivity{ExerciseID: ex.ID, Rest: 60}
+	if mode == "duration" {
+		activity.Duration = 60
+	} else {
+		activity.Reps = 10
+	}
+	if hasTarget {
+		activity.WeightKg = target.WeightKg
+		if mode != "duration" && target.Reps > 0 {
+			activity.Reps = target.Reps
+		}
+		record.Note = "load target " + target.Kind
+	}
+	block := pipeline.ProgrammedBlock{
+		Activities: []pipeline.ProgrammedActivity{activity},
+		Repeats:    repeats,
+		Rest:       60,
+	}
+	appended := false
+	for i := range load.Routines {
+		if load.Routines[i].Type == "work" {
+			load.Routines[i].Blocks = append(load.Routines[i].Blocks, block)
+			appended = true
+			break
+		}
+	}
+	if !appended {
+		load.Routines = append(load.Routines, pipeline.ProgrammedRoutine{
+			Type:   "work",
+			Blocks: []pipeline.ProgrammedBlock{block},
+		})
+	}
+	record.Kind = "appended"
+	log.Debug().Str("muscle", muscle).Str("exercise_id", ex.ID).Msg("enforced coverage work block")
+	return load, record
+}
+
 // enforceMuscleCoverage deterministically guarantees that every gap muscle
 // injected at selection time survives program load. The load node is an
 // LLM and may drop exercises when building routines; any injected muscle left
 // without a work activity in the final program gets its injected exercise
-// appended as a standalone work block with mode-derived defaults, so
-// coverage completes by construction. Muscles the load node already covers
-// with a different work exercise are left alone. byID resolves exercise
-// primary muscles; modes maps exercise IDs to their mode ("duration" or
-// "reps").
+// appended as a standalone work block with a valid dose (cycle 050), so
+// coverage completes by construction where a valid append exists. A
+// refused append is recorded and the muscle stays uncovered. Muscles the
+// load node already covers with a different work exercise are left alone.
+// byID resolves exercise primary muscles; modes maps exercise IDs to their
+// mode ("duration" or "reps").
 func enforceMuscleCoverage(
 	load pipeline.LoadProgramming,
 	injected map[string]string,
 	byID map[string]model.Exercise,
 	modes map[string]string,
-) pipeline.LoadProgramming {
+	guard survivalGuard,
+) (pipeline.LoadProgramming, []pipeline.SurvivalRecord) {
 	if len(injected) == 0 {
-		return load
+		return load, nil
 	}
 
 	covered := make(map[string]bool)
@@ -628,43 +730,22 @@ func enforceMuscleCoverage(
 		}
 	}
 	if len(missing) == 0 {
-		return load
+		return load, nil
 	}
 	sort.Strings(missing)
 
+	var records []pipeline.SurvivalRecord
 	for _, muscle := range missing {
 		exerciseID := injected[muscle]
-		activity := pipeline.ProgrammedActivity{
-			ExerciseID: exerciseID,
-			Rest:       60,
+		ex, ok := byID[exerciseID]
+		if !ok {
+			ex = model.Exercise{ID: exerciseID, Name: exerciseID}
 		}
-		if modes[exerciseID] == "duration" {
-			activity.Duration = 60
-		} else {
-			activity.Reps = 10
-		}
-		block := pipeline.ProgrammedBlock{
-			Activities: []pipeline.ProgrammedActivity{activity},
-			Repeats:    1,
-			Rest:       60,
-		}
-		appended := false
-		for i := range load.Routines {
-			if load.Routines[i].Type == "work" {
-				load.Routines[i].Blocks = append(load.Routines[i].Blocks, block)
-				appended = true
-				break
-			}
-		}
-		if !appended {
-			load.Routines = append(load.Routines, pipeline.ProgrammedRoutine{
-				Type:   "work",
-				Blocks: []pipeline.ProgrammedBlock{block},
-			})
-		}
-		log.Debug().Str("muscle", muscle).Str("exercise_id", exerciseID).Msg("enforced coverage work block")
+		var record pipeline.SurvivalRecord
+		load, record = appendSurvivalBlock(load, muscle, ex, modes[exerciseID], 1, guard)
+		records = append(records, record)
 	}
-	return load
+	return load, records
 }
 
 // filterSelectionToLoadForCopy returns the copy-facing selection

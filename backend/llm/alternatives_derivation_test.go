@@ -62,7 +62,7 @@ func TestUnchosenAlternativeMarkedAndDeprioritized(t *testing.T) {
 		{ExerciseID: "machine-a", Phase: "work"},
 	}}
 	got, injected := ensureMuscleCoverage(selection, map[string]int{"legs": 0},
-		pool, nil, false, nil, nil, resolution.unchosenIDs())
+		pool, nil, false, nil, nil, resolution.unchosenIDs(), nil)
 	_ = got
 	if injected["legs"] == "machine-b" {
 		t.Errorf("coverage injected the unchosen alternative over other legs work: %v", injected)
@@ -72,7 +72,7 @@ func TestUnchosenAlternativeMarkedAndDeprioritized(t *testing.T) {
 		{ExerciseID: "push-up", Phase: "work"},
 	}}
 	_, injected = ensureMuscleCoverage(emptySelection, map[string]int{"legs": 0},
-		onlyUnchosen, nil, false, nil, nil, resolution.unchosenIDs())
+		onlyUnchosen, nil, false, nil, nil, resolution.unchosenIDs(), nil)
 	if injected["legs"] != "machine-b" {
 		t.Errorf("coverage last resort = %v, want machine-b when nothing else serves", injected)
 	}
@@ -118,7 +118,7 @@ func TestEnforceSoftPinLoadMinutesSingleBout(t *testing.T) {
 		Type:   "work",
 		Blocks: []pipeline.ProgrammedBlock{{Repeats: 2, Activities: []pipeline.ProgrammedActivity{{ExerciseID: "push-up", Reps: 10}}}},
 	}}}
-	enforceSoftPinLoad(&load, resolution)
+	enforceSoftPinLoad(&load, resolution, survivalGuard{})
 	last := load.Routines[0].Blocks[len(load.Routines[0].Blocks)-1]
 	if last.Repeats != 1 || len(last.Activities) != 1 ||
 		last.Activities[0].ExerciseID != "machine-b" || last.Activities[0].Duration != 480 {
