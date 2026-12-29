@@ -593,6 +593,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get failedToShuffleExercise => '更换动作失败';
 
   @override
+  String get exerciseSwapped => '动作已替换';
+
+  @override
+  String get failedToSwapExercise => '替换动作失败';
+
+  @override
   String get strategy => '策略';
 
   @override

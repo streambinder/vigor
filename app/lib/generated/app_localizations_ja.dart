@@ -593,6 +593,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get failedToShuffleExercise => 'エクササイズの変更に失敗しました';
 
   @override
+  String get exerciseSwapped => 'エクササイズを置き換えました';
+
+  @override
+  String get failedToSwapExercise => 'エクササイズの置き換えに失敗しました';
+
+  @override
   String get strategy => '戦略';
 
   @override

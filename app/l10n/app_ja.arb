@@ -184,6 +184,8 @@
   "shuffleExercise": "エクササイズを変更",
   "exerciseShuffled": "エクササイズを変更しました",
   "failedToShuffleExercise": "エクササイズの変更に失敗しました",
+  "exerciseSwapped": "エクササイズを置き換えました",
+  "failedToSwapExercise": "エクササイズの置き換えに失敗しました",
   "strategy": "戦略",
   "typeSelection": "タイプ選択",
   "progression": "進行",

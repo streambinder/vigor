@@ -611,6 +611,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get failedToShuffleExercise => 'Falha ao trocar exercício';
 
   @override
+  String get exerciseSwapped => 'Exercício substituído';
+
+  @override
+  String get failedToSwapExercise => 'Falha ao substituir exercício';
+
+  @override
   String get strategy => 'Estratégia';
 
   @override

@@ -1218,6 +1218,18 @@ abstract class AppLocalizations {
   /// **'Failed to shuffle exercise'**
   String get failedToShuffleExercise;
 
+  /// No description provided for @exerciseSwapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise swapped'**
+  String get exerciseSwapped;
+
+  /// No description provided for @failedToSwapExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to swap exercise'**
+  String get failedToSwapExercise;
+
   /// No description provided for @strategy.
   ///
   /// In en, this message translates to:

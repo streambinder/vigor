@@ -305,6 +305,8 @@
   "shuffleExercise": "Shuffle exercise",
   "exerciseShuffled": "Exercise shuffled",
   "failedToShuffleExercise": "Failed to shuffle exercise",
+  "exerciseSwapped": "Exercise swapped",
+  "failedToSwapExercise": "Failed to swap exercise",
   "strategy": "Strategy",
   "typeSelection": "Type Selection",
   "progression": "Progression",

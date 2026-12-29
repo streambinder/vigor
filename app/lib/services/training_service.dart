@@ -804,6 +804,36 @@ class TrainingService {
     }
   }
 
+  Future<ApiResponse<Activity>> swapActivity(
+    String activityId,
+    String exerciseId,
+  ) async {
+    AppLogger.debug('[TrainingService] Swapping activity: $activityId');
+
+    final response = await _apiService.post(
+      '/activity/swap/$activityId',
+      body: {'exercise_id': exerciseId},
+    );
+
+    if (response.isSuccess && response.data != null) {
+      try {
+        final activity = Activity.fromJson(response.data!);
+        AppLogger.info('[TrainingService] Swapped activity: $activityId');
+        emitEvent?.call(TrainingListChanged());
+        return ApiResponse.success(activity, response.statusCode);
+      } catch (e) {
+        AppLogger.error('[TrainingService] failed to parse swapped activity', e);
+        return ApiResponse.error('Failed to parse swapped activity', response.statusCode);
+      }
+    } else {
+      AppLogger.error('[TrainingService] Failed to swap activity: ${response.error}');
+      return ApiResponse.error(
+        response.error ?? 'Failed to swap activity',
+        response.statusCode,
+      );
+    }
+  }
+
   Future<ApiResponse<Map<String, String>>> shareTraining(String trainingId) async {
     final response = await _apiService.post('/training/share/$trainingId');
     if (response.isSuccess && response.data != null) {

@@ -4,8 +4,10 @@ import (
 	"encoding/json"
 	"errors"
 	"slices"
+	"sort"
 
 	"github.com/google/uuid"
+	"github.com/lib/pq"
 	"github.com/streambinder/vigor/database"
 	"github.com/streambinder/vigor/model"
 	"gorm.io/datatypes"
@@ -18,54 +20,72 @@ var (
 	ErrNoAlternativeFound = errors.New("no alternative exercise found")
 	ErrInvalidExercise    = errors.New("activity has no valid exercise")
 	ErrNotParticipant     = errors.New("only training participants can shuffle exercises")
+	ErrUnknownExercise    = errors.New("unknown exercise")
+	ErrMobilityInWork     = errors.New("mobility exercise cannot enter a work routine")
 )
 
-// ShuffleActivity replaces an activity's exercise with a random alternative.
-// Training owner or partners can shuffle; alternatives are filtered by average proficiency.
-func ShuffleActivity(userID uuid.UUID, activityID string) (model.Activity, error) {
-	var activity model.Activity
-	if err := database.DB.First(&activity, "id = ?", activityID).Error; err != nil {
-		return model.Activity{}, ErrActivityNotFound
+// activityContext is the loaded training tree around one
+// activity, shared by shuffle and swap authorization.
+type activityContext struct {
+	activity model.Activity
+	routine  model.Routine
+	training model.Training
+	partners []model.Partner
+}
+
+// loadActivityContext loads the activity, its routine and
+// training, and authorizes the caller as owner or partner on
+// a training that is not completed yet.
+func loadActivityContext(userID uuid.UUID, activityID string) (activityContext, error) {
+	var ctx activityContext
+	if err := database.DB.First(&ctx.activity, "id = ?", activityID).Error; err != nil {
+		return ctx, ErrActivityNotFound
 	}
 
 	var block model.Block
-	if err := database.DB.First(&block, "id = ?", activity.BlockID).Error; err != nil {
-		return model.Activity{}, ErrActivityNotFound
+	if err := database.DB.First(&block, "id = ?", ctx.activity.BlockID).Error; err != nil {
+		return ctx, ErrActivityNotFound
 	}
 
-	var routine model.Routine
-	if err := database.DB.First(&routine, "id = ?", block.RoutineID).Error; err != nil {
-		return model.Activity{}, ErrActivityNotFound
+	if err := database.DB.First(&ctx.routine, "id = ?", block.RoutineID).Error; err != nil {
+		return ctx, ErrActivityNotFound
 	}
 
-	var training model.Training
 	if err := database.DB.
 		Preload("Routines", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
 		Preload("Routines.Blocks", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
 		Preload("Routines.Blocks.Activities", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
-		First(&training, "id = ?", routine.TrainingID).Error; err != nil {
-		return model.Activity{}, ErrActivityNotFound
+		First(&ctx.training, "id = ?", ctx.routine.TrainingID).Error; err != nil {
+		return ctx, ErrActivityNotFound
 	}
 
-	// get partners for authorization and proficiency calculation
-	var partners []model.Partner
-	database.DB.Where("training_id = ?", training.ID).Find(&partners)
+	database.DB.Where("training_id = ?", ctx.training.ID).Find(&ctx.partners)
 
-	// check if user is owner or partner
-	isParticipant := training.UserID == userID
-	for _, p := range partners {
-		if p.UserID == userID {
+	isParticipant := ctx.training.UserID == userID
+	for _, partner := range ctx.partners {
+		if partner.UserID == userID {
 			isParticipant = true
 			break
 		}
 	}
 	if !isParticipant {
-		return model.Activity{}, ErrNotParticipant
+		return ctx, ErrNotParticipant
 	}
 
-	if training.CompletedAt != nil {
-		return model.Activity{}, ErrTrainingCompleted
+	if ctx.training.CompletedAt != nil {
+		return ctx, ErrTrainingCompleted
 	}
+	return ctx, nil
+}
+
+// ShuffleActivity replaces an activity's exercise with a random alternative.
+// Training owner or partners can shuffle; alternatives are filtered by average proficiency.
+func ShuffleActivity(userID uuid.UUID, activityID string) (model.Activity, error) {
+	ctx, err := loadActivityContext(userID, activityID)
+	if err != nil {
+		return model.Activity{}, err
+	}
+	activity, training, partners := ctx.activity, ctx.training, ctx.partners
 
 	// a plan training swaps inside the slot alternatives of
 	// its generation-time snapshot (cycle 028), owner only: the
@@ -190,6 +210,126 @@ func ShuffleActivity(userID uuid.UUID, activityID string) (model.Activity, error
 		return model.Activity{}, err
 	}
 
+	return activity, nil
+}
+
+// SwapActivity replaces an activity's exercise with the exact
+// catalog exercise the user picked in the workout view (cycle
+// 045). The proposal changes before completion, mirroring
+// shuffle: owner or partners may swap, a plan training swaps
+// owner-only and records the deviation, and the rating later
+// anchors the swapped exercise as the new proposal. The
+// explicit pick is not filtered by equipment, difficulty, or
+// generation exclusions; the catalog must know it, and a
+// mobility exercise cannot enter a work routine (cycle 042).
+func SwapActivity(userID uuid.UUID, activityID, exerciseID string) (model.Activity, error) {
+	ctx, err := loadActivityContext(userID, activityID)
+	if err != nil {
+		return model.Activity{}, err
+	}
+	activity, training := ctx.activity, ctx.training
+
+	if training.PlanID != nil && training.UserID != userID {
+		return model.Activity{}, ErrNotParticipant
+	}
+	if exerciseID == activity.ExerciseID {
+		return activity, nil
+	}
+
+	var exercise model.Exercise
+	if err := database.Knowledge.First(&exercise, "id = ?", exerciseID).Error; err != nil {
+		return model.Activity{}, ErrUnknownExercise
+	}
+	if exercise.IsMobility && ctx.routine.Type == "work" {
+		return model.Activity{}, ErrMobilityInWork
+	}
+
+	var actorProfile model.Profile
+	_ = database.DB.First(&actorProfile, "user_id = ?", userID).Error
+	snapshot := newExerciseLocalizer(actorProfile.Language,
+		[]string{exercise.ID}).localize(exercise)
+	exerciseJSON, err := json.Marshal(snapshot)
+	if err != nil {
+		return model.Activity{}, err
+	}
+
+	// the dose survives, adapted to the dimension the chosen
+	// mode declares; modifiers belonged to the replaced
+	// exercise, and weight survives only where loadable
+	switch exercise.Mode {
+	case "reps":
+		if activity.Reps == 0 {
+			activity.Reps = 10
+		}
+		activity.Duration = 0
+	case "duration":
+		if activity.Duration == 0 {
+			activity.Duration = 30
+		}
+		activity.Reps = 0
+	}
+	if !exercise.Loadable {
+		activity.WeightKg = 0
+	}
+	activity.Modifiers = nil
+	activity.ExerciseID = exercise.ID
+	activity.Name = snapshot.Name
+	activity.Detail = exerciseJSON
+	if err := database.DB.Save(&activity).Error; err != nil {
+		return model.Activity{}, err
+	}
+
+	// impacted-muscle labels describe the served program
+	// (cycle 041), so a swap recomputes them from the work
+	// activities as they now stand
+	exerciseMuscles := make(map[string][]string)
+	for i := range training.Routines {
+		for j := range training.Routines[i].Blocks {
+			for k := range training.Routines[i].Blocks[j].Activities {
+				standing := &training.Routines[i].Blocks[j].Activities[k]
+				if standing.ID == activity.ID {
+					standing.ExerciseID = exercise.ID
+					exerciseMuscles[exercise.ID] = exercise.Muscles
+					continue
+				}
+				var detail struct {
+					Muscles []string `json:"muscles"`
+				}
+				if err := json.Unmarshal(standing.Detail, &detail); err == nil {
+					exerciseMuscles[standing.ExerciseID] = detail.Muscles
+				}
+			}
+		}
+	}
+	muscles := servedMuscles(&training, exerciseMuscles)
+	sort.Strings(muscles)
+	if err := database.DB.Model(&model.Training{}).
+		Where("id = ?", training.ID).
+		Update("muscles", pq.Array(muscles)).Error; err != nil {
+		return model.Activity{}, err
+	}
+
+	if training.PlanID != nil && activity.PlanSlotID != "" {
+		deviations := make([]model.PlanDeviation, 0, len(training.PlanDeviations.Data())+1)
+		replacedID := ctx.activity.ExerciseID
+		for _, deviation := range training.PlanDeviations.Data() {
+			if deviation.SlotID != activity.PlanSlotID {
+				deviations = append(deviations, deviation)
+			} else {
+				replacedID = deviation.ExerciseID
+			}
+		}
+		deviations = append(deviations, model.PlanDeviation{
+			SlotID: activity.PlanSlotID, ExerciseID: replacedID,
+			Kind: model.PlanDeviationSwap, Reason: "user",
+			ReplacementID: exercise.ID,
+		})
+		if err := database.DB.Model(&model.Training{}).
+			Where("id = ?", training.ID).
+			Update("plan_deviations", datatypes.NewJSONType(deviations)).Error; err != nil {
+			return model.Activity{}, err
+		}
+	}
 	return activity, nil
 }
 
