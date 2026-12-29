@@ -5,6 +5,7 @@ package vigor
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
 	"strings"
@@ -233,6 +234,18 @@ func (r *Real) Readiness(loc *time.Location) (*int, error) {
 	return &resp.Score, nil
 }
 
+// generationError classifies a Vigor generation failure for the
+// engine retry: malformed or cancelled generation and a postponed
+// plan session are retryable with the identical request; validation
+// and configuration errors are not.
+func generationError(err error) error {
+	if errors.Is(err, service.ErrMalformedTraining) ||
+		errors.Is(err, service.ErrGenerationCancelled) {
+		return fmt.Errorf("%w: %w", engine.ErrGeneration, err)
+	}
+	return err
+}
+
 // Generate requests one training through plan or custom generation.
 func (r *Real) Generate(req engine.GenerateRequest) (engine.Served, error) {
 	var training *model.Training
@@ -243,10 +256,10 @@ func (r *Real) Generate(req engine.GenerateRequest) (engine.Served, error) {
 		}
 		generated, postpone, err := service.GeneratePlanTraining(r.userID, r.planID, "", &gymID, r.loc)
 		if err != nil {
-			return engine.Served{}, err
+			return engine.Served{}, generationError(err)
 		}
 		if postpone != nil {
-			return engine.Served{}, fmt.Errorf("plan generation postponed at low readiness")
+			return engine.Served{}, fmt.Errorf("%w: plan generation postponed at low readiness", engine.ErrGeneration)
 		}
 		training = generated
 	} else {
@@ -262,7 +275,7 @@ func (r *Real) Generate(req engine.GenerateRequest) (engine.Served, error) {
 			req.Flags, req.DisableGym, req.DisableDefault, requestJSON, r.loc, nil,
 		)
 		if err != nil {
-			return engine.Served{}, err
+			return engine.Served{}, generationError(err)
 		}
 		training = generated
 	}

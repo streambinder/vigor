@@ -27,6 +27,14 @@ type Manifest struct {
 	FinishedAt     string  `json:"finished_at"`
 	RuntimeSeconds float64 `json:"runtime_seconds"`
 	Anomalies      int     `json:"anomalies"`
+	// GenerationAttempts and GenerationFailures count every Vigor
+	// generation try, retries included, so a served-after-retry
+	// session never hides the failures before it.
+	GenerationAttempts int `json:"generation_attempts"`
+	GenerationFailures int `json:"generation_failures"`
+	// Outcome is "complete" or "failed"; a failed run writes its
+	// partial evidence with the failure in the events.
+	Outcome string `json:"outcome"`
 }
 
 // Event is one recorded proposal, decision, draw or state transition.
@@ -94,8 +102,10 @@ func writeJSONL[T any](path string, rows []T) error {
 func markdown(m Manifest, events []Event, sessions []SessionRecord) string {
 	var b strings.Builder
 	fmt.Fprintf(&b, "# Lifecycle run: %s, %s, seed %d\n\n", m.Profile, m.Length, m.Seed)
-	fmt.Fprintf(&b, "Outcome: %d sessions over %d days, %d anomalies, %.1fs runtime.\n\n",
-		m.Sessions, m.Days, m.Anomalies, m.RuntimeSeconds)
+	fmt.Fprintf(&b, "Outcome: %s, %d sessions over %d days, %d anomalies, %.1fs runtime.\n\n",
+		m.Outcome, m.Sessions, m.Days, m.Anomalies, m.RuntimeSeconds)
+	fmt.Fprintf(&b, "Generation: %d attempts, %d failures.\n\n",
+		m.GenerationAttempts, m.GenerationFailures)
 
 	b.WriteString("## Run\n\n")
 	fmt.Fprintf(&b, "- Profile: %s\n", m.Profile)

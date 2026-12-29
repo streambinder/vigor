@@ -14,6 +14,7 @@ func testManifest() Manifest {
 		Vigor: "fake", Seed: 42, StartDate: "2027-01-04", Days: 30, Sessions: 16,
 		CodeSHA: "abc123", StartedAt: "2027-01-04T08:00:00Z",
 		FinishedAt: "2027-01-04T08:10:00Z", RuntimeSeconds: 600, Anomalies: 1,
+		GenerationAttempts: 19, GenerationFailures: 3, Outcome: "complete",
 	}
 }
 
@@ -63,7 +64,8 @@ func TestWrite(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, want := range []string{
-		"Outcome: 16 sessions over 30 days, 1 anomalies",
+		"Outcome: complete, 16 sessions over 30 days, 1 anomalies",
+		"Generation: 19 attempts, 3 failures.",
 		"Sessions per week: 3.73",
 		"train: 1 days", "rest: 1 days", "event actor-plan: 1",
 		"Quality sessions: 1/1 (100%)",

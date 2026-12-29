@@ -1,6 +1,7 @@
 package vigor
 
 import (
+	"errors"
 	"fmt"
 	"testing"
 	"time"
@@ -10,6 +11,7 @@ import (
 	"github.com/streambinder/vigor/clock"
 	"github.com/streambinder/vigor/database"
 	"github.com/streambinder/vigor/model"
+	"github.com/streambinder/vigor/service"
 	"gorm.io/gorm"
 
 	"github.com/streambinder/vigor/lifecycle/athlete"
@@ -261,5 +263,17 @@ func TestServedUnknownExercise(t *testing.T) {
 	}
 	if _, err := NewReal().served(&training); err == nil {
 		t.Fatal("expected catalog error")
+	}
+}
+
+func TestGenerationErrorClassification(t *testing.T) {
+	for _, err := range []error{service.ErrMalformedTraining, service.ErrGenerationCancelled} {
+		if got := generationError(err); !errors.Is(got, engine.ErrGeneration) || !errors.Is(got, err) {
+			t.Fatalf("%v classified as %v", err, got)
+		}
+	}
+	other := errors.New("validation failed")
+	if got := generationError(other); errors.Is(got, engine.ErrGeneration) {
+		t.Fatalf("non-generation error classified retryable: %v", got)
 	}
 }
