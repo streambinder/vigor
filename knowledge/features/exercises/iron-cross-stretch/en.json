@@ -27,7 +27,7 @@
     "Repeat the stretch on the other side",
     "Continue alternating sides for the desired number of repetitions"
   ],
-  "difficulty": 75,
+  "difficulty": 35,
   "is_mobility": true,
   "mode": "duration"
 }

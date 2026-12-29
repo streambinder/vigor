@@ -24,7 +24,7 @@
     "Return to the starting position and repeat on the other side",
     "Continue alternating sides for the desired number of repetitions"
   ],
-  "difficulty": 45,
+  "difficulty": 35,
   "is_mobility": false,
   "mode": "reps",
   "patterns": ["deep-spinal-flexion", "loaded-rotation"]

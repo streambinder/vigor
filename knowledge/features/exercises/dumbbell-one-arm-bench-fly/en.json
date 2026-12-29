@@ -31,7 +31,7 @@
     "Pause when your arm is parallel to the ground, then reverse the movement and bring the dumbbell back to the starting position, squeezing your chest at the top.",
     "Switch arms and repeat."
   ],
-  "difficulty": 70,
+  "difficulty": 40,
   "is_mobility": false,
   "mode": "reps"
 }

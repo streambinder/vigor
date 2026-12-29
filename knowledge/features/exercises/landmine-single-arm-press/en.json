@@ -29,7 +29,7 @@
     "Control the descent",
     "Complete reps then switch arms"
   ],
-  "difficulty": 50,
+  "difficulty": 30,
   "is_mobility": false,
   "mode": "reps"
 }

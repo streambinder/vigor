@@ -30,7 +30,7 @@
     "Pause for a moment at the top of the movement.",
     "Slowly release the bar back to the starting position, controlling the return."
   ],
-  "difficulty": 45,
+  "difficulty": 40,
   "is_mobility": false,
   "mode": "reps"
 }

@@ -29,7 +29,7 @@
     "Pause for a moment at the top of the movement.",
     "Lower the barbell slowly under control to the starting position."
   ],
-  "difficulty": 40,
+  "difficulty": 30,
   "is_mobility": false,
   "mode": "reps"
 }

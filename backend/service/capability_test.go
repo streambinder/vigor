@@ -24,3 +24,13 @@ func TestProgressiveMargin(t *testing.T) {
 		}
 	}
 }
+
+func TestShuffleMaxDifficulty(t *testing.T) {
+	if _, capped := shuffleMaxDifficulty(map[string]float64{}, "back", 22.5); capped {
+		t.Error("no baseline capped the shuffle ceiling, want the cycle 044 bypass")
+	}
+	maxAllowed, capped := shuffleMaxDifficulty(map[string]float64{"back": 50}, "back", 22.5)
+	if !capped || maxAllowed != 72.5 {
+		t.Errorf("baseline ceiling = %v capped %v, want 72.5 capped", maxAllowed, capped)
+	}
+}

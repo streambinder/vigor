@@ -30,7 +30,7 @@
     "Repeat the twist to the left side",
     "Continue alternating twists for the desired number of repetitions"
   ],
-  "difficulty": 45,
+  "difficulty": 30,
   "is_mobility": false,
   "mode": "reps",
   "patterns": ["loaded-rotation"]

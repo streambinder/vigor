@@ -31,7 +31,7 @@
     "Slowly bring your arm back to the starting position, maintaining control throughout the movement",
     "Repeat for the desired number of repetitions, then switch sides"
   ],
-  "difficulty": 70,
+  "difficulty": 40,
   "is_mobility": false,
   "mode": "either"
 }

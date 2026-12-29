@@ -32,7 +32,7 @@
     "Return to the center and rotate to the other side.",
     "Lower your upper body back down to the starting position."
   ],
-  "difficulty": 45,
+  "difficulty": 35,
   "is_mobility": false,
   "mode": "reps",
   "patterns": ["spinal-extension"]

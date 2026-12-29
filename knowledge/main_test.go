@@ -926,3 +926,16 @@ func TestValidateKnowledgeFiles(t *testing.T) {
 		t.Run(name, func(t *testing.T) { run(t, mutate) })
 	}
 }
+
+func TestValidateDifficulty(t *testing.T) {
+	for _, difficulty := range []int{5, 45, 100} {
+		if err := validateDifficulty(model.Exercise{ID: "fixture", Difficulty: difficulty}); err != nil {
+			t.Errorf("difficulty %d: %v, want accepted", difficulty, err)
+		}
+	}
+	for _, difficulty := range []int{0, 3, 48, 105} {
+		if err := validateDifficulty(model.Exercise{ID: "fixture", Difficulty: difficulty}); err == nil {
+			t.Errorf("difficulty %d accepted, want rejection", difficulty)
+		}
+	}
+}

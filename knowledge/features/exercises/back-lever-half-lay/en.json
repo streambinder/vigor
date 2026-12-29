@@ -30,7 +30,7 @@
     "Keep torso parallel to the ground",
     "Hold for the prescribed time"
   ],
-  "difficulty": 80,
+  "difficulty": 70,
   "is_mobility": false,
   "mode": "either",
   "patterns": [

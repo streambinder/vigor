@@ -25,7 +25,7 @@
     "Pull diagonally up across body to opposite shoulder",
     "Control return and repeat"
   ],
-  "difficulty": 45,
+  "difficulty": 40,
   "is_mobility": false,
   "mode": "reps",
   "patterns": ["loaded-rotation"]

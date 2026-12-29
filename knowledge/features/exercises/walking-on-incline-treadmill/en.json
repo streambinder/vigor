@@ -18,7 +18,7 @@
     "Continue walking on the incline treadmill for the desired duration of your cardio workout",
     "Gradually decrease the incline and speed of the treadmill to cool down before stopping"
   ],
-  "difficulty": 30,
+  "difficulty": 20,
   "is_mobility": false,
   "mode": "either",
   "aliases": ["Walking On Incline Treadmill"]

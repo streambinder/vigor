@@ -30,7 +30,7 @@
     "Repeat the rotation to the opposite side",
     "Continue alternating sides for the desired number of repetitions"
   ],
-  "difficulty": 45,
+  "difficulty": 40,
   "is_mobility": false,
   "mode": "reps",
   "patterns": ["loaded-rotation"]

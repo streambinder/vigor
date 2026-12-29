@@ -399,6 +399,18 @@ func exerciseEmbeddingTexts(bundle exerciseBundle) []exerciseEmbeddingText {
 	return texts
 }
 
+// validateDifficulty guards the declared scale of
+// features/difficulty.json (cycle 047): every catalog exercise
+// carries a difficulty inside the scale on the declared step, so
+// a missing or off-scale value fails the bootstrap instead of
+// silently shipping as unrated.
+func validateDifficulty(row model.Exercise) error {
+	if row.Difficulty < 5 || row.Difficulty > 100 || row.Difficulty%5 != 0 {
+		return fmt.Errorf("exercise %s carries difficulty %d, want 5-100 in steps of 5", row.ID, row.Difficulty)
+	}
+	return nil
+}
+
 func boostrapExercises(gormDB *gorm.DB) error {
 	bundles, err := loadExerciseCatalog(filepath.Join("features", "exercises"))
 	if err != nil {
@@ -506,6 +518,9 @@ func boostrapExercises(gormDB *gorm.DB) error {
 		}
 		if !validForces[row.Force] {
 			return fmt.Errorf("exercise %s carries unknown or missing force %q", row.ID, row.Force)
+		}
+		if err := validateDifficulty(row); err != nil {
+			return err
 		}
 		if len(row.PrimaryMuscles) == 0 {
 			return fmt.Errorf("exercise %s carries no primaryMuscles", row.ID)

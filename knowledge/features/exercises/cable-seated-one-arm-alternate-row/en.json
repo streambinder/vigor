@@ -18,7 +18,7 @@
     "Slowly release the handle back to the starting position, controlling the return.",
     "Repeat with the other arm, alternating between arms."
   ],
-  "difficulty": 65,
+  "difficulty": 45,
   "is_mobility": false,
   "mode": "reps"
 }

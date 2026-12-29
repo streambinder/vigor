@@ -25,7 +25,7 @@
     "Pull diagonally down across body to opposite hip",
     "Control return and repeat"
   ],
-  "difficulty": 45,
+  "difficulty": 40,
   "is_mobility": false,
   "mode": "reps",
   "patterns": ["loaded-rotation"]

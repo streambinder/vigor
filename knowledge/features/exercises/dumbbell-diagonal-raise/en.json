@@ -16,7 +16,7 @@
     "Lower with control along the same diagonal path",
     "Complete reps on one side, then switch"
   ],
-  "difficulty": 45,
+  "difficulty": 35,
   "is_mobility": false,
   "mode": "reps"
 }

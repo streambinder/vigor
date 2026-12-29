@@ -16,7 +16,7 @@
     "As you reach the bottom of the movement, quickly reverse the motion and rotate your torso to the left, swinging the barbell up and across your body towards your left shoulder",
     "Continue this twisting motion, alternating sides, for the desired number of repetitions"
   ],
-  "difficulty": 45,
+  "difficulty": 40,
   "is_mobility": false,
   "mode": "either",
   "aliases": ["landmine", "Barbell Landmine 180"],

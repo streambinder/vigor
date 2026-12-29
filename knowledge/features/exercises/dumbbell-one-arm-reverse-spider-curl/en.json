@@ -27,7 +27,7 @@
     "Slowly lower the dumbbell back to the starting position.",
     "Then switch arms."
   ],
-  "difficulty": 60,
+  "difficulty": 40,
   "is_mobility": false,
   "mode": "reps"
 }

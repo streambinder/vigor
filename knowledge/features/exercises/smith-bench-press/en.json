@@ -31,7 +31,7 @@
     "Pause for a moment when the bar touches your chest.",
     "Drive through your chest to push the bar back up to the starting position, fully extending your arms."
   ],
-  "difficulty": 45,
+  "difficulty": 35,
   "is_mobility": false,
   "mode": "reps"
 }

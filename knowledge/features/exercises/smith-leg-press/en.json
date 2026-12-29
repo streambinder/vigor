@@ -29,7 +29,7 @@
     "Pause for a moment at the fully extended position without locking your knees completely.",
     "Slowly bend your knees and lower the footplate back towards you, returning to the starting position."
   ],
-  "difficulty": 45,
+  "difficulty": 35,
   "is_mobility": false,
   "mode": "reps"
 }

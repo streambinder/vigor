@@ -29,7 +29,7 @@
     "Hold the stretch for 20-30 seconds",
     "Return to the starting position and repeat on the other side"
   ],
-  "difficulty": 5,
+  "difficulty": 15,
   "is_mobility": true,
   "mode": "duration"
 }

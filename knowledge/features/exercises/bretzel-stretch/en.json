@@ -28,7 +28,7 @@
     "Rotate torso toward ceiling",
     "Hold breathing deeply"
   ],
-  "difficulty": 45,
+  "difficulty": 30,
   "is_mobility": true,
   "mode": "duration"
 }

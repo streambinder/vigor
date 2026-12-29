@@ -1,0 +1,258 @@
+[
+  {
+    "id": "difficulty-scale",
+    "max": 100,
+    "max_value_share": 0.22,
+    "method": "Cycle 047 recalibration: the former default bucket was repriced by declared class, the flat unilateral loadable bump was removed, class caps were applied, and curated anchors fixed the known inversions. Values outside the default bucket and outside the artifacts keep their curated order.",
+    "min": 5,
+    "name": "Difficulty scale",
+    "semantics": "Demand at a reference dose for a trained reference user: technical, stability and skill demand plus the relative intensity needed to approach failure inside a typical rep range. Loadable work adjusts its load, so its intrinsic demand is bounded by class; bodyweight leverage is not adjustable and spans the whole scale. Comparable across muscles as demand, never as load.",
+    "step": 5
+  },
+  {
+    "cap": 35,
+    "id": "difficulty-cap-mobility",
+    "match": {
+      "mobility": true
+    },
+    "name": "Difficulty cap mobility"
+  },
+  {
+    "cap": 30,
+    "floor": 15,
+    "id": "difficulty-cap-assisted",
+    "match": {
+      "id_contains": "assisted"
+    },
+    "name": "Difficulty cap assisted"
+  },
+  {
+    "cap": 40,
+    "id": "difficulty-cap-bands-isolation-unilateral",
+    "match": {
+      "mechanic": "isolation",
+      "type": "bands",
+      "unilateral": true
+    },
+    "name": "Difficulty cap bands isolation unilateral"
+  },
+  {
+    "cap": 50,
+    "id": "difficulty-cap-bands",
+    "match": {
+      "type": "bands"
+    },
+    "name": "Difficulty cap bands"
+  },
+  {
+    "cap": 40,
+    "id": "difficulty-cap-machines-isolation-unilateral",
+    "match": {
+      "mechanic": "isolation",
+      "type": "machines_cables",
+      "unilateral": true
+    },
+    "name": "Difficulty cap machines isolation unilateral"
+  },
+  {
+    "cap": 50,
+    "id": "difficulty-cap-machines-isolation",
+    "match": {
+      "mechanic": "isolation",
+      "type": "machines_cables"
+    },
+    "name": "Difficulty cap machines isolation"
+  },
+  {
+    "cap": 55,
+    "id": "difficulty-cap-machines-compound",
+    "match": {
+      "mechanic": "compound",
+      "type": "machines_cables"
+    },
+    "name": "Difficulty cap machines compound"
+  },
+  {
+    "cap": 40,
+    "id": "difficulty-cap-free-weights-isolation-unilateral",
+    "match": {
+      "mechanic": "isolation",
+      "type": "free_weights",
+      "unilateral": true
+    },
+    "name": "Difficulty cap free weights isolation unilateral"
+  },
+  {
+    "cap": 50,
+    "id": "difficulty-cap-free-weights-isolation",
+    "match": {
+      "mechanic": "isolation",
+      "type": "free_weights"
+    },
+    "name": "Difficulty cap free weights isolation"
+  },
+  {
+    "cap": 70,
+    "id": "difficulty-cap-free-weights-compound",
+    "match": {
+      "mechanic": "compound",
+      "type": "free_weights"
+    },
+    "name": "Difficulty cap free weights compound"
+  },
+  {
+    "cap": 35,
+    "id": "difficulty-cap-special",
+    "match": {
+      "type": "special"
+    },
+    "name": "Difficulty cap special"
+  },
+  {
+    "cap": 70,
+    "id": "difficulty-cap-bodyweight-isolation",
+    "match": {
+      "mechanic": "isolation",
+      "type": "bodyweight"
+    },
+    "name": "Difficulty cap bodyweight isolation"
+  },
+  {
+    "difficulty": 15,
+    "exercise": "ankle-circles",
+    "id": "difficulty-anchor-ankle-circles",
+    "name": "Difficulty anchor ankle circles"
+  },
+  {
+    "difficulty": 25,
+    "exercise": "assisted-pull-up",
+    "id": "difficulty-anchor-assisted-pull-up",
+    "name": "Difficulty anchor assisted pull up"
+  },
+  {
+    "difficulty": 20,
+    "exercise": "band-assisted-pull-up",
+    "id": "difficulty-anchor-band-assisted-pull-up",
+    "name": "Difficulty anchor band assisted pull up"
+  },
+  {
+    "difficulty": 50,
+    "exercise": "chin-up",
+    "id": "difficulty-anchor-chin-up",
+    "name": "Difficulty anchor chin up"
+  },
+  {
+    "difficulty": 85,
+    "exercise": "frog-planche",
+    "id": "difficulty-anchor-frog-planche",
+    "name": "Difficulty anchor frog planche"
+  },
+  {
+    "difficulty": 100,
+    "exercise": "full-maltese",
+    "id": "difficulty-anchor-full-maltese",
+    "name": "Difficulty anchor full maltese"
+  },
+  {
+    "difficulty": 25,
+    "exercise": "incline-push-up",
+    "id": "difficulty-anchor-incline-push-up",
+    "name": "Difficulty anchor incline push up"
+  },
+  {
+    "difficulty": 85,
+    "exercise": "kipping-muscle-up",
+    "id": "difficulty-anchor-kipping-muscle-up",
+    "name": "Difficulty anchor kipping muscle up"
+  },
+  {
+    "difficulty": 55,
+    "exercise": "l-pull-up",
+    "id": "difficulty-anchor-l-pull-up",
+    "name": "Difficulty anchor l pull up"
+  },
+  {
+    "difficulty": 90,
+    "exercise": "lean-planche",
+    "id": "difficulty-anchor-lean-planche",
+    "name": "Difficulty anchor lean planche"
+  },
+  {
+    "difficulty": 65,
+    "exercise": "nordic-curl-machine",
+    "id": "difficulty-anchor-nordic-curl-machine",
+    "name": "Difficulty anchor nordic curl machine"
+  },
+  {
+    "difficulty": 80,
+    "exercise": "one-arm-chin-up",
+    "id": "difficulty-anchor-one-arm-chin-up",
+    "name": "Difficulty anchor one arm chin up"
+  },
+  {
+    "difficulty": 70,
+    "exercise": "tuck-planche",
+    "id": "difficulty-anchor-tuck-planche",
+    "name": "Difficulty anchor tuck planche"
+  },
+  {
+    "difficulty": 75,
+    "exercise": "tuck-planche-advanced",
+    "id": "difficulty-anchor-tuck-planche-advanced",
+    "name": "Difficulty anchor tuck planche advanced"
+  },
+  {
+    "difficulty": 85,
+    "exercise": "v-sit-on-floor",
+    "id": "difficulty-anchor-v-sit-on-floor",
+    "name": "Difficulty anchor v sit on floor"
+  },
+  {
+    "easier": "side-bridge-v-2",
+    "harder": "l-pull-up",
+    "id": "difficulty-order-side-bridge-l-pull-up",
+    "name": "Difficulty order side bridge below l pull up"
+  },
+  {
+    "easier": "cable-one-arm-curl",
+    "harder": "pull-up",
+    "id": "difficulty-order-cable-curl-pull-up",
+    "name": "Difficulty order cable curl below pull up"
+  },
+  {
+    "easier": "ankle-circles",
+    "harder": "barbell-deadlift",
+    "id": "difficulty-order-ankle-circles-deadlift",
+    "name": "Difficulty order ankle circles below deadlift"
+  },
+  {
+    "easier": "tuck-planche",
+    "harder": "tuck-planche-advanced",
+    "id": "difficulty-order-tuck-planche",
+    "name": "Difficulty order tuck planche below advanced"
+  },
+  {
+    "easier": "assisted-pull-up",
+    "harder": "pull-up",
+    "id": "difficulty-order-assisted-pull-up",
+    "name": "Difficulty order assisted below pull up"
+  },
+  {
+    "easier": "incline-push-up",
+    "harder": "push-up",
+    "id": "difficulty-order-incline-push-up",
+    "name": "Difficulty order incline below push up"
+  },
+  {
+    "easier": "smith-bench-press",
+    "harder": "barbell-bench-press",
+    "id": "difficulty-order-smith-bench-press",
+    "name": "Difficulty order smith below barbell bench press"
+  },
+  {
+    "easier": "band-squat",
+    "harder": "barbell-front-squat",
+    "id": "difficulty-order-band-squat",
+    "name": "Difficulty order band squat below barbell squat"
+  }
+]

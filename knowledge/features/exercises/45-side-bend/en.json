@@ -23,7 +23,7 @@
     "Repeat on the other side",
     "Continue alternating sides for the desired number of repetitions"
   ],
-  "difficulty": 45,
+  "difficulty": 30,
   "is_mobility": false,
   "mode": "either"
 }

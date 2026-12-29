@@ -26,7 +26,7 @@
     "Pause for a moment at the bottom, then slowly return to the starting position.",
     "Switch sides and repeat."
   ],
-  "difficulty": 45,
+  "difficulty": 40,
   "is_mobility": false,
   "mode": "reps",
   "patterns": ["deep-spinal-flexion"]

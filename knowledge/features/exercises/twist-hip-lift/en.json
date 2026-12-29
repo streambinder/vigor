@@ -27,7 +27,7 @@
     "Return to the starting position and repeat the twist to the left side",
     "Continue alternating twists for the desired number of repetitions"
   ],
-  "difficulty": 45,
+  "difficulty": 40,
   "is_mobility": false,
   "mode": "reps"
 }

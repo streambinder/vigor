@@ -30,7 +30,7 @@
     "Press the dumbbell back up to the starting position",
     "Repeat for the desired number of repetitions, then switch arms"
   ],
-  "difficulty": 80,
+  "difficulty": 60,
   "is_mobility": false,
   "mode": "reps"
 }

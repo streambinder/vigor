@@ -31,7 +31,7 @@
     "Forcefully slam the medicine ball down to the ground, using your core and shoulders to generate power",
     "Catch the medicine ball on the bounce and repeat for the desired number of repetitions"
   ],
-  "difficulty": 70,
+  "difficulty": 50,
   "is_mobility": false,
   "mode": "either"
 }

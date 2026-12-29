@@ -30,7 +30,7 @@
     "Repeat for the desired number of repetitions",
     "Switch sides and repeat with the other leg"
   ],
-  "difficulty": 45,
+  "difficulty": 40,
   "is_mobility": false,
   "mode": "reps"
 }

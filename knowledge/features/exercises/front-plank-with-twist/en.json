@@ -27,7 +27,7 @@
     "Hold for a moment, then return to the starting position.",
     "Repeat the twist on the left side and continue alternating sides."
   ],
-  "difficulty": 45,
+  "difficulty": 30,
   "is_mobility": false,
   "mode": "duration",
   "patterns": ["loaded-rotation"]

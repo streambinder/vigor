@@ -29,7 +29,7 @@
     "Hold position with body straight",
     "Maintain for desired duration"
   ],
-  "difficulty": 35,
+  "difficulty": 30,
   "is_mobility": false,
   "mode": "duration"
 }
