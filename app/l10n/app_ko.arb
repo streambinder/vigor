@@ -184,6 +184,8 @@
   "shuffleExercise": "운동 바꾸기",
   "exerciseShuffled": "운동이 변경됨",
   "failedToShuffleExercise": "운동 변경 실패",
+  "exerciseSwapped": "운동이 교체됨",
+  "failedToSwapExercise": "운동 교체 실패",
   "strategy": "전략",
   "typeSelection": "유형 선택",
   "progression": "진행",

@@ -309,6 +309,53 @@ func TestActivityShuffleSuccessRouteCoverage(t *testing.T) {
 	expectStatus(t, status, http.StatusOK, body)
 }
 
+func TestActivitySwapRouteCoverage(t *testing.T) {
+	app := Init()
+	db := setupHandlerDB(t)
+	setupHandlerKnowledge(t)
+	userID := seedHandlerUser(t, db, "swap@example.com", "")
+	strangerID := seedHandlerUser(t, db, "swapstranger@example.com", "")
+	auth := authHeader(t, db, userID)
+	trainingID := seedHandlerTraining(t, db, userID, false)
+
+	var activityID string
+	if err := db.Table("activities").Select("id").Where("block_id IN (SELECT id FROM blocks WHERE routine_id IN (SELECT id FROM routines WHERE training_id = ?))", trainingID).Scan(&activityID).Error; err != nil || activityID == "" {
+		t.Fatalf("find activity: %v %q", err, activityID)
+	}
+
+	// missing exercise id
+	status, body := doReq(t, app, http.MethodPost, "/activity/swap/"+activityID, []byte(`{}`), auth)
+	expectStatus(t, status, http.StatusBadRequest, body)
+	// stranger cannot swap
+	status, body = doReq(t, app, http.MethodPost, "/activity/swap/"+activityID,
+		[]byte(`{"exercise_id":"deadlift"}`), authHeader(t, db, strangerID))
+	expectStatus(t, status, http.StatusForbidden, body)
+	// unknown exercise fails loud
+	status, body = doReq(t, app, http.MethodPost, "/activity/swap/"+activityID,
+		[]byte(`{"exercise_id":"no-such-exercise"}`), auth)
+	expectStatus(t, status, http.StatusBadRequest, body)
+	// mobility into work is rejected
+	status, body = doReq(t, app, http.MethodPost, "/activity/swap/"+activityID,
+		[]byte(`{"exercise_id":"hip-stretch"}`), auth)
+	expectStatus(t, status, http.StatusBadRequest, body)
+	// the owner swaps to the exact catalog exercise
+	status, body = doReq(t, app, http.MethodPost, "/activity/swap/"+activityID,
+		[]byte(`{"exercise_id":"deadlift"}`), auth)
+	expectStatus(t, status, http.StatusOK, body)
+	if !strings.Contains(string(body), `"exercise_id":"deadlift"`) {
+		t.Fatalf("swap body = %s", body)
+	}
+	// completed training cannot swap
+	doneID := seedHandlerTraining(t, db, userID, true)
+	var doneActivityID string
+	if err := db.Table("activities").Select("id").Where("block_id IN (SELECT id FROM blocks WHERE routine_id IN (SELECT id FROM routines WHERE training_id = ?))", doneID).Scan(&doneActivityID).Error; err != nil || doneActivityID == "" {
+		t.Fatalf("find done activity: %v", err)
+	}
+	status, body = doReq(t, app, http.MethodPost, "/activity/swap/"+doneActivityID,
+		[]byte(`{"exercise_id":"deadlift"}`), auth)
+	expectStatus(t, status, http.StatusBadRequest, body)
+}
+
 func TestFlowRoutesCoverage(t *testing.T) {
 	app := Init()
 	db := setupHandlerDB(t)

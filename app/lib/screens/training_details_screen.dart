@@ -27,6 +27,7 @@ import '../timer/workout_timer_notifier.dart';
 import '../utils/knowledge_labels.dart';
 import '../utils/workout_summary.dart';
 import '../widgets/adaptive/adaptive.dart';
+import '../widgets/exercise_catalog_picker.dart';
 import '../widgets/exercise_thumbnail.dart';
 import '../widgets/marquee_text.dart';
 import '../widgets/user_select_dialog.dart';
@@ -1087,6 +1088,50 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
     }
   }
 
+  /// deliberate catalog swap beside the random shuffle (cycle
+  /// 045): the proposal changes before completion, and the
+  /// override draft for the replaced proposal clears
+  Future<void> _swapActivity(Activity activity) async {
+    if (_shufflingActivityIds.contains(activity.id)) return;
+    final l10n = AppLocalizations.of(context);
+    final picked = await showExerciseCatalogPicker(
+      context,
+      title: l10n.swapExercise,
+      keyPrefix: 'workout',
+    );
+    if (!mounted || picked == null || picked.id == activity.exerciseId) {
+      return;
+    }
+    setState(() => _shufflingActivityIds.add(activity.id));
+    final response = await context
+        .read<ServiceLocator>()
+        .trainingService
+        .swapActivity(activity.id, picked.id);
+
+    if (!mounted) return;
+
+    if (response.isSuccess && response.data != null) {
+      final newActivity = response.data!;
+      for (final routine in _training.routines) {
+        for (final block in routine.blocks) {
+          final idx = block.activities.indexWhere((a) => a.id == activity.id);
+          if (idx >= 0) {
+            block.activities[idx] = newActivity;
+            _overrideDraft.revert(activity.id);
+            _persistOverrideDraft();
+            setState(() => _shufflingActivityIds.remove(activity.id));
+            AdaptiveNotification.show(context: context, message: l10n.exerciseSwapped);
+            return;
+          }
+        }
+      }
+      setState(() => _shufflingActivityIds.remove(activity.id));
+    } else {
+      setState(() => _shufflingActivityIds.remove(activity.id));
+      AdaptiveNotification.showError(context: context, message: l10n.failedToSwapExercise, rawError: response.error);
+    }
+  }
+
   Future<void> _launchUrl(String url) async {
     final uri = Uri.tryParse(url);
     if (uri != null) {
@@ -1911,6 +1956,19 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
                 _ShuffleButton(
                   isLoading: _shufflingActivityIds.contains(activity.id),
                   onTap: () => _shuffleActivity(activity),
+                ),
+                IconButton(
+                  key: ValueKey('workout-swap-${activity.id}'),
+                  icon: const Icon(
+                    Icons.swap_horiz,
+                    size: 16,
+                    color: VigorColors.stone,
+                  ),
+                  tooltip: AppLocalizations.of(context).swapExercise,
+                  visualDensity: VisualDensity.compact,
+                  onPressed: _shufflingActivityIds.contains(activity.id)
+                      ? null
+                      : () => _swapActivity(activity),
                 ),
                 IconButton(
                   key: ValueKey('override-edit-${activity.id}'),

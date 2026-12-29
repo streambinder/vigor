@@ -614,6 +614,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get failedToShuffleExercise => 'Übung konnte nicht gewechselt werden';
 
   @override
+  String get exerciseSwapped => 'Übung ersetzt';
+
+  @override
+  String get failedToSwapExercise => 'Übung konnte nicht ersetzt werden';
+
+  @override
   String get strategy => 'Strategie';
 
   @override

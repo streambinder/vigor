@@ -593,6 +593,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get failedToShuffleExercise => '운동 변경 실패';
 
   @override
+  String get exerciseSwapped => '운동이 교체됨';
+
+  @override
+  String get failedToSwapExercise => '운동 교체 실패';
+
+  @override
   String get strategy => '전략';
 
   @override

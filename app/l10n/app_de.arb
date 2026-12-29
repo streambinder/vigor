@@ -184,6 +184,8 @@
   "shuffleExercise": "Übung wechseln",
   "exerciseShuffled": "Übung gewechselt",
   "failedToShuffleExercise": "Übung konnte nicht gewechselt werden",
+  "exerciseSwapped": "Übung ersetzt",
+  "failedToSwapExercise": "Übung konnte nicht ersetzt werden",
   "strategy": "Strategie",
   "typeSelection": "Typauswahl",
   "progression": "Progression",

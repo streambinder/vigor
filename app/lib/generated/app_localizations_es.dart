@@ -613,6 +613,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get failedToShuffleExercise => 'Error al cambiar ejercicio';
 
   @override
+  String get exerciseSwapped => 'Ejercicio sustituido';
+
+  @override
+  String get failedToSwapExercise => 'Error al sustituir ejercicio';
+
+  @override
   String get strategy => 'Estrategia';
 
   @override

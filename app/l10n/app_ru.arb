@@ -184,6 +184,8 @@
   "shuffleExercise": "Сменить упражнение",
   "exerciseShuffled": "Упражнение изменено",
   "failedToShuffleExercise": "Не удалось сменить упражнение",
+  "exerciseSwapped": "Упражнение заменено",
+  "failedToSwapExercise": "Не удалось заменить упражнение",
   "strategy": "Стратегия",
   "typeSelection": "Выбор Типа",
   "progression": "Прогрессия",

@@ -607,6 +607,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get failedToShuffleExercise => 'Failed to shuffle exercise';
 
   @override
+  String get exerciseSwapped => 'Exercise swapped';
+
+  @override
+  String get failedToSwapExercise => 'Failed to swap exercise';
+
+  @override
   String get strategy => 'Strategy';
 
   @override

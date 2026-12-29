@@ -606,6 +606,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get failedToShuffleExercise => 'Не удалось сменить упражнение';
 
   @override
+  String get exerciseSwapped => 'Упражнение заменено';
+
+  @override
+  String get failedToSwapExercise => 'Не удалось заменить упражнение';
+
+  @override
   String get strategy => 'Стратегия';
 
   @override
