@@ -4,6 +4,7 @@ package engine
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"math/rand"
 	"path/filepath"
@@ -57,6 +58,22 @@ type Served struct {
 	TrainingID    string
 	Activities    []athlete.Activity
 	TrajectoryRef string
+}
+
+// ErrGeneration marks a retryable generation failure: Vigor could
+// not serve a training for this request. Adapters wrap such errors;
+// every other error fails the run immediately.
+var ErrGeneration = errors.New("generation failed")
+
+// generationAttempts bounds session-level generation retries: the
+// first attempt plus two retries with the identical request.
+const generationAttempts = 3
+
+// generationStats counts generation attempts and failures so the
+// defect signal survives in the manifest and report.
+type generationStats struct {
+	attempts int
+	failures int
 }
 
 // Adapter is the Vigor surface the engine drives.
@@ -117,13 +134,44 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 	}
 	start := time.Date(cfg.Start.Year(), cfg.Start.Month(), cfg.Start.Day(), 8, 0, 0, 0, loc)
 	started := time.Now()
+	out := cfg.OutDir
+	if out == "" {
+		out = filepath.Join("runs", fmt.Sprintf("%s-%s-%d", cfg.Profile.ID, cfg.Length, cfg.Seed))
+	}
+	var events []report.Event
+	var sessions []report.SessionRecord
+	trained := 0
+	anomalies := 0
+	gen := &generationStats{}
+	manifest := func(outcome string) report.Manifest {
+		return report.Manifest{
+			Profile: cfg.Profile.ID, Length: cfg.Length, Actor: cfg.Actor.Name(),
+			Vigor: cfg.Adapter.Name(), Seed: cfg.Seed, StartDate: start.Format("2006-01-02"),
+			Days: days, Sessions: trained, CodeSHA: cfg.CodeSHA,
+			StartedAt: started.Format(time.RFC3339), FinishedAt: time.Now().Format(time.RFC3339),
+			RuntimeSeconds: time.Since(started).Seconds(), Anomalies: anomalies,
+			GenerationAttempts: gen.attempts, GenerationFailures: gen.failures,
+			Outcome: outcome,
+		}
+	}
+	// fail writes the partial evidence before returning the error, so
+	// a failed run still leaves its manifest, events and sessions.
+	fail := func(err error) (report.Manifest, error) {
+		events = append(events, report.Event{
+			Day: len(sessions), Date: start.AddDate(0, 0, len(sessions)).Format("2006-01-02"),
+			Kind: "run-failed", Detail: err.Error(),
+		})
+		m := manifest("failed")
+		if werr := report.Write(out, m, events, sessions); werr != nil {
+			return m, fmt.Errorf("%w (also writing partial evidence: %v)", err, werr)
+		}
+		return m, err
+	}
 	if err := cfg.Adapter.Setup(cfg.Profile, start); err != nil {
-		return report.Manifest{}, fmt.Errorf("adapter setup: %w", err)
+		return fail(fmt.Errorf("adapter setup: %w", err))
 	}
 	state := athlete.NewState(cfg.Profile)
 	budget := NewBudget(cfg.Seed, days, cfg.Profile)
-	var events []report.Event
-	var sessions []report.SessionRecord
 	record := func(day int, date time.Time, kind, detail string) {
 		events = append(events, report.Event{Day: day, Date: date.Format("2006-01-02"), Kind: kind, Detail: detail})
 	}
@@ -133,12 +181,10 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 		cfg.Adapter.SetClock(date)
 		day := health.Generate(cfg.Profile, date, health.Modifiers{}, stream(cfg.Seed, "health", -i))
 		if err := cfg.Adapter.SyncHealth(day, loc); err != nil {
-			return report.Manifest{}, fmt.Errorf("health pre-roll sync: %w", err)
+			return fail(fmt.Errorf("health pre-roll sync: %w", err))
 		}
 	}
 	diary := []string{}
-	trained := 0
-	anomalies := 0
 	gymBundle := cfg.Profile.Gyms[cfg.Profile.DefaultGym].Bundle
 	for weekStart := 0; weekStart < days; weekStart += 7 {
 		weekDate := start.AddDate(0, 0, weekStart)
@@ -149,7 +195,7 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 			Diary: diary, Sensations: sensations, Circumstances: circumstances,
 		})
 		if err != nil {
-			return report.Manifest{}, fmt.Errorf("actor week %d: %w", weekStart/7, err)
+			return fail(fmt.Errorf("actor week %d: %w", weekStart/7, err))
 		}
 		record(weekStart, weekDate, "actor-plan", fmt.Sprintf("%d intentions, circumstances %v", len(plan.Days), circumstances))
 		for offset, intention := range plan.Days {
@@ -170,7 +216,7 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 			hday := health.Generate(cfg.Profile, date, mods, stream(cfg.Seed, "health", dayIndex))
 			sleepQuality = hday.SleepQuality
 			if err := cfg.Adapter.SyncHealth(hday, loc); err != nil {
-				return report.Manifest{}, fmt.Errorf("health sync day %d: %w", dayIndex, err)
+				return fail(fmt.Errorf("health sync day %d: %w", dayIndex, err))
 			}
 			stress := 0.0
 			if mods.Stress {
@@ -180,9 +226,9 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 			rec := report.SessionRecord{Day: dayIndex, Date: date.Format("2006-01-02"), Action: intention.Action, Metrics: map[string]float64{}}
 			switch intention.Action {
 			case "train":
-				n, err := trainDay(cfg, &state, intention, date, gymBundle, loc, &rec, record, dayIndex)
+				n, err := trainDay(cfg, &state, intention, date, gymBundle, loc, &rec, record, dayIndex, gen)
 				if err != nil {
-					return report.Manifest{}, err
+					return fail(err)
 				}
 				trained += n
 				anomalies += len(rec.Anomalies)
@@ -194,7 +240,7 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 			case "illness", "pain", "rest", "skip":
 				// Recovery only; decay above already applied.
 			default:
-				return report.Manifest{}, fmt.Errorf("actor day %d: unknown action %q", dayIndex, intention.Action)
+				return fail(fmt.Errorf("actor day %d: unknown action %q", dayIndex, intention.Action))
 			}
 			if intention.Action != "train" && intention.Action != "external" {
 				state.DaysSinceTraining++
@@ -206,25 +252,15 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 			diary = appendDiary(diary, fmt.Sprintf("%s %s", rec.Date, rec.Action))
 		}
 	}
-	manifest := report.Manifest{
-		Profile: cfg.Profile.ID, Length: cfg.Length, Actor: cfg.Actor.Name(),
-		Vigor: cfg.Adapter.Name(), Seed: cfg.Seed, StartDate: start.Format("2006-01-02"),
-		Days: days, Sessions: trained, CodeSHA: cfg.CodeSHA,
-		StartedAt: started.Format(time.RFC3339), FinishedAt: time.Now().Format(time.RFC3339),
-		RuntimeSeconds: time.Since(started).Seconds(), Anomalies: anomalies,
-	}
-	out := cfg.OutDir
-	if out == "" {
-		out = filepath.Join("runs", fmt.Sprintf("%s-%s-%d", cfg.Profile.ID, cfg.Length, cfg.Seed))
-	}
-	if err := report.Write(out, manifest, events, sessions); err != nil {
+	m := manifest("complete")
+	record(days, start.AddDate(0, 0, days), "run-complete", out)
+	if err := report.Write(out, m, events, sessions); err != nil {
 		return report.Manifest{}, err
 	}
-	record(days, start.AddDate(0, 0, days), "run-complete", out)
-	return manifest, nil
+	return m, nil
 }
 
-func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, date time.Time, gymBundle string, loc *time.Location, rec *report.SessionRecord, record func(int, time.Time, string, string), dayIndex int) (int, error) {
+func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, date time.Time, gymBundle string, loc *time.Location, rec *report.SessionRecord, record func(int, time.Time, string, string), dayIndex int, gen *generationStats) (int, error) {
 	readiness, err := cfg.Adapter.Readiness(loc)
 	if err != nil {
 		return 0, fmt.Errorf("readiness day %d: %w", dayIndex, err)
@@ -250,9 +286,24 @@ func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, da
 		UsePlan:     cfg.Profile.HasPlan && dayIndex%7 < 3,
 		WithPartner: cfg.Profile.PartnerAvailable && dayIndex%7 == 5,
 	}
-	served, err := cfg.Adapter.Generate(req)
-	if err != nil {
-		return 0, fmt.Errorf("generate day %d: %w", dayIndex, err)
+	// Bounded session-level retry with the identical request. A
+	// retry draws no RNG, so the planned life and every seeded
+	// stream stay unchanged; only Vigor gets another chance to
+	// serve the same session. Failures stay in the evidence.
+	var served Served
+	for attempt := 1; ; attempt++ {
+		gen.attempts++
+		var err error
+		served, err = cfg.Adapter.Generate(req)
+		if err == nil {
+			break
+		}
+		gen.failures++
+		record(dayIndex, date, "generation-failed",
+			fmt.Sprintf("attempt %d/%d: %v", attempt, generationAttempts, err))
+		if !errors.Is(err, ErrGeneration) || attempt == generationAttempts {
+			return 0, fmt.Errorf("generate day %d: %w", dayIndex, err)
+		}
 	}
 	exec := athlete.Execute(cfg.Profile, state, served.Activities, req.Methodology, stream(cfg.Seed, "execute", dayIndex))
 	submit := stream(cfg.Seed, "feedback", dayIndex).Float64() < cfg.Profile.FeedbackCompleteness
