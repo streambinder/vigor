@@ -105,6 +105,7 @@ jobs:
               - 'backend/**'
               - 'cockpit/**'
               - 'knowledge/**'
+              - 'lifecycle/**'
             app:
               - 'app/**'
             knowledge:
@@ -128,7 +129,7 @@ jobs:
           PATH="$PATH:$(go env GOPATH)/bin"
           export PATH
           go install mvdan.cc/gofumpt@latest
-          gofumpt -e -d backend cockpit knowledge
+          gofumpt -e -d backend cockpit knowledge lifecycle
 
   golangci-lint:
     runs-on: ubuntu-latest
@@ -145,6 +146,10 @@ jobs:
       - uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6
         with:
           working-directory: backend
+          args: --enable-only bodyclose -c ../.github/linters/.golangci.yml
+      - uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6
+        with:
+          working-directory: lifecycle
           args: --enable-only bodyclose -c ../.github/linters/.golangci.yml
 
   go-test:
@@ -176,6 +181,10 @@ jobs:
         working-directory: knowledge
         env:
           INFINITY_TIERS: http://127.0.0.1:18741
+      # Lifecycle unit tests only. No workflow step launches a
+      # lifecycle run; the simulation is manual and expensive.
+      - run: go test -race -timeout 300s ./...
+        working-directory: lifecycle
       - name: Coverage gate (backend)
         working-directory: backend
         env:
@@ -201,6 +210,12 @@ jobs:
         # streamed summary is unreliable here because application
         # log lines contain the word "coverage:" and corrupt the
         # value the go tool lifts from the test output stream.
+        run: |
+          go test -race -timeout 600s -cover -coverprofile=coverage.out ./... | tee coverage.txt
+          awk '$2 ~ /^[0-9]+$/ { file = $1; sub(/:[0-9]+\.[0-9]+,[0-9]+\.[0-9]+$/, "", file); pkg = file; sub(/\/[^\/]+$/, "", pkg); stmts[pkg] += $2; if ($3 > 0) covered[pkg] += $2 } END { for (pkg in stmts) { pct = 100 * covered[pkg] / stmts[pkg]; printf "%s %.1f%%\n", pkg, pct; if (pct < 90) { print "coverage below 90%:", pkg; bad = 1 } } exit bad }' coverage.out
+
+      - name: Coverage gate (lifecycle)
+        working-directory: lifecycle
         run: |
           go test -race -timeout 600s -cover -coverprofile=coverage.out ./... | tee coverage.txt
           awk '$2 ~ /^[0-9]+$/ { file = $1; sub(/:[0-9]+\.[0-9]+,[0-9]+\.[0-9]+$/, "", file); pkg = file; sub(/\/[^\/]+$/, "", pkg); stmts[pkg] += $2; if ($3 > 0) covered[pkg] += $2 } END { for (pkg in stmts) { pct = 100 * covered[pkg] / stmts[pkg]; printf "%s %.1f%%\n", pkg, pct; if (pct < 90) { print "coverage below 90%:", pkg; bad = 1 } } exit bad }' coverage.out

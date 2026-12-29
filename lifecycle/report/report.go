@@ -1,0 +1,191 @@
+// Package report writes one lifecycle run directory: manifest.json,
+// events.jsonl and sessions.jsonl as machine-readable evidence, and
+// report.md as the outcome-first summary linking to them.
+package report
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+)
+
+// Manifest records the identity and outcome totals of one run.
+type Manifest struct {
+	Profile        string  `json:"profile"`
+	Length         string  `json:"length"`
+	Actor          string  `json:"actor"`
+	Vigor          string  `json:"vigor"`
+	Seed           int64   `json:"seed"`
+	StartDate      string  `json:"start_date"`
+	Days           int     `json:"days"`
+	Sessions       int     `json:"sessions"`
+	CodeSHA        string  `json:"code_sha"`
+	StartedAt      string  `json:"started_at"`
+	FinishedAt     string  `json:"finished_at"`
+	RuntimeSeconds float64 `json:"runtime_seconds"`
+	Anomalies      int     `json:"anomalies"`
+}
+
+// Event is one recorded proposal, decision, draw or state transition.
+type Event struct {
+	Day    int    `json:"day"`
+	Date   string `json:"date"`
+	Kind   string `json:"kind"`
+	Detail string `json:"detail"`
+}
+
+// SessionRecord is one simulated day: the action taken, the served
+// training reference when any, its execution quality, oracle anomalies
+// and metrics.
+type SessionRecord struct {
+	Day         int                `json:"day"`
+	Date        string             `json:"date"`
+	Action      string             `json:"action"`
+	TrainingID  string             `json:"training_id,omitempty"`
+	DurationMin int                `json:"duration_min,omitempty"`
+	Quality     *bool              `json:"quality,omitempty"`
+	Anomalies   []string           `json:"anomalies,omitempty"`
+	Metrics     map[string]float64 `json:"metrics,omitempty"`
+}
+
+// Write creates dir and writes the four run files into it.
+func Write(dir string, m Manifest, events []Event, sessions []SessionRecord) error {
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return fmt.Errorf("create run dir: %w", err)
+	}
+	manifest, err := json.MarshalIndent(m, "", "  ")
+	if err != nil {
+		return fmt.Errorf("marshal manifest: %w", err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "manifest.json"), append(manifest, '\n'), 0o644); err != nil {
+		return fmt.Errorf("write manifest: %w", err)
+	}
+	if err := writeJSONL(filepath.Join(dir, "events.jsonl"), events); err != nil {
+		return err
+	}
+	if err := writeJSONL(filepath.Join(dir, "sessions.jsonl"), sessions); err != nil {
+		return err
+	}
+	if err := os.WriteFile(filepath.Join(dir, "report.md"), []byte(markdown(m, events, sessions)), 0o644); err != nil {
+		return fmt.Errorf("write report: %w", err)
+	}
+	return nil
+}
+
+func writeJSONL[T any](path string, rows []T) error {
+	var b strings.Builder
+	enc := json.NewEncoder(&b)
+	for _, row := range rows {
+		if err := enc.Encode(row); err != nil {
+			return fmt.Errorf("marshal %s: %w", filepath.Base(path), err)
+		}
+	}
+	if err := os.WriteFile(path, []byte(b.String()), 0o644); err != nil {
+		return fmt.Errorf("write %s: %w", filepath.Base(path), err)
+	}
+	return nil
+}
+
+// markdown renders the outcome-first report: outcome, run identity,
+// counts, longitudinal summary, anomalies, evidence links.
+func markdown(m Manifest, events []Event, sessions []SessionRecord) string {
+	var b strings.Builder
+	fmt.Fprintf(&b, "# Lifecycle run: %s, %s, seed %d\n\n", m.Profile, m.Length, m.Seed)
+	fmt.Fprintf(&b, "Outcome: %d sessions over %d days, %d anomalies, %.1fs runtime.\n\n",
+		m.Sessions, m.Days, m.Anomalies, m.RuntimeSeconds)
+
+	b.WriteString("## Run\n\n")
+	fmt.Fprintf(&b, "- Profile: %s\n", m.Profile)
+	fmt.Fprintf(&b, "- Length: %s (%d days from %s)\n", m.Length, m.Days, m.StartDate)
+	fmt.Fprintf(&b, "- Actor: %s\n", m.Actor)
+	fmt.Fprintf(&b, "- Vigor: %s\n", m.Vigor)
+	fmt.Fprintf(&b, "- Seed: %d\n", m.Seed)
+	fmt.Fprintf(&b, "- Code: %s\n", m.CodeSHA)
+	fmt.Fprintf(&b, "- Started: %s, finished: %s\n\n", m.StartedAt, m.FinishedAt)
+
+	b.WriteString("## Counts\n\n")
+	actions := map[string]int{}
+	for _, s := range sessions {
+		actions[s.Action]++
+	}
+	for _, action := range sortedKeys(actions) {
+		fmt.Fprintf(&b, "- %s: %d days\n", action, actions[action])
+	}
+	kinds := map[string]int{}
+	for _, e := range events {
+		kinds[e.Kind]++
+	}
+	for _, kind := range sortedKeys(kinds) {
+		fmt.Fprintf(&b, "- event %s: %d\n", kind, kinds[kind])
+	}
+	b.WriteString("\n")
+
+	b.WriteString("## Longitudinal summary\n\n")
+	if m.Days > 0 {
+		fmt.Fprintf(&b, "- Sessions per week: %.2f\n", float64(m.Sessions)/(float64(m.Days)/7))
+	}
+	quality, qualityN := 0, 0
+	duration, durationN := 0.0, 0
+	metricSums := map[string]float64{}
+	metricCounts := map[string]int{}
+	for _, s := range sessions {
+		if s.Quality != nil {
+			qualityN++
+			if *s.Quality {
+				quality++
+			}
+		}
+		if s.DurationMin > 0 {
+			duration += float64(s.DurationMin)
+			durationN++
+		}
+		for key, value := range s.Metrics {
+			if strings.Contains(key, "challenge") || strings.Contains(key, "rate") ||
+				key == "demand_ratio" || key == "favorite_retention_rate" {
+				metricSums[key] += value
+				metricCounts[key]++
+			}
+		}
+	}
+	if qualityN > 0 {
+		fmt.Fprintf(&b, "- Quality sessions: %d/%d (%.0f%%)\n",
+			quality, qualityN, 100*float64(quality)/float64(qualityN))
+	}
+	if durationN > 0 {
+		fmt.Fprintf(&b, "- Mean requested duration: %.0f min\n", duration/float64(durationN))
+	}
+	for _, key := range sortedKeys(metricCounts) {
+		fmt.Fprintf(&b, "- Mean %s: %.2f over %d sessions\n",
+			key, metricSums[key]/float64(metricCounts[key]), metricCounts[key])
+	}
+	b.WriteString("\n")
+
+	b.WriteString("## Anomalies\n\n")
+	anomalies := 0
+	for _, s := range sessions {
+		for _, anomaly := range s.Anomalies {
+			fmt.Fprintf(&b, "- Day %d (%s): %s\n", s.Day, s.Date, anomaly)
+			anomalies++
+		}
+	}
+	if anomalies == 0 {
+		b.WriteString("None.\n")
+	}
+	b.WriteString("\n## Evidence\n\n")
+	b.WriteString("- [manifest.json](manifest.json)\n")
+	b.WriteString("- [events.jsonl](events.jsonl)\n")
+	b.WriteString("- [sessions.jsonl](sessions.jsonl)\n")
+	return b.String()
+}
+
+func sortedKeys[V any](m map[string]V) []string {
+	keys := make([]string, 0, len(m))
+	for k := range m {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	return keys
+}

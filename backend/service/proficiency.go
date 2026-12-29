@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/streambinder/vigor/clock"
 	"github.com/streambinder/vigor/database"
 	"github.com/streambinder/vigor/model"
 )
@@ -37,7 +38,7 @@ func GetProficiencies(userID uuid.UUID) (map[string]float64, error) {
 		return nil, err
 	}
 
-	now := time.Now()
+	now := clock.Now()
 	result := make(map[string]float64)
 	for _, r := range records {
 		result[r.Muscle] = DecayProficiency(r.MaxValue, r.LastSeenAt, now)

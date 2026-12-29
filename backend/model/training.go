@@ -8,6 +8,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/lib/pq"
 	"github.com/rs/zerolog/log"
+	"github.com/streambinder/vigor/clock"
 	"github.com/streambinder/vigor/util"
 	"gorm.io/datatypes"
 	"gorm.io/gorm"
@@ -362,7 +363,7 @@ func (t Training) DaysSince() int {
 	if t.CompletedAt != nil {
 		date = *t.CompletedAt
 	}
-	return int(time.Since(date).Hours() / 24)
+	return int(clock.Now().Sub(date).Hours() / 24)
 }
 
 // Validate checks that the training has valid structure.

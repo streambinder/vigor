@@ -11,6 +11,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/rs/zerolog/log"
+	"github.com/streambinder/vigor/clock"
 	"github.com/streambinder/vigor/database"
 	"github.com/streambinder/vigor/llm"
 	"github.com/streambinder/vigor/llm/pipeline"
@@ -549,7 +550,7 @@ func GeneratePlanTraining(
 		Preload("Routines.Blocks", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
 		Preload("Routines.Blocks.Activities", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
 		Where("user_id = ? AND completed_at > ?", userID,
-			time.Now().Add(-time.Hour*24*planHistoryDays)).
+			clock.Now().Add(-time.Hour*24*planHistoryDays)).
 		Order("completed_at DESC").
 		Limit(planHistoryMaxRows).
 		Find(&history).Error; err != nil {
@@ -566,7 +567,7 @@ func GeneratePlanTraining(
 			}
 		}
 		if history[0].CompletedAt != nil &&
-			time.Since(*history[0].CompletedAt) < 48*time.Hour {
+			clock.Now().Sub(*history[0].CompletedAt) < 48*time.Hour {
 			for _, muscle := range history[0].StillSoreMuscles.Data() {
 				flagged[muscle] = true
 			}

@@ -54,3 +54,7 @@ metrics.db*
 
 # Python bytecode from the animation recipes
 __pycache__/
+
+# Lifecycle simulation
+/lifecycle/runs/
+/lifecycle/lifecycle
