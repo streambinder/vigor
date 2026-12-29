@@ -19,5 +19,6 @@
   "difficulty": 15,
   "is_mobility": false,
   "mode": "reps",
-  "aliases": ["Assisted Wide-Grip Chest Dip (Kneeling)"]
+  "aliases": ["Assisted Wide-Grip Chest Dip (Kneeling)"],
+  "patterns": ["kneeling-pressure"]
 }

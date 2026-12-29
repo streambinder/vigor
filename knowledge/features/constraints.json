@@ -1,0 +1,74 @@
+[
+  {
+    "id": "overhead-pressing",
+    "min_tagged": 8,
+    "phrase": "overhead pressing",
+    "scope": "Pressing weight overhead. Name matching covers most of the family. Tags cover the variants whose names do not state the overhead press."
+  },
+  {
+    "id": "overhead-hanging",
+    "min_tagged": 45,
+    "phrase": "overhead hanging",
+    "scope": "Hanging from a bar or other overhead traction. Tags cover the family. The matcher also covers hang names under an overhead phrase."
+  },
+  {
+    "id": "high-impact-jumping",
+    "min_tagged": 37,
+    "phrase": "high-impact jumping",
+    "scope": "Jumping, plyometrics and landing impact. The family is the set of exercises that declare the plyometric flag."
+  },
+  {
+    "id": "deep-spinal-flexion",
+    "min_tagged": 82,
+    "phrase": "deep spinal flexion",
+    "scope": "Deep or loaded spinal flexion, for example crunches, sit-ups and toe touches. Tags cover the family."
+  },
+  {
+    "id": "spinal-extension",
+    "min_tagged": 8,
+    "phrase": "spinal extension",
+    "scope": "Deep spinal extension, for example back hyperextension and prone press-ups. Tags cover the family."
+  },
+  {
+    "id": "loaded-rotation",
+    "min_tagged": 38,
+    "phrase": "loaded rotation",
+    "scope": "Loaded trunk rotation, for example russian twists and woodchoppers. Tags cover the family."
+  },
+  {
+    "id": "deep-knee-flexion",
+    "min_tagged": 124,
+    "phrase": "deep knee flexion",
+    "scope": "Deep knee flexion under load. The family is the squat and lunge movement patterns. Bench, chair, semi-squat and potty variants stay out, because their depth is limited or supported."
+  },
+  {
+    "id": "kneeling-pressure",
+    "min_tagged": 21,
+    "phrase": "kneeling pressure",
+    "scope": "Kneeling or direct pressure on the knees. The family is the kneeling and on-knees variants, stretch variants included."
+  },
+  {
+    "id": "wrist-weight-bearing",
+    "min_tagged": 79,
+    "phrase": "wrist weight bearing",
+    "scope": "Bearing weight through extended wrists. The family is the push-up, plank and handstand variants."
+  },
+  {
+    "id": "running-impact",
+    "min_tagged": 12,
+    "phrase": "running impact",
+    "scope": "Running or jogging impact. The family is the run and sprint variants."
+  },
+  {
+    "id": "neck-loading",
+    "min_tagged": 4,
+    "phrase": "neck loading",
+    "scope": "Direct loading of the neck. The family is loaded behind-neck work only: behind-neck presses and rear pulldowns. Neck stretch and mobility work stays out, because it does not load the neck. Shrugs and good mornings stay out, because they are neck-neutral."
+  },
+  {
+    "id": "single-leg-balance",
+    "min_tagged": 17,
+    "phrase": "single-leg balance",
+    "scope": "Single-leg balance work. The family is the unsupported single-leg and one-leg variants. Supported, seated and machine variants stay out, because balance is not the demand."
+  }
+]

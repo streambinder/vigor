@@ -30,5 +30,5 @@
   "difficulty": 30,
   "is_mobility": false,
   "mode": "duration",
-  "patterns": ["loaded-rotation"]
+  "patterns": ["loaded-rotation", "wrist-weight-bearing"]
 }

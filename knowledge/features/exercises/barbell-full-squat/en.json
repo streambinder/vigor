@@ -20,5 +20,6 @@
   "difficulty": 45,
   "is_mobility": false,
   "mode": "reps",
-  "aliases": ["Barbell Full Squat (Side Pov)", "Barbell Full Squat (Back Pov)"]
+  "aliases": ["Barbell Full Squat (Side Pov)", "Barbell Full Squat (Back Pov)"],
+  "patterns": ["deep-knee-flexion"]
 }

@@ -20,5 +20,6 @@
   "difficulty": 45,
   "is_mobility": false,
   "mode": "reps",
-  "aliases": ["Barbell Front Chest Squat"]
+  "aliases": ["Barbell Front Chest Squat"],
+  "patterns": ["deep-knee-flexion"]
 }

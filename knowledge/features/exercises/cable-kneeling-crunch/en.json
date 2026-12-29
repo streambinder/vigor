@@ -27,5 +27,5 @@
   "difficulty": 20,
   "is_mobility": false,
   "mode": "reps",
-  "patterns": ["deep-spinal-flexion"]
+  "patterns": ["deep-spinal-flexion", "kneeling-pressure"]
 }

@@ -31,5 +31,9 @@
   ],
   "difficulty": 65,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "patterns": [
+    "deep-knee-flexion",
+    "single-leg-balance"
+  ]
 }

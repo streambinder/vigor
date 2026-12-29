@@ -20,5 +20,6 @@
   "difficulty": 40,
   "is_mobility": false,
   "mode": "reps",
-  "aliases": ["Sled Closer Hack Squat"]
+  "aliases": ["Sled Closer Hack Squat"],
+  "patterns": ["deep-knee-flexion"]
 }

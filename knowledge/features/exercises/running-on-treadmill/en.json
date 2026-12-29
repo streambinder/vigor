@@ -21,5 +21,6 @@
   "difficulty": 55,
   "is_mobility": false,
   "mode": "duration",
-  "aliases": ["Running On Treadmill"]
+  "aliases": ["Running On Treadmill"],
+  "patterns": ["running-impact"]
 }

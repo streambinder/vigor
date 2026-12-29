@@ -22,5 +22,6 @@
   "difficulty": 35,
   "is_mobility": false,
   "mode": "reps",
-  "aliases": ["Smith Machine Squat"]
+  "aliases": ["Smith Machine Squat"],
+  "patterns": ["deep-knee-flexion"]
 }

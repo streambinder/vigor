@@ -21,5 +21,6 @@
   "difficulty": 10,
   "is_mobility": false,
   "mode": "reps",
-  "aliases": ["Lever Kneeling Leg Curl"]
+  "aliases": ["Lever Kneeling Leg Curl"],
+  "patterns": ["kneeling-pressure"]
 }

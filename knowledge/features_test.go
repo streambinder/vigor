@@ -8,6 +8,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/streambinder/vigor/dm/prompt"
 	"github.com/streambinder/vigor/model"
 	"github.com/streambinder/vigor/util"
 )
@@ -128,26 +129,73 @@ func TestFeatureIdentifiersUnique(t *testing.T) {
 	}
 }
 
+// constraintRule is one entry of features/constraints.json: a
+// contraindicated pattern slug, the phrase the constraint node
+// reports for it, the declared family scope, and the minimum
+// number of catalog exercises that carry the tag (cycle 048).
+type constraintRule struct {
+	ID        string `json:"id"`
+	Phrase    string `json:"phrase"`
+	Scope     string `json:"scope"`
+	MinTagged int    `json:"min_tagged"`
+}
+
 // TestExercisePatternVocabulary guards the pattern tags the contraindication
 // matcher relies on: a tag outside the canonical pattern vocabulary never
 // matches a constraint and silently disables the safety net for that
-// exercise.
+// exercise. A declared family with no tagged exercise disables it for the
+// whole family, so the declaration in features/constraints.json must cover
+// the canonical vocabulary exactly and every family must stay tagged.
 func TestExercisePatternVocabulary(t *testing.T) {
-	canonical := map[string]bool{
-		"overhead-pressing": true, "overhead-hanging": true,
-		"high-impact-jumping": true, "deep-spinal-flexion": true,
-		"spinal-extension": true, "loaded-rotation": true,
-		"deep-knee-flexion": true, "kneeling-pressure": true,
-		"wrist-weight-bearing": true, "running-impact": true,
-		"neck-loading": true, "single-leg-balance": true,
+	canonical := map[string]string{}
+	for _, line := range strings.Split(prompt.ConstraintContraindicatedVocabulary(), "\n") {
+		parts := strings.Split(line, " | ")
+		if len(parts) != 3 {
+			t.Fatalf("malformed constraint vocabulary line %q", line)
+		}
+		canonical[strings.TrimSpace(parts[0])] = strings.TrimSpace(parts[1])
+	}
+	raw, err := os.ReadFile(filepath.Join("features", "constraints.json"))
+	if err != nil {
+		t.Fatalf("read constraint rules: %v", err)
+	}
+	var rules []constraintRule
+	if err := json.Unmarshal(raw, &rules); err != nil {
+		t.Fatalf("unmarshal constraint rules: %v", err)
+	}
+	declared := map[string]constraintRule{}
+	for _, rule := range rules {
+		if _, dup := declared[rule.ID]; dup {
+			t.Errorf("constraint %s declared twice", rule.ID)
+		}
+		declared[rule.ID] = rule
+		phrase, ok := canonical[rule.ID]
+		if !ok {
+			t.Errorf("constraint %s is not in the canonical vocabulary", rule.ID)
+			continue
+		}
+		if rule.Phrase != phrase {
+			t.Errorf("constraint %s phrase %q, want canonical %q", rule.ID, rule.Phrase, phrase)
+		}
+		if rule.Scope == "" {
+			t.Errorf("constraint %s declares no scope", rule.ID)
+		}
+		if rule.MinTagged < 1 {
+			t.Errorf("constraint %s min_tagged %d, want at least 1", rule.ID, rule.MinTagged)
+		}
+	}
+	for slug := range canonical {
+		if _, ok := declared[slug]; !ok {
+			t.Errorf("canonical constraint %s is not declared in constraints.json", slug)
+		}
 	}
 	entries := loadCatalogExercises(t)
 	tagged := 0
 	families := map[string]int{}
 	for _, entry := range entries {
 		for _, p := range entry.Patterns {
-			if !canonical[p] {
-				t.Errorf("exercise %s carries unknown pattern %q", entry.ID, p)
+			if _, ok := declared[p]; !ok {
+				t.Errorf("exercise %s carries undeclared pattern %q", entry.ID, p)
 			}
 			families[p]++
 		}
@@ -158,15 +206,15 @@ func TestExercisePatternVocabulary(t *testing.T) {
 	if tagged == 0 {
 		t.Error("no exercise carries pattern tags, want the curated families tagged")
 	}
-	// The curated families carry their tag in the data: their
-	// exercise names alone do not match the contraindicated
-	// phrase, so an untagged family passes the deterministic
-	// filter and only the judge can catch it, unreliably.
-	for _, family := range []string{
-		"spinal-extension", "deep-spinal-flexion", "loaded-rotation",
-	} {
-		if families[family] == 0 {
-			t.Errorf("no exercise carries the %s tag", family)
+	// Every declared family carries its tag in the data: exercise
+	// names alone do not match most contraindicated phrases, so an
+	// untagged family passes the deterministic filter and only the
+	// judge can catch it, unreliably. A family below its declared
+	// floor fails loud instead of shrinking in silence.
+	for _, rule := range rules {
+		if families[rule.ID] < rule.MinTagged {
+			t.Errorf("constraint %s tagged on %d exercises, want at least %d",
+				rule.ID, families[rule.ID], rule.MinTagged)
 		}
 	}
 }

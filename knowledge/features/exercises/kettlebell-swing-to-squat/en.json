@@ -35,5 +35,8 @@
   "mode": "reps",
   "aliases": [
     "kettlebell swing squat"
+  ],
+  "patterns": [
+    "deep-knee-flexion"
   ]
 }

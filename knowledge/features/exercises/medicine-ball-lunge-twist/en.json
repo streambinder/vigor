@@ -33,5 +33,8 @@
   ],
   "difficulty": 15,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "patterns": [
+    "deep-knee-flexion"
+  ]
 }

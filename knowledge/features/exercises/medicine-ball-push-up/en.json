@@ -19,5 +19,6 @@
   "difficulty": 45,
   "is_mobility": false,
   "mode": "reps",
-  "aliases": ["Push-Up Medicine Ball"]
+  "aliases": ["Push-Up Medicine Ball"],
+  "patterns": ["wrist-weight-bearing"]
 }

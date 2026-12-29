@@ -24,5 +24,8 @@
   ],
   "difficulty": 70,
   "is_mobility": false,
-  "mode": "duration"
+  "mode": "duration",
+  "patterns": [
+    "running-impact"
+  ]
 }

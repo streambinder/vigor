@@ -34,5 +34,9 @@
   ],
   "difficulty": 30,
   "is_mobility": false,
-  "mode": "reps"
+  "mode": "reps",
+  "patterns": [
+    "high-impact-jumping",
+    "wrist-weight-bearing"
+  ]
 }

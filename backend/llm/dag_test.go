@@ -563,6 +563,26 @@ func TestFilterContraindicatedExercises(t *testing.T) {
 	})
 }
 
+func TestFilterContraindicatedNeckLoading(t *testing.T) {
+	pools := []model.Exercise{
+		{ID: "fixture-behind-neck-press", Name: "Fixture Behind Neck Press", Patterns: []string{"neck-loading"}},
+		{ID: "fixture-neck-side-stretch", Name: "Fixture Neck Side Stretch"},
+		{ID: "fixture-arm-circles", Name: "Fixture Arm Circles"},
+	}
+	got := filterContraindicatedExercises(pipeline.ExerciseSelection{Exercises: []pipeline.SelectedExercise{
+		{ExerciseID: "fixture-behind-neck-press", Phase: "work"},
+		{ExerciseID: "fixture-neck-side-stretch", Phase: "cooldown"},
+		{ExerciseID: "fixture-arm-circles", Phase: "warmup"},
+	}}, []string{"neck loading"}, nil, pools)
+	var ids []string
+	for _, e := range got.Exercises {
+		ids = append(ids, e.ExerciseID)
+	}
+	if !equalStrings(ids, []string{"fixture-neck-side-stretch", "fixture-arm-circles"}) {
+		t.Errorf("exercises = %v, want [fixture-neck-side-stretch fixture-arm-circles]", ids)
+	}
+}
+
 func TestFilterContraindicatedActivities(t *testing.T) {
 	pools := []model.Exercise{
 		{ID: "barbell-standing-overhead-press", Name: "Barbell Standing Overhead Press"},
@@ -659,6 +679,9 @@ func TestMatchesContraindicatedPattern(t *testing.T) {
 		{"hanging tag covers the scapular pull up", model.Exercise{ID: "scapular-pull-up", Name: "Scapular Pull-Up", Patterns: []string{"overhead-hanging"}}, []string{"overhead hanging"}, true},
 		{"pressing tag covers the pike push up", model.Exercise{ID: "elevated-pike-push-up", Name: "Elevated Pike Push-Up", Patterns: []string{"overhead-pressing"}}, []string{"overhead pressing"}, true},
 		{"unrelated tag does not match", model.Exercise{ID: "scapular-pull-up", Name: "Scapular Pull-Up", Patterns: []string{"overhead-hanging"}}, []string{"high-impact jumping"}, false},
+		{"neck-loading tag covers the behind-neck press", model.Exercise{ID: "fixture-behind-neck-press", Name: "Fixture Behind Neck Press", Patterns: []string{"neck-loading"}}, []string{"neck loading"}, true},
+		{"untagged neck stretch does not match neck loading", model.Exercise{ID: "fixture-neck-side-stretch", Name: "Fixture Neck Side Stretch"}, []string{"neck loading"}, false},
+		{"clean exercise does not match neck loading", model.Exercise{ID: "fixture-arm-circles", Name: "Fixture Arm Circles"}, []string{"neck loading"}, false},
 	}
 	for _, tt := range cases {
 		t.Run(tt.name, func(t *testing.T) {

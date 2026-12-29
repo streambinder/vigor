@@ -20,5 +20,6 @@
   "difficulty": 45,
   "is_mobility": false,
   "mode": "reps",
-  "aliases": ["Barbell Split Squat V. 2"]
+  "aliases": ["Barbell Split Squat V. 2"],
+  "patterns": ["deep-knee-flexion"]
 }

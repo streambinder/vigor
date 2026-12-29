@@ -19,5 +19,6 @@
   "difficulty": 50,
   "is_mobility": false,
   "mode": "reps",
-  "aliases": ["Pendulum Squat"]
+  "aliases": ["Pendulum Squat"],
+  "patterns": ["deep-knee-flexion"]
 }

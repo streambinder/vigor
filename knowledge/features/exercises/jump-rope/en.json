@@ -20,5 +20,6 @@
   "difficulty": 40,
   "is_mobility": false,
   "mode": "duration",
-  "aliases": ["Jumping Rope"]
+  "aliases": ["Jumping Rope"],
+  "patterns": ["high-impact-jumping"]
 }

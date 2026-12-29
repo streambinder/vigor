@@ -20,5 +20,6 @@
   "difficulty": 35,
   "is_mobility": false,
   "mode": "reps",
-  "aliases": ["Lever Horizontal One Leg Press"]
+  "aliases": ["Lever Horizontal One Leg Press"],
+  "patterns": ["deep-knee-flexion"]
 }

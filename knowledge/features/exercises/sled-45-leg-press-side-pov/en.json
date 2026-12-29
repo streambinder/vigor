@@ -20,5 +20,6 @@
   "difficulty": 40,
   "is_mobility": false,
   "mode": "reps",
-  "aliases": ["Sled 45° Leg Press (Side Pov)"]
+  "aliases": ["Sled 45° Leg Press (Side Pov)"],
+  "patterns": ["deep-knee-flexion"]
 }

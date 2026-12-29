@@ -19,5 +19,6 @@
   "difficulty": 30,
   "is_mobility": false,
   "mode": "reps",
-  "aliases": ["Leg Press Single Leg"]
+  "aliases": ["Leg Press Single Leg"],
+  "patterns": ["deep-knee-flexion"]
 }
