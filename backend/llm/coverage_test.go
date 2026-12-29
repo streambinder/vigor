@@ -529,7 +529,7 @@ func TestNodeRunners(t *testing.T) {
 		result, _, err := runLoadNode(context.Background(),
 			pipeline.Strategy{VolumeTarget: "high"}, pipeline.ExerciseSelection{},
 			pipeline.HistoryAnalysis{}, nil, pipeline.HealthAssessment{},
-			nil, nil, nil, methodology, nil, nil, nil, "", NewKnowledgeTracker(), nil, nil, false, 45, true, "program", "", "",
+			nil, nil, nil, methodology, nil, nil, nil, "", NewKnowledgeTracker(), nil, nil, false, 45, true, "program", "", "", pipeline.PromptConstraints{},
 		)
 		if err != nil || len(result.Routines) != 1 {
 			t.Errorf("runLoadNode = %+v, %v", result, err)
@@ -537,7 +537,7 @@ func TestNodeRunners(t *testing.T) {
 	})
 	t.Run("load bad json", func(t *testing.T) {
 		installProviders(t, staticLLM("junk"))
-		if _, _, err := runLoadNode(context.Background(), pipeline.Strategy{}, pipeline.ExerciseSelection{}, pipeline.HistoryAnalysis{}, nil, pipeline.HealthAssessment{}, nil, nil, nil, methodology, nil, nil, nil, "", NewKnowledgeTracker(), nil, nil, false, 45, false, "", "", ""); err == nil {
+		if _, _, err := runLoadNode(context.Background(), pipeline.Strategy{}, pipeline.ExerciseSelection{}, pipeline.HistoryAnalysis{}, nil, pipeline.HealthAssessment{}, nil, nil, nil, methodology, nil, nil, nil, "", NewKnowledgeTracker(), nil, nil, false, 45, false, "", "", "", pipeline.PromptConstraints{}); err == nil {
 			t.Error("bad JSON must fail the load node")
 		}
 	})

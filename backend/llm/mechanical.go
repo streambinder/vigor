@@ -285,6 +285,11 @@ type reservationInput struct {
 	// twice running).
 	restMuscles map[string]bool
 	emphasis    map[string]int
+	// subset scopes every tier inside an exclusive prompt
+	// subset (cycle 052): nothing books outside it and the
+	// soft threshold counts subset groups only. Nil books
+	// globally, as before.
+	subset map[string]bool
 }
 
 // weeklyMAVCap is the weekly fractional-series cap per group
@@ -329,6 +334,9 @@ func planReservation(in reservationInput) []pipeline.ReservationRecord {
 		if muscle == "" || avoid[muscle] || booked[muscle] {
 			return
 		}
+		if in.subset != nil && !in.subset[muscle] {
+			return
+		}
 		booked[muscle] = true
 		plan = append(plan, pipeline.ReservationRecord{Muscle: muscle, Reason: reason})
 	}
@@ -358,7 +366,8 @@ func planReservation(in reservationInput) []pipeline.ReservationRecord {
 		}
 		for _, muscle := range sevenGroups {
 			if in.emphasis[muscle] != strength || avoid[muscle] ||
-				in.weeklySeries[muscle] >= weeklyMAVCap {
+				in.weeklySeries[muscle] >= weeklyMAVCap ||
+				(in.subset != nil && !in.subset[muscle]) {
 				continue
 			}
 			if booked[muscle] {
@@ -377,6 +386,15 @@ func planReservation(in reservationInput) []pipeline.ReservationRecord {
 	// of booked groups is reached — compounds cover more in
 	// practice, never less.
 	threshold := softThresholdGroups(in.durationMinutes, in.targeted)
+	// an exclusive subset scopes the threshold inside it
+	// (cycle 052): targeted switches the global threshold
+	// off, the subset threshold counts subset groups only.
+	if in.subset != nil {
+		threshold = softThresholdGroups(in.durationMinutes, false)
+		if threshold > len(in.subset) {
+			threshold = len(in.subset)
+		}
+	}
 	// a still-sore rested group counts as rested toward the
 	// threshold (cycle 025, R3): the booking target drops by the
 	// rested count instead of forcing coverage onto other groups
@@ -389,7 +407,8 @@ func planReservation(in reservationInput) []pipeline.ReservationRecord {
 	if threshold > 0 {
 		var rest []string
 		for _, muscle := range sevenGroups {
-			if !booked[muscle] && !avoid[muscle] && in.weeklySeries[muscle] < weeklyMAVCap {
+			if !booked[muscle] && !avoid[muscle] && in.weeklySeries[muscle] < weeklyMAVCap &&
+				(in.subset == nil || in.subset[muscle]) {
 				rest = append(rest, muscle)
 			}
 		}

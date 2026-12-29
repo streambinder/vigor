@@ -432,7 +432,16 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			equipment = derivation.derived.Equipment
 		}
 		if len(muscles) == 0 && len(derivation.derived.Muscles) > 0 {
-			muscles = derivation.derived.Muscles
+			// subset scope (cycle 052): an exclusive ask narrows
+			// retrieval to the subset, an emphasis keeps the
+			// global pool so coverage has candidates.
+			switch derivation.derived.Constraints.SubsetMode {
+			case "exclusive":
+				muscles = derivation.derived.Constraints.SubsetMuscles
+			case "emphasis":
+			default:
+				muscles = derivation.derived.Muscles
+			}
 		}
 		// goals derive from today's request only: a gym-only
 		// derivation carries no goal evidence, and the profile
@@ -1101,6 +1110,21 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			}
 		}
 
+		// prompt caps narrow the declared ranges (cycle 052):
+		// the scaler and the gate read the intersected range.
+		promptConstraints := llm.ConstraintsFromSteps(steps)
+		if cap := promptConstraints.RepeatsCap(); cap > 0 && !explicitProgram {
+			if maxBlockRepeats == 0 || cap < maxBlockRepeats {
+				maxBlockRepeats = cap
+			}
+			if blockRepeats.Max == 0 || cap < blockRepeats.Max {
+				blockRepeats.Max = cap
+			}
+			if blockRepeats.Min > cap {
+				blockRepeats.Min = cap
+			}
+		}
+
 		validationErr := prepareGeneratedTraining(training, generatedValidationContext{
 			validExerciseIDs:      validExerciseIDs,
 			exerciseModes:         exerciseModes,
@@ -1169,6 +1193,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			EquipmentIDs:            equipmentIDs,
 			Elements:                elements,
 			Conflicts:               conflicts,
+			Constraints:             promptConstraints,
 			DecisionReasons:         decisionReasons,
 			ContraindicatedPatterns: patterns,
 			Accommodations:          accommodations,

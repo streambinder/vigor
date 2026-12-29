@@ -17,13 +17,21 @@ var (
 func StreamNodeElementsSystem(qw422016 *qt422016.Writer) {
 	qw422016.N().S(`You extract the explicit elements a training prompt asks for. The prompt has two labeled parts: today's request (higher rank) and a standing gym prompt (lower rank). Either part may be empty. The parts may be in any language.
 
-Output a JSON object: {"elements": [ ... ]} where each element is:
+Output a JSON object: {"elements": [ ... ], "caps": [ ... ]} where each element is:
 - mention: the verbatim words from the part naming the thing asked for, copied exactly, in the original language. Quote only the name of the thing, not the whole clause.
 - kind: "opener" (asked to start/open the session with it), "finisher" (asked to finish/close with it), "exercise" (a named exercise or machine asked to be included), "muscle" (a muscle group asked to train), "methodology" (a training method asked for), or "exclusion" (something asked to avoid, skip or never do).
 - source: "request" or "gym", the part the mention came from.
 - minutes: the duration asked for this element in minutes, 0 when none is stated. A range takes its lower bound.
 - alternatives: array of verbatim mentions offered as alternatives to this element ("a or b" asks for one of them: the first is the mention, the rest are alternatives). Empty when none.
 - only_ask: true when the part asks for only this element or only this muscle group, false otherwise.
+- scope: for a muscle element, "exclusive" when the part asks for only the named muscle groups, "emphasis" when it asks to focus on them without excluding the rest, "" otherwise. A muscle named with no focus or exclusivity wording takes "".
+
+Each cap is a numeric maximum the part asks for:
+- kind: "sets" (maximum sets per exercise), "rounds" (maximum rounds per block), "reps" (maximum repetitions per set), or "exercises" (maximum work exercises).
+- max: the maximum number asked for.
+- mention: the verbatim words stating the maximum, copied exactly.
+- source: "request" or "gym", the part the mention came from.
+Only explicit maxima are caps: a stated scheme, a duration, or a range the part merely describes is not a cap.
 
 Rules:
 - Extract only what a part explicitly asks for. Goals, equipment lists, health notes and general preferences are not elements.

@@ -55,3 +55,37 @@ func TestProgressionSignalTolerantWeights(t *testing.T) {
 		t.Fatalf("got from=%v to=%v, want from=5 to=7.5", float64(p.FromWeight), float64(p.ToWeight))
 	}
 }
+
+// TestPromptConstraintsAccessors covers the cycle 052
+// constraint record: cap lookup, the tighter sets/rounds
+// maximum, and the exclusive subset set.
+func TestPromptConstraintsAccessors(t *testing.T) {
+	constraints := PromptConstraints{
+		SubsetMode:    "exclusive",
+		SubsetMuscles: []string{"legs", "glutes"},
+		Caps: []PromptCap{
+			{Kind: "sets", Max: 4},
+			{Kind: "rounds", Max: 3},
+			{Kind: "reps", Max: 12},
+		},
+	}
+	if constraints.Cap("sets") != 4 || constraints.Cap("exercises") != 0 {
+		t.Errorf("cap lookup = %d/%d, want 4/0",
+			constraints.Cap("sets"), constraints.Cap("exercises"))
+	}
+	if constraints.RepeatsCap() != 3 {
+		t.Errorf("repeats cap = %d, want tighter rounds 3", constraints.RepeatsCap())
+	}
+	subset := constraints.ExclusiveSubset()
+	if !subset["legs"] || !subset["glutes"] || subset["chest"] {
+		t.Errorf("exclusive subset = %v", subset)
+	}
+	emphasis := PromptConstraints{SubsetMode: "emphasis", SubsetMuscles: []string{"legs"}}
+	if emphasis.ExclusiveSubset() != nil || emphasis.RepeatsCap() != 0 {
+		t.Errorf("emphasis = %+v, want no subset set and no repeats cap", emphasis)
+	}
+	setsOnly := PromptConstraints{Caps: []PromptCap{{Kind: "sets", Max: 5}}}
+	if setsOnly.RepeatsCap() != 5 {
+		t.Errorf("sets-only repeats cap = %d, want 5", setsOnly.RepeatsCap())
+	}
+}

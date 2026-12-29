@@ -375,6 +375,16 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	}
 	elements := derivedElements(req)
 	resolution := resolveElements(elements, req, explicitProgram)
+	// structured prompt constraints (cycle 052): subset scope
+	// and numeric caps the derivation extracted. An explicit
+	// program is literal and exempt.
+	var promptConstraints pipeline.PromptConstraints
+	if !explicitProgram && req.Derived != nil {
+		promptConstraints = req.Derived.Constraints
+		if promptConstraints.SubsetMode == "" && len(promptConstraints.Caps) == 0 {
+			promptConstraints = derivePromptConstraints(elements, nil)
+		}
+	}
 	conflicts := append([]pipeline.ConflictRecord{}, resolution.conflicts...)
 	conflicts = append(conflicts, elementContextConflicts(req, resolution)...)
 
@@ -526,6 +536,14 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		req.WorkExercises, resolvedMethodology, explicitProgram, resolution.pinIDs())
 	req.WorkExercises = filterMobilityWorkPool(
 		req.WorkExercises, resolvedMethodology, explicitProgram, resolution.pinIDs())
+	// an exclusive subset narrows the pool to subset primary
+	// work plus pins (cycle 052); a pin outside wins, declared.
+	if !explicitProgram {
+		req.WorkExercises = filterWorkPoolToSubset(
+			req.WorkExercises, promptConstraints, resolution.pinIDs())
+		conflicts = append(conflicts, promptConstraintConflicts(
+			promptConstraints, resolvedMethodology.GetWork().Repeats, resolution)...)
+	}
 
 	// the selection budget on the chosen methodology's pace, and the
 	// coverage reservation booked against it (cycle 021, R2/R9):
@@ -538,6 +556,18 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		_, slotCount = exerciseCountBand(resolvedMethodology, workDuration)
 	}
 	targeted := len(req.Muscles) > 0 && len(req.Muscles) < len(sevenGroups)
+	// subset scope decides targeted (cycle 052): exclusive
+	// scopes coverage inside the subset, emphasis keeps the
+	// global threshold the derived muscles would switch off.
+	switch promptConstraints.SubsetMode {
+	case "exclusive":
+		targeted = true
+	case "emphasis":
+		targeted = false
+	}
+	if cap := promptConstraints.Cap("exercises"); cap > 0 && cap < slotCount {
+		slotCount = cap
+	}
 	var reservationPlan []pipeline.ReservationRecord
 	if !explicitProgram {
 		// the capacity derivation already counted the weekly
@@ -557,6 +587,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 			weeklySeries:    weeklySeries,
 			restMuscles:     feedback.rest,
 			emphasis:        feedback.emphasis,
+			subset:          promptConstraints.ExclusiveSubset(),
 		})
 	}
 
@@ -569,6 +600,17 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	if explicitProgram {
 		effectivePatterns = nil
 		selectionConstraints.ContraindicatedPatterns = nil
+	}
+
+	// an exclusive subset masks targeting scores outside it
+	// (cycle 052), so no downstream reader of the raw scores
+	// books or injects outside work.
+	if subset := promptConstraints.ExclusiveSubset(); subset != nil {
+		for muscle := range targetingResult.Scores {
+			if !subset[muscle] {
+				delete(targetingResult.Scores, muscle)
+			}
+		}
 	}
 
 	// layer 2: exercise selection
@@ -588,7 +630,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 			explicitProgram, req.Type, req.Flags, derivedSummary, req.RetryFeedback,
 			reservationPlan, slotCount+openerSlot(resolution),
 			reservationSoftFloor(workDuration, targeted, feedback.rest),
-			elementPromptNote(resolution, effectivePatterns)+feedbackPromptNote(feedback),
+			elementPromptNote(resolution, effectivePatterns)+promptConstraintNote(promptConstraints)+feedbackPromptNote(feedback),
 			feedback.rest, resolution.unchosenIDs(),
 		)
 		if err == nil {
@@ -769,7 +811,8 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 			req.EquipmentIDs, req.FavoriteEquipmentIDs,
 			req.SkipWarmupCooldown, req.Duration,
 			explicitProgram, derivedSummary, req.RetryFeedback,
-			elementPromptNote(resolution, effectivePatterns)+feedbackPromptNote(feedback),
+			elementPromptNote(resolution, effectivePatterns)+promptConstraintNote(promptConstraints)+feedbackPromptNote(feedback),
+			promptConstraints,
 		)
 		if err == nil {
 			progress(pipeline.StepProgramLoad)
@@ -1047,6 +1090,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	exerciseResult.FeedbackReasons = feedbackReasons
 	conflicts = enrichConflictRecords(conflicts, resolution.elements)
 	exerciseResult.Conflicts = conflicts
+	exerciseResult.Constraints = promptConstraints
 	if out, err := json.Marshal(exerciseResult); err == nil {
 		payload := exerciseStep.LLM.Data()
 		payload.Output = string(out)
@@ -1129,7 +1173,9 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	training := assembleTraining(loadResult, creativeResult, strategyResult)
 	if !explicitProgram {
 		training.RestStepSeconds = resolvedMethodology.GetWork().RestStepSeconds
-		training.MaxBlockRepeats = resolvedMethodology.GetWork().Repeats.Max
+		repeats, _ := intersectRepeatsRange(
+			resolvedMethodology.GetWork().Repeats, promptConstraints)
+		training.MaxBlockRepeats = repeats.Max
 	}
 	// the still-sore declaration persists on the training it
 	// informed (cycle 025, R2), timestamped by its creation.
@@ -1513,11 +1559,12 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 	// the extraction model quotes verbatim mentions from both
 	// parts, RAG correlates them against the knowledge alias rows,
 	// the decision model interprets the ambiguous ones.
-	elements, err := extractElements(ctx, req.FreeText, req.GymPrompt, req.Correlator)
+	elements, constraints, err := extractElementsAndConstraints(ctx, req.FreeText, req.GymPrompt, req.Correlator)
 	if err != nil {
 		return pipeline.DerivedParams{}, step, err
 	}
 	result.Elements = elements
+	result.Constraints = constraints
 	result.Summary = deriveSummary(result, req.FreeText, articles, req.Declared, req.GymPrompt != "")
 	if req.GymPrompt != "" {
 		if result.Summary != "" {
@@ -4468,6 +4515,7 @@ func runLoadNode(
 	requestedProgram string,
 	retryFeedback string,
 	elementNote string,
+	constraints pipeline.PromptConstraints,
 ) (pipeline.LoadProgramming, model.ModelStep, error) {
 	// the load-side duration guide: the server scaler only moves
 	// repeats within [1, 2x] of what the model emits, so the model
@@ -4480,10 +4528,14 @@ func runLoadNode(
 		}
 	}
 	targetRounds := loadRepeatGuide(methodology, duration, workExercises, explicitProgram)
+	if cap := constraints.RepeatsCap(); cap > 0 && targetRounds > cap {
+		targetRounds = cap
+	}
 	var activitiesPerBlock, blockRepeats model.CountRange
 	if methodology != nil && !explicitProgram {
 		work := methodology.GetWork()
 		activitiesPerBlock, blockRepeats = work.ActivitiesPerBlock, work.Repeats
+		blockRepeats, _ = intersectRepeatsRange(blockRepeats, constraints)
 	}
 	p := model.LLMPrompt{
 		System: prompt.NodeLoadSystem(methodology, len(modifiers) > 0, len(modifierVariants) > 0, explicitProgram),

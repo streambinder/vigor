@@ -142,6 +142,69 @@ type DerivedParams struct {
 	// focus, methodology asks, each with its source part and rank.
 	// Exercise elements become soft pins downstream.
 	Elements []ExplicitElement `json:"elements,omitempty"`
+	// Constraints are the structured prompt constraints
+	// (cycle 052): the muscle subset scope and numeric caps
+	// extraction derived, schema declared in
+	// knowledge/features/prompt_constraints.json.
+	Constraints PromptConstraints `json:"constraints,omitempty"`
+}
+
+// PromptCap is one numeric maximum the prompt asks for
+// (cycle 052): kind sets, rounds, reps or exercises, the
+// verbatim mention it came from, and its part rank. A cap
+// narrows the declared methodology range by intersection
+// and never widens it.
+type PromptCap struct {
+	Kind    string `json:"kind"`
+	Max     int    `json:"max"`
+	Mention string `json:"mention,omitempty"`
+	Source  string `json:"source"`
+	Rank    int    `json:"rank"`
+}
+
+// PromptConstraints is the structured constraint record one
+// generation enforces (cycle 052). SubsetMode is exclusive
+// or emphasis, empty when the prompt names no subset;
+// SubsetMuscles are its canonical groups. Caps are the
+// numeric maxima, one per kind after rank resolution.
+type PromptConstraints struct {
+	SubsetMode    string      `json:"subset_mode,omitempty"`
+	SubsetMuscles []string    `json:"subset_muscles,omitempty"`
+	Caps          []PromptCap `json:"caps,omitempty"`
+}
+
+// ExclusiveSubset is the subset set when the mode is
+// exclusive, nil otherwise.
+func (c PromptConstraints) ExclusiveSubset() map[string]bool {
+	if c.SubsetMode != "exclusive" || len(c.SubsetMuscles) == 0 {
+		return nil
+	}
+	subset := make(map[string]bool, len(c.SubsetMuscles))
+	for _, muscle := range c.SubsetMuscles {
+		subset[muscle] = true
+	}
+	return subset
+}
+
+// Cap returns the maximum of one cap kind, zero when the
+// prompt set none.
+func (c PromptConstraints) Cap(kind string) int {
+	for _, cap := range c.Caps {
+		if cap.Kind == kind {
+			return cap.Max
+		}
+	}
+	return 0
+}
+
+// RepeatsCap is the sets/rounds maximum: both kinds bound
+// block repeats, the tighter one wins.
+func (c PromptConstraints) RepeatsCap() int {
+	cap := c.Cap("sets")
+	if rounds := c.Cap("rounds"); rounds > 0 && (cap == 0 || rounds < cap) {
+		cap = rounds
+	}
+	return cap
 }
 
 // ExplicitElement is one explicit ask extracted from a prompt part
@@ -169,7 +232,10 @@ type ExplicitElement struct {
 	Rank         int                  `json:"rank"`
 	Minutes      int                  `json:"minutes,omitempty"`
 	OnlyAsk      bool                 `json:"only_ask,omitempty"`
-	Matched      bool                 `json:"matched,omitempty"`
+	// Scope is the subset scope of a muscle element
+	// (cycle 052): exclusive or emphasis, empty otherwise.
+	Scope   string `json:"scope,omitempty"`
+	Matched bool   `json:"matched,omitempty"`
 }
 
 // ElementAlternative is one alternative mention of an element ("a
@@ -425,6 +491,10 @@ type ExerciseSelection struct {
 	// for, what opposed it, and who won.
 	Elements  []ExplicitElement `json:"elements,omitempty"`
 	Conflicts []ConflictRecord  `json:"conflicts,omitempty"`
+	// Constraints records the structured prompt constraints
+	// the DAG enforced (cycle 052), so the gate and judge
+	// read the same record.
+	Constraints PromptConstraints `json:"constraints,omitempty"`
 	// FeedbackReasons are the deterministic decision reasons of
 	// the per-muscle feedback effects that applied (cycle 025,
 	// R6), recorded in the selection step so copy and judge read

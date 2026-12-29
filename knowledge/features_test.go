@@ -219,6 +219,69 @@ func TestExercisePatternVocabulary(t *testing.T) {
 	}
 }
 
+// TestPromptConstraintSchema guards the declared prompt
+// constraint schema (cycle 052): the subset modes and cap
+// kinds extraction may emit, each with its scope, and the
+// precedence order. Code validates extraction against this
+// vocabulary; a mode or kind dropped here would silently
+// disable the constraint it names.
+func TestPromptConstraintSchema(t *testing.T) {
+	raw, err := os.ReadFile(filepath.Join("features", "prompt_constraints.json"))
+	if err != nil {
+		t.Fatalf("read prompt constraint schema: %v", err)
+	}
+	var entries []struct {
+		ID         string   `json:"id"`
+		Kind       string   `json:"kind"`
+		Mode       string   `json:"mode"`
+		CapKind    string   `json:"cap_kind"`
+		Unit       string   `json:"unit"`
+		Scope      string   `json:"scope"`
+		Precedence []string `json:"precedence"`
+	}
+	if err := json.Unmarshal(raw, &entries); err != nil {
+		t.Fatalf("unmarshal prompt constraint schema: %v", err)
+	}
+	modes := make(map[string]bool)
+	kinds := make(map[string]bool)
+	var precedence []string
+	for _, entry := range entries {
+		switch entry.Kind {
+		case "subset_mode":
+			if modes[entry.Mode] || entry.Scope == "" {
+				t.Errorf("subset mode %q duplicated or scopeless", entry.Mode)
+			}
+			modes[entry.Mode] = true
+		case "cap":
+			if kinds[entry.CapKind] || entry.Unit == "" || entry.Scope == "" {
+				t.Errorf("cap kind %q duplicated or incomplete", entry.CapKind)
+			}
+			kinds[entry.CapKind] = true
+		case "precedence":
+			precedence = entry.Precedence
+		default:
+			t.Errorf("entry %s has undeclared kind %q", entry.ID, entry.Kind)
+		}
+	}
+	for _, want := range []string{"exclusive", "emphasis"} {
+		if !modes[want] {
+			t.Errorf("subset mode %s not declared", want)
+		}
+	}
+	for _, want := range []string{"sets", "rounds", "reps", "exercises"} {
+		if !kinds[want] {
+			t.Errorf("cap kind %s not declared", want)
+		}
+	}
+	wantPrecedence := []string{
+		"contraindications", "explicit prompt", "gym prompt",
+		"methodology", "capacity headroom",
+	}
+	if strings.Join(precedence, ",") != strings.Join(wantPrecedence, ",") {
+		t.Errorf("precedence %v, want %v", precedence, wantPrecedence)
+	}
+}
+
 // TestStretchPatternDeclaresMobility guards the single eligibility
 // truth for stretch work (cycle 042): every Stretch-pattern record
 // declares is_mobility, so no stretch is selectable as work in a
