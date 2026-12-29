@@ -47,6 +47,17 @@ func TestInjectElementExercises(t *testing.T) {
 	if len(got) != 3 {
 		t.Errorf("pool = %+v, want every catalog exercise injected", got)
 	}
+
+	// Cycle 049: a loaded mobility pin joins the pool, an
+	// unloaded mobility pin stays out and substitutes.
+	mobilityCatalog := []model.Exercise{
+		{ID: "windmill", Name: "Windmill", IsMobility: true, Loadable: true},
+		{ID: "hip-stretch", Name: "Hip Stretch", IsMobility: true},
+	}
+	got = injectElementExercises(nil, mobilityCatalog, nil)
+	if len(got) != 1 || got[0].ID != "windmill" {
+		t.Errorf("pool = %+v, want only the loaded mobility pin injected", got)
+	}
 }
 
 // The element catalog loads by correlated exercise ID, alternatives

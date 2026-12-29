@@ -50,9 +50,10 @@ type Exercise struct {
 	// Higher values indicate more advanced exercises.
 	Difficulty int `gorm:"not null;default:0" json:"difficulty"`
 
-	// IsMobility marks mobility-only exercises (stretches). They are excluded
-	// from the work pool of non-mobility methodologies and form the pool of
-	// the mobility methodology.
+	// IsMobility marks mobility exercises (stretches and drills).
+	// They form the pool of the mobility methodology; the loaded
+	// class (flag plus loadable equipment, cycle 049) also enters
+	// work where the methodology declaration admits it.
 	IsMobility bool `gorm:"not null;default:false" json:"is_mobility"`
 
 	// Mode declares how the exercise is measured.

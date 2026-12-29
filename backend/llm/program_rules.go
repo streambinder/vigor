@@ -68,6 +68,33 @@ func filterUnrequestedCardioWork(
 	return filtered
 }
 
+// filterMobilityWorkPool narrows the work pool to the exercises
+// the methodology work declaration admits (cycle 049): flagged
+// mobility only in a mobility methodology, loaded mobility only
+// where declared. Retrieval already scopes the pool; this keeps
+// coverage, compensation and reservation injection on the same
+// contract even when a pool arrives wider. Pins stay and an
+// explicit program is literal.
+func filterMobilityWorkPool(
+	pool []model.Exercise,
+	methodology *model.Methodology,
+	explicitProgram bool,
+	keepIDs map[string]bool,
+) []model.Exercise {
+	if explicitProgram || methodology == nil {
+		return pool
+	}
+	work := methodology.GetWork()
+	filtered := make([]model.Exercise, 0, len(pool))
+	for _, ex := range pool {
+		if !work.AdmitsWorkExercise(ex) && !keepIDs[ex.ID] {
+			continue
+		}
+		filtered = append(filtered, ex)
+	}
+	return filtered
+}
+
 // dropDuplicateHeavyPatternActivities removes, inside one work
 // block, every later compound weighted activity that repeats a
 // true movement pattern an earlier compound weighted activity in

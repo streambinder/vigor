@@ -29,6 +29,6 @@
     "Repeat for the desired number of repetitions"
   ],
   "difficulty": 35,
-  "is_mobility": false,
+  "is_mobility": true,
   "mode": "either"
 }

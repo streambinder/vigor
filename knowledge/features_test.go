@@ -222,18 +222,48 @@ func TestExercisePatternVocabulary(t *testing.T) {
 // TestStretchPatternDeclaresMobility guards the single eligibility
 // truth for stretch work (cycle 042): every Stretch-pattern record
 // declares is_mobility, so no stretch is selectable as work in a
-// methodology that does not admit mobility work. Dynamic
-// Mobility-pattern records keep their own declaration.
+// methodology that does not admit mobility work. Cycle 049 adds
+// the dynamic class: a Mobility-pattern record with no loadable
+// equipment and no Cardio pattern is an unloaded drill and
+// declares the flag too; loaded dynamic mobility and cardio
+// agility keep work eligibility.
 func TestStretchPatternDeclaresMobility(t *testing.T) {
+	raw, err := os.ReadFile(filepath.Join("features", "equipment.json"))
+	if err != nil {
+		t.Fatalf("read equipment: %v", err)
+	}
+	var equipment []struct {
+		ID       string `json:"id"`
+		Loadable bool   `json:"loadable"`
+	}
+	if err := json.Unmarshal(raw, &equipment); err != nil {
+		t.Fatalf("unmarshal equipment: %v", err)
+	}
+	loadable := make(map[string]bool, len(equipment))
+	for _, entry := range equipment {
+		loadable[entry.ID] = entry.Loadable
+	}
 	stretch := 0
 	for _, entry := range loadCatalogExercises(t) {
+		patterns := make(map[string]bool, len(entry.MovementPattern))
 		for _, pattern := range entry.MovementPattern {
-			if pattern != "Stretch" {
-				continue
-			}
+			patterns[pattern] = true
+		}
+		if patterns["Stretch"] {
 			stretch++
 			if !entry.IsMobility {
 				t.Errorf("exercise %s is Stretch-pattern but is_mobility is false", entry.ID)
+			}
+		}
+		if patterns["Mobility"] && !patterns["Cardio"] && !entry.IsMobility {
+			loaded := false
+			for _, id := range entry.Equipment {
+				if loadable[id] {
+					loaded = true
+				}
+			}
+			if !loaded {
+				t.Errorf("exercise %s is an unloaded Mobility-pattern drill but is_mobility is false", entry.ID)
 			}
 		}
 	}
@@ -434,6 +464,22 @@ func TestMethodologyWorkRules(t *testing.T) {
 		if byID[id].AllowsCardioWork {
 			t.Errorf("methodology %s admits cardio work against its description", id)
 		}
+	}
+	// cycle 049: loaded mobility work is declared by strength
+	// and supersets only; a record that loses or gains the
+	// field silently changes the admitted class.
+	for _, id := range []string{"strength", "supersets"} {
+		if !byID[id].AllowsLoadedMobilityWork {
+			t.Errorf("methodology %s does not admit loaded mobility work", id)
+		}
+	}
+	for _, id := range []string{"circuit", "emom", "amrap", "hiit", "for_time", "endurance", "mobility"} {
+		if byID[id].AllowsLoadedMobilityWork {
+			t.Errorf("methodology %s admits loaded mobility work against the declaration set", id)
+		}
+	}
+	if !byID["mobility"].MobilityOnly {
+		t.Error("mobility methodology does not declare mobility_only")
 	}
 	if byID["strength"].MinCompoundRestSeconds <= 0 {
 		t.Error("strength declares no compound rest floor")

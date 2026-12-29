@@ -524,6 +524,8 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// injection read the same pool and cannot re-add it.
 	req.WorkExercises = filterUnrequestedCardioWork(
 		req.WorkExercises, resolvedMethodology, explicitProgram, resolution.pinIDs())
+	req.WorkExercises = filterMobilityWorkPool(
+		req.WorkExercises, resolvedMethodology, explicitProgram, resolution.pinIDs())
 
 	// the selection budget on the chosen methodology's pace, and the
 	// coverage reservation booked against it (cycle 021, R2/R9):

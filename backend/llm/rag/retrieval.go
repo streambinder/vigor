@@ -28,6 +28,24 @@ const (
 	keywordWeight = 0.3
 )
 
+// admittedWorkScope is the mobility admission predicate the
+// work pool and the Type availability share (cycle 049): a
+// mobility-only methodology admits the flagged pool, every
+// other methodology admits unflagged work plus the loaded
+// mobility class when its record declares it.
+func admittedWorkScope(work model.MethodologyWork) func(*gorm.DB) *gorm.DB {
+	return func(db *gorm.DB) *gorm.DB {
+		switch {
+		case work.MobilityOnly:
+			return db.Where(`"exercises"."is_mobility" = ?`, true)
+		case work.AllowsLoadedMobilityWork:
+			return db.Where(`("exercises"."is_mobility" = ? OR "exercises"."loadable" = ?)`, false, true)
+		default:
+			return db.Where(`"exercises"."is_mobility" = ?`, false)
+		}
+	}
+}
+
 // maxWorkExercises scales the RAG retrieval pool with session duration.
 // longer sessions need more variety so the LLM can pick from a wider pool
 // instead of repeating fewer exercises through extra block repeats.
@@ -179,12 +197,12 @@ type TypeAvailability struct {
 // AvailableExerciseTypes lists the training Types with their counts
 // of servable work-pool exercises, in vocabulary order (free weights,
 // machines and cables, bodyweight, bands, special). A Type is
-// available when its count is above zero; the caller decides the
-// mobility scope (the mobility methodology's work pool is mobility
-// exercises, every other methodology's is the rest). The counts use
+// available when its count is above zero; the caller passes the
+// methodology work declaration that decides the mobility scope
+// (cycle 049 loaded mobility included). The counts use
 // the same equipment predicate as the work pool, so a Type listed
 // here is one the retrieval can actually draw from.
-func AvailableExerciseTypes(equipment []string, mobilityOnly bool) ([]TypeAvailability, error) {
+func AvailableExerciseTypes(equipment []string, work model.MethodologyWork) ([]TypeAvailability, error) {
 	var rows []struct {
 		Type  string
 		Count int
@@ -192,8 +210,7 @@ func AvailableExerciseTypes(equipment []string, mobilityOnly bool) ([]TypeAvaila
 	err := database.Knowledge.
 		Table("exercises").
 		Select(`"exercises"."type", COUNT(*) as count`).
-		Where(`"exercises"."is_mobility" = ?`, mobilityOnly).
-		Scopes(servableWith(equipment)).
+		Scopes(admittedWorkScope(work), servableWith(equipment)).
 		Group(`"exercises"."type"`).
 		Scan(&rows).Error
 	if err != nil {
@@ -657,13 +674,10 @@ func similarityQuery(db *gorm.DB, exerciseEmbedding []float32, keywordQuery stri
 		// recency filters are exactly what can starve a requested movement
 		// out of the pool
 	} else {
-		// filter by methodology mobility scope: mobility-only exercises belong to the
-		// mobility methodology's work pool, every other methodology excludes them.
-		if work.MobilityOnly {
-			query = query.Where("exercises.is_mobility = ?", true)
-		} else {
-			query = query.Where("exercises.is_mobility = ?", false)
-		}
+		// filter by methodology mobility admission (cycle 049):
+		// flagged mobility belongs to the mobility methodology,
+		// plus the loaded class where the record declares it.
+		query = query.Scopes(admittedWorkScope(work))
 
 		// filter by user equipment, through the one predicate the
 		// work pool and the Type availability share

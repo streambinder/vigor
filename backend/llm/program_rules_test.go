@@ -360,3 +360,38 @@ func TestQuantizeLoadRestsAndFloorRoundsUp(t *testing.T) {
 		t.Errorf("rotating floor block rest = %ds, want 20", blockRest)
 	}
 }
+
+// Cycle 049: the work pool keeps only exercises the methodology
+// declaration admits; pins and explicit programs stay literal.
+func TestFilterMobilityWorkPool(t *testing.T) {
+	pool := []model.Exercise{
+		{ID: "squat"},
+		{ID: "cat-cow", IsMobility: true},
+		{ID: "windmill", IsMobility: true, Loadable: true},
+	}
+	ids := func(got []model.Exercise) map[string]bool {
+		out := make(map[string]bool, len(got))
+		for _, ex := range got {
+			out[ex.ID] = true
+		}
+		return out
+	}
+	plain := programRulesMethodology(model.MethodologyWork{})
+	if got := ids(filterMobilityWorkPool(pool, plain, false, nil)); got["cat-cow"] || got["windmill"] || !got["squat"] {
+		t.Errorf("undeclared pool = %v, want squat only", got)
+	}
+	declared := programRulesMethodology(model.MethodologyWork{AllowsLoadedMobilityWork: true})
+	if got := ids(filterMobilityWorkPool(pool, declared, false, nil)); got["cat-cow"] || !got["windmill"] {
+		t.Errorf("declared pool = %v, want loaded mobility admitted", got)
+	}
+	mobility := programRulesMethodology(model.MethodologyWork{MobilityOnly: true})
+	if got := ids(filterMobilityWorkPool(pool, mobility, false, nil)); got["squat"] || !got["cat-cow"] || !got["windmill"] {
+		t.Errorf("mobility pool = %v, want flagged only", got)
+	}
+	if got := ids(filterMobilityWorkPool(pool, plain, false, map[string]bool{"cat-cow": true})); !got["cat-cow"] {
+		t.Errorf("pinned pool = %v, want pin kept", got)
+	}
+	if got := filterMobilityWorkPool(pool, plain, true, nil); len(got) != len(pool) {
+		t.Errorf("explicit program pool = %d, want %d", len(got), len(pool))
+	}
+}

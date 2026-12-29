@@ -14,6 +14,7 @@ import (
 	"github.com/streambinder/vigor/database"
 	"github.com/streambinder/vigor/handler/middleware"
 	"github.com/streambinder/vigor/llm/rag"
+	"github.com/streambinder/vigor/model"
 	"gorm.io/gorm"
 )
 
@@ -108,7 +109,7 @@ func getAvailableExerciseTypes(c *fiber.Ctx) error {
 			}
 		}
 	}
-	types, err := rag.AvailableExerciseTypes(equipment, false)
+	types, err := rag.AvailableExerciseTypes(equipment, model.MethodologyWork{})
 	if err != nil {
 		return c.Status(http.StatusInternalServerError).JSON(fiber.Map{"error": err.Error()})
 	}

@@ -237,7 +237,9 @@ func promptRetrievalQuery(summary string, articles []string, prompt string) stri
 // equipment cannot serve stays out; it remains in the element
 // catalog the DAG receives, so the hard floor records the equipment
 // reason and substitutes same-muscle work. An empty equipment list
-// serves everything, mirroring the retrieval filter.
+// serves everything, mirroring the retrieval filter. A loaded
+// mobility pin joins the pool (cycle 049): the user asked for it
+// by name. An unloaded mobility pin stays out and substitutes.
 func injectElementExercises(pool, catalog []model.Exercise, equipmentIDs []string) []model.Exercise {
 	inPool := make(map[string]bool, len(pool))
 	for _, ex := range pool {
@@ -248,7 +250,7 @@ func injectElementExercises(pool, catalog []model.Exercise, equipmentIDs []strin
 		servable[id] = true
 	}
 	for _, ex := range catalog {
-		if inPool[ex.ID] || ex.IsMobility {
+		if inPool[ex.ID] || (ex.IsMobility && !ex.Loadable) {
 			continue
 		}
 		equipmentOK := true
@@ -608,11 +610,11 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		// methodology was given or derived, so the mobility-only
 		// flag reads through a nil guard.
 		if exerciseType != "" {
-			mobilityOnly := false
+			var work model.MethodologyWork
 			if methodologyData != nil {
-				mobilityOnly = methodologyData.GetWork().MobilityOnly
+				work = methodologyData.GetWork()
 			}
-			available, availErr := rag.AvailableExerciseTypes(equipmentIDs, mobilityOnly)
+			available, availErr := rag.AvailableExerciseTypes(equipmentIDs, work)
 			if availErr != nil {
 				return nil, availErr
 			}
@@ -1075,6 +1077,8 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		// resolved from the record rather than a hardcoded map
 		durationBased := false
 		cardioWorkAllowed := false
+		mobilityOnly := false
+		loadedMobilityAllowed := false
 		minCompoundRestSeconds := 0
 		restStepSeconds := 0
 		maxBlockRepeats := 0
@@ -1084,6 +1088,8 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 				durationBased = methodologies[i].DurationBased
 				work := methodologies[i].GetWork()
 				cardioWorkAllowed = work.AllowsCardioWork
+				mobilityOnly = work.MobilityOnly
+				loadedMobilityAllowed = work.AllowsLoadedMobilityWork
 				minCompoundRestSeconds = work.MinCompoundRestSeconds
 				if !explicitProgram {
 					restStepSeconds = work.RestStepSeconds
@@ -1168,6 +1174,8 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			Accommodations:          accommodations,
 			ExplicitProgram:         explicitProgram,
 			CardioWorkAllowed:       cardioWorkAllowed,
+			MobilityOnly:            mobilityOnly,
+			LoadedMobilityAllowed:   loadedMobilityAllowed,
 			MinCompoundRestSeconds:  minCompoundRestSeconds,
 			RestStepSeconds:         restStepSeconds,
 			ActivitiesPerBlock:      activitiesPerBlock,

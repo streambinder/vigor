@@ -9,12 +9,12 @@ import (
 // TestAvailableExerciseTypes counts the servable work-pool exercises
 // per Type for an equipment list: a Type is available when at least
 // one exercise of that Type needs no equipment or only listed
-// equipment, mobility exercises never count for the work pool, and
+// equipment, unloaded mobility never counts for the work pool, and
 // the list comes back in vocabulary order.
 func TestAvailableExerciseTypes(t *testing.T) {
 	db := sqliteKnowledge(t)
 	useKnowledge(t, db)
-	for _, id := range []string{"barbell", "band", "leg press machine", "cable", "cable lat pulldown machine"} {
+	for _, id := range []string{"barbell", "band", "leg press machine", "cable", "cable lat pulldown machine", "kettlebell"} {
 		if err := db.Create(&model.Equipment{ID: id}).Error; err != nil {
 			t.Fatalf("seed equipment %s: %v", id, err)
 		}
@@ -27,6 +27,7 @@ func TestAvailableExerciseTypes(t *testing.T) {
 		{ID: "cable-fly", Name: "Cable Fly", Muscles: []string{"chest"}, Type: "machines_cables", Mode: "reps", EquipmentList: []model.Equipment{{ID: "cable"}}},
 		{ID: "lat-pulldown", Name: "Lat Pulldown", Muscles: []string{"back"}, Type: "machines_cables", Mode: "reps", EquipmentList: []model.Equipment{{ID: "cable lat pulldown machine"}}},
 		{ID: "hip-stretch", Name: "Hip Stretch", Muscles: []string{"quads"}, Type: "bodyweight", Mode: "duration", IsMobility: true},
+		{ID: "windmill", Name: "Windmill", Muscles: []string{"core"}, Type: "free_weights", Mode: "either", IsMobility: true, Loadable: true, EquipmentList: []model.Equipment{{ID: "kettlebell"}}},
 	}
 	for _, ex := range exercises {
 		if err := db.Create(&ex).Error; err != nil {
@@ -35,10 +36,10 @@ func TestAvailableExerciseTypes(t *testing.T) {
 	}
 
 	cases := []struct {
-		name         string
-		equipment    []string
-		mobilityOnly bool
-		want         []TypeAvailability
+		name      string
+		equipment []string
+		work      model.MethodologyWork
+		want      []TypeAvailability
 	}{
 		{
 			name:      "barbell only",
@@ -68,14 +69,28 @@ func TestAvailableExerciseTypes(t *testing.T) {
 			want:      []TypeAvailability{{ID: "machines_cables", Count: 2}, {ID: "bodyweight", Count: 1}},
 		},
 		{
-			name:         "mobility pool",
-			mobilityOnly: true,
-			want:         []TypeAvailability{{ID: "bodyweight", Count: 1}},
+			name:      "mobility pool",
+			equipment: []string{"kettlebell"},
+			work:      model.MethodologyWork{MobilityOnly: true},
+			want:      []TypeAvailability{{ID: "free_weights", Count: 1}, {ID: "bodyweight", Count: 1}},
+		},
+		{
+			// Cycle 049: declared loaded mobility counts for
+			// the work pool, unloaded mobility never does.
+			name:      "loaded mobility admitted",
+			equipment: []string{"kettlebell"},
+			work:      model.MethodologyWork{AllowsLoadedMobilityWork: true},
+			want:      []TypeAvailability{{ID: "free_weights", Count: 1}, {ID: "bodyweight", Count: 1}},
+		},
+		{
+			name:      "loaded mobility undeclared",
+			equipment: []string{"kettlebell"},
+			want:      []TypeAvailability{{ID: "bodyweight", Count: 1}},
 		},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			got, err := AvailableExerciseTypes(tc.equipment, tc.mobilityOnly)
+			got, err := AvailableExerciseTypes(tc.equipment, tc.work)
 			if err != nil {
 				t.Fatalf("AvailableExerciseTypes: %v", err)
 			}

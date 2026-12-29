@@ -44,6 +44,7 @@ func judgeFixtureExercises() map[string]model.Exercise {
 		"hip-stretch":      {ID: "hip-stretch", Name: "Hip Stretch", Muscles: []string{"glutes"}, IsMobility: true, MovementPattern: []string{"Stretch"}},
 		"treadmill-walk":   {ID: "treadmill-walk", Name: "Walking On Incline Treadmill", Muscles: []string{"legs"}, Equipment: []string{"treadmill"}, MovementPattern: []string{"Cardio"}},
 		"overhead-press":   {ID: "overhead-press", Name: "Barbell Standing Overhead Press", Muscles: []string{"shoulders"}, PrimaryMuscles: []string{"shoulders"}, Equipment: []string{"barbell"}, MovementPattern: []string{"Push"}},
+		"windmill":         {ID: "windmill", Name: "Windmill", Muscles: []string{"core"}, PrimaryMuscles: []string{"core"}, Equipment: []string{"kettlebell"}, IsMobility: true, Loadable: true, MovementPattern: []string{"Hinge", "Rotation"}},
 	}
 }
 
@@ -109,6 +110,47 @@ func TestDeterministicGateEquipmentFeasibility(t *testing.T) {
 	in.Training.Routines[0].Blocks[0].Activities[0].ExerciseID = "treadmill-walk"
 	if gate := DeterministicGate(in); !gate.Passed {
 		t.Errorf("warmup equipment gate = %+v, want pass", gate)
+	}
+}
+
+// TestDeterministicGateMobilityPhase proves the cycle 049 gate:
+// unloaded mobility in ordinary work violates, admitted loaded
+// mobility and mobility-only work pass, pins and explicit
+// programs keep their exemption.
+func TestDeterministicGateMobilityPhase(t *testing.T) {
+	in := judgeFixtureInput()
+	in.Training.Routines[1].Blocks[0].Activities[0].ExerciseID = "hip-stretch"
+	gate := DeterministicGate(in)
+	if gate.Passed || len(gate.Violations) != 1 ||
+		!strings.Contains(gate.Violations[0], "mobility phase") {
+		t.Fatalf("gate = %+v, want one mobility phase violation", gate)
+	}
+	in.MobilityOnly = true
+	if gate := DeterministicGate(in); !gate.Passed {
+		t.Errorf("mobility-only gate = %+v, want pass", gate)
+	}
+	in = judgeFixtureInput()
+	in.Training.Routines[1].Blocks[0].Activities[0].ExerciseID = "windmill"
+	in.EquipmentIDs = []string{"barbell", "kettlebell"}
+	if gate := DeterministicGate(in); gate.Passed {
+		t.Errorf("undeclared loaded mobility gate = %+v, want violation", gate)
+	}
+	in.LoadedMobilityAllowed = true
+	if gate := DeterministicGate(in); !gate.Passed {
+		t.Errorf("declared loaded mobility gate = %+v, want pass", gate)
+	}
+	in = judgeFixtureInput()
+	in.Training.Routines[1].Blocks[0].Activities[0].ExerciseID = "hip-stretch"
+	in.Elements = []pipeline.ExplicitElement{
+		{Kind: "exercise", Name: "Hip Stretch", ExerciseID: "hip-stretch", Source: "request", Rank: 2, Matched: true},
+	}
+	if gate := DeterministicGate(in); !gate.Passed {
+		t.Errorf("pinned mobility gate = %+v, want pass", gate)
+	}
+	in.Elements = nil
+	in.ExplicitProgram = true
+	if gate := DeterministicGate(in); !gate.Passed {
+		t.Errorf("explicit program mobility gate = %+v, want pass", gate)
 	}
 }
 
