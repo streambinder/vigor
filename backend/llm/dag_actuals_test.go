@@ -403,3 +403,79 @@ func TestCollectExerciseSignalsSwapSiblingPerformed(t *testing.T) {
 		t.Fatalf("sibling performed = %+v, want 30kg anchor", sig)
 	}
 }
+
+// Cycle 053: the stalled deload stays off for an unrated
+// exercise executed at the proposed dose across two flat
+// sessions, and still fires when the executed dose is below
+// the proposal or a rating records the stall.
+func TestHistoryNodeUnratedDeloadGuard(t *testing.T) {
+	installFakeDecisionClient(t, &fakeDecisionClient{
+		answers: map[string]dm.Answer{},
+	})
+	run := func(feedback map[uuid.UUID]model.TrainingFeedback,
+		trainings []model.Training,
+	) []string {
+		result, _, err := runHistoryNode(context.Background(),
+			trainings, feedback, nil, nil, NewKnowledgeTracker())
+		if err != nil {
+			t.Fatalf("runHistoryNode: %v", err)
+		}
+		var actions []string
+		for _, p := range result.Progressions {
+			actions = append(actions, p.ExerciseID+":"+p.Action)
+		}
+		return actions
+	}
+	twoSessions := func() []model.Training {
+		return []model.Training{actualsTraining(), actualsTraining()}
+	}
+
+	// unrated, executed exactly as proposed in both sessions:
+	// no deload for either exercise
+	actions := run(map[uuid.UUID]model.TrainingFeedback{}, twoSessions())
+	for _, action := range actions {
+		if strings.HasSuffix(action, ":deload") {
+			t.Fatalf("unrated executed proposal deloaded: %v", actions)
+		}
+	}
+
+	// unrated, executed below the proposal in the latest
+	// session: the stall still deloads
+	trainings := twoSessions()
+	feedback := map[uuid.UUID]model.TrainingFeedback{
+		trainings[0].ID: {
+			ActivityActuals: datatypes.JSON(`{"act-bench":{"weightKg":30}}`),
+		},
+	}
+	actions = run(feedback, trainings)
+	found := false
+	for _, action := range actions {
+		if action == "bench-press:deload" {
+			found = true
+		}
+		if action == "squat:deload" {
+			t.Fatalf("squat executed as proposed deloaded: %v", actions)
+		}
+	}
+	if !found {
+		t.Fatalf("unrated below proposal did not deload: %v", actions)
+	}
+
+	// rated ok at a flat dose: the rated stall still deloads
+	trainings = twoSessions()
+	feedback = map[uuid.UUID]model.TrainingFeedback{
+		trainings[0].ID: {
+			ActivityFeedback: datatypes.JSON(`{"bench-press":"ok"}`),
+		},
+	}
+	actions = run(feedback, trainings)
+	found = false
+	for _, action := range actions {
+		if action == "bench-press:deload" {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("rated stall did not deload: %v", actions)
+	}
+}

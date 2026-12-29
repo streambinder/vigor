@@ -50,7 +50,14 @@ func TestDeriveLoadStateTiersAndWindows(t *testing.T) {
 		{"light no restraint", 12, 2, nil, false, false, LoadTierNone, "good"},
 		{"challenge 2 moderate dose hard", 36, 3, intPtr(2), true, false, LoadTierHard, "poor"},
 		{"challenge 2 light dose no hard", 12, 2, intPtr(2), false, false, LoadTierNone, "good"},
-		{"challenge 0 hard dose still hard", 36, 6, intPtr(0), true, false, LoadTierHard, "caution"},
+		// Cycle 053: challenge 0 caps the tier at moderate, so a
+		// hard-volume barely-challenged session is cautious
+		// inside 24 hours and restrains nothing after that. The
+		// case this replaces encoded the challenge-blind tier.
+		{"challenge 0 hard dose capped cautious", 12, 6, intPtr(0), false, true, LoadTierModerate, "caution"},
+		{"challenge 0 hard dose capped at 36", 36, 6, intPtr(0), false, false, LoadTierModerate, "good"},
+		{"challenge 0 hard dose capped at 48", 48, 6, intPtr(0), false, false, LoadTierModerate, "good"},
+		{"challenge 0 light dose none", 12, 2, intPtr(0), false, false, LoadTierNone, "good"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {

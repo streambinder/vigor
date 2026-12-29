@@ -63,9 +63,11 @@ func ExtractLoadTarget(
 		OKRepIncrement:   1,
 		EasyRepIncrement: 1,
 	}
+	// the plan path carries no challenge context (cycle 053
+	// boundary): its targets keep the rated and prior rules.
 	targets := extractLoadTargets(
 		[]pipeline.SelectedExercise{{ExerciseID: exerciseID, Phase: "work"}},
-		catalog, anchors, classes, load, bodyweightKg,
+		catalog, anchors, classes, load, bodyweightKg, nil,
 	)
 	if len(targets) == 0 {
 		return pipeline.LoadTarget{}, false
