@@ -799,7 +799,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		loadStep = resume.Steps[pipeline.StepProgramLoad]
 	} else {
 		loadTargets = loadTargetsFor(req, exerciseResult, historyResult,
-			resolvedMethodology, exercisesByID, explicitProgram, feedback.challenge)
+			resolvedMethodology, exercisesByID, feedback.challenge)
 		loadResult, loadStep, err = runLoadNode(
 			ctx, strategyResult, exerciseResult, historyResult,
 			loadTargets,
@@ -4578,7 +4578,7 @@ func runLoadNode(
 			strategy.VolumeTarget, strategy.IntensityTarget,
 			modifiers, modifierVariants, RenderFacts(facts), knowledgeNote,
 			equipmentIDs, favoriteEquipmentIDs,
-			skipWarmupCooldown, duration, requestedProgram, targetRounds,
+			skipWarmupCooldown, duration, explicitProgram, requestedProgram, targetRounds,
 			activitiesPerBlock, blockRepeats,
 		),
 	}

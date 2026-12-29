@@ -1127,14 +1127,17 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			}
 		}
 
-		// duration-kind load rules (cycle 054): the targets
-		// extraction priced ride the load step, and a weighted
-		// station without one emits weight 0 by design, so
-		// the missing-weight validation exempts it. A targeted
-		// station still must carry its weight.
+		// duration-kind load rules (cycles 054, 055): the
+		// targets extraction priced ride the load step, and a
+		// weighted station without one emits weight 0 by
+		// design, so the missing-weight validation exempts
+		// it, explicit programs included. A targeted station
+		// still must carry its weight; a load an explicit
+		// program prescribes on an untargeted station stands
+		// as emitted.
 		loadTargets := llm.LoadTargetsFromSteps(steps)
 		attemptWeightedIDs := weightedExerciseIDs
-		if loadKind == model.LoadKindDuration && !explicitProgram {
+		if loadKind == model.LoadKindDuration {
 			targeted := make(map[string]bool, len(loadTargets))
 			for _, target := range loadTargets {
 				targeted[target.ExerciseID] = true

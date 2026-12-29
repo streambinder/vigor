@@ -371,10 +371,13 @@ func anchoredDurationTarget(
 }
 
 // loadTargetsFor extracts the load targets for one generation:
-// none for an explicit program (the program is the spec),
-// else one per selected weighted work exercise from the
-// history anchors, the declared classes, and the methodology
-// load rules. The catalog merges the retrieved pools with the
+// one per selected weighted work exercise from the history
+// anchors, the declared classes, and the methodology load
+// rules. An explicit program receives targets like guided
+// generation (cycle 055): the program prescribes exercises,
+// reps, and structure, and a load only where it states one,
+// so an unpriced weighted station would carry invented
+// kilograms. The catalog merges the retrieved pools with the
 // recent catalog so similar-exercise priors resolve. The
 // bodyweight prior reads the lightest declared profile
 // weight, the conservative prior for a partner session.
@@ -384,10 +387,9 @@ func loadTargetsFor(
 	history pipeline.HistoryAnalysis,
 	methodology *model.Methodology,
 	poolByID map[string]model.Exercise,
-	explicitProgram bool,
 	challenge map[string]int,
 ) []pipeline.LoadTarget {
-	if explicitProgram || methodology == nil {
+	if methodology == nil {
 		return nil
 	}
 	catalog := make(map[string]model.Exercise, len(poolByID))

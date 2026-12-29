@@ -425,8 +425,9 @@ func TestLoadTargetOtherRatings(t *testing.T) {
 	}
 }
 
-// The generation wiring: an explicit program receives no
-// targets, a guided session extracts them from the request.
+// The generation wiring (cycle 055): extraction prices the
+// selected weighted work exercises from the request, explicit
+// programs included; only a missing methodology yields none.
 func TestLoadTargetsForGeneration(t *testing.T) {
 	classes := shippedLoadClasses(t)
 	catalog := loadFixtureCatalog()
@@ -448,16 +449,26 @@ func TestLoadTargetsForGeneration(t *testing.T) {
 		LastWeight: 47, LastReps: 8, Rating: "ok",
 	}}}
 	targets := loadTargetsFor(req, selection, history,
-		methodology, catalog, false, nil)
+		methodology, catalog, nil)
 	if len(targets) != 1 || targets[0].WeightKg != 47 {
 		t.Fatalf("guided targets = %+v", targets)
 	}
-	if got := loadTargetsFor(req, selection, history,
-		methodology, catalog, true, nil); got != nil {
-		t.Fatalf("explicit program targets = %+v, want none", got)
+
+	// a named program without prescribed loads prices the
+	// same way: a novel small isolation exercise with no
+	// similar anchor gets its bodyweight prior instead of an
+	// invented load
+	selection = pipeline.ExerciseSelection{Exercises: []pipeline.SelectedExercise{
+		{ExerciseID: "dumbbell-curl", Phase: "work"},
+	}}
+	targets = loadTargetsFor(req, selection,
+		pipeline.HistoryAnalysis{}, methodology, catalog, nil)
+	prior := targetFor(t, targets, "dumbbell-curl")
+	if prior.Kind != "prior" || prior.WeightKg != 6.5 {
+		t.Fatalf("named program prior = %+v, want prior 6.5kg", prior)
 	}
 	if got := loadTargetsFor(req, selection, history,
-		nil, catalog, false, nil); got != nil {
+		nil, catalog, nil); got != nil {
 		t.Fatalf("no methodology targets = %+v, want none", got)
 	}
 }
@@ -521,7 +532,7 @@ func TestLoadTargetsForElementCatalog(t *testing.T) {
 		{ExerciseID: "machine-press", Phase: "work"},
 	}}
 	targets := loadTargetsFor(req, selection, pipeline.HistoryAnalysis{},
-		methodology, map[string]model.Exercise{}, false, nil)
+		methodology, map[string]model.Exercise{}, nil)
 	target := targetFor(t, targets, "machine-press")
 	if target.WeightKg <= 0 {
 		t.Errorf("element catalog target = %+v, want a priced load", target)
