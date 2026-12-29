@@ -799,7 +799,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		loadStep = resume.Steps[pipeline.StepProgramLoad]
 	} else {
 		loadTargets = loadTargetsFor(req, exerciseResult, historyResult,
-			resolvedMethodology, exercisesByID, explicitProgram)
+			resolvedMethodology, exercisesByID, explicitProgram, feedback.challenge)
 		loadResult, loadStep, err = runLoadNode(
 			ctx, strategyResult, exerciseResult, historyResult,
 			loadTargets,
@@ -2543,6 +2543,15 @@ type exerciseSignal struct {
 	// latestSwapped marks a latest rating whose session swapped
 	// the proposed exercise away without performing it.
 	latestSwapped bool
+	// recentProposed and recentActual are the proposed and
+	// executed doses of the most recent session that proposed
+	// the exercise, rating or not; recentPerformed reports the
+	// exercise itself was performed there. The stalled-deload
+	// guard reads them for an unrated exercise (cycle 053).
+	recentProposed  model.Dose
+	recentActual    model.Dose
+	recentPerformed bool
+	recentSeen      bool
 	// unmitigatedTooHard counts too-hard sessions whose actual
 	// dose was not already below the proposal.
 	unmitigatedTooHard int
@@ -2673,6 +2682,17 @@ func collectExerciseSignals(
 			entry.swapped = false
 			doses[exerciseID] = entry
 		}
+		// sessions arrive most recent first: the first dose seen
+		// for an exercise is its most recent proposed dose
+		for exerciseID, dose := range doses {
+			sig := get(exerciseID)
+			if !sig.recentSeen {
+				sig.recentSeen = true
+				sig.recentProposed = dose.proposed
+				sig.recentActual = dose.actual
+				sig.recentPerformed = dose.performed && !dose.swapped
+			}
+		}
 		var activityFeedback map[string]string
 		if err := json.Unmarshal(fb.ActivityFeedback, &activityFeedback); err == nil {
 			for exerciseID, rating := range activityFeedback {
@@ -2699,6 +2719,16 @@ func collectExerciseSignals(
 		}
 	}
 	return signals
+}
+
+// unratedExecutedProposal reports whether an exercise carries
+// no rating and its most recent executed dose is at or above
+// the proposed dose (cycle 053). The stalled deload stays off
+// for it: the flat trajectory comes from the repeated
+// proposal, not from the user failing to progress.
+func unratedExecutedProposal(sig *exerciseSignal) bool {
+	return sig.latest == "" && sig.recentPerformed &&
+		!sig.recentActual.Below(sig.recentProposed)
 }
 
 // recalibrationProgression records the correction the user
@@ -2847,11 +2877,14 @@ func runHistoryNode(
 			// exercise leaves the pool.
 			result.AvoidExercises = append(result.AvoidExercises, exerciseID)
 		case sig.latest != "easy" && sig.latest != "too_easy" &&
+			!unratedExecutedProposal(sig) &&
 			deloadSignal(sig.sessions):
 			// stalled (cycle 021, R5): no progression in the last
 			// two sessions. The deload is deterministic arithmetic,
 			// not a judgment call: -50% sets, -10% load, this
-			// exercise alone.
+			// exercise alone. An unrated exercise executed at or
+			// above the proposal never deloads (cycle 053):
+			// compliance with a repeated dose is not a stall.
 			progression.Action = "deload"
 			progression.Signal = "stalled"
 			if sig.performed {

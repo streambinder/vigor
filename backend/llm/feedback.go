@@ -444,9 +444,11 @@ func copyFacingConstraints(
 
 // feedbackPromptNote renders the feedback constraints for the
 // selection and load nodes: the rested muscles take no primary
-// work, the joint-pain muscles stay prudent. The deterministic
-// filters behind the prompts enforce both; the note keeps the
-// model from programming against them in the first place.
+// work, the joint-pain muscles stay prudent, and a barely
+// challenged muscle progresses instead of repeating
+// (cycle 053). The deterministic filters behind the prompts
+// enforce the rest; the note keeps the model from programming
+// against any of it in the first place.
 func feedbackPromptNote(fb muscleFeedback) string {
 	var lines []string
 	if len(fb.soreRest) > 0 {
@@ -467,6 +469,19 @@ func feedbackPromptNote(fb muscleFeedback) string {
 	for _, muscle := range fb.jointPain {
 		lines = append(lines, fmt.Sprintf(
 			"\nJoint pain reported for %s after the last session: keep %s-primary work at a prudent, moderate load (never maximal).",
+			muscle, muscle))
+	}
+	jointPain := make(map[string]bool, len(fb.jointPain))
+	for _, muscle := range fb.jointPain {
+		jointPain[muscle] = true
+	}
+	for _, muscle := range model.MuscleGroups {
+		value, recorded := fb.challenge[muscle]
+		if !recorded || value != 0 || fb.rest[muscle] || jointPain[muscle] {
+			continue
+		}
+		lines = append(lines, fmt.Sprintf(
+			"\nBarely challenged: %s was barely challenged in the last session; progress %s-primary work instead of repeating the last dose.",
 			muscle, muscle))
 	}
 	return strings.Join(lines, "")

@@ -1100,3 +1100,23 @@ func TestScaleActivityRestQuantizes(t *testing.T) {
 		t.Errorf("readiness-scaled activity = %+v, want 50s rest", activity)
 	}
 }
+
+// Cycle 053: the prompt note names a barely challenged muscle
+// and excludes rested and joint-pain muscles from that line.
+func TestFeedbackPromptNoteBarelyChallenged(t *testing.T) {
+	training, feedback := feedbackSession(1,
+		map[string]int{"chest": 0, "back": 0, "legs": 0, "arms": 2},
+		[]string{"legs"})
+	req := feedbackRequest(sessionPair(training, feedback))
+	req.StillSoreMuscles = []string{"back"}
+	fb := deriveMuscleFeedback(req, elementResolution{}, false)
+	note := feedbackPromptNote(fb)
+	if !strings.Contains(note, "Barely challenged: chest") {
+		t.Fatalf("prompt note misses barely challenged chest: %q", note)
+	}
+	if strings.Contains(note, "Barely challenged: back") ||
+		strings.Contains(note, "Barely challenged: legs") ||
+		strings.Contains(note, "Barely challenged: arms") {
+		t.Fatalf("prompt note names an excluded muscle: %q", note)
+	}
+}

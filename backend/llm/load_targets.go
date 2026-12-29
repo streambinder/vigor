@@ -65,16 +65,43 @@ func doubleProgression(
 		class.RoundingKg), load.RepRange.Min
 }
 
+// challengeSignal reads one exercise's primary muscles
+// against the fresh per-muscle challenge values (cycle 053):
+// 2 when any primary muscle reported at-the-limit, else 0
+// when any primary muscle reported barely challenged, else
+// -1 for no recorded signal. At-the-limit wins: a muscle at
+// its limit holds the dose whatever another primary muscle
+// reported.
+func challengeSignal(ex model.Exercise, challenge map[string]int) int {
+	signal := -1
+	for _, muscle := range primaryMusclesOf(ex) {
+		value, recorded := challenge[muscle]
+		if !recorded {
+			continue
+		}
+		if value == 2 {
+			return 2
+		}
+		if value == 0 {
+			signal = 0
+		}
+	}
+	return signal
+}
+
 // similarPriorWeight extracts a new-exercise prior from the
 // performed anchors: a similar exercise shares a primary
 // muscle and the mechanic; same equipment ranks first, then
 // same exercise type, then the heaviest anchor. The prior is
-// the similar load scaled by the declared prior fraction.
+// the similar load scaled by the given fraction: the declared
+// prior fraction, or 1 under a fresh challenge 0, where the
+// discount would repeat the under-challenge (cycle 053).
 func similarPriorWeight(
 	ex model.Exercise,
 	anchors map[string]pipeline.LoadAnchor,
 	catalog map[string]model.Exercise,
 	class model.LoadClass,
+	fraction float64,
 ) (float64, bool) {
 	type candidate struct {
 		weight    float64
@@ -116,7 +143,7 @@ func similarPriorWeight(
 		}
 		return a.weight > b.weight
 	})
-	return roundLoad(candidates[0].weight*class.PriorFraction,
+	return roundLoad(candidates[0].weight*fraction,
 		class.RoundingKg), true
 }
 
@@ -125,8 +152,11 @@ func similarPriorWeight(
 // declared knowledge rules (cycle 037). Extraction only: the
 // class, step, decrease, fractions, rounding, and rep range
 // are knowledge data; the rating IDs are the canonical
-// feedback vocabulary. Exercises without a class, a declared
-// rep range, or any prior anchor receive no target.
+// feedback vocabulary. The fresh per-muscle challenge values
+// carry the slider-only progression of cycle 053: they move
+// unrated anchors and novel priors, and never a rated anchor.
+// Exercises without a class, a declared rep range, or any
+// prior anchor receive no target.
 func extractLoadTargets(
 	selected []pipeline.SelectedExercise,
 	catalog map[string]model.Exercise,
@@ -134,6 +164,7 @@ func extractLoadTargets(
 	classes []model.LoadClass,
 	load model.MethodologyLoad,
 	bodyweightKg float64,
+	challenge map[string]int,
 ) []pipeline.LoadTarget {
 	if load.RepRange.Max <= 0 || len(classes) == 0 {
 		return nil
@@ -163,9 +194,10 @@ func extractLoadTargets(
 			Reps:       load.RepRange.Min,
 		}
 		anchor, hasAnchor := byExercise[sel.ExerciseID]
+		signal := challengeSignal(ex, challenge)
 		switch {
 		case hasAnchor && anchor.Performed && anchor.LastWeight > 0:
-			target.WeightKg, target.Reps, target.Kind = anchoredTarget(anchor, load, class)
+			target.WeightKg, target.Reps, target.Kind = anchoredTarget(anchor, load, class, signal)
 		case hasAnchor && anchor.Rating == "impossible" &&
 			anchor.ProposedWeight > 0:
 			// skipped at an impossible proposal: recalibrate
@@ -177,8 +209,14 @@ func extractLoadTargets(
 			// new exercise: prior from a similar performed
 			// exercise, else the declared bodyweight fraction.
 			target.Kind = "prior"
+			fraction := class.PriorFraction
+			if signal == 0 {
+				// barely challenged already: the entry dose
+				// prices at the anchor, no discount (cycle 053)
+				fraction = 1
+			}
 			if prior, ok := similarPriorWeight(
-				ex, byExercise, catalog, class); ok {
+				ex, byExercise, catalog, class, fraction); ok {
 				target.WeightKg = prior
 			} else if bodyweightKg > 0 {
 				target.WeightKg = roundLoad(
@@ -200,11 +238,16 @@ func extractLoadTargets(
 // performed anchor, by its latest rating. A mitigated rating
 // anchors at the performed dose with no second penalty
 // (cycle 035); ok and easy run double progression; too easy
-// steps the load; too hard and a first impossible drop it.
+// steps the load; too hard and a first impossible drop it. An
+// unrated anchor reads the fresh challenge signal instead
+// (cycle 053): barely challenged takes the easy path,
+// at-the-limit holds the executed dose, and no signal repeats
+// it. A rated anchor never reads the signal.
 func anchoredTarget(
 	anchor pipeline.LoadAnchor,
 	load model.MethodologyLoad,
 	class model.LoadClass,
+	signal int,
 ) (float64, int, string) {
 	reps := anchor.LastReps
 	if reps <= 0 {
@@ -237,8 +280,15 @@ func anchoredTarget(
 			max(load.RepRange.Min, reps-load.EasyRepIncrement),
 			"decrease"
 	default:
-		// unrated performed history still anchors the load:
-		// the next proposal repeats the performed dose.
+		// unrated performed history anchors the load. A fresh
+		// challenge 0 on a primary muscle progresses it on the
+		// easy path (cycle 053); challenge 2 and no signal
+		// repeat the performed dose.
+		if anchor.Rating == "" && signal == 0 {
+			weight, next := doubleProgression(
+				anchor, load.EasyRepIncrement, load, class)
+			return weight, next, "progress"
+		}
 		return anchor.LastWeight, reps, "anchor"
 	}
 }
@@ -258,6 +308,7 @@ func loadTargetsFor(
 	methodology *model.Methodology,
 	poolByID map[string]model.Exercise,
 	explicitProgram bool,
+	challenge map[string]int,
 ) []pipeline.LoadTarget {
 	if explicitProgram || methodology == nil {
 		return nil
@@ -286,5 +337,5 @@ func loadTargetsFor(
 	}
 	return extractLoadTargets(selection.Exercises, catalog,
 		history.Anchors, req.LoadClasses,
-		methodology.GetWork().Load, bodyweight)
+		methodology.GetWork().Load, bodyweight, challenge)
 }

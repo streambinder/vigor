@@ -132,7 +132,18 @@ func (s LoadState) Group(muscle string) (GroupLoad, bool) {
 // loadTierOf classifies one session's load on one group.
 // Challenge 2 is the recorded at-the-limit effort signal; with
 // at least the moderate dose it enters the hard tier.
+// Challenge 0 is the recorded barely-challenged signal; it
+// caps the tier at moderate whatever the dose, so volume the
+// user reported as barely challenging never rests the group
+// (cycle 053). Rest, cautious scaling, capacity, and readiness
+// all derive from this one classification.
 func loadTierOf(sets float64, challenge *int) LoadTier {
+	if challenge != nil && *challenge == 0 {
+		if sets >= LoadModerateSets {
+			return LoadTierModerate
+		}
+		return LoadTierNone
+	}
 	if sets >= LoadHardSets || (challenge != nil && *challenge == 2 && sets >= LoadModerateSets) {
 		return LoadTierHard
 	}
