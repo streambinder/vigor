@@ -143,12 +143,23 @@ func TestRealAdapterOnSQLite(t *testing.T) {
 		Actuals: map[string]athlete.Actual{
 			served.Activities[0].ID: {Reps: &reps, WeightKG: &weight},
 		},
-		MuscleChallenge: map[string]int{"back": 2, "chest": -1, "core": 0},
-		JointPain:       []string{"shoulders"},
-		Quality:         true, CompletedInMin: 48,
+		MuscleChallenge:  map[string]int{"back": 2, "chest": -1, "core": 0},
+		ActivityFeedback: map[string]string{served.Activities[0].ExerciseID: model.FeedbackEasy},
+		JointPain:        []string{"shoulders"},
+		Quality:          true, CompletedInMin: 48,
 	}
 	if err := real.Complete(served, exec, "good", true); err != nil {
 		t.Fatal(err)
+	}
+	var feedback model.TrainingFeedback
+	if err := database.DB.First(&feedback).Error; err != nil {
+		t.Fatal(err)
+	}
+	if got := string(feedback.ActivityFeedback); got == "{}" || got == "" {
+		t.Errorf("slider channel not persisted: %s", got)
+	}
+	if challenge := feedback.Challenge(); challenge["back"] != 2 || challenge["chest"] != 0 {
+		t.Errorf("challenge channel not persisted: %v", challenge)
 	}
 	served2, err := real.Generate(engine.GenerateRequest{
 		Date: start, GymBundle: "full-gym", Equipment: profiles.Bundles["full-gym"],
@@ -275,5 +286,108 @@ func TestGenerationErrorClassification(t *testing.T) {
 	other := errors.New("validation failed")
 	if got := generationError(other); errors.Is(got, engine.ErrGeneration) {
 		t.Fatalf("non-generation error classified retryable: %v", got)
+	}
+}
+
+// Served fidelity (cycle 051): flattening keeps backend values —
+// block rest as the effective interval, backend work seconds, the
+// declared load class — and the structure itself for replay.
+func TestServedBackendValues(t *testing.T) {
+	setupSQLite(t)
+	profile, _ := profiles.ByID("plan-user")
+	exerciseID := profile.FavoriteExercises[0]
+	training := model.Training{
+		Methodology: "strength",
+		Routines: []model.Routine{{
+			Type: "work",
+			Blocks: []model.Block{
+				{Repeats: 4, Rest: 150, Activities: []model.Activity{
+					{ID: "a1", ExerciseID: exerciseID, Reps: 10, WeightKg: 40, Rest: 0},
+				}},
+				{Repeats: 3, Rest: 60, Activities: []model.Activity{
+					{ID: "a2", ExerciseID: exerciseID, Reps: 10, WeightKg: 40, Rest: 10},
+					{ID: "a3", ExerciseID: exerciseID, Reps: 5, WeightKg: 40, Rest: 10},
+				}},
+			},
+		}},
+	}
+	served, err := NewReal().served(&training)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if served.Training == nil || served.Training.Routines[0].Blocks[0].Rest != 150 {
+		t.Fatalf("served structure: %+v", served.Training)
+	}
+	straight := served.Activities[0]
+	if straight.RestSec != 150 || straight.RestAfterSec != 150 || straight.WorkSec != 40 {
+		t.Errorf("straight-set backend values: %+v", straight)
+	}
+	if straight.LoadClass == "" {
+		t.Errorf("load class not matched: %+v", straight)
+	}
+	first, second := served.Activities[1], served.Activities[2]
+	if first.RestAfterSec != 10 || first.RestSec != 10+20+60 {
+		t.Errorf("superset first station: %+v", first)
+	}
+	if second.RestAfterSec != 60 || second.RestSec != 60+40+10 {
+		t.Errorf("superset second station: %+v", second)
+	}
+}
+
+// Completion shape (cycle 051): both feedback channels in the app
+// shape, deviation-only work actuals, canonical muscles only.
+func TestCompletionPayloadShape(t *testing.T) {
+	reps, sameReps, weight := 8, 10, 40.0
+	served := engine.Served{Activities: []athlete.Activity{
+		{ID: "w1", ExerciseID: "warm", Phase: "warmup", Reps: 10},
+		{ID: "a1", ExerciseID: "ex-a", Phase: "work", Reps: 10, WeightKG: 40},
+		{ID: "a2", ExerciseID: "ex-b", Phase: "work", Reps: 10, WeightKG: 40},
+		{ID: "a3", ExerciseID: "ex-c", Phase: "work", Reps: 10, WeightKG: 40},
+	}}
+	exec := athlete.Execution{
+		ActivityFeedback: map[string]string{
+			"ex-a": model.FeedbackTooHard, "ex-b": model.FeedbackOk,
+			"ex-c": model.FeedbackEasy, "warm": model.FeedbackOk,
+		},
+		Actuals: map[string]athlete.Actual{
+			"w1": {Reps: &reps},
+			"a1": {Reps: &reps, WeightKG: &weight},
+			"a2": {Reps: &sameReps, WeightKG: &weight},
+			"a3": {Skipped: true},
+		},
+		MuscleChallenge: map[string]int{"chest": -1, "back": 0, "legs": 2, "neck": 2},
+		JointPain:       []string{"shoulders", "joint"},
+	}
+	feedback, actuals, challenge, pain := completionPayload(served, exec, true)
+	if len(feedback) != 3 || feedback["ex-a"] != model.FeedbackTooHard {
+		t.Errorf("slider channel: %v", feedback)
+	}
+	if _, ok := actuals["w1"]; ok {
+		t.Errorf("warmup actual submitted: %v", actuals)
+	}
+	if actuals["a1"].Reps == nil || *actuals["a1"].Reps != 8 || actuals["a1"].WeightKg != nil {
+		t.Errorf("deviation actual: %+v", actuals["a1"])
+	}
+	if _, ok := actuals["a2"]; ok {
+		t.Errorf("untouched actual recorded: %v", actuals)
+	}
+	if !actuals["a3"].Skipped {
+		t.Errorf("skipped actual: %+v", actuals["a3"])
+	}
+	if len(challenge) != 2 || challenge["chest"] != 0 || challenge["legs"] != 2 {
+		t.Errorf("challenge channel: %v", challenge)
+	}
+	if len(pain) != 1 || pain[0] != "shoulders" {
+		t.Errorf("joint pain: %v", pain)
+	}
+	// Slider-only arrives with the challenge already withheld; no
+	// submission empties every channel.
+	exec.MuscleChallenge = nil
+	if _, _, challenge, _ := completionPayload(served, exec, true); len(challenge) != 0 {
+		t.Errorf("slider-only challenge: %v", challenge)
+	}
+	feedback, actuals, challenge, pain = completionPayload(served, exec, false)
+	if len(feedback) != 0 || len(actuals) != 0 || len(challenge) != 0 || len(pain) != 0 {
+		t.Errorf("unsubmitted feedback leaked: %v %v %v %v", feedback, actuals, challenge, pain)
 	}
 }

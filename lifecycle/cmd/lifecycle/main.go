@@ -37,6 +37,7 @@ func run(args []string, out io.Writer) error {
 	actorKind := fs.String("actor", "limen", "actor: limen or stub (stub is an explicit test double)")
 	vigorKind := fs.String("vigor", "real", "adapter: real or fake (fake is an explicit test double)")
 	features := fs.String("features", filepath.Join("..", "knowledge", "features"), "knowledge features directory")
+	feedback := fs.String("feedback", engine.FeedbackBoth, "feedback variant: both or slider-only")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -73,6 +74,7 @@ func run(args []string, out io.Writer) error {
 	manifest, err := engine.Run(context.Background(), engine.Config{
 		Profile: profile, Length: *length, Seed: *seed, Start: start,
 		Actor: act, Adapter: adapter, OutDir: *outDir, FeaturesDir: *features,
+		Feedback: *feedback,
 	})
 	if err != nil {
 		return err

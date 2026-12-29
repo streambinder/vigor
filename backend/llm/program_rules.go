@@ -148,23 +148,13 @@ func dropDuplicateHeavyPatternActivities(
 	return load
 }
 
-// activityDoseSeconds estimates the seconds one set of the
-// activity takes: its duration, or three seconds per rep. It is
-// only the rotation accounting of the rest floor, never a
-// programmed value.
-func activityDoseSeconds(reps, duration int) int {
-	if duration > 0 {
-		return duration
-	}
-	return reps * 3
-}
-
 // compoundRestInterval is the seconds between the end of one set
 // of the activity at index and the start of its next set in the
-// same block: its own rest, the dose and rest of every station
-// the rotation passes before it comes back, and the block rest.
-// A block repeated once has no next set and reports the floor as
-// met by returning a large interval.
+// same block, read from the backend effective-interval accessor
+// so the floor and the served duration state the same rest: the
+// block rest is preferred at the end of a repeat and never sums
+// with the activity rest. A block repeated once has no next set
+// and reports the floor as met by returning a large interval.
 func compoundRestInterval(
 	activities []pipeline.ProgrammedActivity,
 	index, blockRest, repeats int,
@@ -172,12 +162,15 @@ func compoundRestInterval(
 	if repeats <= 1 {
 		return 1 << 30
 	}
-	interval := activities[index].Rest + blockRest
-	for k := 1; k < len(activities); k++ {
-		other := activities[(index+k)%len(activities)]
-		interval += activityDoseSeconds(other.Reps, other.Duration) + other.Rest
+	block := model.Block{Repeats: repeats, Rest: blockRest}
+	for _, activity := range activities {
+		block.Activities = append(block.Activities, model.Activity{
+			ExerciseID: activity.ExerciseID, Reps: activity.Reps,
+			Duration: activity.Duration, WeightKg: activity.WeightKg,
+			Rest: activity.Rest,
+		})
 	}
-	return interval
+	return block.EffectiveInterval(index)
 }
 
 // quantizeLoadRests rounds every routine, block and activity
@@ -208,7 +201,9 @@ func quantizeLoadRests(load pipeline.LoadProgramming, step int) pipeline.LoadPro
 // work, so short transition rests in a rotating block stand when
 // the interval meets the floor, and straight sets gain the rest
 // they lack. The deficit lands on the block rest, shared by the
-// rotation, or on the activity rest of a single-station block.
+// rotation; in a single-station block it lands on the rest that
+// is effective there, the block rest when declared, else the
+// activity rest.
 func enforceCompoundRestFloor(
 	load pipeline.LoadProgramming,
 	floorSeconds int,
@@ -244,7 +239,7 @@ func enforceCompoundRestFloor(
 			// interval still meets the floor after quantization:
 			// the deficit alone is second-precise because the
 			// rotation dose it offsets is.
-			if len(block.Activities) == 1 {
+			if len(block.Activities) == 1 && block.Rest <= 0 {
 				block.Activities[0].Rest = model.QuantizeRestSecondsUp(
 					block.Activities[0].Rest+deficit, restStepSeconds)
 			} else {

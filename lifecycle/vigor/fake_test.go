@@ -33,8 +33,19 @@ func TestFakeAdapter(t *testing.T) {
 	if err != nil || len(served.Activities) == 0 || served.TrainingID == "" {
 		t.Fatalf("served %+v err %v", served, err)
 	}
+	if served.Training == nil || served.Training.CalculateDuration() <= 0 {
+		t.Fatalf("fake served structure: %+v", served.Training)
+	}
+	for _, act := range served.Activities {
+		if act.RestSec != 120 || act.RestAfterSec != 120 || act.WorkSec != 48 {
+			t.Errorf("fake backend values: %+v", act)
+		}
+	}
 	if err := fake.Complete(served, athlete.Execution{Quality: true}, "", true); err != nil {
 		t.Fatal(err)
+	}
+	if fake.Completions != 1 || !fake.LastSubmitFeedback {
+		t.Errorf("fake completion record: %+v", fake)
 	}
 	disconnected, _ := profiles.ByID("no-health-calisthenics")
 	_ = fake.Setup(disconnected, start)

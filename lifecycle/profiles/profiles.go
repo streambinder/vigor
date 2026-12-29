@@ -12,6 +12,8 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+
+	"github.com/streambinder/vigor/model"
 )
 
 // Injury is a recorded past injury. YearsAgo is 0 when the draft does not
@@ -118,8 +120,9 @@ type Profile struct {
 	EventExternal float64
 }
 
-// Muscles is the canonical muscle order used by Profile.Capacity.
-var Muscles = []string{"chest", "back", "shoulders", "arms", "core", "glutes", "legs"}
+// Muscles is the canonical muscle order used by Profile.Capacity:
+// the backend vocabulary itself, never a copy.
+var Muscles = model.MuscleGroups
 
 // LoadClasses is the canonical load-class order used by Profile.LoadAnchors.
 var LoadClasses = []string{

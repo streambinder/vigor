@@ -4,6 +4,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/streambinder/vigor/model"
+
 	"github.com/streambinder/vigor/lifecycle/athlete"
 	"github.com/streambinder/vigor/lifecycle/profiles"
 )
@@ -16,9 +18,32 @@ func act(id, phase, typ string, muscles ...string) athlete.Activity {
 	}
 }
 
+func goodTraining() *model.Training {
+	work := model.Routine{Type: "work"}
+	for i := 0; i < 3; i++ {
+		work.Blocks = append(work.Blocks, model.Block{
+			Repeats: 3, Rest: 120,
+			Activities: []model.Activity{{ExerciseID: "x", Reps: 10}},
+		})
+	}
+	return &model.Training{
+		Methodology: "strength",
+		Routines: []model.Routine{
+			{Type: "warmup", Blocks: []model.Block{
+				{Repeats: 1, Activities: []model.Activity{{ExerciseID: "warm", Duration: 300}}},
+			}},
+			work,
+			{Type: "cooldown", Blocks: []model.Block{
+				{Repeats: 1, Activities: []model.Activity{{ExerciseID: "cool", Duration: 300}}},
+			}},
+		},
+	}
+}
+
 func goodInput() Input {
 	readiness := 90
 	return Input{
+		Training:          goodTraining(),
 		Profile:           profiles.Profile{ID: "test", FavoriteExercises: []string{"a"}},
 		RequestedDuration: 30,
 		RequestedType:     "free_weights",
@@ -167,5 +192,56 @@ func TestEvaluateMonopolyImbalanceChallenge(t *testing.T) {
 	res = Evaluate(in)
 	if _, ok := res.Metrics["challenge_rate"]; ok {
 		t.Error("challenge rate without entries")
+	}
+}
+
+// Duration fidelity (cycle 051): the oracle reads the backend
+// duration on the served structure. Straight sets carry their rest
+// on the block; the flattened view alone once read a 55-minute
+// session as a quarter of an hour.
+func TestEvaluateDurationFromServedStructure(t *testing.T) {
+	straight := &model.Training{Methodology: "strength"}
+	work := model.Routine{Type: "work"}
+	for i := 0; i < 5; i++ {
+		work.Blocks = append(work.Blocks, model.Block{
+			Repeats: 4, Rest: 150,
+			Activities: []model.Activity{{ExerciseID: "x", Reps: 10, Rest: 0}},
+		})
+	}
+	straight.Routines = []model.Routine{work}
+	in := goodInput()
+	in.Training = straight
+	in.RequestedDuration = 55
+	res := Evaluate(in)
+	if hasAnomaly(res, "duration_out_of_band") {
+		t.Errorf("block-rest session flagged: %v", res.Anomalies)
+	}
+	if want := float64(straight.CalculateDuration()) / 60; res.Metrics["duration_min"] < want-0.01 || res.Metrics["duration_min"] > want+0.01 {
+		t.Errorf("duration_min = %v, want backend %v", res.Metrics["duration_min"], want)
+	}
+
+	// Activity-rest fallback and superset rotation read the same
+	// backend measure.
+	for name, training := range map[string]*model.Training{
+		"activity rest": {Methodology: "strength", Routines: []model.Routine{
+			{Type: "work", Blocks: []model.Block{
+				{Repeats: 3, Rest: 0, Activities: []model.Activity{{ExerciseID: "x", Reps: 10, Rest: 90}}},
+			}},
+		}},
+		"superset": {Methodology: "supersets", Routines: []model.Routine{
+			{Type: "work", Blocks: []model.Block{
+				{Repeats: 3, Rest: 60, Activities: []model.Activity{
+					{ExerciseID: "x", Reps: 10, Rest: 10},
+					{ExerciseID: "y", Reps: 5, Rest: 10},
+				}},
+			}},
+		}},
+	} {
+		in.Training = training
+		in.RequestedDuration = training.CalculateDuration() / 60
+		res = Evaluate(in)
+		if hasAnomaly(res, "duration_out_of_band") {
+			t.Errorf("%s flagged: %v", name, res.Anomalies)
+		}
 	}
 }

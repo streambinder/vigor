@@ -39,8 +39,8 @@ func TestActivityWorkDuration(t *testing.T) {
 		{"duration takes precedence", act(60, 12, 0), 60}, // duration > 0 wins
 	}
 	for _, tt := range tests {
-		if got := activityWorkDuration(tt.activity); got != tt.expected {
-			t.Errorf("%s: activityWorkDuration() = %d, want %d", tt.name, got, tt.expected)
+		if got := ActivityWorkDuration(tt.activity); got != tt.expected {
+			t.Errorf("%s: ActivityWorkDuration() = %d, want %d", tt.name, got, tt.expected)
 		}
 	}
 }
@@ -1332,5 +1332,77 @@ func TestSetDuration_DeclaredRepeatCap(t *testing.T) {
 	}
 	if second != first {
 		t.Errorf("second SetDuration moved repeats %d -> %d, want convergence", first, second)
+	}
+}
+
+// Effective rest and interval fixtures (cycle 051): block rest,
+// activity rest and superset rotation state one semantics, shared
+// by the duration builder, the rest floor and external consumers.
+func TestEffectiveRestAndInterval(t *testing.T) {
+	tests := []struct {
+		name         string
+		block        Block
+		restAfter    []int
+		interval     []int
+		durationSecs int
+	}{
+		{
+			// Straight sets: the block rest is the rest between
+			// sets; the activity rest never sums with it.
+			name:         "block rest straight sets",
+			block:        block(3, 120, []Activity{act(0, 10, 30)}),
+			restAfter:    []int{120},
+			interval:     []int{120},
+			durationSecs: 3*40 + 2*120,
+		},
+		{
+			// No block rest: the activity rest is the fallback.
+			name:         "activity rest fallback",
+			block:        block(3, 0, []Activity{act(0, 10, 90)}),
+			restAfter:    []int{90},
+			interval:     []int{90},
+			durationSecs: 3*40 + 2*90,
+		},
+		{
+			// Superset: transition rests inside the repeat, block
+			// rest at its end; each interval counts the other
+			// station's work and rest.
+			name:         "superset rotation",
+			block:        block(3, 60, []Activity{act(0, 10, 10), act(0, 5, 10)}),
+			restAfter:    []int{10, 60},
+			interval:     []int{10 + 20 + 60, 60 + 40 + 10},
+			durationSecs: 3*(40+10+20) + 2*60,
+		},
+		{
+			// Duration work rotates the same way.
+			name:         "duration stations",
+			block:        block(2, 30, []Activity{act(45, 0, 15), act(30, 0, 0)}),
+			restAfter:    []int{15, 30},
+			interval:     []int{15 + 30 + 30, 30 + 45 + 15},
+			durationSecs: 2*(45+15+30) + 30,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			for i := range tt.block.Activities {
+				if got := tt.block.EffectiveRestAfter(i); got != tt.restAfter[i] {
+					t.Errorf("EffectiveRestAfter(%d) = %d, want %d", i, got, tt.restAfter[i])
+				}
+				if got := tt.block.EffectiveInterval(i); got != tt.interval[i] {
+					t.Errorf("EffectiveInterval(%d) = %d, want %d", i, got, tt.interval[i])
+				}
+			}
+			tr := makeTraining("strength", []Routine{
+				routine("work", 0, []Block{tt.block}),
+			})
+			if got := tr.CalculateDuration(); got != tt.durationSecs {
+				t.Errorf("CalculateDuration() = %d, want %d", got, tt.durationSecs)
+			}
+		})
+	}
+	empty := Block{}
+	if empty.EffectiveRestAfter(0) != 0 || empty.EffectiveInterval(0) != 0 ||
+		empty.EffectiveRestAfter(-1) != 0 || empty.EffectiveInterval(-1) != 0 {
+		t.Error("out-of-range index must rest zero")
 	}
 }

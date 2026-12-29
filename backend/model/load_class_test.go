@@ -38,3 +38,33 @@ func TestLoadClassValidate(t *testing.T) {
 		}
 	}
 }
+
+func TestLoadClassFor(t *testing.T) {
+	classes := []LoadClass{
+		{ID: "generic", Mechanic: "compound", PrimaryMuscles: []string{"chest", "back"}},
+		{ID: "typed", Mechanic: "compound", PrimaryMuscles: []string{"chest", "back"}, ExerciseTypes: []string{"machines_cables"}},
+		{ID: "narrow", Mechanic: "compound", PrimaryMuscles: []string{"chest"}},
+		{ID: "isolation", Mechanic: "isolation", PrimaryMuscles: []string{"chest"}},
+	}
+	ex := Exercise{Mechanic: "compound", PrimaryMuscles: []string{"chest"}, Type: "free_weights"}
+	if got, ok := LoadClassFor(classes, ex); !ok || got.ID != "narrow" {
+		t.Errorf("narrow generic wins: %v %v", got.ID, ok)
+	}
+	ex.Type = "machines_cables"
+	if got, ok := LoadClassFor(classes, ex); !ok || got.ID != "typed" {
+		t.Errorf("typed wins: %v %v", got.ID, ok)
+	}
+	ex = Exercise{Mechanic: "compound", PrimaryMuscles: []string{"legs"}, Type: "free_weights"}
+	if _, ok := LoadClassFor(classes, ex); ok {
+		t.Error("no match must report no class")
+	}
+	// Row order never decides: equal specificity breaks by ID.
+	tied := []LoadClass{
+		{ID: "b-class", Mechanic: "compound", PrimaryMuscles: []string{"chest"}},
+		{ID: "a-class", Mechanic: "compound", PrimaryMuscles: []string{"chest"}},
+	}
+	ex = Exercise{Mechanic: "compound", PrimaryMuscles: []string{"chest"}}
+	if got, _ := LoadClassFor(tied, ex); got.ID != "a-class" {
+		t.Errorf("tie breaks by ID: %v", got.ID)
+	}
+}

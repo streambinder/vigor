@@ -417,13 +417,8 @@ func DeterministicGate(in JudgeInput) GateResult {
 				continue
 			}
 			for _, block := range routine.Blocks {
-				programmed := make([]pipeline.ProgrammedActivity, len(block.Activities))
-				for i, activity := range block.Activities {
-					programmed[i] = pipeline.ProgrammedActivity{
-						ExerciseID: activity.ExerciseID, Reps: activity.Reps,
-						Duration: activity.Duration, WeightKg: activity.WeightKg,
-						Rest: activity.Rest,
-					}
+				if block.Repeats <= 1 {
+					continue
 				}
 				for index, activity := range block.Activities {
 					ex, known := in.Exercises[activity.ExerciseID]
@@ -431,8 +426,7 @@ func DeterministicGate(in JudgeInput) GateResult {
 						activity.WeightKg <= 0 || activity.Reps <= 0 {
 						continue
 					}
-					interval := compoundRestInterval(
-						programmed, index, block.Rest, block.Repeats)
+					interval := block.EffectiveInterval(index)
 					if interval < in.MinCompoundRestSeconds {
 						result.Notes = append(result.Notes, fmt.Sprintf(
 							"compound rest below floor: exercise %s repeats after about %ds, floor %ds (rotation counted)",

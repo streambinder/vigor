@@ -4,6 +4,8 @@ import (
 	"math/rand"
 	"testing"
 
+	"github.com/streambinder/vigor/model"
+
 	"github.com/streambinder/vigor/lifecycle/profiles"
 )
 
@@ -34,7 +36,9 @@ func workAct(id string) Activity {
 		ID: id, ExerciseID: id, Type: "free_weights", Mechanic: "compound",
 		Phase: "work", PrimaryMuscles: []string{"chest"},
 		SecondaryMuscles: []string{"arms"}, Patterns: []string{"Push"},
-		Difficulty: 65, Sets: 3, Reps: 10, RestSec: 90, WeightKG: 48,
+		Difficulty: 65, Sets: 3, Reps: 10, WorkSec: 40,
+		RestAfterSec: 90, RestSec: 90, WeightKG: 48,
+		LoadClass: profiles.LoadClasses[4],
 	}
 }
 
@@ -133,7 +137,7 @@ func TestExecuteCalibrated(t *testing.T) {
 		},
 		{ID: "c", ExerciseID: "c", Phase: "cooldown", PrimaryMuscles: []string{"legs"}, Difficulty: 15, Sets: 1, DurationSec: 180},
 	}
-	exec := Execute(p, &s, acts, "strength", rand.New(rand.NewSource(42)))
+	exec := Execute(p, &s, acts, rand.New(rand.NewSource(42)))
 	if exec.DemandRatio < 0.5 || exec.DemandRatio > 1.4 {
 		t.Errorf("demand ratio: %v", exec.DemandRatio)
 	}
@@ -173,23 +177,23 @@ func TestExecuteDeterministicAndEmpty(t *testing.T) {
 	p := testProfile()
 	acts := []Activity{workAct("a"), workAct("b")}
 	s1, s2 := NewState(p), NewState(p)
-	e1 := Execute(p, &s1, acts, "circuit", rand.New(rand.NewSource(7)))
-	e2 := Execute(p, &s2, acts, "circuit", rand.New(rand.NewSource(7)))
+	e1 := Execute(p, &s1, acts, rand.New(rand.NewSource(7)))
+	e2 := Execute(p, &s2, acts, rand.New(rand.NewSource(7)))
 	if e1.DemandRatio != e2.DemandRatio || *e1.Actuals["a"].Reps != *e2.Actuals["a"].Reps {
 		t.Error("same seed diverged")
 	}
 	s3 := NewState(p)
-	if e := Execute(p, &s3, nil, "", nil); len(e.Actuals) != 0 || e.DemandRatio != 0 {
+	if e := Execute(p, &s3, nil, nil); len(e.Actuals) != 0 || e.DemandRatio != 0 {
 		t.Errorf("empty execution: %+v", e)
 	}
 	s4 := NewState(p)
-	if e := Execute(p, &s4, acts, "", nil); e.DemandRatio <= 0 {
+	if e := Execute(p, &s4, acts, nil); e.DemandRatio <= 0 {
 		t.Errorf("nil rng: %+v", e)
 	}
 	// Warmup-only session: ratio from all activities, no quality.
 	s5 := NewState(p)
 	warm := []Activity{{ID: "w", Phase: "warmup", PrimaryMuscles: []string{"legs"}, Difficulty: 20, Sets: 1, DurationSec: 60}}
-	if e := Execute(p, &s5, warm, "mobility", rand.New(rand.NewSource(1))); e.Quality || e.DemandRatio <= 0 {
+	if e := Execute(p, &s5, warm, rand.New(rand.NewSource(1))); e.Quality || e.DemandRatio <= 0 {
 		t.Errorf("warmup only: %+v", e)
 	}
 }
@@ -213,7 +217,7 @@ func TestExecuteOverloadAbandonsAndPain(t *testing.T) {
 	abandoned, pain := false, false
 	for seed := int64(0); seed < 50 && !(abandoned && pain); seed++ {
 		s := NewState(p)
-		exec := Execute(p, &s, acts, "hiit", rand.New(rand.NewSource(seed)))
+		exec := Execute(p, &s, acts, rand.New(rand.NewSource(seed)))
 		if exec.DemandRatio <= 1.3 {
 			t.Fatalf("overload ratio too low: %v", exec.DemandRatio)
 		}
@@ -238,7 +242,7 @@ func TestExecuteEasyAndFeedbackTraits(t *testing.T) {
 	easy.Difficulty = 20
 	easy.WeightKG = 5
 	s := NewState(p)
-	exec := Execute(p, &s, []Activity{easy}, "endurance", rand.New(rand.NewSource(3)))
+	exec := Execute(p, &s, []Activity{easy}, rand.New(rand.NewSource(3)))
 	if exec.MuscleChallenge["chest"] != -2 {
 		t.Errorf("easy rating: %v ratio %v", exec.MuscleChallenge, exec.DemandRatio)
 	}
@@ -252,7 +256,7 @@ func TestExecuteEasyAndFeedbackTraits(t *testing.T) {
 	hard.Difficulty = 100
 	hard.Flags = []string{"plyometric"}
 	s2 := NewState(p)
-	exec2 := Execute(p, &s2, []Activity{hard}, "strength", rand.New(rand.NewSource(3)))
+	exec2 := Execute(p, &s2, []Activity{hard}, rand.New(rand.NewSource(3)))
 	if len(exec2.MuscleChallenge) != 0 || len(exec2.JointPain) != 0 {
 		t.Errorf("silent feedback leaked: %+v", exec2)
 	}
@@ -261,7 +265,7 @@ func TestExecuteEasyAndFeedbackTraits(t *testing.T) {
 	p.FeedbackHonesty = 0
 	p.Capacity = [7]float64{40, 40, 40, 40, 40, 40, 40}
 	s3 := NewState(p)
-	exec3 := Execute(p, &s3, []Activity{hard}, "strength", rand.New(rand.NewSource(3)))
+	exec3 := Execute(p, &s3, []Activity{hard}, rand.New(rand.NewSource(3)))
 	if exec3.MuscleChallenge["chest"] > 1 {
 		t.Errorf("dishonest rating not softened: %v", exec3.MuscleChallenge)
 	}
@@ -271,44 +275,39 @@ func TestDemandBranches(t *testing.T) {
 	p := testProfile()
 	s := NewState(p)
 	cases := []Activity{
-		{ID: "iso-small", Mechanic: "isolation", PrimaryMuscles: []string{"arms"}, Difficulty: 50, Sets: 3, Reps: 12, RestSec: 60, WeightKG: 8},
-		{ID: "iso-large", Mechanic: "isolation", PrimaryMuscles: []string{"legs"}, Difficulty: 50, Sets: 3, Reps: 12, RestSec: 60, WeightKG: 14},
-		{ID: "machine", Type: "machines_cables", Mechanic: "compound", PrimaryMuscles: []string{"legs"}, Difficulty: 50, Sets: 3, Reps: 10, RestSec: 90, WeightKG: 70},
-		{ID: "large", Type: "free_weights", Mechanic: "compound", PrimaryMuscles: []string{"back"}, Difficulty: 50, Sets: 3, Reps: 10, RestSec: 90, WeightKG: 60},
-		{ID: "core-hold", Type: "bodyweight", PrimaryMuscles: []string{"core"}, Patterns: []string{"Core"}, Difficulty: 50, Sets: 3, DurationSec: 90, RestSec: 60},
+		{ID: "iso-small", Mechanic: "isolation", PrimaryMuscles: []string{"arms"}, Difficulty: 50, Sets: 3, Reps: 12, RestSec: 60, WeightKG: 8, LoadClass: profiles.LoadClasses[0]},
+		{ID: "iso-large", Mechanic: "isolation", PrimaryMuscles: []string{"legs"}, Difficulty: 50, Sets: 3, Reps: 12, RestSec: 60, WeightKG: 14, LoadClass: profiles.LoadClasses[1]},
+		{ID: "machine", Type: "machines_cables", Mechanic: "compound", PrimaryMuscles: []string{"legs"}, Difficulty: 50, Sets: 3, Reps: 10, RestSec: 90, WeightKG: 70, LoadClass: profiles.LoadClasses[3]},
+		{ID: "large", Type: "free_weights", Mechanic: "compound", PrimaryMuscles: []string{"back"}, Difficulty: 50, Sets: 3, Reps: 10, RestSec: 90, WeightKG: 60, LoadClass: profiles.LoadClasses[4]},
+		{ID: "core-hold", Type: "bodyweight", PrimaryMuscles: []string{"core"}, Patterns: []string{"Core"}, Difficulty: 50, Sets: 3, DurationSec: 90, RestSec: 60, LoadClass: profiles.LoadClasses[2]},
 		{ID: "squat-bw", Type: "bodyweight", PrimaryMuscles: []string{"legs"}, Patterns: []string{"Squat"}, Difficulty: 50, Sets: 3, Reps: 60, RestSec: 60},
 		{ID: "unknown", PrimaryMuscles: []string{"neck"}, Difficulty: 0, Sets: 0},
 		{ID: "timed", Type: "special", PrimaryMuscles: []string{"legs"}, Patterns: []string{"Cardio"}, Difficulty: 50, Sets: 1, DurationSec: 600},
 	}
-	wantClass := []int{0, 1, 3, 4, 2, 4, 2, 4}
+	wantClass := []int{0, 1, 3, 4, 2, -1, -1, -1}
 	for i, act := range cases {
-		if got := loadClass(act); got != wantClass[i] {
-			t.Errorf("%s load class %d, want %d", act.ID, got, wantClass[i])
+		if got := loadClassIndex(act); got != wantClass[i] {
+			t.Errorf("%s load class index %d, want %d", act.ID, got, wantClass[i])
 		}
-		if r := demandRatio(p, &s, act, "supersets"); r <= 0 || r > 3 {
+		if r := demandRatio(p, &s, act); r <= 0 || r > 3 {
 			t.Errorf("%s ratio %v", act.ID, r)
-		}
-	}
-	for _, methodology := range []string{"hiit", "emom", "amrap", "for_time", "circuit", "supersets", "endurance", "mobility", "strength", ""} {
-		if methodologyFactor(methodology) <= 0 {
-			t.Errorf("methodology %q factor", methodology)
 		}
 	}
 	// Zero anchor and zero bodyweight reference stay neutral, no NaN.
 	s.LoadAnchors = [5]float64{}
 	p.Bodyweight = [4]float64{}
-	if r := demandRatio(p, &s, cases[0], ""); r != r || r <= 0 {
+	if r := demandRatio(p, &s, cases[0]); r != r || r <= 0 {
 		t.Errorf("zero anchor ratio %v", r)
 	}
 	bw := cases[5]
-	if r := demandRatio(p, &s, bw, ""); r != r || r <= 0 {
+	if r := demandRatio(p, &s, bw); r != r || r <= 0 {
 		t.Errorf("zero bodyweight ref ratio %v", r)
 	}
 	// Fatigue raises demand.
 	fresh := NewState(testProfile())
 	tired := NewState(testProfile())
 	tired.Fatigue[0] = 90
-	if demandRatio(p, &tired, workAct("a"), "") <= demandRatio(p, &fresh, workAct("a"), "") {
+	if demandRatio(p, &tired, workAct("a")) <= demandRatio(p, &fresh, workAct("a")) {
 		t.Error("fatigue did not raise demand")
 	}
 }
@@ -317,6 +316,89 @@ func TestChallengeRatingScale(t *testing.T) {
 	for ratio, want := range map[float64]int{0.5: -2, 0.7: -1, 1: 0, 1.2: 1, 1.5: 2} {
 		if got := challengeRating(ratio); got != want {
 			t.Errorf("rating(%v)=%d want %d", ratio, got, want)
+		}
+	}
+}
+
+// Slider feedback (cycle 051): every unique work exercise rates in
+// the backend vocabulary, warmup and cooldown never rate, and the
+// ok default stands when the simulated user does not engage.
+func TestExecuteSliderFeedback(t *testing.T) {
+	p := testProfile()
+	p.Capacity = [7]float64{95, 95, 95, 95, 95, 95, 95}
+	easy := workAct("easy")
+	easy.Difficulty = 20
+	easy.WeightKG = 5
+	warm := Activity{ID: "w", ExerciseID: "warm", Phase: "warmup", PrimaryMuscles: []string{"legs"}, Difficulty: 10, Sets: 1, DurationSec: 60}
+	s := NewState(p)
+	exec := Execute(p, &s, []Activity{warm, easy, easy}, rand.New(rand.NewSource(3)))
+	if got := exec.ActivityFeedback["easy"]; got != model.FeedbackTooEasy {
+		t.Errorf("easy slider = %q, want %q", got, model.FeedbackTooEasy)
+	}
+	if _, ok := exec.ActivityFeedback["warm"]; ok {
+		t.Errorf("warmup rated: %v", exec.ActivityFeedback)
+	}
+	if len(exec.ActivityFeedback) != 1 {
+		t.Errorf("unique work exercises only: %v", exec.ActivityFeedback)
+	}
+
+	// Hard performed work caps at too_hard; unperformed work is
+	// impossible; silent feedback leaves the ok default.
+	p.Capacity = [7]float64{30, 30, 30, 30, 30, 30, 30}
+	hard := workAct("hard")
+	hard.Difficulty = 100
+	hard.RestSec = 10
+	s2 := NewState(p)
+	exec2 := Execute(p, &s2, []Activity{hard}, rand.New(rand.NewSource(3)))
+	if got := exec2.ActivityFeedback["hard"]; got != model.FeedbackTooHard && got != model.FeedbackImpossible {
+		t.Errorf("hard slider = %q", got)
+	}
+	p.FeedbackCompleteness = 0
+	s3 := NewState(p)
+	exec3 := Execute(p, &s3, []Activity{hard}, rand.New(rand.NewSource(3)))
+	if got := exec3.ActivityFeedback["hard"]; got != model.FeedbackOk {
+		t.Errorf("silent slider = %q, want ok default", got)
+	}
+	if len(exec3.MuscleChallenge) != 0 {
+		t.Errorf("silent challenge leaked: %v", exec3.MuscleChallenge)
+	}
+	// Dishonest feedback softens the slider toward ok.
+	p.FeedbackCompleteness = 1
+	p.FeedbackHonesty = 0
+	p.Capacity = [7]float64{95, 95, 95, 95, 95, 95, 95}
+	s4 := NewState(p)
+	exec4 := Execute(p, &s4, []Activity{easy}, rand.New(rand.NewSource(3)))
+	if got := exec4.ActivityFeedback["easy"]; got != model.FeedbackEasy {
+		t.Errorf("dishonest slider = %q, want easy", got)
+	}
+}
+
+func TestSliderRatingScale(t *testing.T) {
+	for _, tt := range []struct {
+		ratio     float64
+		performed bool
+		want      string
+	}{
+		{0.5, true, model.FeedbackTooEasy},
+		{0.7, true, model.FeedbackEasy},
+		{1, true, model.FeedbackOk},
+		{1.2, true, model.FeedbackTooHard},
+		{1.5, true, model.FeedbackTooHard},
+		{1.5, false, model.FeedbackImpossible},
+		{0.5, false, model.FeedbackImpossible},
+	} {
+		if got := sliderRating(tt.ratio, tt.performed); got != tt.want {
+			t.Errorf("sliderRating(%v,%v) = %q, want %q", tt.ratio, tt.performed, got, tt.want)
+		}
+	}
+	for rating, want := range map[string]string{
+		model.FeedbackImpossible: model.FeedbackTooHard,
+		model.FeedbackTooHard:    model.FeedbackOk,
+		model.FeedbackEasy:       model.FeedbackOk,
+		model.FeedbackTooEasy:    model.FeedbackEasy,
+	} {
+		if got := softenSlider(rating); got != want {
+			t.Errorf("softenSlider(%q) = %q, want %q", rating, got, want)
 		}
 	}
 }
