@@ -89,6 +89,15 @@ type JudgeInput struct {
 	// the gate closes.
 	MobilityOnly          bool
 	LoadedMobilityAllowed bool
+	// LoadKind is the load kind the chosen methodology
+	// declares in knowledge (cycle 054), and LoadTargets the
+	// exact targets extraction priced for the load node,
+	// read back from its recorded step. In a duration-kind
+	// methodology a weighted work station without a target
+	// must emit weight 0; a positive weight there is
+	// invented load the gate closes.
+	LoadKind    string
+	LoadTargets []pipeline.LoadTarget
 	// MinCompoundRestSeconds is the compound rest floor the
 	// chosen methodology declares, rotation counted. The gate
 	// records a below-floor interval as a note; the DAG enforces
@@ -185,6 +194,23 @@ func ConstraintsFromSteps(steps []model.ModelStep) pipeline.PromptConstraints {
 	return pipeline.PromptConstraints{}
 }
 
+// LoadTargetsFromSteps reads the exact load targets the load
+// node recorded (cycle 054). An absent or unparsable step
+// contributes none; the gate then treats every weighted
+// duration-kind station as untargeted.
+func LoadTargetsFromSteps(steps []model.ModelStep) []pipeline.LoadTarget {
+	for _, step := range steps {
+		if step.Step != string(pipeline.StepProgramLoad) {
+			continue
+		}
+		var load pipeline.LoadProgramming
+		if err := json.Unmarshal(extractJSON([]byte(step.LLM.Data().Output)), &load); err == nil {
+			return load.LoadTargets
+		}
+	}
+	return nil
+}
+
 // pinnedExercises returns the soft pins of the attempt: the
 // exercise elements that resolved to a catalog exercise. The user
 // prompt wins softly (cycle 022): a pin stays in the program, and
@@ -235,6 +261,10 @@ func DeterministicGate(in JudgeInput) GateResult {
 		return result
 	}
 	pins := in.pinnedExercises()
+	loadTargeted := make(map[string]bool, len(in.LoadTargets))
+	for _, target := range in.LoadTargets {
+		loadTargeted[target.ExerciseID] = true
+	}
 	available := make(map[string]bool, len(in.EquipmentIDs))
 	for _, id := range in.EquipmentIDs {
 		available[id] = true
@@ -341,6 +371,23 @@ func DeterministicGate(in JudgeInput) GateResult {
 					violate(fmt.Sprintf(
 						"mobility phase: exercise %s is a mobility exercise in the work phase the methodology does not admit as work",
 						activity.ExerciseID))
+				}
+				// Invented load: a weighted work station in a
+				// duration-kind methodology carrying kilograms
+				// extraction never priced (cycle 054). The load
+				// prompt states weight 0 there; a positive
+				// weight is invented and routes to correction.
+				// A pin and an explicit program keep their
+				// exemption. Whether a targeted weight matches
+				// its target stays unverified, the same parity
+				// rep_range targets have.
+				if routine.Type == "work" && !pinned && !in.ExplicitProgram &&
+					in.LoadKind == model.LoadKindDuration &&
+					ex.Loadable && activity.WeightKg > 0 &&
+					!loadTargeted[activity.ExerciseID] {
+					violate(fmt.Sprintf(
+						"invented load: exercise %s carries %gkg in a duration-kind methodology with no load target; emit weight_kg 0 or a targeted load",
+						activity.ExerciseID, activity.WeightKg))
 				}
 				// Hard constraint: an explicit exclusion
 				// present in the program, unless a higher-rank

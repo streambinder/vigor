@@ -11,6 +11,7 @@ import (
 	"github.com/streambinder/vigor/dm"
 	"github.com/streambinder/vigor/llm/pipeline"
 	"github.com/streambinder/vigor/model"
+	"gorm.io/datatypes"
 )
 
 // judgeFixtureTraining is a small finished attempt: a warmup, two
@@ -872,5 +873,102 @@ func TestDeterministicGatePinPresence(t *testing.T) {
 	}
 	if gate := DeterministicGate(in); !gate.Passed {
 		t.Errorf("demoted opener gate = %+v, want pass", gate)
+	}
+}
+
+// Cycle 054: in a duration-kind methodology a weighted work
+// station carrying kilograms extraction never priced is
+// invented load and fails the gate. A priced target, a pin,
+// an explicit program, a rep_range methodology, and weight 0
+// all pass.
+func TestDeterministicGateInventedLoad(t *testing.T) {
+	input := func() JudgeInput {
+		return JudgeInput{
+			DurationMinutes: 30,
+			Training: &model.Training{
+				Methodology: "fixture",
+				Routines: []model.Routine{
+					{Type: "work", Blocks: []model.Block{
+						{Repeats: 4, Activities: []model.Activity{
+							{ExerciseID: "loaded-carry", Duration: 40, WeightKg: 20},
+						}},
+					}},
+				},
+			},
+			Exercises: map[string]model.Exercise{
+				"loaded-carry": {
+					ID: "loaded-carry", Name: "Loaded Carry",
+					Muscles: []string{"legs"}, PrimaryMuscles: []string{"legs"},
+					Equipment: []string{"dumbbell"}, Loadable: true,
+					MovementPattern: []string{"Carry"},
+				},
+			},
+			LoadKind: model.LoadKindDuration,
+		}
+	}
+	gate := DeterministicGate(input())
+	if gate.Passed || len(gate.Violations) != 1 ||
+		!strings.Contains(gate.Violations[0], "invented load") {
+		t.Fatalf("gate = %+v, want one invented load violation", gate)
+	}
+
+	targeted := input()
+	targeted.LoadTargets = []pipeline.LoadTarget{{
+		ExerciseID: "loaded-carry", ClassID: "large_compound",
+		Kind: "prior", WeightKg: 14,
+	}}
+	if gate := DeterministicGate(targeted); !gate.Passed {
+		t.Errorf("targeted gate = %+v, want pass", gate)
+	}
+
+	pinned := input()
+	pinned.Elements = []pipeline.ExplicitElement{{
+		Kind: "exercise", ExerciseID: "loaded-carry", Rank: 2,
+	}}
+	if gate := DeterministicGate(pinned); !gate.Passed {
+		t.Errorf("pinned gate = %+v, want pass", gate)
+	}
+
+	explicit := input()
+	explicit.ExplicitProgram = true
+	if gate := DeterministicGate(explicit); !gate.Passed {
+		t.Errorf("explicit gate = %+v, want pass", gate)
+	}
+
+	repRange := input()
+	repRange.LoadKind = model.LoadKindRepRange
+	if gate := DeterministicGate(repRange); !gate.Passed {
+		t.Errorf("rep_range gate = %+v, want pass", gate)
+	}
+
+	zero := input()
+	zero.Training.Routines[0].Blocks[0].Activities[0].WeightKg = 0
+	if gate := DeterministicGate(zero); !gate.Passed {
+		t.Errorf("weight zero gate = %+v, want pass", gate)
+	}
+}
+
+// Cycle 054: the priced targets ride the recorded load step
+// and the gate reads them back from it.
+func TestLoadTargetsFromSteps(t *testing.T) {
+	load := pipeline.LoadProgramming{LoadTargets: []pipeline.LoadTarget{{
+		ExerciseID: "loaded-carry", ClassID: "large_compound",
+		Kind: "prior", WeightKg: 14,
+	}}}
+	raw, err := json.Marshal(load)
+	if err != nil {
+		t.Fatal(err)
+	}
+	steps := []model.ModelStep{{
+		Step: string(pipeline.StepProgramLoad),
+		LLM:  datatypes.NewJSONType(model.LLMStep{Output: string(raw)}),
+	}}
+	targets := LoadTargetsFromSteps(steps)
+	if len(targets) != 1 || targets[0].ExerciseID != "loaded-carry" ||
+		targets[0].WeightKg != 14 {
+		t.Fatalf("targets from steps = %+v", targets)
+	}
+	if got := LoadTargetsFromSteps(nil); got != nil {
+		t.Fatalf("targets without steps = %+v, want none", got)
 	}
 }

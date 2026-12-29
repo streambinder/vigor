@@ -57,8 +57,8 @@ type MethodologyWork struct {
 	// Zero declares the neutral pace.
 	SlotPace float64 `json:"slot_pace,omitempty"`
 	// Load declares the load progression rules of the
-	// methodology (cycle 037). A zero rep range declares no
-	// load targets: duration work programs without them.
+	// methodology (cycles 037, 054): every methodology
+	// declares a load kind, rep_range or duration.
 	Load MethodologyLoad `json:"load,omitempty"`
 }
 
@@ -74,12 +74,35 @@ func (work MethodologyWork) AdmitsWorkExercise(ex Exercise) bool {
 	return !ex.IsMobility || (work.AllowsLoadedMobilityWork && ex.Loadable)
 }
 
-// MethodologyLoad is the declared double-progression rule of
-// one methodology: reps rise inside RepRange first, then load
-// steps by the exercise load class percent and reps reset to
-// the range floor. The increments are the reps an ok and an
-// easy rating add before the load steps.
+// Load kinds a methodology declares in knowledge
+// (cycle 054). The kind strings are schema vocabulary; the
+// values that price a target stay knowledge data.
+const (
+	// LoadKindRepRange is double progression: reps rise
+	// inside the declared range first, then load steps.
+	LoadKindRepRange = "rep_range"
+	// LoadKindDuration is a duration dose: intensity follows
+	// the methodology description, and a weighted station
+	// takes its load only from an extracted target.
+	LoadKindDuration = "duration"
+)
+
+// MethodologyLoad is the declared load rule of one
+// methodology. A rep_range rule runs double progression:
+// reps rise inside RepRange first, then load steps by the
+// exercise load class percent and reps reset to the range
+// floor; the increments are the reps an ok and an easy
+// rating add before the load steps. A duration rule
+// declares no rep range: the dose is duration, anchored
+// loads move only on rating, and a first-session prior is
+// scaled by PriorFraction on top of the class prior.
 type MethodologyLoad struct {
+	Kind string `json:"kind,omitempty"`
+	// PriorFraction scales a duration-kind prior target
+	// (similar-exercise or bodyweight base) for the
+	// methodology, in (0, 1]. Anchored loads never scale
+	// by it: repeated scaling would decay the load.
+	PriorFraction    float64    `json:"prior_fraction,omitempty"`
 	RepRange         CountRange `json:"rep_range,omitempty"`
 	OKRepIncrement   int        `json:"ok_rep_increment,omitempty"`
 	EasyRepIncrement int        `json:"easy_rep_increment,omitempty"`

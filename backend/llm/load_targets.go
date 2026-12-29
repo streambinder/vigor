@@ -149,14 +149,20 @@ func similarPriorWeight(
 
 // extractLoadTargets computes one exact target per selected
 // weighted work exercise from the anchor facts and the
-// declared knowledge rules (cycle 037). Extraction only: the
-// class, step, decrease, fractions, rounding, and rep range
-// are knowledge data; the rating IDs are the canonical
-// feedback vocabulary. The fresh per-muscle challenge values
-// carry the slider-only progression of cycle 053: they move
-// unrated anchors and novel priors, and never a rated anchor.
-// Exercises without a class, a declared rep range, or any
-// prior anchor receive no target.
+// declared knowledge rules (cycles 037, 054). Extraction
+// only: the class, step, decrease, fractions, rounding, and
+// rep range are knowledge data; the rating IDs are the
+// canonical feedback vocabulary. A rep_range rule prices
+// weight and reps and skips duration-mode exercises; a
+// duration rule prices weight only (Reps 0, the dose is
+// duration) and includes them. An undeclared kind with a
+// rep range reads as rep_range: the plan prescription and
+// records written before the kind existed carry no kind.
+// The fresh per-muscle challenge values carry the
+// slider-only progression of cycle 053: they move unrated
+// anchors and novel priors, and never a rated anchor.
+// Exercises without a class, a declared rule, or any prior
+// anchor receive no target.
 func extractLoadTargets(
 	selected []pipeline.SelectedExercise,
 	catalog map[string]model.Exercise,
@@ -166,8 +172,17 @@ func extractLoadTargets(
 	bodyweightKg float64,
 	challenge map[string]int,
 ) []pipeline.LoadTarget {
-	if load.RepRange.Max <= 0 || len(classes) == 0 {
+	duration := load.Kind == model.LoadKindDuration
+	if len(classes) == 0 ||
+		(!duration && load.RepRange.Max <= 0) {
 		return nil
+	}
+	// the methodology prior scale of a duration rule; the
+	// knowledge suite pins the declared value in (0, 1], a
+	// missing one prices the unscaled class prior.
+	priorScale := load.PriorFraction
+	if priorScale <= 0 {
+		priorScale = 1
 	}
 	byExercise := make(map[string]pipeline.LoadAnchor, len(anchors))
 	for _, anchor := range anchors {
@@ -181,7 +196,8 @@ func extractLoadTargets(
 		}
 		seen[sel.ExerciseID] = true
 		ex, known := catalog[sel.ExerciseID]
-		if !known || !ex.Loadable || ex.Mode == "duration" {
+		if !known || !ex.Loadable ||
+			(!duration && ex.Mode == "duration") {
 			continue
 		}
 		class, matched := model.LoadClassFor(classes, ex)
@@ -196,6 +212,8 @@ func extractLoadTargets(
 		anchor, hasAnchor := byExercise[sel.ExerciseID]
 		signal := challengeSignal(ex, challenge)
 		switch {
+		case hasAnchor && anchor.Performed && anchor.LastWeight > 0 && duration:
+			target.WeightKg, target.Kind = anchoredDurationTarget(anchor, class, signal)
 		case hasAnchor && anchor.Performed && anchor.LastWeight > 0:
 			target.WeightKg, target.Reps, target.Kind = anchoredTarget(anchor, load, class, signal)
 		case hasAnchor && anchor.Rating == "impossible" &&
@@ -208,6 +226,9 @@ func extractLoadTargets(
 		default:
 			// new exercise: prior from a similar performed
 			// exercise, else the declared bodyweight fraction.
+			// A duration rule scales the prior by its declared
+			// fraction: the dose is duration at the described
+			// intensity, not a rep-range load.
 			target.Kind = "prior"
 			fraction := class.PriorFraction
 			if signal == 0 {
@@ -225,6 +246,13 @@ func extractLoadTargets(
 			} else {
 				continue
 			}
+			if duration {
+				target.WeightKg = roundLoad(
+					target.WeightKg*priorScale, class.RoundingKg)
+			}
+		}
+		if duration {
+			target.Reps = 0
 		}
 		if target.WeightKg <= 0 {
 			continue
@@ -290,6 +318,55 @@ func anchoredTarget(
 			return weight, next, "progress"
 		}
 		return anchor.LastWeight, reps, "anchor"
+	}
+}
+
+// anchoredDurationTarget extracts the next load for a
+// duration-kind exercise with a performed anchor, by its
+// latest rating (cycle 054). The dose is duration, so no
+// rep progression exists: too easy steps the load by the
+// class maximum, too hard by the class minimum, a first
+// impossible recalibrates by the decrease percent, and
+// every other rating repeats the performed load. An
+// unrated anchor reads the fresh challenge signal instead
+// (cycle 053): barely challenged steps the load by the
+// class minimum, mirroring the rep_range easy path;
+// at-the-limit and no signal repeat the performed load. A
+// rated anchor never reads the signal. A mitigated rating
+// anchors with no second penalty (cycle 035). The
+// methodology prior fraction never applies here: scaling
+// an anchor each session would decay the load
+// geometrically.
+func anchoredDurationTarget(
+	anchor pipeline.LoadAnchor,
+	class model.LoadClass,
+	signal int,
+) (float64, string) {
+	if anchor.Reduced &&
+		(anchor.Rating == "impossible" || anchor.Rating == "too_hard") {
+		return anchor.LastWeight, "anchor"
+	}
+	switch anchor.Rating {
+	case "too_easy":
+		return steppedLoad(anchor.LastWeight, class.StepPercentMax,
+			class.RoundingKg), "increase"
+	case "too_hard":
+		return steppedLoad(anchor.LastWeight, -class.StepPercentMin,
+			class.RoundingKg), "decrease"
+	case "impossible":
+		return steppedLoad(anchor.LastWeight, -class.DecreasePercent,
+			class.RoundingKg), "recalibrate"
+	default:
+		// ok, easy, and quality_bad repeat the performed
+		// load: the duration dose carries the progression,
+		// the rating only moves the load at the extremes.
+		// Unrated history under a fresh challenge 0 steps
+		// the load instead (cycle 053).
+		if anchor.Rating == "" && signal == 0 {
+			return steppedLoad(anchor.LastWeight,
+				class.StepPercentMin, class.RoundingKg), "progress"
+		}
+		return anchor.LastWeight, "anchor"
 	}
 }
 

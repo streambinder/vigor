@@ -23,7 +23,10 @@ var (
 )
 
 func StreamNodeLoadSystem(qw422016 *qt422016.Writer, methodology *model.Methodology, hasModifiers bool, hasModifierVariants bool, explicitProgram bool) {
-	qw422016.N().S(`You are a strength & conditioning programmer. Given selected exercises and context, assign exact reps/duration, weight, rest, modifiers, and block structure.
+	durationLoad := methodology.GetWork().Load.Kind == model.LoadKindDuration
+
+	qw422016.N().S(`
+You are a strength & conditioning programmer. Given selected exercises and context, assign exact reps/duration, weight, rest, modifiers, and block structure.
 
 Output a JSON object with:
 - routines: array of {type, blocks: [{activities: [{exercise_id, reps, duration, weight_kg, rest, modifiers}], repeats, rest}], rest}
@@ -37,8 +40,18 @@ Rules:
 - "timer-only" exercises use duration in seconds, never reps
 - "reps-only" exercises use reps count, never duration
 - Exercises without a mode annotation: pick reps or duration based on methodology
-- "weighted" exercises require weight_kg > 0
-- weight_kg: 0 for bodyweight, > 0 for weighted equipment`)
+`)
+	if durationLoad && !explicitProgram {
+		qw422016.N().S(`- "weighted" exercises take weight_kg only from [LOAD TARGETS]: a listed target is exact, an unlisted weighted exercise emits weight_kg 0 (self-selected load, never invent kilograms)
+`)
+	} else {
+		qw422016.N().S(`- "weighted" exercises require weight_kg > 0
+`)
+	}
+	qw422016.N().S(`- weight_kg: 0 for bodyweight`)
+	if !durationLoad || explicitProgram {
+		qw422016.N().S(`, > 0 for weighted equipment`)
+	}
 	if hasModifiers {
 		qw422016.N().S(` or weighted modifiers`)
 	}
@@ -86,9 +99,20 @@ Modifiers: add modifier IDs to activities to push intensity. Triggers: "too_easy
 	qw422016.N().S(`
 
 Load targets:
-- When the user prompt lists [LOAD TARGETS], each listed exercise has an exact weight_kg and reps: emit them unchanged on every set of that exercise, never invent a different load, and never compare its kilograms with another exercise or machine
+`)
+	if durationLoad && !explicitProgram {
+		qw422016.N().S(`- When the user prompt lists [LOAD TARGETS], each listed exercise has an exact weight_kg for a duration dose: emit it unchanged on every set of that exercise, take the duration from the methodology rules above, never invent a different load, and never compare its kilograms with another exercise or machine
+- A "prior" target is a first-session load: keep the exact load and let feedback anchor the next session
+- A weighted exercise without a listed target emits weight_kg 0: the load is self-selected, never invent kilograms
+- Exercises without a listed target keep the methodology rules above
+`)
+	} else {
+		qw422016.N().S(`- When the user prompt lists [LOAD TARGETS], each listed exercise has an exact weight_kg and reps: emit them unchanged on every set of that exercise, never invent a different load, and never compare its kilograms with another exercise or machine
 - A "prior" target is a first-session load: keep the exact load and reps and leave repetitions in reserve
 - Exercises without a listed target keep the methodology rules above
+`)
+	}
+	qw422016.N().S(`
 `)
 }
 
@@ -202,18 +226,31 @@ Exercises to program:
 [LOAD TARGETS]
 `)
 		for _, target := range targets {
-			qw422016.N().S(`- `)
-			qw422016.E().S(target.ExerciseID)
-			qw422016.N().S(`: weight_kg `)
-			qw422016.E().S(fmt.Sprintf("%g", target.WeightKg))
-			qw422016.N().S(`, reps `)
-			qw422016.N().D(target.Reps)
-			qw422016.N().S(` (`)
-			qw422016.E().S(target.Kind)
-			qw422016.N().S(`, class `)
-			qw422016.E().S(target.ClassID)
-			qw422016.N().S(`)
+			if target.Reps > 0 {
+				qw422016.N().S(`- `)
+				qw422016.E().S(target.ExerciseID)
+				qw422016.N().S(`: weight_kg `)
+				qw422016.E().S(fmt.Sprintf("%g", target.WeightKg))
+				qw422016.N().S(`, reps `)
+				qw422016.N().D(target.Reps)
+				qw422016.N().S(` (`)
+				qw422016.E().S(target.Kind)
+				qw422016.N().S(`, class `)
+				qw422016.E().S(target.ClassID)
+				qw422016.N().S(`)
 `)
+			} else {
+				qw422016.N().S(`- `)
+				qw422016.E().S(target.ExerciseID)
+				qw422016.N().S(`: weight_kg `)
+				qw422016.E().S(fmt.Sprintf("%g", target.WeightKg))
+				qw422016.N().S(`, duration dose (`)
+				qw422016.E().S(target.Kind)
+				qw422016.N().S(`, class `)
+				qw422016.E().S(target.ClassID)
+				qw422016.N().S(`)
+`)
+			}
 		}
 		qw422016.N().S(`
 `)

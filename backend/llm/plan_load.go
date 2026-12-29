@@ -59,6 +59,7 @@ func ExtractLoadTarget(
 		return pipeline.LoadTarget{}, false
 	}
 	load := model.MethodologyLoad{
+		Kind:             model.LoadKindRepRange,
 		RepRange:         model.CountRange{Min: prescribedReps, Max: prescribedReps},
 		OKRepIncrement:   1,
 		EasyRepIncrement: 1,

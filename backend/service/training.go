@@ -1089,6 +1089,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		mobilityOnly := false
 		loadedMobilityAllowed := false
 		minCompoundRestSeconds := 0
+		loadKind := ""
 		restStepSeconds := 0
 		maxBlockRepeats := 0
 		var activitiesPerBlock, blockRepeats model.CountRange
@@ -1100,6 +1101,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 				mobilityOnly = work.MobilityOnly
 				loadedMobilityAllowed = work.AllowsLoadedMobilityWork
 				minCompoundRestSeconds = work.MinCompoundRestSeconds
+				loadKind = work.Load.Kind
 				if !explicitProgram {
 					restStepSeconds = work.RestStepSeconds
 					maxBlockRepeats = work.Repeats.Max
@@ -1125,13 +1127,33 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			}
 		}
 
+		// duration-kind load rules (cycle 054): the targets
+		// extraction priced ride the load step, and a weighted
+		// station without one emits weight 0 by design, so
+		// the missing-weight validation exempts it. A targeted
+		// station still must carry its weight.
+		loadTargets := llm.LoadTargetsFromSteps(steps)
+		attemptWeightedIDs := weightedExerciseIDs
+		if loadKind == model.LoadKindDuration && !explicitProgram {
+			targeted := make(map[string]bool, len(loadTargets))
+			for _, target := range loadTargets {
+				targeted[target.ExerciseID] = true
+			}
+			attemptWeightedIDs = make(map[string]bool, len(weightedExerciseIDs))
+			for id := range weightedExerciseIDs {
+				if targeted[id] {
+					attemptWeightedIDs[id] = true
+				}
+			}
+		}
+
 		validationErr := prepareGeneratedTraining(training, generatedValidationContext{
 			validExerciseIDs:      validExerciseIDs,
 			exerciseModes:         exerciseModes,
 			validModifierIDs:      validModifierIDs,
 			validRoutineTypes:     validRoutineTypes,
 			weightedModifierIDs:   weightedModifierIDs,
-			weightedExerciseIDs:   weightedExerciseIDs,
+			weightedExerciseIDs:   attemptWeightedIDs,
 			durationBased:         durationBased,
 			stripNonWork:          skipWarmupCooldown,
 			requireWarmupCooldown: !skipWarmupCooldown,
@@ -1201,6 +1223,8 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			CardioWorkAllowed:       cardioWorkAllowed,
 			MobilityOnly:            mobilityOnly,
 			LoadedMobilityAllowed:   loadedMobilityAllowed,
+			LoadKind:                loadKind,
+			LoadTargets:             loadTargets,
 			MinCompoundRestSeconds:  minCompoundRestSeconds,
 			RestStepSeconds:         restStepSeconds,
 			ActivitiesPerBlock:      activitiesPerBlock,

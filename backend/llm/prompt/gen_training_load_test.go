@@ -193,3 +193,63 @@ func TestNodeLoadDifficultyAndPhaseBinding(t *testing.T) {
 		t.Fatalf("load system prompt misses the phase-binding rule: %q", system)
 	}
 }
+
+// Cycle 054: a duration-kind target renders weight only with
+// the duration dose, and the system prompt states the exact
+// target rule plus weight_kg 0 for an untargeted weighted
+// exercise. A rep_range methodology keeps the reps wording.
+func TestNodeLoadDurationTargets(t *testing.T) {
+	user := NodeLoadUser(
+		[]pipeline.SelectedExercise{{ExerciseID: "loaded-carry", Phase: "work"}},
+		map[string]string{}, map[string]bool{}, map[string]int{},
+		[]pipeline.LoadTarget{{
+			ExerciseID: "loaded-carry", ClassID: "large_compound",
+			Kind: "prior", WeightKg: 14, Reps: 0,
+		}},
+		"medium", "high",
+		nil, nil, "", "",
+		nil, nil,
+		false, 30,
+		"",
+		0,
+		model.CountRange{}, model.CountRange{},
+	)
+	if !strings.Contains(user,
+		"[LOAD TARGETS]\n- loaded-carry: weight_kg 14, duration dose (prior, class large_compound)") {
+		t.Fatalf("load user prompt misses duration target: %q", user)
+	}
+	if strings.Contains(user, "reps 0") {
+		t.Fatalf("duration target renders reps: %q", user)
+	}
+
+	methodology := &model.Methodology{ID: "fixture", Description: "duration fixture"}
+	if err := methodology.SetWork(model.MethodologyWork{
+		Load: model.MethodologyLoad{
+			Kind: model.LoadKindDuration, PriorFraction: 0.5,
+		},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	system := NodeLoadSystem(methodology, false, false, false)
+	for _, rule := range []string{
+		"exact weight_kg for a duration dose",
+		"take the duration from the methodology rules above",
+		"never invent kilograms",
+		"weight_kg 0",
+	} {
+		if !strings.Contains(system, rule) {
+			t.Errorf("duration load system prompt misses %q", rule)
+		}
+	}
+	if strings.Contains(system, `"weighted" exercises require weight_kg > 0`) {
+		t.Error("duration load system prompt still requires a weighted weight")
+	}
+
+	// an explicit program in a duration methodology keeps the
+	// literal program rules: no target wording takes over
+	explicit := NodeLoadSystem(methodology, false, false, true)
+	if strings.Contains(explicit, "exact weight_kg for a duration dose") ||
+		!strings.Contains(explicit, `"weighted" exercises require weight_kg > 0`) {
+		t.Errorf("explicit duration load system prompt = %q", explicit)
+	}
+}

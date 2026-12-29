@@ -4602,6 +4602,10 @@ func runLoadNode(
 	if err := json.Unmarshal(extractJSON([]byte(step.Output)), &result); err != nil {
 		return pipeline.LoadProgramming{}, model.NewLLMStep(step), fmt.Errorf("load unmarshal: %w", err)
 	}
+	// the priced targets ride the recorded step (cycle 054):
+	// code overwrites whatever the model echoed, so the gate
+	// reads the extraction record, not a model claim.
+	result.LoadTargets = targets
 	cited := result.FactIDs
 	for _, idx := range result.FactIndices {
 		if idx >= 0 && idx < len(facts) {

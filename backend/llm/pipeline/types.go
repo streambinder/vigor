@@ -389,10 +389,12 @@ type LoadAnchor struct {
 }
 
 // LoadTarget is one exact load prescription extracted for the
-// load node (cycle 037): the weight and reps the prompt states
-// unchanged for the exercise, the knowledge load class that
-// priced the step, and the kind of call (anchor, progress,
-// increase, decrease, recalibrate, prior).
+// load node (cycles 037, 054): the weight and reps the prompt
+// states unchanged for the exercise, the knowledge load class
+// that priced the step, and the kind of call (anchor,
+// progress, increase, decrease, recalibrate, prior). A
+// duration-kind target carries Reps 0: the weight is exact
+// and the dose is duration.
 type LoadTarget struct {
 	ExerciseID string  `json:"exercise_id"`
 	ClassID    string  `json:"class_id"`
@@ -579,6 +581,11 @@ type LoadProgramming struct {
 	Routines    []ProgrammedRoutine `json:"routines"`
 	FactIDs     []string            `json:"fact_ids,omitempty"`     // mapped facts cited as used
 	FactIndices []int               `json:"fact_indices,omitempty"` // legacy index citations, resolved then dropped
+	// LoadTargets records the exact targets extraction priced
+	// for the node (cycle 054): written by code after the
+	// model answers, never by the model, so the deterministic
+	// gate reads the same record the prompt carried.
+	LoadTargets []LoadTarget `json:"load_targets,omitempty"`
 }
 
 // DecisionReason is one reason line for the creative copy node: the

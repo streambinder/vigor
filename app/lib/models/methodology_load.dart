@@ -8,6 +8,10 @@ part 'methodology_load.g.dart';
 
 @JsonSerializable(explicitToJson: true)
 class MethodologyLoad {
+  @JsonKey(name: 'kind')
+  final String? kind;
+  @JsonKey(name: 'prior_fraction')
+  final double? priorFraction;
   @JsonKey(name: 'rep_range')
   final CountRange? repRange;
   @JsonKey(name: 'ok_rep_increment')
@@ -16,6 +20,8 @@ class MethodologyLoad {
   final int? easyRepIncrement;
 
   MethodologyLoad({
+    this.kind,
+    this.priorFraction,
     this.repRange,
     this.oKRepIncrement,
     this.easyRepIncrement,
