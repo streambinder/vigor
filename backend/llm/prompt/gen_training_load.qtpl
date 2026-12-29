@@ -21,14 +21,15 @@ Rules:
 - "timer-only" exercises use duration in seconds, never reps
 - "reps-only" exercises use reps count, never duration
 - Exercises without a mode annotation: pick reps or duration based on methodology
-{% if durationLoad && !explicitProgram %}- "weighted" exercises take weight_kg only from [LOAD TARGETS]: a listed target is exact, an unlisted weighted exercise emits weight_kg 0 (self-selected load, never invent kilograms)
+{% if durationLoad && explicitProgram %}- "weighted" exercises take weight_kg only from [LOAD TARGETS] or from a load the [REQUESTED PROGRAM] prescribes: a listed target is exact where the program prescribes no load, an unlisted weighted exercise with no prescribed load emits weight_kg 0 (self-selected load, never invent kilograms)
+{% elseif durationLoad %}- "weighted" exercises take weight_kg only from [LOAD TARGETS]: a listed target is exact, an unlisted weighted exercise emits weight_kg 0 (self-selected load, never invent kilograms)
 {% else %}- "weighted" exercises require weight_kg > 0
-{% endif %}- weight_kg: 0 for bodyweight{% if !durationLoad || explicitProgram %}, > 0 for weighted equipment{% endif %}{% if hasModifiers %} or weighted modifiers{% endif %}
+{% endif %}- weight_kg: 0 for bodyweight{% if !durationLoad %}, > 0 for weighted equipment{% endif %}{% if hasModifiers %} or weighted modifiers{% endif %}
 {% if hasModifierVariants %}- For modifiers with listed weight variants, use only those values{% endif %}
 - modifiers: only IDs from the [MODIFIERS] list — never invent modifiers or use instructions like "per side", "each side", "slow tempo" as modifier IDs
 - Duration is adjusted server-side only by scaling block repeats within [1, 2×] of what you emit — emit repeats already close to the target rounds in the request, then focus on structure quality
 {% if explicitProgram %}- Rests reproduce the [REQUESTED PROGRAM] verbatim, exact seconds included
-{% endif %}{% if explicitProgram %}- The [REQUESTED PROGRAM] section is this session's spec, not inspiration: reproduce its rep schemes, progressions and round structure verbatim
+{% endif %}{% if explicitProgram %}- The [REQUESTED PROGRAM] section is this session's spec, not inspiration: reproduce its rep schemes, progressions and round structure verbatim, and any load it explicitly prescribes (kilograms, percent, or RPE wording); a load it does not prescribe comes from [LOAD TARGETS] below, never from invention
 - When reps vary between rounds (pyramids, ladders), emit one block per round with repeats=1 instead of one block with repeats=N, so the block order carries the progression — a "skip every other round" modification given by the source is fine
 - Recovery and health adjustments only scale the scheme at its edges (lower the peak, drop rounds): never flatten it into a uniform rep circuit
 {% endif %}
@@ -43,10 +44,18 @@ Modifiers: add modifier IDs to activities to push intensity. Triggers: "too_easy
 {% endif %}
 
 Load targets:
-{% if durationLoad && !explicitProgram %}- When the user prompt lists [LOAD TARGETS], each listed exercise has an exact weight_kg for a duration dose: emit it unchanged on every set of that exercise, take the duration from the methodology rules above, never invent a different load, and never compare its kilograms with another exercise or machine
+{% if durationLoad && explicitProgram %}- Precedence: the [REQUESTED PROGRAM] wins on exercises, durations, rounds, rests, and any load it explicitly prescribes (kilograms, percent, or RPE wording); [LOAD TARGETS] fills only a load the program does not prescribe
+- When the user prompt lists [LOAD TARGETS], each listed exercise has an exact weight_kg for a duration dose: emit it unchanged on every set of that exercise unless the program prescribes that exercise's load, take the duration from the program where it prescribes one, never invent a different load, and never compare its kilograms with another exercise or machine
+- A "prior" target is a first-session load: keep the exact load and let feedback anchor the next session
+- A weighted exercise without a listed target and without a prescribed load emits weight_kg 0: the load is self-selected, never invent kilograms
+{% elseif durationLoad %}- When the user prompt lists [LOAD TARGETS], each listed exercise has an exact weight_kg for a duration dose: emit it unchanged on every set of that exercise, take the duration from the methodology rules above, never invent a different load, and never compare its kilograms with another exercise or machine
 - A "prior" target is a first-session load: keep the exact load and let feedback anchor the next session
 - A weighted exercise without a listed target emits weight_kg 0: the load is self-selected, never invent kilograms
 - Exercises without a listed target keep the methodology rules above
+{% elseif explicitProgram %}- Precedence: the [REQUESTED PROGRAM] wins on exercises, reps, rounds, rests, and any load it explicitly prescribes (kilograms, percent, or RPE wording); [LOAD TARGETS] fills only a load the program does not prescribe
+- When the user prompt lists [LOAD TARGETS], each listed exercise has an exact weight_kg at the program's reps: emit the weight unchanged on every set of that exercise unless the program prescribes that exercise's load, keep the program's reps verbatim, never invent a different load, and never compare its kilograms with another exercise or machine
+- A "prior" target is a first-session load: keep the exact load at the program's reps and leave repetitions in reserve
+- Exercises without a listed target keep the program's scheme and any load wording it gives them
 {% else %}- When the user prompt lists [LOAD TARGETS], each listed exercise has an exact weight_kg and reps: emit them unchanged on every set of that exercise, never invent a different load, and never compare its kilograms with another exercise or machine
 - A "prior" target is a first-session load: keep the exact load and reps and leave repetitions in reserve
 - Exercises without a listed target keep the methodology rules above
@@ -69,6 +78,7 @@ Load targets:
     favoriteEquipmentIDs []string,
     skipWarmupCooldown bool,
     duration int,
+    explicitProgram bool,
     requestedProgram string,
     targetRounds int,
     activitiesPerBlock model.CountRange,
@@ -89,7 +99,8 @@ Exercises to program:
 
 {% if len(targets) > 0 %}
 [LOAD TARGETS]
-{% for _, target := range targets %}{% if target.Reps > 0 %}- {%s target.ExerciseID %}: weight_kg {%s fmt.Sprintf("%g", target.WeightKg) %}, reps {%d target.Reps %} ({%s target.Kind %}, class {%s target.ClassID %})
+{% for _, target := range targets %}{% if explicitProgram && target.Reps > 0 %}- {%s target.ExerciseID %}: weight_kg {%s fmt.Sprintf("%g", target.WeightKg) %}, program reps ({%s target.Kind %}, class {%s target.ClassID %})
+{% elseif target.Reps > 0 %}- {%s target.ExerciseID %}: weight_kg {%s fmt.Sprintf("%g", target.WeightKg) %}, reps {%d target.Reps %} ({%s target.Kind %}, class {%s target.ClassID %})
 {% else %}- {%s target.ExerciseID %}: weight_kg {%s fmt.Sprintf("%g", target.WeightKg) %}, duration dose ({%s target.Kind %}, class {%s target.ClassID %})
 {% endif %}{% endfor %}
 {% endif %}

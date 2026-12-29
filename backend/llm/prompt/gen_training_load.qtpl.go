@@ -41,7 +41,10 @@ Rules:
 - "reps-only" exercises use reps count, never duration
 - Exercises without a mode annotation: pick reps or duration based on methodology
 `)
-	if durationLoad && !explicitProgram {
+	if durationLoad && explicitProgram {
+		qw422016.N().S(`- "weighted" exercises take weight_kg only from [LOAD TARGETS] or from a load the [REQUESTED PROGRAM] prescribes: a listed target is exact where the program prescribes no load, an unlisted weighted exercise with no prescribed load emits weight_kg 0 (self-selected load, never invent kilograms)
+`)
+	} else if durationLoad {
 		qw422016.N().S(`- "weighted" exercises take weight_kg only from [LOAD TARGETS]: a listed target is exact, an unlisted weighted exercise emits weight_kg 0 (self-selected load, never invent kilograms)
 `)
 	} else {
@@ -49,7 +52,7 @@ Rules:
 `)
 	}
 	qw422016.N().S(`- weight_kg: 0 for bodyweight`)
-	if !durationLoad || explicitProgram {
+	if !durationLoad {
 		qw422016.N().S(`, > 0 for weighted equipment`)
 	}
 	if hasModifiers {
@@ -69,7 +72,7 @@ Rules:
 `)
 	}
 	if explicitProgram {
-		qw422016.N().S(`- The [REQUESTED PROGRAM] section is this session's spec, not inspiration: reproduce its rep schemes, progressions and round structure verbatim
+		qw422016.N().S(`- The [REQUESTED PROGRAM] section is this session's spec, not inspiration: reproduce its rep schemes, progressions and round structure verbatim, and any load it explicitly prescribes (kilograms, percent, or RPE wording); a load it does not prescribe comes from [LOAD TARGETS] below, never from invention
 - When reps vary between rounds (pyramids, ladders), emit one block per round with repeats=1 instead of one block with repeats=N, so the block order carries the progression — a "skip every other round" modification given by the source is fine
 - Recovery and health adjustments only scale the scheme at its edges (lower the peak, drop rounds): never flatten it into a uniform rep circuit
 `)
@@ -100,11 +103,23 @@ Modifiers: add modifier IDs to activities to push intensity. Triggers: "too_easy
 
 Load targets:
 `)
-	if durationLoad && !explicitProgram {
+	if durationLoad && explicitProgram {
+		qw422016.N().S(`- Precedence: the [REQUESTED PROGRAM] wins on exercises, durations, rounds, rests, and any load it explicitly prescribes (kilograms, percent, or RPE wording); [LOAD TARGETS] fills only a load the program does not prescribe
+- When the user prompt lists [LOAD TARGETS], each listed exercise has an exact weight_kg for a duration dose: emit it unchanged on every set of that exercise unless the program prescribes that exercise's load, take the duration from the program where it prescribes one, never invent a different load, and never compare its kilograms with another exercise or machine
+- A "prior" target is a first-session load: keep the exact load and let feedback anchor the next session
+- A weighted exercise without a listed target and without a prescribed load emits weight_kg 0: the load is self-selected, never invent kilograms
+`)
+	} else if durationLoad {
 		qw422016.N().S(`- When the user prompt lists [LOAD TARGETS], each listed exercise has an exact weight_kg for a duration dose: emit it unchanged on every set of that exercise, take the duration from the methodology rules above, never invent a different load, and never compare its kilograms with another exercise or machine
 - A "prior" target is a first-session load: keep the exact load and let feedback anchor the next session
 - A weighted exercise without a listed target emits weight_kg 0: the load is self-selected, never invent kilograms
 - Exercises without a listed target keep the methodology rules above
+`)
+	} else if explicitProgram {
+		qw422016.N().S(`- Precedence: the [REQUESTED PROGRAM] wins on exercises, reps, rounds, rests, and any load it explicitly prescribes (kilograms, percent, or RPE wording); [LOAD TARGETS] fills only a load the program does not prescribe
+- When the user prompt lists [LOAD TARGETS], each listed exercise has an exact weight_kg at the program's reps: emit the weight unchanged on every set of that exercise unless the program prescribes that exercise's load, keep the program's reps verbatim, never invent a different load, and never compare its kilograms with another exercise or machine
+- A "prior" target is a first-session load: keep the exact load at the program's reps and leave repetitions in reserve
+- Exercises without a listed target keep the program's scheme and any load wording it gives them
 `)
 	} else {
 		qw422016.N().S(`- When the user prompt lists [LOAD TARGETS], each listed exercise has an exact weight_kg and reps: emit them unchanged on every set of that exercise, never invent a different load, and never compare its kilograms with another exercise or machine
@@ -146,6 +161,7 @@ func StreamNodeLoadUser(qw422016 *qt422016.Writer,
 	favoriteEquipmentIDs []string,
 	skipWarmupCooldown bool,
 	duration int,
+	explicitProgram bool,
 	requestedProgram string,
 	targetRounds int,
 	activitiesPerBlock model.CountRange,
@@ -226,7 +242,18 @@ Exercises to program:
 [LOAD TARGETS]
 `)
 		for _, target := range targets {
-			if target.Reps > 0 {
+			if explicitProgram && target.Reps > 0 {
+				qw422016.N().S(`- `)
+				qw422016.E().S(target.ExerciseID)
+				qw422016.N().S(`: weight_kg `)
+				qw422016.E().S(fmt.Sprintf("%g", target.WeightKg))
+				qw422016.N().S(`, program reps (`)
+				qw422016.E().S(target.Kind)
+				qw422016.N().S(`, class `)
+				qw422016.E().S(target.ClassID)
+				qw422016.N().S(`)
+`)
+			} else if target.Reps > 0 {
 				qw422016.N().S(`- `)
 				qw422016.E().S(target.ExerciseID)
 				qw422016.N().S(`: weight_kg `)
@@ -340,13 +367,14 @@ func WriteNodeLoadUser(qq422016 qtio422016.Writer,
 	favoriteEquipmentIDs []string,
 	skipWarmupCooldown bool,
 	duration int,
+	explicitProgram bool,
 	requestedProgram string,
 	targetRounds int,
 	activitiesPerBlock model.CountRange,
 	blockRepeats model.CountRange,
 ) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamNodeLoadUser(qw422016, exercises, exerciseModes, weightedExercises, exerciseDifficulty, targets, volumeTarget, intensityTarget, modifiers, modifierVariants, facts, knowledgeNote, equipmentIDs, favoriteEquipmentIDs, skipWarmupCooldown, duration, requestedProgram, targetRounds, activitiesPerBlock, blockRepeats)
+	StreamNodeLoadUser(qw422016, exercises, exerciseModes, weightedExercises, exerciseDifficulty, targets, volumeTarget, intensityTarget, modifiers, modifierVariants, facts, knowledgeNote, equipmentIDs, favoriteEquipmentIDs, skipWarmupCooldown, duration, explicitProgram, requestedProgram, targetRounds, activitiesPerBlock, blockRepeats)
 	qt422016.ReleaseWriter(qw422016)
 }
 
@@ -366,13 +394,14 @@ func NodeLoadUser(
 	favoriteEquipmentIDs []string,
 	skipWarmupCooldown bool,
 	duration int,
+	explicitProgram bool,
 	requestedProgram string,
 	targetRounds int,
 	activitiesPerBlock model.CountRange,
 	blockRepeats model.CountRange,
 ) string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WriteNodeLoadUser(qb422016, exercises, exerciseModes, weightedExercises, exerciseDifficulty, targets, volumeTarget, intensityTarget, modifiers, modifierVariants, facts, knowledgeNote, equipmentIDs, favoriteEquipmentIDs, skipWarmupCooldown, duration, requestedProgram, targetRounds, activitiesPerBlock, blockRepeats)
+	WriteNodeLoadUser(qb422016, exercises, exerciseModes, weightedExercises, exerciseDifficulty, targets, volumeTarget, intensityTarget, modifiers, modifierVariants, facts, knowledgeNote, equipmentIDs, favoriteEquipmentIDs, skipWarmupCooldown, duration, explicitProgram, requestedProgram, targetRounds, activitiesPerBlock, blockRepeats)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016

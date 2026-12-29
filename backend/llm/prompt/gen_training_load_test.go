@@ -33,7 +33,7 @@ func TestNodeLoadRequestedProgramSection(t *testing.T) {
 		"medium", "high",
 		nil, nil, "", "",
 		nil, nil,
-		false, 35,
+		false, 35, true,
 		"1 pull-up, then 2 pull-ups, up to 10 and back down",
 		0,
 		model.CountRange{}, model.CountRange{},
@@ -48,7 +48,7 @@ func TestNodeLoadRequestedProgramSection(t *testing.T) {
 		"medium", "high",
 		nil, nil, "", "",
 		nil, nil,
-		false, 35,
+		false, 35, false,
 		"",
 		0,
 		model.CountRange{}, model.CountRange{},
@@ -65,7 +65,7 @@ func TestNodeLoadTargetRoundsLine(t *testing.T) {
 		"medium", "high",
 		nil, nil, "", "",
 		nil, nil,
-		false, 20,
+		false, 20, false,
 		"",
 		2,
 		model.CountRange{Min: 2, Max: 2}, model.CountRange{Min: 3, Max: 4},
@@ -83,7 +83,7 @@ func TestNodeLoadTargetRoundsLine(t *testing.T) {
 		"medium", "high",
 		nil, nil, "", "",
 		nil, nil,
-		false, 20,
+		false, 20, false,
 		"",
 		0,
 		model.CountRange{}, model.CountRange{},
@@ -142,7 +142,7 @@ func TestNodeLoadTargetsExact(t *testing.T) {
 		"medium", "high",
 		nil, nil, "", "",
 		nil, nil,
-		false, 45,
+		false, 45, false,
 		"",
 		0,
 		model.CountRange{}, model.CountRange{},
@@ -174,7 +174,7 @@ func TestNodeLoadDifficultyAndPhaseBinding(t *testing.T) {
 		nil, "medium", "high",
 		nil, nil, "", "",
 		nil, nil,
-		false, 25, "",
+		false, 25, false, "",
 		0, model.CountRange{}, model.CountRange{},
 	)
 	for _, line := range []string{
@@ -209,7 +209,7 @@ func TestNodeLoadDurationTargets(t *testing.T) {
 		"medium", "high",
 		nil, nil, "", "",
 		nil, nil,
-		false, 30,
+		false, 30, false,
 		"",
 		0,
 		model.CountRange{}, model.CountRange{},
@@ -245,11 +245,78 @@ func TestNodeLoadDurationTargets(t *testing.T) {
 		t.Error("duration load system prompt still requires a weighted weight")
 	}
 
-	// an explicit program in a duration methodology keeps the
-	// literal program rules: no target wording takes over
+	// cycle 055: an explicit program in a duration methodology
+	// keeps the exact-target and weight 0 rules, with the
+	// program's own prescribed load as the only exception
 	explicit := NodeLoadSystem(methodology, false, false, true)
-	if strings.Contains(explicit, "exact weight_kg for a duration dose") ||
-		!strings.Contains(explicit, `"weighted" exercises require weight_kg > 0`) {
-		t.Errorf("explicit duration load system prompt = %q", explicit)
+	for _, rule := range []string{
+		"exact weight_kg for a duration dose",
+		"only from [LOAD TARGETS] or from a load the [REQUESTED PROGRAM] prescribes",
+		"without a listed target and without a prescribed load emits weight_kg 0",
+		"the [REQUESTED PROGRAM] wins on exercises, durations, rounds, rests",
+	} {
+		if !strings.Contains(explicit, rule) {
+			t.Errorf("explicit duration load system prompt misses %q", rule)
+		}
+	}
+	if strings.Contains(explicit, `"weighted" exercises require weight_kg > 0`) {
+		t.Error("explicit duration load system prompt still requires a weighted weight")
+	}
+}
+
+// Cycle 055: an explicit program in a rep_range methodology
+// receives exact target weights at the program's reps. The
+// system prompt states the precedence, and the user prompt
+// renders the target without reps that could contradict the
+// program scheme. Guided rendering keeps the target reps.
+func TestNodeLoadExplicitProgramTargets(t *testing.T) {
+	system := NodeLoadSystem(
+		&model.Methodology{ID: "supersets", Description: "pairs"},
+		false, false, true)
+	for _, rule := range []string{
+		"the [REQUESTED PROGRAM] wins on exercises, reps, rounds, rests, and any load it explicitly prescribes (kilograms, percent, or RPE wording)",
+		"[LOAD TARGETS] fills only a load the program does not prescribe",
+		"exact weight_kg at the program's reps",
+		"keep the program's reps verbatim",
+	} {
+		if !strings.Contains(system, rule) {
+			t.Errorf("explicit load system prompt misses %q", rule)
+		}
+	}
+	if strings.Contains(system, "exact weight_kg and reps") {
+		t.Error("explicit load system prompt still prices target reps")
+	}
+
+	targets := []pipeline.LoadTarget{{
+		ExerciseID: "machine-curl", ClassID: "small_isolation",
+		Kind: "prior", WeightKg: 6.5, Reps: 8,
+	}}
+	user := NodeLoadUser(
+		[]pipeline.SelectedExercise{{ExerciseID: "machine-curl", Phase: "work"}},
+		map[string]string{}, map[string]bool{"machine-curl": true},
+		map[string]int{}, targets,
+		"medium", "high", nil, nil, "", "", nil, nil,
+		false, 40, true, "machine-curl 4x12, superset pairs",
+		0, model.CountRange{}, model.CountRange{},
+	)
+	if !strings.Contains(user,
+		"[LOAD TARGETS]\n- machine-curl: weight_kg 6.5, program reps (prior, class small_isolation)") {
+		t.Fatalf("explicit load user prompt target rendering = %q", user)
+	}
+	if strings.Contains(user, "reps 8") {
+		t.Fatalf("explicit target renders contradicting reps: %q", user)
+	}
+
+	guided := NodeLoadUser(
+		[]pipeline.SelectedExercise{{ExerciseID: "machine-curl", Phase: "work"}},
+		map[string]string{}, map[string]bool{"machine-curl": true},
+		map[string]int{}, targets,
+		"medium", "high", nil, nil, "", "", nil, nil,
+		false, 40, false, "",
+		0, model.CountRange{}, model.CountRange{},
+	)
+	if !strings.Contains(guided,
+		"[LOAD TARGETS]\n- machine-curl: weight_kg 6.5, reps 8 (prior, class small_isolation)") {
+		t.Fatalf("guided load user prompt target rendering = %q", guided)
 	}
 }
