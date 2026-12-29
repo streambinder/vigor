@@ -419,7 +419,7 @@ func TestEnforceSoftPinsSelectionAndLoad(t *testing.T) {
 			{Repeats: 1, Activities: []pipeline.ProgrammedActivity{{ExerciseID: "stationary-bike-walk", Duration: 120}}},
 		},
 	}}}
-	records = enforceSoftPinLoad(&load, resolution)
+	records, _ = enforceSoftPinLoad(&load, resolution, survivalGuard{})
 	if len(records) != 2 {
 		t.Fatalf("load repair records = %v, want opener and named", records)
 	}
@@ -432,7 +432,7 @@ func TestEnforceSoftPinsSelectionAndLoad(t *testing.T) {
 		t.Errorf("load = %+v, want pull-up re-added", load)
 	}
 	// A load that already places the opener needs no repair.
-	records = enforceSoftPinLoad(&load, resolution)
+	records, _ = enforceSoftPinLoad(&load, resolution, survivalGuard{})
 	if len(records) != 0 {
 		t.Errorf("second enforcement records = %v, want none", records)
 	}
@@ -535,7 +535,7 @@ func TestExclusionEnforcement(t *testing.T) {
 			{Repeats: 3, Activities: []pipeline.ProgrammedActivity{{ExerciseID: "push-up", Reps: 10}}},
 		},
 	}}}
-	enforceSoftPinLoad(&load, resolution)
+	enforceSoftPinLoad(&load, resolution, survivalGuard{})
 	if loadHasExercise(&load, "walking-on-incline-treadmill") || !loadHasExercise(&load, "push-up") {
 		t.Errorf("load = %+v, want the treadmill removed and push-up kept", load)
 	}

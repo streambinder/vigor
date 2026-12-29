@@ -18,7 +18,7 @@ func TestEnsureMuscleCoverage(t *testing.T) {
 		selection := pipeline.ExerciseSelection{
 			Exercises: []pipeline.SelectedExercise{{ExerciseID: "chest-a", Phase: "work"}},
 		}
-		got, injected := ensureMuscleCoverage(selection, nil, candidates, nil, false, nil, nil, nil)
+		got, injected := ensureMuscleCoverage(selection, nil, candidates, nil, false, nil, nil, nil, nil)
 		if len(got.Exercises) != 1 {
 			t.Errorf("got %d exercises, want 1", len(got.Exercises))
 		}
@@ -32,7 +32,7 @@ func TestEnsureMuscleCoverage(t *testing.T) {
 			Exercises: []pipeline.SelectedExercise{{ExerciseID: "chest-a", Phase: "work"}},
 		}
 		gaps := map[string]int{"chest": 0}
-		got, injected := ensureMuscleCoverage(selection, gaps, candidates, nil, false, nil, nil, nil)
+		got, injected := ensureMuscleCoverage(selection, gaps, candidates, nil, false, nil, nil, nil, nil)
 		if len(got.Exercises) != 1 {
 			t.Errorf("got %d exercises, want 1", len(got.Exercises))
 		}
@@ -48,7 +48,7 @@ func TestEnsureMuscleCoverage(t *testing.T) {
 			Exercises: []pipeline.SelectedExercise{{ExerciseID: "chest-a", Phase: "warmup"}},
 		}
 		gaps := map[string]int{"chest": 0}
-		got, injected := ensureMuscleCoverage(selection, gaps, candidates, nil, false, nil, nil, nil)
+		got, injected := ensureMuscleCoverage(selection, gaps, candidates, nil, false, nil, nil, nil, nil)
 		if len(got.Exercises) != 2 {
 			t.Fatalf("got %d exercises, want 2", len(got.Exercises))
 		}
@@ -68,7 +68,7 @@ func TestEnsureMuscleCoverage(t *testing.T) {
 			Excluded:  []pipeline.ExcludedExercise{{ExerciseID: "back-a", Reason: "targets resting muscle"}},
 		}
 		gaps := map[string]int{"back": 0}
-		got, injected := ensureMuscleCoverage(selection, gaps, candidates, nil, false, nil, nil, nil)
+		got, injected := ensureMuscleCoverage(selection, gaps, candidates, nil, false, nil, nil, nil, nil)
 		if len(got.Exercises) != 2 {
 			t.Fatalf("got %d exercises, want 2", len(got.Exercises))
 		}
@@ -84,13 +84,13 @@ func TestEnsureMuscleCoverage(t *testing.T) {
 		gaps := map[string]int{"back": 0}
 
 		// back-a is the only back candidate: on the history avoid list → no injection
-		got, injected := ensureMuscleCoverage(selection, gaps, candidates, nil, false, nil, []string{"back-a"}, nil)
+		got, injected := ensureMuscleCoverage(selection, gaps, candidates, nil, false, nil, []string{"back-a"}, nil, nil)
 		if len(got.Exercises) != 1 || len(injected) != 0 {
 			t.Errorf("avoid-listed candidate injected: exercises=%d injected=%v", len(got.Exercises), injected)
 		}
 
 		// same with a contraindicated pattern covering the exercise name
-		got, injected = ensureMuscleCoverage(selection, gaps, candidates, nil, false, []string{"back a"}, nil, nil)
+		got, injected = ensureMuscleCoverage(selection, gaps, candidates, nil, false, []string{"back a"}, nil, nil, nil)
 		if len(got.Exercises) != 1 || len(injected) != 0 {
 			t.Errorf("contraindicated candidate injected: exercises=%d injected=%v", len(got.Exercises), injected)
 		}
@@ -102,7 +102,7 @@ func TestEnsureMuscleCoverage(t *testing.T) {
 		}
 		gaps := map[string]int{"chest": 0}
 		// exclusion does not demote chest-a: first safe candidate wins
-		got, injected := ensureMuscleCoverage(selection, gaps, candidates, nil, false, nil, nil, nil)
+		got, injected := ensureMuscleCoverage(selection, gaps, candidates, nil, false, nil, nil, nil, nil)
 		if len(got.Exercises) != 1 {
 			t.Fatalf("got %d exercises, want 1", len(got.Exercises))
 		}
@@ -122,7 +122,7 @@ func TestEnsureMuscleCoverage(t *testing.T) {
 			Exercises: []pipeline.SelectedExercise{{ExerciseID: "chest-a", Phase: "work"}},
 		}
 		gaps := map[string]int{"back": 0}
-		got, _ := ensureMuscleCoverage(selection, gaps, candidates, []string{"back-a"}, false, nil, nil, nil)
+		got, _ := ensureMuscleCoverage(selection, gaps, candidates, []string{"back-a"}, false, nil, nil, nil, nil)
 		if len(got.Exercises) != 1 {
 			t.Errorf("recent candidate should be skipped, got %d exercises", len(got.Exercises))
 		}
@@ -133,7 +133,7 @@ func TestEnsureMuscleCoverage(t *testing.T) {
 			Exercises: []pipeline.SelectedExercise{{ExerciseID: "chest-a", Phase: "work"}},
 		}
 		gaps := map[string]int{"back": 0}
-		got, injected := ensureMuscleCoverage(selection, gaps, candidates, nil, true, nil, nil, nil)
+		got, injected := ensureMuscleCoverage(selection, gaps, candidates, nil, true, nil, nil, nil, nil)
 		if len(got.Exercises) != 1 {
 			t.Errorf("got %d exercises, want 1", len(got.Exercises))
 		}
@@ -161,7 +161,7 @@ func TestEnsureTargetedMuscleCoverage(t *testing.T) {
 		got, injected := ensureTargetedMuscleCoverage(
 			selection, targeting, []string{"chest", "back", "core"},
 			candidates, nil, false, []string{"overhead-hanging"}, nil, 0,
-			nil)
+			nil, nil)
 		if injected["back"] != "bodyweight-row" {
 			t.Fatalf("injected = %v, want back -> bodyweight-row", injected)
 		}
@@ -187,7 +187,7 @@ func TestEnsureTargetedMuscleCoverage(t *testing.T) {
 		_, injected := ensureTargetedMuscleCoverage(
 			selection, targeting, []string{"chest", "back"},
 			candidates, nil, false, []string{"overhead-hanging"}, nil, 0,
-			nil)
+			nil, nil)
 		if len(injected) != 0 {
 			t.Errorf("injected = %v, want none", injected)
 		}
@@ -200,7 +200,7 @@ func TestEnsureTargetedMuscleCoverage(t *testing.T) {
 		_, injected := ensureTargetedMuscleCoverage(
 			selection, targeting, []string{"chest"},
 			candidates, nil, false, []string{"overhead-hanging"}, nil, 0,
-			nil)
+			nil, nil)
 		if len(injected) != 0 {
 			t.Errorf("injected = %v, want none", injected)
 		}
@@ -213,7 +213,7 @@ func TestEnsureTargetedMuscleCoverage(t *testing.T) {
 		_, injected := ensureTargetedMuscleCoverage(
 			selection, targeting, []string{"chest", "back"},
 			candidates, nil, false, []string{"overhead-hanging"}, []string{"bodyweight-row"}, 0,
-			nil)
+			nil, nil)
 		if len(injected) != 0 {
 			t.Errorf("injected = %v, want none", injected)
 		}
@@ -226,13 +226,13 @@ func TestEnsureTargetedMuscleCoverage(t *testing.T) {
 		if _, injected := ensureTargetedMuscleCoverage(
 			selection, targeting, []string{"chest", "back"},
 			candidates, nil, true, []string{"overhead-hanging"}, nil, 0,
-			nil); len(injected) != 0 {
+			nil, nil); len(injected) != 0 {
 			t.Errorf("explicit program injected = %v, want none", injected)
 		}
 		if _, injected := ensureTargetedMuscleCoverage(
 			selection, targeting, nil,
 			candidates, nil, false, []string{"overhead-hanging"}, nil, 0,
-			nil); len(injected) != 0 {
+			nil, nil); len(injected) != 0 {
 			t.Errorf("no-request injected = %v, want none", injected)
 		}
 	})
@@ -253,7 +253,7 @@ func TestEnsureTargetedMuscleCoverage(t *testing.T) {
 		_, injected := ensureTargetedMuscleCoverage(
 			selection, targeting, []string{"chest", "arms", "back"},
 			multi, nil, false, nil, nil, 0,
-			nil)
+			nil, nil)
 		if len(injected) != 1 || injected["back"] != "bodyweight-row" {
 			t.Errorf("injected = %v, want only back -> bodyweight-row", injected)
 		}
@@ -269,7 +269,7 @@ func TestEnsureTargetedMuscleCoverage(t *testing.T) {
 		got, injected := ensureTargetedMuscleCoverage(
 			selection, targeting, []string{"chest", "back", "core"},
 			candidates, nil, false, []string{"overhead-hanging"}, nil, 2,
-			nil)
+			nil, nil)
 		if len(injected) != 1 || injected["back"] != "bodyweight-row" {
 			t.Errorf("injected = %v, want only back -> bodyweight-row", injected)
 		}
@@ -281,7 +281,7 @@ func TestEnsureTargetedMuscleCoverage(t *testing.T) {
 		_, injected = ensureTargetedMuscleCoverage(
 			selection, targeting, []string{"chest", "back", "core"},
 			candidates, nil, false, []string{"overhead-hanging"}, nil, 1,
-			nil)
+			nil, nil)
 		if len(injected) != 0 {
 			t.Errorf("injected = %v, want none at a full band", injected)
 		}
@@ -310,7 +310,7 @@ func TestEnforceMuscleCoverage(t *testing.T) {
 
 	t.Run("no injected muscles leaves program untouched", func(t *testing.T) {
 		load := pipeline.LoadProgramming{Routines: []pipeline.ProgrammedRoutine{workRoutine("chest-a")}}
-		got := enforceMuscleCoverage(load, map[string]string{}, byID, modes)
+		got, _ := enforceMuscleCoverage(load, map[string]string{}, byID, modes, survivalGuard{})
 		if len(got.Routines[0].Blocks) != 1 {
 			t.Errorf("got %d blocks, want 1", len(got.Routines[0].Blocks))
 		}
@@ -319,7 +319,7 @@ func TestEnforceMuscleCoverage(t *testing.T) {
 	t.Run("dropped injected muscle is appended as work block", func(t *testing.T) {
 		load := pipeline.LoadProgramming{Routines: []pipeline.ProgrammedRoutine{workRoutine("chest-a")}}
 		injected := map[string]string{"legs": "legs-a"}
-		got := enforceMuscleCoverage(load, injected, byID, modes)
+		got, _ := enforceMuscleCoverage(load, injected, byID, modes, survivalGuard{})
 		blocks := got.Routines[0].Blocks
 		if len(blocks) != 2 {
 			t.Fatalf("got %d blocks, want 2", len(blocks))
@@ -337,7 +337,7 @@ func TestEnforceMuscleCoverage(t *testing.T) {
 	t.Run("muscle programmed with another exercise is left alone", func(t *testing.T) {
 		load := pipeline.LoadProgramming{Routines: []pipeline.ProgrammedRoutine{workRoutine("chest-b")}}
 		injected := map[string]string{"chest": "chest-a"}
-		got := enforceMuscleCoverage(load, injected, byID, modes)
+		got, _ := enforceMuscleCoverage(load, injected, byID, modes, survivalGuard{})
 		if len(got.Routines[0].Blocks) != 1 {
 			t.Errorf("got %d blocks, want 1 (chest already covered by chest-b)", len(got.Routines[0].Blocks))
 		}
@@ -351,7 +351,7 @@ func TestEnforceMuscleCoverage(t *testing.T) {
 			workRoutine("chest-a"),
 		}}
 		injected := map[string]string{"legs": "legs-a"}
-		got := enforceMuscleCoverage(load, injected, byID, modes)
+		got, _ := enforceMuscleCoverage(load, injected, byID, modes, survivalGuard{})
 		var workBlocks int
 		for _, r := range got.Routines {
 			if r.Type == "work" {
@@ -366,7 +366,7 @@ func TestEnforceMuscleCoverage(t *testing.T) {
 	t.Run("reps-mode exercise gets reps default", func(t *testing.T) {
 		load := pipeline.LoadProgramming{Routines: []pipeline.ProgrammedRoutine{workRoutine("chest-a")}}
 		injected := map[string]string{"back": "back-a"}
-		got := enforceMuscleCoverage(load, injected, byID, map[string]string{})
+		got, _ := enforceMuscleCoverage(load, injected, byID, map[string]string{}, survivalGuard{})
 		last := got.Routines[0].Blocks[1].Activities[0]
 		if last.Reps != 10 || last.Duration != 0 {
 			t.Errorf("got reps=%d duration=%d, want reps=10 duration=0", last.Reps, last.Duration)
@@ -465,7 +465,7 @@ func TestEnsureJevPrimaryCoverage(t *testing.T) {
 		selection := pipeline.ExerciseSelection{
 			Exercises: []pipeline.SelectedExercise{{ExerciseID: "push-up", Phase: "work"}},
 		}
-		got, injected := ensureJevPrimaryCoverage(selection, map[string]float64{"chest": 1.4}, candidates, nil, false, nil, nil, 0, nil, nil)
+		got, injected := ensureJevPrimaryCoverage(selection, map[string]float64{"chest": 1.4}, candidates, nil, false, nil, nil, 0, nil, nil, nil)
 		if len(got.Exercises) != 1 || len(injected) != 0 {
 			t.Errorf("exercises=%d injected=%v, want untouched", len(got.Exercises), injected)
 		}
@@ -475,7 +475,7 @@ func TestEnsureJevPrimaryCoverage(t *testing.T) {
 		selection := pipeline.ExerciseSelection{
 			Exercises: []pipeline.SelectedExercise{{ExerciseID: "pull-up", Phase: "work"}},
 		}
-		_, injected := ensureJevPrimaryCoverage(selection, map[string]float64{"back": 1.9}, candidates, nil, false, nil, nil, 0, nil, nil)
+		_, injected := ensureJevPrimaryCoverage(selection, map[string]float64{"back": 1.9}, candidates, nil, false, nil, nil, 0, nil, nil, nil)
 		if len(injected) != 0 {
 			t.Errorf("injected = %v, want none", injected)
 		}
@@ -493,7 +493,7 @@ func TestEnsureJevPrimaryCoverage(t *testing.T) {
 		}
 		got, injected := ensureJevPrimaryCoverage(selection,
 			map[string]float64{"back": 1.56, "chest": 1.45, "core": 1.63},
-			candidates, nil, false, nil, nil, 7, nil, nil)
+			candidates, nil, false, nil, nil, 7, nil, nil, nil)
 		if injected["back"] != "pull-up" {
 			t.Fatalf("injected = %v, want back -> pull-up", injected)
 		}
@@ -525,7 +525,7 @@ func TestEnsureJevPrimaryCoverage(t *testing.T) {
 		}
 		got, injected := ensureJevPrimaryCoverage(selection,
 			map[string]float64{"chest": 1.63, "legs": 1.55},
-			candidates, nil, false, nil, nil, 5, nil, nil)
+			candidates, nil, false, nil, nil, 5, nil, nil, nil)
 		if injected["legs"] != "air-squat" {
 			t.Fatalf("injected = %v, want legs -> air-squat", injected)
 		}
@@ -564,7 +564,7 @@ func TestEnsureJevPrimaryCoverage(t *testing.T) {
 		}
 		_, injected := ensureJevPrimaryCoverage(selection,
 			map[string]float64{"back": 1.8, "chest": 1.7, "legs": 1.55},
-			candidates, nil, false, nil, nil, 2, nil, nil)
+			candidates, nil, false, nil, nil, 2, nil, nil, nil)
 		if len(injected) != 0 {
 			t.Errorf("injected = %v, want none: no safe swap exists", injected)
 		}
@@ -578,7 +578,7 @@ func TestEnsureJevPrimaryCoverage(t *testing.T) {
 		}
 		_, injected := ensureJevPrimaryCoverage(selection,
 			map[string]float64{"legs": 1.55, "back": 1.9},
-			candidates, nil, false, nil, nil, 2, nil, nil)
+			candidates, nil, false, nil, nil, 2, nil, nil, nil)
 		if len(injected) != 1 || injected["back"] != "pull-up" {
 			t.Errorf("injected = %v, want only back -> pull-up", injected)
 		}
@@ -591,22 +591,22 @@ func TestEnsureJevPrimaryCoverage(t *testing.T) {
 		scores := map[string]float64{"back": 1.9}
 		// pull-up is the first back candidate; inverted-row the second.
 		// avoid-listing pull-up must fall through to inverted-row.
-		_, injected := ensureJevPrimaryCoverage(selection, scores, candidates, nil, false, nil, []string{"pull-up"}, 0, nil, nil)
+		_, injected := ensureJevPrimaryCoverage(selection, scores, candidates, nil, false, nil, []string{"pull-up"}, 0, nil, nil, nil)
 		if injected["back"] != "inverted-row" {
 			t.Errorf("injected = %v, want back -> inverted-row", injected)
 		}
 		// all three back candidates avoided: no injection.
-		_, injected = ensureJevPrimaryCoverage(selection, scores, candidates, nil, false, nil, []string{"pull-up", "inverted-row", "barbell-deadlift"}, 0, nil, nil)
+		_, injected = ensureJevPrimaryCoverage(selection, scores, candidates, nil, false, nil, []string{"pull-up", "inverted-row", "barbell-deadlift"}, 0, nil, nil, nil)
 		if len(injected) != 0 {
 			t.Errorf("injected = %v, want none", injected)
 		}
 		// all three back candidates recent: no injection.
-		_, injected = ensureJevPrimaryCoverage(selection, scores, candidates, []string{"pull-up", "inverted-row", "barbell-deadlift"}, false, nil, nil, 0, nil, nil)
+		_, injected = ensureJevPrimaryCoverage(selection, scores, candidates, []string{"pull-up", "inverted-row", "barbell-deadlift"}, false, nil, nil, 0, nil, nil, nil)
 		if len(injected) != 0 {
 			t.Errorf("injected = %v, want none", injected)
 		}
 		// all three back candidates contraindicated: no injection.
-		_, injected = ensureJevPrimaryCoverage(selection, scores, candidates, nil, false, []string{"spinal-loading"}, nil, 0, nil, nil)
+		_, injected = ensureJevPrimaryCoverage(selection, scores, candidates, nil, false, []string{"spinal-loading"}, nil, 0, nil, nil, nil)
 		if len(injected) != 0 {
 			t.Errorf("injected = %v, want none", injected)
 		}
@@ -617,7 +617,7 @@ func TestEnsureJevPrimaryCoverage(t *testing.T) {
 			Exercises: []pipeline.SelectedExercise{{ExerciseID: "push-up", Phase: "work"}},
 		}
 		got, injected := ensureJevPrimaryCoverage(selection,
-			map[string]float64{"back": 1.9}, candidates, nil, true, nil, nil, 0, nil, nil)
+			map[string]float64{"back": 1.9}, candidates, nil, true, nil, nil, 0, nil, nil, nil)
 		if len(got.Exercises) != 1 || len(injected) != 0 {
 			t.Errorf("exercises=%d injected=%v, want untouched", len(got.Exercises), injected)
 		}

@@ -430,7 +430,12 @@ type ExerciseSelection struct {
 	// R6), recorded in the selection step so copy and judge read
 	// the same record. No applied effect, no line.
 	FeedbackReasons []DecisionReason `json:"feedback_reasons,omitempty"`
-	FactIDs         []string         `json:"fact_ids,omitempty"`
+	// Survivals are the load-time survival appends (cycle 050):
+	// every deterministic block restored after load programming,
+	// and every append refused with its named reason. No append
+	// and no refusal is silent.
+	Survivals []SurvivalRecord `json:"survivals,omitempty"`
+	FactIDs   []string         `json:"fact_ids,omitempty"`
 }
 
 // ReservationRecord is one coverage slot booked before selection
@@ -460,6 +465,18 @@ type CompensationRecord struct {
 	ExerciseID        string `json:"exercise_id,omitempty"`
 	Pattern           string `json:"pattern,omitempty"`
 	Note              string `json:"note,omitempty"`
+}
+
+// SurvivalRecord is one load-time survival decision (cycle 050):
+// a deterministic append that restored a booked exercise after
+// load programming, or a refused append. A refusal names why the
+// append would have served an invalid or contraindicated
+// activity, so the coverage loss is recorded, never silent.
+type SurvivalRecord struct {
+	Muscle     string `json:"muscle,omitempty"`
+	ExerciseID string `json:"exercise_id"`
+	Kind       string `json:"kind"` // appended, unfilled
+	Note       string `json:"note,omitempty"`
 }
 
 // ProgrammedActivity is a fully specified activity from the load programming node.
