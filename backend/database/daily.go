@@ -16,6 +16,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/rs/zerolog/log"
+	"github.com/streambinder/vigor/clock"
 	"gorm.io/gorm"
 )
 
@@ -51,7 +52,7 @@ func tableName(db *gorm.DB, table string) (string, error) {
 func dayDate(at time.Time, loc *time.Location) time.Time {
 	day, err := time.ParseInLocation("2006-01-02", at.In(loc).Format("2006-01-02"), time.UTC)
 	if err != nil {
-		return time.Now().UTC().Truncate(24 * time.Hour)
+		return clock.Now().UTC().Truncate(24 * time.Hour)
 	}
 	return day
 }
@@ -105,7 +106,7 @@ func maintain(db *gorm.DB, table string) {
 		return
 	}
 	for i := -1; i <= 1; i++ {
-		day := utcDay(time.Now()).AddDate(0, 0, i)
+		day := utcDay(clock.Now()).AddDate(0, 0, i)
 		name := partitionName(table, day)
 		stmt := fmt.Sprintf(`CREATE TABLE IF NOT EXISTS daily.%s PARTITION OF daily.%s FOR VALUES FROM ('%s') TO ('%s')`,
 			name, table, day.Format("2006-01-02"), day.AddDate(0, 0, 1).Format("2006-01-02"))
@@ -114,7 +115,7 @@ func maintain(db *gorm.DB, table string) {
 		}
 	}
 
-	cutoff := utcDay(time.Now().AddDate(0, 0, -retentionDays))
+	cutoff := utcDay(clock.Now().AddDate(0, 0, -retentionDays))
 	var partitions []string
 	if err := db.Raw(fmt.Sprintf(`SELECT inhrelid::regclass::text
 			FROM pg_inherits
@@ -187,7 +188,7 @@ func DailySave(table string, userID uuid.UUID, at time.Time, loc *time.Location,
 		VALUES (?, ?, ?, ?)
 		ON CONFLICT (user_id, day) DO UPDATE SET payload = EXCLUDED.payload, updated_at = EXCLUDED.updated_at`,
 		name)
-	if err := DB.Exec(stmt, userID, dayDate(at, loc).Format("2006-01-02"), string(raw), time.Now().UTC()).Error; err != nil {
+	if err := DB.Exec(stmt, userID, dayDate(at, loc).Format("2006-01-02"), string(raw), clock.Now().UTC()).Error; err != nil {
 		return fmt.Errorf("daily %s save: %w", table, err)
 	}
 	return nil

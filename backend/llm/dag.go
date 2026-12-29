@@ -16,6 +16,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/rs/zerolog/log"
+	"github.com/streambinder/vigor/clock"
 	"github.com/streambinder/vigor/dm"
 	dmprompt "github.com/streambinder/vigor/dm/prompt"
 	"github.com/streambinder/vigor/llm/pipeline"
@@ -543,7 +544,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		weeklySeries := feedback.weeklySeries
 		if weeklySeries == nil {
 			weeklySeries = weeklyFractionalSeries(req.RecentTrainings,
-				recentCatalogOrPool(req), req.RecentFeedback, time.Now())
+				recentCatalogOrPool(req), req.RecentFeedback, clock.Now())
 		}
 		reservationPlan = planReservation(reservationInput{
 			targeting:       targetingResult,

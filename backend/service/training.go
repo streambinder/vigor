@@ -12,6 +12,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/rs/zerolog/log"
+	"github.com/streambinder/vigor/clock"
 	"github.com/streambinder/vigor/database"
 	"github.com/streambinder/vigor/event"
 	"github.com/streambinder/vigor/llm"
@@ -569,7 +570,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			JOIN routines r ON r.id = b.routine_id
 			JOIN trainings t ON t.id = r.training_id
 			WHERE t.user_id = ? AND t.completed_at > ? AND t.completed_at IS NOT NULL
-		`, requestorProfile.UserID, time.Now().Add(-time.Hour*24*recentTrainingDays)).Scan(&recentActivityRows)
+		`, requestorProfile.UserID, clock.Now().Add(-time.Hour*24*recentTrainingDays)).Scan(&recentActivityRows)
 		for _, row := range recentActivityRows {
 			recentExerciseIDs = append(recentExerciseIDs, row.ExerciseID)
 		}
@@ -580,7 +581,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		// against re-proposing what the user just declined.
 		recentExerciseIDs = append(recentExerciseIDs,
 			recentPerformedExerciseIDs(requestorProfile.UserID,
-				time.Now().Add(-time.Hour*24*recentTrainingDays))...)
+				clock.Now().Add(-time.Hour*24*recentTrainingDays))...)
 		// A removed duplicate done recently excludes its survivor
 		// (cycle 029 merge map), or the same movement re-enters
 		// the pool under the surviving name.
@@ -733,7 +734,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		Preload("Routines", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
 		Preload("Routines.Blocks", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
 		Preload("Routines.Blocks.Activities", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
-		Where("user_id = ? and completed_at > ?", requestorProfile.UserID, time.Now().Add(-time.Hour*24*recentTrainingDays)).
+		Where("user_id = ? and completed_at > ?", requestorProfile.UserID, clock.Now().Add(-time.Hour*24*recentTrainingDays)).
 		Order("completed_at desc").
 		Limit(recentTrainingMaxResults).
 		Find(&recentTrainings).Error; err != nil {
@@ -1521,7 +1522,7 @@ func CompleteTraining(userID uuid.UUID, trainingID string, quality *bool, qualit
 		return nil, err
 	}
 
-	now := time.Now().UTC()
+	now := clock.Now().UTC()
 	training.CompletedAt = &now
 	training.CompletedIn = completedIn
 

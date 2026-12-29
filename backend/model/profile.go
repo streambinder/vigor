@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/streambinder/vigor/clock"
 	"gorm.io/datatypes"
 )
 
@@ -50,7 +51,7 @@ type Injury struct {
 
 // Age calculates the user's current age from their birthdate.
 func (p *Profile) Age() int {
-	now := time.Now()
+	now := clock.Now()
 	years := now.Year() - p.Birthdate.Year()
 	if now.YearDay() < p.Birthdate.YearDay() {
 		years--

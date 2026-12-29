@@ -1,0 +1,296 @@
+// Package oracle measures hard invariants of one served training and its
+// execution: duration against the request, unmixed work type, equipment
+// servability, warmup and cooldown presence, favorite retention, muscle
+// set counts, challenge rates and readiness coherence with latent
+// fatigue. It is deterministic and uses no model.
+package oracle
+
+import (
+	"fmt"
+	"math"
+	"strings"
+
+	"github.com/streambinder/vigor/lifecycle/athlete"
+	"github.com/streambinder/vigor/lifecycle/profiles"
+)
+
+// Input is everything the oracle judges about one served training.
+type Input struct {
+	Profile            profiles.Profile
+	RequestedDuration  int
+	RequestedType      string
+	SkipWarmupCooldown bool
+	GymEquipment       []string
+	Activities         []athlete.Activity
+	Execution          athlete.Execution
+	LatentFatigue      [7]float64
+	Readiness          *int
+}
+
+// Result holds the anomalies found, in check order, and the measured
+// metrics. Metric keys are stable snake_case names.
+type Result struct {
+	Anomalies []string
+	Metrics   map[string]float64
+}
+
+// Evaluate runs every invariant check over one served training.
+func Evaluate(in Input) Result {
+	res := Result{Anomalies: []string{}, Metrics: map[string]float64{}}
+	work := []athlete.Activity{}
+	hasWarmup, hasCooldown := false, false
+	servedSec := 0.0
+	for _, act := range in.Activities {
+		servedSec += activitySeconds(act)
+		switch strings.ToLower(act.Phase) {
+		case "warmup":
+			hasWarmup = true
+		case "cooldown":
+			hasCooldown = true
+		default:
+			work = append(work, act)
+		}
+	}
+	res.Metrics["activities"] = float64(len(in.Activities))
+	res.Metrics["work_activities"] = float64(len(work))
+	if len(in.Activities) == 0 {
+		res.Anomalies = append(res.Anomalies, "no_activities")
+	}
+	if len(work) == 0 && len(in.Activities) > 0 {
+		res.Anomalies = append(res.Anomalies, "no_work_activities")
+	}
+	checkDuration(in, servedSec/60, &res)
+	checkTypes(in, work, &res)
+	checkEquipment(in, &res)
+	checkPhases(in, hasWarmup, hasCooldown, &res)
+	checkFavorites(in, work, &res)
+	checkMuscles(work, &res)
+	checkExecution(in, &res)
+	checkReadiness(in, &res)
+	return res
+}
+
+// checkDuration compares the served duration estimate with the requested
+// band: plus or minus twenty percent, at least five minutes.
+func checkDuration(in Input, servedMin float64, res *Result) {
+	res.Metrics["duration_min"] = round2(servedMin)
+	if in.RequestedDuration <= 0 {
+		return
+	}
+	res.Metrics["duration_ratio"] = round2(servedMin / float64(in.RequestedDuration))
+	band := max(5, float64(in.RequestedDuration)*0.2)
+	if math.Abs(servedMin-float64(in.RequestedDuration)) > band {
+		res.Anomalies = append(res.Anomalies, fmt.Sprintf(
+			"duration_out_of_band: served %.0fmin vs requested %dmin",
+			servedMin, in.RequestedDuration))
+	}
+}
+
+// checkTypes enforces unmixed work type: every work activity carries the
+// requested type, or a single shared type when none was requested.
+func checkTypes(in Input, work []athlete.Activity, res *Result) {
+	types := map[string]bool{}
+	for _, act := range work {
+		if act.Type != "" {
+			types[act.Type] = true
+		}
+	}
+	res.Metrics["work_type_count"] = float64(len(types))
+	if in.RequestedType != "" {
+		for _, act := range work {
+			if act.Type != "" && act.Type != in.RequestedType {
+				res.Anomalies = append(res.Anomalies, fmt.Sprintf(
+					"work_type_mismatch: %s is %s, requested %s",
+					act.ExerciseID, act.Type, in.RequestedType))
+			}
+		}
+		return
+	}
+	if len(types) > 1 {
+		res.Anomalies = append(res.Anomalies, fmt.Sprintf(
+			"mixed_work_type: %d types in one session", len(types)))
+	}
+}
+
+// checkEquipment enforces that every required equipment item is present
+// in the gym. An empty gym list serves only equipment-free activities.
+func checkEquipment(in Input, res *Result) {
+	available := map[string]bool{}
+	for _, equipment := range in.GymEquipment {
+		available[equipment] = true
+	}
+	unservable := 0
+	for _, act := range in.Activities {
+		for _, equipment := range act.Equipment {
+			if !available[equipment] {
+				unservable++
+				res.Anomalies = append(res.Anomalies, fmt.Sprintf(
+					"unservable_equipment: %s needs %s", act.ExerciseID, equipment))
+			}
+		}
+	}
+	res.Metrics["unservable_count"] = float64(unservable)
+}
+
+// checkPhases enforces warmup and cooldown presence against the skip
+// preference.
+func checkPhases(in Input, hasWarmup, hasCooldown bool, res *Result) {
+	res.Metrics["has_warmup"] = boolFloat(hasWarmup)
+	res.Metrics["has_cooldown"] = boolFloat(hasCooldown)
+	if in.SkipWarmupCooldown {
+		if hasWarmup || hasCooldown {
+			res.Anomalies = append(res.Anomalies, "warmup_cooldown_present_despite_skip")
+		}
+		return
+	}
+	if !hasWarmup {
+		res.Anomalies = append(res.Anomalies, "missing_warmup")
+	}
+	if !hasCooldown {
+		res.Anomalies = append(res.Anomalies, "missing_cooldown")
+	}
+}
+
+// checkFavorites measures favorite retention: the share of work activities
+// that are profile favorites, and flags a single exercise monopolising
+// the session.
+func checkFavorites(in Input, work []athlete.Activity, res *Result) {
+	favorites := map[string]bool{}
+	for _, id := range in.Profile.FavoriteExercises {
+		favorites[id] = true
+	}
+	retained := 0
+	counts := map[string]int{}
+	maxCount := 0
+	for _, act := range work {
+		if favorites[act.ExerciseID] {
+			retained++
+		}
+		counts[act.ExerciseID]++
+		maxCount = max(maxCount, counts[act.ExerciseID])
+	}
+	if len(work) > 0 {
+		res.Metrics["favorite_retention_rate"] = round2(float64(retained) / float64(len(work)))
+		res.Metrics["max_exercise_share"] = round2(float64(maxCount) / float64(len(work)))
+	}
+	if len(work) >= 4 && float64(maxCount)/float64(len(work)) > 0.5 {
+		res.Anomalies = append(res.Anomalies, "favorite_monopoly: one exercise over half the work")
+	}
+}
+
+// checkMuscles counts primary sets per canonical muscle, coverage and
+// imbalance.
+func checkMuscles(work []athlete.Activity, res *Result) {
+	sets := map[string]float64{}
+	total := 0.0
+	for _, act := range work {
+		n := float64(max(act.Sets, 1))
+		for _, muscle := range act.PrimaryMuscles {
+			sets[muscle] += n
+			total += n
+		}
+	}
+	covered := 0
+	maxShare := 0.0
+	for _, muscle := range profiles.Muscles {
+		res.Metrics["sets_"+muscle] = sets[muscle]
+		if sets[muscle] > 0 {
+			covered++
+		}
+		if total > 0 {
+			maxShare = max(maxShare, sets[muscle]/total)
+		}
+	}
+	res.Metrics["total_primary_sets"] = total
+	res.Metrics["muscle_coverage"] = round2(float64(covered) / float64(len(profiles.Muscles)))
+	res.Metrics["max_muscle_share"] = round2(maxShare)
+	if total >= 6 && maxShare > 0.6 {
+		res.Anomalies = append(res.Anomalies, "muscle_imbalance: one muscle over 60% of primary sets")
+	}
+}
+
+// checkExecution measures challenge rates, skipped actuals, joint pain
+// and abandonment from the execution record.
+func checkExecution(in Input, res *Result) {
+	exec := in.Execution
+	res.Metrics["demand_ratio"] = round2(exec.DemandRatio)
+	res.Metrics["abandoned"] = boolFloat(exec.Abandoned)
+	res.Metrics["quality"] = boolFloat(exec.Quality)
+	res.Metrics["joint_pain_count"] = float64(len(exec.JointPain))
+	skipped := 0
+	for _, actual := range exec.Actuals {
+		if actual.Skipped {
+			skipped++
+		}
+	}
+	if len(exec.Actuals) > 0 {
+		res.Metrics["skipped_rate"] = round2(float64(skipped) / float64(len(exec.Actuals)))
+	}
+	if len(exec.MuscleChallenge) == 0 {
+		return
+	}
+	hard, tooHard, easy := 0, 0, 0
+	for _, rating := range exec.MuscleChallenge {
+		switch {
+		case rating >= 2:
+			tooHard++
+			hard++
+		case rating == 1:
+			hard++
+		case rating <= -1:
+			easy++
+		}
+	}
+	n := float64(len(exec.MuscleChallenge))
+	res.Metrics["challenge_rate"] = round2(float64(hard) / n)
+	res.Metrics["too_hard_rate"] = round2(float64(tooHard) / n)
+	res.Metrics["easy_rate"] = round2(float64(easy) / n)
+	if float64(tooHard)/n > 0.5 {
+		res.Anomalies = append(res.Anomalies, "over_challenge: most muscles rated too hard")
+	}
+	if n >= 2 && float64(easy)/n > 0.75 {
+		res.Anomalies = append(res.Anomalies, "under_challenge: most muscles rated easy")
+	}
+}
+
+// checkReadiness compares reported readiness with latent fatigue: a
+// coherent readiness sits near 100 minus mean fatigue.
+func checkReadiness(in Input, res *Result) {
+	sum, peak := 0.0, 0.0
+	for _, fatigue := range in.LatentFatigue {
+		sum += fatigue
+		peak = max(peak, fatigue)
+	}
+	avg := sum / float64(len(in.LatentFatigue))
+	res.Metrics["latent_fatigue_avg"] = round2(avg)
+	res.Metrics["latent_fatigue_max"] = round2(peak)
+	if in.Readiness == nil {
+		return
+	}
+	res.Metrics["readiness"] = float64(*in.Readiness)
+	expected := 100 - avg
+	if math.Abs(float64(*in.Readiness)-expected) > 35 {
+		res.Anomalies = append(res.Anomalies, fmt.Sprintf(
+			"readiness_incoherent: readiness %d vs latent fatigue %.0f",
+			*in.Readiness, avg))
+	}
+}
+
+// activitySeconds estimates the served duration of one activity: sets of
+// work plus rests, repetitions at three seconds each.
+func activitySeconds(act athlete.Activity) float64 {
+	work := float64(act.DurationSec)
+	if work <= 0 {
+		work = float64(max(act.Reps, 1)) * 3
+	}
+	return float64(max(act.Sets, 1)) * (work + float64(max(act.RestSec, 0)))
+}
+
+func boolFloat(b bool) float64 {
+	if b {
+		return 1
+	}
+	return 0
+}
+
+func round2(v float64) float64 { return math.Round(v*100) / 100 }

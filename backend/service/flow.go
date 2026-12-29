@@ -10,6 +10,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/lib/pq"
 	"github.com/rs/zerolog/log"
+	"github.com/streambinder/vigor/clock"
 	"github.com/streambinder/vigor/database"
 	"github.com/streambinder/vigor/llm"
 	"github.com/streambinder/vigor/llm/pipeline"
@@ -63,7 +64,7 @@ func GenerateFlow(ctx context.Context, userID uuid.UUID, duration int, muscles [
 	if len(targetMuscles) == 0 {
 		var recentTraining model.Training
 		err := database.DB.
-			Where("user_id = ? AND completed_at > ?", userID, time.Now().Add(-time.Hour*recentTrainingForFlowHr)).
+			Where("user_id = ? AND completed_at > ?", userID, clock.Now().Add(-time.Hour*recentTrainingForFlowHr)).
 			Order("completed_at desc").
 			First(&recentTraining).Error
 		if err == nil && len(recentTraining.Muscles) > 0 {
@@ -375,7 +376,7 @@ func CompleteFlowSession(userID uuid.UUID, sessionID string) (*model.FlowSession
 		return nil, err
 	}
 
-	now := time.Now()
+	now := clock.Now()
 	session.CompletedAt = &now
 	if err := database.DB.Save(&session).Error; err != nil {
 		return nil, err
@@ -408,7 +409,7 @@ func loadFlowHistory(userID uuid.UUID) (
 		Preload("Routines", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
 		Preload("Routines.Blocks", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
 		Preload("Routines.Blocks.Activities", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
-		Where("user_id = ? and completed_at > ?", userID, time.Now().Add(-time.Hour*24*recentTrainingDays)).
+		Where("user_id = ? and completed_at > ?", userID, clock.Now().Add(-time.Hour*24*recentTrainingDays)).
 		Order("completed_at desc").
 		Limit(recentTrainingMaxResults).
 		Find(&recentTrainings).Error; err != nil {

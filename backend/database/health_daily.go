@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/rs/zerolog/log"
+	"github.com/streambinder/vigor/clock"
 	"github.com/streambinder/vigor/model"
 	"gorm.io/gorm"
 )
@@ -91,7 +92,7 @@ func MaintainHealthDaily(db *gorm.DB, tableName string) {
 		return
 	}
 
-	today := utcDay(time.Now())
+	today := utcDay(clock.Now())
 	for i := -table.retentionDays; i <= 1; i++ {
 		day := today.AddDate(0, 0, i)
 		name := healthPartitionName(table.name, day)

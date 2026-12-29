@@ -26,6 +26,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/streambinder/vigor/clock"
 	"github.com/streambinder/vigor/llm/pipeline"
 	"github.com/streambinder/vigor/model"
 )
@@ -186,7 +187,7 @@ func deriveMuscleFeedback(req TrainingGenerationRequest, resolution elementResol
 		if req.HealthSnapshot != nil {
 			external = req.HealthSnapshot.ExternalWorkouts
 		}
-		now := time.Now()
+		now := clock.Now()
 		fb.loadState = model.DeriveLoadState(now, req.RecentTrainings,
 			req.RecentFeedback, req.RecentHR, catalog, external)
 		fb.weeklySeries = weeklyFractionalSeries(req.RecentTrainings,

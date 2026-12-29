@@ -10,6 +10,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/rs/zerolog/log"
 
+	"github.com/streambinder/vigor/clock"
 	"github.com/streambinder/vigor/database"
 	"github.com/streambinder/vigor/llm"
 	"github.com/streambinder/vigor/model"
@@ -49,7 +50,7 @@ func loadReadinessSnapshot(userID uuid.UUID, now time.Time, loc *time.Location) 
 // 404: the app hides the hint rather than showing an invented one).
 // force recomputes the probe and overwrites the stored value for the day.
 func GetReadinessToday(userID uuid.UUID, loc *time.Location, force bool) (*model.ReadinessResponse, error) {
-	now := time.Now().UTC()
+	now := clock.Now().UTC()
 	today := now.In(loc).Format("2006-01-02")
 	key := userID.String() + "|" + today
 

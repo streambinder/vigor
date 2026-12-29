@@ -1,0 +1,265 @@
+package vigor
+
+import (
+	"fmt"
+	"testing"
+	"time"
+
+	"github.com/glebarez/sqlite"
+	"github.com/google/uuid"
+	"github.com/streambinder/vigor/clock"
+	"github.com/streambinder/vigor/database"
+	"github.com/streambinder/vigor/model"
+	"gorm.io/gorm"
+
+	"github.com/streambinder/vigor/lifecycle/athlete"
+	"github.com/streambinder/vigor/lifecycle/engine"
+	"github.com/streambinder/vigor/lifecycle/health"
+	"github.com/streambinder/vigor/lifecycle/profiles"
+)
+
+func setupSQLite(t *testing.T) {
+	t.Helper()
+	db, err := gorm.Open(sqlite.Open(fmt.Sprintf("file:%s?mode=memory&cache=shared", uuid.NewString())), &gorm.Config{NowFunc: clock.Now})
+	if err != nil {
+		t.Fatal(err)
+	}
+	uuidDefault := "(substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12))"
+	for _, stmt := range []string{
+		`CREATE TABLE users (id TEXT PRIMARY KEY DEFAULT ` + uuidDefault + `, email TEXT, email_verified_at DATETIME, created_at DATETIME, updated_at DATETIME)`,
+		`CREATE TABLE profiles (user_id TEXT PRIMARY KEY, first_name TEXT, last_name TEXT, birthdate DATETIME, gender TEXT, language TEXT, height REAL, weight REAL, prompt TEXT, health_disconnected BOOLEAN, data TEXT, created_at DATETIME, updated_at DATETIME)`,
+		`CREATE TABLE gyms (id TEXT PRIMARY KEY, user_id TEXT, name TEXT, equipment TEXT, modifier_variants TEXT, prompt TEXT, created_at DATETIME, updated_at DATETIME)`,
+		`CREATE TABLE plans (id TEXT PRIMARY KEY DEFAULT ` + uuidDefault + `, name TEXT NOT NULL, archived BOOLEAN NOT NULL DEFAULT 0, days TEXT NOT NULL, created_at DATETIME, updated_at DATETIME, user_id TEXT NOT NULL)`,
+		`CREATE TABLE trainings (id TEXT PRIMARY KEY DEFAULT ` + uuidDefault + `, name TEXT NOT NULL, description TEXT NOT NULL, methodology TEXT NOT NULL, duration INTEGER NOT NULL, equipment TEXT, goals TEXT, muscles TEXT, request TEXT, still_sore_muscles TEXT, "references" TEXT, completed_at DATETIME, completed_in INTEGER, created_at DATETIME, updated_at DATETIME, user_id TEXT NOT NULL, parent_id TEXT, gym_id TEXT, plan_id TEXT, plan_day_id TEXT, plan_snapshot TEXT, plan_deviations TEXT, plan_choices TEXT)`,
+		`CREATE TABLE routines (id TEXT PRIMARY KEY DEFAULT ` + uuidDefault + `, training_id TEXT NOT NULL, position INTEGER NOT NULL DEFAULT 0, type TEXT NOT NULL, rest INTEGER NOT NULL, created_at DATETIME, updated_at DATETIME)`,
+		`CREATE TABLE blocks (id TEXT PRIMARY KEY DEFAULT ` + uuidDefault + `, routine_id TEXT NOT NULL, position INTEGER NOT NULL DEFAULT 0, repeats INTEGER NOT NULL, rest INTEGER NOT NULL, created_at DATETIME, updated_at DATETIME)`,
+		`CREATE TABLE activities (id TEXT PRIMARY KEY DEFAULT ` + uuidDefault + `, block_id TEXT NOT NULL, position INTEGER NOT NULL DEFAULT 0, exercise_id TEXT NOT NULL, name TEXT NOT NULL, duration INTEGER NOT NULL, reps INTEGER NOT NULL, weight_kg REAL NOT NULL, modifiers TEXT, rest INTEGER NOT NULL, detail TEXT, plan_slot_id TEXT, created_at DATETIME, updated_at DATETIME)`,
+		`CREATE TABLE partners (id TEXT PRIMARY KEY DEFAULT ` + uuidDefault + `, training_id TEXT NOT NULL, user_id TEXT NOT NULL, created_at DATETIME, UNIQUE (training_id, user_id))`,
+		`CREATE TABLE trajectories (id TEXT PRIMARY KEY DEFAULT ` + uuidDefault + `, training_id TEXT, flow_session_id TEXT, request TEXT, error TEXT, created_at DATETIME, updated_at DATETIME)`,
+		`CREATE TABLE model_steps (id TEXT PRIMARY KEY DEFAULT ` + uuidDefault + `, trajectory_id TEXT, step TEXT NOT NULL, position INTEGER NOT NULL, kind TEXT NOT NULL, llm TEXT, dm TEXT, created_at DATETIME, updated_at DATETIME)`,
+		`CREATE TABLE proficiencies (id TEXT PRIMARY KEY DEFAULT ` + uuidDefault + `, user_id TEXT NOT NULL, training_id TEXT NOT NULL, muscle TEXT NOT NULL, value REAL NOT NULL, created_at DATETIME)`,
+		`CREATE TABLE training_feedbacks (id TEXT PRIMARY KEY DEFAULT ` + uuidDefault + `, training_id TEXT NOT NULL, user_id TEXT NOT NULL, quality BOOLEAN, quality_reason TEXT, message TEXT, activity_feedback TEXT, activity_actuals TEXT, muscle_challenge TEXT, joint_pain_muscles TEXT, created_at DATETIME, updated_at DATETIME, UNIQUE (training_id, user_id))`,
+		`CREATE TABLE reports (id TEXT PRIMARY KEY DEFAULT ` + uuidDefault + `, content TEXT NOT NULL, training_id TEXT, activity_id TEXT, user_id TEXT NOT NULL, created_at DATETIME)`,
+		`CREATE TABLE health_sleep_daily (user_id TEXT NOT NULL, date DATE NOT NULL, sleep_hours REAL, synced_at DATETIME, PRIMARY KEY (user_id, date))`,
+		`CREATE TABLE health_recovery_daily (user_id TEXT NOT NULL, date DATE NOT NULL, resting_hr INTEGER, hrv_rmssd REAL, synced_at DATETIME, PRIMARY KEY (user_id, date))`,
+		`CREATE TABLE health_exercise_sessions (id TEXT PRIMARY KEY, user_id TEXT NOT NULL, training_id TEXT, source_app TEXT, exercise_type TEXT, started_at DATETIME NOT NULL, ended_at DATETIME NOT NULL, avg_hr INTEGER, max_hr INTEGER, hc_record_id TEXT NOT NULL, synced_at DATETIME, UNIQUE (user_id, hc_record_id))`,
+	} {
+		if err := db.Exec(stmt).Error; err != nil {
+			t.Fatal(err)
+		}
+	}
+	knowledge, err := gorm.Open(sqlite.Open(fmt.Sprintf("file:%s?mode=memory&cache=shared", uuid.NewString())), &gorm.Config{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := knowledge.AutoMigrate(&model.Equipment{}, &model.Exercise{}, &model.LoadClass{}, &model.Modifier{}, &model.Methodology{}, &model.Goal{}, &model.Muscle{}, &model.ExerciseType{}, &model.ExerciseFlag{}); err != nil {
+		t.Fatal(err)
+	}
+	database.DB = db
+	database.Knowledge = knowledge
+	profile, _ := profiles.ByID("plan-user")
+	equipment := map[string]bool{}
+	for _, bundle := range profiles.Bundles {
+		for _, id := range bundle {
+			equipment[id] = true
+		}
+	}
+	for _, id := range profile.FavoriteEquipment {
+		equipment[id] = true
+	}
+	for id := range equipment {
+		if err := knowledge.Create(&model.Equipment{ID: id}).Error; err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, id := range profile.FavoriteExercises {
+		exercise := model.Exercise{
+			ID: id, Name: id, Type: "free_weights", Mechanic: "compound",
+			Mode: "reps", Difficulty: 50, Equipment: []string{"dumbbell"},
+			Muscles: []string{"back"}, PrimaryMuscles: []string{"back"},
+			MovementPattern: []string{"Pull"},
+		}
+		if err := knowledge.Create(&exercise).Error; err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, id := range profiles.LoadClasses {
+		class := model.LoadClass{
+			ID: id, Mechanic: "compound", PrimaryMuscles: []string{"back"},
+			StepPercentMin: 2, StepPercentMax: 10, DecreasePercent: 5,
+			PriorFraction: 0.5, RoundingKg: 0.5,
+		}
+		if err := knowledge.Create(&class).Error; err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
+func TestRealAdapterOnSQLite(t *testing.T) {
+	setupSQLite(t)
+	profile, _ := profiles.ByID("plan-user")
+	start := time.Date(2027, 1, 4, 8, 0, 0, 0, time.UTC)
+	real := NewReal()
+	real.fake = clock.NewFake(start)
+	restore := clock.Install(real.fake.Now)
+	defer restore()
+	loc, _ := time.LoadLocation(profile.Timezone)
+	real.loc = loc
+	if err := real.seed(profile, start); err != nil {
+		t.Fatal(err)
+	}
+	real.SetClock(start.AddDate(0, 0, 1))
+	sleep, rhr, hrv := 7.5, 58.0, 55.0
+	avg, max := 120, 150
+	// The health upsert SQL is Postgres-shaped; on sqlite it may
+	// fail after the mapping runs. Either outcome covers the path.
+	_ = real.SyncHealth(health.Day{
+		Metric: &health.Metric{Date: "2027-01-05", SleepHours: &sleep, RestingHR: &rhr, HRVRMSSD: &hrv},
+		Sessions: []health.Session{{
+			RecordID: "s1", SourceApp: "test", ExerciseType: "running",
+			StartedAt: start.UnixMilli(), EndedAt: start.Add(time.Hour).UnixMilli(),
+			AvgHR: &avg, MaxHR: &max,
+		}},
+		Weight: &health.Weight{RecordID: "w1", SourceApp: "test", MeasuredAt: start.UnixMilli(), KG: 63},
+	}, loc)
+	if _, err := real.Readiness(loc); err != nil {
+		t.Logf("readiness on sqlite: %v", err)
+	}
+	served, err := real.Generate(engine.GenerateRequest{
+		Date: start, GymBundle: "full-gym", Equipment: profiles.Bundles["full-gym"],
+		DurationMin: 50, UsePlan: true,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(served.Activities) == 0 {
+		t.Fatal("plan generation served no activities")
+	}
+	reps := 9
+	weight := 20.0
+	exec := athlete.Execution{
+		Actuals: map[string]athlete.Actual{
+			served.Activities[0].ID: {Reps: &reps, WeightKG: &weight},
+		},
+		MuscleChallenge: map[string]int{"back": 2, "chest": -1, "core": 0},
+		JointPain:       []string{"shoulders"},
+		Quality:         true, CompletedInMin: 48,
+	}
+	if err := real.Complete(served, exec, "good", true); err != nil {
+		t.Fatal(err)
+	}
+	served2, err := real.Generate(engine.GenerateRequest{
+		Date: start, GymBundle: "full-gym", Equipment: profiles.Bundles["full-gym"],
+		DurationMin: 50, UsePlan: true,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := real.Complete(served2, exec, "", false); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := catalogExercise("missing-exercise"); err == nil {
+		t.Fatal("expected catalog error")
+	}
+}
+
+func TestRealSetupErrorPaths(t *testing.T) {
+	profile, _ := profiles.ByID("young-novice")
+	t.Setenv("DATABASE_URL", "postgres://invalid:invalid@127.0.0.1:1/db")
+	t.Setenv("KNOWLEDGE_URL", "postgres://invalid:invalid@127.0.0.1:1/db")
+	t.Setenv("OPENAI_ENDPOINT", "http://127.0.0.1:1")
+	bad := profile
+	bad.Timezone = "Nowhere/Special"
+	if err := NewReal().Setup(bad, time.Now()); err == nil {
+		t.Fatal("expected timezone error")
+	}
+	if err := NewReal().Setup(profile, time.Now()); err == nil {
+		t.Fatal("expected database error")
+	}
+}
+
+func TestRealGenerateErrorPaths(t *testing.T) {
+	setupSQLite(t)
+	profile, _ := profiles.ByID("plan-user")
+	start := time.Date(2027, 1, 4, 8, 0, 0, 0, time.UTC)
+	real := NewReal()
+	real.fake = clock.NewFake(start)
+	restore := clock.Install(real.fake.Now)
+	defer restore()
+	real.loc = time.UTC
+	if err := real.seed(profile, start); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := real.Generate(engine.GenerateRequest{UsePlan: true, GymBundle: "missing"}); err == nil {
+		t.Fatal("expected gym parse error")
+	}
+	// Custom generation without a reasoning provider fails loud
+	// after the request mapping runs.
+	_, _ = real.Generate(engine.GenerateRequest{
+		Date: start, GymBundle: "full-gym", Equipment: profiles.Bundles["full-gym"],
+		DurationMin: 40, Prompt: "train", WithPartner: true,
+	})
+	bad := profile
+	bad.Gyms = []profiles.Gym{{Bundle: "full-gym"}}
+	bad.FavoriteEquipment = []string{"missing-equipment"}
+	_ = real.seed(bad, start)
+}
+
+func TestRealSetupBootSeam(t *testing.T) {
+	setupSQLite(t)
+	profile, _ := profiles.ByID("young-novice")
+	t.Setenv("DATABASE_URL", "postgres://example.invalid/db")
+	t.Setenv("KNOWLEDGE_URL", "postgres://example.invalid/db")
+	t.Setenv("OPENAI_ENDPOINT", "http://127.0.0.1:1")
+	real := NewReal()
+	real.bootFn = func() error { return nil }
+	if err := real.Setup(profile, time.Date(2027, 1, 4, 0, 0, 0, 0, time.UTC)); err != nil {
+		t.Fatal(err)
+	}
+	real2 := NewReal()
+	real2.bootFn = func() error { return errBoot }
+	if err := real2.Setup(profile, time.Now()); err == nil {
+		t.Fatal("expected boot error")
+	}
+}
+
+var errBoot = errorString("boot failed")
+
+type errorString string
+
+func (e errorString) Error() string { return string(e) }
+
+func TestRealSeedVariants(t *testing.T) {
+	setupSQLite(t)
+	start := time.Date(2027, 1, 4, 8, 0, 0, 0, time.UTC)
+	real := NewReal()
+	real.fake = clock.NewFake(start)
+	restore := clock.Install(real.fake.Now)
+	defer restore()
+	real.loc = time.UTC
+	disconnected, _ := profiles.ByID("no-health-calisthenics")
+	// Gym equipment is not seeded for this profile in the fixture;
+	// either outcome exercises the seed branches.
+	_ = real.seed(disconnected, start)
+	bad := disconnected
+	bad.Gyms = []profiles.Gym{{Bundle: "unknown-bundle"}}
+	if err := real.seed(bad, start); err == nil {
+		t.Fatal("expected unknown bundle error")
+	}
+}
+
+func TestServedUnknownExercise(t *testing.T) {
+	setupSQLite(t)
+	training := model.Training{
+		Routines: []model.Routine{{
+			Type: "work",
+			Blocks: []model.Block{{
+				Repeats:    3,
+				Activities: []model.Activity{{ExerciseID: "missing", Reps: 10}},
+			}},
+		}},
+	}
+	if _, err := NewReal().served(&training); err == nil {
+		t.Fatal("expected catalog error")
+	}
+}

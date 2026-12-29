@@ -4,6 +4,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/streambinder/vigor/clock"
 	"github.com/streambinder/vigor/database"
 	"github.com/streambinder/vigor/model"
 )
@@ -29,7 +30,7 @@ func GetWeeklyTarget(userID uuid.UUID, loc *time.Location) (model.WeeklyTarget, 
 	}
 
 	recommendation := SynthesizeRecommendations(goals)
-	now := time.Now().In(loc)
+	now := clock.Now().In(loc)
 	currentWeek := computeCurrentWeek(userID, loc, now)
 	history := computeHistory(userID, recommendation.SessionsPerWeek[0], loc, now)
 

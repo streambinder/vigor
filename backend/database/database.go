@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/streambinder/vigor/clock"
 	"github.com/streambinder/vigor/model"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
@@ -27,7 +28,7 @@ func Connect() error {
 	}
 
 	dbURL := os.Getenv("DATABASE_URL")
-	DB, err = gorm.Open(postgres.Open(dbURL), &gorm.Config{})
+	DB, err = gorm.Open(postgres.Open(dbURL), &gorm.Config{NowFunc: clock.Now})
 	if err != nil {
 		return fmt.Errorf("failed to connect to database: %w", err)
 	}

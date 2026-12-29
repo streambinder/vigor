@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/streambinder/vigor/clock"
 	"github.com/streambinder/vigor/database"
 	"github.com/streambinder/vigor/model"
 )
@@ -68,7 +69,7 @@ func GetProgress(userID uuid.UUID) (model.Progress, error) {
 // a skipped activity stresses nothing, and a swapped activity
 // heats the performed exercise's muscles.
 func CalculateMuscleImpact(userID uuid.UUID, exercises map[string]*model.Exercise, allMuscles map[string]bool) map[string]model.MuscleImpact {
-	now := time.Now()
+	now := clock.Now()
 	cutoff := now.Add(-time.Hour * 24 * MuscleImpactDays)
 
 	var history []model.Training

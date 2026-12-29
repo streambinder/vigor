@@ -1,0 +1,334 @@
+// Package engine runs a simulated user life: actor intentions in,
+// deterministic body, health, events, Vigor calls, and evidence out.
+package engine
+
+import (
+	"context"
+	"fmt"
+	"math/rand"
+	"path/filepath"
+	"time"
+
+	"github.com/streambinder/vigor/lifecycle/actor"
+	"github.com/streambinder/vigor/lifecycle/athlete"
+	"github.com/streambinder/vigor/lifecycle/health"
+	"github.com/streambinder/vigor/lifecycle/oracle"
+	"github.com/streambinder/vigor/lifecycle/profiles"
+	"github.com/streambinder/vigor/lifecycle/report"
+)
+
+// LengthDays maps a length input to simulated days.
+func LengthDays(length string) (int, error) {
+	switch length {
+	case "1w":
+		return 7, nil
+	case "1m":
+		return 30, nil
+	case "6m":
+		return 182, nil
+	case "1y":
+		return 365, nil
+	default:
+		return 0, fmt.Errorf("unknown length %q: use 1w, 1m, 6m, or 1y", length)
+	}
+}
+
+// GenerateRequest is one training request to Vigor.
+type GenerateRequest struct {
+	Date           time.Time
+	GymBundle      string
+	Equipment      []string
+	DurationMin    int
+	Prompt         string
+	Type           string
+	Methodology    string
+	Flags          []string
+	Muscles        []string
+	StillSore      []string
+	SkipWarmup     bool
+	DisableDefault bool
+	DisableGym     bool
+	UsePlan        bool
+	WithPartner    bool
+}
+
+// Served is one training Vigor returned.
+type Served struct {
+	TrainingID    string
+	Activities    []athlete.Activity
+	TrajectoryRef string
+}
+
+// Adapter is the Vigor surface the engine drives.
+type Adapter interface {
+	Name() string
+	Setup(p profiles.Profile, start time.Time) error
+	SyncHealth(day health.Day, loc *time.Location) error
+	Readiness(loc *time.Location) (*int, error)
+	Generate(req GenerateRequest) (Served, error)
+	Complete(served Served, exec athlete.Execution, comment string, submitFeedback bool) error
+	SetClock(t time.Time)
+}
+
+// Config is one lifecycle run.
+type Config struct {
+	Profile     profiles.Profile
+	Length      string
+	Seed        int64
+	Start       time.Time
+	Actor       actor.Actor
+	Adapter     Adapter
+	OutDir      string
+	CodeSHA     string
+	FeaturesDir string
+}
+
+// stream returns a seeded RNG stream per subsystem and day, so
+// divergence in one subsystem does not reshuffle unrelated draws.
+func stream(seed int64, subsystem string, day int) *rand.Rand {
+	h := seed*1000003 + int64(day)*97
+	for _, c := range subsystem {
+		h = h*31 + int64(c)
+	}
+	return rand.New(rand.NewSource(h))
+}
+
+// Run executes the simulated life and writes the report evidence.
+func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
+	days, err := LengthDays(cfg.Length)
+	if err != nil {
+		return report.Manifest{}, err
+	}
+	if cfg.Actor == nil || cfg.Adapter == nil {
+		return report.Manifest{}, fmt.Errorf("actor and adapter are required")
+	}
+	loc, err := time.LoadLocation(cfg.Profile.Timezone)
+	if err != nil {
+		return report.Manifest{}, fmt.Errorf("profile timezone: %w", err)
+	}
+	if cfg.FeaturesDir != "" {
+		cat, err := profiles.LoadCatalog(cfg.FeaturesDir)
+		if err != nil {
+			return report.Manifest{}, err
+		}
+		if err := profiles.Validate(cfg.Profile, cat); err != nil {
+			return report.Manifest{}, err
+		}
+	}
+	start := time.Date(cfg.Start.Year(), cfg.Start.Month(), cfg.Start.Day(), 8, 0, 0, 0, loc)
+	started := time.Now()
+	if err := cfg.Adapter.Setup(cfg.Profile, start); err != nil {
+		return report.Manifest{}, fmt.Errorf("adapter setup: %w", err)
+	}
+	state := athlete.NewState(cfg.Profile)
+	budget := NewBudget(cfg.Seed, days, cfg.Profile)
+	var events []report.Event
+	var sessions []report.SessionRecord
+	record := func(day int, date time.Time, kind, detail string) {
+		events = append(events, report.Event{Day: day, Date: date.Format("2006-01-02"), Kind: kind, Detail: detail})
+	}
+	// Health pre-roll establishes a baseline before day zero.
+	for i := cfg.Profile.HealthPreRollDays; i > 0; i-- {
+		date := start.AddDate(0, 0, -i)
+		cfg.Adapter.SetClock(date)
+		day := health.Generate(cfg.Profile, date, health.Modifiers{}, stream(cfg.Seed, "health", -i))
+		if err := cfg.Adapter.SyncHealth(day, loc); err != nil {
+			return report.Manifest{}, fmt.Errorf("health pre-roll sync: %w", err)
+		}
+	}
+	diary := []string{}
+	trained := 0
+	anomalies := 0
+	gymBundle := cfg.Profile.Gyms[cfg.Profile.DefaultGym].Bundle
+	for weekStart := 0; weekStart < days; weekStart += 7 {
+		weekDate := start.AddDate(0, 0, weekStart)
+		circumstances := budget.Circumstances(weekStart)
+		sensations := sensations(cfg.Profile, &state)
+		plan, err := cfg.Actor.PlanWeek(ctx, actor.Request{
+			Profile: cfg.Profile, WeekStart: weekDate.Format("2006-01-02"),
+			Diary: diary, Sensations: sensations, Circumstances: circumstances,
+		})
+		if err != nil {
+			return report.Manifest{}, fmt.Errorf("actor week %d: %w", weekStart/7, err)
+		}
+		record(weekStart, weekDate, "actor-plan", fmt.Sprintf("%d intentions, circumstances %v", len(plan.Days), circumstances))
+		for offset, intention := range plan.Days {
+			dayIndex := weekStart + offset
+			if dayIndex >= days {
+				break
+			}
+			date := start.AddDate(0, 0, dayIndex)
+			cfg.Adapter.SetClock(date)
+			mods, accepted := budget.Apply(dayIndex, intention)
+			if intention.Event != "" && intention.Event != "none" {
+				record(dayIndex, date, "event", fmt.Sprintf("%s accepted=%v", intention.Event, accepted))
+			}
+			if mods.Travel {
+				gymBundle = "hotel"
+			}
+			sleepQuality := 0.8
+			hday := health.Generate(cfg.Profile, date, mods, stream(cfg.Seed, "health", dayIndex))
+			sleepQuality = hday.SleepQuality
+			if err := cfg.Adapter.SyncHealth(hday, loc); err != nil {
+				return report.Manifest{}, fmt.Errorf("health sync day %d: %w", dayIndex, err)
+			}
+			stress := 0.0
+			if mods.Stress {
+				stress = 0.6
+			}
+			state.DecayDay(cfg.Profile, sleepQuality, stress)
+			rec := report.SessionRecord{Day: dayIndex, Date: date.Format("2006-01-02"), Action: intention.Action, Metrics: map[string]float64{}}
+			switch intention.Action {
+			case "train":
+				n, err := trainDay(cfg, &state, intention, date, gymBundle, loc, &rec, record, dayIndex)
+				if err != nil {
+					return report.Manifest{}, err
+				}
+				trained += n
+				anomalies += len(rec.Anomalies)
+			case "external":
+				applyExternal(&state, intention.ExternalKind)
+				rec.Metrics["external"] = 1
+			case "travel":
+				gymBundle = "hotel"
+			case "illness", "pain", "rest", "skip":
+				// Recovery only; decay above already applied.
+			default:
+				return report.Manifest{}, fmt.Errorf("actor day %d: unknown action %q", dayIndex, intention.Action)
+			}
+			if intention.Action != "train" && intention.Action != "external" {
+				state.DaysSinceTraining++
+				if state.DaysSinceTraining%7 == 0 {
+					state.DetrainWeek(cfg.Profile)
+				}
+			}
+			sessions = append(sessions, rec)
+			diary = appendDiary(diary, fmt.Sprintf("%s %s", rec.Date, rec.Action))
+		}
+	}
+	manifest := report.Manifest{
+		Profile: cfg.Profile.ID, Length: cfg.Length, Actor: cfg.Actor.Name(),
+		Vigor: cfg.Adapter.Name(), Seed: cfg.Seed, StartDate: start.Format("2006-01-02"),
+		Days: days, Sessions: trained, CodeSHA: cfg.CodeSHA,
+		StartedAt: started.Format(time.RFC3339), FinishedAt: time.Now().Format(time.RFC3339),
+		RuntimeSeconds: time.Since(started).Seconds(), Anomalies: anomalies,
+	}
+	out := cfg.OutDir
+	if out == "" {
+		out = filepath.Join("runs", fmt.Sprintf("%s-%s-%d", cfg.Profile.ID, cfg.Length, cfg.Seed))
+	}
+	if err := report.Write(out, manifest, events, sessions); err != nil {
+		return report.Manifest{}, err
+	}
+	record(days, start.AddDate(0, 0, days), "run-complete", out)
+	return manifest, nil
+}
+
+func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, date time.Time, gymBundle string, loc *time.Location, rec *report.SessionRecord, record func(int, time.Time, string, string), dayIndex int) (int, error) {
+	readiness, err := cfg.Adapter.Readiness(loc)
+	if err != nil {
+		return 0, fmt.Errorf("readiness day %d: %w", dayIndex, err)
+	}
+	bundle := intention.Gym
+	if bundle == "" {
+		bundle = gymBundle
+	}
+	equipment := profiles.Bundles[bundle]
+	if equipment == nil {
+		return 0, fmt.Errorf("actor day %d: unknown gym bundle %q", dayIndex, bundle)
+	}
+	duration := intention.DurationMin
+	if duration <= 0 {
+		duration = (cfg.Profile.DurationMin + cfg.Profile.DurationMax) / 2
+	}
+	stillSore := stillSoreMuscles(cfg.Profile, state, stream(cfg.Seed, "sore", dayIndex))
+	req := GenerateRequest{
+		Date: date, GymBundle: bundle, Equipment: equipment, DurationMin: duration,
+		Prompt: intention.Prompt, Type: intention.Type, Methodology: intention.Methodology,
+		Flags: intention.Flags, Muscles: intention.Muscles, StillSore: stillSore,
+		SkipWarmup:  cfg.Profile.SkipWarmupCooldown,
+		UsePlan:     cfg.Profile.HasPlan && dayIndex%7 < 3,
+		WithPartner: cfg.Profile.PartnerAvailable && dayIndex%7 == 5,
+	}
+	served, err := cfg.Adapter.Generate(req)
+	if err != nil {
+		return 0, fmt.Errorf("generate day %d: %w", dayIndex, err)
+	}
+	exec := athlete.Execute(cfg.Profile, state, served.Activities, req.Methodology, stream(cfg.Seed, "execute", dayIndex))
+	submit := stream(cfg.Seed, "feedback", dayIndex).Float64() < cfg.Profile.FeedbackCompleteness
+	if err := cfg.Adapter.Complete(served, exec, intention.Comment, submit); err != nil {
+		return 0, fmt.Errorf("complete day %d: %w", dayIndex, err)
+	}
+	result := oracle.Evaluate(oracle.Input{
+		Profile: cfg.Profile, RequestedDuration: duration, RequestedType: req.Type,
+		SkipWarmupCooldown: req.SkipWarmup, GymEquipment: equipment,
+		Activities: served.Activities, Execution: exec,
+		LatentFatigue: state.Fatigue, Readiness: readiness,
+	})
+	rec.TrainingID = served.TrainingID
+	rec.DurationMin = duration
+	quality := exec.Quality
+	rec.Quality = &quality
+	rec.Anomalies = result.Anomalies
+	for k, v := range result.Metrics {
+		rec.Metrics[k] = v
+	}
+	if served.TrajectoryRef != "" {
+		rec.Metrics["trajectory"] = 1
+		record(dayIndex, date, "trajectory", served.TrajectoryRef)
+	}
+	state.DaysSinceTraining = 0
+	return 1, nil
+}
+
+func sensations(p profiles.Profile, s *athlete.State) []string {
+	out := []string{}
+	for i, muscle := range profiles.Muscles {
+		if s.Soreness[i] > 55 {
+			out = append(out, muscle+" still sore")
+		} else if s.Fatigue[i] > 65 {
+			out = append(out, muscle+" fatigued")
+		}
+	}
+	if len(out) == 0 {
+		out = append(out, "feeling normal")
+	}
+	return out
+}
+
+func stillSoreMuscles(p profiles.Profile, s *athlete.State, rng *rand.Rand) []string {
+	out := []string{}
+	for i, muscle := range profiles.Muscles {
+		if s.Soreness[i] > 55 && rng.Float64() < p.FeedbackCompleteness {
+			out = append(out, muscle)
+		}
+	}
+	return out
+}
+
+func applyExternal(s *athlete.State, kind string) {
+	// Generic external load: legs and core fatigue, scaled by kind class.
+	load := 18.0
+	switch kind {
+	case "run", "football", "sport":
+		load = 34
+	case "yoga", "mobility":
+		load = 8
+	case "walk":
+		load = 6
+	}
+	for i, muscle := range profiles.Muscles {
+		if muscle == "legs" || muscle == "glutes" || muscle == "core" {
+			s.Fatigue[i] = min(100, s.Fatigue[i]+load)
+		}
+	}
+	s.DaysSinceTraining = 0
+}
+
+func appendDiary(diary []string, entry string) []string {
+	diary = append(diary, entry)
+	if len(diary) > 14 {
+		diary = diary[len(diary)-14:]
+	}
+	return diary
+}

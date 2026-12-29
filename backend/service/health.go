@@ -8,6 +8,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/rs/zerolog/log"
+	"github.com/streambinder/vigor/clock"
 	"github.com/streambinder/vigor/database"
 	"github.com/streambinder/vigor/model"
 	"gorm.io/gorm"
@@ -121,7 +122,7 @@ func clampIntOrZero(v, min, max int) int {
 // upserts exercise sessions, correlates HR samples, and enriches trainings.
 // loc is the client's timezone (from X-Timezone header) used for date attribution.
 func SyncHealthData(userID uuid.UUID, req model.HealthSyncRequest, loc *time.Location) (*model.HealthSyncResponse, error) {
-	now := time.Now().UTC()
+	now := clock.Now().UTC()
 	sleepCutoff := now.AddDate(0, 0, -sleepWindowDays)
 	recoveryCutoff := now.AddDate(0, 0, -recoveryWindowDays)
 	// unlinked external sessions are retained 35 days (cycle 019): the
@@ -297,7 +298,7 @@ func GetHealthStats(userID uuid.UUID) (*model.HealthStatsResponse, error) {
 // server inside that group's window, so the client only pulls what is
 // missing for each metric.
 func GetHealthManifest(userID uuid.UUID) (*model.HealthManifestResponse, error) {
-	now := time.Now().UTC()
+	now := clock.Now().UTC()
 	datesFor := func(modelObj any, days int) ([]string, error) {
 		var dates []struct{ Date time.Time }
 		if err := database.DB.Model(modelObj).
@@ -507,7 +508,7 @@ func windowsLinkable(trainStart, trainEnd, sessStart, sessEnd time.Time) bool {
 // timezone-free by construction: it compares absolute windows, so a
 // midnight crossover links instead of falling on two different days.
 func enrichTrainings(tx *gorm.DB, userID uuid.UUID) error {
-	enrichmentCutoff := time.Now().UTC().AddDate(0, 0, -enrichmentMaxDays)
+	enrichmentCutoff := clock.Now().UTC().AddDate(0, 0, -enrichmentMaxDays)
 
 	var unlinkedSessions []model.HealthExerciseSession
 	if err := tx.Where("user_id = ? AND training_id IS NULL AND started_at > ?", userID, enrichmentCutoff).
@@ -618,7 +619,7 @@ func DisconnectHealth(userID uuid.UUID) error {
 // GetHealthSnapshot computes on-demand baselines and returns a snapshot for prompt injection.
 // Returns nil when no data is available or data is stale (>3 days old).
 func GetHealthSnapshot(userID uuid.UUID, loc *time.Location) (*model.HealthSnapshot, error) {
-	nowLocal := time.Now().UTC().In(loc)
+	nowLocal := clock.Now().UTC().In(loc)
 	sleepCutoff := nowLocal.AddDate(0, 0, -sleepWindowDays).Format("2006-01-02")
 	recoveryCutoff := nowLocal.AddDate(0, 0, -recoveryWindowDays).Format("2006-01-02")
 
@@ -644,7 +645,7 @@ func GetHealthSnapshot(userID uuid.UUID, loc *time.Location) (*model.HealthSnaps
 	if len(recoveryRows) > 0 && recoveryRows[0].Date.After(freshest) {
 		freshest = recoveryRows[0].Date
 	}
-	if time.Since(freshest).Hours()/24 > float64(dataRecencyMaxDays) {
+	if clock.Now().Sub(freshest).Hours()/24 > float64(dataRecencyMaxDays) {
 		return nil, nil
 	}
 
@@ -780,7 +781,7 @@ func GetHealthSnapshot(userID uuid.UUID, loc *time.Location) (*model.HealthSnaps
 	}
 
 	// external workouts (last 7 days, unlinked to Vigor trainings)
-	externalCutoff := time.Now().UTC().AddDate(0, 0, -externalWorkoutDays)
+	externalCutoff := clock.Now().UTC().AddDate(0, 0, -externalWorkoutDays)
 	var externalSessions []model.HealthExerciseSession
 	if err := database.DB.Where("user_id = ? AND training_id IS NULL AND started_at > ?", userID, externalCutoff).
 		Order("started_at DESC").
@@ -795,11 +796,11 @@ func GetHealthSnapshot(userID uuid.UUID, loc *time.Location) (*model.HealthSnaps
 		if IsExcludedWorkoutType(sess.ExerciseType) {
 			continue
 		}
-		daysAgo := int(time.Since(sess.StartedAt).Hours() / 24)
+		daysAgo := int(clock.Now().Sub(sess.StartedAt).Hours() / 24)
 		durationMins := int(sess.EndedAt.Sub(sess.StartedAt).Minutes())
 		snapshot.ExternalWorkouts = append(snapshot.ExternalWorkouts, model.ExternalWorkoutSummary{
 			DaysAgo:      daysAgo,
-			HoursAgo:     time.Since(sess.EndedAt).Hours(),
+			HoursAgo:     clock.Now().Sub(sess.EndedAt).Hours(),
 			ExerciseType: sess.ExerciseType,
 			DurationMins: durationMins,
 			AvgHR:        sess.AvgHR,
@@ -852,7 +853,7 @@ func GetExerciseSessionForTraining(trainingID, userID uuid.UUID) (*model.HealthE
 
 // GetHealthDaily returns the last 7 days of health metrics and unlinked exercise sessions.
 func GetHealthDaily(userID uuid.UUID, loc *time.Location) (*model.HealthDailyResponse, error) {
-	now := time.Now().UTC().In(loc)
+	now := clock.Now().UTC().In(loc)
 	today := now.Format("2006-01-02")
 
 	var sleepRows []model.HealthSleepDaily
