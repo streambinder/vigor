@@ -1154,6 +1154,11 @@ func conflictSentence(record pipeline.ConflictRecord, language string) string {
 	italian := strings.HasPrefix(strings.ToLower(language), "it")
 	name := conflictDisplayName(record)
 	switch {
+	case record.Kind == "cap":
+		if italian {
+			return fmt.Sprintf("Il massimo che hai chiesto (%s) prevale sulla metodologia.", name)
+		}
+		return fmt.Sprintf("The maximum you asked for (%s) prevails over the methodology.", name)
 	case record.Kind == "exclusion":
 		if italian {
 			return fmt.Sprintf("%s resta fuori come hai chiesto.", name)
@@ -1203,6 +1208,8 @@ func conflictSentence(record pipeline.ConflictRecord, language string) string {
 			opponent := map[string]string{
 				"recovery":             "il recupero",
 				"coverage threshold":   "la soglia di copertura",
+				"methodology":          "la metodologia",
+				"exclusive subset":     "il sottoinsieme esclusivo",
 				"duration budget":      "il budget di durata",
 				"coverage reservation": "la prenotazione di copertura",
 				"type filter":          "il filtro sul tipo",
@@ -1282,6 +1289,11 @@ func reconcileConflictsForCopy(
 			continue
 		}
 		switch {
+		case record.Kind == "cap":
+			// a cap conflict claims the asked maximum stands
+			// (cycle 052); the gate verified it against the
+			// final program, so the declaration stands.
+			kept = append(kept, record)
 		case record.ExerciseID != "":
 			if programmed[record.ExerciseID] {
 				kept = append(kept, record)

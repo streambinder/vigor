@@ -59,6 +59,10 @@ type JudgeInput struct {
 	EquipmentIDs []string
 	Elements     []pipeline.ExplicitElement
 	Conflicts    []pipeline.ConflictRecord
+	// Constraints are the structured prompt constraints
+	// (cycle 052) the selection step recorded: subset scope
+	// and numeric caps the gate verifies exactly.
+	Constraints pipeline.PromptConstraints
 	// DecisionReasons are the deterministic feedback-effect
 	// reasons (cycle 025, R6): the same record the copy received,
 	// grounding copy-truth and conflict-mitigation on what the
@@ -163,6 +167,22 @@ func JudgeContextFromSteps(steps []model.ModelStep) (elements []pipeline.Explici
 	sort.Strings(patterns)
 	sort.Strings(accommodations)
 	return elements, conflicts, patterns, accommodations, summary, reasons
+}
+
+// ConstraintsFromSteps reads the structured prompt
+// constraints (cycle 052) the selection step recorded. An
+// absent or unparsable step contributes none.
+func ConstraintsFromSteps(steps []model.ModelStep) pipeline.PromptConstraints {
+	for _, step := range steps {
+		if step.Step != string(pipeline.StepSelectExercises) {
+			continue
+		}
+		var selection pipeline.ExerciseSelection
+		if err := json.Unmarshal(extractJSON([]byte(step.LLM.Data().Output)), &selection); err == nil {
+			return selection.Constraints
+		}
+	}
+	return pipeline.PromptConstraints{}
 }
 
 // pinnedExercises returns the soft pins of the attempt: the
@@ -550,6 +570,73 @@ func DeterministicGate(in JudgeInput) GateResult {
 					"pin presence: opener %s does not open the work program alone at %d minutes",
 					exerciseID, seconds/60))
 			}
+		}
+	}
+	// Prompt constraints (cycle 052): exact asks the gate
+	// verifies deterministically, routing breaches to the
+	// correction loop instead of serving them silently. A
+	// named pin outside an exclusive subset wins over the
+	// subset; an explicit program is literal and exempt.
+	if !in.ExplicitProgram {
+		subset := in.Constraints.ExclusiveSubset()
+		workExercises := make(map[string]bool)
+		setsPerExercise := make(map[string]int)
+		for _, routine := range in.Training.Routines {
+			if routine.Type != "work" {
+				continue
+			}
+			for _, block := range routine.Blocks {
+				if cap := in.Constraints.RepeatsCap(); cap > 0 && block.Repeats > cap {
+					violate(fmt.Sprintf(
+						"prompt cap: work block repeats %d times, above the asked maximum of %d sets",
+						block.Repeats, cap))
+				}
+				for _, activity := range block.Activities {
+					workExercises[activity.ExerciseID] = true
+					setsPerExercise[activity.ExerciseID] += block.Repeats
+					if cap := in.Constraints.Cap("reps"); cap > 0 && activity.Reps > cap {
+						violate(fmt.Sprintf(
+							"prompt cap: exercise %s is programmed at %d reps, above the asked maximum of %d",
+							activity.ExerciseID, activity.Reps, cap))
+					}
+					if subset == nil {
+						continue
+					}
+					if _, pinned := pins[activity.ExerciseID]; pinned {
+						continue
+					}
+					ex, known := in.Exercises[activity.ExerciseID]
+					if !known {
+						continue
+					}
+					inside := false
+					for _, muscle := range primaryMusclesOf(ex) {
+						if subset[muscle] {
+							inside = true
+						}
+					}
+					if !inside {
+						violate(fmt.Sprintf(
+							"exclusive subset: work exercise %s trains no subset muscle (%s)",
+							activity.ExerciseID,
+							strings.Join(in.Constraints.SubsetMuscles, ", ")))
+					}
+				}
+			}
+		}
+		if cap := in.Constraints.Cap("sets"); cap > 0 {
+			for exerciseID, sets := range setsPerExercise {
+				if sets > cap {
+					violate(fmt.Sprintf(
+						"prompt cap: exercise %s totals %d sets, above the asked maximum of %d",
+						exerciseID, sets, cap))
+				}
+			}
+		}
+		if cap := in.Constraints.Cap("exercises"); cap > 0 && len(workExercises) > cap {
+			violate(fmt.Sprintf(
+				"prompt cap: %d distinct work exercises, above the asked maximum of %d",
+				len(workExercises), cap))
 		}
 	}
 	sort.Strings(result.Violations)

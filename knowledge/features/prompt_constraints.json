@@ -1,0 +1,60 @@
+[
+  {
+    "id": "subset-exclusive",
+    "kind": "subset_mode",
+    "mode": "exclusive",
+    "name": "Exclusive muscle subset",
+    "scope": "The prompt asks for only the named muscle groups. Soft coverage counts subset groups only, reservation books nothing outside the subset, and the work pool narrows to subset primary work plus named pins. A named pin outside the subset wins over the subset and is declared."
+  },
+  {
+    "id": "subset-emphasis",
+    "kind": "subset_mode",
+    "mode": "emphasis",
+    "name": "Muscle emphasis",
+    "scope": "The prompt asks to focus on the named muscle groups without excluding the rest. Global soft coverage stands and the named groups weight targeting through the user-muscle tier."
+  },
+  {
+    "cap_kind": "sets",
+    "id": "cap-sets",
+    "kind": "cap",
+    "name": "Sets cap",
+    "scope": "Maximum sets of one exercise. Intersects the declared block repeats range: the maximum narrows, never widens beyond the declared maximum, and a cap below the declared minimum collapses the range to the cap with the conflict declared.",
+    "unit": "sets per exercise"
+  },
+  {
+    "cap_kind": "rounds",
+    "id": "cap-rounds",
+    "kind": "cap",
+    "name": "Rounds cap",
+    "scope": "Maximum rounds of one block. Same intersection semantics as sets against the declared block repeats range.",
+    "unit": "rounds per block"
+  },
+  {
+    "cap_kind": "reps",
+    "id": "cap-reps",
+    "kind": "cap",
+    "name": "Reps cap",
+    "scope": "Maximum repetitions of one set on rep-based work. Duration work is exempt.",
+    "unit": "repetitions per set"
+  },
+  {
+    "cap_kind": "exercises",
+    "id": "cap-exercises",
+    "kind": "cap",
+    "name": "Exercises cap",
+    "scope": "Maximum distinct work exercises in the session, named pins included. Narrows the selection slot budget, never widens it.",
+    "unit": "work exercises"
+  },
+  {
+    "id": "prompt-constraint-precedence",
+    "kind": "precedence",
+    "name": "Prompt constraint precedence",
+    "precedence": [
+      "contraindications",
+      "explicit prompt",
+      "gym prompt",
+      "methodology",
+      "capacity headroom"
+    ]
+  }
+]

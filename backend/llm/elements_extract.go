@@ -67,6 +67,17 @@ type rawElement struct {
 	Minutes      int      `json:"minutes"`
 	Alternatives []string `json:"alternatives"`
 	OnlyAsk      bool     `json:"only_ask"`
+	Scope        string   `json:"scope"`
+}
+
+// rawCap is one numeric maximum extraction quoted (cycle
+// 052): kind and maximum from the declared schema, mention
+// verbatim from its part.
+type rawCap struct {
+	Kind    string `json:"kind"`
+	Max     int    `json:"max"`
+	Mention string `json:"mention"`
+	Source  string `json:"source"`
 }
 
 // extractElements runs the extraction model over the two ranked
@@ -75,11 +86,20 @@ type rawElement struct {
 // model or correlation failure fails the derivation closed, with
 // no deterministic fallback.
 func extractElements(ctx context.Context, freeText, gymPrompt string, correlate pipeline.MentionCorrelator) ([]pipeline.ExplicitElement, error) {
+	elements, _, err := extractElementsAndConstraints(ctx, freeText, gymPrompt, correlate)
+	return elements, err
+}
+
+// extractElementsAndConstraints is extractElements plus the
+// structured prompt constraints (cycle 052) the same model
+// call quoted: subset scope rides the muscle elements, caps
+// validate by mention provenance and rank.
+func extractElementsAndConstraints(ctx context.Context, freeText, gymPrompt string, correlate pipeline.MentionCorrelator) ([]pipeline.ExplicitElement, pipeline.PromptConstraints, error) {
 	if strings.TrimSpace(freeText) == "" && strings.TrimSpace(gymPrompt) == "" {
-		return nil, nil
+		return nil, pipeline.PromptConstraints{}, nil
 	}
 	if correlate == nil {
-		return nil, fmt.Errorf("element extraction: no mention correlator configured")
+		return nil, pipeline.PromptConstraints{}, fmt.Errorf("element extraction: no mention correlator configured")
 	}
 	p := model.LLMPrompt{
 		System: prompt.NodeElementsSystem(),
@@ -88,17 +108,19 @@ func extractElements(ctx context.Context, freeText, gymPrompt string, correlate 
 	step, err := getLLM(StageReasoning, "").query(p,
 		queryOpts{ctx: ctx, temperature: 0, maxTokens: 2000, effort: effortMinimal, timeout: 60 * time.Second})
 	if err != nil {
-		return nil, fmt.Errorf("element extraction: %w", err)
+		return nil, pipeline.PromptConstraints{}, fmt.Errorf("element extraction: %w", err)
 	}
 	var out struct {
 		Elements []rawElement `json:"elements"`
+		Caps     []rawCap     `json:"caps"`
 	}
 	if err := json.Unmarshal(extractJSON([]byte(step.Output)), &out); err != nil {
-		return nil, fmt.Errorf("element extraction unmarshal: %w", err)
+		return nil, pipeline.PromptConstraints{}, fmt.Errorf("element extraction unmarshal: %w", err)
 	}
 	elements := validateRawElements(out.Elements, freeText, gymPrompt)
+	caps := validateRawCaps(out.Caps, freeText, gymPrompt)
 	if len(elements) == 0 {
-		return nil, nil
+		return nil, pipeline.PromptConstraints{Caps: caps}, nil
 	}
 	mentions := make([]string, 0, len(elements))
 	seen := make(map[string]bool)
@@ -112,13 +134,53 @@ func extractElements(ctx context.Context, freeText, gymPrompt string, correlate 
 	}
 	candidates, err := correlate(ctx, mentions)
 	if err != nil {
-		return nil, fmt.Errorf("element correlation: %w", err)
+		return nil, pipeline.PromptConstraints{}, fmt.Errorf("element correlation: %w", err)
 	}
 	parts := map[string]string{"request": freeText, "gym": gymPrompt}
 	for i := range elements {
 		bindElement(ctx, &elements[i], candidates, parts[elements[i].Source])
 	}
-	return elements, nil
+	return elements, derivePromptConstraints(elements, caps), nil
+}
+
+// capKinds is the declared cap vocabulary
+// (knowledge/features/prompt_constraints.json, cycle 052).
+var capKinds = map[string]bool{
+	"sets": true, "rounds": true, "reps": true, "exercises": true,
+}
+
+// validateRawCaps is the generic guardrail of quoted caps:
+// declared kinds only, plausible maxima, mention verbatim in
+// its part. One cap per kind survives: the higher rank wins,
+// the tighter maximum breaks a rank tie.
+func validateRawCaps(raw []rawCap, freeText, gymPrompt string) []pipeline.PromptCap {
+	parts := map[string]string{"request": freeText, "gym": gymPrompt}
+	ranks := map[string]int{"request": rankRequest, "gym": rankGym}
+	best := make(map[string]pipeline.PromptCap)
+	for _, item := range raw {
+		mention := strings.TrimSpace(item.Mention)
+		part, ok := parts[item.Source]
+		if !ok || !capKinds[item.Kind] || mention == "" ||
+			item.Max < 1 || item.Max > 100 || !mentionInPart(mention, part) {
+			continue
+		}
+		cap := pipeline.PromptCap{
+			Kind: item.Kind, Max: item.Max, Mention: mention,
+			Source: item.Source, Rank: ranks[item.Source],
+		}
+		if existing, known := best[item.Kind]; !known ||
+			cap.Rank > existing.Rank ||
+			(cap.Rank == existing.Rank && cap.Max < existing.Max) {
+			best[item.Kind] = cap
+		}
+	}
+	var caps []pipeline.PromptCap
+	for _, kind := range []string{"sets", "rounds", "reps", "exercises"} {
+		if cap, known := best[kind]; known {
+			caps = append(caps, cap)
+		}
+	}
+	return caps
 }
 
 func alternativeMentions(element pipeline.ExplicitElement) []string {
@@ -169,10 +231,20 @@ func validateRawElements(raw []rawElement, freeText, gymPrompt string) []pipelin
 			continue
 		}
 		seen[key] = true
+		scope := ""
+		if kind == "muscle" {
+			switch {
+			case item.Scope == "exclusive" || item.OnlyAsk:
+				scope = "exclusive"
+			case item.Scope == "emphasis":
+				scope = "emphasis"
+			}
+		}
 		element := pipeline.ExplicitElement{
 			Kind: kind, Mention: mention, Name: mention,
 			Source: item.Source, Rank: ranks[item.Source],
 			Minutes: item.Minutes, OnlyAsk: item.OnlyAsk,
+			Scope: scope,
 		}
 		altSeen := map[string]bool{normalizeMention(mention): true}
 		for _, alt := range item.Alternatives {
