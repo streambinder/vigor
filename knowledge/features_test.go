@@ -507,9 +507,10 @@ func TestMethodologyWorkRules(t *testing.T) {
 		t.Fatalf("read methodologies: %v", err)
 	}
 	var entries []struct {
-		ID          string                `json:"id"`
-		Description string                `json:"description"`
-		Work        model.MethodologyWork `json:"work"`
+		ID            string                `json:"id"`
+		Description   string                `json:"description"`
+		DurationBased bool                  `json:"duration_based"`
+		Work          model.MethodologyWork `json:"work"`
 	}
 	if err := json.Unmarshal(raw, &entries); err != nil {
 		t.Fatalf("unmarshal methodologies: %v", err)
@@ -555,6 +556,46 @@ func TestMethodologyWorkRules(t *testing.T) {
 			!strings.Contains(entry.Description,
 				"rates the proposed dose, never the performed dose") {
 			t.Errorf("methodology %s lacks the feedback semantics", entry.ID)
+		}
+	}
+	// cycle 054: every methodology declares a load kind, and
+	// the kind agrees with duration_based. A rep_range rule
+	// declares a sane range and increments; a duration rule
+	// declares a prior fraction in (0, 1] and no rep range.
+	// Every description states the load rules its kind runs,
+	// so a weighted station never takes an invented load.
+	for _, entry := range entries {
+		load := entry.Work.Load
+		switch load.Kind {
+		case model.LoadKindRepRange:
+			if entry.DurationBased {
+				t.Errorf("methodology %s is duration_based with a rep_range load rule", entry.ID)
+			}
+			if load.RepRange.Min <= 0 ||
+				load.RepRange.Min > load.RepRange.Max ||
+				load.OKRepIncrement <= 0 ||
+				load.EasyRepIncrement <= load.OKRepIncrement {
+				t.Errorf("methodology %s rep_range load rule = %+v", entry.ID, load)
+			}
+		case model.LoadKindDuration:
+			if !entry.DurationBased {
+				t.Errorf("methodology %s declares a duration load rule without duration_based", entry.ID)
+			}
+			if load.PriorFraction <= 0 || load.PriorFraction > 1 {
+				t.Errorf("methodology %s duration prior fraction = %v, want in (0, 1]",
+					entry.ID, load.PriorFraction)
+			}
+			if load.RepRange.Max > 0 {
+				t.Errorf("methodology %s duration load rule declares a rep range %+v",
+					entry.ID, load.RepRange)
+			}
+		default:
+			t.Errorf("methodology %s declares load kind %q, want rep_range or duration",
+				entry.ID, load.Kind)
+		}
+		if !strings.Contains(entry.Description, "LOAD RULES:") ||
+			!strings.Contains(entry.Description, "[LOAD TARGETS]") {
+			t.Errorf("methodology %s description does not state load rules", entry.ID)
 		}
 	}
 }

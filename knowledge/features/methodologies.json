@@ -36,6 +36,7 @@
       "seconds_per_repeat": 140,
       "slot_pace": 2.6,
       "load": {
+        "kind": "rep_range",
         "rep_range": { "min": 6, "max": 12 },
         "ok_rep_increment": 1,
         "easy_rep_increment": 2
@@ -106,6 +107,7 @@
       "seconds_per_repeat": 75,
       "slot_pace": 0.95,
       "load": {
+        "kind": "rep_range",
         "rep_range": { "min": 8, "max": 15 },
         "ok_rep_increment": 1,
         "easy_rep_increment": 2
@@ -177,6 +179,7 @@
       "seconds_per_repeat": 60,
       "slot_pace": 0.85,
       "load": {
+        "kind": "rep_range",
         "rep_range": { "min": 10, "max": 20 },
         "ok_rep_increment": 1,
         "easy_rep_increment": 2
@@ -242,6 +245,7 @@
       },
       "slot_pace": 0.9,
       "load": {
+        "kind": "rep_range",
         "rep_range": { "min": 5, "max": 15 },
         "ok_rep_increment": 1,
         "easy_rep_increment": 2
@@ -310,6 +314,7 @@
       },
       "slot_pace": 0.9,
       "load": {
+        "kind": "rep_range",
         "rep_range": { "min": 5, "max": 15 },
         "ok_rep_increment": 1,
         "easy_rep_increment": 2
@@ -346,7 +351,7 @@
   {
     "id": "hiit",
     "name": "HIIT (High-Intensity Interval Training)",
-    "description": "Near-maximal effort intervals (85-95% HRmax) alternating with structured recovery. Activities MUST use duration for work time; use rest field for recovery between intervals. WORK/REST RATIOS: 20s work / 10s rest (Tabata-style, 8 rounds = 4 min block); 30s work / 30s rest (1:1, general); 60s work / 120s rest (1:2, higher-intensity bouts). Use the rest field on each activity for recovery duration. Structure 4-10 intervals per block depending on work duration and session length. REST STEP: every rest (activity, block and routine) is a multiple of 10 seconds, 0 allowed; never emit a rest precise to the second. FEEDBACK SEMANTICS: a difficulty rating (impossible, too_hard, ok, easy, too_easy) rates the proposed dose, never the performed dose. When the performed dose is below the proposed dose and the rating is impossible or too_hard, the correction is already applied: anchor at the performed dose, keep the exercise, and never decrease below the performed dose for that rating.",
+    "description": "Near-maximal effort intervals (85-95% HRmax) alternating with structured recovery. Activities MUST use duration for work time; use rest field for recovery between intervals. WORK/REST RATIOS: 20s work / 10s rest (Tabata-style, 8 rounds = 4 min block); 30s work / 30s rest (1:1, general); 60s work / 120s rest (1:2, higher-intensity bouts). Use the rest field on each activity for recovery duration. Structure 4-10 intervals per block depending on work duration and session length. REST STEP: every rest (activity, block and routine) is a multiple of 10 seconds, 0 allowed; never emit a rest precise to the second. FEEDBACK SEMANTICS: a difficulty rating (impossible, too_hard, ok, easy, too_easy) rates the proposed dose, never the performed dose. When the performed dose is below the proposed dose and the rating is impossible or too_hard, the correction is already applied: anchor at the performed dose, keep the exercise, and never decrease below the performed dose for that rating. LOAD RULES: the dose is duration and intensity follows the description above. A weighted station takes its load only from [LOAD TARGETS]: when listed, its weight_kg is exact on every set and never invented; when not listed, emit weight_kg 0 and let the load be self-selected. A prior target is a first-session load: keep the exact load and let feedback anchor the next session.",
     "aliases": [
       "HIIT high intensity",
       "HIIT alta intensit\u00e0",
@@ -369,7 +374,8 @@
       "min_difficulty": 20,
       "allows_cardio_work": true,
       "block_shape": "rounds",
-      "slot_pace": 0.9
+      "slot_pace": 0.9,
+      "load": { "kind": "duration", "prior_fraction": 0.7 }
     },
     "context": {
       "applies_when": [
@@ -434,6 +440,7 @@
       "seconds_per_repeat": 60,
       "slot_pace": 0.9,
       "load": {
+        "kind": "rep_range",
         "rep_range": { "min": 8, "max": 15 },
         "ok_rep_increment": 1,
         "easy_rep_increment": 2
@@ -470,7 +477,7 @@
   {
     "id": "endurance",
     "name": "Endurance Training",
-    "description": "Sustained aerobic effort at moderate-to-vigorous intensity. Activities MUST use duration (never reps). INTENSITY: moderate (can speak in full sentences, ~64-76% HRmax) or vigorous (can speak only a few words, ~77-95% HRmax). SESSION DURATION: 20-60 min for vigorous intensity, 30-60 min for moderate intensity (ACSM). Structure as 1-2 long-duration activities per block with minimal inter-activity rest (0-30s). Core supplementary work is acceptable (planks, carries) but cardio must dominate. REST STEP: every rest (activity, block and routine) is a multiple of 10 seconds, 0 allowed; never emit a rest precise to the second. FEEDBACK SEMANTICS: a difficulty rating (impossible, too_hard, ok, easy, too_easy) rates the proposed dose, never the performed dose. When the performed dose is below the proposed dose and the rating is impossible or too_hard, the correction is already applied: anchor at the performed dose, keep the exercise, and never decrease below the performed dose for that rating.",
+    "description": "Sustained aerobic effort at moderate-to-vigorous intensity. Activities MUST use duration (never reps). INTENSITY: moderate (can speak in full sentences, ~64-76% HRmax) or vigorous (can speak only a few words, ~77-95% HRmax). SESSION DURATION: 20-60 min for vigorous intensity, 30-60 min for moderate intensity (ACSM). Structure as 1-2 long-duration activities per block with minimal inter-activity rest (0-30s). Core supplementary work is acceptable (planks, carries) but cardio must dominate. REST STEP: every rest (activity, block and routine) is a multiple of 10 seconds, 0 allowed; never emit a rest precise to the second. FEEDBACK SEMANTICS: a difficulty rating (impossible, too_hard, ok, easy, too_easy) rates the proposed dose, never the performed dose. When the performed dose is below the proposed dose and the rating is impossible or too_hard, the correction is already applied: anchor at the performed dose, keep the exercise, and never decrease below the performed dose for that rating. LOAD RULES: the dose is duration and intensity follows the description above. A weighted station takes its load only from [LOAD TARGETS]: when listed, its weight_kg is exact on every set and never invented; when not listed, emit weight_kg 0 and let the load be self-selected. A prior target is a first-session load: keep the exact load and let feedback anchor the next session.",
     "aliases": [
       "resistenza",
       "resistencia",
@@ -501,7 +508,8 @@
         "min": 1,
         "max": 2
       },
-      "slot_pace": 1.4
+      "slot_pace": 1.4,
+      "load": { "kind": "duration", "prior_fraction": 0.5 }
     },
     "context": {
       "applies_when": [
@@ -534,7 +542,7 @@
   {
     "id": "mobility",
     "name": "Mobility Training",
-    "description": "Flexibility and range of motion focus. Combine static holds, dynamic mobility drills, and PNF sequences. Activities use duration for holds and dynamic drills; use reps only for PNF contract-relax cycles. STATIC HOLDS: 10-30s per hold, 2-4 reps per muscle group (ACSM); ~60s total accumulated per muscle group. DYNAMIC DRILLS: use duration (10-30s per movement). PNF CONTRACT-RELAX: 3-6s isometric contraction followed by 10-30s assisted stretch, 2-5 cycles per muscle group (ACSM); use reps for the contract-relax cycles. Restrict PNF to large muscle groups (hamstrings, hip flexors, glutes, lats). FEEDBACK SEMANTICS: a difficulty rating (impossible, too_hard, ok, easy, too_easy) rates the proposed dose, never the performed dose. When the performed dose is below the proposed dose and the rating is impossible or too_hard, the correction is already applied: anchor at the performed dose, keep the exercise, and never decrease below the performed dose for that rating.",
+    "description": "Flexibility and range of motion focus. Combine static holds, dynamic mobility drills, and PNF sequences. Activities use duration for holds and dynamic drills; use reps only for PNF contract-relax cycles. STATIC HOLDS: 10-30s per hold, 2-4 reps per muscle group (ACSM); ~60s total accumulated per muscle group. DYNAMIC DRILLS: use duration (10-30s per movement). PNF CONTRACT-RELAX: 3-6s isometric contraction followed by 10-30s assisted stretch, 2-5 cycles per muscle group (ACSM); use reps for the contract-relax cycles. Restrict PNF to large muscle groups (hamstrings, hip flexors, glutes, lats). FEEDBACK SEMANTICS: a difficulty rating (impossible, too_hard, ok, easy, too_easy) rates the proposed dose, never the performed dose. When the performed dose is below the proposed dose and the rating is impossible or too_hard, the correction is already applied: anchor at the performed dose, keep the exercise, and never decrease below the performed dose for that rating. LOAD RULES: the dose is duration and intensity follows the description above. A weighted station takes its load only from [LOAD TARGETS]: when listed, its weight_kg is exact on every set and never invented; when not listed, emit weight_kg 0 and let the load be self-selected. A prior target is a first-session load: keep the exact load and let feedback anchor the next session.",
     "aliases": [
       "mobilit\u00e0",
       "movilidad",
@@ -556,7 +564,8 @@
       "max_difficulty": 70,
       "mobility_only": true,
       "block_shape": "sustained",
-      "slot_pace": 0.6
+      "slot_pace": 0.6,
+      "load": { "kind": "duration", "prior_fraction": 0.5 }
     },
     "context": {
       "applies_when": [

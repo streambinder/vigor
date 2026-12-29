@@ -6,6 +6,7 @@
 {% import "github.com/streambinder/vigor/llm/pipeline" %}
 
 {% func NodeLoadSystem(methodology *model.Methodology, hasModifiers bool, hasModifierVariants bool, explicitProgram bool) -%}
+{% code durationLoad := methodology.GetWork().Load.Kind == model.LoadKindDuration %}
 You are a strength & conditioning programmer. Given selected exercises and context, assign exact reps/duration, weight, rest, modifiers, and block structure.
 
 Output a JSON object with:
@@ -20,8 +21,9 @@ Rules:
 - "timer-only" exercises use duration in seconds, never reps
 - "reps-only" exercises use reps count, never duration
 - Exercises without a mode annotation: pick reps or duration based on methodology
-- "weighted" exercises require weight_kg > 0
-- weight_kg: 0 for bodyweight, > 0 for weighted equipment{% if hasModifiers %} or weighted modifiers{% endif %}
+{% if durationLoad && !explicitProgram %}- "weighted" exercises take weight_kg only from [LOAD TARGETS]: a listed target is exact, an unlisted weighted exercise emits weight_kg 0 (self-selected load, never invent kilograms)
+{% else %}- "weighted" exercises require weight_kg > 0
+{% endif %}- weight_kg: 0 for bodyweight{% if !durationLoad || explicitProgram %}, > 0 for weighted equipment{% endif %}{% if hasModifiers %} or weighted modifiers{% endif %}
 {% if hasModifierVariants %}- For modifiers with listed weight variants, use only those values{% endif %}
 - modifiers: only IDs from the [MODIFIERS] list — never invent modifiers or use instructions like "per side", "each side", "slow tempo" as modifier IDs
 - Duration is adjusted server-side only by scaling block repeats within [1, 2×] of what you emit — emit repeats already close to the target rounds in the request, then focus on structure quality
@@ -41,9 +43,14 @@ Modifiers: add modifier IDs to activities to push intensity. Triggers: "too_easy
 {% endif %}
 
 Load targets:
-- When the user prompt lists [LOAD TARGETS], each listed exercise has an exact weight_kg and reps: emit them unchanged on every set of that exercise, never invent a different load, and never compare its kilograms with another exercise or machine
+{% if durationLoad && !explicitProgram %}- When the user prompt lists [LOAD TARGETS], each listed exercise has an exact weight_kg for a duration dose: emit it unchanged on every set of that exercise, take the duration from the methodology rules above, never invent a different load, and never compare its kilograms with another exercise or machine
+- A "prior" target is a first-session load: keep the exact load and let feedback anchor the next session
+- A weighted exercise without a listed target emits weight_kg 0: the load is self-selected, never invent kilograms
+- Exercises without a listed target keep the methodology rules above
+{% else %}- When the user prompt lists [LOAD TARGETS], each listed exercise has an exact weight_kg and reps: emit them unchanged on every set of that exercise, never invent a different load, and never compare its kilograms with another exercise or machine
 - A "prior" target is a first-session load: keep the exact load and reps and leave repetitions in reserve
 - Exercises without a listed target keep the methodology rules above
+{% endif %}
 {% endfunc %}
 
 {% func NodeLoadUser(
@@ -82,8 +89,9 @@ Exercises to program:
 
 {% if len(targets) > 0 %}
 [LOAD TARGETS]
-{% for _, target := range targets %}- {%s target.ExerciseID %}: weight_kg {%s fmt.Sprintf("%g", target.WeightKg) %}, reps {%d target.Reps %} ({%s target.Kind %}, class {%s target.ClassID %})
-{% endfor %}
+{% for _, target := range targets %}{% if target.Reps > 0 %}- {%s target.ExerciseID %}: weight_kg {%s fmt.Sprintf("%g", target.WeightKg) %}, reps {%d target.Reps %} ({%s target.Kind %}, class {%s target.ClassID %})
+{% else %}- {%s target.ExerciseID %}: weight_kg {%s fmt.Sprintf("%g", target.WeightKg) %}, duration dose ({%s target.Kind %}, class {%s target.ClassID %})
+{% endif %}{% endfor %}
 {% endif %}
 {% if len(modifiers) > 0 %}
 [MODIFIERS]

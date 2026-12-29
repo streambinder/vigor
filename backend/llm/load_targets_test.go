@@ -33,6 +33,7 @@ func shippedLoadClasses(t *testing.T) []model.LoadClass {
 
 func strengthLoadRules() model.MethodologyLoad {
 	return model.MethodologyLoad{
+		Kind:             model.LoadKindRepRange,
 		RepRange:         model.CountRange{Min: 6, Max: 12},
 		OKRepIncrement:   1,
 		EasyRepIncrement: 2,
@@ -89,9 +90,10 @@ func targetFor(
 
 // Cycle 037 shipped knowledge: every mechanic and muscle
 // combination matches a declared class, steps are the
-// ratified 2.5, 5, and 5-7.5 percent, and the reps
-// methodologies declare load rules with the load text while
-// duration methodologies declare none.
+// ratified 2.5, 5, and 5-7.5 percent, and every methodology
+// declares a load kind with the load text (cycle 054):
+// rep_range rules carry range and increments, duration
+// rules carry a prior fraction and no rep range.
 func TestShippedLoadKnowledge(t *testing.T) {
 	classes := shippedLoadClasses(t)
 	for _, class := range classes {
@@ -144,20 +146,26 @@ func TestShippedLoadKnowledge(t *testing.T) {
 	}
 	for _, row := range rows {
 		load := row.Work.Load
-		if load.RepRange.Max > 0 {
+		switch load.Kind {
+		case model.LoadKindRepRange:
 			if load.RepRange.Min <= 0 ||
 				load.RepRange.Min > load.RepRange.Max ||
 				load.OKRepIncrement <= 0 ||
 				load.EasyRepIncrement <= load.OKRepIncrement {
 				t.Errorf("%s load rules = %+v", row.ID, load)
 			}
-			if !strings.Contains(row.Description, "LOAD RULES:") ||
-				!strings.Contains(row.Description, "[LOAD TARGETS]") ||
-				!strings.Contains(row.Description, "prior target") {
-				t.Errorf("%s description does not state load rules", row.ID)
+		case model.LoadKindDuration:
+			if load.PriorFraction <= 0 || load.PriorFraction > 1 ||
+				load.RepRange.Max > 0 {
+				t.Errorf("%s duration load rules = %+v", row.ID, load)
 			}
-		} else if strings.Contains(row.Description, "LOAD RULES:") {
-			t.Errorf("%s states load rules without declaring them", row.ID)
+		default:
+			t.Errorf("%s declares load kind %q", row.ID, load.Kind)
+		}
+		if !strings.Contains(row.Description, "LOAD RULES:") ||
+			!strings.Contains(row.Description, "[LOAD TARGETS]") ||
+			!strings.Contains(row.Description, "prior target") {
+			t.Errorf("%s description does not state load rules", row.ID)
 		}
 	}
 }
@@ -633,5 +641,178 @@ func TestLoadTargetNovelPriorChallenge(t *testing.T) {
 		map[string]int{"chest": 2}), "machine-fly")
 	if target.Kind != "prior" || target.WeightKg != 20 {
 		t.Fatalf("prior under challenge 2 = %+v, want prior 20kg", target)
+	}
+}
+
+// Cycle 054: a duration-kind rule prices weight only. The
+// performed anchor repeats on ok, easy, quality_bad, and
+// unrated ratings and is never scaled by the prior fraction;
+// too easy, too hard, and impossible move it by the class
+// step and decrease percent. Reps stay 0: the dose is
+// duration.
+func TestLoadTargetDurationAnchor(t *testing.T) {
+	classes := shippedLoadClasses(t)
+	catalog := loadFixtureCatalog()
+	load := model.MethodologyLoad{
+		Kind: model.LoadKindDuration, PriorFraction: 0.5,
+	}
+	selected := []pipeline.SelectedExercise{
+		{ExerciseID: "machine-press", Phase: "work"},
+	}
+	for _, tc := range []struct {
+		rating  string
+		reduced bool
+		weight  float64
+		kind    string
+	}{
+		{"ok", false, 50, "anchor"},
+		{"easy", false, 50, "anchor"},
+		{"quality_bad", false, 50, "anchor"},
+		{"", false, 50, "anchor"},
+		{"too_hard", true, 50, "anchor"},
+		{"impossible", true, 50, "anchor"},
+		// large compound machine: +7.5 percent max step,
+		// -5 percent min step, -10 percent decrease, 1kg
+		// rounding
+		{"too_easy", false, 54, "increase"},
+		{"too_hard", false, 48, "decrease"},
+		{"impossible", false, 45, "recalibrate"},
+	} {
+		anchor := pipeline.LoadAnchor{
+			ExerciseID: "machine-press", Performed: true,
+			LastWeight: 50, Rating: tc.rating, Reduced: tc.reduced,
+		}
+		target := targetFor(t, extractLoadTargets(selected, catalog,
+			[]pipeline.LoadAnchor{anchor}, classes, load, 80, nil),
+			"machine-press")
+		if target.WeightKg != tc.weight || target.Kind != tc.kind ||
+			target.Reps != 0 {
+			t.Errorf("rating %q reduced %v target = %+v, want %s %gkg reps 0",
+				tc.rating, tc.reduced, target, tc.kind, tc.weight)
+		}
+	}
+
+	// skipped at an impossible proposal recalibrates from it,
+	// unscaled by the prior fraction
+	anchor := pipeline.LoadAnchor{
+		ExerciseID: "machine-press", Rating: "impossible",
+		ProposedWeight: 50, ImpossibleCount: 1,
+	}
+	target := targetFor(t, extractLoadTargets(selected, catalog,
+		[]pipeline.LoadAnchor{anchor}, classes, load, 80, nil),
+		"machine-press")
+	if target.Kind != "recalibrate" || target.WeightKg != 45 ||
+		target.Reps != 0 {
+		t.Fatalf("skipped impossible = %+v, want recalibrate 45kg reps 0", target)
+	}
+}
+
+// Cycle 054: a duration-kind prior scales the class prior by
+// the declared methodology fraction, duration-mode exercises
+// are priced, and without a similar anchor or a bodyweight
+// no target is invented.
+func TestLoadTargetDurationPrior(t *testing.T) {
+	classes := shippedLoadClasses(t)
+	catalog := loadFixtureCatalog()
+	catalog["loaded-carry"] = model.Exercise{
+		ID: "loaded-carry", Mechanic: "compound",
+		PrimaryMuscles: []string{"legs"},
+		Equipment:      []string{"dumbbell"},
+		Type:           "free_weights", Loadable: true, Mode: "duration",
+	}
+	catalog["cable-fly"] = model.Exercise{
+		ID: "cable-fly", Mechanic: "isolation",
+		PrimaryMuscles: []string{"chest"},
+		Equipment:      []string{"pec deck machine"},
+		Type:           "machines_cables", Loadable: true, Mode: "reps",
+	}
+	load := model.MethodologyLoad{
+		Kind: model.LoadKindDuration, PriorFraction: 0.5,
+	}
+	selected := []pipeline.SelectedExercise{
+		{ExerciseID: "loaded-carry", Phase: "work"},
+		{ExerciseID: "machine-fly", Phase: "work"},
+	}
+	anchors := []pipeline.LoadAnchor{{
+		ExerciseID: "cable-fly", Performed: true,
+		LastWeight: 25, Rating: "ok",
+	}}
+	targets := extractLoadTargets(selected, catalog, anchors,
+		classes, load, 80, nil)
+	// loaded-carry: large compound bodyweight fraction 0.35
+	// of 80kg is 28kg, scaled by the 0.5 prior fraction
+	carry := targetFor(t, targets, "loaded-carry")
+	if carry.Kind != "prior" || carry.WeightKg != 14 || carry.Reps != 0 {
+		t.Fatalf("carry prior = %+v, want prior 14kg reps 0", carry)
+	}
+	// machine-fly: similar prior 0.8 of 25kg is 20kg, scaled
+	// by the 0.5 prior fraction
+	fly := targetFor(t, targets, "machine-fly")
+	if fly.Kind != "prior" || fly.WeightKg != 10 || fly.Reps != 0 {
+		t.Fatalf("fly prior = %+v, want prior 10kg reps 0", fly)
+	}
+
+	// no bodyweight and no similar anchor: no invented target
+	targets = extractLoadTargets(
+		[]pipeline.SelectedExercise{
+			{ExerciseID: "loaded-carry", Phase: "work"},
+		}, catalog, nil, classes, load, 0, nil)
+	if len(targets) != 0 {
+		t.Fatalf("duration targets without prior = %+v, want none", targets)
+	}
+
+	// a rep_range rule still skips the duration-mode exercise
+	targets = extractLoadTargets(
+		[]pipeline.SelectedExercise{
+			{ExerciseID: "loaded-carry", Phase: "work"},
+		}, catalog, nil, classes, strengthLoadRules(), 80, nil)
+	if len(targets) != 0 {
+		t.Fatalf("rep_range targets for duration exercise = %+v, want none", targets)
+	}
+}
+
+// Cycles 053+054: an unrated duration anchor under a fresh
+// challenge 0 on its primary muscle steps the load by the
+// class minimum percent, mirroring the rep_range easy path;
+// challenge 2 holds the performed load, and a rated anchor
+// never reads the challenge.
+func TestLoadTargetDurationUnratedChallenge(t *testing.T) {
+	classes := shippedLoadClasses(t)
+	catalog := loadFixtureCatalog()
+	load := model.MethodologyLoad{
+		Kind: model.LoadKindDuration, PriorFraction: 0.5,
+	}
+	selected := []pipeline.SelectedExercise{
+		{ExerciseID: "machine-press", Phase: "work"},
+	}
+	anchor := pipeline.LoadAnchor{
+		ExerciseID: "machine-press", Performed: true,
+		LastWeight: 50,
+	}
+	// large compound machine: +5 percent min step, 1kg rounding
+	target := targetFor(t, extractLoadTargets(selected, catalog,
+		[]pipeline.LoadAnchor{anchor}, classes, load, 80,
+		map[string]int{"chest": 0}), "machine-press")
+	if target.Kind != "progress" || target.WeightKg != 53 ||
+		target.Reps != 0 {
+		t.Fatalf("unrated duration challenge 0 = %+v, want progress 53kg reps 0", target)
+	}
+
+	target = targetFor(t, extractLoadTargets(selected, catalog,
+		[]pipeline.LoadAnchor{anchor}, classes, load, 80,
+		map[string]int{"chest": 2}), "machine-press")
+	if target.Kind != "anchor" || target.WeightKg != 50 {
+		t.Fatalf("unrated duration challenge 2 = %+v, want anchor 50kg", target)
+	}
+
+	for _, rating := range []string{"ok", "easy"} {
+		anchor.Rating = rating
+		target = targetFor(t, extractLoadTargets(selected, catalog,
+			[]pipeline.LoadAnchor{anchor}, classes, load, 80,
+			map[string]int{"chest": 0}), "machine-press")
+		if target.Kind != "anchor" || target.WeightKg != 50 {
+			t.Fatalf("rated %s duration under challenge 0 = %+v, want anchor 50kg",
+				rating, target)
+		}
 	}
 }
