@@ -20,13 +20,14 @@ var (
 )
 
 // methodologyCoverage counts how many work exercises are compatible with each methodology.
-// an exercise is compatible if its mobility scope matches the methodology's.
+// an exercise is compatible when the methodology declaration
+// admits it as work (cycle 049 loaded mobility included).
 func methodologyCoverage(exercises []model.Exercise, methodologies []model.Methodology) map[string]int {
 	counts := make(map[string]int, len(methodologies))
 	for _, m := range methodologies {
 		work := m.GetWork()
 		for _, ex := range exercises {
-			if ex.IsMobility == work.MobilityOnly {
+			if work.AdmitsWorkExercise(ex) {
 				counts[m.ID]++
 			}
 		}

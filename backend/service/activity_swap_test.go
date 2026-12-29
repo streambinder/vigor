@@ -51,9 +51,23 @@ func TestSwapActivityWorkoutView(t *testing.T) {
 		t.Fatalf("mobility in work err = %v", err)
 	}
 
+	// cycle 049: a loaded mobility pick enters work, and
+	// mobility work swaps inside the flagged pool
+	loaded, err := SwapActivity(ownerID, activity.ID, "windmill")
+	if err != nil || loaded.ExerciseID != "windmill" {
+		t.Fatalf("loaded mobility swap = %+v, %v", loaded, err)
+	}
+	loaded, err = SwapActivity(ownerID, activity.ID, "hip-stretch")
+	if err != nil || loaded.ExerciseID != "hip-stretch" {
+		t.Fatalf("mobility-session swap = %+v, %v", loaded, err)
+	}
+	if _, err := SwapActivity(ownerID, activity.ID, "squat"); err != nil {
+		t.Fatalf("swap back to squat: %v", err)
+	}
+
 	// same exercise is a no-op
 	same, err := SwapActivity(ownerID, activity.ID, "squat")
-	if err != nil || same.ExerciseID != "squat" || same.Reps != 8 {
+	if err != nil || same.ExerciseID != "squat" || same.Reps != 10 {
 		t.Fatalf("no-op swap = %+v, %v", same, err)
 	}
 

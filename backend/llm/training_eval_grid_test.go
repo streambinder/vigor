@@ -411,11 +411,15 @@ func evalRunJudged(t *testing.T, cell evalCell, rep int, req TrainingGenerationR
 		}
 		raw.request = request
 		cardioWorkAllowed := false
+		mobilityOnly := false
+		loadedMobilityAllowed := false
 		minCompoundRestSeconds := 0
 		for i := range req.Methodologies {
 			if req.Methodologies[i].ID == training.Methodology {
 				work := req.Methodologies[i].GetWork()
 				cardioWorkAllowed = work.AllowsCardioWork
+				mobilityOnly = work.MobilityOnly
+				loadedMobilityAllowed = work.AllowsLoadedMobilityWork
 				minCompoundRestSeconds = work.MinCompoundRestSeconds
 			}
 		}
@@ -435,6 +439,8 @@ func evalRunJudged(t *testing.T, cell evalCell, rep int, req TrainingGenerationR
 			Available:               evalAvailableNames(pool),
 			UsedKnowledge:           training.UsedKnowledge,
 			CardioWorkAllowed:       cardioWorkAllowed,
+			MobilityOnly:            mobilityOnly,
+			LoadedMobilityAllowed:   loadedMobilityAllowed,
 			MinCompoundRestSeconds:  minCompoundRestSeconds,
 		}
 		gate := DeterministicGate(input)

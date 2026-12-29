@@ -91,15 +91,16 @@ func TestProviderPools(t *testing.T) {
 
 func TestCoverageCounters(t *testing.T) {
 	strength := model.Methodology{ID: "strength"}
-	_ = strength.SetWork(model.MethodologyWork{MobilityOnly: false})
+	_ = strength.SetWork(model.MethodologyWork{AllowsLoadedMobilityWork: true})
 	mobility := model.Methodology{ID: "mobility"}
 	_ = mobility.SetWork(model.MethodologyWork{MobilityOnly: true})
 	exercises := []model.Exercise{
 		{ID: "squat", Muscles: []string{"quads", "glutes"}},
 		{ID: "stretch", Muscles: []string{"quads"}, IsMobility: true},
+		{ID: "windmill", Muscles: []string{"core"}, IsMobility: true, Loadable: true},
 	}
 	coverage := methodologyCoverage(exercises, []model.Methodology{strength, mobility})
-	if coverage["strength"] != 1 || coverage["mobility"] != 1 {
+	if coverage["strength"] != 2 || coverage["mobility"] != 2 {
 		t.Errorf("methodologyCoverage = %v", coverage)
 	}
 	muscles := muscleCoverage(exercises)

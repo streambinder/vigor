@@ -77,6 +77,14 @@ type JudgeInput struct {
 	// work there. Absent, an unpinned cardio station in the work
 	// phase is unrequested work the gate closes.
 	CardioWorkAllowed bool
+	// MobilityOnly and LoadedMobilityAllowed are the chosen
+	// methodology's mobility admission declaration (cycle 049):
+	// flagged mobility work is admitted in a mobility-only
+	// methodology, and the loaded class where declared.
+	// Anything else in the work phase is phase-migrated work
+	// the gate closes.
+	MobilityOnly          bool
+	LoadedMobilityAllowed bool
 	// MinCompoundRestSeconds is the compound rest floor the
 	// chosen methodology declares, rotation counted. The gate
 	// records a below-floor interval as a note; the DAG enforces
@@ -298,6 +306,20 @@ func DeterministicGate(in JudgeInput) GateResult {
 					!in.CardioWorkAllowed && hasMovementPattern(ex, "Cardio") {
 					violate(fmt.Sprintf(
 						"unrequested cardio work: exercise %s is a cardio station the methodology does not admit as work and no element asked for",
+						activity.ExerciseID))
+				}
+				// Mobility phase: a flagged mobility exercise in
+				// the work phase that the methodology does not
+				// admit as work (cycle 049). Selection pools and
+				// load cleanup close this upstream; the gate is
+				// the net behind them, mirroring unrequested
+				// cardio work. A pin and an explicit program keep
+				// their exemption.
+				if routine.Type == "work" && !pinned && !in.ExplicitProgram &&
+					ex.IsMobility && !in.MobilityOnly &&
+					!(in.LoadedMobilityAllowed && ex.Loadable) {
+					violate(fmt.Sprintf(
+						"mobility phase: exercise %s is a mobility exercise in the work phase the methodology does not admit as work",
 						activity.ExerciseID))
 				}
 				// Hard constraint: an explicit exclusion
@@ -728,7 +750,9 @@ var judgeCriterionSpecs = map[pipeline.JudgeCriterion]judgeCriterionSpec{
 			"with no rotation giving it recovery, is incoherent " +
 			"density for a strength methodology. " +
 			"A cardio opener or finisher the user asked for is coherent, " +
-			"and a mobility methodology session is coherent. When the " +
+			"a mobility methodology session is coherent, and a loaded " +
+			"mobility station the state marks as such is coherent " +
+			"accessory work. When the " +
 			"work phase is training work in a sensible order, answer no.",
 		severity:        "minor",
 		responsibleStep: string(pipeline.StepSelectExercises),
@@ -1147,7 +1171,9 @@ func judgeActivityLine(activity model.Activity, exercises map[string]model.Exerc
 		if len(ex.MovementPattern) > 0 {
 			line += ", patterns " + strings.Join(ex.MovementPattern, "/")
 		}
-		if ex.IsMobility {
+		if ex.IsMobility && ex.Loadable {
+			line += ", loaded mobility exercise"
+		} else if ex.IsMobility {
 			line += ", mobility/stretch exercise"
 		}
 	}

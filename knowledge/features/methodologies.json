@@ -39,7 +39,8 @@
         "rep_range": { "min": 6, "max": 12 },
         "ok_rep_increment": 1,
         "easy_rep_increment": 2
-      }
+      },
+      "allows_loaded_mobility_work": true
     },
     "context": {
       "applies_when": [
@@ -108,7 +109,8 @@
         "rep_range": { "min": 8, "max": 15 },
         "ok_rep_increment": 1,
         "easy_rep_increment": 2
-      }
+      },
+      "allows_loaded_mobility_work": true
     },
     "context": {
       "applies_when": [

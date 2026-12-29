@@ -17,6 +17,8 @@ class MethodologyWork {
   final bool? mobilityOnly;
   @JsonKey(name: 'allows_cardio_work')
   final bool? allowsCardioWork;
+  @JsonKey(name: 'allows_loaded_mobility_work')
+  final bool? allowsLoadedMobilityWork;
   @JsonKey(name: 'min_compound_rest_seconds')
   final int? minCompoundRestSeconds;
   @JsonKey(name: 'rest_step_seconds')
@@ -39,6 +41,7 @@ class MethodologyWork {
     this.maxDifficulty,
     this.mobilityOnly,
     this.allowsCardioWork,
+    this.allowsLoadedMobilityWork,
     this.minCompoundRestSeconds,
     this.restStepSeconds,
     this.blockShape,

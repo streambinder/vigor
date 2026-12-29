@@ -219,6 +219,7 @@ func setupCoverageKnowledge(t *testing.T) *gorm.DB {
 		{ID: "plank", Name: "Plank", Muscles: []string{"core"}, Mode: "duration", Difficulty: 20},
 		{ID: "hip-stretch", Name: "Hip Stretch", Muscles: []string{"glutes"}, Mode: "duration", Difficulty: 10, IsMobility: true},
 		{ID: "cat-cow", Name: "Cat Cow", Muscles: []string{"back"}, Mode: "duration", Difficulty: 5, IsMobility: true},
+		{ID: "windmill", Name: "Windmill", Muscles: []string{"core"}, Mode: "either", Difficulty: 30, IsMobility: true, Loadable: true},
 	} {
 		if err := knowledge.Create(&ex).Error; err != nil {
 			t.Fatalf("seed exercise %s: %v", ex.ID, err)

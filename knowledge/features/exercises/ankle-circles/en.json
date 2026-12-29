@@ -23,6 +23,6 @@
     "Repeat with the other leg"
   ],
   "difficulty": 15,
-  "is_mobility": false,
+  "is_mobility": true,
   "mode": "either"
 }

@@ -21,6 +21,12 @@ type MethodologyWork struct {
 	// session only as an asked opener or finisher pin, never as
 	// unrequested work filling a coverage slot.
 	AllowsCardioWork bool `json:"allows_cardio_work,omitempty"`
+	// AllowsLoadedMobilityWork admits loaded mobility exercises
+	// (mobility flag plus loadable equipment, cycle 049) as
+	// work stations of the methodology. Absent, flagged
+	// mobility reaches work only in a mobility-only
+	// methodology, as an explicit program, or as a pin.
+	AllowsLoadedMobilityWork bool `json:"allows_loaded_mobility_work,omitempty"`
 	// MinCompoundRestSeconds is the shortest interval before a
 	// compound weighted exercise repeats a set, rotation through
 	// other stations included. Zero declares no floor.
@@ -54,6 +60,18 @@ type MethodologyWork struct {
 	// methodology (cycle 037). A zero rep range declares no
 	// load targets: duration work programs without them.
 	Load MethodologyLoad `json:"load,omitempty"`
+}
+
+// AdmitsWorkExercise reports whether the declared work rules
+// admit the exercise into the work pool: a mobility-only
+// methodology admits the flagged pool, every other methodology
+// admits unflagged work plus the loaded mobility class when it
+// declares it (cycle 049).
+func (work MethodologyWork) AdmitsWorkExercise(ex Exercise) bool {
+	if work.MobilityOnly {
+		return ex.IsMobility
+	}
+	return !ex.IsMobility || (work.AllowsLoadedMobilityWork && ex.Loadable)
 }
 
 // MethodologyLoad is the declared double-progression rule of

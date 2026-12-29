@@ -117,8 +117,9 @@ func ShuffleActivity(userID uuid.UUID, activityID string) (model.Activity, error
 	}
 
 	var currentExercise struct {
-		ID      string   `json:"id"`
-		Muscles []string `json:"muscles"`
+		ID         string   `json:"id"`
+		Muscles    []string `json:"muscles"`
+		IsMobility bool     `json:"is_mobility"`
 	}
 	if err := json.Unmarshal(activity.Detail, &currentExercise); err != nil {
 		return model.Activity{}, ErrInvalidExercise
@@ -173,11 +174,20 @@ func ShuffleActivity(userID uuid.UUID, activityID string) (model.Activity, error
 		}
 	}
 
-	// build base query matching by primary muscle with proficiency-based upper bound
+	// build base query matching by primary muscle with proficiency-based upper bound.
+	// Alternatives respect the routine phase (cycle 049): work
+	// shuffles to training work or the loaded mobility class,
+	// mobility work and warmup/cooldown shuffle inside the
+	// flagged pool.
 	baseQuery := func() *gorm.DB {
 		q := database.Knowledge.
 			Model(&model.Exercise{}).
 			Where("exercises.muscles[1] = ?", primaryMuscle)
+		if ctx.routine.Type != "work" || currentExercise.IsMobility {
+			q = q.Where("exercises.is_mobility = ?", true)
+		} else {
+			q = q.Where("(exercises.is_mobility = ? OR exercises.loadable = ?)", false, true)
+		}
 		if capped {
 			q = q.Where("exercises.difficulty <= ?", maxAllowed)
 		}
@@ -236,8 +246,10 @@ func ShuffleActivity(userID uuid.UUID, activityID string) (model.Activity, error
 // owner-only and records the deviation, and the rating later
 // anchors the swapped exercise as the new proposal. The
 // explicit pick is not filtered by equipment, difficulty, or
-// generation exclusions; the catalog must know it, and a
-// mobility exercise cannot enter a work routine (cycle 042).
+// generation exclusions; the catalog must know it, and an
+// unloaded mobility exercise cannot enter ordinary work
+// (cycles 042 and 049). A loaded mobility pick enters work,
+// and flagged picks enter work that is itself mobility work.
 func SwapActivity(userID uuid.UUID, activityID, exerciseID string) (model.Activity, error) {
 	ctx, err := loadActivityContext(userID, activityID)
 	if err != nil {
@@ -256,8 +268,14 @@ func SwapActivity(userID uuid.UUID, activityID, exerciseID string) (model.Activi
 	if err := database.Knowledge.First(&exercise, "id = ?", exerciseID).Error; err != nil {
 		return model.Activity{}, ErrUnknownExercise
 	}
-	if exercise.IsMobility && ctx.routine.Type == "work" {
-		return model.Activity{}, ErrMobilityInWork
+	if exercise.IsMobility && !exercise.Loadable && ctx.routine.Type == "work" {
+		var current struct {
+			IsMobility bool `json:"is_mobility"`
+		}
+		_ = json.Unmarshal(activity.Detail, &current)
+		if !current.IsMobility {
+			return model.Activity{}, ErrMobilityInWork
+		}
 	}
 
 	var actorProfile model.Profile
