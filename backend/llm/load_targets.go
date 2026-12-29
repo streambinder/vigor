@@ -9,50 +9,6 @@ import (
 	"github.com/streambinder/vigor/model"
 )
 
-// loadClassFor extracts the declared load class matching one
-// exercise over its canonical traits: mechanic, primary
-// muscles, and equipment resistance source. A type-specific
-// class wins over a generic one; ties break by fewer primary
-// muscles, then class ID, so the result never depends on row
-// order. No match declares no target for the exercise.
-func loadClassFor(
-	classes []model.LoadClass, ex model.Exercise,
-) (model.LoadClass, bool) {
-	var best model.LoadClass
-	found := false
-	for _, class := range classes {
-		if class.Mechanic != ex.Mechanic {
-			continue
-		}
-		if !slices.ContainsFunc(ex.PrimaryMuscles, func(muscle string) bool {
-			return slices.Contains(class.PrimaryMuscles, muscle)
-		}) {
-			continue
-		}
-		if len(class.ExerciseTypes) > 0 &&
-			!slices.Contains(class.ExerciseTypes, ex.Type) {
-			continue
-		}
-		if !found || classMoreSpecific(class, best) {
-			best, found = class, true
-		}
-	}
-	return best, found
-}
-
-// classMoreSpecific orders matching classes: a declared
-// exercise type beats the generic class, then the narrower
-// muscle list, then the class ID.
-func classMoreSpecific(a, b model.LoadClass) bool {
-	if (len(a.ExerciseTypes) > 0) != (len(b.ExerciseTypes) > 0) {
-		return len(a.ExerciseTypes) > 0
-	}
-	if len(a.PrimaryMuscles) != len(b.PrimaryMuscles) {
-		return len(a.PrimaryMuscles) < len(b.PrimaryMuscles)
-	}
-	return a.ID < b.ID
-}
-
 // roundLoad rounds an extracted target to the declared
 // granularity, never to zero for a positive load.
 func roundLoad(weight, rounding float64) float64 {
@@ -197,7 +153,7 @@ func extractLoadTargets(
 		if !known || !ex.Loadable || ex.Mode == "duration" {
 			continue
 		}
-		class, matched := loadClassFor(classes, ex)
+		class, matched := model.LoadClassFor(classes, ex)
 		if !matched {
 			continue
 		}

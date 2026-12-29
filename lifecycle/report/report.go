@@ -10,14 +10,19 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+
+	"github.com/streambinder/vigor/model"
 )
 
 // Manifest records the identity and outcome totals of one run.
 type Manifest struct {
-	Profile        string  `json:"profile"`
-	Length         string  `json:"length"`
-	Actor          string  `json:"actor"`
-	Vigor          string  `json:"vigor"`
+	Profile string `json:"profile"`
+	Length  string `json:"length"`
+	Actor   string `json:"actor"`
+	Vigor   string `json:"vigor"`
+	// Feedback is the feedback variant the run submitted: both
+	// channels, or the explicit slider-only variant.
+	Feedback       string  `json:"feedback"`
 	Seed           int64   `json:"seed"`
 	StartDate      string  `json:"start_date"`
 	Days           int     `json:"days"`
@@ -46,13 +51,15 @@ type Event struct {
 }
 
 // SessionRecord is one simulated day: the action taken, the served
-// training reference when any, its execution quality, oracle anomalies
-// and metrics.
+// training when any, its execution quality, oracle anomalies and
+// metrics. Training is the full served structure, persisted so a
+// finding replays offline from the evidence alone.
 type SessionRecord struct {
 	Day         int                `json:"day"`
 	Date        string             `json:"date"`
 	Action      string             `json:"action"`
 	TrainingID  string             `json:"training_id,omitempty"`
+	Training    *model.Training    `json:"training,omitempty"`
 	DurationMin int                `json:"duration_min,omitempty"`
 	Quality     *bool              `json:"quality,omitempty"`
 	Anomalies   []string           `json:"anomalies,omitempty"`
@@ -112,6 +119,7 @@ func markdown(m Manifest, events []Event, sessions []SessionRecord) string {
 	fmt.Fprintf(&b, "- Length: %s (%d days from %s)\n", m.Length, m.Days, m.StartDate)
 	fmt.Fprintf(&b, "- Actor: %s\n", m.Actor)
 	fmt.Fprintf(&b, "- Vigor: %s\n", m.Vigor)
+	fmt.Fprintf(&b, "- Feedback: %s\n", m.Feedback)
 	fmt.Fprintf(&b, "- Seed: %d\n", m.Seed)
 	fmt.Fprintf(&b, "- Code: %s\n", m.CodeSHA)
 	fmt.Fprintf(&b, "- Started: %s, finished: %s\n\n", m.StartedAt, m.FinishedAt)

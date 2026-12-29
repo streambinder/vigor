@@ -6,12 +6,14 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/streambinder/vigor/model"
 )
 
 func testManifest() Manifest {
 	return Manifest{
 		Profile: "experienced-hypertrophy-posture", Length: "1m", Actor: "stub",
-		Vigor: "fake", Seed: 42, StartDate: "2027-01-04", Days: 30, Sessions: 16,
+		Vigor: "fake", Feedback: "both", Seed: 42, StartDate: "2027-01-04", Days: 30, Sessions: 16,
 		CodeSHA: "abc123", StartedAt: "2027-01-04T08:00:00Z",
 		FinishedAt: "2027-01-04T08:10:00Z", RuntimeSeconds: 600, Anomalies: 1,
 		GenerationAttempts: 19, GenerationFailures: 3, Outcome: "complete",
@@ -119,5 +121,55 @@ func TestWriteErrors(t *testing.T) {
 		if err := Write(dir, testManifest(), nil, nil); err == nil {
 			t.Errorf("write with %s as directory succeeded", name)
 		}
+	}
+}
+
+// Replay persistence (cycle 051): sessions.jsonl carries the full
+// served structure, block rest included, for offline replay.
+func TestWritePersistsServedTraining(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "run")
+	training := &model.Training{
+		Methodology: "strength", Duration: 3050,
+		Routines: []model.Routine{
+			{Type: "work", Blocks: []model.Block{
+				{Repeats: 4, Rest: 150, Activities: []model.Activity{
+					{ExerciseID: "fixture-exercise", Reps: 10, WeightKg: 40, Rest: 0},
+				}},
+			}},
+		},
+	}
+	sessions := []SessionRecord{
+		{Day: 0, Date: "2027-01-04", Action: "train", TrainingID: "t1", Training: training},
+		{Day: 1, Date: "2027-01-05", Action: "rest"},
+	}
+	if err := Write(dir, testManifest(), nil, sessions); err != nil {
+		t.Fatal(err)
+	}
+	raw, err := os.ReadFile(filepath.Join(dir, "sessions.jsonl"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	lines := strings.Split(strings.TrimSpace(string(raw)), "\n")
+	if len(lines) != 2 {
+		t.Fatalf("sessions lines: %d", len(lines))
+	}
+	var record SessionRecord
+	if err := json.Unmarshal([]byte(lines[0]), &record); err != nil {
+		t.Fatal(err)
+	}
+	if record.Training == nil || len(record.Training.Routines) != 1 ||
+		record.Training.Routines[0].Blocks[0].Rest != 150 ||
+		record.Training.Routines[0].Blocks[0].Activities[0].ExerciseID != "fixture-exercise" {
+		t.Errorf("served structure not persisted: %s", lines[0])
+	}
+	if strings.Contains(lines[1], `"training"`) {
+		t.Errorf("rest day carries a training: %s", lines[1])
+	}
+	reportRaw, err := os.ReadFile(filepath.Join(dir, "report.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(reportRaw), "- Feedback: both") {
+		t.Errorf("report feedback variant: %s", reportRaw)
 	}
 }

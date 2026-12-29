@@ -2,6 +2,7 @@ package model
 
 import (
 	"fmt"
+	"slices"
 	"time"
 
 	"github.com/lib/pq"
@@ -72,4 +73,47 @@ func (c LoadClass) Validate() error {
 		return fmt.Errorf("load class %s rounding unusable", c.ID)
 	}
 	return nil
+}
+
+// LoadClassFor extracts the declared load class matching one
+// exercise over its canonical traits: mechanic, primary muscles,
+// and equipment resistance source. A type-specific class wins over
+// a generic one; ties break by fewer primary muscles, then class
+// ID, so the result never depends on row order. No match declares
+// no class for the exercise. It is the single matching rule:
+// generation load targets and external consumers read it here.
+func LoadClassFor(classes []LoadClass, ex Exercise) (LoadClass, bool) {
+	var best LoadClass
+	found := false
+	for _, class := range classes {
+		if class.Mechanic != ex.Mechanic {
+			continue
+		}
+		if !slices.ContainsFunc(ex.PrimaryMuscles, func(muscle string) bool {
+			return slices.Contains(class.PrimaryMuscles, muscle)
+		}) {
+			continue
+		}
+		if len(class.ExerciseTypes) > 0 &&
+			!slices.Contains(class.ExerciseTypes, ex.Type) {
+			continue
+		}
+		if !found || loadClassMoreSpecific(class, best) {
+			best, found = class, true
+		}
+	}
+	return best, found
+}
+
+// loadClassMoreSpecific orders matching classes: a declared
+// exercise type beats the generic class, then the narrower muscle
+// list, then the class ID.
+func loadClassMoreSpecific(a, b LoadClass) bool {
+	if (len(a.ExerciseTypes) > 0) != (len(b.ExerciseTypes) > 0) {
+		return len(a.ExerciseTypes) > 0
+	}
+	if len(a.PrimaryMuscles) != len(b.PrimaryMuscles) {
+		return len(a.PrimaryMuscles) < len(b.PrimaryMuscles)
+	}
+	return a.ID < b.ID
 }

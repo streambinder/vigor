@@ -173,9 +173,12 @@ func TestEnforceCompoundRestFloor(t *testing.T) {
 	}
 	got := enforceCompoundRestFloor(newStraight(), 90, 10, byID)
 	activity := got.Routines[0].Blocks[0].Activities[0]
-	if activity.Rest+got.Routines[0].Blocks[0].Rest < 90 {
-		t.Errorf("straight-set interval = %ds, want at least the 90s floor",
-			activity.Rest+got.Routines[0].Blocks[0].Rest)
+	// Cycle 051: the effective interval is the block rest alone,
+	// never activity plus block; the deficit lands on the block
+	// rest because that rest is the effective one.
+	if got.Routines[0].Blocks[0].Rest < 90 || activity.Rest != 30 {
+		t.Errorf("straight-set block rest = %ds activity rest = %ds, want block at the 90s floor",
+			got.Routines[0].Blocks[0].Rest, activity.Rest)
 	}
 	rotating := pipeline.LoadProgramming{Routines: []pipeline.ProgrammedRoutine{
 		{Type: "work", Blocks: []pipeline.ProgrammedBlock{
@@ -330,22 +333,21 @@ func TestQuantizeLoadRestsAndFloorRoundsUp(t *testing.T) {
 	}
 
 	byID := programRulesByID(programRulesPool())
-	// Interval 30 + 30 = 60 against a 95s floor: the deficit
-	// is 35, and the raised activity rest rounds up to 70.
+	// Effective interval is the 30s block rest against a 95s
+	// floor: the deficit is 65, and the raised block rest rounds
+	// up to 100. The activity rest is not effective here and
+	// does not move.
 	floored := enforceCompoundRestFloor(got, 95, 10, byID)
 	activity := floored.Routines[1].Blocks[0].Activities[0]
-	if activity.Rest != 70 {
-		t.Errorf("floor-raised rest = %ds, want 70 (deficit rounded up)",
-			activity.Rest)
-	}
-	if interval := activity.Rest + floored.Routines[1].Blocks[0].Rest; interval < 95 {
-		t.Errorf("floored interval = %ds, want at least the 95s floor", interval)
+	if floored.Routines[1].Blocks[0].Rest != 100 || activity.Rest != 30 {
+		t.Errorf("floor-raised block rest = %ds activity rest = %ds, want 100 and 30",
+			floored.Routines[1].Blocks[0].Rest, activity.Rest)
 	}
 
 	// A rotating block raises the shared block rest instead,
-	// also rounded up: each station rests 10 + 21 + 10 + 21 +
-	// 10 + block rest, so a 90s floor needs 18 more seconds
-	// and the block rest lands on 20.
+	// also rounded up: each station interval is 10 + 28 + 10 +
+	// 28 + 10 = 86 at backend work seconds, so a 90s floor
+	// needs 4 more seconds and the block rest lands on 10.
 	rotating := pipeline.LoadProgramming{Routines: []pipeline.ProgrammedRoutine{
 		{Type: "work", Blocks: []pipeline.ProgrammedBlock{
 			{Repeats: 3, Rest: 0, Activities: []pipeline.ProgrammedActivity{
@@ -356,8 +358,8 @@ func TestQuantizeLoadRestsAndFloorRoundsUp(t *testing.T) {
 		}},
 	}}
 	floored = enforceCompoundRestFloor(rotating, 90, 10, byID)
-	if blockRest := floored.Routines[0].Blocks[0].Rest; blockRest != 20 {
-		t.Errorf("rotating floor block rest = %ds, want 20", blockRest)
+	if blockRest := floored.Routines[0].Blocks[0].Rest; blockRest != 10 {
+		t.Errorf("rotating floor block rest = %ds, want 10", blockRest)
 	}
 }
 

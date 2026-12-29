@@ -3,14 +3,38 @@
 Manual, expensive simulation of a fake user life against Vigor.
 No CI workflow launches a run; CI runs the unit tests only.
 
+## Knowledge database
+
+The knowledge database comes from the prebuilt image, never from
+a local bootstrap: embedding the catalog locally repeats paid
+work the image already carries. Start the image tagged with the
+launch code commit:
+
+```sh
+docker run -d --name vigor-lifecycle-knowledge \
+  -e POSTGRES_PASSWORD=<local-password> \
+  -p 5433:5432 \
+  ghcr.io/streambinder/vigor/knowledge:<launch-code-sha>
+```
+
+The image publishes on master commits that change the knowledge
+features. When the launch commit did not change knowledge, the
+identical catalog is the most recent earlier knowledge tag; use
+that tag and record it with the run. Point `KNOWLEDGE_URL` at the
+container:
+
+```sh
+KNOWLEDGE_URL=postgres://user:<local-password>@localhost:5433/db?sslmode=disable
+```
+
 ## Run
 
 Real run, from this directory, with an isolated user database and
-a seeded knowledge database:
+the knowledge container above:
 
 ```sh
 DATABASE_URL=postgres://... \
-KNOWLEDGE_URL=postgres://... \
+KNOWLEDGE_URL=postgres://user:...@localhost:5433/db?sslmode=disable \
 OPENAI_ENDPOINT=https://... OPENAI_MODEL=... OPENAI_TOKEN=... \
 LIFECYCLE_ACTOR_ENDPOINT=https://... \
 LIFECYCLE_ACTOR_MODEL=vigor_actor \
@@ -21,6 +45,15 @@ go run ./cmd/lifecycle -profile experienced-hypertrophy-posture -length 1m -seed
 The user database must be isolated. Fake-time partition
 maintenance drops partitions older than fake today minus the
 retention window. Never point a run at production data.
+
+Feedback submits both channels the app collects, the per-exercise
+slider and the per-muscle challenge. The explicit slider-only
+variant withholds the muscle challenge:
+
+```sh
+go run ./cmd/lifecycle -profile experienced-hypertrophy-posture \
+  -length 1m -seed 42 -feedback slider-only
+```
 
 Engine proof without provisioned models, explicitly labelled in
 the manifest:
@@ -33,11 +66,18 @@ go run ./cmd/lifecycle -profile experienced-hypertrophy-posture \
 Lengths are `1w`, `1m`, `6m`, and `1y`. Output lands in
 `runs/<profile>-<length>-<seed>/` unless `-out` says otherwise:
 `manifest.json`, `events.jsonl`, `sessions.jsonl`, `report.md`.
+Each trained day in `sessions.jsonl` carries the full served
+training structure, so a finding replays offline from the
+evidence alone.
 
 ## Design
 
 Cycle 046 spec: `.github/specs/046-lifecycle-simulation/`.
+Fidelity rule, cycle 051: `.github/specs/051-lifecycle-fidelity/`.
 The actor LLM proposes structured life intentions. The
 deterministic engine validates and quantifies body, health,
 fatigue, execution, and feedback. Vigor generates through the
-real service paths. A deterministic oracle measures the result.
+real service paths and the harness consumes the backend as-is:
+served structure, duration, effective rest, load classes and the
+feedback vocabulary are the backend's, never a second copy. A
+deterministic oracle measures the result.

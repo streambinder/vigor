@@ -29,13 +29,14 @@ import (
 // an isolated user database: fake-time partition maintenance drops
 // partitions older than fake today minus retention.
 type Real struct {
-	fake      *clock.Fake
-	userID    uuid.UUID
-	partnerID uuid.UUID
-	gymIDs    map[string]string
-	planID    uuid.UUID
-	loc       *time.Location
-	bootFn    func() error
+	fake        *clock.Fake
+	userID      uuid.UUID
+	partnerID   uuid.UUID
+	gymIDs      map[string]string
+	planID      uuid.UUID
+	loc         *time.Location
+	bootFn      func() error
+	loadClasses []model.LoadClass
 }
 
 // NewReal returns the real adapter. Setup validates environment.
@@ -282,14 +283,29 @@ func (r *Real) Generate(req engine.GenerateRequest) (engine.Served, error) {
 	return r.served(training)
 }
 
+// served flattens one served training for the latent model and
+// keeps the structure itself as-is. Every derived value comes from
+// the backend: work seconds, effective rest after the occurrence,
+// effective interval before the exercise repeats, and the declared
+// load class matched over canonical traits. The persisted copy
+// drops the generation trajectory and user linkage; the structure
+// is the replay evidence.
 func (r *Real) served(training *model.Training) (engine.Served, error) {
+	classes, err := r.classes()
+	if err != nil {
+		return engine.Served{}, err
+	}
 	activities := []athlete.Activity{}
 	for _, routine := range training.Routines {
 		for _, block := range routine.Blocks {
-			for _, activity := range block.Activities {
+			for index, activity := range block.Activities {
 				meta, err := catalogExercise(activity.ExerciseID)
 				if err != nil {
 					return engine.Served{}, err
+				}
+				loadClass := ""
+				if class, ok := model.LoadClassFor(classes, meta); ok {
+					loadClass = class.ID
 				}
 				activities = append(activities, athlete.Activity{
 					ID: activity.ID, ExerciseID: activity.ExerciseID, Name: activity.Name,
@@ -298,7 +314,10 @@ func (r *Real) served(training *model.Training) (engine.Served, error) {
 					SecondaryMuscles: meta.SecondaryMuscles, Patterns: meta.MovementPattern,
 					Equipment: meta.Equipment, Difficulty: meta.Difficulty,
 					Sets: block.Repeats, Reps: activity.Reps, DurationSec: activity.Duration,
-					RestSec: activity.Rest, WeightKG: activity.WeightKg,
+					WorkSec:      model.ActivityWorkDuration(activity),
+					RestAfterSec: block.EffectiveRestAfter(index),
+					RestSec:      block.EffectiveInterval(index),
+					WeightKG:     activity.WeightKg, LoadClass: loadClass,
 				})
 			}
 		}
@@ -307,7 +326,29 @@ func (r *Real) served(training *model.Training) (engine.Served, error) {
 	if training.Trajectory != nil {
 		ref = "trajectory:" + training.ID.String()
 	}
-	return engine.Served{TrainingID: training.ID.String(), Activities: activities, TrajectoryRef: ref}, nil
+	replay := *training
+	replay.Trajectory = nil
+	replay.User = model.User{}
+	replay.Gym = nil
+	replay.Parent = nil
+	return engine.Served{
+		TrainingID: training.ID.String(), Training: &replay,
+		Activities: activities, TrajectoryRef: ref,
+	}, nil
+}
+
+// classes loads the declared load classes from the knowledge
+// database once; matching itself is the backend rule.
+func (r *Real) classes() ([]model.LoadClass, error) {
+	if r.loadClasses != nil {
+		return r.loadClasses, nil
+	}
+	var classes []model.LoadClass
+	if err := database.Knowledge.Find(&classes).Error; err != nil {
+		return nil, fmt.Errorf("load classes: %w", err)
+	}
+	r.loadClasses = classes
+	return classes, nil
 }
 
 func catalogExercise(id string) (model.Exercise, error) {
@@ -319,38 +360,100 @@ func catalogExercise(id string) (model.Exercise, error) {
 	return exercise, nil
 }
 
-// Complete submits execution feedback through the completion path.
+// Complete submits execution feedback through the completion path,
+// in the shape the app collects it: the per-exercise slider for
+// unique work exercises, the per-muscle challenge deviations, joint
+// pain in canonical groups, and work actuals carrying deviation
+// fields only.
 func (r *Real) Complete(served engine.Served, exec athlete.Execution, comment string, submitFeedback bool) error {
-	actuals := map[string]model.ActivityActual{}
-	challenge := map[string]int{}
-	var jointPain []string
+	activityFeedback, actuals, challenge, jointPain := completionPayload(served, exec, submitFeedback)
 	quality := exec.Quality
 	message := comment
-	if submitFeedback {
-		for id, actual := range exec.Actuals {
-			actuals[id] = model.ActivityActual{
-				Reps: actual.Reps, Duration: actual.DurationSec,
-				WeightKg: actual.WeightKG, Skipped: actual.Skipped,
-			}
-		}
-		// Athlete challenge is -2..2; Vigor stores 0 barely
-		// challenged, 2 at the limit, neutral omitted.
-		for muscle, rating := range exec.MuscleChallenge {
-			switch {
-			case rating <= -1:
-				challenge[muscle] = 0
-			case rating >= 1:
-				challenge[muscle] = 2
-			}
-		}
-		jointPain = exec.JointPain
-	} else {
+	if !submitFeedback {
 		message = ""
 	}
 	completedIn := exec.CompletedInMin * 60
 	_, err := service.CompleteTraining(
 		r.userID, served.TrainingID, &quality, "", message,
-		map[string]string{}, actuals, nil, &completedIn, challenge, jointPain,
+		activityFeedback, actuals, nil, &completedIn, challenge, jointPain,
 	)
 	return err
+}
+
+// completionPayload folds one execution into the completion shape.
+// Without submitted feedback every channel is empty, as before. The
+// latent muscle challenge (-2..2) translates to the app scale:
+// easy reads barely challenged, hard reads at the limit, neutral
+// omits. Values outside the canonical muscle vocabulary never
+// reach the backend.
+func completionPayload(
+	served engine.Served, exec athlete.Execution, submitFeedback bool,
+) (map[string]string, map[string]model.ActivityActual, map[string]int, []string) {
+	activityFeedback := map[string]string{}
+	actuals := map[string]model.ActivityActual{}
+	challenge := map[string]int{}
+	var jointPain []string
+	if !submitFeedback {
+		return activityFeedback, actuals, challenge, jointPain
+	}
+	prescribed := map[string]athlete.Activity{}
+	for _, act := range served.Activities {
+		if act.Phase != "" && !strings.EqualFold(act.Phase, "work") {
+			continue
+		}
+		prescribed[act.ID] = act
+		if rating, ok := exec.ActivityFeedback[act.ExerciseID]; ok {
+			activityFeedback[act.ExerciseID] = rating
+		}
+	}
+	for id, actual := range exec.Actuals {
+		act, work := prescribed[id]
+		if !work {
+			continue
+		}
+		if folded, ok := deviationActual(act, actual); ok {
+			actuals[id] = folded
+		}
+	}
+	for muscle, rating := range exec.MuscleChallenge {
+		if !model.ValidMuscleGroup(muscle) {
+			continue
+		}
+		switch {
+		case rating <= -1:
+			challenge[muscle] = 0
+		case rating >= 1:
+			challenge[muscle] = 2
+		}
+	}
+	for _, muscle := range exec.JointPain {
+		if model.ValidMuscleGroup(muscle) {
+			jointPain = append(jointPain, muscle)
+		}
+	}
+	return activityFeedback, actuals, challenge, jointPain
+}
+
+// deviationActual folds one performed dose into the app actual
+// shape: a skipped activity records the flag alone, and a field
+// enters the record only when it deviates from the prescription.
+// An untouched activity records nothing.
+func deviationActual(act athlete.Activity, actual athlete.Actual) (model.ActivityActual, bool) {
+	if actual.Skipped {
+		return model.ActivityActual{Skipped: true}, true
+	}
+	folded := model.ActivityActual{}
+	if actual.Reps != nil && *actual.Reps != act.Reps {
+		folded.Reps = actual.Reps
+	}
+	if actual.DurationSec != nil && *actual.DurationSec != act.DurationSec {
+		folded.Duration = actual.DurationSec
+	}
+	if actual.WeightKG != nil && *actual.WeightKG != act.WeightKG {
+		folded.WeightKg = actual.WeightKG
+	}
+	if folded.Reps == nil && folded.Duration == nil && folded.WeightKg == nil {
+		return folded, false
+	}
+	return folded, true
 }

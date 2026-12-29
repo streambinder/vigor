@@ -588,9 +588,11 @@ func (t *Training) PurgeRepsDuration(durationBased bool) {
 	}
 }
 
-// activityWorkDuration returns the effective work duration for an activity,
-// mirroring the app's IntervalController heuristic.
-func activityWorkDuration(a Activity) int {
+// ActivityWorkDuration returns the effective work duration for an
+// activity, mirroring the app's IntervalController heuristic. It is
+// the single source for the seconds one set takes: the duration
+// builder, the rest floor and external consumers read it here.
+func ActivityWorkDuration(a Activity) int {
 	if a.Duration > 0 {
 		return a.Duration
 	}
@@ -598,6 +600,46 @@ func activityWorkDuration(a Activity) int {
 		return a.Reps * WeightActivityDurationPerRep
 	}
 	return 30
+}
+
+// EffectiveRestAfter returns the rest that follows one occurrence
+// of the activity at index inside a block repeat, under the same
+// interval semantics the duration builder plays: inside a repeat
+// the activity rest stands; at the end of a repeat the block rest
+// is preferred and the activity rest is the fallback. The two
+// rests never sum. An out-of-range index rests zero. The final
+// occurrence of a training plays no trailing rest; that omission
+// belongs to the duration builder, not to this accessor.
+func (b Block) EffectiveRestAfter(index int) int {
+	if index < 0 || index >= len(b.Activities) {
+		return 0
+	}
+	if index == len(b.Activities)-1 && b.Rest > 0 {
+		return b.Rest
+	}
+	return b.Activities[index].Rest
+}
+
+// EffectiveInterval returns the seconds between the end of one set
+// of the activity at index and the start of its next set in the
+// same block rotation: its effective rest after, plus the work and
+// effective rest of every other station the rotation passes. A
+// straight-sets block reports its effective rest alone. The value
+// describes the rotation as programmed; a block repeated once has
+// no next set, and callers that floor the interval decide that
+// case themselves.
+func (b Block) EffectiveInterval(index int) int {
+	if index < 0 || index >= len(b.Activities) {
+		return 0
+	}
+	interval := b.EffectiveRestAfter(index)
+	for k, other := range b.Activities {
+		if k == index {
+			continue
+		}
+		interval += ActivityWorkDuration(other) + b.EffectiveRestAfter(k)
+	}
+	return interval
 }
 
 // calcIntervalDuration computes total seconds for routines matching any of the given types,
@@ -639,22 +681,17 @@ func (t *Training) calcIntervalDuration(routineTypes ...string) int {
 				for ai, activity := range block.Activities {
 					isLastInRepeat := ai == len(block.Activities)-1
 
-					intervals = append(intervals, interval{isRest: false, duration: activityWorkDuration(activity)})
+					intervals = append(intervals, interval{isRest: false, duration: ActivityWorkDuration(activity)})
 
 					isLastRoutine := ri == len(routines)-1
 					isLastBlock := bi == len(routine.Blocks)-1
 					isLastRepeat := repeat == block.Repeats-1
 					isLastOfTraining := isLastRoutine && isLastBlock && isLastRepeat && isLastInRepeat
 
-					if isLastInRepeat && !isLastOfTraining {
-						// prefer block rest; fall back to last activity's own rest
-						if block.Rest > 0 {
-							addRest(block.Rest)
-						} else if activity.Rest > 0 {
-							addRest(activity.Rest)
+					if !isLastOfTraining {
+						if rest := block.EffectiveRestAfter(ai); rest > 0 {
+							addRest(rest)
 						}
-					} else if !isLastInRepeat && activity.Rest > 0 {
-						addRest(activity.Rest)
 					}
 				}
 			}

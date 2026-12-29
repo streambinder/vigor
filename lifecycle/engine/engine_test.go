@@ -4,6 +4,7 @@ import (
 	"context"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -101,5 +102,60 @@ func TestBudgetCoverageAndCooldown(t *testing.T) {
 	_ = mods
 	if budget.Counts()["illness"] != 1 {
 		t.Fatalf("counts %v", budget.Counts())
+	}
+}
+
+// Feedback variants (cycle 051): both channels by default, the
+// explicit slider-only variant withholds the muscle challenge, and
+// sessions evidence persists the served structure.
+func TestRunFeedbackVariants(t *testing.T) {
+	profile, _ := profiles.ByID("experienced-hypertrophy-posture")
+	profile.FeedbackCompleteness = 1
+	run := func(feedback string) (*vigor.Fake, string, error) {
+		fake := vigor.NewFake()
+		out := filepath.Join(t.TempDir(), "run")
+		manifest, err := engine.Run(context.Background(), engine.Config{
+			Profile: profile, Length: "1w", Seed: 42,
+			Start:    time.Date(2027, 1, 4, 0, 0, 0, 0, time.UTC),
+			Actor:    actor.NewStub(42),
+			Adapter:  fake,
+			OutDir:   out,
+			Feedback: feedback,
+		})
+		if err == nil && manifest.Feedback != feedback {
+			t.Fatalf("manifest feedback = %q, want %q", manifest.Feedback, feedback)
+		}
+		return fake, out, err
+	}
+	fake, out, err := run(engine.FeedbackBoth)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if fake.Completions == 0 || len(fake.LastExecution.ActivityFeedback) == 0 {
+		t.Fatalf("both channels: completions %d slider %v", fake.Completions, fake.LastExecution.ActivityFeedback)
+	}
+	if len(fake.LastExecution.MuscleChallenge) == 0 {
+		t.Errorf("both channels: muscle challenge withheld: %+v", fake.LastExecution)
+	}
+	raw, err := os.ReadFile(filepath.Join(out, "sessions.jsonl"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(raw), `"training"`) || !strings.Contains(string(raw), `"routines"`) {
+		t.Errorf("sessions evidence lacks served structure")
+	}
+
+	fake, _, err = run(engine.FeedbackSliderOnly)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(fake.LastExecution.ActivityFeedback) == 0 {
+		t.Errorf("slider-only: slider withheld")
+	}
+	if fake.LastExecution.MuscleChallenge != nil {
+		t.Errorf("slider-only: challenge submitted: %v", fake.LastExecution.MuscleChallenge)
+	}
+	if _, _, err := run("challenge-only"); err == nil {
+		t.Fatal("expected unknown feedback variant error")
 	}
 }

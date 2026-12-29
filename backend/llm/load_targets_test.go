@@ -114,7 +114,7 @@ func TestShippedLoadKnowledge(t *testing.T) {
 				Mechanic: mechanic, PrimaryMuscles: []string{muscle.ID},
 				Type: "free_weights",
 			}
-			if _, ok := loadClassFor(classes, ex); !ok {
+			if _, ok := model.LoadClassFor(classes, ex); !ok {
 				t.Errorf("no load class for %s %s", mechanic, muscle.ID)
 			}
 		}

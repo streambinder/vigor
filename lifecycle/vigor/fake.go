@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/streambinder/vigor/model"
+
 	"github.com/streambinder/vigor/lifecycle/athlete"
 	"github.com/streambinder/vigor/lifecycle/engine"
 	"github.com/streambinder/vigor/lifecycle/health"
@@ -17,6 +19,11 @@ type Fake struct {
 	clock   time.Time
 	count   int
 	synced  int
+	// LastExecution and LastSubmitFeedback record the most recent
+	// completion, so engine proofs can assert the feedback shape.
+	LastExecution      athlete.Execution
+	LastSubmitFeedback bool
+	Completions        int
 }
 
 // NewFake returns the fake adapter.
@@ -53,6 +60,10 @@ func (f *Fake) Readiness(loc *time.Location) (*int, error) {
 // Generate serves a deterministic session from favorite exercises
 // plus generic work across muscle groups, honoring requested type
 // and duration so engine proofs measure the engine, not the fake.
+// The structure is a real backend training: straight-set work
+// blocks carry their rest on the block, and every derived value
+// comes from the backend accessors, exactly as the real adapter
+// serves it.
 func (f *Fake) Generate(req engine.GenerateRequest) (engine.Served, error) {
 	f.count++
 	workType := req.Type
@@ -62,19 +73,32 @@ func (f *Fake) Generate(req engine.GenerateRequest) (engine.Served, error) {
 	if workType == "" {
 		workType = "bodyweight"
 	}
+	training := &model.Training{
+		Name: "fake", Methodology: "strength",
+		Duration: req.DurationMin * 60,
+	}
 	activities := []athlete.Activity{}
 	add := func(id, phase string, difficulty int, primary []string, equipment []string) {
 		weight := 0.0
 		if phase == "work" && workType != "bodyweight" && workType != "bands" {
 			weight = f.profile.LoadAnchors[2]
 		}
-		activities = append(activities, athlete.Activity{
+		activity := model.Activity{
 			ID:         fmt.Sprintf("fake-%d-%d", f.count, len(activities)),
-			ExerciseID: id, Name: id, Type: workType, Mechanic: "compound",
-			Mode: "reps", Phase: phase, PrimaryMuscles: primary,
-			Patterns: []string{"Push"}, Equipment: equipment,
-			Difficulty: difficulty, Sets: 4, Reps: 12, RestSec: 120,
-			WeightKG: weight,
+			ExerciseID: id, Name: id, Reps: 12, WeightKg: weight,
+		}
+		block := model.Block{Repeats: 4, Rest: 120, Activities: []model.Activity{activity}}
+		routine := model.Routine{Type: phase, Blocks: []model.Block{block}}
+		training.Routines = append(training.Routines, routine)
+		activities = append(activities, athlete.Activity{
+			ID: activity.ID, ExerciseID: id, Name: id, Type: workType,
+			Mechanic: "compound", Mode: "reps", Phase: phase,
+			PrimaryMuscles: primary, Patterns: []string{"Push"},
+			Equipment: equipment, Difficulty: difficulty, Sets: block.Repeats,
+			Reps: activity.Reps, WorkSec: model.ActivityWorkDuration(activity),
+			RestAfterSec: block.EffectiveRestAfter(0),
+			RestSec:      block.EffectiveInterval(0),
+			WeightKG:     weight, LoadClass: profiles.LoadClasses[4],
 		})
 	}
 	if !req.SkipWarmup {
@@ -98,14 +122,19 @@ func (f *Fake) Generate(req engine.GenerateRequest) (engine.Served, error) {
 	if !req.SkipWarmup {
 		add("cooldown-stretch", "cooldown", 12, []string{"legs"}, nil)
 	}
+	training.Duration = training.CalculateDuration()
 	return engine.Served{
 		TrainingID:    fmt.Sprintf("fake-training-%d", f.count),
+		Training:      training,
 		Activities:    activities,
 		TrajectoryRef: fmt.Sprintf("fake-trajectory-%d", f.count),
 	}, nil
 }
 
-// Complete accepts the execution.
+// Complete accepts the execution and records it for assertions.
 func (f *Fake) Complete(served engine.Served, exec athlete.Execution, comment string, submitFeedback bool) error {
+	f.LastExecution = exec
+	f.LastSubmitFeedback = submitFeedback
+	f.Completions++
 	return nil
 }

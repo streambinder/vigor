@@ -10,12 +10,17 @@ import (
 	"math"
 	"strings"
 
+	"github.com/streambinder/vigor/model"
+
 	"github.com/streambinder/vigor/lifecycle/athlete"
 	"github.com/streambinder/vigor/lifecycle/profiles"
 )
 
 // Input is everything the oracle judges about one served training.
+// Training is the served structure as-is: duration is the backend's
+// own measure on it, never a lifecycle formula.
 type Input struct {
+	Training           *model.Training
 	Profile            profiles.Profile
 	RequestedDuration  int
 	RequestedType      string
@@ -40,8 +45,10 @@ func Evaluate(in Input) Result {
 	work := []athlete.Activity{}
 	hasWarmup, hasCooldown := false, false
 	servedSec := 0.0
+	if in.Training != nil {
+		servedSec = float64(in.Training.CalculateDuration())
+	}
 	for _, act := range in.Activities {
-		servedSec += activitySeconds(act)
 		switch strings.ToLower(act.Phase) {
 		case "warmup":
 			hasWarmup = true
@@ -274,16 +281,6 @@ func checkReadiness(in Input, res *Result) {
 			"readiness_incoherent: readiness %d vs latent fatigue %.0f",
 			*in.Readiness, avg))
 	}
-}
-
-// activitySeconds estimates the served duration of one activity: sets of
-// work plus rests, repetitions at three seconds each.
-func activitySeconds(act athlete.Activity) float64 {
-	work := float64(act.DurationSec)
-	if work <= 0 {
-		work = float64(max(act.Reps, 1)) * 3
-	}
-	return float64(max(act.Sets, 1)) * (work + float64(max(act.RestSec, 0)))
 }
 
 func boolFloat(b bool) float64 {

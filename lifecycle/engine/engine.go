@@ -10,6 +10,8 @@ import (
 	"path/filepath"
 	"time"
 
+	"github.com/streambinder/vigor/model"
+
 	"github.com/streambinder/vigor/lifecycle/actor"
 	"github.com/streambinder/vigor/lifecycle/athlete"
 	"github.com/streambinder/vigor/lifecycle/health"
@@ -53,12 +55,23 @@ type GenerateRequest struct {
 	WithPartner    bool
 }
 
-// Served is one training Vigor returned.
+// Served is one training Vigor returned. Training is the served
+// structure as-is; Activities is its flattened view with
+// backend-derived work, rest and load-class values.
 type Served struct {
 	TrainingID    string
+	Training      *model.Training
 	Activities    []athlete.Activity
 	TrajectoryRef string
 }
+
+// Feedback variants a run can submit. Both channels is the app
+// behaviour and the default; slider-only withholds the per-muscle
+// challenge and submits the per-exercise slider alone.
+const (
+	FeedbackBoth       = "both"
+	FeedbackSliderOnly = "slider-only"
+)
 
 // ErrGeneration marks a retryable generation failure: Vigor could
 // not serve a training for this request. Adapters wrap such errors;
@@ -98,6 +111,9 @@ type Config struct {
 	OutDir      string
 	CodeSHA     string
 	FeaturesDir string
+	// Feedback selects the feedback variant: FeedbackBoth (the
+	// default when empty) or FeedbackSliderOnly.
+	Feedback string
 }
 
 // stream returns a seeded RNG stream per subsystem and day, so
@@ -118,6 +134,12 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 	}
 	if cfg.Actor == nil || cfg.Adapter == nil {
 		return report.Manifest{}, fmt.Errorf("actor and adapter are required")
+	}
+	if cfg.Feedback == "" {
+		cfg.Feedback = FeedbackBoth
+	}
+	if cfg.Feedback != FeedbackBoth && cfg.Feedback != FeedbackSliderOnly {
+		return report.Manifest{}, fmt.Errorf("unknown feedback variant %q: use both or slider-only", cfg.Feedback)
 	}
 	loc, err := time.LoadLocation(cfg.Profile.Timezone)
 	if err != nil {
@@ -146,7 +168,7 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 	manifest := func(outcome string) report.Manifest {
 		return report.Manifest{
 			Profile: cfg.Profile.ID, Length: cfg.Length, Actor: cfg.Actor.Name(),
-			Vigor: cfg.Adapter.Name(), Seed: cfg.Seed, StartDate: start.Format("2006-01-02"),
+			Vigor: cfg.Adapter.Name(), Feedback: cfg.Feedback, Seed: cfg.Seed, StartDate: start.Format("2006-01-02"),
 			Days: days, Sessions: trained, CodeSHA: cfg.CodeSHA,
 			StartedAt: started.Format(time.RFC3339), FinishedAt: time.Now().Format(time.RFC3339),
 			RuntimeSeconds: time.Since(started).Seconds(), Anomalies: anomalies,
@@ -305,18 +327,27 @@ func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, da
 			return 0, fmt.Errorf("generate day %d: %w", dayIndex, err)
 		}
 	}
-	exec := athlete.Execute(cfg.Profile, state, served.Activities, req.Methodology, stream(cfg.Seed, "execute", dayIndex))
+	exec := athlete.Execute(cfg.Profile, state, served.Activities, stream(cfg.Seed, "execute", dayIndex))
 	submit := stream(cfg.Seed, "feedback", dayIndex).Float64() < cfg.Profile.FeedbackCompleteness
-	if err := cfg.Adapter.Complete(served, exec, intention.Comment, submit); err != nil {
+	submitted := exec
+	if cfg.Feedback == FeedbackSliderOnly {
+		// The explicit variant: the slider rides, the muscle
+		// challenge stays home. The oracle still measures the
+		// latent challenge the athlete felt.
+		submitted.MuscleChallenge = nil
+	}
+	if err := cfg.Adapter.Complete(served, submitted, intention.Comment, submit); err != nil {
 		return 0, fmt.Errorf("complete day %d: %w", dayIndex, err)
 	}
 	result := oracle.Evaluate(oracle.Input{
-		Profile: cfg.Profile, RequestedDuration: duration, RequestedType: req.Type,
+		Training: served.Training,
+		Profile:  cfg.Profile, RequestedDuration: duration, RequestedType: req.Type,
 		SkipWarmupCooldown: req.SkipWarmup, GymEquipment: equipment,
 		Activities: served.Activities, Execution: exec,
 		LatentFatigue: state.Fatigue, Readiness: readiness,
 	})
 	rec.TrainingID = served.TrainingID
+	rec.Training = served.Training
 	rec.DurationMin = duration
 	quality := exec.Quality
 	rec.Quality = &quality
