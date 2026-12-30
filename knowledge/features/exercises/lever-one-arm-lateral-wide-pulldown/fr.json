@@ -1,10 +1,10 @@
 {
   "name": "Machine de tirage vertical (large à un bras)",
   "instructions": [
-    "Réglez la hauteur de l'assise et placez-vous sur la machine avec les pectoraux contre le coussin et les pieds à plat au sol.",
-    "Saisissez la poignée avec une prise en pronation et tendez complètement le bras, en gardant le coude légèrement fléchi.",
-    "Tirez la poignée vers le bas et en travers du corps vers la hanche opposée, en contractant fort le grand dorsal en bas du mouvement.",
-    "Revenez lentement avec la poignée à la position de départ, en tendant complètement le bras.",
+    "Réglez le siège et le coussin pour cuisses de la machine de tirage vertical iso-latérale. Asseyez-vous, cuisses calées sous le coussin et pieds à plat au sol.",
+    "Saisissez la poignée du côté de travail en prise pronation et tendez le bras au-dessus de la tête, coude légèrement fléchi.",
+    "Tirez la poignée vers le bas du même côté, vers le haut de la poitrine et la hanche, en contractant le grand dorsal en bas du mouvement.",
+    "Revenez lentement jusqu'à l'extension complète au-dessus de la tête.",
     "Terminez vos répétitions, puis changez de côté."
   ],
   "aliases": [
@@ -13,6 +13,6 @@
   ],
   "sourceHash": {
     "name": "6e1cacc039eac76d82f361ecc94f8eaf7c959fea7de1237f145cf9d362afd02a",
-    "instructions": "4aefe669b14b9022aa791128703c819aa3a6773dfc61d0ec9e148c3e12515a40"
+    "instructions": "3ef000075c60f6b5f4c4e97596d32f65f62410738c026f5de8cbc84fcadce12e"
   }
 }

@@ -1,12 +1,12 @@
 {
   "name": "Beinbeugemaschine kniend",
   "instructions": [
-    "Stelle die Maschine auf deinen Körper ein und wähle das gewünschte Gewicht.",
-    "Knie dich auf die Maschine mit dem Gesicht nach unten, mit deinen Knien auf dem Polster und deinen Füßen unter den Fußpolstern gesichert.",
-    "Greife die Griffe oder die Seiten der Maschine für Stabilität.",
-    "Halte deinen Oberkörper unbeweglich, atme aus und beuge deine Beine zu deinen Glutes, indem du deine Knie beugst, ohne das Gewicht zu schwingen.",
-    "Halte einen Moment am Höhepunkt der Bewegung inne und spanne deine Hamstrings an.",
-    "Atme ein und senke deine Beine langsam in die Startposition, wobei du deine Knie vollständig streckst."
+    "Stelle die kniende Beinbeugermaschine auf deinen Körper ein und wähle das Gewicht.",
+    "Knie dich mit einem Knie auf das Polster und lege die Rückseite des zugehörigen Knöchels unter die Rollenauflage. Lege das andere Bein auf seiner Stütze ab.",
+    "Halte die Griffe fest und halte den Oberkörper aufrecht und ruhig.",
+    "Beuge das arbeitende Bein durch Anwinkeln des Knies nach oben in Richtung Gesäß. Schwinge das Gewicht nicht.",
+    "Halte oben kurz inne und spanne den hinteren Oberschenkelmuskel an.",
+    "Senke das Bein langsam bis zur vollständigen Streckung. Schließe deine Wiederholungen ab und wechsle dann die Seite."
   ],
   "aliases": [
     "Maschine kniend Bein Curl",
@@ -14,6 +14,6 @@
   ],
   "sourceHash": {
     "name": "5cbebb6efb1ed9daf5869f08492b5af7bf654eb0ad2450fb08d3d1867d99faff",
-    "instructions": "7f2b4b7636554e5ae8c004a3193aa0792d6e84929c1cc08a4a9f49b8e3e92047"
+    "instructions": "e2e6129079d27d411981ea474839905b7e2a4655741e0c5087d8c52464697435"
   }
 }

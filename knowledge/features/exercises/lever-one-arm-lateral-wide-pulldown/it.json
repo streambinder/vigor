@@ -1,10 +1,10 @@
 {
   "name": "Lat machine (larga a un braccio)",
   "instructions": [
-    "Regola l'altezza del sedile e posizionati sulla macchina con il petto contro il cuscinetto e i piedi piatti sul pavimento.",
-    "Afferra la maniglia con una presa prona e distendi completamente il braccio, mantenendo una leggera flessione nel gomito.",
-    "Tira la maniglia in basso e attraverso il corpo verso l'anca opposta, contraendo il dorsale in basso nel movimento.",
-    "Torna lentamente con la maniglia alla posizione di partenza, distendendo completamente il braccio.",
+    "Regola il sedile e il cuscinetto per le cosce della macchina per lat machine iso-laterale. Siediti con le cosce bloccate sotto il cuscinetto e i piedi ben appoggiati a terra.",
+    "Afferra la maniglia dal lato di lavoro con presa prona e distendi il braccio sopra la testa, con il gomito leggermente flesso.",
+    "Tira la maniglia verso il basso sullo stesso lato, verso la parte alta del petto e l'anca, contraendo il dorsale in basso.",
+    "Risali lentamente fino alla completa estensione sopra la testa.",
     "Completa le ripetizioni, poi cambia lato."
   ],
   "aliases": [
@@ -13,6 +13,6 @@
   ],
   "sourceHash": {
     "name": "6e1cacc039eac76d82f361ecc94f8eaf7c959fea7de1237f145cf9d362afd02a",
-    "instructions": "4aefe669b14b9022aa791128703c819aa3a6773dfc61d0ec9e148c3e12515a40"
+    "instructions": "3ef000075c60f6b5f4c4e97596d32f65f62410738c026f5de8cbc84fcadce12e"
   }
 }

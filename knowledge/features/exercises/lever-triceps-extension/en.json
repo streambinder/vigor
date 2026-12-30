@@ -11,10 +11,11 @@
   "primaryMuscles": ["arms"],
   "secondaryMuscles": [],
   "instructions": [
-    "Adjust the seat height and position yourself on the machine with your back against the pad.",
-    "Grasp the handles with an overhand grip and fully extend your arms in front of you.",
-    "Keeping your upper arms stationary, control the return as you slowly lower the handles towards your forehead by bending your elbows.",
-    "Pause for a moment at the bottom, then push the handles back up to the starting position by extending your arms, squeezing your triceps at full extension."
+    "Adjust the seat of the triceps extension machine so your elbows align with the pivot.",
+    "Sit with your upper arms resting on the inclined arm pad, elbows bent, and your hands on the handles.",
+    "Keep your upper arms still on the pad throughout the movement.",
+    "Push the handles forward and down until your arms are fully extended, squeezing your triceps.",
+    "Return slowly until your elbows are bent again."
   ],
   "difficulty": 35,
   "is_mobility": false,

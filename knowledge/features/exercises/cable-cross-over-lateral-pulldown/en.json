@@ -1,7 +1,7 @@
 {
   "id": "cable-cross-over-lateral-pulldown",
   "name": "Cable Cross-Over Lateral Pulldown",
-  "equipment": ["cable lat pulldown machine"],
+  "equipment": ["cable"],
   "type": "machines_cables",
   "flags": [],
   "muscles": ["back", "shoulders"],
@@ -11,12 +11,12 @@
   "primaryMuscles": ["back"],
   "secondaryMuscles": ["shoulders"],
   "instructions": [
-    "Attach a cable handle to each side of a cable machine at shoulder height.",
-    "Stand in the middle of the machine with your feet shoulder-width apart.",
-    "Grasp the handles with an overhand grip and step back to create tension in the cables.",
-    "Lean forward slightly from the hips, keeping your back straight and your chest up.",
-    "Pull the handles down and across your body, squeezing your shoulder blades together.",
-    "Pause at the bottom and squeeze your lats, then slowly return to the starting position."
+    "Set both pulleys high and attach a handle to each side of the cable crossover station.",
+    "Stand in the middle of the station, facing away from it, with your feet shoulder-width apart.",
+    "Cross your grip: take the left handle in your right hand and the right handle in your left hand, arms raised in a wide V.",
+    "Step forward to load the cables. Keep your chest up and a slight bend in your elbows.",
+    "Pull your elbows down to your hips, squeezing your lats and shoulder blades together.",
+    "Pause at the bottom, then return slowly to the wide V starting position."
   ],
   "difficulty": 40,
   "is_mobility": false,

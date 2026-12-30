@@ -1,17 +1,15 @@
 {
   "name": "Remo sentado declinado en polea con agarre ancho",
   "instructions": [
-    "Siéntate en el banco declinado frente a la máquina de polea con los pies bien colocados en los reposapiés.",
-    "Agarra el accesorio de la polea con agarre prono ancho, palmas hacia abajo.",
-    "Inclínate ligeramente hacia atrás, manteniendo la espalda recta, el pecho erguido y el core activado.",
-    "Tira de la polea hacia el pecho inferior, apretando los omóplatos.",
-    "Haz una pausa por un momento en el punto máximo de la contracción, luego controla el regreso mientras sueltas lentamente la polea a la posición inicial."
+    "Coloca un banco declinado frente a una polea baja y engancha una barra ancha al cable.",
+    "Siéntate en el banco frente a la polea, con los pies apoyados con firmeza y el torso reclinado siguiendo la inclinación del banco.",
+    "Agarra la barra con agarre prono ancho, palmas hacia abajo, y extiende los brazos.",
+    "Tira de la barra hacia el pecho inferior, apretando los omóplatos. Mantén el torso quieto sobre el banco.",
+    "Haz una pausa en el punto máximo y vuelve lentamente hasta extender los brazos por completo."
   ],
-  "aliases": [
-    "polea declinado sentado ancho agarre remo"
-  ],
+  "aliases": ["polea declinado sentado ancho agarre remo"],
   "sourceHash": {
     "name": "99920104680556991e2f2d45da399201a7473adf1f1228ae3a475fc9c1167e93",
-    "instructions": "d10a70713e5714bc4e6356cb6e7dfa969d3653873fca1f569e98ab639feb8ced"
+    "instructions": "a7ee2129c0df21e6a0a4da81cd9b0d1293a9ad911f311040543a66a8bb2221e5"
   }
 }

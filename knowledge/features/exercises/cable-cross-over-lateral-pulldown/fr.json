@@ -1,18 +1,16 @@
 {
   "name": "Tirage vertical croisé à la poulie",
   "instructions": [
-    "Fixez une poignée de câble de chaque côté d'une poulie à hauteur d'épaules.",
-    "Tenez-vous debout au milieu de la machine, les pieds écartés à largeur d'épaules.",
-    "Saisissez les poignées avec une prise en pronation et reculez d'un pas pour créer une tension dans les câbles.",
-    "Penchez-vous légèrement en avant à partir des hanches, en gardant le dos droit et la poitrine sortie.",
-    "Tirez les poignées vers le bas et en croisant devant votre corps, en serrant vos omoplates l'une contre l'autre.",
-    "Faites une pause en bas et contracter fort vos grands dorsaux, puis revenez lentement à la position de départ."
+    "Réglez les deux poulies en haut et fixez une poignée de chaque côté de la station de poulies croisées.",
+    "Tenez-vous au milieu de la station, dos à celle-ci, les pieds écartés à largeur d'épaules.",
+    "Croisez votre prise : prenez la poignée gauche dans la main droite et la poignée droite dans la main gauche, les bras levés en V large.",
+    "Avancez d'un pas pour mettre les câbles en charge. Gardez la poitrine haute et les coudes légèrement fléchis.",
+    "Tirez les coudes vers le bas jusqu'aux hanches, en contractant vos grands dorsaux et en serrant vos omoplates l'une contre l'autre.",
+    "Faites une pause en bas, puis revenez lentement à la position de départ en V large."
   ],
-  "aliases": [
-    "poulie croisé latéral tirage vertical"
-  ],
+  "aliases": ["poulie croisé latéral tirage vertical"],
   "sourceHash": {
     "name": "2d0ae98f059ea761af0cf861214f8c6665de95773066561ede9b4da8fa3d94ea",
-    "instructions": "a122d0614e77c9bd96e9b95010f0cc0ab9022d5755cadda680a5128b7f3596c4"
+    "instructions": "857d9058b77a7dfcebbcadacd09d580745d7d81085a21648479834b390bb4758"
   }
 }

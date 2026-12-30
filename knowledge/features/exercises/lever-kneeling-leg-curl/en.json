@@ -3,7 +3,7 @@
   "name": "Kneeling Leg Curl Machine",
   "equipment": ["kneeling leg curl machine"],
   "type": "machines_cables",
-  "flags": [],
+  "flags": ["unilateral"],
   "muscles": ["glutes", "legs"],
   "movementPattern": ["Isolation"],
   "mechanic": "isolation",
@@ -11,12 +11,12 @@
   "primaryMuscles": ["legs"],
   "secondaryMuscles": ["glutes"],
   "instructions": [
-    "Adjust the machine to fit your body and select the desired weight.",
-    "Kneel on the machine facing downwards, with your knees resting on the pad and your feet secured under the footpads.",
-    "Grasp the handles or the sides of the machine for stability.",
-    "Keeping your upper body stationary, exhale and curl your legs up towards your glutes by flexing your knees, without swinging the weight.",
-    "Pause for a moment at the top of the movement, squeezing your hamstrings.",
-    "Inhale and slowly lower your legs back to the starting position, fully extending your knees."
+    "Adjust the kneeling leg curl machine to fit your body and select the weight.",
+    "Kneel with one knee on the pad and the back of that ankle under the roller pad. Rest the other leg on its support.",
+    "Hold the handles and keep your torso upright and still.",
+    "Curl the working leg up toward your glute by flexing the knee. Do not swing the weight.",
+    "Pause at the top and squeeze your hamstring.",
+    "Lower slowly to full extension. Complete your repetitions, then switch sides."
   ],
   "difficulty": 10,
   "is_mobility": false,

@@ -1,10 +1,11 @@
 {
   "name": "Máquina de abdominal curto (elevação de pernas)",
   "instructions": [
-    "Sente-se na máquina de alavanca com as costas contra o encosto e os pés nos apoios para os pés.",
-    "Segure as manoplas ou as barras laterais para estabilidade.",
-    "Contraia o abdômen e expire enquanto levanta lentamente as pernas em direção ao peitoral, curvando o torso para a frente ao mesmo tempo.",
-    "Faça uma pausa por um momento no topo, depois desça lentamente as pernas e o torso de volta à posição inicial."
+    "Sente-se na máquina abdominal de dupla ação com as costas contra o encosto.",
+    "Coloque os pés sob as almofadas para os pés, com as canelas contra as almofadas para as canelas.",
+    "Segure as manoplas ao lado da cabeça.",
+    "Enrole o torso para a frente e levante os joelhos em direção ao peito ao mesmo tempo, expirando ao fazer o crunch.",
+    "Faça uma pausa no topo e volte lentamente até o torso e as pernas ficarem estendidos."
   ],
   "aliases": [
     "máquina sentado perna elevação crunch",
@@ -12,6 +13,6 @@
   ],
   "sourceHash": {
     "name": "8152157ef13e91da29f2e12b2a88bd8c733df78edcf9f4c37bb117652cb6d992",
-    "instructions": "76e81d469b208a975804523130f7f4f692bf4ad5fa6744502654c5761e3129ed"
+    "instructions": "b5e2e5d49d4b01a1cc568f6727a6a801d53b6ec16b661feb15d536ab4a5416ee"
   }
 }

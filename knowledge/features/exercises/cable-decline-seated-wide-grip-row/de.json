@@ -1,17 +1,15 @@
 {
   "name": "Kabelzug Rudern sitzend auf der Negativbank mit weitem Griff",
   "instructions": [
-    "Setze dich auf die Negativbank mit Blick zum Kabelzug, deine Füße sicher auf den Fußstützen platziert.",
-    "Greife den Kabelzug-Aufsatz mit weitem Obergriff, Handflächen nach unten.",
-    "Lehne dich leicht zurück, halte deinen Rücken gerade, Brust raus und Core angespannt.",
-    "Ziehe das Kabel zu deiner unteren Brust und drücke deine Schulterblätter zusammen.",
-    "Mache eine Pause für einen Moment am Höhepunkt der Kontraktion, kontrolliere dann die Rückkehr, während du das Kabel langsam zur Startposition zurückführst."
+    "Stelle eine Negativbank vor einen tiefen Kabelzug und befestige eine breite Stange am Kabel.",
+    "Setze dich mit Blick zum Kabelzug auf die Bank, die Füße fest abgestützt und den Oberkörper entlang der Negativneigung zurückgelehnt.",
+    "Greife die Stange mit weitem Obergriff, Handflächen nach unten, und strecke die Arme aus.",
+    "Ziehe die Stange zur unteren Brust und drücke dabei die Schulterblätter zusammen. Halte den Oberkörper ruhig auf der Bank.",
+    "Halte am Höhepunkt kurz inne und kehre dann langsam zur vollständigen Streckung zurück."
   ],
-  "aliases": [
-    "Kabelzug negativ sitzend breit Griff Rudern"
-  ],
+  "aliases": ["Kabelzug negativ sitzend breit Griff Rudern"],
   "sourceHash": {
     "name": "99920104680556991e2f2d45da399201a7473adf1f1228ae3a475fc9c1167e93",
-    "instructions": "d10a70713e5714bc4e6356cb6e7dfa969d3653873fca1f569e98ab639feb8ced"
+    "instructions": "a7ee2129c0df21e6a0a4da81cd9b0d1293a9ad911f311040543a66a8bb2221e5"
   }
 }

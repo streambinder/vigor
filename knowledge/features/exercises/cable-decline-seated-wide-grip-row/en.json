@@ -1,7 +1,7 @@
 {
   "id": "cable-decline-seated-wide-grip-row",
   "name": "Cable Decline Seated Wide-Grip Row",
-  "equipment": ["seated cable row machine"],
+  "equipment": ["bench", "cable"],
   "type": "machines_cables",
   "flags": [],
   "muscles": ["back", "arms"],
@@ -11,11 +11,11 @@
   "primaryMuscles": ["back"],
   "secondaryMuscles": ["arms"],
   "instructions": [
-    "Sit on the decline bench facing the cable machine with your feet securely placed on the footrests.",
-    "Grasp the cable attachment with a wide overhand grip, palms facing down.",
-    "Lean back slightly, keeping your back straight, chest tall, and core engaged.",
-    "Pull the cable towards your lower chest, squeezing your shoulder blades together.",
-    "Pause for a moment at the peak of the contraction, then control the return as you slowly release the cable back to the starting position."
+    "Set a decline bench in front of a low cable pulley and attach a wide bar to the cable.",
+    "Sit on the bench facing the pulley with your feet braced and your torso reclined along the decline.",
+    "Grasp the bar with a wide overhand grip, palms down, and extend your arms.",
+    "Pull the bar to your lower chest, squeezing your shoulder blades together. Keep your torso still on the bench.",
+    "Pause at the peak, then return slowly to full extension."
   ],
   "difficulty": 55,
   "is_mobility": false,
