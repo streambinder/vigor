@@ -55,7 +55,7 @@ Rules:
 `)
 	}
 	qw422016.N().S(`- Prefer favorite exercises when they fit
-- Prefer non-recent exercises over recent ones for variety
+- Progression compounds on re-exposure: when a muscle was barely challenged, prefer a recent or favorite exercise with an executed anchor over a novel equivalent for that muscle; prefer non-recent exercises for variety only where no barely challenged muscle is at stake
 - Avoid exercises listed in avoid_exercises in every phase (warmup, work, and cooldown) — there is no mobility or warmup exemption
 - When [FACTS] are provided, respect the ones that constrain selection — a push-to-pull balance fact governs the mix of pushing and pulling exercises you pick
 `)

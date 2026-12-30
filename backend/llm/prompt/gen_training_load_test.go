@@ -326,3 +326,35 @@ func TestNodeLoadExplicitProgramTargets(t *testing.T) {
 		t.Fatalf("guided load user prompt target rendering = %q", guided)
 	}
 }
+
+// Cycle 064: a bodyweight target renders as exact repetitions
+// at weight zero, and the system prompt states the repetition
+// progression never resets.
+func TestNodeLoadBodyweightTarget(t *testing.T) {
+	user := NodeLoadUser(
+		[]pipeline.SelectedExercise{{ExerciseID: "bodyweight-pull", Phase: "work"}},
+		map[string]string{}, map[string]bool{}, map[string]int{},
+		[]pipeline.LoadTarget{{
+			ExerciseID: "bodyweight-pull", Kind: "progress", Reps: 8,
+		}},
+		"medium", "high",
+		nil, nil, "", "",
+		nil, nil,
+		false, 45, false,
+		"",
+		0,
+		model.CountRange{}, model.CountRange{},
+	)
+	if !strings.Contains(user,
+		"[LOAD TARGETS]\n- bodyweight-pull: weight_kg 0, reps 8 exact bodyweight (progress)") {
+		t.Fatalf("load user prompt misses bodyweight target: %q", user)
+	}
+	system := NodeLoadSystem(
+		&model.Methodology{ID: "strength", Description: "strength"},
+		false, false, false)
+	if !strings.Contains(system,
+		"A bodyweight target lists weight_kg 0 with exact reps") ||
+		!strings.Contains(system, "never reset them") {
+		t.Fatalf("load system prompt misses bodyweight rule: %q", system)
+	}
+}

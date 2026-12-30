@@ -1,9 +1,11 @@
 package llm
 
 import (
+	"fmt"
 	"math"
 	"slices"
 	"sort"
+	"strings"
 
 	"github.com/streambinder/vigor/llm/pipeline"
 	"github.com/streambinder/vigor/model"
@@ -147,6 +149,39 @@ func similarPriorWeight(
 		class.RoundingKg), true
 }
 
+// bodyweightTarget extracts the exact repetition target of an
+// unrated bodyweight exercise from the fresh challenge signal
+// (cycle 064): the cycle 053 semantics on the no-load channel.
+// Challenge 0 adds the declared easy increment toward the
+// declared rep-range ceiling; reaching the ceiling records
+// the ceiling kind, so the selection note can offer a harder
+// variant instead of a reset. Challenge 2 holds the executed
+// repetitions. A rated exercise, no signal, and no performed
+// repetition anchor price nothing: the rated path and the
+// no-signal path keep their current behavior.
+func bodyweightTarget(
+	anchor pipeline.LoadAnchor,
+	load model.MethodologyLoad,
+	signal int,
+) (int, string, bool) {
+	if !anchor.Performed || anchor.LastReps <= 0 ||
+		anchor.Rating != "" || load.EasyRepIncrement <= 0 {
+		return 0, "", false
+	}
+	switch signal {
+	case 2:
+		return anchor.LastReps, "anchor", true
+	case 0:
+		next := anchor.LastReps + load.EasyRepIncrement
+		if next >= load.RepRange.Max {
+			return load.RepRange.Max, "ceiling", true
+		}
+		return next, "progress", true
+	default:
+		return 0, "", false
+	}
+}
+
 // extractLoadTargets computes one exact target per selected
 // weighted work exercise from the anchor facts and the
 // declared knowledge rules (cycles 037, 054). Extraction
@@ -160,9 +195,11 @@ func similarPriorWeight(
 // records written before the kind existed carry no kind.
 // The fresh per-muscle challenge values carry the
 // slider-only progression of cycle 053: they move unrated
-// anchors and novel priors, and never a rated anchor.
+// anchors and novel priors, and never a rated anchor. An
+// unrated bodyweight exercise prices its repetition target
+// from the same signal (cycle 064), weight zero and no class.
 // Exercises without a class, a declared rule, or any prior
-// anchor receive no target.
+// anchor receive no weighted target.
 func extractLoadTargets(
 	selected []pipeline.SelectedExercise,
 	catalog map[string]model.Exercise,
@@ -173,8 +210,7 @@ func extractLoadTargets(
 	challenge map[string]int,
 ) []pipeline.LoadTarget {
 	duration := load.Kind == model.LoadKindDuration
-	if len(classes) == 0 ||
-		(!duration && load.RepRange.Max <= 0) {
+	if !duration && load.RepRange.Max <= 0 {
 		return nil
 	}
 	// the methodology prior scale of a duration rule; the
@@ -196,8 +232,33 @@ func extractLoadTargets(
 		}
 		seen[sel.ExerciseID] = true
 		ex, known := catalog[sel.ExerciseID]
-		if !known || !ex.Loadable ||
-			(!duration && ex.Mode == "duration") {
+		if !known {
+			continue
+		}
+		if !ex.Loadable {
+			// the no-load channel (cycle 064): repetition-mode
+			// bodyweight work under a rep-range rule prices its
+			// exact repetitions from the challenge signal.
+			if duration || ex.Mode == "duration" {
+				continue
+			}
+			anchor, hasAnchor := byExercise[sel.ExerciseID]
+			if !hasAnchor {
+				continue
+			}
+			reps, kind, ok := bodyweightTarget(
+				anchor, load, challengeSignal(ex, challenge))
+			if !ok {
+				continue
+			}
+			targets = append(targets, pipeline.LoadTarget{
+				ExerciseID: sel.ExerciseID,
+				Kind:       kind,
+				Reps:       reps,
+			})
+			continue
+		}
+		if !duration && ex.Mode == "duration" {
 			continue
 		}
 		class, matched := model.LoadClassFor(classes, ex)
@@ -417,4 +478,58 @@ func loadTargetsFor(
 	return extractLoadTargets(selection.Exercises, catalog,
 		history.Anchors, req.LoadClasses,
 		methodology.GetWork().Load, bodyweight, challenge)
+}
+
+// progressionCeilingNote renders the ceiling variant lines of
+// cycle 064 for the selection and load notes: an unrated
+// bodyweight anchor at the declared rep-range ceiling, under a
+// fresh challenge 0 on a primary muscle, has no repetition
+// progression left. The note names the exercise and its
+// executed repetitions and asks for a harder same-pattern
+// variant anchored to that dose. It informs judgment only; no
+// rule swaps the exercise, and repeating it holds the ceiling
+// repetitions through its target.
+func progressionCeilingNote(
+	req TrainingGenerationRequest,
+	history pipeline.HistoryAnalysis,
+	methodology *model.Methodology,
+	challenge map[string]int,
+) string {
+	if methodology == nil {
+		return ""
+	}
+	load := methodology.GetWork().Load
+	if load.Kind == model.LoadKindDuration || load.RepRange.Max <= 0 {
+		return ""
+	}
+	catalog := make(map[string]model.Exercise)
+	for _, pool := range [][]model.Exercise{
+		req.WorkExercises, req.RecentCatalog, req.ElementCatalog,
+		req.FavoriteExercises, req.PinnedExercises,
+	} {
+		for _, ex := range pool {
+			if _, known := catalog[ex.ID]; !known {
+				catalog[ex.ID] = ex
+			}
+		}
+	}
+	anchors := append([]pipeline.LoadAnchor{}, history.Anchors...)
+	sort.Slice(anchors, func(i, j int) bool {
+		return anchors[i].ExerciseID < anchors[j].ExerciseID
+	})
+	var lines []string
+	for _, anchor := range anchors {
+		ex, known := catalog[anchor.ExerciseID]
+		if !known || ex.Loadable || ex.Mode == "duration" ||
+			!anchor.Performed || anchor.Rating != "" ||
+			anchor.LastReps < load.RepRange.Max ||
+			challengeSignal(ex, challenge) != 0 {
+			continue
+		}
+		lines = append(lines, fmt.Sprintf(
+			"\nRepetition ceiling: %s executed %d reps, the declared ceiling, and its primary muscle was barely challenged; prefer a harder same-pattern variant from the pool over repeating %s, and anchor the variant dose to the previous %d reps instead of resetting it.",
+			anchor.ExerciseID, anchor.LastReps,
+			anchor.ExerciseID, anchor.LastReps))
+	}
+	return strings.Join(lines, "")
 }

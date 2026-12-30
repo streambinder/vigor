@@ -368,7 +368,8 @@ func (f *FlexFloat64) UnmarshalJSON(data []byte) error {
 // load target arithmetic reads the declared knowledge rules.
 type LoadAnchor struct {
 	ExerciseID string `json:"exercise_id"`
-	// Performed reports a performed weighted dose exists.
+	// Performed reports a performed dose exists, weighted or
+	// bodyweight repetitions at weight zero (cycle 064).
 	Performed  bool    `json:"performed"`
 	LastWeight float64 `json:"last_weight,omitempty"`
 	LastReps   int     `json:"last_reps,omitempty"`
@@ -394,7 +395,9 @@ type LoadAnchor struct {
 // that priced the step, and the kind of call (anchor,
 // progress, increase, decrease, recalibrate, prior). A
 // duration-kind target carries Reps 0: the weight is exact
-// and the dose is duration.
+// and the dose is duration. A bodyweight target (cycle 064)
+// carries WeightKg 0 and no class: the repetitions are exact
+// and the dose is the repetition progression.
 type LoadTarget struct {
 	ExerciseID string  `json:"exercise_id"`
 	ClassID    string  `json:"class_id"`
@@ -643,7 +646,9 @@ type CreativeCopy struct {
 // NodeFactCaps is the per-node mapped-fact cap (cycle 024,
 // Q-006): pinned core plus semantic ranking inside the node,
 // never past the cap. Structure is deterministic and receives
-// none; copy and judge receive used claims only.
+// none; copy and judge receive used claims only. Selection
+// carries one more slot since cycle 064: its pinned core grew
+// by the continuity fact and the semantic slot stays.
 var NodeFactCaps = map[GenerationStep]int{
 	StepDeriveParams:     2,
 	StepAnalyzeRecovery:  2,
@@ -652,7 +657,7 @@ var NodeFactCaps = map[GenerationStep]int{
 	StepPickType:         2,
 	StepPickStrategy:     3,
 	StepTargetMuscles:    3,
-	StepSelectExercises:  4,
+	StepSelectExercises:  5,
 	StepProgramLoad:      4,
 	StepSelectPoses:      4,
 	StepProgramFlow:      4,

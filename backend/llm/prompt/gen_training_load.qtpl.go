@@ -123,6 +123,7 @@ Load targets:
 `)
 	} else {
 		qw422016.N().S(`- When the user prompt lists [LOAD TARGETS], each listed exercise has an exact weight_kg and reps: emit them unchanged on every set of that exercise, never invent a different load, and never compare its kilograms with another exercise or machine
+- A bodyweight target lists weight_kg 0 with exact reps: emit those reps unchanged on every set of that exercise at weight_kg 0; the repetitions are the progression, never reset them to a rounder or easier dose
 - A "prior" target is a first-session load: keep the exact load and reps and leave repetitions in reserve
 - Exercises without a listed target keep the methodology rules above
 `)
@@ -251,6 +252,15 @@ Exercises to program:
 				qw422016.E().S(target.Kind)
 				qw422016.N().S(`, class `)
 				qw422016.E().S(target.ClassID)
+				qw422016.N().S(`)
+`)
+			} else if target.WeightKg == 0 && target.Reps > 0 {
+				qw422016.N().S(`- `)
+				qw422016.E().S(target.ExerciseID)
+				qw422016.N().S(`: weight_kg 0, reps `)
+				qw422016.N().D(target.Reps)
+				qw422016.N().S(` exact bodyweight (`)
+				qw422016.E().S(target.Kind)
 				qw422016.N().S(`)
 `)
 			} else if target.Reps > 0 {

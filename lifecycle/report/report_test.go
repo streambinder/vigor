@@ -173,3 +173,39 @@ func TestWritePersistsServedTraining(t *testing.T) {
 		t.Errorf("report feedback variant: %s", reportRaw)
 	}
 }
+
+// Evidence persistence (cycle 064): sessions.jsonl carries the
+// still-sore declaration, the per-muscle challenge with
+// acceptable values, and the latent adaptation and soreness
+// snapshot, so a plateau attributes from the evidence alone.
+func TestWritePersistsSessionEvidence(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "run")
+	sessions := []SessionRecord{{
+		Day: 0, Date: "2027-01-04", Action: "train", TrainingID: "t1",
+		StillSore:       []string{"legs"},
+		MuscleChallenge: map[string]int{"chest": 0, "back": -1},
+		Capacity:        map[string]float64{"chest": 62.5},
+		LoadAnchors:     map[string]float64{"large_compound": 60},
+		Soreness:        map[string]float64{"legs": 71.25},
+	}}
+	if err := Write(dir, testManifest(), nil, sessions); err != nil {
+		t.Fatal(err)
+	}
+	raw, err := os.ReadFile(filepath.Join(dir, "sessions.jsonl"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var record SessionRecord
+	if err := json.Unmarshal([]byte(strings.TrimSpace(string(raw))),
+		&record); err != nil {
+		t.Fatal(err)
+	}
+	if len(record.StillSore) != 1 || record.StillSore[0] != "legs" ||
+		record.MuscleChallenge["chest"] != 0 ||
+		record.MuscleChallenge["back"] != -1 ||
+		record.Capacity["chest"] != 62.5 ||
+		record.LoadAnchors["large_compound"] != 60 ||
+		record.Soreness["legs"] != 71.25 {
+		t.Errorf("session evidence not persisted: %s", raw)
+	}
+}

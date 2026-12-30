@@ -827,3 +827,140 @@ func TestLoadTargetDurationUnratedChallenge(t *testing.T) {
 		}
 	}
 }
+
+// Cycle 064: an unrated bodyweight exercise progresses its
+// repetitions from the fresh challenge signal on the declared
+// easy increment, capped at the declared rep-range ceiling;
+// challenge 2 holds the executed repetitions. Rated,
+// no-signal, and duration-mode exercises price no bodyweight
+// target, and the target carries weight zero and no class.
+func TestBodyweightChallengeProgression(t *testing.T) {
+	classes := shippedLoadClasses(t)
+	catalog := map[string]model.Exercise{
+		"bodyweight-pull": {
+			ID: "bodyweight-pull", Mechanic: "compound",
+			PrimaryMuscles: []string{"back", "arms"},
+			Type:           "bodyweight", Mode: "reps",
+		},
+		"bodyweight-hold": {
+			ID: "bodyweight-hold", Mechanic: "isolation",
+			PrimaryMuscles: []string{"core"},
+			Type:           "bodyweight", Mode: "duration",
+		},
+	}
+	selected := []pipeline.SelectedExercise{
+		{ExerciseID: "bodyweight-pull", Phase: "work"},
+		{ExerciseID: "bodyweight-hold", Phase: "work"},
+	}
+	anchor := pipeline.LoadAnchor{
+		ExerciseID: "bodyweight-pull", Performed: true, LastReps: 6,
+	}
+	holdAnchor := pipeline.LoadAnchor{
+		ExerciseID: "bodyweight-hold", Performed: true, LastReps: 6,
+	}
+	extract := func(
+		anchors []pipeline.LoadAnchor, challenge map[string]int,
+	) []pipeline.LoadTarget {
+		return extractLoadTargets(selected, catalog, anchors,
+			classes, strengthLoadRules(), 80, challenge)
+	}
+
+	target := targetFor(t, extract(
+		[]pipeline.LoadAnchor{anchor, holdAnchor},
+		map[string]int{"back": 0, "core": 0}), "bodyweight-pull")
+	if target.Kind != "progress" || target.Reps != 8 ||
+		target.WeightKg != 0 || target.ClassID != "" {
+		t.Fatalf("bodyweight challenge 0 = %+v, want progress x8 at weight 0", target)
+	}
+	if targets := extract([]pipeline.LoadAnchor{holdAnchor},
+		map[string]int{"core": 0}); len(targets) != 0 {
+		t.Fatalf("duration-mode bodyweight targets = %+v, want none", targets)
+	}
+
+	// the declared ceiling caps the progression and records
+	// the ceiling kind, at and past the cap alike: no reset
+	for _, reps := range []int{11, 12, 14} {
+		anchor.LastReps = reps
+		target = targetFor(t, extract([]pipeline.LoadAnchor{anchor},
+			map[string]int{"back": 0}), "bodyweight-pull")
+		if target.Kind != "ceiling" || target.Reps != 12 {
+			t.Fatalf("bodyweight at %d reps = %+v, want ceiling x12",
+				reps, target)
+		}
+	}
+	anchor.LastReps = 6
+
+	// challenge 2 holds, and wins over challenge 0 on another
+	// primary muscle
+	target = targetFor(t, extract([]pipeline.LoadAnchor{anchor},
+		map[string]int{"back": 0, "arms": 2}), "bodyweight-pull")
+	if target.Kind != "anchor" || target.Reps != 6 {
+		t.Fatalf("bodyweight challenge 2 = %+v, want anchor x6", target)
+	}
+
+	// rated and no-signal bodyweight work price no target
+	anchor.Rating = "easy"
+	if targets := extract([]pipeline.LoadAnchor{anchor},
+		map[string]int{"back": 0}); len(targets) != 0 {
+		t.Fatalf("rated bodyweight targets = %+v, want none", targets)
+	}
+	anchor.Rating = ""
+	if targets := extract([]pipeline.LoadAnchor{anchor},
+		nil); len(targets) != 0 {
+		t.Fatalf("no-signal bodyweight targets = %+v, want none", targets)
+	}
+}
+
+// Cycle 064: at the declared ceiling under challenge 0 the
+// selection note names the exercise and its executed
+// repetitions and asks for a harder same-pattern variant
+// anchored to that dose. Below the ceiling, under challenge
+// 2, and for a rated anchor the note stays silent.
+func TestProgressionCeilingNote(t *testing.T) {
+	methodology := &model.Methodology{ID: "strength"}
+	if err := methodology.SetWork(model.MethodologyWork{
+		Load: strengthLoadRules(),
+	}); err != nil {
+		t.Fatal(err)
+	}
+	req := TrainingGenerationRequest{
+		FavoriteExercises: []model.Exercise{{
+			ID: "bodyweight-pull", Mechanic: "compound",
+			PrimaryMuscles: []string{"back"},
+			Type:           "bodyweight", Mode: "reps",
+		}},
+	}
+	history := pipeline.HistoryAnalysis{Anchors: []pipeline.LoadAnchor{{
+		ExerciseID: "bodyweight-pull", Performed: true, LastReps: 12,
+	}}}
+	note := progressionCeilingNote(req, history, methodology,
+		map[string]int{"back": 0})
+	for _, want := range []string{
+		"bodyweight-pull executed 12 reps",
+		"harder same-pattern variant",
+		"anchor the variant dose to the previous 12 reps",
+	} {
+		if !strings.Contains(note, want) {
+			t.Fatalf("ceiling note misses %q: %q", want, note)
+		}
+	}
+	if note := progressionCeilingNote(req, history, methodology,
+		map[string]int{"back": 2}); note != "" {
+		t.Fatalf("challenge 2 ceiling note = %q, want empty", note)
+	}
+	history.Anchors[0].LastReps = 10
+	if note := progressionCeilingNote(req, history, methodology,
+		map[string]int{"back": 0}); note != "" {
+		t.Fatalf("below-ceiling note = %q, want empty", note)
+	}
+	history.Anchors[0].LastReps = 12
+	history.Anchors[0].Rating = "easy"
+	if note := progressionCeilingNote(req, history, methodology,
+		map[string]int{"back": 0}); note != "" {
+		t.Fatalf("rated ceiling note = %q, want empty", note)
+	}
+	if note := progressionCeilingNote(req, history, nil,
+		map[string]int{"back": 0}); note != "" {
+		t.Fatalf("no-methodology ceiling note = %q, want empty", note)
+	}
+}

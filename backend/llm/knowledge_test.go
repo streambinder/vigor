@@ -124,7 +124,7 @@ func TestRenderFactsAndDerivedExerciseContext(t *testing.T) {
 
 func TestNodeKnowledgeCapsAndChosenNote(t *testing.T) {
 	var facts []model.Fact
-	for _, slug := range []string{"a", "b", "c", "d", "e"} {
+	for _, slug := range []string{"a", "b", "c", "d", "e", "f"} {
 		facts = append(facts, knowledgeFixtureFact("fact-"+slug, "SELECT_EXERCISES"))
 	}
 	knowledge := NodeKnowledge{
@@ -144,8 +144,8 @@ func TestNodeKnowledgeCapsAndChosenNote(t *testing.T) {
 	if err := knowledge.Muscles[0].SetContext(knowledgeFixtureContext()); err != nil {
 		t.Fatal(err)
 	}
-	if got := knowledge.FactsFor(pipeline.StepSelectExercises); len(got) != 4 {
-		t.Errorf("selection facts = %d, want cap 4", len(got))
+	if got := knowledge.FactsFor(pipeline.StepSelectExercises); len(got) != 5 {
+		t.Errorf("selection facts = %d, want cap 5", len(got))
 	}
 	if got := knowledge.FactsFor(pipeline.StepProgramLoad); len(got) != 0 {
 		t.Errorf("load facts = %v, want no generic fallback", got)

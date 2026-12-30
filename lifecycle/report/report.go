@@ -68,6 +68,20 @@ type SessionRecord struct {
 	Quality     *bool              `json:"quality,omitempty"`
 	Anomalies   []string           `json:"anomalies,omitempty"`
 	Metrics     map[string]float64 `json:"metrics,omitempty"`
+	// StillSore is the still-sore declaration sent live with the
+	// generation request, canonical muscle IDs (cycle 064).
+	StillSore []string `json:"still_sore,omitempty"`
+	// MuscleChallenge is the latent per-muscle challenge of the
+	// execution, acceptable values included, before any
+	// feedback variant withholds a channel (cycle 064).
+	MuscleChallenge map[string]int `json:"muscle_challenge,omitempty"`
+	// Capacity and LoadAnchors are the end-of-day latent
+	// adaptation state, per canonical muscle and load class;
+	// Soreness is the end-of-day latent soreness per muscle
+	// (cycle 064).
+	Capacity    map[string]float64 `json:"capacity,omitempty"`
+	LoadAnchors map[string]float64 `json:"load_anchors,omitempty"`
+	Soreness    map[string]float64 `json:"soreness,omitempty"`
 }
 
 // Write creates dir and writes the four run files into it.
