@@ -121,6 +121,17 @@ type Client interface {
 	Decide(ctx context.Context, state string, questions []Question) (*Result, error)
 }
 
+// ConversationClient is the capability a decision provider
+// declares when it can decide inside a server-issued
+// conversation, named by its identifier. No current
+// provider declares it: callers pass the generation
+// conversation identifier explicitly, and only a provider
+// implementing this interface ever receives it.
+type ConversationClient interface {
+	Client
+	DecideInConversation(ctx context.Context, conversationID, state string, questions []Question) (*Result, error)
+}
+
 var (
 	ErrInvalidQuestion = errors.New("dm: invalid question")
 	ErrInvalidResponse = errors.New("dm: invalid response")

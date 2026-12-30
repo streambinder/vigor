@@ -273,6 +273,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 				Correlator:         req.Correlator,
 				Knowledge:          req.Knowledge,
 				Tracker:            tracker,
+				ConversationID:     req.Conversation.ID(),
 			})
 			if err != nil {
 				return nil, orderedSteps(nodes), fmt.Errorf("derive params node: %w", err)
@@ -316,19 +317,19 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 
 		go func() {
 			defer wg.Done()
-			healthResult, healthStep, healthErr = runHealthNode(ctx, req.HealthSnapshot, req.Knowledge.FactsFor(pipeline.StepAnalyzeRecovery), tracker)
+			healthResult, healthStep, healthErr = runHealthNode(ctx, req.Conversation.ID(), req.HealthSnapshot, req.Knowledge.FactsFor(pipeline.StepAnalyzeRecovery), tracker)
 			progress(pipeline.StepAnalyzeRecovery)
 		}()
 
 		go func() {
 			defer wg.Done()
-			historyResult, historyStep, historyErr = runHistoryNode(ctx, req.RecentTrainings, req.RecentFeedback, req.RecentHR, req.Knowledge.FactsFor(pipeline.StepReviewHistory), tracker)
+			historyResult, historyStep, historyErr = runHistoryNode(ctx, req.Conversation.ID(), req.RecentTrainings, req.RecentFeedback, req.RecentHR, req.Knowledge.FactsFor(pipeline.StepReviewHistory), tracker)
 			progress(pipeline.StepReviewHistory)
 		}()
 
 		go func() {
 			defer wg.Done()
-			constraintResult, constraintStep, constraintErr = runConstraintsNode(ctx, req.Profiles, req.Knowledge.FactsFor(pipeline.StepCheckConstraints), tracker)
+			constraintResult, constraintStep, constraintErr = runConstraintsNode(ctx, req.Conversation.ID(), req.Profiles, req.Knowledge.FactsFor(pipeline.StepCheckConstraints), tracker)
 			progress(pipeline.StepCheckConstraints)
 		}()
 
@@ -472,7 +473,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		go func() {
 			defer wg.Done()
 			strategyResult, strategyStep, strategyErr = runStrategyNode(
-				ctx, req.Goals, req.Methodology, req.Methodologies,
+				ctx, req.Conversation, req.Goals, req.Methodology, req.Methodologies,
 				methodologyCoverage(req.WorkExercises, req.Methodologies),
 				healthResult, historyResult,
 				req.UserPrompt, req.Duration, req.SkipWarmupCooldown,
@@ -485,7 +486,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		go func() {
 			defer wg.Done()
 			targetingResult, targetingStep, targetingErr = runMuscleTargetingNode(
-				ctx, req.Muscles, req.Goals, muscleCoverage(req.WorkExercises),
+				ctx, req.Conversation.ID(), req.Muscles, req.Goals, muscleCoverage(req.WorkExercises),
 				constraintResult, healthResult, historyResult, req.UserPrompt,
 				explicitProgram, req.Knowledge, tracker, feedback.rest,
 				feedback.capacity,
@@ -627,7 +628,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		exerciseStep = resume.Steps[pipeline.StepSelectExercises]
 	} else {
 		exerciseResult, exerciseStep, err = runExercisesNode(
-			ctx, strategyResult, targetingResult, selectionConstraints, historyResult,
+			ctx, req.Conversation, strategyResult, targetingResult, selectionConstraints, historyResult,
 			req.WorkExercises, req.WarmupExercises, req.CooldownExercises,
 			req.FavoriteExercises, req.RecentExerciseIDs,
 			req.Knowledge.FactsFor(pipeline.StepSelectExercises),
@@ -807,7 +808,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		loadTargets = loadTargetsFor(req, exerciseResult, historyResult,
 			resolvedMethodology, exercisesByID, feedback.challenge)
 		loadResult, loadStep, err = runLoadNode(
-			ctx, strategyResult, exerciseResult, historyResult,
+			ctx, req.Conversation, strategyResult, exerciseResult, historyResult,
 			loadTargets,
 			healthResult,
 			exerciseModes, weightedExercises, exerciseDifficulty, resolvedMethodology,
@@ -1148,7 +1149,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	}
 
 	creativeResult, creativeStep, err := runCreativeNode(
-		ctx, language, strategyResult, copyTargeting, copyExercises, historyResult, copyConstraints,
+		ctx, req.Conversation, language, strategyResult, copyTargeting, copyExercises, historyResult, copyConstraints,
 		loadResult, healthResult, derivedSummary, uncoveredMuscles,
 		cautionMovements, userConditionsText(req.Profiles), whyTrail, req.RetryFeedback,
 		tracker.usedKnowledge().Render(NodeFactCaps[pipeline.StepWriteCopy]),
@@ -1293,6 +1294,10 @@ type DeriveRequest struct {
 	// Tracker accumulates provenance into the DAG.
 	Knowledge NodeKnowledge
 	Tracker   *KnowledgeTracker
+	// ConversationID is the generation conversation identifier,
+	// passed explicitly. It reaches the decision provider only
+	// when that provider declares the conversation capability.
+	ConversationID string
 }
 
 // DeriveFreeTextParams executes the prompt param derivation node: from
@@ -1486,7 +1491,7 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 		},
 	)
 
-	answers, step, err := decide(ctx, state, questions)
+	answers, step, err := decide(ctx, req.ConversationID, state, questions)
 	if err != nil {
 		return pipeline.DerivedParams{}, step, err
 	}
@@ -1499,7 +1504,7 @@ func DeriveFreeTextParams(ctx context.Context, req DeriveRequest) (pipeline.Deri
 		if rendered := RenderFacts(deriveFacts); rendered != "" {
 			goalState += "\n\n" + rendered
 		}
-		goalAnswers, goalStep, goalErr := decide(ctx, goalState, goalQuestions)
+		goalAnswers, goalStep, goalErr := decide(ctx, req.ConversationID, goalState, goalQuestions)
 		if goalErr != nil {
 			return pipeline.DerivedParams{}, step, goalErr
 		}
@@ -2796,6 +2801,7 @@ func recentIssue(
 // remains for the decision model here.
 func runHistoryNode(
 	ctx context.Context,
+	conversationID string,
 	recentTrainings []model.Training,
 	recentFeedback map[uuid.UUID]model.TrainingFeedback,
 	recentHR map[uuid.UUID]*model.HealthExerciseSession,
@@ -2927,7 +2933,7 @@ func runHistoryNode(
 	if rendered := RenderFacts(facts); rendered != "" {
 		state += "\n\n" + rendered
 	}
-	_, step, err := decide(ctx, state, nil)
+	_, step, err := decide(ctx, conversationID, state, nil)
 	if err != nil {
 		return pipeline.HistoryAnalysis{}, step, err
 	}
@@ -3061,7 +3067,9 @@ func constraintWhyOptions(profiles []model.Profile) map[string]string {
 // runConstraintsNode executes the constraint extraction node: each
 // pattern and accommodation of the closed vocabulary is a noul claim
 // the decision model judges against the profile state.
-func runConstraintsNode(ctx context.Context, profiles []model.Profile, facts []model.Fact, tracker *KnowledgeTracker) (pipeline.ConstraintExtraction, model.ModelStep, error) {
+func runConstraintsNode(ctx context.Context,
+	conversationID string, profiles []model.Profile, facts []model.Fact, tracker *KnowledgeTracker,
+) (pipeline.ConstraintExtraction, model.ModelStep, error) {
 	// short-circuit: no injuries/limitations/conditions → empty constraints
 	hasConstraints := false
 	for _, p := range profiles {
@@ -3111,7 +3119,7 @@ func runConstraintsNode(ctx context.Context, profiles []model.Profile, facts []m
 		}
 	}
 
-	answers, step, err := decide(ctx, state, questions)
+	answers, step, err := decide(ctx, conversationID, state, questions)
 	if err != nil {
 		return pipeline.ConstraintExtraction{}, step, err
 	}
@@ -3221,7 +3229,9 @@ func recoveryWhyOptions(snapshot *model.HealthSnapshot) map[string]string {
 // runHealthNode executes the health assessment node: the decision model
 // scores the recovery state against the snapshot, code maps the score
 // to volume and intensity multipliers.
-func runHealthNode(ctx context.Context, healthSnapshot *model.HealthSnapshot, facts []model.Fact, tracker *KnowledgeTracker) (pipeline.HealthAssessment, model.ModelStep, error) {
+func runHealthNode(ctx context.Context,
+	conversationID string, healthSnapshot *model.HealthSnapshot, facts []model.Fact, tracker *KnowledgeTracker,
+) (pipeline.HealthAssessment, model.ModelStep, error) {
 	// short-circuit: no snapshot, or a snapshot with no actually-reported recovery metric
 	// (e.g. device synced only steps=0/sleep=0 rows) → no adjustment. this prevents a missing
 	// metric rendered as "0" from being read as an extreme value.
@@ -3263,7 +3273,7 @@ func runHealthNode(ctx context.Context, healthSnapshot *model.HealthSnapshot, fa
 		Kind:         dm.KindNoul,
 		Instructions: dmprompt.HealthExtendWarmupInstructions(),
 	})
-	answers, step, err := decide(ctx, state, questions)
+	answers, step, err := decide(ctx, conversationID, state, questions)
 	if err != nil {
 		return pipeline.HealthAssessment{}, step, err
 	}
@@ -3286,6 +3296,7 @@ func runHealthNode(ctx context.Context, healthSnapshot *model.HealthSnapshot, fa
 // runStrategyNode executes the strategy & methodology selection node.
 func runStrategyNode(
 	ctx context.Context,
+	conversation *GenerationConversation,
 	goals []model.Goal,
 	methodology *model.Methodology,
 	methodologies []model.Methodology,
@@ -3320,7 +3331,7 @@ func runStrategyNode(
 	step, err := getLLM(StageReasoning, "").query(p,
 		// low effort: the trade-off inputs arrive pre-digested from the dm steps, and
 		// medium was measured spending up to ~1700 tokens thinking over the same calls
-		queryOpts{ctx: ctx, temperature: 0.3, maxTokens: 3000, effort: effortLow, timeout: 60 * time.Second})
+		queryOpts{ctx: ctx, conversation: conversation, temperature: 0.3, maxTokens: 3000, effort: effortLow, timeout: 60 * time.Second})
 	if err != nil {
 		return pipeline.Strategy{}, model.NewLLMStep(step), err
 	}
@@ -3374,6 +3385,7 @@ var muscleEmphasisLevels = strings.Split(dmprompt.MuscleEmphasisLevels(), "\n")
 // deterministic.
 func runMuscleTargetingNode(
 	ctx context.Context,
+	conversationID string,
 	userMuscles []string,
 	goals []model.Goal,
 	coverage map[string]int,
@@ -3442,7 +3454,7 @@ func runMuscleTargetingNode(
 		})
 	}
 
-	answers, step, err := decide(ctx, state, questions)
+	answers, step, err := decide(ctx, conversationID, state, questions)
 	if err != nil {
 		return pipeline.MuscleTargeting{}, step, err
 	}
@@ -3816,7 +3828,7 @@ func runPickTypeNode(
 		// a choice question needs at least two options: the only
 		// servable Type is picked in code, and the state is still
 		// recorded in the trajectory step.
-		_, step, err := decide(ctx, state, nil)
+		_, step, err := decide(ctx, req.Conversation.ID(), state, nil)
 		if err != nil {
 			return step, err
 		}
@@ -3857,7 +3869,7 @@ func runPickTypeNode(
 			Options:      whyOptions,
 		})
 	}
-	answers, step, err := decide(pickCtx, state, questions)
+	answers, step, err := decide(pickCtx, req.Conversation.ID(), state, questions)
 	if err != nil {
 		return step, err
 	}
@@ -4005,6 +4017,7 @@ func loadRepeatGuide(methodology *model.Methodology, durationMinutes, workExerci
 // runExercisesNode executes the exercise selection node.
 func runExercisesNode(
 	ctx context.Context,
+	conversation *GenerationConversation,
 	strategy pipeline.Strategy,
 	targeting pipeline.MuscleTargeting,
 	constraints pipeline.ConstraintExtraction,
@@ -4079,7 +4092,7 @@ func runExercisesNode(
 
 	// the hard one: satisfy family coverage, muscles, equipment and avoid-lists at once
 	step, err := getLLM(StageReasoning, "").query(p,
-		queryOpts{ctx: ctx, temperature: 0.5, maxTokens: 4000, topP: 0.9, effort: effortLow, timeout: 90 * time.Second})
+		queryOpts{ctx: ctx, conversation: conversation, temperature: 0.5, maxTokens: 4000, topP: 0.9, effort: effortLow, timeout: 90 * time.Second})
 	if err != nil {
 		return pipeline.ExerciseSelection{}, model.NewLLMStep(step), err
 	}
@@ -4541,6 +4554,7 @@ const (
 // runLoadNode executes the load programming node.
 func runLoadNode(
 	ctx context.Context,
+	conversation *GenerationConversation,
 	strategy pipeline.Strategy,
 	exercises pipeline.ExerciseSelection,
 	history pipeline.HistoryAnalysis,
@@ -4607,7 +4621,7 @@ func runLoadNode(
 		maxTokens = loadMaxTokensExplicitProgram
 	}
 	step, err := getLLM(StageReasoning, "").query(p,
-		queryOpts{ctx: ctx, temperature: 0.2, maxTokens: maxTokens, effort: effortMedium, timeout: 90 * time.Second})
+		queryOpts{ctx: ctx, conversation: conversation, temperature: 0.2, maxTokens: maxTokens, effort: effortMedium, timeout: 90 * time.Second})
 	if err != nil {
 		return pipeline.LoadProgramming{}, model.NewLLMStep(step), err
 	}
@@ -4657,6 +4671,7 @@ func progressionsForSelected(progressions []pipeline.ProgressionSignal, selected
 // the one-liner summary from every step and weave them into a single description.
 func runCreativeNode(
 	ctx context.Context,
+	conversation *GenerationConversation,
 	language string,
 	strategy pipeline.Strategy,
 	targeting pipeline.MuscleTargeting,
@@ -4711,7 +4726,7 @@ func runCreativeNode(
 
 	// title + description: deliberation buys nothing here and eats the token budget
 	step, err := getLLM(StageReasoning, "").query(p,
-		queryOpts{ctx: ctx, temperature: 0.8, maxTokens: 1500, topP: 0.9, effort: effortMinimal, timeout: 30 * time.Second})
+		queryOpts{ctx: ctx, conversation: conversation, temperature: 0.8, maxTokens: 1500, topP: 0.9, effort: effortMinimal, timeout: 30 * time.Second})
 	if err != nil {
 		return pipeline.CreativeCopy{}, model.NewLLMStep(step), err
 	}

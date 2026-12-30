@@ -54,7 +54,7 @@ func GenReadiness(snapshot *model.HealthSnapshot, load model.LoadState) (*model.
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
 
-	answers, step, err := decide(ctx, dmprompt.ReadinessUser(snapshot, load), []dm.Question{{
+	answers, step, err := decide(ctx, "", dmprompt.ReadinessUser(snapshot, load), []dm.Question{{
 		ID:           "readiness",
 		Kind:         dm.KindScore,
 		Instructions: dmprompt.ReadinessInstructions(),

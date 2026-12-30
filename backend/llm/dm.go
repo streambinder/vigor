@@ -43,8 +43,12 @@ const maxDecisionQuestions = 32
 // and returns the answers keyed by question id, plus the model step
 // recording the full probability distributions for the trajectory.
 // Decision nodes own no fallback: an unreachable or incoherent decision
-// model fails the node, and with it the generation.
-func decide(ctx context.Context, state string, questions []dm.Question) (map[string]dm.Answer, model.ModelStep, error) {
+// model fails the node, and with it the generation. conversationID is
+// the generation conversation identifier, passed explicitly by the
+// node: it reaches the provider only when the provider declares the
+// conversation capability, so no current decision call serializes on
+// the LLM session.
+func decide(ctx context.Context, conversationID, state string, questions []dm.Question) (map[string]dm.Answer, model.ModelStep, error) {
 	hash := sha256.Sum256([]byte(state))
 	payload := model.DMStep{
 		State:     state,
@@ -75,7 +79,13 @@ func decide(ctx context.Context, state string, questions []dm.Question) (map[str
 	answers := make(map[string]dm.Answer, len(questions))
 	for start := 0; start < len(questions); start += maxDecisionQuestions {
 		end := min(start+maxDecisionQuestions, len(questions))
-		result, err := client.Decide(ctx, state, questions[start:end])
+		var result *dm.Result
+		var err error
+		if capable, ok := client.(dm.ConversationClient); ok && conversationID != "" {
+			result, err = capable.DecideInConversation(ctx, conversationID, state, questions[start:end])
+		} else {
+			result, err = client.Decide(ctx, state, questions[start:end])
+		}
 		if err != nil {
 			return nil, model.NewDMStep(payload), fmt.Errorf("decision model call: %w", err)
 		}

@@ -425,7 +425,7 @@ func interpretMention(ctx context.Context, mention, part string, pool []pipeline
 			"%s %q (matched alias %q, score %.2f)", candidate.Area, label, candidate.Text, candidate.Score)
 	}
 	state := "Prompt part: " + part + "\nMention: " + mention
-	answers, _, err := decide(ctx, state, []dm.Question{{
+	answers, _, err := decide(ctx, "", state, []dm.Question{{
 		ID:           "mention",
 		Kind:         dm.KindChoice,
 		Instructions: "Which candidate does the mention refer to in this prompt part?",
