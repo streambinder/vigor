@@ -47,7 +47,7 @@ Description rules:
 	qw422016.N().S(`Why these choices`)
 	qw422016.N().S("`")
 	qw422016.N().S(` lines below and weave each one into the description: every line names a decision and the factor that drove it. Reuse the factor as given — do not choose a different factor and do not reinterpret it — and render it in the description language. Never show probabilities or confidence scores
-- When a requested program schema is provided below, open by describing the requested session itself — its structure and focus — before covering how the pipeline shaped it
+- When the program schema below marks an explicit program, open by describing the requested session itself — its structure and focus — before covering how the pipeline shaped it. Otherwise the schema is derived: never describe a derived choice as requested, and keep the distinction the why lines state between what the user asked for and what the pipeline added, with the reason for the addition
 - Every sentence should map to a pipeline step — cover all 7 steps: recovery/health assessment, history-based progression, movement constraints, methodology choice, muscle targeting, exercise selection, and programming approach
 - Always name the session's muscle targets explicitly — never leave them implied by the exercise list alone
 - If muscles to rest are listed, mention what was deliberately left to recover and why
@@ -101,7 +101,7 @@ func StreamNodeCreativeUser(qw422016 *qt422016.Writer,
 	usedKnowledge string,
 ) {
 	if derivedSummary != "" {
-		qw422016.N().S(`Requested program: `)
+		qw422016.N().S(`Program schema derived from the request: `)
 		qw422016.E().S(derivedSummary)
 		qw422016.N().S(`
 
@@ -442,6 +442,10 @@ func StreamWhyReasonLine(qw422016 *qt422016.Writer, reason pipeline.DecisionReas
 		switch reason.Factor {
 		case "muscles":
 			line = "Muscle focus follows the user-requested muscles (" + reason.Detail + ")"
+		case "derived_muscles":
+			line = "The pipeline added the muscle focus on " + reason.Detail + ", inferred from the request and its standing context, not explicitly requested"
+		case "capacity":
+			line = "Muscle focus follows the remaining weekly capacity headroom"
 		case "goals":
 			line = "Muscle focus follows the goals (" + reason.Detail + ")"
 		case "recovery":

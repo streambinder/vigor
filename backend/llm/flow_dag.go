@@ -290,7 +290,8 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 	if runTargeting {
 		tracker.resetNode(pipeline.StepTargetMuscles)
 		targetingResult, targetingStep, err = runMuscleTargetingNode(
-			ctx, req.Conversation.ID(), req.Muscles, nil, muscleCoverage(req.Exercises),
+			ctx, req.Conversation.ID(), req.Muscles, req.Muscles, nil, nil,
+			muscleCoverage(req.Exercises),
 			constraintResult, healthResult, historyResult, req.UserPrompt, false,
 			req.Knowledge, tracker, nil, nil,
 		)

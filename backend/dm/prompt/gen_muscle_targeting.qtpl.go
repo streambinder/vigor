@@ -20,7 +20,7 @@ var (
 	_ = qt422016.AcquireByteBuffer
 )
 
-func StreamMuscleTargetingState(qw422016 *qt422016.Writer, userMuscles []string, goals []model.Goal, muscles []string, coverage map[string]int, constraints pipeline.ConstraintExtraction, health pipeline.HealthAssessment, historyFacts string, capacity string, userPrompt string, muscleContext string, facts string) {
+func StreamMuscleTargetingState(qw422016 *qt422016.Writer, requestedMuscles []string, inferredMuscles []string, goals []model.Goal, muscles []string, coverage map[string]int, constraints pipeline.ConstraintExtraction, health pipeline.HealthAssessment, historyFacts string, capacity string, userPrompt string, muscleContext string, facts string) {
 	qw422016.N().S(`Trainable muscles with the available equipment (muscle: exercise count):
 `)
 	for _, muscle := range muscles {
@@ -30,10 +30,17 @@ func StreamMuscleTargetingState(qw422016 *qt422016.Writer, userMuscles []string,
 		qw422016.N().S(`
 `)
 	}
-	if len(userMuscles) > 0 {
+	if len(requestedMuscles) > 0 {
 		qw422016.N().S(`
 User-requested muscles (explicit session target): `)
-		qw422016.N().S(strings.Join(userMuscles, ", "))
+		qw422016.N().S(strings.Join(requestedMuscles, ", "))
+		qw422016.N().S(`
+`)
+	}
+	if len(inferredMuscles) > 0 {
+		qw422016.N().S(`
+Muscles inferred from the request and its standing context (pipeline choice, not explicitly requested): `)
+		qw422016.N().S(strings.Join(inferredMuscles, ", "))
 		qw422016.N().S(`
 `)
 	}
@@ -123,15 +130,15 @@ Muscle context (decision knowledge, never a hard ban):
 	}
 }
 
-func WriteMuscleTargetingState(qq422016 qtio422016.Writer, userMuscles []string, goals []model.Goal, muscles []string, coverage map[string]int, constraints pipeline.ConstraintExtraction, health pipeline.HealthAssessment, historyFacts string, capacity string, userPrompt string, muscleContext string, facts string) {
+func WriteMuscleTargetingState(qq422016 qtio422016.Writer, requestedMuscles []string, inferredMuscles []string, goals []model.Goal, muscles []string, coverage map[string]int, constraints pipeline.ConstraintExtraction, health pipeline.HealthAssessment, historyFacts string, capacity string, userPrompt string, muscleContext string, facts string) {
 	qw422016 := qt422016.AcquireWriter(qq422016)
-	StreamMuscleTargetingState(qw422016, userMuscles, goals, muscles, coverage, constraints, health, historyFacts, capacity, userPrompt, muscleContext, facts)
+	StreamMuscleTargetingState(qw422016, requestedMuscles, inferredMuscles, goals, muscles, coverage, constraints, health, historyFacts, capacity, userPrompt, muscleContext, facts)
 	qt422016.ReleaseWriter(qw422016)
 }
 
-func MuscleTargetingState(userMuscles []string, goals []model.Goal, muscles []string, coverage map[string]int, constraints pipeline.ConstraintExtraction, health pipeline.HealthAssessment, historyFacts string, capacity string, userPrompt string, muscleContext string, facts string) string {
+func MuscleTargetingState(requestedMuscles []string, inferredMuscles []string, goals []model.Goal, muscles []string, coverage map[string]int, constraints pipeline.ConstraintExtraction, health pipeline.HealthAssessment, historyFacts string, capacity string, userPrompt string, muscleContext string, facts string) string {
 	qb422016 := qt422016.AcquireByteBuffer()
-	WriteMuscleTargetingState(qb422016, userMuscles, goals, muscles, coverage, constraints, health, historyFacts, capacity, userPrompt, muscleContext, facts)
+	WriteMuscleTargetingState(qb422016, requestedMuscles, inferredMuscles, goals, muscles, coverage, constraints, health, historyFacts, capacity, userPrompt, muscleContext, facts)
 	qs422016 := string(qb422016.B)
 	qt422016.ReleaseByteBuffer(qb422016)
 	return qs422016

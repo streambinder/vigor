@@ -515,7 +515,7 @@ type ExerciseSelection struct {
 type ReservationRecord struct {
 	Muscle     string `json:"muscle,omitempty"`  // reserved muscle group, "" for a pattern slot
 	Pattern    string `json:"pattern,omitempty"` // reserved movement pattern, "" for a muscle slot
-	Reason     string `json:"reason"`            // jev-primary, user-muscle, challenge-primary, challenge-emphasis, coverage, pattern
+	Reason     string `json:"reason"`            // jev-primary, user-muscle, derived-muscle, challenge-primary, challenge-emphasis, coverage, pattern
 	ExerciseID string `json:"exercise_id,omitempty"`
 	// Extra marks a challenge-emphasis slot booked on top of a
 	// muscle another tier already booked (cycle 025): it is

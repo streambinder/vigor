@@ -5,11 +5,13 @@
 {% import "github.com/streambinder/vigor/llm/pipeline" %}
 {% import "github.com/streambinder/vigor/model" %}
 
-{% func MuscleTargetingState(userMuscles []string, goals []model.Goal, muscles []string, coverage map[string]int, constraints pipeline.ConstraintExtraction, health pipeline.HealthAssessment, historyFacts string, capacity string, userPrompt string, muscleContext string, facts string) -%}
+{% func MuscleTargetingState(requestedMuscles []string, inferredMuscles []string, goals []model.Goal, muscles []string, coverage map[string]int, constraints pipeline.ConstraintExtraction, health pipeline.HealthAssessment, historyFacts string, capacity string, userPrompt string, muscleContext string, facts string) -%}
 Trainable muscles with the available equipment (muscle: exercise count):
 {% for _, muscle := range muscles %}{%s= muscle %}: {%d coverage[muscle] %}
-{% endfor %}{% if len(userMuscles) > 0 %}
-User-requested muscles (explicit session target): {%s= strings.Join(userMuscles, ", ") %}
+{% endfor %}{% if len(requestedMuscles) > 0 %}
+User-requested muscles (explicit session target): {%s= strings.Join(requestedMuscles, ", ") %}
+{% endif %}{% if len(inferredMuscles) > 0 %}
+Muscles inferred from the request and its standing context (pipeline choice, not explicitly requested): {%s= strings.Join(inferredMuscles, ", ") %}
 {% endif %}{% if len(goals) > 0 %}
 Goals:
 {% for _, goal := range goals %}- {%s= goal.ID %}: {%s= goal.Description %}{% code ctx := goal.GetContext().Compact() %}{% if ctx != "" %} Context: {%s= ctx %}{% endif %}

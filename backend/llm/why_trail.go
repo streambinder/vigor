@@ -17,14 +17,19 @@ type whyTrailInput struct {
 	deriveStep             model.ModelStep
 	methodologyPreselected string // methodology ID set by the user, "" when none
 	typePreselected        string // Type ID set by the user, "" when none
-	health                 pipeline.HealthAssessment
-	healthStep             model.ModelStep
-	history                pipeline.HistoryAnalysis
-	constraints            pipeline.ConstraintExtraction
-	constraintStep         model.ModelStep
-	pickStep               model.ModelStep
-	strategy               pipeline.Strategy
-	targetingStep          model.ModelStep
+	// requestedMuscles and inferredMuscles split the focus by
+	// provenance (cycle 060): what the user asked for and what
+	// the pipeline added.
+	requestedMuscles []string
+	inferredMuscles  []string
+	health           pipeline.HealthAssessment
+	healthStep       model.ModelStep
+	history          pipeline.HistoryAnalysis
+	constraints      pipeline.ConstraintExtraction
+	constraintStep   model.ModelStep
+	pickStep         model.ModelStep
+	strategy         pipeline.Strategy
+	targetingStep    model.ModelStep
 	// capacity is the per-muscle capacity state the targeting
 	// vote judged (cycle 044); the single-factor fallback reads
 	// it so a capacity-only state still names its factor.
@@ -56,7 +61,7 @@ func buildWhyTrail(in whyTrailInput) []pipeline.DecisionReason {
 	}
 	trail = append(trail, constraintWhyLines(in.constraintStep, in.req.Profiles)...)
 	trail = append(trail, strategyWhyLine(in)...)
-	trail = append(trail, targetingWhyLine(in.targetingStep, in.req.Muscles, in.req.Goals, in.health, in.history, in.constraints, in.capacity, in.readinessApplied)...)
+	trail = append(trail, targetingWhyLine(in.targetingStep, in.requestedMuscles, in.inferredMuscles, in.req.Goals, in.health, in.history, in.constraints, in.capacity, in.readinessApplied)...)
 	trail = append(trail, in.feedbackReasons...)
 	return trail
 }
@@ -99,7 +104,7 @@ func buildFlowWhyTrail(in flowWhyTrailInput) []pipeline.DecisionReason {
 		})
 	}
 	trail = append(trail, constraintWhyLines(in.constraintStep, []model.Profile{in.profile})...)
-	trail = append(trail, targetingWhyLine(in.targetingStep, in.muscles, nil,
+	trail = append(trail, targetingWhyLine(in.targetingStep, in.muscles, nil, nil,
 		in.health, in.history, in.constraints, nil, in.recoveryDetail != "")...)
 	return trail
 }
@@ -290,38 +295,80 @@ func strategyWhyLine(in whyTrailInput) []pipeline.DecisionReason {
 
 // targetingWhyLine renders the muscle targeting decision: the
 // overall why-answer when Jev was asked, the single deciding
-// factor as a code fact when only one was present. No line when no
-// factor was present at all. A recovery factor reaches the copy
-// only when readiness scaling actually applied (cycle 025,
-// Q-008), and without its detail: the copy must not claim a
-// modulation the programme does not show, and the scaling
-// reason is the single source for its percentages. Flow passes
-// readinessApplied true and keeps its line.
-func targetingWhyLine(targetingStep model.ModelStep, muscles []string, goals []model.Goal, health pipeline.HealthAssessment, history pipeline.HistoryAnalysis, constraints pipeline.ConstraintExtraction, capacity map[string]muscleCapacity, readinessApplied bool) []pipeline.DecisionReason {
+// factor as a code fact when only one was present. Provenance
+// complements the dominant factor (cycle 060): whenever an
+// inferred part exists, both the requested part and the added
+// part reach the copy as distinct lines, whichever factor Jev
+// picked as dominant, so mixed provenance never collapses into
+// one attribution and an engine choice always carries its
+// reason. A pure requested focus keeps the single dominant
+// line. A recovery factor reaches the copy only when readiness
+// scaling actually applied (cycle 025, Q-008), and without its
+// detail: the copy must not claim a modulation the programme
+// does not show, and the scaling reason is the single source
+// for its percentages. Flow passes readinessApplied true and
+// keeps its line.
+func targetingWhyLine(targetingStep model.ModelStep, requestedMuscles, inferredMuscles []string, goals []model.Goal, health pipeline.HealthAssessment, history pipeline.HistoryAnalysis, constraints pipeline.ConstraintExtraction, capacity map[string]muscleCapacity, readinessApplied bool) []pipeline.DecisionReason {
+	var lines []pipeline.DecisionReason
+	dominant := ""
 	if factor, ok := dmChoiceOf(targetingStep, "targeting:why"); ok {
-		if factor == "recovery" && !readinessApplied {
-			return nil
+		// a provenance factor with an empty part states nothing:
+		// a recorded answer can predate the split.
+		if factor == "muscles" && len(requestedMuscles) == 0 ||
+			factor == "derived_muscles" && len(inferredMuscles) == 0 {
+			factor = ""
 		}
-		detail, _ := dmOptionOf(targetingStep, "targeting:why", factor)
-		return []pipeline.DecisionReason{{
+		if factor != "" && (factor != "recovery" || readinessApplied) {
+			detail, _ := dmOptionOf(targetingStep, "targeting:why", factor)
+			// a recorded detail can predate the provenance split:
+			// the requested and derived lines always carry the
+			// split lists, never the recorded whole.
+			switch factor {
+			case "muscles":
+				detail = strings.Join(requestedMuscles, ", ")
+			case "derived_muscles":
+				detail = strings.Join(inferredMuscles, ", ")
+			}
+			lines = append(lines, pipeline.DecisionReason{
+				Decision: "targeting",
+				Factor:   factor,
+				Detail:   copyWhyDetail(factor, detail),
+			})
+			dominant = factor
+		}
+	} else {
+		if !readinessApplied {
+			health.VolumeModifier = 1
+			health.IntensityModifier = 1
+			health.ExtendWarmup = false
+		}
+		if factor, detail, ok := singleFactor(targetingWhyOptions(requestedMuscles, inferredMuscles, goals, health, history, constraints, capacity)); ok {
+			lines = append(lines, pipeline.DecisionReason{
+				Decision: "targeting",
+				Factor:   factor,
+				Detail:   copyWhyDetail(factor, detail),
+			})
+			dominant = factor
+		}
+	}
+	if len(inferredMuscles) == 0 {
+		return lines
+	}
+	if len(requestedMuscles) > 0 && dominant != "muscles" {
+		lines = append(lines, pipeline.DecisionReason{
 			Decision: "targeting",
-			Factor:   factor,
-			Detail:   copyWhyDetail(factor, detail),
-		}}
+			Factor:   "muscles",
+			Detail:   strings.Join(requestedMuscles, ", "),
+		})
 	}
-	if !readinessApplied {
-		health.VolumeModifier = 1
-		health.IntensityModifier = 1
-		health.ExtendWarmup = false
-	}
-	if factor, detail, ok := singleFactor(targetingWhyOptions(muscles, goals, health, history, constraints, capacity)); ok {
-		return []pipeline.DecisionReason{{
+	if dominant != "derived_muscles" {
+		lines = append(lines, pipeline.DecisionReason{
 			Decision: "targeting",
-			Factor:   factor,
-			Detail:   copyWhyDetail(factor, detail),
-		}}
+			Factor:   "derived_muscles",
+			Detail:   strings.Join(inferredMuscles, ", "),
+		})
 	}
-	return nil
+	return lines
 }
 
 // deriveWhyDetail fills a derive why-line with state text: the

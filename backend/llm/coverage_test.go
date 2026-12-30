@@ -593,7 +593,7 @@ func TestMuscleTargetingNode(t *testing.T) {
 	}}
 	installFakeDecisionClient(t, fake)
 	result, _, err := runMuscleTargetingNode(context.Background(), "",
-		[]string{"quads"}, nil, coverage,
+		[]string{"quads"}, []string{"quads"}, nil, nil, coverage,
 		pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{}, "", false, NodeKnowledge{}, NewKnowledgeTracker(), nil, nil,
 	)
 	if err != nil {
@@ -611,21 +611,21 @@ func TestMuscleTargetingNode(t *testing.T) {
 
 	// explicit program: a requested muscle is never rested.
 	result, _, err = runMuscleTargetingNode(context.Background(), "",
-		[]string{"back"}, nil, coverage,
+		[]string{"back"}, []string{"back"}, nil, nil, coverage,
 		pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{}, "", true, NodeKnowledge{}, NewKnowledgeTracker(), nil, nil,
 	)
 	if err != nil || len(result.AvoidMuscles) != 0 {
 		t.Errorf("explicit targeting avoid = %v, %v", result.AvoidMuscles, err)
 	}
 
-	if _, _, err := runMuscleTargetingNode(context.Background(), "", nil, nil, nil, pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{}, "", false, NodeKnowledge{}, NewKnowledgeTracker(), nil, nil); err == nil {
+	if _, _, err := runMuscleTargetingNode(context.Background(), "", nil, nil, nil, nil, nil, pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{}, "", false, NodeKnowledge{}, NewKnowledgeTracker(), nil, nil); err == nil {
 		t.Error("empty coverage must fail the targeting node")
 	}
 
 	saved := decisionClient
 	decisionClient = errDecisionClient{}
 	t.Cleanup(func() { decisionClient = saved })
-	if _, _, err := runMuscleTargetingNode(context.Background(), "", nil, nil, coverage, pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{}, "", false, NodeKnowledge{}, NewKnowledgeTracker(), nil, nil); err == nil {
+	if _, _, err := runMuscleTargetingNode(context.Background(), "", nil, nil, nil, nil, coverage, pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{}, "", false, NodeKnowledge{}, NewKnowledgeTracker(), nil, nil); err == nil {
 		t.Error("a failing decision client must fail the targeting node")
 	}
 	// getDecisionClient surfaces the replaced client without env access.
@@ -1044,7 +1044,7 @@ func TestPureHelpers(t *testing.T) {
 		t.Error("targetingSummary of an empty targeting must still render")
 	}
 	state := muscleTargetingState(
-		[]string{"quads"},
+		[]string{"quads"}, nil,
 		[]model.Goal{{ID: "g", Description: "goal"}},
 		[]string{"quads"}, map[string]int{"quads": 3},
 		pipeline.ConstraintExtraction{ContraindicatedPatterns: []string{"p"}, Accommodations: []string{"a"}},

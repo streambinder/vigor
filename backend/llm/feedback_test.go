@@ -231,7 +231,7 @@ func TestMuscleTargetingStillSoreRest(t *testing.T) {
 	}}
 	installFakeDecisionClient(t, fake)
 	result, step, err := runMuscleTargetingNode(context.Background(), "",
-		nil, nil, map[string]int{"chest": 2, "back": 2, "core": 2, "legs": 2},
+		nil, nil, nil, nil, map[string]int{"chest": 2, "back": 2, "core": 2, "legs": 2},
 		pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{},
 		"", false, NodeKnowledge{}, NewKnowledgeTracker(), map[string]bool{"legs": true}, nil,
 	)
@@ -258,7 +258,7 @@ func TestMuscleTargetingStillSoreRest(t *testing.T) {
 	// A rested group absent from the pool coverage still records
 	// as avoid, with no question asked for it.
 	result, _, err = runMuscleTargetingNode(context.Background(), "",
-		nil, nil, map[string]int{"chest": 2, "back": 2},
+		nil, nil, nil, nil, map[string]int{"chest": 2, "back": 2},
 		pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{}, pipeline.HistoryAnalysis{},
 		"", false, NodeKnowledge{}, NewKnowledgeTracker(), map[string]bool{"legs": true}, nil,
 	)

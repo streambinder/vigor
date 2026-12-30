@@ -125,7 +125,7 @@ func TestPlanReservationOrder(t *testing.T) {
 		reasons = append(reasons, slot.Reason+":"+slot.Muscle)
 	}
 	joined := strings.Join(reasons, " ")
-	for _, want := range []string{"jev-primary:legs", "jev-primary:chest", "coverage:back", "pattern:"} {
+	for _, want := range []string{"jev-primary:legs", "user-muscle:chest", "coverage:back", "pattern:"} {
 		if !strings.Contains(joined, want) {
 			t.Errorf("plan %q missing %q", joined, want)
 		}

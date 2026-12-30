@@ -172,6 +172,55 @@ func preselectedProvenance(req TrainingGenerationRequest) (string, string) {
 	return methodology, req.Type
 }
 
+// splitMuscleProvenance divides the focus-driving muscle list
+// into the part the user requested and the part the pipeline
+// inferred (cycle 060). Requested means preselected before
+// derivation or named by an explicit muscle element from the
+// request part. A muscle named only in the gym prompt is a
+// standing instruction, not the request of the day, and stays
+// inferred. An explicit program is the user's literal request,
+// so its muscles count as requested. Callers without the
+// declared capture keep the legacy entry-field reading: the
+// muscles they handed in are theirs. The split reads the
+// derived elements as extracted, so it runs before element
+// resolution rewrites them. A synthesized muscle element
+// carries no verbatim mention and never counts as named: a
+// retry reads the rewritten elements and must not promote an
+// inference into a request.
+func splitMuscleProvenance(req TrainingGenerationRequest, entryMuscles []string) (requested, inferred []string) {
+	declared := req.DeclaredMuscles
+	if !req.DeclaredKnown {
+		declared = entryMuscles
+	}
+	asked := make(map[string]bool, len(declared))
+	for _, muscle := range declared {
+		asked[muscle] = true
+	}
+	explicitProgram := false
+	if req.Derived != nil {
+		explicitProgram = req.Derived.ExplicitProgram
+		for _, element := range req.Derived.Elements {
+			if element.Kind == "muscle" && element.Source == "request" &&
+				element.Muscle != "" && element.Mention != "" {
+				asked[element.Muscle] = true
+			}
+		}
+	}
+	seen := make(map[string]bool, len(req.Muscles))
+	for _, muscle := range req.Muscles {
+		if muscle == "" || seen[muscle] {
+			continue
+		}
+		seen[muscle] = true
+		if explicitProgram || asked[muscle] {
+			requested = append(requested, muscle)
+		} else {
+			inferred = append(inferred, muscle)
+		}
+	}
+	return requested, inferred
+}
+
 // GenTrainingDAG generates a training using a multi-node DAG instead of a single monolith.
 // onProgress is called after each node completes (may be nil). The
 // context carries the caller's cancellation: it is checked between
@@ -197,6 +246,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// same fields afterwards, so the preselected values are captured
 	// here, before any node runs.
 	methodologyPreselected, typePreselected := preselectedProvenance(req)
+	entryMuscles := append([]string{}, req.Muscles...)
 
 	nodes := make(map[pipeline.GenerationStep]model.ModelStep)
 	tracker := req.Tracker
@@ -292,6 +342,13 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 			}
 		}
 	}
+
+	// muscle provenance (cycle 060): which focus muscles the
+	// user requested and which the pipeline inferred. Computed
+	// here, while the derived elements still read as extracted:
+	// element resolution later rewrites them and synthesizes
+	// muscle elements from the derivation itself.
+	requestedMuscles, inferredMuscles := splitMuscleProvenance(req, entryMuscles)
 
 	// layer 0: parallel fan-out — health, history, constraints are independent
 	var (
@@ -404,6 +461,35 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	// constraints as a declared-pain accommodation (Q-006), the
 	// shape cycle 022 already carries to selection, load and copy.
 	feedback := deriveMuscleFeedback(req, resolution, explicitProgram)
+	// the capacity state labels a group explicitly requested
+	// only when the user asked for it (cycle 060): a requested
+	// focus muscle, a named muscle element, or a pinned
+	// exercise primary. An inferred-only muscle keeps its
+	// feedback precedence and loses the label. This reads the
+	// derived elements before the rewrite below.
+	if len(feedback.capacity) > 0 {
+		labelled := make(map[string]bool, len(requestedMuscles))
+		for _, muscle := range requestedMuscles {
+			labelled[muscle] = true
+		}
+		if req.Derived != nil {
+			for _, element := range req.Derived.Elements {
+				if element.Kind == "muscle" && element.Source == "request" &&
+					element.Muscle != "" && element.Mention != "" {
+					labelled[element.Muscle] = true
+				}
+			}
+		}
+		for _, pin := range resolution.pins {
+			for _, muscle := range primaryMusclesOf(pin.exercise) {
+				labelled[muscle] = true
+			}
+		}
+		for muscle, entry := range feedback.capacity {
+			entry.Requested = labelled[muscle]
+			feedback.capacity[muscle] = entry
+		}
+	}
 	conflicts = append(conflicts, feedbackConflicts(feedback, resolution)...)
 	if phrases := jointPainAccommodations(feedback); len(phrases) > 0 {
 		constraintResult.Accommodations = append(constraintResult.Accommodations, phrases...)
@@ -493,7 +579,8 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		go func() {
 			defer wg.Done()
 			targetingResult, targetingStep, targetingErr = runMuscleTargetingNode(
-				ctx, req.Conversation.ID(), req.Muscles, req.Goals, muscleCoverage(req.WorkExercises),
+				ctx, req.Conversation.ID(), req.Muscles, requestedMuscles, inferredMuscles,
+				req.Goals, muscleCoverage(req.WorkExercises),
 				constraintResult, healthResult, historyResult, req.UserPrompt,
 				explicitProgram, req.Knowledge, tracker, feedback.rest,
 				feedback.capacity,
@@ -593,15 +680,17 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 				recentCatalogOrPool(req), req.RecentFeedback, clock.Now())
 		}
 		reservationPlan = planReservation(reservationInput{
-			targeting:       targetingResult,
-			userMuscles:     req.Muscles,
-			durationMinutes: workDuration,
-			targeted:        targeted,
-			slotCount:       slotCount,
-			weeklySeries:    weeklySeries,
-			restMuscles:     feedback.rest,
-			emphasis:        feedback.emphasis,
-			subset:          promptConstraints.ExclusiveSubset(),
+			targeting:        targetingResult,
+			userMuscles:      req.Muscles,
+			requestedMuscles: requestedMuscles,
+			inferredMuscles:  inferredMuscles,
+			durationMinutes:  workDuration,
+			targeted:         targeted,
+			slotCount:        slotCount,
+			weeklySeries:     weeklySeries,
+			restMuscles:      feedback.rest,
+			emphasis:         feedback.emphasis,
+			subset:           promptConstraints.ExclusiveSubset(),
 		})
 	}
 
@@ -1128,6 +1217,8 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		deriveStep:             nodes[pipeline.StepDeriveParams],
 		methodologyPreselected: methodologyPreselected,
 		typePreselected:        typePreselected,
+		requestedMuscles:       requestedMuscles,
+		inferredMuscles:        inferredMuscles,
 		health:                 healthResult,
 		healthStep:             nodes[pipeline.StepAnalyzeRecovery],
 		history:                historyResult,
@@ -2219,7 +2310,7 @@ func deriveSummary(result pipeline.DerivedParams, freeText string, articles []st
 		lines = append(lines, "Goals: "+strings.Join(result.Goals, ", "))
 	}
 	if len(result.Muscles) > 0 && len(declared.Muscles) == 0 {
-		lines = append(lines, "Muscles: "+strings.Join(result.Muscles, ", "))
+		lines = append(lines, "Derived muscles: "+strings.Join(result.Muscles, ", "))
 	}
 	if len(result.Equipment) > 0 && len(declared.Equipment) == 0 {
 		lines = append(lines, "Equipment: "+strings.Join(result.Equipment, ", "))
@@ -2296,7 +2387,12 @@ func SanitizeDerivedSummary(summary string, declared DeclaredParams) string {
 		case strings.HasPrefix(segment, "Goals: "):
 			return len(declared.Goals) > 0 &&
 				!sameSet(strings.TrimPrefix(segment, "Goals: "), declared.Goals)
+		case strings.HasPrefix(segment, "Derived muscles: "):
+			return len(declared.Muscles) > 0 &&
+				!sameSet(strings.TrimPrefix(segment, "Derived muscles: "), declared.Muscles)
 		case strings.HasPrefix(segment, "Muscles: "):
+			// summaries written before cycle 060 carry the bare
+			// label; the same precedence applies to them.
 			return len(declared.Muscles) > 0 &&
 				!sameSet(strings.TrimPrefix(segment, "Muscles: "), declared.Muscles)
 		case strings.HasPrefix(segment, "Equipment: "):
@@ -3383,8 +3479,10 @@ var muscleEmphasisLevels = strings.Split(dmprompt.MuscleEmphasisLevels(), "\n")
 // runMuscleTargetingNode executes the muscle targeting node: the
 // decision model scores every trainable muscle's emphasis against the
 // session state, code maps the scores to primary, secondary and rest
-// sets. User-selected muscles keep their deterministic priority via
-// resolvePrimaryMuscles. A still-sore rested muscle (cycle 025)
+// sets. The focus-driving muscles keep their deterministic priority via
+// resolvePrimaryMuscles. Requested and inferred muscles render as
+// separate state lines and why factors (cycle 060): the vote never
+// reads an inferred muscle as a user request. A still-sore rested muscle (cycle 025)
 // gets no Jev vote at all: its score is capped below the avoid
 // threshold by rule and it rests, whatever the state would score.
 // The capacity state (cycle 044) renders into the judged state
@@ -3394,6 +3492,8 @@ func runMuscleTargetingNode(
 	ctx context.Context,
 	conversationID string,
 	userMuscles []string,
+	requestedMuscles []string,
+	inferredMuscles []string,
 	goals []model.Goal,
 	coverage map[string]int,
 	constraints pipeline.ConstraintExtraction,
@@ -3433,7 +3533,7 @@ func runMuscleTargetingNode(
 	for _, goal := range goals {
 		tracker.injectContext(pipeline.StepTargetMuscles, "goal", goal.ID, goal.GetContext())
 	}
-	state := muscleTargetingState(userMuscles, goals, muscles, coverage, constraints, health, history,
+	state := muscleTargetingState(requestedMuscles, inferredMuscles, goals, muscles, coverage, constraints, health, history,
 		renderMuscleCapacity(muscles, capacity), userPrompt,
 		strings.Join(muscleContextLines, "\n"), RenderFacts(facts))
 	questions := make([]dm.Question, 0, len(muscles)+1)
@@ -3452,7 +3552,7 @@ func runMuscleTargetingNode(
 	// state as the scores: it asks which factor drove the primary
 	// set most. With fewer than two factors present in the state
 	// there is nothing to choose between.
-	if whyOptions := targetingWhyOptions(userMuscles, goals, health, history, constraints, capacity); len(whyOptions) >= 2 {
+	if whyOptions := targetingWhyOptions(requestedMuscles, inferredMuscles, goals, health, history, constraints, capacity); len(whyOptions) >= 2 {
 		questions = append(questions, dm.Question{
 			ID:           "targeting:why",
 			Kind:         dm.KindChoice,
@@ -3613,11 +3713,15 @@ func runMuscleTargetingNode(
 
 // targetingWhyOptions builds the targeting why-question options from
 // the factors present in the targeting state. Each description names
-// the state text behind the factor.
-func targetingWhyOptions(userMuscles []string, goals []model.Goal, health pipeline.HealthAssessment, history pipeline.HistoryAnalysis, constraints pipeline.ConstraintExtraction, capacity map[string]muscleCapacity) map[string]string {
+// the state text behind the factor. Requested and inferred muscles
+// are separate factors with separate details (cycle 060).
+func targetingWhyOptions(requestedMuscles, inferredMuscles []string, goals []model.Goal, health pipeline.HealthAssessment, history pipeline.HistoryAnalysis, constraints pipeline.ConstraintExtraction, capacity map[string]muscleCapacity) map[string]string {
 	options := make(map[string]string)
-	if len(userMuscles) > 0 {
-		options["muscles"] = strings.Join(userMuscles, ", ")
+	if len(requestedMuscles) > 0 {
+		options["muscles"] = strings.Join(requestedMuscles, ", ")
+	}
+	if len(inferredMuscles) > 0 {
+		options["derived_muscles"] = strings.Join(inferredMuscles, ", ")
 	}
 	if len(goals) > 0 {
 		ids := make([]string, 0, len(goals))
@@ -3694,7 +3798,8 @@ func renderMuscleCapacity(muscles []string, capacity map[string]muscleCapacity) 
 // muscleTargetingState renders the session facts the targeting scores
 // are judged against.
 func muscleTargetingState(
-	userMuscles []string,
+	requestedMuscles []string,
+	inferredMuscles []string,
 	goals []model.Goal,
 	muscles []string,
 	coverage map[string]int,
@@ -3706,7 +3811,7 @@ func muscleTargetingState(
 	muscleContext string,
 	facts string,
 ) string {
-	return dmprompt.MuscleTargetingState(userMuscles, goals, muscles, coverage,
+	return dmprompt.MuscleTargetingState(requestedMuscles, inferredMuscles, goals, muscles, coverage,
 		constraints, health, historyFacts(history), capacity, userPrompt, muscleContext, facts)
 }
 

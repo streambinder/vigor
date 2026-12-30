@@ -136,10 +136,11 @@ func fullTrailInput() whyTrailInput {
 		constraints: pipeline.ConstraintExtraction{
 			ContraindicatedPatterns: []string{"deep knee flexion"},
 		},
-		constraintStep: constraintStep,
-		pickStep:       pickStep,
-		strategy:       pipeline.Strategy{Methodology: "circuit"},
-		targetingStep:  targetingStep,
+		constraintStep:   constraintStep,
+		pickStep:         pickStep,
+		strategy:         pipeline.Strategy{Methodology: "circuit"},
+		targetingStep:    targetingStep,
+		requestedMuscles: []string{"chest"},
 		// the full generation scaled its load for recovery, so
 		// the recovery line is anchored to an applied effect
 		readinessApplied: true,
@@ -193,6 +194,7 @@ func TestBuildWhyTrailPartial(t *testing.T) {
 			Muscles: []string{"chest"},
 		},
 		methodologyPreselected: "strength",
+		requestedMuscles:       []string{"chest"},
 		health:                 pipeline.HealthAssessment{VolumeModifier: 1.0, IntensityModifier: 1.0},
 		strategy:               pipeline.Strategy{Methodology: "strength"},
 		pickStep:               dmStepWith("pick state", nil, nil),
