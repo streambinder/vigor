@@ -22,12 +22,16 @@ type Manifest struct {
 	Vigor   string `json:"vigor"`
 	// Feedback is the feedback variant the run submitted: both
 	// channels, or an explicit single-channel variant.
-	Feedback       string  `json:"feedback"`
-	Seed           int64   `json:"seed"`
-	StartDate      string  `json:"start_date"`
-	Days           int     `json:"days"`
-	Sessions       int     `json:"sessions"`
-	CodeSHA        string  `json:"code_sha"`
+	Feedback  string `json:"feedback"`
+	Seed      int64  `json:"seed"`
+	StartDate string `json:"start_date"`
+	Days      int    `json:"days"`
+	Sessions  int    `json:"sessions"`
+	CodeSHA   string `json:"code_sha"`
+	// OracleVersion is the measurement scale version. Runs before
+	// cycle 061 carry no field and are version 1; demand ratios
+	// are not comparable across versions.
+	OracleVersion  int     `json:"oracle_version"`
 	StartedAt      string  `json:"started_at"`
 	FinishedAt     string  `json:"finished_at"`
 	RuntimeSeconds float64 `json:"runtime_seconds"`
@@ -122,6 +126,7 @@ func markdown(m Manifest, events []Event, sessions []SessionRecord) string {
 	fmt.Fprintf(&b, "- Feedback: %s\n", m.Feedback)
 	fmt.Fprintf(&b, "- Seed: %d\n", m.Seed)
 	fmt.Fprintf(&b, "- Code: %s\n", m.CodeSHA)
+	fmt.Fprintf(&b, "- Oracle version: %d\n", m.OracleVersion)
 	fmt.Fprintf(&b, "- Started: %s, finished: %s\n\n", m.StartedAt, m.FinishedAt)
 
 	b.WriteString("## Counts\n\n")

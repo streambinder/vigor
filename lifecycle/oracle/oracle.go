@@ -1,8 +1,8 @@
 // Package oracle measures hard invariants of one served training and its
 // execution: duration against the request, unmixed work type, equipment
 // servability, warmup and cooldown presence, favorite retention, muscle
-// set counts, challenge rates and readiness coherence with latent
-// fatigue. It is deterministic and uses no model.
+// set counts, challenge rates and readiness against latent fatigue. It
+// is deterministic and uses no model.
 package oracle
 
 import (
@@ -15,6 +15,12 @@ import (
 	"github.com/streambinder/vigor/lifecycle/athlete"
 	"github.com/streambinder/vigor/lifecycle/profiles"
 )
+
+// Version is the measurement scale version. Version 1 is every run
+// before cycle 061, which carries no version field. Demand ratios,
+// challenge rates and soreness values are not comparable across
+// versions.
+const Version = 2
 
 // Input is everything the oracle judges about one served training.
 // Training is the served structure as-is: duration is the backend's
@@ -260,26 +266,21 @@ func checkExecution(in Input, res *Result) {
 	}
 }
 
-// checkReadiness compares reported readiness with latent fatigue: a
-// coherent readiness sits near 100 minus mean fatigue.
+// checkReadiness records reported readiness beside pre-session latent
+// fatigue. The two measure different constructs: readiness is the
+// product homepage probe over health data, latent fatigue is muscle
+// state. No coherence expectation applies, so no anomaly fires; the
+// metrics keep the correlation measurable.
 func checkReadiness(in Input, res *Result) {
 	sum, peak := 0.0, 0.0
 	for _, fatigue := range in.LatentFatigue {
 		sum += fatigue
 		peak = max(peak, fatigue)
 	}
-	avg := sum / float64(len(in.LatentFatigue))
-	res.Metrics["latent_fatigue_avg"] = round2(avg)
+	res.Metrics["latent_fatigue_avg"] = round2(sum / float64(len(in.LatentFatigue)))
 	res.Metrics["latent_fatigue_max"] = round2(peak)
-	if in.Readiness == nil {
-		return
-	}
-	res.Metrics["readiness"] = float64(*in.Readiness)
-	expected := 100 - avg
-	if math.Abs(float64(*in.Readiness)-expected) > 35 {
-		res.Anomalies = append(res.Anomalies, fmt.Sprintf(
-			"readiness_incoherent: readiness %d vs latent fatigue %.0f",
-			*in.Readiness, avg))
+	if in.Readiness != nil {
+		res.Metrics["readiness"] = float64(*in.Readiness)
 	}
 }
 
