@@ -196,7 +196,7 @@ func StreamNodeLoadUser(qw422016 *qt422016.Writer,
 			qw422016.N().D(blockRepeats.Max)
 			qw422016.N().S(` times`)
 		}
-		qw422016.N().S(` — never fewer, never more; fill the duration with more blocks inside the shape, not with repeats past it.
+		qw422016.N().S(` — never fewer, never more; fill the duration with more blocks inside the shape, not with repeats past it. A pinned opener or finisher the user asked for sits alone in its own block outside this shape: never pair it with a work exercise to fill a block, and never split its minutes across repeats.
 `)
 	}
 	qw422016.N().S(`

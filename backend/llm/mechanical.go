@@ -189,6 +189,54 @@ func (b slotBudget) describe(durationMinutes int) string {
 		durationMinutes, b.count(), strings.Join(prices, ", "), b.Margin, b.count())
 }
 
+// shapeSlotCount rounds a work-exercise budget down to whole
+// blocks when the methodology declares a fixed block size above
+// one (cycle 056): a budget of five cannot fill blocks of two,
+// so selection would hand the load node an exercise count the
+// declared shape cannot hold, and every repair downstream
+// breaks a block instead. A budget below one whole block stands:
+// the prompt cap or the duration that priced it wins, recorded
+// upstream, and the gate keeps the final word.
+func shapeSlotCount(slotCount int, work model.MethodologyWork) int {
+	shape := work.ActivitiesPerBlock
+	if shape.Min > 1 && shape.Min == shape.Max && slotCount >= shape.Min {
+		return slotCount - slotCount%shape.Min
+	}
+	return slotCount
+}
+
+// blockShapeSelectionNote renders the methodology record for the
+// selection node (cycle 056): the knowledge description that
+// states how block partners relate, and the declared shape the
+// selected count must fill. Selection chooses the exercises the
+// load node later groups; without the record it picks a
+// composition no grouping can save, and a load-only retry reuses
+// that composition unchanged. An explicit program is literal and
+// a methodology with no declared shape checks nothing here.
+func blockShapeSelectionNote(methodology *model.Methodology, explicitProgram bool) string {
+	if explicitProgram || methodology == nil {
+		return ""
+	}
+	work := methodology.GetWork()
+	shape := work.ActivitiesPerBlock
+	if shape.Max <= 0 {
+		return ""
+	}
+	var b strings.Builder
+	fmt.Fprintf(&b, "\nMethodology rules (knowledge record): %s\n", methodology.Description)
+	fmt.Fprintf(&b, "Declared block shape: every work block holds %d-%d activities",
+		shape.Min, shape.Max)
+	if work.Repeats.Max > 0 {
+		fmt.Fprintf(&b, " and repeats %d-%d times", work.Repeats.Min, work.Repeats.Max)
+	}
+	b.WriteString(". Select work exercises that fill whole blocks inside " +
+		"this shape, with block partners that satisfy the methodology " +
+		"rules above. A pinned opener sits outside the " +
+		"work-exercise count in its own block: it is additional to " +
+		"the count, never one of the counted work exercises.\n")
+	return b.String()
+}
+
 // --- R9: soft threshold ------------------------------------------------
 
 // softThresholdGroups is the ratified soft coverage threshold: at

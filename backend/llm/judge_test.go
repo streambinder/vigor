@@ -589,6 +589,34 @@ func TestRankRestartNodeGateViolations(t *testing.T) {
 	}
 }
 
+// TestRankRestartNodeShapeFloor pins cycle 056: a block-shape
+// rejection restarts from selection even when the ranking blames
+// the load node, because a load-only retry reuses the exercise
+// set that could not form whole blocks. An earlier ranking and
+// non-shape defects stand as ranked.
+func TestRankRestartNodeShapeFloor(t *testing.T) {
+	fake := &fakeDecisionClient{answers: map[string]dm.Answer{
+		"restart:node": {Choice: "PROGRAM_LOAD"},
+	}}
+	installFakeDecisionClient(t, fake)
+	ranking, err := RankRestartNode(context.Background(), judgeFixtureInput(), nil,
+		[]string{"block shape: work block [press] holds 1 activities, outside the declared 2-2 per block"})
+	if err != nil {
+		t.Fatalf("RankRestartNode shape: %v", err)
+	}
+	if ranking.Node != pipeline.StepSelectExercises {
+		t.Errorf("shape restart node = %s, want SELECT_EXERCISES", ranking.Node)
+	}
+	if got := shapeRestartFloor(pipeline.StepPickStrategy,
+		[]string{"block shape: work block [press] holds 1 activities"}); got != pipeline.StepPickStrategy {
+		t.Errorf("earlier shape ranking = %s, want it to stand", got)
+	}
+	if got := shapeRestartFloor(pipeline.StepProgramLoad,
+		[]string{"equipment: work exercise squat needs barbell"}); got != pipeline.StepProgramLoad {
+		t.Errorf("non-shape ranking = %s, want it to stand", got)
+	}
+}
+
 // TestRankRestartNodeFailsClosed arms the no-fallback rule: a
 // decision-model failure, and an answer naming no candidate
 // node, both fail the ranking instead of restarting from a node
@@ -786,6 +814,11 @@ func TestDeterministicGateBlockShape(t *testing.T) {
 	gate := DeterministicGate(in)
 	if gate.Passed || len(gate.Violations) != 2 {
 		t.Fatalf("degenerate shape gate = %+v, want activity and repeat violations", gate)
+	}
+	// cycle 056: the violation names the broken block, so the
+	// correction feedback identifies the orphaned exercise.
+	if !strings.Contains(strings.Join(gate.Violations, ";"), "work block [push-up] holds 1 activities") {
+		t.Errorf("shape violations = %v, want the orphan block named", gate.Violations)
 	}
 
 	// the compliant pair passes.

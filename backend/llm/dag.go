@@ -568,6 +568,12 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	if cap := promptConstraints.Cap("exercises"); cap > 0 && cap < slotCount {
 		slotCount = cap
 	}
+	if !explicitProgram {
+		// whole blocks only (cycle 056): a fixed block size
+		// above one rounds the budget down to a count the
+		// declared shape can hold.
+		slotCount = shapeSlotCount(slotCount, resolvedMethodology.GetWork())
+	}
 	var reservationPlan []pipeline.ReservationRecord
 	if !explicitProgram {
 		// the capacity derivation already counted the weekly
@@ -628,7 +634,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 			chosenKnowledgeNote(resolvedMethodology, req.Knowledge, req.Flags), tracker,
 			resolvedMethodology, req.SkipWarmupCooldown, workDuration,
 			explicitProgram, req.Type, req.Flags, derivedSummary, req.RetryFeedback,
-			reservationPlan, slotCount+openerSlot(resolution),
+			reservationPlan, slotCount+openerSlot(resolution), slotCount,
 			reservationSoftFloor(workDuration, targeted, feedback.rest),
 			elementPromptNote(resolution, effectivePatterns)+promptConstraintNote(promptConstraints)+feedbackPromptNote(feedback),
 			feedback.rest, resolution.unchosenIDs(),
@@ -4019,6 +4025,7 @@ func runExercisesNode(
 	retryFeedback string,
 	reservationPlan []pipeline.ReservationRecord,
 	slotCount int,
+	workCount int,
 	softThreshold int,
 	elementNote string,
 	restMuscles map[string]bool,
@@ -4029,8 +4036,14 @@ func runExercisesNode(
 	// budget, not a second budget. Without a budget (no duration)
 	// the band still governs.
 	minExercises, maxExercises := exerciseCountBand(methodology, duration)
-	if slotCount > 0 && !explicitProgram {
-		minExercises, maxExercises = slotCount, slotCount
+	// the prompt count is work exercises only (cycle 056): an
+	// opener pin rides outside the priced budget, so counting it
+	// in the band made selection add one work exercise past the
+	// budget and break the declared block shape. slotCount stays
+	// the total selection cap the reservation and coverage
+	// repairs below enforce.
+	if workCount > 0 && !explicitProgram {
+		minExercises, maxExercises = workCount, workCount
 	}
 	p := model.LLMPrompt{
 		System: prompt.NodeExercisesSystem(skipWarmupCooldown, minExercises, maxExercises, explicitProgram, derivedSummary, exerciseType, flags),
@@ -4060,6 +4073,7 @@ func runExercisesNode(
 				". Cover each reserved muscle with a primary work exercise.\n"
 		}
 	}
+	p.User += blockShapeSelectionNote(methodology, explicitProgram)
 	p.User += elementNote
 	p.User += retryFeedbackNote(retryFeedback)
 
@@ -4128,7 +4142,7 @@ func runExercisesNode(
 	result, _ = ensureJevPrimaryCoverage(result, targeting.Scores,
 		workExercises, recentExerciseIDs, explicitProgram,
 		constraints.ContraindicatedPatterns, history.AvoidExercises,
-		maxExercises, emphasisProtectedIDs(result, result.Reservations, workByID), deprioritized, restMuscles)
+		max(maxExercises, slotCount), emphasisProtectedIDs(result, result.Reservations, workByID), deprioritized, restMuscles)
 	// the step output is the deterministic final selection, records
 	// included, not the model's raw answer.
 	if out, err := json.Marshal(result); err == nil {

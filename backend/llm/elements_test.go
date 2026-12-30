@@ -382,6 +382,19 @@ func TestSoftPinSurvivesFilters(t *testing.T) {
 	if !strings.Contains(note, "prudent, moderate load") || !strings.Contains(note, "Opener:") {
 		t.Errorf("element note = %q", note)
 	}
+	// cycle 056: the opener sits alone outside the shape, and
+	// the duplicate-heavy-pattern drop is stated before it can
+	// break a block, even with no pin in the resolution.
+	if !strings.Contains(note, "alone in its own block") ||
+		!strings.Contains(note, "never place two compound weighted exercises") {
+		t.Errorf("element note misses the shape rules: %q", note)
+	}
+	if bare := elementPromptNote(elementResolution{}, []string{"spinal extension"}); !strings.Contains(bare, "never place two compound weighted exercises") {
+		t.Errorf("patterns-only note = %q, want the duplicate rule", bare)
+	}
+	if bare := elementPromptNote(elementResolution{}, nil); bare != "" {
+		t.Errorf("empty note = %q, want empty", bare)
+	}
 }
 
 func TestEnforceSoftPinsSelectionAndLoad(t *testing.T) {

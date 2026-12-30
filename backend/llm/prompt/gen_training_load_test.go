@@ -73,6 +73,12 @@ func TestNodeLoadTargetRoundsLine(t *testing.T) {
 	if !strings.Contains(guided, "Declared block shape: every work block holds 2-2 activities and repeats 3-4 times") {
 		t.Fatalf("guided load user prompt misses the declared block shape line: %q", guided)
 	}
+	// cycle 056: the shape line exempts the pinned opener, so a
+	// correction retry never pairs it to fill a block.
+	if !strings.Contains(guided, "pinned opener or finisher") ||
+		!strings.Contains(guided, "never pair it with a work exercise") {
+		t.Fatalf("guided load user prompt misses the opener shape exemption: %q", guided)
+	}
 	if !strings.Contains(guided, "Target rounds: 2 for the work block(s) — the session must total about 20 minutes. Warmup and cooldown: one round each.") {
 		t.Fatalf("guided load user prompt misses the target rounds line: %q", guided)
 	}

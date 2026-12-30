@@ -531,18 +531,24 @@ func DeterministicGate(in JudgeInput) GateResult {
 				if pinnedOnly {
 					continue
 				}
+				ids := make([]string, len(block.Activities))
+				for i, activity := range block.Activities {
+					ids[i] = activity.ExerciseID
+				}
 				if in.ActivitiesPerBlock.Max > 0 &&
 					(len(block.Activities) < in.ActivitiesPerBlock.Min ||
 						len(block.Activities) > in.ActivitiesPerBlock.Max) {
 					violate(fmt.Sprintf(
-						"block shape: work block holds %d activities, outside the declared %d-%d per block",
-						len(block.Activities), in.ActivitiesPerBlock.Min, in.ActivitiesPerBlock.Max))
+						"block shape: work block [%s] holds %d activities, outside the declared %d-%d per block",
+						strings.Join(ids, " "), len(block.Activities),
+						in.ActivitiesPerBlock.Min, in.ActivitiesPerBlock.Max))
 				}
 				if in.BlockRepeats.Max > 0 &&
 					(block.Repeats < in.BlockRepeats.Min || block.Repeats > in.BlockRepeats.Max) {
 					violate(fmt.Sprintf(
-						"block shape: work block repeats %d times, outside the declared %d-%d repeats",
-						block.Repeats, in.BlockRepeats.Min, in.BlockRepeats.Max))
+						"block shape: work block [%s] repeats %d times, outside the declared %d-%d repeats",
+						strings.Join(ids, " "), block.Repeats,
+						in.BlockRepeats.Min, in.BlockRepeats.Max))
 				}
 			}
 		}
@@ -1416,8 +1422,10 @@ func RankRestartNode(ctx context.Context, in JudgeInput, findings []pipeline.Jud
 			"load-programming defect, a missed explicit element is a " +
 			"derivation or selection defect, and an unmitigated risk is a " +
 			"constraints, selection or load defect depending on where the " +
-			"mitigation should have happened. Do not blame a node for a " +
-			"defect it had no decision over.",
+			"mitigation should have happened. A block-shape defect is " +
+			"a selection and load defect together: the selected count " +
+			"and composition decide whether whole blocks can form at " +
+			"all. Do not blame a node for a defect it had no decision over.",
 		Options: options,
 	}
 	answers, step, err := decide(ctx, restartState(in, findings, gateViolations), []dm.Question{question})
@@ -1445,11 +1453,33 @@ func RankRestartNode(ctx context.Context, in JudgeInput, findings []pipeline.Jud
 		ranking.Step.DM = datatypes.NewJSONType(payload)
 		return ranking, fmt.Errorf("restart ranking: decision model named no candidate node (%q)", answer.Choice)
 	}
-	ranking.Node = node
+	ranking.Node = shapeRestartFloor(node, gateViolations)
 	ranking.Probabilities = answer.Probabilities
 	payload.Notes = append(payload.Notes, "restart ranking: "+ranking.Line())
 	ranking.Step.DM = datatypes.NewJSONType(payload)
 	return ranking, nil
+}
+
+// shapeRestartFloor is the earliest node a block-shape retry may
+// restart from (cycle 056): selection. The declared shape binds
+// the selected count and composition before the load node groups
+// them, and the deterministic post-load transforms (opener
+// placement, duplicate-pattern and contraindication drops,
+// survival appends) can break a block the load node emitted
+// whole. A load-only restart reuses the exact exercise set that
+// could not form whole blocks and repeats the rejection; the
+// ranking still decides every other defect, and a shape ranking
+// that already names selection or an earlier node stands.
+func shapeRestartFloor(node pipeline.GenerationStep, gateViolations []string) pipeline.GenerationStep {
+	for _, violation := range gateViolations {
+		if !strings.HasPrefix(violation, "block shape:") {
+			continue
+		}
+		if node == pipeline.StepProgramLoad || node == pipeline.StepWriteCopy {
+			return pipeline.StepSelectExercises
+		}
+	}
+	return node
 }
 
 // Line renders the ranking as the single recorded line the
