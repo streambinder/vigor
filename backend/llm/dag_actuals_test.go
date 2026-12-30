@@ -86,7 +86,7 @@ func TestHistoryNodeImpossibleWithReducedActual(t *testing.T) {
 		},
 	}
 	result, _, err := runHistoryNode(
-		context.Background(), []model.Training{training}, feedback,
+		context.Background(), "", []model.Training{training}, feedback,
 		nil, nil, NewKnowledgeTracker())
 	if err != nil {
 		t.Fatalf("runHistoryNode: %v", err)
@@ -121,7 +121,7 @@ func TestHistoryNodeTooHardWithReducedActual(t *testing.T) {
 		}
 	}
 	result, _, err := runHistoryNode(
-		context.Background(), trainings, feedback,
+		context.Background(), "", trainings, feedback,
 		nil, nil, NewKnowledgeTracker())
 	if err != nil {
 		t.Fatalf("runHistoryNode: %v", err)
@@ -152,7 +152,7 @@ func TestHistoryNodeReducedRepsAndState(t *testing.T) {
 		},
 	}
 	result, step, err := runHistoryNode(
-		context.Background(), []model.Training{training}, feedback,
+		context.Background(), "", []model.Training{training}, feedback,
 		nil, nil, NewKnowledgeTracker())
 	if err != nil {
 		t.Fatalf("runHistoryNode: %v", err)
@@ -185,7 +185,7 @@ func TestHistoryNodeUnmitigatedRatings(t *testing.T) {
 		},
 	}
 	result, _, err := runHistoryNode(
-		context.Background(), []model.Training{training}, feedback,
+		context.Background(), "", []model.Training{training}, feedback,
 		nil, nil, NewKnowledgeTracker())
 	if err != nil {
 		t.Fatalf("runHistoryNode: %v", err)
@@ -210,7 +210,7 @@ func TestHistoryNodeUnmitigatedRatings(t *testing.T) {
 		}
 	}
 	result, _, err = runHistoryNode(
-		context.Background(), impossibleTrainings, impossibleFeedback,
+		context.Background(), "", impossibleTrainings, impossibleFeedback,
 		nil, nil, NewKnowledgeTracker())
 	if err != nil {
 		t.Fatalf("runHistoryNode: %v", err)
@@ -232,7 +232,7 @@ func TestHistoryNodeUnmitigatedRatings(t *testing.T) {
 		}
 	}
 	result, _, err = runHistoryNode(
-		context.Background(), trainings, feedback,
+		context.Background(), "", trainings, feedback,
 		nil, nil, NewKnowledgeTracker())
 	if err != nil {
 		t.Fatalf("runHistoryNode: %v", err)
@@ -327,7 +327,7 @@ func TestHistoryNodeSwapRatings(t *testing.T) {
 		}
 	}
 	result, _, err := runHistoryNode(
-		context.Background(), trainings, feedback,
+		context.Background(), "", trainings, feedback,
 		nil, nil, NewKnowledgeTracker())
 	if err != nil {
 		t.Fatalf("runHistoryNode: %v", err)
@@ -346,7 +346,7 @@ func TestHistoryNodeSwapRatings(t *testing.T) {
 		},
 	}
 	result, step, err := runHistoryNode(
-		context.Background(), []model.Training{training}, feedback,
+		context.Background(), "", []model.Training{training}, feedback,
 		nil, nil, NewKnowledgeTracker())
 	if err != nil {
 		t.Fatalf("runHistoryNode: %v", err)
@@ -415,7 +415,7 @@ func TestHistoryNodeUnratedDeloadGuard(t *testing.T) {
 	run := func(feedback map[uuid.UUID]model.TrainingFeedback,
 		trainings []model.Training,
 	) []string {
-		result, _, err := runHistoryNode(context.Background(),
+		result, _, err := runHistoryNode(context.Background(), "",
 			trainings, feedback, nil, nil, NewKnowledgeTracker())
 		if err != nil {
 			t.Fatalf("runHistoryNode: %v", err)

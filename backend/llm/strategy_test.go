@@ -29,7 +29,8 @@ func TestValidateInferenceStrategy(t *testing.T) {
 	for _, tc := range cases {
 		t.Run(fmt.Sprintf("value=%q", tc.value), func(t *testing.T) {
 			saved := inferenceStrategy
-			t.Cleanup(func() { inferenceStrategy = saved })
+			savedSem := inferenceSem
+			t.Cleanup(func() { inferenceStrategy = saved; inferenceSem = savedSem })
 			if tc.set {
 				t.Setenv("VIGOR_INFERENCE_STRATEGY", tc.value)
 			}
@@ -77,25 +78,35 @@ func newOverlapServer(t *testing.T, delay time.Duration) *overlapServer {
 
 func TestInferenceStrategyOverlap(t *testing.T) {
 	cases := []struct {
-		strategy InferenceStrategy
-		wantMax  int32
+		name        string
+		strategy    string
+		concurrency string
+		queries     int
+		wantMax     int32
 	}{
-		{InferenceStrategyParallel, 2},
-		{InferenceStrategySerial, 1},
+		{"parallel default capacity four", "parallel", "", 8, 4},
+		{"parallel configured capacity two", "parallel", "2", 4, 2},
+		{"serial capacity one", "serial", "", 2, 1},
+		{"serial wins over configured capacity", "serial", "8", 2, 1},
 	}
 	for _, tc := range cases {
-		t.Run(string(tc.strategy), func(t *testing.T) {
+		t.Run(tc.name, func(t *testing.T) {
 			saved := inferenceStrategy
-			t.Cleanup(func() { inferenceStrategy = saved })
-			inferenceStrategy = tc.strategy
+			savedSem := inferenceSem
+			t.Cleanup(func() { inferenceStrategy = saved; inferenceSem = savedSem })
+			t.Setenv("VIGOR_INFERENCE_STRATEGY", tc.strategy)
+			t.Setenv("VIGOR_INFERENCE_CONCURRENCY", tc.concurrency)
+			if err := ValidateInferenceStrategy(); err != nil {
+				t.Fatalf("validate: %v", err)
+			}
 
 			srv := newOverlapServer(t, 200*time.Millisecond)
 			client := &OpenAI{provider: "test", model: "m", client: openAIClient(srv.server.URL, "key")}
 
 			var wg sync.WaitGroup
-			errs := make([]error, 2)
+			errs := make([]error, tc.queries)
 			start := make(chan struct{})
-			for i := range 2 {
+			for i := range tc.queries {
 				wg.Add(1)
 				go func(i int) {
 					defer wg.Done()
@@ -114,5 +125,25 @@ func TestInferenceStrategyOverlap(t *testing.T) {
 				t.Errorf("max concurrent requests = %d, want %d", got, tc.wantMax)
 			}
 		})
+	}
+}
+
+// TestValidateInferenceConcurrency pins the fail-fast
+// contract: a non-numeric, zero, or negative capacity
+// refuses startup in both strategies.
+func TestValidateInferenceConcurrency(t *testing.T) {
+	for _, strategy := range []string{"parallel", "serial"} {
+		for _, value := range []string{"0", "-1", "four", "2.5", " 4"} {
+			t.Run(strategy+"/"+value, func(t *testing.T) {
+				saved := inferenceStrategy
+				savedSem := inferenceSem
+				t.Cleanup(func() { inferenceStrategy = saved; inferenceSem = savedSem })
+				t.Setenv("VIGOR_INFERENCE_STRATEGY", strategy)
+				t.Setenv("VIGOR_INFERENCE_CONCURRENCY", value)
+				if err := ValidateInferenceStrategy(); err == nil {
+					t.Fatal("invalid concurrency must fail validation")
+				}
+			})
+		}
 	}
 }

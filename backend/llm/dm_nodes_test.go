@@ -80,7 +80,7 @@ func TestDecideChunksAndMerges(t *testing.T) {
 		})
 	}
 
-	answers, step, err := decide(context.Background(), "some state", questions)
+	answers, step, err := decide(context.Background(), "", "some state", questions)
 	if err != nil {
 		t.Fatalf("decide: %v", err)
 	}
@@ -107,7 +107,7 @@ func TestDecideNoQuestionsSkipsClient(t *testing.T) {
 	fake := &fakeDecisionClient{}
 	installFakeDecisionClient(t, fake)
 
-	answers, step, err := decide(context.Background(), "state", nil)
+	answers, step, err := decide(context.Background(), "", "state", nil)
 	if err != nil {
 		t.Fatalf("decide: %v", err)
 	}
@@ -133,7 +133,7 @@ func TestModifierAt(t *testing.T) {
 }
 
 func TestHealthNodeShortCircuit(t *testing.T) {
-	result, step, err := runHealthNode(context.Background(), nil, nil, NewKnowledgeTracker())
+	result, step, err := runHealthNode(context.Background(), "", nil, nil, NewKnowledgeTracker())
 	if err != nil {
 		t.Fatalf("runHealthNode: %v", err)
 	}
@@ -156,7 +156,7 @@ func TestHealthNodeDecision(t *testing.T) {
 		SleepHours: 5.5, SleepBaseline: 7.5, SleepDeviation: -26, SleepPresent: true,
 		BaselineDays: 14,
 	}
-	result, step, err := runHealthNode(context.Background(), snapshot, nil, NewKnowledgeTracker())
+	result, step, err := runHealthNode(context.Background(), "", snapshot, nil, NewKnowledgeTracker())
 	if err != nil {
 		t.Fatalf("runHealthNode: %v", err)
 	}
@@ -175,7 +175,7 @@ func TestHealthNodeDecision(t *testing.T) {
 }
 
 func TestConstraintsNodeShortCircuit(t *testing.T) {
-	result, _, err := runConstraintsNode(context.Background(), []model.Profile{{FirstName: "A"}}, nil, NewKnowledgeTracker())
+	result, _, err := runConstraintsNode(context.Background(), "", []model.Profile{{FirstName: "A"}}, nil, NewKnowledgeTracker())
 	if err != nil {
 		t.Fatalf("runConstraintsNode: %v", err)
 	}
@@ -195,7 +195,7 @@ func TestConstraintsNodeDecision(t *testing.T) {
 	profile := model.Profile{
 		Data: datatypes.JSON(`{"injuries":[{"description":"torn ACL","year":2023}],"limitations":["knee instability"]}`),
 	}
-	result, _, err := runConstraintsNode(context.Background(), []model.Profile{profile}, nil, NewKnowledgeTracker())
+	result, _, err := runConstraintsNode(context.Background(), "", []model.Profile{profile}, nil, NewKnowledgeTracker())
 	if err != nil {
 		t.Fatalf("runConstraintsNode: %v", err)
 	}
@@ -387,7 +387,7 @@ func TestMuscleTargetingNodeDecision(t *testing.T) {
 	}}
 	installFakeDecisionClient(t, fake)
 
-	result, _, err := runMuscleTargetingNode(context.Background(),
+	result, _, err := runMuscleTargetingNode(context.Background(), "",
 		nil, nil,
 		map[string]int{"back": 12, "chest": 10, "legs": 14},
 		pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{VolumeModifier: 1, IntensityModifier: 1},
@@ -639,7 +639,7 @@ func TestHistoryNodeProgressions(t *testing.T) {
 		ActivityFeedback: datatypes.JSON(`{"bench-press":"too_easy","squat":"impossible","deadlift":"too_hard"}`),
 	}
 
-	result, step, err := runHistoryNode(context.Background(), trainings, feedback, nil, nil, NewKnowledgeTracker())
+	result, step, err := runHistoryNode(context.Background(), "", trainings, feedback, nil, nil, NewKnowledgeTracker())
 	if err != nil {
 		t.Fatalf("runHistoryNode: %v", err)
 	}
@@ -674,7 +674,7 @@ func TestHistoryNodeProgressions(t *testing.T) {
 }
 
 func TestHistoryNodeEmpty(t *testing.T) {
-	result, step, err := runHistoryNode(context.Background(), nil, nil, nil, nil, NewKnowledgeTracker())
+	result, step, err := runHistoryNode(context.Background(), "", nil, nil, nil, nil, NewKnowledgeTracker())
 	if err != nil {
 		t.Fatalf("runHistoryNode: %v", err)
 	}
@@ -1046,7 +1046,7 @@ func TestHealthNodeWhyQuestions(t *testing.T) {
 				{DaysAgo: 1, ExerciseType: "run", DurationMins: 40},
 			},
 		}
-		_, step, err := runHealthNode(context.Background(), snapshot, nil, NewKnowledgeTracker())
+		_, step, err := runHealthNode(context.Background(), "", snapshot, nil, NewKnowledgeTracker())
 		if err != nil {
 			t.Fatalf("runHealthNode: %v", err)
 		}
@@ -1084,7 +1084,7 @@ func TestHealthNodeWhyQuestions(t *testing.T) {
 			SleepHours: 5.5, SleepBaseline: 7.5, SleepDeviation: -26, SleepPresent: true,
 			BaselineDays: 14,
 		}
-		result, _, err := runHealthNode(context.Background(), snapshot, nil, NewKnowledgeTracker())
+		result, _, err := runHealthNode(context.Background(), "", snapshot, nil, NewKnowledgeTracker())
 		if err != nil {
 			t.Fatalf("runHealthNode: %v", err)
 		}
@@ -1116,7 +1116,7 @@ func TestConstraintsNodeWhyQuestions(t *testing.T) {
 		}, noul: 0.1}
 		installFakeDecisionClient(t, fake)
 
-		result, step, err := runConstraintsNode(context.Background(), []model.Profile{profile}, nil, NewKnowledgeTracker())
+		result, step, err := runConstraintsNode(context.Background(), "", []model.Profile{profile}, nil, NewKnowledgeTracker())
 		if err != nil {
 			t.Fatalf("runConstraintsNode: %v", err)
 		}
@@ -1162,7 +1162,7 @@ func TestConstraintsNodeWhyQuestions(t *testing.T) {
 		single := model.Profile{
 			Data: datatypes.JSON(`{"injuries":[{"description":"torn ACL","year":2023}]}`),
 		}
-		result, _, err := runConstraintsNode(context.Background(), []model.Profile{single}, nil, NewKnowledgeTracker())
+		result, _, err := runConstraintsNode(context.Background(), "", []model.Profile{single}, nil, NewKnowledgeTracker())
 		if err != nil {
 			t.Fatalf("runConstraintsNode: %v", err)
 		}
@@ -1190,7 +1190,7 @@ func TestMuscleTargetingNodeWhyQuestions(t *testing.T) {
 		}}
 		installFakeDecisionClient(t, fake)
 
-		_, step, err := runMuscleTargetingNode(context.Background(),
+		_, step, err := runMuscleTargetingNode(context.Background(), "",
 			[]string{"back"}, []model.Goal{{ID: "hypertrophy", Description: "muscle mass"}},
 			map[string]int{"back": 12, "chest": 10, "legs": 14},
 			pipeline.ConstraintExtraction{ContraindicatedPatterns: []string{"overhead press"}},
@@ -1238,7 +1238,7 @@ func TestMuscleTargetingNodeWhyQuestions(t *testing.T) {
 		}}
 		installFakeDecisionClient(t, fake)
 
-		_, _, err := runMuscleTargetingNode(context.Background(),
+		_, _, err := runMuscleTargetingNode(context.Background(), "",
 			nil, nil,
 			map[string]int{"back": 12, "chest": 10, "legs": 14},
 			pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{VolumeModifier: 1, IntensityModifier: 1},

@@ -132,7 +132,7 @@ func TestMuscleTargetingNodeCapacityState(t *testing.T) {
 		},
 		"back": {},
 	}
-	_, step, err := runMuscleTargetingNode(context.Background(),
+	_, step, err := runMuscleTargetingNode(context.Background(), "",
 		nil, []model.Goal{{ID: "hypertrophy", Description: "muscle mass"}},
 		map[string]int{"back": 12, "chest": 10},
 		pipeline.ConstraintExtraction{},

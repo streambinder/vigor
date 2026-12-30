@@ -38,6 +38,10 @@ import (
 // assembles it from the request and the recorded steps; the gate
 // and the judge never reach back into the DAG.
 type JudgeInput struct {
+	// ConversationID is the generation conversation identifier,
+	// passed explicitly. It reaches the decision provider only
+	// when that provider declares the conversation capability.
+	ConversationID string
 	// Request is the user's own request text (rank 2) and
 	// GymPrompt the standing gym part (rank 1, cycle 022).
 	Request   string
@@ -941,7 +945,7 @@ func JudgeTraining(ctx context.Context, in JudgeInput) (JudgeResult, error) {
 			Instructions: judgeCriterionSpecs[criterion].question,
 		})
 	}
-	answers, step, err := decide(ctx, state, questions)
+	answers, step, err := decide(ctx, in.ConversationID, state, questions)
 	step.Step = string(pipeline.StepAdversarialJudge)
 	result := JudgeResult{
 		Probabilities: make(map[pipeline.JudgeCriterion]float64, len(judgeCriteria)),
@@ -1428,7 +1432,7 @@ func RankRestartNode(ctx context.Context, in JudgeInput, findings []pipeline.Jud
 			"all. Do not blame a node for a defect it had no decision over.",
 		Options: options,
 	}
-	answers, step, err := decide(ctx, restartState(in, findings, gateViolations), []dm.Question{question})
+	answers, step, err := decide(ctx, in.ConversationID, restartState(in, findings, gateViolations), []dm.Question{question})
 	step.Step = string(pipeline.StepFinalizationRestart)
 	payload := step.DM.Data()
 	ranking := RestartRanking{Step: step, Cost: payload.Usage.Cost}

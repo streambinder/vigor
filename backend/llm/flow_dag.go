@@ -227,7 +227,7 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			healthResult, healthStep, healthErr = runHealthNode(ctx, req.HealthSnapshot, req.Knowledge.FactsFor(pipeline.StepAnalyzeRecovery), tracker)
+			healthResult, healthStep, healthErr = runHealthNode(ctx, req.Conversation.ID(), req.HealthSnapshot, req.Knowledge.FactsFor(pipeline.StepAnalyzeRecovery), tracker)
 			progress(pipeline.StepAnalyzeRecovery)
 		}()
 	} else {
@@ -238,7 +238,7 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			historyResult, historyStep, historyErr = runHistoryNode(ctx, req.RecentTrainings, req.RecentFeedback, req.RecentHR, req.Knowledge.FactsFor(pipeline.StepReviewHistory), tracker)
+			historyResult, historyStep, historyErr = runHistoryNode(ctx, req.Conversation.ID(), req.RecentTrainings, req.RecentFeedback, req.RecentHR, req.Knowledge.FactsFor(pipeline.StepReviewHistory), tracker)
 			progress(pipeline.StepReviewHistory)
 		}()
 	} else {
@@ -249,7 +249,7 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			constraintResult, constraintStep, constraintErr = runConstraintsNode(ctx, []model.Profile{req.Profile}, req.Knowledge.FactsFor(pipeline.StepCheckConstraints), tracker)
+			constraintResult, constraintStep, constraintErr = runConstraintsNode(ctx, req.Conversation.ID(), []model.Profile{req.Profile}, req.Knowledge.FactsFor(pipeline.StepCheckConstraints), tracker)
 			progress(pipeline.StepCheckConstraints)
 		}()
 	} else {
@@ -290,7 +290,7 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 	if runTargeting {
 		tracker.resetNode(pipeline.StepTargetMuscles)
 		targetingResult, targetingStep, err = runMuscleTargetingNode(
-			ctx, req.Muscles, nil, muscleCoverage(req.Exercises),
+			ctx, req.Conversation.ID(), req.Muscles, nil, muscleCoverage(req.Exercises),
 			constraintResult, healthResult, historyResult, req.UserPrompt, false,
 			req.Knowledge, tracker, nil, nil,
 		)
@@ -422,7 +422,7 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 		recoveryDetail: recoveryDetail,
 	})
 	copyResult, copyStep, err := runFlowCopyNode(
-		ctx, language, targetingResult, selectionResult, programResult,
+		ctx, req.Conversation, language, targetingResult, selectionResult, programResult,
 		constraintResult, historyResult, healthResult, recentNames,
 		req.CorrectionHint, req.CorrectionNode, whyTrail,
 		tracker.usedKnowledge().Render(NodeFactCaps[pipeline.StepWriteCopy]),
@@ -492,7 +492,7 @@ func runSelectPosesNode(
 
 	// the hard one: satisfy muscle coverage, sequence order and avoid-lists at once
 	step, err := getLLM(StageReasoning, req.LastReasoningModel).query(p,
-		queryOpts{ctx: ctx, temperature: 0.5, maxTokens: 4000, topP: 0.9, effort: effortLow, timeout: 90 * time.Second})
+		queryOpts{ctx: ctx, conversation: req.Conversation, temperature: 0.5, maxTokens: 4000, topP: 0.9, effort: effortLow, timeout: 90 * time.Second})
 	if err != nil {
 		return pipeline.PoseSelection{}, model.NewLLMStep(step), err
 	}
@@ -595,7 +595,7 @@ func runProgramFlowNode(
 	}
 
 	step, err := getLLM(StageReasoning, req.LastReasoningModel).query(p,
-		queryOpts{ctx: ctx, temperature: 0.2, maxTokens: 6000, effort: effortMedium, schema: &model.FlowSessionSchema, timeout: 90 * time.Second})
+		queryOpts{ctx: ctx, conversation: req.Conversation, temperature: 0.2, maxTokens: 6000, effort: effortMedium, schema: &model.FlowSessionSchema, timeout: 90 * time.Second})
 	if err != nil {
 		return flowLLMOutput{}, model.NewLLMStep(step), err
 	}
@@ -624,6 +624,7 @@ func runProgramFlowNode(
 // for the flow.
 func runFlowCopyNode(
 	ctx context.Context,
+	conversation *GenerationConversation,
 	language string,
 	targeting pipeline.MuscleTargeting,
 	selection pipeline.PoseSelection,
@@ -652,7 +653,7 @@ func runFlowCopyNode(
 
 	// title + description: deliberation buys nothing here and eats the token budget
 	step, err := getLLM(StageReasoning, "").query(p,
-		queryOpts{ctx: ctx, temperature: 0.8, maxTokens: 1500, topP: 0.9, effort: effortMinimal, timeout: 30 * time.Second})
+		queryOpts{ctx: ctx, conversation: conversation, temperature: 0.8, maxTokens: 1500, topP: 0.9, effort: effortMinimal, timeout: 30 * time.Second})
 	if err != nil {
 		return pipeline.CreativeCopy{}, model.NewLLMStep(step), err
 	}

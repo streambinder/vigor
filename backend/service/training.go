@@ -1021,6 +1021,14 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		return nil
 	}
 
+	// one server-issued conversation per generation (cycle 058):
+	// opened here, reused by every attempt, deleted at generation
+	// end also on error and cancellation. an open failure degrades
+	// the generation to chat completions without failing it.
+	conversation := llm.OpenGenerationConversation(ctx)
+	defer conversation.Close(ctx)
+	dagRequest.Conversation = conversation
+
 	for attempt := 0; attempt <= maxGenerationRetries; attempt++ {
 		if ctx.Err() != nil {
 			return nil, ErrGenerationCancelled
@@ -1209,6 +1217,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		// steps ride the attempt trajectory (R8).
 		elements, conflicts, patterns, accommodations, summary, decisionReasons := llm.JudgeContextFromSteps(steps)
 		judgeInput := llm.JudgeInput{
+			ConversationID:          conversation.ID(),
 			Request:                 judgeRequest,
 			GymPrompt:               gymPrompt,
 			Conditions:              llm.ConditionsText(profiles),

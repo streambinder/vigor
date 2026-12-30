@@ -140,6 +140,13 @@ func GenerateFlow(ctx context.Context, userID uuid.UUID, duration int, muscles [
 		resume = &llm.FlowDAGResume{}
 	)
 
+	// one server-issued conversation per generation (cycle 058):
+	// opened here, reused by every attempt, deleted at generation
+	// end also on error and cancellation. an open failure degrades
+	// the generation to chat completions without failing it.
+	conversation := llm.OpenGenerationConversation(ctx)
+	defer conversation.Close(ctx)
+
 	for attempt := 0; attempt <= maxFlowRetries; attempt++ {
 		session, steps, llmErr = llm.GenFlowDAG(ctx, llm.FlowGenerationRequest{
 			Profile:            profile,
@@ -153,6 +160,7 @@ func GenerateFlow(ctx context.Context, userID uuid.UUID, duration int, muscles [
 			CorrectionHint:     correctionHint,
 			CorrectionNode:     correctionNode,
 			Resume:             resume,
+			Conversation:       conversation,
 			LastReasoningModel: lastReasoning,
 			HealthSnapshot:     healthSnapshot,
 			RecentTrainings:    recentTrainings,

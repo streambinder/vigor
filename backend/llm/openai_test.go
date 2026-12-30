@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/openai/openai-go"
+	"github.com/openai/openai-go/v3"
 	"github.com/streambinder/vigor/model"
 )
 
@@ -130,16 +130,16 @@ func TestOpenAIQueryRecordsLatencyAndCost(t *testing.T) {
 		}
 	})
 
-	t.Run("latency includes serial queue wait", func(t *testing.T) {
-		prev := inferenceStrategy
-		inferenceStrategy = InferenceStrategySerial
-		t.Cleanup(func() { inferenceStrategy = prev })
+	t.Run("latency includes semaphore queue wait", func(t *testing.T) {
+		prevSem := inferenceSem
+		inferenceSem = make(chan struct{}, 1)
+		t.Cleanup(func() { inferenceSem = prevSem })
 
 		server := newStub(t, http.StatusOK, completionBody("stop", ""))
 		defer server.Close()
 		llm := newLLM(server)
 
-		inferenceMu.Lock()
+		inferenceSem <- struct{}{}
 		type result struct {
 			step model.LLMStep
 			err  error
@@ -153,7 +153,7 @@ func TestOpenAIQueryRecordsLatencyAndCost(t *testing.T) {
 			done <- result{step, err}
 		}()
 		time.Sleep(20 * time.Millisecond)
-		inferenceMu.Unlock()
+		<-inferenceSem
 		res := <-done
 		wg.Wait()
 		if res.err != nil {
@@ -166,13 +166,13 @@ func TestOpenAIQueryRecordsLatencyAndCost(t *testing.T) {
 }
 
 // TestOpenAIQueryRetriesTransientFailures pins the pinned client
-// retry: a call that fails twice with a transient status and then
-// succeeds costs three attempts, a call that never succeeds fails
-// after three attempts, and a non-retryable 4xx is never retried.
+// retry on the primary Responses surface: a call that fails twice
+// with a transient status and then succeeds costs three attempts.
+// a call that never succeeds exhausts three Responses attempts and
+// three fallback completions attempts. a non-retryable 4xx is
+// never retried on either surface.
 func TestOpenAIQueryRetriesTransientFailures(t *testing.T) {
-	completionBody := `{"id":"stub","object":"chat.completion","created":0,"model":"stub",` +
-		`"choices":[{"index":0,"message":{"role":"assistant","content":"hi"},"finish_reason":"stop"}],` +
-		`"usage":{"prompt_tokens":10,"completion_tokens":20,"total_tokens":30}}`
+	completionBody := fakeResponseBody
 	opts := queryOpts{temperature: 0.3, maxTokens: 100, timeout: 10 * time.Second}
 	prompt := model.LLMPrompt{System: "s", User: "u"}
 
@@ -201,7 +201,7 @@ func TestOpenAIQueryRetriesTransientFailures(t *testing.T) {
 		}
 	})
 
-	t.Run("exhaustion returns error after three attempts", func(t *testing.T) {
+	t.Run("exhaustion returns error after both surfaces", func(t *testing.T) {
 		var attempts atomic.Int32
 		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			attempts.Add(1)
@@ -213,8 +213,8 @@ func TestOpenAIQueryRetriesTransientFailures(t *testing.T) {
 		if _, err := llm.query(prompt, opts); err == nil {
 			t.Fatal("query: want error, got nil")
 		}
-		if attempts.Load() != 3 {
-			t.Errorf("attempts = %d, want 3", attempts.Load())
+		if attempts.Load() != 6 {
+			t.Errorf("attempts = %d, want 6", attempts.Load())
 		}
 	})
 
@@ -230,8 +230,8 @@ func TestOpenAIQueryRetriesTransientFailures(t *testing.T) {
 		if _, err := llm.query(prompt, opts); err == nil {
 			t.Fatal("query: want error, got nil")
 		}
-		if attempts.Load() != 1 {
-			t.Errorf("attempts = %d, want 1", attempts.Load())
+		if attempts.Load() != 2 {
+			t.Errorf("attempts = %d, want 2", attempts.Load())
 		}
 	})
 }

@@ -7,9 +7,11 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/openai/openai-go"
-	"github.com/openai/openai-go/option"
-	"github.com/openai/openai-go/shared"
+	"github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v3/conversations"
+	"github.com/openai/openai-go/v3/option"
+	"github.com/openai/openai-go/v3/responses"
+	"github.com/openai/openai-go/v3/shared"
 	"github.com/rs/zerolog/log"
 	"github.com/streambinder/vigor/model"
 )
@@ -60,34 +62,209 @@ func openAIClient(host, apiKey string) openai.Client {
 	)
 }
 
+// supportsConversation declares the Responses conversation
+// capability of this provider. the router-backed variant
+// serves no conversation surface: it ignores the
+// identifier and uses chat completions, as before.
+func (llm *OpenAI) supportsConversation() bool {
+	return llm.provider != "openrouter"
+}
+
+// openConversation creates one server-issued conversation.
+// the model rides as an extra field, because the standard
+// create body carries none and the upstream binds the
+// named model to the conversation. an empty model omits
+// the field: the upstream resolves the single model of
+// the token, and an empty string is a named error there.
+func (llm *OpenAI) openConversation(ctx context.Context) (string, error) {
+	params := conversations.ConversationNewParams{}
+	if llm.model != "" {
+		params.SetExtraFields(map[string]any{"model": llm.model})
+	}
+	conversation, err := llm.client.Conversations.New(ctx, params)
+	if err != nil {
+		return "", fmt.Errorf("unable to open conversation on %s: %w", llm.provider, err)
+	}
+	if conversation.ID == "" {
+		return "", fmt.Errorf("no conversation id in %s response", llm.provider)
+	}
+	return conversation.ID, nil
+}
+
+func (llm *OpenAI) closeConversation(ctx context.Context, id string) error {
+	if _, err := llm.client.Conversations.Delete(ctx, id); err != nil {
+		return fmt.Errorf("unable to delete conversation on %s: %w", llm.provider, err)
+	}
+	return nil
+}
+
+// query runs one inference query. Responses is the primary
+// surface: bound to the generation conversation when one
+// is usable, store:false for a single query. any Responses
+// error marks the conversation broken for the job and
+// degrades the same query to chat completions without
+// reuse. a provider without conversation support, and a
+// job whose conversation already broke, go straight to
+// chat completions.
 func (llm *OpenAI) query(prompt model.LLMPrompt, opts queryOpts) (step model.LLMStep, err error) {
-	// latency is measured client-side from before the serial lock,
+	// latency is measured client-side from before the semaphore,
 	// so it includes queue wait: it is what the generation actually
 	// waited, not just the upstream call. it is never read from the
 	// response: no provider is trusted to report it.
 	start := time.Now()
-	if inferenceStrategy == InferenceStrategySerial {
-		inferenceMu.Lock()
-		defer inferenceMu.Unlock()
-	}
-	// registered after the unlock defer, so it runs first and the
-	// recorded latency spans lock wait plus call, not the unlock.
-	defer func() { step.LatencyMs = time.Since(start).Milliseconds() }()
 	step = model.LLMStep{Model: llm.model, Prompt: prompt}
+	// registered first, so the recorded latency spans queue wait
+	// plus call on every return path.
+	defer func() { step.LatencyMs = time.Since(start).Milliseconds() }()
 	parent := opts.ctx
 	if parent == nil {
 		parent = context.Background()
 	}
+	if err := parent.Err(); err != nil {
+		return step, err
+	}
+	select {
+	case inferenceSem <- struct{}{}:
+		defer func() { <-inferenceSem }()
+	case <-parent.Done():
+		return step, parent.Err()
+	}
+
+	if !llm.supportsConversation() {
+		return llm.queryCompletions(parent, prompt, opts, step, start)
+	}
+	conversationID, broken := opts.conversation.boundID(llm)
+	if broken {
+		return llm.queryCompletions(parent, prompt, opts, step, start)
+	}
+	step, err = llm.queryResponses(parent, prompt, opts, step, start, conversationID)
+	if err == nil {
+		return step, nil
+	}
+	if parent.Err() != nil {
+		// the job is ending: no fallback attempt on a dead context.
+		return step, err
+	}
+	log.Warn().Str("provider", llm.provider).Str("model", llm.model).Err(err).
+		Msg("Responses query failed, falling back to chat completions")
+	if conversationID != "" {
+		opts.conversation.markBroken()
+	}
+	// the fallback step starts clean: a partial Responses
+	// usage or output never mixes into the completions step.
+	step = model.LLMStep{Model: llm.model, Prompt: prompt}
+	return llm.queryCompletions(parent, prompt, opts, step, start)
+}
+
+// queryResponses runs one Responses turn. a non-empty
+// conversationID binds the turn to the generation
+// conversation and omits store, which the upstream
+// rejects in combination. an empty identifier sends
+// store:false: one volatile session, nothing chainable.
+// the system prompt rides instructions on every turn,
+// because the upstream applies it per request and never
+// inherits it.
+func (llm *OpenAI) queryResponses(parent context.Context, prompt model.LLMPrompt, opts queryOpts, step model.LLMStep, start time.Time, conversationID string) (model.LLMStep, error) {
+	ctx, cancel := context.WithTimeout(parent, opts.timeout)
+	defer cancel()
+	params := responses.ResponseNewParams{
+		Instructions:    openai.String(prompt.System),
+		Input:           responses.ResponseNewParamsInputUnion{OfString: openai.String(prompt.User)},
+		Temperature:     openai.Float(opts.temperature),
+		MaxOutputTokens: openai.Int(int64(opts.maxTokens)),
+	}
+	// an empty model omits the field: the upstream resolves
+	// the single model of the token, and an empty string is
+	// a named error on this surface.
+	if llm.model != "" {
+		params.Model = shared.ResponsesModel(llm.model)
+	}
+	if opts.topP > 0 {
+		params.TopP = openai.Float(opts.topP)
+	}
+	if opts.effort != "" {
+		params.Reasoning = shared.ReasoningParam{Effort: shared.ReasoningEffort(opts.effort)}
+	}
+	// only apply schema if provided (the PROGRAM_FLOW node emits under
+	// the strict FlowSessionSchema)
+	if opts.schema != nil {
+		params.Text = responses.ResponseTextConfigParam{
+			Format: responses.ResponseFormatTextConfigUnionParam{
+				OfJSONSchema: &responses.ResponseFormatTextJSONSchemaConfigParam{
+					Name:        opts.schema.JSONSchema.Name,
+					Description: openai.String(opts.schema.JSONSchema.Description),
+					Schema:      opts.schema.JSONSchema.Schema,
+					Strict:      openai.Bool(opts.schema.JSONSchema.Strict),
+				},
+			},
+		}
+	}
+	if conversationID != "" {
+		params.Conversation = responses.ResponseNewParamsConversationUnion{
+			OfString: openai.String(conversationID),
+		}
+	} else {
+		params.Store = openai.Bool(false)
+	}
+	log.Debug().Str("provider", llm.provider).Str("model", llm.model).Msg("Sending request to LLM")
+	response, err := llm.client.Responses.New(ctx, params)
+	if err != nil {
+		return step, fmt.Errorf("unable to send request to %s: %w", llm.provider, err)
+	}
+	if response.Status != "" && response.Status != responses.ResponseStatusCompleted {
+		return step, fmt.Errorf("incomplete response from %s: status=%s", llm.provider, response.Status)
+	}
+	output := response.OutputText()
+	if output == "" {
+		return step, fmt.Errorf("no output in %s response", llm.provider)
+	}
+
+	// usage maps onto the step as on completions. the upstream
+	// reports zero counts on this surface today, and an absent
+	// cost extra field is 0 by the same decision as completions:
+	// no price table, no config flag.
+	rawCost := response.Usage.JSON.ExtraFields["cost"].Raw()
+	cost, _ := strconv.ParseFloat(rawCost, 64)
+	step.Usage = model.LLMUsage{
+		PromptTokens:     response.Usage.InputTokens,
+		CachedTokens:     response.Usage.InputTokensDetails.CachedTokens,
+		CompletionTokens: response.Usage.OutputTokens,
+		ReasoningTokens:  response.Usage.OutputTokensDetails.ReasoningTokens,
+		Cost:             cost,
+	}
+	usageLog := log.With().
+		Str("provider", llm.provider).
+		Str("model", llm.model).
+		Int64("prompt_tokens", step.Usage.PromptTokens).
+		Int64("cached_tokens", step.Usage.CachedTokens).
+		Int64("completion_tokens", step.Usage.CompletionTokens).
+		Int64("reasoning_tokens", step.Usage.ReasoningTokens).
+		Int("max_tokens", opts.maxTokens).
+		Str("effort", opts.effort).
+		Str("cost", rawCost).
+		Dur("latency", time.Since(start)).
+		Logger()
+	usageLog.Info().Msg("LLM query completed")
+	log.Debug().Str("provider", llm.provider).Dur("latency", time.Since(start)).Str("content", output).Msg("Received LLM response")
+	step.Output = output
+	return step, nil
+}
+
+func (llm *OpenAI) queryCompletions(parent context.Context, prompt model.LLMPrompt, opts queryOpts, step model.LLMStep, start time.Time) (model.LLMStep, error) {
 	ctx, cancel := context.WithTimeout(parent, opts.timeout)
 	defer cancel()
 	params := openai.ChatCompletionNewParams{
-		Model: llm.model,
 		Messages: []openai.ChatCompletionMessageParamUnion{
 			openai.SystemMessage(prompt.System),
 			openai.UserMessage(prompt.User),
 		},
 		Temperature: openai.Float(opts.temperature),
 		MaxTokens:   openai.Int(int64(opts.maxTokens)),
+	}
+	// an empty model omits the field, as on Responses: the
+	// upstream resolves the single model of the token.
+	if llm.model != "" {
+		params.Model = shared.ChatModel(llm.model)
 	}
 	if opts.topP > 0 {
 		params.TopP = openai.Float(opts.topP)

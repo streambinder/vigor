@@ -166,6 +166,10 @@ type TrainingGenerationRequest struct {
 	// failure, and reads it back when RestartNode is set. Nil
 	// means a fresh generation: every node runs.
 	Resume *TrainingDAGResume
+	// Conversation is the one server-issued conversation of
+	// the generation, opened by the generation entry and
+	// reused across attempts. Nil runs single queries.
+	Conversation *GenerationConversation
 	// RestartNode names the DAG node a loop-back attempt restarts
 	// from, chosen by the decision model ranking the nodes of the
 	// failed attempt. Empty re-runs the whole DAG.
@@ -187,13 +191,17 @@ type queryOpts struct {
 	// ctx carries the caller's cancellation (a user cancelling a
 	// generation): a nil ctx means the call is not cancellable and
 	// only the timeout applies.
-	ctx         context.Context
-	temperature float64
-	maxTokens   int
-	topP        float64
-	effort      string
-	schema      *model.JSONSchemaFormat
-	timeout     time.Duration
+	ctx context.Context
+	// conversation is the generation conversation this query
+	// binds to, passed explicitly by the node. nil means a
+	// single query outside a generation.
+	conversation *GenerationConversation
+	temperature  float64
+	maxTokens    int
+	topP         float64
+	effort       string
+	schema       *model.JSONSchemaFormat
+	timeout      time.Duration
 }
 
 // LLM defines the interface for language model providers.
@@ -249,6 +257,10 @@ type FlowGenerationRequest struct {
 	// pattern for RetryFeedback. The service sets it from the failed
 	// node named in the previous attempt's error.
 	CorrectionNode pipeline.GenerationStep
+	// Conversation is the one server-issued conversation of
+	// the generation, opened by the generation entry and
+	// reused across attempts. Nil runs single queries.
+	Conversation *GenerationConversation
 
 	// Resume carries the completed node results of a previous
 	// attempt, so a retry re-runs only the failed node and the nodes
