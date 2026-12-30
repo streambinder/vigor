@@ -151,14 +151,15 @@ func similarPriorWeight(
 
 // bodyweightTarget extracts the exact repetition target of an
 // unrated bodyweight exercise from the fresh challenge signal
-// (cycle 064): the cycle 053 semantics on the no-load channel.
-// Challenge 0 adds the declared easy increment toward the
-// declared rep-range ceiling; reaching the ceiling records
+// (cycles 064, 066): the cycle 053 semantics on the no-load
+// channel. Challenge 0 adds the declared easy increment toward
+// the declared rep-range ceiling; reaching the ceiling records
 // the ceiling kind, so the selection note can offer a harder
-// variant instead of a reset. Challenge 2 holds the executed
-// repetitions. A rated exercise, no signal, and no performed
-// repetition anchor price nothing: the rated path and the
-// no-signal path keep their current behavior.
+// variant instead of a reset. Challenge 2 and no signal hold
+// the executed repetitions, as the loaded anchor does: an
+// evaporated signal must not reset the dose to invention. A
+// rated exercise and no performed repetition anchor price
+// nothing: the rated path keeps its current behavior.
 func bodyweightTarget(
 	anchor pipeline.LoadAnchor,
 	load model.MethodologyLoad,
@@ -168,18 +169,16 @@ func bodyweightTarget(
 		anchor.Rating != "" || load.EasyRepIncrement <= 0 {
 		return 0, "", false
 	}
-	switch signal {
-	case 2:
-		return anchor.LastReps, "anchor", true
-	case 0:
+	if signal == 0 {
 		next := anchor.LastReps + load.EasyRepIncrement
 		if next >= load.RepRange.Max {
 			return load.RepRange.Max, "ceiling", true
 		}
 		return next, "progress", true
-	default:
-		return 0, "", false
 	}
+	// challenge 2 and no signal repeat the executed dose,
+	// mirroring the loaded anchor (cycle 066)
+	return anchor.LastReps, "anchor", true
 }
 
 // extractLoadTargets computes one exact target per selected

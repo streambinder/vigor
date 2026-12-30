@@ -828,12 +828,13 @@ func TestLoadTargetDurationUnratedChallenge(t *testing.T) {
 	}
 }
 
-// Cycle 064: an unrated bodyweight exercise progresses its
-// repetitions from the fresh challenge signal on the declared
-// easy increment, capped at the declared rep-range ceiling;
-// challenge 2 holds the executed repetitions. Rated,
-// no-signal, and duration-mode exercises price no bodyweight
-// target, and the target carries weight zero and no class.
+// Cycles 064, 066: an unrated bodyweight exercise progresses
+// its repetitions from the fresh challenge signal on the
+// declared easy increment, capped at the declared rep-range
+// ceiling; challenge 2 and no signal hold the executed
+// repetitions. Rated and duration-mode exercises price no
+// bodyweight target, and the target carries weight zero and
+// no class.
 func TestBodyweightChallengeProgression(t *testing.T) {
 	classes := shippedLoadClasses(t)
 	catalog := map[string]model.Exercise{
@@ -898,16 +899,28 @@ func TestBodyweightChallengeProgression(t *testing.T) {
 		t.Fatalf("bodyweight challenge 2 = %+v, want anchor x6", target)
 	}
 
-	// rated and no-signal bodyweight work price no target
+	// rated bodyweight work prices no target
 	anchor.Rating = "easy"
 	if targets := extract([]pipeline.LoadAnchor{anchor},
 		map[string]int{"back": 0}); len(targets) != 0 {
 		t.Fatalf("rated bodyweight targets = %+v, want none", targets)
 	}
 	anchor.Rating = ""
-	if targets := extract([]pipeline.LoadAnchor{anchor},
-		nil); len(targets) != 0 {
-		t.Fatalf("no-signal bodyweight targets = %+v, want none", targets)
+
+	// no signal holds the executed repetitions, mirroring the
+	// loaded anchor (cycle 066): the reset cases of the
+	// lifecycle pilot, anchors 15, 10, and 8 with the signal
+	// evaporated, plus the ceiling anchor, all repeat their
+	// dose instead of resetting to invention
+	for _, reps := range []int{15, 10, 8, 12} {
+		anchor.LastReps = reps
+		target = targetFor(t, extract(
+			[]pipeline.LoadAnchor{anchor}, nil), "bodyweight-pull")
+		if target.Kind != "anchor" || target.Reps != reps ||
+			target.WeightKg != 0 || target.ClassID != "" {
+			t.Fatalf("no-signal bodyweight at %d reps = %+v, want anchor x%d",
+				reps, target, reps)
+		}
 	}
 }
 
