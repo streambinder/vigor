@@ -78,9 +78,13 @@ type TrainingGenerationRequest struct {
 	// request fields at DAG entry.
 	DeclaredMethodology string
 	DeclaredType        string
-	DeclaredKnown       bool
-	Methodologies       []model.Methodology
-	Muscles             []string // user-selected target muscles, empty when not specified
+	// DeclaredMuscles are the target muscles the user
+	// preselected, captured with the same provenance (cycle
+	// 060). Muscles the derivation inferred never enter it.
+	DeclaredMuscles []string
+	DeclaredKnown   bool
+	Methodologies   []model.Methodology
+	Muscles         []string // user-selected target muscles, empty when not specified
 	// StillSoreMuscles are the muscle groups the user declared
 	// still sore at generation start (cycle 025), canonical group
 	// IDs. Empty means no declaration: the generation behaves

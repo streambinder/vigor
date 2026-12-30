@@ -392,7 +392,7 @@ func TestWhyReasonLinePairs(t *testing.T) {
 		"type":        {"goal", "equipment", "duration", "favorites", "methodology"},
 		"recovery":    {"sleep", "hrv", "resting_hr", "recent_load"},
 		"pattern":     {"injury", "limitation", "condition"},
-		"targeting":   {"muscles", "goals", "history", "constraints"},
+		"targeting":   {"muscles", "derived_muscles", "goals", "history", "constraints"},
 		"strategy":    {"goal"},
 	}
 	pairs := map[string][]string{
@@ -400,7 +400,7 @@ func TestWhyReasonLinePairs(t *testing.T) {
 		"type":        {"explicit_request", "goal", "equipment", "article", "duration", "favorites", "recovery", "methodology", "preselected", "only-servable", "derived"},
 		"recovery":    {"sleep", "hrv", "resting_hr", "recent_load"},
 		"pattern":     {"injury", "limitation", "condition"},
-		"targeting":   {"muscles", "goals", "history", "constraints"},
+		"targeting":   {"muscles", "derived_muscles", "capacity", "goals", "recovery", "history", "constraints"},
 		"strategy":    {"explicit_request", "goal", "article", "preselected", "derived", "strategy-choice"},
 	}
 	for decision, factors := range pairs {
@@ -450,6 +450,8 @@ func TestNodeCreativeSystemWhyWeaving(t *testing.T) {
 		"do not choose a different factor and do not reinterpret it",
 		"render it in the description language",
 		"Never show probabilities or confidence scores",
+		"never describe a derived choice as requested",
+		"what the user asked for and what the pipeline added",
 	} {
 		if !strings.Contains(out, want) {
 			t.Fatalf("copy prompt missing why-weaving rule %q:\n%s", want, out)

@@ -388,7 +388,7 @@ func TestMuscleTargetingNodeDecision(t *testing.T) {
 	installFakeDecisionClient(t, fake)
 
 	result, _, err := runMuscleTargetingNode(context.Background(), "",
-		nil, nil,
+		nil, nil, nil, nil,
 		map[string]int{"back": 12, "chest": 10, "legs": 14},
 		pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{VolumeModifier: 1, IntensityModifier: 1},
 		pipeline.HistoryAnalysis{}, "", false, NodeKnowledge{}, NewKnowledgeTracker(), nil, nil,
@@ -1191,7 +1191,7 @@ func TestMuscleTargetingNodeWhyQuestions(t *testing.T) {
 		installFakeDecisionClient(t, fake)
 
 		_, step, err := runMuscleTargetingNode(context.Background(), "",
-			[]string{"back"}, []model.Goal{{ID: "hypertrophy", Description: "muscle mass"}},
+			[]string{"back"}, []string{"back"}, nil, []model.Goal{{ID: "hypertrophy", Description: "muscle mass"}},
 			map[string]int{"back": 12, "chest": 10, "legs": 14},
 			pipeline.ConstraintExtraction{ContraindicatedPatterns: []string{"overhead press"}},
 			pipeline.HealthAssessment{VolumeModifier: 0.8, IntensityModifier: 0.9, Rationale: "tired"},
@@ -1239,7 +1239,7 @@ func TestMuscleTargetingNodeWhyQuestions(t *testing.T) {
 		installFakeDecisionClient(t, fake)
 
 		_, _, err := runMuscleTargetingNode(context.Background(), "",
-			nil, nil,
+			nil, nil, nil, nil,
 			map[string]int{"back": 12, "chest": 10, "legs": 14},
 			pipeline.ConstraintExtraction{}, pipeline.HealthAssessment{VolumeModifier: 1, IntensityModifier: 1},
 			pipeline.HistoryAnalysis{}, "", false, NodeKnowledge{}, NewKnowledgeTracker(), nil, nil,

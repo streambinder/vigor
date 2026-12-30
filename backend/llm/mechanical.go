@@ -320,12 +320,18 @@ func recordStepNote(step *model.ModelStep, note string) {
 
 // reservationInput carries everything the reservation books against.
 type reservationInput struct {
-	targeting       pipeline.MuscleTargeting
-	userMuscles     []string
-	durationMinutes int
-	targeted        bool
-	slotCount       int
-	weeklySeries    map[string]float64 // fractional series, last 7 days
+	targeting   pipeline.MuscleTargeting
+	userMuscles []string
+	// requestedMuscles and inferredMuscles split userMuscles by
+	// provenance (cycle 060), so a primary books under its true
+	// tier. A caller without the split leaves both empty and
+	// userMuscles read as requested, as before.
+	requestedMuscles []string
+	inferredMuscles  []string
+	durationMinutes  int
+	targeted         bool
+	slotCount        int
+	weeklySeries     map[string]float64 // fractional series, last 7 days
 	// restMuscles are the still-sore muscles resting by rule
 	// (cycle 025): never booked, exempt from coverage, and
 	// counted as rested by the soft threshold. emphasis carries
@@ -389,16 +395,42 @@ func planReservation(in reservationInput) []pipeline.ReservationRecord {
 		plan = append(plan, pipeline.ReservationRecord{Muscle: muscle, Reason: reason})
 	}
 
-	// Jev primaries, highest score first.
+	// Primaries first, highest score first, each under its true
+	// tier (cycle 060): a requested muscle, a derived muscle, or
+	// a decision-model primary. The booking order is unchanged.
+	requested := make(map[string]bool, len(in.requestedMuscles))
+	for _, muscle := range in.requestedMuscles {
+		requested[muscle] = true
+	}
+	inferred := make(map[string]bool, len(in.inferredMuscles))
+	for _, muscle := range in.inferredMuscles {
+		inferred[muscle] = true
+	}
+	if len(requested) == 0 && len(inferred) == 0 {
+		for _, muscle := range in.userMuscles {
+			requested[muscle] = true
+		}
+	}
 	primaries := append([]string{}, in.targeting.PrimaryMuscles...)
 	sort.SliceStable(primaries, func(i, j int) bool {
 		return in.targeting.Scores[primaries[i]] > in.targeting.Scores[primaries[j]]
 	})
 	for _, muscle := range primaries {
-		book(muscle, "jev-primary")
+		reason := "jev-primary"
+		switch {
+		case requested[muscle]:
+			reason = "user-muscle"
+		case inferred[muscle]:
+			reason = "derived-muscle"
+		}
+		book(muscle, reason)
 	}
 	for _, muscle := range in.userMuscles {
-		book(muscle, "user-muscle")
+		reason := "user-muscle"
+		if inferred[muscle] {
+			reason = "derived-muscle"
+		}
+		book(muscle, reason)
 	}
 	// challenge emphasis (cycle 025, Q-007): a muscle barely
 	// challenged twice running is guaranteed a primary-tier slot;
@@ -648,6 +680,7 @@ func applyReservation(
 	for _, slot := range plan {
 		if slot.Muscle != "" {
 			priority := slot.Reason == "jev-primary" || slot.Reason == "user-muscle" ||
+				slot.Reason == "derived-muscle" ||
 				slot.Reason == "challenge-primary" || slot.Reason == "challenge-emphasis"
 			bookedMuscles[slot.Muscle] = bookedMuscles[slot.Muscle] || priority
 		}
@@ -729,7 +762,8 @@ func applyReservation(
 				// a Jev primary (or a user muscle) outranks any-position
 				// coverage of an unbooked group: the swap may lose the
 				// latter, never a booked muscle's primary coverage.
-				relax := slot.Reason == "jev-primary" || slot.Reason == "user-muscle"
+				relax := slot.Reason == "jev-primary" || slot.Reason == "user-muscle" ||
+					slot.Reason == "derived-muscle"
 				idx = reservationSwapIndex(selection, byID, bookedMuscles, anyPos, candidate, relax)
 			}
 			if idx < 0 {
@@ -833,7 +867,7 @@ func emphasisSwapIndex(
 		switch reason {
 		case "user-muscle":
 			return 0
-		case "jev-primary":
+		case "jev-primary", "derived-muscle":
 			return 1
 		case "challenge-primary", "challenge-emphasis":
 			return 2
@@ -901,7 +935,7 @@ func emphasisSwapIndex(
 				priority = len(plan)
 			case "coverage":
 				tier = max(tier, 2)
-			case "jev-primary":
+			case "jev-primary", "derived-muscle":
 				if slot.Reason != "challenge-primary" {
 					eligible = false
 				}

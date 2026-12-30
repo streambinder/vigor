@@ -312,6 +312,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 	// form, captured before derivation fills the gaps, so the
 	// copy never narrates a derived choice as preselected.
 	declaredMethodology, declaredType := methodology, exerciseType
+	declaredMuscles := append([]string{}, muscles...)
 	// the loop-back budget clock starts with the request, so the
 	// derivation and retrieval time counts against it too: the
 	// budget bounds the wait the user perceives, not one phase.
@@ -879,6 +880,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		Methodology:          methodologyData,
 		DeclaredMethodology:  declaredMethodology,
 		DeclaredType:         declaredType,
+		DeclaredMuscles:      declaredMuscles,
 		DeclaredKnown:        true,
 		Methodologies:        methodologies,
 		Muscles:              muscles,

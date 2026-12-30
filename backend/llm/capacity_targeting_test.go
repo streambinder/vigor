@@ -85,7 +85,7 @@ func TestRenderMuscleCapacity(t *testing.T) {
 		t.Errorf("empty capacity rendered %q, want empty", got)
 	}
 
-	state := muscleTargetingState(nil, nil, []string{"chest", "back"},
+	state := muscleTargetingState(nil, nil, nil, []string{"chest", "back"},
 		map[string]int{"chest": 5, "back": 5}, pipeline.ConstraintExtraction{},
 		pipeline.HealthAssessment{VolumeModifier: 1, IntensityModifier: 1},
 		pipeline.HistoryAnalysis{}, rendered, "", "", "")
@@ -105,7 +105,7 @@ func TestCapacityWhyFactor(t *testing.T) {
 		"chest": {WeeklySets: 14.5, HasLoad: true, Tier: model.LoadTierHard, HoursAgo: 30},
 		"back":  {WeeklySets: 2},
 	}
-	options := targetingWhyOptions(nil, nil,
+	options := targetingWhyOptions(nil, nil, nil,
 		pipeline.HealthAssessment{VolumeModifier: 1, IntensityModifier: 1},
 		pipeline.HistoryAnalysis{}, pipeline.ConstraintExtraction{}, capacity)
 	detail, ok := options["capacity"]
@@ -133,7 +133,7 @@ func TestMuscleTargetingNodeCapacityState(t *testing.T) {
 		"back": {},
 	}
 	_, step, err := runMuscleTargetingNode(context.Background(), "",
-		nil, []model.Goal{{ID: "hypertrophy", Description: "muscle mass"}},
+		nil, nil, nil, []model.Goal{{ID: "hypertrophy", Description: "muscle mass"}},
 		map[string]int{"back": 12, "chest": 10},
 		pipeline.ConstraintExtraction{},
 		pipeline.HealthAssessment{VolumeModifier: 1, IntensityModifier: 1},
