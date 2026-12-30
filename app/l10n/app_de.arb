@@ -873,7 +873,7 @@
   "planBlockRepeats": "Blockwiederholungen",
   "planBlockRestSeconds": "Pause zwischen Wiederholungen (s, optional)",
   "planAddExercise": "Übung hinzufügen",
-  "planAddAlternative": "Alternative hinzufügen (ODER)",
+  "planAddAlternative": "Alternative hinzufügen",
   "planAlternativeOr": "oder",
   "planRemove": "Entfernen",
   "planWeightOptional": "Vorgegebenes Gewicht (kg, optional)",

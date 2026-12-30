@@ -2632,7 +2632,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get planAddExercise => 'Übung hinzufügen';
 
   @override
-  String get planAddAlternative => 'Alternative hinzufügen (ODER)';
+  String get planAddAlternative => 'Alternative hinzufügen';
 
   @override
   String get planAlternativeOr => 'oder';

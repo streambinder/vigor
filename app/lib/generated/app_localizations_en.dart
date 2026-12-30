@@ -2607,7 +2607,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planAddExercise => 'Add exercise';
 
   @override
-  String get planAddAlternative => 'Add alternative (OR)';
+  String get planAddAlternative => 'Add alternative';
 
   @override
   String get planAlternativeOr => 'or';

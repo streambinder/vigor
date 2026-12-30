@@ -873,7 +873,7 @@
   "planBlockRepeats": "Повторы блока",
   "planBlockRestSeconds": "Отдых между повторами (с, необязательно)",
   "planAddExercise": "Добавить упражнение",
-  "planAddAlternative": "Добавить альтернативу (ИЛИ)",
+  "planAddAlternative": "Добавить альтернативу",
   "planAlternativeOr": "или",
   "planRemove": "Удалить",
   "planWeightOptional": "Предписанный вес (кг, необязательно)",

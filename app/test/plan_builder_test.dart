@@ -322,4 +322,26 @@ void main() {
     await tester.pump(const Duration(seconds: 10));
     await tester.pumpAndSettle();
   });
+
+  testWidgets('slot removal is a trash icon, alternative label is plain', (
+    tester,
+  ) async {
+    await pumpBuilder(tester, plan: _existingPlan());
+
+    expect(find.text('Add alternative'), findsOneWidget);
+    expect(find.text(l10n.planRemove), findsNothing);
+    final removeSlot = find.byKey(const ValueKey('plan-remove-slot-slot-1'));
+    await tester.ensureVisible(removeSlot);
+    expect(
+      find.descendant(
+        of: removeSlot,
+        matching: find.byIcon(Icons.delete_outline),
+      ),
+      findsOneWidget,
+    );
+
+    await tester.tap(removeSlot);
+    await tester.pumpAndSettle();
+    expect(find.text('Bench Press'), findsNothing);
+  });
 }

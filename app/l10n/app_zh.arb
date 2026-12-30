@@ -873,7 +873,7 @@
   "planBlockRepeats": "组块重复",
   "planBlockRestSeconds": "重复间休息（秒，可选）",
   "planAddExercise": "添加动作",
-  "planAddAlternative": "添加备选（或）",
+  "planAddAlternative": "添加备选",
   "planAlternativeOr": "或",
   "planRemove": "删除",
   "planWeightOptional": "规定重量（kg，可选）",

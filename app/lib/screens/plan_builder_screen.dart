@@ -606,10 +606,15 @@ class _PlanBuilderScreenState extends State<PlanBuilderScreen> {
                 ),
               ),
               const Spacer(),
-              AdaptiveTextButton(
-                isDestructive: true,
+              IconButton(
+                key: ValueKey('plan-remove-slot-${slot.id}'),
+                tooltip: l10n.planRemove,
+                icon: const Icon(
+                  Icons.delete_outline,
+                  size: 20,
+                  color: VigorColors.error,
+                ),
                 onPressed: () => setState(() => block.slots.remove(slot)),
-                child: Text(l10n.planRemove),
               ),
             ],
           ),

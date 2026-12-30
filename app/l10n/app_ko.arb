@@ -873,7 +873,7 @@
   "planBlockRepeats": "블록 반복",
   "planBlockRestSeconds": "반복 사이 휴식(초, 선택)",
   "planAddExercise": "운동 추가",
-  "planAddAlternative": "대안 추가(또는)",
+  "planAddAlternative": "대안 추가",
   "planAlternativeOr": "또는",
   "planRemove": "삭제",
   "planWeightOptional": "처방 무게(kg, 선택)",

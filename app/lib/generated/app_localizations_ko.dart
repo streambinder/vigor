@@ -2554,7 +2554,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get planAddExercise => '운동 추가';
 
   @override
-  String get planAddAlternative => '대안 추가(또는)';
+  String get planAddAlternative => '대안 추가';
 
   @override
   String get planAlternativeOr => '또는';

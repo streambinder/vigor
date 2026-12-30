@@ -1201,7 +1201,7 @@
   "planBlockRepeats": "Repeats",
   "planBlockRestSeconds": "Rest between repeats (s, optional)",
   "planAddExercise": "Add exercise",
-  "planAddAlternative": "Add alternative (OR)",
+  "planAddAlternative": "Add alternative",
   "planAlternativeOr": "or",
   "planRemove": "Remove",
   "planWeightOptional": "Prescribed weight (kg, optional)",
