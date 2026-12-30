@@ -41,7 +41,7 @@ func alternativeOpenerElement() pipeline.ExplicitElement {
 func TestUnchosenAlternativeMarkedAndDeprioritized(t *testing.T) {
 	pool := alternativeFixturePool()
 	req := TrainingGenerationRequest{WorkExercises: pool, ElementCatalog: pool}
-	resolution := resolveElements([]pipeline.ExplicitElement{alternativeOpenerElement()}, req, false)
+	resolution := resolveElements([]pipeline.ExplicitElement{alternativeOpenerElement()}, req, false, nil)
 	if len(resolution.pins) != 1 || resolution.pins[0].exercise.ID != "machine-a" {
 		t.Fatalf("pins = %+v, want machine-a opener", resolution.pins)
 	}
@@ -88,7 +88,7 @@ func TestUnchosenAlternativeMarkedAndDeprioritized(t *testing.T) {
 		ExerciseID: "machine-b", Source: "request", Rank: rankRequest, Matched: true,
 	}
 	resolution = resolveElements(
-		[]pipeline.ExplicitElement{alternativeOpenerElement(), separate}, req, false)
+		[]pipeline.ExplicitElement{alternativeOpenerElement(), separate}, req, false, nil)
 	if len(resolution.unchosen) != 0 {
 		t.Errorf("unchosen = %+v, want none when a separate element pins machine-b", resolution.unchosen)
 	}
@@ -97,7 +97,7 @@ func TestUnchosenAlternativeMarkedAndDeprioritized(t *testing.T) {
 	}
 
 	// an explicit program is literal: no unchosen record.
-	resolution = resolveElements([]pipeline.ExplicitElement{alternativeOpenerElement()}, req, true)
+	resolution = resolveElements([]pipeline.ExplicitElement{alternativeOpenerElement()}, req, true, nil)
 	if len(resolution.unchosen) != 0 || len(resolution.pins) != 0 {
 		t.Errorf("explicit program resolution = %+v, want no pins and no unchosen", resolution)
 	}
@@ -113,7 +113,7 @@ func TestEnforceSoftPinLoadMinutesSingleBout(t *testing.T) {
 		ExerciseID: "machine-b", Source: "request", Rank: rankRequest,
 		Minutes: 8, Matched: true,
 	}
-	resolution := resolveElements([]pipeline.ExplicitElement{finisher}, req, false)
+	resolution := resolveElements([]pipeline.ExplicitElement{finisher}, req, false, nil)
 	load := pipeline.LoadProgramming{Routines: []pipeline.ProgrammedRoutine{{
 		Type:   "work",
 		Blocks: []pipeline.ProgrammedBlock{{Repeats: 2, Activities: []pipeline.ProgrammedActivity{{ExerciseID: "push-up", Reps: 10}}}},
@@ -132,7 +132,7 @@ func TestEnforceSoftPinLoadMinutesSingleBout(t *testing.T) {
 func TestRestoreOpenerRebalanceExtendsLongBout(t *testing.T) {
 	pool := alternativeFixturePool()
 	req := TrainingGenerationRequest{WorkExercises: pool, ElementCatalog: pool}
-	resolution := resolveElements([]pipeline.ExplicitElement{alternativeOpenerElement()}, req, false)
+	resolution := resolveElements([]pipeline.ExplicitElement{alternativeOpenerElement()}, req, false, nil)
 	training := &model.Training{Routines: []model.Routine{{
 		Type: "work",
 		Blocks: []model.Block{
@@ -156,7 +156,7 @@ func TestRestoreOpenerRebalanceExtendsLongBout(t *testing.T) {
 func TestReadinessScalingSkipsOpenerPin(t *testing.T) {
 	pool := alternativeFixturePool()
 	req := TrainingGenerationRequest{WorkExercises: pool, ElementCatalog: pool}
-	resolution := resolveElements([]pipeline.ExplicitElement{alternativeOpenerElement()}, req, false)
+	resolution := resolveElements([]pipeline.ExplicitElement{alternativeOpenerElement()}, req, false, nil)
 	load := pipeline.LoadProgramming{Routines: []pipeline.ProgrammedRoutine{{
 		Type: "work",
 		Blocks: []pipeline.ProgrammedBlock{
@@ -456,7 +456,7 @@ func TestGymOpenerExplicitChoiceAndNamedPins(t *testing.T) {
 		},
 		alternativeOpenerElement(),
 	}
-	resolution := resolveElements(elements, req, false)
+	resolution := resolveElements(elements, req, false, nil)
 	var opener *softPin
 	pinnedIDs := make(map[string]bool)
 	for i := range resolution.pins {
