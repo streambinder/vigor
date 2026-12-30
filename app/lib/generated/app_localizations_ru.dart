@@ -2611,7 +2611,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get planAddExercise => 'Добавить упражнение';
 
   @override
-  String get planAddAlternative => 'Добавить альтернативу (ИЛИ)';
+  String get planAddAlternative => 'Добавить альтернативу';
 
   @override
   String get planAlternativeOr => 'или';

@@ -894,7 +894,7 @@
   "planBlockRepeats": "Ripetizioni del blocco",
   "planBlockRestSeconds": "Riposo tra le ripetizioni (s, facoltativo)",
   "planAddExercise": "Aggiungi esercizio",
-  "planAddAlternative": "Aggiungi alternativa (OPPURE)",
+  "planAddAlternative": "Aggiungi alternativa",
   "planAlternativeOr": "oppure",
   "planRemove": "Rimuovi",
   "planWeightOptional": "Peso prescritto (kg, facoltativo)",

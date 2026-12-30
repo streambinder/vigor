@@ -873,7 +873,7 @@
   "planBlockRepeats": "ブロック反復",
   "planBlockRestSeconds": "反復間の休憩（秒、任意）",
   "planAddExercise": "エクササイズを追加",
-  "planAddAlternative": "代替を追加（または）",
+  "planAddAlternative": "代替を追加",
   "planAlternativeOr": "または",
   "planRemove": "削除",
   "planWeightOptional": "指定重量（kg、任意）",

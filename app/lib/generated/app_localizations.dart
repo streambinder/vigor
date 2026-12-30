@@ -4983,7 +4983,7 @@ abstract class AppLocalizations {
   /// No description provided for @planAddAlternative.
   ///
   /// In en, this message translates to:
-  /// **'Add alternative (OR)'**
+  /// **'Add alternative'**
   String get planAddAlternative;
 
   /// No description provided for @planAlternativeOr.

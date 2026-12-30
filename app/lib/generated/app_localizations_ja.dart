@@ -2552,7 +2552,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get planAddExercise => 'エクササイズを追加';
 
   @override
-  String get planAddAlternative => '代替を追加（または）';
+  String get planAddAlternative => '代替を追加';
 
   @override
   String get planAlternativeOr => 'または';

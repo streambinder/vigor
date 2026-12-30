@@ -873,7 +873,7 @@
   "planBlockRepeats": "Repeticiones del bloque",
   "planBlockRestSeconds": "Descanso entre repeticiones (s, opcional)",
   "planAddExercise": "Añadir ejercicio",
-  "planAddAlternative": "Añadir alternativa (O)",
+  "planAddAlternative": "Añadir alternativa",
   "planAlternativeOr": "o",
   "planRemove": "Eliminar",
   "planWeightOptional": "Peso prescrito (kg, opcional)",

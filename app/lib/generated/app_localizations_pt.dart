@@ -2620,7 +2620,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get planAddExercise => 'Adicionar exercício';
 
   @override
-  String get planAddAlternative => 'Adicionar alternativa (OU)';
+  String get planAddAlternative => 'Adicionar alternativa';
 
   @override
   String get planAlternativeOr => 'ou';

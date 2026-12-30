@@ -2546,7 +2546,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get planAddExercise => '添加动作';
 
   @override
-  String get planAddAlternative => '添加备选（或）';
+  String get planAddAlternative => '添加备选';
 
   @override
   String get planAlternativeOr => '或';
