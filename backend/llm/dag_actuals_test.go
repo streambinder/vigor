@@ -479,3 +479,50 @@ func TestHistoryNodeUnratedDeloadGuard(t *testing.T) {
 		t.Fatalf("rated stall did not deload: %v", actions)
 	}
 }
+
+// Cycle 064: a performed bodyweight dose anchors at its
+// repetitions with weight zero, so the no-load channel has an
+// executed dose to progress from. A skipped bodyweight dose
+// records no anchor.
+func TestCollectExerciseSignalsBodyweightAnchor(t *testing.T) {
+	training := model.Training{
+		ID:   uuid.New(),
+		Name: "Session",
+		Routines: []model.Routine{{
+			Type: "work",
+			Blocks: []model.Block{{
+				Repeats: 3,
+				Activities: []model.Activity{
+					{ID: "act-pull", ExerciseID: "bodyweight-pull", Reps: 6},
+					{ID: "act-push", ExerciseID: "bodyweight-push", Reps: 10},
+				},
+			}},
+		}},
+	}
+	feedback := map[uuid.UUID]model.TrainingFeedback{
+		training.ID: {
+			ActivityActuals: datatypes.JSON(
+				`{"act-pull":{"reps":5},"act-push":{"skipped":true}}`),
+		},
+	}
+	signals := collectExerciseSignals([]model.Training{training}, feedback)
+	sig := signals["bodyweight-pull"]
+	if sig == nil || !sig.performed || sig.lastWeight != 0 ||
+		sig.lastReps != 5 {
+		t.Fatalf("bodyweight signal = %+v, want performed x5 at weight 0", sig)
+	}
+	if sig := signals["bodyweight-push"]; sig != nil && sig.performed {
+		t.Fatalf("skipped bodyweight signal must not be performed: %+v", sig)
+	}
+	anchors := CollectLoadAnchors([]model.Training{training}, feedback)
+	found := false
+	for _, anchor := range anchors {
+		if anchor.ExerciseID == "bodyweight-pull" {
+			found = anchor.Performed && anchor.LastReps == 5 &&
+				anchor.LastWeight == 0
+		}
+	}
+	if !found {
+		t.Fatalf("bodyweight anchor missing from %+v", anchors)
+	}
+}

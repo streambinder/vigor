@@ -170,3 +170,46 @@ func TestRunFeedbackVariants(t *testing.T) {
 		t.Fatal("expected unknown feedback variant error")
 	}
 }
+
+// Cycle 064: every session record carries the latent
+// adaptation and soreness snapshot; a training day also
+// carries the per-muscle challenge values.
+func TestRunPersistsSessionEvidence(t *testing.T) {
+	profile, ok := profiles.ByID("experienced-hypertrophy-posture")
+	if !ok {
+		t.Fatal("profile missing")
+	}
+	out := filepath.Join(t.TempDir(), "run")
+	if _, err := engine.Run(context.Background(), engine.Config{
+		Profile: profile, Length: "1w", Seed: 42,
+		Start: time.Date(2027, 1, 4, 0, 0, 0, 0, time.UTC),
+		Actor: actor.NewStub(42), Adapter: vigor.NewFake(),
+		OutDir: out, FeaturesDir: filepath.Join("..", "..", "knowledge", "features"),
+		Feedback: engine.FeedbackChallengeOnly,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	raw, err := os.ReadFile(filepath.Join(out, "sessions.jsonl"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	trained := 0
+	for _, line := range strings.Split(strings.TrimSpace(string(raw)), "\n") {
+		for _, key := range []string{
+			`"capacity"`, `"load_anchors"`, `"soreness"`,
+		} {
+			if !strings.Contains(line, key) {
+				t.Fatalf("session record misses %s: %s", key, line)
+			}
+		}
+		if strings.Contains(line, `"action":"train"`) {
+			trained++
+			if !strings.Contains(line, `"muscle_challenge"`) {
+				t.Fatalf("training record misses muscle_challenge: %s", line)
+			}
+		}
+	}
+	if trained == 0 {
+		t.Fatal("stub week served no training day")
+	}
+}

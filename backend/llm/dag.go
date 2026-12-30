@@ -733,7 +733,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 			explicitProgram, req.Type, req.Flags, derivedSummary, req.RetryFeedback,
 			reservationPlan, slotCount+openerSlot(resolution), slotCount,
 			reservationSoftFloor(workDuration, targeted, feedback.rest),
-			elementPromptNote(resolution, effectivePatterns)+promptConstraintNote(promptConstraints)+feedbackPromptNote(feedback),
+			elementPromptNote(resolution, effectivePatterns)+promptConstraintNote(promptConstraints)+feedbackPromptNote(feedback)+progressionCeilingNote(req, historyResult, resolvedMethodology, feedback.challenge),
 			feedback.rest, resolution.unchosenIDs(),
 		)
 		if err == nil {
@@ -914,7 +914,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 			req.EquipmentIDs, req.FavoriteEquipmentIDs,
 			req.SkipWarmupCooldown, req.Duration,
 			explicitProgram, derivedSummary, req.RetryFeedback,
-			elementPromptNote(resolution, effectivePatterns)+promptConstraintNote(promptConstraints)+feedbackPromptNote(feedback),
+			elementPromptNote(resolution, effectivePatterns)+promptConstraintNote(promptConstraints)+feedbackPromptNote(feedback)+progressionCeilingNote(req, historyResult, resolvedMethodology, feedback.challenge),
 			promptConstraints,
 		)
 		if err == nil {
@@ -2766,7 +2766,12 @@ func collectExerciseSignals(
 					// it replaced
 					performedID := actual.PerformedExerciseID(activity.ExerciseID)
 					sig := get(performedID)
-					if !sig.performed && performedDose.WeightKg > 0 {
+					// a bodyweight dose carries repetitions and no
+					// weight: it anchors the same way (cycle 064),
+					// or the no-load channel has no executed dose
+					// to progress from.
+					if !sig.performed &&
+						(performedDose.WeightKg > 0 || performedDose.Reps > 0) {
 						sig.lastWeight = performedDose.WeightKg
 						sig.lastReps = performedDose.Reps
 						sig.performed = true

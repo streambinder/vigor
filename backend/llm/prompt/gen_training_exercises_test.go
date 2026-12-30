@@ -165,3 +165,19 @@ func TestNodeExercisesSystemCoherenceRule(t *testing.T) {
 		t.Fatalf("difficulty tie-breaker demotion still in exercises system prompt:\\n%s", out)
 	}
 }
+
+// Cycle 064: selection continuity. A barely challenged muscle
+// prefers a recent or favorite anchored exercise over a novel
+// equivalent; variety governs only the other muscles.
+func TestNodeExercisesSystemContinuityRule(t *testing.T) {
+	out := NodeExercisesSystem(false, 5, 8, false, "", "", nil)
+	for _, want := range []string{
+		"Progression compounds on re-exposure",
+		"when a muscle was barely challenged, prefer a recent or favorite exercise with an executed anchor over a novel equivalent",
+		"prefer non-recent exercises for variety only where no barely challenged muscle is at stake",
+	} {
+		if !strings.Contains(out, want) {
+			t.Fatalf("exercises system prompt misses %q:\n%s", want, out)
+		}
+	}
+}

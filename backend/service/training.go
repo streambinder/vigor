@@ -643,7 +643,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 				return nil, &TypeUnavailableError{Requested: exerciseType, Available: availableIDs}
 			}
 		}
-		workExercises, err = rag.RetrieveWorkExercises(profiles, effectiveGoals, equipmentIDs, proficiencies, proficiencyMargin, methodologyData, muscles, exerciseType, flags, prompt, allFavoriteExercises, recentExerciseIDs, duration)
+		workExercises, err = rag.RetrieveWorkExercises(profiles, effectiveGoals, equipmentIDs, proficiencies, proficiencyMargin, methodologyData, muscles, exerciseType, flags, prompt, allFavoriteExercises, recentExclusions(recentExerciseIDs, database.ResolveExerciseIDs(allFavoriteExercises)), duration)
 	}
 	if err != nil {
 		return nil, err
@@ -1790,6 +1790,31 @@ func validateActivityActuals(
 		}
 	}
 	return normalized, nil
+}
+
+// recentExclusions is the recent-window exclusion list the
+// retrieval pool reads (cycle 064): favorite exercises are
+// exempt, so a favorite performed recently stays selectable
+// and its progression compounds on re-exposure instead of
+// rotating away for the whole window. The recent list the
+// generation request carries is unchanged; only the pool
+// exclusion narrows. Type, equipment, and proficiency rules
+// in retrieval apply to favorites exactly as before.
+func recentExclusions(recentIDs, favoriteIDs []string) []string {
+	if len(favoriteIDs) == 0 {
+		return recentIDs
+	}
+	favorites := make(map[string]bool, len(favoriteIDs))
+	for _, id := range favoriteIDs {
+		favorites[id] = true
+	}
+	exclusions := make([]string, 0, len(recentIDs))
+	for _, id := range recentIDs {
+		if !favorites[id] {
+			exclusions = append(exclusions, id)
+		}
+	}
+	return exclusions
 }
 
 // recentPerformedExerciseIDs extracts the swapped performed

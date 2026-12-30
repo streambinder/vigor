@@ -1190,14 +1190,18 @@
     "reference": "https://doi.org/10.1519/JSC.0000000000004258",
     "area": "programming",
     "tags": ["exercise variation", "exercise selection", "hypertrophy"],
-    "content": "Systematic review: some systematic exercise variation seems to enhance regional hypertrophy and maximize dynamic strength, whereas excessive random variation may compromise gains. Vary exercises systematically to target different muscle regions; avoid redundant exercises and high-frequency random rotation.",
+    "content": "Systematic review: some systematic exercise variation seems to enhance regional hypertrophy and maximize dynamic strength, whereas excessive random variation may compromise gains. Progression compounds on re-exposure: when a muscle was barely challenged, prefer an exercise with an executed anchor (recent or favorite) over a novel equivalent, so the next dose progresses from the executed dose instead of restarting at a prior. Vary exercises systematically to target different muscle regions; avoid redundant exercises and high-frequency random rotation.",
     "primary_node": "SELECT_EXERCISES",
     "secondary_nodes": ["REVIEW_HISTORY"],
-    "applicability": ["changing exercises for novelty", "progress tracking"],
+    "applicability": [
+      "changing exercises for novelty",
+      "progress tracking",
+      "barely challenged muscle with an anchored exercise available"
+    ],
     "evidence_level": "systematic_review",
     "population": "young men in variation studies",
-    "limits": "Systematic variation can help regional gains; excessive random rotation may hinder adaptations.",
-    "pinned": false
+    "limits": "Systematic variation can help regional gains; excessive random rotation may hinder adaptations. The re-exposure preference is the derived selection rule; the reference establishes the variation finding, not a rotation frequency.",
+    "pinned": true
   },
   {
     "id": "maintenance-minimum-dose",

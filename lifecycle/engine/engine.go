@@ -6,6 +6,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"math"
 	"math/rand"
 	"path/filepath"
 	"time"
@@ -275,6 +276,7 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 					state.DetrainWeek(cfg.Profile)
 				}
 			}
+			snapshotState(&rec, &state)
 			sessions = append(sessions, rec)
 			diary = appendDiary(diary, fmt.Sprintf("%s %s", rec.Date, rec.Action))
 		}
@@ -361,6 +363,10 @@ func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, da
 		Activities: served.Activities, Execution: exec,
 		LatentFatigue: preFatigue, Readiness: readiness,
 	})
+	rec.StillSore = stillSore
+	if len(exec.MuscleChallenge) > 0 {
+		rec.MuscleChallenge = exec.MuscleChallenge
+	}
 	rec.TrainingID = served.TrainingID
 	rec.Training = served.Training
 	rec.DurationMin = duration
@@ -428,4 +434,26 @@ func appendDiary(diary []string, entry string) []string {
 		diary = diary[len(diary)-14:]
 	}
 	return diary
+}
+
+// snapshotState persists the end-of-day latent state into the
+// session record (cycle 064): adaptation as capacity per
+// canonical muscle and load anchors per canonical class, and
+// soreness per muscle. Values round to two decimals, the
+// evidence precision the oracle metrics already use. The
+// snapshot reads state only; it never feeds the backend.
+func snapshotState(rec *report.SessionRecord, state *athlete.State) {
+	round := func(value float64) float64 {
+		return math.Round(value*100) / 100
+	}
+	rec.Capacity = make(map[string]float64, len(profiles.Muscles))
+	rec.Soreness = make(map[string]float64, len(profiles.Muscles))
+	for i, muscle := range profiles.Muscles {
+		rec.Capacity[muscle] = round(state.Capacity[i])
+		rec.Soreness[muscle] = round(state.Soreness[i])
+	}
+	rec.LoadAnchors = make(map[string]float64, len(profiles.LoadClasses))
+	for i, class := range profiles.LoadClasses {
+		rec.LoadAnchors[class] = round(state.LoadAnchors[i])
+	}
 }

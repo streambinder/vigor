@@ -853,6 +853,15 @@ func TestMappedKnowledgeCore(t *testing.T) {
 		t.Errorf("work-tier-coherence = pinned %v primary %q, want pinned SELECT_EXERCISES",
 			coherence.Pinned, coherence.PrimaryNode)
 	}
+	// Cycle 064: the continuity rule is pinned at selection, so
+	// re-exposure guidance injects unconditionally inside the
+	// selection cap.
+	if variation := byID["exercise-variation-not-superior"]; !variation.Pinned ||
+		variation.PrimaryNode != "SELECT_EXERCISES" ||
+		!strings.Contains(variation.Content, "Progression compounds on re-exposure") {
+		t.Errorf("exercise-variation-not-superior = pinned %v primary %q content %q, want pinned SELECT_EXERCISES continuity rule",
+			variation.Pinned, variation.PrimaryNode, variation.Content)
+	}
 
 	contexts := 0
 	for _, file := range []string{"methodologies.json", "goals.json", "types.json", "flags.json", "muscles.json"} {
