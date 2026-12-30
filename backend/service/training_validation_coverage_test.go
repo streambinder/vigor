@@ -1,8 +1,11 @@
 package service
 
 import (
+	"encoding/json"
 	"testing"
 
+	"github.com/streambinder/vigor/llm"
+	"github.com/streambinder/vigor/llm/pipeline"
 	"github.com/streambinder/vigor/model"
 )
 
@@ -129,5 +132,96 @@ func TestPrepareGeneratedTrainingCoverage(t *testing.T) {
 	}
 	if training.Duration != 1140 {
 		t.Fatalf("computed duration = %d", training.Duration)
+	}
+}
+
+// TestPrepareFinalizedArtifactByteParity is the cycle 065
+// parity contract at the service boundary: preparing an
+// artifact the shared finalization already produced changes
+// nothing, byte for byte, opener and repeats included.
+func TestPrepareFinalizedArtifactByteParity(t *testing.T) {
+	training := &model.Training{
+		Name: "Fixture", Methodology: "strength",
+		Routines: []model.Routine{
+			{Type: "warmup", Blocks: []model.Block{{Repeats: 1, Activities: []model.Activity{
+				{ExerciseID: "plank", Duration: 60},
+			}}}},
+			{Type: "work", Rest: 60, Blocks: []model.Block{
+				{Repeats: 1, Activities: []model.Activity{
+					{ExerciseID: "plank", Duration: 300},
+				}},
+				{Repeats: 3, Rest: 75, Activities: []model.Activity{
+					{ExerciseID: "squat", Reps: 9, WeightKg: 40, Rest: 75},
+				}},
+				{Repeats: 3, Rest: 75, Activities: []model.Activity{
+					{ExerciseID: "squat", Reps: 9, Rest: 75, Modifiers: []string{"Weighted_Vest"}},
+				}},
+			}},
+			{Type: "cooldown", Blocks: []model.Block{{Repeats: 1, Activities: []model.Activity{
+				{ExerciseID: "plank", Duration: 60},
+			}}}},
+		},
+	}
+	ctx := validationTestContext()
+	ctx.targetMinutes = 20
+	ctx.restStepSeconds = 15
+	ctx.maxBlockRepeats = 4
+	ctx.openerMinutes = map[string]int{"plank": 5}
+	ctx.pinIDs = map[string]bool{"plank": true}
+	// the shared finalization production ran: prepare on its
+	// output must be a byte no-op.
+	if err := llm.FinalizeTrainingArtifact(training, llm.FinalizeArtifactOptions{
+		RestStepSeconds: ctx.restStepSeconds, MaxBlockRepeats: ctx.maxBlockRepeats,
+		TargetMinutes: ctx.targetMinutes, EnforceDuration: ctx.enforceDuration,
+		AmrapCap: true, WeightedModifierIDs: ctx.weightedModifierIDs,
+		WeightModifier: WeightModifier, OpenerMinutes: ctx.openerMinutes,
+		PinIDs: ctx.pinIDs,
+	}); err != nil {
+		t.Fatalf("finalize: %v", err)
+	}
+	before, err := json.Marshal(training)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := prepareGeneratedTraining(training, ctx); err != nil {
+		t.Fatalf("prepare again: %v", err)
+	}
+	after, err := json.Marshal(training)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(before) != string(after) {
+		t.Errorf("prepare moved a finalized artifact:\n%s\n%s", before, after)
+	}
+	opener := training.Routines[1].Blocks[0]
+	if opener.Repeats != 1 || opener.Activities[0].Duration != 300 {
+		t.Errorf("opener block = %+v, want 300s x1 protected", opener)
+	}
+}
+
+// TestOpenerAndPinIDs covers the element extraction prepare
+// protects: opener minutes keep the higher rank, exercise and
+// finisher elements are pins, other kinds are not.
+func TestOpenerAndPinIDs(t *testing.T) {
+	openerMinutes, pinIDs := openerAndPinIDs([]pipeline.ExplicitElement{
+		{Kind: "opener", ExerciseID: "machine-a", Minutes: 10, Rank: 1},
+		{Kind: "opener", ExerciseID: "machine-a", Minutes: 5, Rank: 2},
+		{Kind: "opener", ExerciseID: "machine-b", Minutes: 8, Rank: 1},
+		{Kind: "exercise", ExerciseID: "squat"},
+		{Kind: "finisher", ExerciseID: "plank"},
+		{Kind: "muscle", Muscle: "back"},
+		{Kind: "exclusion", ExerciseID: "deadlift"},
+		{Kind: "opener", ExerciseID: "", Minutes: 5},
+	})
+	if openerMinutes["machine-a"] != 5 || openerMinutes["machine-b"] != 8 || len(openerMinutes) != 2 {
+		t.Errorf("openerMinutes = %v, want machine-a 5 (higher rank) and machine-b 8", openerMinutes)
+	}
+	for _, id := range []string{"machine-a", "machine-b", "squat", "plank"} {
+		if !pinIDs[id] {
+			t.Errorf("pinIDs missing %s: %v", id, pinIDs)
+		}
+	}
+	if pinIDs["deadlift"] || len(pinIDs) != 4 {
+		t.Errorf("pinIDs = %v, want exactly the opener/exercise/finisher pins", pinIDs)
 	}
 }

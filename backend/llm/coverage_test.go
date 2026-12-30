@@ -25,6 +25,30 @@ import (
 type fakeLLM struct {
 	model   string
 	handler func(p model.LLMPrompt) (string, error)
+	// toolSession, when set, is the scripted harness loop
+	// session this provider drives (cycle 065).
+	toolSession *scriptedToolSession
+	// toolDraft, when set, is validated and committed by the
+	// harness loop session this provider drives.
+	toolDraft *harnessDraft
+	// onToolPrompt observes the harness system and user texts.
+	onToolPrompt func(system, user string)
+}
+
+func (f *fakeLLM) newToolSession(system string, _ []ToolDefinition, _ queryOpts) toolSessionIface {
+	if f.toolSession != nil {
+		f.toolSession.system = system
+		f.toolSession.onSend = f.onToolPrompt
+		return f.toolSession
+	}
+	if f.toolDraft != nil {
+		draft, _ := json.Marshal(map[string]any{"draft": *f.toolDraft})
+		return &scriptedToolSession{system: system, onSend: f.onToolPrompt, turns: []ToolTurn{
+			toolTurn("validate", string(draft)),
+			toolTurn("commit", "{}"),
+		}}
+	}
+	return &scriptedToolSession{err: errors.New("no tool session scripted")}
 }
 
 func (f *fakeLLM) query(p model.LLMPrompt, _ queryOpts) (model.LLMStep, error) {
@@ -779,7 +803,8 @@ func dagFixtures(t *testing.T) TrainingGenerationRequest {
 // dagLLM routes node prompts to canned structured outputs by matching
 // the node system prompts.
 func dagLLM() *fakeLLM {
-	return &fakeLLM{model: "dag-fake", handler: func(p model.LLMPrompt) (string, error) {
+	draft := harnessFixtureDraft()
+	return &fakeLLM{model: "dag-fake", toolDraft: &draft, handler: func(p model.LLMPrompt) (string, error) {
 		switch {
 		case strings.Contains(p.System, "extract the explicit elements"):
 			return `{"elements":[]}`, nil
@@ -871,7 +896,7 @@ func TestGenTrainingDAGRetryFeedback(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GenTrainingDAG: %v", err)
 	}
-	for _, name := range []string{"SELECT_EXERCISES", "PROGRAM_LOAD"} {
+	for _, name := range []string{"HARNESS_LOOP"} {
 		found := false
 		for _, step := range steps {
 			if step.Step != name {
@@ -984,17 +1009,17 @@ func TestGenTrainingDAGFailures(t *testing.T) {
 	})
 
 	t.Run("unknown methodology", func(t *testing.T) {
-		llm := &fakeLLM{model: "m", handler: func(p model.LLMPrompt) (string, error) {
-			if strings.Contains(p.System, "training program strategist") {
-				return `{"methodology":"nope","volume_target":"low","intensity_target":"low"}`, nil
-			}
-			return "", errors.New("unexpected prompt")
-		}}
+		// the loop draft names a methodology the request does
+		// not carry: validate refuses it, commit never lands,
+		// and the attempt fails loud at the turn cap.
+		draft := harnessFixtureDraft()
+		draft.Strategy.Methodology = "nope"
+		llm := &fakeLLM{model: "m", toolDraft: &draft}
 		installProviders(t, llm)
 		req := dagFixtures(t)
 		req.Methodologies = nil
-		if _, _, err := GenTrainingDAG(context.Background(), req, nil); err == nil || !strings.Contains(err.Error(), "unknown methodology") {
-			t.Errorf("unknown methodology error = %v", err)
+		if _, _, err := GenTrainingDAG(context.Background(), req, nil); err == nil {
+			t.Error("unknown methodology must fail the generation")
 		}
 	})
 }

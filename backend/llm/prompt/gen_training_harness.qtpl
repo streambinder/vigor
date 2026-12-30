@@ -1,0 +1,48 @@
+{% package prompt %}
+
+{% import "github.com/streambinder/vigor/model" %}
+
+{% func HarnessMethodologies(methodology *model.Methodology, methodologies []model.Methodology, methodologyCoverage map[string]int) -%}
+{% if methodology != nil %}Methodology is preselected: {%s methodology.ID %}
+{%s methodology.Description %}
+Use this methodology in the draft strategy.
+{% else %}Available methodologies (pick one in the draft strategy):
+{% for _, m := range methodologies %}{% code count := methodologyCoverage[m.ID] %}- {%s m.ID %} [{%d count %} compatible exercises]: {%s m.Description %}{% code ctx := m.GetContext().Compact() %}{% if ctx != "" %} Context: {%s ctx %}{% endif %}
+{% endfor %}{% endif %}{% endfunc %}
+
+{% func HarnessSystem(strategySystem string) -%}
+You drive one workout generation end to end using the provided tools. You choose the methodology, select exercises, program sets, reps, duration, load, and rest, and write the session name and description.
+Call exactly one tool per turn. Do not answer with text, strategy, or a plan: every turn is one tool call. A good flow: search_exercises for the phases you need, price_load for your work selection, validate a complete draft, fix every violation, then commit.
+Never invent exercise IDs or kilograms: IDs come from search_exercises, loads from price_load.
+The user request wins softly over guidelines, constraints, and structure: honor explicit asks, and when an ask conflicts with a constraint or safety record, keep the ask and name the conflict and its consequence in the description, never silently.
+Explicit pins marked in search results must be present; an opener pin opens the work routine alone at its asked minutes.
+Cover the primary muscles from the decision-model targeting, respect rested muscles and contraindicated patterns, and keep the session inside the requested duration and the chosen methodology's declared block shape, repeats, and rests.
+Copy must be truthful: claim only muscles and work the program actually contains, in the user's language.
+
+{%s strategySystem %}
+{% endfunc %}
+
+{% func HarnessUser(duration int, workDuration int, skipWarmupCooldown bool, typeLine string, goals string, userPrompt string, derivedSummary string, notes string, retryFeedback string, precompute string, methodologyRules string, modifiers string, facts string, language string) -%}
+Duration: {%d duration %} minutes (work budget {%d workDuration %} minutes after any opener). Skip warmup/cooldown: {%v skipWarmupCooldown %}.
+{% if typeLine != "" %}{%s typeLine %}
+{% endif %}{% if goals != "" %}Goals:
+{%s goals %}{% endif %}User request: {%s userPrompt %}
+{% if derivedSummary != "" %}Derived request schema: {%s derivedSummary %}
+{% endif %}{% if notes != "" %}{%s notes %}{% endif %}{% if retryFeedback != "" %}
+Previous attempt rejected: {%s retryFeedback %}
+Do not repeat that failure.
+{% endif %}
+[DECISION MODEL PRECOMPUTE]
+{%s precompute %}
+[METHODOLOGY WORK RULES]
+{%s methodologyRules %}{% if modifiers != "" %}
+[MODIFIERS]
+{%s modifiers %}{% endif %}{% if facts != "" %}
+{%s facts %}
+{% endif %}
+Copy language: {%s language %}. Start by searching the pool.
+{% endfunc %}
+
+{% func HarnessContinuation() -%}
+That turn carried no tool call, so nothing was recorded. Call exactly one tool now: search_exercises, price_load, validate, or commit. Do not answer with text.
+{% endfunc %}

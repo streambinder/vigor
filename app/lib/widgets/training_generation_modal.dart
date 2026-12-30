@@ -465,6 +465,7 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
       'PICK_TYPE' => l10n.generationStepPickType,
       'PICK_STRATEGY' => l10n.generationStepPickStrategy,
       'TARGET_MUSCLES' => l10n.generationStepTargetMuscles,
+      'HARNESS_LOOP' => l10n.generationStepHarnessLoop,
       'SELECT_EXERCISES' => l10n.generationStepSelectExercises,
       'PROGRAM_LOAD' => l10n.generationStepProgramLoad,
       'WRITE_COPY' => l10n.generationStepWriteCopy,
@@ -494,6 +495,7 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
       'PICK_TYPE' => l10n.generationNodePickType,
       'PICK_STRATEGY' => l10n.generationNodePickStrategy,
       'TARGET_MUSCLES' => l10n.generationNodeTargetMuscles,
+      'HARNESS_LOOP' => l10n.generationNodeHarnessLoop,
       'SELECT_EXERCISES' => l10n.generationNodeSelectExercises,
       'PROGRAM_LOAD' => l10n.generationNodeProgramLoad,
       'WRITE_COPY' => l10n.generationNodeWriteCopy,
@@ -1888,9 +1890,8 @@ class _TrainingGenerationModalState extends State<TrainingGenerationModal> {
                 // base slider (track only, thumb hidden)
                 IgnorePointer(
                   child: SliderTheme(
-                    data: SliderTheme.of(
-                      context,
-                    ).copyWith(thumbShape: SliderComponentShape.noThumb),
+                    data: SliderTheme.of(context)
+                        .copyWith(thumbShape: SliderComponentShape.noThumb),
                     child: Slider(
                       value: _duration.toDouble().clamp(minVal, maxDuration),
                       min: minVal,

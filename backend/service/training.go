@@ -1001,6 +1001,25 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 	// ranking failure fails the loop-back closed: no node code
 	// picks instead.
 	rankRestart := func(attempt int, judgeInput llm.JudgeInput, findings []pipeline.JudgeFinding, gateViolations []string, failedStep pipeline.GenerationStep) error {
+		// a harness attempt loops back into the loop itself
+		// (cycle 065): the decision-model precompute stands,
+		// the findings ride the retry feedback, and no restart
+		// ranking runs — there is no node to rank.
+		for _, step := range steps {
+			if step.Step == string(pipeline.StepHarnessLoop) {
+				pendingRestart = pipeline.StepHarnessLoop
+				retryFeedback += "\nThe next attempt reuses the decision-model precompute unchanged " +
+					"and re-runs the generation loop: fix the defect there, do not " +
+					"repeat the rejected program."
+				if onProgress != nil {
+					notice := llm.FinalizationNoticeFor(findings, pipeline.StepHarnessLoop, attempt+1)
+					onProgress(pipeline.ProgressEvent{Step: failedStep, Notice: &notice})
+				}
+				log.Warn().Int("attempt", attempt+1).
+					Msg("finalization loop-back re-runs the harness loop")
+				return nil
+			}
+		}
 		ranking, err := llm.RankRestartNode(ctx, judgeInput, findings, gateViolations)
 		ranking.Step.Position = len(steps)
 		steps = append(steps, ranking.Step)
@@ -1086,7 +1105,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			log.Error().
 				Interface("event", failureEvent).
 				Err(err).Msg("training generation failed")
-			if errors.Is(err, llm.ErrDegenerateGeneration) {
+			if errors.Is(err, llm.ErrDegenerateGeneration) || errors.Is(err, llm.ErrHarnessNoCommit) {
 				return nil, ErrMalformedTraining
 			}
 			return nil, err
@@ -1160,6 +1179,11 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			}
 		}
 
+		// the recorded elements declare the opener and pins
+		// the shared finalization protects, so prepare does
+		// not rescale what validate already judged.
+		elements, conflicts, patterns, accommodations, summary, decisionReasons := llm.JudgeContextFromSteps(steps)
+		openerMinutes, pinIDs := openerAndPinIDs(elements)
 		validationErr := prepareGeneratedTraining(training, generatedValidationContext{
 			validExerciseIDs:      validExerciseIDs,
 			exerciseModes:         exerciseModes,
@@ -1174,6 +1198,8 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			enforceDuration:       !explicitProgram,
 			restStepSeconds:       restStepSeconds,
 			maxBlockRepeats:       maxBlockRepeats,
+			openerMinutes:         openerMinutes,
+			pinIDs:                pinIDs,
 		})
 
 		actualMuscles = servedMuscles(training, exerciseMuscles)
@@ -1217,7 +1243,6 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		// gate first, then the cross-family judge, blocking from
 		// the first deploy (Q-008 as amended). Gate and judge
 		// steps ride the attempt trajectory (R8).
-		elements, conflicts, patterns, accommodations, summary, decisionReasons := llm.JudgeContextFromSteps(steps)
 		explicitPinIDs := make([]string, 0, len(pinnedExercises))
 		for _, pin := range pinnedExercises {
 			explicitPinIDs = append(explicitPinIDs, pin.ID)
@@ -2221,27 +2246,6 @@ func stripWeightModifier(modifiers []model.Modifier) []model.Modifier {
 			result = append(result, m)
 		}
 	}
-	return result
-}
-
-// reorderRoutines ensures warmup is first, cooldown is last, and work routines
-// maintain their original relative order in between.
-func reorderRoutines(routines []model.Routine) []model.Routine {
-	var warmup, work, cooldown []model.Routine
-	for _, r := range routines {
-		switch r.Type {
-		case "warmup":
-			warmup = append(warmup, r)
-		case "cooldown":
-			cooldown = append(cooldown, r)
-		default:
-			work = append(work, r)
-		}
-	}
-	result := make([]model.Routine, 0, len(routines))
-	result = append(result, warmup...)
-	result = append(result, work...)
-	result = append(result, cooldown...)
 	return result
 }
 

@@ -1032,126 +1032,16 @@ func placeOpener(load *pipeline.LoadProgramming, pin softPin) bool {
 // restoreOpenerDuration re-pins the opener block after the duration
 // scaler ran: the opener minutes are the user's explicit ask, so
 // the scaler moves the work around them, never the opener itself.
-// The remaining blocks rebalance toward the target: repeats for
-// ordinary work, duration for a long continuous bout, which never
-// gains a repeat here either.
+// The remaining blocks rebalance toward the target. The shared
+// parameterized form is restoreOpenerArtifact (finalize.go).
 func restoreOpenerDuration(training *model.Training, resolution elementResolution, targetMinutes int) {
+	openerMinutes := make(map[string]int)
 	for _, pin := range resolution.pins {
-		if pin.element.Kind != "opener" {
-			continue
-		}
-		seconds := pin.element.Minutes * 60
-		if seconds <= 0 {
-			seconds = 300
-		}
-		for i := range training.Routines {
-			if training.Routines[i].Type != "work" {
-				continue
-			}
-			for j := range training.Routines[i].Blocks {
-				block := &training.Routines[i].Blocks[j]
-				if len(block.Activities) == 1 && block.Activities[0].ExerciseID == pin.exercise.ID {
-					block.Repeats = 1
-					block.Rest = 0
-					block.Activities[0].Duration = seconds
-					block.Activities[0].Reps = 0
-					block.Activities[0].Rest = 0
-				}
-			}
+		if pin.element.Kind == "opener" {
+			openerMinutes[pin.exercise.ID] = pin.element.Minutes
 		}
 	}
-	if targetMinutes <= 0 {
-		return
-	}
-	target := targetMinutes * 60
-	// rebalance with non-pin work only, one step at a time toward
-	// the target, never past it by a whole step that lands farther
-	// than the current distance. A long-duration bout moves by
-	// duration steps, bounded by half and twice its entry length;
-	// it never gains a repeat, so one bout stays one bout.
-	pinIDs := resolution.pinIDs()
-	type activityKey struct{ routine, block, activity int }
-	entryDuration := make(map[activityKey]int)
-	for i := range training.Routines {
-		for j := range training.Routines[i].Blocks {
-			for k := range training.Routines[i].Blocks[j].Activities {
-				entryDuration[activityKey{i, j, k}] = training.Routines[i].Blocks[j].Activities[k].Duration
-			}
-		}
-	}
-	for range 200 {
-		current := training.CalculateDuration()
-		if current == target {
-			break
-		}
-		bestDistance := absInt(target - current)
-		var best func()
-		consider := func(apply, revert func()) {
-			apply()
-			distance := absInt(target - training.CalculateDuration())
-			revert()
-			if distance < bestDistance {
-				bestDistance = distance
-				best = apply
-			}
-		}
-		for i := range training.Routines {
-			if training.Routines[i].Type != "work" {
-				continue
-			}
-			for j := range training.Routines[i].Blocks {
-				block := &training.Routines[i].Blocks[j]
-				if len(block.Activities) == 1 && pinIDs[block.Activities[0].ExerciseID] {
-					continue
-				}
-				longBout := false
-				for k := range block.Activities {
-					if block.Activities[k].Duration >= model.LongDurationSeconds {
-						longBout = true
-					}
-				}
-				for _, step := range []int{1, -1} {
-					// the rebalance never raises repeats past the
-					// maximum the methodology declares (cycle 041):
-					// filling the minutes with one block repeated
-					// without bound is the defect this closes.
-					if block.Repeats+step < 1 || (step > 0 && longBout) ||
-						(step > 0 && training.MaxBlockRepeats > 0 && block.Repeats >= training.MaxBlockRepeats) {
-						continue
-					}
-					step := step
-					consider(
-						func() { block.Repeats += step },
-						func() { block.Repeats -= step },
-					)
-				}
-				for k := range block.Activities {
-					activity := &block.Activities[k]
-					entry := entryDuration[activityKey{i, j, k}]
-					if entry < model.LongDurationSeconds {
-						continue
-					}
-					for _, step := range []int{30, -30} {
-						next := activity.Duration + step
-						if next < max(model.LongDurationSeconds, entry/2) ||
-							next > 2*entry {
-							continue
-						}
-						step := step
-						consider(
-							func() { activity.Duration += step },
-							func() { activity.Duration -= step },
-						)
-					}
-				}
-			}
-		}
-		if best == nil {
-			break
-		}
-		best()
-	}
-	training.Duration = training.CalculateDuration()
+	restoreOpenerArtifact(training, openerMinutes, resolution.pinIDs(), targetMinutes)
 }
 
 func absInt(n int) int {

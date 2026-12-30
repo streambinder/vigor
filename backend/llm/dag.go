@@ -42,6 +42,7 @@ var dagStepOrder = []pipeline.GenerationStep{
 	pipeline.StepPickType,
 	pipeline.StepPickStrategy,
 	pipeline.StepTargetMuscles,
+	pipeline.StepHarnessLoop,
 	pipeline.StepSelectExercises,
 	pipeline.StepProgramLoad,
 	pipeline.StepWriteCopy,
@@ -118,6 +119,11 @@ func restartOrdinal(req TrainingGenerationRequest) int {
 			return 1
 		case pipeline.StepTargetMuscles:
 			return 5
+		case pipeline.StepHarnessLoop:
+			// a harness loop-back reuses the decision-model
+			// precompute and re-runs the loop (cycle 065):
+			// restart at selection, downstream of the loop.
+			return 8
 		default:
 			return i
 		}
@@ -555,9 +561,30 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	}
 	strategyBudget := pricedSlotBudget(workDuration, strategyPace)
 
-	if reuse(pipeline.StepPickStrategy) && reuse(pipeline.StepTargetMuscles) {
+	// standard training generation runs the agentic harness
+	// (cycle 065): targeting alone at layer 1, then one tool
+	// loop replaces strategy, selection, load, and creative.
+	// An explicit program stays on the DAG nodes.
+	harness := !explicitProgram
+	if harness {
+		if reuse(pipeline.StepTargetMuscles) {
+			targetingResult = cloneTargeting(resume.Targeting)
+			targetingStep = resume.Steps[pipeline.StepTargetMuscles]
+		} else {
+			targetingResult, targetingStep, targetingErr = runMuscleTargetingNode(
+				ctx, req.Conversation.ID(), req.Muscles, requestedMuscles, inferredMuscles,
+				req.Goals, muscleCoverage(req.WorkExercises),
+				constraintResult, healthResult, historyResult, req.UserPrompt,
+				explicitProgram, req.Knowledge, tracker, feedback.rest,
+				feedback.capacity,
+			)
+			if targetingErr == nil {
+				progress(pipeline.StepTargetMuscles)
+			}
+		}
+	} else if reuse(pipeline.StepPickStrategy) && reuse(pipeline.StepTargetMuscles) {
 		strategyResult = cloneNodeResult(resume.Strategy)
-		targetingResult = cloneNodeResult(resume.Targeting)
+		targetingResult = cloneTargeting(resume.Targeting)
 		strategyStep = resume.Steps[pipeline.StepPickStrategy]
 		targetingStep = resume.Steps[pipeline.StepTargetMuscles]
 	} else {
@@ -591,11 +618,15 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		wg.Wait()
 	}
 
-	record(pipeline.StepPickStrategy, strategyStep)
+	if !harness {
+		record(pipeline.StepPickStrategy, strategyStep)
+	}
 	record(pipeline.StepTargetMuscles, targetingStep)
 	if resume != nil && strategyErr == nil && targetingErr == nil {
-		resume.Strategy = cloneNodeResult(strategyResult)
-		resume.Targeting = cloneNodeResult(targetingResult)
+		if !harness {
+			resume.Strategy = cloneNodeResult(strategyResult)
+		}
+		resume.Targeting = cloneTargeting(targetingResult)
 	}
 
 	if strategyErr != nil {
@@ -605,6 +636,65 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		return nil, orderedSteps(nodes), fmt.Errorf("muscle targeting node: %w", targetingErr)
 	}
 	targetingResult = reconcileFeedbackTargeting(targetingResult, feedback)
+
+	if harness {
+		progress(pipeline.StepHarnessLoop)
+		env := &harnessEnv{
+			req: req, health: healthResult, history: historyResult,
+			constraints: constraintResult, targeting: targetingResult,
+			resolution: resolution, feedback: feedback,
+			promptConstraints: promptConstraints, conflicts: conflicts,
+			workDuration: workDuration, openerMinutes: openerMinutes,
+			derivedSummary:    derivedSummary,
+			effectivePatterns: constraintResult.ContraindicatedPatterns,
+			requestedMuscles:  requestedMuscles,
+			inferredMuscles:   inferredMuscles,
+			tracker:           tracker,
+		}
+		outcome, err := runHarnessLoop(ctx, env)
+		if outcome != nil {
+			record(pipeline.StepHarnessLoop, harnessStep(outcome))
+		}
+		if err != nil {
+			return nil, orderedSteps(nodes), err
+		}
+		// production finalization is the shared path validate
+		// already judged: the committed draft takes every
+		// deterministic post-commit transformation once, here,
+		// and the artifact returned is the artifact validate
+		// approved. No downstream transform chain re-runs for
+		// the harness; the explicit-program DAG below is
+		// unchanged.
+		finalized, err := env.finalizeDraft(outcome.Draft)
+		if err != nil {
+			return nil, orderedSteps(nodes), err
+		}
+		strategyResult = finalized.Strategy
+		record(pipeline.StepPickStrategy, harnessPartStep(outcome, strategyResult))
+		progress(pipeline.StepPickStrategy)
+		record(pipeline.StepSelectExercises, harnessPartStep(outcome, finalized.Selection))
+		progress(pipeline.StepSelectExercises)
+		record(pipeline.StepProgramLoad, harnessPartStep(outcome, finalized.Load))
+		progress(pipeline.StepProgramLoad)
+		record(pipeline.StepWriteCopy, harnessPartStep(outcome, finalized.Copy))
+		progress(pipeline.StepWriteCopy)
+		if resume != nil {
+			resume.Strategy = cloneNodeResult(strategyResult)
+			resume.Exercises = cloneNodeResult(finalized.Selection)
+			resume.Load = cloneNodeResult(finalized.Load)
+		}
+		training := finalized.Training
+		progress(pipeline.StepStructure)
+		for node, step := range nodes {
+			if rec, ok := tracker.RecordFor(node); ok {
+				nodes[node] = annotateStepKnowledge(step, rec)
+			}
+		}
+		training.KnowledgeProvenance = tracker.provenance()
+		training.UsedKnowledge = tracker.usedKnowledge()
+		training.FactIndices = nil
+		return training, orderedSteps(nodes), nil
+	}
 
 	// resolve the strategy's chosen methodology to the full knowledge object.
 	// done before exercise selection so the density band (exercises_per_hour) and
@@ -1272,7 +1362,9 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		})
 	}
 
-	creativeResult, creativeStep, err := runCreativeNode(
+	var creativeResult pipeline.CreativeCopy
+	var creativeStep model.ModelStep
+	creativeResult, creativeStep, err = runCreativeNode(
 		ctx, req.Conversation, language, strategyResult, copyTargeting, copyExercises, historyResult, copyConstraints,
 		loadResult, healthResult, derivedSummary, uncoveredMuscles,
 		cautionMovements, userConditionsText(req.Profiles), whyTrail, req.RetryFeedback,

@@ -120,6 +120,7 @@ func startHandlerChatStub() net.Listener {
 				Role    string `json:"role"`
 				Content string `json:"content"`
 			} `json:"messages"`
+			Tools []json.RawMessage `json:"tools"`
 		}
 		_ = json.Unmarshal(body, &req)
 		system := ""
@@ -133,6 +134,33 @@ func startHandlerChatStub() net.Listener {
 		}
 		if strings.Contains(all.String(), "STUBSLOW") {
 			time.Sleep(500 * time.Millisecond)
+		}
+		if len(req.Tools) > 0 {
+			lastTool := ""
+			for _, msg := range req.Messages {
+				if msg.Role == "tool" {
+					lastTool = msg.Content
+				}
+			}
+			if name, arguments, ok := stubHarnessToolCall(system, all.String(), lastTool); ok {
+				resp, _ := json.Marshal(map[string]any{
+					"choices": []any{map[string]any{
+						"message": map[string]any{
+							"role": "assistant", "content": "",
+							"tool_calls": []any{map[string]any{
+								"id": "call_stub", "type": "function",
+								"function": map[string]any{"name": name, "arguments": arguments},
+							}},
+						},
+						"finish_reason": "tool_calls",
+					}},
+					"usage": map[string]any{"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15},
+				})
+				w.Header().Set("Content-Type", "application/json")
+				w.Header().Set("Connection", "close")
+				_, _ = w.Write(resp)
+				return
+			}
 		}
 		content := handlerStubResponse(system, all.String())
 		resp, _ := json.Marshal(map[string]any{
@@ -397,4 +425,40 @@ func stubFlowProgram(n, seconds, rest int) string {
 		poses = append(poses, fmt.Sprintf(`{"exercise_id":"%s","duration":%d,"rest":%d}`, id, seconds, r))
 	}
 	return `{"name":"Stub Flow","poses":[` + strings.Join(poses, ",") + `],"fact_indices":[]}`
+}
+
+// stubHarnessDraft is the committed draft the chat stub drives
+// through the harness loop (cycle 065): validate, then commit
+// once the tool result reports a valid draft. STUBFAIL markers
+// poison the draft so validate refuses and the loop fails loud.
+func stubHarnessToolCall(system, all, lastTool string) (string, string, bool) {
+	if !strings.Contains(system, "drive one workout generation") {
+		return "", "", false
+	}
+	if strings.Contains(lastTool, `"valid":true`) {
+		return "commit", `{}`, true
+	}
+	methodology := "strength"
+	workID := "squat"
+	if strings.Contains(all, "STUBFAIL:strategy-bad") {
+		methodology = "nope"
+	}
+	if strings.Contains(all, "STUBFAIL:load-short") {
+		workID = "invented-exercise"
+	}
+	selection := `{"exercise_id":"squat","phase":"work","rationale":"main lift"},` +
+		`{"exercise_id":"hip-stretch","phase":"warmup","rationale":"prep"},` +
+		`{"exercise_id":"cat-cow","phase":"cooldown","rationale":"downshift"}`
+	routines := `{"type":"warmup","rest":0,"blocks":[{"repeats":1,"rest":0,"activities":[{"exercise_id":"hip-stretch","reps":0,"duration":300,"weight_kg":0,"rest":0,"modifiers":[]}]}]},` +
+		`{"type":"work","rest":60,"blocks":[{"repeats":3,"rest":60,"activities":[{"exercise_id":"` + workID + `","reps":30,"duration":0,"weight_kg":0,"rest":30,"modifiers":[]}]}]},` +
+		`{"type":"cooldown","rest":0,"blocks":[{"repeats":1,"rest":0,"activities":[{"exercise_id":"cat-cow","reps":0,"duration":300,"weight_kg":0,"rest":0,"modifiers":[]}]}]}`
+	if strings.Contains(all, "Skip warmup/cooldown: true") {
+		selection = `{"exercise_id":"squat","phase":"work","rationale":"main lift"}`
+		routines = `{"type":"work","rest":60,"blocks":[{"repeats":3,"rest":60,"activities":[{"exercise_id":"` + workID + `","reps":30,"duration":0,"weight_kg":0,"rest":30,"modifiers":[]}]}]}`
+	}
+	draft := `{"draft":{"strategy":{"methodology":"` + methodology + `","volume_target":"high","intensity_target":"moderate","summary":"Base strength day"},` +
+		`"selection":{"exercises":[` + selection + `],"excluded":[],"summary":"balanced pick"},` +
+		`"load":{"routines":[` + routines + `],"summary":"structured load"},` +
+		`"copy":{"name":"Stub Session","description":"A stub generated session."}}}`
+	return "validate", draft, true
 }
