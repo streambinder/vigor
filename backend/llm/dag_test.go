@@ -501,6 +501,153 @@ func TestEnforceExplicitPins(t *testing.T) {
 	})
 }
 
+// TestEnforceExplicitPinLoad proves cycle 067: a pin the load
+// dropped returns with a valid dose, the opener pin returns
+// like every other pin, and the avoid-list and the loadable
+// weight guard refuse with a record instead of serving an
+// invalid activity.
+func TestEnforceExplicitPinLoad(t *testing.T) {
+	workLoad := func() *pipeline.LoadProgramming {
+		return &pipeline.LoadProgramming{Routines: []pipeline.ProgrammedRoutine{{
+			Type: "work",
+			Blocks: []pipeline.ProgrammedBlock{
+				{Repeats: 4, Rest: 60, Activities: []pipeline.ProgrammedActivity{{ExerciseID: "pull-up", Reps: 5}}},
+			},
+		}}}
+	}
+	activityOf := func(load *pipeline.LoadProgramming, id string) (pipeline.ProgrammedBlock, pipeline.ProgrammedActivity, bool) {
+		for _, routine := range load.Routines {
+			if routine.Type != "work" {
+				continue
+			}
+			for _, block := range routine.Blocks {
+				for _, activity := range block.Activities {
+					if activity.ExerciseID == id {
+						return block, activity, true
+					}
+				}
+			}
+		}
+		return pipeline.ProgrammedBlock{}, pipeline.ProgrammedActivity{}, false
+	}
+
+	t.Run("dropped loadable pin restored with its load target dose", func(t *testing.T) {
+		load := workLoad()
+		pins := []model.Exercise{
+			{ID: "pull-up", Name: "Pull-Up"},
+			{ID: "cable-row", Name: "Cable Row", Loadable: true},
+		}
+		guard := survivalGuard{targets: map[string]pipeline.LoadTarget{
+			"cable-row": {ExerciseID: "cable-row", Kind: "anchor", WeightKg: 40, Reps: 10},
+		}}
+		records, survivals := enforceExplicitPinLoad(load, pins,
+			pipeline.PromptConstraints{}, model.CountRange{Min: 3, Max: 4}, guard)
+		block, activity, found := activityOf(load, "cable-row")
+		if !found || activity.WeightKg != 40 || activity.Reps != 10 || block.Repeats != 3 {
+			t.Errorf("restored pin = block %+v activity %+v found %v, want 3 repeats at 40kg for 10 reps", block, activity, found)
+		}
+		if len(records) != 1 || records[0].Winner != "prompt" || records[0].ExerciseID != "cable-row" {
+			t.Errorf("records = %+v, want the prompt win recorded", records)
+		}
+		if len(survivals) != 1 || survivals[0].Kind != "appended" {
+			t.Errorf("survivals = %+v, want one appended", survivals)
+		}
+	})
+
+	t.Run("schema caps declare the restored dose", func(t *testing.T) {
+		load := workLoad()
+		pins := []model.Exercise{{ID: "dumbbell-curl", Name: "Dumbbell Curl", Loadable: true}}
+		guard := survivalGuard{targets: map[string]pipeline.LoadTarget{
+			"dumbbell-curl": {ExerciseID: "dumbbell-curl", Kind: "anchor", WeightKg: 12, Reps: 15},
+		}}
+		constraints := pipeline.PromptConstraints{Caps: []pipeline.PromptCap{
+			{Kind: "sets", Max: 2},
+			{Kind: "reps", Max: 12},
+		}}
+		enforceExplicitPinLoad(load, pins, constraints, model.CountRange{Min: 3, Max: 4}, guard)
+		block, activity, found := activityOf(load, "dumbbell-curl")
+		if !found || block.Repeats != 2 || activity.Reps != 12 || activity.WeightKg != 12 {
+			t.Errorf("restored pin = block %+v activity %+v found %v, want the schema dose 2x12 at 12kg", block, activity, found)
+		}
+	})
+
+	t.Run("opener pin restored like the others", func(t *testing.T) {
+		load := workLoad()
+		pins := []model.Exercise{
+			{ID: "stationary-bike-walk", Name: "Stationary Bike Walk", Mode: "duration"},
+			{ID: "pull-up", Name: "Pull-Up"},
+		}
+		enforceExplicitPinLoad(load, pins, pipeline.PromptConstraints{},
+			model.CountRange{Min: 3, Max: 4}, survivalGuard{})
+		blocks := load.Routines[0].Blocks
+		last := blocks[len(blocks)-1]
+		if len(blocks) != 2 || blocks[0].Activities[0].ExerciseID != "pull-up" ||
+			len(last.Activities) != 1 || last.Activities[0].ExerciseID != "stationary-bike-walk" ||
+			last.Repeats != 1 || last.Activities[0].Duration <= 0 {
+			t.Errorf("blocks = %+v, want the opener pin appended as one duration bout, not placed first", blocks)
+		}
+	})
+
+	t.Run("avoid-listed pin refused and recorded", func(t *testing.T) {
+		load := workLoad()
+		pins := []model.Exercise{{ID: "cable-row", Name: "Cable Row", Loadable: true}}
+		guard := survivalGuard{
+			avoid: map[string]bool{"cable-row": true},
+			targets: map[string]pipeline.LoadTarget{
+				"cable-row": {ExerciseID: "cable-row", Kind: "anchor", WeightKg: 40, Reps: 10},
+			},
+		}
+		records, survivals := enforceExplicitPinLoad(load, pins,
+			pipeline.PromptConstraints{}, model.CountRange{Min: 3, Max: 4}, guard)
+		if loadHasExercise(load, "cable-row") {
+			t.Errorf("load = %+v, want the avoid-listed pin absent", load)
+		}
+		if len(survivals) != 1 || survivals[0].Kind != "unfilled" {
+			t.Errorf("survivals = %+v, want the refusal recorded", survivals)
+		}
+		if len(records) != 1 || records[0].Winner != "load" ||
+			!strings.Contains(records[0].Reason, "avoid-listed exercise") {
+			t.Errorf("records = %+v, want the avoid-list exception recorded for the gate", records)
+		}
+	})
+
+	t.Run("loadable pin without a target refused, never weightless", func(t *testing.T) {
+		load := workLoad()
+		pins := []model.Exercise{{ID: "cable-row", Name: "Cable Row", Loadable: true}}
+		records, survivals := enforceExplicitPinLoad(load, pins,
+			pipeline.PromptConstraints{}, model.CountRange{Min: 3, Max: 4}, survivalGuard{})
+		if loadHasExercise(load, "cable-row") {
+			t.Errorf("load = %+v, want no weightless cable row", load)
+		}
+		if len(survivals) != 1 || survivals[0].Kind != "unfilled" ||
+			!strings.Contains(survivals[0].Note, "no load target") {
+			t.Errorf("survivals = %+v, want the weight guard refusal recorded", survivals)
+		}
+		if len(records) != 1 || records[0].Winner != "load" {
+			t.Errorf("records = %+v, want the load win recorded", records)
+		}
+	})
+
+	t.Run("present pins and no pins are no-ops", func(t *testing.T) {
+		load := workLoad()
+		records, survivals := enforceExplicitPinLoad(load,
+			[]model.Exercise{{ID: "pull-up", Name: "Pull-Up"}},
+			pipeline.PromptConstraints{}, model.CountRange{Min: 3, Max: 4}, survivalGuard{})
+		if len(records) != 0 || len(survivals) != 0 || len(load.Routines[0].Blocks) != 1 {
+			t.Errorf("records = %+v survivals = %+v load = %+v, want untouched", records, survivals, load)
+		}
+		if records, survivals := enforceExplicitPinLoad(load, nil,
+			pipeline.PromptConstraints{}, model.CountRange{}, survivalGuard{}); records != nil || survivals != nil {
+			t.Errorf("no pins = %+v %+v, want nil", records, survivals)
+		}
+		if records, survivals := enforceExplicitPinLoad(nil,
+			[]model.Exercise{{ID: "pull-up", Name: "Pull-Up"}},
+			pipeline.PromptConstraints{}, model.CountRange{}, survivalGuard{}); records != nil || survivals != nil {
+			t.Errorf("nil load = %+v %+v, want nil", records, survivals)
+		}
+	})
+}
+
 func TestFilterContraindicatedExercises(t *testing.T) {
 	pools := []model.Exercise{
 		{ID: "barbell-standing-overhead-press", Name: "Barbell Standing Overhead Press"},

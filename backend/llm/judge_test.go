@@ -909,6 +909,43 @@ func TestDeterministicGatePinPresence(t *testing.T) {
 	}
 }
 
+// TestDeterministicGateExplicitPinPresence proves cycle 067:
+// an explicit program movement absent from the work program
+// violates in the soft-pin presence form, a present pin passes,
+// the recorded avoid-list refusal is the only exception, and a
+// refusal for a missing load target still violates.
+func TestDeterministicGateExplicitPinPresence(t *testing.T) {
+	in := judgeFixtureInput()
+	in.ExplicitProgram = true
+	in.ExplicitPinIDs = []string{"push-up", "overhead-press"}
+	gate := DeterministicGate(in)
+	if gate.Passed || len(gate.Violations) != 1 ||
+		!strings.Contains(gate.Violations[0], "pin presence") ||
+		!strings.Contains(gate.Violations[0], "overhead-press") {
+		t.Fatalf("absent explicit pin gate = %+v, want one pin presence violation", gate)
+	}
+
+	in.ExplicitPinIDs = []string{"push-up", "barbell-deadlift"}
+	if gate := DeterministicGate(in); !gate.Passed {
+		t.Errorf("present explicit pins gate = %+v, want pass", gate)
+	}
+
+	in.ExplicitPinIDs = []string{"push-up", "overhead-press"}
+	in.Conflicts = []pipeline.ConflictRecord{{
+		Element: "Barbell Standing Overhead Press", Kind: "exercise",
+		Opponent: "load", Winner: "load", ExerciseID: "overhead-press",
+		Reason: "the explicit program pin could not be restored with a valid dose: avoid-listed exercise",
+	}}
+	if gate := DeterministicGate(in); !gate.Passed {
+		t.Errorf("avoid-listed explicit pin gate = %+v, want pass", gate)
+	}
+
+	in.Conflicts[0].Reason = "the explicit program pin could not be restored with a valid dose: no load target for loadable exercise"
+	if gate := DeterministicGate(in); gate.Passed {
+		t.Errorf("untargeted explicit pin gate = %+v, want the violation to stand", gate)
+	}
+}
+
 // Cycle 054: in a duration-kind methodology a weighted work
 // station carrying kilograms extraction never priced is
 // invented load and fails the gate. A priced target, a pin,

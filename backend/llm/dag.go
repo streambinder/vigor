@@ -1031,6 +1031,32 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 			len(effectivePatterns) > 0, resolution.pinIDs(), exercisesByID)
 	}
 
+	// explicit-pin survival in the load (cycle 067): the literal
+	// program's pins were guaranteed only in the selection, so a
+	// pin the load node dropped, or a filter above removed, is
+	// restored here with a valid dose, recorded. Rest yields to
+	// the literal program, as it does in the selection; the
+	// avoid-list does not, and its refusal is recorded.
+	if explicitProgram {
+		explicitGuard := guard
+		explicitGuard.rest = nil
+		explicitRecords, explicitSurvivals := enforceExplicitPinLoad(
+			&loadResult, req.PinnedExercises, promptConstraints,
+			resolvedMethodology.GetWork().Repeats, explicitGuard)
+		if len(explicitRecords) > 0 || len(explicitSurvivals) > 0 {
+			conflicts = append(conflicts, explicitRecords...)
+			survivals = append(survivals, explicitSurvivals...)
+			exerciseResult.Conflicts = conflicts
+			exerciseResult.Survivals = survivals
+			if out, err := json.Marshal(exerciseResult); err == nil {
+				payload := exerciseStep.LLM.Data()
+				payload.Output = string(out)
+				exerciseStep.LLM = datatypes.NewJSONType(payload)
+				nodes[pipeline.StepSelectExercises] = exerciseStep
+			}
+		}
+	}
+
 	// single-exercise deload (cycle 021, R5): a stalled exercise is
 	// lightened alone; the rest of the session keeps progressing.
 	deloaded := make(map[string]bool)
@@ -4458,6 +4484,90 @@ func enforceExplicitPins(
 			kept = append(kept, e)
 		}
 		selection.Excluded = kept
+	}
+}
+
+// enforceExplicitPinLoad guarantees the explicit program's pins
+// in the programmed load (cycle 067), the same semantics the
+// soft pins have in enforceSoftPinLoad: a pin absent from the
+// work program is re-added through the guarded survival append
+// (cycle 050), so a loadable pin carries its load target weight
+// and repetitions, and a pin that cannot be restored with a
+// valid dose is refused and recorded, never appended weightless.
+// The avoid-list is the only grounded exception, as in the
+// selection: its refusal records the exception the gate reads.
+// The dose repeats come from the requested schema when the
+// prompt constraints declare a sets or rounds cap, else from
+// the methodology's declared repeat range minimum, else the
+// soft-pin default of two. A duration pin is one continuous
+// bout. The opener pin is restored like every other pin; it
+// does not take the soft opener's placeOpener position.
+func enforceExplicitPinLoad(
+	load *pipeline.LoadProgramming,
+	pins []model.Exercise,
+	constraints pipeline.PromptConstraints,
+	methodologyRepeats model.CountRange,
+	guard survivalGuard,
+) ([]pipeline.ConflictRecord, []pipeline.SurvivalRecord) {
+	if load == nil || len(pins) == 0 {
+		return nil, nil
+	}
+	var records []pipeline.ConflictRecord
+	var survivals []pipeline.SurvivalRecord
+	for _, pin := range pins {
+		if loadHasExercise(load, pin.ID) {
+			continue
+		}
+		repeats := 2
+		if methodologyRepeats.Min > 0 {
+			repeats = methodologyRepeats.Min
+		}
+		if cap := constraints.RepeatsCap(); cap > 0 {
+			repeats = cap
+		}
+		mode := pin.Mode
+		if mode == "duration" {
+			repeats = 1
+		}
+		var survival pipeline.SurvivalRecord
+		*load, survival = appendSurvivalBlock(*load, "", pin, mode, repeats, guard)
+		if survival.Kind == "appended" {
+			if cap := constraints.Cap("reps"); cap > 0 {
+				clampSurvivalReps(load, pin.ID, cap)
+			}
+		}
+		survivals = append(survivals, survival)
+		record := pipeline.ConflictRecord{
+			Element: pin.Name, Kind: "exercise", Source: "request",
+			Rank: 3, Opponent: "load", ExerciseID: pin.ID,
+		}
+		if survival.Kind != "appended" {
+			record.Winner = "load"
+			record.Reason = "the explicit program pin could not be restored with a valid dose: " + survival.Note
+		} else {
+			record.Winner = "prompt"
+			record.Reason = "the load dropped the explicit program pin; the requested program wins"
+		}
+		records = append(records, record)
+	}
+	return records, survivals
+}
+
+// clampSurvivalReps caps the restored pin's repetitions at the
+// maximum the requested schema declares, when it declares one.
+func clampSurvivalReps(load *pipeline.LoadProgramming, exerciseID string, cap int) {
+	for i := range load.Routines {
+		if load.Routines[i].Type != "work" {
+			continue
+		}
+		for j := range load.Routines[i].Blocks {
+			for k := range load.Routines[i].Blocks[j].Activities {
+				activity := &load.Routines[i].Blocks[j].Activities[k]
+				if activity.ExerciseID == exerciseID && activity.Reps > cap {
+					activity.Reps = cap
+				}
+			}
+		}
 	}
 }
 

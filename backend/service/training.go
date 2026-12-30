@@ -1218,6 +1218,10 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		// the first deploy (Q-008 as amended). Gate and judge
 		// steps ride the attempt trajectory (R8).
 		elements, conflicts, patterns, accommodations, summary, decisionReasons := llm.JudgeContextFromSteps(steps)
+		explicitPinIDs := make([]string, 0, len(pinnedExercises))
+		for _, pin := range pinnedExercises {
+			explicitPinIDs = append(explicitPinIDs, pin.ID)
+		}
 		judgeInput := llm.JudgeInput{
 			ConversationID:          conversation.ID(),
 			Request:                 judgeRequest,
@@ -1234,6 +1238,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			ContraindicatedPatterns: patterns,
 			Accommodations:          accommodations,
 			ExplicitProgram:         explicitProgram,
+			ExplicitPinIDs:          explicitPinIDs,
 			CardioWorkAllowed:       cardioWorkAllowed,
 			MobilityOnly:            mobilityOnly,
 			LoadedMobilityAllowed:   loadedMobilityAllowed,

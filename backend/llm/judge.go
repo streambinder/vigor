@@ -80,6 +80,11 @@ type JudgeInput struct {
 	// the contraindication filter and the equipment check, the
 	// same exemption the DAG applies.
 	ExplicitProgram bool
+	// ExplicitPinIDs are the explicit program's pinned exercise
+	// IDs (cycle 067): the gate verifies each one is present in
+	// the work program, the same presence check the soft pins
+	// have. Empty outside an explicit program.
+	ExplicitPinIDs []string
 	// CardioWorkAllowed is the chosen methodology's knowledge
 	// record speaking: cardio-pattern work stations are admitted
 	// work there. Absent, an unpinned cardio station in the work
@@ -563,7 +568,7 @@ func DeterministicGate(in JudgeInput) GateResult {
 	// enforces both, so a miss here is a post-DAG loss; it
 	// routes to correction instead of serving a session whose
 	// copy claims work it does not contain. An explicit
-	// program carries its own movements and is exempt.
+	// program's own movements are checked below (cycle 067).
 	if !in.ExplicitProgram {
 		// a pin that already lost on the record (hard floor with
 		// substitution, higher-rank ban) is absent by design and
@@ -627,6 +632,43 @@ func DeterministicGate(in JudgeInput) GateResult {
 					"pin presence: opener %s does not open the work program alone at %d minutes",
 					exerciseID, seconds/60))
 			}
+		}
+	}
+	// Explicit pin presence (cycle 067): every movement of the
+	// requested program is in the finished work program, the
+	// same form as the soft-pin presence check above. The DAG
+	// restores a dropped pin, so a miss here is a post-DAG loss
+	// or a recorded refusal; it routes to correction instead of
+	// serving half the requested schema. The avoid-list is the
+	// only exception, as in the selection: a pin whose survival
+	// refusal records the avoid-list is absent by design.
+	if in.ExplicitProgram && len(in.ExplicitPinIDs) > 0 {
+		avoidRefused := make(map[string]bool)
+		for _, record := range in.Conflicts {
+			if record.Opponent == "load" && record.Winner == "load" &&
+				record.ExerciseID != "" &&
+				strings.Contains(record.Reason, "avoid-listed exercise") {
+				avoidRefused[record.ExerciseID] = true
+			}
+		}
+		programmed := make(map[string]bool)
+		for _, routine := range in.Training.Routines {
+			if routine.Type != "work" {
+				continue
+			}
+			for _, block := range routine.Blocks {
+				for _, activity := range block.Activities {
+					programmed[activity.ExerciseID] = true
+				}
+			}
+		}
+		for _, exerciseID := range in.ExplicitPinIDs {
+			if programmed[exerciseID] || avoidRefused[exerciseID] {
+				continue
+			}
+			violate(fmt.Sprintf(
+				"pin presence: explicitly asked exercise %s (explicit program) is absent from the work program",
+				exerciseID))
 		}
 	}
 	// Prompt constraints (cycle 052): exact asks the gate
