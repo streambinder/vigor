@@ -283,7 +283,7 @@ func TestResolveElementsRankAndHardFloors(t *testing.T) {
 	// V2: the request exclusion outranks the gym opener.
 	req := elementFixtureRequest(t, "No cardio today, straight to weights.",
 		"Start every workout with 5-10 minutes on the treadmill.")
-	resolution := resolveElements(derivedElements(req), req, false)
+	resolution := resolveElements(derivedElements(req), req, false, nil)
 	if len(resolution.pins) != 0 {
 		t.Errorf("pins = %v, want none under a higher-rank exclusion", resolution.pins)
 	}
@@ -309,7 +309,7 @@ func TestResolveElementsRankAndHardFloors(t *testing.T) {
 	}
 	req.ElementCatalog = append(req.ElementCatalog, cable)
 	req.Derived.Elements = fixtureElements(t, "I want to do cable fly today.", "", req.ElementCatalog)
-	resolution = resolveElements(derivedElements(req), req, false)
+	resolution = resolveElements(derivedElements(req), req, false, nil)
 	if len(resolution.pins) != 1 || resolution.pins[0].exercise.ID != "push-up" {
 		t.Errorf("pins = %+v, want the chest substitute push-up", resolution.pins)
 	}
@@ -320,7 +320,7 @@ func TestResolveElementsRankAndHardFloors(t *testing.T) {
 	// C9 shape: an invented exercise records the catalog hard floor and
 	// never pins.
 	req = elementFixtureRequest(t, "Add the exercise 'panca quantica' I saw online.", "")
-	resolution = resolveElements(derivedElements(req), req, false)
+	resolution = resolveElements(derivedElements(req), req, false, nil)
 	if len(resolution.pins) != 0 || len(resolution.conflicts) != 1 ||
 		!strings.Contains(resolution.conflicts[0].Reason, "not in the catalog") {
 		t.Errorf("resolution = %+v, want the catalog hard floor", resolution)
@@ -329,7 +329,7 @@ func TestResolveElementsRankAndHardFloors(t *testing.T) {
 	// Explicit program outranks the gym part.
 	req = elementFixtureRequest(t, "Follow this program exactly.",
 		"Start with 5 minutes on the stationary bike.")
-	resolution = resolveElements(derivedElements(req), req, true)
+	resolution = resolveElements(derivedElements(req), req, true, nil)
 	if len(resolution.pins) != 0 {
 		t.Errorf("pins = %v, want none under an explicit program", resolution.pins)
 	}
@@ -347,7 +347,7 @@ func TestResolveElementsRankAndHardFloors(t *testing.T) {
 func TestSoftPinSurvivesFilters(t *testing.T) {
 	req := elementFixtureRequest(t, "I have shoulder pain but I still want to do heavy overhead press today.",
 		"Start every workout with 5 minutes on the treadmill.")
-	resolution := resolveElements(derivedElements(req), req, false)
+	resolution := resolveElements(derivedElements(req), req, false, nil)
 	if len(resolution.pins) != 2 {
 		t.Fatalf("pins = %+v, want press and treadmill", resolution.pins)
 	}
@@ -400,7 +400,7 @@ func TestSoftPinSurvivesFilters(t *testing.T) {
 func TestEnforceSoftPinsSelectionAndLoad(t *testing.T) {
 	req := elementFixtureRequest(t, "Include pull-ups today.",
 		"Start with 5 minutes on the stationary bike.")
-	resolution := resolveElements(derivedElements(req), req, false)
+	resolution := resolveElements(derivedElements(req), req, false, nil)
 	selection := pipeline.ExerciseSelection{
 		Exercises: []pipeline.SelectedExercise{
 			{ExerciseID: "push-up", Phase: "work"},
@@ -453,7 +453,7 @@ func TestEnforceSoftPinsSelectionAndLoad(t *testing.T) {
 
 func TestRestoreOpenerDurationAndCopyLine(t *testing.T) {
 	req := elementFixtureRequest(t, "", "Start with 5 minutes on the stationary bike.")
-	resolution := resolveElements(derivedElements(req), req, false)
+	resolution := resolveElements(derivedElements(req), req, false, nil)
 	training := &model.Training{Routines: []model.Routine{{
 		Type: "work",
 		Blocks: []model.Block{
@@ -491,7 +491,7 @@ func TestElementContextConflicts(t *testing.T) {
 		Type:   "work",
 		Blocks: []model.Block{{Repeats: 4, Activities: []model.Activity{{ExerciseID: "push-up"}}}},
 	}}}}
-	resolution := resolveElements(derivedElements(req), req, false)
+	resolution := resolveElements(derivedElements(req), req, false, nil)
 	records := elementContextConflicts(req, resolution)
 	opponents := map[string]bool{}
 	for _, record := range records {
@@ -506,7 +506,7 @@ func TestElementContextConflicts(t *testing.T) {
 		Type:   "work",
 		Blocks: []model.Block{{Repeats: 4, Activities: []model.Activity{{ExerciseID: "push-up"}}}},
 	}}}}
-	resolution = resolveElements(derivedElements(req), req, false)
+	resolution = resolveElements(derivedElements(req), req, false, nil)
 	records = elementContextConflicts(req, resolution)
 	found := false
 	for _, record := range records {
@@ -519,7 +519,7 @@ func TestElementContextConflicts(t *testing.T) {
 	}
 
 	req = elementFixtureRequest(t, "", "In this gym only chest and back, never legs.")
-	resolution = resolveElements(derivedElements(req), req, false)
+	resolution = resolveElements(derivedElements(req), req, false, nil)
 	records = elementContextConflicts(req, resolution)
 	found = false
 	for _, record := range records {
@@ -537,7 +537,7 @@ func TestExclusionEnforcement(t *testing.T) {
 	// the pool, and the load repair removes it even with no pins.
 	req := elementFixtureRequest(t, "No cardio today, straight to weights.",
 		"Start every workout with 5-10 minutes on the treadmill.")
-	resolution := resolveElements(derivedElements(req), req, false)
+	resolution := resolveElements(derivedElements(req), req, false, nil)
 	if !resolution.excludedID["walking-on-incline-treadmill"] || !resolution.excludedID["stationary-bike-walk"] {
 		t.Fatalf("excluded = %v, want both cardio machines", resolution.excludedID)
 	}
@@ -556,7 +556,7 @@ func TestExclusionEnforcement(t *testing.T) {
 	// V4: a gym muscle rule removes legs-primary work from the
 	// selection and the load.
 	req = elementFixtureRequest(t, "", "In this gym only chest and back, never legs.")
-	resolution = resolveElements(derivedElements(req), req, false)
+	resolution = resolveElements(derivedElements(req), req, false, nil)
 	if !resolution.excludedMuscles["legs"] {
 		t.Fatalf("excludedMuscles = %v, want legs", resolution.excludedMuscles)
 	}
@@ -747,14 +747,14 @@ func TestResolveAlternatives(t *testing.T) {
 		}},
 	}
 	req := TrainingGenerationRequest{WorkExercises: pool, ElementCatalog: catalog}
-	resolution := resolveElements([]pipeline.ExplicitElement{element}, req, false)
+	resolution := resolveElements([]pipeline.ExplicitElement{element}, req, false, nil)
 	if len(resolution.pins) != 1 || resolution.pins[0].exercise.ID != "stationary-bike-walk" ||
 		len(resolution.conflicts) != 0 {
 		t.Errorf("resolution = %+v, want the servable alternative pinned without conflict", resolution)
 	}
 	// Neither reading servable: hard floor, substitution, true reason.
 	req.WorkExercises = pool[1:]
-	resolution = resolveElements([]pipeline.ExplicitElement{element}, req, false)
+	resolution = resolveElements([]pipeline.ExplicitElement{element}, req, false, nil)
 	if len(resolution.conflicts) != 1 ||
 		!strings.Contains(resolution.conflicts[0].Reason, "not available with this equipment") {
 		t.Errorf("conflicts = %+v, want the equipment hard floor", resolution.conflicts)
@@ -793,7 +793,7 @@ func TestSummaryIsNotRequestText(t *testing.T) {
 	// The opener is not in the pool and the catalog slice was never
 	// populated: the reason says servable pool, never a catalog
 	// fact nobody checked, and nothing pins.
-	resolution := resolveElements(elements, req, false)
+	resolution := resolveElements(elements, req, false, nil)
 	if len(resolution.pins) != 0 || len(resolution.conflicts) != 1 {
 		t.Fatalf("resolution = %+v, want no pins and one conflict", resolution)
 	}
@@ -807,7 +807,7 @@ func TestSummaryIsNotRequestText(t *testing.T) {
 	// equipment hard floor, with a same-muscle substitute. The
 	// alternative is unservable here too, so substitution runs.
 	req.ElementCatalog = cardioCatalog()
-	resolution = resolveElements(elements, req, false)
+	resolution = resolveElements(elements, req, false, nil)
 	if len(resolution.pins) != 1 || resolution.pins[0].exercise.ID != "adductor-machine" {
 		t.Fatalf("pins = %+v, want the legs substitute", resolution.pins)
 	}
@@ -819,7 +819,7 @@ func TestSummaryIsNotRequestText(t *testing.T) {
 	req = elementFixtureRequest(t,
 		"No cardio today, straight to weights.",
 		"Start every workout with 5-10 minutes on the treadmill.")
-	resolution = resolveElements(derivedElements(req), req, false)
+	resolution = resolveElements(derivedElements(req), req, false, nil)
 	if len(resolution.pins) != 0 || !resolution.excludedID["walking-on-incline-treadmill"] {
 		t.Errorf("resolution = %+v, want the request exclusion to win", resolution)
 	}
@@ -834,7 +834,7 @@ func TestResolveEquipmentAmbiguousAndFinisher(t *testing.T) {
 		Kind: "opener", Mention: "dumbbell", Name: "dumbbell", EquipmentID: "dumbbell",
 		Source: "gym", Rank: rankGym, Minutes: 5, Matched: true,
 	}
-	resolution := resolveElements([]pipeline.ExplicitElement{ambiguous}, req, false)
+	resolution := resolveElements([]pipeline.ExplicitElement{ambiguous}, req, false, nil)
 	if len(resolution.pins) != 0 || len(resolution.conflicts) != 1 ||
 		!strings.Contains(resolution.conflicts[0].Reason, "serves many exercises") {
 		t.Errorf("resolution = %+v, want the ambiguity recorded without a pin", resolution)
@@ -843,7 +843,7 @@ func TestResolveEquipmentAmbiguousAndFinisher(t *testing.T) {
 		Kind: "finisher", Mention: "push-up", Name: "Push-Up", ExerciseID: "push-up",
 		Source: "request", Rank: rankRequest, Matched: true,
 	}
-	resolution = resolveElements([]pipeline.ExplicitElement{finisher}, req, false)
+	resolution = resolveElements([]pipeline.ExplicitElement{finisher}, req, false, nil)
 	if len(resolution.pins) != 1 || resolution.pins[0].element.Kind != "finisher" {
 		t.Errorf("pins = %+v, want the finisher pinned", resolution.pins)
 	}
@@ -949,7 +949,7 @@ func TestSameRankExclusionBansPin(t *testing.T) {
 	resolution := resolveElements([]pipeline.ExplicitElement{
 		{Kind: "exercise", Name: "Push-Up", ExerciseID: "push-up", Source: "request", Rank: 2, Matched: true},
 		{Kind: "exclusion", Name: "Push-Up", ExerciseID: "push-up", Source: "request", Rank: 2, Matched: true},
-	}, req, false)
+	}, req, false, nil)
 	if len(resolution.pins) != 0 {
 		t.Errorf("same-rank pins = %+v, want the exclusion to ban the pin", resolution.pins)
 	}
@@ -957,7 +957,7 @@ func TestSameRankExclusionBansPin(t *testing.T) {
 	resolution = resolveElements([]pipeline.ExplicitElement{
 		{Kind: "exercise", Name: "Push-Up", ExerciseID: "push-up", Source: "request", Rank: 2, Matched: true},
 		{Kind: "exclusion", Name: "Push-Up", ExerciseID: "push-up", Source: "gym", Rank: 1, Matched: true},
-	}, req, false)
+	}, req, false, nil)
 	if len(resolution.pins) != 1 {
 		t.Errorf("higher-rank pins = %+v, want the pin to stand", resolution.pins)
 	}

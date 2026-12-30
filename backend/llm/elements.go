@@ -37,10 +37,15 @@ const (
 )
 
 // softPin is a resolved exercise element: the element plus the pool
-// exercise it pins.
+// exercise it pins. elementIndex is the source element's position
+// in the resolution element list: resolution may rewrite the pin
+// kind (a substitute, a demoted opener), and the recorded element
+// binds its pinned identity by index, never by matching fields
+// across that rewrite (cycle 059).
 type softPin struct {
-	element  pipeline.ExplicitElement
-	exercise model.Exercise
+	element      pipeline.ExplicitElement
+	exercise     model.Exercise
+	elementIndex int
 }
 
 // unchosenAlternative is one reading of an "a or b" element that
@@ -236,8 +241,13 @@ func exclusionBans(element pipeline.ExplicitElement, ex model.Exercise) bool {
 // are recorded as unchosen alternatives, never as conflicts, so
 // selection, compensation, coverage and the judge all see that
 // the element asked for one reading, not for every reading.
-// Every loss records its conflict.
-func resolveElements(elements []pipeline.ExplicitElement, req TrainingGenerationRequest, explicitProgram bool) elementResolution {
+// Every loss records its conflict. contraindicatedPatterns are
+// the patterns the constraint node extracted: a substitute the
+// code chooses never matches one (cycle 059), because the
+// soft-pin precedence over the contraindication filter protects
+// an exercise the prompt named, not a stand-in resolution picked.
+// A directly named servable pin keeps that precedence unchanged.
+func resolveElements(elements []pipeline.ExplicitElement, req TrainingGenerationRequest, explicitProgram bool, contraindicatedPatterns []string) elementResolution {
 	resolution := elementResolution{
 		elements: elements, excludedID: make(map[string]bool),
 		excludedMuscles: make(map[string]bool),
@@ -281,7 +291,7 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 	openerRank := 0
 	openerExerciseID := ""
 	absorbedOpeners := make(map[string]bool)
-	for _, element := range elements {
+	for elementIndex, element := range elements {
 		if element.Kind != "opener" && element.Kind != "exercise" && element.Kind != "finisher" {
 			continue
 		}
@@ -412,6 +422,7 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 			opponent := "catalog"
 			var substitute model.Exercise
 			found := false
+			blockedByContraindication := false
 			if anyMatched {
 				reason = "not in the servable pool, blocked by the hard floor"
 				opponent = "equipment"
@@ -421,12 +432,15 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 						continue
 					}
 					reason = "not available with this equipment, blocked by the hard floor"
-					substitute, found = substitutionFor(catalogExercise, req.WorkExercises, pinned)
+					substitute, found, blockedByContraindication = substitutionFor(
+						catalogExercise, req.WorkExercises, pinned, contraindicatedPatterns)
 					break
 				}
 			}
 			if found {
 				reason += "; substituted with " + substitute.Name
+			} else if blockedByContraindication {
+				reason += "; no safe substitute under the contraindicated patterns"
 			}
 			resolution.conflicts = append(resolution.conflicts, pipeline.ConflictRecord{
 				Element: element.Name, Kind: element.Kind, Source: element.Source,
@@ -439,7 +453,9 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 				sub.Kind = "exercise"
 				sub.Name = substitute.Name
 				sub.ExerciseID = substitute.ID
-				resolution.pins = append(resolution.pins, softPin{element: sub, exercise: substitute})
+				resolution.pins = append(resolution.pins, softPin{
+					element: sub, exercise: substitute, elementIndex: elementIndex,
+				})
 			}
 			continue
 		}
@@ -521,7 +537,9 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 			}
 		}
 		pinned[exercise.ID] = true
-		resolution.pins = append(resolution.pins, softPin{element: element, exercise: exercise})
+		resolution.pins = append(resolution.pins, softPin{
+			element: element, exercise: exercise, elementIndex: elementIndex,
+		})
 	}
 	// an unchosen reading a separate explicit element pinned is
 	// chosen after all, by that element: the separate ask
@@ -545,31 +563,39 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 		resolution.unchosen = kept
 	}
 	// the resolved element list carries the exercise IDs the pins
-	// bound, so the trajectory reads element -> exercise directly.
+	// bound, so the trajectory reads element -> exercise directly
+	// and the gate reads the same pin set the DAG enforced. The
+	// binding is by source index: a substitute or demoted pin
+	// carries a rewritten kind, and matching mention, source and
+	// kind across that rewrite lost the identity (cycle 059).
 	for i := range resolution.elements {
 		if absorbedOpeners[resolution.elements[i].Source+":"+resolution.elements[i].Mention] {
 			// absorbed by the higher-rank opener choice: no
 			// pin identity survives for the gate to demand.
 			resolution.elements[i].ExerciseID = ""
 		}
-		for _, pin := range resolution.pins {
-			if resolution.elements[i].Mention == pin.element.Mention &&
-				resolution.elements[i].Source == pin.element.Source &&
-				resolution.elements[i].Kind == pin.element.Kind {
-				resolution.elements[i].ExerciseID = pin.exercise.ID
-				resolution.elements[i].Name = pin.element.Name
-			}
+	}
+	for _, pin := range resolution.pins {
+		if pin.elementIndex < 0 || pin.elementIndex >= len(resolution.elements) {
+			continue
 		}
+		resolution.elements[pin.elementIndex].ExerciseID = pin.exercise.ID
+		resolution.elements[pin.elementIndex].Name = pin.element.Name
 	}
 	return resolution
 }
 
 // substitutionFor picks the closest servable substitute for an
 // exercise the pool cannot serve: same primary muscle first, same
-// movement pattern preferred, never an already pinned exercise.
-func substitutionFor(wanted model.Exercise, pool []model.Exercise, pinned map[string]bool) (model.Exercise, bool) {
+// movement pattern preferred, never an already pinned exercise,
+// and never an exercise matching a contraindicated pattern
+// (cycle 059): the substitute is code-chosen, so it earns no
+// soft-pin override. blocked reports that a contraindicated
+// candidate was otherwise eligible, so the hard-floor record can
+// name the contraindication when no safe substitute stands.
+func substitutionFor(wanted model.Exercise, pool []model.Exercise, pinned map[string]bool, contraindicatedPatterns []string) (substitute model.Exercise, found, blocked bool) {
 	if len(wanted.PrimaryMuscles) == 0 && len(wanted.Muscles) == 0 {
-		return model.Exercise{}, false
+		return model.Exercise{}, false, false
 	}
 	primary := make(map[string]bool)
 	for _, muscle := range wanted.PrimaryMuscles {
@@ -599,9 +625,13 @@ func substitutionFor(wanted model.Exercise, pool []model.Exercise, pinned map[st
 		if !sharesMuscle {
 			continue
 		}
+		if matchesContraindicatedPattern(ex, contraindicatedPatterns) {
+			blocked = true
+			continue
+		}
 		for _, pattern := range ex.MovementPattern {
 			if patterns[pattern] {
-				return ex, true
+				return ex, true, blocked
 			}
 		}
 		if fallback == nil {
@@ -609,9 +639,9 @@ func substitutionFor(wanted model.Exercise, pool []model.Exercise, pinned map[st
 		}
 	}
 	if fallback != nil {
-		return *fallback, true
+		return *fallback, true, blocked
 	}
-	return model.Exercise{}, false
+	return model.Exercise{}, false, blocked
 }
 
 // elementPromptNote renders the explicit elements for the selection

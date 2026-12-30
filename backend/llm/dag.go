@@ -375,7 +375,14 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		req.UserPrompt += "Gym prompt (standing instruction for this gym, lower rank than today's request): " + req.GymPrompt
 	}
 	elements := derivedElements(req)
-	resolution := resolveElements(elements, req, explicitProgram)
+	// a code-chosen substitute never matches a contraindicated
+	// pattern (cycle 059); an explicit program is literal and
+	// resolves without patterns, as its selection does.
+	resolutionPatterns := constraintResult.ContraindicatedPatterns
+	if explicitProgram {
+		resolutionPatterns = nil
+	}
+	resolution := resolveElements(elements, req, explicitProgram, resolutionPatterns)
 	// structured prompt constraints (cycle 052): subset scope
 	// and numeric caps the derivation extracted. An explicit
 	// program is literal and exempt.
