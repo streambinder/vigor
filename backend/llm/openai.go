@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/openai/openai-go/v3"
@@ -27,22 +28,63 @@ func init() {
 	// model endpoint: one OpenAI-compatible host and one model.
 	// an empty endpoint registers no provider for this stage.
 	if endpoint := os.Getenv("OPENAI_ENDPOINT"); endpoint != "" {
-		reasoningProviders = append(reasoningProviders, &OpenAI{
-			provider: "openai",
-			model:    os.Getenv("OPENAI_MODEL"),
-			client:   openAIClient(endpoint, openAIAPIKey()),
-		})
+		reasoningProviders = append(reasoningProviders, NewOpenAIProvider(ProviderConfig{
+			Endpoint: endpoint,
+			Model:    os.Getenv("OPENAI_MODEL"),
+			Token:    os.Getenv("OPENAI_TOKEN"),
+		}))
 	}
 }
 
-// openAIAPIKey returns the token for the generic OpenAI tiers, or the
-// placeholder the client expects when no token is set. The value is a
-// secret: it is never logged.
-func openAIAPIKey() string {
-	if token := os.Getenv("OPENAI_TOKEN"); token != "" {
-		return token
+// ProviderConfig configures one OpenAI-compatible provider
+// outside the reasoning pool. Endpoint is the host root; the
+// client appends the API version path. An empty Model omits
+// the model field and lets the upstream resolve the single
+// model of the token. An empty Token sends the placeholder
+// the client expects when no token is set.
+type ProviderConfig struct {
+	Endpoint string
+	Model    string
+	Token    string
+}
+
+// NewOpenAIProvider returns a provider for the given
+// configuration. It registers nothing in the reasoning pool:
+// the caller owns the provider and its isolation, which the
+// endpoint, model and token configuration carries.
+func NewOpenAIProvider(cfg ProviderConfig) *OpenAI {
+	token := cfg.Token
+	if token == "" {
+		token = "NO_KEY"
 	}
-	return "NO_KEY"
+	return &OpenAI{
+		provider: "openai",
+		model:    cfg.Model,
+		client:   openAIClient(strings.TrimSuffix(cfg.Endpoint, "/"), token),
+	}
+}
+
+// QueryOptions carries the per-call knobs of one single
+// query. Timeout bounds each surface attempt; the caller
+// sets it explicitly.
+type QueryOptions struct {
+	Temperature float64
+	MaxTokens   int
+	Timeout     time.Duration
+}
+
+// Query runs one single inference query with no
+// conversation: Responses with store:false is the primary
+// surface and any Responses error degrades the same query
+// to chat completions, exactly as a pool query outside a
+// generation behaves.
+func (llm *OpenAI) Query(ctx context.Context, prompt model.LLMPrompt, opts QueryOptions) (model.LLMStep, error) {
+	return llm.query(prompt, queryOpts{
+		ctx:         ctx,
+		temperature: opts.Temperature,
+		maxTokens:   opts.MaxTokens,
+		timeout:     opts.Timeout,
+	})
 }
 
 func openAIClient(host, apiKey string) openai.Client {

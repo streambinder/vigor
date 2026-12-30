@@ -217,33 +217,57 @@ func TestConfigFromEnv(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if cfg.Model != "vigor_actor" || NewLimen(cfg).Name() != "limen:vigor_actor" {
-		t.Errorf("cfg/name: %+v %q", cfg, NewLimen(cfg).Name())
+	if cfg.Model != "vigor_actor" || NewProvider(cfg).Name() != "provider:vigor_actor" {
+		t.Errorf("cfg/name: %+v %q", cfg, NewProvider(cfg).Name())
 	}
 }
 
-// chatServer replies with the given contents in order, repeating the last.
-func chatServer(t *testing.T, contents []string, calls *atomic.Int32) *httptest.Server {
+// responsesServer replies on the Responses surface with the
+// given contents in order, repeating the last. It records
+// every request input, so correction prompts stay checkable.
+func responsesServer(t *testing.T, contents []string, calls *atomic.Int32, inputs *[]string) *httptest.Server {
 	t.Helper()
 	return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != "/v1/chat/completions" {
+		if r.URL.Path != "/v1/responses" {
 			t.Errorf("path = %s", r.URL.Path)
 		}
 		if r.Header.Get("Authorization") != "Bearer secret" {
 			t.Errorf("authorization = %q", r.Header.Get("Authorization"))
 		}
-		var req chatRequest
+		var req struct {
+			Model           string  `json:"model"`
+			Instructions    string  `json:"instructions"`
+			Input           string  `json:"input"`
+			Store           *bool   `json:"store"`
+			Conversation    *string `json:"conversation"`
+			Temperature     float64 `json:"temperature"`
+			MaxOutputTokens int     `json:"max_output_tokens"`
+		}
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 			t.Errorf("decode request: %v", err)
 		}
-		if req.Model != "actor" || len(req.Messages) < 2 {
+		if req.Model != "actor" || req.Instructions == "" || req.Input == "" {
 			t.Errorf("request: %+v", req)
+		}
+		if req.Store == nil || *req.Store || req.Conversation != nil {
+			t.Errorf("single query store/conversation: %+v", req)
+		}
+		if req.Temperature != 0.8 || req.MaxOutputTokens != 4000 {
+			t.Errorf("temperature/max_output_tokens = %v/%d, want 0.8/4000",
+				req.Temperature, req.MaxOutputTokens)
+		}
+		if inputs != nil {
+			*inputs = append(*inputs, req.Input)
 		}
 		n := int(calls.Add(1)) - 1
 		if n >= len(contents) {
 			n = len(contents) - 1
 		}
-		fmt.Fprintf(w, `{"choices":[{"message":{"role":"assistant","content":%s}}]}`,
+		w.Header().Set("Content-Type", "application/json")
+		fmt.Fprintf(w, `{"id":"resp_1","object":"response","created_at":0,"status":"completed","model":"actor",`+
+			`"output":[{"type":"message","id":"msg_1","role":"assistant","status":"completed",`+
+			`"content":[{"type":"output_text","text":%s,"annotations":[]}]}],`+
+			`"usage":{"input_tokens":10,"output_tokens":20,"total_tokens":30}}`,
 			mustJSON(t, contents[n]))
 	}))
 }
@@ -266,15 +290,15 @@ func planJSON(t *testing.T) string {
 	return string(raw)
 }
 
-func TestLimenPlanWeek(t *testing.T) {
+func TestProviderPlanWeek(t *testing.T) {
 	p := profile(t, "young-novice")
 	req := Request{Profile: p, WeekStart: "2027-01-04"}
 
 	var calls atomic.Int32
-	srv := chatServer(t, []string{"```json\n" + planJSON(t) + "\n```"}, &calls)
+	srv := responsesServer(t, []string{"```json\n" + planJSON(t) + "\n```"}, &calls, nil)
 	defer srv.Close()
-	limen := NewLimen(LimenConfig{Endpoint: srv.URL + "/", Model: "actor", Token: "secret"})
-	plan, err := limen.PlanWeek(context.Background(), req)
+	provider := NewProvider(Config{Endpoint: srv.URL + "/", Model: "actor", Token: "secret"})
+	plan, err := provider.PlanWeek(context.Background(), req)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -283,13 +307,14 @@ func TestLimenPlanWeek(t *testing.T) {
 	}
 }
 
-func TestLimenCorrectionThenSuccess(t *testing.T) {
+func TestProviderCorrectionThenSuccess(t *testing.T) {
 	p := profile(t, "young-novice")
 	var calls atomic.Int32
-	srv := chatServer(t, []string{`{"days":[]}`, planJSON(t)}, &calls)
+	var inputs []string
+	srv := responsesServer(t, []string{`{"days":[]}`, planJSON(t)}, &calls, &inputs)
 	defer srv.Close()
-	limen := NewLimen(LimenConfig{Endpoint: srv.URL, Model: "actor", Token: "secret"})
-	plan, err := limen.PlanWeek(context.Background(),
+	provider := NewProvider(Config{Endpoint: srv.URL, Model: "actor", Token: "secret"})
+	plan, err := provider.PlanWeek(context.Background(),
 		Request{Profile: p, WeekStart: "2027-01-04"})
 	if err != nil {
 		t.Fatal(err)
@@ -297,15 +322,22 @@ func TestLimenCorrectionThenSuccess(t *testing.T) {
 	if len(plan.Days) != 7 || calls.Load() != 2 {
 		t.Errorf("plan/calls: %d days, %d calls", len(plan.Days), calls.Load())
 	}
+	// The stateless correction carries the original prompt,
+	// the invalid reply and the named schema error.
+	if len(inputs) != 2 || !strings.Contains(inputs[1], "Plan the week starting 2027-01-04") ||
+		!strings.Contains(inputs[1], `{"days":[]}`) ||
+		!strings.Contains(inputs[1], "week plan has 0 days") {
+		t.Errorf("correction input: %q", inputs)
+	}
 }
 
-func TestLimenFailsLoudAfterCorrections(t *testing.T) {
+func TestProviderFailsLoudAfterCorrections(t *testing.T) {
 	p := profile(t, "young-novice")
 	var calls atomic.Int32
-	srv := chatServer(t, []string{"not json at all"}, &calls)
+	srv := responsesServer(t, []string{"not json at all"}, &calls, nil)
 	defer srv.Close()
-	limen := NewLimen(LimenConfig{Endpoint: srv.URL, Model: "actor", Token: "secret"})
-	_, err := limen.PlanWeek(context.Background(),
+	provider := NewProvider(Config{Endpoint: srv.URL, Model: "actor", Token: "secret"})
+	_, err := provider.PlanWeek(context.Background(),
 		Request{Profile: p, WeekStart: "2027-01-04"})
 	if err == nil || !strings.Contains(err.Error(), "2 correction attempts") {
 		t.Fatalf("err = %v", err)
@@ -315,18 +347,22 @@ func TestLimenFailsLoudAfterCorrections(t *testing.T) {
 	}
 }
 
-func TestLimenTransportErrors(t *testing.T) {
+func TestProviderTransportErrors(t *testing.T) {
 	p := profile(t, "young-novice")
 	req := Request{Profile: p, WeekStart: "2027-01-04"}
 
+	// A status error on both surfaces fails loud with the
+	// status. The handler answers every route, so the
+	// Responses attempt and the completions fallback both
+	// fail.
 	status := httptest.NewServer(http.HandlerFunc(
 		func(w http.ResponseWriter, _ *http.Request) {
-			http.Error(w, "boom", http.StatusInternalServerError)
+			http.Error(w, "boom", http.StatusBadRequest)
 		}))
 	defer status.Close()
-	limen := NewLimen(LimenConfig{Endpoint: status.URL, Model: "actor", Token: "secret"})
-	if _, err := limen.PlanWeek(context.Background(), req); err == nil ||
-		!strings.Contains(err.Error(), "500") {
+	provider := NewProvider(Config{Endpoint: status.URL, Model: "actor", Token: "secret"})
+	if _, err := provider.PlanWeek(context.Background(), req); err == nil ||
+		!strings.Contains(err.Error(), "400") {
 		t.Errorf("status err = %v", err)
 	}
 
@@ -335,29 +371,32 @@ func TestLimenTransportErrors(t *testing.T) {
 			fmt.Fprint(w, "not json")
 		}))
 	defer garbage.Close()
-	limen = NewLimen(LimenConfig{Endpoint: garbage.URL, Model: "actor", Token: "secret"})
-	if _, err := limen.PlanWeek(context.Background(), req); err == nil {
+	provider = NewProvider(Config{Endpoint: garbage.URL, Model: "actor", Token: "secret"})
+	if _, err := provider.PlanWeek(context.Background(), req); err == nil {
 		t.Error("garbage response accepted")
 	}
 
+	// No output on Responses degrades to completions, whose
+	// empty choices fail loud: the fallback inherits.
 	empty := httptest.NewServer(http.HandlerFunc(
 		func(w http.ResponseWriter, _ *http.Request) {
+			w.Header().Set("Content-Type", "application/json")
 			fmt.Fprint(w, `{"choices":[]}`)
 		}))
 	defer empty.Close()
-	limen = NewLimen(LimenConfig{Endpoint: empty.URL, Model: "actor", Token: "secret"})
-	if _, err := limen.PlanWeek(context.Background(), req); err == nil ||
+	provider = NewProvider(Config{Endpoint: empty.URL, Model: "actor", Token: "secret"})
+	if _, err := provider.PlanWeek(context.Background(), req); err == nil ||
 		!strings.Contains(err.Error(), "no choices") {
 		t.Errorf("empty err = %v", err)
 	}
 
 	// Unreachable endpoint and unparsable endpoint URL.
-	limen = NewLimen(LimenConfig{Endpoint: "http://127.0.0.1:1", Model: "actor", Token: "secret"})
-	if _, err := limen.PlanWeek(context.Background(), req); err == nil {
+	provider = NewProvider(Config{Endpoint: "http://127.0.0.1:1", Model: "actor", Token: "secret"})
+	if _, err := provider.PlanWeek(context.Background(), req); err == nil {
 		t.Error("unreachable endpoint accepted")
 	}
-	limen = NewLimen(LimenConfig{Endpoint: "://bad url", Model: "actor", Token: "secret"})
-	if _, err := limen.PlanWeek(context.Background(), req); err == nil {
+	provider = NewProvider(Config{Endpoint: "://bad url", Model: "actor", Token: "secret"})
+	if _, err := provider.PlanWeek(context.Background(), req); err == nil {
 		t.Error("bad endpoint URL accepted")
 	}
 }

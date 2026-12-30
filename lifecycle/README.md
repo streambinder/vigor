@@ -39,8 +39,15 @@ OPENAI_ENDPOINT=https://... OPENAI_MODEL=... OPENAI_TOKEN=... \
 LIFECYCLE_ACTOR_ENDPOINT=https://... \
 LIFECYCLE_ACTOR_MODEL=vigor_actor \
 LIFECYCLE_ACTOR_TOKEN=... \
-go run ./cmd/lifecycle -profile experienced-hypertrophy-posture -length 1m -seed 42
+go run ./cmd/lifecycle -profile experienced-hypertrophy-posture -length 1m -seed 42 -actor provider
 ```
+
+`-actor provider` is the default. The actor queries the
+backend provider client directly, one stateless single query
+per attempt, with no conversation, memory or tools. Its
+isolation is the `LIFECYCLE_ACTOR_*` configuration: a
+dedicated endpoint, volatile model and token, never the
+generation pool.
 
 The user database must be isolated. Fake-time partition
 maintenance drops partitions older than fake today minus the

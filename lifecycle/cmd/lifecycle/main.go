@@ -34,7 +34,7 @@ func run(args []string, out io.Writer) error {
 	seed := fs.Int64("seed", 1, "run seed")
 	startText := fs.String("start", "2027-01-04", "simulated start date YYYY-MM-DD")
 	outDir := fs.String("out", "", "run output directory (default lifecycle/runs/<profile>-<length>-<seed>)")
-	actorKind := fs.String("actor", "limen", "actor: limen or stub (stub is an explicit test double)")
+	actorKind := fs.String("actor", "provider", "actor: provider or stub (stub is an explicit test double)")
 	vigorKind := fs.String("vigor", "real", "adapter: real or fake (fake is an explicit test double)")
 	features := fs.String("features", filepath.Join("..", "knowledge", "features"), "knowledge features directory")
 	feedback := fs.String("feedback", engine.FeedbackBoth, "feedback variant: both, slider-only, or challenge-only")
@@ -51,16 +51,16 @@ func run(args []string, out io.Writer) error {
 	}
 	var act actor.Actor
 	switch *actorKind {
-	case "limen":
+	case "provider":
 		cfg, err := actor.ConfigFromEnv()
 		if err != nil {
 			return err
 		}
-		act = actor.NewLimen(cfg)
+		act = actor.NewProvider(cfg)
 	case "stub":
 		act = actor.NewStub(*seed)
 	default:
-		return fmt.Errorf("unknown actor %q: use limen or stub", *actorKind)
+		return fmt.Errorf("unknown actor %q: use provider or stub", *actorKind)
 	}
 	var adapter engine.Adapter
 	switch *vigorKind {
