@@ -667,10 +667,10 @@ func TestFinalizationNoticeFor(t *testing.T) {
 }
 
 // TestGenTrainingDAGResumeRestartsFromRankedNode arms the
-// partial restart: a loop-back attempt reuses the upstream node
-// results and re-runs only the restart node downstream. From
-// WRITE_COPY only the copy re-runs; from SELECT_EXERCISES the
-// selection, load and copy re-run and the layers above stand.
+// partial restart: a loop-back attempt reuses the upstream
+// decision-model precompute and re-runs the harness loop with
+// everything downstream of it (cycle 065), whatever node the
+// ranking named.
 func TestGenTrainingDAGResumeRestartsFromRankedNode(t *testing.T) {
 	installFakeDecisionClient(t, &fakeDecisionClient{answers: map[string]dm.Answer{
 		"muscle:quads": {Score: 2.0},
@@ -725,32 +725,29 @@ func TestGenTrainingDAGResumeRestartsFromRankedNode(t *testing.T) {
 		return progressed
 	}
 
-	progressed := run(pipeline.StepWriteCopy)
-	for _, step := range progressed {
-		if step != pipeline.StepWriteCopy && step != pipeline.StepStructure {
-			t.Errorf("restart from WRITE_COPY re-ran %s, want copy only", step)
-		}
-	}
-
-	progressed = run(pipeline.StepSelectExercises)
-	reran := make(map[pipeline.GenerationStep]bool, len(progressed))
-	for _, step := range progressed {
-		reran[step] = true
-	}
-	for _, want := range []pipeline.GenerationStep{
-		pipeline.StepSelectExercises, pipeline.StepProgramLoad, pipeline.StepWriteCopy,
+	for _, restart := range []pipeline.GenerationStep{
+		pipeline.StepWriteCopy, pipeline.StepSelectExercises, pipeline.StepHarnessLoop,
 	} {
-		if !reran[want] {
-			t.Errorf("restart from SELECT_EXERCISES did not re-run %s", want)
+		progressed := run(restart)
+		reran := make(map[pipeline.GenerationStep]bool, len(progressed))
+		for _, step := range progressed {
+			reran[step] = true
 		}
-	}
-	for _, reused := range []pipeline.GenerationStep{
-		pipeline.StepAnalyzeRecovery, pipeline.StepReviewHistory,
-		pipeline.StepCheckConstraints, pipeline.StepPickStrategy,
-		pipeline.StepTargetMuscles,
-	} {
-		if reran[reused] {
-			t.Errorf("restart from SELECT_EXERCISES re-ran upstream %s", reused)
+		for _, want := range []pipeline.GenerationStep{
+			pipeline.StepHarnessLoop, pipeline.StepSelectExercises,
+			pipeline.StepProgramLoad, pipeline.StepWriteCopy,
+		} {
+			if !reran[want] {
+				t.Errorf("restart from %s did not re-run %s", restart, want)
+			}
+		}
+		for _, reused := range []pipeline.GenerationStep{
+			pipeline.StepAnalyzeRecovery, pipeline.StepReviewHistory,
+			pipeline.StepCheckConstraints, pipeline.StepTargetMuscles,
+		} {
+			if reran[reused] {
+				t.Errorf("restart from %s re-ran upstream %s", restart, reused)
+			}
 		}
 	}
 }

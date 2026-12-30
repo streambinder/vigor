@@ -908,6 +908,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get generationStepTargetMuscles => 'Zielmuskeln werden bestimmt...';
 
   @override
+  String get generationStepHarnessLoop =>
+      'Die Sitzung wird zusammengestellt...';
+
+  @override
   String get editGym => 'Fitnessstudio Bearbeiten';
 
   @override
@@ -2332,6 +2336,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get generationNodeTargetMuscles => 'Muskelzielwahl';
+
+  @override
+  String get generationNodeHarnessLoop => 'Sitzungsplanung';
 
   @override
   String get generationNodeSelectExercises => 'Übungsauswahl';

@@ -263,13 +263,22 @@ func TestModifierFiltersCoverage(t *testing.T) {
 	if got := mergeSelectedExerciseEquipment(empty, []string{"x"}); len(got) != 1 {
 		t.Fatalf("merge empty = %v", got)
 	}
-	reordered := reorderRoutines([]model.Routine{
-		{Type: "work"}, {Type: "cooldown"}, {Type: "warmup"}, {Type: "work"}, {Type: "other"},
-	})
-	want := []string{"warmup", "work", "work", "other", "cooldown"}
-	for i, r := range reordered {
+	// routine reorder rides the shared finalization prepare runs
+	reordered := &model.Training{Name: "Fixture", Methodology: "strength", Routines: []model.Routine{
+		{Type: "work", Blocks: []model.Block{{Repeats: 1, Activities: []model.Activity{{ExerciseID: "squat", Reps: 8}}}}},
+		{Type: "cooldown", Blocks: []model.Block{{Repeats: 1, Activities: []model.Activity{{ExerciseID: "plank", Duration: 30}}}}},
+		{Type: "warmup", Blocks: []model.Block{{Repeats: 1, Activities: []model.Activity{{ExerciseID: "plank", Duration: 30}}}}},
+		{Type: "work", Blocks: []model.Block{{Repeats: 1, Activities: []model.Activity{{ExerciseID: "squat", Reps: 8}}}}},
+	}}
+	reorderCtx := validationTestContext()
+	reorderCtx.enforceDuration = false
+	if err := prepareGeneratedTraining(reordered, reorderCtx); err != nil {
+		t.Fatalf("prepare reorder: %v", err)
+	}
+	want := []string{"warmup", "work", "work", "cooldown"}
+	for i, r := range reordered.Routines {
 		if r.Type != want[i] {
-			t.Fatalf("reorderRoutines[%d] = %q, want %q", i, r.Type, want[i])
+			t.Fatalf("reordered routine[%d] = %q, want %q", i, r.Type, want[i])
 		}
 	}
 }

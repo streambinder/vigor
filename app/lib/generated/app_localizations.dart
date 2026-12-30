@@ -1746,6 +1746,12 @@ abstract class AppLocalizations {
   /// **'Targeting muscles...'**
   String get generationStepTargetMuscles;
 
+  /// No description provided for @generationStepHarnessLoop.
+  ///
+  /// In en, this message translates to:
+  /// **'Building your session...'**
+  String get generationStepHarnessLoop;
+
   /// No description provided for @editGym.
   ///
   /// In en, this message translates to:
@@ -4433,6 +4439,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'muscle targeting'**
   String get generationNodeTargetMuscles;
+
+  /// No description provided for @generationNodeHarnessLoop.
+  ///
+  /// In en, this message translates to:
+  /// **'session building'**
+  String get generationNodeHarnessLoop;
 
   /// No description provided for @generationNodeSelectExercises.
   ///

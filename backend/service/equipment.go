@@ -10,7 +10,7 @@ import (
 )
 
 // WeightModifier is auto-attached to activities with weight_kg > 0 and should not be user-facing
-const WeightModifier = "weight"
+const WeightModifier = model.WeightModifierID
 
 // EquipmentItem holds an equipment/modifier ID and whether it supports weight configuration.
 // Equipment entries also carry their localized names and

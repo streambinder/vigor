@@ -877,6 +877,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get generationStepTargetMuscles => '正在确定目标肌肉...';
 
   @override
+  String get generationStepHarnessLoop => '正在编排训练...';
+
+  @override
   String get editGym => '编辑健身房';
 
   @override
@@ -2261,6 +2264,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get generationNodeTargetMuscles => '目标肌肉确定';
+
+  @override
+  String get generationNodeHarnessLoop => '训练编排';
 
   @override
   String get generationNodeSelectExercises => '动作选择';

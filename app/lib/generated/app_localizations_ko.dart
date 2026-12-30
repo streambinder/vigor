@@ -878,6 +878,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get generationStepTargetMuscles => '목표 근육 결정 중...';
 
   @override
+  String get generationStepHarnessLoop => '세션 구성 중...';
+
+  @override
   String get editGym => '헬스장 수정';
 
   @override
@@ -2269,6 +2272,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get generationNodeTargetMuscles => '목표 근육 결정';
+
+  @override
+  String get generationNodeHarnessLoop => '세션 구성';
 
   @override
   String get generationNodeSelectExercises => '운동 선택';

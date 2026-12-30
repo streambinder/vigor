@@ -438,8 +438,8 @@ func TestGenerateTrainingFailurePersistsTrajectories(t *testing.T) {
 		if trajectory.TrainingID != nil {
 			t.Fatalf("failed trajectory has a training: %v", trajectory.TrainingID)
 		}
-		if !strings.Contains(trajectory.Error, "strategy") {
-			t.Fatalf("trajectory error = %q, want the strategy failure", trajectory.Error)
+		if !strings.Contains(trajectory.Error, "harness") && !strings.Contains(trajectory.Error, "targeting") {
+			t.Fatalf("trajectory error = %q, want the generation failure", trajectory.Error)
 		}
 		if len(trajectory.Steps) == 0 {
 			t.Fatal("failed trajectory must keep the steps the attempt ran")
@@ -768,18 +768,18 @@ func TestGenerateTrainingFinalizationNoticeAndRestart(t *testing.T) {
 	}
 	for i, notice := range notices {
 		if notice.Criterion != "conflict_mitigation" || notice.Severity != "blocker" ||
-			notice.RestartStep != "WRITE_COPY" ||
+			notice.RestartStep != "HARNESS_LOOP" ||
 			notice.Attempt != i+1 || notice.NextAttempt != i+2 {
-			t.Errorf("notice %d = %+v, want blocker conflict restarting from WRITE_COPY", i, notice)
+			t.Errorf("notice %d = %+v, want blocker conflict restarting from HARNESS_LOOP", i, notice)
 		}
 	}
 }
 
 // TestGenerateTrainingRestartRankingFailureServesBest arms the
-// no-fallback rule at the service layer: when the restart
-// ranking names no candidate node, the loop-back does not
-// restart from a node code picked instead; the best judged
-// attempt is served with the ranking failure in its residual.
+// harness loop-back (cycle 065): a judge-blocked standard
+// attempt re-runs the loop with the precompute standing, no
+// restart ranking runs, and the best judged attempt is served
+// at the cap with its residual.
 func TestGenerateTrainingRestartRankingFailureServesBest(t *testing.T) {
 	useFakeDB(t)
 	useFakeKnowledge(t)
@@ -789,21 +789,21 @@ func TestGenerateTrainingRestartRankingFailureServesBest(t *testing.T) {
 		"STUBJUDGE:block STUBRESTART:fail a gentle strength session", nil, false, "", nil, nil, nil, "", nil, false, false,
 		[]byte("raw request"), time.UTC, countAttempts(&attempts))
 	if err != nil {
-		t.Fatalf("GenerateTraining ranking failure: %v", err)
+		t.Fatalf("GenerateTraining loop-back: %v", err)
 	}
-	if attempts.Load() != 1 {
-		t.Errorf("attempts = %d, want 1: no loop-back without a ranking", attempts.Load())
+	if attempts.Load() != maxGenerationRetries+1 {
+		t.Errorf("attempts = %d, want %d loop attempts", attempts.Load(), maxGenerationRetries+1)
 	}
 	residual := judgeResidualNotes(training)
-	if !strings.Contains(residual, "restart ranking failed; best attempt served") {
-		t.Errorf("residual notes = %q, want the ranking failure recorded", residual)
+	if !strings.Contains(residual, "loop-back cap reached; best attempt served") {
+		t.Errorf("residual notes = %q, want the cap residual recorded", residual)
 	}
 }
 
-// TestGenerateTrainingGateNoticeAndRestart arms the gate
-// loop-back: the client notice names the deterministic gate as
-// the reason and the ranked node as the restart, once per
-// loop-back, and the cap still fails the generation closed.
+// TestGenerateTrainingGateNoticeAndRestart arms the harness
+// gate enforcement (cycle 065): a draft the deterministic gate
+// refuses never commits, so the generation fails loud inside
+// the loop instead of reaching finalization.
 func TestGenerateTrainingGateNoticeAndRestart(t *testing.T) {
 	useFakeDB(t)
 	useFakeKnowledgeBarbellOnly(t)
@@ -820,23 +820,15 @@ func TestGenerateTrainingGateNoticeAndRestart(t *testing.T) {
 	if err == nil || training != nil {
 		t.Fatalf("GenerateTraining gate failure = %v, %v; want fail-closed error", training, err)
 	}
-	if len(notices) != maxGenerationRetries {
-		t.Fatalf("notices = %d, want one per loop-back (%d)", len(notices), maxGenerationRetries)
-	}
-	for i, notice := range notices {
-		if notice.Criterion != "deterministic_gate" || notice.Severity != "blocker" ||
-			notice.ResponsibleStep != "DETERMINISTIC_GATE" ||
-			notice.RestartStep != "PROGRAM_LOAD" ||
-			notice.Attempt != i+1 || notice.NextAttempt != i+2 {
-			t.Errorf("notice %d = %+v, want the gate restarting from PROGRAM_LOAD", i, notice)
-		}
+	if len(notices) != 0 {
+		t.Fatalf("notices = %d, want none: validate refuses the draft before finalization", len(notices))
 	}
 }
 
 // TestGenerateTrainingGateRankingFailureFailsClosed arms the
-// no-fallback rule on the gate path: with no judged attempt to
-// serve and no ranking, the generation fails closed at once
-// instead of restarting from a node code picked instead.
+// fail-closed rule on the gate path: with no judged attempt to
+// serve, the generation fails instead of serving an ungated
+// session.
 func TestGenerateTrainingGateRankingFailureFailsClosed(t *testing.T) {
 	useFakeDB(t)
 	useFakeKnowledgeBarbellOnly(t)
@@ -849,10 +841,10 @@ func TestGenerateTrainingGateRankingFailureFailsClosed(t *testing.T) {
 	if err == nil || training != nil {
 		t.Fatalf("GenerateTraining gate ranking failure = %v, %v; want fail-closed error", training, err)
 	}
-	if !strings.Contains(err.Error(), "restart ranking") {
-		t.Errorf("err = %v, want the ranking failure", err)
+	if !strings.Contains(err.Error(), "malformed") {
+		t.Errorf("err = %v, want the malformed failure named", err)
 	}
-	if attempts.Load() != 1 {
-		t.Errorf("attempts = %d, want 1: no loop-back without a ranking", attempts.Load())
+	if attempts.Load() != 0 {
+		t.Errorf("attempts = %d, want 0 completed attempts", attempts.Load())
 	}
 }

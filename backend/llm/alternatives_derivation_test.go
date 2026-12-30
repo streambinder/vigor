@@ -367,7 +367,24 @@ func TestGenTrainingDAGAlternativeAndDeclaredGoalsRegression(t *testing.T) {
 	installFakeDecisionClient(t, fake)
 	base := dagLLM()
 	var prompts []string
-	installProviders(t, &fakeLLM{model: "dag-fake", handler: func(p model.LLMPrompt) (string, error) {
+	draft := harnessFixtureDraft()
+	draft.Selection.Exercises = append([]pipeline.SelectedExercise{
+		{ExerciseID: "machine-a", Phase: "work", Rationale: "opener"},
+	}, draft.Selection.Exercises...)
+	for i := range draft.Selection.Exercises {
+		if draft.Selection.Exercises[i].ExerciseID == "squat" {
+			draft.Selection.Exercises[i].ExerciseID = "leg-press"
+		}
+	}
+	draft.Load.Routines[1].Blocks[0].Activities[0].ExerciseID = "leg-press"
+	draft.Load.Routines[1].Blocks = append([]pipeline.ProgrammedBlock{
+		{Repeats: 1, Activities: []pipeline.ProgrammedActivity{
+			{ExerciseID: "machine-a", Duration: 600},
+		}},
+	}, draft.Load.Routines[1].Blocks...)
+	installProviders(t, &fakeLLM{model: "dag-fake", toolDraft: &draft, onToolPrompt: func(system, user string) {
+		prompts = append(prompts, system+"\n"+user)
+	}, handler: func(p model.LLMPrompt) (string, error) {
 		prompts = append(prompts, p.System+"\n"+p.User)
 		return base.handler(p)
 	}})
@@ -376,7 +393,7 @@ func TestGenTrainingDAGAlternativeAndDeclaredGoalsRegression(t *testing.T) {
 	req.Goals = []model.Goal{{ID: "hypertrophy"}, {ID: "posture"}}
 	req.WorkExercises = append(alternativeFixturePool(), req.WorkExercises...)
 	req.ElementCatalog = req.WorkExercises
-	req.EquipmentIDs = []string{"machine-a", "machine-b", "leg-press"}
+	req.EquipmentIDs = []string{"machine-a", "machine-b", "leg-press", "barbell"}
 	req.Type = "machines_cables"
 	req.GymPrompt = "open every session here with ten minutes on machine a or machine b"
 	summary := "Goals: fat-loss. Equipment: machine-a, machine-b" +

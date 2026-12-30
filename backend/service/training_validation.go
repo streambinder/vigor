@@ -1,8 +1,8 @@
 package service
 
 import (
-	"strings"
-
+	"github.com/streambinder/vigor/llm"
+	"github.com/streambinder/vigor/llm/pipeline"
 	"github.com/streambinder/vigor/model"
 )
 
@@ -41,83 +41,71 @@ type generatedValidationContext struct {
 	// maxBlockRepeats is the repeat maximum the methodology
 	// declares (cycle 041). Zero declares no maximum.
 	maxBlockRepeats int
+	// openerMinutes and pinIDs carry the explicit-element pins
+	// the recorded steps declare: the opener the duration
+	// scaler must protect and restore, and every pin the
+	// rebalance must not move. A refine declares none and
+	// keeps its current behavior.
+	openerMinutes map[string]int
+	pinIDs        map[string]bool
+}
+
+// openerAndPinIDs extracts the opener protection and the soft
+// pin set from the explicit elements a generation recorded:
+// opener elements carry the asked minutes, exercise and
+// finisher elements are pins the rebalance leaves alone. The
+// same exercise asked at two ranks keeps the higher-rank
+// opener minutes, as the gate reads them.
+func openerAndPinIDs(elements []pipeline.ExplicitElement) (map[string]int, map[string]bool) {
+	openerMinutes := make(map[string]int)
+	openerRank := make(map[string]int)
+	pinIDs := make(map[string]bool)
+	for _, element := range elements {
+		if element.ExerciseID == "" {
+			continue
+		}
+		switch element.Kind {
+		case "opener":
+			pinIDs[element.ExerciseID] = true
+			if rank, known := openerRank[element.ExerciseID]; !known || element.Rank > rank {
+				openerRank[element.ExerciseID] = element.Rank
+				openerMinutes[element.ExerciseID] = element.Minutes
+			}
+		case "exercise", "finisher":
+			pinIDs[element.ExerciseID] = true
+		}
+	}
+	return openerMinutes, pinIDs
 }
 
 // prepareGeneratedTraining normalizes a generated training and validates
-// it deterministically: modifier IDs are canonicalized, the weight
-// modifier is auto-attached, reps/duration are purged per the methodology
-// mode, routines are reordered, and the duration policy is applied. It
-// returns the validation error, if any.
+// it deterministically. The normalization is the shared
+// finalization the harness validate tool and production already
+// ran (cycle 065), so preparing a finalized artifact is
+// idempotent and never moves repeats or the opener a second
+// time. It returns the validation error, if any.
 func prepareGeneratedTraining(training *model.Training, ctx generatedValidationContext) error {
-	// normalize modifier IDs from LLM output (e.g. "weighted_vest" -> "weighted vest")
-	for i := range training.Routines {
-		for j := range training.Routines[i].Blocks {
-			for k := range training.Routines[i].Blocks[j].Activities {
-				a := &training.Routines[i].Blocks[j].Activities[k]
-				for m := range a.Modifiers {
-					a.Modifiers[m] = strings.ToLower(strings.ReplaceAll(strings.ReplaceAll(a.Modifiers[m], "_", " "), "-", " "))
-				}
-			}
-		}
-	}
-
-	// auto-attach weight modifier to activities with weight_kg > 0 and no existing weighted modifier
-	for i := range training.Routines {
-		for j := range training.Routines[i].Blocks {
-			for k := range training.Routines[i].Blocks[j].Activities {
-				a := &training.Routines[i].Blocks[j].Activities[k]
-				if a.WeightKg <= 0 {
-					continue
-				}
-				hasWeighted := false
-				for _, mod := range a.Modifiers {
-					if ctx.weightedModifierIDs[mod] {
-						hasWeighted = true
-						break
-					}
-				}
-				if !hasWeighted {
-					a.Modifiers = append(a.Modifiers, WeightModifier)
-				}
-			}
-		}
-	}
-
-	training.RestStepSeconds = ctx.restStepSeconds
-	training.MaxBlockRepeats = ctx.maxBlockRepeats
-	training.QuantizeRests()
-	training.PurgeRepsDuration(ctx.durationBased)
-
-	if ctx.stripNonWork {
-		workOnly := training.Routines[:0]
-		for _, r := range training.Routines {
-			if r.Type == "work" {
-				workOnly = append(workOnly, r)
-			}
-		}
-		training.Routines = workOnly
-	}
-
-	training.Routines = reorderRoutines(training.Routines)
-
-	// structural validation only — muscle coverage is owned by the strategy node, not the validator
-	validationErr := training.Validate(ctx.validExerciseIDs, ctx.exerciseModes, ctx.validModifierIDs, ctx.validRoutineTypes, ctx.weightedModifierIDs, ctx.weightedExerciseIDs, ctx.requireWarmupCooldown)
-
-	// the stored session length always mirrors the generated program; the
-	// requested duration additionally scales repeats and enforces the
-	// duration match band, unless the program itself sets the length.
-	// An AMRAP program is the exception: its length is a time cap, not
-	// a sum of activities, so the requested duration is the only
-	// deterministic cap even when the program sets the round scheme —
-	// SetDuration for amrap only writes that cap and never scales
-	// repeats, so the program structure survives untouched.
-	training.Duration = training.CalculateDuration()
+	validationErr := llm.FinalizeTrainingArtifact(training, llm.FinalizeArtifactOptions{
+		RestStepSeconds:     ctx.restStepSeconds,
+		MaxBlockRepeats:     ctx.maxBlockRepeats,
+		DurationBased:       ctx.durationBased,
+		StripNonWork:        ctx.stripNonWork,
+		TargetMinutes:       ctx.targetMinutes,
+		EnforceDuration:     ctx.enforceDuration,
+		AmrapCap:            true,
+		WeightedModifierIDs: ctx.weightedModifierIDs,
+		WeightModifier:      WeightModifier,
+		OpenerMinutes:       ctx.openerMinutes,
+		PinIDs:              ctx.pinIDs,
+		// structural validation only — muscle coverage is owned
+		// by the strategy node, not the validator. It runs
+		// after normalization and before scaling, as before.
+		Validate: func() error {
+			return training.Validate(ctx.validExerciseIDs, ctx.exerciseModes, ctx.validModifierIDs, ctx.validRoutineTypes, ctx.weightedModifierIDs, ctx.weightedExerciseIDs, ctx.requireWarmupCooldown)
+		},
+	})
 	if validationErr == nil && ctx.enforceDuration {
-		training.SetDuration(ctx.targetMinutes)
 		validationErr = training.ValidateDuration(ctx.targetMinutes)
-	} else if validationErr == nil && training.Methodology == "amrap" {
-		training.SetDuration(ctx.targetMinutes)
 	}
-
 	return validationErr
 }

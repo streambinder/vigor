@@ -23,13 +23,19 @@ const (
 	StepPickType         GenerationStep = "PICK_TYPE"
 	StepPickStrategy     GenerationStep = "PICK_STRATEGY"
 	StepTargetMuscles    GenerationStep = "TARGET_MUSCLES"
-	StepSelectExercises  GenerationStep = "SELECT_EXERCISES"
-	StepProgramLoad      GenerationStep = "PROGRAM_LOAD"
-	StepSelectPoses      GenerationStep = "SELECT_POSES"
-	StepProgramFlow      GenerationStep = "PROGRAM_FLOW"
-	StepWriteCopy        GenerationStep = "WRITE_COPY"
-	StepStructure        GenerationStep = "STRUCTURE"
-	StepRefineTraining   GenerationStep = "REFINE_TRAINING"
+	// StepHarnessLoop is the agentic tool loop of standard
+	// training generation (cycle 065): one model loop replacing
+	// the strategy, selection, load, and creative nodes. Its
+	// step carries the full tool trace; the draft parts ride
+	// the strategy, selection, load, and copy steps.
+	StepHarnessLoop     GenerationStep = "HARNESS_LOOP"
+	StepSelectExercises GenerationStep = "SELECT_EXERCISES"
+	StepProgramLoad     GenerationStep = "PROGRAM_LOAD"
+	StepSelectPoses     GenerationStep = "SELECT_POSES"
+	StepProgramFlow     GenerationStep = "PROGRAM_FLOW"
+	StepWriteCopy       GenerationStep = "WRITE_COPY"
+	StepStructure       GenerationStep = "STRUCTURE"
+	StepRefineTraining  GenerationStep = "REFINE_TRAINING"
 	// StepDeterministicGate and StepAdversarialJudge are the final
 	// adversarial step (cycle 023): the deterministic post-checks
 	// and the cross-family judge that runs behind them. They run
@@ -657,6 +663,7 @@ var NodeFactCaps = map[GenerationStep]int{
 	StepPickType:         2,
 	StepPickStrategy:     3,
 	StepTargetMuscles:    3,
+	StepHarnessLoop:      5,
 	StepSelectExercises:  5,
 	StepProgramLoad:      4,
 	StepSelectPoses:      4,

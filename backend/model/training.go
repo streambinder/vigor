@@ -16,6 +16,12 @@ import (
 
 const WeightActivityDurationPerRep = 4 // NSCA/ACSM controlled tempo (2-0-2-0)
 
+// WeightModifierID is the canonical modifier auto-attached to
+// activities with weight_kg > 0. It is not user-facing: the
+// generation surfaces strip it from the selectable modifiers
+// and finalization attaches it deterministically.
+const WeightModifierID = "weight"
+
 // The rest step is canonical knowledge data: each methodology
 // declares it in its knowledge record (MethodologyWork), and
 // the helpers below are the generic extraction logic that
