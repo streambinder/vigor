@@ -1,10 +1,10 @@
 {
   "name": "Latzugmaschine (einarmig weit)",
   "instructions": [
-    "Stelle die Sitzhöhe ein und positioniere dich an der Maschine mit deiner Brust gegen das Polster und deinen Füßen flach auf dem Boden.",
-    "Greife den Griff im Obergriff und strecke deinen Arm vollständig, wobei du deinen Ellenbogen leicht gebeugt hältst.",
-    "Ziehe den Griff nach unten und quer über deinen Körper zu deiner gegenüberliegenden Hüfte und spanne deinen Lat-Muskel unten in der Bewegung an.",
-    "Führe den Griff langsam in die Startposition zurück und strecke deinen Arm vollständig.",
+    "Stelle Sitz und Oberschenkelpolster der Iso-Lateral-Zugmaschine ein. Setze dich mit den Oberschenkeln unter dem Polster fixiert und den Füßen flach auf dem Boden.",
+    "Greife den Griff auf der arbeitenden Seite im Obergriff und strecke den Arm über den Kopf, mit leicht gebeugtem Ellenbogen.",
+    "Ziehe den Griff auf derselben Seite nach unten, in Richtung oberer Brust und Hüfte, und spanne unten deinen Latissimus an.",
+    "Führe den Griff langsam bis zur vollständigen Streckung über den Kopf zurück.",
     "Schließe deine Wiederholungen ab und wechsle dann die Seite."
   ],
   "aliases": [
@@ -13,6 +13,6 @@
   ],
   "sourceHash": {
     "name": "6e1cacc039eac76d82f361ecc94f8eaf7c959fea7de1237f145cf9d362afd02a",
-    "instructions": "4aefe669b14b9022aa791128703c819aa3a6773dfc61d0ec9e148c3e12515a40"
+    "instructions": "3ef000075c60f6b5f4c4e97596d32f65f62410738c026f5de8cbc84fcadce12e"
   }
 }

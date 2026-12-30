@@ -1,18 +1,16 @@
 {
   "name": "Cross-Over Latzug am Kabelzug",
   "instructions": [
-    "Befestige einen Kabelgriff auf jeder Seite eines Kabelzugs auf Schulterhöhe.",
-    "Stehe in der Mitte der Maschine mit deinen Füßen schulterbreit auseinander.",
-    "Greife die Griffe im Obergriff und mache einen Schritt zurück, um Spannung in den Kabeln zu erzeugen.",
-    "Lehne dich leicht aus den Hüften nach vorne und Halte deinen Rücken gerade und deine Brust raus.",
-    "Ziehe die Griffe nach unten und über deinen Körper und drücke deine Schulterblätter zusammen.",
-    "Mache unten eine Pause und spanne deine Lats an, Kehre dann langsam zur Startposition zurück."
+    "Stelle beide Umlenkrollen hoch ein und befestige an jeder Seite der Kabelzug-Crossover-Station einen Griff.",
+    "Stehe in der Mitte der Station, mit dem Rücken zur Station, die Füße schulterbreit auseinander.",
+    "Kreuze deinen Griff: Nimm den linken Griff in die rechte Hand und den rechten Griff in die linke Hand, die Arme in einem weiten V angehoben.",
+    "Mache einen Schritt nach vorne, um die Kabel zu belasten. Halte die Brust oben und die Ellbogen leicht gebeugt.",
+    "Ziehe die Ellbogen zu deinen Hüften hinunter und spanne dabei deine Lats an und drücke die Schulterblätter zusammen.",
+    "Mache unten eine Pause und kehre dann langsam in die Ausgangsposition im weiten V zurück."
   ],
-  "aliases": [
-    "Kabelzug gekreuzt seitlich Latzug"
-  ],
+  "aliases": ["Kabelzug gekreuzt seitlich Latzug"],
   "sourceHash": {
     "name": "2d0ae98f059ea761af0cf861214f8c6665de95773066561ede9b4da8fa3d94ea",
-    "instructions": "a122d0614e77c9bd96e9b95010f0cc0ab9022d5755cadda680a5128b7f3596c4"
+    "instructions": "857d9058b77a7dfcebbcadacd09d580745d7d81085a21648479834b390bb4758"
   }
 }

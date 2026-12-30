@@ -1,10 +1,11 @@
 {
   "name": "Macchina per crunch addominali (sollevamento gambe)",
   "instructions": [
-    "Siediti sulla macchina a leva con la schiena contro lo schienale e i piedi sui poggiapiedi.",
-    "Afferra le maniglie o le barre laterali per la stabilità.",
-    "Attiva gli addominali ed espira mentre sollevi lentamente le gambe verso il petto, flettendo il busto in avanti allo stesso tempo.",
-    "Fai una pausa per un momento in alto, quindi abbassa lentamente le gambe e il busto di nuovo alla posizione di partenza."
+    "Siediti sulla macchina per addominali a doppia azione con la schiena contro lo schienale.",
+    "Metti i piedi sotto i cuscinetti per i piedi, con gli stinchi contro i cuscinetti per gli stinchi.",
+    "Tieni le maniglie accanto alla testa.",
+    "Arrotola il busto in avanti e solleva contemporaneamente le ginocchia verso il petto, espirando durante il crunch.",
+    "Fai una pausa in alto, poi torna lentamente indietro fino a distendere busto e gambe."
   ],
   "aliases": [
     "macchina seduto gamba alzata crunch",
@@ -12,6 +13,6 @@
   ],
   "sourceHash": {
     "name": "8152157ef13e91da29f2e12b2a88bd8c733df78edcf9f4c37bb117652cb6d992",
-    "instructions": "76e81d469b208a975804523130f7f4f692bf4ad5fa6744502654c5761e3129ed"
+    "instructions": "b5e2e5d49d4b01a1cc568f6727a6a801d53b6ec16b661feb15d536ab4a5416ee"
   }
 }

@@ -1,10 +1,11 @@
 {
   "name": "Abdominal-Crunch-Maschine (Beinheben)",
   "instructions": [
-    "Setze dich auf die Hebelmaschine mit deinem Rücken gegen die Rückenlehne und deinen Füßen auf den Fußstützen.",
-    "Greife die Griffe oder Seitenstangen für Stabilität.",
-    "Spanne deine Abs an und atme aus, während du deine Beine langsam zu deiner Brust hebst und gleichzeitig deinen Oberkörper nach vorne einrollst.",
-    "Mache oben eine Pause für einen Moment und senke dann deine Beine und deinen Oberkörper langsam zurück in die Startposition ab."
+    "Setze dich auf die Abdominalmaschine mit doppelter Wirkung, den Rücken gegen die Rückenlehne.",
+    "Platziere deine Füße unter den Fußpolstern, mit den Schienbeinen gegen die Schienbeinpolster.",
+    "Halte die Griffe neben deinem Kopf fest.",
+    "Rolle deinen Oberkörper nach vorne ein und hebe gleichzeitig deine Knie zur Brust, während du beim Crunch ausatmest.",
+    "Mache oben eine Pause und kehre dann langsam zurück, bis dein Oberkörper und deine Beine gestreckt sind."
   ],
   "aliases": [
     "Maschine sitzend Bein Heben Crunch",
@@ -12,6 +13,6 @@
   ],
   "sourceHash": {
     "name": "8152157ef13e91da29f2e12b2a88bd8c733df78edcf9f4c37bb117652cb6d992",
-    "instructions": "76e81d469b208a975804523130f7f4f692bf4ad5fa6744502654c5761e3129ed"
+    "instructions": "b5e2e5d49d4b01a1cc568f6727a6a801d53b6ec16b661feb15d536ab4a5416ee"
   }
 }

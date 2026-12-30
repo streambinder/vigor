@@ -1,10 +1,11 @@
 {
   "name": "Máquina de extensão de tríceps",
   "instructions": [
-    "Ajuste a altura do assento e posicione-se na máquina com as costas contra a almofada.",
-    "Segure as manoplas com pegada por cima e estenda totalmente os braços na frente.",
-    "Mantendo os braços superiores parados, controle o retorno ao baixar lentamente as manoplas em direção à testa flexionando os cotovelos.",
-    "Faça uma pausa por um momento na parte inferior, depois empurre as manoplas de volta para cima até a posição inicial estendendo os braços, contraindo os tríceps na extensão total."
+    "Ajuste o assento da máquina de extensão de tríceps para que os cotovelos fiquem alinhados com o eixo de rotação.",
+    "Sente-se com a parte superior dos braços apoiada na almofada inclinada para os braços, os cotovelos flexionados e as mãos nas manoplas.",
+    "Mantenha a parte superior dos braços parada sobre a almofada durante todo o movimento.",
+    "Empurre as manoplas para a frente e para baixo até estender completamente os braços, contraindo os tríceps.",
+    "Volte lentamente até flexionar novamente os cotovelos."
   ],
   "aliases": [
     "máquina tríceps extensão",
@@ -12,6 +13,6 @@
   ],
   "sourceHash": {
     "name": "c9b66e262305ef50230923a5ac10ea1877f4fb1df7789a9d23dc30bd3856c6b8",
-    "instructions": "bdc94253e38b068fd6d6c06b4671712929cc58be8302df66eeb03133af013cd4"
+    "instructions": "364d305ae5db004491ffe32553e3cc4b2077b2abaaab91d32a36c19aef2d5682"
   }
 }

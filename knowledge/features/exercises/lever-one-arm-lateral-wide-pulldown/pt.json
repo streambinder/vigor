@@ -1,11 +1,11 @@
 {
   "name": "Máquina de puxada alta (afastada com um braço)",
   "instructions": [
-    "Ajuste a altura do assento e posicione-se na máquina com o peitoral contra a almofada e os pés planos no chão.",
-    "Segure a manopla com pegada por cima e estenda totalmente o braço, mantendo uma leve flexão no cotovelo.",
-    "Puxe a manopla para baixo e através do corpo em direção ao quadril oposto, contraindo o dorsal na parte inferior do movimento.",
-    "Volte lentamente a manopla à posição inicial, estendendo totalmente o braço.",
-    "Complete as repetições, depois troque de lado."
+    "Ajuste o assento e a almofada para as coxas da máquina de puxada iso-lateral. Sente-se com as coxas presas sob a almofada e os pés apoiados no chão.",
+    "Segure a manopla do lado de trabalho com pegada pronada e estenda o braço acima da cabeça, com o cotovelo levemente flexionado.",
+    "Puxe a manopla para baixo pelo mesmo lado, em direção à parte alta do peito e ao quadril, contraindo o dorsal na parte inferior.",
+    "Retorne lentamente até a extensão completa acima da cabeça.",
+    "Complete suas repetições e depois troque de lado."
   ],
   "aliases": [
     "máquina um braço lateral aberto puxada",
@@ -13,6 +13,6 @@
   ],
   "sourceHash": {
     "name": "6e1cacc039eac76d82f361ecc94f8eaf7c959fea7de1237f145cf9d362afd02a",
-    "instructions": "4aefe669b14b9022aa791128703c819aa3a6773dfc61d0ec9e148c3e12515a40"
+    "instructions": "3ef000075c60f6b5f4c4e97596d32f65f62410738c026f5de8cbc84fcadce12e"
   }
 }

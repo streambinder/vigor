@@ -1,11 +1,11 @@
 {
   "name": "Máquina de jalón al pecho (ancho a un brazo)",
   "instructions": [
-    "Ajusta la altura del asiento y colócate en la máquina con el pecho contra la almohadilla y los pies planos en el suelo.",
-    "Agarra el agarre con agarre prono y extiende totalmente el brazo, manteniendo una ligera flexión en el codo.",
-    "Tira del agarre hacia abajo y cruzando tu cuerpo hacia la cadera opuesta, aprieta el dorsal en la parte inferior del movimiento.",
-    "Vuelve lentamente el agarre a la posición inicial, extendiendo totalmente el brazo.",
-    "Completa tus repeticiones, luego cambia de lado."
+    "Ajusta el asiento y la almohadilla para muslos de la máquina de jalón isolateral. Siéntate con los muslos sujetos bajo la almohadilla y los pies planos en el suelo.",
+    "Agarra el asa del lado de trabajo con agarre prono y extiende el brazo por encima de la cabeza, con el codo ligeramente flexionado.",
+    "Tira del asa hacia abajo por el mismo lado, hacia la parte alta del pecho y la cadera, contrayendo el dorsal en la parte baja.",
+    "Vuelve lentamente hasta la extensión completa por encima de la cabeza.",
+    "Completa tus repeticiones y luego cambia de lado."
   ],
   "aliases": [
     "máquina un brazo lateral ancho jalón",
@@ -13,6 +13,6 @@
   ],
   "sourceHash": {
     "name": "6e1cacc039eac76d82f361ecc94f8eaf7c959fea7de1237f145cf9d362afd02a",
-    "instructions": "4aefe669b14b9022aa791128703c819aa3a6773dfc61d0ec9e148c3e12515a40"
+    "instructions": "3ef000075c60f6b5f4c4e97596d32f65f62410738c026f5de8cbc84fcadce12e"
   }
 }

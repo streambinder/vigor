@@ -1,10 +1,11 @@
 {
   "name": "Machine à crunch abdominal (relevé de jambes)",
   "instructions": [
-    "Asseyez-vous sur la machine à levier, le dos contre le dossier et les pieds sur les repose-pieds.",
-    "Saisissez les poignées ou les barres latérales pour la stabilité.",
-    "Engagez les abdos et expirez en levant lentement les jambes vers les pectoraux, en enroulant le torse vers l'avant en même temps.",
-    "Faites une pause un instant en haut, puis descendez lentement les jambes et le torse jusqu'à la position de départ."
+    "Asseyez-vous sur la machine abdominale à double action, le dos contre le dossier.",
+    "Placez vos pieds sous les repose-pieds rembourrés, les tibias contre les coussinets pour tibias.",
+    "Tenez les poignées à côté de votre tête.",
+    "Enroulez votre torse vers l'avant et levez en même temps vos genoux vers votre poitrine, en expirant pendant le crunch.",
+    "Faites une pause en haut, puis revenez lentement jusqu'à ce que votre torse et vos jambes soient tendus."
   ],
   "aliases": [
     "machine assis jambe élévation crunch",
@@ -12,6 +13,6 @@
   ],
   "sourceHash": {
     "name": "8152157ef13e91da29f2e12b2a88bd8c733df78edcf9f4c37bb117652cb6d992",
-    "instructions": "76e81d469b208a975804523130f7f4f692bf4ad5fa6744502654c5761e3129ed"
+    "instructions": "b5e2e5d49d4b01a1cc568f6727a6a801d53b6ec16b661feb15d536ab4a5416ee"
   }
 }
