@@ -106,7 +106,6 @@ func TestEvaluateAnomalies(t *testing.T) {
 	for _, prefix := range []string{
 		"duration_out_of_band", "work_type_mismatch",
 		"unservable_equipment", "warmup_cooldown_present_despite_skip",
-		"readiness_incoherent",
 	} {
 		if !hasAnomaly(res, prefix) {
 			t.Errorf("missing %s in %v", prefix, res.Anomalies)
@@ -243,5 +242,31 @@ func TestEvaluateDurationFromServedStructure(t *testing.T) {
 		if hasAnomaly(res, "duration_out_of_band") {
 			t.Errorf("%s flagged: %v", name, res.Anomalies)
 		}
+	}
+}
+
+// Cycle 061: readiness and latent fatigue are different constructs.
+// Extreme disagreement records metrics and fires no anomaly.
+func TestReadinessMetricsOnly(t *testing.T) {
+	for _, tc := range []struct {
+		readiness int
+		fatigue   float64
+	}{{42, 10}, {95, 90}} {
+		in := goodInput()
+		in.Readiness = &tc.readiness
+		for i := range in.LatentFatigue {
+			in.LatentFatigue[i] = tc.fatigue
+		}
+		res := Evaluate(in)
+		if hasAnomaly(res, "readiness") {
+			t.Errorf("readiness %d fatigue %v anomalies %v", tc.readiness, tc.fatigue, res.Anomalies)
+		}
+		if res.Metrics["readiness"] != float64(tc.readiness) ||
+			res.Metrics["latent_fatigue_avg"] != tc.fatigue {
+			t.Errorf("readiness metrics: %v", res.Metrics)
+		}
+	}
+	if Version != 2 {
+		t.Errorf("oracle version %d, want 2", Version)
 	}
 }

@@ -1,5 +1,5 @@
 // Package athlete is the latent body model of the lifecycle simulation:
-// capacity, skill, fatigue and soreness per canonical muscle group, load
+// capacity, fatigue and soreness per canonical muscle group, load
 // anchors per canonical load class, and the deterministic execution of a
 // served training against that state. Exercise demand comes only from
 // canonical metadata and the served dose; no exercise, muscle or language
@@ -35,14 +35,13 @@ type Activity struct {
 }
 
 // State is the latent body state. Capacity, Fatigue and Soreness are 0-100
-// in profiles.Muscles order; Skill is 0-100 per movement pattern;
-// LoadAnchors is kg in profiles.LoadClasses order. SeedCapacity is the
+// in profiles.Muscles order; LoadAnchors is kg in
+// profiles.LoadClasses order. SeedCapacity is the
 // capacity the profile started with: adaptation ceilings and the detraining
 // floor derive from it.
 type State struct {
 	Capacity          [7]float64
 	SeedCapacity      [7]float64
-	Skill             map[string]float64
 	Fatigue, Soreness [7]float64
 	LoadAnchors       [5]float64
 	WeightKG          float64
@@ -50,19 +49,15 @@ type State struct {
 }
 
 // NewState seeds the latent state from a profile: full capacity, no
-// fatigue, no soreness, skill base plus pattern overrides.
+// fatigue, no soreness.
 func NewState(p profiles.Profile) State {
 	s := State{
-		Skill:       make(map[string]float64, len(p.SkillOverrides)),
 		LoadAnchors: p.LoadAnchors,
 		WeightKG:    p.WeightKG,
 	}
 	for i, c := range p.Capacity {
 		s.Capacity[i] = clamp(c, 0, 100)
 		s.SeedCapacity[i] = s.Capacity[i]
-	}
-	for pattern, skill := range p.SkillOverrides {
-		s.Skill[pattern] = clamp(skill, 0, 100)
 	}
 	return s
 }
@@ -96,9 +91,8 @@ func (s *State) DecayDay(p profiles.Profile, sleepQuality, stress float64) {
 }
 
 // DetrainWeek applies one week without training: capacity decays toward a
-// floor of 60% of seed capacity at the profile detraining rate, skill
-// decays toward the profile base at half that rate, and load anchors decay
-// at the same rate.
+// floor of 60% of seed capacity at the profile detraining rate, and load
+// anchors decay at the same rate.
 func (s *State) DetrainWeek(p profiles.Profile) {
 	rate := clamp(p.DetrainingPctWeek, 0, 100) / 100
 	for i := range s.Capacity {
@@ -106,9 +100,6 @@ func (s *State) DetrainWeek(p profiles.Profile) {
 		if s.Capacity[i] > floor {
 			s.Capacity[i] -= (s.Capacity[i] - floor) * rate
 		}
-	}
-	for pattern, skill := range s.Skill {
-		s.Skill[pattern] = skill + (clamp(p.SkillBase, 0, 100)-skill)*rate/2
 	}
 	for i := range s.LoadAnchors {
 		s.LoadAnchors[i] *= 1 - rate
@@ -143,9 +134,9 @@ type Execution struct {
 }
 
 // Execute runs a served training against the latent state and updates it:
-// fatigue and soreness rise with the performed dose, capacity and load
-// anchors adapt toward their ceilings under recoverable stimulus, and
-// skill grows with successful exposures. All draws come from rng; a nil
+// fatigue and soreness rise with the performed dose, and capacity and load
+// anchors adapt toward their ceilings under recoverable stimulus. All
+// draws come from rng; a nil
 // rng uses a fixed seed so the call stays deterministic.
 func Execute(p profiles.Profile, s *State, acts []Activity, rng *rand.Rand) Execution {
 	if rng == nil {
@@ -282,15 +273,16 @@ func Execute(p profiles.Profile, s *State, acts []Activity, rng *rand.Rand) Exec
 }
 
 // demandRatio is the demand/effective-capacity ratio of one activity.
-// Demand combines difficulty against fatigue- and skill-adjusted capacity
-// with dose intensity: sets, repetitions or duration against the profile
+// Difficulty prices demand at a reference dose for a trained reference
+// user, skill demand included, so capacity is effective capacity on the
+// same scale and no skill multiplier applies: training enters once.
+// Demand combines difficulty against fatigue-discounted capacity with
+// dose intensity: sets, repetitions or duration against the profile
 // reference, prescribed load against the load-class anchor, and the
 // density of the effective rest interval the backend served.
 func demandRatio(p profiles.Profile, s *State, act Activity) float64 {
 	capacity, fatigue := muscleAverages(s, act.PrimaryMuscles)
-	skill := skillFor(p, s, act.Patterns)
-	effective := capacity * (1 - 0.5*fatigue/100) * (1 + (skill-50)/200)
-	effective = max(effective, 5)
+	effective := max(capacity*(1-0.5*fatigue/100), 5)
 	difficulty := float64(act.Difficulty)
 	if difficulty <= 0 {
 		difficulty = 40
@@ -306,25 +298,25 @@ func demandRatio(p profiles.Profile, s *State, act Activity) float64 {
 	return clamp(ratio, 0.05, 3)
 }
 
-// doseFactor scales demand by repetitions or duration against the profile
-// reference. Bodyweight work references the declared bodyweight
-// performance for its pattern class; loaded work references a hard set of
-// about ten repetitions.
+// doseFactor scales demand by repetitions or duration against the
+// reference dose. Bodyweight work references 0.65 of the declared
+// maximum for its pattern class; loaded work references a hard set of
+// about eight repetitions.
 func doseFactor(p profiles.Profile, act Activity) float64 {
 	if act.DurationSec > 0 {
 		ref := 60.0
 		if act.Type == "bodyweight" {
 			if hold := bodyweightRef(p, act.Patterns); hold > 0 {
-				ref = hold
+				ref = 0.65 * hold
 			}
 		}
 		return clamp(math.Sqrt(float64(act.DurationSec)/ref), 0.5, 2)
 	}
 	if act.Reps > 0 {
-		ref := 10.0
+		ref := 8.0
 		if act.Type == "bodyweight" || act.WeightKG <= 0 {
 			if reps := bodyweightRef(p, act.Patterns); reps > 0 {
-				ref = reps
+				ref = 0.65 * reps
 			}
 		}
 		return clamp(math.Sqrt(float64(act.Reps)/ref), 0.5, 2)
@@ -352,8 +344,9 @@ func bodyweightRef(p profiles.Profile, patterns []string) float64 {
 }
 
 // loadFactor scales demand by prescribed load against the anchor of the
-// activity load class. Unloaded work is neutral: its dose reference
-// already carries the intensity.
+// activity load class: anchor load is neutral, half anchor load scores
+// 0.7. Unloaded work is neutral: its dose reference already carries the
+// intensity.
 func loadFactor(s *State, act Activity) float64 {
 	if act.WeightKG <= 0 {
 		return 1
@@ -366,7 +359,7 @@ func loadFactor(s *State, act Activity) float64 {
 	if anchor <= 0 {
 		return 1
 	}
-	return clamp(0.6+0.4*act.WeightKG/anchor, 0.6, 1.8)
+	return clamp(0.4+0.6*act.WeightKG/anchor, 0.4, 1.8)
 }
 
 // loadClassIndex resolves the declared load-class ID the backend
@@ -394,16 +387,16 @@ func restFactor(act Activity) float64 {
 func completionFraction(ratio float64, rng *rand.Rand) float64 {
 	var f float64
 	switch {
-	case ratio <= 0.6:
+	case ratio < 0.5:
 		f = 1.15
-	case ratio <= 0.85:
+	case ratio < 0.7:
 		f = 1.05
-	case ratio <= 1.0:
+	case ratio <= 1.1:
 		f = 1
-	case ratio <= 1.3:
-		f = 1 - (ratio-1)*1.2
+	case ratio <= 1.35:
+		f = 1 - (ratio-1.1)*1.2
 	default:
-		f = max(0.3, 0.64-(ratio-1.3)*0.5)
+		f = max(0.3, 0.7-(ratio-1.35)*0.5)
 	}
 	return clamp(f+(rng.Float64()-0.5)*0.1, 0, 1.3)
 }
@@ -437,8 +430,8 @@ func actualFor(p profiles.Profile, act Activity, completion float64, skipped boo
 	return actual
 }
 
-// applyDose updates fatigue, soreness, adaptation and skill for one
-// performed work activity.
+// applyDose updates fatigue, soreness and adaptation for one performed
+// work activity.
 func applyDose(p profiles.Profile, s *State, act Activity, ratio, completion float64) {
 	sets := float64(max(act.Sets, 1))
 	sorenessSensitivity := p.SorenessSensitivity
@@ -449,7 +442,10 @@ func applyDose(p profiles.Profile, s *State, act Activity, ratio, completion flo
 		fatigue := ratio * sets * 4 * completion * share
 		s.Fatigue[idx] = clamp(s.Fatigue[idx]+fatigue, 0, 100)
 		if ratio > 0.7 {
-			sore := ratio * ratio * sets * 3 * completion * share * sorenessSensitivity
+			// Soreness scale: one hard session carries a muscle
+			// past the still-sore threshold the next day;
+			// moderate work stays below it.
+			sore := ratio * ratio * sets * 10 * completion * share * sorenessSensitivity
 			s.Soreness[idx] = clamp(s.Soreness[idx]+sore, 0, 100)
 		}
 		// Adaptation needs a sufficient and recoverable stimulus;
@@ -475,15 +471,6 @@ func applyDose(p profiles.Profile, s *State, act Activity, ratio, completion flo
 	if act.WeightKG > 0 && ratio >= 0.7 && ratio <= 1.25 {
 		if class := loadClassIndex(act); class >= 0 {
 			s.LoadAnchors[class] *= 1 + clamp(p.AdaptationPctWeek, 0, 100)/100/3*0.5*completion
-		}
-	}
-	if s.Skill == nil {
-		s.Skill = map[string]float64{}
-	}
-	for _, pattern := range act.Patterns {
-		skill := skillFor(p, s, []string{pattern})
-		if ratio >= 0.6 {
-			s.Skill[pattern] = clamp(skill+(100-skill)*0.02*completion, 0, 100)
 		}
 	}
 }
@@ -527,11 +514,12 @@ func sampleJointPain(p profiles.Profile, act Activity, ratio float64, rng *rand.
 }
 
 // challengeRating maps a muscle demand ratio to the five-step scale.
+// The ok band aligns with the adaptation band: 0.7-1.1.
 func challengeRating(ratio float64) int {
 	switch {
-	case ratio < 0.6:
+	case ratio < 0.5:
 		return -2
-	case ratio < 0.85:
+	case ratio < 0.7:
 		return -1
 	case ratio <= 1.1:
 		return 0
@@ -603,15 +591,6 @@ func muscleAverages(s *State, muscles []string) (capacity, fatigue float64) {
 		n = len(s.Capacity)
 	}
 	return capacity / float64(n), fatigue / float64(n)
-}
-
-func skillFor(p profiles.Profile, s *State, patterns []string) float64 {
-	for _, pattern := range patterns {
-		if skill, ok := s.Skill[pattern]; ok {
-			return skill
-		}
-	}
-	return clamp(p.SkillBase, 0, 100)
 }
 
 func muscleIndex(muscle string) int {

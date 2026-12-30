@@ -70,16 +70,18 @@ type Profile struct {
 	HasPlan          bool
 	PartnerAvailable bool
 
-	// Capacity is latent capacity 0-100 per muscle, in Muscles order.
+	// Capacity is latent effective capacity per muscle, in Muscles
+	// order, on the catalog difficulty scale: difficulty prices
+	// demand at a reference dose for a trained reference user, and
+	// that reference user sits near 50. Values before cycle 061
+	// are on the old scale and are not comparable.
 	Capacity [7]float64
-	// SkillBase is latent skill 0-100; SkillOverrides keys are canonical
-	// movement-pattern IDs.
-	SkillBase      float64
-	SkillOverrides map[string]float64
 	// LoadAnchors is kg for a hard but completable set of about 8-12
 	// repetitions, in LoadClasses order.
 	LoadAnchors [5]float64
-	// Bodyweight is push reps, pull reps, squat reps, core hold seconds.
+	// Bodyweight is declared maximum push reps, pull reps, squat
+	// reps and core hold seconds. The reference dose is 0.65 of
+	// the maximum.
 	Bodyweight          [4]float64
 	FatigueHalfLifeH    float64
 	SorenessSensitivity float64
@@ -198,12 +200,6 @@ func clone(p Profile) Profile {
 	cp.TypeAffinity = append([]string(nil), p.TypeAffinity...)
 	cp.MethodologyAffinity = append([]string(nil), p.MethodologyAffinity...)
 	cp.FlagAffinity = append([]string(nil), p.FlagAffinity...)
-	if p.SkillOverrides != nil {
-		cp.SkillOverrides = make(map[string]float64, len(p.SkillOverrides))
-		for k, v := range p.SkillOverrides {
-			cp.SkillOverrides[k] = v
-		}
-	}
 	return cp
 }
 
@@ -335,22 +331,6 @@ func Validate(p Profile, cat Catalog) error {
 	for i, c := range p.Capacity {
 		if c < 0 || c > 100 {
 			return fmt.Errorf("profile %s: capacity %s %v out of range 0-100", p.ID, Muscles[i], c)
-		}
-	}
-	if p.SkillBase < 0 || p.SkillBase > 100 {
-		return fmt.Errorf("profile %s: skill base %v out of range 0-100", p.ID, p.SkillBase)
-	}
-	patterns := make([]string, 0, len(p.SkillOverrides))
-	for pattern := range p.SkillOverrides {
-		patterns = append(patterns, pattern)
-	}
-	sort.Strings(patterns)
-	for _, pattern := range patterns {
-		if len(cat.Patterns) > 0 && !cat.Patterns[pattern] {
-			return fmt.Errorf("profile %s: unknown skill pattern %q", p.ID, pattern)
-		}
-		if v := p.SkillOverrides[pattern]; v < 0 || v > 100 {
-			return fmt.Errorf("profile %s: skill %s %v out of range 0-100", p.ID, pattern, v)
 		}
 	}
 	for i, a := range p.LoadAnchors {

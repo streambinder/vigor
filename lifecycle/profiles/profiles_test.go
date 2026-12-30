@@ -82,15 +82,14 @@ func TestByIDAndDeepCopy(t *testing.T) {
 	if !ok {
 		t.Fatal("ByID miss")
 	}
-	if p.Name != "Marco" || p.Capacity[1] != 78 || p.SkillOverrides["Pull"] != 86 ||
+	if p.Name != "Marco" || p.Capacity[1] != 62 ||
 		!p.SkipWarmupCooldown || p.Gyms[0].Prompt == "" {
 		t.Errorf("unexpected profile: %+v", p)
 	}
 	p.Goals[0] = "mutated"
-	p.SkillOverrides["Pull"] = 1
 	p.Gyms[0].Bundle = "mutated"
 	again, _ := ByID("experienced-hypertrophy-posture")
-	if again.Goals[0] == "mutated" || again.SkillOverrides["Pull"] == 1 ||
+	if again.Goals[0] == "mutated" ||
 		again.Gyms[0].Bundle == "mutated" {
 		t.Error("ByID does not return a deep copy")
 	}
@@ -159,9 +158,6 @@ func TestValidateRejects(t *testing.T) {
 		{"intended", func(p *Profile) { p.IntendedPerWeek = 8 }},
 		{"health mode", func(p *Profile) { p.HealthMode = "nope" }},
 		{"capacity", func(p *Profile) { p.Capacity[0] = 101 }},
-		{"skill base", func(p *Profile) { p.SkillBase = -1 }},
-		{"skill pattern", func(p *Profile) { p.SkillOverrides = map[string]float64{"Nope": 50} }},
-		{"skill value", func(p *Profile) { p.SkillOverrides = map[string]float64{"Push": 101} }},
 		{"anchor", func(p *Profile) { p.LoadAnchors[0] = -1 }},
 		{"bodyweight", func(p *Profile) { p.Bodyweight[0] = -1 }},
 		{"trait", func(p *Profile) { p.Adherence = 1.5 }},

@@ -12,9 +12,7 @@ import (
 func testProfile() profiles.Profile {
 	return profiles.Profile{
 		ID:                   "test",
-		Capacity:             [7]float64{72, 78, 64, 70, 74, 62, 66},
-		SkillBase:            70,
-		SkillOverrides:       map[string]float64{"Pull": 86},
+		Capacity:             [7]float64{58, 62, 51, 56, 59, 50, 53},
 		LoadAnchors:          [5]float64{8, 14, 24, 70, 60},
 		Bodyweight:           [4]float64{35, 12, 60, 90},
 		FatigueHalfLifeH:     30,
@@ -45,20 +43,12 @@ func workAct(id string) Activity {
 func TestNewState(t *testing.T) {
 	p := testProfile()
 	p.Capacity[0] = 140
-	p.SkillOverrides["Push"] = -5
 	s := NewState(p)
 	if s.Capacity[0] != 100 || s.SeedCapacity[0] != 100 {
 		t.Errorf("capacity clamp: %v %v", s.Capacity[0], s.SeedCapacity[0])
 	}
-	if s.Skill["Pull"] != 86 || s.Skill["Push"] != 0 {
-		t.Errorf("skill seed: %v", s.Skill)
-	}
 	if s.WeightKG != 74 || s.LoadAnchors[4] != 60 || s.DaysSinceTraining != 0 {
 		t.Errorf("state seed: %+v", s)
-	}
-	s.Skill["Pull"] = 1
-	if p.SkillOverrides["Pull"] != 86 {
-		t.Error("skill map aliases profile")
 	}
 }
 
@@ -107,18 +97,14 @@ func TestDetrainWeek(t *testing.T) {
 	p := testProfile()
 	s := NewState(p)
 	s.Capacity[0] = 90 // above seed: decays toward 60% of seed
-	s.Capacity[1] = 40 // below floor 46.8: untouched
-	s.Skill["Pull"] = 86
+	s.Capacity[1] = 30 // below floor 37.2: untouched
 	anchor := s.LoadAnchors[4]
 	s.DetrainWeek(p)
 	if s.Capacity[0] >= 90 || s.Capacity[0] <= 0.6*s.SeedCapacity[0] {
 		t.Errorf("detrain capacity: %v", s.Capacity[0])
 	}
-	if s.Capacity[1] != 40 {
+	if s.Capacity[1] != 30 {
 		t.Errorf("below-floor capacity moved: %v", s.Capacity[1])
-	}
-	if s.Skill["Pull"] >= 86 || s.Skill["Pull"] <= p.SkillBase {
-		t.Errorf("detrain skill: %v", s.Skill["Pull"])
 	}
 	if s.LoadAnchors[4] >= anchor {
 		t.Errorf("detrain anchor: %v", s.LoadAnchors[4])
@@ -165,9 +151,6 @@ func TestExecuteCalibrated(t *testing.T) {
 	if s.LoadAnchors[4] <= p.LoadAnchors[4] {
 		t.Errorf("no anchor adaptation: %v", s.LoadAnchors)
 	}
-	if s.Skill["Push"] <= p.SkillBase {
-		t.Errorf("no skill growth: %v", s.Skill)
-	}
 	if exec.CompletedInMin <= 0 {
 		t.Errorf("completed minutes: %d", exec.CompletedInMin)
 	}
@@ -201,7 +184,6 @@ func TestExecuteDeterministicAndEmpty(t *testing.T) {
 func TestExecuteOverloadAbandonsAndPain(t *testing.T) {
 	p := testProfile()
 	p.Capacity = [7]float64{30, 30, 30, 30, 30, 30, 30}
-	p.SkillBase = 10
 	p.JointSensitivity = 2
 	p.InjuryMultiplier = 2
 	p.AbandonPropensity = 1
@@ -313,7 +295,7 @@ func TestDemandBranches(t *testing.T) {
 }
 
 func TestChallengeRatingScale(t *testing.T) {
-	for ratio, want := range map[float64]int{0.5: -2, 0.7: -1, 1: 0, 1.2: 1, 1.5: 2} {
+	for ratio, want := range map[float64]int{0.4: -2, 0.5: -1, 0.6: -1, 0.7: 0, 1.1: 0, 1.2: 1, 1.5: 2} {
 		if got := challengeRating(ratio); got != want {
 			t.Errorf("rating(%v)=%d want %d", ratio, got, want)
 		}
@@ -379,8 +361,9 @@ func TestSliderRatingScale(t *testing.T) {
 		performed bool
 		want      string
 	}{
-		{0.5, true, model.FeedbackTooEasy},
-		{0.7, true, model.FeedbackEasy},
+		{0.4, true, model.FeedbackTooEasy},
+		{0.6, true, model.FeedbackEasy},
+		{0.7, true, model.FeedbackOk},
 		{1, true, model.FeedbackOk},
 		{1.2, true, model.FeedbackTooHard},
 		{1.5, true, model.FeedbackTooHard},
@@ -400,5 +383,62 @@ func TestSliderRatingScale(t *testing.T) {
 		if got := softenSlider(rating); got != want {
 			t.Errorf("softenSlider(%q) = %q, want %q", rating, got, want)
 		}
+	}
+}
+
+// Cycle 061 anchor point: the average catalog exercise (difficulty
+// about 41) at reference dose, load at anchor, scores inside the
+// adaptation band for a trained reference capacity of 50, and a stub
+// novice session at reduced difficulty stays completable.
+func TestDemandAnchorPoint(t *testing.T) {
+	p := testProfile()
+	p.Capacity = [7]float64{50, 50, 50, 50, 50, 50, 50}
+	s := NewState(p)
+	act := workAct("anchor")
+	act.Difficulty = 41
+	act.Reps = 8
+	act.WeightKG = 60 // anchor load of the large compound class
+	if r := demandRatio(p, &s, act); r < 0.75 || r > 0.85 {
+		t.Errorf("reference anchor ratio %v, want 0.75-0.85", r)
+	}
+	p.Capacity = [7]float64{35, 35, 35, 35, 35, 35, 35}
+	s = NewState(p)
+	for _, difficulty := range []int{25, 30, 35, 40} {
+		act.Difficulty = difficulty
+		act.Reps = 9
+		act.WeightKG = 30 // half anchor load
+		if r := demandRatio(p, &s, act); r < 0.5 || r > 0.9 {
+			t.Errorf("novice stub difficulty %d ratio %v", difficulty, r)
+		}
+	}
+}
+
+// Cycle 061 soreness scale: a hard session carries a muscle past the
+// still-sore threshold the next day; a moderate session does not.
+func TestSorenessScale(t *testing.T) {
+	p := testProfile()
+	p.Capacity = [7]float64{50, 50, 50, 50, 50, 50, 50}
+	hard := workAct("hard")
+	hard.Difficulty = 60
+	hard.Sets = 5
+	hard.Reps = 8
+	hard.WeightKG = 60
+	s := NewState(p)
+	Execute(p, &s, []Activity{hard, hard}, rand.New(rand.NewSource(3)))
+	s.DaysSinceTraining = 1
+	s.DecayDay(p, 0.8, 0)
+	if s.Soreness[0] <= 55 {
+		t.Errorf("hard session soreness %v, want still-sore range", s.Soreness[0])
+	}
+	moderate := workAct("moderate")
+	moderate.Difficulty = 35
+	moderate.Reps = 8
+	moderate.WeightKG = 60
+	s2 := NewState(p)
+	Execute(p, &s2, []Activity{moderate}, rand.New(rand.NewSource(3)))
+	s2.DaysSinceTraining = 1
+	s2.DecayDay(p, 0.8, 0)
+	if s2.Soreness[0] >= 55 {
+		t.Errorf("moderate session soreness %v, want below still-sore", s2.Soreness[0])
 	}
 }

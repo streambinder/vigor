@@ -174,7 +174,8 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 			Profile: cfg.Profile.ID, Length: cfg.Length, Actor: cfg.Actor.Name(),
 			Vigor: cfg.Adapter.Name(), Feedback: cfg.Feedback, Seed: cfg.Seed, StartDate: start.Format("2006-01-02"),
 			Days: days, Sessions: trained, CodeSHA: cfg.CodeSHA,
-			StartedAt: started.Format(time.RFC3339), FinishedAt: time.Now().Format(time.RFC3339),
+			OracleVersion: oracle.Version,
+			StartedAt:     started.Format(time.RFC3339), FinishedAt: time.Now().Format(time.RFC3339),
 			RuntimeSeconds: time.Since(started).Seconds(), Anomalies: anomalies,
 			GenerationAttempts: gen.attempts, GenerationFailures: gen.failures,
 			Outcome: outcome,
@@ -331,6 +332,9 @@ func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, da
 			return 0, fmt.Errorf("generate day %d: %w", dayIndex, err)
 		}
 	}
+	// Pre-session fatigue: readiness judges the morning state, so
+	// the oracle receives fatigue before execution mutates it.
+	preFatigue := state.Fatigue
 	exec := athlete.Execute(cfg.Profile, state, served.Activities, stream(cfg.Seed, "execute", dayIndex))
 	submit := stream(cfg.Seed, "feedback", dayIndex).Float64() < cfg.Profile.FeedbackCompleteness
 	submitted := exec
@@ -355,7 +359,7 @@ func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, da
 		Profile:  cfg.Profile, RequestedDuration: duration, RequestedType: req.Type,
 		SkipWarmupCooldown: req.SkipWarmup, GymEquipment: equipment,
 		Activities: served.Activities, Execution: exec,
-		LatentFatigue: state.Fatigue, Readiness: readiness,
+		LatentFatigue: preFatigue, Readiness: readiness,
 	})
 	rec.TrainingID = served.TrainingID
 	rec.Training = served.Training
@@ -379,7 +383,7 @@ func sensations(p profiles.Profile, s *athlete.State) []string {
 	for i, muscle := range profiles.Muscles {
 		if s.Soreness[i] > 55 {
 			out = append(out, muscle+" still sore")
-		} else if s.Fatigue[i] > 65 {
+		} else if s.Fatigue[i] > 40 {
 			out = append(out, muscle+" fatigued")
 		}
 	}
