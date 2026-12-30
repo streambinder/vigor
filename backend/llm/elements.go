@@ -620,16 +620,22 @@ func substitutionFor(wanted model.Exercise, pool []model.Exercise, pinned map[st
 // a contraindication. Placement stays the model's choice.
 func elementPromptNote(resolution elementResolution, patterns []string) string {
 	if len(resolution.pins) == 0 && len(resolution.unchosen) == 0 &&
-		len(resolution.excludedID) == 0 && len(resolution.excludedMuscles) == 0 {
+		len(resolution.excludedID) == 0 && len(resolution.excludedMuscles) == 0 &&
+		len(patterns) == 0 {
 		return ""
 	}
 	var lines []string
-	lines = append(lines, "\nExplicit user elements (the user prompt wins over guidelines and constraints; place them as asked):")
+	if len(resolution.pins) > 0 || len(resolution.unchosen) > 0 ||
+		len(resolution.excludedID) > 0 || len(resolution.excludedMuscles) > 0 {
+		lines = append(lines, "\nExplicit user elements (the user prompt wins over guidelines and constraints; place them as asked):")
+	} else {
+		lines = append(lines, "")
+	}
 	for _, pin := range resolution.pins {
 		switch pin.element.Kind {
 		case "opener":
 			lines = append(lines, fmt.Sprintf(
-				"- Opener: %s (%s) first, %d minutes, outside the work-exercise budget. It must be in the session.",
+				"- Opener: %s (%s) first, %d minutes, alone in its own block, outside the work-exercise budget and outside the declared block shape. Never pair it with a work exercise to fill a block. It must be in the session.",
 				pin.exercise.Name, pin.exercise.ID, pin.element.Minutes))
 		case "finisher":
 			lines = append(lines, fmt.Sprintf(
@@ -664,6 +670,20 @@ func elementPromptNote(resolution elementResolution, patterns []string) string {
 	}
 	for muscle := range resolution.excludedMuscles {
 		lines = append(lines, fmt.Sprintf("- Excluded muscle: no %s work in this session.", muscle))
+	}
+	if len(patterns) > 0 {
+		// the duplicate-heavy-pattern drop (cycle 056): stated
+		// where selection and load can honor it, instead of
+		// removing the second station after programming and
+		// leaving its partner alone in a broken block.
+		lines = append(lines, "- A contraindicated pattern is in force: "+
+			"never place two compound weighted exercises that share a "+
+			"movement pattern in the same work block. The second is "+
+			"removed deterministically and its partner is left alone "+
+			"in a block outside the declared shape. Pair each heavy "+
+			"compound station with a partner of a different movement "+
+			"pattern, an isolation exercise, or an unweighted exercise, "+
+			"and select enough such partners for every block.")
 	}
 	return strings.Join(lines, "\n") + "\n"
 }

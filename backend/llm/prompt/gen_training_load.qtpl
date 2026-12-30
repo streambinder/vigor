@@ -86,7 +86,7 @@ Load targets:
 ) -%}
 Duration: {%d duration %} minutes. Volume: {%s volumeTarget %}. Intensity: {%s intensityTarget %}.
 {% if targetRounds > 0 %}Target rounds: {%d targetRounds %} for the work block(s) — the session must total about {%d duration %} minutes. Warmup and cooldown: one round each.
-{% endif %}{% if activitiesPerBlock.Max > 0 %}Declared block shape: every work block holds {%d activitiesPerBlock.Min %}-{%d activitiesPerBlock.Max %} activities{% if blockRepeats.Max > 0 %} and repeats {%d blockRepeats.Min %}-{%d blockRepeats.Max %} times{% endif %} — never fewer, never more; fill the duration with more blocks inside the shape, not with repeats past it.
+{% endif %}{% if activitiesPerBlock.Max > 0 %}Declared block shape: every work block holds {%d activitiesPerBlock.Min %}-{%d activitiesPerBlock.Max %} activities{% if blockRepeats.Max > 0 %} and repeats {%d blockRepeats.Min %}-{%d blockRepeats.Max %} times{% endif %} — never fewer, never more; fill the duration with more blocks inside the shape, not with repeats past it. A pinned opener or finisher the user asked for sits alone in its own block outside this shape: never pair it with a work exercise to fill a block, and never split its minutes across repeats.
 {% endif %}
 {% if requestedProgram != "" %}
 [REQUESTED PROGRAM]

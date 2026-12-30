@@ -80,3 +80,65 @@ func TestMethodologyBlockShapesDeclared(t *testing.T) {
 		}
 	}
 }
+
+// TestShapeSlotCountWholeBlocks pins cycle 056: a fixed block
+// size above one rounds the selection budget down to whole
+// blocks, a range or a singleton shape leaves it, and a budget
+// below one whole block stands for the cap that priced it.
+func TestShapeSlotCountWholeBlocks(t *testing.T) {
+	pairs := model.MethodologyWork{ActivitiesPerBlock: model.CountRange{Min: 2, Max: 2}}
+	for slot, want := range map[int]int{8: 8, 7: 6, 5: 4, 2: 2, 1: 1, 0: 0} {
+		if got := shapeSlotCount(slot, pairs); got != want {
+			t.Errorf("shapeSlotCount(%d, pairs) = %d, want %d", slot, got, want)
+		}
+	}
+	ranged := model.MethodologyWork{ActivitiesPerBlock: model.CountRange{Min: 6, Max: 10}}
+	if got := shapeSlotCount(7, ranged); got != 7 {
+		t.Errorf("shapeSlotCount(7, ranged) = %d, want 7", got)
+	}
+	single := model.MethodologyWork{ActivitiesPerBlock: model.CountRange{Min: 1, Max: 1}}
+	if got := shapeSlotCount(5, single); got != 5 {
+		t.Errorf("shapeSlotCount(5, single) = %d, want 5", got)
+	}
+	if got := shapeSlotCount(5, model.MethodologyWork{}); got != 5 {
+		t.Errorf("shapeSlotCount(5, undeclared) = %d, want 5", got)
+	}
+}
+
+// TestBlockShapeSelectionNote pins cycle 056: selection reads
+// the methodology record and the declared shape before it picks
+// the composition the load node must group, with the opener
+// outside the work count. Explicit programs and undeclared
+// shapes render nothing.
+func TestBlockShapeSelectionNote(t *testing.T) {
+	methodology := &model.Methodology{
+		ID: "pairs", Description: "antagonist pairs only, never synergists",
+	}
+	if err := methodology.SetWork(model.MethodologyWork{
+		BlockShape:         "antagonist_pairs",
+		ActivitiesPerBlock: model.CountRange{Min: 2, Max: 2},
+		Repeats:            model.CountRange{Min: 3, Max: 4},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	note := blockShapeSelectionNote(methodology, false)
+	for _, want := range []string{
+		"antagonist pairs only, never synergists",
+		"Declared block shape: every work block holds 2-2 activities and repeats 3-4 times",
+		"fill whole blocks",
+		"outside the work-exercise count",
+	} {
+		if !strings.Contains(note, want) {
+			t.Errorf("selection note misses %q: %q", want, note)
+		}
+	}
+	if note := blockShapeSelectionNote(methodology, true); note != "" {
+		t.Errorf("explicit selection note = %q, want empty", note)
+	}
+	if note := blockShapeSelectionNote(&model.Methodology{ID: "free"}, false); note != "" {
+		t.Errorf("undeclared selection note = %q, want empty", note)
+	}
+	if note := blockShapeSelectionNote(nil, false); note != "" {
+		t.Errorf("nil selection note = %q, want empty", note)
+	}
+}
