@@ -42,12 +42,12 @@ func TestRunRejectsBadFlags(t *testing.T) {
 	}
 }
 
-func TestRunLimenUnconfiguredFailsLoud(t *testing.T) {
+func TestRunProviderUnconfiguredFailsLoud(t *testing.T) {
 	t.Setenv("LIFECYCLE_ACTOR_ENDPOINT", "")
 	t.Setenv("LIFECYCLE_ACTOR_MODEL", "")
 	t.Setenv("LIFECYCLE_ACTOR_TOKEN", "")
 	var buf bytes.Buffer
-	if err := run([]string{"-actor", "limen", "-vigor", "fake"}, &buf); err == nil {
+	if err := run([]string{"-vigor", "fake"}, &buf); err == nil {
 		t.Fatal("expected unconfigured actor error")
 	}
 }
@@ -64,10 +64,25 @@ func TestMainExitCode(t *testing.T) {
 	}
 }
 
-func TestRunLimenActorViaHTTP(t *testing.T) {
+func TestRunProviderActorViaHTTP(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/v1/responses" {
+			t.Errorf("path = %s", r.URL.Path)
+		}
 		plan := `{"days":[{"action":"train","duration_min":40},{"action":"rest"},{"action":"train","duration_min":40},{"action":"rest"},{"action":"train","duration_min":40},{"action":"rest"},{"action":"rest"}]}`
-		resp := map[string]any{"choices": []map[string]any{{"message": map[string]any{"content": plan}}}}
+		resp := map[string]any{
+			"id": "resp_1", "object": "response", "created_at": 0,
+			"status": "completed", "model": "vigor_actor",
+			"output": []map[string]any{{
+				"type": "message", "id": "msg_1", "role": "assistant",
+				"status": "completed",
+				"content": []map[string]any{{
+					"type": "output_text", "text": plan, "annotations": []any{},
+				}},
+			}},
+			"usage": map[string]any{"input_tokens": 10, "output_tokens": 20, "total_tokens": 30},
+		}
+		w.Header().Set("Content-Type", "application/json")
 		_ = json.NewEncoder(w).Encode(resp)
 	}))
 	defer server.Close()
@@ -76,14 +91,14 @@ func TestRunLimenActorViaHTTP(t *testing.T) {
 	t.Setenv("LIFECYCLE_ACTOR_TOKEN", "test-token")
 	var buf bytes.Buffer
 	err := run([]string{
-		"-length", "1w", "-actor", "limen", "-vigor", "fake",
+		"-length", "1w", "-actor", "provider", "-vigor", "fake",
 		"-out", filepath.Join(t.TempDir(), "run"),
 		"-features", filepath.Join("..", "..", "..", "knowledge", "features"),
 	}, &buf)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(buf.String(), "actor=limen:vigor_actor") {
+	if !strings.Contains(buf.String(), "actor=provider:vigor_actor") {
 		t.Fatalf("output %q", buf.String())
 	}
 }

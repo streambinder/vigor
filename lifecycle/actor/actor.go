@@ -1,5 +1,5 @@
 // Package actor defines the weekly intention schema and the two actors
-// that produce it: the Limen LLM client and a deterministic stub. The
+// that produce it: the provider LLM client and a deterministic stub. The
 // actor sees only user-visible information: visible profile fields, the
 // persona brief, diary, sensations, readiness and circumstances. It never
 // sees latent capacity, traits, event priors or health generator values.

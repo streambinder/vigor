@@ -5,7 +5,6 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
-	"os"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -18,27 +17,87 @@ import (
 // testToken is a fixed fake string. It never matches a real key.
 const testToken = "test-token-009"
 
-func TestOpenAIAPIKey(t *testing.T) {
-	t.Run("set returns the token", func(t *testing.T) {
-		t.Setenv("OPENAI_TOKEN", testToken)
-		if got := openAIAPIKey(); got != testToken {
-			t.Fatalf("openAIAPIKey() = %q, want %q", got, testToken)
+// TestNewOpenAIProviderQuery pins cycle 063: a provider built
+// outside the pool answers one single query on the Responses
+// surface with store:false and no conversation, inherits the
+// chat completions fallback on a Responses error, and sends
+// the placeholder key when the configuration carries no token.
+func TestNewOpenAIProviderQuery(t *testing.T) {
+	opts := QueryOptions{Temperature: 0.8, MaxTokens: 4000, Timeout: 10 * time.Second}
+	prompt := model.LLMPrompt{System: "system prompt", User: "user prompt"}
+
+	t.Run("responses primary single query", func(t *testing.T) {
+		fake := &fakeUpstream{}
+		server := httptest.NewServer(fake.handler())
+		defer server.Close()
+		provider := NewOpenAIProvider(ProviderConfig{
+			Endpoint: server.URL + "/", Model: "stub", Token: testToken,
+		})
+		step, err := provider.Query(context.Background(), prompt, opts)
+		if err != nil {
+			t.Fatalf("Query: %v", err)
+		}
+		if step.Output != "hi" || step.Model != "stub" {
+			t.Fatalf("step = %+v, want output hi on model stub", step)
+		}
+		creates, responses, completions, deletes := fake.counts()
+		if creates != 0 || responses != 1 || completions != 0 || deletes != 0 {
+			t.Fatalf("counts creates=%d responses=%d completions=%d deletes=%d, want 0/1/0/0",
+				creates, responses, completions, deletes)
+		}
+		body := fake.responseBodies[0]
+		if body["store"] != false {
+			t.Errorf("store = %v, want false", body["store"])
+		}
+		if _, ok := body["conversation"]; ok {
+			t.Errorf("conversation present in single query: %v", body)
+		}
+		if body["model"] != "stub" || body["instructions"] != "system prompt" ||
+			body["input"] != "user prompt" {
+			t.Errorf("body = %v", body)
+		}
+		if body["temperature"] != 0.8 || body["max_output_tokens"] != float64(4000) {
+			t.Errorf("temperature/max_output_tokens = %v/%v, want 0.8/4000",
+				body["temperature"], body["max_output_tokens"])
 		}
 	})
 
-	t.Run("empty returns NO_KEY", func(t *testing.T) {
-		t.Setenv("OPENAI_TOKEN", "")
-		if got := openAIAPIKey(); got != "NO_KEY" {
-			t.Fatalf("openAIAPIKey() = %q, want %q", got, "NO_KEY")
+	t.Run("responses error falls back to completions", func(t *testing.T) {
+		fake := &fakeUpstream{responseStatus: http.StatusBadRequest}
+		server := httptest.NewServer(fake.handler())
+		defer server.Close()
+		provider := NewOpenAIProvider(ProviderConfig{
+			Endpoint: server.URL, Model: "stub", Token: testToken,
+		})
+		step, err := provider.Query(context.Background(), prompt, opts)
+		if err != nil {
+			t.Fatalf("Query: %v", err)
+		}
+		if step.Output != "fallback" {
+			t.Fatalf("Output = %q, want fallback", step.Output)
+		}
+		_, responses, completions, _ := fake.counts()
+		if responses != 1 || completions != 1 {
+			t.Fatalf("responses=%d completions=%d, want 1/1", responses, completions)
 		}
 	})
 
-	t.Run("unset returns NO_KEY", func(t *testing.T) {
-		if err := os.Unsetenv("OPENAI_TOKEN"); err != nil {
-			t.Fatalf("unset env: %v", err)
+	t.Run("empty token sends the placeholder key", func(t *testing.T) {
+		var got string
+		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			got = r.Header.Get("Authorization")
+			w.Header().Set("Content-Type", "application/json")
+			_, _ = w.Write([]byte(fakeResponseBody))
+		}))
+		defer server.Close()
+		provider := NewOpenAIProvider(ProviderConfig{
+			Endpoint: server.URL, Model: "stub",
+		})
+		if _, err := provider.Query(context.Background(), prompt, opts); err != nil {
+			t.Fatalf("Query: %v", err)
 		}
-		if got := openAIAPIKey(); got != "NO_KEY" {
-			t.Fatalf("openAIAPIKey() = %q, want %q", got, "NO_KEY")
+		if got != "Bearer NO_KEY" {
+			t.Fatalf("Authorization = %q, want Bearer NO_KEY", got)
 		}
 	})
 }
