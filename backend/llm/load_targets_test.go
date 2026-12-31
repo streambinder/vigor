@@ -772,13 +772,16 @@ func TestLoadTargetDurationPrior(t *testing.T) {
 		t.Fatalf("duration targets without prior = %+v, want none", targets)
 	}
 
-	// a rep_range rule still skips the duration-mode exercise
+	// a rep_range rule prices the duration-mode exercise
+	// weight only, unscaled (cycle 076): large compound
+	// bodyweight fraction 0.35 of 80kg is 28kg, reps 0
 	targets = extractLoadTargets(
 		[]pipeline.SelectedExercise{
 			{ExerciseID: "loaded-carry", Phase: "work"},
 		}, catalog, nil, classes, strengthLoadRules(), 80, nil)
-	if len(targets) != 0 {
-		t.Fatalf("rep_range targets for duration exercise = %+v, want none", targets)
+	carry = targetFor(t, targets, "loaded-carry")
+	if carry.Kind != "prior" || carry.WeightKg != 28 || carry.Reps != 0 {
+		t.Fatalf("rep_range carry prior = %+v, want prior 28kg reps 0", carry)
 	}
 }
 
