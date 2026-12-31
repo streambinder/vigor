@@ -93,7 +93,7 @@ exercise or language hardcoding. Red before, green after.
 
 ## Acceptance
 
-- Unit tests co-located, coverage of touched surfaces at
+- Unit tests beside the code, coverage of touched surfaces at
   least 90%, CI green on the exact head.
 - Lifecycle rerun of the affected profiles (woman-returning,
   endurance-runner, new-parent-short-session, manual-worker,

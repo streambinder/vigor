@@ -66,13 +66,10 @@ func TestSubstitutePinSkipsContraindicatedAndBindsIdentity(t *testing.T) {
 		}
 		// the gate reads the recorded elements: the bound pin is
 		// exempt, and no contraindicated exercise is served. An
-		// opener substitute opens alone at the asked minutes.
+		// opener substitute with no asked minutes opens alone
+		// at its programmed reps dose (cycle 069).
 		activity := model.Activity{ExerciseID: safe.ID, Reps: 10}
 		repeats := 3
-		if kind == "opener" {
-			activity = model.Activity{ExerciseID: safe.ID, Duration: 300}
-			repeats = 1
-		}
 		gate := DeterministicGate(JudgeInput{
 			Training: &model.Training{Routines: []model.Routine{{
 				Type: "work",
