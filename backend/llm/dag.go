@@ -4335,7 +4335,9 @@ func runExercisesNode(
 	// pool handed to the node (cycle 071), the same helper
 	// the harness prompt reads; an explicit program renders
 	// nothing, as before.
-	p.User += blockShapeSelectionNote(methodology, explicitProgram, distinctPoolSize(workExercises))
+	p.User += blockShapeSelectionNote(methodology, explicitProgram,
+		distinctPoolSize(workExercises),
+		feasibleBlockSize(workExercises, len(constraints.ContraindicatedPatterns) > 0, nil))
 	p.User += elementNote
 	p.User += retryFeedbackNote(retryFeedback)
 

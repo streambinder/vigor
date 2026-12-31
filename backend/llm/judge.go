@@ -478,11 +478,13 @@ func DeterministicGate(in JudgeInput) GateResult {
 	// Duplicated heavy pattern under a signalled risk: two
 	// compound weighted stations of one true movement pattern
 	// alternating in one work block while a contraindicated
-	// pattern is in force. The DAG drops the later station; a
-	// program that still carries the stack fails the gate
-	// instead of depending on the judge's reading of it. A
-	// pinned station the user asked for never counts as the
-	// duplicate.
+	// pattern is in force. Finalization drops the non-pin
+	// duplicate; a program that still carries the stack fails
+	// the gate instead of depending on the judge's reading of
+	// it. A pinned station the user asked for never counts as
+	// the duplicate and counts as the first of its pattern
+	// wherever it sits in the block (cycle 074, drop parity):
+	// order in the block is not an escape.
 	if len(in.ContraindicatedPatterns) > 0 && !in.ExplicitProgram {
 		for _, routine := range in.Training.Routines {
 			if routine.Type != "work" {
@@ -496,10 +498,24 @@ func DeterministicGate(in JudgeInput) GateResult {
 						activity.WeightKg <= 0 || activity.Reps <= 0 {
 						continue
 					}
+					if _, pinned := pins[activity.ExerciseID]; pinned {
+						for _, pattern := range truePatternsOfExercise(ex) {
+							if _, seenPattern := loaded[pattern]; !seenPattern {
+								loaded[pattern] = activity.ExerciseID
+							}
+						}
+					}
+				}
+				for _, activity := range block.Activities {
+					ex, known := in.Exercises[activity.ExerciseID]
+					if !known || ex.Mechanic != "compound" ||
+						activity.WeightKg <= 0 || activity.Reps <= 0 {
+						continue
+					}
 					_, pinned := pins[activity.ExerciseID]
 					for _, pattern := range truePatternsOfExercise(ex) {
 						first, seenPattern := loaded[pattern]
-						if seenPattern && !pinned {
+						if seenPattern && !pinned && first != activity.ExerciseID {
 							violate(fmt.Sprintf(
 								"duplicated heavy pattern: exercises %s and %s both load the %s pattern in one block under a contraindicated pattern (%s)",
 								first, activity.ExerciseID, pattern,

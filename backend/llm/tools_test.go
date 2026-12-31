@@ -71,7 +71,7 @@ func toolOpts() queryOpts {
 
 func TestToolSessionResponsesWireShape(t *testing.T) {
 	fake := &toolUpstream{}
-	session := newToolLLM(t, fake).newToolSession("system", harnessToolDefinitions(), toolOpts())
+	session := newToolLLM(t, fake).newToolSession("system", harnessToolDefinitions(nil), toolOpts())
 	turn, err := session.send(context.Background(), "user", nil)
 	if err != nil {
 		t.Fatal(err)
@@ -110,7 +110,7 @@ func TestToolSessionResponsesWireShape(t *testing.T) {
 
 func TestToolSessionFallsBackToCompletions(t *testing.T) {
 	fake := &toolUpstream{responseStatus: http.StatusInternalServerError}
-	session := newToolLLM(t, fake).newToolSession("system", harnessToolDefinitions(), toolOpts())
+	session := newToolLLM(t, fake).newToolSession("system", harnessToolDefinitions(nil), toolOpts())
 	turn, err := session.send(context.Background(), "user", nil)
 	if err != nil {
 		t.Fatal(err)

@@ -47,10 +47,13 @@ func TestHarnessSystemUserContinuation(t *testing.T) {
 		}
 	}
 	empty := HarnessUser(30, 30, false, "", "", "request", "", "", "",
-		"precompute", "rules", "", "", "English")
-	if strings.Contains(empty, "Previous attempt rejected") ||
-		strings.Contains(empty, "[MODIFIERS]") {
-		t.Errorf("empty sections rendered:\n%s", empty)
+		"precompute", "rules", "- none: emit []", "", "English")
+	if strings.Contains(empty, "Previous attempt rejected") {
+		t.Errorf("empty retry section rendered:\n%s", empty)
+	}
+	if !strings.Contains(empty, "[MODIFIERS]") ||
+		!strings.Contains(empty, "emit []") {
+		t.Errorf("modifiers section must always render, empty vocabulary declared:\n%s", empty)
 	}
 	if !strings.Contains(HarnessContinuation(), "no tool call") {
 		t.Error("continuation must name the missing tool call")

@@ -155,11 +155,24 @@ func (env *harnessEnv) slotPlan(methodology *model.Methodology) (int, []pipeline
 		slotCount = cap
 	}
 	// the budget never prices more distinct stations than the
-	// servable pool holds (cycle 071): the pool cap lands
-	// before whole-block rounding on the effective shape, and
-	// the opener pin rides outside both.
+	// servable pool holds (cycle 071), and when the feasible
+	// block falls below the declared minimum the session is
+	// one feasible block repeated, so the budget caps there
+	// instead of pricing stations no valid block can hold
+	// (cycle 074). The cap lands before whole-block rounding
+	// on the effective shape, and the opener pin rides
+	// outside both.
 	effective, pool, _ := env.effectiveWork(methodology)
-	if pool > 0 && slotCount > pool {
+	_, feasible := env.shapePool(methodology)
+	capValue := pool
+	if feasible > 0 && feasible < capValue {
+		capValue = feasible
+	}
+	if capValue > 0 && capValue < methodology.GetWork().ActivitiesPerBlock.Min {
+		if slotCount > capValue {
+			slotCount = capValue
+		}
+	} else if pool > 0 && slotCount > pool {
 		slotCount = pool
 	}
 	slotCount = shapeSlotCount(slotCount, effective)
@@ -330,9 +343,17 @@ func (env *harnessEnv) validateDraft(draft harnessDraft) harnessValidateResult {
 		targetByID[target.ExerciseID] = target
 	}
 	validModifiers := map[string]bool{}
+	var validModifierIDs []string
 	for _, mod := range env.req.Modifiers {
-		validModifiers[mod.ID] = true
+		if !validModifiers[mod.ID] {
+			validModifiers[mod.ID] = true
+			validModifierIDs = append(validModifierIDs, mod.ID)
+		}
 	}
+	// stations validate already flagged for a dose-mode fact:
+	// the gate report of the same fact is suppressed below, so
+	// one fact draws one violation (cycle 074).
+	modeFlagged := map[string]bool{}
 	workInRoutines := map[string]bool{}
 	programmed := map[string]bool{}
 	for _, routine := range draft.Load.Routines {
@@ -382,16 +403,27 @@ func (env *harnessEnv) validateDraft(draft harnessDraft) harnessValidateResult {
 				switch ex.Mode {
 				case "reps":
 					if activity.Duration > 0 {
+						modeFlagged[activity.ExerciseID] = true
 						violate("activity %s is reps-only but programmed with duration", activity.ExerciseID)
 					}
 				case "duration":
 					if activity.Reps > 0 {
+						modeFlagged[activity.ExerciseID] = true
 						violate("activity %s is timer-only but programmed with reps", activity.ExerciseID)
 					}
 				}
 				for _, modifier := range activity.Modifiers {
 					if !validModifiers[modifier] {
-						violate("activity %s carries unknown modifier %q", activity.ExerciseID, modifier)
+						if len(validModifierIDs) == 0 {
+							violate("activity %s carries unknown modifier %q: "+
+								"no modifier IDs are valid for this session, emit []",
+								activity.ExerciseID, modifier)
+						} else {
+							violate("activity %s carries unknown modifier %q: "+
+								"valid modifiers: %s",
+								activity.ExerciseID, modifier,
+								strings.Join(validModifierIDs, ", "))
+						}
 					}
 				}
 				if activity.WeightKg > 0 {
@@ -429,7 +461,9 @@ func (env *harnessEnv) validateDraft(draft harnessDraft) harnessValidateResult {
 		// repeats widened when the pool fell below the
 		// declared minimum, prompt caps intersected after.
 		work, pool, _ := env.effectiveWork(methodology)
+		_, feasible := env.shapePool(methodology)
 		result.Metrics["servable_pool"] = pool
+		result.Metrics["feasible_block"] = feasible
 		result.Metrics["effective_activities_per_block"] = fmt.Sprintf(
 			"%d-%d", work.ActivitiesPerBlock.Min, work.ActivitiesPerBlock.Max)
 		result.Metrics["effective_repeats"] = fmt.Sprintf(
@@ -464,7 +498,20 @@ func (env *harnessEnv) validateDraft(draft harnessDraft) harnessValidateResult {
 			SelectionSummary:        finalized.Selection.Summary,
 			Available:               available,
 		})
-		result.Violations = append(result.Violations, gate.Violations...)
+		for _, violation := range gate.Violations {
+			// dose-mode dedupe (cycle 074): a gate mode
+			// mismatch on a station validate already flagged
+			// locally is the same fact reported twice; a
+			// mismatch finalization created has no local flag
+			// and still surfaces.
+			if strings.HasPrefix(violation, "mode_mismatch: exercise ") {
+				rest := strings.TrimPrefix(violation, "mode_mismatch: exercise ")
+				if id, _, found := strings.Cut(rest, " "); found && modeFlagged[id] {
+					continue
+				}
+			}
+			result.Violations = append(result.Violations, violation)
+		}
 		result.Metrics["coverage_groups"] = gate.CoverageGroups
 		result.Metrics["coverage_fractional"] = gate.CoverageFractional
 		result.Metrics["finalized_slot_count"] = finalized.SlotCount
@@ -555,25 +602,46 @@ func (env *harnessEnv) servableWorkPool(methodology *model.Methodology) []model.
 // count: validate admits only pool selections, so a favorite
 // the pool does not carry can never become a station.
 func (env *harnessEnv) shapePoolSize(methodology *model.Methodology) int {
+	pool, _ := env.shapePool(methodology)
+	return pool
+}
+
+// shapePool counts the distinct servable work stations the
+// block shape caps on and the largest block the pattern rules
+// admit from them (cycle 074): a pinned opener sits outside
+// the shape in its own block, so it never counts; non-opener
+// pins count, admitted by search even when contraindicated,
+// and a pinned compound station counts as the first of its
+// pattern in the feasible size.
+func (env *harnessEnv) shapePool(methodology *model.Methodology) (int, int) {
 	opener := env.resolution.openerPinIDs()
 	seen := map[string]bool{}
+	var stations []model.Exercise
 	for _, ex := range env.servableWorkPool(methodology) {
-		if !opener[ex.ID] {
+		if !opener[ex.ID] && !seen[ex.ID] {
 			seen[ex.ID] = true
+			stations = append(stations, ex)
 		}
 	}
-	return len(seen)
+	feasible := feasibleBlockSize(stations,
+		len(env.effectivePatterns) > 0, env.resolution.pinIDs())
+	return len(stations), feasible
 }
 
 // effectiveWork pairs the declared work record with the
-// shape pool: the effective shape every surface reads, the
-// pool size it capped on, and whether it capped.
+// shape pool: the effective shape every surface reads, capped
+// on the smaller of the pool size and the feasible block
+// size (cycle 074), the pool size, and whether it capped.
 func (env *harnessEnv) effectiveWork(methodology *model.Methodology) (model.MethodologyWork, int, bool) {
 	if methodology == nil {
 		return model.MethodologyWork{}, 0, false
 	}
-	pool := env.shapePoolSize(methodology)
-	work, capped := effectiveBlockShape(methodology.GetWork(), pool)
+	pool, feasible := env.shapePool(methodology)
+	capValue := pool
+	if feasible > 0 && feasible < capValue {
+		capValue = feasible
+	}
+	work, capped := effectiveBlockShape(methodology.GetWork(), capValue)
 	return work, pool, capped
 }
 
@@ -732,9 +800,36 @@ func (env *harnessEnv) priceLoad(args harnessPriceArgs) (any, error) {
 // harnessToolDefinitions declares the four generic tools. The
 // draft schema mirrors the pipeline node result types; the
 // server decodes strictly and validate enforces semantics.
-func harnessToolDefinitions() []ToolDefinition {
+// The modifier vocabulary is closed in the schema (cycle
+// 074): the valid IDs the request carries, retrieved from
+// knowledge and equipment data, are the enum; an empty
+// vocabulary closes the array at zero items, because an
+// empty JSON Schema enum is not a valid schema and the
+// closed meaning is the same: emit [].
+func harnessToolDefinitions(modifiers []model.Modifier) []ToolDefinition {
 	str := map[string]any{"type": "string"}
 	strArr := map[string]any{"type": "array", "items": str}
+	var modifierIDs []string
+	seenModifier := map[string]bool{}
+	for _, mod := range modifiers {
+		if !seenModifier[mod.ID] {
+			seenModifier[mod.ID] = true
+			modifierIDs = append(modifierIDs, mod.ID)
+		}
+	}
+	modifierSchema := map[string]any{
+		"type":        "array",
+		"description": "no modifier IDs are valid for this session: emit []",
+		"maxItems":    0,
+		"items":       str,
+	}
+	if len(modifierIDs) > 0 {
+		modifierSchema = map[string]any{
+			"type":        "array",
+			"description": "only these modifier IDs, usually []",
+			"items":       map[string]any{"type": "string", "enum": modifierIDs},
+		}
+	}
 	obj := func(props map[string]any, required ...string) map[string]any {
 		schema := map[string]any{"type": "object", "properties": props, "additionalProperties": false}
 		if len(required) > 0 {
@@ -748,7 +843,7 @@ func harnessToolDefinitions() []ToolDefinition {
 		"duration":    map[string]any{"type": "integer", "description": "seconds"},
 		"weight_kg":   map[string]any{"type": "number"},
 		"rest":        map[string]any{"type": "integer", "description": "seconds"},
-		"modifiers":   strArr,
+		"modifiers":   modifierSchema,
 	}, "exercise_id", "reps", "duration", "weight_kg", "rest", "modifiers")
 	draft := obj(map[string]any{
 		"strategy": obj(map[string]any{
@@ -996,11 +1091,12 @@ func (env *harnessEnv) contextPrompt() (string, string) {
 		methodology := &candidates[i]
 		declared := methodology.GetWork()
 		work, pool, capped := env.effectiveWork(methodology)
+		_, feasible := env.shapePool(methodology)
 		slotCount, _, _ := env.slotPlan(methodology)
-		fmt.Fprintf(&rules, "- %s: exercises_per_hour=%d-%d slot_count=%d block_shape=%v activities_per_block=%d-%d repeats=%d-%d servable_pool=%d rest_step_seconds=%d min_compound_rest_seconds=%d load_kind=%s rep_range=%d-%d difficulty=%d-%d cardio_work=%v mobility_only=%v loaded_mobility=%v",
+		fmt.Fprintf(&rules, "- %s: exercises_per_hour=%d-%d slot_count=%d block_shape=%v activities_per_block=%d-%d repeats=%d-%d servable_pool=%d feasible_block=%d rest_step_seconds=%d min_compound_rest_seconds=%d load_kind=%s rep_range=%d-%d difficulty=%d-%d cardio_work=%v mobility_only=%v loaded_mobility=%v",
 			methodology.ID, methodology.GetExercisesPerHour().Min, methodology.GetExercisesPerHour().Max, slotCount,
 			work.BlockShape, work.ActivitiesPerBlock.Min, work.ActivitiesPerBlock.Max,
-			work.Repeats.Min, work.Repeats.Max, pool, work.RestStepSeconds, work.MinCompoundRestSeconds,
+			work.Repeats.Min, work.Repeats.Max, pool, feasible, work.RestStepSeconds, work.MinCompoundRestSeconds,
 			work.Load.Kind, work.Load.RepRange.Min, work.Load.RepRange.Max,
 			work.MinDifficulty, work.MaxDifficulty,
 			work.AllowsCardioWork, work.MobilityOnly, work.AllowsLoadedMobilityWork)
@@ -1010,7 +1106,7 @@ func (env *harnessEnv) contextPrompt() (string, string) {
 				declared.Repeats.Min, declared.Repeats.Max)
 		}
 		rules.WriteString("\n")
-		if note := blockShapeSelectionNote(methodology, false, pool); note != "" {
+		if note := blockShapeSelectionNote(methodology, false, pool, feasible); note != "" {
 			fmt.Fprintf(&rules, "  %s\n", note)
 		}
 	}
@@ -1019,6 +1115,13 @@ func (env *harnessEnv) contextPrompt() (string, string) {
 	for _, mod := range req.Modifiers {
 		fmt.Fprintf(&modifiers, "- %s patterns=%v antipatterns=%v\n",
 			mod.ID, mod.Patterns, mod.Antipatterns)
+	}
+	if len(req.Modifiers) == 0 {
+		// the empty vocabulary is declared, never omitted
+		// (cycle 074): an absent section read as a free
+		// vocabulary and the model invented modifier IDs.
+		modifiers.WriteString("- none: no modifier IDs are valid " +
+			"for this session; emit [] on every activity\n")
 	}
 
 	facts := req.Knowledge.FactsFor(pipeline.StepSelectExercises)
@@ -1050,7 +1153,7 @@ func runHarnessLoop(ctx context.Context, env *harnessEnv) (*harnessResult, error
 		return nil, fmt.Errorf("harness: reasoning provider does not support function tools")
 	}
 	system, user := env.contextPrompt()
-	session := tools.newToolSession(system, harnessToolDefinitions(), queryOpts{
+	session := tools.newToolSession(system, harnessToolDefinitions(env.req.Modifiers), queryOpts{
 		temperature:  harnessTemperature,
 		maxTokens:    harnessMaxTokens,
 		timeout:      harnessTurnTimeout,

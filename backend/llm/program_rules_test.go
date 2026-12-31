@@ -93,10 +93,12 @@ func TestGateUnrequestedCardioWork(t *testing.T) {
 	}
 }
 
-// Defect 2: the later heavy station of a duplicated pattern
+// Defect 2: the non-pin heavy station of a duplicated pattern
 // leaves the block under a contraindicated pattern; without the
-// constraint, or pinned, it stays. The tagged extension exercise
-// matches the contraindication through its data tag.
+// constraint it stays, and a pinned station counts as the first
+// of its pattern wherever it sits, so its non-pin partner is
+// the duplicate that leaves (cycle 074). The tagged extension
+// exercise matches the contraindication through its data tag.
 func TestDropDuplicateHeavyPatternActivities(t *testing.T) {
 	byID := programRulesByID(programRulesPool())
 	newLoad := func() pipeline.LoadProgramming {
@@ -120,8 +122,10 @@ func TestDropDuplicateHeavyPatternActivities(t *testing.T) {
 	}
 	pinned := dropDuplicateHeavyPatternActivities(newLoad(), true,
 		map[string]bool{"hinge-b": true}, byID)
-	if len(pinned.Routines[0].Blocks[0].Activities) != 3 {
-		t.Error("pinned duplicate station dropped")
+	kept := pinned.Routines[0].Blocks[0].Activities
+	if len(kept) != 2 || kept[0].ExerciseID != "push-a" ||
+		kept[1].ExerciseID != "hinge-b" {
+		t.Errorf("pinned activities = %+v, want the pin kept and its non-pin partner dropped", kept)
 	}
 	if !matchesContraindicatedPattern(byID["extension-a"], []string{"spinal extension"}) {
 		t.Error("spinal-extension tag does not match the contraindicated pattern")
