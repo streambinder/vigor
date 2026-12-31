@@ -211,3 +211,22 @@ func TestGenerateTrainingDerivedTypeAuto(t *testing.T) {
 		t.Errorf("trajectory steps = %v, want a PICK_TYPE step", training.Trajectory.Steps)
 	}
 }
+
+// TestGenerateTrainingDeclaredFlagUnavailable is the cycle 068
+// regression shape from the lifecycle campaign: a declared flag
+// combination no exercise can serve fails fast with the typed
+// error instead of an empty pool downstream.
+func TestGenerateTrainingDeclaredFlagUnavailable(t *testing.T) {
+	userID := setupTypeGeneration(t)
+	_, err := GenerateTraining(context.Background(), userID, 30, nil, "", "", nil, false, "", nil, nil, nil, "free_weights", []string{"isometric"}, false, false, []byte("req"), time.UTC, nil)
+	var unavailable *FlagUnavailableError
+	if !errors.As(err, &unavailable) {
+		t.Fatalf("GenerateTraining(isometric) = %v, want FlagUnavailableError", err)
+	}
+	if len(unavailable.Requested) != 1 || unavailable.Requested[0] != "isometric" {
+		t.Errorf("Requested = %v, want [isometric]", unavailable.Requested)
+	}
+	if !strings.Contains(unavailable.Error(), "isometric") {
+		t.Errorf("Error() = %q, want the requested flag named", unavailable.Error())
+	}
+}
