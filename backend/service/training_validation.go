@@ -85,6 +85,15 @@ func openerAndPinIDs(elements []pipeline.ExplicitElement) (map[string]int, map[s
 // idempotent and never moves repeats or the opener a second
 // time. It returns the validation error, if any.
 func prepareGeneratedTraining(training *model.Training, ctx generatedValidationContext) error {
+	// opener modes ride the validation context exercise
+	// modes, so prepare reads the same opener semantics
+	// harness finalization ran (cycle 069): zero minutes is
+	// no asked duration, and asked minutes never convert a
+	// reps exercise.
+	openerModes := make(map[string]string, len(ctx.openerMinutes))
+	for id := range ctx.openerMinutes {
+		openerModes[id] = ctx.exerciseModes[id]
+	}
 	validationErr := llm.FinalizeTrainingArtifact(training, llm.FinalizeArtifactOptions{
 		RestStepSeconds:     ctx.restStepSeconds,
 		MaxBlockRepeats:     ctx.maxBlockRepeats,
@@ -96,6 +105,7 @@ func prepareGeneratedTraining(training *model.Training, ctx generatedValidationC
 		WeightedModifierIDs: ctx.weightedModifierIDs,
 		WeightModifier:      WeightModifier,
 		OpenerMinutes:       ctx.openerMinutes,
+		OpenerModes:         openerModes,
 		PinIDs:              ctx.pinIDs,
 		// structural validation only — muscle coverage is owned
 		// by the strategy node, not the validator. It runs

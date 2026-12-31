@@ -894,6 +894,13 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 	for _, pool := range [][]model.Exercise{workExercises, elementCatalog, pinnedExercises} {
 		for _, ex := range pool {
 			exerciseMuscles[ex.ID] = ex.Muscles
+			// an opener or pin served from the element
+			// catalog still declares its mode, so
+			// validation and opener restore read it
+			// (cycle 069).
+			if _, known := exerciseModes[ex.ID]; !known {
+				exerciseModes[ex.ID] = ex.Mode
+			}
 		}
 	}
 
