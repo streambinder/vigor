@@ -132,6 +132,10 @@ func TestDeterministicGateMobilityPhase(t *testing.T) {
 	}
 	in = judgeFixtureInput()
 	in.Training.Routines[1].Blocks[0].Activities[0].ExerciseID = "windmill"
+	// loaded mobility carries its weight: a loadable work
+	// exercise at weight 0 is the missing_weight violation
+	// (cycle 069), not the mobility phase under test here.
+	in.Training.Routines[1].Blocks[0].Activities[0].WeightKg = 16
 	in.EquipmentIDs = []string{"barbell", "kettlebell"}
 	if gate := DeterministicGate(in); gate.Passed {
 		t.Errorf("undeclared loaded mobility gate = %+v, want violation", gate)

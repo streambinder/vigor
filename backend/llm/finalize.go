@@ -37,10 +37,14 @@ type FinalizeArtifactOptions struct {
 	WeightedModifierIDs map[string]bool
 	WeightModifier      string
 	// OpenerMinutes maps a protected opener exercise to the
-	// minutes the user asked for it; PinIDs is every soft pin
-	// the duration rebalance must not move. Both empty on the
-	// refine path, which keeps its current behavior.
+	// minutes the user asked for it, zero when no duration
+	// was asked; OpenerModes carries each opener exercise
+	// mode, so asked minutes never convert a reps exercise.
+	// PinIDs is every soft pin the duration rebalance must
+	// not move. All empty on the refine path, which keeps
+	// its current behavior.
 	OpenerMinutes map[string]int
+	OpenerModes   map[string]string
 	PinIDs        map[string]bool
 	// Validate, when set, runs the structural validation
 	// after normalization and before the duration policy: a
@@ -124,7 +128,7 @@ func FinalizeTrainingArtifact(training *model.Training, opts FinalizeArtifactOpt
 			protected[id] = true
 		}
 		training.SetDurationProtected(opts.TargetMinutes, protected)
-		restoreOpenerArtifact(training, opts.OpenerMinutes, opts.PinIDs, opts.TargetMinutes)
+		restoreOpenerArtifact(training, opts.OpenerMinutes, opts.OpenerModes, opts.PinIDs, opts.TargetMinutes)
 		if training.Methodology == "amrap" {
 			// an AMRAP length is a work time cap stored in
 			// Duration, not a sum of activities: the restore
@@ -172,19 +176,23 @@ func reorderRoutines(routines []model.Routine) []model.Routine {
 // duration scaler ran and rebalances the remaining work toward
 // the target: repeats for ordinary work, duration for a long
 // continuous bout, which never gains a repeat here either. Pin
-// blocks never move. This is the parameterized form of
-// restoreOpenerDuration, shared with the service prepare.
-func restoreOpenerArtifact(training *model.Training, openerMinutes map[string]int, pinIDs map[string]bool, targetMinutes int) {
+// blocks never move. An opener with no asked minutes, or on a
+// reps exercise, keeps its programmed dose, repeats, and rest
+// untouched (cycle 069): the scaler protection and the pin
+// exclusion already hold it fixed. This is the parameterized
+// form of restoreOpenerDuration, shared with the service
+// prepare.
+func restoreOpenerArtifact(training *model.Training, openerMinutes map[string]int, openerModes map[string]string, pinIDs map[string]bool, targetMinutes int) {
 	openerIDs := make([]string, 0, len(openerMinutes))
 	for id := range openerMinutes {
 		openerIDs = append(openerIDs, id)
 	}
 	sort.Strings(openerIDs)
 	for _, id := range openerIDs {
-		seconds := openerMinutes[id] * 60
-		if seconds <= 0 {
-			seconds = 300
+		if openerMinutes[id] <= 0 || openerModes[id] == "reps" {
+			continue
 		}
+		seconds := openerMinutes[id] * 60
 		for i := range training.Routines {
 			if training.Routines[i].Type != "work" {
 				continue
@@ -712,9 +720,11 @@ func (env *harnessEnv) finalizeDraft(draft harnessDraft) (*finalizedDraft, error
 		}
 	}
 	openerMinutes := make(map[string]int)
+	openerModes := make(map[string]string)
 	for _, pin := range resolution.pins {
 		if pin.element.Kind == "opener" {
 			openerMinutes[pin.exercise.ID] = pin.element.Minutes
+			openerModes[pin.exercise.ID] = pin.exercise.Mode
 		}
 	}
 	if err := FinalizeTrainingArtifact(training, FinalizeArtifactOptions{ //nolint:revive
@@ -728,6 +738,7 @@ func (env *harnessEnv) finalizeDraft(draft harnessDraft) (*finalizedDraft, error
 		WeightedModifierIDs: weightedModifierIDs,
 		WeightModifier:      model.WeightModifierID,
 		OpenerMinutes:       openerMinutes,
+		OpenerModes:         openerModes,
 		PinIDs:              resolution.pinIDs(),
 	}); err != nil {
 		return nil, err

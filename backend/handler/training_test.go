@@ -32,3 +32,10 @@ func TestTrainingErrorCode(t *testing.T) {
 		t.Errorf("trainingErrorMessage(%v) = %q, want %q", flagErr, got, flagErr.Error())
 	}
 }
+
+func TestTrainingErrorMessageFlagUnavailable(t *testing.T) {
+	err := &service.FlagUnavailableError{Requested: []string{"isometric"}, Type: "machines_cables"}
+	if got := trainingErrorMessage(err); got != err.Error() {
+		t.Errorf("trainingErrorMessage = %q, want %q", got, err.Error())
+	}
+}

@@ -398,6 +398,37 @@ func DeterministicGate(in JudgeInput) GateResult {
 						"invented load: exercise %s carries %gkg in a duration-kind methodology with no load target; emit weight_kg 0 or a targeted load",
 						activity.ExerciseID, activity.WeightKg))
 				}
+				// Missing weight, gate parity with service
+				// validation (cycle 069): a loadable work
+				// exercise at weight 0 is refused as
+				// malformed after commit, so validate must
+				// see it on the finalized artifact. The
+				// only exemption is the service one: a
+				// duration-kind station extraction never
+				// priced emits weight 0 by design (cycles
+				// 054/055). A pin and an explicit program
+				// keep no exemption here.
+				if routine.Type == "work" && ex.Loadable && activity.WeightKg == 0 &&
+					!(in.LoadKind == model.LoadKindDuration && !loadTargeted[activity.ExerciseID]) {
+					violate(fmt.Sprintf(
+						"missing_weight: exercise %s is loadable but programmed with weight_kg 0; price it and emit the priced weight, or replace it with a bodyweight exercise",
+						activity.ExerciseID))
+				}
+				// Mode mismatch, the same parity: service
+				// validation refuses a reps-only exercise
+				// programmed with duration and a
+				// duration-only exercise programmed with
+				// reps, wherever the exercise is known.
+				switch {
+				case ex.Mode == "reps" && activity.Reps == 0:
+					violate(fmt.Sprintf(
+						"mode_mismatch: exercise %s is reps-only but programmed with duration %ds and 0 reps; emit reps instead of duration",
+						activity.ExerciseID, activity.Duration))
+				case ex.Mode == "duration" && activity.Duration == 0:
+					violate(fmt.Sprintf(
+						"mode_mismatch: exercise %s is duration-only but programmed with %d reps and 0 duration; emit duration instead of reps",
+						activity.ExerciseID, activity.Reps))
+				}
 				// Hard constraint: an explicit exclusion
 				// present in the program, unless a higher-rank
 				// pin of the same exercise outranked it.
@@ -612,22 +643,30 @@ func DeterministicGate(in JudgeInput) GateResult {
 			if element.Kind != "opener" || demotedOpener[exerciseID] {
 				continue
 			}
+			// no asked minutes, or a reps exercise asked
+			// minutes cannot convert (cycle 069): the
+			// opener opens alone in its own first block
+			// at its programmed dose, no duration claim.
+			preserved := element.Minutes <= 0 ||
+				in.Exercises[exerciseID].Mode == "reps"
 			seconds := element.Minutes * 60
-			if seconds <= 0 {
-				seconds = 300
-			}
 			opens := false
 			for _, routine := range in.Training.Routines {
 				if routine.Type != "work" || len(routine.Blocks) == 0 {
 					continue
 				}
 				first := routine.Blocks[0]
-				opens = first.Repeats == 1 && len(first.Activities) == 1 &&
+				opens = len(first.Activities) == 1 &&
 					first.Activities[0].ExerciseID == exerciseID &&
-					first.Activities[0].Duration == seconds
+					(preserved || (first.Repeats == 1 &&
+						first.Activities[0].Duration == seconds))
 				break
 			}
-			if !opens {
+			if !opens && preserved {
+				violate(fmt.Sprintf(
+					"pin presence: opener %s does not open the work program alone in its own first block",
+					exerciseID))
+			} else if !opens {
 				violate(fmt.Sprintf(
 					"pin presence: opener %s does not open the work program alone at %d minutes",
 					exerciseID, seconds/60))
