@@ -3,7 +3,9 @@ package engine_test
 import (
 	"context"
 	"errors"
+	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -33,6 +35,53 @@ type failingAdapter struct{ vigor.Fake }
 
 func (f *failingAdapter) SyncHealth(day health.Day, loc *time.Location) error {
 	return errors.New("sync down")
+}
+
+// explicitAdapter reports every served session as an explicit
+// program (cycle 075), so the engine plumbing into the oracle
+// is observable in the session evidence.
+type explicitAdapter struct{ vigor.Fake }
+
+func (a *explicitAdapter) Generate(req engine.GenerateRequest) (engine.Served, error) {
+	served, err := a.Fake.Generate(req)
+	served.ExplicitProgram = true
+	return served, err
+}
+
+func TestRunExplicitProgramMetrics(t *testing.T) {
+	profile, _ := profiles.ByID("plan-user")
+	plan := actor.WeekPlan{Days: []actor.DayIntention{
+		{Action: "train", DurationMin: 85, Prompt: "complete program"},
+		{Action: "rest"},
+		{Action: "rest"},
+		{Action: "rest"},
+		{Action: "rest"},
+		{Action: "rest"},
+		{Action: "rest"},
+	}}
+	out := filepath.Join(t.TempDir(), "run")
+	if _, err := engine.Run(context.Background(), engine.Config{
+		Profile: profile, Length: "1w", Seed: 9,
+		Start: time.Date(2027, 1, 4, 0, 0, 0, 0, time.UTC),
+		Actor: scriptedActor{plan}, Adapter: &explicitAdapter{},
+		OutDir: out,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	sessions, err := os.ReadFile(filepath.Join(out, "sessions.jsonl"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{
+		`"explicit_program_count":1`, `"explicit_duration_ratio":`,
+	} {
+		if !strings.Contains(string(sessions), want) {
+			t.Errorf("sessions evidence misses %s", want)
+		}
+	}
+	if strings.Contains(string(sessions), "duration_out_of_band") {
+		t.Error("explicit session flagged duration_out_of_band")
+	}
 }
 
 func TestRunScriptedWeek(t *testing.T) {

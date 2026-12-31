@@ -524,7 +524,16 @@ type ExerciseSelection struct {
 	// trajectories recorded before the record existed; the
 	// declared extraction stands there.
 	EffectiveBlockShape *BlockShapeRecord `json:"effective_block_shape,omitempty"`
-	FactIDs             []string          `json:"fact_ids,omitempty"`
+	// ExplicitProgram records that the session is a literal
+	// user program (cycle 075): it carries its own session
+	// length, unscaled and unbounded by the requested
+	// duration. Code-written over whatever the draft
+	// carried, on the selection step only, so trajectory
+	// readers see the classification the generation ran
+	// under. Absent means not explicit, which also reads
+	// trajectories recorded before the record existed.
+	ExplicitProgram bool     `json:"explicit_program,omitempty"`
+	FactIDs         []string `json:"fact_ids,omitempty"`
 }
 
 // BlockShapeRecord is the effective block shape of one

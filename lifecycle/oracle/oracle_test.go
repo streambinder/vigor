@@ -266,8 +266,8 @@ func TestReadinessMetricsOnly(t *testing.T) {
 			t.Errorf("readiness metrics: %v", res.Metrics)
 		}
 	}
-	if Version != 3 {
-		t.Errorf("oracle version %d, want 3", Version)
+	if Version != 4 {
+		t.Errorf("oracle version %d, want 4", Version)
 	}
 }
 
@@ -311,7 +311,62 @@ func TestEvaluateWorkTypeExemption(t *testing.T) {
 	if hasAnomaly(res, "mixed_work_type") {
 		t.Errorf("exempt work read as mixed: %v", res.Anomalies)
 	}
-	if Version != 3 {
-		t.Errorf("oracle version %d, want 3", Version)
+	if Version != 4 {
+		t.Errorf("oracle version %d, want 4", Version)
+	}
+}
+
+// Cycle 075: an explicit program carries its own session
+// length, so a literal program far under the requested
+// duration is designed behaviour, not an anomaly. The
+// fixture is the advanced day-21 form: four work blocks
+// with schema 5, 4, 3 and 3 sets serving 24 minutes
+// against a requested 85, ratio 0.28. Explicit records the
+// separate ratio and count and no duration_ratio; the
+// identical non-explicit session still flags.
+func TestEvaluateExplicitProgramDuration(t *testing.T) {
+	work := model.Routine{Type: "work"}
+	for _, repeats := range []int{5, 4, 3, 3} {
+		work.Blocks = append(work.Blocks, model.Block{
+			Repeats: repeats, Rest: 60,
+			Activities: []model.Activity{{ExerciseID: "x", Duration: 40}},
+		})
+	}
+	in := goodInput()
+	in.Training = &model.Training{
+		Methodology: "strength", Routines: []model.Routine{work},
+	}
+	in.RequestedDuration = 85
+	in.ExplicitProgram = true
+	res := Evaluate(in)
+	if res.Metrics["duration_min"] != 24 {
+		t.Fatalf("served duration = %v, want 24", res.Metrics["duration_min"])
+	}
+	if hasAnomaly(res, "duration_out_of_band") {
+		t.Errorf("explicit program flagged: %v", res.Anomalies)
+	}
+	if res.Metrics["explicit_duration_ratio"] != 0.28 ||
+		res.Metrics["explicit_program_count"] != 1 {
+		t.Errorf("explicit metrics: %v", res.Metrics)
+	}
+	if _, ok := res.Metrics["duration_ratio"]; ok {
+		t.Errorf("explicit session carries duration_ratio: %v", res.Metrics)
+	}
+	// The identical served session, not explicit, still flags
+	// and keeps the ordinary ratio.
+	in.ExplicitProgram = false
+	res = Evaluate(in)
+	if !hasAnomaly(res, "duration_out_of_band") {
+		t.Errorf("non-explicit collapse unflagged: %v", res.Anomalies)
+	}
+	if res.Metrics["duration_ratio"] != 0.28 ||
+		res.Metrics["explicit_program_count"] != 0 {
+		t.Errorf("non-explicit metrics: %v", res.Metrics)
+	}
+	if _, ok := res.Metrics["explicit_duration_ratio"]; ok {
+		t.Errorf("non-explicit session carries explicit ratio: %v", res.Metrics)
+	}
+	if Version != 4 {
+		t.Errorf("oracle version %d, want 4", Version)
 	}
 }

@@ -913,9 +913,13 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	)
 
 	// the element extraction and its conflict records ride the
-	// selection step (cycle 022, R5).
+	// selection step (cycle 022, R5). The explicit flag rides
+	// it too (cycle 075), code-written over whatever the
+	// selection draft carried: trajectory readers see the
+	// classification this generation ran under.
 	exerciseResult.Elements = resolution.elements
 	exerciseResult.Conflicts = conflicts
+	exerciseResult.ExplicitProgram = explicitProgram
 
 	// loud failure (cycle 021, R6): a selection with no usable work
 	// exercise fails here instead of flowing into the load node and

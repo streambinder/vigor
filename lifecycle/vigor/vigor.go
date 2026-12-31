@@ -661,25 +661,30 @@ func (r *Real) served(training *model.Training) (engine.Served, error) {
 	replay.User = model.User{}
 	replay.Gym = nil
 	replay.Parent = nil
+	exemptIDs, explicitProgram := selectionRecord(training)
 	return engine.Served{
 		TrainingID: training.ID.String(), Training: &replay,
 		Activities: activities, TrajectoryRef: ref,
-		TypeExemptExerciseIDs: typeExemptExerciseIDs(training),
+		TypeExemptExerciseIDs: exemptIDs,
+		ExplicitProgram:       explicitProgram,
 	}, nil
 }
 
-// typeExemptExerciseIDs reads the type-filter exemptions the
-// selection step recorded (cycle 072): soft pins and the opener
-// that beat the type pool filter, and survival fills appended
-// after load programming. The oracle exempts them from the
-// work-type check; favorites are exempt from the profile. An
-// absent or unparsable step contributes none, matching the
-// backend step readers.
-func typeExemptExerciseIDs(training *model.Training) []string {
+// selectionRecord reads the code-written records the selection
+// step carries: the type-filter exemptions (cycle 072), soft
+// pins and the opener that beat the type pool filter and
+// survival fills appended after load programming, and the
+// explicit-program flag (cycle 075). The oracle exempts the
+// first set from the work-type check, favorites exempt from
+// the profile, and the flag from the duration band. An absent
+// or unparsable step contributes none and not explicit,
+// matching the backend step readers.
+func selectionRecord(training *model.Training) ([]string, bool) {
 	if training.Trajectory == nil {
-		return nil
+		return nil, false
 	}
 	exempt := map[string]bool{}
+	explicitProgram := false
 	for _, step := range training.Trajectory.Steps {
 		if step.Step != string(pipeline.StepSelectExercises) {
 			continue
@@ -705,13 +710,16 @@ func typeExemptExerciseIDs(training *model.Training) []string {
 				exempt[survival.ExerciseID] = true
 			}
 		}
+		if selection.ExplicitProgram {
+			explicitProgram = true
+		}
 	}
 	ids := make([]string, 0, len(exempt))
 	for id := range exempt {
 		ids = append(ids, id)
 	}
 	sort.Strings(ids)
-	return ids
+	return ids, explicitProgram
 }
 
 // classes loads the declared load classes from the knowledge

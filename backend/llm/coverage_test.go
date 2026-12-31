@@ -973,6 +973,19 @@ func TestGenTrainingDAGExplicitProgram(t *testing.T) {
 	if training == nil || len(steps) == 0 || steps[0].Step != string(pipeline.StepDeriveParams) {
 		t.Errorf("explicit steps = %v", steps)
 	}
+	// Cycle 075: the selection step records the explicit
+	// classification code-side, so trajectory readers see
+	// the program ran unscaled and unbounded by duration.
+	recorded := false
+	for _, step := range steps {
+		if step.Step == string(pipeline.StepSelectExercises) &&
+			strings.Contains(step.LLM.Data().Output, `"explicit_program":true`) {
+			recorded = true
+		}
+	}
+	if !recorded {
+		t.Errorf("selection step carries no explicit record: %v", steps)
+	}
 }
 
 func TestGenTrainingDAGFreeTextDerive(t *testing.T) {

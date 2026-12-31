@@ -17,7 +17,9 @@ import (
 // rest, external, travel, illness, pain, skip. Event is one of the
 // canonical event names or empty. Flags are exercise flags from the
 // knowledge vocabulary only; partner and the prompt switches are
-// booleans, never flags.
+// booleans, never flags. DurationMin agrees with Prompt: when the
+// prompt writes a complete program, the duration is the estimate of
+// that program's length, not the usual session length (cycle 075).
 type DayIntention struct {
 	Action         string   `json:"action"`
 	Gym            string   `json:"gym,omitempty"`
@@ -157,6 +159,7 @@ gym is an equipment bundle name from the profile gyms, or hotel/bodyweight while
 muscles values come from: chest, back, shoulders, arms, core, glutes, legs.
 with_partner, disable_default and disable_gym are booleans: set with_partner when a partner joins, disable_default to skip the default prompt that day, disable_gym to skip the gym prompt that day. They are never flags.
 external_kind names the outside activity on external days.
+duration_min and prompt must agree: if prompt writes a complete program, exercises with sets and reps or durations for the whole session, duration_min is your estimate of that program's length, not your usual session length. If you want the full usual duration, leave part of the session unspecified in prompt.
 `)
 	if len(vocab.Types) > 0 {
 		fmt.Fprintf(&b, "type is empty or one of: %s.\n", strings.Join(vocab.Types, ", "))

@@ -419,9 +419,16 @@ func TestServableWorkPoolSharedWithSearch(t *testing.T) {
 // identical, and absent or empty records extract as none.
 func TestEffectiveBlockShapeRecordRoundTrip(t *testing.T) {
 	env := roundsFixtureEnv(t, 2)
-	finalized, err := env.finalizeDraft(roundsFixtureDraft())
+	draft := roundsFixtureDraft()
+	// Cycle 075: a harness session is never explicit, so
+	// finalization clears the record over the draft.
+	draft.Selection.ExplicitProgram = true
+	finalized, err := env.finalizeDraft(draft)
 	if err != nil {
 		t.Fatal(err)
+	}
+	if finalized.Selection.ExplicitProgram {
+		t.Error("harness finalization kept the explicit record")
 	}
 	record := finalized.Selection.EffectiveBlockShape
 	want := pipeline.BlockShapeRecord{
