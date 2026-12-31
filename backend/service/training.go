@@ -87,6 +87,23 @@ func (e *TypeUnavailableError) Error() string {
 	return fmt.Sprintf("training type %q has no exercise for this equipment; available types: %s", e.Requested, strings.Join(e.Available, ", "))
 }
 
+// FlagUnavailableError reports declared training Flags with no
+// servable exercise for the requested Type and equipment,
+// listing the Types that are available instead. The handler maps
+// it to a 400 carrying the message, like the Type error. Derived
+// flags never raise it: an unservable derived flag drops instead
+// (cycle 068), because an inference must not make generation
+// impossible.
+type FlagUnavailableError struct {
+	Requested []string
+	Type      string
+	Available []string
+}
+
+func (e *FlagUnavailableError) Error() string {
+	return fmt.Sprintf("training flags %q have no exercise for this type and equipment; available types: %s", strings.Join(e.Requested, ", "), strings.Join(e.Available, ", "))
+}
+
 // promptDerivation holds the result of deriving the tuning parameters of a
 // prompted request upfront, along with the catalogs the DAG needs to apply
 // and reference the derivation.
@@ -398,6 +415,12 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 	// filters come from the derivation where the user left gaps
 	var derivation *promptDerivation
 	var articles []string
+	// provenance of the tuning parameters derivation may fill:
+	// a derived Type or flag is the engine's inference and drops
+	// when unservable; a declared one is the user's choice and
+	// fails fast instead (cycle 068).
+	derivedType := false
+	derivedFlags := false
 	originalPrompt := composeStickyPrompt(stickyPrompt, prompt)
 	if analyze {
 		for _, url := range util.ExtractURLs(originalPrompt) {
@@ -456,9 +479,11 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		}
 		if exerciseType == "" && derivation.derived.Type != "" {
 			exerciseType = derivation.derived.Type
+			derivedType = true
 		}
 		if len(flags) == 0 && len(derivation.derived.Flags) > 0 {
 			flags = derivation.derived.Flags
+			derivedFlags = true
 		}
 		if derivation.derived.SkipWarmupCooldown {
 			skipWarmupCooldown = true
@@ -619,7 +644,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		// RetrieveMethodology returns nil with no error when no
 		// methodology was given or derived, so the mobility-only
 		// flag reads through a nil guard.
-		if exerciseType != "" {
+		{
 			var work model.MethodologyWork
 			if methodologyData != nil {
 				work = methodologyData.GetWork()
@@ -632,15 +657,49 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			for _, t := range available {
 				availableIDs = append(availableIDs, t.ID)
 			}
-			found := false
-			for _, t := range available {
-				if t.ID == exerciseType {
-					found = true
-					break
+			if exerciseType != "" {
+				found := false
+				for _, t := range available {
+					if t.ID == exerciseType {
+						found = true
+						break
+					}
+				}
+				if !found {
+					if !derivedType {
+						return nil, &TypeUnavailableError{Requested: exerciseType, Available: availableIDs}
+					}
+					// a derived Type no exercise can serve drops:
+					// the inference never makes generation
+					// impossible (cycle 068).
+					log.Warn().Str("derived_type", exerciseType).Msg("derived training type has no servable exercise, dropping it")
+					exerciseType = ""
 				}
 			}
-			if !found {
-				return nil, &TypeUnavailableError{Requested: exerciseType, Available: availableIDs}
+			if len(flags) > 0 {
+				servable, countErr := rag.ServableWorkCount(equipmentIDs, work, exerciseType, flags)
+				if countErr != nil {
+					return nil, countErr
+				}
+				if servable == 0 {
+					if !derivedFlags {
+						return nil, &FlagUnavailableError{Requested: flags, Type: exerciseType, Available: availableIDs}
+					}
+					// derived flags no exercise can serve drop
+					// whole, for the same reason; the summary
+					// re-sanitizes against the effective
+					// parameters so the copy never claims them.
+					log.Warn().Strs("derived_flags", flags).Str("type", exerciseType).Msg("derived training flags have no servable exercise, dropping them")
+					flags = nil
+					if derivation != nil {
+						derivation.derived.Summary = llm.SanitizeDerivedSummary(
+							derivation.derived.Summary, llm.DeclaredParams{
+								Goals: effectiveGoals, Muscles: muscles, Equipment: equipment,
+								Methodology: methodology, Type: exerciseType, Flags: flags,
+							})
+						prompt = promptRetrievalQuery(derivation.derived.Summary, articles, originalPrompt)
+					}
+				}
 			}
 		}
 		workExercises, err = rag.RetrieveWorkExercises(profiles, effectiveGoals, equipmentIDs, proficiencies, proficiencyMargin, methodologyData, muscles, exerciseType, flags, prompt, allFavoriteExercises, recentExclusions(recentExerciseIDs, database.ResolveExerciseIDs(allFavoriteExercises)), duration)

@@ -252,6 +252,51 @@ func AvailableExerciseTypes(equipment []string, work model.MethodologyWork) ([]T
 	return available, nil
 }
 
+// ServableWorkCount counts the work-pool exercises servable with
+// the equipment, methodology work scope, Type, and Flags: the
+// same predicates the retrieval applies, so a zero count is a
+// pool the retrieval would return empty. An empty Type or flag
+// list narrows nothing. Flags match as a superset, the retrieval
+// semantics, checked in Go over the servable rows.
+func ServableWorkCount(equipment []string, work model.MethodologyWork, exerciseType string, flags []string) (int, error) {
+	query := database.Knowledge.
+		Table("exercises").
+		Select(`"exercises"."flags"`).
+		Scopes(admittedWorkScope(work), servableWith(equipment))
+	if exerciseType != "" {
+		query = query.Where(`"exercises"."type" = ?`, exerciseType)
+	}
+	var rows []model.Exercise
+	if err := query.Find(&rows).Error; err != nil {
+		return 0, err
+	}
+	count := 0
+	for _, row := range rows {
+		if hasAllFlags(row.Flags, flags) {
+			count++
+		}
+	}
+	return count, nil
+}
+
+// hasAllFlags reports whether the exercise flags cover every
+// requested flag.
+func hasAllFlags(exerciseFlags, requested []string) bool {
+	for _, flag := range requested {
+		found := false
+		for _, carried := range exerciseFlags {
+			if carried == flag {
+				found = true
+				break
+			}
+		}
+		if !found {
+			return false
+		}
+	}
+	return true
+}
+
 // explicitProgramMovementNeighbors caps the semantic neighbors each pinned
 // movement brings into an explicit program work pool.
 const explicitProgramMovementNeighbors = 4
