@@ -532,9 +532,12 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 			openerPinned = true
 			openerRank = element.Rank
 			openerExerciseID = exercise.ID
-			if element.Minutes <= 0 {
-				element.Minutes = 5
-			}
+			// minutes stay as extracted (cycle 069): zero
+			// means no duration was asked, an opener
+			// position at its programmed dose, never an
+			// invented bout. The recorded element, the
+			// pin, the gate, and the service prepare all
+			// read the same value.
 		}
 		pinned[exercise.ID] = true
 		resolution.pins = append(resolution.pins, softPin{
@@ -664,9 +667,19 @@ func elementPromptNote(resolution elementResolution, patterns []string) string {
 	for _, pin := range resolution.pins {
 		switch pin.element.Kind {
 		case "opener":
-			lines = append(lines, fmt.Sprintf(
-				"- Opener: %s (%s) first, %d minutes, alone in its own block, outside the work-exercise budget and outside the declared block shape. Never pair it with a work exercise to fill a block. It must be in the session.",
-				pin.exercise.Name, pin.exercise.ID, pin.element.Minutes))
+			if pin.element.Minutes > 0 && pin.exercise.Mode != "reps" {
+				lines = append(lines, fmt.Sprintf(
+					"- Opener: %s (%s) first, %d minutes, alone in its own block, outside the work-exercise budget and outside the declared block shape. Never pair it with a work exercise to fill a block. It must be in the session.",
+					pin.exercise.Name, pin.exercise.ID, pin.element.Minutes))
+			} else {
+				// no asked duration, or a reps exercise
+				// asked minutes cannot convert (cycle
+				// 069): the opener is a position at its
+				// programmed dose in its own mode.
+				lines = append(lines, fmt.Sprintf(
+					"- Opener: %s (%s) first, alone in its own block, outside the work-exercise budget and outside the declared block shape, programmed at its normal dose in its own mode. Never pair it with a work exercise to fill a block. It must be in the session.",
+					pin.exercise.Name, pin.exercise.ID))
+			}
 		case "finisher":
 			lines = append(lines, fmt.Sprintf(
 				"- Finisher: %s (%s) last. It must be in the session.",
@@ -863,6 +876,36 @@ func enforceSoftPinLoad(load *pipeline.LoadProgramming, resolution elementResolu
 	var survivals []pipeline.SurvivalRecord
 	for _, pin := range resolution.pins {
 		if pin.element.Kind == "opener" {
+			if openerPreservesDose(pin) && !loadHasExercise(load, pin.exercise.ID) {
+				// the load dropped a no-minutes or reps
+				// opener (cycle 069): survival restores
+				// it at a priced dose under the guard,
+				// as a named pin, then placement moves
+				// it first. A loadable opener without a
+				// target is refused and recorded, never
+				// appended weightless or as an invented
+				// duration bout.
+				var survival pipeline.SurvivalRecord
+				*load, survival = appendSurvivalBlock(*load, "", pin.exercise, pin.exercise.Mode, 2, guard)
+				survivals = append(survivals, survival)
+				if survival.Kind != "appended" {
+					records = append(records, pipeline.ConflictRecord{
+						Element: pin.element.Name, Kind: pin.element.Kind, Source: pin.element.Source,
+						Rank: pin.element.Rank, Opponent: "load", Winner: "load",
+						Reason:     "the explicit element could not be restored with a valid dose: " + survival.Note,
+						ExerciseID: pin.exercise.ID,
+					})
+					continue
+				}
+				placeOpener(load, pin)
+				records = append(records, pipeline.ConflictRecord{
+					Element: pin.element.Name, Kind: pin.element.Kind, Source: pin.element.Source,
+					Rank: pin.element.Rank, Opponent: "load", Winner: "prompt",
+					Reason:     "the load dropped the explicit element; the prompt wins",
+					ExerciseID: pin.exercise.ID,
+				})
+				continue
+			}
 			if placeOpener(load, pin) {
 				records = append(records, pipeline.ConflictRecord{
 					Element: pin.element.Name, Kind: pin.element.Kind, Source: pin.element.Source,
@@ -972,33 +1015,56 @@ func appendWorkBlock(load *pipeline.LoadProgramming, block pipeline.ProgrammedBl
 	})
 }
 
+// openerPreservesDose reports whether the opener keeps its
+// programmed dose instead of becoming a duration bout: no
+// minutes were asked, or the exercise is reps-mode and asked
+// minutes cannot convert it (cycle 069). Asked minutes on a
+// duration or either-mode exercise are the continuous bout.
+func openerPreservesDose(pin softPin) bool {
+	return pin.element.Minutes <= 0 || pin.exercise.Mode == "reps"
+}
+
 // placeOpener puts the opener first in the work routine as its own
-// block at the asked minutes, extracting it from wherever the load
-// put it. It reports whether a repair was needed.
+// block, extracting it from wherever the load put it. Asked
+// minutes on a non-reps exercise place one continuous bout; a
+// preserved opener moves with its programmed activity, repeats,
+// and block rest unchanged. It reports whether a repair was
+// needed.
 func placeOpener(load *pipeline.LoadProgramming, pin softPin) bool {
+	preserved := openerPreservesDose(pin)
 	seconds := pin.element.Minutes * 60
-	if seconds <= 0 {
-		seconds = 300
-	}
-	// already first, alone, at the asked duration: nothing to do.
+	// already first and alone, at the asked duration for a
+	// bout: nothing to do.
 	for _, routine := range load.Routines {
 		if routine.Type != "work" || len(routine.Blocks) == 0 {
 			continue
 		}
 		first := routine.Blocks[0]
-		if first.Repeats == 1 && len(first.Activities) == 1 &&
+		if len(first.Activities) == 1 &&
 			first.Activities[0].ExerciseID == pin.exercise.ID &&
-			first.Activities[0].Duration == seconds {
+			(preserved || (first.Repeats == 1 && first.Activities[0].Duration == seconds)) {
 			return false
 		}
 		break
 	}
+	var extracted *pipeline.ProgrammedBlock
 	for i := range load.Routines {
 		for j := range load.Routines[i].Blocks {
-			acts := load.Routines[i].Blocks[j].Activities[:0]
-			for _, act := range load.Routines[i].Blocks[j].Activities {
+			block := load.Routines[i].Blocks[j]
+			acts := block.Activities[:0]
+			for _, act := range block.Activities {
 				if act.ExerciseID != pin.exercise.ID {
 					acts = append(acts, act)
+					continue
+				}
+				if extracted == nil && load.Routines[i].Type == "work" {
+					// the first work occurrence carries
+					// the programmed dose and repeats.
+					extracted = &pipeline.ProgrammedBlock{
+						Activities: []pipeline.ProgrammedActivity{act},
+						Repeats:    block.Repeats,
+						Rest:       block.Rest,
+					}
 				}
 			}
 			load.Routines[i].Blocks[j].Activities = acts
@@ -1016,6 +1082,9 @@ func placeOpener(load *pipeline.LoadProgramming, pin softPin) bool {
 			ExerciseID: pin.exercise.ID, Duration: seconds,
 		}},
 		Repeats: 1,
+	}
+	if preserved && extracted != nil {
+		opener = *extracted
 	}
 	for i := range load.Routines {
 		if load.Routines[i].Type == "work" {
@@ -1036,12 +1105,14 @@ func placeOpener(load *pipeline.LoadProgramming, pin softPin) bool {
 // parameterized form is restoreOpenerArtifact (finalize.go).
 func restoreOpenerDuration(training *model.Training, resolution elementResolution, targetMinutes int) {
 	openerMinutes := make(map[string]int)
+	openerModes := make(map[string]string)
 	for _, pin := range resolution.pins {
 		if pin.element.Kind == "opener" {
 			openerMinutes[pin.exercise.ID] = pin.element.Minutes
+			openerModes[pin.exercise.ID] = pin.exercise.Mode
 		}
 	}
-	restoreOpenerArtifact(training, openerMinutes, resolution.pinIDs(), targetMinutes)
+	restoreOpenerArtifact(training, openerMinutes, openerModes, resolution.pinIDs(), targetMinutes)
 }
 
 func absInt(n int) int {
