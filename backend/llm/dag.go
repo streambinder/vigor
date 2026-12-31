@@ -4229,10 +4229,20 @@ func exerciseCountBand(methodology *model.Methodology, durationMinutes int) (int
 // or no seconds-per-repeat estimate, and when the inputs
 // cannot support an estimate.
 func loadRepeatGuide(methodology *model.Methodology, durationMinutes, workExercises int, explicitProgram bool) int {
-	if explicitProgram || durationMinutes <= 0 || workExercises <= 0 || methodology == nil {
+	if explicitProgram || methodology == nil {
 		return 0
 	}
-	work := methodology.GetWork()
+	return loadRepeatGuideWork(methodology.GetWork(), durationMinutes, workExercises)
+}
+
+// loadRepeatGuideWork is the guide over one work record: the
+// load node hands it the effective record (cycle 071), so
+// the guide clamps to the effective repeats maximum a small
+// selected pool widened, never the declared one.
+func loadRepeatGuideWork(work model.MethodologyWork, durationMinutes, workExercises int) int {
+	if durationMinutes <= 0 || workExercises <= 0 {
+		return 0
+	}
 	if work.Repeats.Max <= 0 || work.SecondsPerRepeat <= 0 {
 		return 0
 	}
@@ -4321,7 +4331,11 @@ func runExercisesNode(
 				". Cover each reserved muscle with a primary work exercise.\n"
 		}
 	}
-	p.User += blockShapeSelectionNote(methodology, explicitProgram)
+	// the note reads the effective shape over the filtered
+	// pool handed to the node (cycle 071), the same helper
+	// the harness prompt reads; an explicit program renders
+	// nothing, as before.
+	p.User += blockShapeSelectionNote(methodology, explicitProgram, distinctPoolSize(workExercises))
 	p.User += elementNote
 	p.User += retryFeedbackNote(retryFeedback)
 
@@ -4907,15 +4921,21 @@ func runLoadNode(
 			workExercises++
 		}
 	}
-	targetRounds := loadRepeatGuide(methodology, duration, workExercises, explicitProgram)
-	if cap := constraints.RepeatsCap(); cap > 0 && targetRounds > cap {
-		targetRounds = cap
-	}
+	// the load node extracts the effective shape over the
+	// selected work count (cycle 071), the same helper the
+	// harness reads, and the repeat guide clamps to the
+	// effective maximum. An explicit program stays literal:
+	// no guide, no shape.
 	var activitiesPerBlock, blockRepeats model.CountRange
+	targetRounds := 0
 	if methodology != nil && !explicitProgram {
-		work := methodology.GetWork()
+		work, _ := effectiveBlockShape(methodology.GetWork(), workExercises)
 		activitiesPerBlock, blockRepeats = work.ActivitiesPerBlock, work.Repeats
 		blockRepeats, _ = intersectRepeatsRange(blockRepeats, constraints)
+		targetRounds = loadRepeatGuideWork(work, duration, workExercises)
+	}
+	if cap := constraints.RepeatsCap(); cap > 0 && targetRounds > cap {
+		targetRounds = cap
 	}
 	p := model.LLMPrompt{
 		System: prompt.NodeLoadSystem(methodology, len(modifiers) > 0, len(modifierVariants) > 0, explicitProgram),

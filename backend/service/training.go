@@ -324,6 +324,44 @@ func validateExerciseFlags(flags []string) error {
 	return nil
 }
 
+// applyEffectiveBlockShape folds the recorded effective
+// block shape into the service gate extraction (cycle 071):
+// the recorded activities and repeats ranges and the scaler
+// maximum replace the declared extraction, then the prompt
+// repeats cap narrows them (cycle 052), so a user cap still
+// wins over the widened effective maximum. The service
+// cannot recompute the servable pool (the avoid list, rested
+// primaries, and exclusions are generation-internal), so the
+// record is the parity mechanism. No record, and an explicit
+// program, leave the declared extraction standing; the cap
+// narrowing is the one the declared ranges always took.
+func applyEffectiveBlockShape(
+	record *pipeline.BlockShapeRecord,
+	explicitProgram bool,
+	activitiesPerBlock, blockRepeats model.CountRange,
+	maxBlockRepeats, repeatsCap int,
+) (model.CountRange, model.CountRange, int) {
+	if !explicitProgram && record != nil && record.ActivitiesMax > 0 {
+		activitiesPerBlock = model.CountRange{Min: record.ActivitiesMin, Max: record.ActivitiesMax}
+		if record.RepeatsMax > 0 {
+			blockRepeats = model.CountRange{Min: record.RepeatsMin, Max: record.RepeatsMax}
+			maxBlockRepeats = record.RepeatsMax
+		}
+	}
+	if repeatsCap > 0 && !explicitProgram {
+		if maxBlockRepeats == 0 || repeatsCap < maxBlockRepeats {
+			maxBlockRepeats = repeatsCap
+		}
+		if blockRepeats.Max == 0 || repeatsCap < blockRepeats.Max {
+			blockRepeats.Max = repeatsCap
+		}
+		if blockRepeats.Min > repeatsCap {
+			blockRepeats.Min = repeatsCap
+		}
+	}
+	return activitiesPerBlock, blockRepeats, maxBlockRepeats
+}
+
 func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equipment []string, gymID, prompt string, partners []string, skipWarmupCooldown bool, methodology string, goals []string, muscles []string, stillSoreMuscles []string, exerciseType string, flags []string, disableGymPrompt bool, disableDefaultPrompt bool, request []byte, loc *time.Location, onProgress llm.DAGProgressFunc) (*model.Training, error) {
 	// declared provenance (cycle 041): what the user set in the
 	// form, captured before derivation fills the gaps, so the
@@ -1207,20 +1245,16 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			}
 		}
 
-		// prompt caps narrow the declared ranges (cycle 052):
-		// the scaler and the gate read the intersected range.
+		// the recorded effective shape replaces the declared
+		// extraction (cycle 071), so the service gate and
+		// scaler judge the identical range validate judged;
+		// prompt caps then narrow it (cycle 052) and still
+		// win. No record leaves the declared ranges standing.
 		promptConstraints := llm.ConstraintsFromSteps(steps)
-		if cap := promptConstraints.RepeatsCap(); cap > 0 && !explicitProgram {
-			if maxBlockRepeats == 0 || cap < maxBlockRepeats {
-				maxBlockRepeats = cap
-			}
-			if blockRepeats.Max == 0 || cap < blockRepeats.Max {
-				blockRepeats.Max = cap
-			}
-			if blockRepeats.Min > cap {
-				blockRepeats.Min = cap
-			}
-		}
+		activitiesPerBlock, blockRepeats, maxBlockRepeats = applyEffectiveBlockShape(
+			llm.EffectiveBlockShapeFromSteps(steps), explicitProgram,
+			activitiesPerBlock, blockRepeats, maxBlockRepeats,
+			promptConstraints.RepeatsCap())
 
 		// duration-kind load rules (cycles 054, 055): the
 		// targets extraction priced ride the load step, and a

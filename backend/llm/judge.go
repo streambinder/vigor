@@ -116,11 +116,14 @@ type JudgeInput struct {
 	// declares in its knowledge record. Zero declares no step
 	// and the gate checks nothing.
 	RestStepSeconds int
-	// ActivitiesPerBlock and BlockRepeats are the block shape
-	// ranges the chosen methodology declares in its knowledge
-	// record (cycle 041), extracted like the rest step. A zero
-	// range declares no fixed shape and the gate checks
-	// nothing for it.
+	// ActivitiesPerBlock and BlockRepeats are the effective
+	// block shape ranges the caller extracted (cycle 041,
+	// cycle 071): the declared knowledge ranges capped at
+	// the servable work pool, repeats widened when the pool
+	// fell below the declared minimum and prompt caps
+	// intersected after. The gate checks the extracted
+	// range only and stays generic. A zero range declares
+	// no fixed shape and the gate checks nothing for it.
 	ActivitiesPerBlock model.CountRange
 	BlockRepeats       model.CountRange
 	// SelectionSummary is the selection step summary: why the
@@ -201,6 +204,30 @@ func ConstraintsFromSteps(steps []model.ModelStep) pipeline.PromptConstraints {
 		}
 	}
 	return pipeline.PromptConstraints{}
+}
+
+// EffectiveBlockShapeFromSteps reads the effective block
+// shape finalization recorded on the selection step
+// (cycle 071). An absent or unparsable step, and a record
+// with no activities range, contribute none; the declared
+// extraction then stands, as on an explicit program and on
+// trajectories recorded before the record existed.
+func EffectiveBlockShapeFromSteps(steps []model.ModelStep) *pipeline.BlockShapeRecord {
+	for _, step := range steps {
+		if step.Step != string(pipeline.StepSelectExercises) {
+			continue
+		}
+		var selection pipeline.ExerciseSelection
+		if err := json.Unmarshal(extractJSON([]byte(step.LLM.Data().Output)), &selection); err == nil {
+			record := selection.EffectiveBlockShape
+			if record == nil || record.ActivitiesMax <= 0 {
+				return nil
+			}
+			copied := *record
+			return &copied
+		}
+	}
+	return nil
 }
 
 // LoadTargetsFromSteps reads the exact load targets the load
@@ -544,13 +571,14 @@ func DeterministicGate(in JudgeInput) GateResult {
 		}
 	}
 
-	// Block shape: every work block stays inside the activity
-	// count and repeat ranges the methodology declares in its
-	// knowledge record (cycle 041). The load node emits free
-	// JSON and the duration scalers move repeats after it, so
-	// the gate is the first path that reads the declared shape
-	// against the finished program; a violation routes to the
-	// loop-back correction instead of serving. A block holding
+	// Block shape: every work block stays inside the
+	// effective activity count and repeat ranges the caller
+	// extracted (cycle 041, cycle 071). The load node emits
+	// free JSON and the duration scalers move repeats after
+	// it, so the gate is the first path that reads the
+	// effective shape against the finished program; a
+	// violation routes to the loop-back correction instead
+	// of serving. A block holding
 	// only pinned activities (an opener or finisher the user
 	// asked for) is exempt: the pin outranks the shape, the
 	// same exemption the contraindication check gives it. An
@@ -579,14 +607,14 @@ func DeterministicGate(in JudgeInput) GateResult {
 					(len(block.Activities) < in.ActivitiesPerBlock.Min ||
 						len(block.Activities) > in.ActivitiesPerBlock.Max) {
 					violate(fmt.Sprintf(
-						"block shape: work block [%s] holds %d activities, outside the declared %d-%d per block",
+						"block shape: work block [%s] holds %d activities, outside the effective %d-%d per block",
 						strings.Join(ids, " "), len(block.Activities),
 						in.ActivitiesPerBlock.Min, in.ActivitiesPerBlock.Max))
 				}
 				if in.BlockRepeats.Max > 0 &&
 					(block.Repeats < in.BlockRepeats.Min || block.Repeats > in.BlockRepeats.Max) {
 					violate(fmt.Sprintf(
-						"block shape: work block [%s] repeats %d times, outside the declared %d-%d repeats",
+						"block shape: work block [%s] repeats %d times, outside the effective %d-%d repeats",
 						strings.Join(ids, " "), block.Repeats,
 						in.BlockRepeats.Min, in.BlockRepeats.Max))
 				}

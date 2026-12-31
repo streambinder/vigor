@@ -604,7 +604,7 @@ func TestRankRestartNodeShapeFloor(t *testing.T) {
 	}}
 	installFakeDecisionClient(t, fake)
 	ranking, err := RankRestartNode(context.Background(), judgeFixtureInput(), nil,
-		[]string{"block shape: work block [press] holds 1 activities, outside the declared 2-2 per block"})
+		[]string{"block shape: work block [press] holds 1 activities, outside the effective 2-2 per block"})
 	if err != nil {
 		t.Fatalf("RankRestartNode shape: %v", err)
 	}
