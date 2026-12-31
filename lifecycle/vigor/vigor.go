@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"sort"
 	"strings"
 	"time"
 
@@ -122,7 +123,13 @@ func (r *Real) seed(p profiles.Profile, start time.Time) error {
 		r.partnerID = partnerID
 	}
 	if p.HasPlan {
-		plan, err := service.CreatePlan(user, "Lifecycle plan", planDays(p))
+		var catalog []model.Exercise
+		if database.Knowledge != nil {
+			if err := database.Knowledge.Find(&catalog).Error; err != nil {
+				return fmt.Errorf("load plan catalog: %w", err)
+			}
+		}
+		plan, err := service.CreatePlan(user, "Lifecycle plan", planDays(p, catalog))
 		if err != nil {
 			return fmt.Errorf("create plan: %w", err)
 		}
@@ -174,23 +181,324 @@ func createUser(p profiles.Profile, start time.Time) (uuid.UUID, error) {
 	return user.ID, nil
 }
 
-func planDays(p profiles.Profile) []model.PlanDay {
-	days := []model.PlanDay{}
+// planDays builds the trainer-plan fixture: three days of main,
+// accessory and finisher sections over the favorite exercises,
+// each slot carrying a same-primary-muscle OR alternative from the
+// catalog when one is servable with the profile gym equipment.
+// Repeat counts scale so the estimated day duration lands closest
+// to the profile duration band midpoint; warmup and cooldown
+// blocks appear unless the profile skips them. Everything derives
+// from profile and catalog data: no exercise is named in code.
+func planDays(p profiles.Profile, catalog []model.Exercise) []model.PlanDay {
+	favorites := p.FavoriteExercises
+	if len(favorites) == 0 {
+		return nil
+	}
+	target := (p.DurationMin + p.DurationMax) / 2 * 60
+	if target <= 0 {
+		target = 60 * 60
+	}
+	fixture := &planFixture{p: p, catalog: catalog, favorites: favorites}
+	fixture.index()
+	days := make([]model.PlanDay, 0, 3)
 	for d := 0; d < 3; d++ {
-		slots := []model.PlanSlot{}
-		for _, exerciseID := range p.FavoriteExercises {
-			slots = append(slots, model.PlanSlot{Alternatives: []model.PlanAlternative{
-				{ExerciseID: exerciseID, Reps: 10},
-			}})
+		best := fixture.day(d, 2)
+		for repeats := 3; repeats <= 6; repeats++ {
+			candidate := fixture.day(d, repeats)
+			if absInt(planDayEstimate(candidate)-target) <
+				absInt(planDayEstimate(best)-target) {
+				best = candidate
+			}
 		}
-		days = append(days, model.PlanDay{
-			Label: fmt.Sprintf("Day %d", d+1),
-			Work: []model.PlanSection{{Blocks: []model.PlanBlock{
-				{Repeats: 3, Slots: slots},
-			}}},
-		})
+		days = append(days, best)
 	}
 	return days
+}
+
+type planFixture struct {
+	p         profiles.Profile
+	catalog   []model.Exercise
+	favorites []string
+	byID      map[string]model.Exercise
+	equipment map[string]bool
+	favorite  map[string]bool
+}
+
+func (f *planFixture) index() {
+	f.byID = make(map[string]model.Exercise, len(f.catalog))
+	for _, exercise := range f.catalog {
+		f.byID[exercise.ID] = exercise
+	}
+	f.equipment = map[string]bool{}
+	for _, gym := range f.p.Gyms {
+		for _, id := range profiles.Bundles[gym.Bundle] {
+			f.equipment[id] = true
+		}
+	}
+	f.favorite = map[string]bool{}
+	for _, id := range f.favorites {
+		f.favorite[id] = true
+	}
+}
+
+// servable reports whether the profile gym equipment covers the
+// exercise equipment.
+func (f *planFixture) servable(exercise model.Exercise) bool {
+	for _, id := range exercise.Equipment {
+		if !f.equipment[id] {
+			return false
+		}
+	}
+	return true
+}
+
+// alternative picks the OR alternative for one favorite on one
+// day: same primary muscle, servable equipment, reps dose,
+// deterministic order rotated by day among the best candidates.
+func (f *planFixture) alternative(favoriteID string, day int) string {
+	favorite, ok := f.byID[favoriteID]
+	if !ok {
+		return ""
+	}
+	type candidate struct {
+		id     string
+		shared int
+		same   bool
+	}
+	var candidates []candidate
+	for _, exercise := range f.catalog {
+		if f.favorite[exercise.ID] || exercise.Mode == "duration" ||
+			!f.servable(exercise) {
+			continue
+		}
+		shared := 0
+		for _, muscle := range exercise.PrimaryMuscles {
+			for _, want := range favorite.PrimaryMuscles {
+				if muscle == want {
+					shared++
+				}
+			}
+		}
+		if shared == 0 {
+			continue
+		}
+		candidates = append(candidates, candidate{
+			id: exercise.ID, shared: shared, same: exercise.Type == favorite.Type,
+		})
+	}
+	if len(candidates) == 0 {
+		return ""
+	}
+	sort.Slice(candidates, func(i, j int) bool {
+		if candidates[i].shared != candidates[j].shared {
+			return candidates[i].shared > candidates[j].shared
+		}
+		if candidates[i].same != candidates[j].same {
+			return candidates[i].same
+		}
+		return candidates[i].id < candidates[j].id
+	})
+	top := min(3, len(candidates))
+	return candidates[day%top].id
+}
+
+// rotated returns the favorites starting at the day offset, so the
+// three plan days differ in order.
+func (f *planFixture) rotated(day int) []string {
+	out := make([]string, 0, len(f.favorites))
+	for i := range f.favorites {
+		out = append(out, f.favorites[(day+i)%len(f.favorites)])
+	}
+	return out
+}
+
+// slots builds one slot per rotated favorite at the given reps.
+// With alternativeFirst the OR alternative leads the slot, as an
+// accessory prescription would; the favorite stays the OR choice.
+func (f *planFixture) slots(day, reps int, alternativeFirst bool) []model.PlanSlot {
+	slots := []model.PlanSlot{}
+	for _, favoriteID := range f.rotated(day) {
+		alternatives := []model.PlanAlternative{{ExerciseID: favoriteID, Reps: reps}}
+		if alt := f.alternative(favoriteID, day); alt != "" {
+			choice := model.PlanAlternative{ExerciseID: alt, Reps: reps}
+			if alternativeFirst {
+				alternatives = []model.PlanAlternative{choice, alternatives[0]}
+			} else {
+				alternatives = append(alternatives, choice)
+			}
+		}
+		slots = append(slots, model.PlanSlot{Alternatives: alternatives})
+	}
+	return slots
+}
+
+// areaBlock builds a warmup or cooldown block: duration-mode
+// catalog exercises sharing a primary muscle with the favorites,
+// rotated by day, with a light favorite-exercise fallback when
+// the catalog offers none.
+func (f *planFixture) areaBlock(day, repeats, seconds int) []model.PlanBlock {
+	muscles := map[string]bool{}
+	for _, id := range f.favorites {
+		for _, muscle := range f.byID[id].PrimaryMuscles {
+			muscles[muscle] = true
+		}
+	}
+	var candidates []string
+	for _, exercise := range f.catalog {
+		if f.favorite[exercise.ID] || exercise.Mode == "reps" ||
+			!f.servable(exercise) {
+			continue
+		}
+		for _, muscle := range exercise.PrimaryMuscles {
+			if muscles[muscle] {
+				candidates = append(candidates, exercise.ID)
+				break
+			}
+		}
+	}
+	sort.Strings(candidates)
+	rest := 15
+	slots := []model.PlanSlot{}
+	if len(candidates) > 0 {
+		for i := 0; i < 2; i++ {
+			id := candidates[(day*2+i)%len(candidates)]
+			slots = append(slots, model.PlanSlot{Alternatives: []model.PlanAlternative{
+				{ExerciseID: id, Duration: seconds, Rest: &rest},
+			}})
+		}
+	} else {
+		light := 30
+		for _, id := range f.rotated(day)[:min(2, len(f.favorites))] {
+			slots = append(slots, model.PlanSlot{Alternatives: []model.PlanAlternative{
+				{ExerciseID: id, Reps: 8, Rest: &light},
+			}})
+		}
+	}
+	blockRest := 30
+	return []model.PlanBlock{{Repeats: repeats, Rest: &blockRest, Slots: slots}}
+}
+
+func (f *planFixture) day(day, mainRepeats int) model.PlanDay {
+	planDay := model.PlanDay{
+		Label: fmt.Sprintf("Day %d", day+1),
+		Work: []model.PlanSection{
+			{Label: "Main", Blocks: []model.PlanBlock{
+				{Repeats: mainRepeats, Slots: f.slots(day, 10, false)},
+			}},
+			{Label: "Accessory", Blocks: []model.PlanBlock{
+				{Repeats: max(2, mainRepeats-1), Slots: f.slots(day, 12, true)},
+			}},
+			{Label: "Finisher", Blocks: []model.PlanBlock{
+				{Repeats: max(2, mainRepeats-2), Slots: f.slots(day, 15, false)},
+			}},
+		},
+	}
+	if !f.p.SkipWarmupCooldown {
+		planDay.Warmup = f.areaBlock(day, 2, 45)
+		planDay.Cooldown = f.areaBlock(day+1, 1, 60)
+	}
+	return planDay
+}
+
+// planDayEstimate mirrors the backend duration semantics for a
+// resolved plan day: work seconds per occurrence (duration, or
+// reps at the backend per-rep tempo), activity rest inside a
+// repeat, block rest at a repeat end, routine rest between
+// areas, consecutive rests merged to the longer. The first
+// alternative of each slot is the resolved choice estimate.
+func planDayEstimate(day model.PlanDay) int {
+	routines := [][]model.PlanBlock{}
+	if len(day.Warmup) > 0 {
+		routines = append(routines, day.Warmup)
+	}
+	for _, section := range day.Work {
+		routines = append(routines, section.Blocks)
+	}
+	if len(day.Cooldown) > 0 {
+		routines = append(routines, day.Cooldown)
+	}
+	type interval struct {
+		rest    bool
+		seconds int
+	}
+	var intervals []interval
+	addRest := func(seconds int) {
+		if seconds <= 0 {
+			return
+		}
+		if n := len(intervals); n > 0 && intervals[n-1].rest {
+			intervals[n-1].seconds = max(intervals[n-1].seconds, seconds)
+			return
+		}
+		intervals = append(intervals, interval{rest: true, seconds: seconds})
+	}
+	for ri, blocks := range routines {
+		for bi, block := range blocks {
+			blockRest := 60
+			if block.Rest != nil {
+				blockRest = *block.Rest
+			}
+			for repeat := 0; repeat < block.Repeats; repeat++ {
+				for si, slot := range block.Slots {
+					if len(slot.Alternatives) == 0 {
+						continue
+					}
+					alt := slot.Alternatives[0]
+					work := alt.Duration
+					if work == 0 && alt.Reps > 0 {
+						work = alt.Reps * model.WeightActivityDurationPerRep
+					}
+					if work == 0 {
+						work = 30
+					}
+					intervals = append(intervals, interval{seconds: work})
+					last := ri == len(routines)-1 && bi == len(blocks)-1 &&
+						repeat == block.Repeats-1 && si == len(block.Slots)-1
+					if last {
+						continue
+					}
+					if si < len(block.Slots)-1 {
+						addRest(planAltRest(alt))
+					} else {
+						addRest(blockRest)
+					}
+				}
+			}
+		}
+		if ri < len(routines)-1 {
+			addRest(60)
+		}
+	}
+	total := 0
+	for _, iv := range intervals {
+		total += iv.seconds
+	}
+	return total
+}
+
+// planAltRest mirrors the backend plan default rest for an
+// alternative without a prescribed rest.
+func planAltRest(alt model.PlanAlternative) int {
+	if alt.Rest != nil {
+		return *alt.Rest
+	}
+	switch {
+	case alt.Duration > 0:
+		return 60
+	case alt.Reps < 6:
+		return 120
+	case alt.Reps <= 12:
+		return 90
+	default:
+		return 60
+	}
+}
+
+func absInt(value int) int {
+	if value < 0 {
+		return -value
+	}
+	return value
 }
 
 // SyncHealth pushes one simulated health day through the sync path.
@@ -237,9 +545,18 @@ func (r *Real) Readiness(loc *time.Location) (*int, error) {
 
 // generationError classifies a Vigor generation failure for the
 // engine retry: malformed or cancelled generation and a postponed
-// plan session are retryable with the identical request; validation
-// and configuration errors are not.
+// plan session are retryable with the identical request; typed
+// availability errors map to the engine re-plan sentinels;
+// validation and configuration errors are neither.
 func generationError(err error) error {
+	var typeUnavailable *service.TypeUnavailableError
+	if errors.As(err, &typeUnavailable) {
+		return fmt.Errorf("%w: %w", engine.ErrTypeUnavailable, err)
+	}
+	var flagUnavailable *service.FlagUnavailableError
+	if errors.As(err, &flagUnavailable) {
+		return fmt.Errorf("%w: %w", engine.ErrFlagUnavailable, err)
+	}
 	if errors.Is(err, service.ErrMalformedTraining) ||
 		errors.Is(err, service.ErrGenerationCancelled) {
 		return fmt.Errorf("%w: %w", engine.ErrGeneration, err)

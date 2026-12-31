@@ -35,7 +35,7 @@ func validPlan() WeekPlan {
 }
 
 func TestValidatePlan(t *testing.T) {
-	if err := Validate(validPlan()); err != nil {
+	if err := Validate(validPlan(), Vocabulary{}); err != nil {
 		t.Fatalf("valid plan rejected: %v", err)
 	}
 	cases := []struct {
@@ -54,7 +54,7 @@ func TestValidatePlan(t *testing.T) {
 	for _, tc := range cases {
 		plan := validPlan()
 		tc.mutate(&plan)
-		if err := Validate(plan); err == nil {
+		if err := Validate(plan, Vocabulary{}); err == nil {
 			t.Errorf("%s: Validate accepted", tc.name)
 		}
 	}
@@ -404,11 +404,11 @@ func TestProviderTransportErrors(t *testing.T) {
 func TestParsePlanFences(t *testing.T) {
 	raw := planJSON(t)
 	for _, content := range []string{raw, "```\n" + raw + "\n```", "  " + raw + "  "} {
-		if _, err := parsePlan(content); err != nil {
+		if _, err := parsePlan(content, Vocabulary{}); err != nil {
 			t.Errorf("parsePlan(%q...): %v", content[:10], err)
 		}
 	}
-	if _, err := parsePlan(`{"days":[]}`); err == nil {
+	if _, err := parsePlan(`{"days":[]}`, Vocabulary{}); err == nil {
 		t.Error("parsePlan accepted empty week")
 	}
 }

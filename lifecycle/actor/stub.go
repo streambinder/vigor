@@ -86,7 +86,24 @@ func (s *Stub) PlanWeek(_ context.Context, req Request) (WeekPlan, error) {
 		}
 		plan.Days[day] = intention
 	}
-	if err := Validate(plan); err != nil {
+	if p.PartnerAvailable {
+		// One partner session a week: the first train day from
+		// Saturday on, else the last train day.
+		partnerDay := -1
+		for day := 0; day < 7; day++ {
+			if plan.Days[day].Action != "train" {
+				continue
+			}
+			partnerDay = day
+			if day >= 5 {
+				break
+			}
+		}
+		if partnerDay >= 0 {
+			plan.Days[partnerDay].WithPartner = true
+		}
+	}
+	if err := Validate(plan, req.Vocabulary); err != nil {
 		return WeekPlan{}, fmt.Errorf("stub produced invalid plan: %w", err)
 	}
 	return plan, nil
