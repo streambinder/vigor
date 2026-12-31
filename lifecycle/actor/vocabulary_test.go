@@ -92,6 +92,19 @@ func TestSystemPromptEnumeratesVocabulary(t *testing.T) {
 			t.Errorf("system prompt misses boolean field %q", field)
 		}
 	}
+	// Cycle 075: a complete written program and duration_min
+	// must agree, or the session serves at the program's own
+	// length far under the declared duration.
+	for _, fragment := range []string{
+		"duration_min and prompt must agree",
+		"complete program",
+		"estimate of that program's length",
+		"leave part of the session unspecified",
+	} {
+		if !strings.Contains(prompt, fragment) {
+			t.Errorf("system prompt misses duration coherence %q", fragment)
+		}
+	}
 }
 
 func TestStubPartnerDay(t *testing.T) {

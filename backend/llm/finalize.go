@@ -708,6 +708,10 @@ func (env *harnessEnv) finalizeDraft(draft harnessDraft) (*finalizedDraft, error
 	// shape or an empty pool records nothing and the
 	// declared extraction stands.
 	exerciseResult.EffectiveBlockShape = nil
+	// a harness session is never an explicit program
+	// (cycle 075): the record clears over whatever the
+	// draft carried, beside the effective shape record.
+	exerciseResult.ExplicitProgram = false
 	if effectiveWork.ActivitiesPerBlock.Max > 0 && shapePool > 0 {
 		exerciseResult.EffectiveBlockShape = &pipeline.BlockShapeRecord{
 			ActivitiesMin: effectiveWork.ActivitiesPerBlock.Min,

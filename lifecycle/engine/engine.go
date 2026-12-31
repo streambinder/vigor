@@ -64,12 +64,16 @@ type GenerateRequest struct {
 // TypeExemptExerciseIDs names exercises the product let through
 // the type pool filter by design (pins, opener, survival fills);
 // the oracle exempts them from the work-type check (cycle 072).
+// ExplicitProgram marks a literal user program, which carries
+// its own session length; the oracle exempts it from the
+// duration band and measures its ratio separately (cycle 075).
 type Served struct {
 	TrainingID            string
 	Training              *model.Training
 	Activities            []athlete.Activity
 	TrajectoryRef         string
 	TypeExemptExerciseIDs []string
+	ExplicitProgram       bool
 }
 
 // Feedback variants a run can submit. Both channels is the app
@@ -456,6 +460,7 @@ func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, da
 		Training: served.Training,
 		Profile:  cfg.Profile, RequestedDuration: duration, RequestedType: req.Type,
 		TypeExemptExerciseIDs: served.TypeExemptExerciseIDs,
+		ExplicitProgram:       served.ExplicitProgram,
 		SkipWarmupCooldown:    req.SkipWarmup, GymEquipment: equipment,
 		Activities: served.Activities, Execution: exec,
 		LatentFatigue: preFatigue, Readiness: readiness,

@@ -1,8 +1,9 @@
 // Package oracle measures hard invariants of one served training and its
-// execution: duration against the request, work type with its designed
-// exemptions, equipment servability, warmup and cooldown presence,
-// favorite retention, muscle set counts, challenge rates and readiness
-// against latent fatigue. It is deterministic and uses no model.
+// execution: duration against the request with the explicit-program
+// exemption, work type with its designed exemptions, equipment
+// servability, warmup and cooldown presence, favorite retention,
+// muscle set counts, challenge rates and readiness against latent
+// fatigue. It is deterministic and uses no model.
 package oracle
 
 import (
@@ -22,9 +23,12 @@ import (
 // versions. Version 3 (cycle 072) exempts favorites, pins, openers
 // and survival fills from the work-type check: work_type_mismatch,
 // mixed_work_type and work_type_count are not comparable with
-// version 2 for that class. Every other metric keeps its
-// definition.
-const Version = 3
+// version 2 for that class. Version 4 (cycle 075) exempts
+// explicit programs from the duration band and measures
+// their ratio separately: duration_out_of_band counts and
+// duration_ratio means are not comparable with version 3
+// for that class. Every other metric keeps its definition.
+const Version = 4
 
 // Input is everything the oracle judges about one served training.
 // Training is the served structure as-is: duration is the backend's
@@ -41,12 +45,20 @@ type Input struct {
 	// this set. The adapter derives the set from the served
 	// trajectory record; empty means no reported exemption.
 	TypeExemptExerciseIDs []string
-	SkipWarmupCooldown    bool
-	GymEquipment          []string
-	Activities            []athlete.Activity
-	Execution             athlete.Execution
-	LatentFatigue         [7]float64
-	Readiness             *int
+	// ExplicitProgram marks a literal user program: it
+	// carries its own session length and the requested
+	// duration neither scales nor bounds it (cycle 075),
+	// so the duration band does not judge it and its
+	// ratio measures separately. The adapter derives the
+	// flag from the served trajectory record; false means
+	// no reported explicit program.
+	ExplicitProgram    bool
+	SkipWarmupCooldown bool
+	GymEquipment       []string
+	Activities         []athlete.Activity
+	Execution          athlete.Execution
+	LatentFatigue      [7]float64
+	Readiness          *int
 }
 
 // Result holds the anomalies found, in check order, and the measured
@@ -95,13 +107,24 @@ func Evaluate(in Input) Result {
 }
 
 // checkDuration compares the served duration estimate with the requested
-// band: plus or minus twenty percent, at least five minutes.
+// band: plus or minus twenty percent, at least five minutes. An
+// explicit program carries its own session length (cycle 075): the
+// band does not judge it, its ratio records as
+// explicit_duration_ratio beside explicit_program_count, and it
+// carries no duration_ratio, so duration means never mix the two
+// classes.
 func checkDuration(in Input, servedMin float64, res *Result) {
 	res.Metrics["duration_min"] = round2(servedMin)
+	res.Metrics["explicit_program_count"] = boolFloat(in.ExplicitProgram)
 	if in.RequestedDuration <= 0 {
 		return
 	}
-	res.Metrics["duration_ratio"] = round2(servedMin / float64(in.RequestedDuration))
+	ratio := round2(servedMin / float64(in.RequestedDuration))
+	if in.ExplicitProgram {
+		res.Metrics["explicit_duration_ratio"] = ratio
+		return
+	}
+	res.Metrics["duration_ratio"] = ratio
 	band := max(5, float64(in.RequestedDuration)*0.2)
 	if math.Abs(servedMin-float64(in.RequestedDuration)) > band {
 		res.Anomalies = append(res.Anomalies, fmt.Sprintf(
