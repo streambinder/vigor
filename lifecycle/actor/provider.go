@@ -87,7 +87,7 @@ func (p *Provider) PlanWeek(ctx context.Context, req Request) (WeekPlan, error) 
 	var lastErr error
 	for attempt := 0; attempt < 3; attempt++ {
 		step, err := p.client.Query(ctx,
-			model.LLMPrompt{System: systemPrompt, User: user},
+			model.LLMPrompt{System: systemPrompt(req.Vocabulary), User: user},
 			llm.QueryOptions{
 				Temperature: 0.8,
 				MaxTokens:   4000,
@@ -96,7 +96,7 @@ func (p *Provider) PlanWeek(ctx context.Context, req Request) (WeekPlan, error) 
 		if err != nil {
 			return WeekPlan{}, err
 		}
-		plan, err := parsePlan(step.Output)
+		plan, err := parsePlan(step.Output, req.Vocabulary)
 		if err == nil {
 			return plan, nil
 		}
@@ -111,7 +111,7 @@ func (p *Provider) PlanWeek(ctx context.Context, req Request) (WeekPlan, error) 
 
 // parsePlan extracts and validates a WeekPlan from message content,
 // stripping code fences when present.
-func parsePlan(content string) (WeekPlan, error) {
+func parsePlan(content string, vocab Vocabulary) (WeekPlan, error) {
 	text := strings.TrimSpace(content)
 	if strings.HasPrefix(text, "```") {
 		text = strings.TrimPrefix(text, "```json")
@@ -123,7 +123,7 @@ func parsePlan(content string) (WeekPlan, error) {
 	if err := json.Unmarshal([]byte(text), &plan); err != nil {
 		return WeekPlan{}, fmt.Errorf("parse week plan JSON: %w", err)
 	}
-	if err := Validate(plan); err != nil {
+	if err := Validate(plan, vocab); err != nil {
 		return WeekPlan{}, err
 	}
 	return plan, nil
