@@ -484,3 +484,53 @@ func TestPoolEmptyReplanNoneSufficientFailsLoud(t *testing.T) {
 		t.Errorf("re-plan event present on insufficient relaxations: %s", events)
 	}
 }
+
+// Cycle 077: a servable pool emptied after retrieval binds the
+// exclusion and the declared flags together; the re-plan drops
+// the declared flags, never the exclusion, and keeps type and
+// methodology.
+func TestServablePoolEmptyReplanDropsDeclaredFlags(t *testing.T) {
+	profile, _ := profiles.ByID("plan-user")
+	adapter := &availabilityAdapter{
+		Fake:     vigor.NewFake(),
+		failures: 1,
+		err: fmt.Errorf("%w: no servable exercise in the work pool",
+			&engine.PoolEmptyError{Binding: []engine.PoolRelaxation{
+				{Dimension: "exclusions", Count: 1},
+				{Dimension: "flags", Count: 12},
+			}, MinPool: 6}),
+	}
+	out := filepath.Join(t.TempDir(), "run")
+	manifest, err := engine.Run(context.Background(), engine.Config{
+		Profile: profile, Length: "1m", Seed: 5,
+		Start: time.Date(2027, 1, 4, 0, 0, 0, 0, time.UTC),
+		Actor: scriptedActor{replanPlan(actor.DayIntention{
+			Action: "train", DurationMin: 45, Type: "free_weights",
+			Methodology: "circuit", Flags: []string{"plyometric"},
+			Event: "none",
+		})},
+		Adapter: adapter,
+		OutDir:  out,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if manifest.Outcome != "complete" || manifest.Sessions == 0 {
+		t.Fatalf("manifest %+v", manifest)
+	}
+	if len(adapter.requests) < 2 {
+		t.Fatalf("requests %d, want re-plan retry", len(adapter.requests))
+	}
+	second := adapter.requests[1]
+	if len(second.Flags) != 0 || second.Type != "free_weights" ||
+		second.Methodology != "circuit" {
+		t.Errorf("re-planned request %+v, want flags dropped, type and methodology kept", second)
+	}
+	events, err := os.ReadFile(filepath.Join(out, "events.jsonl"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(events), "relaxing flags serves 12") {
+		t.Errorf("re-plan event missing the measured count in %s", events)
+	}
+}

@@ -123,3 +123,46 @@ func TestDiagnosePoolEmpty(t *testing.T) {
 		})
 	}
 }
+
+// TestPoolCandidatesServableColumns checks the cycle 077
+// candidate set carries the columns the servable predicates
+// read, so an exclusion by pattern or primary muscle and a
+// contraindication by pattern tag count over candidates
+// exactly as over the retrieved pool.
+func TestPoolCandidatesServableColumns(t *testing.T) {
+	db := sqliteKnowledge(t)
+	useKnowledge(t, db)
+	exercise := model.Exercise{
+		ID: "plyo-squat", Name: "Plyo Squat", Muscles: []string{"quads"},
+		PrimaryMuscles: []string{"quads"}, Equipment: []string{"dumbbell"},
+		Patterns: []string{"jump"}, MovementPattern: []string{"Plyometric"},
+		Type: "free_weights", Mode: "reps", Difficulty: 50,
+		Flags: []string{"plyometric"}, Loadable: true,
+	}
+	if err := db.Create(&exercise).Error; err != nil {
+		t.Fatalf("seed: %v", err)
+	}
+	filters := PoolFilters{Type: "free_weights", Flags: []string{"isometric"}}
+	candidates, err := PoolCandidates(filters, "flags")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(candidates) != 1 {
+		t.Fatalf("candidates = %v, want the one station relaxing flags", candidates)
+	}
+	got := candidates[0]
+	if len(got.PrimaryMuscles) != 1 || got.PrimaryMuscles[0] != "quads" ||
+		len(got.MovementPattern) != 1 || got.MovementPattern[0] != "Plyometric" ||
+		len(got.Patterns) != 1 || got.Patterns[0] != "jump" ||
+		len(got.Equipment) != 1 || got.Equipment[0] != "dumbbell" ||
+		!got.Loadable || got.Mode != "reps" {
+		t.Errorf("candidate = %+v, want servable predicate columns populated", got)
+	}
+	none, err := PoolCandidates(filters, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(none) != 0 {
+		t.Errorf("unrelaxed candidates = %v, want none under the flag filter", none)
+	}
+}

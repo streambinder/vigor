@@ -197,6 +197,339 @@ func (s *poolDropState) drop(binding []rag.PoolRelaxation, minPool int) (string,
 	return "", 0
 }
 
+// poolTables is every lookup the generation derives from the
+// retrieved pools: validation IDs, weighted stations, modes,
+// modifier validity, served-muscle labels, and the judge
+// catalog view. One builder serves the first retrieval and
+// the bounded re-retrieval after a derived servable-pool drop
+// (cycle 077), so no table keeps judging the pool a drop
+// replaced.
+type poolTables struct {
+	validExerciseIDs    map[string]string
+	weightedExerciseIDs map[string]bool
+	exerciseModes       map[string]string
+	validModifierIDs    map[string]bool
+	weightedModifierIDs map[string]bool
+	exerciseMuscles     map[string][]string
+	judgeAvailable      []string
+	judgeExercises      map[string]model.Exercise
+}
+
+func buildPoolTables(work, warmup, cooldown, elementCatalog, pinned []model.Exercise, modifiers []model.Modifier) poolTables {
+	allExerciseIDs := make([]string, 0, len(work)+len(warmup)+len(cooldown))
+	tables := poolTables{
+		weightedExerciseIDs: make(map[string]bool),
+		exerciseModes:       make(map[string]string),
+		validModifierIDs:    make(map[string]bool, len(modifiers)+1),
+		weightedModifierIDs: make(map[string]bool),
+		exerciseMuscles:     make(map[string][]string, len(work)),
+		judgeAvailable:      make([]string, 0, len(work)),
+		judgeExercises:      make(map[string]model.Exercise),
+	}
+	for _, e := range work {
+		allExerciseIDs = append(allExerciseIDs, e.ID)
+		tables.exerciseModes[e.ID] = e.Mode
+		if e.Loadable {
+			tables.weightedExerciseIDs[e.ID] = true
+		}
+		tables.judgeAvailable = append(tables.judgeAvailable, e.Name)
+	}
+	for _, e := range warmup {
+		allExerciseIDs = append(allExerciseIDs, e.ID)
+		tables.exerciseModes[e.ID] = e.Mode
+	}
+	for _, e := range cooldown {
+		allExerciseIDs = append(allExerciseIDs, e.ID)
+		tables.exerciseModes[e.ID] = e.Mode
+	}
+	tables.validExerciseIDs = util.CanonicalExerciseIDs(allExerciseIDs)
+	for _, m := range modifiers {
+		tables.validModifierIDs[m.ID] = true
+		if m.IsWeighted {
+			tables.weightedModifierIDs[m.ID] = true
+		}
+	}
+	tables.validModifierIDs[WeightModifier] = true
+	tables.weightedModifierIDs[WeightModifier] = true
+	// every pool a served work exercise can come from, so the
+	// impacted-muscle labels equal the union of the served
+	// exercises' catalogued muscles (cycle 041); an opener or
+	// pin served from the element catalog still declares its
+	// mode, so validation and opener restore read it (cycle
+	// 069)
+	for _, pool := range [][]model.Exercise{work, elementCatalog, pinned} {
+		for _, ex := range pool {
+			tables.exerciseMuscles[ex.ID] = ex.Muscles
+			if _, known := tables.exerciseModes[ex.ID]; !known {
+				tables.exerciseModes[ex.ID] = ex.Mode
+			}
+		}
+	}
+	for _, pool := range [][]model.Exercise{work, warmup, cooldown, elementCatalog, pinned} {
+		for _, ex := range pool {
+			tables.judgeExercises[ex.ID] = ex
+		}
+	}
+	return tables
+}
+
+// servableDropDimension picks the derived dimension a
+// servable-pool-empty diagnosis drops inside the service
+// (cycle 077): the first derived dimension in declared order
+// whose measured relaxation reaches the servable minimum.
+// A declared dimension, and a derived one below the minimum,
+// never drops here; the typed error returns for the caller to
+// correct, as in cycle 073.
+func servableDropDimension(empty *llm.ServablePoolEmptyError, derived map[string]bool) (string, int) {
+	counts := make(map[string]int, len(empty.Binding))
+	for _, relaxation := range empty.Binding {
+		if relaxation.Count > counts[relaxation.Dimension] {
+			counts[relaxation.Dimension] = relaxation.Count
+		}
+	}
+	for _, dimension := range []string{"muscles", "flags", "type", "methodology"} {
+		if derived[dimension] && counts[dimension] >= empty.MinPool && counts[dimension] > 0 {
+			return dimension, counts[dimension]
+		}
+	}
+	return "", 0
+}
+
+// poolDimensionLists names the retrieval dimensions that
+// narrowed the pool and the derived subset, the provenance
+// the servable-pool diagnosis reads (cycle 077).
+func poolDimensionLists(muscles, flags []string, exerciseType, methodology string, derivedMuscles, derivedFlags, derivedType, derivedMethodology bool) (present, derived []string) {
+	present = []string{}
+	derived = []string{}
+	for _, entry := range []struct {
+		dimension string
+		set       bool
+		derived   bool
+	}{
+		{"muscles", len(muscles) > 0, derivedMuscles},
+		{"flags", len(flags) > 0, derivedFlags},
+		{"type", exerciseType != "", derivedType},
+		{"methodology", methodology != "", derivedMethodology},
+	} {
+		if entry.set {
+			present = append(present, entry.dimension)
+			if entry.derived {
+				derived = append(derived, entry.dimension)
+			}
+		}
+	}
+	return present, derived
+}
+
+// dropDerived clears one derived dimension from the filter
+// state and from the derivation that filled it, so neither
+// retrieval nor the DAG elements re-claim it (cycle 077).
+func (s *poolDropState) dropDerived(dimension string, derivation *promptDerivation) {
+	switch dimension {
+	case "muscles":
+		s.muscles, s.derivedMuscles = nil, false
+		if derivation != nil {
+			derivation.derived.Muscles = nil
+		}
+	case "flags":
+		s.flags, s.derivedFlags = nil, false
+		if derivation != nil {
+			derivation.derived.Flags = nil
+		}
+	case "type":
+		s.exerciseType, s.derivedType = "", false
+		if derivation != nil {
+			derivation.derived.Type = ""
+		}
+	case "methodology":
+		s.methodology, s.methodologyData, s.derivedMethodology = "", nil, false
+		if derivation != nil {
+			derivation.derived.Methodology = ""
+		}
+	}
+}
+
+// poolEmptyFromServable converts the harness servable-pool
+// diagnosis into the service typed error the handler and the
+// lifecycle adapter already read (cycle 077): same binding
+// dimensions, same counts, same servable minimum.
+func poolEmptyFromServable(empty *llm.ServablePoolEmptyError, methodology, exerciseType string, flags, muscles []string) *PoolEmptyError {
+	binding := make([]rag.PoolRelaxation, 0, len(empty.Binding))
+	for _, relaxation := range empty.Binding {
+		binding = append(binding, rag.PoolRelaxation{
+			Dimension: relaxation.Dimension, Count: relaxation.Count,
+		})
+	}
+	return &PoolEmptyError{
+		Binding: binding, MinPool: empty.MinPool,
+		Methodology: methodology, Type: exerciseType,
+		Flags: flags, Muscles: muscles,
+	}
+}
+
+// sanitizeSummaryAfterDrop re-sanitizes the derived summary
+// against the dimensions still standing after a derived drop
+// and rebuilds the retrieval prompt, so copy never claims the
+// dropped dimension (cycle 077). Without a derivation the
+// prompt stands.
+func sanitizeSummaryAfterDrop(derivation *promptDerivation, goals, muscles, equipment []string, methodology, exerciseType string, flags, articles []string, originalPrompt, prompt string) string {
+	if derivation == nil {
+		return prompt
+	}
+	derivation.derived.Summary = llm.SanitizeDerivedSummary(
+		derivation.derived.Summary, llm.DeclaredParams{
+			Goals: goals, Muscles: muscles, Equipment: equipment,
+			Methodology: methodology, Type: exerciseType, Flags: flags,
+		})
+	return promptRetrievalQuery(derivation.derived.Summary, articles, originalPrompt)
+}
+
+// refreshRequestAfterDrop points the DAG request at the
+// re-retrieved pool and the dimensions still standing after a
+// derived drop, with a fresh resume: the precompute read the
+// replaced pool, so no node result carries over (cycle 077).
+func refreshRequestAfterDrop(req *llm.TrainingGenerationRequest, work []model.Exercise, modifiers []model.Modifier, methodologyData *model.Methodology, muscles, flags []string, exerciseType, prompt string, present, derived []string) {
+	req.WorkExercises = work
+	req.Modifiers = modifiers
+	req.Methodology = methodologyData
+	req.Muscles = muscles
+	req.Type = exerciseType
+	req.Flags = flags
+	req.UserPrompt = prompt
+	req.PoolDimensions = present
+	req.DerivedPoolDimensions = derived
+	req.Resume = &llm.TrainingDAGResume{}
+}
+
+// servableDropPlan is one derived drop ready to apply: the
+// dimension, its measured servable count, the filter state
+// with the dimension cleared, and the rebuilt retrieval
+// prompt.
+type servableDropPlan struct {
+	dimension string
+	count     int
+	state     poolDropState
+	prompt    string
+}
+
+// planServableDrop decides the derived drop a servable-pool
+// diagnosis allows (cycle 077): false when no derived
+// dimension reaches the minimum or the drop bound is spent,
+// so the typed error returns instead. A planned drop clears
+// the dimension from the state and the derivation and
+// re-sanitizes the summary in the same step, so the loop
+// applies one consistent correction.
+func planServableDrop(empty *llm.ServablePoolEmptyError, state poolDropState, derivation *promptDerivation, goals, equipment, articles []string, originalPrompt, prompt string, drops int) (servableDropPlan, bool) {
+	dimension, count := servableDropDimension(empty, map[string]bool{
+		"muscles": state.derivedMuscles, "flags": state.derivedFlags,
+		"type": state.derivedType, "methodology": state.derivedMethodology,
+	})
+	if dimension == "" || drops >= 4 {
+		return servableDropPlan{}, false
+	}
+	state.dropDerived(dimension, derivation)
+	prompt = sanitizeSummaryAfterDrop(derivation, goals, state.muscles, equipment,
+		state.methodology, state.exerciseType, state.flags, articles, originalPrompt, prompt)
+	return servableDropPlan{dimension: dimension, count: count, state: state, prompt: prompt}, true
+}
+
+// refreshPoolDerived rebuilds every pool-derived view on a
+// re-retrieved pool (cycle 077): applicable modifiers, the
+// LLM modifier list, and the validation and judge tables.
+func refreshPoolDerived(work, warmup, cooldown, elementCatalog, pinned []model.Exercise, allModifiers []model.Modifier) (poolTables, []model.Modifier, []model.Modifier) {
+	modifiers := filterApplicableModifiers(allModifiers, work)
+	tables := buildPoolTables(work, warmup, cooldown, elementCatalog, pinned, modifiers)
+	return tables, modifiers, stripWeightModifier(modifiers)
+}
+
+// servableRetryState is the generation state one applied
+// derived drop hands back to the loop: the re-retrieved pool
+// and every view derived from it.
+type servableRetryState struct {
+	work      []model.Exercise
+	tables    poolTables
+	modifiers []model.Modifier
+	llm       []model.Modifier
+	present   []string
+	derived   []string
+}
+
+// runServableDrop applies one planned derived drop (cycle
+// 077): retrieval runs again under the dimensions still
+// standing, element exercises re-inject, the pool-derived
+// views refresh, and the DAG request points at the new pool.
+// A re-retrieval that empties the retrieved pool itself
+// returns the cycle 073 typed diagnosis of the new
+// combination instead of a retry state.
+func runServableDrop(plan servableDropPlan, retrieve func() ([]model.Exercise, error), diagnose func() ([]rag.PoolRelaxation, error), elementCatalog, warmup, cooldown, pinned []model.Exercise, equipmentIDs []string, allModifiers []model.Modifier, req *llm.TrainingGenerationRequest, minPool int) (servableRetryState, *PoolEmptyError, error) {
+	work, err := retrieve()
+	if err != nil {
+		return servableRetryState{}, nil, err
+	}
+	if !trainablePool(work) {
+		binding, diagErr := diagnose()
+		if diagErr != nil {
+			return servableRetryState{}, nil, diagErr
+		}
+		return servableRetryState{}, &PoolEmptyError{
+			Binding: binding, MinPool: minPool,
+			Methodology: plan.state.methodology, Type: plan.state.exerciseType,
+			Flags: plan.state.flags, Muscles: plan.state.muscles,
+		}, nil
+	}
+	work = injectElementExercises(work, elementCatalog, equipmentIDs)
+	tables, modifiers, llmModifiers := refreshPoolDerived(work, warmup, cooldown, elementCatalog, pinned, allModifiers)
+	present, derived := poolDimensionLists(plan.state.muscles, plan.state.flags,
+		plan.state.exerciseType, plan.state.methodology,
+		plan.state.derivedMuscles, plan.state.derivedFlags,
+		plan.state.derivedType, plan.state.derivedMethodology)
+	refreshRequestAfterDrop(req, work, llmModifiers, plan.state.methodologyData,
+		plan.state.muscles, plan.state.flags, plan.state.exerciseType, plan.prompt, present, derived)
+	return servableRetryState{
+		work: work, tables: tables, modifiers: modifiers,
+		llm: llmModifiers, present: present, derived: derived,
+	}, nil, nil
+}
+
+// servableDropDecision is the whole correction choice for a
+// servable-pool-empty diagnosis (cycle 077): a planned derived
+// drop when one reaches the minimum inside the bound, or the
+// typed pool-empty error for the caller and the lifecycle
+// re-plan. Exactly one of the two results stands.
+func servableDropDecision(empty *llm.ServablePoolEmptyError, state poolDropState, derivation *promptDerivation, goals, equipment, articles []string, originalPrompt, prompt string, drops int) (servableDropPlan, *PoolEmptyError) {
+	plan, planned := planServableDrop(empty, state, derivation, goals, equipment, articles, originalPrompt, prompt, drops)
+	if planned {
+		return plan, nil
+	}
+	return servableDropPlan{}, poolEmptyFromServable(empty, state.methodology, state.exerciseType, state.flags, state.muscles)
+}
+
+// poolCandidatesFunc is the catalog candidate source the
+// servable-pool diagnosis counts retrieval relaxations
+// through (cycle 077). It reads the live filter state through
+// pointers, so a bounded re-retrieval after a derived drop
+// diagnoses against the dimensions still standing.
+func poolCandidatesFunc(equipmentIDs []string, methodologyData **model.Methodology, exerciseType *string, flags, muscles, recencyExclusions *[]string, proficiencies map[string]float64, proficiencyMargin float64) func(string) ([]model.Exercise, error) {
+	return func(dimension string) ([]model.Exercise, error) {
+		var work model.MethodologyWork
+		if *methodologyData != nil {
+			work = (*methodologyData).GetWork()
+		}
+		return rag.PoolCandidates(rag.PoolFilters{
+			Equipment: equipmentIDs, Work: work, Type: *exerciseType,
+			Flags: *flags, Muscles: *muscles, ExcludeIDs: *recencyExclusions,
+			Proficiencies: proficiencies, ProficiencyMargin: proficiencyMargin,
+		}, dimension)
+	}
+}
+
+// values reads the filter state back into the generation
+// variables after a planned drop applies (cycle 077).
+func (s poolDropState) values() (muscles, flags []string, exerciseType, methodology string, methodologyData *model.Methodology, derivedMuscles, derivedFlags, derivedType, derivedMethodology bool) {
+	return s.muscles, s.flags, s.exerciseType, s.methodology, s.methodologyData,
+		s.derivedMuscles, s.derivedFlags, s.derivedType, s.derivedMethodology
+}
+
 // trainablePool reports whether the retrieved pool carries at
 // least one exercise with a muscle, the targeting node's
 // precondition.
@@ -782,6 +1115,10 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 
 	var workExercises []model.Exercise
 	var pinnedExercises []model.Exercise
+	// the recency exclusion stands for every retrieval of this
+	// generation, the first one and the bounded re-retrieval
+	// after a derived servable-pool drop (cycle 077)
+	var recencyExclusions []string
 	if explicitProgram {
 		workExercises, pinnedExercises, err = rag.RetrieveExplicitProgramExercises(derivation.derived.Movements)
 	} else {
@@ -863,6 +1200,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		// identical retries or a generation on a pool that
 		// cannot fill the session shape.
 		exclusions := recentExclusions(recentExerciseIDs, database.ResolveExerciseIDs(allFavoriteExercises))
+		recencyExclusions = exclusions
 		for drops := 0; ; drops++ {
 			if ctx.Err() != nil {
 				return nil, ErrGenerationCancelled
@@ -901,6 +1239,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 				}
 				dropped, droppedCount = state.drop(binding, minPool)
 				exclusions, muscles, flags = state.exclusions, state.muscles, state.flags
+				recencyExclusions = exclusions
 				exerciseType, methodology = state.exerciseType, state.methodology
 				methodologyData = state.methodologyData
 				derivedMuscles, derivedFlags = state.derivedMuscles, state.derivedFlags
@@ -988,13 +1327,13 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		Int("cooldown_count", len(cooldownExercises)).
 		Msg("queried exercises from database")
 
-	modifiers, err := rag.RetrieveUserModifiers(equipment)
+	allModifiers, err := rag.RetrieveUserModifiers(equipment)
 	if err != nil {
 		return nil, err
 	}
 
 	// filter modifiers to only those applicable to retrieved exercises
-	modifiers = filterApplicableModifiers(modifiers, workExercises)
+	modifiers := filterApplicableModifiers(allModifiers, workExercises)
 
 	// strip weight modifier from LLM input — it's auto-attached post-generation
 	llmModifiers := stripWeightModifier(modifiers)
@@ -1075,58 +1414,16 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		}
 	}
 
-	// build validation lookup tables once before the generation loop
-	allExerciseIDs := make([]string, 0, len(workExercises)+len(warmupExercises)+len(cooldownExercises))
-	weightedExerciseIDs := make(map[string]bool) // exercises requiring loadable weight
-	exerciseModes := make(map[string]string)     // canonical id -> reps/duration/either
-	for _, e := range workExercises {
-		allExerciseIDs = append(allExerciseIDs, e.ID)
-		exerciseModes[e.ID] = e.Mode
-		if e.Loadable {
-			weightedExerciseIDs[e.ID] = true
-		}
-	}
-	for _, e := range warmupExercises {
-		allExerciseIDs = append(allExerciseIDs, e.ID)
-		exerciseModes[e.ID] = e.Mode
-	}
-	for _, e := range cooldownExercises {
-		allExerciseIDs = append(allExerciseIDs, e.ID)
-		exerciseModes[e.ID] = e.Mode
-	}
-	validExerciseIDs := util.CanonicalExerciseIDs(allExerciseIDs)
-	validModifierIDs := make(map[string]bool, len(modifiers)+1)
-	weightedModifierIDs := make(map[string]bool)
-	for _, m := range modifiers {
-		validModifierIDs[m.ID] = true
-		if m.IsWeighted {
-			weightedModifierIDs[m.ID] = true
-		}
-	}
-	validModifierIDs[WeightModifier] = true
-	weightedModifierIDs[WeightModifier] = true
+	// build the pool-derived lookup tables before the
+	// generation loop; a derived servable-pool drop rebuilds
+	// them on the re-retrieved pool through the same builder
+	// (cycle 077)
+	tables := buildPoolTables(workExercises, warmupExercises, cooldownExercises, elementCatalog, pinnedExercises, modifiers)
 
 	validRoutineTypes := map[string]bool{"work": true}
 	if !skipWarmupCooldown {
 		validRoutineTypes["warmup"] = true
 		validRoutineTypes["cooldown"] = true
-	}
-
-	// every pool a served work exercise can come from, so the
-	// impacted-muscle labels equal the union of the served
-	// exercises' catalogued muscles (cycle 041)
-	exerciseMuscles := make(map[string][]string, len(workExercises))
-	for _, pool := range [][]model.Exercise{workExercises, elementCatalog, pinnedExercises} {
-		for _, ex := range pool {
-			exerciseMuscles[ex.ID] = ex.Muscles
-			// an opener or pin served from the element
-			// catalog still declares its mode, so
-			// validation and opener restore read it
-			// (cycle 069).
-			if _, known := exerciseModes[ex.ID]; !known {
-				exerciseModes[ex.ID] = ex.Mode
-			}
-		}
 	}
 
 	// extract modifier variants from gym (if present) for LLM prompt
@@ -1156,6 +1453,8 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		return nil, fmt.Errorf("load class resolution: knowledge table is empty")
 	}
 
+	poolDimensions, derivedPoolDimensions := poolDimensionLists(muscles, flags, exerciseType, methodology,
+		derivedMuscles, derivedFlags, derivedType, derivedMethodology)
 	dagRequest := llm.TrainingGenerationRequest{
 		Profiles:             profiles,
 		Goals:                goalData,
@@ -1197,6 +1496,14 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		ElementCatalog:       elementCatalog,
 		Correlator:           rag.CorrelateMentions,
 		Resume:               &llm.TrainingDAGResume{},
+		// the servable-pool diagnosis provenance and candidate
+		// source (cycle 077): the callback reads the live filter
+		// state, so a bounded re-retrieval after a derived drop
+		// diagnoses against the dimensions still standing
+		PoolDimensions:        poolDimensions,
+		DerivedPoolDimensions: derivedPoolDimensions,
+		PoolCandidates: poolCandidatesFunc(equipmentIDs, &methodologyData, &exerciseType,
+			&flags, &muscles, &recencyExclusions, proficiencies, proficiencyMargin),
 	}
 	if analyze {
 		// the params were derived upfront (before pool retrieval), filling
@@ -1213,19 +1520,6 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		dagRequest.DerivedStep = &derivation.step
 	}
 
-	// the catalog view the deterministic gate and the adversarial
-	// judge read (cycle 023): every pool the DAG could pick from,
-	// plus the explicit-element catalog behind the soft pins.
-	judgeAvailable := make([]string, 0, len(workExercises))
-	for _, ex := range workExercises {
-		judgeAvailable = append(judgeAvailable, ex.Name)
-	}
-	judgeExercises := make(map[string]model.Exercise)
-	for _, pool := range [][]model.Exercise{workExercises, warmupExercises, cooldownExercises, elementCatalog, pinnedExercises} {
-		for _, ex := range pool {
-			judgeExercises[ex.ID] = ex
-		}
-	}
 	// a guided request carries no free text: the judge still needs
 	// the ask in words, so the tuning parameters render as the
 	// request the adherence criterion judges against.
@@ -1340,6 +1634,9 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 	conversation := llm.OpenGenerationConversation(ctx)
 	defer conversation.Close(ctx)
 	dagRequest.Conversation = conversation
+	// derived servable-pool drops (cycle 077) bound by the four
+	// droppable dimensions, each dropping at most once
+	servableDrops := 0
 
 	for attempt := 0; attempt <= maxGenerationRetries; attempt++ {
 		if ctx.Err() != nil {
@@ -1364,6 +1661,71 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			if ctx.Err() != nil {
 				persistFailedTrajectory(request, steps, ErrGenerationCancelled.Error())
 				return nil, ErrGenerationCancelled
+			}
+			// a servable pool emptied after retrieval (cycle
+			// 077) is a deterministic rejection: no identical
+			// retry runs. A derived dimension whose measured
+			// relaxation reaches the servable minimum drops,
+			// retrieval runs again with the derivation and its
+			// elements standing, and the attempt retries,
+			// bounded by the four droppable dimensions. A
+			// declared dimension returns the typed pool-empty
+			// error with the binding counts, for the caller
+			// and the lifecycle re-plan to correct.
+			var servableEmpty *llm.ServablePoolEmptyError
+			if errors.As(err, &servableEmpty) {
+				plan, typedEmpty := servableDropDecision(servableEmpty, poolDropState{
+					muscles: muscles, flags: flags,
+					exerciseType: exerciseType, methodology: methodology,
+					methodologyData:    methodologyData,
+					derivedMuscles:     derivedMuscles,
+					derivedFlags:       derivedFlags,
+					derivedType:        derivedType,
+					derivedMethodology: derivedMethodology,
+				}, derivation, effectiveGoals, equipment, articles, originalPrompt, prompt, servableDrops)
+				if typedEmpty != nil {
+					persistFailedTrajectory(request, steps, err.Error())
+					return nil, typedEmpty
+				}
+				servableDrops++
+				muscles, flags, exerciseType, methodology, methodologyData,
+					derivedMuscles, derivedFlags, derivedType, derivedMethodology = plan.state.values()
+				prompt = plan.prompt
+				log.Warn().Str("dimension", plan.dimension).
+					Int("servable", plan.count).Int("servable_minimum", servableEmpty.MinPool).
+					Msg("servable pool empty, dropping derived binding dimension and re-retrieving")
+				retry, poolEmpty, dropErr := runServableDrop(plan,
+					func() ([]model.Exercise, error) {
+						return rag.RetrieveWorkExercises(profiles, effectiveGoals, equipmentIDs, proficiencies, proficiencyMargin, methodologyData, muscles, exerciseType, flags, prompt, allFavoriteExercises, recencyExclusions, duration)
+					},
+					func() ([]rag.PoolRelaxation, error) {
+						var work model.MethodologyWork
+						if methodologyData != nil {
+							work = methodologyData.GetWork()
+						}
+						return rag.DiagnosePoolEmpty(rag.PoolFilters{
+							Equipment: equipmentIDs, Work: work, Type: exerciseType,
+							Flags: flags, Muscles: muscles, ExcludeIDs: recencyExclusions,
+							Proficiencies: proficiencies, ProficiencyMargin: proficiencyMargin,
+						})
+					},
+					elementCatalog, warmupExercises, cooldownExercises, pinnedExercises,
+					equipmentIDs, allModifiers, &dagRequest,
+					llm.ServablePoolMinimum(methodologyData, duration))
+				if dropErr != nil {
+					return nil, dropErr
+				}
+				if poolEmpty != nil {
+					persistFailedTrajectory(request, steps, err.Error())
+					return nil, poolEmpty
+				}
+				workExercises, tables = retry.work, retry.tables
+				modifiers, llmModifiers = retry.modifiers, retry.llm
+				poolDimensions, derivedPoolDimensions = retry.present, retry.derived
+				retryFeedback = ""
+				pendingRestart = ""
+				attempt--
+				continue
 			}
 			legacy := model.LegacyPrompt(steps)
 			failureEvent := event.TrainingGenerationFailureEvent{
@@ -1452,14 +1814,14 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		// program prescribes on an untargeted station stands
 		// as emitted.
 		loadTargets := llm.LoadTargetsFromSteps(steps)
-		attemptWeightedIDs := weightedExerciseIDs
+		attemptWeightedIDs := tables.weightedExerciseIDs
 		if loadKind == model.LoadKindDuration {
 			targeted := make(map[string]bool, len(loadTargets))
 			for _, target := range loadTargets {
 				targeted[target.ExerciseID] = true
 			}
-			attemptWeightedIDs = make(map[string]bool, len(weightedExerciseIDs))
-			for id := range weightedExerciseIDs {
+			attemptWeightedIDs = make(map[string]bool, len(tables.weightedExerciseIDs))
+			for id := range tables.weightedExerciseIDs {
 				if targeted[id] {
 					attemptWeightedIDs[id] = true
 				}
@@ -1472,11 +1834,11 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		elements, conflicts, patterns, accommodations, summary, decisionReasons := llm.JudgeContextFromSteps(steps)
 		openerMinutes, pinIDs := openerAndPinIDs(elements)
 		validationErr := prepareGeneratedTraining(training, generatedValidationContext{
-			validExerciseIDs:      validExerciseIDs,
-			exerciseModes:         exerciseModes,
-			validModifierIDs:      validModifierIDs,
+			validExerciseIDs:      tables.validExerciseIDs,
+			exerciseModes:         tables.exerciseModes,
+			validModifierIDs:      tables.validModifierIDs,
 			validRoutineTypes:     validRoutineTypes,
-			weightedModifierIDs:   weightedModifierIDs,
+			weightedModifierIDs:   tables.weightedModifierIDs,
 			weightedExerciseIDs:   attemptWeightedIDs,
 			durationBased:         durationBased,
 			stripNonWork:          skipWarmupCooldown,
@@ -1489,7 +1851,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			pinIDs:                pinIDs,
 		})
 
-		actualMuscles = servedMuscles(training, exerciseMuscles)
+		actualMuscles = servedMuscles(training, tables.exerciseMuscles)
 
 		if validationErr != nil {
 			ve := validationErr.(*model.ValidationError)
@@ -1541,7 +1903,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			Conditions:              llm.ConditionsText(profiles),
 			DurationMinutes:         duration,
 			Training:                training,
-			Exercises:               judgeExercises,
+			Exercises:               tables.judgeExercises,
 			EquipmentIDs:            equipmentIDs,
 			Elements:                elements,
 			Conflicts:               conflicts,
@@ -1561,7 +1923,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			ActivitiesPerBlock:      activitiesPerBlock,
 			BlockRepeats:            blockRepeats,
 			SelectionSummary:        summary,
-			Available:               judgeAvailable,
+			Available:               tables.judgeAvailable,
 			UsedKnowledge:           training.UsedKnowledge,
 		}
 		gate := llm.DeterministicGate(judgeInput)

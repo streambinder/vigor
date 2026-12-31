@@ -137,6 +137,23 @@ type TrainingGenerationRequest struct {
 	// the derivation may output.
 	ValidTypes []model.ExerciseType
 	ValidFlags []model.ExerciseFlag
+	// PoolDimensions names the retrieval dimensions that narrowed
+	// the work pool (muscles, flags, type, methodology), and
+	// DerivedPoolDimensions the subset derivation filled rather
+	// than the user declaring (cycle 077). The service owns the
+	// provenance: a type the pick-type step chose never narrowed
+	// retrieval and never enters the list, and a derived
+	// dimension the service already dropped leaves it. Callers
+	// that supply neither keep the legacy reading: every set
+	// dimension counts as declared.
+	PoolDimensions        []string
+	DerivedPoolDimensions []string
+	// PoolCandidates returns the catalog exercises retrieval
+	// would serve with one pool dimension relaxed, so the
+	// servable-pool diagnosis counts a retrieval relaxation
+	// through the same servable predicates the loop reads
+	// (cycle 077). Nil leaves retrieval relaxations unmeasured.
+	PoolCandidates func(dimension string) ([]model.Exercise, error)
 	// Derived caches the derivation across generator retries: the pre-step
 	// fills it on first run, later attempts reuse it without a new LLM call
 	Derived *pipeline.DerivedParams
