@@ -61,11 +61,15 @@ type GenerateRequest struct {
 // Served is one training Vigor returned. Training is the served
 // structure as-is; Activities is its flattened view with
 // backend-derived work, rest and load-class values.
+// TypeExemptExerciseIDs names exercises the product let through
+// the type pool filter by design (pins, opener, survival fills);
+// the oracle exempts them from the work-type check (cycle 072).
 type Served struct {
-	TrainingID    string
-	Training      *model.Training
-	Activities    []athlete.Activity
-	TrajectoryRef string
+	TrainingID            string
+	Training              *model.Training
+	Activities            []athlete.Activity
+	TrajectoryRef         string
+	TypeExemptExerciseIDs []string
 }
 
 // Feedback variants a run can submit. Both channels is the app
@@ -410,7 +414,8 @@ func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, da
 	result := oracle.Evaluate(oracle.Input{
 		Training: served.Training,
 		Profile:  cfg.Profile, RequestedDuration: duration, RequestedType: req.Type,
-		SkipWarmupCooldown: req.SkipWarmup, GymEquipment: equipment,
+		TypeExemptExerciseIDs: served.TypeExemptExerciseIDs,
+		SkipWarmupCooldown:    req.SkipWarmup, GymEquipment: equipment,
 		Activities: served.Activities, Execution: exec,
 		LatentFatigue: preFatigue, Readiness: readiness,
 	})

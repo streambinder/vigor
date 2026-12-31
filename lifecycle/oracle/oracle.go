@@ -1,8 +1,8 @@
 // Package oracle measures hard invariants of one served training and its
-// execution: duration against the request, unmixed work type, equipment
-// servability, warmup and cooldown presence, favorite retention, muscle
-// set counts, challenge rates and readiness against latent fatigue. It
-// is deterministic and uses no model.
+// execution: duration against the request, work type with its designed
+// exemptions, equipment servability, warmup and cooldown presence,
+// favorite retention, muscle set counts, challenge rates and readiness
+// against latent fatigue. It is deterministic and uses no model.
 package oracle
 
 import (
@@ -19,23 +19,34 @@ import (
 // Version is the measurement scale version. Version 1 is every run
 // before cycle 061, which carries no version field. Demand ratios,
 // challenge rates and soreness values are not comparable across
-// versions.
-const Version = 2
+// versions. Version 3 (cycle 072) exempts favorites, pins, openers
+// and survival fills from the work-type check: work_type_mismatch,
+// mixed_work_type and work_type_count are not comparable with
+// version 2 for that class. Every other metric keeps its
+// definition.
+const Version = 3
 
 // Input is everything the oracle judges about one served training.
 // Training is the served structure as-is: duration is the backend's
 // own measure on it, never a lifecycle formula.
 type Input struct {
-	Training           *model.Training
-	Profile            profiles.Profile
-	RequestedDuration  int
-	RequestedType      string
-	SkipWarmupCooldown bool
-	GymEquipment       []string
-	Activities         []athlete.Activity
-	Execution          athlete.Execution
-	LatentFatigue      [7]float64
-	Readiness          *int
+	Training          *model.Training
+	Profile           profiles.Profile
+	RequestedDuration int
+	RequestedType     string
+	// TypeExemptExerciseIDs names exercises the product let
+	// through the type pool filter by design for this session:
+	// soft pins and the opener that beat the filter, and
+	// survival fills. Profile favorites are exempt on top of
+	// this set. The adapter derives the set from the served
+	// trajectory record; empty means no reported exemption.
+	TypeExemptExerciseIDs []string
+	SkipWarmupCooldown    bool
+	GymEquipment          []string
+	Activities            []athlete.Activity
+	Execution             athlete.Execution
+	LatentFatigue         [7]float64
+	Readiness             *int
 }
 
 // Result holds the anomalies found, in check order, and the measured
@@ -99,27 +110,40 @@ func checkDuration(in Input, servedMin float64, res *Result) {
 	}
 }
 
-// checkTypes enforces unmixed work type: every work activity carries the
-// requested type, or a single shared type when none was requested.
+// checkTypes enforces work type over the judged work: every
+// non-exempt work activity carries the requested type, or a single
+// shared type when none was requested. Favorites, pins, openers
+// and survival fills cross the type pool filter by design (cycle
+// 072), so exempt work counts in neither judgement.
 func checkTypes(in Input, work []athlete.Activity, res *Result) {
+	exempt := map[string]bool{}
+	for _, id := range in.Profile.FavoriteExercises {
+		exempt[id] = true
+	}
+	for _, id := range in.TypeExemptExerciseIDs {
+		exempt[id] = true
+	}
 	types := map[string]bool{}
+	exemptCount, mismatchCount := 0, 0
 	for _, act := range work {
+		if exempt[act.ExerciseID] {
+			exemptCount++
+			continue
+		}
 		if act.Type != "" {
 			types[act.Type] = true
 		}
+		if in.RequestedType != "" && act.Type != "" && act.Type != in.RequestedType {
+			mismatchCount++
+			res.Anomalies = append(res.Anomalies, fmt.Sprintf(
+				"work_type_mismatch: %s is %s, requested %s",
+				act.ExerciseID, act.Type, in.RequestedType))
+		}
 	}
 	res.Metrics["work_type_count"] = float64(len(types))
-	if in.RequestedType != "" {
-		for _, act := range work {
-			if act.Type != "" && act.Type != in.RequestedType {
-				res.Anomalies = append(res.Anomalies, fmt.Sprintf(
-					"work_type_mismatch: %s is %s, requested %s",
-					act.ExerciseID, act.Type, in.RequestedType))
-			}
-		}
-		return
-	}
-	if len(types) > 1 {
+	res.Metrics["work_type_exempt_count"] = float64(exemptCount)
+	res.Metrics["work_type_mismatch_count"] = float64(mismatchCount)
+	if in.RequestedType == "" && len(types) > 1 {
 		res.Anomalies = append(res.Anomalies, fmt.Sprintf(
 			"mixed_work_type: %d types in one session", len(types)))
 	}
