@@ -205,31 +205,91 @@ func shapeSlotCount(slotCount int, work model.MethodologyWork) int {
 	return slotCount
 }
 
+// effectiveBlockShape caps the declared block shape at the
+// servable distinct work pool (cycle 071): a declared minimum
+// above the pool is a shape no draft can fill without
+// duplicates, so the effective range is the declared range
+// intersected with the pool size, and the repeats maximum
+// widens by the station-visit ratio when the pool falls below
+// the declared minimum, so duration stays reachable inside
+// the declared dose range. The repeats minimum never moves
+// and a repeats range fixed at one never widens. An
+// undeclared shape and an empty pool change nothing: an empty
+// pool already fails loud as degenerate. It returns the
+// effective work record and whether the pool capped the
+// declared activities range.
+func effectiveBlockShape(work model.MethodologyWork, pool int) (model.MethodologyWork, bool) {
+	shape := work.ActivitiesPerBlock
+	if pool <= 0 || shape.Max <= 0 || pool >= shape.Max {
+		return work, false
+	}
+	work.ActivitiesPerBlock = model.CountRange{
+		Min: min(shape.Min, pool),
+		Max: min(shape.Max, pool),
+	}
+	if pool < shape.Min && work.Repeats.Max > 1 {
+		work.Repeats.Max = (work.Repeats.Max*shape.Min + pool - 1) / pool
+	}
+	return work, true
+}
+
+// distinctPoolSize counts the distinct exercises of a pool:
+// the shape caps on stations that exist, and a duplicated
+// pool entry is one station, never two.
+func distinctPoolSize(pool []model.Exercise) int {
+	seen := make(map[string]bool, len(pool))
+	for _, ex := range pool {
+		seen[ex.ID] = true
+	}
+	return len(seen)
+}
+
 // blockShapeSelectionNote renders the methodology record for the
 // selection node (cycle 056): the knowledge description that
-// states how block partners relate, and the declared shape the
-// selected count must fill. Selection chooses the exercises the
-// load node later groups; without the record it picks a
-// composition no grouping can save, and a load-only retry reuses
-// that composition unchanged. An explicit program is literal and
-// a methodology with no declared shape checks nothing here.
-func blockShapeSelectionNote(methodology *model.Methodology, explicitProgram bool) string {
+// states how block partners relate, and the block shape the
+// selected count must fill, effective over the servable pool
+// the caller counted (cycle 071). Selection chooses the
+// exercises the load node later groups; without the record it
+// picks a composition no grouping can save, and a load-only
+// retry reuses that composition unchanged. When the pool caps
+// the declared shape the note states the effective shape, the
+// pool size, and that no further stations exist to search
+// for, with repeats as the volume lever. An explicit program
+// is literal and a methodology with no declared shape checks
+// nothing here.
+func blockShapeSelectionNote(methodology *model.Methodology, explicitProgram bool, pool int) string {
 	if explicitProgram || methodology == nil {
 		return ""
 	}
-	work := methodology.GetWork()
-	shape := work.ActivitiesPerBlock
-	if shape.Max <= 0 {
+	declared := methodology.GetWork()
+	if declared.ActivitiesPerBlock.Max <= 0 {
 		return ""
 	}
+	work, capped := effectiveBlockShape(declared, pool)
+	shape := work.ActivitiesPerBlock
 	var b strings.Builder
 	fmt.Fprintf(&b, "\nMethodology rules (knowledge record): %s\n", methodology.Description)
-	fmt.Fprintf(&b, "Declared block shape: every work block holds %d-%d activities",
-		shape.Min, shape.Max)
-	if work.Repeats.Max > 0 {
-		fmt.Fprintf(&b, " and repeats %d-%d times", work.Repeats.Min, work.Repeats.Max)
+	if capped {
+		fmt.Fprintf(&b, "Effective block shape: every work block holds %d-%d activities",
+			shape.Min, shape.Max)
+		if work.Repeats.Max > 0 {
+			fmt.Fprintf(&b, " and repeats %d-%d times", work.Repeats.Min, work.Repeats.Max)
+		}
+		fmt.Fprintf(&b, ". The servable work pool holds only %d distinct exercises, "+
+			"below the declared maximum of %d activities per block (declared %d-%d), "+
+			"so no further stations exist to search for: fill whole blocks from "+
+			"the pool and use repeats as the volume lever.",
+			pool, declared.ActivitiesPerBlock.Max,
+			declared.ActivitiesPerBlock.Min, declared.ActivitiesPerBlock.Max)
+	} else {
+		fmt.Fprintf(&b, "Declared block shape: every work block holds %d-%d activities",
+			shape.Min, shape.Max)
+		if work.Repeats.Max > 0 {
+			fmt.Fprintf(&b, " and repeats %d-%d times", work.Repeats.Min, work.Repeats.Max)
+		}
+		b.WriteString(".")
 	}
-	b.WriteString(". Select work exercises that fill whole blocks inside " +
+	b.WriteString(" Select work exercises that fill whole blocks inside " +
 		"this shape, with block partners that satisfy the methodology " +
 		"rules above. A pinned opener sits outside the " +
 		"work-exercise count in its own block: it is additional to " +

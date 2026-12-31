@@ -435,6 +435,12 @@ func (env *harnessEnv) finalizeDraft(draft harnessDraft) (*finalizedDraft, error
 	if resolvedMethodology == nil || resolvedMethodology.ID != strategyResult.Methodology {
 		return nil, fmt.Errorf("strategy picked unknown methodology: %s", strategyResult.Methodology)
 	}
+	// the effective shape finalization judges and records
+	// (cycle 071): the declared range capped at the servable
+	// pool the search tool serves, computed on the
+	// unfiltered request pool through the same servable-pool
+	// definition, so validate and production read one range.
+	effectiveWork, shapePool, _ := env.effectiveWork(resolvedMethodology)
 
 	// pool filtering by methodology admission and prompt
 	// subset, before selection transforms read the pool.
@@ -678,7 +684,7 @@ func (env *harnessEnv) finalizeDraft(draft harnessDraft) (*finalizedDraft, error
 	// cleanup keeps the recorded targets on the load step.
 	loadResult.LoadTargets = loadTargets
 
-	work := resolvedMethodology.GetWork()
+	work := effectiveWork
 	loadResult = quantizeLoadRests(loadResult, work.RestStepSeconds)
 	loadResult = enforceCompoundRestFloor(loadResult,
 		work.MinCompoundRestSeconds, work.RestStepSeconds, exercisesByID)
@@ -692,6 +698,24 @@ func (env *harnessEnv) finalizeDraft(draft harnessDraft) (*finalizedDraft, error
 	conflicts = enrichConflictRecords(conflicts, resolution.elements)
 	exerciseResult.Conflicts = conflicts
 	exerciseResult.Constraints = promptConstraints
+	// the effective shape rides the selection step
+	// (cycle 071), code-written over whatever the draft
+	// carried: the service gate extraction reads the record,
+	// so service and validate judge the identical range.
+	// The recorded repeats are the effective range before
+	// the prompt cap narrows it downstream. No declared
+	// shape or an empty pool records nothing and the
+	// declared extraction stands.
+	exerciseResult.EffectiveBlockShape = nil
+	if effectiveWork.ActivitiesPerBlock.Max > 0 && shapePool > 0 {
+		exerciseResult.EffectiveBlockShape = &pipeline.BlockShapeRecord{
+			ActivitiesMin: effectiveWork.ActivitiesPerBlock.Min,
+			ActivitiesMax: effectiveWork.ActivitiesPerBlock.Max,
+			RepeatsMin:    effectiveWork.Repeats.Min,
+			RepeatsMax:    effectiveWork.Repeats.Max,
+			ServablePool:  shapePool,
+		}
+	}
 
 	language := "English"
 	if len(req.Profiles) > 0 && req.Profiles[0].Language != "" {

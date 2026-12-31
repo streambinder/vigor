@@ -121,7 +121,7 @@ func TestBlockShapeSelectionNote(t *testing.T) {
 	}); err != nil {
 		t.Fatal(err)
 	}
-	note := blockShapeSelectionNote(methodology, false)
+	note := blockShapeSelectionNote(methodology, false, 10)
 	for _, want := range []string{
 		"antagonist pairs only, never synergists",
 		"Declared block shape: every work block holds 2-2 activities and repeats 3-4 times",
@@ -132,13 +132,13 @@ func TestBlockShapeSelectionNote(t *testing.T) {
 			t.Errorf("selection note misses %q: %q", want, note)
 		}
 	}
-	if note := blockShapeSelectionNote(methodology, true); note != "" {
+	if note := blockShapeSelectionNote(methodology, true, 10); note != "" {
 		t.Errorf("explicit selection note = %q, want empty", note)
 	}
-	if note := blockShapeSelectionNote(&model.Methodology{ID: "free"}, false); note != "" {
+	if note := blockShapeSelectionNote(&model.Methodology{ID: "free"}, false, 10); note != "" {
 		t.Errorf("undeclared selection note = %q, want empty", note)
 	}
-	if note := blockShapeSelectionNote(nil, false); note != "" {
+	if note := blockShapeSelectionNote(nil, false, 10); note != "" {
 		t.Errorf("nil selection note = %q, want empty", note)
 	}
 }

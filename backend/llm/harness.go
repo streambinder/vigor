@@ -154,7 +154,15 @@ func (env *harnessEnv) slotPlan(methodology *model.Methodology) (int, []pipeline
 	if cap := env.promptConstraints.Cap("exercises"); cap > 0 && cap < slotCount {
 		slotCount = cap
 	}
-	slotCount = shapeSlotCount(slotCount, methodology.GetWork())
+	// the budget never prices more distinct stations than the
+	// servable pool holds (cycle 071): the pool cap lands
+	// before whole-block rounding on the effective shape, and
+	// the opener pin rides outside both.
+	effective, pool, _ := env.effectiveWork(methodology)
+	if pool > 0 && slotCount > pool {
+		slotCount = pool
+	}
+	slotCount = shapeSlotCount(slotCount, effective)
 	weeklySeries := env.feedback.weeklySeries
 	if weeklySeries == nil {
 		weeklySeries = weeklyFractionalSeries(env.req.RecentTrainings,
@@ -416,7 +424,16 @@ func (env *harnessEnv) validateDraft(draft harnessDraft) harnessValidateResult {
 	if finalizeErr != nil {
 		violate("finalization: %s", finalizeErr.Error())
 	} else {
-		work := methodology.GetWork()
+		// the gate judges the effective shape (cycle 071):
+		// the declared range capped at the servable pool,
+		// repeats widened when the pool fell below the
+		// declared minimum, prompt caps intersected after.
+		work, pool, _ := env.effectiveWork(methodology)
+		result.Metrics["servable_pool"] = pool
+		result.Metrics["effective_activities_per_block"] = fmt.Sprintf(
+			"%d-%d", work.ActivitiesPerBlock.Min, work.ActivitiesPerBlock.Max)
+		result.Metrics["effective_repeats"] = fmt.Sprintf(
+			"%d-%d", work.Repeats.Min, work.Repeats.Max)
 		available := make([]string, 0, len(env.req.WorkExercises))
 		for _, ex := range env.req.WorkExercises {
 			available = append(available, ex.Name)
@@ -496,6 +513,70 @@ type harnessSearchRow struct {
 	Recent     bool     `json:"recent,omitempty"`
 }
 
+// servableWorkPool is the one servable work pool of the loop
+// (cycle 071): methodology cardio and mobility admission, the
+// prompt subset, the avoid list, exclusions, contraindicated
+// patterns, and rested primaries filtered out, pins always
+// admitted. Search reads it for the work phase and the
+// effective block shape caps on it, so the pool the model
+// sees and the pool the shape reads are the same set by
+// construction, never two definitions. A nil methodology
+// applies no admission filter, as a methodology-less search
+// does.
+func (env *harnessEnv) servableWorkPool(methodology *model.Methodology) []model.Exercise {
+	pins := env.resolution.pinIDs()
+	pool := env.req.WorkExercises
+	if methodology != nil {
+		pool = filterUnrequestedCardioWork(pool, methodology, false, pins)
+		pool = filterMobilityWorkPool(pool, methodology, false, pins)
+	}
+	pool = filterWorkPoolToSubset(pool, env.promptConstraints, pins)
+	avoid := make(map[string]bool, len(env.history.AvoidExercises))
+	for _, id := range env.history.AvoidExercises {
+		avoid[id] = true
+	}
+	servable := make([]model.Exercise, 0, len(pool))
+	for _, ex := range pool {
+		if !pins[ex.ID] && (avoid[ex.ID] || env.resolution.excludedExercise(ex.ID) ||
+			matchesContraindicatedPattern(ex, env.effectivePatterns) ||
+			trainsRestedPrimary(ex, env.feedback.rest)) {
+			continue
+		}
+		servable = append(servable, ex)
+	}
+	return servable
+}
+
+// shapePoolSize counts the distinct servable work stations
+// the block shape caps on (cycle 071): a pinned opener sits
+// outside the shape in its own block, so it never counts;
+// non-opener pins count, admitted by search even when
+// contraindicated. Favorites outside the work pool never
+// count: validate admits only pool selections, so a favorite
+// the pool does not carry can never become a station.
+func (env *harnessEnv) shapePoolSize(methodology *model.Methodology) int {
+	opener := env.resolution.openerPinIDs()
+	seen := map[string]bool{}
+	for _, ex := range env.servableWorkPool(methodology) {
+		if !opener[ex.ID] {
+			seen[ex.ID] = true
+		}
+	}
+	return len(seen)
+}
+
+// effectiveWork pairs the declared work record with the
+// shape pool: the effective shape every surface reads, the
+// pool size it capped on, and whether it capped.
+func (env *harnessEnv) effectiveWork(methodology *model.Methodology) (model.MethodologyWork, int, bool) {
+	if methodology == nil {
+		return model.MethodologyWork{}, 0, false
+	}
+	pool := env.shapePoolSize(methodology)
+	work, capped := effectiveBlockShape(methodology.GetWork(), pool)
+	return work, pool, capped
+}
+
 // searchExercises returns only the servable pool: methodology
 // admission, prompt subset, avoid list, exclusions,
 // contraindications, and rested primaries filtered out, pins
@@ -506,35 +587,42 @@ func (env *harnessEnv) searchExercises(args harnessSearchArgs) (any, error) {
 	if phase == "" {
 		phase = "work"
 	}
-	var pool []model.Exercise
-	switch phase {
-	case "work":
-		pool = env.req.WorkExercises
-	case "warmup":
-		pool = env.req.WarmupExercises
-	case "cooldown":
-		pool = env.req.CooldownExercises
-	default:
+	if phase != "work" && phase != "warmup" && phase != "cooldown" {
 		return nil, fmt.Errorf("unknown phase %q", args.Phase)
 	}
 	if args.Limit < 0 || args.Limit > 80 {
 		return nil, fmt.Errorf("limit %d out of range 1-80", args.Limit)
 	}
 	pins := env.resolution.pinIDs()
-	if phase == "work" && args.Methodology != "" {
-		methodology := env.methodologyByID(args.Methodology)
-		if methodology == nil {
-			return nil, fmt.Errorf("unknown methodology %q", args.Methodology)
-		}
-		pool = filterUnrequestedCardioWork(pool, methodology, false, pins)
-		pool = filterMobilityWorkPool(pool, methodology, false, pins)
-	}
+	var pool []model.Exercise
 	if phase == "work" {
-		pool = filterWorkPoolToSubset(pool, env.promptConstraints, pins)
-	}
-	avoid := map[string]bool{}
-	for _, id := range env.history.AvoidExercises {
-		avoid[id] = true
+		var methodology *model.Methodology
+		if args.Methodology != "" {
+			methodology = env.methodologyByID(args.Methodology)
+			if methodology == nil {
+				return nil, fmt.Errorf("unknown methodology %q", args.Methodology)
+			}
+		}
+		pool = env.servableWorkPool(methodology)
+	} else {
+		if phase == "warmup" {
+			pool = env.req.WarmupExercises
+		} else {
+			pool = env.req.CooldownExercises
+		}
+		avoid := make(map[string]bool, len(env.history.AvoidExercises))
+		for _, id := range env.history.AvoidExercises {
+			avoid[id] = true
+		}
+		servable := make([]model.Exercise, 0, len(pool))
+		for _, ex := range pool {
+			if !pins[ex.ID] && (avoid[ex.ID] || env.resolution.excludedExercise(ex.ID) ||
+				matchesContraindicatedPattern(ex, env.effectivePatterns)) {
+				continue
+			}
+			servable = append(servable, ex)
+		}
+		pool = servable
 	}
 	favorites := map[string]bool{}
 	for _, ex := range env.req.FavoriteExercises {
@@ -546,25 +634,6 @@ func (env *harnessEnv) searchExercises(args harnessSearchArgs) (any, error) {
 	}
 	rows := []harnessSearchRow{}
 	for _, ex := range pool {
-		if !pins[ex.ID] {
-			if avoid[ex.ID] || env.resolution.excludedExercise(ex.ID) {
-				continue
-			}
-			if len(env.effectivePatterns) > 0 && matchesContraindicatedPattern(ex, env.effectivePatterns) {
-				continue
-			}
-			if phase == "work" && len(env.feedback.rest) > 0 {
-				rested := false
-				for _, muscle := range primaryMusclesOf(ex) {
-					if env.feedback.rest[muscle] {
-						rested = true
-					}
-				}
-				if rested {
-					continue
-				}
-			}
-		}
 		if args.Muscle != "" {
 			match := false
 			for _, muscle := range ex.Muscles {
@@ -925,16 +994,23 @@ func (env *harnessEnv) contextPrompt() (string, string) {
 	var rules strings.Builder
 	for i := range candidates {
 		methodology := &candidates[i]
-		work := methodology.GetWork()
+		declared := methodology.GetWork()
+		work, pool, capped := env.effectiveWork(methodology)
 		slotCount, _, _ := env.slotPlan(methodology)
-		fmt.Fprintf(&rules, "- %s: exercises_per_hour=%d-%d slot_count=%d block_shape=%v activities_per_block=%d-%d repeats=%d-%d rest_step_seconds=%d min_compound_rest_seconds=%d load_kind=%s rep_range=%d-%d difficulty=%d-%d cardio_work=%v mobility_only=%v loaded_mobility=%v\n",
+		fmt.Fprintf(&rules, "- %s: exercises_per_hour=%d-%d slot_count=%d block_shape=%v activities_per_block=%d-%d repeats=%d-%d servable_pool=%d rest_step_seconds=%d min_compound_rest_seconds=%d load_kind=%s rep_range=%d-%d difficulty=%d-%d cardio_work=%v mobility_only=%v loaded_mobility=%v",
 			methodology.ID, methodology.GetExercisesPerHour().Min, methodology.GetExercisesPerHour().Max, slotCount,
 			work.BlockShape, work.ActivitiesPerBlock.Min, work.ActivitiesPerBlock.Max,
-			work.Repeats.Min, work.Repeats.Max, work.RestStepSeconds, work.MinCompoundRestSeconds,
+			work.Repeats.Min, work.Repeats.Max, pool, work.RestStepSeconds, work.MinCompoundRestSeconds,
 			work.Load.Kind, work.Load.RepRange.Min, work.Load.RepRange.Max,
 			work.MinDifficulty, work.MaxDifficulty,
 			work.AllowsCardioWork, work.MobilityOnly, work.AllowsLoadedMobilityWork)
-		if note := blockShapeSelectionNote(methodology, false); note != "" {
+		if capped {
+			fmt.Fprintf(&rules, " declared_activities_per_block=%d-%d declared_repeats=%d-%d",
+				declared.ActivitiesPerBlock.Min, declared.ActivitiesPerBlock.Max,
+				declared.Repeats.Min, declared.Repeats.Max)
+		}
+		rules.WriteString("\n")
+		if note := blockShapeSelectionNote(methodology, false, pool); note != "" {
 			fmt.Fprintf(&rules, "  %s\n", note)
 		}
 	}

@@ -516,7 +516,28 @@ type ExerciseSelection struct {
 	// and every append refused with its named reason. No append
 	// and no refusal is silent.
 	Survivals []SurvivalRecord `json:"survivals,omitempty"`
-	FactIDs   []string         `json:"fact_ids,omitempty"`
+	// EffectiveBlockShape is the block shape finalization
+	// judged against (cycle 071): the declared range capped
+	// at the servable work pool, recorded code-side only so
+	// the service gate extraction reads the identical range.
+	// Absent on an explicit program, an undeclared shape, and
+	// trajectories recorded before the record existed; the
+	// declared extraction stands there.
+	EffectiveBlockShape *BlockShapeRecord `json:"effective_block_shape,omitempty"`
+	FactIDs             []string          `json:"fact_ids,omitempty"`
+}
+
+// BlockShapeRecord is the effective block shape of one
+// generation (cycle 071): activities per block and repeats
+// after the servable-pool cap, with the pool size the cap
+// read. The repeats range is the effective range before any
+// prompt cap narrows it, so the cap still wins downstream.
+type BlockShapeRecord struct {
+	ActivitiesMin int `json:"activities_min"`
+	ActivitiesMax int `json:"activities_max"`
+	RepeatsMin    int `json:"repeats_min,omitempty"`
+	RepeatsMax    int `json:"repeats_max,omitempty"`
+	ServablePool  int `json:"servable_pool"`
 }
 
 // ReservationRecord is one coverage slot booked before selection

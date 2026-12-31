@@ -119,7 +119,7 @@ func TestValidateFinalizationParityDay18Shape(t *testing.T) {
 		t.Fatalf("uncovered draft validated, want the finalization block-shape violation")
 	}
 	joined := strings.Join(result.Violations, "; ")
-	if !strings.Contains(joined, "block shape") || !strings.Contains(joined, "outside the declared 3-4 repeats") {
+	if !strings.Contains(joined, "block shape") || !strings.Contains(joined, "outside the effective 3-4 repeats") {
 		t.Errorf("violations = %v, want a block-shape repeats violation", result.Violations)
 	}
 	if !strings.Contains(joined, "back-row") && !strings.Contains(joined, "shoulder-press") {
