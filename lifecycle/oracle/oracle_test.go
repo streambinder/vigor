@@ -266,7 +266,52 @@ func TestReadinessMetricsOnly(t *testing.T) {
 			t.Errorf("readiness metrics: %v", res.Metrics)
 		}
 	}
-	if Version != 2 {
-		t.Errorf("oracle version %d, want 2", Version)
+	if Version != 3 {
+		t.Errorf("oracle version %d, want 3", Version)
+	}
+}
+
+// Cycle 072: favorites and reported pins/openers/survival fills
+// cross the type pool filter by design, so they never count as
+// work_type_mismatch; a non-exempt cross-type exercise still
+// does, and exempt work does not make a session mixed.
+func TestEvaluateWorkTypeExemption(t *testing.T) {
+	in := goodInput()
+	in.Activities = []athlete.Activity{
+		act("warm", "warmup", "bodyweight", "legs"),
+		act("opener", "work", "machines_cables", "legs"),
+		act("a", "work", "bodyweight", "chest"),
+		act("b", "work", "free_weights", "back"),
+		act("c", "work", "machines_cables", "legs"),
+		act("cool", "cooldown", "bodyweight", "core"),
+	}
+	in.TypeExemptExerciseIDs = []string{"opener"}
+	res := Evaluate(in)
+	mismatches := 0
+	for _, anomaly := range res.Anomalies {
+		if strings.HasPrefix(anomaly, "work_type_mismatch") {
+			mismatches++
+			if !strings.Contains(anomaly, "c is machines_cables") {
+				t.Errorf("exempt exercise counted: %s", anomaly)
+			}
+		}
+	}
+	if mismatches != 1 {
+		t.Errorf("mismatches = %d, want 1: %v", mismatches, res.Anomalies)
+	}
+	if res.Metrics["work_type_mismatch_count"] != 1 ||
+		res.Metrics["work_type_exempt_count"] != 2 ||
+		res.Metrics["work_type_count"] != 2 {
+		t.Errorf("type metrics: %v", res.Metrics)
+	}
+	// No requested type: exempt work does not mix the session.
+	in.RequestedType = ""
+	in.Activities = in.Activities[:4]
+	res = Evaluate(in)
+	if hasAnomaly(res, "mixed_work_type") {
+		t.Errorf("exempt work read as mixed: %v", res.Anomalies)
+	}
+	if Version != 3 {
+		t.Errorf("oracle version %d, want 3", Version)
 	}
 }

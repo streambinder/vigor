@@ -16,6 +16,7 @@ import (
 	"github.com/streambinder/vigor/clock"
 	"github.com/streambinder/vigor/database"
 	"github.com/streambinder/vigor/llm"
+	"github.com/streambinder/vigor/llm/pipeline"
 	"github.com/streambinder/vigor/model"
 	"github.com/streambinder/vigor/service"
 	"gorm.io/datatypes"
@@ -651,7 +652,54 @@ func (r *Real) served(training *model.Training) (engine.Served, error) {
 	return engine.Served{
 		TrainingID: training.ID.String(), Training: &replay,
 		Activities: activities, TrajectoryRef: ref,
+		TypeExemptExerciseIDs: typeExemptExerciseIDs(training),
 	}, nil
+}
+
+// typeExemptExerciseIDs reads the type-filter exemptions the
+// selection step recorded (cycle 072): soft pins and the opener
+// that beat the type pool filter, and survival fills appended
+// after load programming. The oracle exempts them from the
+// work-type check; favorites are exempt from the profile. An
+// absent or unparsable step contributes none, matching the
+// backend step readers.
+func typeExemptExerciseIDs(training *model.Training) []string {
+	if training.Trajectory == nil {
+		return nil
+	}
+	exempt := map[string]bool{}
+	for _, step := range training.Trajectory.Steps {
+		if step.Step != string(pipeline.StepSelectExercises) {
+			continue
+		}
+		output := step.LLM.Data().Output
+		start := strings.Index(output, "{")
+		if start < 0 {
+			continue
+		}
+		var selection pipeline.ExerciseSelection
+		decoder := json.NewDecoder(strings.NewReader(output[start:]))
+		if err := decoder.Decode(&selection); err != nil {
+			continue
+		}
+		for _, conflict := range selection.Conflicts {
+			if conflict.Opponent == "type filter" && conflict.Winner == "prompt" &&
+				conflict.ExerciseID != "" {
+				exempt[conflict.ExerciseID] = true
+			}
+		}
+		for _, survival := range selection.Survivals {
+			if survival.Kind == "appended" && survival.ExerciseID != "" {
+				exempt[survival.ExerciseID] = true
+			}
+		}
+	}
+	ids := make([]string, 0, len(exempt))
+	for id := range exempt {
+		ids = append(ids, id)
+	}
+	sort.Strings(ids)
+	return ids
 }
 
 // classes loads the declared load classes from the knowledge
