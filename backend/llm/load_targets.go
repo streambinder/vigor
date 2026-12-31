@@ -187,9 +187,12 @@ func bodyweightTarget(
 // only: the class, step, decrease, fractions, rounding, and
 // rep range are knowledge data; the rating IDs are the
 // canonical feedback vocabulary. A rep_range rule prices
-// weight and reps and skips duration-mode exercises; a
-// duration rule prices weight only (Reps 0, the dose is
-// duration) and includes them. An undeclared kind with a
+// weight and reps for reps-mode exercises and weight only
+// (Reps 0, the dose is duration) for duration-mode exercises
+// (cycle 076: a loadable duration station extraction skipped
+// could carry neither weight 0 nor a positive weight past
+// validate); a duration rule prices weight only for every
+// exercise. An undeclared kind with a
 // rep range reads as rep_range: the plan prescription and
 // records written before the kind existed carry no kind.
 // The fresh per-muscle challenge values carry the
@@ -257,9 +260,10 @@ func extractLoadTargets(
 			})
 			continue
 		}
-		if !duration && ex.Mode == "duration" {
-			continue
-		}
+		// a duration-mode station prices weight only under
+		// either load kind: its dose is duration, so no rep
+		// progression exists for it (cycle 076).
+		durationMode := ex.Mode == "duration"
 		class, matched := model.LoadClassFor(classes, ex)
 		if !matched {
 			continue
@@ -272,7 +276,7 @@ func extractLoadTargets(
 		anchor, hasAnchor := byExercise[sel.ExerciseID]
 		signal := challengeSignal(ex, challenge)
 		switch {
-		case hasAnchor && anchor.Performed && anchor.LastWeight > 0 && duration:
+		case hasAnchor && anchor.Performed && anchor.LastWeight > 0 && (duration || durationMode):
 			target.WeightKg, target.Kind = anchoredDurationTarget(anchor, class, signal)
 		case hasAnchor && anchor.Performed && anchor.LastWeight > 0:
 			target.WeightKg, target.Reps, target.Kind = anchoredTarget(anchor, load, class, signal)
@@ -311,7 +315,7 @@ func extractLoadTargets(
 					target.WeightKg*priorScale, class.RoundingKg)
 			}
 		}
-		if duration {
+		if duration || durationMode {
 			target.Reps = 0
 		}
 		if target.WeightKg <= 0 {
