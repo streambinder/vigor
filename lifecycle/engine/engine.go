@@ -9,6 +9,8 @@ import (
 	"math"
 	"math/rand"
 	"path/filepath"
+	"sort"
+	"strings"
 	"time"
 
 	"github.com/streambinder/vigor/model"
@@ -82,6 +84,21 @@ const (
 // every other error fails the run immediately.
 var ErrGeneration = errors.New("generation failed")
 
+// ErrTypeUnavailable and ErrFlagUnavailable mark the declared
+// type or flags having no servable exercise for the equipment and
+// methodology scope. The product error is correct; a real user
+// corrects the combination, so the engine re-plans with one
+// dimension relaxed instead of failing the run. Adapters map the
+// typed service errors onto these sentinels.
+var (
+	ErrTypeUnavailable = errors.New("training type unavailable")
+	ErrFlagUnavailable = errors.New("training flag unavailable")
+)
+
+// maxReplans bounds availability re-plans per session: relax one
+// declared dimension at a time, then fail as before.
+const maxReplans = 2
+
 // generationAttempts bounds session-level generation retries: the
 // first attempt plus two retries with the identical request.
 const generationAttempts = 3
@@ -150,6 +167,7 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 	if err != nil {
 		return report.Manifest{}, fmt.Errorf("profile timezone: %w", err)
 	}
+	var vocab actor.Vocabulary
 	if cfg.FeaturesDir != "" {
 		cat, err := profiles.LoadCatalog(cfg.FeaturesDir)
 		if err != nil {
@@ -157,6 +175,11 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 		}
 		if err := profiles.Validate(cfg.Profile, cat); err != nil {
 			return report.Manifest{}, err
+		}
+		vocab = actor.Vocabulary{
+			Types:         sortedIDs(cat.Types),
+			Methodologies: sortedIDs(cat.Methodologies),
+			Flags:         sortedIDs(cat.Flags),
 		}
 	}
 	start := time.Date(cfg.Start.Year(), cfg.Start.Month(), cfg.Start.Day(), 8, 0, 0, 0, loc)
@@ -221,6 +244,7 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 		plan, err := cfg.Actor.PlanWeek(ctx, actor.Request{
 			Profile: cfg.Profile, WeekStart: weekDate.Format("2006-01-02"),
 			Diary: diary, Sensations: sensations, Circumstances: circumstances,
+			Vocabulary: vocab,
 		})
 		if err != nil {
 			return fail(fmt.Errorf("actor week %d: %w", weekStart/7, err))
@@ -254,12 +278,15 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 			rec := report.SessionRecord{Day: dayIndex, Date: date.Format("2006-01-02"), Action: intention.Action, Metrics: map[string]float64{}}
 			switch intention.Action {
 			case "train":
-				n, err := trainDay(cfg, &state, intention, date, gymBundle, loc, &rec, record, dayIndex, gen)
+				n, notes, err := trainDay(cfg, &state, intention, date, gymBundle, loc, &rec, record, dayIndex, gen)
 				if err != nil {
 					return fail(err)
 				}
 				trained += n
 				anomalies += len(rec.Anomalies)
+				for _, note := range notes {
+					diary = appendDiary(diary, note)
+				}
 			case "external":
 				applyExternal(&state, intention.ExternalKind)
 				rec.Metrics["external"] = 1
@@ -289,10 +316,10 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 	return m, nil
 }
 
-func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, date time.Time, gymBundle string, loc *time.Location, rec *report.SessionRecord, record func(int, time.Time, string, string), dayIndex int, gen *generationStats) (int, error) {
+func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, date time.Time, gymBundle string, loc *time.Location, rec *report.SessionRecord, record func(int, time.Time, string, string), dayIndex int, gen *generationStats) (int, []string, error) {
 	readiness, err := cfg.Adapter.Readiness(loc)
 	if err != nil {
-		return 0, fmt.Errorf("readiness day %d: %w", dayIndex, err)
+		return 0, nil, fmt.Errorf("readiness day %d: %w", dayIndex, err)
 	}
 	bundle := intention.Gym
 	if bundle == "" {
@@ -300,7 +327,7 @@ func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, da
 	}
 	equipment := profiles.Bundles[bundle]
 	if equipment == nil {
-		return 0, fmt.Errorf("actor day %d: unknown gym bundle %q", dayIndex, bundle)
+		return 0, nil, fmt.Errorf("actor day %d: unknown gym bundle %q", dayIndex, bundle)
 	}
 	duration := intention.DurationMin
 	if duration <= 0 {
@@ -311,15 +338,26 @@ func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, da
 		Date: date, GymBundle: bundle, Equipment: equipment, DurationMin: duration,
 		Prompt: intention.Prompt, Type: intention.Type, Methodology: intention.Methodology,
 		Flags: intention.Flags, Muscles: intention.Muscles, StillSore: stillSore,
-		SkipWarmup:  cfg.Profile.SkipWarmupCooldown,
-		UsePlan:     cfg.Profile.HasPlan && dayIndex%7 < 3,
-		WithPartner: cfg.Profile.PartnerAvailable && dayIndex%7 == 5,
+		SkipWarmup:     cfg.Profile.SkipWarmupCooldown,
+		DisableDefault: intention.DisableDefault,
+		DisableGym:     intention.DisableGym,
+		UsePlan:        cfg.Profile.HasPlan && dayIndex%7 < 3,
+		WithPartner:    intention.WithPartner && cfg.Profile.PartnerAvailable,
 	}
-	// Bounded session-level retry with the identical request. A
-	// retry draws no RNG, so the planned life and every seeded
-	// stream stay unchanged; only Vigor gets another chance to
-	// serve the same session. Failures stay in the evidence.
+	if intention.WithPartner && !cfg.Profile.PartnerAvailable {
+		record(dayIndex, date, "partner-unavailable",
+			"actor asked with_partner but the profile has no partner")
+	}
+	// Bounded session-level retry with the identical request for
+	// generation failures, and bounded re-plan for availability
+	// failures: the declared combination has no servable exercise,
+	// so the simulated user relaxes one dimension, as the app user
+	// would, and the correction lands in events and diary. Neither
+	// path draws RNG, so the planned life and every seeded stream
+	// stay unchanged. Failures stay in the evidence.
 	var served Served
+	var notes []string
+	identical, replans := 0, 0
 	for attempt := 1; ; attempt++ {
 		gen.attempts++
 		var err error
@@ -330,8 +368,21 @@ func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, da
 		gen.failures++
 		record(dayIndex, date, "generation-failed",
 			fmt.Sprintf("attempt %d/%d: %v", attempt, generationAttempts, err))
-		if !errors.Is(err, ErrGeneration) || attempt == generationAttempts {
-			return 0, fmt.Errorf("generate day %d: %w", dayIndex, err)
+		switch {
+		case errors.Is(err, ErrGeneration) && identical < generationAttempts-1:
+			identical++
+		case (errors.Is(err, ErrTypeUnavailable) || errors.Is(err, ErrFlagUnavailable)) &&
+			replans < maxReplans:
+			detail, ok := relaxAvailability(&req, err)
+			if !ok {
+				return 0, notes, fmt.Errorf("generate day %d: %w", dayIndex, err)
+			}
+			replans++
+			record(dayIndex, date, "re-plan", detail)
+			notes = append(notes, fmt.Sprintf("%s re-plan: %s",
+				date.Format("2006-01-02"), detail))
+		default:
+			return 0, notes, fmt.Errorf("generate day %d: %w", dayIndex, err)
 		}
 	}
 	// Pre-session fatigue: readiness judges the morning state, so
@@ -354,7 +405,7 @@ func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, da
 		submitted.ActivityFeedback = nil
 	}
 	if err := cfg.Adapter.Complete(served, submitted, intention.Comment, submit); err != nil {
-		return 0, fmt.Errorf("complete day %d: %w", dayIndex, err)
+		return 0, notes, fmt.Errorf("complete day %d: %w", dayIndex, err)
 	}
 	result := oracle.Evaluate(oracle.Input{
 		Training: served.Training,
@@ -381,7 +432,7 @@ func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, da
 		record(dayIndex, date, "trajectory", served.TrajectoryRef)
 	}
 	state.DaysSinceTraining = 0
-	return 1, nil
+	return 1, notes, nil
 }
 
 func sensations(p profiles.Profile, s *athlete.State) []string {
@@ -456,4 +507,48 @@ func snapshotState(rec *report.SessionRecord, state *athlete.State) {
 	for i, class := range profiles.LoadClasses {
 		rec.LoadAnchors[class] = round(state.LoadAnchors[i])
 	}
+}
+
+// relaxAvailability drops one declared dimension from the request
+// after an availability error, in the declared order. A type error
+// drops the type first, keeping the methodology, then the
+// methodology. A flag error drops the flags first, then the type,
+// then the methodology. It reports the correction for the event
+// and diary record, or false when nothing is left to relax.
+func relaxAvailability(req *GenerateRequest, err error) (string, bool) {
+	if errors.Is(err, ErrFlagUnavailable) && len(req.Flags) > 0 {
+		detail := fmt.Sprintf("declared flags %s unavailable, dropped; type %q and methodology %q kept",
+			strings.Join(req.Flags, ", "), req.Type, req.Methodology)
+		req.Flags = nil
+		return detail, true
+	}
+	if req.Type != "" {
+		detail := fmt.Sprintf("declared type %q unavailable, dropped; methodology %q kept",
+			req.Type, req.Methodology)
+		req.Type = ""
+		return detail, true
+	}
+	if req.Methodology != "" {
+		detail := fmt.Sprintf("declared methodology %q unavailable, dropped", req.Methodology)
+		req.Methodology = ""
+		return detail, true
+	}
+	if len(req.Flags) > 0 {
+		detail := fmt.Sprintf("declared flags %s unavailable, dropped",
+			strings.Join(req.Flags, ", "))
+		req.Flags = nil
+		return detail, true
+	}
+	return "", false
+}
+
+// sortedIDs renders a catalog ID set in deterministic order for
+// the actor vocabulary.
+func sortedIDs(set map[string]bool) []string {
+	out := make([]string, 0, len(set))
+	for id := range set {
+		out = append(out, id)
+	}
+	sort.Strings(out)
+	return out
 }

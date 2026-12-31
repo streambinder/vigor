@@ -15,19 +15,35 @@ import (
 
 // DayIntention is one day of a proposed week. Action is one of train,
 // rest, external, travel, illness, pain, skip. Event is one of the
-// canonical event names or empty.
+// canonical event names or empty. Flags are exercise flags from the
+// knowledge vocabulary only; partner and the prompt switches are
+// booleans, never flags.
 type DayIntention struct {
-	Action       string   `json:"action"`
-	Gym          string   `json:"gym,omitempty"`
-	DurationMin  int      `json:"duration_min,omitempty"`
-	Prompt       string   `json:"prompt,omitempty"`
-	Type         string   `json:"type,omitempty"`
-	Methodology  string   `json:"methodology,omitempty"`
-	Flags        []string `json:"flags,omitempty"`
-	Muscles      []string `json:"muscles,omitempty"`
-	ExternalKind string   `json:"external_kind,omitempty"`
-	Event        string   `json:"event,omitempty"`
-	Comment      string   `json:"comment,omitempty"`
+	Action         string   `json:"action"`
+	Gym            string   `json:"gym,omitempty"`
+	DurationMin    int      `json:"duration_min,omitempty"`
+	Prompt         string   `json:"prompt,omitempty"`
+	Type           string   `json:"type,omitempty"`
+	Methodology    string   `json:"methodology,omitempty"`
+	Flags          []string `json:"flags,omitempty"`
+	Muscles        []string `json:"muscles,omitempty"`
+	WithPartner    bool     `json:"with_partner,omitempty"`
+	DisableDefault bool     `json:"disable_default,omitempty"`
+	DisableGym     bool     `json:"disable_gym,omitempty"`
+	ExternalKind   string   `json:"external_kind,omitempty"`
+	Event          string   `json:"event,omitempty"`
+	Comment        string   `json:"comment,omitempty"`
+}
+
+// Vocabulary is the closed type, methodology and flag ID sets from
+// knowledge/features, loaded by the engine and carried on the
+// request. No list is hardcoded here. An empty list leaves that
+// dimension unchecked: the declared fallback for a run without a
+// features directory.
+type Vocabulary struct {
+	Types         []string
+	Methodologies []string
+	Flags         []string
 }
 
 // WeekPlan is exactly seven day intentions, Monday first.
@@ -45,6 +61,7 @@ type Request struct {
 	Sensations    []string
 	Readiness     *int
 	Circumstances []string
+	Vocabulary    Vocabulary
 }
 
 // Actor plans one week of intentions.
@@ -63,8 +80,11 @@ var Events = []string{
 	"gym-change", "major-life-change", "none",
 }
 
-// Validate checks a week plan against the intention schema.
-func Validate(plan WeekPlan) error {
+// Validate checks a week plan against the intention schema and,
+// when the vocabulary carries them, the closed type, methodology
+// and flag ID sets. Errors name the valid set so the provider
+// correction loop can repair the reply.
+func Validate(plan WeekPlan, vocab Vocabulary) error {
 	if len(plan.Days) != 7 {
 		return fmt.Errorf("week plan has %d days, want exactly 7", len(plan.Days))
 	}
@@ -91,6 +111,23 @@ func Validate(plan WeekPlan) error {
 				return fmt.Errorf("day %d: unknown muscle %q", i, muscle)
 			}
 		}
+		if day.Type != "" && len(vocab.Types) > 0 && !contains(vocab.Types, day.Type) {
+			return fmt.Errorf("day %d: unknown type %q (valid: %s)",
+				i, day.Type, strings.Join(vocab.Types, ", "))
+		}
+		if day.Methodology != "" && len(vocab.Methodologies) > 0 &&
+			!contains(vocab.Methodologies, day.Methodology) {
+			return fmt.Errorf("day %d: unknown methodology %q (valid: %s)",
+				i, day.Methodology, strings.Join(vocab.Methodologies, ", "))
+		}
+		for _, flag := range day.Flags {
+			if len(vocab.Flags) > 0 && !contains(vocab.Flags, flag) {
+				return fmt.Errorf("day %d: unknown flag %q (valid exercise flags: %s; "+
+					"partner and prompt switches are the with_partner, disable_default "+
+					"and disable_gym booleans, never flags)",
+					i, flag, strings.Join(vocab.Flags, ", "))
+			}
+		}
 	}
 	return nil
 }
@@ -104,16 +141,37 @@ func contains(list []string, want string) bool {
 	return false
 }
 
-const systemPrompt = `You are the simulated user of a training app, planning one week.
+// systemPrompt renders the actor instructions with the closed
+// vocabulary enumerated from knowledge, so the model chooses from
+// the same ID sets Validate enforces. Without a vocabulary the
+// dimensions stay affinity-only, the declared fallback.
+func systemPrompt(vocab Vocabulary) string {
+	var b strings.Builder
+	b.WriteString(`You are the simulated user of a training app, planning one week.
 Reply with a single JSON object and nothing else:
-{"days":[{"action":"train","gym":"full-gym","duration_min":45,"prompt":"...","type":"free_weights","methodology":"strength","flags":[],"muscles":["chest"],"event":"none","comment":"..."}, ...]}
+{"days":[{"action":"train","gym":"full-gym","duration_min":45,"prompt":"...","type":"free_weights","methodology":"strength","flags":[],"muscles":["chest"],"with_partner":false,"disable_default":false,"disable_gym":false,"event":"none","comment":"..."}, ...]}
 Exactly 7 days, Monday first.
 action is one of: train, rest, external, travel, illness, pain, skip.
 event is one of: poor-sleep, stress, schedule-disruption, equipment-unavailable, device-gap, travel, pain-flare, illness, injury, goal-change, gym-change, major-life-change, none.
 gym is an equipment bundle name from the profile gyms, or hotel/bodyweight while travelling.
 muscles values come from: chest, back, shoulders, arms, core, glutes, legs.
+with_partner, disable_default and disable_gym are booleans: set with_partner when a partner joins, disable_default to skip the default prompt that day, disable_gym to skip the gym prompt that day. They are never flags.
 external_kind names the outside activity on external days.
-Be a plausible non-ideal user: follow the brief, the diary and the circumstances, not an optimal plan.`
+`)
+	if len(vocab.Types) > 0 {
+		fmt.Fprintf(&b, "type is empty or one of: %s.\n", strings.Join(vocab.Types, ", "))
+	}
+	if len(vocab.Methodologies) > 0 {
+		fmt.Fprintf(&b, "methodology is empty or one of: %s.\n",
+			strings.Join(vocab.Methodologies, ", "))
+	}
+	if len(vocab.Flags) > 0 {
+		fmt.Fprintf(&b, "flags holds exercise flags only, each one of: %s.\n",
+			strings.Join(vocab.Flags, ", "))
+	}
+	b.WriteString("Be a plausible non-ideal user: follow the brief, the diary and the circumstances, not an optimal plan.")
+	return b.String()
+}
 
 // buildPrompt renders the user message from visible profile fields and
 // the brief only. Latent values never enter the prompt.
