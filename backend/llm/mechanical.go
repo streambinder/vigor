@@ -144,12 +144,7 @@ func pricedSlotBudget(durationMinutes int, pace float64) slotBudget {
 	}
 	var slots []float64
 	spent := 0.0
-	// Fitbod starts every workout from 2 non-core + 2 core slots:
-	// the floor is 4 from 15 minutes on, 3 below it.
-	floor := slotFloor
-	if durationMinutes >= 15 {
-		floor = 4
-	}
+	floor := pricedSlotFloor(durationMinutes)
 	for len(slots) < slotCap {
 		p := price(len(slots))
 		if spent+p > budget && len(slots) >= floor {
@@ -167,6 +162,38 @@ func pricedSlotBudget(durationMinutes int, pace float64) slotBudget {
 		}
 	}
 	return slotBudget{Slots: slots, Margin: margin}
+}
+
+// pricedSlotFloor is the minimum work-exercise count the priced
+// budget ever buys: Fitbod starts every workout from 2 non-core
+// plus 2 core slots, so the floor is 4 from 15 minutes on and
+// the sanity floor of 3 below it.
+func pricedSlotFloor(durationMinutes int) int {
+	if durationMinutes >= 15 {
+		return 4
+	}
+	return slotFloor
+}
+
+// ServablePoolMinimum is the smallest distinct work pool that
+// can fill the minimum session shape for a methodology and
+// duration (cycle 073): the largest of the density band minimum
+// the methodology declares in knowledge, the priced-slot floor,
+// and one whole declared block. A relaxation serving fewer
+// exercises than this minimum cannot fill the shape with
+// distinct stations, so the pool-empty correction never chooses
+// it while a sufficient relaxation exists, and fails loud when
+// none does. A nil methodology reads the fallback density band.
+func ServablePoolMinimum(methodology *model.Methodology, durationMinutes int) int {
+	if methodology == nil {
+		methodology = &model.Methodology{}
+	}
+	bandMin, _ := exerciseCountBand(methodology, durationMinutes)
+	minimum := max(bandMin, pricedSlotFloor(durationMinutes))
+	if blockMin := methodology.GetWork().ActivitiesPerBlock.Min; blockMin > minimum {
+		minimum = blockMin
+	}
+	return minimum
 }
 
 func round1(v float64) float64 { return math.Round(v*10) / 10 }

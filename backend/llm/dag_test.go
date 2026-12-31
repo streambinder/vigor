@@ -59,6 +59,52 @@ func TestExerciseCountBand_MissingDensityFallsBack(t *testing.T) {
 	}
 }
 
+// TestServablePoolMinimum pins the cycle 073 servability
+// threshold: the largest of the declared density band minimum,
+// the priced-slot floor, and one whole declared block. Records
+// mirror knowledge/features/methodologies.json; no methodology
+// ID is named in code.
+func TestServablePoolMinimum(t *testing.T) {
+	withRecord := func(minPH, maxPH int, work model.MethodologyWork) *model.Methodology {
+		m := &model.Methodology{}
+		_ = m.SetExercisesPerHour(model.ExerciseDensity{Min: minPH, Max: maxPH})
+		_ = m.SetWork(work)
+		return m
+	}
+	cases := []struct {
+		name        string
+		methodology *model.Methodology
+		duration    int
+		want        int
+	}{
+		// density 12-24/h at 30m: band minimum 6 dominates the
+		// priced floor of 4; a pool of 2 is below the minimum,
+		// pools of 12 and 71 clear it.
+		{"high density 30m", withRecord(12, 24, model.MethodologyWork{}), 30, 6},
+		// density 12-20/h, blocks of 6-10, at 15m: one whole
+		// declared block dominates band minimum 3 and floor 4.
+		{"declared block 15m", withRecord(12, 20, model.MethodologyWork{
+			ActivitiesPerBlock: model.CountRange{Min: 6, Max: 10},
+		}), 15, 6},
+		// density 4-7/h, single-activity blocks, at 30m: the
+		// priced floor of 4 dominates band minimum 3.
+		{"priced floor 30m", withRecord(4, 7, model.MethodologyWork{
+			ActivitiesPerBlock: model.CountRange{Min: 1, Max: 1},
+		}), 30, 4},
+		// no methodology: fallback density band, priced floor.
+		{"nil methodology 30m", nil, 30, 4},
+		// short session: sanity floor of 3.
+		{"short 10m", withRecord(4, 7, model.MethodologyWork{}), 10, 3},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := ServablePoolMinimum(tc.methodology, tc.duration); got != tc.want {
+				t.Errorf("ServablePoolMinimum = %d, want %d", got, tc.want)
+			}
+		})
+	}
+}
+
 func TestLoadRepeatGuide(t *testing.T) {
 	// records mirror the canonical work fields declared in
 	// knowledge/features/methodologies.json (cycle 036): the

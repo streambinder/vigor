@@ -113,11 +113,16 @@ func TestGenerationDefaultErrorRoutesCoverage(t *testing.T) {
 	userID := seedHandlerUser(t, db, "gendefault@example.com", "")
 	auth := withTZ(authHeader(t, db, userID), "UTC")
 
-	// the sqlite knowledge store cannot serve the similarity query:
-	// the JSON route maps the raw error to the default 500 branch
+	// the sqlite knowledge store cannot serve the similarity query,
+	// so retrieval empties the pool: the JSON route maps the typed
+	// pool-empty error to a 400 naming the binding dimensions
+	// (cycle 073), not the opaque targeting failure
 	status, body := doReq(t, app, http.MethodPost, "/training",
 		[]byte(`{"duration":30}`), auth)
-	expectStatus(t, status, http.StatusInternalServerError, body)
+	expectStatus(t, status, http.StatusBadRequest, body)
+	if !strings.Contains(string(body), "no trainable exercise in the exercise pool") {
+		t.Fatalf("pool-empty body = %s", body)
+	}
 
 	// the SSE route streams the dedicated message for an
 	// out-of-range duration (rejected before the DAG starts)

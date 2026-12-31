@@ -417,8 +417,10 @@ func TestGenerateTrainingFailureModesCoverage(t *testing.T) {
 // ended it, so a retry streak stays auditable instead of vanishing.
 func TestGenerateTrainingFailurePersistsTrajectories(t *testing.T) {
 	db := setupCoverageDB(t)
-	// the prompted generation reaches the DAG
-	useFakeKnowledgeMode(t, true)
+	// the prompted generation reaches the DAG with a served pool:
+	// an empty muscle catalog would end it typed at retrieval
+	// (cycle 073) before any DAG attempt runs
+	useFakeKnowledge(t)
 	userID := seedCoverageUser(t, db, "failtraj@example.com", "")
 
 	// the strategy stage answers garbage: the DAG fails on every attempt

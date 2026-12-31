@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/streambinder/vigor/llm/rag"
 	"github.com/streambinder/vigor/model"
 	"github.com/streambinder/vigor/service"
 
@@ -102,5 +103,35 @@ func TestGenerationErrorAvailabilityMapping(t *testing.T) {
 	if got := generationError(flagErr); !errors.Is(got, engine.ErrFlagUnavailable) ||
 		!errors.Is(got, flagErr) || errors.Is(got, engine.ErrGeneration) {
 		t.Errorf("flag unavailable mapped to %v", got)
+	}
+	// cycle 073: pool-empty maps to its sentinel and carries the
+	// binding dimensions with their servable counts and the
+	// servable minimum, so the re-plan choice is measured.
+	poolErr := &service.PoolEmptyError{
+		Binding: []rag.PoolRelaxation{
+			{Dimension: "muscles", Count: 2},
+			{Dimension: "type", Count: 12},
+			{Dimension: "methodology", Count: 71},
+		},
+		MinPool: 6,
+	}
+	got := generationError(poolErr)
+	var poolEmpty *engine.PoolEmptyError
+	if !errors.Is(got, engine.ErrPoolEmpty) || !errors.Is(got, poolErr) ||
+		errors.Is(got, engine.ErrGeneration) || !errors.As(got, &poolEmpty) {
+		t.Fatalf("pool empty mapped to %v", got)
+	}
+	want := []engine.PoolRelaxation{
+		{Dimension: "muscles", Count: 2},
+		{Dimension: "type", Count: 12},
+		{Dimension: "methodology", Count: 71},
+	}
+	if poolEmpty.MinPool != 6 || len(poolEmpty.Binding) != len(want) {
+		t.Fatalf("pool empty = %+v, want binding %v minimum 6", poolEmpty, want)
+	}
+	for i := range want {
+		if poolEmpty.Binding[i] != want[i] {
+			t.Errorf("binding[%d] = %+v, want %+v", i, poolEmpty.Binding[i], want[i])
+		}
 	}
 }
