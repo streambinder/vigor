@@ -14,6 +14,7 @@ func TestTrainingErrorCode(t *testing.T) {
 		want string
 	}{
 		{"malformed training", service.ErrMalformedTraining, "malformed_training"},
+		{"flag unavailable", &service.FlagUnavailableError{Requested: []string{"isometric"}, Available: []string{"bodyweight"}}, "flag_unavailable"},
 		{"unknown error", errors.New("boom"), ""},
 		{"nil error", nil, ""},
 	}
@@ -24,5 +25,10 @@ func TestTrainingErrorCode(t *testing.T) {
 				t.Errorf("trainingErrorCode(%v) = %q, want %q", tt.err, got, tt.want)
 			}
 		})
+	}
+
+	flagErr := &service.FlagUnavailableError{Requested: []string{"isometric"}, Available: []string{"bodyweight"}}
+	if got := trainingErrorMessage(flagErr); got != flagErr.Error() {
+		t.Errorf("trainingErrorMessage(%v) = %q, want %q", flagErr, got, flagErr.Error())
 	}
 }

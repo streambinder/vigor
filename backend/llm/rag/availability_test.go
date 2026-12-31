@@ -105,3 +105,42 @@ func TestAvailableExerciseTypes(t *testing.T) {
 		})
 	}
 }
+
+// TestServableWorkCount counts the pool the retrieval would draw
+// from under type and flag filters: a flag no servable exercise
+// carries counts zero, the cycle 068 pool-empty shape.
+func TestServableWorkCount(t *testing.T) {
+	db := sqliteKnowledge(t)
+	useKnowledge(t, db)
+	exercises := []model.Exercise{
+		{ID: "squat", Name: "Squat", Muscles: []string{"quads"}, Type: "free_weights", Mode: "reps"},
+		{ID: "jump-squat", Name: "Jump Squat", Muscles: []string{"quads"}, Type: "free_weights", Mode: "reps", Flags: []string{"plyometric"}},
+		{ID: "push-up", Name: "Push Up", Muscles: []string{"chest"}, Type: "bodyweight", Mode: "reps"},
+	}
+	for _, ex := range exercises {
+		if err := db.Create(&ex).Error; err != nil {
+			t.Fatalf("seed %s: %v", ex.ID, err)
+		}
+	}
+	cases := []struct {
+		name  string
+		typ   string
+		flags []string
+		want  int
+	}{
+		{"no filter", "", nil, 3},
+		{"type only", "free_weights", nil, 2},
+		{"flag carried", "free_weights", []string{"plyometric"}, 1},
+		{"flag absent from catalog", "free_weights", []string{"variable_resistance"}, 0},
+		{"flag on other type", "bodyweight", []string{"plyometric"}, 0},
+	}
+	for _, tc := range cases {
+		got, err := ServableWorkCount(nil, model.MethodologyWork{}, tc.typ, tc.flags)
+		if err != nil {
+			t.Fatalf("%s: %v", tc.name, err)
+		}
+		if got != tc.want {
+			t.Errorf("%s: ServableWorkCount = %d, want %d", tc.name, got, tc.want)
+		}
+	}
+}

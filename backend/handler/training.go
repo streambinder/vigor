@@ -249,9 +249,12 @@ func getTrainingGenerationStatus(c *fiber.Ctx) error {
 // trainingError returns the appropriate HTTP error for a generation failure.
 func trainingError(c *fiber.Ctx, err error) error {
 	var typeUnavailable *service.TypeUnavailableError
+	var flagUnavailable *service.FlagUnavailableError
 	switch {
 	case errors.As(err, &typeUnavailable):
 		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": typeUnavailable.Error()})
+	case errors.As(err, &flagUnavailable):
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": flagUnavailable.Error()})
 	case errors.Is(err, service.ErrInvalidExerciseType):
 		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "unknown training type"})
 	case errors.Is(err, service.ErrInvalidExerciseFlag):
@@ -287,9 +290,12 @@ func trainingError(c *fiber.Ctx, err error) error {
 // is never attempted. Empty means unknown (legacy behavior: retry).
 func trainingErrorCode(err error) string {
 	var typeUnavailable *service.TypeUnavailableError
+	var flagUnavailable *service.FlagUnavailableError
 	switch {
 	case errors.As(err, &typeUnavailable):
 		return "type_unavailable"
+	case errors.As(err, &flagUnavailable):
+		return "flag_unavailable"
 	case errors.Is(err, service.ErrInvalidExerciseType):
 		return "invalid_exercise_type"
 	case errors.Is(err, service.ErrInvalidExerciseFlag):
@@ -308,9 +314,12 @@ func trainingErrorCode(err error) string {
 // trainingErrorMessage extracts a user-facing error message from a generation error.
 func trainingErrorMessage(err error) string {
 	var typeUnavailable *service.TypeUnavailableError
+	var flagUnavailable *service.FlagUnavailableError
 	switch {
 	case errors.As(err, &typeUnavailable):
 		return typeUnavailable.Error()
+	case errors.As(err, &flagUnavailable):
+		return flagUnavailable.Error()
 	case errors.Is(err, service.ErrInvalidExerciseType):
 		return "unknown training type"
 	case errors.Is(err, service.ErrInvalidExerciseFlag):
