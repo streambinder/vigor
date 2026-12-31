@@ -73,6 +73,7 @@ type elementResolution struct {
 	pins            []softPin
 	unchosen        []unchosenAlternative
 	conflicts       []pipeline.ConflictRecord
+	exclusions      []pipeline.ExplicitElement
 	excludedID      map[string]bool
 	excludedMuscles map[string]bool
 	poolByID        map[string]model.Exercise
@@ -94,6 +95,29 @@ func (r *elementResolution) excludedExercise(exerciseID string) bool {
 	}
 	for _, muscle := range ex.PrimaryMuscles {
 		if r.excludedMuscles[muscle] {
+			return true
+		}
+	}
+	return false
+}
+
+// excludedStation reports whether a matched exclusion element
+// bans one exercise, wherever the exercise came from: the
+// retrieved pool, a warmup or cooldown pool, or the catalog
+// candidates a pool diagnosis counts (cycle 077). The ban reads
+// the element identity directly, so a station retrieval never
+// returned bans exactly as a retrieved one does.
+func (r *elementResolution) excludedStation(ex model.Exercise) bool {
+	if r.excludedID[ex.ID] {
+		return true
+	}
+	for _, muscle := range ex.PrimaryMuscles {
+		if r.excludedMuscles[muscle] {
+			return true
+		}
+	}
+	for _, element := range r.exclusions {
+		if element.Matched && exclusionBans(element, ex) {
 			return true
 		}
 	}
@@ -286,6 +310,7 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 			resolution.excludedMuscles[element.Muscle] = true
 		}
 	}
+	resolution.exclusions = exclusions
 	pinned := make(map[string]bool)
 	openerPinned := false
 	openerRank := 0

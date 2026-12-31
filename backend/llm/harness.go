@@ -571,22 +571,35 @@ type harnessSearchRow struct {
 // applies no admission filter, as a methodology-less search
 // does.
 func (env *harnessEnv) servableWorkPool(methodology *model.Methodology) []model.Exercise {
+	return env.servablePool(methodology, env.req.WorkExercises, "")
+}
+
+// servablePool is servableWorkPool over one candidate pool with
+// one dimension relaxed (cycle 077): the pool-empty diagnosis
+// counts every relaxation through the identical predicates
+// search and shape read, over the retrieved pool for the
+// servable dimensions and over catalog candidates for the
+// retrieval dimensions. An empty relax dimension applies
+// every predicate.
+func (env *harnessEnv) servablePool(methodology *model.Methodology, pool []model.Exercise, relax string) []model.Exercise {
 	pins := env.resolution.pinIDs()
-	pool := env.req.WorkExercises
-	if methodology != nil {
+	if methodology != nil && relax != "methodology" {
 		pool = filterUnrequestedCardioWork(pool, methodology, false, pins)
 		pool = filterMobilityWorkPool(pool, methodology, false, pins)
 	}
-	pool = filterWorkPoolToSubset(pool, env.promptConstraints, pins)
+	if relax != "subset" {
+		pool = filterWorkPoolToSubset(pool, env.promptConstraints, pins)
+	}
 	avoid := make(map[string]bool, len(env.history.AvoidExercises))
 	for _, id := range env.history.AvoidExercises {
 		avoid[id] = true
 	}
 	servable := make([]model.Exercise, 0, len(pool))
 	for _, ex := range pool {
-		if !pins[ex.ID] && (avoid[ex.ID] || env.resolution.excludedExercise(ex.ID) ||
-			matchesContraindicatedPattern(ex, env.effectivePatterns) ||
-			trainsRestedPrimary(ex, env.feedback.rest)) {
+		if !pins[ex.ID] && ((relax != "avoid" && avoid[ex.ID]) ||
+			(relax != "exclusions" && env.resolution.excludedStation(ex)) ||
+			(relax != "contraindications" && matchesContraindicatedPattern(ex, env.effectivePatterns)) ||
+			(relax != "rested" && trainsRestedPrimary(ex, env.feedback.rest))) {
 			continue
 		}
 		servable = append(servable, ex)
@@ -684,7 +697,7 @@ func (env *harnessEnv) searchExercises(args harnessSearchArgs) (any, error) {
 		}
 		servable := make([]model.Exercise, 0, len(pool))
 		for _, ex := range pool {
-			if !pins[ex.ID] && (avoid[ex.ID] || env.resolution.excludedExercise(ex.ID) ||
+			if !pins[ex.ID] && (avoid[ex.ID] || env.resolution.excludedStation(ex) ||
 				matchesContraindicatedPattern(ex, env.effectivePatterns)) {
 				continue
 			}

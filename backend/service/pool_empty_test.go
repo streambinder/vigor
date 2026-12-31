@@ -9,6 +9,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/streambinder/vigor/database"
+	"github.com/streambinder/vigor/llm"
 	"github.com/streambinder/vigor/llm/rag"
 	"github.com/streambinder/vigor/model"
 )
@@ -286,5 +287,395 @@ func TestPoolDropStateDrop(t *testing.T) {
 			}
 			tc.check(t, state)
 		})
+	}
+}
+
+// TestServableDropDimension pins the cycle 077 derived drop
+// choice: the first derived dimension in declared order whose
+// measured relaxation reaches the servable minimum drops; a
+// declared dimension and a below-minimum relaxation never do,
+// and exclusions or contraindications binding alongside never
+// become the drop.
+func TestServableDropDimension(t *testing.T) {
+	empty := func(binding ...llm.ServablePoolRelaxation) *llm.ServablePoolEmptyError {
+		return &llm.ServablePoolEmptyError{Binding: binding, MinPool: 6}
+	}
+	cases := []struct {
+		name    string
+		empty   *llm.ServablePoolEmptyError
+		derived map[string]bool
+		want    string
+	}{
+		{"derived flags emptied by exclusions", empty(
+			llm.ServablePoolRelaxation{Dimension: "exclusions", Count: 1},
+			llm.ServablePoolRelaxation{Dimension: "flags", Count: 12},
+		), map[string]bool{"flags": true}, "flags"},
+		{"declared flags stand", empty(
+			llm.ServablePoolRelaxation{Dimension: "exclusions", Count: 1},
+			llm.ServablePoolRelaxation{Dimension: "flags", Count: 12},
+		), map[string]bool{}, ""},
+		{"below the minimum stands", empty(
+			llm.ServablePoolRelaxation{Dimension: "flags", Count: 5},
+		), map[string]bool{"flags": true}, ""},
+		{"declared order wins", empty(
+			llm.ServablePoolRelaxation{Dimension: "flags", Count: 12},
+			llm.ServablePoolRelaxation{Dimension: "muscles", Count: 8},
+		), map[string]bool{"flags": true, "muscles": true}, "muscles"},
+		{"contraindications never drop", empty(
+			llm.ServablePoolRelaxation{Dimension: "contraindications", Count: 20},
+		), map[string]bool{"flags": true}, ""},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			dimension, count := servableDropDimension(tc.empty, tc.derived)
+			if dimension != tc.want {
+				t.Fatalf("drop = %q (%d), want %q", dimension, count, tc.want)
+			}
+			if dimension != "" && count < tc.empty.MinPool {
+				t.Errorf("count = %d, want at or above the minimum", count)
+			}
+		})
+	}
+}
+
+// TestPoolDimensionLists pins the provenance capture the
+// servable-pool diagnosis reads: present dimensions in
+// declared order, derived only where derivation filled a
+// present dimension.
+func TestPoolDimensionLists(t *testing.T) {
+	present, derived := poolDimensionLists(
+		[]string{"glutes"}, []string{"plyometric"}, "free_weights", "circuit",
+		false, true, false, true)
+	if strings.Join(present, ",") != "muscles,flags,type,methodology" {
+		t.Errorf("present = %v, want every dimension in declared order", present)
+	}
+	if strings.Join(derived, ",") != "flags,methodology" {
+		t.Errorf("derived = %v, want flags and methodology", derived)
+	}
+	present, derived = poolDimensionLists(nil, nil, "", "", true, true, true, true)
+	if len(present) != 0 || len(derived) != 0 {
+		t.Errorf("empty combination = %v/%v, want no dimensions", present, derived)
+	}
+}
+
+// TestBuildPoolTables checks the one builder behind the first
+// retrieval and the bounded re-retrieval: validation, weighted,
+// mode, muscle, and judge views all read the same pools.
+func TestBuildPoolTables(t *testing.T) {
+	work := []model.Exercise{
+		{ID: "squat", Name: "Squat", Muscles: []string{"quads"}, Mode: "reps", Loadable: true},
+		{ID: "hold", Name: "Hold", Muscles: []string{"core"}, Mode: "duration"},
+	}
+	warmup := []model.Exercise{{ID: "march", Name: "March", Mode: "duration"}}
+	catalog := []model.Exercise{{ID: "pin", Name: "Pin", Muscles: []string{"back"}, Mode: "reps"}}
+	tables := buildPoolTables(work, warmup, nil, catalog, nil,
+		[]model.Modifier{{ID: "tempo"}, {ID: "load", IsWeighted: true}})
+	if tables.validExerciseIDs["squat"] == "" || tables.validExerciseIDs["march"] == "" {
+		t.Errorf("valid IDs = %v, want work and warmup stations", tables.validExerciseIDs)
+	}
+	if !tables.weightedExerciseIDs["squat"] || tables.weightedExerciseIDs["hold"] {
+		t.Errorf("weighted = %v, want only the loadable station", tables.weightedExerciseIDs)
+	}
+	if tables.exerciseModes["pin"] != "reps" || tables.exerciseMuscles["pin"][0] != "back" {
+		t.Errorf("catalog pin mode/muscles = %q/%v, want reps/back",
+			tables.exerciseModes["pin"], tables.exerciseMuscles["pin"])
+	}
+	if len(tables.judgeAvailable) != 2 || tables.judgeExercises["pin"].Name != "Pin" {
+		t.Errorf("judge view = %v/%v, want work names and catalog pin",
+			tables.judgeAvailable, tables.judgeExercises)
+	}
+	if !tables.validModifierIDs["tempo"] || !tables.weightedModifierIDs["load"] ||
+		!tables.validModifierIDs[WeightModifier] {
+		t.Errorf("modifier tables = %v/%v, want tempo, load, and the weight modifier",
+			tables.validModifierIDs, tables.weightedModifierIDs)
+	}
+}
+
+// TestServableDropHelpers pins the cycle 077 drop plumbing:
+// each derived dimension clears from the filter state and the
+// derivation, the typed error conversion keeps binding and
+// minimum, the summary re-sanitizes, and the DAG request
+// refresh points at the re-retrieved pool with a fresh resume.
+func TestServableDropHelpers(t *testing.T) {
+	for _, dimension := range []string{"muscles", "flags", "type", "methodology"} {
+		state := poolDropState{
+			muscles: []string{"glutes"}, flags: []string{"plyometric"},
+			exerciseType: "free_weights", methodology: "circuit",
+			methodologyData: &model.Methodology{ID: "circuit"},
+			derivedMuscles:  true, derivedFlags: true,
+			derivedType: true, derivedMethodology: true,
+		}
+		derivation := &promptDerivation{}
+		derivation.derived.Muscles = []string{"glutes"}
+		derivation.derived.Flags = []string{"plyometric"}
+		derivation.derived.Type = "free_weights"
+		derivation.derived.Methodology = "circuit"
+		state.dropDerived(dimension, derivation)
+		switch dimension {
+		case "muscles":
+			if state.muscles != nil || state.derivedMuscles || derivation.derived.Muscles != nil {
+				t.Errorf("muscles drop state %+v derived %+v", state, derivation.derived)
+			}
+		case "flags":
+			if state.flags != nil || state.derivedFlags || derivation.derived.Flags != nil {
+				t.Errorf("flags drop state %+v derived %+v", state, derivation.derived)
+			}
+		case "type":
+			if state.exerciseType != "" || state.derivedType || derivation.derived.Type != "" {
+				t.Errorf("type drop state %+v derived %+v", state, derivation.derived)
+			}
+		case "methodology":
+			if state.methodology != "" || state.methodologyData != nil ||
+				state.derivedMethodology || derivation.derived.Methodology != "" {
+				t.Errorf("methodology drop state %+v derived %+v", state, derivation.derived)
+			}
+		}
+	}
+	state := poolDropState{flags: []string{"plyometric"}, derivedFlags: true}
+	state.dropDerived("flags", nil)
+	if state.flags != nil || state.derivedFlags {
+		t.Errorf("nil derivation drop state %+v, want flags cleared", state)
+	}
+
+	converted := poolEmptyFromServable(&llm.ServablePoolEmptyError{
+		Binding: []llm.ServablePoolRelaxation{
+			{Dimension: "exclusions", Count: 1},
+			{Dimension: "flags", Count: 12},
+		},
+		MinPool: 6, Derived: []string{"flags"},
+	}, "circuit", "free_weights", []string{"plyometric"}, []string{"glutes"})
+	if converted.MinPool != 6 || len(converted.Binding) != 2 ||
+		converted.Binding[1].Dimension != "flags" || converted.Binding[1].Count != 12 ||
+		converted.Methodology != "circuit" || converted.Type != "free_weights" {
+		t.Errorf("converted = %+v, want binding, minimum, and context kept", converted)
+	}
+
+	if got := sanitizeSummaryAfterDrop(nil, nil, nil, nil, "", "", nil, nil, "ask", "prompt"); got != "prompt" {
+		t.Errorf("nil derivation prompt = %q, want standing prompt", got)
+	}
+	derivation := &promptDerivation{}
+	derivation.derived.Summary = "Circuit session with plyometric work for glutes."
+	got := sanitizeSummaryAfterDrop(derivation, nil, []string{"glutes"}, nil,
+		"circuit", "free_weights", nil, nil, "ask", "prompt")
+	if got == "" || got == "prompt" {
+		t.Errorf("sanitized prompt = %q, want rebuilt retrieval prompt", got)
+	}
+
+	req := llm.TrainingGenerationRequest{Resume: &llm.TrainingDAGResume{}}
+	work := []model.Exercise{{ID: "squat"}}
+	refreshRequestAfterDrop(&req, work, []model.Modifier{{ID: "tempo"}},
+		&model.Methodology{ID: "circuit"}, []string{"glutes"}, nil,
+		"free_weights", "new prompt", []string{"muscles"}, []string{})
+	if len(req.WorkExercises) != 1 || req.WorkExercises[0].ID != "squat" ||
+		req.Methodology == nil || req.Methodology.ID != "circuit" ||
+		req.UserPrompt != "new prompt" || req.Resume == nil ||
+		len(req.PoolDimensions) != 1 || len(req.DerivedPoolDimensions) != 0 {
+		t.Errorf("refreshed request = %+v, want re-retrieved pool and standing dimensions", req)
+	}
+}
+
+// TestPlanServableDrop pins the drop plan decision: a derived
+// dimension at the minimum plans with the state cleared, a
+// declared dimension and a spent bound plan nothing, and the
+// pool-derived refresh rebuilds modifiers and tables together.
+func TestPlanServableDrop(t *testing.T) {
+	state := poolDropState{
+		muscles: []string{"glutes"}, flags: []string{"plyometric"},
+		exerciseType: "free_weights", methodology: "circuit",
+		derivedFlags: true,
+	}
+	empty := &llm.ServablePoolEmptyError{
+		Binding: []llm.ServablePoolRelaxation{
+			{Dimension: "exclusions", Count: 1},
+			{Dimension: "flags", Count: 12},
+		},
+		MinPool: 6, Derived: []string{"flags"},
+	}
+	plan, planned := planServableDrop(empty, state, nil, nil, nil, nil, "ask", "prompt", 0)
+	if !planned || plan.dimension != "flags" || plan.count != 12 ||
+		plan.state.flags != nil || plan.state.derivedFlags || plan.prompt != "prompt" {
+		t.Errorf("plan = %+v planned %v, want flags drop planned", plan, planned)
+	}
+	declared := state
+	declared.derivedFlags = false
+	if _, planned := planServableDrop(empty, declared, nil, nil, nil, nil, "ask", "prompt", 0); planned {
+		t.Error("declared flags planned a drop, want typed error instead")
+	}
+	if _, planned := planServableDrop(empty, state, nil, nil, nil, nil, "ask", "prompt", 4); planned {
+		t.Error("spent bound planned a drop, want typed error instead")
+	}
+
+	work := []model.Exercise{{ID: "squat", Name: "Squat", Muscles: []string{"quads"}, Mode: "reps", Loadable: true}}
+	tables, modifiers, llmModifiers := refreshPoolDerived(work, nil, nil, nil, nil,
+		[]model.Modifier{{ID: WeightModifier, IsWeighted: true, Patterns: []string{"squat"}}, {ID: "tempo", Patterns: []string{"squat"}}})
+	if tables.validExerciseIDs["squat"] == "" || len(modifiers) == 0 {
+		t.Errorf("refresh tables/modifiers = %v/%v, want squat valid with modifiers", tables, modifiers)
+	}
+	for _, modifier := range llmModifiers {
+		if modifier.ID == WeightModifier {
+			t.Error("llm modifiers carry the weight modifier, want stripped")
+		}
+	}
+}
+
+// TestRunServableDrop pins the applied drop: a trainable
+// re-retrieval refreshes pool, tables, and request; an empty
+// re-retrieval returns the typed diagnosis; retrieval and
+// diagnosis failures fail loud.
+func TestRunServableDrop(t *testing.T) {
+	plan := servableDropPlan{
+		dimension: "flags", count: 12, prompt: "new prompt",
+		state: poolDropState{
+			muscles: []string{"glutes"}, exerciseType: "free_weights",
+			methodology: "circuit",
+		},
+	}
+	work := []model.Exercise{{ID: "squat", Name: "Squat", Muscles: []string{"quads"}, Mode: "reps", Loadable: true}}
+	req := &llm.TrainingGenerationRequest{}
+	retry, poolEmpty, err := runServableDrop(plan,
+		func() ([]model.Exercise, error) { return work, nil },
+		func() ([]rag.PoolRelaxation, error) { return nil, nil },
+		nil, nil, nil, nil, nil, nil, req, 6)
+	if err != nil || poolEmpty != nil {
+		t.Fatalf("runServableDrop = %v/%v, want retry state", poolEmpty, err)
+	}
+	if len(retry.work) != 1 || retry.tables.validExerciseIDs["squat"] == "" ||
+		len(req.WorkExercises) != 1 || req.UserPrompt != "new prompt" ||
+		len(retry.present) != 3 || len(retry.derived) != 0 {
+		t.Errorf("retry = %+v req %+v, want refreshed pool and request", retry, req)
+	}
+
+	_, poolEmpty, err = runServableDrop(plan,
+		func() ([]model.Exercise, error) { return nil, nil },
+		func() ([]rag.PoolRelaxation, error) {
+			return []rag.PoolRelaxation{{Dimension: "muscles", Count: 41}}, nil
+		},
+		nil, nil, nil, nil, nil, nil, &llm.TrainingGenerationRequest{}, 7)
+	if err != nil || poolEmpty == nil || poolEmpty.MinPool != 7 ||
+		len(poolEmpty.Binding) != 1 || poolEmpty.Binding[0].Count != 41 {
+		t.Errorf("empty re-retrieval = %+v/%v, want typed diagnosis with minimum", poolEmpty, err)
+	}
+
+	if _, _, err := runServableDrop(plan,
+		func() ([]model.Exercise, error) { return nil, errors.New("retrieval down") },
+		func() ([]rag.PoolRelaxation, error) { return nil, nil },
+		nil, nil, nil, nil, nil, nil, &llm.TrainingGenerationRequest{}, 6); err == nil {
+		t.Error("retrieval failure swallowed, want fail loud")
+	}
+	if _, _, err := runServableDrop(plan,
+		func() ([]model.Exercise, error) { return nil, nil },
+		func() ([]rag.PoolRelaxation, error) { return nil, errors.New("diagnosis down") },
+		nil, nil, nil, nil, nil, nil, &llm.TrainingGenerationRequest{}, 6); err == nil {
+		t.Error("diagnosis failure swallowed, want fail loud")
+	}
+}
+
+// TestServableDropDecision pins the correction choice: a
+// derived dimension at the minimum plans the drop, a declared
+// one returns the typed error with binding and context.
+func TestServableDropDecision(t *testing.T) {
+	empty := &llm.ServablePoolEmptyError{
+		Binding: []llm.ServablePoolRelaxation{
+			{Dimension: "exclusions", Count: 1},
+			{Dimension: "flags", Count: 12},
+		},
+		MinPool: 6, Derived: []string{"flags"},
+	}
+	state := poolDropState{
+		muscles: []string{"glutes"}, flags: []string{"plyometric"},
+		exerciseType: "free_weights", methodology: "circuit",
+		derivedFlags: true,
+	}
+	plan, typed := servableDropDecision(empty, state, nil, nil, nil, nil, "ask", "prompt", 0)
+	if typed != nil || plan.dimension != "flags" || plan.state.flags != nil {
+		t.Errorf("decision = %+v/%v, want flags drop planned", plan, typed)
+	}
+	state.derivedFlags = false
+	plan, typed = servableDropDecision(empty, state, nil, nil, nil, nil, "ask", "prompt", 0)
+	if typed == nil || plan.dimension != "" || typed.MinPool != 6 ||
+		len(typed.Binding) != 2 || typed.Methodology != "circuit" ||
+		typed.Type != "free_weights" || len(typed.Flags) != 1 {
+		t.Errorf("decision = %+v/%+v, want typed pool-empty with context", plan, typed)
+	}
+}
+
+// TestPoolCandidatesFunc checks the candidate source reads the
+// live filter state: relaxing flags serves the typed pool,
+// and clearing the flag variable changes the next count.
+func TestPoolCandidatesFunc(t *testing.T) {
+	knowledge := setupCoverageKnowledge(t)
+	seedTypedExercises(t, knowledge)
+	restore := database.Knowledge
+	database.Knowledge = knowledge
+	t.Cleanup(func() {
+		database.Knowledge = restore
+		if sqlDB, err := knowledge.DB(); err == nil {
+			_ = sqlDB.Close()
+		}
+	})
+	var methodologyData *model.Methodology
+	exerciseType := "free_weights"
+	flags := []string{"plyometric"}
+	var muscles, recency []string
+	candidates := poolCandidatesFunc(nil, &methodologyData, &exerciseType,
+		&flags, &muscles, &recency, nil, 0)
+	relaxed, err := candidates("flags")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(relaxed) != 2 {
+		t.Errorf("relaxing flags candidates = %d, want the two free-weights stations", len(relaxed))
+	}
+	standing, err := candidates("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(standing) != 0 {
+		t.Errorf("standing candidates = %d, want none under the flag", len(standing))
+	}
+	flags = nil
+	methodologyData = &model.Methodology{ID: "circuit"}
+	standing, err = candidates("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(standing) != 2 {
+		t.Errorf("after clearing flags candidates = %d, want the live state read", len(standing))
+	}
+}
+
+// TestPoolDropStateValues reads the filter state back after a
+// planned drop, provenance included.
+func TestPoolDropStateValues(t *testing.T) {
+	state := poolDropState{
+		muscles: []string{"glutes"}, exerciseType: "free_weights",
+		methodology: "circuit", methodologyData: &model.Methodology{ID: "circuit"},
+		derivedMuscles: true, derivedMethodology: true,
+	}
+	muscles, flags, exerciseType, methodology, data,
+		derivedMuscles, derivedFlags, derivedType, derivedMethodology := state.values()
+	if len(muscles) != 1 || flags != nil || exerciseType != "free_weights" ||
+		methodology != "circuit" || data == nil || data.ID != "circuit" ||
+		!derivedMuscles || derivedFlags || derivedType || !derivedMethodology {
+		t.Errorf("values = %v %v %q %q %v %v %v %v %v, want state read back",
+			muscles, flags, exerciseType, methodology, data,
+			derivedMuscles, derivedFlags, derivedType, derivedMethodology)
+	}
+}
+
+// TestServableDropDecisionBound pins the correction choice at
+// the drop bound: a derived dimension at the minimum still
+// returns the typed error once the bound is spent.
+func TestServableDropDecisionBound(t *testing.T) {
+	empty := &llm.ServablePoolEmptyError{
+		Binding: []llm.ServablePoolRelaxation{
+			{Dimension: "flags", Count: 12},
+		},
+		MinPool: 6,
+	}
+	state := poolDropState{flags: []string{"plyometric"}, derivedFlags: true}
+	plan, typed := servableDropDecision(empty, state, nil, nil, nil, nil, "ask", "prompt", 4)
+	if plan.dimension != "" || typed == nil || typed.MinPool != 6 {
+		t.Errorf("bound decision = %+v/%+v, want typed error at the bound", plan, typed)
 	}
 }

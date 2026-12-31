@@ -651,6 +651,20 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 			inferredMuscles:   inferredMuscles,
 			tracker:           tracker,
 		}
+		// the servable pool can empty after retrieval returned
+		// trainable stations (cycle 077): an exclusion, a
+		// contraindicated pattern, the avoid list, a rested
+		// primary, or an exclusive subset removes the last
+		// stations of the pool retrieval narrowed. The loop
+		// never starts on an empty search pool; the typed
+		// diagnosis names the binding dimensions so the
+		// service drops a derived one and re-retrieves, or
+		// returns the pool-empty error for a declared one.
+		if empty, emptyErr := env.servablePoolEmpty(); emptyErr != nil {
+			return nil, orderedSteps(nodes), emptyErr
+		} else if empty != nil {
+			return nil, orderedSteps(nodes), empty
+		}
 		outcome, err := runHarnessLoop(ctx, env)
 		if outcome != nil {
 			record(pipeline.StepHarnessLoop, harnessStep(outcome))

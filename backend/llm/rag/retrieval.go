@@ -354,9 +354,26 @@ func DiagnosePoolEmpty(filters PoolFilters) ([]PoolRelaxation, error) {
 // poolCount counts trainable exercises under the filters with
 // one dimension relaxed; an empty dimension relaxes nothing.
 func poolCount(filters PoolFilters, relax string) (int, error) {
+	candidates, err := PoolCandidates(filters, relax)
+	if err != nil {
+		return 0, err
+	}
+	return len(candidates), nil
+}
+
+// PoolCandidates returns the trainable exercises under the
+// pool filters with one dimension relaxed, carrying the
+// columns the servable predicates read (cycle 077): the
+// servable-pool diagnosis counts a retrieval relaxation
+// through the identical exclusion, contraindication, avoid,
+// rested, subset, and methodology-admission predicates the
+// harness loop applies, so a count never promises a station
+// those predicates would still remove. An empty dimension
+// relaxes nothing.
+func PoolCandidates(filters PoolFilters, relax string) ([]model.Exercise, error) {
 	query := database.Knowledge.
 		Table("exercises").
-		Select(`"exercises"."id", "exercises"."muscles", "exercises"."flags", "exercises"."difficulty"`)
+		Select(`"exercises"."id", "exercises"."name", "exercises"."equipment", "exercises"."muscles", "exercises"."primary_muscles", "exercises"."patterns", "exercises"."movement_pattern", "exercises"."mode", "exercises"."type", "exercises"."flags", "exercises"."difficulty", "exercises"."is_mobility", "exercises"."loadable"`)
 	if relax != "methodology" {
 		query = query.Scopes(admittedWorkScope(filters.Work))
 	}
@@ -368,7 +385,7 @@ func poolCount(filters PoolFilters, relax string) (int, error) {
 	}
 	var rows []model.Exercise
 	if err := query.Find(&rows).Error; err != nil {
-		return 0, err
+		return nil, err
 	}
 	excluded := make(map[string]bool, len(filters.ExcludeIDs))
 	for _, id := range filters.ExcludeIDs {
@@ -406,7 +423,7 @@ func poolCount(filters PoolFilters, relax string) (int, error) {
 	// minimum dropped, margin expanded by three steps of 15.
 	filtered := filterWithConstraints(candidates, proficiencies, work,
 		filters.ProficiencyMargin+45, false)
-	return len(filtered), nil
+	return filtered, nil
 }
 
 // hasAllFlags reports whether the exercise flags cover every
