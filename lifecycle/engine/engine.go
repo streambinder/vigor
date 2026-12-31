@@ -97,7 +97,48 @@ var ErrGeneration = errors.New("generation failed")
 var (
 	ErrTypeUnavailable = errors.New("training type unavailable")
 	ErrFlagUnavailable = errors.New("training flag unavailable")
+	ErrPoolEmpty       = errors.New("exercise pool empty")
 )
+
+// PoolRelaxation is one binding dimension of a pool-empty
+// diagnosis and the exercises relaxing it alone would serve.
+type PoolRelaxation struct {
+	Dimension string
+	Count     int
+}
+
+// PoolEmptyError marks a generation whose declared combination
+// retrieved no trainable exercise (cycle 073). Binding names
+// the dimensions whose single relaxation would serve
+// exercises, with their counts, and MinPool is the servable
+// minimum a relaxation must reach to fill the session shape,
+// so the re-plan relaxes the first sufficient declared
+// dimension instead of guessing the declared order or dropping
+// into a pool below the minimum. Adapters map the typed
+// service error onto this type wrapping ErrPoolEmpty.
+type PoolEmptyError struct {
+	Binding []PoolRelaxation
+	MinPool int
+}
+
+func (e *PoolEmptyError) Error() string {
+	parts := make([]string, 0, len(e.Binding))
+	for _, relaxation := range e.Binding {
+		parts = append(parts, fmt.Sprintf("%s (%d)",
+			relaxation.Dimension, relaxation.Count))
+	}
+	msg := fmt.Sprintf("%s: no single relaxation serves any", ErrPoolEmpty)
+	if len(parts) > 0 {
+		msg = fmt.Sprintf("%s: binding dimensions %s",
+			ErrPoolEmpty, strings.Join(parts, ", "))
+	}
+	if e.MinPool > 0 {
+		msg += fmt.Sprintf("; servable minimum %d", e.MinPool)
+	}
+	return msg
+}
+
+func (e *PoolEmptyError) Unwrap() error { return ErrPoolEmpty }
 
 // maxReplans bounds availability re-plans per session: relax one
 // declared dimension at a time, then fail as before.
@@ -375,8 +416,8 @@ func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, da
 		switch {
 		case errors.Is(err, ErrGeneration) && identical < generationAttempts-1:
 			identical++
-		case (errors.Is(err, ErrTypeUnavailable) || errors.Is(err, ErrFlagUnavailable)) &&
-			replans < maxReplans:
+		case (errors.Is(err, ErrTypeUnavailable) || errors.Is(err, ErrFlagUnavailable) ||
+			errors.Is(err, ErrPoolEmpty)) && replans < maxReplans:
 			detail, ok := relaxAvailability(&req, err)
 			if !ok {
 				return 0, notes, fmt.Errorf("generate day %d: %w", dayIndex, err)
@@ -514,13 +555,92 @@ func snapshotState(rec *report.SessionRecord, state *athlete.State) {
 	}
 }
 
+// poolRelaxationNote names the measured servable count behind
+// a pool-empty re-plan choice, and the minimum it had to reach.
+func poolRelaxationNote(dimension string, count, minPool int) string {
+	if minPool > 0 {
+		return fmt.Sprintf("relaxing %s serves %d (servable minimum %d)",
+			dimension, count, minPool)
+	}
+	return fmt.Sprintf("relaxing %s serves %d", dimension, count)
+}
+
 // relaxAvailability drops one declared dimension from the request
 // after an availability error, in the declared order. A type error
 // drops the type first, keeping the methodology, then the
 // methodology. A flag error drops the flags first, then the type,
-// then the methodology. It reports the correction for the event
-// and diary record, or false when nothing is left to relax.
+// then the methodology. A pool-empty error drops the first
+// binding declared dimension, in the declared order muscles,
+// flags, type, methodology, whose measured relaxation reaches
+// the servable minimum (cycle 073; proficiency binds through
+// the methodology, whose relaxation serves at least the
+// proficiency count, and equipment and recency have no request
+// dimension). A measured relaxation below the minimum never
+// drops: when every measured declared relaxation is below it,
+// the re-plan fails loud instead of generating on a pool that
+// cannot fill the session shape. Only a binding with no
+// measured declared dimension falls through to the declared
+// order. It reports the correction for the event and diary
+// record, or false when nothing is left to relax.
 func relaxAvailability(req *GenerateRequest, err error) (string, bool) {
+	var poolEmpty *PoolEmptyError
+	if errors.As(err, &poolEmpty) {
+		counts := make(map[string]int, len(poolEmpty.Binding))
+		for _, relaxation := range poolEmpty.Binding {
+			if relaxation.Count > counts[relaxation.Dimension] {
+				counts[relaxation.Dimension] = relaxation.Count
+			}
+		}
+		measured := false
+		for _, dimension := range []string{"muscles", "flags", "type", "methodology"} {
+			count, ok := counts[dimension]
+			label := dimension
+			if dimension == "methodology" && !ok {
+				count, ok = counts["proficiency"]
+				label = "proficiency"
+			}
+			if !ok {
+				continue
+			}
+			present := (dimension == "muscles" && len(req.Muscles) > 0) ||
+				(dimension == "flags" && len(req.Flags) > 0) ||
+				(dimension == "type" && req.Type != "") ||
+				(dimension == "methodology" && req.Methodology != "")
+			if !present {
+				continue
+			}
+			measured = true
+			if count < poolEmpty.MinPool {
+				continue
+			}
+			note := poolRelaxationNote(label, count, poolEmpty.MinPool)
+			switch dimension {
+			case "muscles":
+				detail := fmt.Sprintf("declared muscles %s empty the exercise pool, dropped; %s; type %q and methodology %q kept",
+					strings.Join(req.Muscles, ", "), note, req.Type, req.Methodology)
+				req.Muscles = nil
+				return detail, true
+			case "flags":
+				detail := fmt.Sprintf("declared flags %s empty the exercise pool, dropped; %s; type %q and methodology %q kept",
+					strings.Join(req.Flags, ", "), note, req.Type, req.Methodology)
+				req.Flags = nil
+				return detail, true
+			case "type":
+				detail := fmt.Sprintf("declared type %q empties the exercise pool, dropped; %s; muscles %s and methodology %q kept",
+					req.Type, note, strings.Join(req.Muscles, ", "), req.Methodology)
+				req.Type = ""
+				return detail, true
+			case "methodology":
+				detail := fmt.Sprintf("declared methodology %q empties the exercise pool, dropped; %s; muscles %s and type %q kept",
+					req.Methodology, note, strings.Join(req.Muscles, ", "), req.Type)
+				req.Methodology = ""
+				return detail, true
+			}
+		}
+		if measured {
+			return "", false
+		}
+	}
 	if errors.Is(err, ErrFlagUnavailable) && len(req.Flags) > 0 {
 		detail := fmt.Sprintf("declared flags %s unavailable, dropped; type %q and methodology %q kept",
 			strings.Join(req.Flags, ", "), req.Type, req.Methodology)
@@ -542,6 +662,12 @@ func relaxAvailability(req *GenerateRequest, err error) (string, bool) {
 		detail := fmt.Sprintf("declared flags %s unavailable, dropped",
 			strings.Join(req.Flags, ", "))
 		req.Flags = nil
+		return detail, true
+	}
+	if len(req.Muscles) > 0 {
+		detail := fmt.Sprintf("declared muscles %s unavailable, dropped",
+			strings.Join(req.Muscles, ", "))
+		req.Muscles = nil
 		return detail, true
 	}
 	return "", false

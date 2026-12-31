@@ -279,6 +279,136 @@ func ServableWorkCount(equipment []string, work model.MethodologyWork, exerciseT
 	return count, nil
 }
 
+// PoolFilters carries every predicate the work-pool retrieval
+// applies, so an empty pool can name the dimension that binds
+// it (cycle 073). The type and flag pre-checks count only the
+// scope, equipment, type, and flags; retrieval also narrows by
+// primary muscle, recency exclusion, and proficiency with
+// methodology difficulty, and any of those can empty the pool
+// after the pre-checks pass.
+type PoolFilters struct {
+	Equipment         []string
+	Work              model.MethodologyWork
+	Type              string
+	Flags             []string
+	Muscles           []string
+	ExcludeIDs        []string
+	Proficiencies     map[string]float64
+	ProficiencyMargin float64
+}
+
+// PoolRelaxation is one dimension whose single relaxation
+// serves Count trainable exercises from an empty pool.
+type PoolRelaxation struct {
+	Dimension string
+	Count     int
+}
+
+// poolRelaxationOrder is the order binding dimensions report
+// in: internal and derived dimensions first, then the declared
+// ones in the re-plan order.
+var poolRelaxationOrder = []string{
+	"recency", "muscles", "flags", "type", "methodology",
+	"equipment", "proficiency",
+}
+
+// DiagnosePoolEmpty counts the trainable exercises each single
+// relaxation of the pool filters would serve, in
+// poolRelaxationOrder, keeping only dimensions that serve at
+// least one. Every count runs the predicates retrieval runs:
+// the shared mobility scope and equipment scopes, the type
+// equality, the flag superset test, the primary-muscle bucket
+// test, the recency exclusion, and the difficulty filter at
+// the final degradation step retrieval reaches (methodology
+// minimum dropped, proficiency margin expanded by its three
+// steps; the methodology maximum never relaxes there).
+// Relaxing the methodology drops its mobility scope and its
+// difficulty bounds; relaxing proficiency drops only the
+// proficiency cap and keeps the methodology maximum.
+func DiagnosePoolEmpty(filters PoolFilters) ([]PoolRelaxation, error) {
+	// a dimension binds only against a pool the predicates
+	// themselves empty: when the unrelaxed count serves
+	// exercises, retrieval emptied for a reason outside the
+	// predicates (the embedding join) and no relaxation is the
+	// correction.
+	base, err := poolCount(filters, "")
+	if err != nil {
+		return nil, err
+	}
+	if base > 0 {
+		return nil, nil
+	}
+	var binding []PoolRelaxation
+	for _, dimension := range poolRelaxationOrder {
+		count, err := poolCount(filters, dimension)
+		if err != nil {
+			return nil, err
+		}
+		if count > 0 {
+			binding = append(binding, PoolRelaxation{Dimension: dimension, Count: count})
+		}
+	}
+	return binding, nil
+}
+
+// poolCount counts trainable exercises under the filters with
+// one dimension relaxed; an empty dimension relaxes nothing.
+func poolCount(filters PoolFilters, relax string) (int, error) {
+	query := database.Knowledge.
+		Table("exercises").
+		Select(`"exercises"."id", "exercises"."muscles", "exercises"."flags", "exercises"."difficulty"`)
+	if relax != "methodology" {
+		query = query.Scopes(admittedWorkScope(filters.Work))
+	}
+	if relax != "equipment" {
+		query = query.Scopes(servableWith(filters.Equipment))
+	}
+	if filters.Type != "" && relax != "type" {
+		query = query.Where(`"exercises"."type" = ?`, filters.Type)
+	}
+	var rows []model.Exercise
+	if err := query.Find(&rows).Error; err != nil {
+		return 0, err
+	}
+	excluded := make(map[string]bool, len(filters.ExcludeIDs))
+	for _, id := range filters.ExcludeIDs {
+		excluded[id] = true
+	}
+	muscles := make(map[string]bool, len(filters.Muscles))
+	for _, muscle := range filters.Muscles {
+		muscles[muscle] = true
+	}
+	var candidates []model.Exercise
+	for _, row := range rows {
+		if len(row.Muscles) == 0 {
+			continue
+		}
+		if relax != "recency" && excluded[row.ID] {
+			continue
+		}
+		if relax != "muscles" && len(muscles) > 0 && !muscles[row.Muscles[0]] {
+			continue
+		}
+		if relax != "flags" && !hasAllFlags(row.Flags, filters.Flags) {
+			continue
+		}
+		candidates = append(candidates, row)
+	}
+	work := filters.Work
+	proficiencies := filters.Proficiencies
+	switch relax {
+	case "methodology":
+		work = model.MethodologyWork{}
+	case "proficiency":
+		proficiencies = nil
+	}
+	// the final degradation step of filterByProficiencyPerMuscle:
+	// minimum dropped, margin expanded by three steps of 15.
+	filtered := filterWithConstraints(candidates, proficiencies, work,
+		filters.ProficiencyMargin+45, false)
+	return len(filtered), nil
+}
+
 // hasAllFlags reports whether the exercise flags cover every
 // requested flag.
 func hasAllFlags(exerciseFlags, requested []string) bool {

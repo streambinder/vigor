@@ -558,6 +558,18 @@ func generationError(err error) error {
 	if errors.As(err, &flagUnavailable) {
 		return fmt.Errorf("%w: %w", engine.ErrFlagUnavailable, err)
 	}
+	var poolEmpty *service.PoolEmptyError
+	if errors.As(err, &poolEmpty) {
+		binding := make([]engine.PoolRelaxation, 0, len(poolEmpty.Binding))
+		for _, relaxation := range poolEmpty.Binding {
+			binding = append(binding, engine.PoolRelaxation{
+				Dimension: relaxation.Dimension, Count: relaxation.Count,
+			})
+		}
+		return fmt.Errorf("%w: %w", &engine.PoolEmptyError{
+			Binding: binding, MinPool: poolEmpty.MinPool,
+		}, err)
+	}
 	if errors.Is(err, service.ErrMalformedTraining) ||
 		errors.Is(err, service.ErrGenerationCancelled) {
 		return fmt.Errorf("%w: %w", engine.ErrGeneration, err)

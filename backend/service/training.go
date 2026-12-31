@@ -104,6 +104,111 @@ func (e *FlagUnavailableError) Error() string {
 	return fmt.Sprintf("training flags %q have no exercise for this type and equipment; available types: %s", strings.Join(e.Requested, ", "), strings.Join(e.Available, ", "))
 }
 
+// PoolEmptyError reports a work pool with no trainable exercise
+// after every typed pre-check passed (cycle 073): the declared
+// combination retrieves zero exercises under the primary-muscle,
+// recency, and difficulty filters the pre-checks do not count.
+// Binding names each dimension whose single relaxation would
+// serve exercises, with its count, and MinPool is the servable
+// minimum a relaxation must reach to fill the session shape,
+// so the client can offer a correction that actually serves.
+// An empty Binding means no single relaxation serves any, or
+// an explicit program resolved to no exercise. The handler
+// maps it to a 400 carrying the message, like the type and
+// flag errors. An internal or derived binding dimension whose
+// relaxation reaches the minimum never raises it: it drops and
+// retrieval runs again, because an inference must not make
+// generation impossible (cycle 068); below the minimum it
+// raises it like a declared dimension, because dropping into a
+// pool that cannot fill the shape only moves the failure into
+// generation.
+type PoolEmptyError struct {
+	Binding     []rag.PoolRelaxation
+	MinPool     int
+	Methodology string
+	Type        string
+	Flags       []string
+	Muscles     []string
+}
+
+func (e *PoolEmptyError) Error() string {
+	if len(e.Binding) == 0 {
+		return "no trainable exercise in the exercise pool for this combination; no single relaxation serves any"
+	}
+	parts := make([]string, 0, len(e.Binding))
+	for _, relaxation := range e.Binding {
+		parts = append(parts, fmt.Sprintf("relaxing %s serves %d", relaxation.Dimension, relaxation.Count))
+	}
+	msg := "no trainable exercise in the exercise pool for this combination; " + strings.Join(parts, ", ")
+	if e.MinPool > 0 {
+		msg += fmt.Sprintf("; servable minimum %d", e.MinPool)
+	}
+	return msg
+}
+
+// poolDropState is the retrieval filter state one pool-empty
+// diagnosis can relax from inside the service (cycle 073):
+// the recency exclusion and the dimensions derivation filled.
+// Declared dimensions are not droppable here; they return the
+// typed error for the caller to correct.
+type poolDropState struct {
+	exclusions         []string
+	muscles            []string
+	flags              []string
+	exerciseType       string
+	methodology        string
+	methodologyData    *model.Methodology
+	derivedMuscles     bool
+	derivedFlags       bool
+	derivedType        bool
+	derivedMethodology bool
+}
+
+// drop relaxes the first internal or derived binding dimension,
+// in diagnosis order, whose measured count reaches the
+// servable minimum, and reports the dimension and its count.
+// A relaxation below the minimum never drops.
+func (s *poolDropState) drop(binding []rag.PoolRelaxation, minPool int) (string, int) {
+	for _, relaxation := range binding {
+		if relaxation.Count < minPool {
+			continue
+		}
+		switch {
+		case relaxation.Dimension == "recency" && len(s.exclusions) > 0:
+			s.exclusions = nil
+		case relaxation.Dimension == "muscles" && s.derivedMuscles:
+			s.muscles = nil
+			s.derivedMuscles = false
+		case relaxation.Dimension == "flags" && s.derivedFlags:
+			s.flags = nil
+			s.derivedFlags = false
+		case relaxation.Dimension == "type" && s.derivedType:
+			s.exerciseType = ""
+			s.derivedType = false
+		case relaxation.Dimension == "methodology" && s.derivedMethodology:
+			s.methodology = ""
+			s.methodologyData = nil
+			s.derivedMethodology = false
+		default:
+			continue
+		}
+		return relaxation.Dimension, relaxation.Count
+	}
+	return "", 0
+}
+
+// trainablePool reports whether the retrieved pool carries at
+// least one exercise with a muscle, the targeting node's
+// precondition.
+func trainablePool(exercises []model.Exercise) bool {
+	for _, exercise := range exercises {
+		if len(exercise.Muscles) > 0 {
+			return true
+		}
+	}
+	return false
+}
+
 // promptDerivation holds the result of deriving the tuning parameters of a
 // prompted request upfront, along with the catalogs the DAG needs to apply
 // and reference the derivation.
@@ -459,6 +564,8 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 	// fails fast instead (cycle 068).
 	derivedType := false
 	derivedFlags := false
+	derivedMuscles := false
+	derivedMethodology := false
 	originalPrompt := composeStickyPrompt(stickyPrompt, prompt)
 	if analyze {
 		for _, url := range util.ExtractURLs(originalPrompt) {
@@ -504,6 +611,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 			default:
 				muscles = derivation.derived.Muscles
 			}
+			derivedMuscles = len(muscles) > 0
 		}
 		// goals derive from today's request only: a gym-only
 		// derivation carries no goal evidence, and the profile
@@ -514,6 +622,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		}
 		if methodology == "" && derivation.derived.Methodology != "" {
 			methodology = derivation.derived.Methodology
+			derivedMethodology = true
 		}
 		if exerciseType == "" && derivation.derived.Type != "" {
 			exerciseType = derivation.derived.Type
@@ -740,10 +849,88 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 				}
 			}
 		}
-		workExercises, err = rag.RetrieveWorkExercises(profiles, effectiveGoals, equipmentIDs, proficiencies, proficiencyMargin, methodologyData, muscles, exerciseType, flags, prompt, allFavoriteExercises, recentExclusions(recentExerciseIDs, database.ResolveExerciseIDs(allFavoriteExercises)), duration)
+		// retrieval can still empty the pool under the filters
+		// the pre-checks do not count (cycle 073): primary
+		// muscle, recency exclusion, proficiency and methodology
+		// difficulty. An empty pool diagnoses its binding
+		// dimensions with their servable counts; an internal or
+		// derived binding dimension whose relaxation reaches the
+		// servable minimum drops and retrieval runs again,
+		// bounded by the five droppable dimensions, while a
+		// declared one, or an internal or derived one below the
+		// minimum, returns the typed error before the DAG
+		// instead of the opaque targeting failure after
+		// identical retries or a generation on a pool that
+		// cannot fill the session shape.
+		exclusions := recentExclusions(recentExerciseIDs, database.ResolveExerciseIDs(allFavoriteExercises))
+		for drops := 0; ; drops++ {
+			if ctx.Err() != nil {
+				return nil, ErrGenerationCancelled
+			}
+			workExercises, err = rag.RetrieveWorkExercises(profiles, effectiveGoals, equipmentIDs, proficiencies, proficiencyMargin, methodologyData, muscles, exerciseType, flags, prompt, allFavoriteExercises, exclusions, duration)
+			if err != nil {
+				return nil, err
+			}
+			if trainablePool(workExercises) {
+				break
+			}
+			var work model.MethodologyWork
+			if methodologyData != nil {
+				work = methodologyData.GetWork()
+			}
+			binding, diagErr := rag.DiagnosePoolEmpty(rag.PoolFilters{
+				Equipment: equipmentIDs, Work: work, Type: exerciseType,
+				Flags: flags, Muscles: muscles, ExcludeIDs: exclusions,
+				Proficiencies: proficiencies, ProficiencyMargin: proficiencyMargin,
+			})
+			if diagErr != nil {
+				return nil, diagErr
+			}
+			minPool := llm.ServablePoolMinimum(methodologyData, duration)
+			dropped := ""
+			droppedCount := 0
+			if drops < 5 {
+				state := poolDropState{
+					exclusions: exclusions, muscles: muscles, flags: flags,
+					exerciseType: exerciseType, methodology: methodology,
+					methodologyData:    methodologyData,
+					derivedMuscles:     derivedMuscles,
+					derivedFlags:       derivedFlags,
+					derivedType:        derivedType,
+					derivedMethodology: derivedMethodology,
+				}
+				dropped, droppedCount = state.drop(binding, minPool)
+				exclusions, muscles, flags = state.exclusions, state.muscles, state.flags
+				exerciseType, methodology = state.exerciseType, state.methodology
+				methodologyData = state.methodologyData
+				derivedMuscles, derivedFlags = state.derivedMuscles, state.derivedFlags
+				derivedType, derivedMethodology = state.derivedType, state.derivedMethodology
+			}
+			if dropped == "" {
+				return nil, &PoolEmptyError{
+					Binding: binding, MinPool: minPool,
+					Methodology: methodology,
+					Type:        exerciseType, Flags: flags, Muscles: muscles,
+				}
+			}
+			log.Warn().Str("dimension", dropped).
+				Int("servable", droppedCount).Int("servable_minimum", minPool).
+				Msg("exercise pool empty, dropping internal or derived binding dimension")
+			if derivation != nil {
+				derivation.derived.Summary = llm.SanitizeDerivedSummary(
+					derivation.derived.Summary, llm.DeclaredParams{
+						Goals: effectiveGoals, Muscles: muscles, Equipment: equipment,
+						Methodology: methodology, Type: exerciseType, Flags: flags,
+					})
+				prompt = promptRetrievalQuery(derivation.derived.Summary, articles, originalPrompt)
+			}
+		}
 	}
 	if err != nil {
 		return nil, err
+	}
+	if explicitProgram && !trainablePool(workExercises) {
+		return nil, &PoolEmptyError{Methodology: methodology, Type: exerciseType, Flags: flags, Muscles: muscles}
 	}
 	// explicit-element exercises (cycle 022, R4): a matched element
 	// the retrieval pool missed joins the pool when the equipment

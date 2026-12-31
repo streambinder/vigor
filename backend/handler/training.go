@@ -250,11 +250,14 @@ func getTrainingGenerationStatus(c *fiber.Ctx) error {
 func trainingError(c *fiber.Ctx, err error) error {
 	var typeUnavailable *service.TypeUnavailableError
 	var flagUnavailable *service.FlagUnavailableError
+	var poolEmpty *service.PoolEmptyError
 	switch {
 	case errors.As(err, &typeUnavailable):
 		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": typeUnavailable.Error()})
 	case errors.As(err, &flagUnavailable):
 		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": flagUnavailable.Error()})
+	case errors.As(err, &poolEmpty):
+		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": poolEmpty.Error()})
 	case errors.Is(err, service.ErrInvalidExerciseType):
 		return c.Status(http.StatusBadRequest).JSON(fiber.Map{"error": "unknown training type"})
 	case errors.Is(err, service.ErrInvalidExerciseFlag):
@@ -291,11 +294,14 @@ func trainingError(c *fiber.Ctx, err error) error {
 func trainingErrorCode(err error) string {
 	var typeUnavailable *service.TypeUnavailableError
 	var flagUnavailable *service.FlagUnavailableError
+	var poolEmpty *service.PoolEmptyError
 	switch {
 	case errors.As(err, &typeUnavailable):
 		return "type_unavailable"
 	case errors.As(err, &flagUnavailable):
 		return "flag_unavailable"
+	case errors.As(err, &poolEmpty):
+		return "pool_empty"
 	case errors.Is(err, service.ErrInvalidExerciseType):
 		return "invalid_exercise_type"
 	case errors.Is(err, service.ErrInvalidExerciseFlag):
@@ -315,11 +321,14 @@ func trainingErrorCode(err error) string {
 func trainingErrorMessage(err error) string {
 	var typeUnavailable *service.TypeUnavailableError
 	var flagUnavailable *service.FlagUnavailableError
+	var poolEmpty *service.PoolEmptyError
 	switch {
 	case errors.As(err, &typeUnavailable):
 		return typeUnavailable.Error()
 	case errors.As(err, &flagUnavailable):
 		return flagUnavailable.Error()
+	case errors.As(err, &poolEmpty):
+		return poolEmpty.Error()
 	case errors.Is(err, service.ErrInvalidExerciseType):
 		return "unknown training type"
 	case errors.Is(err, service.ErrInvalidExerciseFlag):
