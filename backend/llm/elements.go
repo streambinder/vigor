@@ -721,12 +721,14 @@ func elementPromptNote(resolution elementResolution, patterns []string) string {
 		// leaving its partner alone in a broken block.
 		lines = append(lines, "- A contraindicated pattern is in force: "+
 			"never place two compound weighted exercises that share a "+
-			"movement pattern in the same work block. The second is "+
-			"removed deterministically and its partner is left alone "+
-			"in a block outside the declared shape. Pair each heavy "+
-			"compound station with a partner of a different movement "+
-			"pattern, an isolation exercise, or an unweighted exercise, "+
-			"and select enough such partners for every block.")
+			"movement pattern in the same work block. A pinned heavy "+
+			"station counts as the first of its pattern, and the "+
+			"non-pin second station is removed deterministically, "+
+			"leaving its partner alone in a block outside the "+
+			"effective shape. Pair each heavy compound station with "+
+			"a partner of a different movement pattern, an isolation "+
+			"exercise, or an unweighted exercise, and select enough "+
+			"such partners for every block.")
 	}
 	return strings.Join(lines, "\n") + "\n"
 }

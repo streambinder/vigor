@@ -96,16 +96,19 @@ func filterMobilityWorkPool(
 }
 
 // dropDuplicateHeavyPatternActivities removes, inside one work
-// block, every later compound weighted activity that repeats a
-// true movement pattern an earlier compound weighted activity in
+// block, every non-pin compound weighted activity that repeats
+// a true movement pattern another compound weighted activity in
 // the same block already loads. It runs only when a
 // contraindicated pattern is in force: under a signalled risk,
 // two heavy stations of one pattern alternating in one block
 // stack the same joint load with short pattern-level recovery,
 // and the judge's reading of that stack varies between
-// generations. Pins stay: the user prompt wins, recorded as a
-// conflict upstream. An explicit program is literal and never
-// reaches here.
+// generations. Pins stay and count as the first of their
+// pattern wherever they sit in the block (cycle 074, gate
+// parity): the user prompt wins for the pin itself, recorded
+// as a conflict upstream, and the non-pin station of the same
+// pattern is the duplicate that leaves. An explicit program is
+// literal and never reaches here.
 func dropDuplicateHeavyPatternActivities(
 	load pipeline.LoadProgramming,
 	constrained bool,
@@ -122,6 +125,15 @@ func dropDuplicateHeavyPatternActivities(
 		for j := range load.Routines[i].Blocks {
 			block := &load.Routines[i].Blocks[j]
 			loaded := make(map[string]bool)
+			for _, activity := range block.Activities {
+				ex, known := byID[activity.ExerciseID]
+				if known && keepIDs[activity.ExerciseID] &&
+					ex.Mechanic == "compound" && activity.WeightKg > 0 && activity.Reps > 0 {
+					for _, pattern := range truePatternsOfExercise(ex) {
+						loaded[pattern] = true
+					}
+				}
+			}
 			kept := block.Activities[:0]
 			for _, activity := range block.Activities {
 				ex, known := byID[activity.ExerciseID]

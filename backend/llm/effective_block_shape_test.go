@@ -426,7 +426,7 @@ func TestEffectiveBlockShapeRecordRoundTrip(t *testing.T) {
 	record := finalized.Selection.EffectiveBlockShape
 	want := pipeline.BlockShapeRecord{
 		ActivitiesMin: 2, ActivitiesMax: 2,
-		RepeatsMin: 2, RepeatsMax: 9, ServablePool: 2,
+		RepeatsMin: 2, RepeatsMax: 9, ServablePool: 2, FeasibleBlock: 2,
 	}
 	if record == nil || *record != want {
 		t.Fatalf("recorded effective shape = %+v, want %+v", record, want)
@@ -503,7 +503,7 @@ func TestLoadRepeatGuideEffectiveClamp(t *testing.T) {
 	if got := loadRepeatGuide(methodology, 20, 2, true); got != 0 {
 		t.Errorf("explicit guide = %d, want no guidance", got)
 	}
-	note := blockShapeSelectionNote(methodology, false, 2)
+	note := blockShapeSelectionNote(methodology, false, 2, 2)
 	if !strings.Contains(note, "Effective block shape: every work block holds 2-2") {
 		t.Errorf("DAG selection note misses the effective shape: %q", note)
 	}

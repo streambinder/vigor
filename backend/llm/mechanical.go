@@ -271,20 +271,104 @@ func distinctPoolSize(pool []model.Exercise) int {
 	return len(seen)
 }
 
+// feasibleBlockSize is the largest work block the pattern
+// rules admit from a pool (cycle 074): under a contraindicated
+// pattern a block holds at most one compound weighted station
+// per true movement pattern, and weight zero on a loadable
+// station or a duration dose on a reps-only station are
+// violations of their own, so only compound loadable reps-only
+// stations are constrained. Every other station is free, and
+// the constrained stations contribute the largest set whose
+// true patterns are pairwise disjoint. A pinned constrained
+// station counts as the first of its patterns, exactly as the
+// gate and the deterministic drop read it, and pinned stations
+// never duplicate each other. Without the constraint the
+// feasible size is the distinct pool size, and cycle 071
+// behavior stands. Mechanic, loadable, mode, and movement
+// patterns are catalog data; nothing here names an exercise,
+// a methodology, or a language.
+func feasibleBlockSize(pool []model.Exercise, constrained bool, pinIDs map[string]bool) int {
+	seen := make(map[string]bool, len(pool))
+	distinct := make([]model.Exercise, 0, len(pool))
+	for _, ex := range pool {
+		if !seen[ex.ID] {
+			seen[ex.ID] = true
+			distinct = append(distinct, ex)
+		}
+	}
+	if !constrained {
+		return len(distinct)
+	}
+	patternIndex := make(map[string]int, len(model.TrueMovementPatterns))
+	for i, pattern := range model.TrueMovementPatterns {
+		patternIndex[pattern] = i
+	}
+	free := 0
+	pinned := 0
+	pinMask := 0
+	var masks []int
+	for _, ex := range distinct {
+		if ex.Mechanic != "compound" || !ex.Loadable || ex.Mode != "reps" {
+			free++
+			continue
+		}
+		mask := 0
+		for _, pattern := range truePatternsOfExercise(ex) {
+			mask |= 1 << patternIndex[pattern]
+		}
+		if mask == 0 {
+			free++
+			continue
+		}
+		if pinIDs[ex.ID] {
+			pinned++
+			pinMask |= mask
+			continue
+		}
+		masks = append(masks, mask)
+	}
+	// the largest pattern-disjoint set of non-pin constrained
+	// stations avoiding the pinned patterns, by mask DP over
+	// the nine true patterns.
+	best := map[int]int{0: 0}
+	for _, mask := range masks {
+		if mask&pinMask != 0 {
+			continue
+		}
+		next := make(map[int]int, len(best))
+		for used, count := range best {
+			if count > next[used] {
+				next[used] = count
+			}
+			if used&mask == 0 && count+1 > next[used|mask] {
+				next[used|mask] = count + 1
+			}
+		}
+		best = next
+	}
+	largest := 0
+	for _, count := range best {
+		if count > largest {
+			largest = count
+		}
+	}
+	return free + pinned + largest
+}
+
 // blockShapeSelectionNote renders the methodology record for the
 // selection node (cycle 056): the knowledge description that
 // states how block partners relate, and the block shape the
 // selected count must fill, effective over the servable pool
-// the caller counted (cycle 071). Selection chooses the
-// exercises the load node later groups; without the record it
-// picks a composition no grouping can save, and a load-only
-// retry reuses that composition unchanged. When the pool caps
-// the declared shape the note states the effective shape, the
-// pool size, and that no further stations exist to search
-// for, with repeats as the volume lever. An explicit program
-// is literal and a methodology with no declared shape checks
-// nothing here.
-func blockShapeSelectionNote(methodology *model.Methodology, explicitProgram bool, pool int) string {
+// the caller counted (cycle 071) and the largest block the
+// pattern rules admit from it (cycle 074). Selection chooses
+// the exercises the load node later groups; without the record
+// it picks a composition no grouping can save, and a load-only
+// retry reuses that composition unchanged. When the cap binds
+// the note states the effective shape, which cap bound it, and
+// that no larger block exists to search for, with repeats as
+// the volume lever. An explicit program is literal and a
+// methodology with no declared shape checks nothing here.
+func blockShapeSelectionNote(methodology *model.Methodology, explicitProgram bool, pool, feasible int) string {
 	if explicitProgram || methodology == nil {
 		return ""
 	}
@@ -292,7 +376,11 @@ func blockShapeSelectionNote(methodology *model.Methodology, explicitProgram boo
 	if declared.ActivitiesPerBlock.Max <= 0 {
 		return ""
 	}
-	work, capped := effectiveBlockShape(declared, pool)
+	capValue := pool
+	if feasible > 0 && feasible < capValue {
+		capValue = feasible
+	}
+	work, capped := effectiveBlockShape(declared, capValue)
 	shape := work.ActivitiesPerBlock
 	var b strings.Builder
 	fmt.Fprintf(&b, "\nMethodology rules (knowledge record): %s\n", methodology.Description)
@@ -302,12 +390,23 @@ func blockShapeSelectionNote(methodology *model.Methodology, explicitProgram boo
 		if work.Repeats.Max > 0 {
 			fmt.Fprintf(&b, " and repeats %d-%d times", work.Repeats.Min, work.Repeats.Max)
 		}
-		fmt.Fprintf(&b, ". The servable work pool holds only %d distinct exercises, "+
-			"below the declared maximum of %d activities per block (declared %d-%d), "+
-			"so no further stations exist to search for: fill whole blocks from "+
-			"the pool and use repeats as the volume lever.",
-			pool, declared.ActivitiesPerBlock.Max,
-			declared.ActivitiesPerBlock.Min, declared.ActivitiesPerBlock.Max)
+		if feasible > 0 && feasible < pool {
+			fmt.Fprintf(&b, ". The servable work pool holds %d distinct exercises, "+
+				"but under the contraindicated pattern in force a work block can "+
+				"hold at most %d stations without two compound weighted exercises "+
+				"sharing a movement pattern, below the declared %d-%d, so no "+
+				"larger block exists to search for: fill whole blocks inside the "+
+				"feasible shape and use repeats as the volume lever.",
+				pool, feasible,
+				declared.ActivitiesPerBlock.Min, declared.ActivitiesPerBlock.Max)
+		} else {
+			fmt.Fprintf(&b, ". The servable work pool holds only %d distinct exercises, "+
+				"below the declared maximum of %d activities per block (declared %d-%d), "+
+				"so no further stations exist to search for: fill whole blocks from "+
+				"the pool and use repeats as the volume lever.",
+				pool, declared.ActivitiesPerBlock.Max,
+				declared.ActivitiesPerBlock.Min, declared.ActivitiesPerBlock.Max)
+		}
 	} else {
 		fmt.Fprintf(&b, "Declared block shape: every work block holds %d-%d activities",
 			shape.Min, shape.Max)

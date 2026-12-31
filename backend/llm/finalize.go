@@ -441,6 +441,7 @@ func (env *harnessEnv) finalizeDraft(draft harnessDraft) (*finalizedDraft, error
 	// unfiltered request pool through the same servable-pool
 	// definition, so validate and production read one range.
 	effectiveWork, shapePool, _ := env.effectiveWork(resolvedMethodology)
+	_, feasibleBlock := env.shapePool(resolvedMethodology)
 
 	// pool filtering by methodology admission and prompt
 	// subset, before selection transforms read the pool.
@@ -714,6 +715,7 @@ func (env *harnessEnv) finalizeDraft(draft harnessDraft) (*finalizedDraft, error
 			RepeatsMin:    effectiveWork.Repeats.Min,
 			RepeatsMax:    effectiveWork.Repeats.Max,
 			ServablePool:  shapePool,
+			FeasibleBlock: feasibleBlock,
 		}
 	}
 

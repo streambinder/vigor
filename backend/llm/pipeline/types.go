@@ -530,14 +530,17 @@ type ExerciseSelection struct {
 // BlockShapeRecord is the effective block shape of one
 // generation (cycle 071): activities per block and repeats
 // after the servable-pool cap, with the pool size the cap
-// read. The repeats range is the effective range before any
-// prompt cap narrows it, so the cap still wins downstream.
+// read and the largest block the pattern rules admitted from
+// it (cycle 074). The repeats range is the effective range
+// before any prompt cap narrows it, so the cap still wins
+// downstream.
 type BlockShapeRecord struct {
 	ActivitiesMin int `json:"activities_min"`
 	ActivitiesMax int `json:"activities_max"`
 	RepeatsMin    int `json:"repeats_min,omitempty"`
 	RepeatsMax    int `json:"repeats_max,omitempty"`
 	ServablePool  int `json:"servable_pool"`
+	FeasibleBlock int `json:"feasible_block,omitempty"`
 }
 
 // ReservationRecord is one coverage slot booked before selection
