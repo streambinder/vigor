@@ -149,8 +149,11 @@ func TestDeriveMuscleFeedbackPrecedence(t *testing.T) {
 	if !reflect.DeepEqual(fb.override, []string{"chest", "back", "legs"}) {
 		t.Fatalf("override = %v", fb.override)
 	}
-	if len(fb.emphasis) != 0 {
-		t.Fatalf("explicit/joint-pain muscles emphasized: %v", fb.emphasis)
+	// cycle 085: an explicitly requested muscle keeps its
+	// challenge-0 emphasis; the joint-pain muscle stays out.
+	if len(fb.emphasis) != 3 || fb.emphasis["chest"] != 1 ||
+		fb.emphasis["back"] != 1 || fb.emphasis["legs"] != 1 {
+		t.Fatalf("emphasis = %v, want explicit chest/back/legs only", fb.emphasis)
 	}
 	conflicts := feedbackConflicts(fb, resolution)
 	if len(conflicts) != 3 {

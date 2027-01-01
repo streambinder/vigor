@@ -184,7 +184,7 @@ func TestLoadTargetOKAnchorsDoubleProgression(t *testing.T) {
 		LastWeight: 47, LastReps: 8, Rating: "ok",
 	}
 	targets := extractLoadTargets(selected, catalog,
-		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80, nil)
+		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80, nil, nil, nil)
 	target := targetFor(t, targets, "machine-press")
 	if target.Kind != "anchor" || target.WeightKg != 47 ||
 		target.Reps != 9 {
@@ -193,7 +193,7 @@ func TestLoadTargetOKAnchorsDoubleProgression(t *testing.T) {
 
 	anchor.LastReps = 12
 	targets = extractLoadTargets(selected, catalog,
-		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80, nil)
+		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80, nil, nil, nil)
 	target = targetFor(t, targets, "machine-press")
 	// large compound machine: +5 percent, 1kg rounding
 	if target.WeightKg != 49 || target.Reps != 6 {
@@ -214,7 +214,7 @@ func TestLoadTargetEasyProgresses(t *testing.T) {
 		LastWeight: 10, LastReps: 8, Rating: "easy",
 	}
 	target := targetFor(t, extractLoadTargets(selected, catalog,
-		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80, nil),
+		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80, nil, nil, nil),
 		"dumbbell-curl")
 	if target.Kind != "progress" || target.WeightKg != 10 ||
 		target.Reps != 10 {
@@ -224,7 +224,7 @@ func TestLoadTargetEasyProgresses(t *testing.T) {
 	anchor.Rating = "too_easy"
 	anchor.LastWeight = 20
 	target = targetFor(t, extractLoadTargets(selected, catalog,
-		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80, nil),
+		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80, nil, nil, nil),
 		"dumbbell-curl")
 	// small isolation: +2.5 percent, 0.25kg rounding
 	if target.Kind != "increase" || target.WeightKg != 20.5 ||
@@ -249,7 +249,7 @@ func TestLoadTargetImpossibleRecalibrates(t *testing.T) {
 		ProposedWeight: 50, ProposedReps: 6, ImpossibleCount: 1,
 	}
 	target := targetFor(t, extractLoadTargets(selected, catalog,
-		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80, nil),
+		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80, nil, nil, nil),
 		"machine-press")
 	if target.Kind != "recalibrate" || target.WeightKg != 45 ||
 		target.Reps != 6 {
@@ -260,7 +260,7 @@ func TestLoadTargetImpossibleRecalibrates(t *testing.T) {
 	anchor.LastWeight = 40
 	anchor.ImpossibleCount = 0
 	target = targetFor(t, extractLoadTargets(selected, catalog,
-		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80, nil),
+		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80, nil, nil, nil),
 		"machine-press")
 	if target.Kind != "anchor" || target.WeightKg != 40 {
 		t.Fatalf("mitigated target = %+v, want anchor 40kg", target)
@@ -272,7 +272,7 @@ func TestLoadTargetImpossibleRecalibrates(t *testing.T) {
 		ProposedWeight: 50, ProposedReps: 6, ImpossibleCount: 1,
 	}
 	target = targetFor(t, extractLoadTargets(selected, catalog,
-		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80, nil),
+		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80, nil, nil, nil),
 		"machine-press")
 	if target.Kind != "recalibrate" || target.WeightKg != 45 {
 		t.Fatalf("skipped impossible = %+v, want recalibrate 45kg", target)
@@ -326,7 +326,7 @@ func TestLoadTargetNewExercisePrior(t *testing.T) {
 	// machine-row shares no primary muscle with the anchors:
 	// bodyweight prior, large compound fraction of 80kg
 	targets := extractLoadTargets(selected, catalog, anchors,
-		classes, strengthLoadRules(), 80, nil)
+		classes, strengthLoadRules(), 80, nil, nil, nil)
 	row := targetFor(t, targets, "machine-row")
 	if row.Kind != "prior" || row.WeightKg != 28 || row.Reps != 6 {
 		t.Fatalf("row prior = %+v, want prior 28kg x6", row)
@@ -353,7 +353,7 @@ func TestLoadTargetNewExercisePrior(t *testing.T) {
 	})
 	targets = extractLoadTargets(
 		[]pipeline.SelectedExercise{{ExerciseID: "machine-fly", Phase: "work"}},
-		catalog, anchors, classes, strengthLoadRules(), 80, nil)
+		catalog, anchors, classes, strengthLoadRules(), 80, nil, nil, nil)
 	fly := targetFor(t, targets, "machine-fly")
 	// medium isolation prior fraction 0.8 of 25kg
 	if fly.Kind != "prior" || fly.WeightKg != 20 || fly.Reps != 6 {
@@ -362,7 +362,7 @@ func TestLoadTargetNewExercisePrior(t *testing.T) {
 
 	// no bodyweight and no similar anchor: no invented target
 	targets = extractLoadTargets(selected, catalog, nil,
-		classes, strengthLoadRules(), 0, nil)
+		classes, strengthLoadRules(), 0, nil, nil, nil)
 	if len(targets) != 0 {
 		t.Fatalf("targets without prior = %+v, want none", targets)
 	}
@@ -383,7 +383,7 @@ func TestLoadTargetOtherRatings(t *testing.T) {
 		LastWeight: 60, LastReps: 8, Rating: "too_hard",
 	}
 	targets := extractLoadTargets(selected, catalog,
-		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80, nil)
+		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80, nil, nil, nil)
 	if len(targets) != 1 {
 		t.Fatalf("warmup received a target: %+v", targets)
 	}
@@ -398,7 +398,7 @@ func TestLoadTargetOtherRatings(t *testing.T) {
 
 	anchor.Rating = ""
 	target = targetFor(t, extractLoadTargets(selected, catalog,
-		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80, nil),
+		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80, nil, nil, nil),
 		"barbell-press")
 	if target.Kind != "anchor" || target.WeightKg != 60 ||
 		target.Reps != 8 {
@@ -407,12 +407,12 @@ func TestLoadTargetOtherRatings(t *testing.T) {
 
 	if got := extractLoadTargets(selected, catalog,
 		[]pipeline.LoadAnchor{anchor}, classes,
-		model.MethodologyLoad{}, 80, nil); got != nil {
+		model.MethodologyLoad{}, 80, nil, nil, nil); got != nil {
 		t.Fatalf("undeclared load rules gave targets %+v", got)
 	}
 	if got := extractLoadTargets(selected, catalog,
 		[]pipeline.LoadAnchor{anchor}, nil,
-		strengthLoadRules(), 80, nil); got != nil {
+		strengthLoadRules(), 80, nil, nil, nil); got != nil {
 		t.Fatalf("no classes gave targets %+v", got)
 	}
 }
@@ -441,7 +441,7 @@ func TestLoadTargetsForGeneration(t *testing.T) {
 		LastWeight: 47, LastReps: 8, Rating: "ok",
 	}}}
 	targets := loadTargetsFor(req, selection, history,
-		methodology, catalog, nil)
+		methodology, catalog, muscleFeedback{}, elementResolution{}, nil)
 	if len(targets) != 1 || targets[0].WeightKg != 47 {
 		t.Fatalf("guided targets = %+v", targets)
 	}
@@ -454,13 +454,13 @@ func TestLoadTargetsForGeneration(t *testing.T) {
 		{ExerciseID: "dumbbell-curl", Phase: "work"},
 	}}
 	targets = loadTargetsFor(req, selection,
-		pipeline.HistoryAnalysis{}, methodology, catalog, nil)
+		pipeline.HistoryAnalysis{}, methodology, catalog, muscleFeedback{}, elementResolution{}, nil)
 	prior := targetFor(t, targets, "dumbbell-curl")
 	if prior.Kind != "prior" || prior.WeightKg != 6.5 {
 		t.Fatalf("named program prior = %+v, want prior 6.5kg", prior)
 	}
 	if got := loadTargetsFor(req, selection, history,
-		nil, catalog, nil); got != nil {
+		nil, catalog, muscleFeedback{}, elementResolution{}, nil); got != nil {
 		t.Fatalf("no methodology targets = %+v, want none", got)
 	}
 }
@@ -524,7 +524,7 @@ func TestLoadTargetsForElementCatalog(t *testing.T) {
 		{ExerciseID: "machine-press", Phase: "work"},
 	}}
 	targets := loadTargetsFor(req, selection, pipeline.HistoryAnalysis{},
-		methodology, map[string]model.Exercise{}, nil)
+		methodology, map[string]model.Exercise{}, muscleFeedback{}, elementResolution{}, nil)
 	target := targetFor(t, targets, "machine-press")
 	if target.WeightKg <= 0 {
 		t.Errorf("element catalog target = %+v, want a priced load", target)
@@ -548,7 +548,7 @@ func TestLoadTargetUnratedChallengeProgression(t *testing.T) {
 	}
 	target := targetFor(t, extractLoadTargets(selected, catalog,
 		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(),
-		80, map[string]int{"chest": 0}), "machine-press")
+		80, map[string]int{"chest": 0}, nil, nil), "machine-press")
 	if target.Kind != "progress" || target.WeightKg != 47 ||
 		target.Reps != 10 {
 		t.Fatalf("unrated challenge 0 = %+v, want progress 47kg x10", target)
@@ -559,7 +559,7 @@ func TestLoadTargetUnratedChallengeProgression(t *testing.T) {
 	anchor.LastReps = 12
 	target = targetFor(t, extractLoadTargets(selected, catalog,
 		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(),
-		80, map[string]int{"chest": 0}), "machine-press")
+		80, map[string]int{"chest": 0}, nil, nil), "machine-press")
 	if target.Kind != "progress" || target.WeightKg != 49 ||
 		target.Reps != 6 {
 		t.Fatalf("unrated challenge 0 at top = %+v, want progress 49kg x6", target)
@@ -569,7 +569,7 @@ func TestLoadTargetUnratedChallengeProgression(t *testing.T) {
 	// challenge 2 holds the executed dose
 	target = targetFor(t, extractLoadTargets(selected, catalog,
 		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(),
-		80, map[string]int{"chest": 2}), "machine-press")
+		80, map[string]int{"chest": 2}, nil, nil), "machine-press")
 	if target.Kind != "anchor" || target.WeightKg != 47 ||
 		target.Reps != 8 {
 		t.Fatalf("unrated challenge 2 = %+v, want anchor 47kg x8", target)
@@ -585,7 +585,7 @@ func TestLoadTargetUnratedChallengeProgression(t *testing.T) {
 	}
 	target = targetFor(t, extractLoadTargets(selected, catalog,
 		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(),
-		80, map[string]int{"chest": 0, "arms": 2}), "machine-press")
+		80, map[string]int{"chest": 0, "arms": 2}, nil, nil), "machine-press")
 	if target.Kind != "anchor" || target.Reps != 8 {
 		t.Fatalf("challenge 2 over 0 = %+v, want anchor x8", target)
 	}
@@ -596,14 +596,14 @@ func TestLoadTargetUnratedChallengeProgression(t *testing.T) {
 	anchor.Rating = "ok"
 	target = targetFor(t, extractLoadTargets(selected, catalog,
 		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(),
-		80, map[string]int{"chest": 0}), "machine-press")
+		80, map[string]int{"chest": 0}, nil, nil), "machine-press")
 	if target.Kind != "anchor" || target.Reps != 9 {
 		t.Fatalf("rated ok under challenge 0 = %+v, want anchor x9", target)
 	}
 	anchor.Rating = "too_hard"
 	target = targetFor(t, extractLoadTargets(selected, catalog,
 		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(),
-		80, map[string]int{"chest": 0}), "machine-press")
+		80, map[string]int{"chest": 0}, nil, nil), "machine-press")
 	if target.Kind != "decrease" || target.WeightKg >= 47 {
 		t.Fatalf("rated too hard under challenge 0 = %+v, want decrease", target)
 	}
@@ -630,18 +630,18 @@ func TestLoadTargetNovelPriorChallenge(t *testing.T) {
 	}}
 	target := targetFor(t, extractLoadTargets(selected, catalog,
 		anchors, classes, strengthLoadRules(), 80,
-		map[string]int{"chest": 0}), "machine-fly")
+		map[string]int{"chest": 0}, nil, nil), "machine-fly")
 	if target.Kind != "prior" || target.WeightKg != 25 {
 		t.Fatalf("prior under challenge 0 = %+v, want prior 25kg", target)
 	}
 	target = targetFor(t, extractLoadTargets(selected, catalog,
-		anchors, classes, strengthLoadRules(), 80, nil), "machine-fly")
+		anchors, classes, strengthLoadRules(), 80, nil, nil, nil), "machine-fly")
 	if target.Kind != "prior" || target.WeightKg != 20 {
 		t.Fatalf("prior without signal = %+v, want prior 20kg", target)
 	}
 	target = targetFor(t, extractLoadTargets(selected, catalog,
 		anchors, classes, strengthLoadRules(), 80,
-		map[string]int{"chest": 2}), "machine-fly")
+		map[string]int{"chest": 2}, nil, nil), "machine-fly")
 	if target.Kind != "prior" || target.WeightKg != 20 {
 		t.Fatalf("prior under challenge 2 = %+v, want prior 20kg", target)
 	}
@@ -685,7 +685,7 @@ func TestLoadTargetDurationAnchor(t *testing.T) {
 			LastWeight: 50, Rating: tc.rating, Reduced: tc.reduced,
 		}
 		target := targetFor(t, extractLoadTargets(selected, catalog,
-			[]pipeline.LoadAnchor{anchor}, classes, load, 80, nil),
+			[]pipeline.LoadAnchor{anchor}, classes, load, 80, nil, nil, nil),
 			"machine-press")
 		if target.WeightKg != tc.weight || target.Kind != tc.kind ||
 			target.Reps != 0 {
@@ -701,7 +701,7 @@ func TestLoadTargetDurationAnchor(t *testing.T) {
 		ProposedWeight: 50, ImpossibleCount: 1,
 	}
 	target := targetFor(t, extractLoadTargets(selected, catalog,
-		[]pipeline.LoadAnchor{anchor}, classes, load, 80, nil),
+		[]pipeline.LoadAnchor{anchor}, classes, load, 80, nil, nil, nil),
 		"machine-press")
 	if target.Kind != "recalibrate" || target.WeightKg != 45 ||
 		target.Reps != 0 {
@@ -740,7 +740,7 @@ func TestLoadTargetDurationPrior(t *testing.T) {
 		LastWeight: 25, Rating: "ok",
 	}}
 	targets := extractLoadTargets(selected, catalog, anchors,
-		classes, load, 80, nil)
+		classes, load, 80, nil, nil, nil)
 	// loaded-carry: large compound bodyweight fraction 0.35
 	// of 80kg is 28kg, scaled by the 0.5 prior fraction
 	carry := targetFor(t, targets, "loaded-carry")
@@ -758,7 +758,7 @@ func TestLoadTargetDurationPrior(t *testing.T) {
 	targets = extractLoadTargets(
 		[]pipeline.SelectedExercise{
 			{ExerciseID: "loaded-carry", Phase: "work"},
-		}, catalog, nil, classes, load, 0, nil)
+		}, catalog, nil, classes, load, 0, nil, nil, nil)
 	if len(targets) != 0 {
 		t.Fatalf("duration targets without prior = %+v, want none", targets)
 	}
@@ -769,7 +769,7 @@ func TestLoadTargetDurationPrior(t *testing.T) {
 	targets = extractLoadTargets(
 		[]pipeline.SelectedExercise{
 			{ExerciseID: "loaded-carry", Phase: "work"},
-		}, catalog, nil, classes, strengthLoadRules(), 80, nil)
+		}, catalog, nil, classes, strengthLoadRules(), 80, nil, nil, nil)
 	carry = targetFor(t, targets, "loaded-carry")
 	if carry.Kind != "prior" || carry.WeightKg != 28 || carry.Reps != 0 {
 		t.Fatalf("rep_range carry prior = %+v, want prior 28kg reps 0", carry)
@@ -797,7 +797,7 @@ func TestLoadTargetDurationUnratedChallenge(t *testing.T) {
 	// large compound machine: +5 percent min step, 1kg rounding
 	target := targetFor(t, extractLoadTargets(selected, catalog,
 		[]pipeline.LoadAnchor{anchor}, classes, load, 80,
-		map[string]int{"chest": 0}), "machine-press")
+		map[string]int{"chest": 0}, nil, nil), "machine-press")
 	if target.Kind != "progress" || target.WeightKg != 53 ||
 		target.Reps != 0 {
 		t.Fatalf("unrated duration challenge 0 = %+v, want progress 53kg reps 0", target)
@@ -805,7 +805,7 @@ func TestLoadTargetDurationUnratedChallenge(t *testing.T) {
 
 	target = targetFor(t, extractLoadTargets(selected, catalog,
 		[]pipeline.LoadAnchor{anchor}, classes, load, 80,
-		map[string]int{"chest": 2}), "machine-press")
+		map[string]int{"chest": 2}, nil, nil), "machine-press")
 	if target.Kind != "anchor" || target.WeightKg != 50 {
 		t.Fatalf("unrated duration challenge 2 = %+v, want anchor 50kg", target)
 	}
@@ -814,7 +814,7 @@ func TestLoadTargetDurationUnratedChallenge(t *testing.T) {
 		anchor.Rating = rating
 		target = targetFor(t, extractLoadTargets(selected, catalog,
 			[]pipeline.LoadAnchor{anchor}, classes, load, 80,
-			map[string]int{"chest": 0}), "machine-press")
+			map[string]int{"chest": 0}, nil, nil), "machine-press")
 		if target.Kind != "anchor" || target.WeightKg != 50 {
 			t.Fatalf("rated %s duration under challenge 0 = %+v, want anchor 50kg",
 				rating, target)
@@ -857,7 +857,7 @@ func TestBodyweightChallengeProgression(t *testing.T) {
 		anchors []pipeline.LoadAnchor, challenge map[string]int,
 	) []pipeline.LoadTarget {
 		return extractLoadTargets(selected, catalog, anchors,
-			classes, strengthLoadRules(), 80, challenge)
+			classes, strengthLoadRules(), 80, challenge, nil, nil)
 	}
 
 	target := targetFor(t, extract(

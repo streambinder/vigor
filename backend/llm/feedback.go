@@ -55,6 +55,7 @@ type muscleFeedback struct {
 	capacity     map[string]muscleCapacity
 	weeklySeries map[string]float64
 	challenge    map[string]int  // latest fresh challenge value per muscle (0 or 2)
+	challengeRun map[string]int  // consecutive fresh challenge-0 count per muscle (cycle 085)
 	emphasis     map[string]int  // challenge-0 muscles to emphasize: 1 single, 2 twice running
 	jointPain    []string        // joint-pain groups of the latest completed session with feedback
 	explicit     map[string]bool // muscles the user explicitly asked to train
@@ -148,12 +149,13 @@ func FreshChallenge(
 // same closed vocabulary.
 func deriveMuscleFeedback(req TrainingGenerationRequest, resolution elementResolution, explicitProgram bool) muscleFeedback {
 	fb := muscleFeedback{
-		rest:      make(map[string]bool),
-		soreRest:  make(map[string]bool),
-		loadRest:  make(map[string]bool),
-		challenge: make(map[string]int),
-		emphasis:  make(map[string]int),
-		explicit:  make(map[string]bool),
+		rest:         make(map[string]bool),
+		soreRest:     make(map[string]bool),
+		loadRest:     make(map[string]bool),
+		challenge:    make(map[string]int),
+		challengeRun: make(map[string]int),
+		emphasis:     make(map[string]int),
+		explicit:     make(map[string]bool),
 	}
 	fb.stillSore = validMuscleList(req.StillSoreMuscles)
 	fb.explicitProgram = explicitProgram
@@ -188,6 +190,12 @@ func deriveMuscleFeedback(req TrainingGenerationRequest, resolution elementResol
 	fb.jointPain = jointPain
 	for muscle, history := range values {
 		fb.challenge[muscle] = history[0]
+		for _, value := range history {
+			if value != 0 {
+				break
+			}
+			fb.challengeRun[muscle]++
+		}
 	}
 
 	// precedence resolution. An explicit program is literal: it
@@ -264,7 +272,12 @@ func deriveMuscleFeedback(req TrainingGenerationRequest, resolution elementResol
 	}
 	if !explicitProgram {
 		for muscle, value := range fb.challenge {
-			if value != 0 || fb.rest[muscle] || fb.explicit[muscle] ||
+			// an explicitly requested muscle keeps its
+			// emphasis (cycle 085): asking for the muscle and
+			// reporting it barely challenged agree, so the
+			// reservation no longer drops the signal. Rest,
+			// joint pain, and recent-load caution still win.
+			if value != 0 || fb.rest[muscle] ||
 				jointPainSet[muscle] || loadCautiousSet[muscle] {
 				continue
 			}
