@@ -94,6 +94,14 @@ type TrainingGenerationRequest struct {
 	Duration         int
 	RecentTrainings  []model.Training
 	RecentFeedback   map[uuid.UUID]model.TrainingFeedback
+	// AnchorTrainings and AnchorFeedback are the long anchor
+	// window (cycle 079): the last 24 completed sessions with
+	// no age limit, for anchor, rating, and avoid extraction
+	// only. History state, challenge, joint pain, and load
+	// state keep the recent window. Empty falls back to the
+	// recent window.
+	AnchorTrainings []model.Training
+	AnchorFeedback  map[uuid.UUID]model.TrainingFeedback
 	// Knowledge is the mapped context/facts pipeline (cycle 024):
 	// facts filtered and capped per node, small-vocabulary context.
 	Knowledge NodeKnowledge

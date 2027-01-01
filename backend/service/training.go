@@ -28,6 +28,10 @@ import (
 const (
 	recentTrainingDays       = 14
 	recentTrainingMaxResults = 5
+	// anchorTrainingMaxResults is the long anchor window
+	// (cycle 079): the last 24 completed sessions with no age
+	// limit, for anchor, rating, and avoid extraction only.
+	anchorTrainingMaxResults = 24
 	maxGenerationRetries     = 2
 )
 
@@ -1105,6 +1109,55 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		recentExerciseIDs = database.ResolveExerciseIDs(recentExerciseIDs)
 	}
 
+	// the recent window and the long anchor window load before
+	// retrieval (cycle 079): the recency exemption reads the
+	// anchor facts and the fresh challenge, and the history
+	// node extracts anchors from the long window while history
+	// state, challenge, joint pain, and load state keep the
+	// recent window.
+	recentTrainings, err := loadCompletedTrainings(
+		requestorProfile.UserID,
+		clock.Now().Add(-time.Hour*24*recentTrainingDays),
+		recentTrainingMaxResults)
+	if err != nil {
+		return nil, err
+	}
+	recentFeedback := batchFeedback(userID, recentTrainings)
+	anchorTrainings, err := loadCompletedTrainings(
+		requestorProfile.UserID, time.Time{},
+		anchorTrainingMaxResults)
+	if err != nil {
+		return nil, err
+	}
+	anchorFeedback := batchFeedback(userID, anchorTrainings)
+	// catalog resolution for the recent-load derivation (cycle
+	// 031) and the anchor priors (cycle 079): both windows
+	// count the same work whatever pool generation retrieved.
+	// A resolution failure degrades to the pool fallback
+	// inside the DAG, never blocks generation.
+	mergedFeedback := make(map[uuid.UUID]model.TrainingFeedback,
+		len(recentFeedback)+len(anchorFeedback))
+	for id, fb := range anchorFeedback {
+		mergedFeedback[id] = fb
+	}
+	for id, fb := range recentFeedback {
+		mergedFeedback[id] = fb
+	}
+	recentCatalog, catalogErr := catalogExercisesFor(
+		append(append([]model.Training{}, recentTrainings...),
+			anchorTrainings...), mergedFeedback)
+	if catalogErr != nil {
+		log.Warn().Err(catalogErr).Msg("recent catalog resolution failed")
+	}
+	// an anchored exercise under a fresh challenge 0 leaves
+	// the recency exclusion (cycle 079), like a favorite:
+	// contraindications, the avoid list, and rest still win
+	// downstream in the DAG.
+	anchorExemptions := database.ResolveExerciseIDs(
+		llm.AnchorRecencyExemptions(anchorTrainings, anchorFeedback,
+			recentCatalog,
+			llm.FreshChallenge(recentTrainings, recentFeedback), nil))
+
 	// an explicit program retrieves its own pool: the named movements drive the
 	// search (pinned catalog matches plus unfiltered semantic neighbors), while
 	// every classic filter — equipment, muscles, methodology, proficiency,
@@ -1199,7 +1252,9 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		// instead of the opaque targeting failure after
 		// identical retries or a generation on a pool that
 		// cannot fill the session shape.
-		exclusions := recentExclusions(recentExerciseIDs, database.ResolveExerciseIDs(allFavoriteExercises))
+		exclusions := recentExclusions(recentExerciseIDs,
+			append(database.ResolveExerciseIDs(allFavoriteExercises),
+				anchorExemptions...))
 		recencyExclusions = exclusions
 		for drops := 0; ; drops++ {
 			if ctx.Err() != nil {
@@ -1364,32 +1419,6 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 	}
 	log.Info().Int("nodes", len(knowledge.FactsByNode)).Msg("queried mapped facts from database")
 
-	var recentTrainings []model.Training
-	if err := database.DB.
-		Preload("Routines", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
-		Preload("Routines.Blocks", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
-		Preload("Routines.Blocks.Activities", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
-		Where("user_id = ? and completed_at > ?", requestorProfile.UserID, clock.Now().Add(-time.Hour*24*recentTrainingDays)).
-		Order("completed_at desc").
-		Limit(recentTrainingMaxResults).
-		Find(&recentTrainings).Error; err != nil {
-		return nil, err
-	}
-
-	// batch-load user's feedback for recent trainings
-	recentFeedback := make(map[uuid.UUID]model.TrainingFeedback)
-	if len(recentTrainings) > 0 {
-		trainingIDs := make([]uuid.UUID, len(recentTrainings))
-		for i, t := range recentTrainings {
-			trainingIDs[i] = t.ID
-		}
-		var feedbacks []model.TrainingFeedback
-		database.DB.Where("user_id = ? AND training_id IN ?", userID, trainingIDs).Find(&feedbacks)
-		for _, fb := range feedbacks {
-			recentFeedback[fb.TrainingID] = fb
-		}
-	}
-
 	// health snapshot: nil for partner trainings (M2), nil when no data available
 	var healthSnapshot *model.HealthSnapshot
 	if len(partnerUserIDs) == 0 {
@@ -1432,15 +1461,6 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		modifierVariants = gym.ModifierVariants.Data()
 	}
 
-	// catalog resolution for the recent-load derivation (cycle
-	// 031): recent sessions count the same work whatever pool
-	// generation retrieved. A resolution failure degrades to the
-	// pool fallback inside the DAG, never blocks generation.
-	recentCatalog, catalogErr := catalogExercisesFor(recentTrainings, recentFeedback)
-	if catalogErr != nil {
-		log.Warn().Err(catalogErr).Msg("recent catalog resolution failed")
-	}
-
 	// declared load classes (cycle 037): a read failure or an
 	// empty table fails loud (cycle 041). Degrading to zero
 	// targets in silence serves invented loads that look
@@ -1481,6 +1501,8 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 		Duration:             duration,
 		RecentTrainings:      recentTrainings,
 		RecentFeedback:       recentFeedback,
+		AnchorTrainings:      anchorTrainings,
+		AnchorFeedback:       anchorFeedback,
 		Knowledge:            knowledge,
 		Tracker:              tracker,
 		ValidTypes:           knowledge.Types,
@@ -2471,14 +2493,42 @@ func validateActivityActuals(
 	return normalized, nil
 }
 
+// loadCompletedTrainings loads the latest completed
+// trainings of one user, most recent first, with routines,
+// blocks, and activities. A zero since reads no age limit:
+// the long anchor window (cycle 079). A set since bounds the
+// recent window.
+func loadCompletedTrainings(
+	userID uuid.UUID,
+	since time.Time,
+	limit int,
+) ([]model.Training, error) {
+	query := database.DB.
+		Preload("Routines", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
+		Preload("Routines.Blocks", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
+		Preload("Routines.Blocks.Activities", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
+		Where("user_id = ? AND completed_at IS NOT NULL", userID)
+	if !since.IsZero() {
+		query = query.Where("completed_at > ?", since)
+	}
+	var trainings []model.Training
+	if err := query.Order("completed_at desc").
+		Limit(limit).Find(&trainings).Error; err != nil {
+		return nil, err
+	}
+	return trainings, nil
+}
+
 // recentExclusions is the recent-window exclusion list the
 // retrieval pool reads (cycle 064): favorite exercises are
 // exempt, so a favorite performed recently stays selectable
 // and its progression compounds on re-exposure instead of
-// rotating away for the whole window. The recent list the
-// generation request carries is unchanged; only the pool
-// exclusion narrows. Type, equipment, and proficiency rules
-// in retrieval apply to favorites exactly as before.
+// rotating away for the whole window. Anchored exercises
+// under a fresh challenge 0 exempt the same way (cycle 079).
+// The recent list the generation request carries is
+// unchanged; only the pool exclusion narrows. Type,
+// equipment, and proficiency rules in retrieval apply to
+// exempt exercises exactly as before.
 func recentExclusions(recentIDs, favoriteIDs []string) []string {
 	if len(favoriteIDs) == 0 {
 		return recentIDs

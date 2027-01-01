@@ -850,3 +850,96 @@ func TestGenerateTrainingGateRankingFailureFailsClosed(t *testing.T) {
 		t.Errorf("attempts = %d, want 0 completed attempts", attempts.Load())
 	}
 }
+
+// Cycle 079: generation with completed history in both
+// windows — a recent session inside 14 days and an older one
+// only the long anchor window reads, each with feedback —
+// loads both windows, merges their feedback for catalog
+// resolution, and still serves a training.
+func TestGenerateTrainingWithAnchorHistory(t *testing.T) {
+	db := setupCoverageDB(t)
+	useFakeKnowledge(t)
+	userID := seedCoverageUser(t, db, "anchor-history@example.com", "")
+	now := time.Now().UTC()
+	for _, seed := range []struct {
+		exerciseID  string
+		name        string
+		completedAt time.Time
+	}{
+		{"squat", "Squat", now.Add(-2 * 24 * time.Hour)},
+		{"deadlift", "Deadlift", now.Add(-60 * 24 * time.Hour)},
+	} {
+		trainingID, routineID, blockID := uuid.New(), uuid.New(), uuid.New()
+		stmts := []struct {
+			sql  string
+			args []any
+		}{
+			{
+				`INSERT INTO trainings (id, name, description, methodology,
+			  duration, user_id, completed_at)
+			  VALUES (?, 'Seeded', 'seeded', 'strength', 1800, ?, ?)`,
+				[]any{trainingID.String(), userID.String(), seed.completedAt},
+			},
+			{
+				`INSERT INTO routines (id, training_id, position, type, rest)
+			  VALUES (?, ?, 0, 'work', 0)`,
+				[]any{routineID.String(), trainingID.String()},
+			},
+			{
+				`INSERT INTO blocks (id, routine_id, position, repeats, rest)
+			  VALUES (?, ?, 0, 1, 0)`,
+				[]any{blockID.String(), routineID.String()},
+			},
+			{
+				`INSERT INTO activities (id, block_id, position, exercise_id,
+			  name, duration, reps, weight_kg, rest)
+			  VALUES (?, ?, 0, ?, ?, 0, 8, 60, 90)`,
+				[]any{
+					uuid.NewString(), blockID.String(),
+					seed.exerciseID, seed.name,
+				},
+			},
+			{
+				`INSERT INTO training_feedbacks (id, training_id, user_id,
+			  message, muscle_challenge)
+			  VALUES (?, ?, ?, 'solid', '{"quads":0}')`,
+				[]any{
+					uuid.NewString(), trainingID.String(),
+					userID.String(),
+				},
+			},
+		}
+		for _, stmt := range stmts {
+			if err := db.Exec(stmt.sql, stmt.args...).Error; err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+
+	training, err := GenerateTraining(context.Background(), userID, 30,
+		nil, "", "", nil, false, "", nil, nil, nil, "", nil, false,
+		false, nil, time.UTC, nil)
+	if err != nil {
+		t.Fatalf("GenerateTraining with anchor history: %v", err)
+	}
+	if training.ID == uuid.Nil || len(training.Routines) != 3 {
+		t.Fatalf("training = %+v routines=%d",
+			training.ID, len(training.Routines))
+	}
+}
+
+// Cycle 079: a broken store fails generation loud at the
+// window load instead of serving on an empty history.
+func TestGenerateTrainingWindowLoadFailsLoud(t *testing.T) {
+	db := setupCoverageDB(t)
+	useFakeKnowledge(t)
+	userID := seedCoverageUser(t, db, "anchor-broken@example.com", "")
+	if err := db.Exec(`DROP TABLE routines`).Error; err != nil {
+		t.Fatal(err)
+	}
+	if _, err := GenerateTraining(context.Background(), userID, 30,
+		nil, "", "", nil, false, "", nil, nil, nil, "", nil, false,
+		false, nil, time.UTC, nil); err == nil {
+		t.Fatal("broken window load: want error, got nil")
+	}
+}

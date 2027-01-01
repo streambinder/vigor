@@ -481,7 +481,7 @@ func TestHistoryNodeLoadRatings(t *testing.T) {
 	}
 	result, _, err := runHistoryNode(
 		context.Background(), "", []model.Training{training}, feedback,
-		nil, nil, NewKnowledgeTracker())
+		nil, nil, nil, nil, NewKnowledgeTracker())
 	if err != nil {
 		t.Fatalf("runHistoryNode: %v", err)
 	}

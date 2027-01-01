@@ -61,7 +61,7 @@ func TestHistoryNodeIgnoresHistoricalEvaluation(t *testing.T) {
 		result, _, err := runHistoryNode(
 			context.Background(), "", []model.Training{training},
 			map[uuid.UUID]model.TrainingFeedback{training.ID: fb},
-			nil, nil, NewKnowledgeTracker())
+			nil, nil, nil, nil, NewKnowledgeTracker())
 		if err != nil {
 			t.Fatalf("runHistoryNode: %v", err)
 		}

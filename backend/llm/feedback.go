@@ -26,6 +26,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/google/uuid"
 	"github.com/streambinder/vigor/clock"
 	"github.com/streambinder/vigor/llm/pipeline"
 	"github.com/streambinder/vigor/model"
@@ -81,6 +82,60 @@ type muscleCapacity struct {
 	Requested   bool
 }
 
+// freshChallengeValues reads the per-muscle challenge history
+// and the joint-pain groups of the recent window: sessions
+// most recent first, at most five, only the latest fresh
+// challenge value per muscle acts. Joint pain reads the
+// latest completed session that carries feedback, and only
+// that one.
+func freshChallengeValues(
+	recentTrainings []model.Training,
+	recentFeedback map[uuid.UUID]model.TrainingFeedback,
+) (map[string][]int, []string) {
+	recent := append([]model.Training{}, recentTrainings...)
+	sort.SliceStable(recent, func(i, j int) bool {
+		return trainingTime(recent[i]).After(trainingTime(recent[j]))
+	})
+	if len(recent) > 5 {
+		recent = recent[:5]
+	}
+	values := make(map[string][]int)
+	var jointPain []string
+	jointPainRead := false
+	for _, training := range recent {
+		feedback, ok := recentFeedback[training.ID]
+		if !ok {
+			continue
+		}
+		if !jointPainRead {
+			jointPainRead = true
+			jointPain = validMuscleList(feedback.JointPain())
+		}
+		for muscle, value := range feedback.Challenge() {
+			if model.ValidMuscleGroup(muscle) && (value == 0 || value == 2) {
+				values[muscle] = append(values[muscle], value)
+			}
+		}
+	}
+	return values, jointPain
+}
+
+// FreshChallenge returns the latest fresh challenge value per
+// muscle of the recent window. The service reads it before
+// retrieval for the recency exemption (cycle 079); the DAG
+// derives the same values inside deriveMuscleFeedback.
+func FreshChallenge(
+	recentTrainings []model.Training,
+	recentFeedback map[uuid.UUID]model.TrainingFeedback,
+) map[string]int {
+	values, _ := freshChallengeValues(recentTrainings, recentFeedback)
+	challenge := make(map[string]int, len(values))
+	for muscle, history := range values {
+		challenge[muscle] = history[0]
+	}
+	return challenge
+}
+
 // deriveMuscleFeedback reads the signals from the request: the
 // still-sore declaration, and the challenge and joint-pain
 // values of the recent trainings and feedback already loaded
@@ -128,33 +183,9 @@ func deriveMuscleFeedback(req TrainingGenerationRequest, resolution elementResol
 		}
 	}
 
-	// recent sessions, most recent first, inside the window the
-	// caller loaded. The sort is stable and total, so the latest
-	// value never depends on the caller's slice order.
-	recent := append([]model.Training{}, req.RecentTrainings...)
-	sort.SliceStable(recent, func(i, j int) bool {
-		return trainingTime(recent[i]).After(trainingTime(recent[j]))
-	})
-	if len(recent) > 5 {
-		recent = recent[:5]
-	}
-	values := make(map[string][]int)
-	jointPainRead := false
-	for _, training := range recent {
-		feedback, ok := req.RecentFeedback[training.ID]
-		if !ok {
-			continue
-		}
-		if !jointPainRead {
-			jointPainRead = true
-			fb.jointPain = validMuscleList(feedback.JointPain())
-		}
-		for muscle, value := range feedback.Challenge() {
-			if model.ValidMuscleGroup(muscle) && (value == 0 || value == 2) {
-				values[muscle] = append(values[muscle], value)
-			}
-		}
-	}
+	values, jointPain := freshChallengeValues(
+		req.RecentTrainings, req.RecentFeedback)
+	fb.jointPain = jointPain
 	for muscle, history := range values {
 		fb.challenge[muscle] = history[0]
 	}

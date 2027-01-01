@@ -11,7 +11,8 @@ import (
 // CollectLoadAnchors extracts the per-exercise anchor facts of
 // cycle 037 from completed trainings and their feedback. The
 // plan resolution of cycle 028 reads the same anchors the
-// custom generation reads, so progression semantics stay one.
+// custom generation reads, so progression semantics stay one,
+// age and decay included (cycle 079).
 func CollectLoadAnchors(
 	trainings []model.Training,
 	feedback map[uuid.UUID]model.TrainingFeedback,
@@ -24,20 +25,8 @@ func CollectLoadAnchors(
 	sort.Strings(exerciseIDs)
 	anchors := make([]pipeline.LoadAnchor, 0, len(exerciseIDs))
 	for _, exerciseID := range exerciseIDs {
-		sig := signals[exerciseID]
-		anchors = append(anchors, pipeline.LoadAnchor{
-			ExerciseID:      exerciseID,
-			Performed:       sig.performed,
-			LastWeight:      sig.lastWeight,
-			LastReps:        sig.lastReps,
-			Rating:          sig.latest,
-			ProposedWeight:  sig.latestProposed.WeightKg,
-			ProposedReps:    sig.latestProposed.Reps,
-			ActualWeight:    sig.latestActual.WeightKg,
-			ActualReps:      sig.latestActual.Reps,
-			Reduced:         sig.latestReduced,
-			ImpossibleCount: sig.impossibleCount,
-		})
+		anchors = append(anchors,
+			loadAnchorFromSignal(exerciseID, signals[exerciseID]))
 	}
 	return anchors
 }

@@ -386,7 +386,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 
 		go func() {
 			defer wg.Done()
-			historyResult, historyStep, historyErr = runHistoryNode(ctx, req.Conversation.ID(), req.RecentTrainings, req.RecentFeedback, req.RecentHR, req.Knowledge.FactsFor(pipeline.StepReviewHistory), tracker)
+			historyResult, historyStep, historyErr = runHistoryNode(ctx, req.Conversation.ID(), req.RecentTrainings, req.RecentFeedback, req.AnchorTrainings, req.AnchorFeedback, req.RecentHR, req.Knowledge.FactsFor(pipeline.StepReviewHistory), tracker)
 			progress(pipeline.StepReviewHistory)
 		}()
 
@@ -837,7 +837,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 			explicitProgram, req.Type, req.Flags, derivedSummary, req.RetryFeedback,
 			reservationPlan, slotCount+openerSlot(resolution), slotCount,
 			reservationSoftFloor(workDuration, targeted, feedback.rest),
-			elementPromptNote(resolution, effectivePatterns)+promptConstraintNote(promptConstraints)+feedbackPromptNote(feedback)+progressionCeilingNote(req, historyResult, resolvedMethodology, feedback.challenge),
+			elementPromptNote(resolution, effectivePatterns)+promptConstraintNote(promptConstraints)+feedbackPromptNote(feedback)+staleAnchorNote(historyResult)+progressionCeilingNote(req, historyResult, resolvedMethodology, feedback.challenge),
 			feedback.rest, resolution.unchosenIDs(),
 		)
 		if err == nil {
@@ -1022,7 +1022,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 			req.EquipmentIDs, req.FavoriteEquipmentIDs,
 			req.SkipWarmupCooldown, req.Duration,
 			explicitProgram, derivedSummary, req.RetryFeedback,
-			elementPromptNote(resolution, effectivePatterns)+promptConstraintNote(promptConstraints)+feedbackPromptNote(feedback)+progressionCeilingNote(req, historyResult, resolvedMethodology, feedback.challenge),
+			elementPromptNote(resolution, effectivePatterns)+promptConstraintNote(promptConstraints)+feedbackPromptNote(feedback)+staleAnchorNote(historyResult)+progressionCeilingNote(req, historyResult, resolvedMethodology, feedback.challenge),
 			promptConstraints,
 		)
 		if err == nil {
@@ -2811,6 +2811,13 @@ type exerciseSignal struct {
 	lastWeight      float64
 	lastReps        int
 	performed       bool
+	// performedAgeDays, ratingAgeDays, and seenAgeDays are the
+	// whole days since the performed dose, the latest rating,
+	// and the most recent proposal (cycle 079). The anchor age
+	// reads the performed age first.
+	performedAgeDays int
+	ratingAgeDays    int
+	seenAgeDays      int
 	// sessions is the per-session top load, most recent first: the
 	// deload trigger (cycle 021, R5) reads the last two.
 	sessions []performedLoad
@@ -2840,7 +2847,11 @@ func (d sessionDose) reduced() bool {
 // stored proposals and the feedback actuals. Sessions are read
 // most recent first, so the first rating seen for an exercise
 // is its latest. Proposed dose, actual dose, and rating stay
-// separate fields; nothing folds one into another.
+// separate fields; nothing folds one into another. Ages ride
+// along (cycle 079): a rating over 90 days degrades to
+// unrated and the impossible and too-hard counts read only
+// ratings at most 90 days old, so a long window never revives
+// an expired avoid.
 func collectExerciseSignals(
 	recentTrainings []model.Training,
 	recentFeedback map[uuid.UUID]model.TrainingFeedback,
@@ -2856,6 +2867,7 @@ func collectExerciseSignals(
 	}
 	for _, training := range recentTrainings {
 		fb := recentFeedback[training.ID]
+		ageDays := anchorAgeDays(trainingTime(training))
 		actuals := fb.Actuals()
 		doses := make(map[string]sessionDose)
 		unswapped := make(map[string]sessionDose)
@@ -2911,6 +2923,7 @@ func collectExerciseSignals(
 						sig.lastWeight = performedDose.WeightKg
 						sig.lastReps = performedDose.Reps
 						sig.performed = true
+						sig.performedAgeDays = ageDays
 					}
 					// per-session top load for the deload trigger:
 					// one entry per training, the heaviest set.
@@ -2946,11 +2959,17 @@ func collectExerciseSignals(
 				sig.recentProposed = dose.proposed
 				sig.recentActual = dose.actual
 				sig.recentPerformed = dose.performed && !dose.swapped
+				sig.seenAgeDays = ageDays
 			}
 		}
 		var activityFeedback map[string]string
 		if err := json.Unmarshal(fb.ActivityFeedback, &activityFeedback); err == nil {
 			for exerciseID, rating := range activityFeedback {
+				if ageDays > anchorRatingMaxAgeDays {
+					// a stale rating degrades to unrated and
+					// counts toward no avoid (cycle 079)
+					continue
+				}
 				sig := get(exerciseID)
 				dose := doses[exerciseID]
 				if sig.latest == "" {
@@ -2959,6 +2978,7 @@ func collectExerciseSignals(
 					sig.latestActual = dose.actual
 					sig.latestReduced = dose.reduced()
 					sig.latestSwapped = dose.swapped
+					sig.ratingAgeDays = ageDays
 				}
 				if rating == "too_hard" && !dose.reduced() {
 					sig.unmitigatedTooHard++
@@ -3023,23 +3043,47 @@ func recalibrationProgression(
 // text, and the load target arithmetic reads the declared
 // class and rep-range data at the load node (cycle 037). The
 // step records the rendered history state; no judgment call
-// remains for the decision model here.
+// remains for the decision model here. Anchors and the avoid
+// list extract from the long anchor window (cycle 079);
+// names, progressions, and the rendered state stay on the
+// recent window. A caller without an anchor window falls
+// back to the recent window for both.
 func runHistoryNode(
 	ctx context.Context,
 	conversationID string,
 	recentTrainings []model.Training,
 	recentFeedback map[uuid.UUID]model.TrainingFeedback,
+	anchorTrainings []model.Training,
+	anchorFeedback map[uuid.UUID]model.TrainingFeedback,
 	recentHR map[uuid.UUID]*model.HealthExerciseSession,
 	facts []model.Fact,
 	tracker *KnowledgeTracker,
 ) (pipeline.HistoryAnalysis, model.ModelStep, error) {
-	if len(recentTrainings) == 0 {
+	if len(anchorTrainings) == 0 {
+		anchorTrainings, anchorFeedback = recentTrainings, recentFeedback
+	}
+	if len(recentTrainings) == 0 && len(anchorTrainings) == 0 {
 		return pipeline.HistoryAnalysis{}, model.NewDMStep(model.DMStep{}), nil
 	}
 
 	var result pipeline.HistoryAnalysis
 	for _, training := range recentTrainings {
 		result.RecentNames = append(result.RecentNames, training.Name)
+	}
+
+	anchorSignals := collectExerciseSignals(anchorTrainings, anchorFeedback)
+	anchorIDs := make([]string, 0, len(anchorSignals))
+	for exerciseID := range anchorSignals {
+		anchorIDs = append(anchorIDs, exerciseID)
+	}
+	sort.Strings(anchorIDs)
+	for _, exerciseID := range anchorIDs {
+		sig := anchorSignals[exerciseID]
+		result.Anchors = append(result.Anchors,
+			loadAnchorFromSignal(exerciseID, sig))
+		if anchorAvoided(sig) {
+			result.AvoidExercises = append(result.AvoidExercises, exerciseID)
+		}
 	}
 
 	signals := collectExerciseSignals(recentTrainings, recentFeedback)
@@ -3050,19 +3094,6 @@ func runHistoryNode(
 	sort.Strings(exerciseIDs)
 	for _, exerciseID := range exerciseIDs {
 		sig := signals[exerciseID]
-		result.Anchors = append(result.Anchors, pipeline.LoadAnchor{
-			ExerciseID:      exerciseID,
-			Performed:       sig.performed,
-			LastWeight:      sig.lastWeight,
-			LastReps:        sig.lastReps,
-			Rating:          sig.latest,
-			ProposedWeight:  sig.latestProposed.WeightKg,
-			ProposedReps:    sig.latestProposed.Reps,
-			ActualWeight:    sig.latestActual.WeightKg,
-			ActualReps:      sig.latestActual.Reps,
-			Reduced:         sig.latestReduced,
-			ImpossibleCount: sig.impossibleCount,
-		})
 		progression := pipeline.ProgressionSignal{
 			ExerciseID: exerciseID,
 			Signal:     sig.latest,
@@ -3091,8 +3122,9 @@ func runHistoryNode(
 				recalibrationProgression(exerciseID, sig))
 		case sig.latest == "impossible" && sig.impossibleCount >= 2:
 			// impossible again after a recalibration: the
-			// exercise leaves the pool and is replaced.
-			result.AvoidExercises = append(result.AvoidExercises, exerciseID)
+			// exercise leaves the pool and is replaced. The
+			// avoid list itself extracts from the anchor
+			// window above (cycle 079).
 			progression.Action = "replace"
 			progression.FromWeight = pipeline.FlexFloat64(sig.latestProposed.WeightKg)
 			progression.FromReps = sig.latestProposed.Reps
@@ -3110,8 +3142,8 @@ func runHistoryNode(
 			result.Progressions = append(result.Progressions, progression)
 		case sig.unmitigatedTooHard >= 2:
 			// consistently too hard at the proposed dose: the
-			// exercise leaves the pool.
-			result.AvoidExercises = append(result.AvoidExercises, exerciseID)
+			// exercise leaves the pool through the anchor
+			// window avoid list above (cycle 079).
 		case sig.latest != "easy" && sig.latest != "too_easy" &&
 			!unratedExecutedProposal(sig) &&
 			deloadSignal(sig.sessions):
@@ -3191,6 +3223,12 @@ func historyFacts(history pipeline.HistoryAnalysis) string {
 	}
 	if len(history.AvoidExercises) > 0 {
 		parts = append(parts, "exercises to avoid: "+strings.Join(history.AvoidExercises, ", "))
+	}
+	// material decay only reaches the copy facts (cycle 079):
+	// immaterial decay stays silent, a stale clue never reads
+	// as fresh
+	if fact := materialDecayFact(history); fact != "" {
+		parts = append(parts, fact)
 	}
 	return strings.Join(parts, "; ")
 }
