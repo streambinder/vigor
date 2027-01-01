@@ -159,7 +159,10 @@ func similarPriorWeight(
 // the executed repetitions, as the loaded anchor does: an
 // evaporated signal must not reset the dose to invention. A
 // rated exercise and no performed repetition anchor price
-// nothing: the rated path keeps its current behavior.
+// nothing: the rated path keeps its current behavior. Time
+// decay scales the executed repetitions first (cycle 079),
+// floored at the rep-range minimum and never above the
+// executed dose.
 func bodyweightTarget(
 	anchor pipeline.LoadAnchor,
 	load model.MethodologyLoad,
@@ -169,8 +172,16 @@ func bodyweightTarget(
 		anchor.Rating != "" || load.EasyRepIncrement <= 0 {
 		return 0, "", false
 	}
+	executed := int(math.Floor(
+		float64(anchor.LastReps) * anchorDecay(anchor)))
+	if executed < load.RepRange.Min {
+		executed = load.RepRange.Min
+	}
+	if executed > anchor.LastReps {
+		executed = anchor.LastReps
+	}
 	if signal == 0 {
-		next := anchor.LastReps + load.EasyRepIncrement
+		next := executed + load.EasyRepIncrement
 		if next >= load.RepRange.Max {
 			return load.RepRange.Max, "ceiling", true
 		}
@@ -178,7 +189,27 @@ func bodyweightTarget(
 	}
 	// challenge 2 and no signal repeat the executed dose,
 	// mirroring the loaded anchor (cycle 066)
-	return anchor.LastReps, "anchor", true
+	return executed, "anchor", true
+}
+
+// applyAnchorDecay scales an anchored weight target by the
+// anchor time decay (cycle 079), rounded to the class
+// granularity, and records the provenance: anchor age, decay
+// factor, and the pre-decay weight. An undecayed anchor
+// records nothing and prices exactly as before.
+func applyAnchorDecay(
+	target *pipeline.LoadTarget,
+	anchor pipeline.LoadAnchor,
+	rounding float64,
+) {
+	decay := anchorDecay(anchor)
+	if decay >= 1 {
+		return
+	}
+	target.PreDecayWeightKg = target.WeightKg
+	target.WeightKg = roundLoad(target.WeightKg*decay, rounding)
+	target.AnchorAgeDays = anchor.AgeDays
+	target.DecayFactor = decay
 }
 
 // extractLoadTargets computes one exact target per selected
@@ -200,6 +231,8 @@ func bodyweightTarget(
 // anchors and novel priors, and never a rated anchor. An
 // unrated bodyweight exercise prices its repetition target
 // from the same signal (cycle 064), weight zero and no class.
+// Anchored targets decay with anchor age (cycle 079) and
+// record the provenance; prior targets do not decay.
 // Exercises without a class, a declared rule, or any prior
 // anchor receive no weighted target.
 func extractLoadTargets(
@@ -253,11 +286,16 @@ func extractLoadTargets(
 			if !ok {
 				continue
 			}
-			targets = append(targets, pipeline.LoadTarget{
+			target := pipeline.LoadTarget{
 				ExerciseID: sel.ExerciseID,
 				Kind:       kind,
 				Reps:       reps,
-			})
+			}
+			if decay := anchorDecay(anchor); decay < 1 {
+				target.AnchorAgeDays = anchor.AgeDays
+				target.DecayFactor = decay
+			}
+			targets = append(targets, target)
 			continue
 		}
 		// a duration-mode station prices weight only under
@@ -278,8 +316,10 @@ func extractLoadTargets(
 		switch {
 		case hasAnchor && anchor.Performed && anchor.LastWeight > 0 && (duration || durationMode):
 			target.WeightKg, target.Kind = anchoredDurationTarget(anchor, class, signal)
+			applyAnchorDecay(&target, anchor, class.RoundingKg)
 		case hasAnchor && anchor.Performed && anchor.LastWeight > 0:
 			target.WeightKg, target.Reps, target.Kind = anchoredTarget(anchor, load, class, signal)
+			applyAnchorDecay(&target, anchor, class.RoundingKg)
 		case hasAnchor && anchor.Rating == "impossible" &&
 			anchor.ProposedWeight > 0:
 			// skipped at an impossible proposal: recalibrate
@@ -287,6 +327,7 @@ func extractLoadTargets(
 			target.Kind = "recalibrate"
 			target.WeightKg = steppedLoad(anchor.ProposedWeight,
 				-class.DecreasePercent, class.RoundingKg)
+			applyAnchorDecay(&target, anchor, class.RoundingKg)
 		default:
 			// new exercise: prior from a similar performed
 			// exercise, else the declared bodyweight fraction.
@@ -519,9 +560,14 @@ func progressionCeilingNote(
 	var lines []string
 	for _, anchor := range anchors {
 		ex, known := catalog[anchor.ExerciseID]
+		// a decayed anchor below the ceiling after decay has
+		// repetition progression left again (cycle 079)
+		decayed := int(math.Floor(
+			float64(anchor.LastReps) * anchorDecay(anchor)))
 		if !known || ex.Loadable || ex.Mode == "duration" ||
 			!anchor.Performed || anchor.Rating != "" ||
 			anchor.LastReps < load.RepRange.Max ||
+			decayed+load.EasyRepIncrement < load.RepRange.Max ||
 			challengeSignal(ex, challenge) != 0 {
 			continue
 		}

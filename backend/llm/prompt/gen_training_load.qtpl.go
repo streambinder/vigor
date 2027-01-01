@@ -252,6 +252,11 @@ Exercises to program:
 				qw422016.E().S(target.Kind)
 				qw422016.N().S(`, class `)
 				qw422016.E().S(target.ClassID)
+				if target.AnchorAgeDays > 14 {
+					qw422016.N().S(`, anchor from `)
+					qw422016.N().D(target.AnchorAgeDays)
+					qw422016.N().S(` days ago, decayed`)
+				}
 				qw422016.N().S(`)
 `)
 			} else if target.WeightKg == 0 && target.Reps > 0 {
@@ -261,6 +266,11 @@ Exercises to program:
 				qw422016.N().D(target.Reps)
 				qw422016.N().S(` exact bodyweight (`)
 				qw422016.E().S(target.Kind)
+				if target.AnchorAgeDays > 14 {
+					qw422016.N().S(`, anchor from `)
+					qw422016.N().D(target.AnchorAgeDays)
+					qw422016.N().S(` days ago, decayed`)
+				}
 				qw422016.N().S(`)
 `)
 			} else if target.Reps > 0 {
@@ -274,6 +284,11 @@ Exercises to program:
 				qw422016.E().S(target.Kind)
 				qw422016.N().S(`, class `)
 				qw422016.E().S(target.ClassID)
+				if target.AnchorAgeDays > 14 {
+					qw422016.N().S(`, anchor from `)
+					qw422016.N().D(target.AnchorAgeDays)
+					qw422016.N().S(` days ago, decayed`)
+				}
 				qw422016.N().S(`)
 `)
 			} else {
@@ -285,6 +300,11 @@ Exercises to program:
 				qw422016.E().S(target.Kind)
 				qw422016.N().S(`, class `)
 				qw422016.E().S(target.ClassID)
+				if target.AnchorAgeDays > 14 {
+					qw422016.N().S(`, anchor from `)
+					qw422016.N().D(target.AnchorAgeDays)
+					qw422016.N().S(` days ago, decayed`)
+				}
 				qw422016.N().S(`)
 `)
 			}

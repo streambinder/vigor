@@ -370,8 +370,15 @@ func (f *FlexFloat64) UnmarshalJSON(data []byte) error {
 // history (cycle 037): the last performed dose the next
 // proposal anchors at, the latest rating with the proposed
 // dose it rates and the dose performed under it, and how many
-// unmitigated impossible ratings stand. Extraction only; the
-// load target arithmetic reads the declared knowledge rules.
+// unmitigated impossible ratings stand. Extraction reads the
+// long anchor window (cycle 079): AgeDays is the whole days
+// since the performed dose, or since the rating or proposal
+// when nothing was performed, and DecayFactor is the time
+// decay the pricing applies to the anchored target. A rating
+// over 90 days degrades to unrated at extraction and the
+// impossible count reads only ratings at most 90 days old.
+// Extraction only; the load target arithmetic reads the
+// declared knowledge rules.
 type LoadAnchor struct {
 	ExerciseID string `json:"exercise_id"`
 	// Performed reports a performed dose exists, weighted or
@@ -393,6 +400,11 @@ type LoadAnchor struct {
 	// ImpossibleCount counts unmitigated impossible ratings:
 	// the first recalibrates, a repeat avoids (cycle 037).
 	ImpossibleCount int `json:"impossible_count,omitempty"`
+	// AgeDays and DecayFactor carry the anchor age and its
+	// time decay (cycle 079). DecayFactor zero means the
+	// anchor predates the field and prices undecayed.
+	AgeDays     int     `json:"age_days,omitempty"`
+	DecayFactor float64 `json:"decay_factor,omitempty"`
 }
 
 // LoadTarget is one exact load prescription extracted for the
@@ -403,13 +415,21 @@ type LoadAnchor struct {
 // duration-kind target carries Reps 0: the weight is exact
 // and the dose is duration. A bodyweight target (cycle 064)
 // carries WeightKg 0 and no class: the repetitions are exact
-// and the dose is the repetition progression.
+// and the dose is the repetition progression. An anchored
+// target records its provenance (cycle 079): the anchor age,
+// the decay factor applied, and the weight before decay, so
+// a decayed serve never reads as a capability drop.
 type LoadTarget struct {
 	ExerciseID string  `json:"exercise_id"`
 	ClassID    string  `json:"class_id"`
 	Kind       string  `json:"kind"`
 	WeightKg   float64 `json:"weight_kg"`
 	Reps       int     `json:"reps"`
+	// AnchorAgeDays, DecayFactor, and PreDecayWeightKg are
+	// set on anchored targets only; prior targets carry none.
+	AnchorAgeDays    int     `json:"anchor_age_days,omitempty"`
+	DecayFactor      float64 `json:"decay_factor,omitempty"`
+	PreDecayWeightKg float64 `json:"pre_decay_weight_kg,omitempty"`
 }
 
 // HistoryAnalysis is the output of the history analysis node.
