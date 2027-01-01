@@ -111,10 +111,15 @@ class _ExerciseModalContentState extends State<_ExerciseModalContent> {
                       return Stack(
                         children: [
                           _showPlayer
-                              ? ExercisePlayerView(
-                                  exercise: exercise,
-                                  playerService: widget.playerService,
-                                  fallback: still,
+                              // The player renders on transparency, so
+                              // it sits on the same indigo as the still.
+                              ? Container(
+                                  color: VigorColors.indigo,
+                                  child: ExercisePlayerView(
+                                    exercise: exercise,
+                                    playerService: widget.playerService,
+                                    fallback: still,
+                                  ),
                                 )
                               : still,
                           Positioned(
@@ -180,22 +185,27 @@ class _ExerciseModalContentState extends State<_ExerciseModalContent> {
 
   Widget _placeholderBox() {
     return Container(
+      key: const ValueKey('exercise-modal-media-background'),
       height: 200,
-      color: VigorColors.stone.withValues(alpha: 0.1),
+      color: VigorColors.indigo,
       child: Center(
         child: Icon(
           Icons.fitness_center,
           size: 200 * 0.4,
-          color: VigorColors.stone.withValues(alpha: 0.5),
+          color: VigorColors.washi.withValues(alpha: 0.4),
         ),
       ),
     );
   }
 
   Widget _buildStillImage(Uint8List bytes) {
+    // Same indigo as the workout timer display area. The still stays
+    // at full opacity here: no overlay text competes with it, unlike
+    // the translucent timer still.
     return Container(
+      key: const ValueKey('exercise-modal-media-background'),
       height: 300,
-      color: VigorColors.stone.withValues(alpha: 0.1),
+      color: VigorColors.indigo,
       child: Center(
         child: Padding(
           padding: const EdgeInsets.all(6),
