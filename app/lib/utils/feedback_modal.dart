@@ -186,7 +186,7 @@ class FeedbackModal {
     final activities = _getWorkActivities(training);
     if (activities.isEmpty) {
       return FeedbackResult(
-        feedback: TrainingFeedback(id: '', trainingId: '', userId: '', qualityReason: '', message: messagePrefix ?? '', activityFeedback: {}, activityActuals: {}, createdAt: DateTime.now()),
+        feedback: TrainingFeedback(id: '', trainingId: '', userId: '', message: messagePrefix ?? '', activityFeedback: {}, activityActuals: {}, createdAt: DateTime.now()),
         activityFeedback: {},
         activityActuals: {},
         activityReports: [],
@@ -213,7 +213,7 @@ class FeedbackModal {
     final activities = _getWorkActivities(training);
     if (activities.isEmpty) {
       return FeedbackResult(
-        feedback: TrainingFeedback(id: '', trainingId: '', userId: '', qualityReason: '', message: '', activityFeedback: {}, activityActuals: {}, createdAt: DateTime.now()),
+        feedback: TrainingFeedback(id: '', trainingId: '', userId: '', message: '', activityFeedback: {}, activityActuals: {}, createdAt: DateTime.now()),
         activityFeedback: {},
         activityActuals: {},
         activityReports: [],
@@ -281,7 +281,6 @@ class _FeedbackDialogContent extends StatefulWidget {
 
 class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
   final _messageController = TextEditingController();
-  final _qualityReasonController = TextEditingController();
   late double _durationMinutes;
   late final Map<String, ExerciseFeedback> _exerciseFeedback; // keyed by activity id
   late final Set<String> _flaggedActivities; // activity IDs that are flagged
@@ -307,8 +306,6 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
   late final Set<String> _jointPainMuscles;
   bool _jointPainExpanded = false;
 
-  bool? _trainingQuality; // null = unselected, true = good, false = bad
-
   static const _minDuration = 10.0;
   static const _maxDuration = 180.0;
 
@@ -318,8 +315,6 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
     // populate from existing structured feedback when updating
     final initial = widget.initialFeedback;
     if (initial != null) {
-      _trainingQuality = initial.quality;
-      _qualityReasonController.text = initial.qualityReason;
       _messageController.text = initial.message;
     }
     _durationMinutes = widget.elapsedSeconds != null && widget.elapsedSeconds! > 0
@@ -477,7 +472,6 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
   @override
   void dispose() {
     _messageController.dispose();
-    _qualityReasonController.dispose();
     for (final c in _actualRepsControllers.values) {
       c.dispose();
     }
@@ -501,9 +495,6 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
       final hasDose = (item.mode != 'duration' && reps > 0) || (item.mode != 'reps' && duration > 0);
       if (!hasDose) return false;
     }
-    if (_trainingQuality == null) return false;
-    // bad quality requires a reason
-    if (_trainingQuality == false && _qualityReasonController.text.trim().isEmpty) return false;
     // if there's a prefix (methodology stats), form is valid even without user input
     if (widget.messagePrefix != null && widget.messagePrefix!.isNotEmpty) {
       return true;
@@ -568,8 +559,6 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
         id: '',
         trainingId: '',
         userId: '',
-        quality: _trainingQuality,
-        qualityReason: _trainingQuality == false ? _qualityReasonController.text.trim() : '',
         message: message,
         activityFeedback: activityFeedback,
         activityActuals: activityActuals.map((key, value) => MapEntry(key, value.toApiJson())),
@@ -957,69 +946,6 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      // training quality rating
-                      Builder(builder: (context) {
-                        final primaryColor = useLiquidGlass
-                            ? LiquidGlassTheme.primaryColor
-                            : Theme.of(context).colorScheme.primary;
-                        return Padding(
-                          padding: const EdgeInsets.only(bottom: 4),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  l10n.trainingQuality,
-                                  style: useLiquidGlass
-                                      ? LiquidGlassTheme.bodyStyle
-                                      : Theme.of(context).textTheme.bodyMedium,
-                                ),
-                              ),
-                              IconButton(
-                                icon: Icon(
-                                  Icons.thumb_up_outlined,
-                                  color: _trainingQuality == true ? primaryColor : VigorColors.stone,
-                                ),
-                                onPressed: () => setState(() => _trainingQuality = _trainingQuality == true ? null : true),
-                                tooltip: l10n.good,
-                              ),
-                              IconButton(
-                                icon: Icon(
-                                  Icons.thumb_down_outlined,
-                                  color: _trainingQuality == false ? primaryColor : VigorColors.stone,
-                                ),
-                                onPressed: () => setState(() => _trainingQuality = _trainingQuality == false ? null : false),
-                                tooltip: l10n.bad,
-                              ),
-                            ],
-                          ),
-                        );
-                      }),
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
-                        child: Text(
-                          l10n.trainingQualityHint,
-                          style: (useLiquidGlass
-                                  ? LiquidGlassTheme.bodyStyle
-                                  : Theme.of(context).textTheme.bodySmall)
-                              ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
-                        ),
-                      ),
-                      // reason field when quality is bad
-                      if (_trainingQuality == false)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: TextField(
-                            controller: _qualityReasonController,
-                            maxLines: 1,
-                            decoration: InputDecoration(
-                              hintText: l10n.qualityReasonHint,
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                            onChanged: (_) => setState(() {}),
-                          ),
-                        ),
                       // methodology stats (read-only, auto-generated)
                       if (widget.messagePrefix != null && widget.messagePrefix!.isNotEmpty)
                         Padding(

@@ -238,8 +238,6 @@ void main() {
         // the untouched exercise shows its proposed dose alone
         expect(find.text(l10n.proposedDose('45s')), findsOneWidget);
 
-        await tester.tap(find.byIcon(Icons.thumb_up_outlined));
-        await tester.pumpAndSettle();
         await tester.ensureVisible(find.text(l10n.complete));
         await tester.tap(find.text(l10n.complete));
         await tester.pumpAndSettle();

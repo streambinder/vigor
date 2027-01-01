@@ -1055,9 +1055,8 @@ func TestPureHelpers(t *testing.T) {
 	full := historyFacts(pipeline.HistoryAnalysis{
 		Progressions:   []pipeline.ProgressionSignal{{ExerciseID: "squat", Action: "increase_weight", Signal: "too_easy"}},
 		AvoidExercises: []string{"burpee"},
-		RecentIssue:    "last session too long",
 	})
-	for _, part := range []string{"squat: increase_weight (too_easy)", "exercises to avoid: burpee", "last session too long"} {
+	for _, part := range []string{"squat: increase_weight (too_easy)", "exercises to avoid: burpee"} {
 		if !strings.Contains(full, part) {
 			t.Errorf("historyFacts missing %q in %q", part, full)
 		}

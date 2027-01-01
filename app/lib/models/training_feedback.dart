@@ -13,10 +13,6 @@ class TrainingFeedback {
   final String trainingId;
   @JsonKey(name: 'userId', defaultValue: '')
   final String userId;
-  @JsonKey(name: 'quality')
-  final bool? quality;
-  @JsonKey(name: 'qualityReason', defaultValue: '')
-  final String qualityReason;
   @JsonKey(name: 'message', defaultValue: '')
   final String message;
   @JsonKey(name: 'activityFeedback', defaultValue: {})
@@ -34,8 +30,6 @@ class TrainingFeedback {
     required this.id,
     required this.trainingId,
     required this.userId,
-    this.quality,
-    required this.qualityReason,
     required this.message,
     required this.activityFeedback,
     required this.activityActuals,

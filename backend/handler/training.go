@@ -412,8 +412,6 @@ func postTrainingCompleteById(c *fiber.Ctx) error {
 	training, err := service.CompleteTraining(
 		c.Locals("userID").(uuid.UUID),
 		trainingID,
-		req.Quality,
-		req.QualityReason,
 		req.Message,
 		req.ActivityFeedback,
 		req.ActivityActuals,
@@ -452,8 +450,6 @@ func putTrainingFeedbackById(c *fiber.Ctx) error {
 	training, err := service.UpdateTrainingFeedback(
 		c.Locals("userID").(uuid.UUID),
 		trainingID,
-		req.Quality,
-		req.QualityReason,
 		req.Message,
 		req.ActivityFeedback,
 		req.ActivityActuals,

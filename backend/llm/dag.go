@@ -3016,25 +3016,6 @@ func recalibrationProgression(
 	return progression
 }
 
-// recentIssue renders the most recent badly rated session as a plain
-// fact, or "" when every rated session was good.
-func recentIssue(
-	recentTrainings []model.Training,
-	recentFeedback map[uuid.UUID]model.TrainingFeedback,
-) string {
-	for _, training := range recentTrainings {
-		fb, ok := recentFeedback[training.ID]
-		if !ok || fb.Quality == nil || *fb.Quality {
-			continue
-		}
-		if fb.QualityReason != "" {
-			return fmt.Sprintf("session %q was rated bad: %s", training.Name, fb.QualityReason)
-		}
-		return fmt.Sprintf("session %q was rated bad", training.Name)
-	}
-	return ""
-}
-
 // runHistoryNode executes the history analysis node. Avoid
 // lists, anchor facts, and progression calls are extraction
 // over the feedback record and the canonical rating IDs; the
@@ -3060,7 +3041,6 @@ func runHistoryNode(
 	for _, training := range recentTrainings {
 		result.RecentNames = append(result.RecentNames, training.Name)
 	}
-	result.RecentIssue = recentIssue(recentTrainings, recentFeedback)
 
 	signals := collectExerciseSignals(recentTrainings, recentFeedback)
 	exerciseIDs := make([]string, 0, len(signals))
@@ -3164,10 +3144,6 @@ func runHistoryNode(
 		case sig.latest == "too_hard":
 			progression.Action = "decrease_weight"
 			result.Progressions = append(result.Progressions, progression)
-		case sig.latest == "quality_bad":
-			progression.Action = "decrease_reps"
-			progression.ToWeight = progression.FromWeight
-			result.Progressions = append(result.Progressions, progression)
 		}
 	}
 	dropProgressionsWithoutSignal(&result)
@@ -3195,9 +3171,6 @@ func historySummary(result pipeline.HistoryAnalysis) string {
 	if len(result.AvoidExercises) > 0 {
 		parts = append(parts, "avoiding "+strings.Join(result.AvoidExercises, ", "))
 	}
-	if result.RecentIssue != "" {
-		parts = append(parts, result.RecentIssue)
-	}
 	if len(parts) == 0 {
 		return "no actionable signals from recent sessions"
 	}
@@ -3219,9 +3192,6 @@ func historyFacts(history pipeline.HistoryAnalysis) string {
 	if len(history.AvoidExercises) > 0 {
 		parts = append(parts, "exercises to avoid: "+strings.Join(history.AvoidExercises, ", "))
 	}
-	if history.RecentIssue != "" {
-		parts = append(parts, history.RecentIssue)
-	}
 	return strings.Join(parts, "; ")
 }
 
@@ -3230,7 +3200,7 @@ func historyFacts(history pipeline.HistoryAnalysis) string {
 // signal. Ok anchors and easy progresses (cycle 037).
 var validProgressionSignals = map[string]bool{
 	"ok": true, "easy": true, "too_easy": true, "too_hard": true,
-	"impossible": true, "quality_bad": true, "stalled": true,
+	"impossible": true, "stalled": true,
 }
 
 // dropProgressionsWithoutSignal removes progression signals

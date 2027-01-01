@@ -332,7 +332,7 @@ type ProgressionSignal struct {
 	ToReps       int         `json:"to_reps,omitempty"`
 	FromDuration int         `json:"from_duration,omitempty"`
 	ToDuration   int         `json:"to_duration,omitempty"`
-	Signal       string      `json:"signal"` // the feedback that triggered it (too_easy, too_hard, impossible, quality_bad)
+	Signal       string      `json:"signal"` // the feedback that triggered it (too_easy, too_hard, impossible)
 }
 
 var flexFloatPrefix = regexp.MustCompile(`^[+-]?(\d+\.?\d*|\.\d+)`)
@@ -419,7 +419,6 @@ type HistoryAnalysis struct {
 	Anchors        []LoadAnchor        `json:"anchors,omitempty"`
 	AvoidExercises []string            `json:"avoid_exercises"` // exercises rated impossible repeatedly or consistently too_hard
 	RecentNames    []string            `json:"recent_names"`    // training names to avoid reusing
-	RecentIssue    string              `json:"recent_issue"`    // most recent badly rated session, as a plain fact
 }
 
 // ConstraintExtraction is the output of the constraint extraction node.

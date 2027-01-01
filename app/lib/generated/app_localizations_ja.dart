@@ -1217,21 +1217,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get familyBalance => 'バランス';
 
   @override
-  String get trainingQuality => 'このトレーニングはいかがでしたか？';
-
-  @override
-  String get trainingQualityHint => 'AIトレーニングの品質評価に役立ちます';
-
-  @override
-  String get qualityReasonHint => '改善できる点は？';
-
-  @override
-  String get good => '良い';
-
-  @override
-  String get bad => '悪い';
-
-  @override
   String get loadingMsg1 => 'プロフィールを分析中...';
 
   @override

@@ -27,9 +27,7 @@ func TestFeedbackSwapValidation(t *testing.T) {
 	}
 	for name, actual := range cases {
 		actuals := map[string]model.ActivityActual{activityID: actual}
-		if _, err := UpdateTrainingFeedback(ownerID, trainingID.String(),
-			nil, "", "", nil, actuals, nil, nil, nil,
-		); !errors.Is(err, ErrInvalidActivityActuals) {
+		if _, err := UpdateTrainingFeedback(ownerID, trainingID.String(), "", nil, actuals, nil, nil, nil); !errors.Is(err, ErrInvalidActivityActuals) {
 			t.Fatalf("%s: err = %v, want ErrInvalidActivityActuals", name, err)
 		}
 	}
@@ -38,8 +36,7 @@ func TestFeedbackSwapValidation(t *testing.T) {
 	same := map[string]model.ActivityActual{
 		activityID: {ExerciseID: "squat", Reps: &reps},
 	}
-	if _, err := UpdateTrainingFeedback(ownerID, trainingID.String(),
-		nil, "", "", nil, same, nil, nil, nil); err != nil {
+	if _, err := UpdateTrainingFeedback(ownerID, trainingID.String(), "", nil, same, nil, nil, nil); err != nil {
 		t.Fatalf("swap to proposed: %v", err)
 	}
 	fb, err := GetUserFeedback(ownerID, trainingID.String())
@@ -55,8 +52,7 @@ func TestFeedbackSwapValidation(t *testing.T) {
 	swapped := map[string]model.ActivityActual{
 		activityID: {ExerciseID: "push-up", Name: "Push-Up", Reps: &reps},
 	}
-	if _, err := UpdateTrainingFeedback(ownerID, trainingID.String(),
-		nil, "", "", nil, swapped, nil, nil, nil); err != nil {
+	if _, err := UpdateTrainingFeedback(ownerID, trainingID.String(), "", nil, swapped, nil, nil, nil); err != nil {
 		t.Fatalf("valid swap: %v", err)
 	}
 	fb, err = GetUserFeedback(ownerID, trainingID.String())
@@ -98,8 +94,7 @@ func TestFeedbackSwapPlanDeviationIdempotent(t *testing.T) {
 	swapped := map[string]model.ActivityActual{
 		activityID: {ExerciseID: "push-up", Name: "Push-Up", Reps: &reps},
 	}
-	training, err := CompleteTraining(ownerID, trainingID.String(),
-		nil, "", "", nil, swapped, nil, nil, nil, nil)
+	training, err := CompleteTraining(ownerID, trainingID.String(), "", nil, swapped, nil, nil, nil, nil)
 	if err != nil {
 		t.Fatalf("CompleteTraining with swap: %v", err)
 	}
@@ -114,8 +109,7 @@ func TestFeedbackSwapPlanDeviationIdempotent(t *testing.T) {
 
 	// re-saving the same feedback derives the same single record
 	for range 2 {
-		training, err = UpdateTrainingFeedback(ownerID, trainingID.String(),
-			nil, "", "", nil, swapped, nil, nil, nil)
+		training, err = UpdateTrainingFeedback(ownerID, trainingID.String(), "", nil, swapped, nil, nil, nil)
 		if err != nil {
 			t.Fatalf("UpdateTrainingFeedback re-save: %v", err)
 		}
@@ -128,8 +122,7 @@ func TestFeedbackSwapPlanDeviationIdempotent(t *testing.T) {
 	partnerSwap := map[string]model.ActivityActual{
 		activityID: {ExerciseID: "deadlift", Name: "Deadlift", Reps: &reps},
 	}
-	training, err = UpdateTrainingFeedback(partnerID, trainingID.String(),
-		nil, "", "", nil, partnerSwap, nil, nil, nil)
+	training, err = UpdateTrainingFeedback(partnerID, trainingID.String(), "", nil, partnerSwap, nil, nil, nil)
 	if err != nil {
 		t.Fatalf("partner feedback: %v", err)
 	}
@@ -139,8 +132,7 @@ func TestFeedbackSwapPlanDeviationIdempotent(t *testing.T) {
 	}
 
 	// removing the swap removes the derived deviation
-	training, err = UpdateTrainingFeedback(ownerID, trainingID.String(),
-		nil, "", "", nil, map[string]model.ActivityActual{},
+	training, err = UpdateTrainingFeedback(ownerID, trainingID.String(), "", nil, map[string]model.ActivityActual{},
 		nil, nil, nil)
 	if err != nil {
 		t.Fatalf("UpdateTrainingFeedback clear: %v", err)
@@ -202,8 +194,7 @@ func TestCalculateMuscleImpactSwappedAndSkipped(t *testing.T) {
 	swapped := map[string]model.ActivityActual{
 		activityID: {ExerciseID: "push-up", Name: "Push-Up", Reps: &reps},
 	}
-	if _, err := UpdateTrainingFeedback(ownerID, trainingID.String(),
-		nil, "", "", nil, swapped, nil, nil, nil); err != nil {
+	if _, err := UpdateTrainingFeedback(ownerID, trainingID.String(), "", nil, swapped, nil, nil, nil); err != nil {
 		t.Fatalf("swap feedback: %v", err)
 	}
 	exercises := map[string]*model.Exercise{
@@ -224,8 +215,7 @@ func TestCalculateMuscleImpactSwappedAndSkipped(t *testing.T) {
 	skipped := map[string]model.ActivityActual{
 		activityID: {Skipped: true},
 	}
-	if _, err := UpdateTrainingFeedback(ownerID, trainingID.String(),
-		nil, "", "", nil, skipped, nil, nil, nil); err != nil {
+	if _, err := UpdateTrainingFeedback(ownerID, trainingID.String(), "", nil, skipped, nil, nil, nil); err != nil {
 		t.Fatalf("skip feedback: %v", err)
 	}
 	impact = CalculateMuscleImpact(ownerID, exercises, allMuscles)
@@ -247,8 +237,7 @@ func TestRecentPerformedAndCatalogResolution(t *testing.T) {
 	swapped := map[string]model.ActivityActual{
 		activityID: {ExerciseID: "push-up", Name: "Push-Up", Reps: &reps},
 	}
-	if _, err := UpdateTrainingFeedback(ownerID, trainingID.String(),
-		nil, "", "", nil, swapped, nil, nil, nil); err != nil {
+	if _, err := UpdateTrainingFeedback(ownerID, trainingID.String(), "", nil, swapped, nil, nil, nil); err != nil {
 		t.Fatalf("swap feedback: %v", err)
 	}
 

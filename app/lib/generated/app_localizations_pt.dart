@@ -1249,22 +1249,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get familyBalance => 'Equilíbrio';
 
   @override
-  String get trainingQuality => 'O que achou deste treino?';
-
-  @override
-  String get trainingQualityHint =>
-      'Nos ajuda a avaliar a qualidade do treino gerado';
-
-  @override
-  String get qualityReasonHint => 'O que poderia ser melhorado?';
-
-  @override
-  String get good => 'Bom';
-
-  @override
-  String get bad => 'Ruim';
-
-  @override
   String get loadingMsg1 => 'Analisando seu perfil...';
 
   @override

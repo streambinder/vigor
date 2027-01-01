@@ -1245,21 +1245,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get familyBalance => 'Balance';
 
   @override
-  String get trainingQuality => 'How did you like this training?';
-
-  @override
-  String get trainingQualityHint => 'Helps us evaluate AI training quality';
-
-  @override
-  String get qualityReasonHint => 'What could be improved?';
-
-  @override
-  String get good => 'Good';
-
-  @override
-  String get bad => 'Bad';
-
-  @override
   String get loadingMsg1 => 'Analyzing your profile...';
 
   @override

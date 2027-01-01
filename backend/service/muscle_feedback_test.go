@@ -20,11 +20,11 @@ func TestMuscleFeedbackStorageAndValidation(t *testing.T) {
 		"value below":    {"chest": -1},
 		"value above":    {"chest": 3},
 	} {
-		if _, err := CompleteTraining(userID, trainingID.String(), nil, "", "", nil, nil, nil, nil, challenge, nil); !errors.Is(err, ErrInvalidMuscleFeedback) {
+		if _, err := CompleteTraining(userID, trainingID.String(), "", nil, nil, nil, nil, challenge, nil); !errors.Is(err, ErrInvalidMuscleFeedback) {
 			t.Errorf("%s complete error = %v, want ErrInvalidMuscleFeedback", name, err)
 		}
 	}
-	if _, err := CompleteTraining(userID, trainingID.String(), nil, "", "", nil, nil, nil, nil, nil,
+	if _, err := CompleteTraining(userID, trainingID.String(), "", nil, nil, nil, nil, nil,
 		[]string{"quads"}); !errors.Is(err, ErrInvalidMuscleFeedback) {
 		t.Fatalf("unknown joint-pain complete error = %v", err)
 	}
@@ -36,7 +36,7 @@ func TestMuscleFeedbackStorageAndValidation(t *testing.T) {
 		t.Fatal("invalid muscle feedback completed the training")
 	}
 
-	if _, err := CompleteTraining(userID, trainingID.String(), nil, "", "", nil, nil, nil, nil,
+	if _, err := CompleteTraining(userID, trainingID.String(), "", nil, nil, nil, nil,
 		map[string]int{"chest": 0, "back": 1, "legs": 2},
 		[]string{"legs", "chest", "legs"}); err != nil {
 		t.Fatalf("CompleteTraining with muscle feedback: %v", err)
@@ -53,7 +53,7 @@ func TestMuscleFeedbackStorageAndValidation(t *testing.T) {
 	}
 
 	// Nil payloads leave the conditional columns untouched.
-	if _, err := UpdateTrainingFeedback(userID, trainingID.String(), nil, "", "note", nil, nil, nil, nil, nil); err != nil {
+	if _, err := UpdateTrainingFeedback(userID, trainingID.String(), "note", nil, nil, nil, nil, nil); err != nil {
 		t.Fatalf("UpdateTrainingFeedback nil muscle feedback: %v", err)
 	}
 	feedback, err = GetUserFeedback(userID, trainingID.String())
@@ -61,17 +61,17 @@ func TestMuscleFeedbackStorageAndValidation(t *testing.T) {
 		t.Fatalf("nil update changed muscle feedback: %+v, %v", feedback, err)
 	}
 
-	if _, err := UpdateTrainingFeedback(userID, trainingID.String(), nil, "", "", nil, nil, nil,
+	if _, err := UpdateTrainingFeedback(userID, trainingID.String(), "", nil, nil, nil,
 		map[string]int{"core": 3}, nil); !errors.Is(err, ErrInvalidMuscleFeedback) {
 		t.Fatalf("invalid update challenge error = %v", err)
 	}
-	if _, err := UpdateTrainingFeedback(userID, trainingID.String(), nil, "", "", nil, nil, nil,
+	if _, err := UpdateTrainingFeedback(userID, trainingID.String(), "", nil, nil, nil,
 		nil, []string{"quads"}); !errors.Is(err, ErrInvalidMuscleFeedback) {
 		t.Fatalf("invalid update joint-pain error = %v", err)
 	}
 
 	// Empty non-nil payloads clear the stored values.
-	if _, err := UpdateTrainingFeedback(userID, trainingID.String(), nil, "", "", nil, nil, nil,
+	if _, err := UpdateTrainingFeedback(userID, trainingID.String(), "", nil, nil, nil,
 		map[string]int{}, []string{}); err != nil {
 		t.Fatalf("UpdateTrainingFeedback clear muscle feedback: %v", err)
 	}

@@ -53,7 +53,7 @@ func TestLoadStateBatchLoaders(t *testing.T) {
 	setupReadinessDB(t)
 	if err := database.DB.Exec(`CREATE TABLE training_feedbacks (
 		id TEXT PRIMARY KEY, training_id TEXT, user_id TEXT,
-		quality BOOLEAN, quality_reason TEXT, message TEXT,
+		message TEXT,
 		activity_feedback TEXT, activity_actuals TEXT,
 		muscle_challenge TEXT, joint_pain_muscles TEXT,
 		created_at DATETIME, updated_at DATETIME

@@ -46,18 +46,6 @@ func StreamNodeHistoryUser(qw422016 *qt422016.Writer,
 				qw422016.N().D(*training.CompletedIn / 60)
 				qw422016.N().S(`min`)
 			}
-			if hasFb && fb.Quality != nil {
-				if *fb.Quality {
-					qw422016.N().S(` | good`)
-				} else {
-					qw422016.N().S(` | bad`)
-					if fb.QualityReason != "" {
-						qw422016.N().S(` (`)
-						qw422016.E().S(fb.QualityReason)
-						qw422016.N().S(`)`)
-					}
-				}
-			}
 			if hasFb && fb.Message != "" {
 				qw422016.N().S(` | "`)
 				qw422016.E().S(fb.Message)

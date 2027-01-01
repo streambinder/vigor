@@ -27,10 +27,9 @@ Favorite equipment: {%s= strings.Join(favoriteEquipment, ", ") %}
 Methodology: {%s= methodology.ID %} ({%s= methodology.Name %})
 {% endif %}{% if health.Rationale != "" %}
 Recovery status: volume at {%f.0 health.VolumeModifier*100 %}%, intensity at {%f.0 health.IntensityModifier*100 %}%. {%s= health.Rationale %}
-{% endif %}{% if len(history.AvoidExercises) > 0 || history.RecentIssue != "" || len(history.RecentNames) > 0 %}
+{% endif %}{% if len(history.AvoidExercises) > 0 || len(history.RecentNames) > 0 %}
 History:
 {% if len(history.AvoidExercises) > 0 %}- exercises to avoid: {%s= strings.Join(history.AvoidExercises, ", ") %}
-{% endif %}{% if history.RecentIssue != "" %}- {%s= history.RecentIssue %}
 {% endif %}{% if len(history.RecentNames) > 0 %}- recent sessions: {%s= strings.Join(history.RecentNames, ", ") %}
 {% endif %}{% endif %}{% if len(constraints.ContraindicatedPatterns) > 0 || len(constraints.Accommodations) > 0 %}
 Constraints:

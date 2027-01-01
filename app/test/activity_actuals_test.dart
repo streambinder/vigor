@@ -121,7 +121,6 @@ void main() {
         'id': 'fb-1',
         'trainingId': 't-1',
         'userId': 'u-1',
-        'qualityReason': '',
         'message': '',
         'activityFeedback': <String, dynamic>{},
         'activityActuals': {

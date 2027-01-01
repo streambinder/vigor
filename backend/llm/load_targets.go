@@ -367,10 +367,6 @@ func anchoredTarget(
 	case "impossible":
 		return steppedLoad(anchor.LastWeight, -class.DecreasePercent,
 			class.RoundingKg), load.RepRange.Min, "recalibrate"
-	case "quality_bad":
-		return anchor.LastWeight,
-			max(load.RepRange.Min, reps-load.EasyRepIncrement),
-			"decrease"
 	default:
 		// unrated performed history anchors the load. A fresh
 		// challenge 0 on a primary muscle progresses it on the
@@ -421,7 +417,7 @@ func anchoredDurationTarget(
 		return steppedLoad(anchor.LastWeight, -class.DecreasePercent,
 			class.RoundingKg), "recalibrate"
 	default:
-		// ok, easy, and quality_bad repeat the performed
+		// ok and easy repeat the performed
 		// load: the duration dose carries the progression,
 		// the rating only moves the load at the extremes.
 		// Unrated history under a fresh challenge 0 steps

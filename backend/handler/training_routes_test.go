@@ -56,20 +56,25 @@ func TestTrainingRoutesCoverage(t *testing.T) {
 	status, body = doReq(t, app, http.MethodPut, "/training/feedback/"+uuid.NewString(), []byte(`{}`), auth)
 	expectStatus(t, status, http.StatusNotFound, body)
 
-	// complete: missing, success
+	// complete: missing, success. A legacy client payload
+	// still carrying the removed evaluation fields succeeds
+	// and stores none of them (cycle 078).
 	status, body = doReq(t, app, http.MethodPost, "/training/complete/"+uuid.NewString(), []byte(`{}`), auth)
 	expectStatus(t, status, http.StatusNotFound, body)
 	status, body = doReq(t, app, http.MethodPost, "/training/complete/"+trainingID.String(),
-		[]byte(`{"quality":true}`), auth)
+		[]byte(`{"quality":false,"qualityReason":"awful"}`), auth)
 	expectStatus(t, status, http.StatusOK, body)
 
 	// feedback update now succeeds and reads back; the seeded
 	// completed training never received feedback
 	status, body = doReq(t, app, http.MethodPut, "/training/feedback/"+trainingID.String(),
-		[]byte(`{"quality":false,"message":"tough"}`), auth)
+		[]byte(`{"quality":false,"qualityReason":"awful","message":"tough"}`), auth)
 	expectStatus(t, status, http.StatusOK, body)
 	status, body = doReq(t, app, http.MethodGet, "/training/feedback/"+trainingID.String(), nil, auth)
 	expectStatus(t, status, http.StatusOK, body)
+	if strings.Contains(string(body), "quality") || strings.Contains(string(body), "awful") {
+		t.Fatalf("legacy evaluation stored: %s", body)
+	}
 	status, body = doReq(t, app, http.MethodGet, "/training/feedback/"+doneID.String(), nil, auth)
 	expectStatus(t, status, http.StatusNotFound, body)
 
