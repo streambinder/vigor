@@ -792,6 +792,24 @@ func (env *harnessEnv) searchExercises(args harnessSearchArgs) (any, error) {
 			Favorite: favorites[ex.ID], Recent: recent[ex.ID],
 		})
 	}
+	// favorite-first inside the muscle filter (cycle 084), so
+	// truncation never cuts a servable favorite behind equal
+	// alternatives; pins stay ahead, the explicit ask outranks
+	// the standing preference. Stable: pool order stands
+	// inside each tier.
+	sort.SliceStable(rows, func(i, j int) bool {
+		rank := func(row harnessSearchRow) int {
+			switch {
+			case row.Pin:
+				return 0
+			case row.Favorite:
+				return 1
+			default:
+				return 2
+			}
+		}
+		return rank(rows[i]) < rank(rows[j])
+	})
 	limit := args.Limit
 	if limit <= 0 {
 		limit = 60
@@ -1148,6 +1166,13 @@ func (env *harnessEnv) contextPrompt() (string, string) {
 	}
 	if len(req.Muscles) > 0 {
 		fmt.Fprintf(&precompute, "User-selected muscles: %s\n", strings.Join(req.Muscles, ", "))
+	}
+	if len(req.FavoriteExercises) > 0 {
+		names := make([]string, 0, len(req.FavoriteExercises))
+		for _, ex := range req.FavoriteExercises {
+			names = append(names, ex.Name+" ("+ex.ID+")")
+		}
+		fmt.Fprintf(&precompute, "Favorite exercises: %s\n", strings.Join(names, ", "))
 	}
 	if conditions := userConditionsText(req.Profiles); conditions != "" {
 		fmt.Fprintf(&precompute, "Profile conditions: %s\n", conditions)

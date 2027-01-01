@@ -474,7 +474,7 @@ type servableRetryState struct {
 // A re-retrieval that empties the retrieved pool itself
 // returns the cycle 073 typed diagnosis of the new
 // combination instead of a retry state.
-func runServableDrop(plan servableDropPlan, retrieve func() ([]model.Exercise, error), diagnose func() ([]rag.PoolRelaxation, error), elementCatalog, warmup, cooldown, pinned []model.Exercise, equipmentIDs []string, allModifiers []model.Modifier, req *llm.TrainingGenerationRequest, minPool int) (servableRetryState, *PoolEmptyError, error) {
+func runServableDrop(plan servableDropPlan, retrieve func() ([]model.Exercise, error), diagnose func() ([]rag.PoolRelaxation, error), elementCatalog, warmup, cooldown, pinned, favorites []model.Exercise, equipmentIDs []string, allModifiers []model.Modifier, req *llm.TrainingGenerationRequest, minPool int) (servableRetryState, *PoolEmptyError, error) {
 	work, err := retrieve()
 	if err != nil {
 		return servableRetryState{}, nil, err
@@ -491,6 +491,10 @@ func runServableDrop(plan servableDropPlan, retrieve func() ([]model.Exercise, e
 		}, nil
 	}
 	work = injectElementExercises(work, elementCatalog, equipmentIDs)
+	// servable favorites re-join the re-retrieved pool under
+	// the dimensions still standing (cycle 084).
+	work = injectFavoriteExercises(work, favorites, equipmentIDs,
+		plan.state.exerciseType, plan.state.flags)
 	tables, modifiers, llmModifiers := refreshPoolDerived(work, warmup, cooldown, elementCatalog, pinned, allModifiers)
 	present, derived := poolDimensionLists(plan.state.muscles, plan.state.flags,
 		plan.state.exerciseType, plan.state.methodology,
@@ -728,6 +732,63 @@ func injectElementExercises(pool, catalog []model.Exercise, equipmentIDs []strin
 			}
 		}
 		if equipmentOK {
+			pool = append(pool, ex)
+			inPool[ex.ID] = true
+		}
+	}
+	return pool
+}
+
+// injectFavoriteExercises joins the servable profile favorites
+// to the work pool (cycle 084): a favorite the retrieval
+// similarity, quota, or proficiency filters dropped still
+// reaches selection when the session can serve it. Servable
+// here is equipment subset (an empty list is unrestricted,
+// mirroring retrieval), Type match when one stands (an auto
+// Type filters later at pick-type), and every requested flag
+// carried. Contraindications, avoid, rest, methodology
+// admission, and the prompt subset filter downstream in the
+// servable pool and the candidate filter, so a favorite those
+// hard rules bar is never forced. Injection is presence, not
+// survival: no quota pins a favorite into the session.
+func injectFavoriteExercises(pool, favorites []model.Exercise, equipmentIDs []string, exerciseType string, flags []string) []model.Exercise {
+	inPool := make(map[string]bool, len(pool))
+	for i := range pool {
+		inPool[pool[i].ID] = true
+	}
+	servable := make(map[string]bool, len(equipmentIDs))
+	for _, id := range equipmentIDs {
+		servable[id] = true
+	}
+	for _, ex := range favorites {
+		if inPool[ex.ID] {
+			for i := range pool {
+				if pool[i].ID == ex.ID {
+					pool[i].Favorite = true
+				}
+			}
+			continue
+		}
+		if exerciseType != "" && ex.Type != exerciseType {
+			continue
+		}
+		ok := true
+		for _, eq := range ex.Equipment {
+			if len(equipmentIDs) > 0 && !servable[eq] {
+				ok = false
+			}
+		}
+		carried := make(map[string]bool, len(ex.Flags))
+		for _, flag := range ex.Flags {
+			carried[flag] = true
+		}
+		for _, flag := range flags {
+			if !carried[flag] {
+				ok = false
+			}
+		}
+		if ok {
+			ex.Favorite = true
 			pool = append(pool, ex)
 			inPool[ex.ID] = true
 		}
@@ -1414,6 +1475,16 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 	for _, eq := range favoriteEquipment {
 		favoriteEquipmentIDs = append(favoriteEquipmentIDs, eq.ID)
 	}
+	// favorite soft bias (cycle 084): servable favorites join
+	// the work pool before the pool tables build, so validation
+	// and the judge read the same pool selection reads. An
+	// explicit program is literal and takes no injection.
+	if !explicitProgram {
+		workExercises = injectFavoriteExercises(workExercises,
+			favoriteExercises, equipmentIDs, exerciseType, flags)
+		modifiers = filterApplicableModifiers(allModifiers, workExercises)
+		llmModifiers = stripWeightModifier(modifiers)
+	}
 
 	var knowledge llm.NodeKnowledge
 	var tracker *llm.KnowledgeTracker
@@ -1741,7 +1812,7 @@ func GenerateTraining(ctx context.Context, userID uuid.UUID, duration int, equip
 						})
 					},
 					elementCatalog, warmupExercises, cooldownExercises, pinnedExercises,
-					equipmentIDs, allModifiers, &dagRequest,
+					favoriteExercises, equipmentIDs, allModifiers, &dagRequest,
 					llm.ServablePoolMinimum(methodologyData, duration))
 				if dropErr != nil {
 					return nil, dropErr

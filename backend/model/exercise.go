@@ -79,6 +79,12 @@ type Exercise struct {
 	// data; it is never authored on the exercise record.
 	Loadable bool `gorm:"not null;default:false" json:"loadable,omitempty"`
 
+	// Favorite marks a profile favorite for one generation
+	// (cycle 084): a per-user soft-bias annotation the service
+	// and the generation entry stamp on pool copies. It is
+	// never authored, persisted, or serialized.
+	Favorite bool `gorm:"-" json:"-"`
+
 	CreatedAt time.Time `json:"-"`
 	UpdatedAt time.Time `json:"-"`
 

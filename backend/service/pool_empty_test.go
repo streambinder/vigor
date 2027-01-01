@@ -541,7 +541,7 @@ func TestRunServableDrop(t *testing.T) {
 	retry, poolEmpty, err := runServableDrop(plan,
 		func() ([]model.Exercise, error) { return work, nil },
 		func() ([]rag.PoolRelaxation, error) { return nil, nil },
-		nil, nil, nil, nil, nil, nil, req, 6)
+		nil, nil, nil, nil, nil, nil, nil, req, 6)
 	if err != nil || poolEmpty != nil {
 		t.Fatalf("runServableDrop = %v/%v, want retry state", poolEmpty, err)
 	}
@@ -556,7 +556,7 @@ func TestRunServableDrop(t *testing.T) {
 		func() ([]rag.PoolRelaxation, error) {
 			return []rag.PoolRelaxation{{Dimension: "muscles", Count: 41}}, nil
 		},
-		nil, nil, nil, nil, nil, nil, &llm.TrainingGenerationRequest{}, 7)
+		nil, nil, nil, nil, nil, nil, nil, &llm.TrainingGenerationRequest{}, 7)
 	if err != nil || poolEmpty == nil || poolEmpty.MinPool != 7 ||
 		len(poolEmpty.Binding) != 1 || poolEmpty.Binding[0].Count != 41 {
 		t.Errorf("empty re-retrieval = %+v/%v, want typed diagnosis with minimum", poolEmpty, err)
@@ -565,13 +565,13 @@ func TestRunServableDrop(t *testing.T) {
 	if _, _, err := runServableDrop(plan,
 		func() ([]model.Exercise, error) { return nil, errors.New("retrieval down") },
 		func() ([]rag.PoolRelaxation, error) { return nil, nil },
-		nil, nil, nil, nil, nil, nil, &llm.TrainingGenerationRequest{}, 6); err == nil {
+		nil, nil, nil, nil, nil, nil, nil, &llm.TrainingGenerationRequest{}, 6); err == nil {
 		t.Error("retrieval failure swallowed, want fail loud")
 	}
 	if _, _, err := runServableDrop(plan,
 		func() ([]model.Exercise, error) { return nil, nil },
 		func() ([]rag.PoolRelaxation, error) { return nil, errors.New("diagnosis down") },
-		nil, nil, nil, nil, nil, nil, &llm.TrainingGenerationRequest{}, 6); err == nil {
+		nil, nil, nil, nil, nil, nil, nil, &llm.TrainingGenerationRequest{}, 6); err == nil {
 		t.Error("diagnosis failure swallowed, want fail loud")
 	}
 }

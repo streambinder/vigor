@@ -391,3 +391,28 @@ func TestEvaluateExplicitEquipmentExempt(t *testing.T) {
 		t.Errorf("unexempt = %v %v, want the anomaly to stand", res.Anomalies, res.Metrics)
 	}
 }
+
+// Cycle 084: distinct-share denominator is distinct work
+// exercises; has_favorite marks sessions serving a favorite,
+// so its run mean is the sessions-with-favorite share.
+func TestFavoriteDistinctAndHasFavorite(t *testing.T) {
+	in := goodInput()
+	in.Profile.FavoriteExercises = []string{"a", "b"}
+	res := Evaluate(in)
+	for key, want := range map[string]float64{
+		"favorite_count": 2, "has_favorite": 1,
+		"favorite_distinct_share": 0.67,
+		"favorite_retention_rate": 0.67,
+	} {
+		if res.Metrics[key] != want {
+			t.Errorf("metric %s = %v, want %v", key, res.Metrics[key], want)
+		}
+	}
+	in.Profile.FavoriteExercises = []string{"ghost"}
+	res = Evaluate(in)
+	if res.Metrics["has_favorite"] != 0 ||
+		res.Metrics["favorite_distinct_share"] != 0 ||
+		res.Metrics["favorite_count"] != 0 {
+		t.Errorf("no-favorite metrics = %v", res.Metrics)
+	}
+}

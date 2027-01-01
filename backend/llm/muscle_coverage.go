@@ -134,25 +134,33 @@ func ensureJevPrimaryCoverage(
 
 	pick := func(muscle string) (model.Exercise, bool) {
 		// an unchosen alternative reading serves only when no
-		// other candidate can: second pass, last resort.
+		// other candidate can: second pass, last resort. Inside
+		// each pass a favorite wins the tie for this muscle
+		// (cycle 084) and is exempt from recency; excluded,
+		// contraindicated, and rested still win.
 		for _, allowDeprioritized := range []bool{false, true} {
-			for _, ex := range candidates {
-				if !hasPrimaryMuscle(ex, muscle) {
-					continue
+			for _, favoriteOnly := range []bool{true, false} {
+				for _, ex := range candidates {
+					if !hasPrimaryMuscle(ex, muscle) {
+						continue
+					}
+					if favoriteOnly && !ex.Favorite {
+						continue
+					}
+					if selected[ex.ID] || excluded[ex.ID] || (recent[ex.ID] && !ex.Favorite) {
+						continue
+					}
+					if !allowDeprioritized && deprioritized[ex.ID] {
+						continue
+					}
+					if matchesContraindicatedPattern(ex, contraindicatedPatterns) {
+						continue
+					}
+					if trainsRestedPrimary(ex, restMuscles) {
+						continue
+					}
+					return ex, true
 				}
-				if selected[ex.ID] || excluded[ex.ID] || recent[ex.ID] {
-					continue
-				}
-				if !allowDeprioritized && deprioritized[ex.ID] {
-					continue
-				}
-				if matchesContraindicatedPattern(ex, contraindicatedPatterns) {
-					continue
-				}
-				if trainsRestedPrimary(ex, restMuscles) {
-					continue
-				}
-				return ex, true
 			}
 		}
 		return model.Exercise{}, false
@@ -351,39 +359,49 @@ func ensureMuscleCoverage(
 
 	for _, muscle := range uncovered {
 		// an unchosen alternative reading serves only when no
-		// other candidate can: second pass, last resort.
+		// other candidate can: second pass, last resort. Inside
+		// each pass a favorite wins the tie for this muscle
+		// (cycle 084) and is exempt from recency.
 		for _, allowDeprioritized := range []bool{false, true} {
-			injectedMuscle := false
-			for _, ex := range candidates {
-				if !hasPrimaryMuscle(ex, muscle) {
-					continue
-				}
-				if selected[ex.ID] || excluded[ex.ID] || recent[ex.ID] {
-					continue
-				}
-				if !allowDeprioritized && deprioritized[ex.ID] {
-					continue
-				}
-				if matchesContraindicatedPattern(ex, contraindicatedPatterns) {
-					continue
-				}
-				if trainsRestedPrimary(ex, restMuscles) {
-					continue
-				}
-				selection.Exercises = append(selection.Exercises, pipeline.SelectedExercise{
-					ExerciseID: ex.ID,
-					Rationale:  "deterministic coverage for " + muscle,
-					Phase:      "work",
-				})
-				selected[ex.ID] = true
-				covered[muscle] = true
-				injected[muscle] = ex.ID
-				injectedMuscle = true
-				log.Debug().Str("muscle", muscle).Str("exercise_id", ex.ID).Msg("injected coverage exercise")
+			if covered[muscle] {
 				break
 			}
-			if injectedMuscle {
-				break
+			for _, favoriteOnly := range []bool{true, false} {
+				injectedMuscle := false
+				for _, ex := range candidates {
+					if !hasPrimaryMuscle(ex, muscle) {
+						continue
+					}
+					if favoriteOnly && !ex.Favorite {
+						continue
+					}
+					if selected[ex.ID] || excluded[ex.ID] || (recent[ex.ID] && !ex.Favorite) {
+						continue
+					}
+					if !allowDeprioritized && deprioritized[ex.ID] {
+						continue
+					}
+					if matchesContraindicatedPattern(ex, contraindicatedPatterns) {
+						continue
+					}
+					if trainsRestedPrimary(ex, restMuscles) {
+						continue
+					}
+					selection.Exercises = append(selection.Exercises, pipeline.SelectedExercise{
+						ExerciseID: ex.ID,
+						Rationale:  "deterministic coverage for " + muscle,
+						Phase:      "work",
+					})
+					selected[ex.ID] = true
+					covered[muscle] = true
+					injected[muscle] = ex.ID
+					injectedMuscle = true
+					log.Debug().Str("muscle", muscle).Str("exercise_id", ex.ID).Msg("injected coverage exercise")
+					break
+				}
+				if injectedMuscle {
+					break
+				}
 			}
 		}
 	}

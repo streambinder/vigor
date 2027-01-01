@@ -238,7 +238,11 @@ func checkPhases(in Input, hasWarmup, hasCooldown bool, res *Result) {
 
 // checkFavorites measures favorite retention: the share of work activities
 // that are profile favorites, and flags a single exercise monopolising
-// the session.
+// the session. Cycle 084 adds two declared-denominator metrics:
+// favorite_distinct_share is distinct favorite work exercises over
+// distinct work exercises, and has_favorite is 1 when the session
+// serves at least one favorite, so its run mean is the share of
+// sessions with a favorite. favorite_count is the retained count.
 func checkFavorites(in Input, work []athlete.Activity, res *Result) {
 	favorites := map[string]bool{}
 	for _, id := range in.Profile.FavoriteExercises {
@@ -247,16 +251,24 @@ func checkFavorites(in Input, work []athlete.Activity, res *Result) {
 	retained := 0
 	counts := map[string]int{}
 	maxCount := 0
+	distinctFavorites := map[string]bool{}
 	for _, act := range work {
 		if favorites[act.ExerciseID] {
 			retained++
+			distinctFavorites[act.ExerciseID] = true
 		}
 		counts[act.ExerciseID]++
 		maxCount = max(maxCount, counts[act.ExerciseID])
 	}
+	res.Metrics["favorite_count"] = float64(retained)
+	res.Metrics["has_favorite"] = boolFloat(retained > 0)
 	if len(work) > 0 {
 		res.Metrics["favorite_retention_rate"] = round2(float64(retained) / float64(len(work)))
 		res.Metrics["max_exercise_share"] = round2(float64(maxCount) / float64(len(work)))
+	}
+	if len(counts) > 0 {
+		res.Metrics["favorite_distinct_share"] = round2(
+			float64(len(distinctFavorites)) / float64(len(counts)))
 	}
 	if len(work) >= 4 && float64(maxCount)/float64(len(work)) > 0.5 {
 		res.Anomalies = append(res.Anomalies, "favorite_monopoly: one exercise over half the work")

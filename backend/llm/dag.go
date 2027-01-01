@@ -242,6 +242,11 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		}
 	}
 
+	// favorite soft bias (cycle 084): stamp the profile
+	// favorites on the pool copies before any node or pick
+	// reads them.
+	markFavorites(&req)
+
 	goalIDs := make([]string, len(req.Goals))
 	for i, g := range req.Goals {
 		goalIDs[i] = g.ID

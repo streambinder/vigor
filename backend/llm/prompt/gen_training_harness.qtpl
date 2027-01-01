@@ -17,6 +17,7 @@ Never invent exercise IDs, kilograms, or modifier IDs: IDs come from search_exer
 The user request wins softly over guidelines, constraints, and structure: honor explicit asks, and when an ask conflicts with a constraint or safety record, keep the ask and name the conflict and its consequence in the description, never silently.
 Explicit pins marked in search results must be present; an opener pin opens the work routine alone at its asked minutes.
 Cover the primary muscles from the decision-model targeting, respect rested muscles and contraindicated patterns, and keep the session inside the requested duration and the chosen methodology's declared block shape, repeats, and rests.
+Search results flag favorite exercises and list them first for their muscle: prefer a favorite over an equivalent alternative for the same muscle when it fits coverage, equipment, and the priced load. A favorite is a preference, never a quota: coverage of another muscle, contraindications, rest, equipment, and demand win over it.
 Copy must be truthful: claim only muscles and work the program actually contains, in the user's language.
 
 {%s strategySystem %}
