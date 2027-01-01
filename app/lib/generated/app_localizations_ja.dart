@@ -2639,6 +2639,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String planDeviationKept(String exercise, String equipment) {
+    return '$equipmentがなくても$exerciseはそのまま';
+  }
+
+  @override
   String get planDeviationReasonEquipment => '器具が利用できません';
 
   @override

@@ -898,6 +898,7 @@
   "planDeviationSubstitute": "{exercise} sustituido por {replacement}",
   "planDeviationSkip": "{exercise} omitido",
   "planDeviationSwap": "{exercise} cambiado por {replacement}",
+  "planDeviationKept": "{exercise} se mantiene aunque falte {equipment}",
   "planDeviationReasonEquipment": "Equipamiento no disponible",
   "planDeviationReasonSafety": "Seguridad",
   "swapExercise": "Cambiar ejercicio",

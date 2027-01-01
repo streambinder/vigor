@@ -266,8 +266,8 @@ func TestReadinessMetricsOnly(t *testing.T) {
 			t.Errorf("readiness metrics: %v", res.Metrics)
 		}
 	}
-	if Version != 4 {
-		t.Errorf("oracle version %d, want 4", Version)
+	if Version != 5 {
+		t.Errorf("oracle version %d, want 5", Version)
 	}
 }
 
@@ -311,8 +311,8 @@ func TestEvaluateWorkTypeExemption(t *testing.T) {
 	if hasAnomaly(res, "mixed_work_type") {
 		t.Errorf("exempt work read as mixed: %v", res.Anomalies)
 	}
-	if Version != 4 {
-		t.Errorf("oracle version %d, want 4", Version)
+	if Version != 5 {
+		t.Errorf("oracle version %d, want 5", Version)
 	}
 }
 
@@ -366,7 +366,28 @@ func TestEvaluateExplicitProgramDuration(t *testing.T) {
 	if _, ok := res.Metrics["explicit_duration_ratio"]; ok {
 		t.Errorf("non-explicit session carries explicit ratio: %v", res.Metrics)
 	}
-	if Version != 4 {
-		t.Errorf("oracle version %d, want 4", Version)
+	if Version != 5 {
+		t.Errorf("oracle version %d, want 5", Version)
+	}
+}
+
+// Cycle 083: the explicit class kept despite missing
+// equipment counts as unservable_explicit, never as an
+// unservable anomaly; the same exercise unexempt still flags.
+func TestEvaluateExplicitEquipmentExempt(t *testing.T) {
+	in := goodInput()
+	in.Activities[2].Equipment = []string{"cable"}
+	in.EquipmentExemptExerciseIDs = []string{in.Activities[2].ExerciseID}
+	res := Evaluate(in)
+	if hasAnomaly(res, "unservable_equipment") {
+		t.Errorf("anomalies = %v, want no unservable anomaly", res.Anomalies)
+	}
+	if res.Metrics["unservable_explicit"] != 1 || res.Metrics["unservable_count"] != 0 {
+		t.Errorf("metrics = %v, want unservable_explicit 1, count 0", res.Metrics)
+	}
+	in.EquipmentExemptExerciseIDs = nil
+	res = Evaluate(in)
+	if !hasAnomaly(res, "unservable_equipment") || res.Metrics["unservable_count"] != 1 {
+		t.Errorf("unexempt = %v %v, want the anomaly to stand", res.Anomalies, res.Metrics)
 	}
 }

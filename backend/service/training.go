@@ -267,8 +267,17 @@ func buildPoolTables(work, warmup, cooldown, elementCatalog, pinned []model.Exer
 			if _, known := tables.exerciseModes[ex.ID]; !known {
 				tables.exerciseModes[ex.ID] = ex.Mode
 			}
+			// a pin kept despite missing equipment serves
+			// from the element catalog (cycle 083): it is a
+			// valid served exercise, loadable included, or
+			// validation rejects the session it asked for.
+			allExerciseIDs = append(allExerciseIDs, ex.ID)
+			if ex.Loadable {
+				tables.weightedExerciseIDs[ex.ID] = true
+			}
 		}
 	}
+	tables.validExerciseIDs = util.CanonicalExerciseIDs(allExerciseIDs)
 	for _, pool := range [][]model.Exercise{work, warmup, cooldown, elementCatalog, pinned} {
 		for _, ex := range pool {
 			tables.judgeExercises[ex.ID] = ex

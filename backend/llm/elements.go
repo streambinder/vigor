@@ -23,7 +23,11 @@ import (
 // named exercise becomes a soft pin that survives the Type pool
 // filter, selection, the contraindication filter and the
 // reservation, with every opponent it meets recorded as a
-// conflict. Hard floors stay code: an element whose exercise is
+// conflict. Today's explicit ask wins over equipment (cycle
+// 083): a request-source pin and an explicit program pin stay
+// even when the gym does not declare their equipment, recorded
+// as an equipment conflict the prompt won. Hard floors stay
+// code for the rest: a gym-source element whose exercise is
 // not in the servable pool (equipment absent) substitutes
 // same-pattern work, an unmatched element is recorded with the
 // true reason, and neither ever appears in the session. Placement
@@ -280,6 +284,26 @@ func exclusionBans(element pipeline.ExplicitElement, ex model.Exercise) bool {
 	return false
 }
 
+// missingEquipment names the equipment an exercise needs that
+// the declared list does not carry (cycle 083). An empty
+// declared list is unrestricted: it claims nothing missing.
+func missingEquipment(exercise model.Exercise, declared []string) []string {
+	if len(declared) == 0 {
+		return nil
+	}
+	available := make(map[string]bool, len(declared))
+	for _, id := range declared {
+		available[id] = true
+	}
+	var missing []string
+	for _, id := range exercise.Equipment {
+		if !available[id] {
+			missing = append(missing, id)
+		}
+	}
+	return missing
+}
+
 // resolveElements turns derived elements into soft pins against
 // the servable pool, applying rank and the hard floors. An element
 // the pool cannot serve substitutes same-pattern, same-muscle work
@@ -307,6 +331,28 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 	catalogByID := make(map[string]model.Exercise, len(req.ElementCatalog))
 	for _, ex := range req.ElementCatalog {
 		catalogByID[ex.ID] = ex
+	}
+	if explicitProgram {
+		// the program is literal and immune to equipment
+		// (cycle 083): a pin the gym cannot serve stays, and
+		// the missing equipment bubbles up as a recorded
+		// explicit choice, never a silent serve.
+		seenPin := make(map[string]bool, len(req.PinnedExercises))
+		for _, pin := range req.PinnedExercises {
+			if seenPin[pin.ID] {
+				continue
+			}
+			seenPin[pin.ID] = true
+			if missing := missingEquipment(pin, req.EquipmentIDs); len(missing) > 0 {
+				resolution.conflicts = append(resolution.conflicts, pipeline.ConflictRecord{
+					Element: pin.Name, Kind: "exercise", Source: "request",
+					Rank: 3, Opponent: "equipment", Winner: "prompt",
+					Reason:           "the explicit program prevails over the missing equipment",
+					ExerciseID:       pin.ID,
+					MissingEquipment: missing,
+				})
+			}
+		}
 	}
 	// exclusions first: a higher-rank exclusion bans its exercise,
 	// equipment, pattern or muscle before pins resolve.
@@ -459,6 +505,40 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 			})
 			continue
 		}
+		if chosen == nil && bannedBy == nil && element.Rank >= rankRequest {
+			// today's explicit ask wins over equipment
+			// (cycle 083): a request-source pin the pool
+			// cannot serve for missing equipment pins the
+			// catalog exercise anyway, recorded. A
+			// gym-source standing instruction keeps the
+			// hard floor below. No missing equipment, no
+			// claim: pool absence for another reason keeps
+			// the hard floor and its true reason.
+			for i := range readings {
+				r := &readings[i]
+				if !r.matched || r.exerciseID == "" {
+					continue
+				}
+				catalogExercise, inCatalog := catalogByID[r.exerciseID]
+				if !inCatalog {
+					continue
+				}
+				missing := missingEquipment(catalogExercise, req.EquipmentIDs)
+				if len(missing) == 0 {
+					continue
+				}
+				chosen = r
+				resolution.conflicts = append(resolution.conflicts, pipeline.ConflictRecord{
+					Element: element.Name, Mention: element.Mention,
+					Kind: element.Kind, Source: element.Source,
+					Rank: element.Rank, Opponent: "equipment", Winner: "prompt",
+					Reason:           "today's explicit ask prevails over the missing equipment",
+					ExerciseID:       catalogExercise.ID,
+					MissingEquipment: missing,
+				})
+				break
+			}
+		}
 		if chosen == nil {
 			// hard floor. The reason names only what was checked:
 			// an unmatched mention correlated with nothing in the
@@ -470,6 +550,7 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 			reason := "not in the catalog, blocked by the hard floor"
 			opponent := "catalog"
 			var substitute model.Exercise
+			var missing []string
 			found := false
 			blockedByContraindication := false
 			if anyMatched {
@@ -481,6 +562,7 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 						continue
 					}
 					reason = "not available with this equipment, blocked by the hard floor"
+					missing = missingEquipment(catalogExercise, req.EquipmentIDs)
 					substitute, found, blockedByContraindication = substitutionFor(
 						catalogExercise, req.WorkExercises, pinned, contraindicatedPatterns)
 					break
@@ -495,6 +577,9 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 				Element: element.Name, Kind: element.Kind, Source: element.Source,
 				Rank: element.Rank, Opponent: opponent, Winner: "hard_floor",
 				Reason: reason, ExerciseID: substitute.ID,
+				MissingEquipment: missing,
+				ReplacementID:    substitute.ID,
+				ReplacementName:  substitute.Name,
 			})
 			if found && !pinned[substitute.ID] {
 				pinned[substitute.ID] = true
@@ -508,7 +593,12 @@ func resolveElements(elements []pipeline.ExplicitElement, req TrainingGeneration
 			}
 			continue
 		}
-		exercise := resolution.poolByID[chosen.exerciseID]
+		exercise, inPool := resolution.poolByID[chosen.exerciseID]
+		if !inPool {
+			// a request pin kept despite missing equipment
+			// (cycle 083) pins the catalog exercise.
+			exercise = catalogByID[chosen.exerciseID]
+		}
 		// the readings this element did not choose stay visible
 		// as unchosen alternatives, never as free work: the
 		// element asked for one of them and this slot is taken.
@@ -1245,6 +1335,26 @@ func conflictSentence(record pipeline.ConflictRecord, language string) string {
 			return fmt.Sprintf("%s resta fuori come hai chiesto.", name)
 		}
 		return fmt.Sprintf("%s stays out as you asked.", name)
+	case record.Opponent == "equipment" && record.Winner == "prompt":
+		// kept despite missing equipment (cycle 083): the
+		// explicit choice bubbles up with the missing items
+		// named, attributed to the user's ask.
+		missing := strings.Join(record.MissingEquipment, ", ")
+		if italian {
+			return fmt.Sprintf("Hai chiesto esplicitamente %s: resta anche se manca %s.", name, missing)
+		}
+		return fmt.Sprintf("You explicitly asked for %s: it stays even though %s is missing here.", name, missing)
+	case record.Winner == "hard_floor" && record.Opponent == "equipment" &&
+		len(record.MissingEquipment) > 0 && record.ReplacementName != "":
+		// substituted for missing equipment (cycle 083):
+		// the missing items and the replacement are named,
+		// and the choice is the engine's on the gym
+		// prompt's standing instruction, never today's ask.
+		missing := strings.Join(record.MissingEquipment, ", ")
+		if italian {
+			return fmt.Sprintf("%s non è disponibile qui (manca %s): sostituito con %s, scelta dell'engine su indicazione della palestra.", name, missing, record.ReplacementName)
+		}
+		return fmt.Sprintf("%s is not available here (%s missing): replaced by %s, an engine choice on the gym prompt's standing instruction.", name, missing, record.ReplacementName)
 	case record.Winner == "hard_floor":
 		if italian {
 			return fmt.Sprintf("%s non è disponibile qui.", name)

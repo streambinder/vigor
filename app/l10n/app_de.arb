@@ -898,6 +898,7 @@
   "planDeviationSubstitute": "{exercise} ersetzt durch {replacement}",
   "planDeviationSkip": "{exercise} übersprungen",
   "planDeviationSwap": "{exercise} getauscht gegen {replacement}",
+  "planDeviationKept": "{exercise} bleibt, obwohl {equipment} hier fehlt",
   "planDeviationReasonEquipment": "Gerät nicht verfügbar",
   "planDeviationReasonSafety": "Sicherheit",
   "swapExercise": "Übung tauschen",

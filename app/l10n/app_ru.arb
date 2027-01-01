@@ -898,6 +898,7 @@
   "planDeviationSubstitute": "{exercise} заменено на {replacement}",
   "planDeviationSkip": "{exercise} пропущено",
   "planDeviationSwap": "{exercise} заменено на {replacement}",
+  "planDeviationKept": "{exercise} остаётся, хотя здесь нет {equipment}",
   "planDeviationReasonEquipment": "Оборудование недоступно",
   "planDeviationReasonSafety": "Безопасность",
   "swapExercise": "Заменить упражнение",

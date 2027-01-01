@@ -17,6 +17,8 @@ class PlanDeviation {
   final String reason;
   @JsonKey(name: 'replacement_id')
   final String? replacementId;
+  @JsonKey(name: 'missing_equipment')
+  final List<String>? missingEquipment;
 
   PlanDeviation({
     required this.slotId,
@@ -24,6 +26,7 @@ class PlanDeviation {
     required this.kind,
     required this.reason,
     this.replacementId,
+    this.missingEquipment,
   });
 
   factory PlanDeviation.fromJson(Map<String, dynamic> json) => _$PlanDeviationFromJson(json);

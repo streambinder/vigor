@@ -3,6 +3,7 @@ package service
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
 	"math"
 	"slices"
 	"sort"
@@ -293,6 +294,56 @@ type planResolution struct {
 	accelerated []pipeline.LoadTarget
 }
 
+// planMissingEquipment names the equipment an exercise needs
+// that the declared session gym list does not carry (cycle
+// 083). An empty list is unrestricted: nothing is missing.
+func planMissingEquipment(exercise model.Exercise, declared []string) []string {
+	if len(declared) == 0 {
+		return nil
+	}
+	available := make(map[string]bool, len(declared))
+	for _, id := range declared {
+		available[id] = true
+	}
+	var missing []string
+	for _, id := range exercise.Equipment {
+		if !available[id] {
+			missing = append(missing, id)
+		}
+	}
+	return missing
+}
+
+// planKeptEquipmentLine renders the kept deviations as the
+// deterministic description sentence (cycle 083), Italian or
+// English by profile language, the conflict-sentence pattern.
+func planKeptEquipmentLine(
+	deviations []model.PlanDeviation,
+	catalog map[string]model.Exercise,
+	language string,
+) string {
+	italian := strings.HasPrefix(strings.ToLower(language), "it")
+	var parts []string
+	for _, deviation := range deviations {
+		if deviation.Kind != model.PlanDeviationKept {
+			continue
+		}
+		name := catalog[deviation.ExerciseID].Name
+		if name == "" {
+			name = deviation.ExerciseID
+		}
+		missing := strings.Join(deviation.MissingEquipment, ", ")
+		if italian {
+			parts = append(parts, fmt.Sprintf(
+				"Hai chiesto esplicitamente %s: resta anche se manca %s.", name, missing))
+		} else {
+			parts = append(parts, fmt.Sprintf(
+				"You explicitly asked for %s: it stays even though %s is missing here.", name, missing))
+		}
+	}
+	return strings.Join(parts, " ")
+}
+
 // resolvePlanDay resolves one day template to training
 // routines. Pure extraction over its inputs, so the targeted
 // cells run without a database.
@@ -304,6 +355,7 @@ func resolvePlanDay(
 	bodyweightKg float64,
 	readinessFactor float64,
 	flagged map[string]bool,
+	gymEquipment []string,
 ) planResolution {
 	anchorByExercise := make(map[string]pipeline.LoadAnchor, len(anchors))
 	for _, anchor := range anchors {
@@ -321,7 +373,7 @@ func resolvePlanDay(
 			activity, ok := resolvePlanSlot(
 				slot, catalog, anchorByExercise,
 				anchors, classes, bodyweightKg, readinessFactor,
-				flagged, &res)
+				flagged, gymEquipment, &res)
 			if ok {
 				out.Activities = append(out.Activities, activity)
 			}
@@ -376,6 +428,7 @@ func resolvePlanSlot(
 	bodyweightKg float64,
 	readinessFactor float64,
 	flagged map[string]bool,
+	gymEquipment []string,
 	res *planResolution,
 ) (model.Activity, bool) {
 	type candidate struct {
@@ -442,6 +495,19 @@ func resolvePlanSlot(
 	res.choices = append(res.choices, model.PlanChoice{
 		SlotID: slot.ID, ExerciseID: alt.ExerciseID, Reason: reason,
 	})
+
+	// the plan wins over equipment (cycle 083): a resolved
+	// slot exercise the declared session gym cannot serve
+	// stays, and the missing equipment bubbles up as a kept
+	// deviation. An empty equipment list is unrestricted and
+	// claims nothing.
+	if missing := planMissingEquipment(exercise, gymEquipment); len(missing) > 0 {
+		res.deviations = append(res.deviations, model.PlanDeviation{
+			SlotID: slot.ID, ExerciseID: alt.ExerciseID,
+			Kind: model.PlanDeviationKept, Reason: "equipment",
+			MissingEquipment: missing,
+		})
+	}
 
 	weight := planLoad(alt, exercise, anchorByExercise, anchors,
 		classes, catalog, bodyweightKg)
@@ -649,8 +715,12 @@ func GeneratePlanTraining(
 		classes = nil
 	}
 
+	var gymEquipment []string
+	if gym != nil {
+		gymEquipment = gym.Equipment
+	}
 	res := resolvePlanDay(day, catalog, anchors,
-		classes, profile.Weight, planReadinessFactor(readinessScore), flagged)
+		classes, profile.Weight, planReadinessFactor(readinessScore), flagged, gymEquipment)
 	if len(res.routines) == 0 {
 		return nil, nil, ErrPlanDayNotFound
 	}
@@ -660,9 +730,13 @@ func GeneratePlanTraining(
 		name = plan.Name + " — " + day.Label
 	}
 	snapshot := day
+	description := name
+	if line := planKeptEquipmentLine(res.deviations, catalog, profile.Language); line != "" {
+		description = name + ". " + line
+	}
 	training := &model.Training{
 		Name:           name,
-		Description:    name,
+		Description:    description,
 		Methodology:    "plan",
 		Routines:       res.routines,
 		Muscles:        res.muscles,

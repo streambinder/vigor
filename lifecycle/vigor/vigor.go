@@ -661,20 +661,21 @@ func (r *Real) served(training *model.Training) (engine.Served, error) {
 	replay.User = model.User{}
 	replay.Gym = nil
 	replay.Parent = nil
-	exemptIDs, explicitProgram := selectionRecord(training)
+	exemptIDs, explicitProgram, equipmentExemptIDs := selectionRecord(training)
 	ratio, targetCount, explicitCount := targetServed(training, activities)
 	freshModifier, acceleratedIDs := acceleratedTargets(training, activities)
 	return engine.Served{
 		TrainingID: training.ID.String(), Training: &replay,
 		Activities: activities, TrajectoryRef: ref,
-		TypeExemptExerciseIDs:  exemptIDs,
-		ExplicitProgram:        explicitProgram,
-		TargetServedRatio:      ratio,
-		TargetCount:            targetCount,
-		ExplicitTargetCount:    explicitCount,
-		FreshModifier:          freshModifier,
-		AcceleratedCount:       len(acceleratedIDs),
-		AcceleratedExerciseIDs: acceleratedIDs,
+		TypeExemptExerciseIDs:      exemptIDs,
+		ExplicitProgram:            explicitProgram,
+		EquipmentExemptExerciseIDs: equipmentExemptIDs,
+		TargetServedRatio:          ratio,
+		TargetCount:                targetCount,
+		ExplicitTargetCount:        explicitCount,
+		FreshModifier:              freshModifier,
+		AcceleratedCount:           len(acceleratedIDs),
+		AcceleratedExerciseIDs:     acceleratedIDs,
 	}, nil
 }
 
@@ -762,9 +763,17 @@ func targetServed(
 // the profile, and the flag from the duration band. An absent
 // or unparsable step contributes none and not explicit,
 // matching the backend step readers.
-func selectionRecord(training *model.Training) ([]string, bool) {
+func selectionRecord(training *model.Training) ([]string, bool, []string) {
+	equipmentExempt := map[string]bool{}
+	// plan kept deviations are the plan bubble-up record
+	// (cycle 083): the slot stayed despite missing equipment.
+	for _, deviation := range training.PlanDeviations.Data() {
+		if deviation.Kind == model.PlanDeviationKept && deviation.ExerciseID != "" {
+			equipmentExempt[deviation.ExerciseID] = true
+		}
+	}
 	if training.Trajectory == nil {
-		return nil, false
+		return nil, false, sortedKeys(equipmentExempt)
 	}
 	exempt := map[string]bool{}
 	explicitProgram := false
@@ -787,6 +796,12 @@ func selectionRecord(training *model.Training) ([]string, bool) {
 				conflict.ExerciseID != "" {
 				exempt[conflict.ExerciseID] = true
 			}
+			// a kept explicit exercise records the equipment
+			// conflict the prompt won (cycle 083).
+			if conflict.Opponent == "equipment" && conflict.Winner == "prompt" &&
+				conflict.ExerciseID != "" {
+				equipmentExempt[conflict.ExerciseID] = true
+			}
 		}
 		for _, survival := range selection.Survivals {
 			if survival.Kind == "appended" && survival.ExerciseID != "" {
@@ -797,12 +812,16 @@ func selectionRecord(training *model.Training) ([]string, bool) {
 			explicitProgram = true
 		}
 	}
-	ids := make([]string, 0, len(exempt))
-	for id := range exempt {
+	return sortedKeys(exempt), explicitProgram, sortedKeys(equipmentExempt)
+}
+
+func sortedKeys(set map[string]bool) []string {
+	ids := make([]string, 0, len(set))
+	for id := range set {
 		ids = append(ids, id)
 	}
 	sort.Strings(ids)
-	return ids, explicitProgram
+	return ids
 }
 
 // classes loads the declared load classes from the knowledge

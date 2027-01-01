@@ -94,6 +94,10 @@ type PlanDeviation struct {
 	Kind          string `json:"kind"`
 	Reason        string `json:"reason"`
 	ReplacementID string `json:"replacement_id,omitempty"`
+	// MissingEquipment names the session gym equipment a
+	// kept slot exercise needs and the gym does not declare
+	// (cycle 083). Additive, kept kind only.
+	MissingEquipment []string `json:"missing_equipment,omitempty"`
 }
 
 // PlanPostpone is the very-low-readiness outcome: no
@@ -109,6 +113,10 @@ const (
 	PlanDeviationSubstitute = "substitute"
 	PlanDeviationSkip       = "skip"
 	PlanDeviationSwap       = "swap"
+	// PlanDeviationKept is a slot exercise kept despite
+	// missing session gym equipment (cycle 083): the plan
+	// wins, the absence bubbles up, the slot is unchanged.
+	PlanDeviationKept = "kept"
 )
 
 // PlanChoice declares why the generator chose one

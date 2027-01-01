@@ -898,6 +898,7 @@
   "planDeviationSubstitute": "{exercise}을(를) {replacement}(으)로 교체",
   "planDeviationSkip": "{exercise} 건너뜀",
   "planDeviationSwap": "{exercise}을(를) {replacement}(으)로 교체",
+  "planDeviationKept": "{equipment}이(가) 없어도 {exercise} 유지",
   "planDeviationReasonEquipment": "기구 사용 불가",
   "planDeviationReasonSafety": "안전",
   "swapExercise": "운동 교체",

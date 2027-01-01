@@ -2641,6 +2641,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String planDeviationKept(String exercise, String equipment) {
+    return '$equipment이(가) 없어도 $exercise 유지';
+  }
+
+  @override
   String get planDeviationReasonEquipment => '기구 사용 불가';
 
   @override
