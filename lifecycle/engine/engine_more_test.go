@@ -174,3 +174,58 @@ func TestBudgetEventClasses(t *testing.T) {
 	}
 	_ = athlete.NewState(profile)
 }
+
+// acceleratedAdapter reports a fresh bonus on the first work
+// activity (cycle 082), so the engine records the fresh
+// modifier and the blocked-acceleration assert.
+type acceleratedAdapter struct{ vigor.Fake }
+
+func (a *acceleratedAdapter) Generate(req engine.GenerateRequest) (engine.Served, error) {
+	served, err := a.Fake.Generate(req)
+	if err != nil {
+		return served, err
+	}
+	for _, activity := range served.Activities {
+		if activity.Phase == "work" {
+			served.AcceleratedExerciseIDs = []string{activity.ExerciseID}
+			break
+		}
+	}
+	served.FreshModifier = 1.05
+	served.AcceleratedCount = len(served.AcceleratedExerciseIDs)
+	return served, nil
+}
+
+func TestRunFreshModifierMetrics(t *testing.T) {
+	profile, _ := profiles.ByID("plan-user")
+	plan := actor.WeekPlan{Days: []actor.DayIntention{
+		{Action: "train", DurationMin: 50, Prompt: "fresh day"},
+		{Action: "rest"},
+		{Action: "rest"},
+		{Action: "rest"},
+		{Action: "rest"},
+		{Action: "rest"},
+		{Action: "rest"},
+	}}
+	out := filepath.Join(t.TempDir(), "run")
+	if _, err := engine.Run(context.Background(), engine.Config{
+		Profile: profile, Length: "1w", Seed: 9,
+		Start: time.Date(2027, 1, 4, 0, 0, 0, 0, time.UTC),
+		Actor: scriptedActor{plan}, Adapter: &acceleratedAdapter{},
+		OutDir: out,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	sessions, err := os.ReadFile(filepath.Join(out, "sessions.jsonl"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{
+		`"fresh_modifier":1.05`, `"accelerated_count":1`,
+		`"accelerated_blocked_count":0`,
+	} {
+		if !strings.Contains(string(sessions), want) {
+			t.Errorf("sessions evidence misses %s", want)
+		}
+	}
+}

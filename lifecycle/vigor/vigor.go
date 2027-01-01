@@ -663,15 +663,57 @@ func (r *Real) served(training *model.Training) (engine.Served, error) {
 	replay.Parent = nil
 	exemptIDs, explicitProgram := selectionRecord(training)
 	ratio, targetCount, explicitCount := targetServed(training, activities)
+	freshModifier, acceleratedIDs := acceleratedTargets(training, activities)
 	return engine.Served{
 		TrainingID: training.ID.String(), Training: &replay,
 		Activities: activities, TrajectoryRef: ref,
-		TypeExemptExerciseIDs: exemptIDs,
-		ExplicitProgram:       explicitProgram,
-		TargetServedRatio:     ratio,
-		TargetCount:           targetCount,
-		ExplicitTargetCount:   explicitCount,
+		TypeExemptExerciseIDs:  exemptIDs,
+		ExplicitProgram:        explicitProgram,
+		TargetServedRatio:      ratio,
+		TargetCount:            targetCount,
+		ExplicitTargetCount:    explicitCount,
+		FreshModifier:          freshModifier,
+		AcceleratedCount:       len(acceleratedIDs),
+		AcceleratedExerciseIDs: acceleratedIDs,
 	}, nil
+}
+
+// acceleratedTargets reads the readiness-accelerated targets
+// the load step recorded (cycle 082): the largest
+// served-to-target ratio among them, the fresh modifier the
+// demand gain is judged on, and their exercise IDs. An
+// absent step contributes none.
+func acceleratedTargets(
+	training *model.Training,
+	activities []athlete.Activity,
+) (float64, []string) {
+	if training.Trajectory == nil {
+		return 0, nil
+	}
+	served := make(map[string]float64)
+	for _, activity := range activities {
+		if activity.Phase == "work" && activity.WeightKG > served[activity.ExerciseID] {
+			served[activity.ExerciseID] = activity.WeightKG
+		}
+	}
+	modifier := 0.0
+	var ids []string
+	for _, target := range llm.LoadTargetsFromSteps(training.Trajectory.Steps) {
+		if target.ScalingReason != "readiness acceleration" ||
+			target.WeightKg <= 0 {
+			continue
+		}
+		weight, programmed := served[target.ExerciseID]
+		if !programmed || weight <= target.WeightKg {
+			continue
+		}
+		ids = append(ids, target.ExerciseID)
+		if ratio := weight / target.WeightKg; ratio > modifier {
+			modifier = ratio
+		}
+	}
+	sort.Strings(ids)
+	return modifier, ids
 }
 
 // targetServed measures the served weight against the priced

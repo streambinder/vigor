@@ -658,8 +658,11 @@ func progressionCeilingNote(
 // weight (cycle 085): the weight before the brake and the
 // brake reason, so the next anchor reads the capacity the
 // brake hid instead of ratcheting down to the braked serve.
-// Reasons name candidate brakes per exercise; only an actual
-// cut below the target annotates.
+// A readiness-accelerated serve above its target annotates
+// the same way (cycle 082): the pre-bonus weight, so the
+// bonus does not compound into permanent capacity. Reasons
+// name candidate mechanisms per exercise; only an actual
+// move across the target annotates.
 func annotateScaledTargets(
 	targets []pipeline.LoadTarget,
 	load pipeline.LoadProgramming,
@@ -683,7 +686,13 @@ func annotateScaledTargets(
 		reason := reasons[annotated[i].ExerciseID]
 		weight, programmed := served[annotated[i].ExerciseID]
 		if reason == "" || !programmed || annotated[i].WeightKg <= 0 ||
-			weight <= 0 || weight >= annotated[i].WeightKg-0.01 {
+			weight <= 0 {
+			continue
+		}
+		cut := weight < annotated[i].WeightKg-0.01
+		bonus := reason == readinessAccelerationReason &&
+			weight > annotated[i].WeightKg+0.01
+		if !cut && !bonus {
 			continue
 		}
 		annotated[i].PreScalingWeightKg = annotated[i].WeightKg
@@ -692,14 +701,18 @@ func annotateScaledTargets(
 	return annotated
 }
 
-// scalingReasons builds the candidate brake reason per
+// scalingReasons builds the candidate scaling reason per
 // exercise from the scaling sets finalization applied: one
 // mechanism owns an exercise, in application order, and
 // readiness candidates every target no earlier brake owned.
+// An accelerated exercise carries the acceleration reason
+// instead (cycle 082); the two readiness directions never
+// share a session.
 func scalingReasons(
 	targets []pipeline.LoadTarget,
 	deloaded, cautiousScaled, loadCautiousScaled, skipScaling map[string]bool,
 	readinessApplied bool,
+	accelerated map[string]bool,
 ) map[string]string {
 	reasons := make(map[string]string)
 	for id := range deloaded {
@@ -711,7 +724,10 @@ func scalingReasons(
 	for id := range loadCautiousScaled {
 		reasons[id] = "recent-load caution"
 	}
-	if readinessApplied {
+	for id := range accelerated {
+		reasons[id] = readinessAccelerationReason
+	}
+	if readinessApplied && len(accelerated) == 0 {
 		for _, target := range targets {
 			if _, owned := reasons[target.ExerciseID]; !owned &&
 				!skipScaling[target.ExerciseID] {

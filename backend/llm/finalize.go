@@ -676,8 +676,11 @@ func (env *harnessEnv) finalizeDraft(draft harnessDraft) (*finalizedDraft, error
 		skipScaling[id] = true
 	}
 	var readinessApplied bool
-	loadResult, readinessDetail, readinessApplied = applyReadinessScaling(
-		loadResult, healthResult, skipScaling,
+	var accelerated map[string]bool
+	loadResult, readinessDetail, readinessApplied, accelerated = applyReadiness(
+		loadResult, healthResult, req.HealthSnapshot, feedback,
+		skipScaling, loadTargets, req.LoadClasses,
+		workByID, effectivePatterns,
 		resolvedMethodology.GetWork().RestStepSeconds)
 	if !readinessApplied {
 		readinessDetail = ""
@@ -791,7 +794,8 @@ func (env *harnessEnv) finalizeDraft(draft harnessDraft) (*finalizedDraft, error
 	// and brake, so the next anchor does not ratchet down.
 	loadTargets = annotateScaledTargets(loadTargets, loadResult,
 		scalingReasons(loadTargets, deloaded, cautiousScaled,
-			loadCautiousScaled, skipScaling, readinessApplied))
+			loadCautiousScaled, skipScaling, readinessApplied,
+			accelerated))
 	loadResult.LoadTargets = loadTargets
 
 	return &finalizedDraft{

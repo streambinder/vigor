@@ -90,6 +90,77 @@ func TestResolvePlanDayReadinessScalesLoadOnly(t *testing.T) {
 	}
 }
 
+// Cycle 082: a fresh plan score scales load by 1.05 with
+// sets and reps unchanged, never above a prescribed dose,
+// and records the accelerated provenance.
+func TestResolvePlanDayFreshAcceleration(t *testing.T) {
+	anchors := []pipeline.LoadAnchor{
+		{ExerciseID: "bench-press", Performed: true, LastWeight: 60, LastReps: 8},
+	}
+	res := resolvePlanDay(planTestDay(), planTestCatalog(),
+		anchors, nil, 80, planFreshFactor, nil)
+	block := res.routines[0].Blocks[0]
+	activity := block.Activities[0]
+	// prescribed 60kg is the ceiling: the bonus cannot pass it
+	if activity.WeightKg != 60 || len(res.accelerated) != 0 {
+		t.Fatalf("fresh over prescribed dose: %+v accelerated %v",
+			activity, res.accelerated)
+	}
+	if block.Repeats != 4 || activity.Reps != 8 {
+		t.Fatalf("fresh changed sets or reps: %+v", block)
+	}
+	// without a prescribed dose the anchored load pushes
+	day := planTestDay()
+	day.Work[0].Blocks[0].Slots[0].Alternatives[0].WeightKg = nil
+	classes := []model.LoadClass{{
+		ID: "large", Mechanic: "compound",
+		PrimaryMuscles: []string{"chest"},
+		StepPercentMin: 5, StepPercentMax: 7.5,
+		DecreasePercent: 10, BodyweightFraction: 0.35,
+		PriorFraction: 0.8, RoundingKg: 0.5,
+	}}
+	res = resolvePlanDay(day, planTestCatalog(),
+		anchors, classes, 80, planFreshFactor, nil)
+	activity = res.routines[0].Blocks[0].Activities[0]
+	if activity.WeightKg != 63 {
+		t.Fatalf("fresh anchored load = %v, want 63", activity.WeightKg)
+	}
+	if len(res.accelerated) != 1 ||
+		res.accelerated[0].PreScalingWeightKg != 60 ||
+		res.accelerated[0].ScalingReason != "readiness acceleration" {
+		t.Fatalf("accelerated provenance = %+v", res.accelerated)
+	}
+	if res.routines[0].Blocks[0].Repeats != 4 || activity.Reps != 8 {
+		t.Fatal("fresh changed sets or reps")
+	}
+	// the class minimum step caps below the fresh factor,
+	// and rounding never crosses the cap
+	classes[0].StepPercentMin = 2.5
+	res = resolvePlanDay(day, planTestCatalog(),
+		anchors, classes, 80, planFreshFactor, nil)
+	if got := res.routines[0].Blocks[0].Activities[0].WeightKg; got != 61.5 {
+		t.Fatalf("class-capped fresh load = %v, want 61.5", got)
+	}
+	classes[0].StepPercentMin = 5
+	light := []pipeline.LoadAnchor{
+		{ExerciseID: "bench-press", Performed: true, LastWeight: 29, LastReps: 8},
+	}
+	res = resolvePlanDay(day, planTestCatalog(),
+		light, classes, 80, planFreshFactor, nil)
+	if got := res.routines[0].Blocks[0].Activities[0].WeightKg; got != 30 {
+		t.Fatalf("rounding-capped fresh load = %v, want 30", got)
+	}
+	// provenance step records the accelerated targets only
+	if planAccelerationTrajectory(nil) != nil {
+		t.Fatal("empty acceleration recorded a trajectory")
+	}
+	trajectory := planAccelerationTrajectory(res.accelerated)
+	if trajectory == nil || len(trajectory.Steps) != 1 ||
+		trajectory.Steps[0].Step != string(pipeline.StepProgramLoad) {
+		t.Fatalf("acceleration trajectory = %+v", trajectory)
+	}
+}
+
 func TestResolvePlanDaySafetySubstitutionAndSkip(t *testing.T) {
 	day := planTestDay()
 	day.Work[0].Blocks[0].Slots[0].Alternatives = day.Work[0].Blocks[0].Slots[0].Alternatives[:1]
@@ -127,7 +198,8 @@ func TestPlanReadinessFactorAndDefaultRest(t *testing.T) {
 		t.Fatal("no score must not scale")
 	}
 	for score, want := range map[int]float64{
-		90: 1, 60: planModerateFactor, 40: planCautiousFactor,
+		90: planFreshFactor, 85: planFreshFactor, 84: 1, 70: 1,
+		60: planModerateFactor, 40: planCautiousFactor,
 	} {
 		if got := planReadinessFactor(&score); got != want {
 			t.Fatalf("score %d factor %v want %v", score, got, want)

@@ -824,6 +824,211 @@ func applyReadinessScaling(
 	return load, detail, true
 }
 
+// Readiness acceleration (cycle 082): when the user is
+// fresh, the load pushes instead of only braking. The
+// rubric scores fully recovered at 0 and the absence of
+// negative signals also lands near 0, so the score alone
+// never accelerates: the gate requires positive evidence.
+const (
+	// freshGateScore bounds the recovery score that can
+	// accelerate; the gradient runs from factor 1 at the
+	// gate to freshMaxFactor at score 0.
+	freshGateScore = 0.25
+	freshMaxFactor = 1.05
+	// freshMinSignals is the positive-evidence count the
+	// gate requires beside the score.
+	freshMinSignals = 2
+	// readinessAccelerationReason is the scaling provenance
+	// an accelerated serve records on its load target.
+	readinessAccelerationReason = "readiness acceleration"
+)
+
+// freshReadinessFactor judges the fresh gate (cycle 082):
+// a present snapshot with a reported metric, a recovery
+// score at most the gate, and at least two positive
+// signals — sleep at or above baseline, HRV z-score at or
+// above 0, resting heart rate at or below baseline, no
+// moderate or hard load in the last 48 hours. It returns
+// the intensity factor, linear from 1 at the gate score to
+// the maximum at score 0, and the signal count. A failed
+// gate returns factor 1: absent data invents no bonus.
+func freshReadinessFactor(
+	health pipeline.HealthAssessment,
+	snapshot *model.HealthSnapshot,
+	loadState model.LoadState,
+) (float64, int) {
+	if snapshot == nil || !snapshot.HasRecoverySignal() ||
+		health.RecoveryScore == nil ||
+		*health.RecoveryScore > freshGateScore {
+		return 1, 0
+	}
+	signals := 0
+	if snapshot.SleepPresent && snapshot.SleepBaseline > 0 &&
+		snapshot.SleepHours >= snapshot.SleepBaseline {
+		signals++
+	}
+	if snapshot.HRVPresent && snapshot.HRVHasZScore &&
+		snapshot.HRVZScore >= 0 {
+		signals++
+	}
+	if snapshot.RHRPresent && snapshot.RHRBaseline > 0 &&
+		float64(snapshot.RestingHR) <= snapshot.RHRBaseline {
+		signals++
+	}
+	if !recentModerateLoad(loadState) {
+		signals++
+	}
+	if signals < freshMinSignals {
+		return 1, signals
+	}
+	score := max(*health.RecoveryScore, 0)
+	factor := 1 + (freshMaxFactor-1)*(freshGateScore-score)/freshGateScore
+	return factor, signals
+}
+
+// recentModerateLoad reports a moderate or hard load inside
+// 48 hours: a session whose fractional sets on any group
+// reach the moderate tier threshold. The tier classification
+// caps a barely-challenged session at moderate, never below
+// it at that dose, so the dose alone decides here.
+func recentModerateLoad(loadState model.LoadState) bool {
+	for _, session := range loadState.Sessions {
+		if session.HoursAgo >= model.LoadRestWindowHours {
+			continue
+		}
+		for _, sets := range session.FractionalSets {
+			if sets >= model.LoadModerateSets {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// applyReadiness is the one readiness step of finalization
+// (cycle 082): a passed fresh gate accelerates eligible
+// priced work, load only, volume unchanged, replacing the
+// small volume brake the rubric table applies at low
+// scores; otherwise the brake scaling stands as before. It
+// returns the reason detail, whether any weight moved, and
+// the accelerated exercise IDs for scaling provenance.
+func applyReadiness(
+	load pipeline.LoadProgramming,
+	health pipeline.HealthAssessment,
+	snapshot *model.HealthSnapshot,
+	feedback muscleFeedback,
+	skip map[string]bool,
+	targets []pipeline.LoadTarget,
+	classes []model.LoadClass,
+	poolByID map[string]model.Exercise,
+	patterns []string,
+	restStepSeconds int,
+) (pipeline.LoadProgramming, string, bool, map[string]bool) {
+	factor, _ := freshReadinessFactor(health, snapshot, feedback.loadState)
+	if factor > 1 {
+		return applyReadinessAcceleration(load, factor, feedback,
+			skip, targets, classes, poolByID, patterns)
+	}
+	scaled, detail, applied := applyReadinessScaling(
+		load, health, skip, restStepSeconds)
+	return scaled, detail, applied, nil
+}
+
+// applyReadinessAcceleration raises the load of eligible
+// priced work by the fresh factor (cycle 082), capped at
+// +5 percent and at the load class minimum step, rounded
+// to the class rounding unit without crossing the cap.
+// Sets, reps, and duration never move. An exercise a brake
+// owns, the opener pin, a contraindicated pattern, a
+// primary muscle under still-sore, joint pain, or
+// recent-load caution, and an explicit stated dose never
+// accelerate: the stated kilograms are a ceiling. A serve
+// already above its priced target never accelerates. It
+// reports the reason detail, whether any weight moved, and
+// the accelerated IDs: no move, no reason, no claim.
+func applyReadinessAcceleration(
+	load pipeline.LoadProgramming,
+	factor float64,
+	feedback muscleFeedback,
+	skip map[string]bool,
+	targets []pipeline.LoadTarget,
+	classes []model.LoadClass,
+	poolByID map[string]model.Exercise,
+	patterns []string,
+) (pipeline.LoadProgramming, string, bool, map[string]bool) {
+	accelerated := make(map[string]bool)
+	targetByID := make(map[string]pipeline.LoadTarget, len(targets))
+	for _, target := range targets {
+		targetByID[target.ExerciseID] = target
+	}
+	classByID := make(map[string]model.LoadClass, len(classes))
+	for _, class := range classes {
+		classByID[class.ID] = class
+	}
+	blocked := make(map[string]bool)
+	for _, muscle := range feedback.stillSore {
+		blocked[muscle] = true
+	}
+	for _, muscle := range feedback.jointPain {
+		blocked[muscle] = true
+	}
+	for _, muscle := range feedback.loadCautious {
+		blocked[muscle] = true
+	}
+	maxRatio := 1.0
+	for i := range load.Routines {
+		if load.Routines[i].Type != "work" {
+			continue
+		}
+		for j := range load.Routines[i].Blocks {
+			for k := range load.Routines[i].Blocks[j].Activities {
+				activity := &load.Routines[i].Blocks[j].Activities[k]
+				if skip[activity.ExerciseID] || activity.WeightKg <= 0 {
+					continue
+				}
+				target, priced := targetByID[activity.ExerciseID]
+				if !priced || target.WeightKg <= 0 ||
+					target.Kind == "explicit" ||
+					activity.WeightKg > target.WeightKg+0.01 {
+					continue
+				}
+				ex, known := poolByID[activity.ExerciseID]
+				if !known || matchesContraindicatedPattern(ex, patterns) ||
+					trainsRestedPrimary(ex, blocked) {
+					continue
+				}
+				capFactor := min(factor, freshMaxFactor)
+				rounding := 0.5
+				if class, matched := classByID[target.ClassID]; matched {
+					capFactor = min(capFactor, 1+class.StepPercentMin/100)
+					if class.RoundingKg > 0 {
+						rounding = class.RoundingKg
+					}
+				}
+				desired := roundLoad(activity.WeightKg*capFactor, rounding)
+				if desired > activity.WeightKg*capFactor+0.01 {
+					desired = math.Floor(
+						activity.WeightKg*capFactor/rounding) * rounding
+					desired = math.Round(desired*1000) / 1000
+				}
+				if desired <= activity.WeightKg+0.01 {
+					continue
+				}
+				maxRatio = max(maxRatio, desired/activity.WeightKg)
+				activity.WeightKg = desired
+				accelerated[activity.ExerciseID] = true
+			}
+		}
+	}
+	if len(accelerated) == 0 {
+		return load, "", false, accelerated
+	}
+	detail := fmt.Sprintf(
+		"load accelerated for fresh recovery: intensity at %.0f%% "+
+			"on eligible work, volume unchanged", maxRatio*100)
+	return load, detail, true, accelerated
+}
+
 // loadPrimaryMuscles returns the muscle groups the programmed
 // work load trains as primary.
 func loadPrimaryMuscles(load pipeline.LoadProgramming, poolByID map[string]model.Exercise) map[string]bool {
