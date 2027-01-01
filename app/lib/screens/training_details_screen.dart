@@ -27,7 +27,7 @@ import '../timer/workout_timer_notifier.dart';
 import '../utils/knowledge_labels.dart';
 import '../utils/workout_summary.dart';
 import '../widgets/adaptive/adaptive.dart';
-import '../widgets/exercise_catalog_picker.dart';
+import '../widgets/activity_edit_modal.dart';
 import '../widgets/exercise_thumbnail.dart';
 import '../widgets/marquee_text.dart';
 import '../widgets/user_select_dialog.dart';
@@ -53,7 +53,6 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
   Training? _childTraining;
   TrainingFeedback? _userFeedback;
   Map<String, dynamic>? _healthSessionData;
-  final Set<String> _shufflingActivityIds = {};
   final Map<String, String> _planExerciseNames = {};
 
   // catalog records by ID, for the muscles and equipment of an
@@ -84,7 +83,8 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
     _loadStackRelatives();
     if (_training.completedAt != null) _loadUserFeedback();
     if (_training.hasHealthSession) _loadHealthSession();
-    if ((_training.planDeviations ?? const []).isNotEmpty) {
+    if ((_training.planDeviations ?? const []).isNotEmpty ||
+        _overrideDraft.actuals.values.any((a) => a.exerciseId != null)) {
       _loadPlanExerciseNames();
     }
   }
@@ -246,106 +246,74 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
     _persistOverrideDraft();
   }
 
-  /// edit the performed values of one activity during the
-  /// workout: the draft prefills feedback, the proposal stands
-  Future<void> _editOverride(Activity activity) async {
-    final l10n = AppLocalizations.of(context);
+  /// the proposed exercise as a catalog item, from the
+  /// detail snapshot the activity carries
+  ExerciseCatalogItem _proposedItem(Activity activity) {
+    final catalogItem = _catalogById[activity.exerciseId];
+    if (catalogItem != null) return catalogItem;
+    final exercise = _parseExercise(activity.detail);
+    return ExerciseCatalogItem(
+      id: activity.exerciseId,
+      name: activity.name,
+      equipment: exercise?.equipment ?? const [],
+      primaryMuscles: exercise?.primaryMuscles ?? const [],
+      mode: exercise?.mode ?? '',
+      type: exercise?.type ?? '',
+      loadable: exercise?.loadable,
+    );
+  }
+
+  /// the performed exercise of a swapped draft entry: the
+  /// catalog record when loaded, else the stored snapshot
+  ExerciseCatalogItem? _performedItem(Activity activity) {
     final actual = _overrideDraft.actualFor(activity.id);
-    final repsController = TextEditingController(
-      text: '${actual?.reps ?? activity.reps}',
-    );
-    final durationController = TextEditingController(
-      text: '${actual?.duration ?? activity.duration}',
-    );
-    final weightController = TextEditingController(
-      text: formatWeightForField(actual?.weightKg ?? activity.weightKg),
-    );
-    final proposed = formatDose(
-      reps: activity.reps,
-      duration: activity.duration,
-      weightKg: activity.weightKg,
-    );
-    final saved = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(l10n.overrideValues),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(activity.name),
-            if (proposed.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: 4, bottom: 12),
-                child: Text(
-                  l10n.proposedDose(proposed),
-                  style: Theme.of(dialogContext).textTheme.bodySmall,
-                ),
-              ),
-            if (activity.reps > 0)
-              TextField(
-                key: const ValueKey('override-reps'),
-                controller: repsController,
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(labelText: l10n.repsLabel),
-              ),
-            if (activity.duration > 0)
-              TextField(
-                key: const ValueKey('override-duration'),
-                controller: durationController,
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  labelText: l10n.durationSecondsLabel,
-                ),
-              ),
-            if (activity.weightKg > 0)
-              TextField(
-                key: const ValueKey('override-weight'),
-                controller: weightController,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                decoration: InputDecoration(labelText: l10n.weightKg),
-              ),
-          ],
-        ),
-        actions: [
-          if (_overrideDraft.isOverridden(activity.id))
-            TextButton(
-              onPressed: () {
-                setState(() => _overrideDraft.revert(activity.id));
-                _persistOverrideDraft();
-                Navigator.of(dialogContext).pop(false);
-              },
-              child: Text(l10n.revertOverride),
-            ),
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(l10n.cancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(l10n.saveChanges),
-          ),
-        ],
-      ),
-    );
-    if (saved == true && mounted) {
-      setState(() {
-        _overrideDraft.set(
-          activity,
-          reps: int.tryParse(repsController.text.trim()),
-          duration: int.tryParse(durationController.text.trim()),
-          weightKg: double.tryParse(
-            weightController.text.trim().replaceAll(',', '.'),
-          ),
-        );
-      });
-      _persistOverrideDraft();
+    if (actual == null || !actual.isSwapped(activity.exerciseId)) {
+      return null;
     }
-    repsController.dispose();
-    durationController.dispose();
-    weightController.dispose();
+    return _catalogById[actual.exerciseId] ??
+        ExerciseCatalogItem(
+          id: actual.exerciseId!,
+          name: actual.name ?? actual.exerciseId!,
+          equipment: const [],
+          primaryMuscles: const [],
+          mode: actual.reps == null && actual.duration != null ? 'duration' : 'reps',
+          type: '',
+          loadable: actual.weightKg != null,
+        );
+  }
+
+  /// edit one activity during the workout (cycle 080): dose,
+  /// rest, random alternative, and catalog selection in one
+  /// modal, recorded as an override draft entry the user can
+  /// revert; the proposal stands
+  Future<void> _editActivity(Activity activity) async {
+    final result = await showActivityEditModal(
+      context,
+      activity: activity,
+      proposed: _proposedItem(activity),
+      actual: _overrideDraft.actualFor(activity.id),
+      performed: _performedItem(activity),
+      onRandom: (excludeExerciseId) async {
+        final response = await context.read<ServiceLocator>().trainingService.randomAlternative(
+              activity.id,
+              excludeExerciseId: excludeExerciseId,
+            );
+        return response.isSuccess ? response.data : null;
+      },
+    );
+    if (result == null || !mounted) return;
+    setState(() {
+      _catalogById[result.performed.id] = result.performed;
+      _overrideDraft.set(
+        activity,
+        reps: result.reps,
+        duration: result.duration,
+        weightKg: result.weightKg,
+        rest: result.rest,
+        performed: result.performed,
+      );
+    });
+    _persistOverrideDraft();
   }
 
   /// fetch linked health exercise session data (HR samples, avg/max HR, zones)
@@ -1058,78 +1026,6 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
         ),
       ),
     );
-  }
-
-  Future<void> _shuffleActivity(Activity activity) async {
-    if (_shufflingActivityIds.contains(activity.id)) return;
-    final l10n = AppLocalizations.of(context);
-    setState(() => _shufflingActivityIds.add(activity.id));
-    final response = await context.read<ServiceLocator>().trainingService.shuffleActivity(activity.id);
-
-    if (!mounted) return;
-
-    if (response.isSuccess && response.data != null) {
-      final newActivity = response.data!;
-      for (final routine in _training.routines) {
-        for (final block in routine.blocks) {
-          final idx = block.activities.indexWhere((a) => a.id == activity.id);
-          if (idx >= 0) {
-            block.activities[idx] = newActivity;
-            setState(() => _shufflingActivityIds.remove(activity.id));
-            AdaptiveNotification.show(context: context, message: l10n.exerciseShuffled);
-            return;
-          }
-        }
-      }
-      setState(() => _shufflingActivityIds.remove(activity.id));
-    } else {
-      setState(() => _shufflingActivityIds.remove(activity.id));
-      AdaptiveNotification.showError(context: context, message: l10n.failedToShuffleExercise, rawError: response.error);
-    }
-  }
-
-  /// deliberate catalog swap beside the random shuffle (cycle
-  /// 045): the proposal changes before completion, and the
-  /// override draft for the replaced proposal clears
-  Future<void> _swapActivity(Activity activity) async {
-    if (_shufflingActivityIds.contains(activity.id)) return;
-    final l10n = AppLocalizations.of(context);
-    final picked = await showExerciseCatalogPicker(
-      context,
-      title: l10n.swapExercise,
-      keyPrefix: 'workout',
-    );
-    if (!mounted || picked == null || picked.id == activity.exerciseId) {
-      return;
-    }
-    setState(() => _shufflingActivityIds.add(activity.id));
-    final response = await context
-        .read<ServiceLocator>()
-        .trainingService
-        .swapActivity(activity.id, picked.id);
-
-    if (!mounted) return;
-
-    if (response.isSuccess && response.data != null) {
-      final newActivity = response.data!;
-      for (final routine in _training.routines) {
-        for (final block in routine.blocks) {
-          final idx = block.activities.indexWhere((a) => a.id == activity.id);
-          if (idx >= 0) {
-            block.activities[idx] = newActivity;
-            _overrideDraft.revert(activity.id);
-            _persistOverrideDraft();
-            setState(() => _shufflingActivityIds.remove(activity.id));
-            AdaptiveNotification.show(context: context, message: l10n.exerciseSwapped);
-            return;
-          }
-        }
-      }
-      setState(() => _shufflingActivityIds.remove(activity.id));
-    } else {
-      setState(() => _shufflingActivityIds.remove(activity.id));
-      AdaptiveNotification.showError(context: context, message: l10n.failedToSwapExercise, rawError: response.error);
-    }
   }
 
   Future<void> _launchUrl(String url) async {
@@ -1948,53 +1844,20 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
         ),
         if (training.completedAt == null)
           Padding(
-            // move buttons down if first exercise in single-block routine with chips
+            // move the button down if first exercise in single-block routine with chips
             padding: EdgeInsets.only(top: isFirstInBlock ? VigorSpacing.xl : 0),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _ShuffleButton(
-                  isLoading: _shufflingActivityIds.contains(activity.id),
-                  onTap: () => _shuffleActivity(activity),
-                ),
-                IconButton(
-                  key: ValueKey('workout-swap-${activity.id}'),
-                  icon: const Icon(
-                    Icons.swap_horiz,
-                    size: 16,
-                    color: VigorColors.stone,
-                  ),
-                  tooltip: AppLocalizations.of(context).swapExercise,
-                  visualDensity: VisualDensity.compact,
-                  onPressed: _shufflingActivityIds.contains(activity.id)
-                      ? null
-                      : () => _swapActivity(activity),
-                ),
-                IconButton(
-                  key: ValueKey('override-edit-${activity.id}'),
-                  icon: Icon(
-                    Icons.edit_outlined,
-                    size: 16,
-                    color: _overrideDraft.isOverridden(activity.id)
-                        ? VigorColors.indigo
-                        : VigorColors.stone,
-                  ),
-                  tooltip: AppLocalizations.of(context).overrideValues,
-                  visualDensity: VisualDensity.compact,
-                  onPressed: () => _editOverride(activity),
-                ),
-                if (_overrideDraft.isOverridden(activity.id))
-                  IconButton(
-                    key: ValueKey('override-revert-${activity.id}'),
-                    icon: const Icon(Icons.undo, size: 16, color: VigorColors.indigo),
-                    tooltip: AppLocalizations.of(context).revertOverride,
-                    visualDensity: VisualDensity.compact,
-                    onPressed: () {
-                      setState(() => _overrideDraft.revert(activity.id));
-                      _persistOverrideDraft();
-                    },
-                  ),
-              ],
+            child: IconButton(
+              key: ValueKey('override-edit-${activity.id}'),
+              icon: Icon(
+                Icons.edit_outlined,
+                size: 16,
+                color: _overrideDraft.isOverridden(activity.id)
+                    ? VigorColors.indigo
+                    : VigorColors.stone,
+              ),
+              tooltip: AppLocalizations.of(context).editExercise,
+              visualDensity: VisualDensity.compact,
+              onPressed: () => _editActivity(activity),
             ),
           ),
       ],
@@ -2042,6 +1905,7 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
     final reps = actual?.reps ?? (swapped ? 0 : activity.reps);
     final duration = actual?.duration ?? (swapped ? 0 : activity.duration);
     final weight = actual?.weightKg ?? (swapped ? 0 : activity.weightKg);
+    final rest = actual?.rest ?? activity.rest;
     return Wrap(
       spacing: VigorSpacing.xs,
       runSpacing: VigorSpacing.xs,
@@ -2052,7 +1916,9 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
               deviating: swapped || (actual?.weightKg != null && actual!.weightKg != activity.weightKg)),
         if (duration > 0)
           _buildTag(Icons.timer, _formatTime(duration), deviating: swapped || (actual?.duration != null && actual!.duration != activity.duration)),
-        if (activity.rest > 0) _buildTag(Icons.hourglass_bottom, '${activity.rest}s'),
+        if (rest > 0)
+          _buildTag(Icons.hourglass_bottom, '${rest}s',
+              deviating: actual?.rest != null && actual!.rest != activity.rest),
       ],
     );
   }
@@ -2130,9 +1996,8 @@ class _SliverTimerDelegate extends SliverPersistentHeaderDelegate {
   bool shouldRebuild(_SliverTimerDelegate oldDelegate) => height != oldDelegate.height;
 }
 
-/// large AI refine button on the metadata chips row: the exercise
-/// shuffle button's styling (circular stone container) at a bigger
-/// scale, with a single rotation flourish on tap.
+/// large AI refine button on the metadata chips row: circular
+/// stone container, with a single rotation flourish on tap.
 class _RefineButton extends StatefulWidget {
   final String tooltip;
   final VoidCallback onTap;
@@ -2180,62 +2045,3 @@ class _RefineButtonState extends State<_RefineButton> with SingleTickerProviderS
   }
 }
 
-class _ShuffleButton extends StatefulWidget {
-  final bool isLoading;
-  final VoidCallback onTap;
-
-  const _ShuffleButton({required this.isLoading, required this.onTap});
-
-  @override
-  State<_ShuffleButton> createState() => _ShuffleButtonState();
-}
-
-class _ShuffleButtonState extends State<_ShuffleButton> with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 800),
-  );
-
-  @override
-  void initState() {
-    super.initState();
-    if (widget.isLoading) _controller.repeat();
-  }
-
-  @override
-  void didUpdateWidget(_ShuffleButton oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.isLoading && !_controller.isAnimating) {
-      _controller.repeat();
-    } else if (!widget.isLoading && _controller.isAnimating) {
-      // finish current rotation cleanly instead of snapping
-      _controller.forward().whenComplete(() {
-        if (!widget.isLoading) _controller.stop();
-      });
-    }
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: widget.isLoading ? null : widget.onTap,
-      child: Container(
-        padding: VigorSpacing.paddingXs,
-        decoration: BoxDecoration(
-          color: VigorColors.stone.withValues(alpha: 0.1),
-          borderRadius: VigorRadius.radiusFull,
-        ),
-        child: RotationTransition(
-          turns: _controller,
-          child: const Icon(Icons.refresh, size: 14, color: VigorColors.stone),
-        ),
-      ),
-    );
-  }
-}

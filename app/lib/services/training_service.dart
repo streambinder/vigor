@@ -1,9 +1,10 @@
 import 'dart:async';
 import '../models/api_response.dart';
-import '../models/activity.dart';
 import '../models/activity_actual.dart';
 import '../models/activity_actual_ext.dart';
 import '../dto/partner_info.dart';
+import '../dto/post_activity_alternative_request.dart';
+import '../dto/post_activity_alternative_response.dart';
 import '../models/finalization_notice.dart';
 import '../models/training.dart';
 import '../models/training_feedback.dart';
@@ -776,55 +777,34 @@ class TrainingService {
     }
   }
 
-  Future<ApiResponse<Activity>> shuffleActivity(String activityId) async {
-    AppLogger.debug('[TrainingService] Shuffling activity: $activityId');
-
-    final response = await _apiService.post('/activity/shuffle/$activityId');
-
-    if (response.isSuccess && response.data != null) {
-      try {
-        final activity = Activity.fromJson(response.data!);
-        AppLogger.info('[TrainingService] Shuffled activity: $activityId');
-        emitEvent?.call(TrainingListChanged());
-        return ApiResponse.success(activity, response.statusCode);
-      } catch (e) {
-        AppLogger.error('[TrainingService] failed to parse shuffled activity', e);
-        return ApiResponse.error('Failed to parse shuffled activity', response.statusCode);
-      }
-    } else {
-      AppLogger.error('[TrainingService] Failed to shuffle activity: ${response.error}');
-      return ApiResponse.error(
-        response.error ?? 'Failed to shuffle activity',
-        response.statusCode,
-      );
-    }
-  }
-
-  Future<ApiResponse<Activity>> swapActivity(
-    String activityId,
-    String exerciseId,
-  ) async {
-    AppLogger.debug('[TrainingService] Swapping activity: $activityId');
-
+  /// one random alternative exercise for the edit modal
+  /// (cycle 080): a proposal only, the backend writes
+  /// nothing and the pick records as an override. The
+  /// excluded exercise is the performed one standing in the
+  /// modal, so asking again moves on from it.
+  Future<ApiResponse<PostActivityAlternativeResponse>> randomAlternative(
+    String activityId, {
+    String? excludeExerciseId,
+  }) async {
     final response = await _apiService.post(
-      '/activity/swap/$activityId',
-      body: {'exercise_id': exerciseId},
+      '/activity/alternative/$activityId',
+      body: PostActivityAlternativeRequest(
+        excludeExerciseId: excludeExerciseId,
+      ).toJson(),
     );
 
     if (response.isSuccess && response.data != null) {
       try {
-        final activity = Activity.fromJson(response.data!);
-        AppLogger.info('[TrainingService] Swapped activity: $activityId');
-        emitEvent?.call(TrainingListChanged());
-        return ApiResponse.success(activity, response.statusCode);
+        final alternative = PostActivityAlternativeResponse.fromJson(response.data!);
+        return ApiResponse.success(alternative, response.statusCode);
       } catch (e) {
-        AppLogger.error('[TrainingService] failed to parse swapped activity', e);
-        return ApiResponse.error('Failed to parse swapped activity', response.statusCode);
+        AppLogger.error('[TrainingService] failed to parse alternative', e);
+        return ApiResponse.error('Failed to parse alternative', response.statusCode);
       }
     } else {
-      AppLogger.error('[TrainingService] Failed to swap activity: ${response.error}');
+      AppLogger.error('[TrainingService] Failed to fetch alternative: ${response.error}');
       return ApiResponse.error(
-        response.error ?? 'Failed to swap activity',
+        response.error ?? 'Failed to fetch alternative',
         response.statusCode,
       );
     }

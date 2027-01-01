@@ -258,28 +258,29 @@ func TestHealthSnapshotRichData(t *testing.T) {
 	}
 }
 
-// ShuffleActivity surfaces the alternatives-stage error (the fake
-// knowledge DB rejects the array-index query) and the persist
-// error (an aborted activity update on the sqlite store).
-func TestShuffleStageErrors(t *testing.T) {
+// RandomAlternativeFor surfaces the alternatives-stage error
+// (the fake knowledge DB rejects the array-index query) and
+// writes nothing: an aborted activity update cannot fail it.
+func TestAlternativeStageErrors(t *testing.T) {
 	// alternatives stage: full fake stores, knowledge fails the
 	// alternatives query
 	useFakeKnowledgeFailing(t, "muscles[1]")
 	useFakeDB(t)
-	if _, err := ShuffleActivity(fakeDBOwnerID, fakeDBActivityID); err == nil {
-		t.Fatal("ShuffleActivity must fail when alternatives cannot load")
+	if _, err := RandomAlternativeFor(fakeDBOwnerID, fakeDBActivityID, ""); err == nil {
+		t.Fatal("RandomAlternativeFor must fail when alternatives cannot load")
 	}
 
-	// persist stage: sqlite user store, fake knowledge answers,
-	// proficiencies seeded, the activity update is aborted
+	// no-write stage: sqlite user store, fake knowledge
+	// answers, proficiencies seeded, the activity update is
+	// aborted and the query still proposes
 	db := setupCoverageDB(t)
 	useFakeKnowledge(t)
 	userID := seedCoverageUser(t, db, "shuffleerr@example.com", "")
 	trainingID := seedCoverageTraining(t, db, userID, false)
 	for _, muscle := range []string{"quads", "glutes", "back"} {
 		for i := 0; i < 2; i++ {
-			if err := db.Exec(`INSERT INTO proficiencies (user_id, training_id, muscle, value, created_at)
-				VALUES (?, ?, ?, 5, CURRENT_TIMESTAMP)`, userID.String(), uuid.NewString(), muscle).Error; err != nil {
+			if err := db.Exec(`INSERT INTO proficiencies (user_id, training_id, muscle, value)
+				VALUES (?, ?, ?, 5)`, userID.String(), uuid.NewString(), muscle).Error; err != nil {
 				t.Fatal(err)
 			}
 		}
@@ -295,8 +296,8 @@ func TestShuffleStageErrors(t *testing.T) {
 		BEGIN SELECT RAISE(ABORT, 'sabotaged'); END`).Error; err != nil {
 		t.Fatal(err)
 	}
-	if _, err := ShuffleActivity(userID, activityIDStr); err == nil {
-		t.Fatal("ShuffleActivity must fail when the update is aborted")
+	if _, err := RandomAlternativeFor(userID, activityIDStr, ""); err != nil {
+		t.Fatalf("alternative must not write the activity: %v", err)
 	}
 }
 

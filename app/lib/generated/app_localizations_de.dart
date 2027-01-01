@@ -605,21 +605,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get failedToSubmitReport => 'Meldung konnte nicht gesendet werden';
 
   @override
-  String get shuffleExercise => 'Übung wechseln';
-
-  @override
-  String get exerciseShuffled => 'Übung gewechselt';
-
-  @override
-  String get failedToShuffleExercise => 'Übung konnte nicht gewechselt werden';
-
-  @override
-  String get exerciseSwapped => 'Übung ersetzt';
-
-  @override
-  String get failedToSwapExercise => 'Übung konnte nicht ersetzt werden';
-
-  @override
   String get strategy => 'Strategie';
 
   @override
@@ -2526,7 +2511,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get linkGoogleConfirmAction => 'Trotzdem verknüpfen';
 
   @override
-  String get overrideValues => 'Tatsächliche Werte bearbeiten';
+  String get editExercise => 'Übung bearbeiten';
+
+  @override
+  String get randomExercise => 'Zufällige Übung';
+
+  @override
+  String get restSecondsLabel => 'Pause (s)';
+
+  @override
+  String get failedToFetchAlternative =>
+      'Zufällige Übung konnte nicht geladen werden';
 
   @override
   String get revertOverride => 'Zurücksetzen';

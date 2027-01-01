@@ -264,7 +264,7 @@ func TestTrainingFetchErrorRouteCoverage(t *testing.T) {
 	expectStatus(t, status, http.StatusBadRequest, body)
 }
 
-func TestActivityShuffleRouteCoverage(t *testing.T) {
+func TestActivityAlternativeRouteCoverage(t *testing.T) {
 	app := Init()
 	db := setupHandlerDB(t)
 	setupHandlerKnowledge(t)
@@ -278,48 +278,47 @@ func TestActivityShuffleRouteCoverage(t *testing.T) {
 		t.Fatalf("find activity: %v %q", err, activityID)
 	}
 
-	// stranger cannot shuffle
-	status, body := doReq(t, app, http.MethodPost, "/activity/shuffle/"+activityID, nil,
+	// stranger cannot ask an alternative
+	status, body := doReq(t, app, http.MethodPost, "/activity/alternative/"+activityID, nil,
 		authHeader(t, db, strangerID))
 	expectStatus(t, status, http.StatusForbidden, body)
 	// missing activity
-	status, body = doReq(t, app, http.MethodPost, "/activity/shuffle/"+uuid.NewString(), nil, auth)
+	status, body = doReq(t, app, http.MethodPost, "/activity/alternative/"+uuid.NewString(), nil, auth)
 	expectStatus(t, status, http.StatusNotFound, body)
-	// the owner shuffles ungated and reaches the alternatives
+	// the owner asks ungated and reaches the alternatives
 	// query; no alternative is seeded, so it answers 404 (some
 	// sqlite builds reject the array-index syntax raw)
-	status, body = doReq(t, app, http.MethodPost, "/activity/shuffle/"+activityID, nil, auth)
+	status, body = doReq(t, app, http.MethodPost, "/activity/alternative/"+activityID, nil, auth)
 	if status != http.StatusNotFound && status != http.StatusInternalServerError {
-		t.Fatalf("shuffle status = %d, want 404 or 500 (body: %s)", status, body)
+		t.Fatalf("alternative status = %d, want 404 or 500 (body: %s)", status, body)
 	}
 
-	// completed training cannot shuffle
+	// completed training cannot change exercises
 	doneID := seedHandlerTraining(t, db, userID, true)
 	var doneActivityID string
 	if err := db.Table("activities").Select("id").Where("block_id IN (SELECT id FROM blocks WHERE routine_id IN (SELECT id FROM routines WHERE training_id = ?))", doneID).Scan(&doneActivityID).Error; err != nil || doneActivityID == "" {
 		t.Fatalf("find done activity: %v", err)
 	}
-	status, body = doReq(t, app, http.MethodPost, "/activity/shuffle/"+doneActivityID, nil, auth)
+	status, body = doReq(t, app, http.MethodPost, "/activity/alternative/"+doneActivityID, nil, auth)
 	expectStatus(t, status, http.StatusBadRequest, body)
 }
 
-func TestActivityShuffleSuccessRouteCoverage(t *testing.T) {
+func TestActivityAlternativeSuccessRouteCoverage(t *testing.T) {
 	app := Init()
 	setupHandlerDB(t)
 	useHandlerFakeDB(t)
 	useHandlerFakeKnowledgeQuadsOnly(t)
 	auth := authHeader(t, database.DB, handlerFakeOwnerID)
 
-	status, body := doReq(t, app, http.MethodPost, "/activity/shuffle/"+handlerFakeActivityID, nil, auth)
+	status, body := doReq(t, app, http.MethodPost, "/activity/alternative/"+handlerFakeActivityID, nil, auth)
 	expectStatus(t, status, http.StatusOK, body)
 }
 
-func TestActivitySwapRouteCoverage(t *testing.T) {
+func TestActivityAlternativeRequestCoverage(t *testing.T) {
 	app := Init()
 	db := setupHandlerDB(t)
 	setupHandlerKnowledge(t)
-	userID := seedHandlerUser(t, db, "swap@example.com", "")
-	strangerID := seedHandlerUser(t, db, "swapstranger@example.com", "")
+	userID := seedHandlerUser(t, db, "alternative@example.com", "")
 	auth := authHeader(t, db, userID)
 	trainingID := seedHandlerTraining(t, db, userID, false)
 
@@ -328,37 +327,17 @@ func TestActivitySwapRouteCoverage(t *testing.T) {
 		t.Fatalf("find activity: %v %q", err, activityID)
 	}
 
-	// missing exercise id
-	status, body := doReq(t, app, http.MethodPost, "/activity/swap/"+activityID, []byte(`{}`), auth)
+	// a malformed body fails loud
+	status, body := doReq(t, app, http.MethodPost, "/activity/alternative/"+activityID, []byte(`{`), auth)
 	expectStatus(t, status, http.StatusBadRequest, body)
-	// stranger cannot swap
-	status, body = doReq(t, app, http.MethodPost, "/activity/swap/"+activityID,
-		[]byte(`{"exercise_id":"deadlift"}`), authHeader(t, db, strangerID))
-	expectStatus(t, status, http.StatusForbidden, body)
-	// unknown exercise fails loud
-	status, body = doReq(t, app, http.MethodPost, "/activity/swap/"+activityID,
-		[]byte(`{"exercise_id":"no-such-exercise"}`), auth)
-	expectStatus(t, status, http.StatusBadRequest, body)
-	// mobility into work is rejected
-	status, body = doReq(t, app, http.MethodPost, "/activity/swap/"+activityID,
-		[]byte(`{"exercise_id":"hip-stretch"}`), auth)
-	expectStatus(t, status, http.StatusBadRequest, body)
-	// the owner swaps to the exact catalog exercise
-	status, body = doReq(t, app, http.MethodPost, "/activity/swap/"+activityID,
-		[]byte(`{"exercise_id":"deadlift"}`), auth)
-	expectStatus(t, status, http.StatusOK, body)
-	if !strings.Contains(string(body), `"exercise_id":"deadlift"`) {
-		t.Fatalf("swap body = %s", body)
+	// the excluded performed exercise rides the request; the
+	// owner reaches the alternatives query, which answers 404
+	// or the raw sqlite array-index error, as above
+	status, body = doReq(t, app, http.MethodPost, "/activity/alternative/"+activityID,
+		[]byte(`{"exclude_exercise_id":"deadlift"}`), auth)
+	if status != http.StatusNotFound && status != http.StatusInternalServerError {
+		t.Fatalf("alternative status = %d, want 404 or 500 (body: %s)", status, body)
 	}
-	// completed training cannot swap
-	doneID := seedHandlerTraining(t, db, userID, true)
-	var doneActivityID string
-	if err := db.Table("activities").Select("id").Where("block_id IN (SELECT id FROM blocks WHERE routine_id IN (SELECT id FROM routines WHERE training_id = ?))", doneID).Scan(&doneActivityID).Error; err != nil || doneActivityID == "" {
-		t.Fatalf("find done activity: %v", err)
-	}
-	status, body = doReq(t, app, http.MethodPost, "/activity/swap/"+doneActivityID,
-		[]byte(`{"exercise_id":"deadlift"}`), auth)
-	expectStatus(t, status, http.StatusBadRequest, body)
 }
 
 func TestFlowRoutesCoverage(t *testing.T) {

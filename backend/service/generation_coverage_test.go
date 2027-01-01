@@ -215,7 +215,7 @@ func TestGenerateFlowValidationCoverage(t *testing.T) {
 	}
 }
 
-func TestShuffleActivityCoverage(t *testing.T) {
+func TestRandomAlternativeCoverage(t *testing.T) {
 	db := setupCoverageDB(t)
 	ownerID := seedCoverageUser(t, db, "shuffle@example.com", "")
 	strangerID := seedCoverageUser(t, db, "shuffle-stranger@example.com", "")
@@ -227,21 +227,21 @@ func TestShuffleActivityCoverage(t *testing.T) {
 	}
 	activityID := activity.ID
 
-	if _, err := ShuffleActivity(ownerID, uuid.NewString()); !errors.Is(err, ErrActivityNotFound) {
+	if _, err := RandomAlternativeFor(ownerID, uuid.NewString(), ""); !errors.Is(err, ErrActivityNotFound) {
 		t.Fatalf("missing activity err = %v", err)
 	}
-	if _, err := ShuffleActivity(strangerID, activityID); !errors.Is(err, ErrNotParticipant) {
+	if _, err := RandomAlternativeFor(strangerID, activityID, ""); !errors.Is(err, ErrNotParticipant) {
 		t.Fatalf("stranger err = %v", err)
 	}
-	// a fresh owner with no proficiency record shuffles ungated:
+	// a fresh owner with no proficiency record asks ungated:
 	// the seeded detail carries muscles, and the alternatives query
 	// uses postgres-only array indexing, so sqlite surfaces the raw
 	// error instead of any phase rejection
-	if _, err := ShuffleActivity(ownerID, activityID); err == nil {
+	if _, err := RandomAlternativeFor(ownerID, activityID, ""); err == nil {
 		t.Fatal("alternatives query must fail on sqlite")
 	}
 
-	// completed trainings reject shuffles before anything else
+	// completed trainings reject alternatives before anything else
 	doneID := seedCoverageTraining(t, db, ownerID, true)
 	var doneActivity model.Activity
 	if err := db.Joins("JOIN blocks ON blocks.id = activities.block_id").
@@ -249,17 +249,17 @@ func TestShuffleActivityCoverage(t *testing.T) {
 		Where("routines.training_id = ?", doneID).First(&doneActivity).Error; err != nil {
 		t.Fatal(err)
 	}
-	if _, err := ShuffleActivity(ownerID, doneActivity.ID); !errors.Is(err, ErrTrainingCompleted) {
+	if _, err := RandomAlternativeFor(ownerID, doneActivity.ID, ""); !errors.Is(err, ErrTrainingCompleted) {
 		t.Fatalf("completed err = %v", err)
 	}
 	_ = trainingID
 }
 
-// TestShuffleActivityErrorBranchesCoverage covers the ShuffleActivity
+// TestRandomAlternativeErrorBranchesCoverage covers the RandomAlternativeFor
 // branches the happy-path test never reaches: orphaned activity, block
 // and routine rows, a partner shuffling, invalid exercise detail, and
 // the partner-equipment and equipment-filter query branches.
-func TestShuffleActivityErrorBranchesCoverage(t *testing.T) {
+func TestRandomAlternativeErrorBranchesCoverage(t *testing.T) {
 	db := setupCoverageDB(t)
 	ownerID := seedCoverageUser(t, db, "shuffle-branches@example.com", "")
 	partnerID := seedCoverageUser(t, db, "shuffle-branches-partner@example.com", "")
@@ -278,7 +278,7 @@ func TestShuffleActivityErrorBranchesCoverage(t *testing.T) {
 		orphanActivityID, uuid.NewString()).Error; err != nil {
 		t.Fatal(err)
 	}
-	if _, err := ShuffleActivity(ownerID, orphanActivityID); !errors.Is(err, ErrActivityNotFound) {
+	if _, err := RandomAlternativeFor(ownerID, orphanActivityID, ""); !errors.Is(err, ErrActivityNotFound) {
 		t.Fatalf("missing block err = %v", err)
 	}
 
@@ -294,7 +294,7 @@ func TestShuffleActivityErrorBranchesCoverage(t *testing.T) {
 		orphanRoutineActivityID, blockID).Error; err != nil {
 		t.Fatal(err)
 	}
-	if _, err := ShuffleActivity(ownerID, orphanRoutineActivityID); !errors.Is(err, ErrActivityNotFound) {
+	if _, err := RandomAlternativeFor(ownerID, orphanRoutineActivityID, ""); !errors.Is(err, ErrActivityNotFound) {
 		t.Fatalf("missing routine err = %v", err)
 	}
 
@@ -315,18 +315,18 @@ func TestShuffleActivityErrorBranchesCoverage(t *testing.T) {
 		orphanTrainingActivityID, blockID2).Error; err != nil {
 		t.Fatal(err)
 	}
-	if _, err := ShuffleActivity(ownerID, orphanTrainingActivityID); !errors.Is(err, ErrActivityNotFound) {
+	if _, err := RandomAlternativeFor(ownerID, orphanTrainingActivityID, ""); !errors.Is(err, ErrActivityNotFound) {
 		t.Fatalf("missing training err = %v", err)
 	}
 
-	// a partner may shuffle ungated: the partner loop marks them a
-	// participant and the shuffle reaches the alternatives query,
+	// a partner may ask ungated: the partner loop marks them a
+	// participant and the query reaches the alternatives,
 	// which fails on sqlite for the postgres-only array indexing
 	if err := db.Exec(`INSERT INTO partners (id, training_id, user_id) VALUES (?, ?, ?)`,
 		uuid.NewString(), trainingID.String(), partnerID.String()).Error; err != nil {
 		t.Fatal(err)
 	}
-	if _, err := ShuffleActivity(partnerID, activityID); err == nil {
+	if _, err := RandomAlternativeFor(partnerID, activityID, ""); err == nil {
 		t.Fatal("partner alternatives query must fail on sqlite")
 	}
 
@@ -334,13 +334,13 @@ func TestShuffleActivityErrorBranchesCoverage(t *testing.T) {
 	if err := db.Exec(`UPDATE activities SET detail = 'not json' WHERE id = ?`, activityID).Error; err != nil {
 		t.Fatal(err)
 	}
-	if _, err := ShuffleActivity(ownerID, activityID); !errors.Is(err, ErrInvalidExercise) {
+	if _, err := RandomAlternativeFor(ownerID, activityID, ""); !errors.Is(err, ErrInvalidExercise) {
 		t.Fatalf("bad detail err = %v", err)
 	}
 	if err := db.Exec(`UPDATE activities SET detail = '{"id":"squat","muscles":[]}' WHERE id = ?`, activityID).Error; err != nil {
 		t.Fatal(err)
 	}
-	if _, err := ShuffleActivity(ownerID, activityID); !errors.Is(err, ErrInvalidExercise) {
+	if _, err := RandomAlternativeFor(ownerID, activityID, ""); !errors.Is(err, ErrInvalidExercise) {
 		t.Fatalf("no muscles err = %v", err)
 	}
 
@@ -366,7 +366,7 @@ func TestShuffleActivityErrorBranchesCoverage(t *testing.T) {
 		Where("routines.training_id = ?", trainingID2).First(&activity2).Error; err != nil {
 		t.Fatal(err)
 	}
-	if _, err := ShuffleActivity(ownerID, activity2.ID); err == nil {
+	if _, err := RandomAlternativeFor(ownerID, activity2.ID, ""); err == nil {
 		t.Fatal("equipment query must fail on sqlite")
 	}
 	_ = trainingID

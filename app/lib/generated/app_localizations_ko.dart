@@ -584,21 +584,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get failedToSubmitReport => '보고서 제출 실패';
 
   @override
-  String get shuffleExercise => '운동 바꾸기';
-
-  @override
-  String get exerciseShuffled => '운동이 변경됨';
-
-  @override
-  String get failedToShuffleExercise => '운동 변경 실패';
-
-  @override
-  String get exerciseSwapped => '운동이 교체됨';
-
-  @override
-  String get failedToSwapExercise => '운동 교체 실패';
-
-  @override
   String get strategy => '전략';
 
   @override
@@ -2450,7 +2435,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get linkGoogleConfirmAction => '그래도 연결';
 
   @override
-  String get overrideValues => '수행 값 편집';
+  String get editExercise => '운동 편집';
+
+  @override
+  String get randomExercise => '무작위 운동';
+
+  @override
+  String get restSecondsLabel => '휴식(초)';
+
+  @override
+  String get failedToFetchAlternative => '무작위 운동을 가져오지 못했습니다';
 
   @override
   String get revertOverride => '되돌리기';

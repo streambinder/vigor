@@ -598,21 +598,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get failedToSubmitReport => 'Failed to submit report';
 
   @override
-  String get shuffleExercise => 'Shuffle exercise';
-
-  @override
-  String get exerciseShuffled => 'Exercise shuffled';
-
-  @override
-  String get failedToShuffleExercise => 'Failed to shuffle exercise';
-
-  @override
-  String get exerciseSwapped => 'Exercise swapped';
-
-  @override
-  String get failedToSwapExercise => 'Failed to swap exercise';
-
-  @override
   String get strategy => 'Strategy';
 
   @override
@@ -2502,7 +2487,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkGoogleConfirmAction => 'Link anyway';
 
   @override
-  String get overrideValues => 'Edit performed values';
+  String get editExercise => 'Edit exercise';
+
+  @override
+  String get randomExercise => 'Random exercise';
+
+  @override
+  String get restSecondsLabel => 'Rest (s)';
+
+  @override
+  String get failedToFetchAlternative => 'Failed to fetch a random exercise';
 
   @override
   String get revertOverride => 'Revert';

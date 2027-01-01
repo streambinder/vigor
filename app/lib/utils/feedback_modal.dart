@@ -122,28 +122,32 @@ ActivityActual? activityActualFromDraft({
   required String weight,
   required bool skipped,
   ExerciseCatalogItem? performed,
+  int? rest,
 }) {
   if (skipped) return ActivityActual(skipped: true);
   final parsedReps = int.tryParse(reps.trim());
   final parsedDuration = int.tryParse(duration.trim());
   final parsedWeight = double.tryParse(weight.trim().replaceAll(',', '.'));
+  final restDeviation = rest != null && rest >= 0 && rest != activity.rest ? rest : null;
   if (performed != null && performed.id != activity.exerciseId) {
     return ActivityActual(
       reps: performed.mode != 'duration' && parsedReps != null && parsedReps > 0 ? parsedReps : null,
       duration: performed.mode != 'reps' && parsedDuration != null && parsedDuration > 0 ? parsedDuration : null,
       weightKg: performed.loadable == true && parsedWeight != null && parsedWeight > 0 ? parsedWeight : null,
+      rest: restDeviation,
       name: performed.name,
       exerciseId: performed.id,
     );
   }
   final trimmedName = name.trim();
   final actual = ActivityActual(
-    reps: activity.reps > 0 && parsedReps != null && parsedReps != activity.reps ? parsedReps : null,
-    duration: activity.duration > 0 && parsedDuration != null && parsedDuration != activity.duration ? parsedDuration : null,
-    weightKg: activity.weightKg > 0 && parsedWeight != null && parsedWeight != activity.weightKg ? parsedWeight : null,
+    reps: parsedReps != null && parsedReps != activity.reps && (activity.reps > 0 || parsedReps > 0) ? parsedReps : null,
+    duration: parsedDuration != null && parsedDuration != activity.duration && (activity.duration > 0 || parsedDuration > 0) ? parsedDuration : null,
+    weightKg: parsedWeight != null && parsedWeight != activity.weightKg && (activity.weightKg > 0 || parsedWeight > 0) ? parsedWeight : null,
+    rest: restDeviation,
     name: trimmedName.isNotEmpty && trimmedName != activity.name ? trimmedName : null,
   );
-  if (actual.reps == null && actual.duration == null && actual.weightKg == null && actual.name == null) {
+  if (actual.reps == null && actual.duration == null && actual.weightKg == null && actual.rest == null && actual.name == null) {
     return null;
   }
   return actual;
@@ -290,6 +294,10 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
   late final Map<String, TextEditingController> _actualRepsControllers;
   late final Map<String, TextEditingController> _actualDurationControllers;
   late final Map<String, TextEditingController> _actualWeightControllers;
+
+  // performed rest deviation per activity, carried from the
+  // override draft (cycle 080); not editable at feedback
+  late final Map<String, int?> _actualRest;
   late final Set<String> _skippedActivities;
 
   // performed catalog exercise per activity when the user swapped
@@ -343,6 +351,7 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
     _actualRepsControllers = {};
     _actualDurationControllers = {};
     _actualWeightControllers = {};
+    _actualRest = {};
     _skippedActivities = {};
     _performedItems = {};
     for (final a in widget.actualsActivities) {
@@ -351,6 +360,7 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
       _actualRepsControllers[a.id] = TextEditingController(text: '${actual?.reps ?? a.reps}');
       _actualDurationControllers[a.id] = TextEditingController(text: '${actual?.duration ?? a.duration}');
       _actualWeightControllers[a.id] = TextEditingController(text: formatWeightForField(actual?.weightKg ?? a.weightKg));
+      _actualRest[a.id] = actual?.rest;
       if (actual?.isSkipped ?? false) _skippedActivities.add(a.id);
       if (actual != null && actual.isSwapped(a.exerciseId)) {
         // identity and snapshot name are stored; mode and muscles
@@ -538,6 +548,7 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
         weight: _actualWeightControllers[a.id]!.text,
         skipped: _skippedActivities.contains(a.id),
         performed: _performedItems[a.id],
+        rest: _actualRest[a.id],
       );
       if (actual != null) activityActuals[a.id] = actual;
     }
@@ -607,9 +618,15 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
     final performed = _performedItems[activity.id];
     // dose dimensions follow the performed exercise when swapped,
     // the proposal otherwise (cycle 043)
-    final showReps = performed == null ? activity.reps > 0 : performed.mode != 'duration';
-    final showDuration = performed == null ? activity.duration > 0 : performed.mode != 'reps';
-    final showWeight = performed == null ? activity.weightKg > 0 : performed.loadable == true;
+    final showReps = performed == null
+        ? activity.reps > 0 || (int.tryParse(_actualRepsControllers[activity.id]?.text ?? '') ?? 0) > 0
+        : performed.mode != 'duration';
+    final showDuration = performed == null
+        ? activity.duration > 0 || (int.tryParse(_actualDurationControllers[activity.id]?.text ?? '') ?? 0) > 0
+        : performed.mode != 'reps';
+    final showWeight = performed == null
+        ? activity.weightKg > 0 || (double.tryParse(_actualWeightControllers[activity.id]?.text ?? '') ?? 0) > 0
+        : performed.loadable == true;
     final fields = <Widget>[
       if (showReps)
         TextField(
