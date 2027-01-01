@@ -1188,6 +1188,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	var loadCautiousApplied []string
 	var readinessDetail string
 	var cautiousScaled, loadCautiousScaled, skipScaling map[string]bool
+	var accelerated map[string]bool
 	var readinessApplied bool
 	if !explicitProgram {
 		loadResult, cautiousApplied, cautiousScaled = applyCautiousLoad(
@@ -1220,8 +1221,10 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		for id := range resolution.openerPinIDs() {
 			skipScaling[id] = true
 		}
-		loadResult, readinessDetail, readinessApplied = applyReadinessScaling(
-			loadResult, healthResult, skipScaling,
+		loadResult, readinessDetail, readinessApplied, accelerated = applyReadiness(
+			loadResult, healthResult, req.HealthSnapshot, feedback,
+			skipScaling, loadResult.LoadTargets, req.LoadClasses,
+			workByID, effectivePatterns,
 			resolvedMethodology.GetWork().RestStepSeconds)
 		if !readinessApplied {
 			readinessDetail = ""
@@ -1251,7 +1254,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		loadResult.LoadTargets, loadResult,
 		scalingReasons(loadResult.LoadTargets, deloaded,
 			cautiousScaled, loadCautiousScaled, skipScaling,
-			readinessApplied))
+			readinessApplied, accelerated))
 	if out, err := json.Marshal(loadResult); err == nil {
 		payload := loadStep.LLM.Data()
 		payload.Output = string(out)
@@ -2890,10 +2893,14 @@ func collectExerciseSignals(
 		// the recorded load targets carry the scaling
 		// provenance of this session (cycle 085)
 		preScaling := make(map[string]float64)
+		acceleratedServe := make(map[string]bool)
 		if training.Trajectory != nil {
 			for _, target := range LoadTargetsFromSteps(training.Trajectory.Steps) {
 				if target.PreScalingWeightKg > 0 {
 					preScaling[target.ExerciseID] = target.PreScalingWeightKg
+					if target.ScalingReason == readinessAccelerationReason {
+						acceleratedServe[target.ExerciseID] = true
+					}
 				}
 			}
 		}
@@ -2961,6 +2968,20 @@ func collectExerciseSignals(
 						if capacity := preScaling[performedID]; capacity > performedDose.WeightKg &&
 							performedDose.WeightKg >= proposed.WeightKg-0.01 {
 							sig.capacityWeight = capacity
+						}
+						// a readiness bonus performed as served
+						// is not yet permanent capacity (cycle
+						// 082): the anchor caps at the pre-bonus
+						// weight, so the next fresh day pushes
+						// from the same base instead of
+						// compounding. A reduction below the
+						// serve keeps the performed dose.
+						if acceleratedServe[performedID] &&
+							performedDose.WeightKg >= proposed.WeightKg-0.01 {
+							if base := preScaling[performedID]; base > 0 &&
+								base < sig.lastWeight {
+								sig.lastWeight = base
+							}
 						}
 					}
 					// per-session top load for the deload trigger:
@@ -3576,6 +3597,7 @@ func runHealthNode(ctx context.Context,
 		VolumeModifier:    volume,
 		IntensityModifier: intensity,
 		ExtendWarmup:      decided(answers["extend_warmup"]),
+		RecoveryScore:     &score,
 		Rationale: fmt.Sprintf("recovery rated %q (score %.2f of %d): volume at %.0f%%, intensity at %.0f%%",
 			level, score, len(recoveryLevels)-1, volume*100, intensity*100),
 	}
@@ -5115,6 +5137,15 @@ func runCreativeNode(
 	if !readinessApplied {
 		copyHealth.VolumeModifier = 1
 		copyHealth.IntensityModifier = 1
+	} else if copyHealth.VolumeModifier >= 1 &&
+		copyHealth.IntensityModifier >= 1 {
+		// a readiness acceleration applied (cycle 082): the
+		// modifiers carry no brake, so the copy-facing
+		// intensity marks the push direction only; the exact
+		// percentage reaches copy through the recorded
+		// readiness reason, never through this marker.
+		copyHealth.VolumeModifier = 1
+		copyHealth.IntensityModifier = freshMaxFactor
 	}
 	p := model.LLMPrompt{
 		System: prompt.NodeCreativeSystem(language),

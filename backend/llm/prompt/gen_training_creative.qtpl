@@ -99,7 +99,7 @@ Contraindications:
 {% if len(constraints.ContraindicatedPatterns) > 0 %}Patterns to avoid: {%s strings.Join(constraints.ContraindicatedPatterns, ", ") %}
 {% endif %}{% if len(constraints.Accommodations) > 0 %}Accommodations applied: {%s strings.Join(constraints.Accommodations, ", ") %}
 {% endif %}{% endif %}
-{% code recoveryApplied := health.VolumeModifier < 1.0 || health.IntensityModifier < 1.0 %}
+{% code recoveryApplied := health.VolumeModifier != 1.0 || health.IntensityModifier != 1.0 %}
 {% if recoveryApplied %}Recovery adjustment applied to the load — state its volume and intensity only exactly as the load-scaling reason line below gives them, and never claim an extended warmup.
 {% else %}No recovery adjustment was applied.
 {% endif %}

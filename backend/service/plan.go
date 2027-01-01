@@ -29,13 +29,17 @@ var (
 // Readiness bands for plan generation (cycle 028): readiness
 // scales load only, never sets or reps. Below the postpone
 // score the generator proposes to postpone the plan day and
-// persists nothing; the plan is never cut in silence.
+// persists nothing; the plan is never cut in silence. A
+// fresh score accelerates the load (cycle 082): when the
+// user is fresh, the moment pushes.
 const (
 	planPostponeScore   = 35
 	planCautiousScore   = 50
 	planFullScore       = 70
+	planFreshScore      = 85
 	planCautiousFactor  = 0.9
 	planModerateFactor  = 0.95
+	planFreshFactor     = 1.05
 	planHistoryDays     = 90
 	planHistoryMaxRows  = 60
 	planSectionRestSecs = 60
@@ -212,6 +216,8 @@ func planReadinessFactor(score *int) float64 {
 		return 1
 	}
 	switch {
+	case *score >= planFreshScore:
+		return planFreshFactor
 	case *score >= planFullScore:
 		return 1
 	case *score >= planCautiousScore:
@@ -281,6 +287,10 @@ type planResolution struct {
 	choices    []model.PlanChoice
 	deviations []model.PlanDeviation
 	muscles    []string
+	// accelerated records the readiness-accelerated targets
+	// (cycle 082) with pre-scaling provenance, so the next
+	// anchor caps at the pre-bonus weight.
+	accelerated []pipeline.LoadTarget
 }
 
 // resolvePlanDay resolves one day template to training
@@ -435,7 +445,39 @@ func resolvePlanSlot(
 
 	weight := planLoad(alt, exercise, anchorByExercise, anchors,
 		classes, catalog, bodyweightKg)
-	weight = math.Round(weight*readinessFactor*2) / 2
+	if readinessFactor > 1 {
+		// fresh acceleration (cycle 082): load only, capped
+		// by the class minimum step, never above a
+		// prescribed dose, never on a flagged primary. The
+		// pre-bonus weight records as provenance.
+		factor := readinessFactor
+		if class, matched := model.LoadClassFor(classes, exercise); matched {
+			factor = min(factor, 1+class.StepPercentMin/100)
+		}
+		accelerated := math.Round(weight*factor*2) / 2
+		if accelerated > weight*factor+0.01 {
+			accelerated = math.Floor(weight*factor*2) / 2
+		}
+		if alt.WeightKg != nil {
+			accelerated = min(accelerated, max(weight, *alt.WeightKg))
+		}
+		// a flagged primary never reaches here: slot
+		// resolution substitutes or skips it above, so the
+		// accelerated exercise is unflagged by construction.
+		if accelerated > weight+0.01 {
+			res.accelerated = append(res.accelerated, pipeline.LoadTarget{
+				ExerciseID:         alt.ExerciseID,
+				Kind:               "anchor",
+				WeightKg:           weight,
+				Reps:               alt.Reps,
+				PreScalingWeightKg: weight,
+				ScalingReason:      "readiness acceleration",
+			})
+		}
+		weight = accelerated
+	} else {
+		weight = math.Round(weight*readinessFactor*2) / 2
+	}
 
 	rest := planDefaultRest(alt)
 	if alt.Rest != nil {
@@ -481,6 +523,29 @@ func planLoad(
 		return *alt.WeightKg
 	}
 	return 0
+}
+
+// planAccelerationTrajectory records the accelerated
+// targets on a code load step (cycle 082), the same
+// provenance channel generation writes, so the next anchor
+// caps at the pre-bonus weight instead of compounding. No
+// acceleration, no trajectory: a plan training invents no
+// generation record it did not earn.
+func planAccelerationTrajectory(
+	accelerated []pipeline.LoadTarget,
+) *model.Trajectory {
+	if len(accelerated) == 0 {
+		return nil
+	}
+	encoded, err := json.Marshal(pipeline.LoadProgramming{
+		LoadTargets: accelerated,
+	})
+	if err != nil {
+		return nil
+	}
+	step := model.NewCodeStep(model.LLMStep{Output: string(encoded)})
+	step.Step = string(pipeline.StepProgramLoad)
+	return &model.Trajectory{Steps: []model.ModelStep{step}}
 }
 
 // GeneratePlanTraining resolves one plan day into a
@@ -546,6 +611,10 @@ func GeneratePlanTraining(
 
 	var history []model.Training
 	if err := database.DB.
+		// trajectory steps carry the recorded load targets
+		// with scaling provenance (cycles 080, 082), so the
+		// anchor reads the brake or bonus behind a serve.
+		Preload("Trajectory.Steps", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
 		Preload("Routines", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
 		Preload("Routines.Blocks", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
 		Preload("Routines.Blocks.Activities", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
@@ -643,6 +712,7 @@ func GeneratePlanTraining(
 		}
 	}
 
+	training.Trajectory = planAccelerationTrajectory(res.accelerated)
 	if err := database.DB.Create(training).Error; err != nil {
 		return nil, nil, err
 	}

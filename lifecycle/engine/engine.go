@@ -82,6 +82,15 @@ type Served struct {
 	TargetServedRatio   float64
 	TargetCount         int
 	ExplicitTargetCount int
+	// FreshModifier is the largest served-to-target ratio
+	// among readiness-accelerated targets (cycle 082), and
+	// AcceleratedCount their count. Zero count means no
+	// bonus landed; the modifier then records nothing.
+	FreshModifier    float64
+	AcceleratedCount int
+	// AcceleratedExerciseIDs names the accelerated work, so
+	// the engine asserts none of it trains a blocked muscle.
+	AcceleratedExerciseIDs []string
 }
 
 // Feedback variants a run can submit. Both channels is the app
@@ -165,6 +174,11 @@ const generationAttempts = 3
 type generationStats struct {
 	attempts int
 	failures int
+	// prevJointPain is the joint pain submitted after the
+	// latest completed session (cycle 082): the blocked set
+	// the acceleration assert judges against, beside the
+	// still-sore declaration of the day.
+	prevJointPain []string
 }
 
 // Adapter is the Vigor surface the engine drives.
@@ -490,6 +504,42 @@ func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, da
 		rec.Metrics["target_served_ratio"] = served.TargetServedRatio
 		rec.Metrics["target_count"] = float64(served.TargetCount)
 		rec.Metrics["explicit_target_count"] = float64(served.ExplicitTargetCount)
+	}
+	if served.AcceleratedCount > 0 {
+		rec.Metrics["fresh_modifier"] = served.FreshModifier
+		rec.Metrics["accelerated_count"] = float64(served.AcceleratedCount)
+		blocked := make(map[string]bool)
+		for _, muscle := range stillSore {
+			blocked[muscle] = true
+		}
+		for _, muscle := range gen.prevJointPain {
+			blocked[muscle] = true
+		}
+		accelerated := make(map[string]bool, len(served.AcceleratedExerciseIDs))
+		for _, id := range served.AcceleratedExerciseIDs {
+			accelerated[id] = true
+		}
+		blockedCount := 0
+		for _, activity := range served.Activities {
+			if activity.Phase != "work" || !accelerated[activity.ExerciseID] {
+				continue
+			}
+			for _, muscle := range activity.PrimaryMuscles {
+				if blocked[muscle] {
+					blockedCount++
+					break
+				}
+			}
+		}
+		rec.Metrics["accelerated_blocked_count"] = float64(blockedCount)
+	}
+	// every completion writes a feedback row, and the
+	// backend reads joint pain from the latest one alone:
+	// a session without submitted joint pain clears it.
+	if submit {
+		gen.prevJointPain = append([]string{}, exec.JointPain...)
+	} else {
+		gen.prevJointPain = nil
 	}
 	if served.TrajectoryRef != "" {
 		rec.Metrics["trajectory"] = 1

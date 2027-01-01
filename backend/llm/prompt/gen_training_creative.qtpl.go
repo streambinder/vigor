@@ -236,7 +236,7 @@ Contraindications:
 	}
 	qw422016.N().S(`
 `)
-	recoveryApplied := health.VolumeModifier < 1.0 || health.IntensityModifier < 1.0
+	recoveryApplied := health.VolumeModifier != 1.0 || health.IntensityModifier != 1.0
 
 	qw422016.N().S(`
 `)

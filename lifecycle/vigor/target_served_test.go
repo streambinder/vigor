@@ -42,3 +42,38 @@ func TestTargetServedRatio(t *testing.T) {
 		t.Fatalf("no trajectory = %v/%d, want none", ratio, count)
 	}
 }
+
+// Cycle 082: accelerated targets record the fresh modifier
+// and their exercise IDs for the blocked-muscle assert.
+func TestAcceleratedTargetsFreshModifier(t *testing.T) {
+	load := pipeline.LoadProgramming{LoadTargets: []pipeline.LoadTarget{
+		{
+			ExerciseID: "press", Kind: "anchor", WeightKg: 100,
+			PreScalingWeightKg: 100, ScalingReason: "readiness acceleration",
+		},
+		{
+			ExerciseID: "row", Kind: "anchor", WeightKg: 80,
+			PreScalingWeightKg: 80, ScalingReason: "joint-pain caution",
+		},
+	}}
+	raw, err := json.Marshal(load)
+	if err != nil {
+		t.Fatal(err)
+	}
+	training := &model.Training{Trajectory: &model.Trajectory{
+		Steps: []model.ModelStep{{
+			Step: string(pipeline.StepProgramLoad),
+			LLM:  datatypes.NewJSONType(model.LLMStep{Output: string(raw)}),
+		}},
+	}}
+	modifier, ids := acceleratedTargets(training, []athlete.Activity{
+		{ExerciseID: "press", Phase: "work", WeightKG: 105},
+		{ExerciseID: "row", Phase: "work", WeightKG: 72},
+	})
+	if modifier != 1.05 || len(ids) != 1 || ids[0] != "press" {
+		t.Fatalf("modifier %v ids %v, want 1.05/[press]", modifier, ids)
+	}
+	if modifier, ids := acceleratedTargets(&model.Training{}, nil); modifier != 0 || ids != nil {
+		t.Fatalf("no trajectory = %v/%v, want none", modifier, ids)
+	}
+}

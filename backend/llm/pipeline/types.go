@@ -322,6 +322,11 @@ type HealthAssessment struct {
 	IntensityModifier float64 `json:"intensity_modifier"` // 0.0-1.0, 1.0 = no reduction
 	ExtendWarmup      bool    `json:"extend_warmup"`
 	Rationale         string  `json:"rationale"` // internal, not user-facing
+	// RecoveryScore is the judged rubric position (cycle
+	// 082): 0 fully recovered, higher worse. Nil when no
+	// snapshot was judged, so absent data never reads as a
+	// fresh score. Finalization reads it for the fresh gate.
+	RecoveryScore *float64 `json:"recovery_score,omitempty"`
 }
 
 // ProgressionSignal captures a single feedback-driven adjustment from history.
