@@ -14,6 +14,7 @@ import '../providers/auth_provider.dart';
 import '../services/service_locator.dart';
 import '../services/share_service.dart';
 import '../widgets/adaptive/adaptive.dart';
+import '../widgets/block_header.dart';
 import '../widgets/default_avatar.dart';
 import '../widgets/exercise_thumbnail.dart';
 import '../widgets/marquee_text.dart';
@@ -519,115 +520,34 @@ class _SharedTrainingScreenState extends State<SharedTrainingScreen> {
     int totalBlocks,
     bool isDark,
   ) {
-    final showBlockLabel = totalBlocks > 1;
-    final hasChips = block.repeats > 1 || block.rest > 0;
-
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Padding(
-          padding: VigorSpacing.paddingMd,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (showBlockLabel) ...[
-                Center(
-                  child: Text(
-                    'Block $blockNumber',
-                    style: VigorTypography.caption.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: VigorColors.stone,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: VigorSpacing.md),
-              ],
-              ...block.activities.asMap().entries.map(
-                (entry) => Padding(
-                  padding: EdgeInsets.only(
-                    bottom: entry.key < block.activities.length - 1
-                        ? VigorSpacing.md
-                        : 0,
-                  ),
-                  child: _buildActivityRow(
-                    entry.value,
-                    isDark,
-                    isFirstInBlock:
-                        entry.key == 0 && hasChips && totalBlocks == 1,
-                  ),
-                ),
-              ),
-            ],
+    return Padding(
+      padding: VigorSpacing.paddingMd,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          BlockHeader(
+            blockNumber: blockNumber,
+            totalBlocks: totalBlocks,
+            repeats: block.repeats,
+            rest: block.rest,
           ),
-        ),
-        if (hasChips)
-          Positioned(
-            top: VigorSpacing.sm,
-            right: VigorSpacing.sm,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (block.repeats > 1)
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: VigorSpacing.sm,
-                      vertical: VigorSpacing.xs,
-                    ),
-                    decoration: BoxDecoration(
-                      color: VigorColors.stone.withValues(alpha: 0.1),
-                      borderRadius: VigorRadius.radiusSm,
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(
-                          Icons.repeat,
-                          size: 12,
-                          color: VigorColors.stone,
-                        ),
-                        const SizedBox(width: VigorSpacing.xs),
-                        Text(
-                          '${block.repeats}x',
-                          style: VigorTypography.data.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: VigorColors.stone,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                if (block.repeats > 1 && block.rest > 0)
-                  const SizedBox(width: VigorSpacing.xs),
-                if (block.rest > 0)
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: VigorSpacing.sm,
-                      vertical: VigorSpacing.xs,
-                    ),
-                    decoration: BoxDecoration(
-                      color: VigorColors.stone.withValues(alpha: 0.1),
-                      borderRadius: VigorRadius.radiusSm,
-                    ),
-                    child: Text(
-                      '${block.rest}s',
-                      style: VigorTypography.data.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: VigorColors.stone,
-                      ),
-                    ),
-                  ),
-              ],
+          const SizedBox(height: VigorSpacing.md),
+          ...block.activities.asMap().entries.map(
+            (entry) => Padding(
+              padding: EdgeInsets.only(
+                bottom: entry.key < block.activities.length - 1
+                    ? VigorSpacing.md
+                    : 0,
+              ),
+              child: _buildActivityRow(entry.value, isDark),
             ),
           ),
-      ],
+        ],
+      ),
     );
   }
 
-  Widget _buildActivityRow(
-    Activity activity,
-    bool isDark, {
-    bool isFirstInBlock = false,
-  }) {
+  Widget _buildActivityRow(Activity activity, bool isDark) {
     final exercise = _parseExercise(activity.detail);
 
     return GestureDetector(

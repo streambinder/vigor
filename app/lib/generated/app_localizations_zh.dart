@@ -611,6 +611,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noEquipment => '无设备';
 
   @override
+  String get blockLabel => '区块';
+
+  @override
   String blockNumber(int number) {
     return '区块 $number';
   }
@@ -618,6 +621,11 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String repeatsCount(int count) {
     return '${count}x';
+  }
+
+  @override
+  String blockRounds(int count) {
+    return '$count轮';
   }
 
   @override

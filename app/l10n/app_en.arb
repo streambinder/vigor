@@ -311,6 +311,7 @@
   "naming": "Naming",
   "trainingRoutines": "Training",
   "noEquipment": "No equipment",
+  "blockLabel": "Block",
   "blockNumber": "Block {number}",
   "@blockNumber": {
     "placeholders": {
@@ -321,6 +322,14 @@
   },
   "repeatsCount": "{count}x",
   "@repeatsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockRounds": "{count} rounds",
+  "@blockRounds": {
     "placeholders": {
       "count": {
         "type": "int"
