@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vigor/design/tokens.dart';
 import 'package:vigor/generated/app_localizations.dart';
 import 'package:vigor/models/exercise.dart';
 import 'package:vigor/models/profile.dart';
@@ -161,6 +162,13 @@ Future<void> _openModal(
   await tester.pumpAndSettle();
 }
 
+Color? _mediaBackgroundColor(WidgetTester tester) {
+  final container = tester.widget<Container>(
+    find.byKey(const ValueKey('exercise-modal-media-background')),
+  );
+  return container.color;
+}
+
 void main() {
   testWidgets(
     'shows the male still by default, with the 3D toggle when animated',
@@ -206,6 +214,26 @@ void main() {
     await _openModal(tester, _exercise(id: 'squat'), {});
     expect(find.byIcon(Icons.fitness_center), findsOneWidget);
     expect(find.byIcon(Icons.view_in_ar), findsNothing);
+  });
+
+  testWidgets('still sits on the timer indigo background', (tester) async {
+    await _openModal(tester, _exercise(id: 'squat'), {
+      'squat': (female: _pixel, male: _redPixel),
+    });
+    // Same dark blue palette token as the workout timer display area,
+    // with the still at full opacity above it.
+    expect(_mediaBackgroundColor(tester), VigorColors.indigo);
+    expect(find.byType(Image), findsOneWidget);
+    expect(find.byType(Opacity), findsNothing);
+  });
+
+  testWidgets('placeholder sits on indigo with a translucent icon', (
+    tester,
+  ) async {
+    await _openModal(tester, _exercise(id: 'squat'), {});
+    expect(_mediaBackgroundColor(tester), VigorColors.indigo);
+    final icon = tester.widget<Icon>(find.byIcon(Icons.fitness_center));
+    expect(icon.color, VigorColors.washi.withValues(alpha: 0.4));
   });
 
   testWidgets('shows one numbered instruction list, with no tab machinery', (
