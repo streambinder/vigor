@@ -1254,6 +1254,12 @@ abstract class AppLocalizations {
   /// **'No equipment'**
   String get noEquipment;
 
+  /// No description provided for @blockLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get blockLabel;
+
   /// No description provided for @blockNumber.
   ///
   /// In en, this message translates to:
@@ -1265,6 +1271,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count}x'**
   String repeatsCount(int count);
+
+  /// No description provided for @blockRounds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} rounds'**
+  String blockRounds(int count);
 
   /// No description provided for @durationSeconds.
   ///

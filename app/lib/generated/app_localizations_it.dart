@@ -630,6 +630,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get noEquipment => 'Nessuna attrezzatura';
 
   @override
+  String get blockLabel => 'Blocco';
+
+  @override
   String blockNumber(int number) {
     return 'Blocco $number';
   }
@@ -640,13 +643,18 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String blockRounds(int count) {
+    return '$count giri';
+  }
+
+  @override
   String durationSeconds(int seconds) {
     return '${seconds}s';
   }
 
   @override
   String restSeconds(int seconds) {
-    return '${seconds}s riposo';
+    return '${seconds}s recupero';
   }
 
   @override
@@ -2515,7 +2523,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get randomExercise => 'Esercizio casuale';
 
   @override
-  String get restSecondsLabel => 'Riposo (s)';
+  String get restSecondsLabel => 'Recupero (s)';
 
   @override
   String get failedToFetchAlternative =>

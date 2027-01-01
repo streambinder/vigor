@@ -611,6 +611,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get noEquipment => '장비 없음';
 
   @override
+  String get blockLabel => '블록';
+
+  @override
   String blockNumber(int number) {
     return '블록 $number';
   }
@@ -618,6 +621,11 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String repeatsCount(int count) {
     return '${count}x';
+  }
+
+  @override
+  String blockRounds(int count) {
+    return '$count라운드';
   }
 
   @override

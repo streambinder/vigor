@@ -630,6 +630,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get noEquipment => 'Sans équipement';
 
   @override
+  String get blockLabel => 'Bloc';
+
+  @override
   String blockNumber(int number) {
     return 'Bloc $number';
   }
@@ -637,6 +640,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String repeatsCount(int count) {
     return '${count}x';
+  }
+
+  @override
+  String blockRounds(int count) {
+    return '$count tours';
   }
 
   @override
