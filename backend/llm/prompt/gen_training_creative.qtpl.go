@@ -288,13 +288,6 @@ Routine structure:
 	}
 	qw422016.N().S(`
 `)
-	if history.RecentIssue != "" {
-		qw422016.N().S(`
-Recent issue: `)
-		qw422016.E().S(history.RecentIssue)
-	}
-	qw422016.N().S(`
-`)
 	if len(recentNames) > 0 {
 		qw422016.N().S(`
 Do not reuse these names: `)

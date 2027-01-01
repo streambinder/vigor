@@ -71,8 +71,6 @@ Contraindications:
 {% endif %}{% endif %}
 {% if health.VolumeModifier >= 1.0 %}No recovery load reduction was applied to the pose holds.
 {% endif %}
-{% if history.RecentIssue != "" %}
-Recent issue: {%s history.RecentIssue %}{% endif %}
 {% if len(recentNames) > 0 %}
 Do not reuse these names: {%s strings.Join(recentNames, ", ") %}{% endif %}
 {% if usedKnowledge != "" %}

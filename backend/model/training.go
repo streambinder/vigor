@@ -190,8 +190,6 @@ type TrainingFeedback struct {
 	ID               uuid.UUID      `gorm:"type:uuid;default:uuid_generate_v4();primaryKey" json:"id"`
 	TrainingID       uuid.UUID      `gorm:"type:uuid;not null;uniqueIndex:idx_feedback_training_user" json:"trainingId"`
 	UserID           uuid.UUID      `gorm:"type:uuid;not null;uniqueIndex:idx_feedback_training_user" json:"userId"`
-	Quality          *bool          `json:"quality"`
-	QualityReason    string         `json:"qualityReason"`
 	Message          string         `json:"message"`
 	ActivityFeedback datatypes.JSON `gorm:"type:jsonb" json:"activityFeedback"` // map[exerciseID]string
 	ActivityActuals  datatypes.JSON `gorm:"type:jsonb" json:"activityActuals"`  // map[activityID]ActivityActual

@@ -110,36 +110,6 @@ func GetUsers() ([]model.User, error) {
 	return users, err
 }
 
-type ModelQualityPoint struct {
-	Model string
-	Count int64
-}
-
-func GetBadQualityPerModel() ([]ModelQualityPoint, error) {
-	if DB == nil {
-		return nil, nil
-	}
-	var results []ModelQualityPoint
-	err := DB.Raw(`
-		SELECT s.llm->>'model' AS model, COUNT(DISTINCT f.training_id) AS count
-		FROM training_feedbacks f
-		JOIN trajectories t ON t.training_id = f.training_id
-		JOIN LATERAL (
-			SELECT llm FROM model_steps
-			WHERE trajectory_id = t.id
-			  AND kind = 'llm'
-			  AND llm->>'model' IS NOT NULL
-			  AND llm->>'model' != ''
-			ORDER BY position
-			LIMIT 1
-		) s ON true
-		WHERE f.quality = false
-		GROUP BY s.llm->>'model'
-		ORDER BY count DESC
-	`).Scan(&results).Error
-	return results, err
-}
-
 func DeleteReport(id string) error {
 	if DB == nil {
 		return nil

@@ -368,8 +368,8 @@ func TestLoadTargetNewExercisePrior(t *testing.T) {
 	}
 }
 
-// Too hard decreases by the class step, quality-bad anchors
-// at fewer reps, unrated history anchors the performed dose,
+// Too hard decreases by the class step, unrated history
+// anchors the performed dose,
 // and duration or undeclared methodologies get no targets.
 func TestLoadTargetOtherRatings(t *testing.T) {
 	classes := shippedLoadClasses(t)
@@ -394,14 +394,6 @@ func TestLoadTargetOtherRatings(t *testing.T) {
 		target.Kind != "decrease" || target.WeightKg != 57 ||
 		target.Reps != 8 {
 		t.Fatalf("too hard target = %+v, want decrease 57kg x8", target)
-	}
-
-	anchor.Rating = "quality_bad"
-	target = targetFor(t, extractLoadTargets(selected, catalog,
-		[]pipeline.LoadAnchor{anchor}, classes, strengthLoadRules(), 80, nil),
-		"barbell-press")
-	if target.WeightKg != 60 || target.Reps != 6 {
-		t.Fatalf("quality bad target = %+v, want 60kg x6", target)
 	}
 
 	anchor.Rating = ""
@@ -656,7 +648,7 @@ func TestLoadTargetNovelPriorChallenge(t *testing.T) {
 }
 
 // Cycle 054: a duration-kind rule prices weight only. The
-// performed anchor repeats on ok, easy, quality_bad, and
+// performed anchor repeats on ok, easy, and
 // unrated ratings and is never scaled by the prior fraction;
 // too easy, too hard, and impossible move it by the class
 // step and decrease percent. Reps stay 0: the dose is
@@ -678,7 +670,6 @@ func TestLoadTargetDurationAnchor(t *testing.T) {
 	}{
 		{"ok", false, 50, "anchor"},
 		{"easy", false, 50, "anchor"},
-		{"quality_bad", false, 50, "anchor"},
 		{"", false, 50, "anchor"},
 		{"too_hard", true, 50, "anchor"},
 		{"impossible", true, 50, "anchor"},

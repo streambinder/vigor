@@ -752,14 +752,13 @@ func catalogExercise(id string) (model.Exercise, error) {
 // fields only.
 func (r *Real) Complete(served engine.Served, exec athlete.Execution, comment string, submitFeedback bool) error {
 	activityFeedback, actuals, challenge, jointPain := completionPayload(served, exec, submitFeedback)
-	quality := exec.Quality
 	message := comment
 	if !submitFeedback {
 		message = ""
 	}
 	completedIn := exec.CompletedInMin * 60
 	_, err := service.CompleteTraining(
-		r.userID, served.TrainingID, &quality, "", message,
+		r.userID, served.TrainingID, message,
 		activityFeedback, actuals, nil, &completedIn, challenge, jointPain,
 	)
 	return err

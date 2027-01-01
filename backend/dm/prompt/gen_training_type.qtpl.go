@@ -111,19 +111,13 @@ Recovery status: volume at `)
 		qw422016.N().S(`
 `)
 	}
-	if len(history.AvoidExercises) > 0 || history.RecentIssue != "" || len(history.RecentNames) > 0 {
+	if len(history.AvoidExercises) > 0 || len(history.RecentNames) > 0 {
 		qw422016.N().S(`
 History:
 `)
 		if len(history.AvoidExercises) > 0 {
 			qw422016.N().S(`- exercises to avoid: `)
 			qw422016.N().S(strings.Join(history.AvoidExercises, ", "))
-			qw422016.N().S(`
-`)
-		}
-		if history.RecentIssue != "" {
-			qw422016.N().S(`- `)
-			qw422016.N().S(history.RecentIssue)
 			qw422016.N().S(`
 `)
 		}

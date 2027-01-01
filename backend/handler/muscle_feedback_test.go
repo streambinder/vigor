@@ -41,7 +41,7 @@ func TestMuscleFeedbackRoutes(t *testing.T) {
 	// joint pain; the feedback read exposes both fields.
 	status, body := doReq(t, app, http.MethodPost,
 		"/training/complete/"+trainingID.String(),
-		[]byte(`{"quality":true,"muscleChallenge":{"chest":0,"back":1,"legs":2},"jointPainMuscles":["legs","chest","legs"]}`),
+		[]byte(`{"muscleChallenge":{"chest":0,"back":1,"legs":2},"jointPainMuscles":["legs","chest","legs"]}`),
 		auth)
 	expectStatus(t, status, http.StatusOK, body)
 	status, body = doReq(t, app, http.MethodGet,
