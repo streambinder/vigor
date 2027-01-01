@@ -652,3 +652,92 @@ func TestAppendResidualNotesSkipsLaterSteps(t *testing.T) {
 		t.Fatalf("later step notes = %v, want none", notes)
 	}
 }
+
+// Cycle 080: the completed-training loader preloads the
+// trajectory steps, so anchor extraction reads the recorded
+// load targets with their scaling provenance.
+func TestLoadCompletedTrainingsPreloadsTrajectorySteps(t *testing.T) {
+	db := setupCoverageDB(t)
+	userID := uuid.New()
+	seedCoverageTraining(t, db, userID, true)
+	seedCoverageTraining(t, db, userID, false)
+
+	trainings, err := loadCompletedTrainings(userID, time.Time{}, 24)
+	if err != nil {
+		t.Fatalf("loadCompletedTrainings: %v", err)
+	}
+	if len(trainings) != 1 {
+		t.Fatalf("trainings = %d, want the completed one", len(trainings))
+	}
+	if trainings[0].Trajectory == nil ||
+		len(trainings[0].Trajectory.Steps) != 1 {
+		t.Fatalf("trajectory = %+v, want steps preloaded",
+			trainings[0].Trajectory)
+	}
+	recent, err := loadCompletedTrainings(
+		userID, time.Now().Add(-time.Hour), 24)
+	if err != nil {
+		t.Fatalf("loadCompletedTrainings recent: %v", err)
+	}
+	if len(recent) != 1 {
+		t.Fatalf("recent = %d, want 1 inside the window", len(recent))
+	}
+	none, err := loadCompletedTrainings(
+		userID, time.Now().Add(time.Hour), 24)
+	if err != nil {
+		t.Fatalf("loadCompletedTrainings future: %v", err)
+	}
+	if len(none) != 0 {
+		t.Fatalf("future window = %d, want none", len(none))
+	}
+}
+
+// The loader surfaces a store failure instead of masking it
+// as an empty anchor window.
+func TestLoadCompletedTrainingsStoreError(t *testing.T) {
+	bareDB(t)
+	if _, err := loadCompletedTrainings(
+		uuid.New(), time.Time{}, 24); err == nil {
+		t.Fatal("loadCompletedTrainings on a bare store must fail")
+	}
+}
+
+// The anchor-window helpers keep their empty-input shapes:
+// no favorites excludes every recent ID, no trainings loads
+// no feedback and resolves no catalog exercise.
+func TestAnchorWindowHelpersEmptyInputs(t *testing.T) {
+	if got := recentExclusions([]string{"a", "b"}, nil); len(got) != 2 {
+		t.Fatalf("recentExclusions no favorites = %v", got)
+	}
+	if got := recentExclusions(
+		[]string{"a", "b"}, []string{"a"}); len(got) != 1 || got[0] != "b" {
+		t.Fatalf("recentExclusions favorite exempt = %v", got)
+	}
+	if got := batchFeedback(uuid.New(), nil); len(got) != 0 {
+		t.Fatalf("batchFeedback empty = %v", got)
+	}
+	if got := batchHeartRate(uuid.New(), nil); len(got) != 0 {
+		t.Fatalf("batchHeartRate empty = %v", got)
+	}
+	exercises, err := catalogExercisesFor(nil, nil)
+	if err != nil || exercises != nil {
+		t.Fatalf("catalogExercisesFor empty = %v, %v", exercises, err)
+	}
+}
+
+// A non-string favorite equipment entry is an unknown
+// equipment error, never a silent skip.
+func TestValidateFavoriteEquipmentNonString(t *testing.T) {
+	err := validateFavoriteEquipment(map[string]any{
+		"preferences": map[string]any{
+			"equipment": []any{42},
+		},
+	})
+	if err == nil {
+		t.Fatal("non-string equipment must fail")
+	}
+	if err := validateFavoriteEquipment(
+		map[string]any{}); err != nil {
+		t.Fatalf("no preferences = %v, want nil", err)
+	}
+}

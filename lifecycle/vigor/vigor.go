@@ -662,12 +662,53 @@ func (r *Real) served(training *model.Training) (engine.Served, error) {
 	replay.Gym = nil
 	replay.Parent = nil
 	exemptIDs, explicitProgram := selectionRecord(training)
+	ratio, targetCount, explicitCount := targetServed(training, activities)
 	return engine.Served{
 		TrainingID: training.ID.String(), Training: &replay,
 		Activities: activities, TrajectoryRef: ref,
 		TypeExemptExerciseIDs: exemptIDs,
 		ExplicitProgram:       explicitProgram,
+		TargetServedRatio:     ratio,
+		TargetCount:           targetCount,
+		ExplicitTargetCount:   explicitCount,
 	}, nil
+}
+
+// targetServed measures the served weight against the priced
+// load targets the load step recorded (cycle 080): the mean
+// served-to-target ratio over priced work targets, their
+// count, and the stated-dose count among them. Demand
+// attribution separates a target priced low from a serve cut
+// below its target. An absent step contributes none.
+func targetServed(
+	training *model.Training,
+	activities []athlete.Activity,
+) (float64, int, int) {
+	if training.Trajectory == nil {
+		return 0, 0, 0
+	}
+	served := make(map[string]float64)
+	for _, activity := range activities {
+		if activity.Phase == "work" && activity.WeightKG > served[activity.ExerciseID] {
+			served[activity.ExerciseID] = activity.WeightKG
+		}
+	}
+	sum, count, explicit := 0.0, 0, 0
+	for _, target := range llm.LoadTargetsFromSteps(training.Trajectory.Steps) {
+		weight, programmed := served[target.ExerciseID]
+		if target.WeightKg <= 0 || !programmed {
+			continue
+		}
+		sum += weight / target.WeightKg
+		count++
+		if target.Kind == "explicit" {
+			explicit++
+		}
+	}
+	if count == 0 {
+		return 0, 0, 0
+	}
+	return sum / float64(count), count, explicit
 }
 
 // selectionRecord reads the code-written records the selection

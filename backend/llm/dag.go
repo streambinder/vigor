@@ -1010,7 +1010,7 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		loadStep = resume.Steps[pipeline.StepProgramLoad]
 	} else {
 		loadTargets = loadTargetsFor(req, exerciseResult, historyResult,
-			resolvedMethodology, exercisesByID, feedback.challenge)
+			resolvedMethodology, exercisesByID, feedback, resolution, effectivePatterns)
 		loadResult, loadStep, err = runLoadNode(
 			ctx, req.Conversation, strategyResult, exerciseResult, historyResult,
 			loadTargets,
@@ -1187,8 +1187,9 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	var cautiousApplied []string
 	var loadCautiousApplied []string
 	var readinessDetail string
+	var cautiousScaled, loadCautiousScaled, skipScaling map[string]bool
+	var readinessApplied bool
 	if !explicitProgram {
-		var cautiousScaled map[string]bool
 		loadResult, cautiousApplied, cautiousScaled = applyCautiousLoad(
 			loadResult, feedback.jointPain, workByID, deloaded,
 			resolvedMethodology.GetWork().RestStepSeconds)
@@ -1202,11 +1203,10 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		for id := range cautiousScaled {
 			skipCautious[id] = true
 		}
-		var loadCautiousScaled map[string]bool
 		loadResult, loadCautiousApplied, loadCautiousScaled = applyCautiousLoad(
 			loadResult, feedback.loadCautious, workByID, skipCautious,
 			resolvedMethodology.GetWork().RestStepSeconds)
-		skipScaling := make(map[string]bool,
+		skipScaling = make(map[string]bool,
 			len(deloaded)+len(cautiousScaled)+len(loadCautiousScaled))
 		for id := range skipCautious {
 			skipScaling[id] = true
@@ -1220,7 +1220,6 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 		for id := range resolution.openerPinIDs() {
 			skipScaling[id] = true
 		}
-		var readinessApplied bool
 		loadResult, readinessDetail, readinessApplied = applyReadinessScaling(
 			loadResult, healthResult, skipScaling,
 			resolvedMethodology.GetWork().RestStepSeconds)
@@ -1242,6 +1241,22 @@ func GenTrainingDAG(ctx context.Context, req TrainingGenerationRequest, onProgre
 	}
 	if usableWork == 0 {
 		return nil, orderedSteps(nodes), fmt.Errorf("program load node: %w", ErrDegenerateGeneration)
+	}
+
+	// scaling provenance rides the recorded targets (cycle
+	// 080) and the load step re-records the scaled program,
+	// so anchor extraction reads the brake that cut the
+	// serve instead of ratcheting the capacity down.
+	loadResult.LoadTargets = annotateScaledTargets(
+		loadResult.LoadTargets, loadResult,
+		scalingReasons(loadResult.LoadTargets, deloaded,
+			cautiousScaled, loadCautiousScaled, skipScaling,
+			readinessApplied))
+	if out, err := json.Marshal(loadResult); err == nil {
+		payload := loadStep.LLM.Data()
+		payload.Output = string(out)
+		loadStep.LLM = datatypes.NewJSONType(payload)
+		nodes[pipeline.StepProgramLoad] = loadStep
 	}
 
 	// rests land on the step the methodology declares in its
@@ -2811,6 +2826,10 @@ type exerciseSignal struct {
 	lastWeight      float64
 	lastReps        int
 	performed       bool
+	// capacityWeight is the pre-scaling weight behind the
+	// performed dose (cycle 080), when a scaling brake cut
+	// the serve and the user performed it as served.
+	capacityWeight float64
 	// performedAgeDays, ratingAgeDays, and seenAgeDays are the
 	// whole days since the performed dose, the latest rating,
 	// and the most recent proposal (cycle 079). The anchor age
@@ -2868,6 +2887,16 @@ func collectExerciseSignals(
 	for _, training := range recentTrainings {
 		fb := recentFeedback[training.ID]
 		ageDays := anchorAgeDays(trainingTime(training))
+		// the recorded load targets carry the scaling
+		// provenance of this session (cycle 080)
+		preScaling := make(map[string]float64)
+		if training.Trajectory != nil {
+			for _, target := range LoadTargetsFromSteps(training.Trajectory.Steps) {
+				if target.PreScalingWeightKg > 0 {
+					preScaling[target.ExerciseID] = target.PreScalingWeightKg
+				}
+			}
+		}
 		actuals := fb.Actuals()
 		doses := make(map[string]sessionDose)
 		unswapped := make(map[string]sessionDose)
@@ -2924,6 +2953,15 @@ func collectExerciseSignals(
 						sig.lastReps = performedDose.Reps
 						sig.performed = true
 						sig.performedAgeDays = ageDays
+						// a braked serve performed as served
+						// keeps its pre-scaling capacity
+						// (cycle 080); a user reduction below
+						// the serve is capability evidence and
+						// carries no capacity.
+						if capacity := preScaling[performedID]; capacity > performedDose.WeightKg &&
+							performedDose.WeightKg >= proposed.WeightKg-0.01 {
+							sig.capacityWeight = capacity
+						}
 					}
 					// per-session top load for the deload trigger:
 					// one entry per training, the heaviest set.

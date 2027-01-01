@@ -198,7 +198,37 @@ func (env *harnessEnv) slotPlan(methodology *model.Methodology) (int, []pipeline
 }
 
 func (env *harnessEnv) loadTargets(selection pipeline.ExerciseSelection, methodology *model.Methodology) []pipeline.LoadTarget {
-	return loadTargetsFor(env.req, selection, env.history, methodology, env.exercisesByID(), env.feedback.challenge)
+	return loadTargetsFor(env.req, selection, env.history, methodology, env.exercisesByID(), env.feedback, env.resolution, env.effectivePatterns)
+}
+
+// targetDeviationReason names the declared brake covering an
+// exercise (cycle 080), empty when none covers it: joint
+// pain or recent-load caution on a primary muscle, a deload
+// progression, or a health intensity modifier below 1. The
+// reason downgrades a target deviation to a warning; without
+// one the deviation violates.
+func (env *harnessEnv) targetDeviationReason(ex model.Exercise) string {
+	for _, muscle := range primaryMusclesOf(ex) {
+		for _, pain := range env.feedback.jointPain {
+			if pain == muscle {
+				return "joint pain caution"
+			}
+		}
+		for _, cautious := range env.feedback.loadCautious {
+			if cautious == muscle {
+				return "recent-load caution"
+			}
+		}
+	}
+	for _, progression := range env.history.Progressions {
+		if progression.ExerciseID == ex.ID && progression.Action == "deload" {
+			return "deload progression"
+		}
+	}
+	if env.health.IntensityModifier > 0 && env.health.IntensityModifier < 1 {
+		return "health intensity modifier"
+	}
+	return ""
 }
 
 type harnessValidateResult struct {
@@ -426,14 +456,41 @@ func (env *harnessEnv) validateDraft(draft harnessDraft) harnessValidateResult {
 						}
 					}
 				}
-				if activity.WeightKg > 0 {
-					if target, priced := targetByID[activity.ExerciseID]; priced {
-						if math.Abs(activity.WeightKg-target.WeightKg) > 0.01 {
-							warn("activity %s weight %gkg differs from priced target %gkg", activity.ExerciseID, activity.WeightKg, target.WeightKg)
+				if target, priced := targetByID[activity.ExerciseID]; priced && routine.Type == "work" {
+					// the priced target binds (cycle 080): a
+					// draft off target beyond half the class
+					// rounding unit violates, so the model
+					// corrects through validate feedback
+					// instead of serving a silent deviation.
+					// A declared brake reason covering the
+					// exercise warns only: joint pain,
+					// recent-load caution, a deload
+					// progression, or a health intensity
+					// modifier below 1.
+					tolerance := 0.01
+					for _, class := range env.req.LoadClasses {
+						if class.ID == target.ClassID && class.RoundingKg > 0 {
+							tolerance = class.RoundingKg/2 + 0.01
 						}
-					} else if !env.resolution.pinIDs()[activity.ExerciseID] {
-						violate("invented load: activity %s carries %gkg with no priced load target; call price_load or emit weight_kg 0", activity.ExerciseID, activity.WeightKg)
 					}
+					if target.WeightKg > 0 &&
+						math.Abs(activity.WeightKg-target.WeightKg) > tolerance {
+						if reason := env.targetDeviationReason(ex); reason != "" {
+							warn("activity %s weight %gkg differs from priced target %gkg (%s)", activity.ExerciseID, activity.WeightKg, target.WeightKg, reason)
+						} else {
+							violate("activity %s weight %gkg differs from priced target %gkg: program the priced target exactly, or declare the brake reason in the load summary", activity.ExerciseID, activity.WeightKg, target.WeightKg)
+						}
+					}
+					if target.WeightKg == 0 && target.Reps > 0 &&
+						activity.Reps > 0 && activity.Reps < target.Reps {
+						if reason := env.targetDeviationReason(ex); reason != "" {
+							warn("activity %s reps %d below priced target %d reps (%s)", activity.ExerciseID, activity.Reps, target.Reps, reason)
+						} else {
+							violate("activity %s reps %d below priced target %d reps: program the priced target exactly", activity.ExerciseID, activity.Reps, target.Reps)
+						}
+					}
+				} else if activity.WeightKg > 0 && !env.resolution.pinIDs()[activity.ExerciseID] {
+					violate("invented load: activity %s carries %gkg with no priced load target; call price_load or emit weight_kg 0", activity.ExerciseID, activity.WeightKg)
 				}
 			}
 		}

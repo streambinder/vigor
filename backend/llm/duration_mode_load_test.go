@@ -221,7 +221,7 @@ func TestDurationModeLoadPricingUnits(t *testing.T) {
 	selected := []pipeline.SelectedExercise{{ExerciseID: "loaded-carry", Phase: "work"}}
 
 	target := targetFor(t, extractLoadTargets(
-		selected, catalog, nil, classes, load, 80, nil), "loaded-carry")
+		selected, catalog, nil, classes, load, 80, nil, nil, nil), "loaded-carry")
 	if target.Kind != "prior" || target.WeightKg != 40 || target.Reps != 0 {
 		t.Fatalf("prior = %+v, want prior 40kg reps 0", target)
 	}
@@ -246,7 +246,7 @@ func TestDurationModeLoadPricingUnits(t *testing.T) {
 		}
 		target = targetFor(t, extractLoadTargets(
 			selected, catalog, []pipeline.LoadAnchor{anchor},
-			classes, load, 80, tc.challenge), "loaded-carry")
+			classes, load, 80, tc.challenge, nil, nil), "loaded-carry")
 		if target.WeightKg != tc.weight || target.Kind != tc.kind || target.Reps != 0 {
 			t.Errorf("rating %q challenge %v target = %+v, want %s %gkg reps 0",
 				tc.rating, tc.challenge, target, tc.kind, tc.weight)
@@ -254,11 +254,11 @@ func TestDurationModeLoadPricingUnits(t *testing.T) {
 	}
 
 	if targets := extractLoadTargets(
-		selected, catalog, nil, classes, load, 0, nil); len(targets) != 0 {
+		selected, catalog, nil, classes, load, 0, nil, nil, nil); len(targets) != 0 {
 		t.Errorf("no-bodyweight targets = %+v, want none", targets)
 	}
 	if targets := extractLoadTargets(
-		selected, catalog, nil, nil, load, 80, nil); len(targets) != 0 {
+		selected, catalog, nil, nil, load, 80, nil, nil, nil); len(targets) != 0 {
 		t.Errorf("no-class targets = %+v, want none", targets)
 	}
 }

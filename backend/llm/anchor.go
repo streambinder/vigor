@@ -90,19 +90,20 @@ func loadAnchorFromSignal(
 		age = sig.performedAgeDays
 	}
 	return pipeline.LoadAnchor{
-		ExerciseID:      exerciseID,
-		Performed:       sig.performed,
-		LastWeight:      sig.lastWeight,
-		LastReps:        sig.lastReps,
-		Rating:          sig.latest,
-		ProposedWeight:  sig.latestProposed.WeightKg,
-		ProposedReps:    sig.latestProposed.Reps,
-		ActualWeight:    sig.latestActual.WeightKg,
-		ActualReps:      sig.latestActual.Reps,
-		Reduced:         sig.latestReduced,
-		ImpossibleCount: sig.impossibleCount,
-		AgeDays:         age,
-		DecayFactor:     anchorDecayFactor(age),
+		ExerciseID:       exerciseID,
+		Performed:        sig.performed,
+		LastWeight:       sig.lastWeight,
+		LastReps:         sig.lastReps,
+		Rating:           sig.latest,
+		ProposedWeight:   sig.latestProposed.WeightKg,
+		ProposedReps:     sig.latestProposed.Reps,
+		ActualWeight:     sig.latestActual.WeightKg,
+		ActualReps:       sig.latestActual.Reps,
+		Reduced:          sig.latestReduced,
+		ImpossibleCount:  sig.impossibleCount,
+		AgeDays:          age,
+		DecayFactor:      anchorDecayFactor(age),
+		CapacityWeightKg: sig.capacityWeight,
 	}
 }
 

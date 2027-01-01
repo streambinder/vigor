@@ -237,7 +237,12 @@ type ExplicitElement struct {
 	Source       string               `json:"source"`
 	Rank         int                  `json:"rank"`
 	Minutes      int                  `json:"minutes,omitempty"`
-	OnlyAsk      bool                 `json:"only_ask,omitempty"`
+	// WeightKg is the kilogram dose the part states for this
+	// element (cycle 080), zero when none is stated. It prices
+	// the explicit load target; a contraindicated pattern
+	// withholds it with a recorded conflict.
+	WeightKg float64 `json:"weight_kg,omitempty"`
+	OnlyAsk  bool    `json:"only_ask,omitempty"`
 	// Scope is the subset scope of a muscle element
 	// (cycle 052): exclusive or emphasis, empty otherwise.
 	Scope   string `json:"scope,omitempty"`
@@ -405,6 +410,11 @@ type LoadAnchor struct {
 	// anchor predates the field and prices undecayed.
 	AgeDays     int     `json:"age_days,omitempty"`
 	DecayFactor float64 `json:"decay_factor,omitempty"`
+	// CapacityWeightKg is the pre-scaling weight of a scaled
+	// serve performed as served (cycle 080): the capacity the
+	// brake hid, so the anchor does not ratchet down. Zero
+	// when no scaled serve stands behind the anchor.
+	CapacityWeightKg float64 `json:"capacity_weight_kg,omitempty"`
 }
 
 // LoadTarget is one exact load prescription extracted for the
@@ -430,6 +440,13 @@ type LoadTarget struct {
 	AnchorAgeDays    int     `json:"anchor_age_days,omitempty"`
 	DecayFactor      float64 `json:"decay_factor,omitempty"`
 	PreDecayWeightKg float64 `json:"pre_decay_weight_kg,omitempty"`
+	// PreScalingWeightKg and ScalingReason record a serve a
+	// scaling brake cut below the priced target (cycle 080):
+	// the weight before the brake and the brake that cut it,
+	// so the next anchor tells a braked serve from a
+	// capability drop. Both empty on an unbraked serve.
+	PreScalingWeightKg float64 `json:"pre_scaling_weight_kg,omitempty"`
+	ScalingReason      string  `json:"scaling_reason,omitempty"`
 }
 
 // HistoryAnalysis is the output of the history analysis node.

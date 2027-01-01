@@ -74,6 +74,14 @@ type Served struct {
 	TrajectoryRef         string
 	TypeExemptExerciseIDs []string
 	ExplicitProgram       bool
+	// TargetServedRatio is the mean served-to-target weight
+	// ratio over priced work targets (cycle 080), and
+	// TargetCount their count; ExplicitTargetCount counts
+	// the stated-dose targets among them. Zero count means
+	// the load step recorded no priced target.
+	TargetServedRatio   float64
+	TargetCount         int
+	ExplicitTargetCount int
 }
 
 // Feedback variants a run can submit. Both channels is the app
@@ -477,6 +485,11 @@ func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, da
 	rec.Anomalies = result.Anomalies
 	for k, v := range result.Metrics {
 		rec.Metrics[k] = v
+	}
+	if served.TargetCount > 0 {
+		rec.Metrics["target_served_ratio"] = served.TargetServedRatio
+		rec.Metrics["target_count"] = float64(served.TargetCount)
+		rec.Metrics["explicit_target_count"] = float64(served.ExplicitTargetCount)
 	}
 	if served.TrajectoryRef != "" {
 		rec.Metrics["trajectory"] = 1

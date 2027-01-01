@@ -8,6 +8,7 @@ Output a JSON object: {"elements": [ ... ], "caps": [ ... ]} where each element 
 - kind: "opener" (asked to start/open the session with it), "finisher" (asked to finish/close with it), "exercise" (a named exercise or machine asked to be included), "muscle" (a muscle group asked to train), "methodology" (a training method asked for), or "exclusion" (something asked to avoid, skip or never do).
 - source: "request" or "gym", the part the mention came from.
 - minutes: the duration asked for this element in minutes, 0 when none is stated. A range takes its lower bound.
+- weight_kg: the load in kilograms the part states for this element, 0 when none is stated. Quote the stated number exactly; never convert, estimate, or infer a load from a scheme, a percentage, or a repetition count.
 - alternatives: array of verbatim mentions offered as alternatives to this element ("a or b" asks for one of them: the first is the mention, the rest are alternatives). Empty when none.
 - only_ask: true when the part asks for only this element or only this muscle group, false otherwise.
 - scope: for a muscle element, "exclusive" when the part asks for only the named muscle groups, "emphasis" when it asks to focus on them without excluding the rest, "" otherwise. A muscle named with no focus or exclusivity wording takes "".
