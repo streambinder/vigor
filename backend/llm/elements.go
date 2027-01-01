@@ -163,6 +163,30 @@ func (r *elementResolution) openerPinIDs() map[string]bool {
 	return ids
 }
 
+// explicitDoses returns the stated kilogram dose per pinned
+// exercise (cycle 085), request rank first so today's dose
+// wins a standing one. A pin meeting a contraindicated
+// pattern prices no dose: the exercise stays at a prudent
+// load and the conflict record names the withheld dose, so
+// the health bound wins over the stated kilograms, never
+// silently.
+func (r *elementResolution) explicitDoses(patterns []string) map[string]float64 {
+	doses := make(map[string]float64)
+	for _, pin := range r.pins {
+		if pin.element.WeightKg <= 0 {
+			continue
+		}
+		if _, taken := doses[pin.exercise.ID]; taken {
+			continue
+		}
+		if matchesContraindicatedPattern(pin.exercise, patterns) {
+			continue
+		}
+		doses[pin.exercise.ID] = pin.element.WeightKg
+	}
+	return doses
+}
+
 func (r *elementResolution) openerMinutes() int {
 	for _, pin := range r.pins {
 		if pin.element.Kind == "opener" {
@@ -714,10 +738,20 @@ func elementPromptNote(resolution elementResolution, patterns []string) string {
 				"- Named exercise: %s (%s) must be in the session.",
 				pin.exercise.Name, pin.exercise.ID))
 		}
+		if pin.element.WeightKg > 0 {
+			lines = append(lines, fmt.Sprintf(
+				"  The user stated %gkg for %s: that dose is its priced load target, program exactly it.",
+				pin.element.WeightKg, pin.exercise.Name))
+		}
 		if matchesContraindicatedPattern(pin.exercise, patterns) {
 			lines = append(lines, fmt.Sprintf(
 				"  %s touches a contraindicated pattern the user explicitly overrode: keep it, program a prudent, moderate load (never maximal), and name the risk in the copy.",
 				pin.exercise.Name))
+			if pin.element.WeightKg > 0 {
+				lines = append(lines, fmt.Sprintf(
+					"  The stated %gkg dose for %s is withheld under the contraindication: program the prudent load instead and name the withheld dose in the copy.",
+					pin.element.WeightKg, pin.exercise.Name))
+			}
 		}
 	}
 	for _, alt := range resolution.unchosen {
@@ -859,10 +893,19 @@ func contraindicationConflicts(resolution elementResolution, patterns, avoid []s
 	var records []pipeline.ConflictRecord
 	for _, pin := range resolution.pins {
 		if matchesContraindicatedPattern(pin.exercise, patterns) || avoidSet[pin.exercise.ID] {
+			reason := "explicit request prevails over the contraindication; prudent load, risk named in the copy"
+			if pin.element.WeightKg > 0 &&
+				matchesContraindicatedPattern(pin.exercise, patterns) {
+				// the stated dose is withheld, not forced
+				// (cycle 085): the bubble names both halves.
+				reason = fmt.Sprintf(
+					"explicit request prevails over the contraindication; the stated %gkg dose is withheld for a prudent load, risk named in the copy",
+					pin.element.WeightKg)
+			}
 			records = append(records, pipeline.ConflictRecord{
 				Element: pin.element.Name, Kind: pin.element.Kind, Source: pin.element.Source,
 				Rank: pin.element.Rank, Opponent: "contraindication filter", Winner: "prompt",
-				Reason:     "explicit request prevails over the contraindication; prudent load, risk named in the copy",
+				Reason:     reason,
 				ExerciseID: pin.exercise.ID,
 			})
 		}

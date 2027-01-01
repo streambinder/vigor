@@ -2507,6 +2507,10 @@ func loadCompletedTrainings(
 	limit int,
 ) ([]model.Training, error) {
 	query := database.DB.
+		// trajectory steps carry the recorded load targets
+		// with scaling provenance (cycle 085), so anchor
+		// extraction reads the brake behind a scaled serve.
+		Preload("Trajectory.Steps", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
 		Preload("Routines", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
 		Preload("Routines.Blocks", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
 		Preload("Routines.Blocks.Activities", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).

@@ -137,7 +137,7 @@ func TestAnchorLongWindowReturnAfter60Days(t *testing.T) {
 			{ExerciseID: "machine-press", Phase: "work"},
 		},
 		loadFixtureCatalog(), history.Anchors,
-		shippedLoadClasses(t), strengthLoadRules(), 80, nil)
+		shippedLoadClasses(t), strengthLoadRules(), 80, nil, nil, nil)
 	target := targetFor(t, targets, "machine-press")
 	if target.Kind != "anchor" || target.WeightKg != 92 ||
 		target.PreDecayWeightKg != 100 ||
@@ -161,7 +161,7 @@ func TestAnchorRecentPricesUnchanged(t *testing.T) {
 			{ExerciseID: "machine-press", Phase: "work"},
 		},
 		loadFixtureCatalog(), anchors,
-		shippedLoadClasses(t), strengthLoadRules(), 80, nil)
+		shippedLoadClasses(t), strengthLoadRules(), 80, nil, nil, nil)
 	target := targetFor(t, targets, "machine-press")
 	if target.Kind != "anchor" || target.WeightKg != 100 {
 		t.Fatalf("target = %+v, want anchor 100kg", target)
@@ -227,7 +227,7 @@ func TestAnchorStaleRatingDegradesToUnrated(t *testing.T) {
 			{ExerciseID: "machine-press", Phase: "work"},
 		},
 		loadFixtureCatalog(), anchors,
-		shippedLoadClasses(t), strengthLoadRules(), 80, nil)
+		shippedLoadClasses(t), strengthLoadRules(), 80, nil, nil, nil)
 	target := targetFor(t, targets, "machine-press")
 	if target.Kind != "anchor" || target.WeightKg != 87 ||
 		target.Reps != 8 {
@@ -253,7 +253,7 @@ func TestAnchorBodyweightRepsDecay(t *testing.T) {
 	}
 	targets := extractLoadTargets(selected, catalog,
 		[]pipeline.LoadAnchor{anchor}, shippedLoadClasses(t),
-		strengthLoadRules(), 80, nil)
+		strengthLoadRules(), 80, nil, nil, nil)
 	target := targetFor(t, targets, "bodyweight-pull")
 	if target.Kind != "anchor" || target.Reps != 11 ||
 		target.AnchorAgeDays != 60 {
@@ -264,7 +264,7 @@ func TestAnchorBodyweightRepsDecay(t *testing.T) {
 	anchor.DecayFactor = anchorDecayFactor(400)
 	targets = extractLoadTargets(selected, catalog,
 		[]pipeline.LoadAnchor{anchor}, shippedLoadClasses(t),
-		strengthLoadRules(), 80, nil)
+		strengthLoadRules(), 80, nil, nil, nil)
 	target = targetFor(t, targets, "bodyweight-pull")
 	if target.Reps != strengthLoadRules().RepRange.Min {
 		t.Fatalf("target = %+v, want rep-range floor", target)

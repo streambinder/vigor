@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 	"unicode"
@@ -65,6 +66,7 @@ type rawElement struct {
 	Kind         string   `json:"kind"`
 	Source       string   `json:"source"`
 	Minutes      int      `json:"minutes"`
+	WeightKg     float64  `json:"weight_kg"`
 	Alternatives []string `json:"alternatives"`
 	OnlyAsk      bool     `json:"only_ask"`
 	Scope        string   `json:"scope"`
@@ -219,6 +221,13 @@ func validateRawElements(raw []rawElement, freeText, gymPrompt string) []pipelin
 		if item.Minutes < 0 || item.Minutes > 120 {
 			item.Minutes = 0
 		}
+		// a stated dose keeps the mention provenance rule
+		// (cycle 085): the number itself must appear in the
+		// part it claims, or the dose is an invention and
+		// drops while the element stands.
+		if item.WeightKg <= 0 || !doseInPart(item.WeightKg, part) {
+			item.WeightKg = 0
+		}
 		kind := item.Kind
 		if kind == "opener" {
 			if openerTaken[item.Source] {
@@ -243,8 +252,9 @@ func validateRawElements(raw []rawElement, freeText, gymPrompt string) []pipelin
 		element := pipeline.ExplicitElement{
 			Kind: kind, Mention: mention, Name: mention,
 			Source: item.Source, Rank: ranks[item.Source],
-			Minutes: item.Minutes, OnlyAsk: item.OnlyAsk,
-			Scope: scope,
+			Minutes: item.Minutes, WeightKg: item.WeightKg,
+			OnlyAsk: item.OnlyAsk,
+			Scope:   scope,
 		}
 		altSeen := map[string]bool{normalizeMention(mention): true}
 		for _, alt := range item.Alternatives {
@@ -280,6 +290,33 @@ func normalizeMention(text string) string {
 		}
 	}
 	return strings.TrimSpace(b.String())
+}
+
+// doseInPart reports whether the stated kilogram dose appears
+// as a number in the prompt part (cycle 085): integer and
+// decimal spellings with either decimal separator count, the
+// same provenance the mention carries, never a unit word.
+func doseInPart(weightKg float64, part string) bool {
+	token := ""
+	flush := func() bool {
+		if token == "" {
+			return false
+		}
+		value, err := strconv.ParseFloat(
+			strings.Replace(token, ",", ".", 1), 64)
+		token = ""
+		return err == nil && value == weightKg
+	}
+	for _, r := range part {
+		if unicode.IsDigit(r) || ((r == '.' || r == ',') && token != "") {
+			token += string(r)
+			continue
+		}
+		if flush() {
+			return true
+		}
+	}
+	return flush()
 }
 
 func mentionInPart(mention, part string) bool {

@@ -379,6 +379,12 @@ func (env *harnessEnv) clone() *harnessEnv {
 			feedback.challenge[muscle] = value
 		}
 	}
+	if env.feedback.challengeRun != nil {
+		feedback.challengeRun = make(map[string]int, len(env.feedback.challengeRun))
+		for muscle, value := range env.feedback.challengeRun {
+			feedback.challengeRun[muscle] = value
+		}
+	}
 	if env.feedback.emphasis != nil {
 		feedback.emphasis = make(map[string]int, len(env.feedback.emphasis))
 		for muscle, value := range env.feedback.emphasis {
@@ -576,7 +582,7 @@ func (env *harnessEnv) finalizeDraft(draft harnessDraft) (*finalizedDraft, error
 	// load targets price the finalized selection; the draft
 	// load then takes cleanup and survival.
 	loadTargets := loadTargetsFor(req, exerciseResult, historyResult,
-		resolvedMethodology, exercisesByID, feedback.challenge)
+		resolvedMethodology, exercisesByID, feedback, resolution, effectivePatterns)
 	loadResult := cloneNodeResult(draft.Load)
 	loadResult.LoadTargets = loadTargets
 
@@ -780,6 +786,13 @@ func (env *harnessEnv) finalizeDraft(draft harnessDraft) (*finalizedDraft, error
 	// so the load step mirrors it instead of the pre-scale
 	// program.
 	loadResult.Routines = loadRoutinesFromTraining(training)
+	// scaling provenance rides the recorded targets (cycle
+	// 085): a braked serve records its pre-scaling weight
+	// and brake, so the next anchor does not ratchet down.
+	loadTargets = annotateScaledTargets(loadTargets, loadResult,
+		scalingReasons(loadTargets, deloaded, cautiousScaled,
+			loadCautiousScaled, skipScaling, readinessApplied))
+	loadResult.LoadTargets = loadTargets
 
 	return &finalizedDraft{
 		Strategy:        strategyResult,

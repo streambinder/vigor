@@ -57,7 +57,7 @@ func ExtractLoadTarget(
 	// boundary): its targets keep the rated and prior rules.
 	targets := extractLoadTargets(
 		[]pipeline.SelectedExercise{{ExerciseID: exerciseID, Phase: "work"}},
-		catalog, anchors, classes, load, bodyweightKg, nil,
+		catalog, anchors, classes, load, bodyweightKg, nil, nil, nil,
 	)
 	if len(targets) == 0 {
 		return pipeline.LoadTarget{}, false

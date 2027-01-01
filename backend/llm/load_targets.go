@@ -91,6 +91,35 @@ func challengeSignal(ex model.Exercise, challenge map[string]int) int {
 	return signal
 }
 
+// challengeRunSignal reads the longest consecutive fresh
+// challenge-0 run over an exercise's primary muscles (cycle
+// 085): two running is the repeated under-challenge the load
+// step answers. The run map counts only a latest value of 0,
+// so a run never outlives its signal.
+func challengeRunSignal(ex model.Exercise, challengeRun map[string]int) int {
+	run := 0
+	for _, muscle := range primaryMusclesOf(ex) {
+		if challengeRun[muscle] > run {
+			run = challengeRun[muscle]
+		}
+	}
+	return run
+}
+
+// capacityAnchor returns the anchor pricing reads (cycle
+// 085): a scaled serve performed as served carries its
+// pre-scaling capacity, so progression prices from the
+// capacity the brake hid instead of ratcheting down to the
+// braked dose. A hard rating keeps the performed dose: the
+// user reported the braked dose hard, so no capacity stands.
+func capacityAnchor(anchor pipeline.LoadAnchor) pipeline.LoadAnchor {
+	if anchor.CapacityWeightKg > anchor.LastWeight &&
+		anchor.Rating != "too_hard" && anchor.Rating != "impossible" {
+		anchor.LastWeight = anchor.CapacityWeightKg
+	}
+	return anchor
+}
+
 // similarPriorWeight extracts a new-exercise prior from the
 // performed anchors: a similar exercise shares a primary
 // muscle and the mechanic; same equipment ranks first, then
@@ -243,6 +272,8 @@ func extractLoadTargets(
 	load model.MethodologyLoad,
 	bodyweightKg float64,
 	challenge map[string]int,
+	challengeRun map[string]int,
+	explicitDoses map[string]float64,
 ) []pipeline.LoadTarget {
 	duration := load.Kind == model.LoadKindDuration
 	if !duration && load.RepRange.Max <= 0 {
@@ -303,6 +334,28 @@ func extractLoadTargets(
 		// progression exists for it (cycle 076).
 		durationMode := ex.Mode == "duration"
 		class, matched := model.LoadClassFor(classes, ex)
+		if dose := explicitDoses[sel.ExerciseID]; dose > 0 {
+			// the stated dose is the target (cycle 085),
+			// over anchor and prior, kind explicit so the
+			// provenance never reads as an engine choice. No
+			// class is required: the user stated kilograms,
+			// not a class rule. A contraindicated pin never
+			// reaches this map.
+			target := pipeline.LoadTarget{
+				ExerciseID: sel.ExerciseID,
+				Kind:       "explicit",
+				WeightKg:   dose,
+				Reps:       load.RepRange.Min,
+			}
+			if matched {
+				target.ClassID = class.ID
+			}
+			if duration || durationMode {
+				target.Reps = 0
+			}
+			targets = append(targets, target)
+			continue
+		}
 		if !matched {
 			continue
 		}
@@ -315,10 +368,10 @@ func extractLoadTargets(
 		signal := challengeSignal(ex, challenge)
 		switch {
 		case hasAnchor && anchor.Performed && anchor.LastWeight > 0 && (duration || durationMode):
-			target.WeightKg, target.Kind = anchoredDurationTarget(anchor, class, signal)
+			target.WeightKg, target.Kind = anchoredDurationTarget(anchor, class, signal, challengeRunSignal(ex, challengeRun))
 			applyAnchorDecay(&target, anchor, class.RoundingKg)
 		case hasAnchor && anchor.Performed && anchor.LastWeight > 0:
-			target.WeightKg, target.Reps, target.Kind = anchoredTarget(anchor, load, class, signal)
+			target.WeightKg, target.Reps, target.Kind = anchoredTarget(anchor, load, class, signal, challengeRunSignal(ex, challengeRun))
 			applyAnchorDecay(&target, anchor, class.RoundingKg)
 		case hasAnchor && anchor.Rating == "impossible" &&
 			anchor.ProposedWeight > 0:
@@ -381,7 +434,9 @@ func anchoredTarget(
 	load model.MethodologyLoad,
 	class model.LoadClass,
 	signal int,
+	challengeRun int,
 ) (float64, int, string) {
+	anchor = capacityAnchor(anchor)
 	reps := anchor.LastReps
 	if reps <= 0 {
 		reps = load.RepRange.Min
@@ -414,6 +469,16 @@ func anchoredTarget(
 		// easy path (cycle 053); challenge 2 and no signal
 		// repeat the performed dose.
 		if anchor.Rating == "" && signal == 0 {
+			if challengeRun >= 2 {
+				// barely challenged twice running (cycle
+				// 085): a second rep increment at a fixed
+				// weight repeats the under-challenge, so
+				// the load steps by the class minimum and
+				// reps reset to the range floor.
+				return steppedLoad(anchor.LastWeight,
+						class.StepPercentMin, class.RoundingKg),
+					load.RepRange.Min, "progress"
+			}
 			weight, next := doubleProgression(
 				anchor, load.EasyRepIncrement, load, class)
 			return weight, next, "progress"
@@ -442,7 +507,9 @@ func anchoredDurationTarget(
 	anchor pipeline.LoadAnchor,
 	class model.LoadClass,
 	signal int,
+	challengeRun int,
 ) (float64, string) {
+	anchor = capacityAnchor(anchor)
 	if anchor.Reduced &&
 		(anchor.Rating == "impossible" || anchor.Rating == "too_hard") {
 		return anchor.LastWeight, "anchor"
@@ -464,8 +531,12 @@ func anchoredDurationTarget(
 		// Unrated history under a fresh challenge 0 steps
 		// the load instead (cycle 053).
 		if anchor.Rating == "" && signal == 0 {
+			step := class.StepPercentMin
+			if challengeRun >= 2 {
+				step = class.StepPercentMax
+			}
 			return steppedLoad(anchor.LastWeight,
-				class.StepPercentMin, class.RoundingKg), "progress"
+				step, class.RoundingKg), "progress"
 		}
 		return anchor.LastWeight, "anchor"
 	}
@@ -488,7 +559,9 @@ func loadTargetsFor(
 	history pipeline.HistoryAnalysis,
 	methodology *model.Methodology,
 	poolByID map[string]model.Exercise,
-	challenge map[string]int,
+	feedback muscleFeedback,
+	resolution elementResolution,
+	patterns []string,
 ) []pipeline.LoadTarget {
 	if methodology == nil {
 		return nil
@@ -517,7 +590,8 @@ func loadTargetsFor(
 	}
 	return extractLoadTargets(selection.Exercises, catalog,
 		history.Anchors, req.LoadClasses,
-		methodology.GetWork().Load, bodyweight, challenge)
+		methodology.GetWork().Load, bodyweight, feedback.challenge,
+		feedback.challengeRun, resolution.explicitDoses(patterns))
 }
 
 // progressionCeilingNote renders the ceiling variant lines of
@@ -577,4 +651,73 @@ func progressionCeilingNote(
 			anchor.ExerciseID, anchor.LastReps))
 	}
 	return strings.Join(lines, "")
+}
+
+// annotateScaledTargets records the pre-scaling provenance
+// on every target a scaling brake cut below its priced
+// weight (cycle 085): the weight before the brake and the
+// brake reason, so the next anchor reads the capacity the
+// brake hid instead of ratcheting down to the braked serve.
+// Reasons name candidate brakes per exercise; only an actual
+// cut below the target annotates.
+func annotateScaledTargets(
+	targets []pipeline.LoadTarget,
+	load pipeline.LoadProgramming,
+	reasons map[string]string,
+) []pipeline.LoadTarget {
+	served := make(map[string]float64)
+	for _, routine := range load.Routines {
+		if routine.Type != "work" {
+			continue
+		}
+		for _, block := range routine.Blocks {
+			for _, activity := range block.Activities {
+				if activity.WeightKg > served[activity.ExerciseID] {
+					served[activity.ExerciseID] = activity.WeightKg
+				}
+			}
+		}
+	}
+	annotated := append([]pipeline.LoadTarget{}, targets...)
+	for i := range annotated {
+		reason := reasons[annotated[i].ExerciseID]
+		weight, programmed := served[annotated[i].ExerciseID]
+		if reason == "" || !programmed || annotated[i].WeightKg <= 0 ||
+			weight <= 0 || weight >= annotated[i].WeightKg-0.01 {
+			continue
+		}
+		annotated[i].PreScalingWeightKg = annotated[i].WeightKg
+		annotated[i].ScalingReason = reason
+	}
+	return annotated
+}
+
+// scalingReasons builds the candidate brake reason per
+// exercise from the scaling sets finalization applied: one
+// mechanism owns an exercise, in application order, and
+// readiness candidates every target no earlier brake owned.
+func scalingReasons(
+	targets []pipeline.LoadTarget,
+	deloaded, cautiousScaled, loadCautiousScaled, skipScaling map[string]bool,
+	readinessApplied bool,
+) map[string]string {
+	reasons := make(map[string]string)
+	for id := range deloaded {
+		reasons[id] = "deload"
+	}
+	for id := range cautiousScaled {
+		reasons[id] = "joint-pain caution"
+	}
+	for id := range loadCautiousScaled {
+		reasons[id] = "recent-load caution"
+	}
+	if readinessApplied {
+		for _, target := range targets {
+			if _, owned := reasons[target.ExerciseID]; !owned &&
+				!skipScaling[target.ExerciseID] {
+				reasons[target.ExerciseID] = "readiness scaling"
+			}
+		}
+	}
+	return reasons
 }
