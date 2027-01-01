@@ -1264,6 +1264,17 @@
     }
   },
   "planDeviationSwap": "{exercise} swapped for {replacement}",
+  "planDeviationKept": "{exercise} kept even though {equipment} is missing here",
+  "@planDeviationKept": {
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      },
+      "equipment": {
+        "type": "String"
+      }
+    }
+  },
   "@planDeviationSwap": {
     "placeholders": {
       "exercise": {

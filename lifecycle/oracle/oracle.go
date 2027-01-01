@@ -27,8 +27,13 @@ import (
 // explicit programs from the duration band and measures
 // their ratio separately: duration_out_of_band counts and
 // duration_ratio means are not comparable with version 3
-// for that class. Every other metric keeps its definition.
-const Version = 4
+// for that class. Version 5 (cycle 083) exempts the explicit
+// class (explicit program, plan kept deviation, request pin)
+// from the unservable-equipment anomaly and measures it as
+// unservable_explicit: unservable_count is not comparable
+// with version 4 for that class. Every other metric keeps
+// its definition.
+const Version = 5
 
 // Input is everything the oracle judges about one served training.
 // Training is the served structure as-is: duration is the backend's
@@ -52,13 +57,20 @@ type Input struct {
 	// ratio measures separately. The adapter derives the
 	// flag from the served trajectory record; false means
 	// no reported explicit program.
-	ExplicitProgram    bool
-	SkipWarmupCooldown bool
-	GymEquipment       []string
-	Activities         []athlete.Activity
-	Execution          athlete.Execution
-	LatentFatigue      [7]float64
-	Readiness          *int
+	ExplicitProgram bool
+	// EquipmentExemptExerciseIDs names exercises the product
+	// kept despite missing gym equipment by design for this
+	// session (cycle 083): explicit program pins, plan kept
+	// deviations and request pins with a recorded equipment
+	// conflict. The adapter derives the set from the served
+	// record; empty means no reported exemption.
+	EquipmentExemptExerciseIDs []string
+	SkipWarmupCooldown         bool
+	GymEquipment               []string
+	Activities                 []athlete.Activity
+	Execution                  athlete.Execution
+	LatentFatigue              [7]float64
+	Readiness                  *int
 }
 
 // Result holds the anomalies found, in check order, and the measured
@@ -174,15 +186,27 @@ func checkTypes(in Input, work []athlete.Activity, res *Result) {
 
 // checkEquipment enforces that every required equipment item is present
 // in the gym. An empty gym list serves only equipment-free activities.
+// The explicit class is exempt by design (cycle 083): an exercise the
+// user explicitly asked for stays despite missing equipment, recorded
+// upstream, and counts separately as unservable_explicit, never as an
+// anomaly.
 func checkEquipment(in Input, res *Result) {
 	available := map[string]bool{}
 	for _, equipment := range in.GymEquipment {
 		available[equipment] = true
 	}
-	unservable := 0
+	exempt := map[string]bool{}
+	for _, id := range in.EquipmentExemptExerciseIDs {
+		exempt[id] = true
+	}
+	unservable, explicit := 0, 0
 	for _, act := range in.Activities {
 		for _, equipment := range act.Equipment {
 			if !available[equipment] {
+				if exempt[act.ExerciseID] {
+					explicit++
+					continue
+				}
 				unservable++
 				res.Anomalies = append(res.Anomalies, fmt.Sprintf(
 					"unservable_equipment: %s needs %s", act.ExerciseID, equipment))
@@ -190,6 +214,7 @@ func checkEquipment(in Input, res *Result) {
 		}
 	}
 	res.Metrics["unservable_count"] = float64(unservable)
+	res.Metrics["unservable_explicit"] = float64(explicit)
 }
 
 // checkPhases enforces warmup and cooldown presence against the skip

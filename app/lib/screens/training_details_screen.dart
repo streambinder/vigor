@@ -160,6 +160,10 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
     final text = switch (deviation.kind) {
       'skip' => l10n.planDeviationSkip(exercise),
       'swap' => l10n.planDeviationSwap(exercise, replacement),
+      'kept' => l10n.planDeviationKept(
+        exercise,
+        (deviation.missingEquipment ?? const <String>[]).join(', '),
+      ),
       _ => l10n.planDeviationSubstitute(exercise, replacement),
     };
     final reason = switch (deviation.reason) {
@@ -168,6 +172,7 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
       'feedback' => l10n.planDeviationReasonFeedback,
       _ => deviation.reason,
     };
+    if (deviation.kind == 'kept') return text;
     return reason.isEmpty ? text : '$text · $reason';
   }
 

@@ -898,6 +898,7 @@
   "planDeviationSubstitute": "{exercise}を{replacement}に置換",
   "planDeviationSkip": "{exercise}をスキップ",
   "planDeviationSwap": "{exercise}を{replacement}に交換",
+  "planDeviationKept": "{equipment}がなくても{exercise}はそのまま",
   "planDeviationReasonEquipment": "器具が利用できません",
   "planDeviationReasonSafety": "安全のため",
   "swapExercise": "エクササイズを変更",

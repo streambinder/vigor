@@ -2633,6 +2633,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String planDeviationKept(String exercise, String equipment) {
+    return '即使缺少$equipment，仍保留$exercise';
+  }
+
+  @override
   String get planDeviationReasonEquipment => '器械不可用';
 
   @override

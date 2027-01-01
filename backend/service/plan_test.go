@@ -57,7 +57,7 @@ func planTestDay() model.PlanDay {
 
 func TestResolvePlanDayAlternativeFirst(t *testing.T) {
 	res := resolvePlanDay(planTestDay(), planTestCatalog(),
-		nil, nil, 80, 1, nil)
+		nil, nil, 80, 1, nil, nil)
 	if len(res.routines) != 1 || len(res.routines[0].Blocks) != 1 {
 		t.Fatalf("routines: %+v", res.routines)
 	}
@@ -74,8 +74,8 @@ func TestResolvePlanDayAlternativeFirst(t *testing.T) {
 }
 
 func TestResolvePlanDayReadinessScalesLoadOnly(t *testing.T) {
-	full := resolvePlanDay(planTestDay(), planTestCatalog(), nil, nil, 80, 1, nil)
-	scaled := resolvePlanDay(planTestDay(), planTestCatalog(), nil, nil, 80, planCautiousFactor, nil)
+	full := resolvePlanDay(planTestDay(), planTestCatalog(), nil, nil, 80, 1, nil, nil)
+	scaled := resolvePlanDay(planTestDay(), planTestCatalog(), nil, nil, 80, planCautiousFactor, nil, nil)
 	fullBlock := full.routines[0].Blocks[0]
 	scaledBlock := scaled.routines[0].Blocks[0]
 	if fullBlock.Activities[0].WeightKg != 60 {
@@ -98,7 +98,7 @@ func TestResolvePlanDayFreshAcceleration(t *testing.T) {
 		{ExerciseID: "bench-press", Performed: true, LastWeight: 60, LastReps: 8},
 	}
 	res := resolvePlanDay(planTestDay(), planTestCatalog(),
-		anchors, nil, 80, planFreshFactor, nil)
+		anchors, nil, 80, planFreshFactor, nil, nil)
 	block := res.routines[0].Blocks[0]
 	activity := block.Activities[0]
 	// prescribed 60kg is the ceiling: the bonus cannot pass it
@@ -120,7 +120,7 @@ func TestResolvePlanDayFreshAcceleration(t *testing.T) {
 		PriorFraction: 0.8, RoundingKg: 0.5,
 	}}
 	res = resolvePlanDay(day, planTestCatalog(),
-		anchors, classes, 80, planFreshFactor, nil)
+		anchors, classes, 80, planFreshFactor, nil, nil)
 	activity = res.routines[0].Blocks[0].Activities[0]
 	if activity.WeightKg != 63 {
 		t.Fatalf("fresh anchored load = %v, want 63", activity.WeightKg)
@@ -137,7 +137,7 @@ func TestResolvePlanDayFreshAcceleration(t *testing.T) {
 	// and rounding never crosses the cap
 	classes[0].StepPercentMin = 2.5
 	res = resolvePlanDay(day, planTestCatalog(),
-		anchors, classes, 80, planFreshFactor, nil)
+		anchors, classes, 80, planFreshFactor, nil, nil)
 	if got := res.routines[0].Blocks[0].Activities[0].WeightKg; got != 61.5 {
 		t.Fatalf("class-capped fresh load = %v, want 61.5", got)
 	}
@@ -146,7 +146,7 @@ func TestResolvePlanDayFreshAcceleration(t *testing.T) {
 		{ExerciseID: "bench-press", Performed: true, LastWeight: 29, LastReps: 8},
 	}
 	res = resolvePlanDay(day, planTestCatalog(),
-		light, classes, 80, planFreshFactor, nil)
+		light, classes, 80, planFreshFactor, nil, nil)
 	if got := res.routines[0].Blocks[0].Activities[0].WeightKg; got != 30 {
 		t.Fatalf("rounding-capped fresh load = %v, want 30", got)
 	}
@@ -165,7 +165,7 @@ func TestResolvePlanDaySafetySubstitutionAndSkip(t *testing.T) {
 	day := planTestDay()
 	day.Work[0].Blocks[0].Slots[0].Alternatives = day.Work[0].Blocks[0].Slots[0].Alternatives[:1]
 	res := resolvePlanDay(day, planTestCatalog(), nil, nil, 80, 1,
-		map[string]bool{"chest": true})
+		map[string]bool{"chest": true}, nil)
 	if len(res.routines) != 0 {
 		t.Fatalf("flagged slot with no unflagged similar must skip: %+v", res.routines)
 	}
@@ -181,7 +181,7 @@ func TestResolvePlanDayEmptyAreasAndHistoryChoice(t *testing.T) {
 	anchors := []pipeline.LoadAnchor{
 		{ExerciseID: "chest-press", Performed: true, LastWeight: 40, LastReps: 12},
 	}
-	res := resolvePlanDay(day, planTestCatalog(), anchors, nil, 80, 1, nil)
+	res := resolvePlanDay(day, planTestCatalog(), anchors, nil, 80, 1, nil, nil)
 	if len(res.routines) != 1 || res.routines[0].Type != "work" {
 		t.Fatalf("empty areas must produce no routine: %+v", res.routines)
 	}
@@ -543,5 +543,41 @@ func TestPlanCRUDAndGeneration(t *testing.T) {
 	}
 	if _, err := SharePlan(userID, plan.ID); err != nil {
 		t.Fatalf("share archived plan: %v", err)
+	}
+}
+
+// Cycle 083: a plan slot the declared session gym cannot
+// serve stays unchanged and bubbles up as a kept deviation
+// with the missing equipment and the description sentence;
+// equipment present, or an empty list, bubbles nothing.
+func TestResolvePlanDayKeptEquipmentDeviation(t *testing.T) {
+	res := resolvePlanDay(planTestDay(), planTestCatalog(),
+		nil, nil, 80, 1, nil, []string{"dumbbell"})
+	activity := res.routines[0].Blocks[0].Activities[0]
+	if activity.ExerciseID != "bench-press" {
+		t.Fatalf("slot changed: %+v, want bench-press kept", activity)
+	}
+	if len(res.deviations) != 1 {
+		t.Fatalf("deviations = %+v, want one kept deviation", res.deviations)
+	}
+	deviation := res.deviations[0]
+	if deviation.Kind != model.PlanDeviationKept || deviation.Reason != "equipment" ||
+		deviation.SlotID != "slot-a" || deviation.ExerciseID != "bench-press" ||
+		len(deviation.MissingEquipment) != 1 || deviation.MissingEquipment[0] != "barbell" {
+		t.Errorf("deviation = %+v, want kept/equipment with barbell missing", deviation)
+	}
+	line := planKeptEquipmentLine(res.deviations, planTestCatalog(), "italian")
+	if line != "Hai chiesto esplicitamente Bench Press: resta anche se manca barbell." {
+		t.Errorf("line = %q, want the kept bubble-up sentence", line)
+	}
+	present := resolvePlanDay(planTestDay(), planTestCatalog(),
+		nil, nil, 80, 1, nil, []string{"barbell"})
+	if len(present.deviations) != 0 {
+		t.Errorf("deviations = %+v, want no false bubble", present.deviations)
+	}
+	unrestricted := resolvePlanDay(planTestDay(), planTestCatalog(),
+		nil, nil, 80, 1, nil, nil)
+	if len(unrestricted.deviations) != 0 {
+		t.Errorf("deviations = %+v, want unrestricted silence", unrestricted.deviations)
 	}
 }

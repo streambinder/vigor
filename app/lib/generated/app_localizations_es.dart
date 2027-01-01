@@ -2725,6 +2725,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String planDeviationKept(String exercise, String equipment) {
+    return '$exercise se mantiene aunque falte $equipment';
+  }
+
+  @override
   String get planDeviationReasonEquipment => 'Equipamiento no disponible';
 
   @override

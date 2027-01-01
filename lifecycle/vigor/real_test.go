@@ -406,7 +406,9 @@ func TestSelectionRecordFromTrajectory(t *testing.T) {
 	selection := `{"conflicts":[` +
 		`{"opponent":"type filter","winner":"prompt","exercise_id":"opener"},` +
 		`{"opponent":"type filter","winner":"filter","exercise_id":"lost"},` +
-		`{"opponent":"contraindication","winner":"prompt","exercise_id":"other"}],` +
+		`{"opponent":"contraindication","winner":"prompt","exercise_id":"other"},` +
+		`{"opponent":"equipment","winner":"prompt","exercise_id":"kept","missing_equipment":["barbell"]},` +
+		`{"opponent":"equipment","winner":"hard_floor","exercise_id":"sub"}],` +
 		`"survivals":[` +
 		`{"exercise_id":"fill","kind":"appended"},` +
 		`{"exercise_id":"refused","kind":"unfilled"},` +
@@ -415,7 +417,7 @@ func TestSelectionRecordFromTrajectory(t *testing.T) {
 	step := model.NewLLMStep(model.LLMStep{Output: selection})
 	step.Step = "SELECT_EXERCISES"
 	training := &model.Training{Trajectory: &model.Trajectory{Steps: []model.ModelStep{step}}}
-	got, explicit := selectionRecord(training)
+	got, explicit, equipmentExempt := selectionRecord(training)
 	want := []string{"fill", "opener"}
 	if len(got) != len(want) || got[0] != want[0] || got[1] != want[1] {
 		t.Errorf("exempt = %v, want %v", got, want)
@@ -423,13 +425,16 @@ func TestSelectionRecordFromTrajectory(t *testing.T) {
 	if !explicit {
 		t.Error("explicit program record not read")
 	}
-	if got, explicit := selectionRecord(&model.Training{}); len(got) != 0 || explicit {
+	if len(equipmentExempt) != 1 || equipmentExempt[0] != "kept" {
+		t.Errorf("equipment exempt = %v, want [kept]", equipmentExempt)
+	}
+	if got, explicit, equipmentExempt := selectionRecord(&model.Training{}); len(got) != 0 || explicit || len(equipmentExempt) != 0 {
 		t.Errorf("no trajectory record = %v, %v", got, explicit)
 	}
 	broken := model.NewLLMStep(model.LLMStep{Output: "not json"})
 	broken.Step = "SELECT_EXERCISES"
 	training.Trajectory.Steps = []model.ModelStep{broken}
-	if got, explicit := selectionRecord(training); len(got) != 0 || explicit {
+	if got, explicit, _ := selectionRecord(training); len(got) != 0 || explicit {
 		t.Errorf("unparsable step record = %v, %v", got, explicit)
 	}
 }

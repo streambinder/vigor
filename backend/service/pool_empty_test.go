@@ -367,11 +367,17 @@ func TestBuildPoolTables(t *testing.T) {
 		{ID: "hold", Name: "Hold", Muscles: []string{"core"}, Mode: "duration"},
 	}
 	warmup := []model.Exercise{{ID: "march", Name: "March", Mode: "duration"}}
-	catalog := []model.Exercise{{ID: "pin", Name: "Pin", Muscles: []string{"back"}, Mode: "reps"}}
+	catalog := []model.Exercise{{ID: "pin", Name: "Pin", Muscles: []string{"back"}, Mode: "reps", Loadable: true}}
 	tables := buildPoolTables(work, warmup, nil, catalog, nil,
 		[]model.Modifier{{ID: "tempo"}, {ID: "load", IsWeighted: true}})
 	if tables.validExerciseIDs["squat"] == "" || tables.validExerciseIDs["march"] == "" {
 		t.Errorf("valid IDs = %v, want work and warmup stations", tables.validExerciseIDs)
+	}
+	// cycle 083: a pin kept despite missing equipment serves
+	// from the element catalog and must validate as served.
+	if tables.validExerciseIDs["pin"] == "" || !tables.weightedExerciseIDs["pin"] {
+		t.Errorf("catalog pin valid/weighted = %v/%v, want both",
+			tables.validExerciseIDs, tables.weightedExerciseIDs)
 	}
 	if !tables.weightedExerciseIDs["squat"] || tables.weightedExerciseIDs["hold"] {
 		t.Errorf("weighted = %v, want only the loadable station", tables.weightedExerciseIDs)

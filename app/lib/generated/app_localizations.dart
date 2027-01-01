@@ -5130,6 +5130,12 @@ abstract class AppLocalizations {
   /// **'{exercise} swapped for {replacement}'**
   String planDeviationSwap(String exercise, String replacement);
 
+  /// No description provided for @planDeviationKept.
+  ///
+  /// In en, this message translates to:
+  /// **'{exercise} kept even though {equipment} is missing here'**
+  String planDeviationKept(String exercise, String equipment);
+
   /// No description provided for @planDeviationReasonEquipment.
   ///
   /// In en, this message translates to:

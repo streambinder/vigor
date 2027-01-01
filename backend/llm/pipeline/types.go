@@ -306,6 +306,14 @@ type ConflictRecord struct {
 	Winner     string `json:"winner"`
 	Reason     string `json:"reason"`
 	ExerciseID string `json:"exercise_id,omitempty"`
+	// MissingEquipment names the declared-equipment items the
+	// element's exercise needs and the gym does not declare
+	// (cycle 083), and ReplacementID/Name the substitute a
+	// hard floor chose. Additive: absent outside an equipment
+	// conflict.
+	MissingEquipment []string `json:"missing_equipment,omitempty"`
+	ReplacementID    string   `json:"replacement_id,omitempty"`
+	ReplacementName  string   `json:"replacement_name,omitempty"`
 }
 
 // Summarizable is the embedded base for all pipeline node outputs.

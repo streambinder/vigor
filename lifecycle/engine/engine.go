@@ -74,6 +74,10 @@ type Served struct {
 	TrajectoryRef         string
 	TypeExemptExerciseIDs []string
 	ExplicitProgram       bool
+	// EquipmentExemptExerciseIDs names exercises kept
+	// despite missing gym equipment by design (cycle 083);
+	// the oracle measures them as unservable_explicit.
+	EquipmentExemptExerciseIDs []string
 	// TargetServedRatio is the mean served-to-target weight
 	// ratio over priced work targets (cycle 085), and
 	// TargetCount their count; ExplicitTargetCount counts
@@ -481,9 +485,10 @@ func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, da
 	result := oracle.Evaluate(oracle.Input{
 		Training: served.Training,
 		Profile:  cfg.Profile, RequestedDuration: duration, RequestedType: req.Type,
-		TypeExemptExerciseIDs: served.TypeExemptExerciseIDs,
-		ExplicitProgram:       served.ExplicitProgram,
-		SkipWarmupCooldown:    req.SkipWarmup, GymEquipment: equipment,
+		TypeExemptExerciseIDs:      served.TypeExemptExerciseIDs,
+		ExplicitProgram:            served.ExplicitProgram,
+		EquipmentExemptExerciseIDs: served.EquipmentExemptExerciseIDs,
+		SkipWarmupCooldown:         req.SkipWarmup, GymEquipment: equipment,
 		Activities: served.Activities, Execution: exec,
 		LatentFatigue: preFatigue, Readiness: readiness,
 	})

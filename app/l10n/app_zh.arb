@@ -898,6 +898,7 @@
   "planDeviationSubstitute": "{exercise} 已替换为 {replacement}",
   "planDeviationSkip": "已跳过 {exercise}",
   "planDeviationSwap": "{exercise} 已换为 {replacement}",
+  "planDeviationKept": "即使缺少{equipment}，仍保留{exercise}",
   "planDeviationReasonEquipment": "器械不可用",
   "planDeviationReasonSafety": "安全原因",
   "swapExercise": "更换动作",

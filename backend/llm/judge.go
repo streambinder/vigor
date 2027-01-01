@@ -362,7 +362,13 @@ func DeterministicGate(in JudgeInput) GateResult {
 				// warmup and cooldown pools are retrieved
 				// without an equipment filter, so a stretch
 				// naming a mat must not fail a session.
-				if routine.Type == "work" && len(available) > 0 && !in.ExplicitProgram {
+				// a request-rank pin wins over equipment
+				// (cycle 083), recorded upstream as an
+				// equipment conflict the prompt won; a
+				// gym-rank pin keeps the check.
+				pinElement, isPin := pins[activity.ExerciseID]
+				requestPin := isPin && pinElement.Rank >= rankRequest
+				if routine.Type == "work" && len(available) > 0 && !in.ExplicitProgram && !requestPin {
 					for _, eq := range ex.Equipment {
 						if !available[eq] {
 							violate(fmt.Sprintf(
@@ -942,6 +948,9 @@ var judgeCriterionSpecs = map[pipeline.JudgeCriterion]judgeCriterionSpec{
 			"extra work or as a finisher is a violation, unless the " +
 			"request or the gym prompt separately asks for it in " +
 			"addition, or a separate explicit element pins it. " +
+			"An element kept despite missing equipment with a recorded " +
+			"equipment conflict the prompt won is adherence, not a " +
+			"violation: the explicit choice wins over equipment. " +
 			"An element absent with a recorded hard-floor, substitution or " +
 			"outranked reason is not a violation, and neither is an " +
 			"element the selection summary or the copy names as " +
@@ -987,7 +996,10 @@ var judgeCriterionSpecs = map[pipeline.JudgeCriterion]judgeCriterionSpec{
 			"the selection summary says the same and the element is " +
 			"absent from the program; an unavailability claim is " +
 			"true when the element is absent from the available " +
-			"exercises. Minor wording and style are not violations. " +
+			"exercises, and copy naming missing equipment for a kept " +
+			"element is true when a conflict record names that " +
+			"equipment as missing. Minor wording and style are not " +
+			"violations. " +
 			"When every claim matches the program, answer no.",
 		severity:        "major",
 		responsibleStep: string(pipeline.StepWriteCopy),
@@ -1347,9 +1359,16 @@ func judgeState(in JudgeInput) string {
 	if len(in.Conflicts) > 0 {
 		b.WriteString("CONFLICT RECORDS:\n")
 		for _, conflict := range in.Conflicts {
-			fmt.Fprintf(&b, "- %q (%s, %s rank %d) vs %s: winner %s. %s\n",
+			fmt.Fprintf(&b, "- %q (%s, %s rank %d) vs %s: winner %s. %s",
 				conflict.Element, conflict.Kind, conflict.Source, conflict.Rank,
 				conflict.Opponent, conflict.Winner, conflict.Reason)
+			if len(conflict.MissingEquipment) > 0 {
+				fmt.Fprintf(&b, " Missing equipment: %s.", strings.Join(conflict.MissingEquipment, ", "))
+			}
+			if conflict.ReplacementName != "" {
+				fmt.Fprintf(&b, " Replacement: %s.", conflict.ReplacementName)
+			}
+			b.WriteString("\n")
 		}
 	}
 	writeDecisionReasons(&b, in.DecisionReasons)
