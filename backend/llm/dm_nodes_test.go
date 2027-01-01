@@ -639,7 +639,7 @@ func TestHistoryNodeProgressions(t *testing.T) {
 		ActivityFeedback: datatypes.JSON(`{"bench-press":"too_easy","squat":"impossible","deadlift":"too_hard"}`),
 	}
 
-	result, step, err := runHistoryNode(context.Background(), "", trainings, feedback, nil, nil, NewKnowledgeTracker())
+	result, step, err := runHistoryNode(context.Background(), "", trainings, feedback, nil, nil, nil, nil, NewKnowledgeTracker())
 	if err != nil {
 		t.Fatalf("runHistoryNode: %v", err)
 	}
@@ -674,7 +674,7 @@ func TestHistoryNodeProgressions(t *testing.T) {
 }
 
 func TestHistoryNodeEmpty(t *testing.T) {
-	result, step, err := runHistoryNode(context.Background(), "", nil, nil, nil, nil, NewKnowledgeTracker())
+	result, step, err := runHistoryNode(context.Background(), "", nil, nil, nil, nil, nil, nil, NewKnowledgeTracker())
 	if err != nil {
 		t.Fatalf("runHistoryNode: %v", err)
 	}

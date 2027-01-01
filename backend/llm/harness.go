@@ -1059,6 +1059,7 @@ func (env *harnessEnv) contextPrompt() (string, string) {
 		elementPromptNote(env.resolution, env.effectivePatterns),
 		promptConstraintNote(env.promptConstraints),
 		feedbackPromptNote(env.feedback),
+		staleAnchorNote(env.history),
 	} {
 		if note != "" {
 			notes.WriteString(note)

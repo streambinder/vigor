@@ -164,6 +164,30 @@ func TestNodeLoadTargetsExact(t *testing.T) {
 		!strings.Contains(system, `"prior" target is a first-session load`) {
 		t.Fatalf("load system prompt misses target rules: %q", system)
 	}
+	// cycle 079: a stale anchor target names its age and decay;
+	// a fresh one stays silent
+	stale := NodeLoadUser(
+		[]pipeline.SelectedExercise{{ExerciseID: "machine-press", Phase: "work"}},
+		map[string]string{}, map[string]bool{}, map[string]int{},
+		[]pipeline.LoadTarget{{
+			ExerciseID: "machine-press", ClassID: "large_compound_machine",
+			Kind: "anchor", WeightKg: 92, Reps: 8, AnchorAgeDays: 60,
+		}},
+		"medium", "high",
+		nil, nil, "", "",
+		nil, nil,
+		false, 45, false,
+		"",
+		0,
+		model.CountRange{}, model.CountRange{},
+	)
+	if !strings.Contains(stale,
+		"(anchor, class large_compound_machine, anchor from 60 days ago, decayed)") {
+		t.Fatalf("load user prompt misses stale anchor age: %q", stale)
+	}
+	if strings.Contains(user, "days ago") {
+		t.Fatalf("fresh target names an age: %q", user)
+	}
 }
 
 // Cycle 042: the load lines carry the declared difficulty and the

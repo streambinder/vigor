@@ -100,10 +100,10 @@ Exercises to program:
 
 {% if len(targets) > 0 %}
 [LOAD TARGETS]
-{% for _, target := range targets %}{% if explicitProgram && target.Reps > 0 %}- {%s target.ExerciseID %}: weight_kg {%s fmt.Sprintf("%g", target.WeightKg) %}, program reps ({%s target.Kind %}, class {%s target.ClassID %})
-{% elseif target.WeightKg == 0 && target.Reps > 0 %}- {%s target.ExerciseID %}: weight_kg 0, reps {%d target.Reps %} exact bodyweight ({%s target.Kind %})
-{% elseif target.Reps > 0 %}- {%s target.ExerciseID %}: weight_kg {%s fmt.Sprintf("%g", target.WeightKg) %}, reps {%d target.Reps %} ({%s target.Kind %}, class {%s target.ClassID %})
-{% else %}- {%s target.ExerciseID %}: weight_kg {%s fmt.Sprintf("%g", target.WeightKg) %}, duration dose ({%s target.Kind %}, class {%s target.ClassID %})
+{% for _, target := range targets %}{% if explicitProgram && target.Reps > 0 %}- {%s target.ExerciseID %}: weight_kg {%s fmt.Sprintf("%g", target.WeightKg) %}, program reps ({%s target.Kind %}, class {%s target.ClassID %}{% if target.AnchorAgeDays > 14 %}, anchor from {%d target.AnchorAgeDays %} days ago, decayed{% endif %})
+{% elseif target.WeightKg == 0 && target.Reps > 0 %}- {%s target.ExerciseID %}: weight_kg 0, reps {%d target.Reps %} exact bodyweight ({%s target.Kind %}{% if target.AnchorAgeDays > 14 %}, anchor from {%d target.AnchorAgeDays %} days ago, decayed{% endif %})
+{% elseif target.Reps > 0 %}- {%s target.ExerciseID %}: weight_kg {%s fmt.Sprintf("%g", target.WeightKg) %}, reps {%d target.Reps %} ({%s target.Kind %}, class {%s target.ClassID %}{% if target.AnchorAgeDays > 14 %}, anchor from {%d target.AnchorAgeDays %} days ago, decayed{% endif %})
+{% else %}- {%s target.ExerciseID %}: weight_kg {%s fmt.Sprintf("%g", target.WeightKg) %}, duration dose ({%s target.Kind %}, class {%s target.ClassID %}{% if target.AnchorAgeDays > 14 %}, anchor from {%d target.AnchorAgeDays %} days ago, decayed{% endif %})
 {% endif %}{% endfor %}
 {% endif %}
 {% if len(modifiers) > 0 %}

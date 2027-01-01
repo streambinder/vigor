@@ -238,7 +238,7 @@ func GenFlowDAG(ctx context.Context, req FlowGenerationRequest, onProgress DAGPr
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			historyResult, historyStep, historyErr = runHistoryNode(ctx, req.Conversation.ID(), req.RecentTrainings, req.RecentFeedback, req.RecentHR, req.Knowledge.FactsFor(pipeline.StepReviewHistory), tracker)
+			historyResult, historyStep, historyErr = runHistoryNode(ctx, req.Conversation.ID(), req.RecentTrainings, req.RecentFeedback, nil, nil, req.RecentHR, req.Knowledge.FactsFor(pipeline.StepReviewHistory), tracker)
 			progress(pipeline.StepReviewHistory)
 		}()
 	} else {
