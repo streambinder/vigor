@@ -181,7 +181,8 @@ func markdown(m Manifest, events []Event, sessions []SessionRecord) string {
 		}
 		for key, value := range s.Metrics {
 			if strings.Contains(key, "challenge") || strings.Contains(key, "rate") ||
-				key == "demand_ratio" || key == "favorite_retention_rate" {
+				key == "demand_ratio" || key == "favorite_retention_rate" ||
+				key == "favorite_distinct_share" || key == "has_favorite" {
 				metricSums[key] += value
 				metricCounts[key]++
 			}

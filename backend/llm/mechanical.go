@@ -747,7 +747,10 @@ func newCandidateFilter(selection pipeline.ExerciseSelection, recent, avoid, pat
 }
 
 func (f candidateFilter) ok(ex model.Exercise) bool {
-	return !f.selected[ex.ID] && !f.recent[ex.ID] && !f.avoid[ex.ID] &&
+	// a favorite is exempt from the recency exclusion (cycle
+	// 084), as it already is at retrieval: avoid, contraindicated
+	// patterns, and rested primaries still win.
+	return !f.selected[ex.ID] && (!f.recent[ex.ID] || ex.Favorite) && !f.avoid[ex.ID] &&
 		!matchesContraindicatedPattern(ex, f.patterns) &&
 		!trainsRestedPrimary(ex, f.restMuscles) &&
 		(f.allowDeprioritized || !f.deprioritized[ex.ID])
@@ -762,7 +765,10 @@ func (f candidateFilter) withDeprioritized() candidateFilter {
 
 // pickPrimary returns the first pool candidate training muscle as
 // primary that passes the filter, preferring compound mechanic:
-// short sessions cover more per slot with multi-joint work.
+// short sessions cover more per slot with multi-joint work. A
+// favorite wins the tie inside its mechanic class (cycle 084):
+// soft bias only, never a quota and never over coverage of
+// another muscle, because the pick already serves this muscle.
 func pickPrimary(candidates []model.Exercise, muscle string, f candidateFilter) (model.Exercise, bool) {
 	if ex, ok := pickPrimaryPass(candidates, muscle, f); ok {
 		return ex, true
@@ -771,18 +777,30 @@ func pickPrimary(candidates []model.Exercise, muscle string, f candidateFilter) 
 }
 
 func pickPrimaryPass(candidates []model.Exercise, muscle string, f candidateFilter) (model.Exercise, bool) {
-	var fallback model.Exercise
-	found := false
+	var compound, favorite, fallback model.Exercise
+	compoundFound, favoriteFound, found := false, false, false
 	for _, ex := range candidates {
 		if !hasPrimaryMuscle(ex, muscle) || !f.ok(ex) {
 			continue
 		}
-		if ex.Mechanic == "compound" {
+		if ex.Mechanic == "compound" && ex.Favorite {
 			return ex, true
+		}
+		if ex.Mechanic == "compound" && !compoundFound {
+			compound, compoundFound = ex, true
+		}
+		if ex.Favorite && !favoriteFound {
+			favorite, favoriteFound = ex, true
 		}
 		if !found {
 			fallback, found = ex, true
 		}
+	}
+	if compoundFound {
+		return compound, true
+	}
+	if favoriteFound {
+		return favorite, true
 	}
 	return fallback, found
 }
@@ -1004,24 +1022,48 @@ func pickEmphasisCandidate(candidates []model.Exercise, muscle string, f candida
 }
 
 func pickEmphasisCandidatePass(candidates []model.Exercise, muscle string, f candidateFilter) (model.Exercise, bool) {
-	var compound, fallback model.Exercise
-	compoundFound, found := false, false
+	// ranking tiers, favorite winning inside each tier (cycle
+	// 084): compound led by the muscle, compound, favorite,
+	// first candidate. The first-led compound favorite returns
+	// at once; the rest rank after the scan.
+	var led, compoundFavorite, compound, favorite, fallback model.Exercise
+	ledFound, compoundFavoriteFound, compoundFound, favoriteFound, found := false, false, false, false, false
 	for _, ex := range candidates {
 		if !hasPrimaryMuscle(ex, muscle) || !f.ok(ex) {
 			continue
 		}
 		if ex.Mechanic == "compound" && len(ex.Muscles) > 0 && ex.Muscles[0] == muscle {
-			return ex, true
+			if ex.Favorite {
+				return ex, true
+			}
+			if !ledFound {
+				led, ledFound = ex, true
+			}
+		}
+		if ex.Mechanic == "compound" && ex.Favorite && !compoundFavoriteFound {
+			compoundFavorite, compoundFavoriteFound = ex, true
 		}
 		if ex.Mechanic == "compound" && !compoundFound {
 			compound, compoundFound = ex, true
+		}
+		if ex.Favorite && !favoriteFound {
+			favorite, favoriteFound = ex, true
 		}
 		if !found {
 			fallback, found = ex, true
 		}
 	}
+	if ledFound {
+		return led, true
+	}
+	if compoundFavoriteFound {
+		return compoundFavorite, true
+	}
 	if compoundFound {
 		return compound, true
+	}
+	if favoriteFound {
+		return favorite, true
 	}
 	return fallback, found
 }
@@ -1157,9 +1199,9 @@ func pickPattern(candidates []model.Exercise, covered map[string]bool, f candida
 }
 
 func pickPatternPass(candidates []model.Exercise, covered map[string]bool, f candidateFilter) (model.Exercise, string, bool) {
-	var fallback model.Exercise
-	var fallbackPattern string
-	found := false
+	var compound, favorite, fallback model.Exercise
+	var compoundPattern, favoritePattern, fallbackPattern string
+	compoundFound, favoriteFound, found := false, false, false
 	for _, ex := range candidates {
 		if !f.ok(ex) {
 			continue
@@ -1168,13 +1210,25 @@ func pickPatternPass(candidates []model.Exercise, covered map[string]bool, f can
 			if covered[pattern] {
 				continue
 			}
-			if ex.Mechanic == "compound" {
+			if ex.Mechanic == "compound" && ex.Favorite {
 				return ex, pattern, true
+			}
+			if ex.Mechanic == "compound" && !compoundFound {
+				compound, compoundPattern, compoundFound = ex, pattern, true
+			}
+			if ex.Favorite && !favoriteFound {
+				favorite, favoritePattern, favoriteFound = ex, pattern, true
 			}
 			if !found {
 				fallback, fallbackPattern, found = ex, pattern, true
 			}
 		}
+	}
+	if compoundFound {
+		return compound, compoundPattern, true
+	}
+	if favoriteFound {
+		return favorite, favoritePattern, true
 	}
 	return fallback, fallbackPattern, found
 }
@@ -1429,9 +1483,9 @@ func pickSubstitutePass(candidates []model.Exercise, gone model.Exercise, muscle
 	// compound press. Family matching reads true patterns only.
 	gonePatterns := []string(gone.MovementPattern)
 	for _, tier := range []int{0, 1, 2} {
-		var fallback model.Exercise
-		var fallbackPattern string
-		found := false
+		var compound, favorite, fallback model.Exercise
+		var compoundPattern, favoritePattern, fallbackPattern string
+		compoundFound, favoriteFound, found := false, false, false
 		for _, ex := range candidates {
 			if !hasPrimaryMuscle(ex, muscle) || !f.ok(ex) {
 				continue
@@ -1453,12 +1507,24 @@ func pickSubstitutePass(candidates []model.Exercise, gone model.Exercise, muscle
 			if pattern == "" && tier < 2 {
 				continue
 			}
-			if ex.Mechanic == "compound" {
+			if ex.Mechanic == "compound" && ex.Favorite {
 				return ex, pattern, true
+			}
+			if ex.Mechanic == "compound" && !compoundFound {
+				compound, compoundPattern, compoundFound = ex, pattern, true
+			}
+			if ex.Favorite && !favoriteFound {
+				favorite, favoritePattern, favoriteFound = ex, pattern, true
 			}
 			if !found {
 				fallback, fallbackPattern, found = ex, pattern, true
 			}
+		}
+		if compoundFound {
+			return compound, compoundPattern, true
+		}
+		if favoriteFound {
+			return favorite, favoritePattern, true
 		}
 		if found {
 			return fallback, fallbackPattern, true
