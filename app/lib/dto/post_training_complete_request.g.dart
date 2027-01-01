@@ -9,8 +9,6 @@ part of 'post_training_complete_request.dart';
 PostTrainingCompleteRequest _$PostTrainingCompleteRequestFromJson(
   Map<String, dynamic> json,
 ) => PostTrainingCompleteRequest(
-  quality: json['quality'] as bool?,
-  qualityReason: json['qualityReason'] as String? ?? '',
   message: json['message'] as String? ?? '',
   activityFeedback:
       (json['activityFeedback'] as Map<String, dynamic>?)?.map(
@@ -35,8 +33,6 @@ PostTrainingCompleteRequest _$PostTrainingCompleteRequestFromJson(
 Map<String, dynamic> _$PostTrainingCompleteRequestToJson(
   PostTrainingCompleteRequest instance,
 ) => <String, dynamic>{
-  'quality': instance.quality,
-  'qualityReason': instance.qualityReason,
   'message': instance.message,
   'activityFeedback': instance.activityFeedback,
   'activityActuals': instance.activityActuals,

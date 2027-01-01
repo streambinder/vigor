@@ -448,8 +448,7 @@ func TestTrainingWriteErrors(t *testing.T) {
 		userID := seedCoverageUser(t, db, "margin@example.com", "")
 		trainingID := seedCoverageTraining(t, db, userID, false)
 		abortMarginWrites(t, db, "trainings", "UPDATE")
-		if _, err := CompleteTraining(userID, trainingID.String(),
-			nil, "", "", nil, nil, nil, nil, nil, nil); err == nil {
+		if _, err := CompleteTraining(userID, trainingID.String(), "", nil, nil, nil, nil, nil, nil); err == nil {
 			t.Fatal("CompleteTraining with a failing save must fail")
 		}
 	})
@@ -460,8 +459,7 @@ func TestTrainingWriteErrors(t *testing.T) {
 		trainingID := seedCoverageTraining(t, db, userID, true)
 		abortMarginWrites(t, db, "trainings", "UPDATE")
 		completedIn := 1800
-		if _, err := UpdateTrainingFeedback(userID, trainingID.String(),
-			nil, "", "", nil, nil, &completedIn, nil, nil); err == nil {
+		if _, err := UpdateTrainingFeedback(userID, trainingID.String(), "", nil, nil, &completedIn, nil, nil); err == nil {
 			t.Fatal("UpdateTrainingFeedback with a failing duration update must fail")
 		}
 	})
@@ -490,11 +488,11 @@ func TestTrainingWriteErrors(t *testing.T) {
 // before any store write, and negative recorded actuals.
 func TestFeedbackValidationErrors(t *testing.T) {
 	userID, trainingID := uuid.New(), uuid.New()
-	if err := upsertTrainingFeedback(userID, trainingID, nil, "", "",
+	if err := upsertTrainingFeedback(userID, trainingID, "",
 		nil, nil, map[string]int{"not-a-muscle": 2}, nil); !errors.Is(err, ErrInvalidMuscleFeedback) {
 		t.Fatalf("upsertTrainingFeedback challenge = %v", err)
 	}
-	if err := upsertTrainingFeedback(userID, trainingID, nil, "", "",
+	if err := upsertTrainingFeedback(userID, trainingID, "",
 		nil, nil, nil, []string{"not-a-muscle"}); !errors.Is(err, ErrInvalidMuscleFeedback) {
 		t.Fatalf("upsertTrainingFeedback joint pain = %v", err)
 	}

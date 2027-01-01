@@ -2250,7 +2250,7 @@ func DeleteTraining(userID uuid.UUID, trainingID string) (isOwner bool, err erro
 }
 
 // CompleteTraining marks a training as completed and records the calling user's feedback.
-func CompleteTraining(userID uuid.UUID, trainingID string, quality *bool, qualityReason, message string, activityFeedback map[string]string, activityActuals map[string]model.ActivityActual, activityReports []string, completedIn *int, muscleChallenge map[string]int, jointPainMuscles []string) (*model.Training, error) {
+func CompleteTraining(userID uuid.UUID, trainingID string, message string, activityFeedback map[string]string, activityActuals map[string]model.ActivityActual, activityReports []string, completedIn *int, muscleChallenge map[string]int, jointPainMuscles []string) (*model.Training, error) {
 	var training model.Training
 	if err := database.DB.
 		Preload("Gym").
@@ -2288,7 +2288,7 @@ func CompleteTraining(userID uuid.UUID, trainingID string, quality *bool, qualit
 
 	// upsert per-user feedback
 	activityFeedbackJSON, _ := json.Marshal(activityFeedback)
-	if err := upsertTrainingFeedback(userID, training.ID, quality, qualityReason, message, activityFeedbackJSON, marshalActivityActuals(activityActuals), muscleChallenge, jointPainMuscles); err != nil {
+	if err := upsertTrainingFeedback(userID, training.ID, message, activityFeedbackJSON, marshalActivityActuals(activityActuals), muscleChallenge, jointPainMuscles); err != nil {
 		return nil, err
 	}
 	if err := recordFeedbackSwapDeviations(&training, userID, activityActuals); err != nil {
@@ -2318,7 +2318,7 @@ func CompleteTraining(userID uuid.UUID, trainingID string, quality *bool, qualit
 }
 
 // UpdateTrainingFeedback updates feedback on an already-completed training for the calling user.
-func UpdateTrainingFeedback(userID uuid.UUID, trainingID string, quality *bool, qualityReason, message string, activityFeedback map[string]string, activityActuals map[string]model.ActivityActual, completedIn *int, muscleChallenge map[string]int, jointPainMuscles []string) (*model.Training, error) {
+func UpdateTrainingFeedback(userID uuid.UUID, trainingID string, message string, activityFeedback map[string]string, activityActuals map[string]model.ActivityActual, completedIn *int, muscleChallenge map[string]int, jointPainMuscles []string) (*model.Training, error) {
 	var training model.Training
 	if err := database.DB.
 		Preload("Gym").
@@ -2357,7 +2357,7 @@ func UpdateTrainingFeedback(userID uuid.UUID, trainingID string, quality *bool, 
 
 	// upsert per-user feedback
 	activityFeedbackJSON, _ := json.Marshal(activityFeedback)
-	if err := upsertTrainingFeedback(userID, training.ID, quality, qualityReason, message, activityFeedbackJSON, marshalActivityActuals(activityActuals), muscleChallenge, jointPainMuscles); err != nil {
+	if err := upsertTrainingFeedback(userID, training.ID, message, activityFeedbackJSON, marshalActivityActuals(activityActuals), muscleChallenge, jointPainMuscles); err != nil {
 		return nil, err
 	}
 	if err := recordFeedbackSwapDeviations(&training, userID, activityActuals); err != nil {
@@ -2619,7 +2619,7 @@ func marshalActivityActuals(actuals map[string]model.ActivityActual) []byte {
 // payload leaves the stored value untouched on conflict, a non-nil
 // one (empty included) replaces it. Challenge stores deviations
 // only; joint pain stores the deduplicated canonical list.
-func upsertTrainingFeedback(userID, trainingID uuid.UUID, quality *bool, qualityReason, message string, activityFeedbackJSON, activityActualsJSON []byte, muscleChallenge map[string]int, jointPainMuscles []string) error {
+func upsertTrainingFeedback(userID, trainingID uuid.UUID, message string, activityFeedbackJSON, activityActualsJSON []byte, muscleChallenge map[string]int, jointPainMuscles []string) error {
 	challenge, err := model.NormalizeMuscleChallenge(muscleChallenge)
 	if err != nil {
 		return err
@@ -2631,8 +2631,6 @@ func upsertTrainingFeedback(userID, trainingID uuid.UUID, quality *bool, quality
 	fb := model.TrainingFeedback{
 		TrainingID:       trainingID,
 		UserID:           userID,
-		Quality:          quality,
-		QualityReason:    qualityReason,
 		Message:          message,
 		ActivityFeedback: activityFeedbackJSON,
 		ActivityActuals:  activityActualsJSON,
@@ -2643,7 +2641,7 @@ func upsertTrainingFeedback(userID, trainingID uuid.UUID, quality *bool, quality
 	if jointPain != nil {
 		fb.JointPainMuscles = datatypes.NewJSONType(jointPain)
 	}
-	columns := []string{"quality", "quality_reason", "message", "activity_feedback", "updated_at"}
+	columns := []string{"message", "activity_feedback", "updated_at"}
 	if activityActualsJSON != nil {
 		columns = append(columns, "activity_actuals")
 	}

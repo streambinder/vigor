@@ -12,7 +12,7 @@
 {% else %}
 {% for _, training := range recentTrainings %}
 {% code fb, hasFb := recentFeedback[training.ID] %}
-- "{%s training.Name %}" | {%d training.DaysSince() %}d ago | {%s training.Methodology %}{% if training.CompletedIn != nil %} | {%d *training.CompletedIn / 60 %}min{% endif %}{% if hasFb && fb.Quality != nil %}{% if *fb.Quality %} | good{% else %} | bad{% if fb.QualityReason != "" %} ({%s fb.QualityReason %}){% endif %}{% endif %}{% endif %}{% if hasFb && fb.Message != "" %} | "{%s fb.Message %}"{% endif %}{% code hr := recentHR[training.ID] %}{% if hr != nil && hr.AvgHR != nil %} | HR avg {%d *hr.AvgHR %}{% if hr.MaxHR != nil %} max {%d *hr.MaxHR %}{% endif %}bpm{% endif %}
+- "{%s training.Name %}" | {%d training.DaysSince() %}d ago | {%s training.Methodology %}{% if training.CompletedIn != nil %} | {%d *training.CompletedIn / 60 %}min{% endif %}{% if hasFb && fb.Message != "" %} | "{%s fb.Message %}"{% endif %}{% code hr := recentHR[training.ID] %}{% if hr != nil && hr.AvgHR != nil %} | HR avg {%d *hr.AvgHR %}{% if hr.MaxHR != nil %} max {%d *hr.MaxHR %}{% endif %}bpm{% endif %}
 {% for _, line := range historyExerciseLines(training, fb) %}  {%s line %}
 {% endfor %}
 {% endfor %}

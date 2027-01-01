@@ -523,8 +523,6 @@ class TrainingService {
 
     final body = <String, dynamic>{};
     if (feedback != null) {
-      body['quality'] = feedback.quality;
-      body['qualityReason'] = feedback.qualityReason;
       body['message'] = feedback.message;
       _addMuscleFeedback(body, feedback);
     }
@@ -573,8 +571,6 @@ class TrainingService {
 
     final body = <String, dynamic>{};
     if (feedback != null) {
-      body['quality'] = feedback.quality;
-      body['qualityReason'] = feedback.qualityReason;
       body['message'] = feedback.message;
       _addMuscleFeedback(body, feedback);
     }

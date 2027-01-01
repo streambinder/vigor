@@ -7,10 +7,6 @@ part 'post_training_complete_request.g.dart';
 
 @JsonSerializable(explicitToJson: true)
 class PostTrainingCompleteRequest {
-  @JsonKey(name: 'quality')
-  final bool? quality;
-  @JsonKey(name: 'qualityReason', defaultValue: '')
-  final String qualityReason;
   @JsonKey(name: 'message', defaultValue: '')
   final String message;
   @JsonKey(name: 'activityFeedback', defaultValue: {})
@@ -27,8 +23,6 @@ class PostTrainingCompleteRequest {
   final List<String>? jointPainMuscles;
 
   PostTrainingCompleteRequest({
-    this.quality,
-    required this.qualityReason,
     required this.message,
     required this.activityFeedback,
     required this.activityActuals,

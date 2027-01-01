@@ -242,7 +242,7 @@ func TestCompleteTraining_LinksSyncedOtherSegmentNotWalk(t *testing.T) {
 	otherID := seed("OTHER", "other-1", now.Add(-35*time.Minute), 24)
 
 	completedIn := 2700
-	if _, err := CompleteTraining(userID, training.ID.String(), nil, "", "",
+	if _, err := CompleteTraining(userID, training.ID.String(), "",
 		nil, nil, nil, &completedIn, nil, nil); err != nil {
 		t.Fatalf("CompleteTraining: %v", err)
 	}
@@ -285,7 +285,7 @@ func TestCompleteTraining_HealthLinkFailureDoesNotBlockCompletion(t *testing.T) 
 	if err := db.Exec(`DROP TABLE health_exercise_sessions`).Error; err != nil {
 		t.Fatalf("drop health sessions: %v", err)
 	}
-	completed, err := CompleteTraining(userID, training.ID.String(), nil, "", "",
+	completed, err := CompleteTraining(userID, training.ID.String(), "",
 		nil, nil, nil, nil, nil, nil)
 	if err != nil {
 		t.Fatalf("CompleteTraining with broken health store: %v", err)
@@ -320,7 +320,7 @@ func TestUpdateTrainingFeedback_RelinksOnCompletedInChange(t *testing.T) {
 		t.Fatalf("seed session: %v", err)
 	}
 	completedIn := 2700
-	if _, err := UpdateTrainingFeedback(userID, training.ID.String(), nil, "", "",
+	if _, err := UpdateTrainingFeedback(userID, training.ID.String(), "",
 		nil, nil, &completedIn, nil, nil); err != nil {
 		t.Fatalf("UpdateTrainingFeedback: %v", err)
 	}

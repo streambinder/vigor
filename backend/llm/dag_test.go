@@ -997,7 +997,7 @@ func TestDropProgressionsWithoutSignal(t *testing.T) {
 		for _, p := range result.Progressions {
 			ids = append(ids, p.ExerciseID)
 		}
-		if !equalStrings(ids, []string{"chest-dip", "curl", "pull-up", "air-squat", "push-up", "plank"}) {
+		if !equalStrings(ids, []string{"chest-dip", "curl", "pull-up", "air-squat", "push-up"}) {
 			t.Errorf("progressions = %v, want only documented signals kept", ids)
 		}
 	})

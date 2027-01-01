@@ -121,7 +121,6 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	}
 	history := pipeline.HistoryAnalysis{
 		Progressions: progressions,
-		RecentIssue:  "last session felt too long",
 	}
 	constraints := pipeline.ConstraintExtraction{
 		ContraindicatedPatterns: []string{"overhead press"},

@@ -79,12 +79,9 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	noZ.HRVHasZScore = false
 	outputs["healthNoZ"] = NodeHealthUser(noZ)
 
-	quality := false
 	avg, max := 120, 150
 	fb := map[uuid.UUID]model.TrainingFeedback{
 		training.ID: {
-			Quality:          &quality,
-			QualityReason:    "too hard",
 			Message:          "brutal",
 			ActivityFeedback: datatypes.JSON(`{"squat":"too_easy","row":"too_hard"}`),
 		},
@@ -94,10 +91,9 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	}
 	outputs["historyFull"] = NodeHistoryUser([]model.Training{training}, fb, hr)
 	outputs["historyEmpty"] = NodeHistoryUser(nil, nil, nil)
-	good := true
-	fb[training.ID] = model.TrainingFeedback{Quality: &good, ActivityFeedback: datatypes.JSON(`{"squat":"ok"}`)}
+	fb[training.ID] = model.TrainingFeedback{ActivityFeedback: datatypes.JSON(`{"squat":"ok"}`)}
 	hr[training.ID] = &model.HealthExerciseSession{AvgHR: &avg}
-	outputs["historyGood"] = NodeHistoryUser([]model.Training{training}, fb, hr)
+	outputs["historyOk"] = NodeHistoryUser([]model.Training{training}, fb, hr)
 	noCompleted := training
 	noCompleted.CompletedIn = nil
 	outputs["historyBare"] = NodeHistoryUser([]model.Training{noCompleted}, nil, nil)
@@ -135,7 +131,7 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	outputs["muscleTargetingInstructions"] = MuscleTargetingInstructions("chest")
 	outputs["muscleEmphasisLevels"] = MuscleEmphasisLevels()
 	outputs["muscleTargetingWhyInstructions"] = MuscleTargetingWhyInstructions()
-	outputs["pickTypeState"] = PickTypeState("build strength at home", []model.Goal{{ID: "hypertrophy", Description: "muscle mass"}}, 45, []string{"dumbbell"}, []string{"free_weights", "bodyweight"}, map[string]int{"free_weights": 3, "bodyweight": 2}, []model.Exercise{{ID: "squat", Name: "Squat", Type: "free_weights"}}, []string{"dumbbell"}, &model.Methodology{ID: "strength", Name: "Strength"}, pipeline.HealthAssessment{VolumeModifier: 0.8, IntensityModifier: 0.9, Rationale: "tired"}, pipeline.HistoryAnalysis{AvoidExercises: []string{"squat"}, RecentIssue: "session \"Leg Day\" was rated bad", RecentNames: []string{"Leg Day"}}, pipeline.ConstraintExtraction{ContraindicatedPatterns: []string{"overhead press"}}, []string{"plyometric"}, []string{"chest"}, "type context", "facts")
+	outputs["pickTypeState"] = PickTypeState("build strength at home", []model.Goal{{ID: "hypertrophy", Description: "muscle mass"}}, 45, []string{"dumbbell"}, []string{"free_weights", "bodyweight"}, map[string]int{"free_weights": 3, "bodyweight": 2}, []model.Exercise{{ID: "squat", Name: "Squat", Type: "free_weights"}}, []string{"dumbbell"}, &model.Methodology{ID: "strength", Name: "Strength"}, pipeline.HealthAssessment{VolumeModifier: 0.8, IntensityModifier: 0.9, Rationale: "tired"}, pipeline.HistoryAnalysis{AvoidExercises: []string{"squat"}, RecentNames: []string{"Leg Day"}}, pipeline.ConstraintExtraction{ContraindicatedPatterns: []string{"overhead press"}}, []string{"plyometric"}, []string{"chest"}, "type context", "facts")
 	outputs["pickTypeInstructions"] = PickTypeInstructions()
 	outputs["pickTypeWhyInstructions"] = PickTypeWhyInstructions()
 
@@ -180,7 +176,7 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	StreamMuscleTargetingInstructions(w, "chest")
 	StreamMuscleEmphasisLevels(w)
 	StreamMuscleTargetingWhyInstructions(w)
-	StreamPickTypeState(w, "build strength at home", []model.Goal{{ID: "hypertrophy", Description: "muscle mass"}}, 45, []string{"dumbbell"}, []string{"free_weights", "bodyweight"}, map[string]int{"free_weights": 3, "bodyweight": 2}, []model.Exercise{{ID: "squat", Name: "Squat", Type: "free_weights"}}, []string{"dumbbell"}, &model.Methodology{ID: "strength", Name: "Strength"}, pipeline.HealthAssessment{VolumeModifier: 0.8, IntensityModifier: 0.9, Rationale: "tired"}, pipeline.HistoryAnalysis{AvoidExercises: []string{"squat"}, RecentIssue: "session \"Leg Day\" was rated bad", RecentNames: []string{"Leg Day"}}, pipeline.ConstraintExtraction{ContraindicatedPatterns: []string{"overhead press"}}, []string{"plyometric"}, []string{"chest"}, "type context", "facts")
+	StreamPickTypeState(w, "build strength at home", []model.Goal{{ID: "hypertrophy", Description: "muscle mass"}}, 45, []string{"dumbbell"}, []string{"free_weights", "bodyweight"}, map[string]int{"free_weights": 3, "bodyweight": 2}, []model.Exercise{{ID: "squat", Name: "Squat", Type: "free_weights"}}, []string{"dumbbell"}, &model.Methodology{ID: "strength", Name: "Strength"}, pipeline.HealthAssessment{VolumeModifier: 0.8, IntensityModifier: 0.9, Rationale: "tired"}, pipeline.HistoryAnalysis{AvoidExercises: []string{"squat"}, RecentNames: []string{"Leg Day"}}, pipeline.ConstraintExtraction{ContraindicatedPatterns: []string{"overhead press"}}, []string{"plyometric"}, []string{"chest"}, "type context", "facts")
 	StreamPickTypeInstructions(w)
 	StreamPickTypeWhyInstructions(w)
 	StreamReadinessInstructions(w)
@@ -221,7 +217,7 @@ func TestPromptTemplatesCoverage(t *testing.T) {
 	WriteMuscleTargetingInstructions(&buf, "chest")
 	WriteMuscleEmphasisLevels(&buf)
 	WriteMuscleTargetingWhyInstructions(&buf)
-	WritePickTypeState(&buf, "build strength at home", []model.Goal{{ID: "hypertrophy", Description: "muscle mass"}}, 45, []string{"dumbbell"}, []string{"free_weights", "bodyweight"}, map[string]int{"free_weights": 3, "bodyweight": 2}, []model.Exercise{{ID: "squat", Name: "Squat", Type: "free_weights"}}, []string{"dumbbell"}, &model.Methodology{ID: "strength", Name: "Strength"}, pipeline.HealthAssessment{VolumeModifier: 0.8, IntensityModifier: 0.9, Rationale: "tired"}, pipeline.HistoryAnalysis{AvoidExercises: []string{"squat"}, RecentIssue: "session \"Leg Day\" was rated bad", RecentNames: []string{"Leg Day"}}, pipeline.ConstraintExtraction{ContraindicatedPatterns: []string{"overhead press"}}, []string{"plyometric"}, []string{"chest"}, "type context", "facts")
+	WritePickTypeState(&buf, "build strength at home", []model.Goal{{ID: "hypertrophy", Description: "muscle mass"}}, 45, []string{"dumbbell"}, []string{"free_weights", "bodyweight"}, map[string]int{"free_weights": 3, "bodyweight": 2}, []model.Exercise{{ID: "squat", Name: "Squat", Type: "free_weights"}}, []string{"dumbbell"}, &model.Methodology{ID: "strength", Name: "Strength"}, pipeline.HealthAssessment{VolumeModifier: 0.8, IntensityModifier: 0.9, Rationale: "tired"}, pipeline.HistoryAnalysis{AvoidExercises: []string{"squat"}, RecentNames: []string{"Leg Day"}}, pipeline.ConstraintExtraction{ContraindicatedPatterns: []string{"overhead press"}}, []string{"plyometric"}, []string{"chest"}, "type context", "facts")
 	WritePickTypeInstructions(&buf)
 	WritePickTypeWhyInstructions(&buf)
 	WriteReadinessInstructions(&buf)

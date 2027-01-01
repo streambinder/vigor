@@ -434,7 +434,7 @@ func pickTypeRequest() *TrainingGenerationRequest {
 
 func pickTypeLayer0() (pipeline.HealthAssessment, pipeline.HistoryAnalysis, pipeline.ConstraintExtraction) {
 	return pipeline.HealthAssessment{VolumeModifier: 0.8, IntensityModifier: 0.9, Rationale: "tired"},
-		pipeline.HistoryAnalysis{AvoidExercises: []string{"squat"}, RecentIssue: `session "Leg Day" was rated bad`, RecentNames: []string{"Leg Day"}},
+		pipeline.HistoryAnalysis{AvoidExercises: []string{"squat"}, RecentNames: []string{"Leg Day"}},
 		pipeline.ConstraintExtraction{ContraindicatedPatterns: []string{"overhead press"}, Accommodations: []string{"reduce range"}}
 }
 
@@ -1195,7 +1195,7 @@ func TestMuscleTargetingNodeWhyQuestions(t *testing.T) {
 			map[string]int{"back": 12, "chest": 10, "legs": 14},
 			pipeline.ConstraintExtraction{ContraindicatedPatterns: []string{"overhead press"}},
 			pipeline.HealthAssessment{VolumeModifier: 0.8, IntensityModifier: 0.9, Rationale: "tired"},
-			pipeline.HistoryAnalysis{AvoidExercises: []string{"squat"}, RecentIssue: `session "Leg Day" was rated bad`},
+			pipeline.HistoryAnalysis{AvoidExercises: []string{"squat"}},
 			"build strength", false, NodeKnowledge{}, NewKnowledgeTracker(), nil, nil,
 		)
 		if err != nil {

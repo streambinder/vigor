@@ -228,7 +228,7 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    testWidgets('minimum stays 2 touches: quality plus Complete', (
+    testWidgets('minimum is 1 touch: Complete alone, no evaluation', (
       tester,
     ) async {
       FeedbackResult? captured;
@@ -275,13 +275,14 @@ void main() {
       // joint pain collapsed: zero gestures in the normal case
       expect(find.byKey(const ValueKey('joint-pain-chest')), findsNothing);
 
-      // touch 1: quality; touch 2: Complete
-      await tester.tap(find.byIcon(Icons.thumb_up_outlined));
-      await tester.pumpAndSettle();
+      // the only touch: Complete, with no evaluation section
+      expect(find.byIcon(Icons.thumb_up_outlined), findsNothing);
+      expect(find.byIcon(Icons.thumb_down_outlined), findsNothing);
       await completeModal(tester);
 
       expect(captured, isNotNull);
-      expect(captured!.feedback.quality, isTrue);
+      expect(captured!.feedback.toJson().keys, isNot(contains('quality')));
+      expect(captured!.feedback.toJson().keys, isNot(contains('qualityReason')));
       expect(captured!.muscleChallenge, isNull);
       expect(captured!.jointPainMuscles, isNull);
       expect(captured!.feedback.muscleChallenge, isNull);
@@ -321,8 +322,6 @@ void main() {
       await tester.tap(find.text('open'));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byIcon(Icons.thumb_up_outlined));
-      await tester.pumpAndSettle();
       // the single extra gesture: chest barely challenged
       final barely = find.descendant(
         of: find.byKey(const ValueKey('muscle-challenge-chest')),
@@ -371,8 +370,6 @@ void main() {
       await tester.tap(find.text('open'));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byIcon(Icons.thumb_up_outlined));
-      await tester.pumpAndSettle();
       final toggle = find.byKey(const ValueKey('joint-pain-toggle'));
       await tester.ensureVisible(toggle);
       await tester.tap(toggle);
@@ -413,8 +410,6 @@ void main() {
         id: 'feedback-1',
         trainingId: 'training-1',
         userId: 'user-1',
-        quality: true,
-        qualityReason: '',
         message: '',
         activityFeedback: const {},
         activityActuals: const {},
@@ -452,7 +447,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // stored joint pain starts expanded; deselect it and move
-      // chest back to neutral, then complete (quality prefilled)
+      // chest back to neutral, then complete
       final legs = find.byKey(const ValueKey('joint-pain-legs'));
       await tester.ensureVisible(legs);
       await tester.tap(legs);

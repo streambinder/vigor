@@ -125,8 +125,6 @@ TrainingFeedback _storedFeedback(Map<String, dynamic> actuals) =>
       id: 'fb-1',
       trainingId: 'training-1',
       userId: 'user-1',
-      quality: true,
-      qualityReason: '',
       message: '',
       activityFeedback: const {'fake-press': 'ok'},
       activityActuals: actuals,
@@ -360,16 +358,7 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    Future<void> complete(
-      WidgetTester tester, {
-      bool rateQuality = true,
-    }) async {
-      final thumb = find.byIcon(Icons.thumb_up_outlined);
-      if (rateQuality && thumb.evaluate().isNotEmpty) {
-        await tester.ensureVisible(thumb);
-        await tester.tap(thumb);
-        await tester.pumpAndSettle();
-      }
+    Future<void> complete(WidgetTester tester) async {
       await tester.ensureVisible(find.text(l10n.complete));
       await tester.tap(find.text(l10n.complete));
       await tester.pumpAndSettle();
@@ -462,7 +451,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Renamed Press'), findsOneWidget);
 
-      await complete(tester, rateQuality: false);
+      await complete(tester);
       final actual = captured!.activityActuals['act-1']!;
       expect(actual.name, 'Renamed Press');
       expect(actual.exerciseId, isNull);
@@ -489,7 +478,7 @@ void main() {
       await tester.tap(revert);
       await tester.pumpAndSettle();
 
-      await complete(tester, rateQuality: false);
+      await complete(tester);
       expect(captured!.activityActuals, isEmpty);
     });
   });

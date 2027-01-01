@@ -1244,22 +1244,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get familyBalance => 'Баланс';
 
   @override
-  String get trainingQuality => 'Как вам эта тренировка?';
-
-  @override
-  String get trainingQualityHint =>
-      'Помогает нам оценить качество сгенерированной тренировки';
-
-  @override
-  String get qualityReasonHint => 'Что можно улучшить?';
-
-  @override
-  String get good => 'Хорошо';
-
-  @override
-  String get bad => 'Плохо';
-
-  @override
   String get loadingMsg1 => 'Анализ вашего профиля...';
 
   @override

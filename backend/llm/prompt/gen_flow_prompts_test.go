@@ -206,7 +206,7 @@ func TestGenFlowWriteCopyUser(t *testing.T) {
 		selection,
 		[]model.FlowPose{{ExerciseID: "cat-cow", Duration: 60, Rest: 15}},
 		flowTestConstraints(),
-		pipeline.HistoryAnalysis{RecentIssue: "last flow felt too intense"},
+		pipeline.HistoryAnalysis{},
 		pipeline.HealthAssessment{VolumeModifier: 1.0, IntensityModifier: 1.0},
 		[]string{"Old Flow"},
 		[]pipeline.DecisionReason{{Decision: "targeting", Factor: "muscles", Detail: "core"}},
@@ -223,7 +223,6 @@ func TestGenFlowWriteCopyUser(t *testing.T) {
 		"Patterns avoided: overhead pressing",
 		"Accommodations applied: limit overhead range",
 		"No recovery load reduction was applied to the pose holds.",
-		"Recent issue: last flow felt too intense",
 		"Do not reuse these names: Old Flow",
 		"Muscle focus follows the user-requested muscles (core)",
 	} {
