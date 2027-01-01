@@ -1,15 +1,18 @@
 import 'dart:convert';
 
+import '../dto/exercise_catalog_item.dart';
 import '../models/activity.dart';
 import '../models/activity_actual.dart';
 import '../models/activity_actual_ext.dart';
 
 /// Local draft of anticipated actuals for one training (cycle
-/// 035): the user edits reps, duration, and weight during the
-/// workout, before feedback. One entry per activity, holding
-/// only fields that deviate from the proposal, in the same
-/// shape the feedback submit already sends. The stored
-/// proposal never changes.
+/// 035): the user edits reps, duration, weight, rest, and the
+/// performed exercise itself during the workout, before
+/// feedback (cycle 080). One entry per activity, holding only
+/// fields that deviate from the proposal, in the same shape
+/// the feedback submit already sends. The stored proposal
+/// never changes, and every change reverts by clearing the
+/// entry.
 class ActivityOverrideDraft {
   final Map<String, ActivityActual> _overrides;
 
@@ -33,27 +36,68 @@ class ActivityOverrideDraft {
   /// records edited values for one activity. A field equal to
   /// the proposal, or absent from the proposal, records
   /// nothing; an edit back to the proposal reverts the entry.
-  void set(Activity activity, {int? reps, int? duration, double? weightKg}) {
-    final actual = ActivityActual(
-      reps: activity.reps > 0 && reps != null && reps != activity.reps
-          ? reps
-          : null,
-      duration:
-          activity.duration > 0 &&
-              duration != null &&
-              duration != activity.duration
-          ? duration
-          : null,
-      weightKg:
-          activity.weightKg > 0 &&
-              weightKg != null &&
-              weightKg != activity.weightKg
-          ? weightKg
-          : null,
-    );
+  /// A performed exercise different from the proposal records
+  /// its identity and name snapshot with the explicit dose
+  /// its mode declares (cycle 043 shape); the proposed
+  /// exercise itself records dose and rest deviations only,
+  /// with the dimensions its mode and loadability declare.
+  void set(
+    Activity activity, {
+    int? reps,
+    int? duration,
+    double? weightKg,
+    int? rest,
+    ExerciseCatalogItem? performed,
+  }) {
+    final restDeviation = rest != null && rest >= 0 && rest != activity.rest
+        ? rest
+        : null;
+    final ActivityActual actual;
+    if (performed != null && performed.id != activity.exerciseId) {
+      actual = ActivityActual(
+        reps: performed.mode != 'duration' && reps != null && reps > 0
+            ? reps
+            : null,
+        duration: performed.mode != 'reps' && duration != null && duration > 0
+            ? duration
+            : null,
+        weightKg: performed.loadable == true && weightKg != null && weightKg > 0
+            ? weightKg
+            : null,
+        rest: restDeviation,
+        name: performed.name,
+        exerciseId: performed.id,
+      );
+    } else {
+      actual = ActivityActual(
+        reps:
+            (activity.reps > 0 ||
+                    (performed != null && performed.mode != 'duration')) &&
+                reps != null &&
+                reps != activity.reps
+            ? reps
+            : null,
+        duration:
+            (activity.duration > 0 ||
+                    (performed != null && performed.mode != 'reps')) &&
+                duration != null &&
+                duration != activity.duration
+            ? duration
+            : null,
+        weightKg:
+            (activity.weightKg > 0 || performed?.loadable == true) &&
+                weightKg != null &&
+                weightKg != activity.weightKg
+            ? weightKg
+            : null,
+        rest: restDeviation,
+      );
+    }
     if (actual.reps == null &&
         actual.duration == null &&
-        actual.weightKg == null) {
+        actual.weightKg == null &&
+        actual.rest == null &&
+        actual.exerciseId == null) {
       _overrides.remove(activity.id);
     } else {
       _overrides[activity.id] = actual;

@@ -597,21 +597,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get failedToSubmitReport => 'Не удалось отправить отчёт';
 
   @override
-  String get shuffleExercise => 'Сменить упражнение';
-
-  @override
-  String get exerciseShuffled => 'Упражнение изменено';
-
-  @override
-  String get failedToShuffleExercise => 'Не удалось сменить упражнение';
-
-  @override
-  String get exerciseSwapped => 'Упражнение заменено';
-
-  @override
-  String get failedToSwapExercise => 'Не удалось заменить упражнение';
-
-  @override
   String get strategy => 'Стратегия';
 
   @override
@@ -2505,7 +2490,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String get linkGoogleConfirmAction => 'Связать всё равно';
 
   @override
-  String get overrideValues => 'Изменить фактические значения';
+  String get editExercise => 'Изменить упражнение';
+
+  @override
+  String get randomExercise => 'Случайное упражнение';
+
+  @override
+  String get restSecondsLabel => 'Отдых (с)';
+
+  @override
+  String get failedToFetchAlternative =>
+      'Не удалось получить случайное упражнение';
 
   @override
   String get revertOverride => 'Сбросить';

@@ -151,7 +151,7 @@ void main() {
   group('feedback rating anchor strings', () {
     test('all ten locales carry the override and rating keys', () {
       const keys = [
-        'overrideValues',
+        'editExercise',
         'revertOverride',
         'revertAllOverrides',
         'ratingRefersToProposed',

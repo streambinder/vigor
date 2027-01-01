@@ -157,14 +157,17 @@ type JSONSchema struct {
 // the user swapped the proposed exercise for another catalog
 // exercise at feedback time (cycle 043); it is present only when
 // the performed exercise differs from the proposed one, and the
-// dose fields then carry the explicit performed dose. Name is a
-// display label for this training only: the localized catalog
-// snapshot beside a swap, or a rename stored by an earlier
-// version. Identity is the ID, never the name.
+// dose fields then carry the explicit performed dose. Rest is
+// the performed rest in seconds when it deviates from the
+// prescribed one (cycle 080). Name is a display label for this
+// training only: the localized catalog snapshot beside a swap,
+// or a rename stored by an earlier version. Identity is the
+// ID, never the name.
 type ActivityActual struct {
 	Reps       *int     `json:"reps,omitempty"`
 	Duration   *int     `json:"duration,omitempty"`
 	WeightKg   *float64 `json:"weightKg,omitempty"`
+	Rest       *int     `json:"rest,omitempty"`
 	Name       string   `json:"name,omitempty"`
 	Skipped    bool     `json:"skipped,omitempty"`
 	ExerciseID string   `json:"exerciseId,omitempty"`

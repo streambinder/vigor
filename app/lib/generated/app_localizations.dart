@@ -1200,36 +1200,6 @@ abstract class AppLocalizations {
   /// **'Failed to submit report'**
   String get failedToSubmitReport;
 
-  /// No description provided for @shuffleExercise.
-  ///
-  /// In en, this message translates to:
-  /// **'Shuffle exercise'**
-  String get shuffleExercise;
-
-  /// No description provided for @exerciseShuffled.
-  ///
-  /// In en, this message translates to:
-  /// **'Exercise shuffled'**
-  String get exerciseShuffled;
-
-  /// No description provided for @failedToShuffleExercise.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to shuffle exercise'**
-  String get failedToShuffleExercise;
-
-  /// No description provided for @exerciseSwapped.
-  ///
-  /// In en, this message translates to:
-  /// **'Exercise swapped'**
-  String get exerciseSwapped;
-
-  /// No description provided for @failedToSwapExercise.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to swap exercise'**
-  String get failedToSwapExercise;
-
   /// No description provided for @strategy.
   ///
   /// In en, this message translates to:
@@ -4788,11 +4758,29 @@ abstract class AppLocalizations {
   /// **'Link anyway'**
   String get linkGoogleConfirmAction;
 
-  /// No description provided for @overrideValues.
+  /// No description provided for @editExercise.
   ///
   /// In en, this message translates to:
-  /// **'Edit performed values'**
-  String get overrideValues;
+  /// **'Edit exercise'**
+  String get editExercise;
+
+  /// No description provided for @randomExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Random exercise'**
+  String get randomExercise;
+
+  /// No description provided for @restSecondsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest (s)'**
+  String get restSecondsLabel;
+
+  /// No description provided for @failedToFetchAlternative.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to fetch a random exercise'**
+  String get failedToFetchAlternative;
 
   /// No description provided for @revertOverride.
   ///

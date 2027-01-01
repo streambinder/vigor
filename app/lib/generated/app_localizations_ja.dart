@@ -584,21 +584,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get failedToSubmitReport => 'レポートの送信に失敗しました';
 
   @override
-  String get shuffleExercise => 'エクササイズを変更';
-
-  @override
-  String get exerciseShuffled => 'エクササイズを変更しました';
-
-  @override
-  String get failedToShuffleExercise => 'エクササイズの変更に失敗しました';
-
-  @override
-  String get exerciseSwapped => 'エクササイズを置き換えました';
-
-  @override
-  String get failedToSwapExercise => 'エクササイズの置き換えに失敗しました';
-
-  @override
   String get strategy => '戦略';
 
   @override
@@ -2448,7 +2433,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get linkGoogleConfirmAction => '連携する';
 
   @override
-  String get overrideValues => '実施値を編集';
+  String get editExercise => 'エクササイズを編集';
+
+  @override
+  String get randomExercise => 'ランダムなエクササイズ';
+
+  @override
+  String get restSecondsLabel => '休憩（秒）';
+
+  @override
+  String get failedToFetchAlternative => 'ランダムなエクササイズを取得できませんでした';
 
   @override
   String get revertOverride => '元に戻す';

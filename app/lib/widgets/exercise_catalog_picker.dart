@@ -15,7 +15,9 @@ import 'exercise_thumbnail.dart';
 /// alias or muscle, tap to choose. Free-text exercises never
 /// enter a plan or a performed record (cycle 043). The title
 /// and key prefix belong to the caller: the plan builder and
-/// the feedback swap share the selector, not the wording.
+/// the feedback swap share the selector, not the wording. The
+/// activity edit modal embeds the selector itself (cycle
+/// 080).
 Future<ExerciseCatalogItem?> showExerciseCatalogPicker(
   BuildContext context, {
   String? title,
@@ -38,6 +40,70 @@ class ExerciseCatalogPicker extends StatefulWidget {
 }
 
 class _ExerciseCatalogPickerState extends State<ExerciseCatalogPicker> {
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Dialog(
+      insetPadding: const EdgeInsets.symmetric(
+        horizontal: VigorSpacing.lg,
+        vertical: VigorSpacing.xl,
+      ),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 500, maxHeight: 600),
+        child: Padding(
+          padding: VigorSpacing.paddingLg,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                widget.title ?? l10n.planAddExercise,
+                style: VigorTypography.headline.copyWith(
+                  fontSize: 18,
+                  color: VigorColors.textPrimary(context),
+                ),
+              ),
+              const SizedBox(height: VigorSpacing.md),
+              Flexible(
+                child: ExerciseCatalogSelector(
+                  keyPrefix: widget.keyPrefix,
+                  onPick: (item) => Navigator.of(context).pop(item),
+                ),
+              ),
+              const SizedBox(height: VigorSpacing.sm),
+              Align(
+                alignment: Alignment.centerRight,
+                child: AdaptiveTextButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: Text(l10n.cancel),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Search plus catalog list, tap to choose: the selector the
+/// picker dialog wraps and the activity edit modal embeds.
+class ExerciseCatalogSelector extends StatefulWidget {
+  final String keyPrefix;
+  final ValueChanged<ExerciseCatalogItem> onPick;
+
+  const ExerciseCatalogSelector({
+    super.key,
+    this.keyPrefix = 'plan',
+    required this.onPick,
+  });
+
+  @override
+  State<ExerciseCatalogSelector> createState() =>
+      _ExerciseCatalogSelectorState();
+}
+
+class _ExerciseCatalogSelectorState extends State<ExerciseCatalogSelector> {
   final _searchController = TextEditingController();
   List<ExerciseCatalogItem>? _catalog;
   bool _loadFailed = false;
@@ -74,7 +140,7 @@ class _ExerciseCatalogPickerState extends State<ExerciseCatalogPicker> {
     });
   }
 
-  /// profile gender for the still variant; the picker also
+  /// profile gender for the still variant; the selector also
   /// opens where no auth provider is in scope
   String _gender(BuildContext context) {
     try {
@@ -105,48 +171,20 @@ class _ExerciseCatalogPickerState extends State<ExerciseCatalogPicker> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Dialog(
-      insetPadding: const EdgeInsets.symmetric(
-        horizontal: VigorSpacing.lg,
-        vertical: VigorSpacing.xl,
-      ),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 500, maxHeight: 600),
-        child: Padding(
-          padding: VigorSpacing.paddingLg,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                widget.title ?? l10n.planAddExercise,
-                style: VigorTypography.headline.copyWith(
-                  fontSize: 18,
-                  color: VigorColors.textPrimary(context),
-                ),
-              ),
-              const SizedBox(height: VigorSpacing.md),
-              AdaptiveTextField(
-                key: ValueKey('${widget.keyPrefix}-catalog-search'),
-                controller: _searchController,
-                placeholder: l10n.searchByName,
-                prefix: const Icon(Icons.search, size: 20),
-                onChanged: (value) => setState(() => _query = value),
-              ),
-              const SizedBox(height: VigorSpacing.md),
-              Flexible(child: _buildBody(l10n)),
-              const SizedBox(height: VigorSpacing.sm),
-              Align(
-                alignment: Alignment.centerRight,
-                child: AdaptiveTextButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: Text(l10n.cancel),
-                ),
-              ),
-            ],
-          ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AdaptiveTextField(
+          key: ValueKey('${widget.keyPrefix}-catalog-search'),
+          controller: _searchController,
+          placeholder: l10n.searchByName,
+          prefix: const Icon(Icons.search, size: 20),
+          onChanged: (value) => setState(() => _query = value),
         ),
-      ),
+        const SizedBox(height: VigorSpacing.md),
+        Flexible(child: _buildBody(l10n)),
+      ],
     );
   }
 
@@ -233,7 +271,7 @@ class _ExerciseCatalogPickerState extends State<ExerciseCatalogPicker> {
                     color: VigorColors.textSecondary(context),
                   ),
                 ),
-          onTap: () => Navigator.of(context).pop(item),
+          onTap: () => widget.onPick(item),
         );
       },
     );

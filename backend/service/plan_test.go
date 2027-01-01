@@ -279,28 +279,33 @@ func TestPlanCRUDAndGeneration(t *testing.T) {
 		t.Fatalf("regenerate: %v", err)
 	}
 	activity := second.Routines[0].Blocks[0].Activities[0]
-	swapped, err := ShuffleActivity(userID, activity.ID)
+	deviationsBefore := len(second.PlanDeviations.Data())
+	alternative, err := RandomAlternativeFor(userID, activity.ID, "")
 	if err != nil {
-		t.Fatalf("ShuffleActivity: %v", err)
+		t.Fatalf("RandomAlternativeFor: %v", err)
 	}
-	if swapped.ExerciseID == activity.ExerciseID {
-		t.Fatalf("swap kept exercise %q", swapped.ExerciseID)
+	if alternative.Exercise.ID == activity.ExerciseID {
+		t.Fatalf("alternative kept exercise %q", alternative.Exercise.ID)
 	}
+	// the query writes nothing (cycle 080): the stored
+	// activity and the deviation record stand, and the
+	// deviation records at feedback from the performed actual
 	var after model.Training
 	if err := db.First(&after, "id = ?", second.ID).Error; err != nil {
-		t.Fatalf("reload swapped training: %v", err)
+		t.Fatalf("reload training: %v", err)
 	}
-	found := false
-	for _, deviation := range after.PlanDeviations.Data() {
-		if deviation.Kind == model.PlanDeviationSwap {
-			found = true
-		}
+	if len(after.PlanDeviations.Data()) != deviationsBefore {
+		t.Fatalf("deviations changed by query: %+v", after.PlanDeviations.Data())
 	}
-	if !found {
-		t.Fatalf("swap deviation missing: %+v", after.PlanDeviations.Data())
+	var storedActivity model.Activity
+	if err := db.First(&storedActivity, "id = ?", activity.ID).Error; err != nil {
+		t.Fatal(err)
 	}
-	if _, err := ShuffleActivity(otherID, activity.ID); err == nil {
-		t.Fatal("partner shuffle of plan activity must fail")
+	if storedActivity.ExerciseID != activity.ExerciseID {
+		t.Fatalf("stored exercise changed by query: %q", storedActivity.ExerciseID)
+	}
+	if _, err := RandomAlternativeFor(otherID, activity.ID, ""); err == nil {
+		t.Fatal("partner alternative of plan activity must fail")
 	}
 
 	catalog, err := GetExercises(userID)

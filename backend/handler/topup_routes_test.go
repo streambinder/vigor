@@ -38,7 +38,7 @@ func TestShuffleErrorRoutesCoverage(t *testing.T) {
 	useHandlerFakeDBBadDetail(t)
 	useHandlerFakeKnowledgeQuadsOnly(t)
 	auth := authHeader(t, database.DB, handlerFakeOwnerID)
-	status, body := doReq(t, app, http.MethodPost, "/activity/shuffle/"+handlerFakeActivityID, nil, auth)
+	status, body := doReq(t, app, http.MethodPost, "/activity/alternative/"+handlerFakeActivityID, nil, auth)
 	expectStatus(t, status, http.StatusBadRequest, body)
 }
 
@@ -50,7 +50,7 @@ func TestShuffleNoAlternativeRouteCoverage(t *testing.T) {
 	auth := authHeader(t, database.DB, handlerFakeOwnerID)
 
 	// an empty alternatives answer maps to 404
-	status, body := doReq(t, app, http.MethodPost, "/activity/shuffle/"+handlerFakeActivityID, nil, auth)
+	status, body := doReq(t, app, http.MethodPost, "/activity/alternative/"+handlerFakeActivityID, nil, auth)
 	expectStatus(t, status, http.StatusNotFound, body)
 }
 

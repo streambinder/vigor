@@ -2460,6 +2460,9 @@ func validateActivityActuals(
 		if actual.WeightKg != nil && *actual.WeightKg < 0 {
 			return nil, ErrInvalidActivityActuals
 		}
+		if actual.Rest != nil && *actual.Rest < 0 {
+			return nil, ErrInvalidActivityActuals
+		}
 		if actual.ExerciseID == proposedID {
 			actual.ExerciseID = ""
 		}

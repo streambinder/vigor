@@ -1,14 +1,22 @@
 package dto
 
-import "github.com/streambinder/vigor/model"
-
-// PostActivityShuffleResponse represents the response for POST /activity/shuffle/:id
-type PostActivityShuffleResponse model.Activity
-
-// PostActivitySwapRequest represents the request for POST /activity/swap/:id
-type PostActivitySwapRequest struct {
-	ExerciseID string `json:"exercise_id"`
+// PostActivityAlternativeRequest represents the request for
+// POST /activity/alternative/:id: the performed exercise
+// standing in the edit modal, excluded so asking again moves
+// on from it (cycle 080).
+type PostActivityAlternativeRequest struct {
+	ExcludeExerciseID string `json:"exclude_exercise_id,omitempty"`
 }
 
-// PostActivitySwapResponse represents the response for POST /activity/swap/:id
-type PostActivitySwapResponse model.Activity
+// PostActivityAlternativeResponse represents the response
+// for POST /activity/alternative/:id: one random alternative
+// as a catalog item, plus the slot dose on a plan training.
+// The proposal is not written; the client records the pick
+// as an override.
+type PostActivityAlternativeResponse struct {
+	Exercise ExerciseCatalogItem `json:"exercise"`
+	Reps     *int                `json:"reps,omitempty"`
+	Duration *int                `json:"duration,omitempty"`
+	Rest     *int                `json:"rest,omitempty"`
+	WeightKg *float64            `json:"weight_kg,omitempty"`
+}

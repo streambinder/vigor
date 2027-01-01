@@ -58,22 +58,20 @@ func TestProgressOnFakeDB(t *testing.T) {
 	}
 }
 
-// TestShuffleActivitySuccessOnFakeDB runs the whole shuffle flow: the
-// fake knowledge DB answers the postgres-only alternatives query.
-func TestShuffleActivitySuccessOnFakeDB(t *testing.T) {
+// TestRandomAlternativeSuccessOnFakeDB runs the whole
+// alternative flow: the fake knowledge DB answers the
+// postgres-only alternatives query.
+func TestRandomAlternativeSuccessOnFakeDB(t *testing.T) {
 	db := setupCoverageDB(t)
 	_ = db
 	useFakeDB(t)
 	useFakeKnowledgeQuadsOnly(t)
 
-	activity, err := ShuffleActivity(fakeDBOwnerID, fakeDBActivityID)
+	alternative, err := RandomAlternativeFor(fakeDBOwnerID, fakeDBActivityID, "")
 	if err != nil {
-		t.Fatalf("ShuffleActivity: %v", err)
+		t.Fatalf("RandomAlternativeFor: %v", err)
 	}
-	if activity.ID != fakeDBActivityID || activity.ExerciseID == "" {
-		t.Fatalf("shuffled activity = %+v", activity)
-	}
-	if len(activity.Detail) == 0 {
-		t.Fatal("shuffled activity must carry the new exercise detail")
+	if alternative.Exercise.ID == "" || alternative.Exercise.Name == "" {
+		t.Fatalf("alternative = %+v", alternative)
 	}
 }

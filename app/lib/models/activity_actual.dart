@@ -13,6 +13,8 @@ class ActivityActual {
   final int? duration;
   @JsonKey(name: 'weightKg')
   final double? weightKg;
+  @JsonKey(name: 'rest')
+  final int? rest;
   @JsonKey(name: 'name')
   final String? name;
   @JsonKey(name: 'skipped')
@@ -24,6 +26,7 @@ class ActivityActual {
     this.reps,
     this.duration,
     this.weightKg,
+    this.rest,
     this.name,
     this.skipped,
     this.exerciseId,

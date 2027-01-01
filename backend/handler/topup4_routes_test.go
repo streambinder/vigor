@@ -327,14 +327,14 @@ func TestTrainingDefaultErrorBranches(t *testing.T) {
 			[]byte(`{"target":"not-a-uuid"}`), auth)
 		expectStatus(t, status, http.StatusBadRequest, body)
 	})
-	t.Run("shuffle", func(t *testing.T) {
+	t.Run("alternative", func(t *testing.T) {
 		_, auth, _, _, activityID := setupMode(t, "", "", false)
-		// the shuffle reaches the alternatives query ungated; the
+		// the query reaches the alternatives ungated; the
 		// seeded catalog holds no alternative, so it answers 404
 		// (some sqlite builds reject the array-index syntax raw)
-		status, body := doReq(t, app, http.MethodPost, "/activity/shuffle/"+activityID, nil, auth)
+		status, body := doReq(t, app, http.MethodPost, "/activity/alternative/"+activityID, nil, auth)
 		if status != http.StatusNotFound && status != http.StatusInternalServerError {
-			t.Fatalf("shuffle status = %d, want 404 or 500 (body: %s)", status, body)
+			t.Fatalf("alternative status = %d, want 404 or 500 (body: %s)", status, body)
 		}
 	})
 	t.Run("flow delete", func(t *testing.T) {

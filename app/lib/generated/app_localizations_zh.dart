@@ -584,21 +584,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get failedToSubmitReport => '提交报告失败';
 
   @override
-  String get shuffleExercise => '更换动作';
-
-  @override
-  String get exerciseShuffled => '动作已更换';
-
-  @override
-  String get failedToShuffleExercise => '更换动作失败';
-
-  @override
-  String get exerciseSwapped => '动作已替换';
-
-  @override
-  String get failedToSwapExercise => '替换动作失败';
-
-  @override
   String get strategy => '策略';
 
   @override
@@ -2442,7 +2427,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get linkGoogleConfirmAction => '仍要关联';
 
   @override
-  String get overrideValues => '编辑实际值';
+  String get editExercise => '编辑动作';
+
+  @override
+  String get randomExercise => '随机动作';
+
+  @override
+  String get restSecondsLabel => '休息（秒）';
+
+  @override
+  String get failedToFetchAlternative => '无法获取随机动作';
 
   @override
   String get revertOverride => '恢复';
