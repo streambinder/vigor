@@ -45,6 +45,21 @@ type liveState struct {
 	deleteNext  string
 	skipToggled bool
 	customName  string
+	// Generation-variant state (cycle 089): the guarantee
+	// queue progress, the live plan lifecycle, the last
+	// completed training a copy clones, and the weekly
+	// target recommended duration a later session trains.
+	variantDone         map[string]bool
+	variantAttempts     map[string]int
+	planActive          bool
+	planArchived        bool
+	planCreated         bool
+	planRestored        bool
+	lastTrainingID      string
+	lastExerciseIDs     []string
+	recommendedDuration int
+	refineRepeats       int
+	swapRepeats         int
 }
 
 func newLiveState(p profiles.Profile, maxGoals int, vocab actor.Vocabulary, weighted []string) *liveState {
@@ -55,7 +70,10 @@ func newLiveState(p profiles.Profile, maxGoals int, vocab actor.Vocabulary, weig
 	state := &liveState{
 		profile: profile, maxGoals: maxGoals, vocab: vocab,
 		weighted: weighted, servedSet: map[string]bool{},
-		customName: "Custom gym",
+		customName:      "Custom gym",
+		variantDone:     map[string]bool{},
+		variantAttempts: map[string]int{},
+		planActive:      p.HasPlan,
 	}
 	for _, gym := range p.Gyms {
 		equipment := gym.Equipment

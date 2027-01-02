@@ -37,9 +37,16 @@ type DayIntention struct {
 	// a value overrides it for this session only.
 	SkipWarmup   *bool         `json:"skip_warmup,omitempty"`
 	StateActions []StateAction `json:"state_actions,omitempty"`
-	ExternalKind string        `json:"external_kind,omitempty"`
-	Event        string        `json:"event,omitempty"`
-	Comment      string        `json:"comment,omitempty"`
+	// Goals is the session goals override (cycle 089): the
+	// goals this session generates for, replacing the
+	// profile goals for one generation. Empty keeps them.
+	Goals []string `json:"goals,omitempty"`
+	// VariantActions are the generation-variant edits the
+	// actor proposes for the day (cycle 089).
+	VariantActions []VariantAction `json:"variant_actions,omitempty"`
+	ExternalKind   string          `json:"external_kind,omitempty"`
+	Event          string          `json:"event,omitempty"`
+	Comment        string          `json:"comment,omitempty"`
 }
 
 // StateAction is one closed-schema state edit the actor
@@ -74,6 +81,33 @@ var StateActionKinds = []string{
 	"favorite-equipment-add", "favorite-equipment-remove",
 	"profile-goals", "profile-limitations", "profile-conditions",
 	"profile-injury", "custom-location",
+}
+
+// VariantAction is one closed-schema generation variant
+// the actor proposes for a day (cycle 089): flow session,
+// refine with critique, alternative random or catalog swap,
+// edit override, copy of an own training, partner add after
+// generation, delete training, plan create, edit, archive
+// and restore, plan day choice, progress read. The engine
+// disposes each action through the backend service layer;
+// the actor never writes state itself. Fields are
+// kind-scoped: Text the critique, flow prompt or plan name,
+// Exercise the catalog swap target, DurationMin the flow
+// length, Muscles the flow target muscles.
+type VariantAction struct {
+	Kind        string   `json:"kind"`
+	Text        string   `json:"text,omitempty"`
+	Exercise    string   `json:"exercise,omitempty"`
+	DurationMin int      `json:"duration_min,omitempty"`
+	Muscles     []string `json:"muscles,omitempty"`
+}
+
+// VariantActionKinds lists the accepted VariantAction kinds.
+var VariantActionKinds = []string{
+	"flow", "refine", "alternative-random", "alternative-catalog",
+	"edit-override", "copy-training", "partner-add",
+	"delete-training", "plan-create", "plan-edit",
+	"plan-archive", "plan-restore", "plan-day", "progress-read",
 }
 
 // Vocabulary is the closed type, methodology and flag ID sets from
@@ -154,6 +188,17 @@ func Validate(plan WeekPlan, vocab Vocabulary) error {
 		}
 		for _, action := range day.StateActions {
 			if err := validateStateAction(action, vocab); err != nil {
+				return fmt.Errorf("day %d: %w", i, err)
+			}
+		}
+		for _, goal := range day.Goals {
+			if len(vocab.Goals) > 0 && !contains(vocab.Goals, goal) {
+				return fmt.Errorf("day %d: unknown session goal %q (valid: %s)",
+					i, goal, strings.Join(vocab.Goals, ", "))
+			}
+		}
+		for _, action := range day.VariantActions {
+			if err := validateVariantAction(action, vocab); err != nil {
 				return fmt.Errorf("day %d: %w", i, err)
 			}
 		}
@@ -273,6 +318,45 @@ func validateStateAction(action StateAction, vocab Vocabulary) error {
 	return nil
 }
 
+// validateVariantAction checks one variant action against
+// the closed kind set and, when loaded, the knowledge
+// vocabulary. Live-state rules (a training exists to refine,
+// a plan exists to archive) are the engine disposition, not
+// schema.
+func validateVariantAction(action VariantAction, vocab Vocabulary) error {
+	if !contains(VariantActionKinds, action.Kind) {
+		return fmt.Errorf("unknown variant action kind %q (valid: %s)",
+			action.Kind, strings.Join(VariantActionKinds, ", "))
+	}
+	switch action.Kind {
+	case "refine":
+		if action.Text == "" {
+			return fmt.Errorf("variant action refine without critique text")
+		}
+	case "alternative-catalog":
+		if action.Exercise == "" {
+			return fmt.Errorf("variant action alternative-catalog without exercise")
+		}
+		if len(vocab.Exercises) > 0 && !contains(vocab.Exercises, action.Exercise) {
+			return fmt.Errorf("variant action alternative-catalog: unknown exercise %q",
+				action.Exercise)
+		}
+	case "flow":
+		if action.DurationMin != 0 &&
+			(action.DurationMin < 10 || action.DurationMin > 30) {
+			return fmt.Errorf("variant action flow duration %d out of range 10-30",
+				action.DurationMin)
+		}
+	}
+	for _, muscle := range action.Muscles {
+		if !contains(profiles.Muscles, muscle) {
+			return fmt.Errorf("variant action %s: unknown muscle %q",
+				action.Kind, muscle)
+		}
+	}
+	return nil
+}
+
 func contains(list []string, want string) bool {
 	for _, item := range list {
 		if item == want {
@@ -296,6 +380,8 @@ action is one of: train, rest, external, travel, illness, pain, skip.
 event is one of: poor-sleep, stress, schedule-disruption, equipment-unavailable, device-gap, travel, pain-flare, illness, injury, goal-change, gym-change, major-life-change, none.
 gym is a gym name from the profile gyms listed below, or hotel/bodyweight while travelling.
 skip_warmup is optional: set true or false to override the warmup/cooldown preference for that session only, omit to keep it.
+goals is optional: session goals for that day only, replacing your profile goals for one generation.
+variant_actions is optional: a list of app generation variants you use that day, each {"kind": "...", "text": "...", "exercise": "...", "duration_min": 15, "muscles": [...]}. kind is one of: flow, refine, alternative-random, alternative-catalog, edit-override, copy-training, partner-add, delete-training, plan-create, plan-edit, plan-archive, plan-restore, plan-day, progress-read. refine carries your critique in text, alternative-catalog the catalog exercise id in exercise, flow a 10-30 minute duration. Use them when you would really use that app surface; most days have none.
 state_actions is optional: a list of app state edits you make that day, each {"kind": "...", "gym": "...", "equipment": [...], "exercise": "...", "values": [...], "text": "...", "modifier_variants": {"modifier id": [weights]}}. kind is one of: gym-create, gym-equipment, gym-delete, gym-default, gym-prompt, gym-modifier-variants, sticky-prompt, favorite-exercise-add, favorite-exercise-remove, favorite-equipment-add, favorite-equipment-remove, profile-goals, profile-limitations, profile-conditions, profile-injury, custom-location. Use them when life changes your gym, equipment, prompts, favorites or profile; most days have none.
 muscles values come from: chest, back, shoulders, arms, core, glutes, legs.
 with_partner, disable_default and disable_gym are booleans: set with_partner when a partner joins, disable_default to skip the default prompt that day, disable_gym to skip the gym prompt that day. They are never flags.

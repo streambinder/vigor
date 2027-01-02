@@ -82,14 +82,18 @@ type SessionRecord struct {
 	// the active gym of a trained day and its equipment, so
 	// the equipment-subset assertion audits from evidence.
 	StateActions []actor.StateAction `json:"state_actions,omitempty"`
-	Gym          string              `json:"gym,omitempty"`
-	GymEquipment []string            `json:"gym_equipment,omitempty"`
-	TrainingID   string              `json:"training_id,omitempty"`
-	Training     *model.Training     `json:"training,omitempty"`
-	DurationMin  int                 `json:"duration_min,omitempty"`
-	Quality      *bool               `json:"quality,omitempty"`
-	Anomalies    []string            `json:"anomalies,omitempty"`
-	Metrics      map[string]float64  `json:"metrics,omitempty"`
+	// VariantActions are the generation variants applied
+	// that day (cycle 089): actor-proposed, seeded guarantee
+	// slots and propensity repeats, as disposed.
+	VariantActions []actor.VariantAction `json:"variant_actions,omitempty"`
+	Gym            string                `json:"gym,omitempty"`
+	GymEquipment   []string              `json:"gym_equipment,omitempty"`
+	TrainingID     string                `json:"training_id,omitempty"`
+	Training       *model.Training       `json:"training,omitempty"`
+	DurationMin    int                   `json:"duration_min,omitempty"`
+	Quality        *bool                 `json:"quality,omitempty"`
+	Anomalies      []string              `json:"anomalies,omitempty"`
+	Metrics        map[string]float64    `json:"metrics,omitempty"`
 	// StillSore is the still-sore declaration sent live with the
 	// generation request, canonical muscle IDs (cycle 064).
 	StillSore []string `json:"still_sore,omitempty"`

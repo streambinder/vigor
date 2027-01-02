@@ -49,28 +49,28 @@ var Registry = []Feature{
 	{ID: "explicit-program", Name: "Explicit program via prompt", Fit: true, Status: "partial", Cycle: "087", Assertion: "explicit_program_count, explicit_movement_missing anomaly"},
 	{ID: "soft-pin", Name: "Soft pin via prompt (opener/named)", Fit: true, Status: "partial", Cycle: "087", Assertion: "pin_adherence metrics, silent_pin_loss anomaly"},
 	{ID: "mobility", Name: "Mobility methodology", Fit: true, Status: "partial", Cycle: "087+090", Assertion: "methodology served check; guarantee slot in 090"},
-	{ID: "flow-session", Name: "Flow session generate/complete/delete/list", Fit: true, Status: "absent", Cycle: "089", Assertion: "pending: actor flow action"},
-	{ID: "plan-generate", Name: "Plan generate, day choice, gym context", Fit: true, Status: "partial", Cycle: "089", Assertion: "plan_fidelity metric; day choice in 089"},
-	{ID: "plan-postpone", Name: "Plan postpone at low readiness", Fit: true, Status: "partial", Cycle: "089", Assertion: "pending: postpone as outcome, not failure"},
-	{ID: "plan-deviations", Name: "Plan deviations view", Fit: true, Status: "partial", Cycle: "087", Assertion: "plan_deviation_count, plan_slot_unexplained anomaly"},
-	{ID: "refine", Name: "Refine with critique", Fit: true, Status: "absent", Cycle: "089", Assertion: "pending: actor refine action"},
-	{ID: "alternative-edit", Name: "Alternative random / catalog swap edit", Fit: true, Status: "absent", Cycle: "089", Assertion: "pending: actor alternative action"},
-	{ID: "edit-override", Name: "Edit override dose/rest/skipped actuals", Fit: true, Status: "partial", Cycle: "089", Assertion: "actuals deviation today; rest/exercise override in 089"},
-	{ID: "copy-training", Name: "Copy/clone own training", Fit: true, Status: "absent", Cycle: "089", Assertion: "pending: actor copy action"},
-	{ID: "partner-generation", Name: "Partner in generation", Fit: true, Status: "partial", Cycle: "089", Assertion: "partner_present metric, partner_missing anomaly; wider use in 089"},
-	{ID: "partner-add", Name: "Partner add after generation", Fit: true, Status: "absent", Cycle: "089", Assertion: "pending: social-seed actor action"},
+	{ID: "flow-session", Name: "Flow session generate/complete/delete/list", Fit: true, Status: "covered", Cycle: "089", Assertion: "flow variant action, flow duration and pose oracle checks", Enforced: true},
+	{ID: "plan-generate", Name: "Plan generate, day choice, gym context", Fit: true, Status: "covered", Cycle: "089", Assertion: "plan training served, plan_day_choice and gym context metrics", Enforced: true},
+	{ID: "plan-postpone", Name: "Plan postpone at low readiness", Fit: true, Status: "partial", Cycle: "089", Assertion: "postpone outcome day, plan_postponed counter; readiness-conditional by design, no guarantee slot can force the model probe without faking readiness, unit regression proves the path"},
+	{ID: "plan-deviations", Name: "Plan deviations view", Fit: true, Status: "covered", Cycle: "089", Assertion: "plan_deviation_count, plan_slot_unexplained anomaly", Enforced: true},
+	{ID: "refine", Name: "Refine with critique", Fit: true, Status: "covered", Cycle: "089", Assertion: "refine variant action, refined training trained, original deleted", Enforced: true},
+	{ID: "alternative-edit", Name: "Alternative random / catalog swap edit", Fit: true, Status: "covered", Cycle: "089", Assertion: "alternative-random and alternative-catalog variant actions", Enforced: true},
+	{ID: "edit-override", Name: "Edit override dose/rest/skipped actuals", Fit: true, Status: "covered", Cycle: "089", Assertion: "edit-override variant action, dose/rest/skipped actuals", Enforced: true},
+	{ID: "copy-training", Name: "Copy/clone own training", Fit: true, Status: "covered", Cycle: "089", Assertion: "copy-training variant action, copy_fidelity metric", Enforced: true},
+	{ID: "partner-generation", Name: "Partner in generation", Fit: true, Status: "covered", Cycle: "089", Assertion: "partner_present metric, partner_missing anomaly, social seed partner", Enforced: true},
+	{ID: "partner-add", Name: "Partner add after generation", Fit: true, Status: "covered", Cycle: "089", Assertion: "partner-add variant action, partner_count read back", Enforced: true},
 	{ID: "custom-equipment-location", Name: "Custom equipment location (ad hoc)", Fit: true, Status: "covered", Cycle: "088", Assertion: "custom-location state action, session at the ad hoc gym", Enforced: true},
 	{ID: "bodyweight-location", Name: "Bodyweight/no-equipment location", Fit: true, Status: "partial", Cycle: "090", Assertion: "pending: guarantee slot"},
-	{ID: "session-goals", Name: "Session goals override", Fit: true, Status: "absent", Cycle: "089", Assertion: "pending: goals in generate request"},
+	{ID: "session-goals", Name: "Session goals override", Fit: true, Status: "covered", Cycle: "089", Assertion: "session goals in generate request, session_goal_hit_rate", Enforced: true},
 	{ID: "session-selection", Name: "Session muscles/type/flags/methodology", Fit: true, Status: "partial", Cycle: "087", Assertion: "methodology, requested muscle and flag checks", Enforced: true},
 	{ID: "methodologies", Name: "Every methodology (emom/amrap/hiit/for_time)", Fit: true, Status: "absent", Cycle: "090", Assertion: "pending: vocabulary guarantee slots"},
 	{ID: "type-flags-vocabulary", Name: "Type special; flags ballistic/olympic/unstable", Fit: true, Status: "absent", Cycle: "090", Assertion: "pending: vocabulary guarantee slots"},
 	{ID: "unservable-flags", Name: "Flags bfr/variable_resistance", Fit: true, Status: "partial", Cycle: "090", Assertion: "declared unservable in catalog by construction; typed drop/re-plan is the coverage"},
-	{ID: "duration-target", Name: "Duration and recommended duration (weekly target)", Fit: true, Status: "partial", Cycle: "089", Assertion: "duration band today; weekly target read in 089"},
+	{ID: "duration-target", Name: "Duration and recommended duration (weekly target)", Fit: true, Status: "covered", Cycle: "089", Assertion: "weekly target read, duration_from_weekly_target session", Enforced: true},
 	{ID: "still-sore", Name: "Still-sore chips", Fit: true, Status: "covered", Assertion: "still_sore declaration persisted per session", Enforced: true},
 	{ID: "skip-warmup-cooldown", Name: "Skip warmup/cooldown toggle", Fit: true, Status: "covered", Cycle: "088", Assertion: "per-session skip_warmup toggle, phase check", Enforced: true},
 	{ID: "generation-cancel-sse", Name: "Generation cancel/status SSE", Fit: false, Status: "no-fit", Assertion: "operational UI, no longitudinal effect; handler tests"},
-	{ID: "delete-training", Name: "Delete training", Fit: true, Status: "absent", Cycle: "089", Assertion: "pending: actor delete action"},
+	{ID: "delete-training", Name: "Delete training", Fit: true, Status: "covered", Cycle: "089", Assertion: "delete-training variant action, absence verified in list", Enforced: true},
 	// Gyms, prompts, favorites, profile.
 	{ID: "custom-gym", Name: "Custom gym create (equipment subset)", Fit: true, Status: "covered", Cycle: "088", Assertion: "gym-create state action, equipment subset assertion", Enforced: true},
 	{ID: "gym-edit", Name: "Gym edit/delete/default switch mid-run", Fit: true, Status: "covered", Cycle: "088", Assertion: "gym-equipment, gym-delete and gym-default state actions", Enforced: true},
@@ -89,9 +89,9 @@ var Registry = []Feature{
 	{ID: "share-claim", Name: "Share/claim training and plan links, copy to user", Fit: false, Status: "no-fit", Assertion: "second real user; service tests. Partner seed covers pair generation"},
 	{ID: "device-surfaces", Name: "Timers/audio/notifications/health permissions", Fit: false, Status: "no-fit", Assertion: "device surfaces; app tests"},
 	// Plan builder.
-	{ID: "plan-builder", Name: "Create plan (days/areas/blocks/slots/OR/dose)", Fit: true, Status: "partial", Cycle: "089", Assertion: "fixture plan today; actor-built plan in 089"},
-	{ID: "plan-edit", Name: "Edit/archive/restore plan mid-run", Fit: true, Status: "absent", Cycle: "089", Assertion: "pending: actor plan actions"},
-	{ID: "plan-slot-modifiers", Name: "Plan slot modifiers", Fit: true, Status: "partial", Cycle: "089", Assertion: "fixture may carry modifiers; builder exercise in 089"},
+	{ID: "plan-builder", Name: "Create plan (days/areas/blocks/slots/OR/dose)", Fit: true, Status: "covered", Cycle: "089", Assertion: "plan-create variant action or seed plan, plan sessions served", Enforced: true},
+	{ID: "plan-edit", Name: "Edit/archive/restore plan mid-run", Fit: true, Status: "covered", Cycle: "089", Assertion: "plan-edit, plan-archive and plan-restore variant actions", Enforced: true},
+	{ID: "plan-slot-modifiers", Name: "Plan slot modifiers", Fit: true, Status: "covered", Cycle: "089", Assertion: "plan_slot_modifier_count and served count metrics", Enforced: true},
 	// Feedback and health.
 	{ID: "slider-feedback", Name: "Slider per exercise", Fit: true, Status: "covered", Assertion: "feedback variants both/slider-only/challenge-only", Enforced: true},
 	{ID: "muscle-challenge", Name: "Muscle challenge", Fit: true, Status: "covered", Assertion: "challenge rates, muscle_challenge persisted", Enforced: true},
@@ -99,13 +99,13 @@ var Registry = []Feature{
 	{ID: "message", Name: "Message free text", Fit: true, Status: "partial", Cycle: "090", Assertion: "comment rides with feedback today; always rides in 090"},
 	{ID: "actuals", Name: "Actuals reps/duration/weight/skipped", Fit: true, Status: "covered", Assertion: "skipped_rate and deviation actuals", Enforced: true},
 	{ID: "feedback-update", Name: "Feedback update/clear after submit", Fit: true, Status: "absent", Cycle: "090", Assertion: "pending: actor feedback edit"},
-	{ID: "pending-feedback", Name: "Pending feedback recovery", Fit: true, Status: "absent", Cycle: "089", Assertion: "pending: progress read"},
+	{ID: "pending-feedback", Name: "Pending feedback recovery", Fit: true, Status: "covered", Cycle: "089", Assertion: "progress read, pending_feedback_count as served", Enforced: true},
 	{ID: "health-sync", Name: "Health sync modes (rich/sparse/sleep/phone/off)", Fit: true, Status: "covered", Assertion: "seed and daily sync per profile mode", Enforced: true},
 	{ID: "health-external", Name: "External workout sessions in health", Fit: true, Status: "absent", Cycle: "090", Assertion: "pending: external action synced as health session"},
 	{ID: "health-steps-delay", Name: "Steps, sync delay", Fit: true, Status: "absent", Cycle: "090", Assertion: "pending: steps and delay in health generation"},
 	{ID: "health-disconnect", Name: "Health disconnect mid-run", Fit: true, Status: "partial", Cycle: "090", Assertion: "seed flag today; mid-run disconnect in 090"},
 	{ID: "readiness", Name: "Readiness today and drivers", Fit: true, Status: "partial", Cycle: "087", Assertion: "actor sees readiness, obedience disposes, readiness metric", Enforced: true},
-	{ID: "progress-history", Name: "Progress / weekly target / history", Fit: true, Status: "absent", Cycle: "089", Assertion: "pending: progress read"},
+	{ID: "progress-history", Name: "Progress / weekly target / history", Fit: true, Status: "covered", Cycle: "089", Assertion: "progress-read variant action, weekly target and history metrics", Enforced: true},
 }
 
 // ByID returns the registry row for an ID.
@@ -229,6 +229,49 @@ func countSession(counters map[string]int, s report.SessionRecord) {
 	}
 	if metric("aversions_seeded") > 0 {
 		counters["aversions"]++
+	}
+	// Generation variants (cycle 089): counters derive from
+	// applied variant actions and their persisted metrics.
+	for _, action := range s.VariantActions {
+		switch action.Kind {
+		case "flow":
+			counters["flow-session"]++
+		case "refine":
+			counters["refine"]++
+		case "alternative-random", "alternative-catalog":
+			counters["alternative-edit"]++
+		case "edit-override":
+			counters["edit-override"]++
+		case "copy-training":
+			counters["copy-training"]++
+		case "partner-add":
+			counters["partner-add"]++
+		case "delete-training":
+			counters["delete-training"]++
+		case "plan-create":
+			counters["plan-builder"]++
+		case "plan-edit", "plan-archive", "plan-restore":
+			counters["plan-edit"]++
+		case "progress-read":
+			counters["progress-history"]++
+			counters["pending-feedback"]++
+			counters["duration-target"]++
+		}
+	}
+	if intention != nil && len(intention.Goals) > 0 && trained {
+		counters["session-goals"]++
+	}
+	if metric("duration_from_weekly_target") > 0 {
+		counters["duration-target"]++
+	}
+	if metric("plan_postponed") > 0 {
+		counters["plan-postpone"]++
+	}
+	if metric("plan_slot_modifier_count") > 0 {
+		counters["plan-slot-modifiers"]++
+	}
+	if _, ok := s.Metrics["pending_feedback_count"]; ok {
+		counters["pending-feedback"]++
 	}
 	// An external action today is latent fatigue only, never
 	// synced as a health session: health-external stays at

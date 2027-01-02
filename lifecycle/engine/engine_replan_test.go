@@ -118,8 +118,8 @@ func TestAvailabilityReplanDropsType(t *testing.T) {
 }
 
 // A flag-unavailable error drops the flags first and keeps the
-// type; partner asked without an available partner is recorded
-// and never reaches the request.
+// type; partner reaches the request through the social seed
+// partner every profile carries (cycle 089).
 func TestAvailabilityReplanDropsFlags(t *testing.T) {
 	profile, _ := profiles.ByID("young-novice")
 	adapter := &availabilityAdapter{
@@ -144,8 +144,8 @@ func TestAvailabilityReplanDropsFlags(t *testing.T) {
 	if manifest.Sessions != 1 || len(adapter.requests) != 2 {
 		t.Fatalf("sessions %d requests %d", manifest.Sessions, len(adapter.requests))
 	}
-	if adapter.requests[0].WithPartner {
-		t.Error("partner reached request without an available partner")
+	if !adapter.requests[0].WithPartner {
+		t.Error("partner did not reach request through the social seed")
 	}
 	second := adapter.requests[1]
 	if len(second.Flags) != 0 || second.Type != "machines_cables" {
@@ -155,8 +155,8 @@ func TestAvailabilityReplanDropsFlags(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(events), "partner-unavailable") {
-		t.Errorf("partner-unavailable event missing in %s", events)
+	if strings.Contains(string(events), "partner-unavailable") {
+		t.Errorf("partner-unavailable event in %s", events)
 	}
 }
 

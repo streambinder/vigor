@@ -45,7 +45,7 @@ func planCatalogFixture(p profiles.Profile) []model.Exercise {
 // duration band and carries the declared structure.
 func TestPlanFixtureDurationAndStructure(t *testing.T) {
 	profile, _ := profiles.ByID("plan-user")
-	days := planDays(profile, planCatalogFixture(profile))
+	days := planDays(profile, planCatalogFixture(profile), nil)
 	if len(days) != 3 {
 		t.Fatalf("plan days %d, want 3", len(days))
 	}
@@ -80,7 +80,7 @@ func TestPlanFixtureDurationAndStructure(t *testing.T) {
 func TestPlanFixtureSkipWarmupCooldown(t *testing.T) {
 	profile, _ := profiles.ByID("plan-user")
 	profile.SkipWarmupCooldown = true
-	for _, day := range planDays(profile, planCatalogFixture(profile)) {
+	for _, day := range planDays(profile, planCatalogFixture(profile), nil) {
 		if len(day.Warmup) != 0 || len(day.Cooldown) != 0 {
 			t.Errorf("%s warmup/cooldown present for skip profile", day.Label)
 		}

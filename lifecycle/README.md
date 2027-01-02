@@ -136,3 +136,24 @@ active gym and its equipment persist in `sessions.jsonl`.
 Profile goals cap at the backend maximum before the actor
 sees them, and aversions seed to the backend through the
 limitations proxy, declared in the cycle 088 spec.
+
+## Generation variants (cycle 089)
+
+The actor proposes closed-schema generation variants on a
+day intention (flow, refine, alternative random and
+catalog swap, edit override, copy of an own training,
+partner add, delete training, plan create, edit, archive
+and restore, plan day choice, progress read) plus session
+goals for one generation. Seeded guarantee slots schedule
+every variant in runs of at least 30 days: session variants
+queue on train days in a declared order, standalone
+variants land on fixed simulated days, and the profile
+refine and swap propensities drive bounded repeats after
+the queue. A social seed partner exists for every profile,
+declared in the cycle 089 spec, so partner generation and
+partner add exercise the pair paths across profiles. A
+plan is created mid-run for profiles without one and
+archives again after the queue; the seed plan profile
+keeps its cadence. Plan postpone at low readiness is an
+outcome day, not a generation failure. Applied variant
+actions and their metrics persist in `sessions.jsonl`.

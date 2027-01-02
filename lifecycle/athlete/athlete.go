@@ -113,6 +113,11 @@ type Actual struct {
 	DurationSec *int
 	WeightKG    *float64
 	Skipped     bool
+	// ExerciseID is the performed catalog exercise when the
+	// user swapped the proposed one (cycle 089 edit
+	// override); RestSec is the performed rest in seconds.
+	ExerciseID string
+	RestSec    *int
 }
 
 // Execution is the outcome of one served training. MuscleChallenge rates

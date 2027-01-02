@@ -164,7 +164,7 @@ func TestServedModifierMetrics(t *testing.T) {
 		res.Metrics["modifier_variant_weight_match_rate"] != 0.5 {
 		t.Errorf("modifier metrics: %v", res.Metrics)
 	}
-	if Version != 7 {
-		t.Errorf("oracle version %d, want 7", Version)
+	if Version != 8 {
+		t.Errorf("oracle version %d, want 8", Version)
 	}
 }

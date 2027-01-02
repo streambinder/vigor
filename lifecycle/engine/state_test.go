@@ -33,6 +33,10 @@ func (a *stateAdapter) ApplyState(actor.StateAction, profiles.Profile) error {
 	}
 	return nil
 }
+
+func (a *stateAdapter) Variant(VariantRequest) (VariantResult, error) {
+	return VariantResult{}, nil
+}
 func (a *stateAdapter) MaxGoals() int      { return 2 }
 func (a *stateAdapter) SetClock(time.Time) {}
 

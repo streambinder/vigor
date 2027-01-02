@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"regexp"
 	"sort"
 	"strings"
 	"time"
@@ -120,15 +121,17 @@ func (r *Real) seed(p profiles.Profile, start time.Time) error {
 		}
 		r.gymIDs[gym.Bundle] = created.ID.String()
 	}
-	if p.PartnerAvailable {
-		partner := p
-		partner.Name = "Partner"
-		partnerID, err := createUser(partner, start)
-		if err != nil {
-			return err
-		}
-		r.partnerID = partnerID
+	// Social seed partner for every profile (cycle 089,
+	// declared): partner generation and partner add
+	// exercise the pair paths across all profiles. The
+	// partner's own life is not simulated.
+	partner := p
+	partner.Name = "Partner"
+	partnerID, err := createUser(partner, start)
+	if err != nil {
+		return err
 	}
+	r.partnerID = partnerID
 	if p.HasPlan {
 		var catalog []model.Exercise
 		if database.Knowledge != nil {
@@ -136,7 +139,8 @@ func (r *Real) seed(p profiles.Profile, start time.Time) error {
 				return fmt.Errorf("load plan catalog: %w", err)
 			}
 		}
-		plan, err := service.CreatePlan(user, "Lifecycle plan", planDays(p, catalog))
+		plan, err := service.CreatePlan(user, "Lifecycle plan",
+			planDays(p, catalog, r.modifiers()))
 		if err != nil {
 			return fmt.Errorf("create plan: %w", err)
 		}
@@ -297,7 +301,7 @@ func (r *Real) ApplyState(action actor.StateAction, profile profiles.Profile) er
 // to the profile duration band midpoint; warmup and cooldown
 // blocks appear unless the profile skips them. Everything derives
 // from profile and catalog data: no exercise is named in code.
-func planDays(p profiles.Profile, catalog []model.Exercise) []model.PlanDay {
+func planDays(p profiles.Profile, catalog []model.Exercise, modifiers []model.Modifier) []model.PlanDay {
 	favorites := p.FavoriteExercises
 	if len(favorites) == 0 {
 		return nil
@@ -306,7 +310,9 @@ func planDays(p profiles.Profile, catalog []model.Exercise) []model.PlanDay {
 	if target <= 0 {
 		target = 60 * 60
 	}
-	fixture := &planFixture{p: p, catalog: catalog, favorites: favorites}
+	fixture := &planFixture{
+		p: p, catalog: catalog, favorites: favorites, modifiers: modifiers,
+	}
 	fixture.index()
 	days := make([]model.PlanDay, 0, 3)
 	for d := 0; d < 3; d++ {
@@ -326,6 +332,7 @@ func planDays(p profiles.Profile, catalog []model.Exercise) []model.PlanDay {
 type planFixture struct {
 	p         profiles.Profile
 	catalog   []model.Exercise
+	modifiers []model.Modifier
 	favorites []string
 	byID      map[string]model.Exercise
 	equipment map[string]bool
@@ -358,6 +365,55 @@ func (f *planFixture) servable(exercise model.Exercise) bool {
 		}
 	}
 	return true
+}
+
+// slotModifier picks a knowledge modifier whose patterns
+// match the exercise and whose antipatterns do not (cycle
+// 089 plan slot modifiers). The auto-attached weight
+// modifier never prescribes. No modifier is named in code.
+func (f *planFixture) slotModifier(exerciseID string) string {
+	for _, modifier := range f.modifiers {
+		if modifier.ID == model.WeightModifierID {
+			continue
+		}
+		matched := false
+		for _, pattern := range modifier.Patterns {
+			if ok, err := regexp.MatchString(pattern, exerciseID); err == nil && ok {
+				matched = true
+				break
+			}
+		}
+		if !matched {
+			continue
+		}
+		blocked := false
+		for _, pattern := range modifier.Antipatterns {
+			if ok, err := regexp.MatchString(pattern, exerciseID); err == nil && ok {
+				blocked = true
+				break
+			}
+		}
+		if !blocked {
+			return modifier.ID
+		}
+	}
+	return ""
+}
+
+// modifiers loads the knowledge modifier vocabulary, or
+// none when the knowledge database is absent.
+func (r *Real) modifiers() []model.Modifier {
+	if database.Knowledge == nil {
+		return nil
+	}
+	var modifiers []model.Modifier
+	if err := database.Knowledge.Find(&modifiers).Error; err != nil {
+		return nil
+	}
+	sort.Slice(modifiers, func(i, j int) bool {
+		return modifiers[i].ID < modifiers[j].ID
+	})
+	return modifiers
 }
 
 // alternative picks the OR alternative for one favorite on one
@@ -427,6 +483,9 @@ func (f *planFixture) slots(day, reps int, alternativeFirst bool) []model.PlanSl
 	slots := []model.PlanSlot{}
 	for _, favoriteID := range f.rotated(day) {
 		alternatives := []model.PlanAlternative{{ExerciseID: favoriteID, Reps: reps}}
+		if modifier := f.slotModifier(favoriteID); modifier != "" {
+			alternatives[0].Modifiers = []string{modifier}
+		}
 		if alt := f.alternative(favoriteID, day); alt != "" {
 			choice := model.PlanAlternative{ExerciseID: alt, Reps: reps}
 			if alternativeFirst {
@@ -689,18 +748,49 @@ func (r *Real) Generate(req engine.GenerateRequest) (engine.Served, error) {
 	var training *model.Training
 	partnerRequested := false
 	if req.UsePlan && r.planID != uuid.Nil {
-		gymID, err := uuid.Parse(r.gymIDs[req.GymBundle])
-		if err != nil {
-			return engine.Served{}, err
+		// The session gym is context only: a bundle with no
+		// seeded gym (travel hotel for a profile without one)
+		// generates with no session gym, as custom generation
+		// already tolerates the empty gym ID.
+		var gymID *uuid.UUID
+		if raw := r.gymIDs[req.GymBundle]; raw != "" {
+			parsed, err := uuid.Parse(raw)
+			if err != nil {
+				return engine.Served{}, err
+			}
+			gymID = &parsed
 		}
-		generated, postpone, err := service.GeneratePlanTraining(r.userID, r.planID, "", &gymID, r.loc)
+		dayID := ""
+		nextDayID := ""
+		if plan, err := service.GetPlan(r.userID, r.planID); err == nil {
+			nextDayID = plan.NextDayID
+			if req.PlanDayChoice {
+				for _, day := range plan.Days.Data() {
+					if day.ID != "" && day.ID != nextDayID {
+						dayID = day.ID
+						break
+					}
+				}
+			}
+		}
+		generated, postpone, err := service.GeneratePlanTraining(
+			r.userID, r.planID, dayID, gymID, r.loc)
 		if err != nil {
 			return engine.Served{}, generationError(err)
 		}
 		if postpone != nil {
-			return engine.Served{}, fmt.Errorf("%w: plan generation postponed at low readiness", engine.ErrGeneration)
+			return engine.Served{}, fmt.Errorf(
+				"%w: readiness %d, day %s",
+				engine.ErrPlanPostponed, postpone.ReadinessScore, postpone.DayID)
 		}
 		training = generated
+		served, err := r.served(training, false)
+		if err != nil {
+			return engine.Served{}, err
+		}
+		served.PlanDayID = training.PlanDayID
+		served.PlanNextDayID = nextDayID
+		return served, nil
 	} else {
 		partners := []string{}
 		if req.WithPartner && r.partnerID != uuid.Nil {
@@ -711,7 +801,7 @@ func (r *Real) Generate(req engine.GenerateRequest) (engine.Served, error) {
 		generated, err := service.GenerateTraining(
 			context.Background(), r.userID, req.DurationMin, req.Equipment,
 			r.gymIDs[req.GymBundle], req.Prompt, partners, req.SkipWarmup,
-			req.Methodology, nil, req.Muscles, req.StillSore, req.Type,
+			req.Methodology, req.Goals, req.Muscles, req.StillSore, req.Type,
 			req.Flags, req.DisableGym, req.DisableDefault, requestJSON, r.loc, nil,
 		)
 		if err != nil {
@@ -1076,16 +1166,38 @@ func deviationActual(act athlete.Activity, actual athlete.Actual) (model.Activit
 		return model.ActivityActual{Skipped: true}, true
 	}
 	folded := model.ActivityActual{}
-	if actual.Reps != nil && *actual.Reps != act.Reps {
+	if actual.ExerciseID != "" && actual.ExerciseID != act.ExerciseID {
+		// A swap carries its explicit performed dose: the
+		// backend requires reps or duration beside it.
+		folded.ExerciseID = actual.ExerciseID
 		folded.Reps = actual.Reps
-	}
-	if actual.DurationSec != nil && *actual.DurationSec != act.DurationSec {
 		folded.Duration = actual.DurationSec
+		if folded.Reps == nil && folded.Duration == nil {
+			if act.Reps > 0 {
+				reps := act.Reps
+				folded.Reps = &reps
+			} else {
+				duration := act.DurationSec
+				folded.Duration = &duration
+			}
+		}
+	} else {
+		if actual.Reps != nil && *actual.Reps != act.Reps {
+			folded.Reps = actual.Reps
+		}
+		if actual.DurationSec != nil && *actual.DurationSec != act.DurationSec {
+			folded.Duration = actual.DurationSec
+		}
 	}
 	if actual.WeightKG != nil && *actual.WeightKG != act.WeightKG {
 		folded.WeightKg = actual.WeightKG
 	}
-	if folded.Reps == nil && folded.Duration == nil && folded.WeightKg == nil {
+	if actual.RestSec != nil && *actual.RestSec != act.RestAfterSec {
+		folded.Rest = actual.RestSec
+	}
+	if folded.Reps == nil && folded.Duration == nil &&
+		folded.WeightKg == nil && folded.Rest == nil &&
+		folded.ExerciseID == "" {
 		return folded, false
 	}
 	return folded, true

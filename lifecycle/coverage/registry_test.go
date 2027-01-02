@@ -65,6 +65,22 @@ func trainedSession() report.SessionRecord {
 		Intention: &actor.DayIntention{
 			Action: "train", Prompt: "chest day", Type: "free_weights",
 			Methodology: "strength", Comment: "felt good", SkipWarmup: &skip,
+			Goals: []string{"endurance"},
+		},
+		VariantActions: []actor.VariantAction{
+			{Kind: "flow"},
+			{Kind: "refine", Text: "easier"},
+			{Kind: "alternative-random"},
+			{Kind: "alternative-catalog", Exercise: "push-up"},
+			{Kind: "edit-override"},
+			{Kind: "copy-training"},
+			{Kind: "partner-add"},
+			{Kind: "delete-training"},
+			{Kind: "plan-create"},
+			{Kind: "plan-edit"},
+			{Kind: "plan-archive"},
+			{Kind: "plan-restore"},
+			{Kind: "progress-read"},
 		},
 		StateActions: []actor.StateAction{
 			{
@@ -87,15 +103,18 @@ func trainedSession() report.SessionRecord {
 		StillSore:       []string{"legs"},
 		MuscleChallenge: map[string]int{"chest": 1},
 		Metrics: map[string]float64{
-			"explicit_program_count":   1,
-			"pin_adherence":            1,
-			"plan_deviation_count":     0,
-			"partner_present":          1,
-			"favorite_count":           1,
-			"favorite_equipment_count": 2,
-			"joint_pain_count":         0,
-			"readiness":                72,
-			"aversions_seeded":         1,
+			"explicit_program_count":      1,
+			"pin_adherence":               1,
+			"plan_deviation_count":        0,
+			"partner_present":             1,
+			"favorite_count":              1,
+			"favorite_equipment_count":    2,
+			"joint_pain_count":            0,
+			"readiness":                   72,
+			"aversions_seeded":            1,
+			"plan_slot_modifier_count":    2,
+			"pending_feedback_count":      0,
+			"duration_from_weekly_target": 1,
 		},
 	}
 }
@@ -129,7 +148,7 @@ func TestCountAndGate(t *testing.T) {
 	}
 	found := false
 	for _, feature := range pending {
-		if feature.ID == "flow-session" && feature.Cycle == "089" {
+		if feature.ID == "plan-postpone" && feature.Cycle == "089" {
 			found = true
 		}
 		if !feature.Fit {
@@ -137,7 +156,7 @@ func TestCountAndGate(t *testing.T) {
 		}
 	}
 	if !found {
-		t.Error("flow-session not pending with cycle")
+		t.Error("plan-postpone not pending with cycle")
 	}
 	missing, _ = Gate(Count(nil))
 	if len(missing) == 0 {
@@ -176,7 +195,7 @@ func TestCheckDirs(t *testing.T) {
 	if err != nil {
 		t.Fatalf("gate: %v\n%s", err, summary)
 	}
-	for _, want := range []string{"coverage gate: green", "flow-session (089)", "standard-generation: 1"} {
+	for _, want := range []string{"coverage gate: green", "plan-postpone (089)", "standard-generation: 1", "flow-session: 1"} {
 		if !strings.Contains(summary, want) {
 			t.Errorf("summary missing %q:\n%s", want, summary)
 		}

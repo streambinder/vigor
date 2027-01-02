@@ -37,9 +37,12 @@ import (
 // checks: anomaly counts are not comparable with version 5
 // for the new classes. Version 7 (cycle 088) adds served
 // modifier and modifier-variant metrics: they are not
-// comparable with version 6. Every other metric keeps its
-// definition.
-const Version = 7
+// comparable with version 6. Version 8 (cycle 089) adds
+// session-goals adherence, plan slot modifier metrics and
+// flow checks: anomaly counts are not comparable with
+// version 7 for the new classes. Every other metric keeps
+// its definition.
+const Version = 8
 
 // ExplicitElement is one bound prompt element from the served
 // selection record: an exercise the session, sticky or gym
@@ -103,7 +106,11 @@ type Input struct {
 	// does not carry is an anomaly.
 	PartnerRequested bool
 	PartnerPresent   bool
-	GymEquipment     []string
+	// SessionGoals is the session goals override (cycle
+	// 089), judged against the goals the served training
+	// records.
+	SessionGoals []string
+	GymEquipment []string
 	// ModifierVariants are the active gym selectable weights
 	// per modifier (cycle 088); served modifiers measure
 	// against them.
@@ -157,6 +164,7 @@ func Evaluate(in Input) Result {
 	checkSelection(in, work, &res)
 	checkPromptAdherence(in, &res)
 	checkPartner(in, &res)
+	checkSessionGoals(in, &res)
 	checkPlanFidelity(in, &res)
 	checkServedModifiers(in, work, &res)
 	checkMuscles(work, &res)

@@ -210,6 +210,30 @@ func checkPlanFidelity(in Input, res *Result) {
 	if snapshot == nil {
 		return
 	}
+	// Plan slot modifiers (cycle 089): alternatives carrying
+	// a modifier prescription, and served activities whose
+	// modifiers intersect that prescription.
+	slotModifiers := map[string]bool{}
+	modifierAlternatives := 0
+	for _, block := range planBlocks(snapshot) {
+		for _, slot := range block {
+			for _, modifier := range slot.modifiers {
+				slotModifiers[modifier] = true
+				modifierAlternatives++
+			}
+		}
+	}
+	res.Metrics["plan_slot_modifier_count"] = float64(modifierAlternatives)
+	servedModifiers := 0
+	for _, act := range in.Activities {
+		for _, modifier := range act.Modifiers {
+			if slotModifiers[modifier] {
+				servedModifiers++
+				break
+			}
+		}
+	}
+	res.Metrics["plan_slot_modifier_served_count"] = float64(servedModifiers)
 	served := map[string]bool{}
 	for _, act := range in.Activities {
 		served[act.ExerciseID] = true
@@ -243,6 +267,7 @@ func checkPlanFidelity(in Input, res *Result) {
 type slotView struct {
 	id           string
 	alternatives []string
+	modifiers    []string
 }
 
 // planBlocks flattens the snapshot areas into slot views, in
@@ -256,6 +281,7 @@ func planBlocks(day *model.PlanDay) [][]slotView {
 				view := slotView{id: slot.ID}
 				for _, alternative := range slot.Alternatives {
 					view.alternatives = append(view.alternatives, alternative.ExerciseID)
+					view.modifiers = append(view.modifiers, alternative.Modifiers...)
 				}
 				views = append(views, view)
 			}
@@ -308,4 +334,50 @@ func checkServedModifiers(in Input, work []athlete.Activity, res *Result) {
 		res.Metrics["modifier_variant_weight_match_rate"] = round2(
 			float64(variantMatched) / float64(variantServed))
 	}
+}
+
+// checkSessionGoals judges the session goals override
+// (cycle 089): every requested goal stands on the served
+// training record. A training without recorded goals
+// measures without an anomaly: the record, not the
+// request, is what the oracle can judge.
+func checkSessionGoals(in Input, res *Result) {
+	if len(in.SessionGoals) == 0 {
+		return
+	}
+	res.Metrics["session_goal_count"] = float64(len(in.SessionGoals))
+	if in.Training == nil || len(in.Training.Goals) == 0 {
+		return
+	}
+	served := map[string]bool{}
+	for _, goal := range in.Training.Goals {
+		served[goal] = true
+	}
+	hit := 0
+	for _, goal := range in.SessionGoals {
+		if served[goal] {
+			hit++
+		} else {
+			res.Anomalies = append(res.Anomalies, fmt.Sprintf(
+				"session_goals_mismatch: %s not on the served training", goal))
+		}
+	}
+	res.Metrics["session_goal_hit_rate"] = round2(
+		float64(hit) / float64(len(in.SessionGoals)))
+}
+
+// EvaluateFlow judges one flow session outcome (cycle 089):
+// the product duration band and a non-empty pose sequence.
+func EvaluateFlow(durationMin, poseCount int) Result {
+	res := Result{Anomalies: []string{}, Metrics: map[string]float64{}}
+	res.Metrics["flow_duration_min"] = float64(durationMin)
+	res.Metrics["flow_pose_count"] = float64(poseCount)
+	if durationMin < 10 || durationMin > 30 {
+		res.Anomalies = append(res.Anomalies, fmt.Sprintf(
+			"flow_duration_out_of_band: %dmin", durationMin))
+	}
+	if poseCount == 0 {
+		res.Anomalies = append(res.Anomalies, "flow_no_poses")
+	}
+	return res
 }

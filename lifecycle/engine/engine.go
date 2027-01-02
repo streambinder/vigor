@@ -60,6 +60,12 @@ type GenerateRequest struct {
 	DisableGym       bool
 	UsePlan          bool
 	WithPartner      bool
+	// Goals is the session goals override (cycle 089);
+	// empty keeps the profile goals.
+	Goals []string
+	// PlanDayChoice forces a plan day other than the
+	// proposed next day (cycle 089 day choice).
+	PlanDayChoice bool
 }
 
 // Served is one training Vigor returned. Training is the served
@@ -108,6 +114,46 @@ type Served struct {
 	// PartnerPresent reports a partner on the served
 	// training, read back through the service path.
 	PartnerPresent bool
+	// PlanDayID is the plan day served and PlanNextDayID
+	// the proposed next day before generation (cycle 089
+	// day choice evidence).
+	PlanDayID     string
+	PlanNextDayID string
+}
+
+// VariantRequest is one disposed generation variant
+// (cycle 089). Fields are kind-scoped: TrainingID and
+// ActivityID name the served training and activity a
+// variant acts on, ExerciseID the catalog target or the
+// excluded exercise, Text the critique, flow prompt or plan
+// name, Profile the live visible profile a plan fixture
+// derives from, GymBundle the session gym context.
+type VariantRequest struct {
+	Kind        string
+	TrainingID  string
+	ActivityID  string
+	ExerciseID  string
+	Text        string
+	DurationMin int
+	Muscles     []string
+	GymBundle   string
+	Profile     profiles.Profile
+}
+
+// VariantResult is one variant outcome. Served carries the
+// replacement training for refine and copy; ExerciseID and
+// the dose pointers carry an alternative proposal; Metrics
+// are the evidence values the session record persists.
+type VariantResult struct {
+	Served      *Served
+	TrainingID  string
+	ExerciseID  string
+	Reps        *int
+	DurationSec *int
+	RestSec     *int
+	WeightKG    *float64
+	Metrics     map[string]float64
+	Detail      string
 }
 
 // Feedback variants a run can submit. Both channels is the app
@@ -136,6 +182,11 @@ var (
 	ErrTypeUnavailable = errors.New("training type unavailable")
 	ErrFlagUnavailable = errors.New("training flag unavailable")
 	ErrPoolEmpty       = errors.New("exercise pool empty")
+	// ErrPlanPostponed marks the designed low-readiness
+	// plan outcome (cycle 089): no training persists, the
+	// day rests, and no generation retry burns. Adapters
+	// map the service postpone proposal onto it.
+	ErrPlanPostponed = errors.New("plan session postponed")
 )
 
 // PoolRelaxation is one binding dimension of a pool-empty
@@ -210,6 +261,9 @@ type Adapter interface {
 	// the backend service layer as-is; profile is the live
 	// visible profile after the action (cycle 088).
 	ApplyState(action actor.StateAction, profile profiles.Profile) error
+	// Variant disposes one generation variant through the
+	// backend service layer as-is (cycle 089).
+	Variant(req VariantRequest) (VariantResult, error)
 	// MaxGoals is the backend profile goal cap, read from
 	// the service layer on the real path.
 	MaxGoals() int
@@ -446,6 +500,21 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 				rec.Metrics["favorite_exercise_count"] = float64(len(live.profile.FavoriteExercises))
 				rec.Metrics["favorite_equipment_declared"] = float64(len(live.profile.FavoriteEquipment))
 			}
+			standaloneNotes := []string{}
+			vc := &variantContext{
+				cfg: cfg, live: live, rec: &rec, record: record,
+				dayIndex: dayIndex, date: date, days: days,
+				notes: &standaloneNotes,
+			}
+			if err := vc.standaloneVariants(intention); err != nil {
+				return fail(err)
+			}
+			for _, note := range standaloneNotes {
+				diary = appendDiary(diary, note)
+			}
+			if intention.Action != "train" {
+				anomalies += len(rec.Anomalies)
+			}
 			switch intention.Action {
 			case "train":
 				n, notes, err := trainDay(cfg, &state, live, intention, date, gymBundle, loc, &rec, record, dayIndex, weekStart, days, gen)
@@ -467,7 +536,7 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 			default:
 				return fail(fmt.Errorf("actor day %d: unknown action %q", dayIndex, intention.Action))
 			}
-			if intention.Action != "train" && intention.Action != "external" {
+			if rec.Action != "train" && intention.Action != "external" {
 				state.DaysSinceTraining++
 				if state.DaysSinceTraining%7 == 0 {
 					state.DetrainWeek(cfg.Profile)
@@ -523,6 +592,107 @@ func trainDay(cfg Config, state *athlete.State, live *liveState, intention actor
 		duration = (cfg.Profile.DurationMin + cfg.Profile.DurationMax) / 2
 	}
 	stillSore := stillSoreMuscles(cfg.Profile, state, stream(cfg.Seed, "sore", dayIndex))
+	// Generation variants (cycle 089): actor-proposed session
+	// variants win the day; otherwise the seeded guarantee
+	// queue schedules the next variant, and the profile
+	// refine and swap propensities drive bounded repeats
+	// after the queue completes.
+	var notes []string
+	vc := &variantContext{
+		cfg: cfg, live: live, rec: rec, record: record,
+		dayIndex: dayIndex, date: date, days: days, notes: &notes,
+	}
+	actorVariants := map[string]actor.VariantAction{}
+	for _, action := range intention.VariantActions {
+		if sessionKinds[action.Kind] {
+			actorVariants[action.Kind] = action
+		}
+	}
+	queueItem := ""
+	if len(actorVariants) == 0 && len(intention.Goals) == 0 &&
+		!intention.WithPartner && days >= 30 {
+		queueItem = live.nextQueueItem()
+	}
+	propensityKind := ""
+	if queueItem == "" && len(actorVariants) == 0 && days >= 30 &&
+		live.queueComplete() {
+		draw := stream(cfg.Seed, "variant", dayIndex)
+		if live.refineRepeats < maxPropensityRepeats &&
+			draw.Float64() < cfg.Profile.RefinePropensity {
+			propensityKind = "refine"
+		} else if live.swapRepeats < maxPropensityRepeats &&
+			draw.Float64() < cfg.Profile.SwapPropensity {
+			propensityKind = "alternative-edit"
+		}
+	}
+	goals := intention.Goals
+	withPartner := intention.WithPartner
+	usePlan := cfg.Profile.HasPlan && dayIndex%7 < 3 &&
+		live.planActive && !live.planArchived
+	planDayChoice := false
+	switch queueItem {
+	case "session-goals":
+		goals = live.sessionGoals()
+	case "partner-generation":
+		withPartner = true
+	case "plan", "plan-restore-session":
+		usePlan = true
+	case "plan-day":
+		usePlan, planDayChoice = true, true
+		// Gym context: a non-default live gym when one
+		// exists, so the plan generates in that context.
+		for _, gym := range live.gyms {
+			if gym.name != live.defaultGym {
+				bundle = gym.name
+				equipment = append([]string(nil), gym.equipment...)
+				variants = gym.variants
+				break
+			}
+		}
+		rec.Metrics["plan_gym_context"] = 1
+	case "weekly-duration":
+		if live.recommendedDuration <= 0 {
+			if _, err := vc.dispose(actor.VariantAction{
+				Kind: "progress-read",
+			}); err != nil {
+				return 0, notes, err
+			}
+		}
+		if live.recommendedDuration > 0 {
+			duration = live.recommendedDuration
+			rec.Metrics["duration_from_weekly_target"] = 1
+		}
+	}
+	if _, ok := actorVariants["plan-day"]; ok {
+		usePlan, planDayChoice = true, true
+	}
+	// Refine and partner-add are custom-training surfaces:
+	// the backend rejects both on a plan training, so those
+	// sessions generate custom even on a plan cadence day.
+	if queueItem == "refine" || queueItem == "partner-add" ||
+		propensityKind == "refine" {
+		usePlan = false
+	}
+	if _, ok := actorVariants["refine"]; ok {
+		usePlan = false
+	}
+	if _, ok := actorVariants["partner-add"]; ok {
+		usePlan = false
+	}
+	if (queueItem == "plan" || queueItem == "plan-day" ||
+		queueItem == "plan-restore-session") && !live.planActive {
+		// The plan guarantee creates the plan first, on the
+		// session day itself when the fixed slot has not run.
+		if _, err := vc.dispose(actor.VariantAction{
+			Kind: "plan-create", Text: "Lifecycle plan",
+		}); err != nil {
+			return 0, notes, err
+		}
+		usePlan = live.planActive && !live.planArchived
+	}
+	if len(goals) > 0 && rec.Intention != nil {
+		rec.Intention.Goals = goals
+	}
 	req := GenerateRequest{
 		Date: date, GymBundle: bundle, Equipment: equipment, DurationMin: duration,
 		Prompt: intention.Prompt, Type: intention.Type, Methodology: intention.Methodology,
@@ -531,12 +701,10 @@ func trainDay(cfg Config, state *athlete.State, live *liveState, intention actor
 		ModifierVariants: variants,
 		DisableDefault:   intention.DisableDefault,
 		DisableGym:       intention.DisableGym,
-		UsePlan:          cfg.Profile.HasPlan && dayIndex%7 < 3,
-		WithPartner:      intention.WithPartner && cfg.Profile.PartnerAvailable,
-	}
-	if intention.WithPartner && !cfg.Profile.PartnerAvailable {
-		record(dayIndex, date, "partner-unavailable",
-			"actor asked with_partner but the profile has no partner")
+		UsePlan:          usePlan,
+		WithPartner:      withPartner,
+		Goals:            goals,
+		PlanDayChoice:    planDayChoice,
 	}
 	// Bounded session-level retry with the identical request for
 	// generation failures, and bounded re-plan for availability
@@ -546,14 +714,58 @@ func trainDay(cfg Config, state *athlete.State, live *liveState, intention actor
 	// path draws RNG, so the planned life and every seeded stream
 	// stay unchanged. Failures stay in the evidence.
 	var served Served
-	var notes []string
 	identical, replans := 0, 0
-	for attempt := 1; ; attempt++ {
+	copySourceIDs := append([]string(nil), live.lastExerciseIDs...)
+	if queueItem == "copy-training" ||
+		actorVariants["copy-training"].Kind == "copy-training" {
+		result, err := cfg.Adapter.Variant(VariantRequest{
+			Kind: "copy-training", TrainingID: live.lastTrainingID,
+			Profile: live.actorProfile(),
+		})
+		if err == nil && result.Served != nil {
+			served = *result.Served
+			cloneIDs := []string{}
+			for _, act := range workActivities(served) {
+				cloneIDs = append(cloneIDs, act.ExerciseID)
+			}
+			vc.applied(actor.VariantAction{Kind: "copy-training"},
+				map[string]float64{
+					"copy_training": 1,
+					"copy_fidelity": copyFidelity(copySourceIDs, cloneIDs),
+				})
+			vc.note("copy-training clone %s", served.TrainingID)
+			if served.Training != nil && served.Training.Duration > 0 {
+				duration = (served.Training.Duration + 59) / 60
+				req.DurationMin = duration
+			}
+		} else {
+			rec.Metrics["variant_failed_copy_training"] = 1
+			vc.note("copy-training failed, standard generation: %v", err)
+			queueItem = ""
+		}
+	}
+	for attempt := 1; served.TrainingID == ""; attempt++ {
 		gen.attempts++
 		var err error
 		served, err = cfg.Adapter.Generate(req)
 		if err == nil {
 			break
+		}
+		if errors.Is(err, ErrPlanPostponed) {
+			// A designed outcome, not a failure (cycle 089):
+			// the day rests, no retry burns, the rotation
+			// pointer does not advance.
+			rec.Action = "postpone"
+			rec.Metrics["plan_postponed"] = 1
+			if readiness != nil {
+				rec.Metrics["readiness"] = float64(*readiness)
+			}
+			record(dayIndex, date, "plan-postpone", err.Error())
+			notes = append(notes, fmt.Sprintf(
+				"%s plan session postponed at low readiness",
+				date.Format("2006-01-02")))
+			state.DaysSinceTraining++
+			return 0, notes, nil
 		}
 		gen.failures++
 		record(dayIndex, date, "generation-failed",
@@ -575,10 +787,99 @@ func trainDay(cfg Config, state *athlete.State, live *liveState, intention actor
 			return 0, notes, fmt.Errorf("generate day %d: %w", dayIndex, err)
 		}
 	}
+	// Refine and partner-add act on the served training
+	// before execution (cycle 089). A refine failure trains
+	// the original and the guarantee retries on a later day.
+	refineAction, refineActor := actorVariants["refine"]
+	if queueItem == "refine" || propensityKind == "refine" || refineActor {
+		critique := refineAction.Text
+		if critique == "" {
+			critique = "Make it a little easier on the joints and " +
+				"swap one exercise for a variation."
+		}
+		originalID := served.TrainingID
+		result, err := cfg.Adapter.Variant(VariantRequest{
+			Kind: "refine", TrainingID: originalID, Text: critique,
+			Profile: live.actorProfile(),
+		})
+		if err == nil && result.Served != nil {
+			served = *result.Served
+			vc.applied(actor.VariantAction{
+				Kind: "refine", Text: critique,
+			}, map[string]float64{"refine": 1})
+			vc.note("refine %s -> %s", originalID, served.TrainingID)
+			if propensityKind == "refine" {
+				live.refineRepeats++
+			}
+			// The uncompleted original is deleted: the
+			// delete-training exercise rides the refine.
+			if _, err := cfg.Adapter.Variant(VariantRequest{
+				Kind: "delete-training", TrainingID: originalID,
+				Profile: live.actorProfile(),
+			}); err != nil {
+				rec.Metrics["variant_failed_delete_training"] = 1
+				vc.note("delete-training of refine original failed: %v", err)
+			} else {
+				vc.applied(actor.VariantAction{Kind: "delete-training"},
+					map[string]float64{"training_deleted": 1})
+				vc.note("delete-training %s", originalID)
+			}
+		} else {
+			rec.Metrics["variant_failed_refine"] = 1
+			vc.note("refine failed, original trained: %v", err)
+			if queueItem == "refine" {
+				queueItem = ""
+			}
+		}
+	}
+	if queueItem == "partner-add" ||
+		actorVariants["partner-add"].Kind == "partner-add" {
+		result, err := cfg.Adapter.Variant(VariantRequest{
+			Kind: "partner-add", TrainingID: served.TrainingID,
+			Profile: live.actorProfile(),
+		})
+		if err != nil {
+			rec.Metrics["variant_failed_partner_add"] = 1
+			vc.note("partner-add failed: %v", err)
+			if queueItem == "partner-add" {
+				queueItem = ""
+			}
+		} else {
+			served.PartnerPresent = true
+			metrics := map[string]float64{"partner_added": 1}
+			for key, value := range result.Metrics {
+				metrics[key] = value
+			}
+			vc.applied(actor.VariantAction{Kind: "partner-add"}, metrics)
+			vc.note("partner-add on %s", served.TrainingID)
+		}
+	}
 	// Pre-session fatigue: readiness judges the morning state, so
 	// the oracle receives fatigue before execution mutates it.
 	preFatigue := state.Fatigue
 	exec := athlete.Execute(cfg.Profile, state, served.Activities, stream(cfg.Seed, "execute", dayIndex))
+	// Alternative and edit overrides record the performed
+	// dose on the actuals (cycle 089).
+	alternativeKinds := map[string]bool{}
+	for _, kind := range []string{
+		"alternative-random", "alternative-catalog", "edit-override",
+	} {
+		if _, ok := actorVariants[kind]; ok {
+			alternativeKinds[kind] = true
+		}
+	}
+	if queueItem == "alternative-edit" || propensityKind == "alternative-edit" {
+		alternativeKinds = map[string]bool{
+			"alternative-random": true, "alternative-catalog": true,
+			"edit-override": true,
+		}
+		if propensityKind == "alternative-edit" {
+			live.swapRepeats++
+		}
+	}
+	if len(alternativeKinds) > 0 {
+		vc.applyAlternativeEdit(served, &exec, alternativeKinds)
+	}
 	submit := stream(cfg.Seed, "feedback", dayIndex).Float64() < cfg.Profile.FeedbackCompleteness
 	submitted := exec
 	if cfg.Feedback == FeedbackSliderOnly {
@@ -611,6 +912,7 @@ func trainDay(cfg Config, state *athlete.State, live *liveState, intention actor
 		ExcludedExerciseIDs:        served.ExcludedExerciseIDs,
 		PartnerRequested:           req.WithPartner,
 		PartnerPresent:             served.PartnerPresent,
+		SessionGoals:               req.Goals,
 		GymEquipment:               equipment,
 		ModifierVariants:           variants,
 		Activities:                 served.Activities, Execution: exec,
@@ -625,7 +927,7 @@ func trainDay(cfg Config, state *athlete.State, live *liveState, intention actor
 	rec.DurationMin = duration
 	quality := exec.Quality
 	rec.Quality = &quality
-	rec.Anomalies = result.Anomalies
+	rec.Anomalies = append(rec.Anomalies, result.Anomalies...)
 	for k, v := range result.Metrics {
 		rec.Metrics[k] = v
 	}
@@ -683,6 +985,17 @@ func trainDay(cfg Config, state *athlete.State, live *liveState, intention actor
 		}
 	}
 	live.noteServed(servedIDs)
+	if queueItem != "" {
+		live.variantDone[queueItem] = true
+		rec.Metrics["variant_queue_"+strings.ReplaceAll(queueItem, "-", "_")] = 1
+	}
+	if served.PlanDayID != "" {
+		rec.Metrics["plan_day_choice"] = boolFloat64(
+			served.PlanNextDayID != "" &&
+				served.PlanDayID != served.PlanNextDayID)
+	}
+	live.lastTrainingID = served.TrainingID
+	live.lastExerciseIDs = servedIDs
 	if adhocUsed {
 		live.deleteNext = live.adhoc
 		live.adhoc = ""

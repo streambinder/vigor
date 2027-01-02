@@ -100,8 +100,8 @@ func TestRunReadinessObedienceAndIntention(t *testing.T) {
 		manifest.FeatureCounters["readiness"] != trained {
 		t.Errorf("feature counters: %v", manifest.FeatureCounters)
 	}
-	if manifest.OracleVersion != 7 {
-		t.Errorf("oracle version %d, want 7", manifest.OracleVersion)
+	if manifest.OracleVersion != 8 {
+		t.Errorf("oracle version %d, want 8", manifest.OracleVersion)
 	}
 }
 

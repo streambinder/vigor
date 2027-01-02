@@ -44,6 +44,7 @@ func setupSQLite(t *testing.T) {
 		`CREATE TABLE training_feedbacks (id TEXT PRIMARY KEY DEFAULT ` + uuidDefault + `, training_id TEXT NOT NULL, user_id TEXT NOT NULL, message TEXT, activity_feedback TEXT, activity_actuals TEXT, muscle_challenge TEXT, joint_pain_muscles TEXT, created_at DATETIME, updated_at DATETIME, UNIQUE (training_id, user_id))`,
 		`CREATE TABLE health_sleep_daily (user_id TEXT NOT NULL, date DATE NOT NULL, sleep_hours REAL, synced_at DATETIME, PRIMARY KEY (user_id, date))`,
 		`CREATE TABLE health_recovery_daily (user_id TEXT NOT NULL, date DATE NOT NULL, resting_hr INTEGER, hrv_rmssd REAL, synced_at DATETIME, PRIMARY KEY (user_id, date))`,
+		`CREATE TABLE flow_sessions (id TEXT PRIMARY KEY DEFAULT ` + uuidDefault + `, name TEXT NOT NULL, description TEXT NOT NULL, duration INTEGER NOT NULL, muscles TEXT, request TEXT, "references" TEXT, poses TEXT, completed_at DATETIME, created_at DATETIME, updated_at DATETIME, user_id TEXT NOT NULL)`,
 		`CREATE TABLE health_exercise_sessions (id TEXT PRIMARY KEY, user_id TEXT NOT NULL, training_id TEXT, source_app TEXT, exercise_type TEXT, started_at DATETIME NOT NULL, ended_at DATETIME NOT NULL, avg_hr INTEGER, max_hr INTEGER, hc_record_id TEXT NOT NULL, synced_at DATETIME, UNIQUE (user_id, hc_record_id))`,
 	} {
 		if err := db.Exec(stmt).Error; err != nil {
@@ -203,6 +204,7 @@ func TestRealGenerateErrorPaths(t *testing.T) {
 	if err := real.seed(profile, start); err != nil {
 		t.Fatal(err)
 	}
+	real.gymIDs["missing"] = "not-a-uuid"
 	if _, err := real.Generate(engine.GenerateRequest{UsePlan: true, GymBundle: "missing"}); err == nil {
 		t.Fatal("expected gym parse error")
 	}
