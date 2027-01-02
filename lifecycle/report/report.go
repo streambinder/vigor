@@ -75,13 +75,21 @@ type SessionRecord struct {
 	// 087): type, methodology, prompt, partner and the prompt
 	// switches, persisted so feature coverage audits from the
 	// evidence alone. Records before cycle 087 carry none.
-	Intention   *actor.DayIntention `json:"intention,omitempty"`
-	TrainingID  string              `json:"training_id,omitempty"`
-	Training    *model.Training     `json:"training,omitempty"`
-	DurationMin int                 `json:"duration_min,omitempty"`
-	Quality     *bool               `json:"quality,omitempty"`
-	Anomalies   []string            `json:"anomalies,omitempty"`
-	Metrics     map[string]float64  `json:"metrics,omitempty"`
+	Intention *actor.DayIntention `json:"intention,omitempty"`
+	// StateActions are the state edits applied that day
+	// (cycle 088): actor-proposed, seeded guarantee slots and
+	// event effects, as disposed. Gym and GymEquipment name
+	// the active gym of a trained day and its equipment, so
+	// the equipment-subset assertion audits from evidence.
+	StateActions []actor.StateAction `json:"state_actions,omitempty"`
+	Gym          string              `json:"gym,omitempty"`
+	GymEquipment []string            `json:"gym_equipment,omitempty"`
+	TrainingID   string              `json:"training_id,omitempty"`
+	Training     *model.Training     `json:"training,omitempty"`
+	DurationMin  int                 `json:"duration_min,omitempty"`
+	Quality      *bool               `json:"quality,omitempty"`
+	Anomalies    []string            `json:"anomalies,omitempty"`
+	Metrics      map[string]float64  `json:"metrics,omitempty"`
 	// StillSore is the still-sore declaration sent live with the
 	// generation request, canonical muscle IDs (cycle 064).
 	StillSore []string `json:"still_sore,omitempty"`

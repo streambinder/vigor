@@ -24,10 +24,15 @@ type Injury struct {
 }
 
 // Gym is one training place: a named equipment bundle plus the prompt the
-// user attached to that gym, when any.
+// user attached to that gym, when any. Equipment and
+// ModifierVariants carry the live gym record when the engine
+// shows current state to the actor (cycle 088); seed profiles
+// leave them empty and the bundle names the equipment.
 type Gym struct {
-	Bundle string
-	Prompt string
+	Bundle           string
+	Prompt           string
+	Equipment        []string
+	ModifierVariants map[string][]float64
 }
 
 // Profile is one seed user. Visible fields are what Vigor and the actor
@@ -196,7 +201,18 @@ func clone(p Profile) Profile {
 	cp.FavoriteEquipment = append([]string(nil), p.FavoriteEquipment...)
 	cp.Aversions = append([]string(nil), p.Aversions...)
 	cp.Injuries = append([]Injury(nil), p.Injuries...)
-	cp.Gyms = append([]Gym(nil), p.Gyms...)
+	cp.Gyms = make([]Gym, len(p.Gyms))
+	for i, gym := range p.Gyms {
+		cp.Gyms[i] = gym
+		cp.Gyms[i].Equipment = append([]string(nil), gym.Equipment...)
+		if gym.ModifierVariants != nil {
+			variants := make(map[string][]float64, len(gym.ModifierVariants))
+			for id, weights := range gym.ModifierVariants {
+				variants[id] = append([]float64(nil), weights...)
+			}
+			cp.Gyms[i].ModifierVariants = variants
+		}
+	}
 	cp.TypeAffinity = append([]string(nil), p.TypeAffinity...)
 	cp.MethodologyAffinity = append([]string(nil), p.MethodologyAffinity...)
 	cp.FlagAffinity = append([]string(nil), p.FlagAffinity...)
@@ -212,6 +228,12 @@ type Catalog struct {
 	Methodologies map[string]bool
 	Flags         map[string]bool
 	Patterns      map[string]bool
+	// Modifiers are the selectable modifier IDs (the weight
+	// modifier is auto-attached and not user-declarable);
+	// WeightedModifiers are the selectable weighted subset a
+	// gym declares weight variants for.
+	Modifiers         map[string]bool
+	WeightedModifiers map[string]bool
 }
 
 // LoadCatalog reads the canonical ID sets from a knowledge/features
@@ -238,6 +260,10 @@ func LoadCatalog(featuresDir string) (Catalog, error) {
 	if cat.Patterns, err = loadIDs(filepath.Join(featuresDir, "patterns.json")); err != nil {
 		return Catalog{}, err
 	}
+	if cat.Modifiers, cat.WeightedModifiers, err = loadModifiers(
+		filepath.Join(featuresDir, "modifiers.json")); err != nil {
+		return Catalog{}, err
+	}
 	exDir := filepath.Join(featuresDir, "exercises")
 	entries, err := os.ReadDir(exDir)
 	if err != nil {
@@ -250,6 +276,38 @@ func LoadCatalog(featuresDir string) (Catalog, error) {
 		}
 	}
 	return cat, nil
+}
+
+// loadModifiers reads the modifier vocabulary: every modifier
+// except the auto-attached weight modifier is selectable, and
+// the weighted subset carries gym weight variants.
+func loadModifiers(path string) (map[string]bool, map[string]bool, error) {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return nil, nil, fmt.Errorf("read %s: %w", path, err)
+	}
+	var items []struct {
+		ID         string `json:"id"`
+		IsWeighted bool   `json:"is_weighted"`
+	}
+	if err := json.Unmarshal(raw, &items); err != nil {
+		return nil, nil, fmt.Errorf("parse %s: %w", path, err)
+	}
+	selectable := map[string]bool{}
+	weighted := map[string]bool{}
+	for _, item := range items {
+		if item.ID == "" {
+			return nil, nil, fmt.Errorf("parse %s: entry without id", path)
+		}
+		if item.ID == model.WeightModifierID {
+			continue
+		}
+		selectable[item.ID] = true
+		if item.IsWeighted {
+			weighted[item.ID] = true
+		}
+	}
+	return selectable, weighted, nil
 }
 
 func loadIDs(path string) (map[string]bool, error) {
@@ -313,6 +371,9 @@ func Validate(p Profile, cat Catalog) error {
 			return fmt.Errorf("profile %s: unknown gym bundle %q", p.ID, g.Bundle)
 		}
 		if err := knownIDs(p.ID, "bundle equipment", equipment, cat.Equipment); err != nil {
+			return err
+		}
+		if err := knownIDs(p.ID, "gym equipment", g.Equipment, cat.Equipment); err != nil {
 			return err
 		}
 	}

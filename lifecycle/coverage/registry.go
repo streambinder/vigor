@@ -59,7 +59,7 @@ var Registry = []Feature{
 	{ID: "copy-training", Name: "Copy/clone own training", Fit: true, Status: "absent", Cycle: "089", Assertion: "pending: actor copy action"},
 	{ID: "partner-generation", Name: "Partner in generation", Fit: true, Status: "partial", Cycle: "089", Assertion: "partner_present metric, partner_missing anomaly; wider use in 089"},
 	{ID: "partner-add", Name: "Partner add after generation", Fit: true, Status: "absent", Cycle: "089", Assertion: "pending: social-seed actor action"},
-	{ID: "custom-equipment-location", Name: "Custom equipment location (ad hoc)", Fit: true, Status: "partial", Cycle: "088", Assertion: "pending: actor gym create"},
+	{ID: "custom-equipment-location", Name: "Custom equipment location (ad hoc)", Fit: true, Status: "covered", Cycle: "088", Assertion: "custom-location state action, session at the ad hoc gym", Enforced: true},
 	{ID: "bodyweight-location", Name: "Bodyweight/no-equipment location", Fit: true, Status: "partial", Cycle: "090", Assertion: "pending: guarantee slot"},
 	{ID: "session-goals", Name: "Session goals override", Fit: true, Status: "absent", Cycle: "089", Assertion: "pending: goals in generate request"},
 	{ID: "session-selection", Name: "Session muscles/type/flags/methodology", Fit: true, Status: "partial", Cycle: "087", Assertion: "methodology, requested muscle and flag checks", Enforced: true},
@@ -68,21 +68,21 @@ var Registry = []Feature{
 	{ID: "unservable-flags", Name: "Flags bfr/variable_resistance", Fit: true, Status: "partial", Cycle: "090", Assertion: "declared unservable in catalog by construction; typed drop/re-plan is the coverage"},
 	{ID: "duration-target", Name: "Duration and recommended duration (weekly target)", Fit: true, Status: "partial", Cycle: "089", Assertion: "duration band today; weekly target read in 089"},
 	{ID: "still-sore", Name: "Still-sore chips", Fit: true, Status: "covered", Assertion: "still_sore declaration persisted per session", Enforced: true},
-	{ID: "skip-warmup-cooldown", Name: "Skip warmup/cooldown toggle", Fit: true, Status: "partial", Cycle: "088", Assertion: "phase check today; per-session toggle in 088"},
+	{ID: "skip-warmup-cooldown", Name: "Skip warmup/cooldown toggle", Fit: true, Status: "covered", Cycle: "088", Assertion: "per-session skip_warmup toggle, phase check", Enforced: true},
 	{ID: "generation-cancel-sse", Name: "Generation cancel/status SSE", Fit: false, Status: "no-fit", Assertion: "operational UI, no longitudinal effect; handler tests"},
 	{ID: "delete-training", Name: "Delete training", Fit: true, Status: "absent", Cycle: "089", Assertion: "pending: actor delete action"},
 	// Gyms, prompts, favorites, profile.
-	{ID: "custom-gym", Name: "Custom gym create (equipment subset)", Fit: true, Status: "partial", Cycle: "088", Assertion: "preset bundles seeded today; actor create in 088"},
-	{ID: "gym-edit", Name: "Gym edit/delete/default switch mid-run", Fit: true, Status: "absent", Cycle: "088", Assertion: "pending: actor gym actions with effect"},
-	{ID: "gym-prompt", Name: "Gym prompt create/edit", Fit: true, Status: "partial", Cycle: "088", Assertion: "gym-source pin adherence today; edit in 088"},
-	{ID: "modifier-variants", Name: "Modifier variants (weights per modifier)", Fit: true, Status: "absent", Cycle: "088", Assertion: "pending: gym variants at create/edit"},
+	{ID: "custom-gym", Name: "Custom gym create (equipment subset)", Fit: true, Status: "covered", Cycle: "088", Assertion: "gym-create state action, equipment subset assertion", Enforced: true},
+	{ID: "gym-edit", Name: "Gym edit/delete/default switch mid-run", Fit: true, Status: "covered", Cycle: "088", Assertion: "gym-equipment, gym-delete and gym-default state actions", Enforced: true},
+	{ID: "gym-prompt", Name: "Gym prompt create/edit", Fit: true, Status: "covered", Cycle: "088", Assertion: "gym-prompt state action, gym-source pin adherence post-edit", Enforced: true},
+	{ID: "modifier-variants", Name: "Modifier variants (weights per modifier)", Fit: true, Status: "covered", Cycle: "088", Assertion: "modifier variants at gym create, served modifier metrics", Enforced: true},
 	{ID: "favorite-modifier", Name: "Favorite modifier", Fit: false, Status: "not-in-product", Assertion: "does not exist: preferences hold exercises and equipment only; modifier coverage is gym variants plus served modifiers"},
-	{ID: "sticky-prompt", Name: "Sticky/default prompt", Fit: true, Status: "partial", Cycle: "088", Assertion: "request-source pin adherence and disable toggle today; edit in 088"},
+	{ID: "sticky-prompt", Name: "Sticky/default prompt", Fit: true, Status: "covered", Cycle: "088", Assertion: "sticky-prompt state action, request-source pin adherence post-edit", Enforced: true},
 	{ID: "session-prompt", Name: "Session prompt", Fit: true, Status: "partial", Cycle: "087", Assertion: "request-source pin adherence, silent_pin_loss anomaly", Enforced: true},
-	{ID: "favorite-exercises", Name: "Favorite exercises", Fit: true, Status: "covered", Assertion: "favorite retention metrics", Enforced: true},
-	{ID: "favorite-equipment", Name: "Favorite equipment", Fit: true, Status: "partial", Cycle: "087+088", Assertion: "favorite_equipment metrics; mid-run change in 088", Enforced: true},
-	{ID: "profile-fields", Name: "Profile goals/injuries/limitations/conditions", Fit: true, Status: "partial", Cycle: "088", Assertion: "seeded today; mid-run edits with effect in 088"},
-	{ID: "aversions", Name: "Aversions", Fit: true, Status: "partial", Cycle: "088", Assertion: "actor prompt only today; seeded to backend in 088"},
+	{ID: "favorite-exercises", Name: "Favorite exercises", Fit: true, Status: "covered", Cycle: "088", Assertion: "favorite retention metrics, mid-run add/remove state actions", Enforced: true},
+	{ID: "favorite-equipment", Name: "Favorite equipment", Fit: true, Status: "covered", Cycle: "088", Assertion: "favorite_equipment metrics, mid-run add/remove state actions", Enforced: true},
+	{ID: "profile-fields", Name: "Profile goals/injuries/limitations/conditions", Fit: true, Status: "covered", Cycle: "088", Assertion: "profile state actions with backend goal cap, event effects", Enforced: true},
+	{ID: "aversions", Name: "Aversions", Fit: true, Status: "covered", Cycle: "088", Assertion: "aversions seeded to backend via limitations proxy, aversions_seeded metric", Enforced: true},
 	{ID: "language", Name: "Language", Fit: true, Status: "partial", Cycle: "090", Assertion: "pending: actor prompt in profile language"},
 	{ID: "presentation", Name: "Avatar, theme, UI language local", Fit: false, Status: "no-fit", Assertion: "presentation only; app tests"},
 	{ID: "auth-account", Name: "Auth/account/password/Google/unregister", Fit: false, Status: "no-fit", Assertion: "identity and security; handler tests"},
@@ -194,6 +194,41 @@ func countSession(counters map[string]int, s report.SessionRecord) {
 	}
 	if _, ok := s.Metrics["readiness"]; ok {
 		counters["readiness"]++
+	}
+	for _, action := range s.StateActions {
+		switch action.Kind {
+		case "gym-create":
+			counters["custom-gym"]++
+			if len(action.ModifierVariants) > 0 {
+				counters["modifier-variants"]++
+			}
+		case "custom-location":
+			counters["custom-equipment-location"]++
+		case "gym-equipment", "gym-delete", "gym-default":
+			counters["gym-edit"]++
+		case "gym-prompt":
+			counters["gym-prompt"]++
+		case "gym-modifier-variants":
+			counters["modifier-variants"]++
+		case "sticky-prompt":
+			counters["sticky-prompt"]++
+		case "favorite-exercise-add", "favorite-exercise-remove":
+			counters["favorite-exercises"]++
+		case "favorite-equipment-add", "favorite-equipment-remove":
+			counters["favorite-equipment"]++
+		case "profile-goals", "profile-limitations",
+			"profile-conditions", "profile-injury":
+			counters["profile-fields"]++
+		}
+	}
+	if intention != nil && intention.SkipWarmup != nil && trained {
+		counters["skip-warmup-cooldown"]++
+	}
+	if metric("modifier_variant_count") > 0 && trained {
+		counters["modifier-variants"]++
+	}
+	if metric("aversions_seeded") > 0 {
+		counters["aversions"]++
 	}
 	// An external action today is latent fatigue only, never
 	// synced as a health session: health-external stays at

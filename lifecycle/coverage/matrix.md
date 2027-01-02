@@ -6,8 +6,13 @@ the census grouped them. The registry in `coverage.go` is the
 machine record and the gate source; this document mirrors it
 and a unit test fails when a registry row is missing here.
 Enforced rows fail the sweep gate at zero exercises; pending
-rows declare their closing cycle (088 actor state actions,
-089 generation variants, 090 vocabulary guarantee).
+rows declare their closing cycle (089 generation variants,
+090 vocabulary guarantee). Cycle 088 landed the actor state
+actions: gym CRUD and default switch, modifier variants,
+gym and sticky prompt edits, favorite and profile edits,
+aversions seeded through the limitations proxy, ad hoc
+custom location and the per-session skip toggle, exercised
+by seeded guarantee slots in runs of at least 30 days.
 
 | ID                        | Feature                                           | Fit | Status         | Cycle   | Enforced | Assertion / declaration                                                                                                |
 | ------------------------- | ------------------------------------------------- | --- | -------------- | ------- | -------- | ---------------------------------------------------------------------------------------------------------------------- |
@@ -25,7 +30,7 @@ rows declare their closing cycle (088 actor state actions,
 | copy-training             | Copy/clone own training                           | yes | absent         | 089     | no       | pending: actor copy action                                                                                             |
 | partner-generation        | Partner in generation                             | yes | partial        | 089     | no       | partner_present metric, partner_missing anomaly; wider use in 089                                                      |
 | partner-add               | Partner add after generation                      | yes | absent         | 089     | no       | pending: social-seed actor action                                                                                      |
-| custom-equipment-location | Custom equipment location (ad hoc)                | yes | partial        | 088     | no       | pending: actor gym create                                                                                              |
+| custom-equipment-location | Custom equipment location (ad hoc)                | yes | covered        | 088     | yes      | custom-location state action, session at the ad hoc gym                                                                |
 | bodyweight-location       | Bodyweight/no-equipment location                  | yes | partial        | 090     | no       | pending: guarantee slot                                                                                                |
 | session-goals             | Session goals override                            | yes | absent         | 089     | no       | pending: goals in generate request                                                                                     |
 | session-selection         | Session muscles/type/flags/methodology            | yes | partial        | 087     | yes      | methodology, requested muscle and flag checks                                                                          |
@@ -34,20 +39,20 @@ rows declare their closing cycle (088 actor state actions,
 | unservable-flags          | Flags bfr/variable_resistance                     | yes | partial        | 090     | no       | declared unservable in catalog by construction; typed drop/re-plan is the coverage                                     |
 | duration-target           | Duration and recommended duration (weekly target) | yes | partial        | 089     | no       | duration band today; weekly target read in 089                                                                         |
 | still-sore                | Still-sore chips                                  | yes | covered        | —       | yes      | still_sore declaration persisted per session                                                                           |
-| skip-warmup-cooldown      | Skip warmup/cooldown toggle                       | yes | partial        | 088     | no       | phase check today; per-session toggle in 088                                                                           |
+| skip-warmup-cooldown      | Skip warmup/cooldown toggle                       | yes | covered        | 088     | yes      | per-session skip_warmup toggle, phase check                                                                            |
 | generation-cancel-sse     | Generation cancel/status SSE                      | no  | no-fit         | —       | no       | operational UI, no longitudinal effect; handler tests                                                                  |
 | delete-training           | Delete training                                   | yes | absent         | 089     | no       | pending: actor delete action                                                                                           |
-| custom-gym                | Custom gym create (equipment subset)              | yes | partial        | 088     | no       | preset bundles seeded today; actor create in 088                                                                       |
-| gym-edit                  | Gym edit/delete/default switch mid-run            | yes | absent         | 088     | no       | pending: actor gym actions with effect                                                                                 |
-| gym-prompt                | Gym prompt create/edit                            | yes | partial        | 088     | no       | gym-source pin adherence today; edit in 088                                                                            |
-| modifier-variants         | Modifier variants (weights per modifier)          | yes | absent         | 088     | no       | pending: gym variants at create/edit                                                                                   |
+| custom-gym                | Custom gym create (equipment subset)              | yes | covered        | 088     | yes      | gym-create state action, equipment subset assertion                                                                    |
+| gym-edit                  | Gym edit/delete/default switch mid-run            | yes | covered        | 088     | yes      | gym-equipment, gym-delete and gym-default state actions                                                                |
+| gym-prompt                | Gym prompt create/edit                            | yes | covered        | 088     | yes      | gym-prompt state action, gym-source pin adherence post-edit                                                            |
+| modifier-variants         | Modifier variants (weights per modifier)          | yes | covered        | 088     | yes      | modifier variants at gym create, served modifier metrics                                                               |
 | favorite-modifier         | Favorite modifier                                 | no  | not-in-product | —       | no       | does not exist: preferences hold exercises and equipment only; modifier coverage is gym variants plus served modifiers |
-| sticky-prompt             | Sticky/default prompt                             | yes | partial        | 088     | no       | request-source pin adherence and disable toggle today; edit in 088                                                     |
+| sticky-prompt             | Sticky/default prompt                             | yes | covered        | 088     | yes      | sticky-prompt state action, request-source pin adherence post-edit                                                     |
 | session-prompt            | Session prompt                                    | yes | partial        | 087     | yes      | request-source pin adherence, silent_pin_loss anomaly                                                                  |
-| favorite-exercises        | Favorite exercises                                | yes | covered        | —       | yes      | favorite retention metrics                                                                                             |
-| favorite-equipment        | Favorite equipment                                | yes | partial        | 087+088 | yes      | favorite_equipment metrics; mid-run change in 088                                                                      |
-| profile-fields            | Profile goals/injuries/limitations/conditions     | yes | partial        | 088     | no       | seeded today; mid-run edits with effect in 088                                                                         |
-| aversions                 | Aversions                                         | yes | partial        | 088     | no       | actor prompt only today; seeded to backend in 088                                                                      |
+| favorite-exercises        | Favorite exercises                                | yes | covered        | 088     | yes      | favorite retention metrics, mid-run add/remove state actions                                                           |
+| favorite-equipment        | Favorite equipment                                | yes | covered        | 088     | yes      | favorite_equipment metrics, mid-run add/remove state actions                                                           |
+| profile-fields            | Profile goals/injuries/limitations/conditions     | yes | covered        | 088     | yes      | profile state actions with backend goal cap, event effects                                                             |
+| aversions                 | Aversions                                         | yes | covered        | 088     | yes      | aversions seeded to backend via limitations proxy, aversions_seeded metric                                             |
 | language                  | Language                                          | yes | partial        | 090     | no       | pending: actor prompt in profile language                                                                              |
 | presentation              | Avatar, theme, UI language local                  | no  | no-fit         | —       | no       | presentation only; app tests                                                                                           |
 | auth-account              | Auth/account/password/Google/unregister           | no  | no-fit         | —       | no       | identity and security; handler tests                                                                                   |

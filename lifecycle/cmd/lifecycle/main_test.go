@@ -104,13 +104,17 @@ func TestRunProviderActorViaHTTP(t *testing.T) {
 }
 
 // Cycle 087: -coverage-check gates run directories and exits
-// without launching a run.
+// without launching a run. Cycle 088: the proof profile
+// declares aversions and the real features vocabulary loads,
+// so the seeded guarantee slots exercise every enforced row.
 func TestRunCoverageCheck(t *testing.T) {
 	out := filepath.Join(t.TempDir(), "run")
 	var buf bytes.Buffer
 	if err := run([]string{
+		"-profile", "advanced-strength-plateau",
 		"-length", "1m", "-actor", "stub", "-vigor", "fake",
-		"-out", out, "-features", "",
+		"-out", out,
+		"-features", filepath.Join("..", "..", "..", "knowledge", "features"),
 	}, &buf); err != nil {
 		t.Fatal(err)
 	}

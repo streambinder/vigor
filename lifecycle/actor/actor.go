@@ -32,20 +32,66 @@ type DayIntention struct {
 	WithPartner    bool     `json:"with_partner,omitempty"`
 	DisableDefault bool     `json:"disable_default,omitempty"`
 	DisableGym     bool     `json:"disable_gym,omitempty"`
-	ExternalKind   string   `json:"external_kind,omitempty"`
-	Event          string   `json:"event,omitempty"`
-	Comment        string   `json:"comment,omitempty"`
+	// SkipWarmup is the per-session skip warmup/cooldown
+	// toggle (cycle 088): nil keeps the profile preference,
+	// a value overrides it for this session only.
+	SkipWarmup   *bool         `json:"skip_warmup,omitempty"`
+	StateActions []StateAction `json:"state_actions,omitempty"`
+	ExternalKind string        `json:"external_kind,omitempty"`
+	Event        string        `json:"event,omitempty"`
+	Comment      string        `json:"comment,omitempty"`
+}
+
+// StateAction is one closed-schema state edit the actor
+// proposes for a day (cycle 088): gym create, equipment edit,
+// delete and default switch, gym prompt and modifier variant
+// edits, sticky prompt edit, favorite exercise and equipment
+// add/remove, profile goals, limitations, conditions and
+// injury edits, and an ad hoc custom location create. The
+// engine disposes each action against the live state and the
+// backend service layer; the actor never writes state itself.
+// Fields are kind-scoped: Gym names the target or new gym,
+// Equipment the new equipment set or the favorite equipment
+// item, Exercise the favorite exercise, Values the new
+// profile list, Text the prompt, limitation, condition or
+// injury description, ModifierVariants the selectable weights
+// per modifier ID.
+type StateAction struct {
+	Kind             string               `json:"kind"`
+	Gym              string               `json:"gym,omitempty"`
+	Equipment        []string             `json:"equipment,omitempty"`
+	Exercise         string               `json:"exercise,omitempty"`
+	Values           []string             `json:"values,omitempty"`
+	Text             string               `json:"text,omitempty"`
+	ModifierVariants map[string][]float64 `json:"modifier_variants,omitempty"`
+}
+
+// StateActionKinds lists the accepted StateAction kinds.
+var StateActionKinds = []string{
+	"gym-create", "gym-equipment", "gym-delete", "gym-default",
+	"gym-prompt", "gym-modifier-variants", "sticky-prompt",
+	"favorite-exercise-add", "favorite-exercise-remove",
+	"favorite-equipment-add", "favorite-equipment-remove",
+	"profile-goals", "profile-limitations", "profile-conditions",
+	"profile-injury", "custom-location",
 }
 
 // Vocabulary is the closed type, methodology and flag ID sets from
 // knowledge/features, loaded by the engine and carried on the
-// request. No list is hardcoded here. An empty list leaves that
-// dimension unchecked: the declared fallback for a run without a
-// features directory.
+// request, plus the goal, equipment, modifier and exercise ID
+// sets state actions choose from and the live gym names. No list
+// is hardcoded here. An empty list leaves that dimension
+// unchecked: the declared fallback for a run without a features
+// directory.
 type Vocabulary struct {
 	Types         []string
 	Methodologies []string
 	Flags         []string
+	Goals         []string
+	Equipment     []string
+	Modifiers     []string
+	Exercises     []string
+	Gyms          []string
 }
 
 // WeekPlan is exactly seven day intentions, Monday first.
@@ -98,8 +144,17 @@ func Validate(plan WeekPlan, vocab Vocabulary) error {
 			return fmt.Errorf("day %d: unknown event %q", i, day.Event)
 		}
 		if day.Gym != "" {
-			if _, ok := profiles.Bundles[day.Gym]; !ok {
-				return fmt.Errorf("day %d: unknown gym bundle %q", i, day.Gym)
+			// Live gym names plus the travel bundles the
+			// system prompt allows while travelling.
+			_, bundle := profiles.Bundles[day.Gym]
+			known := contains(vocab.Gyms, day.Gym) || bundle
+			if !known {
+				return fmt.Errorf("day %d: unknown gym %q", i, day.Gym)
+			}
+		}
+		for _, action := range day.StateActions {
+			if err := validateStateAction(action, vocab); err != nil {
+				return fmt.Errorf("day %d: %w", i, err)
 			}
 		}
 		if day.DurationMin < 0 || day.DurationMin > 240 {
@@ -134,6 +189,90 @@ func Validate(plan WeekPlan, vocab Vocabulary) error {
 	return nil
 }
 
+// validateStateAction checks one state action against the
+// closed kind set and, when loaded, the knowledge vocabulary.
+// Errors name the valid set so the provider correction loop can
+// repair the reply. Live-state rules (the gym exists, the
+// favorite is present) are the engine disposition, not schema.
+func validateStateAction(action StateAction, vocab Vocabulary) error {
+	if !contains(StateActionKinds, action.Kind) {
+		return fmt.Errorf("unknown state action kind %q (valid: %s)",
+			action.Kind, strings.Join(StateActionKinds, ", "))
+	}
+	needGym := map[string]bool{
+		"gym-create": true, "gym-equipment": true, "gym-delete": true,
+		"gym-default": true, "gym-prompt": true,
+		"gym-modifier-variants": true, "custom-location": true,
+	}
+	if needGym[action.Kind] && action.Gym == "" {
+		return fmt.Errorf("state action %s without gym name", action.Kind)
+	}
+	switch action.Kind {
+	case "gym-create", "gym-equipment", "custom-location":
+		if len(action.Equipment) == 0 {
+			return fmt.Errorf("state action %s without equipment", action.Kind)
+		}
+	case "favorite-exercise-add", "favorite-exercise-remove":
+		if action.Exercise == "" {
+			return fmt.Errorf("state action %s without exercise", action.Kind)
+		}
+		if len(vocab.Exercises) > 0 && !contains(vocab.Exercises, action.Exercise) {
+			return fmt.Errorf("state action %s: unknown exercise %q",
+				action.Kind, action.Exercise)
+		}
+	case "favorite-equipment-add", "favorite-equipment-remove":
+		if len(action.Equipment) != 1 {
+			return fmt.Errorf("state action %s wants exactly one equipment item",
+				action.Kind)
+		}
+	case "profile-goals", "profile-limitations", "profile-conditions":
+		if len(action.Values) == 0 {
+			return fmt.Errorf("state action %s without values", action.Kind)
+		}
+	case "sticky-prompt", "profile-injury":
+		if action.Text == "" {
+			return fmt.Errorf("state action %s without text", action.Kind)
+		}
+	case "gym-modifier-variants":
+		if len(action.ModifierVariants) == 0 {
+			return fmt.Errorf("state action %s without modifier variants",
+				action.Kind)
+		}
+	}
+	for _, equipment := range action.Equipment {
+		if len(vocab.Equipment) > 0 && !contains(vocab.Equipment, equipment) &&
+			!contains(vocab.Modifiers, equipment) {
+			return fmt.Errorf("state action %s: unknown equipment %q",
+				action.Kind, equipment)
+		}
+	}
+	if action.Kind == "profile-goals" {
+		for _, goal := range action.Values {
+			if len(vocab.Goals) > 0 && !contains(vocab.Goals, goal) {
+				return fmt.Errorf("state action profile-goals: unknown goal %q (valid: %s)",
+					goal, strings.Join(vocab.Goals, ", "))
+			}
+		}
+	}
+	for modifier, weights := range action.ModifierVariants {
+		if len(vocab.Modifiers) > 0 && !contains(vocab.Modifiers, modifier) {
+			return fmt.Errorf("state action %s: unknown modifier %q (valid: %s)",
+				action.Kind, modifier, strings.Join(vocab.Modifiers, ", "))
+		}
+		if len(weights) == 0 {
+			return fmt.Errorf("state action %s: modifier %q without weights",
+				action.Kind, modifier)
+		}
+		for _, weight := range weights {
+			if weight <= 0 {
+				return fmt.Errorf("state action %s: modifier %q weight %v not positive",
+					action.Kind, modifier, weight)
+			}
+		}
+	}
+	return nil
+}
+
 func contains(list []string, want string) bool {
 	for _, item := range list {
 		if item == want {
@@ -155,7 +294,9 @@ Reply with a single JSON object and nothing else:
 Exactly 7 days, Monday first.
 action is one of: train, rest, external, travel, illness, pain, skip.
 event is one of: poor-sleep, stress, schedule-disruption, equipment-unavailable, device-gap, travel, pain-flare, illness, injury, goal-change, gym-change, major-life-change, none.
-gym is an equipment bundle name from the profile gyms, or hotel/bodyweight while travelling.
+gym is a gym name from the profile gyms listed below, or hotel/bodyweight while travelling.
+skip_warmup is optional: set true or false to override the warmup/cooldown preference for that session only, omit to keep it.
+state_actions is optional: a list of app state edits you make that day, each {"kind": "...", "gym": "...", "equipment": [...], "exercise": "...", "values": [...], "text": "...", "modifier_variants": {"modifier id": [weights]}}. kind is one of: gym-create, gym-equipment, gym-delete, gym-default, gym-prompt, gym-modifier-variants, sticky-prompt, favorite-exercise-add, favorite-exercise-remove, favorite-equipment-add, favorite-equipment-remove, profile-goals, profile-limitations, profile-conditions, profile-injury, custom-location. Use them when life changes your gym, equipment, prompts, favorites or profile; most days have none.
 muscles values come from: chest, back, shoulders, arms, core, glutes, legs.
 with_partner, disable_default and disable_gym are booleans: set with_partner when a partner joins, disable_default to skip the default prompt that day, disable_gym to skip the gym prompt that day. They are never flags.
 external_kind names the outside activity on external days.
@@ -171,6 +312,14 @@ duration_min and prompt must agree: if prompt writes a complete program, exercis
 	if len(vocab.Flags) > 0 {
 		fmt.Fprintf(&b, "flags holds exercise flags only, each one of: %s.\n",
 			strings.Join(vocab.Flags, ", "))
+	}
+	if len(vocab.Goals) > 0 {
+		fmt.Fprintf(&b, "profile-goals values come from: %s.\n",
+			strings.Join(vocab.Goals, ", "))
+	}
+	if len(vocab.Modifiers) > 0 {
+		fmt.Fprintf(&b, "modifier_variants keys and gym equipment may include modifiers: %s.\n",
+			strings.Join(vocab.Modifiers, ", "))
 	}
 	b.WriteString("Be a plausible non-ideal user: follow the brief, the diary and the circumstances, not an optimal plan.")
 	return b.String()
@@ -214,6 +363,9 @@ func buildPrompt(req Request) string {
 			marker = " (default)"
 		}
 		fmt.Fprintf(&b, "Gym: %s%s.", gym.Bundle, marker)
+		if len(gym.Equipment) > 0 {
+			fmt.Fprintf(&b, " Equipment: %s.", strings.Join(gym.Equipment, ", "))
+		}
 		if gym.Prompt != "" {
 			fmt.Fprintf(&b, " Gym prompt: %s", gym.Prompt)
 		}

@@ -21,6 +21,7 @@ import (
 	"github.com/streambinder/vigor/service"
 	"gorm.io/datatypes"
 
+	"github.com/streambinder/vigor/lifecycle/actor"
 	"github.com/streambinder/vigor/lifecycle/athlete"
 	"github.com/streambinder/vigor/lifecycle/engine"
 	"github.com/streambinder/vigor/lifecycle/health"
@@ -105,11 +106,15 @@ func (r *Real) seed(p profiles.Profile, start time.Time) error {
 	}
 	r.userID = user
 	for _, gym := range p.Gyms {
-		equipment, ok := profiles.Bundles[gym.Bundle]
-		if !ok {
-			return fmt.Errorf("unknown gym bundle %s", gym.Bundle)
+		equipment := gym.Equipment
+		if len(equipment) == 0 {
+			bundle, ok := profiles.Bundles[gym.Bundle]
+			if !ok {
+				return fmt.Errorf("unknown gym bundle %s", gym.Bundle)
+			}
+			equipment = bundle
 		}
-		created, err := service.CreateGym(user, gym.Bundle, equipment, nil, gym.Prompt)
+		created, err := service.CreateGym(user, gym.Bundle, equipment, gym.ModifierVariants, gym.Prompt)
 		if err != nil {
 			return fmt.Errorf("create gym %s: %w", gym.Bundle, err)
 		}
@@ -162,13 +167,7 @@ func createUser(p profiles.Profile, start time.Time) (uuid.UUID, error) {
 			"description": injury.Description, "year": start.Year() - injury.YearsAgo,
 		})
 	}
-	data := map[string]any{
-		"goals": goals, "injuries": injuries,
-		"limitations": p.Limitations, "conditions": p.Conditions,
-		"preferences": map[string]any{
-			"exercises": p.FavoriteExercises, "equipment": p.FavoriteEquipment,
-		},
-	}
+	data := profileData(p, goals, injuries)
 	prompt := p.DefaultPrompt
 	_, err := service.UpdateProfile(user.ID, service.UpdateProfileParams{
 		FirstName: p.Name, LastName: "Lifecycle",
@@ -181,6 +180,113 @@ func createUser(p profiles.Profile, start time.Time) (uuid.UUID, error) {
 		return uuid.Nil, fmt.Errorf("update profile: %w", err)
 	}
 	return user.ID, nil
+}
+
+// profileData renders the backend profile data map. Aversions
+// seed through the limitations proxy (cycle 088, declared):
+// the backend profile has no aversion field, so each aversion
+// rides the limitations text the conditions reader consumes.
+func profileData(p profiles.Profile, goals []string, injuries []map[string]any) map[string]any {
+	limitations := append([]string(nil), p.Limitations...)
+	for _, aversion := range p.Aversions {
+		limitations = append(limitations, "avoid: "+aversion)
+	}
+	// The service goal cap check reads []any; a []string
+	// would slip past it, so goals render in that shape and
+	// the backend cap actually judges the update.
+	return map[string]any{
+		"goals": anyStrings(goals), "injuries": injuries,
+		"limitations": limitations, "conditions": p.Conditions,
+		"preferences": map[string]any{
+			"exercises": p.FavoriteExercises,
+			"equipment": anyStrings(p.FavoriteEquipment),
+		},
+	}
+}
+
+func anyStrings(values []string) []any {
+	out := make([]any, len(values))
+	for i, value := range values {
+		out[i] = value
+	}
+	return out
+}
+
+// MaxGoals is the backend profile goal cap, read from the
+// service layer.
+func (r *Real) MaxGoals() int { return service.MaxGoals }
+
+// ApplyState persists one disposed state action through the
+// backend service layer as-is (cycle 088). The default gym
+// is an app-local preference with no backend record: the
+// engine state is its record, and generation reads it there.
+func (r *Real) ApplyState(action actor.StateAction, profile profiles.Profile) error {
+	switch action.Kind {
+	case "gym-create", "custom-location":
+		created, err := service.CreateGym(r.userID, action.Gym,
+			action.Equipment, action.ModifierVariants, action.Text)
+		if err != nil {
+			return err
+		}
+		r.gymIDs[action.Gym] = created.ID.String()
+		return nil
+	case "gym-equipment", "gym-prompt", "gym-modifier-variants":
+		gymID, err := uuid.Parse(r.gymIDs[action.Gym])
+		if err != nil {
+			return fmt.Errorf("state action %s: unknown gym %q", action.Kind, action.Gym)
+		}
+		params := service.UpdateGymParams{}
+		switch action.Kind {
+		case "gym-equipment":
+			params.Equipment = &action.Equipment
+		case "gym-prompt":
+			params.Prompt = &action.Text
+		case "gym-modifier-variants":
+			params.ModifierVariants = &action.ModifierVariants
+			// The app records selected weighted modifiers as
+			// gym equipment; mirror the live equipment set.
+			for _, gym := range profile.Gyms {
+				if gym.Bundle == action.Gym {
+					equipment := gym.Equipment
+					params.Equipment = &equipment
+				}
+			}
+		}
+		_, err = service.UpdateGym(r.userID, gymID, params)
+		return err
+	case "gym-delete":
+		gymID, err := uuid.Parse(r.gymIDs[action.Gym])
+		if err != nil {
+			return fmt.Errorf("state action %s: unknown gym %q", action.Kind, action.Gym)
+		}
+		if err := service.DeleteGym(r.userID, gymID); err != nil {
+			return err
+		}
+		delete(r.gymIDs, action.Gym)
+		return nil
+	case "gym-default":
+		return nil
+	case "sticky-prompt", "favorite-exercise-add", "favorite-exercise-remove",
+		"favorite-equipment-add", "favorite-equipment-remove",
+		"profile-goals", "profile-limitations", "profile-conditions",
+		"profile-injury":
+		injuries := []map[string]any{}
+		for _, injury := range profile.Injuries {
+			entry := map[string]any{"description": injury.Description}
+			if injury.YearsAgo > 0 {
+				entry["year"] = r.fake.Now().Year() - injury.YearsAgo
+			}
+			injuries = append(injuries, entry)
+		}
+		prompt := profile.DefaultPrompt
+		_, err := service.UpdateProfile(r.userID, service.UpdateProfileParams{
+			Prompt: &prompt,
+			Data:   profileData(profile, profile.Goals, injuries),
+		})
+		return err
+	default:
+		return fmt.Errorf("unknown state action kind %q", action.Kind)
+	}
 }
 
 // planDays builds the trainer-plan fixture: three days of main,
@@ -645,8 +751,9 @@ func (r *Real) served(training *model.Training, partnerRequested bool) (engine.S
 					Type: meta.Type, Mechanic: meta.Mechanic, Mode: meta.Mode, Phase: routine.Type,
 					Flags: meta.Flags, PrimaryMuscles: meta.PrimaryMuscles,
 					SecondaryMuscles: meta.SecondaryMuscles, Patterns: meta.MovementPattern,
-					Equipment: meta.Equipment, Difficulty: meta.Difficulty,
-					Sets: block.Repeats, Reps: activity.Reps, DurationSec: activity.Duration,
+					Equipment: meta.Equipment, Modifiers: []string(activity.Modifiers),
+					Difficulty: meta.Difficulty,
+					Sets:       block.Repeats, Reps: activity.Reps, DurationSec: activity.Duration,
 					WorkSec:      model.ActivityWorkDuration(activity),
 					RestAfterSec: block.EffectiveRestAfter(index),
 					RestSec:      block.EffectiveInterval(index),

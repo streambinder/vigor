@@ -35,9 +35,11 @@ import (
 // methodology, requested muscle and flag, prompt adherence,
 // exclusion, partner, plan fidelity and favorite-equipment
 // checks: anomaly counts are not comparable with version 5
-// for the new classes. Every other metric keeps its
+// for the new classes. Version 7 (cycle 088) adds served
+// modifier and modifier-variant metrics: they are not
+// comparable with version 6. Every other metric keeps its
 // definition.
-const Version = 6
+const Version = 7
 
 // ExplicitElement is one bound prompt element from the served
 // selection record: an exercise the session, sticky or gym
@@ -102,6 +104,10 @@ type Input struct {
 	PartnerRequested bool
 	PartnerPresent   bool
 	GymEquipment     []string
+	// ModifierVariants are the active gym selectable weights
+	// per modifier (cycle 088); served modifiers measure
+	// against them.
+	ModifierVariants map[string][]float64
 	Activities       []athlete.Activity
 	Execution        athlete.Execution
 	LatentFatigue    [7]float64
@@ -152,6 +158,7 @@ func Evaluate(in Input) Result {
 	checkPromptAdherence(in, &res)
 	checkPartner(in, &res)
 	checkPlanFidelity(in, &res)
+	checkServedModifiers(in, work, &res)
 	checkMuscles(work, &res)
 	checkExecution(in, &res)
 	checkReadiness(in, &res)

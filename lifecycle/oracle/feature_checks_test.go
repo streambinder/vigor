@@ -144,3 +144,27 @@ func TestPlanFidelity(t *testing.T) {
 		t.Errorf("plan metrics on custom: %v", res.Metrics)
 	}
 }
+
+// Cycle 088: served modifiers measure against the active gym
+// declared variants.
+func TestServedModifierMetrics(t *testing.T) {
+	in := goodInput()
+	in.ModifierVariants = map[string][]float64{
+		"weighted vest": {5, 10}, "dip belt": {2.5},
+	}
+	in.Activities[1].Modifiers = []string{"weighted vest"}
+	in.Activities[1].WeightKG = 10
+	in.Activities[2].Modifiers = []string{"weighted vest", "parallettes"}
+	in.Activities[2].WeightKG = 7
+	res := Evaluate(in)
+	if res.Metrics["served_modifier_count"] != 2 ||
+		res.Metrics["served_modifier_distinct"] != 2 ||
+		res.Metrics["modifier_variant_count"] != 2 ||
+		res.Metrics["modifier_variant_served_count"] != 2 ||
+		res.Metrics["modifier_variant_weight_match_rate"] != 0.5 {
+		t.Errorf("modifier metrics: %v", res.Metrics)
+	}
+	if Version != 7 {
+		t.Errorf("oracle version %d, want 7", Version)
+	}
+}

@@ -201,6 +201,7 @@ func TestLoadCatalogErrors(t *testing.T) {
 	for _, name := range names {
 		write(name, `[{"id":"x"}]`)
 	}
+	write("modifiers", `[{"id":"vest","is_weighted":true},{"id":"weight","is_weighted":true},{"id":"bars"}]`)
 	// Missing exercises dir.
 	if _, err := LoadCatalog(dir); err == nil {
 		t.Error("LoadCatalog accepted missing exercises dir")
@@ -215,7 +216,9 @@ func TestLoadCatalogErrors(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadCatalog: %v", err)
 	}
-	if !cat.Exercises["push-up"] || cat.Exercises["README.md"] || !cat.Goals["x"] {
+	if !cat.Exercises["push-up"] || cat.Exercises["README.md"] || !cat.Goals["x"] ||
+		!cat.Modifiers["vest"] || !cat.Modifiers["bars"] || cat.Modifiers["weight"] ||
+		!cat.WeightedModifiers["vest"] || cat.WeightedModifiers["bars"] {
 		t.Errorf("catalog: %+v", cat)
 	}
 	// Malformed JSON and entry without id, each file position.
@@ -229,5 +232,13 @@ func TestLoadCatalogErrors(t *testing.T) {
 			t.Errorf("LoadCatalog accepted id-less %s.json", name)
 		}
 		write(name, `[{"id":"x"}]`)
+	}
+	write("modifiers", `{not json`)
+	if _, err := LoadCatalog(dir); err == nil {
+		t.Error("LoadCatalog accepted malformed modifiers.json")
+	}
+	write("modifiers", `[{"name":"x"}]`)
+	if _, err := LoadCatalog(dir); err == nil {
+		t.Error("LoadCatalog accepted id-less modifiers.json")
 	}
 }

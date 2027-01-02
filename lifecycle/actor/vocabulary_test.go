@@ -31,6 +31,10 @@ func knowledgeVocabulary(t *testing.T) Vocabulary {
 		Types:         sorted(cat.Types),
 		Methodologies: sorted(cat.Methodologies),
 		Flags:         sorted(cat.Flags),
+		Goals:         sorted(cat.Goals),
+		Equipment:     sorted(cat.Equipment),
+		Modifiers:     sorted(cat.Modifiers),
+		Exercises:     sorted(cat.Exercises),
 	}
 }
 
