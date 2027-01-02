@@ -266,8 +266,8 @@ func TestReadinessMetricsOnly(t *testing.T) {
 			t.Errorf("readiness metrics: %v", res.Metrics)
 		}
 	}
-	if Version != 6 {
-		t.Errorf("oracle version %d, want 6", Version)
+	if Version != 7 {
+		t.Errorf("oracle version %d, want 7", Version)
 	}
 }
 
@@ -311,8 +311,8 @@ func TestEvaluateWorkTypeExemption(t *testing.T) {
 	if hasAnomaly(res, "mixed_work_type") {
 		t.Errorf("exempt work read as mixed: %v", res.Anomalies)
 	}
-	if Version != 6 {
-		t.Errorf("oracle version %d, want 6", Version)
+	if Version != 7 {
+		t.Errorf("oracle version %d, want 7", Version)
 	}
 }
 
@@ -366,8 +366,8 @@ func TestEvaluateExplicitProgramDuration(t *testing.T) {
 	if _, ok := res.Metrics["explicit_duration_ratio"]; ok {
 		t.Errorf("non-explicit session carries explicit ratio: %v", res.Metrics)
 	}
-	if Version != 6 {
-		t.Errorf("oracle version %d, want 6", Version)
+	if Version != 7 {
+		t.Errorf("oracle version %d, want 7", Version)
 	}
 }
 

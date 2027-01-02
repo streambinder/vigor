@@ -269,3 +269,43 @@ func planBlocks(day *model.PlanDay) [][]slotView {
 	add(day.Cooldown)
 	return out
 }
+
+// checkServedModifiers measures served modifiers (cycle 088):
+// work activities carrying a modifier, the distinct modifier
+// count, and how often a served weighted modifier weight is
+// one of the active gym declared variants. The variant match
+// is a metric, not an anomaly: the backend guides the load
+// prompt with the variants and enforces no deterministic
+// rule the oracle could assert.
+func checkServedModifiers(in Input, work []athlete.Activity, res *Result) {
+	served := 0
+	distinct := map[string]bool{}
+	variantServed, variantMatched := 0, 0
+	for _, act := range work {
+		if len(act.Modifiers) > 0 {
+			served++
+		}
+		for _, modifier := range act.Modifiers {
+			distinct[modifier] = true
+			weights, declared := in.ModifierVariants[modifier]
+			if !declared {
+				continue
+			}
+			variantServed++
+			for _, weight := range weights {
+				if act.WeightKG == weight {
+					variantMatched++
+					break
+				}
+			}
+		}
+	}
+	res.Metrics["served_modifier_count"] = float64(served)
+	res.Metrics["served_modifier_distinct"] = float64(len(distinct))
+	res.Metrics["modifier_variant_count"] = float64(len(in.ModifierVariants))
+	res.Metrics["modifier_variant_served_count"] = float64(variantServed)
+	if variantServed > 0 {
+		res.Metrics["modifier_variant_weight_match_rate"] = round2(
+			float64(variantMatched) / float64(variantServed))
+	}
+}

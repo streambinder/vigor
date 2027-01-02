@@ -42,21 +42,24 @@ func LengthDays(length string) (int, error) {
 
 // GenerateRequest is one training request to Vigor.
 type GenerateRequest struct {
-	Date           time.Time
-	GymBundle      string
-	Equipment      []string
-	DurationMin    int
-	Prompt         string
-	Type           string
-	Methodology    string
-	Flags          []string
-	Muscles        []string
-	StillSore      []string
-	SkipWarmup     bool
-	DisableDefault bool
-	DisableGym     bool
-	UsePlan        bool
-	WithPartner    bool
+	Date        time.Time
+	GymBundle   string
+	Equipment   []string
+	DurationMin int
+	Prompt      string
+	Type        string
+	Methodology string
+	Flags       []string
+	Muscles     []string
+	StillSore   []string
+	SkipWarmup  bool
+	// ModifierVariants are the active gym selectable weights
+	// per modifier (cycle 088), for the oracle metrics.
+	ModifierVariants map[string][]float64
+	DisableDefault   bool
+	DisableGym       bool
+	UsePlan          bool
+	WithPartner      bool
 }
 
 // Served is one training Vigor returned. Training is the served
@@ -203,6 +206,13 @@ type Adapter interface {
 	Readiness(loc *time.Location) (*int, error)
 	Generate(req GenerateRequest) (Served, error)
 	Complete(served Served, exec athlete.Execution, comment string, submitFeedback bool) error
+	// ApplyState persists one disposed state action through
+	// the backend service layer as-is; profile is the live
+	// visible profile after the action (cycle 088).
+	ApplyState(action actor.StateAction, profile profiles.Profile) error
+	// MaxGoals is the backend profile goal cap, read from
+	// the service layer on the real path.
+	MaxGoals() int
 	SetClock(t time.Time)
 }
 
@@ -253,6 +263,7 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 		return report.Manifest{}, fmt.Errorf("profile timezone: %w", err)
 	}
 	var vocab actor.Vocabulary
+	var weightedModifiers []string
 	if cfg.FeaturesDir != "" {
 		cat, err := profiles.LoadCatalog(cfg.FeaturesDir)
 		if err != nil {
@@ -265,7 +276,12 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 			Types:         sortedIDs(cat.Types),
 			Methodologies: sortedIDs(cat.Methodologies),
 			Flags:         sortedIDs(cat.Flags),
+			Goals:         sortedIDs(cat.Goals),
+			Equipment:     sortedIDs(cat.Equipment),
+			Modifiers:     sortedIDs(cat.Modifiers),
+			Exercises:     sortedIDs(cat.Exercises),
 		}
+		weightedModifiers = sortedIDs(cat.WeightedModifiers)
 	}
 	start := time.Date(cfg.Start.Year(), cfg.Start.Month(), cfg.Start.Day(), 8, 0, 0, 0, loc)
 	started := time.Now()
@@ -314,6 +330,7 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 		return fail(fmt.Errorf("adapter setup: %w", err))
 	}
 	state := athlete.NewState(cfg.Profile)
+	live := newLiveState(cfg.Profile, cfg.Adapter.MaxGoals(), vocab, weightedModifiers)
 	budget := NewBudget(cfg.Seed, days, cfg.Profile)
 	record := func(day int, date time.Time, kind, detail string) {
 		events = append(events, report.Event{Day: day, Date: date.Format("2006-01-02"), Kind: kind, Detail: detail})
@@ -338,10 +355,15 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 		if err != nil {
 			return fail(fmt.Errorf("readiness week %d: %w", weekStart/7, err))
 		}
+		weekVocab := vocab
+		weekVocab.Gyms = nil
+		for _, gym := range live.gyms {
+			weekVocab.Gyms = append(weekVocab.Gyms, gym.name)
+		}
 		plan, err := cfg.Actor.PlanWeek(ctx, actor.Request{
-			Profile: cfg.Profile, WeekStart: weekDate.Format("2006-01-02"),
+			Profile: live.actorProfile(), WeekStart: weekDate.Format("2006-01-02"),
 			Diary: diary, Sensations: sensations, Circumstances: circumstances,
-			Readiness: weekReadiness, Vocabulary: vocab,
+			Readiness: weekReadiness, Vocabulary: weekVocab,
 		})
 		if err != nil {
 			return fail(fmt.Errorf("actor week %d: %w", weekStart/7, err))
@@ -380,9 +402,53 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 			state.DecayDay(cfg.Profile, sleepQuality, stress)
 			proposed := intention
 			rec := report.SessionRecord{Day: dayIndex, Date: date.Format("2006-01-02"), Action: intention.Action, Intention: &proposed, Metrics: map[string]float64{}}
+			if dayIndex == 0 && len(cfg.Profile.Aversions) > 0 {
+				rec.Metrics["aversions_seeded"] = float64(len(cfg.Profile.Aversions))
+			}
+			dayActions := []actor.StateAction{}
+			if live.deleteNext != "" {
+				dayActions = append(dayActions, actor.StateAction{
+					Kind: "gym-delete", Gym: live.deleteNext,
+				})
+				live.deleteNext = ""
+			}
+			dayActions = append(dayActions, intention.StateActions...)
+			guarantee := live.guaranteeActions(dayIndex, days)
+			dayActions = append(dayActions, guarantee...)
+			if accepted {
+				for _, action := range live.eventActions(intention.Event) {
+					covered := false
+					for _, planned := range guarantee {
+						if planned.Kind == action.Kind {
+							covered = true
+						}
+					}
+					if !covered {
+						dayActions = append(dayActions, action)
+					}
+				}
+			}
+			for _, action := range dayActions {
+				applied, err := live.apply(action, cfg.Adapter, weekStart)
+				if err != nil {
+					return fail(fmt.Errorf("state action day %d: %w", dayIndex, err))
+				}
+				record(dayIndex, date, "state-action",
+					fmt.Sprintf("%s %s applied=%v", action.Kind, action.Gym, applied))
+				if applied {
+					rec.StateActions = append(rec.StateActions, action)
+					diary = appendDiary(diary, fmt.Sprintf("%s %s %s",
+						rec.Date, action.Kind, action.Gym))
+				}
+			}
+			if len(rec.StateActions) > 0 {
+				rec.Metrics["state_action_count"] = float64(len(rec.StateActions))
+				rec.Metrics["favorite_exercise_count"] = float64(len(live.profile.FavoriteExercises))
+				rec.Metrics["favorite_equipment_declared"] = float64(len(live.profile.FavoriteEquipment))
+			}
 			switch intention.Action {
 			case "train":
-				n, notes, err := trainDay(cfg, &state, intention, date, gymBundle, loc, &rec, record, dayIndex, gen)
+				n, notes, err := trainDay(cfg, &state, live, intention, date, gymBundle, loc, &rec, record, dayIndex, weekStart, days, gen)
 				if err != nil {
 					return fail(err)
 				}
@@ -420,18 +486,37 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 	return m, nil
 }
 
-func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, date time.Time, gymBundle string, loc *time.Location, rec *report.SessionRecord, record func(int, time.Time, string, string), dayIndex int, gen *generationStats) (int, []string, error) {
+func trainDay(cfg Config, state *athlete.State, live *liveState, intention actor.DayIntention, date time.Time, gymBundle string, loc *time.Location, rec *report.SessionRecord, record func(int, time.Time, string, string), dayIndex, weekStart, days int, gen *generationStats) (int, []string, error) {
 	readiness, err := cfg.Adapter.Readiness(loc)
 	if err != nil {
 		return 0, nil, fmt.Errorf("readiness day %d: %w", dayIndex, err)
 	}
-	bundle := intention.Gym
-	if bundle == "" {
-		bundle = gymBundle
+	// Travel keeps the hotel bundle unless a live gym or a
+	// pending ad hoc location governs the day.
+	travelIntention := intention
+	if gymBundle == "hotel" && intention.Gym == "" && live.adhoc == "" {
+		travelIntention.Gym = "hotel"
 	}
-	equipment := profiles.Bundles[bundle]
+	bundle, equipment, variants := live.resolveGym(travelIntention, weekStart)
 	if equipment == nil {
-		return 0, nil, fmt.Errorf("actor day %d: unknown gym bundle %q", dayIndex, bundle)
+		return 0, nil, fmt.Errorf("actor day %d: unknown gym %q", dayIndex, bundle)
+	}
+	adhocUsed := live.adhoc != "" && bundle == live.adhoc
+	// Seeded skip-toggle slot (cycle 088): the first train
+	// day from day 6 flips the profile preference once.
+	skipWarmup := cfg.Profile.SkipWarmupCooldown
+	if intention.SkipWarmup != nil {
+		skipWarmup = *intention.SkipWarmup
+	} else if days >= 30 && dayIndex >= 6 && !live.skipToggled &&
+		!(cfg.Profile.HasPlan && dayIndex%7 < 3) {
+		skipWarmup = !skipWarmup
+		live.skipToggled = true
+		flipped := skipWarmup
+		if rec.Intention != nil {
+			rec.Intention.SkipWarmup = &flipped
+		}
+		record(dayIndex, date, "skip-warmup-toggle",
+			fmt.Sprintf("skip_warmup=%v for this session", skipWarmup))
 	}
 	duration := intention.DurationMin
 	if duration <= 0 {
@@ -442,11 +527,12 @@ func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, da
 		Date: date, GymBundle: bundle, Equipment: equipment, DurationMin: duration,
 		Prompt: intention.Prompt, Type: intention.Type, Methodology: intention.Methodology,
 		Flags: intention.Flags, Muscles: intention.Muscles, StillSore: stillSore,
-		SkipWarmup:     cfg.Profile.SkipWarmupCooldown,
-		DisableDefault: intention.DisableDefault,
-		DisableGym:     intention.DisableGym,
-		UsePlan:        cfg.Profile.HasPlan && dayIndex%7 < 3,
-		WithPartner:    intention.WithPartner && cfg.Profile.PartnerAvailable,
+		SkipWarmup:       skipWarmup,
+		ModifierVariants: variants,
+		DisableDefault:   intention.DisableDefault,
+		DisableGym:       intention.DisableGym,
+		UsePlan:          cfg.Profile.HasPlan && dayIndex%7 < 3,
+		WithPartner:      intention.WithPartner && cfg.Profile.PartnerAvailable,
 	}
 	if intention.WithPartner && !cfg.Profile.PartnerAvailable {
 		record(dayIndex, date, "partner-unavailable",
@@ -513,7 +599,7 @@ func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, da
 	}
 	result := oracle.Evaluate(oracle.Input{
 		Training: served.Training,
-		Profile:  cfg.Profile, RequestedDuration: duration, RequestedType: req.Type,
+		Profile:  live.profile, RequestedDuration: duration, RequestedType: req.Type,
 		TypeExemptExerciseIDs:      served.TypeExemptExerciseIDs,
 		ExplicitProgram:            served.ExplicitProgram,
 		EquipmentExemptExerciseIDs: served.EquipmentExemptExerciseIDs,
@@ -526,6 +612,7 @@ func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, da
 		PartnerRequested:           req.WithPartner,
 		PartnerPresent:             served.PartnerPresent,
 		GymEquipment:               equipment,
+		ModifierVariants:           variants,
 		Activities:                 served.Activities, Execution: exec,
 		LatentFatigue: preFatigue, Readiness: readiness,
 	})
@@ -586,6 +673,19 @@ func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, da
 	if served.TrajectoryRef != "" {
 		rec.Metrics["trajectory"] = 1
 		record(dayIndex, date, "trajectory", served.TrajectoryRef)
+	}
+	rec.Gym = bundle
+	rec.GymEquipment = equipment
+	servedIDs := make([]string, 0, len(served.Activities))
+	for _, activity := range served.Activities {
+		if activity.Phase == "" || activity.Phase == "work" {
+			servedIDs = append(servedIDs, activity.ExerciseID)
+		}
+	}
+	live.noteServed(servedIDs)
+	if adhocUsed {
+		live.deleteNext = live.adhoc
+		live.adhoc = ""
 	}
 	state.DaysSinceTraining = 0
 	return 1, notes, nil

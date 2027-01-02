@@ -117,3 +117,22 @@ go run ./cmd/lifecycle -coverage-check runs/<a>,runs/<b>,...
 
 Pending features print with their closing cycle. A pending
 feature is declared work, never covered work.
+
+## Actor state actions (cycle 088)
+
+The actor proposes closed-schema state edits on a day
+intention (gym create/edit/delete/default, gym prompt and
+modifier variants, sticky prompt, favorite exercise and
+equipment add/remove, profile goals, limitations,
+conditions and injury, ad hoc custom location) plus a
+per-session skip warmup/cooldown toggle. The engine
+validates each action against the live simulated state and
+persists it through the backend service layer as-is; the
+default gym is app-local state the next generation reads.
+Seeded guarantee slots schedule the state exercises on
+fixed simulated days in runs of at least 30 days, so
+coverage never depends on actor whim. Applied actions, the
+active gym and its equipment persist in `sessions.jsonl`.
+Profile goals cap at the backend maximum before the actor
+sees them, and aversions seed to the backend through the
+limitations proxy, declared in the cycle 088 spec.

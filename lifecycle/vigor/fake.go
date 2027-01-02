@@ -2,10 +2,12 @@ package vigor
 
 import (
 	"fmt"
+	"sort"
 	"time"
 
 	"github.com/streambinder/vigor/model"
 
+	"github.com/streambinder/vigor/lifecycle/actor"
 	"github.com/streambinder/vigor/lifecycle/athlete"
 	"github.com/streambinder/vigor/lifecycle/engine"
 	"github.com/streambinder/vigor/lifecycle/health"
@@ -24,6 +26,11 @@ type Fake struct {
 	LastExecution      athlete.Execution
 	LastSubmitFeedback bool
 	Completions        int
+	// StateActions records every disposed state action, and
+	// Gyms mirrors gym names to equipment, so engine proofs
+	// assert the state the next generation reads.
+	StateActions []actor.StateAction
+	Gyms         map[string][]string
 }
 
 // NewFake returns the fake adapter.
@@ -39,6 +46,49 @@ func (f *Fake) SetClock(t time.Time) { f.clock = t }
 func (f *Fake) Setup(p profiles.Profile, start time.Time) error {
 	f.profile = p
 	f.clock = start
+	f.Gyms = map[string][]string{}
+	for _, gym := range p.Gyms {
+		equipment := gym.Equipment
+		if len(equipment) == 0 {
+			equipment = profiles.Bundles[gym.Bundle]
+		}
+		f.Gyms[gym.Bundle] = append([]string(nil), equipment...)
+	}
+	return nil
+}
+
+// MaxGoals mirrors the backend profile goal cap for hermetic
+// proofs; the real adapter reads the service constant.
+func (f *Fake) MaxGoals() int { return 2 }
+
+// ApplyState records the action and mirrors gyms and the
+// visible profile, so the next fake generation serves the
+// edited favorites at the edited gym.
+func (f *Fake) ApplyState(action actor.StateAction, profile profiles.Profile) error {
+	f.StateActions = append(f.StateActions, action)
+	f.profile = profile
+	if f.Gyms == nil {
+		f.Gyms = map[string][]string{}
+	}
+	switch action.Kind {
+	case "gym-create", "custom-location", "gym-equipment":
+		f.Gyms[action.Gym] = append([]string(nil), action.Equipment...)
+	case "gym-delete":
+		delete(f.Gyms, action.Gym)
+	case "gym-modifier-variants":
+		for modifier := range action.ModifierVariants {
+			found := false
+			for _, item := range f.Gyms[action.Gym] {
+				if item == modifier {
+					found = true
+				}
+			}
+			if !found {
+				f.Gyms[action.Gym] = append(f.Gyms[action.Gym], modifier)
+			}
+		}
+		sort.Strings(f.Gyms[action.Gym])
+	}
 	return nil
 }
 
@@ -125,6 +175,20 @@ func (f *Fake) Generate(req engine.GenerateRequest) (engine.Served, error) {
 	}
 	if !req.SkipWarmup {
 		add("cooldown-stretch", "cooldown", 12, []string{"legs"}, nil)
+	}
+	if len(req.ModifierVariants) > 0 {
+		modifiers := make([]string, 0, len(req.ModifierVariants))
+		for modifier := range req.ModifierVariants {
+			modifiers = append(modifiers, modifier)
+		}
+		sort.Strings(modifiers)
+		for i := range activities {
+			if activities[i].Phase == "work" {
+				activities[i].Modifiers = []string{modifiers[0]}
+				activities[i].WeightKG = req.ModifierVariants[modifiers[0]][0]
+				break
+			}
+		}
 	}
 	training.Duration = training.CalculateDuration()
 	return engine.Served{

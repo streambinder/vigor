@@ -100,8 +100,8 @@ func TestRunReadinessObedienceAndIntention(t *testing.T) {
 		manifest.FeatureCounters["readiness"] != trained {
 		t.Errorf("feature counters: %v", manifest.FeatureCounters)
 	}
-	if manifest.OracleVersion != 6 {
-		t.Errorf("oracle version %d, want 6", manifest.OracleVersion)
+	if manifest.OracleVersion != 7 {
+		t.Errorf("oracle version %d, want 7", manifest.OracleVersion)
 	}
 }
 
@@ -125,5 +125,98 @@ func TestRunReadinessDisobedience(t *testing.T) {
 	}
 	if strings.Contains(string(events), "readiness-obedience") {
 		t.Errorf("disobedient profile rested:\n%s", events)
+	}
+}
+
+// Cycle 088: seeded guarantee slots exercise the actor state
+// actions in a 1m stub/fake run; counters derive from the
+// persisted evidence and served equipment stays inside the
+// active gym.
+func TestRunStateActionGuaranteeSlots(t *testing.T) {
+	profile, ok := profiles.ByID("advanced-strength-plateau")
+	if !ok {
+		t.Fatal("profile missing")
+	}
+	fake := vigor.NewFake()
+	out := filepath.Join(t.TempDir(), "run")
+	manifest, err := engine.Run(context.Background(), engine.Config{
+		Profile: profile, Length: "1m", Seed: 42,
+		Start:       time.Date(2027, 1, 4, 0, 0, 0, 0, time.UTC),
+		Actor:       actor.NewStub(42),
+		Adapter:     fake,
+		OutDir:      out,
+		FeaturesDir: filepath.Join("..", "..", "knowledge", "features"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, id := range []string{
+		"custom-gym", "gym-edit", "gym-prompt", "modifier-variants",
+		"sticky-prompt", "custom-equipment-location",
+		"skip-warmup-cooldown", "profile-fields", "aversions",
+	} {
+		if manifest.FeatureCounters[id] == 0 {
+			t.Errorf("counter %s = 0 in %v", id, manifest.FeatureCounters)
+		}
+	}
+	if len(manifest.CoverageMissing) != 0 {
+		t.Errorf("coverage missing %v", manifest.CoverageMissing)
+	}
+	raw, err := os.ReadFile(filepath.Join(out, "sessions.jsonl"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	kinds := map[string]int{}
+	customSessions, adhocSessions, skipToggles := 0, 0, 0
+	favoriteCounts := map[float64]bool{}
+	for _, line := range strings.Split(strings.TrimSpace(string(raw)), "\n") {
+		var session report.SessionRecord
+		if err := json.Unmarshal([]byte(line), &session); err != nil {
+			t.Fatal(err)
+		}
+		for _, action := range session.StateActions {
+			kinds[action.Kind]++
+		}
+		if session.Gym == "Custom gym" {
+			customSessions++
+		}
+		if session.Gym == "Ad hoc location" {
+			adhocSessions++
+		}
+		if session.Intention != nil && session.Intention.SkipWarmup != nil {
+			skipToggles++
+			if session.Metrics["has_warmup"] != 0 && *session.Intention.SkipWarmup {
+				t.Errorf("day %d warmup served despite skip toggle", session.Day)
+			}
+		}
+		if count, ok := session.Metrics["favorite_exercise_count"]; ok {
+			favoriteCounts[count] = true
+		}
+		if session.Metrics["unservable_count"] > 0 {
+			t.Errorf("day %d unservable equipment at %s: %v",
+				session.Day, session.Gym, session.Anomalies)
+		}
+	}
+	for _, kind := range []string{
+		"gym-create", "gym-default", "gym-equipment", "gym-prompt",
+		"sticky-prompt", "favorite-exercise-add",
+		"favorite-exercise-remove", "favorite-equipment-add",
+		"favorite-equipment-remove", "profile-goals",
+		"profile-limitations", "profile-conditions", "profile-injury",
+		"gym-delete", "custom-location",
+	} {
+		if kinds[kind] == 0 {
+			t.Errorf("state action %s never applied: %v", kind, kinds)
+		}
+	}
+	if customSessions == 0 || adhocSessions == 0 || skipToggles != 1 {
+		t.Errorf("custom %d adhoc %d skip toggles %d",
+			customSessions, adhocSessions, skipToggles)
+	}
+	if len(fake.StateActions) == 0 {
+		t.Error("fake adapter recorded no state actions")
+	}
+	if _, ok := fake.Gyms["Custom gym"]; ok {
+		t.Error("custom gym still mirrored after delete")
 	}
 }

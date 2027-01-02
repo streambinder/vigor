@@ -59,11 +59,27 @@ func TestRegistryShape(t *testing.T) {
 
 func trainedSession() report.SessionRecord {
 	planID := uuid.New()
+	skip := true
 	return report.SessionRecord{
 		Day: 0, Date: "2027-01-04", Action: "train", TrainingID: "t1",
 		Intention: &actor.DayIntention{
 			Action: "train", Prompt: "chest day", Type: "free_weights",
-			Methodology: "strength", Comment: "felt good",
+			Methodology: "strength", Comment: "felt good", SkipWarmup: &skip,
+		},
+		StateActions: []actor.StateAction{
+			{
+				Kind: "gym-create", Gym: "Custom gym", Equipment: []string{"dumbbell"},
+				ModifierVariants: map[string][]float64{"weighted vest": {5}},
+			},
+			{Kind: "gym-equipment", Gym: "Custom gym", Equipment: []string{"dumbbell", "bench"}},
+			{Kind: "gym-default", Gym: "Custom gym"},
+			{Kind: "gym-prompt", Gym: "Custom gym", Text: "include push up"},
+			{Kind: "gym-delete", Gym: "Custom gym"},
+			{Kind: "custom-location", Gym: "Ad hoc location", Equipment: []string{"bench"}},
+			{Kind: "sticky-prompt", Text: "include push up"},
+			{Kind: "favorite-exercise-add", Exercise: "push-up"},
+			{Kind: "favorite-equipment-add", Equipment: []string{"bench"}},
+			{Kind: "profile-goals", Values: []string{"hypertrophy"}},
 		},
 		Training: &model.Training{
 			Methodology: "mobility", PlanID: &planID,
@@ -79,6 +95,7 @@ func trainedSession() report.SessionRecord {
 			"favorite_equipment_count": 2,
 			"joint_pain_count":         0,
 			"readiness":                72,
+			"aversions_seeded":         1,
 		},
 	}
 }
@@ -89,12 +106,18 @@ func TestCountAndGate(t *testing.T) {
 		"standard-generation", "explicit-program", "soft-pin", "mobility",
 		"plan-generate", "plan-deviations", "partner-generation",
 		"session-prompt", "session-selection", "message", "still-sore",
-		"favorite-exercises", "favorite-equipment", "muscle-challenge",
+		"muscle-challenge",
 		"joint-pain", "readiness", "slider-feedback", "actuals", "health-sync",
+		"custom-gym", "custom-equipment-location", "skip-warmup-cooldown",
+		"gym-prompt", "modifier-variants", "sticky-prompt",
+		"profile-fields", "aversions",
 	} {
 		if counters[id] != 1 {
 			t.Errorf("%s = %d, want 1", id, counters[id])
 		}
+	}
+	if counters["gym-edit"] != 3 {
+		t.Errorf("gym-edit = %d, want 3", counters["gym-edit"])
 	}
 	// External action is latent only until 090: never counted.
 	if counters["health-external"] != 0 {

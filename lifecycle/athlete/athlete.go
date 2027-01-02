@@ -26,7 +26,7 @@ import (
 type Activity struct {
 	ID, ExerciseID, Name, Type, Mechanic, Mode, Phase string
 	Flags, PrimaryMuscles, SecondaryMuscles, Patterns []string
-	Equipment                                         []string
+	Equipment, Modifiers                              []string
 	Difficulty                                        int
 	Sets, Reps, DurationSec                           int
 	WorkSec, RestAfterSec, RestSec                    int

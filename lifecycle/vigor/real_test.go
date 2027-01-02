@@ -14,6 +14,7 @@ import (
 	"github.com/streambinder/vigor/service"
 	"gorm.io/gorm"
 
+	"github.com/streambinder/vigor/lifecycle/actor"
 	"github.com/streambinder/vigor/lifecycle/athlete"
 	"github.com/streambinder/vigor/lifecycle/engine"
 	"github.com/streambinder/vigor/lifecycle/health"
@@ -30,7 +31,7 @@ func setupSQLite(t *testing.T) {
 	for _, stmt := range []string{
 		`CREATE TABLE users (id TEXT PRIMARY KEY DEFAULT ` + uuidDefault + `, email TEXT, email_verified_at DATETIME, created_at DATETIME, updated_at DATETIME)`,
 		`CREATE TABLE profiles (user_id TEXT PRIMARY KEY, first_name TEXT, last_name TEXT, birthdate DATETIME, gender TEXT, language TEXT, height REAL, weight REAL, prompt TEXT, health_disconnected BOOLEAN, data TEXT, created_at DATETIME, updated_at DATETIME)`,
-		`CREATE TABLE gyms (id TEXT PRIMARY KEY, user_id TEXT, name TEXT, equipment TEXT, modifier_variants TEXT, prompt TEXT, created_at DATETIME, updated_at DATETIME)`,
+		`CREATE TABLE gyms (id TEXT PRIMARY KEY DEFAULT ` + uuidDefault + `, user_id TEXT, name TEXT, equipment TEXT, modifier_variants TEXT, prompt TEXT, created_at DATETIME, updated_at DATETIME)`,
 		`CREATE TABLE plans (id TEXT PRIMARY KEY DEFAULT ` + uuidDefault + `, name TEXT NOT NULL, archived BOOLEAN NOT NULL DEFAULT 0, days TEXT NOT NULL, created_at DATETIME, updated_at DATETIME, user_id TEXT NOT NULL)`,
 		`CREATE TABLE trainings (id TEXT PRIMARY KEY DEFAULT ` + uuidDefault + `, name TEXT NOT NULL, description TEXT NOT NULL, methodology TEXT NOT NULL, duration INTEGER NOT NULL, equipment TEXT, goals TEXT, muscles TEXT, request TEXT, still_sore_muscles TEXT, "references" TEXT, completed_at DATETIME, completed_in INTEGER, created_at DATETIME, updated_at DATETIME, user_id TEXT NOT NULL, parent_id TEXT, gym_id TEXT, plan_id TEXT, plan_day_id TEXT, plan_snapshot TEXT, plan_deviations TEXT, plan_choices TEXT)`,
 		`CREATE TABLE routines (id TEXT PRIMARY KEY DEFAULT ` + uuidDefault + `, training_id TEXT NOT NULL, position INTEGER NOT NULL DEFAULT 0, type TEXT NOT NULL, rest INTEGER NOT NULL, created_at DATETIME, updated_at DATETIME)`,
@@ -450,5 +451,124 @@ func TestSelectionRecordFromTrajectory(t *testing.T) {
 	training.Trajectory.Steps = []model.ModelStep{broken}
 	if got, explicit, _, _, _ := selectionRecord(training); len(got) != 0 || explicit {
 		t.Errorf("unparsable step record = %v, %v", got, explicit)
+	}
+}
+
+// Cycle 088: state actions persist through the backend
+// service layer as-is; aversions seed via the limitations
+// proxy and the backend goal cap judges profile updates.
+func TestRealApplyState(t *testing.T) {
+	setupSQLite(t)
+	if err := database.Knowledge.Create(
+		&model.Modifier{ID: "weighted vest", IsWeighted: true}).Error; err != nil {
+		t.Fatal(err)
+	}
+	profile, _ := profiles.ByID("advanced-strength-plateau")
+	start := time.Date(2027, 1, 4, 8, 0, 0, 0, time.UTC)
+	real := NewReal()
+	real.fake = clock.NewFake(start)
+	restore := clock.Install(real.fake.Now)
+	defer restore()
+	real.loc = time.UTC
+	if err := real.seed(profile, start); err != nil {
+		t.Fatal(err)
+	}
+	if real.MaxGoals() != service.MaxGoals {
+		t.Fatalf("MaxGoals %d, want service cap %d", real.MaxGoals(), service.MaxGoals)
+	}
+	user, err := service.GetUser(real.userID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	foundAversion := false
+	for _, limitation := range user.Profile.Limitations() {
+		if limitation == "avoid: machines for main lifts" {
+			foundAversion = true
+		}
+	}
+	if !foundAversion {
+		t.Errorf("aversion proxy missing from limitations %v",
+			user.Profile.Limitations())
+	}
+	actions := []actor.StateAction{
+		{
+			Kind: "gym-create", Gym: "Custom gym",
+			Equipment:        []string{"dumbbell", "bench", "weighted vest"},
+			ModifierVariants: map[string][]float64{"weighted vest": {5, 10}},
+		},
+		{Kind: "gym-default", Gym: "Custom gym"},
+		{Kind: "gym-prompt", Gym: "Custom gym", Text: "include barbell deadlift"},
+		{
+			Kind: "gym-equipment", Gym: "Custom gym",
+			Equipment: []string{"dumbbell", "bench", "barbell", "weighted vest"},
+		},
+		{
+			Kind: "gym-modifier-variants", Gym: "Custom gym",
+			ModifierVariants: map[string][]float64{"weighted vest": {2.5, 5}},
+		},
+	}
+	live := profile
+	live.Gyms = append(live.Gyms, profiles.Gym{
+		Bundle:    "Custom gym",
+		Equipment: []string{"dumbbell", "bench", "barbell", "weighted vest"},
+	})
+	for _, action := range actions {
+		if err := real.ApplyState(action, live); err != nil {
+			t.Fatalf("%s: %v", action.Kind, err)
+		}
+	}
+	gyms, err := service.GetGyms(real.userID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var custom *model.Gym
+	for i := range gyms {
+		if gyms[i].Name == "Custom gym" {
+			custom = &gyms[i]
+		}
+	}
+	if custom == nil || custom.Prompt != "include barbell deadlift" ||
+		len(custom.ModifierVariants.Data()["weighted vest"]) != 2 {
+		t.Fatalf("custom gym record: %+v", custom)
+	}
+	live.Goals = []string{"hypertrophy", "fat loss"}
+	live.FavoriteExercises = append(live.FavoriteExercises, "push-up")
+	live.DefaultPrompt = "Heavy main lifts; include barbell deadlift."
+	if err := real.ApplyState(actor.StateAction{
+		Kind: "profile-goals", Values: live.Goals,
+	}, live); err != nil {
+		t.Fatal(err)
+	}
+	user, err = service.GetUser(real.userID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(user.Profile.Goals()) != 2 || user.Profile.Goals()[1] != "fat loss" ||
+		user.Profile.Prompt != live.DefaultPrompt {
+		t.Errorf("profile after state actions: goals %v prompt %q",
+			user.Profile.Goals(), user.Profile.Prompt)
+	}
+	overCap := live
+	overCap.Goals = []string{"hypertrophy", "fat loss", "toning"}
+	if err := real.ApplyState(actor.StateAction{
+		Kind: "profile-goals", Values: overCap.Goals,
+	}, overCap); err == nil {
+		t.Error("backend accepted goals over its cap")
+	}
+	if err := real.ApplyState(actor.StateAction{
+		Kind: "gym-delete", Gym: "Custom gym",
+	}, live); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := real.gymIDs["Custom gym"]; ok {
+		t.Error("deleted gym still mapped")
+	}
+	if err := real.ApplyState(actor.StateAction{Kind: "teleport"}, live); err == nil {
+		t.Error("unknown state action accepted")
+	}
+	if err := real.ApplyState(actor.StateAction{
+		Kind: "gym-prompt", Gym: "moon", Text: "x",
+	}, live); err == nil {
+		t.Error("unknown gym accepted")
 	}
 }
