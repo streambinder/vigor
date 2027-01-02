@@ -73,8 +73,12 @@ func (f *Fake) Generate(req engine.GenerateRequest) (engine.Served, error) {
 	if workType == "" {
 		workType = "bodyweight"
 	}
+	methodology := req.Methodology
+	if methodology == "" {
+		methodology = "strength"
+	}
 	training := &model.Training{
-		Name: "fake", Methodology: "strength",
+		Name: "fake", Methodology: methodology,
 		Duration: req.DurationMin * 60,
 	}
 	activities := []athlete.Activity{}
@@ -93,7 +97,7 @@ func (f *Fake) Generate(req engine.GenerateRequest) (engine.Served, error) {
 		activities = append(activities, athlete.Activity{
 			ID: activity.ID, ExerciseID: id, Name: id, Type: workType,
 			Mechanic: "compound", Mode: "reps", Phase: phase,
-			PrimaryMuscles: primary, Patterns: []string{"Push"},
+			PrimaryMuscles: primary, Patterns: []string{"Push"}, Flags: req.Flags,
 			Equipment: equipment, Difficulty: difficulty, Sets: block.Repeats,
 			Reps: activity.Reps, WorkSec: model.ActivityWorkDuration(activity),
 			RestAfterSec: block.EffectiveRestAfter(0),
@@ -124,10 +128,11 @@ func (f *Fake) Generate(req engine.GenerateRequest) (engine.Served, error) {
 	}
 	training.Duration = training.CalculateDuration()
 	return engine.Served{
-		TrainingID:    fmt.Sprintf("fake-training-%d", f.count),
-		Training:      training,
-		Activities:    activities,
-		TrajectoryRef: fmt.Sprintf("fake-trajectory-%d", f.count),
+		TrainingID:     fmt.Sprintf("fake-training-%d", f.count),
+		Training:       training,
+		Activities:     activities,
+		TrajectoryRef:  fmt.Sprintf("fake-trajectory-%d", f.count),
+		PartnerPresent: req.WithPartner,
 	}, nil
 }
 

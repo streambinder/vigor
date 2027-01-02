@@ -92,3 +92,28 @@ real service paths and the harness consumes the backend as-is:
 served structure, duration, effective rest, load classes and the
 feedback vocabulary are the backend's, never a second copy. A
 deterministic oracle measures the result.
+
+## Feature coverage census (permanent rule)
+
+Every Vigor change censuses its lifecycle coverage impact
+before the cycle closes. New or changed app features get
+lifecycle coverage wherever an actor fits (custom gyms,
+sticky and gym prompts, mobility, favorites of exercises,
+equipment and modifiers, every generation variant), in the
+same cycle or a declared follow-up cycle. Features without
+actor fit are declared with the reason and their alternative
+coverage, never silently omitted. The registry in
+`coverage/registry.go` and `coverage/matrix.md` is the
+record: the cycle that lands a feature flips it to enforced
+there, in the same change.
+
+The sweep gate re-derives feature counters from the
+`sessions.jsonl` evidence of complete runs and fails when
+an enforced feature has zero exercises:
+
+```sh
+go run ./cmd/lifecycle -coverage-check runs/<a>,runs/<b>,...
+```
+
+Pending features print with their closing cycle. A pending
+feature is declared work, never covered work.

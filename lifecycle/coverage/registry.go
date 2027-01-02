@@ -1,0 +1,307 @@
+// Package coverage is the lifecycle feature-coverage registry and
+// gate (cycle 087). Every user-facing app feature from the census
+// carries its lifecycle fit, status, closing cycle and assertion,
+// or its no-fit reason and alternative coverage. Feature counters
+// derive from persisted session evidence alone, and the sweep gate
+// fails when an enforced fit feature has zero exercises across a
+// complete sweep. A fit feature whose closing cycle has not landed
+// is pending: declared with its cycle, never silently omitted and
+// never counted as covered. The cycle that lands a feature flips
+// it to enforced in this registry, in the same change.
+package coverage
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+
+	"github.com/streambinder/vigor/lifecycle/report"
+)
+
+// Feature is one census row. Rows group sub-features where the
+// census grouped them; the census totals (124 features, 79 with
+// fit, 45 without) are recorded in matrix.md.
+type Feature struct {
+	ID     string
+	Name   string
+	Fit    bool
+	Status string // covered, partial, absent, no-fit, not-in-product
+	Cycle  string // closing cycle for a gap, empty when covered
+	// Assertion names the oracle metric or anomaly, or the
+	// counter evidence, that proves exercise. For no-fit and
+	// not-in-product rows it carries the reason and the
+	// alternative coverage.
+	Assertion string
+	// Enforced makes the sweep gate fail at zero exercises.
+	// Only features the current harness exercises by design
+	// are enforced; a pending feature flips when its cycle
+	// lands the exercise or the guarantee slot.
+	Enforced bool
+}
+
+// Registry is the census, in matrix order.
+var Registry = []Feature{
+	// Generation variants.
+	{ID: "standard-generation", Name: "Standard harness generation", Fit: true, Status: "covered", Assertion: "session trained, oracle duration/type/equipment", Enforced: true},
+	{ID: "explicit-program", Name: "Explicit program via prompt", Fit: true, Status: "partial", Cycle: "087", Assertion: "explicit_program_count, explicit_movement_missing anomaly"},
+	{ID: "soft-pin", Name: "Soft pin via prompt (opener/named)", Fit: true, Status: "partial", Cycle: "087", Assertion: "pin_adherence metrics, silent_pin_loss anomaly"},
+	{ID: "mobility", Name: "Mobility methodology", Fit: true, Status: "partial", Cycle: "087+090", Assertion: "methodology served check; guarantee slot in 090"},
+	{ID: "flow-session", Name: "Flow session generate/complete/delete/list", Fit: true, Status: "absent", Cycle: "089", Assertion: "pending: actor flow action"},
+	{ID: "plan-generate", Name: "Plan generate, day choice, gym context", Fit: true, Status: "partial", Cycle: "089", Assertion: "plan_fidelity metric; day choice in 089"},
+	{ID: "plan-postpone", Name: "Plan postpone at low readiness", Fit: true, Status: "partial", Cycle: "089", Assertion: "pending: postpone as outcome, not failure"},
+	{ID: "plan-deviations", Name: "Plan deviations view", Fit: true, Status: "partial", Cycle: "087", Assertion: "plan_deviation_count, plan_slot_unexplained anomaly"},
+	{ID: "refine", Name: "Refine with critique", Fit: true, Status: "absent", Cycle: "089", Assertion: "pending: actor refine action"},
+	{ID: "alternative-edit", Name: "Alternative random / catalog swap edit", Fit: true, Status: "absent", Cycle: "089", Assertion: "pending: actor alternative action"},
+	{ID: "edit-override", Name: "Edit override dose/rest/skipped actuals", Fit: true, Status: "partial", Cycle: "089", Assertion: "actuals deviation today; rest/exercise override in 089"},
+	{ID: "copy-training", Name: "Copy/clone own training", Fit: true, Status: "absent", Cycle: "089", Assertion: "pending: actor copy action"},
+	{ID: "partner-generation", Name: "Partner in generation", Fit: true, Status: "partial", Cycle: "089", Assertion: "partner_present metric, partner_missing anomaly; wider use in 089"},
+	{ID: "partner-add", Name: "Partner add after generation", Fit: true, Status: "absent", Cycle: "089", Assertion: "pending: social-seed actor action"},
+	{ID: "custom-equipment-location", Name: "Custom equipment location (ad hoc)", Fit: true, Status: "partial", Cycle: "088", Assertion: "pending: actor gym create"},
+	{ID: "bodyweight-location", Name: "Bodyweight/no-equipment location", Fit: true, Status: "partial", Cycle: "090", Assertion: "pending: guarantee slot"},
+	{ID: "session-goals", Name: "Session goals override", Fit: true, Status: "absent", Cycle: "089", Assertion: "pending: goals in generate request"},
+	{ID: "session-selection", Name: "Session muscles/type/flags/methodology", Fit: true, Status: "partial", Cycle: "087", Assertion: "methodology, requested muscle and flag checks", Enforced: true},
+	{ID: "methodologies", Name: "Every methodology (emom/amrap/hiit/for_time)", Fit: true, Status: "absent", Cycle: "090", Assertion: "pending: vocabulary guarantee slots"},
+	{ID: "type-flags-vocabulary", Name: "Type special; flags ballistic/olympic/unstable", Fit: true, Status: "absent", Cycle: "090", Assertion: "pending: vocabulary guarantee slots"},
+	{ID: "unservable-flags", Name: "Flags bfr/variable_resistance", Fit: true, Status: "partial", Cycle: "090", Assertion: "declared unservable in catalog by construction; typed drop/re-plan is the coverage"},
+	{ID: "duration-target", Name: "Duration and recommended duration (weekly target)", Fit: true, Status: "partial", Cycle: "089", Assertion: "duration band today; weekly target read in 089"},
+	{ID: "still-sore", Name: "Still-sore chips", Fit: true, Status: "covered", Assertion: "still_sore declaration persisted per session", Enforced: true},
+	{ID: "skip-warmup-cooldown", Name: "Skip warmup/cooldown toggle", Fit: true, Status: "partial", Cycle: "088", Assertion: "phase check today; per-session toggle in 088"},
+	{ID: "generation-cancel-sse", Name: "Generation cancel/status SSE", Fit: false, Status: "no-fit", Assertion: "operational UI, no longitudinal effect; handler tests"},
+	{ID: "delete-training", Name: "Delete training", Fit: true, Status: "absent", Cycle: "089", Assertion: "pending: actor delete action"},
+	// Gyms, prompts, favorites, profile.
+	{ID: "custom-gym", Name: "Custom gym create (equipment subset)", Fit: true, Status: "partial", Cycle: "088", Assertion: "preset bundles seeded today; actor create in 088"},
+	{ID: "gym-edit", Name: "Gym edit/delete/default switch mid-run", Fit: true, Status: "absent", Cycle: "088", Assertion: "pending: actor gym actions with effect"},
+	{ID: "gym-prompt", Name: "Gym prompt create/edit", Fit: true, Status: "partial", Cycle: "088", Assertion: "gym-source pin adherence today; edit in 088"},
+	{ID: "modifier-variants", Name: "Modifier variants (weights per modifier)", Fit: true, Status: "absent", Cycle: "088", Assertion: "pending: gym variants at create/edit"},
+	{ID: "favorite-modifier", Name: "Favorite modifier", Fit: false, Status: "not-in-product", Assertion: "does not exist: preferences hold exercises and equipment only; modifier coverage is gym variants plus served modifiers"},
+	{ID: "sticky-prompt", Name: "Sticky/default prompt", Fit: true, Status: "partial", Cycle: "088", Assertion: "request-source pin adherence and disable toggle today; edit in 088"},
+	{ID: "session-prompt", Name: "Session prompt", Fit: true, Status: "partial", Cycle: "087", Assertion: "request-source pin adherence, silent_pin_loss anomaly", Enforced: true},
+	{ID: "favorite-exercises", Name: "Favorite exercises", Fit: true, Status: "covered", Assertion: "favorite retention metrics", Enforced: true},
+	{ID: "favorite-equipment", Name: "Favorite equipment", Fit: true, Status: "partial", Cycle: "087+088", Assertion: "favorite_equipment metrics; mid-run change in 088", Enforced: true},
+	{ID: "profile-fields", Name: "Profile goals/injuries/limitations/conditions", Fit: true, Status: "partial", Cycle: "088", Assertion: "seeded today; mid-run edits with effect in 088"},
+	{ID: "aversions", Name: "Aversions", Fit: true, Status: "partial", Cycle: "088", Assertion: "actor prompt only today; seeded to backend in 088"},
+	{ID: "language", Name: "Language", Fit: true, Status: "partial", Cycle: "090", Assertion: "pending: actor prompt in profile language"},
+	{ID: "presentation", Name: "Avatar, theme, UI language local", Fit: false, Status: "no-fit", Assertion: "presentation only; app tests"},
+	{ID: "auth-account", Name: "Auth/account/password/Google/unregister", Fit: false, Status: "no-fit", Assertion: "identity and security; handler tests"},
+	{ID: "share-claim", Name: "Share/claim training and plan links, copy to user", Fit: false, Status: "no-fit", Assertion: "second real user; service tests. Partner seed covers pair generation"},
+	{ID: "device-surfaces", Name: "Timers/audio/notifications/health permissions", Fit: false, Status: "no-fit", Assertion: "device surfaces; app tests"},
+	// Plan builder.
+	{ID: "plan-builder", Name: "Create plan (days/areas/blocks/slots/OR/dose)", Fit: true, Status: "partial", Cycle: "089", Assertion: "fixture plan today; actor-built plan in 089"},
+	{ID: "plan-edit", Name: "Edit/archive/restore plan mid-run", Fit: true, Status: "absent", Cycle: "089", Assertion: "pending: actor plan actions"},
+	{ID: "plan-slot-modifiers", Name: "Plan slot modifiers", Fit: true, Status: "partial", Cycle: "089", Assertion: "fixture may carry modifiers; builder exercise in 089"},
+	// Feedback and health.
+	{ID: "slider-feedback", Name: "Slider per exercise", Fit: true, Status: "covered", Assertion: "feedback variants both/slider-only/challenge-only", Enforced: true},
+	{ID: "muscle-challenge", Name: "Muscle challenge", Fit: true, Status: "covered", Assertion: "challenge rates, muscle_challenge persisted", Enforced: true},
+	{ID: "joint-pain", Name: "Joint pain", Fit: true, Status: "covered", Assertion: "joint_pain_count metric", Enforced: true},
+	{ID: "message", Name: "Message free text", Fit: true, Status: "partial", Cycle: "090", Assertion: "comment rides with feedback today; always rides in 090"},
+	{ID: "actuals", Name: "Actuals reps/duration/weight/skipped", Fit: true, Status: "covered", Assertion: "skipped_rate and deviation actuals", Enforced: true},
+	{ID: "feedback-update", Name: "Feedback update/clear after submit", Fit: true, Status: "absent", Cycle: "090", Assertion: "pending: actor feedback edit"},
+	{ID: "pending-feedback", Name: "Pending feedback recovery", Fit: true, Status: "absent", Cycle: "089", Assertion: "pending: progress read"},
+	{ID: "health-sync", Name: "Health sync modes (rich/sparse/sleep/phone/off)", Fit: true, Status: "covered", Assertion: "seed and daily sync per profile mode", Enforced: true},
+	{ID: "health-external", Name: "External workout sessions in health", Fit: true, Status: "absent", Cycle: "090", Assertion: "pending: external action synced as health session"},
+	{ID: "health-steps-delay", Name: "Steps, sync delay", Fit: true, Status: "absent", Cycle: "090", Assertion: "pending: steps and delay in health generation"},
+	{ID: "health-disconnect", Name: "Health disconnect mid-run", Fit: true, Status: "partial", Cycle: "090", Assertion: "seed flag today; mid-run disconnect in 090"},
+	{ID: "readiness", Name: "Readiness today and drivers", Fit: true, Status: "partial", Cycle: "087", Assertion: "actor sees readiness, obedience disposes, readiness metric", Enforced: true},
+	{ID: "progress-history", Name: "Progress / weekly target / history", Fit: true, Status: "absent", Cycle: "089", Assertion: "pending: progress read"},
+}
+
+// ByID returns the registry row for an ID.
+func ByID(id string) (Feature, bool) {
+	for _, feature := range Registry {
+		if feature.ID == id {
+			return feature, true
+		}
+	}
+	return Feature{}, false
+}
+
+// Count derives feature counters from session evidence. A counter
+// increments only when the persisted record proves the exercise:
+// the intention as proposed, the served training, or an oracle
+// metric. Features without evidence in the record stay at zero;
+// the gate, not the counter, decides what zero means.
+func Count(sessions []report.SessionRecord) map[string]int {
+	counters := map[string]int{}
+	for _, feature := range Registry {
+		counters[feature.ID] = 0
+	}
+	for _, session := range sessions {
+		countSession(counters, session)
+	}
+	return counters
+}
+
+func countSession(counters map[string]int, s report.SessionRecord) {
+	intention := s.Intention
+	metric := func(key string) float64 { return s.Metrics[key] }
+	trained := s.Action == "train" && s.TrainingID != ""
+	if trained {
+		counters["standard-generation"]++
+		counters["slider-feedback"]++
+		counters["actuals"]++
+		counters["health-sync"]++
+	}
+	if metric("explicit_program_count") > 0 {
+		counters["explicit-program"]++
+	}
+	if _, ok := s.Metrics["pin_adherence"]; ok {
+		counters["soft-pin"]++
+	}
+	if s.Training != nil && s.Training.Methodology == "mobility" {
+		counters["mobility"]++
+	}
+	if s.Training != nil && s.Training.PlanID != nil {
+		counters["plan-generate"]++
+		counters["plan-builder"]++
+		if _, ok := s.Metrics["plan_deviation_count"]; ok {
+			counters["plan-deviations"]++
+		}
+	}
+	if metric("partner_present") > 0 {
+		counters["partner-generation"]++
+	}
+	if intention != nil {
+		if intention.Prompt != "" && trained {
+			counters["session-prompt"]++
+		}
+		if intention.Type != "" || intention.Methodology != "" ||
+			len(intention.Flags) > 0 || len(intention.Muscles) > 0 {
+			if trained {
+				counters["session-selection"]++
+			}
+		}
+		if intention.Comment != "" && trained {
+			counters["message"]++
+		}
+	}
+	if len(s.StillSore) > 0 {
+		counters["still-sore"]++
+	}
+	if _, ok := s.Metrics["favorite_count"]; ok {
+		counters["favorite-exercises"]++
+	}
+	if _, ok := s.Metrics["favorite_equipment_count"]; ok {
+		counters["favorite-equipment"]++
+	}
+	if len(s.MuscleChallenge) > 0 {
+		counters["muscle-challenge"]++
+	}
+	if _, ok := s.Metrics["joint_pain_count"]; ok {
+		counters["joint-pain"]++
+	}
+	if _, ok := s.Metrics["readiness"]; ok {
+		counters["readiness"]++
+	}
+	// An external action today is latent fatigue only, never
+	// synced as a health session: health-external stays at
+	// zero until cycle 090 syncs it. Counting the action
+	// would fake the exercise.
+}
+
+// Gate judges counters over a complete sweep: enforced fit
+// features at zero are missing and fail the gate; fit features
+// not yet enforced are pending, returned for the report with
+// their closing cycle. No-fit rows never gate.
+func Gate(counters map[string]int) (missing, pending []Feature) {
+	for _, feature := range Registry {
+		if !feature.Fit || counters[feature.ID] > 0 {
+			continue
+		}
+		if feature.Enforced {
+			missing = append(missing, feature)
+		} else {
+			pending = append(pending, feature)
+		}
+	}
+	return missing, pending
+}
+
+// CheckDirs gates a sweep of run directories: every manifest must
+// record a complete outcome, counters re-derive from the
+// sessions.jsonl evidence, and the gate verdict is the error.
+// The returned summary names counters, pending features with
+// their cycles, and the missing enforced features on failure.
+func CheckDirs(dirs []string) (string, error) {
+	if len(dirs) == 0 {
+		return "", fmt.Errorf("coverage check: no run directories")
+	}
+	var sessions []report.SessionRecord
+	for _, dir := range dirs {
+		manifest, err := readManifest(dir)
+		if err != nil {
+			return "", err
+		}
+		if manifest.Outcome != "complete" {
+			return "", fmt.Errorf(
+				"coverage check: %s outcome %q, gate needs a complete sweep",
+				dir, manifest.Outcome)
+		}
+		rows, err := readSessions(dir)
+		if err != nil {
+			return "", err
+		}
+		sessions = append(sessions, rows...)
+	}
+	counters := Count(sessions)
+	missing, pending := Gate(counters)
+	var b strings.Builder
+	fmt.Fprintf(&b, "coverage sweep: %d runs, %d session records\n",
+		len(dirs), len(sessions))
+	for _, feature := range Registry {
+		if feature.Fit {
+			fmt.Fprintf(&b, "- %s: %d\n", feature.ID, counters[feature.ID])
+		}
+	}
+	if len(pending) > 0 {
+		b.WriteString("pending (declared, closing cycle):\n")
+		for _, feature := range pending {
+			fmt.Fprintf(&b, "- %s (%s)\n", feature.ID, feature.Cycle)
+		}
+	}
+	if len(missing) > 0 {
+		names := make([]string, 0, len(missing))
+		for _, feature := range missing {
+			names = append(names, feature.ID)
+		}
+		sort.Strings(names)
+		return b.String(), fmt.Errorf(
+			"coverage gate: enforced features with zero exercises: %s",
+			strings.Join(names, ", "))
+	}
+	b.WriteString("coverage gate: green\n")
+	return b.String(), nil
+}
+
+func readManifest(dir string) (report.Manifest, error) {
+	raw, err := os.ReadFile(filepath.Join(dir, "manifest.json"))
+	if err != nil {
+		return report.Manifest{}, fmt.Errorf("coverage check: %w", err)
+	}
+	var manifest report.Manifest
+	if err := json.Unmarshal(raw, &manifest); err != nil {
+		return report.Manifest{}, fmt.Errorf("coverage check: %s manifest: %w", dir, err)
+	}
+	return manifest, nil
+}
+
+func readSessions(dir string) ([]report.SessionRecord, error) {
+	raw, err := os.ReadFile(filepath.Join(dir, "sessions.jsonl"))
+	if err != nil {
+		return nil, fmt.Errorf("coverage check: %w", err)
+	}
+	var rows []report.SessionRecord
+	for _, line := range strings.Split(strings.TrimSpace(string(raw)), "\n") {
+		if line == "" {
+			continue
+		}
+		var row report.SessionRecord
+		if err := json.Unmarshal([]byte(line), &row); err != nil {
+			return nil, fmt.Errorf("coverage check: %s sessions: %w", dir, err)
+		}
+		rows = append(rows, row)
+	}
+	return rows, nil
+}

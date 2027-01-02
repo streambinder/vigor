@@ -31,9 +31,27 @@ import (
 // class (explicit program, plan kept deviation, request pin)
 // from the unservable-equipment anomaly and measures it as
 // unservable_explicit: unservable_count is not comparable
-// with version 4 for that class. Every other metric keeps
-// its definition.
-const Version = 5
+// with version 4 for that class. Version 6 (cycle 087) adds
+// methodology, requested muscle and flag, prompt adherence,
+// exclusion, partner, plan fidelity and favorite-equipment
+// checks: anomaly counts are not comparable with version 5
+// for the new classes. Every other metric keeps its
+// definition.
+const Version = 6
+
+// ExplicitElement is one bound prompt element from the served
+// selection record: an exercise the session, sticky or gym
+// prompt named. Source is the backend record vocabulary:
+// request (session and sticky prompts ride it together) or
+// gym. Explained marks a recorded conflict the prompt lost,
+// so a missing element with an explanation is a designed
+// outcome and a missing element without one is a silent loss.
+type ExplicitElement struct {
+	ExerciseID string
+	Kind       string
+	Source     string
+	Explained  bool
+}
 
 // Input is everything the oracle judges about one served training.
 // Training is the served structure as-is: duration is the backend's
@@ -66,11 +84,28 @@ type Input struct {
 	// record; empty means no reported exemption.
 	EquipmentExemptExerciseIDs []string
 	SkipWarmupCooldown         bool
-	GymEquipment               []string
-	Activities                 []athlete.Activity
-	Execution                  athlete.Execution
-	LatentFatigue              [7]float64
-	Readiness                  *int
+	// RequestedMethodology, RequestedMuscles and RequestedFlags
+	// are the declared session selection (cycle 087), judged
+	// against the served training and work activities.
+	RequestedMethodology string
+	RequestedMuscles     []string
+	RequestedFlags       []string
+	// ExplicitElements are the bound prompt elements of the
+	// served selection record; ExcludedExerciseIDs are the
+	// exercises the selection excluded (contraindicated,
+	// avoid-list), which must never serve.
+	ExplicitElements    []ExplicitElement
+	ExcludedExerciseIDs []string
+	// PartnerRequested and PartnerPresent judge pair
+	// generation: a requested partner the served training
+	// does not carry is an anomaly.
+	PartnerRequested bool
+	PartnerPresent   bool
+	GymEquipment     []string
+	Activities       []athlete.Activity
+	Execution        athlete.Execution
+	LatentFatigue    [7]float64
+	Readiness        *int
 }
 
 // Result holds the anomalies found, in check order, and the measured
@@ -112,6 +147,11 @@ func Evaluate(in Input) Result {
 	checkEquipment(in, &res)
 	checkPhases(in, hasWarmup, hasCooldown, &res)
 	checkFavorites(in, work, &res)
+	checkFavoriteEquipment(in, work, &res)
+	checkSelection(in, work, &res)
+	checkPromptAdherence(in, &res)
+	checkPartner(in, &res)
+	checkPlanFidelity(in, &res)
 	checkMuscles(work, &res)
 	checkExecution(in, &res)
 	checkReadiness(in, &res)

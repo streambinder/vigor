@@ -271,7 +271,7 @@ func TestServedUnknownExercise(t *testing.T) {
 			}},
 		}},
 	}
-	if _, err := NewReal().served(&training); err == nil {
+	if _, err := NewReal().served(&training, false); err == nil {
 		t.Fatal("expected catalog error")
 	}
 }
@@ -310,7 +310,7 @@ func TestServedBackendValues(t *testing.T) {
 			},
 		}},
 	}
-	served, err := NewReal().served(&training)
+	served, err := NewReal().served(&training, false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -412,11 +412,16 @@ func TestSelectionRecordFromTrajectory(t *testing.T) {
 		`{"exercise_id":"fill","kind":"appended"},` +
 		`{"exercise_id":"refused","kind":"unfilled"},` +
 		`{"exercise_id":"opener","kind":"appended"}],` +
+		`"elements":[` +
+		`{"exercise_id":"opener","kind":"opener","source":"gym"},` +
+		`{"exercise_id":"lost","kind":"exercise","source":"request"},` +
+		`{"kind":"muscle","source":"request"}],` +
+		`"excluded":[{"exercise_id":"contra","reason":"contraindicated"}],` +
 		`"explicit_program":true}`
 	step := model.NewLLMStep(model.LLMStep{Output: selection})
 	step.Step = "SELECT_EXERCISES"
 	training := &model.Training{Trajectory: &model.Trajectory{Steps: []model.ModelStep{step}}}
-	got, explicit, equipmentExempt := selectionRecord(training)
+	got, explicit, equipmentExempt, elements, excluded := selectionRecord(training)
 	want := []string{"fill", "opener"}
 	if len(got) != len(want) || got[0] != want[0] || got[1] != want[1] {
 		t.Errorf("exempt = %v, want %v", got, want)
@@ -427,13 +432,23 @@ func TestSelectionRecordFromTrajectory(t *testing.T) {
 	if len(equipmentExempt) != 1 || equipmentExempt[0] != "kept" {
 		t.Errorf("equipment exempt = %v, want [kept]", equipmentExempt)
 	}
-	if got, explicit, equipmentExempt := selectionRecord(&model.Training{}); len(got) != 0 || explicit || len(equipmentExempt) != 0 {
+	// Cycle 087: bound elements carry source and conflict
+	// explanation; unbound elements drop; exclusions read.
+	if len(elements) != 2 || elements[0].ExerciseID != "opener" ||
+		elements[0].Source != "gym" || elements[0].Explained ||
+		elements[1].ExerciseID != "lost" || !elements[1].Explained {
+		t.Errorf("elements = %+v", elements)
+	}
+	if len(excluded) != 1 || excluded[0] != "contra" {
+		t.Errorf("excluded = %v, want [contra]", excluded)
+	}
+	if got, explicit, equipmentExempt, elements, excluded := selectionRecord(&model.Training{}); len(got) != 0 || explicit || len(equipmentExempt) != 0 || len(elements) != 0 || len(excluded) != 0 {
 		t.Errorf("no trajectory record = %v, %v", got, explicit)
 	}
 	broken := model.NewLLMStep(model.LLMStep{Output: "not json"})
 	broken.Step = "SELECT_EXERCISES"
 	training.Trajectory.Steps = []model.ModelStep{broken}
-	if got, explicit, _ := selectionRecord(training); len(got) != 0 || explicit {
+	if got, explicit, _, _, _ := selectionRecord(training); len(got) != 0 || explicit {
 		t.Errorf("unparsable step record = %v, %v", got, explicit)
 	}
 }
