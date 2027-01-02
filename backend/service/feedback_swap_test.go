@@ -94,7 +94,7 @@ func TestFeedbackSwapPlanDeviationIdempotent(t *testing.T) {
 	swapped := map[string]model.ActivityActual{
 		activityID: {ExerciseID: "push-up", Name: "Push-Up", Reps: &reps},
 	}
-	training, err := CompleteTraining(ownerID, trainingID.String(), "", nil, swapped, nil, nil, nil, nil)
+	training, err := CompleteTraining(ownerID, trainingID.String(), "", nil, swapped, nil, nil, nil)
 	if err != nil {
 		t.Fatalf("CompleteTraining with swap: %v", err)
 	}

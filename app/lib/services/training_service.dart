@@ -517,7 +517,6 @@ class TrainingService {
     TrainingFeedback? feedback,
     Map<String, String>? activityFeedback,
     Map<String, ActivityActual>? activityActuals,
-    List<String>? activityReports,
     int? completedIn,
   }) async {
     AppLogger.debug('[TrainingService] Completing training: $trainingId');
@@ -532,9 +531,6 @@ class TrainingService {
     }
     if (activityActuals != null) {
       body['activityActuals'] = activityActuals.map((key, value) => MapEntry(key, value.toApiJson()));
-    }
-    if (activityReports != null && activityReports.isNotEmpty) {
-      body['activityReports'] = activityReports;
     }
     if (completedIn != null) {
       body['completedIn'] = completedIn;
@@ -757,25 +753,6 @@ class TrainingService {
     }
   }
 
-  Future<ApiResponse<void>> createReport(String trainingId, String content) async {
-    AppLogger.debug('[TrainingService] Creating report for training: $trainingId');
-
-    final response = await _apiService.post('/report', body: {
-      'training_id': trainingId,
-      'content': content,
-    });
-
-    if (response.isSuccess) {
-      AppLogger.info('[TrainingService] Created report for training: $trainingId');
-      return ApiResponse.success(null, response.statusCode);
-    } else {
-      AppLogger.error('[TrainingService] Failed to create report: ${response.error}');
-      return ApiResponse.error(
-        response.error ?? 'Failed to create report',
-        response.statusCode,
-      );
-    }
-  }
 
   /// one random alternative exercise for the edit modal
   /// (cycle 080): a proposal only, the backend writes

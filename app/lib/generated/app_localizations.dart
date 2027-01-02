@@ -1068,12 +1068,6 @@ abstract class AppLocalizations {
   /// **'Leave Training'**
   String get leaveTraining;
 
-  /// No description provided for @reportIssue.
-  ///
-  /// In en, this message translates to:
-  /// **'Report issue'**
-  String get reportIssue;
-
   /// No description provided for @deleteTrainingConfirmation.
   ///
   /// In en, this message translates to:
@@ -1187,18 +1181,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Failed to update feedback'**
   String get failedToUpdateFeedback;
-
-  /// No description provided for @reportSubmitted.
-  ///
-  /// In en, this message translates to:
-  /// **'Report submitted'**
-  String get reportSubmitted;
-
-  /// No description provided for @failedToSubmitReport.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to submit report'**
-  String get failedToSubmitReport;
 
   /// No description provided for @strategy.
   ///
@@ -1331,18 +1313,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Request'**
   String get request;
-
-  /// No description provided for @describeIssue.
-  ///
-  /// In en, this message translates to:
-  /// **'Describe the issue...'**
-  String get describeIssue;
-
-  /// No description provided for @submit.
-  ///
-  /// In en, this message translates to:
-  /// **'Submit'**
-  String get submit;
 
   /// No description provided for @close.
   ///
@@ -1895,12 +1865,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Too easy'**
   String get tooEasy;
-
-  /// No description provided for @flag.
-  ///
-  /// In en, this message translates to:
-  /// **'Flag'**
-  String get flag;
 
   /// No description provided for @profile.
   ///

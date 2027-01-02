@@ -382,7 +382,7 @@ func TestFlowRoutesCoverage(t *testing.T) {
 	expectStatus(t, status, http.StatusOK, body)
 }
 
-func TestProgressAndReportRoutesCoverage(t *testing.T) {
+func TestProgressRoutesCoverage(t *testing.T) {
 	app := Init()
 	db := setupHandlerDB(t)
 	setupHandlerKnowledge(t)
@@ -395,17 +395,33 @@ func TestProgressAndReportRoutesCoverage(t *testing.T) {
 	status, body = doReq(t, app, http.MethodGet, "/progress/weekly-target", nil, auth)
 	expectStatus(t, status, http.StatusOK, body)
 
-	// report: bad body, missing fields, unknown training, created
-	status, body = doReq(t, app, http.MethodPost, "/report", []byte("{"), auth)
-	expectStatus(t, status, http.StatusBadRequest, body)
-	status, body = doReq(t, app, http.MethodPost, "/report", []byte(`{"content":"broken"}`), auth)
-	expectStatus(t, status, http.StatusBadRequest, body)
-	status, body = doReq(t, app, http.MethodPost, "/report",
-		[]byte(`{"training_id":"`+uuid.NewString()+`","content":"broken"}`), auth)
-	expectStatus(t, status, http.StatusNotFound, body)
+	// cycle 086: the report route is gone, and a legacy
+	// completion payload carrying activityReports still
+	// succeeds and keeps message and slider feedback, on a
+	// schema with no reports table.
 	status, body = doReq(t, app, http.MethodPost, "/report",
 		[]byte(`{"training_id":"`+trainingID.String()+`","content":"broken"}`), auth)
-	expectStatus(t, status, http.StatusCreated, body)
+	expectStatus(t, status, http.StatusNotFound, body)
+	status, body = doReq(t, app, http.MethodPost, "/training/complete/"+trainingID.String(),
+		[]byte(`{"message":"felt good","activityFeedback":{"squat":"easy"},"activityReports":["some-activity"],"completedIn":1500}`), auth)
+	expectStatus(t, status, http.StatusOK, body)
+	var slider map[string]string
+	// the stored feedback row keeps the surviving channels
+	var row struct {
+		Message          string
+		ActivityFeedback string
+	}
+	if err := db.Table("training_feedbacks").Where("training_id = ? AND user_id = ?", trainingID, userID).
+		Select("message, activity_feedback").Scan(&row).Error; err != nil {
+		t.Fatal(err)
+	}
+	if row.Message != "felt good" {
+		t.Fatalf("legacy completion message = %q", row.Message)
+	}
+	if err := json.Unmarshal([]byte(row.ActivityFeedback), &slider); err != nil ||
+		slider["squat"] != "easy" {
+		t.Fatalf("legacy completion slider = %q, %v", row.ActivityFeedback, err)
+	}
 }
 
 // TestHeartbeatWrites verifies that the SSE heartbeat writes on every

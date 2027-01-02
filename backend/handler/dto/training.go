@@ -86,7 +86,6 @@ type PostTrainingCompleteRequest struct {
 	Message          string                          `json:"message"`
 	ActivityFeedback map[string]string               `json:"activityFeedback"`
 	ActivityActuals  map[string]model.ActivityActual `json:"activityActuals"`
-	ActivityReports  []string                        `json:"activityReports"`
 	CompletedIn      *int                            `json:"completedIn"`
 	// MuscleChallenge is the per-muscle challenge score (cycle
 	// 025): muscle group ID to 0 (barely challenged), 1 (right,
@@ -131,12 +130,3 @@ type PostTrainingRefineRequest struct {
 
 // PostTrainingRefineResponse represents the response for POST /training/refine/:id
 type PostTrainingRefineResponse model.Training
-
-// PostReportRequest represents the request for POST /report
-type PostReportRequest struct {
-	TrainingID string `json:"training_id"`
-	Content    string `json:"content"`
-}
-
-// PostReportResponse represents the response for POST /report
-type PostReportResponse model.Report

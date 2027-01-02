@@ -345,7 +345,7 @@ func TestUnregisterEmailCleanupErrors(t *testing.T) {
 
 // TestProfileAndGymWriteErrors covers profile updates that only
 // touch the last name, unmarshalable profile data, and store
-// failures on profile, gym and report writes.
+// failures on profile and gym writes.
 func TestProfileAndGymWriteErrors(t *testing.T) {
 	t.Run("last name only", func(t *testing.T) {
 		db := setupCoverageDB(t)
@@ -389,16 +389,6 @@ func TestProfileAndGymWriteErrors(t *testing.T) {
 		name := "Renamed Gym"
 		if _, err := UpdateGym(userID, gym.ID, UpdateGymParams{Name: &name}); err == nil {
 			t.Fatal("UpdateGym with a failing save must fail")
-		}
-	})
-
-	t.Run("report create failure", func(t *testing.T) {
-		db := setupCoverageDB(t)
-		userID := seedCoverageUser(t, db, "margin@example.com", "")
-		trainingID := seedCoverageTraining(t, db, userID, false)
-		dropMarginTable(t, db, "reports")
-		if _, err := CreateReport(userID, trainingID.String(), "margin report"); err == nil {
-			t.Fatal("CreateReport without the reports table must fail")
 		}
 	})
 
@@ -448,7 +438,7 @@ func TestTrainingWriteErrors(t *testing.T) {
 		userID := seedCoverageUser(t, db, "margin@example.com", "")
 		trainingID := seedCoverageTraining(t, db, userID, false)
 		abortMarginWrites(t, db, "trainings", "UPDATE")
-		if _, err := CompleteTraining(userID, trainingID.String(), "", nil, nil, nil, nil, nil, nil); err == nil {
+		if _, err := CompleteTraining(userID, trainingID.String(), "", nil, nil, nil, nil, nil); err == nil {
 			t.Fatal("CompleteTraining with a failing save must fail")
 		}
 	})

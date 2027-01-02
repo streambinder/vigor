@@ -84,7 +84,6 @@ class FeedbackResult {
   final TrainingFeedback feedback;
   final Map<String, String> activityFeedback;
   final Map<String, ActivityActual> activityActuals;
-  final List<String> activityReports; // activity IDs flagged by user
   final int? completedIn; // actual duration in seconds
 
   /// per-muscle challenge deviations from neutral (0 or 2), keyed
@@ -101,7 +100,6 @@ class FeedbackResult {
     required this.feedback,
     required this.activityFeedback,
     required this.activityActuals,
-    required this.activityReports,
     this.completedIn,
     this.muscleChallenge,
     this.jointPainMuscles,
@@ -193,7 +191,6 @@ class FeedbackModal {
         feedback: TrainingFeedback(id: '', trainingId: '', userId: '', message: messagePrefix ?? '', activityFeedback: {}, activityActuals: {}, createdAt: DateTime.now()),
         activityFeedback: {},
         activityActuals: {},
-        activityReports: [],
       );
     }
 
@@ -204,7 +201,6 @@ class FeedbackModal {
         activities: activities,
         actualsActivities: _getAllWorkActivities(training),
         trainedMuscles: trainedPrimaryMuscles(training),
-        showReports: true,
         messagePrefix: messagePrefix,
         elapsedSeconds: elapsedSeconds,
         initialActuals: initialActuals,
@@ -212,7 +208,7 @@ class FeedbackModal {
     );
   }
 
-  /// shows the feedback modal for updating existing feedback (no reports, pre-populated values)
+  /// shows the feedback modal for updating existing feedback (pre-populated values)
   static Future<FeedbackResult?> showForUpdate(BuildContext context, Training training, {TrainingFeedback? existingFeedback}) async {
     final activities = _getWorkActivities(training);
     if (activities.isEmpty) {
@@ -220,7 +216,6 @@ class FeedbackModal {
         feedback: TrainingFeedback(id: '', trainingId: '', userId: '', message: '', activityFeedback: {}, activityActuals: {}, createdAt: DateTime.now()),
         activityFeedback: {},
         activityActuals: {},
-        activityReports: [],
       );
     }
 
@@ -231,7 +226,6 @@ class FeedbackModal {
         activities: activities,
         actualsActivities: _getAllWorkActivities(training),
         trainedMuscles: trainedPrimaryMuscles(training),
-        showReports: false,
         initialFeedback: existingFeedback,
         elapsedSeconds: training.completedIn,
       ),
@@ -259,7 +253,6 @@ class _FeedbackDialogContent extends StatefulWidget {
   /// primary muscles trained in this session: the challenge
   /// section asks about these and no others (Q-003)
   final List<String> trainedMuscles;
-  final bool showReports;
   final TrainingFeedback? initialFeedback;
   final String? messagePrefix;
   final int? elapsedSeconds;
@@ -272,7 +265,6 @@ class _FeedbackDialogContent extends StatefulWidget {
     required this.activities,
     required this.actualsActivities,
     required this.trainedMuscles,
-    required this.showReports,
     this.initialFeedback,
     this.messagePrefix,
     this.elapsedSeconds,
@@ -287,7 +279,6 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
   final _messageController = TextEditingController();
   late double _durationMinutes;
   late final Map<String, ExerciseFeedback> _exerciseFeedback; // keyed by activity id
-  late final Set<String> _flaggedActivities; // activity IDs that are flagged
   // rename stored by an earlier version: carried through a
   // re-save unchanged, never editable here (cycle 042)
   late final Map<String, String> _storedActualNames;
@@ -335,7 +326,6 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
             ? ExerciseFeedbackX.fromApiValue(afb[a.exerciseId])
             : ExerciseFeedback.ok,
     };
-    _flaggedActivities = {};
     final storedChallenge = widget.initialFeedback?.muscleChallenge ?? const {};
     _muscleChallenge = {
       for (final muscle in widget.trainedMuscles)
@@ -513,23 +503,18 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
       (f) => f != ExerciseFeedback.none,
     );
     final hasGeneralFeedback = _messageController.text.trim().isNotEmpty;
-    final hasFlags = widget.showReports && _flaggedActivities.isNotEmpty;
-    return hasExplicitFeedback || hasGeneralFeedback || hasFlags;
+    return hasExplicitFeedback || hasGeneralFeedback;
   }
 
   void _complete() {
     if (!_isValid) return;
     final activityFeedback = <String, String>{};
-    final activityReports = <String>[];
 
     for (final a in widget.activities) {
       final fb = _exerciseFeedback[a.id]!;
       final apiValue = fb.toApiValue();
       if (apiValue.isNotEmpty) {
         activityFeedback[a.exerciseId] = apiValue;
-      }
-      if (_flaggedActivities.contains(a.id)) {
-        activityReports.add(a.id);
       }
     }
 
@@ -579,7 +564,6 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
       ),
       activityFeedback: activityFeedback,
       activityActuals: activityActuals,
-      activityReports: activityReports,
       completedIn: _durationMinutes > 0 ? (_durationMinutes * 60).round() : null,
       muscleChallenge: muscleChallenge,
       jointPainMuscles: jointPainMuscles,
@@ -1058,19 +1042,8 @@ class _FeedbackDialogContentState extends State<_FeedbackDialogContent> {
                             performedDose: _performedDoseText(a.activity),
                             exercise: a.exercise,
                             feedback: _exerciseFeedback[a.id]!,
-                            isFlagged: _flaggedActivities.contains(a.id),
-                            showFlag: widget.showReports,
                             onFeedbackChanged: (feedback) {
                               setState(() => _exerciseFeedback[a.id] = feedback);
-                            },
-                            onFlagChanged: (flagged) {
-                              setState(() {
-                                if (flagged) {
-                                  _flaggedActivities.add(a.id);
-                                } else {
-                                  _flaggedActivities.remove(a.id);
-                                }
-                              });
                             },
                           )),
                       if (widget.trainedMuscles.isNotEmpty) ...[
@@ -1131,10 +1104,7 @@ class _ExerciseFeedbackRow extends StatelessWidget {
   final String performedDose;
   final Exercise? exercise;
   final ExerciseFeedback feedback;
-  final bool isFlagged;
-  final bool showFlag;
   final ValueChanged<ExerciseFeedback> onFeedbackChanged;
-  final ValueChanged<bool> onFlagChanged;
 
   const _ExerciseFeedbackRow({
     required this.name,
@@ -1142,10 +1112,7 @@ class _ExerciseFeedbackRow extends StatelessWidget {
     required this.performedDose,
     this.exercise,
     required this.feedback,
-    required this.isFlagged,
-    required this.showFlag,
     required this.onFeedbackChanged,
-    required this.onFlagChanged,
   });
 
   @override
@@ -1227,18 +1194,6 @@ class _ExerciseFeedbackRow extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              // flag (independent from feedback, only shown in completion mode)
-              if (showFlag)
-                IconButton(
-                  icon: Icon(
-                    isFlagged ? Icons.flag : Icons.flag_outlined,
-                    color: isFlagged ? VigorColors.crimson : VigorColors.stone,
-                    size: 20,
-                  ),
-                  onPressed: () => onFlagChanged(!isFlagged),
-                  tooltip: 'Flag issue',
-                  visualDensity: VisualDensity.compact,
-                ),
             ],
           ),
           Opacity(

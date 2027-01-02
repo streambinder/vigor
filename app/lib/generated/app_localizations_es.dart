@@ -525,9 +525,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get leaveTraining => 'Abandonar Entrenamiento';
 
   @override
-  String get reportIssue => 'Reportar problema';
-
-  @override
   String deleteTrainingConfirmation(String name) {
     return '¿Eliminar \"$name\"? No se puede deshacer.';
   }
@@ -596,12 +593,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get failedToUpdateFeedback => 'Error al actualizar el feedback';
-
-  @override
-  String get reportSubmitted => 'Reporte enviado';
-
-  @override
-  String get failedToSubmitReport => 'Error al enviar el reporte';
 
   @override
   String get strategy => 'Estrategia';
@@ -682,12 +673,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get request => 'Request';
-
-  @override
-  String get describeIssue => 'Describe el problema...';
-
-  @override
-  String get submit => 'Enviar';
 
   @override
   String get close => 'Cerrar';
@@ -981,9 +966,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tooEasy => 'Muy fácil';
-
-  @override
-  String get flag => 'Marcar';
 
   @override
   String get profile => 'Perfil';

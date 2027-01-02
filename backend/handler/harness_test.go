@@ -129,11 +129,6 @@ func setupHandlerDB(t *testing.T) *gorm.DB {
 			height REAL, weight REAL, prompt TEXT, health_disconnected BOOLEAN, data TEXT,
 			created_at DATETIME, updated_at DATETIME
 		)`,
-		`CREATE TABLE reports (
-			id TEXT PRIMARY KEY DEFAULT (substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12)),
-			content TEXT NOT NULL, training_id TEXT, activity_id TEXT,
-			user_id TEXT NOT NULL, created_at DATETIME
-		)`,
 		`CREATE TABLE proficiencies (
 			id TEXT PRIMARY KEY DEFAULT (substr(lower(hex(randomblob(16))),1,8)||'-'||substr(lower(hex(randomblob(16))),9,4)||'-4'||substr(lower(hex(randomblob(16))),13,3)||'-a'||substr(lower(hex(randomblob(16))),16,3)||'-'||substr(lower(hex(randomblob(16))),17,12)),
 			user_id TEXT NOT NULL, training_id TEXT NOT NULL,

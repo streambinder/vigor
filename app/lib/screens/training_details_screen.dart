@@ -439,7 +439,6 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
       feedback: result.feedback,
       activityFeedback: result.activityFeedback,
       activityActuals: result.activityActuals,
-      activityReports: result.activityReports,
       completedIn: result.completedIn,
     );
     if (!response.isSuccess && mounted) {
@@ -593,7 +592,6 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
       feedback: result.feedback,
       activityFeedback: result.activityFeedback,
       activityActuals: result.activityActuals,
-      activityReports: result.activityReports,
       completedIn: result.completedIn,
     );
 
@@ -892,42 +890,6 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
   }
 
 
-  Future<void> _showReportDialog(BuildContext context) async {
-    final l10n = AppLocalizations.of(context);
-    final controller = TextEditingController();
-    final result = await showDialog<String>(
-      context: context,
-      barrierDismissible: true,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.reportIssue),
-        content: TextField(
-          controller: controller,
-          maxLines: 4,
-          decoration: InputDecoration(
-            hintText: l10n.describeIssue,
-            border: const OutlineInputBorder(borderRadius: VigorRadius.radiusMd),
-          ),
-          autofocus: true,
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(l10n.cancel)),
-          TextButton(onPressed: () => Navigator.of(ctx).pop(controller.text.trim()), child: Text(l10n.submit)),
-        ],
-      ),
-    );
-
-    if (result == null || result.isEmpty || !context.mounted) return;
-
-    final response = await context.read<ServiceLocator>().trainingService.createReport(training.id, result);
-
-    if (context.mounted) {
-      if (response.isSuccess) {
-        AdaptiveNotification.show(context: context, message: l10n.reportSubmitted);
-      } else {
-        AdaptiveNotification.showError(context: context, message: l10n.failedToSubmitReport, rawError: response.error);
-      }
-    }
-  }
 
   /// refine this training from a free-text critique: the backend runs a
   /// single revision step anchored on this training and returns the
@@ -1477,9 +1439,6 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
           case 'child':
             _navigateToStackRelative(_childTraining);
             break;
-          case 'report':
-            _showReportDialog(context);
-            break;
           case 'delete':
             _deleteTraining(context);
             break;
@@ -1584,16 +1543,6 @@ class _TrainingDetailsScreenState extends State<TrainingDetailsScreen> with AppE
           ),
         ],
         const PopupMenuDivider(),
-        PopupMenuItem(
-          value: 'report',
-          child: Row(
-            children: [
-              const Icon(Icons.flag_outlined, size: 20, color: VigorColors.stone),
-              const SizedBox(width: VigorSpacing.sm),
-              Text(l10n.reportIssue, style: VigorTypography.body.copyWith(color: VigorColors.textPrimary(context))),
-            ],
-          ),
-        ),
         PopupMenuItem(
           value: 'delete',
           child: Row(

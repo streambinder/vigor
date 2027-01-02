@@ -861,7 +861,7 @@ func (r *Real) Complete(served engine.Served, exec athlete.Execution, comment st
 	completedIn := exec.CompletedInMin * 60
 	_, err := service.CompleteTraining(
 		r.userID, served.TrainingID, message,
-		activityFeedback, actuals, nil, &completedIn, challenge, jointPain,
+		activityFeedback, actuals, &completedIn, challenge, jointPain,
 	)
 	return err
 }

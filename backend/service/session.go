@@ -51,7 +51,6 @@ func Unregister(userID uuid.UUID) error {
 	}{
 		{&model.TrainingFeedback{}},
 		{&model.Proficiency{}},
-		{&model.Report{}},
 		{&model.Avatar{}},
 		{&model.HealthSleepDaily{}},
 		{&model.HealthRecoveryDaily{}},

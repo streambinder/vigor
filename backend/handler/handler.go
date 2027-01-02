@@ -80,7 +80,6 @@ func Init() *fiber.App {
 	initActivity(app)
 	initExerciseAnimations(app)
 	initProgress(app)
-	initReport(app)
 	initHealth(app)
 	initFlow(app)
 
