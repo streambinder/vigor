@@ -24,6 +24,7 @@ import (
 	"github.com/streambinder/vigor/lifecycle/athlete"
 	"github.com/streambinder/vigor/lifecycle/engine"
 	"github.com/streambinder/vigor/lifecycle/health"
+	"github.com/streambinder/vigor/lifecycle/oracle"
 	"github.com/streambinder/vigor/lifecycle/profiles"
 )
 
@@ -580,6 +581,7 @@ func generationError(err error) error {
 // Generate requests one training through plan or custom generation.
 func (r *Real) Generate(req engine.GenerateRequest) (engine.Served, error) {
 	var training *model.Training
+	partnerRequested := false
 	if req.UsePlan && r.planID != uuid.Nil {
 		gymID, err := uuid.Parse(r.gymIDs[req.GymBundle])
 		if err != nil {
@@ -597,6 +599,7 @@ func (r *Real) Generate(req engine.GenerateRequest) (engine.Served, error) {
 		partners := []string{}
 		if req.WithPartner && r.partnerID != uuid.Nil {
 			partners = append(partners, r.partnerID.String())
+			partnerRequested = true
 		}
 		requestJSON, _ := json.Marshal(map[string]any{"lifecycle": true, "gym": req.GymBundle})
 		generated, err := service.GenerateTraining(
@@ -610,7 +613,7 @@ func (r *Real) Generate(req engine.GenerateRequest) (engine.Served, error) {
 		}
 		training = generated
 	}
-	return r.served(training)
+	return r.served(training, partnerRequested)
 }
 
 // served flattens one served training for the latent model and
@@ -620,7 +623,7 @@ func (r *Real) Generate(req engine.GenerateRequest) (engine.Served, error) {
 // load class matched over canonical traits. The persisted copy
 // drops the generation trajectory and user linkage; the structure
 // is the replay evidence.
-func (r *Real) served(training *model.Training) (engine.Served, error) {
+func (r *Real) served(training *model.Training, partnerRequested bool) (engine.Served, error) {
 	classes, err := r.classes()
 	if err != nil {
 		return engine.Served{}, err
@@ -661,7 +664,15 @@ func (r *Real) served(training *model.Training) (engine.Served, error) {
 	replay.User = model.User{}
 	replay.Gym = nil
 	replay.Parent = nil
-	exemptIDs, explicitProgram, equipmentExemptIDs := selectionRecord(training)
+	exemptIDs, explicitProgram, equipmentExemptIDs, elements, excluded := selectionRecord(training)
+	partnerPresent := false
+	if partnerRequested {
+		partners, err := service.GetTrainingPartners(r.userID, training.ID.String())
+		if err != nil {
+			return engine.Served{}, fmt.Errorf("training partners: %w", err)
+		}
+		partnerPresent = len(partners) > 0
+	}
 	ratio, targetCount, explicitCount := targetServed(training, activities)
 	freshModifier, acceleratedIDs := acceleratedTargets(training, activities)
 	return engine.Served{
@@ -676,6 +687,9 @@ func (r *Real) served(training *model.Training) (engine.Served, error) {
 		FreshModifier:              freshModifier,
 		AcceleratedCount:           len(acceleratedIDs),
 		AcceleratedExerciseIDs:     acceleratedIDs,
+		ExplicitElements:           elements,
+		ExcludedExerciseIDs:        excluded,
+		PartnerPresent:             partnerPresent,
 	}, nil
 }
 
@@ -763,7 +777,7 @@ func targetServed(
 // the profile, and the flag from the duration band. An absent
 // or unparsable step contributes none and not explicit,
 // matching the backend step readers.
-func selectionRecord(training *model.Training) ([]string, bool, []string) {
+func selectionRecord(training *model.Training) ([]string, bool, []string, []oracle.ExplicitElement, []string) {
 	equipmentExempt := map[string]bool{}
 	// plan kept deviations are the plan bubble-up record
 	// (cycle 083): the slot stayed despite missing equipment.
@@ -773,10 +787,12 @@ func selectionRecord(training *model.Training) ([]string, bool, []string) {
 		}
 	}
 	if training.Trajectory == nil {
-		return nil, false, sortedKeys(equipmentExempt)
+		return nil, false, sortedKeys(equipmentExempt), nil, nil
 	}
 	exempt := map[string]bool{}
 	explicitProgram := false
+	var elements []oracle.ExplicitElement
+	excluded := map[string]bool{}
 	for _, step := range training.Trajectory.Steps {
 		if step.Step != string(pipeline.StepSelectExercises) {
 			continue
@@ -811,8 +827,32 @@ func selectionRecord(training *model.Training) ([]string, bool, []string) {
 		if selection.ExplicitProgram {
 			explicitProgram = true
 		}
+		// Bound prompt elements and exclusions (cycle 087):
+		// an element the prompt lost in a recorded conflict
+		// is explained; the oracle flags the silent rest.
+		lost := map[string]bool{}
+		for _, conflict := range selection.Conflicts {
+			if conflict.Winner != "prompt" && conflict.ExerciseID != "" {
+				lost[conflict.ExerciseID] = true
+			}
+		}
+		for _, element := range selection.Elements {
+			if element.ExerciseID == "" {
+				continue
+			}
+			elements = append(elements, oracle.ExplicitElement{
+				ExerciseID: element.ExerciseID, Kind: element.Kind,
+				Source: element.Source, Explained: lost[element.ExerciseID],
+			})
+		}
+		for _, exclusion := range selection.Excluded {
+			if exclusion.ExerciseID != "" {
+				excluded[exclusion.ExerciseID] = true
+			}
+		}
 	}
-	return sortedKeys(exempt), explicitProgram, sortedKeys(equipmentExempt)
+	return sortedKeys(exempt), explicitProgram, sortedKeys(equipmentExempt),
+		elements, sortedKeys(excluded)
 }
 
 func sortedKeys(set map[string]bool) []string {

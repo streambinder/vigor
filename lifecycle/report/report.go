@@ -12,6 +12,8 @@ import (
 	"strings"
 
 	"github.com/streambinder/vigor/model"
+
+	"github.com/streambinder/vigor/lifecycle/actor"
 )
 
 // Manifest records the identity and outcome totals of one run.
@@ -41,6 +43,13 @@ type Manifest struct {
 	// session never hides the failures before it.
 	GenerationAttempts int `json:"generation_attempts"`
 	GenerationFailures int `json:"generation_failures"`
+	// FeatureCounters counts exercised lifecycle features from
+	// the session evidence (cycle 087); CoverageMissing names
+	// enforced features at zero in this run. The sweep gate
+	// re-derives counters from sessions.jsonl and judges the
+	// complete sweep, never one run alone.
+	FeatureCounters map[string]int `json:"feature_counters,omitempty"`
+	CoverageMissing []string       `json:"coverage_missing,omitempty"`
 	// Outcome is "complete" or "failed"; a failed run writes its
 	// partial evidence with the failure in the events.
 	Outcome string `json:"outcome"`
@@ -59,15 +68,20 @@ type Event struct {
 // metrics. Training is the full served structure, persisted so a
 // finding replays offline from the evidence alone.
 type SessionRecord struct {
-	Day         int                `json:"day"`
-	Date        string             `json:"date"`
-	Action      string             `json:"action"`
-	TrainingID  string             `json:"training_id,omitempty"`
-	Training    *model.Training    `json:"training,omitempty"`
-	DurationMin int                `json:"duration_min,omitempty"`
-	Quality     *bool              `json:"quality,omitempty"`
-	Anomalies   []string           `json:"anomalies,omitempty"`
-	Metrics     map[string]float64 `json:"metrics,omitempty"`
+	Day    int    `json:"day"`
+	Date   string `json:"date"`
+	Action string `json:"action"`
+	// Intention is the actor day intention as planned for the day (cycle
+	// 087): type, methodology, prompt, partner and the prompt
+	// switches, persisted so feature coverage audits from the
+	// evidence alone. Records before cycle 087 carry none.
+	Intention   *actor.DayIntention `json:"intention,omitempty"`
+	TrainingID  string              `json:"training_id,omitempty"`
+	Training    *model.Training     `json:"training,omitempty"`
+	DurationMin int                 `json:"duration_min,omitempty"`
+	Quality     *bool               `json:"quality,omitempty"`
+	Anomalies   []string            `json:"anomalies,omitempty"`
+	Metrics     map[string]float64  `json:"metrics,omitempty"`
 	// StillSore is the still-sore declaration sent live with the
 	// generation request, canonical muscle IDs (cycle 064).
 	StillSore []string `json:"still_sore,omitempty"`

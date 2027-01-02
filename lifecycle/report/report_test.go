@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -17,6 +18,8 @@ func testManifest() Manifest {
 		CodeSHA: "abc123", StartedAt: "2027-01-04T08:00:00Z",
 		FinishedAt: "2027-01-04T08:10:00Z", RuntimeSeconds: 600, Anomalies: 1,
 		GenerationAttempts: 19, GenerationFailures: 3, Outcome: "complete",
+		FeatureCounters: map[string]int{"standard-generation": 16},
+		CoverageMissing: []string{"readiness"},
 	}
 }
 
@@ -43,7 +46,7 @@ func TestWrite(t *testing.T) {
 	if err := json.Unmarshal(raw, &manifest); err != nil {
 		t.Fatal(err)
 	}
-	if manifest != testManifest() {
+	if !reflect.DeepEqual(manifest, testManifest()) {
 		t.Errorf("manifest round trip: %+v", manifest)
 	}
 	if !strings.Contains(string(raw), `"runtime_seconds"`) {

@@ -102,3 +102,27 @@ func TestRunProviderActorViaHTTP(t *testing.T) {
 		t.Fatalf("output %q", buf.String())
 	}
 }
+
+// Cycle 087: -coverage-check gates run directories and exits
+// without launching a run.
+func TestRunCoverageCheck(t *testing.T) {
+	out := filepath.Join(t.TempDir(), "run")
+	var buf bytes.Buffer
+	if err := run([]string{
+		"-length", "1m", "-actor", "stub", "-vigor", "fake",
+		"-out", out, "-features", "",
+	}, &buf); err != nil {
+		t.Fatal(err)
+	}
+	buf.Reset()
+	if err := run([]string{"-coverage-check", out}, &buf); err != nil {
+		t.Fatalf("coverage check: %v\n%s", err, buf.String())
+	}
+	if !strings.Contains(buf.String(), "coverage gate:") {
+		t.Errorf("output %q", buf.String())
+	}
+	buf.Reset()
+	if err := run([]string{"-coverage-check", filepath.Join(t.TempDir(), "absent")}, &buf); err == nil {
+		t.Error("absent run passed the gate")
+	}
+}

@@ -17,6 +17,7 @@ import (
 
 	"github.com/streambinder/vigor/lifecycle/actor"
 	"github.com/streambinder/vigor/lifecycle/athlete"
+	"github.com/streambinder/vigor/lifecycle/coverage"
 	"github.com/streambinder/vigor/lifecycle/health"
 	"github.com/streambinder/vigor/lifecycle/oracle"
 	"github.com/streambinder/vigor/lifecycle/profiles"
@@ -95,6 +96,15 @@ type Served struct {
 	// AcceleratedExerciseIDs names the accelerated work, so
 	// the engine asserts none of it trains a blocked muscle.
 	AcceleratedExerciseIDs []string
+	// ExplicitElements are the bound prompt elements of the
+	// served selection record and ExcludedExerciseIDs the
+	// exercises it excluded (cycle 087); the oracle judges
+	// prompt adherence and exclusion breaches from them.
+	ExplicitElements    []oracle.ExplicitElement
+	ExcludedExerciseIDs []string
+	// PartnerPresent reports a partner on the served
+	// training, read back through the service path.
+	PartnerPresent bool
 }
 
 // Feedback variants a run can submit. Both channels is the app
@@ -269,7 +279,14 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 	anomalies := 0
 	gen := &generationStats{}
 	manifest := func(outcome string) report.Manifest {
+		counters := coverage.Count(sessions)
+		missing, _ := coverage.Gate(counters)
+		missingIDs := make([]string, 0, len(missing))
+		for _, feature := range missing {
+			missingIDs = append(missingIDs, feature.ID)
+		}
 		return report.Manifest{
+			FeatureCounters: counters, CoverageMissing: missingIDs,
 			Profile: cfg.Profile.ID, Length: cfg.Length, Actor: cfg.Actor.Name(),
 			Vigor: cfg.Adapter.Name(), Feedback: cfg.Feedback, Seed: cfg.Seed, StartDate: start.Format("2006-01-02"),
 			Days: days, Sessions: trained, CodeSHA: cfg.CodeSHA,
@@ -316,15 +333,26 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 		weekDate := start.AddDate(0, 0, weekStart)
 		circumstances := budget.Circumstances(weekStart)
 		sensations := sensations(cfg.Profile, &state)
+		cfg.Adapter.SetClock(weekDate)
+		weekReadiness, err := cfg.Adapter.Readiness(loc)
+		if err != nil {
+			return fail(fmt.Errorf("readiness week %d: %w", weekStart/7, err))
+		}
 		plan, err := cfg.Actor.PlanWeek(ctx, actor.Request{
 			Profile: cfg.Profile, WeekStart: weekDate.Format("2006-01-02"),
 			Diary: diary, Sensations: sensations, Circumstances: circumstances,
-			Vocabulary: vocab,
+			Readiness: weekReadiness, Vocabulary: vocab,
 		})
 		if err != nil {
 			return fail(fmt.Errorf("actor week %d: %w", weekStart/7, err))
 		}
 		record(weekStart, weekDate, "actor-plan", fmt.Sprintf("%d intentions, circumstances %v", len(plan.Days), circumstances))
+		if obeyReadiness(cfg, &plan, weekReadiness, weekStart) {
+			record(weekStart, weekDate, "readiness-obedience",
+				fmt.Sprintf("readiness %d below postpone score, first train day rested", *weekReadiness))
+			diary = appendDiary(diary, fmt.Sprintf("%s rested at low readiness %d",
+				weekDate.Format("2006-01-02"), *weekReadiness))
+		}
 		for offset, intention := range plan.Days {
 			dayIndex := weekStart + offset
 			if dayIndex >= days {
@@ -350,7 +378,8 @@ func Run(ctx context.Context, cfg Config) (report.Manifest, error) {
 				stress = 0.6
 			}
 			state.DecayDay(cfg.Profile, sleepQuality, stress)
-			rec := report.SessionRecord{Day: dayIndex, Date: date.Format("2006-01-02"), Action: intention.Action, Metrics: map[string]float64{}}
+			proposed := intention
+			rec := report.SessionRecord{Day: dayIndex, Date: date.Format("2006-01-02"), Action: intention.Action, Intention: &proposed, Metrics: map[string]float64{}}
 			switch intention.Action {
 			case "train":
 				n, notes, err := trainDay(cfg, &state, intention, date, gymBundle, loc, &rec, record, dayIndex, gen)
@@ -488,8 +517,16 @@ func trainDay(cfg Config, state *athlete.State, intention actor.DayIntention, da
 		TypeExemptExerciseIDs:      served.TypeExemptExerciseIDs,
 		ExplicitProgram:            served.ExplicitProgram,
 		EquipmentExemptExerciseIDs: served.EquipmentExemptExerciseIDs,
-		SkipWarmupCooldown:         req.SkipWarmup, GymEquipment: equipment,
-		Activities: served.Activities, Execution: exec,
+		SkipWarmupCooldown:         req.SkipWarmup,
+		RequestedMethodology:       req.Methodology,
+		RequestedMuscles:           req.Muscles,
+		RequestedFlags:             req.Flags,
+		ExplicitElements:           served.ExplicitElements,
+		ExcludedExerciseIDs:        served.ExcludedExerciseIDs,
+		PartnerRequested:           req.WithPartner,
+		PartnerPresent:             served.PartnerPresent,
+		GymEquipment:               equipment,
+		Activities:                 served.Activities, Execution: exec,
 		LatentFatigue: preFatigue, Readiness: readiness,
 	})
 	rec.StillSore = stillSore
@@ -755,4 +792,30 @@ func sortedIDs(set map[string]bool) []string {
 	}
 	sort.Strings(out)
 	return out
+}
+
+// readinessPostponeScore mirrors the product plan-postpone
+// score: below it the app proposes postponing, so an obedient
+// simulated user rests instead of training (cycle 087).
+const readinessPostponeScore = 35
+
+// obeyReadiness disposes the readiness-obedience trait: at a
+// readiness below the postpone score, a seeded draw under the
+// profile obedience rests the first planned train day of the
+// week. The actor already saw the readiness; this is the
+// deterministic disposition, recorded by the caller.
+func obeyReadiness(cfg Config, plan *actor.WeekPlan, readiness *int, weekStart int) bool {
+	if readiness == nil || *readiness >= readinessPostponeScore {
+		return false
+	}
+	if stream(cfg.Seed, "readiness", weekStart).Float64() >= cfg.Profile.ReadinessObedience {
+		return false
+	}
+	for i := range plan.Days {
+		if plan.Days[i].Action == "train" {
+			plan.Days[i].Action = "rest"
+			return true
+		}
+	}
+	return false
 }

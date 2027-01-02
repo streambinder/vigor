@@ -9,9 +9,11 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/streambinder/vigor/lifecycle/actor"
+	"github.com/streambinder/vigor/lifecycle/coverage"
 	"github.com/streambinder/vigor/lifecycle/engine"
 	"github.com/streambinder/vigor/lifecycle/profiles"
 	"github.com/streambinder/vigor/lifecycle/vigor"
@@ -38,7 +40,15 @@ func run(args []string, out io.Writer) error {
 	vigorKind := fs.String("vigor", "real", "adapter: real or fake (fake is an explicit test double)")
 	features := fs.String("features", filepath.Join("..", "knowledge", "features"), "knowledge features directory")
 	feedback := fs.String("feedback", engine.FeedbackBoth, "feedback variant: both, slider-only, or challenge-only")
+	coverageCheck := fs.String("coverage-check", "", "comma-separated complete run directories to gate for feature coverage, then exit")
 	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if *coverageCheck != "" {
+		summary, err := coverage.CheckDirs(strings.Split(*coverageCheck, ","))
+		if summary != "" {
+			fmt.Fprint(out, summary)
+		}
 		return err
 	}
 	profile, ok := profiles.ByID(*profileID)
