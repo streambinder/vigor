@@ -243,7 +243,7 @@ func TestCompleteTraining_LinksSyncedOtherSegmentNotWalk(t *testing.T) {
 
 	completedIn := 2700
 	if _, err := CompleteTraining(userID, training.ID.String(), "",
-		nil, nil, nil, &completedIn, nil, nil); err != nil {
+		nil, nil, &completedIn, nil, nil); err != nil {
 		t.Fatalf("CompleteTraining: %v", err)
 	}
 
@@ -286,7 +286,7 @@ func TestCompleteTraining_HealthLinkFailureDoesNotBlockCompletion(t *testing.T) 
 		t.Fatalf("drop health sessions: %v", err)
 	}
 	completed, err := CompleteTraining(userID, training.ID.String(), "",
-		nil, nil, nil, nil, nil, nil)
+		nil, nil, nil, nil, nil)
 	if err != nil {
 		t.Fatalf("CompleteTraining with broken health store: %v", err)
 	}

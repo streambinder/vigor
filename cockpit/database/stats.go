@@ -72,20 +72,6 @@ func GetAvgCompletedTrainingsPerDay() (float64, error) {
 	return result.Avg, err
 }
 
-func GetReports() ([]model.Report, error) {
-	if DB == nil {
-		return nil, nil
-	}
-	var reports []model.Report
-	err := DB.Order("created_at DESC").Limit(100).
-		Preload("User").
-		Preload("Training.Routines.Blocks.Activities").
-		Preload("Training.Trajectory.Steps", func(db *gorm.DB) *gorm.DB { return db.Order("position") }).
-		Preload("Activity").
-		Find(&reports).Error
-	return reports, err
-}
-
 func GetTrainings() ([]model.Training, error) {
 	if DB == nil {
 		return nil, nil
@@ -108,13 +94,6 @@ func GetUsers() ([]model.User, error) {
 		Preload("Profile").
 		Find(&users).Error
 	return users, err
-}
-
-func DeleteReport(id string) error {
-	if DB == nil {
-		return nil
-	}
-	return DB.Delete(&model.Report{}, "id = ?", id).Error
 }
 
 // GetUserNames resolves user UUIDs to display names (first_name) from profiles

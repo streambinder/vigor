@@ -508,9 +508,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get leaveTraining => '离开训练';
 
   @override
-  String get reportIssue => '报告问题';
-
-  @override
   String deleteTrainingConfirmation(String name) {
     return '删除「$name」？不可撤销。';
   }
@@ -576,12 +573,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get failedToUpdateFeedback => '更新反馈失败';
-
-  @override
-  String get reportSubmitted => '报告已提交';
-
-  @override
-  String get failedToSubmitReport => '提交报告失败';
 
   @override
   String get strategy => '策略';
@@ -662,12 +653,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get request => 'Request';
-
-  @override
-  String get describeIssue => '描述问题...';
-
-  @override
-  String get submit => '提交';
 
   @override
   String get close => '关闭';
@@ -952,9 +937,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tooEasy => '太简单';
-
-  @override
-  String get flag => '标记';
 
   @override
   String get profile => '个人资料';

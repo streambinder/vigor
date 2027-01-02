@@ -521,9 +521,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get leaveTraining => 'Покинуть Тренировку';
 
   @override
-  String get reportIssue => 'Сообщить о проблеме';
-
-  @override
   String deleteTrainingConfirmation(String name) {
     return 'Удалить \"$name\"? Это необратимо.';
   }
@@ -589,12 +586,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get failedToUpdateFeedback => 'Не удалось обновить отзыв';
-
-  @override
-  String get reportSubmitted => 'Отчёт отправлен';
-
-  @override
-  String get failedToSubmitReport => 'Не удалось отправить отчёт';
 
   @override
   String get strategy => 'Стратегия';
@@ -675,12 +666,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get request => 'Request';
-
-  @override
-  String get describeIssue => 'Опишите проблему...';
-
-  @override
-  String get submit => 'Отправить';
 
   @override
   String get close => 'Закрыть';
@@ -970,9 +955,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tooEasy => 'Слишком легко';
-
-  @override
-  String get flag => 'Отметить';
 
   @override
   String get profile => 'Профиль';

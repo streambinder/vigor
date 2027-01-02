@@ -2352,7 +2352,7 @@ func DeleteTraining(userID uuid.UUID, trainingID string) (isOwner bool, err erro
 }
 
 // CompleteTraining marks a training as completed and records the calling user's feedback.
-func CompleteTraining(userID uuid.UUID, trainingID string, message string, activityFeedback map[string]string, activityActuals map[string]model.ActivityActual, activityReports []string, completedIn *int, muscleChallenge map[string]int, jointPainMuscles []string) (*model.Training, error) {
+func CompleteTraining(userID uuid.UUID, trainingID string, message string, activityFeedback map[string]string, activityActuals map[string]model.ActivityActual, completedIn *int, muscleChallenge map[string]int, jointPainMuscles []string) (*model.Training, error) {
 	var training model.Training
 	if err := database.DB.
 		Preload("Gym").
@@ -2395,18 +2395,6 @@ func CompleteTraining(userID uuid.UUID, trainingID string, message string, activ
 	}
 	if err := recordFeedbackSwapDeviations(&training, userID, activityActuals); err != nil {
 		return nil, err
-	}
-
-	if len(activityReports) > 0 {
-		for _, activityID := range activityReports {
-			report := model.Report{
-				Content:    "Flag",
-				TrainingID: &training.ID,
-				ActivityID: &activityID,
-				UserID:     userID,
-			}
-			database.DB.Create(&report)
-		}
 	}
 
 	// record proficiencies for submitting user only

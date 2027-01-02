@@ -30,7 +30,6 @@ func Dashboard(c *fiber.Ctx) error {
 	errorStats, _ := database.GetHandlerErrorStats(14)
 	trainingFailureStats, _ := database.GetTrainingGenerationFailures(14)
 	trainings, _ := database.GetTrainings()
-	reports, _ := database.GetReports()
 	users, _ := database.GetUsers()
 
 	data := view.DashboardData{
@@ -48,7 +47,6 @@ func Dashboard(c *fiber.Ctx) error {
 		HandlerRequestErrors:         toErrorSeries(errorStats),
 		TrainingGenerationFailures:   toErrorSeries(trainingFailureStats),
 		Trainings:                    trainings,
-		Reports:                      reports,
 		Users:                        users,
 	}
 
@@ -290,14 +288,6 @@ func generateDayRange(daySet map[string]bool) []string {
 		days = append(days, d.Format("2006-01-02"))
 	}
 	return days
-}
-
-func DeleteReport(c *fiber.Ctx) error {
-	id := c.Params("id")
-	if err := database.DeleteReport(id); err != nil {
-		return c.SendStatus(fiber.StatusInternalServerError)
-	}
-	return c.SendStatus(fiber.StatusNoContent)
 }
 
 func render(c *fiber.Ctx, component templ.Component) error {

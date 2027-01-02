@@ -62,7 +62,6 @@ func Init() error {
 		&model.Gym{},
 		&model.Plan{},
 		&model.Partner{},
-		&model.Report{},
 		&model.Proficiency{},
 		&model.Avatar{},
 		&model.SharedLink{},

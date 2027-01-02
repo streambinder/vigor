@@ -508,9 +508,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get leaveTraining => '트레이닝 나가기';
 
   @override
-  String get reportIssue => '문제 보고';
-
-  @override
   String deleteTrainingConfirmation(String name) {
     return '\"$name\" 삭제? 취소 불가.';
   }
@@ -576,12 +573,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get failedToUpdateFeedback => '피드백 업데이트 실패';
-
-  @override
-  String get reportSubmitted => '보고서가 제출되었습니다';
-
-  @override
-  String get failedToSubmitReport => '보고서 제출 실패';
 
   @override
   String get strategy => '전략';
@@ -662,12 +653,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get request => 'Request';
-
-  @override
-  String get describeIssue => '문제를 설명해 주세요...';
-
-  @override
-  String get submit => '제출';
 
   @override
   String get close => '닫기';
@@ -953,9 +938,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tooEasy => '너무 쉬움';
-
-  @override
-  String get flag => '표시';
 
   @override
   String get profile => '프로필';

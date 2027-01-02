@@ -13,8 +13,6 @@ class PostTrainingCompleteRequest {
   final Map<String, String> activityFeedback;
   @JsonKey(name: 'activityActuals', defaultValue: {})
   final Map<String, dynamic> activityActuals;
-  @JsonKey(name: 'activityReports', defaultValue: [])
-  final List<String> activityReports;
   @JsonKey(name: 'completedIn')
   final int? completedIn;
   @JsonKey(name: 'muscleChallenge')
@@ -26,7 +24,6 @@ class PostTrainingCompleteRequest {
     required this.message,
     required this.activityFeedback,
     required this.activityActuals,
-    required this.activityReports,
     this.completedIn,
     this.muscleChallenge,
     this.jointPainMuscles,

@@ -508,9 +508,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get leaveTraining => 'トレーニングから退出';
 
   @override
-  String get reportIssue => '問題を報告';
-
-  @override
   String deleteTrainingConfirmation(String name) {
     return '「$name」を削除しますか？元に戻せません。';
   }
@@ -576,12 +573,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get failedToUpdateFeedback => 'フィードバックの更新に失敗しました';
-
-  @override
-  String get reportSubmitted => 'レポートが送信されました';
-
-  @override
-  String get failedToSubmitReport => 'レポートの送信に失敗しました';
 
   @override
   String get strategy => '戦略';
@@ -662,12 +653,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get request => 'Request';
-
-  @override
-  String get describeIssue => '問題を説明してください...';
-
-  @override
-  String get submit => '送信';
 
   @override
   String get close => '閉じる';
@@ -952,9 +937,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tooEasy => '簡単すぎる';
-
-  @override
-  String get flag => 'フラグ';
 
   @override
   String get profile => 'プロフィール';

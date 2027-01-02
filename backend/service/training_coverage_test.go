@@ -90,12 +90,12 @@ func TestTrainingCompletionCoverage(t *testing.T) {
 	ownerID := seedCoverageUser(t, db, "complete@example.com", "")
 	trainingID := seedCoverageTraining(t, db, ownerID, false)
 
-	if _, err := CompleteTraining(ownerID, uuid.NewString(), "", nil, nil, nil, nil, nil, nil); !errors.Is(err, ErrTrainingNotFound) {
+	if _, err := CompleteTraining(ownerID, uuid.NewString(), "", nil, nil, nil, nil, nil); !errors.Is(err, ErrTrainingNotFound) {
 		t.Fatalf("complete missing err = %v", err)
 	}
 	completedIn := 1500
 	completed, err := CompleteTraining(ownerID, trainingID.String(), "felt good",
-		map[string]string{"squat": model.FeedbackEasy}, nil, []string{"some-activity"}, &completedIn, nil, nil)
+		map[string]string{"squat": model.FeedbackEasy}, nil, &completedIn, nil, nil)
 	if err != nil || completed.CompletedAt == nil {
 		t.Fatalf("CompleteTraining = %+v, %v", completed, err)
 	}
@@ -115,12 +115,6 @@ func TestTrainingCompletionCoverage(t *testing.T) {
 	db.Model(&model.Proficiency{}).Where("user_id = ? AND training_id = ?", ownerID, trainingID).Count(&profs)
 	if profs != 1 {
 		t.Fatalf("proficiencies recorded = %d", profs)
-	}
-	// a report row was created for the flagged activity
-	var reports int64
-	db.Model(&model.Report{}).Where("user_id = ?", ownerID).Count(&reports)
-	if reports != 1 {
-		t.Fatalf("reports = %d", reports)
 	}
 
 	// feedback update on a completed training re-records proficiencies
@@ -147,7 +141,7 @@ func TestTrainingCompletionCoverage(t *testing.T) {
 		t.Fatalf("update missing err = %v", err)
 	}
 	// completion without optional fields
-	bare, err := CompleteTraining(ownerID, freshID.String(), "", nil, nil, nil, nil, nil, nil)
+	bare, err := CompleteTraining(ownerID, freshID.String(), "", nil, nil, nil, nil, nil)
 	if err != nil || bare.CompletedAt == nil {
 		t.Fatalf("CompleteTraining bare = %v", err)
 	}

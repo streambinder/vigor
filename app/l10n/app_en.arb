@@ -239,7 +239,6 @@
   "shareWithUser": "Share with User",
   "deleteTraining": "Delete Training",
   "leaveTraining": "Leave Training",
-  "reportIssue": "Report issue",
   "deleteTrainingConfirmation": "Delete \"{name}\"? This cannot be undone.",
   "@deleteTrainingConfirmation": {
     "placeholders": {
@@ -300,8 +299,6 @@
   "feedback": "Feedback",
   "feedbackUpdated": "Feedback updated",
   "failedToUpdateFeedback": "Failed to update feedback",
-  "reportSubmitted": "Report submitted",
-  "failedToSubmitReport": "Failed to submit report",
   "strategy": "Strategy",
   "typeSelection": "Type Selection",
   "progression": "Progression",
@@ -373,8 +370,6 @@
   "references": "References",
   "literature": "Literature",
   "request": "Request",
-  "describeIssue": "Describe the issue...",
-  "submit": "Submit",
   "close": "Close",
   "add": "Add",
   "update": "Update",
@@ -501,7 +496,6 @@
   "ok": "OK",
   "easy": "Easy",
   "tooEasy": "Too easy",
-  "flag": "Flag",
   "profile": "Profile",
   "languageEnglish": "English",
   "languageItaliano": "Italiano",

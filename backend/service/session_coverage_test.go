@@ -199,7 +199,7 @@ func TestUserCoverage(t *testing.T) {
 	}
 }
 
-func TestReportAndShareCoverage(t *testing.T) {
+func TestShareCoverage(t *testing.T) {
 	db := setupCoverageDB(t)
 	ownerID := seedCoverageUser(t, db, "owner@example.com", "")
 	partnerID := seedCoverageUser(t, db, "partner2@example.com", "")
@@ -207,20 +207,6 @@ func TestReportAndShareCoverage(t *testing.T) {
 	trainingID := seedCoverageTraining(t, db, ownerID, false)
 	if err := db.Create(&model.Partner{ID: uuid.New(), TrainingID: trainingID, UserID: partnerID}).Error; err != nil {
 		t.Fatal(err)
-	}
-
-	if _, err := CreateReport(ownerID, "not-a-uuid", "spam"); err == nil {
-		t.Fatal("bad training id must fail")
-	}
-	if _, err := CreateReport(ownerID, uuid.NewString(), "spam"); !errors.Is(err, ErrTrainingNotFound) {
-		t.Fatalf("missing training err = %v", err)
-	}
-	if _, err := CreateReport(strangerID, trainingID.String(), "spam"); !errors.Is(err, ErrTrainingNotFound) {
-		t.Fatalf("stranger report err = %v", err)
-	}
-	report, err := CreateReport(partnerID, trainingID.String(), "bad exercise")
-	if err != nil || report.Content != "bad exercise" {
-		t.Fatalf("CreateReport = %+v, %v", report, err)
 	}
 
 	if _, err := ShareTraining(strangerID, trainingID.String()); !errors.Is(err, ErrAccessDenied) {

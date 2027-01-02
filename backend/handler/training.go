@@ -415,7 +415,6 @@ func postTrainingCompleteById(c *fiber.Ctx) error {
 		req.Message,
 		req.ActivityFeedback,
 		req.ActivityActuals,
-		req.ActivityReports,
 		req.CompletedIn,
 		req.MuscleChallenge,
 		req.JointPainMuscles,

@@ -34,6 +34,5 @@ type DashboardData struct {
 	HandlerRequestErrors         []LatencySeries
 	TrainingGenerationFailures   []LatencySeries
 	Trainings                    []model.Training
-	Reports                      []model.Report
 	Users                        []model.User
 }
